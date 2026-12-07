@@ -2013,5 +2013,28 @@
     "verification": "7681 exact local controls on original incidence and finite conditional Z2 fixture; not continuous Wilson or formal kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P58SU2CoherentStapleANOVA": {
+    "entry": "e9cf5e241d3a3a35c03c1405643c2c4f67595950",
+    "proof": "Docs/physics/YMClayTerminalSU2CoherentStapleANOVA20261208.md",
+    "regression": "scripts/check_ym_su2_coherent_anova.py",
+    "scriptBlob": "285a088e02dbdd7b1ac8f592ac6194ada28be466",
+    "scope": "252 exact and 138 numerical reported P58 controls; coherent SU2 orientation split and local radial rate; not rerun",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P59GroupCoherentOrientation": {
+    "entry": "a305d7d51e85c426073c7e4f27265e3688c9d094",
+    "proof": "Docs/physics/YMClayTerminalGroupCoherentOrientation20261208.md",
+    "regression": "scripts/check_ym_group_coherent_orientation.py",
+    "scriptBlob": "97f8bea92911bc0f8f8f8c8c228edc1fdab48d99",
+    "exactChecks": 220,
+    "numericalChecks": 72,
+    "group": "P255 all-group exact faithful unitary weighted matrix mean orientation, P256 common central Casimir local saddle expansion, P257 O(beta^-1) local radial and group orientation reduction",
+    "gradient": "P258 actual signed normalized source gradient energy upper on generated same-colour law; weighted inverse and collective covariance remain open",
+    "remainingB": "actual invariant physical contraction or interacting Chebyshev exponent, physical calibration and dense actor correspondence, independent analytic and formal acceptance",
+    "verification": "220 exact algebra and 72 numerical SU2 one-link probes PASS; ordinary analytical proof not independently verified, no kernel or full interacting Wilson integration",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
