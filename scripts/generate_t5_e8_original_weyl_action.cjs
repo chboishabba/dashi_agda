@@ -6,8 +6,8 @@ const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
 const {liftAudit}=require('./check_t5_antipodal5_e8_rotation_lift.cjs');
 const {crossAudit}=require('./check_t5_e8_tetracode_coxeter_crosschart.cjs');
 const {weylAudit}=require('./check_t5_e8_original_weyl_tits_lift.cjs');
-function generate(tSource,owner,normalizer,indexed,build,groupOrder,coxeterAudit,liftAudit,crossAudit,weylAudit){
- const t=build(tSource),w=weylAudit(tSource,owner,normalizer,build,groupOrder,coxeterAudit,liftAudit,crossAudit,true),tr={zer:0,pos:1,neg:2};
+function generate(tSource,owner,normalizer,centralizerSource,indexed,build,groupOrder,coxeterAudit,liftAudit,crossAudit,weylAudit){
+ const t=build(tSource),w=weylAudit(tSource,owner,normalizer,build,groupOrder,coxeterAudit,liftAudit,crossAudit,true,centralizerSource),tr={zer:0,pos:1,neg:2};
  const order=[...indexed.split("rootLabels =")[1].split("basisForward :")[0].matchAll(/\(([^()]*∷ᵥ \[\]ᵥ)\)/g)].map(m=>t.labelIndex.get(t.key([...m[1].matchAll(/(zer|pos|neg)/g)].map(x=>tr[x[1]]))));
  t.assert(order.length===240&&new Set(order).size===240&&!order.includes(undefined),"native root order");
  order.push(...Array.from({length:8},(_,i)=>240+i));const rev=new Map(order.map((v,i)=>[v,i]));
@@ -43,5 +43,5 @@ simpleRootCodes = ${w.si.map(i=>rev.get(i)).join(" ∷ ")} ∷ []
  return {data,receipt:w.receipt,terms:rows.flat(1).reduce((s,x)=>s+x.length,0)};
 }
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const r=generate(read('scripts/check_tetracode_e8_explicit_map.py'),read('scripts/exceptional_e8_centralizer_transport.py'),read('DASHI/Cognition/Teleodynamics/ExceptionalE8NormalizerE6ProjectiveActionExact.agda'),read('DASHI/Cognition/Teleodynamics/T5Antipodal5E8IndexedBasisExact.agda'),build,groupOrder,coxeterAudit,liftAudit,crossAudit,weylAudit);
+const r=generate(read('scripts/check_tetracode_e8_explicit_map.py'),read('scripts/exceptional_e8_centralizer_transport.py'),read('DASHI/Cognition/Teleodynamics/ExceptionalE8NormalizerE6ProjectiveActionExact.agda'),read('DASHI/Cognition/Teleodynamics/ExceptionalE8Order3CentralizerTransportExact.agda'),read('DASHI/Cognition/Teleodynamics/T5Antipodal5E8IndexedBasisExact.agda'),build,groupOrder,coxeterAudit,liftAudit,crossAudit,weylAudit);
 if(process.argv.includes('--check')){if(read('DASHI/Cognition/Teleodynamics/T5E8OriginalWeylActionDataExact.agda')!==r.data)throw Error('source drift');console.log(JSON.stringify({terms:r.terms,receipt:r.receipt}));}else process.stdout.write(r.data);
