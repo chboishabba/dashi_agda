@@ -4,7 +4,7 @@ open import Agda.Builtin.Bool using (false; true)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.String using (String)
-open import Data.Maybe using (Maybe)
+open import Data.Maybe using (Maybe; just)
 
 import DASHI.Interop.SeaMeInItROMKernelFormalism as ROM
 import DASHI.Interop.SeaMeInIt.Unwrap.Competitor.Core as UC
@@ -137,6 +137,9 @@ record ROMSeamAtlasPromoted
         (unwrapBoundary (atlasLayer surface))
       ≡ false
 
-    garmentEvidence : Set
+    garmentEvidence : UG.GarmentPatternReceipt
+    garmentMatchesAtlas : garmentPattern (atlasLayer surface) ≡ just garmentEvidence
+    garmentMatchesRun : UG.methodRun garmentEvidence ≡ unwrapRun (atlasLayer surface)
+    garmentPromoted : UG.GarmentPromoted garmentEvidence
 
 open ROMSeamAtlasPromoted public
