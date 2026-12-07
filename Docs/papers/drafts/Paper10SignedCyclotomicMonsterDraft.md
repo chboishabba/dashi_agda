@@ -22,6 +22,8 @@ The actual six-lane [field orientation inverse](https://github.com/chboishabba/d
 
 The actual reciprocal source now includes squareInverseHalfWitness and selfInversePoles ([#1559 at ca0f5432](https://github.com/chboishabba/dashi_agda/blob/ca0f5432ee01139d160988fed7e8a7e3e9d43b75/DASHI/Algebra/Quantum/ShorNativeReciprocalSubstitutionExact.agda)): canonical half representative transports the square inverse, and self-inverse prime residues are the two poles at its stated prime hypotheses. Source-written, kernel pending. These are oriented arithmetic source results, not a marked Monster action. Likewise invariant spectral block overlap (§18) is not recognition of an action from trace/eigenvalues alone. Preserve actual signed form, multiplier and proof-bearing word intertwiners.
 
+Latest [native reciprocal substitution source](https://github.com/chboishabba/dashi_agda/blob/52b0a6ca50ce25be67f77738008923aac8f11f3b/DASHI/Algebra/Quantum/ShorNativeReciprocalSubstitutionExact.agda) adds supplementary minus-one parity and actual even-root extraction on its admitted arithmetic carrier. The reflected-pair and three-trace orientation donors retain their actual divisor/field hypotheses; no authentic marked Monster source or intertwiner follows. No new kernel acceptance asserted.
+
 ### Signed arithmetic prerequisites and scope
 
 Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).

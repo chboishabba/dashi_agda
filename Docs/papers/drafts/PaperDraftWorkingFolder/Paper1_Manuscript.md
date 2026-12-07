@@ -736,6 +736,8 @@ For contextual composition, retain distinct state carriers on ideals of a finite
 
 The [source proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md), §§2–3,7,9–13, records the complete arguments and original source owners. Fusion frames (Casazza–Kutyniok), classical Schur elimination, Jensen and finite poset linear extensions are inherited mathematics; DASHI here attaches their quantitative consumers to its original residual and indexed-cube geometry. No completed physical TOE, Clay or complexity result is implied.
 
+On the actual thin-path spectator law, centered-kernel Cauchy--Schwarz and channel minorization give explained variance fraction \(c(\delta)=\min(\delta,\delta^2/(1-\delta))\). Successive original disjoint-path conditional bounds give residual variance at least \(\prod_i(1-c_i)\operatorname{Var}(F)\); marginal mixing alone does not compose. The P28 grouped transfer log cancels disconnected normalized coefficients; connected degree-\(k\) multisets meeting a link have an exponential inventory bound, but actual exponential coefficient estimates and interacting-band continuation are not established. The original NS active signed block estimate gives \(B_N\leq C\epsilon^{-1}\sum_j D_j L b_j^2 g_j\); actual depletion control remains necessary for this route. These are same-source estimates, not a common physical realization or unconditional Clay result. Paper11 evaluates original singleton repair demands directly on the factored obstruction DAG, with paid construction and reverse verification distinct from query evaluation.
+
 ## 5. Mathematical Constructions as Applications
 
 ### 5.0 Directional arithmetic and exact reopening

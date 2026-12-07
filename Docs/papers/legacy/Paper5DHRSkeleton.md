@@ -22,6 +22,8 @@ Conditional likelihood comparison in [proof §14](../../proofs/PortfolioRelative
 
 In the positive actual Hilbert metric, full spectral-block overlaps are invariant under a common isometric rechart and changes of orthonormal basis inside each block ([proof §18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)). This provides a basis-independent diagnostic on admitted sectors, not the tensor/conjugate relations or a faithful DHR functor. In particular multiplicity or trace agreement alone cannot identify inequivalent actions.
 
+The actual spectator loss proof (§19 of the [shared source](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) supplies a negative control for bare retained fields as sector labels. A faithful sector realization cannot infer all-word recovery from an observation that loses actual spectator variance. This is not a theorem about the full localized sector category or arbitrary quantum channels. Preserve the actual original local algebra, conjugates, faithful functor and same group.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.

@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December seventh source pass
+
+[Proof §§19–21](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) integrate sharper actual spectator loss, P28 grouped anchor and active NS, original factored seed evaluation and recent specialist source. Native/physical/publication boundaries retained. Canonical Paper11 #1548.
+
 ## 7 December sixth source-producer cut
 
 [Shared proof §§16–18](../proofs/PortfolioRelativeObservationWindowWeld20261207.md): actual time-integrable NS shell comparison, exact P25 midpoint marginal correction, degenerate kinetic block overlap. Latest native aggregate and arithmetic donors integrated, Paper11 original signed guard/index on #1548. No universal or native promotion; [roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) retains actual P0 sources.

@@ -20,6 +20,8 @@ The [actual whole-garment material donor](https://github.com/chboishabba/dashi_a
 
 For full degenerate mass eigenspaces on the SAME admitted weak metric, let P,Q be their G-orthogonal projections. Then tr(PQ)=sum_(i,j)|u_i*G v_j|² is basis invariant and lies between zero and min(rank P,rank Q); summing across a full opposite resolution gives rank P. [Proof §18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Individual mixing entries inside a degenerate block are not invariant: bases rotate the overlap matrix by unitary left/right factors. Use actual mass-squared operators if mass matrices are nonselfadjoint; common left/right kinetic normalization and physical source remain necessary. Block overlaps cannot determine a CP phase. This narrows the original diagnostic's admissible observable, not a prediction.
 
+Actual spectral-block mixing from the previous kinetic theorem must be computed on the full common physical weak carrier; lossy marginal observation cannot substitute for its metric. The [thin-path variance-loss example §19](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) is a separate physical-law countercontrol, not a CKM estimate. Calibrated particle mass source, complex phase, degeneracy splitting and normalization remain distinct.
+
 ### Existing diagnostic calculation and its failure
 The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.
 
