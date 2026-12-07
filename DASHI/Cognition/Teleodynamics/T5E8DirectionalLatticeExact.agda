@@ -587,3 +587,106 @@ reopenExact x = trans (cong decodeQ (readPairProbes (encodeQ x))) (decodeEncodeQ
 
 -- This is the actual rational extension of the integer module chart;
 -- no assertion that the ordered observer descends modulo 3.
+
+------------------------------------------------------------------------
+-- Exact integral common-mode readback, with no illicit division by 3.
+-- Original pullback in DirectionalArithmeticResidualWeld20261206.md.
+------------------------------------------------------------------------
+
+record Triple : Set where
+  constructor triple
+  field
+    firstRaw secondRaw thirdRaw : Z.ℤ
+open Triple
+
+record Common : Set where
+  constructor common
+  field
+    total differenceA differenceB carry : Z.ℤ
+    compatible : total ≡ Z._+_ (Z._+_ differenceA differenceB)
+                               (Z._*_ (Z.+ 3) carry)
+open Common
+
+commonIdentity : ∀ a b c →
+  Z._+_ (Z._+_ a b) c ≡
+  Z._+_ (Z._+_ (Z._-_ a c) (Z._-_ b c)) (Z._*_ (Z.+ 3) c)
+commonIdentity a b c =
+  let open RingZ using (Κ; _⊕_; _⊝_; _⊗_; solve) in
+  solve 3 (λ a b c → ((a ⊕ b) ⊕ c) , (((a ⊝ c) ⊕ (b ⊝ c)) ⊕ ((Κ (Z.+ 3)) ⊗ c))) refl a b c
+
+commonEncode : Triple → Common
+commonEncode (triple a b c) = common
+  (Z._+_ (Z._+_ a b) c) (Z._-_ a c) (Z._-_ b c) c (commonIdentity a b c)
+
+commonDecode : Common → Triple
+commonDecode p = triple (Z._+_ (differenceA p) (carry p))
+                        (Z._+_ (differenceB p) (carry p)) (carry p)
+
+commonCancel : ∀ a c → Z._+_ (Z._-_ a c) c ≡ a
+commonCancel a c = let open RingZ using (_⊕_; _⊝_; solve) in
+  solve 2 (λ a c → ((a ⊝ c) ⊕ c) , a) refl a c
+
+commonLeft : (x : Triple) → commonDecode (commonEncode x) ≡ x
+commonLeft (triple a b c) rewrite commonCancel a c | commonCancel b c = refl
+
+commonTotal : ∀ a b k →
+  Z._+_ (Z._+_ (Z._+_ a k) (Z._+_ b k)) k ≡
+  Z._+_ (Z._+_ a b) (Z._*_ (Z.+ 3) k)
+commonTotal a b k =
+  let open RingZ using (Κ; _⊕_; _⊗_; solve) in
+  solve 3 (λ a b k → (((a ⊕ k) ⊕ (b ⊕ k)) ⊕ k) ,
+                       ((a ⊕ b) ⊕ ((Κ (Z.+ 3)) ⊗ k))) refl a b k
+
+commonDifference : ∀ a k → Z._-_ (Z._+_ a k) k ≡ a
+commonDifference a k = let open RingZ using (_⊕_; _⊝_; solve) in
+  solve 2 (λ a k → ((a ⊕ k) ⊝ k) , a) refl a k
+
+-- Right round trip on all data coordinates (not equality of proof fields).
+commonRightTotal : (p : Common) → total (commonEncode (commonDecode p)) ≡ total p
+commonRightTotal (common s a b k refl) = commonTotal a b k
+
+commonRightA : (p : Common) → differenceA (commonEncode (commonDecode p)) ≡ differenceA p
+commonRightA (common s a b k proof) = commonDifference a k
+
+commonRightB : (p : Common) → differenceB (commonEncode (commonDecode p)) ≡ differenceB p
+commonRightB (common s a b k proof) = commonDifference b k
+
+commonRightCarry : (p : Common) → carry (commonEncode (commonDecode p)) ≡ carry p
+commonRightCarry p = refl
+
+record FourTriples : Set where
+  constructor triples
+  field
+    raw₁ raw₂ raw₃ raw₄ : Triple
+
+record FourCommon : Set where
+  constructor commons
+  field
+    common₁ common₂ common₃ common₄ : Common
+
+encodeCommon : FourTriples → FourCommon
+encodeCommon (triples a b c d) = commons
+  (commonEncode a) (commonEncode b) (commonEncode c) (commonEncode d)
+
+decodeCommon : FourCommon → FourTriples
+decodeCommon (commons a b c d) = triples
+  (commonDecode a) (commonDecode b) (commonDecode c) (commonDecode d)
+
+commonFourLeft : (x : FourTriples) → decodeCommon (encodeCommon x) ≡ x
+commonFourLeft (triples a b c d)
+  rewrite commonLeft a | commonLeft b | commonLeft c | commonLeft d = refl
+
+commonLattice : FourCommon → V8 Z.ℤ
+commonLattice (commons a b c d) = decodeZ (v8
+  (differenceA a) (differenceB a) (differenceA b) (differenceB b)
+  (differenceA c) (differenceB c) (differenceA d) (differenceB d))
+
+commonLatticeRead : (x : FourCommon) →
+  encodeZ (commonLattice x) ≡
+    v8 (differenceA (FourCommon.common₁ x)) (differenceB (FourCommon.common₁ x))
+       (differenceA (FourCommon.common₂ x)) (differenceB (FourCommon.common₂ x))
+       (differenceA (FourCommon.common₃ x)) (differenceB (FourCommon.common₃ x))
+       (differenceA (FourCommon.common₄ x)) (differenceB (FourCommon.common₄ x))
+commonLatticeRead (commons a b c d) = encodeDecodeZ (v8
+  (differenceA a) (differenceB a) (differenceA b) (differenceB b)
+  (differenceA c) (differenceB c) (differenceA d) (differenceB d))
