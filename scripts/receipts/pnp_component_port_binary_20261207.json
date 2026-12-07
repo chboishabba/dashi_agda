@@ -1,5 +1,5 @@
 {
-  "source": "a9e8aff2f57e23982bdb04f12de2c700b0bdfa6e",
+  "source": "e43593fbd38d5c7c7ea09b577f350c02189474c6",
   "status": "PASS",
   "scope": "bounded admitted component-local port factors, logical Work only, no universal small-scope theorem; lifted cap 100M to cover existing conservative reserve",
   "cases": 252,
@@ -70,5 +70,17 @@
     "cases": 224,
     "positive": 50,
     "negative": 174
-  }
+  },
+  "guards": [
+    {
+      "reason": "local-port-width",
+      "width": 3,
+      "work": 40706
+    },
+    {
+      "reason": "pure-port-width",
+      "width": 3,
+      "work": 19920
+    }
+  ]
 }
