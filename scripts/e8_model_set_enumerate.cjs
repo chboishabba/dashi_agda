@@ -10,9 +10,9 @@ function enumerator(data,receiver){
  // If m=max |u_i|≤1, norm²≤8. Otherwise 1≤m≤2 and other coordinates
  // ≤2−m; m²+7(2−m)²≤8 on [1,2]. Projection cannot increase norm.
  // Thus the original window has radius at most sqrt(8), without Table II.
- function enumerate(center,radiusSquared,{policy="closed",nodeLimit=1000000}={}){
+ function walkRegion(center,radiusSquared,{policy="closed",nodeLimit=1000000}={},envelopeOnly=false){
   ok(center.length===8&&veq(mv(P,center),center),"physical center required");ok(sign(radiusSquared)>=0,"negative radius");ok(policy==="closed"||policy==="strict","policy");ok(Number.isSafeInteger(nodeLimit)&&nodeLimit>=1,"node limit");
-  const bound=add(radiusSquared,q(8)),candidates=[],stats={nodes:0,lattice:0,physical:0,interior:0,boundary:0,outside:0};let stopped=false;
+  const internalBound=q(envelopeOnly?16:8),bound=add(radiusSquared,internalBound),candidates=[],stats={nodes:0,lattice:0,physical:0,interior:0,boundary:0,outside:0};let stopped=false;
   // Integer distance bound by binary search; safe enclosing radius.
   let high=1n;while(le(q(high*high),bound))high*=2n;
   let low=0n;while(high-low>1n){let mid=low+(high-low)/2n;if(le(q(mid*mid),bound))low=mid;else high=mid}
@@ -23,11 +23,13 @@ function enumerator(data,receiver){
     if(sum%4n!==0n)return;stats.lattice++;
     const u=v.map(x=>q(x)),p=mv(P,u),y=mv(M,u),delta=vadd(p,vs(center,q(-1)));
     if(!le(dot(delta,delta),radiusSquared))return;stats.physical++;
-    if(!le(dot(y,y),q(8)))return;
+    if(!le(dot(y,y),internalBound))return;
+    const x=mv(back,u);ok(x.every(t=>t[1]===0n&&t[2]===1n)&&veq(mv(S,x),u),"original lattice inverse");
+    const point={coordinate:x.map(t=>String(t[0])),source:v.map(String),physical:p.map(t=>t.map(String)),internal:y.map(t=>t.map(String))};
+    if(envelopeOnly){candidates.push(point);return}
     const cert=a.classify(y);stats[cert.kind]++;
     if(cert.kind==="outside"||(policy==="strict"&&cert.kind==="boundary"))return;
-    const x=mv(back,u);ok(x.every(t=>t[1]===0n&&t[2]===1n)&&veq(mv(S,x),u),"original lattice inverse");
-    candidates.push({coordinate:x.map(t=>String(t[0])),source:v.map(String),physical:p.map(t=>t.map(String)),internal:y.map(t=>t.map(String)),kind:cert.kind,certificate:a.serialize(cert)});return;
+    candidates.push({...point,kind:cert.kind,certificate:a.serialize(cert)});return;
    }
    let lo=C[i]-high,hi=C[i]+high+1n;if((lo%2n+2n)%2n!==parity)lo++;
    for(let j=lo;j<=hi&&!stopped;j+=2n){
@@ -35,9 +37,15 @@ function enumerator(data,receiver){
    }
   }
   walk(0,0n,bound,0n);walk(0,1n,bound,0n);
-  return {complete:!stopped,policy,stats,candidates:stopped?[]:candidates,reason:stopped?"node limit; no complete result":null};
+  return {complete:!stopped,policy:envelopeOnly?"lex-envelope":policy,stats,candidates:stopped?[]:candidates,reason:stopped?"node limit; no complete result":null};
  }
- return {enumerate,a};
+ // For 0<t<=1/2, ||d(t)|| <= sum(t^j,j=1..4) <=15/16.
+ // Any shifted accepted star has ||y|| <= sqrt(8)+15/16 <4.
+ // Enumerate ALL candidates in the expanded envelope, not just the
+ // unshifted accepted points. The caller must still classify them.
+ const enumerate=(center,radiusSquared,options)=>walkRegion(center,radiusSquared,options,false);
+ const enumerateEnvelope=(center,radiusSquared,options)=>walkRegion(center,radiusSquared,options,true);
+ return {enumerate,enumerateEnvelope,a};
 }
 function audit(data,receiver){
  const {enumerate,a}=enumerator(data,receiver),{q,mv,P,source}=a,ok=(b,s)=>{if(!b)throw Error(s)},zero=Array(8).fill(q(0));
