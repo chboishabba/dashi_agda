@@ -244,11 +244,19 @@ function replayIngress(n,input,z,B){
      let q=nodes[id];
      if(!q){z={base:false,flips:new Set(wanted.has(id-1)?[id-1]:[])};B.pay()}
      else{
-      let x=ev(q[0]),y=ev(q[1]),base=x.base&&y.base,f=new Set();
-      // Both inputs differ from their baseline only on this union.
-      for(let v of x.flips){B.pay();if((!x.base&&(y.base!==y.flips.has(v)))!==base)f.add(v)}
-      for(let v of y.flips){B.pay();if(!x.flips.has(v)&&(x.base&&!y.base)!==base)f.add(v)}
-      z={base,flips:f};
+      let x=ev(q[0]);
+      // Constant false on the admitted singleton domain: the second
+      // operand cannot change the result there. No multi-bit inference.
+      if(!x.base&&x.flips.size===0){B.pay();z=x}
+      else{
+       let y=ev(q[1]),base=x.base&&y.base,f=new Set();B.pay();
+       // Baselines 00: intersection; 01: X\Y; 10: Y\X; 11: union.
+       if(!x.base&&!y.base){let a=x.flips,b=y.flips;if(a.size>b.size)[a,b]=[b,a];for(let v of a){B.pay();if(b.has(v))f.add(v)}}
+       else if(!x.base){for(let v of x.flips){B.pay();if(!y.flips.has(v))f.add(v)}}
+       else if(!y.base){for(let v of y.flips){B.pay();if(!x.flips.has(v))f.add(v)}}
+       else{for(let v of x.flips){B.pay();f.add(v)}for(let v of y.flips){B.pay();f.add(v)}}
+       z={base,flips:f};
+      }
      }
      cache.set(id,z);
     }
