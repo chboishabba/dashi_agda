@@ -271,3 +271,13 @@ Run node scripts/check_loewner_intersectional_e8.cjs.
    admission, information scope, and numerical conditioning boundaries.
 No CI or ESD modifications. Full analytic, native, or cross-PR kernel
 closure is not claimed.
+
+### Additional local replay, same tranche
+
+Independently executed a materially equivalent Python/SymPy reference in the
+local container: radial derivative and coefficient identities, 74 cyclotomic
+moments, all six chordal fixtures, all 289 directional states with three
+contractions and strict antipodal collision PASS. The remote script bytes were
+not checked out. Agda executable absent. This supersedes the earlier
+'not independently verified in this tranche' note for the equivalent Python
+reference only.
