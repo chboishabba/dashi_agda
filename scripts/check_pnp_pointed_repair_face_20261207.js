@@ -81,11 +81,62 @@ function pointedRepairFace(K){
    ck(BigInt(gain)===after.numerator,"original synthesis gain");
    return {trits:a,vertex,gain};
   }
+  // Only the incidence of the chosen coordinate changes a row.
+  // Histogram counts preserve every original occurrence. All operations
+  // below are charged logical Work, not a certified bit-cost model.
+  function selectIndexed(trits,k,B){
+   let a=trits.slice(),{m,rows}=face(a,B);
+   ck(Number.isSafeInteger(k)&&k>=0&&k<=m,"invalid completion cardinality");
+   let before=evaluate(a,k,B),remaining=k;
+   let counts=Array(d+1).fill(0),post=Array.from({length:d},()=>[]),live=rows.map(r=>!r.hit),sizes=rows.map(r=>r.neutral.length);
+   B.pay(1+3*d+2*rows.length);
+   rows.forEach((r,j)=>{B.pay();if(live[j]){counts[sizes[j]]++;for(let i of r.neutral){B.pay(1+d);post[i].push(j)}}});
+   // Pascal column recurrence, exact for all n including n<k.
+   function column(m,k){
+    let out=Array(m+1).fill(0n);B.pay(1+m);
+    if(k>m||k<0)return out;
+    out[k]=1n;
+    for(let j=k+1;j<=m;j++){B.pay(1+d);out[j]=out[j-1]*BigInt(j)/BigInt(j-k)}
+    return out;
+   }
+   for(let i=0;i<d;i++)if(a[i]===0){
+    B.pay(1+d);
+    let selected=remaining===m;
+    if(remaining>0&&remaining<m){
+     let inc=Array(m+1).fill(0);B.pay(m+1);
+     for(let j of post[i]){B.pay();if(live[j])inc[sizes[j]]++}
+     let no=column(m-1,remaining),yes=column(m-1,remaining-1);
+     let mn=0n,my=0n;
+     for(let r=0;r<=m;r++){
+      B.pay(1+d);
+      ck(inc[r]<=counts[r],"incidence histogram");
+      let outside=BigInt(counts[r]-inc[r]),inside=BigInt(inc[r]);
+      if(r<m){mn+=outside*no[m-1-r];my+=outside*yes[m-1-r]}
+      if(r>0)mn+=inside*no[m-r];
+     }
+     B.pay(1+d*d);selected=my*no[m-1]<=mn*yes[m-1];
+    }
+    a[i]=selected?1:-1;
+    if(selected)remaining--;
+    for(let j of post[i]){B.pay();if(live[j]){
+     counts[sizes[j]]--;ck(sizes[j]>0,"neutral support debt");
+     if(selected)live[j]=false;
+     else{sizes[j]--;counts[sizes[j]]++}
+    }}
+    m--;
+   }
+   ck(remaining===0&&m===0,"indexed cardinality debt");
+   let after=evaluate(a,0,B);ck(after.numerator*before.denominator>=before.numerator,"indexed expectation regression");
+   let vertex=x;for(let i=0;i<d;i++){B.pay(1+n);if(a[i]===1)vertex^=masks[i]}
+   let gain=0;for(let c of F){B.pay(1+c.length*(n+1));let old=K.valid([c],x),now=K.valid([c],vertex);ck(!old||now,"retained clause broke");gain+=Number(!old&&now)}
+   ck(BigInt(gain)===after.numerator,"indexed original synthesis gain");
+   return {trits:a,vertex,gain};
+  }
   // Bind immutable copies of the actual source/masks at admission:
   // callers cannot mutate the verification source after admission.
   F=F.map(c=>c.slice());masks=masks.slice();
   B.pay(1+d+F.reduce((s,c)=>s+1+c.length,0));
-  return {dimension:d,evaluate,walsh,select};
+  return {dimension:d,evaluate,walsh,select,selectIndexed};
  }
  function campaign(){
   let seed=913369,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n;
@@ -109,7 +160,7 @@ function pointedRepairFace(K){
     for(let k=0;k<=m;k++){
      let ss=verts.filter(S=>Z.filter(i=>S>>i&1).length===k),g=ss.map(gain),v=A.evaluate(trits,k,B);
      ck(v.completions===BigInt(ss.length)&&v.numerator===BigInt(g.reduce((a,b)=>a+b,0))&&v.lower<=Math.min(...g)&&v.upper>=Math.max(...g),"slice exact");slices++;
-     let a=A.select(trits,k,B);ck(a.gain>=v.lower&&a.trits.filter((t,i)=>trits[i]===0&&t===1).length===k,"synthesis slice");syntheses++;
+     let a=A.select(trits,k,B);ck(a.gain>=v.lower&&a.trits.filter((t,i)=>trits[i]===0&&t===1).length===k,"synthesis slice");let b=A.selectIndexed(trits,k,B);ck(a.vertex===b.vertex&&a.gain===b.gain,"indexed synthesis differential");syntheses++;
     }
     for(let J=0;J<1<<m;J++){
      let I=Z.filter((_,j)=>J>>j&1),w=A.walsh(trits,I,B);
@@ -123,11 +174,11 @@ function pointedRepairFace(K){
   // support occurrences, exact fixed-budget completion and readback.
   let n=96,F=Array.from({length:n},(_,i)=>[i+1,(i+1)%n+1]),B=new K.Work(100000000);
   let A=admit(n,F,0n,(1n<<BigInt(n))-1n,Array.from({length:n},(_,i)=>bit(i)),B),trits=Array(n).fill(0);
-  let v=A.evaluate(trits,24,B),w=A.select(trits,24,B);
+  let v=A.evaluate(trits,24,B),b0=new K.Work(100000000),b1=new K.Work(100000000),w=A.select(trits,24,b0),w1=A.selectIndexed(trits,24,b1);ck(w.vertex===w1.vertex&&w.gain===w1.gain,"wide indexed differential");
   ck(BigInt(w.gain)*v.denominator>=v.numerator,"wide synthesis");
   let rejected=false;try{admit(2,[[1,2]],1n,2n,[1n,2n],new K.Work(10000))}catch(e){rejected=String(e).includes("unsafe")}
   ck(rejected,"unsafe refusal");
-  return {cases,unsafe,duplicates,faces,slices,walshChecks,syntheses,wide:{axes:n,budget:24,gain:w.gain,expectedNumerator:String(v.numerator),expectedDenominator:String(v.denominator),work:B.cap-B.left},rejected};
+  return {cases,unsafe,duplicates,faces,slices,walshChecks,syntheses,wide:{axes:n,budget:24,gain:w.gain,expectedNumerator:String(v.numerator),expectedDenominator:String(v.denominator),work:B.cap-B.left,baselineSelectionWork:b0.cap-b0.left,indexedSelectionWork:b1.cap-b1.left},rejected};
  }
  return {admit,campaign};
 }
