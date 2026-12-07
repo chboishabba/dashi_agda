@@ -231,6 +231,33 @@ function replayIngress(n,input,z,B){
    function ev(a){B.pay(1+words);let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];if(q){const left=ev(q[0]);cache.set(id,left===0n?0n:left&ev(q[1]))}else cache.set(id,leaves.get(id-1)??0n)}let z=cache.get(id);return a>0?z:full^z}
    return ev(root);
   }
+  // On singleton seeds an arbitrary signed gate has a baseline value
+  // at the zero mask and a set of variables whose toggle changes it.
+  // Keep this exact consumer quotient; never use it for multi-bit masks.
+  function singletonSparse(root,seeds){
+   B.pay(1+seeds.length);let wanted=new Set(seeds);
+   for(let v of wanted){B.pay();ck(Number.isSafeInteger(v)&&v>=1&&v<=n,'singleton seed')}
+   const cache=new Map([[1,{base:false,flips:new Set()}]]);
+   function ev(a){
+    B.pay();let id=Math.abs(a),z=cache.get(id);
+    if(!z){
+     let q=nodes[id];
+     if(!q){z={base:false,flips:new Set(wanted.has(id-1)?[id-1]:[])};B.pay()}
+     else{
+      let x=ev(q[0]),y=ev(q[1]),base=x.base&&y.base,f=new Set();
+      // Both inputs differ from their baseline only on this union.
+      for(let v of x.flips){B.pay();if((!x.base&&(y.base!==y.flips.has(v)))!==base)f.add(v)}
+      for(let v of y.flips){B.pay();if(!x.flips.has(v)&&(x.base&&!y.base)!==base)f.add(v)}
+      z={base,flips:f};
+     }
+     cache.set(id,z);
+    }
+    return a>0?z:{base:!z.base,flips:z.flips};
+   }
+   let z=ev(root),out=0n,words=Math.max(1,Math.ceil(seeds.length/32));
+   for(let i=0;i<seeds.length;i++){B.pay(1+words);if(z.base!==z.flips.has(seeds[i]))out|=1n<<BigInt(i)}
+   return out;
+  }
   function reopen(z,x){
    ck(z.factors.every(evaluator(x)),'retained factor witness');
    for(let i=z.trace.length-1;i>=0;i--){let {v,lo,hi}=z.trace[i],ev=evaluator(x);
@@ -243,7 +270,7 @@ function replayIngress(n,input,z,B){
     else{let u=lit(q[0]),v=lit(q[1]);z=++nv;B.pay(10);F.push([-z,u],[-z,v],[z,-u,-v])}map.set(id,z)}return a>0?z:-z}
    let roots=factors.map(lit);return {F,nv,roots}
   }
-  return {nodes,support,and,or,all,any,project,evaluator,singletonBatch,reopen,emit}
+  return {nodes,support,and,or,all,any,project,evaluator,singletonBatch,singletonSparse,reopen,emit}
  }
  function factorProjectionSolve(n,input,cap){
   let B=new Work(cap);
