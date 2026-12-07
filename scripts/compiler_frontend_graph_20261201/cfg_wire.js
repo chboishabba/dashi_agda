@@ -27,8 +27,7 @@ function wire(g,input){
  const t=[-1,1];
  function put(n){let d=[];while(n){let r=n%3;if(r===2)r=-1;d.push(r);n=(n-r)/3}for(const _ of d)t.push(1);t.push(0,...d);need(t.length<=1000000,"wire trits")}
  put(g.rows.length);put(g.registers);put(g.memory);put(g.entry);
- const regs=Array(g.registers).fill(0);
- input.forEach((x,i)=>{regs[i+1]=nat(x,255)});
+ const regs=Array(g.registers).fill(0);input.forEach((x,i)=>{regs[i+1]=nat(x,255)});
  regs.forEach(put);for(let i=0;i<g.memory;i++)put(0);
  function edge(e){put(e.target);put(e.phi.length);for(const p of e.phi){put(p[0]);put(p[1])}}
  for(const r of g.rows){put(ops[r.op]);put(r.dst);put(r.a);put(r.b);put(r.literal);edge(r.yes);edge(r.no)}
