@@ -112,9 +112,9 @@ function motifs(){
  // All free coordinates are nonzero because they are actual source columns.
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
-  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0;
+  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0;
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
-  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,...extra});
+  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,...extra});
   try{
    if(BigInt(m+1)*BigInt(H.length+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"cells"});
    pay(1+H.length*(m+1));ck(H.every(a=>Array.isArray(a)&&a.length===m&&a.every(v=>[0,1,2].includes(v))),"source rows");
@@ -154,10 +154,20 @@ function motifs(){
     // Global negation acts freely on each nonempty independent component.
     // Fix the first sign, count the half, and multiply by two.
     const inc=new Map(vars.map(i=>[i,0]));for(let a of rows)for(let [i] of a){pay(1);inc.set(i,inc.get(i)+1)}
-    pay(1+vars.length*vars.length);vars.sort((a,b)=>inc.get(b)-inc.get(a)||a-b);
-    let pos=new Map(vars.map((i,j)=>[i,j])),touch=vars.map(()=>[]),last=[];
-    for(let a of rows){let k=last.length;last.push(Math.max(...a.map(([i])=>pos.get(i))));for(let [i,v] of a){pay(1);touch[pos.get(i)].push([k,v])}}
-    const live=vars.map((_,j)=>{pay(rows.length+1);return last.map((v,k)=>v>=j?k:-1).filter(k=>k>=0)});
+    // Compare source order and degree order by the actual crossing
+    // residual inventory. Unstarted rows have fixed zero sum.
+    pay(1+2*vars.length*vars.length);
+    const orders=[vars.slice().sort((a,b)=>a-b),vars.slice().sort((a,b)=>inc.get(b)-inc.get(a)||a-b)];
+    function plan(order){
+     const p=new Map(order.map((i,j)=>[i,j])),first=[],last=[];
+     for(let a of rows){let lo=order.length,hi=-1;for(let [i] of a){pay(1);let j=p.get(i);lo=Math.min(lo,j);hi=Math.max(hi,j)}first.push(lo);last.push(hi)}
+     const live=order.map((_,j)=>{pay(1+rows.length);return last.map((v,k)=>first[k]<j&&v>=j?k:-1).filter(k=>k>=0)});
+     return {order,first,last,live,width:live.reduce((s,a)=>Math.max(s,a.length),0),volume:live.reduce((s,a)=>s+a.length,0)};
+    }
+    const plans=orders.map(plan),best=plans.reduce((a,b)=>b.width<a.width||b.width===a.width&&b.volume<a.volume?b:a);
+    vars=best.order;frontier=Math.max(frontier,best.width);
+    let pos=new Map(vars.map((i,j)=>[i,j])),touch=vars.map(()=>[]),last=best.last,live=best.live;
+    for(let k=0;k<rows.length;k++)for(let [i,v] of rows[k]){pay(1);touch[pos.get(i)].push([k,v])}
     let memo=new Map(),sums=Array(rows.length).fill(0);
     function search(j){
      pay(1);if(j===vars.length){leaves++;return {N:1n,word:[]}}
@@ -224,9 +234,17 @@ function motifs(){
    let m=2*d-1,H=Array.from({length:d-1},(_,i)=>Array.from({length:m},(_,j)=>j===i||j===i+1?1:j===d+i?2:0));
    let q=fullSupportPrimal(H,m,caps);ck(q.count==="2"&&q.merges===d-1,"signed collapse");forced.push({d,...q,word:undefined})
   }
+  let interacting=[];for(let d of [4,8,16,32,64,128]){
+   let r=d-2,m=d+r,H=Array.from({length:r},(_,i)=>Array.from({length:m},(_,j)=>j===i?2:j>=r+i&&j<=r+i+2?1:0));
+   let q=fullSupportPrimal(H,m,caps),a=0n,b=1n;for(let i=0;i<d+1;i++)[a,b]=[b,a+b];
+   ck(q.count===String(2n*a)&&q.frontier<=2,"NAE path exact");
+   interacting.push({d,...q,word:undefined})
+  }
+  let contrad=fullSupportPrimal([[1,0,2,2],[0,1,2,1]],4,caps);ck(contrad.status==="EMPTY","opposite signed constraint");
+  let duplicate=fullSupportPrimal([[1,0,2,2],[0,1,1,1]],4,caps);ck(duplicate.count==="2"&&duplicate.duplicates>0,"projective duplicate");
   let independent=fullSupportPrimal([],64,caps);ck(independent.count===String(2n**64n)&&independent.components===64,"independent factorization");
   for(let k of ["cells","algebra","work"]){let z=fullSupportPrimal([[1,1,2]],3,{...caps,[k]:0});ck(z.status==="UNKNOWN","refusal "+k)}
-  return {cases,points,positive,negative,codeCases,work,algebra,merges,hits,maxComponent,comparison,Golay:G,chain,forced,independent:{...independent,word:undefined},refusals:3,status:"PASS"}
+  return {cases,points,positive,negative,codeCases,work,algebra,merges,hits,maxComponent,comparison,Golay:G,chain,forced,interacting,contrad,duplicate,independent:{...independent,word:undefined},refusals:3,status:"PASS"}
  }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
