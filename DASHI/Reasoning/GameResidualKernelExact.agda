@@ -153,3 +153,74 @@ goPointReopen whiteCaptured = refl
 goBoardPointReopen : ∀ {Point : Set} (d : Point → GoPointDelta) (p : Point) →
   goUndoCell (goUndoTag (d p)) (goAfter (d p)) ≡ goBefore (d p)
 goBoardPointReopen d p = goPointReopen (d p)
+
+
+------------------------------------------------------------------------
+-- Chronology versus search observation: exact pointwise count transport.
+-- Equality of the actual Rust canonical count vectors and correspondence
+-- to legal chess transitions remains an independent executable weld.
+
+incrementIf : Bool → Nat → Nat
+incrementIf false n = n
+incrementIf true n = suc n
+
+countStep : ∀ {Key : Set} → (Key → Key → Bool) →
+  (Key → Nat) → Key → Key → Nat
+countStep eq counts next probe = incrementIf (eq next probe) (counts probe)
+
+countStepCong :
+  ∀ {Key : Set} (eq : Key → Key → Bool)
+  (a b : Key → Nat) (next : Key) →
+  ((probe : Key) → a probe ≡ b probe) →
+  (probe : Key) → countStep eq a next probe ≡ countStep eq b next probe
+countStepCong eq a b next same probe =
+  cong (incrementIf (eq next probe)) (same probe)
+
+halfmoveStep : Bool → Nat → Nat
+halfmoveStep false n = suc n
+halfmoveStep true n = 0
+
+halfmoveStepCong : (reset : Bool) (a b : Nat) →
+  a ≡ b → halfmoveStep reset a ≡ halfmoveStep reset b
+halfmoveStepCong reset a b same = cong (halfmoveStep reset) same
+
+-- Same placement but different repetition multiplicities: draw claim
+-- differs. Abstract fixture only, not a proof of legal reachability.
+data RepetitionFixture : Set where firstOccurrence thirdOccurrence : RepetitionFixture
+data RepetitionQuery : Set where claimQuery : RepetitionQuery
+
+repetitionPlacement : RepetitionFixture → Placement
+repetitionPlacement _ = samePlacement
+
+repetitionAnswer : RepetitionQuery → RepetitionFixture → Bool
+repetitionAnswer claimQuery firstOccurrence = false
+repetitionAnswer claimQuery thirdOccurrence = true
+
+repetitionSemantics : Q.QuerySemantics RepetitionFixture RepetitionQuery Bool
+repetitionSemantics = Q.querySemantics repetitionAnswer
+
+repetitionPlacementDefect :
+  Q.QueryAdequacyDefect repetitionPlacement repetitionSemantics claimQuery
+repetitionPlacementDefect = Q.queryAdequacyDefect
+  {project = repetitionPlacement} {semantics = repetitionSemantics} {query = claimQuery}
+  firstOccurrence thirdOccurrence refl (λ ())
+
+repetitionPlacementCannotDecideClaim :
+  Q.AdequateFor repetitionPlacement repetitionSemantics claimQuery → ⊥
+repetitionPlacementCannotDecideClaim = Q.queryAdequacyDefectBlocksFactorisation
+  {project = repetitionPlacement} {semantics = repetitionSemantics} {query = claimQuery}
+  repetitionPlacementDefect
+
+-- Frame channels: a proof of unchanged placement alone cannot establish
+-- unchanged metadata; neither is the metadata channel a substitute for placement.
+record FrameObservation (Spatial Metadata : Set) : Set where
+  constructor frameObservation
+  field
+    spatial : Spatial
+    metadata : Metadata
+
+frameObservationCong :
+  ∀ {Spatial Metadata : Set} (a b : Spatial) (m n : Metadata) →
+  a ≡ b → m ≡ n →
+  frameObservation a m ≡ frameObservation b n
+frameObservationCong a b m n refl refl = refl
