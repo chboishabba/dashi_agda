@@ -65,6 +65,11 @@ function cubeAcquire(m,rows,caps,P,K){
  }catch(e){if(e!==stop)throw e;return done("UNKNOWN")}
 }
 
+// Original signed-CNF adapter: do not duplicate source conversion or final replay.
+function cubeSource(S,caps,P,K){
+ return P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>cubeAcquire(n,R,c,P,K)})
+}
+
 function campaign(P,K){
  const ck=(b,s)=>{if(!b)throw Error(s)},mod=x=>(x%3+3)%3,caps={work:10000000,cells:1000000,width:10,goal:"witness"};
  let seed=369106,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n),cases=0,points=0,blocks=0,cnfs=0;
@@ -77,14 +82,17 @@ function campaign(P,K){
  }
  // Use the original §105 Boolean adapter; the callback is the new recursive receiver.
  const C=Array.from({length:8},(_,i)=>[1,2,3].map((a,j)=>(i>>j&1)?-a:a));
- for(let mask=0;mask<256;mask++){let F=C.filter((_,i)=>mask>>i&1),S=K.compile(3,F),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;let q=P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>cubeAcquire(n,R,c,P,K)});ck(q.status===(yes?"WITNESS":"EMPTY"),"original CNF");cnfs++}
+ for(let mask=0;mask<256;mask++){let F=C.filter((_,i)=>mask>>i&1),S=K.compile(3,F),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;let q=cubeSource(S,caps,P,K);ck(q.status===(yes?"WITNESS":"EMPTY"),"original CNF");cnfs++}
  let family=[];
  for(let t of [1,2,4,8,16]){
   // Disjoint rank-three cubes coupled by an invertible dense row shear.
   // No two original columns proportional; the whole source has rank 3t.
   let r=3*t,m=6*t,H=Array.from({length:r},(_,i)=>Array.from({length:m},(_,j)=>Math.floor(i/3)===Math.floor(j/6)?fixture[i%3][j%6]:0));
   for(let i=1;i<r;i++)H[i]=H[i].map((v,j)=>mod(v+H[i-1][j]));
-  let q=cubeAcquire(m,rows(H),{...caps,width:0},P,K);ck(q.status==="WITNESS"&&q.blocks===t,"coupled distinct cube");family.push({t,m,blocks:q.blocks,work:q.work,cells:q.cells})
+  let q=cubeAcquire(m,rows(H),{...caps,width:0},P,K);
+  let old=P.projectiveAcquire(m,rows(H),{...caps,width:0},K.hyperfabricAcquire);
+  ck(old.status==="UNKNOWN"&&q.status==="WITNESS"&&q.blocks===t,"coupled distinct cube");
+  family.push({t,m,blocks:q.blocks,work:q.work,cells:q.cells,old:old.status})
  }
  // Rediscovery: after the repeated e1 directions disappear, e2 and e1+e2 coalesce.
  let R=rows([[1,1,0,1,0],[0,0,1,1,0],[0,0,0,0,1]]);
@@ -100,5 +108,5 @@ function campaign(P,K){
  for(let k of ["work","cells"])ck(cubeAcquire(6,rows(fixture),{...caps,[k]:0},P,K).status==="UNKNOWN","cap");
  return {cases,points,cnfs,blocks,signOrientations:64,rediscoveryRounds:t2.projectiveRounds,family};
 }
-module.exports={cubeAcquire,campaign};
+module.exports={cubeAcquire,cubeSource,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js')),null,2));
