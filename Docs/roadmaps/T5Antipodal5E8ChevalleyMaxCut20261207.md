@@ -468,3 +468,6 @@ Recovery-first: exact coefficient owners are the existing T5E8ComplexEigen.lean 
 - Native kernel acceptance and elaboration cost remain outstanding, including all earlier composition and phase modules. No theorem promotion solely from the audit.
 
 Remaining cut: use the already-owned sourceChart and sourceTwiceInflation to weld these native projectors to literal Table-I physical/internal coordinates, including a positive-definite metric realization (native positivity of each trace weight and conjugate phase relation), rank-four real image, and source Voronoi projection/window membership with actual finite inequalities and boundary policy. Then source-native H4/Elser–Sloane model-set completeness and cross-kernel convergence mirror. Do not replace the original window by an arbitrary H4 hull.
+
+## Native metric certificate correction and split trace
+Literal list audit found nondefinitional trailing-zero mismatch in generated metric and power certificates. Corrected quotient padding and corresponding original readback; all 320 exact lists now agree. See Docs/proofs/E8NativeMetricProjection20261207.md and receipt. Parallel normalized two-sided inverse and original readback recovered. Strict weight bounds and scaled golden projector trace identities derived; native order and literal projection acceptance separate.

@@ -33,12 +33,12 @@ zeroRead z (suc n) =
   ≈C-trans (addCongruent (≈C-refl zeroC) (≈C-trans (mulCongruent (≈C-refl z) (zeroRead z n)) (A.mulZeroR z)))
     (A.addZeroL zeroC)
 
-paddedPower : ∀ z n → A.eval (P.addP (P.monomial n Q.oneC) D.zero9) z ≈C powC z n
+paddedPower : ∀ z n → A.eval (P.addP (P.monomial n Q.oneC) D.zero31) z ≈C powC z n
 paddedPower z n =
-  ≈C-trans (A.evalAdd (P.monomial n Q.oneC) D.zero9 z)
+  ≈C-trans (A.evalAdd (P.monomial n Q.oneC) D.zero31 z)
     (≈C-trans (addCongruent
       (≈C-trans (A.evalMonomial n Q.oneC z) (A.mulOneR (powC z n)))
-      (zeroRead z 9)) (A.addZeroR (powC z n)))
+      (zeroRead z 31)) (A.addZeroR (powC z n)))
 
 entryRead : ∀ z → A.eval Modes.phi30 z ≈C zeroC → ∀ i j →
   M.evaluate z D.forward i j ≈C powC z (D.residue i j)
