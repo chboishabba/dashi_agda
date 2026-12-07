@@ -1,6 +1,7 @@
 // Actual capture gate: consume the source-bound runtime log, not a
 // hand-written graph or a function-name guessed relocation.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const Coordinates=require("./bodyref_coordinates");
 const {parse}=require("./extract_runtime_blaze"),{link}=require("./link_kept_calls"),C=require("./cfg_wire");
 const [native,capture,out]=process.argv.slice(2);assert(native&&capture&&out);
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
@@ -18,10 +19,11 @@ const profiles=[
 assert.equal(profiles.length,1,"unknown exact linked fixture");const profile=profiles[0];
 const log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
 assert.equal(fs.readFileSync(path.join(capture,"exit-status"),"utf8").trim(),"0");
-const parsed=parse(log,source,{requireKeys:true});
+const parsed=parse(log,source,{requireKeys:true,requireTables:true});
 const records=parsed.records.filter(x=>x.rung==="hf-u8").map(x=>({rung:x.rung,name:x.name,itemKey:x.itemKey,body:x.text.toString("utf8"),table:x.table.toString("utf8")}));
 const roots=records.filter(x=>x.name.split("::").at(-1)==="hf_linked");assert.equal(roots.length,1);
-const g=link(records,roots[0].itemKey);assert.equal(g.functions.length,3);
+const g=link(records,roots[0].itemKey);
+for(const f of g.functions){const raw=parsed.records.find(x=>x.rung==="hf-u8"&&x.itemKey===f.key);Coordinates.crossCheck(Coordinates.parse(raw.coordinates.toString("utf8")),raw.text.toString("utf8"));}assert.equal(g.functions.length,3);
 assert.equal(g.rows.filter(x=>x.op==="call").length,4); // wrapper + three actual sites
 assert.equal(g.args,profile.arity);
 if(profile.name!=="identity")assert(g.rows.some(r=>r.op==="branchZero"),"actual branch absent");
