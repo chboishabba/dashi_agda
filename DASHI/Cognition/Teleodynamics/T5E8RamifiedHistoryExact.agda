@@ -379,3 +379,86 @@ uCarry (v8 a b c d e f g h) = v4Cong
 
 originalResidueSquare : (x : Lattice) → residue4 (originalU x) ≡ residue4 (quotientQ (secondCoordinates (smith x)))
 originalResidueSquare x = trans (cong residue4 (uCarry x)) (residue4Carry (quotientQ (secondCoordinates (smith x))) (carryK x))
+
+------------------------------------------------------------------------
+-- Identify the history witness with the original additive ideal D^n L.
+------------------------------------------------------------------------
+addZ : Lattice → Lattice → Lattice
+addZ (v8 a b c d e f g h) (v8 i j k l m n o p) =
+  v8 (a + i) (b + j) (c + k) (d + l) (e + m) (f + n) (g + o) (h + p)
+
+smithAdd0 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → ((a + i) + ((-[1+ 0 ]) * (f + n))) ≡ ((a + ((-[1+ 0 ]) * f)) + (i + ((-[1+ 0 ]) * n)))
+smithAdd0 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → ((a :+ i) :+ (con (-[1+ 0 ]) :* (f :+ n))) := ((a :+ (con (-[1+ 0 ]) :* f)) :+ (i :+ (con (-[1+ 0 ]) :* n)))) refl a b c d e f g h i j k l m n o p
+
+smithAdd1 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → (((a + i) + ((-[1+ 1 ]) * (f + n))) + (g + o)) ≡ (((a + ((-[1+ 1 ]) * f)) + g) + ((i + ((-[1+ 1 ]) * n)) + o))
+smithAdd1 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → (((a :+ i) :+ (con (-[1+ 1 ]) :* (f :+ n))) :+ (g :+ o)) := (((a :+ (con (-[1+ 1 ]) :* f)) :+ g) :+ ((i :+ (con (-[1+ 1 ]) :* n)) :+ o))) refl a b c d e f g h i j k l m n o p
+
+smithAdd2 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → (((b + j) + ((-[1+ 0 ]) * (g + o))) + ((-[1+ 0 ]) * (h + p))) ≡ (((b + ((-[1+ 0 ]) * g)) + ((-[1+ 0 ]) * h)) + ((j + ((-[1+ 0 ]) * o)) + ((-[1+ 0 ]) * p)))
+smithAdd2 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → (((b :+ j) :+ (con (-[1+ 0 ]) :* (g :+ o))) :+ (con (-[1+ 0 ]) :* (h :+ p))) := (((b :+ (con (-[1+ 0 ]) :* g)) :+ (con (-[1+ 0 ]) :* h)) :+ ((j :+ (con (-[1+ 0 ]) :* o)) :+ (con (-[1+ 0 ]) :* p)))) refl a b c d e f g h i j k l m n o p
+
+smithAdd3 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → (((b + j) + ((-[1+ 1 ]) * (g + o))) + ((-[1+ 0 ]) * (h + p))) ≡ (((b + ((-[1+ 1 ]) * g)) + ((-[1+ 0 ]) * h)) + ((j + ((-[1+ 1 ]) * o)) + ((-[1+ 0 ]) * p)))
+smithAdd3 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → (((b :+ j) :+ (con (-[1+ 1 ]) :* (g :+ o))) :+ (con (-[1+ 0 ]) :* (h :+ p))) := (((b :+ (con (-[1+ 1 ]) :* g)) :+ (con (-[1+ 0 ]) :* h)) :+ ((j :+ (con (-[1+ 1 ]) :* o)) :+ (con (-[1+ 0 ]) :* p)))) refl a b c d e f g h i j k l m n o p
+
+smithAdd4 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → (((c + k) + ((-[1+ 0 ]) * (e + m))) + ((-[1+ 0 ]) * (h + p))) ≡ (((c + ((-[1+ 0 ]) * e)) + ((-[1+ 0 ]) * h)) + ((k + ((-[1+ 0 ]) * m)) + ((-[1+ 0 ]) * p)))
+smithAdd4 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → (((c :+ k) :+ (con (-[1+ 0 ]) :* (e :+ m))) :+ (con (-[1+ 0 ]) :* (h :+ p))) := (((c :+ (con (-[1+ 0 ]) :* e)) :+ (con (-[1+ 0 ]) :* h)) :+ ((k :+ (con (-[1+ 0 ]) :* m)) :+ (con (-[1+ 0 ]) :* p)))) refl a b c d e f g h i j k l m n o p
+
+smithAdd5 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → ((((c + k) + ((-[1+ 1 ]) * (e + m))) + (f + n)) + ((-[1+ 0 ]) * (h + p))) ≡ ((((c + ((-[1+ 1 ]) * e)) + f) + ((-[1+ 0 ]) * h)) + (((k + ((-[1+ 1 ]) * m)) + n) + ((-[1+ 0 ]) * p)))
+smithAdd5 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → ((((c :+ k) :+ (con (-[1+ 1 ]) :* (e :+ m))) :+ (f :+ n)) :+ (con (-[1+ 0 ]) :* (h :+ p))) := ((((c :+ (con (-[1+ 1 ]) :* e)) :+ f) :+ (con (-[1+ 0 ]) :* h)) :+ (((k :+ (con (-[1+ 1 ]) :* m)) :+ n) :+ (con (-[1+ 0 ]) :* p)))) refl a b c d e f g h i j k l m n o p
+
+smithAdd6 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → (((d + l) + ((-[1+ 0 ]) * (e + m))) + ((-[1+ 0 ]) * (g + o))) ≡ (((d + ((-[1+ 0 ]) * e)) + ((-[1+ 0 ]) * g)) + ((l + ((-[1+ 0 ]) * m)) + ((-[1+ 0 ]) * o)))
+smithAdd6 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → (((d :+ l) :+ (con (-[1+ 0 ]) :* (e :+ m))) :+ (con (-[1+ 0 ]) :* (g :+ o))) := (((d :+ (con (-[1+ 0 ]) :* e)) :+ (con (-[1+ 0 ]) :* g)) :+ ((l :+ (con (-[1+ 0 ]) :* m)) :+ (con (-[1+ 0 ]) :* o)))) refl a b c d e f g h i j k l m n o p
+
+smithAdd7 : ∀ (a b c d e f g h i j k l m n o p : ℤ) → ((((d + l) + ((-[1+ 1 ]) * (e + m))) + ((-[1+ 0 ]) * (g + o))) + (h + p)) ≡ ((((d + ((-[1+ 1 ]) * e)) + ((-[1+ 0 ]) * g)) + h) + (((l + ((-[1+ 1 ]) * m)) + ((-[1+ 0 ]) * o)) + p))
+smithAdd7 a b c d e f g h i j k l m n o p = solve 16 (λ a b c d e f g h i j k l m n o p → ((((d :+ l) :+ (con (-[1+ 1 ]) :* (e :+ m))) :+ (con (-[1+ 0 ]) :* (g :+ o))) :+ (h :+ p)) := ((((d :+ (con (-[1+ 1 ]) :* e)) :+ (con (-[1+ 0 ]) :* g)) :+ h) :+ (((l :+ (con (-[1+ 1 ]) :* m)) :+ (con (-[1+ 0 ]) :* o)) :+ p))) refl a b c d e f g h i j k l m n o p
+
+smithAdd : (x y : Lattice) → smith (addZ x y) ≡ addZ (smith x) (smith y)
+smithAdd (v8 a b c d e f g h) (v8 i j k l m n o p) = v8Cong
+  (smithAdd0 a b c d e f g h i j k l m n o p)
+  (smithAdd1 a b c d e f g h i j k l m n o p)
+  (smithAdd2 a b c d e f g h i j k l m n o p)
+  (smithAdd3 a b c d e f g h i j k l m n o p)
+  (smithAdd4 a b c d e f g h i j k l m n o p)
+  (smithAdd5 a b c d e f g h i j k l m n o p)
+  (smithAdd6 a b c d e f g h i j k l m n o p)
+  (smithAdd7 a b c d e f g h i j k l m n o p)
+
+splitAdd : (x y : Lattice) → split4 (addZ x y) ≡ zip4 R.add (split4 x) (split4 y)
+splitAdd (v8 a b c d e f g h) (v8 i j k l m n o p) = refl
+
+pairAdd : (x y : Lattice) → toPairs (addZ x y) ≡ zip4 R.add (toPairs x) (toPairs y)
+pairAdd x y = trans (cong split4 (smithAdd x y)) (splitAdd (smith x) (smith y))
+
+powerD : Nat → Lattice → Lattice
+powerD zero x = x
+powerD (suc n) x = E.refineZ (powerD n x)
+
+powerZero4 : (p : Four R.Pair) → map4 (R.power zero) p ≡ p
+powerZero4 (four a b c d) = refl
+
+powerStep4 : ∀ n p → map4 R.lam (map4 (R.power n) p) ≡ map4 (R.power (suc n)) p
+powerStep4 n (four a b c d) = refl
+
+powerPairs : ∀ n x → toPairs (powerD n x) ≡ map4 (R.power n) (toPairs x)
+powerPairs zero x = sym (powerZero4 (toPairs x))
+powerPairs (suc n) x = trans (refinePairs (powerD n x))
+  (trans (cong (map4 R.lam) (powerPairs n x)) (powerStep4 n (toPairs x)))
+
+shiftIsOriginalIdeal : ∀ n x q → Shift n x q ≡ addZ x (powerD n (fromPairs q))
+shiftIsOriginalIdeal n x q = trans
+  (cong fromPairs (cong (zip4 R.add (toPairs x))
+    (sym (trans (powerPairs n (fromPairs q))
+      (cong (map4 (R.power n)) (pairRight q))))))
+  (trans (cong fromPairs (sym (pairAdd x (powerD n (fromPairs q)))))
+    (pairLeft (addZ x (powerD n (fromPairs q)))))
+
+originalIdealInvariant : ∀ n x y → digits4 n (addZ x (powerD n y)) ≡ digits4 n x
+originalIdealInvariant n x y = trans
+  (cong (digits4 n) (cong (λ z → addZ x (powerD n z)) (sym (pairLeft y))))
+  (trans (cong (digits4 n) (sym (shiftIsOriginalIdeal n x (toPairs y))))
+    (shiftInvariant n x (toPairs y)))
+
+originalIdealWitness : ∀ n x y → digits4 n x ≡ digits4 n y →
+  addZ x (powerD n (fromPairs (tailWitness n x y))) ≡ y
+originalIdealWitness n x y eq = trans
+  (sym (shiftIsOriginalIdeal n x (tailWitness n x y)))
+  (equalDigitsGiveShift n x y eq)
