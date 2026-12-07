@@ -134,3 +134,38 @@ record IndexedCube (K : Set) : Set₁ where
     cubeAt : K → Cube
     facesAt : (k : K) → Faces (cubeAt k)
     residualAt : (k : K) → ResidualFaces (cubeAt k) (facesAt k)
+
+
+------------------------------------------------------------------------
+-- Arbitrary length endpoint coherence on a common carrier.
+-- This is the homogeneous action specialization of higher cubes,
+-- not a replacement for the independently typed vertices above.
+-- A list permutation is a proof-bearing chain of adjacent swaps.
+module CommutingActions {Axis X : Set}
+  (act : Axis → X → X)
+  (commute : ∀ i j x → act j (act i x) ≡ act i (act j x)) where
+
+  open import Agda.Builtin.List using (List; []; _∷_)
+  import Data.List.Relation.Binary.Permutation.Propositional as Perm
+
+  replay : List Axis → X → X
+  replay [] x = x
+  replay (i ∷ is) x = replay is (act i x)
+
+  permutationEndpoint : ∀ {is js} → is Perm.↭ js →
+    (x : X) → replay is x ≡ replay js x
+  permutationEndpoint Perm.refl x = refl
+  permutationEndpoint (Perm.prep i p) x =
+    permutationEndpoint p (act i x)
+  permutationEndpoint (Perm.swap {ys = ys} i j p) x =
+    trans (permutationEndpoint p (act j (act i x)))
+      (cong (replay ys) (commute i j x))
+  permutationEndpoint (Perm.trans p q) x =
+    trans (permutationEndpoint p x) (permutationEndpoint q x)
+
+  -- Every observer of the same endpoint inherits the coherence;
+  -- this does not identify intermediate states or execution costs.
+  observedEndpoint : ∀ {Y : Set} (observe : X → Y) {is js} →
+    is Perm.↭ js → (x : X) →
+    observe (replay is x) ≡ observe (replay js x)
+  observedEndpoint observe p x = cong observe (permutationEndpoint p x)
