@@ -149,3 +149,5 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeBishopHermitianExact
 -- Literal original source projector receiver; kernel acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectorDataExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticOrderExact
