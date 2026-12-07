@@ -219,9 +219,19 @@ function pointedRepairFace(K){
   ck(rejected,"unsafe refusal");
   return {cases,unsafe,duplicates,faces,slices,walshChecks,syntheses,momentChecks,strictImprovement,wide:{axes:n,budget:24,gain:w.gain,expectedNumerator:String(v.numerator),expectedDenominator:String(v.denominator),work:B.cap-B.left,baselineSelectionWork:b0.cap-b0.left,indexedSelectionWork:b1.cap-b1.left},rejected};
  }
- return {admit,campaign};
+ function momentCohort(){
+  let seed=73591,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n,better=0,worse=0,equal=0,example=null;
+  for(let t=0;t<120;t++){
+   let n=8,F=Array.from({length:12+rnd(12)},()=>Array.from({length:1+rnd(4)},()=>1+rnd(n))),B=new K.Work(100000000),A=admit(n,F,0n,255n,Array.from({length:n},(_,i)=>1n<<BigInt(i)),B),trits=Array(n).fill(0),k=2+rnd(3),u=A.selectIndexed(trits,k,B),v=A.selectSizeBiased(trits,k,B),m=A.moments(trits,k,B);
+   ck(BigInt(v.gain)*m.first>=m.second,"cohort size-biased certificate");
+   if(v.gain>u.gain){better++;if(!example)example={F,k,baseline:u.gain,second:v.gain,first:String(m.first),secondMoment:String(m.second),den:String(m.denominator)}}
+   else if(v.gain<u.gain)worse++;else equal++;
+  }
+  return {better,worse,equal,example};
+ }
+ return {admit,campaign,momentCohort};
 }
 if(typeof module!=="undefined"){
  module.exports=pointedRepairFace;
- if(require.main===module)console.log(JSON.stringify(pointedRepairFace(require("./check_pnp_mixed_source_certificate_20261129.js")).campaign()));
+ if(require.main===module){const P=pointedRepairFace(require("./check_pnp_mixed_source_certificate_20261129.js"));console.log(JSON.stringify({...P.campaign(),cohort:P.momentCohort()}))}
 }
