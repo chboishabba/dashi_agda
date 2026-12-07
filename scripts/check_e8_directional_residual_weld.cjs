@@ -1,0 +1,77 @@
+// Johl Brown / DASHI: same-lattice receiver for PR #1567 directional residual arithmetic.
+// Prior art: Eisenstein integers, Basrak (2010), Golden/von Eitzen (2009),
+// Aliaga-Rojas, Landero-Sepulveda, Inostroza-Ponta arXiv:2512.05421.
+// Independent integer audit of their scoped directional observation, not new ring
+// semantics or a claim about Snowval's untranscribed original operations.
+function audit(source,coxeterAudit){
+ const c=coxeterAudit(source,true),ok=(x,m)=>{if(!x)throw Error(m)};
+ const key=x=>x.join(","),eq=(x,y)=>key(x)===key(y),mod=x=>((x%3)+3)%3;
+ const I=Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>+(i===j)));
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),vec=(a,v)=>a.map(r=>dot(r,v));
+ const neg=x=>x.map(a=>-a),add=(x,y)=>x.map((a,i)=>a+y[i]),sub=(x,y)=>add(x,neg(y));
+ const transpose=a=>a[0].map((_,j)=>a.map(r=>r[j])),mm=(a,b)=>a.map(r=>transpose(b).map(s=>dot(r,s)));
+ const readMat=name=>JSON.parse(source.match(new RegExp(name+" = np.array\\((\\[[\\s\\S]*?\\])\\s*,\\s*dtype=int\\)"))[1].replace(/,\s*\]/g,"]"));
+ const U=readMat("U"),R=readMat("R"), q=x=>vec(U,x).map(mod);
+ // Candidate inverse only: admission by TWO exact integer matrix products.
+ function invCandidate(m){let a=m.map((r,i)=>[...r,...I[i]]);
+  for(let j=0;j<8;j++){let k=a.findIndex((r,i)=>i>=j&&Math.abs(r[j])>1e-9);if(k<0)return null;[a[j],a[k]]=[a[k],a[j]];let d=a[j][j];a[j]=a[j].map(v=>v/d);for(let i=0;i<8;i++)if(i!==j){let v=a[i][j];a[i]=a[i].map((x,k)=>x-v*a[j][k])}}
+  let b=a.map(r=>r.slice(8).map(Math.round));return eq(mm(m,b).flat(),I.flat())&&eq(mm(b,m).flat(),I.flat())?b:null;
+ }
+ let basis=null, inverse=null, seeds=null;
+ outer:for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)for(let d=b+1;d<8;d++)for(let e=d+1;e<8;e++){
+  let s=[a,b,d,e],m=transpose(s.flatMap(i=>[I[i],vec(c.w,I[i])]));let z=invCandidate(m);if(z){basis=m;inverse=z;seeds=s;break outer}
+ }
+ ok(basis,"unimodular Eisenstein basis from original simple roots");
+ const encode=x=>vec(inverse,x),decode=x=>vec(basis,x);
+ const pairs=x=>Array.from({length:4},(_,i)=>x.slice(2*i,2*i+2));
+ const rot=([a,b])=>[-b,a-b], residue=([a,b])=>mod(a+b);
+ const units=[[1,0],[0,1],[-1,-1]];
+ // Literal max-minus-middle reference from PR #1567 (integral specialization).
+ const coarse=([a,b])=>{const z=[a,b,0],s=z.slice().sort((a,b)=>a-b),u=units[z.indexOf(s[2])];return u.map(v=>v*(s[2]-s[1]))};
+ const opposite=x=>pairs(encode(x)).map(p=>[coarse(p),coarse(neg(p))]);
+ const coarseOnly=x=>pairs(encode(x)).flatMap(coarse);
+ const reopen=x=>decode(x.flatMap(([a,b])=>sub(a,b)));
+ const qBasis=transpose(seeds.map(i=>q(I[i])));
+ const qFromResidue=x=>vec(qBasis,pairs(encode(x)).map(residue)).map(mod);
+ let rootChecks=0;
+ for(const x of c.roots){const p=encode(x);ok(eq(decode(p),x),"root inverse");ok(eq(encode(vec(c.w,x)),pairs(p).flatMap(rot)),"omega action");
+  ok(eq(qFromResidue(x),q(x)),"original quotient");ok(eq(reopen(opposite(x)),x),"antipodal reopen");
+  ok(eq(opposite(neg(x)).flat(2),opposite(x).map(([a,b])=>[b,a]).flat(2)),"probe swap");
+  rootChecks++;
+ }
+ const obs=new Map();for(const x of c.roots){const k=key(coarseOnly(x));if(!obs.has(k))obs.set(k,[]);obs.get(k).push(x)}
+ let witness=null;
+ for(const xs of obs.values())if(xs.length>1&&!witness){const [x,y]=xs;for(const z of c.roots)if(!eq(coarseOnly(add(x,z)),coarseOnly(add(y,z)))){witness={x,y,z};break}}
+ // Uniform no-descent already holds in each summand, independently of
+ // whether the selected root-restricted observer happens to collide.
+ const x=decode([1,1,0,0,0,0,0,0]),z=decode([-1,-1,0,0,0,0,0,0]),zero=Array(8).fill(0);
+ ok(eq(coarseOnly(x),coarseOnly(zero))&&!eq(coarseOnly(add(x,z)),coarseOnly(z)),"lattice translation collision");
+ // Same integral pullback as PR #1567, now on four actual E8 modules.
+ const vals=Array.from({length:125},(_,i)=>Array.from({length:3},(_,j)=>Math.floor(i/5**j)%5-2));
+ const pull=([a,b,d])=>[a+b+d,a-d,b-d];
+ const restore=([s,a,b])=>[(s+2*a-b)/3,(s-a+2*b)/3,(s-a-b)/3];
+ let pullChecks=0;
+ for(const x of vals){const p=pull(x);ok(mod(p[0]-p[1]-p[2])===0&&eq(restore(p),x),"pullback inverse");pullChecks++}
+ // Quotient finite-field actors: g primitive fifth root, F quadratic unit.
+ const induced=M=>mm(mm(U,M),R).map(r=>r.map(mod)),g=induced(c.g),F=induced(c.F);
+ const mv=(M,x)=>vec(M,x).map(mod);
+ const all=Array.from({length:81},(_,i)=>Array.from({length:4},(_,j)=>Math.floor(i/3**j)%3));
+ const nz=all.slice(1), seen=new Set(), orbitSizes=[];
+ for(const v of nz){if(seen.has(key(v)))continue;let orbit=new Set(),a=v;
+  for(let i=0;i<8;i++){let b=a;for(let j=0;j<5;j++){orbit.add(key(b));b=mv(g,b)}ok(eq(b,a),"g^5");a=mv(F,a)}
+  ok(eq(a,v)&&orbit.size===40,"free C40");for(const k of orbit)seen.add(k);orbitSizes.push(orbit.size)
+ }
+ ok(seen.size===80&&orbitSizes.length===2,"two quotient C40 orbits");
+ // F^4=-I, F^2=F+I; g and F commute and are in the same F81 field.
+ for(const v of all){let a=v;for(let j=0;j<4;j++)a=mv(F,a);ok(eq(a,neg(v).map(mod)),"antipode F^4");ok(eq(mv(F,mv(g,v)),mv(g,mv(F,v))),"quotient commute")}
+ // Shell labels are constant along the original w fibres but not F-orbits.
+ const shells=new Map();
+ for(const r of c.roots){const k=key(q(r)),m=dot(r,vec(c.G,vec(c.A,r)));ok(m===0||m===-2,"shell");if(shells.has(k))ok(shells.get(k)===m,"shell descends");shells.set(k,m)}
+ let shellTransitions={};for(const v of nz){let s=shells.get(key(v)),t=shells.get(key(mv(F,v))),k=s+"->"+t;shellTransitions[k]=(shellTransitions[k]||0)+1}
+ ok(shellTransitions["-2->0"]===40&&shellTransitions["0->-2"]===40,"golden swaps shells on quotient");
+ return {seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
+}
+const fs=require('node:fs'),path=require('node:path');
+const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
+if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),coxeterAudit),null,2));
+module.exports={audit};
