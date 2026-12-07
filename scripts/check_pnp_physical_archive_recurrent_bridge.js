@@ -74,17 +74,25 @@ function local(F,header,alphabet,sBudget=0){
    default:return bad(s)
   }
  }
- return {data,init:K?'threshold/'+K.entry:'init',update:"prepare",eof:s=>s===enc("W/full"),abortSafe:q=>q.startsWith("chain/"),abortBoundary:s=>s===enc("W/end"),hasState(q){
+ const chain=F.controlStates??(Array.isArray(F.states)?F.states:null);
+ const controlStates=chain?[...new Set([...fixed,...chain.map(q=>"chain/"+q),...(K?.states??[]).map(q=>"threshold/"+q),...init.map((_,i)=>"initWrite/"+i),...circ.map((_,i)=>"copy/"+i),...recipes.flatMap((r,i)=>["seek/"+i,"return/"+i,...Array.from({length:r.a.length+1},(_,j)=>"write/"+i+"/"+j)])])]:null;
+ const stateSet=controlStates?new Set(controlStates):null,tagSet=new Set(tags);
+ const hasState=q=>{
+  if(stateSet)return stateSet.has(q);
+  // Legacy standalone diagnostic adapters without a supplied inventory.
   if(fixed.has(q)||q.startsWith("chain/"))return true;
   if(q.startsWith('threshold/'))return !!K&&K.states.includes(q.slice(10));
   let [p,i,j]=q.split("/");i=Number(i);j=Number(j);
-  return p==="initWrite"&&i>=0&&i<init.length||p==="copy"&&i>=0&&i<circ.length||
-   ["seek","write","return"].includes(p)&&i>=0&&i<recipes.length&&(p!=="write"||j>=0&&j<=recipes[i].a.length)
- },delta(q,s,b){
+  return p==="initWrite"&&Number.isInteger(i)&&i>=0&&i<init.length||p==="copy"&&Number.isInteger(i)&&i>=0&&i<circ.length||
+   ["seek","write","return"].includes(p)&&Number.isInteger(i)&&i>=0&&i<recipes.length&&(p!=="write"||Number.isInteger(j)&&j>=0&&j<=recipes[i].a.length)
+ };
+ return {data,states:controlStates,init:K?'threshold/'+K.entry:'init',update:"prepare",eof:s=>s===enc("W/full"),abortSafe:q=>q.startsWith("chain/"),abortBoundary:s=>s===enc("W/end"),hasState,delta(q,s,b){
   const v=s==="U"?"U":s==="_"?"_":s.startsWith("D:")?s.slice(2):null;
-  if(v===null)return ["unknown",s,0];
+  if(v===null||!hasState(q))return ["unknown",s,0];
   const z=raw(q,v,b),out=enc(z[1]);
-  ck(z[1]==="_"||tags.includes(z[1]),"local alphabet "+JSON.stringify({q,s,z}));
+  // All malformed state/symbol pairs have a diagnostic refusal; never
+  // invent an exact negative or a new unbounded control name.
+  if(!tagSet.has(z[1])||!["done","reject","unknown"].includes(z[0])&&!hasState(z[0]))return ["unknown",s,0];
   return [z[0],out,z[2]]
  }}
 }
@@ -173,6 +181,7 @@ function buildRecurrent(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Decode,Publish,
  const F=Publish.compose(Q,DB,DC,Publish.retirement());
  const tags=[...extra,...DB.tags,...DC.tags,...TP.tags.flatMap(s=>["U","T","D"].map(m=>s+"@"+m)),"Q/inc","Q/incEnd","Q/source","Q/new","Q/copied","Q/right",
  ...[...extra,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ"].map(s=>"Q/mark:"+s)];
+ ck(Array.isArray(F.controlStates)&&F.controlStates.includes(F.entry),"finite composed inventory");
  const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true});
  return {L,M,shared:!!shared,clock};
 }
@@ -219,5 +228,20 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  if(mode==="success"){ck(r.shifts===2,"original relocation twice");mem.audit()}
  return {...r,mode,reads,fixture:{n:1,s:0,word,synthetic:true}}
 }
-module.exports={local,run,checkpoint,freezeDecision,decisionFreezeCampaign,buildRecurrent,campaign};
+
+function localInventoryCampaign(){
+ const F={entry:"a",controlStates:["a","b"],delta(q,s){return q==="a"?["b",s,0]:["DONE",s,0]}};
+ const rows=[];for(let s of [0,1,2]){
+  let P=local(F,["H","I"],["H","I","O","Z","U","Q/incEnd","G","A","u","e","o"],s),checks=0,unknown=0;
+  let symbols=["_","U",...P.data],set=new Set(symbols);
+  for(let q of P.states)for(let a of symbols)for(let b of [0,1,2]){
+   let z=P.delta(q,a,b);ck(set.has(z[1])&&[-1,0,1].includes(z[2])&&(["done","reject","unknown"].includes(z[0])||P.hasState(z[0])),"inventory closure");
+   checks++;unknown+=Number(z[0]==="unknown")
+  }
+  for(let q of ["chain/invented/99","threshold/fake","write/0/999999","copy/0.5"]){ck(!P.hasState(q)&&P.delta(q,"_",0)[0]==="unknown","unbounded state refused")}
+  rows.push({s,states:P.states.length,symbols:symbols.length,checks,unknown})
+ }return rows
+}
+
+module.exports={local,run,checkpoint,freezeDecision,decisionFreezeCampaign,localInventoryCampaign,buildRecurrent,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),require("./check_pnp_physical_archive_publish_bridge.js"),process.argv[2]??"success")));
