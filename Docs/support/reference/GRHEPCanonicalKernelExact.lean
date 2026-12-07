@@ -323,4 +323,13 @@ theorem positive_monomial_sum_bound {ι : Type*}
 
 #print axioms positive_monomial_sum_bound
 
+
+/-- The two real interpolation coordinates of a nonreal conjugate
+pair have a phase-independent negative determinant. -/
+theorem conjugate_pair_block_det (x y m : ℝ) :
+    (2*m*x)*(-2*m*x)-(-2*m*y)^2 = -4*m^2*(x^2+y^2) := by
+  ring
+
+#print axioms conjugate_pair_block_det
+
 end Dashi.GRHEPCanonicalKernelExact
