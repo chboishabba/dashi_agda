@@ -3,6 +3,12 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process"),assert=require("node:assert/strict");
 const {parse}=require("./extract_runtime_blaze"),{link}=require("./link_kept_calls"),C=require("./cfg_wire");
 const [native,capture,out]=process.argv.slice(2);assert(native&&capture&&out);
+const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+const checked=cp.spawnSync("sha256sum",["--check","--strict","SHA256SUMS"],{cwd:capture,encoding:"utf8",timeout:90000});
+assert.equal(checked.status,0,checked.stderr);
+assert.equal(fs.readFileSync(path.join(capture,"export-hook-sha256"),"utf8").trim(),
+ sha(fs.readFileSync(path.join(__dirname,"blaze_kept_export_runtime.rs.inc"))));
+assert.match(fs.readFileSync(path.join(capture,"instrumented-oracle-blob"),"utf8").trim(),/^[a-f0-9]{40}$/);
 const source=fs.readFileSync(path.join(capture,"fixture.rs"));
 assert.deepEqual(source,fs.readFileSync(path.join(__dirname,"fixtures/linked_calls.rs")));
 const log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
@@ -28,6 +34,5 @@ for(const input of [0,1,2,7,42,127,128,255]){
  assert.equal(result.fault,0);assert.deepEqual(result.stack,[]);assert.equal(result.microclock,verified.microclock);assert(BigInt(result.microclock)>0n);
  checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock});
 }
-const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const receipt={schema:"hf-blaze-linked-calls-v1",fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,checks,calls,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
