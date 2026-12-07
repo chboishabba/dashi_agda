@@ -105,8 +105,43 @@ theorem completed_logDeriv_divisor {q : ℕ} [NeZero q]
     exact (completedLSym_eq_zero_iff hq hp).mpr (completed_index_zero χ hq hp p)
   have hC := logDeriv_divisorCanonicalProduct_one_eq_tsum hs' havo hc
   have hf : completedLSym χ = E*C := funext hfac
-  rw [hf,logDeriv_mul z he hc hder.differentiableAt
-    (differentiableAt_divisorCanonicalProduct_univ (m := 1) hs'),hlog]
-  exact congrArg (fun v => A+v) hC
+  calc
+    logDeriv (completedLSym χ) z = logDeriv (E*C) z :=
+      congrArg (fun g : ℂ → ℂ => logDeriv g z) hf
+    _ = logDeriv E z + logDeriv C z := logDeriv_mul z he hc hder.differentiableAt
+      (differentiableAt_divisorCanonicalProduct_univ 1 (completedLSym χ) hs' z)
+    _ = _ := by rw [hlog]; exact congrArg (fun v => A+v) hC
+
+-- Direct paired identity on the donor's real divisor index, retaining
+-- each multiplicity slot. The final grouping to Zeta23.LZeros is separate.
+theorem completed_paired_divisor {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1 < q) (hp : χ.IsPrimitive)
+    (ho : EntireOfOrderAtMost 1 (completedLSym χ))
+    {s w : ℂ} (hs : completedLSym χ s ≠ 0) (hw : completedLSym χ w ≠ 0) :
+    logDeriv (completedLSym χ) s-logDeriv (completedLSym χ) w =
+      ∑' p : divisorZeroIndex₀ (completedLSym χ) Set.univ,
+        (1/(s-divisorZeroIndex₀_val p)-1/(w-divisorZeroIndex₀_val p)) := by
+  obtain ⟨A,hA⟩ := completed_logDeriv_divisor χ hq hp ho
+  let I := divisorZeroIndex₀ (completedLSym χ) Set.univ
+  have hsum : Summable (fun p : I => ‖divisorZeroIndex₀_val p‖⁻¹ ^ (2:ℕ)) := by
+    simpa [I] using ho.summable_norm_inv_pow_divisorZeroIndex₀
+      (by norm_num : (0:ℝ) ≤ 1) ⟨0,completed_origin_ne χ hq hp⟩
+  have havo (z : ℂ) (hz : completedLSym χ z ≠ 0) (p : I) :
+      z ≠ divisorZeroIndex₀_val p := by
+    intro H
+    apply hz
+    rw [H]
+    exact (completedLSym_eq_zero_iff hq hp).mpr (completed_index_zero χ hq hp p)
+  have h1 := summable_logDerivTerms_divisorZeroIndex₀_of_summable_inv_sq hsum (havo s hs)
+  have h2 := summable_logDerivTerms_divisorZeroIndex₀_of_summable_inv_sq hsum (havo w hw)
+  rw [hA s hs,hA w hw]
+  rw [show (A + (∑' p : I, (1/(s-divisorZeroIndex₀_val p)+1/divisorZeroIndex₀_val p))) -
+    (A + (∑' p : I, (1/(w-divisorZeroIndex₀_val p)+1/divisorZeroIndex₀_val p))) =
+    (∑' p : I, (1/(s-divisorZeroIndex₀_val p)+1/divisorZeroIndex₀_val p)) -
+    (∑' p : I, (1/(w-divisorZeroIndex₀_val p)+1/divisorZeroIndex₀_val p)) by ring]
+  rw [← h1.tsum_sub h2]
+  apply tsum_congr
+  intro p
+  ring
 
 end Dashi.GRHEPActualHadamardExact
