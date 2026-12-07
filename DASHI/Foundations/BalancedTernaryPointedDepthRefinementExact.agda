@@ -378,3 +378,78 @@ tripleRoundTrip (Branch.triple a b c) = refl
 
 word3RoundTrip : (w : Word 3) → fromTriple (toTriple w) ≡ w
 word3RoundTrip (c ∷ b ∷ a ∷ []) = refl
+
+
+-- Transport the ORIGINAL rank-3 orientation codec, not only its counts.
+oldToNew27 : Codec.AntipodalCode27 → Code 3
+oldToNew27 (Codec.antipodalCode27 Orbit.centre27 tt) = centre , tt
+oldToNew27 (Codec.antipodalCode27 (Orbit.firstPositive27 b c) o) =
+  pair (extendPair (extendPair newPair b) c) , o
+oldToNew27 (Codec.antipodalCode27 (Orbit.secondPositive27 c) o) =
+  pair (extendPair newPair c) , o
+oldToNew27 (Codec.antipodalCode27 Orbit.thirdPositive27 o) = pair newPair , o
+
+newToOld27 : Code 3 → Codec.AntipodalCode27
+newToOld27 (centre , tt) = Codec.antipodalCode27 Orbit.centre27 tt
+newToOld27 (pair newPair , o) = Codec.antipodalCode27 Orbit.thirdPositive27 o
+newToOld27 (pair (extendPair newPair c) , o) =
+  Codec.antipodalCode27 (Orbit.secondPositive27 c) o
+newToOld27 (pair (extendPair (extendPair newPair b) c) , o) =
+  Codec.antipodalCode27 (Orbit.firstPositive27 b c) o
+
+oldNewRoundTrip : (c : Codec.AntipodalCode27) → newToOld27 (oldToNew27 c) ≡ c
+oldNewRoundTrip (Codec.antipodalCode27 Orbit.centre27 tt) = refl
+oldNewRoundTrip (Codec.antipodalCode27 (Orbit.firstPositive27 b c) o) = refl
+oldNewRoundTrip (Codec.antipodalCode27 (Orbit.secondPositive27 c) o) = refl
+oldNewRoundTrip (Codec.antipodalCode27 Orbit.thirdPositive27 o) = refl
+
+newOldRoundTrip : (c : Code 3) → oldToNew27 (newToOld27 c) ≡ c
+newOldRoundTrip (centre , tt) = refl
+newOldRoundTrip (pair newPair , o) = refl
+newOldRoundTrip (pair (extendPair newPair c) , o) = refl
+newOldRoundTrip (pair (extendPair (extendPair newPair b) c) , o) = refl
+
+decode27Chart : (c : Codec.AntipodalCode27) →
+  decode (oldToNew27 c) ≡ fromTriple (Codec.decode27 c)
+decode27Chart (Codec.antipodalCode27 Orbit.centre27 tt) = refl
+decode27Chart (Codec.antipodalCode27 (Orbit.firstPositive27 b c) Codec.direct) = refl
+decode27Chart (Codec.antipodalCode27 (Orbit.firstPositive27 b c) Codec.counter) = refl
+decode27Chart (Codec.antipodalCode27 (Orbit.secondPositive27 c) Codec.direct) = refl
+decode27Chart (Codec.antipodalCode27 (Orbit.secondPositive27 c) Codec.counter) = refl
+decode27Chart (Codec.antipodalCode27 Orbit.thirdPositive27 Codec.direct) = refl
+decode27Chart (Codec.antipodalCode27 Orbit.thirdPositive27 Codec.counter) = refl
+
+encode27Chart : (t : Orbit.TritTriple) →
+  encode (fromTriple t) ≡ oldToNew27 (Codec.encode27 t)
+encode27Chart t =
+  trans (cong encode (sym (trans (decode27Chart (Codec.encode27 t))
+    (cong fromTriple (Codec.decodeAfterEncode27 t)))))
+    (encodeDecode (oldToNew27 (Codec.encode27 t)))
+
+-- Class enumeration uniqueness follows by mapped injectivity on the
+-- original unique pair list and freshness of the centre.
+centreNotMapped : ∀ {n} (ps : List (PairClass n)) →
+  All.All (λ q → centre ≢ q) (map pair ps)
+centreNotMapped nil = All.[]
+centreNotMapped (p :: ps) = All._∷_ (λ ()) (centreNotMapped ps)
+
+pairInjective : ∀ {n} {p q : PairClass n} → pair p ≡ pair q → p ≡ q
+pairInjective refl = refl
+
+-- Prove mapped separation directly with the original AllPairs witness,
+-- avoiding a dependency on a new cross-PR reindexing helper.
+mapPairAll : ∀ {n} {p : PairClass n} {ps : List (PairClass n)} →
+  All.All (λ q → p ≢ q) ps →
+  All.All (λ q → pair p ≢ q) (map pair ps)
+mapPairAll All.[] = All.[]
+mapPairAll (All._∷_ neq rest) =
+  All._∷_ (λ eq → neq (pairInjective eq)) (mapPairAll rest)
+
+mapPairUnique : ∀ {n} {ps : List (PairClass n)} →
+  Unique.Unique ps → Unique.Unique (map pair ps)
+mapPairUnique AllPairs.[] = AllPairs.[]
+mapPairUnique (AllPairs._∷_ fresh rest) =
+  AllPairs._∷_ (mapPairAll fresh) (mapPairUnique rest)
+
+classesUnique : (n : Nat) → Unique.Unique (classes n)
+classesUnique n = AllPairs._∷_ (centreNotMapped (pairs n)) (mapPairUnique (pairsUnique n))
