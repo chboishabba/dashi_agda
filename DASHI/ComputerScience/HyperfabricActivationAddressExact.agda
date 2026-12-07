@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.ComputerScience.HyperfabricActivationAddressExact where
 
 -- CompCert block/offset memory injection and classical activation records
