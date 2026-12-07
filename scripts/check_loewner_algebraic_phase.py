@@ -25,21 +25,34 @@ def zero(x):
     return all(c==0 for c in to_number_field(x).native_coeffs())
 
 @lru_cache(None)
+def real_embedding(x):
+    x=simp(x)
+    p=S.Poly(S.minpoly(x),domain='QQ')
+    roots=p.real_roots(radicals=False)
+    if p.degree()==1:return p,0,roots[0]
+    for j,r in enumerate(roots):
+        if p.same_root(r,x):return p,j,r
+    raise Unknown('real algebraic embedding not resolved')
+
+
+@lru_cache(None)
 def real_root(x):
     x=simp(x)
-    if x.is_Rational:return x
-    p=S.Poly(S.minpoly(x),domain='QQ')
-    if p.degree()==1:return -p.nth(0)/p.nth(1)
-    for r in p.real_roots(radicals=False):
-        if p.same_root(r,x):return r
-    raise Unknown('real algebraic embedding not resolved')
+    return x if x.is_Rational else real_embedding(x)[2]
+
 
 @lru_cache(None)
 def box(x,bits):
-    r=real_root(x)
-    if r.is_Rational:return Q(r),Q(r)
-    v=r._get_interval().refine_size(S.Rational(1,1<<bits))
-    return Q(str(v.a)),Q(str(v.b))
+    x=simp(x)
+    if x.is_Rational:return Q(x),Q(x)
+    p,j,_=real_embedding(x)
+    # SymPy may return a scaled CRootOf, not a bare CRootOf. Isolate
+    # the actual minimal polynomial in its ordered real embedding.
+    intervals=p.intervals(eps=S.Rational(1,1<<bits))
+    if len(intervals)!=len(p.real_roots(radicals=False)) or any(m!=1 for _,m in intervals):
+        raise Unknown('unexpected minimal polynomial isolation')
+    (a,b),_=intervals[j]
+    return Q(a),Q(b)
 
 @lru_cache(None)
 def sg(x):
@@ -262,6 +275,11 @@ def visit(drivers,factors,x,rays,max_n=128):
 
 
 def main():
+    # Scaled RootOf expressions must be enclosed in the original embedding.
+    for x in (2*S.sqrt(3)/3,4*S.sqrt(3)/3):
+        l,u=box(x,64);assert 0<l<u and u-l<=Q(1,2**64)
+        assert S.Rational(l*l)<x*x<S.Rational(u*u)
+        assert sg(x)==1 and sg(-x)==-1
     # Period and coefficient-basis tests, not approximate cancellation.
     cases=[([(1,I),(1,I),(-1,-S.S.One)],0), ([(1,-S.S.One),(1,-S.S.One)],1),
            ([(S.sqrt(2),I),(-S.sqrt(2)/2,-S.S.One)],0),
