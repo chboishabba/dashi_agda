@@ -9,3 +9,4 @@ import DASHI.Geometry.SeaMeInItMaterialFibreExact
 import DASHI.Geometry.SeaMeInItMorphologyHyperfabricExact
 import DASHI.Geometry.SeaMeInItPointwiseReductionExact
 import DASHI.Geometry.SeaMeInItDifferentialTransportExact
+import DASHI.Geometry.SeaMeInItWholeGarmentWeldExact
