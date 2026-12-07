@@ -178,10 +178,18 @@ function strictPC3(){
    ck(!contains(mono(Array(n).fill(0))),"no quotient unit");
   }return true
  }
+
+ // Project a strict derivation line-by-line; no fresh search or
+ // quotient degree claim stronger than the original strict cap.
+ function projectStrict(r){
+  ck(r.status==="EMPTY","only root proof");
+  return {...r,lines:r.lines.map(a=>({...a,p:normalize(a.p),rule:a.rule==="ax"?"qax":a.rule==="mul"?"qmul":a.rule}))};
+ }
  function reducedCampaign(){
   let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]),myc=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])];
   let F=graph(11,myc),out=[];
   for(let B of [2,3]){let r=reducedSaturate(11,F,B,10000000),t=trim(r);replayReduced(11,F,B,t);out.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:t.lines.length,occ:r.occ,retainedOccurrences:t.retainedOccurrences,products:r.products})}
+  let strict=trim(saturate(11,F,4,3000000));replay(11,F,4,strict);let projected=projectStrict(strict);replayReduced(11,F,4,projected);out.push({B:4,status:projected.status,source:"strict proof projection",retained:projected.lines.length,retainedOccurrences:projected.lines.reduce((s,l)=>s+l.p.size,0)});
   let f=add(mono([2]),mono([0])),G=[f,field(1,0)],a=reducedSaturate(1,G,2,100000);ck(a.status==="EMPTY","sharp quotient refutation");replayReduced(1,G,2,trim(a));
   return {cases:out,sharpBoundary:a.status,status:"PASS"};
  }
@@ -199,6 +207,6 @@ function strictPC3(){
   ck(run("budget",4,graph(4,k4),4,1).status==="UNKNOWN");
   return {cases,checks,status:"PASS"}
  }
- return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign,reducedSaturate,replayReduced,reducedCampaign};
+ return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign,reducedSaturate,replayReduced,reducedCampaign,projectStrict};
 }
 if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify({graph:module.exports.campaign(),cnf:module.exports.cnfCampaign(require("./check_pnp_mixed_source_certificate_20261129.js")),reduced:module.exports.reducedCampaign()},null,2));}
