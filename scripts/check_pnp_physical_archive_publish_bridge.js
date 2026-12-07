@@ -50,7 +50,8 @@ function compose(Q,B,D,R){
   return go("FAULT",s)
  }}
 }
-function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode){
+function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,n=1){
+ if(n!==1&&n!==2)throw Error('diagnostic n');
  const ck=(b,m)=>{if(!b)throw Error(m)};
  const a=G.gateProgram(J.assembler,false,false,true),A=V.compiler(a.program,a.regs,a.io);
  const d=G.gateProgram(J.assembler,true,true),D=V.compiler(d.program,d.regs,d.io),IP=P.producer(Arc.cookCNFLocal(),false),DP=GB.compose(D,IP);
@@ -63,19 +64,23 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode){
  const extra=[...A.tags,...D.tags,...T.tags,...JM.tags,...IP.tags,...OP.tags,...B.tags,...TP.tags,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ","Q/end"];
  const DB=Decode.bridge(DC,dd.regs,TP.tags.flatMap(s=>[s,...["-","U","T","D"].map(m=>s+"@"+m)]),true,extra);
  const F=compose(Q,DB,DC,retirement());
- let joinClock=null,decisionClock=null,decodeClock=null,decoderWord=null,templateEnd=null;
- const input=A.frame(G.gateInput(1,0,0n,0,{gates:[],out:0}));
- const result=Index.run(F,input,{cap:2000000000,width:128,observe({q,h,t,T}){
+ let joinClock=null,decisionClock=null,decodeClock=null,decoderWord=null,templateEnd=null,selected=null,decisionCalls=0;
+ const input=A.frame(G.gateInput(n,0,0n,0,{gates:[],out:0}));
+ const result=Index.run(F,input,{cap:n===1?2000000000:20000000000,width:128,observe({q,h,t,T}){
   if(q==="outer/outer/scanO"&&joinClock===null)joinClock=t;
-  if(q==="decodeBridge/start"&&decisionClock===null)decisionClock=t;
+  if(/^outer\/sel\/ready[ANI]$/.test(q))decisionCalls++;
+  if(q==="decodeBridge/start"&&decisionClock===null){decisionClock=t;selected=n===1?[]:T.snapshot(h-2,h-1)}
   if(q==="retire/seekO"&&decodeClock===null){decodeClock=t;let i=h;while(T.get(i)!=="O")i++;decoderWord=[];for(i++;T.get(i)!=="Z";i++)decoderWord.push(T.get(i));templateEnd=i}
  }});
  const {T:mem,...r}=result;
- ck(r.q==="DONE"&&joinClock===102908474&&decisionClock===1652060094,"whole local result "+JSON.stringify(r));
+ ck(r.q==="DONE","whole local result "+JSON.stringify(r));
+ if(n===1)ck(joinClock===102908474&&decisionClock===1652060094,"original clocks");
+ ck(decisionCalls===(n===1?1:2),"actual selector calls");
+ if(n===2)ck(JSON.stringify(selected)===JSON.stringify(["T/v1@D","T/v0"]),"actual zero-first selector");
  ck(JSON.stringify(decoderWord)===JSON.stringify(["o","e"]),"original zero gate circuit");
  ck(r.h===7&&JSON.stringify(mem.snapshot(7,10))===JSON.stringify(["Q/inc","o","e","Q/incEnd"]),"local incumbent publication");
  ck(mem.snapshot(11,r.extent).every(s=>s==="_"),"complete local scratch retirement");mem.audit();
- return {...r,joinClock,decisionClock,decodeClock,decoderWord,templateEnd,fixture:{n:1,s:0,k:0,b:0,selectors:0,innerClock:1,outerClock:1}}
+ return {...r,joinClock,decisionClock,decodeClock,decoderWord,templateEnd,selected,decisionCalls,fixture:{n,s:0,k:0,b:0,selectors:n-1,innerClock:1,outerClock:1}}
 }
 module.exports={retirement,compose,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"))));
+if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),Number(process.argv[2]??1))));
