@@ -237,3 +237,49 @@ The actual distanceIncrement identity turns a uniform finite conductor-tail budg
 Independent audit uses original 81 children (ternary zero mean repeated 27 times), exact finite two-layer averages and polarization, plus closed geometric energy and alternating cross tails through depth 24. Separate exact represented binary64 bit-mask and generation regressions cover every pair of four-sector masks, including signed zero, against the new native source-owner design. No Rust, Agda, Lean or GPU execution.
 
 #1579 a1abcdfd7f27b41b8c42ac199257f5708dfbe3cd supplies actual native all-scales primal/dual certificate checker and 1109 generated receipt inhabitants. SLR #80 5eb33374e631a8666d98a77a1ab00e957f89d1df supplies OwnedSnapshot exact bit-change mask, independent generation guards and native owned IPC; LeechTransformer #5 8a093dc5151a28b920d141d4f5a4051c4458693e supplies opt-in actual final route observation, no route authority changes. Full source acquisition still paid. Remaining full Hilbert completion, higher-root native scalar factors, resident Fourier executor and exact-head acceptance. Preserve JMD/DASHI, Kornienko, original classical/Bishop and all donor attribution.
+
+
+## Original finite rank transport and centered reference owner
+
+JMD/DASHI, classical finite linear algebra and the existing
+BalancedTernaryRankReconstructionExact rank owner retain attribution.
+At starting #1580 32a3995b recovered rankWord/unrankWord, both roundtrips,
+combine/remQuot orientation and rankToNatCode; do not invent a parallel
+lexicographic enumerator. E8RamifiedFiniteRankExact.agda at 546ab8d0,
+refined 2dc5b689, imports actual F.Field, R.at/fieldExt and A.anchor/read,
+and reuses the existing finite rank. build/atBuild, inflateFlatten and
+pointwise flattenInflate are proof bodies on original carriers.
+The recursive sumRank partitions all ranks by combine i digit, exactly
+once by the existing combine-remQuot and remQuot-combine laws. The
+interleaved LST-first ordering is 3*i+digit, not contiguous tree blocks.
+innerFlat, meanFlat, energyFlat transport recursive normalization by
+weight(n)=3^-n to this sum. fibreCardinality and fibreWeight specialize
+to 81 and 1/81. Actual anchor all zer trits has rank 40, not 0;
+referenceFlat transports the original contrast f(i)-f(40).
+Everything imports new module at 5c40ce62.
+
+For the cross-language mathematical weld, sumRank equals the ordinary
+Fin (3^n) sum by partition under the rank bijection and associativity
+and commutativity. At 81 coordinates the existing Lean rank lower
+theorem applies to arbitrary fixed normalized reference rows, independent
+of anchor. For its explicit rank-zero anchored upper, reindex by the
+permutation swapping 0 and 40; this preserves mean, dot product and
+energy by a finite reindexing and moves the actual anchor to index zero.
+Thus no assumption that zer^4 is rank zero. The new Agda proof bodies
+write the rank-partition sum preservation; the standard Fin-sum
+reindexing and actual cross-language kernel transport are still
+separate (no cross-language definitional equality claimed).
+No assertion that this rank chart is an additive E8 lattice isomorphism.
+
+Actual local exact Python replay of scripts/check_e8_ramified_finite_rank.py
+at 68d0f29c, blob f213cceb75e7a82e0fc5fb5d6dff31ec2e93337f
+matches final local replay (initial blank-line mismatch corrected).
+9,841 address roundtrip groups through eight trits, each checked in
+both directions, 27 deterministic field pairs checking inflate/flatten,
+normalized means, dot products and energy, 80 actual rank-40 signed
+references and reconstruction, 0/40 swap with invariant mean/energy,
+and lexicographic-vs-LST negative control. No Agda, Lean, Cargo or
+GPU execution; no CI. New Agda proof bodies require kernel acceptance.
+Existing orthogonal ternary contrasts and fixed-linear lower bound
+retained. Remaining: ordinary Fin-sum/kernel weld and full higher
+root/native spectral and Hilbert acceptance, not another enumeration.
