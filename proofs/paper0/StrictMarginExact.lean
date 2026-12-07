@@ -99,6 +99,56 @@ theorem finite_relative_window_exclusion {ι : Type*}
     (hmargin : K^2 * (∑ i ∈ s, a i * m i) < w * (1 - ε)^2) : False :=
   relative_window_exclusion hw hn hframe (weighted_window s a p m w n ha hrow) hmargin
 
+/-! Band-relative Schur row: denominator-free norm comparison.
+The actual operator row and physical gap are not supplied here. -/
+
+theorem relative_row_norm {g d b h p q n : ℝ}
+    (hg : 0 ≤ g) (hd : 0 ≤ d) (hb : 0 ≤ b)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hn : 0 ≤ n)
+    (hh : b ≤ h) (hh2 : g^2 + b^2 ≤ h^2)
+    (horth : p^2 + q^2 = n^2)
+    (hrow : g*q ≤ b*p + d*n) :
+    (g-d)*n ≤ h*p := by
+  have hh0 : 0 ≤ h := le_trans hb hh
+  have hl : 0 ≤ g*q := mul_nonneg hg hq
+  have hr : 0 ≤ b*p + d*n := add_nonneg (mul_nonneg hb hp) (mul_nonneg hd hn)
+  have hsq : (g*q)^2 ≤ (b*p+d*n)^2 := by
+    have z := mul_nonneg (sub_nonneg.mpr hrow) (add_nonneg hl hr)
+    nlinarith only [z]
+  have hscale := mul_nonneg (sub_nonneg.mpr hh2) (sq_nonneg p)
+  have hcross := mul_nonneg (sub_nonneg.mpr hh) (mul_nonneg hp (mul_nonneg hd hn))
+  have heq : g^2*(p^2+q^2) = (g*n)^2 := by rw [horth]; ring
+  have hnorm : (g*n)^2 ≤ (h*p+d*n)^2 := by
+    nlinarith only [hsq, hscale, hcross, heq]
+  have hgn := mul_nonneg hg hn
+  have hpn := add_nonneg (mul_nonneg hh0 hp) (mul_nonneg hd hn)
+  have hlinear : g*n ≤ h*p+d*n := by
+    by_contra! ht
+    have hz := mul_pos (sub_pos.mpr ht) (add_pos_of_pos_of_nonneg
+      (lt_of_le_of_lt hpn ht) hpn)
+    nlinarith only [hz, hnorm]
+  nlinarith only [hlinear]
+
+theorem relative_row_window {g d b h p q n w M : ℝ}
+    (hg : 0 ≤ g) (hd : 0 ≤ d) (hb : 0 ≤ b)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hn : 0 < n)
+    (hh : b ≤ h) (hh2 : g^2 + b^2 ≤ h^2)
+    (hgd : d ≤ g) (hw : 0 ≤ w)
+    (horth : p^2 + q^2 = n^2)
+    (hrow : g*q ≤ b*p+d*n)
+    (hwindow : w*p^2 ≤ M*n^2)
+    (hmargin : h^2*M < w*(g-d)^2) : False := by
+  have hlin := relative_row_norm hg hd hb hp hq hn.le hh hh2 horth hrow
+  have hnn := mul_nonneg (sub_nonneg.mpr hgd) hn.le
+  have hpp := mul_nonneg (le_trans hb hh) hp
+  have hsq : (g-d)^2*n^2 ≤ h^2*p^2 := by
+    have z := mul_nonneg (sub_nonneg.mpr hlin) (add_nonneg hnn hpp)
+    nlinarith only [z]
+  have ha := mul_le_mul_of_nonneg_left hsq hw
+  have hc := mul_le_mul_of_nonneg_left hwindow (sq_nonneg h)
+  have hbad := mul_lt_mul_of_pos_right hmargin (sq_pos_of_pos hn)
+  nlinarith only [ha, hc, hbad]
+
 end Paper0
 
 #print axioms Paper0.strict_absorption
@@ -109,3 +159,6 @@ end Paper0
 #print axioms Paper0.weighted_window
 #print axioms Paper0.relative_window_exclusion
 #print axioms Paper0.finite_relative_window_exclusion
+
+#print axioms Paper0.relative_row_norm
+#print axioms Paper0.relative_row_window

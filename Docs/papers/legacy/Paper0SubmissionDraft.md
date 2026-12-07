@@ -12,6 +12,10 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Band-relative signed row (7 December, second pass)
+The original shared NS/YM Schur owner supplies ordered subtraction. Its [relative row extension](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#7-reverse-the-low-band-reconstruction-through-the-original-signed-schur-row-7-december-second-pass) derives (g-d)||f||<=sqrt(g²+b²)||Ef|| from the actual signed residual row on the selected band; no inverse on all residual states. Paper0's existing Lean owner now contains denominator-cleared relative_row_norm and relative_row_window, using a rational/real upper envelope h. Source-written; kernel pending. The source inequalities and actual physical margin remain inputs.
+
+
 ### Common strict-margin receiver for relative observations (7 December)
 
 The [relative observation window theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supplies one concrete margin expression: w(1-epsilon)^2-K² sum a_i M_i>0 excludes the selected spectral band on the same positive transfer. The proof obtains the two opposing inequalities from bounded relative reconstruction and actual retained window bounds. The existing Lean owner implements the weighted sum and denominator-cleared strict exclusion; its kernel replay remains pending. This is an application of the shared strict-margin grammar, not an assertion that a physical source satisfies those bounds. Uniform positive margin under limits must be paid on the actual band.

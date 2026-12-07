@@ -12,6 +12,10 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Quantitative spectral visibility from the actual residual row (7 December, second pass)
+The [relative Schur row proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#7-reverse-the-low-band-reconstruction-through-the-original-signed-schur-row-7-december-second-pass) gives stable observation of a low band by estimating Qf for actual band states only, without a global inverse on QH. This contracts the Hilbert visibility input for YM while retaining same-state domain, vacuum and physical clock. A positive kinetic metric must be transported by congruence; state-coordinate injectivity alone is not an orthogonal projection or a physical energy identity.
+
+
 ### Relative observation on the original physical carrier (7 December)
 
 The state-level reopening owner and the Hilbert observation are distinct. On the actual centered H, let Pi select a physical spectral band and E_i be orthogonal projections for admitted marks. The [relative observation theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) proves that a bounded decoder R for A f=(sqrt(a_i) E_i f)_i with ||I-RA||<=epsilon<1 and ||R||<=K gives Pi(sum a_i E_i)Pi>=(1-epsilon)^2/K^2 Pi; conversely a positive frame floor gives a bounded exact decoder. Exact joint state reopening need not give separate conditional visibility: f(x,y)=xy on two independent signs has zero marginal expectations. Retain joint marks. P21's actual two-ended projection and retained-window estimates may now consume a relative band decoder, not a new complete all-state Hilbert construction. This does not construct the physical local net, selected same-actor OS/Stone domain or native kernel receipt.

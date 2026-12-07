@@ -53,3 +53,47 @@ The finite weighted window sum and strict exclusion scalar proof bodies are now 
 ### Executable same-transfer controls
 
 The exact finite checker also tests a diagonal rational T with E1 onto (1,0) and E2 onto (3,4)/5, which generally do not commute with T or each other. Their frame operator has eigenvalues 2/5 and 8/5. For each actual selected spectral axis subset, the row window inequalities are checked by exact symmetric PSD principal minors. Strict margin excludes only an empty band. The approximate decoder R=A* has ||I-A*A||=3/5 and ||R||²=8/5, giving the weaker certified floor 1/10; exact squared matrix identities check the defect. No physical interpretation of this finite control is asserted.
+
+
+## 7. Reverse the low-band reconstruction through the original signed Schur row (7 December, second pass)
+
+Reuse the [existing NS/YM Schur join](https://github.com/chboishabba/dashi_agda/blob/master/docs/schur_ns_ym_productive_join.md) and [BlockSchurCoercivity](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Analysis/BlockSchurCoercivity.agda) (inspected blobs b21de78426538527571d1a5bae3176209773751e and 6289e212852d11fddbfe2b6142e6aa47f7470f80). These owners already supply the signed Schur scalar implication; do not duplicate it. The extension below is a band-relative visibility proof, not another physical gap receiver. Classical orthogonal block elimination and Cauchy--Schwarz; attribution as above.
+
+Let D=I-T on the original physical Hilbert space, with T the actual positive self-adjoint transfer contraction. Let E be the actual retained projection, Q=I-E, L the spectral subspace 0<=D<=d. Write p=Ef, q=Qf. It suffices to estimate the actual row on the projected low-band vectors, not on all residual states. Assume
+  <q,Dq> >= g ||q||², |<q,Dp>| <= b ||q|| ||p||    (f in L),
+with g>0, b>=0 and 0<=d<g. By the signed block identity and ||Df||<=d||f||,
+  g ||q|| <= b ||p|| + d ||f||.
+The zero q case is immediate. The norm on H=EH direct-sum QH satisfies
+  g||f|| = ||(g p,g q)|| <= sqrt(g²+b²)||p|| + d||f||,
+where the last inequality is the two-dimensional Euclidean triangle inequality applied to the nonnegative coordinate norms. Hence
+  ||Ef||² >= (g-d)²/(g²+b²) ||f||².                         (4)
+
+No inverse on all of QH, no autonomous Markov law, and no assumption that E commutes with D. If the retained window bound E W_N(T) E <= M E is known, the actual band is empty whenever
+  W_N(1-d) (g-d)² > M (g²+b²).                           (5)
+For rational proof budgets one can replace sqrt(g²+b²) by any h>=b with h²>=g²+b². The existing Paper0 scalar file carries the denominator-cleared norm and window argument. The proof is one-way from actual row inequalities to the exclusion; it does not assert their converses.
+
+For the latest [YM selected-actor plan B1/B2](https://github.com/chboishabba/dashi_agda/blob/b6dae67279bbe5567cfa7d65d0b48fcfdfab6c86/Docs/roadmaps/YMClaySelectedActorCompletionPlan20261207.md), use the same E and same stationary physical slab T=P_a^{b_a}. If a collapsing band d_a→0 has g_a bounded below and b_a/g_a bounded, (4) supplies a uniform alpha and (5) reduces to one strict retained window M<alpha N. On microscopic D_a=I-P_a, it instead suffices that d_a/g_a→0 and b_a/g_a bounded, e.g. g_a>=c a and d_a<=a m_a with m_a→0. The window must then be evaluated on the physical slab using the SAME spectral band and same E: w=W_N((1-d_a)^{b_a}). This is an exact additional sufficient B1 route, not a proof of either B1 or B2. Prove the actual relative q-row from six-colour refresh and thin/mixed capacity; positivity on finite vacuum fluctuations, P21 rare-event compression or the F19 coordinate bijection alone do not give g. A hidden q vector with Dq=0 violates g; if d>=g a residual eigenvector is admitted. Massless retained modes can violate (5) even with g>0. The stationary-to-selected actor correspondence remains independent, and direct selected periodic P45 remains an alternative.
+
+For a positive selfadjoint metric form on an actual GR or matter carrier use the same argument after the physical kinetic normalization; do not apply it directly to the nonselfadjoint F8 resolvent or infer scalar/vector energy from its tensor sector. For a general joint forced operator J (possibly rectangular), if a normed decomposition on its actual constraint-compatible domain yields g||q||<=||Q'J f||+b||p|| with ||Q'||<=1, then the same Euclidean norm step gives g||f||<=sqrt(g²+b²)||p||+||Jf||. If another actual row gives c||p||<=||Jf||, c>0, then ||f|| <= (sqrt(g²+b²)/c+1)||Jf||/g. This is an a priori bound only; surjectivity requires actual compatible range, e.g. a closed-range/adjoint argument on the real receiver. This distinguishes a reduced trace inverse from an inverse on the original forced harmonic/Gauss/Israel image.
+
+## 8. Same-flow Navier--Stokes critical defect is dominated by the dissipation defect
+
+Use the actual original mixed-helicity heat-Gram owner in §6, not the older vorticity directional-defect measure (which measures different fields). Let u_n→u strongly in L²_t L²_x along its Leray subsequence, ∇u_n⇀∇u in L², E_n(t),E(t)<=E0, and e_n=u_n-u. Write K=C3² C6² with the original homogeneous torus Sobolev constants. Along a further common subsequence on [0,T], let
+  ||∇u_n||² dt ⇀* ||∇u||² dt + ξ,
+  ||f_n||² dt ⇀* ||f||² dt + μ,
+where f_n=|∇|^{-1/2} S_n, f=|∇|^{-1/2} S are the same original signed output and μ,ξ nonnegative. Testing the weak convergences against continuous time weights times the fixed limit fields proves
+  ||∇e_n||² dt ⇀* ξ,  ||f_n-f||² dt ⇀* μ.
+The product difference before the output truncation is
+  4(e_n+ × u_n- + u+ × e_n-).
+Dual H^{1/2}→L³ and Hölder, placing the gradient on the error rather than on the other factor, give
+  || |∇|^{-1/2} P_C(n) 4(e_n+ × u_n- + u+ × e_n-) ||₂
+  <= 4 sqrt(K) [||∇e_n+||₂ ||u_n-||₂ + ||u+||₂ ||∇e_n-||₂]
+  <= sqrt(32 K E0) ||∇e_n||₂.
+The remaining truncation (P_C(n)-P_nonzero)f tends strongly to zero in L²_t L²_x by dominated convergence for the fixed f. Thus for every nonnegative continuous χ on [0,T], the weighted triangle inequality, followed by the measure limits, gives
+  ∫χ dμ <= 32 K E0 ∫χ dξ, i.e. μ <= 32 K E0 ξ.         (6)
+
+In particular critical signed-output defect vanishes on every open time set on which the actual dissipation measure has no defect, and is absolutely continuous with respect to ξ. Strong dissipation convergence on the full interval suffices for critical output convergence, but the converse is not asserted; single-helicity outputs may vanish regardless of loss in other quantities. This is an actual source estimate under the existing subsequence assumptions, not an additional continuation theorem or a proof that ξ=0. No support or atomicity claim about ξ. The arbitrary-data unweighted XD bound remains distinct. The next NS producer may now be a same-flow dissipation-defect estimate or a direct critical signed-output tail estimate; neither follows from the existing subcritical rate.
+
+## 9. Preservation of the actual metric under rechart
+
+If U is an invertible coordinate map from a new chart to the original, and G>0 is the actual kinetic inner product matrix, use G'=U*GU and M'=U*MU. Then M'v=λG'v iff M(Uv)=λG(Uv); for the corresponding normalized eigenvectors v,w, v*G'w=(Uv)*G(Uw). This is elementary congruence, not an assumption that U is Euclidean unitary. It preserves the actual metric frame/Schur and relative observation bounds under isometric identification (replace E by U^{-1}EU, adjoints in G'). For Paper6 two weak/mass sectors the same weak carrier and metric must be used, or an actual isometric bridge supplied, before constructing mixing overlaps. For Paper5 use actual intertwiners of the product/metric and functor, not merely chart dimensions. Paper10 retains the original alternating form and multiplier under congruence, while Paper9 retains the inverse/normalization weights. No physical source, DHR or Monster instance follows from these identities.
