@@ -1,0 +1,28 @@
+{
+  "source": "7675eba59b4839dbffeb43654296e6954ecdf26a",
+  "method": "local V8 deterministic indexed versus literal scan checks",
+  "cases": 2000,
+  "points": 0,
+  "refusals": 3,
+  "writes": 2000,
+  "work": {
+    "cellReads": 3995,
+    "cellWrites": 0,
+    "indexUpdates": 0,
+    "blockTests": 1995,
+    "symbolTests": 1995,
+    "cacheHits": 0,
+    "blockSkips": 0,
+    "skippedCells": 0
+  },
+  "heterogeneous": {
+    "cellReads": 49,
+    "cellWrites": 17,
+    "indexUpdates": 34,
+    "blockTests": 2,
+    "symbolTests": 5,
+    "cacheHits": 0,
+    "blockSkips": 1,
+    "skippedCells": 16
+  }
+}
