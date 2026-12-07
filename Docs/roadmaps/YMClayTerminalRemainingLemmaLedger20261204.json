@@ -1592,5 +1592,19 @@
     "verification": "exact matching local regression passed; ordinary proofs and scalar Agda written, not independently or kernel accepted",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P38": {
+    "entry": "75349146610048e6c8aed0d51a51090efc373599",
+    "proof": "Docs/physics/YMClayTerminalRegularAnchorProbe20261207.md",
+    "regression": "scripts/check_ym_regular_anchor_probe.py",
+    "scriptBlob": "6f48782e420be95f577f56ca69d2bbe79ca5c0d3",
+    "checks": 112006,
+    "probe": "P152 true conditional lower form on regular good differences and upper anchors, actual frozen original Haar IBP",
+    "anchor": "P153-155 normalized soft feedback vanishes on regular admitted upper-anchor collars and local B or incoming C source, not seams or unanchored transverse",
+    "endpoint": "P156 actual nested endpoint readout factor scope and bounded erosion, auxiliary BP ascent only",
+    "remainingB": "lower seams and deep transverse/anchor-parallel excess, generated connected forcing, actual retained physical margin, marked/thermal or direct P45 and selected acceptance",
+    "verification": "local exact finite controls; analytical and scalar proof bodies written, no kernel or continuous Wilson",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

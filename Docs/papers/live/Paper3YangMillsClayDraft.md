@@ -42,6 +42,9 @@ On the adopted reviewed witness, A (existence) is available at the assessed scop
 
 **P.26 (7 December):** [actual retained strata and signed generated interaction](../../physics/YMClayTerminalRetainedStrataSignedResponse20261207.md) specifies the bounded-degree physical block graph, exact block refresh incidence, gauge leaf reduction and non-Abelian bridge obstruction. Exact signed generated cross response retains covariance and original multiplicities; absolute factorwise comparison fails on this layout at weak coupling. Short-slab mark normalization identifies the actual weighted kernel/pressure ratio and a gap-only counterexample. Actual retained IR margin and normalized marked/direct signed estimate remain open; no kernel or gap claim.
 
+
+**P.38 (7 December):** [regular anchored probe and endpoint separator ascent](../../physics/YMClayTerminalRegularAnchorProbe20261207.md) proves a true conditional lower form for unique original probes, local anchored relative comparison and normalized ultra-soft suppression on admitted regular upper-anchor collars. It also completes the alternate endpoint separator nested auxiliary refresh geometry. Lower seams/deep transverse excess, generated forcing, physical retained margin and marked decay remain open; no gap or kernel claim.
+
 ## 1. Problem and conventions
 
 We follow Jaffe and Witten, [Quantum Yang–Mills Theory](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf), §§3–5, especially printed pp. 6–7. Their problem concerns pure quantum gauge theory on \(\mathbb R^4\), every compact simple gauge group, an accepted axiomatic QFT, local gauge-invariant curvature and covariant-derivative operators with the predicted short-distance structure, and a strictly positive finite mass threshold. Isolated one-particle states, confinement, other matter theories and arbitrary four-manifolds are not additional completion targets.

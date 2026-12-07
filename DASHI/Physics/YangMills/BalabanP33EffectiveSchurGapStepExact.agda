@@ -879,3 +879,17 @@ colourContractionEnergySlack : ∀ x t →
   x * x - (x - t * x) * (x - t * x) - (t * x) * (t * x)
   ≡ Pullback.two * t * (1ℚ - t) * x * x
 colourContractionEnergySlack = ℚRing.solve-∀
+
+------------------------------------------------------------------------
+-- P.38: denominator-free soft split. Original conditional probe,
+-- anchored line Poincare and analytic Chebyshev argument are in
+-- YMClayTerminalRegularAnchorProbe20261207.md, not asserted by this
+-- scalar identity.
+------------------------------------------------------------------------
+
+anchorProbeSoftSplitSlack : ∀ x y →
+  Pullback.two * (x * x + y * y) - (x + y) * (x + y)
+  ≡ (x - y) * (x - y)
+anchorProbeSoftSplitSlack = ℚRing.solve-∀
+
+-- Exact-head kernel replay pending.
