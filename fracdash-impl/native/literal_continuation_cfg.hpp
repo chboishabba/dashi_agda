@@ -3,7 +3,9 @@
 // with unbounded source continuation depth (finite physical resource policy).
 // Reuse the original CFG compiler and wide_affine_transfer, not a hybrid
 // direct register write. Sentinel radix stack: S=1 empty; a frame appends
-// each saved register as a six-trit base-729 block, then a call-site block.
+// each saved register in its exact 256-state fibre, then a call-site block.
+// The older padded base-729 chart remains an explicit comparison policy.
+// Both use the SAME balanced-ternary valuation carrier.
 // Classical radix-stack/CFG compilation, Conway FRACTRAN, FRACDASH leaps;
 // DASHI signed coordinate and original-clock integration.
 #include "typed_cfg_fractran.hpp"
@@ -14,14 +16,15 @@ namespace C=cfg;
 namespace G=graph;
 namespace T=typed;
 using wide::Nat;
-inline constexpr unsigned wordRadix=729;
+enum class Packing { dense, padded };
 inline void need(bool b,const char* m){if(!b)throw std::invalid_argument(m);}
 struct Layout{
     T::Program source;
     C::CompiledCFG base;
     std::vector<std::size_t> sites,trapPc;
     std::size_t stack=0,work=0,arg=0,siteLane=0;
-    unsigned siteRadix=3;
+    unsigned wordRadix=256,siteRadix=1;
+    Packing packing=Packing::dense;
 };
 class Builder{
     Layout l_;
@@ -57,7 +60,9 @@ class Builder{
         return move(q,l_.work,reg);
     }
 public:
-    Builder(T::Program source,std::size_t regs,std::size_t mem){
+    Builder(T::Program source,std::size_t regs,std::size_t mem,Packing packing){
+        l_.packing=packing;
+        if(packing==Packing::padded){l_.wordRadix=729;l_.siteRadix=3;}
         need(!source.empty()&&source.size()<=10000,"source size");
         l_.source=std::move(source);auto skeleton=l_.source;const auto n=skeleton.size();
         l_.trapPc.resize(n,std::numeric_limits<std::size_t>::max());
@@ -83,15 +88,16 @@ public:
             }
         }
         // Code index, not an arbitrary raw PC, is the finite stack alphabet.
-        while(l_.siteRadix<l_.sites.size())l_.siteRadix*=3;
+        if(packing==Packing::padded){while(l_.siteRadix<l_.sites.size())l_.siteRadix*=3;}
+        else l_.siteRadix=static_cast<unsigned>(std::max(std::size_t(1),l_.sites.size()));
         l_.base=C::compile(std::move(skeleton),regs,mem);
         l_.stack=p().scratch+1;l_.work=l_.stack+1;l_.arg=l_.stack+2;l_.siteLane=l_.stack+3;
         p().scratch=l_.siteLane;
         // Common return body. Every ret first saves its result, clears its
         // callee registers and enters this same finite control region.
         auto restore=fresh(),dispatch=restore;
-        dispatch=pop(dispatch,l_.siteLane,l_.siteRadix);
-        for(std::size_t j=regs;j-->0;)dispatch=pop(dispatch,j,wordRadix);
+        if(l_.siteRadix>1)dispatch=pop(dispatch,l_.siteLane,l_.siteRadix);
+        for(std::size_t j=regs;j-->0;)dispatch=pop(dispatch,j,l_.wordRadix);
         // Descending exact remainder selection. Invalid site codes dead-end
         // in a distinguished nonboundary state; unreachable from valid seed.
         auto invalid=fresh();
@@ -110,8 +116,8 @@ public:
             if(row.op==T::Op::call){
                 auto q=fresh();pair(i,q);
                 q=copyArg(q,row.a);
-                for(std::size_t j=0;j<regs;++j)q=push(q,j,wordRadix);
-                q=scale(q,l_.siteRadix);
+                for(std::size_t j=0;j<regs;++j)q=push(q,j,l_.wordRadix);
+                if(l_.siteRadix>1)q=scale(q,l_.siteRadix);
                 auto next=fresh();
                 if(k)pair(q,next,{{l_.stack,static_cast<unsigned>(k),false}});
                 else pair(q,next);
@@ -135,7 +141,9 @@ public:
     }
     Layout finish(){return std::move(l_);}
 };
-inline Layout compile(T::Program p,std::size_t regs,std::size_t mem){return Builder(std::move(p),regs,mem).finish();}
+inline Layout compile(T::Program p,std::size_t regs,std::size_t mem,Packing packing=Packing::dense){
+    return Builder(std::move(p),regs,mem,packing).finish();
+}
 inline G::State seed(const Layout& l,const T::State& s){
     need(s.status==T::Status::live&&s.fault==T::Fault::none&&s.stack.empty()&&s.effects.empty()&&s.wraps.empty(),"seed history");
     need(s.pc<l.source.size()&&s.regs.size()==l.base.registers&&s.memory.size()==l.base.memory,"seed layout");
@@ -214,7 +222,7 @@ inline T::State observe(const Layout& l,const Macro& m,const T::State& previous)
         need(site<l.sites.size(),"stack site");const auto& row=l.source[l.sites[site]];
         T::Frame f{row.no,row.dst,{}};f.saved.resize(t.regs.size());
         for(std::size_t j=t.regs.size();j-->0;){
-            auto v=(n%wordRadix).convert_to<unsigned>();n/=wordRadix;need(v<=255,"saved word");f.saved[j]=T::Word(v);
+            auto v=(n%l.wordRadix).convert_to<unsigned>();n/=l.wordRadix;need(v<=255,"saved word");f.saved[j]=T::Word(v);
         }
         t.stack.push_back(std::move(f));
     }
