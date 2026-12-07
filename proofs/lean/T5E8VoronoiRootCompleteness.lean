@@ -196,7 +196,8 @@ theorem norm_zero (x : Z8) (h : normZ x = 0) : x = 0 := by
     exact Finset.single_le_sum (fun j _ => mul_self_nonneg (x j)) (Finset.mem_univ i)
   rw [h] at bound
   change x i = 0
-  nlinarith [sq_nonneg (x i)]
+  have hsq : x i * x i = 0 := le_antisymm bound (mul_self_nonneg _)
+  exact (mul_eq_zero.mp hsq).elim id id
 
 /-- No extra root directions beyond the two original source patterns. -/
 theorem root_shape (x : Z8) (hx : Root x) :
@@ -257,5 +258,56 @@ theorem rootCell_iff_voronoi (u : R8) : RootCell u ↔ Voronoi u := by
     exact claim (normZ v).toNat v hv rfl
   · intro h r hr
     exact h r hr.1
+
+
+-- Explicit finite source families: ordered distinct coordinate pairs
+-- with two signs (duplicates harmless), and 8 sign bits with the
+-- original even parity condition.
+def pairCode (i j : Fin 8) (a b : Bool) : Z8 :=
+  spike i (if a then 2 else -2) + spike j (if b then 2 else -2)
+
+def halfCode (a : Fin 8 → Bool) : Z8 :=
+  fun i => if a i then 1 else -1
+
+theorem root_has_code (r : Z8) (hr : Root r) :
+    (∃ i j : Fin 8, ∃ a b : Bool, i ≠ j ∧ r = pairCode i j a b) ∨
+    (∃ a : Fin 8 → Bool, r = halfCode a) := by
+  rcases root_shape r hr with ⟨i,j,hij,h⟩ | h
+  · left
+    refine ⟨i,j,decide (0 ≤ r i),decide (0 ≤ r j),hij,?_⟩
+    exact h.trans (by simp [pairRoot,pairCode,signedTwo])
+  · right
+    refine ⟨fun i => decide (r i = 1),?_⟩
+    funext i
+    have e := h i
+    by_cases h' : 0 ≤ r i
+    · rw [abs_of_nonneg h'] at e
+      simp [halfCode,e]
+    · rw [abs_of_neg (lt_of_not_ge h')] at e
+      have e' : r i = -1 := by omega
+      simp [halfCode,e']
+
+def FiniteCell (u : R8) : Prop :=
+  (∀ (i j : Fin 8) (a b : Bool), i ≠ j → Root (pairCode i j a b) →
+    2 * dot u (real (pairCode i j a b)) ≤ 8) ∧
+  (∀ a : Fin 8 → Bool, Root (halfCode a) →
+    2 * dot u (real (halfCode a)) ≤ 8)
+
+theorem finiteCell_iff_rootCell (u : R8) : FiniteCell u ↔ RootCell u := by
+  constructor
+  · intro h r hr
+    rw [hr.2]
+    rcases root_has_code r hr with ⟨i,j,a,b,hij,rfl⟩ | ⟨a,rfl⟩
+    · simpa using h.1 i j a b hij hr
+    · simpa using h.2 a hr
+  · intro h
+    constructor
+    · intro i j a b hij hr
+      simpa [hr.2] using h (pairCode i j a b) hr
+    · intro a hr
+      simpa [hr.2] using h (halfCode a) hr
+
+theorem finiteCell_iff_voronoi (u : R8) : FiniteCell u ↔ Voronoi u :=
+  (finiteCell_iff_rootCell u).trans (rootCell_iff_voronoi u)
 
 end DASHI.T5E8VoronoiRootCompleteness
