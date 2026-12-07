@@ -3324,3 +3324,25 @@ boundary/image kernel transport, analytic proofs, music/DFT/
 voice-leading kernel acceptance, E8 enumeration/kernel
 minimality acceptance, native Fourier/acoustic execution.
 No new physics or music universal identification claim.
+
+## W. Sparse harmonic residual and temporal min-marginal cut
+
+[AcousticSparse](../../proofs/lean/AcousticSparse.lean) uses Mathlib's
+actual finite Cauchy-Schwarz theorem to bound a nonnegative omitted
+row against the magnitude energy; also writes robust projected
+gap/objective inequalities, coherent pivot norm defect and
+optimal-path retention. These are source-written, not kernel-paid.
+Native dashiCORE #5 196d2e22 adds paired sparse device projection,
+986f921e adds bounded NNLS and independent-cap coherent bands,
+f60c02e0 adds explicit interval transport and fifths context.
+Top64 on the 90-row NumPy reconstruction of the two harmonic families
+at N16384: 3255 paired entries vs 368685 dense; max omitted norm
+0.00180751. Exact dyadic norm receipt bounds represented coefficients,
+not GPU rounding. The coherent observation band must be calibrated
+independently; caps are not derivable from a cancelled waveform.
+Temporal inference retains all optimal states under admitted score
+bands, not a physical or perceptual certainty; actual key/cadence and
+corpus acceptance unpaid. Independent local Python: 800 bounded
+NNLS cases, 4444 projection coordinates, 3000 coherent cap cases,
+600 temporal graphs / 21789 exhaustive paths / 2104 optimal-state
+retentions. No Cargo, Lean, Agda, CI or physical device execution.
