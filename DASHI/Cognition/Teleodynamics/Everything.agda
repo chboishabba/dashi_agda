@@ -132,3 +132,7 @@ import DASHI.Analysis.BishopMachinSelectedCyclotomicExact
 
 -- Original normalized rectangular Fourier conductor and metric labels.
 import DASHI.Cognition.Teleodynamics.T5E8RectangularConductorExact
+
+-- Original Bishop cyclotomic eigenmodes; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCyclotomicModesExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCoxeterReadExact
