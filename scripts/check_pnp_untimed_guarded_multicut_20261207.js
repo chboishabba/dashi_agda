@@ -7,7 +7,7 @@ function campaign(){
  const ck=(p,m)=>{if(!p)throw Error(m)},N=6,Q=8,A=3,T=32,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const bit=(x,i)=>x>>i&1,block=(cuts,h)=>cuts.filter(c=>h>c).length;
  let seed=32768,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
- let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0,minimumResidenceClasses:0,strictMixedMinima:0,thresholdChecks:0};
+ let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0,minimumResidenceClasses:0,strictMixedMinima:0,thresholdChecks:0,exactClockHistograms:0,clockHistogramCells:0,productInputs:0,productAccepted:0,productLate:0};
  function run(D,x,cap){
   let q=0,h=0,p=0,tape=new Map(),trace=[{q,h,p}];
   while(q>=0&&trace.length-1<cap){
@@ -80,6 +80,38 @@ function campaign(){
      let c=Array(cuts.length+1).fill(0);for(const v of h.segments)c[v.owner]+=v.end-v.start;
      return c
     });
+    // Distinct input restrictions, not donor multiplicity. All
+    // guards are common to the history and each unguarded coordinate
+    // has one block owner. Convolve exact regional cost histograms.
+    const ownership=owners(G[0].h.events,cuts),guarded=new Set(G[0].h.events.map(e=>e[3]));
+    const masks=Array.from({length:cuts.length+1},(_,b)=>ownership.reduce((m,o,i)=>o===b&&!guarded.has(i)?m|(1<<i):m,0));
+    const tables=masks.map((mask,b)=>{
+     let map=new Map();for(let k=0;k<G.length;k++){
+      let key=G[k].R.x&mask,old=map.get(key);
+      if(old)ck(old.cost===costs[k][b],"regional cost depends only on owned input");
+      else map.set(key,{cost:costs[k][b],donor:k});
+     }return [...map.values()];
+    });
+    let hist=new Map([[0,1n]]);for(let table of tables){
+     let next=new Map();for(let [t,n] of hist)for(let row of table)next.set(t+row.cost,(next.get(t+row.cost)||0n)+n);
+     hist=next;
+    }
+    let actual=new Map(),seen=new Set(),selection=Array(tables.length);
+    function enumerate(b,t){if(b===tables.length){
+     let z=splice(D,cuts,selection.map(i=>G[i].R),selection.map(i=>G[i].h));
+     ck(z.time===t&&!seen.has(z.z),"unique owned-input product");
+     seen.add(z.z);actual.set(t,(actual.get(t)||0n)+1n);
+     ck(run(D,z.z,cap).accept===(t<=cap),"literal clock histogram classification");
+     return;
+    }
+    for(let row of tables[b]){selection[b]=row.donor;enumerate(b+1,t+row.cost);}
+    }
+    enumerate(0,0);
+    ck(hist.size===actual.size&&[...hist].every(([t,n])=>actual.get(t)===n),"exact residence histogram");
+    let accepted=[...hist].reduce((n,[t,v])=>n+(t<=cap?v:0n),0n);
+    ck(accepted===BigInt(G.length),"exact exhaustive timed class count");
+    counts.exactClockHistograms++;counts.clockHistogramCells+=hist.size;
+    counts.productInputs+=seen.size;counts.productAccepted+=Number(accepted);counts.productLate+=seen.size-Number(accepted);
     const least=Array.from({length:cuts.length+1},(_,j)=>costs.reduce((i,c,k)=>c[j]<costs[i][j]?k:i,0));
     const minCost=least.reduce((v,i,j)=>v+costs[i][j],0);
     const fastest=splice(D,cuts,least.map(i=>G[i].R),least.map(i=>G[i].h));
