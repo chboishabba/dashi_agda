@@ -1509,5 +1509,17 @@
     "verification": "local exact finite controls, ordinary proof and scalar Agda source; no kernel or continuous Wilson gap",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P29": {
+    "entry": "9716c087c1e18224330a85182247d266fb1aa036",
+    "proof": "Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md",
+    "regression": "scripts/check_ym_periodic_thermal_mark_weld.py",
+    "localScriptBlob": "b023cc0d32b46730bf2b6fe9d6df5de34e491474",
+    "candidateRemoteBlob": "ccd6b0bebc61bded4e46e7d9380f6dd7ad0aaa8e",
+    "checks": 15306,
+    "verification": "local exact finite controls; remote byte equivalence and replay pending; no kernel/continuous Wilson",
+    "remainingB": "actual interacting split/count or direct P45",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

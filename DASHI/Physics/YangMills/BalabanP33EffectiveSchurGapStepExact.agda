@@ -805,3 +805,22 @@ groupedReciprocalCancel a b z w zw =
       zw (groupedReciprocalNumerator a b z w))
 
 -- Kernel replay pending. No physical gap asserted.
+
+
+------------------------------------------------------------------------
+-- P.29 fixed-reference thermal mark weld, scalar arithmetic only.
+-- The actual trace proof is in YMClayTerminalPeriodicThermalMarkWeld20261207.
+------------------------------------------------------------------------
+
+thermalBalancedSplitSlack : ∀ x y →
+  x * x + y * y - Pullback.two * x * y
+  ≡ (x - y) * (x - y)
+thermalBalancedSplitSlack = ℚRing.solve-∀
+
+thermalNormalizedTraceSquare : ∀ c z w R →
+  (Pullback.two * c * z) * (Pullback.two * c * z)
+    - (w * z) * (R * z)
+  ≡ z * z * (Pullback.two * Pullback.two * (c * c) - w * R)
+thermalNormalizedTraceSquare = ℚRing.solve-∀
+
+-- Kernel replay pending; no actual trace or physical gap asserted.

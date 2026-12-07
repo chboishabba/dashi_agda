@@ -72,3 +72,7 @@ Immediate parallel mathematical cuts B1 and B2, tied to B4 at every scale; choos
 
 
 P.28 follow-up exact replay (same turn): retrieved P.27 script at fe250a05, reconstructed local bytes and verified git hash-object 8ea961f2b824ecc1ab3a638f834ee56c19c78d91 against the committed blob, then OPENBLAS_NUM_THREADS=1 timeout 90s python: 16842 exact assertions PASS. This supersedes the earlier P.28 statement that P.27 replay had not yet completed. P.28 script 4259 PASS (separate). Combined executed finite assertions 21101; neither receipt checks continuous Wilson or formal kernels. Latest observed #1557 mergeable=false; no merge or master write.
+
+
+## 7 December 2026 — P.29 fixed-reference thermal spectral weld
+[Proof and verification boundary](../physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md). P.107–108 actual same-period four-word trace bounded by separated donor moments; P.109–110 normalized long-arc thermal projection square bound at fixed reference, no growing separation or short-slab Euclidean norm. P.111 near-vacuum cluster + physical split + thermal tail -> P.45 without stationary-state limit equality. P.112 actual all-group temporal normalized heat trace, P.113 exact interacting vacuum-subtracted trace derivative. Remaining actual interacting split/count or direct P.45. P.24–26 retained margin alternative; P.28 bare all-fixed-order jets not mandatory. Local exact 15306 PASS; publication byte identity pending (connector inconsistency). No kernel, continuous Wilson gap, CI, merge or Clay promotion.
