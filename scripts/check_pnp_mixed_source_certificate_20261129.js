@@ -228,7 +228,7 @@ function replayIngress(n,input,z,B){
    B.pay(1+k*(1+words));let full=(1n<<BigInt(k))-1n,leaves=new Map();
    for(let i=0;i<k;i++){let v=seeds[i];ck(Number.isSafeInteger(v)&&v>=1&&v<=n,'singleton seed');leaves.set(v,(leaves.get(v)??0n)|(1n<<BigInt(i)))}
    const cache=new Map([[1,0n]]);
-   function ev(a){B.pay(1+words);let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];cache.set(id,q?ev(q[0])&ev(q[1]):leaves.get(id-1)??0n)}let z=cache.get(id);return a>0?z:full^z}
+   function ev(a){B.pay(1+words);let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];if(q){const left=ev(q[0]);cache.set(id,left===0n?0n:left&ev(q[1]))}else cache.set(id,leaves.get(id-1)??0n)}let z=cache.get(id);return a>0?z:full^z}
    return ev(root);
   }
   function reopen(z,x){
