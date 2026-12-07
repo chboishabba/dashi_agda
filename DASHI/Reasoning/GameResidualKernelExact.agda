@@ -684,3 +684,50 @@ goEveryTrueSound (goEveryCons refl rest) = goEveryTrueSound rest
 goEveryFalseSound : ∀ {xs} → GoEvery false xs → goAny xs ≡ false
 goEveryFalseSound goEveryNil = refl
 goEveryFalseSound (goEveryCons refl rest) = goEveryFalseSound rest
+
+
+------------------------------------------------------------------------
+-- Resource ownership: the union is charged once per live allocation.
+-- This is the pointwise marginal law; concrete address inventory,
+-- reference counts, allocation sizes and physical allocator behavior
+-- must be connected separately.
+
+liveAllocationPayload : Nat → Nat → Nat
+liveAllocationPayload zero bytes = 0
+liveAllocationPayload (suc refs) bytes = bytes
+
+allocationMarginal : Nat → Nat → Nat
+allocationMarginal zero bytes = bytes
+allocationMarginal (suc refs) bytes = 0
+
+acquireAllocationPayload : (refs bytes : Nat) →
+  liveAllocationPayload (suc refs) bytes ≡
+  liveAllocationPayload refs bytes + allocationMarginal refs bytes
+acquireAllocationPayload zero bytes = refl
+acquireAllocationPayload (suc refs) bytes = sym (NP.+-identityʳ bytes)
+
+retireAllocationPayload : (remaining bytes : Nat) →
+  liveAllocationPayload remaining bytes + allocationMarginal remaining bytes ≡
+  liveAllocationPayload (suc remaining) bytes
+retireAllocationPayload remaining bytes =
+  sym (acquireAllocationPayload remaining bytes)
+
+-- An additional reference to a retained owner has zero marginal payload.
+sharedReferenceFree : (refs bytes : Nat) →
+  liveAllocationPayload (suc (suc refs)) bytes ≡
+  liveAllocationPayload (suc refs) bytes
+sharedReferenceFree refs bytes = refl
+
+-- A declared external reservation reduces the budget available to the
+-- existing owner and the new acquisition; no physical allocation theorem.
+resourceReservationAssoc : (used pending reserved : Nat) →
+  (used + pending) + reserved ≡ used + (pending + reserved)
+resourceReservationAssoc used pending reserved = NP.+-assoc used pending reserved
+
+resourceReservationAdmission :
+  (used pending reserved cap : Nat) →
+  used + (pending + reserved) N.≤ cap →
+  (used + pending) + reserved N.≤ cap
+resourceReservationAdmission used pending reserved cap admitted =
+  subst (λ n → n N.≤ cap)
+    (sym (resourceReservationAssoc used pending reserved)) admitted
