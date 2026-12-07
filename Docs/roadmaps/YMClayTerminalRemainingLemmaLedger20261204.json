@@ -1967,5 +1967,23 @@
     "verification": "31023 exact local assertions PASS, checker and visualization generator blobs match; visualization rendered, inspected and labels corrected; proof written, no new formal module/postulates, continuous Wilson integration, independent analytic or kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P55ChebyshevWindow": {
+    "entry": "eed1ab930574e0bbcb28d53245ebd80fe5607440",
+    "proof": "Docs/physics/YMClayTerminalChebyshevWindow20261208.md",
+    "regression": "scripts/check_ym_chebyshev_window.py",
+    "scriptBlob": "684c7af06f7bfc5121d5325b241efb4e02d7abfd",
+    "checks": 11310,
+    "visualization": "scripts/visualize_ym_chebyshev_window.py",
+    "visualizationBlob": "b2ef96a11a87b72e9544c2c42869c171f1268721",
+    "formal": "DASHI/Physics/YangMills/YMClayChebyshevWindowExact.agda; source written, kernel pending",
+    "filter": "P236 explicit n+1 signed Chebyshev translates in a fixed physical window, hard cap and root-exponential soft amplification",
+    "producer": "P237 actual band-mass inequality; bounded or sub-root-exponential positive defects along explicit sequence suffice, no interacting bound yet",
+    "finitePeriod": "P238 original direct-minus-mirror band estimate; exponential coefficient l1 costs and ordered limits",
+    "manuscript": "Docs/papers/live/Paper3YangMillsClayDraft.md",
+    "remainingB": "Actual interacting Chebyshev defect growth estimate or other strict physical producer; native identification/noncollapse and independent acceptance",
+    "verification": "11310 finite exact comparator assertions PASS; visualization inspected; no continuous Wilson, kernel or independent analytical acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
