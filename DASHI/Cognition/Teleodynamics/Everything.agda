@@ -103,3 +103,5 @@ import DASHI.Cognition.Teleodynamics.E8ConductorCauchyModulusExact
 import DASHI.Cognition.Teleodynamics.E8BishopSelectedSpectralWeldExact
 
 import DASHI.Cognition.Teleodynamics.E8BishopConductorScalarCompletionExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedFiniteRankExact
