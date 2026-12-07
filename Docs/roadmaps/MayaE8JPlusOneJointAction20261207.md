@@ -326,3 +326,7 @@ decompositions, 36 radix groups (mean, pair product, square sum),
 No Agda/Lean/Cargo/GPU execution or CI. Proof bodies written, kernel
 acceptance remains, along with the other original analytic and
 native gates. Ordinary finite-sum discovery no longer outstanding.
+
+## 8 December 2026 — portfolio pass 21
+
+Native algebraic companion 013dd936 constructs the compatible sumThread, field/level and arbitrary conductor-tail parallelogram by original energy and distance owners. 15625 exact rational repeated-triple 81-child comparisons on portfolio checker, not native kernel. Budget order transport and real-coordinate extension remain open; mathematical two-input cutoff q=4p+3 already derived in pass 19. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
