@@ -686,3 +686,45 @@ relativeSecondDecrementTerm = ℚRing.solve-∀
 
 -- No actual retained BP margin, normalized mark bound, or kernel
 -- acceptance is asserted by these scalar proof bodies.
+
+------------------------------------------------------------------------
+-- P.25: Paper 0 pair_cost_residual cross-weld, exact midpoint scalar
+-- bound and denominator-cleared retained-window comparison.
+-- See PortfolioRelativeObservationWindowWeld20261207.md §10 and
+-- YMClayTerminalGradientMidpointNestedSeparator20261207.md.
+------------------------------------------------------------------------
+
+midpointRatioSlack : ∀ l h u →
+  (l + h) * (l + h) * (u * u)
+    - (Pullback.two * Pullback.two) * l * h * ((l + h) * u - l * h)
+  ≡ ((l + h) * u - Pullback.two * l * h)
+      * ((l + h) * u - Pullback.two * l * h)
+midpointRatioSlack = ℚRing.solve-∀
+
+pairCostWindowBudget :
+  ∀ t L w p r V B M →
+  0ℚ ≤ t → 0ℚ ≤ L → 0ℚ ≤ w →
+  t * (L * r) ≤ L * V + t * B →
+  w * p ≤ M * (p + r) →
+  (t * L * w) * (p + r)
+  ≤ w * L * V + w * t * B + t * L * M * (p + r)
+pairCostWindowBudget t L w p r V B M tn Ln wn cost window =
+  let
+    rr : w * (t * (L * r)) ≤ w * (L * V + t * B)
+    rr = scaleNonnegativeLeft w wn cost
+    pp : (t * L) * (w * p) ≤ (t * L) * (M * (p + r))
+    pp = subst (λ upper → (t * L) * (w * p) ≤ upper)
+           (ℚRing.solve-∀ t L M p r)
+           (subst (λ lower → lower ≤ t * (L * (M * (p + r))))
+             (ℚRing.solve-∀ t L w p)
+             (scaleNonnegativeLeft t tn (scaleNonnegativeLeft L Ln window)))
+    joined :
+      w * (t * (L * r)) + (t * L) * (w * p)
+      ≤ w * (L * V + t * B) + (t * L) * (M * (p + r))
+    joined = ℚP.+-mono-≤ rr pp
+  in subst
+       (λ upper → (t * L * w) * (p + r) ≤ upper)
+       (ℚRing.solve-∀ w L V t B M p r)
+       (subst
+         (λ lower → lower ≤ w * (L * V + t * B) + (t * L) * (M * (p + r)))
+         (ℚRing.solve-∀ t L w p r) joined)

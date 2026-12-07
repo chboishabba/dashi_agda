@@ -1480,5 +1480,20 @@
     "remainingB": "strict induced separator physical cube margin and normalized periodic marked transport, or alternative stationary P23 weighted risk/window with selected order, or direct P45",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P25": {
+    "entry": "a7fca87ac25b01b3eb033288135b6d97c29d0690",
+    "proof": "Docs/physics/YMClayTerminalGradientMidpointNestedSeparator20261207.md",
+    "donor": "936e9be108e3b41bd283e862e51191f11aadd66c",
+    "regression": "scripts/check_ym_pair_midpoint_separator.py",
+    "scriptBlob": "062b88dd46eb05294a7001eae9d43a252a0e8e69",
+    "checks": 212638,
+    "midpoint": "P86-88 actual signed conditional score covariance, midpoint cost no greater than half signed entropy, exact local chord bound",
+    "clock": "P89-90 one-ended microscopic observation permits logarithmic slope chi with chi+M/N<1",
+    "separator": "P91-92 explicit arbitrary period nested grid, actual generated factor scopes, bounded erosion, retained margin open",
+    "remainingB": "actual global weighted covariance slope and strict retained window with selected order OR actual induced separator BP and normalized periodic mark/direct P45",
+    "verification": "local exact finite controls; ordinary source and rational Agda proof bodies written, no kernel/continuous Wilson",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
