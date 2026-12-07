@@ -64,6 +64,28 @@ def independent_replay(data, q, a, lo, hi):
     return count, primes, start+count*q > hi, kinds
 
 
+def independent_journal_replay(data, q, a, lo, hi):
+    assert data[:4] == b'DPJ1' and len(data) <= 64*1024*1024
+    pos = 4
+    def frame():
+        nonlocal pos
+        assert pos+4 <= len(data)
+        n = int.from_bytes(data[pos:pos+4], 'big'); pos += 4
+        assert 0 < n <= 4*1024*1024 and pos+n <= len(data)
+        b = data[pos:pos+n]; pos += n
+        return b
+    assert independent_replay(frame(),q,a,lo,hi)[:2] == (0,[])
+    start = max(2,lo+1); start += (a-start)%q
+    count = 0; primes = []; kinds = []
+    while pos < len(data):
+        n = start+count*q
+        assert n <= hi and count < 8192
+        k, ps, complete, ks = independent_replay(frame(),q,a,n-1,n)
+        assert k == 1 and complete
+        primes.extend(ps); kinds.extend(ks); count += 1
+    return count, primes, start+count*q > hi, kinds
+
+
 def run(binary, mode, path, scope, target, budget, floor, trials=200000, witnesses=64, fail=False):
     p = subprocess.run([binary, mode, str(path), *map(str, (*scope,target,budget,floor,trials,witnesses))], capture_output=True,text=True,timeout=10)
     if fail:
@@ -74,7 +96,8 @@ def run(binary, mode, path, scope, target, budget, floor, trials=200000, witness
     primes = [int(line.split()[1]) for line in lines[:-1]]
     tag,status,*fields = lines[-1].split(); assert tag == 'RESULT'
     fields = dict(f.split('=') for f in fields)
-    checked, proof_primes, complete, kinds = independent_replay(path.read_bytes(), *scope)
+    replay = independent_journal_replay if mode.startswith('journal-') else independent_replay
+    checked, proof_primes, complete, kinds = replay(path.read_bytes(), *scope)
     assert primes == proof_primes and int(fields['checked']) == checked and int(fields['primes']) == len(primes)
     assert int(fields['complete']) == complete and int(fields['new']) <= budget
     assert status == ('FOUND' if len(primes)>=target else 'EXHAUSTED' if complete else 'INCOMPLETE')
@@ -115,7 +138,33 @@ def main(binary):
         assert run(binary,'init',path2,(1,0,wide-1,wide),1,1,0)[:3] == ('FOUND',1,[wide]);checks+=1
         strong=Path(d)/'strong';c=41*43
         assert run(binary,'init',strong,(1,0,c-1,c),1,1,0) == ('EXHAUSTED',1,[],'NONE',[3]);checks+=1
-    print(f'PASS processes={checks} EP_hi={r.hi} conditional_lower={r.count} certified_wide_bits=69,73 independent_DPR1_replay=1')
+    with TemporaryDirectory() as d:
+        path=Path(d)/'ep.dpj1'
+        assert run(binary,'journal-init',path,scope,2,0,0)[:4] == ('INCOMPLETE',0,[],'BUDGET');checks+=1
+        empty=path.read_bytes()
+        assert run(binary,'journal-resume',path,scope,2,1,0,witnesses=0)[:4] == ('INCOMPLETE',0,[],'CERTIFICATE');checks+=1
+        assert path.read_bytes()==empty
+        assert run(binary,'journal-resume',path,scope,2,1,0)[:4] == ('INCOMPLETE',1,[n],'BUDGET');checks+=1
+        prefix=path.read_bytes();assert prefix.startswith(empty)
+        assert run(binary,'journal-resume',path,scope,2,1,1)[:4] == ('INCOMPLETE',2,[n],'BUDGET');checks+=1
+        complete_prefix=path.read_bytes();assert complete_prefix.startswith(prefix)
+        assert run(binary,'journal-resume',path,scope,1,0,2)[:4] == ('FOUND',2,[n],'NONE');checks+=1
+        assert path.read_bytes()==complete_prefix
+        run(binary,'journal-init',path,scope,2,1,0,fail=True);checks+=1
+        run(binary,'journal-resume',path,(r.q,1,r.lo,r.hi),2,1,0,fail=True);checks+=1
+        path.write_bytes(prefix);run(binary,'journal-resume',path,scope,2,1,2,fail=True);checks+=1
+        assert path.read_bytes()==prefix
+        path.write_bytes(complete_prefix[:-1]);run(binary,'journal-resume',path,scope,2,1,0,fail=True);checks+=1
+        path.write_bytes(complete_prefix);link=Path(d)/'link';link.symlink_to(path)
+        run(binary,'journal-resume',link,scope,2,1,0,fail=True);checks+=1
+        short=Path(d)/'short';shortscope=(2,1,n-2,n+2)
+        assert run(binary,'journal-init',short,shortscope,2,1,0)[:3] == ('INCOMPLETE',1,[n]);checks+=1
+        assert run(binary,'journal-resume',short,shortscope,2,1,1)[:3] == ('EXHAUSTED',2,[n]);checks+=1
+        wide=8301034833169298227219;path2=Path(d)/'wide'
+        assert run(binary,'journal-init',path2,(1,0,wide-1,wide),1,1,0)[:3] == ('FOUND',1,[wide]);checks+=1
+        strong=Path(d)/'strong';c=41*43
+        assert run(binary,'journal-init',strong,(1,0,c-1,c),1,1,0) == ('EXHAUSTED',1,[],'NONE',[3]);checks+=1
+    print(f'PASS processes={checks} EP_hi={r.hi} conditional_lower={r.count} certified_wide_bits=69,73 independent_DPR1_and_DPJ1_replay=1')
 
 
 if __name__ == '__main__':
