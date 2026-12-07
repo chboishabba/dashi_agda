@@ -18,6 +18,7 @@ open import Data.Vec using (Vec; []; _∷_)
 open import Data.Product using (Σ; _,_; proj₁; proj₂)
 open import Relation.Binary.PropositionalEquality using (cong; trans)
 import DASHI.Foundations.SSPTritCarrier as SSP
+import DASHI.Foundations.Base369AddressSymmetryAndBranchGeometryExact as Branch
 import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as Orbit
 import DASHI.Foundations.BalancedTernaryAntipodal369OrbitHierarchyExact as Hierarchy
 import DASHI.Foundations.BalancedTernaryAntipodalResidualCodecExact as Codec
@@ -235,3 +236,145 @@ localMass : ∀ {n} (q : Class n) →
   ≡ 3 * weight q
 localMass centre = refl
 localMass (pair p) = refl
+
+
+------------------------------------------------------------------------
+-- Exact enumeration recurrence on the actual pair constructors.
+------------------------------------------------------------------------
+open import Agda.Builtin.Nat using (_+_)
+open import Data.List.Base using (cartesianProductWith; map; _++_)
+open import Data.List.Membership.Propositional using (_∈_)
+open import Data.List.Membership.Propositional.Properties using (∈-cartesianProductWith⁺)
+import Data.List.Relation.Unary.Any as Any
+import Data.List.Relation.Unary.All as All
+import Data.List.Relation.Unary.AllPairs.Core as AllPairs
+import Data.List.Relation.Unary.Unique.Propositional as Unique
+import Data.List.Relation.Unary.Unique.Propositional.Properties as UniqueP
+open import Data.Empty using (⊥)
+open import Data.Product using (_×_)
+open import Relation.Binary.PropositionalEquality using (_≢_; sym)
+open import Data.Nat.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
+import DASHI.Mathematics.NumberTheory.FiniteProductEnumerationExact as Product
+import DASHI.Mathematics.NumberTheory.FiniteProductCardinalityExact as Card
+import DASHI.Mathematics.NumberTheory.FiniteDependentPairCardinalityExact as DepCard
+import DASHI.Moonshine.ClassicalHeckeWeightKSmallWordExact as Hecke
+import Data.Nat.Properties as NatP
+
+trits : List SSP.SSPTrit
+trits = SSP.sspNegOne :: SSP.sspZero :: SSP.sspPosOne :: nil
+
+tritsComplete : (t : SSP.SSPTrit) → t ∈ trits
+tritsComplete SSP.sspNegOne = Any.here refl
+tritsComplete SSP.sspZero = Any.there (Any.here refl)
+tritsComplete SSP.sspPosOne = Any.there (Any.there (Any.here refl))
+
+tritsUnique : Unique.Unique trits
+tritsUnique =
+  AllPairs._∷_ (All._∷_ (λ ()) (All._∷_ (λ ()) All.[]))
+    (AllPairs._∷_ (All._∷_ (λ ()) All.[])
+      (AllPairs._∷_ All.[] AllPairs.[]))
+
+extendFlipped : ∀ {n} → SSP.SSPTrit → PairClass n → PairClass (suc n)
+extendFlipped t p = extendPair p t
+
+extendInjective : ∀ {n} {t u : SSP.SSPTrit} {p q : PairClass n} →
+  extendFlipped t p ≡ extendFlipped u q → (t ≡ u) × (p ≡ q)
+extendInjective refl = refl , refl
+
+pairs : (n : Nat) → List (PairClass n)
+pairs zero = nil
+pairs (suc n) = newPair :: cartesianProductWith extendFlipped trits (pairs n)
+
+pairsComplete : ∀ {n} (p : PairClass n) → p ∈ pairs n
+pairsComplete newPair = Any.here refl
+pairsComplete (extendPair p t) =
+  Any.there (∈-cartesianProductWith⁺ extendFlipped (tritsComplete t) (pairsComplete p))
+
+allAppend : ∀ {A : Set} {P : A → Set} {xs ys : List A} →
+  All.All P xs → All.All P ys → All.All P (xs ++ ys)
+allAppend All.[] b = b
+allAppend (All._∷_ px a) b = All._∷_ px (allAppend a b)
+
+newNotMapped : ∀ {n} (t : SSP.SSPTrit) (ps : List (PairClass n)) →
+  All.All (λ p → newPair ≢ p) (map (extendFlipped t) ps)
+newNotMapped t nil = All.[]
+newNotMapped t (p :: ps) = All._∷_ (λ ()) (newNotMapped t ps)
+
+newNotProduct : ∀ {n} (ts : List SSP.SSPTrit) (ps : List (PairClass n)) →
+  All.All (λ p → newPair ≢ p) (cartesianProductWith extendFlipped ts ps)
+newNotProduct nil ps = All.[]
+newNotProduct (t :: ts) ps =
+  allAppend (newNotMapped t ps) (newNotProduct ts ps)
+
+pairsUnique : (n : Nat) → Unique.Unique (pairs n)
+pairsUnique zero = AllPairs.[]
+pairsUnique (suc n) = AllPairs._∷_ (newNotProduct trits (pairs n))
+  (UniqueP.cartesianProductWith⁺ extendFlipped extendInjective tritsUnique (pairsUnique n))
+
+pairCount : Nat → Nat
+pairCount n = Reindex.listLength (pairs n)
+
+pairCountStep : (n : Nat) → pairCount (suc n) ≡ 1 + 3 * pairCount n
+pairCountStep n = cong suc
+  (trans (Card.cartesianProductWithLength extendFlipped trits (pairs n))
+         (NatP.*-comm (pairCount n) 3))
+
+classes : (n : Nat) → List (Class n)
+classes n = centre :: map pair (pairs n)
+
+classesComplete : ∀ {n} (q : Class n) → q ∈ classes n
+classesComplete centre = Any.here refl
+classesComplete (pair p) = Any.there (Product.mapMember pair (pairsComplete p))
+
+classCount : Nat → Nat
+classCount n = Reindex.listLength (classes n)
+
+classCountPointed : (n : Nat) → classCount n ≡ 1 + pairCount n
+classCountPointed n = cong suc (DepCard.mapLength pair (pairs n))
+
+countStepAlgebra : (a : Nat) →
+  1 + 2 * (1 + 3 * a) ≡ 3 * (1 + 2 * a)
+countStepAlgebra = solve 1
+  (λ a → (con 1 :+ (con 2 :* (con 1 :+ (con 3 :* a)))) :=
+         (con 3 :* (con 1 :+ (con 2 :* a)))) refl
+
+rawCountExact : (n : Nat) → 1 + 2 * pairCount n ≡ Hecke.powNat 3 n
+rawCountExact zero = refl
+rawCountExact (suc n) =
+  trans (cong (λ a → 1 + 2 * a) (pairCountStep n))
+    (trans (countStepAlgebra (pairCount n))
+           (cong (3 *_) (rawCountExact n)))
+
+positiveHalfNumerator : (a : Nat) → 2 * (1 + a) ≡ (1 + 2 * a) + 1
+positiveHalfNumerator = solve 1
+  (λ a → (con 2 :* (con 1 :+ a)) :=
+         ((con 1 :+ (con 2 :* a)) :+ con 1)) refl
+
+centreCountExact : (n : Nat) → 2 * classCount n ≡ Hecke.powNat 3 n + 1
+centreCountExact n =
+  trans (cong (2 *_) (classCountPointed n))
+    (trans (positiveHalfNumerator (pairCount n))
+           (cong (_+ 1) (rawCountExact n)))
+
+-- Literal alignment to the prior rank-specific count owners.
+rank1Count : classCount 1 ≡ Hierarchy.antipodalClass3Count
+rank1Count = refl
+rank2Count : classCount 2 ≡ Orbit.antipodalClass9Count
+rank2Count = refl
+rank3Count : classCount 3 ≡ Orbit.antipodalClass27Count
+rank3Count = refl
+
+-- Actual rank-3 code rechart: old convention chooses first nonzero in
+-- (a,b,c); new vector order is highest-place first, hence (c,b,a).
+fromTriple : Orbit.TritTriple → Word 3
+fromTriple (Branch.triple a b c) = c ∷ b ∷ a ∷ []
+
+toTriple : Word 3 → Orbit.TritTriple
+toTriple (c ∷ b ∷ a ∷ []) = Branch.triple a b c
+
+tripleRoundTrip : (t : Orbit.TritTriple) → toTriple (fromTriple t) ≡ t
+tripleRoundTrip (Branch.triple a b c) = refl
+
+word3RoundTrip : (w : Word 3) → fromTriple (toTriple w) ≡ w
+word3RoundTrip (c ∷ b ∷ a ∷ []) = refl
