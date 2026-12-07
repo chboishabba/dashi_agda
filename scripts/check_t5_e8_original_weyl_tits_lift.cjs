@@ -8,7 +8,7 @@ const {groupOrder}=require('./check_t5_e8_joint_weyl_lift.cjs');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
 const {liftAudit}=require('./check_t5_antipodal5_e8_rotation_lift.cjs');
 const {crossAudit}=require('./check_t5_e8_tetracode_coxeter_crosschart.cjs');
-function weylAudit(tSource,owner,normalizer,build,groupOrder,coxeterAudit,liftAudit,crossAudit,details=false){
+function weylAudit(tSource,owner,normalizer,build,groupOrder,coxeterAudit,liftAudit,crossAudit,details=false,centralizerSource=null){
  const t=build(tSource),{assert:ok,key,dot,roots,S,H,hc,T,N,index,sc}=t;
  const edges=[...owner.match(/edges = \((.*)\)/)[1].matchAll(/\((\d+),(\d+)\)/g)].map(m=>[+m[1],+m[2]]);
  const degrees=owner.match(/E8_DEGREES = \(([^)]+)\)/)[1].split(",").map(Number);
@@ -58,10 +58,27 @@ function weylAudit(tSource,owner,normalizer,build,groupOrder,coxeterAudit,liftAu
  const u=roots.map((_,i)=>U.map(row=>t.mod(row.reduce((s,v,j)=>s+v*sc[i][p[j]],0))));
  const descent=a=>{const m=new Map();for(let i=0;i<240;i++){const x=key(u[i]),y=key(u[a[i]]);if(m.has(x)&&m.get(x)!==y)return false;m.set(x,y)}return m.size===80};
  ok([A,B,w,n].every(descent),"original subgroup descends");const simpleDescent=perms.map(descent);
+ const mod3=t.mod;
+ const transport=(P,Q)=>{let count=0;for(let i=0;i<240;i++){ok(key(u[P[i]])===key(Q.map(row=>mod3(dot(row,u[i])))),"literal original quotient actor");count++}return count};
+ // Parse the literal Agda matrices; reject missing or changed donors.
+ const parseQ=(source,name)=>{const start=source.indexOf(name+" = ");ok(start>=0,"original matrix name");const fragment=source.slice(start).split("\n\n")[0];
+ const entries=[...fragment.matchAll(/\b(?:P|Plucker)\.(pos|neg|zer)\b/g)].map(m=>({pos:1,neg:2,zer:0})[m[1]]);
+ ok(entries.length===16,"original matrix entries");
+ return Array.from({length:4},(_,i)=>entries.slice(4*i,4*i+4))};
+ ok(centralizerSource!==null,"original centralizer source required");
+ const qA=parseQ(centralizerSource,"centralizerTransportA"),qB=parseQ(centralizerSource,"centralizerTransportB"),qN=parseQ(normalizer,"normalizerTransport");
+ const qI=Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>+(i===j)));
+ const quotientIntertwiningChecks=transport(A,qA)+transport(B,qB)+transport(n,qN)+transport(w,qI);
+ const simpleRefusals=perms.map((P,d)=>{const map=new Map();for(let i=0;i<240;i++){
+  const x=key(u[i]),y=key(u[P[i]]);
+  if(map.has(x)&&key(u[P[map.get(x)]])!==y){const j=map.get(x);return {generator:d,sourceRoots:[roots[j],roots[i]],sharedQuotient:u[i],imageQuotients:[u[P[j]],u[P[i]]]}}
+  map.set(x,i)
+ }throw Error("simple reflection descended unexpectedly")});
+
  const joint=[...r.perms,...c.perms.slice(0,2)];
  const plus=groupOrder([...joint,perms[0]]);ok(plus.order===rootGroup.order,"one odd reflection completes group");
- const receipt={dynkinPermutation:p,rootGroup,signedGroup,phaseGroup,centralizer,normalizer:normalizerGroup,rootChecks,bracketChecks,squareChecks,braidChecks,simpleDescent,oneReflectionCompletion:plus.order};
+ const receipt={dynkinPermutation:p,rootGroup,signedGroup,phaseGroup,centralizer,normalizer:normalizerGroup,rootChecks,bracketChecks,squareChecks,braidChecks,simpleDescent,quotientIntertwiningChecks,simpleRefusals,oneReflectionCompletion:plus.order};
  return details?{receipt,actions,perms,si,p}:receipt;
 }
 module.exports={weylAudit};
-if(require.main===module)console.log(JSON.stringify(weylAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),fs.readFileSync(path.join(__dirname,'../DASHI/Cognition/Teleodynamics/ExceptionalE8NormalizerE6ProjectiveActionExact.agda'),'utf8'),build,groupOrder,coxeterAudit,liftAudit,crossAudit),null,2));
+if(require.main===module)console.log(JSON.stringify(weylAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),fs.readFileSync(path.join(__dirname,'../DASHI/Cognition/Teleodynamics/ExceptionalE8NormalizerE6ProjectiveActionExact.agda'),'utf8'),build,groupOrder,coxeterAudit,liftAudit,crossAudit,false,fs.readFileSync(path.join(__dirname,'../DASHI/Cognition/Teleodynamics/ExceptionalE8Order3CentralizerTransportExact.agda'),'utf8')),null,2));
