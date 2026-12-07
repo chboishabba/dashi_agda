@@ -81,3 +81,5 @@ import DASHI.Cognition.Teleodynamics.T5E8CartanAugmentationWeldExact
 import DASHI.Cognition.Teleodynamics.E8RamifiedWaveRefinementExact
 
 import DASHI.Cognition.Teleodynamics.E8RamifiedDepthAverageExact
+
+import DASHI.Cognition.Teleodynamics.E8MovingRamifiedObserverExact
