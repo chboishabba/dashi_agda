@@ -1,14 +1,22 @@
 // Johl Brown / DASHI; compose existing physical Cook encoder with pinned CSLib word ABI, not a new tape simulator.
+// Materialize only admitted words. Host-side ABI conversion is separately
+// metered, not treated as one physical transition.
+function wordToCookFrame(A,W,cap){
+ if(!Number.isSafeInteger(cap)||cap<0||!Array.isArray(W))return {status:"REJECTED"};
+ if(W.length>cap)return {status:"UNKNOWN",reason:"word-cap"};
+ let d=A.dec(W);if(!d)return {status:"REJECTED"};
+ let cells=2;
+ for(let c of d.F){if(++cells>cap)return {status:"UNKNOWN",reason:"frame-cap"};for(let l of c){let k=Math.abs(l)+1;if(k>cap-cells)return {status:"UNKNOWN",reason:"frame-cap"};cells+=k}}
+ if(cells>cap)return {status:"UNKNOWN",reason:"frame-cap"};
+ let src=["B"];for(let c of d.F){src.push("C");for(let l of c){src.push(l>0?"+":"-");for(let j=1;j<Math.abs(l);j++)src.push("u");src.push("v")}}src.push("E");
+ return {status:"FRAME",n:d.n,F:d.F,src,wordReads:W.length,frameCells:cells};
+}
+
 function physicalABI(A,P,K){
  const ck=(b,m)=>{if(!b)throw Error(m)};
  let checks=0,bits=0,transitions=0,points=0,malformed=0,maxSteps=0;
  let seed=96369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
- function frame(W,cap){
-  let d=A.dec(W);if(!d)return null;
-  let cells=2+d.F.reduce((s,c)=>s+1+c.reduce((v,l)=>v+Math.abs(l)+1,0),0);
-  if(cells>cap)return null;
-  return {n:d.n,F:d.F,src:["B",...d.F.flatMap(c=>["C",...c.flatMap(l=>[l>0?"+":"-",...Array(Math.abs(l)-1).fill("u"),"v"])]),"E"]};
- }
+ function frame(W,cap){let d=wordToCookFrame(A,W,cap);return d.status==="FRAME"?d:null;}
  function run(W){
   let d=frame(W,100000);ck(d!==null,"admitted frame");
   let p=P.cookCNFLocal(),S=new Map(d.src.map((x,i)=>[i,x])),h=0,q=p.entry,t=0;
@@ -26,6 +34,9 @@ function physicalABI(A,P,K){
  for(let n=0;n<=5;n++)for(let i=0;i<32;i++)run(A.enc(n,Array.from({length:rnd(6)},()=>Array.from({length:n?rnd(5):0},()=> (rnd(2)?1:-1)*(rnd(n)+1)))));
  for(let W of [[],[1,1],[1,1,2],[1,-1],[1,1,0.5]]){ck(frame(W,1000)===null,"malformed");malformed++}
  ck(frame(A.enc(4,[[4]]),1)===null,"materialization cap");
+ ck(wordToCookFrame(A,[1,1,2],100).status==="REJECTED","invalid literal");
+ ck(wordToCookFrame(A,A.enc(100,[[100]]),10).reason==="frame-cap","unary expansion charged");
+ ck(wordToCookFrame(A,A.enc(0,[]),0).reason==="word-cap","word reads charged");
  return {checks,bits,transitions,points,maxSteps,malformed,status:"PASS"};
 }
-if(typeof module!=="undefined"){module.exports=physicalABI;if(require.main===module)console.log(JSON.stringify(physicalABI(require('./check_pnp_cslib_wordram_abi_20261207.js'),require('./check_pnp_terminal_archive_compiler.js'),require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));}
+if(typeof module!=="undefined"){module.exports=physicalABI;module.exports.wordToCookFrame=wordToCookFrame;if(require.main===module)console.log(JSON.stringify(physicalABI(require('./check_pnp_cslib_wordram_abi_20261207.js'),require('./check_pnp_terminal_archive_compiler.js'),require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));}
