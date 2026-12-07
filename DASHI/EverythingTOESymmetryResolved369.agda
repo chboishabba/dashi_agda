@@ -1467,3 +1467,6 @@ toeFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
 
 -- Selected T5+antipodal-five basis chart; no kernel or physical promotion.
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
+
+-- Actual selected free-module bracket; finite tensor/kernel acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
