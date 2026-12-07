@@ -4,6 +4,8 @@
  * Build: cc -std=c11 -O2 -Wall -Wextra -Werror grh_ep_wide_handoff.c -lgmp
  */
 #include "grh_pocklington_resume.c"
+#define DASHI_JOURNAL_EXTERNAL_RESTART
+#include "grh_pocklington_journal.c"
 #include <inttypes.h>
 
 static bool decimal(mpz_ptr n,const char *s){
@@ -55,16 +57,36 @@ static bool emit_primes(const unsigned char *bytes,size_t len,uint64_t expected_
     ok=r.pos==r.len&&count==expected_count;
  done:mpz_clears(n,e,NULL);dashi_pock_clear(g);free(g);return ok;
 }
+/* Journal lane retains verified prime labels in its private replayed state.
+ * Each new frame is verified and synced without reading older frames. */
+static int run_journal(const char *path,const pock_progression *scope,bool init,uint64_t floor,uint64_t target,uint64_t budget,unsigned long trials,unsigned long witnesses){
+    proof_journal j;if(!dashi_journal_open(&j,path,scope,init,floor))return 2;
+    pock_dag *g=malloc(sizeof *g);if(!g){dashi_journal_close(&j);return 3;}dashi_pock_init(g);
+    mpz_t e;mpz_init(e);uint64_t before=j.state.checked;const char *blocked="BUDGET";int rc=0;
+    while(j.state.live&&j.state.count<target&&j.state.checked-before<budget){
+        restart_record r;if(!acquire(j.state.next,e,g,&r,trials,witnesses)){blocked="CERTIFICATE";break;}
+        bool ok=dashi_journal_append(&j,g,&r);dashi_pock_clear(g);
+        if(!ok){if(j.poisoned){rc=4;goto done;}blocked="EXTENSION_REFUSED";break;}
+    }
+    for(uint64_t i=0;i<j.state.count;++i)if(gmp_printf("PRIME %Zd\n",j.primes[i])<0){rc=3;goto done;}
+    const char *status=j.state.count>=target?"FOUND":j.state.live?"INCOMPLETE":"EXHAUSTED";
+    printf("RESULT %s checked=%"PRIu64" primes=%"PRIu64" complete=%u new=%"PRIu64" reason=%s\n",status,j.state.checked,j.state.count,(unsigned)!j.state.live,j.state.checked-before,j.state.count>=target||!j.state.live?"NONE":blocked);
+    rc=fflush(stdout)==0?0:3;
+ done:mpz_clear(e);free(g);dashi_journal_close(&j);return rc;
+}
 int main(int argc,char **argv){
-    /* init|resume path q a lo hi target budget min_checked trials witnesses */
-    if(argc!=12|| (strcmp(argv[1],"init")&&strcmp(argv[1],"resume")))return 2;
-    bool init=!strcmp(argv[1],"init");const char *path=argv[2];uint64_t target,budget,floor,trials,witnesses;
+    /* init|resume|journal-init|journal-resume path q a lo hi target budget min_checked trials witnesses */
+    if(argc!=12)return 2;
+    bool journal_mode=!strcmp(argv[1],"journal-init")||!strcmp(argv[1],"journal-resume");
+    if(!journal_mode&&strcmp(argv[1],"init")&&strcmp(argv[1],"resume"))return 2;
+    bool init=!strcmp(argv[1],"init")||!strcmp(argv[1],"journal-init");const char *path=argv[2];uint64_t target,budget,floor,trials,witnesses;
     if(!small(argv[7],&target)||!small(argv[8],&budget)||!small(argv[9],&floor)||!small(argv[10],&trials)||!small(argv[11],&witnesses)||
        !target||target>RESTART_RECORDS||budget>RESTART_RECORDS||floor>RESTART_RECORDS||trials>200000||witnesses>POCK_WITNESS_CAP||(init&&floor))return 2;
     mpz_t q,a,lo,hi,e;mpz_inits(q,a,lo,hi,e,NULL);pock_progression scope,s;bool scoped=false,live=false;int rc=2;
     unsigned char *buf=NULL,*tmp=NULL;pock_dag *g=NULL;size_t len=0;const char *blocked="BUDGET";
     if(!decimal(q,argv[3])||!decimal(a,argv[4])||!decimal(lo,argv[5])||!decimal(hi,argv[6])||!dashi_pock_progression_init(&scope,q,a,lo,hi))goto done;
-    scoped=true;buf=malloc(RESTART_BYTES);tmp=malloc(RESTART_BYTES);g=malloc(sizeof *g);if(!buf||!tmp||!g){rc=3;goto done;}dashi_pock_init(g);
+    scoped=true;if(journal_mode){rc=run_journal(path,&scope,init,floor,target,budget,(unsigned long)trials,(unsigned long)witnesses);goto done;}
+    buf=malloc(RESTART_BYTES);tmp=malloc(RESTART_BYTES);g=malloc(sizeof *g);if(!buf||!tmp||!g){rc=3;goto done;}dashi_pock_init(g);
     if(init){struct stat st;if(lstat(path,&st)==0||errno!=ENOENT)goto done;
         if(!dashi_restart_encode(buf,RESTART_BYTES,&len,&scope,g,NULL,0)){rc=3;goto done;}
         publish_status p=dashi_restart_publish(path,buf,len,&scope,0);if(p!=PUBLISH_DURABLE){rc=p==PUBLISH_RENAMED_UNSYNCED?4:3;goto done;}}
@@ -75,7 +97,7 @@ int main(int argc,char **argv){
     while(s.live&&s.count<target&&s.checked-before<budget){
         restart_record r;if(!acquire(s.next,e,g,&r,(unsigned long)trials,(unsigned long)witnesses)){blocked="CERTIFICATE";break;}
         size_t used;bool ok=dashi_restart_extend(buf,len,&scope,s.checked,r.kind==RESTART_PRIME?g:NULL,&r,tmp,RESTART_BYTES,&used);dashi_pock_clear(g);
-        if(!ok){blocked="TRANSCRIPT_LIMIT";break;}
+        if(!ok){blocked="EXTENSION_REFUSED";break;}
         pock_progression next;if(!dashi_restart_replay(tmp,used,&scope,&next)){rc=3;goto done;}
         publish_status p=dashi_restart_publish(path,tmp,used,&scope,next.checked);
         if(p!=PUBLISH_DURABLE){dashi_pock_progression_clear(&next);rc=p==PUBLISH_RENAMED_UNSYNCED?4:3;goto done;}
