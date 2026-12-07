@@ -544,3 +544,6 @@ Native trace weight order terminal source: nonnegative norm sum, scaled margin i
 
 ## Native polynomial sign receiver for coherent shifts
 T5E8NativeBishopPolynomialGuardExact supplies arbitrary-degree native Horner absolute bound, leading sign and all-scales guardPositive via original Bishop order. Exact actual fixture and complete patch guard audit produces rational sqrt5 bracket witnesses (including all-witnesses stream); see Docs/proofs/E8NativeWindowGuard20261207.md. Native coefficient ring/absolute readback and complete window consumer remain separate; kernel not run.
+
+## Serialized quadratic coefficient guard readback
+T5E8NativeBishopQuadraticGuardReadExact uses rational pairs solely as the existing certificate encoding, reads add/neg/sub/mul into canonical Bishop sqrt5, consumes exact-zero/positive bracket witnesses and absolute magnitude witnesses, and supplies encodedGuard on all scales via native guardPositive. Remaining actual root/dual polynomial coefficient correspondence and serialized proof-inhabitant generation, kernel acceptance. No additional scalar semantics or analytic oracle.
