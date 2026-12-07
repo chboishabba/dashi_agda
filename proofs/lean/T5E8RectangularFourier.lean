@@ -158,10 +158,9 @@ theorem forward_inverse (g : Rect M N → ℂ) : forward (inverse g) = g := by
     _ = (Fintype.card (Rect M N) : ℂ)⁻¹ *
       ∑ x : Rect M N, ∑ l : Rect M N,
         (phase k (-x) * phase l x) * g l := by
-      rw [Finset.mul_sum]
+      simp only [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro x hx
-      rw [Finset.mul_sum, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro l hl
       ring
@@ -228,10 +227,15 @@ abbrev Depth (j : ℕ) (odd : Bool) := Rect (periodX j) (periodY j odd)
 
 theorem depth_card (j : ℕ) (odd : Bool) :
     Fintype.card (Depth j odd) = 81^(2*j + if odd then 1 else 0) := by
-  cases odd <;>
-    simp [Depth, Rect, periodX, periodY, Fintype.card_pi, ZMod.card,
-      Fintype.card_prod, pow_add, pow_mul] <;>
-    ring
+  calc
+    _ = (periodX j * periodY j odd)^4 := by
+      simp [Depth, Rect, Fintype.card_pi, Fintype.card_prod, ZMod.card]
+    _ = _ := by
+      cases odd <;> simp only [periodX, periodY, Bool.false_eq_true, if_false, if_true, Nat.add_zero]
+      · rw [← pow_add, ← pow_mul, show (81 : ℕ) = 3^4 by decide, ← pow_mul]
+        congr 1 <;> omega
+      · rw [← pow_add, ← pow_mul, show (81 : ℕ) = 3^4 by decide, ← pow_mul]
+        congr 1 <;> omega
 
 /-- The integer lift is the SAME four Smith pairs, no new phase chart. -/
 def reduce (x : PairLattice) : Rect M N :=
