@@ -826,3 +826,83 @@ module ProjectiveColumnWitness where
   directionMerge tri-high tri-high tri-low = refl
   directionMerge tri-high tri-high tri-mid = refl
   directionMerge tri-high tri-high tri-high = refl
+
+
+-- §106: six distinct projective directions, not repeated columns.
+module BinaryCubeSaturation where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Product using (Σ; _,_; _×_)
+  import DASHI.ComputerScience.BinaryBalancedTernarySubcarrierExact as Binary
+  import DASHI.Foundations.Base369BinaryTernaryRefinement as Resolution
+  open FunctionalMotif using (reference)
+
+  -- Original binary/ternary resolution counts, not a base conversion.
+  binaryCount : Resolution.sectorCount (Resolution.resolution23 6 0) ≡ 64
+  binaryCount = refl
+  ternaryCount : Resolution.sectorCount (Resolution.resolution23 0 3) ≡ 27
+  ternaryCount = refl
+
+  record SixSigns : Set where
+    constructor signs
+    field a b c d e f : Bool
+  open SixSigns
+
+  sum3 : TriTruth → TriTruth → TriTruth → TriTruth
+  sum3 x y z = F.triAdd x (F.triAdd y z)
+
+  xValue : SixSigns → TriTruth
+  xValue s = sum3 (reference (a s)) (reference (d s)) (reference (e s))
+  yValue : SixSigns → TriTruth
+  yValue s = sum3 (reference (b s)) (reference (d s)) (reference (f s))
+  zValue : SixSigns → TriTruth
+  zValue s = sum3 (reference (c s)) (reference (e s)) (reference (f s))
+
+  -- A constructive section for every point of the whole ternary cube.
+  section : (x y z : TriTruth) → Σ SixSigns (λ s →
+    (xValue s ≡ x) × ((yValue s ≡ y) × (zValue s ≡ z)))
+  section tri-low tri-low tri-low = signs false false false false false false , refl , refl , refl
+  section tri-low tri-low tri-mid = signs false false true false false false , refl , refl , refl
+  section tri-low tri-low tri-high = signs true true false true true true , refl , refl , refl
+  section tri-low tri-mid tri-low = signs false true false false false false , refl , refl , refl
+  section tri-low tri-mid tri-mid = signs false true true false false false , refl , refl , refl
+  section tri-low tri-mid tri-high = signs true false true true true false , refl , refl , refl
+  section tri-low tri-high tri-low = signs true false true true true true , refl , refl , refl
+  section tri-low tri-high tri-mid = signs true true false true true false , refl , refl , refl
+  section tri-low tri-high tri-high = signs true true true true true false , refl , refl , refl
+  section tri-mid tri-low tri-low = signs true false false false false false , refl , refl , refl
+  section tri-mid tri-low tri-mid = signs true false true false false false , refl , refl , refl
+  section tri-mid tri-low tri-high = signs false false true false true false , refl , refl , refl
+  section tri-mid tri-mid tri-low = signs true true false false false false , refl , refl , refl
+  section tri-mid tri-mid tri-mid = signs true true true false false false , refl , refl , refl
+  section tri-mid tri-mid tri-high = signs false true true false true false , refl , refl , refl
+  section tri-mid tri-high tri-low = signs false true false true false false , refl , refl , refl
+  section tri-mid tri-high tri-mid = signs false true true true false false , refl , refl , refl
+  section tri-mid tri-high tri-high = signs true true true false false true , refl , refl , refl
+  section tri-high tri-low tri-low = signs false true true true true true , refl , refl , refl
+  section tri-high tri-low tri-mid = signs true false false false true false , refl , refl , refl
+  section tri-high tri-low tri-high = signs true false true false true false , refl , refl , refl
+  section tri-high tri-mid tri-low = signs true false false true false false , refl , refl , refl
+  section tri-high tri-mid tri-mid = signs true false true true false false , refl , refl , refl
+  section tri-high tri-mid tri-high = signs true true true false true false , refl , refl , refl
+  section tri-high tri-high tri-low = signs true true false true false false , refl , refl , refl
+  section tri-high tri-high tri-mid = signs true true true true false false , refl , refl , refl
+  section tri-high tri-high tri-high = signs false true true true true false , refl , refl , refl
+
+  -- The image's row reversal is the original complement, applied
+  -- to the first bit of each local acceptance pair.
+  accept : Bool → Bool → Bool
+  accept false false = false
+  accept false true = true
+  accept true false = true
+  accept true true = true
+
+  subsetBit : Bool → Bool → Bool
+  subsetBit false _ = true
+  subsetBit true v = v
+
+  rowComplement : (a b : Bool) →
+    accept (Binary.boolComplement a) b ≡ subsetBit a b
+  rowComplement false false = refl
+  rowComplement false true = refl
+  rowComplement true false = refl
+  rowComplement true true = refl
