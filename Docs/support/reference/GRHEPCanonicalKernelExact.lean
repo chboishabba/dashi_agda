@@ -281,4 +281,18 @@ theorem first_hankel_minor_taylor (e1 e2 e3 : ℝ) :
 #print axioms second_reciprocal_moment_of_turan
 #print axioms first_hankel_minor_taylor
 
+
+/-- The two-atom contribution to the actual first Hankel minor is
+strictly positive for distinct positive reciprocal-square addresses. -/
+theorem two_positive_atom_hankel (a b : ℝ) :
+    (a+b)*(a^3+b^3)-(a^2+b^2)^2 = a*b*(a-b)^2 := by ring
+
+theorem two_positive_atom_hankel_strict (a b : ℝ)
+    (ha : 0<a) (hb : 0<b) (hab : a ≠ b) :
+    0 < (a+b)*(a^3+b^3)-(a^2+b^2)^2 := by
+  rw [two_positive_atom_hankel]
+  exact mul_pos (mul_pos ha hb) (sq_pos_of_ne_zero (sub_ne_zero.mpr hab))
+
+#print axioms two_positive_atom_hankel_strict
+
 end Dashi.GRHEPCanonicalKernelExact
