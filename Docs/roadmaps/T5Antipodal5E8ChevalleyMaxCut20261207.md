@@ -495,3 +495,6 @@ Quantitative relative density by original inflation basis A^4 S and nearest inte
 
 ## Formal three-way window policy receiver
 T5E8WindowThreeWay.lean consumes T5E8LiteralWindow, proves strict positive-margin lift iff outward radial extension, converts a feasible positive-mass exact support equality into radial-boundary classification using the existing Farkas rejection, proves disjointness and closed/strict policy equivalences. Source-written only; formal implementation-to-certificate production and topological relative-interior equivalence still separate. No boundary avoidance assumption.
+
+## Bounded original model-set enumeration
+Tighter root-cell radius sqrt8 from signed pair inequalities; exact parity sphere pruning, original chart inverse and three-way acceptance, with explicit incomplete budget state. scripts/e8_model_set_enumerate.cjs and receipt. Origin, original shell, shifted radius-zero and limit controls executed. Universal finite completeness mathematical proof written; kernel and native scalar/order transport outstanding. Rebased unchanged blobs from 80e1a221af10b40d794e9d0d64ff3d9a33b7e6ed onto the concurrent head.
