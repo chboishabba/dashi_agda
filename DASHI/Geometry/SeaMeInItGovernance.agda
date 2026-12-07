@@ -10,3 +10,7 @@ import DASHI.Geometry.SeaMeInItMorphologyHyperfabricExact
 import DASHI.Geometry.SeaMeInItPointwiseReductionExact
 import DASHI.Geometry.SeaMeInItDifferentialTransportExact
 import DASHI.Geometry.SeaMeInItWholeGarmentWeldExact
+import DASHI.Reasoning.TypedHyperfabricCompositionExact
+import DASHI.Geometry.SeaMeInItDomainHyperfabricExact
+import DASHI.Geometry.SeaMeInItBoundaryConditionedSearchExact
+import DASHI.Physics.Textile.JacquardSpatialControlExact
