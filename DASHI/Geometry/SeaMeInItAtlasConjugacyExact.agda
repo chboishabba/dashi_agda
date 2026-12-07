@@ -2,7 +2,9 @@ module DASHI.Geometry.SeaMeInItAtlasConjugacyExact where
 
 open import DASHI.Core.Prelude
 import DASHI.Core.CoarseFineRelativeFibreExact as F
-import DASHI.Geometry.SeaMeInItDifferentialTransportExact as D
+import DASHI.Geometry.SeaMeInItMaterialFibreExact as M
+import DASHI.Core.GovernedIndexedResidualCubeExact as Cube
+import DASHI.Core.GovernedDiagramCore as Diagram
 
 -- JMD / DASHI, atlas specialization of exact reversible transport.
 -- Inspiration: Eleftherios Theodosiadis, Explicit Multi-slit Loewner
@@ -59,8 +61,8 @@ consumerReadback a b q x = cong q (reopen b (decode a x))
 
 -- Coarse/fine transport: the chart coordinate alone need not separate
 -- states. Reuse exact reopening rather than assert a coarse inverse.
-refinedConsumer : ∀ {M Q} (f : F.CoarseFineReopening M)
-  (a : Chart M M) (q : M → Q) (m : M) →
+refinedConsumer : ∀ {M A Q} (f : F.CoarseFineReopening M)
+  (a : Chart M A) (q : M → Q) (m : M) →
   q (decode a (encode a (F.reopen f (F.coarse f m) (F.relativeFine f m)))) ≡ q m
 refinedConsumer f a q m = trans
   (cong q (reopen a (F.reopen f (F.coarse f m) (F.relativeFine f m))))
@@ -69,3 +71,54 @@ refinedConsumer f a q m = trans
 -- Tangent/cotangent maps can be instantiated as separate Charts on the
 -- corresponding actual fibre. Their pairing preservation requires the
 -- producer's Jacobian/dual law; it does not follow from point bijection.
+
+
+materialDirect : Chart M.MaterialPoint M.MaterialPoint
+materialDirect = record
+  { encode = λ x → x ; decode = λ x → x
+  ; reopen = λ x → refl ; close = λ x → refl }
+
+materialReversed : Chart M.MaterialPoint M.MaterialPoint
+materialReversed = record
+  { encode = M.reverseChart ; decode = M.reverseChart
+  ; reopen = M.reverseChartTwice ; close = M.reverseChartTwice }
+
+-- Consume the SAME cube owner as the E8 directional lattice branch.
+-- x and z are two independent rechart choices, y is intrinsic evolution.
+-- All six faces are derived, including the opposite chart paths.
+module AtlasCube {Material A B E F : Set}
+  (a : Chart Material A) (b : Chart Material B)
+  (e : Chart Material E) (f : Chart Material F)
+  (u : Material → Material) where
+
+  cube : Cube.Cube
+  cube = record
+    { A = A ; B = B ; C = A ; D = B
+    ; E = E ; F = F ; H = E ; I = F
+    ; x00 = transition a b ; x10 = transition a b
+    ; x01 = transition e f ; x11 = transition e f
+    ; y00 = step a u ; y10 = step b u
+    ; y01 = step e u ; y11 = step f u
+    ; z00 = transition a e ; z10 = transition b f
+    ; z01 = transition a e ; z11 = transition b f }
+
+  faces : Cube.Faces cube
+  faces = record
+    { Rxy0 = λ _ → ⊥ ; Rxz0 = λ _ → ⊥ ; Ryz0 = λ _ → ⊥
+    ; Rxy1 = λ _ → ⊥ ; Rxz1 = λ _ → ⊥ ; Ryz1 = λ _ → ⊥ }
+
+  chartPaths : (x : A) →
+    transition b f (transition a b x) ≡ transition e f (transition a e x)
+  chartPaths x = trans (cocycle a b f x) (sym (cocycle a e f x))
+
+  exactFaces : Cube.ExactFaces cube faces
+  exactFaces = record
+    { pxy0 = Diagram.commutingSquareWitness (λ x → sym (transportStep a b u x))
+    ; pxz0 = Diagram.commutingSquareWitness chartPaths
+    ; pyz0 = Diagram.commutingSquareWitness (transportStep a e u)
+    ; pxy1 = Diagram.commutingSquareWitness (λ x → sym (transportStep e f u x))
+    ; pxz1 = Diagram.commutingSquareWitness chartPaths
+    ; pyz1 = Diagram.commutingSquareWitness (transportStep b f u) }
+
+  oppositePaths : (x : A) → Cube.xyz cube x ≡ Cube.zyx cube x
+  oppositePaths = Cube.xyz-zyx {c = cube} {r = faces} exactFaces
