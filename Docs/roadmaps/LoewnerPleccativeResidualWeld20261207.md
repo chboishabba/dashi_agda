@@ -3346,3 +3346,209 @@ corpus acceptance unpaid. Independent local Python: 800 bounded
 NNLS cases, 4444 projection coordinates, 3000 coherent cap cases,
 600 temporal graphs / 21789 exhaustive paths / 2104 optimal-state
 retentions. No Cargo, Lean, Agda, CI or physical device execution.
+
+
+## X. Unified original chordal global-image proof and boundary certificates
+
+Starting #1582 4bb57824 (mergeable), #1580 67b267ab
+(mergeable). W's exact rational-exponent wall and E8 minimality
+source already exist; no duplicate construction. Original source:
+Theodosiadis DOI 10.1007/s40315-024-00567-y, Theorem 7 and §4.
+This section supplies a single centered-residue proof route on
+the actual P/Q and backward flow, not a new priority claim for
+the four classical global image classifications. Retain the
+factor-of-two correction and rho=0 coverage from W1.
+
+### X1. Real-root boundary fan and common univalence
+
+In all-real-root regimes let rho be the unique positive-residue
+simple root or the unique multiple root. There are n+1 roots
+counted with multiplicity, for n distinct positive drivers.
+Between every two consecutive driver poles p=P/Q goes from
++infinity to -infinity and has at least one real root. Counting
+sign changes over the full real line (p negative at -infinity,
+positive at +infinity; each of the n poles has upward jump)
+shows that in the all-simple case exactly one root crosses
+upwards and n cross downwards. In the double case the n-1
+remaining simple roots all cross downwards; in the triple
+case n-2 remaining simple roots and the triple root cross
+downwards. Thus other residues a_j are negative. In the
+simple case the distinguished residue B is >=1 by sum of
+residues=1. In the double case A2!=0. In the triple case
+A3<0 by W1. Root multiplicity at most three follows also
+from p'''(x)=-24 sum b_j/(x-k_j)^4<0 away from poles.
+
+Use T(z)=1/(rho-z), u_j=T(lambda_j), and centered K with
+K'=Q/P, log arguments in (0,pi) for real roots. Extend W1's
+Möbius formula to all three cases by setting absent A2,A3
+to zero:
+ (K composed T^-1)'(u)
+ = sum a_j/(u-u_j) - 1/u + A2 - A3*u.
+The imaginary part is strictly positive on H. Indeed each
+residue term is -a_j y/((x-u_j)^2+y²)>=0, the -1/u term
+gives y/(x²+y²)>0, and -A3*y>=0. Integrate the derivative
+along a straight line segment in H: the difference quotient
+has positive imaginary part and hence is nonzero. Thus K
+is univalent in all three real-root regimes.
+
+For each open real gap between roots, including the outer
+gaps, the imaginary boundary value is constant:
+ Y(x)=pi sum_(lambda>x) A1(lambda).
+At most one driver occurs in a gap (between consecutive
+drivers there must be a root). At each driver K'=0 and
+K''=1/(4b)>0, since p has residue 4b there. There are no
+other zeros of K' in that gap, so a gap with a driver has
+strictly decreasing then increasing real K and has a
+unique minimum tip K(k). The real limits at both ends
+are +infinity: the non-special simple roots give
+a log|x-lambda| -> +infinity for a<0, infinity gives
+log|x| -> +infinity, and a triple root gives
+-A3/(2(x-rho)^2) -> +infinity. A special simple root
+gives -infinity and a double root has one -infinity side.
+A gap containing a driver cannot have a -infinity end
+by its monotonicity about the finite minimum. An empty
+gap is strictly monotone since K' has no zeros or poles
+there, and therefore must have opposite infinite endpoint
+limits. Hence the simple case has two empty gaps adjacent
+to rho; double has one empty gap at its -infinity side;
+triple has none. Every nonempty gap maps its boundary to
+K(k)+[0,infinity). Empty gaps map to entire horizontal
+lines. All heights are distinct: across every negative
+residue Y increases strictly; to the left of rho values
+are >=pi, to the right <=0, by sum of residues=1.
+
+Simple case: two empty levels bound a horizontal strip
+of width pi B. Imaginary log contribution is the Poisson
+average of the boundary step function Y: arg(z-lambda)
+equals the integral from -infinity to lambda of
+y/((x-s)^2+y²) ds. Therefore the harmonic imaginary
+part lies strictly between the extreme empty levels.
+Every slit height is strictly interior. K image is that
+strip minus the n rightward horizontal rays. Exponentiating
+exp(-K/B) is injective on the strip of width pi B and
+sends it to the original rotated half-plane minus radial
+segments from its boundary origin. Source h differs at
+most by its fixed normalization constant.
+
+Double case: the empty line height is the minimum if
+A2>0 (empty gap on right of rho), maximum if A2<0
+(empty gap on left). This follows from the ordered
+negative-residue jumps and the left/right height bounds.
+The imaginary logarithmic part is again a Poisson average
+between the extreme boundary levels, and the rational
+term -A2/(z-rho) has imaginary part A2*y/|z-rho|².
+Thus K lies strictly on the required side of the empty
+line, with every slit height strictly inside that half-plane.
+The image is precisely that half-plane minus the n rightward
+horizontal rays. Triple case: image is the full plane minus
+the n rightward horizontal rays.
+
+For the asserted surjectivity in each case: K extends
+continuously to every finite nonroot real point; it diverges
+in modulus at roots (highest nonzero rational pole dominates
+all logarithms for multiple roots), and at infinity since
+K=log z+O(1/z) on the exterior upper half-plane with the
+specified branches. Thus all finite boundary values are
+exactly those lines and rays. None belongs to the open
+univalent image, since continuity of its inverse would then
+force an approaching boundary sequence to approach an
+interior point. Conversely any finite boundary point of the
+image has a sequence of preimages escaping compact subsets,
+hence tends along a subsequence to a nonroot real boundary
+point (the divergent ends are excluded). There are no other
+finite boundary points. Each proposed slit domain is connected:
+move horizontally left of all finite slit tips before
+changing height, within the relevant strip/half-plane/plane.
+The nonempty open image is relatively closed in that domain,
+so it is the whole domain. This closes the classical real-root
+global image proof at the mathematical level.
+
+### X2. Complex root image and spiral-period separation
+
+In the complex regime there is one conjugate pair beta,bar beta
+and n-1 real simple roots, one in each inter-driver gap by
+the degree count. All real residues a_j<0. B=Q(beta)/P'(beta)
+satisfies 2 Re B + sum a_j=1, hence Re B>=1/2.
+Define H=(z-beta) times the exponential of the other
+normalized logarithms divided by B, equivalent to exp(K/B)
+with the beta log eliminated by exponentiation. The other
+roots lie outside H, so the chosen logarithms are analytic
+through H, and H has a simple zero only at beta.
+H(Psi_tau z)=exp(-tau/B) H(z) by the actual backward
+vector field -P/Q. This also proves injectivity: Psi_tau
+fixes beta, and after conformal disk conjugation its
+derivative at 0 is exp(-tau/B) of modulus <1 for tau>0.
+Schwarz lemma and compact strict contraction of |Psi_tau(z)|/|z|
+on any smaller disk give convergence of iterates to 0.
+For any two equal H values, transport both states to the
+local inverse neighborhood of beta at large integer time;
+local injectivity and flow injectivity imply equal states.
+
+On each real gap choose the boundary K log at beta with
+argument in (-pi,0), at bar beta with argument in (0,pi),
+and at real roots the upper limiting branch. These choices
+give the same H values as the globally analytic product.
+K'=Q/P is real on the nonroot real boundary. Its imaginary
+level is constant per gap and increases across each real
+root by -pi*a_j. Every gap contains exactly one driver,
+K'' at it positive, and real K tends to +infinity at both
+ends. Therefore the boundary H image is precisely the
+spiral from H(k) in the direction exp(s/B), s>=0.
+The levels have total span pi*(2 Re B-1), strictly less
+than one period 2*pi*Re B: two such spiral rays could
+coincide only if their K-level difference were an integer
+multiple of this period. Hence distinct gaps give disjoint
+spiral rays. Twist per log radius is Im(1/B)/Re(1/B)
+=-Im B/Re B, including the zero-twist straight case.
+At real roots and infinity the H modulus diverges, since
+Re(1/B)>0 and the log imaginary parts remain bounded.
+All finite boundary values are therefore these spiral rays,
+excluded from the univalent image by inverse continuity,
+and no other finite boundary points occur by the same
+escaping-preimage argument as X1. The complement is connected:
+the homeomorphism w -> w exp(-i*twist*log|w|), extended
+at 0, untwists all the rays to radial slits, whose complement
+is connected by radial contraction. The image contains 0 and
+is relatively open and closed in this complement. This gives
+the whole original spiral-slit domain. No new kernel run.
+
+### X3. Actual source receipts
+
+scripts/check_loewner_chordal_boundary.py created at 34b543d0
+and extended at 6346920b. Reuses the actual W1 source/residues
+rather than a new polynomial producer. All 11 exact symbolic
+fixtures executed locally in 1.66 s, exact final Git blob
+b0569caf785554102979fba2c8ca45615a46c3b6 matching repository.
+Restored original W1 dependency blob
+646f06b717591aa34225254b1806785504e8489e also matches exactly.
+Seven real boundary fans, including both double orientations,
+simple strip with one driver on either side and repeated zero
+and nonzero roots; four complex fans, including zero twist,
+nonzero twist, and 1,2,3 drivers. Three-driver fixture
+k=(-2,0,6), b=(51/64,5/48,595/192) gives complex residue
+51/20+17i/5, twist -4/3, relative levels/pi (0,7/20,41/10).
+Checks actual root multiplicity, residue signs and sum,
+boundary gap occupancy, heights, endpoint directions,
+tip derivative and common transformed derivative; complex
+period separation and twist. These are algebraic producers,
+not numerical conformal image samples or analytic kernel
+acceptance. proofs/lean/LoewnerChordalBoundary.lean at
+ec22b274 writes scalar residueImag_nonneg, transformed_im_pos
+and spiral_period_gap. No Lean/Agda installed; proof bodies
+not kernel checked. Formal transport of derivative/integral,
+Poisson representation, boundary/inverse continuity and
+flow convergence remains the actual analytic cut.
+
+### X4. Reconciled remaining P0
+
+Original chordal global image all four regimes now has a
+centered mathematical proof and exact boundary producer
+controls. Not yet formal analytic transport. Rational initial
+wall and exact phase/inverse dependencies already paid in
+W; general irrational wall still partial, full paired history
+stack/worker replay and arbitrary constructive real inputs
+outstanding. E8 fixed-linear minimality already written
+on #1580 67b267ab; enumeration transport and kernel pending.
+No new acoustic/Fourier native run or sibling changes.
+Current container lacks Cargo, Agda and Lean; no CI. This
+tranche did not re-execute the complete paired-history stack.
