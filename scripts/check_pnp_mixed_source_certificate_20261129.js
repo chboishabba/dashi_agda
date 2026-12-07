@@ -234,7 +234,7 @@ function replayIngress(n,input,z,B){
   // On singleton seeds an arbitrary signed gate has a baseline value
   // at the zero mask and a set of variables whose toggle changes it.
   // Keep this exact consumer quotient; never use it for multi-bit masks.
-  function singletonSparse(root,seeds){
+  function singletonSparse(root,seeds,returnPredicate=false){
    B.pay(1+seeds.length);let wanted=new Set(seeds);
    for(let v of wanted){B.pay();ck(Number.isSafeInteger(v)&&v>=1&&v<=n,'singleton seed')}
    const cache=new Map([[1,{base:false,flips:new Set()}]]);
@@ -254,7 +254,9 @@ function replayIngress(n,input,z,B){
     }
     return a>0?z:{base:!z.base,flips:z.flips};
    }
-   let z=ev(root),out=0n,words=Math.max(1,Math.ceil(seeds.length/32));
+   let z=ev(root);
+   if(returnPredicate)return v=>{B.pay();ck(wanted.has(v),'unadmitted singleton');return z.base!==z.flips.has(v)};
+   let out=0n,words=Math.max(1,Math.ceil(seeds.length/32));
    for(let i=0;i<seeds.length;i++){B.pay(1+words);if(z.base!==z.flips.has(seeds[i]))out|=1n<<BigInt(i)}
    return out;
   }
@@ -1299,7 +1301,7 @@ function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1)){
  for(let i=1;i<=n;i++){B.pay(n+1);let y=n+i+1;factors.push(G.or(-(i+1),x&bit(i)?-y:y))}
  const z=G.project(factors,order.map(v=>n+v)),root=-G.all(z.factors);
  B.pay(2*n+1);ck((G.support[Math.abs(root)]>>BigInt(n))===0n,"only activation coordinates survive");
- return {G,root,peak:z.peak,obstruct:mask=>G.evaluator(mask)(root),obstructSeeds:seeds=>G.singletonBatch(root,seeds),reopen:mask=>{
+ return {G,root,peak:z.peak,obstruct:mask=>G.evaluator(mask)(root),obstructSeeds:seeds=>G.singletonBatch(root,seeds),obstructSparse:seeds=>G.singletonSparse(root,seeds,true),reopen:mask=>{
   ck(!G.evaluator(mask)(root),"inhabited extension");
   let y=G.reopen(z,mask)>>BigInt(n);
   B.pay(1+n+H.reduce((a,c)=>a+1+c.length*(n+1),0));
@@ -1386,8 +1388,9 @@ function adaptiveProductiveCampaign(){
 
 function projectedProductive(n,Q,x,B,packed=false){
  const H=Q.F.slice(0,-1),P=supportObstructionProjection(n,H,x,B);let seeds=0;
- const packedDead=packed?P.obstructSeeds(Q.repair.map(Math.abs)):null;
- for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");let j=seeds++;let k=bit(Math.abs(l));if(!(packed?Boolean(packedDead&(1n<<BigInt(j))):P.obstruct(k))){
+ const sparse=packed==='sparse'?P.obstructSparse(Q.repair.map(Math.abs)):null;
+ const packedDead=packed===true?P.obstructSeeds(Q.repair.map(Math.abs)):null;
+ for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");let j=seeds++;let k=bit(Math.abs(l));if(!(sparse?sparse(Math.abs(l)):packed?Boolean(packedDead&(1n<<BigInt(j))):P.obstruct(k))){
   let y=P.reopen(k);ck(valid(Q.F,y),"projected original productive query");
   return {status:"WITNESS",witness:String(y),seeds,peak:P.peak}
  }}
@@ -1679,8 +1682,8 @@ function supportDemandCampaign(){
     if(cube==='support-adaptive'){
      z=adaptiveProductive(n,Q,x,B);stats.adaptiveAttempts=(stats.adaptiveAttempts??0)+z.attempts.length;stats.adaptiveWork=(stats.adaptiveWork??0)+z.work;stats.adaptiveArms=stats.adaptiveArms??{};if(z.arm)stats.adaptiveArms[z.arm]=(stats.adaptiveArms[z.arm]??0)+1;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked adaptive no productive extension',work:cap-B.left,stats}}
-    }else if(cube==='support-projected'||cube==='support-projected-packed'){
-     z=projectedProductive(n,Q,x,B,cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
+    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'){
+     z=projectedProductive(n,Q,x,B,cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked projected no productive extension',work:cap-B.left,stats}}
     }else if(cube==='component'||cube==='component-incremental'){
      z=componentProductive(n,Q,x,B,componentIndex);if(componentIndex)Object.assign(stats,componentIndex.stats());stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
