@@ -30,7 +30,7 @@ function twinAcquire(){
    }
    go(0,1n);if(model)ck(E.every(([u,v])=>model[u]!==model[v]),"original witness");
    return {status:count?"WITNESS":"EMPTY",count:String(count),model,work,classes:k,leaves};
-  }catch(e){if(e!==0)throw e;return {status:"UNKNOWN",work,classes:q?.groups.length}}
+  }catch(e){if(e instanceof RangeError)return {status:"UNKNOWN",work:cap,classes:q?.groups.length,reason:"resource"};if(e!==0)throw e;return {status:"UNKNOWN",work,classes:q?.groups.length}}
  }
  // Balanced edge cut: exact graphic rank and collective span intersection.
  function rank(n,E){let p=Array.from({length:n},(_,i)=>i);const root=i=>{while(i!==p[i])i=p[i];return i};let r=0;for(let [u,v] of E){let a=root(u),b=root(v);if(a!==b){p[a]=b;r++}}return r}
@@ -61,10 +61,12 @@ function twinAcquire(){
   // cross-kernel equivalence of meters is assumed.
   const reserve=BigInt(n+E.length+1)**2n+BigInt(n+1)*BigInt(E.length+1);
   if(reserve<=BigInt(caps.chart)){
-   receipts.chart=Number(reserve);let t=T.chart(n,E),r=T.count(t,caps.tension);receipts.tension=r.work;
-   if(r.status!=="UNKNOWN")return {...r,method:"tension-count",receipts};
+   receipts.chart=Number(reserve);
+   try{let t=T.chart(n,E),r=T.count(t,caps.tension);receipts.tension=r.work;
+    if(r.status!=="UNKNOWN")return {...r,method:"tension-count",receipts};
+   }catch(e){if(!(e instanceof RangeError))throw e;receipts.tension=caps.tension;}
   }
-  // Degree-three/four refutation only; no-refutation is not SAT.
+  // Degree-three refutation only; no-refutation is not SAT.
   if(caps.pc3>0){
    // Precharge source construction before building dense exponent keys.
    let initial=(BigInt(n)+BigInt(E.length)+1n)*(BigInt(n)+1n)*8n;
