@@ -137,3 +137,50 @@ embeddedTelescope : ∀ t n →
 embeddedTelescope t n =
   BC.≈C-trans (BC.≈C-sym (B.embedOriginalComplexMultiply (denom t) (prefix t n)))
     (B.embedOriginalComplexCongruent (telescope t n))
+
+-- Exact error transport at every cutoff. The next error is rotation
+-- by it, and TWO steps are scalar multiplication by -t².
+error : ℚ → C.RationalComplex → Nat → C.RationalComplex
+error t target n = C._-c_ (prefix t n) target
+
+negInvol : ∀ z → C.negC (C.negC z) ≡ z
+negInvol (C.complex a b) = C.complexExt (solve (a ∷ b ∷ [])) (solve (a ∷ b ∷ []))
+
+errorAdd : ∀ t target n →
+  error t target (suc n) ≡ C._+c_ (error t target n) (term t n)
+errorAdd t (C.complex a b) n with prefix t n | term t n
+... | C.complex c d | C.complex e f = C.complexExt
+  (solve (a ∷ b ∷ c ∷ d ∷ e ∷ f ∷ [])) (solve (a ∷ b ∷ c ∷ d ∷ e ∷ f ∷ []))
+
+rotationFromDenom : ∀ t z →
+  C._+c_ z (C.negC (C._*c_ (denom t) z)) ≡ C._*c_ (it t) z
+rotationFromDenom t (C.complex a b) =
+  C.complexExt (solve (t ∷ a ∷ b ∷ [])) (solve (t ∷ a ∷ b ∷ []))
+
+errorNext : ∀ t target → C._*c_ (denom t) target ≡ numer t →
+  ∀ n → error t target (suc n) ≡ C._*c_ (it t) (error t target n)
+errorNext t target law n = trans (errorAdd t target n)
+  (trans (cong (C._+c_ (error t target n))
+    (trans (sym (negInvol (term t n))) (cong C.negC (sym (pointResidual t target law n)))))
+    (rotationFromDenom t (error t target n)))
+
+ratio : ℚ → ℚ
+ratio t = 0ℚ - (t * t)
+
+rotateTwice : ∀ t z → C._*c_ (it t) (C._*c_ (it t) z) ≡ scale (ratio t) z
+rotateTwice t (C.complex a b) =
+  C.complexExt (solve (t ∷ a ∷ b ∷ [])) (solve (t ∷ a ∷ b ∷ []))
+
+errorTwo : ∀ t target → C._*c_ (denom t) target ≡ numer t →
+  ∀ n → error t target (suc (suc n)) ≡ scale (ratio t) (error t target n)
+errorTwo t target law n =
+  trans (errorNext t target law (suc n))
+    (trans (cong (C._*c_ (it t)) (errorNext t target law n))
+      (rotateTwice t (error t target n)))
+
+scaleUnit : ∀ z → scale 1ℚ z ≡ z
+scaleUnit (C.complex a b) = C.complexExt (solve (a ∷ b ∷ [])) (solve (a ∷ b ∷ []))
+
+scaleCompose : ∀ r s z → scale r (scale s z) ≡ scale (r * s) z
+scaleCompose r s (C.complex a b) =
+  C.complexExt (solve (r ∷ s ∷ a ∷ b ∷ [])) (solve (r ∷ s ∷ a ∷ b ∷ []))
