@@ -27,7 +27,38 @@ function audit(){
   const majorant=mul(q(9),pow(mul(q(2),t),N+1));
   bounds.push({denominator:d,degree:N,geometricTail:tail.map(String),compositionTail:majorant.map(String)});
  }
- return {coefficients:N+1,recurrence,bounds};
+ 
+ // Actual finite atan partial and outer factorial polynomial. Limit
+ // this independent rational evaluation to 16 cutoffs: evaluating
+ // enormous exact outer denominators is not needed for the theorem.
+ const minus=(a,b)=>a.map((v,j)=>sub(v,b[j]));
+ const l1=a=>add(abs(a[0]),abs(a[1]));
+ let prefixResidualChecks=0,finiteCompositionChecks=0,majorantChecks=0;
+ for(const d of [5,239]){
+  const t=q(1,d),it=scale(i,t),num=plus(one,it),den=minus(one,it),t2=mul(t,t);
+  const target=[div(sub(q(1),t2),add(q(1),t2)),div(mul(q(2),t),add(q(1),t2))];
+  let inner=zero,prefix=one,next=scale(it,q(2)),err=minus(prefix,target);
+  for(let n=0;n<=N;n++){
+   ok(eq(times(den,prefix),minus(num,next)),"all-cutoff denominator telescope");
+   ok(eq(times(den,err),scale(next,q(-1))),"exact residual");
+   const e2=minus(plus(plus(prefix,next),times(it,next)),target);
+   ok(eq(e2,scale(err,neg(t2))),"two-step scalar contraction");
+   prefixResidualChecks+=3;
+   if(n<=16){
+    let outer=one,term=one;
+    for(let m=1;m<=n;m++){term=scale(times(term,inner),q(1,m));outer=plus(outer,term)}
+    const budget=mul(q(9),pow(mul(q(2),t),n+1));
+    ok(le(l1(minus(outer,prefix)),budget),"finite triangle-vs-rectangle bound");
+    finiteCompositionChecks++;
+   }
+   ok(le(l1(inner),mul(q(4,3),mul(q(2),t))),"inner finite absolute mass");majorantChecks++;
+   inner=plus(inner,scale(i,mul(q(n%2?-2:2,2*n+1),pow(t,2*n+1))));
+   const prev=err;prefix=plus(prefix,next);next=times(it,next);err=minus(prefix,target);
+   ok(eq(err,times(it,prev)),"error rotation");prefixResidualChecks++;
+  }
+ }
+
+ return {coefficients:N+1,recurrence,bounds,prefixResidualChecks,finiteCompositionChecks,majorantChecks};
 }
 if(require.main===module)console.log(JSON.stringify(audit(),null,2));
 module.exports={audit};
