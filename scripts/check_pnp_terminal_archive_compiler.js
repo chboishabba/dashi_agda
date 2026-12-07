@@ -664,5 +664,75 @@ function unrestrictedFixedClockCampaign(){
  return {rows,checks:rows.length};
 }
 
-module.exports={polynomialClockExactSteps,unrestrictedFixedClockCampaign,originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+
+ // §92: literal numeric rank/unrank of the original symbolic archive
+ // product. No input-dependent creation of finite control states.
+ // The row function denotes a finite table; materialization of the
+ // entire billion-row large fixture is not required for a row probe.
+ function compileIndexed(P){
+  const M=compile(P,{symbolic:true});
+  ck(Array.isArray(P.states)&&new Set(P.states).size===P.states.length,"finite local inventory");
+  const fixed=[["start"],["archive"],["return","initEnd"],["return","appendUnary"],
+    ...[0,1].flatMap(odd=>[0,1].map(pair=>["return","pass",odd,pair])),
+    ...[0,1].flatMap(odd=>[0,1].map(pair=>["pass",odd,pair])),
+    ["appendUnary"],["initEnd"],["seekL","init"],["seekL","read"],["init"],["read"],
+    ["abortFindR",-2],["abortFindR",-3],["abortClear",-2],["abortClear",-3],
+    ["findR"],["shiftR"],["shiftOld"],["shiftRead"],["shiftBack"],["clearOldL"],["afterL"]];
+  const F=new Map(fixed.map((q,i)=>[JSON.stringify(q),i])),L=new Map(P.states.map((q,i)=>[q,i]));
+  const alphabet=["_","L","R","U",...P.data],A=new Map(alphabet.map((s,i)=>[s,i]));
+  const symbols=M.symbols,ids=new Map(symbols.map((w,i)=>[JSON.stringify(w),i]));
+  const base=fixed.length,local=P.states.length,shift=base+6*local,count=shift+alphabet.length;
+  function encodeState(q){
+   if([-1,-2,-3].includes(q))return q;
+   if(!Array.isArray(q))throw Error("invalid physical state");
+   let k=F.get(JSON.stringify(q));if(k!==undefined)return k;
+   if(q.length===3&&(q[0]==="sub"||q[0]==="grow")&&L.has(q[1])&&[0,1,2].includes(q[2]))
+    return base+(q[0]==="grow"?3*local:0)+3*L.get(q[1])+q[2];
+   if(q.length===2&&q[0]==="shiftWrite"&&A.has(q[1]))return shift+A.get(q[1]);
+   throw Error("unindexed control "+JSON.stringify(q))
+  }
+  function decodeState(q){
+   if([-1,-2,-3].includes(q))return q;
+   ck(Number.isSafeInteger(q)&&q>=0&&q<count,"numeric physical state");
+   if(q<base)return fixed[q].slice();
+   if(q<shift){const r=q-base,g=r>=3*local,u=r%(3*local);return [g?"grow":"sub",P.states[Math.floor(u/3)],u%3]}
+   return ["shiftWrite",alphabet[q-shift]]
+  }
+  function encodeSymbol(w){const k=ids.get(JSON.stringify(w));ck(k!==undefined,"physical product symbol");return k}
+  function decodeSymbol(k){ck(Number.isSafeInteger(k)&&k>=0&&k<symbols.length,"numeric product symbol");return symbols[k].slice()}
+  function step(q,w,b){
+   ck(q>=0&&[0,1,2].includes(b),"live numeric row");
+   const r=M.dispatch(decodeState(q),decodeSymbol(w),b);
+   return [encodeState(r[0]),encodeSymbol(r[1]),r[2],r[3]]
+  }
+  function dispatch(q,w,b){
+   const r=step(encodeState(q),encodeSymbol(w),b);
+   return [decodeState(r[0]),decodeSymbol(r[1]),r[2],r[3]]
+  }
+  ck(encodeState(M.entry)===0&&encodeSymbol(M.blank)===2,"original entry/blank");
+  return {stateCount:count,symbolCount:symbols.length,encodeState,decodeState,encodeSymbol,decodeSymbol,
+   step,dispatch,entry:M.entry,blank:M.blank,symbols}
+ }
+ function indexedArchiveCampaign(){
+  let checks=0,stateRoundtrips=0,symbolRoundtrips=0,runs=0,rows=[];
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  for(let P of [sweepProgram(),sweepProgram(true),tinyMCSP()]){
+   const I=compileIndexed(P),M=compile(P),S=compile(P,{symbolic:true});
+   for(let q=0;q<I.stateCount;q++){ck(I.encodeState(I.decodeState(q))===q);stateRoundtrips++}
+   for(let w=0;w<I.symbolCount;w++){ck(I.encodeSymbol(I.decodeSymbol(w))===w);symbolRoundtrips++}
+   for(let q=0;q<M.states.length;q++)for(let w=0;w<M.symbols.length;w++)for(let b=0;b<3;b++){
+    const z=M.step(q,w,b),r=I.step(I.encodeState(M.states[q]),w,b);
+    ck(eq([I.decodeState(r[0]),r[1],r[2],r[3]],[z[0]<0?z[0]:M.states[z[0]],z[1],z[2],z[3]]),"literal reachable table correspondence");checks++
+   }
+   const N={...I,states:Array.from({length:I.stateCount},(_,q)=>I.decodeState(q))};
+   for(let n=1;n<=3;n++)for(let w=0;w<1<<(1<<n);w++){
+    const word=Array.from({length:1<<n},(_,i)=>w>>i&1),x=run(M,word),y=run(N,word);
+    ck(eq(x,y),"numeric archive execution");runs++
+   }
+   rows.push({localStates:P.states.length,indexedStates:I.stateCount,reachableStates:M.states.length,symbols:I.symbolCount})
+  }
+  return {checks,stateRoundtrips,symbolRoundtrips,runs,rows}
+ }
+
+module.exports={compileIndexed,indexedArchiveCampaign,polynomialClockExactSteps,unrestrictedFixedClockCampaign,originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
 if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--unrestricted-fixed-clock'?unrestrictedFixedClockCampaign():process.argv[2]==='--canonical-standard-call'?canonicalStandardCallCampaign():process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
