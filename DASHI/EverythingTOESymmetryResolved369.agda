@@ -1509,3 +1509,5 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeBishopGoldenProjectionExact
 -- Literal original source projector receiver; kernel acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectorDataExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticOrderExact
