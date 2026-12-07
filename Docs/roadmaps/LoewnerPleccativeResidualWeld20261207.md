@@ -4013,3 +4013,117 @@ Local check_acoustic_kernel.sh checks dependency revision and toolchain,
 then runs each with a 90 s bound. Dependency manifest/cache bootstrap,
 actual kernel execution and remaining proof repairs unpaid. No new
 theorem closure claimed from the package configuration.
+
+
+## AA. Exact algebraic logarithm winding and reverse exceptional image
+
+Starting verified #1582 f5050e26, #1580 18504cd4, #1576 723c632e,
+#1579 a1abcdfd, all mergeable. Preserve original Y/Z receivers and
+the concurrently added acoustic P9 local acceptance above. The
+initial roadmap append conflicted with that new source; refreshed
+and appended rather than overwriting it.
+
+### AA1. Remove argument-period precision dependency
+
+For nonzero algebraic complex a,b use principal Arg in (-pi,pi].
+Keep a lifted product (p,k) meaning accumulated argument =
+Arg(p)+2*pi*k. Multiply two such products: add their k values and
+the branch jump. If both principal arguments are positive, add one
+exactly when the product principal argument is nonpositive. If
+both are negative, subtract one exactly when the product principal
+argument is nonnegative. Otherwise there is no jump. This follows
+from the principal argument range and the addition identity.
+The negative real axis has positive principal argument pi.
+Inverting that factor starts with winding -1 so Arg(1/a)-2*pi=-pi.
+Binary exponentiation preserves the lift by induction. The exact
+argument sign is determined by imaginary sign then real sign; zero
+arguments excluded. Thus integer argument relation zero iff final
+product is positive real and winding is zero. No arctangent-period
+interval required. Algebraic sign and simplification budgets remain.
+
+6dc1fe48 adds check_loewner_log_winding.py; f5ae7680 integrates
+phase_zero into original rational_zero after the existing fast
+unit-product filter. Existing interval sign comparison for nonzero
+forms, Baker coordinate decomposition and max_n API retained.
+Standalone exact replay 4.23 seconds: 64 eighth-root products,
+200 signed powers, 5 further phase controls and a nonzero winding
+with product 1. Local blob 60587bf00917fb6e4b8ebd0084fcbab28b6d437b
+matches committed file. Restricted exact SymPy sign fixture oracle;
+production passes the existing general algebraic sign oracle.
+Full modified phase/paired-history regressions not rerun this pass.
+
+### AA2. Complete algebraic-point image criterion (necessity AND sufficiency)
+
+For exact nonzero algebraic physical z in D and validated algebraic
+boundary factors, write exponents gamma_j in the common algebraic
+number-field basis. Denote their rational coordinates q_j and each
+nonconstant row by a primitive integer vector m (rescaled by a
+nonzero rational). Set A_j=1-z/p_j, all in the open right half-plane.
+Z1's Baker argument proves algebraicity of h(z) implies every
+irrational coordinate log sum sum m_j Log A_j vanishes. Conversely,
+if every such sum vanishes, the original normalized logarithm
+reduces to its rational-coordinate part and
+
+    h(z) = z product A_j^(-q_j),
+
+using the principal powers, which are algebraic. For each row
+the necessary and sufficient condition for that logarithm relation
+is complex product 1 AND lifted integer winding 0. The modulus
+relation follows from exact product equality; AA1 pays the argument.
+This is a complete exact algebraicity criterion for admitted
+algebraic physical input, not a decision for arbitrary nonalgebraic
+physical inverses. z=0 is separately algebraic.
+
+At least one irrational coordinate gives a nonzero necessary
+polynomial by Z1. On any admitted algebraic ray eta isolate its
+real radii and apply ALL coordinate tests, reconstruct the algebraic
+image when accepted. Thus finite ray locus enumeration is exact
+on the admitted algebraic domain with a complete root/sign oracle.
+Polynomial/number-field budget failure is Unknown, not exclusion.
+No claim of full complex root enumeration implementation.
+
+Winding is substantive: at r=1/2 take unit argument directions
+a=exp(i*pi/6), b=exp(i*pi/12) and their conjugates. Let
+t(u)=Re u-sqrt(1/4-(Im u)^2), positive. Each A=t(u)u satisfies
+|1-A|=1/2 and is realized by an algebraic unit p=(1/2)/(1-A).
+The four resulting sites are distinct because their factor arguments
+are distinct. Primitive row (5,-5,2,-2) has sum zero, and the factor
+product is 1 (pair magnitudes cancel), but the lifted phase is
+5*pi/3+pi/3=2*pi. Positive exponents gamma_j=1/2+kappa*m_j,
+e.g. kappa=sqrt(2)/100, sum to 2. This nonzero irrational
+coordinate logarithm excludes algebraicity by Z1 even though the
+polynomial relation holds. No claim to resolve transcendental
+wall equality. This is a realized boundary-factor countercontrol,
+not a new classical transcendence theorem.
+
+9e0d5464 extends the original check_loewner_wall_baker.py with
+exponent_coordinates, algebraic_image and algebraic_ray_images.
+The latter imports the original real-root and embedding receiver;
+its full production dependency replay remains outstanding.
+Original polynomial and rational/degree controls retained. Actual
+standalone run 2.81 seconds, exit 0: original four-factor locus,
+five direct algebraic-image controls (including actual previous
+irrational witness generated without target, off-locus refusal,
+two-factor obstruction, origin and rational chart), and realizable
+winding countercontrol. Initial one-factor fixture incorrectly
+expected 2/9 for p=1; corrected to actual 2. Local blob
+95be2839b325ec72166e8ab1efe0418ed878e2f7 matches remote. The
+countercontrol tests exact realization geometry and normalized
+argument lift independently, not full four-factor driver recovery.
+Existing exact_wall already checks phase AND magnitude and uses the
+new phase comparator transitively. No arbitrary algebraic-input
+coercion, no new exact nonalgebraic coincidence decision.
+
+### AA3. E8 ordinary finite-sum sibling
+
+#1580: 355474a5 ordinary ascending Fin sum proof on original
+rank-partition field; 2d5db1d6 Lean literal centered 0/40 permutation
+and reopener; 3fc303ed executed independent exact checker (169 block
+decompositions, 36 radix groups, 81 basis fields and centered
+metric/reopen), 1.49 seconds, exact blob
+445d78541e7f6fa956e3b3ed36aacb077081f6f2; e296b056 proof entry point;
+38026bd5 sibling roadmap. Ordinary Fin-sum mathematical proof
+bodies now written. Actual cross-kernel elaboration, analytic kernel,
+native Fourier/acoustic GPU acceptance still outstanding. Preserve
+the user-provided acoustic native CPU receipts above. No CI, Agda,
+Lean, Cargo or GPU execution by this worker in this tranche.
