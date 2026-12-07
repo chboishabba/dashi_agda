@@ -73,6 +73,31 @@ def reconstruct_refined(drivers,target,tolerance=Q(1,10**30),stages=((128,256,0)
     return 'unknown','inverse refinement budget'
 
 
+def fair_stages(max_levels=None):
+    """Dovetail degree, precision and exhaustive dyadic grid independently."""
+    if max_levels is not None and (not isinstance(max_levels,int) or max_levels<0):
+        raise ValueError('invalid fair level budget')
+    level=0
+    while max_levels is None or level<max_levels:
+        for d in range(level+1):
+            for p in range(level-d+1):
+                g=level-d-p
+                yield 2+d,64+16*p,1+g
+        level+=1
+
+
+def reconstruct_fair(drivers,target,tolerance=Q(1,10**7),max_levels=4,max_n=128):
+    """Exact algebraic interior target only; None is an unbounded fair schedule.
+    The supervised entry point is the operational budget owner.
+    """
+    from check_loewner_chart_admission import validate,admitted_algebraic,chart_range
+    from check_loewner_algebraic_phase import boundary_roots,chart_factors
+    drivers=validate(drivers);target=admitted_algebraic(target)
+    status=chart_range(drivers,chart_factors(drivers,boundary_roots(drivers)),target,max_n)
+    if status!='inside':return status,None
+    return reconstruct_refined(drivers,target,tolerance,stages=fair_stages(max_levels))
+
+
 def normalized_history_diameter(cert):
     """All C(g(rw))/r, 0<r<=1, for the certified target ball."""
     from check_loewner_chart_admission import normup
@@ -187,5 +212,13 @@ def main():
              for r,c in ((Q(1,2),Q(1)),(Q(1),Q(2)))]
     assert all(a is not None for a in actions)
     p=plan(consumer,actions,Q(1,2**40));assert p is not None and p[0]==1
+    # Fair finite prefixes cover every degree/precision/grid triple at its level.
+    stages=list(fair_stages(5))
+    assert len(stages)==35 and len(set(stages))==35
+    assert (4,80,2) in stages
+    assert reconstruct_fair(D,S.S.Zero,Q(1,10**6),max_levels=1)[0]=='inside'
+    assert reconstruct_fair(D,S.Rational(1,2),max_levels=1)[0]=='outside'
+    assert reconstruct_fair(D,S.Rational(1,8),max_levels=0)[0]=='unknown'
+    print('PASS fair enumeration and interior/outside/empty-budget controls')
     print('PASS 4 arbitrary-precision point inverses; one uncertainty ball and one refusal; 4 finite robust acquisition controls; 4 physical readout intervals and costed closure')
 if __name__=='__main__':main()
