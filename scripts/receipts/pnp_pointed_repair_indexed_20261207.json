@@ -1,0 +1,24 @@
+{
+  "source": "e8a60b00333a167e0c1fb907f11e54c46c60c962",
+  "ownerBlob": "11a5d8a98acf55f850d9e1ad779ffab01f0a84f3",
+  "consumerBlob": "e028fa0294e4dbfb442601853da084bbd71e50ba",
+  "method": "V8 committed-source differential original select vs selectIndexed, same exact vertex; original logical Work, not wall time",
+  "cases": 130,
+  "unsafe": 94,
+  "duplicates": 54,
+  "faces": 910,
+  "slices": 1473,
+  "walshChecks": 1800,
+  "syntheses": 1473,
+  "wide": {
+    "axes": 96,
+    "budget": 24,
+    "gain": 48,
+    "expectedNumerator": "1101217759571072253183840",
+    "expectedDenominator": "26101718353106752508100",
+    "work": 1181692,
+    "baselineSelectionWork": 10830650,
+    "indexedSelectionWork": 1683092
+  },
+  "rejected": true
+}
