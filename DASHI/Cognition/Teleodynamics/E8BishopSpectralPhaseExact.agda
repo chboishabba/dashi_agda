@@ -5,7 +5,11 @@ module DASHI.Cognition.Teleodynamics.E8BishopSpectralPhaseExact where
 -- Actual analytic imaginary exponential; no classical-pi identification
 -- or arbitrary primitive-root premise is silently introduced.
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
-open import Data.Rational.Unnormalised using (1ℚᵘ)
+open import Data.Integer.Base using (+_)
+open import Data.Rational.Unnormalised using (0ℚᵘ; 1ℚᵘ; _/_)
+import DASHI.Foundations.BishopNatSquareRootRegularFloorExact as Root
+import DASHI.Foundations.BishopNatSquareRootSemanticSquareExact as Square
+import Data.Rational.Base as Rat
 open import Data.Rational.Base using (ℚ)
 import Real as R
 import RealProperties as RP
@@ -123,3 +127,87 @@ evolveEnergy : (inputs : Round11.BishopCutset) (t : R.ℝ) (f : Spectrum) →
 evolveEnergy inputs t (F.triple a b c) =
   RP.+-cong RP.≃-refl (RP.+-cong
     (rotateEnergy inputs t b) (rotateEnergy inputs (R.- t) c))
+
+
+-- Literal algebraic scalar attachment. Reuse the same constructed sqrt(3)
+-- as #1582 LoewnerBishopEisensteinChartExact; no analytic angle assertion.
+sqrt3 : R.ℝ
+sqrt3 = Root.canonicalFloorSquareRootReal 3
+
+sqrt3Square : R._≃_ (R._*_ sqrt3 sqrt3) (R._⋆ (+ 3 / 1))
+sqrt3Square = Square.canonicalFloorSquareRootSquaresToNat 3
+
+half : R.ℝ
+half = R._⋆ (+ 1 / 2)
+
+chart : R.ℝ → R.ℝ → C.BishopComplex
+chart a b = C.complex (R._-_ a (R._*_ half b))
+                         (R._*_ half (R._*_ sqrt3 b))
+
+chartCong : ∀ {a b c d} → R._≃_ a c → R._≃_ b d →
+  C._≈C_ (chart a b) (chart c d)
+chartCong p q = C.complex-equivalent
+  (RP.+-cong p (RP.-‿cong (RP.*-cong RP.≃-refl q)))
+  (RP.*-cong RP.≃-refl (RP.*-cong RP.≃-refl q))
+
+chartMul : (a b c d : R.ℝ) →
+  C._≈C_ (C._*C_ (chart a b) (chart c d))
+    (chart (R._-_ (R._*_ a c) (R._*_ b d))
+           (R._-_ (R._+_ (R._*_ a d) (R._*_ b c)) (R._*_ b d)))
+chartMul a b c d = C.complex-equivalent
+  (RP.≃-trans
+    (let open RP.ℝ-Solver in
+      solve 5 (λ a b c d s →
+        ((a ⊖ (Κ (+ 1 / 2) ⊗ b)) ⊗ (c ⊖ (Κ (+ 1 / 2) ⊗ d))) ⊖
+        ((Κ (+ 1 / 2) ⊗ (s ⊗ b)) ⊗ (Κ (+ 1 / 2) ⊗ (s ⊗ d)))
+        ⊜ (((a ⊗ c) ⊖ (b ⊗ d)) ⊖
+          (Κ (+ 1 / 2) ⊗ (((a ⊗ d) ⊕ (b ⊗ c)) ⊖ (b ⊗ d)))) ⊕
+          ((Κ (+ 1 / 4) ⊗ (b ⊗ d)) ⊗ (Κ (+ 3 / 1) ⊖ (s ⊗ s))))
+        RP.≃-refl a b c d sqrt3)
+    (RP.≃-trans
+      (RP.+-cong RP.≃-refl
+        (RP.*-cong RP.≃-refl
+          (RP.+-cong RP.≃-refl (RP.-‿cong sqrt3Square))))
+      (let open RP.ℝ-Solver in
+        solve 4 (λ a b c d →
+          ((((a ⊗ c) ⊖ (b ⊗ d)) ⊖
+            (Κ (+ 1 / 2) ⊗ (((a ⊗ d) ⊕ (b ⊗ c)) ⊖ (b ⊗ d)))) ⊕
+            ((Κ (+ 1 / 4) ⊗ (b ⊗ d)) ⊗ (Κ (+ 3 / 1) ⊖ Κ (+ 3 / 1))))
+          ⊜ ((a ⊗ c) ⊖ (b ⊗ d)) ⊖
+            (Κ (+ 1 / 2) ⊗ (((a ⊗ d) ⊕ (b ⊗ c)) ⊖ (b ⊗ d))))
+          RP.≃-refl a b c d)))
+  (let open RP.ℝ-Solver in
+    solve 5 (λ a b c d s →
+      ((a ⊖ (Κ (+ 1 / 2) ⊗ b)) ⊗ (Κ (+ 1 / 2) ⊗ (s ⊗ d))) ⊕
+      ((Κ (+ 1 / 2) ⊗ (s ⊗ b)) ⊗ (c ⊖ (Κ (+ 1 / 2) ⊗ d)))
+      ⊜ Κ (+ 1 / 2) ⊗ (s ⊗ (((a ⊗ d) ⊕ (b ⊗ c)) ⊖ (b ⊗ d))))
+      RP.≃-refl a b c d sqrt3)
+
+embedCyclotomic : F.Cyclotomic3 → C.BishopComplex
+embedCyclotomic (F.cyc a b) = chart (Q.embedQ a) (Q.embedQ b)
+
+embedCyclotomicMul : (x y : F.Cyclotomic3) →
+  C._≈C_ (embedCyclotomic (x F.*C y))
+         (C._*C_ (embedCyclotomic x) (embedCyclotomic y))
+embedCyclotomicMul (F.cyc a b) (F.cyc c d) =
+  C.≈C-trans
+    (chartCong
+      (RP.≃-trans (Q.embedSubtract (Rat._*_ a c) (Rat._*_ b d))
+        (RP.+-cong (Q.embedMultiply a c) (RP.-‿cong (Q.embedMultiply b d))))
+      (RP.≃-trans (Q.embedSubtract (Rat._+_ (Rat._*_ a d) (Rat._*_ b c)) (Rat._*_ b d))
+        (RP.+-cong
+          (RP.≃-trans (Q.embedAdd (Rat._*_ a d) (Rat._*_ b c))
+            (RP.+-cong (Q.embedMultiply a d) (Q.embedMultiply b c)))
+          (RP.-‿cong (Q.embedMultiply b d)))))
+    (C.≈C-sym (chartMul (Q.embedQ a) (Q.embedQ b) (Q.embedQ c) (Q.embedQ d)))
+
+-- Same finite coefficient action as E8CyclotomicWaveEvolutionExact
+-- on the actual Bishop scalar carrier. The analytic equality of
+-- phaseFraction(2/3) with embedCyclotomic omega is still a separate
+-- Machin first-zero/selected-angle endpoint.
+algebraicRotate : F.Cyclotomic3 → C.BishopComplex → C.BishopComplex
+algebraicRotate z x = C._*C_ (embedCyclotomic z) x
+
+algebraicRotateExact : (z x : F.Cyclotomic3) →
+  C._≈C_ (embedCyclotomic (z F.*C x)) (algebraicRotate z (embedCyclotomic x))
+algebraicRotateExact = embedCyclotomicMul
