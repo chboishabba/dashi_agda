@@ -7,7 +7,7 @@ function campaign(){
  const ck=(p,m)=>{if(!p)throw Error(m)},N=6,Q=8,A=3,T=32,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const bit=(x,i)=>x>>i&1,block=(cuts,h)=>cuts.filter(c=>h>c).length;
  let seed=32768,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
- let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0};
+ let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0};
  function run(D,x,cap){
   let q=0,h=0,p=0,tape=new Map(),trace=[{q,h,p}];
   while(q>=0&&trace.length-1<cap){
@@ -73,6 +73,35 @@ function campaign(){
      ck(Math.min(Z.time,W.time)<=cap,"one complementary hybrid within cap");
      for(const v of [Z,W])if(v.time>cap){counts.mixedClockOverruns++;ck(!run(D,v.z,cap).accept,"late hybrid not accepted at cap");counts.timeoutOrHighControls++}
     }
+
+    // Entire residence profile of a block comes from ONE donor.
+    // Maximize its total over all visits, not independently per visit.
+    const costs=G.map(({h})=>{
+     let c=Array(cuts.length+1).fill(0);for(const v of h.segments)c[v.owner]+=v.end-v.start;
+     return c
+    });
+    const best=Array.from({length:cuts.length+1},(_,j)=>costs.reduce((i,c,k)=>c[j]>costs[i][j]?k:i,0));
+    const choice=best.map(i=>G[i]);
+    const maxCost=best.reduce((v,i,j)=>v+costs[i][j],0);
+    const worst=splice(D,cuts,choice.map(x=>x.R),choice.map(x=>x.h));
+    ck(worst.time===maxCost,"independent regional maxima");
+    // All combinations of two donors, not merely complements; the
+    // computed maximum must dominate all bounded sample combinations.
+    for(let k=0;k<Math.min(G.length,8);k++){
+     let c=costs[k],d=costs[(k+1)%G.length];
+     for(let mask=0;mask<1<<(cuts.length+1);mask++){
+      let total=c.reduce((v,u,j)=>v+((mask>>j&1)?u:d[j]),0);
+      ck(total<=maxCost,"maximum dominates donor selection");counts.independentMaxChecks++
+     }
+    }
+    counts.maxResidenceClasses++;
+    counts.maxResidenceTotal=Math.max(counts.maxResidenceTotal,maxCost);
+    counts.maxDonorTotal=Math.max(counts.maxDonorTotal,...G.map(x=>x.R.time));
+    if(maxCost>cap){
+     const z=run(D,worst.z,cap);
+     ck(!z.accept&&z.trace.at(-1).q>=0,"first halt overrun is actual timeout");
+     counts.maxResidenceOverruns++;counts.maxResidenceOverrun=Math.max(counts.maxResidenceOverrun,maxCost-cap)
+    }
     if(cuts.length>=2&&G.length>=3){
      const ds=Array.from({length:cuts.length+1},(_,k)=>G[k%G.length]);
      splice(D,cuts,ds.map(x=>x.R),ds.map(x=>x.h));counts.threeBlockHybrids++
@@ -101,7 +130,7 @@ function campaign(){
  })));
  test(sweep);
  for(let k=0;k<8;k++)test(Array.from({length:Q},()=>Array.from({length:A},()=>Array.from({length:A},()=>[rnd(Q+2)-2,rnd(A),rnd(3)-1,!!rnd(2)]))));
- ck(counts.unequalSegmentTimes>0&&counts.mixedClockOverruns>0&&counts.threeBlockHybrids>0&&counts.guardedReads>0,"nonvacuous controls");
+ ck(counts.unequalSegmentTimes>0&&counts.mixedClockOverruns>0&&counts.threeBlockHybrids>0&&counts.guardedReads>0&&counts.maxResidenceOverruns>0,"nonvacuous controls");
  return counts
 }
 module.exports={campaign};
