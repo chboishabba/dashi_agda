@@ -1165,3 +1165,64 @@ module ObservedTriangularSection where
       (trans (F.triAdd-comm (F.triNeg (F.triAdd t v))
                (F.triAdd t (F.triNeg v))) (signedDifference t v))
       (signedDifferenceV ts vs)
+
+
+-- §109: literal graph colouring is already a nonlinear residual
+-- of two-sign saturated vertex blocks and active edge signs.
+module ColouringResidual where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Product using (Σ; _,_; proj₁; proj₂)
+  open import Data.Empty using (⊥; ⊥-elim)
+  import DASHI.Combinatorics.GraphColouringHomomorphismCoreExact as G
+  open FunctionalMotif using (reference)
+  open ProjectiveColumnWitness using (pairSection)
+  open ObservedTriangularSection using (sub)
+
+  Different : TriTruth → TriTruth → Set
+  Different a b = a ≡ b → ⊥
+
+  nonzero : ∀ b → tri-low ≡ reference b → ⊥
+  nonzero false ()
+  nonzero true ()
+
+  distinct : ∀ x y b → sub x y ≡ reference b → Different x y
+  distinct x .x b eq refl = nonzero b (trans (sym (F.triAdd-inverseʳ x)) eq)
+
+  edgeSection : ∀ x y → Different x y →
+    Σ Bool (λ b → sub x y ≡ reference b)
+  edgeSection tri-low tri-low h = ⊥-elim (h refl)
+  edgeSection tri-low tri-mid h = true , refl
+  edgeSection tri-low tri-high h = false , refl
+  edgeSection tri-mid tri-low h = false , refl
+  edgeSection tri-mid tri-mid h = ⊥-elim (h refl)
+  edgeSection tri-mid tri-high h = true , refl
+  edgeSection tri-high tri-low h = true , refl
+  edgeSection tri-high tri-mid h = false , refl
+  edgeSection tri-high tri-high h = ⊥-elim (h refl)
+
+  record SignedGraph (g : G.RelGraph) : Set where
+    field
+      first second : G.Vertex g → Bool
+      edge : ∀ {u v} → G.Adj g u v → Bool
+      law : ∀ {u v} (p : G.Adj g u v) →
+        sub (F.triAdd (reference (first u)) (reference (second u)))
+            (F.triAdd (reference (first v)) (reference (second v)))
+        ≡ reference (edge p)
+  open SignedGraph
+
+  toColouring : ∀ {g} → SignedGraph g → G.ProperColouring g TriTruth Different
+  toColouring s = G.graphHom
+    (λ v → F.triAdd (reference (first s v)) (reference (second s v)))
+    (λ {u} {v} p → distinct _ _ (edge s p) (law s p))
+
+  fromColouring : ∀ {g} → G.ProperColouring g TriTruth Different → SignedGraph g
+  fromColouring {g} c = record
+    { first = λ v → proj₁ (pairSection (G.onVertex c v))
+    ; second = λ v → proj₁ (proj₂ (pairSection (G.onVertex c v)))
+    ; edge = λ {u} {v} p → proj₁ (edgeSection (G.onVertex c u) (G.onVertex c v)
+        (G.preservesAdj c p))
+    ; law = λ {u} {v} p → trans
+        (cong₂ sub (proj₂ (proj₂ (pairSection (G.onVertex c u))))
+                   (proj₂ (proj₂ (pairSection (G.onVertex c v)))))
+        (proj₂ (edgeSection (G.onVertex c u) (G.onVertex c v) (G.preservesAdj c p)))
+    }
