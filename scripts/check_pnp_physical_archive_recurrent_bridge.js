@@ -1,0 +1,148 @@
+'use strict';
+// Johl Brown / DASHI, agent-assisted. Original archive compiler owns input,
+// power-of-two initialization, one-cell relocation and EOF. This local
+// adapter retains the address and incumbent to the left of disposable
+// Section 76 scratch. Fixed diagnostic budget s, not calibrated s(n).
+const ck=(x,m)=>{if(!x)throw Error(m)};
+const enc=s=>s==="_"?"_":"D:"+s;
+function local(F,header,alphabet,sBudget=0){
+ ck(Number.isSafeInteger(sBudget)&&sBudget>=0,"fixed diagnostic s");
+ const go=(q,s,d=0)=>[q,s,d],bad=s=>go("unknown",s),Z="W/Z",M="W/M:";
+ const circ=["G","A","R","N","u","e","o"],ct=circ.map(x=>"W/c:"+x);
+ const init=["W/e",...Array(sBudget).fill("W/S"),"W/e","W/old","W/c:o","W/c:e","W/end"];
+ const recipes=[],ids=new Map();
+ function add(a,next){const k=JSON.stringify([a,next]);if(!ids.has(k)){ids.set(k,recipes.length);recipes.push({a,next})}return ids.get(k)}
+ add(header,"nStart");add(["u"],"nNext");add(["e"],"sStart");add(["u"],"sNext");add(["e"],"addressHome");
+ for(const b of ["0","1"]){add([b],"addrNext");add([b],"findOld")}
+ for(const c of circ)add([c],"oldNext");add(["O","Z"],"dispatch");
+ const emit=(s,a,next)=>{const id=ids.get(JSON.stringify([a,next]));ck(id!==undefined,"fixed recipe");return go("seek/"+id,M+s,1)};
+ const ws=["W/H","W/full","W/0","W/1","W/e","W/S","W/old","W/end",Z,"W/sourceHome","W/dest","W/src","W/clearEnd",...ct];
+ const tags=[...new Set(["_",...alphabet,...header,...ws,...ws.map(x=>M+x)])];
+ const data=tags.filter(x=>x!=="_").map(enc);
+ const fixed=new Set(["init","initN","prepare","prepBlank","prepHome","nStart","nNext","n","sStart","sNext","s","addressHome","addr","addrNext","findOld","old","oldNext","dispatch","chainHome","commitLeft","commitDest","commitSource","sourceRead","commitAppend","returnSource","clearLeft","clear","incHome","carry","back","overflow"]);
+ function raw(q,s,b){
+  const n=(q,d=0)=>go(q,s,d);
+  if(q.startsWith("initWrite/")){const i=Number(q.slice(10));return s==="_"?go(i+1===init.length?"back":"initWrite/"+(i+1),init[i],i+1===init.length?-1:1):bad(s)}
+  if(q.startsWith("chain/")){
+   const z=F.delta(q.slice(6),s);
+   if(z[0]==="DONE")return go("commitLeft","W/sourceHome",-1);
+   if(z[0]==="EMPTY")return go("reject",z[1],z[2]);
+   if(["UNKNOWN","FAULT","REJECT"].includes(z[0]))return go("unknown",z[1],z[2]);
+   return go("chain/"+z[0],z[1],z[2])
+  }
+  const [p,ii,jj]=q.split("/"),id=Number(ii),j=Number(jj);
+  if(p==="seek")return s===Z?n("write/"+id+"/0"):n(q,1);
+  if(p==="write"){const a=recipes[id].a;return j===a.length?go("return/"+id,Z,-1):go("write/"+id+"/"+(j+1),a[j],1)}
+  if(p==="return")return s.startsWith(M)?go(recipes[id].next,s.slice(M.length)):n(q,-1);
+  if(p==="copy"){
+   const v=circ[id];if(s==="W/dest")return go("commitAppend","W/c:"+v,1);
+   return s==="W/old"?bad(s):n(q,-1)
+  }
+  switch(q){
+   case "init":return s==="U"?go("initN","W/H",1):bad(s);
+   case "initN":return s==="U"?go(q,"W/0",1):s==="_"?go("initWrite/0","W/0",1):bad(s);
+   case "prepare":return s==="W/H"?n(q,1):s==="W/end"?n("prepBlank",1):s==="W/full"?bad(s):n(q,1);
+   case "prepBlank":return s==="_"?go("prepHome",Z,-1):bad(s);
+   case "prepHome":return s==="W/H"?emit(s,header,"nStart"):n(q,-1);
+   case "nStart":case "nNext":return n("n",1);
+   case "n":return s==="W/0"||s==="W/1"?emit(s,["u"],"nNext"):s==="W/e"?emit(s,["e"],"sStart"):bad(s);
+   case "sStart":case "sNext":return n("s",1);
+   case "s":return s==="W/S"?emit(s,["u"],"sNext"):s==="W/e"?emit(s,["e"],"addressHome"):bad(s);
+   case "addressHome":return s==="W/H"?n("addr",1):n(q,-1);
+   case "addr":return s==="W/0"||s==="W/1"?emit(s,[s.at(-1)],"addrNext"):s==="W/e"&&(b===0||b===1)?emit(s,[String(b)],"findOld"):bad(s);
+   case "addrNext":return n("addr",1);
+   case "findOld":return s==="W/old"?n("old",1):n(q,1);
+   case "old":return ct.includes(s)?emit(s,[s.slice(4)],"oldNext"):s==="W/end"?emit(s,["O","Z"],"dispatch"):bad(s);
+   case "oldNext":return n("old",1);
+   case "dispatch":return s===Z?go("chainHome","_",-1):n(q,1);
+   case "chainHome":return s==="H"?n("chain/"+F.entry):n(q,-1);
+   case "commitLeft":return s==="W/old"?n("commitDest",1):n(q,-1);
+   case "commitDest":return go("commitSource","W/dest",1);
+   case "commitSource":return s==="W/sourceHome"?n("sourceRead",1):n(q,1);
+   case "sourceRead":return s==="Q/incEnd"?go("clearLeft","W/clearEnd",-1):circ.includes(s)?go("copy/"+circ.indexOf(s),"W/src",-1):bad(s);
+   case "commitAppend":return s==="W/src"||s==="W/clearEnd"?bad(s):go("returnSource","W/dest",1);
+   case "returnSource":return s==="W/src"?go("sourceRead","_",1):n(q,1);
+   case "clearLeft":return s==="W/dest"?go("clear","W/end",1):n(q,-1);
+   case "clear":return s==="W/clearEnd"?go("incHome","_",-1):go(q,"_",1);
+   case "incHome":return s==="W/H"?n("carry",1):n(q,-1);
+   case "carry":return s==="W/0"?go("back","W/1",-1):s==="W/1"?go(q,"W/0",1):s==="W/e"?n("overflow",-1):bad(s);
+   case "back":return s==="W/H"?go("done",s):n(q,-1);
+   case "overflow":return s==="W/H"?go("done","W/full"):n(q,-1);
+   default:return bad(s)
+  }
+ }
+ return {data,init:"init",update:"prepare",eof:s=>s===enc("W/full"),hasState(q){
+  if(fixed.has(q)||q.startsWith("chain/"))return true;
+  let [p,i,j]=q.split("/");i=Number(i);j=Number(j);
+  return p==="initWrite"&&i>=0&&i<init.length||p==="copy"&&i>=0&&i<circ.length||
+   ["seek","write","return"].includes(p)&&i>=0&&i<recipes.length&&(p!=="write"||j>=0&&j<=recipes[i].a.length)
+ },delta(q,s,b){
+  const v=s==="U"?"U":s==="_"?"_":s.startsWith("D:")?s.slice(2):null;
+  if(v===null)return ["unknown",s,0];
+  const z=raw(q,v,b),out=enc(z[1]);
+  ck(z[1]==="_"||tags.includes(z[1]),"local alphabet "+JSON.stringify({q,s,z}));
+  return [z[0],out,z[2]]
+ }}
+}
+// Interpret the ORIGINAL symbolic archive dispatch on the indexed product
+// tape. Input take is never contracted. No host-side per-bit frame writes.
+function run(M,word,Index,cap=10000000000,observe=null){
+ const T=new Index.Tape(128),blank=JSON.stringify(M.blank);
+ const cell=s=>s===blank?"_":s,uncell=s=>s==="_"?M.blank:JSON.parse(s);
+ let q=JSON.stringify(M.entry),h=0,t=0,cursor=0,extent=0,dispatch=0,lookups=0,rowQ=null,rowInput=-1,row=new Map(),skips=0,shifts=0;
+ const lookup=(q,s)=>{
+  const b=cursor<word.length?word[cursor]:2;
+  if(q!==rowQ||b!==rowInput){rowQ=q;rowInput=b;row=new Map()}
+  if(row.has(s))return row.get(s);
+  const z=M.dispatch(JSON.parse(q),uncell(s),b),r=[JSON.stringify(z[0]),cell(JSON.stringify(z[1])),z[2],z[3]];
+  row.set(s,r);lookups++;return r
+ };
+ const guard=(q,s)=>{const z=lookup(q,s);return z[3]?["input-take",z[1],z[2]]:z};
+ while(!["-1","-2","-3"].includes(q)&&t<cap){
+  ck(h>=0,"archive left");const phase=JSON.parse(q)[0];
+  if(observe&&(phase==="read"||phase==="sub"&&JSON.parse(q)[1]==="prepare"))observe({q:JSON.parse(q),h,t,cursor,T,uncell});
+  if(phase==="clearOldL")shifts++;
+  const s=T.get(h),z=lookup(q,s);dispatch++;
+  if(!z[3]&&z[0]===q&&z[1]===s&&[-1,1].includes(z[2])){
+   const k=T.scan(q,h,z[2],cap-t,0,guard);ck(k>0,"archive scan");h+=z[2]*k;t+=k;skips+=k-1
+  }else{T.set(h,z[1]);q=z[0];h+=z[2];t++;if(z[3])cursor++}
+  extent=Math.max(extent,h)
+ }
+ return {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,work:T.work,T,uncell}
+}
+function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success"){
+ const a=G.gateProgram(J.assembler,false,false,true),A=V.compiler(a.program,a.regs,a.io);
+ const d=G.gateProgram(J.assembler,true,true),D=V.compiler(d.program,d.regs,d.io),IP=P.producer(Arc.cookCNFLocal(),false),DP=GB.compose(D,IP);
+ const inner={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return q===0?[0,a,0]:null}};
+ const td=Tab.tableauProgram(J.assembler,inner),T=V.compiler(td.program,td.regs,td.io),B=CB.bridge(Arc.polynomialClockLocal(1,0),td.regs);
+ const jd=J.joinProgram(),JM=V.compiler(jd.program,jd.regs,jd.io),C=Base.compose(A,D,DP,B,T,JM,d.regs,jd.regs);
+ const outer={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return mode==="unknown"?null:[mode==="empty"?0:1,a,0]}};
+ const OP=P.producer(Arc.cookCNFLocal(),true),JP=GB.compose(JM,OP),TP=Tem.templateMachine(Arc.canonicalStandardCall(outer,1,0),0),S=Sel.selectorMachine(TP),Q=Outer.compose(C,JP,S);
+ const dd=V.decoderProgram(),DC=V.compiler(dd.program,dd.regs,dd.io);
+ const extra=[...A.tags,...D.tags,...T.tags,...JM.tags,...IP.tags,...OP.tags,...B.tags,...TP.tags,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ","Q/end"];
+ const DB=Decode.bridge(DC,dd.regs,TP.tags.flatMap(s=>[s,...["-","U","T","D"].map(m=>s+"@"+m)]),true,extra);
+ const F=Publish.compose(Q,DB,DC,Publish.retirement());
+ const tags=[...extra,...DB.tags,...DC.tags,...TP.tags.flatMap(s=>["U","T","D"].map(m=>s+"@"+m)),"Q/inc","Q/incEnd","Q/source","Q/new","Q/copied","Q/right",
+ ...[...extra,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ"].map(s=>"Q/mark:"+s)];
+ const L=local(F,A.frame([]).slice(0,-2),tags,0),M=Arc.compile(L,{symbolic:true}),reads=[];
+ const word=[0,1];
+ const result=run(M,word,Index,10000000000,({q,h,t,cursor,T,uncell})=>{
+  if(q[0]!=="read")return;
+  const view=[];for(let i=h;i<h+8;i++)view.push(uncell(T.get(i))[2]);
+  reads.push({h,t,cursor,view});
+ });
+ const {T:mem,uncell,...r}=result;
+ ck(r.q===(mode==="success"?"-1":mode==="empty"?"-2":"-3"),"archive result "+JSON.stringify(r));
+ ck(r.cursor===2&&reads.length===(mode==="success"?3:1),"archive read count");
+ for(let i=0;i<reads.length;i++){
+  const want=[enc(i===2?"W/full":"W/H"),enc(i===1?"W/1":"W/0"),enc("W/e"),enc("W/e"),enc("W/old"),enc("W/c:o"),enc("W/c:e"),enc("W/end")];
+  ck(JSON.stringify(reads[i].view)===JSON.stringify(want),"persistent state "+JSON.stringify(reads[i]))
+ }
+ for(let i=0;i<word.length;i++)ck(uncell(mem.get(i+1))[0]===String(word[i]),"archive immutability");
+ ck(uncell(mem.get(3))[0]===">","exact EOF");
+ if(mode!=="success")for(let i=0;i<8;i++)ck(uncell(mem.get(i+1))[2]===reads[0].view[i],"failed incumbent retained");
+ if(mode==="success"){ck(r.shifts===2,"original relocation twice");mem.audit()}
+ return {...r,mode,reads,fixture:{n:1,s:0,word,synthetic:true}}
+}
+module.exports={local,run,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),require("./check_pnp_physical_archive_publish_bridge.js"),process.argv[2]??"success")));
