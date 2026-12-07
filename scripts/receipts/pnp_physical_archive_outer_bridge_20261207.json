@@ -1,0 +1,13 @@
+{
+  "source": "7559bd3b6c0ee2969c85b3e33590615c2609df56",
+  "method": "local V8 exact source, prepared A/tableau, synthetic decisions; expanded and contracted replay",
+  "cases": 4,
+  "calls": 5,
+  "bits": 375,
+  "logical": 460360,
+  "dispatch": 247449,
+  "scanCells": 295833,
+  "segments": 82922,
+  "reopens": 4,
+  "refusals": 6
+}
