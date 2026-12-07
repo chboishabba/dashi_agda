@@ -1,0 +1,66 @@
+// Johl Brown / DASHI: graph colouring -> nowhere-zero F3 tension -> original signed syndrome. Classical chromatic/tension correspondence; source rank convention inherited.
+function tension(){
+ const ck=(p,m)=>{if(!p)throw Error(m)},mod=x=>(x%3+3)%3;
+ function chart(n,E){
+  ck(Number.isSafeInteger(n)&&n>=1&&E.every(e=>Array.isArray(e)&&e.length===2&&e.every(v=>Number.isSafeInteger(v)&&v>=0&&v<n)&&e[0]!==e[1]),"graph");
+  const adj=Array.from({length:n},()=>[]);E.forEach(([u,v],i)=>{adj[u].push([v,i,1]);adj[v].push([u,i,-1])});
+  const root=Array(n).fill(-1),P=Array.from({length:n},()=>new Map()),tree=[],roots=[];
+  for(let s=0;s<n;s++)if(root[s]<0){root[s]=s;roots.push(s);let Q=[s];for(let j=0;j<Q.length;j++){let u=Q[j];for(let [v,i,d] of adj[u])if(root[v]<0){root[v]=s;P[v]=new Map(P[u]);P[v].set(i,d);tree.push(i);Q.push(v)}}}
+  const ts=new Set(tree),chords=E.map((_,i)=>i).filter(i=>!ts.has(i));
+  const C=chords.map(i=>{let [u,v]=E[i],r=Array(E.length).fill(0);r[i]=1;for(let [j,d] of P[v])r[j]=mod(r[j]-d);for(let [j,d] of P[u])r[j]=mod(r[j]+d);return r});
+  const diff=x=>E.map(([u,v])=>mod(x[v]-x[u]));
+  const lift=(y,a=roots.map(()=>0))=>{let base=new Map(roots.map((r,i)=>[r,a[i]]));return P.map((p,v)=>mod(base.get(root[v])+[...p].reduce((s,[i,d])=>s+d*y[i],0)))};
+  const valid=x=>x.length===n&&x.every(a=>[0,1,2].includes(a))&&E.every(([u,v])=>x[u]!==x[v]);
+  const consistent=y=>y.length===E.length&&y.every(a=>[1,2].includes(a))&&C.every(r=>mod(r.reduce((s,a,i)=>s+a*y[i],0))===0);
+  // Binary edge bits b=0,1 encode y=1+b. Existing F3 normal_fold:
+  // columns have one final observer coordinate, here identically zero.
+  const cols=E.map((_,i)=>[...C.map(r=>r[i]),0]),target=C.map(r=>mod(-r.reduce((a,b)=>a+b,0)));
+  return {n,E,root,roots,tree,chords,P,C,cols,target,diff,lift,valid,consistent};
+ }
+ function count(T,cap,mode="auto"){
+  ck(Number.isSafeInteger(cap)&&cap>=0,"cap");let work=0,peak=0,model=null,N=0n;const pay=k=>{if(k>cap-work)throw 0;work+=k};
+  if(mode==="auto")mode=Math.log(2)*T.tree.length<=Math.log(3)*T.chords.length?"tree":"syndrome";
+  try{
+   pay(1+T.n+T.E.length+T.chords.length*T.E.length);
+   if(mode==="tree"){
+    let y=Array(T.E.length).fill(0);const rec=j=>{pay(1);if(j===T.tree.length){pay(1+T.n+T.E.length+T.P.reduce((s,p)=>s+p.size,0));let x=T.lift(y);if(T.valid(x)){N++;model??=x;}return}
+     for(let a of [1,2]){y[T.tree[j]]=a;rec(j+1)}};
+    rec(0);peak=1;
+   }else if(mode==="syndrome"){
+    const r=T.chords.length,z=Array(r).fill(0).join(","),m=T.E.length;
+    let S=new Map([[z,{count:1n,word:0n}]]);peak=1;
+    for(let i=0;i<m;i++){let Q=new Map();for(let [k,a] of S){let v=r?k.split(",").map(Number):[];for(let b=0;b<2;b++){pay(1+r);let t=v.map((x,j)=>mod(x+b*T.C[j][i])).join(","),q=Q.get(t);if(q)q.count+=a.count;else Q.set(t,{count:a.count,word:a.word+(BigInt(b)<<BigInt(i))})}}S=Q;peak=Math.max(peak,S.size)}
+    let a=S.get(T.target.join(","));if(a){N=a.count;let y=T.E.map((_,i)=>1+Number(a.word>>BigInt(i)&1n));ck(T.consistent(y),"syndrome witness");model=T.lift(y)}
+   }else throw Error("mode");
+   if(model)ck(T.valid(model),"original witness");
+   return {status:N?"WITNESS":"EMPTY",count:String(N*3n**BigInt(T.roots.length)),tensions:String(N),model,work,peak,mode};
+  }catch(e){if(e!==0)throw e;return {status:"UNKNOWN",work,peak,mode}}
+ }
+ function treeSystem(T){
+  const d=T.tree.length,idx=new Map(T.tree.map((e,j)=>[e,j])),zero=Array(d).fill(0),key=e=>e.join(",");
+  const mono=(i,k)=>{let e=zero.slice();e[i]=k;return key(e)},F=[];
+  for(let i=0;i<d;i++)F.push(new Map([[mono(i,3),1],[mono(i,1),2]]));
+  for(let [u,v] of T.E){
+   let a=Array(d).fill(0);for(let [i,s] of T.P[v])a[idx.get(i)]=mod(a[idx.get(i)]+s);for(let [i,s] of T.P[u])a[idx.get(i)]=mod(a[idx.get(i)]-s);
+   let p=new Map([[key(zero),2]]);for(let i=0;i<d;i++)if(a[i]){p.set(mono(i,2),1);for(let j=i+1;j<d;j++)if(a[j]){let e=zero.slice();e[i]=e[j]=1;p.set(key(e),mod(2*a[i]*a[j]))}}F.push(p)
+  }return F
+ }
+ function campaign(A){
+  let graphs=0,points=0,reopens=0,dpChecks=0,rankChecks=0;
+  for(let n=1;n<=5;n++){let pairs=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)pairs.push([u,v]);
+   for(let mask=0;mask<2**pairs.length;mask++){let E=pairs.filter((_,i)=>mask>>i&1),T=chart(n,E),N=0;for(let k=0;k<3**n;k++){let j=k,x=Array.from({length:n},()=>{let a=j%3;j=Math.floor(j/3);return a}),y=T.diff(x),a=T.roots.map(i=>x[i]);ck(T.lift(y,a).every((v,i)=>v===x[i]),"ranked gradient reconstruction");ck(T.consistent(y)===T.valid(x),"exact proper colour");if(T.valid(x)){N++;reopens++;}points++}
+    for(let mode of ["tree","syndrome"]){let r=count(T,3000000,mode);ck(r.status!=="UNKNOWN"&&BigInt(r.count)===BigInt(N),"exact count");dpChecks++}graphs++;
+   }}
+  // Actual E8 address convention, centered digit 1, LST first.
+  for(let n=0;n<=8;n++)for(let i=0;i<3**n;i++){let k=i,t=Array.from({length:n},()=>{let a=k%3-1;k=Math.floor(k/3);return a});ck(t.reduce((s,a,j)=>s+(a+1)*3**j,0)===i,"rank roundtrip");rankChecks++}
+  let grid=[];for(let i=0;i<27;i++)for(let j=0;j<3;j++)if(Math.floor(i/3**j)%3<2)grid.push([i,i+3**j]);
+  let G=chart(27,grid),x=Array.from({length:27},(_,i)=>mod(i%3+Math.floor(i/3)%3+Math.floor(i/9)));ck(G.valid(x)&&G.consistent(G.diff(x)),"original 27 grid colouring");
+  let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]),gm=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])],T=chart(11,gm),res=count(T,3000000,"tree");ck(res.status==="EMPTY","GM");
+  const rows=[];for(let B of [2,3,4]){let F=treeSystem(T),r=A.saturate(T.tree.length,F,B,5000000);A.replay(T.tree.length,F,B,A.trim(r));rows.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:A.trim(r).lines.length})}
+  ck(rows[1].status==="NO_REFUTATION_AT_CAP"&&rows[2].status==="EMPTY","strict degree invariance");
+  ck(count(T,0).status==="UNKNOWN","cap");
+  return {graphs,points,reopens,dpChecks,rankChecks,grid:{vertices:27,edges:grid.length,cycleRank:G.chords.length},GM:{tree:res,rows},status:"PASS"};
+ }
+ return {chart,count,treeSystem,campaign};
+}
+if(typeof module!=="undefined"){module.exports=tension();if(require.main===module)console.log(JSON.stringify(module.exports.campaign(require('./check_pnp_strict_pc3_echelon_20261208.js')),null,2));}
