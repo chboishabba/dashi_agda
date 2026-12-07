@@ -122,10 +122,16 @@ oddTripleLift k x = trans (oddLift k (E.refineZ (unitInverse x)))
   (trans (cong (triplePower k) (refineDouble (unitInverse x)))
     (trans (cong (λ q → triplePower k (triple q)) (unitLeft x)) (tripleStep k x)))
 
+cancelAdd : ∀ a b c → a + b ≡ a + c → b ≡ c
+cancelAdd a b c eq =
+  trans (sym (solve 2 (λ a b → con (-[1+ 0 ]) :* a :+ (a :+ b) := b) refl a b))
+    (trans (cong (λ q → (-[1+ 0 ]) * a + q) eq)
+      (solve 2 (λ a c → con (-[1+ 0 ]) :* a :+ (a :+ c) := c) refl a c))
+
 addLeftCancel : (x y z : Lattice) → H.addZ x y ≡ H.addZ x z → y ≡ z
 addLeftCancel (v8 a b c d e f g h) (v8 i j k l m n o p) (v8 q r s t u v w x) eq =
   v8Cong
-    ${Array.from({length:8},(_,i)=>`(Z.+-cancelˡ-≡ ${"abcdefgh"[i]} (cong ${"abcdefgh"[i]}₀ eq))`).join("\n    ")}
+    ${Array.from({length:8},(_,i)=>`(cancelAdd ${"abcdefgh"[i]} ${"ijklmnop"[i]} ${"qrstuvwx"[i]} (cong ${"abcdefgh"[i]}₀ eq))`).join("\n    ")}
 
 -- Stdlib integer cancellation at the literal positive multiplier 3.
 cancel3 : ∀ x y → (+ 3) * x ≡ (+ 3) * y → x ≡ y
