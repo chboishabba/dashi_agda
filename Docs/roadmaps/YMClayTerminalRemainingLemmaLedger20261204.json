@@ -1785,5 +1785,19 @@
     "verification": "local exact finite controls PASS, ordinary proof written, no continuous Wilson or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P45RelativeStapleHodge": {
+    "entry": "786898a9050f64dfae37efbf1c55735233c8ba4d",
+    "proof": "Docs/physics/YMClayTerminalRelativeStapleHodge20261207.md",
+    "regression": "scripts/check_ym_relative_staple_hodge.py",
+    "scriptBlob": "80f51a9c0c26c68dc0a7880ae593ec31f1f412e7",
+    "checks": 42372,
+    "priorOwner": "P45 one-colour generated action and P44 three companions canonical",
+    "curvature": "exact covariant star divergence and normal remainder; sharp flat 4/3 coefficient with local cubic/quartic rough cost; weighted annealed windows and coarse filling",
+    "collective": "original full-triple colour contact projection l2 budget and physical two-ended negative norm; periodic exact kernel quotient; coherent residual unpaid",
+    "remainingB": "actual joint noncontact connected covariance/strict physical margin or direct P45 terminal; physical calibration and visibility",
+    "verification": "local exact finite controls passed; ordinary proof source-written, no continuous integration, independent analytic or kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
