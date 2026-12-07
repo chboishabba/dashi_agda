@@ -906,3 +906,112 @@ module BinaryCubeSaturation where
   rowComplement false true = refl
   rowComplement true false = refl
   rowComplement true true = refl
+
+
+-- §107: the three inhabited Boolean zeta cells are precisely one
+-- balanced trit. Reuse the actual codec kernel and its inversion.
+module ZetaKernelChart where
+  open import Agda.Builtin.Nat using (zero)
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  import DASHI.Codec.TriadicPAdicCodec as C
+  import DASHI.Algebra.Trit as T
+  import DASHI.Reasoning.Trialectic369DyadicKernel4DescentCountExact as D
+  import DASHI.Foundations.Base369BinaryTernaryRefinement as R
+
+  data Cell : Set where
+    low middle high : Cell
+
+  row : Cell → Bool
+  row low = false
+  row middle = false
+  row high = true
+
+  column : Cell → Bool
+  column low = false
+  column middle = true
+  column high = true
+
+  toTrit : Cell → T.Trit
+  toTrit low = T.neg
+  toTrit middle = T.zer
+  toTrit high = T.pos
+
+  fromTrit : T.Trit → Cell
+  fromTrit T.neg = low
+  fromTrit T.zer = middle
+  fromTrit T.pos = high
+
+  cellRoundTrip : ∀ c → fromTrit (toTrit c) ≡ c
+  cellRoundTrip low = refl
+  cellRoundTrip middle = refl
+  cellRoundTrip high = refl
+
+  tritRoundTrip : ∀ t → toTrit (fromTrit t) ≡ t
+  tritRoundTrip T.neg = refl
+  tritRoundTrip T.zer = refl
+  tritRoundTrip T.pos = refl
+
+  reflectCell : Cell → Cell
+  reflectCell low = high
+  reflectCell middle = middle
+  reflectCell high = low
+
+  reflectExact : ∀ c → toTrit (reflectCell c) ≡ T.inv (toTrit c)
+  reflectExact low = refl
+  reflectExact middle = refl
+  reflectExact high = refl
+
+  inhabited : ∀ c → BinaryCubeSaturation.subsetBit (row c) (column c) ≡ true
+  inhabited low = refl
+  inhabited middle = refl
+  inhabited high = refl
+
+  data Address : Nat → Set where
+    empty : Address zero
+    cons : ∀ {n} → Cell → Address n → Address (suc n)
+
+  encode : ∀ {n} → Address n → C.Kernel n
+  encode empty = C.[]ᵥ
+  encode (cons c cs) = C._∷ᵥ_ (toTrit c) (encode cs)
+
+  decode : ∀ {n} → C.Kernel n → Address n
+  decode C.[]ᵥ = empty
+  decode (C._∷ᵥ_ t ts) = cons (fromTrit t) (decode ts)
+
+  encodeDecode : ∀ {n} (k : C.Kernel n) → encode (decode k) ≡ k
+  encodeDecode C.[]ᵥ = refl
+  encodeDecode (C._∷ᵥ_ t ts) rewrite tritRoundTrip t | encodeDecode ts = refl
+
+  decodeEncode : ∀ {n} (a : Address n) → decode (encode a) ≡ a
+  decodeEncode empty = refl
+  decodeEncode (cons c cs) rewrite cellRoundTrip c | decodeEncode cs = refl
+
+  kernel4Count : D.localChartStateCount ≡ 81
+  kernel4Count = D.localChartStateCountIs81
+
+  kernel5Count : R.sectorCount (R.resolution23 0 5) ≡ 243
+  kernel5Count = refl
+
+  overlapCount : D.globalStateCount ≡ 19683
+  overlapCount = D.globalStateCountIs19683
+
+  -- Boolean truth-table duality for the actual two-predecessor
+  -- acquisition step. This is pointwise, not a uniform size bound.
+  complement : Bool → Bool
+  complement false = true
+  complement true = false
+
+  either : Bool → Bool → Bool
+  either false b = b
+  either true b = true
+
+  both : Bool → Bool → Bool
+  both false b = false
+  both true b = b
+
+  missingStep : ∀ a b → complement (either a b) ≡
+    both (complement a) (complement b)
+  missingStep false false = refl
+  missingStep false true = refl
+  missingStep true false = refl
+  missingStep true true = refl
