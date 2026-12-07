@@ -1476,3 +1476,10 @@ import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
 
 -- Original Weyl/Tits lift on the native coefficient bracket; source acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact
+
+-- Original normalizer history, joint Weyl observation, dual and scalar receivers.
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerHistoryExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureObservationExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureTowerExact
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
