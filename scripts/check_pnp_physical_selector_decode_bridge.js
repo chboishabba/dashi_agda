@@ -2,8 +2,9 @@
 // Johl Brown / DASHI agent-assisted. Physical selector-to-original-circuit
 // decoder bridge; local n,s header retained before template. No host
 // reserialization; selector oracle controls are bounded synthetic relations.
-function bridge(D,regs,selectorTags){
- const base=[...new Set(["_","X/H","X/u","X/e","X/end","X/Z",...selectorTags,...D.tags])],tags=[...base,...base.map(s=>"X/M"+s)];
+function bridge(D,regs,selectorTags,archiveMeta=false,extraTags=[]){
+ const base=[...new Set(["_","X/H","X/u","X/e","X/end","X/Z",...selectorTags,...D.tags,...extraTags,...(archiveMeta?["Q/AH","X/target","I","Mu","Me","T/I","T/E","T/F","T/v0","T/v1"]:[])])],tags=[...base,...base.map(s=>"X/M"+s)];
+ const neutral=(s,t)=>s===t+"@-"||(archiveMeta&&s===t);
  const states=["start"],seen=new Set(states),rules=new Map(),go=(q,s,d=0)=>[q,s,d],bad=s=>go("FAULT",s),seqs=new Map(),ids=new Map();
  function emit(s,seq,next){let k=JSON.stringify([seq,next]),id=ids.get(k);if(id===undefined){id=ids.size;ids.set(k,id);seqs.set(id,{seq,next})}return go("seek/"+id,"X/M"+s,1)}
  function local(q,s){
@@ -12,10 +13,18 @@ function bridge(D,regs,selectorTags){
   if(p==="write"){let r=seqs.get(id),k=Number(j);return k===r.seq.length?go("back/"+id,"X/Z",-1):go("write/"+id+"/"+(k+1),r.seq[k],1)}
   if(p==="back")return s.startsWith("X/M")?go(seqs.get(id).next,s.slice(3)):n(q,-1);
   switch(p){
-   case "start":return s==="T/E@-"?n("findF",1):bad(s);
-   case "findF":return s==="T/F@-"?n("putEnd",1):n(q,1);
+   case "start":return neutral(s,"T/E")?(archiveMeta?go("findF","X/target",1):n("findF",1)):bad(s);
+   case "findF":return neutral(s,"T/F")?n("putEnd",1):n(q,1);
    case "putEnd":return s==="_"||s==="_@-"?go("seekMeta","X/Z",-1):bad(s);
-   case "seekMeta":return s==="X/H"?emit(s,["H",...regs.map(r=>"R/"+r),"I"],"metaNext"):n(q,-1);
+   case "seekMeta":return s===(archiveMeta?"Q/AH":"X/H")?emit(s,["H",...regs.map(r=>"R/"+r),"I"],archiveMeta?"findCompact":"metaNext"):n(q,-1);
+   case "findCompact":return s==="I"?n("compactN",1):n(q,1);
+   case "compactN":return s==="Mu"?emit(s,["u"],"compactNNext"):s==="Me"?emit(s,["e"],"compactNEnd"):bad(s);
+   case "compactNNext":return n("compactN",1);
+   case "compactNEnd":return n("compactS",1);
+   case "compactS":return s==="Mu"?emit(s,["u"],"compactSNext"):s==="Me"?emit(s,["e"],"seekTarget"):bad(s);
+   case "compactSNext":return n("compactS",1);
+   case "seekTarget":return s==="X/target"?go("outerHome","T/E",-1):n(q,1);
+   case "outerHome":return neutral(s,"T/I")?n("enable",1):n(q,-1);
    case "metaNext":return n("meta",1);
    case "meta":
     if(s==="X/u"||s==="X/e")return emit(s,[s.slice(2)],"metaNext");
@@ -24,9 +33,9 @@ function bridge(D,regs,selectorTags){
    case "findI":return s==="T/I@-"?n("enable",1):n(q,1);
    case "enable":
     if(s==="T/v1@D")return n("value",1);
-    if(s==="T/E@-")return emit(s,["O","Z"],"retire");
+    if(neutral(s,"T/E"))return emit(s,["O","Z"],"retire");
     return bad(s);
-   case "value":return s==="T/v0@-"||s==="T/v1@-"?emit(s,[s[3]],"next"):bad(s);
+   case "value":return neutral(s,"T/v0")||neutral(s,"T/v1")?emit(s,[s[3]],"next"):bad(s);
    case "next":return n("enable",1);
    case "retire":return s==="X/Z"?go("findHome","_",-1):n(q,1);
    case "findHome":return s==="H"?n("DECODE"):n(q,-1);
