@@ -499,3 +499,71 @@ module PrimalSignedContraction where
   sameContinuation : ∀ {n} (p q suffix : V n) →
     p ≡ q → addV p suffix ≡ addV q suffix
   sameContinuation p q suffix e = cong (λ t → addV t suffix) e
+
+
+-- §102: use the original dependent support/sign codec and tagged phase
+-- source. The choice +1 -> zeta, -1 -> zetaSquared is a chart, not
+-- an identification of F3 addition with complex addition.
+module MaskSignConsumer where
+  import DASHI.Codec.TriadicMaskSignFactorization as M
+  import DASHI.Analysis.RHGRHIndexedZeroZetaPhaseResidualWeldExact as Z
+  import DASHI.Moonshine.Monster3BZeroZetaSquaredC3SeparationExact as Modes
+  import DASHI.Analysis.ZetaIrrationalFibreCommutingSquareBidiExact as Square
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open ColourTension using (residueToBalanced; balancedToResidue)
+  open FunctionalMotif using (reference)
+
+  encode : TriTruth → M.FactorizedTrit
+  encode a = M.encodeTrit (residueToBalanced a)
+
+  decode : M.FactorizedTrit → TriTruth
+  decode a = balancedToResidue (M.decodeTrit a)
+
+  roundtrip : ∀ a → decode (encode a) ≡ a
+  roundtrip tri-low = refl
+  roundtrip tri-mid = refl
+  roundtrip tri-high = refl
+
+  inverse : ∀ a → encode (decode a) ≡ a
+  inverse M.inactive = refl
+  inverse (M.active M.positive) = refl
+  inverse (M.active M.negative) = refl
+
+  fieldPhase : TriTruth → Z.Mode
+  fieldPhase tri-low = Z.zeroMode
+  fieldPhase tri-mid = Z.zetaMode
+  fieldPhase tri-high = Z.zetaSquaredMode
+
+  phaseSupport : Z.Mode → Nat
+  phaseSupport Modes.scalarZero = 0
+  phaseSupport (Modes.nonzeroPhase _) = 1
+
+  supportCommutes : ∀ a → M.isActive (encode a) ≡ phaseSupport (fieldPhase a)
+  supportCommutes tri-low = refl
+  supportCommutes tri-mid = refl
+  supportCommutes tri-high = refl
+
+  supportSquare : Square.StageCommutingSquare TriTruth M.FactorizedTrit Z.Mode Nat
+  supportSquare = record
+    { toCoarse = encode
+    ; toFine = fieldPhase
+    ; observeCoarse = M.isActive
+    ; observeFine = phaseSupport
+    ; commute = supportCommutes
+    }
+
+  fieldReflection : ∀ a → fieldPhase (F.triNeg a) ≡ Z.reflectMode (fieldPhase a)
+  fieldReflection tri-low = refl
+  fieldReflection tri-mid = sym Z.reflectZeta
+  fieldReflection tri-high = sym Z.reflectZetaSquared
+
+  activeSign : ∀ b → M.isActive (encode (reference b)) ≡ 1
+  activeSign false = refl
+  activeSign true = refl
+
+  -- A normalized suffix form forbids a field residue. When the suffix
+  -- has just one active sign, forbidding zero is redundant.
+  open import Data.Empty using (⊥)
+  unaryZeroRedundant : ∀ b → reference b ≡ tri-low → ⊥
+  unaryZeroRedundant false ()
+  unaryZeroRedundant true ()
