@@ -95,3 +95,14 @@ joint-mask execution have no independently visible tool receipt in the
 preceding conversation; retain scripts but do not promote their stated
 counts until actual execution is evidenced. No CI, no performance or
 polynomial-complexity claim.
+
+
+## Reconciled earlier controls
+
+An additional independent local Python reproduction executed in this turn:
+all 331776 row-permutation boards (288 exact covers); all 65536 Hall graphs
+(37823 feasible, 27713 deficient, 30380 contracted, 89088 removed);
+1024 joint masks (690 feasible, 334 infeasible, 917 productive, 17818
+removed), exact completion preservation and reverse-neighbourhood checks.
+Counts agree with earlier stated results. This is a local reproduction,
+not proof of execution at the earlier date, native Rust, or a kernel receipt.
