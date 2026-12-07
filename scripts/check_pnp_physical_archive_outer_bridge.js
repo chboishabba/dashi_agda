@@ -30,9 +30,9 @@ function compose(C,JP,S){
 }
 // Each inspected cell has the same read symbol and original deterministic
 // identity self-loop. Logical cost remains k, not one; inspections charged.
-function scan(delta,tape,q,h,start,left){
+function scan(delta,tape,q,h,start,left,transition=null){
  if(left<1||h<start)return null;
- const s=tape[h]??"_",z=delta(q,s);
+ const s=tape[h]??"_",z=transition??delta(q,s);
  if(z[0]!==q||z[1]!==s||![-1,1].includes(z[2])||h+z[2]<start)return null;
  const d=z[2];let k=1;
  while(k<left&&h+d*(k+1)>=start&&(tape[h+d*k]??"_")===s)k++;
@@ -54,9 +54,10 @@ function execute(Q,input,expected,terminal,contract,cap=30000000){
   ck(h>=start,"prefix");
   if(q==="mark/start"&&home===null){const frame=expected;ck(frame.every((v,i)=>tape[h+i]===v),"outer template");home=h;end=h+frame.length-1}
   if(/^sel\/ready[ANI]$/.test(q))calls++;
-  let c=contract?scan(Q.delta,tape,q,h,start,cap-t):null;dispatch++;
+  const z=Q.delta(q,tape[h]??"_");dispatch++;
+  let c=contract?scan(Q.delta,tape,q,h,start,cap-t,z):null;
   if(c&&c.k>1){scans++;scanCells+=c.k;h=reopen(c,c.k).h;t+=c.k}
-  else{const z=Q.delta(q,tape[h]??"_");tape[h]=z[1];q=z[0];h+=z[2];t++}
+  else{tape[h]=z[1];q=z[0];h+=z[2];t++}
   extent=Math.max(extent,h)
  }
  ck(q===terminal,"outer terminal "+JSON.stringify({q,h,t,home,calls}));ck(home!==null&&tape[start-1]==="outside","retained source");
