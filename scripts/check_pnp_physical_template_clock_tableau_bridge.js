@@ -58,15 +58,31 @@ function bridge(K,regs){
  }
  const states=["start"],seen=new Set(states),rules=new Map(),all=new Set(tags);
  for(let i=0;i<states.length;i++)for(const s of tags){const z=delta(states[i],s);if(!all.has(z[1]))throw Error("bridge tag "+z[1]);rules.set(states[i]+"|"+s,z);if(!["DONE","FAULT"].includes(z[0])&&!seen.has(z[0])){seen.add(z[0]);states.push(z[0])}}
- return {entry:"start",rules,states,tags}
+ return {entry:"start",rules,states,tags,recipes:Object.freeze(actions.map(r=>Object.freeze({a:Object.freeze([...r.a]),next:r.next})))}
 }
-function run(B,D,S,h,start,full,cap=100000000){
- let q="b/"+B.entry,t=0,extent=h,prepared=null;
+function run(B,D,S,h,start,full,cap=100000000,meter=false){
+ let q="b/"+B.entry,t=0,extent=h,prepared=null,append=null,appends=0,appendRows=0,clockRows=0,bridgeRows=0,tableauRows=0;
  while(!["DONE","FAULT","REJECT","READY"].includes(q)&&t<cap){
   if(h<start)throw Error("prefix");
   const table=q.startsWith("b/")?B:D,z=table.rules.get(q.slice(2)+"|"+(S.get(h)??"_"));
   if(!z)throw Error("rule "+q+" "+S.get(h));
+  if(meter){
+   if(q.startsWith("b/")){bridgeRows++;if(q.startsWith("b/clk/"))clockRows++}else tableauRows++;
+   if(q.startsWith("b/")&&!q.startsWith("b/seek/")&&z[0].startsWith("seek/")){
+    if(append)throw Error("nested append");
+    const r=B.recipes[Number(z[0].slice(5))];if(!r)throw Error("missing frozen recipe");
+    let e=h+1;while(e<=extent&&S.get(e)!=="Y/Z")e++;
+    if(e>extent)throw Error("append delimiter");
+    append={t,p:h,e,r,want:2*(e-h+r.a.length)+2,old:S.get(h)};
+   }
+  }
   S.set(h,z[1]);h+=z[2];t++;extent=Math.max(extent,h);
+  if(meter&&append&&q.startsWith("b/back/")&&z[0]===append.r.next){
+   if(h!==append.p||S.get(h)!==append.old||t-append.t!==append.want||
+     S.get(append.e+append.r.a.length)!=="Y/Z"||
+     append.r.a.some((v,i)=>S.get(append.e+i)!==v))throw Error("exact marked append correspondence "+JSON.stringify({append,h,t}));
+   appends++;appendRows+=append.want;append=null;
+  }
   if(q.startsWith("b/")&&z[0]==="DONE"){
    // Observation only: the next physical state is dispatched at the same H.
    prepared=[];let i=h;while(S.get(i)!=="I"&&i<=extent)i++;if(S.get(i)!=="I")throw Error("input boundary");
@@ -77,7 +93,7 @@ function run(B,D,S,h,start,full,cap=100000000){
  }
  let out=[];
  if(q==="DONE"){let i=h;while(S.get(i)!=="O"&&i<=extent)i++;for(i++;i<=extent&&S.get(i)!=="Z";i++)out.push(S.get(i))}
- return {q,prepared,out,steps:t,extent:extent-start}
+ return {q,prepared,out,steps:t,extent:extent-start,...(meter?{meter:{appends,appendRows,clockRows,bridgeRows,tableauRows,pending:!!append}}:{})}
 }
 function campaign(A,V,J,Tab,T,G,P,GB,K,Mix){
  const ck=(x,m)=>{if(!x)throw Error(m)};
@@ -114,5 +130,32 @@ function campaign(A,V,J,Tab,T,G,P,GB,K,Mix){
  test(actual,1,0,true,S,h,start);
  return {cases,bitChecks,clockMarkers,fullTableaux,comparisons,maxSteps,maxExtent,gateStageSteps:t}
 }
-module.exports={bridge,run,campaign};
+
+ // Exact source-meter controls over original template ABI, including
+ // fixed high degree and actual marked return. Only observed tables run.
+ function bridgeRowMeterCampaign(A,V,J,Tab,T,Meter){
+  const ck=(x,m)=>{if(!x)throw Error(m)};
+  const M={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return [1,a,0]}};
+  const td=Tab.tableauProgram(J.assembler,M),D=V.compiler(td.program,td.regs,td.io);
+  let cases=[];
+  for(const [W,c,d,full] of [
+   [{width:0,bits:[]},1,0,true],
+   [{width:1,bits:[{i:0,neg:false},1]},1,0,true],
+   [{width:2,bits:[{i:1,neg:false},{i:0,neg:true},1]},2,2,false],
+   [{width:1,bits:[0]},1,9,false]
+  ]){
+   const B=bridge(A.polynomialClockLocal(c,d),td.regs),start=7,S=new Map([[6,"outside"],...T.frame(W,0n).map((s,i)=>[start+i,s])]);
+   const time=c*(W.bits.length+1)**d,z=run(B,D,S,start,start,full,100000000,true),m=z.meter;
+   ck(z.q===(full?"DONE":"READY")&&!m.pending,"bridge terminal");
+   ck(JSON.stringify(z.prepared)===JSON.stringify(Tab.tableauInput(W,time)),"original prepared ABI");
+   ck(BigInt(m.clockRows)===A.polynomialClockExactSteps(c,d,W.bits.length),"clock exact meter");
+   ck(m.bridgeRows+m.tableauRows===z.steps&&m.appendRows+m.clockRows<=m.bridgeRows,"row conservation");
+   if(full){const v=Meter.sourceMeter(td,z.prepared);ck(v.q==="DONE"&&v.steps===m.tableauRows&&JSON.stringify(v.out)===JSON.stringify(z.out),"tableau source meter")}
+   ck(S.get(6)==="outside","outside");
+   cases.push({width:W.width,L:W.bits.length,c,d,time,full,steps:z.steps,extent:z.extent,...m})
+  }
+  return {cases,rows:cases.reduce((a,b)=>a+b.steps,0),appends:cases.reduce((a,b)=>a+b.appends,0),appendRows:cases.reduce((a,b)=>a+b.appendRows,0),clockRows:cases.reduce((a,b)=>a+b.clockRows,0)}
+ }
+
+module.exports={bridge,run,campaign,bridgeRowMeterCampaign};
 if(require.main===module){const Mix=require("./check_pnp_mixed_source_certificate_20261129.js");console.log(JSON.stringify(campaign(require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_section103_full_circuit_hit_20261202.js")(Mix),Mix)))}
