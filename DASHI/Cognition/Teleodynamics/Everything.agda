@@ -79,3 +79,7 @@ import DASHI.Cognition.Teleodynamics.T5Antipodal5E8BracketTransportExact
 
 -- Selected T5+antipodal-five basis chart; no kernel or physical promotion.
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
+
+-- Concrete E8 lattice and original quotient arithmetic; source-written.
+import DASHI.Cognition.Teleodynamics.T5E8DirectionalLatticeExact
+import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact
