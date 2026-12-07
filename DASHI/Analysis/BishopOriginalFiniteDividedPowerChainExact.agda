@@ -16,6 +16,7 @@ import DASHI.Foundations.BishopFiniteDegreeOneGeometricIdentityExact as N
 import DASHI.Foundations.BishopExponentialSeriesConvergenceExact as Exp
 import DASHI.Analysis.BishopInverseFactorialDerivativeCoefficientExact as Factor
 import DASHI.Analysis.BishopNaturalScaleEmbeddingBridgeExact as NatScale
+import DASHI.Moonshine.AbelBishopFactorialComplexExpDiskExact as OriginalFactor
 import DASHI.Foundations.BishopNatRealReciprocalSquareBaselExact as Recip
 
 open R using (_+_; _*_; _≃_; 0ℝ; 1ℝ)
@@ -84,7 +85,9 @@ dividedWeight a m n =
           (≃-symm (S.convScaleR (factorial m) (weight a) (power a m) n)))))
 
 dividedZero : ∀ a → divided a zero ≈ unit
-dividedZero a = S.scaleOne unit
+dividedZero a n =
+  ≃-trans (S.scaleCong OriginalFactor.factorialCoefficientZeroIsOne pointRefl n)
+    (S.scaleOne unit n)
 
 dividedWeightZero : ∀ a → weight (divided a zero) ≈ nil
 dividedWeightZero a n =
