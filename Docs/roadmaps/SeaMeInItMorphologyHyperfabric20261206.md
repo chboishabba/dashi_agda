@@ -308,3 +308,117 @@ soft/stiff laws. Derivative 0.5279999999441287 vs 0.528 J per unit stretch.
 These are not an integration run or human support threshold. Agda kernel,
 full suite, real body/ROM and fabrication were not run. No SLR/CI. No
 claim of full P0 closure.
+
+
+## 2026-12-07 — P0 conjugated atlas, physical balance, conditioned refinement
+
+Continue the three independent product results and G1–G9, not a new
+architecture. The owner supplied Theodosiadis and the E8 directional
+lattice work as cross-pollination. External prior art: Eleftherios
+Theodosiadis, *Explicit Multi-slit Loewner Flows and Their Geometry*,
+Computational Methods and Function Theory (2024),
+DOI 10.1007/s40315-024-00567-y; arXiv:2210.11396.
+JMD / DASHI owns the following atlas/consumer/369 synthesis. No claim
+that Loewner conformal maps are garment isometries, that E8 acts on
+anatomy, or that this proves the analytic Loewner PDE or the E8 adic
+programme. The attachment is the existing SMII P0 roadmap.
+
+### P0.1 — actual overlap geometry
+
+SeaMeInItAtlasConjugacyExact (3c52ed38, 6bf20236) proves identity,
+inverse, triple-overlap cocycle, composition of intrinsic evolution
+through reversible charts, and exact consumer reopening using the
+original CoarseFineRelativeFibreExact. On a common material overlap
+carrier M, T_ij=h_j h_i^-1, U_i=h_i U h_i^-1, hence
+T_jk T_ij=T_ik and T_ij U_i=U_j T_ij. The actual signed material
+reversal is instantiated using the original material-fibre involution.
+PR #1579's directional lattice imports GovernedIndexedResidualCubeExact;
+the SAME master owner now receives all six actual atlas/evolution faces,
+giving equality of opposite routes. No E8 branch merge required.
+Governance aggregate includes this source (86ce4bff).
+
+SMII material_atlas.py binds ordered source triangles to reference
+geometry and incidence hash, not merely equal face labels. For an
+affine transition A, v'=Av, p'=A^-T p, G'=A^-T G A^-1; these give exact
+in-model pairing and metric evaluation, with orientation sign det(A).
+The selected cut route constructs a source-face-total atlas and rejects
+duplicate ownership. Actual overlap maps across distinct remeshes,
+transition cocycles on a common refined subdivision, inserted material,
+anatomical registration and finite numerical error certification remain.
+
+### P0.2 — consumer enclosure
+
+SeaMeInItPointwiseReductionExact (d19ba696) extends ORIGINAL ROM sum
+and max with monotonicity and two-sided enclosure on nonnegative Nat
+codes, and weighted numerator enclosure. SMII obtains measured finite
+projection errors e=|f-Bc| from the actual source samples. At a
+barycentric query, e_q<=sum b_i e_i; for an absolute edge-difference
+consumer, e_edge<=e_i+e_j. For normalized nonnegative task weights w,
+mean error<=sum w e, peak lies between max(v-e) and max(v+e) over ALL
+admitted samples, including zero-weight samples. Weighted centering is
+an orthogonal projection in weighted L2, hence
+|std(actual)-std(v)|<=sqrt(sum w e^2), giving a variance interval by
+squaring the nonnegative endpoints. The variance/signed-real derivation
+is not a kernel-checked proof. Floating point is not certified directed
+rounding; actual source residuals, basis Gram, full history, uncertainty
+calibration, tensor transport and continuous enclosure remain.
+
+### P0.3 — physical balance
+
+Reuse existing membrane law and textile equilibrium/slip owners.
+For UV deformation F, grain rotation R, Fg=FR, E=(Fg^T Fg-I)/2,
+S=dW/dE, derivative in original UV coordinates P=Fg S R^T.
+For a linear triangle area A0 and shape gradients grad Ni, internal
+corner force f_i=-A0 P grad Ni. Since sum grad Ni=0, internal forces
+cancel; objectivity gives torque cancellation. Assembling by actual
+node incidence gives the finite free-DOF residual. Fixed-coordinate
+reactions are distinct from free residuals. SMII now solves finite
+anchored dead-load equilibrium with admissible backtracked descent,
+retaining selected geometry and residual, rather than merely evaluating
+a supplied pose. This is a diagnostic membrane solver, not calibrated
+shell bending/contact/complementarity/thermal/friction, not a global
+existence or minimum proof. Full discrete contact, seams and body
+reaction coupling remain.
+
+### P0.4/5 — inverse process and whole-domain optimization
+
+Existing conditioned minimum and nine-cell triadic owner reused. For
+every cell v and retained separator state s, compute the minimum over
+its declared feasible coarse terminal options and splits with all nine
+child states: C_v(s)=min_o [cost(o)+sum C_child(s_child(o))].
+Uninhabited states are infeasible. Cross-child interaction must be
+retained in the state or explicitly charged in the option. This solves
+the finite declared family and returns actual payload, not a relaxed
+independent local optimum or universal convergence. Actual production
+separator compiler from coupled traction, geometric continuity, heat
+and process constraints is the remaining payment.
+
+SMII whole-design route evaluates manufacturing feasibility and explicit
+objective-scaled process cost on each actual cut/material/rest candidate
+BEFORE selection, not after local minimization. Finite weave policy checks
+chart-bound patch, relaxed width, end/pick capacity, crossing-run and
+supplied warp/weft feed force bounds, refuses unknown feed forces.
+This is not a universal loom or calibrated material response compiler.
+Reed/take-up, selvage, inter-patch continuity, curved variable density,
+knit/print realization and calibration still need actual machine evidence.
+
+### Acceptance and remaining terminal route
+
+| P0 | This tranche | Decisive remaining payment |
+|---|---|---|
+| 1 | reversible overlap/cube source; reference-bound affine atlas and ordered cut coverage | global common-refinement atlas across distinct carriers and real acquisition; actual A/B material return |
+| 2 | finite measured residual + consumer intervals; written Nat enclosure | actual ROM/B0 data, tensor/peak history bounds, nonlinear continuous and numerical certification |
+| 3 | actual finite nonlinear anchored membrane solve | assembled seam/contact complementarity, bending/slip and thermal, calibrated physical law |
+| 4 | whole-candidate process feasibility/cost and finite weave envelope | calibrated inverse response and machine-specific compilation, actual textile prototypes |
+| 5 | exact nonary interface-state dynamic program | actual geometry-derived separator/options, bounds for unresolved fine couplings and real whole-body solve |
+
+G1/G2 personal capture and goblin refusal, G4 actual admitted personal
+ROM, G7 ordered seam chains/allowance and G9 physical validation remain
+controlling. Do not infer P0 closure from finite controls. Parallel
+controlled geometry route remains valid, not a substitute for personal
+baseline. No SLR dependency or CI. Eight isolated pytest regressions
+passed against exact atlas/solver/test blobs and fingerprint-matched
+extracted metric/ROM/triadic functions (see SMII roadmap). Anchored
+fixture load .528 N, equilibrium x=1.2000000216193083 m, residual
+7.177610505948451e-8 N after 37 accepted descent steps. Agda not installed;
+new proofs not kernel-checked; full integration/physical runs unpaid.
