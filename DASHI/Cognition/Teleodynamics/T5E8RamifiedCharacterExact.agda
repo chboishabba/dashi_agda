@@ -14,6 +14,7 @@ open import Data.Integer.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; con; _:+_; _:*_; _:=_)
 import DASHI.Analysis.GeometricFourierPackedAlgebraExact as A
 import DASHI.Analysis.GeometricFourierRamifiedDigitInductionExact as R
+import DASHI.Analysis.GeometricFourierKernelNormalFormExact as K
 import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact as H
 
 open H using (Four; four; Lattice; map4; zip4; toPairs; fromPairs)
@@ -145,6 +146,81 @@ phaseFactors m n p condition x y eq
 ... | k , proof = k ,
   trans (cong (phase p) (sym (H.originalIdealWitness n x y eq))) proof
 
--- Full pair reverse law above and the four-block zero/basis probes give
--- necessity on the lattice. Written separately from any choice of
--- finite-field/complex primitive root, normalization or shader scalar.
+
+zeroPair : R.Pair
+zeroPair = (+ 0) , (+ 0)
+
+zeroPower : ∀ n → R.power n zeroPair ≡ zeroPair
+zeroPower zero = refl
+zeroPower (suc n) rewrite zeroPower n = refl
+
+pairZero : ∀ p → pair p zeroPair ≡ + 0
+pairZero (u , v) = solve 2
+  (λ u v → u :* con (+ 0) :+ v :* con (+ 0) := con (+ 0)) refl u v
+
+probe0 : ∀ n a b c d x →
+  pair4 (four a b c d) (map4 (R.power n) (four x zeroPair zeroPair zeroPair)) ≡ pair a (R.power n x)
+probe0 n a b c d x rewrite zeroPower n | pairZero b | pairZero c | pairZero d =
+  solve 1 (λ t → t :+ con (+ 0) :+ con (+ 0) :+ con (+ 0) := t) refl (pair a (R.power n x))
+
+probe1 : ∀ n a b c d x →
+  pair4 (four a b c d) (map4 (R.power n) (four zeroPair x zeroPair zeroPair)) ≡ pair b (R.power n x)
+probe1 n a b c d x rewrite zeroPower n | pairZero a | pairZero c | pairZero d =
+  solve 1 (λ t → con (+ 0) :+ t :+ con (+ 0) :+ con (+ 0) := t) refl (pair b (R.power n x))
+
+probe2 : ∀ n a b c d x →
+  pair4 (four a b c d) (map4 (R.power n) (four zeroPair zeroPair x zeroPair)) ≡ pair c (R.power n x)
+probe2 n a b c d x rewrite zeroPower n | pairZero a | pairZero b | pairZero d =
+  solve 1 (λ t → con (+ 0) :+ con (+ 0) :+ t :+ con (+ 0) := t) refl (pair c (R.power n x))
+
+probe3 : ∀ n a b c d x →
+  pair4 (four a b c d) (map4 (R.power n) (four zeroPair zeroPair zeroPair x)) ≡ pair d (R.power n x)
+probe3 n a b c d x rewrite zeroPower n | pairZero a | pairZero b | pairZero c =
+  solve 1 (λ t → con (+ 0) :+ con (+ 0) :+ con (+ 0) :+ t := t) refl (pair d (R.power n x))
+
+allNecessary : ∀ m n p →
+  ((x : Four R.Pair) → Divides m (pair4 p (map4 (R.power n) x))) →
+  Conductor m n p
+allNecessary m n (four a b c d) all =
+  rowNecessary m n a first ,
+  (rowNecessary m n b second ,
+  (rowNecessary m n c third , rowNecessary m n d fourth))
+  where
+  first : (x : R.Pair) → Divides m (pair a (R.power n x))
+  first x with all (four x zeroPair zeroPair zeroPair)
+  ... | k , eq = k , trans (sym (probe0 n a b c d x)) eq
+
+  second : (x : R.Pair) → Divides m (pair b (R.power n x))
+  second x with all (four zeroPair x zeroPair zeroPair)
+  ... | k , eq = k , trans (sym (probe1 n a b c d x)) eq
+
+  third : (x : R.Pair) → Divides m (pair c (R.power n x))
+  third x with all (four zeroPair zeroPair x zeroPair)
+  ... | k , eq = k , trans (sym (probe2 n a b c d x)) eq
+
+  fourth : (x : R.Pair) → Divides m (pair d (R.power n x))
+  fourth x with all (four zeroPair zeroPair zeroPair x)
+  ... | k , eq = k , trans (sym (probe3 n a b c d x)) eq
+
+phaseNecessary : ∀ m n p →
+  ((x y : Lattice) → H.digits4 n x ≡ H.digits4 n y →
+    Σ ℤ (λ k → phase p y ≡ phase p x + m * k)) →
+  Conductor m n p
+phaseNecessary m n p factors = allNecessary m n p multiple
+  where
+  x₀ = fromPairs (four zeroPair zeroPair zeroPair zeroPair)
+
+  multiple : (q : Four R.Pair) → Divides m (pair4 p (map4 (R.power n) q))
+  multiple q with factors x₀ (H.addZ x₀ (H.powerD n (fromPairs q)))
+                           (sym (H.originalIdealInvariant n x₀ (fromPairs q)))
+  ... | k , eq = k ,
+    trans (sym (cong (pair4 p)
+      (trans (H.powerPairs n (fromPairs q)) (cong (map4 (R.power n)) (H.pairRight q)))))
+      (trans (K.isolateRight (phase p x₀) (phase p (H.powerD n (fromPairs q)))
+                            (phase p x₀ + m * k)
+          (trans (sym (phaseAdd p x₀ (H.powerD n (fromPairs q)))) eq))
+        (solve 2 (λ a t → a :+ t :+ con A.minusOne :* a := t)
+          refl (phase p x₀) (m * k)))
+
+-- Together phaseFactors and phaseNecessary prove the full iff with an
+-- explicit witness for every modulus and depth, including zero depth.
