@@ -513,3 +513,6 @@ Remaining P0: kernel-check/repair native and Lean source (including earlier norm
 
 ## Coherent original-window infinitesimal shift
 Generalized original recursive LP to constant-coefficient ordered RHS module, with lexicographic polynomial receiver on original internal basis and independently verified strict primal/dual certificates. 25 fixtures, 50 scalar replays at common epsilon, unsafe-scale refusal. Existing policies and serialized verification retained. See Docs/proofs/E8WindowLexShift20261207.md. Native Bishop weight/order, formal patch envelope and analytic completion remain open. Recovered executed blobs from e90ae9c9f265b75bf1f71bf031f47dc5d6b5731a after concurrent head advance.
+
+## Complete shifted finite-patch consumer
+Recovered concurrent enumerateEnvelope and native quadratic order/certificate receivers. Reuse original expanded parity sphere R²+16 and exact lex classifier for ALL candidates, including exclusions. scripts/e8_window_lex_patch.cjs produces common safe scale and fails closed on incomplete enumeration. 244 independent scalar replays and original regression pass. See Docs/proofs/E8WindowLexPatch20261207.md. No new window or parity enumeration, kernel acceptance separate.
