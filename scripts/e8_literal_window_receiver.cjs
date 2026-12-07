@@ -20,16 +20,18 @@ function receiver(data){
  // Original check_e8_elser_sloane_window.cjs recursive feasibility method,
  // generalized to a public arbitrary-field receiver. Each branch eliminates
  // one dimension and only earlier inequalities; no numerical tolerances.
- function solve(cs,n){
-  let x=zeros(n);
+ // Ordered RHS module: coefficients and elimination weights remain scalar.
+ function solve(cs,n,rhs={zero:z,add:plus,sub,scale:mul,sign}){
+  const rd=(a,x)=>a.reduce((s,v,i)=>rhs.add(s,rhs.scale(x[i],v)),rhs.zero);
+  let x=Array(n).fill(rhs.zero);
   for(let i=0;i<cs.length;i++){
-   const h=cs[i];if(sign(sub(dot(h.a,x),h.b))<=0)continue;
+   const h=cs[i];if(rhs.sign(rhs.sub(rd(h.a,x),h.b))<=0)continue;
    const j=h.a.findIndex(sign);if(j<0)return {bad:new Map([[i,one]])};
    const others=range(n).filter(k=>k!==j),ratios=cs.slice(0,i).map(r=>div(r.a[j],h.a[j]));
-   const reduced=cs.slice(0,i).map((r,k)=>({a:others.map(l=>sub(r.a[l],mul(ratios[k],h.a[l]))),b:sub(r.b,mul(ratios[k],h.b))}));
-   const s=solve(reduced,n-1);
+   const reduced=cs.slice(0,i).map((r,k)=>({a:others.map(l=>sub(r.a[l],mul(ratios[k],h.a[l]))),b:rhs.sub(r.b,rhs.scale(h.b,ratios[k]))}));
+   const s=solve(reduced,n-1,rhs);
    if(s.bad){let coeff=z;const bad=new Map(s.bad);for(const [k,t] of bad)coeff=sub(coeff,mul(t,ratios[k]));ok(sign(coeff)>=0,"Farkas lift sign");bad.set(i,coeff);return {bad}}
-   const t=div(sub(h.b,dot(others.map(l=>h.a[l]),s.x)),h.a[j]);x=zeros(n);x[j]=t;others.forEach((l,k)=>x[l]=s.x[k]);
+   const t=rhs.scale(rhs.sub(h.b,rd(others.map(l=>h.a[l]),s.x)),div(one,h.a[j]));x=Array(n);x[j]=t;others.forEach((l,k)=>x[l]=s.x[k]);
   }
   return {x};
  }
@@ -107,7 +109,7 @@ function receiver(data){
   return out;
  }
  function verifySerialized(y,c){return verify(deserializePoint(y),deserialize(c))}
- return {q,sign,eq,dot,vs,vadd,mv,M,P,source,classify,verify,serialize,deserializePoint,deserialize,verifySerialized,roots};
+ return {q,sign,eq,dot,vs,vadd,mv,M,P,source,classify,verify,serialize,deserializePoint,deserialize,verifySerialized,roots,solve,rows,basis,plus,sub,mul,div,neg,scalarValid,vectorValid};
 }
 function audit(data){
  const a=receiver(data),{q,sign,eq,dot,vs,mv,M,source,classify,serialize,verify}=a,ok=(b,m)=>{if(!b)throw Error(m)},receipts=[],counts={interior:0,boundary:0,outside:0};
