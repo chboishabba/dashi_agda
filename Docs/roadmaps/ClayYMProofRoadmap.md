@@ -3478,3 +3478,8 @@ P.220 companion: the recovered periodic fixed-J halo §§27.2,36.3–36.4 gives 
 ## 8 December 2026 — P.78–80 generated defect and coherent-cut reconciliation
 
 See the [terminal lemma ledger](YMClayTerminalRemainingLemmaLedger20261204.md) and [P.80 terminal-root witness proof](../physics/YMClayTerminalRootWitness20261208.md). P.78 original mixed density/halos, concurrent P.79 full-law higher-relative activations and P.80 bounded-overlap generated root charge are complementary conditional source-written progress. The actual low-order coherent retained interaction and common physical annular exclusion remain controlling. No kernel, continuous Wilson or Clay completion receipt.
+
+
+## 8 December 2026 — P.81–82 coherent mixed-response reconciliation
+
+See the [terminal ledger](YMClayTerminalRemainingLemmaLedger20261204.md), [P.81 exact quadratic Ward clusters](../physics/YMClayTerminalQuadraticWardClusters20261208.md) and [P.82 finite horizontal transport](../physics/YMClayTerminalFiniteHorizontal20261208.md). Exact separated score contact substitution and finite full-law compensated conditional Hellinger bounds reduce different parts of the coherent response. Neither proves uniform physical-scale calibrated retained energy contraction. Both Clay flags remain false; independent analytic and kernel acceptance pending.
