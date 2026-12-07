@@ -52,10 +52,12 @@ function projectiveAcquire(m,rows,caps,receiver){
 }
 
 function projectiveSource(S,caps,K){
- let rows=[],work=1+S.variables+S.rows.length;
- for(const row of S.rows){work+=1+row.terms.length;if(work>caps.work)return {status:"UNKNOWN",work:0,cells:0};let a=row.terms.map(t=>t.slice()),h=((-row.target-a.reduce((s,[,v])=>s+v,0))%3+3)%3;if(h)a.push([S.variables,h]);rows.push(a)}
- if(work>caps.work)return {status:"UNKNOWN",work:0,cells:0};
- const q=projectiveAcquire(S.variables+1,rows,{...caps,work:caps.work-work},K.hyperfabricAcquire);q.work+=work;if(q.status!=="WITNESS")return q;
+ let rows=[],work=0,cells=0;
+ const charge=(w,c)=>{if(w>caps.work-work||c>caps.cells-cells)return false;work+=w;cells+=c;return true};
+ const unknown=()=>({status:"UNKNOWN",work,cells});
+ if(!charge(1+S.variables+S.rows.length,S.rows.length))return unknown();
+ for(const row of S.rows){if(!charge(2+row.terms.length,1+row.terms.length))return unknown();let a=row.terms.map(t=>t.slice()),h=((-row.target-a.reduce((s,[,v])=>s+v,0))%3+3)%3;if(h)a.push([S.variables,h]);rows.push(a)}
+ const q=projectiveAcquire(S.variables+1,rows,{...caps,work:caps.work-work,cells:caps.cells-cells},K.hyperfabricAcquire);q.work+=work;q.cells+=cells;if(q.status!=="WITNESS")return q;
  const replay=1+S.variables+S.gates.length*12+S.source.reduce((s,a)=>s+1+a.length,0)+S.rows.reduce((s,a)=>s+1+a.terms.length,0);
  if(replay>caps.work-q.work)return {...q,status:"UNKNOWN",word:undefined};q.work+=replay;
  const x=K.codeReopen(S,q.word),bits=x.slice(0,S.n);if(!K.originalWitness(S,bits)||!K.lift(S,bits).every((v,i)=>v===x[i]))throw Error("original source replay");return {...q,model:bits}
@@ -78,6 +80,7 @@ function campaign(K){
   let q=projectiveAcquire(m,R,caps,K.hyperfabricAcquire);ck(q.status==="WITNESS"&&q.singletons===0&&q.pivots===r,"dense repeated columns");family.push({k,m,groups:q.groups,pivots:q.pivots,work:q.work,cells:q.cells});
  }
  for(const cap of ["work","cells"]){const q=projectiveAcquire(2,[[[0,1],[1,1]]],{...caps,[cap]:0},K.hyperfabricAcquire);ck(q.status==="UNKNOWN","budget refusal")}
+ for(let cap of [0,1,10]){const q=projectiveSource(K.compile(3,[[1,2,3]]),{...caps,work:cap,cells:cap},K);ck(q.status==="UNKNOWN"&&q.work<=cap&&q.cells<=cap,"source admission")}
  return {cases,points,cnfs,family};
 }
 module.exports={projectiveAcquire,projectiveSource,campaign};
