@@ -1713,5 +1713,19 @@
     "attribution": "Johl Brown/DASHI source-specific synthesis; distinct JMD, meta-introspector and donor provenance; classical heatbath Creutz/Kennedy–Pendleton, Wilson/Luscher/Balaban, local Laplace and Haar calculus separately credited",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P44PhysicalBridgeCompanion": {
+    "entry": "10fd3b1d2311fb080601dc72a9079a8c3b30a732",
+    "proof": "Docs/physics/YMClayTerminalPhysicalBridgeDivergence20261207.md",
+    "regression": "scripts/check_ym_physical_bridge_divergence.py",
+    "scriptBlob": "a6781a938daf6b5283dd141861fb6b685d716320",
+    "checks": 48578,
+    "bridge": "actual two-ended tanh(aH) dual, physical inverse energy <=a B",
+    "lift": "actual minimum centered bridge lift and noncollapse cost, uniform cost open",
+    "contact": "exact separated periodic contact subtraction, not stationary identity",
+    "remainingB": "strict physical noncontact joint cycle margin/relative lift cost or selected P45; normalization/order/acceptance",
+    "verification": "local exact finite PASS, ordinary proof written, no continuous Wilson or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
