@@ -7,7 +7,7 @@
 // (all array cells initialized); its fault precedes the original access.
 const {validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
-function lower(body,table){
+function lower(body,table,{linked=false}={}){
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
  const types=new Map(),lists=new Map(),locals=[],mutable=[],constants=[],blocks=[];
  const lifetimeOrigins=new Set(),mentions=new Map(),subsets=[];
@@ -62,7 +62,7 @@ function lower(body,table){
   if(+m[2]===0){units.add(i);continue}
   const v=lists.get(+m[1]),f=lists.get(+m[1]+1);need(+m[2]===2&&u8(v)&&bool(f),"checked tuple type");tuple.set(i,{v,f});
  }
- need(arrays.size>0||refs.size>0,"missing memory or local loan");
+ need(linked||arrays.size>0||refs.size>0,"missing memory or local loan");
  for(const [i,o] of mentions)need(refs.has(i)&&lifetimeOrigins.has(o),"unsupported non-reference origin");
  for(const [x,y] of subsets)need(lifetimeOrigins.has(x)&&lifetimeOrigins.has(y),"unknown subset origin");
  // Lifetime facts are retained in the raw BodyRef, not treated as permission.
@@ -84,7 +84,7 @@ function lower(body,table){
  // Each block is compiled from its entry facts. Relocations retain block
  // identity until ALL entry facts converge, then receive actual row PCs.
  function transfer(bi,entry){
-  const f=clone(entry),rows=[],origins=[];let origin="",targets=null;
+  const f=clone(entry),rows=[],origins=[],calls=[];let origin="",targets=null;
   function emit(op,dst=0,a=0,b=0,literal=0,phi=[]){rows.push(row(op,dst,a,b,literal,edge(rows.length+1,phi)));origins.push(origin);need(rows.length<=10000,"row cap")}
   function end(ts){need(!targets&&ts.every(t=>Number.isInteger(t)&&t>=0&&t<blocks.length),"block edge");targets=ts}
   function loans(set){return [...set].map(k=>{const z=loanSites.get(k);need(z,"unknown loan site");return z})}
@@ -107,6 +107,7 @@ function lower(body,table){
   function operand(s,pred){
    let m=s.match(/^copy _(\d+)\.\*$/);if(m){const i=deref(local(m[1]),false);need(pred(locals[i]),"dereference type");return i}
    m=s.match(/^copy _(\d+)$/);if(m)return read(local(m[1]),pred);
+   m=s.match(/^move _(\d+)$/);if(linked&&m){const i=read(local(m[1]),pred);owner(i,true);invalidate(i);return i}
    m=s.match(/^const c(\d+)$/);need(m,"scalar copy operand");const c=cn(m[1]);need(pred(constants[c].ty),"constant operand type");return R+c;
   }
   function region(i){const a=arrays.get(i);need(a&&f.init.has(i),"uninitialized array at "+origin);owner(i,false);return a}
@@ -164,13 +165,20 @@ function lower(body,table){
     const d=local(m[1]);need(u8(locals[d])||size(locals[d]),"scalar destination");
     if(u8(locals[d])&&fromArray(m[2],d)){write(d);continue}
     const x=operand(m[2],u8(locals[d])?u8:size);write(d);emit("jump",0,0,0,0,[[d,x]]);continue}
-   if(s==="return"){need(i+1===lines.length&&f.init.has(0)&&f.mayLoans.size===0,"terminal return with outstanding loan");emit("halt");end([]);continue}
+   if(linked&&(m=s.match(/^call fn k(0|[1-9a-f][0-9a-f]{0,31})<\d+,0>\(([^()]*)\) -> _(\d+) then bb(\d+) unwind continue$/))){
+    need(i+1===lines.length,"call terminator");const d=local(m[3]);need(u8(locals[d]),"scalar call result");
+    // Only scalar values cross this boundary. Any suspended local loan
+    // refers to the caller's own saved register, never to callee state.
+    const args=m[2]?m[2].split(", ").map(x=>operand(x,u8)):[];
+    write(d);calls.push({row:rows.length,key:m[1],args});
+    emit("call",d,args[0]??0);end([+m[4]]);continue}
+   if(s==="return"){need(i+1===lines.length&&f.init.has(0)&&f.mayLoans.size===0,"terminal return with outstanding loan");emit(linked?"ret":"halt");end([]);continue}
    if((m=s.match(/^goto bb(\d+)$/))){need(i+1===lines.length,"goto terminator");emit("jump");end([+m[1]]);continue}
    if((m=s.match(/^switch (.+) \[0 -> bb(\d+)\] else bb(\d+)$/))){
     need(i+1===lines.length,"switch terminator");emit("branchZero",0,operand(m[1],u8));end([+m[2],+m[3]]);continue}
    throw Error("unsupported guarded array statement: "+s);
   }
-  need(targets!==null,"block terminator");return {f,rows,origins,targets};
+  need(targets!==null,"block terminator");return {f,rows,origins,targets,calls};
  }
  // First-arrival facts are an upper approximation of the eventual must
  // permissions and a lower approximation of may-loans. Later predecessors
@@ -189,19 +197,20 @@ function lower(body,table){
  // Conservatively refuse unsupported unreachable blocks rather than
  // silently erase original source material from the accepted subset.
  need(out.size===blocks.length,"unreachable block outside admitted subset");
- const rows=[],origins=[],starts=[];
+ const rows=[],origins=[],starts=[],calls=[];
  constants.forEach((c,i)=>{rows.push(row("constant",R+i,0,0,c.v,edge(i+1)));origins.push("constant")});
  let cursor=rows.length;for(let b=0;b<blocks.length;b++){starts[b]=cursor;cursor+=out.get(b).rows.length}
  need(cursor<=10000,"CFG row cap");
  for(let b=0;b<blocks.length;b++){
   const t=out.get(b),base=starts[b];
+  for(const c of t.calls)calls.push({...c,row:base+c.row});
   for(let j=0;j<t.rows.length;j++){
    const x=t.rows[j],last=j===t.rows.length-1;
    const yes=last?edge(t.targets.length?starts[t.targets[0]]:0,x.yes.phi):edge(base+x.yes.target,x.yes.phi);
    const no=last&&t.targets.length===2?edge(starts[t.targets[1]]):edge();
-   rows.push({...x,yes,no});origins.push(t.origins[j]);
+   rows.push(x.op==="call"?{...x,yes:edge(),no:yes}:{...x,yes,no});origins.push(t.origins[j]);
   }
  }
- return validate({registers:operandScratch+1,memory,args,entry:0,rows,origins});
+ return validate({registers:operandScratch+1,memory,args,entry:0,rows,origins,...(linked?{calls}: {})});
 }
 module.exports={lower};
