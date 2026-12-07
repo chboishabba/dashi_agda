@@ -1464,3 +1464,6 @@ toeFleetGate4EqualCardinalityDoesNotSelectCanonicalMap :
   FleetHyperTOE.fleetGate4EqualCardinalitySelectsCanonicalMap ≡ false
 toeFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
   FleetHyperTOE.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+
+-- Selected T5+antipodal-five basis chart; no kernel or physical promotion.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
