@@ -73,11 +73,11 @@ module Diagonal
             beyond = NP.≤-trans (NP.n≤1+n cutoff) past
             tailPast = NP.≤-trans (NP.m≤m⊔n tailIndex (proj₁ receipt)) beyond
             valuePast = NP.≤-trans
-              (NP.s≤s (NP.m≤n⊔m tailIndex (proj₁ receipt))) past
+              (N.s≤s (NP.m≤n⊔m tailIndex (proj₁ receipt))) past
             p = approximation n
             v = T.value trig component (input n)
             z = T.value trig component target
-            tailError = RP.≤-respˡ-≃ (RP.∣x-y∣≃∣y-x∣ p v)
+            tailError = RP.≤-respˡ-≃ (RP.∣x-y∣≃∣y-x∣ v p)
               (Actual.TailProof.sourceExpUniformLimitError
                 bound boundNN (input n) (inputBound n) precision n tailPast)
             valueError = proj₂ receipt n valuePast
