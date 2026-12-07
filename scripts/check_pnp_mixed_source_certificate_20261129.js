@@ -987,15 +987,78 @@ function repairCubeCampaign(){
  return {cases,vertices,edges,obstructions,coarsened,productive,coarsenedVertices,mixed,traps,policy}
 }
 
+
+// §78: exact partition of incumbent-satisfied constraints. Only the
+// disjunction of currently false clause literals may cross components.
+// No target endpoint supplied. Uses the original watched solver/replay.
+function componentProductive(n,Q,x,B){
+ ck(Q.defect>0,"nonterminal query");
+ const parent=seq(n+1),size=parent.map(()=>1),root=v=>{while(parent[v]!==v){B.pay();v=parent[v]}B.pay();return v};
+ const join=(a,b)=>{a=root(a);b=root(b);if(a===b)return;if(size[a]<size[b])[a,b]=[b,a];parent[b]=a;size[a]+=size[b];B.pay(2)};
+ B.pay(2*n+2);
+ const H=Q.F.slice(0,-1).filter(c=>{B.pay(1+c.length*c.length);return !c.some(l=>c.includes(-l))});
+ for(let c of H){ck(c.length>0,"retained nonempty");for(let l of c){B.pay();join(Math.abs(c[0]),Math.abs(l))}}
+ let blocks=new Map();
+ for(let i=1;i<=n;i++){B.pay();let r=root(i);if(!blocks.has(r))blocks.set(r,{vars:[],clauses:[],repair:[]});blocks.get(r).vars.push(i)}
+ for(let c of H){B.pay();blocks.get(root(Math.abs(c[0]))).clauses.push(c)}
+ for(let l of Q.repair){B.pay();blocks.get(root(Math.abs(l))).repair.push(l)}
+ let calls=0,empties=0,unknown=0,maxWidth=0,components=blocks.size,repairComponents=0,partitionWidth=0;
+ for(let C of blocks.values()){B.pay();if(C.repair.length)repairComponents++;partitionWidth=Math.max(partitionWidth,C.vars.length)}
+ const result=(status,extra={})=>({status,components,repairComponents,calls,empties,unknown,maxWidth,partitionWidth,...extra});
+ for(let C of blocks.values()){
+  if(!C.repair.length)continue;
+  let ids=new Map(C.vars.map((v,i)=>[v,i+1])),G=C.clauses.concat([C.repair]).map(c=>c.map(l=>Math.sign(l)*ids.get(Math.abs(l))));
+  B.pay(1+C.vars.length+G.reduce((a,c)=>a+1+c.length,0));
+  calls++;maxWidth=Math.max(maxWidth,C.vars.length);
+  let z=unitGeometrySolve(C.vars.length,G,Math.floor(B.left/2),"watched");B.pay(z.work);
+  if(z.status==="EMPTY"){ck(verifyUnit(C.vars.length,G,z.receipt,B),"component empty replay");empties++;continue}
+  if(z.status!=="WITNESS"){unknown++;continue}
+  let w=BigInt(z.witness),y=x;for(let j=0;j<C.vars.length;j++){B.pay(n+1);let v=bit(C.vars[j]);y=w&bit(j+1)?y|v:y&~v}
+  B.pay(1+n+Q.F.reduce((a,c)=>a+1+c.length*(n+1),0));
+  ck(valid(Q.F,y),"component original productive reopening");
+  return result("WITNESS",{witness:String(y)})
+ }
+ return result(unknown?"UNKNOWN":"NO_PRODUCTIVE")
+}
+function componentProductiveCampaign(){
+ let seed=78817,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,found=0,empty=0,points=0,splits=0;
+ for(let n=1;n<=7;n++)for(let t=0;t<80;t++){
+  let B=new Work(100000000),F=source(n,seq(rnd(4*n+1)).map(()=>seq(rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B),x=BigInt(rnd(1<<n)),Q=productiveSource(n,F,x,B);
+  if(!Q.defect)continue;
+  let z=componentProductive(n,Q,x,B),exists=false;
+  for(let y=0n;y<1n<<BigInt(n);y++){points++;exists||=valid(Q.F,y)}
+  ck(z.status===(exists?"WITNESS":"NO_PRODUCTIVE"),"component iff original productive query");
+  if(exists){found++;ck(valid(Q.F,BigInt(z.witness)))}else empty++;
+  cases++;splits+=Number(z.repairComponents>1)
+ }
+ let cohorts=[];
+ for(let bridged of [false,true])for(let k of [4,16,64]){
+  const n=4*k,F=[];
+  for(let j=0;j<k;j++){let a=4*j+1;for(let i=a;i<a+3;i++)F.push([-i,i+1],[i,-i-1]);F.push(bridged?[a,4*((j+1)%k)+1]:[a])}
+  let B=new Work(100000000),Q=productiveSource(n,F,0n,B),initial=componentProductive(n,Q,0n,B);
+  ck(initial.status==="WITNESS"&&initial.partitionWidth===4&&initial.repairComponents===k,"initial source-only partition");
+  let z=exactProductiveAcquire(n,F,100000000,0n,"component");
+  ck(z.status==="WITNESS"&&valid(F,BigInt(z.witness)),"component acquisition "+JSON.stringify({k,bridged,z}));
+  ck(bridged?z.stats.maxPartitionWidth>4:z.stats.maxPartitionWidth===4,"dynamic interaction control");
+  cohorts.push({k,n,bridged,initialWidth:initial.partitionWidth,work:z.work,stats:z.stats})
+ }
+ ck(exactProductiveAcquire(1,[[1]],0,0n,"component").status==="UNKNOWN","meter refusal");
+ return {cases,found,empty,points,splits,cohorts}
+}
+
  function exactProductiveAcquire(n,input,cap,initial=0n,cube=false){
-  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{})},x=initial;
+  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...(cube==='component'?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{})},x=initial;
   try{
    const F=source(n,input,B),V=1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0);
    for(;;){
     let Q=productiveSource(n,F,x,B);stats.remaining=Q.defect;
     if(!Q.defect){B.pay(V);ck(valid(input,x),'original exact productive witness');return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
     stats.queries++;
-    let z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work);
+    let z;
+    if(cube==='component'){
+     z=componentProductive(n,Q,x,B);stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
+     if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive component',work:cap-B.left,stats}}
+    }else{z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
     if(z.status==='EMPTY'){
      ck(verifyUnit(n,Q.F,z.receipt,B),'exact corridor empty replay');
      // A satisfying original source would be a productive continuation.
@@ -2578,6 +2641,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='cube-component-productive')return exactProductiveAcquire(n,input,cap,0n,'component');
  if(mode==='cube-productive')return exactProductiveAcquire(n,input,cap,0n,true);
  if(mode==='exact-productive')return exactProductiveAcquire(n,input,cap);
  if(mode==='safe-corridor')return corridorAcquire(n,input,cap);
@@ -3045,7 +3109,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {componentProductive,componentProductiveCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -3077,6 +3141,7 @@ if(typeof module!=="undefined"){
   if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
   else if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
   else if(process.argv[2]==="--transversal-campaign")console.log(JSON.stringify(module.exports.transversalCampaign()));
+  else if(process.argv[2]==="--component-productive")console.log(JSON.stringify(module.exports.componentProductiveCampaign()));
   else if(process.argv[2]==="--repair-cube")console.log(JSON.stringify(module.exports.repairCubeCampaign()));
   else if(process.argv[2]==="--break-heldout")console.log(JSON.stringify(module.exports.breakHeldoutCampaign()));
   else if(process.argv[2]==="--walsh-block")console.log(JSON.stringify(module.exports.walshBlockCampaign()));
