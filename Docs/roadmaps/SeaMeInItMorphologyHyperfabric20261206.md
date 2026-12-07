@@ -133,3 +133,7 @@ causality.
 This clarification changes the acceptance target, not the user's original
 product. It does not itself change or execute the solvers or close the
 outstanding body, real ROM, physical fabric and manufacturing gates.
+
+## 2026-12-07 whole-garment weld
+
+`DASHI.Geometry.SeaMeInItWholeGarmentWeldExact` composes local typed contact, cut-corner source invariance, 369 refinement reopening, Jacquard crossing-word preservation, actual feasibility and finite plan minimization. Existing anti-starburst, dependent pipeline and garment promotion witnesses strengthened. The original sphere benchmark's mixed assumed/measured scores no longer claim a measured winner. The [SMII synchronized phase and deliverables ledger](https://github.com/chboishabba/SeaMeInIt/blob/8e541aaf5e2facb5e538350504534fbab261dffa/docs/roadmap/whole_garment_weld_20261207.md) records exact remaining global geometry, coupled material/ROM and physical obligations; eight exact-source triadic tests and three isolated cut controls executed. Agda source not kernel-checked here. No SLR dependency or production promotion.
