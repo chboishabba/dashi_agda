@@ -475,3 +475,20 @@ uniqueAppendSeparated (x ∷ xs) ys (AllPairs._∷_ fresh rest) uniqueY disjoint
     apart mem eq with appendMemberSplit xs ys mem
     ... | inj₁ left = All.lookup fresh left eq
     ... | inj₂ right = disjoint (Any.here (sym eq)) right
+
+
+-- Membership-restricted injectivity suffices for unique mapped lists.
+uniqueMapOnMembers : ∀ {A B : Set} (f : A → B) (xs : List A) →
+  Unique.Unique xs →
+  (∀ {x y} → x ∈ xs → y ∈ xs → f x ≡ f y → x ≡ y) →
+  Unique.Unique (map f xs)
+uniqueMapOnMembers f [] unique injective = AllPairs.[]
+uniqueMapOnMembers f (x ∷ xs) (AllPairs._∷_ fresh rest) injective =
+  AllPairs._∷_ (allFromMembers (map f xs) apart)
+    (uniqueMapOnMembers f xs rest (λ mx my → injective (Any.there mx) (Any.there my)))
+  where
+    apart : ∀ {z} → z ∈ map f xs → f x ≢ z
+    apart mem eq with mapMemberBack f xs mem
+    ... | y , member , same =
+      All.lookup fresh member
+        (injective (Any.here refl) (Any.there member) (trans eq same))
