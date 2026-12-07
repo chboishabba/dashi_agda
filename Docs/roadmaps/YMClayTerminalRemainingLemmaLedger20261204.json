@@ -2036,5 +2036,28 @@
     "verification": "220 exact algebra and 72 numerical SU2 one-link probes PASS; ordinary analytical proof not independently verified, no kernel or full interacting Wilson integration",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P60NeutralWindingInverse": {
+    "entry": "0edd737459a6c9e3c351b511e52fe12d9c09c5aa",
+    "proof": "Docs/physics/YMClayTerminalNeutralWindingInverse20261208.md",
+    "regression": "scripts/check_ym_neutral_winding_inverse.py",
+    "scriptBlob": "a9dd4614ab4249f2beaaceba3380487fe14590ae",
+    "scope": "8243 reported exact controls; not rerun. Charged winding excluded from source inverse; actual neutral source-visible gain open",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P61SourceVisibleHodgeLift": {
+    "entry": "34afccccf494a4aaebde50609ee59d57498cf82d",
+    "proof": "Docs/physics/YMClayTerminalSourceVisibleHodgeLift20261208.md",
+    "regression": "scripts/check_ym_source_visible_orientation.py",
+    "scriptBlob": "2ea156482c1c8119fc116e6529b13dc7a5ad9075",
+    "exactChecks": 4864,
+    "numericalChecks": 72,
+    "source": "P264 actual corrected oriented curvature stencil with O(g) local error; P265 signed covariance upper on growing embedded microscopic windows under inherited moment proof",
+    "lift": "P266 original Haar divergence lift cost R log(2R), local residual R^-4/3, P267 exact retained projection and actual intermediate low-band gain t^(11/7) with support/log factors",
+    "remainingB": "deep neutral low-band and physical scale, full source inverse/actual interacting Chebyshev exponent, selected calibrated correspondence/noncollapse and independent acceptance",
+    "verification": "4864 exact controls, 72 local SU2 numerical probes PASS; ordinary proofs written, inherited analytic transport and new bounds not independently verified; no full Wilson integration or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
