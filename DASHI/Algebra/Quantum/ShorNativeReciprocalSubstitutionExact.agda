@@ -2096,6 +2096,19 @@ module AtDimension (n : Nat) where
       ...   | yes perm = just (oddH k eq perm)
       ...   | no _ = nothing
 
+      -- Completeness of the literal decider, conditional on the two
+      -- arithmetic parity cases, with no proof-irrelevance assumption.
+      histogramComplete : (∀ k → t ≡ 2 * k → EvenHistogram) →
+        (∀ k → t ≡ suc (2 * k) → OddHistogram) →
+        Σ Histogram (λ h → histogram? ≡ just h)
+      histogramComplete even odd with parityWitness t
+      ... | inj₁ (k , eq) with evenHistogram?
+      ...   | yes perm = evenH k eq perm , refl
+      ...   | no apart = ⊥-elim (apart (even k eq))
+      histogramComplete even odd | inj₂ (k , eq) with oddHistogram?
+      ...   | yes perm = oddH k eq perm , refl
+      ...   | no apart = ⊥-elim (apart (odd k eq))
+
       sumAppend : ∀ (xs ys : List Nat) f →
         K.sum (xs ++ ys) f ≡ K.sum xs f +R K.sum ys f
       sumAppend [] ys f = sym (D.addLeft (K.sum ys f))
@@ -2472,6 +2485,36 @@ module AtDimension (n : Nat) where
     oddLawMaybe : ∀ t → Maybe (OddLocalLaw t)
     oddLawMaybe t = oddLawMaybeAcc t (NI.<-wellFounded t)
 
+    -- Lift completeness of the prime decider through the actual
+    -- accessibility recursion. The witness is the returned law,
+    -- not an asserted equality with a separately constructed proof.
+    oddLawMaybeAccComplete :
+      (∀ t → Prime.Prime (oddOrder t) →
+        Σ (PrimeHistogram.Histogram t)
+          (λ h → PrimeHistogram.histogram? t ≡ just h)) →
+      ∀ t (a : Acc _<_ t) →
+      Σ (OddLocalLaw t) (λ law → oddLawMaybeAcc t a ≡ just law)
+    oddLawMaybeAccComplete base t (acc smaller) with oddStep t
+    ... | unitStep refl = _ , refl
+    ... | primeStep pr with base t pr
+    ...   | hist , eq rewrite eq = _ , refl
+    oddLawMaybeAccComplete base t (acc smaller) | squareStep u v vt eq
+      with oddLawMaybeAccComplete base v (smaller vt)
+    ... | lower , accepted rewrite accepted = _ , refl
+    oddLawMaybeAccComplete base t (acc smaller) | coprimeStep u v ut vt cp eq
+      with oddLawMaybeAccComplete base u (smaller ut) |
+           oddLawMaybeAccComplete base v (smaller vt)
+    ... | left , acceptedL | right , acceptedR
+      rewrite acceptedL | acceptedR = _ , refl
+
+    oddLawMaybeComplete :
+      (∀ t → Prime.Prime (oddOrder t) →
+        Σ (PrimeHistogram.Histogram t)
+          (λ h → PrimeHistogram.histogram? t ≡ just h)) →
+      ∀ t → Σ (OddLocalLaw t) (λ law → oddLawMaybe t ≡ just law)
+    oddLawMaybeComplete base t =
+      oddLawMaybeAccComplete base t (NI.<-wellFounded t)
+
     -- Exact finite proof producer for the literal CRT address map.
     -- Independent finite decision; the uniform coprime path above
     -- does not rely on this search.
@@ -2783,6 +2826,19 @@ module AtDimension (n : Nat) where
       (FoldedMagnitude.dyadicPhaseUniform e t order)
       (law (twoPower (suc (suc e))) (twoPower (suc (suc e)))
         (trans order (*-comm _ _)) (Cp.sym cp)))
+
+  -- Conditional totality of the ORIGINAL finite admission producer.
+  -- This pays the recursion/decision weld, not the prime arithmetic
+  -- premises or a bit-polynomial bound on list materialization.
+  admissionFromHistogramComplete :
+    (∀ t → Prime.Prime (FoldedMagnitude.oddOrder t) →
+      Σ (FoldedMagnitude.PrimeHistogram.Histogram t)
+        (λ h → FoldedMagnitude.PrimeHistogram.histogram? t ≡ just h)) →
+    Σ Admission (λ a → admissionFromHistogram? ≡ just a)
+  admissionFromHistogramComplete base with FoldedMagnitude.enlargedConductor
+  ... | FoldedMagnitude.enlarged e t order cp
+    with FoldedMagnitude.oddLawMaybeComplete base t
+  ...   | law , accepted rewrite accepted = _ , refl
 
   -- Original execution uses binary Fourier order. The odd conductor
   -- is then absent: the full Gauss sum is literally the dyadic factor.
