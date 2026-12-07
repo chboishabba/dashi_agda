@@ -14,6 +14,8 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ### Mathematical spine: exact descent, normed recovery and contextual composition
 
+Actual fixed reciprocal exterior inertia and quantitative BSD crossing inverse modulus exemplify distinct original source residuals. PNP wider local exact binary closure and Loewner native ray meet preserve independent reopening and refusal; no generic common physical realization. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
 Latest stationary Loewner algebraic-input global history decision proof uses original chart ray phases and Baker logarithm comparison; rational one/antipodal implementation reported, general comparator/native and moving-source history remain. The actual P.43 relative approximation spectral receiver is distinct from generic factor-through completeness. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
 
 The actual six-face anchored cube and stationary Loewner one/unequal-antipodal global ray-root decisions refine original directional observation; moving-driver nonlinear history and physical PDE remain separate. Shift row certificates and bilateral Mellin enclosure use distinct actual source residuals, not generic proof of completion. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).

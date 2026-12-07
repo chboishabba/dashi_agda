@@ -14,6 +14,8 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ### Strict margins on the original comparison carrier
 
+Actual BSD crossing-root slope now has explicit two-sided positive bounds on a fixed compact real interval from actual positive lobe mass and exponential moments. Fixed exterior RH inertia is recovered; neither supplies exact arithmetic cancellation or unrestricted positivity. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
 On the original P.178 transfer, uniform relative approximation by actual divergence marks with error eta<1 and cost C/a suffices for physical stationary gap (1-eta)^2/(12C). This conditional theorem is not a proof of the approximation producer. Actual infinitesimal conditional Fisher budget <=24||k||², distinct from physical margin. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
 
 The newer row-wise actual reciprocal interpolation certificate gives dimension 1000 at j>=76 (tail <=2^-21), dimension 1536 at j>=119 (tail <=2^-16), superseding the coarse high-shift threshold, retaining 119 all shifts. The P.41 annealed retained Fisher floor is distinct from conditional mark incidence coercivity and physical BP. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).

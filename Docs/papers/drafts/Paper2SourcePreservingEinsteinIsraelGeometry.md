@@ -14,6 +14,8 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ### Separate original boundary and static source problems
 
+The recovered original covariant Wilson star weighted-window estimate concerns actual gauge curvature, not constrained gravitational longitudinal/scalar coercivity. Original GR weighted adjoint and same-clock receiver retained. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
 A relative-approximation spectral receiver is now written on the original Wilson transfer. It does not identify the accessible constrained Einstein–Israel Hessian, physical source currents or same-clock scalar/longitudinal operator; GR exact native owner remains #1547 4733536e. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
 
 The newer P.41 deterministic-coordinate retained Fisher floor and full regular-cycle lower response concern the original Wilson actor, not the constrained gravitational Hessian. No new GR native head since weighted adjoint and same-clock correction; actual scalar/longitudinal constrained response remains. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).

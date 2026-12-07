@@ -14,6 +14,8 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ### Actual cubic and kinetic-normalized mixing operators
 
+Actual covariant curvature window positive-energy comparison and two-ended contact errors do not establish calibrated matter kinetic operators or masses. Preserve rough and coherent remainder and source specificity. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
 The original stationary divergence mark low-band suppression can identify contact/UV sectors when aB->0; it is not an actual matter mass or calibrated kinetic operator. A noncollapsed finite physical band imposes relative representation cost at least order 1/a under small approximation error. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
 
 New P.41 retained Fisher and curvature-mark projection on the original Wilson law provide source-specific norm floors and local contacts, not actual calibrated matter masses, kinetic normalization or CKM phases. Preserve the physical source distinction. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).

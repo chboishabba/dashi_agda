@@ -39,6 +39,8 @@ The [actual lattice donor](https://github.com/chboishabba/dashi_agda/blob/2b715e
 
 ### Actual masked positive R568 trace
 
+Latest original critical production absorption removes L<=eps H^(4/5) and low-minority L<=eps H^(6/7), costing <=C sqrt(E0)(eps^(5/2)+eps^(7/2))Y. Uniform surviving moderate/comparable joint-shell guard remains; no identification with raw mixed Gram or full global continuation. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
 The P.43 divergence duality illustrates the need to pay a source-specific uniform norm budget; it supplies no NS energy, time-integrated joint opposite-helicity shell estimate or original R406 normalization. The existing sharper angular masks and joint shell receiver remain controlling. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
 
 The recovered original joint-shell receiver controls J by C_R E0²/nu+C E0 Theta_R(T)^2/nu+C int Theta_R² D, where Theta_R=max over opposite-helicity shells j,l>R of 2^(-|j-l|/4)min(Z_j^+,Z_l^-). This is a sufficient full raw trace bound with coherent sums and actual angular gain; uniform RHS not paid by kinetic energy, no arbitrary-data continuation. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).

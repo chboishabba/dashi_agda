@@ -14,6 +14,8 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ### Typed composition with actual metrics, domains and resource
 
+Original PNP local port relation closure admits <=6 coordinates when all tuples agree with binary projection; exact refusal otherwise. Distinguish local 2^s table cost from global port enumeration. Original stationary positive-ray meet and native injectivity seam conditional on analytic producers. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
 The actual P.178 approximate receiver is conditional on a uniform relative cost; exact endpoint factorization does not pay it. PNP optional two-arm restart tested slower; independent sparse reverse improves a local receiver but not the complete policy. Preserve original resource and actor boundaries. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
 
 Recovered actual governed cube flatness gives unique anchored sign potential and two unanchored lifts; path endpoint coherence does not give proof identity or resource equality. Latest PNP monotone pivot source reported separate 480-case same-witness comparison, and native crypto certified direct/CT character lowering is a scoped arithmetic donor, not universal common action. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
