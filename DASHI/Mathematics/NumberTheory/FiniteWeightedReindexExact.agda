@@ -22,7 +22,7 @@ module DASHI.Mathematics.NumberTheory.FiniteWeightedReindexExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Agda.Builtin.Nat using (Nat; suc; _+_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Product using (Σ; _×_; _,_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
@@ -492,3 +492,61 @@ uniqueMapOnMembers f (x ∷ xs) (AllPairs._∷_ fresh rest) injective =
     ... | y , member , same =
       All.lookup fresh member
         (injective (Any.here refl) (Any.there member) (trans eq same))
+
+
+-- Fixed-point-free involutions split the actual enumeration into pairs.
+-- Fuel is the exact list length; each recursive step removes two
+-- occurrences. No termination override or choice principle.
+module InvolutionPairs {A : Set}
+  (flip : A → A) (involutive : ∀ x → flip (flip x) ≡ x) where
+
+  pairParity : ∀ (n : Nat) (xs : List A) → length xs ≡ n →
+    Unique.Unique xs →
+    (∀ {x} → x ∈ xs → flip x ∈ xs) →
+    (∀ {x} → x ∈ xs → flip x ≢ x) →
+    Σ Nat (λ k → n ≡ k + k)
+  pairParity zero [] refl unique closed free = 0 , refl
+  pairParity zero (x ∷ xs) () unique closed free
+  pairParity (suc n) [] () unique closed free
+  pairParity (suc n) (x ∷ xs) count
+    (AllPairs._∷_ fresh rest) closed free =
+    step n (NatP.suc-injective count)
+    where
+      selected : flip x ∈ xs
+      selected = consMemberToTailWhenDifferent
+        (closed (Any.here refl)) (free (Any.here refl))
+
+      remaining = removeAt selected
+
+      original : ∀ {z} → z ∈ remaining → z ∈ (x ∷ xs)
+      original m = Any.there (removeAtMemberOriginal selected m)
+
+      closedRemaining : ∀ {z} → z ∈ remaining → flip z ∈ remaining
+      closedRemaining {z} m =
+        otherMemberSurvivesRemoval selected
+          (consMemberToTailWhenDifferent (closed (original m)) notX) notPartner
+        where
+          notX : flip z ≢ x
+          notX eq = remainderMemberDifferent rest selected m
+            (trans (sym (involutive z)) (cong flip eq))
+          notPartner : flip z ≢ flip x
+          notPartner eq = All.lookup fresh (removeAtMemberOriginal selected m)
+            (sym (trans (sym (involutive z))
+              (trans (cong flip eq) (involutive x))))
+
+      step : ∀ m → length xs ≡ m → Σ Nat (λ k → suc m ≡ k + k)
+      step zero eq with trans (sym eq) (removeAtLength selected)
+      ... | ()
+      step (suc m) eq with pairParity m remaining
+        (NatP.suc-injective (trans (sym (removeAtLength selected)) eq))
+        (removeAtUnique rest selected) closedRemaining (λ mem → free (original mem))
+      ... | k , even =
+        suc k , trans (cong (λ v → suc (suc v)) even)
+          (sym (cong suc (NatP.+-suc k k)))
+
+  evenCardinality : (xs : List A) → Unique.Unique xs →
+    (∀ {x} → x ∈ xs → flip x ∈ xs) →
+    (∀ {x} → x ∈ xs → flip x ≢ x) →
+    Σ Nat (λ k → length xs ≡ k + k)
+  evenCardinality xs unique closed free =
+    pairParity (length xs) xs refl unique closed free
