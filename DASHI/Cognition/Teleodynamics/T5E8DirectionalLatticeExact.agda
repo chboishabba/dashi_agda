@@ -9,7 +9,7 @@ module DASHI.Cognition.Teleodynamics.T5E8DirectionalLatticeExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Product using (_×_; _,_)
-open import Relation.Binary.PropositionalEquality using (cong; trans)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
 import Data.Integer as Z
 import Data.Integer.Tactic.RingSolver as ZRS
 import Tactic.RingSolver.NonReflective as NR
@@ -643,7 +643,7 @@ commonDifference a k = let open RingZ using (_⊕_; _⊝_; solve) in
 
 -- Right round trip on all data coordinates (not equality of proof fields).
 commonRightTotal : (p : Common) → total (commonEncode (commonDecode p)) ≡ total p
-commonRightTotal (common s a b k refl) = commonTotal a b k
+commonRightTotal (common s a b k proof) = trans (commonTotal a b k) (sym proof)
 
 commonRightA : (p : Common) → differenceA (commonEncode (commonDecode p)) ≡ differenceA p
 commonRightA (common s a b k proof) = commonDifference a k
