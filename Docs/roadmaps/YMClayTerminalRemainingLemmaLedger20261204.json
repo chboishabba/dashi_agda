@@ -2208,5 +2208,16 @@
     "verification": "finite exact controls and Gaussian-reference quadrature; no independent verification of analytical UV input, no continuous Wilson integration or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P75PhysicalMomentumFilter": {
+    "entry": "766cb02841ca0c5ba6318a0fcd5ae51c971696d3",
+    "proof": "Docs/physics/YMClayTerminalPhysicalMomentumFilter20261208.md",
+    "regression": "scripts/check_ym_physical_momentum_filter.py",
+    "scriptBlob": "0192f3d2db2db15e0ce4b58cb36c535027783a29",
+    "exactChecks": 5643,
+    "scope": "trace fixed temporal degree relative Gram, exact cyclic Bloch sector edge and unrestricted off-central momentum contraction; common low invariant-mass exclusion and physical cube open",
+    "verification": "local rational controls; inherited analytical hypotheses, independent formal acceptance pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
