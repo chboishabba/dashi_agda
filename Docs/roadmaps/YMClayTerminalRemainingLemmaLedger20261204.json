@@ -1832,5 +1832,21 @@
     "verification": "exact local finite controls passed; ordinary mathematical proof written, no continuous integration, independent analytic or formal kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P47MixedStapleWard": {
+    "entry": "71329b57506dc722507441a7c3c7fdee267e06e1",
+    "proof": "Docs/physics/YMClayTerminalMixedStapleWard20261207.md",
+    "regression": "scripts/check_ym_mixed_staple_ward.py",
+    "scriptBlob": "0fe39a41dfb29f82e854837a80aef37ae894b3c6",
+    "checks": 85273,
+    "geometry": "P195 opposite parallel probe pair isolates one relative-staple loop exactly on periods >=5; period-four midpoint alias control",
+    "ward": "P196 exact transported mixed Ward contact centered outside either probe; diagonal conditional receiver and positive mean floor on admitted moment calendar",
+    "frame": "P197 arbitrary signed/complex deterministic conditional variance lower and exact bounded coefficient analysis map on original and retained law",
+    "physical": "P198 same-H spatial signed bridge form, approximate low-band coefficient test and contact negative norm; exact periodic null kernel under admitted placement",
+    "remainingB": "upper coherent noncontact synthesis covariance, calibrated physical visibility and strict interacting IR margin or direct original periodic terminal P45; independent acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis; distinct JMD/meta-introspector and reviewed donors, Wilson/Luscher/Balaban, classical Haar Schwinger-Dyson and Casimir methods separately credited",
+    "verification": "85273 actually executed exact finite checks PASS, matching Git blob; ordinary proof written, no continuous Wilson integration, formal kernel or independent analytic acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
