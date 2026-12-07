@@ -1,7 +1,7 @@
 // Canonical typed CFG source wire [-1,+1], same support/sign packing
 // and signed-natural prefixes as #1559 and compiler graph. DASHI extension.
 const need=(b,m)=>{if(!b)throw Error(m)};
-const ops=Object.freeze({constant:0,add:1,load:2,store:3,jump:4,branchZero:5,call:6,ret:7,emit:8,halt:9,checkedAdd:10,loadIndexed:11,storeIndexed:12});
+const ops=Object.freeze({constant:0,add:1,load:2,store:3,jump:4,branchZero:5,call:6,ret:7,emit:8,halt:9,checkedAdd:10,loadIndexed:11,storeIndexed:12,callLocal:13});
 function nat(n,cap){need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"CFG coordinate");return n}
 function validate(g){
  need(g&&Array.isArray(g.rows)&&g.rows.length>0&&g.rows.length<=10000,"CFG rows");
@@ -14,13 +14,14 @@ function validate(g){
  for(const r of g.rows){
   need(r&&Object.hasOwn(ops,r.op),"CFG op");
   nat(r.dst,1000000);nat(r.a,1000000);nat(r.b,1000000);nat(r.literal,256);if(r.op==="constant")nat(r.literal,255);edge(r.yes);edge(r.no);
-  if(["constant","add","load","call","checkedAdd","loadIndexed"].includes(r.op))nat(r.dst,regs-1);
-  if(["add","store","branchZero","emit","call","ret","checkedAdd","loadIndexed","storeIndexed"].includes(r.op))nat(r.a,regs-1);
+  if(["constant","add","load","call","callLocal","checkedAdd","loadIndexed"].includes(r.op))nat(r.dst,regs-1);
+  if(["add","store","branchZero","emit","call","callLocal","ret","checkedAdd","loadIndexed","storeIndexed"].includes(r.op))nat(r.a,regs-1);
   if(r.op==="add"||r.op==="checkedAdd")nat(r.b,regs-1);
   if(r.op==="loadIndexed"||r.op==="storeIndexed"){
    const base=r.op==="loadIndexed"?r.b:r.dst;nat(base,mem);need(r.literal<=mem-base,"indexed extent");
    if(r.op==="storeIndexed")nat(r.b,regs-1);
   }
+  if(r.op==="callLocal")nat(r.b,mem);
   if(r.op==="load")nat(r.a,mem-1);
   if(r.op==="store")nat(r.dst,mem-1);
  }
@@ -55,12 +56,14 @@ function evaluate(g,input,budget=1000){
    case "branchZero":e=regs[r.a]===0?r.yes:r.no;break;
    case "emit":effects.push(regs[r.a]);break;
    case "jump":break;
-   case "call":{const arg=regs[r.a];stack.push({resume:r.no,dst:r.dst,saved:regs.slice()});regs.fill(0);regs[0]=arg;break}
-   case "ret":{if(!stack.length){trapped=true;fault=5;continue}const result=regs[r.a],frame=stack.pop();regs=frame.saved;regs[frame.dst]=result;e=frame.resume;break}
+   case "call":case "callLocal":{const arg=regs[r.a],f={resume:r.no,dst:r.dst,saved:regs.slice()};
+    if(r.op==="callLocal"&&r.b){f.saved_memory=memory.slice(0,r.b);memory.fill(0,0,r.b)}
+    stack.push(f);regs.fill(0);regs[0]=arg;break}
+   case "ret":{if(!stack.length){trapped=true;fault=5;continue}const result=regs[r.a],frame=stack.pop();if(frame.saved_memory)frame.saved_memory.forEach((v,i)=>memory[i]=v);regs=frame.saved;regs[frame.dst]=result;e=frame.resume;break}
    case "halt":if(stack.length){trapped=true;fault=5}else halted=true;continue;
   }
   const old=regs.slice();for(const [d,s] of e.phi)regs[d]=old[s];pc=e.target;
  }
- return {pc,registers:regs,memory,effects,wraps,source_steps:steps,status:trapped?"trapped":halted?"halted":"live_prefix",...(g.rows.some(r=>["call","ret","checkedAdd","loadIndexed","storeIndexed"].includes(r.op))?{fault,stack}: {})};
+ return {pc,registers:regs,memory,effects,wraps,source_steps:steps,status:trapped?"trapped":halted?"halted":"live_prefix",...(g.rows.some(r=>["call","callLocal","ret","checkedAdd","loadIndexed","storeIndexed"].includes(r.op))?{fault,stack}: {})};
 }
 module.exports={validate,wire,evaluate,ops};
