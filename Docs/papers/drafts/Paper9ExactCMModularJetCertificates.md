@@ -14,6 +14,8 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ### Original analytic terminal and source-bound execution
 
+Original BSD central cluster has zero-free closed annulus to |h|=1/100 and reduced root displacement |y*+12M1/M2|<4e-24 per specialist proof, no exact cancellation. Original RH 152 all-shift result retained. E8 pinned Bishop real scalar completion feeds automatic tail modulus proof, not new analytic pi acceptance. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/e11b8377907cda460a38e8c36d1b62164c0efd25/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
+
 Original actual weighted Hankel 152 all-shift certificate ratio <=0.484609060876. Selected BSD specialist interval quadrature yields M1 in [-13,13]e-12, M2 in [8270.793387711404,8270.793387716678]; four zeros counted with multiplicity inside |s-1|<1/7000000 by original Rouche argument, not exact central vanishing. Native serialized Q(sqrt5) guard readback source-written, actual root/dual coefficient correspondence and kernel pending. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).
 
 Selected actual BSD unique crossing quotient F has positive two-sided slope bounds c_T,C_T, root residual distance <=epsilon/c_T under certified lobe mass and evaluation. Exact M1 cancellation unpaid. RH fixed exterior inertia and Bishop native strict weight order source recovered; independent acceptance pending. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).

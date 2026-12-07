@@ -14,6 +14,8 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ### Actual cubic and kinetic-normalized mixing operators
 
+P49 actual signed elementary curvature fluctuation has two-sided conditional contact covariance but no upper bound on latent covariance, calibrated noncollapsed physical norm or matter mass. Preserve original normalized operator and physical calibration distinctions. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/0e33bc24c8e4c516b789656780775c21b10ae582/Docs/physics/YMClayTerminalSignedPlaquetteSusceptibility20261207.md).
+
 P47 signed coefficient analysis detects actual local curvature marks, not calibrated masses or kinetic mixing. Noncollapsed low-band synthesis needs coherent enhancement; physical calibration remains. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/67a70c10aac63c20d8c9dcc8607891f6d4c04383/Docs/physics/YMClayTerminalMixedStapleWard20261207.md).
 
 Actual covariant curvature window positive-energy comparison and two-ended contact errors do not establish calibrated matter kinetic operators or masses. Preserve rough and coherent remainder and source specificity. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).

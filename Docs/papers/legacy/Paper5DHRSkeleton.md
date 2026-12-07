@@ -14,6 +14,8 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ### Same-product algebra and actual sector reconstruction
 
+Latest original Dickson branch-open regular inverse and finite free etale rank14^5 recovered; no proper cycle on original surface product after forgetting base. Odd algebraic relative determinant producer and localized physical DHR sectors remain distinct. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/e11b8377907cda460a38e8c36d1b62164c0efd25/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
+
 Latest six-lane odd relative tensor contraction under algebraic F/projector/metric inverse gives a sufficient generator on determinant motive scope; no actual odd algebraic tensor or Chow lift supplied. Generic Hodge lift and authentic DHR localized sectors distinct. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
 
 Conditional bounded-degree relative Chow spread would propagate a nonzero projected effective cycle under actual flat/projector hypotheses; dense CM points alone insufficient. Generic algebraic lift and actual localized sectors remain distinct. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).

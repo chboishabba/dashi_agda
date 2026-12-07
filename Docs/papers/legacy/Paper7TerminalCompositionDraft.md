@@ -14,6 +14,8 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ### Typed composition with actual metrics, domains and resource
 
+PNP functional private-port parsimonious lift of arbitrary distinct-variable 3-SAT has unique affine private fibre; no universal local-width/entropy theorem. Optional actual factored frontier uses original unit ingress/replay and disjoint projected incidence components, tested slightly slower, no default change. Conductor tail-budget algebra retains explicit input moduli. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/commit/ac9da633019f34244d0d505de18a2aca4199df1a).
+
 Actual PNP nonbijunctive local scope transfer uses the original no-growth/bounded frontier elimination and independent reversed port chart for mixed empty outcomes. Local and global resource costs remain typed; no arbitrary source admission or common physical realization. [Source reconciliation](https://github.com/chboishabba/dashi_agda/commit/ef7145cbf1fedf15412c30486574908c1219f6f0).
 
 Original PNP local port relation closure admits <=6 coordinates when all tuples agree with binary projection; exact refusal otherwise. Distinguish local 2^s table cost from global port enumeration. Original stationary positive-ray meet and native injectivity seam conditional on analytic producers. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).

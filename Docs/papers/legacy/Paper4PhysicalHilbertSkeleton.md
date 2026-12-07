@@ -14,6 +14,8 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ### Relative reconstruction on the actual physical Hilbert space
 
+Original conductor rational Thread is incomplete (constant irrational limit counterexample); same normalized real-coordinate extension complete under supplied norm Cauchy modulus via level coordinate bound 9^n and explicit tail cutoff. Rational cylinders dense in this real extension. Distinct from actual physical GNS/OS/Stone and full native elaboration. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/ca1a58bbe462e1c6e00bde50de0405a716d3336e/Docs/proofs/PortfolioConductorTailCompletion20261207.md).
+
 P47 actual bounded analysis map for signed spatial relative-staple marks has exact left inverse on coefficients and same-transfer low-band norm O(sqrt(tanh(aE))). This is contact analysis, not calibrated physical density or GNS/OS/Stone. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/67a70c10aac63c20d8c9dcc8607891f6d4c04383/Docs/physics/YMClayTerminalMixedStapleWard20261207.md).
 
 Actual P44 two-ended predictor and P45 full-triple conditional contact-error transport give calibrated low-band suppression of removed contact component, not full coherent physical covariance or physical GNS/OS/Stone. Preserve source and stationary versus periodic distinction. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
