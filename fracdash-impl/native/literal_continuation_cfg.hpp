@@ -193,7 +193,8 @@ inline std::optional<G::State> point(const Layout& l,const G::State& s,const Mac
     for(const auto& w:m.segments){
         if(k<=2*w.repeats)return wide::reopen(l.base.rules,cur,w,k,G::scan);
         k-=2*w.repeats;auto next=wide::certify(l.base.rules,cur,w,G::scan);
-        if(!next)return std::nullopt;cur=std::move(*next);
+        if(!next)return std::nullopt;
+        cur=std::move(*next);
     }
     return k==0?std::optional<G::State>(cur):std::nullopt;
 }
