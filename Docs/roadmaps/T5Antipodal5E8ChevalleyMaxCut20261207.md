@@ -471,3 +471,6 @@ Remaining cut: use the already-owned sourceChart and sourceTwiceInflation to wel
 
 ## Native metric certificate correction and split trace
 Literal list audit found nondefinitional trailing-zero mismatch in generated metric and power certificates. Corrected quotient padding and corresponding original readback; all 320 exact lists now agree. See Docs/proofs/E8NativeMetricProjection20261207.md and receipt. Parallel normalized two-sided inverse and original readback recovered. Strict weight bounds and scaled golden projector trace identities derived; native order and literal projection acceptance separate.
+
+## Actual native Hermitian trace
+T5E8NativeBishopHermitianExact consumes the original periodic complement, all eight actual phase endpoints, native conjugate ring laws, real coefficients and Horner recursion to identify opposite exponent with literal Cartesian conjugation for every original lattice vector. actualHermitianTrace15 invokes the recovered T5E8NativeBishopTraceExact.actualTrace15. Source-written; exact-head kernel acceptance outstanding. Weight reality/positivity and literal analytic source projection remain independent native cuts; no assumed phase identity.

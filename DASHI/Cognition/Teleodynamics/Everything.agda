@@ -143,3 +143,5 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMatrixExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopReadbackExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopTraceExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopGoldenProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopHermitianExact
