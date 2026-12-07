@@ -1521,5 +1521,18 @@
     "remainingB": "actual interacting split/count or direct P45",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P30": {
+    "entry": "ae16446e241a837df2d4bf8989a6b8e1f5ca097e",
+    "proof": "Docs/physics/YMClayTerminalCentralFluxResidual20261207.md",
+    "regression": "scripts/check_ym_centre_flux_residual.py",
+    "scriptBlob": "d24e62b0e69046bb67fca76735b64350e62f7d96",
+    "checks": 10338,
+    "centralResidual": "exact projective/central disintegration, flat multiplicity, cubical homotopy, component closure and winding refusal",
+    "actualEstimates": "annealed centre conditional covariance, full-projective conditional mean localization, normalized centre score weighted Hessian row O(beta^2 t_beta), arbitrary subsequent projection",
+    "remainingB": "actual surviving noncentral projective interaction/physical split and thermal count or direct P45",
+    "verification": "local exact finite controls; source-written continuous proof and scalar/cochain receiver, no kernel or continuous Wilson execution",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
