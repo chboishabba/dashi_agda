@@ -9,9 +9,9 @@ build=$(realpath -- "$1"); native=$(realpath -- "$2"); out=$(realpath -m -- "$3"
 [[ $(cat "$build/export-hook-sha256") == "$(sha256sum "$here/blaze_kept_export_runtime.rs.inc" | cut -d ' ' -f 1)" ]] || { echo "exporter hook differs" >&2; exit 2; }
 mkdir -- "$out"
 sha256sum "$native" > "$out/native.sha256"
-for profile in linked_calls linked_calls_branch; do
+for profile in linked_calls linked_calls_branch linked_calls_pair; do
     bash "$here/run_blaze_runtime_fixture.sh" "$build" "$here/fixtures/$profile.rs" "$out/$profile-capture"
     node "$here/check_blaze_linked_calls.js" "$native" "$out/$profile-capture" "$out/$profile-native"
 done
 sha256sum --check --strict "$out/native.sha256"
-(cd "$out"; sha256sum native.sha256 linked_calls-capture/SHA256SUMS linked_calls-native/receipt.json linked_calls_branch-capture/SHA256SUMS linked_calls_branch-native/receipt.json > SHA256SUMS)
+(cd "$out"; sha256sum native.sha256 linked_calls-capture/SHA256SUMS linked_calls-native/receipt.json linked_calls_branch-capture/SHA256SUMS linked_calls_branch-native/receipt.json linked_calls_pair-capture/SHA256SUMS linked_calls_pair-native/receipt.json > SHA256SUMS)
