@@ -1,0 +1,108 @@
+'use strict';
+// §91: finite ordered event histories without absolute timestamps.
+// Classical crossing-sequence splicing (Hennie 1965), extended here
+// to the original separate one-way input cursor and guarded multi-cut.
+// Johl Brown / DASHI agent-assisted. Bounded differential model only.
+function campaign(){
+ const ck=(p,m)=>{if(!p)throw Error(m)},N=6,Q=8,A=3,T=32,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const bit=(x,i)=>x>>i&1,block=(cuts,h)=>cuts.filter(c=>h>c).length;
+ let seed=32768,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+ let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0};
+ function run(D,x,cap){
+  let q=0,h=0,p=0,tape=new Map(),trace=[{q,h,p}];
+  while(q>=0&&trace.length-1<cap){
+   let [r,w,d,c]=D[q][tape.get(h)??2][p<N?bit(x,p):2];tape.set(h,w);q=r;h+=d;p+=+(c&&p<N);trace.push({q,h,p});
+  }return {x,trace,time:trace.length-1,accept:q===-1}
+ }
+ function history(R,cuts){
+  let events=[],segments=[],start=0,owner=block(cuts,0);
+  for(let t=0;t<R.time;t++){
+   let u=R.trace[t],v=R.trace[t+1],next=block(cuts,v.h);
+   if(owner!==next){
+    ck(Math.abs(owner-next)===1,"unit cut");
+    events.push([next,v.q,v.h,v.p,v.p===N?2:bit(R.x,v.p)]);
+    segments.push({owner,start,end:t+1});start=t+1;owner=next
+   }
+  }
+  segments.push({owner,start,end:R.time});
+  return {events,segments,key:JSON.stringify(events)}
+ }
+ function owners(events,cuts){
+  return Array.from({length:N},(_,i)=>{
+   let owner=block(cuts,0);for(const e of events)if(e[3]<=i)owner=e[0];return owner
+  })
+ }
+ function splice(D,cuts,donors,H){
+  const events=H[0].events,O=owners(events,cuts),guard=new Map(events.map(e=>[e[3],e[4]]));
+  let z=0;for(let i=0;i<N;i++)z|=bit(donors[O[i]].x,i)<<i;
+  let expected=0,lengths=[];
+  for(let k=0;k<H[0].segments.length;k++){
+   let owner=H[0].segments[k].owner,R=donors[owner],seg=H[owner].segments[k];ck(seg.owner===owner,"ordered itinerary");
+   let len=seg.end-seg.start;expected+=len;lengths.push(len);
+   for(let t=seg.start;t<seg.end;t++){
+    const u=R.trace[t];if(u.p===N)continue;
+    if(guard.has(u.p)){ck(bit(z,u.p)===guard.get(u.p),"boundary bit");counts.guardedReads++}
+    else{ck(O[u.p]===owner,"receipt-only ownership");counts.ownedReads++}
+    ck(bit(z,u.p)===bit(R.x,u.p),"donor input agreement")
+   }
+  }
+  let Z=run(D,z,expected+1),J=history(Z,cuts);
+  ck(Z.accept&&Z.time===expected&&eq(J.events,events),"actual untimed hybrid replay");
+  ck(eq(J.segments.map(s=>s.end-s.start),lengths),"exact segment cost");
+  counts.hybrids++;return {z,time:Z.time}
+ }
+ function test(D,cap=T){
+  const runs=Array.from({length:1<<N},(_,x)=>run(D,x,cap));counts.machines++;counts.originalRuns+=runs.length;
+  for(let R of runs){
+   let cuts=Array.from({length:2*cap},(_,i)=>i-cap),H=history(R,cuts);
+   ck(H.events.length===R.trace.slice(1).reduce((s,v,i)=>s+Math.abs(v.h-R.trace[i].h),0),"physical disjoint events");
+   counts.events+=H.events.length
+  }
+  for(const cuts of [[-1],[0],[1],[-1,0],[0,1],[-1,0,1]]){
+   let groups=new Map();
+   for(const R of runs)if(R.accept){let h=history(R,cuts);if(!groups.has(h.key))groups.set(h.key,[]);groups.get(h.key).push({R,h})}
+   counts.classes+=groups.size;
+   for(const G of groups.values()){
+    for(let i=0;i<G.length;i++)for(let j=0;j<G.length;j++){
+     const X=G[i],Y=G[j];counts.pairs++;
+     if(X.R.time!==Y.R.time)counts.unequalTimes++;
+     if(!eq(X.h.segments.map(s=>s.end-s.start),Y.h.segments.map(s=>s.end-s.start)))counts.unequalSegmentTimes++;
+     let ds=Array.from({length:cuts.length+1},(_,k)=>k%2?Y:X),es=Array.from({length:cuts.length+1},(_,k)=>k%2?X:Y);
+     let Z=splice(D,cuts,ds.map(x=>x.R),ds.map(x=>x.h)),W=splice(D,cuts,es.map(x=>x.R),es.map(x=>x.h));
+     ck(Z.time+W.time===X.R.time+Y.R.time,"complementary cost conservation");
+     ck(Math.min(Z.time,W.time)<=cap,"one complementary hybrid within cap");
+     for(const v of [Z,W])if(v.time>cap){counts.mixedClockOverruns++;ck(!run(D,v.z,cap).accept,"late hybrid not accepted at cap");counts.timeoutOrHighControls++}
+    }
+    if(cuts.length>=2&&G.length>=3){
+     const ds=Array.from({length:cuts.length+1},(_,k)=>G[k%G.length]);
+     splice(D,cuts,ds.map(x=>x.R),ds.map(x=>x.h));counts.threeBlockHybrids++
+    }
+   }
+  }
+ }
+ // Two independently variable dwell durations in different blocks.
+ // Same untimed events and guard bits, different absolute timestamps.
+ const dwell=Array.from({length:Q},(_,q)=>Array.from({length:A},()=>Array.from({length:A},(_,x)=>{
+  switch(q){
+   case 0:return x===1?[1,0,0,false]:[2,0,1,true];
+   case 1:return [2,0,1,true];
+   case 2:return [3,0,0,true];
+   case 3:return x===1?[4,0,0,false]:[5,0,-1,true];
+   case 4:return [5,0,-1,true];
+   case 5:return [6,0,-1,true];
+   case 6:return [-1,0,0,true];
+   default:return [-2,0,0,false]
+  }
+ })));
+ test(dwell,6);test(dwell,32);
+ // Three visited blocks with reentry and cursor-stay observations.
+ const sweep=Array.from({length:Q},(_,q)=>Array.from({length:A},()=>Array.from({length:A},(_,x)=>{
+  const d=[1,1,-1,0,-1,1,-1,0][q];return [q===7?-1:q+1,x,d,q%2===1]
+ })));
+ test(sweep);
+ for(let k=0;k<8;k++)test(Array.from({length:Q},()=>Array.from({length:A},()=>Array.from({length:A},()=>[rnd(Q+2)-2,rnd(A),rnd(3)-1,!!rnd(2)]))));
+ ck(counts.unequalSegmentTimes>0&&counts.mixedClockOverruns>0&&counts.threeBlockHybrids>0&&counts.guardedReads>0,"nonvacuous controls");
+ return counts
+}
+module.exports={campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
