@@ -474,3 +474,6 @@ Literal list audit found nondefinitional trailing-zero mismatch in generated met
 
 ## Actual native Hermitian trace
 T5E8NativeBishopHermitianExact consumes the original periodic complement, all eight actual phase endpoints, native conjugate ring laws, real coefficients and Horner recursion to identify opposite exponent with literal Cartesian conjugation for every original lattice vector. actualHermitianTrace15 invokes the recovered T5E8NativeBishopTraceExact.actualTrace15. Source-written; exact-head kernel acceptance outstanding. Weight reality/positivity and literal analytic source projection remain independent native cuts; no assumed phase identity.
+
+## Total literal Table-I window receiver
+Recovered existing Lean root-cell completeness, source-chart inverse, projected window and strict Farkas rejection. scripts/e8_literal_window_receiver.cjs generalizes the original recursive solver to arbitrary Q(sqrt5) internal points, with independent exact interior/boundary/outside certificate verification. Active-row direction test separates strict lift from supporting equality. See Docs/proofs/E8LiteralWindowThreeWay20261207.md and receipt; closed vs strict explicit, no assumed boundary avoidance. Native embedding, formal certificate receiver and kernel acceptance remain.
