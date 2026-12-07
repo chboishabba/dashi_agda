@@ -90,10 +90,15 @@ function local(F,header,alphabet,sBudget=0){
 }
 // Interpret the ORIGINAL symbolic archive dispatch on the indexed product
 // tape. Input take is never contracted. No host-side per-bit frame writes.
-function run(M,word,Index,cap=10000000000,observe=null,stop=null){
+function run(M,word,Index,cap=10000000000,observe=null,stop=null,resume=null){
  const T=new Index.Tape(128),blank=JSON.stringify(M.blank);
  const cell=s=>s===blank?"_":s,uncell=s=>s==="_"?M.blank:JSON.parse(s);
  let q=JSON.stringify(M.entry),h=0,t=0,cursor=0,extent=0,dispatch=0,lookups=0,rowQ=null,rowInput=-1,row=new Map(),skips=0,shifts=0;
+ if(resume){
+  ck(resume.word===word.join('')&&Number.isSafeInteger(resume.t)&&resume.t>=0&&resume.t<=cap&&Number.isSafeInteger(resume.h)&&resume.h>=0&&Number.isSafeInteger(resume.cursor)&&resume.cursor>=0&&resume.cursor<=word.length&&Number.isSafeInteger(resume.extent)&&resume.extent>=resume.h&&Array.isArray(resume.runs),'checkpoint shape');
+  ({q,h,t,cursor,extent,dispatch,lookups,skips,shifts}=resume);
+  let p=0;for(let [len,s] of resume.runs){ck(Number.isSafeInteger(len)&&len>0&&p+len<=extent+1,'checkpoint run');if(s!=='_'){let v=uncell(s);ck(M.symbols.some(w=>JSON.stringify(w)===JSON.stringify(v)),'checkpoint alphabet');for(let i=0;i<len;i++)T.set(p+i,s)}p+=len}ck(p===extent+1,'checkpoint extent');
+ }
  const lookup=(q,s)=>{
   const b=cursor<word.length?word[cursor]:2;
   if(q!==rowQ||b!==rowInput){rowQ=q;rowInput=b;row=new Map()}
@@ -115,6 +120,13 @@ function run(M,word,Index,cap=10000000000,observe=null,stop=null){
  }
  return {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,work:T.work,T,uncell}
 }
+// Host checkpoint of an already executed configuration, not a proof of
+// its reachability. Bind to the same immutable machine and word at caller.
+function checkpoint(r,word){
+ const {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,T}=r,runs=[];
+ for(let i=0;i<=extent;i++){let s=T.get(i),last=runs.at(-1);if(last&&last[1]===s)last[0]++;else runs.push([1,s])}
+ return {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,word:word.join(''),runs};
+}
 function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success",options={}){
  const a=G.gateProgram(J.assembler,false,false,true),A=V.compiler(a.program,a.regs,a.io);
  const d=G.gateProgram(J.assembler,true,true),D=V.compiler(d.program,d.regs,d.io),IP=P.producer(Arc.cookCNFLocal(),false),DP=GB.compose(D,IP);
@@ -129,7 +141,7 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  const F=Publish.compose(Q,DB,DC,Publish.retirement());
  const tags=[...extra,...DB.tags,...DC.tags,...TP.tags.flatMap(s=>["U","T","D"].map(m=>s+"@"+m)),"Q/inc","Q/incEnd","Q/source","Q/new","Q/copied","Q/right",
  ...[...extra,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ"].map(s=>"Q/mark:"+s)];
- const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true}),reads=[],stages=[];
+ const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true}),reads=options.priorReads?.slice()??[],stages=options.priorStages?.slice()??[];
  const word=options.word??[0,1],seen=new Set(),stageNames=["outer/base/A/","outer/base/D/","outer/base/B/","outer/base/T/","outer/base/J/","outer/outer/","outer/sel/","decodeBridge/","decode/","retire/"];
  const result=run(M,word,Index,options.cap??10000000000,({q,h,t,cursor,T,uncell})=>{
   if(q[0]!=="read")return;
@@ -137,9 +149,9 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
   reads.push({h,t,cursor,view});
  },options.b===undefined?null:({q,h,t,cursor,T,uncell})=>{
   if(q[0]!=="sub"||!q[1].startsWith("chain/"))return false;
-  const name=stageNames.find(p=>q[1].slice(6).startsWith(p));if(name&&!seen.has(cursor+":"+name)){seen.add(cursor+":"+name);stages.push({name,q:q[1],h,t,cursor})}
+  const name=stageNames.find(p=>q[1].slice(6).startsWith(p));if(name&&!seen.has(reads.length+":"+name)){seen.add(reads.length+":"+name);stages.push({name,q:q[1],h,t,cursor,update:reads.length})}
   return !!options.stopStage&&name===options.stopStage;
- });
+ },options.resume??null);
  const {T:mem,uncell,...r}=result;
  if(options.b!==undefined){
   const n=Math.log2(word.length);ck(Number.isInteger(n)&&n>=1,"positive threshold fixture");
@@ -147,7 +159,13 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
   let s=initial.filter(v=>v===enc("W/S")).length;ck(BigInt(s)**BigInt(options.b)<=1n<<BigInt(n)&&BigInt(s+1)**BigInt(options.b)>1n<<BigInt(n),"original threshold");
   for(let i=0;i<word.length;i++)ck(uncell(mem.get(i+1))[0]===String(word[i]),"original archive immutable");
   mem.audit();
-  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:true},complete:r.q==="-1",bounded:r.t===(options.cap??10000000000)};
+  // Verify every observed incumbent against the original prefix, even
+  // though the decision machines in this diagnostic are synthetic.
+  const bitval=(a,k)=>Number(a[k]);
+  function circuit(view){let p=view.indexOf(enc("W/old"))+1,gates=[];const take=()=>view[p++]?.slice(6),unary=()=>{let i=0,a;while((a=take())==="u")i++;ck(a==="e","incumbent unary");return i};let a;while((a=take())==="G"){let op=take(),x=unary(),y=unary();ck(["A","R","N"].includes(op)&&x<n+gates.length&&y<n+gates.length,"incumbent gate");gates.push([op,x,y])}ck(a==="o","incumbent output");let out=unary();ck(out<n+gates.length&&gates.length<=s&&view[p]===enc("W/end"),"incumbent bound");return {gates,out}}
+  let checked=0;for(let i=0;i<reads.length;i++){let a=reads[i].view,C=circuit(a),address=a.slice(1,n+1).reduce((v,z,j)=>v+(z===enc("W/1")?2**j:0),0);ck(address===(i%word.length)&&a[0]===enc(i===word.length?"W/full":"W/H"),"prefix address");for(let k=0;k<i;k++){let v=Array.from({length:n},(_,j)=>(k>>j)&1);for(let [op,x,y] of C.gates)v.push(op==="A"?v[x]&v[y]:op==="R"?v[x]|v[y]:1-v[x]);ck(v[C.out]===word[k],"original prefix circuit");checked++}}
+  if(r.q==="-1")ck(reads.length===word.length+1&&r.shifts===word.length,"complete recurrence");
+  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:true},checked,complete:r.q==="-1",bounded:r.t===(options.cap??10000000000),...(options.checkpoint?{checkpoint:checkpoint(result,word)}:{})};
  }
  ck(r.q===(mode==="success"?"-1":mode==="empty"?"-2":"-3"),"archive result "+JSON.stringify(r));
  ck(r.cursor===2&&reads.length===(mode==="success"?3:1),"archive read count");
@@ -165,5 +183,5 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  if(mode==="success"){ck(r.shifts===2,"original relocation twice");mem.audit()}
  return {...r,mode,reads,fixture:{n:1,s:0,word,synthetic:true}}
 }
-module.exports={local,run,campaign};
+module.exports={local,run,checkpoint,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),require("./check_pnp_physical_archive_publish_bridge.js"),process.argv[2]??"success")));
