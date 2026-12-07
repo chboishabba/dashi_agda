@@ -16,7 +16,15 @@ function overlapAcquire(m,rows,caps,partition=null){
   // Exact support grouping is automatic; explicit source occurrence partitions are optional and checked.
   let groups=[];
   if(partition!==null){const seen=new Uint8Array(m);reserve(m);for(const ids of partition){ck(Array.isArray(ids)&&ids.length>0,"partition block");pay(1+ids.length);reserve(ids.length+1);for(const j of ids){ck(Number.isSafeInteger(j)&&j>=0&&j<m&&!seen[j],"partition occurrence");seen[j]=1}groups.push(ids.slice())}pay(m);ck(seen.every(Boolean),"complete partition")}
-  else{const by=new Map();for(let j=0;j<m;j++){const key=cols[j].map(t=>t[0]).join(",");pay(1+key.length+cols[j].length);reserve(1+key.length);if(!by.has(key)){by.set(key,[]);groups.push(by.get(key))}by.get(key).push(j)}}
+  else{
+   const by=new Map();for(let j=0;j<m;j++){const scope=cols[j].map(t=>t[0]),key=scope.join(",");pay(1+key.length+scope.length);reserve(1+key.length+scope.length);if(!by.has(key))by.set(key,{scope,ids:[]});by.get(key).ids.push(j)}
+   // Process maximal supports first. A smaller support may be absorbed into
+   // a containing chart without changing its coordinate carrier or duplicating occurrences.
+   const types=[...by.values()].sort((a,b)=>{pay(1);return b.scope.length-a.scope.length}),charts=[];
+   for(const t of types){let parent=null;for(const g of charts){pay(1+t.scope.length*(g.scope.length+1));if(t.scope.every(i=>g.scope.includes(i))){parent=g;break}}
+    if(parent){pay(t.ids.length);for(const j of t.ids)parent.ids.push(j)}else charts.push(t)}
+   groups=charts.map(g=>g.ids)
+  }
   blocks=groups.length;
   const tables=[];
   for(const ids of groups){
@@ -92,10 +100,9 @@ function campaign(P,K,Span,C){
  let local=[];for(let n of [3,8,32,128]){const H=Array.from({length:3*n},()=>[]);let m=0;
   for(let b=0;b<n;b++){for(let j=0;j<4;j++){let c=m++;for(let i of [b,(b+1)%n,n+2*b,n+2*b+1])H[i].push([c,1])}
    let c=m++;H[b].push([c,1]);H[(b+1)%n].push([c,2])}
-  let q=overlapAcquire(m,H,{...caps,overlapCycles:12});
-  // Separate same-support groups create extra cycles. Supply the original disjoint 5-column block partition.
-  const partition=Array.from({length:n},(_,i)=>Array.from({length:5},(_,j)=>5*i+j));
-  q=overlapAcquire(m,H,caps,partition);ck(q.status==="WITNESS"&&q.maxChart===81&&q.cycles===1,"Kernel4 cycle");local.push({n,m,work:q.work,cells:q.cells,cycles:q.cycles,maxChart:q.maxChart})
+  let q=overlapAcquire(m,H,caps);
+  const partition=Array.from({length:n},(_,i)=>Array.from({length:5},(_,j)=>5*i+j)),p=overlapAcquire(m,H,caps,partition);
+  ck(q.status==="WITNESS"&&q.maxChart===81&&q.cycles===1&&p.status==="WITNESS"&&p.cycles===1,"automatic Kernel4 cycle");local.push({n,m,work:q.work,cells:q.cells,cycles:q.cycles,maxChart:q.maxChart})
  }
  for(let k of ["work","cells"])ck(overlapAcquire(3,loop(3,false),{...caps,[k]:0}).status==="UNKNOWN","budget");
  ck(overlapAcquire(3,loop(3,false),{...caps,overlapCycles:0}).status==="UNKNOWN","cycle refusal");
@@ -105,5 +112,8 @@ function campaign(P,K,Span,C){
  for(let mask=0;mask<256;mask++){let A=F.filter((_,i)=>mask>>i&1),S=K.compile(3,A),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;let q=P.projectiveSource(S,{...caps,width:10},{...K,hyperfabricAcquire:receiver});ck(q.status===(yes?"WITNESS":"EMPTY"),"CNF oracle");cnfs++}
  return {cases,points,refused,cnfs,family,local}
 }
-module.exports={overlapAcquire,campaign};
+function overlapSource(S,caps,P,K,Span,C){
+ return P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>{let q=overlapAcquire(n,R,c);if(q.status!=="UNKNOWN")return q;let t=Span.spanAcquire(n,R,{...c,work:c.work-q.work,cells:c.cells-q.cells},P,K,C);return {...t,work:q.work+t.work,cells:q.cells+t.cells}}})
+}
+module.exports={overlapAcquire,overlapSource,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_kernel_span_saturation_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')),null,2));
