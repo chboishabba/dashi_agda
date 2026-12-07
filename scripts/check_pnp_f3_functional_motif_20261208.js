@@ -517,8 +517,13 @@ function motifs(){
    let a=fullSupportPrimal(H,m,{...caps,keyMode:"consumer"});ck(a.status==="UNKNOWN"||a.count===b.count,"hub comparison");
    let w=fullSupportPrimal(H,m,{...caps,keyMode:'situated',goal:'witness',binaryKernel:V});ck(w.status==='WITNESS'&&w.situated.binary===1,'hub SCC route');family.push({k,old:{status:a.status,states:a.states,work:a.work},situated:{states:b.states,work:b.work,algebra:b.algebra,...b.situated},witness:{states:w.states,work:w.work,binary:w.situated.binary}})
   }
-  let q=fullSupportPrimal([[1,1,1]],3,{...caps,keyMode:"situated",work:0});ck(q.status==="UNKNOWN","cap");
-  return {cases,points,oldStates,newStates,oldWork,newWork,hits,splits,forced,binary,witnessStates,witnessWork,family,status:"PASS"}
+  // All four signed triples on three active signs: no full-support word.
+  // After fixing one sign the original SCC must reject the binary residual.
+  let bad=Array.from({length:4},(_,i)=>Array.from({length:7},(_,j)=>j===i?2:j===4?1+(i&1):j===5?1+((i>>1)&1):j===6?1:0));
+  let neg=fullSupportPrimal(bad,7,{...caps,keyMode:"situated",goal:"witness",binaryKernel:V});
+  ck(neg.status==="EMPTY"&&neg.situated.binary===1,"original SCC negative control");
+  let refused=0;for(let k of ["cells","algebra","work"]){let q=fullSupportPrimal(bad,7,{...caps,keyMode:"situated",goal:"witness",binaryKernel:V,[k]:0});ck(q.status==="UNKNOWN","cap "+k);refused++}
+  return {cases,points,oldStates,newStates,oldWork,newWork,hits,splits,forced,binary,witnessStates,witnessWork,family,negativeSCC:neg.status,refused,status:"PASS"}
  }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
