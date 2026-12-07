@@ -91,3 +91,5 @@ import DASHI.Cognition.Teleodynamics.E8PhaseMarkedFibreReopeningExact
 import DASHI.Cognition.Teleodynamics.E8AmbientSpectralReopeningExact
 
 import DASHI.Cognition.Teleodynamics.E8AmbientOriginalChartExact
+
+import DASHI.Cognition.Teleodynamics.E8CyclotomicWaveEvolutionExact
