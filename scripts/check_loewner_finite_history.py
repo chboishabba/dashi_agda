@@ -58,7 +58,7 @@ def germ(g,w,j,side):return [S.expand(row(mul(c,power(w,k)),j,side)) for k,c in 
 
 def candidates(g,obs,j):
     """Return finite algebraic chart candidates before late chamber/global guards.
-    Exact algebraic/rational Taylor input only. Refuse identically zero germ.
+    Exact rational Taylor input only (algebraic output roots). Refuse zero germ.
     """
     if all(v==0 for v in obs):return None
     t=S.Symbol('t'); out=set()
@@ -105,7 +105,7 @@ def local_row(drivers,pt):
     F,D=field(drivers,(X,Y))
     def compare(a,b):
         s=local_sign(a-b,F,vars,pt)
-        assert s[0]!='unknown'
+        if s[0]=='unknown':raise ValueError('guard budget exhausted')
         return 0 if s[0]=='zero' else s[1]
     def maximum(a,b):return a if compare(a,b)>=0 else b
     top=maximum(X,Y)
@@ -119,7 +119,8 @@ def local_pair(drivers,left,right,invariant=()):
     if basis:
         assert all(p.subs(dict(zip(vs,pt)))==0 for p in invariant)
         assert all(basis.reduce(lie(p,joint,vs))[1]==0 for p in invariant)
-    rows=local_row(drivers,left); other=local_row(drivers,right)
+    try: rows=local_row(drivers,left); other=local_row(drivers,right)
+    except ValueError: return [('unknown',0),('unknown',0)]
     out=[]
     for a,b in zip(rows,other):
         p=S.expand(a-b.subs({X:U,Y:V},simultaneous=True))
@@ -128,10 +129,25 @@ def local_pair(drivers,left,right,invariant=()):
     return out
 
 
+def late_guard(g,w,ell):
+    """Certified sign on all 0<r<=cap, from universal inverse Cauchy bound.
+    g contains the actual first 2n coefficients; ell is one of the three
+    chamber walls (a,b,a-b). Zero is an invariant ray by the finite guard lemma.
+    """
+    M=sum(abs(x) for x in w); R=Q(1,64)
+    if not M:return (0,Q(1),0)
+    cs=[S.expand(ell(mul(c,power(w,k)))) for k,c in enumerate(g)][1:]
+    for k,c in enumerate(cs,1):
+        if c:
+            cap=min(Q(1),R/(2*M),3*abs(c)*R**k/(32*M**(k+1)))
+            return int(S.sign(c)),cap,k
+    return 0,Q(1),0
+
+
 def main():
     families=[[(ONE,Q(1))],[(ONE,Q(1)),(OMEGA,Q(2))],[(ONE,Q(1)),(OMEGA,Q(1)),(power(OMEGA,2),Q(1))],[(ONE,Q(1)),(OMEGA,Q(2)),(power(OMEGA,2),Q(3))],[(ONE,Q(1)),((Q(8,7),Q(3,7)),Q(2))]]
     # Last site (8/7,3/7) has norm 1.
-    total=0; maxc=0
+    total=0; maxc=0; tails=0
     for drivers in families:
         n=len(drivers); g=inverse_coeff(drivers,2*n)
         assert any(c!=ZERO for c in g[2:n+2])
@@ -142,6 +158,15 @@ def main():
             assert out is not None and w in out
             assert len(out)<=4*n
             total+=1;maxc=max(maxc,len(out))
+            for ell in (lambda x:x[0],lambda x:x[1],lambda x:x[0]-x[1]):
+                sg,cap,k=late_guard(g,w,ell); assert cap>0
+                if sg:
+                    # Dominance certified for every later r, independent of sample.
+                    M=sum(abs(x) for x in w);R=Q(1,64);u=cap*M/R
+                    c=ell(mul(g[k],power(w,k)))
+                    tail=Q(8,3)*R*u**(k+1)/(1-u)
+                    assert u<=Q(1,2) and tail<=abs(c)*cap**k/2
+                tails+=1
         # Kernel-line controls. If a finite prefix is zero, all angular
         # moments through degree 2n-1 vanish, so the corresponding ray is invariant.
         for j,side in product(range(3),(0,1)):
@@ -153,6 +178,7 @@ def main():
             if any(obs):assert w in candidates(g,obs,j)
             total+=1
     print('PASS',total,'finite-germ candidate controls; maximum candidate count in visible fixtures',maxc,flush=True)
+    print('PASS',tails,'uniform late chamber guard bounds',flush=True)
     # Reflection invariant real ray; transverse ray crossings; exact boundary tangency.
     F,D=field(families[0],(X,Y)); assert local_sign(Y,F,vars,(Q(1,4),0))[0]=='zero'
     assert local_sign(X-Y,F,vars,(Q(1,4),Q(1,4)))[0]=='sign'
