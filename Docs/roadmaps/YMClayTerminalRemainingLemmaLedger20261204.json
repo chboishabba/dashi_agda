@@ -1452,5 +1452,19 @@
     "remainingB": "actual F/X/D, coarsest fixed-physical retained BP, selected order attachment if using BBLR path; alternatives P.59/P.15 or P.3/P.45",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P23": {
+    "entry": "b6dae67279bbe5567cfa7d65d0b48fcfdfab6c86",
+    "proof": "Docs/physics/YMClayTerminalConditionalPairOverlap20261207.md",
+    "regression": "scripts/check_ym_conditional_pair_overlap.py",
+    "scriptBlob": "eb315ffbf940e9e87c53b8fbe56f2cf70c86bc15",
+    "checks": 52716,
+    "verification": "Local exact finite Fraction controls PASS; source-written ordinary and Agda scalar proofs; no kernel or continuous Wilson integration",
+    "source": "Actual stationary two-ended conditional posterior pair, same-C prior and Haar-preserving exterior swap; exact signed middle temporal rows and optional rooted gauge alignment",
+    "relative": "P.73–74 fixed weighted risk -> low-band visibility; P.75 both replica rare event control when C exterior-measurable",
+    "joint": "P.76–77: fixed L, limsup r_L<=epsilon and M/N+2epsilon<1 exclude collapse; explicit conditional finite physical threshold",
+    "remainingB": "Actual thin/mixed optimized relative pair transport/weighted tail or equivalent form, strict actual retained window, selected order or direct P.45",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

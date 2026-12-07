@@ -27,3 +27,11 @@ B5 proof acceptance: write all analytic proof bodies with explicit constants and
 ## Priority and exit
 
 Immediate parallel mathematical cuts B1 and B2, tied to B4 at every scale; choose direct periodic path whenever it avoids stronger stationary/global BP claims. B3 only as useful engine for B1/B2 or a complete alternative. B0/B5 audit acceptance in parallel. No more stand-alone defect counts, abstract receiver layers or numerical diagnostics unless they discharge an identified bound. Completion means actual positive physical lower bound on the same reviewed nontrivial actor for every compact simple group with no remaining assumed central inequality. No completion date or proof guarantee.
+
+
+## P.23 actual B1/B2 implementation
+
+## 7 December 2026 — P.23 actual conditional-pair overlap / B1+B2 joint cut
+
+[Proof and verification](../physics/YMClayTerminalConditionalPairOverlap20261207.md). Entry #1557 b6dae672; actual same-C conditional posterior pair refresh P.67, two-ended P.68, normalized Haar pair swap cancels both conditional normalizers, Hellinger affinity lower bound P.69–70, actual full non-middle swap (optional literal rooted gauge alignment) with signed bilinear temporal row cost P.71–72. This is not a uniform whole-fibre swap cost: P.14 extensive crossing remains. Weighted tail r_L(f)=E[1_(Delta>L)|f(x)|²] on same-retained conditional pair gives P.73–74 residual visibility, not vacuum rarity. P.75 transfers already-paid P.20–21 rare union to BOTH replicas when C is exterior-measurable; cross-weight otherwise open. P.20.2 already has normalized local first action moment for translation eigenstates; reuse not duplicate. Combined actual window yields 1<=2r_L+t^-1 tanh(ab m)+M/W_N(e^-aBm); sufficient collapse contradiction 2epsilon+M/N<1 for fixed L and limsup weighted risk<=epsilon. Explicit finite-band threshold conditional on actual constants. Need optimized localized pair transport/coverage and actual thin/mixed weighted risk and retained window, then selected order or direct periodic P.45. No assumption of global posterior minorization, no additional Clay terminal, A/C reviewed scope retained. 52716 exact local finite checks PASS, blob eb315ffbf940e9e87c53b8fbe56f2cf70c86bc15; Agda scalar proofs source-written only, no kernel/continuous Wilson/Clay promotion.
+

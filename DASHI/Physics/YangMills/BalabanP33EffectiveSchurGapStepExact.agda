@@ -594,3 +594,58 @@ cubeJointSplitPullback w r c wc a p coarse fine an pn cn wr ww cp joint =
        joint
 
 -- End P.22 scalar bodies; exact-head Agda acceptance pending.
+
+------------------------------------------------------------------------
+-- P.23: normalized conditional-pair overlap and retained-window weld.
+-- t = fixed positive square-root likelihood threshold, risk = actual
+-- normalized-state weighted tail (NOT unweighted defect probability).
+-- Ordinary Hellinger/data augmentation and original Wilson source proofs
+-- in YMClayTerminalConditionalPairOverlap20261207.md. Scalar only.
+------------------------------------------------------------------------
+
+pairRiskVisibilityLower :
+  ∀ t p r d risk →
+  t * r ≤ d + Pullback.two * t * risk →
+  t * (p + r) - d - Pullback.two * t * risk ≤ t * p
+pairRiskVisibilityLower t p r d risk bound =
+  let
+    step :
+      t * r + (t * p - d - Pullback.two * t * risk)
+      ≤ (d + Pullback.two * t * risk)
+          + (t * p - d - Pullback.two * t * risk)
+    step = ℚP.+-mono-≤ bound ℚP.≤-refl
+  in subst
+       (λ upper → t * (p + r) - d - Pullback.two * t * risk ≤ upper)
+       (ℚRing.solve-∀ t p d risk)
+       (subst
+         (λ lower → lower ≤ (d + Pullback.two * t * risk)
+             + (t * p - d - Pullback.two * t * risk))
+         (ℚRing.solve-∀ t p r d risk) step)
+
+pairRiskRetainedWindowBudget :
+  ∀ t w p r d risk M →
+  0ℚ ≤ t → 0ℚ ≤ w →
+  t * r ≤ d + Pullback.two * t * risk →
+  w * p ≤ M * (p + r) →
+  (t * w) * (p + r)
+  ≤ w * d + Pullback.two * t * w * risk + t * M * (p + r)
+pairRiskRetainedWindowBudget t w p r d risk M tn wn residual window =
+  let
+    rr : w * (t * r) ≤ w * (d + Pullback.two * t * risk)
+    rr = scaleNonnegativeLeft w wn residual
+    pp : t * (w * p) ≤ t * (M * (p + r))
+    pp = scaleNonnegativeLeft t tn window
+    joined :
+      w * (t * r) + t * (w * p)
+      ≤ w * (d + Pullback.two * t * risk) + t * (M * (p + r))
+    joined = ℚP.+-mono-≤ rr pp
+  in subst
+       (λ upper → (t * w) * (p + r) ≤ upper)
+       (ℚRing.solve-∀ w d t risk M p r)
+       (subst
+         (λ lower → lower ≤ w * (d + Pullback.two * t * risk)
+             + t * (M * (p + r)))
+         (ℚRing.solve-∀ t w p r) joined)
+
+-- Written rational proofs; actual tuned overlap and window constants
+-- and exact-head kernel acceptance remain open.

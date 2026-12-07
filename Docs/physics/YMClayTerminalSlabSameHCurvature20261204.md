@@ -2119,3 +2119,8 @@ See [the full proof and exact remaining source cut](YMClayTerminalSurfaceRelativ
 ## P.22 — BBLR fixed-physical-cube cross-weld (7 December)
 
 See [actual source, attribution, split and finite-periodic support comparison](YMClayTerminalCubeSplitPhysicalSupport20261207.md). The weighted joint split permits squared leakage accumulation; uniform tuned producers, retained BP and actual Euclidean L² mark or reflected/order weld still required. No positive mass or kernel promotion.
+
+
+## P.23 — normalized conditional-pair overlap into the physical retained window (7 December)
+
+See [the actual pair action proof and joint cut](YMClayTerminalConditionalPairOverlap20261207.md). Two-ended conditional posterior refresh admits a normalized same-retained pair overlap bound with exact conditional normalizer cancellation; the actual signed middle temporal cost, relative tail and strict retained window identify the remaining source estimates. No mass gap, selected order or kernel acceptance.
