@@ -1,0 +1,7 @@
+# Game residual kernel — proof roadmap (2026-12-08)
+
+Formal consumer: DASHI/Reasoning/GameResidualKernelExact.agda. Reuses Base369BinaryTernaryRefinement and QueryIndexedProjectionAdequacyExact; no parallel factorization calculus. Chess board resolution (6,0)=64. Fixed king/rook layout with present/absent castling rights demonstrates a placement-only collision; fixture abstractly assumes legal clear safe transit. General retainSound follows the producer factorization and equality of the adequate projection. strictIntervalDominance composes ordered bounds. All are source-written; Agda unavailable.
+
+Next: (1) actual FEN/legal transition correspondence to pinned reference chess and native Rust, full state metadata/history; (2) inductive max/min interval containment and frontier monotonicity, tie-permitted best-action certificate, bounded termination/charged acquisition; (3) finite-state reversible move delta including global rights; (4) native query dependencies and transposition key sufficiency; (5) shared renderer frame schema and exact-vs-heuristic distinction; (6) Sudoku witness/uniqueness and Go rule-specific history; (7) native execution and differential benchmarks, no complexity or strength promotion.
+
+Native source: https://github.com/chboishabba/slr/tree/research/dashi-game-kernel-20261208/crates/sl-game-kernel ; RTX consumer https://github.com/chboishabba/dashiRTX/tree/research/dashi-game-kernel-20261208 . No kernel or native test executed.
