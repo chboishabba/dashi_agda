@@ -362,8 +362,9 @@ module Native (inputs : Round11.BishopCutset) where
   nontrivialHalf : C._≈C_ (C.powC zeta 15) C.oneC → ⊥
   nontrivialHalf eq = RP.<-irrefl
     (RP.≃-trans (RP.≃-symm (C.reEquivalent halfOrder)) (C.reEquivalent eq))
-    (RP.p<q⇒p⋆<q⋆ (U.- 1ℚᵘ) 1ℚᵘ
-      (toWitness {a? = QP._<?_ (U.- 1ℚᵘ) 1ℚᵘ} _))
+    (RP.<-respˡ-≃ (RP.⋆-distrib-neg 1ℚᵘ)
+      (RP.p<q⇒p⋆<q⋆ (U.- 1ℚᵘ) 1ℚᵘ
+        (toWitness {a? = QP._<?_ (U.- 1ℚᵘ) 1ℚᵘ} _)))
 
   -- Fin 29 covers precisely the nonidentity exponents 1,...,29.
   noEarlierPower : (k : Fin.Fin 29) →
