@@ -2091,3 +2091,281 @@ minimality and native Fourier runtime on sibling; actual
 costed BIDI experiment selector (the fixed budget policy is
 not a least-cost proof). Existing P fifths and O E8 owners retained.
 No universal music or physics interpretation implied.
+
+
+## R. Global stationary history decision without transcendental event synchronization
+
+Starting verified heads #1582 84d800f8, #1580 07cda3bb, #1576
+723c632e. Source owners Q finite germs and local Lie ideal, O
+ray polynomial and generalized Hankel, G comparison-free original
+directional observer; no duplicate analytic or residual carrier.
+Classical source attribution: Theodosiadis, Explicit Multi-slit Loewner
+Flows and Their Geometry, DOI 10.1007/s40315-024-00567-y; starlike
+holomorphic charts; differential radical invariants; Baker,
+Linear forms in the logarithms of algebraic numbers (II),
+https://www.cambridge.org/core/journals/mathematika/article/linear-forms-in-the-logarithms-of-algebraic-numbers-ii/123780AC339E1DAD5460D936F2C863CE
+and Baker 1975 Theorem 2.1 (linear independence including 1).
+JMD/DASHI contribution is the specific directional-history decision
+reduction, not a new Baker or Loewner theorem.
+
+### R1. Exact angular chart and ray visitation
+
+For stationary alpha=-B, the original h satisfies
+z h'(z)/h(z)=alpha/q(z), with positive real part in the disk.
+For each physical radius r>0 the map theta -> arg h(r exp(i theta))
+has positive derivative Re(alpha/q) and degree one (h has exactly
+one zero, at 0). Consequently it is a strictly increasing circle
+bijection. Every forward orbit has strictly decreasing physical
+radius covering (0,|x|], and chart argument arg h(x) is constant.
+Thus the point of its orbit on each physical circle is the unique
+angle having that chart argument. In particular a ray eta is
+encountered exactly at radii with matching chart phase mod 2pi.
+
+Use an arbitrary finite list of nonzero algebraic rays (not only
+the six original ones). For unit eta let
+A_eta(r)=arg eta + Im I(r eta), h(z)=z exp I(z), I(0)=0.
+The derivative is Im(alpha/q(r eta))/r, with sign Im q(r eta).
+O2's polynomial numerator bounds the number of critical radii
+by 2(n-1), unless the entire ray is invariant. An unnormalized
+ray can be normalized algebraically. Split [0,|x|] at these
+algebraic critical radii. On each nonconstant interval A_eta
+is strictly monotone. Compare its endpoint values to
+arg x+Im I(x)+2pi k. Only finitely many k qualify, bounded by
+certified coarse endpoint enclosures. A strict straddle gives
+one transverse crossing; equality at a critical radius is
+handled by the signs on both adjacent monotone intervals.
+A sign change gives entry into the adjacent open sector, a
+same-sign touch does not. The right sign in physical time is
+the sign on the smaller-radius side, since radius decreases.
+Locally, because the angular chart is increasing, the physical
+orbit angle lies on the opposite side from the signed chart
+angle difference of the boundary. At an initial ray encounter
+use just the smaller-radius sign (or Q's exact local Lie guard).
+If the ray is invariant, uniqueness either keeps the orbit on it
+or forbids encountering it. Origin and invariant ray trajectories
+are separate. For non-ray trajectories, all open sectors visited
+are exactly the initial forward sector plus sectors entered at
+sign-changing crossings. Isolated tangencies are covered by
+continuity and do not require a separate open-sector visit.
+This enumerates visited sectors without event times or their order.
+It works for any finite fan obtained by refining the original
+chambers with preimages of rays under an invertible real linear map.
+
+### R2. General algebraic-input phase comparison is decidable (proof level)
+
+For algebraic driver sites, weights and initial physical states,
+I'(z)=(alpha-q(z))/(z q(z)) is rational with algebraic coefficients
+and no poles inside the disk. Integrate by partial fractions.
+The normalized primitive at algebraic z is a sum of an algebraic
+term and algebraic multiples of logarithms of nonzero algebraic
+numbers. For a pole p with |p|>=1, use log(1-z/p), analytic from
+0 with value 0; its principal branch is valid since Re(1-z/p)>0.
+Repeated poles, if represented, only add algebraic rational terms.
+arg z for algebraic nonzero z uses a specified logarithm branch.
+Imaginary parts are algebraic linear combinations of logarithms
+and their conjugates (branch choices retained), and 2pi is a
+logarithmic period (e.g. log(-1)=i*pi). Therefore every endpoint
+comparison above is the sign of a real number
+  L = beta0 + sum_i beta_i log(alpha_i)
+with all beta_i, alpha_i algebraic, chosen logarithm branches.
+
+Here is an exact classical decision, not a numeric equality oracle.
+By Baker's linear independence theorem including 1, if beta0
+is nonzero then L is nonzero: select a Q-basis of the Q-span
+of the logarithms and use algebraic linear independence with 1.
+For beta0=0 express the beta_i in a common number-field Q-basis.
+The sum vanishes iff EACH rational-coordinate linear combination
+of the chosen logarithms vanishes. Proof: write every logarithm
+as a rational linear combination of a Q-independent subfamily;
+Baker gives algebraic linear independence of that subfamily, and
+independence of the number-field basis forces the rational
+coordinate sums to vanish. The reverse implication is immediate.
+Each rational-coordinate sum can be cleared of denominators:
+sum_i m_i log(alpha_i)=0. Compute the exact algebraic product
+prod_i alpha_i^m_i. If not 1 the sum is nonzero. If 1, the sum
+is exactly 2pi*i times an integer; certified logarithm and pi
+enclosures identify that integer by rounding once the enclosing
+interval lies within a half-integer gap. Thus exact zero is
+decidable without a multiplicative relation oracle or an assumed
+transcendental equality test. If L is nonzero, certified interval
+refinement eventually determines its sign. This proves termination
+for exact algebraic inputs, using classical Baker; it is NOT
+an efficient complexity bound. It does not extend to arbitrary
+constructive real black-box inputs (zero comparison is not
+available there). No generic number-field/logarithm backend or
+Baker kernel proof was implemented this turn. R1+R2 are a
+mathematical producer for exact open-sector visitation, not a
+claim that event states/times themselves are algebraic.
+
+### R3. Row-rank eliminates paired event synchronization completely
+
+On the six open chambers the original directional observer has
+one of six labelled nonzero linear magnitude rows:
+(a-b,1), (b-a,omega), (b,omega), (a,1),
+(-a,omega²), (-b,omega²), ordered by their actual chambers.
+Each linear functional occurs just once; proportional distinct
+ones are negatives. On a positive invariant ray choose either
+adjacent row (their values agree); zero histories are separately
+classified by J. Non-ray trajectories are analytic and not
+contained in any line on an open time interval: if contained,
+analytic continuation implies the entire orbit lies on that line
+through the attracting origin, and hence on an invariant ray.
+The non-ray visited open chambers suffice to describe the history,
+including isolated walls by continuity.
+
+For exact algebraic physical x,y, compute their visited chamber
+sets independently by R1/R2. For each row pair with the SAME
+output label use Q2's synchronized polynomial Lie-ideal test for
+whether scalar functions ell_x(Phi_t x),ell_y(Phi_t y) are identical
+as real analytic functions. An equality on any open interval
+forces that identity globally by analytic continuation. The
+unbounded Lie-ideal procedure terminates by Noetherianity:
+evaluate algebraic derivatives exactly and stop at the first
+nonzero or derivative-ideal stabilization. It can equally test
+unlabelled rows for the following algebraic rank step. The
+existing bounded script is not a complete unbounded backend.
+
+If a full nonzero history agrees, every actual open chamber
+row of either trajectory has a matching row of the same label
+on the other, by choosing a subinterval avoiding isolated
+walls. If one trajectory visits two independent rows, it is
+non-ray; choose the two corresponding rows on the other.
+They must also be independent: otherwise the first two analytic
+scalar functions would be proportional and the first trajectory
+would be contained in a line. Let A,B be the two matrices
+of independent rows, respectively. Equality forces
+  y(t)=T x(t), T=B^-1 A
+for every time, not just on their initial active chambers.
+There are only finitely many such T (enumerate matches among
+six rows); reject candidates whose two analytic identities fail.
+For each successful invertible T refine the original six-ray
+fan by T^-1 of all six rays. On every open refined sector,
+C(x) and C(Tx) are linear vector maps. If the original orbit
+visits that sector, equality on the interval is equivalent to
+equality of those two matrices: a nonzero linear difference
+would constrain the analytic non-ray orbit to a line. Thus
+full equality is equivalent to at least one such T whose
+two analytic identities hold and whose visited refined sectors
+all have identical vector maps. Boundaries follow by continuity.
+No event-time synchronization is needed.
+
+If neither visits two independent rows, each active row set is
+a singleton or an opposite pair {ell,-ell}. This includes a
+positive invariant-ray path, with its single selected row.
+Nonzero history means the scalar base function is not
+identically zero. Test whether the two base analytic scalar
+functions agree or are negatives by Q2; if neither, fail.
+Choose the sign of the second base so the functions agree.
+At nonzero scalar values the sign uniquely determines which
+active row is positive (a singleton must have its admitted sign).
+Check the corresponding output label for each occurring sign
+and that both paths admit that sign. Their visited sets provide
+the occurring signs; if on invariant ray scalar is always
+positive for its chosen row. This is necessary and sufficient,
+because with a shared scalar and equal labels all nonzero
+readouts coincide; equality extends to zero values by continuity.
+An actual rank-two vs rank-one pairing cannot give equal
+histories, by the same analytic independence argument.
+All-zero histories use J's exact invariant negative-ray criterion.
+
+Consequently for arbitrary finite stationary algebraic positive
+driver data and algebraic initial physical states the full
+history-equivalence relation is mathematically decidable via
+a finite algorithm, assuming the cited classical theorem.
+This is stronger than a finite-event-time reduction; it is NOT
+a closed-form classification of all equivalence classes, nor
+a decoder for arbitrary real chart candidates, nor kernel acceptance.
+The actual remaining implementation cut is the exact algebraic
+phase/logarithm comparison and unbounded polynomial ideal backend,
+fan visitation and row-rank composition. General chart candidate
+roots Q need not correspond to algebraic physical initial states,
+so do not conflate those two admission domains.
+
+LoewnerStationaryRowRankExact.agda at 2f6f3454 consumes original
+M.linearRead and E/P.ext. Writes the division-free adjugate
+two-row forcing identity and exact opposed-row identity.
+Analytic continuation, rank/order, logarithm comparison and
+Baker transport still need their actual formal owners; GitHub
+search did not recover a relevant Baker/linear-forms proof in
+current default search results. No fabricated native theorem.
+
+### R4. Full exact one/antipodal driver implementation (including equal weights)
+
+For two antipodal unit sites +/-zeta with positive weights b+,b-,
+in driver coordinate v=z/zeta,
+q(v)=-B(1+c v+v²)/(1-v²), c=2(b+-b-)/B.
+The actual normalized chart in this coordinate is
+h(v)=v/(1+c v+v²), with c=+/-2 also covering one driver.
+For c!=0, inverse g=w(1+c g+g²) has first four coefficients
+1,c,c²+1,c³+3c, all nonzero. Divide the late scalar germ
+coefficients by these known coefficients. Then the first four
+moments use lambda=w, so O3's generalized Hankel recovers w
+up to conjugation, or the real rank-one case. Thus distinct
+nonzero-history partners must be driver-axis reflections.
+For c=0, g is odd, first four nonzero slots 1,3,5,7 have
+positive Catalan coefficients 1,1,2,5. Use lambda=w² instead;
+Hankel determines w² up to conjugation (real rank-one included),
+so w partners are w,-w,conjugate(w),-conjugate(w).
+h is odd in this equal-weight case; opposite states cannot have
+equal readout except zero, by C(x)-C(-x)=x. The two reflection
+axes are the driver line and its perpendicular, both actual
+symmetries. Nonzero history reflection equivalence requires
+a reflection axis aligned with a positive observation ray line
+and both orbits inside its closed visible sector, by O3's
+same/opposite half-sector row geometry and non-ray analytic
+independence. Invisible histories are exactly origin and
+invariant negative rays aligned with one of these axes.
+This classifies all states for this one/opposite driver family,
+including the equal-weight degeneracy, not general unequal
+non-antipodal pairs.
+
+The rational chart eliminates logarithms entirely in this family.
+With physical H(z)=z/(1+c z/zeta+(z/zeta)^2), target W=H(x),
+a boundary ray r eta has matching phase iff the imaginary
+coordinate of eta*conjugate(W)*conjugate(D(r eta)) vanishes
+and its real coordinate is strictly positive, where D is the
+quadratic denominator. The imaginary polynomial has degree <=2.
+Exact real-root isolation, multiplicities and comparison
+r² norm(eta)<norm(x) give every strict crossing before initial
+radius. An odd interior root necessarily gives an exterior
+interval on one side of a closed-sector boundary. Even roots
+touch only; at initial boundary use sign on the smaller-radius
+side to detect immediate exit. Identically zero polynomial is
+a constant-phase invariant line (the sign of real part selects
+the ray), so it cannot cause exit. This is actual global
+sector safety, not just checking initial/limiting angle or
+numeric sampling. The rational Eisenstein script implements
+the classifier for all rational-coordinate inputs in the disk
+and rational c; rational unit axes plus perpendicular direction
+are represented without square-root coercion.
+
+Actual local execution: 483 reflected-pair decisions (145 equal,
+338 distinct) across three driver axes, one/unequal opposite
+and equal opposite cases, including generic and aligned axes;
+43 sparse independent numerical path diagnostics agreed (no
+missed refusal in that sample). Numeric paths are diagnostics,
+not exact acceptance. Direct cases include invisible distinct
+radii, nonaligned reflection refusal and Q2's local-not-global
+counterexample. The original chart differential identity and
+first-four inverse coefficients were checked symbolically.
+Final script hash f8424cfbbdec16fa19bf9e59d4f9d889df9273ab
+matches committed blob at 3980f6ef. Initial dense grid timed
+out locally; reduced to step-three rational grid for bounded
+replay. Earlier whitespace-only mismatch was corrected and
+the exact initial blob replayed before equal-weight extension.
+No Agda/Lean/Cargo here; no CI, no kernel/native acceptance.
+
+### R5. Reconciled remaining P0
+
+General stationary algebraic-input global equivalence now has a
+mathematical terminating decision route, not merely finite event
+isolation. Full exact rational one/antipodal quotient implemented
+and executed. Remaining actual work: general algebraic number-field
+and log comparator (Baker), fan visitation and synchronized Lie
+identity implementation and formal transport; general real-input
+partial/refusal semantics; chart-range and candidate-to-physical
+reconstruction; original Bishop analytic primitives/inverse and
+chordal explicit global images; costed BIDI admission; chord
+catalogue/Fourier/voice-leading kernel acceptance; E8 reference
+rank minimality and native Fourier runtime on original sibling.
+This tranche did not modify those independent branches.
