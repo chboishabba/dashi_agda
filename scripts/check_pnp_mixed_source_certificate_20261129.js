@@ -217,6 +217,29 @@ function replayIngress(n,input,z,B){
    }
    return {factors,trace,peak}
   }
+  // Bucket a factor at the earliest remaining extension pivot in its
+  // actual support. Preserve all conjuncts and the original reopen trace.
+  function projectBuckets(factors,order){
+   B.pay(1+n+order.length);let rank=new Map(),mask=0n;
+   for(let i=0;i<order.length;i++){let v=order[i];ck(Number.isSafeInteger(v)&&v>=1&&v<=n&&!rank.has(v),'factor pivot');rank.set(v,i);mask|=bit(v);B.pay(1+n)}
+   let buckets=order.map(()=>[]),rest=[],trace=[],peak=nodes.length-1;
+   function route(f){
+    B.pay(1+n);let bits=support[Math.abs(f)]&mask,i=order.length;
+    while(bits){let b=bits&-bits,v=b.toString(2).length;bits^=b;B.pay(1+n);i=Math.min(i,rank.get(v))}
+    if(i===order.length)rest.push(f);else buckets[i].push(f);
+   }
+   for(let f of factors)route(f);
+   for(let i=0;i<order.length;i++){
+    let v=order[i],active=buckets[i];mask&=~bit(v);B.pay(1+n+active.length);
+    let lowCache=new Map(),highCache=new Map();
+    let lo=all(active.map(f=>cofactor(f,v,false,lowCache))),hi=all(active.map(f=>cofactor(f,v,true,highCache)));
+    let merged=or(lo,hi);trace.push({v,lo,hi});
+    if(merged!==-1)route(merged);
+    peak=Math.max(peak,nodes.length-1);
+    if(rest.includes(1)){rest=[1];break}
+   }
+   return {factors:rest,trace,peak}
+  }
   function evaluator(x){
    const cache=new Map([[1,false]]);
    function ev(a){B.pay();let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];cache.set(id,q?(ev(q[0])&&ev(q[1])):Boolean(x&bit(id-1)))}return cache.get(id)===(a>0)}
@@ -280,7 +303,7 @@ function replayIngress(n,input,z,B){
     else{let u=lit(q[0]),v=lit(q[1]);z=++nv;B.pay(10);F.push([-z,u],[-z,v],[z,-u,-v])}map.set(id,z)}return a>0?z:-z}
    let roots=factors.map(lit);return {F,nv,roots}
   }
-  return {nodes,support,and,or,all,any,project,evaluator,singletonBatch,singletonSparse,reopen,emit}
+  return {nodes,support,and,or,all,any,project,projectBuckets,evaluator,singletonBatch,singletonSparse,reopen,emit}
  }
  function factorProjectionSolve(n,input,cap){
   let B=new Work(cap);
@@ -1302,7 +1325,7 @@ function supportCoreIndex(n,cores,B){
 // First n variables are activation pins; last n are final assignment.
 // The result is a factored obstruction predicate, not an enumerated
 // frontier. Failure to finish projection is UNKNOWN.
-function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1),seedDomain=null){
+function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1),seedDomain=null,bucketed=false){
  ck(order.length===n&&new Set(order).size===n&&order.every(v=>Number.isSafeInteger(v)&&v>=1&&v<=n),"extension elimination order");
  const G=factorDAG(2*n,B),factors=[];
  let allowed=null,allowedMask=0n;
@@ -1310,7 +1333,7 @@ function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1),seedDomai
  function admitMask(mask){if(allowed!==null){B.pay(n+1);ck(mask>=0n&&(mask&~allowedMask)===0n,'outside projected activation domain')}}
  for(let c of H){B.pay(1+c.length);factors.push(G.any(c.map(l=>Math.sign(l)*(n+Math.abs(l)+1))))}
  for(let i=1;i<=n;i++){if(allowed!==null){B.pay();if(!allowed.has(i))continue}B.pay(n+1);let y=n+i+1;factors.push(G.or(-(i+1),x&bit(i)?-y:y))}
- const z=G.project(factors,order.map(v=>n+v)),root=-G.all(z.factors);
+ const z=(bucketed?G.projectBuckets:G.project)(factors,order.map(v=>n+v)),root=-G.all(z.factors);
  B.pay(2*n+1);ck((G.support[Math.abs(root)]>>BigInt(n))===0n,"only activation coordinates survive");
  return {G,root,peak:z.peak,obstruct:mask=>{admitMask(mask);return G.evaluator(mask)(root)},obstructSeeds:seeds=>{for(let v of seeds)admitMask(bit(v));return G.singletonBatch(root,seeds)},obstructSparse:seeds=>{for(let v of seeds)admitMask(bit(v));return G.singletonSparse(root,seeds,true)},reopen:mask=>{
   admitMask(mask);
@@ -1399,7 +1422,7 @@ function adaptiveProductiveCampaign(){
 }
 
 function projectedProductive(n,Q,x,B,packed=false){
- const H=Q.F.slice(0,-1),restricted=packed==='restricted'||packed==='restricted-reverse',domain=restricted?Q.repair.map(Math.abs):null,P=supportObstructionProjection(n,H,x,B,seq(n).map(i=>i+1),domain);let seeds=0;
+ const H=Q.F.slice(0,-1),bucketed=packed==='bucketed',restricted=packed==='restricted'||packed==='restricted-reverse'||bucketed,domain=restricted?Q.repair.map(Math.abs):null,P=supportObstructionProjection(n,H,x,B,seq(n).map(i=>i+1),domain,bucketed);let seeds=0;
  const sparse=(packed==='sparse'||restricted)?P.obstructSparse(Q.repair.map(Math.abs)):null;
  const packedDead=packed===true?P.obstructSeeds(Q.repair.map(Math.abs)):null;
  for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");let j=seeds++;let k=bit(Math.abs(l));if(!(sparse?sparse(Math.abs(l)):packed?Boolean(packedDead&(1n<<BigInt(j))):P.obstruct(k))){
@@ -1408,7 +1431,7 @@ function projectedProductive(n,Q,x,B,packed=false){
  }}
  // Negative replay recomputes the source projection with reverse
  // elimination order, not producer-supplied factors or a bare flag.
- const R=supportObstructionProjection(n,H,x,B,seq(n).map(i=>n-i),packed==='restricted-reverse'?domain:null);
+ const R=supportObstructionProjection(n,H,x,B,seq(n).map(i=>n-i),(packed==='restricted-reverse'||bucketed)?domain:null,bucketed);
  for(let l of Q.repair){B.pay(n+1);ck(R.obstruct(bit(Math.abs(l))),"independent reverse elimination")}
  return {status:"NO_PRODUCTIVE",seeds,peak:Math.max(P.peak,R.peak)}
 }
@@ -1694,8 +1717,8 @@ function supportDemandCampaign(){
     if(cube==='support-adaptive'){
      z=adaptiveProductive(n,Q,x,B);stats.adaptiveAttempts=(stats.adaptiveAttempts??0)+z.attempts.length;stats.adaptiveWork=(stats.adaptiveWork??0)+z.work;stats.adaptiveArms=stats.adaptiveArms??{};if(z.arm)stats.adaptiveArms[z.arm]=(stats.adaptiveArms[z.arm]??0)+1;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked adaptive no productive extension',work:cap-B.left,stats}}
-    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'||cube==='support-projected-restricted'||cube==='support-projected-restricted-reverse'){
-     z=projectedProductive(n,Q,x,B,cube==='support-projected-restricted-reverse'?'restricted-reverse':cube==='support-projected-restricted'?'restricted':cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
+    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'||cube==='support-projected-restricted'||cube==='support-projected-restricted-reverse'||cube==='support-projected-bucketed'){
+     z=projectedProductive(n,Q,x,B,cube==='support-projected-bucketed'?'bucketed':cube==='support-projected-restricted-reverse'?'restricted-reverse':cube==='support-projected-restricted'?'restricted':cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked projected no productive extension',work:cap-B.left,stats}}
     }else if(cube==='component'||cube==='component-incremental'){
      z=componentProductive(n,Q,x,B,componentIndex);if(componentIndex)Object.assign(stats,componentIndex.stats());stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
