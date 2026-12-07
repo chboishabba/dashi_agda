@@ -39,6 +39,12 @@ function graphAcquire(n,E,caps={}){
    if(B.length===2){if(mask===1)return merge(B[0],B[1]);if(mask===2)return edge(B[0],B[1])}
    return true
   }
+  // Optional original chart boundary is a hint only; discover and verify
+  // its actual separated component before evaluating either orbit.
+  if(caps.preferredBoundary!==undefined){
+   const B=caps.preferredBoundary;ck(Array.isArray(B)&&B.length<=2&&new Set(B).size===B.length&&B.every(v=>G.has(v)),"boundary hint");
+   const I=findPiece(B);if(I&&!reducePiece(I,B))return done("EMPTY");
+  }
   while(G.size){
    pay(1+G.size);let changed=false;
    for(const [v,N] of G)if(N.size<=2){let ns=[...N];reserve(ns.length+1);history.push({kind:"peel",v,ns});remove(v);peels++;changed=true;break}
@@ -54,8 +60,10 @@ function graphAcquire(n,E,caps={}){
    let I=findPiece([]);if(I){if(!reducePiece(I,[]))return done("EMPTY");continue}
    let V=[...G.keys()].sort((a,b)=>{pay(1);return G.get(b).size-G.get(a).size||a-b});reserve(V.length);
    let B=null;
-   for(let u of V){I=findPiece([u]);if(I){B=[u];break}}
-   if(!B)outer:for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){pay(1);I=findPiece([V[i],V[j]]);if(I){B=[V[i],V[j]];break outer}}
+   // Cheap high-incidence boundary probe before full discovery.
+   if(V.length>1){I=findPiece(V.slice(0,2));if(I)B=V.slice(0,2)}
+   if(!B)for(let u of V){I=findPiece([u]);if(I){B=[u];break}}
+   if(!B)outer:for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){pay(1);if(i===0&&j===1)continue;I=findPiece([V[i],V[j]]);if(I){B=[V[i],V[j]];break outer}}
    if(B){if(!reducePiece(I,B))return done("EMPTY");continue}
    maxCore=Math.max(maxCore,G.size);if(G.size>core)return done("UNKNOWN",{reason:"irreducible core"});
    const x=section(V,[],[]);if(!x)return done("EMPTY");V.forEach((v,i)=>colour[v]=x[i]);break
@@ -103,8 +111,20 @@ function campaign(O){
   for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);randomPoints++;if(E.every(([u,v])=>x[u]!==x[v]))yes=true}
   let q=signedColourAcquire(n,E,caps,O);ck(q.status===(yes?"WITNESS":"EMPTY"),"random oracle");random++
  }
+ const fixtures=[
+  {mask:0,n:7,E:[[0,2],[1,2],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5],[0,6],[1,6]]},
+  {mask:1,n:5,E:[[0,2],[0,3],[1,2],[1,3],[2,3],[0,4],[1,4]]},
+  {mask:2,n:6,E:[[0,3],[0,4],[1,2],[2,3],[2,4],[3,4],[0,5],[1,5]]},
+  {mask:3,n:4,E:[[0,2],[1,2],[0,3],[1,3]]}
+ ];
+ for(const f of fixtures){let q=signedColourAcquire(f.n,f.E,{...caps,preferredBoundary:[0,1]},O);
+  ck(q.types[f.mask]===1&&q.status===(f.mask===0?"EMPTY":"WITNESS"),"four orbit outcomes "+JSON.stringify(q));
+  if(f.mask===1)ck(q.colour[0]===q.colour[1],"equal section");if(f.mask===2)ck(q.colour[0]!==q.colour[1],"different section");
+ }
+ const P=[];for(let i=0;i<5;i++){let j=(i+1)%5,k=(i+2)%5;P.push([Math.min(i,j),Math.max(i,j)],[i,i+5],[Math.min(i,k)+5,Math.max(i,k)+5])}
+ const p=graphAcquire(10,P,{...caps,core:0});ck(p.status==="UNKNOWN"&&p.maxCore===10,"irreducible Petersen control");
  for(let k of ["work","cells"])ck(graphAcquire(2,[[0,1]],{...caps,[k]:0}).status==="UNKNOWN","cap");
- return {graphs,yes,no,points,stats,family,random,randomPoints}
+ return {graphs,yes,no,points,stats,family,random,randomPoints,orbitOutcomes:4,irreducible:p.status}
 }
 module.exports={graphAcquire,signedColourAcquire,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_kernel_overlap_20261208.js')),null,2));
