@@ -1,0 +1,131 @@
+{
+  "source": "7deedaf7a1907f0cb3b683bd0478a355e5ee386a",
+  "method": "local V8 existing watched and receipt replay on source-only partition; exhaustive original productive relation; dynamic width controls",
+  "cases": 465,
+  "found": 306,
+  "empty": 159,
+  "points": 18634,
+  "splits": 118,
+  "cohorts": [
+    {
+      "k": 4,
+      "n": 16,
+      "bridged": false,
+      "initialWidth": 4,
+      "work": 29929,
+      "stats": {
+        "moves": 4,
+        "queries": 4,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 4,
+        "axes": 4,
+        "joins": 12,
+        "componentCalls": 4,
+        "maxComponentWidth": 4,
+        "maxPartitionWidth": 4,
+        "componentEmpty": 0
+      }
+    },
+    {
+      "k": 16,
+      "n": 64,
+      "bridged": false,
+      "initialWidth": 4,
+      "work": 1520251,
+      "stats": {
+        "moves": 16,
+        "queries": 16,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 16,
+        "axes": 16,
+        "joins": 48,
+        "componentCalls": 16,
+        "maxComponentWidth": 4,
+        "maxPartitionWidth": 4,
+        "componentEmpty": 0
+      }
+    },
+    {
+      "k": 64,
+      "n": 256,
+      "bridged": false,
+      "initialWidth": 4,
+      "work": 91895779,
+      "stats": {
+        "moves": 64,
+        "queries": 64,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 64,
+        "axes": 64,
+        "joins": 192,
+        "componentCalls": 64,
+        "maxComponentWidth": 4,
+        "maxPartitionWidth": 4,
+        "componentEmpty": 0
+      }
+    },
+    {
+      "k": 4,
+      "n": 16,
+      "bridged": true,
+      "initialWidth": 4,
+      "work": 19517,
+      "stats": {
+        "moves": 2,
+        "queries": 2,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 2,
+        "axes": 2,
+        "joins": 14,
+        "componentCalls": 2,
+        "maxComponentWidth": 12,
+        "maxPartitionWidth": 12,
+        "componentEmpty": 0
+      }
+    },
+    {
+      "k": 16,
+      "n": 64,
+      "bridged": true,
+      "initialWidth": 4,
+      "work": 1590598,
+      "stats": {
+        "moves": 14,
+        "queries": 14,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 14,
+        "axes": 14,
+        "joins": 154,
+        "componentCalls": 14,
+        "maxComponentWidth": 64,
+        "maxPartitionWidth": 64,
+        "componentEmpty": 0
+      }
+    },
+    {
+      "k": 64,
+      "n": 256,
+      "bridged": true,
+      "initialWidth": 4,
+      "work": 99251542,
+      "stats": {
+        "moves": 62,
+        "queries": 62,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 62,
+        "axes": 62,
+        "joins": 778,
+        "componentCalls": 62,
+        "maxComponentWidth": 256,
+        "maxPartitionWidth": 256,
+        "componentEmpty": 0
+      }
+    }
+  ]
+}
