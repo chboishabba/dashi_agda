@@ -27,19 +27,20 @@ function compose(G,P){
 }
 function execute(G,P,input,cap=100000000){
  const C=compose(G,P),start=7,S=new Map([[start-1,"outside"],...G.frame(input).map((s,i)=>[start+i,s])]);
- let q=C.entry,h=start,t=0,extent=start,prepared=null,frameStart=null;
+ let q=C.entry,h=start,t=0,extent=start,prepared=null,frameStart=null,phaseSteps={gate:0,bridge:0,template:0};
  while(!["DONE","REJECT","FAULT"].includes(q)&&t<cap){
   if(h<start)throw Error("prefix crossed");
   if(q==="p/"+P.entry&&frameStart===null){
    frameStart=h;prepared=[];
    for(let i=h;S.get(i)!==undefined&&S.get(i)!=="_";i++)prepared.push(S.get(i))
   }
+  phaseSteps[q.startsWith("g/")?"gate":q.startsWith("p/")?"template":"bridge"]++;
   const z=C.delta(q,S.get(h)??"_");S.set(h,z[1]);q=z[0];h+=z[2];t++;extent=Math.max(extent,h)
  }
  if(S.get(start-1)!=="outside")throw Error("outside changed");
  let out=[];
  if(q==="DONE"){for(let i=h;i<=extent;i++){const s=S.get(i);if(s===undefined||s==="_")break;out.push(s)}}
- return {q,out,prepared,steps:t,extent:extent-start}
+ return {q,out,prepared,steps:t,extent:extent-start,phaseSteps,frameStart:frameStart===null?null:frameStart-start}
 }
 function campaign(V,J,G,A,P,T,K,Mix,Tab){
  const d=G.gateProgram(J.assembler,true,true),M=V.compiler(d.program,d.regs,d.io),C=P.producer(A.cookCNFLocal(),false);
@@ -62,5 +63,24 @@ function campaign(V,J,G,A,P,T,K,Mix,Tab){
  }
  return {cases,words,clauses,checks,maxSteps,maxExtent,gateRules:M.rules.size,templateRules:C.rules.size}
 }
-module.exports={compose,execute,campaign};
+
+ // §91 independent source meter for original prepared gate frame,
+ // actual same-tape scan/erase/dispatch bridge and template entry.
+ function bridgeMeterCampaign(V,J,G,A,P,Meter){
+  const ck=(p,m)=>{if(!p)throw Error(m)};
+  const d=G.gateProgram(J.assembler,true,true),M=V.compiler(d.program,d.regs,d.io),C=P.producer(A.cookCNFLocal(),false);
+  let cases=[];
+  for(const [n,s,k,b,old] of [[1,0,0n,0,{gates:[],out:0}],[2,0,2n,1,{gates:[],out:1}],[1,1,1n,1,{gates:[[3,0,0]],out:1}]]){
+   let input=G.gateInput(n,s,k,b,old),want=Meter.sourceMeter(d,input),z=execute(M,C,input,100000000);
+   ck(want.q==="DONE"&&z.q==="DONE","gate/template completion");
+   let p=want.extent-want.out.length,bridge=2*want.extent-p+1;
+   ck(z.phaseSteps.gate===want.steps&&z.phaseSteps.bridge===bridge&&z.frameStart===p,"exact bridge row and origin");
+   ck(JSON.stringify(z.prepared)===JSON.stringify(want.out),"literal prepared frame, no host handoff");
+   ck(Object.values(z.phaseSteps).reduce((a,b)=>a+b,0)===z.steps,"phase conservation");
+   cases.push({n,s,gate:z.phaseSteps.gate,bridge:z.phaseSteps.bridge,template:z.phaseSteps.template,total:z.steps,frameStart:p,gateExtent:want.extent,prepared:want.out.length,extent:z.extent});
+  }
+  return {cases,steps:cases.reduce((a,b)=>a+b.total,0),bridgeSteps:cases.reduce((a,b)=>a+b.bridge,0)}
+ }
+
+module.exports={compose,execute,campaign,bridgeMeterCampaign};
 if(require.main===module){const Mix=require("./check_pnp_mixed_source_certificate_20261129.js");console.log(JSON.stringify(campaign(require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_section103_full_circuit_hit_20261202.js")(Mix),Mix,require("./check_pnp_physical_clocked_tableau.js"))))}
