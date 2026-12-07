@@ -57,33 +57,38 @@ flattenAtRank : ∀ {n} (f : F.Field n) (xs : R.Address n) →
   flatten f (B.rankWord xs) ≡ R.at f xs
 flattenAtRank f xs = cong (R.at f) (B.unrankRankWord xs)
 
+dNeg dZer dPos : Fin 3
+dNeg = C.tritToFin3 Trit.neg
+dZer = C.tritToFin3 Trit.zer
+dPos = C.tritToFin3 Trit.pos
+
 -- Rank blocks are interleaved (3*i+d) rather than contiguous.
 flatNeg flatZer flatPos : ∀ {n} (a b c : F.Field n) (i : Fin (B.pow3Right n)) →
   ℚ
-flatNeg a b c i = flatten (F.branch a b c) (combine i fzero)
-flatZer a b c i = flatten (F.branch a b c) (combine i (fsuc fzero))
-flatPos a b c i = flatten (F.branch a b c) (combine i (fsuc (fsuc fzero)))
+flatNeg a b c i = flatten (F.branch a b c) (combine i dNeg)
+flatZer a b c i = flatten (F.branch a b c) (combine i dZer)
+flatPos a b c i = flatten (F.branch a b c) (combine i dPos)
 
 flatNegExact : ∀ {n} (a b c : F.Field n) (i : Fin (B.pow3Right n)) →
   flatNeg a b c i ≡ flatten a i
-flatNegExact a b c i rewrite FinP.remQuot-combine i (fzero {2}) = refl
+flatNegExact a b c i rewrite FinP.remQuot-combine i dNeg = refl
 
 flatZerExact : ∀ {n} (a b c : F.Field n) (i : Fin (B.pow3Right n)) →
   flatZer a b c i ≡ flatten b i
-flatZerExact a b c i rewrite FinP.remQuot-combine i (fsuc (fzero {1})) = refl
+flatZerExact a b c i rewrite FinP.remQuot-combine i dZer = refl
 
 flatPosExact : ∀ {n} (a b c : F.Field n) (i : Fin (B.pow3Right n)) →
   flatPos a b c i ≡ flatten c i
-flatPosExact a b c i rewrite FinP.remQuot-combine i (fsuc (fsuc (fzero {0}))) = refl
+flatPosExact a b c i rewrite FinP.remQuot-combine i dPos = refl
 
 -- A finite sum over every rank, grouped by the existing remQuot partition.
 -- Each rank occurs exactly once by combine-remQuot and remQuot-combine.
 sumRank : (n : Nat) → Flat n → ℚ
 sumRank zero f = f fzero
 sumRank (suc n) f =
-  sumRank n (λ i → f (combine i fzero)) +
-  sumRank n (λ i → f (combine i (fsuc fzero))) +
-  sumRank n (λ i → f (combine i (fsuc (fsuc fzero))))
+  sumRank n (λ i → f (combine i dNeg)) +
+  sumRank n (λ i → f (combine i dZer)) +
+  sumRank n (λ i → f (combine i dPos))
 
 sumRankCong : (n : Nat) (f g : Flat n) →
   (∀ i → f i ≡ g i) → sumRank n f ≡ sumRank n g
@@ -91,9 +96,9 @@ sumRankCong zero f g p = p fzero
 sumRankCong (suc n) f g p =
   cong₂ _+_
     (cong₂ _+_
-      (sumRankCong n _ _ (λ i → p (combine i fzero)))
-      (sumRankCong n _ _ (λ i → p (combine i (fsuc fzero)))))
-    (sumRankCong n _ _ (λ i → p (combine i (fsuc (fsuc fzero)))))
+      (sumRankCong n _ _ (λ i → p (combine i dNeg)))
+      (sumRankCong n _ _ (λ i → p (combine i dZer))))
+    (sumRankCong n _ _ (λ i → p (combine i dPos)))
 
 weight : Nat → ℚ
 weight zero = + 1 / 1
@@ -114,19 +119,19 @@ dot : ∀ {n} → F.Field n → F.Field n → Flat n
 dot f g i = flatten f i * flatten g i
 
 sumDotNeg : ∀ {n} (a b c d e f : F.Field n) →
-  sumRank n (λ i → dot (F.branch a b c) (F.branch d e f) (combine i fzero))
+  sumRank n (λ i → dot (F.branch a b c) (F.branch d e f) (combine i dNeg))
   ≡ sumRank n (dot a d)
 sumDotNeg {n} a b c d e f = sumRankCong n _ _ λ i →
   cong₂ _*_ (flatNegExact a b c i) (flatNegExact d e f i)
 
 sumDotZer : ∀ {n} (a b c d e f : F.Field n) →
-  sumRank n (λ i → dot (F.branch a b c) (F.branch d e f) (combine i (fsuc fzero)))
+  sumRank n (λ i → dot (F.branch a b c) (F.branch d e f) (combine i dZer))
   ≡ sumRank n (dot b e)
 sumDotZer {n} a b c d e f = sumRankCong n _ _ λ i →
   cong₂ _*_ (flatZerExact a b c i) (flatZerExact d e f i)
 
 sumDotPos : ∀ {n} (a b c d e f : F.Field n) →
-  sumRank n (λ i → dot (F.branch a b c) (F.branch d e f) (combine i (fsuc (fsuc fzero))))
+  sumRank n (λ i → dot (F.branch a b c) (F.branch d e f) (combine i dPos))
   ≡ sumRank n (dot c f)
 sumDotPos {n} a b c d e f = sumRankCong n _ _ λ i →
   cong₂ _*_ (flatPosExact a b c i) (flatPosExact d e f i)
@@ -160,9 +165,18 @@ fibreCardinality = refl
 fibreWeight : weight 4 ≡ + 1 / 81
 fibreWeight = refl
 
-anchorRank : B.rankWord (A.anchor 4) ≡
-  combine (combine (combine (combine fzero (fsuc fzero)) (fsuc fzero)) (fsuc fzero)) (fsuc fzero)
+anchorRank : Fin.toℕ (B.rankWord (A.anchor 4)) ≡ 40
 anchorRank = refl
+
+fibreInner : (f g : F.Field 4) →
+  F.inner f g ≡ (+ 1 / 81) * sumRank 4 (dot f g)
+fibreInner f g = trans (innerFlat f g)
+  (cong (λ w → w * sumRank 4 (dot f g)) fibreWeight)
+
+fibreMean : (f : F.Field 4) →
+  A.totalMean f ≡ (+ 1 / 81) * sumRank 4 (flatten f)
+fibreMean f = trans (meanFlat f)
+  (cong (λ w → w * sumRank 4 (flatten f)) fibreWeight)
 
 -- The actual anchor readback is transported, not a substitute anchor at rank zero.
 referenceFlat : (f : F.Field 4) (xs : R.Address 4) →
