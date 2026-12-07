@@ -106,3 +106,80 @@ all 331776 row-permutation boards (288 exact covers); all 65536 Hall graphs
 removed), exact completion preservation and reverse-neighbourhood checks.
 Counts agree with earlier stated results. This is a local reproduction,
 not proof of execution at the earlier date, native Rust, or a kernel receipt.
+
+
+## Masked affine / exact phase acquisition cut
+
+For every residual A_R y=b, every original row weight w gives the necessary
+equation (A_R^T w)·y=w·b over Z and after reduction over F2/F3.
+Reduce [A_R | b | I] by invertible row operations; the last block carries the
+actual original weights. The independent native receiver does not trust the
+eliminator: it recomputes coefficients from the four incidences and the
+right side from uncovered rows. Let H0={0}, H_{i+1}=H_i ∪ (H_i+a_i).
+Induction gives exactly the residues of independent Boolean choices for the
+row. If rhs is absent, no completion exists. To certify y_j=v, fix the
+opposite value and prove rhs absent. Prefix/suffix residue sets implement
+the same test in O(k p²) for k nonzero row terms, p=2 or 3.
+SudokuMaskedAffineReceiver proves the abstract reachable-sum, opposite-
+value and pairing obstruction receivers; concrete field/finite matrix
+distributivity and implementation correspondence remain open.
+
+For p=3, x+y=0 forces both false, x+y=2 forces both true. Over F2 these
+two constraints alias. This is a declared Boolean consumer distinction,
+not an identification of modular elimination with complex Fourier.
+For a contradictory row, lift modular weights to centered integers and
+independently test A_R^T w=0 and w^T b ≠ 0. Only on success admit the real
+energy bound (w^T b)^2/(w^T w). A modular witness alone only excludes
+integer/Boolean solutions. Centered lifting is incomplete for real duals.
+
+Retain at most 32 original equation seeds in native search. On another
+residual, zero covered-row weights in the local view (not in the seed),
+recompute coefficients and rhs, and derive a fresh exclusion. Old
+deductions are not transported by assertion. Every such equation is a
+linear combination of the new authoritative residual equations, so this
+works across sibling branches and rollback. Cache row visits use the
+cumulative field allowance; no full dynamic factorization yet.
+The versioned DSMC wire encodes prime, deduction and original weights.
+Independent replay needs the exact current live/uncovered mask. This
+does not certify that the mask arose from the original clues.
+
+### Exact complex-character phase receiver
+
+For n=3, write omega²+omega+1=0 and F(x)_k=Σ_i x_i omega^(-k·i)
+on C3^6. In Z[omega], represent a+b omega by (a,b); multiplication
+by omega maps (a,b) to (-b,a-b). Six tensor radix-3 butterflies compute
+F using only integer additions and rotations. Orthogonality gives
+F*F=729 I. The exact linear Sudoku constraint is F(x)_0=81 and all
+other observable character coefficients zero. The exact Boolean
+receiver is inverse numerator in {0,729} with zero omega component
+at every coordinate, equivalently F(x)*F(x)=729 F(x) under unnormalized
+DFT. Check clues and the original board independently after inversion.
+A candidate toggle changes all phase coordinates by ±omega^(-k·i);
+inverse toggles exactly reverse it. Native phase API implements this
+reference, not a search producer; delta cost O(729*6) versus full
+butterflies O(729*6), so no speedup is inferred. See Fourier #1576 for
+future shared compiler integration; no sibling authority imported.
+
+### Local controls actually executed (this turn)
+- Earlier incidence/Hall/joint counts independently rerun: 331776/288,
+  65536/37823/27713/30380/89088, 1024/690/334/917/17818 respectively.
+- Spectral: 36 exact Parseval comparisons and numerical eigenchecks for 2,3.
+- Masked affine probe: 512 masks, 32768 checked original row combinations
+  per field. F2 1558 contradiction rows, 6060 forced coordinates, 335
+  centered real duals; F3 2050, 8101, 1613 respectively. Reopened equation
+  seeds: 2044 checks per field, 89 and 116 productive. Counts are row/
+  coordinate events, not distinct puzzles or guaranteed improvements;
+  infeasible masks allow vacuous deductions. All checked against the 288
+  board oracle. Probe masks have all fibres uncovered; selected-state
+  transport and native trace replay remain to be executed.
+- Exact phase: 32 roundtrips, 160 direct character checks, 192 relative
+  toggles; fractional zero-energy and non-Boolean unobserved phase
+  perturbation rejected by inverse receiver.
+Local independent scripts, not native Rust or Agda execution.
+
+### Remaining P0
+Native compiler/kernel acceptance; full clue-to-terminal trace replay;
+incremental sparse factorization and phase/row-coordinate transport;
+real dual completeness and true phase/convolution producer; stronger
+joint three-way separator beyond pairwise matching; costed comparison
+with DLX/SAT and generalized hard cores. No uniform polynomial claim.
