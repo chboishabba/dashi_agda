@@ -1818,5 +1818,19 @@
     "verification": "local exact finite checks PASS, matching script blob; ordinary proof written, no continuous Wilson integration or independent analytic/kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P46CenteredStapleWard": {
+    "entry": "8478a55f2d9f0ae25fb93b35df5b4b78790968c4",
+    "proof": "Docs/physics/YMClayTerminalCenteredStapleWard20261207.md",
+    "regression": "scripts/check_ym_centered_staple_ward.py",
+    "scriptBlob": "a2d53937e02a3f4045b8e08f2138639f9af492f0",
+    "checks": 24246,
+    "ward": "exact all-group signed star Ward with Casimir and normal correction; SU2 exact corrected polynomial and conditional moment recursion",
+    "centered": "second Ward collective Gram upper and actual opposite-probe centered variance lower for nonnegative or separated signed coefficients in original retained marginal",
+    "physical": "actual spatial-star same-H two-ended form lower, necessary order 1/a coherent variance for fixed low-band-only marks; no relative variance upper",
+    "remainingB": "joint noncontact connected covariance, complete physical visibility and strict margin or direct P45 terminal",
+    "verification": "exact local finite controls passed; ordinary mathematical proof written, no continuous integration, independent analytic or formal kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
