@@ -624,8 +624,9 @@ module RecursiveHyperfabricSynthesis where
   open import Data.Product using (Σ; _×_; _,_)
   open import Data.Empty using (⊥)
   import DASHI.Reasoning.TernaryComparisonSynthesisExact as Syn
-  import DASHI.Reasoning.TrialecticEdgeSynthesisCompatibilityExact as Edge
   import DASHI.Foundations.TernaryGolay.GolaySelfDualSubspace as Golay
+  import DASHI.Foundations.TernaryGolay.CodeBoundary as GB
+  import DASHI.Foundations.TernaryGolay.ExplicitCode729 as GE
 
   additiveRule : Syn.TotalSynthesisRule
   additiveRule = Syn.totalSynthesisRule F.triAdd
@@ -698,16 +699,29 @@ module RecursiveHyperfabricSynthesis where
   evaluate (leaf a) = a
   evaluate (join a b) = F.triAdd (evaluate a) (evaluate b)
 
-  record Lift (tree : SumTree) (root : TriTruth) : Set where
-    constructor lifted
-    field rootExact : root ≡ evaluate tree
+  data Lift : SumTree → TriTruth → Set where
+    leafLift : (a : TriTruth) → Lift (leaf a) a
+    joinLift : ∀ {a b x y} → Lift a x → Lift b y →
+      Lift (join a b) (F.triAdd x y)
+
+  liftExact : ∀ {t x} → Lift t x → x ≡ evaluate t
+  liftExact (leafLift a) = refl
+  liftExact (joinLift a b) = cong₂ F.triAdd (liftExact a) (liftExact b)
 
   liftTree : (t : SumTree) → Σ TriTruth (Lift t)
-  liftTree t = evaluate t , lifted refl
+  liftTree (leaf a) = a , leafLift a
+  liftTree (join a b) with liftTree a | liftTree b
+  ... | x , p | y , q = F.triAdd x y , joinLift p q
 
   liftRootUnique : ∀ t a b → Lift t a → Lift t b → a ≡ b
-  liftRootUnique t a b (lifted p) (lifted q) = trans p (sym q)
+  liftRootUnique t a b p q = trans (liftExact p) (sym (liftExact q))
 
   treeReassociate : ∀ a b c →
     evaluate (join (join a b) c) ≡ evaluate (join a (join b c))
   treeReassociate a b c = reassociate (evaluate a) (evaluate b) (evaluate c)
+
+  -- Keep the actual special-code reconstruction separately typed.
+  golayTailReadback : (word : GB.Word12) →
+    Golay.AllDotsZero word GE.generatorRows →
+    Golay.dualEncode (Golay.tailMessage word) ≡ word
+  golayTailReadback = Golay.dualNormalForm
