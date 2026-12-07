@@ -222,11 +222,11 @@ function replayIngress(n,input,z,B){
   function projectBuckets(factors,order){
    B.pay(1+n+order.length);let rank=new Map(),mask=0n;
    for(let i=0;i<order.length;i++){let v=order[i];ck(Number.isSafeInteger(v)&&v>=1&&v<=n&&!rank.has(v),'factor pivot');rank.set(v,i);mask|=bit(v);B.pay(1+n)}
-   let buckets=order.map(()=>[]),rest=[],trace=[],peak=nodes.length-1;
+   let buckets=order.map(()=>[]),rest=[],trace=[],peak=nodes.length-1,contradiction=false;
    function route(f){
     B.pay(1+n);let bits=support[Math.abs(f)]&mask,i=order.length;
     while(bits){let b=bits&-bits,v=b.toString(2).length;bits^=b;B.pay(1+n);i=Math.min(i,rank.get(v))}
-    if(i===order.length)rest.push(f);else buckets[i].push(f);
+    if(i===order.length){rest.push(f);if(f===1)contradiction=true}else buckets[i].push(f);
    }
    for(let f of factors)route(f);
    for(let i=0;i<order.length;i++){
@@ -236,7 +236,7 @@ function replayIngress(n,input,z,B){
     let merged=or(lo,hi);trace.push({v,lo,hi});
     if(merged!==-1)route(merged);
     peak=Math.max(peak,nodes.length-1);
-    if(rest.includes(1)){rest=[1];break}
+    if(contradiction){rest=[1];break}
    }
    return {factors:rest,trace,peak}
   }
