@@ -52,3 +52,36 @@ opposedReadCoeff = Q.solve-∀
 opposedRead : (a b : ℚ) → (x : E.Eisenstein) →
   M.linearRead (0ℚ - a) (0ℚ - b) x ≡ 0ℚ - M.linearRead a b x
 opposedRead a b (E.eisenstein u v) = opposedReadCoeff a b u v
+
+
+-- At the positive ray both adjacent magnitude rows are a.  If two
+-- analytic identities have been transported to the crossing, the other
+-- state has equal a and a-b readings there, even for swapped rows.
+differenceReopens : (a b : ℚ) → a - (a - b) ≡ b
+differenceReopens = Q.solve-∀
+
+selfDifference : (a : ℚ) → a - a ≡ 0ℚ
+selfDifference = Q.solve-∀
+
+positiveRayMeet : (a c d : ℚ) → a ≡ c → a ≡ c - d →
+  E.eisenstein a 0ℚ ≡ E.eisenstein c d
+positiveRayMeet a c d p q =
+  P.ext p (sym (trans (sym (differenceReopens c d))
+    (trans (cong₂ _-_ (sym p) (sym q)) (selfDifference a))))
+
+positiveRayMeetSwapped : (a c d : ℚ) → a ≡ c - d → a ≡ c →
+  E.eisenstein a 0ℚ ≡ E.eisenstein c d
+positiveRayMeetSwapped a c d p q = positiveRayMeet a c d q p
+
+-- Actual analytic continuation and positive-ray crossing producer
+-- remain external to this algebraic seam.  Flow injectivity discharges
+-- the terminal initial-state equality once the meet is obtained.
+module InjectiveMeet {X : Set} (flow : X → E.Eisenstein)
+  (injective : ∀ x y → flow x ≡ flow y → x ≡ y) where
+
+  crossingForcesIdentity : (x y : X) (a c d : ℚ) →
+    flow x ≡ E.eisenstein a 0ℚ →
+    flow y ≡ E.eisenstein c d →
+    a ≡ c → a ≡ c - d → x ≡ y
+  crossingForcesIdentity x y a c d fx fy p q =
+    injective x y (trans fx (trans (positiveRayMeet a c d p q) (sym fy)))
