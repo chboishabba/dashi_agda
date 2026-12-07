@@ -1682,5 +1682,20 @@
     "attribution": "Johl Brown/DASHI source-specific weld; separate JMD/meta-introspector/donor; classical forest gauge and projection methods, original Wilson/Luscher/Balaban, BBLR separately credited",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P43": {
+    "entry": "cb965ad436271b7713f44d7fc03f3a2037498be7",
+    "proof": "Docs/physics/YMClayTerminalIntegratedDivergenceResponse20261207.md",
+    "regression": "scripts/check_ym_cycle_refresh_response.py",
+    "scriptBlob": "59a3ae35817f4ff33bf44466eb201c5e94473e5c",
+    "checks": 27645,
+    "priorOwner": "P42 canonical rooted forest/quotient refresh, gauge sector and pair angles retained",
+    "conditionalResponse": "actual original conditional likelihood r_R/r_W, independent-stratum annealed chi-square sum exp(192 t²||k||²)-1",
+    "integrated": "weighted divergence Bochner budget from original Hessian cap, retained and original periodic cube negative norm and integrated response for divergence marks",
+    "sameTransfer": "original stationary six-colour bridge negative norm <=12 B_pi, n-step covariance and physical low-band visibility bound",
+    "remainingB": "uniform physical invariant-sector representation/cost or actual joint cycle variance/connected rows or direct P45; selected actor and noncollapse separate",
+    "verification": "actual local finite controls passed, no continuous integration or independent proof/kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
