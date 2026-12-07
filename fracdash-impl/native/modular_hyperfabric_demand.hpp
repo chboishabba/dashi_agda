@@ -1,0 +1,72 @@
+// Johl Brown / DASHI. Demand-first lowering of the original CT recurrence.
+// Classical Cooley-Tukey and DAG memoization. No field or root authority here.
+#pragma once
+#include <cstdint>
+#include <cstddef>
+#include <map>
+#include <tuple>
+#include <vector>
+#include <stdexcept>
+#include <utility>
+#include <algorithm>
+#include <limits>
+namespace dashi::hyperfabric::demand {
+using Id=std::size_t;
+using Roots=std::vector<Id>;
+inline void need(bool x,const char* why){if(!x)throw std::runtime_error(why);}
+// One instance per immutable input chart, direction, field and builder.
+// All root IDs belong to the same append-only operation graph.
+class CT {
+ const unsigned order;const bool inverse;const std::vector<unsigned> shape;
+ unsigned size_=1;
+ std::map<std::pair<unsigned,unsigned>,Id> points;
+ std::map<std::tuple<unsigned,unsigned,Roots>,Id> rows;
+ template<class Split,class Mul,class Sum>
+ Id row(const Roots& x,unsigned step,unsigned k,Split& split,Mul& mul,Sum& sum){
+  unsigned n=unsigned(x.size());need(n&&n<=order&&order%n==0&&k<n,"row scope");
+  if(n==1)return x[0];
+  auto key=std::make_tuple(step,k,x);auto found=rows.find(key);if(found!=rows.end())return found->second;
+  unsigned a=split(n);Id out;
+  if(!a){Roots terms;for(unsigned j=0;j<n;++j)terms.push_back(mul(x[j],uint64_t(step)*j*k%order));out=sum(terms);}
+  else{need(a>1&&a<n&&n%a==0,"CT split");unsigned b=n/a,r=k%a,t=k/a;Roots column;
+   for(unsigned j=0;j<b;++j){Roots in;for(unsigned i=0;i<a;++i)in.push_back(x[j+b*i]);
+    column.push_back(mul(row(in,step*b%order,r,split,mul,sum),uint64_t(step)*r*j%order));}
+   out=row(column,step*a%order,t,split,mul,sum);}
+  rows.emplace(std::move(key),out);return out;
+ }
+ template<class Input,class Split,class Mul,class Sum>
+ Id point(unsigned stage,unsigned index,Input& input,Split& split,Mul& mul,Sum& sum){
+  auto key=std::make_pair(stage,index);auto it=points.find(key);if(it!=points.end())return it->second;Id out;
+  if(!stage)out=input(index);
+  else{unsigned stride=1;for(unsigned i=0;i+1<stage;++i)stride*=shape[i];
+   unsigned m=shape[stage-1],block=m*stride,base=index/block*block,s=index%stride,k=index/stride%m;
+   Roots x;for(unsigned j=0;j<m;++j)x.push_back(point(stage-1,base+s+j*stride,input,split,mul,sum));
+   unsigned step=order/m;if(inverse)step=(order-step)%order;out=row(x,step,k,split,mul,sum);}
+  points.emplace(key,out);return out;
+ }
+public:
+ CT(unsigned L,std::vector<unsigned> axes,bool inv):order(L),inverse(inv),shape(std::move(axes)){
+  need(L&&L<=4096,"phase order");for(unsigned m:shape){need(m&&L%m==0&&size_<=4096/m,"axis shape");size_*=m;}}
+ unsigned size()const{return size_;}
+ std::size_t rowEntries()const{return rows.size();}
+ template<class Input,class Split,class Mul,class Sum>
+ Id get(unsigned k,Input input,Split split,Mul mul,Sum sum){need(k<size_,"mode scope");return point(unsigned(shape.size()),k,input,split,mul,sum);}
+};
+// An append-only paid table. Caller supplies the immutable graph's topology
+// and authoritative cell evaluator; only actual previously unpaid ancestors
+// are evaluated. Values are published only after all requested cells pass.
+// This is an in-process cache, not a serialized certificate or foreign graph API.
+template<class Value> class Paid {
+ std::map<Id,Value> values;
+public:
+ std::size_t size()const{return values.size();}
+ template<class Children,class Eval>
+ std::pair<std::vector<Value>,std::size_t> read(Id graphSize,const Roots& roots,Children children,Eval eval){
+  need(!roots.empty(),"empty demand");std::vector<bool> live(graphSize);for(Id r:roots){need(r<graphSize,"root scope");if(!values.count(r))live[r]=true;}
+  for(Id i=graphSize;i-->0;)if(live[i])for(Id c:children(i)){need(c<i,"topological scope");if(!values.count(c))live[c]=true;}
+  std::map<Id,Value> staged;auto lookup=[&](Id i)->const Value&{auto s=staged.find(i);if(s!=staged.end())return s->second;auto p=values.find(i);need(p!=values.end(),"unpaid dependency");return p->second;};
+  for(Id i=0;i<graphSize;++i)if(live[i])staged.emplace(i,eval(i,lookup));
+  std::vector<Value> out;for(Id r:roots)out.push_back(lookup(r));auto n=staged.size();values.merge(staged);return {std::move(out),n};
+ }
+};
+} // namespace dashi::hyperfabric::demand
