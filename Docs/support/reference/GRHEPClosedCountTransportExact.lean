@@ -82,7 +82,9 @@ theorem closedCount_eq_window_regular (Z : ZeroConfig) {u : ℝ}
 -- Transfer a continuous two-sided budget at all regular heights to
 -- every closed height in its domain, by an explicit right gap.
 theorem closed_count_from_regular {Z : ZeroConfig} {a : ℝ}
-    (main err : ℝ → ℝ) (hm : Continuous main) (he : Continuous err)
+    (main err : ℝ → ℝ)
+    (hm : ∀ T, a ≤ T → ContinuousAt main T)
+    (he : ∀ T, a ≤ T → ContinuousAt err T)
     (h : ∀ u : ℝ, a ≤ u → (∀ r ∈ Z.carrier, |r.im| ≠ u) →
       |(Z.N (-u) u : ℝ)-main u| ≤ err u) :
     ∀ T : ℝ, a ≤ T → |closedCount Z T-main T| ≤ err T := by
@@ -113,7 +115,7 @@ theorem closed_count_from_regular {Z : ZeroConfig} {a : ℝ}
     simpa [closedCount,H] using H'
   have hf : Tendsto (fun n => |closedCount Z T-main (u n)|) atTop
       (𝓝 |closedCount Z T-main T|) :=
-    (tendsto_const_nhds.sub (hm.continuousAt.tendsto.comp hlim)).abs
-  exact le_of_tendsto_of_tendsto' hf (he.continuousAt.tendsto.comp hlim) hb
+    (tendsto_const_nhds.sub ((hm T hT).tendsto.comp hlim)).abs
+  exact le_of_tendsto_of_tendsto' hf ((he T hT).tendsto.comp hlim) hb
 
 end Dashi.GRHEPClosedCountTransportExact
