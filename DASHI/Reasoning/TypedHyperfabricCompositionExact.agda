@@ -9,7 +9,7 @@ import DASHI.Reasoning.TypedHyperfabricCore as H
 -- DOI 10.48550/arXiv.2309.17116. No learning/physical authority imported.
 -- Ports are additional hyperedges, not identification of source vertices.
 
-module _ {VL EL VR ER P : Set}
+module Composition {VL EL VR ER P : Set}
   (L : H.TypedHyperfabric VL EL)
   (R : H.TypedHyperfabric VR ER) where
 
@@ -27,7 +27,7 @@ module _ {VL EL VR ER P : Set}
 
   open Ports
 
-  module _ (C : Ports) where
+  module WithPorts (C : Ports) where
 
     V : Set
     V = VL ⊎ VR
