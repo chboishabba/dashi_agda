@@ -41,23 +41,23 @@ def fold_count(n,edges,cap=100000,boundary_width=6):
 
 
 
-def fold_acquire(n,edges,cap=100000,boundary_width=6):
+def fold_acquire(n,edges,cap=100000,boundary_width=6,algebra_cap=None):
     """Exact count-guided original witness reopening. One shared fold meter.
     Source chart construction and Python bit/linear-algebra costs are separate.
     """
     if not isinstance(cap,int) or cap<0:raise ValueError("invalid cap")
     edges=tuple(edges)
     cols,target,c,paths=cycle_source(n,edges,True)
-    R=tuple(range(len(edges)));work=0;calls=0;bits={}
+    R=tuple(range(len(edges)));work=0;algebra_work=0;calls=0;bits={}
     def query(R,t):
-        nonlocal work,calls
-        h,stats=normal_fold((),cols,t,0,R,boundary_width=boundary_width,work_cap=cap-work)
-        work+=stats['work'];calls+=1
+        nonlocal work,algebra_work,calls
+        h,stats=normal_fold((),cols,t,0,R,boundary_width=boundary_width,work_cap=cap-work,algebra_cap=None if algebra_cap is None else algebra_cap-algebra_work)
+        work+=stats['work'];algebra_work+=stats.get('algebra_work',0);calls+=1
         if h is None:return None
         assert h[1:]==(0,0)
         return h[0]
     count=query(R,target)
-    def result(status,**kw):return dict(status=status,work=work,calls=calls,**kw)
+    def result(status,**kw):return dict(status=status,work=work,algebra_work=algebra_work,calls=calls,**kw)
     if count is None:return result("UNKNOWN")
     if count==0:return result("EMPTY",count=0)
     original_count=count*3**c
@@ -96,7 +96,11 @@ def campaign():
     assert value==0
     assert fold_count(11,gm,cap=0)[0] is None
     assert fold_acquire(11,gm,cap=0)['status']=='UNKNOWN'
-    return dict(witness=witness,empty=empty,graphs=checked,vertex_points=points,GM=dict(count=value,**stats),refusal=1,status="PASS")
+    denied=fold_acquire(11,gm,algebra_cap=0)
+    assert denied['status']=='UNKNOWN' and denied['algebra_work']==0
+    paid=fold_acquire(11,gm,algebra_cap=10**9)
+    assert paid['status']=='EMPTY' and paid['algebra_work']>0
+    return dict(paid=paid,denied=denied,witness=witness,empty=empty,graphs=checked,vertex_points=points,GM=dict(count=value,**stats),refusal=1,status="PASS")
 
 
 if __name__=="__main__":print(campaign())
