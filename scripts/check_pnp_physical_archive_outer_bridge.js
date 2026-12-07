@@ -26,7 +26,7 @@ function compose(C,JP,S){
    default:return bad(s)
   }
  }
- return {entry:"base/"+C.entry,delta}
+ return {entry:"base/"+C.entry,delta,controlStates:C.controlStates&&JP.controlStates&&S.controlStates?[...C.controlStates.map(s=>"base/"+s),...JP.controlStates.map(s=>"outer/"+s),...S.controlStates.map(s=>"sel/"+s),"mark/start","mark/e","mark/b","mark/back"]:null}
 }
 // Each inspected cell has the same read symbol and original deterministic
 // identity self-loop. Logical cost remains k, not one; inspections charged.
