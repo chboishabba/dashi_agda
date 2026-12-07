@@ -97,6 +97,94 @@ function strictPC3(){
   ck(cnfSystem(3,[[1,2,3]],1).status==="UNKNOWN","conversion cap");
   return {cases,points,empty,noRefutation,unknown,retained,status:"PASS"};
  }
+
+ // Canonical quotient of F3[x] by x_i^3-x_i. For each coordinate
+ // the high-degree unsafe output monomials have unique preimages.
+ function normalize(p){let q=new Map();for(let [k,c] of p){let e=exp(k).map(v=>v===0?0:1+(v-1)%2),t=key(e),a=mod((q.get(t)||0)+c);if(a)q.set(t,a);else q.delete(t)}return q}
+ function reducedSaturate(n,F,B,cap){
+  ck(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(B)&&B>=0&&Number.isSafeInteger(cap)&&cap>=0,"parameters");
+  for(let p of F)ck([...p].every(([k,c])=>exp(k).length===n&&exp(k).every(v=>Number.isSafeInteger(v)&&v>=0)&&[1,2].includes(c)),"source");
+  let work=0,lines=[],basis=new Map(),unsafe=Array.from({length:n},()=>new Map()),queue=[],products=0,occ=0,peak=0;const stop={};
+  const pay=k=>{if(k>cap-work)throw stop;work+=k};
+  function row(rule,p,parents=[],extra=null){pay(1+p.size);ck(degree(p)<=B&&eq(p,normalize(p)),"canonical cap");let id=lines.length;lines.push({rule,p,parents,extra});occ+=p.size;peak=Math.max(peak,degree(p));return id}
+  function eliminate(id,b,k){let p=lines[id].p,q=lines[b].p,c=mod(-p.get(k)*q.get(k));pay(p.size+q.size);let j=row("scale",scale(q,c),[b],c);return row("add",add(p,lines[j].p),[id,j])}
+  function unsafeLead(p,i){let best=null;for(let k of p.keys())if(deg(k)===B&&exp(k)[i]<2&&(best===null||k<best))best=k;return best}
+  function feed(id,i){let a=id;while(lines[a].p.size){let p=lines[a].p;pay(1+p.size);let k=unsafeLead(p,i);
+    if(k===null){queue.push([i,a]);return}
+    let b=unsafe[i].get(k);if(b===undefined){unsafe[i].set(k,a);return}
+    a=eliminate(a,b,k);
+   }}
+  function insert(id){while(lines[id].p.size){let p=lines[id].p;pay(1+p.size);let k=lead(p),b=basis.get(k);
+    if(b!==undefined){id=eliminate(id,b,k);continue}
+    if(p.get(k)!==1)id=row("scale",scale(p,p.get(k)),[id],p.get(k));
+    basis.set(k,id);
+    if(k!==key(Array(n).fill(0)))for(let i=0;i<n;i++)feed(id,i);
+    return;
+   }}
+  function answer(){let id=basis.get(key(Array(n).fill(0)));return id===undefined?null:id}
+  function result(status,root=null){return {status,root,lines,basis:[...basis.values()],work,rank:basis.size,products,occ,peak}}
+  try{
+   for(let i=0;i<F.length;i++){pay(1+F[i].size);let p=normalize(F[i]);
+    // Admit only source axioms already strict-payable at B+1.
+    if(degree(F[i])<=B+1&&degree(p)<=B&&p.size){insert(row("qax",p,[],i));if(answer()!==null)return result("EMPTY",answer())}}
+   for(let j=0;j<queue.length;j++){let [i,id]=queue[j],p=lines[id].p;pay(1+p.size);products++;
+    let q=normalize(mul(p,i));ck(degree(q)<=B,"unsafe coordinate");insert(row("qmul",q,[id],i));if(answer()!==null)return result("EMPTY",answer())}
+   return result("NO_REFUTATION_AT_CAP");
+  }catch(e){if(e!==stop)throw e;return result("UNKNOWN")}
+ }
+ // Independent replay of quotient rows and the strict B+1 payment
+ // for every qax and qmul. For a closed-space result use a separate
+ // unsafe-coordinate elimination for each variable on the retained basis.
+ function replayReduced(n,F,B,r){
+  let L=r.lines;
+  function payNormal(raw,want){
+   ck(degree(raw)<=B+1,"strict source degree");let p=new Map(raw);
+   // Replace one exponent >=3 by e-2, using a scalar monomial
+   // multiple of the exact field axiom. Intermediate degrees fall.
+   for(let [k,c] of [...raw]){
+    // Current coefficient may differ after previous terms reduce into it.
+    let e=exp(k);if(e.every(v=>v<=2))continue;
+    while(e.some(v=>v>=3)){
+     let i=e.findIndex(v=>v>=3),a=e.slice();a[i]-=3;
+     let h=field(n,i);for(let j=0;j<n;j++)for(let z=0;z<a[j];z++)h=mul(h,j);
+     let t=key(e),co=p.get(t)||0;if(co)p=add(p,h,-co);
+     ck(degree(h)<=B+1&&degree(p)<=B+1,"strict Frobenius debt");
+     e[i]-=2;
+    }
+   }
+   ck(eq(p,want),"strict correction result")
+  }
+  for(let i=0;i<L.length;i++){let a=L[i];ck(a.parents.every(j=>Number.isInteger(j)&&j>=0&&j<i),"parent order");let p;
+   switch(a.rule){case"qax":p=normalize(F[a.extra]);payNormal(F[a.extra],p);break;
+    case"qmul":{let raw=mul(L[a.parents[0]].p,a.extra);p=normalize(raw);payNormal(raw,p);break}
+    case"scale":p=scale(L[a.parents[0]].p,a.extra);break;
+    case"add":p=add(L[a.parents[0]].p,L[a.parents[1]].p);break;
+    default:throw Error("quotient rule")}
+   ck(p&&eq(a.p,p)&&degree(p)<=B&&eq(p,normalize(p)),"literal quotient replay");
+  }
+  if(r.status==="EMPTY")ck(eq(L[r.root].p,mono(Array(n).fill(0))),"unit root");
+  if(r.status==="NO_REFUTATION_AT_CAP"){
+   let rows=r.basis.map(i=>L[i].p),pv=new Map(rows.map(p=>[lead(p),p]));
+   ck(pv.size===rows.length&&rows.every(p=>p.get(lead(p))===1),"echelon");
+   function contains(p){while(p.size){let k=lead(p),q=pv.get(k);if(!q)return false;p=add(p,q,-p.get(k))}return true}
+   for(let p of F)if(degree(p)<=B+1&&degree(normalize(p))<=B)ck(contains(normalize(p)),"quotient axiom closure");
+   for(let i=0;i<n;i++){let high=new Map();for(let p of rows){
+     let q=p;while(q.size){
+      let k=[...q.keys()].filter(k=>deg(k)===B&&exp(k)[i]<2).sort()[0];
+      if(k===undefined){ck(contains(normalize(mul(q,i))),"quotient multiplier closure");break}
+      let a=high.get(k);if(!a){high.set(k,q);break}q=add(q,a,-q.get(k)*a.get(k));
+     }
+    }}
+   ck(!contains(mono(Array(n).fill(0))),"no quotient unit");
+  }return true
+ }
+ function reducedCampaign(){
+  let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]),myc=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])];
+  let F=graph(11,myc),out=[];
+  for(let B of [2,3]){let r=reducedSaturate(11,F,B,10000000),t=trim(r);replayReduced(11,F,B,t);out.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:t.lines.length,occ:r.occ,retainedOccurrences:t.retainedOccurrences,products:r.products})}
+  let f=add(mono([2]),mono([0])),G=[f,field(1,0)],a=reducedSaturate(1,G,2,100000);ck(a.status==="EMPTY","sharp quotient refutation");replayReduced(1,G,2,trim(a));
+  return {cases:out,sharpBoundary:a.status,status:"PASS"};
+ }
  function campaign(){
   let cases=[],checks=0;function run(name,n,F,B,cap=3000000){let r=saturate(n,F,B,cap);replay(n,F,B,r);let t=trim(r);replay(n,F,B,t);checks++;cases.push({name,n,B,status:r.status,rank:r.rank,lines:r.lines.length,work:r.work,products:r.products,occ:r.occ,retained:t.lines.length,retainedOccurrences:t.retainedOccurrences});return r}
   let f=add(mono([2]),mono([0])),F=[f,field(1,0)];ck(run("Frobenius boundary",1,F,2).status==="NO_REFUTATION_AT_CAP");ck(run("Frobenius boundary",1,F,3).status==="EMPTY");
@@ -111,6 +199,6 @@ function strictPC3(){
   ck(run("budget",4,graph(4,k4),4,1).status==="UNKNOWN");
   return {cases,checks,status:"PASS"}
  }
- return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign};
+ return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign,reducedSaturate,replayReduced,reducedCampaign};
 }
-if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify({graph:module.exports.campaign(),cnf:module.exports.cnfCampaign(require("./check_pnp_mixed_source_certificate_20261129.js"))},null,2));}
+if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify({graph:module.exports.campaign(),cnf:module.exports.cnfCampaign(require("./check_pnp_mixed_source_certificate_20261129.js")),reduced:module.exports.reducedCampaign()},null,2));}
