@@ -194,7 +194,17 @@ function motifs(){
     if(q.N){N+=q.N;if(!word){word=q.word.slice();word.splice(i,0,v)}if(goal==="witness")break}
    }return publish({N,word})
   }
-  return solve
+  return function rootSolve(input,n){
+   // Only the homogeneous root has this symmetry. Restrict one
+   // actual sign, then double the count, not an arbitrary residual.
+   if(n===0||!input.length)return solve(input,n);
+   const degree=Array(n).fill(0);pay(1+n);
+   for(let [a,f] of input){ck(f===1,"homogeneous root");pay(1+a.length);for(let [i] of a)degree[i]++}
+   let i=0;for(let j=1;j<n;j++)if(degree[j]>degree[i])i=j;
+   let q=solve(restrict(input.map(([a,f])=>({a,f})),i,1),n-1);
+   if(!q.N)return q;let word=q.word.slice();word.splice(i,0,1);pay(1+n);
+   return {N:goal==="count"?2n*q.N:1n,word}
+  }
  }
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
@@ -477,13 +487,13 @@ function motifs(){
  }
 
  function situatedCampaign(V){
-  let caps={cells:200000,algebra:100000000,work:40000000},cases=0,points=0,oldStates=0,newStates=0,oldWork=0,newWork=0,hits=0,splits=0,forced=0;
+  let caps={cells:200000,algebra:100000000,work:40000000},cases=0,points=0,oldStates=0,newStates=0,oldWork=0,newWork=0,hits=0,splits=0,forced=0,binary=0,witnessStates=0,witnessWork=0;
   function compare(H,m,N){
    let a=fullSupportPrimal(H,m,{...caps,keyMode:"consumer"}),b=fullSupportPrimal(H,m,{...caps,keyMode:"situated"});
    ck(a.status!=="UNKNOWN"&&b.status!=="UNKNOWN"&&BigInt(a.count)===N&&BigInt(b.count)===N,"situated parity "+JSON.stringify({H,m,a,b}));
    let w=fullSupportPrimal(H,m,{...caps,keyMode:"situated",goal:"witness",binaryKernel:V});
    ck(w.status===(N?"WITNESS":"EMPTY")&&(!N||w.count===undefined),"situated witness");
-   cases++;oldStates+=a.states;newStates+=b.states;oldWork+=a.work;newWork+=b.work;hits+=b.situated.hits;splits+=b.situated.splits;forced+=b.situated.forced;
+   cases++;oldStates+=a.states;newStates+=b.states;oldWork+=a.work;newWork+=b.work;hits+=b.situated.hits;splits+=b.situated.splits;forced+=b.situated.forced;binary+=w.situated.binary;witnessStates+=w.states;witnessWork+=w.work;
    return [a,b,w]
   }
   let seed=369103,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
@@ -505,10 +515,10 @@ function motifs(){
    let m=3*k+1,H=Array.from({length:k},(_,i)=>Array.from({length:m},(_,j)=>j===i?2:j===k+2*i||j===k+2*i+1||j===m-1?1:0));
    let b=fullSupportPrimal(H,m,{...caps,keyMode:"situated"});ck(b.count===String(2n*3n**BigInt(k)),"hub count");
    let a=fullSupportPrimal(H,m,{...caps,keyMode:"consumer"});ck(a.status==="UNKNOWN"||a.count===b.count,"hub comparison");
-   family.push({k,old:{status:a.status,states:a.states,work:a.work},situated:{states:b.states,work:b.work,algebra:b.algebra,...b.situated}})
+   let w=fullSupportPrimal(H,m,{...caps,keyMode:'situated',goal:'witness',binaryKernel:V});ck(w.status==='WITNESS'&&w.situated.binary===1,'hub SCC route');family.push({k,old:{status:a.status,states:a.states,work:a.work},situated:{states:b.states,work:b.work,algebra:b.algebra,...b.situated},witness:{states:w.states,work:w.work,binary:w.situated.binary}})
   }
   let q=fullSupportPrimal([[1,1,1]],3,{...caps,keyMode:"situated",work:0});ck(q.status==="UNKNOWN","cap");
-  return {cases,points,oldStates,newStates,oldWork,newWork,hits,splits,forced,family,status:"PASS"}
+  return {cases,points,oldStates,newStates,oldWork,newWork,hits,splits,forced,binary,witnessStates,witnessWork,family,status:"PASS"}
  }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
