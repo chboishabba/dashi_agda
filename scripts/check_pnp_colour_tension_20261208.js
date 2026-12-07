@@ -71,6 +71,45 @@ function tension(){
    let p=new Map([[key(zero),2]]);for(let i=0;i<d;i++)if(a[i]){p.set(mono(i,2),1);for(let j=i+1;j<d;j++)if(a[j]){let e=zero.slice();e[i]=e[j]=1;p.set(key(e),mod(2*a[i]*a[j]))}}F.push(p)
   }return F
  }
+
+ // Literal proof transport. Each source variable has a homogeneous
+ // linear image, so one strict mulX becomes a sum of strict mulX rows.
+ // All mapped source axioms are either exact edge axioms or linear
+ // combinations of cubic field axioms (characteristic three).
+ function transport(A,T,B,proof,direction){
+  const d=T.tree.length;ck(d>0&&proof.status==="EMPTY","refutation transport");
+  const treeToVertex=direction==="tree-to-vertex";ck(treeToVertex||direction==="vertex-to-tree","direction");
+  const ns=treeToVertex?d:T.n,nt=treeToVertex?T.n:d,Fs=treeToVertex?treeSystem(T):A.graph(T.n,T.E),Ft=treeToVertex?A.graph(T.n,T.E):treeSystem(T);
+  A.replay(ns,Fs,B,proof);
+  const index=new Map(T.tree.map((e,j)=>[e,j])),linear=treeToVertex?T.tree.map(e=>{let [u,v]=T.E[e];return [[v,1],[u,2]]}):T.P.map(p=>[...p].map(([i,s])=>[index.get(i),mod(s)]));
+  const exp=k=>k.split(",").map(Number),key=e=>e.join(","),zero=Array(nt).fill(0).join(","),deg=p=>[...p.keys()].reduce((a,k)=>Math.max(a,exp(k).reduce((x,y)=>x+y,0)),0);
+  function add(p,q,c=1){let z=new Map(p);for(let [k,a] of q){let v=mod((z.get(k)||0)+c*a);if(v)z.set(k,v);else z.delete(k)}return z}
+  const scale=(p,c)=>add(new Map(),p,c);
+  function mul(p,i){return new Map([...p].map(([k,a])=>{let e=exp(k);e[i]++;return [key(e),a]}))}
+  function lm(p,L){let q=new Map();for(let [j,c] of L)q=add(q,mul(p,j),c);return q}
+  function subst(p){let q=new Map();for(let [k,a] of p){let z=new Map([[zero,a]]),e=exp(k);for(let i=0;i<ns;i++)for(let j=0;j<e[i];j++)z=lm(z,linear[i]);q=add(q,z)}return q}
+  const lines=[],ids=[],ax=new Map();let peak=0;
+  function row(rule,p,parents=[],extra=null){ck(deg(p)<=B,"transport strict degree");peak=Math.max(peak,deg(p));let i=lines.length;lines.push({rule,p,parents,extra});return i}
+  function axiom(i){if(!ax.has(i))ax.set(i,row("ax",Ft[i],[],i));return ax.get(i)}
+  const sm=(i,c)=>c===1?i:row("scale",scale(lines[i].p,c),[i],c);
+  const plus=(i,j)=>row("add",add(lines[i].p,lines[j].p),[i,j]);
+  function sum(rows,fallback){if(!rows.length)return sm(fallback,0);return rows.slice(1).reduce(plus,rows[0])}
+  for(let i=0;i<proof.lines.length;i++){
+   let p=proof.lines[i],j;
+   if(p.rule==="ax"){
+    let a=p.extra,k=treeToVertex?d:T.n,k2=treeToVertex?T.n:d;
+    if(a>=k)j=axiom(k2+a-k);
+    else j=sum(linear[a].map(([v,c])=>sm(axiom(v),c)),axiom(0));
+   }else if(p.rule==="scale")j=sm(ids[p.parents[0]],p.extra);
+   else if(p.rule==="add")j=plus(ids[p.parents[0]],ids[p.parents[1]]);
+   else if(p.rule==="mul"){
+    let h=ids[p.parents[0]];j=sum(linear[p.extra].map(([v,c])=>sm(row("mul",mul(lines[h].p,v),[h],v),c)),h);
+   }else throw Error("unexpected proof rule");
+   let want=subst(p.p),got=lines[j].p;ck(want.size===got.size&&[...want].every(([k,v])=>got.get(k)===v),"literal polynomial substitution");ids.push(j)
+  }
+  const result={status:"EMPTY",root:ids[proof.root],lines,basis:[],peak,occ:lines.reduce((a,l)=>a+l.p.size,0)};
+  A.replay(nt,Ft,B,result);let trim=A.trim(result);A.replay(nt,Ft,B,trim);return {sourceLines:proof.lines.length,transportedLines:lines.length,retainedLines:trim.lines.length,retainedOccurrences:trim.retainedOccurrences,peak}
+ }
  function campaign(A){
   let graphs=0,points=0,reopens=0,dpChecks=0,rankChecks=0,dualChecks=0;
   for(let n=1;n<=5;n++){let pairs=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)pairs.push([u,v]);
@@ -82,11 +121,11 @@ function tension(){
   let grid=[];for(let i=0;i<27;i++)for(let j=0;j<3;j++)if(Math.floor(i/3**j)%3<2)grid.push([i,i+3**j]);
   let G=chart(27,grid),x=Array.from({length:27},(_,i)=>mod(i%3+Math.floor(i/3)%3+Math.floor(i/9)));ck(G.valid(x)&&G.consistent(G.diff(x)),"original 27 grid colouring");
   let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]),gm=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])],T=chart(11,gm),res=count(T,3000000,"tree");ck(res.status==="EMPTY","GM");
-  const rows=[];for(let B of [2,3,4]){let F=treeSystem(T),r=A.saturate(T.tree.length,F,B,5000000);A.replay(T.tree.length,F,B,A.trim(r));rows.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:A.trim(r).lines.length})}
+  const rows=[];let treeProof;for(let B of [2,3,4]){let F=treeSystem(T),r=A.saturate(T.tree.length,F,B,5000000);A.replay(T.tree.length,F,B,A.trim(r));rows.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:A.trim(r).lines.length});if(r.status==="EMPTY")treeProof=A.trim(r)}
   ck(rows[1].status==="NO_REFUTATION_AT_CAP"&&rows[2].status==="EMPTY","strict degree invariance");
-  let dual=dualCount(T,5000000);ck(dual.status==="COUNT"&&dual.count==="0","GM dual exact");ck(count(T,0).status==="UNKNOWN"&&dualCount(T,0).status==="UNKNOWN","cap");
-  return {graphs,points,reopens,dpChecks,dualChecks,rankChecks,grid:{vertices:27,edges:grid.length,cycleRank:G.chords.length},GM:{tree:res,rows,dual},status:"PASS"};
+  let original=A.trim(A.saturate(T.n,A.graph(T.n,T.E),4,3000000)),transported={toVertex:transport(A,T,4,treeProof,"tree-to-vertex"),toTree:transport(A,T,4,original,"vertex-to-tree")};let dual=dualCount(T,5000000);ck(dual.status==="COUNT"&&dual.count==="0","GM dual exact");ck(count(T,0).status==="UNKNOWN"&&dualCount(T,0).status==="UNKNOWN","cap");
+  return {graphs,points,reopens,dpChecks,dualChecks,rankChecks,grid:{vertices:27,edges:grid.length,cycleRank:G.chords.length},GM:{tree:res,rows,dual,transported},status:"PASS"};
  }
- return {chart,count,dualCount,treeSystem,campaign};
+ return {chart,count,dualCount,treeSystem,transport,campaign};
 }
 if(typeof module!=="undefined"){module.exports=tension();if(require.main===module)console.log(JSON.stringify(module.exports.campaign(require('./check_pnp_strict_pc3_echelon_20261208.js')),null,2));}
