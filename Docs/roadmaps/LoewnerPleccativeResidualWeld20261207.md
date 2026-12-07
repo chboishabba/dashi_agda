@@ -2934,3 +2934,227 @@ At N=16384, two 45-note banks need 91 equal-width values rather
 than 8193 magnitude bins (90.03x smaller transfer target, not
 measured speed). No GPU producer or physical calibration claim.
 Formal/native acceptance unpaid. No CI or Clay closure claim.
+
+
+## V. Constructive precision, bounded-row ambiguity, robust acquisition and supervised consumer
+
+Starting verified #1582 c54f373a (includes U acoustic source lane),
+#1580 07cda3bb, #1576 723c632e, #1579 2d9eaef1, #1291 e637a9a2;
+all reported mergeable. dashiCORE #5 c81d24ed also reported
+mergeable; preserve U's independent acoustic and native acceptance
+gates. Original cost owners CostedMixedConsumerClosingObservationSearchBidiExact
+and LeastCostConsumerClosingExperimentBidiExact distinguish
+consumer closure from cost; AcousticSourceEnvelope.lean already
+owns endpoint overlap and report widening. No duplication of
+exact ConsumerSufficient as a numerical-tolerance assertion.
+Classical Rouche, inverse derivative bounds, interval propagation,
+finite decision-tree optimization and Theodosiadis retain credit.
+
+### V1. Arbitrary-precision inverse proposal and certificate repair
+
+Original T2 used normup default 64 bits for residual, disk and
+Taylor-tail evaluation, despite arbitrary coefficient precision.
+This imposed a nonvanishing certificate floor. Commit 92c880c8
+changes all three normup calls to A.bits. New
+scripts/check_loewner_constructive_consumer.py at bcd9b44e uses
+original Arithmetic, chart_coefficients and certify. Dyadic
+Newton evaluates polynomial and derivative by outward-rounded
+center operations (proposal only), line-searches for a strictly
+smaller polynomial residual inside the disk; independent original
+Rouche certificate remains the sole acceptance. It can use a
+prior seed, try smaller output radii, or enumerate a finite
+dyadic proposal grid. No float proposal required.
+
+Constructive completeness for exact interior point w: let z=g(w).
+Since h'(z)!=0, choose a positive e<=declared tolerance with
+a disk strictly inside D and m_R e-H_R e²/2>0. Rational centers
+arbitrarily close to z satisfy the strict residual condition by
+continuity. The original series tail tends to zero at each such
+center, and for fixed degree its coefficient enclosure converges
+with arithmetic precision. Thus choose degree N, precision bits,
+dyadic grid level and radius e=tolerance/2^j with positive
+certificate. A fair enumeration of all finite combinations of
+these parameters eventually includes such a certificate. This
+is an existence/termination proof for an unbounded fair schedule,
+not a runtime or rate bound for the implemented finite stage
+policy. For uncertain target balls it applies only when a
+positive-margin certificate of the requested size exists; a
+wide ball may not admit such a radius. Finite budget exhaustion
+retains unknown, not outside. High-degree algebraic input
+performance and a complete general constructive-real oracle
+remain independent.
+
+### V2. Uniform normalized whole-history uncertainty
+
+Let a T2 certificate enclose every inverse of the chart ball
+W=B(w0,delta) in a physical disk of radius R<1 about zero.
+For each w in W and 0<r<=1, stationary radial contraction
+g(rw) stays within |z|<=R, because physical radius decreases
+along the original flow. For any w,v in W and every point
+u on their straight segment, u is also in W, so g(ru) lies
+in the same disk. The derivative of g there has norm at most
+1/m_R, where m_R=(1-R)/(1+R)^3, by T2's lower h' estimate.
+Integrate the inverse derivative along the chart segment:
+  |g(rw)-g(rv)| <= r |w-v|/m_R.
+The original Cartesian directional observer has Lipschitz
+constant <=4 (H), hence the diameter of all normalized
+observations C(g(rw))/r, uniformly in 0<r<=1, is <=8 delta/m_R.
+Any consumer Lipschitz in this uniform history metric with
+known constant L has diameter <=8 L delta/m_R. This is a
+consumer tolerance certificate, NOT exact equality of histories
+or a universal bound for arbitrary discontinuous consumers.
+Actual normalized_history_diameter uses the trusted positive
+certificate. For individual physical observations the original
+max readout C(a,b) is 2-Lipschitz in coefficient sup norm.
+The new directional_interval computes a=x+y/sqrt(3), b=2y/sqrt(3)
+from a certified Cartesian inverse ball using rational integer
+sqrt bounds; includes coordinate conversion, inverse radius,
+max-readout and declared report noise. action_from_chart_balls
+scales each uncertainty ball by the actual contraction, invokes
+the original inverse certificate and returns a scalar report
+interval for each candidate. Uncertified actions are unavailable.
+
+### V3. Exact minimax acquisition within declared finite report model
+
+For each candidate i retain an outer interval enclosing its
+selected scalar consumer. For each one-use action a declare
+positive rational cost c_a and a closed interval J_(a,i) of
+possible scalar reports (already widened for measurement noise).
+For report y retain every i with y in J_(a,i). All distinct
+nonempty compatibility subsets are exactly represented by the
+finite set of interval endpoints and a rational midpoint
+between each consecutive pair. Endpoint overlaps retained.
+The actual consumer closes only if the hull of its retained
+intervals has width <= declared tolerance.
+
+With retained candidate set S and unused action set A, define
+F(S,A)=0 when closed, otherwise
+  min_(a in A) [c_a + max_(nonempty compatible S') F(S',A-{a})],
+with impossible leaves infinite. Induct on |A|: every finite
+adaptive decision tree starts with one action, an adversarial
+report chooses one of these exact compatibility subsets, and
+every child must close; conversely use the minimizing action
+and its child trees. If one outcome retains all S, that action
+cannot improve the worst-case optimum, because its worst
+case has cost c_a plus the optimum without it, and c_a>0.
+Thus skipping such actions is sound in this DECLARED model.
+The actual planner memoizes this recurrence and emits selected
+action/branch tree, or None when no finite policy closes.
+No assertion that arbitrary per-action interval combinations
+are physically jointly realizable. Model is conservative,
+not a universal optimal acquisition theorem for continuous
+or correlated outcomes, adaptive precision, acoustic source
+models or exact point identification. No repeat/correlation
+costs supplied by user; one-use action and worst-case scalar
+hull tolerance are explicit diagnostic modeling decisions.
+
+Actual replay: four inverse certificates radius <=2^-100
+(three known one-driver physical preimages and one unequal
+non-antipodal two-driver chart target), one uncertainty ball,
+one wide-ball refusal, four finite cost/overlap controls.
+Four original directional report intervals across two chart
+candidate balls and two contractions for unequal drivers;
+selected cheaper cost 1 action, versus cost 2 alternative.
+Consumer was chart imaginary coordinate, tolerance 2^-40,
+diagnostic report noise 2^-30. The initial high-precision
+Newton implementation exceeded local timeout; four-step
+continuation and exact residual stopping repaired replay.
+Final local execution 7.41 s. New executed checker blob
+2eb5943dfcfb044535ebd326432ac464668f82aa matches repository.
+Local dependency used copied fetched original arithmetic,
+coefficient recurrence and patched certificate with rational-only
+replacements for algebraic helper functions; no full algebraic
+phase dependency replay this turn. Thus the new exact checker
+was actually executed on these rational fixtures, but full
+repository-stack execution is still an acceptance gate.
+
+### V4. Eliminate some exact initial-wall ambiguity by rank-one bounds
+
+Given certified lower/upper row sets Lx⊆actual_x⊆Ux and Ly⊆actual_y⊆Uy,
+a lower rank-two set already yields T4 distinct-state rigidity.
+If Ux,Uy both rank one and both lower sets nonempty, choose a
+base row a from Ux and b from Uy. Every actual nonzero output
+has scalar magnitude the absolute value of its base analytic
+function and a sign-dependent label. Test analytic identities
+a(u)=±b(v) using existing ChartOracle. Any equal history
+forces one such identity (by analyticity and a nonzero
+open interval), so both exact refusals imply distinct.
+If one identity holds, sign occurrence must be shared.
+Its actual sign set contains the union of lower sign sets
+and is contained in the intersection of upper sign sets.
+If every sign in the intersection has equal labels, entire
+histories agree by continuity even when the original row
+bounds differ. A label mismatch on a mandatory sign proves
+distinct, since the opposite identity cannot also hold on
+a nonzero history. A mismatch only on a possible sign
+retains unknown. Both upper sets empty certifies invisibility;
+one upper empty and other lower nonempty certifies distinction.
+No exact event radius needed in these cases. Upper rank two,
+empty uncertain lower bounds and unresolved labels still
+may require refinement/refusal; this does not decide all
+initial-wall cases. scripts/check_loewner_bounded_rows.py
+at 32e65973 executed eight incomplete-row set controls.
+b1fa3302 wires it into original decide_chart, preserving
+previous equal rank-one receipt in exact-set case.
+Full algebraic chart-history regression after integration
+was not executed this turn.
+
+### V5. Worker supervision and formal seams
+
+scripts/check_loewner_supervised.py at 687db848 provides
+explicit typed dispatch for refined inverse, chart-history,
+physical-history and cost-plan. Physical dispatch validates
+original driver and state admissions before constructing factors.
+Spawned POSIX worker sets RLIMIT_AS and CPU time, starts own
+session, writes a size-bounded atomic result file. Parent
+joins with remaining wall budget, terminates process group
+when leader is alive and escalates to kill with bounded joins.
+Unexpected exits, invalid input, memory or result limits
+return invalid/unknown, never guessed closure. No pipe
+read blocking on a partially transferred large result.
+Trusted internal Python values only; pickle not an untrusted
+input protocol. Per-process address-space limit, not aggregate
+cgroup RAM cap; cannot guarantee descendant containment if
+a process escapes the group or leader exits early, nor kill
+a process stuck uninterruptibly in kernel. Startup serialization
+and parent work not hard bounded by worker limits.
+Actual local 8 normal/memory/wall/receipt/crash/invalid and
+cost-plan controls passed in 7.01 s. Full chart/physical
+history dispatch acceptance remains outstanding.
+
+proofs/lean/LoewnerConstructiveConsumer.lean at 6caf9a42
+writes actual comparison-free directional readA/readB,
+max_error and directional_error, admitted report error,
+report_open_cell (membership constant between endpoints),
+hull_closes and normalized_bound algebraic proof seams.
+These are source-written; no Lean/Agda compiler in container.
+The full inverse derivative and complex analytic proofs
+are not supplied by these scalar lemmas.
+
+### V6. Original chordal source and whole-system ledger
+
+Rechecked publisher Theodosiadis DOI
+10.1007/s40315-024-00567-y, Theorem 7, Propositions
+16, 21, 23 and §4.2. The original source already establishes
+all four global image geometries: complex conjugate pair
+-> complement of spiral slits; simple real roots -> rotated
+upper half-plane minus segments from zero; double root ->
+translated half-plane minus horizontal half-lines; triple
+root -> plane minus horizontal half-lines. The remaining
+task is actual source proof transport and coefficient/
+normalization correspondence with our K'=Q/P and backward
+autonomous time, not discovery of those classical image
+theorems. Existing H-K partial-fraction and germ owners
+retained, no new chordal kernel or general global inverse
+claimed here.
+
+Independent music acoustic U lane, E8 rank-minimality
+formal proof, mixed Fourier and voice-leading kernel runs,
+native Fourier and audio acceptance remain outstanding.
+No CI, GPU, Cargo, Lean or Agda run; no sibling branch
+modifications this tranche. Next P0: full exact dependency
+replay and adversarial history worker acceptance, fair
+precision schedule with resource receipts, further initial
+wall case and general uncertainty action/cost integration,
+original chordal image proof transport, analytic and
+finite/music/E8 kernel and native acceptance.
