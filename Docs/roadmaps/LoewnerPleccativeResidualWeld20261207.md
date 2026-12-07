@@ -418,3 +418,106 @@ Do not replace these with more abstract factorization wrappers.
 E8 compatible-actor and polarization results remain the distinct
 consumer-selected branch; no same-object continuous/lattice promotion.
 No CI or ESD changes.
+
+
+## G. Canonical projection pi, constructive real observer, four-time bound
+
+The user's pi is the projection X->Y, not necessarily the circle
+constant. Canonical owner ConsumerDescentMinimalObserverExact:
+ConsumerSufficient pi q = Observer.Refines q pi, i.e. kernel(pi)
+contained in kernel(q). FactorsThrough pi q is the original
+FactorizedRefinement q pi with explicit decoder. On a sectioned
+projection sectionedDescentIffConsumerSufficient constructs both
+directions; otherwise do not assume a total decoder on uninhabited
+or unreachable codes. ConsumerFibreRepairExact forces distinction
+of every relevant collision; canonicalConsumerObserverIsLeast
+is information-order minimality, not minimal runtime or storage.
+For an admitted consumer family, keep the intersection of kernels.
+ConsumerProjectionSufficiency separately distinguishes normalized
+mass retention from dynamic safety; AdmissibleConsumerMDLHyperfabricExact
+ranks costs only after consumer adequacy.
+
+### Comparison-free real extension, actual source
+
+For the original Eisenstein coefficient pair (a,b), the sorting
+definition is identically
+ C(a,b)=(max(a,b)-max(b,0), max(a,b)-max(a,0))
+       = ((a+|a-b|-|b|)/2, (b+|a-b|-|a|)/2).
+This holds in all six weak order chambers, including ties.
+No decidable total order on arbitrary Bishop reals is needed.
+The even part of C is (C(x)+C(-x))/2, and the odd part is exactly x/2.
+Hence C(x)-C(-x)=x directly by absolute-value evenness and ring algebra.
+The max formula gives global 2-Lipschitz in coefficient sup norm
+because each maximum is 1-Lipschitz. It is a continuous extension of
+the rational observer, not a new directional algebra.
+
+New LoewnerBishopDirectionalObserverExact.agda directly uses the
+original BishopConstructiveRealBridgeExact, vendored RealProperties,
+and AbelBishopLogQuadraticHalfCoefficientExact.bishopHalf. It constructs
+the comparison-free observer, setoid congruence, antipodal exact recovery
+and paired separation using the actual real ring solver and abs-even law.
+Source-written, kernel pending. Rational-to-real parity and Lipschitz
+proofs are mathematical here; their Bishop order/embedding proof bodies
+remain outstanding. Coefficients are Eisenstein, not Cartesian complex.
+Local independent integer reference executed 4225 sorting parity and
+antipodal states, 1185921 exact Lipschitz pairs PASS. Committed equivalent
+script check_loewner_bishop_directional_observer.py; remote blob was not
+executed from checkout. Agda executable absent.
+
+### Observer choice and improved finite physical observation count
+
+On the co-rotating analytic chart, define C_h(x)=C(h(x)).
+Then for H=pi/|a|, rho=exp(-BH), exact chart conjugacy and homogeneity
+give rho^-1 C_h(Phi_H(x))=C(-h(x)).
+Therefore h(x)=C_h(x)-rho^-1 C_h(Phi_H(x)).
+Two actual chart-adapted queries suffice on the admitted chart image.
+This does NOT mean h can be applied to already-collapsed C(x).
+The chart evaluation is a distinct input-side observation operation.
+
+For unmodified PHYSICAL C, improve the previous 24-sample compact
+upper bound to FOUR. Use t_k=nT+kT/4 (k=0,1,2,3), T=2pi/|a|.
+In linearized w coordinates normalized physical states
+F_k(w)=rho_k^-1 h^-1(rho_k R_k w) converge in C^1 to rotations R_k
+on a closed disk containing h(K). For sign(a)=-1 the rotation order
+is reversed, with no change in argument.
+Let delta bound derivative error. F_k(0)=0 gives point error <=delta|w|.
+For far pairs |w-v|>=epsilon M, M=max(|w|,|v|), equality of the k=0,2
+readouts would force |w-v|<=4L delta M by exact antipodal recovery,
+where L is the Euclidean Lipschitz constant of C.
+For near pairs |w-v|<epsilon M choose w of modulus M. The two opposed
+pairs have first directions separated by pi/2; the six chamber walls
+are spaced pi/3, so at least one opposed pair has both ideal
+rotations of w at angular distance >=pi/12 from their chamber walls.
+Choose universal epsilon,delta small enough that both F_k of the
+entire joining segment remain in their respective chambers.
+On those chambers C is linear, say A and A' for the opposite
+rotations. The difference of the ideal two readouts is R_k w
+by original antipodal identity; thus the difference of actual
+readout differences on w,v is within (||A||+||A'||)*delta*|w-v|
+of R_k(w-v). For sufficiently small delta this cannot vanish.
+Both cases yield a positive uniform lower Lipschitz constant for
+the normalized four-readout vector in chart coordinates. The upper
+bound follows from Lipschitz C and bounded derivative. Hence the
+four-time profile is separating on any compact K for sufficiently
+late common n, with inverse on its image. Four is a sufficient upper
+bound, not proven minimal. Noise scaling remains exp(B t_k).
+This proof supersedes the 24-observation bound, not the non-descent
+classification. It does not pay a=0 full-history observability.
+
+### Existing analytic owners recovered (not new replacement infrastructure)
+
+AbelBishopInverseKoenigsRemainderFactorExact provides original
+scaled orbit defect factor and complex multiply-difference.
+AbelBishopInverseKoenigsSchroederLimitExact transports the actual
+convergent trajectories to Schroeder equality by componentwise
+Bishop convergence and uniqueness. Its premise is convergence,
+not an unconditional local analytic inverse theorem.
+AbelBishopLogQuadraticHalfCoefficientExact is directly imported now.
+JInvariantEisensteinBishopSetoidExtractionExact supplies setoid-aware
+real/complex extraction to Lean targets; not a proof of Loewner.
+Next actual source payments: rational observer embedding parity,
+Lipschitz order proof, Cartesian/Eisenstein coordinate equivalence,
+specialized radial inverse Taylor and derivative estimates, four
+sample separation, all arbitrary-weight radial/chordal source charts
+and boundary crossing proof. Use these existing analytic owners
+rather than another real or Koenigs framework. No CI, no ESD changes.
