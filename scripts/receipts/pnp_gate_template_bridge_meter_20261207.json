@@ -1,0 +1,45 @@
+{
+  "source": "6f2cccf1ae6248baba6f0fd115664623fec47f3b",
+  "status": "PASS",
+  "scope": "bounded exact original gate/template bridge replay with independent source meter; not whole recurrent acceptance",
+  "cases": [
+    {
+      "n": 1,
+      "s": 0,
+      "gate": 115921,
+      "bridge": 302,
+      "template": 413826,
+      "total": 530049,
+      "frameStart": 103,
+      "gateExtent": 202,
+      "prepared": 99,
+      "extent": 1040
+    },
+    {
+      "n": 2,
+      "s": 0,
+      "gate": 486844,
+      "bridge": 682,
+      "template": 2408877,
+      "total": 2896403,
+      "frameStart": 165,
+      "gateExtent": 423,
+      "prepared": 258,
+      "extent": 2453
+    },
+    {
+      "n": 1,
+      "s": 1,
+      "gate": 1632431,
+      "bridge": 1476,
+      "template": 13163164,
+      "total": 14797071,
+      "frameStart": 229,
+      "gateExtent": 852,
+      "prepared": 623,
+      "extent": 5590
+    }
+  ],
+  "steps": 18223523,
+  "bridgeSteps": 2460
+}
