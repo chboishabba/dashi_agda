@@ -791,3 +791,126 @@ reference-query integration; chordal global branches and boundary traces.
 The rational certified inverse now has a concrete source-specific
 producer and numerical error receipt; it is not a completed whole
 analytic theorem in Agda. No ESD changes or CI. Attribution as above.
+
+
+## J. Physical observation acceptance, stationary obstruction and chordal global interior flow
+
+### Physical time / original readout enclosures
+
+The exact Gaussian-rational producer from I was replayed in the local
+container and passed all 12 inverse targets. The new committed
+scripts/check_loewner_physical_acquisition.py imports that producer
+rather than replacing its chart or inverse. It encloses pi via Machin
+16 atan(1/5)-4 atan(1/239) with alternating rational bounds; exp(-x)
+via alternating Taylor on [0,1/2] and outward-rounded dyadic squaring;
+sqrt(3) by exact integer floor square root. These are classical
+identities and interval arithmetic, not new pi/sqrt theory. The
+Bishop-native owners remain the formal target.
+
+For actual rational initial state z in the small admitted disk,
+compute w=H_N(z) with tail e_w. At physical times
+t_k=(4n+k)pi/(2|a|) the rotation is exactly R_k or R_-k, so
+no floating sin/cos or approximated phase is needed. If rho in [l,u]
+and r=(l+u)/2, target center r R_k w has error
+u e_w+(u-l)|w|_1. Enforce its entire ball inside inverse disk.
+The inverse enclosure is expanded by 4/3 times that target error.
+For the real directional observer M C N, approximate sqrt(3) by the
+midpoint of [s_l,s_u]; its Euclidean evaluation error is bounded by
+8|z|_1(s_u-s_l). Indeed the coefficient conversion differs by at most
+(2/3)|Im z|(s_u-s_l) in sup norm; C is 2-Lipschitz, and approximate M
+has sup-to-Euclidean norm <=2, while the remaining M error is bounded
+by half the coefficient magnitude times root width. Add 4 times
+the certified inverse error for the true physical readout.
+If y is the resulting center with error e, its normalized center y/r
+has error <= e/l+|y|_1(u-l)/l^2. All inequalities use exact Fractions
+and conservative L1 upper bounds; the printed decimal summaries are
+not used in acceptance. The model has no simulated hardware noise
+unless it is explicitly added to the measurement envelope.
+
+ACTUAL local execution of the new source:
+PASS 24 physical normalized observation enclosures; 6 separated pairs.
+Maximum normalized numerical radius approximately 5.722e-22;
+maximum opposed reconstruction model bound approximately 9.992e-09.
+Two source families (single rotating driver and unequal positive
+weights including (3+4i)/5, negative angular speed), three distinct
+initial states each, n=2, degree 24, 110-bit inverse iteration.
+The chart derivative gate delta<=1/1024 was checked at the individual
+state radii; the general compact uniform theorem is H, not inferred
+from these fixtures. Pairwise enclosure disjointness is directly
+checked. The reconstructed chart coordinates were checked against
+the certified H_N initial coordinate, with both errors retained.
+No physical laboratory measurements, no Agda/Lean kernel receipt.
+
+### Stationary future-observation obstruction and exact zero-fibre criterion
+
+For a=0 and m equally weighted unit-root drivers with 3 dividing m,
+the three negative rays z=-r omega^j have z^m=(-r)^m real.
+q(z)=-B(1+z^m)/(1-z^m) is negative real for 0<r<1.
+Uniqueness makes each such ray invariant, and its entire orbit has
+C(z)=0. Thus full future directional observation is not sufficient
+for the identity or any consumer distinguishing origin from one
+nonzero hidden ray state. This persists through arbitrary numbers
+of observation times, not merely a finite sampling defect.
+Stationary exact symbolic controls for m=3,6,9,12 were executed locally.
+
+More generally consider a=0 and finite positive unit driver measure
+mu=sum b_j delta_(zeta_j). A nonzero state on a negative ray at angle
+theta has zero future iff mu is invariant under reflection
+zeta -> exp(2i theta) conjugate(zeta). Proof: if all future readouts
+vanish, continuity and nonzero finite-time trajectory force a single
+ray, and radial magnitude decreases continuously through an interval
+to zero. Imag q(r exp(i theta)) vanishes on that interval, hence all
+Taylor coefficients q_k exp(ik theta) are real. This is equality of
+all Fourier moments of the measure rotated by -theta with its
+conjugate. For finite supports, equality implies equality of the
+measures by Vandermonde inversion on the combined distinct support
+(using k=0,...,N-1). Conversely reflection invariance makes q real
+along that ray, and its real part is strictly negative, so the ray
+is invariant. The zero-history fibre is exactly origin plus the
+negative rays with this reflection symmetry. For a!=0, q(0) has
+imaginary part a, so no such zero-history ray survives. A trivial
+zero-history fibre for nonsymmetric stationary drivers does NOT
+prove global separating future profiles.
+The original identity ConsumerSufficient failure follows from this
+actual collision; repair with an admitted opposed probe, rather than
+claim that changing chart labels creates information. Attribution:
+classical reflection and ODE facts, original directional arithmetic,
+JMD/DASHI consumer-relative obstruction.
+
+### Chordal actual global interior map, all multiplicity regimes
+
+In rescaled upper-half-plane coordinate the backward characteristic
+has vector field W(v)=-P(v)/Q(v)=-v-4 sum b_j/(v-k_j).
+For v=x+iy, y>0,
+  y'=y[-1+4 sum b_j/|v-k_j|²]>=-y.
+Hence y(s)>=y(0)e^-s for every finite s. On each finite time interval
+|W(v)|<=|v|+4B e^s/y(0), so Gronwall bounds |v| and excludes escape
+to infinity or collision with a real pole in finite backward time.
+Local ODE continuation gives a global holomorphic backward semigroup
+on H for s>=0. Uniqueness gives injectivity at fixed time and analytic
+dependence on initial values gives the actual univalent map; the
+forward characteristic exists on its image. Physical inverse map
+f_t(z)=Psi_tau(z/sqrt(1-t)), tau=-log(1-t)/2, with Psi the backward
+semigroup, consistent with the original chordal rescaling.
+This closes interior map existence for all four root regimes without
+assuming that the primitive K is globally injective. Where P!=0,
+K'=Q/P gives K(Psi_s(v))=K(v)-s along a continued branch.
+For nonreal roots retain the upper-plane equilibrium and puncture;
+do not apply the logarithmic primitive across it. Boundary extension,
+slit trace hitting and all global primitive branch geometry remain
+separate. Local SymPy executed exact principal-part identities for
+simple real, nonreal conjugate, double and triple fixtures.
+Theodosiadis/classical Loewner retain source attribution.
+
+### Next proof cut
+
+1. Actual source proof bodies for the physical enclosure arithmetic and
+   radial coefficient recurrence in the existing Bishop/Lean carriers;
+   no compiler in current container, no CI.
+2. Real-directional order/embedding/Lipschitz kernel lemmas and formal
+   reflection moment uniqueness; integrate stationary refusal in the
+   consumer-specific acquisition state machine.
+3. Chordal boundary extension and global primitive branch selection
+   (interior existence now mathematical proof written).
+4. E8 reference-query actual transport and consumer cost selector;
+   do not claim they are paid by a radial observation count.
