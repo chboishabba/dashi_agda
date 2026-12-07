@@ -13,6 +13,7 @@ from check_loewner_algebraic_phase import (
 from check_loewner_global_row_rank import (
     RowOracle,coords,complex_of,RAYS,rowset,rank,labels,opposite,active)
 from check_loewner_finite_history import field,inverse_coeff,germ,candidates
+from check_loewner_bounded_rows import bounded_rows
 
 
 def regularized(drivers,r,a,b):
@@ -103,16 +104,10 @@ def decide_chart(drivers,w,v,depth=3,max_n=128,**kwargs):
         ly,uy=fan_bounds(drivers,factors,v,cy,max_n)
         # A positive-ray crossing forces identity for equal complete histories.
         if rank(lx)==2 or rank(ly)==2:return 'distinct','rank-two rigidity'
-        if lx!=ux or ly!=uy:return 'unknown','physical initial fan ambiguity'
-        if rank(lx)!=rank(ly):return 'distinct','row-rank'
-        if not lx:return 'equal','invisible'
-        a,b=lx[0][0],ly[0][0];pending=False
-        for q in (b,opposite(b)):
-            if labels(lx,a)!=labels(ly,q):continue
-            result=oracle.identity(a,q)
-            if result is True:return 'equal','chart rank-one'
-            pending|=result is None
-        return ('unknown','chart Lie budget') if pending else ('distinct','chart rank-one')
+        result,reason=bounded_rows(lx,ux,ly,uy,oracle.identity)
+        if result=='equal' and reason=='bounded rank-one labels' and lx==ux and ly==uy:
+            return result,'chart rank-one'
+        return result,reason
     except Unknown as e:return 'unknown',str(e)
 
 
