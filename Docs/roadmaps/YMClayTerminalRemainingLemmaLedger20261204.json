@@ -1799,5 +1799,24 @@
     "verification": "local exact finite controls passed; ordinary proof source-written, no continuous integration, independent analytic or kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P46CollectiveShift": {
+    "entry": "7a90f56c2c861c6c0a5dbb405a6bed6e50305292",
+    "proof": "Docs/physics/YMClayTerminalCollectiveCurvatureShift20261207.md",
+    "regression": "scripts/check_ym_collective_shift.py",
+    "scriptBlob": "878e0d03d1e560616c33a202556e2382cdb772e5",
+    "checks": 107018,
+    "priorReplay": {
+      "checks": 22488,
+      "blob": "638fd1ee6ca2e6eec1483194d2755e59a924e343"
+    },
+    "directional": "P190 fixed-Lp normalized deterministic force error C beta^-1 ||k|| by independent site Haar averaging",
+    "finiteShift": "P191 true and shifted finite collective action error; P192 clipped normalized geometric ratio on actual law, bounded normalized displacement, L1 O(beta^-1), conditional TV shifted O(beta^-1) original O(beta^-1/2)",
+    "mark": "P193 smooth corrected exterior error gradient and Hessian O_Lp(beta^-2), collective l2 gradient and l-infinity coefficient directional shift bounds; no scalar covariance estimate",
+    "remainingB": "actual joint noncontact cycle-sector response, strict physical infrared margin or direct original periodic terminal P45, calibrated noncollapse and independent acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis; separate JMD, meta-introspector and donor provenance; Wilson/Luscher/Balaban, classical Haar, Laplace and likelihood methods separately credited",
+    "verification": "local exact finite checks PASS, matching script blob; ordinary proof written, no continuous Wilson integration or independent analytic/kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
