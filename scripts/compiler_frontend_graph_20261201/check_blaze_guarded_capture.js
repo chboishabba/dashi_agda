@@ -12,29 +12,35 @@ const source=fs.readFileSync(path.join(capture,"fixture.rs")),log=fs.readFileSyn
 const profiles=[
  {file:"arithmetic.rs",fn:"hf_add",scalar:true},
  {file:"memory_array.rs",fn:"hf_memory_array",scalar:false},
- {file:"dynamic_array.rs",fn:"hf_indexed",scalar:false,dynamic:true}
+ {file:"dynamic_array.rs",fn:"hf_indexed",scalar:false,dynamic:true},
+ {file:"memory_join.rs",fn:"hf_memory_join",join:true},
+ {file:"local_loan.rs",fn:"hf_local_loan",loan:true}
 ].filter(p=>source.equals(fs.readFileSync(path.join(__dirname,"fixtures",p.file))));assert.equal(profiles.length,1);
 const profile=profiles[0],parsed=parse(log,source,{requireKeys:true});
 const bodies=parsed.records.filter(x=>x.rung==="hf-u8"&&x.name.split("::").at(-1)===profile.fn);assert.equal(bodies.length,1);
 const record=bodies[0],body=record.text.toString("utf8"),table=record.table.toString("utf8");
 const g=profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table);
-assert.equal(g.args,2);
-assert(g.rows.some(r=>r.op===(profile.dynamic?"storeIndexed":"checkedAdd")),"guarded operation absent");
+assert.equal(g.args,profile.join?3:2);
+if(profile.loan){assert.match(body,/borrow mut /);assert.match(body,/\.\* = /);assert.match(body,/dead _/)}
+else assert(g.rows.some(r=>r.op===(profile.dynamic||profile.join?"storeIndexed":"checkedAdd")),"guarded operation absent");
+if(profile.join)assert(g.rows.some(r=>r.op==="branchZero")&&g.memory===4,"joined object geometry absent");
 fs.mkdirSync(out);fs.writeFileSync(path.join(out,"lowered.json"),JSON.stringify(g,null,2)+"\n");
-const inputs=profile.dynamic?[[0,7],[1,42],[2,255],[3,42],[255,1]]:[[0,0],[42,7],[127,128],[255,0],[255,1],[128,128],[255,255]];
+const inputs=profile.join?[[0,0,7],[1,2,255],[0,2,42],[0,3,42],[255,255,1]]:profile.loan?[[0,0],[1,42],[255,0],[0,255]]:profile.dynamic?[[0,7],[1,42],[2,255],[3,42],[255,1]]:[[0,0],[42,7],[127,128],[255,0],[255,1],[128,128],[255,255]];
 const checks=[];let commands=0;
 function run(...args){const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
  fs.writeFileSync(path.join(out,"cmd-"+commands+++".json"),JSON.stringify({args,status:p.status,signal:p.signal,stdout:p.stdout,stderr:p.stderr},null,2)+"\n");
  assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout)}
 for(const x of inputs){
- const [a,b]=x,expectedFault=profile.dynamic?(a>=3?3:0):(a+b>255?8:0),expectedValue=profile.dynamic?b:a+b;
- const want=C.evaluate(g,x,1000);assert.equal(want.status,expectedFault?"trapped":"halted");assert.equal(want.fault,expectedFault);
+ const [a,b,c]=x,expectedFault=profile.join?(b>=3?3:0):profile.loan?0:profile.dynamic?(a>=3?3:0):(a+b>255?8:0),expectedValue=profile.join?(a===0?c:0):profile.loan||profile.dynamic?b:a+b;
+ const want=C.evaluate(g,x,1000);assert.equal(want.status,expectedFault?"trapped":"halted");assert.equal(want.fault??0,expectedFault);
  if(!expectedFault)assert.equal(want.registers[0],expectedValue);
- if(profile.dynamic){const m=[0,0,0];if(!expectedFault)m[a]=b;assert.deepEqual(want.memory,m)}
+ if(profile.join){const m=[0,0,0,0];if(!expectedFault){m[b]=expectedValue;m[3]=expectedValue}assert.deepEqual(want.memory,m)}
+ else if(profile.loan)assert.deepEqual(want.memory,[]);
+ else if(profile.dynamic){const m=[0,0,0];if(!expectedFault)m[a]=b;assert.deepEqual(want.memory,m)}
  else if(!profile.scalar)assert.deepEqual(want.memory,[expectedFault?a:a+b]);
  const stem=path.join(out,x.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(g,x));
  run("init","widecfg",ck,w);run("resume","widecfg",ck,"5");const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
- for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],want[k]);
+ for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],k==="fault"?(want[k]??0):k==="stack"?(want[k]??[]):want[k]);
  assert.equal(got.microclock,v.microclock);assert.equal(run("source-point","widecfg",ck,String(got.source_steps)).status,got.status);
  checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock});
 }
