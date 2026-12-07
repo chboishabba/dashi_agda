@@ -221,6 +221,23 @@ function campaign(P,K,Span,C){
 function overlapSource(S,caps,P,K,Span,C){
  return P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>{let q=overlapAcquire(n,R,c);if(q.status!=="UNKNOWN")return q;let t=Span.spanAcquire(n,R,{...c,work:c.work-q.work,cells:c.cells-q.cells},P,K,C);return {...t,work:q.work+t.work,cells:q.cells+t.cells}}})
 }
+function colouringSource(n,edges){
+ const m=2*n+edges.length,rows=edges.map(([u,v],i)=>{if(!(Number.isInteger(u)&&Number.isInteger(v)&&u>=0&&u<v&&v<n))throw Error("edge");return [[2*u,1],[2*u+1,1],[2*v,2],[2*v+1,2],[2*n+i,2]]});
+ return {m,rows,partition:[...Array.from({length:n},(_,i)=>[2*i,2*i+1]),...edges.map((_,i)=>[2*n+i])]}
+}
+function colouringCampaign(O,caps){
+ const ck=(b,s)=>{if(!b)throw Error(s)},mod=x=>(x%3+3)%3;let graphs=0,yes=0,no=0,assignments=0,maxObserved=0;
+ for(let n=1;n<=5;n++){
+  let pairs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push([i,j]);
+  for(let mask=0;mask<2**pairs.length;mask++){let E=pairs.filter((_,i)=>mask>>i&1),S=colouringSource(n,E),want=false;
+   for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);assignments++;if(E.every(([u,v])=>x[u]!==x[v]))want=true}
+   let q=O.overlapAcquire(S.m,S.rows,{...caps,affine:true,overlapRank:4,affineWidth:10},S.partition);
+   ck(q.status===(want?"WITNESS":"EMPTY"),"colouring oracle");maxObserved=Math.max(maxObserved,q.affine.observed);
+   if(want){let x=Array.from({length:n},(_,i)=>mod(q.word[2*i]+q.word[2*i+1]));ck(E.every(([u,v])=>x[u]!==x[v]),"original colours");yes++}else no++;graphs++
+  }
+ }
+ return {graphs,yes,no,assignments,maxObserved};
+}
 function affineCampaign(P,K,Span,C,O){
  const ck=(b,s)=>{if(!b)throw Error(s)},mod=x=>(x%3+3)%3,caps={work:3e7,cells:5e6,width:10,overlapCycles:0,affine:true,affineWidth:10,goal:"witness"};
  let seed=369109,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n),cases=0,points=0,refused=0,mixed=0,empty=0;
@@ -261,9 +278,9 @@ function affineCampaign(P,K,Span,C,O){
  let cnfs=0,F=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
  for(let mask=0;mask<256;mask++){let S=K.compile(3,F.filter((_,i)=>mask>>i&1)),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;
   let q=O.overlapSource(S,caps,P,K,Span,C);ck(q.status===(yes?"WITNESS":"EMPTY"),"CNF");cnfs++}
- return {cases,points,refused,mixed,empty,cnfs,family,demand,saturated:q.affine,nonlinear:{status:b.status,peak:b.affine.peak,trials:b.affine.trials}};
+ return {cases,points,refused,mixed,empty,cnfs,family,demand,colouring:colouringCampaign(O,caps),saturated:q.affine,nonlinear:{status:b.status,peak:b.affine.peak,trials:b.affine.trials}};
 }
-module.exports={overlapAcquire,overlapSource,campaign,affineCampaign};
+module.exports={overlapAcquire,overlapSource,campaign,affineCampaign,colouringSource,colouringCampaign};
 if(require.main===module){
  const deps=[require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_kernel_span_saturation_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')];
  console.log(JSON.stringify(process.argv.includes('--affine')?affineCampaign(...deps,module.exports):campaign(...deps),null,2));
