@@ -69,3 +69,87 @@ strictIntervalDominance :
   loser N.< winner
 strictIntervalDominance loser upper lower winner lu ul lw =
   NP.<-≤-trans (NP.≤-<-trans lu ul) lw
+
+
+-- Go positional superko: the same current board and side-to-move can
+-- have different recapture legality when the proposed successor occurred
+-- in only one history. This is the abstract rule-coordinate fixture;
+-- native reachability and full board transition correspondence are separate.
+data GoHistoryState : Set where successorSeen successorUnseen : GoHistoryState
+data GoPlacementTurn : Set where sameGoPlacementTurn : GoPlacementTurn
+data GoQuery : Set where recaptureQuery : GoQuery
+
+goPlacementTurn : GoHistoryState → GoPlacementTurn
+goPlacementTurn _ = sameGoPlacementTurn
+
+goAnswer : GoQuery → GoHistoryState → Bool
+goAnswer recaptureQuery successorSeen = false
+goAnswer recaptureQuery successorUnseen = true
+
+goSemantics : Q.QuerySemantics GoHistoryState GoQuery Bool
+goSemantics = Q.querySemantics goAnswer
+
+goHistoryDefect : Q.QueryAdequacyDefect goPlacementTurn goSemantics recaptureQuery
+goHistoryDefect = Q.queryAdequacyDefect
+  {project = goPlacementTurn} {semantics = goSemantics} {query = recaptureQuery}
+  successorSeen successorUnseen refl (λ ())
+
+goPlacementCannotDecideRecapture :
+  Q.AdequateFor goPlacementTurn goSemantics recaptureQuery → ⊥
+goPlacementCannotDecideRecapture = Q.queryAdequacyDefectBlocksFactorisation
+  {project = goPlacementTurn} {semantics = goSemantics} {query = recaptureQuery}
+  goHistoryDefect
+
+goHistoryCoordinateAdequate :
+  Q.AdequateFor (λ (s : GoHistoryState) → s) goSemantics recaptureQuery
+goHistoryCoordinateAdequate = Q.factorsForQuery
+  {project = λ s → s} {semantics = goSemantics} {query = recaptureQuery}
+  (goAnswer recaptureQuery) (λ _ → refl)
+
+-- Exact pointwise inverse on an admitted capture delta. Local role is
+-- exclusive: a coordinate is untouched, newly placed, or captured.
+-- The constructor determines both original and successor occupation.
+data GoCell : Set where emptyCell blackCell whiteCell : GoCell
+data GoPointDelta : Set where
+  unchanged : GoCell → GoPointDelta
+  blackPlaced whitePlaced blackCaptured whiteCaptured : GoPointDelta
+
+goBefore : GoPointDelta → GoCell
+goBefore (unchanged c) = c
+goBefore blackPlaced = emptyCell
+goBefore whitePlaced = emptyCell
+goBefore blackCaptured = blackCell
+goBefore whiteCaptured = whiteCell
+
+goAfter : GoPointDelta → GoCell
+goAfter (unchanged c) = c
+goAfter blackPlaced = blackCell
+goAfter whitePlaced = whiteCell
+goAfter blackCaptured = emptyCell
+goAfter whiteCaptured = emptyCell
+
+-- Residual does not retain the value of an unchanged point.
+data GoUndoTag : Set where keepPoint removePlacement restoreBlack restoreWhite : GoUndoTag
+goUndoTag : GoPointDelta → GoUndoTag
+goUndoTag (unchanged _) = keepPoint
+goUndoTag blackPlaced = removePlacement
+goUndoTag whitePlaced = removePlacement
+goUndoTag blackCaptured = restoreBlack
+goUndoTag whiteCaptured = restoreWhite
+
+goUndoCell : GoUndoTag → GoCell → GoCell
+goUndoCell keepPoint c = c
+goUndoCell removePlacement _ = emptyCell
+goUndoCell restoreBlack _ = blackCell
+goUndoCell restoreWhite _ = whiteCell
+
+goPointReopen : (d : GoPointDelta) → goUndoCell (goUndoTag d) (goAfter d) ≡ goBefore d
+goPointReopen (unchanged _) = refl
+goPointReopen blackPlaced = refl
+goPointReopen whitePlaced = refl
+goPointReopen blackCaptured = refl
+goPointReopen whiteCaptured = refl
+
+goBoardPointReopen : ∀ {Point : Set} (d : Point → GoPointDelta) (p : Point) →
+  goUndoCell (goUndoTag (d p)) (goAfter (d p)) ≡ goBefore (d p)
+goBoardPointReopen d p = goPointReopen (d p)
