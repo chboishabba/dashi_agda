@@ -280,3 +280,114 @@ goInternalReach : ∀ {Point : Set} {Edge : Point → Point → Set}
   Inside target → GoReach Edge start target
 goInternalReach Inside witness inside = witness _ inside
 
+
+
+------------------------------------------------------------------------
+-- Incremental ray observer: an occupied cell stops the visible prefix,
+-- so differing tails beyond the first blocker do not alter the attack.
+-- The board-to-ray enumeration and reverse mask lowering are separate.
+
+rayVisible : List Bool → Nat
+rayVisible [] = 0
+rayVisible (true ∷ tail) = 1
+rayVisible (false ∷ tail) = suc (rayVisible tail)
+
+data RayPrefixAgreement : List Bool → List Bool → Set where
+  rayEmpty : RayPrefixAgreement [] []
+  rayBlocked : ∀ {xs ys} → RayPrefixAgreement (true ∷ xs) (true ∷ ys)
+  rayOpen : ∀ {xs ys} → RayPrefixAgreement xs ys →
+    RayPrefixAgreement (false ∷ xs) (false ∷ ys)
+
+rayPrefixRetention : ∀ {xs ys} → RayPrefixAgreement xs ys →
+  rayVisible xs ≡ rayVisible ys
+rayPrefixRetention rayEmpty = refl
+rayPrefixRetention rayBlocked = refl
+rayPrefixRetention (rayOpen same) = cong suc (rayPrefixRetention same)
+
+-- An appended count is reversible, including the count-zero boundary.
+decrementIf : Bool → Nat → Nat
+decrementIf false n = n
+decrementIf true zero = zero
+decrementIf true (suc n) = n
+
+countIncrementReopen : (hit : Bool) (n : Nat) →
+  decrementIf hit (incrementIf hit n) ≡ n
+countIncrementReopen false n = refl
+countIncrementReopen true n = refl
+
+countStepReopen :
+  ∀ {Key : Set} (eq : Key → Key → Bool) (counts : Key → Nat) (next probe : Key) →
+  decrementIf (eq next probe) (countStep eq counts next probe) ≡ counts probe
+countStepReopen eq counts next probe = countIncrementReopen (eq next probe) (counts probe)
+
+------------------------------------------------------------------------
+-- A shared search DAG unfolds into a finite-horizon decision tree.
+-- The following induction pays value containment for that unfolding,
+-- not Rust graph termination, key sufficiency or reverse-edge scheduling.
+-- Signed evaluator values can be translated to Naturals by a common shift.
+
+record GameBounds : Set where
+  constructor gameBounds
+  field
+    low high : Nat
+
+open GameBounds
+
+ContainsValue : GameBounds → Nat → Set
+ContainsValue b v = (low b N.≤ v) × (v N.≤ high b)
+
+joinMaxBounds : GameBounds → GameBounds → GameBounds
+joinMaxBounds a b = gameBounds (low a N.⊔ low b) (high a N.⊔ high b)
+
+joinMinBounds : GameBounds → GameBounds → GameBounds
+joinMinBounds a b = gameBounds (low a N.⊓ low b) (high a N.⊓ high b)
+
+maxBoundsSound : (a b : GameBounds) (x y : Nat) →
+  ContainsValue a x → ContainsValue b y →
+  ContainsValue (joinMaxBounds a b) (x N.⊔ y)
+maxBoundsSound a b x y (al , au) (bl , bu) =
+  NP.⊔-mono-≤ al bl , NP.⊔-mono-≤ au bu
+
+minBoundsSound : (a b : GameBounds) (x y : Nat) →
+  ContainsValue a x → ContainsValue b y →
+  ContainsValue (joinMinBounds a b) (x N.⊓ y)
+minBoundsSound a b x y (al , au) (bl , bu) =
+  NP.⊓-mono-≤ al bl , NP.⊓-mono-≤ au bu
+
+data BoundTree : Set where
+  admittedLeaf : (b : GameBounds) (v : Nat) → ContainsValue b v → BoundTree
+  maxNode minNode : BoundTree → BoundTree → BoundTree
+
+treeBounds : BoundTree → GameBounds
+treeBounds (admittedLeaf b v proof) = b
+treeBounds (maxNode a b) = joinMaxBounds (treeBounds a) (treeBounds b)
+treeBounds (minNode a b) = joinMinBounds (treeBounds a) (treeBounds b)
+
+treeValue : BoundTree → Nat
+treeValue (admittedLeaf b v proof) = v
+treeValue (maxNode a b) = treeValue a N.⊔ treeValue b
+treeValue (minNode a b) = treeValue a N.⊓ treeValue b
+
+treeBoundsSound : (t : BoundTree) → ContainsValue (treeBounds t) (treeValue t)
+treeBoundsSound (admittedLeaf b v proof) = proof
+treeBoundsSound (maxNode a b) =
+  maxBoundsSound (treeBounds a) (treeBounds b) (treeValue a) (treeValue b)
+    (treeBoundsSound a) (treeBoundsSound b)
+treeBoundsSound (minNode a b) =
+  minBoundsSound (treeBounds a) (treeBounds b) (treeValue a) (treeValue b)
+    (treeBoundsSound a) (treeBoundsSound b)
+
+RefinesBounds : GameBounds → GameBounds → Set
+RefinesBounds old new = (low old N.≤ low new) × (high new N.≤ high old)
+
+maxRefines : (a b c d : GameBounds) →
+  RefinesBounds a c → RefinesBounds b d →
+  RefinesBounds (joinMaxBounds a b) (joinMaxBounds c d)
+maxRefines a b c d (al , au) (bl , bu) =
+  NP.⊔-mono-≤ al bl , NP.⊔-mono-≤ au bu
+
+minRefines : (a b c d : GameBounds) →
+  RefinesBounds a c → RefinesBounds b d →
+  RefinesBounds (joinMinBounds a b) (joinMinBounds c d)
+minRefines a b c d (al , au) (bl , bu) =
+  NP.⊓-mono-≤ al bl , NP.⊓-mono-≤ au bu
