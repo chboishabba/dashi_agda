@@ -586,7 +586,7 @@ module SituatedResidual where
 
   shiftCompose : ∀ c d m t →
     shift d (shift c m) t ≡ shift (F.triAdd d c) m t
-  shiftCompose c d m t = cong m (F.triAdd-assoc t d c)
+  shiftCompose c d m t = cong m (sym (F.triAdd-assoc t d c))
 
   -- Unary observation retains only the two active values. The zero
   -- flag is deliberately outside this consumer.
