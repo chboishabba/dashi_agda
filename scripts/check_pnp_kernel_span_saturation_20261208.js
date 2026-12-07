@@ -82,8 +82,20 @@ function campaign(P,K,C){
  let cnfs=0;const F=Array.from({length:8},(_,i)=>[1,2,3].map((a,j)=>(i>>j&1)?-a:a));
  for(let mask=0;mask<256;mask++){const A=F.filter((_,i)=>mask>>i&1),S=K.compile(3,A);let yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;
   const q=P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>spanAcquire(n,R,c,P,K,C)});ck(q.status===(yes?"WITNESS":"EMPTY"),"CNF replay");cnfs++}
+ let family=[];
+ for(let t of [1,2,4,8]){
+  const G=graph(5),r=4*t,m=10*t,H=Array.from({length:r},(_,i)=>Array.from({length:m},(_,j)=>Math.floor(i/4)===Math.floor(j/10)?G[i%4][j%10]:0));
+  for(let i=1;i<r;i++)H[i]=H[i].map((v,j)=>mod(v+H[i-1][j]));
+  const q=spanAcquire(m,rows(H),{...caps,width:0,spanRank:4},P,K,C);
+  ck(q.status==="WITNESS"&&q.blocks===t&&q.ranks.every(d=>d===4),"row-sheared K5");
+  family.push({m,blocks:q.blocks,work:q.work,cells:q.cells})
+ }
+ const G=[[1,0,0,1,1,0],[0,1,0,1,0,1],[0,0,1,0,1,1]];
+ const H2=[[1,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0],...G.map(a=>[0,0,...a])];
+ const q2=spanAcquire(8,rows(H2),{...caps,spanRank:3,spanSearch:true},P,K,C);
+ ck(q2.status==="EMPTY"&&q2.blocks===1&&q2.charts>1,"non-greedy chart rediscovery");
  for(let k of ["work","cells"])ck(spanAcquire(10,rows(graph(5)),{...caps,[k]:0},P,K,C).status==="UNKNOWN","cap");
- return {cases,points,cnfs,fixtures,filled:{status:filled.status,rank:filled.ranks,work:filled.work}};
+ return {cases,points,cnfs,fixtures,family,nonGreedy:{status:q2.status,charts:q2.charts,blocks:q2.blocks},filled:{status:filled.status,rank:filled.ranks,work:filled.work}};
 }
 module.exports={spanAcquire,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')),null,2));
