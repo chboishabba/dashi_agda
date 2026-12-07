@@ -30,6 +30,8 @@ The new [E8 marked fibre source](https://github.com/chboishabba/dashi_agda/blob/
 
 Actual [E8 ambient native first seam chart](https://github.com/chboishabba/dashi_agda/blob/a33f5d263a1711d242ac5e0b6c9f0447b1c16173/Docs/roadmaps/MayaE8JPlusOneJointAction20261207.md) routes original symplectic frequency rows to tensor Fourier, source-written; keep all-depth integer expansion and absolute phase separate. No authentic Monster marked action or proof-bearing intertwiner inferred. Hodge complementary intertwiner is a separate conditional source filter.
 
+Actual E8 cyclotomic finite evolution and normalizer spectral reversal are source-written, with continuous Hilbert completion at ordinary scope. Coarse products of bounded coefficient pairings admit residual product tolerance (§34), not a Lie automorphism or authentic Monster action. Latest Hodge skew-square trace detects orientation presence, not sign or actual correspondence; keep original marked source.
+
 ### Signed arithmetic prerequisites and scope
 
 Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).

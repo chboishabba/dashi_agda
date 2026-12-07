@@ -32,6 +32,8 @@ The [six-lane Taylor moment producer](https://github.com/chboishabba/dashi_agda/
 
 Latest actual RH donor c19cde8a gives p2>0 conditional on classical strict xi Turan input, not first Hankel positivity; first minor e1²e2+3e1e3-4e2² and scalar countermodel preserved. BSD relative disk residual and Hodge rank20 filter remain conditional, not CM premise. Actual Loewner radial chart gives explicit inverse bounds but not global chordal boundary classification. [Source §30](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Original full Paper9 acceptance unchanged at inspected head.
 
+The [actual xi moment extension §33](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) recovers all scalar and shifted 2x2 positivity from published finite RH verification and count, then proves equally spaced shifted 3x3 positive definiteness using three actual certified low atoms, Lagrange interpolation and high absolute tail ratio <1/100. Fixed higher m sufficiently shifted under distinct admitted low nodes; no all-order RH, no GRH extrapolation. Latest residue-first crypto exact search independent of EP analytic acceptance. Neither supplies CM period premises or full original Paper9 run.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [signed arithmetic and conductor note](../ResidualDirectionalArithmeticManuscript20261206.md) supplies supporting cyclic quotient and conductor-fold constructions, with integral ramified compatibility detailed in Paper 10. They may be reused only with a proved match to the original coefficient/CM producer. They do not establish the actual modular period, independent analytic identity, native source decisions or production GMP/shader acceptance.

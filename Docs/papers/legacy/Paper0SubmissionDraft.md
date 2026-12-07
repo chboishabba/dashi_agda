@@ -32,6 +32,8 @@ The [centered-kernel and conditional-chain proof §§19–21](../../proofs/Portf
 
 P32 now removes the regulator for the actual literal raw-link upper Schur metric by conditional chord anti-concentration; see [§29](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). This does not remove neutral modes of the physical Hessian. Exact Ward reduction of separated paired score clusters to Hessian cumulants is not a clustering estimate. §28 gives bounded comparable large-gap normal-form map in original Sobolev spaces; source margins remain distinct.
 
+[Proof §§31–34](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) extends actual non-grazing correction across scales, exact repeated-score Haar cluster reduction, three-node xi weighted interpolation, and coarse quadratic product tolerance on the actual conductor tower. The latter uses product of certified residual norms rather than sum for the coarse bilinear consumer; no free tail acquisition or physical margin.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.

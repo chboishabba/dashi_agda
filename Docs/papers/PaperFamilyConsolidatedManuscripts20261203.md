@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December eleventh source pass
+
+[Actual consumer proofs §§31–34](../proofs/PortfolioRelativeObservationWindowWeld20261207.md), new finite-order xi positivity and source-specific residuals, canonical Paper11 actual sparse implementation. See [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md); no terminal promotion.
+
 ## 7 December tenth source pass
 
 [Actual large-gap and paired Ward proof §§28–30](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). P32 upper inverse and narrow resonance absorption supersede old frontier at original scope. Canonical Paper11 #1548 complete synthetic positive-size receipt and explicit calibration tail. Native/physical acceptance distinguished.

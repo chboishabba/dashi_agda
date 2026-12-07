@@ -30,6 +30,8 @@ Phase-marked E8 reopening preserves actual signed gauge coefficients via the ori
 
 P32 actual free-tail adjoint Haar cancellation uses invariant-vector projection zero for the compact simple Lie algebra, a source-specific selection rule. It does not construct a localized tensor category or identify its faithful functor. [§29](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) retains Hessian cluster correlations after Ward reduction; no independence of physical sectors. Actual E8 ambient tensor chart and Hodge complementary intertwiner are distinct finite algebra donors.
 
+On actual conductor L² coefficients, bounded bilinear finite Lie brackets admit coarse L¹ residual product tolerance (§34); not L² closure or proof that the C3 principal phase interpolation is a Lie automorphism. The actual localized tensor category and faithful physical sector action remain independent of this coefficient consumer.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.
