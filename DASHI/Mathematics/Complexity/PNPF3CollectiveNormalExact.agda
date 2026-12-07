@@ -1078,3 +1078,90 @@ module DyadicContributionDescent where
   recoverCA : (f : D.DyadicMatchingFamily) →
     normalizeCA (D.restrictCA (D.glueDyadic f)) ≡ normalizeCA (D.localCA f)
   recoverCA f = cong normalizeCA (D.glueRestrictCA f)
+
+
+-- §109: normalized triangular observation coordinates have a total
+-- section of arbitrary depth. Free nondemanded coordinates are fixed
+-- before this chart is evaluated; actual sign membership is separate.
+module ObservedTriangularSection where
+  open import Agda.Builtin.Nat using (zero)
+  open import Data.Product using (Σ; _,_)
+
+  sub : TriTruth → TriTruth → TriTruth
+  sub q t = F.triAdd q (F.triNeg t)
+
+  restore : ∀ q t → F.triAdd (sub q t) t ≡ q
+  restore tri-low tri-low = refl
+  restore tri-low tri-mid = refl
+  restore tri-low tri-high = refl
+  restore tri-mid tri-low = refl
+  restore tri-mid tri-mid = refl
+  restore tri-mid tri-high = refl
+  restore tri-high tri-low = refl
+  restore tri-high tri-mid = refl
+  restore tri-high tri-high = refl
+
+  undo : ∀ q t → sub (F.triAdd q t) t ≡ q
+  undo tri-low tri-low = refl
+  undo tri-low tri-mid = refl
+  undo tri-low tri-high = refl
+  undo tri-mid tri-low = refl
+  undo tri-mid tri-mid = refl
+  undo tri-mid tri-high = refl
+  undo tri-high tri-low = refl
+  undo tri-high tri-mid = refl
+  undo tri-high tri-high = refl
+
+  data Chart : Nat → Set where
+    end : Chart zero
+    pivot : ∀ {n} → (V n → TriTruth) → Chart n → Chart (suc n)
+
+  observe : ∀ {n} → Chart n → V n → V n
+  observe end [] = []
+  observe (pivot tail rest) (x ∷ xs) =
+    F.triAdd x (tail xs) ∷ observe rest xs
+
+  reopen : ∀ {n} → Chart n → V n → V n
+  reopen end [] = []
+  reopen (pivot tail rest) (q ∷ qs) =
+    sub q (tail (reopen rest qs)) ∷ reopen rest qs
+
+  observeReopen : ∀ {n} (c : Chart n) (q : V n) →
+    observe c (reopen c q) ≡ q
+  observeReopen end [] = refl
+  observeReopen (pivot tail rest) (q ∷ qs) =
+    cong₂ _∷_ (restore q (tail (reopen rest qs))) (observeReopen rest qs)
+
+  reopenObserve : ∀ {n} (c : Chart n) (x : V n) →
+    reopen c (observe c x) ≡ x
+  reopenObserve end [] = refl
+  reopenObserve (pivot tail rest) (x ∷ xs)
+    rewrite reopenObserve rest xs = cong₂ _∷_ (undo x (tail xs)) refl
+
+  -- Changing coordinates does not delete the actual membership test.
+  acquire : ∀ {n} (c : Chart n) (P : V n → Set) →
+    Σ (V n) (λ q → P (reopen c q)) → Σ (V n) P
+  acquire c P (q , proof) = reopen c q , proof
+
+  -- Both signs in a local source span its original direction:
+  -- the difference of the two translated signs is the direction itself.
+  signedDifference : ∀ t v →
+    sub (F.triAdd t (F.triNeg v)) (F.triAdd t v) ≡ v
+  signedDifference tri-low tri-low = refl
+  signedDifference tri-low tri-mid = refl
+  signedDifference tri-low tri-high = refl
+  signedDifference tri-mid tri-low = refl
+  signedDifference tri-mid tri-mid = refl
+  signedDifference tri-mid tri-high = refl
+  signedDifference tri-high tri-low = refl
+  signedDifference tri-high tri-mid = refl
+  signedDifference tri-high tri-high = refl
+
+  signedDifferenceV : ∀ {n} (t v : V n) →
+    minusV (addV t (negV v)) (addV t v) ≡ v
+  signedDifferenceV [] [] = refl
+  signedDifferenceV (t ∷ ts) (v ∷ vs) =
+    cong₂ _∷_
+      (trans (F.triAdd-comm (F.triNeg (F.triAdd t v))
+               (F.triAdd t (F.triNeg v))) (signedDifference t v))
+      (signedDifferenceV ts vs)
