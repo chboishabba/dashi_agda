@@ -68,14 +68,14 @@ plusLower : ∀ a b l → 0ℚᵘ Q.≤ b → 0ℚᵘ Q.≤ l → (l Q.* l) Q.�
 plusLower a b l bn ln ls =
   RP.≤-respˡ-≃ (RP.≃-symm (plusRead a b l))
     (RP.+-monoʳ-≤ (embed a)
-      (RP.*-monoˡ-≤-nonNeg (embedNN b bn) (sqrtLower l ln ls)))
+      (RP.*-monoˡ-≤-nonNeg (sqrtLower l ln ls) (embedNN b bn)))
 
 minusLower : ∀ a b u → 0ℚᵘ Q.≤ b → 0ℚᵘ Q.≤ u → fiveQ Q.≤ (u Q.* u) →
   R._≤_ (R._-_ (embed a) (embed (b Q.* u))) (minusRadical a b)
 minusLower a b u bn un us =
   RP.≤-respˡ-≃ (RP.≃-symm (minusRead a b u))
     (RP.+-monoʳ-≤ (embed a)
-      (RP.neg-mono-≤ (RP.*-monoˡ-≤-nonNeg (embedNN b bn) (sqrtUpper u un us))))
+      (RP.neg-mono-≤ (RP.*-monoˡ-≤-nonNeg (sqrtUpper u un us) (embedNN b bn))))
 
 -- Strict rational endpoint witnesses imply strict native sign.
 plusPositive : ∀ a b l → 0ℚᵘ Q.≤ b → 0ℚᵘ Q.≤ l → (l Q.* l) Q.≤ fiveQ →
@@ -89,5 +89,14 @@ minusPositive : ∀ a b u → 0ℚᵘ Q.≤ b → 0ℚᵘ Q.≤ u → fiveQ Q.�
   (b Q.* u) Q.< a → R._<_ R.0ℝ (minusRadical a b)
 minusPositive a b u bn un us pos =
   RP.<-≤-trans
-    (RP.x<y⇒0<y-x (RP.p<q⇒p⋆<q⋆ (b Q.* u) a pos))
+    (RP.x<y⇒0<y-x (embed (b Q.* u)) (embed a) (RP.p<q⇒p⋆<q⋆ (b Q.* u) a pos))
     (minusLower a b u bn un us)
+
+-- The canonical native radical is 2*phi_B-1, not a chosen square-root
+-- sign. This is the scalar readback used by the golden projector.
+goldenRadical : R._≃_ (R._-_ (R._+_ Phi.bishopPhi Phi.bishopPhi) Phi.one) Phi.sqrtFive
+goldenRadical =
+  let open RP.ℝ-Solver in
+  solve 1 (λ s → (((Κ (+ 1 / 2) ⊗ (Κ (+ 1 / 1) ⊕ s)) ⊕
+    (Κ (+ 1 / 2) ⊗ (Κ (+ 1 / 1) ⊕ s))) ⊖ Κ (+ 1 / 1)) ⊜ s)
+    RP.≃-refl Phi.sqrtFive
