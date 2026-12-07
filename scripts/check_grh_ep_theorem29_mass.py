@@ -52,7 +52,7 @@ print('PASS compact cells',count,'depth',depth,'coefficient margins',minima,flus
 L0=V(32); E0=iv.exp(-L0/2)
 assert (V('9.509')*iv.exp(-a*L0)).b<V('.001')
 assert (e/pi).b<V('.866')
-assert (6/81+3*pi/36).b<1
+assert (V(6)/81+3*pi/36).b<1
 assert (V('12.624')*E0*L0**2+V('.893')*E0*L0+E0**2*L0*(L0+1)).b<1
 # band <= Q+1 on entire tail (split m=.577L+.501).
 assert (V(13)/6*E0*L0).b<1
