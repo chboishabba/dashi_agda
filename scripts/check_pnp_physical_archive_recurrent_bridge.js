@@ -127,21 +127,27 @@ function checkpoint(r,word){
  for(let i=0;i<=extent;i++){let s=T.get(i),last=runs.at(-1);if(last&&last[1]===s)last[0]++;else runs.push([1,s])}
  return {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,word:word.join(''),runs};
 }
-function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success",options={}){
+function buildRecurrent(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Decode,Publish,mode="success",options={}){
  const a=G.gateProgram(J.assembler,false,false,true),A=V.compiler(a.program,a.regs,a.io);
  const d=G.gateProgram(J.assembler,true,true),D=V.compiler(d.program,d.regs,d.io),IP=P.producer(Arc.cookCNFLocal(),false),DP=GB.compose(D,IP);
- const inner={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return q===0?[0,a,0]:null}};
- const td=Tab.tableauProgram(J.assembler,inner),T=V.compiler(td.program,td.regs,td.io),B=CB.bridge(Arc.polynomialClockLocal(1,0),td.regs);
+ const shared=options.machine??null,clock=options.clock??{c:1,d:0};
+ ck(!shared||options.b!==undefined,"shared decision table requires calibrated mode");
+ const inner=shared??{states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return q===0?[0,a,0]:null}};
+ const td=Tab.tableauProgram(J.assembler,inner),T=V.compiler(td.program,td.regs,td.io),B=CB.bridge(Arc.polynomialClockLocal(clock.c,clock.d),td.regs);
  const jd=J.joinProgram(),JM=V.compiler(jd.program,jd.regs,jd.io),C=Base.compose(A,D,DP,B,T,JM,d.regs,jd.regs);
- const outer={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return mode==="unknown"?null:[mode==="empty"?0:1,a,0]}};
- const OP=P.producer(Arc.cookCNFLocal(),true),JP=GB.compose(JM,OP),TP=Tem.templateMachine(Arc.canonicalStandardCall(outer,1,0),0),S=Sel.selectorMachine(TP),Q=Outer.compose(C,JP,S);
+ const outer=shared??{states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return mode==="unknown"?null:[mode==="empty"?0:1,a,0]}};
+ const OP=P.producer(Arc.cookCNFLocal(),true),JP=GB.compose(JM,OP),TP=Tem.templateMachine(Arc.canonicalStandardCall(outer,clock.c,clock.d),clock.d),S=Sel.selectorMachine(TP),Q=Outer.compose(C,JP,S);
  const dd=V.decoderProgram(),DC=V.compiler(dd.program,dd.regs,dd.io);
  const extra=[...A.tags,...D.tags,...T.tags,...JM.tags,...IP.tags,...OP.tags,...B.tags,...TP.tags,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ","Q/end"];
  const DB=Decode.bridge(DC,dd.regs,TP.tags.flatMap(s=>[s,...["-","U","T","D"].map(m=>s+"@"+m)]),true,extra);
  const F=Publish.compose(Q,DB,DC,Publish.retirement());
  const tags=[...extra,...DB.tags,...DC.tags,...TP.tags.flatMap(s=>["U","T","D"].map(m=>s+"@"+m)),"Q/inc","Q/incEnd","Q/source","Q/new","Q/copied","Q/right",
  ...[...extra,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ"].map(s=>"Q/mark:"+s)];
- const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true}),reads=options.priorReads?.slice()??[],stages=options.priorStages?.slice()??[];
+ const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true});
+ return {L,M,shared:!!shared,clock};
+}
+function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success",options={}){
+ const {M,shared,clock}=buildRecurrent(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Decode,Publish,mode,options),reads=options.priorReads?.slice()??[],stages=options.priorStages?.slice()??[];
  const word=options.word??[0,1],seen=new Set(),stageNames=["outer/base/A/","outer/base/D/","outer/base/B/","outer/base/T/","outer/base/J/","outer/outer/","outer/sel/","decodeBridge/","decode/","retire/"];
  const result=run(M,word,Index,options.cap??10000000000,({q,h,t,cursor,T,uncell})=>{
   if(q[0]!=="read")return;
@@ -165,7 +171,7 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
   function circuit(view){let p=view.indexOf(enc("W/old"))+1,gates=[];const take=()=>view[p++]?.slice(6),unary=()=>{let i=0,a;while((a=take())==="u")i++;ck(a==="e","incumbent unary");return i};let a;while((a=take())==="G"){let op=take(),x=unary(),y=unary();ck(["A","R","N"].includes(op)&&x<n+gates.length&&y<n+gates.length,"incumbent gate");gates.push([op,x,y])}ck(a==="o","incumbent output");let out=unary();ck(out<n+gates.length&&gates.length<=s&&view[p]===enc("W/end"),"incumbent bound");return {gates,out}}
   let checked=0;for(let i=0;i<reads.length;i++){let a=reads[i].view,C=circuit(a),address=a.slice(1,n+1).reduce((v,z,j)=>v+(z===enc("W/1")?2**j:0),0);ck(address===(i%word.length)&&a[0]===enc(i===word.length?"W/full":"W/H"),"prefix address");for(let k=0;k<i;k++){let v=Array.from({length:n},(_,j)=>(k>>j)&1);for(let [op,x,y] of C.gates)v.push(op==="A"?v[x]&v[y]:op==="R"?v[x]|v[y]:1-v[x]);ck(v[C.out]===word[k],"original prefix circuit");checked++}}
   if(r.q==="-1")ck(reads.length===word.length+1&&r.shifts===word.length,"complete recurrence");
-  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:true},checked,complete:r.q==="-1",bounded:r.t===(options.cap??10000000000),...(options.checkpoint?{checkpoint:checkpoint(result,word)}:{})};
+  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:!shared,decisionTable:shared?"shared supplied table":"distinct diagnostic tables",clock},checked,complete:r.q==="-1",bounded:r.t===(options.cap??10000000000),...(options.checkpoint?{checkpoint:checkpoint(result,word)}:{})};
  }
  ck(r.q===(mode==="success"?"-1":mode==="empty"?"-2":"-3"),"archive result "+JSON.stringify(r));
  ck(r.cursor===2&&reads.length===(mode==="success"?3:1),"archive read count");
@@ -183,5 +189,5 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  if(mode==="success"){ck(r.shifts===2,"original relocation twice");mem.audit()}
  return {...r,mode,reads,fixture:{n:1,s:0,word,synthetic:true}}
 }
-module.exports={local,run,checkpoint,campaign};
+module.exports={local,run,checkpoint,buildRecurrent,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),require("./check_pnp_physical_archive_publish_bridge.js"),process.argv[2]??"success")));
