@@ -531,15 +531,37 @@ function motifs(){
  // A table is indexed by actual active sign coordinates in sorted order.
  function hyperfabricAcquire(m,rows,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&caps&&["work","cells","width"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0)&&caps.width<=20,"hyperfabric caps");
-  const goal=caps.goal??"witness";ck(goal==="witness"||goal==="count","goal");
+  const goal=caps.goal??"witness",rowMode=caps.rowMode??"direct";ck((goal==="witness"||goal==="count")&&["direct","chain"].includes(rowMode),"goal/mode");
+  const originalM=m,originalRows=rows;let aux=0;
   let work=0,cells=0,bitReserve=0n,peak=0,joins=0,hits=0,initialHits=0,steps=0,serial=0,tableID=0;
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k},reserve=k=>{if(k>caps.cells-cells)throw stop;cells+=k};
-  const result=(status,extra={})=>({status,work,cells,bitReserve:String(bitReserve),peak,joins,hits,initialHits,steps,goal,...extra});
+  const result=(status,extra={})=>({status,work,cells,bitReserve:String(bitReserve),peak,joins,hits,initialHits,steps,goal,rowMode,aux,...extra});
   try{
-   pay(1+m+rows.length);let adj=Array.from({length:m},()=>new Set()),live=Array(m).fill(true),versions=Array(m).fill(0),factors=new Map(),history=[],heap=[],initial=new Map(),cache=new Map(),total=1n;
+   pay(1+m+rows.length);
+   const domains=Array(m).fill(2);
+   if(rowMode==="chain"){
+    let lowered=[];
+    for(let row of rows){
+     pay(1+row.length);let last=-1;
+     for(let [i,a] of row){ck(Number.isSafeInteger(i)&&i>last&&i<originalM&&(a===1||a===2),"original sparse row");last=i}
+     if(row.length<=3){lowered.push(row);continue}
+     // Each introduced coordinate is the unique prefix sum in F3.
+     // 0 is admissible for these auxiliary sums, not original signs.
+     const addRow=a=>{pay(1+a.length);lowered.push(a.sort((x,y)=>x[0]-y[0]))};
+     let prev=m++;domains.push(3);aux++;addRow([row[0],row[1],[prev,2]]);
+     for(let j=2;j<row.length-2;j++){let next=m++;domains.push(3);aux++;addRow([row[j],[prev,1],[next,2]]);prev=next}
+     addRow([row[row.length-2],row[row.length-1],[prev,1]]);
+    }
+    rows=lowered
+   }
+   pay(1+m+rows.length);
+   const radix=ids=>ids.map(i=>domains[i]),volume=ds=>ds.reduce((a,b)=>a*b,1);
+   function digits(k,ds){let a=[];for(let d of ds){pay(1);a.push(k%d);k=Math.floor(k/d)}return a}
+   function value(d,b){return b+(d===2?1:0)}
+   let adj=Array.from({length:m},()=>new Set()),live=Array(m).fill(true),versions=Array(m).fill(0),factors=new Map(),history=[],heap=[],initial=new Map(),cache=new Map(),total=1n;
    // Reserve schoolbook bit operations separately from item work.
-   function mul(a,b){if(goal==="witness")return a&&b?1n:0n;bitReserve+=BigInt(m+1)**2n;return a*b}
-   function plus(a,b){if(goal==="witness")return a||b?1n:0n;bitReserve+=BigInt(m+1);return a+b}
+   function mul(a,b){if(goal==="witness")return a&&b?1n:0n;bitReserve+=BigInt(2*m+1)**2n;return a*b}
+   function plus(a,b){if(goal==="witness")return a||b?1n:0n;bitReserve+=BigInt(2*m+1);return a+b}
    // Maintain exact pair-incidence multiplicity, rather than recompute
    // the whole hub neighbourhood after every local synthesis.
    const neighbours=Array.from({length:m},()=>new Map());
@@ -553,18 +575,18 @@ function motifs(){
    function push(q){let j=heap.length;heap.push(q);while(j){let p=(j-1)>>1;if(!less(q,heap[p]))break;heap[j]=heap[p];j=p;heap[j]=q}}
    function pop(){let q=heap[0],v=heap.pop();if(heap.length){let j=0;heap[0]=v;while(2*j+1<heap.length){let k=2*j+1;if(k+1<heap.length&&less(heap[k+1],heap[k]))k++;if(!less(heap[k],v))break;heap[j]=heap[k];j=k;heap[j]=v}}return q}
    function schedule(i){pay(1);if(live[i])push({i,w:neighbours[i].size,version:++versions[i]})}
-   function get(table,positions,bits){let k=0;for(let p=0;p<positions.length;p++){pay(1);k|=((bits>>positions[p])&1)<<p}return table.val[k]}
+   function get(table,positions,bits){let k=0,mul=1;for(let p=0;p<positions.length;p++){pay(1);k+=bits[positions[p]]*mul;mul*=table.ds[p]}return table.val[k]}
    for(let row of rows){
     ck(Array.isArray(row),"row");pay(1+row.length);let last=-1;
     for(let [i,a] of row){ck(Number.isSafeInteger(i)&&i>last&&i<m&&(a===1||a===2),"sparse row");last=i}
     if(!row.length)continue;
     // A row and a nonzero scalar multiple are the same relation.
-    let a=row[0][1],coeff=row.map(([,v])=>mod(a*v)),key=coeff.join("");
+    let a=row[0][1],coeff=row.map(([,v])=>mod(a*v)),ds=radix(row.map(([i])=>i)),key=ds.join("")+"/"+coeff.join("");
     if(coeff.length>caps.width+1||coeff.length>20)throw stop;
     let t=initial.get(key);if(t){initialHits++}else{
-     let size=2**coeff.length;reserve(size);let val=[];
-     for(let b=0;b<size;b++){pay(1+coeff.length);val.push(mod(coeff.reduce((s,v,j)=>s+v*(1+(b>>j&1)),0))===0?1n:0n)}
-     t={id:tableID++,val};initial.set(key,t)
+     let size=volume(ds);reserve(size);let val=[];
+     for(let b=0;b<size;b++){pay(1+coeff.length);let bs=digits(b,ds);val.push(mod(coeff.reduce((s,v,j)=>s+v*value(ds[j],bs[j]),0))===0?1n:0n)}
+     t={id:tableID++,val,ds};initial.set(key,t)
     }
     pay(t.val.length);if(t.val.every(v=>v===0n))return result("EMPTY",{count:"0"});
     insert(row.map(([i])=>i),t)
@@ -577,20 +599,20 @@ function motifs(){
     let active=[...adj[i]].map(id=>({id,...factors.get(id)})),loc=new Map(U.map((v,j)=>[v,j])),pivot=loc.get(i);
     let pieces=active.map(f=>{pay(1+f.scope.length);let pos=f.scope.map(j=>loc.get(j));return {pos,table:f.table,key:pos.join(",")+":"+f.table.id}});
     pieces.sort((a,b)=>{pay(1+a.key.length+b.key.length);return a.key<b.key?-1:a.key>b.key?1:0});
-    let key=U.length+"/"+pivot+"/"+pieces.map(f=>f.key).join(";");pay(1+key.length);
+    let ds=radix(W),key=radix(U).join("")+"/"+pivot+"/"+pieces.map(f=>f.key).join(";");pay(1+key.length);
     let syn=cache.get(key);
     if(syn)hits++;else{
-     joins++;let size=2**w;reserve(2*size);let val=[],pick=[];
+     joins++;let size=volume(ds);reserve(2*size);let val=[],pick=[];
      for(let b=0;b<size;b++){
-      pay(1+w);let low=b&((1<<pivot)-1),base=low|((b^low)<<1),N=0n,chosen=-1;
-      for(let s=0;s<2;s++){
-       let z=1n,bits=base|(s<<pivot);
+      pay(1+w);let bits=digits(b,ds),N=0n,chosen=-1;bits.splice(pivot,0,0);
+      for(let s=0;s<domains[i];s++){
+       let z=1n;bits[pivot]=s;
        for(let f of pieces){pay(1);z=mul(z,get(f.table,f.pos,bits));if(!z)break}
        if(z){if(chosen<0)chosen=s;N=plus(N,z);if(goal==="witness")break}
       }
       val.push(N);pick.push(chosen)
      }
-     syn={table:{id:tableID++,val},pick};cache.set(key,syn)
+     syn={table:{id:tableID++,val,ds},pick};cache.set(key,syn)
     }
     pay(syn.table.val.length);if(syn.table.val.every(v=>v===0n))return result("EMPTY",{count:"0"});
     pay(1+W.length);history.push({i,W,pick:syn.pick});for(let f of active)remove(f.id);live[i]=false;steps++;
@@ -598,13 +620,14 @@ function motifs(){
     // Only the joint boundary can have changed its incidence.
     for(let j of W)schedule(j)
    }
-   let word=Array(m).fill(0);
+   let word=Array(m).fill(-1);
    for(let {i,W,pick} of history.reverse()){
-    let b=0;for(let j=0;j<W.length;j++){pay(1);ck(word[W[j]]!==0,"reopen boundary");b|=(word[W[j]]-1)<<j}
-    ck(pick[b]>=0,"inhabited synthesis");word[i]=1+pick[b]
+    let b=0,rad=1;for(let j=0;j<W.length;j++){pay(1);let v=W[j],d=domains[v];ck(word[v]>=0,"reopen boundary");b+=(word[v]-(d===2?1:0))*rad;rad*=d}
+    ck(pick[b]>=0,"inhabited synthesis");word[i]=value(domains[i],pick[b])
    }
    for(let row of rows){pay(1+row.length);ck(mod(row.reduce((s,[i,a])=>s+a*word[i],0))===0,"original homogeneous replay")}
-   return result("WITNESS",{...(goal==="count"?{count:String(total)}:{}),word})
+   for(let row of originalRows){pay(1+row.length);ck(mod(row.reduce((s,[i,a])=>s+a*word[i],0))===0,"original row replay")}
+   return result("WITNESS",{...(goal==="count"?{count:String(total)}:{}),word:word.slice(0,originalM)})
   }catch(e){if(e!==stop&&!(e instanceof RangeError))throw e;return result("UNKNOWN",{reason:"resource"})}
  }
  function hyperfabricSource(S,caps){
@@ -654,8 +677,20 @@ function motifs(){
    ck(q.status==="WITNESS"&&q.count===String(2n*3n**BigInt(k))&&w.status==="WITNESS","hub synthesis");
    family.push({k,count:{...q,word:undefined},witness:{...w,word:undefined}})
   }
+  let wide=[];
+  for(let n of [4,8,16,32,64,128,256]){
+   let R=[Array.from({length:n},(_,i)=>[i,1])],expected=(2n**BigInt(n)+2n*(-1n)**BigInt(n))/3n;
+   let q=hyperfabricAcquire(n,R,{...caps,rowMode:"chain",width:3}),w=hyperfabricAcquire(n,R,{...caps,rowMode:"chain",goal:"witness",width:3}),old=hyperfabricAcquire(n,R,{...caps,width:3});
+   ck(q.status==="WITNESS"&&q.count===String(expected)&&w.status==="WITNESS"&&(n===4||old.status==="UNKNOWN"),"wide ternary chain");
+   wide.push({n,count:{...q,word:undefined},witness:{...w,word:undefined},direct:old.status})
+  }
+  let chained=0;
+  for(let mask=0;mask<256;mask++){
+   let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),N=0n;for(let b=0;b<8;b++)N+=BigInt(V.valid(F,BigInt(b)));
+   let q=hyperfabricSource(S,{...caps,rowMode:"chain"});ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N,"chained original source");chained++
+  }
   for(let k of ["cells","width","work"]){let q=hyperfabricAcquire(3,[[[0,1],[1,1],[2,1]]],{...caps,[k]:0});ck(q.status==="UNKNOWN","local admission")}
-  return {cases,points,counts,witnesses,work,hits,peak,family,status:"PASS"}
+  return {cases,points,counts,witnesses,work,hits,peak,family,wide,chained,status:"PASS"}
  }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
