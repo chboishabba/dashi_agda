@@ -2569,3 +2569,252 @@ Fourier acceptance, E8 reference rank minimality and native
 Fourier execution remain independently controlled. Preserve
 existing musical and E8 consumer scope, no duplicate runtime
 or unsupported physical interpretation.
+
+
+## T. Exact chart range, constructive global inverse and chart-domain history decision
+
+Starting verified heads #1582 dd3cdc6b, #1580 07cda3bb,
+#1576 723c632e, #1579 eb86a80e, all mergeable at initial check.
+Original inverse Koenigs remainder/orbit/Schroeder modules recovered
+by search; they do not already supply this full inverse certificate.
+Reuse Q finite germ producer, S phase/field/RowOracle, H original
+Schroeder recurrence, no duplicate dynamics. Classical Koenigs,
+Rouche, Cauchy, Baker and differential radical invariants retain
+credit; JMD/DASHI supplies the consumer-relative chart weld.
+
+### T1. Actual global stationary chart image
+
+Using S1 positive boundary factors, on each circle gap between
+two successive p_j the chart phase is constant:
+d arg h(e^{i theta})/d theta=Re(alpha/q)=0 away from drivers,
+and h extends there, including the driver where h'=0. The
+modulus diverges at the gap endpoints, and its derivative in
+theta is Re(i alpha/q), nonzero except at the unique driver
+zeta_j in that gap. Hence it reaches its unique minimum there.
+The constant phases of consecutive arcs differ by gamma_j*pi
+across p_j, with total 2pi and all positive increments. They
+are distinct. Thus finite boundary values are exactly the radial
+slits {s h(zeta_j): s>=1}. They cannot be interior image points:
+continuity of the univalent inverse at any interior image point
+would contradict the sequence tending to the unit circle.
+Conversely any finite boundary point of h(D) is the limit of
+images of points tending to the circle; a subsequence tends
+to a regular boundary point or a p_j. The latter gives modulus
+infinity and cannot produce a finite boundary point. Therefore
+there are no other finite boundary points. The complement of
+the radial slits is connected (radial contraction to zero);
+h(D) is open and relatively closed in it and contains zero.
+Consequently h(D)=C minus the union of those closed rays.
+This is stationary radial, not the remaining general chordal
+global conformal image or a new claim over the original paper.
+
+For exact algebraic target w!=0, compare arg(w) to the phase
+of each h(zeta_j) via S2 argument forms. If no match, w is inside.
+At a matching phase compare log|w|+sum gamma_j log|1-zeta_j/p_j|
+to zero. Negative is inside; zero is the excluded tip; positive
+is outside. All log arguments are positive algebraic. Baker
+basis reduction works for real logarithms exactly as for
+arguments; rational coefficients reduce to an algebraic
+product, and here no period ambiguity. Positive real logs
+enclosed via binary range reduction and the atanh series
+log x=2 sum_(k>=0) t^(2k+1)/(2k+1), t=(x-1)/(x+1)
+for 1<=x<=2, with geometric remainder
+2 t^(2n+1)/((2n+1)(1-t²)). This is an exact bounded chart-range
+decision. No assumption that physical inverse is algebraic.
+
+### T2. Constructive inverse certificate on the whole disk
+
+S1 boundary factors yield coefficientwise majorant
+z product(1-z)^(-gamma_j)=z/(1-z)^2. Thus |h_k|<=k.
+Tail after N at |z|<=r<1 is r^(N+1)(N+1-Nr)/(1-r)^2.
+From h/z factors |h/z|>=(1+R)^-2 and |q|<=B(1+R)/(1-R),
+|h'|>=(1-R)/(1+R)^3 on |z|<=R. From the same coefficient
+majorant, |h''|<=(4+2R)/(1-R)^4. Define these bounds m,H.
+For proposal z0 and physical radius e with |z0|+e<=R<1,
+chart target ball B(w0,delta), the condition
+  |h(z0)-w0|+delta < m*e-H*e²/2
+certifies all target inverses in B(z0,e). Indeed on its
+boundary the difference of h(z)-w from h'(z0)(z-z0) is
+at most H e²/2+|h(z0)-w0|+delta < m e, so Rouche gives
+one zero counting multiplicity, and univalence gives
+global uniqueness. This is a certificate anywhere in D,
+not merely the previous small inverse disk. Exact coefficient
+producer uses original h recurrence with normalized positive
+weights and conjugate sites enclosed in rational complex balls.
+Each operation outward-rounds dyadically; radius is Euclidean,
+center L1 bounds products; sqrt norm bound uses integer sqrt.
+Floating Newton continuation is ONLY a proposal, not evidence.
+A failed proposal, insufficient precision or wide target ball
+returns unknown, never outside unless T1 separately proves it.
+The numerical proposal uses fixed machine precision and finite
+degree, so does not promise arbitrarily fine constructive
+reconstruction under refinement; exact rational Newton or
+certified exhaustive proposal search remains needed for that.
+For an admitted interior w, existence of arbitrarily small
+positive-margin certificates follows from h'!=0, density of
+rational centers and converging coefficient/tail bounds; it
+does not imply the bounded float proposal algorithm always
+finds them.
+
+check_loewner_chart_admission.py at 7b26997f implements T1/T2
+and public typed exact algebraic admission (rejects strings,
+floating expressions, nonpositive weights, nonunit or duplicate
+sites; degree/precision and tolerance gate). Rational chart
+balls accepted as uncertainty, not algebraic exact points.
+Separate spawned process, bounded poll, terminate then kill
+and join on wall budget, public invalid/unknown receipts.
+Trusted typed Python inputs only, not sandbox for untrusted
+code or serialization; memory and descendant process budgets
+are not yet integrated. Supervisor applied to reconstruction,
+not every legacy checker. Final exact local replay 6.00 s:
+2 log identities, 5 range cases including tip/outside,
+6 inverse certificates (3 independently known physical
+preimages, 2 non-antipodal/algebraic driver sources, 1
+uncertain target ball); wide-ball, floating/string input and
+wall-budget refusals, supervised outside case. Blob
+bde38a3468f716ccc9cb1ba984eae3509ce8bed3 matches repository.
+
+### T3. Eliminate physical algebraicity from analytic row identities
+
+For exact chart state w let z(r)=g(rw), alpha=-B,
+so alpha*r*z'=V(z), z(0)=0. Blow up the attracting origin:
+  z(r)=r*u(r), u(0)=w.
+Then
+  u'=(V(r*u)-alpha*r*u)/(alpha*r²).
+Because V(z)=alpha z+O(z²), the numerator is divisible by
+r² and the resulting rational vector field is regular at
+r=0. More explicitly with V=N/D, D(0)=1, the polynomial
+numerator N(r*u)-alpha*r*u D(r*u) is divisible by r².
+The denominator after removing r² is alpha D(r*u), nonzero
+on admitted trajectories. Treat r as an extra coordinate,
+dr/dr=1; for a synchronized pair multiply both fields and
+the r component by D(r*u)D(r*v)>0. Thus Q/S's exact
+polynomial Lie test applies at r=0 to the exact algebraic
+chart states w,v, with no nonalgebraic physical point input.
+Equality of scalar rows on u,v is equivalent to equality
+of rows on z(r), since r>0. Local identity extends by analytic
+continuation to all r in (0,1] for admitted inverse charts.
+The same exact polynomial graph verification works with
+r retained as a variable. Shared RowOracle generalized by
+using last four state coordinates and retaining any common
+parameter in graph polynomial check (79698855); no new
+independent Lie backend.
+
+### T4. Stronger rank-two rigidity, eliminates transformed fan for equality
+
+For a non-ray stationary trajectory rank two means its
+visited open chamber rows include two independent rows.
+A trajectory that never crosses a positive observation ray
+stays in one of the open wedges between adjacent positive
+rays, divided by one negative ray; the two rows in that
+wedge are opposites. Hence rank two requires an actual
+sign-changing crossing of a positive ray (finite switches
+from O2; tangencies do not introduce a second row).
+Suppose full histories of two distinct states agreed.
+Near that crossing the output label is fixed and nonzero;
+the two active rows on the first trajectory are a and a-b,
+in the rotated original ray frame. On each side equality
+with the corresponding row of the second trajectory
+extends to a global analytic identity. The second
+trajectory cannot use the same row on both sides:
+subtracting the identities would force b identically
+zero on the first trajectory, contradicting a genuine
+crossing. Invariant positive-ray second trajectories
+are likewise excluded. Thus both distinct rows occur on
+the second trajectory, in either matching or swapped order.
+At the crossing instant continuity and the two analytic
+identities give a=c=c-d, so d=0 and both physical states
+equal a times the same positive ray. Injectivity of the
+original flow forces their initial states equal. This
+contradiction proves rank-two complete histories are
+identity-complete. No need to prove a nontrivial rank-two
+equal transformation or search a transformed fan. S's
+rank-two positive identical-state fixture was not a
+missing nontrivial equal witness: such distinct witnesses
+are impossible by this theorem. This is the specific
+actual directional observer geometry, not a general
+rank-two claim for arbitrary piecewise-linear observers.
+LoewnerStationaryRowRankExact.agda extends original row
+owner with division-free positiveRayMeet, swapped meet
+and InjectiveMeet.crossingForcesIdentity proof bodies
+(48a0fe14). Analytic continuation, real carrier order
+and crossing production remain outside that rational
+algebraic seam; no kernel execution.
+
+### T5. Constructive chart-domain fan bounds and actual consumer
+
+If exact w has a certified inverse ball B(z0,e), obtain
+r_lo<=|h^-1(w)|<=r_hi<1 by rational norm bounds. The actual
+chart angular level curve exists uniquely at every physical
+radius in (0,1) by R1, whether or not that point is before
+the candidate's physical initial radius. Use S's algebraic
+critical radius and phase comparison with target arg(w),
+not arg h(x) at a nonalgebraic x. For an algebraic radius
+R, fan_to determines exactly the open sectors visited by
+the angular level curve on (0,R): start with chart direction
+at zero; if it lies on a fan wall, take first monotone
+interval sign (or invariant wall). Add adjacent sectors
+at every strict interior crossing; at an interior critical
+radius use the signs on either side, ignoring tangencies.
+A hit exactly at R adds no extra sector; a crossing
+strictly below R visits both. This is exact visited sector
+set on the open radial interval, including initial physical
+time by continuity of the actual observer. An invariant
+positive ray contributes a selected row; an invisible
+invariant ray contributes no nonzero row. Thus
+  rows(r_lo) subset actual rows subset rows(r_hi).
+If lower contains rank two, distinct chart states are
+certainly distinct histories by T4. If row bounds agree,
+the actual row set is exact and rank-zero/one S decision
+applies on the regularized chart-domain analytic oracle.
+If not, retain unknown; do not guess initial boundary
+side. Exact chart-germ mismatch at r=0 on two strictly
+interior late directions is an early exact refusal.
+This pays chart-to-physical algebraicity mismatch for
+admitted exact algebraic chart candidates with certified
+row sets, not arbitrary constructive real equality.
+Uncertainty-bearing chart balls have physical inverse
+certificates T2, but are NOT coerced into point identities
+for T3/T5. Their full-history equivalence requires
+additional interval/consumer-specific proof, not equality
+of approximate centers. Actual costed experiment selector
+and general exact boundary ambiguity remain outstanding.
+
+check_loewner_chart_history.py at e0f9674d consumes actual
+Q inverse_coeff/germ/candidates and S RowOracle. Executed:
+1 actual finite chart candidate produced and reconstructed,
+2 regularized row identity controls, non-antipodal chart
+reflection equal, unequal non-antipodal chart reflection
+distinct by exact late-germ mismatch, one rank-two
+lower-radius fan witness on source -1 (known initial
+z=(1+i)/2, lower radius 7/10). First asymmetric fan
+sweep exceeded 90 s; added early chart-germ refusal,
+final replay 30.96 s. The rank-two fixture checks the
+lower-radius fan producer, not an independently exercised
+decide_chart rank-two return branch. The previous S
+physical-input regression independently replayed after
+generalizing RowOracle: 6/6 cases, 33.24 s.
+All three local executed blob hashes match repository:
+bde38a3468f716ccc9cb1ba984eae3509ce8bed3 inverse/range,
+06a76471e9e0f3b8d36be9f6d622624d6f2be412 shared oracle,
+75153757159c34045249358c50eb95d3a4958d87 chart history.
+No Agda/Lean/Cargo installed, no CI or native acceptance.
+
+### T6. Remaining controlling cut
+
+Actual stationary global radial image theorem, bounded exact
+algebraic chart-range comparator, global inverse ball producer,
+chart-domain analytic identity, rank-two rigidity and
+chart-input global partial receiver now written/implemented.
+Remaining: arbitrary precision constructive proposal producer,
+exact initial wall ambiguity or robust partial refusal, broad
+adversarial algebraic cases, bounded worker applied to full
+chart-history/physical-history APIs, memory/descendant budgets,
+uncertainty-bearing chart-ball consumer decisions and actual
+costed acquisition. Formal real/Bishop analytic primitive,
+boundary image, inverse, derivative and Rouche/Baker transport,
+rank-two continuation/guard, Lie ideal and fan kernel proofs
+remain. Original chordal global explicit conformal images,
+music catalogue/Fourier/voice-leading kernel acceptance,
+E8 rank minimality and native Fourier acceptance independently
+retained. No modifications to sibling branches in this tranche.
