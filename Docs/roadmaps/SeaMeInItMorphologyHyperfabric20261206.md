@@ -529,3 +529,111 @@ partition_from_design_candidates is not yet automatically running the
 new coupled solver. Neither a finite search nor a converged synthetic
 fixture authorizes human fit or fabrication. No CI, SLR dependency,
 E8 edits, merge or physical acceptance.
+
+
+## 2026-12-07 — original ROM -> sewn physical candidate -> manufacturing selection
+
+This tranche connects the existing three-result path rather than adds
+a new carrier. Reopened #1291 e637a9a2 and existing SMII #1578/#77.
+JMD/DASHI owns the consumer/geometry integration; classical FEM,
+thermal conduction, domain decomposition and broad-phase distance
+bounds retain prior-art ownership. No new analytical claim for Loewner,
+E8, anatomical symmetry, or continuous garment optimization.
+
+### Actual source roster and proof
+
+SeaMeInItPointwiseReductionExact (2b8361f2) extends the ORIGINAL
+ordered contributions with AllHistories admission, zeroWeightDoesNotDischarge,
+historyReadback along an actual inverse, and a concrete zero-measure
+weighted-numerator collision separated by the unweighted peak.
+All hard history predicates are required independent of the measure;
+w(q)=0 does not inhabit a physical predicate P(q). Source written,
+Agda not installed, not kernel-checked.
+
+The original ROM aggregation producer now retains the digest of the
+actual numerical basis (canonical shape + float64 ordered values),
+reusing the existing pointwise digest rather than inventing a parallel
+basis. The physical adapter refuses absent/mismatched basis identity,
+incomplete original admitted ordinal/pose roster, mismatched per-field
+measures, missing uncompressed demand, or a different declared reference
+carrier digest. Duplicate pose names remain distinct ordinals. Explicit
+source cloth correspondence, loads, anchors, heat and contact lower
+bounds still come from the source history producer; these are NOT
+inferred from a ROM coefficient or assumed body-to-cloth identity.
+A bijective sewn-to-source nodal map is mandatory for this adapter;
+ambiguous split cloth loads refuse a candidate, not the entire search.
+Actual assembly and source order are retained and inverse reopened.
+
+### Physical demand consumers and objective
+
+For same-carrier reconstructed field v and measured finite residual
+e=|actual-v|, retain both actual values and conservative v+-e enclosure.
+For P1 temperature cap T_cap, check solved nodal T <= lower(T_cap)
+at every vertex; barycentric interpolation preserves this comparison.
+For explicit source-face edge-basis direction a=(a1,a2), current
+direction t=normalize(a1(x1-x0)+a2(x2-x0)), compare achieved
+t^T N t (N/m) with max upper nodal demand on that face. Constant
+face resultants bound the affine nodal floor in this finite model.
+This is NOT a pressure or injury threshold.
+For a risk face with vertices x_i, centroid c and r=max|x_i-c|,
+all face points lie in the ball B(c,r) by convexity. For a seam segment
+s and footprint radius rho, distance(c,s)>r+rho implies every point
+of the face is farther than rho from s by the triangle inequality.
+Reject possible overlap when upper nodal risk exceeds the threshold
+and this strict separation cannot be established. Euclidean distance
+is a lower bound on intrinsic surface path distance, so the broad
+phase is conservative (may reject valid candidates). It checks solved
+finite histories, not arbitrary continuous histories, actual allowance
+geometry or directed-rounding certification.
+
+The existing evaluate_domain/FullSuitPartitioner receives the assembled
+physical evaluator. Per candidate: geometry and paired-seam length
+admission; actual source-face ordered constitutive parameters;
+design-specific positive sheet conductance; solve EVERY admitted history;
+verify convergence and hard demand; compute normalized weighted SOLVED
+membrane energy; add seam cost once and declared process cost once.
+Manufacturing callback sees actual solved payload before selection;
+consumer copies protect the retained result against ordinary mutation.
+Prescribed-pose energy is not re-added, and legacy diagnostic path
+remains. Process compiler and demand callback must be supplied; this
+does not certify machine or real wearable feasibility. Public
+partition_from_rom_histories retains source demand/residual fields and
+the actual selected assembled histories. The separate nonary
+finite-state compiler remains available; it is not automatically
+invoked as a production-scale coupled initializer by this new route.
+
+### Executed finite controls
+
+Four focused pytest cases passed against exact committed history_physics
+and membrane_equilibrium blobs, matching extracted original thermal/seam
+and joint_metric functions, and exact committed reference test blob.
+See SMII roadmap for source identifiers. Two-history, two-triangle
+synthetic specimen: both histories solve; weight-zero hazard rejects
+sewn candidate while uncut candidate passes. Source ordering deliberately
+permuted and inverse readback verified. Solved energy .001383679861952214 J,
+x=1.0278951754533996 m, T=310.4203462241005 K at source node 2,
+free residual 9.608940954031198e-8 N, heat residual 0 W. All-clear
+sewn control charges seam .28284271247461906 J once, total
+.28422639233657127 J. Wrong basis, missing history, different carrier,
+ambiguous weld, zero-step convergence refused. Directional and thermal
+gates and legacy path exercised. Original actual producer-to-pattern
+integration tests written, not executed in complete package. No
+personal body, calibrated fabric, hardware, CI or kernel run.
+
+### Remaining P0 terminal cut
+
+| P0 | This tranche | Remaining substantive producer |
+|---|---|---|
+| 1 | explicit reference/basis/ordered sewn node correspondence and inverse readback | actual cross-remesh common refinement, anatomical acquisition and independent body/cloth atlas |
+| 2 | original admitted roster and actual finite source residual consumer enclosure | actual ROM and B0 source payload, continuous history/tensor bounds and numerical certification |
+| 3 | physical candidate solves across each admitted history, finite force/thermal/risk consumers | general body contact/friction, bending, seam compliance, calibrated multi-physics and pressure |
+| 4 | whole-candidate physical and manufacturing demand path | actual calibration, process compiler and machine/allowance evidence |
+| 5 | connected whole-domain finite cut/material candidate search with solved energy replacement | scalable geometry-generated candidates and nonary/Schur continuous refinement integrated with actual ROM |
+
+G1/G2 personalized body acceptance and G4 actual movement producer
+remain controlling upstream dependencies, but controlled geometry
+advances independently. Next concrete work: source-bound cross-mesh
+common refinement and actual load/demand/boundary-condition producer
+from the personal body + ROM kernels, with generalized seam/contact
+constraints and continuous consumer residual. No implication of
+terminal garment or human safety acceptance.
