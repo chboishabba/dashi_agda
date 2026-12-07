@@ -1742,5 +1742,19 @@
     "verification": "exact finite controls passed; ordinary proofs source-written, no continuous integration/independent or kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P44StapleLaplaceCompanion": {
+    "entry": "1d94f80a6d8ec9c5bc4f1ade70b0eaba9f929609",
+    "proof": "Docs/physics/YMClayTerminalStapleLaplaceCorrection20261207.md",
+    "regression": "scripts/check_ym_staple_laplace.py",
+    "scriptBlob": "19f3911bb573f7773eeaba0d59e3a0e1fa5a9153",
+    "checks": 38154,
+    "thermal": "actual uniform coherent Laplace coefficient and O(beta^-2) centered exterior error retaining D",
+    "normal": "quartic ambient correction O(beta^-3/2), SU2 explicit polynomial O(beta^-2)",
+    "bridge": "P183 thermal collective centered two-ended physical bound, no global H1",
+    "remainingB": "actual growing-support calibration, joint relative-staple noncontact physical IR margin or direct P45; selected actor and acceptance",
+    "verification": "local exact controls PASS, ordinary proofs written, no continuous Wilson or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
