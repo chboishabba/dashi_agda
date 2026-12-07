@@ -525,6 +525,132 @@ function motifs(){
   let refused=0;for(let k of ["cells","algebra","work"]){let q=fullSupportPrimal(bad,7,{...caps,keyMode:"situated",goal:"witness",binaryKernel:V,[k]:0});ck(q.status==="UNKNOWN","cap "+k);refused++}
   return {cases,points,oldStates,newStates,oldWork,newWork,hits,splits,forced,binary,witnessStates,witnessWork,family,negativeSCC:neg.status,refused,status:"PASS"}
  }
+
+ // Recursive local synthesis on original sparse homogeneous equations.
+ // Each complete joint boundary is retained, not merely pair projections.
+ // A table is indexed by actual active sign coordinates in sorted order.
+ function hyperfabricAcquire(m,rows,caps){
+  ck(Number.isSafeInteger(m)&&m>=0&&caps&&["work","cells","width"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0)&&caps.width<=20,"hyperfabric caps");
+  const goal=caps.goal??"witness";ck(goal==="witness"||goal==="count","goal");
+  let work=0,cells=0,bitReserve=0n,peak=0,joins=0,hits=0,initialHits=0,steps=0,serial=0,tableID=0;
+  const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k},reserve=k=>{if(k>caps.cells-cells)throw stop;cells+=k};
+  const result=(status,extra={})=>({status,work,cells,bitReserve:String(bitReserve),peak,joins,hits,initialHits,steps,goal,...extra});
+  try{
+   pay(1+m+rows.length);let adj=Array.from({length:m},()=>new Set()),live=Array(m).fill(true),versions=Array(m).fill(0),factors=new Map(),history=[],heap=[],initial=new Map(),cache=new Map(),total=1n;
+   // Reserve schoolbook bit operations separately from item work.
+   function mul(a,b){if(goal==="witness")return a&&b?1n:0n;bitReserve+=BigInt(m+1)**2n;return a*b}
+   function plus(a,b){if(goal==="witness")return a||b?1n:0n;bitReserve+=BigInt(m+1);return a+b}
+   function insert(scope,table){let id=serial++;factors.set(id,{scope,table});for(let i of scope){pay(1);adj[i].add(id)}}
+   function remove(id){let f=factors.get(id);for(let i of f.scope){pay(1);adj[i].delete(id)}factors.delete(id)}
+   function boundary(i){let s=new Set([i]);for(let id of adj[i]){let f=factors.get(id);pay(1+f.scope.length);for(let j of f.scope)s.add(j)}return [...s].sort((a,b)=>{pay(1);return a-b})}
+   const less=(a,b)=>{pay(1);return a.w<b.w||a.w===b.w&&a.i<b.i};
+   function push(q){let j=heap.length;heap.push(q);while(j){let p=(j-1)>>1;if(!less(q,heap[p]))break;heap[j]=heap[p];j=p;heap[j]=q}}
+   function pop(){let q=heap[0],v=heap.pop();if(heap.length){let j=0;heap[0]=v;while(2*j+1<heap.length){let k=2*j+1;if(k+1<heap.length&&less(heap[k+1],heap[k]))k++;if(!less(heap[k],v))break;heap[j]=heap[k];j=k;heap[j]=v}}return q}
+   function schedule(i){if(live[i])push({i,w:boundary(i).length-1,version:++versions[i]})}
+   function get(table,positions,bits){let k=0;for(let p=0;p<positions.length;p++){pay(1);k|=((bits>>positions[p])&1)<<p}return table.val[k]}
+   for(let row of rows){
+    ck(Array.isArray(row),"row");pay(1+row.length);let last=-1;
+    for(let [i,a] of row){ck(Number.isSafeInteger(i)&&i>last&&i<m&&(a===1||a===2),"sparse row");last=i}
+    if(!row.length)continue;
+    // A row and a nonzero scalar multiple are the same relation.
+    let a=row[0][1],coeff=row.map(([,v])=>mod(a*v)),key=coeff.join("");
+    if(coeff.length>caps.width+1||coeff.length>20)throw stop;
+    let t=initial.get(key);if(t){initialHits++}else{
+     let size=2**coeff.length;reserve(size);let val=[];
+     for(let b=0;b<size;b++){pay(1+coeff.length);val.push(mod(coeff.reduce((s,v,j)=>s+v*(1+(b>>j&1)),0))===0?1n:0n)}
+     t={id:tableID++,val};initial.set(key,t)
+    }
+    pay(t.val.length);if(t.val.every(v=>v===0n))return result("EMPTY",{count:"0"});
+    insert(row.map(([i])=>i),t)
+   }
+   for(let i=0;i<m;i++)schedule(i);
+   while(steps<m){
+    pay(1);let q;do{pay(1);ck(heap.length,"live heap");q=pop()}while(!live[q.i]||q.version!==versions[q.i]);
+    let i=q.i,U=boundary(i),W=U.filter(j=>j!==i),w=W.length;peak=Math.max(peak,w);
+    if(w>caps.width||U.length>20)throw stop;
+    let active=[...adj[i]].map(id=>({id,...factors.get(id)})),loc=new Map(U.map((v,j)=>[v,j])),pivot=loc.get(i);
+    let pieces=active.map(f=>{pay(1+f.scope.length);let pos=f.scope.map(j=>loc.get(j));return {pos,table:f.table,key:pos.join(",")+":"+f.table.id}});
+    pieces.sort((a,b)=>{pay(1+a.key.length+b.key.length);return a.key<b.key?-1:a.key>b.key?1:0});
+    let key=U.length+"/"+pivot+"/"+pieces.map(f=>f.key).join(";");pay(1+key.length);
+    let syn=cache.get(key);
+    if(syn)hits++;else{
+     joins++;let size=2**w;reserve(2*size);let val=[],pick=[];
+     for(let b=0;b<size;b++){
+      pay(1+w);let low=b&((1<<pivot)-1),base=low|((b^low)<<1),N=0n,chosen=-1;
+      for(let s=0;s<2;s++){
+       let z=1n,bits=base|(s<<pivot);
+       for(let f of pieces){pay(1);z=mul(z,get(f.table,f.pos,bits));if(!z)break}
+       if(z){if(chosen<0)chosen=s;N=plus(N,z);if(goal==="witness")break}
+      }
+      val.push(N);pick.push(chosen)
+     }
+     syn={table:{id:tableID++,val},pick};cache.set(key,syn)
+    }
+    pay(syn.table.val.length);if(syn.table.val.every(v=>v===0n))return result("EMPTY",{count:"0"});
+    pay(1+W.length);history.push({i,W,pick:syn.pick});for(let f of active)remove(f.id);live[i]=false;steps++;
+    if(W.length)insert(W,syn.table);else total=mul(total,syn.table.val[0]);
+    // Only the joint boundary can have changed its incidence.
+    for(let j of W)schedule(j)
+   }
+   let word=Array(m).fill(0);
+   for(let {i,W,pick} of history.reverse()){
+    let b=0;for(let j=0;j<W.length;j++){pay(1);ck(word[W[j]]!==0,"reopen boundary");b|=(word[W[j]]-1)<<j}
+    ck(pick[b]>=0,"inhabited synthesis");word[i]=1+pick[b]
+   }
+   for(let row of rows){pay(1+row.length);ck(mod(row.reduce((s,[i,a])=>s+a*word[i],0))===0,"original homogeneous replay")}
+   return result("WITNESS",{...(goal==="count"?{count:String(total)}:{}),word})
+  }catch(e){if(e!==stop&&!(e instanceof RangeError))throw e;return result("UNKNOWN",{reason:"resource"})}
+ }
+ function hyperfabricSource(S,caps){
+  ck(S.status==="SYSTEM","original source");
+  // Construct sparse homogenized rows directly from literal occurrences.
+  let rows=[],sourceWork=1+S.variables+S.rows.length;
+  for(let row of S.rows){
+   sourceWork+=1+row.terms.length;
+   if(sourceWork>caps.work)return {status:"UNKNOWN",reason:"source"};
+   let a=row.terms.map(t=>t.slice()),h=mod(-row.target-a.reduce((s,[,v])=>s+v,0));
+   if(h)a.push([S.variables,h]);rows.push(a)
+  }
+  if(sourceWork>caps.work)return {status:"UNKNOWN",reason:"source"};
+  let q=hyperfabricAcquire(S.variables+1,rows,{...caps,work:caps.work-sourceWork});
+  if(q.work!==undefined)q.work+=sourceWork;
+  if(q.status!=="WITNESS")return q;
+  // Reserve final source verification and deterministic functional reopening.
+  let replay=1+S.variables+S.gates.length*12+S.source.reduce((s,a)=>s+1+a.length,0)+S.rows.reduce((s,a)=>s+1+a.terms.length,0);
+  if(replay>caps.work-q.work)return {...q,status:"UNKNOWN",reason:"replay",word:undefined,count:undefined};
+  q.work+=replay;
+  let x=codeReopen(S,q.word),bits=x.slice(0,S.n);ck(originalWitness(S,bits)&&lift(S,bits).every((v,i)=>v===x[i]),"original hyperfabric witness");
+  if(q.goal==="count"){let N=BigInt(q.count);ck(N%2n===0n,"reference multiplicity");q.codeCount=q.count;q.count=String(N/2n)}
+  return {...q,model:bits}
+ }
+ function hyperfabricCampaign(V){
+  let caps={work:50000000,cells:2000000,width:12,goal:"count"},cases=0,points=0,counts=0,witnesses=0,work=0,hits=0,peak=0;
+  let seed=369104,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+  for(let m=0;m<=8;m++)for(let k=0;k<40;k++){
+   let H=Array.from({length:rnd(6)},()=>Array.from({length:m},()=>rnd(3))),N=0n;
+   for(let b=0;b<2**m;b++){let y=Array.from({length:m},(_,j)=>1+(b>>j&1));if(H.every(a=>mod(a.reduce((s,v,j)=>s+v*y[j],0))===0))N++;points++}
+   let R=H.map(a=>a.flatMap((v,i)=>v?[[i,v]]:[])),q=hyperfabricAcquire(m,R,caps),w=hyperfabricAcquire(m,R,{...caps,goal:"witness"});
+   ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N&&w.status===(N?"WITNESS":"EMPTY"),"generic local synthesis");
+   cases++;work+=q.work;hits+=q.hits;peak=Math.max(peak,q.peak)
+  }
+  let C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<256;mask++){
+   let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),N=0n;for(let b=0;b<8;b++)N+=BigInt(V.valid(F,BigInt(b)));
+   let q=hyperfabricSource(S,caps),w=hyperfabricSource(S,{...caps,goal:"witness"});
+   ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N&&w.status===(N?"WITNESS":"EMPTY"),"original local synthesis "+JSON.stringify({mask,q,w}));
+   if(N)ck(originalWitness(S,q.model)&&originalWitness(S,w.model),"original replay");
+   counts++;witnesses++;work+=q.work;hits+=q.hits;peak=Math.max(peak,q.peak)
+  }
+  let family=[];
+  for(let k of [2,4,8,16,32,64,128,256]){
+   let m=3*k+1,R=Array.from({length:k},(_,i)=>[[i,2],[k+2*i,1],[k+2*i+1,1],[m-1,1]]);
+   let q=hyperfabricAcquire(m,R,caps),w=hyperfabricAcquire(m,R,{...caps,goal:"witness"});
+   ck(q.status==="WITNESS"&&q.count===String(2n*3n**BigInt(k))&&w.status==="WITNESS","hub synthesis");
+   family.push({k,count:{...q,word:undefined},witness:{...w,word:undefined}})
+  }
+  for(let k of ["cells","width","work"]){let q=hyperfabricAcquire(3,[[[0,1],[1,1],[2,1]]],{...caps,[k]:0});ck(q.status==="UNKNOWN","local admission")}
+  return {cases,points,counts,witnesses,work,hits,peak,family,status:"PASS"}
+ }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
   for(let k=0;k<32;k++){let [a,b,z,w,s]=Array.from({length:5},(_,i)=>k>>i&1);let h=mod(a+b-z-2*w)===0&&mod(z+w+s-1)===0;ck(h===(z===(a^b)&&w===a*b&&s===1-z-w),"local unique");local++;localModels+=Number(h)}
@@ -544,6 +670,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign,chartCampaign,situatedCampaign}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign,chartCampaign,situatedCampaign,hyperfabricAcquire,hyperfabricSource,hyperfabricCampaign}
 }
-if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),observer:module.exports.observerCampaign(require('./check_pnp_colour_tension_20261208.js'),V),witness:module.exports.witnessCampaign(V),charts:module.exports.chartCampaign(V),situated:module.exports.situatedCampaign(V)},null,2));}}
+if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),observer:module.exports.observerCampaign(require('./check_pnp_colour_tension_20261208.js'),V),witness:module.exports.witnessCampaign(V),charts:module.exports.chartCampaign(V),situated:module.exports.situatedCampaign(V),hyperfabric:module.exports.hyperfabricCampaign(V)},null,2));}}
