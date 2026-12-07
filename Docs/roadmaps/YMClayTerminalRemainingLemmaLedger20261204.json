@@ -1756,5 +1756,21 @@
     "verification": "local exact controls PASS, ordinary proofs written, no continuous Wilson or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P45Action": {
+    "entry": "59bfd34bb222f5bbdc56face943e503027b57d33",
+    "proof": "Docs/physics/YMClayTerminalOneColourCurvatureAction20261207.md",
+    "regression": "scripts/check_ym_one_colour_action.py",
+    "scriptBlob": "638fd1ee6ca2e6eec1483194d2755e59a924e343",
+    "checks": 22488,
+    "action": "P185 actual one-independent-colour generated action and arbitrary original row source differentiation; exact fundamental SU2 weighted pair energy scalar factor",
+    "curvature": "P186 positive increasing convex SU2 scalar generated energy, exact signed Hessian and positive rank-one term",
+    "collective": "P187 all admitted compact simple G actual one-colour derivative comparison in deterministic l2 norm, first derivative L2 and annealed absolute second derivative O(beta^-1) on admitted original moment calendar",
+    "entropy": "P188 actual SU2 upper-potential local patch comparison, KL <=C|T|/beta, no physical-size approximation",
+    "remainingB": "joint noncontact interaction across scales and calibrated scalar marked response, actual strict IR margin or direct terminal P45, selected actor and independent acceptance",
+    "verification": "22488 exact local finite assertions PASS and matching blob; ordinary analytical proof written, no continuous Haar/physical mixing or formal kernel",
+    "attribution": "Johl Brown/DASHI source-specific synthesis, separate JMD/meta-introspector/donors; classical Wilson/Luscher/Balaban, Creutz/Kennedy-Pendleton, Laplace and Bessel prior art separately credited",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
