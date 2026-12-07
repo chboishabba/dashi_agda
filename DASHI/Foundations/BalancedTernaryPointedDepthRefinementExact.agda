@@ -453,3 +453,42 @@ mapPairUnique (AllPairs._∷_ fresh rest) =
 
 classesUnique : (n : Nat) → Unique.Unique (classes n)
 classesUnique n = AllPairs._∷_ (centreNotMapped (pairs n)) (mapPairUnique (pairsUnique n))
+
+
+-- Count increments are the literal finite geometric-series terms.
+-- This is the finite numerator payment, not a claim of a constructed Q_3
+-- completion. The exact rational error is 3^n/2 at either half limit.
+incrementAlgebra : (a : Nat) → 1 + 3 * a ≡ a + (1 + 2 * a)
+incrementAlgebra = solve 1
+  (λ a → (con 1 :+ (con 3 :* a)) :=
+         (a :+ (con 1 :+ (con 2 :* a)))) refl
+
+pairIncrement : (n : Nat) →
+  pairCount (suc n) ≡ pairCount n + Hecke.powNat 3 n
+pairIncrement n = trans (pairCountStep n)
+  (trans (incrementAlgebra (pairCount n)) (cong (pairCount n +_) (rawCountExact n)))
+
+classIncrement : (n : Nat) →
+  classCount (suc n) ≡ classCount n + Hecke.powNat 3 n
+classIncrement n = trans (classCountPointed (suc n))
+  (trans (cong (1 +_) (pairIncrement n))
+    (trans (sym (NatP.+-assoc 1 (pairCount n) (Hecke.powNat 3 n)))
+           (cong (_+ Hecke.powNat 3 n) (sym (classCountPointed n)))))
+
+-- Non-descent is essential: C3 translation does NOT descend through a
+-- fixed-centre C2 quotient. Use the original consumer-sufficiency owner.
+import DASHI.ComputerScience.BalancedTernaryC2C3DihedralCodecBridgeExact as Dihedral
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
+
+cycleOne : Word 1 → Word 1
+cycleOne (t ∷ []) = Dihedral.cycle t ∷ []
+
+cycleClass : Word 1 → Class 1
+cycleClass xs = classify (cycleOne xs)
+
+cycleNonDescent : Descent.ConsumerNonDescentWitness (classify {n = 1}) cycleClass
+cycleNonDescent = Descent.consumerNonDescentWitness
+  (SSP.sspNegOne ∷ []) (SSP.sspPosOne ∷ []) refl (λ ())
+
+cycleDoesNotFactor : Descent.FactorsThrough (classify {n = 1}) cycleClass → ⊥
+cycleDoesNotFactor = Descent.nonDescentWitnessBlocksFactorization cycleNonDescent
