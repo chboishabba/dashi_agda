@@ -17,6 +17,39 @@ function generate(source,indexed,build){
   classes.add([[i,j,k],[j,k,i],[k,i,j]].map(x=>x.join(",")).sort()[0]);
  }
  ok(paths===1079904&&classes.size===500704,"path inventory");
+ // Reverse test: every ordered triple with a potential nested term
+ // must hit one of the cyclic classes in the compressed path audit.
+ const has=(i,j,k)=>table[j][k].some(([m])=>table[i][m].length!==0);
+ let covered=0,empty=0;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++){
+  if(has(i,j,k)||has(j,k,i)||has(k,i,j)){
+   ok(classes.has([[i,j,k],[j,k,i],[k,i,j]].map(x=>x.join(",")).sort()[0]),"omitted active triple");
+   covered++;
+  }else empty++;
+ }
+ ok(covered===1502112&&empty===13750880,"complete support partition");
+ // Negative controls: missing incidence cannot be admitted, and a
+ // corrupted single structure coefficient must break a Jacobi path.
+ const first=rows.findIndex(row=>row.length>0),missing=rows[first][0][0];
+ ok(active[first].slice(1).includes(missing)===false&&table[missing][first].length>0,"missing-support control");
+ let mutation=null;
+ outer:for(let j=0;j<N;j++)for(const [k,ts] of rows[j])for(const [m] of ts)for(const i of active[m]){
+  const [q,v]=table[j][k][0];
+  if(!table[i][q].length)continue;
+  const [[l,w]]=table[i][q];
+  // Change precisely C_jk^q and recompute the entire cyclic expression.
+  // A repeated index could cancel the perturbation, so require distinct labels.
+  if(new Set([i,j,k,q]).size!==4)continue;
+  const delta=new Int32Array(N);
+  for(const [a,b,c] of [[i,j,k],[j,k,i],[k,i,j]])for(const [p,v0] of table[b][c])for(const [r,w0] of table[a][p]){
+   const v1=v0+Number(b===j&&c===k&&p===q);
+   const w1=w0+Number(a===j&&p===k&&r===q);
+   delta[r]+=v1*w1;
+  }
+  if(delta.some(x=>x!==0)){mutation={i,j,k,q};break outer}
+ }
+ ok(mutation!==null,"corrupted coefficient control");
+
  const z=x=>x<0?`(- (+ ${-x}))`:`(+ ${x})`;
  const raw=ts=>ts.map(([k,v])=>`(${k} , ${z(v)}) ∷ `).join("")+"[]";
  const tree=(entries,value)=>{if(!entries.length)return "empty";const mid=entries.length>>1,[k,v]=entries[mid];return `(node ${k} ${value(v)} ${tree(entries.slice(0,mid),value)} ${tree(entries.slice(mid+1),value)})`};
@@ -33,7 +66,8 @@ open import Data.List.Base as L using (List; []; _∷_; _++_)
 open import Data.Product using (_×_; _,_)
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact as F
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact as B
-open import Data.Sum.Base using (inj₁)
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8NativePhaseCubeExact as Native
+open import Data.Sum.Base using (inj₁; inj₂)
 open import Agda.Builtin.Equality using (refl)
 
 data Tree (A : Set) : Set where
@@ -59,13 +93,11 @@ ${rows.map((row,i)=>`row${i} : Tree Raw\nrow${i} = ${tree(row,ts=>"("+raw(ts)+")
 table : Tree (Tree Raw)
 table = ${tree(rows.map((_,i)=>[i,i]),i=>"row"+i)}
 
-nth : {A : Set} → A → Nat → List A → A
-nth fallback n [] = fallback
-nth fallback zero (x ∷ xs) = x
-nth fallback (suc n) (x ∷ xs) = nth fallback n xs
+coordTable : Tree F.Coordinate
+coordTable = ${tree(Array.from({length:248},(_,i)=>[i,i]),i=>i<240?`(inj₁ (B.rootIndex ${i} refl))`:`(inj₂ (Native.${["blockSecondAxis","blockFirstAxis","blockSameSign","blockOppositeSign"][(i-240)>>1]} , ${(i-240)%2?"true":"false"}))`)}
 
 coord : Nat → F.Coordinate
-coord n = nth (inj₁ (B.rootIndex 0 refl)) n F.coordinates
+coord n = get (inj₁ (B.rootIndex 0 refl)) n coordTable
 
 fast : F.Coordinate → F.Coordinate → F.Sparse
 fast i j = L.map (λ { (k , c) → coord k , c })
@@ -74,8 +106,8 @@ fast i j = L.map (λ { (k , c) → coord k , c })
 active : F.Coordinate → List F.Coordinate
 active m = L.map coord (keys (get empty (F.code m) table))
 `;
- return {data,paths,cyclicClasses:classes.size,entries:rows.reduce((s,r)=>s+r.length,0)};
+ return {data,paths,covered,empty,mutation,cyclicClasses:classes.size,entries:rows.reduce((s,r)=>s+r.length,0)};
 }
 const root=path.join(__dirname,'..');
 const r=generate(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(root,'DASHI/Cognition/Teleodynamics/T5Antipodal5E8IndexedBasisExact.agda'),'utf8'),build);
-if(process.argv.includes('--check')){if(fs.readFileSync(path.join(root,'DASHI/Cognition/Teleodynamics/T5E8SparseJacobiTableExact.agda'),'utf8')!==r.data)throw Error('table drift');console.log(JSON.stringify({paths:r.paths,cyclicClasses:r.cyclicClasses,entries:r.entries}));}else process.stdout.write(r.data);
+if(process.argv.includes('--check')){if(fs.readFileSync(path.join(root,'DASHI/Cognition/Teleodynamics/T5E8SparseJacobiTableExact.agda'),'utf8')!==r.data)throw Error('table drift');console.log(JSON.stringify({paths:r.paths,covered:r.covered,empty:r.empty,mutation:r.mutation,cyclicClasses:r.cyclicClasses,entries:r.entries}));}else process.stdout.write(r.data);
