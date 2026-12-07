@@ -1,3 +1,7 @@
+## 7 December 2026 — selected-actor completion plan (controlling P0)
+
+[Full work-package plan, acceptance inequalities and exit gates](YMClaySelectedActorCompletionPlan20261207.md). Direct ordered-periodic P.45 primary, stationary low-band/window and BBLR fixed-physical BP alternative engines, no cumulative route requirement. Actual thin/mixed relative visibility and retained IR margin jointly prioritized; explicit same-witness and selected-order acceptance. Plan only, no new proof or acceptance claim.
+
 ## 7 December 2026 — P.22 BBLR v7 ingress / fixed physical cube alternative
 
 [Proof and provenance](../physics/YMClayTerminalCubeSplitPhysicalSupport20261207.md). BBLR = Bhattacharjee, Bhattacharya, Lockwood, Romanov, *One Cube Estimate Implies the Yang–Mills Mass Gap*, v7, 4 Nov 2026, https://hexagonmath.org/2610.00341v7; code v4.37.0 at anaxia-research/4Y-M 0dd5192d35e17002836d6b2eda9680e599c5e013, archived DOI 10.5281/zenodo.23992883. Read actual Def.62, Thms 64,66,100,101,114, Prop.109, relevant limitations, and pinned AveragedCondition.lean. Auxiliary averaged cube refresh BP differs from physical H, P.21 internal-edge cube and stronger Dobrushin row condition. BBLR torus-first transfer theorem does not directly apply to donor mesh-first extraction.
