@@ -83,4 +83,53 @@ theorem eighty_necessary (refs : Fin m → Fin 81 → ℚ)
   have h : 81 ≤ m+1 := coordinate_lower_bound (observe refs) sep
   omega
 
+
+-- Constructive upper bound on the same 81-coordinate carrier:
+-- a mean and 80 signed differences to the first coordinate.
+def anchoredMean (f : Field 81) : ℚ := (∑ i, f i) / 81
+def anchoredDiff (f : Field 81) (j : Fin 80) : ℚ := f j.succ - f 0
+
+def anchoredBase (m : ℚ) (d : Field 80) : ℚ := m - (∑ j, d j) / 81
+def anchoredReopen (m : ℚ) (d : Field 80) : Field 81 :=
+  Fin.cases (anchoredBase m d) (fun j => anchoredBase m d + d j)
+
+theorem anchored_base_exact (f : Field 81) :
+    anchoredBase (anchoredMean f) (anchoredDiff f) = f 0 := by
+  unfold anchoredBase anchoredMean anchoredDiff
+  rw [Fin.sum_univ_succ, Finset.sum_sub_distrib]
+  simp
+  ring
+
+theorem anchored_reopen_exact (f : Field 81) :
+    anchoredReopen (anchoredMean f) (anchoredDiff f) = f := by
+  funext i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · simp [anchoredReopen, anchored_base_exact]
+  · simp [anchoredReopen, anchored_base_exact, anchoredDiff]
+    <;> ring
+
+theorem anchored_separates (f g : Field 81)
+    (hm : anchoredMean f = anchoredMean g)
+    (hd : anchoredDiff f = anchoredDiff g) : f = g := by
+  rw [← anchored_reopen_exact f, hm, hd, anchored_reopen_exact g]
+
+-- Same normalized finite energy on arbitrary positive arity.
+-- The squared difference inequality is the arithmetic leaf needed by
+-- the original conductor max-cutoff construction; no Field/Fin
+-- enumeration or Agda tail-budget transport is asserted here.
+theorem energy_difference_le {n : ℕ} (f g : Field n) :
+    energy (f - g) ≤ 2 * energy f + 2 * energy g := by
+  have h : (∑ i : Fin n, ((f - g) i)^2) ≤
+      ∑ i : Fin n, (2 * (f i)^2 + 2 * (g i)^2) := by
+    apply Finset.sum_le_sum
+    intro i _
+    change (f i - g i)^2 ≤ 2 * (f i)^2 + 2 * (g i)^2
+    nlinarith [sq_nonneg (f i + g i)]
+  unfold energy
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at h
+  calc
+    _ ≤ ((2 * ∑ i, (f i)^2) + (2 * ∑ i, (g i)^2)) / (n : ℚ) :=
+      div_le_div_of_nonneg_right h (by positivity)
+    _ = _ := by ring
+
 end DASHI.E8Reference
