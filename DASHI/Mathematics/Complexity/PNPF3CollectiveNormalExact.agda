@@ -725,3 +725,104 @@ module RecursiveHyperfabricSynthesis where
     Golay.AllDotsZero word GE.generatorRows →
     Golay.dualEncode (Golay.tailMessage word) ≡ word
   golayTailReadback = Golay.dualNormalForm
+
+
+-- §105: repeated projective directions admit all ternary sums.
+-- Original leaves remain active Boolean signs.
+module ProjectiveColumnWitness where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Product using (Σ; _,_)
+  open FunctionalMotif using (reference)
+
+  pairSection : (t : TriTruth) →
+    Σ Bool (λ a → Σ Bool (λ b →
+      F.triAdd (reference a) (reference b) ≡ t))
+  pairSection tri-low = false , true , refl
+  pairSection tri-mid = true , true , refl
+  pairSection tri-high = false , false , refl
+
+  -- Any already-fixed prefix contributes the single residue p.
+  prefixSection : (p t : TriTruth) →
+    Σ Bool (λ a → Σ Bool (λ b →
+      F.triAdd p (F.triAdd (reference a) (reference b)) ≡ t))
+  prefixSection tri-low tri-low = false , true , refl
+  prefixSection tri-low tri-mid = true , true , refl
+  prefixSection tri-low tri-high = false , false , refl
+  prefixSection tri-mid tri-low = false , false , refl
+  prefixSection tri-mid tri-mid = false , true , refl
+  prefixSection tri-mid tri-high = true , true , refl
+  prefixSection tri-high tri-low = true , true , refl
+  prefixSection tri-high tri-mid = false , false , refl
+  prefixSection tri-high tri-high = false , true , refl
+
+  scaledPrefixSection : (p : TriTruth) (s u : Bool) (t : TriTruth) →
+    Σ Bool (λ a → Σ Bool (λ b →
+      F.triAdd p (F.triAdd (F.triMul (reference s) (reference a))
+        (F.triMul (reference u) (reference b))) ≡ t))
+  scaledPrefixSection tri-low false false tri-low = false , true , refl
+  scaledPrefixSection tri-low false false tri-mid = true , true , refl
+  scaledPrefixSection tri-low false false tri-high = false , false , refl
+  scaledPrefixSection tri-low false true tri-low = false , false , refl
+  scaledPrefixSection tri-low false true tri-mid = true , false , refl
+  scaledPrefixSection tri-low false true tri-high = false , true , refl
+  scaledPrefixSection tri-low true false tri-low = true , true , refl
+  scaledPrefixSection tri-low true false tri-mid = false , true , refl
+  scaledPrefixSection tri-low true false tri-high = true , false , refl
+  scaledPrefixSection tri-low true true tri-low = true , false , refl
+  scaledPrefixSection tri-low true true tri-mid = false , false , refl
+  scaledPrefixSection tri-low true true tri-high = true , true , refl
+  scaledPrefixSection tri-mid false false tri-low = false , false , refl
+  scaledPrefixSection tri-mid false false tri-mid = false , true , refl
+  scaledPrefixSection tri-mid false false tri-high = true , true , refl
+  scaledPrefixSection tri-mid false true tri-low = false , true , refl
+  scaledPrefixSection tri-mid false true tri-mid = false , false , refl
+  scaledPrefixSection tri-mid false true tri-high = true , false , refl
+  scaledPrefixSection tri-mid true false tri-low = true , false , refl
+  scaledPrefixSection tri-mid true false tri-mid = true , true , refl
+  scaledPrefixSection tri-mid true false tri-high = false , true , refl
+  scaledPrefixSection tri-mid true true tri-low = true , true , refl
+  scaledPrefixSection tri-mid true true tri-mid = true , false , refl
+  scaledPrefixSection tri-mid true true tri-high = false , false , refl
+  scaledPrefixSection tri-high false false tri-low = true , true , refl
+  scaledPrefixSection tri-high false false tri-mid = false , false , refl
+  scaledPrefixSection tri-high false false tri-high = false , true , refl
+  scaledPrefixSection tri-high false true tri-low = true , false , refl
+  scaledPrefixSection tri-high false true tri-mid = false , true , refl
+  scaledPrefixSection tri-high false true tri-high = false , false , refl
+  scaledPrefixSection tri-high true false tri-low = false , true , refl
+  scaledPrefixSection tri-high true false tri-mid = true , false , refl
+  scaledPrefixSection tri-high true false tri-high = true , true , refl
+  scaledPrefixSection tri-high true true tri-low = false , false , refl
+  scaledPrefixSection tri-high true true tri-mid = true , true , refl
+  scaledPrefixSection tri-high true true tri-high = true , false , refl
+
+  directionMerge : (v a b : TriTruth) →
+    F.triAdd (F.triMul v a) (F.triMul v b) ≡
+    F.triMul v (F.triAdd a b)
+  directionMerge tri-low tri-low tri-low = refl
+  directionMerge tri-low tri-low tri-mid = refl
+  directionMerge tri-low tri-low tri-high = refl
+  directionMerge tri-low tri-mid tri-low = refl
+  directionMerge tri-low tri-mid tri-mid = refl
+  directionMerge tri-low tri-mid tri-high = refl
+  directionMerge tri-low tri-high tri-low = refl
+  directionMerge tri-low tri-high tri-mid = refl
+  directionMerge tri-low tri-high tri-high = refl
+  directionMerge tri-mid tri-low tri-low = refl
+  directionMerge tri-mid tri-low tri-mid = refl
+  directionMerge tri-mid tri-low tri-high = refl
+  directionMerge tri-mid tri-mid tri-low = refl
+  directionMerge tri-mid tri-mid tri-mid = refl
+  directionMerge tri-mid tri-mid tri-high = refl
+  directionMerge tri-mid tri-high tri-low = refl
+  directionMerge tri-mid tri-high tri-mid = refl
+  directionMerge tri-mid tri-high tri-high = refl
+  directionMerge tri-high tri-low tri-low = refl
+  directionMerge tri-high tri-low tri-mid = refl
+  directionMerge tri-high tri-low tri-high = refl
+  directionMerge tri-high tri-mid tri-low = refl
+  directionMerge tri-high tri-mid tri-mid = refl
+  directionMerge tri-high tri-mid tri-high = refl
+  directionMerge tri-high tri-high tri-low = refl
+  directionMerge tri-high tri-high tri-mid = refl
+  directionMerge tri-high tri-high tri-high = refl
