@@ -541,3 +541,6 @@ Recovery from attached Loewner #1582 and E8 progress: finite chamber/guard certi
 Original eight weight rows and forward tables reused. Exact strict rational margins (1.01≤w≤9.99) via two scaled sum-of-norm-squares identities, 88 exact checks. New T5E8NativeBishopWeightPositiveExact native readback and scaled identities; sum-order terminal and weight reality attachment still to elaborate. See Docs/proofs/E8NativeWeightSOS20261207.md. No kernel acceptance.
 
 Native trace weight order terminal source: nonnegative norm sum, scaled margin inequalities, direct rational rescaling to 101/100 ≤ real W ≤ 999/100, strict >1 and <10, imaginary component vanishes from the same lower norm identity. Source-written, not Agda-checked. No new positivity premise.
+
+## Native polynomial sign receiver for coherent shifts
+T5E8NativeBishopPolynomialGuardExact supplies arbitrary-degree native Horner absolute bound, leading sign and all-scales guardPositive via original Bishop order. Exact actual fixture and complete patch guard audit produces rational sqrt5 bracket witnesses (including all-witnesses stream); see Docs/proofs/E8NativeWindowGuard20261207.md. Native coefficient ring/absolute readback and complete window consumer remain separate; kernel not run.
