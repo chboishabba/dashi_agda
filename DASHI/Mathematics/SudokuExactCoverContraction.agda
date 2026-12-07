@@ -46,6 +46,21 @@ module Cover (Candidate Constraint : Set)
   conflictExcluded cover sc ic id distinct sd =
     distinct (unique cover sc ic sd id)
 
+  -- Support inclusion q ⊆ p on the allowed carrier. The completion must
+  -- cover q by a candidate incident to p, excluding every p-only candidate.
+  -- This is a joint-observer weld, e.g. Sudoku box-line locked candidates.
+  includedFibreExcludesOutside :
+    ∀ {A F S} (q p : Constraint) (outside : Candidate) →
+    (∀ c → A c → Incident c q → Incident c p) →
+    Incident outside p → (Incident outside q → ⊥) →
+    Residual A F S → S outside → ⊥
+  includedFibreExcludesOutside q p outside included ip notq residual so
+    with covers (exact residual) q
+  ... | c , selected , iq =
+    notq (subst (λ d → Incident d q)
+      (unique (exact residual) selected
+        (included c (permitted residual selected) iq) so ip) iq)
+
   -- Every completion supplies a member of the branch partition.
   exhaustiveBranch : ∀ {A F S} (q : Constraint) →
     Residual A F S → Σ Candidate (λ c → A c × Incident c q × S c)
