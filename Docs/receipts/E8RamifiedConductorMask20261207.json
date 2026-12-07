@@ -1,0 +1,14 @@
+{
+  "base": "3bfa0f6965cf574085503fd19dd575901da67c23",
+  "execution": "JavaScript BigInt function bodies, not Node CLI or kernel",
+  "receipt": {
+    "maxDepth": 24,
+    "firstLayerCharacterPairs": 6561,
+    "exactAdjacentMasks": 81,
+    "constructedFrequencyLabels": 3888,
+    "allDepthConductorMasks": 66288,
+    "explicitDualDivisionSteps": 31200,
+    "characterInflationChecks": 3888,
+    "dualRepresentativeChecks": 288
+  }
+}

@@ -83,3 +83,5 @@ import DASHI.Cognition.Teleodynamics.E8RamifiedWaveRefinementExact
 import DASHI.Cognition.Teleodynamics.E8RamifiedDepthAverageExact
 
 import DASHI.Cognition.Teleodynamics.E8MovingRamifiedObserverExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedLocalCharacterMaskExact
