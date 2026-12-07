@@ -67,8 +67,8 @@ signedReopen t (x , y) =
   (signedValue t + y) , (signedValue t + (+ 3) * A.sub y x)
 
 unsignedReopen : ∀ t p → R.reopen (proj₁ (unsigned (t , p))) (proj₂ (unsigned (t , p))) ≡ signedReopen t p
-unsignedReopen zer p = refl
-unsignedReopen pos p = refl
+unsignedReopen zer (x , y) = refl
+unsignedReopen pos (x , y) = refl
 unsignedReopen neg (x , y) = cong₂ _,_
   (solve 1 (λ y → con (+ 2) :+ (y :+ con (-[1+ 2 ])) := con (-[1+ 0 ]) :+ y) refl y)
   (solve 2 (λ x y →
@@ -118,8 +118,8 @@ stepAdd t (x , y) (u , v) = cong₂ _,_
 tailShift : ∀ {n} (ds : Vec Trit n) tail q →
   encode ds (R.add tail q) ≡ R.add (encode ds tail) (R.power n q)
 tailShift [] tail q = refl
-tailShift (t ∷ ts) tail q =
-  trans (cong (signedReopen t) (tailShift ts tail q)) (stepAdd t (encode ts tail) (R.power _ q))
+tailShift {suc n} (t ∷ ts) tail q =
+  trans (cong (signedReopen t) (tailShift ts tail q)) (stepAdd t (encode ts tail) (R.power n q))
 
 -- Marking the jth digit preserves the prefix; explicitly recover the new
 -- tail and hence the next head. The native support decoder is the original.
