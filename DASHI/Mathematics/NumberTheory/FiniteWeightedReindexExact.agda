@@ -557,3 +557,19 @@ module InvolutionPairs {A : Set}
     Σ Nat (λ k → length xs ≡ k + k)
   evenCardinality xs unique closed involutive free =
     pairParity (length xs) xs refl unique closed involutive free
+
+
+-- Removing a fixed point preserves closure under an involution.
+fixedRemovalClosed : ∀ {A : Set} (flip : A → A) {xs : List A} {a : A}
+  (selected : a ∈ xs) → Unique.Unique xs →
+  (∀ {x} → x ∈ xs → flip x ∈ xs) →
+  (∀ {x} → x ∈ xs → flip (flip x) ≡ x) →
+  flip a ≡ a →
+  ∀ {x} → x ∈ removeAt selected → flip x ∈ removeAt selected
+fixedRemovalClosed flip selected unique closed involutive fixed {x} member =
+  otherMemberSurvivesRemoval selected (closed original) apart
+  where
+    original = removeAtMemberOriginal selected member
+    apart : flip x ≢ _
+    apart eq = remainderMemberDifferent unique selected member
+      (trans (sym (involutive original)) (trans (cong flip eq) fixed))
