@@ -664,13 +664,18 @@ function motifs(){
   return {...q,model:bits}
  }
  function hyperfabricCampaign(V){
-  let caps={work:50000000,cells:2000000,width:12,goal:"count"},cases=0,points=0,counts=0,witnesses=0,work=0,hits=0,peak=0;
+  let caps={work:50000000,cells:2000000,width:12,goal:"count"},cases=0,points=0,counts=0,witnesses=0,work=0,hits=0,peak=0,recursiveCodes=0;
   let seed=369104,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
   for(let m=0;m<=8;m++)for(let k=0;k<40;k++){
    let H=Array.from({length:rnd(6)},()=>Array.from({length:m},()=>rnd(3))),N=0n;
    for(let b=0;b<2**m;b++){let y=Array.from({length:m},(_,j)=>1+(b>>j&1));if(H.every(a=>mod(a.reduce((s,v,j)=>s+v*y[j],0))===0))N++;points++}
    let R=H.map(a=>a.flatMap((v,i)=>v?[[i,v]]:[])),q=hyperfabricAcquire(m,R,caps),w=hyperfabricAcquire(m,R,{...caps,goal:"witness"});
    ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N&&w.status===(N?"WITNESS":"EMPTY"),"generic local synthesis");
+   for(let rowMode of ["chain","tree"]){
+    let t=hyperfabricAcquire(m,R,{...caps,rowMode}),u=hyperfabricAcquire(m,R,{...caps,rowMode,goal:"witness"});
+    ck(t.status!=="UNKNOWN"&&BigInt(t.count)===N&&u.status===(N?"WITNESS":"EMPTY"),"mixed radix generic source");
+    recursiveCodes++
+   }
    cases++;work+=q.work;hits+=q.hits;peak=Math.max(peak,q.peak)
   }
   let C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
@@ -700,8 +705,16 @@ function motifs(){
    let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),N=0n;for(let b=0;b<8;b++)N+=BigInt(V.valid(F,BigInt(b)));
    for(let rowMode of ["chain","tree"]){let q=hyperfabricSource(S,{...caps,rowMode});ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N,"recursive original source");chained++}
   }
+  const P=[[2,0,2,1,1,2],[2,1,1,2,0,2],[2,2,0,2,1,1],[2,2,1,1,2,0],[2,1,2,0,2,1],[0,1,1,1,1,1]];
+  const G=P.map((a,i)=>[...Array.from({length:6},(_,j)=>Number(i===j)),...a]),R=G.map(a=>a.flatMap((v,i)=>v?[[i,v]]:[]));
+  let golay={};
+  for(let rowMode of ["direct","chain","tree"]){let q=hyperfabricAcquire(12,R,{...caps,rowMode});ck(q.count==="24","actual Golay source");golay[rowMode]={work:q.work,joins:q.joins,peak:q.peak}}
+  // Every triple is locally valid, but four contradictory signed triples
+  // give no full-support assignment. Width refusal is never negative.
+  const bad=Array.from({length:4},(_,i)=>[[i,2],[4,1+(i&1)],[5,1+((i>>1)&1)],[6,1]]);
+  for(let rowMode of ["direct","chain","tree"]){let q=hyperfabricAcquire(7,bad,{...caps,rowMode});ck(q.status==="EMPTY","joint contradiction")}
   for(let k of ["cells","width","work"]){let q=hyperfabricAcquire(3,[[[0,1],[1,1],[2,1]]],{...caps,[k]:0});ck(q.status==="UNKNOWN","local admission")}
-  return {cases,points,counts,witnesses,work,hits,peak,family,wide,chained,status:"PASS"}
+  return {cases,points,counts,witnesses,work,hits,peak,family,wide,chained,recursiveCodes,golay,status:"PASS"}
  }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
