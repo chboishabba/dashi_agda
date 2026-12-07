@@ -2239,6 +2239,45 @@ module AtDimension (n : Nat) where
         subst (_∈ residues) (FinP.toℕ-fromℕ< bound)
           (MemP.∈-map⁺ Fin.toℕ (MemP.∈-allFin (Fin.fromℕ< bound)))
 
+      -- A lower-half representative of every bounded residue.
+      -- The witness retains the actual square, not only membership
+      -- of a separately supplied quotient.
+      halfRepresentative : ∀ x → x < p →
+        Σ Nat (λ y → (y ≤ t) × (plusIndex x ≡ plusIndex y))
+      halfRepresentative x bound with x ≤? t
+      ... | yes lower = x , lower , refl
+      ... | no upper = (p ∸ x) , lower , squareAntipodal (2 * t) x (p ∸ x) sum
+        where
+          sum : x + (p ∸ x) ≡ p
+          sum = trans (+-comm x (p ∸ x)) (m∸n+n≡m (<⇒≤ bound))
+          lower : p ∸ x ≤ t
+          lower = subst (p ∸ x ≤_) exact
+            (∸-monoʳ-≤ p (≰⇒> upper))
+            where
+              exact : p ∸ suc t ≡ t
+              exact = trans (cong (_∸ suc t) shape) (m+n∸n≡m t (suc t))
+              shape : p ≡ t + suc t
+              shape = trans (cong suc (cong (t +_) (*-identityˡ t)))
+                (sym (+-suc t t))
+
+      halfResidues : List Nat
+      halfResidues = map Fin.toℕ (allFin (suc t))
+
+      halfSquareImage : List Nat
+      halfSquareImage = map plusIndex halfResidues
+
+      halfResiduesUnique : Unique.Unique halfResidues
+      halfResiduesUnique = UniqueP.map⁺ FinP.toℕ-injective (UniqueP.allFin⁺ (suc t))
+
+      halfImageUnique : Prime.Prime p → Unique.Unique halfSquareImage
+      halfImageUnique pr = subst Unique.Unique
+        (sym (LP.map-compose (allFin (suc t))))
+        (UniqueP.map⁺ (λ {a} {b} eq →
+          FinP.toℕ-injective (halfSquareInjective t (Fin.toℕ a) (Fin.toℕ b)
+            pr (predLe (FinP.toℕ<n a)) (predLe (FinP.toℕ<n b)) eq))
+          (UniqueP.allFin⁺ (suc t)))
+
+
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
       evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
