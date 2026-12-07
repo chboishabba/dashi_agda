@@ -60,6 +60,43 @@ function strictPC3(){
   return {...r,lines,root:r.status==="EMPTY"?remap.get(r.root):null,basis:r.status==="NO_REFUTATION_AT_CAP"?r.basis.map(i=>remap.get(i)):[],
    retainedOccurrences:lines.reduce((a,l)=>a+l.p.size,0),searchLines:r.lines.length};
  }
+
+ // Exact original signed Boolean CNF -> prime-field polynomial equations.
+ // Boolean guards prohibit the third field value. Original clause order,
+ // repeated literals and empty clauses are retained in the source inventory.
+ function cnfSystem(n,F,cap){
+  ck(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(cap)&&cap>=0&&Array.isArray(F),"CNF parameters");
+  let work=0,system=[],z=Array(n).fill(0);const stop={};
+  function pay(k){if(k>cap-work)throw stop;work+=k}
+  try{
+   for(let i=0;i<n;i++){pay(5);let a=z.slice(),b=z.slice();a[i]=2;b[i]=1;system.push(add(mono(a),mono(b),-1),field(n,i));}
+   for(let c of F){ck(Array.isArray(c),"clause");pay(1);let p=mono(z);
+    for(let l of c){ck(Number.isSafeInteger(l)&&l!==0&&Math.abs(l)<=n,"literal");pay(1+2*p.size);
+     let q=mul(p,Math.abs(l)-1);p=l>0?add(p,q,-1):q;}
+    system.push(p);
+   }return {status:"SYSTEM",system,work};
+  }catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",work}}
+ }
+ function evaluate(p,x){let a=0;for(let [k,c] of p){let e=exp(k);for(let i=0;i<x.length;i++)for(let j=0;j<e[i];j++)c=mod(c*x[i]);a=mod(a+c)}return a}
+ function cnfCampaign(K){
+  let cases=0,points=0,empty=0,noRefutation=0,unknown=0,retained=0;
+  let seed=97369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+  function test(n,F){
+   let C=cnfSystem(n,F,100000);ck(C.status==="SYSTEM","source admitted");let yes=false;
+   for(let j=0;j<3**n;j++){let k=j,x=Array.from({length:n},()=>{let a=k%3;k=Math.floor(k/3);return a});
+    let boolean=x.every(a=>a<2),bits=x.reduce((a,b,i)=>a+(b===1?1n<<BigInt(i):0n),0n);
+    let wanted=boolean&&K.valid(F,bits),got=C.system.every(p=>evaluate(p,x)===0);ck(wanted===got,"original CNF source parity");yes||=wanted;points++;}
+   let r=saturate(n,C.system,3,300000),t=trim(r);replay(n,C.system,3,t);if(r.status==="EMPTY"){ck(!yes,"no false EMPTY");empty++;retained+=t.lines.length;}
+   else if(r.status==="NO_REFUTATION_AT_CAP")noRefutation++;else unknown++;
+   cases++;
+  }
+  // All subsets of the eight signed 3-clauses on the same 3 variables.
+  let clauses=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let i=0;i<256;i++)test(3,clauses.filter((_,j)=>i>>j&1));
+  for(let n=1;n<=4;n++)for(let t=0;t<24;t++)test(n,Array.from({length:rnd(9)},()=>Array.from({length:rnd(4)},()=> (rnd(2)?1:-1)*(rnd(n)+1))));
+  ck(cnfSystem(3,[[1,2,3]],1).status==="UNKNOWN","conversion cap");
+  return {cases,points,empty,noRefutation,unknown,retained,status:"PASS"};
+ }
  function campaign(){
   let cases=[],checks=0;function run(name,n,F,B,cap=3000000){let r=saturate(n,F,B,cap);replay(n,F,B,r);let t=trim(r);replay(n,F,B,t);checks++;cases.push({name,n,B,status:r.status,rank:r.rank,lines:r.lines.length,work:r.work,products:r.products,occ:r.occ,retained:t.lines.length,retainedOccurrences:t.retainedOccurrences});return r}
   let f=add(mono([2]),mono([0])),F=[f,field(1,0)];ck(run("Frobenius boundary",1,F,2).status==="NO_REFUTATION_AT_CAP");ck(run("Frobenius boundary",1,F,3).status==="EMPTY");
@@ -70,10 +107,10 @@ function strictPC3(){
   let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]);
   run("C5",5,graph(5,c5),3);run("C5",5,graph(5,c5),4);
   let wheel=[...c5,...Array.from({length:5},(_,i)=>[i,5])];for(let B=2;B<=4;B++){let r=run("odd wheel",6,graph(6,wheel),B);if(r.status==="EMPTY")break}
-  let myc=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])];run("Grotzsch GM(5,2)",11,graph(11,myc),2);run("Grotzsch GM(5,2)",11,graph(11,myc),3,1000000);
+  let myc=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])];run("Grotzsch GM(5,2)",11,graph(11,myc),2);run("Grotzsch GM(5,2)",11,graph(11,myc),3,1000000);ck(run("Grotzsch GM(5,2)",11,graph(11,myc),4,3000000).status==="EMPTY","GM strict degree four");
   ck(run("budget",4,graph(4,k4),4,1).status==="UNKNOWN");
   return {cases,checks,status:"PASS"}
  }
- return {saturate,replay,trim,campaign,graph};
+ return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign};
 }
-if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify(module.exports.campaign(),null,2));}
+if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify({graph:module.exports.campaign(),cnf:module.exports.cnfCampaign(require("./check_pnp_mixed_source_certificate_20261129.js"))},null,2));}
