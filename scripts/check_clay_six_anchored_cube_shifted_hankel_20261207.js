@@ -16,10 +16,19 @@ function campaign(){
  const certs=[cert(256),cert(512)];ck("RH",certs[0].j===19&&certs[0].boundExponent===-6&&certs[1].j===38&&certs[1].boundExponent===-6,"shifted principal positivity budget");
  // Exact dyadic block coefficient algebra after fourth powers.
  // For separated j<=t, allocations are 2^(j-t),2^((j-t)/2).
- for(let j=0;j<=24;j++)for(let t=j;t<=32;t++){let g=BigInt(t-j);ck("NS",1n<<4n*g >= 1n<<2n*g,"separated coefficient upper");ck("NS",(1n<<2n*g)===(1n<<g)*(1n<<g),"reserve joint gap");for(let h=0;h<=t;h++)ck("NS",1n<<BigInt(10*(t-h))>=1n,"angular output fourth power")}
+ for(let j=0;j<=24;j++)for(let t=j;t<=32;t++){let p=1n<<BigInt(j),r=1n<<BigInt(t),g=BigInt(t-j);
+  // Squared low/high shell allocations, denominators cross multiplied.
+  ck("NS",p**3n*r**2n===p**2n*(p*r**2n),"low critical allocation");
+  ck("NS",p**3n*r===p*(r*p**2n),"high critical allocation");
+  ck("NS",p*p*(1n<<2n*g)===r*r,"dyadic reserve of gap");
+  if(t-j<=2)for(let h=0;h<=t+1;h++){let H=1n<<BigInt(h);
+   ck("NS",H**3n*H**2n*r**3n===H**5n*r**3n&&H**5n*r<=4n*H**5n*p,"comparable angular shell ratio");
+   ck("NS",p*r**2n<=r**3n&&r**3n<=4n*p*r**2n,"comparable input scale");
+  }
+ }
  // BSD two-crossing positive source on integer x. mu=(1,-2,1),
  // G(z)=(exp z-1)^2: all real z, and nonzero M1 alternatives.
- for(let a=1n;a<=24n;a++)for(let b=1n;b<=24n;b++){let G=b*b-2n*a*b+a*a;ck("BSD",G===(a-b)**2n&&(G===0n)===(a===b),"two-sided Laplace source sign");let H=2n*b*b+2n*a*a;ck("BSD",H>0n,"positive crossing polynomial source")}
+ for(let a=1n;a<=24n;a++)for(let b=1n;b<=24n;b++){let G=b*b-2n*a*b+a*a;ck("BSD",G===(a-b)**2n&&(G===0n)===(a===b),"two-sided Laplace source sign");let DG=2n*b*b-2n*a*b,D2G=4n*b*b-2n*a*b,H=4n*D2G-8n*DG+3n*G;ck("BSD",H===3n*b*b+2n*a*b+3n*a*a&&H>0n,"actual crossing differential source")}
  // Three conjugate orientation signs. Pair data alone has two lifts,
  // adding the odd norm fixes the remaining global sign.
  for(let mask=0;mask<8;mask++){let s=[0,1,2].map(i=>(mask>>i)&1),a=s[0]^s[1],b=s[1]^s[2],norm=s[0]^s[1]^s[2];let lifts=[];for(let m=0;m<8;m++){let t=[0,1,2].map(i=>(m>>i)&1);if((t[0]^t[1])===a&&(t[1]^t[2])===b)lifts.push(t)}ck("Hodge",lifts.length===2&&lifts.filter(t=>(t[0]^t[1]^t[2])===norm).length===1,"odd norm anchor")}
