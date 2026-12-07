@@ -295,4 +295,17 @@ theorem two_positive_atom_hankel_strict (a b : ℝ)
 
 #print axioms two_positive_atom_hankel_strict
 
+
+/-- Relative high-divisor perturbation of the verified low polynomial
+quadratic form. The ratio is supplied by the actual interval
+interpolation certificate; not an all-degree positivity assumption. -/
+theorem verified_polynomial_form_positive (low tail c : ℝ)
+    (hl : 0<low) (hc : c<1) (ht : |tail|≤c*low) :
+    0<low+tail := by
+  have h1 := neg_abs_le tail
+  have h2 : 0 < (1-c)*low := mul_pos (sub_pos.mpr hc) hl
+  nlinarith only [h1,h2,ht]
+
+#print axioms verified_polynomial_form_positive
+
 end Dashi.GRHEPCanonicalKernelExact
