@@ -48,12 +48,16 @@ function compile(P,{symbolic=false}={}){
     if(s==='R')return set('_',['grow',v,b],1);
     let t=P.delta(v,s,b);ck(t&&t.length===3,'fixed local rule');
     let [u,z,d]=t;ck(u==='reject'||u==='unknown'||u==='done'||hasState(u),'finite local control');ck(S.includes(z)&&z!=='L'&&z!=='R'&&[-1,0,1].includes(d),'local alphabet');
-    if(u==='reject')return set(z,-2,d);
-    if(u==='unknown')return set(z,-3,d);
+    if(u==='reject'||u==='unknown'){
+     const end=u==='reject'?-2:-3;
+     return set(z,P.abortSafe&&P.abortSafe(v)?['abortFindR',end]:end,d)
+    }
     if(u==='done')return set(z,b===2?['seekL','read']:['findR'],d);
     return set(z,['sub',u,b],d);
    }
    case 'grow':return set('R',['sub',...p],-1);
+   case 'abortFindR':return s==='R'?next(['abortClear',p[0]],-1):next(q,1);
+   case 'abortClear':return P.abortBoundary&&P.abortBoundary(s)?next(p[0]):s==='L'?next(-3):set('_',q,-1);
    case 'findR':return s==='R'?next(['shiftR'],1):next(q,1);
    case 'shiftR':return set('R',['shiftOld'],-1);
    case 'shiftOld':return next(['shiftRead'],-1);
