@@ -21,7 +21,7 @@ record Q5 : Set where
   constructor quad
   field
     a b : ℚᵘ
-open Q5
+open Q5 public
 
 read : Q5 → ℝ
 read x = Order.plusRadical (a x) (b x)
@@ -94,6 +94,7 @@ data Positive : Q5 → Set where
   minusWitness : ∀ a b u →
     0ℚᵘ Q.≤ b → 0ℚᵘ Q.≤ u → Order.fiveQ Q.≤ (u Q.* u) →
     (b Q.* u) Q.< a → Positive (quad a (Q.- b))
+  transportPositive : ∀ {x y} → a x Q.≃ a y → b x Q.≃ b y → Positive x → Positive y
 
 positiveRead : ∀ {x} → Positive x → 0ℝ < read x
 positiveRead (plusWitness a b l bn ln sq p) = Order.plusPositive a b l bn ln sq p
@@ -105,6 +106,9 @@ positiveRead (minusWitness a b u bn un sq p) =
           solve 3 (λ a b s → a ⊕ ((⊝ b) ⊗ s) ⊜ a ⊖ (b ⊗ s))
             RP.≃-refl (R._⋆ a) (R._⋆ b) Phi.sqrtFive)))
     (Order.minusPositive a b u bn un sq p)
+
+positiveRead (transportPositive a b p) =
+  RP.<-respʳ-≃ (RP.+-cong (RP.⋆-cong a) (RP.*-cong (RP.⋆-cong b) RP.≃-refl)) (positiveRead p)
 
 data Nonnegative : Q5 → Set where
   exactZero : ∀ a b → a Q.≃ 0ℚᵘ → b Q.≃ 0ℚᵘ → Nonnegative (quad a b)
@@ -131,7 +135,7 @@ record AbsRow : Set where
   field
     value magnitude : Q5
     witness : ∣ read value ∣ ≃ read magnitude
-open AbsRow
+open AbsRow public
 
 nonnegativeAbs : ∀ x → Nonnegative x → AbsRow
 nonnegativeAbs x p = absRow x x

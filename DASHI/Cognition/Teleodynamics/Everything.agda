@@ -159,3 +159,5 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeBishopPolynomialGuardExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticGuardReadExact
 
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCertificateExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCheckExact

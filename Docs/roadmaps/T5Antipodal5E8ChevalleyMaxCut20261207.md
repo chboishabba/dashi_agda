@@ -550,3 +550,6 @@ T5E8NativeBishopQuadraticGuardReadExact uses rational pairs solely as the existi
 
 ## Actual native window certificate consumer
 T5E8NativeBishopWindowCertificateExact attaches encodedGuard to the literal ordered 240 doubled root rows and Table-I P- matrix. Native real finite sums, polynomial linearity, actual root slack readback, sparse normal/mass, row-fixedness and weighted Farkas bound yield primalSound, dualSound and decisionSound for the same degree-4 internal shift at every admitted Bishop scale. Root inventory matched the existing Lean and executable rows (1920 entries); projector literal from original source L (64 entries). Source-written; proof-inhabitant generation, cross-kernel root completeness and exact-head acceptance remain distinct.
+
+## Proof-producing native window replay
+T5E8NativeBishopWindowCheckExact checks rational equality, square-root brackets, exact leading zeros, absolute tail signs, paid budgets, all original primal projected coordinates and 240 root inequalities or sparse dual row annihilation. Returns Maybe (Verified c), with actualMeaning for every admitted scale. Failure is explicit and never an admission. The generic checker is source-written; actual receipt inputs and exact-head Agda normalization remain to attach. Added explicit setoid transport for negative radical witnesses, not a new order premise.
