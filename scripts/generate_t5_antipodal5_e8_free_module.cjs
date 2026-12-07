@@ -100,8 +100,8 @@ even (suc zero) = false
 even (suc (suc n)) = even n
 
 epsilon : B.RootIndex → B.RootIndex → ℤ
-epsilon i j with even ∣ dot (Vec.lookup simpleCoordinates i)
-  (L.map (λ row → dot row (Vec.lookup simpleCoordinates j)) cocycleRows) ∣
+epsilon i j with even (∣ dot (Vec.lookup simpleCoordinates i)
+  (L.map (λ row → dot row (Vec.lookup simpleCoordinates j)) cocycleRows) ∣)
 ... | true = + 1
 ... | false = - (+ 1)
 
@@ -165,7 +165,7 @@ basisBracket (inj₁ i) (inj₁ j) =
 basisBracket (inj₂ h) (inj₁ i) =
   term (inj₁ i) (at (cartanCode h) (Vec.lookup cartanWeights3 i))
 basisBracket (inj₁ i) (inj₂ h) =
-  term (inj₁ i) (- at (cartanCode h) (Vec.lookup cartanWeights3 i))
+  term (inj₁ i) (- (at (cartanCode h) (Vec.lookup cartanWeights3 i)))
 basisBracket (inj₂ h) (inj₂ k) = []
 
 sum : {A : Set} → List A → (A → ℤ) → ℤ
@@ -305,6 +305,154 @@ tensorJacobi i j k l = sum coordinates (λ m →
 
 TensorJacobiLaw : Set
 TensorJacobiLaw = (i j k l : Coordinate) → tensorJacobi i j k l ≡ + 0
+
+-- Finite-sum exchange, with no assumption about order of enumeration.
+sumZero : {A : Set} (xs : List A) → sum xs (λ _ → + 0) ≡ + 0
+sumZero [] = refl
+sumZero (x ∷ xs) rewrite sumZero xs = refl
+
+sumRightScale : {A : Set} (xs : List A) (f : A → ℤ) (s : ℤ) →
+  sum xs f * s ≡ sum xs (λ x → f x * s)
+sumRightScale xs f s =
+  trans (Z.*-comm (sum xs f) s)
+    (trans (sym (sumScale xs s f))
+      (sumCong xs _ _ (λ x → Z.*-comm s (f x))))
+
+sumSwap : {A D : Set} (xs : List A) (ys : List D) (f : A → D → ℤ) →
+  sum xs (λ x → sum ys (f x)) ≡ sum ys (λ y → sum xs (λ x → f x y))
+sumSwap [] ys f = sym (sumZero ys)
+sumSwap (x ∷ xs) ys f
+  rewrite sumSwap xs ys f =
+  sym (sumAdd ys (f x) (λ y → sum xs (λ z → f z y)))
+
+nestedTensor : Coordinate → Coordinate → Coordinate → Coordinate → ℤ
+nestedTensor i j k l = sum coordinates (λ m → C j k m * C i m l)
+
+-- Expand the inner bracket coefficient through the second structure constant.
+innerExpand : (g h : Module) (i m l : Coordinate) →
+  bracket g h m * C i m l ≡
+  sum coordinates (λ j → sum coordinates (λ k →
+    g j * (h k * (C j k m * C i m l))))
+innerExpand g h i m l =
+  trans (sumRightScale coordinates _ (C i m l))
+    (sumCong coordinates _ _ (λ j →
+      trans (Z.*-assoc (g j)
+        (sum coordinates (λ k → h k * C j k m)) (C i m l))
+        (trans (cong (g j *_) (trans
+          (sumRightScale coordinates (λ k → h k * C j k m) (C i m l))
+          (sumCong coordinates _ _ (λ k → Z.*-assoc (h k) (C j k m) (C i m l)))))
+          (sym (sumScale coordinates (g j) _)))))
+
+-- Exchange m,j,k to j,k,m and factor coefficients back out.
+middleExpand : (g h : Module) (i l : Coordinate) →
+  sum coordinates (λ m → bracket g h m * C i m l) ≡
+  sum coordinates (λ j → sum coordinates (λ k →
+    g j * (h k * nestedTensor i j k l)))
+middleExpand g h i l =
+  trans (sumCong coordinates _ _ (λ m → innerExpand g h i m l))
+    (trans (sumSwap coordinates coordinates
+      (λ m j → sum coordinates (λ k →
+        g j * (h k * (C j k m * C i m l)))))
+      (sumCong coordinates _ _ (λ j →
+        trans (sumSwap coordinates coordinates (λ m k →
+          g j * (h k * (C j k m * C i m l))))
+          (sumCong coordinates _ _ (λ k →
+            trans (sumScale coordinates (g j) _)
+              (cong (g j *_) (sumScale coordinates (h k) _)))))))
+
+Tensor : Set
+Tensor = Coordinate → Coordinate → Coordinate → ℤ
+
+evalTensor : Module → Module → Module → Tensor → ℤ
+evalTensor f g h K =
+  sum coordinates (λ i → sum coordinates (λ j → sum coordinates (λ k →
+    f i * (g j * (h k * K i j k)))))
+
+nestedExpand : (f g h : Module) (l : Coordinate) →
+  bracket f (bracket g h) l ≡ evalTensor f g h (λ i j k → nestedTensor i j k l)
+nestedExpand f g h l =
+  sumCong coordinates _ _ (λ i →
+    trans (cong (f i *_) (middleExpand g h i l))
+      (trans (sym (sumScale coordinates (f i) _))
+        (sumCong coordinates _ _ (λ j → sym (sumScale coordinates (f i) _)))))
+
+evalCong : (f g h : Module) (K L : Tensor) →
+  ((i j k : Coordinate) → K i j k ≡ L i j k) →
+  evalTensor f g h K ≡ evalTensor f g h L
+evalCong f g h K L p =
+  sumCong coordinates _ _ (λ i → sumCong coordinates _ _ (λ j →
+    sumCong coordinates _ _ (λ k → cong (λ v → f i * (g j * (h k * v))) (p i j k))))
+
+evalAdd : (f g h : Module) (K L : Tensor) →
+  evalTensor f g h (λ i j k → K i j k + L i j k) ≡
+  evalTensor f g h K + evalTensor f g h L
+evalAdd f g h K L =
+  trans (sumCong coordinates _ _ (λ i →
+    trans (sumCong coordinates _ _ (λ j →
+      trans (sumCong coordinates _ _ (λ k →
+        trans (cong (λ v → f i * (g j * v))
+          (Z.*-distribˡ-+ (h k) (K i j k) (L i j k)))
+          (trans (cong (f i *_) (Z.*-distribˡ-+ (g j) (h k * K i j k) (h k * L i j k)))
+            (Z.*-distribˡ-+ (f i) (g j * (h k * K i j k)) (g j * (h k * L i j k))))))
+        (sumAdd coordinates _ _)))
+      (sumAdd coordinates _ _)))
+    (sumAdd coordinates _ _)
+
+-- Cyclic variable exchange on the original finite coordinate inventory.
+rotateSum : (K : Tensor) →
+  sum coordinates (λ i → sum coordinates (λ j → sum coordinates (λ k → K i j k))) ≡
+  sum coordinates (λ k → sum coordinates (λ i → sum coordinates (λ j → K i j k)))
+rotateSum K =
+  trans (sumCong coordinates _ _ (λ i → sumSwap coordinates coordinates (K i)))
+    (sumSwap coordinates coordinates (λ i k → sum coordinates (λ j → K i j k)))
+
+evalRotate : (f g h : Module) (K : Tensor) →
+  evalTensor g h f (λ j k i → K i j k) ≡ evalTensor f g h K
+evalRotate f g h K =
+  trans (rotateSum (λ j k i → g j * (h k * (f i * K i j k))))
+    (sumCong coordinates _ _ (λ i → sumCong coordinates _ _ (λ j →
+      sumCong coordinates _ _ (λ k →
+        trans (cong (g j *_) (mulSwap (h k) (f i) (K i j k)))
+          (mulSwap (g j) (f i) (h k * K i j k))))))
+
+evalZero : (f g h : Module) → evalTensor f g h (λ i j k → + 0) ≡ + 0
+evalZero f g h =
+  trans (sumCong coordinates _ _ (λ i →
+    trans (sumCong coordinates _ _ (λ j →
+      trans (sumCong coordinates _ _ (λ k →
+        trans (cong (λ v → f i * (g j * v)) (Z.*-zeroʳ (h k)))
+          (trans (cong (f i *_) (Z.*-zeroʳ (g j))) (Z.*-zeroʳ (f i)))))
+        (sumZero coordinates)))
+      (sumZero coordinates)))
+    (sumZero coordinates)
+
+tensorSplit : (i j k l : Coordinate) →
+  tensorJacobi i j k l ≡
+  nestedTensor i j k l + (nestedTensor j k i l + nestedTensor k i j l)
+tensorSplit i j k l =
+  trans (sumAdd coordinates _ _)
+    (cong (nestedTensor i j k l +_) (sumAdd coordinates _ _))
+
+-- The universal Jacobi reduction is an actual proof body. Only the finite
+-- structure-tensor identity remains as an explicit input.
+jacobiFromTensor : TensorJacobiLaw → (f g h : Module) (l : Coordinate) →
+  bracket f (bracket g h) l +
+    (bracket g (bracket h f) l + bracket h (bracket f g) l) ≡ + 0
+jacobiFromTensor law f g h l =
+  trans (cong₂ _+_ (nestedExpand f g h l)
+    (cong₂ _+_
+      (trans (nestedExpand g h f l)
+        (evalRotate f g h (λ i j k → nestedTensor j k i l)))
+      (trans (nestedExpand h f g l)
+        (trans (evalRotate g h f (λ j k i → nestedTensor k i j l))
+          (evalRotate f g h (λ i j k → nestedTensor k i j l))))))
+    (trans (cong (evalTensor f g h (λ i j k → nestedTensor i j k l) +_)
+      (sym (evalAdd f g h (λ i j k → nestedTensor j k i l) (λ i j k → nestedTensor k i j l))))
+      (trans (sym (evalAdd f g h (λ i j k → nestedTensor i j k l)
+        (λ i j k → nestedTensor j k i l + nestedTensor k i j l)))
+        (trans (evalCong f g h _ _ (λ i j k →
+          trans (sym (tensorSplit i j k l)) (law i j k l)))
+          (evalZero f g h))))
 `;
  return {code,pairs,terms};
 }
