@@ -24,9 +24,9 @@ function spanAcquire(m,rows,caps,P,K,C){
   }
   reserve(2*r+1);const zero=Array(r).fill(0),root={ids:[],vectors:[zero],map:new Map([[zero.join(""),0]])};
   function evaluate(B){
-   const d=B.ids.length,N=3**d,ids=[],coord=[];charts++;
-   for(let j=0;j<m;j++){pay(1+r);const t=B.map.get(keys[j]);if(t!==undefined&&t!==0){reserve(2);ids.push(j);coord.push(t)}}
-   if(ids.length<Math.ceil(Math.log2(N)))return null;
+   const d=B.ids.length,N=3**d,ids=[],coord=[];charts++;let outside=0;
+   for(let j=0;j<m;j++){pay(1+r);const t=B.map.get(keys[j]);if(t===undefined)outside++;else if(t!==0){reserve(2);ids.push(j);coord.push(t)}}
+   if(outside&&ids.length<Math.ceil(Math.log2(N)))return null;
    reserve(N);let D=new Uint8Array(N).fill(1);D[0]=0;const hist=[];
    function shift(t,v,s){let out=0,p=1;for(let i=0;i<d;i++){out+=mod(t%3+s*(v%3))*p;t=Math.floor(t/3);v=Math.floor(v/3);p*=3}return out}
    for(let v of coord){pay(1+N*(4*d+5));reserve(2*N);const next=new Uint8Array(N),choice=new Uint8Array(N);
@@ -34,7 +34,7 @@ function spanAcquire(m,rows,caps,P,K,C){
     hist.push(choice);D=next;
    }
    pay(N);let holes=D.reduce((a,b)=>a+b,0);lastHole={rank:d,columns:ids.length,holes};
-   return holes?null:{B,ids,coord,hist,shift};
+   return holes&&outside?null:{B,ids,coord,hist,shift,holes,whole:outside===0,originMissing:D[0]===1};
   }
   let greedy=root,selected=null;
   for(let j of reps){let e=extend(greedy,j);if(!e)continue;greedy=e;if(e.ids.length>=lo){selected=evaluate(e);if(selected)break}if(e.ids.length===hi)break}
@@ -44,7 +44,9 @@ function spanAcquire(m,rows,caps,P,K,C){
   }
   if(!selected&&caps.spanSearch===true)for(let d=lo;d<=greedy.ids.length&&!selected;d++)selected=search(root,0,d);
   if(!selected){const q=C.cubeAcquire(m,rows,remaining(),P,K);pay(q.work);reserve(q.cells);return done(q.status,q.status==="WITNESS"?{word:q.word}:{});}
-  const {B,ids,coord,hist,shift}=selected,d=B.ids.length;blocks++;ranks.push(d);
+  const {B,ids,coord,hist,shift,holes,whole,originMissing}=selected,d=B.ids.length;
+  if(whole&&originMissing)return done("EMPTY",{wholeRank:d});
+  if(!holes){blocks++;ranks.push(d)}
   pay(1+m);reserve(2*m);const used=new Set(ids),keep=Array.from({length:m},(_,i)=>i).filter(i=>!used.has(i)),n=keep.length;
   pay(1+r*(n+d+1));reserve(r*(n+d+1));const order=[...B.ids,...keep],A=Array.from({length:r},(_,i)=>order.map(j=>cols[j][i]));
   for(let p=0;p<d;p++){let t=p;while(t<r&&!A[t][p]){pay(1);t++}pay(1);ck(t<r,"basis pivot");[A[p],A[t]]=[A[t],A[p]];const s=A[p][p];pay(n+d+1);A[p]=A[p].map(v=>mod(s*v));for(let i=0;i<r;i++)if(i!==p){pay(1);const a=A[i][p];if(a){pay(n+d+1);A[i]=A[i].map((v,j)=>mod(v-a*A[p][j]))}}}
@@ -55,7 +57,7 @@ function spanAcquire(m,rows,caps,P,K,C){
   let target=0,pow=1;for(let i=0;i<d;i++){let t=0;pay(n+1);for(let j=0;j<n;j++)t=mod(t-A[i][j+d]*y[j]);target+=pow*t;pow*=3}
   for(let j=ids.length-1;j>=0;j--){pay(1+2*d);const s=hist[j][target];ck(s===1||s===2,"section");word[ids[j]]=s;target=shift(target,coord[j],-s)}
   ck(target===0,"section origin");for(let row of rows){pay(1+row.length);ck(mod(row.reduce((s,[j,a])=>s+a*word[j],0))===0,"original replay")}
-  return done("WITNESS",{word});
+  return done("WITNESS",{word,...(whole?{wholeRank:d}:{})});
  }catch(e){if(e!==stop)throw e;return done("UNKNOWN")}
 }
 
@@ -66,7 +68,7 @@ function campaign(P,K,C){
  let fixtures=[];
  for(let n of [4,5,6]){
   const H=graph(n),m=H[0].length,q=spanAcquire(m,rows(H),{...caps,width:0,spanMin:n-1,spanRank:n-1},P,K,C);
-  if(n===4)ck(q.blocks===0&&q.lastHole.holes===1&&q.status==="UNKNOWN","K4 must not saturate");
+  if(n===4)ck(q.blocks===0&&q.lastHole.holes===1&&q.status==="EMPTY","K4 must not saturate");
   else ck(q.status==="WITNESS"&&q.ranks[0]===n-1,"complete graph saturation "+JSON.stringify(q));
   fixtures.push({n,m,status:q.status,rank:q.ranks,holes:q.lastHole?.holes,work:q.work})
  }
