@@ -63,7 +63,14 @@
     "scope": "Independent mirrored rule network in V8, not exact C++ compiler output."
   },
   "sanitizer": {
-    "status": "built; first combined shell invocation timed out, matching full stdout recovered but exit status not captured; separate bounded rerun tracked separately"
+    "status": "PASS",
+    "command": "g++ -std=c++20 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer check_literal_continuation_cfg.cpp -o check_literal_san; /usr/bin/time -v timeout 90s ./check_literal_san",
+    "exit_status": 0,
+    "wall_seconds": 42.8,
+    "max_rss_kib": 796992,
+    "stdout_byte_identical_to_optimized": true,
+    "diagnostics": "none in completed separate rerun",
+    "initial_attempt": "Combined compilation/run command exceeded outer 100s tool deadline, so its status was not used. Separate bounded runtime rerun completed and captured exit 0."
   },
   "not_claimed": [
     "General arbitrary-width source word types",
