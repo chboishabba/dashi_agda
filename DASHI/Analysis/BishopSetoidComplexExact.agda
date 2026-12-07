@@ -23,10 +23,12 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 
+open import Data.Product.Base using (_×_; _,_)
 import Real as BishopReal
 import RealProperties as BishopP
 
 import DASHI.Foundations.BishopExponentialSeriesConvergenceExact as Exp
+import DASHI.Foundations.BishopExponentialPositiveOrderExact as ExpZero
 import DASHI.Foundations.BishopExponentialSetoidCongruenceExact as ExpCong
 import DASHI.Foundations.BishopPowerSeriesElementaryBridgeExact as Elementary
 import DASHI.Foundations.BishopSineCosineSetoidCongruenceExact as TrigCong
@@ -220,6 +222,54 @@ expCongruent T equivalent =
       (TrigCong.bishopSinCongruent
         (trigIdentification T)
         (imEquivalent equivalent)))
+
+
+------------------------------------------------------------------------
+-- Restore the original imaginary-phase ABI consumed by the native
+-- rectangle and signed-factorial product owners. This is a source
+-- compatibility repair, not an additional trigonometric premise.
+-- Johl Brown / DASHI; reuse original expZero and Cartesian projections.
+------------------------------------------------------------------------
+
+pureImaginary : BishopReal.ℝ → BishopComplex
+pureImaginary x = complex BishopReal.0ℝ x
+
+phasePair : BishopSetoidComplexTranscendentals → BishopReal.ℝ → BishopComplex
+phasePair T x = complex
+  (Elementary.bishopCos (dataSet T) x)
+  (Elementary.bishopSin (dataSet T) x)
+
+imaginaryExponentialIsPhase : ∀ T x → expC T (pureImaginary x) ≈C phasePair T x
+imaginaryExponentialIsPhase T x = complex-equivalent
+  (BishopP.≃-trans (BishopP.*-cong ExpZero.bishopExpZero BishopP.≃-refl)
+    (BishopP.*-identityˡ (Elementary.bishopCos (dataSet T) x)))
+  (BishopP.≃-trans (BishopP.*-cong ExpZero.bishopExpZero BishopP.≃-refl)
+    (BishopP.*-identityˡ (Elementary.bishopSin (dataSet T) x)))
+
+BishopSineAdditionAt : BishopSetoidComplexTranscendentals → BishopReal.ℝ → BishopReal.ℝ → Set
+BishopSineAdditionAt T x y =
+  BishopReal._≃_ (Elementary.bishopSin (dataSet T) (BishopReal._+_ x y))
+    (BishopReal._+_
+      (BishopReal._*_ (Elementary.bishopCos (dataSet T) x) (Elementary.bishopSin (dataSet T) y))
+      (BishopReal._*_ (Elementary.bishopSin (dataSet T) x) (Elementary.bishopCos (dataSet T) y)))
+
+BishopCosineAdditionAt : BishopSetoidComplexTranscendentals → BishopReal.ℝ → BishopReal.ℝ → Set
+BishopCosineAdditionAt T x y =
+  BishopReal._≃_ (Elementary.bishopCos (dataSet T) (BishopReal._+_ x y))
+    (BishopReal._-_
+      (BishopReal._*_ (Elementary.bishopCos (dataSet T) x) (Elementary.bishopCos (dataSet T) y))
+      (BishopReal._*_ (Elementary.bishopSin (dataSet T) x) (Elementary.bishopSin (dataSet T) y)))
+
+imaginaryExponentialProductGivesAddition :
+  ∀ T x y →
+  expC T (pureImaginary (BishopReal._+_ x y)) ≈C
+    (expC T (pureImaginary x) *C expC T (pureImaginary y)) →
+  BishopSineAdditionAt T x y × BishopCosineAdditionAt T x y
+imaginaryExponentialProductGivesAddition T x y product =
+  let
+    eq = ≈C-trans (≈C-sym (imaginaryExponentialIsPhase T (BishopReal._+_ x y)))
+      (≈C-trans product (mulCongruent (imaginaryExponentialIsPhase T x) (imaginaryExponentialIsPhase T y)))
+  in imEquivalent eq , reEquivalent eq
 
 piC :
   BishopSetoidComplexTranscendentals →

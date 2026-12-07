@@ -99,3 +99,5 @@ import DASHI.Cognition.Teleodynamics.E8BishopSpectralPhaseExact
 import DASHI.Cognition.Teleodynamics.E8SignedReferenceQueryExact
 
 import DASHI.Cognition.Teleodynamics.E8ConductorCauchyModulusExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopSelectedSpectralWeldExact
