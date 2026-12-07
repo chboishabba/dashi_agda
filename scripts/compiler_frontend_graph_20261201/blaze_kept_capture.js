@@ -40,7 +40,7 @@ function cfg(g){
 }
 function extract(log,{allowNoGraph=false}={}){
  need(Buffer.byteLength(log)<=64*1024*1024,"capture log bound");
- const records=[],skips=[],ids=new Set(),keys=new Map(),usedKeys=new Set();let done=null;
+ const records=[],skips=[],ids=new Set(),keys=new Map(),usedKeys=new Set();let done=null,pending=null;
  function identity(rung,encoded){
   need(rung==="2-exit"||rung==="hf-u8","unexpected fixture");
   const name=unhex(encoded,4096).toString("utf8");
@@ -49,15 +49,17 @@ function extract(log,{allowNoGraph=false}={}){
  }
  for(const raw of log.split(/\r?\n/)){
   const line=raw.trim();
+  if(pending!==null&&line.startsWith("HF_"))need(line.startsWith("HF_KEEP_V1\t"),"key not immediately followed by body record");
   if(line.startsWith("HF_KEY_V1\t")){
    need(!done,"key after completion");const f=line.split("\t");need(f.length===4&&(f[1]==="2-exit"||f[1]==="hf-u8"),"key fields");
    const name=unhex(f[2],4096).toString("utf8"),key=f[3],id=f[1]+"\0"+name;
    need(/^(0|[1-9a-f][0-9a-f]{0,31})$/.test(key)&&!keys.has(id)&&!ids.has(id),"item key");
-   need(!usedKeys.has(f[1]+"\0"+key),"duplicate item key");keys.set(id,key);usedKeys.add(f[1]+"\0"+key);
+   need(!usedKeys.has(f[1]+"\0"+key),"duplicate item key");keys.set(id,key);usedKeys.add(f[1]+"\0"+key);pending=id;
   }else if(line.startsWith("HF_KEEP_V1\t")){
    need(!done,"record after completion");let f=line.split("\t");need(f.length===8,"record fields");
    let [_,rung,fn,bytes,body,types,tag,projection]=f;
    const name=identity(rung,fn),record=unhex(bytes),text=unhex(body),table=unhex(types),data=unhex(projection);
+   if(pending!==null){need(pending===rung+"\0"+name,"key/body identity mismatch");pending=null;}
    need(record.length>0&&text.length>0,"empty body");
    need(tag==="graph"||tag==="cfg"||tag==="refused","projection tag");
    let g=tag==="graph"?graph(JSON.parse(data.toString("utf8"))):null;
@@ -70,6 +72,7 @@ function extract(log,{allowNoGraph=false}={}){
    need(!done,"duplicate completion");let f=line.split("\t");need(f.length===4&&f.slice(1).every(v=>/^\d+$/.test(v)),"completion fields");done=f.slice(1).map(Number);
   }
  }
+ need(pending===null,"unpaired item key");
  need(keys.size===0||records.every(x=>x.itemKey!==undefined)&&keys.size===records.length,"incomplete same-run item keys");
  const admitted=records.filter(x=>x.g||x.cfg).length;
  need(done&&done[0]===records.length&&done[1]===admitted&&done[2]===skips.length&&(allowNoGraph||admitted>0),"incomplete or empty capture");
