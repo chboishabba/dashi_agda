@@ -509,15 +509,30 @@ module InvolutionPairs {A : Set}
   pairParity zero [] refl unique closed involutive free = 0 , refl
   pairParity zero (x ∷ xs) () unique closed involutive free
   pairParity (suc n) [] () unique closed involutive free
-  pairParity (suc n) (x ∷ xs) count
-    (AllPairs._∷_ fresh rest) closed involutive free =
-    step n (NatP.suc-injective count)
+  pairParity (suc zero) (x ∷ []) refl unique closed involutive free
+    with consMemberToTailWhenDifferent (closed (Any.here refl)) (free (Any.here refl))
+  ... | ()
+  pairParity (suc zero) (x ∷ y ∷ xs) () unique closed involutive free
+  pairParity (suc (suc n)) (x ∷ xs) count
+    (AllPairs._∷_ fresh rest) closed involutive free
+    = liftEven (pairParity n remaining remainingLength
+      (removeAtUnique rest selected) closedRemaining
+      (λ mem → involutive (original mem)) (λ mem → free (original mem)))
     where
+      liftEven : Σ Nat (λ k → n ≡ k + k) → Σ Nat (λ k → suc (suc n) ≡ k + k)
+      liftEven (k , even) = suc k , trans (cong (λ v → suc (suc v)) even)
+        (cong suc (sym (NatP.+-suc k k)))
+
       selected : flip x ∈ xs
       selected = consMemberToTailWhenDifferent
         (closed (Any.here refl)) (free (Any.here refl))
 
+      remaining : List A
       remaining = removeAt selected
+
+      remainingLength : length remaining ≡ n
+      remainingLength = NatP.suc-injective
+        (trans (sym (removeAtLength selected)) (NatP.suc-injective count))
 
       original : ∀ {z} → z ∈ remaining → z ∈ (x ∷ xs)
       original m = Any.there (removeAtMemberOriginal selected m)
@@ -532,19 +547,8 @@ module InvolutionPairs {A : Set}
             (trans (sym (involutive (original m))) (cong flip eq))
           notPartner : flip z ≢ flip x
           notPartner eq = All.lookup fresh (removeAtMemberOriginal selected m)
-            (sym (trans (sym (involutive z))
+            (sym (trans (sym (involutive (original m)))
               (trans (cong flip eq) (involutive (Any.here refl)))))
-
-      step : ∀ m → length xs ≡ m → Σ Nat (λ k → suc m ≡ k + k)
-      step zero eq with trans (sym eq) (removeAtLength selected)
-      ... | ()
-      step (suc m) eq with pairParity m remaining
-        (NatP.suc-injective (trans (sym (removeAtLength selected)) eq))
-        (removeAtUnique rest selected) closedRemaining
-        (λ mem → involutive (original mem)) (λ mem → free (original mem))
-      ... | k , even =
-        suc k , trans (cong (λ v → suc (suc v)) even)
-          (sym (cong suc (NatP.+-suc k k)))
 
   evenCardinality : (xs : List A) → Unique.Unique xs →
     (∀ {x} → x ∈ xs → flip x ∈ xs) →
