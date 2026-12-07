@@ -332,4 +332,18 @@ theorem conjugate_pair_block_det (x y m : ℝ) :
 
 #print axioms conjugate_pair_block_det
 
+
+/-- Selecting the least weighted evaluation in each actual interval
+can charge its multiplicity. This receiver does not certify the
+external zero census or select actual zeros. -/
+theorem interval_multiplicity_charge {ι : Type*}
+    (S : Finset ι) (f : ι → ℝ) (b : ℝ)
+    (h : ∀ i ∈ S, b ≤ f i) :
+    (S.card : ℝ)*b ≤ ∑ i ∈ S, f i := by
+  calc
+    (S.card : ℝ)*b = ∑ _i ∈ S, b := by simp [nsmul_eq_mul]
+    _ ≤ ∑ i ∈ S, f i := Finset.sum_le_sum h
+
+#print axioms interval_multiplicity_charge
+
 end Dashi.GRHEPCanonicalKernelExact
