@@ -11,8 +11,8 @@ from check_loewner_algebraic_phase import (
     Unknown,zero,sg,simp,unit,same_ray,fan_order,phase,difference,compare,
     critical_radii,boundary_roots,chart_factors)
 from check_loewner_global_row_rank import (
-    RowOracle,coords,complex_of,RAYS,rowset,rank,labels,opposite,active)
-from check_loewner_finite_history import field,inverse_coeff,germ,candidates
+    RowOracle,coords,complex_of,RAYS,rowset,rank,labels,opposite,active,row_from_signs)
+from check_loewner_finite_history import field,inverse_coeff,germ,candidates,lie
 from check_loewner_bounded_rows import bounded_rows
 from check_loewner_exact_wall import exact_wall
 
@@ -28,6 +28,25 @@ def regularized(drivers,r,a,b):
         out.append(S.expand(sum(c*r**(k[0]-2) for k,c in numerator.terms() if c)/alpha))
     assert D.subs(r,0)==1
     return tuple(out),D
+
+
+def late_row(drivers,w):
+    """Actual late chamber at exact chart input, including wall directions.
+    For u=g(r*w)/r the first nonzero wall coefficient occurs by order
+    2*n-1, or the wall is identically zero (Q1/Q2).
+    """
+    x,y=coords(w);initial=(sg(x),sg(y),sg(x-y))
+    if all(initial) or zero(w):return row_from_signs(*initial)
+    r,a,b=S.symbols('r a b');F,D=regularized(drivers,r,a,b)
+    vs=(r,a,b);joint=(D,)+F;pt={r:0,a:x,b:y}
+    def wall(p,s):
+        if s:return s
+        for k in range(1,2*len(drivers)):
+            p=lie(p,joint,vs)
+            v=sg(simp(p.subs(pt)))
+            if v:return v
+        return 0
+    return row_from_signs(*(wall(p,s) for p,s in zip((a,b,a-b),initial)))
 
 
 class ChartOracle(RowOracle):
@@ -104,11 +123,10 @@ def decide_chart(drivers,w,v,depth=3,max_n=128,**kwargs):
         for eta in (S.S.One,RAYS[2],RAYS[4]):
             T=S.Matrix.hstack(*[S.Matrix(coords(simp(eta**2*S.conjugate(z)))) for z in (S.S.One,RAYS[2])])
             if oracle.graph(T):break
-        def interior(t):
-            a,b=coords(t);return not any(zero(k) for k in (a,b,a-b))
-        if interior(w) and interior(v):
-            a,b=active(w),active(v)
-            if a[1]!=b[1] or oracle.identity(a[0],b[0]) is False:return 'distinct','late chart germ'
+        a,b=late_row(drivers,w),late_row(drivers,v)
+        if a is None or b is None:
+            return ('equal','invisible late rays') if a is None and b is None else ('distinct','late visibility')
+        if a[1]!=b[1] or oracle.identity(a[0],b[0]) is False:return 'distinct','late chart germ'
         factors=chart_factors(drivers,boundary_roots(drivers))
         lx,ux=fan_bounds(drivers,factors,w,cx,max_n)
         ly,uy=fan_bounds(drivers,factors,v,cy,max_n)
@@ -146,5 +164,12 @@ def main():
     f=chart_factors(D3,[S.S.One])
     assert rank(rowset(fan_to(D3,f,target,S.Rational(7,10),RAYS)))==2
     # The lower radius is strictly below |z|, so this proves a positive-ray crossing.
-    print('PASS chart-input global decision controls',flush=True)
+    q=S.Rational
+    assert late_row([(S.I,S.S.One)],q(1,8))==((1,0),0)
+    assert late_row([(-S.I,S.S.One)],q(1,8))==((1,-1),0)
+    assert late_row([(S.I,S.S.One)],-q(1,8))==((0,-1),2)
+    assert late_row([(S.S.One,S.S.One)],-q(1,8)) is None
+    p=(1+S.I)/S.sqrt(2)
+    assert late_row([(p,S.S.One),(-p,S.S.One)],q(1,8))==((1,0),0)
+    print('PASS chart-input global decision controls and five late-wall fixtures',flush=True)
 if __name__=='__main__':main()
