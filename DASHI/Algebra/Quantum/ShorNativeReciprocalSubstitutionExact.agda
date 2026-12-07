@@ -2109,6 +2109,35 @@ module AtDimension (n : Nat) where
       ...   | yes perm = oddH k eq perm , refl
       ...   | no apart = ⊥-elim (apart (odd k eq))
 
+      -- Actual native residue enumeration is unique and exhaustive.
+      residuesUnique : Unique.Unique residues
+      residuesUnique = UniqueP.map⁺ FinP.toℕ-injective (UniqueP.allFin⁺ p)
+
+      residueMember : ∀ r → r < p → r ∈ residues
+      residueMember r bound =
+        subst (_∈ residues) (FinP.toℕ-fromℕ< bound)
+          (MemP.∈-map⁺ Fin.toℕ (MemP.∈-allFin (Fin.fromℕ< bound)))
+
+      -- The pure arithmetic residual can now be supplied binwise;
+      -- no separate permutation or decision-completeness premise.
+      evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
+        Reindex.countNat _≟_ r negative) → EvenHistogram
+      evenFromCounts = Reindex.countComplete _≟_ positive negative
+
+      oddFromCounts : (∀ r → Reindex.countNat _≟_ r (positive ++ negative) ≡
+        Reindex.countNat _≟_ r (residues ++ residues)) → OddHistogram
+      oddFromCounts = Reindex.countComplete _≟_
+        (positive ++ negative) (residues ++ residues)
+
+      histogramFromCounts : (∀ k → t ≡ 2 * k → ∀ r →
+        Reindex.countNat _≟_ r positive ≡ Reindex.countNat _≟_ r negative) →
+        (∀ k → t ≡ suc (2 * k) → ∀ r →
+        Reindex.countNat _≟_ r (positive ++ negative) ≡
+        Reindex.countNat _≟_ r (residues ++ residues)) → Histogram
+      histogramFromCounts even odd with parityWitness t
+      ... | inj₁ (k , eq) = evenH k eq (evenFromCounts (even k eq))
+      ... | inj₂ (k , eq) = oddH k eq (oddFromCounts (odd k eq))
+
       sumAppend : ∀ (xs ys : List Nat) f →
         K.sum (xs ++ ys) f ≡ K.sum xs f +R K.sum ys f
       sumAppend [] ys f = sym (D.addLeft (K.sum ys f))
