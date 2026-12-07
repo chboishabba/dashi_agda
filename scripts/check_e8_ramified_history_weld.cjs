@@ -52,7 +52,73 @@ function audit(source,coxeterAudit){
   const [ds,tail]=signedDecode(n,p);ok(eq(encode([ds,tail]),p),"signed exact reopening");signedChecks++;
   for(let j=0;j<n;j++){const [next]=signedDecode(n,add(p,power(j,[1,1])));ok(eq(next.slice(0,j),ds.slice(0,j))&&next[j]===advance(ds[j]),"signed marked probe");const obs=[support(ds[j]),support(next[j])],r=!obs[0]?0:!obs[1]?-1:1;ok(r===ds[j],"original marked probe recovery");probeChecks++}
  }
- return {samples:samples.length,depths:9,rounds,shifts,witnesses,actions,firstChecks,signedChecks,probeChecks,quotientMatrix:Q,integerCarryMatrix:K};
+ 
+ // Actual E8 dual lattice, character conductor and Smith Fourier receiver.
+ const pow=(m,n)=>{let p=I;while(n--)p=mm(m,p);return p};
+ const scale=(m,k)=>m.map(r=>r.map(v=>v*k)),B=I.map((r,i)=>r.map((v,j)=>2*v+c.w[i][j]));
+ ok(eq(mm(B,c.D),scale(I,3))&&eq(mm(c.D,B),scale(I,3)),"D inverse numerator");
+ const adjD=I.map((r,i)=>r.map((v,j)=>v-mm(c.w,c.w)[i][j]));
+ ok(eq(mm(T(c.D),c.G),mm(c.G,adjD)),"actual adjoint");
+ const J=readMat("J"),phase=(k,x,n)=>dot(k,mv(c.G,mv(pow(B,n),x)));
+ let firstCharacterPairs=0;
+ const qLift=qs.map(q=>mv(R,q));
+ for(let i=0;i<81;i++)for(let j=0;j<81;j++){
+  ok(mod(phase(qLift[i],qLift[j],1)+dot(qs[i],mv(J,qs[j])))===0,"first character equals negative original J");firstCharacterPairs++;
+ }
+ // D^2=-3w gives rectangular periods (3^floor(n/2),3^ceil(n/2))
+ // in each actual Smith pair. Verify both inclusions using integer matrices.
+ const invNumer=mm(mm(H,B),Hi),modN=(a,n)=>((a%n)+n)%n;
+ let periodChecks=0,conductorChecks=0,actorDualChecks=0;
+ for(let n=1;n<=8;n++){
+  const den=3**n,periods=I.map((_,i)=>3**(i%2?Math.ceil(n/2):Math.floor(n/2)));
+  const P=I.map((r,i)=>r.map(v=>v*periods[i])),Ln=pow(L,n),Bn=pow(invNumer,n);
+  ok(mm(Bn,P).flat().every(x=>x%den===0),"rectangle subset ideal");
+  ok(Ln.every((r,i)=>r.every(x=>x%periods[i]===0)),"ideal subset rectangle");periodChecks+=2;
+  const denom=3**Math.ceil(n/2),scaleDown=3**Math.floor(n/2),num=pow(B,n).map(r=>r.map(x=>x/scaleDown));
+  ok(num.flat().every(Number.isInteger)&&eq(mm(num,pow(c.D,n)),scale(I,denom)),"reduced inverse");
+  // Dual label in actual Smith frequency chart: row of G D^-n H^-1.
+  const cov=mm(mm(c.G,num),Hi);
+  for(const k of samples){
+   const row=mv(T(cov),k),freq=row.map((x,i)=>{const a=x*periods[i];ok(a%denom===0,"integer dual index");return modN(a/denom,periods[i])});
+   for(let r=0;r<=n;r++){
+    const coarse=I.map((_,i)=>3**(i%2?Math.ceil(r/2):Math.floor(r/2)));
+    const byRect=freq.every((x,i)=>x*coarse[i]%periods[i]===0);
+    const byIdeal=mv(T(mm(cov,pow(L,r))),k).every(x=>x%denom===0);
+    const byAdj=mv(T(mm(c.G,pow(B,n-r))),k).every(x=>x%(3**(n-r))===0);
+    ok(byRect===byIdeal&&byIdeal===byAdj,"conductor equivalence");conductorChecks++;
+   }
+   const x=samples[(Math.abs(dot(k,k))+n)%samples.length];
+   for(const actor of [c.g,c.w,c.F]){
+    // g,w orthogonal, F self-adjoint. Dual actor is inverse for g,w.
+    const adj=actor===c.g?pow(c.g,4):actor===c.w?pow(c.w,2):c.F;
+    ok(phase(k,mv(actor,x),n)===phase(mv(adj,k),x,n),"contragredient phase");actorDualChecks++;
+   }
+  }
+ }
+ // Reuse original rectangular mixed-radix reference convention, independent
+ // dense character comparator on selected frequencies, no tensor digit shortcut.
+ const prime=163,modP=x=>modN(x,prime);
+ const mpow=(x,n)=>{let a=1;while(n){if(n%2)a=modP(a*x);x=modP(x*x);n=Math.floor(n/2)}return a};
+ const omega=Array.from({length:prime-1},(_,i)=>i+1).find(x=>mpow(x,3)===1&&x!==1);
+ let spectralChecks=0,maskChecks=0,roundtripCells=0;
+ for(const n of [1,2]){
+  const dims=I.map((_,i)=>3**(i%2?Math.ceil(n/2):Math.floor(n/2))),N=dims.reduce((a,b)=>a*b,1),strides=dims.map((_,i)=>dims.slice(0,i).reduce((a,b)=>a*b,1));
+  const point=i=>dims.map((d,j)=>Math.floor(i/strides[j])%d);
+  const pts=Array.from({length:N},(_,i)=>point(i)),signal=pts.map(p=>modP(dot(mv(Hi,p),mv(c.G,mv(Hi,p)))+17*dot(p,p)+p[0]+2*p[7]+1));
+  const transform=(data,inverse=false)=>{let a=data.slice();for(let d=0;d<8;d++){let m=dims[d],s=strides[d],b=a.slice();for(let i=0;i<N;i++){let k=Math.floor(i/s)%m,base=i-k*s,total=0;for(let j=0;j<m;j++)total+=a[base+j*s]*mpow(omega,modN((inverse?-1:1)*k*j,3));b[i]=modP(total)}a=b}return inverse?a.map(v=>modP(v*mpow(N,prime-2))):a};
+  const spec=transform(signal);ok(eq(transform(spec,true),signal),"rectangular inverse");roundtripCells+=N;
+  const selection=n===1?pts.map((_,i)=>i):Array.from({length:33},(_,i)=>(i*197)%N);
+  for(const i of selection){let dense=0;for(let j=0;j<N;j++)dense+=signal[j]*mpow(omega,mod(dot(pts[i],pts[j])));ok(modP(dense)===spec[i],"dense phase comparator");spectralChecks++}
+  for(let r=0;r<=n;r++){
+   const coarse=dims.map((_,i)=>3**(i%2?Math.ceil(r/2):Math.floor(r/2)));
+   const coarseKey=p=>key(p.map((v,i)=>v%coarse[i])),sums=new Map(),count=N/coarse.reduce((a,b)=>a*b,1);
+   for(let i=0;i<N;i++){const k=coarseKey(pts[i]);sums.set(k,modP((sums.get(k)||0)+signal[i]))}
+   const avg=pts.map(p=>modP(sums.get(coarseKey(p))*mpow(count,prime-2))),actual=transform(avg);
+   for(let i=0;i<N;i++){const keep=pts[i].every((v,j)=>v*coarse[j]%dims[j]===0);ok(actual[i]===(keep?spec[i]:0),"exact conductor mask");maskChecks++}
+  }
+ }
+
+ return {firstCharacterPairs,periodChecks,conductorChecks,actorDualChecks,spectralChecks,maskChecks,roundtripCells,samples:samples.length,depths:9,rounds,shifts,witnesses,actions,firstChecks,signedChecks,probeChecks,quotientMatrix:Q,integerCarryMatrix:K};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
