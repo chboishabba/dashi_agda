@@ -10,6 +10,8 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 open import DASHI.Algebra.Trit using (Trit; zer; pos; neg)
 import DASHI.Biology.IITF81F9ConcreteQuarticTowerExact as T
+import DASHI.Analysis.RiemannQuarticTriadicCodecKernelBridgeExact as K
+open import Data.Product using (proj₁)
 import DASHI.Cognition.Teleodynamics.ExceptionalE6E8PluckerDualityExact as P
 import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact as G
 import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldTraceExact as F
@@ -851,3 +853,22 @@ addInverse (P.s4 neg neg neg neg) = refl
 
 -- Existing T.quarticPuncturedInverse79 and Fermat80 are retained on
 -- the original Kernel4 subtype. No new nonzero subtype or field axiom.
+
+-- Transport the existing inverse proof from the actual punctured source,
+-- including its original support witness rather than inventing a subtype.
+inverseOf : K.PuncturedKernel4 → P.Symplectic4
+inverseOf p = F.fromField (T.toOriginalKernel4 (T.power79 (T.fromOriginalKernel4 (proj₁ p))))
+
+inverseExact : (p : K.PuncturedKernel4) → F.multiply (F.fromField (proj₁ p)) (inverseOf p) ≡ F.one
+inverseExact p =
+  trans (cong₂ (λ a b → F.fromField (T.quarticMultiply a b))
+    (F.fieldRight (proj₁ p))
+    (F.fieldRight (T.toOriginalKernel4 (T.power79 (T.fromOriginalKernel4 (proj₁ p))))))
+    (cong F.fromField
+      (cong T.toOriginalKernel4
+        (trans (cong (T.times81 (T.fromOriginalKernel4 (proj₁ p)))
+          (T.fromAfterToTower (T.power79 (T.fromOriginalKernel4 (proj₁ p)))))
+          (T.quarticPuncturedInverse79 p))))
+
+inverseExactLeft : (p : K.PuncturedKernel4) → F.multiply (inverseOf p) (F.fromField (proj₁ p)) ≡ F.one
+inverseExactLeft p = trans (quotientMulComm (inverseOf p) (F.fromField (proj₁ p))) (inverseExact p)
