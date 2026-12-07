@@ -234,3 +234,53 @@ module ColourTension where
   centeredFourRank : Fin.toℕ
     (dualRank (tri-low ∷ tri-low ∷ tri-low ∷ tri-low ∷ [])) ≡ 40
   centeredFourRank = refl
+
+
+  balancedRoundTrip : ∀ {n} (as : Vec Trit.Trit n) →
+    balancedWord (residueWord as) ≡ as
+  balancedRoundTrip [] = refl
+  balancedRoundTrip (Trit.neg ∷ as) = cong (Trit.neg ∷_) (balancedRoundTrip as)
+  balancedRoundTrip (Trit.zer ∷ as) = cong (Trit.zer ∷_) (balancedRoundTrip as)
+  balancedRoundTrip (Trit.pos ∷ as) = cong (Trit.pos ∷_) (balancedRoundTrip as)
+
+  dualUnrankRoundTrip : (n : Nat) (i : Fin.Fin (Rank.pow3Right n)) →
+    dualRank (dualUnrank n i) ≡ i
+  dualUnrankRoundTrip n i = trans
+    (cong Rank.rankWord (balancedRoundTrip (Rank.unrankWord n i)))
+    (Rank.rankUnrankWord n i)
+
+  -- Also consume the original finite Karp palette, not only the
+  -- specialized native pants-grid graph.
+  open import Agda.Builtin.Bool using (true; false)
+  import Data.Vec.Base as VecBase
+  import DASHI.Mathematics.Complexity.Karp21FiniteColouringCliqueCoverExact as Karp
+  import DASHI.Mathematics.Complexity.Karp21SimpleGraphComplementExact as Simple
+
+  finPaint : Fin.Fin 3 → Paint.Paint3
+  finPaint Fin.zero = Paint.red
+  finPaint (Fin.suc Fin.zero) = Paint.green
+  finPaint (Fin.suc (Fin.suc Fin.zero)) = Paint.blue
+
+  finiteDifferent : (a b : Fin.Fin 3) →
+    Karp.samePaletteColour a b ≡ false →
+    Grid.DifferentPaint (finPaint a) (finPaint b)
+  finiteDifferent Fin.zero Fin.zero ()
+  finiteDifferent Fin.zero (Fin.suc Fin.zero) h = Grid.redGreen
+  finiteDifferent Fin.zero (Fin.suc (Fin.suc Fin.zero)) h = Grid.redBlue
+  finiteDifferent (Fin.suc Fin.zero) Fin.zero h = Grid.greenRed
+  finiteDifferent (Fin.suc Fin.zero) (Fin.suc Fin.zero) ()
+  finiteDifferent (Fin.suc Fin.zero) (Fin.suc (Fin.suc Fin.zero)) h = Grid.greenBlue
+  finiteDifferent (Fin.suc (Fin.suc Fin.zero)) Fin.zero h = Grid.blueRed
+  finiteDifferent (Fin.suc (Fin.suc Fin.zero)) (Fin.suc Fin.zero) h = Grid.blueGreen
+  finiteDifferent (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc Fin.zero)) ()
+
+  finiteColouringEdgeNonzero : ∀ {n} (G : Simple.SimpleGraph n)
+    (cs : Karp.ColourLabels n 3) →
+    Karp.FiniteProperColouring G cs →
+    (u v : Fin.Fin n) → (u ≡ v → ⊥) →
+    Simple.adjacency G u v ≡ true →
+    difference (finPaint (VecBase.lookup cs u))
+      (finPaint (VecBase.lookup cs v)) ≡ F.triZero → ⊥
+  finiteColouringEdgeNonzero G cs proper u v distinct edge =
+    differentNonzero (finiteDifferent (VecBase.lookup cs u)
+      (VecBase.lookup cs v) (proper u v distinct edge))
