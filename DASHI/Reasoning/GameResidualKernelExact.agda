@@ -511,3 +511,74 @@ goCapacityGuard true old proposed = proposed
 goCapacityRefusalPreserves : ∀ {Bound : Set} (old proposed : Bound) →
   goCapacityGuard false old proposed ≡ old
 goCapacityRefusalPreserves old proposed = refl
+
+
+------------------------------------------------------------------------
+-- Exact retirement is a substitution of equal observations, not a
+-- promotion of an unknown interval into an exact value.
+-- An action edge can own a resident observation or a retained receipt.
+-- Concrete arena IDs, parent incidence and memory admission remain
+-- separate executable obligations.
+
+data AcquisitionValue : Set where
+  residentValue : GameBounds → AcquisitionValue
+  deferredValue : GameBounds → AcquisitionValue
+  retiredExactValue : Nat → AcquisitionValue
+
+acquisitionBounds : AcquisitionValue → GameBounds
+acquisitionBounds (residentValue b) = b
+acquisitionBounds (deferredValue b) = b
+acquisitionBounds (retiredExactValue v) = gameBounds v v
+
+exactRetirement :
+  (v : Nat) → acquisitionBounds (residentValue (gameBounds v v)) ≡
+    acquisitionBounds (retiredExactValue v)
+exactRetirement v = refl
+
+maxRetirement :
+  (v : Nat) (other : GameBounds) →
+  joinMaxBounds (acquisitionBounds (residentValue (gameBounds v v))) other ≡
+  joinMaxBounds (acquisitionBounds (retiredExactValue v)) other
+maxRetirement v other = refl
+
+minRetirement :
+  (v : Nat) (other : GameBounds) →
+  joinMinBounds other (acquisitionBounds (residentValue (gameBounds v v))) ≡
+  joinMinBounds other (acquisitionBounds (retiredExactValue v))
+minRetirement v other = refl
+
+-- A root reopened without a retained receipt uses its declared range,
+-- provided by the evaluator contract. Capacity refusal does not change
+-- the truth of an admitted interval.
+deferredContains : (lo hi v : Nat) → lo N.≤ v → v N.≤ hi →
+  ContainsValue (acquisitionBounds (deferredValue (gameBounds lo hi))) v
+deferredContains lo hi v lower upper = lower , upper
+
+------------------------------------------------------------------------
+-- Persistent ordered index: a rotation does not alter its in-order
+-- observation. This proves the algebraic rotation weld, not AVL height
+-- balance, insertion complexity, Rust reference-count lifetime or hashing.
+import Data.List as GL
+import Data.List.Properties as GLP
+
+data OrderedCountTree (Entry : Set) : Set where
+  countEmpty : OrderedCountTree Entry
+  countBranch : OrderedCountTree Entry → Entry → OrderedCountTree Entry → OrderedCountTree Entry
+
+countEntries : ∀ {Entry : Set} → OrderedCountTree Entry → List Entry
+countEntries countEmpty = []
+countEntries (countBranch l x r) = countEntries l GL.++ (x ∷ countEntries r)
+
+rotateCountRightPreservesEntries :
+  ∀ {Entry : Set} (a b c : OrderedCountTree Entry) (x y : Entry) →
+  countEntries (countBranch (countBranch a x b) y c) ≡
+  countEntries (countBranch a x (countBranch b y c))
+rotateCountRightPreservesEntries a b c x y =
+  GLP.++-assoc (countEntries a) (x ∷ countEntries b) (y ∷ countEntries c)
+
+rotateCountLeftPreservesEntries :
+  ∀ {Entry : Set} (a b c : OrderedCountTree Entry) (x y : Entry) →
+  countEntries (countBranch a x (countBranch b y c)) ≡
+  countEntries (countBranch (countBranch a x b) y c)
+rotateCountLeftPreservesEntries a b c x y =
+  sym (rotateCountRightPreservesEntries a b c x y)
