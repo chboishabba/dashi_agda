@@ -35,6 +35,7 @@ public:
   return AdmissionV3(std::move(c),std::move(q),Authority::prime_base,l);
  }
  Answer read(const Bytes& bytes,const View& v){auto p=decodeV3(unpack(bytes,limits),limits);require(p.modulus==modulus&&p.authority==authority,"modulus/authority scope");return inner.read(pack(p.inner,limits),v);}
+ Answer readAuxiliaryField(const Bytes& bytes,const View& v){require(modulus==FIELD&&authority==Authority::prime_base,"auxiliary field scope");return read(bytes,v);}
  const Z& admittedModulus() const {return modulus;}
  Authority admittedAuthority() const {return authority;}
 };
@@ -42,13 +43,14 @@ public:
 // binary doubling DAG; no widening of the existing wire atom semantics.
 struct CharacterBuilder {
  Builder b;std::map<uint64_t,std::size_t> constants;
- explicit CharacterBuilder(Context ctx,Limits l={}):b(std::move(ctx),l){}
+ explicit CharacterBuilder(Context ctx,Limits l={}):b(std::move(ctx),l){require(field_admit(),"auxiliary root authority");}
  std::size_t constant(uint64_t n){require(n<FIELD,"field constant");auto it=constants.find(n);if(it!=constants.end())return it->second;
   std::size_t root;if(n<=2)root=b.atom(int(n));else{auto h=constant(n/2);root=b.fork(Op::plus,h,h);if(n&1)root=b.fork(Op::plus,root,constant(1));}constants.emplace(n,root);return root;
  }
  // Same cyclic axes, phase convention and scaling as the existing CRT
  // transform. Each stage reads only original input roots or prior roots.
- std::vector<std::size_t> dft(const unit_chart& c,std::vector<std::size_t> roots,bool inverse){
+ std::vector<std::size_t> dft(unsigned q,std::vector<std::size_t> roots,bool inverse){
+  unit_chart c;require(chart(q,&c),"character chart");
   require(roots.size()==c.n,"character shape");unsigned stride=1;
   for(unsigned a=0;a<c.axes;++a){unsigned m=c.radix[a],block=m*stride;uint64_t w=fpow(GENERATOR,(FIELD-1)/m);if(inverse)w=fpow(w,FIELD-2);
    auto out=roots;for(unsigned base=0;base<c.n;base+=block)for(unsigned s=0;s<stride;++s)for(unsigned k=0;k<m;++k){std::vector<std::size_t> terms;uint64_t step=fpow(w,k),phase=1;
@@ -86,15 +88,17 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
   for(size_t j=0;j<source.len&&rem>1;++j){unsigned long p=mpz_get_ui(source.nodes[j].n);if(rem%p)continue;unsigned e=0;while(rem%p==0){rem/=p;++e;}f[len++]={j,e,0};}
   ck(rem==1);bool p=true;for(unsigned d=2;d<=v/d;++d)if(v%d==0){p=false;break;}ck(dashi_pock_append(&source,n,f,len,64)==p);
  }ck(dashi_pock_verify(&source));
+ reject([&]{prime7.readAuxiliaryField(wire7,view);});auto ringAux=AdmissionV3::ring(ctx,FIELD);reject([&]{ringAux.readAuxiliaryField(pack(encodeV3(b.p,FIELD,Authority::ring)),view);});
+ CharacterBuilder invalid(ctx);reject([&]{invalid.dft(49,{},false);});reject([&]{invalid.dft(9,{},false);});
  uint64_t hist[CRT_MAX],spectrum[CRT_MAX],direct[CRT_MAX],projected[CRT_MAX];unit_chart c,coarse;
  for(unsigned Q:{1,8,9,27,45,135}){ck(chart(Q,&c));std::fill_n(hist,CRT_MAX,0);for(size_t j=0;j<source.len;++j)++hist[mpz_fdiv_ui(source.nodes[j].n,Q)];
   ck(forward_counts(&c,hist,spectrum));CharacterBuilder cb(ctx);std::vector<std::size_t> roots;for(unsigned i=0;i<c.n;++i)roots.push_back(cb.constant(hist[c.residue[i]]));
-  auto forward=cb.dft(c,roots,false),inverse=cb.dft(c,forward,true);View fv{{c.n},forward},iv{{c.n},inverse};auto wire=pack(encodeV3(cb.b.p,FIELD,Authority::prime_base));
-  auto fa=wide.read(wire,fv),ia=wide.read(wire,iv);ck(!fa.hit&&ia.hit&&ia.counts.cells==0);cells+=fa.counts.cells;
+  auto forward=cb.dft(Q,roots,false),inverse=cb.dft(Q,forward,true);View fv{{c.n},forward},iv{{c.n},inverse};auto wire=pack(encodeV3(cb.b.p,FIELD,Authority::prime_base));
+  auto fa=wide.readAuxiliaryField(wire,fv),ia=wide.readAuxiliaryField(wire,iv);ck(!fa.hit&&ia.hit&&ia.counts.cells==0);cells+=fa.counts.cells;
   for(unsigned i=0;i<c.n;++i){ck(canonical(fa.values[i].r)==spectrum[i]);ck(canonical(ia.values[i].r)==hist[c.residue[i]]);++modes;}
   for(unsigned q=1;q<=Q;++q)if(Q%q==0){ck(chart(q,&coarse));ck(project(&c,&coarse,spectrum,hist,direct));CharacterBuilder child(ctx);std::vector<std::size_t> selected;
    for(unsigned k=0;k<coarse.n;++k){unsigned j;ck(inflate(&c,&coarse,k,&j));selected.push_back(child.constant(canonical(fa.values[j].r)));}
-   auto cr=child.dft(coarse,selected,true);auto answer=wide.read(pack(encodeV3(child.b.p,FIELD,Authority::prime_base)),View{{coarse.n},cr});std::fill_n(projected,CRT_MAX,0);
+   auto cr=child.dft(q,selected,true);auto answer=wide.readAuxiliaryField(pack(encodeV3(child.b.p,FIELD,Authority::prime_base)),View{{coarse.n},cr});std::fill_n(projected,CRT_MAX,0);
    for(unsigned i=0;i<coarse.n;++i)projected[coarse.residue[i]]=canonical(answer.values[i].r);
    for(unsigned i=0;i<Q;++i)if(c.index[i]<0)projected[i%q]+=hist[i];
    for(unsigned i=0;i<q;++i){ck(projected[i]==direct[i]);++folds;}
