@@ -482,3 +482,59 @@ cubeBoundaryToInterior : ∀ R →
 cubeBoundaryToInterior = ℚRing.solve-∀
 
 -- No continuum, physical mass gap or Agda replay claim.
+
+------------------------------------------------------------------------
+-- P.21 boundary surface and two-ended spectral predictor.
+-- Rational scalar identities only. The actual Wilson conditional-density
+-- comparison, spectral calculus and low-band visibility remain analytic.
+------------------------------------------------------------------------
+
+cubePeriodicWrapPlaquettes : ∀ R →
+  (Pullback.two + 1ℚ) * Pullback.two * R * R * R * R
+    - (Pullback.two + 1ℚ) * Pullback.two * (R - 1ℚ) * (R - 1ℚ) * R * R
+  ≡ (Pullback.two + 1ℚ) * Pullback.two * (Pullback.two * R - 1ℚ) * R * R
+cubePeriodicWrapPlaquettes = ℚRing.solve-∀
+
+cubeComparisonSurfaceCount : ∀ R →
+  (Pullback.two * Pullback.two * Pullback.two * (Pullback.two + 1ℚ)) * (R - 1ℚ) * R * R
+    + (Pullback.two + 1ℚ) * Pullback.two * (Pullback.two * R - 1ℚ) * R * R
+  ≡ (Pullback.two + 1ℚ) * Pullback.two * ((Pullback.two + 1ℚ) * Pullback.two * R - (Pullback.two + Pullback.two + 1ℚ)) * R * R
+cubeComparisonSurfaceCount = ℚRing.solve-∀
+
+surfaceCutExponentUpper : ∀ cost loss →
+  cost ≤ loss → cost - Pullback.two * loss ≤ - loss
+surfaceCutExponentUpper cost loss budget =
+  let
+    step : cost + (- (Pullback.two * loss)) ≤ loss + (- (Pullback.two * loss))
+    step = ℚP.+-mono-≤ budget ℚP.≤-refl
+  in subst (λ upper → cost - Pullback.two * loss ≤ upper)
+       (ℚRing.solve-∀ loss)
+       (subst (λ lower → lower ≤ loss + (- (Pullback.two * loss)))
+         (ℚRing.solve-∀ cost loss) step)
+
+twoBoundaryDen : ℚ → ℚ → ℚ
+twoBoundaryDen u v = 1ℚ - u * u * v * v
+
+twoBoundaryLeftNumerator : ℚ → ℚ → ℚ
+twoBoundaryLeftNumerator u v = u * (1ℚ - v * v)
+
+twoBoundaryRightNumerator : ℚ → ℚ → ℚ
+twoBoundaryRightNumerator u v = v * (1ℚ - u * u)
+
+twoBoundaryNormalLeft : ∀ u v →
+  twoBoundaryLeftNumerator u v + u * v * twoBoundaryRightNumerator u v
+  ≡ u * twoBoundaryDen u v
+twoBoundaryNormalLeft = ℚRing.solve-∀
+
+twoBoundaryNormalRight : ∀ u v →
+  twoBoundaryRightNumerator u v + u * v * twoBoundaryLeftNumerator u v
+  ≡ v * twoBoundaryDen u v
+twoBoundaryNormalRight = ℚRing.solve-∀
+
+twoBoundaryLossNumerator : ∀ u v →
+  twoBoundaryDen u v - (u * twoBoundaryLeftNumerator u v
+                       + v * twoBoundaryRightNumerator u v)
+  ≡ (1ℚ - u * u) * (1ℚ - v * v)
+twoBoundaryLossNumerator = ℚRing.solve-∀
+
+-- No positive physical margin or kernel acceptance is asserted here.

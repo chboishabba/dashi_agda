@@ -1409,5 +1409,22 @@
     "clayMassGapComplete": false,
     "windowProof": "82a3585983116a5d4c5a57f72b48200ce6fa2e51",
     "nativeCorrection": "c65deea51ca32542218a09d4aba49258adc12f69"
+  },
+  "P21": {
+    "entry": "394b6de0a008a521a2b13127f485900da8dfd129",
+    "proof": "Docs/physics/YMClayTerminalSurfaceRelativeLowBand20261207.md",
+    "regression": "scripts/check_ym_surface_relative_low_band.py",
+    "scriptBlob": "c040947f50d8f89420b91cb98a9b322b54888e3e",
+    "checks": 160117,
+    "verification": "local exact finite controls; source-written analytic and Agda scalar proof, no kernel or continuous integration",
+    "surface": "conditional surface-excess sparse exclusion (P.52–55); not thin/mixed",
+    "band": "two-ended relative projection (P.56–57); single common exterior; stationary collapsing band only",
+    "remainingB1": "actual thin/mixed relative low-band visibility Pi E_c Pi >= alpha Pi",
+    "remainingB2": "one actual retained variance M<alpha N or direct periodic marked decay",
+    "remainingB3": "same selected actor limit or direct selected P.3/P.45",
+    "reviewedA": "retained at assessed scope; native separate",
+    "reviewedC": "retained at assessed scope; same-witness OPE replay/native separate",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

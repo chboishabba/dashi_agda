@@ -1,5 +1,13 @@
 # Terminal Clay YM complete remaining-obligation ledger — 2026-12-04
 
+## 7 December 2026 — controlling Clay P0: reviewed A/C, B only; P.21 surface-relative band and retained window
+
+[Actual P.21 proof, exact remaining welds and acceptance](../physics/YMClayTerminalSurfaceRelativeLowBand20261207.md). Reconciled #1557 394b6de0, master 93c2af06, #1536 4a6e4cca, #1444 9e51dfa5, #1573 6ea8bb49, #1567 bb8dd571, #1556 61bb918a, #1291 e637a9a2. This route supersedes historical ledger wording requiring independent A/C reconstruction as mandatory Clay P0: reviewed donor A and required intrinsic C at assessed scope retained on one witness, broader/native correspondence and OPE replay separate. B remains the sole new physical endpoint; no independent formal or Clay promotion.
+
+P.21: actual arbitrary-exterior comparison to same-beta even periodic local reference costs 2 beta (36R³-30R²) once. Existing all-set chessboard gives a conditional surface-excess sparse event bound exp(-theta beta eps m_R/4) for R~beta², m_R~R³, not the volume/action threshold. Two-ended physical spectral predictor gives squared exterior projection loss <= tanh(ab M_*) on a symmetric low band. A single common exterior projection excludes these events across each fixed physical window on stationary gap-collapse sequences. No relative control of thin/mixed subthreshold defects. Retained window reverse cut P.58–59: only low-band visibility Pi E_c Pi>=alpha Pi plus one actual retained variance bound M<alpha N is required in the collapsing-band contradiction, not full residual forgetting on every state. Both producers still open; selected stationary-limit weld needed if using this route, or direct selected periodic P.3/P.45. Prioritize B.1 thin/mixed relative visibility, B.2 retained physical window or direct signed decay, B.3 selected actor weld. Existing P.20, P.16, §18 and Schur owners retained. 160117 local exact finite checks PASS, script blob c040947f50d8f89420b91cb98a9b322b54888e3e; Agda scalar proof source-written, no kernel/continuous integration/CI/Clay promotion.
+
+
+
 
 ## CONTROLLING TERMINALS ONLY — user direction 2026-12-04
 
