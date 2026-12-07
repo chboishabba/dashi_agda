@@ -841,3 +841,15 @@ collectiveFourFaceSlack : ∀ a b c d →
 collectiveFourFaceSlack = ℚRing.solve-∀
 
 -- Kernel replay pending. No continuous source bound asserted by this scalar identity.
+
+
+------------------------------------------------------------------------
+-- P.32: exact scalar excess under a stationary quadratic shift.
+-- The conditional matrix floor and Chebyshev proof are ordinary
+-- mathematics in YMClayTerminalLocalizedAdaptiveSchur20261207.md.
+------------------------------------------------------------------------
+
+adaptiveQuadraticExcess : ∀ a x d →
+  a * (x + d) * (x + d) - a * x * x
+  ≡ Pullback.two * a * x * d + a * d * d
+adaptiveQuadraticExcess = ℚRing.solve-∀

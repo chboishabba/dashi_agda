@@ -1549,5 +1549,19 @@
     "verification": "actual local exact finite controls; ordinary proof and scalar Agda source-written, no kernel or continuous Wilson integration",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P32": {
+    "entry": "128addfba330c047ca7e009395e7f7a98b9caae5",
+    "proof": "Docs/physics/YMClayTerminalLocalizedAdaptiveSchur20261207.md",
+    "regression": "scripts/check_ym_localized_adaptive_schur.py",
+    "scriptBlob": "bd69353d8a2651f7e426564fef4d1c073b008b2e",
+    "checks": 98949,
+    "antiConcentration": "uniform original frozen one-link Haar density cap and conditional chord floor c beta^-1/2",
+    "localized": "P121 actual upper metric eliminated block floor c beta^-1/2, Chebyshev localized energy approximation, free-tail cancellation, cell dependence",
+    "ward": "exact finite-range eliminated score conditional mixed block, isolated-singleton cumulant cancellation",
+    "remainingB": "general retained connected forcing, strict physical IR margin and thermal occupation or direct P45; upper metric floor not physical",
+    "verification": "exact finite local controls passed; ordinary proof and scalar Agda source-written, no kernel/continuous Wilson execution",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
