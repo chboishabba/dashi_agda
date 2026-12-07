@@ -1817,6 +1817,61 @@ function supportDemandCampaign(){
  // §90: source-owned one-defect projection, using the original width-three
  // lift, no existential auxiliary enumeration. Keep original solver and
  // charge original verification and reconstructed productive witness.
+
+ // §91: fixed source-owned strong binary backdoor, not incumbent-
+ // dependent pin selection. Every branch has an exact SCC receiver.
+ // Classical strong backdoor to 2-SAT (Williams, Gomes, Selman).
+ // Johl Brown / DASHI agent-assisted; original SCC and lift reused.
+ function strongBinaryAcquire(n,input,cap){
+  let B=new Work(cap),stats={width:0,candidates:0,exhausted:false};
+  try{
+   const F=source(n,input,B).filter(c=>{B.pay(1+c.length*c.length);return !c.some(l=>c.includes(-l))});
+   let H=F.map(c=>c.slice()),ports=[],mask=0n;
+   for(;;){
+    let counts=new Map();
+    for(const c of H){B.pay(1+c.length);if(c.length<=2)continue;for(const v of new Set(c.map(Math.abs))){B.pay();counts.set(v,(counts.get(v)||0)+1)}}
+    if(!counts.size)break;
+    let v=null,best=-1;for(const [p,w] of counts){B.pay();if(w>best||w===best&&p<v){v=p;best=w}}
+    ck(v!==null&&(mask&bit(v))===0n,"strong backdoor progress");ports.push(v);mask|=bit(v);stats.width=ports.length;
+    H=H.map(c=>{B.pay(1+c.length);return c.filter(l=>Math.abs(l)!==v)})
+   }
+   const limit=1n<<BigInt(ports.length);
+   for(let key=0n;key<limit;key++){
+    B.pay(1+n+ports.length*(n+1));let pins=0n;
+    for(let j=0;j<ports.length;j++)if(key&(1n<<BigInt(j)))pins|=bit(ports[j]);
+    const R=[];
+    for(const c of F){B.pay(1+c.length*(n+1));if(c.some(l=>(mask&bit(Math.abs(l)))!==0n&&Boolean(pins&bit(Math.abs(l)))===(l>0)))continue;
+     const d=c.filter(l=>(mask&bit(Math.abs(l)))===0n);ck(d.length<=2,"every fixed branch binary");R.push(d)
+    }
+    let I=implicationChart(n,R,B);stats.candidates++;
+    if(I.bad)continue;
+    ck(I.binary,"strong binary receiver");let y=(I.x&~mask)|pins;
+    B.pay(1+n+input.reduce((z,c)=>z+1+c.length*(n+1),0));ck(valid(input,y),"strong backdoor original witness");
+    return {status:"WITNESS",witness:String(y),work:cap-B.left,stats}
+   }
+   stats.exhausted=true;return {status:"UNKNOWN",work:cap-B.left,stats}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",work:cap-B.left,stats};throw e}
+ }
+ function strongBinaryCampaign(){
+  let seed=73911,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},cases=0,positive=0,negative=0,points=0,maxWidth=0,maxCandidates=0,refusals=0,rows=[];
+  for(let n=1;n<=7;n++)for(let j=0;j<32;j++){
+   let F=seq(rnd(5*n+1)).map(()=>seq(rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+   let truth=false;for(let y=0n;y<1n<<BigInt(n);y++){truth||=valid(F,y);points++}
+   let z=strongBinaryAcquire(n,F,10000000),p=oneDefectProjected(n,F,10000000,"strong-binary-backdoor");
+   ck((z.status==="WITNESS")===truth&&(p.status==="WITNESS")===truth,"backdoor complete bounded fixtures");
+   if(truth){positive++;ck(valid(F,BigInt(z.witness))&&valid(F,BigInt(p.originalWitness)))}else{negative++;ck(z.stats.exhausted,"complete finite negative candidate inventory")}
+   maxWidth=Math.max(maxWidth,z.stats.width);maxCandidates=Math.max(maxCandidates,z.stats.candidates);cases++;
+   ck(strongBinaryAcquire(n,F,1).status==="UNKNOWN","budget refusal");refusals++
+  }
+  for(const n of [8,16,32,64,128]){
+   const F=[[1],[2]];for(let i=2;i<n;i++)F.push([-1,-i,i+1],[-1,i,-(i+1)]);
+   let z=strongBinaryAcquire(n,F,10000000),p=oneDefectProjected(n,F,10000000,"strong-binary-backdoor");
+   ck(z.status==="WITNESS"&&z.stats.width===1&&z.stats.candidates<=2&&p.status==="WITNESS","hub backdoor interacting core");
+   rows.push({n,width:z.stats.width,candidates:z.stats.candidates,work:z.work,liftedWork:p.work})
+  }
+  return {cases,positive,negative,points,maxWidth,maxCandidates,refusals,rows}
+ }
+
  function oneDefectProjected(n,input,cap,mode="implication-factor"){
   let B=new Work(cap),stats={};
   try{
@@ -3397,6 +3452,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==="strong-binary-backdoor")return strongBinaryAcquire(n,input,cap);
  if(mode==='cube-support-archive-indexed')return exactProductiveAcquire(n,input,cap,0n,'support-archive-indexed');
  if(mode==='cube-support-archive')return exactProductiveAcquire(n,input,cap,0n,'support-archive');
  if(mode==='cube-support-adaptive-projections')return exactProductiveAcquire(n,input,cap,0n,'support-adaptive-projections');
@@ -3872,7 +3928,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {adaptiveProjectionRaceCampaign,oneDefectProjected,oneDefectProjectedCampaign,packedSeedCampaign,adaptiveProductiveCampaign,adaptiveProductive,projectedProductiveCampaign,supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {strongBinaryAcquire,strongBinaryCampaign,adaptiveProjectionRaceCampaign,oneDefectProjected,oneDefectProjectedCampaign,packedSeedCampaign,adaptiveProductiveCampaign,adaptiveProductive,projectedProductiveCampaign,supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
