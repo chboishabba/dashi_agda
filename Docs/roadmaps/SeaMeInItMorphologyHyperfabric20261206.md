@@ -1,5 +1,8 @@
 # SeaMeInIt morphology hyperfabric — phases and deliverables
 
+**Controlling product specification:** [Three-result product contract](https://github.com/chboishabba/SeaMeInIt/blob/6ba96e3ce21d76dbed1d365d492f6bd5b2838507/docs/roadmap/three_result_product_contract.md). It reconciles the original design archives with the three independent results. The phase ledger below is implementation/evidence status, not a replacement for the product contract.
+
+
 **Authority:** DASHI mathematical owners -> SMII implementation -> actual geometry and corpus runs. No SLR dependency or factory work. Original goal: inclusive, repairable scan-to-fabrication protective wearable platform; not a new proof or receipt architecture.
 
 ## Controlling construction
