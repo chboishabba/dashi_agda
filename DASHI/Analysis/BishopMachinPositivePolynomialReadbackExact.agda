@@ -107,7 +107,7 @@ prefixOutside (suc count) f zero ()
 prefixOutside (suc count) f (suc n) (N.s≤s p) = prefixOutside count (shift f) n p
 
 prefixCoeff : ∀ count f n → coeff (prefixList count f) n ≡ O.truncate count f n
-prefixCoeff count f n with n N.<? count
+prefixCoeff count f n with n NP.<? count
 ... | yes p = prefixInside count f n p
 ... | no p = prefixOutside count f n (NP.≮⇒≥ p)
 
@@ -116,7 +116,7 @@ asComplex [] = []
 asComplex (a ∷ p) = P.real a ∷ asComplex p
 
 realAdd : ∀ a b → P.real (a + b) ≡ P.real a +c P.real b
-realAdd a b = Z.complexExt refl refl
+realAdd a b = Z.complexExt refl (solve [])
 
 realMul : ∀ a b → P.real (a * b) ≡ P.real a *c P.real b
 realMul a b = Z.complexExt (solve (a ∷ b ∷ [])) (solve (a ∷ b ∷ []))
