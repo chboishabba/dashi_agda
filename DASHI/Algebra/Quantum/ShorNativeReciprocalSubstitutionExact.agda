@@ -224,6 +224,56 @@ halfSquareInjective t x y pr xb yb same
     double : 2 * t ≡ t + t
     double = cong (t +_) (*-identityˡ t)
 
+-- Multiplicative congruence on the original remainder carrier.
+-- Reduce one factor by its actual Euclidean decomposition.
+modMulReduceLeft : ∀ d x y →
+  modAt d (x * y) ≡ modAt d (modAt d x * y)
+modMulReduceLeft d x y =
+  trans (cong (λ a → modAt d (a * y)) (DM.m≡m%n+[m/n]*n x (suc d)))
+    (trans (cong (modAt d) expand)
+      (DM.[m+kn]%n≡m%n (modAt d x * y) (quotAt d x * y) (suc d)))
+  where
+    expand : (modAt d x + quotAt d x * suc d) * y ≡
+      modAt d x * y + (quotAt d x * y) * suc d
+    expand = natSolve 4 (λ a b p y →
+      (a :+N b :*N p) :*N y :=N
+      a :*N y :+N (b :*N y) :*N p)
+      refl (modAt d x) (quotAt d x) (suc d) y
+
+modMulReduceRight : ∀ d x y →
+  modAt d (x * y) ≡ modAt d (x * modAt d y)
+modMulReduceRight d x y =
+  trans (cong (modAt d) (*-comm x y))
+    (trans (modMulReduceLeft d y x)
+      (cong (modAt d) (*-comm (modAt d y) x)))
+
+modMulCong : ∀ d a b c e →
+  modAt d a ≡ modAt d b → modAt d c ≡ modAt d e →
+  modAt d (a * c) ≡ modAt d (b * e)
+modMulCong d a b c e ab ce =
+  trans (modMulReduceLeft d a c)
+    (trans (cong (λ x → modAt d (x * c)) ab)
+      (trans (sym (modMulReduceLeft d b c))
+        (trans (modMulReduceRight d b c)
+          (trans (cong (λ x → modAt d (b * x)) ce)
+            (sym (modMulReduceRight d b e))))))
+
+-- A root of minus one acts by a quarter-turn on the square
+-- observation. This is an actual arithmetic equivariance law,
+-- not an identification with an unrelated finite C4 carrier.
+quarterTurnSquare : ∀ d i x → modAt d (i * i) ≡ modAt d d →
+  modAt d (modAt d (i * x) * modAt d (i * x)) ≡
+  modAt d (d * (x * x))
+quarterTurnSquare d i x root =
+  trans (modMulCong d (modAt d (i * x)) (i * x)
+    (modAt d (i * x)) (i * x)
+    (DM.m<n⇒m%n≡m (DM.m%n<n (i * x) (suc d)))
+    (DM.m<n⇒m%n≡m (DM.m%n<n (i * x) (suc d))))
+    (trans (cong (modAt d) (natSolve 2 (λ i x →
+      (i :*N x) :*N (i :*N x) :=N (i :*N i) :*N (x :*N x))
+      refl i x))
+      (modMulCong d (i * i) d (x * x) (x * x) root refl))
+
 -- Positive conductor decomposition. Structural parity first, then
 -- well-founded descent only on the strictly smaller even half.
 twoPower : Nat → Nat
