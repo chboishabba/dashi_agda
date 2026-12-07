@@ -1380,3 +1380,243 @@ decoder; reuse original C3 and C4 transforms for joint mixed
 spectra; original music voice-leading and multiset/voicing
 carrier (OPTIC), consumer cost and noisy acquisition. Loewner
 analytic and E8 basis kernel gates retained.
+
+
+## N. Whole-system geometry-forward reconciliation, 7 Dec 2026
+
+Initial verified PR heads #1582 33c17756, #1580 3a022559, #1576
+723c632e, #1579 a826f7d3, #1291 e637a9a2. All mergeable at that check.
+The control target is consumer-complete acquisition on actual musical,
+Loewner and E8 carriers, not another general residual abstraction.
+Prior art: Forte; Callender/Quinn/Tymoczko; Amiot/Baroin; cyclic k-decks;
+Good-Thomas CRT Fourier; Rabin/Delon/Gousseau, Transportation Distances
+on the Circle, J Math Imaging Vis 41 (2011), arXiv:0906.5499;
+classical finite optimal transport. Original JMD/DASHI source owners
+and mathematical/empirical claim boundaries unchanged.
+
+### N1. All-order fixed acquisition optimum, not merely cubic/quartic
+
+Replayed the committed checker from M, Git blob
+e6821189ed29b9a58fe40bb67cd100bd7d430327.
+Enumerate every anchored correlation with distinct offsets in 1..11
+and order 3..12, conditional on retained complete pair profile.
+All useful coordinates induce 253 distinct nonempty collision
+separation masks (163 undominated); cubic/quartic-only 57/52.
+Exact cover search branches on uncovered collision, tries every
+separator, removes dominated masks (unit cost), memoizes remaining
+bitset and budget, and rejects when maximal coverage times remaining
+budget is insufficient. All budgets 1..7 fail; budget 8 succeeds.
+A simpler lower bound eliminates dependence on trusting the search:
+seven pairs of non-translated inversion-related triads,
+{0,1,3}/{0,2,3}, {0,1,4}/{0,3,4}, {0,1,5}/{0,4,5},
+{0,2,5}/{0,3,5}, {0,1,6}/{0,5,6}, {0,2,6}/{0,4,6},
+{0,3,7}/{0,4,7}, each have equal pair profile. A cubic count can
+distinguish only the triad pair containing its own translation class
+(up to inversion); every higher order vanishes on each triad.
+The 42 separating anchored cubic queries form seven disjoint
+six-query families. Seven cubic queries mandatory; section M's
+antipodal hexachord pair requires a noncubic query. Thus eight
+necessary even if any higher anchored order is admitted. The chosen
+(2,6),(1,3),(1,4),(1,5),(2,5),(1,6),(3,7),(1,2,4) suffice.
+Scope: fixed single-coordinate counts, not arbitrary encoded
+multi-coordinate functions, adaptive selection, or noisy instrument cost.
+Absolute pitch placement: retain t modulo stabilizer H of canonical
+representative f0; smallest representative shift gives exact decoder.
+|orbit|*|H|=12. All 4096 readbacks checked.
+
+ChordFiniteCatalogueExact.agda reuses the actual prior correlation
+producer and D.FactorsThrough. Length-12 Boolean Vec, canonical
+lexical rotation, generated lookup for all 352 realized signatures,
+16 blocks of 256 masks with a structural soundness proof for Boolean
+exhaustion. Decoder verified independently in connector JS generation
+over 4096 inputs. Agda source-written, not kernel-executed. Large
+generated match tree and reflection normalization resource costs
+must be measured, not presumed. This source closes the previous
+untyped List Nat gap for the finite binary theorem; generic List
+producer remains used for the earlier explicit witnesses.
+
+### N2. Joint marginal and true mixed Fourier inverse
+
+Recovered original C3CubeCyclotomicFourierExact.forward1/inverse1
+and R2P2C4GaussianSampledFourierBidiExact.forward1/inverse1, both
+inverse directions, Triple/Quad maps and roundtrip owners.
+ChordJointMarginalReadbackExact uses original Triple(Quad Q):
+retain row/col sums and six entries f_(r,s), r=1,2, s=1,2,3.
+Recover f_(r,0) by row sum minus interior entries, then f_(0,s)
+by column sum minus the other two rows. All-consumer factorization
+via actual polynomial readback. The redundant row sum r0 is retained
+for source compatibility. For arbitrary real fields the kernel has
+dimension six; fewer than six fixed linear residual coordinates
+cannot separate it, even with energy (h/-h collision).
+All 4096 binary joint readbacks executed.
+
+ChordC3C4FourierWeldExact consumes existing transforms, splitting
+Q(omega,i) coefficients as real and imaginary Eisenstein pairs for
+C3, and splitting coefficients of 1 and omega as Gaussian pairs
+for C4. Both component join/split inverses and rectangular transpose
+are written. Both tensor inverse directions use original map
+roundtrip lemmas. No new root table or unrelated Fourier proxy.
+Actual spectrum on r,s is F(a,b)=sum f(r,s) omega^(-ar) i^(-bs).
+CRT n=4r-3s and k=frequency, so ordinary C12 mode k maps to
+(a,b)=(k mod3,-k mod4). The two sets of axial modes F(a,0),
+F(0,b) are the transforms of marginals; their shared DC is counted
+once. Six mixed modes a!=0,b!=0 represent the zero-margin residual.
+Real field Hermitian symmetry means three complex pairs, six real
+coordinates. Exact component ring basis audit executed 48 input
+basis vectors, both inverse directions and all 12 direct character
+entries per basis vector; six zero-margin rectangle fields checked.
+This is finite exact Fourier structure; no new native GPU acceptance
+or claim that C12 is an E8 or RH physical carrier.
+Native #1576 scheduler remains a separate implementation/runtime
+owner; desired C12 lowering uses three C4 transforms and four C3
+transforms with CRT permutations, no twiddle between coprime axes.
+Need actual Rust executor integration and matched native acceptance
+there, not duplicate an FFT runtime in this proof branch.
+
+### N3. Constructive full equal-cardinality voice-leading
+
+Circular L1 optimal transport is classical (Rabin/Delon/Gousseau).
+For nonnegative integer or rational occupation multisets a,b with
+same total mass, let p_i=sum_(j<=i)(a_j-b_j), p_11=0.
+Every signed edge flow satisfying divergence a-b is p_i-c for
+one scalar c. Minimize sum_i|p_i-c| by choosing a median of p.
+The median admits signs s_i=sign(p_i-c) on nonzero edges and
+s_i in [-1,1] on zero edges with sum s_i=0. Set phi_0=0,
+phi_(i+1)=phi_i-s_i. Then phi is 1-Lipschitz on the cycle and
+sum_i phi_i(a_i-b_i)=sum_i (phi_i-phi_(i+1)) (p_i-c)=cost.
+This explicit primal-dual equality certifies optimality without
+enumerating voice permutations. For integer occupancies, integral
+flow decomposes into unit paths after eliminating cycles; paths
+give a voice matching of no larger cost. Conversely each matching
+gives edge flow of no larger cost. Thus equality with minimum
+sum of shortest circular movements over voice matchings.
+All 24310 unordered pairs with repetition of 220 distinct triads
+compared against independent brute-force permutation assignment,
+every dual checked. O(n log n) via sorting or O(n) median selection
+for n pitch bins, not factorial assignment.
+General continuous pitch on a circle: sort distinct occupied
+positions, edge lengths l_i; weighted median of cumulative
+difference with weights l_i minimizes sum l_i|p_i-c|. Same dual
+increments -l_i s_i. This covers finite atomic equal-mass
+continuous chords and gives a piecewise geodesic realization by
+matched shortest arcs. For fixed cardinality n, voice-leading
+distance is the quotient metric of the L1 product circle by
+permutation, and further transposition quotient is min over common
+rotation of one chord. For fixed continuous match and rotation,
+sum circular distances is piecewise linear with breakpoints at
+pair differences and their antipodes. Thus global minimizer over
+all matches occurs at one of these finitely many common shifts
+(or entire constant interval); evaluate weighted-median transport
+at all pair difference/antipode shifts, no permutation enumeration.
+In discrete C12 evaluate 12 shifts. Distinct chords with same
+T signature are not distinguished by a T-invariant distance to
+a T orbit, but absolute progression/voice assignment retains
+placement and matching witness. Multiplicities, register, unequal
+mass (birth/death cost), voice identity, temperament and tonal
+context remain distinct declared carriers/consumers. Do not claim
+all real musical semantics are encoded by binary pc classification.
+Need formal median order, integral decomposition, quotient-metric
+and progression readback bodies; the exact runtime algorithm and
+classical mathematical proof are now written.
+
+### N4. Stationary finite noisy observation enclosures
+
+Use actual inverse series coefficients A_k from K. On admitted folded
+symmetric stationary branch, physical scalar y(r)=r sum A_k M_k u^k,
+u=r^m. If |w|<=M, m>=3, then A_k<=2*4^k (by generalized binomial
+bounded by binom(2k+1,k)), and |ell(z)|<=2|z|. Therefore after
+degree L in u, normalized tail <=4M (4M^m u)^(L+1)/(1-4M^m u),
+for 4M^m u<1. Select four distinct positive r_j; inverse Vandermonde
+via Lagrange polynomials L_j(u). For y_j with absolute error e_j,
+the k-th moment enclosure centered at
+  A_k^-1 sum_j [u^k] L_j * (y_j/r_j)
+has radius
+  A_k^-1 sum_j |[u^k] L_j|*(e_j/r_j + tail(M,m,u_j,3)).
+This is actual finite acquisition, not Taylor oracle. Divisions by
+Hankel determinant only when its enclosure excludes zero. If rank
+cannot be resolved, keep both feasible branches or acquire a signed
+reference, do not assume exact rank one. Accuracy depends on
+sampling scale, m and noise; higher moments are ill-conditioned.
+The script tests exact series evaluation through k=8 with tail
+as measurement uncertainty, plus alternating injected noise,
+four rational contractions 13/256,14/256,15/256,1/16;
+m=3,6,9,12, three folded chart states, noise 10^-200 and 10^-6.
+96 moment intervals contain actual moments; twelve extremely
+low-noise fixtures achieve radius below one tenth of the selected
+moment scale bound. This is a synthetic mathematical fixture, not
+a practical sensor precision requirement or proof that all noisy
+inputs close the consumer. The initial larger sample-scale attempt
+failed the desired tightness, so smaller contractions and a much
+lower low-noise fixture were used; that is a declared change,
+not a universal optimal sampling claim.
+Need interval determinant/root inversion, costed admissible
+sampling and reference selection, and kernel bounds.
+
+### N5. Arbitrary stationary and chordal analytic closure cut
+
+For arbitrary finite rational unit drivers, rational weights, a=0,
+the local branch-history equality problem has an exact differential
+ideal decision route. Write pair of Cartesian rational vector fields
+on two disk states, common nonvanishing denominator D; adjoin
+v=1/D, with v'=-v^2 D' and state derivative v times polynomial
+numerator. This is a polynomial vector field on the admitted graph.
+For each pair of fixed chamber linear readouts (including ray label),
+start with polynomial difference L and generate ideal
+I_N=(L, Lie L,..., Lie^N L). Noetherianity gives finite stabilization;
+if Lie^(N+1)L lies in I_N, derivation invariance follows by product
+rule. Thus exact rational Groebner ideal membership gives terminating
+finite Lie-jet criterion for equality of these analytic readouts
+along the entire common time interval. Conversely equality on an
+open time interval forces all derivatives zero. This does not
+decide all switching guards for the actual piecewise C observer.
+The remaining actual arbitrary stationary quotient weld is to
+classify admitted chamber/zero crossings along the orbit and show
+guard-compatible analytic branch equality for all times. No
+general uniform finite physical query count or global closed form
+asserted. This route is a proof-level reduction, not an implemented
+Groebner/Agda checker or a solved arbitrary stationary quotient.
+Radial/chordal original primitive, inverse, univalence, boundary
+and endpoint proofs H-K retain their classical analytic status;
+Bishop/Lean complex primitive/analytic inverse, Cauchy order,
+branch and actual global explicit conformal images remain real
+kernel obligations. Existing real factor derivative and Koenigs
+limit owners do not inhabit those complex theorems automatically.
+
+### N6. E8 sibling reconciliation and kernel/runtime gate
+
+#1580 at 3a022559 already contains E8SignedReferenceQueryExact:
+actual originalMarked consumer, two opposed reference contrasts
+p=4a-2b,q=4b-2a, inverse ((2p+q)/6,(p+2q)/6), direct proof of
+sufficiency on marked coefficient. No need to duplicate that
+selected reference implementation. Also E8AmbientSpectralReopeningExact,
+E8BishopSpectralPhaseExact, E8GlobalRamifiedFourier20261207 proof
+and native/reference receipts exist; their individual acceptance
+conditions are owned by #1580. Full 80-per-fibre anchor-difference
+readback and rank lower bound L still need formal basis proof on
+actual conditional mean carrier, not just selected marked coefficient
+closure. Native Fourier implementation and acceptance #1576;
+original E8/F81/antipodal #1579 and indexed geometry #1291 retained.
+No merge/CI/native run or extra repository modification here.
+
+### N7. Actual execution and proof boundary
+
+Local container ran exact final scripts:
+check_music_mixed_voice.py blob fd8562997dcbe5f3b96020013f72a695fcb2f107:
+seven disjoint triad families; all-order 253/163 masks, budgets 1..7
+refused and 8 succeeds; 24310 assignment comparisons, 4096 placement
+and 4096 joint readbacks. Earlier whitespace mismatch corrected
+and final source replay hash matched. check_music_joint_stationary.py
+blob 4ec9810ee07523d2a4b188381f6a5231ebd6c8d0: 48 exact tensor basis
+roundtrips and direct characters, 6 mixed rectangles, 96 certified
+moment intervals, 12 low-noise fixtures. Prior chord checker also
+replayed. New Agda modules and generated catalogue are source-written.
+Agda, Lean, Cargo not available in this container; no CI. No claims
+of kernel acceptance, native execution or perceptual/music-theoretic
+universal completeness. Next controlling implementation: kernel
+replay and repair of actual written sources; formal transport median
+and mixed-axis/marginal comparison; interval rank-aware stationary
+receiver and full switching-guard quotient; original chordal chart
+kernel; actual E8 basis proof and native Fourier consumer integration.
+Retain the existing costed BIDI owners (CostedMixedConsumerClosingObservationSearchBidiExact,
+LeastCostConsumerClosingExperimentBidiExact); no replacement of the
+consumer-relative objective by maximal state recovery.
