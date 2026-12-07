@@ -454,3 +454,60 @@ goPruneWitness Boundary Vital W A R inclusion closed pairs c wc =
   goVitalPairTransport
     (λ r rr → goBoundaryWitnessTransport Boundary W A r inclusion (closed r rr))
     (pairs c wc)
+
+
+------------------------------------------------------------------------
+-- Local capture observations are transported separately from global
+-- admission. The full producer must prove its local dependency factor.
+-- The receiving history is deliberately queried on the patched WHOLE board.
+goAnd : Bool → Bool → Bool
+goAnd true x = x
+goAnd false x = false
+
+goGlobalAdmission : Bool → Bool → Bool → Bool
+goGlobalAdmission geometry terminal seen =
+  goAnd geometry (goAnd (goSeenReject terminal) (goSeenReject seen))
+
+goRegionalAdmissionTransport :
+  (oldGeometry newGeometry terminal seen : Bool) →
+  oldGeometry ≡ newGeometry →
+  goGlobalAdmission oldGeometry terminal seen ≡
+  goGlobalAdmission newGeometry terminal seen
+goRegionalAdmissionTransport oldGeometry newGeometry terminal seen same =
+  cong (λ g → goGlobalAdmission g terminal seen) same
+
+goLocalSuccessCannotOverrideHistory :
+  goGlobalAdmission true false true ≡ false
+goLocalSuccessCannotOverrideHistory = refl
+
+goLocalSuccessCannotOverrideTerminal :
+  goGlobalAdmission true true false ≡ false
+goLocalSuccessCannotOverrideTerminal = refl
+
+-- Pointwise update of a cached patch: untouched exterior values come
+-- from the receiver, never the earlier donor board.
+goPatch : ∀ {Point Cell : Set} →
+  (Point → Bool) → (Point → Cell) → (Point → Cell) → Point → Cell
+goPatch dirty replacement receiver p with dirty p
+... | true = replacement p
+... | false = receiver p
+
+goPatchOutside : ∀ {Point Cell : Set}
+  (dirty : Point → Bool) (replacement receiver : Point → Cell) (p : Point) →
+  dirty p ≡ false → goPatch dirty replacement receiver p ≡ receiver p
+goPatchOutside dirty replacement receiver p eq rewrite eq = refl
+
+goPatchInside : ∀ {Point Cell : Set}
+  (dirty : Point → Bool) (replacement receiver : Point → Cell) (p : Point) →
+  dirty p ≡ true → goPatch dirty replacement receiver p ≡ replacement p
+goPatchInside dirty replacement receiver p eq rewrite eq = refl
+
+-- A refusal is not a proof of absence. Preserve the old admissible
+-- interval rather than folding an incomplete collection of alternatives.
+goCapacityGuard : ∀ {Bound : Set} → Bool → Bound → Bound → Bound
+goCapacityGuard false old proposed = old
+goCapacityGuard true old proposed = proposed
+
+goCapacityRefusalPreserves : ∀ {Bound : Set} (old proposed : Bound) →
+  goCapacityGuard false old proposed ≡ old
+goCapacityRefusalPreserves old proposed = refl
