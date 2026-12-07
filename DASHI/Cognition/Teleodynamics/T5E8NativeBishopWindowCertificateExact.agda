@@ -230,7 +230,7 @@ record Guard (ε : Q.Q5) (p : Poly) : Set where
     match : EqP p (zeroPrefixQ leadingDegree (leading ∷ tailQ tail))
     positive : Q.Positive leading
     paid : Q.Nonnegative (Q.sub (Q.mul (Q.rat (+ 1 / 2)) leading) (Q.mul ε (Q.tailBudget tail)))
-open Guard
+open Guard public
 
 guardSound : ∀ {ε p} t → Guard ε p → 0ℝ < t → t ≤ Q.read ε →
   Q.Nonnegative (Q.sub (Q.rat 1ℚᵘ) ε) → 0ℝ < evalP t p

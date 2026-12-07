@@ -553,3 +553,6 @@ T5E8NativeBishopWindowCertificateExact attaches encodedGuard to the literal orde
 
 ## Proof-producing native window replay
 T5E8NativeBishopWindowCheckExact checks rational equality, square-root brackets, exact leading zeros, absolute tail signs, paid budgets, all original primal projected coordinates and 240 root inequalities or sparse dual row annihilation. Returns Maybe (Verified c), with actualMeaning for every admitted scale. Failure is explicit and never an admission. The generic checker is source-written; actual receipt inputs and exact-head Agda normalization remain to attach. Added explicit setoid transport for negative radical witnesses, not a new order premise.
+
+## Complete native certificate replay source
+Native proof-producing checkCase now has actual generated receipt inhabitants for the 25 original lex fixtures and all four original complete shifted patches (including the 961-candidate root shell). Independent exact replay of every premise, rational bracket selection, actual patch counts/common-scale comparison, four refusal controls. Opt-in T5E8NativeBishopWindowReplayEverything for exact-head normalization; no kernel acceptance claim. See Docs/proofs/E8NativeWindowReplay20261207.md and receipt. Existing unshifted/strict/lex policies unchanged.
