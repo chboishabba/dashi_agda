@@ -2219,5 +2219,17 @@
     "verification": "local rational controls; inherited analytical hypotheses, independent formal acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P76WeightedRoughComponents": {
+    "entry": "be5168ce145fe956a4df7ce57c14e0f05f4fc668",
+    "proof": "Docs/physics/YMClayTerminalWeightedRoughComponents20261208.md",
+    "regression": "scripts/check_ym_weighted_rough_components.py",
+    "scriptBlob": "64c0df3e0e6725bebb3347294ba22e7b793b6aa2",
+    "exactChecks": 12648,
+    "scope": "original all-set moment and connected animal count, full-volume long rough component union under arbitrary pair coupling with original marginals; calibrated polynomial-budget weighted P71 gate error and conditional prediction/variance stability",
+    "remaining": "actual short/mixed and retained physical interaction, uniform growing physical Gram and common strict exponential decay or physical cube margin, native dense correspondence and independent acceptance",
+    "verification": "12648 local exact finite controls; inherited analytic bounds not independently verified; no continuous Wilson integration or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
