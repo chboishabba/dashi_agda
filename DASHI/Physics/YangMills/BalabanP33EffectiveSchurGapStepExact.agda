@@ -779,3 +779,29 @@ disjointSecondResponseCancel q x y xy =
       xy (disjointSecondResponseNumerator q x y))
 
 -- Source-written only; kernel replay pending.
+
+
+------------------------------------------------------------------------
+-- P.28: unequal external eigenvalue reciprocal pair.
+-- Denominator-cleared rational identity only; Casimir grouping and
+-- radial Kato transport are in the ordinary mathematical source.
+------------------------------------------------------------------------
+
+groupedReciprocalNumerator : ∀ a b z w →
+  z * (b - w) + w * (a - z) + (a - z) * (b - w)
+  ≡ a * b - z * w
+groupedReciprocalNumerator = ℚRing.solve-∀
+
+groupedReciprocalCancel : ∀ a b z w →
+  z * w ≡ a * b →
+  z * (b - w) + w * (a - z) + (a - z) * (b - w) ≡ 0ℚ
+groupedReciprocalCancel a b z w zw =
+  subst
+    (λ t → z * (b - w) + w * (a - z) + (a - z) * (b - w) ≡ t)
+    (ℚRing.solve-∀ a b)
+    (subst
+      (λ t → z * (b - w) + w * (a - z) + (a - z) * (b - w)
+              ≡ a * b - t)
+      zw (groupedReciprocalNumerator a b z w))
+
+-- Kernel replay pending. No physical gap asserted.
