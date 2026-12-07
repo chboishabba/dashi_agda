@@ -34,6 +34,8 @@ On actual conductor L² coefficients, bounded bilinear finite Lie brackets admit
 
 Actual middle Hodge determinant-minus reflection anti-commutes with J, filtering metric/permutation/F-scalar Brauer expressions, not all cycles. Actual P34 off-tail cancellation under annealed gauge action is a separate source selection rule, not a DHR tensor equivalence. Keep authentic localized sectors and faithful physical functor.
 
+Actual Hodge normalized determinant pairing equivalence to J under algebraic relative projector, metric/inverse and scalar actions narrows orientation producer to actual determinant line. It does not produce a cycle or authentic localized DHR tensor functor. Latest finite phase and conductor receivers are distinct source carriers.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.

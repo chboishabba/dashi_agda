@@ -36,6 +36,8 @@ Actual finite conductor coarse-product residual (§34 of [proof](../../proofs/Po
 
 The actual separated-mark Gram comparison (§36 of [shared proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) is annealed on Wilson eliminated-link coordinates; it must not substitute for the gravity constrained physical Hessian. No new specialist GR endpoint recovered; original F8 scalar/turning joint range and W71 accessible Hamiltonian/Hessian remain.
 
+The latest actual P35 folded-boundary spectrum and dense SU(2) conditional variance (§39 of [proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) do not supply a physical GR constrained Hessian or joint compatible range. Original F8 scalar/turning and W71 accessible Hamiltonian/Hessian remain; no new independent gravity endpoint at inspected head.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [joint-reconstruction example](../ResidualDirectionalArithmeticManuscript20261206.md) shows that matching every proper marginal need not determine a joint relation, even where individual observations are exactly recoverable. This motivates retaining the correlated material/metric residual and actual constraint-preserving boundary relation in source reduction. It does not supply the nonlinear constrained inverse, Einstein–Israel matching, physical stability or work/receiver estimates on the original family.

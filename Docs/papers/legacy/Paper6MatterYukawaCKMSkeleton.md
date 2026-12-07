@@ -32,6 +32,8 @@ The [actual coarse product law §34](../../proofs/PortfolioRelativeObservationWi
 
 The new annealed disjoint-coordinate covariance floor (§36) is for normalized local Wilson deficit marks, not kinetic normalization or physical masses. The actual determinant-sensitive Hodge filter and E8 independent finite spectral receiver do not establish calibrated mass operators, weak basis or complex phase. Original requirements retained.
 
+Actual SU2 same-sign dense deficit variance lower bound (§39) uses actual Wilson plaquette staples, not the physical kinetic mass matrix. Actual Hodge determinant pairing and selected E8 positive-root branch are distinct mathematical producers; no particle mass or weak phase result inferred.
+
 ### Existing diagnostic calculation and its failure
 The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.
 

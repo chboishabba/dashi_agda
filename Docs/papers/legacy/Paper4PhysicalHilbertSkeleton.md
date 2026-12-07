@@ -34,6 +34,8 @@ Latest actual [E8 ambient source](https://github.com/chboishabba/dashi_agda/blob
 
 Latest [E8 exact native algorithm translation receipt](https://github.com/chboishabba/dashi_agda/blob/d41a2c313ff20c15d6d2ea19dd0509469ec73df5/Docs/receipts/E8NativeSpectralAlgorithms20261207.json) reports 538084 chart states, 6643 inverses and 1200 dyadic consumer decisions; independent JS translation, not Rust/Agda acceptance. Actual conditional covariance lower theorem §36 concerns selected finite local marks, not physical GNS/OS/Stone.
 
+Latest [E8 source](https://github.com/chboishabba/dashi_agda/blob/3a0225598a92d048a40e8c5bab199a6814fcff20/Docs/roadmaps/MayaE8JPlusOneJointAction20261207.md) gives actual conductor squared Cauchy modulus from paid tail, not native completion inhabitant. Bounded selective session issuance reads all coefficients once, later commitment-checked openings; no native IPC or GPU acceptance inferred. Physical GNS/OS/Stone independent.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes inverse limits of finite discrete rings (profinite Stone topological algebras) from real or Hilbert norm completion. Almeida–Goulet-Ouellet–Klíma's syntactic-congruence criterion concerns Stone spaces; Stone's unitary-group theorem concerns strongly continuous one-parameter unitary groups and their self-adjoint generators. Neither implies the other. Phase histories need not converge, and finite symbolic reconstruction is not a physical positive-state GNS or strong-continuity proof.

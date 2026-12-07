@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December thirteenth source pass
+
+[Actual sparse33 and dense SU2 mark proofs §§38–40](../proofs/PortfolioRelativeObservationWindowWeld20261207.md); [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). Canonical Paper11 #1548; original Bishop Machin terminal source-written, not kernel-accepted.
+
 ## 7 December twelfth source pass
 
 [Actual sparse moment and joint mark proofs §§35–37](../proofs/PortfolioRelativeObservationWindowWeld20261207.md); [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md); canonical Paper11 on #1548. Original source and acceptance boundaries retained.

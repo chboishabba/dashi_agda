@@ -36,6 +36,8 @@ P32 now removes the regulator for the actual literal raw-link upper Schur metric
 
 The [sparse principal moment and joint variance proofs §§35–36](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) give exact source-specific lower comparisons: generalized Vandermonde cardinal factors bounded by the original Lagrange constants and a disjoint eliminated-coordinate annealed Gram floor. Neither is a uniform all-order or physical transfer theorem.
 
+[Proof §§38–40](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) improves actual sparse shifted xi positivity to dimension33 with sharper unconditional tail and exact count-certified intervals, and gives SU(2) dense same-sign annealed conditional mark lower bound. These are source-specific strict margins, not physical transfer or unrestricted dimension positivity.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.

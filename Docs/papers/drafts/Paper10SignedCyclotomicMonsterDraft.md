@@ -34,6 +34,8 @@ Actual E8 cyclotomic finite evolution and normalizer spectral reversal are sourc
 
 Latest E8 independent exact algorithm translation receipt and original finite histogram phase marks distinguish actual signed reconstruction from unsigned masses. Actual F-relative determinant-minus reflection filters orientation-free tensor expressions, not actual algebraic correspondence or authentic Monster marked action. No native proof or authentic intertwiner inferred.
 
+Actual Hodge determinant pairing equivalent to normalized J under algebraic operations, no determinant cycle yet. Latest Bishop Machin terminal source and E8 selected phase branch recovered, actual selected primitive/golden roots still pending. Crypto adjacent local unit-character tower not global character extension. No authentic Monster marked action/intertwiner inferred.
+
 ### Signed arithmetic prerequisites and scope
 
 Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).
