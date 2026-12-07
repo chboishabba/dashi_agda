@@ -28,5 +28,7 @@ done
 node "$frontend/check_native_cfg_cli.js" "$out/hf_run" "$out/bounded-process" | tee "$out/bounded-process.log"
 node "$frontend/check_link_kept_calls_native.js" "$out/hf_run" "$out/linked-process" | tee "$out/linked-process.log"
 node "$frontend/check_guarded_blaze.js" "$out/hf_run" "$out/guarded-process" | tee "$out/guarded-process.log"
-(cd "$out"; sha256sum head compiler source-blobs *.log process/receipt.json bounded-process/receipt.json linked-process/receipt.json guarded-process/receipt.json > SHA256SUMS)
+node "$frontend/check_guarded_array_cfg.js" "$out/hf_run" "$out/join-process" | tee "$out/join-process.log"
+node "$frontend/check_guarded_loans.js" "$out/hf_run" "$out/loan-process" | tee "$out/loan-process.log"
+(cd "$out"; sha256sum head compiler source-blobs *.log process/receipt.json bounded-process/receipt.json linked-process/receipt.json guarded-process/receipt.json join-process/receipt.json loan-process/receipt.json > SHA256SUMS)
 echo "Accepted native wide history campaign: $out"
