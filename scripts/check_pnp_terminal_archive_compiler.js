@@ -7,9 +7,9 @@ const ck=(p,m)=>{if(!p)throw Error(m||'archive compiler')};
 const seq=n=>Array.from({length:n},(_,i)=>i);
 // archive symbols: blank, left, zero, one, end. Live mark is a separate track.
 // scratch symbols: blank, L, R, unary, then caller's finite data alphabet.
-function compile(P){
+function compile(P,{symbolic=false}={}){
  const A=['_','<','0','1','>'], S=['_','L','R','U',...P.data];
- ck(new Set(S).size===S.length);ck(Array.isArray(P.states)&&new Set(P.states).size===P.states.length&&P.states.includes(P.init)&&P.states.includes(P.update),'finite local states');const symbols=[];
+ ck(new Set(S).size===S.length);const hasState=symbolic&&P.hasState?P.hasState:q=>P.states.includes(q);ck(symbolic&&P.hasState||Array.isArray(P.states)&&new Set(P.states).size===P.states.length,'finite local states');ck(hasState(P.init)&&hasState(P.update),'local entry');const symbols=[];
  for(let a of A)for(let live of [0,1])for(let s of S)symbols.push([a,live,s]);
  // Actual Machine ABI blank index 2.
  const blank=symbols.findIndex(x=>x[0]==='_'&&x[1]===0&&x[2]==='_');
@@ -18,7 +18,7 @@ function compile(P){
  const states=[['start']],Q=new Map([[JSON.stringify(states[0]),0]]),rules=[];
  function local(q,w,input){
   let [phase,...p]=q,[a,live,s]=w;
-  const go=(q,d=0,take=false,z=w)=>[q,ids.get(JSON.stringify(z)),d,take];
+  const go=(q,d=0,take=false,z=w)=>[q,symbolic?z:ids.get(JSON.stringify(z)),d,take];
   const next=(q,d=0)=>go(q,d);
   const set=(v,q,d=0)=>go(q,d,false,[a,live,v]);
   const halt=b=>go(b?-1:-2);
@@ -47,8 +47,9 @@ function compile(P){
     if(s==='L')return halt(false); // local program contract: one-sided
     if(s==='R')return set('_',['grow',v,b],1);
     let t=P.delta(v,s,b);ck(t&&t.length===3,'fixed local rule');
-    let [u,z,d]=t;ck(u==='reject'||u==='done'||P.states.includes(u),'finite local control');ck(S.includes(z)&&z!=='L'&&z!=='R'&&[-1,0,1].includes(d),'local alphabet');
+    let [u,z,d]=t;ck(u==='reject'||u==='unknown'||u==='done'||hasState(u),'finite local control');ck(S.includes(z)&&z!=='L'&&z!=='R'&&[-1,0,1].includes(d),'local alphabet');
     if(u==='reject')return set(z,-2,d);
+    if(u==='unknown')return set(z,-3,d);
     if(u==='done')return set(z,b===2?['seekL','read']:['findR'],d);
     return set(z,['sub',u,b],d);
    }
@@ -64,6 +65,7 @@ function compile(P){
    default:return halt(false);
   }
  }
+ if(symbolic)return {entry:['start'],blank:['_',0,'_'],symbols,dispatch:local};
  for(let i=0;i<states.length;i++){
   let row=[];
   for(let w of symbols)for(let b=0;b<3;b++){
