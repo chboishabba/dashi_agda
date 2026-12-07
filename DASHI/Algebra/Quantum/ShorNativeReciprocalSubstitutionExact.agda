@@ -2971,6 +2971,143 @@ module AtDimension (n : Nat) where
         Reindex.countComplete _≟_ positive negative
           (λ r → evenWeightedFromRoot i cp root (Reindex.indicator _≟_ r))
 
+      -- Odd case: the two nonzero image sheets are complementary.
+      module OddComplement (pr : Prime.Prime p) (large : 1 < p)
+        (lower : 1 ≤ t) (k : Nat) (odd : t ≡ suc (2 * k)) where
+        module I = PrimeInverse pr large
+
+        negScalar : Nat → Nat
+        negScalar x = modAt (2 * t) ((2 * t) * x)
+
+        negPositive : ∀ x → 0 < x → x < p → 0 < negScalar x
+        negPositive x positive bound with negScalar x ≟ zero
+        ... | no nz = m≢0⇒0<m nz
+        ... | yes eq = ⊥-elim (<-irrefl same positive)
+          where
+            same : x ≡ zero
+            same = coprimeScaledInjective (2 * t) (2 * t) x zero
+              (primeBoundedCoprime p (2 * t) pr
+                (<-≤-trans (s≤s z≤n) (subst (1 ≤_) (sym twiceIndex)
+                  (≤-trans lower (m≤m+n t t)))) I.negativeUnitBound)
+              bound (s≤s z≤n)
+              (trans eq (sym (cong (modAt (2 * t)) (*-zeroʳ (2 * t)))))
+
+        negativeImage : List Nat
+        negativeImage = map negScalar I.squareImage
+
+        negScalarCP : Cp.Coprime p (2 * t)
+        negScalarCP = primeBoundedCoprime p (2 * t) pr
+          (subst (0 <_) (sym twiceIndex) (<-≤-trans (s≤s z≤n)
+            (≤-trans lower (m≤m+n t t)))) I.negativeUnitBound
+
+        negImageUnique : Unique.Unique negativeImage
+        negImageUnique = Reindex.uniqueMapOnMembers negScalar I.squareImage
+          I.squareImageUnique (λ {x} {y} mx my →
+            coprimeScaledInjective (2 * t) (2 * t) x y negScalarCP
+              (proj₂ (I.imageBounds mx)) (proj₂ (I.imageBounds my)))
+
+        negImageBounds : ∀ {x} → x ∈ negativeImage → (0 < x) × (x < p)
+        negImageBounds mem with Reindex.mapMemberBack negScalar I.squareImage mem
+        ... | y , source , refl = negPositive y (proj₁ (I.imageBounds source))
+          (proj₂ (I.imageBounds source)) , DM.m%n<n ((2 * t) * y) p
+
+        -- Multiplication of square witnesses, reduced in the same carrier.
+        productSquare : ∀ x y →
+          plusIndex (modAt (2 * t) (x * y)) ≡
+          modAt (2 * t) (plusIndex x * plusIndex y)
+        productSquare x y =
+          trans (modMulCong (2 * t) (modAt (2 * t) (x * y)) (x * y)
+            (modAt (2 * t) (x * y)) (x * y)
+            (DM.m<n⇒m%n≡m (DM.m%n<n (x * y) p))
+            (DM.m<n⇒m%n≡m (DM.m%n<n (x * y) p)))
+            (trans (cong (modAt (2 * t)) (natSolve 2 (λ x y →
+              (x :*N y) :*N (x :*N y) :=N (x :*N x) :*N (y :*N y))
+              refl x y))
+              (sym (modMulCong (2 * t) (plusIndex x) (x * x)
+                (plusIndex y) (y * y)
+                (DM.m<n⇒m%n≡m (DM.m%n<n (x * x) p))
+                (DM.m<n⇒m%n≡m (DM.m%n<n (y * y) p)))))
+
+        imageProductClosed : ∀ {a b} → a ∈ I.squareImage → b ∈ I.squareImage →
+          modAt (2 * t) (a * b) ∈ I.squareImage
+        imageProductClosed ma mb with Reindex.mapMemberBack plusIndex lowerSheet ma
+          | Reindex.mapMemberBack plusIndex lowerSheet mb
+        ... | x , mx , refl | y , my , refl
+          with halfRepresentative (modAt (2 * t) (x * y)) (DM.m%n<n (x * y) p)
+        ...   | z , zb , same =
+          subst (_∈ I.squareImage) (trans (sym same) (productSquare x y))
+            (MemP.∈-map⁺ plusIndex (I.lowerMember z positiveZ zb))
+          where
+            productPositive : 0 < modAt (2 * t) (plusIndex x * plusIndex y)
+            productPositive with modAt (2 * t) (plusIndex x * plusIndex y) ≟ zero
+            ... | no nz = m≢0⇒0<m nz
+            ... | yes eq = ⊥-elim (<-irrefl
+              (coprimeScaledInjective (2 * t) (plusIndex x) (plusIndex y) zero
+                (primeBoundedCoprime p (plusIndex x) pr (proj₁ (I.imageBounds ma))
+                  (proj₂ (I.imageBounds ma)))
+                (proj₂ (I.imageBounds mb)) (s≤s z≤n)
+                (trans eq (sym (cong (modAt (2 * t)) (*-zeroʳ (plusIndex x))))))
+              (proj₁ (I.imageBounds mb)))
+            positiveZ : 0 < z
+            positiveZ with z ≟ zero
+            ... | no nz = m≢0⇒0<m nz
+            ... | yes refl = ⊥-elim (<-irrefl
+              (sym (trans (sym (productSquare x y)) same)) productPositive)
+
+        -- If a = -b with both a,b squares, then a*b^-1 = -1 is square.
+        imageDisjoint : ∀ {a} → a ∈ I.squareImage → a ∈ negativeImage → ⊥
+        imageDisjoint ma mn with Reindex.mapMemberBack negScalar I.squareImage mn
+        ... | b , mb , eq = I.noNegativeUnitOdd lower k odd negativeMember
+          where
+            binv = I.inverse b
+            bounds = I.imageBounds mb
+            member = imageProductClosed ma (I.inverseImageClosed mb)
+            productEq : modAt (2 * t) (_ * binv) ≡ 2 * t
+            productEq = trans (cong (λ v → modAt (2 * t) (v * binv)) eq)
+              (trans (sym (modMulReduceLeft (2 * t) ((2 * t) * b) binv))
+                (trans (cong (modAt (2 * t)) (*-assoc (2 * t) b binv))
+                  (trans (modMulReduceRight (2 * t) (2 * t) (b * binv))
+                    (trans (cong (λ v → modAt (2 * t) ((2 * t) * v))
+                      (proj₂ (I.inverseLaw b (proj₁ bounds) (proj₂ bounds))))
+                      (trans (cong (modAt (2 * t)) (*-identityʳ (2 * t)))
+                        (DM.m<n⇒m%n≡m I.negativeUnitBound))))))
+            negativeMember : 2 * t ∈ I.squareImage
+            negativeMember = subst (_∈ I.squareImage) productEq member
+
+        complement : List Nat
+        complement = zero ∷ (I.squareImage ++ negativeImage)
+
+        complementUnique : Unique.Unique complement
+        complementUnique = AllPairs._∷_
+          (Reindex.allFromMembers (I.squareImage ++ negativeImage) fresh)
+          (Reindex.uniqueAppendSeparated I.squareImage negativeImage
+            I.squareImageUnique negImageUnique imageDisjoint)
+          where
+            fresh : ∀ {x} → x ∈ (I.squareImage ++ negativeImage) → zero ≢ x
+            fresh mem refl with Reindex.appendMemberSplit I.squareImage negativeImage mem
+            ... | inj₁ m = <-irrefl refl (proj₁ (I.imageBounds m))
+            ... | inj₂ m = <-irrefl refl (proj₁ (negImageBounds m))
+
+        complementLength : length complement ≡ p
+        complementLength = cong suc
+          (trans (appendLength I.squareImage negativeImage)
+            (trans (cong₂ _+_ I.squareImageLength
+              (trans (LP.length-map negScalar I.squareImage) I.squareImageLength))
+              (sym twiceIndex)))
+
+        complementPermutation : complement Perm.↭ residues
+        complementPermutation = Reindex.subsetSameLengthToPermutation
+          complementUnique
+          (trans complementLength
+            (sym (trans (LP.length-map Fin.toℕ (allFin p)) (lengthAllFin p))))
+          forward
+          where
+            forward : ∀ {x} → x ∈ complement → x ∈ residues
+            forward (Any.here refl) = residueMember zero (s≤s z≤n)
+            forward (Any.there mem) with Reindex.appendMemberSplit I.squareImage negativeImage mem
+            ... | inj₁ m = residueMember _ (proj₂ (I.imageBounds m))
+            ... | inj₂ m = residueMember _ (proj₂ (negImageBounds m))
+
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
       evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
