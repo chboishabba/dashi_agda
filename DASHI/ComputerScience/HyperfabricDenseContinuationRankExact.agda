@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.ComputerScience.HyperfabricDenseContinuationRankExact where
 
 -- Exact alphabet cardinality and bidirectional mixed-radix chart.
@@ -29,6 +28,7 @@ rankRegs (x ∷ xs) = combine x (rankRegs xs)
 
 unrankRegs : (m : Nat) → Fin (wordCount m) → Regs m
 unrankRegs zero F.zero = []
+unrankRegs zero (F.suc ())
 unrankRegs (suc m) i with remQuot {256} (wordCount m) i
 ... | x , rest = x ∷ unrankRegs m rest
 
@@ -40,6 +40,7 @@ unrankRankRegs {suc m} (x ∷ xs)
 rankUnrankRegs : (m : Nat) (i : Fin (wordCount m)) →
   rankRegs (unrankRegs m i) ≡ i
 rankUnrankRegs zero F.zero = refl
+rankUnrankRegs zero (F.suc ())
 rankUnrankRegs (suc m) i with remQuot {256} (wordCount m) i in eq
 ... | x , rest rewrite rankUnrankRegs m rest =
   trans (cong (λ p → combine (proj₁ p) (proj₂ p)) (sym eq))
