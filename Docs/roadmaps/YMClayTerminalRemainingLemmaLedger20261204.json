@@ -1495,5 +1495,19 @@
     "verification": "local exact finite controls; ordinary source and rational Agda proof bodies written, no kernel/continuous Wilson",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P26": {
+    "entry": "f73b8d4d437d53c8265e75b09f4168c94bb3348b",
+    "proof": "Docs/physics/YMClayTerminalRetainedStrataSignedResponse20261207.md",
+    "regression": "scripts/check_ym_separator_strata.py",
+    "scriptBlob": "4125aacab3f332bf97a4815497c95154333db219",
+    "checks": 275394,
+    "geometry": "actual retained separator strata, bounded degree and physical cube incidence, leaf gauge pruning but cyclic bridges retained",
+    "signed": "actual mixed cross ratio via source covariance; absolute factorwise certificate obstructed by original retained plaquettes at weak coupling",
+    "mark": "exact short-slab conditional norm and weighted pressure/kernel ratio, gapped tensor counterexample to gap-only comparison",
+    "remainingB": "actual signed generated interaction/retained positive margin, actual normalized mark or direct periodic decrement; stationary P25 alternative",
+    "verification": "local exact finite controls, ordinary proof and scalar Agda source; no kernel or continuous Wilson gap",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

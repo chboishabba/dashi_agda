@@ -728,3 +728,27 @@ pairCostWindowBudget t L w p r V B M tn Ln wn cost window =
        (subst
          (λ lower → lower ≤ w * (L * V + t * B) + (t * L) * (M * (p + r)))
          (ℚRing.solve-∀ t L w p r) joined)
+
+------------------------------------------------------------------------
+-- P.26: physical stratum incidence and signed mixed-corner arithmetic.
+-- The actual conditional factor and covariance identities are in
+-- YMClayTerminalRetainedStrataSignedResponse20261207.md.
+------------------------------------------------------------------------
+
+stratumIncidencePullback :
+  ∀ k cube count block →
+  0ℚ ≤ count →
+  k * cube ≤ count →
+  count ≤ block →
+  k * cube ≤ block
+stratumIncidencePullback k cube count block cn first second =
+  ℚP.≤-trans first second
+
+mixedCornerAdditive :
+  ∀ a b c d e f g h →
+  ((a + e) + (d + h)) - ((b + f) + (c + g))
+  ≡ ((a + d) - (b + c)) + ((e + h) - (f + g))
+mixedCornerAdditive = ℚRing.solve-∀
+
+-- Actual signed response and uniform retained margin are not asserted
+-- by these scalar identities; exact-head kernel replay pending.

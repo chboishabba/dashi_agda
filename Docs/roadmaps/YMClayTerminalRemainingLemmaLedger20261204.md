@@ -1,3 +1,7 @@
+## 7 December 2026 — P.26 actual retained strata and signed-response obstruction
+
+[Proof and exact controls](../physics/YMClayTerminalRetainedStrataSignedResponse20261207.md). Actual separator strata have <=80 per closed cell, <=16 incident cells and degree <=1264. Whole-block refresh incidence P.93 uses K=(2 ceil(n/d)+7)^4, bounded at fixed n/d; actual stratum gap still needed. Generated factors gauge invariant; leaf pruning exact, bridges between cycles can retain nonabelian relative orientation (SU2 proof, S3 controls). P.94 actual mixed log cross-ratio is signed direct mixed action plus conditional score covariance under literal bilinear source interpolation; P.95 TV comparison. Absolute per-factor Dobrushin certificate fails at weak coupling on this layout: original retained plaquette gives two terms >=tanh(beta s(g)/2); not a true BP failure. Recover §36/56/57 actual generated signed cancellations or use direct physical §25/P.45, not another mandatory comparison. P.96–97 exact short-slab mark norm and weighted kernel/pressure ratio, gapped tensor counterexample to gap-only normalization. Actual retained margin and selected periodic mark/direct signed bound still open. 275394 executed exact finite controls PASS; blob 4125aacab3f332bf97a4815497c95154333db219. Agda scalar bodies source-written, no kernel, continuous Wilson, CI or Clay promotion. A/C reviewed scope retained.
+
 # Terminal Clay YM complete remaining-obligation ledger — 2026-12-04
 
 ## 7 December 2026 — P.25 Paper 0 gradient midpoint / explicit nested separator
