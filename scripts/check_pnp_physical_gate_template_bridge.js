@@ -23,7 +23,7 @@ function compose(G,P){
    default:return bad(s)
   }
  }
- return {entry:"g/"+G.entry,delta}
+ return {entry:"g/"+G.entry,delta,controlStates:[...G.states.map(s=>"g/"+s),...P.states.map(s=>"p/"+s),"scanO","scanZ","backI"]}
 }
 function execute(G,P,input,cap=100000000){
  const C=compose(G,P),start=7,S=new Map([[start-1,"outside"],...G.frame(input).map((s,i)=>[start+i,s])]);
