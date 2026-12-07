@@ -422,3 +422,110 @@ extracted metric/ROM/triadic functions (see SMII roadmap). Anchored
 fixture load .528 N, equilibrium x=1.2000000216193083 m, residual
 7.177610505948451e-8 N after 37 accepted descent steps. Agda not installed;
 new proofs not kernel-checked; full integration/physical runs unpaid.
+
+
+## 2026-12-07 — P0 physical separator compiler and sewn thermo-mechanical solve
+
+JMD / DASHI owns the new integration; classical domain decomposition,
+Schur elimination, linear-triangle FEM and unilateral contact are prior
+art. Reopened #1291 (e637a9a2) and its canonical
+TypedHyperfabricPantsGluingBridgeExact owner on master/SMII branch;
+#1579 (46da476f) remains the directional/cube donor and is not modified.
+Reopened original BlockSchurStructure and BlockSchurCoercivity. Do not
+infer a positive uniform coercivity gap for arbitrary membrane states
+from a structural Schur identity. The pants seam certificate does not
+rewrite incidence; actual explicit oriented seam pairs do that here.
+
+### Proof bodies and exact finite compiler
+
+SeaMeInItSeparatorGlueExact (c01d429d, f9f0e030) defines shared-node
+trace compatibility, derives agreement and obstruction, and reopens
+a global nodal state from covered incidence plus proof-independent
+local values. Same-trace dominance proves that a cheaper local state
+with identical separator cannot change admissible outside continuations
+or increase their additive cost. This is the actual pruning rule, not
+a general claim of shell energy factorization. Schur definition is
+derived from the existing BlockSchurStructure. Integrated into
+SeaMeInItGovernance (2099c470). Agda unavailable, source not checked.
+
+The SMII producer assigns each complete face factor once using the
+centroid in supplied partition coordinates, and computes the separator
+as nodes(region faces) intersect nodes(all other faces). Nodal option
+state is (world x,y,z,temperature), exact index identity; per-face
+material rest UV is retained separately. Child combinations are joined
+by indexed common-node states; dominated same-trace realizations may
+be discarded, compatible alternatives retained under explicit budget.
+The existing nonary DP returns the selected payload, and reverse
+reopening checks global nodal coverage and equality. Costs are exact
+Fraction sums of evaluated nonnegative floating-point face costs,
+not directed-rounding certification or continuous global optimality.
+Initial naive Cartesian expansion failed the budget; early prefix
+compatibility and then shared-incidence indexing repaired this.
+
+### Actual physical producers
+
+For each triangle with current edge matrix D, G=D^T D, barycentric
+reference gradients rows B=(-1,-1),(1,0),(0,1), current area A,
+and sheet conductance k in W/K, the linear thermal operator is
+K_f=k A B G^-1 B^T. Assemble actual nodes. Eliminate free interior I
+with retained free separator b:
+S=K_bb-K_bI K_II^-1 K_Ib, r_b'=r_b-K_bI K_II^-1 r_I.
+Reopen T_I=K_II^-1(r_I-K_Ib T_b); verify original free heat balance.
+Each connected thermal component must reach a Dirichlet anchor.
+Dense finite reference, no transient convection/radiation or sweat.
+
+Explicit seam pairs validate the actual oriented face edges and chart
+boundary incidence. Union only those endpoint pairs; never identify
+distinct cloth nodes just by equal source vertex id. Retain per-face
+rest UV and chart-to-assembly maps. Ideal no-slip, zero thermal
+resistance weld, not stitch compliance, friction or pressure law.
+
+Existing membrane solver now receives sewn nodes and per-face rest
+geometry. Optional unilateral Cartesian lower bounds yield reaction
+lambda=max(0,-net) at active free bounds and zero elsewhere;
+projected descent retains feasibility, using actual displacement in
+Armijo comparison. Distinguish fixed-DOF reaction demand from contact
+reaction. This is a discrete axis-aligned nodal obstacle model, not
+general body-surface contact. The staggered coupled solve evaluates
+temperature-dependent face material laws and current-geometry thermal
+conductance, and rechecks both residuals on the SAME final state.
+Bounded nonconvergence is not promoted. This does not prove stability,
+physical calibration, or arbitrary coupled existence.
+
+### Executed local evidence and next welds
+
+SMII #77 isolated pytest 15/15 (7 new and 8 prior), exact new
+separator_design.py / membrane_equilibrium.py / test_separator_design.py
+blobs and retained fingerprint-matched dependency slices.
+Nine-node, eight-face mesh: 81 exhaustive complete states; depths
+0,1,2 all recover the exact same evaluated minimum 2.0. Indexed
+join trials 81,850,2417 respectively (not directly comparable to
+full assignments); prefix-only join had 9922 and 11561 at depths 1,2.
+No claim of generic speedup vs exhaustive enumeration.
+Thermal interior nodes 1,7 eliminated; retained node 4; 2 W heat
+source, max free residual 5.684e-14 W, matches monolithic solution.
+Two-panel fixture: six cut nodes remain six without explicit seam;
+oriented seam yields four assembled nodes. Continuous lower-bound
+contact reaction .231 N, zero penetration, bounded free residual.
+Coupled 0.1 N fixture with temperature-dependent synthetic law:
+two outer iterations, x=1.02775834 m, T=310.41827501 K at node 2,
+final force residual 8.573211232598688e-8 N and heat residual
+5.684341886080802e-14 W. Zero mechanical budget refuses convergence.
+No full package, actual body/ROM, calibrated or hardware run.
+
+| P0 | Paid this tranche | Remaining decisive work |
+|---|---|---|
+| 1 | explicit sewn/cut incidence and global shared-node reopening | actual cross-remesh material common refinement, full anatomical atlas and A/B transfer |
+| 2 | separator identity and exact finite same-trace dominance | actual ROM/B0 error payload, continuous directional bounds, coarse/fine residual certification |
+| 3 | membrane + Cartesian contact + steady thermal + same-state coupled solve | general body contact/friction, bending, seam compliance, transient thermal and calibrated physical response |
+| 4 | inherited process envelope; ideal sewn reference supports material/thermal inverse | calibrated process/constitutive library, accessible machine compilation and physical specimen |
+| 5 | actual nonary mesh-factor compiler and indexed compatible joins | scalable candidate generation, sparse separator elimination, whole-body chart/ROM/process integration and continuous lower bounds |
+
+Retain G1–G9 and three independent terminal results. Next production
+weld is source-bound actual ROM/demand histories feeding the physical
+candidate solve, and actual selected assembly feeding process/allowance
+constraints, with hard guards at every admitted history. Existing
+partition_from_design_candidates is not yet automatically running the
+new coupled solver. Neither a finite search nor a converged synthetic
+fixture authorizes human fit or fabrication. No CI, SLR dependency,
+E8 edits, merge or physical acceptance.
