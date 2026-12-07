@@ -3,8 +3,8 @@
 function affineResidual(tables,r,m,rows,caps,pay,reserve,done){
  const mod=x=>(x%3+3)%3,ck=(b,s)=>{if(!b)throw Error(s)};
  const cap=caps.affineWidth??10;ck(Number.isSafeInteger(cap)&&cap>=0&&cap<=12,"affine width");
- let rank=0,ambient=0,saturated=0,nonlinear=0,free=0,active=0,components=0,peak=0,trials=0;
- const stats=()=>({rank,ambient,saturated,nonlinear,free,active,components,peak,trials});
+ let rank=0,ambient=0,saturated=0,nonlinear=0,free=0,observed=0,active=0,components=0,peak=0,trials=0;
+ const stats=()=>({rank,ambient,saturated,nonlinear,free,observed,active,components,peak,trials});
  const finish=(status,extra={})=>done(status,{affine:stats(),...extra});
  // The homogeneous reachable image is centrally symmetric and spans the
  // original columns. Construct its literal subspace chart, not its hull alone.
@@ -35,6 +35,26 @@ function affineResidual(tables,r,m,rows,caps,pay,reserve,done){
  for(let i=ambient-1;i>=0;i--){pay(1);if(!piv[i]){reserve(2);forms[i]=new Map([[i,1]]);freeIds.push(i);free++;continue}
   const M=new Map();for(const [j,a] of piv[i])if(j!==i)subtract(M,forms[j],a);forms[i]=M;
  }
+ // Demand quotient: the nonlinear consumers see only the row space of
+ // their local coordinate forms. Choose independent observed linear forms.
+ // Their values are unrestricted parameters BEFORE membership constraints;
+ // solve their original free-coordinate preimages only after acquisition.
+ const quotient=caps.observationQuotient!==false,obsPivot=Array(ambient).fill(null),obsForms=Array(ambient),obsIds=[];reserve(2*ambient);
+ if(quotient){
+  for(const B of blocks)if(!B.full)for(let j=B.start;j<B.start+B.d;j++){
+   const M=new Map(forms[j]),out=new Map();pay(1+M.size);reserve(M.size);
+   while(M.size){pay(1);const i=minKey(M),a=M.get(i);
+    if(!obsPivot[i]){
+     for(const [k,b] of M){pay(1);M.set(k,mod(a*b))}
+     obsPivot[i]=M;obsIds.push(i);observed++;reserve(1);
+     out.set(i,a);reserve(1);break;
+    }
+    out.set(i,a);reserve(1);subtract(M,obsPivot[i],a)
+   }
+   obsForms[j]=out;
+  }
+ }else observed=free;
+ const demandForms=quotient?obsForms:forms,demandIds=quotient?obsIds:freeIds;
  // Only parameters actually observed by a nonfull local image are demanded.
  // Split their hypergraph into independent nonlinear residual components.
  const parent=Array(ambient).fill(-1),size=Array(ambient).fill(1),domains=new Uint8Array(ambient).fill(7);reserve(3*ambient);
@@ -42,14 +62,14 @@ function affineResidual(tables,r,m,rows,caps,pay,reserve,done){
  function join(i,j){i=find(i);j=find(j);if(i===j)return;if(size[i]<size[j])[i,j]=[j,i];parent[j]=i;size[i]+=size[j]}
  const factors=[];
  const value=new Uint8Array(ambient);reserve(ambient);
- function target(B){let t=0,p=1;for(let j=0;j<B.d;j++){let a=0;for(const [i,b] of forms[B.start+j]){pay(1);a=mod(a+b*value[i])}pay(1);t+=p*a;p*=3}return B.states[t]}
- for(const B of blocks){if(B.full)continue;const S=new Set();for(let j=0;j<B.d;j++)for(const i of forms[B.start+j].keys()){pay(1);S.add(i)}
+ function target(B,F=demandForms,x=value){let t=0,p=1;for(let j=0;j<B.d;j++){let a=0;for(const [i,b] of F[B.start+j]){pay(1);a=mod(a+b*x[i])}pay(1);t+=p*a;p*=3}return B.states[t]}
+ for(const B of blocks){if(B.full)continue;const S=new Set();for(let j=0;j<B.d;j++)for(const i of demandForms[B.start+j].keys()){pay(1);S.add(i)}
   const ids=[...S];reserve(ids.length+1);if(!ids.length){if(!B.T.R[0])return finish("EMPTY");continue}
   // Unary residuals become exact three-state masks, not graph edges.
   if(ids.length===1){const i=ids[0];let mask=0;for(let a=0;a<3;a++){value[i]=a;pay(1);if(B.T.R[target(B)])mask|=1<<a}value[i]=0;domains[i]&=mask;if(!domains[i])return finish("EMPTY");if(parent[i]<0){parent[i]=i;active++}continue}
   for(const i of ids){if(parent[i]<0){parent[i]=i;active++}join(ids[0],i)}factors.push({B,ids});
  }
- const by=new Map();for(let i of freeIds){pay(1);if(parent[i]<0)continue;const j=find(i);if(!by.has(j)){reserve(1);by.set(j,{ids:[],factors:[]})}reserve(1);by.get(j).ids.push(i)}
+ const by=new Map();for(let i of demandIds){pay(1);if(parent[i]<0)continue;const j=find(i);if(!by.has(j)){reserve(1);by.set(j,{ids:[],factors:[]})}reserve(1);by.get(j).ids.push(i)}
  for(const F of factors){pay(1);reserve(1);by.get(find(F.ids[0])).factors.push(F.B)}
  components=by.size;
  for(const {ids,factors:Fs} of by.values()){
@@ -62,9 +82,16 @@ function affineResidual(tables,r,m,rows,caps,pay,reserve,done){
    for(const B of Fs){pay(1);if(!B.T.R[target(B)]){valid=false;break}}if(valid){ok=true;break}}
   if(!ok)return finish("EMPTY");
  }
+ // Reopen the actual free-coordinate assignment from observed values.
+ // Each normalized observed pivot row has only larger nonpivot/pivot indices.
+ let original=value;
+ if(quotient){original=new Uint8Array(ambient);reserve(ambient);
+  for(let i=ambient-1;i>=0;i--){pay(1);if(!obsPivot[i])continue;let a=value[i];for(const [j,b] of obsPivot[i])if(j!==i){pay(1);a=mod(a-b*original[j])}original[i]=a}
+  for(const B of blocks)if(!B.full){pay(1);ck(target(B)===target(B,forms,original),"observation section")}
+ }
  // Reverse local sections and replay the original signed source.
  reserve(m);const word=Array(m).fill(1);
- for(const B of blocks){let t=target(B);ck(B.T.R[t],"local target");const T=B.T;
+ for(const B of blocks){let t=target(B,forms,original);ck(B.T.R[t],"local target");const T=B.T;
   for(let j=T.ids.length-1;j>=0;j--){pay(1+T.d);let s=T.hist[j][t];ck(s===1||s===2,"local section");word[T.ids[j]]=s;t=T.step(t,T.vectors[j],-s)}ck(t===0,"local origin");
  }
  for(const row of rows){pay(1+row.length);ck(mod(row.reduce((s,[j,a])=>s+a*word[j],0))===0,"original replay")}
@@ -223,10 +250,18 @@ function affineCampaign(P,K,Span,C,O){
  // Homogeneous affine hull includes zero; original nonzero domain forbids it.
  ck(O.overlapAcquire(1,[[[0,1]]],caps).status==="EMPTY","zero forbidden");
  for(let key of ["work","cells"])ck(O.overlapAcquire(1,[],{...caps,[key]:0}).status==="UNKNOWN","cap");
+ // Wide original nullspace, but only one observed linear form.
+ let demand=[];
+ for(let n of [4,16,64,256]){
+  const m=1+2*n,R=[Array.from({length:m},(_,i)=>[i,1])],part=[[0],...Array.from({length:n},(_,i)=>[1+2*i,2+2*i])];
+  const b=O.overlapAcquire(m,R,{...caps,affineWidth:0},part),a=O.overlapAcquire(m,R,{...caps,affineWidth:0,observationQuotient:false},part);
+  ck(a.status==="UNKNOWN"&&b.status==="WITNESS"&&b.affine.free===n&&b.affine.observed===1&&b.affine.trials===0,"observed row quotient");
+  demand.push({n,free:b.affine.free,observed:b.affine.observed,work:b.work,old:a.status,trials:b.affine.trials})
+ }
  let cnfs=0,F=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
  for(let mask=0;mask<256;mask++){let S=K.compile(3,F.filter((_,i)=>mask>>i&1)),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;
   let q=O.overlapSource(S,caps,P,K,Span,C);ck(q.status===(yes?"WITNESS":"EMPTY"),"CNF");cnfs++}
- return {cases,points,refused,mixed,empty,cnfs,family,saturated:q.affine,nonlinear:{status:b.status,peak:b.affine.peak,trials:b.affine.trials}};
+ return {cases,points,refused,mixed,empty,cnfs,family,demand,saturated:q.affine,nonlinear:{status:b.status,peak:b.affine.peak,trials:b.affine.trials}};
 }
 module.exports={overlapAcquire,overlapSource,campaign,affineCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_kernel_span_saturation_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')),null,2));
