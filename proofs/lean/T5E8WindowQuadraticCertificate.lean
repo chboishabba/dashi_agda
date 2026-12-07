@@ -58,14 +58,15 @@ theorem nonneg_iff (x : Q5) : Nonneg x ↔ 0 ≤ eval x := by
     by_cases ha : 0 ≤ a
     · have har : 0 ≤ (a : ℝ) := by exact_mod_cast ha
       exact ⟨fun _ => add_nonneg har hbs,fun _ => Or.inl ha⟩
-    · have har : 0 ≤ -(a : ℝ) := by exact_mod_cast (neg_nonneg.mpr (le_of_not_ge ha))
+    · have har0 : (a : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge ha)
+      have har : 0 ≤ -(a : ℝ) := by linarith
       have hs : ((b : ℝ)*s)^2 = 5*(b : ℝ)^2 := by
         calc
           _ = (b : ℝ)^2*(s*s) := by ring
           _ = _ := by rw [s_sq]; ring
       have hs' : (a^2 ≤ 5*b^2) ↔ (-(a : ℝ))^2 ≤ ((b : ℝ)*s)^2 := by
         rw [hs,neg_sq]
-        exact_mod_cast (Iff.rfl : a^2 ≤ 5*b^2 ↔ a^2 ≤ 5*b^2)
+        constructor <;> intro h <;> exact_mod_cast h
       rw [or_iff_right ha,hs',sq_le_sq₀ har hbs]
       constructor <;> intro h <;> linarith
   · rw [if_neg hb]
@@ -77,7 +78,7 @@ theorem nonneg_iff (x : Q5) : Nonneg x ↔ 0 ≤ eval x := by
         _ = _ := by rw [s_sq]; ring
     have hs' : (5*b^2 ≤ a^2) ↔ (-(b : ℝ)*s)^2 ≤ (a : ℝ)^2 := by
       rw [hs]
-      exact_mod_cast (Iff.rfl : 5*b^2 ≤ a^2 ↔ 5*b^2 ≤ a^2)
+      constructor <;> intro h <;> exact_mod_cast h
     constructor
     · rintro ⟨ha,h⟩
       have har : 0 ≤ (a : ℝ) := by exact_mod_cast ha
