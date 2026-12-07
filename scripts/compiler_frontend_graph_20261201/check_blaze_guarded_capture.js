@@ -1,6 +1,7 @@
 // Actual new capture admission. Ignore legacy nonoverflow projection;
 // consume the verified kept body text and portable table instead.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const Coordinates=require("./bodyref_coordinates");
 const {parse}=require("./extract_runtime_blaze"),S=require("./lower_kept_cfg"),A=require("./lower_kept_guarded_array"),C=require("./cfg_wire");
 const [native,capture,out]=process.argv.slice(2);assert(native&&capture&&out);
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
@@ -16,9 +17,10 @@ const profiles=[
  {file:"memory_join.rs",fn:"hf_memory_join",join:true},
  {file:"local_loan.rs",fn:"hf_local_loan",loan:true}
 ].filter(p=>source.equals(fs.readFileSync(path.join(__dirname,"fixtures",p.file))));assert.equal(profiles.length,1);
-const profile=profiles[0],parsed=parse(log,source,{requireKeys:true});
+const profile=profiles[0],parsed=parse(log,source,{requireKeys:true,requireTables:true});
 const bodies=parsed.records.filter(x=>x.rung==="hf-u8"&&x.name.split("::").at(-1)===profile.fn);assert.equal(bodies.length,1);
 const record=bodies[0],body=record.text.toString("utf8"),table=record.table.toString("utf8");
+Coordinates.crossCheck(Coordinates.parse(record.coordinates.toString("utf8")),body);
 const g=profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table);
 assert.equal(g.args,profile.join?3:2);
 if(profile.loan){assert.match(body,/borrow mut /);assert.match(body,/\.\* = /);assert.match(body,/dead _/)}
