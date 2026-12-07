@@ -99,6 +99,79 @@ coprimeScaledInjective d c a b cp aBound bBound eq =
           (subst (Div._∣_ (suc d)) (sym (*-distribˡ-∸ c x y))
             (modDifferenceDivides d (c * x) (c * y) same)))
 
+-- Prime square fibres on the original natural remainder carrier.
+-- Ordered differences avoid introducing signed integer residues.
+primeBoundedCoprime : ∀ p a → Prime.Prime p → 0 < a → a < p →
+  Cp.Coprime p a
+primeBoundedCoprime p a pr positive bound (dp , da)
+  with Prime.prime⇒irreducible pr dp
+... | inj₁ one = one
+... | inj₂ refl = ⊥-elim (<⇒≱ bound (Div.∣⇒≤ da))
+
+squareDifference : ∀ x y → y ≤ x →
+  x * x ∸ y * y ≡ (x ∸ y) * (x + y)
+squareDifference x y le =
+  trans (cong (λ a → a * a ∸ y * y) (sym split))
+    (trans (cong (_∸ (y * y)) expand)
+      (trans (m+n∸n≡m _ _)
+        (cong ((x ∸ y) *_) (cong (_+ y) split))))
+  where
+    split : (x ∸ y) + y ≡ x
+    split = m∸n+n≡m le
+    expand : ((x ∸ y) + y) * ((x ∸ y) + y) ≡
+      (x ∸ y) * (((x ∸ y) + y) + y) + y * y
+    expand = natSolve 2 (λ a b →
+      (a :+N b) :*N (a :+N b) :=N
+      a :*N ((a :+N b) :+N b) :+N b :*N b)
+      refl (x ∸ y) y
+
+primeSquareOrdered : ∀ d x y → Prime.Prime (suc d) →
+  y ≤ x → x < suc d → y < suc d →
+  modAt d (x * x) ≡ modAt d (y * y) →
+  (x ≡ y) ⊎ (x + y ≡ suc d)
+primeSquareOrdered d x y pr le xb yb same with x ≟ y
+... | yes eq = inj₁ eq
+... | no apart = inj₂ sumExact
+  where
+    p = suc d
+    diff = x ∸ y
+    diffPositive : 0 < diff
+    diffPositive = m<n⇒0<n∸m (≤∧≢⇒< le (λ eq → apart (sym eq)))
+    diffBound : diff < p
+    diffBound = ≤-<-trans (m∸n≤m x y) xb
+    productDivides : Div._∣_ p (diff * (x + y))
+    productDivides = subst (Div._∣_ p) (squareDifference x y le)
+      (modDifferenceDivides d (x * x) (y * y) same)
+    sumDivides : Div._∣_ p (x + y)
+    sumDivides = Cp.coprime-divisor
+      (primeBoundedCoprime p diff pr diffPositive diffBound) productDivides
+    sumPositive : 0 < x + y
+    sumPositive = <-≤-trans diffPositive
+      (≤-trans (m∸n≤m x y) (m≤m+n x y))
+    sumBelowDouble : x + y < p + p
+    sumBelowDouble = +-mono-< xb yb
+    sumExact : x + y ≡ p
+    sumExact with sumDivides
+    ... | Div.divides zero eq = ⊥-elim (<-irrefl (trans eq (*-zeroˡ p)) sumPositive)
+    ... | Div.divides (suc zero) eq = trans eq (*-identityˡ p)
+    ... | Div.divides (suc (suc k)) eq =
+      ⊥-elim (<⇒≱ sumBelowDouble
+        (subst (p + p ≤_) (sym eq)
+          (subst (_≤ (suc (suc k) * p))
+            (sym (cong (p +_) (*-identityˡ p)))
+            (*-monoˡ-≤ p (s≤s (s≤s z≤n))))))
+
+primeSquareFibre : ∀ d x y → Prime.Prime (suc d) →
+  x < suc d → y < suc d →
+  modAt d (x * x) ≡ modAt d (y * y) →
+  (x ≡ y) ⊎ (x + y ≡ suc d)
+primeSquareFibre d x y pr xb yb same with y ≤? x
+... | yes le = primeSquareOrdered d x y pr le xb yb same
+... | no apart with primeSquareOrdered d y x pr
+  (<⇒≤ (≰⇒> apart)) yb xb (sym same)
+...   | inj₁ eq = inj₁ (sym eq)
+...   | inj₂ eq = inj₂ (trans (+-comm x y) eq)
+
 -- Positive conductor decomposition. Structural parity first, then
 -- well-founded descent only on the strictly smaller even half.
 twoPower : Nat → Nat
