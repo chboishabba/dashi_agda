@@ -246,4 +246,22 @@ theorem reciprocal_atom_square_real_part (w v : ℂ) :
 #print axioms nonreal_atom_negative_square_probe
 #print axioms reciprocal_atom_square_real_part
 
+
+/-- The same actual reflected pair is the logarithmic derivative of
+the squared-coordinate factor 1+w*z², with w=-1/r².  This identifies
+the moment producer without choosing a different zero multiset. -/
+theorem reflected_pair_square_coordinate (z r : ℂ)
+    (hr : r ≠ 0) (hd : z^2-r^2 ≠ 0) :
+    2*z/(z^2-r^2) =
+      2*z*(-1/r^2)/(1+(-1/r^2)*z^2) := by
+  have hden : 1+(-1/r^2)*z^2 ≠ 0 := by
+    intro h
+    have hh : r^2-z^2=0 := by
+      field_simp [hr] at h
+      linear_combination h
+    exact hd (by linear_combination -hh)
+  field_simp [hr,hd,hden] <;> ring
+
+#print axioms reflected_pair_square_coordinate
+
 end Dashi.GRHEPCanonicalKernelExact
