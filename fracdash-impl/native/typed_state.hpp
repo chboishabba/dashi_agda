@@ -41,7 +41,7 @@ struct Edge {
     std::vector<Copy> phi;
     bool operator==(const Edge&) const=default;
 };
-enum class Op { constant, add, load, store, jump, branchZero, call, ret, emit, halt, checkedAdd, loadIndexed, storeIndexed };
+enum class Op { constant, add, load, store, jump, branchZero, call, ret, emit, halt, checkedAdd, loadIndexed, storeIndexed, callLocal };
 enum class Status { live, halted, trapped };
 enum class Fault { none, pc, registerIndex, memoryIndex, phiDuplicate, stack, literal, opcode, overflow };
 struct Row {
@@ -54,6 +54,7 @@ struct Frame {
     Edge resume;
     std::size_t dst;
     std::vector<Word> saved;
+    std::vector<Word> savedMemory{}; // owned prefix; shared suffix is not captured
     bool operator==(const Frame&) const=default;
 };
 struct State {
@@ -119,15 +120,23 @@ inline State step(const Program& p,const State& s) {
         case Op::store:mem(r.dst)=reg(r.a);edge(p,t,r.yes);break;
         case Op::jump:edge(p,t,r.yes);break;
         case Op::branchZero:edge(p,t,reg(r.a).zero()?r.yes:r.no);break;
-        case Op::call:{
+        case Op::call:case Op::callLocal:{
             if(r.yes.target>=p.size()||r.no.target>=p.size())throw Fault::pc;
             (void)reg(r.dst);Word arg=reg(r.a);
-            t.stack.push_back({r.no,r.dst,t.regs});
+            Frame f{r.no,r.dst,t.regs};
+            if(r.op==Op::callLocal){
+                if(r.b>t.memory.size())throw Fault::memoryIndex;
+                f.savedMemory.assign(t.memory.begin(),t.memory.begin()+r.b);
+                std::fill_n(t.memory.begin(),r.b,Word{});
+            }
+            t.stack.push_back(std::move(f));
             std::fill(t.regs.begin(),t.regs.end(),Word{});
             reg(0)=arg;edge(p,t,r.yes);break;}
         case Op::ret:{
             if(t.stack.empty())throw Fault::stack;
             Word result=reg(r.a);Frame f=std::move(t.stack.back());t.stack.pop_back();
+            if(f.savedMemory.size()>t.memory.size())throw Fault::memoryIndex;
+            std::copy(f.savedMemory.begin(),f.savedMemory.end(),t.memory.begin());
             t.regs=std::move(f.saved);reg(f.dst)=result;edge(p,t,f.resume);break;}
         case Op::emit:t.effects.push_back(reg(r.a));edge(p,t,r.yes);break;
         case Op::halt:
