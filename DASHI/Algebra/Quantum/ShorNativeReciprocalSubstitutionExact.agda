@@ -2599,6 +2599,65 @@ module AtDimension (n : Nat) where
            Reindex.foldNat (λ x → Reindex.indicator _≟_ r (plusIndex x)) lowerSheet)
       pointedCountExact r = pointedWeightedExact (Reindex.indicator _≟_ r)
 
+      -- A nonzero prime scalar is an injective endomorphism of the
+      -- original finite residue enumeration. Equal cardinality pays
+      -- surjectivity as a permutation, not an independent inverse oracle.
+      scalarChart : Nat → Fin.Fin p → Fin.Fin p
+      scalarChart c x = Fin.fromℕ< (DM.m%n<n (c * Fin.toℕ x) p)
+
+      scalarChartValue : ∀ c x →
+        Fin.toℕ (scalarChart c x) ≡ modAt (2 * t) (c * Fin.toℕ x)
+      scalarChartValue c x = FinP.toℕ-fromℕ< (DM.m%n<n (c * Fin.toℕ x) p)
+
+      scalarChartInjective : ∀ c → Cp.Coprime p c → ∀ {x y} →
+        scalarChart c x ≡ scalarChart c y → x ≡ y
+      scalarChartInjective c cp {x} {y} eq =
+        FinP.toℕ-injective (coprimeScaledInjective (2 * t) c
+          (Fin.toℕ x) (Fin.toℕ y) cp (FinP.toℕ<n x) (FinP.toℕ<n y)
+          (trans (sym (scalarChartValue c x))
+            (trans (cong Fin.toℕ eq) (scalarChartValue c y))))
+
+      scalarPermutation : ∀ c → Cp.Coprime p c →
+        map (scalarChart c) (allFin p) Perm.↭ allFin p
+      scalarPermutation c cp = Reindex.subsetSameLengthToPermutation
+        (UniqueP.map⁺ (scalarChartInjective c cp) (UniqueP.allFin⁺ p))
+        (LP.length-map (scalarChart c) (allFin p))
+        (λ {x} mem → MemP.∈-allFin x)
+
+      scalarWeighted : ∀ c → Cp.Coprime p c → (f : Fin.Fin p → Nat) →
+        Reindex.foldNat (λ x → f (scalarChart c x)) (allFin p) ≡
+        Reindex.foldNat f (allFin p)
+      scalarWeighted c cp f =
+        Reindex.mappedPermutationPreservesFold f (scalarChart c)
+          (allFin p) (scalarPermutation c cp)
+
+      quarterTurnChartSquare : ∀ i x →
+        modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
+        plusIndex (Fin.toℕ (scalarChart i x)) ≡ minusIndex (Fin.toℕ x)
+      quarterTurnChartSquare i x root =
+        trans (cong plusIndex (scalarChartValue i x))
+          (quarterTurnSquare (2 * t) i (Fin.toℕ x) root)
+
+      -- Direct weighted reflection on the original natural lists.
+      -- The root and coprimality are explicit arithmetic premises.
+      evenWeightedFromRoot : ∀ i → Cp.Coprime p i →
+        modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
+        (f : Nat → Nat) → Reindex.foldNat f positive ≡ Reindex.foldNat f negative
+      evenWeightedFromRoot i cp root f =
+        trans (Reindex.foldMap f plusIndex residues)
+          (trans (Reindex.foldMap (λ x → f (plusIndex x)) Fin.toℕ (allFin p))
+            (trans (sym (scalarWeighted i cp (λ x → f (plusIndex (Fin.toℕ x)))))
+              (trans (Reindex.foldPointwise _ _ (allFin p)
+                (λ x → cong f (quarterTurnChartSquare i x root)))
+                (trans (sym (Reindex.foldMap (λ x → f (minusIndex x)) Fin.toℕ (allFin p)))
+                  (sym (Reindex.foldMap f minusIndex residues))))))
+
+      evenHistogramFromRoot : ∀ i → Cp.Coprime p i →
+        modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) → EvenHistogram
+      evenHistogramFromRoot i cp root =
+        Reindex.countComplete _≟_ positive negative
+          (λ r → evenWeightedFromRoot i cp root (Reindex.indicator _≟_ r))
+
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
       evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
