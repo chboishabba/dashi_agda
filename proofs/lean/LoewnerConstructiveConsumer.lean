@@ -76,4 +76,43 @@ theorem normalized_bound (r delta m d : ℝ)
     d ≤ 8*r*delta/m := h
     _ = (8*delta/m)*r := by ring
 
+
+-- Exact lower/upper enclosure for one signed coordinate difference.
+theorem interval_difference_upper (l u p q x y : ℝ)
+    (hx : l ≤ x ∧ x ≤ u) (hy : p ≤ y ∧ y ≤ q) :
+    |x-y| ≤ max (u-p) (q-l) := by
+  exact abs_le.mpr ⟨by linarith [hx.1, hy.2, le_max_right (u-p) (q-l)],
+    by linarith [hx.2, hy.1, le_max_left (u-p) (q-l)]⟩
+
+-- Every point of a cell is within half the cell width of an endpoint.
+-- d is the actual distance, u,v certified endpoint upper bounds.
+theorem history_cell_upper (a b r u v d L : ℝ)
+    (hr : a ≤ r ∧ r ≤ b) (hL : 0 ≤ L)
+    (ha : d ≤ u+L*(r-a)) (hb : d ≤ v+L*(b-r)) :
+    d ≤ max u v + L*(b-a)/2 := by
+  by_cases h : r-a ≤ (b-a)/2
+  · calc
+      d ≤ u+L*(r-a) := ha
+      _ ≤ max u v + L*((b-a)/2) :=
+        add_le_add (le_max_left u v) (mul_le_mul_of_nonneg_left h hL)
+      _ = max u v + L*(b-a)/2 := by ring
+  · have h' : b-r ≤ (b-a)/2 := by linarith
+    calc
+      d ≤ v+L*(b-r) := hb
+      _ ≤ max u v + L*((b-a)/2) :=
+        add_le_add (le_max_right u v) (mul_le_mul_of_nonneg_left h' hL)
+      _ = max u v + L*(b-a)/2 := by ring
+
+-- Scalar seams of the ray magnitude cutoff: the original positive
+-- angular derivative supplies the strictly monotone magnitude producer.
+theorem crossing_before_right (M : ℝ → ℝ) (hM : StrictMono M)
+    {root right target : ℝ} (h : root < right) (hr : M right ≤ target) :
+    M root < target :=
+  lt_of_lt_of_le (hM h) hr
+
+theorem crossing_after_left (M : ℝ → ℝ) (hM : StrictMono M)
+    {left root target : ℝ} (h : left < root) (hl : target ≤ M left) :
+    target < M root :=
+  lt_of_le_of_lt hl (hM h)
+
 end DASHI.Loewner
