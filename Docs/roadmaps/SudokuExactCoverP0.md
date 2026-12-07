@@ -94,3 +94,21 @@ No global sufficiency claim: unit matchability and inclusion closure can
 leave interacting cores without a global completion. Next: multi-unit
 separator/joint matching cuts, independent serialized certificate replay,
 native test execution, then real DLX/SAT and bitset performance comparisons.
+
+
+## Spectral/energy whole cut (2026-12-08)
+
+See [SudokuSpectralEnergy.md](SudokuSpectralEnergy.md). Full-carrier Gram
+spectrum and integer Parseval/Möbius reconstruction mathematically derived;
+36 independent local exact integer comparisons passed, direct numerical
+eigenvalue comparisons for 4x4 and 9x9 passed. Native spectral API written.
+Source-written Agda zero-energy receiver and multiplicity fixtures.
+Scalar energy is flat on compatible partial selections, and all complete
+valid boards have the same five-band masses. Clue masks compress the
+operator; no shared eigenbasis on the masked carrier is assumed.
+Fixed-digit row/column separator now reuses the Hall receiver across all
+rows and columns, preserving box correlations in the shared trail.
+Next exact acquisition: masked left-nullspace certificates, full phase/
+kernel-coordinate constraints, row-box/column-box matching transport,
+then genuinely joint separator certificates. Rust/Agda unavailable.
+Earlier arithmetic counts independently reproduced in this turn.
