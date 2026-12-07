@@ -10,6 +10,8 @@
 #include <utility>
 #include <algorithm>
 #include <limits>
+#include <numeric>
+#include <set>
 namespace dashi::hyperfabric::demand {
 using Id=std::size_t;
 using Roots=std::vector<Id>;
@@ -28,10 +30,18 @@ class CT {
   auto key=std::make_tuple(step,k,x);auto found=rows.find(key);if(found!=rows.end())return found->second;
   unsigned a=split(n);Id out;
   if(!a){Roots terms;for(unsigned j=0;j<n;++j)terms.push_back(mul(x[j],uint64_t(step)*j*k%order));out=sum(terms);}
-  else{need(a>1&&a<n&&n%a==0,"CT split");unsigned b=n/a,r=k%a,t=k/a;Roots column;
+  else{need(a>1&&a<n&&n%a==0,"CT split");unsigned b=n/a;
+   if(std::gcd(a,b)==1){
+    // Coprime CRT idempotents e_a,e_b; both input and output use the
+    // original cyclic index, not an independently relabelled character.
+    unsigned ea=b,eb=a;while(ea%a!=1)ea+=b;while(eb%b!=1)eb+=a;
+    Roots column;for(unsigned i=0;i<a;++i){Roots in;for(unsigned j=0;j<b;++j)in.push_back(x[(uint64_t(i)*ea+uint64_t(j)*eb)%n]);
+     column.push_back(row(in,unsigned(uint64_t(step)*eb%order),k%b,split,mul,sum));}
+    out=row(column,unsigned(uint64_t(step)*ea%order),k%a,split,mul,sum);
+   }else{unsigned r=k%a,t=k/a;Roots column;
    for(unsigned j=0;j<b;++j){Roots in;for(unsigned i=0;i<a;++i)in.push_back(x[j+b*i]);
     column.push_back(mul(row(in,step*b%order,r,split,mul,sum),uint64_t(step)*r*j%order));}
-   out=row(column,step*a%order,t,split,mul,sum);}
+   out=row(column,step*a%order,t,split,mul,sum);}}
   rows.emplace(std::move(key),out);return out;
  }
  template<class Input,class Split,class Mul,class Sum>
@@ -62,10 +72,11 @@ public:
  std::size_t size()const{return values.size();}
  template<class Children,class Eval>
  std::pair<std::vector<Value>,std::size_t> read(Id graphSize,const Roots& roots,Children children,Eval eval){
-  need(!roots.empty(),"empty demand");std::vector<bool> live(graphSize);for(Id r:roots){need(r<graphSize,"root scope");if(!values.count(r))live[r]=true;}
-  for(Id i=graphSize;i-->0;)if(live[i])for(Id c:children(i)){need(c<i,"topological scope");if(!values.count(c))live[c]=true;}
+  need(!roots.empty(),"empty demand");std::set<Id> live;Roots pending;
+  for(Id r:roots){need(r<graphSize,"root scope");if(!values.count(r)&&live.insert(r).second)pending.push_back(r);}
+  while(!pending.empty()){Id i=pending.back();pending.pop_back();for(Id c:children(i)){need(c<i,"topological scope");if(!values.count(c)&&live.insert(c).second)pending.push_back(c);}}
   std::map<Id,Value> staged;auto lookup=[&](Id i)->const Value&{auto s=staged.find(i);if(s!=staged.end())return s->second;auto p=values.find(i);need(p!=values.end(),"unpaid dependency");return p->second;};
-  for(Id i=0;i<graphSize;++i)if(live[i])staged.emplace(i,eval(i,lookup));
+  for(Id i:live)staged.emplace(i,eval(i,lookup));
   std::vector<Value> out;for(Id r:roots)out.push_back(lookup(r));auto n=staged.size();values.merge(staged);return {std::move(out),n};
  }
 };
