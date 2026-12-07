@@ -1,0 +1,97 @@
+{
+  "source": "d93b779ff34518b6f98d68d8803fbdf5381eca99",
+  "q": "[\"sub\",\"chain/outer/outer/scanO\",0]",
+  "h": 14555,
+  "t": 255913519,
+  "cursor": 2,
+  "extent": 25002,
+  "dispatch": 1933774,
+  "lookups": 7008824,
+  "skips": 253979745,
+  "shifts": 0,
+  "work": {
+    "cellReads": 22963296,
+    "cellWrites": 881331,
+    "indexUpdates": 1762662,
+    "blockTests": 2576681,
+    "symbolTests": 11642101,
+    "cacheHits": 0,
+    "blockSkips": 1887658,
+    "skippedCells": 235486732
+  },
+  "mode": "success",
+  "reads": [
+    {
+      "h": 1,
+      "t": 3219,
+      "cursor": 2,
+      "view": [
+        "D:W/H",
+        "D:W/0",
+        "D:W/e",
+        "D:W/S",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "outer/base/A/",
+      "q": "chain/outer/base/A/exec/0",
+      "h": 10,
+      "t": 4434,
+      "cursor": 2
+    },
+    {
+      "name": "outer/base/D/",
+      "q": "chain/outer/base/D/g/exec/0",
+      "h": 588,
+      "t": 787661,
+      "cursor": 2
+    },
+    {
+      "name": "outer/base/B/",
+      "q": "chain/outer/base/B/start",
+      "h": 3462,
+      "t": 13341929,
+      "cursor": 2
+    },
+    {
+      "name": "outer/base/T/",
+      "q": "chain/outer/base/T/exec/0",
+      "h": 7972,
+      "t": 44182905,
+      "cursor": 2
+    },
+    {
+      "name": "outer/base/J/",
+      "q": "chain/outer/base/J/exec/0",
+      "h": 14555,
+      "t": 140431720,
+      "cursor": 2
+    },
+    {
+      "name": "outer/outer/",
+      "q": "chain/outer/outer/scanO",
+      "h": 14555,
+      "t": 255913519,
+      "cursor": 2
+    }
+  ],
+  "fixture": {
+    "n": 1,
+    "s": 1,
+    "b": 101,
+    "word": [
+      0,
+      1
+    ],
+    "synthetic": true
+  },
+  "complete": false,
+  "bounded": false
+}
