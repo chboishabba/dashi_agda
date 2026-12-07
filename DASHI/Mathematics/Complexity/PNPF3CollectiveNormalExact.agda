@@ -1015,3 +1015,66 @@ module ZetaKernelChart where
   missingStep false true = refl
   missingStep true false = refl
   missingStep true true = refl
+
+
+-- §108: additive conservation of actual dyadic contributions is
+-- original overlap equality after the appropriate antipodal rechart.
+module DyadicContributionDescent where
+  import DASHI.Foundations.SSPTritCarrier as T
+  import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as A
+  import DASHI.Reasoning.Trialectic369DescentNaturalityExact as D
+
+  residue : T.SSPTrit → TriTruth
+  residue T.sspNegOne = tri-high
+  residue T.sspZero = tri-low
+  residue T.sspPosOne = tri-mid
+
+  conserve : (a b : T.SSPTrit) →
+    F.triAdd (residue a) (residue b) ≡ tri-low →
+    a ≡ A.strictAntipode b
+  conserve T.sspNegOne T.sspNegOne ()
+  conserve T.sspNegOne T.sspZero ()
+  conserve T.sspNegOne T.sspPosOne refl = refl
+  conserve T.sspZero T.sspNegOne ()
+  conserve T.sspZero T.sspZero refl = refl
+  conserve T.sspZero T.sspPosOne ()
+  conserve T.sspPosOne T.sspNegOne refl = refl
+  conserve T.sspPosOne T.sspZero ()
+  conserve T.sspPosOne T.sspPosOne ()
+
+  normalizeBC : D.BCSection → D.BCSection
+  normalizeBC b = D.bc-section (A.strictAntipode (D.bbBC b))
+    (D.bc b) (D.cb b) (D.ccBC b)
+
+  normalizeCA : D.CASection → D.CASection
+  normalizeCA c = D.ca-section (A.strictAntipode (D.ccCA c))
+    (D.ca c) (D.ac c) (A.strictAntipode (D.aaCA c))
+
+  matching : (a : D.ABSection) (b : D.BCSection) (c : D.CASection) →
+    F.triAdd (residue (D.aaAB a)) (residue (D.aaCA c)) ≡ tri-low →
+    F.triAdd (residue (D.bbAB a)) (residue (D.bbBC b)) ≡ tri-low →
+    F.triAdd (residue (D.ccBC b)) (residue (D.ccCA c)) ≡ tri-low →
+    D.DyadicMatchingFamily
+  matching a b c ha hb hc = D.dyadic-matching-family a (normalizeBC b)
+    (normalizeCA c) (conserve (D.aaAB a) (D.aaCA c) ha)
+    (conserve (D.bbAB a) (D.bbBC b) hb)
+    (conserve (D.ccBC b) (D.ccCA c) hc)
+
+  reopenBC : (b : D.BCSection) → normalizeBC (normalizeBC b) ≡ b
+  reopenBC (D.bc-section bb bc cb cc)
+    rewrite A.strictAntipodeInvolutive bb = refl
+
+  reopenCA : (c : D.CASection) → normalizeCA (normalizeCA c) ≡ c
+  reopenCA (D.ca-section cc ca ac aa)
+    rewrite A.strictAntipodeInvolutive cc
+          | A.strictAntipodeInvolutive aa = refl
+
+  -- Exact original gluing and reconstruction, retaining the original
+  -- signed local values, not only their common projection.
+  recoverBC : (f : D.DyadicMatchingFamily) →
+    normalizeBC (D.restrictBC (D.glueDyadic f)) ≡ normalizeBC (D.localBC f)
+  recoverBC f = cong normalizeBC (D.glueRestrictBC f)
+
+  recoverCA : (f : D.DyadicMatchingFamily) →
+    normalizeCA (D.restrictCA (D.glueDyadic f)) ≡ normalizeCA (D.localCA f)
+  recoverCA f = cong normalizeCA (D.glueRestrictCA f)
