@@ -5,6 +5,7 @@ import DASHI.Core.QueryIndexedProjectionAdequacyExact as Q
 import DASHI.Foundations.Base369BinaryTernaryRefinement as B
 import Data.Nat as N
 import Data.Nat.Properties as NP
+import Data.List as GL
 
 -- Direct consumer of the existing 2^a 3^b refinement owner.
 chessBoardResolution : B.Resolution23
@@ -582,3 +583,60 @@ rotateCountLeftPreservesEntries :
   countEntries (countBranch (countBranch a x b) y c)
 rotateCountLeftPreservesEntries a b c x y =
   sym (rotateCountRightPreservesEntries a b c x y)
+
+
+------------------------------------------------------------------------
+-- Compose admitted pointwise patches. The receiving exterior survives
+-- every step that does not write it. This is a trajectory transport
+-- theorem, not a proof of completeness over opponent alternatives.
+record GoPatchStep (Point Cell : Set) : Set where
+  constructor goPatchStep
+  field
+    stepDirty : Point → Bool
+    stepReplacement : Point → Cell
+
+goRunPatches : ∀ {Point Cell : Set} →
+  GL.List (GoPatchStep Point Cell) → (Point → Cell) → Point → Cell
+goRunPatches GL.[] board = board
+goRunPatches (goPatchStep dirty replacement GL.∷ rest) board =
+  goRunPatches rest (goPatch dirty replacement board)
+
+data GoNeverWritten {Point Cell : Set} (p : Point) :
+  GL.List (GoPatchStep Point Cell) → Set where
+  goNeverNil : GoNeverWritten p GL.[]
+  goNeverCons : ∀ {dirty replacement rest} →
+    dirty p ≡ false → GoNeverWritten p rest →
+    GoNeverWritten p (goPatchStep dirty replacement GL.∷ rest)
+
+goTrajectoryExterior :
+  ∀ {Point Cell : Set} (steps : GL.List (GoPatchStep Point Cell))
+  (board : Point → Cell) (p : Point) →
+  GoNeverWritten p steps → goRunPatches steps board p ≡ board p
+goTrajectoryExterior GL.[] board p goNeverNil = refl
+goTrajectoryExterior (goPatchStep dirty replacement GL.∷ rest) board p
+  (goNeverCons untouched later) =
+  trans (goTrajectoryExterior rest (goPatch dirty replacement board) p later)
+        (goPatchOutside dirty replacement board p untouched)
+
+-- Each step must preserve the chosen relation between its producer and
+-- receiver. Composition preserves it over the complete ordered line.
+goRunSteps : ∀ {State : Set} →
+  GL.List (State → State) → State → State
+goRunSteps GL.[] s = s
+goRunSteps (f GL.∷ fs) s = goRunSteps fs (f s)
+
+data GoRelatedSteps {State : Set} (R : State → State → Set) :
+  GL.List (State → State) → Set where
+  goRelatedNil : GoRelatedSteps R GL.[]
+  goRelatedCons : ∀ {f fs} →
+    (∀ {a b} → R a b → R (f a) (f b)) →
+    GoRelatedSteps R fs → GoRelatedSteps R (f GL.∷ fs)
+
+goTrajectoryRelation :
+  ∀ {State : Set} (R : State → State → Set)
+  (steps : GL.List (State → State)) {a b : State} →
+  GoRelatedSteps R steps → R a b →
+  R (goRunSteps steps a) (goRunSteps steps b)
+goTrajectoryRelation R GL.[] goRelatedNil related = related
+goTrajectoryRelation R (f GL.∷ fs) (goRelatedCons preserve later) related =
+  goTrajectoryRelation R fs later (preserve related)
