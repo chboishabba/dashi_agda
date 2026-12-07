@@ -134,7 +134,7 @@ cutStep f f0 d m p =
 cutStable : ∀ f → f zero ≡ 0ℚ → ∀ d {a b} → d N.< a → a N.≤′ b →
   expCut f b d ≡ expCut f a d
 cutStable f f0 d p (N.≤′-reflexive refl) = refl
-cutStable f f0 d p (N.≤′-step {n} q) =
+cutStable f f0 d p (N.≤′-step {n = n} q) =
   trans (cutStep f f0 d n (NP.≤-trans p (NP.≤′⇒≤ q)))
     (cutStable f f0 d p q)
 
