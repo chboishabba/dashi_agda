@@ -1,8 +1,8 @@
-# P.81 — finite Schur-horizontal transport on the actual compact conditional Wilson law
+# P.82 — finite Schur-horizontal transport on the actual compact conditional Wilson law
 
-8 December 2026. Johl Brown / DASHI source-specific synthesis, ChatGPT-assisted. Original Wilson/Bałaban, JMD, meta-introspector and donor attribution remain distinct. Classical Haar integration by parts, Schur complement, Hellinger distance and Cauchy–Schwarz are prior mathematics. Entry PR #1557 b9f3a1e9d8780679d522fd614f9894e4de81f10c. Reopened WholeCut §§26,36–40,56–57, original P.79–80 and current ledger. Preserve actual high-relative and geometric root budgets. No new measure or global regular conditioning.
+8 December 2026. Johl Brown / DASHI source-specific synthesis, ChatGPT-assisted. Original Wilson/Bałaban, JMD, meta-introspector and donor attribution remain distinct. Classical Haar integration by parts, Schur complement, Hellinger distance and Cauchy–Schwarz are prior mathematics. Entry PR #1557 b9f3a1e9d8780679d522fd614f9894e4de81f10c. Reopened WholeCut §§26,36–40,56–57, original P.79–80 and current ledger. Preserve actual high-relative and geometric root budgets. Concurrent P.81 (quadratic Ward clusters, e5ace204) is complementary: exact separated score-pair cancellation and Casimir energy contacts address raw relative score observables, whereas this result controls finite compensated conditional-law movement. Neither pays the remaining calibrated retained energy correlation. Renumbered P.82 to preserve its ownership. No new measure or global regular conditioning.
 
-## P.359 — finite reference displacement and exact original-source path
+## P.364 — finite reference displacement and exact original-source path
 
 At fixed admitted finite J, use the existing complete compact Haar chart Q,V and actual S=g^-2 s(U(Q,V))-log j_J, g=beta^-1/2. Write H=L_v*L_v, B=L_v*L_q, K=L_q*L_q-B*H^-1 B as in §56. The flat relative quadratic form has the exact identity
     E(v,q)=1/2 <v+H^-1 Bq,H(v+H^-1 Bq)>+1/2 <q,Kq>.
@@ -16,7 +16,7 @@ uniformly on the compact source, where X=d/dt along Phi_t. The normalized factor
 
 ![Inspected geometric reference diagram](diagrams/YMClayTerminalFiniteHorizontal20261208.svg)
 
-## P.360 — actual annealed likelihood and finite conditional Hellinger bound
+## P.365 — actual annealed likelihood and finite conditional Hellinger bound
 
 Let mu denote the full normalized compact original law. The flow is divergence-free for the reference. Put A=X S and M=M_J,k. Haar integration by parts gives E_mu A=0 and
     E_mu[A exp(lambda A)]=lambda E_mu[(X A) exp(lambda A)].
@@ -39,7 +39,7 @@ The whole full compact conditional kernel is close after compensation in anneale
 
 Total variation of the two fibre laws (half L1) is <=H_Q(t) by the square-root factorization and Cauchy–Schwarz. For deterministic t, pushing the original joint law by Phi_t and comparing it to the law with the SAME shifted retained marginal but actual target fibre mu(.|Q_t) therefore costs at most C_J,k g |t| exp(Mt²/4)/2 in total variation. The retained marginal is not reset to the original one. The statement controls any bounded measurable test on the full relative fibre, not just local smooth polynomial marks.
 
-## P.361 — bounded adaptive one-direction displacement and calibrated limitation
+## P.366 — bounded adaptive one-direction displacement and calibrated limitation
 
 At each Q, for every |t|<=T, the same path Cauchy–Schwarz gives
     sup_(|t|<=T) H_Q(t)^2 <= (T/4) int_-T^T F(Q_s) ds.
@@ -51,7 +51,7 @@ For an arbitrary common relative test f the exact weighted comparison is
     |E_(p_t) f-E_(p_0) f|² <= 2 H_Q(t)^2 (E_(p_t)|f|²+E_(p_0)|f|²).
 The bounded-test case follows immediately, but a growing calibrated mark needs its own weighted moment bound. Since beta~log(1/a), O(g) alone cannot absorb polynomial a^-D calibration. This transport therefore does not discharge P.71's physical weighted gate or P.79's low-order parity-cut budget: a compensated translation is not the raw coordinatewise orientation flip, and no identification with the active rows has been proved. Likewise the relative-only quadratic backbone needs §39's separate whitening/local reintegration; the retained-only K and nonlinear marginal remain.
 
-## P.362 — remaining cut and acceptance
+## P.367 — remaining cut and acceptance
 
 P.79 high-relative and P.80 geometric exceptional bounds unchanged. New paid subproblem at ordinary-proof conditional level: finite tree-fixed Schur-aligned movement of the actual original normalized full conditional fibre law with annealed Hellinger O(g) at fixed J. Remaining actual producer: a scale-normalized collective horizontal transport with a physical relative/calibrated norm (not raw bounded-test TV), actual low-relative signed obstruction or alternative direct marked decay, and strict coherent retained physical dynamics. Use §57's signed cochain contraction for incoming residuals, not as a mass gap for the retained reference. P.77 annular exclusion on the full dense family remains the direct terminal target. E1/D2/N1/G1, native correspondence and independent acceptance remain open. No global regularity or all-depth constants asserted.
 
