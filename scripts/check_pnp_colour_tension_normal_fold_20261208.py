@@ -31,10 +31,10 @@ def cycle_source(n, edges, include_paths=False):
     return (cols,target,len(roots),paths) if include_paths else (cols,target,len(roots))
 
 
-def fold_count(n,edges,cap=100000,boundary_width=6):
+def fold_count(n,edges,cap=100000,boundary_width=6,algebra_cap=None):
     edges=tuple(edges)
     cols,target,c=cycle_source(n,edges)
-    h,stats=normal_fold((),cols,target,0,range(len(edges)),boundary_width=boundary_width,work_cap=cap)
+    h,stats=normal_fold((),cols,target,0,range(len(edges)),boundary_width=boundary_width,work_cap=cap,algebra_cap=algebra_cap)
     if h is None:return None,stats
     assert h[1:]==(0,0)
     return h[0]*3**c,stats
@@ -77,7 +77,7 @@ def fold_acquire(n,edges,cap=100000,boundary_width=6,algebra_cap=None):
 
 
 def campaign():
-    checked=points=witness=empty=0
+    checked=points=witness=empty=meter_refusals=0
     for n in range(1,5):
         E=list(combinations(range(n),2))
         for mask in range(1<<len(E)):
@@ -85,6 +85,12 @@ def campaign():
             brute=sum(all(x[u]!=x[v] for u,v in edges) for x in product(range(3),repeat=n));points+=3**n
             v,stats=fold_count(n,edges)
             assert v==brute,(n,edges,v,brute,stats)
+            p,ps=fold_count(n,edges,algebra_cap=10**9)
+            assert p==v and ps['work']==stats['work']
+            for budget in (0,ps['algebra_work']-1):
+                z,zs=fold_count(n,edges,algebra_cap=budget)
+                assert z is None and zs['algebra_work']<=budget
+                meter_refusals+=1
             a=fold_acquire(n,edges)
             assert a['status']==('WITNESS' if brute else 'EMPTY') and a['count']==brute
             if brute:witness+=1
@@ -100,7 +106,12 @@ def campaign():
     assert denied['status']=='UNKNOWN' and denied['algebra_work']==0
     paid=fold_acquire(11,gm,algebra_cap=10**9)
     assert paid['status']=='EMPTY' and paid['algebra_work']>0
-    return dict(paid=paid,denied=denied,witness=witness,empty=empty,graphs=checked,vertex_points=points,GM=dict(count=value,**stats),refusal=1,status="PASS")
+    edges=[(u,4+v) for u in range(4) for v in range(4)]
+    z,zs=fold_count(8,edges,boundary_width=2)
+    assert z is None and zs['reason']=='width'
+    z,zs=fold_count(8,edges,boundary_width=8)
+    assert z==90
+    return dict(meter_refusals=meter_refusals,bipartite_count=z,paid=paid,denied=denied,witness=witness,empty=empty,graphs=checked,vertex_points=points,GM=dict(count=value,**stats),refusal=1,status="PASS")
 
 
 if __name__=="__main__":print(campaign())
