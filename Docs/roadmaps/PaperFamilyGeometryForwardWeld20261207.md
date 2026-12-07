@@ -187,3 +187,5 @@ Entry #1567 af1438a2, #1548 62b5221c, #1551 e11b8377, #1557 72fa5686, #1579 a1ab
 ## 8 December 2026 — portfolio pass 21
 
 Entry #1567 a13c0801; #1548 be287e9a (+104), #1580 38026bd5 (+11), #1557 b9f3a1e9 (+54), #1551 e11b8377 unchanged. Native graph source 1c786162 and conductor-tail source 013dd936; standalone checker 4f0453de exact locally executed blob 1a9b688a3185f79b1fd8f7bfac5427acf3392d93. 33867 graphs, 28586 reconstructed witnesses, 5281 loop contradictions, 30322 merges, 146054 peels, 70 nonempty loop-free residuals, two irreducible controls, 15625 rational paired tail identities. Actual native sumThread/parallelogram source-written; order/Budget record and real extension pending. YM P66/P70/P73/P80 reconciled at original scope. No universal theorem, proof-kernel/native acceptance, CI/GPU/merge or physical gap. [Proof and exact scope](../proofs/PortfolioColourConductorWeld20261208.md).
+
+Portfolio reconciliation committed: Papers 0–4 0ed9953a; Papers 5–10 268d009a; integrated TOE Markdown and TeX in following commit. Canonical Paper 11 and E8 companion roadmap separately guarded. Full rendering not executed.
