@@ -31,14 +31,15 @@ def cover(sample,L,tolerance,budget=33):
     """
     if not isinstance(L,Q) or not isinstance(tolerance,Q) or L<0 or tolerance<0 or budget<2:
         raise ValueError('metric resource/tolerance admission')
-    readings={}
+    readings={};readouts={}
     def get(r):
         v=sample(r)
         if v is None:return False
+        readouts[r]=v
         readings[r]=sample_distance(*v)
         return True
     if not get(Q(0)) or not get(Q(1)):
-        return {'status':'unknown','reason':'sample admission','samples':readings}
+        return {'status':'unknown','reason':'sample admission','samples':readings,'readouts':readouts}
     while True:
         xs=sorted(readings)
         cells=[(max(readings[a][1],readings[b][1])+L*(b-a)/2,a,b) for a,b in zip(xs,xs[1:])]
@@ -50,7 +51,7 @@ def cover(sample,L,tolerance,budget=33):
             _,a,b=max(cells)
             if get((a+b)/2):continue
             status='unknown'
-        return {'status':status,'lower':lower,'upper':upper,'samples':readings,'cells':cells,'L':L,'tolerance':tolerance}
+        return {'status':status,'lower':lower,'upper':upper,'samples':readings,'readouts':readouts,'cells':cells,'L':L,'tolerance':tolerance}
 
 
 def compare_balls(A,h,left,right,tolerance,budget=33,epsilon=Q(1,2**32)):
@@ -69,18 +70,22 @@ def compare_balls(A,h,left,right,tolerance,budget=33,epsilon=Q(1,2**32)):
     for w,c in zip((left,right),certs):
         R=normup(c['center'],A.bits)+c['radius'];M=normup(w.c,A.bits)+w.e
         L+=inverse_constants(R,M)
+    sample_certs={}
     def sample(r):
-        out=[]
+        out=[];evidence=[]
         for w,c in zip((left,right),certs):
-            if r==0:center,radius=w.c,w.e
+            if r==0:center,radius=w.c,w.e;evidence.append(None)
             else:
                 c=c if r==1 else refine_stage(A,h,Ball(scale(w.c,r),r*w.e),r*epsilon,certify,seed=scale(c['center'],r))
                 if c is None:return None
                 center,radius=scale(c['center'],1/r),c['radius']/r
+                evidence.append(c)
             out.append(tuple(directional_ball_interval(center,radius,i,bits=A.bits) for i in (0,1)))
+        sample_certs[r]=tuple(evidence)
         return tuple(out)
     receipt=cover(sample,L,tolerance,budget)
     receipt['initial_inverse_certificates']=certs
+    receipt['sample_inverse_certificates']=sample_certs
     return receipt
 
 
