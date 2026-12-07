@@ -853,3 +853,13 @@ adaptiveQuadraticExcess : ∀ a x d →
   a * (x + d) * (x + d) - a * x * x
   ≡ Pullback.two * a * x * d + a * d * d
 adaptiveQuadraticExcess = ℚRing.solve-∀
+
+
+------------------------------------------------------------------------
+-- P.33: exact square expansion for two signed contact terms.
+-- Ordinary Haar-support comparison is in the P.33 proof source.
+------------------------------------------------------------------------
+
+trueScoreContactSquare : ∀ a b →
+  (a + b) * (a + b) ≡ a * a + Pullback.two * a * b + b * b
+trueScoreContactSquare = ℚRing.solve-∀

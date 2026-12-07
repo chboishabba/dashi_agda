@@ -1563,5 +1563,19 @@
     "verification": "exact finite local controls passed; ordinary proof and scalar Agda source-written, no kernel/continuous Wilson execution",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P33": {
+    "entry": "49349bb0e898fb22edc18d9c78ab92ce2c117a63",
+    "proof": "Docs/physics/YMClayTerminalTrueScoreQuotient20261207.md",
+    "regression": "scripts/check_ym_true_score_quotient.py",
+    "scriptBlob": "841e1af692fa4b55ca1ed209cb551d72d88e2a82",
+    "checks": 17963,
+    "trueScore": "exact informative Haar-support Gram nullspace; conditional lower form exp(-912 beta)/457 times Gram and same Schur zero set",
+    "freeTail": "actual good-block floor 3/2 and sparse conditional rough witnesses; decoupled from retained",
+    "ward": "all-order eliminated-score connected recursion and conditional variance lower via divergence; actual P15 bridge weld",
+    "remainingB": "pinned score near-null budget, multi-contact connected rows, actual physical retained lower/window comparison and IR thermal/direct P45",
+    "verification": "local exact finite controls passed; ordinary proof and scalar Agda source-written only",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
