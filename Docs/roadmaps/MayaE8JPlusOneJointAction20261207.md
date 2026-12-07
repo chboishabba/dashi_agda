@@ -151,3 +151,7 @@ For adjacent refinement, χ_(n,k)(D^(n-1)z)=χ_(1,k)(z), independent of n. The r
 ## Moving unsigned root field kernel
 
 [Exact audit and proof](../proofs/E8FutureFieldGram20261207.md): selected 1120 and full 2240 partition orbits each separate all root pairs yet have rank232 and eight-dimensional linear-coordinate kernel. Eight scalar reference pairings are necessary/sufficient. Signed gauge, ambient and depth remain distinct.
+
+## Phase-marked fixed observer, actual μ3 torus
+
+[Proof and audit](../proofs/E8PhaseMarkedFibre20261207.md): use original U fibres and root-lattice character interventions instead of rebuilding the unsigned moving observer. Exact nine-global-mark symmetric schedule, adaptive three rows per fibre, full torus twirl I/3; 4080 reopened coefficients, 720 exact twirl entries. The actual field/ring/residue and Weyl action owners from #1579 at 8f5dc228 are source-written and must be consumed, not duplicated. Kernel acceptance pending. Cartan and ambient history remain separate. Preserve original provenance.
