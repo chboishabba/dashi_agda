@@ -521,3 +521,144 @@ specialized radial inverse Taylor and derivative estimates, four
 sample separation, all arbitrary-weight radial/chordal source charts
 and boundary crossing proof. Use these existing analytic owners
 rather than another real or Koenigs framework. No CI, no ESD changes.
+
+
+## H. Actual Bishop coordinate chart and quantitative arbitrary-weight radial producer
+
+Recovered BishopNatSquareRootRegularFloorExact and
+BishopNatSquareRootSemanticSquareExact, already used by the Erdos constant
+construction. No generic BishopSquareRootCalculus inhabitant needed.
+LoewnerBishopEisensteinChartExact defines s=canonicalFloorSquareRootReal 3,
+s*s ≈ 3, M(a,b)=(a-b/2,s*b/2), N(x,y)=(x+s*y/3,2*s*y/3).
+Both inverse proof bodies and congruences use the actual Bishop setoid
+ring solver; physicalObserve=C∘N and physicalDecode=M∘difference
+give the original opposed-state reconstruction. Kernel pending.
+The classical metric is a²-ab+b²; in Cartesian norm the directional
+observer M C N has Lipschitz constant at most 4: ||N||_(2→infty)
+<=2/sqrt(3), ||M||_(infty→2)<=sqrt(3), C is 2-Lipschitz.
+These norm/order lemmas and rational-to-Bishop observer parity remain
+to be expressed as kernel proof bodies.
+
+### Arbitrary positive weights: normalized chart, actual global injectivity
+
+For distinct unit-circle drivers ζ_j and b_j>0, B=sum b_j,
+q(z)=ia-sum b_j*(ζ_j+z)/(ζ_j-z), V=z*q(z), alpha=q(0)=-B+ia.
+Re q(z)=-sum b_j*(1-|z|²)/|ζ_j-z|²<0 in the disk.
+Thus q has no zeros there. The apparent pole of
+F(z)=(alpha-q(z))/(z*q(z)) at zero is removable. Define
+h(z)=z*exp(integral_0^z F(u)du), using the holomorphic primitive
+on the simply connected disk. Then h(0)=0,h'(0)=1,
+h'(z)V(z)=alpha*h(z), h(z)!=0 for z!=0, and h' never vanishes.
+For the autonomous ODE, d|z|²/dt=2|z|² Re q(z).
+At initial radius r<1, Re q <= -B*(1-r)/(1+r) along the orbit,
+which remains in that disk, exists for all t>=0 and tends to zero
+exponentially. By differentiating h along the trajectory,
+h(Phi_t(z))=exp(alpha*t)*h(z). If h(x)=h(y), both orbits
+eventually lie in the same neighbourhood where h is injective by the
+inverse function theorem; the two states coincide there and then at
+time zero by ODE uniqueness. This proves global univalence, forward
+spiral invariance of h(D), and actual inverse-flow formula in D.
+The original nonautonomous rotation remains f(z,t)=Phi_t(e^-iat z).
+This is a classical analytic proof of the normalized interior chart,
+not a new priority claim over Theodosiadis or Koenigs, and not yet a
+Bishop proof of the complex primitive/ODE. Boundary extensions to
+driver endpoints remain separate.
+
+### Quantitative inverse derivative, no implicit uniformity
+
+For |z|<=r<=1/8, |q-alpha|<=2Br/(1-r) and |q|>=B*(1-3r)/(1-r).
+Hence |F(z)|<=2/(1-3r)<=16/5. Put I(z)=integral F.
+Then |I|<=16r/5 and h'=exp(I)*alpha/q. Both |I| and
+|alpha/q-1| are <=16r/5. For r<=1/32,
+|h'-1| <= 2*(16r/5)/(1-16r/5) <= (64/9)r <8r.
+For the equally weighted m-driver case the original explicit formula
+h=z(1+k z^m)^p, |k|=1, |p|<=2/m, gives, with u=r^m<=1/4,
+|h'-1| <= (1-u)^-2 -1 + 2u/(1-u)^3 <= (212/27)u <8u.
+Thus use d=1 (arbitrary weights) or d=m (symmetric) and
+r0=(1/32)^(1/d). On disk r0, h-id has Lipschitz constant <=1/4.
+For |w|<3r0/4 the iteration z↦w-(h(z)-z) maps closed disk r0 to
+itself and is a contraction. It constructs the unique inverse branch
+g=h^-1 with |g(w)|<=4|w|/3. Since g'=1/h'(g(w)),
+|g'(w)-1| <= (32/3)*(4/3)^d |w|^d.
+By integration |g(w)-w| <= [(32/3)*(4/3)^d/(d+1)] |w|^(d+1).
+These are explicit value/derivative certificates for the actual
+normalized source, not generic Taylor O() placeholders.
+
+### Four-time consumer sufficiency with explicit acquisition threshold
+
+Use physical complex observer Ctilde=M C N, Lipschitz L<=4.
+For w in disk of radius M0 containing h(K), normalized probes
+F_k(w)=rho_k^-1 g(rho_k R_k w) at four quarter turns as before.
+Choose n so rho_0 M0 < 3r0/4 and
+(32/3)*(4/3)^d*(rho_0 M0)^d <= 1/1024.
+Then on the whole disk ||DF_k-R_k||<=delta=1/1024.
+For far pairs |w-v|>=M/16, M=max(|w|,|v|), the opposed difference
+from k=0,2 differs from w-v by <=4L delta M <= |w-v|/4.
+So max of the two normalized readout differences >=3|w-v|/8.
+For near pairs choose |w|=M; one opposed pair has angular clearance
+pi/12 from chamber walls. Perturbation of every segment point
+<= (1/16+delta)M < sin(pi/12)M. Both chambers stay fixed.
+Their ideal difference is R_k(w-v), actual error <=2L delta|w-v|;
+max of the two readout differences >=(1-2L delta)|w-v|/2 >=3|w-v|/8.
+Upper Lipschitz bound <=L(1+delta). Hence for the normalized
+four-readout profile with max Euclidean norm, lower constant 3/8,
+upper constant 4(1+delta), in chart coordinates. This gives an
+explicit sufficient waiting threshold, not minimal acquisition time.
+Absolute noise epsilon per physical readout is amplified by at most
+exp(B t_3) epsilon; for two compatible candidates within normalized
+error eta each, chart distance <=16 eta/3. The inverse on the
+realized profile is the factor map's domain, not arbitrary codes.
+a!=0 required; a=0 rigidity still holds but no rotational acquisition
+theorem follows. No claim of uniform physical sensor accuracy.
+
+### Chordal all multiplicity branches: exact integration
+
+For P,Q from Section C, if r has multiplicity l=1,2,3 write
+P=(z-r)^l S, G=Q/S. Principal-part coefficients
+A_j=G^(l-j)(r)/(l-j)! for 1<=j<=l.
+Q/P is proper rational, so summing these principal parts over distinct
+roots is exact. On a simply connected pole-free chart, primitive is
+sum_r[A_1 log(z-r) - sum_{j=2}^l A_j/((j-1)(z-r)^(j-1))].
+Thus simple real/conjugate roots use logs, double roots add reciprocal,
+triple roots add reciprocal-square; no need to divide by coincident
+root differences. The actual primitive derivative is Q/P and gives
+K(v_tau)=K(v_0)+tau along admitted characteristics. Local inverse exists
+where Q/P!=0. Global branch choices, boundary traces and the paper's
+geometric classification need separate proofs; no global injectivity of
+this arbitrary primitive assumed.
+
+### Hitting-time asymptotic on an admitted trace
+
+For a trace with finite nonzero chart endpoint W and actual boundary
+transport, z(t)=g(exp(alpha*t)W) for sufficiently late t.
+Since g(w)/w=1+O(w^d), its analytic logarithm near 0 has value
+and derivative bounds yielding arg z(t)=arg W+a*t+O(exp(-dBt)).
+The derivative of the phase error is O(exp(-dBt)), so eventually
+it is strictly monotone with sign a. Each sufficiently late predicted
+diameter crossing t_j^0=(j*pi-arg W)/a has a unique actual crossing
+t_j=t_j^0+O(exp(-dB t_j^0)/|a|), by the derivative lower bound
+and intermediate value theorem. This is a tail theorem, not the
+full finite-time hitting enumeration or a proof of endpoint W.
+
+### Observed execution, 7 Dec
+
+Local container Python actually ran independent equivalent integer controls:
+4225 sorting/parity and antipodal states; 1185921 Lipschitz pairs;
+3267 C3 contraction controls; both prior exact jet values 761/6144,
+775/6144. Also local SymPy executed two chart products mod s²-3,
+metric identity, both derivative constant inequalities, three original
+rational radial vector field/primitive derivative identities (including
+unequal weights). New checker check_loewner_bishop_eisenstein_radial.py
+retains equivalent source, not a byte-executed checkout. Agda absent.
+The prior reports of local runs were not supported by observed tool
+execution in their respective turns; these specific counts are now
+independently confirmed. No claim about other earlier receipts.
+
+P0 next: kernel check chart, order/embedding parity and norm transport;
+instantiate the holomorphic primitive and local inverse derivative
+argument on existing Bishop series owners (or Lean analytic target);
+prove actual chordal global charts and boundary trace hypotheses;
+integrate original J+1 acquisition using the four-query consumer.
+Classical theory, Theodosiadis, Bishop/Murray and original directional
+authors retain separate attribution; DASHI contributes the observer
+weld and quantitative consumer acquisition. No ESD/CI changes.
