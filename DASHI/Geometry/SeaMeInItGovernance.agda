@@ -15,3 +15,4 @@ import DASHI.Geometry.SeaMeInItDomainHyperfabricExact
 import DASHI.Geometry.SeaMeInItBoundaryConditionedSearchExact
 import DASHI.Physics.Textile.JacquardSpatialControlExact
 import DASHI.Geometry.SeaMeInItAtlasConjugacyExact
+import DASHI.Geometry.SeaMeInItSeparatorGlueExact
