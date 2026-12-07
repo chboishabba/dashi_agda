@@ -1046,8 +1046,105 @@ function componentProductiveCampaign(){
  return {cases,found,empty,points,splits,cohorts}
 }
 
+
+// §79: incumbent-relative demand closure; no target assignment supplied.
+// In flip coordinates, true literals become negative, false positive.
+// A broken retained clause demands at least one additional flip. Keep
+// every alternative, and only expand actually broken occurrences.
+// Horn closure is classical; DASHI integration with original query and
+// source-bound negative certificate. No uniform bound on branching.
+function supportDemand(n,Q,x,B,maxNodes=4096){
+ ck(Q.defect>0&&Number.isSafeInteger(maxNodes)&&maxNodes>=0,"support demand");
+ const H=Q.F.slice(0,-1),roots=[],dead=new Map(),nodes=[];
+ const stats={visited:0,forced:0,branched:0,cacheHits:0,maxActive:0,roots:0};
+ const pop=a=>{let k=0;for(;a;a&=a-1n){B.pay(n+1);k++}return k};
+ function visit(mask){
+  B.pay(n+1);let k=String(mask);
+  if(dead.has(k)){stats.cacheHits++;return {status:"EMPTY",id:dead.get(k)}}
+  if(stats.visited>=maxNodes)return {status:"UNKNOWN"};
+  stats.visited++;stats.maxActive=Math.max(stats.maxActive,pop(mask));
+  let y=x^mask,bad=-1,opts=null;
+  for(let j=0;j<H.length;j++){
+   let c=H[j];B.pay(1+c.length*(n+1));if(valid([c],y))continue;
+   let a=[...new Set(c.filter(l=>!valid([[l]],x)).map(l=>Math.abs(l)))];
+   B.pay(1+c.length*c.length);
+   ck(a.every(v=>!(mask&bit(v))),"broken demand alternatives");
+   if(opts===null||a.length<opts.length){bad=j;opts=a}
+   if(!a.length)break
+  }
+  if(bad<0){B.pay(1+n+Q.F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(valid(Q.F,y),"original support reopen");return {status:"WITNESS",witness:String(y)}}
+  if(opts.length===1)stats.forced++;if(opts.length>1)stats.branched++;
+  let children=[];
+  for(let v of opts){B.pay(n+1);let z=visit(mask|bit(v));if(z.status!=="EMPTY")return z;children.push({v,id:z.id})}
+  const id=nodes.length;B.pay(1+children.length*(n+1));nodes.push({mask:k,clause:bad,children});dead.set(k,id);return {status:"EMPTY",id}
+ }
+ for(let l of Q.repair){
+  B.pay(n+1);ck(!valid([[l]],x),"initial false repair seed");
+  stats.roots++;let v=Math.abs(l),z=visit(bit(v));
+  if(z.status!=="EMPTY")return {...z,stats};
+  roots.push({v,id:z.id})
+ }
+ return {status:"EMPTY",receipt:{nodes,roots},stats}
+}
+function verifySupportDemand(n,Q,x,P,B){
+ if(!P||!Array.isArray(P.nodes)||!Array.isArray(P.roots)||P.roots.length!==Q.repair.length)return false;
+ const H=Q.F.slice(0,-1),masks=[],all=(1n<<BigInt(n))-1n;
+ for(let i=0;i<P.nodes.length;i++){
+  let z=P.nodes[i];B.pay(n+1);
+  if(!z||typeof z.mask!=="string"||!/^\d+$/.test(z.mask)||z.mask.length>n+1||!Number.isSafeInteger(z.clause)||z.clause<0||z.clause>=H.length||!Array.isArray(z.children))return false;
+  let mask=BigInt(z.mask),c=H[z.clause];B.pay(1+c.length*(n+1)+c.length*c.length);
+  if(!mask||(mask&~all)!==0n||valid([c],x^mask)||!valid([c],x))return false;
+  let opts=[...new Set(c.filter(l=>!valid([[l]],x)).map(l=>Math.abs(l)))];
+  if(opts.length!==z.children.length)return false;
+  for(let j=0;j<opts.length;j++){
+   let v=opts[j],e=z.children[j];B.pay(n+1);
+   if(mask&bit(v)||!e||e.v!==v||!Number.isSafeInteger(e.id)||e.id<0||e.id>=i||masks[e.id]!== (mask|bit(v)))return false
+  }
+  masks.push(mask)
+ }
+ for(let j=0;j<Q.repair.length;j++){
+  let v=Math.abs(Q.repair[j]),e=P.roots[j];B.pay(n+1);
+  if(valid([[Q.repair[j]]],x)||!e||e.v!==v||!Number.isSafeInteger(e.id)||e.id<0||e.id>=masks.length||masks[e.id]!==bit(v))return false
+ }
+ return true
+}
+function supportDemandCampaign(){
+ let seed=79531,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
+ let cases=0,points=0,witnesses=0,empty=0,forced=0,branched=0,tamper=0,refusals=0;
+ for(let n=1;n<=7;n++)for(let t=0;t<80;t++){
+  let B=new Work(100000000),F=source(n,seq(rnd(5*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B),x=BigInt(rnd(1<<n)),Q=productiveSource(n,F,x,B);
+  if(!Q.defect)continue;
+  let z=supportDemand(n,Q,x,B,4096),exists=false;
+  for(let y=0n;y<1n<<BigInt(n);y++){points++;exists||=valid(Q.F,y)}
+  ck(z.status===(exists?"WITNESS":"EMPTY"),"demand exact productive relation");
+  if(exists){witnesses++;ck(valid(Q.F,BigInt(z.witness)))}else{
+   empty++;ck(verifySupportDemand(n,Q,x,z.receipt,B),"independent negative replay");
+   if(z.receipt.nodes.length){let P=JSON.parse(JSON.stringify(z.receipt));P.nodes[0].clause=-1;ck(!verifySupportDemand(n,Q,x,P,B),"tamper");tamper++}
+  }
+  forced+=z.stats.forced;branched+=z.stats.branched;cases++
+ }
+ // Two distinct feasible supports are kept; first alternative fails.
+ const F=[[1],[-1,2,3],[-2]],B=new Work(1000000),Q=productiveSource(3,F,0n,B),z=supportDemand(3,Q,0n,B);
+ ck(z.status==="WITNESS"&&z.witness==="5"&&z.stats.branched>0,"alternative support");
+ ck(supportDemand(3,Q,0n,B,1).status==="UNKNOWN","node refusal");refusals++;
+ // Genuine triple obstruction: all three activated, no replacement.
+ const J=[[-1,-2,-3],[1],[-1,2],[-2,3]],K=productiveSource(3,J,0n,B),a=supportDemand(3,K,0n,B);
+ ck(a.status==="EMPTY"&&verifySupportDemand(3,K,0n,a.receipt,B),"triple negative");
+ let P=JSON.parse(JSON.stringify(a.receipt));let i=P.nodes.findIndex(r=>r.children.length);ck(i>=0);P.nodes[i].children=[];ck(!verifySupportDemand(3,K,0n,P,B),"missing alternative refusal");tamper++;
+ let cohorts=[];
+ for(let k of [4,16,64]){
+  const n=4*k,F=[];
+  for(let j=0;j<k;j++){let a=4*j+1;for(let i=a;i<a+3;i++)F.push([-i,i+1],[i,-i-1]);F.push([a,4*((j+1)%k)+1])}
+  let z=exactProductiveAcquire(n,F,300000000,0n,"support");
+  ck(z.status==="WITNESS"&&valid(F,BigInt(z.witness))&&z.stats.maxSupportActive===4,"demand activation cohort "+JSON.stringify(z));
+  cohorts.push({k,n,work:z.work,stats:z.stats})
+ }
+ ck(exactProductiveAcquire(1,[[1]],0,0n,"support").status==="UNKNOWN","meter refusal");refusals++;
+ return {cases,points,witnesses,empty,forced,branched,tamper,refusals,alternative:z.stats,cohorts}
+}
+
  function exactProductiveAcquire(n,input,cap,initial=0n,cube=false){
-  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...(cube==='component'?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{})},x=initial;
+  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...(cube==='component'?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{}),...(cube==='support'?{supportNodes:0,supportForced:0,supportBranches:0,maxSupportActive:0,supportFallbacks:0}:{})},x=initial;
   try{
    const F=source(n,input,B),V=1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0);
    for(;;){
@@ -1058,6 +1155,10 @@ function componentProductiveCampaign(){
     if(cube==='component'){
      z=componentProductive(n,Q,x,B);stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive component',work:cap-B.left,stats}}
+    }else if(cube==='support'){
+     z=supportDemand(n,Q,x,B);stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);
+     if(z.status==='EMPTY'){ck(verifySupportDemand(n,Q,x,z.receipt,B),'support negative replay');stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive support',work:cap-B.left,stats}}
+     if(z.status==='UNKNOWN'){stats.supportFallbacks++;z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
     }else{z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
     if(z.status==='EMPTY'){
      ck(verifyUnit(n,Q.F,z.receipt,B),'exact corridor empty replay');
@@ -2641,6 +2742,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='cube-support-productive')return exactProductiveAcquire(n,input,cap,0n,'support');
  if(mode==='cube-component-productive')return exactProductiveAcquire(n,input,cap,0n,'component');
  if(mode==='cube-productive')return exactProductiveAcquire(n,input,cap,0n,true);
  if(mode==='exact-productive')return exactProductiveAcquire(n,input,cap);
@@ -3109,7 +3211,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {componentProductive,componentProductiveCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -3141,6 +3243,7 @@ if(typeof module!=="undefined"){
   if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
   else if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
   else if(process.argv[2]==="--transversal-campaign")console.log(JSON.stringify(module.exports.transversalCampaign()));
+  else if(process.argv[2]==="--support-demand")console.log(JSON.stringify(module.exports.supportDemandCampaign()));
   else if(process.argv[2]==="--component-productive")console.log(JSON.stringify(module.exports.componentProductiveCampaign()));
   else if(process.argv[2]==="--repair-cube")console.log(JSON.stringify(module.exports.repairCubeCampaign()));
   else if(process.argv[2]==="--break-heldout")console.log(JSON.stringify(module.exports.breakHeldoutCampaign()));
