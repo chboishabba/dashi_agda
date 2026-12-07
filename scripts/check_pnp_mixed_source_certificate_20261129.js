@@ -222,6 +222,15 @@ function replayIngress(n,input,z,B){
    function ev(a){B.pay();let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];cache.set(id,q?(ev(q[0])&&ev(q[1])):Boolean(x&bit(id-1)))}return cache.get(id)===(a>0)}
    return ev
   }
+  // Exact evaluation on singleton activation lanes, not an antichain expansion.
+  function singletonBatch(root,seeds){
+   const k=seeds.length,words=Math.max(1,Math.ceil(k/32));
+   B.pay(1+k*(1+words));let full=(1n<<BigInt(k))-1n,leaves=new Map();
+   for(let i=0;i<k;i++){let v=seeds[i];ck(Number.isSafeInteger(v)&&v>=1&&v<=n,'singleton seed');leaves.set(v,(leaves.get(v)??0n)|(1n<<BigInt(i)))}
+   const cache=new Map([[1,0n]]);
+   function ev(a){B.pay(1+words);let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];cache.set(id,q?ev(q[0])&ev(q[1]):leaves.get(id-1)??0n)}let z=cache.get(id);return a>0?z:full^z}
+   return ev(root);
+  }
   function reopen(z,x){
    ck(z.factors.every(evaluator(x)),'retained factor witness');
    for(let i=z.trace.length-1;i>=0;i--){let {v,lo,hi}=z.trace[i],ev=evaluator(x);
@@ -234,7 +243,7 @@ function replayIngress(n,input,z,B){
     else{let u=lit(q[0]),v=lit(q[1]);z=++nv;B.pay(10);F.push([-z,u],[-z,v],[z,-u,-v])}map.set(id,z)}return a>0?z:-z}
    let roots=factors.map(lit);return {F,nv,roots}
   }
-  return {nodes,support,and,or,all,any,project,evaluator,reopen,emit}
+  return {nodes,support,and,or,all,any,project,evaluator,singletonBatch,reopen,emit}
  }
  function factorProjectionSolve(n,input,cap){
   let B=new Work(cap);
@@ -1263,7 +1272,7 @@ function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1)){
  for(let i=1;i<=n;i++){B.pay(n+1);let y=n+i+1;factors.push(G.or(-(i+1),x&bit(i)?-y:y))}
  const z=G.project(factors,order.map(v=>n+v)),root=-G.all(z.factors);
  B.pay(2*n+1);ck((G.support[Math.abs(root)]>>BigInt(n))===0n,"only activation coordinates survive");
- return {G,root,peak:z.peak,obstruct:mask=>G.evaluator(mask)(root),reopen:mask=>{
+ return {G,root,peak:z.peak,obstruct:mask=>G.evaluator(mask)(root),obstructSeeds:seeds=>G.singletonBatch(root,seeds),reopen:mask=>{
   ck(!G.evaluator(mask)(root),"inhabited extension");
   let y=G.reopen(z,mask)>>BigInt(n);
   B.pay(1+n+H.reduce((a,c)=>a+1+c.length*(n+1),0));
@@ -1348,9 +1357,10 @@ function adaptiveProductiveCampaign(){
  return {cases,positive,negative,queries,armCounts,work,baseline,maxRatio,refusals,lifted,fixtures}
 }
 
-function projectedProductive(n,Q,x,B){
+function projectedProductive(n,Q,x,B,packed=false){
  const H=Q.F.slice(0,-1),P=supportObstructionProjection(n,H,x,B);let seeds=0;
- for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");seeds++;let k=bit(Math.abs(l));if(!P.obstruct(k)){
+ const packedDead=packed?P.obstructSeeds(Q.repair.map(Math.abs)):null;
+ for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");let j=seeds++;let k=bit(Math.abs(l));if(!(packed?Boolean(packedDead&(1n<<BigInt(j))):P.obstruct(k))){
   let y=P.reopen(k);ck(valid(Q.F,y),"projected original productive query");
   return {status:"WITNESS",witness:String(y),seeds,peak:P.peak}
  }}
@@ -1380,6 +1390,31 @@ function projectedProductiveCampaign(){
  }
  ck(exactProductiveAcquire(1,[[1]],0,0n,"support-projected").status==="UNKNOWN","budget refusal");
  return {cases,positive,negative,multi,work,fixtures}
+}
+
+function packedSeedCampaign(){
+ let seed=368291,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n;
+ let cases=0,lanes=0,positive=0,negative=0,scalarWork=0,packedWork=0,policy=0;
+ for(let n=1;n<=7;n++)for(let t=0;t<36;t++){
+  let F=source(n,seq(rnd(5*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),new Work(10000000)),x=BigInt(rnd(1<<n)),B=new Work(100000000),Q=productiveSource(n,F,x,B),H=F.filter(c=>valid([c],x)),P=supportObstructionProjection(n,H,x,B);
+  let S=seq(n).map(i=>i+1).concat(seq(3).map(()=>1+rnd(n))),q=B.left;
+  let expected=S.map(v=>P.obstruct(bit(v)));scalarWork+=q-B.left;q=B.left;
+  let mask=P.obstructSeeds(S);packedWork+=q-B.left;
+  ck(P.obstructSeeds([])===0n,"empty lanes");
+  for(let j=0;j<S.length;j++){let dead=Boolean(mask&(1n<<BigInt(j)));ck(dead===expected[j],"packed scalar parity");
+   let exists=false;for(let y=0n;y<(1n<<BigInt(n));y++)if(((x^y)&bit(S[j]))&&valid(H,y)){exists=true;break}ck(dead===!exists,"packed original extension");lanes++}
+  if(Q.defect){let a=projectedProductive(n,Q,x,new Work(100000000)),b=projectedProductive(n,Q,x,new Work(100000000),true);ck(a.status===b.status&&a.witness===b.witness&&a.seeds===b.seeds,"packed original policy");policy++;if(a.status==="WITNESS")positive++;else negative++}
+  cases++;
+ }
+ let wide=[];
+ for(let k of [2,8,32,64]){
+  let n=3*k,H=[],groups=seq(k).map(i=>[3*i+1,3*i+2,3*i+3]);for(let [a,b,t] of groups)H.push([-a,t],[-b,t]);H.push(groups.map(g=>-g[2]));
+  let B=new Work(1000000000),P=supportObstructionProjection(n,H,0n,B),S=seq(n).map(i=>i+1),q=B.left,truth=S.map(v=>P.obstruct(bit(v))),sw=q-B.left;q=B.left;let mask=P.obstructSeeds(S),pw=q-B.left;
+  ck(S.every((v,i)=>truth[i]===Boolean(mask&(1n<<BigInt(i)))),"wide packed parity");
+  wide.push({k,n,scalarWork:sw,packedWork:pw,peak:P.peak});
+ }
+ let F=[[1],[-1,2,3],[-2]],a=exactProductiveAcquire(3,F,1000000,0n,"support-projected"),b=exactProductiveAcquire(3,F,1000000,0n,"support-projected-packed");ck(a.status===b.status&&a.witness===b.witness,"whole original policy");ck(exactProductiveAcquire(3,F,0,0n,"support-projected-packed").status==="UNKNOWN","budget refusal");
+ return {cases,lanes,policy,positive,negative,scalarWork,packedWork,wide};
 }
 
 function supportProjectionCampaign(){
@@ -1617,8 +1652,8 @@ function supportDemandCampaign(){
     if(cube==='support-adaptive'){
      z=adaptiveProductive(n,Q,x,B);stats.adaptiveAttempts=(stats.adaptiveAttempts??0)+z.attempts.length;stats.adaptiveWork=(stats.adaptiveWork??0)+z.work;stats.adaptiveArms=stats.adaptiveArms??{};if(z.arm)stats.adaptiveArms[z.arm]=(stats.adaptiveArms[z.arm]??0)+1;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked adaptive no productive extension',work:cap-B.left,stats}}
-    }else if(cube==='support-projected'){
-     z=projectedProductive(n,Q,x,B);stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
+    }else if(cube==='support-projected'||cube==='support-projected-packed'){
+     z=projectedProductive(n,Q,x,B,cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked projected no productive extension',work:cap-B.left,stats}}
     }else if(cube==='component'||cube==='component-incremental'){
      z=componentProductive(n,Q,x,B,componentIndex);if(componentIndex)Object.assign(stats,componentIndex.stats());stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
@@ -3690,7 +3725,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {adaptiveProductiveCampaign,adaptiveProductive,projectedProductiveCampaign,supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {packedSeedCampaign,adaptiveProductiveCampaign,adaptiveProductive,projectedProductiveCampaign,supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -3719,7 +3754,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
+  if(process.argv[2]==="--packed-seed-campaign")console.log(JSON.stringify(module.exports.packedSeedCampaign()));
+  else if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
   else if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
   else if(process.argv[2]==="--transversal-campaign")console.log(JSON.stringify(module.exports.transversalCampaign()));
   else if(process.argv[2]==="--support-archive")console.log(JSON.stringify(module.exports.supportArchiveCampaign()));
