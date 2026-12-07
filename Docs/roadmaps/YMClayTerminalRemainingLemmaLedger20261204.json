@@ -2156,5 +2156,16 @@
     "verification": "local finite rational controls, inherited donor source hypotheses, independent analytic/kernel verification pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P71JointExteriorReplica": {
+    "entry": "0ff68f5fa7971fd720d10fb7eacfa6ddd2eb8b2d",
+    "proof": "Docs/physics/YMClayTerminalJointExteriorReplica20261208.md",
+    "regression": "scripts/check_ym_joint_exterior_replica.py",
+    "scriptBlob": "652932f7522a02c1f7695b3131adaade28cdfa5d",
+    "exactChecks": 3223,
+    "scope": "joint exterior weighted replica L2, quantitative regular white-coordinate relative estimate, full original reflected gate normalized by actual reflected Gram; physical weighted gate suppression and common exponential rate open",
+    "verification": "local finite rational controls; inherited regular admission, independent analytical/formal verification pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
