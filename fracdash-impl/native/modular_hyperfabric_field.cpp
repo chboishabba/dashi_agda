@@ -77,8 +77,17 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
  reject([&]{ring9.read(pack(encodeV2(b.p)),view);});auto bad=wire9;bad.pop_back();reject([&]{ring9.read(bad,view);});
  auto stale=b.p;stale.graph.context.consumer=4;reject([&]{ring9.read(pack(encodeV3(stale,9,Authority::ring)),view);});reject([&]{ring9.read(wire9,View{{1},{999}});});ck(ring9.read(wire9,view).hit);
  auto wide=AdmissionV3::primeBase(ctx,FIELD,g,fieldRoot);ck(wide.admittedModulus()==FIELD&&wide.admittedAuthority()==Authority::prime_base);
+ // The same V3 envelope admits a modulus larger than a machine word.
+ ck(mpz_set_str(n,"461168601842738790401",10)==0);pock_factor wideFactor{0,64,0};ck(dashi_pock_append(&g,n,&wideFactor,1,64));
+ Z large("461168601842738790401");auto largeField=AdmissionV3::primeBase(ctx,large,g,g.len-1);Builder big(ctx);auto br=big.atom(2);for(unsigned i=0;i<80;++i)br=big.fork(Op::plus,br,br);
+ Z expected=(Z(1)<<81)%large;if(expected>large/2)expected-=large;auto bw=pack(encodeV3(big.p,large,Authority::prime_base));ck(largeField.read(bw,View{{1},{br}}).values[0].r==expected);reject([&]{wide.read(bw,View{{1},{br}});});
+ // Source histogram: independently checked complete small prime DAG.
+ pock_dag source;dashi_pock_init(&source);for(unsigned v=2;v<=500;++v){mpz_set_ui(n,v);pock_factor f[POCK_FACTORS];size_t len=0;unsigned rem=v-1;
+  for(size_t j=0;j<source.len&&rem>1;++j){unsigned long p=mpz_get_ui(source.nodes[j].n);if(rem%p)continue;unsigned e=0;while(rem%p==0){rem/=p;++e;}f[len++]={j,e,0};}
+  ck(rem==1);bool p=true;for(unsigned d=2;d<=v/d;++d)if(v%d==0){p=false;break;}ck(dashi_pock_append(&source,n,f,len,64)==p);
+ }ck(dashi_pock_verify(&source));
  uint64_t hist[CRT_MAX],spectrum[CRT_MAX],direct[CRT_MAX],projected[CRT_MAX];unit_chart c,coarse;
- for(unsigned Q:{1,8,9,27,45,135}){ck(chart(Q,&c));std::fill_n(hist,CRT_MAX,0);for(unsigned n0=2;n0<=500;++n0){bool p=true;for(unsigned d=2;d<=n0/d;++d)if(n0%d==0){p=false;break;}if(p)++hist[n0%Q];}
+ for(unsigned Q:{1,8,9,27,45,135}){ck(chart(Q,&c));std::fill_n(hist,CRT_MAX,0);for(size_t j=0;j<source.len;++j)++hist[mpz_fdiv_ui(source.nodes[j].n,Q)];
   ck(forward_counts(&c,hist,spectrum));CharacterBuilder cb(ctx);std::vector<std::size_t> roots;for(unsigned i=0;i<c.n;++i)roots.push_back(cb.constant(hist[c.residue[i]]));
   auto forward=cb.dft(c,roots,false),inverse=cb.dft(c,forward,true);View fv{{c.n},forward},iv{{c.n},inverse};auto wire=pack(encodeV3(cb.b.p,FIELD,Authority::prime_base));
   auto fa=wide.read(wire,fv),ia=wide.read(wire,iv);ck(!fa.hit&&ia.hit&&ia.counts.cells==0);cells+=fa.counts.cells;
@@ -91,6 +100,6 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
    for(unsigned i=0;i<q;++i){ck(projected[i]==direct[i]);++folds;}
   }
  }
- dashi_pock_clear(&g);mpz_clear(n);std::cout<<"PASS checks="<<checks<<" refusals="<<refusals<<" modes="<<modes<<" folds="<<folds<<" forward_inverse_cells="<<cells<<"\n";
+ dashi_pock_clear(&source);dashi_pock_clear(&g);mpz_clear(n);std::cout<<"PASS checks="<<checks<<" refusals="<<refusals<<" modes="<<modes<<" folds="<<folds<<" forward_inverse_cells="<<cells<<"\n";
 }
 #endif
