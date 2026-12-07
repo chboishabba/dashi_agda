@@ -1,7 +1,7 @@
 // Canonical typed CFG source wire [-1,+1], same support/sign packing
 // and signed-natural prefixes as #1559 and compiler graph. DASHI extension.
 const need=(b,m)=>{if(!b)throw Error(m)};
-const ops=Object.freeze({constant:0,add:1,load:2,store:3,jump:4,branchZero:5,emit:8,halt:9});
+const ops=Object.freeze({constant:0,add:1,load:2,store:3,jump:4,branchZero:5,call:6,ret:7,emit:8,halt:9});
 function nat(n,cap){need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"CFG coordinate");return n}
 function validate(g){
  need(g&&Array.isArray(g.rows)&&g.rows.length>0&&g.rows.length<=10000,"CFG rows");
@@ -14,8 +14,8 @@ function validate(g){
  for(const r of g.rows){
   need(r&&Object.hasOwn(ops,r.op),"CFG op");
   nat(r.dst,1000000);nat(r.a,1000000);nat(r.b,1000000);nat(r.literal,255);edge(r.yes);edge(r.no);
-  if(["constant","add","load"].includes(r.op))nat(r.dst,regs-1);
-  if(["add","store","branchZero","emit"].includes(r.op))nat(r.a,regs-1);
+  if(["constant","add","load","call"].includes(r.op))nat(r.dst,regs-1);
+  if(["add","store","branchZero","emit","call","ret"].includes(r.op))nat(r.a,regs-1);
   if(r.op==="add")nat(r.b,regs-1);
   if(r.op==="load")nat(r.a,mem-1);
   if(r.op==="store")nat(r.dst,mem-1);
@@ -36,9 +36,9 @@ function wire(g,input){
 }
 function evaluate(g,input,budget=1000){
  validate(g);need(input.length===g.args,"arity");
- let pc=g.entry,regs=Array(g.registers).fill(0),memory=Array(g.memory).fill(0),effects=[],wraps=[],steps=0,halted=false;
+ let pc=g.entry,regs=Array(g.registers).fill(0),memory=Array(g.memory).fill(0),effects=[],wraps=[],stack=[],steps=0,halted=false,trapped=false,fault=0;
  input.forEach((v,i)=>regs[i+1]=nat(v,255));
- while(steps<budget&&!halted){
+ while(steps<budget&&!halted&&!trapped){
   const r=g.rows[pc];let e=r.yes;steps++;
   switch(r.op){
    case "constant":regs[r.dst]=r.literal;break;
@@ -48,10 +48,12 @@ function evaluate(g,input,budget=1000){
    case "branchZero":e=regs[r.a]===0?r.yes:r.no;break;
    case "emit":effects.push(regs[r.a]);break;
    case "jump":break;
-   case "halt":halted=true;continue;
+   case "call":{const arg=regs[r.a];stack.push({resume:r.no,dst:r.dst,saved:regs.slice()});regs.fill(0);regs[0]=arg;break}
+   case "ret":{if(!stack.length){trapped=true;fault=5;continue}const result=regs[r.a],frame=stack.pop();regs=frame.saved;regs[frame.dst]=result;e=frame.resume;break}
+   case "halt":if(stack.length){trapped=true;fault=5}else halted=true;continue;
   }
   const old=regs.slice();for(const [d,s] of e.phi)regs[d]=old[s];pc=e.target;
  }
- return {pc,registers:regs,memory,effects,wraps,source_steps:steps,status:halted?"halted":"live_prefix"};
+ return {pc,registers:regs,memory,effects,wraps,source_steps:steps,status:trapped?"trapped":halted?"halted":"live_prefix",...(g.rows.some(r=>r.op==="call"||r.op==="ret")?{fault,stack}: {})};
 }
 module.exports={validate,wire,evaluate,ops};
