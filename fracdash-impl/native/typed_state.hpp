@@ -41,9 +41,9 @@ struct Edge {
     std::vector<Copy> phi;
     bool operator==(const Edge&) const=default;
 };
-enum class Op { constant, add, load, store, jump, branchZero, call, ret, emit, halt };
+enum class Op { constant, add, load, store, jump, branchZero, call, ret, emit, halt, checkedAdd, loadIndexed, storeIndexed };
 enum class Status { live, halted, trapped };
-enum class Fault { none, pc, registerIndex, memoryIndex, phiDuplicate, stack, literal, opcode };
+enum class Fault { none, pc, registerIndex, memoryIndex, phiDuplicate, stack, literal, opcode, overflow };
 struct Row {
     Op op;
     std::size_t dst=0,a=0,b=0;
@@ -101,6 +101,20 @@ inline State step(const Program& p,const State& s) {
             Word w=reg(r.a),v=reg(r.b);
             const bool wrap=w.add(v);reg(r.dst)=std::move(w);
             t.wraps.push_back(wrap);edge(p,t,r.yes);break;}
+        case Op::checkedAdd:{
+            Word w=reg(r.a),v=reg(r.b);
+            if(w.add(v))throw Fault::overflow;
+            reg(r.dst)=std::move(w);edge(p,t,r.yes);break;}
+        case Op::loadIndexed:case Op::storeIndexed:{
+            const bool load=r.op==Op::loadIndexed;
+            const auto base=load?r.b:r.dst;
+            const auto& idx=reg(load?r.a:r.b);
+            unsigned i=0;for(auto d=idx.digits().digits().rbegin();d!=idx.digits().digits().rend();++d)
+                i=static_cast<unsigned>(3*static_cast<int>(i)+*d);
+            if(r.literal>256||base>t.memory.size()||r.literal>t.memory.size()-base||i>=r.literal)
+                throw Fault::memoryIndex;
+            if(load)reg(r.dst)=mem(base+i);else mem(base+i)=reg(r.a);
+            edge(p,t,r.yes);break;}
         case Op::load:reg(r.dst)=mem(r.a);edge(p,t,r.yes);break;
         case Op::store:mem(r.dst)=reg(r.a);edge(p,t,r.yes);break;
         case Op::jump:edge(p,t,r.yes);break;
