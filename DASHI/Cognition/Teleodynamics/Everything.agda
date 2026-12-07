@@ -124,3 +124,6 @@ import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
 
 -- Original native Machin Cayley terminal proof; kernel acceptance separate.
 import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
+
+-- Original Bishop finite convolution / uniform outer-cutoff certificate.
+import DASHI.Analysis.BishopMachinFiniteHornerOuterLimitExact
