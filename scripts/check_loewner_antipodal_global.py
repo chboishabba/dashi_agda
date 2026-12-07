@@ -1,4 +1,4 @@
-"""JMD/DASHI: exact stationary one/unequal-antipodal driver quotient.
+"""JMD/DASHI: exact stationary one/antipodal driver quotient.
 Classical Loewner/Koenigs and Prony identities retain attribution.
 Inputs: rational Eisenstein coordinates, positive rational weights.
 No numerical event-time comparisons in the decision.
@@ -27,7 +27,9 @@ def chart(x,axis,c):
     v=mul(x,conj(axis))
     return div(x,add(add(ONE,scale(v,c)),mul(v,v)))
 
-def reflect(x,axis):return mul(mul(axis,axis),conj(x))
+def reflect(x,axis):return scale(mul(mul(axis,axis),conj(x)),1/norm(axis))
+def axes_for(axis,c):
+    return (axis,mul(axis,(Q(1),Q(2)))) if c==0 else (axis,)
 def coarse(x):
     a,b=x; return max(a,b)-max(b,0),max(a,b)-max(a,0)
 def sector(x,eta):
@@ -72,19 +74,20 @@ def safe_sector(x,axis,c,eta):
             if order==0 and before_sign(P,r)==forbidden:return False
     return True
 
-def invisible(x,axis):
-    return x==Z or (coarse(x)==Z and cross(axis,x)==0)
+def invisible(x,axis,c):
+    return x==Z or (coarse(x)==Z and any(cross(a,x)==0 for a in axes_for(axis,c)))
 
 def equivalent(x,y,axis,c):
-    assert norm(axis)==1 and 0<abs(c)<=2
+    assert norm(axis)==1 and abs(c)<=2
     assert norm(x)<1 and norm(y)<1
     if x==y:return True
-    if invisible(x,axis) and invisible(y,axis):return True
-    if y!=reflect(x,axis):return False
-    # A nonaxis pair needs a positive observation ray on the axis line.
-    for eta in (ONE,W,power(W,2)):
-        if cross(axis,eta)==0:
-            return safe_sector(x,axis,c,eta) and safe_sector(y,axis,c,eta)
+    if invisible(x,axis,c) and invisible(y,axis,c):return True
+    # A nonaxis pair needs a positive observation ray on a symmetry line.
+    for a in axes_for(axis,c):
+        if y!=reflect(x,a):continue
+        for eta in (ONE,W,power(W,2)):
+            if cross(a,eta)==0 and safe_sector(x,axis,c,eta) and safe_sector(y,axis,c,eta):
+                return True
     return False
 
 def numerical_path(x,axis,c):
@@ -125,6 +128,18 @@ def main():
                 p=numerical_path(x,axis,cc);q=numerical_path(y,axis,cc)
                 diff=max(max(abs(a-b) for a,b in zip(u,v)) for u,v in zip(p,q))
                 if decision:assert diff<1e-8,(x,axis,cc,diff)
+                elif diff<1e-8:miss+=1
+                checked+=1
+    for axis in axes:
+        for a,x in product(axes_for(axis,Q(0)),states):
+            y=reflect(x,a)
+            decision=equivalent(x,y,axis,Q(0))
+            assert decision==equivalent(y,x,axis,Q(0))
+            n+=1;eq+=decision;ref+=not decision
+            if n%11==0:
+                p=numerical_path(x,axis,Q(0));q=numerical_path(y,axis,Q(0))
+                diff=max(max(abs(a-b) for a,b in zip(u,v)) for u,v in zip(p,q))
+                if decision:assert diff<1e-8,(x,axis,diff)
                 elif diff<1e-8:miss+=1
                 checked+=1
     assert equivalent((Q(1,4),Q(1,8)),conj((Q(1,4),Q(1,8))),ONE,Q(1))
