@@ -151,3 +151,5 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectorDataExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectionExact
 
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticOrderExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWeightPositiveExact
