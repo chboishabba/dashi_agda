@@ -40,13 +40,13 @@ function audit(source,coxeterAudit){
   }
   return {x};
  }
- let lpCalls=0,certificates=0;
+ let lpCalls=0,certificates=0;const windowReceipts=[];
  const window=v=>{const y=qv(M,v.map(x=>q(x))),cs=rows.map((a,i)=>({a,b:sub(one,gdot(vectors[i],y))}));lpCalls++;
   const s=solve(cs,4);
   if(s.bad){let a=Array(4).fill(z),b=z;for(const [i,t] of s.bad){ok(sign(t)>=0,"negative Farkas");a=a.map((v,j)=>plus(v,mul(t,cs[i].a[j])));b=plus(b,mul(t,cs[i].b))}
-   ok(a.every(v=>!sign(v))&&sign(b)<0,"invalid Farkas certificate");certificates++;return false;
+   ok(a.every(v=>!sign(v))&&sign(b)<0,"invalid Farkas certificate");certificates++;windowReceipts.push({point:v,kind:'farkas',weights:[...s.bad].map(([i,t])=>[i,t.map(String)])});return false;
   }
-  ok(cs.every(r=>sign(sub(dot(r.a,s.x),r.b))<=0),"invalid feasible certificate");certificates++;return true;
+  ok(cs.every(r=>sign(sub(dot(r.a,s.x),r.b))<=0),"invalid feasible certificate");certificates++;windowReceipts.push({point:v,kind:'feasible',coordinates:s.x.map(t=>t.map(String))});return true;
  };
  // Actual H4 lifts: paired orthogonal root reflections preserve A and G.
  const refl=r=>I.map((v,i)=>v.map((x,j)=>x-r[i]*mv(G,r)[j]));
@@ -142,21 +142,21 @@ function audit(source,coxeterAudit){
  for(const t of hull){let v=pp(t);if(rank([...internal,v])>internal.length)internal.push(v);if(internal.length===4)break}
  const coords=p=>internal.map(v=>dot(v,pp(p)));
  const hullRows=hull.map(p=>({a:coords(p),b:one}));
- let contained=0,containmentProofs=0,maxSupport=0;
+ let contained=0,containmentProofs=0,maxSupport=0;const containmentReceipts=[];
  for(const o of vorOrbits.filter(o=>!o.candidate)){
   const a=coords(o.p);
   const ordered=hullRows.map((r,i)=>({r,i,s:pDot(o.p,hull[i])})).sort((a,b)=>sign(sub(b.s,a.s)));
   const cs=ordered.map(x=>x.r);cs.push({a:a.map(neg),b:q(-1000001,0,1000000)});
   const s=solve(cs,4);ok(s.bad,"candidate hull separation unexpectedly feasible");
   const t=s.bad.get(cs.length-1);ok(t&&sign(t)>0,"target coefficient");
-  let total=z,vec=Array(4).fill(z),support=0;
-  for(const [i,w] of s.bad){if(i===cs.length-1||!sign(w))continue;const c=div(w,t);ok(sign(c)>0,"convex weight");total=plus(total,c);vec=vec.map((v,j)=>plus(v,mul(c,cs[i].a[j])));support++}
+  let total=z,vec=Array(4).fill(z),support=0;const weights=[];
+  for(const [i,w] of s.bad){if(i===cs.length-1||!sign(w))continue;const c=div(w,t);ok(sign(c)>0,"convex weight");total=plus(total,c);vec=vec.map((v,j)=>plus(v,mul(c,cs[i].a[j])));support++;weights.push({vertex:hull[ordered[i].i].slice(0,8),weight:c.map(String)})}
   ok(vec.every((v,j)=>eq(v,a[j]))&&sign(sub(total,one))<=0,"exact convex containment "+o.norm);
-  contained+=o.size;containmentProofs++;maxSupport=Math.max(maxSupport,support);
+  containmentReceipts.push({point:o.p.slice(0,8),orbit:o.size,weights,originWeight:sub(one,total).map(String)});contained+=o.size;containmentProofs++;maxSupport=Math.max(maxSupport,support);
  }
  ok(contained+exposed===19440,"exact 720 vertex hull");
 
- return {h4GroupOrder:group.length,voronoiOrbitSizes:vorOrbits.map(o=>({size:o.size,norm:o.norm,vertex:o.candidate})),exposed,contained,exposureChecks,containmentProofs,maxSupport,sourceChart:chartInt,originalInflationTwice:orig2,voronoiGenerators:vertexMap.size,voronoiInequalities:inequalities,projectedNormDistribution:norms,physicalBasis:4,pairedReflectionLifts:lifts.length,shells:{2:roots.length,4:shell4.size},accepted,orbits,lpCalls,certificates};
+ return {windowReceipts,containmentReceipts,physicalBasisVectors:basis.map(v=>v.map(t=>t.map(String))),h4SimpleRoots:simple.map(i=>small[i]),h4GroupOrder:group.length,voronoiOrbitSizes:vorOrbits.map(o=>({size:o.size,norm:o.norm,vertex:o.candidate})),exposed,contained,exposureChecks,containmentProofs,maxSupport,sourceChart:chartInt,originalInflationTwice:orig2,voronoiGenerators:vertexMap.size,voronoiInequalities:inequalities,projectedNormDistribution:norms,physicalBasis:4,pairedReflectionLifts:lifts.length,shells:{2:roots.length,4:shell4.size},accepted,orbits,lpCalls,certificates};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
