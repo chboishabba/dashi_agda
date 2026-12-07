@@ -1620,3 +1620,207 @@ kernel; actual E8 basis proof and native Fourier consumer integration.
 Retain the existing costed BIDI owners (CostedMixedConsumerClosingObservationSearchBidiExact,
 LeastCostConsumerClosingExperimentBidiExact); no replacement of the
 consumer-relative objective by maximal state recovery.
+
+
+## O. Rank-independent stationary receiver, finite switching, single-driver quotient and whole-field reference weld
+
+Checked starting heads #1582 612f661d, #1580 3a022559, #1576
+723c632e (all reported mergeable). Reused original stationary moment
+and sibling Field/meanLast/inner/point reference owners. No parallel
+E8 lattice, no replacement consumer spine.
+
+### O1. Division-free interval receiver on the actual folded geometry
+
+For symmetric m divisible by three, scale the chart by a known
+radius M>0, and scale moment k by M^(1+mk). In scaled coordinates
+w=(s+b)+b omega with s=M0>=0, b>=0, norm(w)=s²+sb+b²<=1.
+Therefore s,b are in [0,1]. Intersect s with the observed M0 interval.
+Subdivide the b interval, retaining s uncertainty in every cell.
+For box center v and half-widths ds,db, e=ds+db bounds Euclidean
+|w-v| since 1 and 1+omega have unit norm. With R>=|v|+e,
+the telescoping factorization of w^n-v^n gives
+|w^n-v^n|<=n R^(n-1)e; original ell norm <=2.
+Reject a box only on norm lower bound >1 or disjoint predicted/observed
+moment intervals. The true admissible state is never rejected.
+A bounded subdivision returns an outer union, not an exact feasible
+set; empty means inconsistency relative to the admitted model.
+Retain all nonexcluded cells at the depth budget, and only close
+the declared consumer when every retained cell meets its tolerance.
+No division by D=M0*M2-M1² and no claim that D containing zero
+proves rank one. If s uncertainty remains broad, subdivide s too
+or acquire additional evidence. For nested vanishing-error intervals
+and both coordinate widths tending to zero, compactness plus the
+exact injectivity theorem on a compact visible region s>=s_min>0
+implies candidate diameters tend to zero: otherwise separated
+survivors have distinct convergent subsequences with equal moments.
+This is not a uniform noisy recovery rate near the invisible class.
+Exact checker implements the b subdivision at fixed s interval;
+joint subdivision and consumer-specific stopping remain integration
+work. The previous N interpolation producer supplies upstream
+moment intervals; this checker uses synthetic moment intervals
+rather than pretending to run the physical observation end-to-end.
+
+### O2. Stationary ray guard: finite number of actual chamber switches
+
+For arbitrary stationary finite positive driver measure with n distinct
+unit-circle sites zeta_j, on ray z=r eta, |eta|=1, let
+c_j=eta conjugate(zeta_j), d_j(r)=1-2r Re(c_j)+r²>0 for r<1.
+The angular velocity is
+  Im q(r eta) = r P_eta(r)/prod_j d_j(r),
+  P_eta(r)=-2 sum_j b_j Im(c_j) prod_(k!=j) d_k(r).
+Degree <=2(n-1). P identically zero iff reflection about the ray's
+line preserves the driver measure (J, finite moments/Vandermonde).
+Such a ray is invariant and cannot be reached from off the ray
+at finite time by uniqueness. For every other ray, split the
+strictly decreasing radial coordinate at its at most 2(n-1)
+positive polynomial roots in (0,r_initial]. In each open radial
+band all crossings of that ray have the same nonzero orientation.
+Any two successive crossings in the band require a full 2pi
+angular variation, by continuity of the lifted angle and the
+absence of opposite-oriented crossings. At a polynomial root
+radius, the trajectory can encounter the ray at most once since
+radius strictly decreases (this includes tangencies).
+For initial R<1, stationary |Im q|<=2Br/(1-r)^2 and
+-Re q>=B(1-r)/(1+r). Thus
+  total variation(theta) <= integral_0^R 2(1+r)/(1-r)^3 dr
+                          = 2R/(1-R)^2.
+Per noninvariant ray there are at most
+  4(n-1)+1+floor(R/(pi*(1-R)^2))
+finite encounters, counting root-radius encounters and transverse
+ones, with an optional extra endpoint allowance if counting an
+initial boundary separately. The six chamber rays give a finite
+sum bound. Consequently every stationary interior orbit eventually
+has a fixed chamber, or is on an invariant ray. This pays the
+finite-switch existence cut; not yet a certified exact event
+isolation/guard-synchronization algorithm. Fixed-branch equality
+can use N5's differential ideal, but a complete arbitrary multi-
+driver quotient still requires classifying or isolating those
+actual finite guard transitions and their simultaneous events.
+
+### O3. Exact complete stationary quotient for one arbitrary unit driver
+
+For the single driver zeta, rotate into its frame v=z/zeta and use
+the actual normalized chart h(v)=v/(1+v)^2. The inverse g satisfies
+g=w(1+g)^2; its Taylor coefficient at every n>=1 is
+(1/n) binom(2n,n-1)>0. Both chart and inverse commute with
+conjugation in that frame. For two equal full histories, use O2
+to choose late fixed chambers. If both histories are eventually
+zero, the original zero-ray criterion implies they were already
+on invariant invisible rays (or origin), by uniqueness. Otherwise
+their common visible ray label holds on some late open interval.
+The scalar chamber readout in the driver frame is a nonzero real
+linear functional ell, possibly a DIFFERENT row for each state.
+Equality of the scalar histories forces equality of all
+ell(w^(k+1)), using r=e^-Bt and the positive inverse coefficients.
+
+For general linear row ell(a+b omega)=u*a+v*b,
+M_k=ell(w lambda^k), lambda=c+d omega, the exact identities are
+  D=M0*M2-M1²=-(u²+uv+v²)*norm(w)*d²,
+  M0*M3-M1*M2=trace(lambda)*D,
+  M1*M3-M2²=norm(lambda)*D.
+The new source bodies generalDet/generalTrace/generalNorm/generalRankOne
+extend the original LoewnerStationaryMomentExact directly; all
+three expanded identities independently passed SymPy.
+For this single driver lambda=w. If D!=0, recover trace and norm,
+so the two possible driver-frame w are conjugate. If D=0, the
+nonzero row and state imply w is real. On a nonzero visible history
+M0 cannot vanish then (all moments would vanish), and w=M1/M0.
+Thus equality implies actual states either equal or related by
+reflection R_zeta(z)=zeta² conjugate(z), by chart univalence and
+conjugation. This includes late leading-moment zero cases, since
+D!=0 there for nonreal w. No use of a shared late chamber row.
+
+To determine which reflected nonaxis pairs really give equal
+whole histories, examine original observer rows. For positive
+observation ray eta=omega^j, its visible sector is between the
+two neighboring negative rays (angles +/-pi/3 relative to eta).
+On its upper half the linear magnitude row has Euclidean normal
+angle -pi/6 relative to eta; on lower half +pi/6. A nonaxis
+single-driver orbit has strictly changing angle:
+  theta'=-2Br sin(theta)/(1-2r cos(theta)+r²)
+in the driver frame, so it is not contained in any fixed line
+over an open time interval. Equality C(z)=C(R_zeta z) on a
+visible open interval implies the corresponding two linear rows
+coincide after reflection. If both states occupy the same half
+sector, this would require reflection about the row normal,
+which is outside that half sector and cannot map an interior
+point of it back into itself. If they occupy opposite halves,
+the reflection axis must be the positive observation ray's line.
+Hence for a driver axis not aligned with an observation-ray line,
+the whole-history quotient is identity (including origin; no
+negative invariant ray). If aligned with the line of eta,
+the invisible class consists of origin and the negative eta ray.
+Distinct reflected states can share whole history exactly when
+their entire orbits stay in the closed visible sector of eta.
+Necessity: outside that sector nonaxis states have different
+visible labels under reflection except at the other negative
+boundary rays; continuity excludes isolated boundary exceptions
+from allowing an exterior interval. Sufficiency: the original
+observer is reflection invariant within the closed eta sector.
+The single-driver lifted angle moves monotonically toward the
+driver on its initial half-plane, so sector membership for all
+times is equivalent to initial and limiting angles belonging
+to that same closed sector (on the chosen continuous angle
+branch). Limit direction is the actual normalized chart direction
+arg(zeta h(z/zeta)). For zeta=eta this simplifies to all initial
+states in the closed eta sector; for zeta=-eta use the endpoint
+test as the orbit may leave it. Real-axis fixed states are
+singletons except the invisible class. Nonaxis states outside
+the admitted sector are singletons. This supplies the full
+one-driver arbitrary orientation quotient, with a proof written
+in the roadmap, not yet a kernel or numerical whole-history
+classifier. Arbitrary unequal MULTI-driver quotient still open.
+Classical Koenigs/Lagrange/Prony and original directional authors
+retain attribution; new consumer application JMD/DASHI.
+
+### O4. Actual full conditional-mean reference separation, sibling #1580
+
+New E8RamifiedAnchorBasisExact.agda, commit ad963fd8, directly
+consumes F.Field, F.meanLast, F.average, original point reference
+and polarization. Builds a SINGLE signed difference reference
+as the subtraction of two measure-compensated point reference
+fields. Its contrast equals f(x)-f(anchor), using structural
+innerSub and original contrastExact. The proof of separation is
+recursive: equal anchor-relative readings imply f-g is constant
+on every point of the fibre; meanDiffConstant proves its average
+is that constant; equal retained means force it zero. Original
+fieldExt then yields equality. Slice the last four trits and
+prove meanSlice via actual four meanLast operations; sliceExt
+lifts per-fibre equality to the entire field. ramifiedSeparation
+has the actual WaveLevel (suc n) and F.average types. The anchor
+self-query is identically zero and unnecessary. Exactly 80
+nonanchor real coordinates per 81-child fibre suffice. The
+rank-nullity lower bound in L remains classical proof-level,
+not a separate kernel-certified minimality theorem. The
+measure-compensated reference amplitudes are a mathematical
+choice, not an instrument energy or cost guarantee.
+No new marked-reference implementation (already in #1580).
+
+### O5. Observed current execution and remaining cut
+
+Local container ran the exact committed
+scripts/check_loewner_rank_guard_basis.py, blob
+b714e160c8d4262670001597fd0df73e9df1b41e, confirmed by fetched
+repository blob. 16 rank-free folded interval fixtures, all
+width <1/64, including exact/near rank one; 18 ray polynomial
+controls, eight invariant rays (three driver families); 13
+81-child fibre readbacks (prefix lengths 0,1,2 trits, not
+13 independent full ramified lattices). Signed energies were
+computed independently from actual shifted fields. The first
+raw interval evaluator failed a tightness assertion and then
+timed out; the final centered estimator is the executed source.
+Independent local SymPy checked all three general row Hankel
+polynomial identities. Agda/Lean/Cargo absent; no CI. New Agda
+proofs are source-written, not kernel accepted.
+
+Remaining P0: original Loewner complex primitive/inverse and
+chordal explicit global images kernel proofs; real order/norm
+and power interval proof bodies; physical moment pipeline to
+bounded receiver and declared cost/consumer stopping; exact
+multi-driver event isolation plus fixed-branch equality;
+single-driver analytic quotient kernel transport; chord
+catalogue/Fourier/median source acceptance; full E8 rank
+minimality kernel and native Fourier runtime acceptance on
+original sibling. Do not infer these from the current finite
+checks. No claim of all music/physics or general nonlinear
+observation completeness.
