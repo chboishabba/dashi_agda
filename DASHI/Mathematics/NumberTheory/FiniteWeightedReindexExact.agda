@@ -379,3 +379,53 @@ subsetSameLengthToPermutation {xs = x ∷ xs} {ys = y ∷ ys}
   Perm.trans
     (Perm.prep x (subsetSameLengthToPermutation rest tailCount tailForward))
     (Perm.↭-sym (removeAtPermutation selected))
+
+
+------------------------------------------------------------------------
+-- Multiplicity reflection: the existing weighted fold is also a
+-- complete invariant for list permutation when all singleton weights
+-- agree. Reuse occurrence removal, including repeated elements.
+indicator : ∀ {A : Set} → ((x y : A) → Dec (x ≡ y)) → A → A → Nat
+indicator eq? x y with eq? x y
+... | yes _ = 1
+... | no _ = 0
+
+indicatorSelf : ∀ {A : Set} (eq? : (x y : A) → Dec (x ≡ y)) x →
+  indicator eq? x x ≡ 1
+indicatorSelf eq? x with eq? x x
+... | yes _ = refl
+... | no apart = ⊥-elim (apart refl)
+
+countNat : ∀ {A : Set} → ((x y : A) → Dec (x ≡ y)) → A → List A → Nat
+countNat eq? x = foldNat (indicator eq? x)
+
+positiveCountMember : ∀ {A : Set} (eq? : (x y : A) → Dec (x ≡ y))
+  (x : A) (xs : List A) → countNat eq? x xs ≢ 0 → x ∈ xs
+positiveCountMember eq? x [] nonzero = ⊥-elim (nonzero refl)
+positiveCountMember eq? x (y ∷ ys) nonzero with eq? x y
+... | yes same = Any.here same
+... | no _ = Any.there (positiveCountMember eq? x ys nonzero)
+
+countComplete : ∀ {A : Set} (eq? : (x y : A) → Dec (x ≡ y))
+  (xs ys : List A) →
+  (∀ x → countNat eq? x xs ≡ countNat eq? x ys) →
+  xs Perm.↭ ys
+countComplete eq? [] [] same = Perm.refl
+countComplete eq? [] (y ∷ ys) same =
+  ⊥-elim (NatP.1+n≢0
+    (trans (sym (cong (_+ countNat eq? y ys) (indicatorSelf eq? y)))
+      (sym (same y))))
+countComplete eq? (x ∷ xs) ys same =
+  Perm.trans (Perm.prep x (countComplete eq? xs (removeAt selected) tailSame))
+    (Perm.↭-sym (removeAtPermutation selected))
+  where
+    selected : x ∈ ys
+    selected = positiveCountMember eq? x ys (λ zeroCount →
+      NatP.1+n≢0
+        (trans (sym (cong (_+ countNat eq? x xs) (indicatorSelf eq? x)))
+          (trans (same x) zeroCount)))
+
+    tailSame : ∀ z → countNat eq? z xs ≡ countNat eq? z (removeAt selected)
+    tailSame z = NatP.+-cancelˡ-≡ (indicator eq? z x)
+      (trans (same z)
+        (foldPermutationInvariant (indicator eq? z) (removeAtPermutation selected)))
