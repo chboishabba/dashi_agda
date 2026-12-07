@@ -15,6 +15,8 @@ open import Data.Product.Base using (proj₁; proj₂)
 import Real as R
 import RealProperties as RP
 import DASHI.Mathematics.Algebra.CayleyDicksonRationalComplexQuaternionExact as C
+import DASHI.Foundations.BishopMachinOriginalCayleyFormalSeriesExact as Formal
+import DASHI.Analysis.BishopMachinTwoPiPeriodFromImaginaryProductExact as Period
 import DASHI.Analysis.BishopMachinTwoPointCayleyCompositionExact as Two
 import DASHI.Analysis.BishopSetoidComplexExact as CBridge
 import DASHI.Analysis.BishopMachinRationalCayleyToOriginalComplexExact as RationalBridge
@@ -27,7 +29,7 @@ import DASHI.Foundations.BishopMachinArctanConstructionExact as Machin
 import DASHI.Physics.YangMills.YangMillsSubmissionBishopCutsetExact as Round11
 
 i : C.RationalComplex
-i = C.complex 0ℚ 1ℚ
+i = Formal.imaginaryUnit
 
 two : ℚ
 two = + 2 / 1
@@ -40,9 +42,7 @@ rotate z = C._*c_ i z
 
 -- c0=1, c1=2i, c(n+2)=i*c(n+1).
 coefficient : Nat → C.RationalComplex
-coefficient zero = C.oneC
-coefficient (suc zero) = scale two i
-coefficient (suc (suc n)) = rotate (coefficient (suc n))
+coefficient = Formal.cayleyFormalCoefficient
 
 -- Universal cleared recurrence. For c(n+1)=i*c(n),
 -- (n+2)c(n+2)+n*c(n)=2i*c(n+1), including every n>=1.
@@ -105,3 +105,12 @@ module OriginalEndpoints
     (Product.round11CosineShiftByMachinPi inputs product quarterEqual (R._+_ x Machin.bishopMachinPi))
     (RP.≃-trans (RP.-‿cong (Product.round11CosineShiftByMachinPi inputs product quarterEqual x))
       (RP.neg-involutive (Product.cosB inputs x)))
+
+  -- The original literal two-pi period owner is reused directly.
+  originalSinePeriod : (x : R.ℝ) →
+    R._≃_ (Product.sinB inputs (R._+_ x Period.twoMachinPi)) (Product.sinB inputs x)
+  originalSinePeriod = Period.round11SineTwoPiPeriod inputs product quarterEqual
+
+  originalCosinePeriod : (x : R.ℝ) →
+    R._≃_ (Product.cosB inputs (R._+_ x Period.twoMachinPi)) (Product.cosB inputs x)
+  originalCosinePeriod = Period.round11CosineTwoPiPeriod inputs product quarterEqual
