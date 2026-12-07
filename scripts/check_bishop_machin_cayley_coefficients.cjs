@@ -58,7 +58,30 @@ function audit(){
   }
  }
 
- return {coefficients:N+1,recurrence,bounds,prefixResidualChecks,finiteCompositionChecks,majorantChecks};
+ 
+ // Independent phase-stripped finite polynomial multiplication and
+ // complete support checks; arbitrary outer cutoffs, not diagonal only.
+ const addPoly=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,j)=>add(a[j]||q(0),b[j]||q(0)));
+ const mulPoly=(a,b)=>{const p=Array.from({length:a.length+b.length-1},()=>q(0));for(let i=0;i<a.length;i++)if(a[i][0])for(let j=0;j<b.length;j++)if(b[j][0])p[i+j]=add(p[i+j],mul(a[i],b[j]));return p};
+ const evalRealPoly=(a,z)=>a.reduceRight((s,x)=>plus(times(z,s),[x,q(0)]),zero);
+ let allCutoffCoefficientChecks=0,stableCoefficientChecks=0,hornerOuterChecks=0,uniformTailChecks=0;
+ for(let n=0;n<=6;n++){
+  const a=Array.from({length:2*n+1},(_,j)=>j%2?q(2,j):q(0));let p=[q(1)],b=p,f=1n;
+  for(let m=0;m<=n+3;m++){
+   if(m){p=mulPoly(p,a);f*=BigInt(m);b=addPoly(b,p.map(x=>div(x,q(f))))}
+   for(let j=0;j<b.length;j++){ok(le(q(0),b[j])&&le(b[j],q(j?2:1)),"all finite positive domination");allCutoffCoefficientChecks++}
+   for(let j=0;j<=Math.min(2*n,m);j++){ok(equal(b[j]||q(0),q(j?2:1)),"actual cutoff locality");stableCoefficientChecks++}
+   if(m>=n)for(const d of [2,5,239]){
+    const t=q(1,d),z=scale(i,t),v=evalRealPoly(a,z);let direct=one,term=one;
+    for(let k=1;k<=m;k++){term=scale(times(term,v),q(1,k));direct=plus(direct,term)}
+    const horner=evalRealPoly(b,z);
+    ok(eq(horner,direct),"exact finite evaluation homomorphism");hornerOuterChecks++;
+    const canonical=evalRealPoly([q(1),...Array(n).fill(q(2))],z),err=minus(horner,canonical),budget=mul(q(8),pow(t,n+1));
+    ok(err.every(x=>le(abs(x),budget)),"uniform outer cutoff Horner tail");uniformTailChecks+=2;
+   }
+  }
+ }
+ return {coefficients:N+1,recurrence,bounds,prefixResidualChecks,finiteCompositionChecks,majorantChecks,allCutoffCoefficientChecks,stableCoefficientChecks,hornerOuterChecks,uniformTailChecks};
 }
 if(require.main===module)console.log(JSON.stringify(audit(),null,2));
 module.exports={audit};
