@@ -9,7 +9,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using ([]; _∷_)
 open import Data.Integer using (ℤ; +_; -[1+_]; _+_; _*_)
 open import Data.Rational.Base using (_/_)
-open import Relation.Binary.PropositionalEquality using (cong)
+open import Relation.Binary.PropositionalEquality using (cong; sym)
 import Data.Fin.Base as Fin
 import DASHI.Analysis.BishopSetoidComplexExact as C
 import DASHI.Analysis.BishopRationalPolynomialEvaluationExact as A
@@ -304,3 +304,377 @@ module Native (inputs : Round11.BishopCutset) where
   spectralSourceWeld b x i =
     ≈C-trans (actCong (M.evaluate zeta S.sourceChart) (spectralIsDirect b x) i)
       (sourceDirectWeld zeta b x i)
+
+-- Literal Table-I source coordinate readback on arbitrary integral x.
+module IS where
+  open import Data.Integer.Solver using (module +-*-Solver)
+  open +-*-Solver public using (solve; con; _:+_; _:*_; _:=_)
+
+sourceInt : D.I → D.I → ℤ
+sourceInt Fin.zero Fin.zero = (-[1+ 0 ])
+sourceInt Fin.zero (Fin.suc Fin.zero) = (+ 0)
+sourceInt Fin.zero (Fin.suc (Fin.suc Fin.zero)) = (-[1+ 0 ])
+sourceInt Fin.zero (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (-[1+ 0 ])
+sourceInt Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 0)
+sourceInt Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (+ 0)
+sourceInt Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (-[1+ 0 ])
+sourceInt Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 0)
+sourceInt (Fin.suc Fin.zero) Fin.zero = (+ 1)
+sourceInt (Fin.suc Fin.zero) (Fin.suc Fin.zero) = (+ 0)
+sourceInt (Fin.suc Fin.zero) (Fin.suc (Fin.suc Fin.zero)) = (-[1+ 0 ])
+sourceInt (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (+ 1)
+sourceInt (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 0)
+sourceInt (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (+ 0)
+sourceInt (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (+ 1)
+sourceInt (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc Fin.zero)) Fin.zero = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc Fin.zero) = (+ 0)
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc Fin.zero)) = (+ 1)
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 2)
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 2)
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) Fin.zero = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc Fin.zero) = (+ 2)
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc Fin.zero)) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 2)
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (-[1+ 1 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) Fin.zero = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc Fin.zero) = (-[1+ 1 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc Fin.zero)) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) Fin.zero = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc Fin.zero) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc Fin.zero)) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (-[1+ 1 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) Fin.zero = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc Fin.zero) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc Fin.zero)) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) Fin.zero = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc Fin.zero) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc Fin.zero)) = (+ 1)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) = (+ 0)
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) = (-[1+ 0 ])
+sourceInt (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) = (+ 2)
+
+sourceEntry : ∀ z i j → M.evaluate z S.sourceChart i j ≈C T.embedZ (sourceInt i j)
+sourceEntry z Fin.zero Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z Fin.zero (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z Fin.zero (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z Fin.zero (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z Fin.zero (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc Fin.zero) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc Fin.zero) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 2)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 2)))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc Fin.zero)) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 2)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 2)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 2)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 2)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 2)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 2)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 1 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 1 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc Fin.zero))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 1 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 1 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 1 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 1 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) Fin.zero =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc Fin.zero) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc Fin.zero)) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 1)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 1)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 0)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 0)))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (-[1+ 0 ])))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (-[1+ 0 ])))
+sourceEntry z (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  ≈C-trans (addCongruent (≈C-refl (T.embedZ (+ 2)))
+    (≈C-trans (mulCongruent (≈C-refl z) (R.zeroRead z 7)) (A.mulZeroR z)))
+    (A.addZeroR (T.embedZ (+ 2)))
+
+sourceIntegerRead : ∀ x i → T.intCoeff (Source.sourceFromCyclotomic x) i ≡ T.sumZ 8 (λ j → sourceInt i j * T.intCoeff x j)
+sourceIntegerRead (E.v8 a b c d e f g h) Fin.zero =
+  let open IS in solve 8 (λ a b c d e f g h → (((((con (-[1+ 0 ])) :* ((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) := ((con (-[1+ 0 ]) :* a) :+ ((con (+ 0) :* b) :+ ((con (-[1+ 0 ]) :* c) :+ ((con (-[1+ 0 ]) :* d) :+ ((con (+ 0) :* e) :+ ((con (+ 0) :* f) :+ ((con (-[1+ 0 ]) :* g) :+ ((con (+ 0) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc Fin.zero) =
+  let open IS in solve 8 (λ a b c d e f g h → ((((((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)) :+ ((con (-[1+ 1 ])) :* (((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) := ((con (+ 1) :* a) :+ ((con (+ 0) :* b) :+ ((con (-[1+ 0 ]) :* c) :+ ((con (+ 1) :* d) :+ ((con (+ 0) :* e) :+ ((con (+ 0) :* f) :+ ((con (+ 1) :* g) :+ ((con (+ 0) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc (Fin.suc Fin.zero)) =
+  let open IS in solve 8 (λ a b c d e f g h → ((((((con (-[1+ 0 ])) :* ((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((con (+ 2)) :* (((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) := ((con (-[1+ 0 ]) :* a) :+ ((con (+ 0) :* b) :+ ((con (+ 1) :* c) :+ ((con (-[1+ 0 ]) :* d) :+ ((con (+ 2) :* e) :+ ((con (+ 0) :* f) :+ ((con (-[1+ 0 ]) :* g) :+ ((con (+ 2) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc (Fin.suc (Fin.suc Fin.zero))) =
+  let open IS in solve 8 (λ a b c d e f g h → ((((((con (-[1+ 0 ])) :* ((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((con (-[1+ 1 ])) :* ((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)))) := ((con (-[1+ 0 ]) :* a) :+ ((con (+ 2) :* b) :+ ((con (-[1+ 0 ]) :* c) :+ ((con (-[1+ 0 ]) :* d) :+ ((con (+ 2) :* e) :+ ((con (-[1+ 1 ]) :* f) :+ ((con (+ 1) :* g) :+ ((con (+ 0) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))) =
+  let open IS in solve 8 (λ a b c d e f g h → ((((((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((con (+ 2)) :* (((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) := ((con (+ 1) :* a) :+ ((con (-[1+ 1 ]) :* b) :+ ((con (+ 1) :* c) :+ ((con (-[1+ 0 ]) :* d) :+ ((con (+ 0) :* e) :+ ((con (+ 0) :* f) :+ ((con (-[1+ 0 ]) :* g) :+ ((con (+ 0) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))) =
+  let open IS in solve 8 (λ a b c d e f g h → ((((((con (-[1+ 0 ])) :* ((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) :+ ((con (+ 2)) :* (((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) := ((con (-[1+ 0 ]) :* a) :+ ((con (+ 0) :* b) :+ ((con (-[1+ 0 ]) :* c) :+ ((con (+ 1) :* d) :+ ((con (+ 0) :* e) :+ ((con (-[1+ 1 ]) :* f) :+ ((con (+ 1) :* g) :+ ((con (+ 0) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero)))))) =
+  let open IS in solve 8 (λ a b c d e f g h → ((((((con (-[1+ 0 ])) :* ((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) :+ ((con (+ 2)) :* (((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) := ((con (-[1+ 0 ]) :* a) :+ ((con (+ 0) :* b) :+ ((con (+ 1) :* c) :+ ((con (-[1+ 0 ]) :* d) :+ ((con (+ 0) :* e) :+ ((con (+ 0) :* f) :+ ((con (+ 1) :* g) :+ ((con (+ 0) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+sourceIntegerRead (E.v8 a b c d e f g h) (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc (Fin.suc Fin.zero))))))) =
+  let open IS in solve 8 (λ a b c d e f g h → (((((((con (-[1+ 0 ])) :* ((((a :+ ((con (-[1+ 0 ])) :* b)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 1 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h))) :+ ((con (-[1+ 0 ])) :* ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 1 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 1 ])) :* h)))) :+ ((((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* d)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 1 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h))) :+ ((con (-[1+ 1 ])) :* (((((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* c)) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* f)) :+ ((con (-[1+ 0 ])) :* g)) :+ ((con (-[1+ 0 ])) :* h)))) :+ ((con (+ 2)) :* ((((con (-[1+ 0 ])) :* b) :+ ((con (-[1+ 0 ])) :* e)) :+ ((con (-[1+ 0 ])) :* g)))) := ((con (-[1+ 0 ]) :* a) :+ ((con (+ 0) :* b) :+ ((con (+ 1) :* c) :+ ((con (-[1+ 0 ]) :* d) :+ ((con (+ 0) :* e) :+ ((con (+ 0) :* f) :+ ((con (-[1+ 0 ]) :* g) :+ ((con (+ 2) :* h) :+ con (+ 0)))))))))) refl a b c d e f g h
+
+literalSourceRead : ∀ z x i →
+  M.act (M.evaluate z S.sourceChart) (R.coeffVector x) i ≈C R.coeffVector (Source.sourceFromCyclotomic x) i
+literalSourceRead z x i =
+  ≈C-trans (M.sumCong 8 (λ j →
+    ≈C-trans (mulCongruent (sourceEntry z i j) (T.coeffRead x j))
+      (≈C-sym (T.embedMul (sourceInt i j) (T.intCoeff x j)))))
+    (≈C-trans (≈C-sym (T.sumEmbed 8 (λ j → sourceInt i j * T.intCoeff x j)))
+      (≈C-trans (Emb.embedOriginalComplexCongruent (cong (λ k → P.real (Read.qZ k))
+        (sym (sourceIntegerRead x i))))
+        (≈C-sym (T.coeffRead (Source.sourceFromCyclotomic x) i))))
+
+module Original (inputs : Round11.BishopCutset) where
+  module N = Native inputs
+  open N using (zeta)
+
+  actualSourceProjection : ∀ b x i →
+    M.act (M.evaluate zeta S.sourceChart) (M.inverseMap zeta (keep b (N.NRead.originalRead x))) i
+    ≈C sourceDirect zeta b (R.coeffVector (Source.sourceFromCyclotomic (Chart.fromLattice x))) i
+  actualSourceProjection b x i =
+    ≈C-trans (actCong (M.evaluate zeta S.sourceChart)
+      (λ j → mulCongruent (≈C-refl M.inv15)
+        (actCong (M.evaluate zeta D.inverse15)
+          (keepCong b (λ k → ≈C-sym (N.NRead.actualRead (Chart.fromLattice x) k))) j)) i)
+      (≈C-trans (N.spectralSourceWeld b (R.coeffVector (Chart.fromLattice x)) i)
+        (mulCongruent (≈C-refl inv10)
+          (actCong (M.evaluate zeta (sourceN b)) (literalSourceRead zeta (Chart.fromLattice x)) i)))
