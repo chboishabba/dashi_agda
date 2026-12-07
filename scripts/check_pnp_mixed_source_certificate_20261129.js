@@ -1065,10 +1065,13 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
   ck(counts[j]>0,"retained original clause");alternatives.push(a)
  }}
  function flip(v,d){if(!indexed)return;for(let [j,a] of inc[v]){B.pay(3);counts[j]+=d*a;ck(counts[j]>=0,"signed incidence");if(counts[j]===0)broken.add(j);else broken.delete(j)}}
- const stats={visited:0,forced:0,branched:0,cacheHits:0,maxActive:0,roots:0};
+ const stats={visited:0,forced:0,branched:0,cacheHits:0,maxActive:0,roots:0,maxBranchDepth:0,maxBranchProduct:"1",calls:0};
  const pop=a=>{let k=0;for(;a;a&=a-1n){B.pay(n+1);k++}return k};
- function visit(mask){
-  B.pay(n+1);let k=String(mask);
+ function visit(mask,depth=0,product=1n){
+  B.pay(n+1+product.toString(2).length);stats.calls++;
+  stats.maxBranchDepth=Math.max(stats.maxBranchDepth,depth);
+  if(product>BigInt(stats.maxBranchProduct))stats.maxBranchProduct=String(product);
+  let k=String(mask);
   if(dead.has(k)){stats.cacheHits++;return {status:"EMPTY",id:dead.get(k)}}
   if(stats.visited>=maxNodes)return {status:"UNKNOWN"};
   stats.visited++;stats.maxActive=Math.max(stats.maxActive,pop(mask));
@@ -1086,7 +1089,9 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
   ck(opts.every(v=>!(mask&bit(v))),"indexed broken demand");B.pay(1+opts.length*(n+1));
   if(opts.length===1)stats.forced++;if(opts.length>1)stats.branched++;
   let children=[];
-  for(let v of opts){B.pay(n+1);flip(v,1);let z=visit(mask|bit(v));flip(v,-1);if(z.status!=="EMPTY")return z;children.push({v,id:z.id})}
+  const nextDepth=depth+Number(opts.length>1),nextProduct=product*BigInt(Math.max(1,opts.length));
+  B.pay(1+product.toString(2).length*Math.max(1,Math.ceil(Math.log2(opts.length+1))));
+  for(let v of opts){B.pay(n+1);flip(v,1);let z=visit(mask|bit(v),nextDepth,nextProduct);flip(v,-1);if(z.status!=="EMPTY")return z;children.push({v,id:z.id})}
   const id=nodes.length;B.pay(1+children.length*(n+1));nodes.push({mask:k,clause:bad,children});dead.set(k,id);return {status:"EMPTY",id}
  }
  for(let l of Q.repair){
@@ -1126,7 +1131,7 @@ function supportDemandCampaign(){
   let B=new Work(100000000),F=source(n,seq(rnd(5*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B),x=BigInt(rnd(1<<n)),Q=productiveSource(n,F,x,B);
   if(!Q.defect)continue;
   let A=new Work(100000000),L=new Work(100000000),z=supportDemand(n,Q,x,A,4096),literal=supportDemand(n,Q,x,L,4096,false),exists=false;
-  ck(JSON.stringify(z)===JSON.stringify(literal),"indexed versus literal exact demand replay");indexedWork+=A.cap-A.left;literalWork+=L.cap-L.left;
+  ck(JSON.stringify(z)===JSON.stringify(literal),"indexed versus literal exact demand replay");ck(BigInt(z.stats.calls)<=BigInt(z.stats.roots)*BigInt(n)*BigInt(z.stats.maxBranchProduct),"branch product call envelope");indexedWork+=A.cap-A.left;literalWork+=L.cap-L.left;
   for(let y=0n;y<1n<<BigInt(n);y++){points++;exists||=valid(Q.F,y)}
   ck(z.status===(exists?"WITNESS":"EMPTY"),"demand exact productive relation");
   if(exists){witnesses++;ck(valid(Q.F,BigInt(z.witness)))}else{
@@ -1137,7 +1142,7 @@ function supportDemandCampaign(){
  }
  // Two distinct feasible supports are kept; first alternative fails.
  const F=[[1],[-1,2,3],[-2]],B=new Work(1000000),Q=productiveSource(3,F,0n,B),z=supportDemand(3,Q,0n,B);
- ck(z.status==="WITNESS"&&z.witness==="5"&&z.stats.branched>0,"alternative support");
+ ck(z.status==="WITNESS"&&z.witness==="5"&&z.stats.branched>0&&z.stats.maxBranchProduct==="2"&&z.stats.maxBranchDepth===1,"alternative support");
  ck(supportDemand(3,Q,0n,B,1).status==="UNKNOWN","node refusal");refusals++;
  // Genuine triple obstruction: all three activated, no replacement.
  const J=[[-1,-2,-3],[1],[-1,2],[-2,3]],K=productiveSource(3,J,0n,B),a=supportDemand(3,K,0n,B);
@@ -1148,7 +1153,7 @@ function supportDemandCampaign(){
   const n=4*k,F=[];
   for(let j=0;j<k;j++){let a=4*j+1;for(let i=a;i<a+3;i++)F.push([-i,i+1],[i,-i-1]);F.push([a,4*((j+1)%k)+1])}
   let z=exactProductiveAcquire(n,F,300000000,0n,"support");
-  ck(z.status==="WITNESS"&&valid(F,BigInt(z.witness))&&z.stats.maxSupportActive===4,"demand activation cohort "+JSON.stringify(z));
+  ck(z.status==="WITNESS"&&valid(F,BigInt(z.witness))&&z.stats.maxSupportActive===4&&z.stats.maxSupportBranchProduct==="1","demand activation cohort "+JSON.stringify(z));
   cohorts.push({k,n,work:z.work,stats:z.stats})
  }
  ck(exactProductiveAcquire(1,[[1]],0,0n,"support").status==="UNKNOWN","meter refusal");refusals++;
@@ -1156,7 +1161,7 @@ function supportDemandCampaign(){
 }
 
  function exactProductiveAcquire(n,input,cap,initial=0n,cube=false){
-  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...(cube==='component'?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{}),...(cube==='support'?{supportNodes:0,supportForced:0,supportBranches:0,maxSupportActive:0,supportFallbacks:0}:{})},x=initial;
+  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...(cube==='component'?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{}),...(cube==='support'?{supportNodes:0,supportForced:0,supportBranches:0,maxSupportActive:0,supportFallbacks:0,maxSupportBranchDepth:0,maxSupportBranchProduct:"1",supportCalls:0}:{})},x=initial;
   try{
    const F=source(n,input,B),V=1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0);
    for(;;){
@@ -1168,7 +1173,7 @@ function supportDemandCampaign(){
      z=componentProductive(n,Q,x,B);stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive component',work:cap-B.left,stats}}
     }else if(cube==='support'){
-     z=supportDemand(n,Q,x,B);rootedSupport=z.status==='WITNESS';stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);
+     z=supportDemand(n,Q,x,B);rootedSupport=z.status==='WITNESS';stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);stats.maxSupportBranchDepth=Math.max(stats.maxSupportBranchDepth,z.stats.maxBranchDepth);if(BigInt(z.stats.maxBranchProduct)>BigInt(stats.maxSupportBranchProduct))stats.maxSupportBranchProduct=z.stats.maxBranchProduct;stats.supportCalls+=z.stats.calls;
      if(z.status==='EMPTY'){ck(verifySupportDemand(n,Q,x,z.receipt,B),'support negative replay');stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive support',work:cap-B.left,stats}}
      if(z.status==='UNKNOWN'){stats.supportFallbacks++;z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
     }else{z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
