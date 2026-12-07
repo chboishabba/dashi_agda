@@ -19,7 +19,7 @@ import DASHI.Analysis.BishopComplexAlgebraExact as A
 import DASHI.Analysis.BishopComplexCommutativeSemiringLawsExact as L
 import DASHI.Moonshine.AbelBishopFactorialComplexRealAxisTermsExact as F
 
-open R using (0ℝ; 1ℝ; _+_; _*_; _≃_)
+open R using (0ℝ; 1ℝ; _*_; _≃_)
 open S using (Series; _≈_; _≤_; z≤; s≤; conv; add; scale; shift; nil; unit)
 open C using (BishopComplex; complex; _≈C_)
 open A using (_+C_; _*C_; zeroC; oneC; scaleC)
@@ -40,7 +40,7 @@ real = F.realAxis
 realCong : ∀ {x y} → x ≃ y → real x ≈C real y
 realCong eq = eq , ≃-refl
 
-realAdd : ∀ x y → real (x + y) ≈C real x +C real y
+realAdd : ∀ x y → real (R._+_ x y) ≈C real x +C real y
 realAdd x y = ≃-refl , ≃-symm (RP.+-identityˡ 0ℝ)
 
 realMul : ∀ x y → real (x * y) ≈C real x *C real y
