@@ -1,0 +1,18 @@
+{
+  "source": "4375e8c203bca55efd80f7b11b4b40b781d9cc60",
+  "method": "local V8 exact source, original eagerly materialized numeric archive tables",
+  "basic": {
+    "checks": 36,
+    "tiny": 20,
+    "low": 8
+  },
+  "phase": {
+    "passChecks": 66,
+    "shiftChecks": 2047
+  },
+  "projection": {
+    "checks": 65836,
+    "low": 26,
+    "abiChecks": 964694
+  }
+}
