@@ -220,4 +220,30 @@ theorem pointedMomentWeight_nonneg (w x : ℝ) (n k : ℕ)
 #print axioms pointedMomentWeight_refine
 #print axioms pointedMomentWeight_nonneg
 
+
+/-- A nonreal reciprocal-square atom has a negative real quadratic
+probe. Conjugate interpolation assigns the conjugate value to its
+partner; real polynomial interpolation and infinite tail isolation
+are separate analytic obligations. -/
+theorem nonreal_atom_negative_square_probe (a b : ℝ) (hb : b ≠ 0) :
+    ∃ u v : ℝ, a*(u*u-v*v)-2*b*u*v < 0 := by
+  by_cases ha : a < 0
+  · exact ⟨1,0,by nlinarith⟩
+  by_cases hp : 0 < a
+  · exact ⟨0,1,by nlinarith⟩
+  have hz : a=0 := le_antisymm (le_of_not_gt hp) (le_of_not_gt ha)
+  by_cases hpos : 0 < b
+  · exact ⟨1,1,by nlinarith⟩
+  · have hn : b < 0 := lt_of_le_of_ne (le_of_not_gt hpos) hb
+    exact ⟨1,-1,by nlinarith⟩
+
+theorem reciprocal_atom_square_real_part (w v : ℂ) :
+    (w*v^2).re = w.re*(v.re*v.re-v.im*v.im) -
+      2*w.im*v.re*v.im := by
+  simp only [pow_two,Complex.mul_re,Complex.mul_im]
+  ring
+
+#print axioms nonreal_atom_negative_square_probe
+#print axioms reciprocal_atom_square_real_part
+
 end Dashi.GRHEPCanonicalKernelExact
