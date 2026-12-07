@@ -28,6 +28,8 @@ For the distinct static W71 source, recover [actual momentum-source admission](h
 
 The [future-observation and field theorem §22](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) separates injective point charts from full linear field observability. On actual gravity joint constrained charts the dynamic residual must be tested on its own matched source and domains; finite observation rank cannot establish a forced range or a scalar symmetrizer. W71 momentum admission and W102 dynamic scalar/turning geometry remain distinct original targets.
 
+The actual NS resonance obstruction and P31 regularized upper Schur approximation (§§24–25 of [shared proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) distinguish chart removal from retained resonant dynamics, and upper variational control from invertible compatible range. Neither is an F8 scalar/turning inverse. Retain actual harmonic/Gauss/Israel chart and W71 Hamiltonian/Hessian independently.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [joint-reconstruction example](../ResidualDirectionalArithmeticManuscript20261206.md) shows that matching every proper marginal need not determine a joint relation, even where individual observations are exactly recoverable. This motivates retaining the correlated material/metric residual and actual constraint-preserving boundary relation in source reduction. It does not supply the nonlinear constrained inverse, Einstein–Israel matching, physical stability or work/receiver estimates on the original family.

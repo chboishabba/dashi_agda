@@ -28,6 +28,8 @@ The [centered-kernel and conditional-chain proof §§19–21](../../proofs/Portf
 
 [Future-observation theorem §22](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) separates exact linear future-kernel stabilization from its quantitative frame floor: in finite dimension d, full future kernel occurs by word length d-rank C, but a uniform inverse or cheap acquisition does not follow. The actual E8 orbit has point separation and rank232/240, eight residual dimensions. The actual Loewner decoder has compact chart error O(eta^(p/(p+1))) with opposed noisy samples, p=m symmetric or p=1 generic, not globally uniform finite-time injectivity.
 
+[Actual regularized Schur proof §25](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives finite polynomial lift with energy error <=Lambda (Lambda/(Lambda+epsilon))^(2m)||k||², without inverse epsilon in the prefactor. Removing epsilon requires the original weighted low spectral tail, not a scalar positivity claim. The actual nine-mark E8 schedule has finite frame bounds 1/3 and 7/3; adaptive three-row DFT tight at 1/3 (§26).
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.

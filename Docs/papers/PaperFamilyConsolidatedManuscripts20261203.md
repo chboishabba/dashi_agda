@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December ninth source pass
+
+[Actual resonant, Schur and phase-marked proofs §§24–27](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). Source-specific estimates, native/physical scope and original terminal quantifiers retained. Canonical Paper11 on #1548.
+
 ## 7 December eighth source pass
 
 [Future observation and actual field repair proof §§22–23](../proofs/PortfolioRelativeObservationWindowWeld20261207.md), original E8 specialist proof at 468a11a7 and canonical Paper11 #1548. Point completeness, field completeness, stable inversion, actual physical realization and resource acquisition are kept distinct. See [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).

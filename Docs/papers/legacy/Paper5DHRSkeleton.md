@@ -26,6 +26,8 @@ The actual spectator loss proof (§19 of the [shared source](../../proofs/Portfo
 
 The original moving Weyl E8 root field audit ([proof](https://github.com/chboishabba/dashi_agda/blob/468a11a71c736413a1bf2668beb91f58a8a94afd/Docs/proofs/E8FutureFieldGram20261207.md)) has all root pairs separating but eight-dimensional unsigned amplitude kernel. Faithfulness on individual labels is not faithfulness on linear morphism/field combinations. The signed lifted projector must be conjugated in the actual gauge. This does not identify a DHR category or authentic localized intertwiners.
 
+Phase-marked E8 reopening preserves actual signed gauge coefficients via the original C3 inverse, not just labels; the finite frame is not a tensor functor on a physical localized category. Six-lane Hodge cyclic trace rejection of orientation-blind excursions, tr(J[A,B])=tr([J,A]B), is a separate algebraic candidate filter, not a realized physical morphism. [Source linkage §§26–27](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
 ### Scope of inherited mathematical tools — 6 December
 
 The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.
