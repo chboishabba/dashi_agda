@@ -1251,6 +1251,54 @@ function supportCoreIndex(n,cores,B){
 
 // §81: guard-before-write fault tests and semantic exponential
 // antichain reverse family on a linear-literal-size retained CNF.
+
+// Exact existential extension projection using the ORIGINAL factorDAG.
+// First n variables are activation pins; last n are final assignment.
+// The result is a factored obstruction predicate, not an enumerated
+// frontier. Failure to finish projection is UNKNOWN.
+function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1)){
+ ck(order.length===n&&new Set(order).size===n&&order.every(v=>Number.isSafeInteger(v)&&v>=1&&v<=n),"extension elimination order");
+ const G=factorDAG(2*n,B),factors=[];
+ for(let c of H){B.pay(1+c.length);factors.push(G.any(c.map(l=>Math.sign(l)*(n+Math.abs(l)+1))))}
+ for(let i=1;i<=n;i++){B.pay(n+1);let y=n+i+1;factors.push(G.or(-(i+1),x&bit(i)?-y:y))}
+ const z=G.project(factors,order.map(v=>n+v)),root=-G.all(z.factors);
+ B.pay(2*n+1);ck((G.support[Math.abs(root)]>>BigInt(n))===0n,"only activation coordinates survive");
+ return {G,root,peak:z.peak,obstruct:mask=>G.evaluator(mask)(root),reopen:mask=>{
+  ck(!G.evaluator(mask)(root),"inhabited extension");
+  let y=G.reopen(z,mask)>>BigInt(n);
+  B.pay(1+n+H.reduce((a,c)=>a+1+c.length*(n+1),0));
+  ck(valid(H,y)&&((x^y)&mask)===mask,"original extension reopening");return y
+ }}
+}
+function supportProjectionCampaign(){
+ let seed=91471,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,queries=0,witnesses=0,dead=0,refusals=0,peak=0;
+ for(let n=1;n<=6;n++)for(let t=0;t<40;t++){
+  let B=new Work(100000000),F=source(n,seq(rnd(4*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B),x=BigInt(rnd(1<<n)),H=F.filter(c=>valid([c],x)),P=supportObstructionProjection(n,H,x,B);
+  for(let k=0n;k<1n<<BigInt(n);k++){
+   let exists=false;for(let y=0n;y<1n<<BigInt(n);y++)if(((x^y)&k)===k&&valid(H,y)){exists=true;break}
+   ck(P.obstruct(k)===!exists,"source derived obstruction projection");
+   if(exists){let y=P.reopen(k);ck(valid(H,y)&&((x^y)&k)===k);witnesses++}else dead++;queries++
+  }cases++;peak=Math.max(peak,P.peak)
+ }
+ let families=[];
+ for(let k of [1,2,3,4,5,8,16,32]){
+  let n=3*k,H=[],groups=seq(k).map(i=>[3*i+1,3*i+2,3*i+3]);
+  for(let [a,b,t] of groups)H.push([-a,t],[-b,t]);H.push(groups.map(g=>-g[2]));
+  // Local elimination of each pair before its terminal.
+  let B=new Work(100000000),P=supportObstructionProjection(n,H,0n,B),all=groups.reduce((m,g)=>m|bit(g[0]),0n),points=0;
+  ck(P.obstruct(all),"full hit");
+  for(let g of groups){let q=all&~bit(g[0]);ck(!P.obstruct(q)&&valid(H,P.reopen(q)),"source projected missing group");points++}
+  for(let j=0;j<64;j++){
+   let m=0n;for(let i=1;i<=n;i++)if(rnd(2))m|=bit(i);
+   let expected=groups.every(g=>g.some(v=>m&bit(v)));ck(P.obstruct(m)===expected,"independent factor family");
+   if(!expected)P.reopen(m);points++
+  }
+  families.push({k,n,minimalCores:String(3n**BigInt(k)),nodes:P.G.nodes.length-2-2*n,peak:P.peak,points,work:B.cap-B.left})
+ }
+ try{supportObstructionProjection(2,[[-1,2]],0n,new Work(0));ck(false,"budget")}catch(e){ck(e instanceof Refusal);refusals++}
+ return {cases,queries,witnesses,dead,peak,refusals,families}
+}
+
 function supportAntichainReverseCampaign(){
  let refusals=0,successes=0,queries=0;
  for(let cap=0;cap<240;cap++){
@@ -3522,7 +3570,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -3557,6 +3605,7 @@ if(typeof module!=="undefined"){
   else if(process.argv[2]==="--support-archive")console.log(JSON.stringify(module.exports.supportArchiveCampaign()));
   else if(process.argv[2]==="--support-core")console.log(JSON.stringify(module.exports.supportCoreCampaign()));
   else if(process.argv[2]==="--support-demand")console.log(JSON.stringify(module.exports.supportDemandCampaign()));
+  else if(process.argv[2]==="--support-projection")console.log(JSON.stringify(module.exports.supportProjectionCampaign()));
   else if(process.argv[2]==="--support-antichain-reverse")console.log(JSON.stringify(module.exports.supportAntichainReverseCampaign()));
   else if(process.argv[2]==="--support-core-index")console.log(JSON.stringify(module.exports.supportCoreIndexCampaign()));
   else if(process.argv[2]==="--component-productive")console.log(JSON.stringify(module.exports.componentProductiveCampaign()));
