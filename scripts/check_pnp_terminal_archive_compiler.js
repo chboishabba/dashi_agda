@@ -41,7 +41,7 @@ function compile(P,{symbolic=false}={}){
    case 'initEnd':return s==='U'?next(q,1):s==='_'?set('R',['seekL','init'], -1):halt(false);
    case 'seekL':return s==='L'?next(p,1):next(q,-1);
    case 'init':return next(['sub',P.init,2]);
-   case 'read':return a==='>'?halt(true):a==='0'||a==='1'?next(['sub',P.update,Number(a)]):halt(false);
+   case 'read':return a==='>'?(P.eof&&!P.eof(s)?go(-3):halt(true)):a==='0'||a==='1'?next(['sub',P.update,Number(a)]):halt(false);
    case 'sub':{
     let [v,b]=p;
     if(s==='L')return halt(false); // local program contract: one-sided
