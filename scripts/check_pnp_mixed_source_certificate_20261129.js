@@ -1053,9 +1053,18 @@ function componentProductiveCampaign(){
 // every alternative, and only expand actually broken occurrences.
 // Horn closure is classical; DASHI integration with original query and
 // source-bound negative certificate. No uniform bound on branching.
-function supportDemand(n,Q,x,B,maxNodes=4096){
+function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
  ck(Q.defect>0&&Number.isSafeInteger(maxNodes)&&maxNodes>=0,"support demand");
  const H=Q.F.slice(0,-1),roots=[],dead=new Map(),nodes=[];
+ // Reuse the signed-walk occurrence-count discipline; only changed
+ // incidences are updated, with exact rollback after every child.
+ const inc=seq(n+1).map(()=>[]),counts=new Int32Array(H.length),broken=new Set(),alternatives=[];
+ if(indexed){B.pay(1+n+H.length);for(let j=0;j<H.length;j++){
+  let c=H[j],a=[];B.pay(1+c.length*(n+1)+c.length*c.length);
+  for(let l of c){let v=Math.abs(l),t=valid([[l]],x);counts[j]+=Number(t);inc[v].push([j,t?-1:1]);if(!t&&!a.includes(v))a.push(v)}
+  ck(counts[j]>0,"retained original clause");alternatives.push(a)
+ }}
+ function flip(v,d){if(!indexed)return;for(let [j,a] of inc[v]){B.pay(3);counts[j]+=d*a;ck(counts[j]>=0,"signed incidence");if(counts[j]===0)broken.add(j);else broken.delete(j)}}
  const stats={visited:0,forced:0,branched:0,cacheHits:0,maxActive:0,roots:0};
  const pop=a=>{let k=0;for(;a;a&=a-1n){B.pay(n+1);k++}return k};
  function visit(mask){
@@ -1064,7 +1073,8 @@ function supportDemand(n,Q,x,B,maxNodes=4096){
   if(stats.visited>=maxNodes)return {status:"UNKNOWN"};
   stats.visited++;stats.maxActive=Math.max(stats.maxActive,pop(mask));
   let y=x^mask,bad=-1,opts=null;
-  for(let j=0;j<H.length;j++){
+  if(indexed){for(let j of broken){B.pay();let a=alternatives[j];if(opts===null||a.length<opts.length||a.length===opts.length&&j<bad){bad=j;opts=a}}}
+  else for(let j=0;j<H.length;j++){
    let c=H[j];B.pay(1+c.length*(n+1));if(valid([c],y))continue;
    let a=[...new Set(c.filter(l=>!valid([[l]],x)).map(l=>Math.abs(l)))];
    B.pay(1+c.length*c.length);
@@ -1073,14 +1083,15 @@ function supportDemand(n,Q,x,B,maxNodes=4096){
    if(!a.length)break
   }
   if(bad<0){B.pay(1+n+Q.F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(valid(Q.F,y),"original support reopen");return {status:"WITNESS",witness:String(y)}}
+  ck(opts.every(v=>!(mask&bit(v))),"indexed broken demand");B.pay(1+opts.length*(n+1));
   if(opts.length===1)stats.forced++;if(opts.length>1)stats.branched++;
   let children=[];
-  for(let v of opts){B.pay(n+1);let z=visit(mask|bit(v));if(z.status!=="EMPTY")return z;children.push({v,id:z.id})}
+  for(let v of opts){B.pay(n+1);flip(v,1);let z=visit(mask|bit(v));flip(v,-1);if(z.status!=="EMPTY")return z;children.push({v,id:z.id})}
   const id=nodes.length;B.pay(1+children.length*(n+1));nodes.push({mask:k,clause:bad,children});dead.set(k,id);return {status:"EMPTY",id}
  }
  for(let l of Q.repair){
   B.pay(n+1);ck(!valid([[l]],x),"initial false repair seed");
-  stats.roots++;let v=Math.abs(l),z=visit(bit(v));
+  stats.roots++;let v=Math.abs(l);flip(v,1);let z=visit(bit(v));flip(v,-1);
   if(z.status!=="EMPTY")return {...z,stats};
   roots.push({v,id:z.id})
  }
@@ -1110,11 +1121,12 @@ function verifySupportDemand(n,Q,x,P,B){
 }
 function supportDemandCampaign(){
  let seed=79531,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
- let cases=0,points=0,witnesses=0,empty=0,forced=0,branched=0,tamper=0,refusals=0;
+ let cases=0,points=0,witnesses=0,empty=0,forced=0,branched=0,tamper=0,refusals=0,indexedWork=0,literalWork=0;
  for(let n=1;n<=7;n++)for(let t=0;t<80;t++){
   let B=new Work(100000000),F=source(n,seq(rnd(5*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B),x=BigInt(rnd(1<<n)),Q=productiveSource(n,F,x,B);
   if(!Q.defect)continue;
-  let z=supportDemand(n,Q,x,B,4096),exists=false;
+  let A=new Work(100000000),L=new Work(100000000),z=supportDemand(n,Q,x,A,4096),literal=supportDemand(n,Q,x,L,4096,false),exists=false;
+  ck(JSON.stringify(z)===JSON.stringify(literal),"indexed versus literal exact demand replay");indexedWork+=A.cap-A.left;literalWork+=L.cap-L.left;
   for(let y=0n;y<1n<<BigInt(n);y++){points++;exists||=valid(Q.F,y)}
   ck(z.status===(exists?"WITNESS":"EMPTY"),"demand exact productive relation");
   if(exists){witnesses++;ck(valid(Q.F,BigInt(z.witness)))}else{
@@ -1140,7 +1152,7 @@ function supportDemandCampaign(){
   cohorts.push({k,n,work:z.work,stats:z.stats})
  }
  ck(exactProductiveAcquire(1,[[1]],0,0n,"support").status==="UNKNOWN","meter refusal");refusals++;
- return {cases,points,witnesses,empty,forced,branched,tamper,refusals,alternative:z.stats,cohorts}
+ return {cases,points,witnesses,empty,forced,branched,tamper,refusals,indexedWork,literalWork,alternative:z.stats,cohorts}
 }
 
  function exactProductiveAcquire(n,input,cap,initial=0n,cube=false){
