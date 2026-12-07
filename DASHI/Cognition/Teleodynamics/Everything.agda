@@ -94,3 +94,7 @@ import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
 
 import DASHI.Cognition.Teleodynamics.T5E8RamifiedCharacterExact
 import DASHI.Cognition.Teleodynamics.T5E8SignedRamifiedHistoryExact
+
+import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldTraceExact
+import DASHI.Cognition.Teleodynamics.T5E8OriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldRingExact
