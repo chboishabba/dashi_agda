@@ -172,6 +172,54 @@ primeSquareFibre d x y pr xb yb same with y ≤? x
 ...   | inj₁ eq = inj₁ (sym eq)
 ...   | inj₂ eq = inj₂ (trans (+-comm x y) eq)
 
+-- Reverse the ordered difference argument without a field coercion.
+squareAntipodalOrdered : ∀ d x y → y ≤ x → x + y ≡ suc d →
+  modAt d (x * x) ≡ modAt d (y * y)
+squareAntipodalOrdered d x y le sum =
+  trans (cong (modAt d) expansion)
+    (DM.[m+kn]%n≡m%n (y * y) (x ∸ y) (suc d))
+  where
+    split : (x ∸ y) + y ≡ x
+    split = m∸n+n≡m le
+    expansion : x * x ≡ y * y + (x ∸ y) * suc d
+    expansion = trans (cong (λ a → a * a) (sym split))
+      (trans (natSolve 2 (λ a b →
+        (a :+N b) :*N (a :+N b) :=N
+        b :*N b :+N a :*N ((a :+N b) :+N b))
+        refl (x ∸ y) y)
+        (cong (λ z → y * y + (x ∸ y) * z)
+          (trans (cong (_+ y) split) sum)))
+
+squareAntipodal : ∀ d x y → x + y ≡ suc d →
+  modAt d (x * x) ≡ modAt d (y * y)
+squareAntipodal d x y sum with y ≤? x
+... | yes le = squareAntipodalOrdered d x y le sum
+... | no apart = sym (squareAntipodalOrdered d y x
+  (<⇒≤ (≰⇒> apart)) (trans (+-comm y x) sum))
+
+primeSquareFibreReverse : ∀ d x y →
+  (x ≡ y) ⊎ (x + y ≡ suc d) →
+  modAt d (x * x) ≡ modAt d (y * y)
+primeSquareFibreReverse d x y (inj₁ refl) = refl
+primeSquareFibreReverse d x y (inj₂ sum) = squareAntipodal d x y sum
+
+-- On the closed lower half of an odd conductor the square map is
+-- injective: two lower representatives cannot sum to the conductor.
+halfSquareInjective : ∀ t x y → Prime.Prime (suc (2 * t)) →
+  x ≤ t → y ≤ t →
+  modAt (2 * t) (x * x) ≡ modAt (2 * t) (y * y) → x ≡ y
+halfSquareInjective t x y pr xb yb same
+  with primeSquareFibre (2 * t) x y pr
+    (≤-<-trans xb (s≤s (subst (t ≤_) (sym (cong (t +_) (*-identityˡ t))) (m≤m+n t t))))
+    (≤-<-trans yb (s≤s (subst (t ≤_) (sym (cong (t +_) (*-identityˡ t))) (m≤m+n t t)))) same
+... | inj₁ eq = eq
+... | inj₂ sum = ⊥-elim (<⇒≱ (s≤s (≤-refl {2 * t}))
+    (subst (_≤ 2 * t) sum
+      (subst (x + y ≤_) (sym double) (+-mono-≤ xb yb))))
+  where
+    double : 2 * t ≡ t + t
+    double = cong (t +_) (*-identityˡ t)
+
 -- Positive conductor decomposition. Structural parity first, then
 -- well-founded descent only on the strictly smaller even half.
 twoPower : Nat → Nat
