@@ -1226,3 +1226,67 @@ module ColouringResidual where
                    (proj₂ (proj₂ (pairSection (G.onVertex c v)))))
         (proj₂ (edgeSection (G.onVertex c u) (G.onVertex c v) (G.preservesAdj c p)))
     }
+
+
+-- §110: two boundary vertices have exactly two colour-renaming orbits.
+-- The normalizer is constructive; no search over the rest of the graph.
+module ColourBoundaryOrbit where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+  open import Data.Product using (_×_; _,_)
+  open import Relation.Binary.PropositionalEquality using (subst)
+
+  same : TriTruth → TriTruth → Bool
+  same tri-low tri-low = true
+  same tri-low tri-mid = false
+  same tri-low tri-high = false
+  same tri-mid tri-low = false
+  same tri-mid tri-mid = true
+  same tri-mid tri-high = false
+  same tri-high tri-low = false
+  same tri-high tri-mid = false
+  same tri-high tri-high = true
+
+  rep : Bool → TriTruth
+  rep true = tri-low
+  rep false = tri-mid
+
+  act : TriTruth → TriTruth → TriTruth → TriTruth
+  act a b x = F.triAdd (F.triMul a x) b
+
+  record Normalizer (x y : TriTruth) : Set where
+    constructor normalizer
+    field
+      scale offset : TriTruth
+      nonzero : scale ≡ tri-low → ⊥
+      first : act scale offset tri-low ≡ x
+      second : act scale offset (rep (same x y)) ≡ y
+
+  normalize : (x y : TriTruth) → Normalizer x y
+  normalize tri-low tri-low = normalizer tri-mid tri-low (λ ()) refl refl
+  normalize tri-low tri-mid = normalizer tri-mid tri-low (λ ()) refl refl
+  normalize tri-low tri-high = normalizer tri-high tri-low (λ ()) refl refl
+  normalize tri-mid tri-low = normalizer tri-high tri-mid (λ ()) refl refl
+  normalize tri-mid tri-mid = normalizer tri-mid tri-mid (λ ()) refl refl
+  normalize tri-mid tri-high = normalizer tri-mid tri-mid (λ ()) refl refl
+  normalize tri-high tri-low = normalizer tri-mid tri-high (λ ()) refl refl
+  normalize tri-high tri-mid = normalizer tri-high tri-high (λ ()) refl refl
+  normalize tri-high tri-high = normalizer tri-mid tri-high (λ ()) refl refl
+
+  -- Any actual colour-renaming invariant boundary predicate is completely
+  -- determined by its two representatives. Both directions are retained.
+  classify : (R : TriTruth → TriTruth → Set) →
+    (∀ a b u v → (a ≡ tri-low → ⊥) →
+      (R u v → R (act a b u) (act a b v)) ×
+      (R (act a b u) (act a b v) → R u v)) →
+    ∀ x y →
+    (R tri-low (rep (same x y)) → R x y) ×
+    (R x y → R tri-low (rep (same x y)))
+  classify R invariant x y with normalize x y
+  ... | normalizer a b nz hx hy with invariant a b tri-low (rep (same x y)) nz
+  ... | forward , backward =
+    (λ p → subst (R x) hy
+      (subst (λ t → R t (act a b (rep (same x y)))) hx (forward p))) ,
+    (λ p → backward
+      (subst (R (act a b tri-low)) (sym hy)
+        (subst (λ t → R t y) (sym hx) p)))
