@@ -1,0 +1,241 @@
+module DASHI.Geometry.SeaMeInItWholeGarmentWeldExact where
+
+open import DASHI.Core.Prelude
+import DASHI.Reasoning.TypedHyperfabricCore as H
+import DASHI.Core.CoarseFineRelativeFibreExact as F
+import DASHI.Core.ConsumerDescentMinimalObserverExact as C
+import DASHI.Computation.JacquardOperationalSemanticsExact as J
+import DASHI.Physics.Textile.JacquardPhysicalFibreBridgeExact as JP
+import DASHI.Interop.SeaMeInItBT369SphereUnwrap as Sphere
+import DASHI.Applied.Seaminit.SewableCutAtlas as Cut
+import DASHI.Geometry.AdaptiveWearableCompilerExact as W
+import Data.Fin as Fin
+
+-- A local contact section of the global fabric: body and cloth addresses
+-- have DIFFERENT types. A contact edge is an incidence, not identification.
+-- A family of these sections may have repeated body or cloth addresses.
+data Role : Set where
+  capture demand garment chart textile : Role
+
+data Interface : Set where
+  bodyAddress clothAddress : Interface
+
+data Inc : Role → Interface → Set where
+  captureBody : Inc capture bodyAddress
+  demandBody : Inc demand bodyAddress
+  garmentBody : Inc garment bodyAddress
+  garmentCloth : Inc garment clothAddress
+  chartCloth : Inc chart clothAddress
+  textileCloth : Inc textile clothAddress
+
+Site : Set → Set → Role → Set
+Site B G capture = B
+Site B G demand = B
+Site B G garment = B × G
+Site B G chart = G
+Site B G textile = G
+
+InterfaceSite : Set → Set → Interface → Set
+InterfaceSite B G bodyAddress = B
+InterfaceSite B G clothAddress = G
+
+restrictSite : ∀ {B G r e} → Inc r e → Site B G r → InterfaceSite B G e
+restrictSite captureBody b = b
+restrictSite demandBody b = b
+restrictSite garmentBody p = proj₁ p
+restrictSite garmentCloth p = proj₂ p
+restrictSite chartCloth g = g
+restrictSite textileCloth g = g
+
+contactFabric : (B G : Set) →
+  (Local : (r : Role) → Site B G r → Set) → H.TypedHyperfabric Role Interface
+contactFabric B G Local = record
+  { vertexStalk = λ r → Σ (Site B G r) (Local r)
+  ; edgeStalk = InterfaceSite B G
+  ; incidence = Inc
+  ; restrict = λ i v → restrictSite {B} {G} i (proj₁ v)
+  ; edgeProvenance = λ _ → "typed contact and material interfaces" ∷ []
+  ; edgeSalience = λ _ → 1
+  ; fabricLabel = "personal carrier / ROM / garment / chart / textile"
+  }
+
+bodyDemandAgree : ∀ {B G Local}
+  (s : H.GlobalSection (contactFabric B G Local)) →
+  proj₁ (H.vertexValue s capture) ≡ proj₁ (H.vertexValue s demand)
+bodyDemandAgree s =
+  trans (H.compatible s captureBody) (sym (H.compatible s demandBody))
+
+chartTextileAgree : ∀ {B G Local}
+  (s : H.GlobalSection (contactFabric B G Local)) →
+  proj₁ (H.vertexValue s chart) ≡ proj₁ (H.vertexValue s textile)
+chartTextileAgree s =
+  trans (H.compatible s chartCloth) (sym (H.compatible s textileCloth))
+
+atContact : ∀ {B G Local}
+  (s : H.GlobalSection (contactFabric B G Local)) →
+  Local garment (H.edgeValue s bodyAddress , H.edgeValue s clothAddress)
+atContact {Local = Local} s =
+  subst (Local garment)
+    (cong₂ _,_ (H.compatible s garmentBody) (H.compatible s garmentCloth))
+    (proj₂ (H.vertexValue s garment))
+
+-- The graph of face-corner identifications is generated only across uncut
+-- incidences of the SAME source vertex. Every path reopens that source.
+-- Runtime union/find must implement the equivalence closure, not weld
+-- arbitrary equal positions. Orientations and incidence are independent.
+data CornerPath {Corner Vertex : Set}
+  (source : Corner → Vertex) (Uncut : Corner → Corner → Set) :
+  Corner → Corner → Set where
+  stay : ∀ {a} → CornerPath source Uncut a a
+  advance : ∀ {a b c} → Uncut a b → source a ≡ source b →
+    CornerPath source Uncut b c → CornerPath source Uncut a c
+
+cornerPathPreservesSource : ∀ {Corner Vertex : Set}
+  {source : Corner → Vertex} {Uncut : Corner → Corner → Set}
+  {a b} → CornerPath source Uncut a b → source a ≡ source b
+cornerPathPreservesSource stay = refl
+cornerPathPreservesSource (advance _ eq rest) =
+  trans eq (cornerPathPreservesSource rest)
+
+-- A chart may duplicate an edge inside ONE connected component. Forgetting
+-- oriented half-edge identity loses the sewing consumer.
+data CutSide : Set where
+  sideA sideB : CutSide
+
+sourceEdge : CutSide → Nat
+sourceEdge _ = 0
+
+sideCollision : C.ConsumerNonDescentWitness sourceEdge (λ x → x)
+sideCollision = C.consumerNonDescentWitness sideA sideB refl (λ ())
+
+edgeIdNotSewingSide : C.ConsumerSufficient sourceEdge (λ x → x) → ⊥
+edgeIdNotSewingSide = C.nonDescentWitnessBlocksSufficiency sideCollision
+
+-- Exact 369 coarse/fine specialization: one parent has nine local children.
+-- This is discrete address reopening, not a claim that the spherical metric
+-- or a continuous field is determined by its cell index.
+CellAddress : Set
+CellAddress = Nat × Fin.Fin 9
+
+cellReopening : F.CoarseFineReopening CellAddress
+cellReopening = F.coarseFineReopening Nat (Fin.Fin 9)
+  proj₁ proj₂ (λ p c → p , c) (λ { (p , c) → refl })
+
+fineCellDetermined : (a b : CellAddress) →
+  proj₁ a ≡ proj₁ b → proj₂ a ≡ proj₂ b → a ≡ b
+fineCellDetermined a b = F.coarseAndRelativeFineDetermineState cellReopening
+
+-- Integer rectangle witness, equal area but different directional length.
+-- Therefore equal-area serialization cannot discharge material distortion.
+area : Nat × Nat → Nat
+area (u , v) = u * v
+
+warpLength : Nat × Nat → Nat
+warpLength = proj₁
+
+equalAreaCollision : C.ConsumerNonDescentWitness area warpLength
+equalAreaCollision = C.consumerNonDescentWitness (2 , 2) (4 , 1) refl (λ ())
+
+areaNotWarpLength : C.ConsumerSufficient area warpLength → ⊥
+areaNotWarpLength = C.nonDescentWitnessBlocksSufficiency equalAreaCollision
+
+-- Same pick count and warp-over count, different crossing order.
+-- Reuse actual Jacquard execution and its compiled word, not an analogy.
+pick : Bool → J.JacquardInstruction 1
+pick b = J.liftMask (λ _ → b)
+
+blockWeave alternatingWeave : J.JacquardProgram 1
+blockWeave = pick true ∷ pick true ∷ pick false ∷ pick false ∷ []
+alternatingWeave = pick true ∷ pick false ∷ pick true ∷ pick false ∷ []
+
+word : J.JacquardProgram 1 → List J.Crossing
+word p = J.crossingWordAt Fin.zero (J.executeProgram p)
+
+countOver : List J.Crossing → Nat
+countOver [] = 0
+countOver (J.warpOver ∷ xs) = suc (countOver xs)
+countOver (J.weftOver ∷ xs) = countOver xs
+
+change : J.Crossing → J.Crossing → Nat
+change J.warpOver J.warpOver = 0
+change J.weftOver J.weftOver = 0
+change J.warpOver J.weftOver = 1
+change J.weftOver J.warpOver = 1
+
+changesFrom : J.Crossing → List J.Crossing → Nat
+changesFrom _ [] = 0
+changesFrom a (b ∷ xs) = change a b + changesFrom b xs
+
+changes : List J.Crossing → Nat
+changes [] = 0
+changes (a ∷ xs) = changesFrom a xs
+
+sameOverCount : countOver (word blockWeave) ≡ countOver (word alternatingWeave)
+sameOverCount = refl
+
+differentTransitionCount : changes (word blockWeave) ≡
+  changes (word alternatingWeave) → ⊥
+differentTransitionCount ()
+
+compiledChangesAgree : (p : J.JacquardProgram 1) →
+  changes (J.crossingWordAt Fin.zero (J.executeSchedule (J.compile p))) ≡
+  changes (word p)
+compiledChangesAgree p = cong changes (J.compiledCrossingWordAgrees Fin.zero p)
+
+-- Physical calibration remains indexed by the same actual program;
+-- compiled topology cannot be substituted by a different lift schedule.
+compiledPhysicalTopology :
+  ∀ {Scalar n} {p : J.JacquardProgram n}
+  (a : JP.PhysicalJacquardRealisation Scalar n p) →
+  J.executeSchedule (J.compile p) ≡ JP.wovenRows a
+compiledPhysicalTopology {p = p} a =
+  trans (JP.compiledPhysicalRowsAgree p) (sym (JP.wovenRowsAreProgramExecution a))
+
+-- Whole-domain optimization over a finite declared family of INHABITED
+-- feasible designs. Costs do not buy off safety or manufacturability.
+-- The finite family must still be generated and evaluated by geometry.
+data Member {A : Set} (a : A) : List A → Set where
+  here : ∀ {xs} → Member a (a ∷ xs)
+  there : ∀ {x xs} → Member a xs → Member a (x ∷ xs)
+
+record Minimum {A : Set} (cost : A → Nat) (xs : List A) : Set where
+  constructor minimum
+  field
+    selected : A
+    selectedInFamily : Member selected xs
+    minimal : (a : A) → Member a xs → cost selected ≤ cost a
+
+chooseMinimum : ∀ {A : Set} (cost : A → Nat) (a : A) (xs : List A) →
+  Minimum cost (a ∷ xs)
+chooseMinimum cost a [] = minimum a here (λ { .a here → ≤-refl ; _ (there ()) })
+chooseMinimum cost a (b ∷ bs) with chooseMinimum cost b bs
+... | minimum c member lower with ≤-total (cost a) (cost c)
+...   | inj₁ a≤c =
+  minimum a here (λ { .a here → ≤-refl ; x (there m) → ≤-trans a≤c (lower x m) })
+...   | inj₂ c≤a =
+  minimum c (there member) (λ { .a here → c≤a ; x (there m) → lower x m })
+
+Feasible : ∀ {Design : Set} → (Design → Set) → Set
+Feasible {Design} P = Σ Design P
+
+chooseFeasible : ∀ {Design : Set} {P : Design → Set}
+  (cost : Design → Nat) (a : Feasible P) (xs : List (Feasible P)) →
+  Minimum (λ x → cost (proj₁ x)) (a ∷ xs)
+chooseFeasible cost a xs = chooseMinimum (λ x → cost (proj₁ x)) a xs
+
+-- A prohibited footprint site is a constructive obstruction independently
+-- of any objective. This is quantified over seam footprint and histories.
+SafeFootprint : ∀ {Design History Site : Set} →
+  (Design → History → Site → Set) →
+  (History → Site → Set) → Design → Set
+SafeFootprint {History = History} {Site = Site} footprint prohibited d =
+  (h : History) (p : Site) → footprint d h p → prohibited h p → ⊥
+
+riskBlocks : ∀ {Design History Site : Set}
+  {footprint : Design → History → Site → Set}
+  {prohibited : History → Site → Set} {d h p} →
+  footprint d h p → prohibited h p → SafeFootprint footprint prohibited d → ⊥
+riskBlocks {h = h} {p = p} inside risk safe = safe h p inside risk
+
+-- This source supplies finite exact welds, not the continuous fabric PDE,
+-- a complete search family, empirical calibration or global isometry.
