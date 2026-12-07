@@ -30,6 +30,8 @@ The [centered-kernel and conditional-chain proof §§19–21](../../proofs/Portf
 
 [Actual regularized Schur proof §25](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives finite polynomial lift with energy error <=Lambda (Lambda/(Lambda+epsilon))^(2m)||k||², without inverse epsilon in the prefactor. Removing epsilon requires the original weighted low spectral tail, not a scalar positivity claim. The actual nine-mark E8 schedule has finite frame bounds 1/3 and 7/3; adaptive three-row DFT tight at 1/3 (§26).
 
+P32 now removes the regulator for the actual literal raw-link upper Schur metric by conditional chord anti-concentration; see [§29](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). This does not remove neutral modes of the physical Hessian. Exact Ward reduction of separated paired score clusters to Hessian cumulants is not a clustering estimate. §28 gives bounded comparable large-gap normal-form map in original Sobolev spaces; source margins remain distinct.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.

@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December tenth source pass
+
+[Actual large-gap and paired Ward proof §§28–30](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). P32 upper inverse and narrow resonance absorption supersede old frontier at original scope. Canonical Paper11 #1548 complete synthetic positive-size receipt and explicit calibration tail. Native/physical acceptance distinguished.
+
 ## 7 December ninth source pass
 
 [Actual resonant, Schur and phase-marked proofs §§24–27](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). Source-specific estimates, native/physical scope and original terminal quantifiers retained. Canonical Paper11 on #1548.

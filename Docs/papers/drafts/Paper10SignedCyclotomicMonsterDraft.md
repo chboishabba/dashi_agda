@@ -28,6 +28,8 @@ The actual E8 selected/full unsigned moving partition audit ([proof](https://git
 
 The new [E8 marked fibre source](https://github.com/chboishabba/dashi_agda/blob/c183afce4efcc3224e90d7b253081ebd56fa84ae/Docs/proofs/E8PhaseMarkedFibre20261207.md) reopens actual phases using original C3 Fourier and known sixth-root gauge transport. Nine-mark frame bounds (§26) are for finite root coefficients, not a Lie algebra homomorphism or Monster marked action; Cartan separate. Hodge weighted trace cycle filter and RH/BSD moment donors preserve distinct arithmetic hypotheses. Authentic marked intertwiners remain.
 
+Actual [E8 ambient native first seam chart](https://github.com/chboishabba/dashi_agda/blob/a33f5d263a1711d242ac5e0b6c9f0447b1c16173/Docs/roadmaps/MayaE8JPlusOneJointAction20261207.md) routes original symplectic frequency rows to tensor Fourier, source-written; keep all-depth integer expansion and absolute phase separate. No authentic Monster marked action or proof-bearing intertwiner inferred. Hodge complementary intertwiner is a separate conditional source filter.
+
 ### Signed arithmetic prerequisites and scope
 
 Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).

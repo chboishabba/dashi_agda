@@ -30,6 +30,8 @@ The [future-observation and field theorem §22](../../proofs/PortfolioRelativeOb
 
 The actual NS resonance obstruction and P31 regularized upper Schur approximation (§§24–25 of [shared proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) distinguish chart removal from retained resonant dynamics, and upper variational control from invertible compatible range. Neither is an F8 scalar/turning inverse. Retain actual harmonic/Gauss/Israel chart and W71 Hamiltonian/Hessian independently.
 
+The [actual P32 upper metric](https://github.com/chboishabba/dashi_agda/blob/49349bb0e898fb22edc18d9c78ab92ce2c117a63/Docs/physics/YMClayTerminalLocalizedAdaptiveSchur20261207.md) shows how a positive diagnostic envelope can have a localized unregularized inverse without providing any physical lower Hessian. This is a useful negative control for the original F8 joint forced range and W71 accessible Hessian. Neither P32 nor the original NS large-gap chart supplies gravity coercivity; retain the distinct source constraints.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [joint-reconstruction example](../ResidualDirectionalArithmeticManuscript20261206.md) shows that matching every proper marginal need not determine a joint relation, even where individual observations are exactly recoverable. This motivates retaining the correlated material/metric residual and actual constraint-preserving boundary relation in source reduction. It does not supply the nonlinear constrained inverse, Einstein–Israel matching, physical stability or work/receiver estimates on the original family.

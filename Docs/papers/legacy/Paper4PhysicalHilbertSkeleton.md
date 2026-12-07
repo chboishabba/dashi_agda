@@ -28,6 +28,8 @@ The [actual thin-path spectator theorem and sharpened consumer §19](../../proof
 
 The actual [phase-marked E8 source](https://github.com/chboishabba/dashi_agda/blob/c183afce4efcc3224e90d7b253081ebd56fa84ae/Docs/proofs/E8PhaseMarkedFibre20261207.md) provides fixed nine global marks and adaptive three per fibre, completing the finite root coefficient observer without moving partitions. Gram eigenvalues (9-2s)/3,s/3,s/3 imply 1/3<=frame<=7/3, adaptive tight 1/3 (§26 of [proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)). Actual P31 conditional information upper budget and localized lift are not a physical OS/Stone reconstruction.
 
+Latest actual [E8 ambient source](https://github.com/chboishabba/dashi_agda/blob/a33f5d263a1711d242ac5e0b6c9f0447b1c16173/Docs/roadmaps/MayaE8JPlusOneJointAction20261207.md) has local tensor spectral inverses, Parseval, actual first seam chart and symplectic row routing source-written. It is a finite coefficient receiver; global history/carries, absolute phases and physical GNS/OS/Stone remain. P32 upper metric inverse is not a physical Hilbert spectral gap.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes inverse limits of finite discrete rings (profinite Stone topological algebras) from real or Hilbert norm completion. Almeida–Goulet-Ouellet–Klíma's syntactic-congruence criterion concerns Stone spaces; Stone's unitary-group theorem concerns strongly continuous one-parameter unitary groups and their self-adjoint generators. Neither implies the other. Phase histories need not converge, and finite symbolic reconstruction is not a physical positive-state GNS or strong-continuity proof.

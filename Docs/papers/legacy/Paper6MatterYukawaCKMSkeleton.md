@@ -26,6 +26,8 @@ The actual E8 field rank obstruction ([§22](../../proofs/PortfolioRelativeObser
 
 The actual phase-marked E8 root observer has a full finite coefficient frame with retained gauge phases; it does not supply calibrated physical weak eigenstates. The Hodge weighted orientation trace obstruction filters ambient candidates under actual cohomological and field-linearity assumptions, not CKM phases or physical masses. Keep actual kinetic metric and complex source separate (§§26–27 of [proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)).
 
+Actual conditional upper metric anti-concentration and free-tail projection (P32) cannot be used as physical particle kinetic or mass lower bound. Original matter mass operators, weak basis and phases must be produced; actual E8 ambient tensor phase route does not imply them. Hodge complementary intertwiner/rank20 criterion remains conditional on algebraic correspondence and generic commutant.
+
 ### Existing diagnostic calculation and its failure
 The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.
 
