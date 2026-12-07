@@ -3552,3 +3552,30 @@ on #1580 67b267ab; enumeration transport and kernel pending.
 No new acoustic/Fourier native run or sibling changes.
 Current container lacks Cargo, Agda and Lean; no CI. This
 tranche did not re-execute the complete paired-history stack.
+
+## X. Resident nested acquisition and conditioned acoustic consumer
+
+[AcousticAdaptive](../../proofs/lean/AcousticAdaptive.lean) writes
+disjoint finite projection additivity, same-frame interval intersection,
+radial norm, normal-cone direction, variational-inequality comparison,
+conditioned scalar terminal radius, inverse residual scalar lower bound
+and minimum-cost retention. The finite matrix Neumann/spectral bridge
+is the classical mathematical argument used by the native estimate;
+the new Lean file writes scalar terminal bodies, not a kernel-checked
+end-to-end finite-matrix inverse proof. Directed rounding remains unpaid.
+
+Native dashiCORE #5 383a228e adds one retained magnitude cache and
+disjoint borrowed-buffer delta queries; 6059b7ba adds coefficient/chroma
+boxes and model-mask stopping; c70db4e5 adds persistent bounded native
+revision transport; 00d547c4 checks dictionary inverse residual and uses
+strong monotonicity to tighten the enclosure, retaining the Gram-only
+fallback on singular dictionaries. 60be30eb commits the exact executed
+Python checkers and host graph regression. 240 charts, 111696 disjoint
+coefficient acquisitions, 55598 projection and optimal coefficient
+enclosures each, 8296 mask checks; 600 conditioning bounds, 200 singular
+refusals and 4828 coefficient coordinates. Nominal known-single-family
+ideal additive test: original bound 6/12 full-only and 6 unresolved;
+conditioned bound 6 at K128, 6 at K256, none unresolved, no false
+mask elimination. Not a real acoustic or two-family GPU result.
+Actual native/GLSL/kernel execution, physical calibration, timing and
+corpus evaluation remain open. No general physical or Clay closure.
