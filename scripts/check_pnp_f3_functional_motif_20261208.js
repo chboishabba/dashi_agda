@@ -3,7 +3,7 @@ function motifs(){
  const ck=(b,m)=>{if(!b)throw Error(m)},mod=x=>(x%3+3)%3;
  function compile(n,F,cap=1000000){
   ck(Number.isSafeInteger(n)&&n>=0&&Array.isArray(F)&&Number.isSafeInteger(cap)&&cap>=0,"source");
-  let v=n,rows=[],gates=[],work=0;const stop={};const pay=k=>{if(k>cap-work)throw stop;work+=k};
+  let v=n,rows=[],gates=[],source=[],work=0;const stop={};const pay=k=>{if(k>cap-work)throw stop;work+=k};
   // Expression [constant, variable, coefficient]; variable -1 is constant.
   const falseLit=l=>l>0?[1,l-1,2]:[0,-l-1,1], variable=i=>[0,i,1];
   function equation(terms,target){
@@ -20,10 +20,10 @@ function motifs(){
   try{
    pay(n+F.length+1);
    for(let C of F){ck(Array.isArray(C),"clause");pay(C.length+1);for(let l of C)ck(Number.isSafeInteger(l)&&l!==0&&Math.abs(l)<=n,"literal");
-    let e=[1,-1,0];if(C.length){e=falseLit(C[0]);for(let l of C.slice(1))e=gate(e,falseLit(l))}
+    source.push(C.slice());let e=[1,-1,0];if(C.length){e=falseLit(C[0]);for(let l of C.slice(1))e=gate(e,falseLit(l))}
     equation([[1,e]],0);
    }
-   return {status:"SYSTEM",n,variables:v,rows,gates,work}
+   return {status:"SYSTEM",n,variables:v,rows,gates,source,work}
   }catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",work}}
  }
  const value=(e,x)=>mod(e[0]+(e[1]<0?0:e[2]*x[e[1]]));
@@ -33,6 +33,10 @@ function motifs(){
   return x;
  }
  function accepts(S,x){return S.status==="SYSTEM"&&x.length===S.variables&&x.every(b=>b===0||b===1)&&S.rows.every(r=>mod(r.terms.reduce((s,[i,a])=>s+a*x[i],0))===r.target)}
+ // Independent final verification of the retained literal source.
+ function originalWitness(S,bits){
+  return Array.isArray(S.source)&&bits.length===S.n&&bits.every(b=>b===0||b===1)&&S.source.every(C=>C.some(l=>bits[Math.abs(l)-1]===Number(l>0)))
+ }
  function dense(S,cap){
   ck(S.status==="SYSTEM"&&Number.isSafeInteger(cap)&&cap>=0,"dense");
   let reserve=BigInt(S.variables)*(BigInt(S.rows.length)+1n);if(reserve>BigInt(cap))return {status:"UNKNOWN"};
@@ -86,7 +90,7 @@ function motifs(){
    let b=Number(z===0n);bits.push(b);if(b)row[m-1]=1;else N=z;H.push(row)
   }
   ck(N===1n,"unique full source");let x=lift(S,bits),y=codeLift(S,x,1);
-  ck(codeReopen(S,y).every((b,i)=>b===x[i]),"code reopen");
+  ck(codeReopen(S,y).every((b,i)=>b===x[i])&&originalWitness(S,bits),"code and original reopen");
   return result("WITNESS",{count:String(original),model:bits,word:y});
  }
  function codeCampaign(K,V,golay){
@@ -198,7 +202,7 @@ function motifs(){
   if(q.status==="UNKNOWN")return q;
   let count=BigInt(q.count);ck(count%2n===0n,"sign multiplicity");
   if(q.status==="EMPTY")return q;
-  let x=codeReopen(S,q.word),bits=x.slice(0,S.n);ck(lift(S,bits).every((v,i)=>v===x[i]),"functional reopening");
+  let x=codeReopen(S,q.word),bits=x.slice(0,S.n);ck(lift(S,bits).every((v,i)=>v===x[i])&&originalWitness(S,bits),"functional and original reopening");
   return {...q,count:String(count/2n),codeCount:q.count,model:bits}
  }
  function primalCampaign(K,V,golay){
@@ -244,7 +248,8 @@ function motifs(){
   let duplicate=fullSupportPrimal([[1,0,2,2],[0,1,1,1]],4,caps);ck(duplicate.count==="2"&&duplicate.duplicates>0,"projective duplicate");
   let independent=fullSupportPrimal([],64,caps);ck(independent.count===String(2n**64n)&&independent.components===64,"independent factorization");
   for(let k of ["cells","algebra","work"]){let z=fullSupportPrimal([[1,1,2]],3,{...caps,[k]:0});ck(z.status==="UNKNOWN","refusal "+k)}
-  return {cases,points,positive,negative,codeCases,work,algebra,merges,hits,maxComponent,comparison,Golay:G,chain,forced,interacting,contrad,duplicate,independent:{...independent,word:undefined},refusals:3,status:"PASS"}
+  let retained=[[1]],source=compile(1,retained);retained[0][0]=-1;ck(originalWitness(source,[1])&&!originalWitness(source,[0]),"immutable original inventory");
+  return {cases,points,positive,negative,codeCases,work,algebra,merges,hits,maxComponent,comparison,Golay:G,chain,forced,interacting,contrad,duplicate,independent:{...independent,word:undefined},refusals:3,sourceReadback:1,status:"PASS"}
  }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
@@ -265,6 +270,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness}
 }
 if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G)},null,2));}}
