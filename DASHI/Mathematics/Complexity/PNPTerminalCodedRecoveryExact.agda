@@ -2860,3 +2860,123 @@ boundedChainOutputMiss e j B lower bound =
           (trans (proj₁ (OriginalVerifier.verifyCompactCookBitsSound f w verified))
             (positiveChainOccurrences m))
           (bound m w ex))))
+
+
+------------------------------------------------------------------------
+-- §91: same-grade, same-occurrence, opposite consumer polarity.
+-- Explicit misses for a literal same-output collision, even if the
+-- output lengths grow without bound. No universal collision premise.
+-- Johl Brown / DASHI, agent-assisted; original verifier retained.
+------------------------------------------------------------------------
+
+polarityPin : Bool → Leaves.Source
+polarityPin b =
+  Cook.conjunction
+    (Cook.disjunction (Cook.formulaVar zero) (Cook.constant (Cook.notBool b)))
+    (Cook.disjunction (Cook.negate (Cook.formulaVar zero)) (Cook.constant b))
+
+paddedPin : Nat → Bool → Leaves.Source
+paddedPin zero b = polarityPin b
+paddedPin (suc m) b = Cook.conjunction (Cook.constant true) (paddedPin m b)
+
+private
+  paddedPinEval : ∀ m b a →
+    Cook.evaluate (paddedPin m b) a ≡ Cook.evaluate (polarityPin b) a
+  paddedPinEval zero b a = refl
+  paddedPinEval (suc m) b a = paddedPinEval m b a
+
+  pinRead : ∀ b a → Cook.evaluate (polarityPin b) a ≡ true → a zero ≡ b
+  pinRead false a h with a zero in eq
+  ... | false = refl
+  ... | true = ⊥-elim (bad h)
+    where bad : false ≡ true → ⊥
+          bad ()
+  pinRead true a h with a zero in eq
+  ... | false = ⊥-elim (bad h)
+    where bad : false ≡ true → ⊥
+          bad ()
+  ... | true = refl
+
+  paddedPinSat : ∀ m b → Cook.Satisfiable (paddedPin m b)
+  paddedPinSat m false = Cook.satisfyingAssignment (λ _ → false)
+    (paddedPinEval m false (λ _ → false))
+  paddedPinSat m true = Cook.satisfyingAssignment (λ _ → true)
+    (paddedPinEval m true (λ _ → true))
+
+  paddedPinVars : ∀ m b → K.formulaVariables (paddedPin m b) ≡ zero ∷ zero ∷ []
+  paddedPinVars zero b = refl
+  paddedPinVars (suc m) b = paddedPinVars m b
+
+  paddedPinGradeStep : ∀ m b → Leaves.grade (paddedPin (suc m) b) ≡
+    6 + Leaves.grade (paddedPin m b)
+  paddedPinGradeStep m b = refl
+
+  paddedPinLarge : ∀ m b → m ≤ Leaves.grade (paddedPin m b)
+  paddedPinLarge zero b = z≤n
+  paddedPinLarge (suc m) b rewrite paddedPinGradeStep m b =
+    s≤s (NP.≤-trans (paddedPinLarge m b)
+      (rightInSum 5 (Leaves.grade (paddedPin m b))))
+
+paddedPinSameGrade : ∀ m → Leaves.grade (paddedPin m false) ≡
+  Leaves.grade (paddedPin m true)
+paddedPinSameGrade zero = refl
+paddedPinSameGrade (suc m)
+  rewrite paddedPinGradeStep m false | paddedPinGradeStep m true |
+    paddedPinSameGrade m = refl
+
+private
+  verifiedPinValue : ∀ m b w → Leaves.verify (paddedPin m b) (just w) ≡ true →
+    K.recoverAssignment (K.pairObservations (zero ∷ zero ∷ []) w) zero ≡ b
+  verifiedPinValue m b w verified =
+    pinRead b a (trans (sym (paddedPinEval m b a))
+      (subst
+        (λ vars → Cook.evaluate (paddedPin m b)
+          (K.recoverAssignment (K.pairObservations vars w)) ≡ true)
+        (paddedPinVars m b)
+        (proj₂ (proj₂ (OriginalVerifier.verifyCompactCookBitsSound
+          (paddedPin m b) w verified)))))
+    where
+      a = K.recoverAssignment (K.pairObservations (zero ∷ zero ∷ []) w)
+
+  verifiedPinCollision : ∀ m w →
+    Leaves.verify (paddedPin m false) (just w) ≡ true →
+    Leaves.verify (paddedPin m true) (just w) ≡ true → ⊥
+  verifiedPinCollision m w left right =
+    bad (trans (sym (verifiedPinValue m false w left))
+      (verifiedPinValue m true w right))
+    where
+      bad : false ≡ true → ⊥
+      bad ()
+
+  pinMissFromOutput : ∀ e j lower b out →
+    execute e (Clock.formulaPolynomialBudget j j (paddedPin lower b))
+      (paddedPin lower b) ≡ out →
+    Leaves.verify (paddedPin lower b) out ≡ false →
+    Terminal.Miss e j j lower
+  pinMissFromOutput e j lower b out eq bad =
+    paddedPin lower b , paddedPinLarge lower b , paddedPinSat lower b ,
+      trans (cong (Leaves.verify (paddedPin lower b)) eq) bad
+
+  pinSharedOutputMiss : ∀ e j lower out →
+    execute e (Clock.formulaPolynomialBudget j j (paddedPin lower false))
+      (paddedPin lower false) ≡ out →
+    execute e (Clock.formulaPolynomialBudget j j (paddedPin lower true))
+      (paddedPin lower true) ≡ out →
+    Terminal.Miss e j j lower
+  pinSharedOutputMiss e j lower nothing left right =
+    pinMissFromOutput e j lower false nothing left refl
+  pinSharedOutputMiss e j lower (just w) left right
+    with Leaves.verify (paddedPin lower false) (just w) in lf
+  ... | false = pinMissFromOutput e j lower false (just w) left lf
+  ... | true with Leaves.verify (paddedPin lower true) (just w) in rt
+  ...   | false = pinMissFromOutput e j lower true (just w) right rt
+  ...   | true = ⊥-elim (verifiedPinCollision lower w lf rt)
+
+sameOutputPinMiss : ∀ e j lower →
+  execute e (Clock.formulaPolynomialBudget j j (paddedPin lower false))
+    (paddedPin lower false) ≡
+  execute e (Clock.formulaPolynomialBudget j j (paddedPin lower true))
+    (paddedPin lower true) →
+  Terminal.Miss e j j lower
+sameOutputPinMiss e j lower eq =
+  pinSharedOutputMiss e j lower _ refl (sym eq)
