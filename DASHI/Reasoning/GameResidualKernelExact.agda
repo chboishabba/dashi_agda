@@ -391,3 +391,66 @@ minRefines : (a b c d : GameBounds) →
   RefinesBounds (joinMinBounds a b) (joinMinBounds c d)
 minRefines a b c d (al , au) (bl , bu) =
   NP.⊓-mono-≤ al bl , NP.⊓-mono-≤ au bu
+
+
+------------------------------------------------------------------------
+-- Benson-style finite region/chain pruning: preservation of any
+-- simultaneously supported witness. A witness chain needs two distinct
+-- vital regions; all boundary chains of either witness region belong to
+-- the witness family. A pruning round must retain such a chain.
+-- The native finite incidence enumeration and greatest fixed point
+-- correspondence are separate obligations.
+goOtherRegion :
+  ∀ {Region : Set} (a b filled : Region) →
+  (a ≡ b → ⊥) → a ≡ filled → b ≡ filled → ⊥
+goOtherRegion a b filled distinct af bf = distinct (trans af (sym bf))
+
+record GoVitalPair {Chain Region : Set}
+  (Vital : Chain → Region → Set) (ActiveRegion : Region → Set)
+  (c : Chain) : Set where
+  constructor goVitalPair
+  field
+    firstRegion secondRegion : Region
+    distinctRegions : firstRegion ≡ secondRegion → ⊥
+    firstVital : Vital c firstRegion
+    secondVital : Vital c secondRegion
+    firstActive : ActiveRegion firstRegion
+    secondActive : ActiveRegion secondRegion
+
+goVitalPairTransport :
+  ∀ {Chain Region : Set} {Vital : Chain → Region → Set}
+  {A B : Region → Set} {c : Chain} →
+  (∀ r → A r → B r) → GoVitalPair Vital A c → GoVitalPair Vital B c
+goVitalPairTransport preserve (goVitalPair a b distinct va vb aa ab) =
+  goVitalPair a b distinct va vb (preserve a aa) (preserve b ab)
+
+-- A candidate region survives the boundary deletion exactly when every
+-- incident chain survives. Any closed witness subfamily therefore
+-- survives a pruning round whose input contains that family.
+goBoundaryWitnessTransport :
+  ∀ {Chain Region : Set} (Boundary : Region → Chain → Set)
+  (W A : Chain → Set) (r : Region) →
+  (∀ c → W c → A c) →
+  (∀ c → Boundary r c → W c) →
+  (∀ c → Boundary r c → A c)
+goBoundaryWitnessTransport Boundary W A r inclusion closed c incident =
+  inclusion c (closed c incident)
+
+-- For a fixed finite incidence producer, a closed supported witness is
+-- preserved by one deletion round: retain its regions via the entire
+-- boundary witness, then retain its chains via distinct vital pairs.
+-- The predicates here encode the actual deletion admission, not a count
+-- of points inside one region.
+goPruneWitness :
+  ∀ {Chain Region : Set}
+  (Boundary : Region → Chain → Set) (Vital : Chain → Region → Set)
+  (W A : Chain → Set) (R : Region → Set) →
+  (∀ c → W c → A c) →
+  (∀ r → R r → (∀ c → Boundary r c → W c)) →
+  (∀ c → W c → GoVitalPair Vital R c) →
+  (∀ c → W c → GoVitalPair Vital
+    (λ r → ∀ d → Boundary r d → A d) c)
+goPruneWitness Boundary Vital W A R inclusion closed pairs c wc =
+  goVitalPairTransport
+    (λ r rr → goBoundaryWitnessTransport Boundary W A r inclusion (closed r rr))
+    (pairs c wc)
