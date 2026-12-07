@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December fourth pass: current theorem-led bodies
+
+The numbered main-results sections and integrated TOE Section 4.5 now group results by dependency, not research date. [Prior tranches](PaperFamilySupersededPresentationTranches20261207.md) are preserved verbatim; original historical derivation records remain. [Shared proof §§12–13](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) sharpens the NS dissipation comparison to 4KE0 and gives the necessary logarithmic P23 action threshold. The TOE Markdown and LaTeX have matched theorem statements and typed decoder notation; full publication rendering, native replay and physical authority are not inferred. Paper11 remains on its original branch.
+
 ## 7 December third manuscript pass
 
 [Shared P23 weighted action and typed path proof §§10–11](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) integrated into numbered manuscript bodies and TOE Markdown/TeX. Latest actual selected CPU, periodic-pressure, prime/cube and six-lane source results integrated at inspected scope. No native/physical promotion. Paper11 canonical owner stays #1548.

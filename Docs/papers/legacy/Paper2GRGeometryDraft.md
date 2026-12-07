@@ -2,28 +2,19 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
 Finite DCHoTT and valuation-metric geometry stages connection, curvature and Einstein tensors. The separate revived continuum manuscript contains numerical neutral equilibria, finite current, fixed-count monopole and coupled quadrupole diagnostics, and a restricted accessibility obstruction. Neither establishes continuum DCHoTT equivalence or physical unification. This older draft remains the finite antecedent.
 
-The revived source-preserving manuscript separately carries W101 joint Airy and tensor energy results.
+The revived source-preserving manuscript separately carries W101–W102 joint Airy, tensor/vector energy and reduced forced results.
 
 ## Main results and proof dependencies
 
-### Finite chart versus actual source dynamics (third pass, 7 December)
-The [contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible coordinate change, admitted local square and physical evolution. The revived gravity manuscript retains W102 and its scalar/turning/forced-range obligations; a finite cube does not prove those physical estimates.
+### Original finite antecedent and separate physical source
 
-
-### W102 independent gravity receiver (7 December)
-The revived Paper2 now includes W102 localized outer flux and original vector energy/non-turning forced estimates. Preserve the original finite GR carrier and the distinct F8 source/clock; a conditional joint a priori bound is not an actual nonlinear compatible evolution. See [revived draft](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) and [relative row proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
-
-
-### Relation to the revived gravity manuscript (7 December)
-
-The finite antecedent is preserved. [Paper2 revived source-preserving Einstein–Israel manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes the [W101 original proof](https://github.com/chboishabba/dashi_agda/blob/ff4c514fa7418be332ca0cd376458b7827050c1a/Docs/proofs/EngineeredGravityF8JointAiryResonancesTensorEnergyW10120261206.md) on the actual F8 source; joint Airy-pole and tensor-energy results do not establish the finite antecedent's missing physical time evolution or static accessibility. Keep the distinct source, boundary, clock and physical acceptance contracts.
-
+The [revived source-preserving Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) consolidates W101 joint Airy poles and W102 tensor/vector energy, non-turning forced estimates and the remaining scalar/turning/joint-range obligations. The finite DCHoTT carrier is distinct from the F8 dynamic and W71 static physical sources. [Relative row and contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible rechart, exact admitted local squares, joint a priori norm estimates and full physical compatible evolution. Do not infer the latter from the former.
 
 ### Scope of inherited mathematical tools — 6 December
 

@@ -14,24 +14,9 @@ We develop a constructive carrier architecture in which observations, residuals,
 operator algebras; projection-defect decomposition; dependent type theory;
 constructive mathematics; formal methods.
 
-The relative observation theorem supplies a quantitative analytic receiver, conditional on actual source-band visibility and same-transfer bounds.
+The analytic extension gives stable relative reconstruction, same-transfer spectral exclusion, source-specific continuum defect bounds and a logarithmic action threshold; the contextual composition theorem separates endpoint equality from actual cost equality. These are conditional on their stated carriers and source estimates.
 
 ## 1. Introduction
-
-### Actual pair budget and contextual typed coherence (third pass, 7 December)
-
-On the actual P23 pair source, W=|f(x)-f(y)|²/2, r=E W and B=E[W Delta_+] give V>=r exp(-B/(2r)) by normalized weighted Jensen. A uniform B on actual collapsing low states forces r→0 when the two-ended prediction loss tends to zero; the same retained strict window and selected physical correspondence remain necessary. On the existing typed cube, finite ideal paths normalize by adjacent swaps of simultaneously enabled incomparable actions. Actual endpoint diamonds give endpoint equality; add the actual edge cost as an extra coordinate to derive cost equality exactly when each reachable cost diamond agrees. With local cost discrepancy eta the global discrepancy is bounded by n(n-1)eta/2. This does not identify intermediate histories, proof paths or the cost of finding the path. Preserve the original metric, phase, domain, action and clock, and the independent standard-machine acquisition cost. [Source proof §§10–11](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). No new physical TOE or Clay promotion.
-
-
-### Relative signed row and same-source defects (7 December, second pass)
-
-The existing NS/YM Schur owner and the [new relative-row proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) derive visibility alpha=(g-d)^2/(g^2+b^2) from the actual residual and mixed row bounds on the spectral band D<=d<g. Combined with the same-transfer window, this gives a conditional exclusion without demanding an all-residual inverse. The original NS signed critical-output defect is dominated by the actual dissipation excess, mu<=32 K E0 xi. This ties the analytic residual to the actual continuum source rather than a formal quotient alone. On matched kinetic carriers, G'=U*GU, M'=U*MU preserve generalized eigenvalues and normalized overlaps; the source map must be an actual isometry for the transported metrics. On the GR joint forced receiver an a priori complementary-row estimate does not establish surjectivity. The same-source physical net, action, domain and clock, actual row producers and universal computational cost are still independent obligations. No physical TOE promotion.
-
-
-### Relative observation and same-source spectral closure (7 December)
-
-The [relative observation window proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) connects exact indexed state reopening to its distinct analytic counterpart. A bounded linear decoder on the actual closed physical band supplies a lower frame bound; conversely that bound supplies stable reopening. The same positive transfer's additive windows give an opposing upper bound and hence a strict-margin exclusion criterion. Joint observation need not equal additive marginal visibility (the two-sign parity control). This is a conditional operator result that attaches to Paper 3 P21 and Papers 4, 7 and 8; it neither reconstructs the common physical action nor proves a universal complexity lower bound. Retain the actual physical state, clock, domain and source maps.
-
 
 The core mathematical architecture admits a direct worked example independent of the physics targets. An observation C on the three-direction Eisenstein carrier loses mixed-ray information; the additional antipodal observation recovers it exactly, x=C(x)-C(-x). The full reconstruction law uses a typed decoder on a coarse/residual pair, and only specializes to an additive defect where the carrier supports addition. The following sections identify the exact descent condition, joint compatibility and coherent depth before attaching physical consumers.
 
@@ -151,11 +136,11 @@ valuation data, \(\tau\) is the ternary coordinate, \(d\) is refinement depth,
 surface \(s\) exposes only its admitted projection:
 
 \[
-x = P_s(x) + D_s(x), \qquad
+D_s^{\rm dec}(P_s(x),R_s(x))=x, \qquad
 \rho(x,y)=\alpha^{k(x,y)},\; 0<\alpha<1.
 \]
 
-\(P_s(x)\) is the promoted component; \(D_s(x)\) is the residual defect; and
+\(P_s(x)\) is the promoted component; \(R_s(x)\) is the typed residual and \(D_s^{\rm dec}\) its decoder. Only on an additive embedded carrier is the residual written \(x-P_s(x)\); and
 \(k(x,y)\) is the first incompatible address, valuation, or prefix depth.
 Filtered operator surfaces use \(F_0 \subseteq F_1 \subseteq \cdots\),
 \(\operatorname{gr}_nF=F_n/F_{n-1}\), and descended brackets only where
@@ -717,6 +702,30 @@ residual D_s(x) records the first missing bridge for stronger claim Q.
 The intervening sections use this rule locally: each lane states its promoted
 surface, its first residual obligation, and no stronger reading unless the
 corresponding surface is inhabited.
+
+### 4.5 Quantitative reconstruction and contextual composition
+
+The exact typed decoder of Section 4.2 does not in general give stable Hilbert reconstruction. On a closed band \(L\) of an actual physical Hilbert space, take the analysis \(Af=(\sqrt{a_i}E_i f)_i\) with positive weights and orthogonal projections. If \(\|I_L-RA\|\leq\epsilon<1\) and \(\|R\|\leq K\), the triangle inequality gives
+\[
+ \sum_i a_i\|E_i f\|^2\geq (1-\epsilon)^2K^{-2}\|f\|^2.
+\]
+Conversely a positive floor gives an injective analysis with closed range and bounded inverse there, extended by the range projection. Exact joint observation does not imply visibility in separate marginals: the parity of two independent signs has zero conditional expectation given either sign.
+
+For the same positive transfer \(T\), set \(W_N(T)=I+2\sum_{j=1}^{N-1}(1-j/N)T^j\). If \(E_i W_N(T)E_i\preceq M_i E_i\), spectral calculus on \(T\geq t\) implies \(\|E_i\Pi\|^2\leq M_i/W_N(t)\). Consequently the band is excluded if
+\[
+ W_N(t)(1-\epsilon)^2>K^2\sum_i a_i M_i .
+\]
+A relative signed Schur row \(g\|q\|\leq b\|p\|+d\|f\|\), \(p=Ef,\ q=(I-E)f,\ 0\leq d<g\), yields the alternative visibility floor \((g-d)^2/(g^2+b^2)\) by orthogonal decomposition and the Euclidean triangle inequality. Only actual low-band projected rows need be estimated, not a global residual inverse. For a general joint forced operator the analogous complementary row bound is an a priori estimate, not surjectivity.
+
+The actual Yang–Mills P23 pair source gives \(r=\mathbb E W\), \(W=|f(x)-f(y)|^2/2\), \(B=\mathbb E[W\Delta_+]\), and \(V\geq r e^{-B/(2r)}\) by normalized weighted Jensen. If the same retained window forces \(r\geq A=1-M/w>v>0\) and the actual prediction gives \(V\leq v=\tanh(abm)\), then \(B\geq2A\log(A/v)\). For a collapsing band with fixed \(M<N\), bounded physical durations and \(w\to N\), this requires
+\[
+ \liminf_{m\to0}\frac{B}{\log(1/(\tau_0 m))}\geq2(1-M/N).
+\]
+Thus sublogarithmic source cost is sufficient for exclusion under the retained margin; actual Wilson bounds and selected actor identification are not supplied. On the original NS Leray sequence, the entire critical signed-output defect localizes to high/high mixed helicity. Orthogonality and fixed-mode convergence subtract the low gradient energy, giving the sharpened measure bound \(\mu\leq4KE_0\xi\) for the actual dissipation excess \(\xi\). No vanishing of \(\xi\) or unweighted continuation is asserted.
+
+For contextual composition, retain distinct state carriers on ideals of a finite partially ordered action set. Actual commuting, simultaneously enabled diamonds with both orders admitted imply endpoint equality for all linear extensions: move the first target action left across incomparable actions and induct. Augment the carrier by additive cost to obtain cost coherence on all subpaths iff each reachable cost diamond agrees. A discrepancy at most \(\eta\) per diamond gives total discrepancy at most \(n(n-1)\eta/2\). Neither proof-path equality, intermediate-history identity nor the cost of finding the path follows. Transport physical metric and operator by \(G'=U^*GU,\ M'=U^*MU\) on matched carriers, preserving generalized eigenvalues and normalized overlaps. Retain actual action, clock, phase, domain and standard-machine acquisition cost.
+
+The [source proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md), §§2–3,7,9–13, records the complete arguments and original source owners. Fusion frames (Casazza–Kutyniok), classical Schur elimination, Jensen and finite poset linear extensions are inherited mathematics; DASHI here attaches their quantitative consumers to its original residual and indexed-cube geometry. No completed physical TOE, Clay or complexity result is implied.
 
 ## 5. Mathematical Constructions as Applications
 
@@ -1597,7 +1606,7 @@ unqualified terminal theorem.
 | Residual / defect | Residual structure after projection. |
 | Obstruction | A named missing bridge, law, token, adapter, or authority value that blocks a stronger claim. |
 | Calibration | The units, constants, empirical convention, or source-coupling normalization needed for a physical claim. |
-| Projection-defect decomposition | The reading \(x=P_s(x)+D_s(x)\), where \(P_s(x)\) is the admitted projection and \(D_s(x)\) is residual structure. |
+| Projection-defect decomposition | A typed retained/residual pair with a decoder on its valid image; the additive reading \(x=P_s(x)+D_s(x)\) applies only on an additive embedded carrier. |
 | UFT | Ultrametric Floating Trie: a hierarchical refinement-address structure where shared prefixes induce ultrametric distance. |
 | `FactorVec` | Prime-lane valuation vector indexed by the tracked prime coordinate set. |
 

@@ -155,3 +155,67 @@ The [relative metric proof](../../proofs/PortfolioRelativeObservationWindowWeld2
 ### Source-correct marked intertwiners and ramified arithmetic (7 December)
 
 The [original Monster source gate #1545](https://github.com/chboishabba/dashi_agda/pull/1545) at 0051531a reports actual ATLAS C²=-I,D³=I and C^t J C=-J,D^t J D=J, so the strict-symplectic-only interface is too narrow. Preserve the alternating form scale and Heisenberg central cocycle in the simultaneous intertwiner; the bounded synthetic search is not authentic Monster-side word correspondence. The [ramified Eisenstein/Weil donor #1570](https://github.com/chboishabba/dashi_agda/pull/1570) at b3840754 gives exact oriented chart conjugacies and pairing arithmetic; [Fourier #1576](https://github.com/chboishabba/dashi_agda/pull/1576) at 723c632e gives extension/conductor detail. These compose with the original signed polarization and residual history proofs on the actual matched carrier. The remaining source requirement is the authentic marked Monster packet and same-group action, proof-bearing intertwiners and native acceptance; no classical arithmetic proxy, finite dimension or synthetic control is sufficient.
+
+## Integrated TOE — former Markdown introduction tranches
+
+### Actual pair budget and contextual typed coherence (third pass, 7 December)
+
+On the actual P23 pair source, W=|f(x)-f(y)|²/2, r=E W and B=E[W Delta_+] give V>=r exp(-B/(2r)) by normalized weighted Jensen. A uniform B on actual collapsing low states forces r→0 when the two-ended prediction loss tends to zero; the same retained strict window and selected physical correspondence remain necessary. On the existing typed cube, finite ideal paths normalize by adjacent swaps of simultaneously enabled incomparable actions. Actual endpoint diamonds give endpoint equality; add the actual edge cost as an extra coordinate to derive cost equality exactly when each reachable cost diamond agrees. With local cost discrepancy eta the global discrepancy is bounded by n(n-1)eta/2. This does not identify intermediate histories, proof paths or the cost of finding the path. Preserve the original metric, phase, domain, action and clock, and the independent standard-machine acquisition cost. [Source proof §§10–11](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). No new physical TOE or Clay promotion.
+
+
+### Relative signed row and same-source defects (7 December, second pass)
+
+The existing NS/YM Schur owner and the [new relative-row proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) derive visibility alpha=(g-d)^2/(g^2+b^2) from the actual residual and mixed row bounds on the spectral band D<=d<g. Combined with the same-transfer window, this gives a conditional exclusion without demanding an all-residual inverse. The original NS signed critical-output defect is dominated by the actual dissipation excess, mu<=32 K E0 xi. This ties the analytic residual to the actual continuum source rather than a formal quotient alone. On matched kinetic carriers, G'=U*GU, M'=U*MU preserve generalized eigenvalues and normalized overlaps; the source map must be an actual isometry for the transported metrics. On the GR joint forced receiver an a priori complementary-row estimate does not establish surjectivity. The same-source physical net, action, domain and clock, actual row producers and universal computational cost are still independent obligations. No physical TOE promotion.
+
+
+### Relative observation and same-source spectral closure (7 December)
+
+The [relative observation window proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) connects exact indexed state reopening to its distinct analytic counterpart. A bounded linear decoder on the actual closed physical band supplies a lower frame bound; conversely that bound supplies stable reopening. The same positive transfer's additive windows give an opposing upper bound and hence a strict-margin exclusion criterion. Joint observation need not equal additive marginal visibility (the two-sign parity control). This is a conditional operator result that attaches to Paper 3 P21 and Papers 4, 7 and 8; it neither reconstructs the common physical action nor proves a universal complexity lower bound. Retain the actual physical state, clock, domain and source maps.
+
+## Integrated TOE — former LaTeX introduction tranches
+
+```latex
+\subsection{Actual pair budget and contextual typed coherence (7 December)}
+On the original conditional-pair source of P23, let \(W=|f(x)-f(y)|^2/2\), \(r=\mathbb E W\), and \(B=\mathbb E[W\Delta_+]\). Normalized weighted Jensen gives
+\[
+ V\geq r\exp(-B/(2r))\qquad(r>0).
+\]
+A uniform action budget \(B\) on collapsing physical bands forces \(r\to0\) when the actual two-ended prediction loss tends to zero. The same retained strict window and selected-actor identification remain physical obligations. For a finite partially ordered action set, retain distinct carriers on ideals. Actual commuting enabled contextual diamonds imply equal endpoints along any two linear extensions: move the first action of the target extension left by adjacent incomparable swaps and induct on the remainder. Lift the state by its additive cost to see that local cost equality is also required for cost coherence on all subpaths. A local cost discrepancy at most \(\eta\) gives total discrepancy at most \(n(n-1)\eta/2\). This does not identify proof paths, intermediate histories or implementation cost. Preserve the actual metric, phase, domain, action and clock; no new physical or complexity endpoint follows. Source proof: \texttt{PortfolioRelativeObservationWindowWeld20261207.md}, Sections 10--11.
+
+\subsection{Relative signed row and same-source defects (7 December)}
+On the same spectral band \(0\le D=I-T\le d<g\), write \(p=Ef,q=(I-E)f\). The actual row bounds
+\(\langle q,Dq\rangle\ge g\|q\|^2\) and
+\(\lvert\langle q,Dp\rangle\rvert\le b\|q\|\|p\|\)
+give \(g\|q\|\le b\|p\|+d\|f\|\). Orthogonal decomposition and the Euclidean triangle inequality imply
+\[
+ \|Ef\|^2\ge \frac{(g-d)^2}{g^2+b^2}\|f\|^2.
+\]
+Combining this with the same-transfer window excludes the band when
+\(W_N(1-d)(g-d)^2>M(g^2+b^2)\).
+No global residual inverse or autonomous coarse law is required. The original Navier--Stokes critical signed-output defect is dominated by the same-flow dissipation excess, \(\mu\le 32 K E_0 \xi\), by dual Sobolev and placing the gradient on the helicity error. On matched kinetic carriers \(G'=U^*GU,M'=U^*MU\) preserve generalized eigenvalues and normalized overlaps. These conditional estimates do not supply actual physical row producers, vanishing dissipation excess, compatible forced range, common action or a standard-machine resource bound. The source proof is \texttt{PortfolioRelativeObservationWindowWeld20261207.md}; formal and physical acceptance remain separate.
+
+\subsection{Relative observation and same-source spectral closure (7 December)}
+Let \(L\) be a closed Hilbert spectral band and \(E_i\) the admitted orthogonal observation projections. For positive weights \(a_i\), set \(Af=(\sqrt{a_i}E_i f)_i\). A bounded linear decoder \(R\) satisfying \(\|I_L-RA\|\leq\epsilon<1\), \(\|R\|\leq K\) gives
+\[
+ \sum_i a_i\|E_i f\|^2\geq (1-\epsilon)^2 K^{-2}\|f\|^2.
+\]
+Conversely a positive lower bound makes the restricted analysis operator injective with closed range; its inverse composed with the range projection gives stable linear recovery. For the same positive transfer \(T\), let \(W_N(T)=I+2\sum_{j=1}^{N-1}(1-j/N)T^j\), and suppose \(E_i W_N(T) E_i\leq M_i E_i\). The spectral interval \(T\geq t\) is excluded when
+\[
+ W_N(t)(1-\epsilon)^2>K^2\sum_i a_i M_i.
+\]
+Indeed \(W_N(T)\geq W_N(t)\Pi\) gives the opposing upper bound on each \(\|E_i f\|^2\). Exact joint state reopening need not imply separate marginal visibility: the product of two independent signs has zero conditional expectation given either sign. The result is a conditional operator theorem attached to Paper 3 P21 and Papers 4, 7 and 8; it neither reconstructs a common physical action nor proves a complexity lower bound. Classical fusion-frame provenance is Casazza--Kutyniok, \emph{Frames of subspaces}, arXiv:math/0311384. The source proof is \texttt{PortfolioRelativeObservationWindowWeld20261207.md}; kernel and physical acceptance are separate.
+```
+
+## Legacy Paper 2 — former source comparison tranches
+
+### Finite chart versus actual source dynamics (third pass, 7 December)
+The [contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible coordinate change, admitted local square and physical evolution. The revived gravity manuscript retains W102 and its scalar/turning/forced-range obligations; a finite cube does not prove those physical estimates.
+
+
+### W102 independent gravity receiver (7 December)
+The revived Paper2 now includes W102 localized outer flux and original vector energy/non-turning forced estimates. Preserve the original finite GR carrier and the distinct F8 source/clock; a conditional joint a priori bound is not an actual nonlinear compatible evolution. See [revived draft](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) and [relative row proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
+
+### Relation to the revived gravity manuscript (7 December)
+
+The finite antecedent is preserved. [Paper2 revived source-preserving Einstein–Israel manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes the [W101 original proof](https://github.com/chboishabba/dashi_agda/blob/ff4c514fa7418be332ca0cd376458b7827050c1a/Docs/proofs/EngineeredGravityF8JointAiryResonancesTensorEnergyW10120261206.md) on the actual F8 source; joint Airy-pole and tensor-energy results do not establish the finite antecedent's missing physical time evolution or static accessibility. Keep the distinct source, boundary, clock and physical acceptance contracts.
