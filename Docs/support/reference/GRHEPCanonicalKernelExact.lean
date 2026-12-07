@@ -132,4 +132,67 @@ theorem primitive_paired_tsum {q : ℕ} [NeZero q]
   intro ρ
   rw [← mul_sub,canonical_difference]
 
+
+/-- Centered pair of actual reflected zeros. The center must be removed
+separately if it is a zero. For nonreal characters the reflected
+partner is on the inverse-character divisor, not necessarily the same one. -/
+theorem reflected_center_pair_exact (z r : ℂ) (hr : r ≠ 0)
+    (hm : z-r ≠ 0) (hp : z+r ≠ 0) :
+    canonicalKernel z r + canonicalKernel z (-r) = 2*z/(z^2-r^2) := by
+  have hd : z^2-r^2 ≠ 0 := by
+    rw [show z^2-r^2=(z-r)*(z+r) by ring]
+    exact mul_ne_zero hm hp
+  unfold canonicalKernel
+  rw [sub_neg_eq_add, inv_neg]
+  field_simp [hr,hm,hp,hd] <;> ring
+
+private theorem reflected_geometric_telescoping (x : ℂ) (n : ℕ) :
+    (1-x)*(∑ j ∈ Finset.range n, x^j)=1-x^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,mul_add,ih,pow_succ]
+    ring
+
+/-- Reflection-paired expansion pays two orders of the centered
+reciprocal moment per depth, with a literal signed remainder. -/
+theorem reflected_center_pair_expansion (z r : ℂ) (n : ℕ)
+    (hr : r ≠ 0) (hm : z-r ≠ 0) (hp : z+r ≠ 0) :
+    2*z/(z^2-r^2) =
+      (-2*z/r^2)*(∑ j ∈ Finset.range n, (z^2/r^2)^j) +
+      (z^2/r^2)^n*(2*z/(z^2-r^2)) := by
+  let x := z^2/r^2
+  let P := 2*z/(z^2-r^2)
+  have hd : z^2-r^2 ≠ 0 := by
+    rw [show z^2-r^2=(z-r)*(z+r) by ring]
+    exact mul_ne_zero hm hp
+  have h : (1-x)*P = -2*z/r^2 := by
+    dsimp [x,P]
+    field_simp [hr,hd] <;> ring
+  change P=(-2*z/r^2)*(∑ j ∈ Finset.range n, x^j)+x^n*P
+  calc
+    P = ((1-x)*(∑ j ∈ Finset.range n, x^j)+x^n)*P := by
+      rw [reflected_geometric_telescoping]
+      ring
+    _ = ((1-x)*P)*(∑ j ∈ Finset.range n, x^j)+x^n*P := by ring
+    _ = _ := by rw [h]
+
+theorem reflected_center_pair_remainder (z r : ℂ) (n : ℕ) (q : ℝ)
+    (hr : r ≠ 0) (hm : z-r ≠ 0) (hp : z+r ≠ 0)
+    (hq : ‖z^2/r^2‖ ≤ q^2) :
+    ‖2*z/(z^2-r^2) -
+      (-2*z/r^2)*(∑ j ∈ Finset.range n, (z^2/r^2)^j)‖ ≤
+      (q^2)^n * ‖2*z/(z^2-r^2)‖ := by
+  have h := reflected_center_pair_expansion z r n hr hm hp
+  have he : 2*z/(z^2-r^2) -
+      (-2*z/r^2)*(∑ j ∈ Finset.range n, (z^2/r^2)^j) =
+      (z^2/r^2)^n*(2*z/(z^2-r^2)) := by
+    linear_combination h
+  rw [he,norm_mul,norm_pow]
+  exact mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (norm_nonneg _) hq n) (norm_nonneg _)
+
+#print axioms reflected_center_pair_exact
+#print axioms reflected_center_pair_remainder
+
 end Dashi.GRHEPCanonicalKernelExact
