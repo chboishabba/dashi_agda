@@ -101,3 +101,6 @@ import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldRingExact
 
 -- Original Weyl/Tits lift on the native coefficient bracket; source acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8ElserSloaneSourceChartExact
+import DASHI.Analysis.BishopMachinCayleyCoefficientReceiverExact
