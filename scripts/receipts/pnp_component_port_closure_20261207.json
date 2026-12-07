@@ -1,0 +1,63 @@
+{
+  "relations": 278,
+  "bijunctive": 188,
+  "nonbinary": 90,
+  "points": 1402,
+  "random": 252,
+  "admitted": 251,
+  "refused": 1,
+  "positive": 52,
+  "negative": 199,
+  "rows": [
+    {
+      "k": 4,
+      "n": 12,
+      "old": 6813,
+      "work": 29196,
+      "lifted": 72861,
+      "localCases": 32,
+      "globalClauses": 25,
+      "closed": 4
+    },
+    {
+      "k": 8,
+      "n": 24,
+      "old": 23939,
+      "work": 101938,
+      "lifted": 271027,
+      "localCases": 64,
+      "globalClauses": 49,
+      "closed": 8
+    },
+    {
+      "k": 16,
+      "n": 48,
+      "old": 89151,
+      "work": 378126,
+      "lifted": 1043439,
+      "localCases": 128,
+      "globalClauses": 97,
+      "closed": 16
+    },
+    {
+      "k": 32,
+      "n": 96,
+      "old": 343415,
+      "work": 1453318,
+      "lifted": 4092583,
+      "localCases": 256,
+      "globalClauses": 193,
+      "closed": 32
+    },
+    {
+      "k": 64,
+      "n": 192,
+      "old": 1347303,
+      "work": 5694966,
+      "lifted": 16208151,
+      "localCases": 512,
+      "globalClauses": 385,
+      "closed": 64
+    }
+  ]
+}

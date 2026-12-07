@@ -1880,7 +1880,26 @@ function supportDemandCampaign(){
  // §92: exact local existential projection onto a cyclic port graph.
  // Classical cutset conditioning, bucket elimination and 2-SAT.
  // Original SCC/one-defect reopening owners reused. Johl Brown / DASHI.
- function componentPortBinaryAcquire(n,input,cap){
+ // Exact binary closure of the admitted local port truth relation.
+ function portBinaryClosure(width,keys,B){
+  ck(Number.isSafeInteger(width)&&width>=0&&width<=6,"local closure width");
+  const limit=1<<width,allowed=new Set(keys),P=[];
+  B.pay(1+keys.length);for(const k of allowed)ck(Number.isSafeInteger(k)&&k>=0&&k<limit);
+  if(!allowed.size)return [[]];
+  // Every rejected unary or pair assignment is an implicate of the relation.
+  for(let i=0;i<width;i++){
+   let seen=0;for(const k of allowed){B.pay();seen|=1<<((k>>i)&1)}
+   for(let a=0;a<2;a++){B.pay();if(!(seen&(1<<a)))P.push([a?-(i+1):i+1])}
+   for(let j=i+1;j<width;j++){
+    let pairs=0;for(const k of allowed){B.pay();pairs|=1<<(((k>>i)&1)+2*((k>>j)&1))}
+    for(let a=0;a<4;a++){B.pay();if(!(pairs&(1<<a)))P.push([a&1?-(i+1):i+1,a&2?-(j+1):j+1])}
+   }
+  }
+  // Verify the reverse implication on the ENTIRE bounded local table.
+  for(let k=0;k<limit;k++){B.pay(1+width+P.reduce((a,c)=>a+1+c.length,0));if(valid(P,BigInt(k))!==allowed.has(k))return null}
+  return P
+ }
+ function componentPortBinaryAcquire(n,input,cap,closure=false){
   let B=new Work(cap),stats={width:0,components:0,maxScope:0,localCases:0,globalClauses:0,exhausted:false,reason:null};
   const unknown=reason=>{stats.reason=reason;return {status:"UNKNOWN",work:cap-B.left,stats}};
   try{
@@ -1902,15 +1921,21 @@ function supportDemandCampaign(){
    stats.components=blocks.size;
    for(const G of blocks.values()){
     G.V=[...G.vars].sort((a,b)=>a-b);G.S=[...G.ports].sort((a,b)=>a-b);
-    stats.maxScope=Math.max(stats.maxScope,G.S.length);if(G.S.length>2)return unknown("local-port-width");
+    stats.maxScope=Math.max(stats.maxScope,G.S.length);if(G.S.length>(closure?6:2))return unknown("local-port-width");
     const ids=new Map(G.V.map((v,i)=>[v,i+1]));B.pay(1+G.V.length*G.V.length+G.S.length);
     for(let key=0;key<1<<G.S.length;key++){
      let pins=new Map(G.S.map((v,i)=>[v,Boolean(key>>i&1)])),R=[];
      for(const c of G.F){B.pay(1+c.length*(n+1));if(c.some(l=>pins.has(Math.abs(l))&&pins.get(Math.abs(l))===(l>0)))continue;
       let d=c.filter(l=>!pins.has(Math.abs(l))).map(l=>Math.sign(l)*ids.get(Math.abs(l)));ck(d.length<=2&&d.every(Number.isSafeInteger));R.push(d)}
      let I=implicationChart(G.V.length,R,B);stats.localCases++;
-     if(I.bad)P.push(G.S.map((v,i)=>(key>>i&1?-1:1)*pi.get(v)));
+     if(I.bad){if(!closure||G.S.length<=2)P.push(G.S.map((v,i)=>(key>>i&1?-1:1)*pi.get(v)));}
      else{ck(I.binary);B.pay(1+G.V.length+R.reduce((a,c)=>a+1+c.length,0));ck(valid(R,I.x));G.table.set(key,I.x)}
+    }
+    if(closure&&G.S.length>2){
+     const Q=portBinaryClosure(G.S.length,[...G.table.keys()],B);
+     if(Q===null)return unknown("non-binary-port-relation");
+     stats.closedScopes=(stats.closedScopes??0)+1;
+     for(const c of Q){B.pay(1+c.length*(n+1));P.push(c.map(l=>Math.sign(l)*pi.get(G.S[Math.abs(l)-1])))}
     }
    }
    stats.globalClauses=P.length;const I=implicationChart(ports.length,P,B);
@@ -1925,6 +1950,38 @@ function supportDemandCampaign(){
    B.pay(1+n+input.reduce((v,c)=>v+1+c.length*(n+1),0));ck(valid(input,y),"original component-port witness");
    return {status:"WITNESS",witness:String(y),work:cap-B.left,stats}
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return unknown("cap");throw e}
+ }
+ function componentPortClosureCampaign(){
+  let relations=0,bijunctive=0,nonbinary=0,points=0;
+  for(let w=0;w<=3;w++)for(let mask=0;mask<1<<(1<<w);mask++){
+   let K=seq(1<<w).filter(k=>mask>>k&1),B=new Work(1000000),P=portBinaryClosure(w,K,B),S=new Set(K);
+   let majorityClosed=K.every(a=>K.every(b=>K.every(c=>S.has((a&b)|(a&c)|(b&c)))));
+   ck((P!==null)===majorityClosed,"exact binary relation characterization");
+   if(P!==null){bijunctive++;for(let k=0;k<1<<w;k++){ck(valid(P,BigInt(k))===S.has(k));points++}}else nonbinary++;
+   relations++;
+  }
+  let rows=[];
+  for(let k of [4,8,16,32,64]){
+   let n=3*k,F=[[1]];
+   for(let i=1;i<=k;i++){let a=k+2*i-1,b=a+1;for(let p of [i,i%k+1,(i+1)%k+1])F.push([-p,a,b],[-p,a,-b],[p,-a,b],[p,-a,-b])}
+   let old=componentPortBinaryAcquire(n,F,10000000),z=componentPortBinaryAcquire(n,F,10000000,true),bad=componentPortBinaryAcquire(n,F.concat([[-2]]),10000000,true);
+   ck(old.status==="UNKNOWN"&&old.stats.reason==="local-port-width","old scope refusal");
+   ck(z.status==="WITNESS"&&valid(F,BigInt(z.witness))&&z.stats.closedScopes===k,"triple port cycle");
+   ck(bad.status==="UNKNOWN"&&bad.stats.exhausted,"triple port conflict");
+   let l=oneDefectProjected(n,F,100000000,"component-port-closure");
+   ck(l.status==="WITNESS"&&valid(F,BigInt(l.originalWitness)),"original lifted triple port");
+   rows.push({k,n,old:old.work,work:z.work,lifted:l.work,localCases:z.stats.localCases,globalClauses:z.stats.globalClauses,closed:z.stats.closedScopes});
+  }
+  let seed=127369,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n;
+  let random=0,admitted=0,refused=0,positive=0,negative=0;
+  for(let n=1;n<=7;n++)for(let t=0;t<36;t++){
+   let F=seq(rnd(5*n+1)).map(()=>seq(rnd(4)).map(()=>(rnd(2)?1:-1)*(1+rnd(n)))),z=componentPortBinaryAcquire(n,F,10000000,true),exists=false;
+   for(let y=0n;y<1n<<BigInt(n);y++)exists||=valid(F,y);
+   if(z.status==="WITNESS"){ck(exists&&valid(F,BigInt(z.witness)));positive++;admitted++}
+   else if(z.stats.exhausted){ck(!exists);negative++;admitted++}else refused++;
+   ck(componentPortBinaryAcquire(n,F,1,true).status==="UNKNOWN");random++;
+  }
+  return {relations,bijunctive,nonbinary,points,random,admitted,refused,positive,negative,rows}
  }
  function componentPortBinaryCampaign(){
   let seed=92369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},cases=0,admitted=0,positive=0,negative=0,wide=0,points=0,refusals=0,rows=[];
@@ -3531,6 +3588,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==="component-port-closure")return componentPortBinaryAcquire(n,input,cap,true);
  if(mode==="component-port-binary")return componentPortBinaryAcquire(n,input,cap);
  if(mode==="strong-binary-backdoor")return strongBinaryAcquire(n,input,cap);
  if(mode==='cube-support-archive-indexed')return exactProductiveAcquire(n,input,cap,0n,'support-archive-indexed');
@@ -4008,7 +4066,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {componentPortBinaryAcquire,componentPortBinaryCampaign,strongBinaryAcquire,strongBinaryCampaign,adaptiveProjectionRaceCampaign,oneDefectProjected,oneDefectProjectedCampaign,packedSeedCampaign,adaptiveProductiveCampaign,adaptiveProductive,projectedProductiveCampaign,supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {portBinaryClosure,componentPortClosureCampaign,componentPortBinaryAcquire,componentPortBinaryCampaign,strongBinaryAcquire,strongBinaryCampaign,adaptiveProjectionRaceCampaign,oneDefectProjected,oneDefectProjectedCampaign,packedSeedCampaign,adaptiveProductiveCampaign,adaptiveProductive,projectedProductiveCampaign,supportProjectionCampaign,supportObstructionProjection,supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
