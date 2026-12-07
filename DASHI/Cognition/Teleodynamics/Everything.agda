@@ -95,3 +95,5 @@ import DASHI.Cognition.Teleodynamics.E8AmbientOriginalChartExact
 import DASHI.Cognition.Teleodynamics.E8CyclotomicWaveEvolutionExact
 
 import DASHI.Cognition.Teleodynamics.E8BishopSpectralPhaseExact
+
+import DASHI.Cognition.Teleodynamics.E8SignedReferenceQueryExact
