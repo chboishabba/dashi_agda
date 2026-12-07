@@ -434,3 +434,74 @@ module RepairActions {Axis : Set}
     Cook.evaluate f (repair is x) ≡ Cook.evaluate f (repair js x)
   originalConsumerEndpoint {is} {js} p f x =
     evaluatePointwise f (repair is x) (repair js x) (repairPointwise p x)
+
+
+------------------------------------------------------------------------
+-- Functional private extension: original signed literals are Boolean
+-- values. All valid private choices are forced; no private fibre mass.
+-- Classical definitional extension; DASHI/Johl Brown application to
+-- the original greedy port selector. No polynomial SAT claim.
+------------------------------------------------------------------------
+module FunctionalPort where
+  pNot : Bool → Bool
+  pNot false = true
+  pNot true = false
+
+  pOr : Bool → Bool → Bool
+  pOr false y = y
+  pOr true y = true
+
+  pAnd : Bool → Bool → Bool
+  pAnd false y = false
+  pAnd true y = y
+
+  clause : Bool → Bool → Bool → Bool
+  clause a b c = pOr a (pOr b c)
+
+  split : Bool → Bool → Bool → Bool → Bool
+  split a b c u =
+    pAnd (pOr a u)
+      (pAnd (pOr (pNot a) (pNot u))
+        (pOr b (pOr c (pNot u))))
+
+  lift-exact : ∀ a b c → split a b c (pNot a) ≡ clause a b c
+  lift-exact false false false = refl
+  lift-exact false false true = refl
+  lift-exact false true false = refl
+  lift-exact false true true = refl
+  lift-exact true false false = refl
+  lift-exact true false true = refl
+  lift-exact true true false = refl
+  lift-exact true true true = refl
+
+  forced : ∀ a b c u → split a b c u ≡ true → u ≡ pNot a
+  forced false b c false ()
+  forced false b c true h = refl
+  forced true b c false h = refl
+  forced true b c true ()
+
+  reverse : ∀ a b c u → split a b c u ≡ true → clause a b c ≡ true
+  reverse a b c u h rewrite forced a b c u h | lift-exact a b c = h
+
+  -- Pointwise family transport: no function extensionality postulate.
+  family-forced : ∀ {I : Set} (a b c u : I → Bool) →
+    (∀ i → split (a i) (b i) (c i) (u i) ≡ true) →
+    (∀ i → u i ≡ pNot (a i))
+  family-forced a b c u h i = forced (a i) (b i) (c i) (u i) (h i)
+
+  pad : Bool → Bool → Bool → Bool
+  pad p r s = pAnd (pOr p (pOr r s)) (pAnd r (pNot s))
+
+  pad-lift : ∀ p → pad p true false ≡ true
+  pad-lift false = refl
+  pad-lift true = refl
+
+  pad-forced : ∀ p r s → pad p r s ≡ true → (r ≡ true) × (s ≡ false)
+  pad-forced false false false ()
+  pad-forced false false true ()
+  pad-forced false true false h = refl , refl
+  pad-forced false true true ()
+  pad-forced true false false ()
+  pad-forced true false true ()
+  pad-forced true true false h = refl , refl
+  pad-forced true true true ()
