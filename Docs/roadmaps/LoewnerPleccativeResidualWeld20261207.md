@@ -3579,3 +3579,25 @@ conditioned bound 6 at K128, 6 at K256, none unresolved, no false
 mask elimination. Not a real acoustic or two-family GPU result.
 Actual native/GLSL/kernel execution, physical calibration, timing and
 corpus evaluation remain open. No general physical or Clay closure.
+
+## Acoustic P9. Shared-score decision geometry and execution gate
+
+[AcousticDecision](../../proofs/lean/AcousticDecision.lean) supplies
+the literal binary score identity, common favourable corner inequality
+for every competitor, finite-sum transport and exact existential
+characterization over the rectangular occupancy box; scalar strong
+convexity objective gap by square completion. No claim that every box
+point is realizable by physical chroma. Kernel acceptance pending.
+Native dashiCORE #5 ee8f9e25 cancels shared score terms, tightens
+the occupancy ratio and objective gap, adds consumer-sensitive costed
+scheduling with uniform default. 64e1739d retains exact executed
+Python controls: 3000 boxes, 12000 sampled winner retentions, 204
+exact templates, 302783 -> 67817 distinct alternatives; 600 objective
+controls/200 singular refusals. Both nominal dictionary families
+compete on 12 ideal additive fixtures, all resolve: width 63894
+paired entries/193 queries, costed 64528/62, uniform 69168/42.
+At proxy charge256, uniform wins narrowly against costed, so no
+unmeasured speed claim. 8ab69803 supplies matched physical acceptance
+and optional native-host revision gate, source only. Actual GPU,
+native and kernel execution, rounding, physical calibration and corpus
+acceptance remain unpaid. No general acoustic or Clay closure.
