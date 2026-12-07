@@ -18,11 +18,16 @@ cp -- "$build/BUILD_SHA256SUMS" "$out/build-manifest"
 cp -- "$build/host-test.sha256" "$out/host-test.sha256"
 cp -- "$build/upstream-revision" "$out/upstream-revision"
 cp -- "$build/host.patch" "$out/host.patch"
+if [[ -f "$build/export-hook-sha256" && -f "$build/instrumented-oracle-blob" ]]; then
+    cp -- "$build/export-hook-sha256" "$build/instrumented-oracle-blob" "$out/"
+fi
 printf '%s\n' "$name" > "$out/host-test-name"
 rc=0
 HF_BLAZE_FIXTURE_FILE="$out/fixture.rs" timeout --kill-after=5s 90s "$test_bin" "$name" --exact --nocapture --test-threads=1 2>&1 | tee "$out/test.log" || rc=$?
 printf '%s\n' "$rc" > "$out/exit-status"
 [[ $rc == 0 ]] || exit "$rc"
 node "$here/extract_runtime_blaze.js" "$out/test.log" "$out/fixture.rs" "$out/records"
-(cd "$out"; sha256sum fixture.rs build-manifest host-test.sha256 upstream-revision host.patch host-test-name test.log exit-status records/manifest.json records/runtime-receipt.json > SHA256SUMS)
+(cd "$out"; files=(fixture.rs build-manifest host-test.sha256 upstream-revision host.patch host-test-name test.log exit-status records/manifest.json records/runtime-receipt.json)
+if [[ -f export-hook-sha256 ]]; then files+=(export-hook-sha256 instrumented-oracle-blob); fi
+sha256sum "${files[@]}" > SHA256SUMS)
 echo "Captured runtime source: $out/records/runtime-receipt.json (not a native execution receipt)"
