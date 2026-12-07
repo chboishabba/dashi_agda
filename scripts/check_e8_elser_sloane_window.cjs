@@ -111,7 +111,52 @@ function audit(source,coxeterAudit){
  }}ok(vertexMap.size-start===count,"source Table II count")}
  ok(vertexMap.size===19440,"literal projected Voronoi hull generators");
 
- return {sourceChart:chartInt,originalInflationTwice:orig2,voronoiGenerators:vertexMap.size,voronoiInequalities:inequalities,projectedNormDistribution:norms,physicalBasis:4,pairedReflectionLifts:lifts.length,shells:{2:roots.length,4:shell4.size},accepted,orbits,lpCalls,certificates};
+ 
+ // The four paired simple reflections give the literal H4 action.
+ const ip=(x,y)=>{const h=metric(x,y),k=metric(x,mv(A,y));return [3*h+k,h+k]};
+ const is=(i,j,p)=>equal(ip(small[i],small[j]),p);
+ let simple;
+ outer:for(let i=0;i<120;i++)for(let j=0;j<120;j++)if(is(i,j,[-1,-1]))for(let k=0;k<120;k++)if(is(j,k,[-2,0])&&is(i,k,[0,0]))for(let l=0;l<120;l++)if(is(k,l,[-2,0])&&is(i,l,[0,0])&&is(j,l,[0,0])){simple=[i,j,k,l];break outer}
+ ok(simple,"H4 simple chain");
+ const group=[I],gseen=new Set([key(I.flat())]);for(let i=0;i<group.length;i++)for(const j of simple){const m=mm(lifts[j],group[i]),k=key(m.flat());if(!gseen.has(k)){gseen.add(k);group.push(m)}}
+ ok(group.length===14400,"actual H4 group order");
+ const chartInv=inv(chartInt);
+ const stdLifts=simple.map(j=>{const m=qm(mm(chartInt,lifts[j]).map(r=>r.map(x=>q(x))),chartInv);const d=m.flat().reduce((a,x)=>{ok(x[1]===0n,"rational lift");return a*x[2]/gcd(a,x[2])},1n);return {d:Number(d),m:m.map(r=>r.map(x=>Number(x[0]*d/x[2])))}});
+ const byVector=new Map([...vertexMap.values()].map(p=>[key(p.slice(0,8)),p]));
+ const projections=[...byVector.values()];
+ const normKey=p=>q(5*id(p.slice(0,8),p.slice(0,8)),id(p.slice(0,8),p.slice(8)),1440).map(String).join(",");
+ const candidate=p=>["5,2,10","20,8,45"].includes(normKey(p));
+ const hull=projections.filter(candidate);ok(hull.length===720,"candidate 120+600");
+ const seenV=new Set(),vorOrbits=[];
+ for(const p of projections){const v=p.slice(0,8);if(seenV.has(key(v)))continue;const o=[v];seenV.add(key(v));for(let i=0;i<o.length;i++)for(const h of stdLifts){const x=mv(h.m,o[i]).map(x=>x/h.d),k=key(x);ok(byVector.has(k),"actual Table II symmetry");if(!seenV.has(k)){seenV.add(k);o.push(x)}}
+  vorOrbits.push({p,size:o.length,norm:normKey(p),candidate:candidate(p)});
+ }
+ ok(seenV.size===19440,"Voronoi orbit coverage");
+ const pDot=(p,t)=>q(5*id(p.slice(0,8),t.slice(0,8)),id(p.slice(0,8),t.slice(8)),1440);
+ let exposed=0,exposureChecks=0;
+ for(const o of vorOrbits.filter(o=>o.candidate)){const self=pDot(o.p,o.p);for(const t of projections){if(t===o.p)continue;ok(sign(sub(self,pDot(o.p,t)))>0,"candidate radial exposure");exposureChecks++}exposed+=o.size}
+ ok(exposed===720,"720 exposed vertices");
+ // Explicit convex combination certificates obtained from a Farkas
+ // infeasibility certificate for a strict separating hyperplane.
+ const internal=[];const pp=p=>p.slice(0,8).map((a,i)=>q(5*a,p[i+8],120));
+ for(const t of hull){let v=pp(t);if(rank([...internal,v])>internal.length)internal.push(v);if(internal.length===4)break}
+ const coords=p=>internal.map(v=>dot(v,pp(p)));
+ const hullRows=hull.map(p=>({a:coords(p),b:one}));
+ let contained=0,containmentProofs=0,maxSupport=0;
+ for(const o of vorOrbits.filter(o=>!o.candidate)){
+  const a=coords(o.p);
+  const ordered=hullRows.map((r,i)=>({r,i,s:pDot(o.p,hull[i])})).sort((a,b)=>sign(sub(b.s,a.s)));
+  const cs=ordered.map(x=>x.r);cs.push({a:a.map(neg),b:q(-1000001,0,1000000)});
+  const s=solve(cs,4);ok(s.bad,"candidate hull separation unexpectedly feasible");
+  const t=s.bad.get(cs.length-1);ok(t&&sign(t)>0,"target coefficient");
+  let total=z,vec=Array(4).fill(z),support=0;
+  for(const [i,w] of s.bad){if(i===cs.length-1||!sign(w))continue;const c=div(w,t);ok(sign(c)>0,"convex weight");total=plus(total,c);vec=vec.map((v,j)=>plus(v,mul(c,cs[i].a[j])));support++}
+  ok(vec.every((v,j)=>eq(v,a[j]))&&sign(sub(total,one))<=0,"exact convex containment "+o.norm);
+  contained+=o.size;containmentProofs++;maxSupport=Math.max(maxSupport,support);
+ }
+ ok(contained+exposed===19440,"exact 720 vertex hull");
+
+ return {h4GroupOrder:group.length,voronoiOrbitSizes:vorOrbits.map(o=>({size:o.size,norm:o.norm,vertex:o.candidate})),exposed,contained,exposureChecks,containmentProofs,maxSupport,sourceChart:chartInt,originalInflationTwice:orig2,voronoiGenerators:vertexMap.size,voronoiInequalities:inequalities,projectedNormDistribution:norms,physicalBasis:4,pairedReflectionLifts:lifts.length,shells:{2:roots.length,4:shell4.size},accepted,orbits,lpCalls,certificates};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
