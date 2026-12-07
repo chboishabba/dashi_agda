@@ -5,7 +5,7 @@
 // Original Cook/Levin and JMD provenance retained.
 function templateMachine(C,d){
  const tags=[...new Set(["_","T/I","T/E","T/F","T/v0","T/v1","T/s0","T/s1","T/0","T/1","T/l0","T/l1","T/H0","T/H1","T/C0","T/C1","T/J0","T/J1","T/u","T/m","T/h",...C.data])];
- const full=C.clock.tag("B",2**d-1),initial=C.clock.tag("B",0),go=(q,s,j=0)=>[q,s,j],bad=s=>go("FAULT",s);
+ const full=C.clock.fullTag,initial=C.clock.tag("B",0),go=(q,s,j=0)=>[q,s,j],bad=s=>go("FAULT",s);
  const v=s=>s==="T/v0"||s==="T/v1",sel=s=>s==="T/s0"||s==="T/s1",hole=s=>s==="T/C0"||s==="T/C1";
  const states=["init"],seen=new Set(states),rules=new Map();
  function local(q,s){
