@@ -2769,3 +2769,34 @@ S-blocks-noBoundedMiss : S → (p : SearchCode) (c k lower : Nat) →
     (λ m → Leaves.grade (proj₁ m) ≤ upper) → ⊥) → ⊥
 S-blocks-noBoundedMiss separate p c k lower exhausted =
   S-blocks-C separate (noBoundedMissGivesC p c k lower exhausted)
+
+
+------------------------------------------------------------------------
+-- §89: cofinal diagonal clocks on the SAME literal SearchCode.
+-- No universal simulator or finite-patch premise needed for this
+-- direct direction. The remaining all-code diagonal miss producer
+-- is still a terminal mathematical obligation.
+-- Johl Brown / DASHI, agent-assisted.
+------------------------------------------------------------------------
+private
+  clockExponentMono : (b k j : Nat) → k ≤ j →
+    Clock.natPower (suc b) k ≤ Clock.natPower (suc b) j
+  clockExponentMono b zero j z≤n = positiveClockPower b j
+  clockExponentMono b (suc k) (suc j) (s≤s le) =
+    NP.*-mono-≤ NP.≤-refl (clockExponentMono b k j le)
+
+diagonalClockDominates : (c k : Nat) (f : Leaves.Source) →
+  Clock.formulaPolynomialBudget c k f ≤
+  Clock.formulaPolynomialBudget (c + k) (c + k) f
+diagonalClockDominates c k f =
+  NP.*-mono-≤ (leftInSum c k)
+    (clockExponentMono (Leaves.grade f) k (c + k) (rightInSum c k))
+
+diagonalMissesToS :
+  (∀ e j L → Terminal.Miss e j j L) → S
+diagonalMissesToS produce e c k L =
+  missClockNarrow e c k (c + k) (c + k) L
+    (diagonalClockDominates c k) (produce e (c + k) L)
+
+S-to-diagonalMisses : S → ∀ e j L → Terminal.Miss e j j L
+S-to-diagonalMisses separate e j L = separate e j j L
