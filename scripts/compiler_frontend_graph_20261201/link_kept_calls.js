@@ -4,7 +4,7 @@
 // The callee consumes and clears them before any original body row executes.
 // This is sequential scalar transport, not general source memory/borrowing.
 // No guessed item identity, indirect dispatch, unchecked assertion or new VM.
-const {lower}=require("./lower_kept_cfg"),{validate}=require("./cfg_wire");
+const {lower}=require("./lower_kept_cfg"),G=require("./lower_kept_guarded_array"),{validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
 const keyOK=k=>typeof k==="string"&&/^(0|[1-9a-f][0-9a-f]{0,31})$/.test(k);
 function link(records,root){
@@ -19,17 +19,22 @@ function link(records,root){
  for(let i=0;i<queue.length;i++){
   const key=queue[i];if(bodies.has(key))continue;
   const x=byKey.get(key);need(x,"missing direct callee "+key);
-  const g=lower(x.body,x.table,{linked:true});need(g.memory===0,"non-scalar linked body");bodies.set(key,g);
+  // Deterministic source-feature admission: never fall back from a
+  // failed guarded/loan check into the legacy scalar adapter.
+  const guarded=/\b(?:repeat\(|borrow |checked add\(|len _|origin 'o)|\[[_]/.test(x.body);
+  const g=guarded?G.lower(x.body,x.table,{linked:true}):lower(x.body,x.table,{linked:true});
+  bodies.set(key,g);
   for(const call of g.calls){need(byKey.has(call.key),"unresolved direct callee "+call.key);if(!bodies.has(call.key))queue.push(call.key)}
   need(queue.length<=10000,"link discovery budget");
  }
  for(const g of bodies.values())for(const c of g.calls)need(c.args.length===bodies.get(c.key).args,"direct call arity mismatch");
  const rootArity=bodies.get(root).args;
- let registers=Math.max(2,rootArity+1),memory=0;
- for(const g of bodies.values()){registers=Math.max(registers,g.registers);memory=Math.max(memory,g.args-1)}
+ let registers=Math.max(2,rootArity+1),mailbox=0,owned=0;
+ for(const g of bodies.values()){registers=Math.max(registers,g.registers);mailbox=Math.max(mailbox,g.args-1);owned=Math.max(owned,g.memory)}
  // The zero register is outside ALL local/constant/argument charts and
  // never written. No source row can address the mailbox or this register.
- const zero=registers;if(memory)registers++;
+ const memory=owned+mailbox;need(memory<=4096,"frame and mailbox capacity");
+ const zero=registers;if(mailbox)registers++;
  const layouts=new Map();let cursor=Math.max(0,rootArity-1)+2;
  for(const [key,g] of bodies){
   const entry=cursor,entryRows=1+2*Math.max(0,g.args-1),relocs=new Map(g.calls.map(c=>[c.row,c]));
@@ -43,7 +48,7 @@ function link(records,root){
  const row=(op,dst=0,a=0,yes=edge(),no=edge())=>({op,dst,a,b:0,literal:0,yes,no});
  const rows=[],origins=[],functions=[];
  function emit(r,o){rows.push(r);origins.push(o)}
- function stores(args,o){for(let i=1;i<args.length;i++)emit(row("store",i-1,args[i],edge(rows.length+1)),o+":arg-store:"+i)}
+ function stores(args,o){for(let i=1;i<args.length;i++)emit(row("store",owned+i-1,args[i],edge(rows.length+1)),o+":arg-store:"+i)}
  const rootArgs=Array.from({length:rootArity},(_,i)=>i+1);
  stores(rootArgs,"link:entry:"+root);
  emit(row("call",0,rootArgs[0]??0,edge(layouts.get(root).entry),edge(rows.length+1)),"link:entry:"+root);
@@ -57,8 +62,8 @@ function link(records,root){
   emit(g.args?row("jump",0,0,edge(rows.length+1,[[1,0]])):
                row("constant",0,0,edge(rows.length+1)),"link:argument:"+key);
   for(let i=1;i<g.args;i++){
-   emit(row("load",i+1,i-1,edge(rows.length+1)),"link:arg-load:"+key+":"+i);
-   emit(row("store",i-1,zero,edge(rows.length+1)),"link:arg-clear:"+key+":"+i);
+   emit(row("load",i+1,owned+i-1,edge(rows.length+1)),"link:arg-load:"+key+":"+i);
+   emit(row("store",owned+i-1,zero,edge(rows.length+1)),"link:arg-clear:"+key+":"+i);
   }
   need(rows.length===entry+entryRows&&rows.length===starts[g.entry],"entry body layout");
   const shift=e=>edge(starts[e.target],e.phi.map(p=>p.slice()));
@@ -69,13 +74,14 @@ function link(records,root){
    if(r.op==="call"){
     const c=relocs.get(i),target=layouts.get(c?.key)?.entry;need(target!==undefined,"missing relocation");
     stores(c.args,o);out.a=c.args[0]??0;out.yes=edge(target);
+    if(owned){out.op="callLocal";out.b=owned};
    }
    if(r.op==="ret"){out.yes=edge();out.no=edge()}
    emit(out,o);
   }
   need(rows.length===end,"body extent");
-  functions.push({key,name:byKey.get(key).name,entry,rows:end-entry,registers:g.registers,args:g.args});
+  functions.push({key,name:byKey.get(key).name,entry,rows:end-entry,registers:g.registers,args:g.args,memory:g.memory});
  }
- return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root});
+ return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root,ownedMemory:owned,mailbox});
 }
 module.exports={link};
