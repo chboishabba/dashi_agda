@@ -1727,5 +1727,20 @@
     "verification": "local exact finite PASS, ordinary proof written, no continuous Wilson or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P44SharpBridgeCompanion": {
+    "entry": "b75c14dd92cefb883a1e2c0279f5c07f920f35f0",
+    "proof": "Docs/physics/YMClayTerminalSharpBridgeDivergenceCost20261207.md",
+    "regression": "scripts/check_ym_bridge_cost.py",
+    "scriptBlob": "ebe86e998dc3239c620f46bdf938863571b35bf1",
+    "checks": 24050,
+    "priorOwner": "P44 relative-staple contact and concurrent physical two-ended bridge canonical",
+    "conditional": "sharp SU2 normalized diffusion rate, weighted product ANOVA and low-degree all-exceptional Poisson budget",
+    "bridge": "weak stationary Q_i divergence and conditional-only cost; growing K_i low-band preservation via concurrent tanh predictor, selected-cycle small form",
+    "periodic": "general pointwise same-slab marked kernel readback",
+    "remainingB": "surviving latent means and relative-cycle dynamics, calibrated visibility, actual strict margin or direct P45",
+    "verification": "exact finite controls passed; ordinary proofs source-written, no continuous integration/independent or kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
