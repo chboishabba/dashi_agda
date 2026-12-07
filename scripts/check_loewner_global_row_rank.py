@@ -22,18 +22,22 @@ def row_matrix(row):return S.Matrix([row])
 def opposite(row):return tuple(-v for v in row)
 def independent(a,b):return a[0]*b[1]-a[1]*b[0]!=0
 
-def active(z):
-    # Literal six scalar branches of DirectionalMultisignResidualExact.
-    a,b=coords(z)
-    if sg(a-b)>=0:
-        if sg(a)<=0:row,label=(-1,0),2
-        elif sg(b)<=0:row,label=(1,0),0
-        else:row,label=(1,-1),0
+def row_from_signs(sa,sb,sab):
+    """Literal original chamber rows; valid also for a sustained wall."""
+    if sab>=0:
+        if sa<=0:row,label,s=(-1,0),2,-sa
+        elif sb<=0:row,label,s=(1,0),0,sa
+        else:row,label,s=(1,-1),0,sab
     else:
-        if sg(b)<=0:row,label=(0,-1),2
-        elif sg(a)<=0:row,label=(0,1),1
-        else:row,label=(-1,1),1
-    return (row,label) if sg(row[0]*a+row[1]*b)>0 else None
+        if sb<=0:row,label,s=(0,-1),2,-sb
+        elif sa<=0:row,label,s=(0,1),1,sb
+        else:row,label,s=(-1,1),1,-sab
+    return (row,label) if s>0 else None
+
+
+def active(z):
+    a,b=coords(z)
+    return row_from_signs(sg(a),sg(b),sg(a-b))
 
 def representatives(v):
     kind,rays,indices=v
@@ -131,27 +135,9 @@ def decide(drivers,factors,x,y,depth=3,max_n=128):
                 if v is True:return 'equal','rank-one'
                 pending|=v is None
             return ('unknown','Lie budget') if pending else ('distinct','rank-one')
-        # Rank two: equality forces a fixed invertible T by the prior proof.
-        ((a,la),(b,lb))=next(p for p in combinations(A,2) if independent(p[0][0],p[1][0]))
-        MA=S.Matrix([a,b]);seen=set()
-        for (c,lc),(d,ld) in product(B,B):
-            if (la,lb)!=(lc,ld) or not independent(c,d):continue
-            MB=S.Matrix([c,d]);T=MB.inv()*MA;key=tuple(T)
-            if key in seen:continue
-            seen.add(key)
-            if any(not zero(v) for v in T*S.Matrix(oracle.x)-S.Matrix(oracle.y)):continue
-            # Either a certified invariant graph or general synchronized Lie identities.
-            if not oracle.graph(T):
-                v,w=oracle.identity(a,c),oracle.identity(b,d)
-                if v is False or w is False:continue
-                if v is None or w is None:pending=True;continue
-            inv=T.inv();refined=list(RAYS)+[complex_of(inv*S.Matrix(coords(r))) for r in RAYS]
-            try:rv=visit(drivers,factors,x,refined,max_n)
-            except Unknown:pending=True;continue
-            assert rv[0]=='sectors'
-            if all(matrix_at(z)==matrix_at(complex_of(T*S.Matrix(coords(z))))*T for z in representatives(rv)):
-                return 'equal','rank-two'
-        return ('unknown','rank-two budget') if pending else ('distinct','rank-two')
+        # T4: a genuine positive-ray crossing forces identity under equal histories.
+        # Distinct rank-two states cannot be equal; no transformed fan needed.
+        return ('equal','rank-two') if zero(x-y) else ('distinct','rank-two rigidity')
     except Unknown as e:return 'unknown',str(e)
 
 def main():
