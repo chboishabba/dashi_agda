@@ -15,6 +15,7 @@ from check_loewner_global_row_rank import (
 from check_loewner_finite_history import field,inverse_coeff,germ,candidates,lie
 from check_loewner_bounded_rows import bounded_rows
 from check_loewner_exact_wall import exact_wall
+from check_loewner_chart_cutoff import refine_rows
 
 
 def regularized(drivers,r,a,b):
@@ -107,6 +108,10 @@ def fan_bounds(drivers,factors,w,cert,max_n=128):
                 return exact,exact
         except Unknown:
             pass # retain the already certified outer/inner bounds
+        try:
+            return refine_rows(drivers,factors,w,S.Rational(lo),S.Rational(up),RAYS,lower,upper,max_n)
+        except Unknown:
+            pass # no guessed exact coincidence
     return lower,upper
 
 
