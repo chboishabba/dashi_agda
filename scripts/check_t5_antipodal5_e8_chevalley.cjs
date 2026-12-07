@@ -4,7 +4,7 @@
 // Run: node scripts/check_t5_antipodal5_e8_chevalley.cjs
 const fs = require('node:fs');
 const path = require('node:path');
-function audit(source) {
+function build(source) {
  const assert=(v,msg)=>{if(!v)throw Error(msg)};
  const mod=x=>((x%3)+3)%3, tr=[0,1,2], key=x=>x.join(","), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), add=(a,b)=>a.map((x,i)=>x+b[i]), neg=a=>a.map(x=>-x);
  const prod=(n)=>n===0?[[]]:prod(n-1).flatMap(a=>tr.map(t=>[...a,t]));
@@ -17,14 +17,14 @@ function audit(source) {
  const axial=small.filter(z=>norm(z)===3&&res(z)===0&&(z[0]>0||z[0]===0&&z[1]>0));
  const dirs=prod(2).filter(z=>z.find(x=>x!==0)===1);
  assert(units.length===3&&axial.length===3&&dirs.length===4,"local fibres");
- const roots=[],labels=[],grades=[],index=new Map(),labelIndex=new Map();
+ const roots=[],labels=[],grades=[],eisenstein=[],index=new Map(),labelIndex=new Map();
  for(const x of prod(5)){
    const t=x[4], [u,v,a,b]=x.slice(0,4).map(y=>mod(y-t));
    if([u,v,a,b].every(z=>z===0))continue;
    const c=G1.map((g,i)=>mod(u*g+v*G2[i]));let z=Array.from({length:4},()=>[0,0]);
    if(u||v){let j=0;for(let i=0;i<4;i++)if(c[i]){const s=c[i]===1?1:-1;z[i]=units[mod(s*[a,b,t][j++])].map(q=>s*q)}assert(j===3,"weight three")}
    else {const s=(a||b)===1?1:-1;const d=dirs.findIndex(q=>key(q)===key([mod(s*a),mod(s*b)]));assert(d>=0,"projective chart");z[d]=axial[mod(s*t)].map(q=>s*q)}
-   const r=map(z);assert(!index.has(key(r)),"collision");index.set(key(r),roots.length);labelIndex.set(key(x),roots.length);roots.push(r);labels.push(x);grades.push([u,v]);
+   const r=map(z);assert(!index.has(key(r)),"collision");index.set(key(r),roots.length);labelIndex.set(key(x),roots.length);roots.push(r);labels.push(x);grades.push([u,v]);eisenstein.push(z);
  }
  const standard=new Set();for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)for(let a of [-2,2])for(let b of [-2,2]){let r=Array(8).fill(0);r[i]=a;r[j]=b;standard.add(key(r))}
  for(let m=0;m<256;m++){let r=Array.from({length:8},(_,i)=>m>>i&1?-1:1);if(r.filter(x=>x<0).length%2===0)standard.add(key(r))}
@@ -53,6 +53,10 @@ function audit(source) {
    T[i][j]=out;T[j][i]=out.map(([k,c])=>[k,-c]);
  }
  assert(gradePairs===13440&&rootPairs===120,"root pair count");
+ return {assert,mod,key,dot,add,neg,prod,G1,G2,M,map,units,axial,dirs,roots,labels,grades,eisenstein,index,labelIndex,S,coords,sc,H,hc,cartanLabels,epsilon,N,T,gradePairs,rootPairs};
+}
+function audit(source){
+ const {assert,roots,N,T,gradePairs,rootPairs,cartanLabels}=build(source);
  const acc=new Int32Array(N);let triples=0,active=0;
  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)for(let k=j+1;k<N;k++){
    let touched=[];for(const [a,b,c] of [[i,j,k],[j,k,i],[k,i,j]])for(const [l,v] of T[b][c])for(const [m,w] of T[a][l]){acc[m]+=v*w;touched.push(m)}
@@ -61,4 +65,5 @@ function audit(source) {
  const receipt={roots:roots.length,antipodal:240,ordered_root_sum_grade_pairs:gradePairs,opposite_pairs:rootPairs,cartan:8,dimension:N,distinct_basis_triples:triples,nontrivial_jacobi_triples:active,cartanLabels,central_grade_dimension:32,nonzero_grades:8,dimension_per_nonzero_grade:27};
  return receipt;
 }
-console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8')),null,2));
+module.exports={build,audit};
+if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8')),null,2));
