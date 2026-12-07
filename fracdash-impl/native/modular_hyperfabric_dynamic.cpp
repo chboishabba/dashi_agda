@@ -83,7 +83,9 @@ public:
  // use ScopedDynamicRead and independently bind the exact V3 frame.
  Answer readPaid(const Roots& roots){
   if(!paidAdmitted){auto checked=admission();(void)checked;paidAdmitted=true;}
-  validate(b.p,lim);Counts cost;cost.retainedBits=paidBits;Z p=prime;
+  // The private builder is append-only and validates every inserted reference.
+  // The paid closure checks every new edge; avoid a whole-graph validation scan.
+  require(b.p.tags.size()==b.p.graph.cells.size()&&b.p.tags.size()<=lim.cells,"cell scope");Counts cost;cost.retainedBits=paidBits;Z p=prime;
   auto result=paid.read(b.p.tags.size(),roots,[&](std::size_t i){const auto& c=b.p.graph.cells[i];return c.atom?Roots{}:Roots{c.left,c.right};},
    [&](std::size_t i,auto lookup){return evaluateCell(b.p,i,p,lim,cost,lookup);});
   paidBits=cost.retainedBits;return {std::move(result.first),cost,result.second==0};
