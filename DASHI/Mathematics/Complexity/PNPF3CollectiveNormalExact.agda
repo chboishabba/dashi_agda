@@ -567,3 +567,52 @@ module MaskSignConsumer where
   unaryZeroRedundant : ∀ b → reference b ≡ tri-low → ⊥
   unaryZeroRedundant false ()
   unaryZeroRedundant true ()
+
+
+-- §103: situated restriction is an action on the *consumer* of a
+-- forbidden set. This uses the original context/base-change owner.
+module SituatedResidual where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Product using (_×_; _,_; proj₁; proj₂)
+  import DASHI.Core.ConsumerQuotientBaseChangeExact as BC
+  import DASHI.Core.ConsumerDescentMinimalObserverExact as D
+  open FunctionalMotif using (reference)
+
+  Mask : Set
+  Mask = TriTruth → Bool
+
+  shift : TriTruth → Mask → Mask
+  shift c m t = m (F.triAdd t c)
+
+  shiftCompose : ∀ c d m t →
+    shift d (shift c m) t ≡ shift (F.triAdd d c) m t
+  shiftCompose c d m t = cong m (F.triAdd-assoc t d c)
+
+  -- Unary observation retains only the two active values. The zero
+  -- flag is deliberately outside this consumer.
+  activeView : Mask → Bool × Bool
+  activeView m = m tri-mid , m tri-high
+
+  select : Bool → Bool × Bool → Bool
+  select false = proj₁
+  select true = proj₂
+
+  activeRead : (b : Bool) → Mask → Bool
+  activeRead b m = m (reference b)
+
+  activeRestriction : (b : Bool) →
+    BC.ConsumerBaseChange (activeRead b) activeView (λ x → x)
+  activeRestriction false = BC.consumerBaseChange (select false) (λ m → refl)
+  activeRestriction true = BC.consumerBaseChange (select true) (λ m → refl)
+
+  activeSufficient : (b : Bool) →
+    D.ConsumerSufficient activeView (activeRead b)
+  activeSufficient b =
+    BC.baseChangeImpliesFibreCompatibility (activeRestriction b)
+
+  -- A future test is evaluated by exactly the same transport even
+  -- when the selected observation has changed.
+  readAfterTwoRestrictions : ∀ c d m b →
+    activeRead b (shift d (shift c m)) ≡
+    activeRead b (shift (F.triAdd d c) m)
+  readAfterTwoRestrictions c d m b = shiftCompose c d m (reference b)
