@@ -123,3 +123,14 @@ Independent local controls executed; Rust/Agda toolchains unavailable.
 Remaining: actual native/kernel acceptance, full trace replay, sparse
 incremental elimination, actual phase-driven acquisition/search producer,
 real dual completeness, stronger joint separator, fully charged comparisons.
+
+
+## Constructive spectral projection
+See SudokuSpectralEnergy.md: exact commuting-projector reduction to
+11 marginal terms, original-row signed box certificates and positive
+box-constrained real-energy bound. Native branch-free construction and
+exhaustive score-ordered fallback source-written; 512 fixed/live mask
+controls and 24 exact projector checks executed independently, classic
+9x9 recovered without branching, hard control unresolved. Remaining
+incremental shared projection, stronger phase compatibility, full proof
+and native acceptance, full certificate replay and costed comparison.
