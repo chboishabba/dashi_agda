@@ -92,7 +92,9 @@ theorem pairRoot_root (x : Z8) (i j : Fin 8) (h : i ≠ j) : Root (pairRoot x i 
     · constructor
       · intro k
         simp only [pairRoot, Pi.add_apply, hi, hj, spike]
-        split <;> split <;> split <;> split <;> omega
+        by_cases hki : k=i <;> by_cases hkj : k=j <;>
+          by_cases h0i : (0 : Fin 8)=i <;> by_cases h0j : (0 : Fin 8)=j <;>
+          simp [hki,hkj,h0i,h0j]
       · simp only [pairRoot, Pi.add_apply, Finset.sum_add_distrib, spike_sum, hi, hj]
         decide
     · unfold normZ
