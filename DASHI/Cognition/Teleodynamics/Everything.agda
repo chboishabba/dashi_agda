@@ -87,3 +87,5 @@ import DASHI.Cognition.Teleodynamics.E8MovingRamifiedObserverExact
 import DASHI.Cognition.Teleodynamics.E8RamifiedLocalCharacterMaskExact
 
 import DASHI.Cognition.Teleodynamics.E8PhaseMarkedFibreReopeningExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientSpectralReopeningExact
