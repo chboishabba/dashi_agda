@@ -26,10 +26,10 @@ module Split (W : Set) where
   splitAppend (x ∷ xs) ys rewrite splitAppend xs ys = refl
 
   appendSplit : (n : Nat) → ∀ {k} (xs : Vec W (n + k)) →
-    append (proj₁ (split n {k} xs)) (proj₂ (split n {k} xs)) ≡ xs
+    append {n} {k} (proj₁ (split n {k} xs)) (proj₂ (split n {k} xs)) ≡ xs
   appendSplit zero xs = refl
   appendSplit (suc n) {k} (x ∷ xs) with split n {k} xs in eq
-  ... | a , b = cong (x ∷_) (trans (sym (cong (λ p → append (proj₁ p) (proj₂ p)) eq))
+  ... | a , b = cong (x ∷_) (trans (sym (cong (λ p → append {n} {k} (proj₁ p) (proj₂ p)) eq))
                                   (appendSplit n {k} xs))
 
 module Owned (W : Set) (z : W) where
@@ -91,7 +91,7 @@ module Owned (W : Set) (z : W) where
   captureClear (x ∷ xs) tail rewrite captureClear xs tail = refl
 
   restorePrefix : ∀ {n k} (saved current : Vec W n) (tail : Vec W k) →
-    ABI.writePrefix saved (S.append current tail) ≡ S.append saved tail
+    ABI.writePrefix {n} {k} saved (S.append current tail) ≡ S.append saved tail
   restorePrefix [] [] tail = refl
   restorePrefix (x ∷ xs) (y ∷ ys) tail rewrite restorePrefix xs ys tail = refl
 
@@ -104,7 +104,7 @@ module Rank (n r sites : Nat) where
   Carrier = (R.Regs n × R.Regs r) × Fin sites
 
   encode : Carrier → Fin (R.frameCount (n + r) sites)
-  encode ((mem , regs) , site) = R.rankFrame (S.append mem regs , site)
+  encode ((mem , regs) , site) = R.rankFrame {n + r} {sites} (S.append mem regs , site)
 
   decode : Fin (R.frameCount (n + r) sites) → Carrier
   decode i with R.unrankFrame (n + r) sites i
@@ -112,11 +112,11 @@ module Rank (n r sites : Nat) where
 
   decodeEncode : (f : Carrier) → decode (encode f) ≡ f
   decodeEncode ((mem , regs) , site)
-    rewrite R.unrankRankFrame (S.append mem regs , site)
+    rewrite R.unrankRankFrame {n + r} {sites} (S.append mem regs , site)
           | S.splitAppend mem regs = refl
 
   encodeDecode : (i : Fin (R.frameCount (n + r) sites)) →
     encode (decode i) ≡ i
   encodeDecode i with R.unrankFrame (n + r) sites i in eq
   ... | words , site rewrite S.appendSplit n {r} words =
-    trans (cong R.rankFrame (sym eq)) (R.rankUnrankFrame (n + r) sites i)
+    trans (cong (R.rankFrame {n + r} {sites}) (sym eq)) (R.rankUnrankFrame (n + r) sites i)
