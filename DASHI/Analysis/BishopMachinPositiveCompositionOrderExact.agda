@@ -53,7 +53,7 @@ mulMono {a} {b} {c} {d} bNN cNN p q =
                cn = nonNegative c
   in QP.≤-trans (QP.*-monoʳ-≤-nonNeg b p) (QP.*-monoˡ-≤-nonNeg c q)
 
-rawNN : ∀ r → 0ℚ U.≤ r → 0ℚ ≤ fromℚᵘ r
+rawNN : ∀ r → U.0ℚᵘ U.≤ r → 0ℚ ≤ fromℚᵘ r
 rawNN r p = QP.toℚᵘ-cancel-≤
   (UP.≤-respʳ-≃ (UP.≃-sym (QP.toℚᵘ-fromℚᵘ r)) p)
 
@@ -121,22 +121,22 @@ cutMono f nn (N.≤′-step {n = b} p) n =
   QP.≤-trans (cutMono f nn p n) (cutMonoStep f nn b n)
 
 truncate : Nat → Series → Series
-truncate count f n with n N.<? count
+truncate count f n with n NP.<? count
 ... | yes p = f n
 ... | no p = 0ℚ
 
 truncateNN : ∀ count f → NN f → NN (truncate count f)
-truncateNN count f p n with n N.<? count
+truncateNN count f p n with n NP.<? count
 ... | yes q = p n
 ... | no q = QP.≤-refl
 
 truncateLe : ∀ count f → NN f → Le (truncate count f) f
-truncateLe count f p n with n N.<? count
+truncateLe count f p n with n NP.<? count
 ... | yes q = QP.≤-refl
 ... | no q = p n
 
 truncateRead : ∀ count f n → n N.< count → truncate count f n ≡ f n
-truncateRead count f n p with n N.<? count
+truncateRead count f n p with n NP.<? count
 ... | yes q = refl
 ... | no q = ⊥-elim (q p)
 
