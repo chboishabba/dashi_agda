@@ -10,7 +10,7 @@ def compile_cnf(n,F,cell_cap):
     F=tuple(tuple(c) for c in F)
     if any(type(l) is not int or not 1<=abs(l)<=n for c in F for l in c):raise ValueError("literal")
     g=sum(max(0,len(c)-1) for c in F)
-    v=n+3*g;r=2*g+len(F);cells=v*(r+1)
+    v=n+3*g;r=2*g+len(F);cells=(v+1)*(r+1)
     if cells>cell_cap:return None
     A=[];target=[];gates=[];j=n
     def equation(terms,rhs):
@@ -57,6 +57,7 @@ def acquire(n,F,cell_cap=100000,work_cap=100000,algebra_cap=10**9,boundary_width
     else:
         if n>cell_cap:return dict(status="UNKNOWN",reason="matrix cap",work=0,algebra_work=0,calls=0)
         cols=((0,),)*n;target=();gates=[];cells=n;G=F
+    source_target=target
     R=tuple(range(len(cols)));work=algebra=calls=0;bits=[]
     def result(status,**kw):
         return dict(status=status,work=work,algebra_work=algebra,calls=calls,cells=cells,mode=mode,**kw)
@@ -86,9 +87,26 @@ def acquire(n,F,cell_cap=100000,work_cap=100000,algebra_cap=10**9,boundary_width
     x=extend(bits,gates)
     assert all(any(bits[abs(l)-1]==int(l>0) for l in c) for c in F)
     if mode=="motif":
-        S=compile_cnf(n,F,cell_cap);_,C,t,_,_=S
-        assert all(sum(a*b for a,b in zip(row,x))%3==rhs for row,rhs in zip(zip(*(c[:-1] for c in C)),t))
+        assert all(sum(col[j]*b for col,b in zip(cols,x))%3==rhs for j,rhs in enumerate(source_target))
     return result("WITNESS",count=original,model=bits,lift=x)
+
+
+def spectral_motif():
+    # The actual 27-point affine chart parameterizes a,b,w, with
+    # z=a+b-2w and s=1-z-w. The original Boolean guards select four.
+    S=[]
+    for a,b,w in product(range(3),repeat=3):
+        z=(a+b-2*w)%3;s=(1-z-w)%3
+        if all(x<2 for x in (a,b,w,z,s)):S.append((a,b,w))
+    assert len(S)==4
+    from collections import Counter
+    energy=Counter()
+    for k in product(range(3),repeat=3):
+        h=[sum(sum(a*b for a,b in zip(k,x))%3==j for x in S) for j in range(3)]
+        a,b=h[0]-h[2],h[1]-h[2]
+        energy[a*a-a*b+b*b]+=1
+    assert 0 not in energy and sum(k*v for k,v in energy.items())==27*4
+    return dict(sorted(energy.items()))
 
 def campaign():
     cases=points=positive=negative=0;totals={mode:[0,0,0] for mode in ("motif","direct")}
@@ -110,6 +128,6 @@ def campaign():
     assert acquire(3,((1,2,3),),cell_cap=0)["status"]=="UNKNOWN"
     assert acquire(3,((1,2,3),),algebra_cap=0)["status"]=="UNKNOWN"
     assert acquire(3,((1,2,3),),work_cap=0)["status"]=="UNKNOWN"
-    return dict(cases=cases,points=points,positive=positive,negative=negative,totals=totals,refusals=3,status="PASS")
+    return dict(cases=cases,points=points,positive=positive,negative=negative,totals=totals,refusals=3,spectral=spectral_motif(),status="PASS")
 
 if __name__=="__main__":print(campaign())
