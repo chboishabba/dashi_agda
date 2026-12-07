@@ -132,4 +132,53 @@ theorem energy_difference_le {n : ℕ} (f g : Field n) :
       div_le_div_of_nonneg_right h (by positivity)
     _ = _ := by ring
 
+
+-- The original zero-trit address is rank 40. Pull back along a
+-- literal permutation instead of identifying that address with rank 0.
+def centeredPermutation : Equiv.Perm (Fin 81) := Equiv.swap 0 40
+
+def pullback (p : Equiv.Perm (Fin n)) (f : Field n) : Field n :=
+  fun i => f (p i)
+
+theorem pullback_sum (p : Equiv.Perm (Fin n)) (f : Field n) :
+    (∑ i, pullback p f i) = ∑ i, f i := by
+  exact p.bijective.sum_comp f
+
+theorem pullback_inner (p : Equiv.Perm (Fin n)) (f g : Field n) :
+    (∑ i, pullback p f i * pullback p g i) = ∑ i, f i * g i := by
+  exact p.bijective.sum_comp (fun i => f i * g i)
+
+theorem pullback_energy (p : Equiv.Perm (Fin n)) (f : Field n) :
+    energy (pullback p f) = energy f := by
+  unfold energy
+  rw [show (∑ i, (pullback p f i)^2) = ∑ i, (f i)^2 from
+    p.bijective.sum_comp (fun i => (f i)^2)]
+
+theorem centered_zero : centeredPermutation 0 = (40 : Fin 81) := by
+  simp [centeredPermutation]
+
+def centeredDiff (f : Field 81) (j : Fin 80) : ℚ :=
+  f (centeredPermutation j.succ) - f 40
+
+def centeredReopen (m : ℚ) (d : Field 80) : Field 81 :=
+  pullback centeredPermutation.symm (anchoredReopen m d)
+
+theorem centered_reopen_exact (f : Field 81) :
+    centeredReopen (anchoredMean f) (centeredDiff f) = f := by
+  have hm : anchoredMean (pullback centeredPermutation f) = anchoredMean f := by
+    unfold anchoredMean
+    rw [pullback_sum]
+  have hd : anchoredDiff (pullback centeredPermutation f) = centeredDiff f := by
+    funext j
+    simp [anchoredDiff, centeredDiff, pullback, centered_zero]
+  unfold centeredReopen
+  rw [← hm, ← hd, anchored_reopen_exact]
+  funext i
+  simp [pullback]
+
+theorem centered_separates (f g : Field 81)
+    (hm : anchoredMean f = anchoredMean g)
+    (hd : centeredDiff f = centeredDiff g) : f = g := by
+  rw [← centered_reopen_exact f, hm, hd, centered_reopen_exact g]
+
 end DASHI.E8Reference
