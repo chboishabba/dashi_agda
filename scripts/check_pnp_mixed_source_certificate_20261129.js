@@ -2005,7 +2005,21 @@ function supportDemandCampaign(){
    let old=strongBinaryAcquire(n,F,1000000);
    rows.push({k,n,localCases:z.stats.localCases,globalClauses:z.stats.globalClauses,work:z.work,liftedWork:p.work,oldStatus:old.status,oldCandidates:old.stats.candidates,oldWork:old.work});
   }
-  return {cases,admitted,positive,negative,wide,points,refusals,rows}
+  // Force three source-owned ports before examining scope guards.
+  // Every port has 12 private ternary leaves, plus a common component.
+  // Both fixtures are inhabited (all true); refusal must not become EMPTY.
+  const base=[];let n=5;
+  for(let p=1;p<=3;p++)for(let j=0;j<12;j++){base.push([p,++n,++n])}
+  const local=base.concat([[1,4,5],[2,4,5],[3,4,5]]);
+  const pure=base.concat([[1,2,3]]);
+  let guards=[];
+  for(let [F,reason] of [[local,"local-port-width"],[pure,"pure-port-width"]]){
+   ck(valid(F,(1n<<BigInt(n))-1n),"inhabited refusal control");
+   const z=componentPortBinaryAcquire(n,F,10000000);
+   ck(z.status==="UNKNOWN"&&z.stats.reason===reason,"explicit width guard "+JSON.stringify(z));
+   guards.push({reason,width:z.stats.width,work:z.work});
+  }
+  return {cases,admitted,positive,negative,wide,points,refusals,rows,guards}
  }
 
  function oneDefectProjected(n,input,cap,mode="implication-factor"){
