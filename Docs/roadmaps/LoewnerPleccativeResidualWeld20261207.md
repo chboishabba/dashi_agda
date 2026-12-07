@@ -3994,3 +3994,22 @@ Sibling roadmap at 43278665 records scope.
 No Agda/Lean/Cargo/GPU or CI execution. Native Fourier and
 acoustic acceptance, analytic kernel and remaining general
 transcendental wall/constructive real input all retained.
+
+## Acoustic P9 local acceptance and formal environment
+
+User-provided local receipts at dashiCORE 8ab69803 establish Cargo
+29/29, release binaries, native same-frame revision refusal, dense/
+sparse/nested host admission and 148 broad shader validations, with
+zero GPU execution. Three older Eisenstein GLSL files failed on a
+reserved identifier; corrected on dashiCORE faa2615e (new revision
+not yet compiled). Actual precision-bound shader build gate added.
+Formal AcousticDecision at f68d3028 was NOT kernel checked because
+the horned-C3 project pins Lean 4.34.1 and lacks Mathlib. Do not modify
+that unrelated topology project. New isolated acoustic Lake configuration
+under proofs/lean pins Lean 4.28.0 and upstream Mathlib release
+v4.28.0 commit 8f9d9cff6bd728b17a24e163c9402775d9e6a365, matching the available
+local toolchain. Explicit roots are the five existing acoustic modules.
+Local check_acoustic_kernel.sh checks dependency revision and toolchain,
+then runs each with a 90 s bound. Dependency manifest/cache bootstrap,
+actual kernel execution and remaining proof repairs unpaid. No new
+theorem closure claimed from the package configuration.
