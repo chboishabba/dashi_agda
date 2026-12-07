@@ -196,6 +196,7 @@ public:
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
+        G::validateLiteralTable(p());
     }
     Layout finish(){return std::move(l_);}
 };
