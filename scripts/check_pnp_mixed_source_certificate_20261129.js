@@ -1177,7 +1177,7 @@ function supportBinaryCore(n,H,x,mask,B){
  const proof=binaryConflict(H,G,orig,I.conflict??0,B);
  ck(verifyBinaryConflict(n,H,proof,B),"original binary conflict");
  const factored=factorConflict(proof,B);
- if(factored){const v=replayFactoredConflict(n,H,factored,B);ck(v&&key(v.root)===key(proof.clause),"original factored root")}
+ if(factored){const v=replayFactoredCompact(n,H,factored,B);ck(v&&key(v.view(-1))===key(proof.clause),"original compact factored root")}
  let core=0n;
  for(let l of proof.clause){B.pay(n+1);let b=bit(Math.abs(l));ck((mask&b)!==0n&&!valid([[l]],y),"guard is activated false");core|=b}
  return {core,proof,factored}
@@ -1222,18 +1222,70 @@ function supportCoreIndex(n,cores,B){
   for(let b of members(k))for(let i of pivot.get(b)??[]){pay();stats.coreTests++;if((cores[i]&k)===cores[i])return i}
   return null
  }
- function retire(i){let a=bits.get(i);remove(pivot,a[0]??0n,i);for(let b of a)remove(inc,b,i);pay();active.delete(i);bits.delete(i);stats.coreRetired++}
+ // Plan and meter before publishing any posting change. Refusal
+ // preserves the active frontier and proof IDs; meter is NOT refunded.
+ function retire(i){let a=bits.get(i);const del=(M,b)=>{let z=M.get(b);ck(z&&z.delete(i),"core posting");if(!z.size)M.delete(b)};del(pivot,a[0]??0n);for(let b of a)del(inc,b);active.delete(i);bits.delete(i);stats.coreRetired++}
  function insert(i){
-  let k=cores[i],j=find(k);if(j!==null){stats.coreSubsumed++;return}
-  let a=members(k),cand;
-  if(!a.length)cand=active;else{let b=a[0];for(let c of a){pay();if((inc.get(c)?.size??0)<(inc.get(b)?.size??0))b=c}cand=inc.get(b)??[]}
-  // Snapshot candidate IDs before deleting postings; charge the copy.
-  let ids=[...cand];B.pay(1+ids.length);
-  for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)retire(j)}
-  pay();active.add(i);bits.set(i,a);add(pivot,a[0]??0n,i);for(let b of a)add(inc,b,i);
-  stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size)
+  ck(Number.isSafeInteger(i)&&i>=0&&i<cores.length&&!active.has(i),"proof id");
+  let prior={...stats};
+  try{
+   let k=cores[i];ck(typeof k==="bigint"&&k>=0n&&(k>>BigInt(n))===0n,"core range");let j=find(k);if(j!==null){stats.coreSubsumed++;return}
+   let a=members(k),cand;
+   if(!a.length)cand=active;else{let b=a[0];for(let c of a){pay();if((inc.get(c)?.size??0)<(inc.get(b)?.size??0))b=c}cand=inc.get(b)??[]}
+   let ids=[...cand],drop=[];B.pay(1+ids.length);
+   for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
+   // Precharge all exact retirement and publication operations.
+   for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay((n+1)*(2*bs.length+3))}
+   B.pay((n+1)*(2*a.length+3));
+   // No meter calls below this point: one synchronous publication.
+   for(let j of drop)retire(j);
+   active.add(i);bits.set(i,a);
+   const put=(M,b)=>{if(!M.has(b))M.set(b,new Set());M.get(b).add(i)};
+   put(pivot,a[0]??0n);for(let b of a)put(inc,b);
+   stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size)
+  }catch(e){if(e instanceof Refusal){Object.assign(stats,prior)}throw e}
  }
  return {find,insert,stats,frontier:()=>[...active]}
+}
+
+
+// §81: guard-before-write fault tests and semantic exponential
+// antichain reverse family on a linear-literal-size retained CNF.
+function supportAntichainReverseCampaign(){
+ let refusals=0,successes=0,queries=0;
+ for(let cap=0;cap<240;cap++){
+  let B=new Work(10000000),C=[7n,11n,12n],I=supportCoreIndex(4,C,B);
+  for(let i=0;i<C.length;i++)I.insert(i);
+  const prior=I.frontier(),stats=JSON.stringify(I.stats);C.push(1n);B.left=cap;
+  let refused=false;try{I.insert(3)}catch(e){if(!(e instanceof Refusal))throw e;refused=true}
+  if(refused){ck(JSON.stringify(I.frontier())===JSON.stringify(prior)&&JSON.stringify(I.stats)===stats,"fault atomic frontier");refusals++;C.pop()}
+  else{ck(I.frontier().length===2&&I.frontier().includes(3)&&I.frontier().includes(2),"successful retirement");successes++}
+  B.left=1000000;for(let q=0n;q<16n;q++){let i=I.find(q);ck((i!==null)===C.some(k=>(q&k)===k),"postfault complete lookup");queries++}
+ }
+ let families=[];
+ for(let k=1;k<=7;k++){
+  const n=3*k,F=[],groups=seq(k).map(i=>[3*i+1,3*i+2,3*i+3]);
+  for(let [a,b,t] of groups)F.push([-a,t],[-b,t]);F.push(groups.map(g=>-g[2]));
+  let B=new Work(1000000000),G=factorDAG(n,B),root=G.all(groups.map(g=>G.any(g.map(v=>v+1))));
+  let C=[],I=supportCoreIndex(n,C,B);
+  function enumerate(i,mask){if(i===k){C.push(mask);I.insert(C.length-1);return}for(let v of groups[i])enumerate(i+1,mask|bit(v))}
+  enumerate(0,0n);ck(C.length===3**k&&I.frontier().length===C.length&&I.stats.coreRetired===0,"incomparable core count");
+  let checks=0,minimal=0;
+  // A mask has an extension iff a group is untouched. Complete by
+  // setting every touched group's terminal, leave untouched group zero.
+  function check(mask,explicit){
+   let completion=mask,all=true;
+   for(let g of groups){let hit=g.some(v=>mask&bit(v));all&&=hit;if(hit)completion|=bit(g[2])}
+   ck(valid(F,completion)===!all&&G.evaluator(mask)(root)===all,"factored obstruction and constructive extension");
+   if(explicit){let j=I.find(mask);ck((j!==null)===all,"explicit frontier parity")}
+   if(k<=3){let model=false;for(let y=mask;y<(1n<<BigInt(n));y++){if((y&mask)===mask&&valid(F,y)){model=true;break}}ck(model===!all,"literal semantic extension")}
+   checks++
+  }
+  for(let mask of C){check(mask,true);for(let g of groups){let v=g.find(v=>mask&bit(v));let q=mask&~bit(v);ck(!G.evaluator(q)(root),"minimal semantic core");minimal++}}
+  if(k<=4)for(let q=0n;q<(1n<<BigInt(n));q++)check(q,true);
+  families.push({k,n,clauses:F.length,literalOccurrences:F.reduce((a,c)=>a+c.length,0),minimalCores:C.length,factorNodes:G.nodes.length-2-n,checks,minimal,work:B.cap-B.left})
+ }
+ return {refusals,successes,queries,families}
 }
 
 function supportCoreIndexCampaign(){
@@ -1271,7 +1323,7 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true,learning=false){
  ck(Q.defect>0&&Number.isSafeInteger(maxNodes)&&maxNodes>=0,"support demand");
  const H=Q.F.slice(0,-1),roots=[],dead=new Map(),nodes=[],cores=[];
  const coreIndex=learning==='indexed-core'?supportCoreIndex(n,cores,B):null;
- function publishCore(k){cores.push(k);if(coreIndex)coreIndex.insert(cores.length-1)}
+ function publishCore(k){cores.push(k);try{if(coreIndex)coreIndex.insert(cores.length-1)}catch(e){cores.pop();throw e}}
  // Reuse the signed-walk occurrence-count discipline; only changed
  // incidences are updated, with exact rollback after every child.
  const inc=seq(n+1).map(()=>[]),counts=new Int32Array(H.length),broken=new Set(),alternatives=[];
@@ -1332,7 +1384,7 @@ function verifySupportDemand(n,Q,x,P,B,partial=false){
   let mask0=BigInt(z.mask);if(!mask0||(mask0&~all)!==0n)return false;
   if(learned&&(typeof z.core!=="string"||!/^\d+$/.test(z.core)||z.core.length>n+1))return false;
   if(learned&&z.binary){let p=z.binary.proof;if(!verifyBinaryConflict(n,H,p,B))return false;
-   if(p.paths){const v=replayFactoredConflict(n,H,z.binary.factored,B);if(!v||key(v.root)!==key(p.clause))return false}else if(z.binary.factored!==null)return false;
+   if(p.paths){const v=replayFactoredCompact(n,H,z.binary.factored,B);if(!v||key(v.view(-1))!==key(p.clause))return false}else if(z.binary.factored!==null)return false;
    let core=0n;for(let l of p.clause){B.pay(n+1);let b=bit(Math.abs(l));if(!(mask0&b)||valid([[l]],x^mask0))return false;core|=b}
    if(String(core)!==z.core)return false;cores.push(core);masks.push(mask0);continue
   }
@@ -3470,7 +3522,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {supportAntichainReverseCampaign,supportCoreIndexCampaign,supportArchiveCampaign,replaySupportArchive,supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -3505,6 +3557,7 @@ if(typeof module!=="undefined"){
   else if(process.argv[2]==="--support-archive")console.log(JSON.stringify(module.exports.supportArchiveCampaign()));
   else if(process.argv[2]==="--support-core")console.log(JSON.stringify(module.exports.supportCoreCampaign()));
   else if(process.argv[2]==="--support-demand")console.log(JSON.stringify(module.exports.supportDemandCampaign()));
+  else if(process.argv[2]==="--support-antichain-reverse")console.log(JSON.stringify(module.exports.supportAntichainReverseCampaign()));
   else if(process.argv[2]==="--support-core-index")console.log(JSON.stringify(module.exports.supportCoreIndexCampaign()));
   else if(process.argv[2]==="--component-productive")console.log(JSON.stringify(module.exports.componentProductiveCampaign()));
   else if(process.argv[2]==="--component-incremental")console.log(JSON.stringify(module.exports.componentIncrementalCampaign()));
