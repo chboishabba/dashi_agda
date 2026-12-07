@@ -1112,9 +1112,54 @@ function componentProductiveCampaign(){
 // every alternative, and only expand actually broken occurrences.
 // Horn closure is classical; DASHI integration with original query and
 // source-bound negative certificate. No uniform bound on branching.
-function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
+
+// §80: checked upward obstruction transport on immutable retained H.
+// Reuse original binary conflict and factored replay. Classical
+// resolution/subsumption; Johl Brown / DASHI integration.
+function supportBinaryCore(n,H,x,mask,B){
+ const G=[],orig=[],y=x^mask;
+ for(let j=0;j<H.length;j++){
+  let c=H[j],r=[],pass=false;B.pay(1+c.length*(n+1));
+  for(let l of c){if(mask&bit(Math.abs(l))){if(valid([[l]],y)){pass=true;break}}else r.push(l)}
+  if(!pass&&r.length<=2){G.push(r);orig.push(j)}
+ }
+ const I=implicationChart(n,G,B);if(!I.bad)return null;
+ const proof=binaryConflict(H,G,orig,I.conflict??0,B);
+ ck(verifyBinaryConflict(n,H,proof,B),"original binary conflict");
+ const factored=factorConflict(proof,B);
+ if(factored){const v=replayFactoredConflict(n,H,factored,B);ck(v&&key(v.root)===key(proof.clause),"original factored root")}
+ let core=0n;
+ for(let l of proof.clause){B.pay(n+1);let b=bit(Math.abs(l));ck((mask&b)!==0n&&!valid([[l]],y),"guard is activated false");core|=b}
+ return {core,proof,factored}
+}
+function supportCoreCampaign(){
+ let seed=87369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
+ let cases=0,points=0,witnesses=0,empty=0,coreHits=0,binaryNodes=0,baselineWork=0,learnedWork=0,tamper=0,baselineCalls=0,learnedCalls=0;
+ for(let n=1;n<=7;n++)for(let t=0;t<80;t++){
+  let B=new Work(100000000),F=source(n,seq(rnd(5*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B),x=BigInt(rnd(1<<n)),Q=productiveSource(n,F,x,B);
+  if(!Q.defect)continue;
+  let A=new Work(100000000),L=new Work(100000000),a=supportDemand(n,Q,x,A,4096,true),z=supportDemand(n,Q,x,L,4096,true,"binary"),exists=false;
+  for(let y=0n;y<1n<<BigInt(n);y++){points++;exists||=valid(Q.F,y)}
+  ck(a.status===z.status&&z.status===(exists?"WITNESS":"EMPTY"),"learned exact relation");
+  if(exists){witnesses++;ck(valid(Q.F,BigInt(z.witness)))}else{empty++;ck(verifySupportDemand(n,Q,x,z.receipt,B),"learned negative replay")}
+  cases++;coreHits+=z.stats.coreHits;binaryNodes+=z.stats.binaryNodes;baselineWork+=A.cap-A.left;learnedWork+=L.cap-L.left;baselineCalls+=a.stats.calls;learnedCalls+=z.stats.calls
+ }
+ let B=new Work(10000000),F=[[1],[-1,2,3],[-2,4],[-3,4],[-4]],Q=productiveSource(5,F,0n,B);
+ let a=supportDemand(5,Q,0n,B,4096,true),z=supportDemand(5,Q,0n,B,4096,true,"core");
+ ck(z.status==="EMPTY"&&z.stats.coreHits>0&&verifySupportDemand(5,Q,0n,z.receipt,B),"strict subset reuse");
+ const P=JSON.parse(JSON.stringify(z.receipt));let j=P.nodes.findIndex(v=>v.core!==v.mask);ck(j>=0,"strict core");P.nodes[j].core="0";ck(!verifySupportDemand(5,Q,0n,P,B),"tampered core");tamper++;
+ let J=[[1],[-1,2,3],[-1,2,-3],[-1,-2,3],[-1,-2,-3]],K=productiveSource(3,J,0n,B),q=supportDemand(3,K,0n,B,4096,true,"binary");
+ ck(q.status==="EMPTY"&&q.stats.binaryNodes>0&&q.receipt.nodes.some(v=>v.binary?.factored)&&verifySupportDemand(3,K,0n,q.receipt,B),"actual opposing paths");
+ let R=JSON.parse(JSON.stringify(q.receipt)),i=R.nodes.findIndex(v=>v.binary?.factored);R.nodes[i].binary.factored.roots=[0,0];ck(!verifySupportDemand(3,K,0n,R,B),"factored guard tamper");tamper++;
+ let U=productiveSource(3,[[1],[-1,2,3],[-2]],0n,B),w=supportDemand(3,U,0n,B,4096,true,"binary");ck(w.status==="WITNESS"&&valid(U.F,BigInt(w.witness)),"repairable obstruction");
+ let policy=exactProductiveAcquire(3,[[1],[-1,2,3],[-2]],10000000,0n,"support-learn");ck(policy.status==="WITNESS","policy integration");
+ ck(supportDemand(3,U,0n,B,0,true,"binary").status==="UNKNOWN","budget refusal");
+ return {cases,points,witnesses,empty,coreHits,binaryNodes,baselineWork,learnedWork,baselineCalls,learnedCalls,tamper,strictReuse:{baseline:a.stats,learned:z.stats,receipt:z.receipt},opposingPaths:q.stats,policy}
+}
+
+function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true,learning=false){
  ck(Q.defect>0&&Number.isSafeInteger(maxNodes)&&maxNodes>=0,"support demand");
- const H=Q.F.slice(0,-1),roots=[],dead=new Map(),nodes=[];
+ const H=Q.F.slice(0,-1),roots=[],dead=new Map(),nodes=[],cores=[];
  // Reuse the signed-walk occurrence-count discipline; only changed
  // incidences are updated, with exact rollback after every child.
  const inc=seq(n+1).map(()=>[]),counts=new Int32Array(H.length),broken=new Set(),alternatives=[];
@@ -1124,7 +1169,7 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
   ck(counts[j]>0,"retained original clause");alternatives.push(a)
  }}
  function flip(v,d){if(!indexed)return;for(let [j,a] of inc[v]){B.pay(3);counts[j]+=d*a;ck(counts[j]>=0,"signed incidence");if(counts[j]===0)broken.add(j);else broken.delete(j)}}
- const stats={visited:0,forced:0,branched:0,cacheHits:0,maxActive:0,roots:0,maxBranchDepth:0,maxBranchProduct:"1",calls:0};
+ const stats={visited:0,forced:0,branched:0,cacheHits:0,maxActive:0,roots:0,maxBranchDepth:0,maxBranchProduct:"1",calls:0,...(learning?{coreHits:0,binaryNodes:0}: {})};
  const pop=a=>{let k=0;for(;a;a&=a-1n){B.pay(n+1);k++}return k};
  function visit(mask,depth=0,product=1n){
   B.pay(n+1+product.toString(2).length);stats.calls++;
@@ -1132,6 +1177,7 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
   if(product>BigInt(stats.maxBranchProduct))stats.maxBranchProduct=String(product);
   let k=String(mask);
   if(dead.has(k)){stats.cacheHits++;return {status:"EMPTY",id:dead.get(k)}}
+  if(learning)for(let i=0;i<cores.length;i++){B.pay(n+1);if((cores[i]&mask)===cores[i]){stats.coreHits++;return {status:"EMPTY",id:i}}}
   if(stats.visited>=maxNodes)return {status:"UNKNOWN"};
   stats.visited++;stats.maxActive=Math.max(stats.maxActive,pop(mask));
   let y=x^mask,bad=-1,opts=null;
@@ -1146,12 +1192,15 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
   }
   if(bad<0){B.pay(1+n+Q.F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(valid(Q.F,y),"original support reopen");return {status:"WITNESS",witness:String(y)}}
   ck(opts.every(v=>!(mask&bit(v))),"indexed broken demand");B.pay(1+opts.length*(n+1));
+  if(learning==="binary"&&opts.length>1){let z=supportBinaryCore(n,H,x,mask,B);if(z){let id=nodes.length;B.pay(n+1);nodes.push({mask:k,core:String(z.core),binary:{proof:z.proof,factored:z.factored}});cores.push(z.core);dead.set(k,id);stats.binaryNodes++;return {status:"EMPTY",id}}}
   if(opts.length===1)stats.forced++;if(opts.length>1)stats.branched++;
   let children=[];
   const nextDepth=depth+Number(opts.length>1),nextProduct=product*BigInt(Math.max(1,opts.length));
   B.pay(1+product.toString(2).length*Math.max(1,Math.ceil(Math.log2(opts.length+1))));
   for(let v of opts){B.pay(n+1);flip(v,1);let z=visit(mask|bit(v),nextDepth,nextProduct);flip(v,-1);if(z.status!=="EMPTY")return z;children.push({v,id:z.id})}
-  const id=nodes.length;B.pay(1+children.length*(n+1));nodes.push({mask:k,clause:bad,children});dead.set(k,id);return {status:"EMPTY",id}
+  const id=nodes.length;B.pay(1+children.length*(n+1));let node={mask:k,clause:bad,children};
+  if(learning){let core=0n;for(let l of H[bad]){B.pay(n+1);if(valid([[l]],x))core|=bit(Math.abs(l))}for(let e of children){B.pay(n+1);core|=cores[e.id]&~bit(e.v)}ck((core&mask)===core,"derived core subset");node.core=String(core);cores.push(core)}
+  nodes.push(node);dead.set(k,id);return {status:"EMPTY",id}
  }
  for(let l of Q.repair){
   B.pay(n+1);ck(!valid([[l]],x),"initial false repair seed");
@@ -1159,27 +1208,36 @@ function supportDemand(n,Q,x,B,maxNodes=4096,indexed=true){
   if(z.status!=="EMPTY")return {...z,stats};
   roots.push({v,id:z.id})
  }
- return {status:"EMPTY",receipt:{nodes,roots},stats}
+ return {status:"EMPTY",receipt:{nodes,roots,...(learning?{learned:true}:{})},stats}
 }
 function verifySupportDemand(n,Q,x,P,B){
  if(!P||!Array.isArray(P.nodes)||!Array.isArray(P.roots)||P.roots.length!==Q.repair.length)return false;
- const H=Q.F.slice(0,-1),masks=[],all=(1n<<BigInt(n))-1n;
+ const H=Q.F.slice(0,-1),masks=[],cores=[],all=(1n<<BigInt(n))-1n,learned=P.learned===true;
  for(let i=0;i<P.nodes.length;i++){
   let z=P.nodes[i];B.pay(n+1);
-  if(!z||typeof z.mask!=="string"||!/^\d+$/.test(z.mask)||z.mask.length>n+1||!Number.isSafeInteger(z.clause)||z.clause<0||z.clause>=H.length||!Array.isArray(z.children))return false;
+  if(!z||typeof z.mask!=="string"||!/^\d+$/.test(z.mask)||z.mask.length>n+1)return false;
+  let mask0=BigInt(z.mask);if(!mask0||(mask0&~all)!==0n)return false;
+  if(learned&&(typeof z.core!=="string"||!/^\d+$/.test(z.core)||z.core.length>n+1))return false;
+  if(learned&&z.binary){let p=z.binary.proof;if(!verifyBinaryConflict(n,H,p,B))return false;
+   if(p.paths){const v=replayFactoredConflict(n,H,z.binary.factored,B);if(!v||key(v.root)!==key(p.clause))return false}else if(z.binary.factored!==null)return false;
+   let core=0n;for(let l of p.clause){B.pay(n+1);let b=bit(Math.abs(l));if(!(mask0&b)||valid([[l]],x^mask0))return false;core|=b}
+   if(String(core)!==z.core)return false;cores.push(core);masks.push(mask0);continue
+  }
+  if(!Number.isSafeInteger(z.clause)||z.clause<0||z.clause>=H.length||!Array.isArray(z.children))return false;
   let mask=BigInt(z.mask),c=H[z.clause];B.pay(1+c.length*(n+1)+c.length*c.length);
   if(!mask||(mask&~all)!==0n||valid([c],x^mask)||!valid([c],x))return false;
   let opts=[...new Set(c.filter(l=>!valid([[l]],x)).map(l=>Math.abs(l)))];
   if(opts.length!==z.children.length)return false;
   for(let j=0;j<opts.length;j++){
    let v=opts[j],e=z.children[j];B.pay(n+1);
-   if(mask&bit(v)||!e||e.v!==v||!Number.isSafeInteger(e.id)||e.id<0||e.id>=i||masks[e.id]!== (mask|bit(v)))return false
+   if(mask&bit(v)||!e||e.v!==v||!Number.isSafeInteger(e.id)||e.id<0||e.id>=i||(learned?(cores[e.id]&(mask|bit(v)))!==cores[e.id]:masks[e.id]!== (mask|bit(v))))return false
   }
+  if(learned){let core=0n;for(let l of c){B.pay(n+1);if(valid([[l]],x))core|=bit(Math.abs(l))}for(let e of z.children){B.pay(n+1);core|=cores[e.id]&~bit(e.v)}if((core&mask)!==core||String(core)!==z.core)return false;cores.push(core)}
   masks.push(mask)
  }
  for(let j=0;j<Q.repair.length;j++){
   let v=Math.abs(Q.repair[j]),e=P.roots[j];B.pay(n+1);
-  if(valid([[Q.repair[j]]],x)||!e||e.v!==v||!Number.isSafeInteger(e.id)||e.id<0||e.id>=masks.length||masks[e.id]!==bit(v))return false
+  if(valid([[Q.repair[j]]],x)||!e||e.v!==v||!Number.isSafeInteger(e.id)||e.id<0||e.id>=masks.length||(learned?(cores[e.id]&bit(v))!==cores[e.id]:masks[e.id]!==bit(v)))return false
  }
  return true
 }
@@ -1220,7 +1278,7 @@ function supportDemandCampaign(){
 }
 
  function exactProductiveAcquire(n,input,cap,initial=0n,cube=false){
-  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...((cube==='component'||cube==='component-incremental')?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{}),...(cube==='support'?{supportNodes:0,supportForced:0,supportBranches:0,maxSupportActive:0,supportFallbacks:0,maxSupportBranchDepth:0,maxSupportBranchProduct:"1",supportCalls:0}:{})},x=initial;
+  let B=new Work(cap),stats={moves:0,queries:0,remaining:null,empty:false,...(cube?{cubes:0,axes:0,joins:0}:{}),...((cube==='component'||cube==='component-incremental')?{componentCalls:0,maxComponentWidth:0,maxPartitionWidth:0,componentEmpty:0}:{}),...(['support','support-learn'].includes(cube)?{supportNodes:0,supportForced:0,supportBranches:0,maxSupportActive:0,supportFallbacks:0,maxSupportBranchDepth:0,maxSupportBranchProduct:"1",supportCalls:0}:{})},x=initial;
   try{
    const F=source(n,input,B),V=1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0);
    const componentIndex=cube==='component-incremental'?retainedSatisfiedComponentIndex(n,B):null;
@@ -1232,8 +1290,8 @@ function supportDemandCampaign(){
     if(cube==='component'||cube==='component-incremental'){
      z=componentProductive(n,Q,x,B,componentIndex);if(componentIndex)Object.assign(stats,componentIndex.stats());stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive component',work:cap-B.left,stats}}
-    }else if(cube==='support'){
-     z=supportDemand(n,Q,x,B);rootedSupport=z.status==='WITNESS';stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);stats.maxSupportBranchDepth=Math.max(stats.maxSupportBranchDepth,z.stats.maxBranchDepth);if(BigInt(z.stats.maxBranchProduct)>BigInt(stats.maxSupportBranchProduct))stats.maxSupportBranchProduct=z.stats.maxBranchProduct;stats.supportCalls+=z.stats.calls;
+    }else if(cube==='support'||cube==='support-learn'){
+     z=supportDemand(n,Q,x,B,4096,true,cube==='support-learn'?'binary':false);if(cube==='support-learn'){stats.coreHits=(stats.coreHits??0)+z.stats.coreHits;stats.binaryNodes=(stats.binaryNodes??0)+z.stats.binaryNodes}rootedSupport=z.status==='WITNESS';stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);stats.maxSupportBranchDepth=Math.max(stats.maxSupportBranchDepth,z.stats.maxBranchDepth);if(BigInt(z.stats.maxBranchProduct)>BigInt(stats.maxSupportBranchProduct))stats.maxSupportBranchProduct=z.stats.maxBranchProduct;stats.supportCalls+=z.stats.calls;
      if(z.status==='EMPTY'){ck(verifySupportDemand(n,Q,x,z.receipt,B),'support negative replay');stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive support',work:cap-B.left,stats}}
      if(z.status==='UNKNOWN'){stats.supportFallbacks++;z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
     }else{z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
@@ -2824,6 +2882,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='cube-support-learn')return exactProductiveAcquire(n,input,cap,0n,'support-learn');
  if(mode==='cube-support-productive')return exactProductiveAcquire(n,input,cap,0n,'support');
  if(mode==='cube-component-productive')return exactProductiveAcquire(n,input,cap,0n,'component');
  if(mode==='cube-productive')return exactProductiveAcquire(n,input,cap,0n,true);
@@ -3293,7 +3352,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {supportCoreCampaign,supportDemand,verifySupportDemand,supportDemandCampaign,componentProductive,componentProductiveCampaign,componentIncrementalCampaign,repairCubeLedger,coarsenRepairCube,repairCubeCampaign,productiveSource,exactProductiveAcquire,exactProductiveCampaign,oneDefectLift,oneDefectCampaign,corridorAcquire,corridorCampaign,breakFirstAcquire,breakHeldoutCampaign,wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -3325,6 +3384,7 @@ if(typeof module!=="undefined"){
   if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
   else if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
   else if(process.argv[2]==="--transversal-campaign")console.log(JSON.stringify(module.exports.transversalCampaign()));
+  else if(process.argv[2]==="--support-core")console.log(JSON.stringify(module.exports.supportCoreCampaign()));
   else if(process.argv[2]==="--support-demand")console.log(JSON.stringify(module.exports.supportDemandCampaign()));
   else if(process.argv[2]==="--component-productive")console.log(JSON.stringify(module.exports.componentProductiveCampaign()));
   else if(process.argv[2]==="--component-incremental")console.log(JSON.stringify(module.exports.componentIncrementalCampaign()));
