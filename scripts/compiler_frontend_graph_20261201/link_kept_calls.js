@@ -1,5 +1,8 @@
 // Link only same-run, source-bound, non-generic direct FnItem calls.
 // Reuse the existing scalar CFG adapter and actual recursive valuation backend.
+// Extra arguments use reserved fixed-address lanes (internal ABI mailbox).
+// The callee consumes and clears them before any original body row executes.
+// This is sequential scalar transport, not general source memory/borrowing.
 // No guessed item identity, indirect dispatch, unchecked assertion or new VM.
 const {lower}=require("./lower_kept_cfg"),{validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
@@ -16,33 +19,63 @@ function link(records,root){
  for(let i=0;i<queue.length;i++){
   const key=queue[i];if(bodies.has(key))continue;
   const x=byKey.get(key);need(x,"missing direct callee "+key);
-  const g=lower(x.body,x.table,{linked:true});bodies.set(key,g);
+  const g=lower(x.body,x.table,{linked:true});need(g.memory===0,"non-scalar linked body");bodies.set(key,g);
   for(const call of g.calls){need(byKey.has(call.key),"unresolved direct callee "+call.key);if(!bodies.has(call.key))queue.push(call.key)}
   need(queue.length<=10000,"link discovery budget");
  }
- // Each function owns a local register chart, embedded in the common
- // max-width register carrier. Native call semantics save the caller,
- // clear the callee, pass argument in r0 and restore result on return.
- // Entry phi transports r0 to original Blaze argument local _1.
- const entries=new Map();let cursor=2,registers=2;
- for(const [key,g] of bodies){entries.set(key,cursor);cursor+=1+g.rows.length;registers=Math.max(registers,g.registers)}
+ for(const g of bodies.values())for(const c of g.calls)need(c.args.length===bodies.get(c.key).args,"direct call arity mismatch");
+ const rootArity=bodies.get(root).args;
+ let registers=Math.max(2,rootArity+1),memory=0;
+ for(const g of bodies.values()){registers=Math.max(registers,g.registers);memory=Math.max(memory,g.args-1)}
+ // The zero register is outside ALL local/constant/argument charts and
+ // never written. No source row can address the mailbox or this register.
+ const zero=registers;if(memory)registers++;
+ const layouts=new Map();let cursor=Math.max(0,rootArity-1)+2;
+ for(const [key,g] of bodies){
+  const entry=cursor,entryRows=1+2*Math.max(0,g.args-1),relocs=new Map(g.calls.map(c=>[c.row,c]));
+  cursor+=entryRows;
+  const starts=[];
+  for(let i=0;i<g.rows.length;i++){starts.push(cursor);cursor+=1+Math.max(0,(relocs.get(i)?.args.length??1)-1)}
+  layouts.set(key,{entry,entryRows,starts,relocs,end:cursor});
+ }
  need(cursor<=10000,"linked row cap");
  const edge=(target=0,phi=[])=>({target,phi});
  const row=(op,dst=0,a=0,yes=edge(),no=edge())=>({op,dst,a,b:0,literal:0,yes,no});
- const rows=[row("call",0,1,edge(entries.get(root)),edge(1)),row("halt")];
- const origins=["link:entry:"+root,"link:halt:"+root],functions=[];
+ const rows=[],origins=[],functions=[];
+ function emit(r,o){rows.push(r);origins.push(o)}
+ function stores(args,o){for(let i=1;i<args.length;i++)emit(row("store",i-1,args[i],edge(rows.length+1)),o+":arg-store:"+i)}
+ const rootArgs=Array.from({length:rootArity},(_,i)=>i+1);
+ stores(rootArgs,"link:entry:"+root);
+ emit(row("call",0,rootArgs[0]??0,edge(layouts.get(root).entry),edge(rows.length+1)),"link:entry:"+root);
+ emit(row("halt"),"link:halt:"+root);
  for(const [key,g] of bodies){
-  const entry=entries.get(key),base=entry+1,relocs=new Map(g.calls.map(c=>[c.row,c.key]));
-  rows.push(row("jump",0,0,edge(base+g.entry,[[1,0]])));origins.push("link:argument:"+key);
-  const shift=e=>edge(base+e.target,e.phi.map(p=>p.slice()));
-  for(let i=0;i<g.rows.length;i++){
-   const r=g.rows[i];let out={...r,yes:shift(r.yes),no:shift(r.no)};
-   if(r.op==="call"){const target=entries.get(relocs.get(i));need(target!==undefined,"missing relocation");out.yes=edge(target)}
-   if(r.op==="ret"){out.yes=edge();out.no=edge()}
-   rows.push(out);origins.push("item:"+key+":"+g.origins[i]);
+  const {entry,entryRows,starts,relocs,end}=layouts.get(key);
+  need(rows.length===entry,"entry layout");
+  // Passing the first argument via the existing native call lane; zero
+  // arguments discard that lane. Load every remaining argument and clear
+  // the corresponding mailbox slot BEFORE entering the original body.
+  emit(g.args?row("jump",0,0,edge(rows.length+1,[[1,0]])):
+               row("constant",0,0,edge(rows.length+1)),"link:argument:"+key);
+  for(let i=1;i<g.args;i++){
+   emit(row("load",i+1,i-1,edge(rows.length+1)),"link:arg-load:"+key+":"+i);
+   emit(row("store",i-1,zero,edge(rows.length+1)),"link:arg-clear:"+key+":"+i);
   }
-  functions.push({key,name:byKey.get(key).name,entry,rows:g.rows.length+1,registers:g.registers});
+  need(rows.length===entry+entryRows&&rows.length===starts[g.entry],"entry body layout");
+  const shift=e=>edge(starts[e.target],e.phi.map(p=>p.slice()));
+  for(let i=0;i<g.rows.length;i++){
+   need(rows.length===starts[i],"body relocation");
+   const r=g.rows[i],o="item:"+key+":"+g.origins[i];
+   let out={...r,yes:shift(r.yes),no:shift(r.no)};
+   if(r.op==="call"){
+    const c=relocs.get(i),target=layouts.get(c?.key)?.entry;need(target!==undefined,"missing relocation");
+    stores(c.args,o);out.a=c.args[0]??0;out.yes=edge(target);
+   }
+   if(r.op==="ret"){out.yes=edge();out.no=edge()}
+   emit(out,o);
+  }
+  need(rows.length===end,"body extent");
+  functions.push({key,name:byKey.get(key).name,entry,rows:end-entry,registers:g.registers,args:g.args});
  }
- return validate({registers,memory:0,args:1,entry:0,rows,origins,functions,root});
+ return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root});
 }
 module.exports={link};
