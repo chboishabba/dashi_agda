@@ -276,3 +276,46 @@ selectorAllReversed :
   Cube.xyz selectorCube x ≡ Cube.zyx selectorCube x
 selectorAllReversed =
   Cube.xyz-zyx {c = selectorCube} {r = selectorFaces} selectorExactFaces
+
+------------------------------------------------------------------------
+-- DASHI / Johl Brown: common E8 arithmetic action compiler.  Instantiate
+-- on the original lattice, not on a new finite cube.  The concrete matrix
+-- identities are executed in check_e8_coxeter_golden_phase_weld.cjs;
+-- the lattice/real scalar-extension inhabitants remain separate.
+-- Fibonacci prior art and the Bishop real constructors remain attributed
+-- by their original owners; the generic cube compiler consumes them.
+------------------------------------------------------------------------
+
+module ArithmeticActionCube
+  (L : Set) (inflate refine phase : L → L)
+  (ir : (x : L) → refine (inflate x) ≡ inflate (refine x))
+  (ip : (x : L) → phase (inflate x) ≡ inflate (phase x))
+  (rp : (x : L) → phase (refine x) ≡ refine (phase x)) where
+
+  arithmeticCube : Cube.Cube
+  arithmeticCube = record
+    { A = L ; B = L ; C = L ; D = L
+    ; E = L ; F = L ; H = L ; I = L
+    ; x00 = inflate ; x10 = inflate ; x01 = inflate ; x11 = inflate
+    ; y00 = refine ; y10 = refine ; y01 = refine ; y11 = refine
+    ; z00 = phase ; z10 = phase ; z01 = phase ; z11 = phase }
+
+  arithmeticFaces : Cube.Faces arithmeticCube
+  arithmeticFaces = record
+    { Rxy0 = λ _ → ⊥ ; Rxz0 = λ _ → ⊥ ; Ryz0 = λ _ → ⊥
+    ; Rxy1 = λ _ → ⊥ ; Rxz1 = λ _ → ⊥ ; Ryz1 = λ _ → ⊥ }
+
+  arithmeticExactFaces : Cube.ExactFaces arithmeticCube arithmeticFaces
+  arithmeticExactFaces = record
+    { pxy0 = Diagram.commutingSquareWitness ir
+    ; pxz0 = Diagram.commutingSquareWitness ip
+    ; pyz0 = Diagram.commutingSquareWitness rp
+    ; pxy1 = Diagram.commutingSquareWitness ir
+    ; pxz1 = Diagram.commutingSquareWitness ip
+    ; pyz1 = Diagram.commutingSquareWitness rp }
+
+  arithmeticAllReversed :
+    (x : L) → Cube.xyz arithmeticCube x ≡ Cube.zyx arithmeticCube x
+  arithmeticAllReversed =
+    Cube.xyz-zyx {c = arithmeticCube} {r = arithmeticFaces}
+      arithmeticExactFaces
