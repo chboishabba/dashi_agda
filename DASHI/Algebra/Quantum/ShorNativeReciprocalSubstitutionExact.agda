@@ -2385,6 +2385,72 @@ module AtDimension (n : Nat) where
       observerAllPaths observe x =
         Cube.xyz-zyx (observerExactFaces observe) x
 
+      -- Split the literal allFin enumeration into zero and two
+      -- nonzero sheets. The upper sheet is the reflected lower
+      -- sheet, in reverse order. No prime hypothesis is required.
+      lowerSheet : List Nat
+      lowerSheet = map (λ i → suc (Fin.toℕ i)) (allFin t)
+
+      upperSheet : List Nat
+      upperSheet = map (p ∸_) lowerSheet
+
+      pointedSheets : List Nat
+      pointedSheets = zero ∷ (lowerSheet ++ upperSheet)
+
+      lowerSheetBound : ∀ i : Fin.Fin t → suc (Fin.toℕ i) ≤ t
+      lowerSheetBound i = FinP.toℕ<n i
+
+      twiceIndex : 2 * t ≡ t + t
+      twiceIndex = cong (t +_) (*-identityˡ t)
+
+      halfBelowConductor : t < p
+      halfBelowConductor = s≤s
+        (subst (t ≤_) (sym twiceIndex) (m≤m+n t t))
+
+      lowerSheetSmall : ∀ i : Fin.Fin t → suc (Fin.toℕ i) < p
+      lowerSheetSmall i = ≤-<-trans (lowerSheetBound i) halfBelowConductor
+
+      upperSheetPositive : ∀ i : Fin.Fin t → 0 < p ∸ suc (Fin.toℕ i)
+      upperSheetPositive i = m<n⇒0<n∸m (lowerSheetSmall i)
+
+      sheetPairSum : ∀ i : Fin.Fin t →
+        suc (Fin.toℕ i) + (p ∸ suc (Fin.toℕ i)) ≡ p
+      sheetPairSum i =
+        trans (+-comm _ _) (m∸n+n≡m (<⇒≤ (lowerSheetSmall i)))
+
+      sheetSquareAgreement : ∀ i : Fin.Fin t →
+        plusIndex (suc (Fin.toℕ i)) ≡
+        plusIndex (p ∸ suc (Fin.toℕ i))
+      sheetSquareAgreement i = squareAntipodal (2 * t) _ _ (sheetPairSum i)
+
+      -- Exact cardinality of the pointed chart, independent of its
+      -- enumeration permutation (which still needs uniqueness).
+      pointedSheetsLength : length pointedSheets ≡ p
+      pointedSheetsLength = cong suc
+        (trans (appendLength lowerSheet upperSheet)
+          (trans (cong₂ _+_ lowerLength upperLength) (sym twiceIndex)))
+        where
+          lowerLength : length lowerSheet ≡ t
+          lowerLength = trans (LP.length-map _ (allFin t)) (lengthAllFin t)
+          upperLength : length upperSheet ≡ t
+          upperLength = trans (LP.length-map _ lowerSheet) lowerLength
+
+      -- Every weighted downstream observer agrees on opposite sheets.
+      -- This is the actual pointwise transport used by the fold.
+      pairedSheetFold : (f : Nat → Nat) →
+        Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet ≡
+        Reindex.foldNat (λ x → f (plusIndex x)) upperSheet
+      pairedSheetFold f =
+        trans (Reindex.foldMap (λ x → f (plusIndex x))
+          (λ i → suc (Fin.toℕ i)) (allFin t))
+          (trans (Reindex.foldPointwise _ _ (allFin t)
+            (λ i → cong f (sheetSquareAgreement i)))
+            (trans (sym (Reindex.foldMap
+              (λ x → f (plusIndex (p ∸ x)))
+              (λ i → suc (Fin.toℕ i)) (allFin t)))
+              (sym (Reindex.foldMap (λ x → f (plusIndex x))
+                (p ∸_) lowerSheet))))
+
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
       evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
