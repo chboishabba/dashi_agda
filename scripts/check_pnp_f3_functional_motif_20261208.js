@@ -531,7 +531,7 @@ function motifs(){
  // A table is indexed by actual active sign coordinates in sorted order.
  function hyperfabricAcquire(m,rows,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&caps&&["work","cells","width"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0)&&caps.width<=20,"hyperfabric caps");
-  const goal=caps.goal??"witness",rowMode=caps.rowMode??"direct";ck((goal==="witness"||goal==="count")&&["direct","chain"].includes(rowMode),"goal/mode");
+  const goal=caps.goal??"witness",rowMode=caps.rowMode??"direct";ck((goal==="witness"||goal==="count")&&["direct","chain","tree"].includes(rowMode),"goal/mode");
   const originalM=m,originalRows=rows;let aux=0;
   let work=0,cells=0,bitReserve=0n,peak=0,joins=0,hits=0,initialHits=0,steps=0,serial=0,tableID=0;
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k},reserve=k=>{if(k>caps.cells-cells)throw stop;cells+=k};
@@ -539,7 +539,7 @@ function motifs(){
   try{
    pay(1+m+rows.length);
    const domains=Array(m).fill(2);
-   if(rowMode==="chain"){
+   if(rowMode!=="direct"){
     let lowered=[];
     for(let row of rows){
      pay(1+row.length);let last=-1;
@@ -548,9 +548,20 @@ function motifs(){
      // Each introduced coordinate is the unique prefix sum in F3.
      // 0 is admissible for these auxiliary sums, not original signs.
      const addRow=a=>{pay(1+a.length);lowered.push(a.sort((x,y)=>x[0]-y[0]))};
-     let prev=m++;domains.push(3);aux++;addRow([row[0],row[1],[prev,2]]);
-     for(let j=2;j<row.length-2;j++){let next=m++;domains.push(3);aux++;addRow([row[j],[prev,1],[next,2]]);prev=next}
-     addRow([row[row.length-2],row[row.length-1],[prev,1]]);
+     if(rowMode==="tree"){
+      // Prior syntheses become child coordinates of the next local cell.
+      // Use intervals, not expanded Cartesian products or copied slices.
+      function tree(lo,hi){
+       pay(1);if(hi-lo===1)return row[lo];
+       let mid=lo+Math.floor((hi-lo)/2),a=tree(lo,mid),b=tree(mid,hi),v=m++;
+       domains.push(3);aux++;addRow([a,b,[v,2]]);return [v,1]
+      }
+      let mid=Math.floor(row.length/2);addRow([tree(0,mid),tree(mid,row.length)]);
+     }else{
+      let prev=m++;domains.push(3);aux++;addRow([row[0],row[1],[prev,2]]);
+      for(let j=2;j<row.length-2;j++){let next=m++;domains.push(3);aux++;addRow([row[j],[prev,1],[next,2]]);prev=next}
+      addRow([row[row.length-2],row[row.length-1],[prev,1]]);
+     }
     }
     rows=lowered
    }
@@ -682,12 +693,12 @@ function motifs(){
    let R=[Array.from({length:n},(_,i)=>[i,1])],expected=(2n**BigInt(n)+2n*(-1n)**BigInt(n))/3n;
    let q=hyperfabricAcquire(n,R,{...caps,rowMode:"chain",width:3}),w=hyperfabricAcquire(n,R,{...caps,rowMode:"chain",goal:"witness",width:3}),old=hyperfabricAcquire(n,R,{...caps,width:3});
    ck(q.status==="WITNESS"&&q.count===String(expected)&&w.status==="WITNESS"&&(n===4||old.status==="UNKNOWN"),"wide ternary chain");
-   wide.push({n,count:{...q,word:undefined},witness:{...w,word:undefined},direct:old.status})
+   let t=hyperfabricAcquire(n,R,{...caps,rowMode:"tree",width:3}),tw=hyperfabricAcquire(n,R,{...caps,rowMode:"tree",goal:"witness",width:3});ck(t.status==="WITNESS"&&t.count===q.count&&tw.status==="WITNESS","balanced synthesis tree");wide.push({n,count:{...q,word:undefined},witness:{...w,word:undefined},tree:{...t,word:undefined},treeWitness:{...tw,word:undefined},direct:old.status})
   }
   let chained=0;
   for(let mask=0;mask<256;mask++){
    let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),N=0n;for(let b=0;b<8;b++)N+=BigInt(V.valid(F,BigInt(b)));
-   let q=hyperfabricSource(S,{...caps,rowMode:"chain"});ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N,"chained original source");chained++
+   for(let rowMode of ["chain","tree"]){let q=hyperfabricSource(S,{...caps,rowMode});ck(q.status!=="UNKNOWN"&&BigInt(q.count)===N,"recursive original source");chained++}
   }
   for(let k of ["cells","width","work"]){let q=hyperfabricAcquire(3,[[[0,1],[1,1],[2,1]]],{...caps,[k]:0});ck(q.status==="UNKNOWN","local admission")}
   return {cases,points,counts,witnesses,work,hits,peak,family,wide,chained,status:"PASS"}
