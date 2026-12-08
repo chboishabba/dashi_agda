@@ -2,6 +2,8 @@ import GRHEPActualReflectionExact
 import GRHEPShiftedWidthMassExact
 import Zeta23.ThmE.FullLineChiProof
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import Mathlib.Analysis.Analytic.Order
 import Mathlib.Tactic
 
 /-! Johl Brown / DASHI. Original EP far-left functional-equation
@@ -12,7 +14,7 @@ Mathlib and original zeta23/PNT+ authorship, Apache-2.0 retained.
 Source-written, unelaborated. -/
 noncomputable section
 namespace Dashi.GRHEPFarLeftExact
-open Complex Zeta23 Zeta23.ThmE
+open Complex Zeta23 Zeta23.ThmE Filter Topology
 open Dashi.GRHEPActualReflectionExact Dashi.GRHEPShiftedWidthMassExact
 
 -- Same archChi, extended to every nonpole argument, not merely the
@@ -409,6 +411,157 @@ theorem reflected_norm_original_shape {q : ℕ} [NeZero q]
   linarith
 
 #print axioms reflected_norm_original_shape
+
+
+-- Use the entire reciprocal Gamma, not Gamma's total value at a pole.
+-- This recursion isolates exactly one linear zero at the specified
+-- negative integer. Mathlib Gamma/Beta owns the global recurrence.
+def gammaPoleUnit : ℕ → ℂ → ℂ
+  | 0 => fun z => (Complex.Gamma (z+1))⁻¹
+  | n+1 => fun z => z*gammaPoleUnit n (z+1)
+
+theorem gammaPoleUnit_factor (n : ℕ) (z : ℂ) :
+    (Complex.Gamma z)⁻¹ = (z+(n:ℂ))*gammaPoleUnit n z := by
+  induction n generalizing z with
+  | zero =>
+    simpa [gammaPoleUnit] using
+      Complex.one_div_Gamma_eq_self_mul_one_div_Gamma_add_one z
+  | succ n ih =>
+    rw [Complex.one_div_Gamma_eq_self_mul_one_div_Gamma_add_one z,ih (z+1)]
+    simp only [gammaPoleUnit,Nat.cast_succ]
+    ring
+
+theorem gammaPoleUnit_analytic (n : ℕ) (z : ℂ) :
+    AnalyticAt ℂ (gammaPoleUnit n) z := by
+  induction n generalizing z with
+  | zero =>
+    change AnalyticAt ℂ (fun w => (Complex.Gamma (w+1))⁻¹) z
+    exact (Complex.differentiable_one_div_Gamma.analyticAt (z+1)).comp
+      (by fun_prop)
+  | succ n ih =>
+    change AnalyticAt ℂ (fun w => w*gammaPoleUnit n (w+1)) z
+    exact analyticAt_id.mul ((ih (z+1)).comp (by fun_prop))
+
+theorem gammaPoleUnit_ne (n : ℕ) : gammaPoleUnit n (-(n:ℂ)) ≠ 0 := by
+  induction n with
+  | zero => simp [gammaPoleUnit,Complex.Gamma_one]
+  | succ n ih =>
+    simp only [gammaPoleUnit,Nat.cast_succ]
+    have he : -((n:ℂ)+1)+1=-(n:ℂ) := by ring
+    rw [he]
+    apply mul_ne_zero _ ih
+    exact neg_ne_zero.mpr (by exact_mod_cast (Nat.succ_ne_zero n))
+
+-- Recover the literal entire L as the completed source times the
+-- reciprocal of its archimedean factor, including at trivial zeros.
+def archReciprocal (q κ : ℕ) (s : ℂ) : ℂ :=
+    ((q:ℂ)^(s/2))⁻¹ *
+    ((Real.pi:ℂ)^(-(s+(κ:ℂ))/2))⁻¹
+
+theorem archReciprocal_analytic (q κ : ℕ) [NeZero q] (s : ℂ) :
+    AnalyticAt ℂ (archReciprocal q κ) s := by
+  have hq : (q:ℂ)≠0 := by exact_mod_cast NeZero.ne q
+  have hp : (Real.pi:ℂ)≠0 := by exact_mod_cast Real.pi_ne_zero
+  have h1 : Differentiable ℂ (fun z : ℂ => (q:ℂ)^(z/2)) :=
+    fun z => DifferentiableAt.const_cpow (by fun_prop) (Or.inl hq)
+  have h2 : Differentiable ℂ (fun z : ℂ => (Real.pi:ℂ)^(-(z+(κ:ℂ))/2)) :=
+    fun z => DifferentiableAt.const_cpow (by fun_prop) (Or.inl hp)
+  have h1n : (q:ℂ)^(s/2)≠0 := q_cpow_ne_zero q s
+  have h2n : (Real.pi:ℂ)^(-(s+(κ:ℂ))/2)≠0 := by
+    simp [Complex.cpow_eq_zero_iff,hp]
+  exact ((h1.analyticAt s).inv h1n).mul ((h2.analyticAt s).inv h2n)
+
+theorem archReciprocal_ne (q κ : ℕ) [NeZero q] (s : ℂ) :
+    archReciprocal q κ s≠0 := by
+  have hp : (Real.pi:ℂ)≠0 := by exact_mod_cast Real.pi_ne_zero
+  unfold archReciprocal
+  exact mul_ne_zero (inv_ne_zero (q_cpow_ne_zero q s))
+    (inv_ne_zero (by simp [Complex.cpow_eq_zero_iff,hp]))
+
+theorem actual_L_reciprocal {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (s : ℂ) :
+    χ.LFunction s = completedLSym χ s * archReciprocal q (parity χ) s *
+      (Complex.Gamma ((s+(parity χ:ℂ))/2))⁻¹ := by
+  rw [actual_L_quotient χ hq]
+  simp only [Pi.div_apply,archChi,archReciprocal,div_eq_mul_inv,mul_inv]
+  ring
+
+-- Address all Gamma poles by p=-κ-2n, so even origin is n=0,
+-- odd first negative zero is n=0. This removes parity reindexing
+-- ambiguity in the explicit-formula trivial residue sum.
+theorem actual_gamma_zero_order {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (n : ℕ) :
+    analyticOrderAt χ.LFunction (-(parity χ:ℂ)-2*(n:ℂ)) = 1 := by
+  let p : ℂ := -(parity χ:ℂ)-2*(n:ℂ)
+  let w : ℂ → ℂ := fun s => (s+(parity χ:ℂ))/2
+  let h : ℂ → ℂ := fun s => completedLSym χ s *
+    archReciprocal q (parity χ) s * gammaPoleUnit n (w s) / 2
+  have hL := DirichletCharacter.differentiable_LFunction (ne_one_of_primitive hq hp)
+  have hcomp := differentiable_completedLSym (ne_one_of_primitive hq hp)
+  have hw : w p = -(n:ℂ) := by dsimp [w,p]; ring
+  have hp0 : p.re≤0 := by
+    simp [p,Complex.mul_re]
+    linarith [Nat.cast_nonneg (α:=ℝ) (parity χ),Nat.cast_nonneg (α:=ℝ) n]
+  have hcn := completed_ne_of_re_outside χ hq hp (Or.inl hp0)
+  have ha : AnalyticAt ℂ h p := by
+    exact (((hcomp.analyticAt p).mul (archReciprocal_analytic q (parity χ) p)).mul
+      ((gammaPoleUnit_analytic n (w p)).comp (by unfold w; fun_prop))).div
+      analyticAt_const (by norm_num)
+  have hn : h p≠0 := by
+    dsimp only [h]
+    rw [hw]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero hcn (archReciprocal_ne q (parity χ) p))
+      (gammaPoleUnit_ne n)) (by norm_num)
+  have he : ∀ s : ℂ, χ.LFunction s = (s-p)^1 • h s := by
+    intro s
+    rw [actual_L_reciprocal χ hq, gammaPoleUnit_factor n]
+    simp only [pow_one,smul_eq_mul]
+    dsimp [h,w,p]
+    ring
+  change analyticOrderAt χ.LFunction p=1
+  exact ((hL.analyticAt p).analyticOrderAt_eq_natCast (n:=1)).2
+    ⟨h,ha,hn,Filter.Eventually.of_forall he⟩
+
+theorem actual_origin_order {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive) :
+    analyticOrderNatAt χ.LFunction 0 = 1-parity χ := by
+  have hk := parity_le_one' χ
+  have hL := DirichletCharacter.differentiable_LFunction (ne_one_of_primitive hq hp)
+  have hcn := completed_ne_of_re_outside χ hq hp (z:= (0:ℂ)) (Or.inl (by simp))
+  rcases (show parity χ=0 ∨ parity χ=1 by omega) with h0 | h1
+  · have h := actual_gamma_zero_order χ hq hp 0
+    simp [h0] at h
+    simp [analyticOrderNatAt,h,h0]
+  · have hn : χ.LFunction 0≠0 := by
+      rw [actual_L_reciprocal χ hq,h1]
+      apply mul_ne_zero (mul_ne_zero hcn (archReciprocal_ne q 1 0))
+      apply inv_ne_zero
+      apply Complex.Gamma_ne_zero
+      intro n he
+      have hr := congrArg Complex.re he
+      simp [Complex.div_ofNat_re] at hr
+      linarith [Nat.cast_nonneg (α:=ℝ) n]
+    have ho := (hL.analyticAt 0).analyticOrderAt_eq_zero.mpr hn
+    simp [analyticOrderNatAt,ho,h1]
+
+theorem actual_negative_trivial_order {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (n : ℕ) (hn : 1≤n) :
+    analyticOrderNatAt χ.LFunction ((parity χ:ℂ)-2*(n:ℂ)) = 1 := by
+  have hk := parity_le_one' χ
+  have hm : parity χ≤n := le_trans hk hn
+  have he : (parity χ:ℂ)-2*(n:ℂ) =
+      -(parity χ:ℂ)-2*((n-parity χ:ℕ):ℂ) := by
+    rw [Nat.cast_sub hm]
+    ring
+  rw [he,analyticOrderNatAt,actual_gamma_zero_order χ hq hp]
+  rfl
+
+#print axioms gammaPoleUnit_factor
+#print axioms actual_gamma_zero_order
+#print axioms actual_origin_order
+#print axioms actual_negative_trivial_order
 
 #print axioms reflected_L_logDeriv
 end Dashi.GRHEPFarLeftExact
