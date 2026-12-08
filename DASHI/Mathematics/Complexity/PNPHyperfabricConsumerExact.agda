@@ -48,3 +48,118 @@ module Actual (X Time Key Decision Version : Set)
   indexedVersionAligned : ∀ {Depth Frob : Set} →
     Q.Index X Time Depth Frob Version → Set
   indexedVersionAligned k = Q.Index.version k ≡ version (Q.Index.time k)
+
+
+-- §131: literal incidence specialization of the existing typed Hyperfabric.
+-- Scope vertices own local assignments; original variable edges own shared bits.
+-- No functional extensionality or proof irrelevance is assumed.
+import DASHI.Reasoning.TypedHyperfabricCore as H
+import DASHI.Reasoning.TypedHyperfabricConsumerReductionBridgeExact as SR
+
+module Incidence (Scope Var : Set)
+  (Inc : Scope → Var → Set)
+  (Accept : (s : Scope) → ((v : Var) → Inc s v → Bool) → Set)
+  (respect : (s : Scope) →
+    (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) → Accept s a → Accept s b) where
+
+  record Local (s : Scope) : Set where
+    field
+      localValue : (v : Var) → Inc s v → Bool
+      localOK : Accept s localValue
+  open Local
+
+  fabric : H.TypedHyperfabric Scope Var
+  fabric = record
+    { vertexStalk = Local
+    ; edgeStalk = λ _ → Bool
+    ; incidence = Inc
+    ; restrict = λ {vertex} {edge} i a → localValue a edge i
+    ; edgeProvenance = λ _ → "original Boolean incidence coordinate" ∷ []
+    ; edgeSalience = λ _ → 1
+    ; fabricLabel = "source signed conservation / crossing Hyperfabric"
+    }
+
+  Feasible : (Var → Bool) → Set
+  Feasible x = ∀ s → Accept s (λ v _ → x v)
+
+  realize : (x : Var → Bool) → Feasible x → H.GlobalSection fabric
+  realize x ok = record
+    { vertexValue = λ s → record
+        { localValue = λ v _ → x v
+        ; localOK = ok s
+        }
+    ; edgeValue = x
+    ; compatible = λ _ → refl
+    ; sectionReceipt = "original assignment; local acceptance and shared bits"
+    }
+
+  reopen : H.GlobalSection fabric → Var → Bool
+  reopen sec = H.edgeValue sec
+
+  reopenOK : (sec : H.GlobalSection fabric) → Feasible (reopen sec)
+  reopenOK sec s =
+    respect s (localValue (H.vertexValue sec s))
+      (λ v _ → reopen sec v)
+      (λ v i → H.compatible sec i)
+      (localOK (H.vertexValue sec s))
+
+  reopenRealize : (x : Var → Bool) (ok : Feasible x) (v : Var) →
+    reopen (realize x ok) v ≡ x v
+  reopenRealize x ok v = refl
+
+  realizeReopenLocal : (sec : H.GlobalSection fabric)
+    (s : Scope) (v : Var) (i : Inc s v) →
+    localValue (H.vertexValue (realize (reopen sec) (reopenOK sec)) s) v i
+    ≡ localValue (H.vertexValue sec s) v i
+  realizeReopenLocal sec s v i = sym (H.compatible sec i)
+
+  selected : SR.SelectedSectionCarrier fabric
+  selected = SR.selected-section-carrier
+    (Σ (Var → Bool) Feasible)
+    (λ code → realize (proj₁ code) (proj₂ code))
+    "Set-sized feasible original assignment"
+
+-- Concrete signed occurrence predicate. Repeated occurrences are retained.
+-- Normalization and exact-one recognition are separate source proofs.
+data ScopeRule : Set where
+  exactlyOne atLeastOne : ScopeRule
+
+signedTruthCount : Bool → Bool → Nat
+signedTruthCount true true = 1
+signedTruthCount true false = 0
+signedTruthCount false true = 0
+signedTruthCount false false = 1
+
+ruleOK : ScopeRule → Nat → Set
+ruleOK exactlyOne n = n ≡ 1
+ruleOK atLeastOne n = 1 ≤ n
+
+module SignedSource (Scope Var : Set) (Inc : Scope → Var → Set)
+  (rule : Scope → ScopeRule)
+  (occurrences : (s : Scope) → List ((Σ Var (Inc s)) × Bool)) where
+
+  count : ∀ {s} → ((v : Var) → Inc s v → Bool) →
+    List ((Σ Var (Inc s)) × Bool) → Nat
+  count a [] = 0
+  count a (((v , i) , sign) ∷ xs) =
+    signedTruthCount sign (a v i) + count a xs
+
+  countCong : ∀ {s} (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) →
+    (xs : List ((Σ Var (Inc s)) × Bool)) →
+    count a xs ≡ count b xs
+  countCong a b eq [] = refl
+  countCong a b eq (((v , i) , sign) ∷ xs) =
+    cong₂ _+_ (cong (signedTruthCount sign) (eq v i))
+      (countCong a b eq xs)
+
+  accept : (s : Scope) → ((v : Var) → Inc s v → Bool) → Set
+  accept s a = ruleOK (rule s) (count a (occurrences s))
+
+  respect : (s : Scope) (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) → accept s a → accept s b
+  respect s a b eq =
+    subst (ruleOK (rule s)) (countCong a b eq (occurrences s))
+
+  module Fabric = Incidence Scope Var Inc accept respect
