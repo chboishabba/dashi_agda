@@ -132,3 +132,55 @@ module Address (W : Set) (z : W) (r n : Nat) where
     Frames.get j (replace p v xs) ≡ Frames.get j xs
   otherFrame p j apart v xs =
     Frames.getOther (position p) j apart (edit (owner p xs) (offset p) v) xs
+
+
+-- Fixed arrays occupy consecutive word slices of the existing owned
+-- register chart. The source array index is the Fin n coordinate, not
+-- a new address space or an implicit pointer into another activation.
+module ArrayChart (W : Set) where
+  module S = O.Split W
+
+  flatten : ∀ {n w} → Vec (Vec W w) n → Vec W (n * w)
+  flatten [] = []
+  flatten (x ∷ xs) = S.append x (flatten xs)
+
+  reopen : (n w : Nat) → Vec W (n * w) → Vec (Vec W w) n
+  reopen zero w [] = []
+  reopen (suc n) w cells with S.split w {n * w} cells
+  ... | x , xs = x ∷ reopen n w xs
+
+  reopenFlatten : ∀ {n w} (xs : Vec (Vec W w) n) →
+    reopen n w (flatten xs) ≡ xs
+  reopenFlatten [] = refl
+  reopenFlatten (x ∷ xs)
+    rewrite S.splitAppend x (flatten xs) | reopenFlatten xs = refl
+
+  flattenReopen : (n w : Nat) (cells : Vec W (n * w)) →
+    flatten (reopen n w cells) ≡ cells
+  flattenReopen zero w [] = refl
+  flattenReopen (suc n) w cells with S.split w {n * w} cells in eq
+  ... | x , xs rewrite flattenReopen n w xs =
+    trans (cong (λ p → S.append {w} {n * w} (proj₁ p) (proj₂ p)) (sym eq))
+      (S.appendSplit w {n * w} cells)
+
+  module Element (w : Nat) where
+    module L = Lens (Vec W w)
+
+    read : ∀ {n} → F.Fin n → Vec W (n * w) → Vec W w
+    read {n} i cells = L.get i (reopen n w cells)
+
+    write : ∀ {n} → F.Fin n → Vec W w → Vec W (n * w) → Vec W (n * w)
+    write {n} i v cells = flatten (L.put i v (reopen n w cells))
+
+    readWritten : ∀ {n} (i : F.Fin n) (v : Vec W w)
+      (cells : Vec W (n * w)) → read i (write i v cells) ≡ v
+    readWritten {n} i v cells
+      rewrite reopenFlatten (L.put i v (reopen n w cells)) =
+        L.getPut i v (reopen n w cells)
+
+    otherElement : ∀ {n} (i j : F.Fin n) → (i ≡ j → ⊥) →
+      (v : Vec W w) (cells : Vec W (n * w)) →
+      read j (write i v cells) ≡ read j cells
+    otherElement {n} i j apart v cells
+      rewrite reopenFlatten (L.put i v (reopen n w cells)) =
+        L.getOther i j apart v (reopen n w cells)
