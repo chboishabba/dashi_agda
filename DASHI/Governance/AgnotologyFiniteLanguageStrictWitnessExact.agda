@@ -1,51 +1,77 @@
 module DASHI.Governance.AgnotologyFiniteLanguageStrictWitnessExact where
 
 open import DASHI.Core.Prelude
+open import Relation.Nullary.Decidable.Core using (Dec; yes; no)
+open import Data.List.Membership.Propositional using (_∈_)
+open import Data.List.Relation.Unary.Any using (here; there)
 import DASHI.Core.TypedDependencyCore as T
 import DASHI.Core.FutureObservationLanguageQuotientExact as Future
-import DASHI.Governance.AgnotologyFiniteLanguageReplayExact as Replay
+import DASHI.Governance.AgnotologyFiniteFutureSubsetExact as Subset
 import DASHI.Governance.AgnotologyFaceSuccessorMatchingExact as Matching
 
 -- Standard finite branching/trace distinction, synthetic DASHI regression.
--- Same constant query, distinct availability branching. This is a concrete
--- inhabitant of the admitted subset replay semantics, not a new conditional
--- inverse theorem or an empirical institution model.
+-- Reuse the concurrent native finite receiver, rather than duplicate its
+-- list membership, determinization or trace proofs.
 
 data State : Set where x y p q r t : State
 data Action : Set where a b c : Action
 
-data In {A : Set} (v : A) : List A → Set where
-  here : ∀ {rest} → In v (v ∷ rest)
-  there : ∀ {u rest} → In v rest → In v (u ∷ rest)
+stateEq : (u v : State) → Dec (u ≡ v)
+stateEq x x = yes refl
+stateEq x y = no (λ ())
+stateEq x p = no (λ ())
+stateEq x q = no (λ ())
+stateEq x r = no (λ ())
+stateEq x t = no (λ ())
+stateEq y x = no (λ ())
+stateEq y y = yes refl
+stateEq y p = no (λ ())
+stateEq y q = no (λ ())
+stateEq y r = no (λ ())
+stateEq y t = no (λ ())
+stateEq p x = no (λ ())
+stateEq p y = no (λ ())
+stateEq p p = yes refl
+stateEq p q = no (λ ())
+stateEq p r = no (λ ())
+stateEq p t = no (λ ())
+stateEq q x = no (λ ())
+stateEq q y = no (λ ())
+stateEq q p = no (λ ())
+stateEq q q = yes refl
+stateEq q r = no (λ ())
+stateEq q t = no (λ ())
+stateEq r x = no (λ ())
+stateEq r y = no (λ ())
+stateEq r p = no (λ ())
+stateEq r q = no (λ ())
+stateEq r r = yes refl
+stateEq r t = no (λ ())
+stateEq t x = no (λ ())
+stateEq t y = no (λ ())
+stateEq t p = no (λ ())
+stateEq t q = no (λ ())
+stateEq t r = no (λ ())
+stateEq t t = yes refl
 
-append : ∀ {A : Set} → List A → List A → List A
-append [] ys = ys
-append (u ∷ xs) ys = u ∷ append xs ys
+in? : (v : State) (xs : List State) → Dec (v ∈ xs)
+in? v [] = no (λ ())
+in? v (u ∷ us) with stateEq v u
+... | yes eq = yes (here eq)
+... | no neq with in? v us
+...   | yes m = yes (there m)
+...   | no absent = no λ { (here eq) → neq eq ; (there m) → absent m }
 
-splitAppend : ∀ {A : Set} {v : A} (xs ys : List A) →
-  In v (append xs ys) → In v xs ⊎ In v ys
-splitAppend [] ys m = inj₂ m
-splitAppend (u ∷ xs) ys here = inj₁ here
-splitAppend (u ∷ xs) ys (there m) with splitAppend xs ys m
-... | inj₁ left = inj₁ (there left)
-... | inj₂ right = inj₂ right
+universe : List State
+universe = x ∷ y ∷ p ∷ q ∷ r ∷ t ∷ []
 
-intoLeft : ∀ {A : Set} {v : A} {xs : List A} (ys : List A) →
-  In v xs → In v (append xs ys)
-intoLeft ys here = here
-intoLeft ys (there m) = there (intoLeft ys m)
-
-intoRight : ∀ {A : Set} {v : A} (xs : List A) {ys : List A} →
-  In v ys → In v (append xs ys)
-intoRight [] m = m
-intoRight (u ∷ xs) m = there (intoRight xs m)
-
-singleton : State → List State
-singleton w = w ∷ []
-
-singletonIn : ∀ {v w : State} → In v (singleton w) → v ≡ w
-singletonIn here = refl
-singletonIn (there ())
+covers : (s : State) → s ∈ universe
+covers x = here refl
+covers y = there (here refl)
+covers p = there (there (here refl))
+covers q = there (there (there (here refl)))
+covers r = there (there (there (there (here refl))))
+covers t = there (there (there (there (there (here refl)))))
 
 rows : State → Action → List State
 rows x a = p ∷ q ∷ []
@@ -64,106 +90,59 @@ label c = "c"
 system : T.DependentActionSystem State Action
 system = record
   { Precondition = λ _ _ → ⊤
-  ; Postcondition = λ before act after → In after (rows before act)
+  ; Postcondition = λ before act after → after ∈ rows before act
   ; actionLabel = label
   }
 
 move : (u : State) (act : Action) (v : State) →
-  In v (rows u act) → T.AdmissibleAction system u act
+  v ∈ rows u act → T.AdmissibleAction system u act
 move u act v m = record
   { precondition = tt ; after = v ; postcondition = m
   ; dependencyReceipt = "exact synthetic finite row" }
 
-delta : Action → List State → List State
-delta act [] = []
-delta act (u ∷ us) = append (rows u act) (delta act us)
-
-rowOrigin : (act : Action) (xs : List State) {v : State} →
-  In v (delta act xs) →
-  Σ State (λ u → In u xs × In v (rows u act))
-rowOrigin act [] ()
-rowOrigin act (u ∷ us) m with splitAppend (rows u act) (delta act us) m
-... | inj₁ atHead = u , (here , atHead)
-... | inj₂ atTail with rowOrigin act us atTail
-... | w , (inTail , inRow) = w , (there inTail , inRow)
-
-rowLift : (act : Action) {xs : List State} {u v : State} →
-  In u xs → In v (rows u act) → In v (delta act xs)
-rowLift act {xs = u ∷ us} here m = intoLeft (delta act us) m
-rowLift act {xs = w ∷ us} (there atTail) m =
-  intoRight (rows w act) (rowLift act atTail m)
+edge? : (u : State) (act : Action) (v : State) →
+  Dec (Σ (T.AdmissibleAction system u act) (λ receipt → T.after receipt ≡ v))
+edge? u act v with in? v (rows u act)
+... | yes m = yes (move u act v m , refl)
+... | no absent = no λ { (receipt , eq) →
+  absent (subst (λ s → s ∈ rows u act) eq (T.postcondition receipt)) }
 
 query : State → ⊤
 query _ = tt
 
-out : List State → Bool
-out [] = false
-out (_ ∷ _) = true
+module R = Subset.Finite system query universe covers edge?
 
-contains : ⊤ → Bool → Set
-contains _ value = value ≡ true
-
-outputSound : (xs : List State) (value : ⊤) →
-  contains value (out xs) →
-  Σ State (λ v → In v xs × (query v ≡ value))
-outputSound [] tt ()
-outputSound (v ∷ vs) tt _ = v , (here , refl)
-
-outputComplete : (xs : List State) (value : ⊤) →
-  Σ State (λ v → In v xs × (query v ≡ value)) →
-  contains value (out xs)
-outputComplete [] tt (v , (() , eq))
-outputComplete (v ∷ vs) tt witness = refl
-
-module R = Replay.Subsets system query In singleton delta out contains
-
-exact : R.ExactSubsetSemantics
-exact = record
-  { singletonExact = λ w v → Future.logicalIff singletonIn
-      (λ { refl → here })
-  ; stepExact = λ act xs v → Future.logicalIff
-      (λ m → stepSound act xs v m)
-      (λ { (u , (atStart , (receipt , eq))) →
-        rowLift act atStart
-          (subst (λ z → In z (rows u act)) eq (T.postcondition receipt)) })
-  ; outputExact = λ xs value →
-      Future.logicalIff (outputSound xs value) (outputComplete xs value)
-  }
-  where
-    stepSound : (act : Action) (xs : List State) (v : State) →
-      In v (delta act xs) →
-      Σ State (λ u → In u xs ×
-        Σ (T.AdmissibleAction system u act) (λ receipt → T.after receipt ≡ v))
-    stepSound act xs v m with rowOrigin act xs m
-    ... | u , (atStart , atRow) =
-      u , (atStart , (move u act v atRow , refl))
-
--- Finite positive certificate: roots and branches, plus diagonal pairs.
 data Related : List State → List State → Set where
   diagonal : (xs : List State) → Related xs xs
-  roots : Related (singleton x) (singleton y)
-  branches : Related (p ∷ q ∷ []) (singleton r)
+  roots : Related (x ∷ []) (y ∷ [])
+  branches : Related (p ∷ q ∷ []) (r ∷ [])
 
-equalOut : ∀ {l r} → Related l r → out l ≡ out r
-equalOut (diagonal xs) = refl
-equalOut roots = refl
-equalOut branches = refl
+sameOut : ∀ {l r} → Related l r → (value : ⊤) →
+  Future.LogicalIff (R.Output l value) (R.Output r value)
+sameOut (diagonal xs) value = Future.logicalIff (λ w → w) (λ w → w)
+sameOut roots tt = Future.logicalIff
+  (λ _ → y , (here refl , refl)) (λ _ → x , (here refl , refl))
+sameOut branches tt = Future.logicalIff
+  (λ _ → r , (here refl , refl)) (λ _ → p , (here refl , refl))
 
-closed : ∀ {l r} (act : Action) → Related l r →
-  Related (delta act l) (delta act r)
-closed act (diagonal xs) = diagonal (delta act xs)
-closed a roots = branches
-closed b roots = diagonal []
-closed c roots = diagonal []
-closed a branches = diagonal []
-closed b branches = diagonal (singleton t)
-closed c branches = diagonal (singleton t)
+closed : ∀ {l r} → Related l r → (act : Action) →
+  Related (R.advance l act) (R.advance r act)
+closed (diagonal xs) act = diagonal (R.advance xs act)
+closed roots a = branches
+closed roots b = diagonal []
+closed roots c = diagonal []
+closed branches a = diagonal []
+closed branches b = diagonal (t ∷ [])
+closed branches c = diagonal (t ∷ [])
 
-certificate : R.ClosedPairRelation Related
-certificate = record { equalOutput = equalOut ; closedStep = closed }
+module Certified = R.Closed Related sameOut closed
 
 sameFuture : Future.FutureObservationEquivalent system query x y
-sameFuture = R.replaySound exact certificate roots
+sameFuture = Certified.certificate roots
+
+singletonIn : ∀ {v w : State} → v ∈ (w ∷ []) → v ≡ w
+singletonIn (here eq) = eq
+singletonIn (there ())
 
 -- Yet every observation-code successor-matching contract must separate
 -- x and y. Match x-a-p against y-a-r; then r-c-t has no matching p-c move.
@@ -171,9 +150,9 @@ notSuccessorMatching : ∀ {Code : Set} (code : State → Code) →
   Matching.Matching.StepMatching system query code →
   code x ≡ code y → ⊥
 notSuccessorMatching code matching same
-  with matching same (move x a p here)
+  with matching same (move x a p (here refl))
 ... | other , nextSame
   with matching (sym (trans nextSame (cong code (singletonIn (T.postcondition other)))))
-    (move r c t here)
+    (move r c t (here refl))
 ... | impossible , _ with T.postcondition impossible
 ... | ()
