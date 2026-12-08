@@ -735,3 +735,7 @@ The previous Horn-only expansion needed a residual stabilizer correction: every 
 ## 8 December 2026 — portfolio pass 25
 
 A row-space intersection selects possible transport, but source support and affine phase may cancel it. Actual YM signed contraction and bounded palette affine/ternary proof closure have independent finite replay; neither establishes common physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+Weld actual seam curvature ribbons, common isotropic hard-fibre extension, exact future-language quotient and fixed-schedule payer/root constraints only on their declared carriers. No automatic physical realization, normative policy or causal inference. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).

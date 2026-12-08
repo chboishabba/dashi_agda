@@ -743,3 +743,7 @@ The actual YM orientation direct channel now retains the reducible Casimir sourc
 ## 8 December 2026 — portfolio pass 25
 
 The actual orientation-constant YM mark retains the reducible Casimir variance term and signed direct/adjoint source normalization; neither establishes matter/Yukawa calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+Actual seam reference H and relative R coordinates preserve original invariant marks. They supply no matter calibration, Yukawa coefficients or all-group physical representation correspondence. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).

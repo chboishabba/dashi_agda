@@ -2324,3 +2324,7 @@ Recovery #1559 36b33236 reports exact native C joint-root/CRT conductor Rader/Bl
 ## 8 December 2026 — portfolio pass 25
 
 The actual signed replica carrier is binary and is not the physical momentum or arithmetic Fourier conductor. Retain prior recovery arithmetic receipts, EP admission, unbounded RH positivity and exact BSD cancellation as separate obligations. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+Canonical rational momentum node identity is not directed quadrature or arithmetic positivity. Original RH/BSD gates, recovery arithmetic provenance and EP admission retained. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
