@@ -97,7 +97,24 @@ private:
    [&](const Roots& x){return sum(x);});
  }
  std::size_t mode(unsigned k){return coefficient(*forwardPlan,k,[&](unsigned i){return constant(hist[fine.residue[i]]);});}
+ std::size_t directMode(unsigned k){
+  require(k<fine.n,"mode scope");Roots terms;
+  for(unsigned j=0;j<fine.n;++j){unsigned a=j,bk=k;uint64_t e=0;for(unsigned i=0;i<fine.axes;++i){unsigned m=fine.radix[i];e+=uint64_t(order/m)*(a%m)*(bk%m);a/=m;bk/=m;}
+   terms.push_back(multiply(constant(hist[fine.residue[j]]),dashi_graph_phase(field.get(),e%order)));}
+  return sum(terms);
+ }
 public:
+ struct PortfolioAnswer {Roots roots;Answer answer;std::size_t quoted;};
+ // Opt-in bounded portfolio. Both equivalent routes are compiled in the
+ // same field/graph. Only execution-cell work is minimized; compilation
+ // and retained graph resources are not free. Default readPaid unchanged.
+ PortfolioAnswer readBestModes(const std::vector<unsigned>& ks){
+  require(!ks.empty()&&ks.size()<=8,"portfolio scope");for(unsigned k:ks)require(k<fine.n,"mode scope");
+  std::vector<Roots> alternatives;for(unsigned k:ks)alternatives.push_back({mode(k),directMode(k)});
+  auto choice=paid.choose(b.p.tags.size(),alternatives,[&](std::size_t i){const auto& c=b.p.graph.cells[i];return c.atom?Roots{}:Roots{c.left,c.right};});
+  auto result=readPaid(choice.roots);require(result.counts.cells==choice.missing,"portfolio quote mismatch");
+  return {std::move(choice.roots),std::move(result),choice.missing};
+ }
  Roots projectSelected(unsigned q,const std::vector<unsigned>& residues){unit_chart c;require(q&&Q%q==0&&chart_any(q,&c),"projection scope");for(auto a:residues)require(a<q,"residue scope");
   auto& ptr=inversePlans[q];if(!ptr)ptr=makePlan(c,true);
   Z p=prime;uint64_t inv=boost::multiprecision::powm(Z(c.n),p-2,p).convert_to<uint64_t>();Roots out;
@@ -169,6 +186,7 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
   uint64_t ref[CRT_MAX];ck(g.reference(ref));auto selected=g.selectModes({0,c.n/2,c.n-1});
   auto ans=g.readPaid(selected);ck(g.readback(ans.values[0].r)==ref[0]&&g.readback(ans.values[1].r)==ref[c.n/2]&&g.readback(ans.values[2].r)==ref[c.n-1]);
   ck(g.readPaid(selected).counts.cells==0);
+  auto best=g.readBestModes({1,c.n/2+1,c.n-2});ck(g.readback(best.answer.values[0].r)==ref[1]&&g.readback(best.answer.values[1].r)==ref[c.n/2+1]&&g.readback(best.answer.values[2].r)==ref[c.n-2]);ck(g.readBestModes({1,c.n/2+1,c.n-2}).quoted==0);
   auto [r,b]=g.convolutionKernels();rader+=r;blue+=b;
   ScopedDynamicRead external(g,selected);ck(external.read(external.bytes()).values==ans.values);
  }
