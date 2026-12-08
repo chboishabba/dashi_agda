@@ -177,3 +177,62 @@ externalOriginReceiptCounts {lot = cash-lot n debtDrawCash} receipt
 externalOriginReceiptCounts {lot = cash-lot n unresolvedCash} receipt
   with OriginValidatedExternalReceipt.terminalOrigin receipt
 ... | ()
+
+------------------------------------------------------------------------
+-- One-root consuming allocation ledger. A cash lineage cannot be counted
+-- twice simply because it crosses multiple legal entities or is split.
+-- A registered root ID must be unique at the acquisition boundary; the
+-- trace proves conservation for that root rather than trusting list totals.
+------------------------------------------------------------------------
+data RootBudgetTrace : Nat → Nat → Set where
+  rootDone : ∀ {remaining} → RootBudgetTrace remaining remaining
+  rootSpend : ∀ {opening closing remaining} (paid : Nat) →
+    opening ≡ paid + closing →
+    RootBudgetTrace closing remaining → RootBudgetTrace opening remaining
+
+cutLots : ∀ {opening remaining} → CashOrigin →
+  RootBudgetTrace opening remaining → List CashLot
+cutLots o rootDone = []
+cutLots o (rootSpend paid eq rest) = cash-lot paid o ∷ cutLots o rest
+
+rootBudgetConserved : ∀ {opening remaining} (o : CashOrigin)
+  (trace : RootBudgetTrace opening remaining) →
+  grossCash (cutLots o trace) + remaining ≡ opening
+rootBudgetConserved o rootDone = refl
+rootBudgetConserved {remaining = remaining} o (rootSpend paid eq rest) =
+  trans (+-assoc paid (grossCash (cutLots o rest)) remaining)
+    (trans (cong (λ x → paid + x) (rootBudgetConserved o rest)) (sym eq))
+
+terminalRootAllTerminal : ∀ {opening remaining}
+  (trace : RootBudgetTrace opening remaining) →
+  terminalCash (cutLots terminalCustomerCash trace) ≡
+  grossCash (cutLots terminalCustomerCash trace)
+terminalRootAllTerminal rootDone = refl
+terminalRootAllTerminal (rootSpend paid eq rest) =
+  cong (λ x → paid + x) (terminalRootAllTerminal rest)
+
+terminalRootBudgetConserved : ∀ {opening remaining}
+  (trace : RootBudgetTrace opening remaining) →
+  terminalCash (cutLots terminalCustomerCash trace) + remaining ≡ opening
+terminalRootBudgetConserved {remaining = remaining} trace =
+  trans (cong (λ x → x + remaining) (terminalRootAllTerminal trace))
+    (rootBudgetConserved terminalCustomerCash trace)
+
+-- Synthetic original receipt, allocated 4 and 6 exactly once at the cut.
+splitTenRoot : RootBudgetTrace 10 0
+splitTenRoot = rootSpend 4 refl (rootSpend 6 refl rootDone)
+
+tenRootTerminal : terminalCash (cutLots terminalCustomerCash splitTenRoot) ≡ 10
+tenRootTerminal = refl
+
+recycledRootNotTerminal : terminalCash (cutLots supplierRecycledCash splitTenRoot) ≡ 0
+recycledRootNotTerminal = refl
+
+-- An attempted repeated full payment from the same root is impossible.
+cancelRootPrefix : (n : Nat) {a b : Nat} → n + a ≡ n + b → a ≡ b
+cancelRootPrefix zero e = e
+cancelRootPrefix (suc n) e = cancelRootPrefix n (suc-injective e)
+
+noDuplicateFullRoot : ∀ {remaining} → 10 ≡ 10 + (10 + remaining) → ⊥
+noDuplicateFullRoot e with cancelRootPrefix 10 (trans (+-identityʳ 10) e)
+... | ()
