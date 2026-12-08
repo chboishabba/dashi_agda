@@ -817,3 +817,28 @@ typedBindingPoolDisplacement : ∀ {u}
   oldEssential ≡ newEssential Q.⊕ delta
 typedBindingPoolDisplacement (Q.qty a) (Q.qty b) (Q.qty c) (Q.qty d) eq =
   cong Q.qty (bindingPoolDisplacement a b c d (cong Q.magnitude eq))
+
+-- Direct producer-to-consumer attachment: consume the conserved root trace,
+-- not a manually re-entered cash total. Independent root admission remains
+-- separate from the arithmetic trace and source-lot IDs must be unique.
+rootWindow : ∀ {opening remaining} → Payer.CashOrigin →
+  Payer.RootBudgetTrace opening remaining → Nat → OriginWindow
+rootWindow o trace due = origin-window (Payer.cutLots o trace) due
+
+rootWindowConserved : ∀ {opening remaining} (o : Payer.CashOrigin)
+  (trace : Payer.RootBudgetTrace opening remaining) (due : Nat) →
+  Payer.grossCash (receipts (rootWindow o trace due)) + remaining ≡ opening
+rootWindowConserved o trace due = Payer.rootBudgetConserved o trace
+
+rootWindowTerminalConserved : ∀ {opening remaining}
+  (trace : Payer.RootBudgetTrace opening remaining) (due : Nat) →
+  Payer.terminalCash (receipts (rootWindow Payer.terminalCustomerCash trace due)) +
+    remaining ≡ opening
+rootWindowTerminalConserved trace due = Payer.terminalRootBudgetConserved trace
+
+-- Compare purchasing power by cross-products, without integer division.
+-- Inputs must be positive-denominator same-reference dated prices.
+relativeNondecreasing : RelativePrice → RelativePrice → Bool
+relativeNondecreasing a b = atLeast
+  (RelativePrice.asset b * RelativePrice.reference a)
+  (RelativePrice.asset a * RelativePrice.reference b)
