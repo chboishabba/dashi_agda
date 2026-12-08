@@ -1538,3 +1538,78 @@ module PaletteLanguageBoundary where
     backward tri-high tri-low h = refl
     backward tri-high tri-mid h = refl
     backward tri-high tri-high h = ⊥-elim (reject h)
+
+
+  outerGadget : (R : Pattern → Set) →
+    (R allSame → ⊥) → R outerPair → ∀ x y →
+    (same x y ≡ false → R (patternOf x y x)) ×
+    (R (patternOf x y x) → same x y ≡ false)
+  outerGadget R reject admit x y = forward x y , backward x y
+    where
+    forward : ∀ u v → same u v ≡ false → R (patternOf u v u)
+    forward u v h rewrite outerLift u v h = admit
+    backward : ∀ u v → R (patternOf u v u) → same u v ≡ false
+    backward tri-low tri-low h = ⊥-elim (reject h)
+    backward tri-low tri-mid h = refl
+    backward tri-low tri-high h = refl
+    backward tri-mid tri-low h = refl
+    backward tri-mid tri-mid h = ⊥-elim (reject h)
+    backward tri-mid tri-high h = refl
+    backward tri-high tri-low h = refl
+    backward tri-high tri-mid h = refl
+    backward tri-high tri-high h = ⊥-elim (reject h)
+
+  lastGadget : (R : Pattern → Set) →
+    (R allSame → ⊥) → R lastPair → ∀ x y →
+    (same x y ≡ false → R (patternOf x y y)) ×
+    (R (patternOf x y y) → same x y ≡ false)
+  lastGadget R reject admit x y = forward x y , backward x y
+    where
+    forward : ∀ u v → same u v ≡ false → R (patternOf u v v)
+    forward u v h rewrite lastLift u v h = admit
+    backward : ∀ u v → R (patternOf u v v) → same u v ≡ false
+    backward tri-low tri-low h = ⊥-elim (reject h)
+    backward tri-low tri-mid h = refl
+    backward tri-low tri-high h = refl
+    backward tri-mid tri-low h = refl
+    backward tri-mid tri-mid h = ⊥-elim (reject h)
+    backward tri-mid tri-high h = refl
+    backward tri-high tri-low h = refl
+    backward tri-high tri-mid h = refl
+    backward tri-high tri-high h = ⊥-elim (reject h)
+
+  rainbowGadget : (R : Pattern → Set) →
+    (R allSame → ⊥) → (R firstPair → ⊥) →
+    (R outerPair → ⊥) → (R lastPair → ⊥) → R rainbow →
+    ∀ x y →
+    (same x y ≡ false → Σ TriTruth (λ z → R (patternOf x y z))) ×
+    (Σ TriTruth (λ z → R (patternOf x y z)) → same x y ≡ false)
+  rainbowGadget R ra rf ro rl admit x y = forward , backward
+    where
+    forward : same x y ≡ false → Σ TriTruth (λ z → R (patternOf x y z))
+    forward h with rainbowSection x y h
+    ... | z , eq rewrite eq = z , admit
+
+    rejectEqual : ∀ u z → R (patternOf u u z) → ⊥
+    rejectEqual tri-low tri-low h = ra h
+    rejectEqual tri-low tri-mid h = rf h
+    rejectEqual tri-low tri-high h = rf h
+    rejectEqual tri-mid tri-low h = rf h
+    rejectEqual tri-mid tri-mid h = ra h
+    rejectEqual tri-mid tri-high h = rf h
+    rejectEqual tri-high tri-low h = rf h
+    rejectEqual tri-high tri-mid h = rf h
+    rejectEqual tri-high tri-high h = ra h
+
+    backwardXY : ∀ u v → Σ TriTruth (λ z → R (patternOf u v z)) → same u v ≡ false
+    backwardXY tri-low tri-low (z , h) = ⊥-elim (rejectEqual tri-low z h)
+    backwardXY tri-low tri-mid (z , h) = refl
+    backwardXY tri-low tri-high (z , h) = refl
+    backwardXY tri-mid tri-low (z , h) = refl
+    backwardXY tri-mid tri-mid (z , h) = ⊥-elim (rejectEqual tri-mid z h)
+    backwardXY tri-mid tri-high (z , h) = refl
+    backwardXY tri-high tri-low (z , h) = refl
+    backwardXY tri-high tri-mid (z , h) = refl
+    backwardXY tri-high tri-high (z , h) = ⊥-elim (rejectEqual tri-high z h)
+    backward : Σ TriTruth (λ z → R (patternOf x y z)) → same x y ≡ false
+    backward = backwardXY x y
