@@ -2162,3 +2162,25 @@ Local exact verification: 8,592 assertions passed. Continuous SU(2) Haar integra
 The sole mathematical target remains the common positive physical exponential bound on the complete original noncontact decrement, not an auxiliary conditional or polynomial-transfer approximation bound. No new architecture or acceptance criterion. Both Clay flags remain false.
 
 [Full analytical proof](https://github.com/chboishabba/dashi_agda/blob/1e0db50f04887f8606d426e3b0764fff21a0f723/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md).
+
+
+## 9 December 2026 — P.408: full conditional spatial interaction and the isotropic obstruction
+
+[Original Wilson proof, column.full.1–4](https://github.com/chboishabba/dashi_agda/blob/e000606c44b561638916c1ce397c77f854c83f9c/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md). Johl Brown/DASHI, ChatGPT-assisted; existing Wilson/Lüscher/Bałaban, Birkhoff–Hopf/Dobrushin comparison, reviewed donor and distinct contributor provenance retained. Preserve the concurrent positive full-transfer proof and exact temporal-holonomy cancellation.
+
+For the original compact-group Wilson law on a nonaliased rectangular four-dimensional torus, temporarily distinguish temporal and spatial couplings \(\beta_t,\beta_s\). Condition on all temporal links \(Q_T\). A spatial-link column conditioned on all other columns is the literal temporal nearest-neighbour chain with every incident spatial weight and actual periodic transport. Its exact bridge TV coefficient is \(\rho=\tanh\beta_t\). An exterior spatial link change at time \(s\), per shared spatial plaquette, has site tilt TV at most \(\delta=\tanh\beta_s\). Couple the changed marginal at \(s\), then glue two one-endpoint bridge couplings. This gives one joint column coupling with mismatch probability at time \(t\) bounded by \(\delta K_\rho(t,s)\), where \(K_\rho(t,t)=1\) and otherwise \(K_\rho(t,s)=\rho^d+\rho^{M-d}\), \(d=(t-s)\bmod M\).
+
+With four incident spatial plaquettes and three other links per plaquette, the full weighted inter-column comparison has sufficient coefficient
+\[
+q_\gamma=12\tanh(\beta_s)\frac{1+\rho e^\gamma}{1-\rho e^\gamma},\qquad \rho e^\gamma<1.
+\]
+Pin the original right-mark spatial support, couple the two pinned laws by original whole-column heatbath updates, and use the weight \(w_{e,t}=\exp[-\gamma\,\operatorname{dist}_M(t,\mathrm{time}(S_G))]\). Direct same-column pin forcing is at most \(2w\), all other pin forcing at most \(q_\gamma w\). If \(q_\gamma<1\), positive weighted comparison bounds the complete conditional covariance by \(2B_FB_G|S_F|(2+q_\gamma)/(1-q_\gamma)\exp(-\gamma D)\). Holonomy.1 cancels the entire outer temporal covariance difference for literal gauge-invariant marks. Thus the actual full signed decrement satisfies
+\[
+|d_a(n)|\le
+4 B_F B_G |S_F|\frac{2+q_\gamma}{1-q_\gamma}\exp(-\gamma D_n)
+\]
+where \(D_n\) is the smaller cyclic blank separation in the two placements. This retains every interacting spatial plaquette, both temporal arcs, the full bounded marked support and original normalization. The auxiliary update iteration is a proof of conditional comparison, not physical evolution.
+
+For \(\gamma=\min(1,-\log(\rho)/2)\), a sufficient \(q_\gamma\le1/2\) is \(\tanh\beta_s\le (1-\sqrt\rho)/(24(1+\sqrt\rho))\), of order \(e^{-2\beta_t}/48\). With \(\beta_t\le c\log(1/\epsilon)+O(1)\), \(c<1/2\), dimensionless mesh \(\epsilon=a/a_0\), the estimate absorbs polynomial fixed-word calibration on this restricted anisotropic path. It establishes neither a nontrivial anisotropic continuum nor the physical isotropic exponent. At \(\beta_s=\beta_t=\beta\to\infty\), already \(q_0=12\tanh\beta\,e^{2\beta}\to\infty\). The sufficient comparison fails, not the actual physical gap. Earlier annealed forest switches use original unconditional Wilson marginals, whereas this comparison uses altered pinned exteriors; their stronger coefficients cannot simply be inserted into the weighted row. No strict isotropic margin is established. No new terminal criterion: the sole target remains the common positive physical rate of P.408.
+
+Local exact regression: 5040 rational Z2 bridge/cycle marginal checks and 114 weighted row bounds passed. Executed script Git blob e36222beeb424cbb6cdfc68832a4f1dfb3bb9b1c matches [committed source](https://github.com/chboishabba/dashi_agda/blob/83618a33f67e272f6a03886590186576a9c4cf42/scripts/check_ym_p408_column_comparison.py). These controls do not prove the simultaneous coupling theorem or a four-dimensional continuous physical estimate. No independent analytical acceptance or Agda/Lean kernel execution. Both Clay flags false.
