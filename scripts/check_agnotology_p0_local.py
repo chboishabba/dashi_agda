@@ -35,6 +35,8 @@ def main():
     ap.add_argument('--agda-include', action='append', default=[])
     ap.add_argument('--python-only', action='store_true')
     args = ap.parse_args()
+    if not __debug__:
+        ap.error('acceptance requires Python assertions enabled')
     if args.timeout <= 0 or args.agda_timeout <= 0:
         ap.error('positive timeouts required')
     out = args.output.resolve()
@@ -63,7 +65,7 @@ def main():
         return status
     checkpoint()
     for name in SCRIPTS:
-        run(name,[sys.executable,str(ROOT/'scripts'/name)],args.timeout)
+        run(name,[sys.executable,'-E','-B',str(ROOT/'scripts'/name)],args.timeout)
     if not args.python_only:
         if shutil.which('agda'):
             command = ['agda','-i','.']
