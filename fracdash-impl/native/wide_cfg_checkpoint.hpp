@@ -31,6 +31,7 @@ class Session{
     L::Layout layout_;
     G::State state_;
     T::State observed_;
+    L::EpochHistory epochs_;
     std::vector<Record> records_;
     Nat clock_=0;
     std::size_t segments_=0;
@@ -44,10 +45,15 @@ class Session{
         for(const auto& v:m.endpoint.lanes)require(v.digits().size()<=maxDigits,"wide valuation limit");
         auto next=L::observe(layout_,m,observed_);
         require(next==T::step(input_.program,observed_),"wide source correspondence");
+        auto nextEpoch=epochs_;
+        if(layout_.epochs){
+            nextEpoch=L::epochStep(epochs_,input_.program.at(observed_.pc).op,next.status);
+            require(nextEpoch.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,nextEpoch),"wide generation correspondence");
+        }
         const auto count=m.segments.size();
         records_.emplace_back(std::move(m.segments),m.halted);
         state_=std::move(m.endpoint);observed_=std::move(next);
-        clock_=std::move(nextClock);segments_+=count;
+        clock_=std::move(nextClock);segments_+=count;epochs_=std::move(nextEpoch);
     }
     L::Macro replay(const G::State& s,const Record& r)const{
         Nat cost=0;for(const auto& w:r.first)cost+=2*w.repeats;
@@ -56,13 +62,14 @@ class Session{
         return std::move(*m);
     }
 public:
-    explicit Session(W::Bytes source,L::Packing packing=L::Packing::dense)
+    explicit Session(W::Bytes source,L::Packing packing=L::Packing::dense,bool epochs=false)
       :source_(std::move(source)),input_(typed_cfg::decode(source_)),
-       layout_(L::compile(input_.program,input_.seed.regs.size(),input_.seed.memory.size(),packing)),
+       layout_(L::compile(input_.program,input_.seed.regs.size(),input_.seed.memory.size(),packing,epochs)),
        state_(L::seed(layout_,input_.seed)),observed_(input_.seed){}
     const auto& state()const{return state_;}
     const auto& observed()const{return observed_;}
     const auto& records()const{return records_;}
+    const auto& epochs()const{return epochs_;}
     const auto& layout()const{return layout_;}
     const auto& clock()const{return clock_;}
     std::size_t segments()const{return segments_;}
@@ -87,6 +94,20 @@ public:
             s=std::move(m.endpoint);t=std::move(next);
         }
         return t;
+    }
+    // Derive generation identity from the same checked prefix, never
+    // from a serialized host-side permission or relative frame position.
+    std::optional<L::EpochHistory> epochPoint(std::size_t k)const{
+        if(!layout_.epochs||k>records_.size())return std::nullopt;
+        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;
+        for(std::size_t i=0;i<k;++i){
+            auto m=replay(s,records_[i]);auto next=L::observe(layout_,m,t);
+            require(next==T::step(input_.program,t),"epoch source prefix");
+            e=L::epochStep(std::move(e),input_.program.at(t.pc).op,next.status);
+            require(e.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,e),"epoch prefix");
+            s=std::move(m.endpoint);t=std::move(next);
+        }
+        return e;
     }
     // Valuation point at original successful fraction clock. A zero-step
     // source halt shares the same valuation point; sourcePoint keeps status.
@@ -123,7 +144,7 @@ public:
         // trace frame; no duplicate source recoding. Version binds the rule
         // generator and dense/padded chart. Change version on rule changes.
         require(source_.size()<=250004,"source bytes");
-        W::Bytes out{'H','F','L','C',1,static_cast<std::uint8_t>(layout_.packing==L::Packing::padded)};
+        W::Bytes out{'H','F','L','C',static_cast<std::uint8_t>(layout_.epochs?2:1),static_cast<std::uint8_t>(layout_.packing==L::Packing::padded)};
         auto size=static_cast<std::uint32_t>(source_.size());
         for(int i=3;i>=0;--i)out.push_back(static_cast<std::uint8_t>(size>>(8*i)));
         out.insert(out.end(),source_.begin(),source_.end());
@@ -133,11 +154,11 @@ public:
     }
     static Session decode(const W::Bytes& bytes){
         require(bytes.size()>=14&&bytes.size()<=maxBytes,"wide checkpoint size");
-        require(bytes[0]=='H'&&bytes[1]=='F'&&bytes[2]=='L'&&bytes[3]=='C'&&bytes[4]==1&&bytes[5]<=1,"wide checkpoint schema");
+        require(bytes[0]=='H'&&bytes[1]=='F'&&bytes[2]=='L'&&bytes[3]=='C'&&(bytes[4]==1||bytes[4]==2)&&bytes[5]<=1,"wide checkpoint schema");
         std::size_t len=0;for(std::size_t i=6;i<10;++i)len=(len<<8)|bytes[i];
         require(len<=250004&&len<=bytes.size()-14,"source length");
         Session h(W::Bytes(bytes.begin()+10,bytes.begin()+10+len),
-                  bytes[5]?L::Packing::padded:L::Packing::dense);
+                  bytes[5]?L::Packing::padded:L::Packing::dense,bytes[4]==2);
         auto lim=limits();auto w=W::unpack(W::Bytes(bytes.begin()+10+len,bytes.end()),lim);
         W::Cursor c{w,lim};require(c.take()==0&&c.take()==1&&c.take()==-1,"wide trace schema");
         const auto& table=h.layout_.base.rules;
