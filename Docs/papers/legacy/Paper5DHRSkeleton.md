@@ -642,3 +642,7 @@ Exact polynomial consumer descent and returning-memory quotient are linear opera
 ## 8 December 2026 — portfolio pass 23
 
 The source-specific marked Taylor response and conductor-budget closure do not establish general local DHR transport; the retained direct forcing and localized sector representation remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+Observation-preserving successor matching now has an actual synchronized face-trace receiver in #1586; this is a query-relative sufficient condition, not DHR localization or full joint coverage on arbitrary systems. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

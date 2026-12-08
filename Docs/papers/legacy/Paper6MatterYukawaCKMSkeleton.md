@@ -735,3 +735,7 @@ Two-sided leakage bounds can constrain a specified calibrated operator but do no
 ## 8 December 2026 — portfolio pass 23
 
 The latest weighted SU2 marked source is a selected adjacent-loop calculation, not matter calibration or an all-group physical observable correspondence. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+The actual YM orientation direct channel now retains the reducible Casimir source moment correction c2-c1²; the new Gram potential integrates orientation rank response only. No matter calibration or physical representation correspondence follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

@@ -2316,3 +2316,7 @@ Returning-memory block Hankel rank is a finite linear realization theorem, not a
 ## 8 December 2026 — portfolio pass 23
 
 No new independent arithmetic endpoint. The rational marked-bubble jet certificate is a finite positive-operator reference, not RH or BSD evidence. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+Recovery #1559 36b33236 reports exact native C joint-root/CRT conductor Rader/Bluestein comparisons and explicit fallback; the used dependency portions were reconstructed, not a full checkout; operation ratio is not timing. No fresh arithmetic execution or EP/RH/BSD promotion in this pass. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

@@ -727,3 +727,7 @@ New precise crosswalk: retain/reopen contracts separate full-state reconstructio
 ## 8 December 2026 — portfolio pass 23
 
 Original conductor sum/difference budgets now have native record terms; the optional palette Horn route reuses exact prime clauses and original implicationChart. Both are consumer-relative and neither proves arbitrary global acquisition or common physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+The previous Horn-only expansion needed a residual stabilizer correction: every self-dual renamed meet-closed table is majority-closed. The actual second reference on independent live fibres and checked anchored CNF proof now pay instance-specific acquisition. Sona geometry/roles and agnotology source authority remain distinct, and direct YM Gram response is not common physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
