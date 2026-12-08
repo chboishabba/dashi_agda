@@ -145,5 +145,28 @@ function campaign(A,B){
  }
  return {cases,steps,maxCells,wide,states:[P.states.length,L.states.length],alphabet:P.symbols.length,rules:[P.rules.size,L.rules.size]}
 }
-module.exports={compile,run,campaign};
+function runRaw(P,runs,h,lo,hi,cap,width,limit=100000000){
+ const ck=(x,m)=>{if(!x)throw Error(m)},bit=(x,i)=>Number(x>>BigInt(i)&1n),bound=1n<<BigInt(width),total=runs.reduce((a,[n])=>a+n,0n);
+ ck(P.raw&&width>=1&&total<bound&&0n<=lo&&lo<=h&&h<=hi&&hi<total&&cap>=0n&&cap<bound&&runs.every(([n,s])=>n>0n&&P.tags.includes(s)),"admitted original ABI");
+ let tape=["H",...Array.from({length:width},(_,i)=>"B/"+(bit(h,i)|bit(cap,i)<<1|bit(lo,i)<<2|bit(hi,i)<<3|bit(total,i)<<4)+"/0"),"I"];
+ for(let [n,s] of runs)tape.push("R/"+P.tags.indexOf(s)+"/0",...Array.from({length:width},(_,i)=>"D/"+bit(n,i)+"/0"));
+ tape.push("E");let at=0,q=P.entry,t=0;
+ while(q!=="DONE"&&q!=="FAULT"&&t<limit){let z=P.rules.get(q+"|"+tape[at]);ck(z,"row");tape[at]=z[1];q=z[0];at+=z[2];t++;ck(at>=0&&at<tape.length,"frame")}
+ ck(q==="DONE"&&at===0,"terminal "+q);
+ let k=0n,end=0n;for(let i=0;i<width;i++){let v=Number(tape[i+1].split("/")[1]);k|=BigInt(v>>2&1)<<BigInt(i);end|=BigInt(v>>6&1)<<BigInt(i)}
+ const envelope=(runs.length+1)*((4*width+14)*tape.length+64*width+128);
+ ck(t<=envelope,"raw source envelope");
+ return {clock:k,head:end,tape,steps:t,envelope}
+}
+function rawCampaign(A,B){
+ const eq=(a,b)=>JSON.stringify(a,(_,v)=>typeof v==="bigint"?String(v):v)===JSON.stringify(b,(_,v)=>typeof v==="bigint"?String(v):v),ck=(b,m)=>{if(!b)throw Error(m)},Q=B.retirement(),alphabet=["_","G","e","Q/right","Q/inc"],rows=d=>alphabet.map(s=>[s,...Q.delta(d===1?"clear":"home",s),false]);
+ let cases=0,steps=0,seed=125369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},tables=[];
+ for(let d of [1,-1]){let P=compile(rows(d),d===1?"clear":"home",d,true);tables.push({d,states:P.states.length,symbols:P.symbols.length,rows:P.rules.size});
+  for(let j=0;j<200;j++){let r=[];for(let i=0,n=1+rnd(8);i<n;i++){let s=alphabet[rnd(alphabet.length)],k=BigInt(1+rnd(8));if(r.at(-1)?.[1]===s)r.at(-1)[0]+=k;else r.push([k,s])}let total=r.reduce((a,[n])=>a+Number(n),0),h=rnd(total),lo=rnd(h+1),hi=h+rnd(total-h),cap=rnd(total+1),w=1+Math.ceil(Math.log2(total+1)),z=runRaw(P,r,BigInt(h),BigInt(lo),BigInt(hi),BigInt(cap),w),U=A.owner(r,rows(d),d===1?"clear":"home",d),C=U.issue(BigInt(h),BigInt(cap),BigInt(lo),BigInt(hi)),want=U.reopen(C,C.k);
+   let out=[],p=w+2;for(let [n,s] of r){let z1=[0n,0n,0n];for(let i=0;i<w;i++){let b=Number(z.tape[p+1+i].split("/")[1]);for(let x=0;x<3;x++)z1[x]|=BigInt(b>>x&1)<<BigInt(i)}for(let x of (d===1?[1,2,0]:[0,2,1]))if(z1[x]){let tag=x===2?P.table.get(s).w:s;if(out.at(-1)?.[1]===tag)out.at(-1)[0]+=z1[x];else out.push([z1[x],tag])}p+=w+1}
+   ck(z.clock===C.k&&z.head===want.h&&eq(out,want.runs),"raw differential");cases++;steps+=z.steps
+  }
+ }return {cases,steps,tables}
+}
+module.exports={compile,run,campaign,runRaw,rawCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(...["check_pnp_ranked_sweep_receipts_20261208.js","check_pnp_physical_archive_publish_bridge.js"].map(n=>require('./'+n))),null,2));
