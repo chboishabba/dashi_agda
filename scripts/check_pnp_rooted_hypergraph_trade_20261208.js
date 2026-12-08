@@ -127,7 +127,7 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  order.sort((a,b)=>{B.pay();return compare(b,a)});
  for(const v of order){const q=piv.get(v),a=new Set();let b=q.b;for(const w of q.a){B.pay();if(w===v)continue;const f=forms[w];if(!f)throw Error("chart ordering");xor(a,f.a);b^=f.b}forms[v]={a,b}}
  stats.chartRank=piv.size;stats.chartFree=free.length;stats.chartWidth=0;stats.chartClauses=0;stats.chartPoints=0;
- if(opts.separator)return separatorFabric(K,n,H,forms,free,B,stats,opts.separatorWidth??6);
+ if(opts.separator)return separatorFabric(K,n,H,forms,free,B,stats,opts.separatorWidth??6,!!opts.separatorLift);
  let G=[];
  for(const c of H){let S=new Set();for(const l of c){B.pay();for(const j of forms[Math.abs(l)].a){B.pay();S.add(j)}}
   // A wide original clause may be a chart tautology. Its falsity is a
@@ -160,9 +160,9 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  return {y};
 }
 
-function separatorFabric(K,n,H,forms,free,B,stats,width=6){
+function separatorFabric(K,n,H,forms,free,B,stats,width=6,lift=false){
  if(!Number.isInteger(width)||width<0||width>10)throw Error("separator width");
- const q=free.length,adj=Array.from({length:q+1},()=>new Set()),factors=[],trace=[];
+ let q=free.length;const originalQ=q,adj=Array.from({length:q+1},()=>new Set()),factors=[],trace=[],wide=[];
  B.pay(1+q);
  const sort=a=>a.sort((u,v)=>{B.pay();return u-v});
  function clique(ids){for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){B.pay();adj[ids[i]].add(ids[j]);adj[ids[j]].add(ids[i])}}
@@ -172,7 +172,7 @@ function separatorFabric(K,n,H,forms,free,B,stats,width=6){
  // full tables, never an untested marginal. A bounded bag includes pivot.
  for(const c of H){
   const S=new Set();for(const l of c){B.pay();for(const j of forms[Math.abs(l)].a){B.pay();S.add(j)}}
-  const ids=sort([...S]);if(ids.length>width+1)return {reason:"separator input width"};
+  const ids=sort([...S]);if(ids.length>width+1){if(!lift)return {reason:"separator input width"};wide.push(c);continue}
   const table=new Uint8Array(1<<ids.length);let count=0;B.pay(table.length);
   for(let mask=0;mask<table.length;mask++){
    let ok=false;for(const l of c){B.pay();const f=forms[Math.abs(l)];let b=f.b;for(const j of f.a){B.pay(1+ids.length);b^=(mask>>ids.indexOf(j))&1}if(b===Number(l>0))ok=true}
@@ -184,6 +184,26 @@ function separatorFabric(K,n,H,forms,free,B,stats,width=6){
   let keep=ids.filter((_,j)=>{for(let m=0;m<table.length;m++){B.pay();if(table[m]!==table[m^(1<<j)])return true}return false});
   let compact=new Uint8Array(1<<keep.length);B.pay(compact.length);for(let m=0;m<compact.length;m++){let a=0;for(let j=0;j<keep.length;j++){B.pay(1+ids.length);a|=((m>>j)&1)<<ids.indexOf(keep[j])}compact[m]=table[a]}
   clique(keep);factors.push({ids:keep,table:compact});stats.separatorFactors++;
+ }
+ if(lift){
+  stats.separatorWide=wide.length;stats.separatorAux=0;
+  if(wide.length){
+   // Original factorDAG emitter: unique gate values on the original
+   // free input. Only wide factors are lifted; no original clause omitted.
+   const G=K.factorDAG(originalQ,B),g=new Map();
+   function form(v){if(g.has(v))return g.get(v);let f=forms[v],a=f.b?-1:1;
+    for(let j of sort([...f.a])){B.pay();let u=j+1;a=G.or(G.and(a,-u),G.and(-a,u))}g.set(v,a);return a}
+   const roots=wide.map(c=>{B.pay(1+c.length);return G.any(c.map(l=>l>0?form(l):-form(-l)))});
+   const zero=q+1,em=G.emit(roots,Array.from({length:q},(_,i)=>i+1),zero,zero);
+   q=em.nv;B.pay(1+q-originalQ);while(adj.length<=q)adj.push(new Set());
+   stats.separatorAux=q-originalQ;
+   for(const c of em.F.concat([[-zero]],em.roots.map(l=>[l]))){
+    B.pay(1+c.length);const ids=sort([...new Set(c.map(Math.abs))]);if(ids.length>width+1)return {reason:"separator gate width"};
+    const table=new Uint8Array(1<<ids.length);B.pay(table.length);
+    for(let m=0;m<table.length;m++){B.pay(1+c.length*ids.length);table[m]=Number(c.some(l=>Boolean(m>>ids.indexOf(Math.abs(l))&1)===(l>0)));stats.separatorRows++}
+    clique(ids);factors.push({ids,table});stats.separatorFactors++;
+   }
+  }
  }
  const live=new Set(Array.from({length:q},(_,i)=>i+1)),order=[],bags=[];
  while(live.size){
@@ -210,8 +230,8 @@ function separatorFabric(K,n,H,forms,free,B,stats,width=6){
  const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++){let f=forms[v],b=f.b;for(let j of f.a){B.pay();b^=bits[j]}y[v]=b}return {y}
 }
 
-function separatorCampaign(K){
- const cap=30000000,rows=[],controls=[];let points=0,small=0;
+function separatorCampaign(K,liftTest=false){
+ const cap=30000000,rows=[],controls=[],liftRows=[];let points=0,small=0;
  const ck=(x,m)=>{if(!x)throw Error(m)};
  function specimen(k,t){
   let seed=132369+k*137+t,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
@@ -232,13 +252,28 @@ function separatorCampaign(K){
    const all=(1n<<BigInt(a.n))-1n,v=1n<<BigInt(Math.abs(a.L[0])-1),A=a.plant&v,S=A?all:all^v;
    let pin=run(a,{interval:{x:0n,A,S}});ck(pin.status==="WITNESS"&&((BigInt(pin.witness)&v)===A),"interval");controls.push({kind:"pin",k,result:pin});
    let budget=run(a,{},0);ck(budget.status==="UNKNOWN","cap");controls.push({kind:"cap",k,result:budget});
-   if(k>=12){let w={...a,F:a.F.concat([[-1,...a.L.slice(0,8)]])},z=run(w);ck(z.status==="UNKNOWN"&&z.reason==="separator input width","wide control");controls.push({kind:"wide",k,result:z})}
+   if(k>=12){let w={...a,F:a.F.concat([[-1,...a.L.slice(0,8)]])},z=run(w);ck(z.status==="UNKNOWN"&&z.reason==="separator input width","wide control");controls.push({kind:"wide",k,result:z});if(liftTest){
+    // Whole ring clause, support grows with the source. Preserve cyclic
+    // source order in the OR emitter; no planted assignment supplied.
+    for(let size of [8,k]){
+     let u={...a,F:a.F.concat([[-1,...a.L.slice(0,size)]])},v=run(u,{separatorLift:true});
+     if(v.status==="WITNESS")ck(K.valid(u.F,BigInt(v.witness)),"lift witness");
+     liftRows.push({kind:"wide",k,size,result:v})
+    }
+    if(k===12){
+     const L=a.L.slice(0,k).map(l=>Boolean(a.plant&(1n<<BigInt(Math.abs(l)-1)))===(l>0)?l:-l),F=a.F.slice();
+     for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)F.push([-1,L[i],L[j]]);
+     const u={...a,F};ck(K.valid(F,a.plant),"clique plant");let v=run(u,{separatorLift:true});
+     ck(v.status==="UNKNOWN"&&v.reason==="separator induced width","induced-width control "+JSON.stringify(v));
+     liftRows.push({kind:"inhabited-clique",k,result:v})
+    }
+   }}
   }
  }
  // All eight patterns forbidden on the SAME original triple. No positive
  // result may be published for this inhabited-parity but empty CNF.
  let a=specimen(3,0),c=a.L.slice(0,3),bad={...a,F:a.F.concat(Array.from({length:8},(_,m)=>[-1,...c.map((l,j)=>(m>>j&1)?-l:l)]))};let z=run(bad);ck(z.status==="UNKNOWN","empty control");controls.push({kind:"empty",result:z});
- return {cap,small,points,rows,controls}
+ return {cap,small,points,rows,controls,...(liftTest?{liftRows}:{})}
 }
 
 function smallFabricFactor(K,n,H,forms,free,B,stats){
@@ -317,4 +352,4 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
 }
 
 module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
