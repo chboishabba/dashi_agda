@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Pass 31 — specialist source reconciliation (8 December 2026)
+
+**E8 analytic carry weld.** On the existing Round11.BishopCutset inputs the actual phase zeta(n)=phase(2pi/3^n) has cube tower, order dividing 3^n, last-third nonidentity and carryRoot zeta(r+1)^(3^r)=embed omega. E8BishopHigherRootBlockEvaluationExact defines Horner evaluation of actual coefficient blocks and proves received: eval_z(decode(shiftCodeN k(encode xs)))≈z^k eval_z(xs), with actualReceived consuming the same phase carry and exact dependent block length. This is source-written analytic coefficient attachment, not arbitrary root permutation. Finite divisor/orthogonality lowering, actual admitted Bishop inputs and kernel acceptance remain. Reference checker supplies rational phase enclosure/direct monomial and atomic-overflow controls; not independently executed here. [actual Horner weld](https://github.com/chboishabba/dashi_agda/blob/0c00ca207ac5136c969bba6cb7e0f6cfaccea8b8/DASHI/Cognition/Teleodynamics/E8BishopHigherRootBlockEvaluationExact.agda); [phase tower](https://github.com/chboishabba/dashi_agda/blob/0c00ca207ac5136c969bba6cb7e0f6cfaccea8b8/DASHI/Cognition/Teleodynamics/E8BishopHigherRootPhaseExact.agda); [reference checker](https://github.com/chboishabba/dashi_agda/blob/0c00ca207ac5136c969bba6cb7e0f6cfaccea8b8/scripts/check_e8_analytic_phase_carry.py).
+
+No new published Monster group identification or actual marked representation authority.
+
 ### Pass 30 — source reconciliation (8 December 2026)
 
 **Monster original 80 presentation.** Historical 79+central and original 80 congruences are equivalent by structural source-relator transport; historicalWordSound evaluates on the same selected group. Connected involutory braid graph forces all nodes to identity if any node is identity, so any actual nonidentity element of that same presented group suffices for node nontriviality. Published Ivanov/Bray group isomorphism and simple-congruence authority, actual nontrivial selected action, native acceptance and marked Vnatural intertwiners remain. Not a new Monster identification. [Original proof ledger](https://github.com/chboishabba/dashi_agda/blob/0051531a75bf5c281adf8e786b8e81b9d110fce1/Docs/support/reference/Y44371Plus9And72Plus8SimpleKernelResolution20261109.md).
