@@ -3827,5 +3827,52 @@ theorem actual_primitive_integer_budget {q : ℕ} [NeZero q]
 #print axioms actual_integer_theorem29
 #print axioms actual_primitive_integer_budget
 
+
+-- For odd primitive characters the same canonical b is literally
+-- F(0), the exact odd Laurent input of the progression receiver.
+theorem actual_odd_origin_eq {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (ha : parity χ=1) :
+    originLaurentConstant χ hq hp=logDeriv χ.LFunction 0 := by
+  have hL : χ.LFunction 0≠0 := by
+    intro h
+    rcases (actual_L_zero_iff χ hq hp (0:ℂ)).mp h with hZ | ⟨j,hj⟩
+    · have H := hZ.2.1
+      norm_num at H
+    · have H := congrArg Complex.re hj
+      simp [ha,Complex.mul_re] at H
+      linarith [Nat.cast_nonneg (α:=ℝ) j]
+  have hA := (DirichletCharacter.differentiable_LFunction
+    (ne_one_of_primitive hq hp)).analyticAt (0:ℂ)
+  have hc : ContinuousAt (logDeriv χ.LFunction) 0 := by
+    change ContinuousAt (fun s => deriv χ.LFunction s/χ.LFunction s) 0
+    exact (hA.deriv.div hA hL).continuousAt
+  obtain ⟨R,d,hR,hF⟩ := originLaurentConstant_spec χ hq hp
+  have hb : Tendsto (fun s : ℂ => originLaurentConstant χ hq hp+s*R s)
+      (𝓝[≠] (0:ℂ)) (𝓝 (originLaurentConstant χ hq hp)) := by
+    have H := (tendsto_const_nhds : Tendsto (fun _ : ℂ => originLaurentConstant χ hq hp)
+      (𝓝[≠] (0:ℂ)) (𝓝 (originLaurentConstant χ hq hp))).add
+      (((continuousAt_id (x:=(0:ℂ))).tendsto.mono_left nhdsWithin_le_nhds).mul hR)
+    simpa using H
+  have hF' : Tendsto (logDeriv χ.LFunction) (𝓝[≠] (0:ℂ))
+      (𝓝 (originLaurentConstant χ hq hp)) := by
+    apply hb.congr'
+    filter_upwards [hF] with s hs
+    simp [ha] at hs
+    exact hs.symm
+  exact tendsto_nhds_unique hF' (hc.tendsto.mono_left nhdsWithin_le_nhds)
+
+theorem actual_odd_origin_bound {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    (ha : parity χ=1) :
+    ‖logDeriv χ.LFunction 0‖≤2*Real.log q+8 := by
+  have H := actual_originLaurent_bound χ hq hp hGRH
+  rw [actual_odd_origin_eq χ hq hp ha,ha] at H
+  norm_num at H
+  linarith
+
+#print axioms actual_odd_origin_bound
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
