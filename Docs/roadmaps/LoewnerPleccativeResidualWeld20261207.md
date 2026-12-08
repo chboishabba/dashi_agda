@@ -4670,3 +4670,195 @@ label admission, original Loewner nonalgebraic wall
 coincidence, full modified phase/history replay and
 analytic kernels. Do not recast these as missing
 rational/real anchored Hopf inverse mathematics.
+
+
+## AE. Actual ambient E8 attachment, constructive Hopf atlas and witnessed continuous phase
+
+Starting #1582 1f22678b, #1580 1abea40e, #1579 a1abcdfd,
+#1576 723c632e all reported mergeable. Retain AD's anchored
+Bishop Gram converse and actual marked C3 receiver.
+Classical Hopf projective charts, rank-one projectors,
+Cauchy-real square root, covering path lifting and Fourier
+characters retain attribution; JMD/DASHI contribution is
+the source-carrier/consumer weld and certified acquisition.
+No new smooth bundle, global section or transcendence claim.
+
+### AE1. Recover existing arbitrary-depth and ambient E8 owner
+
+#1580 already owns E8AmbientSpectralReopeningExact
+(a03aa08d), E8AmbientOriginalChartExact (332a9349),
+E8RamifiedLocalCharacterMaskExact and global Fourier
+factorization. The previously constructed fourth-axis
+receiver is redundant as a production path.
+7a258a72/6caae1fa/4711db11 port unchanged original
+ResidualAlgebraTransportExact, DirectionalMultisignResidualExact,
+BasrakPolySignThreeExact to #1580, matching blobs.
+7bdf2f67 E8AmbientPleccativeReadbackExact attaches
+the actual opposed code to A.originalMarked and
+F.inverse, using A.frequencyInverse and rowRight before
+inverse, A.fibrePoint/fibreAddress/fibreReopen for actual
+ambient address. tabulate and index are inverse on
+the actual digit convention (zer,pos,neg). For any
+f: Word 8 -> C.Cyclotomic3, ambientExact reconstructs
+f(x) on original affine x=pack(y,z), with frequency
+row p=(-b,a,-d,c) for label (a,b,c,d). No artificial
+lattice or absolute phase label. 90f180eb attaches to
+E8 Everything; f971974e sibling roadmap.
+5c293bcf exact independent integer-Eisenstein replay,
+1.48s, all 6561 affine addresses both directions,
+6561 symplectic row pairing identities, 243 direct
+character sums (three fibres), all 81 fibres/6561
+ambient field readbacks, wrong row permutation detected
+on all 81 fibres. Local blob
+ef971b99e320add0dc69058b7df52d974476a866 matches Git.
+acf32497 shares original F owner on #1582 at unchanged
+path and blob a03aa08d63c784efc155b510ca49f3bd63f679da;
+4b5e1deb deletes redundant four-axis construction and
+aliases F.transform/inverse/leftInverse/rightInverse.
+The common C3/consumer/coarse-fine imports match both
+branches. First adjacent quotient only. Higher depth
+requires actual integer section and tau_{n,p}(y) twiddle
+from original global Fourier factorization; cannot
+replace it by a C3^(4n) FFT. For arbitrary Bishop phase
+rows the existing comparison-free antipodal inverse can
+be applied to the marked row and decoded before twiddle
+inversion, but actual higher-root scalar source attachment
+and full higher-depth execution are separate gates.
+
+### AE2. Root-free local Hopf frames and normalized sections
+
+Write actual base d=N(a), e=N(b), z=a bar(b). Then
+d+e=1 and N(z)=de. Conversely positive trace-one rank-one
+projector P=[[d,z],[bar(z),e]] has local columns
+n=(d,bar(z)), s=(z,e). Their norm squares are d and e,
+and n*z=d*s, s*bar(z)=e*n. Thus on positive pivots
+the actual projective transitions are z/d and bar(z)/e;
+on overlap their product is 1. No square root is needed
+for the line-frame atlas. 3723fcf5
+PleccativeBishopHopfProjectorAtlasExact uses the actual
+AD Bishop spinor, real ring solver and existing
+Inverse._inverse (notation in source _⁻¹), Inv.xNonzero
+for positive pivots, and proves the two reciprocal
+frame changes. 773c5a23 writes normalized sections
+  N=(r,bar(z)/r), r=sqrt(d)>0,
+  S=(z/t,t), t=sqrt(e)>0.
+They have diagonal norms d,e and cross z, hence unit
+and same original base. The actual H.relative supplies
+unitTransition, unitTransitionNorm, unitTransitionPaid
+and H.reopenFromProbes gives the comparison-free
+pleccative unit overlap. PositiveRoot is a certificate
+type, not a new postulate. The overlap phase has the
+classical value z/(r*t)=z/|z|; the source uses actual
+relative phase rather than assume this identity.
+1507273d imports the new owner into PleccativeHopfEverything.
+
+Constructive cover: on any certified trace-one positive
+base, refine Cauchy boxes for d and e until one lower
+endpoint >=1/4. At least one true pivot >=1/2, so the
+search terminates; no decision of d=e needed. Select
+once and retain the chart (arbitrary switching need
+not be continuous). For rational nonnegative enclosure
+[l,u] and dyadic mesh D=2^k, let
+L=floor(sqrt(l)*D)/D and U=(floor(sqrt(u)*D)+1)/D.
+Compute floors by integer isqrt(floor(q D^2)). Monotonicity
+gives sqrt(l)>=L, sqrt(u)<U, and enclosure width <=
+sqrt(u)-sqrt(l)+2/D <= sqrt(u-l)+2/D. Fair Cauchy
+refinement therefore constructs the positive root as
+a real. Once lower pivot is positive, reciprocal
+intervals converge too; section and overlap enclosures
+follow by arithmetic. The implementation accepts
+certified rational Cauchy boxes; it does not validate
+the underlying determinant relation by sampling.
+Actual vendored Bishop fast-Cauchy reification, root
+square semantic proof, cover and smoothness elaboration
+remain. No global continuous section: original AB
+clutching winding -1 remains obstruction. For base
+height s0 and doubled cross 2z, the pleccative known
+radius N(2z)=1-s0^2 remains AC; an undecidable label
+uses existing opposed comparison-free inverse.
+
+### AE3. Constructive continuous phase via certified polygon and original lift
+
+On [0,1], let p(t) be continuous with Euclidean norm
+>=m>0 and Lipschitz constant L. Rational complex sample
+oracle has error <=eps<=m/8. Choose n>=max(1,4L/m).
+Linear interpolant P of rational samples differs from
+p uniformly by <=eps+L/n<=3m/8. Straight homotopy
+between p and P therefore avoids zero. Consecutive
+sample difference <=L/n+2eps<=m/2 while sample norm
+>=7m/8, so Re(P_{i+1}/P_i)>0; the straight segment
+argument increment is its principal argument. Compose
+these ratios using actual AA1 lifted-product multiply
+and exact rational signs. For a witnessed closed path,
+use the same sample for both endpoints, and homotopy
+gives exact integer winding of the true path, including
+when the true path crosses a branch cut. Do not infer
+closedness, norm lower bound, Lipschitz modulus or
+oracle error from sampled endpoints.
+For an open path, retain the polygon ratio R and
+turns k plus the endpoint angular error. Each sample
+endpoint relative to the true endpoint has real part
+>=1-eps/m and imaginary magnitude <=eps/m; its angle
+is bounded by atan(eps/(m-eps))<=eps/(m-eps).
+Hence true selected lifted increment belongs to
+Arg(R)+2*pi*k +/- 2eps/(m-eps). At a true endpoint
+on the branch cut the integer k is the polygon
+coordinate, NOT necessarily a stable integer attached
+to true principal endpoint. The lifted value remains
+certified. Refinement of eps yields arbitrary precision
+subject to resource bounds and actual oracle.
+
+For actual rotating Loewner w(t)=e^((-B+ia)t) w0,
+AB4 Hopf transition ratio on w0!=0 is
+tau(w(T t))/tau(w0)=exp(-i*a*T*t). Radial contraction
+cancels, so m=1, L=T*max(|a_lower|,|a_upper|).
+For certified rate box [lo,hi], use midpoint a0;
+phase sample error due to rate <=T*(hi-lo)/2.
+Compute exp(i theta) for rational theta by Taylor
+finite sum and integral remainder <=|theta|^n/n!,
+since every derivative has unit norm on real axis.
+Rational dyadic rounding adds bounded sample error.
+The actual Loewner-transition producer consumes
+rate uncertainty + Taylor error and feeds the
+path lift. This supplies a concrete continuous
+phase witness with no true-endpoint branch decision.
+Arbitrary real a represented by certified rate boxes
+can be refined; bounded exhaustion is refusal, not
+a false winding receipt. Does not identify transition
+phase with Berry holonomy, curvature or Chern
+number of an open path.
+
+e71abd72 adds scripts/check_hopf_constructive_atlas_path.py;
+b27a0f8e adds actual rational Taylor rotation producer.
+Final local exact replay 2.32s under timeout 90:
+25 rational atlas bases with overlap, both poles,
+uncertain equator chart selection; 14 closed lifts
+(including noisy rational samples) for winding -3..3,
+two open paths to the same negative real endpoint
+with different lifts, six Loewner rotation lifts
+including one nonzero rate interval, sample budget
+and rate uncertainty refusals. Executed blob
+42f31b28c00576650e92b4fcb703b81115a50c17 matches Git;
+the complete original winding dependency restored
+with verified blob 60587bf00917fb6e4b8ebd0084fcbab28b6d437b.
+No formal path topology or Bishop Taylor reification
+checked. Actual algebraic interval and winding
+controls executed; no Agda, Lean, Cargo, GPU or CI.
+No PR merged into master.
+
+### AE4. Remaining genuine P0
+
+Actual ambient local E8 readback now source-written
+and finite controls executed; duplicate Fourier removed.
+Actual constructive local projector atlas, normalized
+section proof bodies and opposed overlap receiver written;
+certified rational square-root and continuous rotating
+phase producer executed. Remaining formal reification
+of positive roots/real Cauchy path in original Bishop
+source; smooth local atlas/Chern and analytic kernels;
+higher-depth E8 actual twiddle/absolute higher-root
+phase integration; general nonalgebraic wall coincidence
+and modified full phase/history replay; exact-head
+Agda/Lean and native Fourier/acoustic GPU acceptance.
+Do not repeat an anchored fibre inverse or local
+tensor DFT theorem as a substitute for these gates.
