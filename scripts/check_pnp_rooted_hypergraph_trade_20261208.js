@@ -10,10 +10,11 @@ function hyperTrade(K,n,Q,cap,opts={}){
  for(;;){let changed=false,G=[];for(let c of H){B.pay(1+c.length);let a=[],pass=false;for(let l of c){let f=fixed[Math.abs(l)];if(f<0)a.push(l);else if(f===Number(l>0))pass=true}if(pass)continue;if(!a.length)return done("UNKNOWN",{reason:"unit conflict"});if(a.length===1){let l=a[0],v=Math.abs(l);if(fixed[v]<0){fixed[v]=Number(l>0);changed=true}else if(fixed[v]!==Number(l>0))return done("UNKNOWN",{reason:"unit conflict"})}G.push(a)}H=G;if(!changed)break}
  const key=c=>c.slice().sort((a,b)=>a-b).join(","),D=new Map();for(let c of H){B.pay(1+c.length*c.length);D.set(key(c),c)}
  let scopes=[],cert=new Set(),inc=Array.from({length:n+1},()=>[]),phase=new Int8Array(n+1).fill(-1);
- for(let [k,c] of D){B.pay(1+c.length*c.length);if(c.length<2||c.length>8)continue;let yes=true,keys=[k];for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){B.pay();let p=key([-c[i],-c[j]]);if(!D.has(p))yes=false;keys.push(p)}if(!yes)continue;let j=scopes.length;scopes.push(c);for(let p of keys){B.pay();cert.add(p)}for(let l of c){B.pay();let v=Math.abs(l);inc[v].push([j,Math.sign(l)]);if(phase[v]<0)phase[v]=Number(l>0)}}
- stats.rows=scopes.length;if(!scopes.length)return done("UNKNOWN",{reason:"no scopes"});for(let a of inc){B.pay();stats.maxDegree=Math.max(stats.maxDegree,a.length)}
+ for(let [k,c] of D){B.pay(1+c.length*c.length);if(c.length<2||(!opts.quotient&&c.length>8))continue;let yes=true,keys=[k];for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){B.pay();let p=key([-c[i],-c[j]]);if(!D.has(p))yes=false;keys.push(p)}if(!yes)continue;let j=scopes.length;scopes.push(c);for(let p of keys){B.pay();cert.add(p)}for(let l of c){B.pay();let v=Math.abs(l);inc[v].push([j,Math.sign(l)]);if(phase[v]<0)phase[v]=Number(l>0)}}
+ stats.rows=scopes.length;if(!scopes.length&&!opts.quotient)return done("UNKNOWN",{reason:"no scopes"});for(let a of inc){B.pay();stats.maxDegree=Math.max(stats.maxDegree,a.length)}
  let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
  for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
+ if(opts.quotient){const z=quotientFabric(n,scopes,cross,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(K.valid(F,x),"quotient original witness");return done("WITNESS",{witness:String(x)})}
  if(opts.chart){const z=binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"chart original witness");return done("WITNESS",{witness:String(x)})}
  let state=130369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
  const rnd=k=>{B.pay();state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state/4294967296*k)};
@@ -158,6 +159,140 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  const y=new Int8Array(n+1);B.pay(1+n);
  for(let v=1;v<=n;v++){const f=forms[v];let b=f.b;for(const j of f.a){B.pay(1+free.length);b^=Number(Boolean(I.x&(1n<<BigInt(j-1))))}y[v]=b}
  return {y};
+}
+
+function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
+ // Canonical residual atoms: exact zero, exact one, or at least one.
+ // Equal suffix predicates are interned before states are materialized.
+ const order=[];for(let v=1;v<=n;v++){B.pay();if(fixed[v]<0)order.push(v)}
+ const q=order.length,C=scopes.concat(cross),atoms=[null],intern=new Map(),rank=new Int32Array(n+1),starts=new Int32Array(q),ends=new Int32Array(q);
+ B.pay(1+n+3*q);for(let i=0;i<q;i++)rank[order[i]]=i;
+ function atom(rule,L){
+  B.pay(1+L.length*(1+Math.ceil(Math.log2(n+2)/32)));
+  if(!L.length)return rule===0?0:-1;
+  const key=rule+":"+L.join(",");let id=intern.get(key);
+  if(id===undefined){id=atoms.length;intern.set(key,id);atoms.push({rule,L,next:[null,null]})}
+  return id
+ }
+ function canonical(ids){
+  B.pay(1+ids.length);let a=[...new Set(ids.filter(x=>x!==0))];a.sort((x,y)=>{B.pay();return x-y});return a
+ }
+ let roots=[];
+ for(let j=0;j<C.length;j++){
+  let L=C[j].slice().sort((a,b)=>{B.pay();return Math.abs(a)-Math.abs(b)});B.pay(1+L.length);
+  if(!L.length)return {reason:"quotient empty source factor"};
+  if(L.some(l=>fixed[Math.abs(l)]>=0))throw Error("unrestricted factor");
+  starts[rank[Math.abs(L[0])]]++;ends[rank[Math.abs(L[L.length-1])]]++;
+  roots.push(atom(j<scopes.length?1:2,L))
+ }
+ roots=canonical(roots);
+ function step(id,v,b){
+  B.pay();const a=atoms[id],l=a.L[0];if(Math.abs(l)!==v){if(Math.abs(l)<v)throw Error("late atom");return id}
+  let t=a.next[b];if(t!==null)return t;
+  const hit=Number(l>0)===b;
+  if(a.rule===0&&hit)t=-1;else if(a.rule===2&&hit)t=0;else t=atom(a.rule===1&&hit?0:a.rule,a.L.slice(1));
+  a.next[b]=t;return t
+ }
+ const limit=opts.quotientStates??8192;if(!Number.isSafeInteger(limit)||limit<1)throw Error("quotient state cap");
+ stats.quotientFree=q;stats.quotientFactors=C.length;stats.quotientWidth=0;stats.quotientMaxStates=1;stats.quotientTransitions=0;stats.quotientTotalStates=1;stats.quotientSemanticMax=0;stats.quotientMaxPrefixes="1";stats.quotientLayers=[];stats.quotientAudit=0;
+ let live=0,layer=[{ids:roots,count:1n}],layers=[layer],countBits=1+Math.ceil(q/32);
+ for(let i=0;i<q;i++){
+  B.pay();live+=starts[i]-ends[i];stats.quotientWidth=Math.max(stats.quotientWidth,live);
+  const next=[],keys=new Map();let prefixes=0n;
+  for(let a of layer){
+   a.edges=[-1,-1];
+   for(let b=0;b<2;b++){
+    B.pay(1+countBits);stats.quotientTransitions++;let ids=[],bad=false;
+    for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
+    if(bad)continue;
+    ids=canonical(ids);B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
+    if(j===undefined){if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n});stats.quotientTotalStates++}
+    next[j].count+=a.count;prefixes+=a.count;a.edges[b]=j;
+   }
+  }
+  stats.quotientMaxStates=Math.max(stats.quotientMaxStates,next.length);if(prefixes>BigInt(stats.quotientMaxPrefixes))stats.quotientMaxPrefixes=String(prefixes);
+  stats.quotientLayers.push({stage:i+1,width:live,states:next.length,prefixes:String(prefixes)});
+  if(!next.length)return {reason:"quotient exhausted"};layers.push(next);layer=next
+ }
+ if(layer.some(a=>a.ids.length))throw Error("unclosed frontier");
+ for(let a of layer){B.pay();a.code=1}
+ if(q)stats.quotientLayers[q-1].semantic=1;stats.quotientSemanticMax=1;
+ for(let i=q-1;i>=0;i--){
+  const M=new Map(),A=layers[i],N=layers[i+1];let dead=0;
+  for(let a of A){B.pay(4);let x=a.edges[0]<0?0:N[a.edges[0]].code,y=a.edges[1]<0?0:N[a.edges[1]].code;
+   if(!x&&!y){a.code=0;dead++;continue}let key=x+","+y;if(!M.has(key))M.set(key,M.size+1);a.code=M.get(key)}
+  let size=M.size+Number(dead>0);stats.quotientSemanticMax=Math.max(stats.quotientSemanticMax,size);if(i)stats.quotientLayers[i-1].semantic=size
+ }
+ // Independent truth-table audit on small admitted suffixes, not used
+ // for acquisition. Compare full literal predicate to canonical code.
+ if(opts.quotientAudit&&q<=12)for(let i=0;i<=q;i++){
+  const a=new Map(),b=new Map();
+  for(let node of layers[i]){
+   let truth="";for(let x=0;x<(1<<(q-i));x++){
+    B.pay(1+node.ids.length);let ok=true;
+    for(let id of node.ids){let f=atoms[id],count=0;for(let l of f.L){B.pay();count+=Number(Boolean(x>>(rank[Math.abs(l)]-i)&1)===(l>0))}
+     if(f.rule===2?count===0:count!==f.rule){ok=false;break}}
+    truth+=Number(ok);stats.quotientAudit++
+   }
+   if(a.has(node.code)&&a.get(node.code)!==truth||b.has(truth)&&b.get(truth)!==node.code)throw Error("semantic quotient audit");
+   a.set(node.code,truth);b.set(truth,node.code)
+  }
+ }
+ stats.quotientAtoms=atoms.length-1;
+ if(!layers[0][0].code)return {reason:"quotient empty language"};
+ const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++)if(fixed[v]>=0)y[v]=fixed[v];
+ let j=0;for(let i=0;i<q;i++){B.pay(4);let a=layers[i][j],N=layers[i+1],lo=a.edges[0],hi=a.edges[1],b=lo>=0&&N[lo].code?0:1;j=b?hi:lo;if(j<0||!N[j].code)throw Error("quotient reopen");y[order[i]]=b}
+ return {y}
+}
+
+function quotientCampaign(K){
+ const cap=80000000,rows=[],controls=[],small=[];let points=0,seed=133369;
+ const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(b,m)=>{if(!b)throw Error(m)};
+ function lift(u,T){let n=T.length+1,F=[[1]],C=Array.from({length:u},()=>[]);for(let j=0;j<T.length;j++)for(let v of T[j])C[v].push(j+2);
+  for(let R of C){let c=[-1,...R];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}return {n,F,T,u}}
+ function run(a,opts={},budget=cap){let B=new K.Work(budget);try{B.pay(a.liftWork??0);let Q=K.productiveSource(a.n,a.F,0n,B);ck(Q.defect===1,"one defect");let r=hyperTrade(K,a.n,Q,B.left,{quotient:true,quotientAudit:true,...opts});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original endpoint");return {...r,totalWork:budget-B.left+r.work}}catch(e){if(!(e instanceof K.Refusal))throw e;return {status:"UNKNOWN",reason:"source cap",totalWork:budget-B.left}}}
+ function truth(a){let count=0;for(let x=0n;x<1n<<BigInt(a.n);x++){points++;if(K.valid(a.F,x))count++}return count}
+ function hub(k){let T=[];for(let i=0;i<k;i++){let j=3+6*i;T.push([j,j+1,j+2],[j+3,j+4,j+5],[0,j,j+3],[1,j+1,j+4],[2,j+2,j+5])}return lift(3+6*k,T)}
+ function split(k,interleaved){let A=[],B=[],T=[];for(let i=0;i<k;i++){let j=6*i,a=[j,j+1,j+2],b=[j,j+3,j+4],c=[j+3,j+4,j+5],d=[j+1,j+2,j+5];A.push(a,b);B.push(c,d);T.push(a,b,c,d)}return lift(6*k,interleaved?T:A.concat(B))}
+ for(let k of [2,4,8,16,32,64,96]){
+  let a=hub(k),r=run(a);ck(r.status==="WITNESS","hub "+k+" "+r.reason+" "+r.totalWork);
+  let prior=run(a,{quotient:false,chart:true,chartCross:true,separator:true,separatorLift:true});
+  rows.push({kind:"hub",k,n:a.n,u:a.u,result:r,prior:{status:prior.status,reason:prior.reason,work:prior.totalWork,width:prior.stats?.separatorWidth}});
+  if(k===2){let c=truth(a);ck(c===2,"hub truth");small.push({kind:"hub",k,count:c})}
+  if(k===96){let tight=run(a,{},30000000);controls.push({kind:"tight-budget",k,result:tight})}
+ }
+ for(let k of [2,4,6,8,10,12]){
+  let a=split(k,false),r=run(a,{quotientStates:1024}),b=split(k,true),s=run(b,{quotientStates:1024});
+  ck(s.status==="WITNESS","interleaved");if(k<=10){ck(r.status==="WITNESS","split positive "+k+" "+r.reason);let cut=r.stats.quotientLayers[2*k-1];ck(cut.states===2**k&&cut.semantic===2**k,"injective semantic cut "+JSON.stringify(cut))}else ck(r.status==="UNKNOWN"&&r.reason==="quotient state cap","split cap");
+  controls.push({kind:"split-order",k,n:a.n,result:r,interleaved:s});
+  if(k===2){let c=truth(a);ck(c===4,"split count");small.push({kind:"split",k,count:c})}
+ }
+ for(let k of [2,3,4,6,8,10])for(let t=0;t<4;t++){
+  const T=[],seen=new Set(),add=c=>{c.sort((a,b)=>a-b);let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};
+  if(t%2===0)for(let i=0;i<k;i++)add([3*i,3*i+1,3*i+2]);
+  while(T.length<4*k){let C=new Set();while(C.size<3)C.add(rnd(3*k));add([...C])}
+  for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+  let a=lift(3*k,T),r=run(a,{quotientStates:2048}),count=null;
+  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");small.push({kind:"random",k,t,count})}
+  rows.push({kind:"random-x3c",k,t,n:a.n,u:a.u,count,planted:t%2===0,result:r})
+ }
+ function originalLift(n,F){let B=new K.Work(cap),Q=K.oneDefectLift(n,F,B);return {n:Q.N,F:Q.G,liftWork:cap-B.left}}
+ for(let n=3;n<=6;n++)for(let t=0;t<10;t++){
+  let F=Array.from({length:2*n},()=>{let v=new Set();while(v.size<3)v.add(1+rnd(n));return [...v].map(i=>rnd(2)?i:-i)}),a=originalLift(n,F),r=run(a),count=0;
+  for(let x=0n;x<1n<<BigInt(n);x++){points++;if(K.valid(F,x))count++}
+  ck((r.status==="WITNESS")===(count>0),"original width-three one defect");if(r.status==="WITNESS")ck(K.valid(F,BigInt(r.witness)&((1n<<BigInt(n))-1n)),"original lift pullback");
+  small.push({kind:"one-defect",n,t,count,result:r})
+ }
+ // Source-order wide separator with 2^k viable prefixes, but only two
+ // residual functions (true, r). Deduplicate before constructing codes.
+ for(let k of [8,16,32,64,128,256]){
+  let F=Array.from({length:k},(_,i)=>[i+1,k+1]),a=originalLift(k+1,F),r=run(a);
+  ck(r.status==="WITNESS"&&r.stats.quotientMaxStates===2,"star quotient "+k+" "+r.reason);
+  let cut=r.stats.quotientLayers[k-1];ck(cut.states===2&&cut.semantic===2&&BigInt(cut.prefixes)===(1n<<BigInt(k)),"star cut");
+  rows.push({kind:"one-defect-star",k,n:a.n,result:r})
+ }
+ let z=run(hub(4),{},0);ck(z.status==="UNKNOWN","zero cap");controls.push({kind:"budget",result:z});
+ return {cap,points,rows,controls,small}
 }
 
 function separatorFabric(K,n,H,forms,free,B,stats,width=6,lift=false){
@@ -359,5 +494,5 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
  return {cap,rows};
 }
 
-module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
