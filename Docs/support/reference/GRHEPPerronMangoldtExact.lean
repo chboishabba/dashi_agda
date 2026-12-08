@@ -3211,5 +3211,208 @@ theorem actual_integer_explicit_formula_budget {q : ℕ} [NeZero q]
 #print axioms actual_closed_contour_budget
 #print axioms actual_integer_explicit_formula_budget
 
+
+-- Recover the actual fixed Laurent coefficient from the completed
+-- derivative at zero. Positive-real Gamma arguments only in the
+-- limit, including the even case after the exact recurrence.
+private theorem digamma_continuous_pos {z : ℂ} (hz : 0<z.re) :
+    ContinuousAt Complex.digamma z := by
+  let S := {w : ℂ | 0<w.re}
+  have hS : IsOpen S := isOpen_lt continuous_const Complex.continuous_re
+  have hD : DifferentiableOn ℂ Complex.Gamma S := by
+    intro w hw
+    apply DifferentiableAt.differentiableWithinAt
+    apply Complex.differentiableAt_Gamma
+    intro n he
+    have H := congrArg Complex.re he
+    simp at H
+    change 0<w.re at hw
+    linarith [Nat.cast_nonneg (α:=ℝ) n]
+  have ha := hD.analyticAt (hS.mem_nhds hz)
+  have hn : Complex.Gamma z≠0 := by
+    apply Complex.Gamma_ne_zero
+    intro n he
+    have H := congrArg Complex.re he
+    simp at H
+    linarith [Nat.cast_nonneg (α:=ℝ) n]
+  rw [Complex.digamma_def,logDeriv_apply]
+  exact (ha.deriv.div ha hn).continuousAt
+
+theorem originLaurentConstant_completed {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive) :
+    originLaurentConstant χ hq hp =
+      logDeriv χ.LFunction 2+(parity χ:ℂ)+
+      (logDeriv (completedLSym χ) 0-logDeriv (completedLSym χ) 2) := by
+  let a := parity χ
+  let m : ℕ := 1-a
+  let D := logDeriv (completedLSym χ)
+  let F := logDeriv χ.LFunction
+  let C : ℂ := (Real.log q:ℂ)/2-(Real.log Real.pi:ℂ)/2
+  let z := fun s : ℂ => (s+(a:ℂ))/2+(m:ℂ)
+  have ha := parity_le_one' χ
+  have hm : a=0 ∨ a=1 := by dsimp [a]; omega
+  have hD0 := Dashi.GRHEPActualHadamardExact.completed_origin_ne χ hq hp
+  have hD2 := Dashi.GRHEPActualReflectionExact.completed_ne_of_re_outside χ hq hp
+    (z:=(2:ℂ)) (Or.inr (by norm_num))
+  have hDa := (differentiable_completedLSym (ne_one_of_primitive hq hp)).analyticAt (0:ℂ)
+  have hDc : ContinuousAt D 0 := by
+    change ContinuousAt (fun s => deriv (completedLSym χ) s/completedLSym χ s) 0
+    exact (hDa.deriv.div hDa hD0).continuousAt
+  have hz0 : 0<(z 0).re := by
+    rcases hm with h | h <;> norm_num [z,m,h,Complex.div_ofNat_re]
+  have hzcont : ContinuousAt (fun s => Complex.digamma (z s)) 0 :=
+    (digamma_continuous_pos hz0).comp (by fun_prop)
+  obtain ⟨R,d,hR,hF⟩ := originLaurentConstant_spec χ hq hp
+  have hreg : Tendsto (fun s : ℂ => F s-(m:ℂ)/s) (𝓝[≠] (0:ℂ))
+      (𝓝 (originLaurentConstant χ hq hp)) := by
+    have H := (tendsto_const_nhds : Tendsto (fun _ : ℂ => originLaurentConstant χ hq hp) (𝓝[≠] (0:ℂ)) (𝓝 (originLaurentConstant χ hq hp))).add
+      (((continuousAt_id (x:=(0:ℂ))).tendsto.mono_left nhdsWithin_le_nhds).mul hR)
+    simp only [zero_mul,add_zero] at H
+    apply H.congr'
+    filter_upwards [hF] with s hs
+    change F s=(m:ℂ)/s+originLaurentConstant χ hq hp+s*R s at hs
+    rw [hs]
+    ring
+  have hreg' : Tendsto (fun s : ℂ => F s-(m:ℂ)/s) (𝓝[≠] (0:ℂ))
+      (𝓝 (D 0-C-Complex.digamma (z 0)/2)) := by
+    have H := ((hDc.tendsto.mono_left nhdsWithin_le_nhds).sub
+      (tendsto_const_nhds : Tendsto (fun _ : ℂ => C) (𝓝[≠] (0:ℂ)) (𝓝 C))).sub
+      ((hzcont.tendsto.mono_left nhdsWithin_le_nhds).div_const 2)
+    apply H.congr'
+    have hcomp : ∀ᶠ s in 𝓝 (0:ℂ), completedLSym χ s≠0 :=
+      hDa.continuousAt.eventually_ne hD0
+    have hsmall : ∀ᶠ s : ℂ in 𝓝 (0:ℂ), ‖s‖<1 :=
+      Metric.ball_mem_nhds _ (by norm_num)
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds hcomp,
+      mem_nhdsWithin_of_mem_nhds hsmall] with s hs hcs hsm
+    have hs0 : s≠0 := by simpa using hs
+    have hnp : ∀ n : ℕ, (s+(a:ℂ))/2≠-(n:ℂ) := by
+      intro n he
+      have he' : s=-(a:ℂ)-2*(n:ℂ) := by linear_combination 2*he
+      rcases hm with ha0 | ha1
+      · by_cases hn : n=0
+        · exact hs0 (by simpa [ha0,hn] using he')
+        · have hn' : (1:ℝ)≤n := by exact_mod_cast (show 1≤n by omega)
+          rw [he',ha0] at hsm
+          simp [norm_mul,Complex.norm_natCast] at hsm
+          linarith
+      · rw [he',ha1] at hsm
+        have hh : |s.re|≤‖s‖ := Complex.abs_re_le_norm s
+        rw [he',ha1] at hh
+        simp [Complex.mul_re] at hh
+        rw [abs_of_nonpos (by linarith [Nat.cast_nonneg (α:=ℝ) n])] at hh
+        linarith [Nat.cast_nonneg (α:=ℝ) n]
+    have HF := actual_logDeriv_off_poles χ hq hp hcs hnp
+    change D s-C-Complex.digamma (z s)/2=F s-(m:ℂ)/s
+    rcases hm with ha0 | ha1
+    · have he := Complex.digamma_apply_add_one ((s+(a:ℂ))/2) hnp
+      have hm1 : m=1 := by simp [m,ha0]
+      dsimp [z]
+      rw [hm1,Nat.cast_one,he]
+      simp only [ha0,Nat.cast_zero,add_zero] at HF ⊢
+      dsimp [F,D,C] at *
+      rw [HF]
+      field_simp [hs0] <;> ring
+    · have hm0 : m=0 := by simp [m,ha1]
+      dsimp [z]
+      rw [hm0,Nat.cast_zero,add_zero,zero_div,sub_zero]
+      dsimp [F,D,C]
+      rw [HF]
+      ring
+  have hb := tendsto_nhds_unique hreg hreg'
+  have hnp2 : ∀ n : ℕ, ((2:ℂ)+(a:ℂ))/2≠-(n:ℂ) := by
+    intro n he
+    have H := congrArg Complex.re he
+    simp [Complex.div_ofNat_re] at H
+    linarith [Nat.cast_nonneg (α:=ℝ) a,Nat.cast_nonneg (α:=ℝ) n]
+  have HF := actual_logDeriv_off_poles χ hq hp hD2 hnp2
+  rw [hb]
+  change D 0-C-Complex.digamma (z 0)/2=F 2+(a:ℂ)+(D 0-D 2)
+  rcases hm with ha0 | ha1
+  · dsimp [z,m,F,D,C]
+    simp [ha0] at HF ⊢
+    rw [HF]
+    ring
+  · have H := Complex.digamma_apply_add_one (1/2:ℂ) (fun n he => by
+      have hr := congrArg Complex.re he
+      norm_num at hr
+      linarith [Nat.cast_nonneg (α:=ℝ) n])
+    have he : (2+(a:ℂ))/2=(1/2:ℂ)+1 := by rw [ha1]; norm_num
+    rw [he,H] at HF
+    dsimp [z,m,F,D,C]
+    simp [ha1] at HF ⊢
+    rw [HF]
+    norm_num
+    ring
+
+-- Paired kernel at 0 and 2 has the same reflected majorant at
+-- height 0. Use the existing squared scalar inequality.
+theorem actual_laurent_pair_point {p : ℂ} (hr : p.re=1/2) :
+    ‖1/(0-p)-1/(2-p)‖≤2*reflectedMass p.im := by
+  have hp : p≠0 := by intro he; rw [he] at hr; norm_num at hr
+  have hp2 : (2:ℂ)-p≠0 := by
+    intro he
+    have H := congrArg Complex.re he
+    simp [hr] at H
+  have he : 1/(0-p)-1/(2-p)= -2/(p*(2-p)) := by
+    field_simp [hp,hp2] <;> ring
+  rw [he,norm_div,norm_mul,norm_neg,Complex.norm_two]
+  have h1 : ‖p‖^2=1/4+p.im^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply,hr]; ring
+  have h2 : ‖(2:ℂ)-p‖^2=9/4+p.im^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply]
+    simp [hr,Complex.sub_re,Complex.sub_im]
+    ring
+  have H := reflected_laurent_sq p.im
+  have H' : (2/(‖p‖*‖(2:ℂ)-p‖))^2≤(2*reflectedMass p.im)^2 := by
+    rw [div_pow,mul_pow,h1,h2]
+    norm_num
+    exact H
+  exact (sq_le_sq₀ (by positivity) (by positivity : 0≤2*reflectedMass p.im)).mp H'
+
+theorem actual_originLaurent_bound {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2) :
+    ‖originLaurentConstant χ hq hp‖≤2*Real.log q+7+parity χ := by
+  let D := logDeriv (completedLSym χ)
+  have h0 := Dashi.GRHEPActualHadamardExact.completed_origin_ne χ hq hp
+  have h2 := Dashi.GRHEPActualReflectionExact.completed_ne_of_re_outside χ hq hp
+    (z:=(2:ℂ)) (Or.inr (by norm_num))
+  have hP := completed_paired_actual χ hq hp (completed_order_actual χ hq hp) h0 h2
+  have hsum := (massTerm_summable χ hq hp hGRH 0).hasSum.mul_left (2:ℝ)
+  have hpoint (p : Carrier χ hq hp) :
+      ‖(zeroMultL χ p:ℂ)*(1/(0-(p:ℂ))-1/(2-(p:ℂ)))‖≤
+        2*massTerm χ hq hp 0 p := by
+    have hZ : IsNontrivialZeroL χ p := by simpa only [LZeros_carrier,Set.mem_setOf_eq] using p.2
+    rw [norm_mul,Complex.norm_natCast]
+    have H := mul_le_mul_of_nonneg_left (actual_laurent_pair_point (hGRH p hZ))
+      (Nat.cast_nonneg (α:=ℝ) (zeroMultL χ p))
+    simpa [massTerm,mul_assoc,mul_left_comm,mul_comm] using H
+  have hnorm := tsum_of_norm_bounded hsum hpoint
+  have hD : ‖D 0-D 2‖≤2*mass χ hq hp 0 := by
+    change ‖logDeriv (completedLSym χ) 0-logDeriv (completedLSym χ) 2‖≤_
+    rw [hP]
+    exact hnorm
+  have HM := shiftedMass_cap χ hq hp hGRH (w:=3/2) (by norm_num) 0
+  rw [← mass_eq_shifted χ hq hp 0] at HM
+  have hlog : Real.log (9:ℝ)=2*Real.log 3 := by
+    rw [show (9:ℝ)=3^2 by norm_num,Real.log_pow]
+    norm_num
+  norm_num at HM
+  rw [hlog] at HM
+  have hpLog := Real.log_le_log (by norm_num : (0:ℝ)<3)
+    (show 3≤2*Real.pi by linarith [Real.pi_gt_three])
+  have hM : mass χ hq hp 0≤Real.log q+3 := by linarith
+  have hF := logDeriv_sharp_right χ (ne_one_of_primitive hq hp) (c:=2) (by norm_num) 0
+  norm_num at hF
+  rw [originLaurentConstant_completed χ hq hp]
+  have hA := norm_add_le (logDeriv χ.LFunction 2) (parity χ:ℂ)
+  rw [Complex.norm_natCast] at hA
+  have hB := norm_add_le (logDeriv χ.LFunction 2+(parity χ:ℂ)) (D 0-D 2)
+  linarith
+
+#print axioms originLaurentConstant_completed
+#print axioms actual_originLaurent_bound
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
