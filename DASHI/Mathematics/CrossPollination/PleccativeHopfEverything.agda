@@ -1,0 +1,13 @@
+module DASHI.Mathematics.CrossPollination.PleccativeHopfEverything where
+
+-- Local proof entry point for the actual cross-carrier P0.
+-- Keep isolated until elaborated; no unsafe pragmas or new postulates.
+import DASHI.Mathematics.Topology.HopfAxisRelativeCompletionExact
+import DASHI.Mathematics.Topology.QuaternionHopfRelativeCompletionExact
+import DASHI.Mathematics.Topology.HopfRelativeFibreReopeningExact
+import DASHI.Mathematics.CrossPollination.PleccativeHopfDiagonalExact
+import DASHI.Mathematics.CrossPollination.PleccativeRadiusResidualExact
+import DASHI.Mathematics.CrossPollination.PleccativeHopfInterferenceExact
+import DASHI.Mathematics.CrossPollination.PleccativeCyclotomicFourierExact
+import DASHI.Mathematics.CrossPollination.LoewnerBishopDirectionalObserverExact
+import DASHI.Mathematics.CrossPollination.LoewnerBishopEisensteinChartExact
