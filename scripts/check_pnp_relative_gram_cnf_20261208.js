@@ -1,11 +1,11 @@
 'use strict';
 // Johl Brown / DASHI, ChatGPT assisted. Exact relative Gram consequence and original CNF weld.
-function relativeGramAcquire(n,input,caps,P,K){
+function relativeGramAcquire(n,input,caps,P,K,deps=null){
  const mod=x=>(x%3+3)%3,stop={},ck=(b,m)=>{if(!b)throw Error(m)},limit=caps.work??3e7,mem=caps.cells??5e6;
  ck([n,limit,mem].every(Number.isSafeInteger)&&n>=0&&Number.isSafeInteger(n*n)&&limit>=0&&mem>=0,"limits");
- let work=0,cells=0,rounds=0,merges=0,columns=0,rank=0,gramRank=0;
+ let work=0,cells=0,rounds=0,merges=0,columns=0,rank=0,gramRank=0,gramFree=0,closureCalls=0;
  const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>limit-work)throw stop;work+=k},reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw stop;cells+=k};
- const done=(status,extra={})=>({status,work,cells,rounds,merges,columns,rank,gramRank,...extra});
+ const done=(status,extra={})=>({status,work,cells,rounds,merges,columns,rank,gramRank,gramFree,closureCalls,...extra});
  try{
   function put(A,i,b){pay(1);let a=mod((A.get(i)??0)+b);if(a){if(!A.has(i))reserve(1);A.set(i,a)}else A.delete(i)}
   function echelon(d){const R=new Map();
@@ -43,6 +43,33 @@ function relativeGramAcquire(n,input,caps,P,K){
    for(let i=0;i<d;i++)for(let j=i+1;j<d;j++){pay(1);let A=pair(forms[i],forms[j]),b=G.reduce(A,0);if(A.size)continue;const v=mod(-b);if(!v)return done("EMPTY",{reason:"forced zero relative sign"});
     const [u,a]=find(i),[w,c]=find(j);if(u===w){if(mod(a*c)!==v)return done("EMPTY",{reason:"relative cycle"});continue}par[w]=u;sign[w]=mod(v*a*c);joined++}
    if(!joined){
+    // Exact rank-one closure in the affine Gram chart. Only the actual
+    // upper triangular entries are variables, not unused lower entries.
+    const max=caps.gramClosure??0,keys=[],freeG=[];
+    ck(Number.isSafeInteger(max)&&max>=0&&max<=12,"Gram closure cap");
+    for(let i=0;i<k;i++)for(let j=i;j<k;j++){pay(1);const key=i*k+j;keys.push(key);if(!G.R.has(key))freeG.push(key)}
+    gramFree=freeG.length;
+    if(deps&&gramFree<=max){
+     closureCalls++;
+     const t=gramFree,formsG=new Map();reserve(keys.length*(t+2));
+     for(let i=0;i<t;i++){let v=Array(t+1).fill(0);v[i+1]=1;formsG.set(freeG[i],v)}
+     for(let h=keys.length-1;h>=0;h--){const j=keys[h];pay(1);if(formsG.has(j))continue;const v=Array(t+1).fill(0),row=G.R.get(j);v[0]=row.b;
+      for(const [z,a] of row.A){if(z===j)continue;const w=formsG.get(z);ck(!!w,"Gram chart order");for(let i=0;i<=t;i++){pay(1);v[i]=mod(v[i]-a*w[i])}}formsG.set(j,v)}
+     const polys=[];
+     // Y00=1 because coordinate 0 is an actual free sign coordinate.
+     // Yij = Yi0 Y0j makes Y the outer product of its first column.
+     for(let i=1;i<k;i++)for(let j=i;j<k;j++){pay(1);const u=formsG.get(i),v=formsG.get(j),w=formsG.get(i*k+j),l=[],q=[];
+      let c=mod(w[0]-u[0]*v[0]);for(let a=0;a<t;a++){pay(1);const b=mod(w[a+1]-u[0]*v[a+1]-u[a+1]*v[0]);if(b)l.push([a,b]);
+       for(let b=a;b<t;b++){pay(1);const z=mod(-u[a+1]*v[b+1]-(a===b?0:u[b+1]*v[a+1]));if(z)q.push([a,b,z])}}
+      reserve(1+2*l.length+3*q.length);if(c||l.length||q.length)polys.push({c,l,q})
+     }
+     const a=deps.R.rowSpanAcquire(t,polys,{...caps,directions:[],work:limit-work,cells:mem-cells},P,K,deps.Q);
+     pay(a.work);reserve(a.cells);
+     if(a.status==="EMPTY")return done("EMPTY",{reason:"exact Gram rank-one closure",route:"gram-rank-one"});
+     if(a.status==="WITNESS"){const y=Array.from({length:k},(_,i)=>{const f=formsG.get(i);let v=f[0];for(let j=0;j<t;j++){pay(1);v=mod(v+f[j+1]*mod(a.word[j]))}return v});
+      // Verify actual original rows, not just matrix feasibility.
+      const x=forms.map(A=>{let v=0;for(const [i,b] of A){pay(1);v=mod(v+b*y[i])}return v});return finish(x,"gram-rank-one")}
+    }
     if(caps.delegate===false)return done("UNKNOWN",{reason:"unresolved relative Gram"});
     const q=P.projectiveAcquire(d,rows,{...caps,work:limit-work,cells:mem-cells,width:caps.width??8,goal:"witness"},K.hyperfabricAcquire);
     pay(q.work);reserve(q.cells);if(q.status==="WITNESS")return finish(q.word,"signed-residual");
@@ -61,13 +88,18 @@ function cnfAcquire(n,F,caps,P,K,Q,R){
  if(S.status!=="SYSTEM")return {status:"UNKNOWN",work:S.work,cells:0,reason:"compile"};
  let rows=[],work=S.work,cells=0;for(const r of S.rows){let h=mod(-r.target-r.terms.reduce((s,[,a])=>s+a,0));let a=r.terms.map(x=>x.slice());if(h)a.push([S.variables,h]);work+=1+a.length;cells+=1+2*a.length;rows.push(a)}
  if(work>limit||cells>mem)return {status:"UNKNOWN",work:Math.min(work,limit),cells:Math.min(cells,mem),reason:"inventory"};
- let q=relativeGramAcquire(S.variables+1,rows,{...caps,work:limit-work,cells:mem-cells,delegate:false},P,K);work+=q.work;cells+=q.cells;
+ let q=relativeGramAcquire(S.variables+1,rows,{...caps,work:limit-work,cells:mem-cells,delegate:false},P,K,{Q,R});work+=q.work;cells+=q.cells;
  let stats=q,route=q.route??"gram-negative";
  if(q.status==="UNKNOWN"&&caps.quadratic!==false){
   const m=S.variables+1,inventory=rows.map(l=>({c:0,l,q:[]}));for(let i=0;i<m;i++)inventory.push({c:-1,l:[],q:[[i,i,1]]});
   const cost=m+rows.reduce((s,r)=>s+1+r.length,0);if(cost>limit-work||cost*3>mem-cells)return {status:"UNKNOWN",work,cells,reason:"quadratic inventory",gram:stats};
   work+=cost;cells+=3*cost;
   q=R.rowSpanAcquire(m,inventory,{...caps,work:limit-work,cells:mem-cells},P,K,Q);work+=q.work;cells+=q.cells;route="quadratic";
+ }
+ if(q.status==="UNKNOWN"&&caps.finalSigned===true){
+  const a=K.hyperfabricSource(S,{...caps,work:limit-work,cells:mem-cells,goal:"witness"});work+=a.work??0;cells+=a.cells??0;
+  if(a.status==="WITNESS")q={...a,word:a.word};else q=a;
+  route="original-signed-fallback";
  }
  if(q.status!=="WITNESS")return {status:q.status,work,cells,route,gram:stats,reason:q.reason};
  const replay=1+S.variables+S.gates.length*12+F.reduce((a,b)=>a+1+b.length,0)+S.rows.reduce((s,r)=>s+1+r.terms.length,0);
@@ -112,5 +144,16 @@ function cohort(P,K,Q,R,G,A,M,H,T){
  const base=T.campaign(wrap,M,H);
  return {stats,base,calls}
 }
-module.exports={relativeGramAcquire,cnfAcquire,campaign,cohort};
+function obstructionCampaign(P,K,Q,R,G){
+ const ck=(b,m)=>{if(!b)throw Error(m)},caps={work:3e7,cells:5e6,width:8,coarse:4,delegate:false};
+ const forms=[[1,0,2,0,1],[1,2,0,2,1],[1,2,2,2,2],[0,1,2,2,1],[1,1,2,0,2],[1,0,1,2,1],[1,2,1,0,0]];
+ function source(L){return L.map((v,i)=>[...v.flatMap((a,j)=>a?[[j,a]]:[]),[5+i,2]])}
+ const rows=source(forms),n=5+forms.length;
+ let want=false;for(let t=0;t<32;t++){let x=Array.from({length:5},(_,j)=>1+(t>>j&1));if(forms.every(v=>v.reduce((s,a,j)=>s+a*x[j],0)%3!==0))want=true}
+ ck(!want,"obstruction actual");
+ const a=G.relativeGramAcquire(n,rows,caps,P,K),b=G.relativeGramAcquire(n,rows,{...caps,gramClosure:3},P,K,{Q,R});
+ ck(a.status==="UNKNOWN"&&b.status==="EMPTY"&&b.route==="gram-rank-one"&&b.gramFree===3,"exact closure "+JSON.stringify({a,b}));
+ return {variables:n,kernel:5,gramFree:3,original:a,closed:b}
+}
+module.exports={relativeGramAcquire,cnfAcquire,campaign,cohort,obstructionCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(...["./check_pnp_projective_column_witness_20261208.js","./check_pnp_f3_functional_motif_20261208.js","./check_pnp_simultaneous_quadratic_fibre_20261208.js","./check_pnp_quadratic_row_span_20261208.js"].map(p=>require(p))),null,2));
