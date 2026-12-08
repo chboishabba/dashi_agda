@@ -38,3 +38,25 @@ couplingDifference = Ring.solve-∀
 
 invariantJetReopeningLevel : ProofLevel
 invariantJetReopeningLevel = conditional
+
+
+-- P.88: the reverse ordered mixed bubble at (-p,k-p).
+-- This polynomial identity isolates the derivative correction discarded
+-- by doubling one finite-node order. Analytic periodic integration is
+-- a separate theorem, not a rational-ring identity.
+orderedMixedShift :
+  ∀ a b c d e f k p →
+  a + b * (k - p) + c * (k - p) * (k - p)
+    - p * (d + e * (k - p)) + f * p * p
+  ≡ a + b * k + c * k * k
+    - (b + c * k + c * k + d + e * k) * p
+    + (c + e + f) * p * p
+orderedMixedShift = Ring.solve-∀
+
+-- The inverse scale and vertex scale cancel in each scalar bubble factor
+-- after the actual positive reciprocal law is supplied.
+uniformBubbleScaleProduct :
+  ∀ r s g h b →
+  (r * g) * (s * b) * (r * h) * (s * b)
+  ≡ (r * s) * (r * s) * (g * b * h * b)
+uniformBubbleScaleProduct = Ring.solve-∀
