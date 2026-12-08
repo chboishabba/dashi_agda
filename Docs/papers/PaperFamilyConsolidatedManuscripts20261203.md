@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 8 December — portfolio pass 45 (current)
+## 8 December — portfolio pass 46 (current)
+
+Main result bodies updated, not merely appended log: P.408 original replica/cutoff correction; Paper11 §128 collective conservation chart; Paper9 rounded integer Lemma28 and local Laurent producer; Paper7/8/TOE finite ReSTIR chart and residual reuse. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
+
+## 8 December — portfolio pass 45
 
 P.408-only freeze retained: actual retained-pair high-action collar contribution vanishes conditionally; low-action coherent remainder open. Reverse productive envelope §127 on canonical Paper11 #1548, actual GRH raw budget and corrected contour, RTX resource comparator and material seam/scan attached to consumers. [Current roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
 
