@@ -881,3 +881,7 @@ The latest six-lane source 1afe4680 sharpens the discrete angular-floor absorpti
 ## 8 December 2026 — portfolio pass 23
 
 Six-lane owner 1afe4680 retained. No new uniform surviving joint core estimate; the finite rational jet and Horn controls do not pay nonlinear NS regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+The latest cross-paper controls distinguish independently admissible residual histories from joint synchronized coverage; the original surviving joint NS core is still unpaid. Neither the finite palette reduction nor the YM linear direct rank potential establishes Navier–Stokes nonlinear regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

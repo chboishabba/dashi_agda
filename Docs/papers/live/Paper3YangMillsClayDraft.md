@@ -1368,3 +1368,7 @@ P83 supplies fixed-depth horizontal Fisher and marked shape row estimates plus e
 ## 8 December 2026 — portfolio pass 23
 
 P87–88 attach generated mixed-shell reopening and weighted SU2 Taylor source. Uniform scale marking cancels field-dependent one-loop coefficient, both ordered mixed terms are needed at a node. Exact rational jet reference validates the residual coefficient identity, not actual directed Wilson integration or common retained IR decay. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+P.391–395 at a917f36e pay integrated axial orientation-marked prior-Gamma transport and direct representation rank drift under their actual regular hypotheses, with reducible Casimir correction. The nested Gram quotient potential now integrates the direct orientation trace/J difference with exact L^-4 rank control and analytic bounds; full ordered nonlinear adjoint coefficient and common physical reflected decay remain separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

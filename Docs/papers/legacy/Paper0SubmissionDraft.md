@@ -312,3 +312,7 @@ For a contraction and an orthogonal retained projection the original retained po
 ## 8 December 2026 — portfolio pass 23
 
 Actual original conductor tails are nonnegative and admit a common two-input precision budget via q=4p+3. The native record constructor is source-written, not kernel accepted or a continuum strict-margin theorem. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+Nested orientation Gram Schur potential has a rank-sized positive-metric bound and exact derivative identities; this is a finite direct representation channel, not continuum coercivity. Residual stabilizer pinning requires exact local support closure and independent component admission. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

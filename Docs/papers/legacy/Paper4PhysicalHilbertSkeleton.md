@@ -555,3 +555,7 @@ Single-operator polynomial intertwining and exact returning-memory compression a
 ## 8 December 2026 — portfolio pass 23
 
 Original E8 Budget record sum/difference constructors and two-input scalar pairing limit/convergence source-written in 35957c7b. Pinned library elaboration and real-coordinate completion remain open; rational Thread incomplete. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+Nested Gram potential and self-dual stabilizer reduction operate on admitted explicit carriers. E8 two-input conductor budget source retained; real-coordinate completion and native Agda elaboration remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).

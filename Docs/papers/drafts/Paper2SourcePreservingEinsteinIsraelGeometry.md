@@ -1014,3 +1014,7 @@ Returning-memory Schur complement is exact for a specified contraction, not an i
 ## 8 December 2026 — portfolio pass 23
 
 Two-input energy budget and positive-operator jet enclosure are finite/constructive mathematics. The accessible constrained physical Einstein Hessian is not thereby supplied. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+The weighted nested Gram determinant quotient has an exact Schur minimum and rank-sized bound. It is not an identified constrained Einstein Hessian; accessible original physical Hessian remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
