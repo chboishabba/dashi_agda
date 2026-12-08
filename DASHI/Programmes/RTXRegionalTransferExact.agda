@@ -144,3 +144,50 @@ cutAdmitted : ∀ (c : PointwiseCut) (t : Nat) →
   allowance (evaluateCut c) ≤ t →
   high (interval (evaluateCut c)) ≤ low (interval (evaluateCut c)) + t
 cutAdmitted c t p = ≤-trans (widthBound (evaluateCut c)) (+-mono-≤ ≤-refl p)
+
+
+-- Geometric exclusion: reuse the original translated endpoint mixture.
+-- If either side of the enclosing projected interval misses a blocker,
+-- every enclosed endpoint pair misses it too. No sampling premise.
+missBelow : ∀ p q {x X y Y lo} →
+  x ≤ X → y ≤ Y → ¬ (lo ≤ mix p q X Y) →
+  ¬ (lo ≤ mix p q x y)
+missBelow p q xx yy absent hit = absent (≤-trans hit (mixMono p q xx yy))
+
+missAbove : ∀ p q {a x b y hi} →
+  a ≤ x → b ≤ y → ¬ (mix p q a b ≤ hi) →
+  ¬ (mix p q x y ≤ hi)
+missAbove p q ax by absent hit = absent (≤-trans (mixMono p q ax by) hit)
+
+-- A pair outside BOTH old and new support has unchanged visibility
+-- contribution from this blocker, even when another blocker occludes it.
+-- Pointwise geometric misses are produced by missBelow/missAbove.
+infixr 5 _orB_
+_orB_ : Bool → Bool → Bool
+true orB b = true
+false orB b = b
+
+outsideUnion : ∀ old new rest →
+  (old orB new) ≡ false →
+  (old orB rest) ≡ (new orB rest)
+outsideUnion false false rest refl = refl
+outsideUnion false true rest ()
+outsideUnion true new rest ()
+
+-- Hierarchical pruning: a parent miss excludes every child whose
+-- projected endpoints are enclosed by the parent. Apply independently
+-- to the two blocker positions and the separating transverse axes.
+-- Keeping zero-valued leaves is necessary for future source/geometry edits.
+
+-- The additive replacement identity for each retained interval endpoint.
+-- 'rest' denotes all other contributions, not an assumed subtraction.
+replaceBalance : ∀ rest old new →
+  (rest + old) + new ≡ (rest + new) + old
+replaceBalance rest old new =
+  trans (+-assoc rest old new)
+    (trans (cong (rest +_) (+-comm old new))
+      (sym (+-assoc rest new old)))
+
+-- A zero contribution may become positive after a source or visibility edit.
+zeroReopens : (rest new : Nat) → (rest + 0) + new ≡ rest + new
+zeroReopens rest new rewrite +-identityʳ rest = refl
