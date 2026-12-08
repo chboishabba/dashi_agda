@@ -128,7 +128,22 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats){
  stats.chartRank=piv.size;stats.chartFree=free.length;stats.chartWidth=0;stats.chartClauses=0;stats.chartPoints=0;
  let G=[];
  for(const c of H){let S=new Set();for(const l of c){B.pay();for(const j of forms[Math.abs(l)].a){B.pay();S.add(j)}}
-  stats.chartWidth=Math.max(stats.chartWidth,S.size);if(S.size>2)return {reason:"nonbinary chart"};
+  // A wide original clause may be a chart tautology. Its falsity is a
+  // simultaneous affine system, not a global truth-table search.
+  stats.chartWidth=Math.max(stats.chartWidth,S.size);
+  if(S.size>2){
+   const E=new Map();let contradiction=false;
+   for(const l of c){
+    const f=forms[Math.abs(l)];B.pay(1+f.a.size);let a=new Set(f.a),b=f.b^Number(l<0);
+    while(a.size){let j=Infinity;for(const v of a){B.pay();j=Math.min(j,v)}
+     if(!E.has(j)){E.set(j,{a,b});break}
+     const q=E.get(j);xor(a,q.a);b^=q.b
+    }
+    if(!a.size&&b){contradiction=true;break}
+   }
+   if(!contradiction)return {reason:"nonbinary chart"};
+   stats.chartTautologies=(stats.chartTautologies??0)+1;continue
+  }
   const ids=[...S];for(let k=0;k<(1<<ids.length);k++){
    stats.chartPoints++;B.pay(1+ids.length);let u=new Set(ids.filter((_,i)=>k>>i&1)),ok=false;
    for(const l of c){B.pay();let f=forms[Math.abs(l)],b=f.b;for(const j of f.a){B.pay();b^=Number(u.has(j))}if(b===Number(l>0))ok=true}
@@ -156,6 +171,7 @@ function binaryFabricCampaign(K){
   return {n,F,L,scopes,cross,E,k};
  }
  const rows=[];let points=0,small=0,large=0,negative=0,maxFree=0,sharedCapRefusals=0;
+ const additional=[];
  for(let k of [2,3,4,8,16,32,64,128])for(let t=0;t<3;t++){
   const a=specimen(k,t),{n,F,L,scopes,E}=a,B=new K.Work(cap),Q=K.productiveSource(n,F,0n,B),q=hyperTrade(K,n,Q,B.left,{chart:true});
   ck(Q.defect===1&&q.status==="WITNESS"&&K.valid(F,BigInt(q.witness)),"chart witness "+k+" "+JSON.stringify(q));
@@ -171,10 +187,21 @@ function binaryFabricCampaign(K){
   let tight;try{let b=new K.Work(1000000),p=K.productiveSource(n,F,0n,b);tight=hyperTrade(K,n,p,b.left,{chart:true}).status}catch(e){if(!(e instanceof K.Refusal))throw e;tight="UNKNOWN"}sharedCapRefusals+=Number(tight==="UNKNOWN");
   rows.push({k,t,n,rows:E.length,changed,solutions,work:cap-B.left+q.work,tight,chart:q.stats,witness:q.witness});
   if(t===0){if(k>=4){let wide=F.concat([[-1,L[0],L[1],L[2]]]),z=hyperTrade(K,n,K.productiveSource(n,wide,0n,new K.Work(cap)),cap,{chart:true});ck(z.status==="UNKNOWN"&&z.reason==="nonbinary chart","wide refusal");negative++}
+   if(k>=4){
+    const taut=F.concat([[-1,...scopes[0],L[1],L[2]]]),b=new K.Work(cap),p=K.productiveSource(n,taut,0n,b),v=hyperTrade(K,n,p,b.left,{chart:true});
+    ck(v.status==="WITNESS"&&v.stats.chartTautologies>=1&&K.valid(taut,BigInt(v.witness)),"wide implied clause");
+    additional.push({kind:"wide-parity-tautology",k,work:cap-b.left+v.work,width:v.stats.chartWidth,tautologies:v.stats.chartTautologies});
+    // Root from the conservation-feasible base: prescribe one original
+    // coordinate of the previously verified target, without passing it.
+    const all=(1n<<BigInt(n))-1n,root=1n<<BigInt(Math.abs(L[0])-1),A=((x^base)&root)?root:0n,S=A?all:all^root;
+    const rootBase=base,bb=new K.Work(cap),pp=K.productiveSource(n,F,0n,bb),w=hyperTrade(K,n,pp,bb.left,{chart:true,interval:{x:rootBase,A,S}});
+    ck(w.status==="WITNESS"&&K.valid(F,BigInt(w.witness))&&(((BigInt(w.witness)^base)&root)===A),"root interval replay");
+    additional.push({kind:"single-coordinate-interval",k,work:cap-bb.left+w.work,rootFlip:A!==0n,width:w.stats.chartWidth});
+   }
    let z=hyperTrade(K,n,Q,0,{chart:true});ck(z.status==="UNKNOWN","budget refusal");negative++;
   }
  }
- return {small,large,points,negative,maxFree,sharedCapRefusals,rows};
+ return {small,large,points,negative,maxFree,sharedCapRefusals,rows,additional};
 }
 
 module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign};
