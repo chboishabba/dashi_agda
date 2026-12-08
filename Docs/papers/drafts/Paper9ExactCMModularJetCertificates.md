@@ -2390,3 +2390,10 @@ Canonical rational momentum node identity is not directed quadrature or arithmet
 ## 8 December 2026 — portfolio pass 27
 
 Recovery #1559 c7216b52 conditional EP weighted interval receiver uses sign-correct directed log division and proper prime-power budget. No unconditional GRH or unbounded RH/BSD endpoint. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 8 December 2026 — portfolio pass 38: actual source reconciliation
+
+**GRH correction to Pass 37.** The original all-domain Lemma30 scalar comparison is now source-written in GRHEPNarrowHeightScalarExact.lean (lemma30_scalar, actual_lemma30), without a supplied scalar certificate premise; 22 low and 25 high cells, 9 endpoint inequalities, 263 exponential proof candidates, minimum reported exact rational cell margin .023820231282. The sharp Perron owner GRHEPPerronKernelExact.lean writes half_weight_formula, nonzero_log_error and nonzero_log_strict on the original exp(a*s)/s rectangle integral, with bound exp(a*c)/(pi*T*abs(a)) for c,T>0, a!=0. This supersedes 'scalar body unwritten', not kernel acceptance. Sharp small-window conjugate pairing/half-weight error, original twisted Mangoldt finite-height transport, far-left Gamma reflection, residue and omitted-band assembly, principal Schoenfeld and uniform EP3 remain. All conditional on original analytic hypotheses; no unconditional GRH/RH or arithmetic runtime promotion. Specialist reports 3 SymPy identities; no independent execution here. Mathlib and anthropics/formal-math zeta23 rectangle authorship retained. [Original sources and provenance](https://github.com/chboishabba/dashi_agda/blob/77d7a1cd152980d64b1cc5d475c864acc4661597/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md).
+
+Original constructive same-real and native arithmetic acceptance remain independent.
