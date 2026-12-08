@@ -783,3 +783,72 @@ goCoveredAll full reps forward backward =
   goBoolFalseEquiv (goAll full) (goAll reps)
     (λ eq → goSomeFalseSound (forward (goAllFalseWitness full eq)))
     (λ eq → goSomeFalseSound (backward (goAllFalseWitness reps eq)))
+
+
+------------------------------------------------------------------------
+-- Incremental allocation incidence. Child edges belong to the allocation,
+-- not to each incoming root reference. Finite acyclic graph completeness
+-- and the address-to-allocation relation remain separate producer duties.
+
+outgoingOwnership : Nat → Nat
+outgoingOwnership zero = 0
+outgoingOwnership (suc refs) = 1
+
+firstReachIntroducesChildren :
+  outgoingOwnership 1 ≡ suc (outgoingOwnership 0)
+firstReachIntroducesChildren = refl
+
+retainedReachPreservesChildren : (refs : Nat) →
+  outgoingOwnership (suc (suc refs)) ≡ outgoingOwnership (suc refs)
+retainedReachPreservesChildren refs = refl
+
+lastReferenceRetiresChildren :
+  outgoingOwnership 0 ≡ 0
+lastReferenceRetiresChildren = refl
+
+nonfinalRetirementPreservesChildren : (refs : Nat) →
+  outgoingOwnership (suc refs) ≡ outgoingOwnership (suc (suc refs))
+nonfinalRetirementPreservesChildren refs = sym (retainedReachPreservesChildren refs)
+
+-- An admitted first-reach traversal cut. A retained subtree contributes
+-- zero marginal bytes even if its hidden descendants have large payload.
+-- Fresh-node disjointness is an assumption on the concrete cut producer.
+data ResourceCut : Set where
+  retainedResource : Nat → ResourceCut
+  freshResource : Nat → ResourceCut → ResourceCut → ResourceCut
+  emptyResource : ResourceCut
+
+cutMarginal : ResourceCut → Nat
+cutMarginal (retainedResource _) = 0
+cutMarginal (freshResource n l r) = n + (cutMarginal l + cutMarginal r)
+cutMarginal emptyResource = 0
+
+retainedCutIndependent : (old new : Nat) →
+  cutMarginal (retainedResource old) ≡ cutMarginal (retainedResource new)
+retainedCutIndependent old new = refl
+
+scratchReleaseAdmission : (used scratch cap : Nat) →
+  used + scratch N.≤ cap → used N.≤ cap
+scratchReleaseAdmission used scratch cap admitted =
+  NP.≤-trans (NP.m≤m+n used scratch) admitted
+
+-- Host staging lifetime is an explicit ticket event, not the passage of
+-- a later game frame. This is not a device fence correspondence theorem.
+data StageLifetime : Set where stagePending stageRetired : StageLifetime
+
+stageFrameAdvance : StageLifetime → StageLifetime
+stageFrameAdvance s = s
+
+stageAck : Bool → StageLifetime → StageLifetime
+stageAck true stagePending = stageRetired
+stageAck false s = s
+stageAck true stageRetired = stageRetired
+
+laterFrameKeepsPending : stageFrameAdvance stagePending ≡ stagePending
+laterFrameKeepsPending = refl
+
+foreignAckKeepsPending : stageAck false stagePending ≡ stagePending
+foreignAckKeepsPending = refl
+
+matchingAckRetires : stageAck true stagePending ≡ stageRetired
+matchingAckRetires = refl
