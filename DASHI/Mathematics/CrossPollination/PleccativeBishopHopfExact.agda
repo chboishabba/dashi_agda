@@ -22,25 +22,25 @@ _≈_ : Z → Z → Set
 _≈_ = C._≈C_
 
 symC : ∀ {x y} → x ≈ y → y ≈ x
-symC (a , b) = RP.≃-symm a , RP.≃-symm b
+symC {C.complex _ _} {C.complex _ _} (a , b) = RP.≃-symm a , RP.≃-symm b
 
 transC : ∀ {x y z} → x ≈ y → y ≈ z → x ≈ z
-transC (a , b) (c , d) = RP.≃-trans a c , RP.≃-trans b d
+transC {C.complex _ _} {C.complex _ _} {C.complex _ _} (a , b) (c , d) = RP.≃-trans a c , RP.≃-trans b d
 
 bar : Z → Z
 bar (C.complex a b) = C.complex a (R.- b)
 
 barCong : ∀ {x y} → x ≈ y → bar x ≈ bar y
-barCong (a , b) = a , RP.-‿cong b
+barCong {C.complex _ _} {C.complex _ _} (a , b) = a , RP.-‿cong b
 
 norm : Z → R.ℝ
 norm (C.complex a b) = R._+_ (R._*_ a a) (R._*_ b b)
 
 normCong : ∀ {x y} → x ≈ y → R._≃_ (norm x) (norm y)
-normCong (a , b) = RP.+-cong (RP.*-cong a a) (RP.*-cong b b)
+normCong {C.complex _ _} {C.complex _ _} (a , b) = RP.+-cong (RP.*-cong a a) (RP.*-cong b b)
 
 scaleCong : ∀ {s t x y} → R._≃_ s t → x ≈ y → scaleC s x ≈ scaleC t y
-scaleCong e (a , b) = RP.*-cong e a , RP.*-cong e b
+scaleCong {x = C.complex _ _} {y = C.complex _ _} e (a , b) = RP.*-cong e a , RP.*-cong e b
 
 Spinor : Set
 Spinor = Z × Z
@@ -192,7 +192,7 @@ actionTotal (C.complex a b , C.complex c d) (C.complex p q) =
      RP.≃-refl a b c d p q)
 
 totalCong : ∀ {x y} → x ≈S y → R._≃_ (total x) (total y)
-totalCong (e , f) = RP.+-cong (normCong e) (normCong f)
+totalCong {(_ , _)} {(_ , _)} (e , f) = RP.+-cong (normCong e) (normCong f)
 
 oneMul : ∀ n → R._≃_ (R._*_ R.1ℝ n) n
 oneMul n = (let open RP.ℝ-Solver in
@@ -216,12 +216,12 @@ relativeAction (C.complex a b , C.complex c d) (C.complex p q) =
      RP.≃-refl a b c d p q)
 
 relativeTargetCong : ∀ x {y z} → y ≈S z → relative x y ≈ relative x z
-relativeTargetCong (a , b) (e , f) =
+relativeTargetCong (a , b) {_ , _} {_ , _} (e , f) =
   A.addCCongruent (A.mulCCongruent (C.≈C-refl (bar a)) e)
                   (A.mulCCongruent (C.≈C-refl (bar b)) f)
 
 unique : ∀ x y u → Unit x → act x u ≈S y → relative x y ≈ u
-unique x y u hx e =
+unique x@(a , b) y@(c , d) u hx e =
   transC (relativeTargetCong x (symC (proj₁ e) , symC (proj₂ e)))
     (transC (relativeAction x u)
       (transC (scaleCong hx (C.≈C-refl u)) (scaleOne u)))
@@ -269,9 +269,70 @@ decodeExact : ∀ z → decode (probe z) ≈ z
 decodeExact = E.physicalAntipodalReadback
 
 reopenFromProbes : ∀ x y → SameBase x y → act x (decode (probe (relative x y))) ≈S y
-reopenFromProbes (a , b) y e =
+reopenFromProbes (a , b) y@(c , d) e =
   transC (A.mulCCongruent (C.≈C-refl a) (decodeExact (relative (a , b) y)))
     (proj₁ (reopen (a , b) y e))
   ,
   transC (A.mulCCongruent (C.≈C-refl b) (decodeExact (relative (a , b) y)))
     (proj₂ (reopen (a , b) y e))
+
+-- Quantitative residual on the SAME Bishop setoid, not a second metric.
+distanceSq : Spinor → Spinor → R.ℝ
+distanceSq (a , b) (c , d) = R._+_ (norm (a -C c)) (norm (b -C d))
+
+projectionExpansion : ∀ x y v →
+  R._≃_ (distanceSq y (act x v))
+    (R._+_ (R._+_ (R._-_ (total y) (norm (relative x y)))
+      (norm (v -C relative x y)))
+      (R._*_ (R._-_ (total x) R.1ℝ) (norm v)))
+projectionExpansion (C.complex a b , C.complex c d) (C.complex e f , C.complex g h) (C.complex p q) =
+  (let open RP.ℝ-Solver in
+   solve 10 (λ a b c d e f g h p q → ((((e ⊖ ((a ⊗ p) ⊖ (b ⊗ q))) ⊗ (e ⊖ ((a ⊗ p) ⊖ (b ⊗ q)))) ⊕ ((f ⊖ ((a ⊗ q) ⊕ (b ⊗ p))) ⊗ (f ⊖ ((a ⊗ q) ⊕ (b ⊗ p))))) ⊕ (((g ⊖ ((c ⊗ p) ⊖ (d ⊗ q))) ⊗ (g ⊖ ((c ⊗ p) ⊖ (d ⊗ q)))) ⊕ ((h ⊖ ((c ⊗ q) ⊕ (d ⊗ p))) ⊗ (h ⊖ ((c ⊗ q) ⊕ (d ⊗ p)))))) ⊜ ((((((e ⊗ e) ⊕ (f ⊗ f)) ⊕ ((g ⊗ g) ⊕ (h ⊗ h))) ⊖ (((((a ⊗ e) ⊖ ((⊝ b) ⊗ f)) ⊕ ((c ⊗ g) ⊖ ((⊝ d) ⊗ h))) ⊗ (((a ⊗ e) ⊖ ((⊝ b) ⊗ f)) ⊕ ((c ⊗ g) ⊖ ((⊝ d) ⊗ h)))) ⊕ ((((a ⊗ f) ⊕ ((⊝ b) ⊗ e)) ⊕ ((c ⊗ h) ⊕ ((⊝ d) ⊗ g))) ⊗ (((a ⊗ f) ⊕ ((⊝ b) ⊗ e)) ⊕ ((c ⊗ h) ⊕ ((⊝ d) ⊗ g)))))) ⊕ (((p ⊖ (((a ⊗ e) ⊖ ((⊝ b) ⊗ f)) ⊕ ((c ⊗ g) ⊖ ((⊝ d) ⊗ h)))) ⊗ (p ⊖ (((a ⊗ e) ⊖ ((⊝ b) ⊗ f)) ⊕ ((c ⊗ g) ⊖ ((⊝ d) ⊗ h))))) ⊕ ((q ⊖ (((a ⊗ f) ⊕ ((⊝ b) ⊗ e)) ⊕ ((c ⊗ h) ⊕ ((⊝ d) ⊗ g)))) ⊗ (q ⊖ (((a ⊗ f) ⊕ ((⊝ b) ⊗ e)) ⊕ ((c ⊗ h) ⊕ ((⊝ d) ⊗ g))))))) ⊕ (((((a ⊗ a) ⊕ (b ⊗ b)) ⊕ ((c ⊗ c) ⊕ (d ⊗ d))) ⊖ Κ (+ 1 / 1)) ⊗ ((p ⊗ p) ⊕ (q ⊗ q)))))
+     RP.≃-refl a b c d e f g h p q)
+
+cancelUnitCorrection : ∀ a b c → R._≃_
+  (R._+_ (R._+_ a b) (R._*_ (R._-_ R.1ℝ R.1ℝ) c)) (R._+_ a b)
+cancelUnitCorrection a b c =
+  (let open RP.ℝ-Solver in
+   solve 3 (λ a b c → ((a ⊕ b) ⊕ ((Κ (+ 1 / 1) ⊖ Κ (+ 1 / 1)) ⊗ c)) ⊜ (a ⊕ b))
+     RP.≃-refl a b c)
+
+projectionPythagoras : ∀ x y v → Unit x →
+  R._≃_ (distanceSq y (act x v))
+    (R._+_ (R._-_ (total y) (norm (relative x y))) (norm (v -C relative x y)))
+projectionPythagoras x y v hx =
+  RP.≃-trans (projectionExpansion x y v)
+    (RP.≃-trans
+      (RP.+-cong RP.≃-refl (RP.*-cong (RP.+-cong hx (RP.-‿cong RP.≃-refl)) RP.≃-refl))
+      (cancelUnitCorrection (R._-_ (total y) (norm (relative x y)))
+        (norm (v -C relative x y)) (norm v)))
+
+baseDistanceSq : Spinor → Spinor → R.ℝ
+baseDistanceSq x y = R._+_
+  (R._*_ (R._⋆ (+ 4 / 1)) (norm (cross x -C cross y)))
+  (R._*_ (R._-_ (height x) (height y)) (R._-_ (height x) (height y)))
+
+baseExpansion : ∀ x y → R._≃_ (baseDistanceSq x y)
+  (R._-_ (R._*_ (R._+_ (total x) (total y)) (R._+_ (total x) (total y)))
+    (R._*_ (R._⋆ (+ 4 / 1)) (norm (relative x y))))
+baseExpansion (C.complex a b , C.complex c d) (C.complex e f , C.complex g h) =
+  (let open RP.ℝ-Solver in
+   solve 8 (λ a b c d e f g h → ((Κ (+ 4 / 1) ⊗ (((((a ⊗ c) ⊖ (b ⊗ (⊝ d))) ⊖ ((e ⊗ g) ⊖ (f ⊗ (⊝ h)))) ⊗ (((a ⊗ c) ⊖ (b ⊗ (⊝ d))) ⊖ ((e ⊗ g) ⊖ (f ⊗ (⊝ h))))) ⊕ ((((a ⊗ (⊝ d)) ⊕ (b ⊗ c)) ⊖ ((e ⊗ (⊝ h)) ⊕ (f ⊗ g))) ⊗ (((a ⊗ (⊝ d)) ⊕ (b ⊗ c)) ⊖ ((e ⊗ (⊝ h)) ⊕ (f ⊗ g)))))) ⊕ (((((a ⊗ a) ⊕ (b ⊗ b)) ⊖ ((c ⊗ c) ⊕ (d ⊗ d))) ⊖ (((e ⊗ e) ⊕ (f ⊗ f)) ⊖ ((g ⊗ g) ⊕ (h ⊗ h)))) ⊗ ((((a ⊗ a) ⊕ (b ⊗ b)) ⊖ ((c ⊗ c) ⊕ (d ⊗ d))) ⊖ (((e ⊗ e) ⊕ (f ⊗ f)) ⊖ ((g ⊗ g) ⊕ (h ⊗ h)))))) ⊜ ((((((a ⊗ a) ⊕ (b ⊗ b)) ⊕ ((c ⊗ c) ⊕ (d ⊗ d))) ⊕ (((e ⊗ e) ⊕ (f ⊗ f)) ⊕ ((g ⊗ g) ⊕ (h ⊗ h)))) ⊗ ((((a ⊗ a) ⊕ (b ⊗ b)) ⊕ ((c ⊗ c) ⊕ (d ⊗ d))) ⊕ (((e ⊗ e) ⊕ (f ⊗ f)) ⊕ ((g ⊗ g) ⊕ (h ⊗ h))))) ⊖ (Κ (+ 4 / 1) ⊗ (((((a ⊗ e) ⊖ ((⊝ b) ⊗ f)) ⊕ ((c ⊗ g) ⊖ ((⊝ d) ⊗ h))) ⊗ (((a ⊗ e) ⊖ ((⊝ b) ⊗ f)) ⊕ ((c ⊗ g) ⊖ ((⊝ d) ⊗ h)))) ⊕ ((((a ⊗ f) ⊕ ((⊝ b) ⊗ e)) ⊕ ((c ⊗ h) ⊕ ((⊝ d) ⊗ g))) ⊗ (((a ⊗ f) ⊕ ((⊝ b) ⊗ e)) ⊕ ((c ⊗ h) ⊕ ((⊝ d) ⊗ g))))))))
+     RP.≃-refl a b c d e f g h)
+
+baseUnitPolynomial : ∀ n → R._≃_
+  (R._-_ (R._*_ (R._+_ R.1ℝ R.1ℝ) (R._+_ R.1ℝ R.1ℝ))
+    (R._*_ (R._⋆ (+ 4 / 1)) n))
+  (R._*_ (R._⋆ (+ 4 / 1)) (R._-_ R.1ℝ n))
+baseUnitPolynomial n =
+  (let open RP.ℝ-Solver in
+   solve 1 (λ n → (((Κ (+ 1 / 1) ⊕ Κ (+ 1 / 1)) ⊗ (Κ (+ 1 / 1) ⊕ Κ (+ 1 / 1))) ⊖ (Κ (+ 4 / 1) ⊗ n)) ⊜ (Κ (+ 4 / 1) ⊗ (Κ (+ 1 / 1) ⊖ n)))
+     RP.≃-refl n)
+
+baseResidual : ∀ x y → Unit x → Unit y →
+  R._≃_ (baseDistanceSq x y) (R._*_ (R._⋆ (+ 4 / 1)) (R._-_ R.1ℝ (norm (relative x y))))
+baseResidual x y hx hy =
+  RP.≃-trans (baseExpansion x y)
+    (RP.≃-trans
+      (RP.+-cong (RP.*-cong (RP.+-cong hx hy) (RP.+-cong hx hy)) (RP.-‿cong RP.≃-refl))
+      (baseUnitPolynomial (norm (relative x y))))
