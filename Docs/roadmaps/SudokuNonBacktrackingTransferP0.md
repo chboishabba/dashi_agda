@@ -280,3 +280,127 @@ Acquire each box's necessary row and column signatures separately: each uncovere
 Independent BigInt campaign retained at scripts/sudoku_interface_first_probe.js (commit d11f319a38996127a3b5dd1d2615eddc5ee038c6). Executed campaign body in tool session; no separate exact committed-byte execution receipt claimed. All 512 clue sets matched all 288-board oracle: 71 zero, 200 unique, 241 multiple, exact full support. Aggregate work: 23658 axis transitions, 3764 coarse line checks, 12331 direct decodes, 5728 joint line checks, 11839 products, 2831 final joins. Hard fixture: 4069 axis transitions, 2156 coarse line checks, 11340 decodes, 3849 joint line checks, 3307 horizontal products, 25296 final joins. 32 coarse column keys removed from largest box (174 to 142); 306 valid joint keys avoided before subsequent semijoin. Final box sizes 23/19/18/18/30/35/36/475/60 and band sizes 136/186/2028 match previous regional experiment. One solution and exactly 81 supported candidates. No claim these unlike operations cost the same; the decoder currently scans digit markers, so wall time may not improve.
 
 Exact prefilter weld: let J be the finite tuple of full joint box relations, L the relaxed axis relations. Each projection of J is a subset of L by digit incidence and cell capacities. Every joint line-compatible key survives the coarse line filter on L. Let F be the monotone contracting simultaneous joint semijoin. Its greatest fixed point below J is contained in the coarse-decoded relation J' (and J' subset J). Therefore iterating F below J' obtains the same greatest fixed point; fair sequential finite line deletion has the same result. This is why existing digit-first regional proof replay checks the same retained band tables. No claim of global sufficiency of that fixed point. Remaining exact proof lowering: finite capacities/degree sum, monotonicity and finite fixed-point induction, native compiler and kernel execution, measured acquisition admission and true changed-factor subproduct updates. All future work in experiments/sudoku-native, no SLR dependency.
+
+
+## P vs NP exact row-span / reverse-demand weld — 2026-12-08
+
+Authoritative source remains experiments/sudoku-native in DASHI Agda #1583.
+No SLR dependency or writes. Read actual #1548 head
+fa4ddbe4538dbf034cda22b85b8ea109ce9943b6, especially
+[relative Gram](https://github.com/chboishabba/dashi_agda/blob/fa4ddbe4538dbf034cda22b85b8ea109ce9943b6/Docs/proofs/PNPRelativeGramReopening20261208.md),
+[quadratic Gauss equation rank](https://github.com/chboishabba/dashi_agda/blob/fa4ddbe4538dbf034cda22b85b8ea109ce9943b6/Docs/proofs/PNPQuadraticGaussEquationRank20261208.md),
+[common isotropic extension](https://github.com/chboishabba/dashi_agda/blob/fa4ddbe4538dbf034cda22b85b8ea109ce9943b6/Docs/proofs/PNPCommonIsotropicExtension20261208.md),
+PNPQuadraticMobiusExact, PNPDualSyndromeFourierExact,
+PNPDAGCachedDemandExact, PNPDAGCutsetFactorizationExact,
+PNPConsumerAffineBackdoorExact and PNPTerminalAffineCoverExact.
+These are pinned source owners, not assumed kernel receipts or imports
+from an unmerged sibling. The actual donor signed F3 problem differs
+from the Sudoku Boolean F2 residual; reuse the chart and row-span
+method, not an unproved characteristic-changing identification.
+Classical Gaussian elimination, Boolean polynomial algebra/XL,
+finite-field characters, and incremental semijoin reduction retain
+prior-art attribution; DASHI/Johl Brown for the exact source and
+consumer integration.
+
+For every original uncovered constraint, XOR of live selections is 1;
+every distinct incident pair has product 0. This is iff exact cover on
+the Boolean carrier. Linear echelon gives a bijective chart x=a+Bz.
+Substitute each original pair product, using z_i^2=z_i. The full
+coefficient row includes constant, linear, and unordered degree-two
+coordinates. Highest-pivot row echelon detects constant 1 or all
+independent linear consequences (pivots within the affine prefix).
+Contract those and recompile the original products; every productive
+round strictly lowers chart dimension. Constant-zero candidates are
+excluded; constant-one candidates exclude original conflicts.
+At the final lift, query each non-incidence pair in the same box:
+if xi*xj belongs to the row span, exclude co-selection; if xi*xj+xi
+belongs, xi implies xj. No rule is emitted from an already removed
+candidate. Reconstruct selected joint keys with the original direct
+inverse; filter their actual candidate set by these rules. This is
+a necessary contraction, not a complete quadratic decision theorem.
+The entire original global solution set is unchanged.
+
+Implementation: certified/quadratic.rs, solve_quadratic_regional,
+DSCP tag 8; dimension cap 96 for quadratic lift, charged packed-word
+elimination, products, pair queries, rule checks; refusal remains
+BudgetExhausted. Contradiction node uses empty table payload iff
+recomputed original necessary contradiction. Regional count and full
+support replay recompute original row contraction and relative pair
+rules, then digit-first transfer and full sweep. This is deterministic
+recomputation, NOT a succinct separately checked row-operation witness.
+Existing quadratic modes and other solvers remain comparators.
+Formal SudokuBooleanQuadraticExact.agda proves odd parity + pair-zero
+iff exactly one, relative product receivers, and vector XOR row
+addition evaluation/soundness. Affine chart substitution, packed
+monomial address, complete echelon witness and native/kernel
+correspondence still require acceptance.
+
+Reverse-demand semijoin: maintain both row and column projected key
+multiplicities of each actual joint relation. Processing a line removes
+only keys not belonging to any disjoint complement tuple. Every
+compatible tuple remains after that deletion, so its own projected
+constraint is fixed. A perpendicular line can become dirty only
+when a deleted joint key removes its last witness of the opposite
+projected key. Wake that exact opposite line once; initialized with
+all lines, queue emptiness certifies every line is fixed. Counts are
+updated on each deletion. Finite descending relations and monotonicity
+give the same greatest fixed point as fair whole sweeps. Receiver
+retains old sweeps, not the same queue. No global sufficiency claimed.
+Cache across revisions still retains original unfiltered box factors;
+queue work is incremental within one contraction. Actual cross-revision
+join state and intra-box factor subproducts remain open.
+
+Executed independent JS/BigInt bodies, retained in:
+- scripts/sudoku_pnp_quadratic_probe.js: 512 cases against all 288
+  completed 4x4 boards; 14303 original valid models preserved. 71
+  root contradictions, no new contradiction after singleton closure,
+  7 productive cases, 23 removals, 13 extra linear constraints,
+  25908 non-incidence pair queries, 791 unordered exclusions and
+  3996 directed implications; all original models satisfy all rules.
+  Hard residual: 216 live, 62 free -> 61; 1363 original product rows,
+  ranks 507 then 492; candidate 683 excluded. 2073 non-incidence
+  pair queries, 20 unordered exclusions, 73 implications after
+  removing dead coordinates. 118 original box keys eliminated by
+  the candidate exclusion; 23 additional keys by pair rules. Earlier
+  exploratory 106 directed pair exclusions included dead-coordinate
+  tautologies and must not be quoted as nontrivial rules.
+  Independent complete direct search retained the same unique board.
+- scripts/sudoku_pnp_demand_probe.js: 512/512 exact counts/support and
+  all band coefficient keys, capped counts and full support match
+  old sweep. Hard fixture 8 line wakes vs 12 full-sweep visits;
+  3208 line checks incl horizontal join vs 3849; filter slots 4427
+  vs 9688; 6698 additional projection slots, 113 projection zeroes.
+  Small campaign 5613 vs 5728 line checks, 25942 vs 44148 filter slots,
+  32426 projection slots. Not measured speed improvement.
+- scripts/sudoku_pnp_combined_probe.js: all 512 exact terminals and
+  support (71 zero / 200 unique / 241 multiple), alternate order/sweep
+  coefficient parity; 52 box keys excluded by relative rules, zero
+  later semijoin removals on this small campaign. Hard forward 18162
+  coefficient attempts (prior 19688), 3046 line checks (prior 3849),
+  3125 horizontal products (prior 3307), 25296 final join checks
+  unchanged. 7 line wakes, 4010 filter slots, 6078 projection slots;
+  734 later semijoin removals. Final boxes 23/19/18/18/30/35/36/441/60;
+  final band sizes 136/186/1970. Unique board and exactly 81 support.
+  Alternate order/sweep reproduces every retained band coefficient.
+These are independent arithmetic campaigns, not compiled Rust receipts;
+JS body executed before publication; no exact final-file-byte claim.
+
+Negative control: after ordinary line contraction, the global outside-box
+affine syndrome span had rank 49 for each complementary region; it
+removed no additional joint keys on the hard fixture. Do not add this
+unproductive pass to the default solver. Quadratic closure stalls at
+61 free dimensions, and pair consequences do not reduce final join
+checks on that fixture. Full-degree character identity is exact but
+dense global rank remains high. Do not claim polynomial Boolean
+acquisition, P=NP, P!=NP or measured speedup from these observations.
+
+Next P0: compile and test native source; kernel-check via repo wrapper
+(scripts/run_agda29_parallel_check.sh) and formalize affine chart/monomial
+lowering and finite queue invariant; emit independently replayable
+row-combination certificates rather than recomputing the expensive
+quadratic step. Compare actual charged acquisition, including refusal,
+quadratic word work and queue projections; admit only profitable paths.
+Incremental affected-factor subproducts and cross-revision compatible
+join invalidation still open. Generalized C1/C2 and H1/H2/S1 stay in
+#1548; this is a finite exact consumer, not new payment of universal
+complexity obligations. No CI.
