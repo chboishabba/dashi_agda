@@ -173,3 +173,64 @@ swapScalars a b as =
 firstMirrorWitness : (4 * 6) ≤ (4 * 8)
 firstMirrorWitness = ≤-step (≤-step (≤-step (≤-step
                      (≤-step (≤-step (≤-step (≤-step ≤-refl)))))))
+
+-- Affine extrema over a closed integer rectangle, in its oriented chart.
+-- Translate x,y to offsets from the lower endpoints. A negative slope
+-- is represented by distance from the upper endpoint, so every
+-- coefficient in the following span is nonnegative. The signed minimum
+-- is represented by the difference base - cut. This avoids division,
+-- and pays the actual all/none inequality rather than sampling a
+-- composite visibility predicate at the corners.
+data Sense : Set where increasing decreasing : Sense
+
+orientedCoordinate : Sense → Nat → Nat → Nat
+orientedCoordinate increasing width x = x
+orientedCoordinate decreasing width x = width ∸ x
+
+minusBound : ∀ m n → m ∸ n ≤ m
+minusBound m zero = ≤-refl
+minusBound zero (suc n) = z≤n
+minusBound (suc m) (suc n) = ≤-step (minusBound m n)
+
+coordinateBound : ∀ s width x → x ≤ width →
+  orientedCoordinate s width x ≤ width
+coordinateBound increasing width x p = p
+coordinateBound decreasing width x p = minusBound width x
+
+scaleBound : ∀ k {x y} → x ≤ y → k * x ≤ k * y
+scaleBound zero p = z≤n
+scaleBound (suc k) p = +-mono-≤ p (scaleBound k p)
+
+span : Nat → Nat → Nat → Sense → Sense → Nat → Nat → Nat → Nat → Nat
+span base a b sx sy w h x y =
+  (base + a * orientedCoordinate sx w x) + b * orientedCoordinate sy h y
+
+minimumBound : ∀ base a b sx sy w h x y →
+  base ≤ span base a b sx sy w h x y
+minimumBound base a b sx sy w h x y =
+  ≤-trans
+    (m≤m+n base (a * orientedCoordinate sx w x))
+    (m≤m+n (base + a * orientedCoordinate sx w x)
+           (b * orientedCoordinate sy h y))
+
+maximumBound : ∀ base a b sx sy w h x y →
+  x ≤ w → y ≤ h →
+  span base a b sx sy w h x y ≤ (base + a * w) + b * h
+maximumBound base a b sx sy w h x y px py =
+  +-mono-≤
+    (+-mono-≤ ≤-refl (scaleBound a (coordinateBound sx w x px)))
+    (scaleBound b (coordinateBound sy h y py))
+
+-- All rays in the integer rectangle satisfy the non-strict predicate
+-- if its oriented minimum does; if its maximum fails, none satisfy.
+allHalfplane : ∀ cut base a b sx sy w h x y →
+  cut ≤ base → cut ≤ span base a b sx sy w h x y
+allHalfplane cut base a b sx sy w h x y p =
+  ≤-trans p (minimumBound base a b sx sy w h x y)
+
+noneHalfplane : ∀ cut base a b sx sy w h x y →
+  x ≤ w → y ≤ h →
+  (base + a * w) + b * h < cut →
+  span base a b sx sy w h x y < cut
+noneHalfplane cut base a b sx sy w h x y px py p =
+  ≤-trans (s≤s (maximumBound base a b sx sy w h x y px py)) p
