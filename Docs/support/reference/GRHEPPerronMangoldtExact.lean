@@ -11,7 +11,7 @@ Mathlib, zeta23/PNT+ and Ernvall-Hytönen–Palojärvi attribution retained.
 Source-written; kernel not run. -/
 noncomputable section
 namespace Dashi.GRHEPPerronMangoldtExact
-open Complex Set MeasureTheory Filter Zeta23 Zeta23.ThmE
+open Complex Set MeasureTheory Filter Topology Asymptotics Zeta23 Zeta23.ThmE
 open Dashi.GRHEPPerronKernelExact Dashi.GRHEPExistingAnalyticExact
 open Dashi.GRHDirichletWeightedPrimeExact
 open scoped Interval BigOperators ArithmeticFunction LSeries.notation
@@ -781,6 +781,139 @@ theorem originCorrected_remainder {q : ℕ} [NeZero q]
 #print axioms integer_window_card
 #print axioms error_partition_point
 #print axioms originCorrected_remainder
+
+
+-- Original rectangle owner, using the explicit primitive -m/s on
+-- each oriented edge. Interior singularity does not invalidate the
+-- endpoint telescoping identity.
+private theorem originPole_h (m : ℕ) (l r t : ℝ) (ht : t≠0) :
+    HIntegral (fun s : ℂ => (m:ℂ)/s^2) l r t =
+      -(m:ℂ)/point r t- (-(m:ℂ)/point l t) := by
+  have hn (u : ℝ) : point u t≠0 := by
+    intro h
+    exact ht (by simpa using congrArg Complex.im h)
+  have hd (u : ℝ) :
+      HasDerivAt (fun v : ℝ => -(m:ℂ)/point v t)
+        ((m:ℂ)/(point u t)^2) u := by
+    have h0 : HasDerivAt (fun v : ℝ => (v:ℂ)) (1:ℂ) u := by
+      simpa only [Complex.ofRealCLM_apply,Complex.ofReal_one] using
+        (Complex.ofRealCLM.hasDerivAt (x:=u))
+    have h1 := h0.add_const ((t:ℂ)*I)
+    have h2 := (hasDerivAt_const u (-(m:ℂ))).div h1 (hn u)
+    convert h2 using 1 <;> simp [point] <;> ring
+  have hcont : Continuous (fun u : ℝ => (m:ℂ)/(point u t)^2) := by
+    apply continuous_const.div (by unfold point; fun_prop)
+    intro u
+    exact pow_ne_zero _ (hn u)
+  unfold HIntegral
+  change (∫ u in l..r, (m:ℂ)/(point u t)^2) = _
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun u _ => hd u) hcont.intervalIntegrable
+
+private theorem originPole_v (m : ℕ) (c l r : ℝ) (hc : c≠0) :
+    VIntegral (fun s : ℂ => (m:ℂ)/s^2) c l r =
+      -(m:ℂ)/point c r- (-(m:ℂ)/point c l) := by
+  have hn (u : ℝ) : point c u≠0 := by
+    intro h
+    exact hc (by simpa using congrArg Complex.re h)
+  have hd (u : ℝ) :
+      HasDerivAt (fun v : ℝ => -(m:ℂ)/point c v)
+        (I*((m:ℂ)/(point c u)^2)) u := by
+    have h0 : HasDerivAt (fun v : ℝ => (v:ℂ)) (1:ℂ) u := by
+      simpa only [Complex.ofRealCLM_apply,Complex.ofReal_one] using
+        (Complex.ofRealCLM.hasDerivAt (x:=u))
+    have h1 := (h0.mul_const I).const_add (c:ℂ)
+    have h2 := (hasDerivAt_const u (-(m:ℂ))).div h1 (hn u)
+    convert h2 using 1 <;> simp [point] <;> ring
+  have hcont : Continuous (fun u : ℝ => (m:ℂ)/(point c u)^2) := by
+    apply continuous_const.div (by unfold point; fun_prop)
+    intro u
+    exact pow_ne_zero _ (hn u)
+  unfold VIntegral
+  change I*(∫ u in l..r, (m:ℂ)/(point c u)^2) = _
+  rw [← intervalIntegral.integral_const_mul]
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun u _ => hd u) (continuous_const.mul hcont).intervalIntegrable
+
+theorem originPole_rectangle_zero (m : ℕ) (l r h₁ h₂ : ℝ)
+    (hl : l≠0) (hr : r≠0) (h1 : h₁≠0) (h2 : h₂≠0) :
+    RectangleIntegral' (fun s : ℂ => (m:ℂ)/s^2)
+      (point l h₁) (point r h₂) = 0 := by
+  unfold RectangleIntegral'
+  rw [RectangleIntegral]
+  simp only [point_re,point_im]
+  rw [originPole_h m l r h₁ h1,originPole_h m l r h₂ h2,
+    originPole_v m r h₁ h₂ hr,originPole_v m l h₁ h₂ hl]
+  have h : -(m:ℂ)/point r h₁ - (-(m:ℂ)/point l h₁) -
+      (-(m:ℂ)/point r h₂ - (-(m:ℂ)/point l h₂)) +
+      (-(m:ℂ)/point r h₂ - (-(m:ℂ)/point r h₁)) -
+      (-(m:ℂ)/point l h₂ - (-(m:ℂ)/point l h₁)) = 0 := by ring
+  rw [h,smul_zero]
+
+theorem originPole_border_integrable (m : ℕ) (l r h₁ h₂ : ℝ)
+    (hl : l≠0) (hr : r≠0) (h1 : h₁≠0) (h2 : h₂≠0) :
+    RectangleBorderIntegrable (fun s : ℂ => (m:ℂ)/s^2)
+      (point l h₁) (point r h₂) := by
+  have hH (t : ℝ) (ht : t≠0) :
+      Continuous (fun u : ℝ => (m:ℂ)/(point u t)^2) := by
+    apply continuous_const.div (by unfold point; fun_prop)
+    intro u
+    apply pow_ne_zero
+    intro h
+    exact ht (by simpa using congrArg Complex.im h)
+  have hV (c : ℝ) (hc : c≠0) :
+      Continuous (fun u : ℝ => (m:ℂ)/(point c u)^2) := by
+    apply continuous_const.div (by unfold point; fun_prop)
+    intro u
+    apply pow_ne_zero
+    intro h
+    exact hc (by simpa using congrArg Complex.re h)
+  unfold RectangleBorderIntegrable
+  simp only [point_re,point_im]
+  exact ⟨(hH h₁ h1).intervalIntegrable,(hH h₂ h2).intervalIntegrable,
+    (hV r hr).intervalIntegrable,(hV l hl).intervalIntegrable⟩
+
+theorem originCorrected_rectangle_eq {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℝ) (m : ℕ) (l r h₁ h₂ : ℝ)
+    (hl : l≠0) (hr : r≠0) (h1 : h₁≠0) (h2 : h₂≠0)
+    (hG : RectangleBorderIntegrable (actualIntegrand χ x)
+      (point l h₁) (point r h₂)) :
+    RectangleIntegral' (originCorrected χ x m) (point l h₁) (point r h₂) =
+      RectangleIntegral' (actualIntegrand χ x) (point l h₁) (point r h₂) := by
+  have hI := originPole_border_integrable m l r h₁ h₂ hl hr h1 h2
+  have hz := originPole_rectangle_zero m l r h₁ h₂ hl hr h1 h2
+  have h := hG.add hI
+  unfold RectangleIntegral' at hz ⊢
+  change (1/(2*(Real.pi:ℂ)*I)) •
+      RectangleIntegral (actualIntegrand χ x + (fun s : ℂ => (m:ℂ)/s^2))
+        (point l h₁) (point r h₂) = _
+  rw [h,smul_add,hz,add_zero]
+
+-- Specialize the existing zeta23 finite simple-pole receiver. Local
+-- bounded remainders are still hypotheses here: the next attachment
+-- is the actual L-function zero-order and origin Taylor producers,
+-- not a second residue theorem.
+theorem actual_rectangle_residues {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℝ) (m : ℕ) (l r h₁ h₂ : ℝ)
+    (hl : l≠0) (hr : r≠0) (h1 : h₁≠0) (h2 : h₂≠0)
+    (hlr : l≤r) (hh : h₁≤h₂)
+    (S : Finset ℂ) (A : ℂ → ℂ)
+    (hG : RectangleBorderIntegrable (actualIntegrand χ x)
+      (point l h₁) (point r h₂))
+    (hint : ∀ p∈S, Rectangle (point l h₁) (point r h₂) ∈ 𝓝 p)
+    (hholo : HolomorphicOn (originCorrected χ x m)
+      (Rectangle (point l h₁) (point r h₂) \ (S:Set ℂ)))
+    (hnear : ∀ p∈S, (originCorrected χ x m - fun s => A p/(s-p))
+      =O[𝓝[≠] p] (1:ℂ → ℂ)) :
+    RectangleIntegral' (actualIntegrand χ x) (point l h₁) (point r h₂) =
+      ∑ p ∈ S, A p := by
+  rw [← originCorrected_rectangle_eq χ x m l r h₁ h₂ hl hr h1 h2 hG]
+  exact Zeta23.Analytic.residueTheorem_finset
+    (by simpa using hlr) (by simpa using hh) S A hint hholo hnear
+
+#print axioms originPole_rectangle_zero
+#print axioms originCorrected_rectangle_eq
+#print axioms actual_rectangle_residues
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
