@@ -32,8 +32,9 @@ theorem arch_off_poles (q κ : ℕ) [NeZero q] (s : ℂ)
   have hf0 : f s ≠ 0 := q_cpow_ne_zero q s
   have hp0 : p s ≠ 0 := by simp [p,Complex.cpow_eq_zero_iff,hpi]
   have hg0 : g s ≠ 0 := Complex.Gamma_ne_zero h
-  have hfd : DifferentiableAt ℂ f s :=
-    DifferentiableAt.const_cpow (by unfold f; fun_prop) (Or.inl hq)
+  have hfd : DifferentiableAt ℂ f s := by
+    change DifferentiableAt ℂ (fun z : ℂ => (q:ℂ)^(z/2)) s
+    exact DifferentiableAt.const_cpow (by fun_prop) (Or.inl hq)
   have hpd : HasDerivAt p
       ((Real.pi:ℂ)^(-(s+(κ:ℂ))/2)*Complex.log (Real.pi:ℂ)*(-1/2)) s := by
     have hd : HasDerivAt (fun z : ℂ => -(z+(κ:ℂ))/2) (-1/2) s := by
