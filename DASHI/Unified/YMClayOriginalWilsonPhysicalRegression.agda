@@ -191,3 +191,6 @@ import DASHI.Physics.YangMills.BalabanHorizontalLikelihoodResponseExact as Horiz
 
 -- P.85 weighted direct energy rational identities; kernel replay pending.
 import DASHI.Physics.YangMills.BalabanWeightedEnergyCurrentExact as WeightedEnergyCurrent
+
+-- P.86 finite Galerkin source-jet algebra; kernel replay pending.
+import DASHI.Physics.YangMills.BalabanInvariantJetReopeningExact as InvariantJetReopening
