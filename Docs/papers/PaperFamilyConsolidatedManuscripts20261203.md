@@ -174,3 +174,8 @@ Integer-rounded Lemma28 and actual local Laurent producer #1559 [3ff4a98d](https
 ## 9 December 2026 — GRH selected rectangle specialist follow-up
 
 Actual Gamma multiplicities, canonical character Laurent constant, local BigO, finite selected contour, geometric left-edge limit and far-left Lemma26 source-written on #1559 [5bf24a4b](https://github.com/chboishabba/dashi_agda/commit/5bf24a4be1a80dca1f53d2edcf81cebb00858e03); Paper9 and portfolio roadmap reconciled. Sharp signed horizontal/omitted band, finite-to-infinite assembly, quantitative b_a and EP3/kernel remain. No other paper's terminal claims changed.
+
+
+## 9 December 2026 — GRH fixed-strip ordered-limit follow-up
+
+#1559 [16e7c97c](https://github.com/chboishabba/dashi_agda/commit/16e7c97c39335d1ae8e1678ce0b6016e9353313a) fixed actual strip/trivial prefix, absolute tail, finite-to-infinite residual, omitted band, midpoint heights and single reflected mass source-written. Paper9 and roadmap reconcile scope; actual horizontal archimedean/integral and final EP3/kernel remain. No other paper terminal claim changed.
