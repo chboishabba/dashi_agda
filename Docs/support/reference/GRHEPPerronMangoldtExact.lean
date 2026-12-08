@@ -3068,5 +3068,148 @@ theorem actual_right_cutoff_difference {q : ℕ} [NeZero q]
 #print axioms actual_selected_horizontal_integral
 #print axioms actual_right_cutoff_difference
 
+
+-- The full actual contour error with the original symmetric closed
+-- height inventory. Selection, local remainders, every edge, prefix
+-- limit, omitted band are internal producers. No supplied contour bound.
+theorem actual_closed_contour_budget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x c T : ℝ} (hx : 1<x) (hc : 1<c ∧ c≤3) (hT : 10≤T) :
+    ‖actualPerron χ x c (T+1)+
+      (originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
+      (∑ p∈closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1),
+        (zeroMultL χ p:ℂ)*((x:ℂ)^p/p))-
+      (∑' j : ℕ,trivialResidue x (parity χ) j)‖≤
+      2*Real.exp (Real.log x*c)/(Real.pi*(T-1)*(c-1))+
+      epNearBudget q T*Real.exp (Real.log x*c)/(Real.pi*(T-1)*Real.log x)+
+      epFarBudget q T*Real.exp (-Real.log x)/(Real.pi*(T-1)*Real.log x)+
+      Real.sqrt x*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5))/(T-1) := by
+  classical
+  have hT0 : 0≤T := by linarith
+  obtain ⟨a,ha1,ha2,ha⟩ := actual_quantitative_height χ hq hp hGRH hT
+    (v:=-T) (by rw [abs_neg,abs_of_nonneg hT0])
+  obtain ⟨b,hb1,hb2,hb⟩ := actual_quantitative_height χ hq hp hGRH hT
+    (v:=T) (abs_of_nonneg hT0)
+  have ha0 : a<0 := by linarith
+  have hb0 : 0<b := by linarith
+  have ha' : -(T+1)≤a ∧ a≤-(T-1) := by constructor <;> linarith
+  have hb' : T-1≤b ∧ b≤T+1 := ⟨hb1.le,hb2.le⟩
+  have hqR : (2:ℝ)≤q := by exact_mod_cast (show 2≤q by omega)
+  have hM : 0≤Real.log ((q:ℝ)*(T+1))+0.5 := by
+    have H := Real.log_nonneg (show 1≤(q:ℝ)*(T+1) by
+      nlinarith [mul_nonneg (show 0≤(q:ℝ)-2 by linarith) (show 0≤T+1 by linarith)])
+    linarith
+  have hδ : 0<1/((13/12)*(Real.log ((q:ℝ)*(T+1))+0.5)+1) := by positivity
+  have hclear : ∀ p, IsNontrivialZeroL χ p → p.im≠a ∧ p.im≠b := by
+    intro p hpZ
+    constructor
+    · intro he
+      have H := ha p hpZ
+      rw [he,sub_self,abs_zero] at H
+      linarith
+    · intro he
+      have H := hb p hpZ
+      rw [he,sub_self,abs_zero] at H
+      linarith
+  let C := epNearBudget q T*Real.exp (Real.log x*c)/(2*Real.pi*(T-1)*Real.log x)+
+    epFarBudget q T*Real.exp (-Real.log x)/(2*Real.pi*(T-1)*Real.log x)
+  have hA (N : ℕ) (hN : 2≤N) :
+      ‖HIntegral' (actualIntegrand χ x) (-((N:ℝ)+1/2)) c a‖≤C := by
+    apply actual_selected_horizontal_integral χ hq hp hGRH hx hT _ _ hc ha N hN
+    · rw [abs_of_neg ha0]; linarith
+    · rw [abs_of_neg ha0]; linarith
+  have hB (N : ℕ) (hN : 2≤N) :
+      ‖HIntegral' (actualIntegrand χ x) (-((N:ℝ)+1/2)) c b‖≤C := by
+    apply actual_selected_horizontal_integral χ hq hp hGRH hx hT _ _ hc hb N hN
+    · rw [abs_of_pos hb0]; linarith
+    · rw [abs_of_pos hb0]; linarith
+  have H := actual_contour_residual_limit χ hq hp hx hc.1 ha0 hb0 hclear C C hA hB
+  have hR := actual_right_cutoff_difference χ hq hp (by linarith : 0<x) hc.1 hT ha' hb'
+  have hO := actual_omitted_band χ hq hp (by linarith : 0<x) hGRH hT ha' hb'
+  let V := VIntegral' (actualIntegrand χ x) c a b
+  let J := actualPerron χ x c (T+1)
+  let O := originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ)
+  let S := ∑ p∈actualStrip χ hq hp a b,(zeroMultL χ p:ℂ)*((x:ℂ)^p/p)
+  let Z := ∑ p∈closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1),
+    (zeroMultL χ p:ℂ)*((x:ℂ)^p/p)
+  let P := ∑' j : ℕ,trivialResidue x (parity χ) j
+  change ‖V+O+S-P‖≤C+C at H
+  change ‖J-V‖≤_ at hR
+  change ‖Z-S‖≤_ at hO
+  change ‖J+O+Z-P‖≤_
+  rw [show J+O+Z-P=(J-V)+(V+O+S-P)+(Z-S) by ring]
+  have h1 := norm_add_le (J-V) (V+O+S-P)
+  have h2 := norm_add_le ((J-V)+(V+O+S-P)) (Z-S)
+  have hC : C+C=
+      epNearBudget q T*Real.exp (Real.log x*c)/(Real.pi*(T-1)*Real.log x)+
+      epFarBudget q T*Real.exp (-Real.log x)/(Real.pi*(T-1)*Real.log x) := by dsimp [C]; ring
+  linarith
+
+-- Actual integer sharp explicit formula before the existing final
+-- decimal comparison. b_a and the literal trivial series stay INSIDE
+-- the residual exactly as in the original Theorem29 predicate.
+theorem actual_integer_explicit_formula_budget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x : ℕ} (hx : 2≤x) {T : ℝ} (hT : 10≤T) :
+    let L := Real.log (x:ℝ)
+    ‖charPsiHalf χ x+
+      (originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(L:ℂ))+
+      (∑ p∈closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1),
+        (zeroMultL χ p:ℂ)*(((x:ℝ):ℂ)^p/p))-
+      (∑' j : ℕ,trivialResidue x (parity χ) j)‖≤
+      0.8*Real.sqrt x*L+
+      (1.363*(x:ℝ)*L^2+12.294*(x:ℝ)*L+
+        12.624*Real.sqrt x*L+0.893*Real.sqrt x+L+1)/(T+1)+
+      2*Real.exp 1*x*L/(Real.pi*(T-1))+
+      Real.exp 1*x*epNearBudget q T/(Real.pi*(T-1)*L)+
+      epFarBudget q T/(Real.pi*(T-1)*x*L)+
+      Real.sqrt x*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5))/(T-1) := by
+  classical
+  dsimp
+  let L := Real.log (x:ℝ)
+  let c := 1+1/L
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hx1 : (1:ℝ)<x := by linarith
+  have hL : 0<L := Real.log_pos hx1
+  have hc : 1<c ∧ c≤3 := by
+    constructor
+    · dsimp [c]; positivity
+    · have hL2 := ep_round_log_two.1.trans (Real.log_le_log (by norm_num) hxR)
+      have h : 1/(Real.log (x:ℝ))≤1/(0.69314718:ℝ) :=
+        div_le_div_of_nonneg_left (by norm_num) (by norm_num) hL2
+      dsimp [c,L]; norm_num at h; linarith
+  have H := actual_closed_contour_budget χ hq hp hGRH hx1 hc hT
+  have hE := actual_half_error_integer_rounded χ hq hp hx
+    (T:=T+1) (by linarith)
+  have hExp : Real.exp (L*c)=Real.exp 1*(x:ℝ) := by
+    have he : L*c=L+1 := by dsimp [c]; field_simp [hL.ne']; ring
+    rw [he,Real.exp_add,Real.exp_log (by linarith : 0<(x:ℝ)),mul_comm]
+  have hInv : Real.exp (-L)=1/(x:ℝ) := by
+    rw [Real.exp_neg,Real.exp_log (by linarith : 0<(x:ℝ)),one_div]
+  have hc' : c-1=1/L := by dsimp [c]; ring
+  let A := actualPerron χ x c (T+1)
+  let O := originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(L:ℂ)
+  let Z := ∑ p∈closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1),
+    (zeroMultL χ p:ℂ)*(((x:ℝ):ℂ)^p/p)
+  let P := ∑' j : ℕ,trivialResidue x (parity χ) j
+  change ‖A+O+Z-P‖≤_ at H
+  change ‖A-charPsiHalf χ x‖≤_ at hE
+  rw [norm_sub_rev] at hE
+  change ‖charPsiHalf χ x+O+Z-P‖≤_
+  rw [show charPsiHalf χ x+O+Z-P=(charPsiHalf χ x-A)+(A+O+Z-P) by ring]
+  apply (norm_add_le _ _).trans
+  have HH := add_le_add hE H
+  change ‖charPsiHalf χ x-A‖+‖A+O+Z-P‖≤_ at HH
+  apply HH.trans
+  rw [show Real.log (x:ℝ)=L from rfl,hExp,hInv,hc']
+  have hd : 0<T-1 := by linarith
+  have hx0 : (x:ℝ)≠0 := by positivity
+  field_simp [hL.ne',hd.ne',Real.pi_ne_zero,hx0] <;> ring_nf
+
+#print axioms actual_closed_contour_budget
+#print axioms actual_integer_explicit_formula_budget
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
