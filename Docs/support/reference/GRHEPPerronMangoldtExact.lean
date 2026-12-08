@@ -2653,5 +2653,205 @@ theorem actual_horizontal_logDeriv_from_arch {q : ℕ} [NeZero q]
 
 #print axioms actual_horizontal_logDeriv_from_arch
 
+
+open Dashi.GRHEPShiftedWidthMassExact
+
+theorem actual_horizontal_logDeriv {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {T h σ : ℝ} (hT : 10≤T) (hh1 : T-1≤|h|) (hh2 : |h|≤T+1)
+    (hσ : -1≤σ ∧ σ≤3)
+    (hsep : ∀ p, IsNontrivialZeroL χ p →
+      1/((13/12)*(Real.log ((q:ℝ)*(T+1))+0.5)+1)≤|p.im-h|) :
+    let J := (13/12:ℝ)*(Real.log ((q:ℝ)*(T+1))+0.5)
+    ‖logDeriv χ.LFunction (point σ h)‖≤
+      2*J*(J+1)+1+6/|h|^2+3*Real.pi/(4*|h|) := by
+  let u := (point σ h+(parity χ:ℂ))/2
+  let v := (point 2 h+(parity χ:ℂ))/2
+  have hk := parity_le_one' χ
+  have hkr : (0:ℝ)≤parity χ := Nat.cast_nonneg _
+  have hu : -1/2≤u.re := by
+    simp [u,point,Complex.div_ofNat_re]; linarith [hσ.1]
+  have hv : -1/2≤v.re := by
+    simp [v,point,Complex.div_ofNat_re]; linarith
+  have hui : u.im=h/2 := by simp [u,point,Complex.div_ofNat_im]
+  have hvi : v.im=h/2 := by simp [v,point,Complex.div_ofNat_im]
+  have hB : 0<|u.im| := by rw [hui,abs_div]; norm_num; linarith
+  have he : u-v=(((σ-2)/2:ℝ):ℂ) := by
+    apply Complex.ext <;> simp [u,v,point,Complex.div_ofNat_re,Complex.div_ofNat_im] <;> ring
+  have hD : ‖u-v‖≤3/2 := by
+    rw [he,Complex.norm_real,Real.norm_eq_abs,abs_le]
+    constructor <;> linarith [hσ.1,hσ.2]
+  have H := digamma_same_height_difference hu hv (hui.trans hvi.symm) hB hD
+  rw [hui,abs_div] at H
+  norm_num at H
+  have hh : 0<|h| := by linarith
+  have harch : ‖(Complex.digamma u-Complex.digamma v)/2‖≤
+      6/|h|^2+3*Real.pi/(4*|h|) := by
+    convert H using 1 <;> field_simp [hh.ne'] <;> ring
+  have H' := actual_horizontal_logDeriv_from_arch χ hq hp hGRH hT hh1 hh2 hσ hsep _ harch
+  dsimp at H' ⊢
+  linarith
+
+-- Concavity comparison at the inner radius, without differentiating
+-- a quotient. Both logarithms have positive real arguments.
+theorem far_log_ratio {d r : ℝ} (hd : 0<d) (hr : d≤r) :
+    Real.log ((r+2)/2)/r≤Real.log ((d+2)/2)/d := by
+  have hr0 : 0<r := hd.trans_le hr
+  have h1 := Real.log_le_sub_one_of_pos (show 0<(r+2)/(d+2) by positivity)
+  have he : Real.log ((r+2)/(d+2)) =
+      Real.log ((r+2)/2)-Real.log ((d+2)/2) := by
+    rw [Real.log_div (by positivity : (r+2:ℝ)≠0) (by positivity : (d+2:ℝ)≠0),
+      Real.log_div (by positivity : (r+2:ℝ)≠0) (by norm_num : (2:ℝ)≠0),
+      Real.log_div (by positivity : (d+2:ℝ)≠0) (by norm_num : (2:ℝ)≠0)]
+    ring
+  rw [he] at h1
+  have h2 := Real.one_sub_inv_le_log_of_pos (show 0<(d+2)/2 by positivity)
+  have h3 : d/(d+2)≤Real.log ((d+2)/2) := by
+    convert h2 using 1 <;> field_simp <;> ring
+  have h4 : Real.log ((r+2)/2)-Real.log ((d+2)/2)≤(r-d)/(d+2) := by
+    convert h1 using 1 <;> field_simp <;> ring
+  have h5 := mul_le_mul_of_nonneg_left h4 hd.le
+  have h6 := mul_le_mul_of_nonneg_left h3 (sub_nonneg.mpr hr)
+  apply (div_le_div_iff₀ hr0 hd).2
+  have hh : d*((r-d)/(d+2))=(r-d)*(d/(d+2)) := by ring
+  rw [hh] at h5
+  nlinarith only [h5,h6]
+
+-- Actual kernel norm in the literal sharp cutoff, no smoothing.
+theorem actual_integrand_norm {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) {x : ℝ} (hx : 0<x) (s : ℂ) :
+    ‖actualIntegrand χ x s‖=
+      ‖logDeriv χ.LFunction s‖*(Real.exp (Real.log x*s.re)/‖s‖) := by
+  unfold actualIntegrand
+  rw [norm_mul,norm_neg,norm_div,Complex.cpow_def_of_ne_zero (by exact_mod_cast hx.ne'),
+    ← Complex.ofReal_log hx.le,Complex.norm_exp]
+  simp [Complex.mul_re]
+
+-- Reuse the original kernel's finite interval integration pattern,
+-- but integrate the actual analytic L-function integrand.
+theorem actual_horizontal_exp_bound {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x l r h C : ℝ} (hx : 1<x) (hlr : l≤r) (hh : h≠0) (hC : 0≤C)
+    (hn : ∀ t∈Set.Icc l r, χ.LFunction (point t h)≠0)
+    (hcap : ∀ t∈Set.Icc l r, ‖actualIntegrand χ x (point t h)‖≤C*Real.exp (Real.log x*t)) :
+    ‖HIntegral' (actualIntegrand χ x) l r h‖≤
+      C*Real.exp (Real.log x*r)/(2*Real.pi*Real.log x) := by
+  have hL : 0<Real.log x := Real.log_pos hx
+  have hc : ContinuousOn (fun t : ℝ => actualIntegrand χ x (point t h)) (Set.uIcc l r) := by
+    intro t ht
+    rw [Set.uIcc_of_le hlr] at ht
+    have hs : point t h≠0 := by
+      intro he
+      have H := congrArg Complex.im he
+      exact hh (by simpa [point] using H)
+    exact ((actual_integrand_diff χ hq hp (by linarith : 0<x) hs (hn t ht)).continuousAt.comp
+      (by fun_prop)).continuousWithinAt
+  have hm : Continuous (fun t : ℝ => C*Real.exp (Real.log x*t)) := by fun_prop
+  have H := intervalIntegral.norm_integral_le_integral_norm
+    (f:=fun t : ℝ => actualIntegrand χ x (point t h)) (μ:=volume) hlr
+  have H' := intervalIntegral.integral_mono_on hlr
+    hc.norm.intervalIntegrable hm.intervalIntegrable hcap
+  have hder (t : ℝ) : HasDerivAt
+      (fun u => C*Real.exp (Real.log x*u)/Real.log x)
+      (C*Real.exp (Real.log x*t)) t := by
+    have hd := ((Real.hasDerivAt_exp (Real.log x*t)).comp t
+      ((hasDerivAt_id t).const_mul (Real.log x))).const_mul C
+    convert hd.div_const (Real.log x) using 1
+    field_simp [hL.ne'] <;> ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hder t)
+    hm.intervalIntegrable] at H'
+  have hmaj := (H.trans H').trans (show
+      C*Real.exp (Real.log x*r)/Real.log x-C*Real.exp (Real.log x*l)/Real.log x≤
+      C*Real.exp (Real.log x*r)/Real.log x by
+    have H0 : 0≤C*Real.exp (Real.log x*l)/Real.log x := by positivity
+    linarith)
+  unfold HIntegral' HIntegral
+  rw [norm_smul]
+  have hf : ‖(1/(2*(Real.pi:ℂ)*I):ℂ)‖=1/(2*Real.pi) := by
+    simp [norm_div,norm_mul,Complex.norm_real,abs_of_pos Real.pi_pos]
+  rw [hf]
+  have H'' := mul_le_mul_of_nonneg_left hmaj (show 0≤1/(2*Real.pi) by positivity)
+  convert H'' using 1 <;> ring
+
+-- Far-left weight is divided by the actual |s| BEFORE integration.
+-- The logarithm/radius ratio decreases, so no unbounded log factor
+-- remains in the finite horizontal tail.
+theorem actual_far_horizontal_point {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x T h σ : ℝ} (hx : 1<x) (hT : 10≤T)
+    (hh : T-1≤|h|) (hσ : σ < -1) :
+    ‖actualIntegrand χ x (point σ h)‖≤
+      ((3*Real.log ((T+1)/2)+Real.log q+Real.log Real.pi+4.570+8/(T-1))/(T-1))*
+      Real.exp (Real.log x*σ) := by
+  let s := point σ h
+  let d := T-1
+  let r := ‖s‖
+  let w := (s+(parity χ:ℂ))/2
+  let z := (1-s+(parity χ:ℂ))/2
+  have hd : 0<d := by dsimp [d]; linarith
+  have hdr : d≤r := hh.trans (by simpa [s] using Complex.abs_im_le_norm s)
+  have hr : 0<r := hd.trans_le hdr
+  have hk : (parity χ:ℝ)≤1 := by exact_mod_cast parity_le_one' χ
+  have hw : ‖w‖≤(r+2)/2 := by
+    dsimp [w]
+    rw [norm_div,Complex.norm_two]
+    have H := norm_add_le s (parity χ:ℂ)
+    rw [Complex.norm_natCast] at H
+    linarith
+  have hz : ‖z‖≤(r+2)/2 := by
+    dsimp [z]
+    rw [norm_div,Complex.norm_two]
+    have H := norm_add_le (1-s) (parity χ:ℂ)
+    rw [Complex.norm_natCast] at H
+    have H' := norm_sub_le (1:ℂ) s
+    rw [norm_one] at H'
+    linarith
+  have hwp : 0<‖w‖ := by
+    have H := Complex.abs_im_le_norm w
+    have hi : w.im=h/2 := by simp [w,s,point,Complex.div_ofNat_im]
+    rw [hi,abs_div] at H
+    norm_num at H
+    linarith
+  have hzp : 0<‖z‖ := by
+    have H := Complex.abs_im_le_norm z
+    have hi : z.im= -h/2 := by simp [z,s,point,Complex.div_ofNat_im]
+    rw [hi,abs_div,abs_neg] at H
+    norm_num at H
+    linarith
+  have hlogs := add_le_add (Real.log_le_log hwp hw) (Real.log_le_log hzp hz)
+  have hq0 : (1:ℝ)≤q := by exact_mod_cast (show 1≤q by omega)
+  have hQ := Real.log_nonneg hq0
+  have hP := Real.log_nonneg (by linarith [Real.pi_gt_three] : 1≤Real.pi)
+  have hconst : |Real.log q-Real.log Real.pi|≤Real.log q+Real.log Real.pi := by
+    rw [abs_le]; constructor <;> linarith
+  have h8 : 8/|h|≤8/d := div_le_div_of_nonneg_left (by norm_num) hd hh
+  have H := actual_lemma26_no_gamma χ hq hp (s:=s) (by simpa [s] using hσ)
+    (show 2<|s.im| by simp [s]; linarith)
+  change ‖logDeriv χ.LFunction s‖≤
+    |Real.log q-Real.log Real.pi|+1.5*(Real.log ‖w‖+Real.log ‖z‖)+3.570+8/|h| at H
+  let C := Real.log q+Real.log Real.pi+4.570+8/d
+  have hC : 0≤C := by dsimp [C]; positivity
+  have H' : ‖logDeriv χ.LFunction s‖≤3*Real.log ((r+2)/2)+C := by
+    dsimp [C]; linarith
+  have hdiv := div_le_div_of_nonneg_right H' hr.le
+  have hratio := far_log_ratio hd hdr
+  have hCD := div_le_div_of_nonneg_left hC hd hdr
+  have hfin : ‖logDeriv χ.LFunction s‖/r≤(3*Real.log ((d+2)/2)+C)/d := by
+    rw [add_div,mul_div_assoc] at hdiv ⊢
+    linarith
+  rw [actual_integrand_norm χ (by linarith : 0<x)]
+  change ‖logDeriv χ.LFunction s‖*(Real.exp (Real.log x*σ)/r)≤_
+  have H'' := mul_le_mul_of_nonneg_right hfin (Real.exp_pos (Real.log x*σ)).le
+  convert H'' using 1
+  · ring
+  · dsimp [d,C]
+    rw [show T-1+2=T+1 by ring]
+    ring
+
+#print axioms actual_horizontal_logDeriv
+#print axioms actual_horizontal_exp_bound
+#print axioms actual_far_horizontal_point
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
