@@ -333,3 +333,60 @@ No new unconditional RH/GRH theorem, no production security claim, no
 CI or merge. Existing independent native arithmetic acceptance remains
 separate, not blocked on conditional analytic theorem. DASHI arithmetic
 only.
+
+
+### 8 December — strict Lemma30 scalar certificate and sharp Perron edge
+
+Entry 801d3319, original PR #1559. Retain the original analytic
+budgets and same finite closed divisor. Mathlib pinned 56a00585,
+Analysis/Complex/Exponential.lean blob 3a772ecf1e240f311ddc2e295106acc12098d08a:
+Real.exp_bound (signed argument abs <= 1, explicit Taylor remainder)
+and Real.exp_nat_mul. Newer interval extensions not assumed present
+at the existing pin. No new toolchain dependency or numerical axiom.
+
+460ac7fa, ec5514d5 GRHEPScalarIntervalExact: exact interval operations,
+signed square, reciprocal, monotone exp/log transport and exp_point32
+using 16-term Mathlib Taylor remainder and exact 32nd power.
+9b3f8f4e scripts/generate_grh_ep_narrow_height_scalar.js executed
+in the available JS computation runtime using exact BigInt rational
+arithmetic. Floating log guesses merely choose candidates; exact
+exp enclosure inequalities authorize each endpoint. 22 low + 25 high
+cells, 9 endpoint inequalities, 263 exponential proof candidates.
+Minimum exact rational cell margin .023820231282; conductor slopes
+.018121319345 and .806243916504; infinite-tail coefficients
+2.269702759387, .004823368122, .000064351648. These are generation
+receipts, not Lean acceptance. a274cb8d GRHEPNarrowHeightScalarExact
+blob 53c465d933ef008e9c7c59436dc3fa717ab3ceb2 attaches all-domain
+lemma30_scalar and actual_lemma30 on the original spectral sum.
+No supplied scalar certificate premise; ordinary norm_num proof
+bodies plus affine and log-increment arguments. No claim of local
+Node execution of repository bytes. Kernel performance and source API
+compatibility are still untested.
+
+53c6458a, ea6fae76, b8ba5815 GRHEPPerronKernelExact:
+actual original zeta23 RectangleIntegral'/VIntegral'/HIntegral'
+on exp(a*s)/s, slope at origin and upstream simple-pole residue,
+left/right displacement, finite horizontal/vertical bounds, exact
+zero-log half-weight arctangent formula. Explicit reciprocal error
+elimination (R=(D+1)/(X-B)) removes remote vertical edges without
+a supplied vanishing premise. Nonzero-log bound
+||P-step|| <= exp(a*c)/(pi*T*abs a) < exp(a*c)/(T*abs a)
+for c,T>0, a!=0. Original upstream rectangle owner
+anthropics/formal-math zeta23/Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean
+blob 1f0119d42de0d67b003b84a66cb7eddc6e16d6d7 and
+Analytic/RectangleLogDeriv.lean db30df619c414827f45a20b95fd173edd3600ee1
+reused, original authorship retained. Source candidates, not kernel
+receipts. Existing PNT+ smoothed kernel x^s/(s(s+1)) not substituted.
+Local SymPy independent generic affine, edge normalization and
+reciprocal removal identities PASS 3/3; not a full analytic proof.
+
+Remaining analytical cut: kernel admit/revise existing actual bodies;
+sharp Perron small-window conjugate pairing and strict half-weight
+error, transport to original twisted Mangoldt termwise finite-height
+Perron and full explicit-formula contour (far-left Gamma reflection,
+trivial zeros, origin, horizontal and omitted-band assembly).
+Formal principal Schoenfeld and actual uniform EP3 remain.
+No reason to reopen the BMOR-free Lemma30 scalar design.
+Existing acquisition/native/V3 obligations and receipts unchanged.
+No CI, merge, unconditional GRH, or complete formal/native acceptance.
+Lean/Lake/Agda not available in this environment.
