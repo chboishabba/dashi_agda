@@ -324,3 +324,7 @@ Exact signed character contraction distinguishes row-space membership from nonze
 ## 8 December 2026 — portfolio pass 26
 
 Actual seam-relative coordinates give a fixed-block curvature cylinder bound for all one-direction plaquette labels under the original fractional moments. This is not the common physical strict margin; two-direction coarse curvature, entropy and normalization remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Cancelled temporal stencils sharpen absolute original-period mirror errors, not a common physical strict margin. Equation-rank Fourier summation is exact finite acquisition, not a universal resource bound. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).

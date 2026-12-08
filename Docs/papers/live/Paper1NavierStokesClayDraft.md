@@ -893,3 +893,7 @@ The signed half-character example confirms that admissible geometry need not tra
 ## 8 December 2026 — portfolio pass 26
 
 The YM seam-reference calculation illustrates eliminating gauge coordinates without suppressing genuine joint interactions. It is not an NS estimate; the original surviving joint geometric core remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+No new nonlinear surviving joint-core estimate; cancellation of a finite spectral mirror or finite quadratic count does not establish NS regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
