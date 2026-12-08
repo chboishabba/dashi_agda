@@ -26,6 +26,8 @@ struct Layout{
     std::size_t stack=0,work=0,arg=0,siteLane=0;
     unsigned wordRadix=256,siteRadix=1;
     Packing packing=Packing::dense;
+    bool epochs=false;
+    std::size_t currentGeneration=0,nextGeneration=0,generationRank=0,generationDigit=0;
 };
 // Detached generated-rule receiver. The inputs are private ports; this
 // is NOT an admitted source reference instruction or a permission check.
@@ -68,6 +70,42 @@ class Builder{
     std::size_t assign(std::size_t q,std::size_t src,std::size_t dst){
         return src==dst?q:copyAdd(drain(q,dst,1),src,dst);
     }
+    // Generation stack: sentinel 1; append base-3 delimiter 0, then
+    // binary digits least-significant first, encoded as trits 1 and 2.
+    // Variable-length natural generations need no bounded word wrap.
+    std::size_t scaleLane(std::size_t q,std::size_t lane,unsigned radix){
+        q=move(q,lane,l_.work,1,radix);return move(q,l_.work,lane);
+    }
+    std::size_t popLane(std::size_t q,std::size_t lane,std::size_t digit,unsigned radix){
+        q=move(q,lane,l_.work,radix,1);
+        q=move(q,lane,digit);return move(q,l_.work,lane);
+    }
+    std::size_t pushGeneration(std::size_t q){
+        const auto c=l_.currentGeneration,n=l_.nextGeneration,r=l_.generationRank,d=l_.generationDigit;
+        q=scaleLane(q,r,3);
+        auto loop=fresh(),digit=fresh(),end=fresh();
+        pair(q,loop);pair(loop,digit,{{c,1,true}},{{c,1,false}});pair(loop,end);
+        digit=popLane(digit,c,d,2);
+        digit=scaleLane(digit,r,3);
+        auto add=fresh();pair(digit,add,{{r,1,false}});
+        pair(move(add,d,r),loop);
+        // c is now zero. Copy the monotone issuance counter, then advance it.
+        end=copyAdd(end,n,c);auto done=fresh();
+        pair(end,done,{{n,1,false}});return done;
+    }
+    std::size_t popGeneration(std::size_t q){
+        const auto c=l_.currentGeneration,r=l_.generationRank,d=l_.generationDigit;
+        q=drain(q,c,1);
+        auto loop=fresh(),done=fresh(),one=fresh(),zero=fresh();
+        pair(q,loop);auto a=popLane(loop,r,d,3);
+        // trit 2 -> bit 1; trit 1 -> bit 0; trit 0 -> delimiter.
+        pair(a,one,{{d,2,true}});
+        pair(a,zero,{{d,1,true}});
+        pair(a,done);
+        auto b=scaleLane(one,c,2);pair(b,loop,{{c,1,false}});
+        pair(scaleLane(zero,c,2),loop);
+        return done;
+    }
     std::size_t trap(std::size_t pc,T::Fault fault){
         auto q=fresh();l_.trapPc[pc]=q;l_.trapFault[pc]=fault;return q;
     }
@@ -76,8 +114,8 @@ class Builder{
         return move(q,l_.work,reg);
     }
 public:
-    Builder(T::Program source,std::size_t regs,std::size_t mem,Packing packing){
-        l_.packing=packing;
+    Builder(T::Program source,std::size_t regs,std::size_t mem,Packing packing,bool epochs=false){
+        l_.packing=packing;l_.epochs=epochs;
         if(packing==Packing::padded){l_.wordRadix=729;l_.siteRadix=3;}
         need(!source.empty()&&source.size()<=10000,"source size");
         l_.source=std::move(source);auto skeleton=l_.source;const auto n=skeleton.size();
@@ -120,6 +158,10 @@ public:
         l_.base=C::compile(std::move(skeleton),regs,mem);
         l_.stack=p().scratch+1;l_.work=l_.stack+1;l_.arg=l_.stack+2;l_.siteLane=l_.stack+3;
         p().scratch=l_.siteLane;
+        if(epochs){
+            l_.currentGeneration=++p().scratch;l_.nextGeneration=++p().scratch;
+            l_.generationRank=++p().scratch;l_.generationDigit=++p().scratch;
+        }
         // Common return body. Every ret first saves its result, clears its
         // callee registers and enters this same finite control region.
         auto restore=fresh(),dispatch=restore;
@@ -149,6 +191,7 @@ public:
             if(row.op==T::Op::call||row.op==T::Op::callLocal){
                 auto q=fresh();pair(i,q);
                 q=copyArg(q,row.a);
+                if(epochs)q=pushGeneration(q);
                 if(row.op==T::Op::callLocal)
                     for(std::size_t j=0;j<row.b;++j)q=push(q,regs+j,l_.wordRadix);
                 for(std::size_t j=0;j<regs;++j)q=push(q,j,l_.wordRadix);
@@ -162,6 +205,7 @@ public:
                 // Sentinel 1 is the only empty value on admitted paths.
                 pair(i,q,{{l_.stack,3,true}},{{l_.stack,3,false}});pair(i,failure);
                 q=move(q,row.a,l_.arg);
+                if(epochs)q=popGeneration(q);
                 for(std::size_t j=0;j<regs;++j)q=drain(q,j,1);
                 pair(q,restore);
             }else if(row.op==T::Op::checkedAdd){
@@ -297,8 +341,8 @@ public:
     }
     Layout finish(){return std::move(l_);}
 };
-inline Layout compile(T::Program p,std::size_t regs,std::size_t mem,Packing packing=Packing::dense){
-    return Builder(std::move(p),regs,mem,packing).finish();
+inline Layout compile(T::Program p,std::size_t regs,std::size_t mem,Packing packing=Packing::dense,bool epochs=false){
+    return Builder(std::move(p),regs,mem,packing,epochs).finish();
 }
 inline std::pair<Layout,AncestorEditPorts> compileAncestorEdit(
     T::Program p,std::size_t regs,std::size_t mem,bool memory,std::size_t offset,
@@ -313,7 +357,10 @@ inline G::State seed(const Layout& l,const T::State& s){
     G::State g;g.pc=s.pc;g.lanes.resize(l.base.rules.scratch+1);
     for(std::size_t i=0;i<s.regs.size();++i)g.lanes[i]=s.regs[i].digits();
     for(std::size_t i=0;i<s.memory.size();++i)g.lanes[s.regs.size()+i]=s.memory[i].digits();
-    g.lanes[l.stack]=wide::counter<Counter>(1);return g;
+    g.lanes[l.stack]=wide::counter<Counter>(1);
+    if(l.epochs){g.lanes[l.nextGeneration]=wide::counter<Counter>(1);
+        g.lanes[l.generationRank]=wide::counter<Counter>(1);}
+    return g;
 }
 inline std::optional<std::size_t> trapSource(const Layout& l,std::size_t q){
     for(std::size_t i=0;i<l.trapPc.size();++i)if(l.trapPc[i]==q)return i;
@@ -322,7 +369,9 @@ inline std::optional<std::size_t> trapSource(const Layout& l,std::size_t q){
 inline bool boundary(const Layout& l,const G::State& s){
     if(s.lanes.size()!=l.base.rules.scratch+1||(!trapSource(l,s.pc)&&s.pc>=l.source.size()))return false;
     if(s.lanes[l.stack].empty())return false;
-    for(std::size_t i=l.base.temp;i<s.lanes.size();++i)if(i!=l.stack&&!s.lanes[i].empty())return false;
+    if(l.epochs&&(s.lanes[l.nextGeneration].empty()||s.lanes[l.generationRank].empty()))return false;
+    for(std::size_t i=l.base.temp;i<s.lanes.size();++i)
+        if(i!=l.stack&&!(l.epochs&&(i==l.currentGeneration||i==l.nextGeneration||i==l.generationRank))&&!s.lanes[i].empty())return false;
     return true;
 }
 struct Macro{
@@ -368,6 +417,42 @@ inline std::optional<G::State> point(const Layout& l,const G::State& s,const Mac
         cur=std::move(*next);
     }
     return k==0?std::optional<G::State>(cur):std::nullopt;
+}
+// Independent structural epoch oracle; generation identity never depends
+// on relative stack depth or current value rank. Compare to generated lanes
+// at every admitted source boundary, including checkpoint replay.
+struct EpochHistory {
+    Nat current=0,next=1;
+    std::vector<Nat> suspended;
+    bool operator==(const EpochHistory&)const=default;
+};
+inline EpochHistory epochStep(EpochHistory e,T::Op op,T::Status result){
+    if(result==T::Status::trapped)return e;
+    if(op==T::Op::call||op==T::Op::callLocal){
+        e.suspended.push_back(e.current);e.current=e.next;++e.next;
+    }else if(op==T::Op::ret){
+        need(!e.suspended.empty(),"epoch return");e.current=e.suspended.back();e.suspended.pop_back();
+    }
+    return e;
+}
+inline Nat packEpochs(const std::vector<Nat>& generations){
+    Nat rank=1;
+    for(auto g:generations){
+        need(g>=0,"negative generation");rank*=3;
+        while(g!=0){rank=rank*3+(g%2)+1;g/=2;}
+    }
+    return rank;
+}
+inline bool epochMatches(const Layout& l,const G::State& s,const EpochHistory& e){
+    return l.epochs&&s.lanes.size()==l.base.rules.scratch+1&&
+        wide::value(s.lanes[l.currentGeneration])==e.current&&
+        wide::value(s.lanes[l.nextGeneration])==e.next&&
+        wide::value(s.lanes[l.generationRank])==packEpochs(e.suspended);
+}
+inline std::optional<std::size_t> ownerDepth(const EpochHistory& e,const Nat& generation){
+    for(std::size_t d=0;d<e.suspended.size();++d)
+        if(e.suspended[e.suspended.size()-1-d]==generation)return d;
+    return std::nullopt;
 }
 // The original finite mixed-radix carrier has site-dependent frame
 // width. Reopen an ancestor without materialising unrelated frame words.
