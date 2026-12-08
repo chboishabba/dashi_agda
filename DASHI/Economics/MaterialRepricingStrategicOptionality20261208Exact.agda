@@ -9,6 +9,10 @@ import DASHI.Economics.ChinaRetailGoldMarketTopology2026Exact as Gold
 import DASHI.Economics.AICapitalBurdenRelocation20261012Exact as Burden
 import DASHI.Economics.AIUbiquityRentInversionExact as Rent
 import DASHI.Economics.MacroFinancialTemporalConsumer20261121Exact as Macro
+import DASHI.Economics.AIExternalPayerConductance2026Exact as Payer
+import DASHI.Environment.QuantitiesConservation as Q
+import DASHI.Reasoning.TernaryComparisonSynthesisExact as Synthesis
+import Base369 as Base
 
 -- Ratios represented by cross multiplication; meaningful monetary references
 -- must be positive and comparable in units, object, time and settlement.
@@ -415,14 +419,17 @@ swapTail : (a b c : Nat) → (a + b) + c ≡ (a + c) + b
 swapTail a b c = trans (+-assoc a b c)
   (trans (cong (λ x → a + x) (+-comm b c)) (sym (+-assoc a c b)))
 
-openingBalance : (incoming due : Nat) →
-  Σ Nat (λ spare → gap incoming due + incoming ≡ due + spare)
-openingBalance incoming due with solvePurchase incoming due
-... | minimal-purchase (purchase-choice u b r se st) tight =
+openingBalanceFor : ∀ {incoming due} (p : MinimalPurchase incoming due) →
+  Σ Nat (λ spare → unitsFromMarket (choice p) + incoming ≡ due + spare)
+openingBalanceFor (minimal-purchase (purchase-choice u b r se st) tight) =
   r , trans (cong (λ x → b + x) (sym st))
       (trans (sym (+-assoc b u r))
         (trans (cong (λ x → x + r) (+-comm b u))
           (cong (λ x → x + r) se)))
+
+openingBalance : (incoming due : Nat) →
+  Σ Nat (λ spare → gap incoming due + incoming ≡ due + spare)
+openingBalance incoming due = openingBalanceFor (solvePurchase incoming due)
 
 openingOptimalFor : ∀ {incoming due} (p : MinimalPurchase incoming due) →
   (opening spare : Nat) → opening + incoming ≡ due + spare →
@@ -546,3 +553,157 @@ totalCannotIdentifyPrincipalCause :
 totalCannotIdentifyPrincipalCause =
   Descent.nonDescentWitnessBlocksFactorization
     (Descent.consumerNonDescentWitness aiDominant otherDominant refl (λ ()))
+
+------------------------------------------------------------------------
+-- Actual receiver welds: typed units, 369 comparison geometry, ultimate
+-- payer conductance and robust multi-scenario reserve.
+------------------------------------------------------------------------
+
+typedGap : ∀ {u} → Q.Quantity u → Q.Quantity u → Q.Quantity u
+typedGap a b = Q.qty (gap (Q.magnitude a) (Q.magnitude b))
+
+typedOpeningBalance : ∀ {u} (a b : Q.Quantity u) →
+  Σ (Q.Quantity u) (λ spare → typedGap a b Q.⊕ a ≡ b Q.⊕ spare)
+typedOpeningBalance a b with openingBalance (Q.magnitude a) (Q.magnitude b)
+... | spare , eq = Q.qty spare , cong Q.qty eq
+
+reading : ∀ {stock need} → PurchaseChoice stock need → Base.TriTruth
+reading (purchase-choice used (suc bought) spare se st) = Base.tri-low
+reading (purchase-choice used zero zero se st) = Base.tri-mid
+reading (purchase-choice used zero (suc spare) se st) = Base.tri-high
+
+cutReading : ResourceCut → Base.TriTruth
+cutReading c = reading (choice (solvePurchase
+  (ResourceCut.accessible c) (ResourceCut.obligation c)))
+
+-- The third coordinate is computed from the candidate material state.
+-- Keep both original positions and the full underlying receipts.
+materialComparison : ResourceCut → ResourceCut → ResourceCut → Synthesis.SynthesisChoice27
+materialComparison a b candidate =
+  Synthesis.makeSynthesisChoice (cutReading a) (cutReading b) (cutReading candidate)
+
+materialComparisonRetainsInputs : (a b candidate : ResourceCut) →
+  Synthesis.comparisonOfSynthesis (materialComparison a b candidate) ≡
+  (cutReading a , cutReading b)
+materialComparisonRetainsInputs a b candidate =
+  Synthesis.comparisonBoundaryRetained (cutReading a) (cutReading b) (cutReading candidate)
+
+materialComparisonRetainsCandidate : (a b candidate : ResourceCut) →
+  Synthesis.synthesisCoordinate (materialComparison a b candidate) ≡ cutReading candidate
+materialComparisonRetainsCandidate a b candidate =
+  Synthesis.synthesisCoordinateRetained (cutReading a) (cutReading b) (cutReading candidate)
+
+-- No arbitrary same-currency comparison across economic perimeters: the
+-- lot acquisition owner must already validate source, settlement and scope.
+record OriginWindow : Set where
+  constructor origin-window
+  field
+    receipts : List Payer.CashLot
+    costsAndServiceDue : Nat
+
+open OriginWindow public
+
+grossSchedule : List OriginWindow → List CashWindow
+grossSchedule [] = []
+grossSchedule (w ∷ ws) =
+  cash-window (Payer.grossCash (receipts w)) (costsAndServiceDue w) ∷ grossSchedule ws
+
+terminalSchedule : List OriginWindow → List CashWindow
+terminalSchedule [] = []
+terminalSchedule (w ∷ ws) =
+  cash-window (Payer.terminalCash (receipts w)) (costsAndServiceDue w) ∷ terminalSchedule ws
+
+-- All independently cash-covered schedules are also gross-cash covered
+-- when gross receipts add nonnegative settled lots before the same deadlines.
+-- Reverse is false; refinancing does not imply terminal revenue.
+liftTerminalTrace : ∀ {opening floor} (ws : List OriginWindow) →
+  CashTrace opening (terminalSchedule ws) floor →
+  CashTrace opening (grossSchedule ws) floor
+liftTerminalTrace [] (final spare eq) = final spare eq
+liftTerminalTrace {opening = opening} (w ∷ ws)
+  (advance {closing = closing} eq rest) =
+  advance
+    (trans (cong (λ x → opening + x) (Payer.grossCashPartition (receipts w)))
+      (trans (sym (+-assoc opening (Payer.terminalCash (receipts w))
+        (Payer.unvalidatedCash (receipts w))))
+        (trans (cong (λ x → x + Payer.unvalidatedCash (receipts w)) eq)
+          (+-assoc (costsAndServiceDue w) closing (Payer.unvalidatedCash (receipts w))))))
+    (extendTrace (liftTerminalTrace ws rest) (Payer.unvalidatedCash (receipts w)))
+
+independentReserveDominatesGross : (ws : List OriginWindow) (floor : Nat) →
+  Σ Nat (λ excess → minimumOpening (terminalSchedule ws) floor ≡
+    minimumOpening (grossSchedule ws) floor + excess)
+independentReserveDominatesGross ws floor =
+  traceOptimal (liftTerminalTrace ws (minimumTrace (terminalSchedule ws) floor))
+
+refinancedWindow : List OriginWindow
+refinancedWindow = origin-window
+  (Payer.cash-lot 4 Payer.terminalCustomerCash ∷
+   Payer.cash-lot 6 Payer.debtDrawCash ∷ []) 10 ∷ []
+
+fundingCoverageNotTerminalCoverage :
+  (minimumOpening (grossSchedule refinancedWindow) 0 ≡ 0) ×
+  (minimumOpening (terminalSchedule refinancedWindow) 0 ≡ 6)
+fundingCoverageNotTerminalCoverage = refl , refl
+
+-- Exact robust reserve is the maximum of the per-scenario minima. No
+-- probabilities, unique optimum policy or exhaustive real-world scenario
+-- coverage are manufactured. Different units require separate instances.
+maxReserve : Nat → Nat → Nat
+maxReserve a b = a + gap a b
+
+maxRight : (a b : Nat) →
+  Σ Nat (λ spare → maxReserve a b ≡ b + spare)
+maxRight a b with openingBalance a b
+... | spare , eq = spare , trans (+-comm a (gap a b)) eq
+
+maxOptimal : (a b opening ea eb : Nat) →
+  opening ≡ a + ea → opening ≡ b + eb →
+  Σ Nat (λ extra → opening ≡ maxReserve a b + extra)
+maxOptimal a b opening ea eb first second with
+  openingOptimal a b ea eb (trans (+-comm ea a) (trans (sym first) second))
+... | extra , e =
+  extra , trans first
+    (trans (cong (λ x → a + x) e) (sym (+-assoc a (gap a b) extra)))
+
+AllTraces : Nat → Nat → List (List CashWindow) → Set
+AllTraces opening floor [] = ⊤
+AllTraces opening floor (ws ∷ scenarios) =
+  CashTrace opening ws floor × AllTraces opening floor scenarios
+
+worstOpening : List (List CashWindow) → Nat → Nat
+worstOpening [] floor = 0
+worstOpening (ws ∷ scenarios) floor =
+  maxReserve (minimumOpening ws floor) (worstOpening scenarios floor)
+
+extendAll : ∀ {opening floor} (scenarios : List (List CashWindow)) →
+  AllTraces opening floor scenarios → (extra : Nat) →
+  AllTraces (opening + extra) floor scenarios
+extendAll [] traces extra = tt
+extendAll (ws ∷ scenarios) (trace , rest) extra =
+  extendTrace trace extra , extendAll scenarios rest extra
+
+allAtWorst : (scenarios : List (List CashWindow)) (floor : Nat) →
+  AllTraces (worstOpening scenarios floor) floor scenarios
+allAtWorst [] floor = tt
+allAtWorst (ws ∷ scenarios) floor with
+  maxRight (minimumOpening ws floor) (worstOpening scenarios floor)
+... | spare , eq =
+  extendTrace (minimumTrace ws floor)
+    (gap (minimumOpening ws floor) (worstOpening scenarios floor)) ,
+  subst (λ n → AllTraces n floor scenarios) (sym eq)
+    (extendAll scenarios (allAtWorst scenarios floor) spare)
+
+allTraceOptimal : ∀ {opening floor} (scenarios : List (List CashWindow)) →
+  AllTraces opening floor scenarios →
+  Σ Nat (λ extra → opening ≡ worstOpening scenarios floor + extra)
+allTraceOptimal {opening = opening} [] traces = opening , refl
+allTraceOptimal {opening = opening} {floor = floor}
+  (ws ∷ scenarios) (trace , rest) with traceOptimal trace | allTraceOptimal scenarios rest
+... | a , ea | b , eb =
+  maxOptimal (minimumOpening ws floor) (worstOpening scenarios floor)
+    opening a b ea eb
+
+robustSettlementControl :
+  worstOpening (lateDebit ∷ earlyDebit ∷ []) 0 ≡ 10
+robustSettlementControl = refl
