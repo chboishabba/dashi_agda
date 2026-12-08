@@ -443,7 +443,7 @@ private theorem reciprocal_arc_chord {z : ℂ} (hz : 0<z.re)
   have hgNorm : ∀ t : ℝ, ‖g t‖=1/((t+z.re)^2+|z.im|^2) := by
     intro t
     rw [show g t = -(((t:ℂ)+z)^2)⁻¹ by rfl,norm_neg,norm_inv,norm_pow,
-      ← Complex.sq_norm,Complex.normSq_apply,sq_abs]
+      Complex.sq_norm,Complex.normSq_apply,sq_abs]
     simp [pow_two,one_div]
   have hA : ∀ t ∈ Set.uIcc x y,
       HasDerivAt A (1/((t+z.re)^2+|z.im|^2)) t := by
@@ -556,6 +556,157 @@ theorem digamma_log_height_sharp {z : ℂ} (hz : 0<z.re)
   have h1 := Real.arctan_lt_pi_div_two (((N:ℝ)+z.re)/|z.im|)
   have h2 : 0≤Real.arctan (z.re/|z.im|) := by
     exact Real.arctan_nonneg.mpr (div_nonneg hz.le hb.le)
+  linarith
+
+
+-- Consume the original zeta23 arch derivative and nonvanishing at
+-- the actual right-line argument. No separate supplied arch bound.
+private theorem completed_right_re (hQ : 1<q) (hn : χ≠1)
+    {w : ℝ} (hw : 1/2<w) (t : ℝ) :
+    (logDeriv (completedLSym χ) (right w t)).re ≤
+      1/(w-1/2)+(Real.log (q:ℝ)-Real.log Real.pi)/2+
+      (Complex.digamma ((right w t+(parity χ:ℂ))/2)).re/2 := by
+  have hs : 1<(right w t).re := by simp [right]; linarith
+  have hL := DirichletCharacter.LFunction_ne_zero_of_one_le_re χ
+    (Or.inl hn) hs.le
+  have H := logDeriv_completedLSym_sub_L hQ hn
+    (show 0<(right w t).re by linarith) hL
+  rw [logDeriv_archChi q (parity χ) (show 0<(right w t).re by linarith)] at H
+  have Hr := congrArg Complex.re H
+  simp only [Complex.sub_re,Complex.add_re,Complex.div_ofNat_re,
+    Complex.ofReal_re,Complex.neg_re,Complex.mul_re,Complex.one_re,
+    Complex.one_im,Complex.div_ofNat_im,zero_div,zero_mul,sub_zero] at Hr
+  have hb := logDeriv_sharp_right χ hn (c:=1/2+w) (by linarith) t
+  have hnorm := (Complex.re_le_norm (logDeriv χ.LFunction (right w t))).trans
+    (by simpa [right,show (1/2+w:ℝ)-1=w-1/2 by ring] using hb)
+  linarith
+
+private theorem arch_arg_re (w t : ℝ) :
+    ((right w t+(parity χ:ℂ))/2).re = (1/2+w+(parity χ:ℝ))/2 := by
+  simp [right]
+  ring
+
+private theorem arch_arg_im (w t : ℝ) :
+    ((right w t+(parity χ:ℂ))/2).im = t/2 := by
+  simp [right]
+
+private theorem arch_log_norm {w : ℝ} (hw : 1/2<w) (t : ℝ) :
+    Real.log ‖(right w t+(parity χ:ℂ))/2‖ ≤
+      (1/2)*Real.log ((w+1.5)^2+t^2)-Real.log 2 := by
+  let z := (right w t+(parity χ:ℂ))/2
+  have hp0 : 0≤(parity χ:ℝ) := Nat.cast_nonneg _
+  have hp1 : (parity χ:ℝ)≤1 := by exact_mod_cast parity_le_one' χ
+  have hz : 0<z.re := by dsimp [z]; rw [arch_arg_re]; linarith
+  have hzr : 2*z.re≤w+1.5 := by dsimp [z]; rw [arch_arg_re]; linarith
+  have hzi : 2*z.im=t := by dsimp [z]; rw [arch_arg_im]; ring
+  have hN : 0<‖z‖ := hz.trans_le (Complex.re_le_norm z)
+  have hsq : (2*‖z‖)^2≤(w+1.5)^2+t^2 := by
+    have H := Complex.sq_norm z
+    rw [Complex.normSq_apply] at H
+    nlinarith [mul_nonneg (sub_nonneg.mpr hzr)
+      (show 0≤w+1.5+2*z.re by linarith)]
+  have hlog := Real.log_le_log (by positivity : 0<(2*‖z‖)^2) hsq
+  rw [Real.log_pow,Real.log_mul (by norm_num : (2:ℝ)≠0) hN.ne'] at hlog
+  linarith
+
+private theorem arch_real_digamma {w : ℝ} (hw : 1/2<w) :
+    (Complex.digamma ((right w 0+(parity χ:ℂ))/2)).re ≤
+      Real.log (w+1.5)-Real.log 2 := by
+  let a := (1/2+w+(parity χ:ℝ))/2
+  have ha : 0<a := by dsimp [a]; positivity
+  have ha1 : a≤(w+1.5)/2 := by
+    have h := parity_le_one' χ
+    have h' : (parity χ:ℝ)≤1 := by exact_mod_cast h
+    dsimp [a]
+    linarith
+  have he : (right w 0+(parity χ:ℂ))/2=(a:ℂ) := by
+    apply Complex.ext <;> simp [right,a] <;> ring
+  rw [he]
+  have H := (digamma_real_re_sharp ha).trans (Real.log_le_log ha ha1)
+  rwa [Real.log_div (by linarith : w+1.5≠0) (by norm_num : (2:ℝ)≠0)] at H
+
+private theorem arch_digamma_re {w : ℝ} (hw : 1/2<w) (t : ℝ) :
+    (Complex.digamma ((right w t+(parity χ:ℂ))/2)).re ≤
+      (1/2)*Real.log ((w+1.5)^2+t^2)-Real.log 2+2/(w+1/2) := by
+  let z := (right w t+(parity χ:ℂ))/2
+  have hpar : 0≤(parity χ:ℝ) := Nat.cast_nonneg _
+  have hz : 0<z.re := by dsimp [z]; rw [arch_arg_re]; linarith
+  have hlow : (w+1/2)/2≤z.re := by dsimp [z]; rw [arch_arg_re]; linarith
+  have h := (Complex.re_le_norm (Complex.digamma z-Complex.log z)).trans
+    (digamma_log_norm_sharp hz)
+  have herr := one_div_le_one_div_of_le (by linarith : 0<(w+1/2)/2) hlow
+  rw [show 1/((w+1/2)/2)=2/(w+1/2) by ring] at herr
+  rw [Complex.sub_re,Complex.log_re] at h
+  have H := arch_log_norm χ hw t
+  dsimp [z] at h herr
+  linarith
+
+private theorem arch_digamma_height_re {w : ℝ} (hw : 1/2<w)
+    {t : ℝ} (ht : 0<|t|) :
+    (Complex.digamma ((right w t+(parity χ:ℂ))/2)).re ≤
+      (1/2)*Real.log ((w+1.5)^2+t^2)-Real.log 2+Real.pi/|t| := by
+  let z := (right w t+(parity χ:ℂ))/2
+  have hpar : 0≤(parity χ:ℝ) := Nat.cast_nonneg _
+  have hz : 0<z.re := by dsimp [z]; rw [arch_arg_re]; linarith
+  have hb : |z.im|=|t|/2 := by
+    dsimp [z]
+    rw [arch_arg_im,abs_div,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
+  have h := (Complex.re_le_norm (Complex.digamma z-Complex.log z)).trans
+    (digamma_log_height_sharp hz (by rw [hb]; positivity))
+  rw [Complex.sub_re,Complex.log_re,hb,
+    show 2*(|t|/2)=|t| by ring] at h
+  have H := arch_log_norm χ hw t
+  dsimp [z] at h
+  linarith
+
+-- Actual original closed-divisor mass; no supplied cap hypothesis.
+theorem shiftedMass_cap
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {w : ℝ} (hw : 1/2<w) (t : ℝ) :
+    shiftedMass χ hq hp w t ≤
+      Real.log (q:ℝ)-Real.log (2*Real.pi)+
+      (1/2)*Real.log ((w+1.5)^2+t^2)+2/(w-1/2)+2/(w+1/2) := by
+  have hn := ne_one_of_primitive hq hp
+  have hi : χ⁻¹≠1 := by simpa using hn
+  rw [shiftedMass_eq_completed χ hq hp hGRH hw t]
+  have H1 := completed_right_re χ hq hn hw t
+  have H2 := completed_right_re χ⁻¹ hq hi hw (-t)
+  have H3 := arch_digamma_re χ hw t
+  have H4 := arch_digamma_re χ⁻¹ hw (-t)
+  rw [neg_sq] at H4
+  rw [Real.log_mul (by norm_num : (2:ℝ)≠0) Real.pi_ne_zero]
+  linarith
+
+theorem widthMass_cap
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {w : ℝ} (hw : 1/2<w) :
+    widthMass χ hq hp w ≤
+      Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log (w+1.5)+2/(w-1/2) := by
+  have hn := ne_one_of_primitive hq hp
+  have hi : χ⁻¹≠1 := by simpa using hn
+  rw [← shiftedMass_zero χ hq hp w,shiftedMass_eq_completed χ hq hp hGRH hw 0,neg_zero]
+  have H1 := completed_right_re χ hq hn hw 0
+  have H2 := completed_right_re χ⁻¹ hq hi hw 0
+  have H3 := arch_real_digamma χ hw
+  have H4 := arch_real_digamma χ⁻¹ hw
+  rw [Real.log_mul (by norm_num : (2:ℝ)≠0) Real.pi_ne_zero]
+  linarith
+
+theorem shiftedMass_height_cap
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {w : ℝ} (hw : 1/2<w) {t : ℝ} (ht : 0<|t|) :
+    shiftedMass χ hq hp w t ≤
+      Real.log (q:ℝ)-Real.log (2*Real.pi)+
+      (1/2)*Real.log ((w+1.5)^2+t^2)+2/(w-1/2)+Real.pi/|t| := by
+  have hn := ne_one_of_primitive hq hp
+  have hi : χ⁻¹≠1 := by simpa using hn
+  rw [shiftedMass_eq_completed χ hq hp hGRH hw t]
+  have H1 := completed_right_re χ hq hn hw t
+  have H2 := completed_right_re χ⁻¹ hq hi hw (-t)
+  have H3 := arch_digamma_height_re χ hw ht
+  have H4 := arch_digamma_height_re χ⁻¹ hw (show 0<|-t| by simpa using ht)
+  rw [neg_sq,abs_neg] at H4
+  rw [Real.log_mul (by norm_num : (2:ℝ)≠0) Real.pi_ne_zero]
   linarith
 
 end Dashi.GRHEPShiftedWidthMassExact
