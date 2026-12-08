@@ -1,5 +1,6 @@
 import GRHEPPerronKernelExact
 import GRHEPExistingAnalyticExact
+import GRHEPShiftedWidthMassExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
@@ -298,6 +299,134 @@ theorem actual_half_error_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
   have hn := Summable.of_nonneg_of_le (fun n => norm_nonneg _) hb hs
   rw [← H.tsum_eq]
   exact (norm_tsum_le_tsum_norm hn).trans (Summable.tsum_le_tsum hb hn hs)
+
+
+-- First region of the original Lemma28. The far region is paid by the
+-- existing sharp untwisted Mangoldt norm, rather than a new Euler constant
+-- or an independently supplied zeta logarithmic derivative estimate.
+def farRegion (x n : ℕ) : Prop :=
+    (n:ℝ) ≤ 4*(x:ℝ)/5 ∨ 5*(x:ℝ)/4 ≤ (n:ℝ)
+
+noncomputable instance (x n : ℕ) : Decidable (farRegion x n) :=
+  Classical.propDecidable _
+
+theorem far_log_separation {x n : ℕ} (hx : 0<x) (hn : 0<n)
+    (hf : farRegion x n) :
+    Real.log (5/4) ≤ |Real.log ((x:ℝ)/(n:ℝ))| := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hnR : (0:ℝ)<n := by exact_mod_cast hn
+  rcases hf with hl | hr
+  · have hratio : (5/4:ℝ)≤(x:ℝ)/(n:ℝ) :=
+      (le_div_iff₀ hnR).2 (by linarith)
+    have hlog := Real.log_le_log (by norm_num : (0:ℝ)<5/4) hratio
+    exact hlog.trans (le_abs_self _)
+  · have hratio : (5/4:ℝ)≤(n:ℝ)/(x:ℝ) :=
+      (le_div_iff₀ hxR).2 (by linarith)
+    have hlog := Real.log_le_log (by norm_num : (0:ℝ)<5/4) hratio
+    have he : Real.log ((n:ℝ)/(x:ℝ)) = -Real.log ((x:ℝ)/(n:ℝ)) := by
+      rw [Real.log_div hnR.ne' hxR.ne',Real.log_div hxR.ne' hnR.ne']
+      ring
+    rw [he] at hlog
+    exact hlog.trans (neg_le_abs _)
+
+theorem coeff_term_norm_le {q : ℕ} (χ : DirichletCharacter ℂ q)
+    (c : ℝ) (n : ℕ) :
+    ‖LSeries.term (coeff χ) (c:ℂ) n‖ ≤
+      ‖LSeries.term (fun k => (Λ k:ℂ)) (c:ℂ) n‖ := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp [LSeries.term_zero]
+  · rw [LSeries.term_of_ne_zero hn,LSeries.term_of_ne_zero hn,
+      norm_div,norm_div,coeff,norm_mul]
+    apply div_le_div_of_nonneg_right _ (norm_nonneg _)
+    simpa using mul_le_mul_of_nonneg_right
+      (DirichletCharacter.norm_le_one χ (n:ZMod q))
+      (norm_nonneg (Λ n:ℂ))
+
+theorem far_error_le {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hT : 0<T) (n : ℕ)
+    (hf : farRegion x n) :
+    errorCap χ x c T n ≤
+      ((x:ℝ)^c/(T*Real.log (5/4))) *
+        ‖LSeries.term (fun k => (Λ k:ℂ)) (c:ℂ) n‖ := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  by_cases hn : n=0
+  · simp [hn,errorCap,LSeries.term_zero]
+  have hnR : (0:ℝ)<n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  have he : n≠x := by
+    intro h; subst n
+    rcases hf with h | h <;> linarith
+  have hd : 0<Real.log (5/4) := Real.log_pos (by norm_num)
+  have hsep := far_log_separation hx (Nat.pos_of_ne_zero hn) hf
+  have hmin : min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|)) ≤
+      1/(T*Real.log (5/4)) := by
+    apply (min_le_right _ _).trans
+    exact div_le_div_of_nonneg_left (by norm_num)
+      (mul_pos hT hd) (mul_le_mul_of_nonneg_left hsep hT.le)
+  have hterm : ‖coeff χ n‖*Real.exp (Real.log ((x:ℝ)/(n:ℝ))*c) =
+      (x:ℝ)^c*‖LSeries.term (coeff χ) (c:ℂ) n‖ := by
+    rw [exp_ratio hxR hnR,LSeries.norm_term_eq,if_neg hn,Complex.ofReal_re]
+    ring
+  rw [errorCap,if_neg hn,if_neg he,hterm]
+  calc
+    _ ≤ ((x:ℝ)^c*‖LSeries.term (coeff χ) (c:ℂ) n‖)*
+        (1/(T*Real.log (5/4))) :=
+      mul_le_mul_of_nonneg_left hmin (by positivity)
+    _ = ((x:ℝ)^c/(T*Real.log (5/4)))*
+        ‖LSeries.term (coeff χ) (c:ℂ) n‖ := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (coeff_term_norm_le χ c n) (by positivity)
+
+theorem far_error_tsum_le {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1<c) (hT : 0<T) :
+    (∑' n : ℕ, if farRegion x n then errorCap χ x c T n else 0) ≤
+      ((x:ℝ)^c/(T*Real.log (5/4)))*(1/(c-1)) := by
+  classical
+  let K := (x:ℝ)^c/(T*Real.log (5/4))
+  have hd : 0<Real.log (5/4) := Real.log_pos (by norm_num)
+  have hK : 0≤K := by dsimp [K]; positivity
+  have hm : LSeriesSummable (fun n => (Λ n:ℂ)) (c:ℂ) :=
+    ArithmeticFunction.LSeriesSummable_vonMangoldt (by simpa using hc)
+  have hsum : Summable (fun n : ℕ => K*‖LSeries.term
+      (fun k => (Λ k:ℂ)) (c:ℂ) n‖) := hm.norm.mul_left _
+  have hle : ∀ n : ℕ, (if farRegion x n then errorCap χ x c T n else 0) ≤
+      K*‖LSeries.term (fun k => (Λ k:ℂ)) (c:ℂ) n‖ := by
+    intro n
+    split_ifs with h
+    · exact far_error_le χ hx hT n h
+    · positivity
+  have hn : ∀ n : ℕ, 0≤(if farRegion x n then errorCap χ x c T n else 0) := by
+    intro n
+    split_ifs
+    · exact errorCap_nonneg χ x (by linarith) hT n
+    · exact le_rfl
+  have hs := Summable.of_nonneg_of_le hn hle hsum
+  calc
+    _ ≤ ∑' n : ℕ, K*‖LSeries.term (fun k => (Λ k:ℂ)) (c:ℂ) n‖ :=
+      Summable.tsum_le_tsum hle hs hsum
+    _ = K*(∑' n : ℕ, ‖LSeries.term (fun k => (Λ k:ℂ)) (c:ℂ) n‖) :=
+      tsum_mul_left
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (Dashi.GRHEPShiftedWidthMassExact.mangoldt_norm_sharp hc) hK
+
+theorem far_error_original_line {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 2≤x) {T : ℝ} (hT : 0<T) :
+    (∑' n : ℕ, if farRegion x n then
+      errorCap χ x (1+1/Real.log x) T n else 0) ≤
+      Real.exp 1*(x:ℝ)*Real.log x/(T*Real.log (5/4)) := by
+  have hxR : (1:ℝ)<x := by exact_mod_cast (show 1<x by omega)
+  have hl : 0<Real.log (x:ℝ) := Real.log_pos hxR
+  have hc : 1<1+1/Real.log (x:ℝ) := by positivity
+  have H := far_error_tsum_le χ (show 0<x by omega) hc hT
+  have hp : (x:ℝ)^(1+1/Real.log (x:ℝ)) = Real.exp 1*(x:ℝ) := by
+    rw [Real.rpow_def_of_pos (by linarith : 0<(x:ℝ))]
+    have he : Real.log (x:ℝ)*(1+1/Real.log (x:ℝ)) =
+        1+Real.log (x:ℝ) := by field_simp [hl.ne'] <;> ring
+    rw [he,Real.exp_add,Real.exp_log (by linarith : 0<(x:ℝ))]
+  rw [hp] at H
+  have he : 1+1/Real.log (x:ℝ)-1=1/Real.log (x:ℝ) := by ring
+  rw [he,one_div_one_div] at H
+  convert H using 1 <;> ring
+
+#print axioms far_error_original_line
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
