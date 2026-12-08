@@ -59,11 +59,12 @@ def write(path,receipt):
         os.unlink(temp);raise
 
 
-def assemble(records):
+def assemble(records,expected_hashes=None):
     records=list(records)
     if len(records)!=len(PARTS):raise ValueError('exactly five component receipts required')
     key=records[0]['identity'];valid=identity(key['node'],key['weights'],key['owners'])
     if key!=valid:raise ValueError('unsupported source identity')
+    if expected_hashes is not None and key['owners']!=expected_hashes:raise ValueError('receipt owners differ from current source pin')
     seen=set();terms={}
     for r in records:
         if r['identity']!=key:raise ValueError('mixed source identities')
@@ -86,7 +87,7 @@ def assemble(records):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('receipts',nargs=5,type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
-    out=assemble(json.loads(f.read_text()) for f in a.receipts)
+    out=assemble((json.loads(f.read_text()) for f in a.receipts),producer_hashes(Path(__file__).resolve().parent))
     if a.output:write(a.output,out)
     print(json.dumps(out,sort_keys=True,allow_nan=False))
 
