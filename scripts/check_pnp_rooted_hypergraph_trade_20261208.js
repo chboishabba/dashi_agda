@@ -18,11 +18,23 @@ function hyperTrade(K,n,Q,cap,opts={}){
  const rnd=k=>{B.pay();state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state/4294967296*k)};
  const y=new Int8Array(n+1),locked=new Uint8Array(n+1),counts=new Int32Array(scopes.length),bad=new Set(),trail=[];
  const truth=l=>y[Math.abs(l)]===Number(l>0);
- let joint=false,jcount=new Int32Array(cross.length),jbad=new Set();
- function jointInit(){B.pay(1+cross.length);jbad.clear();for(let j=0;j<cross.length;j++){B.pay(1+cross[j].length);jcount[j]=cross[j].filter(truth).length;if(!jcount[j])jbad.add(j)}}
- function flip(v){B.pay();let d=y[v]?-1:1;y[v]^=1;for(let [j,s] of inc[v]){B.pay();counts[j]+=d*s;if(counts[j]===1)bad.delete(j);else bad.add(j)}if(joint)for(let [j,s] of occ[v]){B.pay();jcount[j]+=d*s;if(jcount[j])jbad.delete(j);else jbad.add(j)}}
+ let joint=false,jcount=new Int32Array(cross.length),jbad=new Set(),indexed=false;
+ const buckets=Array.from({length:n+1},()=>new Set()),choicesById=new Map();
+ function refresh(id){
+  B.pay();let old=choicesById.get(id);if(old){buckets[old.length].delete(id);choicesById.delete(id)}
+  let isRow=id<scopes.length,j=isRow?id:id-scopes.length;
+  if(isRow?counts[j]===1:jcount[j]!==0)return;
+  let c=isRow?scopes[j]:cross[j];B.pay(1+c.length);
+  // For an overfull row, two currently true literals suffice. Prefer
+  // locked ones: two locked true literals certify this branch impossible.
+  if(isRow&&counts[j]>1){let t=c.filter(truth),a=t.filter(l=>locked[Math.abs(l)]),b=t.filter(l=>!locked[Math.abs(l)]);c=a.concat(b).slice(0,2)}
+  let a=c.filter(l=>!locked[Math.abs(l)]).map(Math.abs);
+  choicesById.set(id,a);buckets[a.length].add(id)
+ }
+ function jointInit(){B.pay(1+cross.length);jbad.clear();for(let j=0;j<cross.length;j++){B.pay(1+cross[j].length);jcount[j]=cross[j].filter(truth).length;if(!jcount[j])jbad.add(j)}if(indexed){B.pay(n+1);for(let b of buckets)b.clear();choicesById.clear();for(let j=0;j<scopes.length+cross.length;j++)refresh(j)}}
+ function flip(v){B.pay();let d=y[v]?-1:1;y[v]^=1;for(let [j,s] of inc[v]){B.pay();counts[j]+=d*s;if(counts[j]===1)bad.delete(j);else bad.add(j);if(indexed)refresh(j)}if(joint)for(let [j,s] of occ[v]){B.pay();jcount[j]+=d*s;if(jcount[j])jbad.delete(j);else jbad.add(j);if(indexed)refresh(scopes.length+j)}}
  function push(v){ck(!locked[v],"fresh flip");locked[v]=1;trail.push(v);flip(v)}
- function undo(mark){while(trail.length>mark){let v=trail.pop();flip(v);locked[v]=0;stats.rollbacks++}}
+ function undo(mark){while(trail.length>mark){let v=trail.pop();locked[v]=0;flip(v);stats.rollbacks++}}
  function begin(){B.pay(n+1);locked.fill(0);trail.length=0;for(let v=1;v<=n;v++)if(fixed[v]>=0)locked[v]=1}
  function init(r){B.pay(n+1+scopes.length);bad.clear();for(let v=1;v<=n;v++)y[v]=fixed[v]>=0?fixed[v]:phase[v]>=0?(r?rnd(2):1-phase[v]):(r?rnd(2):0);
  for(let j=0;j<scopes.length;j++){let c=scopes[j];B.pay(1+c.length);counts[j]=c.filter(truth).length;if(counts[j]!==1)bad.add(j)}begin()}
@@ -35,6 +47,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
    // Select first broken row, avoiding a global scan per propagation.
    let a=null;
    if(!joint){let j=bad.values().next().value,c=scopes[j];B.pay(1+c.length);a=(counts[j]===0?c:c.filter(truth).slice(0,2)).filter(l=>!locked[Math.abs(l)]).map(Math.abs)}
+   else if(indexed){for(let k=0;k<=n;k++){B.pay();if(buckets[k].size){a=choicesById.get(buckets[k].values().next().value);break}}ck(a!==null,"indexed joint conflict")}
    else{
     // Choose a narrow live obstruction across both carriers. Any
     // candidate endpoint extending the locked flip prefix must hit it.
@@ -51,7 +64,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
  }
  function audit(){for(let j=0;j<scopes.length;j++){B.pay(1+scopes[j].length);ck(scopes[j].filter(truth).length===1,"conservation")}stats.checks++}
  function endpoint(){let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"original witness");return done("WITNESS",{witness:String(x)})}
- for(let r=0;r<4;r++){joint=!!opts.joint;init(r);if(joint)jointInit();allowance=opts.nodeCap??(8*(n+scopes.length+1));if(!repair())continue;if(opts.audit)audit();if(joint){ck(!jbad.size,"joint endpoint");stats.maxTrade=trail.length;return endpoint()}begin();
+ for(let r=0;r<4;r++){joint=!!opts.joint;indexed=joint&&!!opts.indexed;init(r);if(joint)jointInit();allowance=opts.nodeCap??(8*(n+scopes.length+1));if(!repair())continue;if(opts.audit)audit();if(joint){ck(!jbad.size,"joint endpoint");stats.maxTrade=trail.length;return endpoint()}begin();
  let cc=new Int32Array(cross.length),broken=new Set();for(let j=0;j<cross.length;j++){B.pay(1+cross[j].length);cc[j]=cross[j].filter(truth).length;if(!cc[j])broken.add(j)}
  for(let t=0;t<=8*(n+cross.length+1);t++){B.pay();stats.best=Math.min(stats.best??broken.size,broken.size);if(!broken.size)return endpoint();let j=broken.values().next().value,c=cross[j],choices=[],min=Infinity;
   for(let l of c){B.pay();let v=Math.abs(l);if(locked[v])continue;stats.probes++;push(v);allowance=opts.nodeCap??(8*(n+scopes.length+1));if(repair()){
