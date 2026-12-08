@@ -374,4 +374,35 @@ theorem actual_normalized_shifted_count
     exact H
   exact hnormalized.trans (normalized_count_budget hR hx.le hxe hp hp')
 
+
+-- Literal all-real-height interface; the cubic address is constructed,
+-- not supplied as an additional analytic hypothesis.
+theorem actual_normalized_shifted_count_rpow
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T : ℝ} (hT : 100000≤T) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      T^(-(1/3:ℝ))*
+        (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
+  let x := T^(-(1/3:ℝ))
+  have hT0 : 0<T := by linarith
+  have hx : 0<x := Real.rpow_pos_of_pos hT0 _
+  have hTx : T*x^3=1 := by
+    dsimp [x]
+    rw [← Real.rpow_mul_natCast hT0.le,
+      show -(1/3:ℝ)*(3:ℕ) = -1 by norm_num,Real.rpow_neg_one,
+      mul_inv_cancel₀ hT0.ne']
+  have hxe : x≤0.022 := by
+    by_contra! hn
+    have hc : (0.022:ℝ)^3<x^3 := by
+      have hm := mul_pos (sub_pos.mpr hn)
+        (show 0<x^2+0.022*x+0.022^2 by positivity)
+      nlinarith
+    have h := mul_lt_mul_of_pos_left hc hT0
+    have h' := mul_le_mul_of_nonneg_right hT
+      (show 0≤(0.022:ℝ)^3 by norm_num)
+    rw [hTx] at h
+    linarith
+  exact actual_normalized_shifted_count χ hq hp hGRH hT hx hxe hTx
+
 end Dashi.GRHEPShiftedCountExact
