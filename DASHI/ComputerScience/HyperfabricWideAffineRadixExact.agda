@@ -143,3 +143,48 @@ shiftAddResidual p a e q =
 shiftAddResidue : (k p a e q : Nat) →
   (p + a * (e + q * 2)) % suc k ≡ ((p + a * e) + (a * 2) * q) % suc k
 shiftAddResidue k p a e q = cong (λ x → x % suc k) (shiftAddResidual p a e q)
+
+
+-- Restoring division consumes one source digit at a time. The same
+-- quotient/remainder primitive already used by the ranked continuation
+-- gives the complete arithmetic residual, independently of word width.
+module QuotientResidual (k : Nat) where
+  module B = Radix k
+
+  trial : Nat → Nat → Nat
+  trial r e = 2 * r + e
+
+  nextQ : Nat → Nat → Nat → Nat
+  nextQ q r e = 2 * q + trial r e / suc k
+
+  nextR : Nat → Nat → Nat
+  nextR r e = trial r e % suc k
+
+  -- Append digit e to the already processed prefix q*b+r.
+  -- This equation is the restoring-division loop invariant.
+  appendExact : (q r e : Nat) →
+    2 * (q * suc k + r) + e ≡ nextQ q r e * suc k + nextR r e
+  appendExact q r e =
+    trans (cong (_+ e) (*-distribˡ-+ 2 (q * suc k) r))
+      (trans (+-assoc (2 * (q * suc k)) (2 * r) e)
+        (trans (cong₂ _+_ (sym (*-assoc 2 q (suc k)))
+          (D.m≡m%n+[m/n]*n (trial r e) (suc k)))
+          (trans (cong ((2 * q) * suc k +_)
+                    (+-comm (nextR r e) ((trial r e / suc k) * suc k)))
+            (trans (sym (+-assoc ((2 * q) * suc k)
+              ((trial r e / suc k) * suc k) (nextR r e)))
+              (cong (_+ nextR r e)
+                (sym (*-distribʳ-+ (suc k) (2 * q) (trial r e / suc k))))))))
+
+  nextBound : (r e : Nat) → nextR r e < suc k
+  nextBound r e = B.popDigitBound (trial r e)
+
+  -- Borrow arm: trial < b, so keep the residual and append zero.
+  keepExact : (t : Nat) → t < suc k → B.pop t ≡ (zero , t)
+  keepExact t small rewrite D.m<n⇒m/n≡0 small | D.m<n⇒m%n≡m small = refl
+
+  -- Successful subtraction arm: trial=b+u with u<b. The existing
+  -- radix inverse identifies its quotient digit as one and remainder u.
+  subtractExact : (u : Nat) → u < suc k →
+    B.pop (B.push 1 u) ≡ (1 , u)
+  subtractExact u small = B.popPush 1 u small

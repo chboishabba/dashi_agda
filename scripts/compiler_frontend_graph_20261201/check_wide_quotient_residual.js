@@ -36,4 +36,44 @@ function check(){
  reject(()=>lower(body.replace("rem_zero(copy _1)","rem_zero(move _1)"),table,{wide:true}));
  return {div,shift,bitwise,traps,casts,assertions,refused,maxRows};
 }
-module.exports={check,fixture};if(require.main===module)console.log(JSON.stringify(check()));
+module.exports={check,fixture};
+if(require.main===module){
+ const report=check();console.log(JSON.stringify(report));
+ const [native,out]=process.argv.slice(2);
+ if(native&&out){
+  const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+  const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+  fs.mkdirSync(out);let serial=0;const records=[];
+  function run(...args){
+   const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
+   fs.writeFileSync(path.join(out,"command-"+serial++ +".json"),JSON.stringify({args,status:p.status,signal:p.signal,stdout:p.stdout,stderr:p.stderr},null,2)+"\n");
+   assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout);
+  }
+  function same(g,flat,state){const want=C.evaluate(g,flat,state.source_steps);
+   for(const k of ["pc","registers","memory","effects","wraps","status","source_steps"])assert.deepEqual(state[k],want[k],k);
+   assert.equal(state.fault??0,want.fault??0);assert.deepEqual(state.stack??[],want.stack??[]);
+  }
+  for(const [name,signed,op,input,reason] of [
+   ["quotient",false,"div",[255n,7n],null],
+   ["signed-rem",true,"rem",[-7n,3n],null],
+   ["zero",false,"div",[1n,0n],"div_zero"],
+   ["signed-overflow",true,"rem",[-128n,-1n],"overflow_rem"],
+   ["shift",true,"shr",[-7n,2n],null],
+   ["shift-range",false,"shl",[7n,8n],"shift_range"]]){
+   const g=fixture(8,signed,op),flat=W.inputs(g,input),stem=path.join(out,name),w=stem+".wire",ck=stem+".ck",direct=stem+".direct.ck";
+   const source=JSON.stringify(g,null,2)+"\n",bytes=C.wire(g,flat);
+   fs.writeFileSync(stem+".source.json",source);fs.writeFileSync(w,bytes);
+   run("init","widecfg",ck,w);same(g,flat,run("resume","widecfg",ck,"5"));
+   const got=run("resume","widecfg",ck,"10000"),v=run("verify","widecfg",ck);
+   same(g,flat,got);assert.equal(got.status,reason?"trapped":"halted");
+   assert.equal(v.microclock,got.microclock);assert.deepEqual(v.registers,got.registers);
+   const observed=g.sourceFaults.find(f=>f.row===got.pc);
+   if(reason){assert.equal(got.fault,8);assert.equal(observed?.reason,reason)}
+   else assert.equal(observed,undefined);
+   run("init","widecfg",direct,w);run("resume","widecfg",direct,"10005");
+   assert.deepEqual(fs.readFileSync(direct),fs.readFileSync(ck));
+   records.push({name,input:input.map(String),status:got.status,pc:got.pc,physical_fault:got.fault??0,source_fault:observed??null,steps:got.source_steps,clock:got.microclock,source_sha256:sha(source),wire_sha256:sha(bytes),checkpoint_sha256:sha(fs.readFileSync(ck))});
+  }
+  fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify({report,records,commands:serial,native_sha256:sha(fs.readFileSync(native))},null,2)+"\n");
+ }
+}
