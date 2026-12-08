@@ -17,13 +17,14 @@ variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hq : 1<q) (hp : χ.IsPrimitive)
 
 -- Exact finite integral transport, before ANY comparison to the
--- infinite positive mass. All denominators are positive on Icc 1 B.
+-- infinite positive mass. All denominators are positive on Icc b B.
 theorem narrow_finite_integral_identity {B : ℝ} (hB : b≤B)
     (S : Finset (C χ hq hp)) :
     (∑ r ∈ S, mult χ hq hp r*((2/Real.pi)*narrowIntegral B (y χ hq hp r))) =
       (1/Real.pi)*∫ w in Icc b B,
         (∑ r ∈ S, widthTerm χ hq hp w r)/w := by
   classical
+  have hb0 : 0<b := by norm_num [b]
   have hterm : ∀ r ∈ S, IntegrableOn
       (fun w : ℝ => widthTerm χ hq hp w r/w) (Icc b B) := by
     intro r hr
@@ -35,9 +36,9 @@ theorem narrow_finite_integral_identity {B : ℝ} (hB : b≤B)
         apply ContinuousOn.div (continuousOn_const.mul continuousOn_id)
           ((continuousOn_id.pow 2).add continuousOn_const)
         intro w hw
-        exact ne_of_gt (by have hw0 := (by norm_num [b] : (0:ℝ)<b).trans_le hw.1; positivity)
+        exact ne_of_gt (by have hw0 := hb0.trans_le hw.1; positivity)
       · exact continuousOn_id
-      · intro w hw; linarith [hw.1]
+      · intro w hw; linarith [hb0,hw.1]
     exact hc.integrableOn_compact isCompact_Icc
   have hsum : (fun w : ℝ => (∑ r ∈ S, widthTerm χ hq hp w r)/w) =
       fun w => ∑ r ∈ S, widthTerm χ hq hp w r/w := by
@@ -52,7 +53,7 @@ theorem narrow_finite_integral_identity {B : ℝ} (hB : b≤B)
   intro w hw
   unfold widthTerm widthKernel mult y
   rw [sq_abs]
-  have hw0 : w≠0 := by have hb0 : 0<b := by norm_num [b]; linarith [hw.1]
+  have hw0 : w≠0 := by linarith [hb0,hw.1]
   field_simp [hw0,Real.pi_ne_zero] <;> ring
 
 -- Low cutoff: pay the exact endpoint mass, not an independent count.
