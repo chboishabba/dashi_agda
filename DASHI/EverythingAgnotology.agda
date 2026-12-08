@@ -7,3 +7,5 @@ import DASHI.Governance.AgnotologyConsumerRelativeCoarseGrainingBidiExact
 import DASHI.Governance.AgnotologyTemporalClosureAuditExact
 
 import DASHI.Governance.AgnotologySituatedContestabilityBidiExact
+
+import DASHI.Governance.AgnotologyDistributedEpistemicAuditExact
