@@ -1,0 +1,9 @@
+[package]
+name = "sl-sudoku"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+license = "AGPL-3.0-or-later"
+
+# Isolated dependency-free acceptance lane; no root workspace/lock churn.
+[workspace]
