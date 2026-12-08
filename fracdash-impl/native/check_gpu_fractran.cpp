@@ -9,6 +9,7 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <memory>
 #include <string_view>
 namespace L=dashi::fractran::literal_continuation;
 namespace G=L::G;namespace T=L::T;namespace W=dashi::fractran::wide;
@@ -76,14 +77,23 @@ struct Resident{
     }
 };
 #endif
-struct Totals{std::size_t cases=0,events=0,dispatches=0,wide=0,refusals=0;};
-static void compare(const G::Compiled& p,G::State ref,U words,bool device,Totals& totals,bool expectWidth=false,U limit=8192){
+struct Totals{std::size_t cases=0,events=0,dispatches=0,wide=0,refusals=0,sourceSteps=0;};
+static void compare(const G::Compiled& p,G::State ref,U words,bool device,Totals& totals,bool expectWidth=false,U limit=8192,const L::Layout* layout=nullptr,T::State source={}){
     const Flat f(p,words);constexpr U budget=64;
     need(ref.pc<p.controls&&ref.lanes.size()==f.lanes,"seed shape");
     std::vector<U> state(std::size_t(f.lanes)*words),clock(words),repeats(std::size_t(budget)*words);
     std::vector<K::Trace> trace(budget);
     for(U i=0;i<f.lanes;++i)pack(W::value(ref.lanes[i]),state.data()+std::size_t(i)*words,words);
     K::Job job{narrow(ref.pc),0,K::prefix};Nat elapsed=0,cap=Nat(1)<<(32*words);
+    if(layout)need(L::seed(*layout,source)==ref,"source seed");
+    auto observe=[&](bool halted){
+        if(!layout)return;
+        need(source.status==T::Status::live,"post-terminal source transition");
+        L::Macro m{source.pc,ref,{},0,halted};
+        auto expected=T::step(layout->source,source);
+        need(L::observe(*layout,m,source)==expected,"typed source state/guard/effect mismatch");
+        source=std::move(expected);++totals.sourceSteps;
+    };
 #ifdef __HIPCC__
     std::unique_ptr<Resident> gpu;
     if(device)gpu=std::make_unique<Resident>(f,job,state,clock,budget);
@@ -114,12 +124,17 @@ static void compare(const G::Compiled& p,G::State ref,U words,bool device,Totals
                  unpack(repeats.data()+std::size_t(used)*words,words)==k,"original ordinal/repeat mismatch");
             if(k>std::numeric_limits<std::uint64_t>::max())++totals.wide;
             elapsed+=cost;ref=std::move(next);++totals.events;
+            if(layout&&L::boundary(*layout,ref))observe(false);
         }
         need(job.used==used&&job.stop==stop&&job.pc==ref.pc&&unpack(clock.data(),words)==elapsed,"clock/control/status mismatch");
         for(U i=0;i<f.lanes;++i)need(unpack(state.data()+std::size_t(i)*words,words)==W::value(ref.lanes[i]),"valuation mismatch");
         if(stop!=K::prefix){
             need((stop==K::width)==expectWidth,"unexpected width or terminal");
             if(stop==K::width)++totals.refusals;
+            if(layout&&stop==K::dead){
+                if(source.status==T::Status::live)observe(true);
+                need(source.status!=T::Status::live,"source terminal status");
+            }
             ++totals.cases;return;
         }
     }
@@ -165,12 +180,12 @@ int main(int argc,char** argv){
             auto l=L::compile(recursive,3,1,packing);
             for(unsigned depth:{0u,1u,8u,16u,32u}){
                 T::State s;s.regs={T::Word(depth),T::Word(17),T::Word(9)};s.memory={T::Word(91)};
-                compare(l.base.rules,L::seed(l,s),K::maxWords,device,t);
+                compare(l.base.rules,L::seed(l,s),K::maxWords,device,t,false,8192,&l,s);
             }
             const T::Program trap{row(checkedAdd,0,0,1,0,{1,{}}),row(halt)};
             auto x=L::compile(trap,2,0,packing);
             for(unsigned a:{0u,255u}){T::State s;s.regs={T::Word(a),T::Word(1)};
-                compare(x.base.rules,L::seed(x,s),4,device,t);}
+                compare(x.base.rules,L::seed(x,s),4,device,t,false,8192,&x,s);}
         }
         for(int i=2;i<argc;++i){
             std::ifstream f(argv[i],std::ios::binary);need(bool(f),"wire open");
@@ -179,12 +194,12 @@ int main(int argc,char** argv){
             need(f.eof()&&!f.bad(),"wire read");
             auto input=dashi::native::typed_cfg::decode(bytes);
             auto l=L::compile(input.program,input.seed.regs.size(),input.seed.memory.size());
-            compare(l.base.rules,L::seed(l,input.seed),K::maxWords,device,t);
+            compare(l.base.rules,L::seed(l,input.seed),K::maxWords,device,t,false,8192,&l,input.seed);
             std::cout<<"accepted wire="<<argv[i]<<"\n";
         }
         need(t.wide>0&&t.refusals==2,"coverage");
         std::cout<<(device?"GPU":"HOST")<<" exact FRACTRAN accepted cases="<<t.cases<<" events="<<t.events
-                 <<" dispatches="<<t.dispatches<<" wide="<<t.wide<<" width_refusals="<<t.refusals<<"\n";
+                 <<" source_steps="<<t.sourceSteps<<" dispatches="<<t.dispatches<<" wide="<<t.wide<<" width_refusals="<<t.refusals<<"\n";
         return 0;
     }catch(const std::exception& e){std::cerr<<"REFUSED: "<<e.what()<<"\n";return 1;}
 }
