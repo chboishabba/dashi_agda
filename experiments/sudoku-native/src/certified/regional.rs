@@ -195,9 +195,21 @@ fn bands(t:&Topology,s:&Residual,order:usize,boxes:&[BoxRelation],left:&mut u64,
     Some(result)
 }
 pub(super) fn compile(t:&Topology,s:&Residual,order:usize,reverse:bool,left:&mut u64,w:&mut Work)->Option<Vec<Relation>>{
+    compile_filtered(t,s,order,reverse,left,w,|_,_,_,_|Some(true))
+}
+pub(super) fn compile_filtered<F>(t:&Topology,s:&Residual,order:usize,reverse:bool,left:&mut u64,w:&mut Work,mut keep:F)->Option<Vec<Relation>>
+where F:FnMut(usize,&[usize],&mut u64,&mut Work)->Option<bool>{
     if !(1..=3).contains(&order){return None;}
     let mut boxes=Vec::new();
-    for b in 0..order*order{boxes.push(box_relation(t,s,order,b,reverse,left,w)?);}
+    for b in 0..order*order{
+        let box_keys=box_relation(t,s,order,b,reverse,left,w)?;
+        let mut filtered=BoxRelation::new();
+        for (k,v) in box_keys{
+            transfer::charge(left)?;
+            if keep(b,v.ws.first()?,left,w)?{filtered.insert(k,v);}
+        }
+        boxes.push(filtered);
+    }
     semijoin(t,s,order,&mut boxes,left,w)?;
     bands(t,s,order,&boxes,left,w)
 }
@@ -210,6 +222,9 @@ pub(super) fn finish(t:&Topology,s:&Residual,rs:&[Relation],left:&mut u64,w:&mut
 pub(super) fn replay(t:&Topology,s:&Residual,order:usize,p:&band::BandProof,left:&mut u64,w:&mut Work)
     ->Option<(Witnesses,Support)>{
     let rs=compile(t,s,order,true,left,w)?;
+    replay_relations(t,s,order,p,&rs,left,w)
+}
+pub(super) fn replay_relations(t:&Topology,s:&Residual,order:usize,p:&band::BandProof,rs:&[Relation],left:&mut u64,w:&mut Work)->Option<(Witnesses,Support)>{
     if rs.len()!=p.tables.len(){return None;}
     for (b,(r,tab)) in rs.iter().zip(&p.tables).enumerate(){
         if r.len()!=tab.len(){return None;}
@@ -225,7 +240,7 @@ pub(super) fn replay(t:&Topology,s:&Residual,order:usize,p:&band::BandProof,left
             }
         }
     }
-    transfer::evaluate(t,s,&rs,&p.tables,left,w)
+    transfer::evaluate(t,s,rs,&p.tables,left,w)
 }
 // Exact factor key, independent of the rest of the puzzle. Local
 // live IDs already encode exclusion by external clues. Cache only

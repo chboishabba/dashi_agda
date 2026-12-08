@@ -35,6 +35,18 @@ impl Echelon{
             }
         }
     }
+    // Exact consequence test. A leading nonpivot cannot be cancelled
+    // by any smaller pivot; no numerical rank tolerance.
+    fn implies(&self,mut row:Row,left:&mut u64,w:&mut Work)->Option<bool>{
+        loop{
+            pay(left,w,row.len())?;
+            match highest(&row){
+                None=>return Some(true),
+                Some(p)=>if let Some(b)=&self.basis[p]{add(&mut row,b,left,w)?;}
+                    else{return Some(false);},
+            }
+        }
+    }
     // Every pivot is a function of smaller variable indices. This
     // reconstructs the exact affine chart without selecting any branch.
     fn chart(&self,d:usize,left:&mut u64,w:&mut Work)->Option<(Vec<Row>,usize)>{
@@ -83,7 +95,9 @@ fn substitute(a:&Row,chart:&[Row],d:usize,new_d:usize,left:&mut u64,w:&mut Work)
 /// Outer None = resource refusal; inner None = necessary contradiction.
 /// Only constant-zero candidates or conflicts of constant-one candidates
 /// are removed. The original uncovered row set is retained.
-pub(super) fn contract(t:&Topology,s:&Residual,left:&mut u64,w:&mut Work)->Option<Option<Residual>>{
+struct Rule{a:usize,b:usize,implies:bool}
+struct Contracted{residual:Residual,rules:Vec<Vec<Rule>>}
+fn contract(t:&Topology,s:&Residual,left:&mut u64,w:&mut Work)->Option<Option<Contracted>>{
     let ids:Vec<usize>=s.live.iter().enumerate().filter_map(|(i,&v)|v.then_some(i)).collect();
     let k=ids.len();
     let mut ix=vec![usize::MAX;t.cols.len()];
@@ -106,7 +120,7 @@ pub(super) fn contract(t:&Topology,s:&Residual,left:&mut u64,w:&mut Work)->Optio
     // The degree-two lifted carrier is quadratic in free dimension;
     // no hidden unbounded allocation or high-degree closure.
     if d>96{return None;}
-    loop{
+    let final_basis=loop{
         w.quadratic_rounds+=1;
         let bits=1+d*(d+1)/2;
         let mut eq=Echelon::new(bits);
@@ -126,13 +140,13 @@ pub(super) fn contract(t:&Topology,s:&Residual,left:&mut u64,w:&mut Work)->Optio
                 if !linear.push(small,left,w)?{return Some(None);}
             }
         }
-        if linear.rank==0{break;}
+        if linear.rank==0{break eq;}
         w.quadratic_linear+=linear.rank as u64;
         let (chart,nd)=linear.chart(d,left,w)?;
         if nd>=d{return None;}
         a=a.iter().map(|v|substitute(v,&chart,d,nd,left,w)).collect::<Option<Vec<_>>>()?;
         d=nd;
-    }
+    };
     w.quadratic_final_free=d as u64;
     let mut out=s.clone();pay(left,w,s.live.len()+s.uncovered.len())?;
     for (j,&i) in ids.iter().enumerate(){
@@ -150,14 +164,56 @@ pub(super) fn contract(t:&Topology,s:&Residual,left:&mut u64,w:&mut Work)->Optio
         }
     }
     w.quadratic_removed+=s.live.iter().zip(&out.live).filter(|&(&a,&b)|a&&!b).count() as u64;
-    Some(Some(out))
+    // Retain relative Gram consequences on the original joint box
+    // carrier. p=xi*xj in span => not both; p+xi in span => i -> j.
+    // Do not emit tautological rules from already excluded candidates.
+    let n=t.side;let h=n*n;
+    let mut groups:Vec<Vec<usize>>=vec![vec![];n];
+    for (j,&id) in ids.iter().enumerate(){
+        pay(left,w,1)?;
+        if out.live[id]{groups[(t.cols[id][3]-3*h)/n].push(j);}
+    }
+    let mut rules:Vec<Vec<Rule>>=(0..n).map(|_|Vec::new()).collect();
+    for (b,g) in groups.iter().enumerate(){for j in 0..g.len(){for k in j+1..g.len(){
+        let (p,q)=(g[j],g[k]);let (i,z)=(ids[p],ids[q]);
+        if t.cols[i].iter().any(|r|t.cols[z].contains(r)){continue;}
+        w.quadratic_pair_queries+=1;
+        let prod=product(&a[p],&a[q],d,left,w)?;
+        if final_basis.implies(prod.clone(),left,w)?{
+            rules[b].push(Rule{a:i,b:z,implies:false});w.quadratic_pair_exclusions+=1;
+            continue;
+        }
+        for (v,x,y) in [(&a[p],i,z),(&a[q],z,i)]{
+            let mut r=prod.clone();
+            // The affine prefix embeds into the degree-two row.
+            pay(left,w,v.len())?;
+            for (a,b) in r.iter_mut().zip(v){*a^=*b;}
+            if final_basis.implies(r,left,w)?{
+                rules[b].push(Rule{a:x,b:y,implies:true});w.quadratic_pair_implications+=1;
+            }
+        }
+    }}}
+    Some(Some(Contracted{residual:out,rules}))
+}
+fn keeps(rules:&[Rule],ws:&[usize],left:&mut u64,w:&mut Work)->Option<bool>{
+    for r in rules{
+        pay(left,w,2*ws.len()+1)?;
+        if ws.contains(&r.a)&&ws.contains(&r.b)!=r.implies{
+            w.quadratic_filtered_keys+=1;return Some(false);
+        }
+    }
+    Some(true)
 }
 
 pub(super) fn replay(t:&Topology,s:&Residual,order:usize,p:&band::BandProof,left:&mut u64,w:&mut Work)
     ->Option<(Witnesses,Support)>{
     match contract(t,s,left,w)?{
         None=>p.tables.is_empty().then_some((vec![],[0;12])),
-        Some(r)=>super::regional::replay(t,&r,order,p,left,w),
+        Some(c)=>{
+            let rs=super::regional::compile_filtered(t,&c.residual,order,true,left,w,
+                |b,ws,left,w|keeps(&c.rules[b],ws,left,w))?;
+            super::regional::replay_relations(t,&c.residual,order,p,&rs,left,w)
+        },
     }
 }
 /// Non-backtracking affine/quadratic prefilter followed by the already
@@ -168,9 +224,10 @@ pub fn solve_quadratic_regional(order:usize,clues:&[usize],budget:u64)->Result<T
     transfer::solve_terminal(order,clues,budget,|t,s,left,w|{
         let (p,ws,bits)=match contract(t,s,left,w)?{
             None=>(band::BandProof{tables:vec![]},vec![],[0;12]),
-            Some(r)=>{
-                let rs=super::regional::compile(t,&r,order,false,left,w)?;
-                super::regional::finish(t,&r,&rs,left,w)?
+            Some(c)=>{
+                let rs=super::regional::compile_filtered(t,&c.residual,order,false,left,w,
+                    |b,ws,left,w|keeps(&c.rules[b],ws,left,w))?;
+                super::regional::finish(t,&c.residual,&rs,left,w)?
             },
         };
         let (checked,other)=replay(t,s,order,&p,left,w)?;
