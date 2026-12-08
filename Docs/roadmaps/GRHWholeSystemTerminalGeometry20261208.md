@@ -160,9 +160,15 @@ GRHEPParityExact and new uniform assembly.
 2. Attach actual Theorem29 contour and A/B BMOR-free Lemma30 spectral estimate
    to primitive explicit formula with original signs, reflected Laurent
    and parity tails. No supplied new analytic inverse.
-3. Principal conductor one: actual Schoenfeld under RH, use existing
-   donor phase/count source where compatible, principal finite integer
-   patch exact rational replay and real floor interval comparison.
+3. Principal conductor one: existing GRHDirectSchoenfeld adapter
+   now consumes explicit RH, not an unconditional Main theorem.
+   Upstream conditional theorem recovered (Schoenfeld/Rosser.lean
+   2fc23e8f, senamakel/schoenfeld-rh 0d24a0c5), including the
+   Rosser count and finite input proofs. Remaining: version-matched
+   local admission/axiom audit (upstream sharp finite certificates
+   use native_decide), statement transport, existing finite integer
+   patch and real floor interval comparison. No new Schoenfeld proof
+   or unconditional RH proof is required for conditional EP3.
 4. Actual uniform character assembly: single missing mass average,
    parity charge, half-jump, principal; apply six original scalar
    coefficient bounds and uniformR. Conclude original strict EP3 bound
@@ -463,3 +469,67 @@ pole, trivial zeros, left-edge limit, signed omitted multiplicities).
 Then actual primitive estimate, principal Schoenfeld and uniform
 EP3 assembly. Independent native wide/V3 and formal kernel obligations
 unchanged. No CI, merge, unconditional RH/GRH or deployment claim.
+
+
+### 8 December — explicit Perron ownership reconciliation (user correction)
+
+Entry ffd0207a. Do not rebuild Perron or generic residue calculus.
+Master recursive tree (41800 paths, not truncated), merged Agda PR
+#128, active #1559, #1533, Lean #113/#121/#50 and Lean main
+Imported/reference inspected. Lean main root recursive tree was
+truncated; targeted vendored source inspection performed, not
+an exhaustive negative result for every imported branch.
+Master PrimeCountingTransforms.agda 97af064d already owns
+PrimePowerPerronMellinBridge.perronMellinIdentity (forward log-zeta
+Mellin, proof-bearing record field). PrimeCountingAnalyticBridge
+052daf42 already owns ChebyshevPsiExplicitFormula and RH pi
+error-bound interface. Do not mistake these fields for an
+unconditional sharp finite-height inverse theorem.
+Lean main vendored zeta23 RectangleLogDeriv db30df61 already
+has actual residueTheorem_finset and
+rectangleIntegral'_mul_logDeriv_of_poles; use directly.
+Existing GRHEPExistingPerronHadamard d6387616, GRHEPPerronContour
+7b235f14 and GRHEPTheorem29DirectMass eea88c0d contain the ordinary
+sharp Perron, arithmetic four-region, reflected Gamma/cotangent,
+left-edge, signed band, residue and scalar comparison proofs.
+Theorem29 scalar replay 1324 directed cells and exact positive tail
+previously recorded, not rerun here. None are newly outstanding
+mathematical architecture. Only exact proof transport, actual
+local Laurent/residue and limit specialization, scalar proof
+lowering, and kernel acceptance remain.
+
+Additional actual upstream Perron owners recovered via existing
+Schoenfeld dependency erdos-985 9538edb73dc72c8fdc04b4e0df076c8930ee2fba:
+Erdos985/Analytic/Perron/Kernel.lean 8528667d, Weighted.lean
+e31ccfb8, Bounds.lean 8e4e7852, Mellin.lean 9a20a04f and
+Residue.lean f5faecdc. Their actual perron_weighted and
+perron_cesaro_aux have kernel y^s/[s(s+1)], and
+perron_of_mellin requires vertical integrability and continuity
+at the inverse argument. They are not the original sharp 1/s
+finite-height theorem: the discontinuous step and non-absolutely
+integrable infinite line cannot be substituted. Retain as
+existing donor, not another replacement architecture.
+Current GRHEPPerronKernelExact and GRHEPPerronMangoldtExact are
+specializations of actual existing calculus; no further generic
+Perron work. Original theorem bodies still unelaborated.
+
+Principal donor correction e7087563: existing GRHDirectSchoenfeld
+adapter now takes hRH : RiemannHypothesis directly, eliminating
+import Main and reliance on an unconditional RH proof for this
+conditional application. Actual source senamakel/schoenfeld-rh
+0d24a0c5, Schoenfeld/Rosser.lean 2fc23e8f, Statement.lean 590ec17c,
+Lean 4.36.0 / Mathlib fc4f59e5. Upstream README reports no
+sorryAx for its named sharp theorem and native_decide dependencies
+for its finite certificates; do not equate the reported result
+with independent local replay or the standard-three-axiom
+analytic-input-only theorem. Exact local dependency and admission
+remain, not a new proof obligation for the classical estimate.
+
+Next: existing sharp errorCap -> original four-region constants
+(use right-line bound 1/(c-1) already written, rather than reopen
+zeta Euler constants); actual far-left norm/left-edge and original
+residue assembly directly through vendored generic theorem; lower
+existing Theorem29 scalar certificate, actual Laurent and primitive
+estimate, then uniform EP3. Native wide/V3 and formal admission
+remain separate. No new numerical replay, Lean/Agda run, CI,
+merge or unconditional GRH result in this audit.
