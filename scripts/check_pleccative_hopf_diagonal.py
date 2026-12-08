@@ -36,6 +36,10 @@ def decode_radius(c,N,loser):
     m=root(norm(c));n=(root(4*N-3*m*m)-m)/2
     return sub(c,scale(RAYS[loser],n))
 
+def intensity(x,y,r):return norm(add(x,mul(y,r)))
+def decode_reads(i,j,k):return (i-j)/3,(k-j)/3
+def paired_reads(x,y):return tuple(sum(intensity(a,b,r) for a,b in zip(x,y)) for r in RAYS)
+
 def hopf(x):a,b=x;return scale(mul(a,bar(b)),2),norm(a)-norm(b)
 def phase(x,y):return add(mul(bar(x[0]),y[0]),mul(bar(x[1]),y[1]))
 def action(x,u):return tuple(mul(a,u) for a in x)
@@ -79,15 +83,36 @@ def main():
     states=[(O,Z),(Z,O)]+[spinor(Q(i,7),Q(j,5),Q(k,3)) for i,j,k in product(range(-1,2),repeat=3)]
     for x in states:
         assert normpair(x)==1
+        h,s=hopf(x);i,j,k=(intensity(x[1],x[0],r) for r in RAYS)
+        assert i+j+k==3 and scale(decode_reads(i,j,3-i-j),2)==h
+        assert norm(h)==1-s*s
         for u in units:
             y=action(x,u);p=phase(x,y)
             assert hopf(x)==hopf(y) and p==u and norm(p)==1
             assert action(x,sub(coarse(p),opposite(p)))==y
+            i,j,k=paired_reads(x,y);assert i+j+k==6
+            assert decode_reads(i,j,6-i-j)==p
+            assert action(x,decode_reads(i,j,6-i-j))==y
+            assert coarse((i-j,k-j))==scale(coarse(p),3)
         for y in states:
             p=phase(x,y);v=action(x,p);h,s=hopf(x);k,t=hopf(y)
             assert normpair(tuple(sub(a,b) for a,b in zip(y,v)))==1-norm(p)
             assert norm(sub(h,k))+(s-t)**2==4*(1-norm(p))
             assert (hopf(x)==hopf(y))==(v==y and norm(p)==1)
+    # Two fixed normalized reads, actual decoder error under independent errors.
+    errors=[Q(i,8) for i in range(-8,9)]
+    for e,f in product(errors,repeat=2):
+        d=decode_reads(e,f,-e-f)
+        assert norm(d)==(e*e+e*f+f*f)/3<=1
+    assert norm(decode_reads(Q(1),Q(1),Q(-2)))==1
+    for e,f,g in product(errors,repeat=3):
+        assert norm(decode_reads(e,f,g))<=Q(4,9)
+    # Each fixed single phase read has a unit phase collision, even at a pole.
+    for r in RAYS:
+        u,v=mul(bar(r),W),mul(bar(r),V)
+        assert u!=v and norm(u)==norm(v)==1
+        assert intensity(O,u,r)==intensity(O,v,r)
+    print('PASS 289 two-read noise controls; 4913 three-read noise controls; 3 single-read counterexamples')
     print(f'PASS {len(points)} gap/radius/embedding controls; {len(points)**2} ring products; 75 fixed-gap fibres; {len(states)*len(units)} anchored Hopf readbacks; {len(states)**2} metric/base comparisons')
 
 if __name__=='__main__':main()
