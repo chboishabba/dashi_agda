@@ -132,3 +132,76 @@ existingIntentNonDescent :
   Descent.FactorsThrough (Macro.observed {asOf = t})
     (Macro.objective {asOf = t}) → ⊥
 existingIntentNonDescent = Macro.observationDoesNotDetermineIntent
+
+-- Closed two-account cash transfer: payer's pre-transfer balance must
+-- decompose into retained balance and the transferred amount.
+-- This is conservation within the perimeter, not a welfare theorem.
+transferConserves : (retained payment recipient : Nat) →
+  (retained + payment) + recipient ≡ retained + (recipient + payment)
+transferConserves retained payment recipient =
+  trans (+-assoc retained payment recipient)
+    (cong (λ x → retained + x) (+-comm payment recipient))
+
+data IncidenceWorld : Set where
+  householdSqueeze householdRecovery : IncidenceWorld
+
+householdResources : IncidenceWorld → Nat
+householdResources householdSqueeze = 8
+householdResources householdRecovery = 12
+
+assetOwnerResources : IncidenceWorld → Nat
+assetOwnerResources householdSqueeze = 12
+assetOwnerResources householdRecovery = 8
+
+aggregateResources : IncidenceWorld → Nat
+aggregateResources w = householdResources w + assetOwnerResources w
+
+householdAtLeastBaseline : IncidenceWorld → Bool
+householdAtLeastBaseline householdSqueeze = false
+householdAtLeastBaseline householdRecovery = true
+
+sameAggregateDifferentIncidence :
+  Descent.ConsumerNonDescentWitness aggregateResources householdAtLeastBaseline
+sameAggregateDifferentIncidence =
+  Descent.consumerNonDescentWitness householdSqueeze householdRecovery refl (λ ())
+
+aggregateDoesNotDetermineHouseholdRecovery :
+  Descent.FactorsThrough aggregateResources householdAtLeastBaseline → ⊥
+aggregateDoesNotDetermineHouseholdRecovery =
+  Descent.nonDescentWitnessBlocksFactorization sameAggregateDifferentIncidence
+
+-- Independent cash available for repayment, not gross reported sales.
+-- A lender's access to liquid collateral is not the borrower's terminal
+-- cash recovery. Both worlds below have the same secondary-market turnover.
+data FundingWorld : Set where
+  cashCovered refinancingDependent : FundingWorld
+
+secondaryTurnover : FundingWorld → Nat
+secondaryTurnover _ = 100
+
+independentCash : FundingWorld → Nat
+independentCash cashCovered = 12
+independentCash refinancingDependent = 4
+
+requiredService : Nat
+requiredService = 10
+
+serviceCovered : FundingWorld → Bool
+serviceCovered cashCovered = true
+serviceCovered refinancingDependent = false
+
+coveredCashReceipt : requiredService ≤ independentCash cashCovered
+coveredCashReceipt = m≤m+n 10 2
+
+shortCashReceipt : independentCash refinancingDependent < requiredService
+shortCashReceipt = s≤s (m≤m+n 4 5)
+
+sameTurnoverDifferentCoverage :
+  Descent.ConsumerNonDescentWitness secondaryTurnover serviceCovered
+sameTurnoverDifferentCoverage =
+  Descent.consumerNonDescentWitness cashCovered refinancingDependent refl (λ ())
+
+turnoverDoesNotDetermineCashCoverage :
+  Descent.FactorsThrough secondaryTurnover serviceCovered → ⊥
+turnoverDoesNotDetermineCashCoverage =
+  Descent.nonDescentWitnessBlocksFactorization sameTurnoverDifferentCoverage
