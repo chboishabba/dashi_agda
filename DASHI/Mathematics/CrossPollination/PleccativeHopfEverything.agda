@@ -11,3 +11,6 @@ import DASHI.Mathematics.CrossPollination.PleccativeHopfInterferenceExact
 import DASHI.Mathematics.CrossPollination.PleccativeCyclotomicFourierExact
 import DASHI.Mathematics.CrossPollination.LoewnerBishopDirectionalObserverExact
 import DASHI.Mathematics.CrossPollination.LoewnerBishopEisensteinChartExact
+
+import DASHI.Mathematics.CrossPollination.PleccativeBishopHopfExact
+import DASHI.Mathematics.CrossPollination.PleccativeE8MarkedFourierExact
