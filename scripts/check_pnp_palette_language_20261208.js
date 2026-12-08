@@ -37,11 +37,20 @@ function paletteAcquire(n,input,caps,M,O){
   }
   if(D.some(a=>a===7))return done("UNKNOWN",{reason:"unreduced palette"});
   const values=Array.from(D,a=>[0,1,2].filter(t=>a>>t&1)),ids=new Map();for(let i=0;i<n;i++){pay(1);if(values[i].length===2)ids.set(i,ids.size+1)}
-  const clauses=[];
+  const clauses=[],tables=[];let nonbijunctive=false;
   for(const f of F){const vars=f.scope.filter(i=>ids.has(i)),k=vars.length,R=[];tuples(f,x=>{let a=0,j=0;for(let l=0;l<x.length;l++)if(ids.has(f.scope[l])){pay(1);a|=values[f.scope[l]].indexOf(x[l])<<j++}reserve(1);R.push(a)});
    // Reuse original exact Boolean boundary compiler and paid SCC.
-   const C=M.portBinaryClosure(k,R,B);if(C===null)return done("UNKNOWN",{reason:"nonbijunctive Boolean residual"});
+   if(caps.renamableHorn){pay(1+k);reserve(1+k);tables.push({vars:vars.map(i=>ids.get(i)),rows:R})}
+   const C=M.portBinaryClosure(k,R,B);if(C===null){if(!caps.renamableHorn)return done("UNKNOWN",{reason:"nonbijunctive Boolean residual"});nonbijunctive=true;continue}
    binaryFactors++;for(const c of C){pay(1+c.length);reserve(1+c.length);clauses.push(c.map(l=>Math.sign(l)*ids.get(vars[Math.abs(l)-1])))}
+  }
+  if(nonbijunctive){
+   const H=require("./pnp_renamable_horn_20261208.js").hornAcquire(ids.size,tables,M,B,reserve);
+   if(H.status==="UNKNOWN")return done("UNKNOWN",{reason:H.reason});
+   if(H.status==="EMPTY")return done("EMPTY",{reason:"exact renamed Horn residual",horn:H});
+   const colour=values.map((a,i)=>a[ids.has(i)?Number(Boolean(H.x&(1n<<BigInt(ids.get(i)-1)))):0]);pay(1+n);
+   ck(F.every(f=>f.A.has(canon(f.scope.map(i=>colour[i])))),"original Horn palette replay");
+   return done("WITNESS",{colour,booleanVariables:ids.size,horn:{clauses:H.clauses,orientation:H.orientation,trace:H.trace}});
   }
   const I=M.implicationChart(ids.size,clauses,B);if(I.bad)return done("EMPTY",{reason:"exact Boolean residual"});
   ck(I.binary,"binary");
