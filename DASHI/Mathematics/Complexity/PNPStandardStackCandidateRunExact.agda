@@ -252,8 +252,8 @@ module Sweep {State Symbol : Set}
       (startRight q ls xs stop rs)
       (S.standard-configuration (reverseWritten f xs ls) q stop rs)
   rightRun ls stop rs sweepNil = R.standardRunDone
-  rightRun {f = f} {xs = x ∷ xs} ls stop rs (sweepCons edge rest) =
-    R.standardRunStep (stepRight ls stop rs edge)
+  rightRun {q = q} {f = f} {xs = x ∷ xs} ls stop rs (sweepCons edge rest) =
+    R.standardRunStep (stepRight {q = q} {f = f} {x = x} {xs = xs} ls stop rs edge)
       (rightRun (f x ∷ ls) stop rs rest)
 
   leftRun : ∀ {q f xs} (rs : List Symbol) (stop : Symbol)
@@ -263,13 +263,13 @@ module Sweep {State Symbol : Set}
       (startLeft q rs xs stop ls)
       (S.standard-configuration ls q stop (reverseWritten f xs rs))
   leftRun rs stop ls sweepNil = R.standardRunDone
-  leftRun {f = f} {xs = x ∷ xs} rs stop ls (sweepCons edge rest) =
-    R.standardRunStep (stepLeft rs stop ls edge)
+  leftRun {q = q} {f = f} {xs = x ∷ xs} rs stop ls (sweepCons edge rest) =
+    R.standardRunStep (stepLeft {q = q} {f = f} {x = x} {xs = xs} rs stop ls edge)
       (leftRun (f x ∷ rs) stop ls rest)
 
   -- Prefix reopening needs no invented transition at the stopping cell.
   prefixRows : ∀ {q f d xs ys} →
     Admitted q f d (appendWord xs ys) → Admitted q f d xs
   prefixRows {xs = []} rows = sweepNil
-  prefixRows {xs = x ∷ xs} (sweepCons edge rest) =
-    sweepCons edge (prefixRows {xs = xs} rest)
+  prefixRows {xs = x ∷ xs} {ys = ys} (sweepCons edge rest) =
+    sweepCons edge (prefixRows {xs = xs} {ys = ys} rest)
