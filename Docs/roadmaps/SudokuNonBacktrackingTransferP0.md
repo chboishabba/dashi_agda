@@ -1,0 +1,196 @@
+# Non-backtracking squarefree transfer and direct parity character P0
+2026-12-08 — controlling extension of SudokuWholeGeometryP0.md
+
+## 1. Actual correction / whole cut
+
+The old band producer enumerated individual interior covers and only
+then merged by boundary. This is unnecessary. Reuse the original
+six-coordinate incidence, band owner, capPlus/capTimes, productive
+boundary gluing, DSCP wire and native support consumer. For every
+uncovered cell c, define the factor
+ F_c = sum_{i in live(c)} t^{I(i) \ {c}}.
+The three noncell coordinates represent row-digit, column-digit,
+box-digit. In the squarefree algebra t_q^2=0, multiplication by a
+term is disjoint union of occupied coordinates, otherwise zero.
+An internal row has a last possible incident cell factor. At that
+layer reject states without its occupancy and remove its bit from
+the frontier; a row with no incident factor is immediate zero.
+Boundary rows never expire. A layer key is the exact occupancy on
+remaining rows, not a heuristic count or spectrum.
+
+Induction invariant: each coefficient aggregates exactly the prefixes
+of the fixed cell order with no repeated noncell incidence, all expired
+obligations paid, and this retained occupancy. The empty product has
+one empty prefix. Each prefix has exactly one last candidate and
+predecessor prefix, so extension is disjoint; merging equal keys adds
+counts. Every future term has no incidence to retired rows (last-use
+definition), so it tests exactly the retained state. Hence forgetting
+cannot revive a collision or lose an unpaid obligation. At the last
+layer only column-digit occupancy remains; this is precisely the
+existing band table. Complementary join then gives global 0/1/many.
+
+For the full-support consumer use payload (c,U): cap count c at two;
+U is union of candidate marks over ALL contributing prefixes.
+Addition is (cap(c+d), U union V); product is zero if either count
+zero, otherwise (cap(cd), U union V). Keep up to two distinct
+witnesses separately, never derive support from these two.
+Local transition adds the chosen candidate to every contributing
+prefix. The support union is exact because future compatibility depends
+only on retained occupancy. At global join OR supports of all productive
+boundary keys, not just the first two global witnesses. No second
+interior enumeration or speculative assignment is required.
+This is a deterministic layer dynamic program, not a polynomial
+complexity theorem: nonzero coefficient width may grow exponentially.
+
+DASHI/Mathematics/SudokuSquarefreeFrontierExact.agda: actual Boolean
+retirement collision equivalence and paid-before-retirement receiver,
+support merge and candidate extension directions. Reuse the existing
+SudokuBandBoundaryJoin assembly and capped arithmetic. Finite-map
+iteration/last-use scheduling and native simulation still kernel-open.
+
+## 2. Stronger spectral weld: XOR no-alias at full degree
+
+The previous warning that ordinary XOR cannot be used was too broad.
+Let k be remaining cells, U the noncell uncovered rows. Every complete
+choice of one live candidate per cell contributes exactly 3k nonnegative
+occupancy units, all on U. The residual after compatible selections has
+|U|=3k. If the XOR of term bit vectors equals 1_U, every occupancy
+is odd and therefore at least one. Their sum equals |U|, so each is
+exactly one. Conversely an exact cover has precisely that parity.
+Thus XOR character extraction at the FULL DEGREE target is exact.
+This also applies to joining complete band masks of fixed degree
+when the target weight equals the sum of those degrees.
+It does NOT justify dropping collision checks at intermediate layers,
+unbalanced residuals, or arbitrary subset targets.
+
+Choose per-cell baseline term v_c0, let a0=XOR_c v_c0. The differences
+delta_cd=v_cd XOR v_c0 span H over F2. The target difference
+beta=1_U XOR a0 must lie in H, or no completion exists. Use exact
+echelon basis coordinates in F2^r, r=dim(H). Orthogonality gives
+  N=2^(-r) sum_{w in F2^r} (-1)^(w dot beta)
+      product_c sum_d (-1)^(w dot delta_cd).
+This is an exact integer coefficient, not phase retrieval by magnitude.
+The count conditioned on a candidate (c,d) is the same expression
+with the c factor replaced by its single character. All such
+marginals are accumulated in the same frequency pass by prefix/suffix
+products, with no division by a possibly zero factor. Candidate support
+is positive conditional count. Use exact signed sums; capping before
+cancellation would be incorrect. A verified unique count with its
+support determines the board. Multiple witness construction is
+provided by sparse transfer, not claimed from the count-only API.
+Generalized ternary-character version follows the same positivity
+argument when every occupancy is 1 modulo 3; parity is cheaper here.
+
+DASHI/Mathematics/SudokuParityDegreeSaturation.agda writes the actual
+nonnegative odd-count/full-degree no-alias lemma. Orthogonality and
+affine span compiler must still attach to #1576's exact character owner;
+native code implements a local reference, not a duplicate generalized FFT.
+
+## 3. Native implementation and proof wire
+
+SLR #88 certified/transfer.rs:
+- Fixed row-major sparse squarefree factor transfer, six u64 occupancy
+  words and twelve u64 candidate support words, cap 50,000 states per
+  layer, order 1..3. Reverse cell-order receiver recomputes keys/capped
+  counts and validates retained witnesses. This is an alternate order
+  of the same recurrence, not a separate formal verification.
+- solve_transfer: deterministic singleton prefix, coefficient terminal,
+  no speculative fallback. Refusal returns BudgetExhausted, no proof,
+  no support claims. Node::Transfer (DSCP v1 tag 6) reuses original
+  band proof payload and verifies via transfer, not recursive enumeration.
+  verify_transfer_support independently reconstructs original clues,
+  verifies every prefix choice is literally forced, recomputes all
+  support from reverse-order transfer. It rejects multi-branch/legacy
+  band proof claims of full support. Wire contains witnesses and keys,
+  not a trusted support vector.
+- TransferSession: two immutable exact local key/relation entries per
+  band. Key is authoritative band live mask and uncovered internal
+  rows, not a hash or a scalar spectrum. Global boundary is joined
+  anew. On miss forward/reverse relation counts/support checked per key;
+  on hit reuse Arc relation; rollback may reuse retained older state.
+  Source-written native regression for identical input, changed clues,
+  rollback and wire replay. Cache cap is entries/states, not complete
+  memory accounting. Any returned wire remains independently replayable.
+  No incremental segment-product tree yet: changed bands rebuild.
+- certified/character.rs: exact rank basis, explicit 3k degree guard,
+  bounded rank <=20, checked i128 signed totals and conditional counts.
+  Rank miss, budget or overflow produces no count or support. No
+  speculative fallback. character_count computes exact count and support,
+  not a two-witness proof wire. Basis row arithmetic and allocations
+  not fully charged. A non-affine target certifies zero even above cap.
+- sudoku-p0 runner now includes character, transfer with support wire
+  replay, and cold/warm session runs, plus all prior comparators.
+
+## 4. Executed evidence (independent BigInt code this turn)
+
+scripts/sudoku_frontier_transfer_probe.js: executed the campaign
+function in the local JS tool, then committed that body with a node
+wrapper. No claim that the final file bytes were executed separately.
+512 seeded 4x4 clue sets against all 288 completed boards:
+71 zero / 200 unique / 241 multiple, count and ALL support matched.
+Forward/reverse order agreed on EVERY local boundary coefficient
+(count and full support); 113520 forward attempted transitions,
+114368 reverse, 6128 forward merges, 2831 joins.
+
+Hard 9x9 same previous fixture:
+24 selected, 216 live. 136/250/6582 keys, forward transitions
+3819/5458/220528, merges 12/10/2730, peak single-layer states
+144/250/7998; reverse transitions 3845/7576/232968, same exact
+counts/support per key. 34000 pair checks, unique count, 81 support.
+No speculative assignment traversal. Row-major vs naive MRV
+forward transitions 229805 vs 324485, same final key counts.
+No measured speed gain: old band enumeration and direct MRV
+used 40719 and 1378 visits respectively, not the same work unit.
+Transfer uses more compressed state arithmetic and gives count/support
+in one pass; actual elapsed/RSS/native comparison remains unpaid.
+
+scripts/sudoku_walsh_coefficient_probe.js: executed campaign body,
+committed body + wrapper. 128 seeded 4x4 clue sets; 126 admitted
+(16 zero, 78 unique, 32 multiple), 2 rank refusals, 158726 frequencies,
+max encountered rank 18, admitted cap 16. Every paid exact count and
+support matched all 288-board oracle. Prior cap-two collision fixture
+1003200000000000: rank10, 1024 frequencies, exact six completions,
+30 supported candidates. Empty 4x4 rank24; hard 9x9 rank97 (57
+unfilled cells, 107-bit raw domain-product), direct Walsh refused.
+Therefore dense global character traversal is not an affordable
+hard-puzzle route, despite exactness. Use sparse transfer or costed
+low-rank regional character selection.
+
+## 5. Reconciled P0 and next actual defects
+
+Mathematical finite no-backtracking transfer and full-degree character
+identity written; native source and independent arithmetic controls
+present. Remaining exact acceptance gates:
+1. native Rust compile/test, Agda kernel checks of this and all prior
+   Sudoku modules; no local compiler or CI used.
+2. actual finite-map recurrence/last-use schedule and parity-orthogonality
+   proof lowering, native/wire correspondence; direct character proof
+   wire and full multiple-witness character consumer remain separate.
+3. verify native transfer/cache/certificate tamper controls and byte
+   replay. Current JS probes do not verify Rust or Agda or native cache.
+4. General dynamic boundary words beyond order3; costed sparse
+   join/segment factorization; incremental affected factor and join
+   updates instead of whole-band recompilation on miss. Shared #89
+   resource meter and #1576 character compiler only after source
+   convergence; charge allocations, cache comparisons, table cloning,
+   support OR, failed attempts, proof encoding/decoding and replay.
+5. Run real external comparator suite with equal consumer (count-to-two,
+   one witness, all support), wall time and peak bytes. No speed or
+   polynomial claim. Fixed layer width is the explicit mathematical
+   resource, not erased by calling the operation a convolution.
+6. Generalized Boolean C1/C2 cost remains separate #1548: neither
+   exact character identity nor exact transfer implies uniform
+   polynomial acquisition. Work bounds O(sum_j width_j * |D_j|)
+   for sparse factor transitions plus joins, support payload and
+   witness storage; O(2^r * (terms + cells)) signed character arithmetic,
+   with exact integer bit costs. Bounded refusal explicit.
+
+Prior art: Dechter, Bucket Elimination (1999), DOI
+10.1016/S0004-3702(99)00059-4; Kawahara/Inoue/Iwashita/Minato,
+Frontier-Based Search (2017), DOI 10.1587/transfun.E100.A.1773;
+Kimmig/Van den Broeck/De Raedt, Algebraic Model Counting (2017),
+https://arxiv.org/abs/1211.4475. Classical dynamic programming,
+squarefree polynomial/finite group characters and semiring
+model counting are prior art. DASHI/Johl Brown for this six-coordinate
+geometry, same-source degree-saturation correction, consumer-relative
+support and incremental retained boundary integration.
