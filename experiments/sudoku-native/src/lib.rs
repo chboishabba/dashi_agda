@@ -11,7 +11,7 @@ pub mod certified;
 pub use certified::{solve_certified,solve_certified_banded,verify_proof,CertifiedReport};
 pub use certified::transfer::{solve_transfer,verify_transfer_support,TransferReport,TransferSession};
 pub use certified::character::{character_count,CharacterReport,CharacterWork};
-pub use certified::regional::{solve_regional,selected_box_coefficient,RegionalSession};
+pub use certified::regional::{solve_regional,solve_interface,selected_box_coefficient,RegionalSession};
 pub use spectral::{spectral_dimensions, spectral_energy, Spectrum};
 pub use hall::HallWork;
 

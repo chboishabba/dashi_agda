@@ -1,4 +1,7 @@
 # Non-backtracking squarefree transfer and direct parity character P0
+
+**Ownership correction (2026-12-08):** All Sudoku native work belongs in this DASHI formal-and-bridge lane, `experiments/sudoku-native` (package `dashi-sudoku`), not SensibLaw. SLR PR #88 is closed unmerged with zero changed files. Migration commit `15b9dfcf63ef387339fb5d29733e3fe98b8d3f33` preserved all 16 original blob hashes. Historical SLR references below are provenance only, not active dependencies. No sibling game-kernel or SLR integration is planned. No CI. Native and kernel acceptance remain open.
+
 2026-12-08 — controlling extension of SudokuWholeGeometryP0.md
 
 ## 1. Actual correction / whole cut
@@ -88,7 +91,7 @@ native code implements a local reference, not a duplicate generalized FFT.
 
 ## 3. Native implementation and proof wire
 
-SLR #88 certified/transfer.rs:
+DASHI Agda experiments/sudoku-native/src/certified/transfer.rs:
 - Fixed row-major sparse squarefree factor transfer, six u64 occupancy
   words and twelve u64 candidate support words, cap 50,000 states per
   layer, order 1..3. Reverse cell-order receiver recomputes keys/capped
@@ -260,10 +263,14 @@ enumeration completeness and fixed-point preservation simulation remain
 kernel acceptance obligations. Existing squarefree retirement and band
 boundary owners remain controlling. No generic inverse assumption.
 
-Native owner: SLR #88 certified/regional.rs, shared transfer kernel,
+Native owner: DASHI Agda experiments/sudoku-native/src/certified/regional.rs, shared transfer kernel,
 selected_box_coefficient, solve_regional, RegionalSession, DSCP tag 7,
 full-support receiver and sudoku-p0 runner. Native tests source-written;
 toolchains unavailable locally. All Rust/Agda acceptance, actual memory
 and runtime comparison, shared donor compiler/resource ledger integration,
 incremental changed-factor subproducts, generalized boundary words and
 uniform polynomial Boolean acquisition remain explicitly unpaid.
+
+## Interface-first continuation
+
+Acquire each box's necessary row and column signatures separately: each uncovered digit picks a row (column) with at least one live incident candidate, and each row (column) has capacity equal to its uncovered box cells. The total digit count equals the sum of capacities, so all capacity inequalities saturate. Every local cover projects to both axis relations. Exact line complement joins on each axis retain every projection of every global cover. Cross the remaining axis keys and use the already-proved direct joint-key inverse to reject non-live, colliding or incomplete interiors. Then apply the existing joint semijoin and final exact join. This is an outer projection followed by exact inverse, not an assumption that independent axis keys suffice. Reuse regional DSCP node and digit-first replay. Hard fixture independent coarse experiment: 4,069 axis transitions; 2,156 line checks; 11,340 candidate joint-key decodes; valid box keys 24/19/20/18/30/56/48/974/60. The count is not yet a runtime advantage: each decoder has its own cost. Native source written; complete independent campaign and native compilation still open at this commit.

@@ -1,5 +1,8 @@
 # DASHI Sudoku whole-geometry P0 — controlling reverse-solve cut (2026-12-08)
 
+**Ownership correction (2026-12-08):** All Sudoku native work belongs in this DASHI formal-and-bridge lane, `experiments/sudoku-native` (package `dashi-sudoku`), not SensibLaw. SLR PR #88 is closed unmerged with zero changed files. Migration commit `15b9dfcf63ef387339fb5d29733e3fe98b8d3f33` preserved all 16 original blob hashes. Historical SLR references below are provenance only, not active dependencies. No sibling game-kernel or SLR integration is planned. No CI. Native and kernel acceptance remain open.
+
+
 **New controlling extension:** [SudokuNonBacktrackingTransferP0.md](SudokuNonBacktrackingTransferP0.md). Fixed-layer squarefree transfer replaces interior completion enumeration, with exact all-support coefficient payload, reverse replay and retained band relations. Full-degree parity corrects the old XOR warning; rank-compressed direct character evaluation is a separate low-rank consumer. See new executed controls and explicit resource bounds.
 
 
@@ -22,7 +25,7 @@ ConsumerSufficient); ProjectionFibre (projection preimage, not native
 acquisition); IbrahimFiniteTraceCheckerWeldExact (explicit checked path
 and semantic receiver, not a parser correctness theorem).
 Existing original Sudoku #1583 owns incidence and contractions.
-SLR #88 owns authoritative Sudoku native engine. No duplicate engine
+DASHI Agda PR #1583 owns the standalone native Sudoku experimental engine. No duplicate engine
 in ITIR, dashiCORE or the game kernel.
 
 Sibling source audit, no branch merges:
@@ -49,8 +52,7 @@ Sibling source audit, no branch merges:
   key and resource caps, counts.rs persistent dictionary. These are
   sibling-only, not yet shared dependencies. #1584 is formal game
   counterpart. Once both converge, adapter should call sl-sudoku's
-  certified terminal; share allocation/graph ledger rather than
-  fork the Sudoku solver. No sibling write/merge made here.
+  certified terminal; reuse only domain-neutral concepts, never add a dependency on SensibLaw or fork the Sudoku solver. No sibling write/merge made here.
 
 ## 2. Exact whole geometry, not marginal approximation
 
@@ -99,7 +101,7 @@ it. This is the concrete coarse-solve-whole then fine weld.
 
 ## 3. Proof-producing complete terminal
 
-SLR #88 certified.rs and certified/band.rs source implement:
+DASHI Agda experiments/sudoku-native/src/certified.rs and certified/band.rs source implement:
 - original topology, explicit inverse incidence check, independent
   clue-root and receiver selection reconstruction;
 - branch on an uncovered constraint, all live incident candidates form
@@ -155,7 +157,7 @@ Every feasible nonnegative y gives w'^T b=w'^T A_R y<=0, contradiction.
 Conversely a strict Farkas witness gives a simplex bound since all
 a_i<=0. A_R y=b,y>=0 already bounds every y_i<=1 via its cell fibre.
 This is literal same-source LP/Farkas normalization, no new duality.
-SLR conditional::literal_farkas and verify_farkas implement signed
+Native Sudoku conditional::literal_farkas and verify_farkas implement signed
 i128 checked receiver; replays original conditional trace first.
 Pinned #1561 InfeasibleCertificate uses opposite sign and inequalities;
 adapter: split equality A_R y=b into +/- inequalities and choose
@@ -273,8 +275,8 @@ coefficient bounds and costs. Sparse incremental marginal row updates
 remain optional acceleration, not a new terminal theorem.
 
 P0.5 run acceptance: cargo test --offline --release --manifest-path
-crates/sl-sudoku/Cargo.toml; cargo run --offline --release --manifest-path
-crates/sl-sudoku/Cargo.toml --bin sudoku-p0 -- 3; Agda exact module checks
+experiments/sudoku-native/Cargo.toml; cargo run --offline --release --manifest-path
+experiments/sudoku-native/Cargo.toml --bin sudoku-p0 -- 3; Agda exact module checks
 including SudokuBandBoundaryJoin and prior receivers. No CI, bounded
 90s per local child/checkpoint. Toolchains absent here, no ask to run
 before source prep; compiler errors must be repaired from actual output.

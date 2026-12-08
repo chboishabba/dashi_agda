@@ -31,6 +31,7 @@ pub struct Work {
     pub transfer_cache_slots:u64,pub transfer_cache_hits:u64,pub transfer_cache_misses:u64,pub transfer_cache_evictions:u64,
     pub regional_box_keys:u64,pub regional_line_checks:u64,pub regional_filter_slots:u64,pub regional_removed:u64,pub regional_passes:u64,pub regional_products:u64,
     pub regional_cache_slots:u64,pub regional_cache_hits:u64,pub regional_cache_misses:u64,pub regional_cache_evictions:u64,pub regional_inverse_slots:u64,
+    pub interface_transitions:u64,pub interface_keys:u64,pub interface_removed:u64,pub interface_decode_attempts:u64,
     pub conditional:super::conditional::ConditionalWork,
 }
 #[derive(Debug,Clone,PartialEq,Eq)]

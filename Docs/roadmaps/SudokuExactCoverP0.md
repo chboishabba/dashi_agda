@@ -1,5 +1,8 @@
 # DASHI Sudoku exact-cover P0
 
+**Ownership correction (2026-12-08):** All Sudoku native work belongs in this DASHI formal-and-bridge lane, `experiments/sudoku-native` (package `dashi-sudoku`), not SensibLaw. SLR PR #88 is closed unmerged with zero changed files. Migration commit `15b9dfcf63ef387339fb5d29733e3fe98b8d3f33` preserved all 16 original blob hashes. Historical SLR references below are provenance only, not active dependencies. No sibling game-kernel or SLR integration is planned. No CI. Native and kernel acceptance remain open.
+
+
 **Controlling superseding P0 (2026-12-08):** [SudokuWholeGeometryP0.md](SudokuWholeGeometryP0.md). Exact joint band-boundary join, capped-count proof DAG, all-support reopening, real LP normalization and independently executed byte-matched controls now control the remaining work. Historical tables below are retained as history, not the current frontier.
 
 
