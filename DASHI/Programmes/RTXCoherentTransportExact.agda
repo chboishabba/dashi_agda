@@ -190,3 +190,93 @@ module RegionalPhase where
     ≡ kx *q (kx *q ex +q ky *q ey +q kz *q ez) -
       (kx *q kx +q ky *q ky +q kz *q kz) *q ex
   doubleCrossX kx ky kz ex ey ez = solve-∀
+
+
+-- Arbitrary-degree affine moment translation, on rational coefficients.
+-- This is the finite Horner/binomial recurrence implemented by the native
+-- radix source; see RecursiveRadixHypervoxel for the address owner and
+-- BishopExponentialBinomialCoefficientExact for the existing binomial
+-- coefficient route. No claim of a machine-real rounding theorem.
+module MomentTranslation where
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+  open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  eval : List ℚ → ℚ → ℚ
+  eval [] x = 0ℚ
+  eval (c ∷ cs) x = c +q x *q eval cs x
+
+  scaleCoeffs : ℚ → List ℚ → List ℚ
+  scaleCoeffs a [] = []
+  scaleCoeffs a (c ∷ cs) = a *q c ∷ scaleCoeffs a cs
+
+  addCoeffs : List ℚ → List ℚ → List ℚ
+  addCoeffs [] ys = ys
+  addCoeffs (c ∷ cs) [] = c ∷ cs
+  addCoeffs (c ∷ cs) (d ∷ ds) = (c +q d) ∷ addCoeffs cs ds
+
+  addZeroLeft : ∀ (v : ℚ) → v ≡ 0ℚ +q v
+  addZeroLeft v = solve-∀
+
+  addZeroRight : ∀ (v : ℚ) → v ≡ v +q 0ℚ
+  addZeroRight v = solve-∀
+
+  scaleZero : ∀ (a : ℚ) → 0ℚ ≡ a *q 0ℚ
+  scaleZero a = solve-∀
+
+  scaleStep : ∀ (a c x v : ℚ) →
+    a *q c +q x *q (a *q v) ≡ a *q (c +q x *q v)
+  scaleStep a c x v = solve-∀
+
+  addStep : ∀ (c d x u v : ℚ) →
+    (c +q d) +q x *q (u +q v) ≡ (c +q x *q u) +q (d +q x *q v)
+  addStep c d x u v = solve-∀
+
+  evalScale : ∀ a cs x → eval (scaleCoeffs a cs) x ≡ a *q eval cs x
+  evalScale a [] x = scaleZero a
+  evalScale a (c ∷ cs) x rewrite evalScale a cs x =
+    scaleStep a c x (eval cs x)
+
+  evalAdd : ∀ cs ds x → eval (addCoeffs cs ds) x ≡ eval cs x +q eval ds x
+  evalAdd [] ds x = addZeroLeft (eval ds x)
+  evalAdd (c ∷ cs) [] x = addZeroRight (eval (c ∷ cs) x)
+  evalAdd (c ∷ cs) (d ∷ ds) x rewrite evalAdd cs ds x =
+    addStep c d x (eval cs x) (eval ds x)
+
+  affineTimes : ℚ → ℚ → List ℚ → List ℚ
+  affineTimes a b cs = addCoeffs (scaleCoeffs a cs) (0ℚ ∷ scaleCoeffs b cs)
+
+  affineStep : ∀ (a b x v : ℚ) →
+    a *q v +q (0ℚ +q x *q (b *q v)) ≡ (a +q b *q x) *q v
+  affineStep a b x v = solve-∀
+
+  evalAffine : ∀ a b cs x →
+    eval (affineTimes a b cs) x ≡ (a +q b *q x) *q eval cs x
+  evalAffine a b cs x
+    rewrite evalAdd (scaleCoeffs a cs) (0ℚ ∷ scaleCoeffs b cs) x
+          | evalScale a cs x | evalScale b cs x =
+    affineStep a b x (eval cs x)
+
+  coeffs : ℚ → ℚ → Nat → List ℚ
+  coeffs a b zero = 1ℚ ∷ []
+  coeffs a b (suc n) = affineTimes a b (coeffs a b n)
+
+  powerQ : ℚ → Nat → ℚ
+  powerQ x zero = 1ℚ
+  powerQ x (suc n) = x *q powerQ x n
+
+  evalOne : ∀ (x : ℚ) → 1ℚ +q x *q 0ℚ ≡ 1ℚ
+  evalOne x = solve-∀
+
+  coeffsExact : ∀ a b n x → eval (coeffs a b n) x ≡ powerQ (a +q b *q x) n
+  coeffsExact a b zero x = evalOne x
+  coeffsExact a b (suc n) x =
+    trans (evalAffine a b (coeffs a b n) x)
+      (cong ((a +q b *q x) *q_) (coeffsExact a b n x))
+
+-- An arbitrary retained linear coordinate accepts a source defect locally.
+-- This specializes the earlier linear operator defect to a fixed transfer.
+momentSourceEdit : ∀ (f : Linear) x dx →
+  run f (waveAdd x dx) ≡ waveAdd (run f x) (run f dx)
+momentSourceEdit f x dx = preservesAdd f x dx
