@@ -109,3 +109,5 @@ import DASHI.Economics.AIAustraliaRegulatoryPolicyAcquisition20261012Exact
 import DASHI.Economics.AIMaxCutReconciliation20261012Exact
 import DASHI.Economics.AIEntanglementSourceWrittenChecks2026
 import DASHI.Economics.AIEntanglementEverything2026
+
+import DASHI.Economics.MaterialRepricingStrategicOptionality20261208Exact
