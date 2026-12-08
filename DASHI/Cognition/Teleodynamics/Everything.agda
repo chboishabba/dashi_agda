@@ -113,3 +113,6 @@ import DASHI.Cognition.Teleodynamics.E8RamifiedOrdinarySumExact
 import DASHI.Cognition.Teleodynamics.E8AmbientPleccativeReadbackExact
 
 import DASHI.Cognition.Teleodynamics.E8HigherRootPleccativeBlocksExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopHigherRootPhaseExact
+import DASHI.Cognition.Teleodynamics.E8BishopHigherRootBlockEvaluationExact
