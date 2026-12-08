@@ -95,5 +95,18 @@ function campaign(K,A,S,E){
  for(let mode of ["cycle","random"])for(let k of [16,32,64,96,128])for(let t=0;t<3;t++){let {n,F,plant}=fixture(k,130369+k*100+t,mode),Q=K.productiveSource(n,F,0n,new K.Work(100000000)),z=hyperTrade(K,n,Q,1000000,{audit:true}),a=A.fibreWalk(K,n,Q,1000000),s=S.signedOneAcquire(n,Q.F,{work:1000000}),e=E.exchange(K,n,Q,1000000),w=K.unitGeometrySolve(n,Q.F,1000000,"watched");ck(Q.defect===1&&K.valid(F,plant),"plant");for(let u of [z,a,e,w])if(u.status==="WITNESS")ck(K.valid(F,BigInt(u.witness)),"original");if(s.status==="WITNESS")ck(F.every(c=>c.some(l=>s.model[Math.abs(l)-1]===Number(l>0))),"modular");rows.push({mode,k,t,n,F,plant:String(plant),trade:z,fibre:{status:a.status,work:a.work},matching:{status:e.status,work:e.work},modular:{status:s.status,work:s.work},watched:{status:w.status,work:w.work}})}
  return {small,smallWitness,points,rows}
 }
-module.exports={hyperTrade,fixture,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(...["check_pnp_mixed_source_certificate_20261129.js","check_pnp_conservation_fibre_walk_20261208.js","check_pnp_signed_one_conservation_20261208.js","check_pnp_overlapping_matching_exchange_20261208.js"].map(n=>require('./'+n))),null,2));
+function jointCampaign(K,indexed=false){
+ let rows=[],small=0,smallWitness=0;
+ for(let mode of ["cycle","random"])for(let k of [3,4])for(let t=0;t<8;t++){let {n,F}=fixture(k,130369+k*100+t,mode),Q=K.productiveSource(n,F,0n,new K.Work(10000000)),z=hyperTrade(K,n,Q,1000000,{joint:true,indexed,audit:true});if(z.status==="WITNESS"){if(!K.valid(F,BigInt(z.witness)))throw Error("small");smallWitness++}small++}
+ for(let mode of ["cycle","random"])for(let k of [16,32,64,96,128])for(let t=0;t<3;t++){let {n,F}=fixture(k,130369+k*100+t,mode),Q=K.productiveSource(n,F,0n,new K.Work(100000000)),z=hyperTrade(K,n,Q,1000000,{joint:true,indexed,audit:true});if(z.status==="WITNESS"&&!K.valid(F,BigInt(z.witness)))throw Error("joint witness");rows.push({mode,k,t,n,result:z})}
+ return {small,smallWitness,rows}
+}
+function intervalCampaign(K){
+ let seed=130987,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},cases=0,inhabited=0,witness=0,points=0,refused=0,rows=[];
+ for(let mode of ["cycle","random"])for(let k of [3,4])for(let t=0;t<12;t++){let {n,F,plant}=fixture(k,130987+k*100+t,mode),Q=K.productiveSource(n,F,0n,new K.Work(10000000)),all=(1n<<BigInt(n))-1n,A=0n,S=all;for(let v=2;v<=n;v++){let b=1n<<BigInt(v-1);if(rnd(8)===0){if(plant&b)A|=b;else S^=b}}if(t%4===0){let b=1n<<BigInt(1+rnd(n-1));if(plant&b){A&=~b;S&=~b}else A|=b}
+ let exists=false;for(let y=0n;y<=all;y++){points++;if((y&A)===A&&(y&S)===y&&K.valid(F,y))exists=true}
+ let z=hyperTrade(K,n,Q,1000000,{joint:true,indexed:true,audit:true,interval:{x:0n,A,S}});if(z.status==="WITNESS"){let y=BigInt(z.witness);if(!exists||!K.valid(F,y)||(y&A)!==A||(y&S)!==y)throw Error("interval");witness++}else refused++;inhabited+=Number(exists);cases++;rows.push({mode,k,t,n,A:String(A),S:String(S),exists,result:z})
+ }return {cases,inhabited,witness,points,refused,rows}
+}
+module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign};
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
