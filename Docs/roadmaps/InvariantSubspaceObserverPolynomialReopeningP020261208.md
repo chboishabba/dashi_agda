@@ -29,3 +29,7 @@ Executed using exact integer/rational arithmetic in the available container: all
 - P0.7 ternary/E8 actual single-generator tower multiplier, reach, split: open; no assertion of equivalence.
 - P0.8 native Rust finite Krylov/conditioning and certificate replay: open, locate appropriate SLR owner before coding. No product Python path.
 - P0.9 independent local Lean/Agda and Rust acceptance: open; no CI.
+
+## Portfolio pass 22 companion — canonical consumer and returning memory
+
+Native source df60d2be uses actual SingleOperator polynomial syntax plus canonical ReopenableConsumerInterventionKernelExact.Intertwiner; a linear map intertwining one generator intertwines all polynomials, converse from degree one, and supplies actual ConsumerDescent. For orthogonal P and contraction T, projected power error <= binom(k,2)||QTP||||PTQ||; exact memory K_j=C D^j B. All retained powers agree iff memory vanishes; finite h residual test j<h by Cayley-Hamilton, and rank of block Hankel is exact minimal linear returning-memory dimension. These classical operator and realization identities have a written mathematical proof, with 756 exact finite power and 766 overlapping finite memory/rank controls, not native analytic proof or external ISP replay. Infinite Reach/Split, persistence, coefficient and physical source budgets remain separate. [Proof and receipts](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
