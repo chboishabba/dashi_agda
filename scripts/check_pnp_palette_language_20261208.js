@@ -65,6 +65,35 @@ function languageGadget(allow){
  return two?{kind:"neq",pattern:two.slice(),existential:false}:{kind:"neq",pattern:allow[0].slice(),existential:true}
 }
 
+function compilePalette(n,input,B){
+ const ck=(a,s)=>{if(!a)throw Error(s)},canon=x=>{B.pay(1+x.length);const names=[];return x.map(a=>{let i=names.indexOf(a);if(i<0){i=names.length;names.push(a)}return i}).join("")},F=[];
+ const lit=(i,a)=>3*i+a+1;
+ B.pay(1+n+input.length);
+ for(let i=0;i<n;i++){B.pay(10);F.push([lit(i,0),lit(i,1),lit(i,2)]);for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)F.push([-lit(i,a),-lit(i,b)])}
+ for(const f of input){const k=f.scope.length;ck(k<=6&&new Set(f.scope).size===k&&f.scope.every(i=>Number.isInteger(i)&&i>=0&&i<n),"scope");const A=new Set(f.allow.map(canon));
+  for(let t=0;t<3**k;t++){B.pay(1+k);let x=Array.from({length:k},(_,i)=>Math.floor(t/3**i)%3);if(!A.has(canon(x))){B.pay(1+k);F.push(x.map((a,j)=>-lit(f.scope[j],a)))}}
+ }
+ return {n:3*n,F}
+}
+function palettePortfolio(n,input,caps,M,O,Orbit){
+ let q=paletteAcquire(n,input,caps,M,O);if(q.status!=="UNKNOWN")return {...q,route:"anchor"};
+ const cap=caps.work??3e7,mem=caps.cells??5e6;let a=Orbit.orbitAcquire(n,input,{...caps,work:cap-q.work,cells:mem-q.cells});
+ let work=q.work+a.work,cells=q.cells+a.cells;if(a.status!=="UNKNOWN")return {...a,work,cells,route:"orbit"};
+ const B=new M.Work(cap-work);try{
+  if(input.some(f=>f.scope.length>6))return {status:"UNKNOWN",work,cells,reason:"CNF arity"};
+  // Inventory ceiling before allocation; original M cells are not measured.
+  const estimate=1+12*n+input.reduce((s,f)=>s+(1+f.scope.length)*3**f.scope.length,0);
+  if(estimate>mem-cells)return {status:"UNKNOWN",work,cells,reason:"CNF inventory"};
+  const S=compilePalette(n,input,B);cells+=estimate;
+  const p=M.frontierLRUPSolve(S.n,S.F,B.left);B.pay(p.work);
+  if(p.status==="UNKNOWN")return {status:"UNKNOWN",work:cap-B.left,cells}; // replaced below
+  if(p.status==="EMPTY")return {status:"EMPTY",work:cap-B.left,cells,route:"original-LRUP",steps:p.steps.length};
+  const x=BigInt(p.witness),colour=Array.from({length:n},(_,i)=>[0,1,2].find(a=>Boolean(x&(1n<<BigInt(3*i+a)))));
+  const canon=x=>{B.pay(1+x.length);let names=[...new Set(x)];return x.map(a=>names.indexOf(a)).join("")};
+  B.pay(n+1);if(!colour.every(a=>a!==undefined)||!input.every(f=>{let z=canon(f.scope.map(i=>colour[i]));return f.allow.some(a=>canon(a)===z)}))throw Error("original factor replay");
+  return {status:"WITNESS",work:cap-B.left,cells,route:"original-LRUP",colour};
+ }catch(e){if(e.constructor.name==="Refusal")return {status:"UNKNOWN",work:cap-B.left,cells,reason:"budget"};throw e}
+}
 function campaign(M,O,Old){
  const ck=(b,s)=>{if(!b)throw Error(s)},caps={work:3e7,cells:5e6},R=[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,1,2]],key=x=>{let a=[...new Set(x)];return x.map(v=>a.indexOf(v)).join("")};
  let masks=0,hard=0,constant=0,empty=0,graphChecks=0,random=0,admitted=0,refused=0,points=0;
@@ -74,6 +103,9 @@ function campaign(M,O,Old){
  for(let n=1;n<=5;n++){let E=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)E.push([u,v]);for(let m=0;m<2**E.length;m++){let F=E.filter((_,j)=>m>>j&1),yes=false;for(let t=0;t<3**n;t++){let a=Array.from({length:n},(_,i)=>Math.floor(t/3**i)%3);points++;if(F.every(([u,v])=>a[u]!==a[v]))yes=true}let q=paletteGraph(n,F,caps,M,O);if(q.status!=="UNKNOWN"){ck(q.status===(yes?"WITNESS":"EMPTY"),"graph");admitted++}else refused++;graphChecks++}}
  let seed=369112,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
  for(let t=0;t<300;t++){let n=3+rnd(5),F=[];for(let j=0;j<1+rnd(10);j++){let S=new Set();while(S.size<3)S.add(rnd(n));let m=rnd(32);F.push({scope:[...S],allow:R.filter((_,i)=>m>>i&1)})}let yes=false;for(let k=0;k<3**n;k++){let a=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);points++;if(F.every(f=>f.allow.some(x=>x.join("")===key(f.scope.map(i=>a[i])))))yes=true}let q=paletteAcquire(n,F,caps,M,O);if(q.status!=="UNKNOWN"){ck(q.status===(yes?"WITNESS":"EMPTY"),"invariant factors");admitted++}else refused++;random++}
+ let portfolio={anchor:0,orbit:0,"original-LRUP":0,UNKNOWN:0};for(let n=1;n<=5;n++){let E=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)E.push([u,v]);for(let m=0;m<2**E.length;m++){let A=E.filter((_,i)=>m>>i&1),F=A.map(scope=>({scope,allow:[[0,1]]}));let yes=false;for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);if(A.every(([u,v])=>x[u]!==x[v]))yes=true}let q=palettePortfolio(n,F,{...caps,width:0},M,O,Old);if(q.status!=="UNKNOWN"){ck(q.status===(yes?"WITNESS":"EMPTY"),"portfolio");portfolio[q.route]++}else portfolio.UNKNOWN++}}
+ // A source whose original exact CNF fallback decides at least one case;
+ // all five factors are actual graph edges or fixed masks.
  let family=[];
  for(let k of [4,16,32,64]){const n=2*k+1,E=[];for(let i=1;i<n;i++)E.push([0,i]);for(let u=1;u<=k;u++)for(let v=k+1;v<n;v++)E.push([u,v]);
   let p=paletteGraph(n,E,caps,M,O),q=Old.graphOrbit(n,E,{...caps,width:3},O);ck(p.status==="WITNESS"&&q.status==="UNKNOWN","wide apex bipartite");
@@ -83,7 +115,7 @@ function campaign(M,O,Old){
  // any refusal is UNKNOWN, never a global negative.
  const no=paletteGraph(3,[[0,1],[0,2],[1,2]],caps,M,O);ck(no.status==="WITNESS","triangle");
  ck(paletteAcquire(1,[],{...caps,work:0},M,O).status==="UNKNOWN","budget");
- return {masks,hard,constant,empty,graphChecks,random,admitted,refused,points,family}
+ return {masks,hard,constant,empty,graphChecks,random,admitted,refused,points,portfolio,family}
 }
-module.exports={paletteAcquire,paletteGraph,languageGadget,campaign};
+module.exports={paletteAcquire,paletteGraph,languageGadget,compilePalette,palettePortfolio,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js'),require('./check_pnp_kernel_overlap_20261208.js'),require('./check_pnp_pants_orbit_elimination_20261208.js')),null,2));
