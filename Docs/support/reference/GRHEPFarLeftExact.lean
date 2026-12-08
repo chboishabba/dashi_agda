@@ -131,5 +131,232 @@ theorem reflected_L_nonreal {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
   simp [Complex.div_ofNat_im] at he
   exact ht (by linarith)
 
+
+-- The existing ordinary Theorem29 proof uses the literal exponential
+-- cotangent estimate. No new analytic actor or bound hypothesis.
+private theorem cot_norm_pos_im {z : ℂ} (hy : 0 < z.im) :
+    ‖Complex.cot z‖ ≤ 1 + 1/z.im := by
+  let A := Complex.exp (-z*I)
+  let B := Complex.exp (z*I)
+  let a := Real.exp z.im
+  let b := Real.exp (-z.im)
+  have ha : 0<a := Real.exp_pos _
+  have hb : 0<b := Real.exp_pos _
+  have hA : ‖A‖=a := by
+    simp [A,a,Complex.norm_exp_mul_I]
+  have hB : ‖B‖=b := by
+    simp [B,b,Complex.norm_exp_mul_I]
+  have hba : b<a := Real.exp_lt_exp.mpr (by linarith)
+  have hcos : 2*‖Complex.cos z‖ ≤ a+b := by
+    have h := norm_add_le B A
+    rw [← Complex.two_cos z, norm_mul, Complex.norm_two, hB,hA] at h
+    linarith
+  have hsin : a-b ≤ 2*‖Complex.sin z‖ := by
+    have h := norm_add_le (A-B) B
+    rw [sub_add_cancel,hA,hB] at h
+    have he : 2*‖Complex.sin z‖ = ‖A-B‖ := by
+      calc
+        _ = ‖(2:ℂ)*Complex.sin z‖ := by rw [norm_mul,Complex.norm_two]
+        _ = ‖(A-B)*I‖ := by rw [Complex.two_sin]; rfl
+        _ = _ := by simp [norm_mul]
+    linarith
+  have hs : 0<‖Complex.sin z‖ := by linarith
+  have hAB : b*Real.exp (2*z.im)=a := by
+    dsimp [a,b]
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hgap : 2*z.im*b ≤ a-b := by
+    have h := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (2*z.im)) hb.le
+    rw [hAB] at h
+    nlinarith
+  have hfactor : 0≤1+1/z.im := by positivity
+  have hratio : a+b ≤ (1+1/z.im)*(a-b) := by
+    have h : 2*b ≤ (a-b)/z.im := (le_div_iff₀ hy).2 (by nlinarith [hgap])
+    calc
+      a+b = (a-b)+2*b := by ring
+      _ ≤ (a-b)+(a-b)/z.im := add_le_add_left h _
+      _ = _ := by ring
+  rw [Complex.cot_eq_cos_div_sin,norm_div]
+  apply (div_le_iff₀ hs).2
+  have h := mul_le_mul_of_nonneg_left hsin hfactor
+  nlinarith [hcos,hratio,h]
+
+theorem cot_norm_height {z : ℂ} (hy : z.im ≠ 0) :
+    ‖Complex.cot z‖ ≤ 1+1/|z.im| := by
+  rcases lt_or_gt_of_ne hy with h | h
+  · have hn : 0<(-z).im := by simp; linarith
+    have H := cot_norm_pos_im hn
+    rw [Complex.cot_eq_cos_div_sin,Complex.cos_neg,Complex.sin_neg,
+      norm_div,norm_neg] at H
+    rw [Complex.cot_eq_cos_div_sin,norm_div,abs_of_neg h]
+    simpa using H
+  · simpa [abs_of_pos h] using cot_norm_pos_im h
+
+-- On the quarter-integer edge the two trigonometric norms coincide.
+-- The hypothesis is the literal doubled real phase, not a zero-free
+-- contour premise. The result holds even at height zero.
+theorem cot_norm_quarter {z : ℂ} (hphase : Real.cos (2*z.re)=0) :
+    ‖Complex.cot z‖ = 1 := by
+  have hp := Real.cos_two_mul' z.re
+  rw [hphase] at hp
+  have htrig := Real.sin_sq_add_cos_sq z.re
+  have hS : Real.sin z.re ^ 2 = 1/2 := by linarith
+  have hC : Real.cos z.re ^ 2 = 1/2 := by linarith
+  have hs : ‖Complex.sin z‖^2 =
+      (Real.sin z.re*Real.cosh z.im)^2+
+      (Real.cos z.re*Real.sinh z.im)^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply,Complex.sin_eq]
+    simp [← Complex.ofReal_sin,← Complex.ofReal_cos,
+      ← Complex.ofReal_sinh,← Complex.ofReal_cosh,Complex.mul_re,
+      Complex.mul_im]
+  have hc : ‖Complex.cos z‖^2 =
+      (Real.cos z.re*Real.cosh z.im)^2+
+      (Real.sin z.re*Real.sinh z.im)^2 := by
+    rw [Complex.sq_norm,Complex.normSq_apply,Complex.cos_eq]
+    simp [← Complex.ofReal_sin,← Complex.ofReal_cos,
+      ← Complex.ofReal_sinh,← Complex.ofReal_cosh,Complex.mul_re,
+      Complex.mul_im,neg_sq]
+  rw [mul_pow,mul_pow,hS,hC] at hs
+  rw [mul_pow,mul_pow,hS,hC] at hc
+  have hh := Real.cosh_sq_sub_sinh_sq z.im
+  have hn : 0<‖Complex.sin z‖ := by
+    have h := norm_nonneg (Complex.sin z)
+    nlinarith [sq_nonneg (Real.sinh z.im)]
+  have he : ‖Complex.cos z‖ = ‖Complex.sin z‖ := by
+    nlinarith [norm_nonneg (Complex.cos z),norm_nonneg (Complex.sin z)]
+  rw [Complex.cot_eq_cos_div_sin,norm_div,he,div_self (ne_of_gt hn)]
+
+theorem cot_norm_pi_height {w : ℂ} (hw : w.im≠0) :
+    ‖Complex.cot ((Real.pi:ℂ)*w)‖ ≤ 1+1/(Real.pi*|w.im|) := by
+  have hi : ((Real.pi:ℂ)*w).im=Real.pi*w.im := by simp [Complex.mul_im]
+  have hne : ((Real.pi:ℂ)*w).im≠0 := by
+    rw [hi]; exact mul_ne_zero Real.pi_ne_zero hw
+  simpa [hi,abs_mul,abs_of_pos Real.pi_pos] using cot_norm_height hne
+
+-- Actual left contour address, with the original natural parity.
+theorem cot_norm_left_edge (n κ : ℕ) (t : ℝ) :
+    ‖Complex.cot ((Real.pi:ℂ)*(((-(n:ℂ)-1/2+(t:ℂ)*I)+(κ:ℂ))/2))‖ = 1 := by
+  apply cot_norm_quarter
+  have he : 2*((Real.pi:ℂ)*(((-(n:ℂ)-1/2+(t:ℂ)*I)+(κ:ℂ))/2)).re =
+      -(Real.pi/2)+(((κ:ℤ)-(n:ℤ)):ℝ)*Real.pi := by
+    simp [Complex.mul_re,Complex.div_ofNat_re]
+    ring
+  rw [he,Real.cos_add_int_mul_pi,Real.cos_neg,Real.cos_pi_div_two,mul_zero]
+
+private theorem log_norm_right {z : ℂ} (hz : 0<z.re) (hn : 1≤‖z‖) :
+    ‖Complex.log z‖ ≤ Real.log ‖z‖+Real.pi/2 := by
+  have ha := Complex.abs_arg_le_pi_div_two_iff.mpr hz.le
+  have hlog := Real.log_nonneg hn
+  calc
+    _ ≤ |(Complex.log z).re|+|(Complex.log z).im| :=
+      Complex.norm_le_abs_re_add_abs_im _
+    _ ≤ _ := by rw [Complex.log_re,Complex.log_im,abs_of_nonneg hlog]; linarith
+
+private theorem digamma_norm_height {z : ℂ} (hz : 0<z.re)
+    (hn : 1≤‖z‖) (ht : 0<|z.im|) :
+    ‖Complex.digamma z‖ ≤ Real.log ‖z‖+Real.pi/2+Real.pi/(2*|z.im|) := by
+  have h := norm_add_le (Complex.digamma z-Complex.log z) (Complex.log z)
+  rw [sub_add_cancel] at h
+  linarith [digamma_log_height_sharp hz ht,log_norm_right hz hn]
+
+-- Direct actual reflected logarithmic derivative, before the final
+-- scalar comparison with the original Lemma26 constants.
+theorem reflected_norm_height {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hq : 1<q) (hp : χ.IsPrimitive) {s : ℂ} (hs : s.re < -1)
+    (ht : 2 < |s.im|) :
+    let w := (s+(parity χ:ℂ))/2
+    let z := (1-s+(parity χ:ℂ))/2
+    ‖logDeriv χ.LFunction s‖ ≤
+      |Real.log q-Real.log Real.pi|+
+      (Real.log ‖1-w‖+Real.log ‖z‖)/2+
+      1+Real.pi+(Real.pi+1)/|s.im| := by
+  dsimp
+  let w := (s+(parity χ:ℂ))/2
+  let z := (1-s+(parity χ:ℂ))/2
+  have hpar : 0≤(parity χ:ℝ) := Nat.cast_nonneg _
+  have hpar1 : (parity χ:ℝ)≤1 := by
+    exact_mod_cast parity_le_one' χ
+  have hwre : 0<(1-w).re := by
+    simp [w,Complex.div_ofNat_re]; linarith
+  have hzre : 0<z.re := by
+    simp [z,Complex.div_ofNat_re]; linarith
+  have hwi : w.im=s.im/2 := by simp [w,Complex.div_ofNat_im]
+  have hzi : z.im= -s.im/2 := by simp [z,Complex.div_ofNat_im]
+  have hwa : |(1-w).im|=|s.im|/2 := by
+    simp [hwi,abs_div]
+  have hza : |z.im|=|s.im|/2 := by rw [hzi,abs_div,abs_neg]; norm_num
+  have hwN : 1≤‖1-w‖ := by
+    have h := Complex.abs_im_le_norm (1-w)
+    rw [hwa] at h; linarith
+  have hzN : 1≤‖z‖ := by
+    have h := Complex.abs_im_le_norm z
+    rw [hza] at h; linarith
+  have hwp := digamma_norm_height hwre hwN (by rw [hwa]; linarith)
+  have hzp := digamma_norm_height hzre hzN (by rw [hza]; linarith)
+  rw [hwa] at hwp
+  rw [hza] at hzp
+  have ht0 : 0<|s.im| := by linarith
+  have hs0 : s.im≠0 := abs_pos.mp ht0
+  have hw0 : w.im≠0 := by rw [hwi]; exact div_ne_zero hs0 (by norm_num)
+  have hcot := cot_norm_pi_height hw0
+  rw [hwi,abs_div,abs_of_pos (by norm_num : (0:ℝ)<2)] at hcot
+  have hni : χ⁻¹≠1 := by simpa using ne_one_of_primitive hq hp
+  have hr := logDeriv_sharp_right χ⁻¹ hni (c:=1-s.re) (by linarith) (-s.im)
+  have he : ((1-s.re:ℝ):ℂ)+((-s.im:ℝ):ℂ)*I = 1-s := by
+    apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
+  rw [he] at hr
+  have hr1 : ‖logDeriv χ⁻¹.LFunction (1-s)‖ ≤ 1 := by
+    apply hr.trans
+    have hh : 0<1-s.re-1 := by linarith
+    apply (div_le_iff₀ hh).2
+    linarith
+  have href := reflected_L_nonreal χ hq hp (s:=s) (by linarith) hs0
+  change logDeriv χ.LFunction s =
+      -logDeriv χ⁻¹.LFunction (1-s)-(Real.log q:ℂ)+(Real.log Real.pi:ℂ)-
+      (Complex.digamma (1-w)+Complex.digamma z)/2+
+      (Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2 at href
+  have hscalar : ‖(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ))‖ =
+      |Real.log q-Real.log Real.pi| := by
+    rw [← Complex.ofReal_neg,← Complex.ofReal_add,Complex.norm_real]
+    rw [show -Real.log q+Real.log Real.pi = -(Real.log q-Real.log Real.pi) by ring,abs_neg]
+  have hD : ‖(Complex.digamma (1-w)+Complex.digamma z)/2‖ ≤
+      (‖Complex.digamma (1-w)‖+‖Complex.digamma z‖)/2 := by
+    rw [norm_div,Complex.norm_two]
+    exact div_le_div_of_nonneg_right (norm_add_le _ _) (by norm_num)
+  have hC : ‖(Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2‖ ≤
+      Real.pi/2+1/|s.im| := by
+    rw [norm_div,norm_mul,Complex.norm_real,abs_of_pos Real.pi_pos,Complex.norm_two]
+    have hh := mul_le_mul_of_nonneg_left hcot Real.pi_pos.le
+    apply (div_le_iff₀ (by norm_num : (0:ℝ)<2)).2
+    have heq : Real.pi*(1+1/(Real.pi*(|s.im|/2))) =
+        (Real.pi/2+1/|s.im|)*2 := by
+      field_simp [Real.pi_ne_zero,ne_of_gt ht0] <;> ring
+    linarith [heq]
+  have hW : Real.pi/(2*(|s.im|/2)) = Real.pi/|s.im| := by ring_nf
+  rw [hW] at hwp hzp
+  rw [href,show -logDeriv χ⁻¹.LFunction (1-s)-(Real.log q:ℂ)+(Real.log Real.pi:ℂ) =
+    -logDeriv χ⁻¹.LFunction (1-s)+(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ)) by ring]
+  have h1 := norm_add_le (-logDeriv χ⁻¹.LFunction (1-s))
+      (-(Real.log q:ℂ)+(Real.log Real.pi:ℂ))
+  rw [norm_neg,hscalar] at h1
+  have h2 := norm_sub_le
+      (-logDeriv χ⁻¹.LFunction (1-s)+(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ)))
+      ((Complex.digamma (1-w)+Complex.digamma z)/2)
+  have h3 := norm_add_le
+      (-logDeriv χ⁻¹.LFunction (1-s)+(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ))-
+        (Complex.digamma (1-w)+Complex.digamma z)/2)
+      ((Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2)
+  change ‖-logDeriv χ⁻¹.LFunction (1-s)+(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ))-
+      (Complex.digamma (1-w)+Complex.digamma z)/2+
+      (Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2‖ ≤ _
+  have heq : (Real.pi+1)/|s.im| = Real.pi/|s.im|+1/|s.im| := by ring
+  rw [heq]
+  linarith
+
+#print axioms cot_norm_height
+#print axioms cot_norm_left_edge
+#print axioms reflected_norm_height
+
 #print axioms reflected_L_logDeriv
 end Dashi.GRHEPFarLeftExact
