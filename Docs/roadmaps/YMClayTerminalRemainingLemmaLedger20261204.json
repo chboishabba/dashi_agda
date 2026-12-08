@@ -2297,5 +2297,24 @@
     "verification": "local exact symbolic/integer and numerical torus comparator, inspected diagram; Agda source-written pending kernel, analytic source hypotheses not independently accepted",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P83CollectiveHorizontalEnergy": {
+    "proof": "Docs/physics/YMClayTerminalCollectiveHorizontalEnergy20261208.md",
+    "status": "conditional",
+    "remaining": "actual direct transported marks and retained physical covariance"
+  },
+  "P84HorizontalLikelihood": {
+    "proof": "Docs/physics/YMClayTerminalHorizontalLikelihood20261208.md",
+    "formal": "DASHI/Physics/YangMills/BalabanHorizontalLikelihoodResponseExact.agda",
+    "regression": "scripts/check_ym_horizontal_likelihood.py",
+    "scriptBlob": "970b5fdb50241f6f8fdeb8d0e7117489bc6e20e8",
+    "exactChecks": 32000,
+    "numericalChecks": 280,
+    "status": "conditional",
+    "scope": "fixed-depth collective higher moments and normalized conditional likelihood shape response for original Casimir marks",
+    "remaining": "actual direct transported connected forcing, retained physical covariance, physical Gram and scale uniformity, common annular exclusion",
+    "verification": "finite local reference controls and visual inspection; analytic and kernel acceptance pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
