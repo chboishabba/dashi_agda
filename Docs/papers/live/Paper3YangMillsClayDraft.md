@@ -2133,3 +2133,32 @@ The preceding forest-family estimates also isolate the surviving spatial coheren
 The errors are superpolynomial at each fixed separated placement under the preceding polynomial calibration/forest hypotheses. The surviving component has simultaneous conditional losses bounded by \(m\delta_a\) times its squared norm. Fixed-word logarithmic padding and a suitable constant physical padding budget also permit \(\delta_a=O(\epsilon\log^2(1/\epsilon))\) with vanishing errors. This is an actual finite-law isolation of near-fixed spatial modes; it is not an identification with low physical energy. Strong convergence of \(P^L\) at fixed cutoff cannot be exchanged with the ordered physical limit. The nonzero physical decrement, when present, itself requires such slow response. The remaining signed spatial term still needs the actual common exponential in physical time; no new terminal is introduced.
 
 Exact local controls (committed script 29046aff, verified local Git blob 65e8808683b8428e7d96cb146a96fbcb312871e0): 1536 Q8 periodic gauge/translation checks and 512 full Z2 time-ladder histories over 64 temporal exteriors. In this finite fixture nonzero exterior covariance 8/819 cancels completely in the decrement; full and residual decrements both 8/9. These are not continuous four-dimensional Wilson integration or a Clay proof. No independent analytic or formal kernel acceptance. Both Clay flags remain false.
+
+
+### 9 December 2026 — P.408 positive full-slice polynomial transfer
+
+At finite cutoff, the existing local positive Wilson polynomial \(p_N(y)=\sum_{k=0}^N y^k/k!\), \(y=\beta(1+\operatorname{Re}\operatorname{tr}\rho(gh^{-1})/\dim\rho)\), also preserves transfer positivity. The argument is the real matrix-entry inner product of augmented unitary-representation features, followed by tensor powers with nonnegative coefficients. With the complete spatial weight \(V_N\), temporal link convolution \(C_N\), and exact site-gauge projection \(P\), the polynomial transfer is \(T_N=V_N^{1/2}PC_NPV_N^{1/2}\), positive and finite rank. All interacting spatial plaquettes are retained.
+
+For spatial plaquette and link counts \(P_s,E_s\), put
+\[
+e_N=\min(1,(2\beta)^{N+1}/(N+1)!),\qquad
+\eta=1-(1-e_N)^{P_s+E_s}.
+\]
+Pointwise comparison of the original and polynomial transfer kernels gives \(\|T-T_N\|\le\eta\|T\|\). Ordered eigenvalue monotonicity follows separately by min-max and the interchange of the two spatial multiplication/convolution factors; no Loewner monotonicity of the full weighted transfer is asserted. For \(\eta<1\), the normalized eigenvalue ratios satisfy
+\[
+(1-\eta)r_{j,N}\le r_j\le r_{j,N}+\eta,\qquad
+|r_j-r_{j,N}|\le\eta.
+\]
+This controls approximation error, not the interacting spectral margin.
+
+With \(T_N=L A L^*\), full spatial feature Gram \(G=L^*L\), and marked Gram \(G_F=L^*M_F L\), the literal periodic partition is \(\operatorname{tr}((AG)^m)\). The two-slice marked numerator is
+\[
+\operatorname{tr}\big(A G_F(AG)^{t-1}A G_H(AG)^{m-t-1}\big).
+\]
+Both closing arcs and the common normalization are retained. Extended temporal words require their actual marked transition blocks; they are not assumed to be single-slice marks. The signed difference is formed before normalization. This is a full interacting finite-law representation of the existing P.408 quantity, not a separate spectral criterion.
+
+Local exact verification: 8,592 assertions passed. Continuous SU(2) Haar integration on one interacting spatial square, with six periodic time slices, \(\beta=6\) and degree \(48\), gives the normalized adjacent-time plaquette decrement \(0.000751026894862\), with absolute original-square truncation radius at most \(4\cdot30\cdot12^{49}/49!\). This is a finite square result, not a four-dimensional computation or continuum scaling evidence. The original full four-dimensional feature Gram has not been contracted at this coupling. Two denominator-cleared ratio bounds were added to the existing Agda coherent-response owner; kernel acceptance is not claimed.
+
+The sole mathematical target remains the common positive physical exponential bound on the complete original noncontact decrement, not an auxiliary conditional or polynomial-transfer approximation bound. No new architecture or acceptance criterion. Both Clay flags remain false.
+
+[Full analytical proof](https://github.com/chboishabba/dashi_agda/blob/1e0db50f04887f8606d426e3b0764fff21a0f723/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md).
