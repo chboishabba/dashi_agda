@@ -167,3 +167,56 @@ Theorem 13 gives a zero-one law for thermal pressure: if the ordered limsup y(t)
 The revised immediate calculation is therefore the actual complete signed/positive normalized physical crossing on the original law, in particular d<=1/4098 suffices for psi<=1/4097 by -log(1-d)<=d/(1-d). This is an optional less demanding physical-scale route to the existing P.408 decrement; maintain the guarded signed cylinder estimate as the controlling P0 and do not infer scale-wise absolute forcing from the purity alone. The new preprint supplies a conditional downstream proof, not the nonperturbative crossover. No positive common physical exponent established. Both Clay flags false.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_physical_purity_overlap.py: 7255 exact assertions PASS, executed blob ca7e5d2e45db602d4bfb95be8811d3e4ff1200f7. Checks rational normalized pair overlap, purity, rank-one zero loss, actual conditional chi-square split and sufficient threshold on finite positive matrices. No continuous Wilson Haar run, independent complete analytical review, Agda/Lean kernel, CI, master change or merge.
+
+
+## 8 December 2026 — v4 actual signed purity flow: single-plaquette consumer and available anisotropic loss
+
+Entry #1557 2f85f6c5c1a0fd30254f4e2558bf797336c2fc7d; #1291 e637a9a2, #1567 ab54d65a, #1536 884f78d4, #1444 4091fb4d inspected metadata. Reuse the preceding v4.W1 all-rank swap defect, SlabSameH §§23–25 actual positive Wilson transfer and excitation response, and P.113 original thermal score identity. No duplicate receiver. Johl Brown / DASHI, ChatGPT-assisted; Wilson/Lüscher, trace differentiation, conditional expectation and BBLRSS v4 (doi:10.20944/preprints202611.1282.v4) retain attribution; separate JMD/meta-introspector/donor/reviewer provenance. This is a producer calculation on the original full signed defect, not another terminal. Correction to pasted report: sharp projective coefficient for positive 2x2 K is |sqrt(ad)-sqrt(bc)|/(sqrt(ad)+sqrt(bc)), as already correctly written in P.402. The larger |ad-bc|/(ad+bc) is not the sharp coefficient.
+
+### A. Actual relative evolution of the complete signed swap defect
+
+At fixed temporal normalized-real-trace coefficient b and finite spatial torus, let s be the spatial coefficient in the SAME normalized trace convention, B(x)=sum_(spatial plaquettes p) x_p(x), x_p=Re tr rho(U_p)/dim rho. The original gauge-projected transfer is K_s=exp(s B/2) K_0 exp(s B/2), up to scalar per-time-step conventions which cancel exactly below. B is gauge invariant and commutes with the gauge projector. At fixed T even >=4 use A_s=K_s^T, Z=Tr A_s, Z2=Tr A_s², pi_s(dx)=A_s(x,x)dm(x)/Z, delta_s=1-Z2/Z². Define the actual nonnegative squared signed Gram defect on two independent shorter tori,
+    W_s(x,y)=1-A_s(x,y)²/(A_s(x,x)A_s(y,y)),
+    0<=W_s<=1, E_(pi_s tensor pi_s) W_s=delta_s.
+Let nu_s^- be the probability measure W_s pi_s tensor pi_s /delta_s when delta_s>0. This is exactly the boundary diagonal density of the normalized exchange-odd operator (A_s tensor A_s restricted to antisymmetric states), on the ordered two-boundary reference: the factor 1/2 in its diagonal and the trace normalization cancel. It is not the pathwise original Gibbs distribution with an absolute microscopic swap cost. At finite b>0, if rank K_s>1 then delta_s>0, and multiplication by the bounded invertible exp(sB/2) preserves rank. If rank is one the defect remains zero on the entire finite s path.
+
+The literal trace product rule and cyclicity give
+    d_s log Z = T E_pi B,
+    d_s log Z2 = 2T E_pi_(2T) B,
+where pi_(2T) has density A_s²(x,x)/Z2. The two-copy odd trace numerator is Z² delta_s/2. Since K_s'= (BK_s+K_s B)/2, the doubled transfer derivative is the same anticommutator with Bsum=B(x)+B(y); it commutes with replica swap. Restrict to the odd space and differentiate the trace power exactly, obtaining
+    d_s log delta_s = T [ E_(nu_s^-) Bsum - 2 E_pi_s B ].             (v4.W3)
+Equivalently, without dividing by delta_s,
+    d_s delta_s = 2T (1-delta_s) [ E_pi_s B - E_pi_(2T) B ]
+                = T Cov_(pi_s tensor pi_s)(W_s,Bsum).
+The covariance identity follows directly by integrating A_s(x,y)² over y, giving (A_s²)(x,x); the subtraction by the actual normalized denominator is essential. No derivative of the Perron eigenvector, no estimates on individual characters or on a worst-case full spatial slice.
+
+Let w_s(x)=E_pi_s[W_s(x,Y)] in [0,1]. Its expectation is delta_s, and the marginal of nu_s^- is w_s(x) pi_s(dx)/delta_s. For any original spatial plaquette p, w_(s,p)(u)=E_pi_s[w_s(X)|x_p(X)=u] is the exact consumer-relative projection to its scalar normalized trace (or condition on the full actual plaquette holonomy in a common gauge-covariant frame; the scalar suffices here). By conditional expectation the contribution of p to the derivative is exactly
+    d_s delta_s = 2T sum_p Cov_pi_s(w_(s,p)(x_p),x_p).
+All spatial plaquettes in the periodic spatial CUBE are related by translations and spatial lattice rotations, including orientation reversal under real trace. Both pi_s and W_s are invariant under the common transformations, and the marginal w_s inherits this invariance. Thus with N_sp=3V and any one fixed original p,
+    d_s log delta_s = 2T N_sp [ E_(nu_s^-) x_p(X) - E_pi_s x_p ]
+                    = 2T N_sp Cov_pi_s(w_(s,p)(x_p),x_p)/delta_s.     (v4.W4)
+This is an exact SINGLE original plaquette score for the complete higher-rank signed defect. The conditional weight is determined by the full original thermal swap; it is not the unconditional one-plaquette law or independent-factor approximation. In particular any actual exact 369/Haar residual chart may be used to compute the conditional expectation while retaining its spectators. Spatial symmetry reduces the number of different scores, not the dimension of the physical interface or the scale of the extensive factor N_sp. A variance bound follows:
+    |d_s delta_s| <=2T N_sp sqrt(Var_pi_s(w_(s,p)) Var_pi_s(x_p)),
+    Var_pi_s(w_(s,p)) <= Var_pi_s(w_s) <= delta_s(1-delta_s).
+This is an upper budget, not sufficient at the tuned physical scale without an actual signed/relative estimate. The derivative identities hold on all finite s, including isotropic s=b; the strong-electric anchor below is not being extrapolated by an absolute expansion.
+
+### B. Import the actual v4 strong-electric starting interval, not its isotropic extrapolation
+
+Actual uploaded BBLRSS v4 PDF, p.298–300 (PDF pages 298–300), Theorem 70 and Remark 42: temporal coefficient b and spatial coefficient lambda both multiply normalized real trace, V spatial sites, periodic sides >=4. For admissible eta and h such that ||k_b^{*h}-1||_infty<=eta and max{eta,(exp(h lambda)-1)(1+eta)^4}<=a0=1/(2e² 80²), T=mh, m>=8,
+    Z(2T)/Z(T)^2 >= exp(-48 V m exp(-m/4)).
+SU2 h=ceil(18(1+2b/3)), 0<=h lambda<=10^-6; general compact connected matrix group h=O_G((1+b)^2) with explicit h in their source. Their proof is source-reported, not independently accepted here. Choose lambda_* =10^-6/h in the admitted range and T even multiple of h (round the physical scale with even m). At b=O(log(1/a)), T a->tau>0, m=T/h->infinity, V=(2T)^3 on the actual datum cube, and
+    delta_(lambda_*) <= 48 V m exp(-m/4).
+This decays superpolynomially in a. It retains the complete spatial action at lambda_*, rather than only the temporal-only product law. At isotropy lambda=b the small-mark criterion fails; Remark 42 explicitly explains that even optimal constant scaling leaves a uniform plaquette mark amplitude tanh(h lambda) for SU2. No inference that the actual isotropic ratio fails.
+
+Integrating the exact relative flow (v4.W4) over s from lambda_* to b gives the FULL normalized defect without estimating any raw character channel:
+    delta_b = delta_(lambda_*) exp[2T N_sp int_(lambda_*)^b (E_(nu_s^-) x_p - E_pi_s x_p) ds].
+If delta_(lambda_*)=0 the rank-one case above applies. Thus a sufficient signed total loss bound for delta_b<=1/4098 is
+    2T N_sp int_(lambda_*)^b [ E_(nu_s^-) x_p - E_pi_s x_p ] ds
+       <= m/4 - log(4098 * 48 V m).                                  (v4.W5)
+Equivalently the integrated SINGLE PLAQUETTE excess must be at most 1/(8 h N_sp) - log(4098*48Vm)/(2T N_sp). The right-hand side is positive at sufficiently fine mesh on the stated logarithmic calendar. This allows a diverging total logarithmic loss of order T/h, not only an O(1) bound or nonpositive monotonicity at each step. Negative portions of the actual excess pay positive portions; do not insert absolute values inside the signed integral. The preprint's actual continuum tuning and source family must still match. This is a concrete reverse-solved budget to pay the v4.W1 full defect, not a proof of (v4.W5). Current local curvature and signed-jet estimates concern the original law, not the normalized odd-weighted law w_s pi_s/delta_s; division by a possibly exponentially small delta_s can magnify a rare sector. No transfer of those moment estimates without proof. A fixed physical purity datum would give v4's direct same-source P.408 rate under the theorem's hypotheses, not automatically the stronger scale-by-scale P.410 absolute forcing budget. The latter stays the selected sufficient target; no additional mandatory goal.
+
+### C. Exact negative control of unqualified anchor continuation
+
+For integer n>=4, consider the strictly positive PSD finite matrix K0=[[1,n^-4],[n^-4,n^-2]], T=n. The diagonal congruence D K0 D with D=diag(1,n) is K1=[[1,n^-3],[n^-3,1]], a literal one-site positive spatial multiplier comparator, not a Wilson model. At K0 the smaller eigenvalue <=n^-2 and larger >=1, so normalized purity defect <=2 n^(-2n)->0. At K1 the ratio of eigenvalues is (1-n^-3)/(1+n^-3), whose n-th power tends to one; the defect tends to 1/2. Thus strict positivity, complete finite-dimensional signed gluing, and even an extremely small starting defect are not sufficient without a genuine bound on the signed excess along the path. This comparator does not assert failure for Wilson. Local exact Fraction checks verify literal trace derivatives, odd weighting, covariance/variance identities and the finite negative control.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s python /tmp/ym-swap-flow/check_ym_signed_purity_flow.py: 1734 exact Fraction assertions PASS; git blob b6ead5ed8e3d49ae49b441264e5ea650237c70b1 matched committed checker a3b055cfb5e20ae4e1f3435830b84614941c6a81. No continuous Wilson integration, actual bound (v4.W5), independent analytical acceptance, Agda/Lean kernel, CI, master mutation or merge. Both Clay flags false. Sole P0 remains complete signed physical decay.
