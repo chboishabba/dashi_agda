@@ -9,6 +9,8 @@ open import Data.Rational.Unnormalised using (0ℚᵘ; 1ℚᵘ; _/_)
 import Data.Rational.Unnormalised.Properties as QP
 open import Relation.Nullary.Decidable.Core using (toWitness)
 open import Data.Empty using (⊥)
+open import Data.Nat.Base as Nat using (s≤s; z≤n)
+import Data.Nat.Properties as NP
 import Real as R
 import RealProperties as RP
 import DASHI.Analysis.BishopSetoidComplexExact as C
@@ -25,6 +27,10 @@ open C using (_≈C_; _*C_; powC; ≈C-refl; ≈C-sym; ≈C-trans; mulCongruent)
 pow3 : Nat → Nat
 pow3 zero = 1
 pow3 (suc n) = pow3 n * 3
+
+pow3Positive : ∀ n → 1 Nat.≤ pow3 n
+pow3Positive zero = s≤s z≤n
+pow3Positive (suc n) = NP.*-mono-≤ (pow3Positive n) (s≤s z≤n)
 
 angle : Nat → R.ℝ
 angle zero = Period.twoMachinPi
