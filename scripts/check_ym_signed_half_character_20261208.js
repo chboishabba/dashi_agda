@@ -25,6 +25,23 @@ function half(factors,bits,diff,base,E){
  }
  return {P,rows}
 }
+// Original §38.1-2 affine rank/phase receiver. Avoid expanding full half
+// polynomials for a fixed admitted label set. Exact integer mass in this fixture.
+function rankHalf(factors,bits,diff,base,E){
+ const piv=new Map();let mass=1n,bad=false;
+ for(let j=0;j<factors.length;j++){
+  const [m,b,k]=factors[j],K=BigInt(k),row=m&diff,active=bits>>j&1;
+  let e=parity(m&base)^b;
+  if(!row||parity(row)){if(active){bad=true;continue}mass*=2n*(parity(row)?K:e?1n:K*K);continue}
+  if(!active){mass*=2n;continue}
+  mass*=2n*(K*K-1n);let r=row&~E;
+  while(r){const q=r.toString(2).length-1;if(!piv.has(q)){piv.set(q,[r,e]);break}const [u,v]=piv.get(q);r^=u;e^=v}
+  if(!r&&e)bad=true;
+ }
+ if(bad)return ()=>0n;
+ const den=1n<<BigInt(piv.size);ck(mass%den===0n,'fixture integer scale');mass/=den;
+ return v=>{let e=0;while(v){const q=v.toString(2).length-1;if(!piv.has(q))return 0n;const [r,b]=piv.get(q);v^=r;e^=b}return e?-mass:mass}
+}
 function span(rows){const s=new Set([0]);for(const r of rows)for(const x of [...s])s.add(x^r);return s}
 function markPoly(mark,diff,base,E){
  const M=new Map();for(const [m,c] of mark)if(parity(m&diff))add(M,m&diff&~E,2n*BigInt(c)*(parity(m&base)?-1n:1n));return M
@@ -46,7 +63,7 @@ function submasks(m){const v=[];for(let x=m;;x=(x-1)&m){v.push(x);if(!x)return v
 function campaign(){
  const E=1,B=6,S=24,U=32,V=64,n=7,all=(1<<n)-1;
  let seed=36925;const rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n;
- const count={charts:0,labelPairs:0,positiveMass:0,obstructions:0,zeroSignedObstructions:0,coefficientChecks:0,bruteOrientations:0,unlabelledChecks:0};
+ const count={charts:0,labelPairs:0,positiveMass:0,obstructions:0,zeroSignedObstructions:0,coefficientChecks:0,rankPhaseChecks:0,bruteOrientations:0,unlabelledChecks:0};
  for(let t=0;t<72;t++){
   const diff=t<12?all:rnd(128),base=(rnd(128)&~diff)|(rnd(128)&diff&E),free=diff&~E;
   const bmask=B&diff,smask=S&diff,up=U&diff,vm=V&diff;
@@ -57,6 +74,12 @@ function campaign(){
   for(let a=0;a<8;a++)for(let b=0;b<8;b++){
    const p=half(plus,a,diff,base,E),q=half(minus,b,diff,base,E);
    const P=keep(p.P,bmask),Q=keep(q.P,bmask),A=keep(mul(p.P,F),bmask);
+   const rp=rankHalf(plus,a,diff,base,E),rq=rankHalf(minus,b,diff,base,E);
+   for(const v of submasks(bmask)){
+    let u=0n;for(const [k,c] of F)u+=c*rp(v^k);
+    ck((P.get(v)||0n)===rp(v)&& (Q.get(v)||0n)===rq(v) && (A.get(v)||0n)===u,'rank phase coefficient');
+    count.rankPhaseChecks+=3;
+   }
    const O=new Set([...span(p.rows)].filter(r=>!(r&up)&&parity(r&smask)).map(r=>r&bmask));
    const L=new Set([...span(q.rows)].filter(r=>!(r&vm)).map(r=>r&bmask));
    ck([...A.keys()].every(r=>O.has(r)),'odd support');ck([...Q.keys()].every(r=>L.has(r)),'negative support');
