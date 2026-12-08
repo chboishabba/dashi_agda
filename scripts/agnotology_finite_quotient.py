@@ -176,5 +176,99 @@ def regression():
     print('six-state quotient:',receipt['classes'])
 
 
+def minimum_portfolio(code, coarse, probes, budget=None):
+    """Exact static acquisition over a declared finite additive-cost portfolio.
+
+    Each probe: {'values': [...], 'cost': nonnegative int, 'admitted': bool}.
+    Return a separating subset, or the explicit unpaid collision set. This is
+    not an adaptive policy, acquisition authority, or empirical cost estimate.
+    """
+    n = len(code)
+    if len(coarse) != n or (budget is not None and (type(budget) is not int or budget < 0)):
+        raise ValueError('invalid coarse surface or budget')
+    if any(len(p['values']) != n or type(p['cost']) is not int or p['cost'] < 0 or type(p['admitted']) is not bool for p in probes):
+        raise ValueError('invalid probe')
+    collisions = [(i,j) for i,j in combinations(range(n),2) if coarse[i]==coarse[j] and code[i]!=code[j]]
+    admitted = [i for i,p in enumerate(probes) if p['admitted']]
+    masks = {i: sum(1<<k for k,(l,r) in enumerate(collisions) if probes[i]['values'][l]!=probes[i]['values'][r]) for i in admitted}
+    full = (1<<len(collisions))-1
+    best = None
+    for length in range(len(admitted)+1):
+        for subset in combinations(admitted,length):
+            cost = sum(probes[i]['cost'] for i in subset)
+            if budget is not None and cost > budget:
+                continue
+            covered = 0
+            for i in subset:
+                covered |= masks[i]
+            if covered == full:
+                key = (cost,len(subset),subset)
+                if best is None or key < best:
+                    best = key
+    if best is None:
+        return {'status':'infeasible','collisions':[list(p) for p in collisions]}
+    return {'status':'admitted','cost':best[0],'probes':list(best[2]),'collisions':[list(p) for p in collisions]}
+
+
+def portfolio_regression():
+    # All Boolean four-state coarse and query codes, two possible probes,
+    # independent fibre test against the collision-cover implementation.
+    count = 0
+    maps = tuple(product(range(2), repeat=4))
+    for code, coarse, a, b in product(maps, repeat=4):
+        probes = [{'values':a,'cost':2,'admitted':True}, {'values':b,'cost':1,'admitted':True}]
+        receipt = minimum_portfolio(code,coarse,probes,2)
+        valid = []
+        for subset in [(),(0,),(1,)]:
+            cost = sum(probes[i]['cost'] for i in subset)
+            surface = [(coarse[w],tuple(probes[i]['values'][w] for i in subset)) for w in range(4)]
+            if all(surface[i]!=surface[j] or code[i]==code[j] for i,j in combinations(range(4),2)):
+                valid.append((cost,len(subset),subset))
+        if valid:
+            assert receipt['status']=='admitted'
+            assert (receipt['cost'],len(receipt['probes']),tuple(receipt['probes']))==min(valid)
+        else:
+            assert receipt['status']=='infeasible'
+        count += 1
+    assert minimum_portfolio([0,1],[0,0],[{'values':[0,1],'cost':0,'admitted':False}])['status']=='infeasible'
+    print(f'PASS {count} exact bounded portfolio/fibre configurations; excluded free probe rejected')
+
+
+def main():
+    import argparse
+    import hashlib
+    from pathlib import Path
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--model',type=Path,help='JSON object with outputs and rows')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--compile',type=Path,help='write quotient receipt JSON')
+    mode.add_argument('--verify',type=Path,help='replay quotient receipt JSON against supplied model')
+    args = ap.parse_args()
+    if not args.model:
+        if args.compile or args.verify:
+            ap.error('--model required')
+        regression()
+        portfolio_regression()
+        return 0
+    if not (args.compile or args.verify):
+        ap.error('--compile or --verify required with --model')
+    raw = json.loads(args.model.read_text())
+    model = Model(raw['outputs'],raw['rows'])
+    digest = hashlib.sha256(json.dumps({'outputs':model.outputs,'rows':model.rows},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    if args.compile:
+        receipt = compile_quotient(model)
+        receipt['model_sha256'] = digest
+        if not verify_quotient(model,receipt):
+            raise RuntimeError('producer certificate failed replay')
+        with args.compile.open('x') as f:
+            json.dump(receipt,f,indent=2)
+        print(f'PASS compiled {len(receipt["classes"])} exact classes')
+        return 0
+    receipt = json.loads(args.verify.read_text())
+    good = receipt.get('model_sha256')==digest and verify_quotient(model,receipt)
+    print('PASS replay' if good else 'FAIL replay')
+    return 0 if good else 1
+
+
 if __name__ == '__main__':
-    regression()
+    raise SystemExit(main())
