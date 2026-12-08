@@ -243,3 +243,41 @@ In particular with M_e=max_(j notin {i_e,k_e}) |Y_i_ej-Y_k_ej|, Hölder gives
 when the indicated norm is finite. Both sides use the full original Wilson law; no exterior factorization or replacement of signed terms by unweighted vacuum. The estimate (*) controls a genuine local coefficient cost in the surviving neutral compact interaction, even when the sampled star actions are correlated.
 
 The strict coefficient margin is NOT a bound on the full coherent long-time decrement. After a single pivot the four relative-staple loop contrasts need not again be a pair of elementary plaquettes sharing the next pivot. Their support, calibration and physical propagation cannot be replaced by those of D_e. For general source loop pairs sharing a link, all six staple terms can survive; there is no two-term cancellation unless the actual incidence supplies it. Nor is the L^q norm of the remaining product of relative-loop contrasts bounded independently of N. Consequently the distinct-inventory estimate cannot be iterated as if the full Hyperfabric character overlap had only these contracted factors or as if N were proportional to the physical separation. It is useful only inside an actual signed gluing calculation retaining the other branches and full induced action. P.408 remains unproved; no separate contraction criterion, new mandatory terminal, further exceptional analysis or alternate actor. No numerical fixture, independent analytical/kernel acceptance, continuous integration, CI/master/merge. Both Clay flags false.
+
+
+### Direct P.408 — local Casimir-energy free reference and uniform separated decrement obstruction
+
+9 December 2026, entry cffc62c3, concurrent actual SU2 contrast and polynomial-cylinder work preserved. Johl Brown/DASHI, ChatGPT-assisted. Classical Maxwell covariance, Wick normal ordering, calculus and rational ring identities retain attribution; original Wilson/Bałaban, JMD/meta-introspector, donor and independent reviewer provenance unchanged. Reopened [P.229](YMClayTerminalCoherentResponseTail20261207.md), [P.362](YMClayTerminalQuadraticWardClusters20261208.md), [P.75](YMClayTerminalPhysicalMomentumFilter20261208.md), [P.402](YMClayTerminalCharacterMatroidScreening20261208.md) and SlabSameH §23.1/P.8. This reference calculation is motivated by the existing Ward-to-Casimir-energy transfer, not a uniform expansion of the interacting source. No new B criterion.
+
+P.229 squares an already spatially smeared curvature. Here smear the local Wick square AFTER squaring. In the linearized free reference with d_G independent Lie colours and unit free normalization the scalar propagator is 1/(4 pi² (t²+|z|²)). Longitudinal terms cancel on taking the curl. For the spatial plane 12,
+    C(t,z)= -(partial_1²+partial_2²)[1/(4 pi² (t²+|z|²))]
+          = (u-2q)/(pi² u³),
+    u=t²+|z|², q=z_1²+z_2².
+For B=(1/2) sum_b :F^b_12²:, Wick contraction between separated marks gives d_G C(t,z)²/2. Smear B with a nonnegative compactly supported smooth spacetime test f of integral one (or carry its integral squared). Use the reflected/translated separated Wick distribution, not an equal-time pointwise variance. Spatial F_12 is even under time reflection. Write R for the maximum pairwise spatial support distance, T for the maximum absolute temporal offset between the test placements (including reflection). Each separation is t+xi with |xi|<=T. Require t>T and t-T>=2R. The shift s>0 is the physical shift (2h in P.408).
+
+The exact derivative is
+    -partial_t C(t,z)² = 8t (u-2q)(u-3q)/(pi^4 u^7).
+For t>=2R and t>0, q<=|z|²<=R²<=t²/4, so u<=5t²/4, u-2q>=3t²/4, u-3q>=t²/2; both factors are nonnegative and <=u. Thus
+    3 (4/5)^7/(pi^4 t^9) <= -partial_t C(t,z)² <= 8/(pi^4 t^9).
+Integrate from t to t+s, then integrate the nonnegative test weights with bounded offsets:
+    (3 d_G/(2 pi^4)) (4/5)^7 s/(t+s+T)^9
+         <= d_local,ref(t;s)
+         <= (4 d_G/pi^4) s/(t-T)^9 .
+The scaled derivative tends uniformly to 8/pi^4 over bounded offsets as t->infinity. Consequently
+    d_local,ref(t;s) ~ (4 d_G/pi^4) s t^-9.
+Nonunit integral multiplies both bounds by its square. This is an explicit finite-separation lower bound for the locally smeared quadratic colour-singlet reference, rather than just a long-time asymptotic for a square-after-smearing. No identification of the full P.362 interacting Casimir mark with the free source, or its physical normalization, is claimed.
+
+For an actual matched decomposition d=d_local,ref+d_int of this local observable on the original actor, any eventual |d_int|<=epsilon d_local,ref with epsilon<1 leaves a positive algebraic tail. P.408 and spectral nonnegativity instead require
+    0 <= 1+d_int/d_local,ref <= C_w (t+s+T)^9 exp(-kappa_G t).
+This quantifies cancellation in the existing full signed numerator, conditional on a genuinely matched additive decomposition. It is not an extra premise required of every proof. A small relative remainder cannot substitute for dynamical infrared suppression.
+
+The [existing rational coherent-response owner](../../DASHI/Physics/YangMills/YMClayCoherentResponseTailExact.agda) has exact denominator-cleared lower margins. For u=t²+|z|², v=(t+s)²+|z|², q=z_1²+z_2², put N=uv(u+v)-2q(u²+uv+v²). Then
+    (u-2q)v³-(v-2q)u³=(v-u)N,
+    4N-uv(u+v)=2(u-4q)(u²+uv+v²)+u(v-u)(v+2u).
+For u,v>=0, u>=4q, v>=u the second has nonnegative margin. Also
+    8(u-2q)(u-3q)-u²=(u-4q)[7(u-4q)+16q].
+The Agda source uses existing rational scaling/transport, ring and nonnegative product proofs; no postulates. The real calculus, Wick and smearing arguments remain ordinary mathematical source, not kernel-verified.
+
+[Visualization and checker](../../scripts/ym_local_energy_reference.py): optional output PNG path. Local OPENBLAS_NUM_THREADS=1 timeout 90s Python/SymPy: two symbolic identities and 10648 exact rational inequality controls PASS; two additional polynomial identities checked independently in SymPy. Locally executed script blob cc911f3d7f2c5ed21155526733c213391c3181c7 matches repository readback after newline normalization. Generated PNG was viewed, with two local contractions, separated power bound and illustrative exponential envelope. This is not measured Wilson data. No Agda/Lean binaries, CI, independent analytic acceptance, continuous Wilson integration, master edit or merge.
+
+The actual outstanding estimate remains the full normalized original signed coherent decrement, including neutral/mixed interaction. The concurrent exact SU2 adjacent contrast coefficient is a genuine interacting local result; its four relative-loop contrast outputs still need actual signed propagation and joint mark control, not an assumption of closure as elementary contrasts. This reference calculation strengthens the diagnostic, not a positive mass-gap proof or another mandatory terminal. Both Clay flags false.
