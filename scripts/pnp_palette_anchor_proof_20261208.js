@@ -37,7 +37,7 @@ function closure(F,D,B,reserve){
  }
  return {events,conflict:null}
 }
-function analyse(n,input,first,second,B,reserve){
+function analyse(n,input,first,second,B,reserve,requireConflict=true){
  const F=normal(n,input,B,reserve),D=new Uint8Array(n).fill(7);
  ck(Array.isArray(first)&&Array.isArray(second),'pins');
  const firstSet=new Set(first),secondSet=new Set(second);
@@ -54,7 +54,7 @@ function analyse(n,input,first,second,B,reserve){
  for(const i of second)ck(D[i]===6,'second pin live');
  for(const V of live.values()){B.pay(1+V.length);ck(V.filter(i=>secondSet.has(i)).length===1,'second pin coverage')}
  for(const i of second){B.pay(1);D[i]=2}
- const b=closure(F,D,B,reserve);ck(b.conflict!==null,'no support contradiction');
+ const b=closure(F,D,B,reserve);if(requireConflict)ck(b.conflict!==null,'no support contradiction');
  return {F,a,b}
 }
 function source(n,input,first,second,compile,B,reserve){
@@ -62,8 +62,9 @@ function source(n,input,first,second,compile,B,reserve){
  reserve(inventory);const S=compile(n,input,B);
  return S.F.concat(first.map(i=>[lit(i,0)]),second.map(i=>[lit(i,1)]))
 }
-function produce(n,input,first,second,compile,M,B,reserve){
- const {F,a,b}=analyse(n,input,first,second,B,reserve);
+function produce(n,input,first,second,compile,M,B,reserve,branchLimit=0){
+ ck(Number.isSafeInteger(branchLimit)&&branchLimit>=0,'branch node cap');
+ const {F,a,b}=analyse(n,input,first,second,B,reserve,branchLimit===0);
  const S=source(n,input,first,second,compile,B,reserve),ids=new Map(),steps=[];
  S.forEach((c,j)=>{B.pay(1+c.length);ids.set(key(c),j+1)});
  let ended=false;
@@ -85,14 +86,32 @@ function produce(n,input,first,second,compile,M,B,reserve){
  function stage(z){for(const [j,i,t] of z.events)prove(F[j],new Map([[i,t]]));if(z.conflict!==null)prove(F[z.conflict],new Map())}
  for(const i of first)pin(i,0);stage(a);
  if(b){for(const i of second)pin(i,1);stage(b)}
+ let nodes=0;
+ // Bounded original ternary branch proof. Prune only with an existing
+ // exclusion or a literal original forbidden tuple. Every internal
+ // node resolves all three colour children against the original ALO.
+ function branch(assigned){
+  if(nodes>=branchLimit)return null;nodes++;B.pay(1+assigned.size);
+  const c=[...assigned].map(([i,t])=>-lit(i,t));
+  for(const l of c){B.pay(1);const u=ids.get(key([l]));if(u)return add(c,[u])}
+  for(const f of F){B.pay(1+f.scope.length);if(f.scope.every(i=>assigned.has(i))&&!f.A.has(canon(f.scope.map(i=>assigned.get(i))))){
+   return add(c,[get(f.scope.map(i=>-lit(i,assigned.get(i))))])}}
+  if(assigned.size===n)return null;
+  let i=0;while(assigned.has(i)){B.pay(1);i++}
+  const children=[];for(let t=0;t<3;t++){
+   assigned.set(i,t);const u=branch(assigned);assigned.delete(i);if(u===null)return null;children.push(u)
+  }
+  return add(c,[...children,get([lit(i,0),lit(i,1),lit(i,2)])])
+ }
+ if(!ended&&branchLimit){if(branch(new Map())===null)return null}
  ck(ended,'missing empty clause');const replay=M.frontierLRUPReplay(3*n,S,steps,B);ck(replay,'original hinted replay');
- return {first:[...first],second:[...second],steps,L:replay.L,W:replay.W}
+ return {first:[...first],second:[...second],steps,L:replay.L,W:replay.W,nodes}
 }
 function verify(n,input,cert,compile,M,B,reserve){
  // Independently re-derive admissibility of pins from original scopes and
  // exact pre-second-anchor support closure; do not trust producer events.
  if(!cert||!Array.isArray(cert.steps))return false;
- try{analyse(n,input,cert.first,cert.second,B,reserve);const S=source(n,input,cert.first,cert.second,compile,B,reserve);
+ try{analyse(n,input,cert.first,cert.second,B,reserve,false);const S=source(n,input,cert.first,cert.second,compile,B,reserve);
   return Boolean(M.frontierLRUPReplay(3*n,S,cert.steps,B))
  }catch(e){if(e.constructor.name==='Refusal'||e.message==='palette cells')throw e;return false}
 }

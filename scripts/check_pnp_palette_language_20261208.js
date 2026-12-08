@@ -82,7 +82,13 @@ function paletteAcquire(n,input,caps,M,O){
     // Internal solver memory is not measured by palette cells; no total memory claim.
     const q=M.affineFlatSolve(ids.size,R,B.left,true,true);pay(q.work);
     // Positive replay only. Do not promote a semantic negative to anchored LRUP.
-    if(q.status!=="WITNESS")return done("UNKNOWN",{reason:"affine residual "+q.status,affineStatus:q.status});
+    if(q.status!=="WITNESS"){
+     if(q.status==="EMPTY"&&caps.anchorProof&&caps.affineResidualProof&&caps.branchNodes>0){
+      const cert=require('./pnp_palette_anchor_proof_20261208.js').produce(n,input,firstPins,secondPins,compilePalette,M,B,reserve,caps.branchNodes);
+      if(cert)return done("EMPTY",{reason:"checked bounded anchored residual",anchorProof:cert});
+     }
+     return done("UNKNOWN",{reason:"affine residual "+q.status,affineStatus:q.status});
+    }
     const w=BigInt(q.witness);pay(1+ids.size+R.reduce((a,c)=>a+1+c.length,0));
     ck(M.valid(R,w),"affine residual literal replay");
     const colour=values.map((a,i)=>a[ids.has(i)?Number(Boolean(w&(1n<<BigInt(ids.get(i)-1)))):0]);pay(1+n);
