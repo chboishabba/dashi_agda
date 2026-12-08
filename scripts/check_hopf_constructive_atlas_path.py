@@ -55,10 +55,13 @@ def sign(z):
 def path_lift(sample,m,L,eps,closed=False,max_samples=4097):
     # On [0,1]: true path norm >=m, Lipschitz L, Euclidean oracle error <=eps.
     # A closed-path witness is supplied by the source, not inferred from samples.
+    m,L,eps=map(Q,(m,L,eps))
     if m<=0 or L<0 or eps<0 or eps>m/8:raise ValueError('path admission')
     n=max(1,ceil(4*L/m))
     if n+1>max_samples:raise ValueError('sample budget')
     a=[rational(sample(Q(i,n))) for i in range(n+1)]
+    if any(not (S.re(z).is_Rational and S.im(z).is_Rational) for z in a):
+        raise ValueError('rational sample required')
     if closed:
         # Both endpoints represent the same true point, use one oracle value.
         a[-1]=a[0]
@@ -71,6 +74,31 @@ def path_lift(sample,m,L,eps,closed=False,max_samples=4097):
     if closed:assert out[0]==1
     return {'ratio':out[0],'turns':out[1],'angle_error':Q(0) if closed else 2*eps/(m-eps),
             'samples':n+1,'uniform_polygon_error':eps+L/n}
+
+
+def rotation_sample(theta,eps,max_terms=512):
+    # Taylor integral remainder for exp(i*theta) has norm <= |theta|^n/n!.
+    theta,eps=Q(theta),Q(eps)
+    if eps<=0:raise ValueError('positive phase error required')
+    x,y=Q(1),Q(0);a,b=x,y;bound=Q(1)
+    for n in range(1,max_terms+1):
+        bound*=abs(theta)/n
+        if bound<=eps/2:
+            # Round the two coordinates to a dyadic mesh with total error <=eps/2.
+            d=1
+            while Q(2,d)>eps/2:d*=2
+            return S.Rational(round(a*d),d)+S.I*S.Rational(round(b*d),d)
+        x,y=-y*theta/n,x*theta/n;a+=x;b+=y
+    raise ValueError('phase Taylor budget')
+
+
+def loewner_transition_lift(rate_box,T,eps=Q(1,2**16),max_samples=4097):
+    # The normalized Hopf transition ratio is exp(-i*a*T*t).
+    lo,hi=map(Q,rate_box);T,eps=Q(T),Q(eps)
+    if lo>hi or T<0 or eps<=0 or T*(hi-lo)/2>eps/2:
+        raise ValueError('rate box not admitted')
+    rate=(lo+hi)/2
+    return path_lift(lambda t:rotation_sample(-rate*T*t,eps/2),Q(1),T*max(abs(lo),abs(hi)),eps,max_samples=max_samples)
 
 
 def circle(t):
@@ -110,7 +138,15 @@ def main():
     try:path_lift(circle,Q(1),Q(8),Q(0),max_samples=2)
     except ValueError:pass
     else:raise AssertionError('budget refusal missing')
-    print('PASS 25 atlas bases, overlap and pole/uncertain controls; 14 exact/noisy closed lifts; 2 branch-cut open lifts; budget refusal')
+    for a,k in ((-20,3),(-7,1),(0,0),(7,-1),(20,-3)):
+        r=loewner_transition_lift((Q(a),Q(a)),1)
+        assert r['turns']==k and r['angle_error']<Q(1,1000)
+    r=loewner_transition_lift((Q(7)-Q(1,2**20),Q(7)+Q(1,2**20)),1)
+    assert r['turns']==-1
+    try:loewner_transition_lift((Q(6),Q(8)),1)
+    except ValueError:pass
+    else:raise AssertionError('rate uncertainty refusal missing')
+    print('PASS 25 atlas bases, overlap and pole/uncertain controls; 14 exact/noisy closed lifts; 2 branch-cut open lifts; 6 Loewner rotation lifts; budget/rate refusals')
 
 
 if __name__=='__main__':main()
