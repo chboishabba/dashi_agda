@@ -59,9 +59,11 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
  const alloc=n=>Array.from({length:n},()=>count++);
  const mulA=hasMul?alloc(2*width):[],mulB=hasMul?alloc(2*width):[],mulP=hasMul?alloc(2*width):[];
  const calls=[],returns=[];
+ const hasDiv=[...parsed.values()].some(rs=>rs.some(r=>r.op==="div"||r.op==="rem"));
+ const divA=hasDiv?alloc(width):[],divB=hasDiv?alloc(width+1):[],divR=hasDiv?alloc(width+1):[],divQ=hasDiv?alloc(width):[],divT=hasDiv?alloc(width+1):[],divMark=hasDiv?alloc(width):[],divSign=hasDiv?alloc(2):[];
  const scratch=Array.from({length:width},()=>count++),overflow=count++,faultA=count++,faultB=count++;
  need(count<=4096,"wide register capacity");
- const rows=[],origins=[],sourceIntervals=[],relocations=[],starts=[];
+ const rows=[],origins=[],sourceIntervals=[],relocations=[],starts=[],sourceFaults=[];
  const edge=(target=0,phi=[])=>({target,phi});
  function row(op,dst=0,a=0,literal=0,yes=edge(),no=edge()){
   return {op,dst,a,b:0,literal,yes,no};
@@ -89,6 +91,46 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
    rows[at].no.target=visit(level+1,[...values,1]);return at;
   }
   visit(0,[]);for(const e of ends)e.target=rows.length;
+ }
+ // Source fault class is separate from the existing physical overflow trap.
+ function trap(reason,o){
+  set(faultA,255,o+":fault:"+reason);set(faultB,1,o+":fault:"+reason);
+  const t=row("checkedAdd",faultA,faultA,0,edge(0));t.b=faultB;
+  const at=emit(t,o+":fault:"+reason);sourceFaults.push({row:at,origin:o,reason,physicalFault:8});
+ }
+ function bitFn(x,y,d,f,o){
+  const ends=[];
+  function visit(k,v){if(k===2){const at=set(d,f(...v),o);ends.push(rows[at].yes);return at}
+   const at=emit(row("branchZero",0,[x,y][k]),o);rows[at].yes.target=visit(k+1,[...v,0]);rows[at].no.target=visit(k+1,[...v,1]);return at}
+  visit(0,[]);for(const e of ends)e.target=rows.length;
+ }
+ function negateIf(lanes,sign,o){
+  const skip=emit(row("branchZero",0,sign),o);rows[skip].no.target=rows.length;
+  set(carry,0,o);
+  // Two's complement: preserve bits through first 1, then invert
+  // every higher bit. A single prefix flag replaces a full subtractor.
+  for(const q of lanes){
+   const at=emit(row("branchZero",0,carry),o);
+   rows[at].yes.target=rows.length;
+   const first=emit(row("branchZero",0,q),o);
+   rows[first].no.target=rows.length;
+   const seen=set(carry,1,o);
+   rows[at].no.target=rows.length;
+   const inv=emit(row("branchZero",0,q),o);
+   rows[inv].yes.target=rows.length;const one=set(q,1,o);
+   rows[inv].no.target=rows.length;const zero=set(q,0,o);
+   for(const e of [rows[first].yes,rows[seen].yes,rows[one].yes,rows[zero].yes])e.target=rows.length;
+  }
+  rows[skip].yes.target=rows.length;
+ }
+ function failIfPattern(lanes,pattern,o){
+  const misses=[];
+  for(let j=0;j<lanes.length;j++){
+   const at=emit(row("branchZero",0,lanes[j]),o);
+   const hit=pattern[j]?rows[at].no:rows[at].yes,miss=pattern[j]?rows[at].yes:rows[at].no;
+   hit.target=rows.length;misses.push(miss);
+  }
+  return misses;
  }
  for(let i=0;i<blocks;i++){
   starts[i]=rows.length;
@@ -205,6 +247,82 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
      set(faultA,255,r.guardOrigin);set(faultB,1,r.guardOrigin);
      const trap=row("checkedAdd",faultA,faultA,0,edge(0));trap.b=faultB;emit(trap,r.guardOrigin);break;
     }
+    case "bitand":case "bitor":case "bitxor":{
+     need(dest.width>0&&sameType(dest,left)&&sameType(dest,right),"bitwise type");
+     const f=r.op==="bitand"?(a,b)=>a&b:r.op==="bitor"?(a,b)=>a|b:(a,b)=>a^b;
+     for(let j=0;j<dest.width;j++)bitFn(left.lanes[j],right.lanes[j],scratch[j],f,o+":bit:"+j);
+     jump(o+":publish",dest.lanes.map((q,j)=>[q,scratch[j]]));break;
+    }
+    case "cast":{
+     need(dest.width>1&&left.width>1,"integer cast type");
+     set(faultB,0,o+":cast-zero");
+     jump(o+":publish",dest.lanes.map((q,j)=>[q,j<left.width?left.lanes[j]:left.signed?left.lanes[left.width-1]:faultB]));break;
+    }
+    case "assertBool":{
+     need(left.bool&&r.reads.slice(1).every(x=>wordLayout[x.reg].width>1),"division assertion type");
+     const at=emit(row("branchZero",0,left.lanes[0]),o);
+     const ok=r.expected?rows[at].no:rows[at].yes,bad=r.expected?rows[at].yes:rows[at].no;
+     relocate(ok,r.targets[0]);bad.target=rows.length;trap(r.reason,o);
+     sourceFaults[sourceFaults.length-1].payload=r.payload;break;
+    }
+    case "shl":case "shr":{
+     const w=dest.width;need(w>1&&sameType(dest,left)&&right.width>1,"shift type");
+     const k=Math.log2(w);need(Number.isInteger(k),"shift width");
+     const failures=[];
+     for(let j=k;j<right.width;j++){
+      const at=emit(row("branchZero",0,right.lanes[j],0,edge(rows.length+1)),o+":shift-range");failures.push(rows[at].no)
+     }
+     set(faultB,0,o+":shift-zero");
+     const t=scratch.slice(0,w);jump(o+":shift-input",t.map((q,j)=>[q,left.lanes[j]]));
+     for(let j=0;j<Math.min(k,right.width);j++){
+      const n=2**j,at=emit(row("branchZero",0,right.lanes[j]),o+":shift-select");
+      rows[at].no.target=rows.length;
+      jump(o+":shift-stage",t.map((q,i)=>[q,r.op==="shl"?(i>=n?t[i-n]:faultB):(i+n<w?t[i+n]:dest.signed?t[w-1]:faultB)]));
+      rows[at].yes.target=rows.length;
+     }
+     jump(o+":publish",dest.lanes.map((q,j)=>[q,t[j]]));
+     if(failures.length){const skip=emit(row("jump"),o+":shift-exit");for(const e of failures)e.target=rows.length;trap("shift_range",o);rows[skip].yes.target=rows.length}
+     break;
+    }
+    case "div":case "rem":{
+     const w=dest.width;need(w>1&&sameType(dest,left)&&sameType(dest,right),"division type");
+     let misses=failIfPattern(right.lanes,Array(w).fill(0),o+":zero-test");
+     trap(r.op+"_zero",o);for(const e of misses)e.target=rows.length;
+     if(dest.signed){
+      misses=failIfPattern(left.lanes,Array.from({length:w},(_,j)=>Number(j===w-1)),o+":min-test");
+      misses.push(...failIfPattern(right.lanes,Array(w).fill(1),o+":minus-one-test"));
+      trap("overflow_"+r.op,o);for(const e of misses)e.target=rows.length;
+     }
+     set(faultB,0,o+":div-zero");set(faultA,1,o+":div-one");
+     const a=divA.slice(0,w),b=divB.slice(0,w+1),rr=divR.slice(0,w+1),q=divQ.slice(0,w),t=divT.slice(0,w+1),m=divMark.slice(0,w);
+     jump(o+":div-input",a.map((v,j)=>[v,left.lanes[j]]).concat(b.map((v,j)=>[v,j<w?right.lanes[j]:faultB]),rr.map(v=>[v,faultB]),q.map(v=>[v,faultB]),m.map((v,j)=>[v,j===0?faultA:faultB])));
+     if(dest.signed){
+      jump(o+":div-signs",[[divSign[0],left.lanes[w-1]],[divSign[1],right.lanes[w-1]]]);
+      negateIf(a,divSign[0],o+":abs-a");negateIf(b.slice(0,w),divSign[1],o+":abs-b");
+     }
+     // MSB restoring division. Extra residual lane prevents 2R+e
+     // overflow; one-hot marker counts exactly w iterations.
+     const loop=rows.length;
+     jump(o+":div-bring",rr.map((v,j)=>[v,j?rr[j-1]:a[w-1]]).concat(a.map((v,j)=>[v,j?a[j-1]:faultB])));
+     set(carry,0,o+":div-borrow");
+     for(let j=0;j<=w;j++)digit("sub",rr[j],b[j],carry,t[j],o+":div-trial:"+j);
+     const select=emit(row("branchZero",0,carry),o+":div-select");
+     rows[select].yes.target=rows.length;
+     const success=emit(row("jump",0,0,0,edge(0,rr.map((v,j)=>[v,t[j]]).concat(q.map((v,j)=>[v,j?q[j-1]:faultA])))),o+":div-subtract");
+     rows[select].no.target=rows.length;
+     jump(o+":div-keep",q.map((v,j)=>[v,j?q[j-1]:faultB]));
+     rows[success].yes.target=rows.length;
+     const end=emit(row("branchZero",0,m[w-1]),o+":div-count");
+     rows[end].yes.target=rows.length;
+     emit(row("jump",0,0,0,edge(loop,m.map((v,j)=>[v,j?m[j-1]:faultB]))),o+":div-next");
+     rows[end].no.target=rows.length;
+     const result=r.op==="div"?q:rr.slice(0,w);
+     if(dest.signed){
+      if(r.op==="div"){bitFn(divSign[0],divSign[1],overflow,(a,b)=>a^b,o+":quotient-sign");negateIf(result,overflow,o+":signed-quotient")}
+      else negateIf(result,divSign[0],o+":signed-remainder");
+     }
+     jump(o+":publish",dest.lanes.map((v,j)=>[v,result[j]]));break;
+    }
     case "call":{
      need(linked&&!dest.never,"wide call result type");
      const words=r.reads.map(x=>wordLayout[x.reg]);need(words.every(t=>!t.never),"uninhabited call input");
@@ -227,6 +345,6 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
  }
  for(const [e,b] of relocations){need(Number.isInteger(starts[b]),"wide relocation");e.target=starts[b]}
  return validate({registers:count,memory:0,args:inputBits,sourceArity:args,entry:0,rows,origins,
-  wordLayout:wordLayout.slice(0,R),sourceIntervals,...(linked?{calls,returns}:{})});
+  wordLayout:wordLayout.slice(0,R),sourceIntervals,sourceFaults,...(linked?{calls,returns}:{})});
 }
 module.exports={scalar,sameType,lowerParsed,inputs,decode,bits};

@@ -94,6 +94,18 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
    else if(wide&&(m=s.match(/^_(\d+) = (eq|ne|lt|le|gt|ge)\((.+), (.+)\)$/))){
     r={op:"compare",comparison:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
    }
+   else if(wide&&(m=s.match(/^_(\d+) = (div|rem|shl|shr|bitand|bitor|bitxor)\((.+), (.+)\)$/))){
+    r={op:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
+   }
+   else if(wide&&(m=s.match(/^_(\d+) = cast int_to_int\((.+)\) as t(\d+)$/))){
+    const dst=local(m[1]);need(localTypes[dst]===+m[3],"integer cast destination type");
+    r={op:"cast",dst,reads:[operand(m[2])]};
+   }
+   else if(wide&&(m=s.match(/^assert ((?:copy|move) _\d+) == (true|false), (div_zero|rem_zero|overflow_div|overflow_rem)\(([^()]*)\) then bb(\d+) unwind continue$/))){
+    const operands=m[4].split(", ");need(operands.length===(m[3].endsWith("_zero")?1:2),"division assertion operands");
+    const payload=operands.map(operand);need(payload.every(x=>!x.move),"assertion payload move");
+    r={op:"assertBool",expected:m[2]==="true",reason:m[3],reads:[operand(m[1]),...payload],targets:[target(m[5])],payload:operands};
+   }
    else if(wide&&(m=s.match(/^_(\d+) = (add|sub|mul)\((.+), (.+)\)$/))){
     r={op:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
    }
@@ -131,7 +143,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
  const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
  const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
  const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
- function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="unit"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="mul"||r.op==="checkedMulWide"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(["div","rem","shl","shr","bitand","bitor","bitxor","cast"].includes(r.op)||r.op==="copy"||r.op==="unit"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="mul"||r.op==="checkedMulWide"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
  const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
  for(const i of reachable){const last=parsed.get(i).at(-1);need(last.op!=="unreachable","reachable unreachable terminator");if(wide&&last.op==="halt")need(!scalar(localTypes[0]).never,"reachable return of Never");transfer(i,ins[i],true)}
  if(wide)return Wide.lowerParsed({localTypes:localTypes.map((t,i)=>scalar(tuples.get(i)?.value??t)),constants,args,parsed,blocks:blocks.size,linked});
