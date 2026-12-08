@@ -18,7 +18,7 @@ PARTS={'tadpole0':('tadpole0',),'tadpole2':('tadpole2','haar'),
        'same':('same',),'forward':('forward',),'reverse':('reverse',)}
 OWNERS=('check_ym_marked_joint_taylor.py','check_ym_mixed_wave_generated.py',
         'check_ym_two_depth_generated.py','check_ym_outer_direct_node.py',
-        'check_ym_orientation_low_rank.py','ym_marked_shell_receipts.py')
+        'check_ym_orientation_low_rank.py','ym_outer_rank45.py','ym_marked_shell_receipts.py')
 
 
 def producer_hashes(root):

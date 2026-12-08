@@ -6,9 +6,10 @@ from itertools import product
 from fractions import Fraction
 import numpy as np
 from check_ym_orientation_low_rank import node, PLANES, adjacent_direct_reference
+from ym_outer_rank45 import outer_rank45
 
 
-def outer_geometry(L,k,w):
+def outer_geometry_reference(L,k,w):
     """Difference on the SAME fine alias carrier; L is cumulative ratio."""
     if not isinstance(L,int) or L<2 or L&(L-1):
         raise ValueError('dyadic cumulative ratio >=2 required')
@@ -25,6 +26,11 @@ def outer_geometry(L,k,w):
     if np.linalg.norm(J,2)>22.5+1e-7 or np.max(abs(J.sum(axis=1)))>1e-7:
         raise ArithmeticError('incremental leakage bound failed')
     return d/L**4,J/L**4
+
+
+def outer_geometry(L,k,w):
+    """Fixed-rank receiver; cumulative subtraction kept only as reference."""
+    return outer_rank45(L,k,w)
 
 
 def outer_direct_node(L,k,w,ca=8.,c1=3.,c2=9.,casimir=False):
