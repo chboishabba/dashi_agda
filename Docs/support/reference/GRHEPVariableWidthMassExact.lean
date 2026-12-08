@@ -135,17 +135,17 @@ theorem width_endpoint_ge {U y : ℝ} (hU : 0 < U) (hy : |y| ≤ U) :
 
 -- The integral only needs finite sums of positive kernels. No exchange
 -- of an unproved infinite integral and the zero divisor is needed.
-theorem finite_width_integral_le
+theorem finite_width_integral_le_from
     (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re = 1/2)
-    {B : ℝ} (hB : 1 ≤ B) (S : Finset (Carrier χ hq hp))
+    {a B : ℝ} (ha : 0 < a) (hB : a ≤ B) (S : Finset (Carrier χ hq hp))
     {F : ℝ → ℝ}
-    (hF : IntegrableOn F (Icc (1:ℝ) B))
-    (hcap : ∀ w ∈ Icc (1:ℝ) B, widthMass χ hq hp w/w ≤ F w) :
-    (∫ w in Icc (1:ℝ) B, (∑ r ∈ S, widthTerm χ hq hp w r)/w) ≤
-      ∫ w in Icc (1:ℝ) B, F w := by
+    (hF : IntegrableOn F (Icc a B))
+    (hcap : ∀ w ∈ Icc a B, widthMass χ hq hp w/w ≤ F w) :
+    (∫ w in Icc a B, (∑ r ∈ S, widthTerm χ hq hp w r)/w) ≤
+      ∫ w in Icc a B, F w := by
   have hc : ContinuousOn
       (fun w : ℝ => (∑ r ∈ S, widthTerm χ hq hp w r)/w)
-      (Icc (1:ℝ) B) := by
+      (Icc a B) := by
     apply ContinuousOn.div
     · apply continuousOn_finset_sum
       intro r hr
@@ -154,13 +154,24 @@ theorem finite_width_integral_le
       apply ContinuousOn.div (continuousOn_const.mul continuousOn_id)
         ((continuousOn_id.pow 2).add continuousOn_const)
       intro w hw
-      exact ne_of_gt (by have := hw.1; positivity)
+      exact ne_of_gt (by have hw0 := ha.trans_le hw.1; positivity)
     · exact continuousOn_id
-    · intro w hw; linarith [hw.1]
+    · intro w hw; linarith [ha,hw.1]
   apply setIntegral_mono_on (hc.integrableOn_compact isCompact_Icc) hF measurableSet_Icc
   intro w hw
   exact (div_le_div_of_nonneg_right
-    (finite_width_mass_le χ hq hp hGRH (by linarith [hw.1]) S)
+    (finite_width_mass_le χ hq hp hGRH (by linarith [ha,hw.1]) S)
     (by linarith [hw.1])).trans (hcap w hw)
+
+
+theorem finite_width_integral_le
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re = 1/2)
+    {B : ℝ} (hB : 1 ≤ B) (S : Finset (Carrier χ hq hp))
+    {F : ℝ → ℝ}
+    (hF : IntegrableOn F (Icc (1:ℝ) B))
+    (hcap : ∀ w ∈ Icc (1:ℝ) B, widthMass χ hq hp w/w ≤ F w) :
+    (∫ w in Icc (1:ℝ) B, (∑ r ∈ S, widthTerm χ hq hp w r)/w) ≤
+      ∫ w in Icc (1:ℝ) B, F w := by
+  exact finite_width_integral_le_from χ hq hp hGRH (by norm_num : (0:ℝ)<1) hB S hF hcap
 
 end Dashi.GRHEPVariableWidthMassExact
