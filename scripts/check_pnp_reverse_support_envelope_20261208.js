@@ -93,5 +93,32 @@ function incremental(K,n,Q,x,cap,maxNodes=4096){
   let z=visit(0);return {...z,stats,work:cap-B.left,...(z.status==="EMPTY"?{receipt:{nodes,root:z.id}}:{})}
  }catch(e){if(e instanceof K.Refusal||e instanceof RangeError)return {status:"UNKNOWN",stats,work:cap-B.left};throw e}
 }
-module.exports={reverse,replay,campaign,incremental};
+function expandReverse(K,n,Q,x,P){
+ const ck=(b,m)=>{if(!b)throw Error(m)},bit=v=>1n<<BigInt(v-1),norm=c=>[...new Set(c)].sort((a,b)=>a-b),same=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b)),act=v=>x&bit(v)?-v:v;
+ ck(Number.isSafeInteger(n)&&n>=1,"variables");const all=(1n<<BigInt(n))-1n,guard=S=>Array.from({length:n},(_,i)=>i+1).filter(v=>!(S&bit(v))).map(act);
+ const steps=[],refs=[],put=(kind,clause,meta)=>{steps.push({kind,clause:norm(clause),...meta});return steps.length-1},ax=i=>put("ax",Q.F[i],{i}),weak=(a,c)=>{ck(steps[a].clause.every(l=>c.includes(l)),"weak");return same(steps[a].clause,c)?a:put("weak",c,{a})},res=(a,b,v)=>{ck(steps[a].clause.includes(v)&&steps[b].clause.includes(-v),"pivot");return put("res",steps[a].clause.filter(l=>l!==v).concat(steps[b].clause.filter(l=>l!==-v)),{a,b,v})};
+ for(let z of P.nodes){
+  let S=BigInt(z.start),before=[];
+  for(let j of z.forced){let T=[...new Set(Q.F[j].filter(l=>K.valid([[l]],x)).map(Math.abs))];ck(T.length===1,"forced");let v=T[0];before.push({S,j,v});S^=bit(v)}
+  let a,g=guard(S);
+  if(z.kind==="leaf")a=weak(ax(Q.F.length-1),g);
+  else {let T=z.children.map(e=>-act(e.v));a=weak(ax(z.clause),g.concat(T));for(let e of z.children)a=res(a,refs[e.id],-act(e.v))}
+  ck(same(steps[a].clause,g),"branch guard");
+  for(let j=before.length-1;j>=0;j--){let t=before[j],g0=guard(t.S),b=weak(ax(t.j),g0.concat([-act(t.v)]));a=res(b,a,-act(t.v));ck(same(steps[a].clause,g0),"forced guard")}
+  refs.push(a)
+ }
+ ck(BigInt(P.nodes[P.root].start)===all&&steps[refs[P.root]].clause.length===0,"empty root");
+ return {steps,refs}
+}
+function expansionCampaign(K,A,V){
+ let seed=127369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},count=0,lines=0,branches=0,forced=0,tampered=0;
+ for(let n=1;n<=8;n++)for(let j=0;j<100;j++){
+  let F=Array.from({length:1+rnd(5*n)},()=>Array.from({length:rnd(5)},()=> (rnd(2)?1:-1)*(1+rnd(n)))),x=BigInt(rnd(2**n)),Q=K.productiveSource(n,F,x,new K.Work(10000000));if(!Q.defect)continue;
+  let z=A.incremental(K,n,Q,x,10000000);if(z.status!=="EMPTY")continue;
+  if(!A.replay(K,n,Q,x,z.receipt,10000000))throw Error("original receipt");let P=expandReverse(K,n,Q,x,z.receipt);
+  if(!V.verify(Q.F,P))throw Error("resolution replay");count++;lines+=P.steps.length;branches+=z.stats.branches;forced+=z.stats.forced;
+  let bad={steps:P.steps.map(v=>({...v,clause:v.clause.slice()}))};bad.steps[P.refs[z.receipt.root]].clause=[1];if(V.verify(Q.F,bad))throw Error("tamper");tampered++
+ }return {count,lines,branches,forced,tampered}
+}
+module.exports={reverse,replay,campaign,incremental,expandReverse,expansionCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js'),process.argv.includes('--incremental')?incremental:reverse),null,2));
