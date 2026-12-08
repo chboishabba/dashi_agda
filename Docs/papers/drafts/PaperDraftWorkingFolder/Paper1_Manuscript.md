@@ -1837,3 +1837,7 @@ The [literal rational first-Tits terminal](https://github.com/chboishabba/dashi_
 ## 8 December 2026 — portfolio pass 21
 
 The portfolio integrates exact colour-quotient reopening and native finite conductor-tail algebra, plus selected YM source reconciliation; retain independent physical, arithmetic, proof-kernel and resource endpoints. Common physical realization remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Exact polynomial intertwining, two-sided leakage and minimal returning-memory rank provide a common consumer-relative operator contract. The actual physical generator, calibrated norm and source-domain nonlinear and infinite-dimensional completion remain independently required. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
