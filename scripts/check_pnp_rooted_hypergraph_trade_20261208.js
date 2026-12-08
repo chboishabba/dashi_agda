@@ -1,0 +1,77 @@
+'use strict';
+// Johl Brown / DASHI, ChatGPT assisted. Original signed exact-one row extraction and rooted exchange; bounded monotone flip search, no polynomial success claim.
+function hyperTrade(K,n,Q,cap,opts={}){
+ const B=new K.Work(cap),stats={rows:0,maxDegree:0,nodes:0,probes:0,forced:0,rollbacks:0,moves:0,changed:0,maxTrade:0,checks:0,best:null},done=(status,more={})=>({status,work:cap-B.left,stats,...more}),ck=(b,m)=>{if(!b)throw Error(m)};
+ try{
+ const F=Q.F.slice(),fixed=new Int8Array(n+1).fill(-1);
+ B.pay(n+1+F.length);
+ if(opts.interval){let {x,A,S}=opts.interval,all=(1n<<BigInt(n))-1n;ck([x,A,S].every(v=>typeof v==="bigint"&&v>=0n&&v<=all)&&(A&S)===A,"interval");for(let v=1;v<=n;v++){B.pay(n+1);let b=1n<<BigInt(v-1);if((A&b)||!(S&b))F.push([(x^A)&b?v:-v])}}
+ let H=[];for(let c of F){B.pay(1+c.length*c.length);ck(c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n),"literal");let a=[...new Set(c)];if(!a.some(l=>a.includes(-l)))H.push(a)}
+ for(;;){let changed=false,G=[];for(let c of H){B.pay(1+c.length);let a=[],pass=false;for(let l of c){let f=fixed[Math.abs(l)];if(f<0)a.push(l);else if(f===Number(l>0))pass=true}if(pass)continue;if(!a.length)return done("UNKNOWN",{reason:"unit conflict"});if(a.length===1){let l=a[0],v=Math.abs(l);if(fixed[v]<0){fixed[v]=Number(l>0);changed=true}else if(fixed[v]!==Number(l>0))return done("UNKNOWN",{reason:"unit conflict"})}G.push(a)}H=G;if(!changed)break}
+ const key=c=>c.slice().sort((a,b)=>a-b).join(","),D=new Map();for(let c of H){B.pay(1+c.length*c.length);D.set(key(c),c)}
+ let scopes=[],cert=new Set(),inc=Array.from({length:n+1},()=>[]),phase=new Int8Array(n+1).fill(-1);
+ for(let [k,c] of D){B.pay(1+c.length*c.length);if(c.length<2||c.length>8)continue;let yes=true,keys=[k];for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){B.pay();let p=key([-c[i],-c[j]]);if(!D.has(p))yes=false;keys.push(p)}if(!yes)continue;let j=scopes.length;scopes.push(c);for(let p of keys){B.pay();cert.add(p)}for(let l of c){B.pay();let v=Math.abs(l);inc[v].push([j,Math.sign(l)]);if(phase[v]<0)phase[v]=Number(l>0)}}
+ stats.rows=scopes.length;if(!scopes.length)return done("UNKNOWN",{reason:"no scopes"});for(let a of inc){B.pay();stats.maxDegree=Math.max(stats.maxDegree,a.length)}
+ let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
+ for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
+ let state=130369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
+ const rnd=k=>{B.pay();state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state/4294967296*k)};
+ const y=new Int8Array(n+1),locked=new Uint8Array(n+1),counts=new Int32Array(scopes.length),bad=new Set(),trail=[];
+ const truth=l=>y[Math.abs(l)]===Number(l>0);
+ function flip(v){B.pay();let d=y[v]?-1:1;y[v]^=1;for(let [j,s] of inc[v]){B.pay();counts[j]+=d*s;if(counts[j]===1)bad.delete(j);else bad.add(j)}}
+ function push(v){ck(!locked[v],"fresh flip");locked[v]=1;trail.push(v);flip(v)}
+ function undo(mark){while(trail.length>mark){let v=trail.pop();flip(v);locked[v]=0;stats.rollbacks++}}
+ function begin(){B.pay(n+1);locked.fill(0);trail.length=0;for(let v=1;v<=n;v++)if(fixed[v]>=0)locked[v]=1}
+ function init(r){B.pay(n+1+scopes.length);bad.clear();for(let v=1;v<=n;v++)y[v]=fixed[v]>=0?fixed[v]:phase[v]>=0?(r?rnd(2):1-phase[v]):(r?rnd(2):0);
+ for(let j=0;j<scopes.length;j++){let c=scopes[j];B.pay(1+c.length);counts[j]=c.filter(truth).length;if(counts[j]!==1)bad.add(j)}begin()}
+ // Monotone support search: each new flip is locked; exact alternatives
+ // cover every feasible descendant. Bound is on nodes, not claimed complete.
+ let allowance=0;
+ function repair(){
+  let mark=trail.length;
+  for(;;){B.pay();if(!bad.size)return true;if(allowance--<=0){undo(mark);return false}stats.nodes++;
+   // Select first broken row, avoiding a global scan per propagation.
+   let j=bad.values().next().value,c=scopes[j],a=[];
+   B.pay(1+c.length);if(counts[j]===0){a=c.filter(l=>!locked[Math.abs(l)]).map(Math.abs)}
+   else{let t=c.filter(truth).slice(0,2);a=t.filter(l=>!locked[Math.abs(l)]).map(Math.abs)}
+   if(!a.length){undo(mark);return false}
+   if(a.length===1){push(a[0]);stats.forced++;continue}
+   // Prefer additions in source order in initialization; no supplied plant.
+   let start=trail.length;for(let v of a){push(v);if(repair())return true;undo(start);if(allowance<=0)break}undo(mark);return false
+  }
+ }
+ function audit(){for(let j=0;j<scopes.length;j++){B.pay(1+scopes[j].length);ck(scopes[j].filter(truth).length===1,"conservation")}stats.checks++}
+ function endpoint(){let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"original witness");return done("WITNESS",{witness:String(x)})}
+ for(let r=0;r<4;r++){init(r);allowance=opts.nodeCap??(8*(n+scopes.length+1));if(!repair())continue;if(opts.audit)audit();begin();
+ let cc=new Int32Array(cross.length),broken=new Set();for(let j=0;j<cross.length;j++){B.pay(1+cross[j].length);cc[j]=cross[j].filter(truth).length;if(!cc[j])broken.add(j)}
+ for(let t=0;t<=8*(n+cross.length+1);t++){B.pay();stats.best=Math.min(stats.best??broken.size,broken.size);if(!broken.size)return endpoint();let j=broken.values().next().value,c=cross[j],choices=[],min=Infinity;
+  for(let l of c){B.pay();let v=Math.abs(l);if(locked[v])continue;stats.probes++;push(v);allowance=opts.nodeCap??(8*(n+scopes.length+1));if(repair()){
+   let delta=new Map();for(let w of trail){B.pay();let d=y[w]?1:-1;for(let [q,s] of occ[w]){B.pay();delta.set(q,(delta.get(q)??0)+d*s)}}
+   let score=0;for(let [q,d] of delta){B.pay();score+=Number(cc[q]+d===0)-Number(cc[q]===0)}B.pay(trail.length);choices.push({vars:trail.slice(),delta,score});min=Math.min(min,score)
+  }undo(0)}
+  if(!choices.length)break;B.pay(choices.length);let best=choices.filter(a=>a.score===min),p=min>=0&&rnd(10)<4?choices[rnd(choices.length)]:best[rnd(best.length)],before=broken.size;
+  for(let v of p.vars)flip(v);ck(!bad.size,"exchange exact");for(let [j,d] of p.delta){B.pay();cc[j]+=d;if(cc[j])broken.delete(j);else broken.add(j)}ck(broken.size-before===p.score,"delta");stats.moves++;stats.changed+=p.vars.length;stats.maxTrade=Math.max(stats.maxTrade,p.vars.length);
+  if(opts.audit){audit();for(let q=0;q<cross.length;q++){B.pay(1+cross[q].length);ck(cc[q]===cross[q].filter(truth).length,"cross audit")}}
+ }
+ }return done("UNKNOWN",{reason:"bounded search"})
+ }catch(e){if(e instanceof K.Refusal||e instanceof RangeError)return done("UNKNOWN",{reason:"budget or stack"});throw e}
+}
+
+function fixture(k,seed,mode="random"){
+ let rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},ids=shuffle(Array.from({length:3*k},(_,i)=>i+2)),p=ids.map(v=>rnd(2)?-v:v),P=i=>p[3*i],Q=i=>p[3*i+1],S=i=>p[3*i+2],n=3*k+1,F=[[1]],scopes=[],plant=1n;
+ for(let i=0;i<k;i++)for(let l of [P(i),Q(i),S(i)])if((l>0)===(l===S(i)))plant|=1n<<BigInt(Math.abs(l)-1);
+ if(mode==="cycle"){for(let i=0;i<k;i++)scopes.push([P(i),Q(i),S(i)],[P(i),Q(i),S((i+k-1)%k)],[P(i),Q(i),S((i+k-2)%k)])}
+ else{for(let layer=0;layer<3;layer++){let a=shuffle(Array.from({length:k},(_,i)=>i)),b=shuffle(Array.from({length:k},(_,i)=>i)),c=shuffle(Array.from({length:k},(_,i)=>i));for(let i=0;i<k;i++)scopes.push([P(a[i]),Q(b[i]),S(c[i])])}}
+ for(let c of scopes){F.push([-1,...c]);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-1,-c[i],-c[j]])}
+ if(mode==="cycle")F.push([-1,S(0),S(Math.floor(k/3)),S(Math.floor(2*k/3))]);else for(let j=0;j<4*k;j++){let c=[];while(c.length<3){let v=2+rnd(n-1);if(!c.some(l=>Math.abs(l)===v))c.push(rnd(2)?v:-v)}if(c.some(l=>Boolean(plant&(1n<<BigInt(Math.abs(l)-1)))===(l>0)))F.push([-1,...c])}
+ return {n,F,plant}
+}
+
+function campaign(K,A,S,E){
+ let rows=[],small=0,points=0,smallWitness=0,ck=(b,m)=>{if(!b)throw Error(m)};
+ for(let mode of ["cycle","random"])for(let k of [3,4])for(let t=0;t<8;t++){let {n,F,plant}=fixture(k,130369+k*100+t,mode),Q=K.productiveSource(n,F,0n,new K.Work(10000000)),z=hyperTrade(K,n,Q,1000000,{audit:true});ck(Q.defect===1&&K.valid(F,plant),"source");let count=0;for(let y=0n;y<1n<<BigInt(n);y++){points++;if(K.valid(F,y))count++}ck(count>0,"inhabited");if(z.status==="WITNESS"){ck(K.valid(F,BigInt(z.witness)),"small");smallWitness++}small++}
+ for(let mode of ["cycle","random"])for(let k of [16,32,64,96,128])for(let t=0;t<3;t++){let {n,F,plant}=fixture(k,130369+k*100+t,mode),Q=K.productiveSource(n,F,0n,new K.Work(100000000)),z=hyperTrade(K,n,Q,1000000,{audit:true}),a=A.fibreWalk(K,n,Q,1000000),s=S.signedOneAcquire(n,Q.F,{work:1000000}),e=E.exchange(K,n,Q,1000000),w=K.unitGeometrySolve(n,Q.F,1000000,"watched");ck(Q.defect===1&&K.valid(F,plant),"plant");for(let u of [z,a,e,w])if(u.status==="WITNESS")ck(K.valid(F,BigInt(u.witness)),"original");if(s.status==="WITNESS")ck(F.every(c=>c.some(l=>s.model[Math.abs(l)-1]===Number(l>0))),"modular");rows.push({mode,k,t,n,F,plant:String(plant),trade:z,fibre:{status:a.status,work:a.work},matching:{status:e.status,work:e.work},modular:{status:s.status,work:s.work},watched:{status:w.status,work:w.work}})}
+ return {small,smallWitness,points,rows}
+}
+module.exports={hyperTrade,fixture,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(...["check_pnp_mixed_source_certificate_20261129.js","check_pnp_conservation_fibre_walk_20261208.js","check_pnp_signed_one_conservation_20261208.js","check_pnp_overlapping_matching_exchange_20261208.js"].map(n=>require('./'+n))),null,2));
