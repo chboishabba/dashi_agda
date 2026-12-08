@@ -5,6 +5,7 @@ import GRHEPScalarIntervalExact
 import GRHEPFarLeftExact
 import GRHEPBoundedHeightExact
 import GRHEPContourBandMassExact
+import GRHEPNarrowHeightScalarExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Algebra.BigOperators.Intervals
@@ -3282,7 +3283,7 @@ theorem originLaurentConstant_completed {q : ℕ} [NeZero q]
     have hcomp : ∀ᶠ s in 𝓝 (0:ℂ), completedLSym χ s≠0 :=
       hDa.continuousAt.eventually_ne hD0
     have hsmall : ∀ᶠ s : ℂ in 𝓝 (0:ℂ), ‖s‖<1 :=
-      Metric.ball_mem_nhds _ (by norm_num)
+      by simpa [Metric.mem_ball,dist_zero_right] using (Metric.ball_mem_nhds (0:ℂ) (by norm_num : (0:ℝ)<1))
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds hcomp,
       mem_nhdsWithin_of_mem_nhds hsmall] with s hs hcs hsm
     have hs0 : s≠0 := by simpa using hs
@@ -3651,6 +3652,180 @@ theorem ep29_scalar_global {L Q : ℝ} (hL : Real.log 2≤L) (hQ : 1≤Q) :
 
 #print axioms ep29_global_polynomial
 #print axioms ep29_scalar_global
+
+
+-- Attach the global scalar proof to the ACTUAL integer contour.
+-- W=x/(p log x)=x^.423/log x; use the quotient form to avoid an
+-- additional arbitrary-real-power normalization interface.
+open Dashi.GRHEPNarrowHeightScalarExact
+
+theorem actual_integer_theorem29 {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 3≤q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x : ℕ} (hx : 2≤x) :
+    let L := Real.log (x:ℝ)
+    let Q := Real.log (q:ℝ)
+    ‖charPsiHalf χ x+
+      (originLaurentConstant χ (show 1<q by omega) hp+
+        ((1-parity χ:ℕ):ℂ)*(L:ℂ))+
+      (∑ p∈closedHeightZeros (LZeros (LSeam_of (show 1<q by omega) hp)) (epCutoff L),
+        (zeroMultL χ p:ℂ)*(((x:ℝ):ℂ)^p/p))-
+      (∑' j : ℕ,trivialResidue x (parity χ) j)‖ <
+      0.8*Real.sqrt x*L+
+      ((x:ℝ)/(Real.exp (0.577*L)*L))*ep29Target L Q := by
+  dsimp
+  let L := Real.log (x:ℝ)
+  let Q := Real.log (q:ℝ)
+  let p := Real.exp (0.577*L)
+  let T := p+8.509
+  let H := p+9.509
+  let d := p+7.509
+  let E := Real.exp (-L/2)
+  let W := (x:ℝ)/(p*L)
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hqR : (3:ℝ)≤q := by exact_mod_cast hq
+  have hx0 : 0<(x:ℝ) := by linarith
+  have hq0 : 0<(q:ℝ) := by linarith
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hL2 : Real.log 2≤L := Real.log_le_log (by norm_num) hxR
+  have hQ : 1≤Q := by
+    have h := Real.log_le_log (by norm_num : (0:ℝ)<3) hqR
+    dsimp [Q]; linarith [Real.log_three_gt_d9]
+  have hp0 : 0<p := Real.exp_pos _
+  have hW : 0<W := by dsimp [W]; positivity
+  have hT : 10≤T := by
+    have hh := ep29_height_lower hL2
+    dsimp [T,p]; linarith
+  have hH : 0<H := by dsimp [H]; positivity
+  have hd : 0<d := by dsimp [d]; positivity
+  have hTH : T+1=H := by dsimp [T,H]; ring
+  have hTd : T-1=d := by dsimp [T,d]; ring
+  have hcut : epCutoff L=H := rfl
+  have hS : 0<Real.sqrt (x:ℝ) := Real.sqrt_pos.2 hx0
+  have hSq : (Real.sqrt (x:ℝ))^2=x := Real.sq_sqrt hx0.le
+  have hEs : E*Real.sqrt (x:ℝ)=1 := by
+    have h := Real.exp_log hS
+    rw [Real.log_sqrt hx0.le] at h
+    have he : E=(Real.exp (L/2))⁻¹ := by dsimp [E]; rw [show -L/2= -(L/2) by ring,Real.exp_neg]
+    rw [he,h,inv_mul_cancel₀ hS.ne']
+  have hXE : (x:ℝ)*E=Real.sqrt (x:ℝ) := by
+    calc
+      _ = (Real.sqrt (x:ℝ))^2*E := by rw [hSq]
+      _ = Real.sqrt (x:ℝ)*(E*Real.sqrt (x:ℝ)) := by ring
+      _ = _ := by rw [hEs,mul_one]
+  have hXE2 : (x:ℝ)*E^2=1 := by
+    calc
+      _ = ((x:ℝ)*E)*E := by ring
+      _ = _ := by rw [hXE,mul_comm,hEs]
+  have hExp2 : Real.exp (-2*L)=1/(x:ℝ)^2 := by
+    rw [show -2*L= -(L+L) by ring,Real.exp_neg,Real.exp_add]
+    dsimp [L]
+    rw [Real.exp_log hx0,← pow_two,one_div]
+  have hLog : Real.log ((q:ℝ)*(T+1))=Q+Real.log H := by
+    rw [hTH,Real.log_mul hq0.ne' hH.ne']
+  have hR := actual_integer_explicit_formula_budget χ (show 1<q by omega) hp hGRH hx hT
+  dsimp at hR
+  rw [hTH,hTd] at hR
+  have hN : W*ep29RawNormalized L Q =
+      (1.363*(x:ℝ)*L^2+12.294*(x:ℝ)*L+
+        12.624*Real.sqrt x*L+0.893*Real.sqrt x+L+1)/H+
+      2*Real.exp 1*x*L/(Real.pi*d)+
+      Real.exp 1*x*epNearBudget q T/(Real.pi*d*L)+
+      epFarBudget q T/(Real.pi*d*x*L)+
+      Real.sqrt x*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5))/d := by
+    unfold ep29RawNormalized epNearBudget epFarBudget
+    change W*(p/H*(1.363*L^3+12.294*L^2+12.624*E*L^2+0.893*E*L+
+      E^2*L*(L+1))+2*Real.exp 1/Real.pi*(p/d)*L^2+
+      Real.exp 1/Real.pi*(p/d)*(2*((13/12)*(Q+Real.log H+0.5))*
+        ((13/12)*(Q+Real.log H+0.5)+1)+1+6/d^2+3*Real.pi/(4*d))+
+      (p/d)*E*L*(13/6)*(Q+Real.log H+0.5)+
+      (p/d)*Real.exp (-2*L)/Real.pi*(3*Real.log (H/2)+Q+Real.log Real.pi+4.570+8/d))=_
+    rw [hExp2,hLog,hTd,hTH]
+    dsimp [W]
+    field_simp [hp0.ne',hL.ne',hH.ne',hd.ne',Real.pi_ne_zero,hx0.ne']
+    ring_nf
+    nlinarith [hXE,hXE2,hSq]
+  have hScl := ep29_scalar_global hL2 hQ
+  have hW' := mul_lt_mul_of_pos_left hScl hW
+  change ‖charPsiHalf χ x+_+_ - _‖ < 0.8*Real.sqrt x*L+W*ep29Target L Q
+  rw [hcut]
+  apply lt_of_le_of_lt hR
+  rw [hN] at hW'
+  linarith
+
+-- Recover the full Chebyshev cutoff, not the half-weight proxy.
+-- The actual trivial series is at most 2/3 for either parity x>=2.
+theorem actual_trivial_series_small {x : ℝ} (hx : 2≤x) {k : ℕ} (hk : k≤1) :
+    ‖∑' j : ℕ,trivialResidue x k j‖≤2/3 := by
+  have hx1 : 1<x := by linarith
+  have hx0 : 0<x := by linarith
+  have hL : 0<Real.log x := Real.log_pos hx1
+  have hkR : (k:ℝ)≤1 := by exact_mod_cast hk
+  have H := trivialResidue_tail_bound hx1 hk 0
+  simp only [add_zero,pow_zero,mul_one] at H
+  have h1 : Real.exp (((k:ℝ)-2)*Real.log x)≤1/2 := by
+    calc
+      _ ≤ Real.exp (-Real.log x) := Real.exp_le_exp.mpr (by nlinarith [mul_nonneg (sub_nonneg.mpr hkR) hL.le])
+      _ = 1/x := by rw [Real.exp_neg,Real.exp_log hx0,one_div]
+      _ ≤ _ := div_le_div_of_nonneg_left (by norm_num) (by norm_num) hx
+  have h2 : Real.exp (-2*Real.log x)≤1/4 := by
+    rw [show -2*Real.log x= -(Real.log x+Real.log x) by ring,
+      Real.exp_neg,Real.exp_add,Real.exp_log hx0,← pow_two,← one_div]
+    apply div_le_div_of_nonneg_left (by norm_num) (by norm_num)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hx) hx0.le]
+  apply H.trans
+  apply (div_le_iff₀ (by linarith : 0<1-Real.exp (-2*Real.log x))).2
+  linarith
+
+theorem actual_primitive_integer_budget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 3≤q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x : ℕ} (hx : 2≤x) :
+    let L := Real.log (x:ℝ)
+    let Q := Real.log (q:ℝ)
+    ‖charPsi χ x‖ <
+      0.8*Real.sqrt x*L+
+      ((x:ℝ)/(Real.exp (0.577*L)*L))*ep29Target L Q+
+      Real.sqrt x*lemma30Target L Q+
+      (1.5-(parity χ:ℝ))*L+2*Q+7+parity χ+2/3 := by
+  classical
+  dsimp
+  let L := Real.log (x:ℝ)
+  let Q := Real.log (q:ℝ)
+  let O := originLaurentConstant χ (show 1<q by omega) hp+
+    ((1-parity χ:ℕ):ℂ)*(L:ℂ)
+  let Z := ∑ p∈closedHeightZeros (LZeros (LSeam_of (show 1<q by omega) hp)) (epCutoff L),
+        (zeroMultL χ p:ℂ)*(((x:ℝ):ℂ)^p/p)
+  let P := ∑' j : ℕ,trivialResidue x (parity χ) j
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hL : 0≤L := Real.log_nonneg (by linarith)
+  have hpar := parity_le_one' χ
+  have hB := actual_integer_theorem29 χ hq hp hGRH hx
+  have hZ := actual_lemma30 χ hq hp hGRH hxR
+  have hO := actual_originLaurent_bound χ (show 1<q by omega) hp hGRH
+  have hP := actual_trivial_series_small hxR hpar
+  have hJump := charPsi_half_jump χ x
+  have hOn : ‖O‖≤2*Q+7+parity χ+(1-(parity χ:ℝ))*L := by
+    have H := norm_add_le (originLaurentConstant χ (show 1<q by omega) hp)
+      (((1-parity χ:ℕ):ℂ)*(L:ℂ))
+    rw [norm_mul,Complex.norm_natCast,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hL,
+      Nat.cast_sub hpar,Nat.cast_one] at H
+    dsimp [O,Q]
+    linarith
+  let A := charPsiHalf χ x+O+Z-P
+  have H1 := norm_add_le (charPsi χ x-charPsiHalf χ x) A
+  have H2 := norm_sub_le ((charPsi χ x-charPsiHalf χ x)+A) O
+  have H3 := norm_sub_le ((charPsi χ x-charPsiHalf χ x)+A-O) Z
+  have H4 := norm_add_le ((charPsi χ x-charPsiHalf χ x)+A-O-Z) P
+  have he : (charPsi χ x-charPsiHalf χ x)+A-O-Z+P=charPsi χ x := by dsimp [A]; ring
+  rw [he] at H4
+  change ‖A‖ < _ at hB
+  change ‖Z‖ < _ at hZ
+  change ‖P‖≤_ at hP
+  linarith
+
+#print axioms actual_integer_theorem29
+#print axioms actual_primitive_integer_budget
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
