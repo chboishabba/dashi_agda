@@ -81,3 +81,35 @@ w,t=sp.symbols('w t',positive=True)
 assert sp.cancel(1/(w+sp.I*t)-1/(-w+sp.I*t)-2*w/(w*w+t*t))==0
 assert sp.cancel(sp.diff(sp.Rational(3,2)*(1-1/w)+4*sp.log(2-1/w),w)-(sp.Rational(3,2)/w**2+2/(w*(w-sp.Rational(1,2)))))==0
 print('PASS exact reflected kernel and real-width integral identities')
+# High-conductor branch: both analytical envelopes already hold at 5/7.
+# Re-execute the earlier dual count scalar receiver on precisely this domain.
+a=I(F(5,7))
+def central(Q,b,k):
+    K=Q-D; l=log(a)
+    return I('.6')*(a/pi*(l+K-1)+b*(Q+l)+k)-(l*l/2+(K-1)*l)/pi+(b*(Q+l+1)+k)/a
+
+def high_margin(Q,L,b,k):
+    U=exp(I('.577')*L)+I('9.509');u=log(U);K=Q-D
+    return target(Q,L)-central(Q,b,k)-(u*u/2+K*u+K-1)/pi+b/U
+count=0;minimum=100;depth=0
+for Q,b,k in [(I(6),I('.298'),I('4.358')),(I(49),I('.298'),I('4.358')),(I(49),I('.247'),I('6.894'))]:
+    todo=[(F('0.6931471805599453'),F(32),0)]
+    while todo:
+        l,r,d=todo.pop();m=high_margin(Q,bounds(l,r),b,k)
+        if m.a>0:
+            count+=1;depth=max(depth,d);minimum=min(minimum,float(m.a));continue
+        assert d<24,(Q,l,r,m)
+        mid=(l+r)/2;todo.extend([(l,mid,d+1),(mid,r,d+1)])
+    K=Q-D;d=I('.001');s=I('.577');l0=I(32);u0=s*l0+d
+    z0=target(Q,l0)-central(Q,b,k)-(u0*u0/2+K*u0+K-1)/pi
+    z1=2*l0/(6*pi)+I('.184')*Q-I('.337')-s*(u0+K)/pi
+    z2=1/(6*pi)-s*s/(2*pi)
+    assert min(z0.a,z1.a,z2.a)>0,(z0,z1,z2)
+# For Q>=49 the slope of target-envelope is increasing in L, since
+# d(log U)/dL <= .577. Check the lower endpoint, then extend all Q.
+L=I('0.6931471805599453');U=exp(I('.577')*L)+I('9.509')
+slope=I('.184')*L+I('1.693')-(I('.6')*a-log(a)+log(U)+1)/pi-2*I('.247')
+assert slope.a>0
+assert log(I(3)).a>I(1).b and log(I(1000)).a>I(6).b and log(I(1000)).b<I(7).a
+assert I('0.6931471805599453').b<log(I(2)).a
+print(f'PASS high_conductor_cells={count} max_depth={depth} min_margin={minimum:.9g} tail_coefficients=9 positive_slope=1')
