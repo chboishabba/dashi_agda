@@ -4862,3 +4862,116 @@ and modified full phase/history replay; exact-head
 Agda/Lean and native Fourier/acoustic GPU acceptance.
 Do not repeat an anchored fibre inverse or local
 tensor DFT theorem as a substitute for these gates.
+
+
+## AF. Actual Bishop regular pivot sequence and native higher-root acquisition
+
+Starting #1582 eb54965a, #1580 f971974e, #1579 a1abcdfd,
+#1576 723c632e, dashiCORE #5 59fe9d50 all reported mergeable.
+Keep original AE atlas and actual ambient readback. Classical
+Bishop/Murray/Csimma, prime-power cyclotomic Fourier and
+original JMD/DASHI/PolySign attribution retained.
+
+### AF1. Actual higher-root scalar and native sparse receiver
+
+Recovered dashiCORE native Ring with Phi=1+X^h+X^(2h),
+h=order/3, orders 1,3,9,27,81,243; original E8 mixed
+Smith plan and Gram-character receiver already exist.
+For zeta primitive of order 3^r, write scalar uniquely as
+sum_{j<h} zeta^j(a_j+b_j omega), omega=zeta^h.
+Original opposed probes recover every block, and root
+multiplication by zeta^e permutes block j to (j+e) mod h
+with omega carry floor((j+e)/h) modulo 3. One physical
+complex observation is not automatically the set of
+algebraic power-basis coefficient observations. No free
+higher-root phase or unknown-support acquisition.
+
+Native dashiCORE d13d8ba0 original Ring opposed code
+and twiddle receiver (decode then original shift), 8ee65bf6
+actual E8Plan forward/inverse_scaled/inverse and selected
+acquisition, 230fbad5 allocation-free sparse actual
+Gram character through depth 10. Uses original x=sum D^j R t_j,
+k^T G B^n D^j modulo 3^n at each digit; only 81 residues per
+level, explicit support/depth/dual and integer coefficient
+overflow budget, no dense address gather. Positive native
+phase convention unchanged. Existing dense limit <=3 retained.
+Original analytic Bishop higher-root phase identification and
+actual Bishop scalar transport remain distinct from exact
+native algebraic receiver.
+
+#1580 E8HigherRootPleccativeBlocksExact c9d47858 -> 04f0efaa,
+bf99002a proof root, original ambient scalar decoder with
+exact vector readback and iterated root carry. No separate
+Fourier transform. Sibling roadmap cd070240.
+Actual independent exact local script dabf6f6f, 2.37s,
+610 coefficient pairs, 1820 twiddle roundtrips, 1280
+Smith/Gram phase identities through depth 10 (896 beyond
+Eisenstein subgroup), 1280 modular digit accumulations,
+80 full-range sparse selections, 6643 dense inverse values,
+6 direct sums. Git blob df20d9535115f64ea01e583395a24e37b717a195
+matches executed file. Native Rust tests source-written only.
+
+### AF2. Constructive regular pivot root, actual sequence producer
+
+Recovered original BishopRegularRationalApproximationExact
+.realizeRegularApproximation = vendor Real.mkℝ and the
+original Nat floor-square-root, regularity and semantic
+square owners. No competing real carrier.
+For a nonnegative pivot d<=1, actual real sequence at
+p=64 n² approximates d with absolute error <=1/p.
+Clamp q=max(0,seq(d,p)), preserving this error. Define
+a_n=floor(8 n sqrt(q))/(8 n) using integer floor and original
+natural floor root; a_0=0. No real equality/order decision.
+For nonnegative real q,d,
+|sqrt(q)-sqrt(d)|² <= |q-d|, as follows by expanding
+the product of sum and absolute difference. The floor
+error <1/(8n) and q error <=1/(64n²) give
+|a_n-sqrt(d)| <=1/(4n). Equivalently a_n±1/(4n)
+bracket the nonnegative root, proved by rational square
+bounds. Thus |a_m-a_n| <=1/(4m)+1/(4n), stronger than
+vendor regularity 1/m+1/n. This defines an actual
+regular Cauchy real by the original constructor, with
+the desired square. For d<=1, |a_n²-d| <=
+(1/(4n))*(2+1/(4n)) <=9/(16n).
+At the actual vendor product precision p=2*K*n
+(K>=1), compare a_p² to seq(d,n): error <=
+9/(32*K*n)+1/n <=2/n, the actual Real.*≃*
+certificate. If d>=1/4 then a_4>=7/16>1/4,
+giving the explicit positivity witness. These are
+mathematical inequalities; lowering them to the
+original rational/Nat proof terms and inhabiting
+BishopRegularRationalApproximation and PositiveRoot
+remains. In particular no external sqrt operation is
+postulated and no claim of kernel acceptance.
+59867b70 writes actual rootApprox on R.seq using
+original Floor.floorSquareRoot, b2c281c8 proof root.
+The Agda floor root reference is finite exhaustive
+arithmetic, not a claim of fast production isqrt.
+
+8a56ee87 check_bishop_pivot_regular_root.py actual
+independent rational replay 1.03s timeout 90 exit 0:
+16 reciprocal-precision oracles incl irrational
+sqrt(1/2) with exact rational square comparisons,
+512 root/square enclosures, 16384 cross-precision
+regularity, 1536 vendor product precision controls.
+Executed blob e9dbbb6654948bf9f2558f3a38e99d5108cf960e.
+Replayed original check_loewner_log_winding.py
+(64 branch products, 200 signed powers, 5 phase
+controls, nonzero winding product-one) and
+check_hopf_constructive_atlas_path.py (25 atlas
+bases, 14 closed lifts, 2 branch-cut open lifts,
+6 Loewner rotations, refusal controls), exact
+previous blobs 60587bf00917fb6e4b8ebd0084fcbab28b6d437b,
+42f31b28c00576650e92b4fcb703b81115a50c17.
+Full algebraic phase/history dependencies not
+present in local runtime, not replayed. No Agda,
+Lean, Cargo, GPU, CI or master merge. Recovered
+original E8BishopSpectralPhaseExact actual
+phaseAdd/phaseUnit and selected omega transport;
+Bishop complex carrier bridge and higher-root
+analytic phase identification still require source
+attachment. General nonalgebraic wall coincidence,
+actual constructive root proof elaboration, smooth
+atlas/Chern, full history and native acceptance
+remain; do not reintroduce another local DFT or
+anchored phase reconstruction.
