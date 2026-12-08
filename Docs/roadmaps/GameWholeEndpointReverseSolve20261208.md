@@ -1,3 +1,5 @@
+> **Canonical implementation ownership (2026-12-08):** dashiRTX [#5](https://github.com/chboishabba/dashiRTX/pull/5), `native/game` and `native/sudoku`, packages dashi-game-kernel and dashi-sudoku. General native renderer dashiRTX #6; proofs here; shared backend dashiCORE #7. Former SLR #88/#89 closed with zero diff; their references below are historical provenance only. The exact relocation commit is dff7bbb5878357ba2abd1b2c16817f4872216be2. Host gate: `python native/game/tests/check_game_host.py` from dashiRTX. No SLR checkout/build dependency, no CI/GPU before host and device admission.
+
 # Game P0 — complete endpoint reverse-solve and authoritative gap cut (2026-12-08)
 
 Supersedes the earlier rolling outstanding lists for chess, Sudoku, Go and RTX. Source-written != compiler accepted; finite controls != native or GPU receipts. No CI, no GPU execution. Preserve original owners, do not re-prove generic inverses or invent a new execution architecture.
@@ -15,7 +17,7 @@ E3 Evaluate and compare actual total cost/playing strength under matched workloa
 
 ## Audited donor source pins (not a claim every repository file was inspected)
 
-- SLR #88 d1935199e8a958b8fc874ec3df95ab0446b5dd40: crates/sl-sudoku/src/lib.rs, hall.rs, spectral.rs, masked.rs, phase.rs, projection.rs, conditional.rs and README. Actual unique/multiple/unsat/budget API and independent witness verification. Exact disjoint source merge into #89 at 97cbe814538b20f7f1a2225e39fdd8d9504a8a20, both parents retained; local Cargo dependency. No copy-fork of solver.
+- SLR #88 d1935199e8a958b8fc874ec3df95ab0446b5dd40: native/sudoku/src/lib.rs, hall.rs, spectral.rs, masked.rs, phase.rs, projection.rs, conditional.rs and README. Actual unique/multiple/unsat/budget API and independent witness verification. Exact disjoint source merge into #89 at 97cbe814538b20f7f1a2225e39fdd8d9504a8a20, both parents retained; local Cargo dependency. No copy-fork of solver.
 - Agda #1583 85ce61ef35201c3d7921cf8a435b8bea0ffe93d4: exact cover/Hall/indexed carrier/conditional moment/masked affine/spectral box/energy. These own the Sudoku math, not a new game theorem.
 - Agda master ConsumerDescentMinimalObserverExact (inspected master file), SituatedFibreDynamicsEverything search result and #1585 edf9305487a59184b0f39866234ccfde3ea83867 InvariantSubspaceConsumerPolynomialTransportExact: canonical least sufficient consumer, polynomial reopening/intervention transport. Actual game key and evaluator commutation are remaining concrete receivers.
 - SLR #89 original a39e524a751e26ececee389f1407ea4e4b382439, advanced in this sprint: Dag/history/counts/Go/runtime/staging. Parallel Go sources now include capture horizon quotient, relevant superko projection, one-sided region envelope, resident GoRuntime, GTP and SGF line support. Retain these, do not implement another GTP or Go region engine.
@@ -51,7 +53,7 @@ E3 Evaluate and compare actual total cost/playing strength under matched workloa
 ## Executed independent local controls and source acceptance
 
 SLR tests/check_whole_game_cut.py: 3,000 layered shared DAGs, actual lazy-edge attachments modeled, old/new optimistic both 85,488 steps / 9,676 leaf observations. Optional proof-order model 82,047 steps / 9,356 leaves, 1,021,717 extra cost-edge scans; 880 improved, 90 regressed, 2,030 equal. This is not native cost or speedup. Geometry 8,192 transitions, 26,533 changed squares, all dense/antipodal matches. King-only board graph 7,224 states / 44,352 directed legal edges, 153,750 clock rank comparisons, 256 tile transitions / 4,194,304 pixel comparisons. These are Python models executed locally, not Rust, Agda or GLSL. 
-Host acceptance entry: SLR crates/sl-game-kernel/tests/check_game_host.py (offline cached dependencies, per-child 90s, process-group kill, no GPU); source-written. Device fixture after host PASS via dashiRTX game_vulkan_bridge.py with clean pinned #7 checkout, explicitly admitted queue family/policy, finite fence, separately supervised process and current device lease. No run requested or initiated here. Current container lacks cargo/rustc/agda/glslc/spirv-val.
+Host acceptance entry: SLR native/game/tests/check_game_host.py (offline cached dependencies, per-child 90s, process-group kill, no GPU); source-written. Device fixture after host PASS via dashiRTX game_vulkan_bridge.py with clean pinned #7 checkout, explicitly admitted queue family/policy, finite fence, separately supervised process and current device lease. No run requested or initiated here. Current container lacks cargo/rustc/agda/glslc/spirv-val.
 
 ## Prior art and provenance
 
