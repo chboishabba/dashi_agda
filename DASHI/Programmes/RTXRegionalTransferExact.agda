@@ -93,3 +93,54 @@ massEnclosure lo hi ps =
   enclosed (massTotal ps * lo) (weightedTotal ps) (massTotal ps * hi)
     (massLower lo hi ps) (massUpper lo hi ps)
 
+
+
+-- Pointwise budget fold for a joint receiver/source frontier.
+-- Each receiver selects exactly one child at receiver splits and sums
+-- all source children at source splits. Actual geometric partition and
+-- outward division remain native/physical correspondence obligations.
+record Budgeted : Set where
+  constructor budgeted
+  field
+    interval : Enclosed
+    allowance : Nat
+    widthBound : high interval ≤ low interval + allowance
+open Budgeted
+
+shuffleAdd : ∀ a b c d →
+  (a + b) + (c + d) ≡ (a + c) + (b + d)
+shuffleAdd a b c d =
+  trans (+-assoc a b (c + d))
+    (trans (cong (a +_)
+      (trans (sym (+-assoc b c d))
+        (trans (cong (_+ d) (+-comm b c)) (+-assoc c b d))))
+      (sym (+-assoc a c (b + d))))
+
+addBudgeted : Budgeted → Budgeted → Budgeted
+addBudgeted a b =
+  budgeted (plus (interval a) (interval b)) (allowance a + allowance b)
+    (≤-trans (+-mono-≤ (widthBound a) (widthBound b))
+      (≤-reflexive (shuffleAdd (low (interval a)) (allowance a)
+                              (low (interval b)) (allowance b))))
+
+sumBudgeted : List Budgeted → Budgeted
+sumBudgeted [] = budgeted (enclosed 0 0 0 ≤-refl ≤-refl) 0 ≤-refl
+sumBudgeted (a ∷ as) = addBudgeted a (sumBudgeted as)
+
+-- The boolean is the supplied geometric selection for this receiver.
+-- Source splits add; receiver splits do not duplicate their contribution.
+data PointwiseCut : Set where
+  retained : Budgeted → PointwiseCut
+  sourceSplit : PointwiseCut → PointwiseCut → PointwiseCut
+  receiverSplit : Bool → PointwiseCut → PointwiseCut → PointwiseCut
+
+evaluateCut : PointwiseCut → Budgeted
+evaluateCut (retained a) = a
+evaluateCut (sourceSplit a b) = addBudgeted (evaluateCut a) (evaluateCut b)
+evaluateCut (receiverSplit true a b) = evaluateCut a
+evaluateCut (receiverSplit false a b) = evaluateCut b
+
+cutAdmitted : ∀ (c : PointwiseCut) (t : Nat) →
+  allowance (evaluateCut c) ≤ t →
+  high (interval (evaluateCut c)) ≤ low (interval (evaluateCut c)) + t
+cutAdmitted c t p = ≤-trans (widthBound (evaluateCut c)) (+-mono-≤ ≤-refl p)
