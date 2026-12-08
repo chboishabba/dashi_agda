@@ -33,6 +33,7 @@ pub struct Work {
     pub transfer_cache_slots:u64,pub transfer_cache_hits:u64,pub transfer_cache_misses:u64,pub transfer_cache_evictions:u64,
     pub regional_box_keys:u64,pub regional_line_checks:u64,pub regional_filter_slots:u64,pub regional_removed:u64,pub regional_passes:u64,pub regional_products:u64,
     pub regional_cache_slots:u64,pub regional_cache_hits:u64,pub regional_cache_misses:u64,pub regional_cache_evictions:u64,pub regional_inverse_slots:u64,
+    pub regional_line_wakes:u64,pub regional_queue_pushes:u64,pub regional_projection_slots:u64,pub regional_projection_zeroes:u64,
     pub interface_transitions:u64,pub interface_keys:u64,pub interface_removed:u64,pub interface_decode_attempts:u64,
     pub quadratic_ops:u64,pub quadratic_rounds:u64,pub quadratic_rows:u64,pub quadratic_initial_free:u64,pub quadratic_final_free:u64,pub quadratic_lift_rank:u64,pub quadratic_linear:u64,pub quadratic_removed:u64,
     pub quadratic_pair_queries:u64,pub quadratic_pair_exclusions:u64,pub quadratic_pair_implications:u64,pub quadratic_filtered_keys:u64,
