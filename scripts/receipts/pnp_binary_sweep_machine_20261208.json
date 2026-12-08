@@ -1,0 +1,47 @@
+{
+  "source": "860c344d0f07e71ece6a05dc221c5606eb06f8e8",
+  "cases": 256,
+  "steps": 47039524,
+  "maxCells": 74,
+  "wide": [
+    {
+      "bits": 32,
+      "steps": 56511,
+      "cells": 182,
+      "clockBits": 34
+    },
+    {
+      "bits": 64,
+      "steps": 193727,
+      "cells": 342,
+      "clockBits": 66
+    },
+    {
+      "bits": 128,
+      "steps": 713919,
+      "cells": 662,
+      "clockBits": 130
+    },
+    {
+      "bits": 256,
+      "steps": 2737343,
+      "cells": 1302,
+      "clockBits": 258
+    },
+    {
+      "bits": 1024,
+      "steps": 42403007,
+      "cells": 5142,
+      "clockBits": 1026
+    }
+  ],
+  "states": [
+    408,
+    408
+  ],
+  "alphabet": 163,
+  "rules": [
+    66504,
+    66504
+  ]
+}
