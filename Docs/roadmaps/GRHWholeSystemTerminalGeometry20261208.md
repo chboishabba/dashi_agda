@@ -827,3 +827,113 @@ Lemma30 and principal conditional Schoenfeld. Original integer
 rounded Perron retained, real-cutoff EP1 distinct. No new generic
 residue theorem, CI, merge, kernel, unconditional RH/GRH or native
 wide/V3 acceptance.
+
+
+### 9 December — fixed strip, ordered residual limit, one-mass horizontal budget
+
+Entry #1559 5bf24a4b, portfolio #1567 bc4bbc95 inspected (Paper8
+ordered same-object limits, Paper9 exact directed arithmetic and
+separate kernel acceptance, portfolio pass45). Reuse the pattern
+of bounding the entire signed residual before its limit; no
+physical/YM hypothesis imported into GRH. Existing original
+LZeros/zeroMultL, closedHeightZeros, actual selected rectangle,
+reflected mass, canonical pair tsum and actual Hadamard owners.
+
+17b75913 actual_rectangle_zero_partition and
+actual_selected_rectangle_split: U=N+.5, parity a, actual
+negative trivial addresses a-2j (j>=1) included iff 2j<=N+a.
+Original fixed nontrivial strip, filtered from the closed actual
+height carrier at |h_-|+|h_+|; disjoint union with image of natural
+range floor((N+a)/2) via j=i+1. Nontrivial residues negative
+-m x^rho/rho, trivial residues positive x^(a-2j)/(2j-a), canonical
+b_a shared. No caller-supplied zero list or conditional rearrangement.
+09465ce6 absolute trivialResidue_summable and tail bound:
+tail after K terms <= x^(a-2)*x^(-2K)/(1-x^-2) (x>1);
+trivialCount cofinal, prefix tends to full tsum. Actual
+actual_contour_residual_limit: normalize R, B, T, V left integrals;
+R+B-T-V=origin-NZ+P_N. Let D=R-origin+NZ. Then D-P_N-V=T-B.
+For fixed heights and uniform finite horizontal bounds B1,B2,
+take limit of norm D-P_N-V, using actual left integral ->0
+and trivial prefix ->sum. Obtain |D-P_inf|<=B1+B2. This is a
+quantitative finite-to-infinite receiver, NOT an equality to two
+separately constructed improper horizontal integrals. No need to
+construct those integrals for the desired EP bound. Horizontal
+bounds remain explicit premises at this receiver.
+
+2c10b39c actual_omitted_band: fixed signed strip within symmetric
+closed T+1 family, omitted zeros satisfy T-1<=|gamma|<=T+1.
+Inject finite difference into same Carrier subtype preserving all
+multiplicities, actual_signed_band_uniform and critical line power
+norm yield omitted spectral norm <=sqrt(x)*(13/6)M/(T-1),
+M=log(q(T+1))+.5, GRH conditional. No BMOR count authority in
+this omitted-band step.
+
+b92eee6e actual_quantitative_height: choose K+1 equally spaced
+midpoints in closed unit-radius band, K cardinal of actual zero
+set in that band. A zero obstructs at most one midpoint at strict
+distance <1/(K+1), so finite pigeonhole gives unblocked midpoint.
+Boundary distance >=1/(K+1) pays all exterior zeros too. Multiplicity
+>=1 from finite analytic order at actual nontrivial zeros. K<=J
+=(13/12)M by actual near_multiplicity_le and mass at original
+center v=+/-T, T>=10. Thus actual selected h strictly inside band,
+clearance >=1/(J+1) from EVERY actual nontrivial zero. No sorting
+or loss of repeated ordinate fibres. Reuse shifted actual mass
+at selected h separately, not original band count for shifted band.
+
+5d5143bd paired_mass_pointwise and actual_paired_height_budget:
+f=(s-rho)^-1-(w-rho)^-1, w=2+ih, -1<=Re(s)<=3, Im(s)=h,
+y=gamma-h, reflected kernel k(y)=3/(9/4+y^2).
+If |y|<=1, |f|<=2(J+1) and k>=12/13, so
+ |f|<=(13/6)(J+1)k.
+If |y|>=1, |f|<=3/y^2<=(13/4)k and J>=1/2
+(the actual M>=.5 suffices), so SAME coefficient dominates.
+Multiply by actual m(rho), sum once by existing positive
+massTerm_summable and completed_paired_actual:
+ |D(s)-D(w)|<= (13/6)(J+1)M =2J(J+1).
+This avoids prior duplicate near+outer payment (13/4)M;
+no assumption that both subsets separately exhaust M.
+b3155abc actual_horizontal_logDeriv_from_arch consumes actual
+off-Gamma-pole arch identity, original right line norm<=1,
+and this one-mass bound. Conclusion |F(s)|<=2J(J+1)+1+A
+with explicit remaining half-digamma difference bound A.
+
+Ordinary derivation for next existing digamma transport (not yet
+Lean source): a0=(s+parity)/2, b0=(w+parity)/2, both imaginary
+parts h/2, Re(a0)>=-.5, Re(b0)>=1, |a0-b0|<=1.5.
+Shift both once by 1; positive real parts >=.5. Existing digamma
+prefix limits yield difference bounded by |a0-b0| times
+sum_n 1/((n+.5)^2+(h/2)^2). Monotone integral comparison <=
+4/h^2+pi/|h| (separate n=0 and integrate from 0), and recurrence
+adds |a0-b0|/(|a0||b0|)<=6/h^2. Dividing by 2 gives
+A<=6/h^2+3pi/(4|h|), original allowance retained. Remaining
+source: recurrence, positive prefix comparison and arctan integral
+attachment on pinned actual digamma, no new archimedean actor.
+Original Theorem29 ordinary scalar certificate with previous
+larger R remains sufficient once its source premises are attached;
+do not rerun optimization of all decimal constants prematurely.
+
+Actual local execution (timeout90 Python, SymPy/Fraction, no CI):
+6e1787d0 scripts/check_grh_ep_prefix_limit.py PASS 5454:
+200 exact prefix counts,4000 tail/term comparisons,2 symbolic
+contour identities,468 strip tests,784 monotone tail checks;
+blob 92bc4de7537049bcd5a6bee040968b9c35d0528c matched.
+842b30c6 scripts/check_grh_ep_grid_clearance.py PASS 79981:
+5005 multisets of rational ordinates,74976 exterior checks,
+blob 4c621cc773e5684c1a3862ddeefe3f7bb3662412 matched.
+734cdad7 scripts/check_grh_ep_paired_mass.py PASS 12886:
+2006 near,10880 far exact squared rational paired inequalities,
+blob c03323d8a80460d8850a1a04d9cb01244b4ea3cc matched.
+Total 98321 finite controls (not directed whole analytic proof).
+Lean/Lake absent, all new Lean bodies unelaborated candidates.
+Mathlib finite pigeonhole, summability, PNT+ canonical product,
+zeta23 original contour and EP authorship retained.
+
+Remaining controlling quantitative cut: actual half-digamma
+difference, finite horizontal integrals including far-left
+monotonic log ratio bound and right tails; combine existing
+actual_contour_residual_limit, actual_omitted_band, rounded
+integer Perron, selected height clearance and source-written
+left decay. Canonical b_a actual bound, Theorem29 scalar lowering,
+primitive estimate, existing narrow Lemma30 and principal
+conditional Schoenfeld into uniform EP3. Real cutoff and native
+wide/V3 independent. No unconditional RH/GRH or kernel claim.
