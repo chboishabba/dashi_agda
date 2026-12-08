@@ -707,3 +707,113 @@ allTraceOptimal {opening = opening} {floor = floor}
 robustSettlementControl :
   worstOpening (lateDebit ∷ earlyDebit ∷ []) 0 ≡ 10
 robustSettlementControl = refl
+
+------------------------------------------------------------------------
+-- Intermediate survival floors, not just endpoint feasibility. A schedule
+-- may be terminally solvent yet fail the household / liquidity floor early.
+------------------------------------------------------------------------
+record FloorWindow : Set where
+  constructor floor-window
+  field
+    incomingBeforeDue paymentDue floorAfter : Nat
+
+open FloorWindow public
+
+minimumFloorOpening : List FloorWindow → Nat → Nat
+minimumFloorOpening [] floor = floor
+minimumFloorOpening (w ∷ ws) floor =
+  gap (incomingBeforeDue w)
+    (paymentDue w + maxReserve (floorAfter w) (minimumFloorOpening ws floor))
+
+data FloorTrace : Nat → List FloorWindow → Nat → Set where
+  floorFinal : ∀ {opening floor} (extra : Nat) →
+    opening ≡ floor + extra → FloorTrace opening [] floor
+  floorAdvance : ∀ {opening closing floor w ws} →
+    opening + incomingBeforeDue w ≡ paymentDue w + closing →
+    (floorExcess : Nat) → closing ≡ floorAfter w + floorExcess →
+    FloorTrace closing ws floor → FloorTrace opening (w ∷ ws) floor
+
+extendFloorTrace : ∀ {opening ws floor} →
+  FloorTrace opening ws floor → (extra : Nat) →
+  FloorTrace (opening + extra) ws floor
+extendFloorTrace {floor = floor} (floorFinal spare eq) extra =
+  floorFinal (spare + extra)
+    (trans (cong (λ x → x + extra) eq) (+-assoc floor spare extra))
+extendFloorTrace {opening = opening}
+  (floorAdvance {closing = closing} {w = w} eq spare floorEq rest) extra =
+  floorAdvance
+    (trans (swapTail opening extra (incomingBeforeDue w))
+      (trans (cong (λ x → x + extra) eq) (+-assoc (paymentDue w) closing extra)))
+    (spare + extra)
+    (trans (cong (λ x → x + extra) floorEq) (+-assoc (floorAfter w) spare extra))
+    (extendFloorTrace rest extra)
+
+minimumFloorTrace : (ws : List FloorWindow) (floor : Nat) →
+  FloorTrace (minimumFloorOpening ws floor) ws floor
+minimumFloorTrace [] floor = floorFinal zero (sym (+-identityʳ floor))
+minimumFloorTrace (w ∷ ws) floor with
+  openingBalance (incomingBeforeDue w)
+    (paymentDue w + maxReserve (floorAfter w) (minimumFloorOpening ws floor))
+  | maxRight (floorAfter w) (minimumFloorOpening ws floor)
+... | spare , eq | tailSpare , tailEq =
+  floorAdvance
+    (trans eq (+-assoc (paymentDue w)
+      (maxReserve (floorAfter w) (minimumFloorOpening ws floor)) spare))
+    (gap (floorAfter w) (minimumFloorOpening ws floor) + spare)
+    (+-assoc (floorAfter w) (gap (floorAfter w) (minimumFloorOpening ws floor)) spare)
+    (subst (λ n → FloorTrace n ws floor)
+      (sym (cong (λ x → x + spare) tailEq))
+      (extendFloorTrace (extendFloorTrace (minimumFloorTrace ws floor) tailSpare) spare))
+
+floorTraceOptimal : ∀ {opening ws floor} →
+  FloorTrace opening ws floor →
+  Σ Nat (λ extra → opening ≡ minimumFloorOpening ws floor + extra)
+floorTraceOptimal (floorFinal spare eq) = spare , eq
+floorTraceOptimal {opening = opening} {floor = floor}
+  (floorAdvance {closing = closing} {w = w} {ws = ws} eq spare floorEq rest)
+  with floorTraceOptimal rest
+... | tailExtra , tailEq with
+  maxOptimal (floorAfter w) (minimumFloorOpening ws floor)
+    closing spare tailExtra floorEq tailEq
+... | extra , closeEq =
+  openingOptimal (incomingBeforeDue w)
+    (paymentDue w + maxReserve (floorAfter w) (minimumFloorOpening ws floor))
+    opening extra
+    (trans eq
+      (trans (cong (λ x → paymentDue w + x) closeEq)
+        (sym (+-assoc (paymentDue w)
+          (maxReserve (floorAfter w) (minimumFloorOpening ws floor)) extra))))
+
+earlySurvivalFloor : List FloorWindow
+earlySurvivalFloor = floor-window 0 0 5 ∷ floor-window 5 0 0 ∷ []
+
+intermediateFloorCannotBeErased :
+  minimumFloorOpening earlySurvivalFloor 0 ≡ 5
+intermediateFloorCannotBeErased = refl
+
+------------------------------------------------------------------------
+-- Binding shared physical pool: exact displacement, not an empirical claim
+-- that a data-centre project always displaces a residential project.
+------------------------------------------------------------------------
+cancelSuffix : (k : Nat) {a b : Nat} → a + k ≡ b + k → a ≡ b
+cancelSuffix k {a} {b} e =
+  cancelPrefix k (trans (+-comm k a) (trans e (+-comm b k)))
+
+bindingPoolDisplacement : (oldEssential newEssential oldDiscretionary delta : Nat) →
+  oldEssential + oldDiscretionary ≡ newEssential + (oldDiscretionary + delta) →
+  oldEssential ≡ newEssential + delta
+bindingPoolDisplacement oldEssential newEssential oldDiscretionary delta e =
+  cancelSuffix oldDiscretionary
+    (trans e (trans (cong (λ x → newEssential + x) (+-comm oldDiscretionary delta))
+      (sym (+-assoc newEssential delta oldDiscretionary))))
+
+-- The theorem requires a fixed fully allocated pool. Capacity expansion,
+-- slack, substitution, additional imports and time changes must be modelled
+-- before attributing observed housing displacement to discretionary demand.
+typedBindingPoolDisplacement : ∀ {u}
+  (oldEssential newEssential oldDiscretionary delta : Q.Quantity u) →
+  oldEssential Q.⊕ oldDiscretionary ≡
+    newEssential Q.⊕ (oldDiscretionary Q.⊕ delta) →
+  oldEssential ≡ newEssential Q.⊕ delta
+typedBindingPoolDisplacement (Q.qty a) (Q.qty b) (Q.qty c) (Q.qty d) eq =
+  cong Q.qty (bindingPoolDisplacement a b c d (cong Q.magnitude eq))
