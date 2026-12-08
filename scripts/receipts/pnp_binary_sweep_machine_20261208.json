@@ -1,5 +1,6 @@
 {
   "source": "860c344d0f07e71ece6a05dc221c5606eb06f8e8",
+  "independentLiteralComparisons": 256,
   "cases": 256,
   "steps": 47039524,
   "maxCells": 74,
@@ -8,30 +9,35 @@
       "bits": 32,
       "steps": 56511,
       "cells": 182,
+      "envelope": 144240,
       "clockBits": 34
     },
     {
       "bits": 64,
       "steps": 193727,
       "cells": 342,
+      "envelope": 489840,
       "clockBits": 66
     },
     {
       "bits": 128,
       "steps": 713919,
       "cells": 662,
+      "envelope": 1795440,
       "clockBits": 130
     },
     {
       "bits": 256,
       "steps": 2737343,
       "cells": 1302,
+      "envelope": 6864240,
       "clockBits": 258
     },
     {
       "bits": 1024,
       "steps": 42403007,
       "cells": 5142,
+      "envelope": 106089840,
       "clockBits": 1026
     }
   ],
