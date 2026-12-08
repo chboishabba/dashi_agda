@@ -1,5 +1,8 @@
 # DASHI Sudoku exact-cover P0
 
+**Controlling superseding P0 (2026-12-08):** [SudokuWholeGeometryP0.md](SudokuWholeGeometryP0.md). Exact joint band-boundary join, capped-count proof DAG, all-support reopening, real LP normalization and independently executed byte-matched controls now control the remaining work. Historical tables below are retained as history, not the current frontier.
+
+
 Owner: Johl Brown / DASHI. Ordinary Sudoku, exact cover and Algorithm X are
 prior art (Donald Knuth, Dancing Links, 2000); generalized Sudoku complexity
 is established by Yato and Seta. No priority claim for those results.
