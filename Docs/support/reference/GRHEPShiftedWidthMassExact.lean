@@ -1,6 +1,8 @@
 import GRHEPVariableWidthMassExact
 import Zeta23.ThmE.FullLineChiProof
 import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! DASHI / Johl Brown. Shifted width of the original completed Dirichlet
 divisor. Reflection is at 1/2 ± w at the SAME height, not opposite
@@ -234,6 +236,10 @@ theorem logDeriv_sharp_right (hχ1 : χ≠1) {c : ℝ} (hc : 1<c) (t : ℝ) :
 open Filter Topology MeasureTheory
 open scoped Interval
 
+private theorem ofReal_deriv (t : ℝ) : HasDerivAt (fun u : ℝ => (u:ℂ)) (1:ℂ) t := by
+  simpa only [Complex.ofRealCLM_apply,Complex.ofReal_one] using
+    (Complex.ofRealCLM.hasDerivAt (x:=t))
+
 private theorem real_shift_ne {z : ℂ} (hz : 0<z.re) {t : ℝ} (ht : 0≤t) :
     (t:ℂ)+z ≠ 0 := by
   intro h
@@ -267,7 +273,7 @@ theorem digamma_cell_log {z : ℂ} (hz : 0<z.re) (j : ℕ) :
       left
       simp
       linarith [ht.1]
-    have h := (Complex.hasDerivAt_ofReal t).add_const z
+    have h := (ofReal_deriv t).add_const z
     simpa [L,f] using h.clog_real hsl
   have he := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hi
   have hconst : IntervalIntegrable (fun _ : ℝ => f a) volume a (a+1) :=
@@ -425,9 +431,9 @@ private theorem reciprocal_arc_chord {z : ℂ} (hz : 0<z.re)
     rw [Set.uIcc_of_le hxy] at ht
     have hn := real_shift_ne hz (hx.trans ht.1)
     have hd := (hasDerivAt_id ((t:ℂ)+z)).inv hn
-    have hshift : HasDerivAt (fun u : ℝ => (u:ℂ)+z) (1:ℂ) t :=
-      (Complex.hasDerivAt_ofReal t).add_const z
-    have h := hd.scomp t hshift
+    have hshift : HasDerivAt (fun u : ℂ => u+z) (1:ℂ) (t:ℂ) :=
+      (hasDerivAt_id (t:ℂ)).add_const z
+    have h := (hd.comp (t:ℂ) hshift).comp_ofReal
     simpa [f,g,div_eq_mul_inv] using h
   have hg : IntervalIntegrable g volume x y := by
     apply ContinuousOn.intervalIntegrable
@@ -486,7 +492,7 @@ theorem digamma_cell_height {z : ℂ} (hz : 0<z.re)
       left
       simp
       linarith [ht.1]
-    simpa [L,f] using ((Complex.hasDerivAt_ofReal t).add_const z).clog_real hsl
+    simpa [L,f] using ((ofReal_deriv t).add_const z).clog_real hsl
   have he := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hi
   have hconst : IntervalIntegrable (fun _ : ℝ => f a) volume a (a+1) :=
     intervalIntegrable_const
@@ -613,7 +619,10 @@ private theorem arch_real_digamma {w : ℝ} (hw : 1/2<w) :
     (Complex.digamma ((right w 0+(parity χ:ℂ))/2)).re ≤
       Real.log (w+1.5)-Real.log 2 := by
   let a := (1/2+w+(parity χ:ℝ))/2
-  have ha : 0<a := by dsimp [a]; positivity
+  have ha : 0<a := by
+    have hpar : 0≤(parity χ:ℝ) := Nat.cast_nonneg _
+    dsimp [a]
+    linarith
   have ha1 : a≤(w+1.5)/2 := by
     have h := parity_le_one' χ
     have h' : (parity χ:ℝ)≤1 := by exact_mod_cast h
