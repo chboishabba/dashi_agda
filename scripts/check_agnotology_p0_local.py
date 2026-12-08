@@ -24,6 +24,7 @@ SCRIPTS = (
     'check_agnotology_face_successor_matching.py',
     'check_agnotology_finite_future_subset.py',
     'agnotology_finite_quotient.py',
+    'check_agnotology_native_certificate.py',
 )
 
 def main():
