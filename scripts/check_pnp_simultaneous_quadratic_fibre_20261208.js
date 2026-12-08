@@ -9,7 +9,7 @@ function quadraticAcquire(n,input,caps={}){
  const done=(status,extra={})=>({status,work,cells,radical,fibre,coarse,trials,...extra});
  const vec=()=>{reserve(n);return Array(n).fill(0)};
  const axis=i=>{const v=vec();v[i]=1;return v};
- const dot=(x,y)=>{pay(1+n);let a=0;for(let i=0;i<n;i++)a=mod(a+x[i]*y[i]);return a};
+ const dot=(x,y)=>{pay(1+x.size);let a=0;for(const [i,b] of x)a=mod(a+b*y[i]);return a};
  try{
   // Upper-triangular monomial inventory. Multiple occurrences add modulo 3.
   pay(1+n+input.length);const F=input.map(f=>{
@@ -20,7 +20,7 @@ function quadraticAcquire(n,input,caps={}){
    const l=[...L].filter(([,a])=>a),q=[...Q].filter(([,a])=>a).map(([k,a])=>[Math.floor(k/n),k%n,a]);reserve(l.length*2+q.length*3);return {c:mod(f.c),l,q}
   });
   function ev(f,x,hom=false){pay(1+f.q.length+(hom?0:f.l.length));let a=hom?0:f.c;if(!hom)for(const [i,b] of f.l)a=mod(a+b*x[i]);for(const [i,j,b] of f.q)a=mod(a+b*x[i]*x[j]);return a}
-  function polar(f,v){const z=vec();pay(1+n+f.q.length);for(const [i,j,a] of f.q){z[i]=mod(z[i]+a*v[j]);z[j]=mod(z[j]+a*v[i])}return z}
+  function polar(f,v){const z=new Map();pay(1+f.q.length);function add(i,a){const b=mod((z.get(i)??0)+a);if(b){if(!z.has(i))reserve(1);z.set(i,b)}else z.delete(i)}for(const [i,j,a] of f.q){add(i,a*v[j]);add(j,a*v[i])}return z}
   // Deterministic online echelon. Each inserted row is reduced against earlier pivots.
   function echelon(d){const P=Array(d).fill(null);reserve(d);
    function insert(v,b=0){pay(1+d);reserve(d+1);let a=v.slice(),t=b;
@@ -45,14 +45,14 @@ function quadraticAcquire(n,input,caps={}){
   for(const v of supplied)ck(v.length===n&&v.every(a=>Number.isInteger(a)&&a>=-1&&a<=2),"direction");
   for(const v0 of [...supplied,...indices]){
    const v=typeof v0==="number"?axis(v0):v0.map(mod);let ok=true;
-   for(const f of F){if(ev(f,v,true)!==0){ok=false;break}const b=polar(f,v);for(const k of K){if(dot(b,k)!==0){ok=false;break}}if(!ok)break}
+   for(const f of F){if(ev(f,v,true)!==0){ok=false;break}const b=polar(f,v);if(b.size)for(const k of K){if(dot(b,k)!==0){ok=false;break}}if(!ok)break}
    if(ok&&P.insert(v)===1)K.push(v);
   }
   fibre=K.length;
   // Complete to a basis, then certify every common fibre pair explicitly.
   const C=[];for(let i=0;i<n;i++){const v=axis(i);if(P.insert(v)===1)C.push(v)}
   coarse=C.length;ck(coarse+fibre===n,"basis");
-  for(const f of F)for(let i=0;i<K.length;i++){ck(ev(f,K[i],true)===0,"isotropy");const b=polar(f,K[i]);for(let j=0;j<i;j++)ck(dot(b,K[j])===0,"common polar");}
+  for(const f of F)for(let i=0;i<K.length;i++){ck(ev(f,K[i],true)===0,"isotropy");const b=polar(f,K[i]);if(b.size)for(let j=0;j<i;j++)ck(dot(b,K[j])===0,"common polar");}
   if(coarse>cap)return done("UNKNOWN",{reason:"coarse dimension"});
   // Precompute the affine coefficient on each fibre axis and its coarse
   // dependence. No evaluation oracle or guessed cancellation is used.
