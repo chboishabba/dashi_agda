@@ -158,3 +158,5 @@ import DASHI.Culture.CriticalArtEditionAuthorityExact
 module DASHI.Culture.Everything where
 
 -- Culture domain rollup.
+
+import DASHI.Culture.XiDialecticalStrategicSource20261208Exact
