@@ -204,3 +204,31 @@ unitPairPhaseAmplitudeMismatch r unit =
   trans (pairPhaseAmplitudeMismatch r)
     (trans (cong (λ x → twoQ * (1ℚ + x)) unit)
       (Ring.solve-∀))
+
+
+------------------------------------------------------------------------
+-- P.408: finite positive-transfer eigenvalue enclosure, denominators
+-- cleared. L,LN are the largest eigenvalues; x,xN are matched ordered
+-- eigenvalues. The operator comparison is mathematical source in the
+-- cylinder note; these rational lemmas do not establish its hypotheses.
+------------------------------------------------------------------------
+
+transferRatioLowerCleared : ∀ eps l ln x xn →
+  0ℚ ≤ xn → 0ℚ ≤ ln →
+  (1ℚ - eps) * l ≤ ln → xn ≤ x →
+  ((1ℚ - eps) * xn) * l ≤ x * ln
+transferRatioLowerCleared eps l ln x xn xnNN lnNN lower mono =
+  QP.≤-trans
+    (C.transport-≤ (Ring.solve-∀ eps l xn) refl
+      (C.scaleˡ-nonNeg xnNN lower))
+    (C.scaleʳ-nonNeg lnNN mono)
+
+transferRatioUpperCleared : ∀ eps l ln x xn →
+  0ℚ ≤ xn → 0ℚ ≤ ln → ln ≤ l →
+  x ≤ xn + eps * l →
+  x * ln ≤ xn * l + (eps * l) * ln
+transferRatioUpperCleared eps l ln x xn xnNN lnNN mono step =
+  QP.≤-trans
+    (C.transport-≤ refl (Ring.solve-∀ xn eps l ln)
+      (C.scaleʳ-nonNeg lnNN step))
+    (QP.+-mono-≤ (C.scaleˡ-nonNeg xnNN mono) QP.≤-refl)
