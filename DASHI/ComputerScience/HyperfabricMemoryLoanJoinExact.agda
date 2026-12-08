@@ -137,3 +137,37 @@ module Facts (K : Set) where
   pathSound (joinR p) = rightPath (pathSound p)
   pathSound (kill mask p) = removeSound mask (pathSound p)
   pathSound (issue mask p) = introduceSound mask (pathSound p)
+
+
+  -- Physical 0/1 token for a single admitted noncopyable loan. The
+  -- actual source-to-key map and generated guard refinement are separate.
+  token : Mask → K → Nat
+  token m k with m k
+  ... | false = zero
+  ... | true = suc zero
+
+  tokenLive : (m : Mask) (k : K) → m k ≡ true →
+    token m k ≡ suc zero
+  tokenLive m k p rewrite p = refl
+
+  tokenDead : (m : Mask) (k : K) → m k ≡ false →
+    token m k ≡ zero
+  tokenDead m k p rewrite p = refl
+
+  issuedToken : (issued actual : Mask) (k : K) →
+    issued k ≡ true → token (add issued actual) k ≡ suc zero
+  issuedToken issued actual k p =
+    tokenLive (add issued actual) k (orLeft {issued k} {actual k} p)
+
+  retiredToken : (killed actual : Mask) (k : K) →
+    killed k ≡ true → token (keep killed actual) k ≡ zero
+  retiredToken killed actual k p =
+    tokenDead (keep killed actual) k proof
+    where
+    proof : keep killed actual k ≡ false
+    proof rewrite p = refl
+
+  pathTokenLive : ∀ {e actual} → Path e actual → (k : K) →
+    must e k ≡ true → token actual k ≡ suc zero
+  pathTokenLive {actual = actual} p k proof =
+    tokenLive actual k (present (pathSound p) k proof)
