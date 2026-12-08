@@ -1349,3 +1349,19 @@ mutual
   goWholeRegionEdges side filter (goInsideCons head tail) =
     cong₂ (λ a b → (true , a) ∷ b) (goWholeRegionTree side head)
       (goWholeRegionEdges side filter tail)
+
+
+------------------------------------------------------------------------
+-- Board-graph no-mate closure is the original closed-reach geometry,
+-- with the actual target observation removed from the closed component.
+-- This rules out every legal path, not just a finite search depth.
+
+closedComponentExcludesMate :
+  ∀ {Board : Set} {Legal : Board → Board → Set} {start target : Board}
+  (Inside Mate : Board → Set) →
+  Inside start →
+  (∀ {p q} → Inside p → Legal p q → Inside q) →
+  ((p : Board) → Inside p → Mate p → ⊥) →
+  GoReach Legal start target → Mate target → ⊥
+closedComponentExcludesMate Inside Mate root closed absent path mate =
+  absent _ (goClosedReach Inside root closed path) mate
