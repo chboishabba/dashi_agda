@@ -45,3 +45,50 @@ Local execution of Python exact finite controls: 15306 PASS, local blob b023cc0d
 
 
 P.30 receipt repair (7 December): original P.29 local file recovered, replayed with 15306 exact assertions PASS and hash-object b023cc0d32b46730bf2b6fe9d6df5de34e491474. Re-uploaded exact original bytes via base64; connector now reports identical Git blob. This supersedes earlier publication mismatch; no new continuous or formal kernel acceptance.
+
+
+## 8 December 2026 — full-rank physical slab crossing calculation and its exact thermal bound (sole B)
+
+Entry #1557 73073082, preserving concurrent P.402 shared-character gluing and literal full-slice rank obstruction, and the reverse-solved roadmap 423a5270. Johl Brown / DASHI source-specific synthesis, ChatGPT-assisted; Wilson/Lüscher, positive-kernel Perron theory, Birkhoff–Hopf projective contraction, elementary total variation and trace theory retain prior attribution; separate JMD/meta-introspector, donor/reviewer provenance. Reuse SlabSameHCurvature §§2–4 original K, master BalabanClayUniformPerronContractionExact (finite/uniform diameter distinction) and P.29 same-period thermal/mark transport; not another independent terminal or a replacement for the local physical crossing rows. This is a calculation of the entire compact slab at finite cutoff, not a claim of continuum crossover.
+
+### 1. Full slab before absolute bounds
+
+At finite spatial torus/cutoff use the actual Slab §2 kernel K(x,y)=M(x)M(y) times the original temporal-link Haar integral, with all spatial half-actions, all temporal plaquettes and the full gauge projection. No rank-one character compression, no bare effective coarse action. For b original time cells write K_b=K^b, integrating every interior spatial slice with the actual compact Haar measure and all temporal links. Define the full crossed-partition ratio
+
+    D_b = sup_(x,x',y,y') log[K_b(x,y)K_b(x',y')/(K_b(x,y')K_b(x',y))].
+
+All four terms are COMPLETE slab partition functions. In particular arbitrary one-boundary normalization factors cancel, including the Perron factors and spatial endpoint half-actions. D_b>=0, finite at every fixed cutoff/volume by strict positivity and continuity. This is an exact diagnostic of the full finite-volume slab, not the sum of microscopic signed row absolute values. It concerns full boundary states, not the thin observer. It can be much stronger than needed when spatial volume grows.
+
+For probability rows p,q whose likelihood p/q lies in [l,u] with u/l<=R, l<=1<=u, convexity of the positive part gives TV(p,q)<= (u-1)(1-l)/(u-l). Maximizing at l=1/sqrt(R), u=sqrt(R) gives TV<= (sqrt(R)-1)/(sqrt(R)+1). The degenerate R=1 case has identical rows. Thus every positive terminal weighting H(y) of K_b gives normalized rows with TV diameter <=tanh(D_b/4), uniformly over the terminal weighting. For the exact stationary physical Markov operator P=K h/(lambda0 h) of Slab §2, its b-step rows obey the same bound. Every nonconstant nonzero eigenfunction is continuous by the continuous kernel and the positive continuous h. Oscillation contraction for real eigenfunctions therefore proves
+
+    ||P^b restricted to 1^perp||_2 <= tanh(D_b/4).
+
+Use compact selfadjointness; no finite set of source probes or assumed absence of neutral sectors. This bound applies to the full positive finite-volume physical operator.
+
+### 2. Exact thermal count from the same assembled slab
+
+Let pi=h² dm as in Slab §2 and p_b(x,y)=K_b(x,y)/(lambda0^b h(x)h(y)) be the density of P^b relative to pi. It is symmetric and bistochastic. Fix x,x'. The ratio p_b(x,y)/p_b(x',y) varies by a factor at most exp(D_b) in y and has mean one with respect to the probability p_b(x',y)pi(dy). Hence its entire range lies in [exp(-D_b),exp(D_b)]. Integrating x' with pi gives
+
+    exp(-D_b)<=p_b(x,y)<=exp(D_b).
+
+In particular for b>=2 the exact positive trace satisfies
+    1<=Tr P^b=int p_b(x,x) pi(dx)<=exp(D_b).
+
+The diagonal trace formula follows by splitting b into two positive integer powers and using their HS kernels, with the original finite-cutoff positivity and trace-class powers of Slab §2. Thus the fully integrated slab comparison controls BOTH the edge and the actual normalized thermal multiplicity, without a separate number-of-links prefactor. At finite cutoff the original periodic partition ratio after vacuum normalization is exactly this trace. If an actual uniform bound D_b<=D_*<infinity at b a->ell held across the relevant spatial volumes and cutoffs, then q=tanh(D_*/4)<1, the physical finite-volume edge is >=-log(q)/(ba), and for n>=b>=2
+    Tr P^n-1 <= q^floor((n-b)/b) (exp(D_*)-1).
+The zero q case is rank-one, or use a positive overbound. This would supply P.111's edge/count ingredients on the same operator, with the actual P.107–110 separated mark receiver retained. Do not infer this from the finite-cutoff statement or require a whole-volume D_* as an additional necessary terminal: even spatially independent nontrivial cells can have an extensive global log cross ratio while a local influence margin and physical gap remain uniform. The existing local physical-cell rows of Slab §3 are weaker and remain preferable for growing spatial volumes.
+
+### 3. Actual bare-action bound and why it cannot pay the crossover
+
+For the ORIGINAL one-cell isotropic Wilson kernel, let E_s be the number of positive spatial bonds. Each temporal deficit is in [0,2], so
+    exp(-2 beta E_s) <= K(x,y)/(M(x)M(y)) <= 1.
+The four-factor cross ratio cancels M exactly; hence D_1<=4 beta E_s, including arbitrary rough boundary and the full Haar integral. For positive f,g, interpolate f_t=g exp(t log(f/g)). The derivative of log Kf_t(x) minus log Kf_t(x') is the difference of the averages of log(f/g) under the two normalized rows with terminal weight f_t. By section 1 it has absolute value at most tanh(D_1/4) osc log(f/g). Integrate t from 0 to 1 and take sup over x,x'. This proves the Birkhoff–Hopf oscillation contraction on this actual compact kernel. Apply to the positive columns of K^{b-1}, with the base case D_1, to obtain
+
+    D_b <= D_1 tanh(D_1/4)^(b-1)
+        <= 4 beta E_s tanh(beta E_s)^(b-1).
+
+This is a nonperturbative whole-slab finite-cutoff bound, not a microscopic cluster expansion or a substitute for the collective fixed-physical-scale computation. On a fixed physical spatial torus E_s grows as a^-3, b as a^-1, beta as log(1/a). The explicit upper bound then diverges: tanh(beta E_s)^(b-1) tends to one. In particular this crude estimate cannot certify any common physical q<1; it gives no lower bound on the true D_b and is NOT evidence of masslessness. A common finite-volume contraction without a cutoff-uniform physical margin is insufficient. Even if a volume-uniform local bound is obtained instead, the selected mesh-first/period-next marked receiver and actual F_j signed forcing must remain intact; do not infer the stronger absolute multiscale sum just from an endpoint gap. No reverse propagation claimed before the actual physical-scale estimate.
+
+External source verified in actual November 4 BBLR v7 PDF, title page and Thm161/164, pp.85–86, https://hexagonmath.org/pdf/2610.00341v7: coarsest thin straight-path SU2 estimates on restricted tori, not uniform full-tuning averaged cube estimate. Existing P.96–97 prove why thin reference erasure cannot supply physical marked information. The proposed fixed-scale-first execution still needs the actual nonperturbative coherent compact interaction, not another local extraction or a global diameter hypothesis. Sole P0 unchanged, guarded P.410 full signed initial/forcing cylinder or P.408 direct full fixed-smear decrement. Both Clay flags false.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_full_slab_crossing.py: 15840 exact Fraction assertions PASS, executed blob e34a94a433e2cc733864ce9cfb83c90ee83e2b05. Controls positive PSD finite reversible kernels with nonuniform stationary law, arbitrary terminal weights, sharp odds/TV inequality, composed kernel ratios, normalized density/trace and minorization. They do not test continuous Wilson Haar integration, a physical coupling crossover, uniform analytic rates or formal kernel acceptance. No CI/master mutation/merge.
