@@ -420,3 +420,70 @@ higher-depth scalar twiddle/dephasing transport must use
 the original global Fourier factorization and Bishop spectral
 phase owner; exact-head kernel and native acceptance,
 and original 80-reference minimality/observer gates remain.
+
+
+## Higher-root coefficient carry and allocation-free native acquisition (AF)
+
+Starting #1580 f971974e, #1582 eb54965a, #1579 a1abcdfd,
+#1576 723c632e and dashiCORE #5 59fe9d50, reported mergeable.
+Recovered actual native cyclotomic.rs Ring and e8_smith.rs
+E8Plan; existing global ramified factorization, T5E8RamifiedCharacterExact,
+Bishop selected spectral phase and original local/ambient DFT retained.
+Classical prime-power cyclotomic polynomial and character theory,
+original JMD/DASHI and directional PolySign prior art retained.
+
+For order 3^r>=3 let h=3^(r-1), zeta primitive and omega=zeta^h.
+Phi=1+X^h+X^(2h); the existing power-basis scalar has unique
+Eisenstein blocks v_j=a_j+b_j omega at positions j,j+h.
+Encode each by original opposed probes, decode by their difference.
+No claim that these coefficient observations are direct physical
+measurements of the full complex scalar or that one Eisenstein
+pair represents all higher-root scalars. Order one retains a
+single real coordinate with second slot zero. Multiplying by
+zeta^e sends block j to (j+e) mod h and multiplies by
+omega^floor((j+e)/h), exponent reduced modulo three.
+This is precisely the original root shift with carry; inverse
+is negative exponent modulo order. E8HigherRootPleccativeBlocksExact
+c9d47858 -> 04f0efaa consumes actual ambient scalar codec,
+vector readback, one-step carry and decoder commutation, iterated
+carry; bf99002a proof root. Not a new DFT or analytic primitive-root
+identification. Native dashiCORE d13d8ba0 extends original Ring
+with checked integer opposed codec and shift via actual shift;
+8ee65bf6 connects E8Plan forward/inverse_scaled/inverse and
+selected_sparse. Canonical malformed probes and coefficient
+overflow refuse. Native positive-exponent convention retained
+(distinct from original negative-exponent local Agda transform).
+
+230fbad5 removes dense plan allocation for explicit sparse
+queries: original spatial index digits t_j base81, x=sum D^j R t_j.
+Compute row k^T G B^n, then row*D at each digit level modulo
+3^n. Precompute 81 residues per level; sum actual addressed
+digits, multiply by order=3^ceil(n/2), require exact division
+by 3^n; original Ring shift accumulates coefficients.
+Depth<=10, explicit support budget, ordered distinct u128 indices,
+bounded dual labels, checked i128 coefficient accumulation;
+matrix powers i64 safe from original B row-sum bound <=16^10
+and G <=5. Working table O(81n) plus output ring size, no
+81^n gather. Sparse work O(n s + s*phi(order)) after table
+construction, where s is admitted support count; not acquisition
+of unknown support, not dense depth-ten Fourier. Native dense
+depth<=3 guard unchanged. The higher-depth Gram numerator
+absorbs the actual phase/carry; it does not omit the twiddle.
+The recursive global FFT proof and mixed Smith engine are original
+equivalent routes; do not implement another dense transform.
+
+Independent exact local Python/Numpy object-int replay
+scripts/check_e8_higher_root_pleccative.py 8c993cef -> dabf6f6f:
+610 coefficient pairs, 1820 twiddle roundtrips (block carry
+compared to original polynomial shift), 1280 actual Smith/Gram
+phase identities depth 1..10, 896 outside Eisenstein subgroup,
+1280 modular digit accumulations, 80 full-range sparse selections
+(including highest address), 6643 dense inverse values depth 0..2,
+6 direct sums. 2.37s, exit 0, timeout 90. Executed final blob
+df20d9535115f64ea01e583395a24e37b717a195 matches commit.
+Native Rust source and tests written, not compiled. Existing
+BishopSpectralPhaseExact.phaseAdd/phaseUnit and selected omega
+transport recovered, general primitive higher-root analytic
+identification and actual Bishop coefficient/twiddle integration
+remain. No native GPU/CI, Agda/Lean or merge. Full Hilbert
+completion and formal kernel acceptance unchanged.
