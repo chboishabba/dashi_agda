@@ -25,3 +25,5 @@ import DASHI.Governance.AgnotologyFaceSuccessorMatchingExact
 import DASHI.Governance.AgnotologyFiniteLanguageReplayExact
 
 import DASHI.Governance.AgnotologyFiniteLanguageStrictWitnessExact
+
+import DASHI.Governance.AgnotologyFiniteFutureSubsetExact
