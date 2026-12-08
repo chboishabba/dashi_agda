@@ -4,7 +4,6 @@ open import DASHI.Core.Prelude
 open import Data.Fin using (Fin)
 import DASHI.Mathematics.SudokuExactCoverContraction as C
 import DASHI.Mathematics.SudokuIndexedCarrier as I
-import DASHI.Core.CoarseFineRelativeFibreExact as CF
 
 -- Literal region/boundary incidence on the original six-coordinate carrier.
 -- A band is the high row coordinate. Box-digit remains internal because
@@ -123,6 +122,35 @@ module Join (Candidate Constraint Band : Set)
     separate (c , (sc , bc) , ic) (d , (sd , kd) , id) =
       trans (sym bc) (trans (cong owner (Cover.unique cover sc ic sd id)) kd)
 
+  -- Backward productive-key support receiver. Changing a local interior
+  -- while retaining each boundary occupancy preserves the whole join.
+  -- These maps are on actual local incidence witnesses, not equality
+  -- of scalar counts. The caller must prove both directions for each key.
+  replaceBoundary :
+    (rs ts : (b : Band) → Region b) →
+    (∀ b q → Signature rs b q → Signature ts b q) →
+    (∀ b q → Signature ts b q → Signature rs b q) →
+    JoinedBoundary rs → JoinedBoundary ts
+  replaceBoundary rs ts forward backward joint = record
+    { fills = λ q eq → fill q eq
+    ; disjoint = λ q eq b k sb sk →
+        disjoint joint q eq b k (backward b q sb) (backward k q sk) }
+    where
+    fill : (q : Constraint) → kind q ≡ boundary →
+      Σ Band (λ b → Signature ts b q)
+    fill q eq with fills joint q eq
+    ... | b , sig = b , forward b q sig
+
+  productiveInterior :
+    (rs ts : (b : Band) → Region b) →
+    (∀ b q → Signature rs b q → Signature ts b q) →
+    (∀ b q → Signature ts b q → Signature rs b q) →
+    JoinedBoundary rs →
+    (b : Band) (c : Candidate) → selected (ts b) c →
+    Cover.ExactCover (assembled ts) × assembled ts c
+  productiveInterior rs ts forward backward joint b c sc =
+    assemble ts (replaceBoundary rs ts forward backward joint) , b , sc
+
   -- Exact pointwise selected-state reopening, no function extensionality.
   reopenForward : ∀ {S} (cover : Cover.ExactCover S) {c} →
     S c → assembled (restrict cover) c
@@ -154,7 +182,8 @@ capPlus (suc (suc a)) b = refl
 
 capTimes : (a b : Nat) → cap (a * b) ≡ cap (cap a * cap b)
 capTimes zero b = refl
-capTimes (suc a) zero rewrite *-zeroʳ (suc a) = refl
+capTimes (suc a) zero
+  rewrite *-zeroʳ (suc a) | *-zeroʳ (cap (suc a)) = refl
 capTimes (suc zero) (suc zero) = refl
 capTimes (suc zero) (suc (suc b)) = refl
 capTimes (suc (suc a)) (suc zero) rewrite *-identityʳ (suc (suc a)) = refl
