@@ -737,3 +737,93 @@ primitive formula and uniform EP3 with existing Lemma30 and conditional
 Schoenfeld. The real cutoff/EP1, formal admission, independent native
 wide/V3 are separate. No CI, merge, unconditional RH/GRH,
 production security or manuscript submission claim.
+
+
+### 9 December — actual multiplicities, selected rectangle and vanishing left edge
+
+Entry 3ff4a98d. Existing zeta23 completed_ne_of_re_outside and
+completedLSym_eq_zero_iff retained; no new zero conjecture. Pinned
+Mathlib Gamma/Beta owns entire reciprocal Gamma and
+one_div_Gamma_eq_self_mul_one_div_Gamma_add_one; Analytic/Order
+blob 18e1b9c5 and Gamma/Basic 98c7c52e, Gamma/Deriv 4315fae7
+used. Original Mathlib, zeta23/PNT+ and EP attribution retained.
+
+7bfe8cb2: actual reciprocal Gamma factor (Gamma(z))^-1 =
+(z+n) gammaPoleUnit(n,z), recursive unit G_0(z)=1/Gamma(z+1),
+G_(n+1)(z)=z G_n(z+1). Unit analytic everywhere, nonzero at -n
+with value (-1)^n n!. Completed L nonzero at actual p=-a-2n;
+nonzero exponential archimedean unit. Thus actual uncompleted
+L has order exactly 1 there, origin order 1-a, and negative
+trivial orders at a-2n, n>=1, equal 1. No GRH required.
+5068a903 actual_L_zero_iff: zero iff actual nontrivial zero OR
+one of those Gamma addresses. No inferred zero symmetry.
+
+1a06e8a2 actual_nonzero_residue_bigO and actual_origin_residue_bigO
+consume actual Laurent and Taylor remainder. Nonzero residue
+-m(p)x^p/p; at zero corrected residue -b_a-(1-a)log x.
+a9d5c535 fixes originLaurentConstant once from the actual character
+local producer, independent of x and every rectangle. This removes
+the potential quantifier defect of a fresh existential b per
+expanding rectangle. Need bound on this specific b_a, not on an
+arbitrary finite constant.
+
+c01cfba5 actual_finite_rectangle_residue_sum consumes original
+Zeta23.Analytic.finite_zeros_rectangle and residueTheorem_finset;
+constructs actual finite nonzero zero set, inserts origin separately
+(including odd case), derives holomorphy, border integrability and
+all local BigO. bc26cfd2 actual_selected_border_nonzero and
+actual_selected_rectangle_residue_sum remove supplied border
+nonvanishing: only selected actual nontrivial heights must avoid
+zeros. Quarter left edge and right Re>1 intrinsically zero-free;
+nonreal horizontal edges avoid all Gamma poles. Existing upstream
+good_heights_chi via perron_good_height provides symmetric inhabited
+heights under GRH, not the sharper EP signed-band quantitative cap.
+Finite contour identity now source-written at actual selected
+heights, with actual pole inventory and one shared Laurent constant.
+
+dee1542c actual_leftEdge_norm, U=n+.5, n>=2:
+ |F(-U+it)|<=U+|t|+|log q-log pi|+pi+4.
+Reuse digamma_log_norm_sharp at positive real arguments, exact
+quarter-address |cot|=1. Linear growth sufficient, not the sharp
+horizontal estimate. e8d6945d actual_left_integral_bound:
+ |VIntegral' G (-U) a b| <= |b-a|/(2pi) K exp(-U log x),
+ K=1+|a|+|b|+|log q-log pi|+pi+4; x>1.
+actual_left_integral_tendsto_zero via exp(-log x)^n, same fixed
+heights. No left-edge limit hypothesis.
+
+e2e67bdf actual_lemma26_no_gamma closes original far-left
+Lem26 allowance even without gamma term. Earlier raw estimate
+|F|<=|log(q/pi)|+.5(log|w|+log|z|)+1+pi+(pi+2)/H.
+For 2<H<=4, surplus (6-pi)/H >= (6-3.142)/4 > 1+3.142-3.570.
+For H>=4, each |w|,|z|>=2 and log2>=1/2 (log tangent),
+hence their sum>=1 > same deficit. Existing ib_pi used.
+Thus |F|<=|log(q/pi)|+1.5(log|w|+log|z|)+3.570+8/H.
+Local Fraction check exact margins 57/400 and 107/250, 2/2 passed.
+No new Gamma Euler-constant numerical premise; original allowance
+follows using nonnegative gamma.
+
+Executed local timeout90 Python scripts/check_grh_ep_actual_residue.py,
+PASS 738 (41 exact Gamma factorial units,200 parity reindexings,
+200 exact quarter addresses,2 exact symbolic Laurent algebra,
+15 actual local character numerical checks,70 actual reflected
+left-edge norm controls,210 integrand decay controls).
+Primitive real characters mod3 and mod5, mpmath 55 dps, near-zero
+h=1e-18, tolerance 1e-14 for h*L'/L; not directed intervals or
+zero-order kernel proof. Commit 6a8559fc, blob
+6827c865774fad2f96049392b207644337d6d317 matches locally executed
+bytes. Separate two exact rational Lem26 comparisons as above.
+Lean/Lake absent; all newly written Lean proof bodies unelaborated.
+
+Remaining exact contour cut: split actual finite rectangle zero
+set into original nontrivial strip and finite negative trivial
+prefix (use actual_L_zero_iff, orders and existing zeroMultL);
+attach absolute geometric trivial tail; quantitative selected
+signed heights/near-outer bound R, horizontal integral estimates
+including far-left integration using new Lem26, omitted-band sum
+on actual closed carrier; take expanding-left limit with shared
+b_a. Attach actual quantitative bound on b_a, Theorem29 scalar
+lowering, actual primitive estimate and uniform EP3 with existing
+Lemma30 and principal conditional Schoenfeld. Original integer
+rounded Perron retained, real-cutoff EP1 distinct. No new generic
+residue theorem, CI, merge, kernel, unconditional RH/GRH or native
+wide/V3 acceptance.
