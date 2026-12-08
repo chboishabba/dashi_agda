@@ -14,6 +14,7 @@ function exchange(K,n,Q,cap,opts={}){
  stats.scopes=scopes.length;
  let adj=scopes.map(()=>[]),edges=[],L=[],color=new Int8Array(scopes.length).fill(-1);
  for(let v=1;v<=n;v++){B.pay(1);if(fix[v]>=0)continue;if(inc[v].length!==2)return done("UNKNOWN",{reason:"not degree two"});let [a,b]=inc[v];adj[a].push([b,v]);adj[b].push([a,v]);edges.push(v)}
+ if(opts.sourceOrder)for(let i=0;i<scopes.length;i++){let rank=new Map(scopes[i].map((l,j)=>[Math.abs(l),j]));B.pay(1+scopes[i].length);adj[i].sort((a,b)=>{B.pay();return rank.get(a[1])-rank.get(b[1])})}
  stats.edges=edges.length;if(!edges.length)return done("UNKNOWN",{reason:"empty chart"});
  for(let i=0;i<scopes.length;i++){B.pay(1);if(color[i]>=0)continue;color[i]=0;let q=[i],cnt=[0,0];for(let j=0;j<q.length;j++){let a=q[j];cnt[color[a]]++;for(let [b] of adj[a]){B.pay();if(color[b]<0){color[b]=color[a]^1;q.push(b)}else if(color[b]===color[a])return done("UNKNOWN",{reason:"not bipartite"})}}if(cnt[0]!==cnt[1])return done("UNKNOWN",{reason:"unbalanced chart"})}
  let left=new Int32Array(n+1),right=new Int32Array(n+1);for(let v of edges){B.pay();let [a,b]=inc[v];if(color[a])[a,b]=[b,a];left[v]=a;right[v]=b}
