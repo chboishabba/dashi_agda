@@ -2123,5 +2123,131 @@ theorem actual_selected_rectangle_split {q : ℕ} [NeZero q]
 #print axioms actual_rectangle_zero_partition
 #print axioms actual_selected_rectangle_split
 
+
+-- Direct geometric majorant of the actual positive trivial residues.
+-- No ordering of an infinite nontrivial zero sum is involved.
+theorem trivialResidue_norm {x : ℝ} (hx : 0<x) {k : ℕ} (hk : k≤1) (j : ℕ) :
+    ‖trivialResidue x k j‖ =
+      Real.exp (((k:ℝ)-2*((j:ℝ)+1))*Real.log x)/(2*((j:ℝ)+1)-(k:ℝ)) := by
+  have hkR : (k:ℝ)≤1 := by exact_mod_cast hk
+  have hden : 0<2*((j:ℝ)+1)-(k:ℝ) := by
+    linarith [Nat.cast_nonneg (α:=ℝ) j]
+  have he : trivialAddress k j = (((k:ℝ)-2*((j:ℝ)+1)):ℝ) := by
+    simp [trivialAddress]
+  unfold trivialResidue
+  rw [norm_neg,norm_div,Complex.cpow_def_of_ne_zero (by exact_mod_cast hx.ne'),
+    ← Complex.ofReal_log hx.le,Complex.norm_exp,he]
+  simp only [← Complex.ofReal_mul,Complex.ofReal_re,Complex.norm_real,Real.norm_eq_abs]
+  rw [show (k:ℝ)-2*((j:ℝ)+1)=-(2*((j:ℝ)+1)-(k:ℝ)) by ring,abs_neg,abs_of_pos hden]
+  congr 1
+  ring
+
+theorem trivialResidue_geometric {x : ℝ} (hx : 1<x) {k : ℕ} (hk : k≤1) (j : ℕ) :
+    ‖trivialResidue x k j‖ ≤
+      Real.exp (((k:ℝ)-2)*Real.log x)*(Real.exp (-2*Real.log x))^j := by
+  rw [trivialResidue_norm (by linarith) hk]
+  have hkR : (k:ℝ)≤1 := by exact_mod_cast hk
+  have hd : 1≤2*((j:ℝ)+1)-(k:ℝ) := by
+    linarith [Nat.cast_nonneg (α:=ℝ) j]
+  have he : Real.exp (((k:ℝ)-2*((j:ℝ)+1))*Real.log x) =
+      Real.exp (((k:ℝ)-2)*Real.log x)*(Real.exp (-2*Real.log x))^j := by
+    rw [← Real.exp_nat_mul,← Real.exp_add]
+    congr 1
+    ring
+  rw [← he]
+  exact (div_le_iff₀ (by linarith : 0<2*((j:ℝ)+1)-(k:ℝ))).2
+    (by nlinarith [Real.exp_pos (((k:ℝ)-2*((j:ℝ)+1))*Real.log x)])
+
+theorem trivialResidue_summable {x : ℝ} (hx : 1<x) {k : ℕ} (hk : k≤1) :
+    Summable (trivialResidue x k) := by
+  have hL := Real.log_pos hx
+  have hb : |Real.exp (-2*Real.log x)|<1 := by
+    rw [abs_of_pos (Real.exp_pos _),← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (by linarith)
+  exact ((summable_geometric_of_abs_lt_one hb).mul_left
+    (Real.exp (((k:ℝ)-2)*Real.log x))).of_norm_bounded
+    (trivialResidue_geometric hx hk)
+
+theorem trivialResidue_tail_bound {x : ℝ} (hx : 1<x) {k : ℕ} (hk : k≤1)
+    (m : ℕ) :
+    ‖∑' j : ℕ, trivialResidue x k (j+m)‖ ≤
+      Real.exp (((k:ℝ)-2)*Real.log x)*
+        (Real.exp (-2*Real.log x))^m/(1-Real.exp (-2*Real.log x)) := by
+  let C := Real.exp (((k:ℝ)-2)*Real.log x)
+  let t := Real.exp (-2*Real.log x)
+  have hL := Real.log_pos hx
+  have ht : |t|<1 := by
+    dsimp [t]; rw [abs_of_pos (Real.exp_pos _),← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (by linarith)
+  have hs := (hasSum_geometric_of_abs_lt_one ht).mul_left (C*t^m)
+  have H := tsum_of_norm_bounded hs
+    (f:=fun j : ℕ => trivialResidue x k (j+m)) (fun j => by
+      have h := trivialResidue_geometric hx hk (j+m)
+      change ‖trivialResidue x k (j+m)‖≤C*t^(j+m) at h
+      rw [pow_add] at h
+      simpa [mul_assoc,mul_left_comm,mul_comm] using h)
+  simpa [C,t,div_eq_mul_inv] using H
+
+theorem trivialCount_tendsto_atTop (k : ℕ) :
+    Tendsto (trivialCount k) atTop atTop := by
+  refine tendsto_atTop.2 fun m => ?_
+  filter_upwards [eventually_ge_atTop (2*m)] with N hN
+  dsimp [trivialCount]; omega
+
+theorem trivialPrefix_tendsto {x : ℝ} (hx : 1<x) {k : ℕ} (hk : k≤1) :
+    Tendsto (fun N : ℕ => ∑ j∈Finset.range (trivialCount k N),trivialResidue x k j)
+      atTop (𝓝 (∑' j : ℕ,trivialResidue x k j)) :=
+  (trivialResidue_summable hx hk).hasSum.tendsto_sum_nat.comp (trivialCount_tendsto_atTop k)
+
+-- Same-object ordered limit: first compose the finite contour
+-- identity into a bounded residual, THEN take the limit. No separate
+-- improper horizontal integral need be constructed for this estimate.
+theorem actual_contour_residual_limit {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 1<x) {r a b : ℝ}
+    (hr : 1<r) (ha : a<0) (hb : 0<b)
+    (hclear : ∀ s, IsNontrivialZeroL χ s → s.im≠a ∧ s.im≠b)
+    (B₁ B₂ : ℝ)
+    (hbot : ∀ N : ℕ, 2≤N →
+      ‖HIntegral' (actualIntegrand χ x) (-((N:ℝ)+1/2)) r a‖≤B₁)
+    (htop : ∀ N : ℕ, 2≤N →
+      ‖HIntegral' (actualIntegrand χ x) (-((N:ℝ)+1/2)) r b‖≤B₂) :
+    ‖VIntegral' (actualIntegrand χ x) r a b+
+        (originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
+        (∑ p∈actualStrip χ hq hp a b,(zeroMultL χ p:ℂ)*((x:ℂ)^p/p))-
+        (∑' j : ℕ,trivialResidue x (parity χ) j)‖≤B₁+B₂ := by
+  let G := actualIntegrand χ x
+  let D := VIntegral' G r a b+
+    (originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
+    (∑ p∈actualStrip χ hq hp a b,(zeroMultL χ p:ℂ)*((x:ℂ)^p/p))
+  let P := fun N : ℕ => ∑ j∈Finset.range (trivialCount (parity χ) N),
+    trivialResidue x (parity χ) j
+  let V := fun N : ℕ => VIntegral' G (-((N:ℝ)+1/2)) a b
+  have hP := trivialPrefix_tendsto hx (parity_le_one' χ)
+  have hV := actual_left_integral_tendsto_zero χ hq hp hx a b
+  have hlim : Tendsto (fun N => ‖D-P N-V N‖) atTop
+      (𝓝 ‖D-(∑' j : ℕ,trivialResidue x (parity χ) j)‖) := by
+    simpa [P,V] using (((tendsto_const_nhds : Tendsto (fun _ : ℕ => D) atTop (𝓝 D)).sub hP).sub hV).norm
+  apply le_of_tendsto hlim
+  filter_upwards [eventually_ge_atTop (2:ℕ)] with N hN
+  have H := actual_selected_rectangle_split χ hq hp (by linarith : 0<x)
+    N hr ha hb hclear
+  let U := -((N:ℝ)+1/2)
+  have hgeom : RectangleIntegral' G (point U a) (point r b) =
+      HIntegral' G U r a-HIntegral' G U r b+
+      VIntegral' G r a b-VIntegral' G U a b := by
+    unfold RectangleIntegral' RectangleIntegral HIntegral' VIntegral'
+    simp only [point_re,point_im,smul_add,smul_sub]
+  rw [hgeom] at H
+  have he : D-P N-V N=HIntegral' G U r b-HIntegral' G U r a := by
+    dsimp [D,P,V,U,G] at *
+    linear_combination H
+  rw [he]
+  exact (norm_sub_le _ _).trans (by linarith [hbot N hN,htop N hN])
+
+#print axioms trivialResidue_summable
+#print axioms trivialResidue_tail_bound
+#print axioms actual_contour_residual_limit
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
