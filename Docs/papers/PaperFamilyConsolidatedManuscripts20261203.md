@@ -147,3 +147,8 @@ Pass 41: [whole-portfolio current roadmap](../roadmaps/PaperFamilyGeometryForwar
 ## 8 December 2026 — portfolio pass 42: physical endpoint scope and composed source execution
 
 Pass 42 reconciles YM P.408/optional isotropic purity/P.410 sufficient-route distinction; first-contact exclusion is not necessary. PNP §125 conditional composition, GRH existing Perron and principal RH donor, RTX coherent regional/TE-TM scope attached to their affected families. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
+
+
+## 8 December 2026 — portfolio pass 43: paired normalization and source acquisition
+
+Pass43 reconciles paired conditional relative normalization, ordered-root resolution barrier/fair acquisition, actual GRH far-left/far-region source transport, and coherent moment restriction/edits. Canonical Paper11 §126 stays on #1548. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
