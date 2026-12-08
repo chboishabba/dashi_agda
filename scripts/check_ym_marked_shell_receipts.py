@@ -21,7 +21,11 @@ def main():
     assert assemble(reversed(rec))==out
     with tempfile.TemporaryDirectory() as temp:
         path=Path(temp)/'out.json';write(path,out);assert json.loads(path.read_text())==out
-    count=4
+    assert assemble(rec,key['owners'])==out
+    try:assemble(rec,{n:'1'*64 for n in OWNERS})
+    except ValueError:pass
+    else:raise AssertionError('current source mismatch')
+    count=6
     for mutate in ('missing','duplicate','node','weight','owner','nan','inventory','dimension'):
         bad=copy.deepcopy(rec)
         # identity objects are shared by the in-memory constructor; detach.
