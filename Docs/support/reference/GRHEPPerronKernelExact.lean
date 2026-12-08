@@ -525,10 +525,10 @@ theorem half_weight_error {c T : ℝ} (hc : 0<c) (hT : 0<T) :
   have hatan := Real.arctan_pos.mpr (div_pos hc hT)
   have hlt := Real.arctan_lt_self (div_pos hc hT)
   have hpi : 1<Real.pi := by linarith [Real.pi_gt_three]
-  rw [← Complex.ofReal_ofNat,← Complex.ofReal_one,← Complex.ofReal_div,
-    ← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+  have hcplx : ((Real.arctan (T/c)/Real.pi:ℝ):ℂ)-(1/2:ℂ) =
+      ((Real.arctan (T/c)/Real.pi-1/2:ℝ):ℂ) := by push_cast; ring
+  rw [hcplx,Complex.norm_real,Real.norm_eq_abs]
   have he : Real.arctan (T/c)/Real.pi-1/2 = -Real.arctan (c/T)/Real.pi := by
-    apply (eq_div_iff Real.pi_ne_zero).2
     field_simp [Real.pi_ne_zero] <;> linarith
   rw [he,neg_div,abs_neg,abs_of_nonneg (div_nonneg hatan.le Real.pi_pos.le)]
   exact (div_lt_self hatan hpi).trans hlt
