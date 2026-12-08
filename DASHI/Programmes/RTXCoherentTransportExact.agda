@@ -280,3 +280,45 @@ module MomentTranslation where
 momentSourceEdit : ∀ (f : Linear) x dx →
   run f (waveAdd x dx) ≡ waveAdd (run f x) (run f dx)
 momentSourceEdit f x dx = preservesAdd f x dx
+
+
+-- Directional phase extraction, same scalar RS target as RegionalPhase.
+-- R is centre distance, p the signed longitudinal displacement, s the
+-- squared displacement. With r² = R² + 2Rp + s, the distance defect
+-- times (r+R+p) is exactly s-p². Positivity and the analytic phase
+-- remainder bound use the physical geometry, not this polynomial alone.
+module DirectionalPhase where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  directionalNumerator : ∀ (r R p : ℚ) →
+    (r - (R +q p)) *q (r +q R +q p) ≡
+    ((r *q r - R *q R) - (R *q p +q R *q p)) - p *q p
+  directionalNumerator r R p = solve-∀
+
+  -- Split the directional plane phase before evaluating the exponential.
+  -- The physical character law exp(i(a+b))=exp(ia)exp(ib) is separate.
+  directionalSeparation : ∀ (kx ky sx sy rx ry : ℚ) →
+    kx *q (rx - sx) +q ky *q (ry - sy) ≡
+      (kx *q rx +q ky *q ry) - (kx *q sx +q ky *q sy)
+  directionalSeparation kx ky sx sy rx ry = solve-∀
+
+  -- Local Fourier character at a radix child: same affine coordinate
+  -- law as MomentTranslation, now before applying the phase character.
+  childPhase : ∀ (fx fy ax ay b x y : ℚ) →
+    fx *q (ax +q b *q x) +q fy *q (ay +q b *q y) ≡
+      (fx *q ax +q fy *q ay) +q (fx *q b *q x +q fy *q b *q y)
+  childPhase fx fy ax ay b x y = solve-∀
+
+  -- Polynomial numerators of amplitude change bounds for RS.
+  amplitudeTwo : ∀ (one a : ℚ) →
+    one *q one - (one - a) *q (one - a) ≡
+      a *q (one +q one - a)
+  amplitudeTwo one a = solve-∀
+
+  amplitudeThree : ∀ (one a : ℚ) →
+    one *q one *q one - (one - a) *q (one - a) *q (one - a) ≡
+      a *q ((one *q one +q one *q one +q one *q one) -
+            (one *q a +q one *q a +q one *q a) +q a *q a)
+  amplitudeThree one a = solve-∀
