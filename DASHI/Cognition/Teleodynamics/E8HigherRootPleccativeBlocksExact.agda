@@ -35,8 +35,7 @@ readback (x ∷ xs) = cong₂ _∷_ (P.decodeExact x) (readback xs)
 -- conversion. For a length h nonempty vector, carry its last entry.
 push : ∀ {A : Set} {n} → A → Vec A n → Vec A n × A
 push x [] = [] , x
-push x (y ∷ ys) with push y ys
-... | zs , t = (x ∷ zs) , t
+push x (y ∷ ys) = (x ∷ proj₁ (push y ys)) , proj₂ (push y ys)
 
 decodePush : ∀ {n} (x : P.Probes) (xs : Code n) →
   (decode (proj₁ (push x xs)) , P.decode (proj₂ (push x xs))) ≡
