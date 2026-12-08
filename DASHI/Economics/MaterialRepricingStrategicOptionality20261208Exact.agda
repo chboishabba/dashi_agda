@@ -33,15 +33,20 @@ record InventoryCoverage (need : Nat) : Set where
     balance : usableStock ≡ need + remainder
 
 -- Constructive abstention from a purchase at the current quote.
-record PurchaseChoice (need : Nat) : Set where
+record PurchaseChoice (stock need : Nat) : Set where
   constructor purchase-choice
   field
     unitsFromStock : Nat
     unitsFromMarket : Nat
+    stockRemaining : Nat
     served : unitsFromStock + unitsFromMarket ≡ need
+    stockConserved : unitsFromStock + stockRemaining ≡ stock
 
-abstain : ∀ {need} → InventoryCoverage need → PurchaseChoice need
-abstain {need} coverage = purchase-choice need 0 (+-identityʳ need)
+abstain : ∀ {need} (c : InventoryCoverage need) →
+  PurchaseChoice (InventoryCoverage.usableStock c) need
+abstain {need} coverage =
+  purchase-choice need 0 (InventoryCoverage.remainder coverage)
+    (+-identityʳ need) (sym (InventoryCoverage.balance coverage))
 
 abstentionUsesNoMarket : ∀ {need} (c : InventoryCoverage need) →
   PurchaseChoice.unitsFromMarket (abstain c) ≡ 0
@@ -55,9 +60,18 @@ data AccessWorld : Set where
 paperQuote : AccessWorld → Nat
 paperQuote _ = 100
 
+-- Compute the observed distinction from underlying material coordinates.
+atLeast : Nat → Nat → Bool
+atLeast n zero = true
+atLeast zero (suc n) = false
+atLeast (suc n) (suc m) = atLeast n m
+
+availableStock : AccessWorld → Nat
+availableStock deliverable = 10
+availableStock undeliverable = 0
+
 canAbstain : AccessWorld → Bool
-canAbstain deliverable = true
-canAbstain undeliverable = false
+canAbstain w = atLeast (availableStock w) 10
 
 paperAccessCollision :
   Descent.ConsumerNonDescentWitness paperQuote canAbstain
@@ -157,8 +171,7 @@ aggregateResources : IncidenceWorld → Nat
 aggregateResources w = householdResources w + assetOwnerResources w
 
 householdAtLeastBaseline : IncidenceWorld → Bool
-householdAtLeastBaseline householdSqueeze = false
-householdAtLeastBaseline householdRecovery = true
+householdAtLeastBaseline w = atLeast (householdResources w) 10
 
 sameAggregateDifferentIncidence :
   Descent.ConsumerNonDescentWitness aggregateResources householdAtLeastBaseline
@@ -187,8 +200,7 @@ requiredService : Nat
 requiredService = 10
 
 serviceCovered : FundingWorld → Bool
-serviceCovered cashCovered = true
-serviceCovered refinancingDependent = false
+serviceCovered w = atLeast (independentCash w) requiredService
 
 coveredCashReceipt : requiredService ≤ independentCash cashCovered
 coveredCashReceipt = m≤m+n 10 2
@@ -205,3 +217,186 @@ turnoverDoesNotDetermineCashCoverage :
   Descent.FactorsThrough secondaryTurnover serviceCovered → ⊥
 turnoverDoesNotDetermineCashCoverage =
   Descent.nonDescentWitnessBlocksFactorization sameTurnoverDifferentCoverage
+
+------------------------------------------------------------------------
+-- Exact constructive cut solver. Stock and demand are same-object usable
+-- quantities on one clock; external acquisition is a residual, not a label.
+------------------------------------------------------------------------
+open PurchaseChoice public
+
+record MinimalPurchase (stock need : Nat) : Set where
+  constructor minimal-purchase
+  field
+    choice : PurchaseChoice stock need
+    noWasteWhileBuying : stockRemaining choice ≡ zero ⊎ unitsFromMarket choice ≡ zero
+
+open MinimalPurchase public
+
+solvePurchase : (stock need : Nat) → MinimalPurchase stock need
+solvePurchase stock zero =
+  minimal-purchase (purchase-choice zero zero stock refl refl) (inj₂ refl)
+solvePurchase zero (suc need) =
+  minimal-purchase (purchase-choice zero (suc need) zero refl refl) (inj₁ refl)
+solvePurchase (suc stock) (suc need) with solvePurchase stock need
+... | minimal-purchase (purchase-choice used bought spare servedEq stockEq) tight =
+  minimal-purchase
+    (purchase-choice (suc used) bought spare (cong suc servedEq) (cong suc stockEq))
+    tight
+
+cancelPrefix : (k : Nat) {a b : Nat} → k + a ≡ k + b → a ≡ b
+cancelPrefix zero e = e
+cancelPrefix (suc k) e = cancelPrefix k (suc-injective e)
+
+-- Reverse solve: every other admissible purchase has at least this much
+-- external acquisition, with an explicit additive excess witness.
+purchaseOptimal : ∀ {stock need} (p : MinimalPurchase stock need)
+  (alternative : PurchaseChoice stock need) →
+  Σ Nat (λ excess → unitsFromMarket alternative ≡
+    unitsFromMarket (choice p) + excess)
+purchaseOptimal (minimal-purchase (purchase-choice u b r se st) (inj₂ noBuy)) alt =
+  unitsFromMarket alt , sym (cong (λ x → x + unitsFromMarket alt) noBuy)
+purchaseOptimal (minimal-purchase (purchase-choice u b .zero se st) (inj₁ refl)) alt =
+  stockRemaining alt ,
+  trans (cancelPrefix (unitsFromStock alt)
+    (trans (served alt)
+      (trans (sym se)
+        (trans (cong (λ x → x + b)
+          (trans (sym (+-identityʳ u)) (trans st (sym (stockConserved alt)))))
+          (+-assoc (unitsFromStock alt) (stockRemaining alt) b)))))
+    (+-comm (stockRemaining alt) b)
+
+optimalExternal : ∀ {stock need} (alt : PurchaseChoice stock need) →
+  Σ Nat (λ excess → unitsFromMarket alt ≡
+    unitsFromMarket (choice (solvePurchase stock need)) + excess)
+optimalExternal {stock} {need} = purchaseOptimal (solvePurchase stock need)
+
+-- Feasible zero purchases are equivalent to physical coverage, in both
+-- directions, not a newly declared permission or a Bool assertion.
+zeroPurchaseCoverage : ∀ {stock need} (p : PurchaseChoice stock need) →
+  unitsFromMarket p ≡ zero → Σ Nat (λ r → stock ≡ need + r)
+zeroPurchaseCoverage p z =
+  stockRemaining p ,
+  trans (sym (stockConserved p))
+    (cong (λ x → x + stockRemaining p)
+      (trans (sym (+-identityʳ (unitsFromStock p)))
+        (trans (cong (λ x → unitsFromStock p + x) (sym z)) (served p))))
+
+coverageOptimalZero : ∀ {need} (c : InventoryCoverage need) →
+  unitsFromMarket (choice (solvePurchase (InventoryCoverage.usableStock c) need)) ≡ zero
+coverageOptimalZero c with optimalExternal (abstain c)
+... | excess , e = zeroSumLeft excess e
+  where
+  zeroSumLeft : (x : Nat) {y : Nat} → zero ≡ y + x → y ≡ zero
+  zeroSumLeft x {zero} e = refl
+  zeroSumLeft x {suc y} ()
+
+-- Reserve/funding/household floors are one shared cut calculus but not
+-- the same commodity. Preserve typed coordinate separation at ingress.
+data ResourceCoordinate : Set where
+  food housing energy compute settlementCash independentDebtCash : ResourceCoordinate
+
+record ResourceCut : Set where
+  constructor resource-cut
+  field
+    resource : ResourceCoordinate
+    accessible : Nat
+    obligation : Nat
+
+cutResidual : ResourceCut → Nat
+cutResidual c = unitsFromMarket (choice
+  (solvePurchase (ResourceCut.accessible c) (ResourceCut.obligation c)))
+
+-- Retain the full declared scenario/coordinate domain. Expanding usable
+-- stocks by an additive delta preserves any existing feasible allocation.
+expandChoice : ∀ {stock need} → PurchaseChoice stock need → (delta : Nat) →
+  PurchaseChoice (stock + delta) need
+expandChoice p delta =
+  purchase-choice (unitsFromStock p) (unitsFromMarket p)
+    (stockRemaining p + delta) (served p)
+    (trans (sym (+-assoc (unitsFromStock p) (stockRemaining p) delta))
+      (cong (λ x → x + delta) (stockConserved p)))
+
+expansionCannotIncreaseMinimalPurchase : (stock need delta : Nat) →
+  Σ Nat (λ excess →
+    unitsFromMarket (choice (solvePurchase stock need)) ≡
+    unitsFromMarket (choice (solvePurchase (stock + delta) need)) + excess)
+expansionCannotIncreaseMinimalPurchase stock need delta =
+  optimalExternal (expandChoice (choice (solvePurchase stock need)) delta)
+
+-- Two clocks, one debt claim: refinancing can satisfy today's payment while
+-- preserving the outstanding principal. It is not independent cash recovery.
+record DebtRoll (opening : Nat) : Set where
+  constructor debt-roll
+  field
+    drawn repaid closing : Nat
+    principalBalance : opening + drawn ≡ closing + repaid
+
+rollSamePrincipal : (opening repayment : Nat) → DebtRoll opening
+rollSamePrincipal opening repayment = debt-roll repayment repayment opening refl
+
+rollPreservesPrincipal : (opening repayment : Nat) →
+  DebtRoll.closing (rollSamePrincipal opening repayment) ≡ opening
+rollPreservesPrincipal opening repayment = refl
+
+-- Same claim, different settlement accessibility. Conversion is a transfer
+-- between mutually exclusive states, not additional underlying issuance.
+record CollateralState : Set where
+  constructor collateral-state
+  field
+    accessibleCollateral lockedCollateral : Nat
+
+collateralTotal : CollateralState → Nat
+collateralTotal s = CollateralState.accessibleCollateral s + CollateralState.lockedCollateral s
+
+releaseBefore releaseAfter : (free release locked : Nat) → CollateralState
+releaseBefore free release locked = collateral-state free (release + locked)
+releaseAfter free release locked = collateral-state (free + release) locked
+
+releaseConservesUnderlying : (free release locked : Nat) →
+  collateralTotal (releaseBefore free release locked) ≡
+  collateralTotal (releaseAfter free release locked)
+releaseConservesUnderlying free release locked = sym (+-assoc free release locked)
+
+-- Exact gross prefunding versus sequential reuse counterexample. Two
+-- opposite 10-unit payments net to zero; with sequential finality the first
+-- payment still needs 10. No implication from zero net to zero liquidity.
+data SettlementSchedule : Set where
+  grossFirst nettedAtomic : SettlementSchedule
+
+openingCashNeeded : SettlementSchedule → Nat
+openingCashNeeded grossFirst = 10
+openingCashNeeded nettedAtomic = 0
+
+netObligation : SettlementSchedule → Nat
+netObligation _ = 0
+
+netPositionDoesNotDeterminePrefunding :
+  Descent.FactorsThrough netObligation openingCashNeeded → ⊥
+netPositionDoesNotDeterminePrefunding =
+  Descent.nonDescentWitnessBlocksFactorization
+    (Descent.consumerNonDescentWitness grossFirst nettedAtomic refl (λ ()))
+
+-- Portfolio payoff incidence: management fees plus residual assets versus
+-- liabilities. The manager can receive fees in both regimes even as investor
+-- residual deteriorates. Not a claim of universal positive manager profit.
+record IntermediationPeriod : Set where
+  constructor intermediation-period
+  field
+    grossAssets fees debtDue : Nat
+
+investorResidual : IntermediationPeriod → Nat
+investorResidual p =
+  stockRemaining (choice (solvePurchase (IntermediationPeriod.grossAssets p)
+    (IntermediationPeriod.fees p + IntermediationPeriod.debtDue p)))
+
+boom bust : IntermediationPeriod
+boom = intermediation-period 20 2 10
+bust = intermediation-period 12 2 10
+
+feesPersist :
+  IntermediationPeriod.fees boom ≡ IntermediationPeriod.fees bust
+feesPersist = refl
+
+investorResidualContracts :
+  (investorResidual boom ≡ 8) × (investorResidual bust ≡ 0)
+investorResidualContracts = refl , refl
