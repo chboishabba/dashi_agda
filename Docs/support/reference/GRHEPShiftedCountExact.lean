@@ -271,4 +271,107 @@ theorem actual_count_shifted_upper
   dsimp [H,C,K] at hcount hlog
   linarith
 
+
+-- The cubic address retains the exact same T, not a sampled height.
+-- x=T^(-1/3) and T*x^3=1 is its exact geometric relation.
+theorem actual_normalized_shifted_count
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T x : ℝ} (hT : 100000≤T) (hx : 0<x) (hxe : x≤0.022)
+    (hTx : T*x^3=1) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      x*(0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
+  let w := 1/x
+  let d := T*x
+  let R := Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1
+  have hT0 : 0<T := by linarith
+  have hw : 1/2<w := by
+    dsimp [w]
+    exact (lt_div_iff₀ hx).2 (by linarith)
+  have hd : 0<d := mul_pos hT0 hx
+  have hC : w+1.5≤T+d := by
+    have he : w=T*x^2 := by
+      dsimp [w]
+      apply (div_eq_iff hx.ne').2
+      nlinarith [hTx]
+    rw [he]
+    have hx2 : x^2≤0.022^2 := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hxe) (show 0≤0.022+x by linarith)]
+    have hm := mul_le_mul_of_nonneg_left hx2 hT0.le
+    dsimp [d] at hd ⊢
+    linarith
+  have hR : 0≤R := by
+    have hqR : 1<(q:ℝ) := by exact_mod_cast hq
+    have hqlog := Real.log_nonneg hqR.le
+    have hpi : Real.pi<4 := by linarith [Real.pi_lt_d2]
+    have hlogpi : Real.log (2*Real.pi)≤Real.log 8 :=
+      Real.log_le_log (by positivity) (by linarith)
+    have hlogT : Real.log 32≤Real.log T :=
+      Real.log_le_log (by norm_num) (by linarith)
+    have h8 : Real.log (8:ℝ)=3*Real.log 2 := by
+      rw [show (8:ℝ)=2^3 by norm_num,Real.log_pow]; norm_num
+    have h32 : Real.log (32:ℝ)=5*Real.log 2 := by
+      rw [show (32:ℝ)=2^5 by norm_num,Real.log_pow]; norm_num
+    dsimp [R]
+    linarith [Real.log_two_gt_d9]
+  have heps : 2/(w-1/2)+2/(w+1/2)≤5*x := by
+    have h1 : 2/(w-1/2)≤3*x := by
+      apply (div_le_iff₀ (by linarith : 0<w-1/2)).2
+      have he : x*w=1 := by dsimp [w]; field_simp [hx.ne']
+      nlinarith [he,hxe]
+    have h2 : 2/(w+1/2)≤2*x := by
+      apply (div_le_iff₀ (by linarith : 0<w+1/2)).2
+      have he : x*w=1 := by dsimp [w]; field_simp [hx.ne']
+      nlinarith
+    linarith
+  have hlog : Real.log (T+d)≤Real.log T+x := by
+    have he : T+d=T*(1+x) := by dsimp [d]; ring
+    rw [he,Real.log_mul hT0.ne' (by positivity : 1+x≠0)]
+    linarith [Real.log_one_add_le_self (x:=x) (by linarith)]
+  have harg : d/w=x⁻¹ := by
+    dsimp [d,w]
+    field_simp [hx.ne']
+    nlinarith [hTx]
+  have hden : Real.pi-2*x≤2*Real.arctan (d/w) := by
+    rw [harg,Real.arctan_inv_of_pos hx]
+    linarith [(arctan_bounds hx.le).2]
+  have hp : 3.14≤Real.pi := Real.pi_gt_d2.le
+  have hp' : Real.pi≤22/7 := Real.pi_lt_22_div_7.le
+  have hden0 : 0<Real.pi-2*x := by linarith
+  have hatan : 0<2*Real.arctan (d/w) := hden0.trans_le hden
+  let N := closedCount (LZeros (LSeam_of hq hp)) T
+  have hN : 0≤N := by
+    dsimp [N]
+    rw [← closedCarrier_count χ hq hp T]
+    positivity
+  have hc := actual_count_shifted_upper χ hq hp hGRH hT0.le hd hw hC
+  have hc' := (le_div_iff₀ hatan).1 hc
+  have hcost : Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log (T+d)-1+
+      2/(w-1/2)+2/(w+1/2)≤R+6*x := by
+    dsimp [R]; linarith
+  have hnum := mul_le_mul_of_nonneg_left hcost (by positivity : 0≤T+d)
+  have hdenN := mul_le_mul_of_nonneg_left hden hN
+  have hcross : N*(Real.pi-2*x)≤
+      (T+d)*(R+6*x)+Real.pi*(w+1.5)/2 := by
+    change N*(2*Real.arctan (d/w))≤_ at hc'
+    linarith
+  have he : (T+d)*(R+6*x)+Real.pi*(w+1.5)/2 =
+      T*((1+x)*(R+6*x)+Real.pi/2*(x^2+1.5*x^3)) := by
+    have hw' : w=T*x^2 := by
+      dsimp [w]
+      apply (div_eq_iff hx.ne').2
+      nlinarith [hTx]
+    rw [hw']
+    dsimp [d]
+    linear_combination -(3/4)*Real.pi*hTx
+  have hnormalized : N/T≤
+      ((1+x)*(R+6*x)+Real.pi/2*(x^2+1.5*x^3))/(Real.pi-2*x) := by
+    apply (le_div_iff₀ hden0).2
+    have H := hcross
+    rw [he] at H
+    rw [div_mul_eq_mul_div]
+    apply (div_le_iff₀ hT0).2
+    exact H
+  exact hnormalized.trans (normalized_count_budget hR hx.le hxe hp hp')
+
 end Dashi.GRHEPShiftedCountExact
