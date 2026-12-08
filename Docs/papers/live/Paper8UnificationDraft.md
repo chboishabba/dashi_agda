@@ -719,3 +719,7 @@ The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob
 ## 8 December 2026 — portfolio pass 21
 
 Native conductor-tail algebra and observer-relative graph quotient share the retain/reopen contract without identifying their source semantics. Common physical realization remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+New precise crosswalk: retain/reopen contracts separate full-state reconstruction, polynomial descent and minimal returning memory. Native canonical Intertwiner consumer proof written; analytic block bounds and quotient rank mathematically proved, kernel and native execution pending. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

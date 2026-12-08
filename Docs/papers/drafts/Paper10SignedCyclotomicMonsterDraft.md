@@ -865,3 +865,7 @@ Keep original Paper 10 P0 (actual marked E action, original selected Weyl frame/
 ## 8 December 2026 — portfolio pass 21
 
 Actual Field/Fin ordinary sum and conductor-tail parallelogram extend normalized signed geometry, not an authentic Monster action, kernel acceptance or complete real-coordinate construction. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Latest pleccative source distinguishes associative coarse reflection (integral parity, divisible trivial) from exact signed Eisenstein reopening. No automatic Monster action or E8 analytic completion; returning memory is an operator-consumer criterion on the declared carrier. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

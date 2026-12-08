@@ -634,3 +634,7 @@ reconstruction should pass the following checks:
 ## 8 December 2026 — portfolio pass 21
 
 Selected spatial half-torus conditional estimates do not supply general DHR sector transport. Remote joint exterior and localization remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Exact polynomial consumer descent and returning-memory quotient are linear operator statements, not general localized DHR transport; retain original physical locality and representation gates. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

@@ -486,3 +486,7 @@ The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1
 ## 8 December 2026 — portfolio pass 21
 
 The signed-colour residual admits exact diamond identification and low-degree reopening with replayable graph steps. A surviving core requires a separate certified decision; graph replay is not LRUP ABI or a universal resource bound. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+The minimal linear returning memory is rank of the block Hankel matrix C D^(i+j) B. Exact polynomial quotient requires generator intertwining, while exact projected powers may hold without either one-way leakage vanishing. Neither implies general nonlinear source resource bounds. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

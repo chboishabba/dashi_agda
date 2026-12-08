@@ -727,3 +727,7 @@ Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the orig
 ## 8 December 2026 — portfolio pass 21
 
 Selected stress-trace noncollapse and normalized finite field algebra do not pay physical matter/Yukawa calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Two-sided leakage bounds can constrain a specified calibrated operator but do not supply matter/Yukawa calibration; the actual retained direct mark response and physical generator remain separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

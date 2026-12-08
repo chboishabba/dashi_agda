@@ -2308,3 +2308,7 @@ The general modular identity theorem is **already source-written on Lean**, rath
 ## 8 December 2026 — portfolio pass 21
 
 Arithmetic owner metadata refreshed only; graph and conductor controls do not establish a new pi, modular jet, BSD or RH result. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Returning-memory block Hankel rank is a finite linear realization theorem, not a zero-location or arithmetic certificate. Preserve prior 152-dimensional RH receiver (latest distinct 140 cohort not a dimension upgrade); no new arithmetic execution. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
