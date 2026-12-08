@@ -352,11 +352,9 @@ private theorem kernel_pair (a c t : ℝ) :
       ((2*Real.exp (a*c)*pairedDensity a c t:ℝ):ℂ) := by
   apply Complex.ext
   · simp [kernel, point, pairedDensity, Complex.div_re, Complex.exp_re,
-      Complex.exp_im, Complex.normSq_apply, mul_neg, Real.cos_neg, Real.sin_neg]
-    ring
+      Complex.exp_im, Complex.normSq_apply, mul_neg, Real.cos_neg, Real.sin_neg] <;> ring
   · simp [kernel, point, pairedDensity, Complex.div_im, Complex.exp_re,
-      Complex.exp_im, Complex.normSq_apply, mul_neg, Real.cos_neg, Real.sin_neg]
-    ring
+      Complex.exp_im, Complex.normSq_apply, mul_neg, Real.cos_neg, Real.sin_neg] <;> ring
 
 theorem perron_paired (a c T : ℝ) (hc : 0<c) :
     perron a c T =
@@ -519,7 +517,7 @@ theorem sharp_min_error {a c T : ℝ} (ha : a≠0) (hc : 0<c) (hT : 0<T) :
 theorem half_weight_error {c T : ℝ} (hc : 0<c) (hT : 0<T) :
     ‖perron 0 c T-stepWeight 0‖ < c/T := by
   rw [half_weight_formula c T hc.ne']
-  simp only [stepWeight,lt_irrefl,if_false,if_true]
+  rw [show stepWeight 0 = (1/2:ℂ) by norm_num [stepWeight]]
   have hi := Real.arctan_inv_of_pos (div_pos hT hc)
   rw [inv_div] at hi
   have hatan := Real.arctan_pos.mpr (div_pos hc hT)
