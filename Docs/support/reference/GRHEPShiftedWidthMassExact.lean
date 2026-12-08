@@ -408,4 +408,154 @@ theorem digamma_real_re_sharp {a : ℝ} (ha : 0<a) :
   simp only [Complex.add_re,Complex.sub_re,Complex.ofReal_re]
   linarith
 
+
+-- Actual finite derivative discrepancy, retaining the imaginary coordinate.
+-- For x<=y the reciprocal chord costs at most the integrated reciprocal
+-- derivative norm; no improper integral and no added first-cell charge.
+private theorem reciprocal_arc_chord {z : ℂ} (hz : 0<z.re)
+    (hb : 0<|z.im|) {x y : ℝ} (hx : 0≤x) (hxy : x≤y) :
+    ‖1/((x:ℂ)+z)-1/((y:ℂ)+z)‖ ≤
+      (Real.arctan ((y+z.re)/|z.im|)-
+        Real.arctan ((x+z.re)/|z.im|))/|z.im| := by
+  let f : ℝ → ℂ := fun t => ((t:ℂ)+z)⁻¹
+  let g : ℝ → ℂ := fun t => -(((t:ℂ)+z)^2)⁻¹
+  let A : ℝ → ℝ := fun t => Real.arctan ((t+z.re)/|z.im|)/|z.im|
+  have hder : ∀ t ∈ Set.uIcc x y, HasDerivAt f (g t) t := by
+    intro t ht
+    rw [Set.uIcc_of_le hxy] at ht
+    have hn := real_shift_ne hz (hx.trans ht.1)
+    have hd := (hasDerivAt_id ((t:ℂ)+z)).inv hn
+    have hshift : HasDerivAt (fun u : ℝ => (u:ℂ)+z) (1:ℂ) t :=
+      (Complex.hasDerivAt_ofReal t).add_const z
+    have h := hd.scomp t hshift
+    simpa [f,g,div_eq_mul_inv] using h
+  have hg : IntervalIntegrable g volume x y := by
+    apply ContinuousOn.intervalIntegrable
+    apply ContinuousOn.neg
+    apply ContinuousOn.inv₀
+      ((Complex.continuous_ofReal.continuousOn.add continuousOn_const).pow 2)
+    intro t ht
+    rw [Set.uIcc_of_le hxy] at ht
+    exact pow_ne_zero _ (real_shift_ne hz (hx.trans ht.1))
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hg
+  have hnorm := intervalIntegral.norm_integral_le_integral_norm
+    (f:=g) (μ:=volume) hxy
+  have hgNorm : ∀ t : ℝ, ‖g t‖=1/((t+z.re)^2+|z.im|^2) := by
+    intro t
+    rw [show g t = -(((t:ℂ)+z)^2)⁻¹ by rfl,norm_neg,norm_inv,norm_pow,
+      ← Complex.sq_norm,Complex.normSq_apply,sq_abs]
+    simp [pow_two,one_div]
+  have hA : ∀ t ∈ Set.uIcc x y,
+      HasDerivAt A (1/((t+z.re)^2+|z.im|^2)) t := by
+    intro t ht
+    have hd := (((hasDerivAt_id t).add_const z.re).div_const |z.im|).arctan
+    convert hd.div_const |z.im| using 1
+    field_simp [hb.ne'] <;> ring
+  have hi : IntervalIntegrable (fun t => 1/((t+z.re)^2+|z.im|^2)) volume x y := by
+    simpa only [← hgNorm] using hg.norm
+  have haFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hA hi
+  rw [hFTC] at hnorm
+  simp_rw [hgNorm] at hnorm
+  rw [haFTC] at hnorm
+  rw [norm_sub_rev] at hnorm
+  simpa [f,A,one_div,sub_div] using hnorm
+
+theorem digamma_cell_height {z : ℂ} (hz : 0<z.re)
+    (hb : 0<|z.im|) (j : ℕ) :
+    ‖1/((j:ℂ)+z) -
+      (Complex.log ((j:ℂ)+1+z)-Complex.log ((j:ℂ)+z))‖ ≤
+      (Real.arctan (((j:ℝ)+1+z.re)/|z.im|)-
+        Real.arctan (((j:ℝ)+z.re)/|z.im|))/|z.im| := by
+  let a : ℝ := j
+  let f : ℝ → ℂ := fun t => 1/((t:ℂ)+z)
+  let L : ℝ → ℂ := fun t => Complex.log ((t:ℂ)+z)
+  have ha : 0≤a := by dsimp [a]; positivity
+  have hab : a≤a+1 := by linarith
+  have hi : IntervalIntegrable f volume a (a+1) := by
+    apply ContinuousOn.intervalIntegrable
+    apply continuousOn_const.div
+      (Complex.continuous_ofReal.continuousOn.add continuousOn_const)
+    intro t ht
+    rw [Set.uIcc_of_le hab] at ht
+    exact real_shift_ne hz (ha.trans ht.1)
+  have hder : ∀ t ∈ Set.uIcc a (a+1), HasDerivAt L (f t) t := by
+    intro t ht
+    rw [Set.uIcc_of_le hab] at ht
+    have hsl : (t:ℂ)+z ∈ Complex.slitPlane := by
+      apply Complex.mem_slitPlane_iff.mpr
+      left
+      simp
+      linarith [ht.1]
+    simpa [L,f] using ((Complex.hasDerivAt_ofReal t).add_const z).clog_real hsl
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hi
+  have hconst : IntervalIntegrable (fun _ : ℝ => f a) volume a (a+1) :=
+    intervalIntegrable_const
+  let B := (Real.arctan ((a+1+z.re)/|z.im|)-
+    Real.arctan ((a+z.re)/|z.im|))/|z.im|
+  have hB : ‖∫ t in a..a+1, f a-f t‖ ≤ B*|a+1-a| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro t ht
+    rw [Set.uIoc_of_le hab] at ht
+    refine (reciprocal_arc_chord hz hb ha ht.1.le).trans ?_
+    unfold B
+    apply div_le_div_of_nonneg_right _ hb.le
+    apply sub_le_sub_right
+    exact Real.strictMono_arctan.monotone
+      (div_le_div_of_nonneg_right (by linarith [ht.2]) hb.le)
+  rw [intervalIntegral.integral_sub hconst hi,he,
+    intervalIntegral.integral_const] at hB
+  have hunit : a+1-a=1 := by ring
+  rw [hunit,one_smul,abs_one,mul_one] at hB
+  simpa [a,f,L,B,Nat.cast_succ,add_assoc] using hB
+
+theorem digamma_prefix_height {z : ℂ} (hz : 0<z.re)
+    (hb : 0<|z.im|) (N : ℕ) :
+    ‖(∑ j ∈ Finset.range N, 1/((j:ℂ)+z)) -
+      (Complex.log ((N:ℂ)+z)-Complex.log z)‖ ≤
+      (Real.arctan (((N:ℝ)+z.re)/|z.im|)-
+        Real.arctan (z.re/|z.im|))/|z.im| := by
+  let E := fun j : ℕ => 1/((j:ℂ)+z) -
+      (Complex.log ((j:ℂ)+1+z)-Complex.log ((j:ℂ)+z))
+  let A := fun j : ℕ => Real.arctan (((j:ℝ)+z.re)/|z.im|)/|z.im|
+  have htel : (∑ j ∈ Finset.range N, (A (j+1)-A j))=A N-A 0 := by
+    induction N with
+    | zero => simp
+    | succ N ih => rw [Finset.sum_range_succ,ih]; ring
+  have H : ‖∑ j ∈ Finset.range N,E j‖ ≤ A N-A 0 := by
+    calc
+      _ ≤ ∑ j ∈ Finset.range N, ‖E j‖ := norm_sum_le _ _
+      _ ≤ ∑ j ∈ Finset.range N, (A (j+1)-A j) := by
+        apply Finset.sum_le_sum
+        intro j hj
+        simpa [E,A,Nat.cast_succ,sub_div] using digamma_cell_height hz hb j
+      _ = _ := htel
+  unfold E at H
+  rw [Finset.sum_sub_distrib,log_cells_telescope] at H
+  simpa [A,← sub_div] using H
+
+theorem digamma_log_height_sharp {z : ℂ} (hz : 0<z.re)
+    (hb : 0<|z.im|) :
+    ‖Complex.digamma z-Complex.log z‖ ≤ Real.pi/(2*|z.im|) := by
+  have hlim := (digamma_actual_prefix_limit hz).add (log_shift_limit hz)
+  have hlim' := (hlim.sub tendsto_const_nhds :
+    Tendsto (fun N : ℕ => ((Real.log (N:ℝ):ℂ)-
+      ∑ j ∈ Finset.range N, 1/((j:ℂ)+z))+
+      (Complex.log ((N:ℂ)+z)-(Real.log (N:ℝ):ℂ))-Complex.log z)
+      atTop (𝓝 ((Complex.digamma z+0)-Complex.log z)))
+  simp only [add_zero] at hlim'
+  apply le_of_tendsto hlim'.norm
+  filter_upwards with N
+  have H := digamma_prefix_height hz hb N
+  rw [show ((Real.log (N:ℝ):ℂ)-∑ j ∈ Finset.range N, 1/((j:ℂ)+z))+
+      (Complex.log ((N:ℂ)+z)-(Real.log (N:ℝ):ℂ))-Complex.log z =
+      -((∑ j ∈ Finset.range N, 1/((j:ℂ)+z))-
+      (Complex.log ((N:ℂ)+z)-Complex.log z)) by ring,norm_neg]
+  refine H.trans ?_
+  rw [show Real.pi/(2*|z.im|)=(Real.pi/2)/|z.im| by ring]
+  apply div_le_div_of_nonneg_right _ hb.le
+  have h1 := Real.arctan_lt_pi_div_two (((N:ℝ)+z.re)/|z.im|)
+  have h2 : 0≤Real.arctan (z.re/|z.im|) := by
+    exact Real.arctan_nonneg.mpr (div_nonneg hz.le hb.le)
+  linarith
+
 end Dashi.GRHEPShiftedWidthMassExact
