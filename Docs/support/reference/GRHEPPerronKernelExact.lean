@@ -196,4 +196,142 @@ theorem half_weight_formula (c T : ℝ) (hc : c ≠ 0) :
   field_simp [Real.pi_ne_zero]
   <;> ring
 
+
+-- Eliminate the remote edge by an explicit Archimedean choice rather
+-- than a convergence hypothesis or a supplied contour error.
+private theorem remove_reciprocal_error {X B D : ℝ} (hD : 0 ≤ D)
+    (h : ∀ R : ℝ, 0 < R → X ≤ B + D/R) : X ≤ B := by
+  by_contra! hn
+  let R := (D+1)/(X-B)
+  have hR : 0 < R := by dsimp [R]; positivity
+  have hh := h R hR
+  have hmul : (X-B)*R ≤ D := by
+    apply (le_div_iff₀ hR).mp
+    linarith
+  have he : (X-B)*R = D+1 := by
+    dsimp [R]
+    field_simp
+  linarith
+
+private theorem left_horizontal_cap (a l c t : ℝ) (ha : 0 < a)
+    (ht : t ≠ 0) (hlc : l ≤ c) :
+    ‖HIntegral' (kernel a) l c t‖ ≤
+      Real.exp (a*c)/(2*Real.pi*|t|*a) := by
+  apply (horizontal_bound a l c t ha.ne' ht hlc).trans
+  have hd : 0 < 2*Real.pi*|t| := by positivity
+  have he := div_le_div_of_nonneg_right
+    (show Real.exp (a*c)-Real.exp (a*l) ≤ Real.exp (a*c) by
+      linarith [Real.exp_pos (a*l)]) ha.le
+  have hh := div_le_div_of_nonneg_right he hd.le
+  convert hh using 1
+  ring
+
+private theorem right_horizontal_cap (a c r t : ℝ) (ha : a < 0)
+    (ht : t ≠ 0) (hcr : c ≤ r) :
+    ‖HIntegral' (kernel a) c r t‖ ≤
+      Real.exp (a*c)/(2*Real.pi*|t|*(-a)) := by
+  apply (horizontal_bound a c r t ha.ne ht hcr).trans
+  have hd : 0 < 2*Real.pi*|t| := by positivity
+  have he : (Real.exp (a*r)-Real.exp (a*c))/a ≤ Real.exp (a*c)/(-a) := by
+    rw [show (Real.exp (a*r)-Real.exp (a*c))/a =
+      (Real.exp (a*c)-Real.exp (a*r))/(-a) by ring]
+    exact div_le_div_of_nonneg_right
+      (by linarith [Real.exp_pos (a*r)]) (by linarith)
+  have hh := div_le_div_of_nonneg_right he hd.le
+  convert hh using 1
+  ring
+
+theorem positive_log_error (a c T : ℝ) (ha : 0 < a)
+    (hc : 0 < c) (hT : 0 < T) :
+    ‖perron a c T-1‖ ≤ Real.exp (a*c)/(Real.pi*T*a) := by
+  apply remove_reciprocal_error (D := T/Real.pi) (by positivity)
+  intro R hR
+  have hl : -R < 0 := by linarith
+  have hlc : -R ≤ c := by linarith
+  have hv := vertical_bound a (-R) T (neg_ne_zero.mpr hR.ne') hT
+  rw [abs_neg, abs_of_pos hR] at hv
+  have hx : Real.exp (a*(-R)) ≤ 1 := by
+    rw [← Real.exp_zero]
+    apply Real.exp_le_exp.mpr
+    nlinarith
+  have hvr : ‖perron a (-R) T‖ ≤ (T/Real.pi)/R := by
+    apply hv.trans
+    calc
+      T*Real.exp (a*(-R))/(Real.pi*R) ≤ T*1/(Real.pi*R) :=
+        div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hx hT.le) (by positivity)
+      _ = (T/Real.pi)/R := by ring
+  have hb := left_horizontal_cap a (-R) c (-T) ha
+    (neg_ne_zero.mpr hT.ne') hlc
+  have ht := left_horizontal_cap a (-R) c T ha hT.ne' hlc
+  rw [abs_neg, abs_of_pos hT] at hb
+  rw [abs_of_pos hT] at ht
+  rw [left_displacement a hl hc hT]
+  have hh := (norm_add_le (perron a (-R) T -
+      HIntegral' (kernel a) (-R) c (-T)) _).trans
+    (add_le_add_right (norm_sub_le _ _) _)
+  calc
+    _ ≤ ‖perron a (-R) T‖ + ‖HIntegral' (kernel a) (-R) c (-T)‖ +
+        ‖HIntegral' (kernel a) (-R) c T‖ := hh
+    _ ≤ (T/Real.pi)/R + Real.exp (a*c)/(2*Real.pi*T*a) +
+        Real.exp (a*c)/(2*Real.pi*T*a) := add_le_add (add_le_add hvr hb) ht
+    _ = _ := by ring
+
+theorem negative_log_error (a c T : ℝ) (ha : a < 0)
+    (hc : 0 < c) (hT : 0 < T) :
+    ‖perron a c T‖ ≤ Real.exp (a*c)/(Real.pi*T*(-a)) := by
+  apply remove_reciprocal_error (D := T*Real.exp (a*c)/Real.pi) (by positivity)
+  intro R hR
+  let r := c+R
+  have hr : 0 < r := by dsimp [r]; linarith
+  have hcr : c ≤ r := by dsimp [r]; linarith
+  have hRr : R ≤ r := by dsimp [r]; linarith
+  have hv := vertical_bound a r T hr.ne' hT
+  rw [abs_of_pos hr] at hv
+  have hx : Real.exp (a*r) ≤ Real.exp (a*c) :=
+    Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hcr ha.le)
+  have hvr : ‖perron a r T‖ ≤ (T*Real.exp (a*c)/Real.pi)/R := by
+    apply hv.trans
+    calc
+      _ ≤ T*Real.exp (a*c)/(Real.pi*r) :=
+        div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hx hT.le) (by positivity)
+      _ ≤ T*Real.exp (a*c)/(Real.pi*R) := by
+        apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+        exact mul_le_mul_of_nonneg_left hRr Real.pi_pos.le
+      _ = _ := by ring
+  have hb := right_horizontal_cap a c r (-T) ha
+    (neg_ne_zero.mpr hT.ne') hcr
+  have ht := right_horizontal_cap a c r T ha hT.ne' hcr
+  rw [abs_neg, abs_of_pos hT] at hb
+  rw [abs_of_pos hT] at ht
+  rw [right_displacement a hc hcr]
+  have hh := (norm_sub_le (perron a r T +
+      HIntegral' (kernel a) c r (-T)) _).trans
+    (add_le_add_right (norm_add_le _ _) _)
+  calc
+    _ ≤ ‖perron a r T‖ + ‖HIntegral' (kernel a) c r (-T)‖ +
+        ‖HIntegral' (kernel a) c r T‖ := hh
+    _ ≤ (T*Real.exp (a*c)/Real.pi)/R + Real.exp (a*c)/(2*Real.pi*T*(-a)) +
+        Real.exp (a*c)/(2*Real.pi*T*(-a)) := add_le_add (add_le_add hvr hb) ht
+    _ = _ := by ring
+
+def stepWeight (a : ℝ) : ℂ := if a < 0 then 0 else if a = 0 then 1/2 else 1
+
+theorem nonzero_log_error (a c T : ℝ) (ha : a ≠ 0)
+    (hc : 0 < c) (hT : 0 < T) :
+    ‖perron a c T-stepWeight a‖ ≤ Real.exp (a*c)/(Real.pi*T*|a|) := by
+  rcases lt_or_gt_of_ne ha with hn | hp
+  · simpa [stepWeight, hn, abs_of_neg hn] using negative_log_error a c T hn hc hT
+  · simpa [stepWeight, not_lt.mpr hp.le, hp.ne', abs_of_pos hp] using
+      positive_log_error a c T hp hc hT
+
+theorem nonzero_log_strict (a c T : ℝ) (ha : a ≠ 0)
+    (hc : 0 < c) (hT : 0 < T) :
+    ‖perron a c T-stepWeight a‖ < Real.exp (a*c)/(T*|a|) := by
+  apply (nonzero_log_error a c T ha hc hT).trans_lt
+  have hp : 1 < Real.pi := by linarith [Real.pi_gt_three]
+  apply div_lt_div_of_pos_left (Real.exp_pos _) (by positivity)
+  nlinarith [mul_pos hT (abs_pos.mpr ha)]
+
 end Dashi.GRHEPPerronKernelExact
