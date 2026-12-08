@@ -17,3 +17,5 @@ import DASHI.Governance.AgnotologyRecursiveSubsidiarityExact
 import DASHI.Governance.AgnotologySituatedSheafInterfaceExact
 
 import DASHI.Governance.AgnotologyAdmissibleFaceSuccessorExact
+
+import DASHI.Governance.AgnotologyAdmissibleFaceTraceExact
