@@ -4,7 +4,7 @@
  * cc -std=c11 -O2 -Wall -Wextra -Werror -Wno-unused-function -DDASHI_JOINT_TEST grh_character_joint_exact.c -lgmp
  */
 #include "grh_fourier_convolution_exact.c"
-#include "grh_fourier_joint_plan.h"
+#include "grh_fourier_coprime_row.h"
 #define JOINT_KERNEL_CAP 128u
 typedef struct {dynamic_cost run,setup;uint64_t rader,bluestein,kernels;} joint_stats;
 typedef struct {
@@ -55,6 +55,11 @@ static conv_plan *joint_kernel(joint_consumer *c,unsigned n,enum jp_kind kind,bo
     if(p->primary.field.z!=phase(&c->primary,L/n)){free(p);return NULL;}
     *slot=p;++c->cached;++s->kernels;joint_add(&s->setup,setup);return p;
 }
+static bool joint_row(joint_consumer *,const uint64_t *,uint64_t *,unsigned,bool,joint_stats *);
+typedef struct {joint_consumer *consumer;joint_stats *stats;} joint_child_context;
+static bool joint_child(void *ctx,const uint64_t *x,uint64_t *out,unsigned n,bool inv){
+    joint_child_context *child=ctx;return joint_row(child->consumer,x,out,n,inv,child->stats);
+}
 static bool joint_row(joint_consumer *c,const uint64_t *x,uint64_t *out,unsigned n,bool inv,joint_stats *s){
     unsigned L=c->primary.field.order;if(!n||L%n)return false;
     if(n==1){out[0]=x[0];return true;}
@@ -66,7 +71,9 @@ static bool joint_row(joint_consumer *c,const uint64_t *x,uint64_t *out,unsigned
         joint_add(&s->run,work);if(plan.kind==JP_RADER)++s->rader;else ++s->bluestein;return true;
     }
     unsigned a=plan.split;if(plan.kind!=JP_CT||a<2||a>=n||n%a)return false;
-    unsigned b=n/a,room=a>b?a:b;uint64_t rows[n],in[room],v[room];
+    unsigned b=n/a;
+    if(jp_gcd(a,b)==1){joint_child_context child={c,s};return jp_coprime_row(&child,joint_child,x,out,n,a,inv);}
+    unsigned room=a>b?a:b;uint64_t rows[n],in[room],v[room];
     for(unsigned j=0;j<b;++j){for(unsigned i=0;i<a;++i)in[i]=x[j+b*i];
         if(!joint_row(c,in,rows+j*a,a,inv,s))return false;}
     for(unsigned r=0;r<a;++r){for(unsigned j=0;j<b;++j)in[j]=cm(&s->run,rows[j*a+r],phase(&c->primary,(uint64_t)step*r*j),c->joint.p);
