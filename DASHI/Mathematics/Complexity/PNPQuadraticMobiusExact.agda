@@ -176,3 +176,174 @@ intersectionExact [] [] [] = refl
 intersectionExact (p ∷ ps) (q ∷ qs) (x ∷ xs) =
   trans (cong₂ _and_ (pinMeetExact p q x) (intersectionExact ps qs xs))
     (andInterchange (allows p x) (allows q x) (holds ps xs) (holds qs xs))
+
+
+-- Native F3 fibre arithmetic, complementary to the existing Gauss
+-- completion. A joint zero quadratic restriction is a genuine
+-- affine fibre, not a separate normal form for each equation.
+module SimultaneousFibre where
+  open import Data.Empty using (⊥)
+  open import Data.Product using (Σ; _,_; _×_)
+  import DASHI.Foundations.SSPTritCarrier as SSP
+  import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as A
+
+  residue : SSP.SSPTrit → TriTruth
+  residue SSP.sspNegOne = tri-high
+  residue SSP.sspZero = tri-low
+  residue SSP.sspPosOne = tri-mid
+
+  signedNegation : ∀ t → residue (A.strictAntipode t) ≡ F.triNeg (residue t)
+  signedNegation SSP.sspNegOne = refl
+  signedNegation SSP.sspZero = refl
+  signedNegation SSP.sspPosOne = refl
+
+  difference : TriTruth → TriTruth → TriTruth
+  difference x y = F.triAdd x (F.triNeg y)
+
+  squareZero : ∀ x → square x ≡ tri-low → x ≡ tri-low
+  squareZero tri-low refl = refl
+  squareZero tri-mid ()
+  squareZero tri-high ()
+
+  squareActive : ∀ x → (x ≡ tri-low → ⊥) → square x ≡ tri-mid
+  squareActive tri-low h with h refl
+  ... | ()
+  squareActive tri-mid h = refl
+  squareActive tri-high h = refl
+
+  squareNoTwo : ∀ x → square x ≡ tri-high → ⊥
+  squareNoTwo tri-low ()
+  squareNoTwo tri-mid ()
+  squareNoTwo tri-high ()
+
+  edgeZero : ∀ x y → square (difference x y) ≡ tri-low → x ≡ y
+  edgeZero tri-low tri-low refl = refl
+  edgeZero tri-low tri-mid ()
+  edgeZero tri-low tri-high ()
+  edgeZero tri-mid tri-low ()
+  edgeZero tri-mid tri-mid refl = refl
+  edgeZero tri-mid tri-high ()
+  edgeZero tri-high tri-low ()
+  edgeZero tri-high tri-mid ()
+  edgeZero tri-high tri-high refl = refl
+
+  edgeActive : ∀ x y → (x ≡ y → ⊥) → square (difference x y) ≡ tri-mid
+  edgeActive tri-low tri-low h with h refl
+  ... | ()
+  edgeActive tri-low tri-mid h = refl
+  edgeActive tri-low tri-high h = refl
+  edgeActive tri-mid tri-low h = refl
+  edgeActive tri-mid tri-mid h with h refl
+  ... | ()
+  edgeActive tri-mid tri-high h = refl
+  edgeActive tri-high tri-low h = refl
+  edgeActive tri-high tri-mid h = refl
+  edgeActive tri-high tri-high h with h refl
+  ... | ()
+
+  -- Bilinear monomial expansion is the local arithmetic used for
+  -- every pair of coordinates of the joint polar restriction.
+  expandProduct : ∀ x y u v →
+    F.triMul (F.triAdd x u) (F.triAdd y v) ≡
+    F.triAdd (F.triMul x y)
+      (F.triAdd (F.triAdd (F.triMul x v) (F.triMul u y))
+                (F.triMul u v))
+  expandProduct tri-low tri-low tri-low tri-low = refl
+  expandProduct tri-low tri-low tri-low tri-mid = refl
+  expandProduct tri-low tri-low tri-low tri-high = refl
+  expandProduct tri-low tri-low tri-mid tri-low = refl
+  expandProduct tri-low tri-low tri-mid tri-mid = refl
+  expandProduct tri-low tri-low tri-mid tri-high = refl
+  expandProduct tri-low tri-low tri-high tri-low = refl
+  expandProduct tri-low tri-low tri-high tri-mid = refl
+  expandProduct tri-low tri-low tri-high tri-high = refl
+  expandProduct tri-low tri-mid tri-low tri-low = refl
+  expandProduct tri-low tri-mid tri-low tri-mid = refl
+  expandProduct tri-low tri-mid tri-low tri-high = refl
+  expandProduct tri-low tri-mid tri-mid tri-low = refl
+  expandProduct tri-low tri-mid tri-mid tri-mid = refl
+  expandProduct tri-low tri-mid tri-mid tri-high = refl
+  expandProduct tri-low tri-mid tri-high tri-low = refl
+  expandProduct tri-low tri-mid tri-high tri-mid = refl
+  expandProduct tri-low tri-mid tri-high tri-high = refl
+  expandProduct tri-low tri-high tri-low tri-low = refl
+  expandProduct tri-low tri-high tri-low tri-mid = refl
+  expandProduct tri-low tri-high tri-low tri-high = refl
+  expandProduct tri-low tri-high tri-mid tri-low = refl
+  expandProduct tri-low tri-high tri-mid tri-mid = refl
+  expandProduct tri-low tri-high tri-mid tri-high = refl
+  expandProduct tri-low tri-high tri-high tri-low = refl
+  expandProduct tri-low tri-high tri-high tri-mid = refl
+  expandProduct tri-low tri-high tri-high tri-high = refl
+  expandProduct tri-mid tri-low tri-low tri-low = refl
+  expandProduct tri-mid tri-low tri-low tri-mid = refl
+  expandProduct tri-mid tri-low tri-low tri-high = refl
+  expandProduct tri-mid tri-low tri-mid tri-low = refl
+  expandProduct tri-mid tri-low tri-mid tri-mid = refl
+  expandProduct tri-mid tri-low tri-mid tri-high = refl
+  expandProduct tri-mid tri-low tri-high tri-low = refl
+  expandProduct tri-mid tri-low tri-high tri-mid = refl
+  expandProduct tri-mid tri-low tri-high tri-high = refl
+  expandProduct tri-mid tri-mid tri-low tri-low = refl
+  expandProduct tri-mid tri-mid tri-low tri-mid = refl
+  expandProduct tri-mid tri-mid tri-low tri-high = refl
+  expandProduct tri-mid tri-mid tri-mid tri-low = refl
+  expandProduct tri-mid tri-mid tri-mid tri-mid = refl
+  expandProduct tri-mid tri-mid tri-mid tri-high = refl
+  expandProduct tri-mid tri-mid tri-high tri-low = refl
+  expandProduct tri-mid tri-mid tri-high tri-mid = refl
+  expandProduct tri-mid tri-mid tri-high tri-high = refl
+  expandProduct tri-mid tri-high tri-low tri-low = refl
+  expandProduct tri-mid tri-high tri-low tri-mid = refl
+  expandProduct tri-mid tri-high tri-low tri-high = refl
+  expandProduct tri-mid tri-high tri-mid tri-low = refl
+  expandProduct tri-mid tri-high tri-mid tri-mid = refl
+  expandProduct tri-mid tri-high tri-mid tri-high = refl
+  expandProduct tri-mid tri-high tri-high tri-low = refl
+  expandProduct tri-mid tri-high tri-high tri-mid = refl
+  expandProduct tri-mid tri-high tri-high tri-high = refl
+  expandProduct tri-high tri-low tri-low tri-low = refl
+  expandProduct tri-high tri-low tri-low tri-mid = refl
+  expandProduct tri-high tri-low tri-low tri-high = refl
+  expandProduct tri-high tri-low tri-mid tri-low = refl
+  expandProduct tri-high tri-low tri-mid tri-mid = refl
+  expandProduct tri-high tri-low tri-mid tri-high = refl
+  expandProduct tri-high tri-low tri-high tri-low = refl
+  expandProduct tri-high tri-low tri-high tri-mid = refl
+  expandProduct tri-high tri-low tri-high tri-high = refl
+  expandProduct tri-high tri-mid tri-low tri-low = refl
+  expandProduct tri-high tri-mid tri-low tri-mid = refl
+  expandProduct tri-high tri-mid tri-low tri-high = refl
+  expandProduct tri-high tri-mid tri-mid tri-low = refl
+  expandProduct tri-high tri-mid tri-mid tri-mid = refl
+  expandProduct tri-high tri-mid tri-mid tri-high = refl
+  expandProduct tri-high tri-mid tri-high tri-low = refl
+  expandProduct tri-high tri-mid tri-high tri-mid = refl
+  expandProduct tri-high tri-mid tri-high tri-high = refl
+  expandProduct tri-high tri-high tri-low tri-low = refl
+  expandProduct tri-high tri-high tri-low tri-mid = refl
+  expandProduct tri-high tri-high tri-low tri-high = refl
+  expandProduct tri-high tri-high tri-mid tri-low = refl
+  expandProduct tri-high tri-high tri-mid tri-mid = refl
+  expandProduct tri-high tri-high tri-mid tri-high = refl
+  expandProduct tri-high tri-high tri-high tri-low = refl
+  expandProduct tri-high tri-high tri-high tri-mid = refl
+  expandProduct tri-high tri-high tri-high tri-high = refl
+
+  -- The original signed-pair section works for either nonzero anchor.
+  anchoredPair : ∀ x t → (t ≡ tri-low → ⊥) →
+    Σ TriTruth (λ u → Σ TriTruth (λ v →
+      (u ≡ tri-low → ⊥) × ((v ≡ tri-low → ⊥) ×
+      (F.triMul t (F.triAdd u v) ≡ x))))
+  anchoredPair tri-low tri-low h with h refl
+  ... | ()
+  anchoredPair tri-low tri-mid h = tri-mid , tri-high , (λ ()) , (λ ()) , refl
+  anchoredPair tri-low tri-high h = tri-mid , tri-high , (λ ()) , (λ ()) , refl
+  anchoredPair tri-mid tri-low h with h refl
+  ... | ()
+  anchoredPair tri-mid tri-mid h = tri-high , tri-high , (λ ()) , (λ ()) , refl
+  anchoredPair tri-mid tri-high h = tri-mid , tri-mid , (λ ()) , (λ ()) , refl
+  anchoredPair tri-high tri-low h with h refl
+  ... | ()
+  anchoredPair tri-high tri-mid h = tri-mid , tri-mid , (λ ()) , (λ ()) , refl
+  anchoredPair tri-high tri-high h = tri-high , tri-high , (λ ()) , (λ ()) , refl
