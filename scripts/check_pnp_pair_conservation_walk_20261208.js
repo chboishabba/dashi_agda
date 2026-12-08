@@ -85,5 +85,28 @@ function campaign(M,K,G,P,Q,R,D){
  }
  return {controls,strict,rows}
 }
-module.exports={pairChart,verifyChart,quotientWalk,campaign};
+function productiveQueryWalk(n,Q,M,cap=1000000){
+ let work=0,stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>cap-work)throw stop;work+=k};
+ try{
+  if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(cap)||cap<0)throw Error("source");
+  pay(n+1);let F=[],units=0;
+  for(let c of Q){pay(1+c.length);if(!c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n))throw Error("literal");if(c.length===1&&c[0]===n){units++;continue}if(c[0]!==-n||c.slice(1).some(l=>Math.abs(l)===n))return {status:"UNKNOWN",work,reason:"not admitted query"};F.push(c.slice(1))}
+  if(units!==1)return {status:"UNKNOWN",work,reason:"switch unit"};
+  let q=quotientWalk(n-1,F,M,cap-work);pay(q.work);
+  if(q.status!=="WITNESS")return {...q,work};
+  let x=[...q.model,1];pay(n+Q.reduce((s,c)=>s+1+c.length,0));
+  if(!Q.every(c=>c.some(l=>x[Math.abs(l)-1]===Number(l>0))))throw Error("query replay");
+  return {...q,work,model:x}
+ }catch(e){if(e!==stop)throw e;return {status:"UNKNOWN",work,reason:"budget"}}
+}
+function plantedChartControls(A){
+ let seed=120,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},stats={cases:0,points:0,verified:0,tamper:0};
+ for(let n=2;n<=8;n++)for(let t=0;t<32;t++){
+  let F=[],x=Array.from({length:n},()=>rnd(2));for(let j=1;j<n;j++){if(j>1&&rnd(3)===0)continue;let i=rnd(j),a=x[i]?i+1:-i-1,b=x[j]?-j-1:j+1;F.push([a,b],[-a,-b])}
+  let C=A.pairChart(n,F,1e6),v=A.verifyChart(n,F,C,1e6);if(v.status!=="VERIFIED_CHART")throw Error("planted chart");
+  for(let j=0;j<2**n;j++){let y=Array.from({length:n},(_,i)=>j>>i&1),z=Array(C.n).fill(-1),ok=true;for(let i=0;i<n;i++){let [r,p]=C.owner[i],s=y[i]^p;if(z[r-1]>=0&&z[r-1]!==s)ok=false;z[r-1]=s}let sat=F.every(c=>c.some(l=>y[Math.abs(l)-1]===Number(l>0)));if(sat!==ok)throw Error("chart oracle");stats.points++}
+  let c=JSON.parse(JSON.stringify(C)),first=F[C.proof[0][0]][0];c.owner[Math.abs(first)-1][1]^=1;if(A.verifyChart(n,F,c,1e6).status!=="REJECTED")throw Error("tamper");stats.tamper++;stats.cases++;stats.verified++
+ }return stats
+}
+module.exports={pairChart,verifyChart,quotientWalk,campaign,productiveQueryWalk,plantedChartControls};
 if(require.main===module){const names=["check_pnp_mixed_source_certificate_20261129.js","check_pnp_f3_functional_motif_20261208.js","check_pnp_sparse_moment_portfolio_20261208.js","check_pnp_projective_column_witness_20261208.js","check_pnp_simultaneous_quadratic_fibre_20261208.js","check_pnp_quadratic_row_span_20261208.js","check_pnp_colour_tension_20261208.js"];console.log(JSON.stringify(campaign(...names.map(n=>require('./'+n))),null,2));}
