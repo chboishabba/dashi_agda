@@ -173,8 +173,7 @@ notSuccessorMatching : ∀ {Code : Set} (code : State → Code) →
 notSuccessorMatching code matching same
   with matching same (move x a p here)
 ... | other , nextSame
-  with singletonIn (T.postcondition other)
-... | refl
-  with matching (sym nextSame) (move r c t here)
+  with matching (sym (trans nextSame (cong code (singletonIn (T.postcondition other)))))
+    (move r c t here)
 ... | impossible , _ with T.postcondition impossible
 ... | ()
