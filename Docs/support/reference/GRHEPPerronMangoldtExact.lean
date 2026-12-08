@@ -1882,5 +1882,75 @@ theorem actual_left_integral_tendsto_zero {q : ℕ} [NeZero q]
 #print axioms actual_left_integral_bound
 #print axioms actual_left_integral_tendsto_zero
 
+
+-- Replace the all-border nonzero premise by exactly the selected
+-- nontrivial-height condition. Left/right and all real Gamma zeros
+-- are dealt with by the actual zero partition.
+theorem actual_selected_border_nonzero {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (n : ℕ) {r a b : ℝ} (hr : 1<r) (ha : a<0) (hb : 0<b)
+    (hclear : ∀ s : ℂ, IsNontrivialZeroL χ s → s.im≠a ∧ s.im≠b) :
+    ∀ s∈RectangleBorder (point (-((n:ℝ)+1/2)) a) (point r b), χ.LFunction s≠0 := by
+  intro s hs hL
+  simp only [RectangleBorder,mem_union,mem_reProdIm,mem_singleton_iff,point_re,point_im] at hs
+  rcases hs with ((⟨_,hs⟩ | ⟨hs,_⟩) | ⟨_,hs⟩) | ⟨hs,_⟩
+  · rcases (actual_L_zero_iff χ hq hp s).mp hL with hZ | ⟨j,hj⟩
+    · exact (hclear s hZ).1 hs
+    · have hi := congrArg Complex.im hj
+      simp [Complex.mul_im] at hi
+      linarith
+  · have he : s=-(n:ℂ)-1/2+(s.im:ℂ)*I := by
+      apply Complex.ext
+      · simp [Complex.mul_re,hs]; ring
+      · simp
+    rw [he] at hL
+    exact actual_leftEdge_nonzero χ hq hp n s.im hL
+  · rcases (actual_L_zero_iff χ hq hp s).mp hL with hZ | ⟨j,hj⟩
+    · exact (hclear s hZ).2 hs
+    · have hi := congrArg Complex.im hj
+      simp [Complex.mul_im] at hi
+      linarith
+  · exact DirichletCharacter.LFunction_ne_zero_of_one_le_re χ
+      (Or.inl (ne_one_of_primitive hq hp)) (by rw [hs]; linarith) hL
+
+theorem actual_selected_rectangle_residue_sum {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x) (n : ℕ) {r a b : ℝ}
+    (hr : 1<r) (ha : a<0) (hb : 0<b)
+    (hclear : ∀ s : ℂ, IsNontrivialZeroL χ s → s.im≠a ∧ s.im≠b) :
+    ∃ Z : Finset ℂ,
+      (∀ p, p∈Z ↔ p≠0 ∧
+        p∈Rectangle (point (-((n:ℝ)+1/2)) a) (point r b) ∧ χ.LFunction p=0) ∧
+      RectangleIntegral' (actualIntegrand χ x)
+        (point (-((n:ℝ)+1/2)) a) (point r b) =
+        -(originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
+        ∑ p∈Z, -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p) := by
+  apply actual_finite_rectangle_residue_sum χ hq hp hx (by linarith [Nat.cast_nonneg (α:=ℝ) n]) hr ha hb
+  exact actual_selected_border_nonzero χ hq hp n hr ha hb hclear
+
+-- Existing upstream good heights already produce an inhabited
+-- symmetric zero-free boundary under GRH. This is not a replacement
+-- for the separately required sharp EP signed-band quantitative cap.
+theorem existing_good_height_clearance {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ s, IsNontrivialZeroL χ s → s.re=1/2)
+    (j : ℕ) (hj : 7≤j) :
+    ∃ H : ℝ, (j:ℝ)≤H ∧ H≤(j:ℝ)+1 ∧
+      ∀ s : ℂ, IsNontrivialZeroL χ s → s.im≠-H ∧ s.im≠H := by
+  obtain ⟨C,hC,h⟩ := perron_good_height χ hq hp
+  obtain ⟨H,h1,h2,hH⟩ := h j hj
+  refine ⟨H,h1,h2,?_⟩
+  intro s hZ
+  have hr := hGRH s hZ
+  have hsL : χ.LFunction s=0 := hZ.1
+  constructor
+  · intro hs
+    exact (hH s (Or.inr hs) (by rw [hr]) (by rw [hr]; norm_num)).1 hsL
+  · intro hs
+    exact (hH s (Or.inl hs) (by rw [hr]) (by rw [hr]; norm_num)).1 hsL
+
+#print axioms actual_selected_rectangle_residue_sum
+#print axioms existing_good_height_clearance
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
