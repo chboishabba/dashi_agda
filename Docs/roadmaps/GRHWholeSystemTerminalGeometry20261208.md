@@ -662,3 +662,78 @@ and uniform EP3 with existing Lemma30 and conditional Schoenfeld.
 Native wide/V3 separate. Lean/Lake unavailable locally; all proof
 bodies unelaborated. No CI, merge, new unconditional RH/GRH or
 production security claim.
+
+
+### 8 December — integer rounding and actual local Laurent producer
+
+Entry c9e1179f, existing #1559 specialist owner. Latest manuscript
+#1567 inspected at 79ec697e and concurrent da4d18de: Paper9 and
+portfolio pass45 already incorporate the preceding raw-budget and
+origin-corrected contour receiver. Do not duplicate that pass.
+Retain independent CM/sameReal and native wide/V3 endpoints.
+
+The integer cutoff is an actual scope simplification, not a changed
+Perron kernel. For x integer, 2<=x<=16, the strict central window
+contains no off-diagonal integer: distances >=1, sqrt(x)/4<=1 and
+sqrt(x)/5<1. For x>=16 put S=sqrt x, L=log x, c=1+1/L. Then
+S>=4, L>=2, c<=2. Central count <=.7 S, log(x+S/4)<=
+L+1/(4S)<=(33/32)L, x/(x-S/5)<=20/19. Hence actual central
+charge <=(.7)(33/32)(20/19)^2 S L <.8 S L. The original
+real-cutoff C(2)<2.074 ordinary proof remains intact; the stronger
+.8 bound is NOT asserted on arbitrary real cutoffs.
+
+Actual exact rational generator scripts/check_grh_ep_integer_rounding.py,
+commit 97c18625; timeout90 local Python PASS 6 exponential brackets,
+11 rational comparisons and 255 integer exclusions. Uses Fraction,
+16-term signed Taylor enclosure at argument/32 and exact 32nd power,
+matching existing GRHEPScalarIntervalExact.exp_point32. Fetched Git blob
+63a90aa351c49537eee2b270606ed74ff4e7969f matches locally executed
+bytes. Bounds log2 in [.69314718,.69314719], log(5/4) in
+[.22314355,.22314356], A<1.7248, e<2.718282.
+Independently re-executed previous committed regional checker
+a416b9c6e0189366414d84c93d3f360ad15b5467: PASS 46199 controls
+with identical per-category counts. This is numerical/exact arithmetic
+regression, not proof kernel execution.
+
+Actual proof candidates in GRHEPPerronMangoldtExact:
+e4b6feed central_empty_small, six exp_point32 instances,
+ep_round_log_two, ep_round_log_five_four, ep_round_A,
+ep_round_far_coeff and ep_round_central_integer. 37fa8d92
+actual_half_error_integer_rounded consumes actual full partition and
+all producers without supplied regional estimates. With integer x>=2,
+T>0, primitive q>1, c=1+1/L:
+ |actualPerron-charPsiHalf| <= .8 S L +
+ (1.363 x L^2+12.294 x L+12.624 S L+.893 S+L+1)/T.
+Original published integer Lemma28 allowance follows by adding
+nonnegative surplus (including the unused Euler-constant terms);
+formal comparison to its exact named predicate remains to be
+attached. Do not reopen central monotonicity or rounding for the
+integer receiver; real endpoint transport remains distinct.
+
+3d597339: actual_L_order_finite and actual_L_local_logDeriv,
+using actual primitive nonprincipal Dirichlet L entire, nonzero at
+2, Mathlib AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero and
+AnalyticAt.analyticOrderAt_ne_top; specialize the same local analytic
+factorization and logDeriv rules as zeta23 RectangleLogDeriv. For
+each actual p, m=analyticOrderNatAt L p, obtains b, R, d with
+R(s)->d punctured near p and F(s)=m/(s-p)+b+(s-p)R(s).
+originExpRemainder_identity and originExpRemainder_bound specialize
+Complex.norm_exp_sub_one_sub_id_le to actual x^s, x>0. At nonzero
+s with |log(x)s|<=1, |E(s)|<=|log x|^2. Actual local bounded
+origin remainder is now supplied by these producers and prior
+originCorrected_remainder in ordinary mathematics; final filter/BigO
+attachment, m=1/0 at origin by Gamma simple pole/parity, nonzero
+trivial orders, finite selected pole set and border integrability
+still need Lean source composition. No new residue theorem.
+Mathlib 56a00585 Analytic/Order blob 18e1b9c5,
+DirichletContinuation 0d4d390c and existing exponential bounds;
+zeta23/Mathlib original authorship and EP attribution retained.
+
+All Lean bodies unelaborated: lean/lake not available locally.
+Remaining contour: actual bounded remainders and original multiplicities,
+finite pole geometry and selected heights, original Lemma26 comparison
+and explicit left-edge decay, Theorem29 directed scalar lowering,
+primitive formula and uniform EP3 with existing Lemma30 and conditional
+Schoenfeld. The real cutoff/EP1, formal admission, independent native
+wide/V3 are separate. No CI, merge, unconditional RH/GRH,
+production security or manuscript submission claim.
