@@ -98,5 +98,62 @@ function campaign(){
  for(const key of ["work","cells"])ck(quadraticAcquire(1,[],{...caps,[key]:0}).status==="UNKNOWN","budget");
  return {cases,points,yes,no,family,dense,obstruction:{status:p.status,fibre:p.fibre,coarse:p.coarse}}
 }
-module.exports={quadraticAcquire,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+function rankOneAcquire(n,input,caps,P,K){
+ const mod=x=>(x%3+3)%3,stop={},ck=(b,s)=>{if(!b)throw Error(s)},limit=caps.work??5e7,mem=caps.cells??5e6;
+ ck([n,limit,mem].every(Number.isSafeInteger)&&n>=0&&limit>=0&&mem>=0,"limits");
+ let work=0,cells=0,squares=0,equalities=0,nonzeros=0,m=2*n+1;
+ const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>limit-work)throw stop;work+=k},reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw stop;cells+=k};
+ const done=(status,extra={})=>({status,work,cells,squares,equalities,nonzeros,...extra});
+ try{
+  pay(1+n+input.length);reserve(m);const rows=[];
+  function put(M,k,a){pay(1);const z=mod((M.get(k)??0)+mod(a));if(z){if(!M.has(k))reserve(1);M.set(k,z)}else M.delete(k)}
+  function emit(L,h,active){const R=new Map();for(const [i,a] of L){put(R,2*i,a);put(R,2*i+1,a)}if(h)put(R,2*n,h);if(active){put(R,m++,2);nonzeros++}else equalities++;const row=[...R].sort((a,b)=>{pay(1);return a[0]-b[0]});reserve(1+2*row.length);rows.push(row)}
+  for(const f of input){ck(Number.isInteger(f.c)&&Array.isArray(f.l)&&Array.isArray(f.q),"polynomial");const Q=new Map(),B=new Map();
+   for(const [i,a] of f.l){ck(Number.isInteger(i)&&i>=0&&i<n&&Number.isInteger(a),"linear");put(B,i,a)}
+   for(const [i,j,a] of f.q){ck(Number.isInteger(i)&&Number.isInteger(j)&&i>=0&&i<=j&&j<n&&Number.isInteger(a),"quadratic");put(Q,i*n+j,a)}
+   if(!Q.size){emit(B,mod(f.c),false);continue}
+   let p=-1,a=0;for(const [k,v] of Q){pay(1);let i=Math.floor(k/n);if(i===k%n){p=i;a=v;break}}
+   if(p<0)return done("UNKNOWN",{reason:"non-square quadratic"});
+   const L=new Map([[p,1]]);reserve(1);
+   for(const [k,b] of Q){pay(1);let i=Math.floor(k/n),j=k%n;if(i!==j&&(i===p||j===p))put(L,i===p?j:i,2*a*b)}
+   // Verify all nonzero quadratic coefficients, including absent terms.
+   const terms=[...L].sort((x,y)=>{pay(1);return x[0]-y[0]});let count=terms.length*(terms.length+1)/2;
+   if(Q.size!==count)return done("UNKNOWN",{reason:"non-square quadratic"});
+   for(let i=0;i<terms.length;i++)for(let j=i;j<terms.length;j++){pay(1);const [u,v]=terms[i],[w,z]=terms[j];if(Q.get(u*n+w)!==mod(a*v*z*(i===j?1:2)))return done("UNKNOWN",{reason:"non-square quadratic"})}
+   const b=B.get(p)??0;if(B.size!==(b?L.size:0))return done("UNKNOWN",{reason:"transverse linear part"});
+   for(const [i,v] of L){pay(1);if((B.get(i)??0)!==mod(b*v))return done("UNKNOWN",{reason:"transverse linear part"})}
+   // a L^2 + b L + c = a (L+h)^2 + c-a h^2, h=2ab.
+   const h=mod(2*a*b),d=mod(h*h-a*mod(f.c));squares++;
+   if(d===2)return done("EMPTY",{reason:"nonsquare target"});
+   emit(L,h,d===1)
+  }
+  const q=P.projectiveAcquire(m,rows,{...caps,work:limit-work,cells:mem-cells,width:caps.width??10,goal:"witness"},K.hyperfabricAcquire);
+  pay(q.work);reserve(q.cells);if(q.status!=="WITNESS")return done(q.status,{reason:"signed receiver"});
+  const t=q.word[2*n],word=Array.from({length:n},(_,i)=>{pay(1);let x=mod(t*(q.word[2*i]+q.word[2*i+1]));return x===2?-1:x});reserve(n);
+  for(const f of input){pay(1+f.l.length+f.q.length);ck(mod(f.c+f.l.reduce((s,[i,a])=>mod(s+mod(a)*word[i]),0)+f.q.reduce((s,[i,j,a])=>mod(s+mod(a)*word[i]*word[j]),0))===0,"original quadratic replay")}
+  return done("WITNESS",{word})
+ }catch(e){if(e!==stop)throw e;return done("UNKNOWN",{reason:"budget"})}
+}
+
+function quadraticPortfolio(n,F,caps,P,K){
+ const q=rankOneAcquire(n,F,caps,P,K);if(q.status!=="UNKNOWN")return {...q,route:"signed-square"};
+ const cap=caps.work??5e7,mem=caps.cells??5e6,a=quadraticAcquire(n,F,{...caps,work:cap-q.work,cells:mem-q.cells});return {...a,work:q.work+a.work,cells:q.cells+a.cells,route:"common-fibre"}
+}
+
+function signedCampaign(P,K){
+ const ck=(b,s)=>{if(!b)throw Error(s)},mod=x=>(x%3+3)%3,caps={work:2e8,cells:2e7,coarse:6,width:12};
+ const ev=(f,x)=>mod(f.c+f.l.reduce((s,[i,a])=>s+a*x[i],0)+f.q.reduce((s,[i,j,a])=>s+a*x[i]*x[j],0));
+ let seed=369114,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n),cases=0,points=0,admitted=0,unknown=0;
+ for(let n=1;n<=5;n++)for(let k=0;k<60;k++){
+  const F=Array.from({length:rnd(7)},()=>{let v=Array.from({length:n},()=>rnd(3)-1),a=rnd(3)-1,b=rnd(3)-1,l=v.flatMap((v,i)=>v?[[i,b*v]]:[]),q=[];for(let i=0;i<n;i++)for(let j=i;j<n;j++)if(v[i]&&v[j]&&a)q.push([i,j,a*v[i]*v[j]*(i===j?1:2)]);return {c:rnd(3)-1,l,q}});
+  let yes=false;for(let i=0;i<3**n;i++){let x=Array.from({length:n},(_,j)=>Math.floor(i/3**j)%3);points++;if(F.every(f=>ev(f,x)===0))yes=true}
+  let q=rankOneAcquire(n,F,caps,P,K);if(q.status==="UNKNOWN")unknown++;else{ck(q.status===(yes?"WITNESS":"EMPTY"),"signed oracle");admitted++}
+  let p=quadraticPortfolio(n,F,caps,P,K);ck(p.status===(yes?"WITNESS":"EMPTY"),"portfolio oracle");cases++
+ }
+ let family=[];for(let n of [8,32,128,512]){let F=Array.from({length:n},(_,i)=>({c:-1,l:[],q:[[i,i,1]]}));let q=quadraticPortfolio(n,F,{...caps,coarse:0,width:0},P,K);ck(q.status==="WITNESS"&&q.route==="signed-square"&&q.word.every(a=>a*a===1),"independent square");
+  let bad=quadraticPortfolio(n,[...F,{c:0,l:[],q:[[0,0,1]]}],{...caps,coarse:0,width:0},P,K);ck(bad.status==="EMPTY","square contradiction");family.push({n,work:q.work,negativeWork:bad.work,route:q.route})}
+ for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++){let F=[{c,l:[[0,b]],q:[[0,0,a]]}],q=quadraticPortfolio(1,F,caps,P,K);ck(q.status===([0,1,2].some(x=>ev(F[0],[x])===0)?"WITNESS":"EMPTY"),"single axis")}
+ return {cases,points,admitted,unknown,family,axis:27}
+}
+module.exports={quadraticAcquire,campaign,rankOneAcquire,quadraticPortfolio,signedCampaign};
+if(require.main===module)console.log(JSON.stringify({fibre:campaign(),signed:signedCampaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'))},null,2));
