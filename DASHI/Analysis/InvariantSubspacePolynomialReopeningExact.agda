@@ -3,7 +3,8 @@ module DASHI.Analysis.InvariantSubspacePolynomialReopeningExact where
 
 open import Agda.Primitive using (Level; _⊔_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Data.Empty using (⊥)
+open import Relation.Binary.PropositionalEquality using (subst)
 open import Agda.Builtin.Sigma using (Σ; _,_)
 
 -- This is the algebraic receiver, not a Hilbert completion proof.
@@ -75,7 +76,8 @@ module SingleOperator {s v : Level} {Scalar : Set s} {V : Set v}
     (∀ x → P (P x) ≡ P x) →
     (∀ x → Fixed P (T (P x))) →
     ∀ x → Fixed P x → Fixed P (T x)
-  projectionInvariant P idem step x px rewrite px = step x
+  projectionInvariant P idem step x px =
+    subst (λ z → Fixed P (T z)) px (step x)
 
   projectionInvariantReverse : (P : V → V) →
     (∀ x → P (P x) ≡ P x) →
