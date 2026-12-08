@@ -2,7 +2,7 @@ module DASHI.Mathematics.CrossPollination.PleccativeE8MarkedFourierExact where
 
 -- JMD/DASHI: consume the actual #1580 marked receiver at its original
 -- module path, original C3 Fourier and opposed pleccative scalar code.
--- The fourth axis is the same forward1, not a new Fourier transform.
+-- Reuse the actual E8 arbitrary-depth tensor producer, not a duplicate.
 -- Source-written; kernel/native acceptance pending.
 
 open import Agda.Builtin.Nat using (Nat; zero; suc)
@@ -14,6 +14,7 @@ import DASHI.Cognition.Teleodynamics.E8PhaseMarkedFibreReopeningExact as M
 import DASHI.Mathematics.CrossPollination.PleccativeCyclotomicFourierExact as P
 import DASHI.Mathematics.CrossPollination.PleccativeHopfDiagonalExact as H
 import DASHI.Core.CoarseFineRelativeFibreExact as F
+import DASHI.Cognition.Teleodynamics.E8AmbientSpectralReopeningExact as Ambient
 
 MarkedCode : Set
 MarkedCode = C.Cyclotomic3 × (H.Probes × H.Probes)
@@ -68,59 +69,21 @@ mapRound : ∀ {A B : Set} n (f : A → B) (g : B → A) →
 mapRound zero f g e x = e x
 mapRound (suc n) f g e x = mapTripleHetero (mapN n f) (mapN n g) (mapRound n f g e) x
 
--- Move the outer coordinate through the existing three axes.
-push : ∀ {A : Set} n → C.Triple (Tree n A) → Tree n (C.Triple A)
-push zero x = x
-push (suc n) x = C.mapTriple (push n) (C.transpose2 x)
-
-pull : ∀ {A : Set} n → Tree n (C.Triple A) → C.Triple (Tree n A)
-pull zero x = x
-pull (suc n) x = C.transpose2 (C.mapTriple (pull n) x)
-
-pullPush : ∀ {A : Set} n (x : C.Triple (Tree n A)) → pull n (push n x) ≡ x
-pullPush zero x = refl
-pullPush (suc n) x
-  rewrite mapTripleHetero (push n) (pull n) (pullPush n) (C.transpose2 x)
-        | C.transpose2Involutive x = refl
-
-pushPull : ∀ {A : Set} n (x : Tree n (C.Triple A)) → push n (pull n x) ≡ x
-pushPull zero x = refl
-pushPull (suc n) x
-  rewrite C.transpose2Involutive (C.mapTriple (pull n) x)
-        | mapTripleHetero (pull n) (push n) (pushPull n) x = refl
-
+-- The original E8 owner already implements arbitrary-depth tensor
+-- Fourier. Retire the duplicate fourth-axis construction; these
+-- are aliases to the actual producer and both original inverse laws.
 Field81 : Set
-Field81 = Tree 4 C.Cyclotomic3
-
-outerForward outerInverse : Field81 → Field81
-outerForward f = pull 3 (mapN 3 C.forward1 (push 3 f))
-outerInverse f = pull 3 (mapN 3 C.inverse1 (push 3 f))
-
-outerExact : ∀ f → outerInverse (outerForward f) ≡ f
-outerExact f
-  rewrite pushPull 3 (mapN 3 C.forward1 (push 3 f))
-        | mapRound 3 C.forward1 C.inverse1 C.oneDimensionalFourierInversion (push 3 f)
-        | pullPush 3 f = refl
-
-outerReverse : ∀ f → outerForward (outerInverse f) ≡ f
-outerReverse f
-  rewrite pushPull 3 (mapN 3 C.inverse1 (push 3 f))
-        | mapRound 3 C.inverse1 C.forward1 C.oneDimensionalFourierForwardInverse (push 3 f)
-        | pullPush 3 f = refl
+Field81 = Ambient.Ambient
 
 fourier81 inverse81 : Field81 → Field81
-fourier81 f = outerForward (C.mapTriple C.fourier27 f)
-inverse81 f = C.mapTriple C.inverseFourier27 (outerInverse f)
+fourier81 = Ambient.transform 4
+inverse81 = Ambient.inverse 4
 
 fourierExact : ∀ f → inverse81 (fourier81 f) ≡ f
-fourierExact f
-  rewrite outerExact (C.mapTriple C.fourier27 f)
-        | C.mapTripleRoundTrip C.fourier27 C.inverseFourier27 C.cubeFourierInversion f = refl
+fourierExact = Ambient.leftInverse 4
 
 fourierReverse : ∀ f → fourier81 (inverse81 f) ≡ f
-fourierReverse f
-  rewrite C.mapTripleRoundTrip C.inverseFourier27 C.fourier27 C.cubeFourierForwardInverse (outerInverse f)
-        | outerReverse f = refl
+fourierReverse = Ambient.rightInverse 4
 
 Code81 : Set
 Code81 = Tree 4 H.Probes
