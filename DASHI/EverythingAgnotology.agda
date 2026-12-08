@@ -23,3 +23,5 @@ import DASHI.Governance.AgnotologyAdmissibleFaceTraceExact
 import DASHI.Governance.AgnotologyFaceSuccessorMatchingExact
 
 import DASHI.Governance.AgnotologyFiniteLanguageReplayExact
+
+import DASHI.Governance.AgnotologyFiniteLanguageStrictWitnessExact
