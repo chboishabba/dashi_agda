@@ -202,3 +202,106 @@ removeRetained rest (suc old) rewrite +-suc rest old = removeRetained rest old
 replaceExact : ∀ rest old new →
   ((rest + old) ∸ old) + new ≡ rest + new
 replaceExact rest old new = cong (_+ new) (removeRetained rest old)
+
+
+-- Local replacement in the actual PointwiseCut owner. Receiver branches
+-- select; source branches add. A context carries the unchanged siblings.
+data CutContext : Set where
+  hole : CutContext
+  sourceLeft : CutContext → PointwiseCut → CutContext
+  sourceRight : PointwiseCut → CutContext → CutContext
+  receiverLeft : Bool → CutContext → PointwiseCut → CutContext
+  receiverRight : Bool → PointwiseCut → CutContext → CutContext
+
+plug : CutContext → PointwiseCut → PointwiseCut
+plug hole x = x
+plug (sourceLeft c y) x = sourceSplit (plug c x) y
+plug (sourceRight y c) x = sourceSplit y (plug c x)
+plug (receiverLeft b c y) x = receiverSplit b (plug c x) y
+plug (receiverRight b y c) x = receiverSplit b y (plug c x)
+
+cutAllowance : PointwiseCut → Nat
+cutAllowance c = allowance (evaluateCut c)
+
+cutValue : PointwiseCut → Nat
+cutValue c = value (interval (evaluateCut c))
+
+plugAllowanceMono : ∀ c old new →
+  cutAllowance new ≤ cutAllowance old →
+  cutAllowance (plug c new) ≤ cutAllowance (plug c old)
+plugAllowanceMono hole old new p = p
+plugAllowanceMono (sourceLeft c y) old new p =
+  +-mono-≤ (plugAllowanceMono c old new p) ≤-refl
+plugAllowanceMono (sourceRight y c) old new p =
+  +-mono-≤ ≤-refl (plugAllowanceMono c old new p)
+plugAllowanceMono (receiverLeft true c y) old new p = plugAllowanceMono c old new p
+plugAllowanceMono (receiverLeft false c y) old new p = ≤-refl
+plugAllowanceMono (receiverRight true y c) old new p = ≤-refl
+plugAllowanceMono (receiverRight false y c) old new p = plugAllowanceMono c old new p
+
+plugValueExact : ∀ c old new →
+  cutValue new ≡ cutValue old →
+  cutValue (plug c new) ≡ cutValue (plug c old)
+plugValueExact hole old new eq = eq
+plugValueExact (sourceLeft c y) old new eq =
+  cong (_+ cutValue y) (plugValueExact c old new eq)
+plugValueExact (sourceRight y c) old new eq =
+  cong (cutValue y +_) (plugValueExact c old new eq)
+plugValueExact (receiverLeft true c y) old new eq = plugValueExact c old new eq
+plugValueExact (receiverLeft false c y) old new eq = refl
+plugValueExact (receiverRight true y c) old new eq = refl
+plugValueExact (receiverRight false y c) old new eq = plugValueExact c old new eq
+
+localCutAdmitted : ∀ c old new t →
+  cutAllowance new ≤ cutAllowance old →
+  cutAllowance (plug c old) ≤ t →
+  high (interval (evaluateCut (plug c new))) ≤
+    low (interval (evaluateCut (plug c new))) + t
+localCutAdmitted c old new t local global =
+  cutAdmitted (plug c new) t (≤-trans (plugAllowanceMono c old new local) global)
+
+-- Floor budget conservation, without depending on a particular quotient
+-- implementation. A child receives a nonnegative integer share whose
+-- cross-multiplied amount does not exceed its exact geometric area share.
+record AreaShare (d t : Nat) : Set where
+  constructor areaShare
+  field
+    count quota : Nat
+    scaledQuota : d * quota ≤ t * count
+open AreaShare
+
+counts : ∀ {d t} → List (AreaShare d t) → Nat
+counts [] = 0
+counts (a ∷ as) = count a + counts as
+
+quotas : ∀ {d t} → List (AreaShare d t) → Nat
+quotas [] = 0
+quotas (a ∷ as) = quota a + quotas as
+
+sumScaledQuotas : ∀ d t (as : List (AreaShare d t)) →
+  d * quotas as ≤ t * counts as
+sumScaledQuotas d t [] rewrite *-zeroʳ d | *-zeroʳ t = ≤-refl
+sumScaledQuotas d t (a ∷ as)
+  rewrite *-distribˡ-+ d (quota a) (quotas as)
+        | *-distribˡ-+ t (count a) (counts as) =
+  +-mono-≤ (scaledQuota a) (sumScaledQuotas d t as)
+
+-- Exact parent quotient upper inequality, together with partition count,
+-- proves that the sum of rounded-down child budgets fits the parent.
+floorSharesFit : ∀ d t parentCount parentQuota (as : List (AreaShare d t)) →
+  counts as ≡ parentCount →
+  t * parentCount < d * suc parentQuota →
+  quotas as ≤ parentQuota
+floorSharesFit d t parentCount parentQuota as partition upper
+  with *-cancelˡ-< d (quotas as) (suc parentQuota)
+    (≤-<-trans (subst (λ n → d * quotas as ≤ t * n)
+      partition (sumScaledQuotas d t as)) upper)
+... | s≤s bound = bound
+
+-- Receiver selection preserves the same area budget, rather than adding
+-- duplicate source measure across different receiver positions.
+receiverQuotaLeft : ∀ a b → cutAllowance (receiverSplit true a b) ≡ cutAllowance a
+receiverQuotaLeft a b = refl
+
+receiverQuotaRight : ∀ a b → cutAllowance (receiverSplit false a b) ≡ cutAllowance b
+receiverQuotaRight a b = refl
