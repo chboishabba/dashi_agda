@@ -6,7 +6,7 @@ module DASHI.Programmes.RTXCoherentTransportExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 open import Data.Integer using (ℤ; +_; -[1+_]; _+_; _*_)
-open import Data.Integer.Properties using (+-assoc; +-comm; +-identityʳ; *-distribˡ-+; *-zeroʳ)
+open import Data.Integer.Properties using (+-assoc; +-comm; +-identityˡ; +-identityʳ; *-distribˡ-+; *-zeroʳ)
 open import Data.List.Base using (List; []; _∷_; _++_; map)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 open import DASHI.Physics.ShiftDiscreteWaveStep using
@@ -29,10 +29,7 @@ sumWave (x ∷ xs) = waveAdd x (sumWave xs)
 
 sumAppend : ∀ xs ys → sumWave (xs ++ ys) ≡ waveAdd (sumWave xs) (sumWave ys)
 sumAppend [] ys with sumWave ys
-... | mkDiscreteWave (+ a) (+ b) = refl
-... | mkDiscreteWave (+ a) (-[1+ b ]) = refl
-... | mkDiscreteWave (-[1+ a ]) (+ b) = refl
-... | mkDiscreteWave (-[1+ a ]) (-[1+ b ]) = refl
+... | mkDiscreteWave a b = sym (cong₂ mkDiscreteWave (+-identityˡ a) (+-identityˡ b))
 sumAppend (x ∷ xs) ys =
   trans (cong (waveAdd x) (sumAppend xs ys))
         (sym (waveAssoc x (sumWave xs) (sumWave ys)))
