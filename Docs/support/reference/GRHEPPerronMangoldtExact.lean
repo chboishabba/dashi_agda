@@ -2311,7 +2311,7 @@ theorem actual_omitted_band {q : ℕ} [NeZero q]
   change ‖(∑ p∈Z,f p)-(∑ p∈S,f p)‖≤_
   rw [← hsum]
   have hh : 0<T-1 := by linarith
-  have hp (p : ℂ) (h : p∈O) :
+  have hpoint (p : ℂ) (h : p∈O) :
       ‖f p‖≤(Real.sqrt x/(T-1))*(zeroMultL χ p:ℝ) := by
     have hnorm := (hband p h).1.trans (Complex.abs_im_le_norm p)
     dsimp [f]
@@ -2320,7 +2320,7 @@ theorem actual_omitted_band {q : ℕ} [NeZero q]
     nlinarith only [mul_le_mul_of_nonneg_left H (Nat.cast_nonneg (α:=ℝ) (zeroMultL χ p))]
   calc
     _ ≤ ∑ p∈O,‖f p‖ := norm_sum_le _ _
-    _ ≤ ∑ p∈O,(Real.sqrt x/(T-1))*(zeroMultL χ p:ℝ) := Finset.sum_le_sum hp
+    _ ≤ ∑ p∈O,(Real.sqrt x/(T-1))*(zeroMultL χ p:ℝ) := Finset.sum_le_sum hpoint
     _ = (Real.sqrt x/(T-1))*(∑ p∈O,(zeroMultL χ p:ℝ)) := by rw [Finset.mul_sum]
     _ ≤ (Real.sqrt x/(T-1))*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5)) :=
       mul_le_mul_of_nonneg_left hm (by positivity)
@@ -2509,7 +2509,7 @@ theorem paired_mass_pointwise {s w p : ℂ} {h M : ℝ}
   · have hy1 : 1≤|y| := le_of_lt (lt_of_not_ge hy)
     have hy0 : 0<|y| := by linarith
     have H := paired_norm_bound hy0 hy0 hsi hwi' hD
-    rw [← sq, sq_abs] at H
+    rw [show |y|*|y|=y^2 by rw [← pow_two,sq_abs]] at H
     apply H.trans
     have ho := reflected_outer y hy1
     apply ho.trans
@@ -2584,6 +2584,74 @@ theorem actual_paired_height_budget {q : ℕ} [NeZero q]
 
 #print axioms paired_mass_pointwise
 #print axioms actual_paired_height_budget
+
+
+-- Once the actual archimedean difference is bounded, the completed
+-- paired budget transports to the uncompleted original F with no
+-- separate near/outer mass hypothesis. The remaining analytic
+-- producer is precisely this digamma difference on [-1,3].
+theorem actual_horizontal_logDeriv_from_arch {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {T h σ : ℝ} (hT : 10≤T) (hh1 : T-1≤|h|) (hh2 : |h|≤T+1)
+    (hσ : -1≤σ ∧ σ≤3)
+    (hsep : ∀ p, IsNontrivialZeroL χ p →
+      1/((13/12)*(Real.log ((q:ℝ)*(T+1))+0.5)+1)≤|p.im-h|)
+    (A : ℝ)
+    (harch : ‖(Complex.digamma ((point σ h+(parity χ:ℂ))/2)-
+        Complex.digamma ((point 2 h+(parity χ:ℂ))/2))/2‖≤A) :
+    let J := (13/12:ℝ)*(Real.log ((q:ℝ)*(T+1))+0.5)
+    ‖logDeriv χ.LFunction (point σ h)‖≤2*J*(J+1)+1+A := by
+  dsimp
+  let s := point σ h
+  let w := point 2 h
+  let J := (13/12:ℝ)*(Real.log ((q:ℝ)*(T+1))+0.5)
+  have hh : h≠0 := by
+    intro he
+    rw [he,abs_zero] at hh1
+    linarith
+  have hqR : (2:ℝ)≤q := by exact_mod_cast (show 2≤q by omega)
+  have hJ : 0≤J := by
+    dsimp [J]
+    have H := Real.log_nonneg (show 1≤(q:ℝ)*(T+1) by nlinarith [mul_nonneg
+      (show 0≤(q:ℝ)-2 by linarith) (show 0≤T+1 by linarith)])
+    linarith
+  have hs : completedLSym χ s≠0 := by
+    intro he
+    have H := hsep s ((completedLSym_eq_zero_iff hq hp).mp he)
+    change 1/(J+1)≤|s.im-h| at H
+    simp [s] at H
+    have hpos : 0<1/(J+1) := by positivity
+    linarith
+  have hw : completedLSym χ w≠0 :=
+    Dashi.GRHEPActualReflectionExact.completed_ne_of_re_outside χ hq hp
+      (Or.inr (by simp [w]))
+  have hnon (t : ℝ) : ∀ n : ℕ, (point t h+(parity χ:ℂ))/2≠-(n:ℂ) := by
+    intro n he
+    have H := congrArg Complex.im he
+    simp [Complex.div_ofNat_im] at H
+    exact hh (by linarith)
+  have hLs := actual_logDeriv_off_poles χ hq hp hs (hnon σ)
+  have hLw := actual_logDeriv_off_poles χ hq hp hw (hnon 2)
+  have hpair := actual_paired_height_budget χ hq hp hGRH hT hh1 hh2 hσ hsep
+  have hright := Dashi.GRHEPShiftedWidthMassExact.logDeriv_sharp_right
+    χ (ne_one_of_primitive hq hp) (c:=2) (by norm_num) h
+  change ‖logDeriv χ.LFunction w‖≤1 at hright
+  let D := logDeriv (completedLSym χ) s-logDeriv (completedLSym χ) w
+  let E := (Complex.digamma ((s+(parity χ:ℂ))/2)-
+    Complex.digamma ((w+(parity χ:ℂ))/2))/2
+  have he : logDeriv χ.LFunction s = D+logDeriv χ.LFunction w-E := by
+    dsimp [D,E]
+    linear_combination hLs-hLw
+  change ‖logDeriv χ.LFunction s‖≤2*J*(J+1)+1+A
+  rw [he]
+  have H1 := norm_add_le D (logDeriv χ.LFunction w)
+  have H2 := norm_sub_le (D+logDeriv χ.LFunction w) E
+  change ‖D‖≤2*J*(J+1) at hpair
+  change ‖E‖≤A at harch
+  linarith
+
+#print axioms actual_horizontal_logDeriv_from_arch
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
