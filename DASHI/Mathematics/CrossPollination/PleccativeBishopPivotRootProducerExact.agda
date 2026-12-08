@@ -2,20 +2,18 @@ module DASHI.Mathematics.CrossPollination.PleccativeBishopPivotRootProducerExact
 
 -- JMD/DASHI. Actual rational approximation sequence for a nonnegative
 -- Bishop pivot, using the original Nat floor-square-root producer.
--- The remaining formal regularity/square proof is the explicit finite
--- rational estimate in roadmap AF, not a new root axiom.
+-- Actual finite regularity proof written against pinned vendor Real.mkℝ.
+-- Semantic square elaboration remains separate; no root axiom.
 
 open import Agda.Builtin.Nat using (Nat; zero; suc) renaming (_*_ to _*N_; _+_ to _+N_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Integer.Base as Z using (ℤ; +_; -[1+_]; +≤+; -≤+)
 open import Data.Nat.Base as N using (NonZero; s≤s; z≤n)
 import Data.Nat.Properties as NP
-open import Data.Nat.Solver using (module +-*-Solver)
-open +-*-Solver using (solve; con; _:+_; _:*_; _:=_)
 open import Relation.Binary.PropositionalEquality using (subst; sym)
-open import Data.Empty using (⊥-elim)
+open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Sum.Base using (inj₁; inj₂)
-open import Relation.Nullary.Decidable.Core using (yes; no)
+open import Relation.Nullary.Decidable.Core using (yes; no; toWitness)
 import NonReflectiveQ as QS
 import DASHI.Foundations.BishopRegularRationalApproximationExact as Approx
 import DASHI.Foundations.RationalDirectedDifferenceAbsoluteBoundExact as Abs
@@ -26,6 +24,7 @@ import DASHI.Mathematics.NumberTheory.FiniteNatSuccessorFractionExact as Success
 import Data.Nat.DivMod as Div
 import Data.Rational.Unnormalised as Q
 import Real as R
+import RealProperties as RP
 import DASHI.Mathematics.NumberTheory.FiniteNatFloorSquareRootExact as Floor
 
 nonnegativeNumerator : ℤ → Nat
@@ -39,8 +38,8 @@ scaledFloor (Q.mkℚᵘ n d) mesh = Floor.floorSquareRoot
   (Div._/_ (nonnegativeNumerator n *N mesh *N mesh) (suc d))
 
 -- At positive precision n, use actual Real.seq at 64*n*n.
--- q is within 1/(64*n*n) of the pivot; mesh=8*n.
--- Error <= 1/(4*n), including clipped near-zero samples.
+-- Sample index is mesh squared, with mesh=8*n. Cross-precision
+-- proof below uses the actual vendor fast-reg rather than a semantic root.
 rootApprox : R.ℝ → Nat → Q.ℚᵘ
 rootApprox d zero = Q.0ℚᵘ
 rootApprox d (suc n) =
@@ -255,8 +254,9 @@ rootRegular : ∀ d m n → .{{_ : NonZero m}} → .{{_ : NonZero n}} →
   ∣ rootApprox d m - rootApprox d n ∣ ≤ (+ 1 Q./ m) + (+ 1 Q./ n)
 rootRegular d (suc m) (suc n) =
   let e = error m n
-      instance en : Q.NonNegative e
-               en = Q.nonNegative (errorNN m n)
+      instance
+        en : Q.NonNegative e
+        en = Q.nonNegative (errorNN m n)
       doubleNN = addNN e e (errorNN m n) (errorNN m n)
   in QP.≤-trans
     (Abs.absoluteDifferenceBound {leftError = e} {rightError = e}
@@ -274,3 +274,43 @@ regularRoot d = Approx.realizeRegularApproximation (record
 
 -- The actual square and positive pivot certificate are the remaining
 -- finite vendor-product and order obligations; no postulate.
+
+
+quarterQ : ℚᵘ
+quarterQ = + 1 Q./ 4
+
+quarter : R.ℝ
+quarter = R._⋆ quarterQ
+
+-- At root precision 4, the sample is seq(d,1024). The positive
+-- pivot certificate is NonNegative(d-1/4), so its precision
+-- 512 directly controls that very sample (vendor addition doubles).
+pivotRawLower : ∀ d → R._≤_ quarter d → (+ 127 Q./ 512) ≤ raw d 3
+pivotRawLower d (R.nonNeg* p) =
+  QP.≤-respˡ-≃
+    (let open QS in solve 0 ((⊝ (Κ (+ 1 Q./ 512))) ⊕ Κ quarterQ ⊜ Κ (+ 127 Q./ 512)) QP.≃-refl)
+    (QP.≤-respʳ-≃
+      (let open QS in solve 1 (λ x → (x ⊖ Κ quarterQ) ⊕ Κ quarterQ ⊜ x) QP.≃-refl (raw d 3))
+      (QP.+-monoˡ-≤ quarterQ (p 512 {λ ()})))
+
+pivotSamplePositive : ∀ d → R._≤_ quarter d → Q._<_ quarterQ (rootApprox d 4)
+pivotSamplePositive d pivot = QP.≰⇒> impossible
+  where
+  a = floorQ (raw d 3) (mesh 3)
+  e = unitMesh 3
+  impossible : a ≤ quarterQ → ⊥
+  impossible small =
+    let
+      lo = QP.≤-trans (pivotRawLower d pivot) (belowClip (raw d 3))
+      upper = QP.≤-trans lo (floorUpper (raw d 3) (mesh 3))
+      nn = addNN a e (floorNN (raw d 3) (mesh 3)) (unitMeshNN 3)
+      bound = QP.+-monoˡ-≤ e small
+      sqBound = QP.*-mono-≤-nonNeg {{Q.nonNegative nn}} {{Q.nonNegative nn}} bound bound
+      bad = QP.≤-trans upper sqBound
+      strict : Q._<_ ((quarterQ + e) * (quarterQ + e)) (+ 127 Q./ 512)
+      strict = toWitness {a? = QP._<?_ ((quarterQ + e) * (quarterQ + e)) (+ 127 Q./ 512)} _
+    in QP.<-irrefl QP.≃-refl (QP.<-≤-trans strict bad)
+
+regularRootPositive : ∀ d → R._≤_ quarter d → R._<_ R.0ℝ (regularRoot d)
+regularRootPositive d pivot =
+  RP.posx⇒0<x (R.pos* (3 , pivotSamplePositive d pivot))
