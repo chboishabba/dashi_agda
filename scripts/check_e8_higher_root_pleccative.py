@@ -78,7 +78,7 @@ def main():
         x=np.zeros(8,dtype=object)
         for t in range(n):x+=Dp[t]@reps[i%81];i//=81
         return x
-    phasechecks=0;outside=0
+    phasechecks=0;outside=0;sparsechecks=0;selectedchecks=0
     for n in range(1,11):
         den=3**n; shape=tuple(3**((n+j%2)//2) for j in range(8)); order=max(shape);size=81**n
         rows=G@Bp[n]@HI
@@ -89,10 +89,32 @@ def main():
             freq=tuple(int(v*m//den%m) for v,m in zip(r,shape))
             e=sum(a*b*(order//m) for a,b,m in zip(c,freq,shape))%order
             raw=int(k@G@Bp[n]@x);assert (raw*order)%den==0
+            index=(s*1009+17)%size
+            row=(k@G@Bp[n])%den;acc=0
+            for t in range(n):
+                acc=(acc+int(row@reps[index%81]))%den;index//=81
+                row=(row@D)%den
+            assert acc==raw%den;sparsechecks+=1
             assert e==(raw*order//den)%order
             v=shift(scalar(1,order),e,order); assert decode(encode(v,order),order)==v
             if order>3 and e%(order//3):outside+=1
             phasechecks+=1
+        # Full-range sparse indices, including highest admitted address.
+        for s in range(8):
+            k=I[s];row=(k@G@Bp[n])%den;table=[]
+            for t in range(n):
+                table.append([int(row@v)%den for v in reps]);row=(row@D)%den
+            entries=[(0,2),(size//2,3),(size-1,-5)]
+            got=scalar(0,order);want=scalar(0,order)
+            for i,v in entries:
+                j=i;acc=0
+                for layer in table:
+                    acc=(acc+layer[j%81])%den;j//=81
+                assert acc*order%den==0
+                got=add(got,shift(scalar(v,order),acc*order//den,order))
+                raw=int(k@G@Bp[n]@address(i,n))
+                want=add(want,shift(scalar(v,order),raw*order//den,order))
+            assert decode(encode(got,order),order)==want;selectedchecks+=1
     dense=0;direct=0
     for n in (0,1,2):
         shape=tuple(3**((n+j%2)//2) for j in range(8));order=max(shape);size=81**n
@@ -105,5 +127,5 @@ def main():
         F={k:decode(encode(v,order),order) for k,v in F.items()}
         for k in reversed(range(8)):F=axis(F,shape,k,order,True)
         assert all(F[k]==tuple(size*v for v in x) for k,x in f.items());dense+=size
-    print(f'PASS {pairs} coefficient-pair controls; {shifts} twiddle roundtrips; {phasechecks} actual Smith/Gram phase identities through depth 10 ({outside} outside Eisenstein subgroup); {dense} dense inverse readbacks; {direct} direct sums')
+    print(f'PASS {pairs} coefficient-pair controls; {shifts} twiddle roundtrips; {phasechecks} actual Smith/Gram phase identities through depth 10 ({outside} outside Eisenstein subgroup); {sparsechecks} modular digit accumulations; {selectedchecks} sparse full-range selections; {dense} dense inverse readbacks; {direct} direct sums')
 if __name__=='__main__':main()
