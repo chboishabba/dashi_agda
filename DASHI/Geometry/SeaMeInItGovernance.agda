@@ -17,3 +17,4 @@ import DASHI.Physics.Textile.JacquardSpatialControlExact
 import DASHI.Geometry.SeaMeInItAtlasConjugacyExact
 import DASHI.Geometry.SeaMeInItSeparatorGlueExact
 import DASHI.Geometry.SeaMeInItRemeshWorkExact
+import DASHI.Geometry.SeaMeInItSweptSeparationExact
