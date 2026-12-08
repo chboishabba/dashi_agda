@@ -30,6 +30,20 @@ def main(geometry=False):
     assert sum(bool(v) for v in fibres.values()) == 48
     assert max(map(len,fibres.values())) == 6
     print("PASS 81 roundtrips, 80 inverse fibres, 48 nonempty, 16 unique monolinear, max fibre 6")
+    # Same four route/control fixture as KnowledgeCaptureSecondThirdOrder20261101Exact.
+    controls=({0,1,2},{0,1,3},{2,3})
+    passed=[]
+    for s in states:
+        opened={i for i,v in enumerate(s) if v==1}
+        actual=all(opened-set(c) for c in controls)
+        expected=(s[2]==1 and s[3]==1 and (s[0]==1 or s[1]==1))
+        assert actual == expected
+        assert not (opened-set(range(4)))
+        if actual: passed.append(s)
+    assert len(passed)==5
+    assert sum(circuits(s)==1 for s in passed)==3
+    assert min(sum(access(s)) for s in passed)==3
+    print("PASS 81 coalition checks, 5 covering, 3 monolinear covering, minimum 3 open")
     if geometry:
         import check_sona369_rabbit_roundtrip as g
         sites=((30,40),(20,30),(30,20),(40,30))
