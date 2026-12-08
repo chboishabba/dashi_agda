@@ -185,3 +185,6 @@ import DASHI.Physics.YangMills.BalabanTerminalRootWitnessChargeExact as Terminal
 
 -- P.82 finite horizontal transport rational identities, local kernel replay pending.
 import DASHI.Physics.YangMills.BalabanFiniteHorizontalTransportExact as FiniteHorizontalTransport
+
+-- P.84 finite normalized likelihood response identities; kernel replay pending.
+import DASHI.Physics.YangMills.BalabanHorizontalLikelihoodResponseExact as HorizontalLikelihoodResponse
