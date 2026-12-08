@@ -101,5 +101,22 @@ function scaleCampaign(K,M,G,P,Q,R,D){
  for(let n of [24,32]){let bits=Array.from({length:n},()=>rnd(2)),F=[];for(let j=0;j<4*n;j++){let v=[];while(v.length<3){let i=1+rnd(n);if(!v.includes(i))v.push(i)}let c=v.map(i=>rnd(2)?i:-i);if(!c.some(l=>bits[Math.abs(l)-1]===Number(l>0)))c[0]=-c[0];F.push(c)}check(n,F,'WITNESS','planted-general-3CNF')};return {stats,cases}
 }
 
-module.exports={signedOneAcquire,verifySignedOne,campaign,scaleCampaign};
+function productiveSignedOneAcquire(n,Q,caps={}){
+ const cap=caps.work??1000000;let work=0;
+ if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(cap)||cap<0||!Array.isArray(Q))throw Error("source");
+ const pay=k=>{if(k>cap-work)return false;work+=k;return true};
+ if(!pay(n+1))return {status:"UNKNOWN",work};let F=[],units=0;
+ for(let c of Q){if(!Array.isArray(c)||!c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n))throw Error("source");
+  if(!pay(1+c.length))return {status:"UNKNOWN",work};
+  if(c.length===1&&c[0]===n){units++;continue}
+  if(c[0]!==-n||c.slice(1).some(l=>Math.abs(l)===n))return {status:"UNKNOWN",work,reason:"not admitted one-defect shape"};
+  F.push(c.slice(1))
+ }
+ if(units!==1)return {status:"UNKNOWN",work,reason:"unit switch"};
+ let a=signedOneAcquire(n-1,F,{...caps,work:cap-work});work+=a.work;
+ if(a.status==="EMPTY"){let v=verifySignedOne(n-1,F,a.receipt,cap-work);work+=v.work;if(v.status!=="VERIFIED_EMPTY")return {status:"UNKNOWN",work,reason:"receipt"};return {...a,work,verification:v.status}}
+ if(a.status==="WITNESS"){let model=[...a.model,1];if(!pay(n+Q.reduce((s,c)=>s+1+c.length,0)))return {status:"UNKNOWN",work,reason:"replay"};if(!Q.every(c=>c.some(l=>model[Math.abs(l)-1]===Number(l>0))))throw Error("query replay");return {...a,model,work}}
+ return {...a,work}
+}
+module.exports={signedOneAcquire,verifySignedOne,campaign,scaleCampaign,productiveSignedOneAcquire};
 if(require.main===module){const names=["check_pnp_f3_functional_motif_20261208.js","check_pnp_mixed_source_certificate_20261129.js","check_pnp_sparse_moment_portfolio_20261208.js","check_pnp_projective_column_witness_20261208.js","check_pnp_simultaneous_quadratic_fibre_20261208.js","check_pnp_quadratic_row_span_20261208.js","check_pnp_colour_tension_20261208.js"];console.log(JSON.stringify(campaign(...names.map(n=>require('./'+n))),null,2));}
