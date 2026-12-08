@@ -176,7 +176,13 @@ faceGateDecoder Face.underdeterminedFace = false
 faceRepairsGate :
   D.FactorsThrough (O.pairObserver A.ordinaryDescentObserver A.twoCellConsumer) faceGate
 faceRepairsGate = F.factorizedRefinement
-  (λ v → faceGateDecoder (proj₂ v)) (λ s → refl)
+  (λ v → faceGateDecoder (proj₂ v)) proof
+  where
+    proof : (s : State) → faceGate s ≡ faceGateDecoder (A.twoCellConsumer s)
+    proof s with A.face s
+    ... | Face.reciprocalFace = refl
+    ... | Face.coerciveFace = refl
+    ... | Face.underdeterminedFace = refl
 
 -- No strict equality of proof-bearing global realizations, no automatic
 -- policy selection, no transfer of authority from one strand to another.
