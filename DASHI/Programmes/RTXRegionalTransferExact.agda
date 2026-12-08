@@ -191,3 +191,14 @@ replaceBalance rest old new =
 -- A zero contribution may become positive after a source or visibility edit.
 zeroReopens : (rest new : Nat) → (rest + 0) + new ≡ rest + new
 zeroReopens rest new rewrite +-identityʳ rest = refl
+
+
+-- The native replacement uses subtraction only when the old term is
+-- known to be part of the total. No saturating-subtraction assumption.
+removeRetained : ∀ rest old → (rest + old) ∸ old ≡ rest
+removeRetained rest zero rewrite +-identityʳ rest = refl
+removeRetained rest (suc old) rewrite +-suc rest old = removeRetained rest old
+
+replaceExact : ∀ rest old new →
+  ((rest + old) ∸ old) + new ≡ rest + new
+replaceExact rest old new = cong (_+ new) (removeRetained rest old)
