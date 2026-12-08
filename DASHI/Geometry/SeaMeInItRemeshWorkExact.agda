@@ -71,3 +71,62 @@ coarseDoesNotRecover : (r : Nat → Detail) →
   ((x : Detail) → r (coarse x) ≡ x) → ⊥
 coarseDoesNotRecover r law with trans (sym (law flat)) (law ridge)
 ... | ()
+
+
+-- Split material load numerators. The weights may be actual reference
+-- area shares after a common denominator is retained. A repeated source
+-- load on every duplicate would violate this conservation law.
+record AreaShare : Set where
+  constructor share
+  field
+    weight : Nat
+    displacement : Nat
+
+open AreaShare
+
+weightSum : List AreaShare → Nat
+weightSum [] = 0
+weightSum (s ∷ ss) = weight s + weightSum ss
+
+weightedDisplacement : List AreaShare → Nat
+weightedDisplacement [] = 0
+weightedDisplacement (s ∷ ss) = weight s * displacement s + weightedDisplacement ss
+
+splitWorkNumerator : Nat → List AreaShare → Nat
+splitWorkNumerator q [] = 0
+splitWorkNumerator q (s ∷ ss) =
+  (q * weight s) * displacement s + splitWorkNumerator q ss
+
+splitWorkExact : (q : Nat) (ss : List AreaShare) →
+  q * weightedDisplacement ss ≡ splitWorkNumerator q ss
+splitWorkExact q [] = *-zeroʳ q
+splitWorkExact q (s ∷ ss) =
+  trans (*-distribˡ-+ q (weight s * displacement s) (weightedDisplacement ss))
+    (cong₂ _+_ (sym (*-assoc q (weight s) (displacement s))) (splitWorkExact q ss))
+
+splitLoadNumerator : Nat → List AreaShare → Nat
+splitLoadNumerator q [] = 0
+splitLoadNumerator q (s ∷ ss) = q * weight s + splitLoadNumerator q ss
+
+splitLoadConservation : (q : Nat) (ss : List AreaShare) →
+  splitLoadNumerator q ss ≡ q * weightSum ss
+splitLoadConservation q [] = sym (*-zeroʳ q)
+splitLoadConservation q (s ∷ ss) =
+  trans (cong (q * weight s +_) (splitLoadConservation q ss))
+    (sym (*-distribˡ-+ q (weight s) (weightSum ss)))
+
+-- When the actual shares sum to the declared denominator, the whole
+-- original integrated load is conserved in that denominator.
+normalizedSplitLoad : (q den : Nat) (ss : List AreaShare) →
+  weightSum ss ≡ den → splitLoadNumerator q ss ≡ q * den
+normalizedSplitLoad q den ss eq =
+  trans (splitLoadConservation q ss) (cong (q *_) eq)
+
+-- Mean readback is not a hard peak observer: the same weighted
+-- numerator can hide a hot split side even with equal area shares.
+uniformSplitMean : weightedDisplacement (share 1 2 ∷ share 1 2 ∷ []) ≡
+  weightedDisplacement (share 1 1 ∷ share 1 3 ∷ [])
+uniformSplitMean = refl
+
+splitHotSideExceeds : 2 < displacement (share 1 3)
+splitHotSideExceeds = s≤s (s≤s (s≤s z≤n))
