@@ -260,6 +260,14 @@ function separatorCampaign(K,liftTest=false){
      if(v.status==="WITNESS")ck(K.valid(u.F,BigInt(v.witness)),"lift witness");
      liftRows.push({kind:"wide",k,size,result:v})
     }
+    // A nonredundant wide crossing: false on the original phase-zero
+    // plant, true on the shifted phase-one section. No plant supplied.
+    const nonred=a.L.slice(0,k).filter((_,i)=>i%3!==0),nr={...a,F:a.F.concat([[-1,...nonred]])};
+    ck(!K.valid(nr.F,a.plant),"nonredundant original crossing");
+    let direct=run(nr),lifted=run(nr,{separatorLift:true});
+    ck(direct.status==="UNKNOWN"&&direct.reason==="separator input width","nonredundant wide control");
+    ck(lifted.status==="WITNESS"&&K.valid(nr.F,BigInt(lifted.witness)),"nonredundant lifted witness "+JSON.stringify(lifted));
+    liftRows.push({kind:"nonredundant-wide",k,size:nonred.length,result:lifted,direct:direct.status});
     if(k===12){
      const L=a.L.slice(0,k).map(l=>Boolean(a.plant&(1n<<BigInt(Math.abs(l)-1)))===(l>0)?l:-l),F=a.F.slice();
      for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)F.push([-1,L[i],L[j]]);
