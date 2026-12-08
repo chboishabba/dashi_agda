@@ -67,6 +67,14 @@ theorem ib_sq {x a b l u : ℝ} (hx : IB x a b) (ha : 0≤a)
   ⟨hl.trans (pow_le_pow_left₀ ha hx.1 2),
     (pow_le_pow_left₀ (ha.trans hx.1) hx.2 2).trans hu⟩
 
+-- Signed interval squaring, including the actual negative log(b).
+theorem ib_sq_any {x a b l u : ℝ} (hx : IB x a b)
+    (hlac : l≤a*a) (hlad : l≤a*b) (hlbc : l≤b*a) (hlbd : l≤b*b)
+    (huac : a*a≤u) (huad : a*b≤u) (hubc : b*a≤u) (hubd : b*b≤u) :
+    IB (x^2) l u := by
+  rw [pow_two]
+  exact ib_mul hx hx hlac hlad hlbc hlbd huac huad hubc hubd
+
 theorem ib_exp {x a b l u : ℝ} (hx : IB x a b)
     (hl : l≤Real.exp a) (hu : Real.exp b≤u) : IB (Real.exp x) l u :=
   ⟨hl.trans (Real.exp_le_exp.mpr hx.1),(Real.exp_le_exp.mpr hx.2).trans hu⟩
