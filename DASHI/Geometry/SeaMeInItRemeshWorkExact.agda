@@ -130,3 +130,41 @@ uniformSplitMean = refl
 
 splitHotSideExceeds : 2 < displacement (share 1 3)
 splitHotSideExceeds = s≤s (s≤s (s≤s z≤n))
+
+
+-- Positive normalized interpolation preserves a pointwise cap.
+-- Common denominator retained; no division or floating predicates.
+data BoundedShares (cap : Nat) : List AreaShare → Set where
+  noShares : BoundedShares cap []
+  boundedShare : ∀ {s ss} → displacement s ≤ cap →
+    BoundedShares cap ss → BoundedShares cap (s ∷ ss)
+
+weightedCap : (cap : Nat) (ss : List AreaShare) →
+  BoundedShares cap ss → weightedDisplacement ss ≤ splitLoadNumerator cap ss
+weightedCap cap [] noShares = z≤n
+weightedCap cap (s ∷ ss) (boundedShare p ps) =
+  +-mono-≤
+    (subst (λ n → weight s * displacement s ≤ n)
+      (*-comm (weight s) cap) (*-mono-≤ ≤-refl p))
+    (weightedCap cap ss ps)
+
+normalizedWeightedCap : (cap den : Nat) (ss : List AreaShare) →
+  BoundedShares cap ss → weightSum ss ≡ den →
+  weightedDisplacement ss ≤ cap * den
+normalizedWeightedCap cap den ss p eq =
+  subst (λ n → weightedDisplacement ss ≤ n)
+    (normalizedSplitLoad cap den ss eq) (weightedCap cap ss p)
+
+-- Opposite diagonal triangulations of one square, with the SAME four
+-- nodal heights (0,0,2,0). At the crossing the two affine interpolants
+-- use different pairs. Denominator 2 is common.
+diagonalCentreNumerator : Nat → Nat → Nat
+diagonalCentreNumerator a b = a + b
+
+oppositeDiagonalCentreLoss :
+  diagonalCentreNumerator 0 2 ≡ diagonalCentreNumerator 0 0 → ⊥
+oppositeDiagonalCentreLoss ()
+
+-- Hence nodal agreement alone cannot pay the common-overlay residual.
+-- The numerical producer checks every actual overlay polygon vertex;
+-- the real-vector norm bound then follows by convexity on that cell.
