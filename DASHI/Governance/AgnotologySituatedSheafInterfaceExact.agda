@@ -159,6 +159,7 @@ futureCodeSafe :
     (Bridge.deterministicSystem step label) Sheaf.globalOverlap futureCode
 futureCodeSafe = Future.futureLanguageSafeProjection λ {left} {right} same →
   Bridge.traceEquivalentImpliesCanonicalFutureEquivalent
+    {observe = Sheaf.globalOverlap} {step = step} {label = label}
     (λ actions → cong proj₁ (traceCodeEqual actions left right same))
 
 overlapOnlyNotFutureSafe :
@@ -166,6 +167,7 @@ overlapOnlyNotFutureSafe :
     (Bridge.deterministicSystem step label) Sheaf.globalOverlap Sheaf.globalOverlap → ⊥
 overlapOnlyNotFutureSafe safe =
   different (Bridge.canonicalFutureEquivalentImpliesTraceEquivalent
+    {observe = Sheaf.globalOverlap} {step = step} {label = label}
     (Future.kernelContainedInFutureEquivalence safe
       {left = Ambiguity.firstGlobal} {right = Ambiguity.secondGlobal} refl)
     (publishFuture ∷ []))
