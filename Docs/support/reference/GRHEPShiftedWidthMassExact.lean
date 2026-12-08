@@ -718,4 +718,157 @@ theorem shiftedMass_height_cap
   rw [Real.log_mul (by norm_num : (2:ℝ)≠0) Real.pi_ne_zero]
   linarith
 
+
+-- Monotone right Riemann sum, retaining the first cell explicitly.
+-- This uses the same arctan primitive as digamma_cell_height.
+theorem reciprocal_square_prefix (B : ℝ) (hB : 0<B) (N : ℕ) :
+    (∑ j∈Finset.range N, 1/(((j:ℝ)+1/2)^2+B^2))≤
+      1/B^2+Real.pi/(2*B) := by
+  let f : ℝ → ℝ := fun t => 1/((t+1/2)^2+B^2)
+  let A : ℝ → ℝ := fun t => Real.arctan ((t+1/2)/B)/B
+  have hcont : Continuous f := continuous_const.div (by fun_prop) (fun t => by positivity)
+  have hcell (j : ℕ) : f ((j:ℝ)+1)≤A ((j:ℝ)+1)-A j := by
+    have hder (t : ℝ) (ht : t∈Set.uIcc (j:ℝ) ((j:ℝ)+1)) :
+        HasDerivAt A (f t) t := by
+      have hd := (((hasDerivAt_id t).add_const (1/2:ℝ)).div_const B).arctan.div_const B
+      convert hd using 1
+      dsimp [f]
+      field_simp [hB.ne'] <;> ring
+    have hi := hcont.intervalIntegrable (μ:=volume) (j:ℝ) ((j:ℝ)+1)
+    have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hi
+    have hm := intervalIntegral.integral_mono_on (μ:=volume)
+      (show (j:ℝ)≤(j:ℝ)+1 by linarith)
+      (intervalIntegrable_const (c:=f ((j:ℝ)+1))) hi (fun t ht => by
+        dsimp [f]
+        have ht0 : 0≤t+1/2 := by linarith [ht.1,Nat.cast_nonneg (α:=ℝ) j]
+        apply one_div_le_one_div_of_le (by positivity)
+        nlinarith [mul_nonneg (show 0≤(j:ℝ)+1-t by linarith [ht.2])
+          (show 0≤(j:ℝ)+1+t+1 by linarith)])
+    rw [intervalIntegral.integral_const,hFTC] at hm
+    simpa using hm
+  have hprefix (n : ℕ) : (∑ j∈Finset.range n,f ((j:ℝ)+1))≤A n-A 0 := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ,Nat.cast_succ]
+      linarith [hcell n]
+  cases N with
+  | zero => simp; positivity
+  | succ n =>
+    rw [Finset.sum_range_succ']
+    change (∑ j∈Finset.range n,f ((j+1:ℕ):ℝ))+f 0≤_
+    simp only [Nat.cast_add,Nat.cast_one]
+    have h0 : f 0≤1/B^2 := by
+      dsimp [f]; exact one_div_le_one_div_of_le (by positivity) (by positivity)
+    have hA : A n-A 0≤Real.pi/(2*B) := by
+      dsimp [A]
+      have h1 := Real.arctan_lt_pi_div_two (((n:ℝ)+1/2)/B)
+      have h2 := Real.arctan_nonneg.mpr (show 0≤(0+1/2)/B by positivity)
+      rw [show Real.pi/(2*B)=(Real.pi/2)/B by ring,← sub_div]
+      exact div_le_div_of_nonneg_right (by linarith) hB.le
+    linarith [hprefix n]
+
+-- Actual Gamma difference, not separate absolute digamma norms.
+theorem digamma_same_height_difference {u v : ℂ}
+    (hu : -1/2≤u.re) (hv : -1/2≤v.re) (hiv : u.im=v.im)
+    (hB : 0<|u.im|) (hD : ‖u-v‖≤3/2) :
+    ‖(Complex.digamma u-Complex.digamma v)/2‖≤
+      3/(2*|u.im|^2)+3*Real.pi/(8*|u.im|) := by
+  let B := |u.im|
+  have hu1 : 0<(u+1).re := by simp; linarith
+  have hv1 : 0<(v+1).re := by simp; linarith
+  have hun (n : ℕ) : u≠-(n:ℂ) := by
+    intro he
+    have H := congrArg Complex.im he
+    simp at H
+    rw [H,abs_zero] at hB
+    exact (lt_irrefl _ hB)
+  have hvn (n : ℕ) : v≠-(n:ℂ) := by
+    intro he
+    have H := congrArg Complex.im he
+    simp at H
+    rw [hiv,H,abs_zero] at hB
+    exact (lt_irrefl _ hB)
+  have hterm (j : ℕ) :
+      ‖1/((j:ℂ)+(v+1))-1/((j:ℂ)+(u+1))‖≤
+        (3/2:ℝ)*(1/(((j:ℝ)+1/2)^2+B^2)) := by
+    let U := (j:ℂ)+(u+1)
+    let V := (j:ℂ)+(v+1)
+    have hU : Real.sqrt (((j:ℝ)+1/2)^2+B^2)≤‖U‖ := by
+      apply (Real.sqrt_le_iff).2
+      refine ⟨norm_nonneg _,?_⟩
+      rw [Complex.sq_norm,Complex.normSq_apply]
+      dsimp [U,B]
+      simp only [Complex.add_re,Complex.add_im,Complex.natCast_re,Complex.natCast_im,
+        Complex.one_re,Complex.one_im,zero_add,add_zero,sq_abs]
+      nlinarith [mul_nonneg (show 0≤u.re+1/2 by linarith)
+        (show 0≤2*(j:ℝ)+u.re+3/2 by linarith [Nat.cast_nonneg (α:=ℝ) j])]
+    have hV : Real.sqrt (((j:ℝ)+1/2)^2+B^2)≤‖V‖ := by
+      apply (Real.sqrt_le_iff).2
+      refine ⟨norm_nonneg _,?_⟩
+      rw [Complex.sq_norm,Complex.normSq_apply]
+      dsimp [V,B]
+      simp only [Complex.add_re,Complex.add_im,Complex.natCast_re,Complex.natCast_im,
+        Complex.one_re,Complex.one_im,zero_add,add_zero,sq_abs,hiv]
+      nlinarith [mul_nonneg (show 0≤v.re+1/2 by linarith)
+        (show 0≤2*(j:ℝ)+v.re+3/2 by linarith [Nat.cast_nonneg (α:=ℝ) j])]
+    have hpos : 0<Real.sqrt (((j:ℝ)+1/2)^2+B^2) := Real.sqrt_pos.2 (by positivity)
+    have hUn : U≠0 := norm_pos_iff.mp (hpos.trans_le hU)
+    have hVn : V≠0 := norm_pos_iff.mp (hpos.trans_le hV)
+    have he : 1/V-1/U=(u-v)/(V*U) := by
+      field_simp [hUn,hVn]; dsimp [U,V]; ring
+    change ‖1/V-1/U‖≤_
+    rw [he,norm_div,norm_mul]
+    have hm := mul_le_mul hV hU (Real.sqrt_nonneg _) (norm_nonneg V)
+    rw [← pow_two,Real.sq_sqrt (by positivity)] at hm
+    calc
+      _ ≤ (3/2:ℝ)/(‖V‖*‖U‖) := div_le_div_of_nonneg_right hD (by positivity)
+      _ ≤ (3/2:ℝ)/(((j:ℝ)+1/2)^2+B^2) :=
+        div_le_div_of_nonneg_left (by norm_num) (by positivity) hm
+      _ = _ := by ring
+  have hlim := (digamma_actual_prefix_limit hu1).sub (digamma_actual_prefix_limit hv1)
+  have hlim' : Tendsto (fun N : ℕ => ∑ j∈Finset.range N,
+      (1/((j:ℂ)+(v+1))-1/((j:ℂ)+(u+1)))) atTop
+      (𝓝 (Complex.digamma (u+1)-Complex.digamma (v+1))) := by
+    convert hlim using 1
+    funext N
+    rw [Finset.sum_sub_distrib]
+    ring
+  have hshift : ‖Complex.digamma (u+1)-Complex.digamma (v+1)‖≤
+      (3/2:ℝ)*(1/B^2+Real.pi/(2*B)) := by
+    apply le_of_tendsto hlim'.norm
+    filter_upwards with N
+    calc
+      _ ≤ ∑ j∈Finset.range N, ‖1/((j:ℂ)+(v+1))-1/((j:ℂ)+(u+1))‖ := norm_sum_le _ _
+      _ ≤ ∑ j∈Finset.range N,(3/2:ℝ)*(1/(((j:ℝ)+1/2)^2+B^2)) :=
+        Finset.sum_le_sum (fun j _ => hterm j)
+      _ ≤ _ := by
+        rw [← Finset.mul_sum]
+        exact mul_le_mul_of_nonneg_left (reciprocal_square_prefix B hB N) (by norm_num)
+  have hU : B≤‖u‖ := Complex.abs_im_le_norm _
+  have hV : B≤‖v‖ := by simpa [B,hiv] using Complex.abs_im_le_norm v
+  have hrec : ‖v⁻¹-u⁻¹‖≤(3/2:ℝ)/B^2 := by
+    have he : v⁻¹-u⁻¹=(u-v)/(v*u) := by
+      have hu0 : u≠0 := by simpa using hun 0
+      have hv0 : v≠0 := by simpa using hvn 0
+      field_simp [hu0,hv0] <;> ring
+    rw [he,norm_div,norm_mul]
+    have hm := mul_le_mul hV hU hB.le (norm_nonneg v)
+    rw [← pow_two] at hm
+    exact (div_le_div_of_nonneg_right hD (by positivity)).trans
+      (div_le_div_of_nonneg_left (by norm_num) (by positivity) hm)
+  have he : Complex.digamma u-Complex.digamma v =
+      (Complex.digamma (u+1)-Complex.digamma (v+1))+(v⁻¹-u⁻¹) := by
+    rw [Complex.digamma_apply_add_one u hun,Complex.digamma_apply_add_one v hvn]
+    ring
+  rw [norm_div,Complex.norm_two,he]
+  have H := norm_add_le (Complex.digamma (u+1)-Complex.digamma (v+1)) (v⁻¹-u⁻¹)
+  change ‖_+_‖/2≤3/(2*B^2)+3*Real.pi/(8*B)
+  apply (div_le_iff₀ (by norm_num : (0:ℝ)<2)).2
+  linarith only [H,hshift,hrec,show (3/2:ℝ)*(1/B^2+Real.pi/(2*B))+
+    (3/2)/B^2= (3/(2*B^2)+3*Real.pi/(8*B))*2 by ring]
+
+#print axioms reciprocal_square_prefix
+#print axioms digamma_same_height_difference
+
 end Dashi.GRHEPShiftedWidthMassExact
