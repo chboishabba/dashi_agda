@@ -220,6 +220,46 @@ module Address (W : Set) (z : W) (r n : Nat) where
     pathNoConflict = L.absent
 
 
+    -- Retire every key involving the retiring activation, whether as
+    -- object owner or loan holder. The actual typed key constructors
+    -- must supply both projections; unrelated keys are not guessed.
+    module Retirement (ownerOf holderOf : K → Nat) where
+      matches : Nat → Nat → Bool
+      matches g h with g ≟ h
+      ... | yes _ = true
+      ... | no _ = false
+
+      matchesSame : (g : Nat) → matches g g ≡ true
+      matchesSame g with g ≟ g
+      ... | yes _ = refl
+      ... | no neq = ⊥-elim (neq refl)
+
+      mask : Nat → L.Mask
+      mask g k = Loans.or (matches g (ownerOf k)) (matches g (holderOf k))
+
+      ownerKilled : (g : Nat) (k : K) → ownerOf k ≡ g → mask g k ≡ true
+      ownerKilled g k eq = Loans.orLeft
+        {matches g (ownerOf k)} {matches g (holderOf k)}
+        (trans (cong (matches g) eq) (matchesSame g))
+
+      holderKilled : (g : Nat) (k : K) → holderOf k ≡ g → mask g k ≡ true
+      holderKilled g k eq = Loans.orRight
+        {matches g (ownerOf k)} {matches g (holderOf k)}
+        (trans (cong (matches g) eq) (matchesSame g))
+
+      retireSound : ∀ {e actual} (g : Nat) → L.Covers e actual →
+        L.Covers (L.remove (mask g) e) (L.keep (mask g) actual)
+      retireSound g = L.removeSound (mask g)
+
+      killedAbsent : (g : Nat) (k : K) (actual : L.Mask) →
+        mask g k ≡ true → L.keep (mask g) actual k ≡ false
+      killedAbsent g k actual killed rewrite killed = refl
+
+      killedMayAbsent : (g : Nat) (k : K) (e : L.Envelope) →
+        mask g k ≡ true → L.may (L.remove (mask g) e) k ≡ false
+      killedMayAbsent g k e killed rewrite killed = refl
+
+
 -- Fixed arrays occupy consecutive word slices of the existing owned
 -- register chart. The source array index is the Fin n coordinate, not
 -- a new address space or an implicit pointer into another activation.
