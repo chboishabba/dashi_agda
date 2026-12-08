@@ -99,6 +99,43 @@ int main(int argc,char** argv){try{
         if(packing==H::L::Packing::dense)bytesDense=end.size();else bytesPadded=end.size();
         ++histories;
     }
+    // Epoch mode is a distinct wire version, same original source program,
+    // and independently reconstructed generation history. Resume must be
+    // byte-identical to direct execution, including the original rule clock.
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
+        auto x=fixture(9);const auto wire=N::typed_cfg::encode(x);
+        H::Session h(wire,packing,true);
+        assert(h.epochs().current==0&&h.epochs().next==1);
+        const auto initial=h.encode();assert(initial[4]==2);
+        assert(!h.advance(0)&&h.encode()==initial);
+        assert(h.observe(15,cap)&&!h.stopped()&&!h.epochs().suspended.empty());
+        auto mid=h.encode();auto resumed=H::Session::decode(mid);
+        assert(resumed.encode()==mid&&resumed.epochs()==h.epochs());
+        assert(resumed.epochPoint(0)==H::L::EpochHistory{});
+        assert(resumed.epochPoint(h.records().size())==h.epochs());
+        assert(resumed.observe(1000,cap)&&resumed.stopped());
+        assert(h.observe(1000,cap)&&h.encode()==resumed.encode());
+        assert(h.epochs().current==0&&h.epochs().next==11&&h.epochs().suspended.empty());
+        auto bad=h.encode();bad[4]=1;
+        bool rejected=false;try{(void)H::Session::decode(bad);}catch(const std::exception&){rejected=true;}
+        assert(rejected);++refused;
+        assert(H::Session::decode(h.encode()).epochs()==h.epochs());++histories;
+    }
+    // Repeated siblings at the same relative depth must receive distinct
+    // generations; a retired sibling cannot be mistaken for its replacement.
+    {
+        using enum T::Op;
+        N::typed_cfg::Input x;
+        x.program={row(call,0,0,0,0,{3,{}},{1,{}}),
+                   row(call,0,0,0,0,{3,{}},{2,{}}),row(halt),row(ret)};
+        x.seed.regs={T::Word(7)};
+        H::Session h(N::typed_cfg::encode(x),H::L::Packing::dense,true);
+        assert(h.advance(cap)&&h.epochs().current==1);
+        assert(h.advance(cap)&&h.epochs().current==0&&h.epochs().next==2);
+        assert(h.advance(cap)&&h.epochs().current==2&&h.epochs().next==3);
+        assert(!H::L::ownerDepth(h.epochs(),1)&&H::L::ownerDepth(h.epochs(),0)==0);
+        assert(h.observe(2,cap)&&h.stopped()&&h.epochs().next==3);++histories;
+    }
     // Zero-clock halt differs from live seed; a source stack fault remains
     // a trap, not a halt. Both must survive the persisted readout.
     for(auto op:{T::Op::halt,T::Op::ret}){
