@@ -108,6 +108,39 @@ int main(int argc,char** argv){
         assert(L::ancestorWord(l,*after,true,0)==9u&&L::ancestorWord(l,*after,true,1)==42u);
         assert(L::replaceAncestorWord(l,*edited,2,true,1,10)==rank);
         assert(!L::replaceAncestorWord(l,rank,2,true,1,256));
+        // The detached receiver executes only original ordered rule pairs.
+        // Compare its endpoint with the independent numeric zipper, and
+        // verify refusal restores the input rank, not a partial traversal.
+        for(bool memory:{false,true})for(std::size_t offset:{0u,1u,2u,3u}){
+            auto [edit,ports]=L::compileAncestorEdit(mixed,3,2,memory,offset,packing);
+            for(std::size_t d:{0u,1u,2u,3u,7u})for(unsigned v:{0u,42u,255u,256u}){
+                T::State input;input.regs={T::Word(19),T::Word(27),T::Word(33)};
+                input.memory={T::Word(71),T::Word(81)};
+                auto initial=L::seed(edit,input);initial.pc=ports.entry;
+                initial.lanes[edit.stack]=dashi::fractran::wide::counter<decltype(initial.lanes)::value_type>(rank);
+                initial.lanes[ports.depth]=dashi::fractran::wide::counter<decltype(initial.lanes)::value_type>(Nat(d));
+                initial.lanes[ports.value]=dashi::fractran::wide::counter<decltype(initial.lanes)::value_type>(Nat(v));
+                auto cur=initial;Nat clock=0;std::size_t iterations=0;
+                while(cur.pc!=ports.success&&cur.pc!=ports.failure){
+                    assert(++iterations<100000);
+                    auto e=G::scan(edit.base.rules,cur);
+                    assert(e.second&&e.first+1<edit.base.rules.rules.size());
+                    dashi::fractran::wide::Segment w{{e.first,e.first+1},1};
+                    if(auto count=dashi::fractran::wide::count(edit.base.rules,cur,w);count&&*count>0)w.repeats=*count;
+                    auto out=dashi::fractran::wide::certify(edit.base.rules,cur,w,G::scan);assert(out);
+                    auto first=dashi::fractran::wide::reopen(edit.base.rules,cur,w,Nat(1),G::scan);
+                    assert(first&&first==e.second);
+                    clock+=2*w.repeats;assert(clock<=budget);cur=std::move(*out);
+                }
+                const auto expected=L::replaceAncestorWord(l,rank,d,memory,offset,v);
+                assert((cur.pc==ports.success)==bool(expected));
+                assert(dashi::fractran::wide::value(cur.lanes[edit.stack])==(expected?*expected:rank));
+                assert(cur.lanes[ports.depth].empty()&&cur.lanes[ports.suffix].empty());
+                for(std::size_t j=0;j<cur.lanes.size();++j)
+                    if(j!=edit.stack&&j!=ports.depth&&j!=ports.suffix)assert(cur.lanes[j]==initial.lanes[j]);
+                assert(clock>0);++points;
+            }
+        }
         ++points;
     }
     // Small original integer oracle: the same finite table has one prime
