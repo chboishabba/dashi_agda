@@ -3483,3 +3483,8 @@ See the [terminal lemma ledger](YMClayTerminalRemainingLemmaLedger20261204.md) a
 ## 8 December 2026 — P.81–82 coherent mixed-response reconciliation
 
 See the [terminal ledger](YMClayTerminalRemainingLemmaLedger20261204.md), [P.81 exact quadratic Ward clusters](../physics/YMClayTerminalQuadraticWardClusters20261208.md) and [P.82 finite horizontal transport](../physics/YMClayTerminalFiniteHorizontal20261208.md). Exact separated score contact substitution and finite full-law compensated conditional Hellinger bounds reduce different parts of the coherent response. Neither proves uniform physical-scale calibrated retained energy contraction. Both Clay flags remain false; independent analytic and kernel acceptance pending.
+
+
+## 8 December 2026 — P.83–84 collective normalized conditional response
+
+See the [terminal ledger](YMClayTerminalRemainingLemmaLedger20261204.md) and [P.84 full conditional likelihood and Casimir covariance](../physics/YMClayTerminalHorizontalLikelihood20261208.md). P.83 collective Fisher, P.84 fixed-order higher centered score bounds and variance-relative normalized finite likelihood separate the small conditional shape response from the actual direct moving-mark connected term and retained-mean covariance. Physical calibration, running-depth uniformity and common annular exclusion are still open. Both Clay flags false.
