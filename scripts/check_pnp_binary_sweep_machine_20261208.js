@@ -107,7 +107,9 @@ function run(P,runs,offset,budget,width,cap=100000000){
  let output=[],nonempty=0,p=width+2;
  const emit=(n,s)=>{if(!n)return;nonempty++;if(output.at(-1)?.[1]===s)output.at(-1)[0]+=n;else output.push([n,s])};
  for(let [len,s] of runs){ck(tape[p]==="R/"+P.tags.indexOf(s)+"/2","record done");let z=[0n,0n,0n];for(let i=0;i<width;i++){let [k,b,m]=tape[p+1+i].split("/");ck(k==="D"&&m==="0","record bits");for(let j=0;j<3;j++)z[j]|=BigInt(Number(b)>>j&1)<<BigInt(i)}ck(z.reduce((a,b)=>a+b,0n)===len,"length");emit(z[1],s);emit(z[2],P.table.get(s).w);emit(z[0],s);p+=width+1}
- return {clock:K,runs:output,nonempty,steps:t,cells:tape.length}
+ const envelope=(runs.length+1)*((4*width+12)*tape.length+32*width+64);
+ ck(t<=envelope,"source clock envelope");
+ return {clock:K,runs:output,nonempty,steps:t,cells:tape.length,envelope}
 }
 
 function campaign(A,B){
@@ -118,12 +120,13 @@ function campaign(A,B){
   let r=[];for(let j=0,n=1+rnd(8);j<n;j++){let s=alphabet[rnd(alphabet.length)],k=BigInt(1+rnd(8));if(r.at(-1)?.[1]===s)r.at(-1)[0]+=k;else r.push([k,s])}
   let total=r.reduce((a,[n])=>a+Number(n),0),h=rnd(total),lo=rnd(h+1),hi=h+rnd(total-h),cap=rnd(total+1),m=d===1?P:L,src=d===1?r:r.slice().reverse(),o=BigInt(d===1?h:total-1-h),b=BigInt(Math.min(cap,d===1?hi-h:h-lo)),W=1+Math.ceil(Math.log2(total+1));
   let z=run(m,src,o,b,W),U=A.owner(r,alphabet.map(s=>[s,...Q.delta(d===1?"clear":"home",s),false]),d===1?"clear":"home",d),c=U.issue(BigInt(h),BigInt(cap),BigInt(lo),BigInt(hi)),want=U.reopen(c,c.k);
+  const literal=r.flatMap(([n,s])=>Array(Number(n)).fill(s));let at=h,k=0;while(k<cap&&at+d>=lo&&at+d<=hi){let [u,w,v]=Q.delta(d===1?"clear":"home",literal[at]);if(u!==(d===1?"clear":"home")||v!==d)break;literal[at]=w;at+=d;k++}const enc=[];for(let x of literal){if(enc.at(-1)?.[1]===x)enc.at(-1)[0]++;else enc.push([1n,x])}ck(z.clock===BigInt(k)&&eq(d===1?z.runs:z.runs.slice().reverse(),enc),"independent literal replay");
   ck(z.clock===c.k&&eq(d===1?z.runs:z.runs.slice().reverse(),want.runs)&&z.nonempty<=r.length+2,"segment differential");cases++;steps+=z.steps;maxCells=Math.max(maxCells,z.cells)
  }
  for(let bits of [32,64,128,256,1024]){
   let N=1n<<BigInt(bits),r=[[1n,"Q/inc"],[N,"G"],[N,"e"],[1n,"Q/right"]],z=run(P,r,1n,2n*N,bits+3,100000000);
   ck(z.clock===2n*N&&eq(z.runs,[[1n,"Q/inc"],[2n*N,"_"],[1n,"Q/right"]]),"wide");
-  wide.push({bits,steps:z.steps,cells:z.cells,clockBits:z.clock.toString(2).length});steps+=z.steps
+  wide.push({bits,steps:z.steps,cells:z.cells,envelope:z.envelope,clockBits:z.clock.toString(2).length});steps+=z.steps
  }
  return {cases,steps,maxCells,wide,states:[P.states.length,L.states.length],alphabet:P.symbols.length,rules:[P.rules.size,L.rules.size]}
 }
