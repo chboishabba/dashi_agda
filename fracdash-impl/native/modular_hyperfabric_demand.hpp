@@ -73,13 +73,33 @@ public:
 // This is an in-process cache, not a serialized certificate or foreign graph API.
 template<class Value> class Paid {
  std::map<Id,Value> values;
-public:
- std::size_t size()const{return values.size();}
- template<class Children,class Eval>
- std::pair<std::vector<Value>,std::size_t> read(Id graphSize,const Roots& roots,Children children,Eval eval){
+ template<class Children> std::set<Id> unpaid(Id graphSize,const Roots& roots,Children children)const{
   need(!roots.empty(),"empty demand");std::set<Id> live;Roots pending;
   for(Id r:roots){need(r<graphSize,"root scope");if(!values.count(r)&&live.insert(r).second)pending.push_back(r);}
   while(!pending.empty()){Id i=pending.back();pending.pop_back();for(Id c:children(i)){need(c<i,"topological scope");if(!values.count(c)&&live.insert(c).second)pending.push_back(c);}}
+  return live;
+ }
+public:
+ struct Choice {Roots roots;std::size_t missing;};
+ std::size_t size()const{return values.size();}
+ template<class Children> std::size_t quote(Id graphSize,const Roots& roots,Children children)const{return unpaid(graphSize,roots,children).size();}
+ // Up to eight ordered consumer coordinates, two equivalent compiled
+ // alternatives per coordinate. Only the trusted compiler establishes
+ // their semantic equivalence. Minimize the UNION of unpaid ancestors,
+ // not the sum of independently quoted roots. No evaluation or mutation.
+ template<class Children> Choice choose(Id graphSize,const std::vector<Roots>& alternatives,Children children)const{
+  need(!alternatives.empty()&&alternatives.size()<=8,"portfolio size");
+  std::vector<std::vector<std::set<Id>>> closures;for(const auto& options:alternatives){need(!options.empty()&&options.size()<=2,"alternative count");closures.emplace_back();for(Id r:options)closures.back().push_back(unpaid(graphSize,Roots{r},children));}
+  std::map<Id,unsigned> unionRefs;Roots current;Choice best{{},std::numeric_limits<std::size_t>::max()};
+  auto visit=[&](auto&& self,std::size_t i)->void{
+   if(unionRefs.size()>=best.missing)return;
+   if(i==alternatives.size()){best={current,unionRefs.size()};return;}
+   for(std::size_t j=0;j<alternatives[i].size();++j){const auto& set=closures[i][j];for(Id r:set)++unionRefs[r];current.push_back(alternatives[i][j]);self(self,i+1);current.pop_back();for(Id r:set){auto it=unionRefs.find(r);if(!--it->second)unionRefs.erase(it);}}
+  };visit(visit,0);return best;
+ }
+ template<class Children,class Eval>
+ std::pair<std::vector<Value>,std::size_t> read(Id graphSize,const Roots& roots,Children children,Eval eval){
+  auto live=unpaid(graphSize,roots,children);
   std::map<Id,Value> staged;auto lookup=[&](Id i)->const Value&{auto s=staged.find(i);if(s!=staged.end())return s->second;auto p=values.find(i);need(p!=values.end(),"unpaid dependency");return p->second;};
   for(Id i:live)staged.emplace(i,eval(i,lookup));
   std::vector<Value> out;for(Id r:roots)out.push_back(lookup(r));auto n=staged.size();values.merge(staged);return {std::move(out),n};
