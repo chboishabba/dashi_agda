@@ -70,7 +70,6 @@ def visualize(out):
     fig.suptitle('P.408: why local colour-singlet energy requires genuine infrared suppression',weight='bold',fontsize=16)
     fig.savefig(out,dpi=160); plt.close(fig)
 
-
 if __name__=='__main__':
     check()
     if len(sys.argv)>1: visualize(Path(sys.argv[1]))
