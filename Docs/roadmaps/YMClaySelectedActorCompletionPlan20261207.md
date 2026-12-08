@@ -2,6 +2,9 @@
 
 ## CURRENT CONTROLLING B FREEZE — 8 December 2026 (supersedes older work-package priorities)
 
+**CONTROLLING USER FREEZE — 8 December 2026: P.408 ONLY.** One integrated DASHI / Clay-facing Yang–Mills mathematical programme; do not split native development and the Clay-facing proof into competing completion frontiers. Preserve actual source identity, provenance, hypotheses and verification status (this directive does not assert an unproved equality of independently reconstructed operators). For each admitted compact simple G on the actual reconstructed H_G with the original physical clock h, the sole active mathematical payment is: there exists kappa_G>0 common to the dense fixed admissible separated smooth word family such that for each w there is finite A_w with d_w(n)=<w,exp(-2nh H_G)w>-<w,exp(-2(n+1)h H_G)w> <= A_w exp(-2 kappa_G h n) for every n>=0. Freeze the existing architecture. All prior P.409/410 cylinder and absolute forcing budgets, purity/seam/entropy calculations, generated-shell invariants, native UV packages, character and Gram bounds are optional tools ONLY when they directly pay this inequality. Do not extend them as separate milestones, require their completion, introduce equivalent criteria, add generic receivers or finite regressions as substitute progress. No width-uniform prefactor, cross-group mass, full-spatial exponent or independently contracted representation sectors. Work directly on the actual signed fixed-smear physical decrement; retain all coherent interactions and the original ordered limits. The existing P.408/P.3 spectral implication is frozen; mathematical proof and verification remain distinct. No positive exponent has been established by this scope correction. Both Clay flags false. This supersedes conflicting historical work priorities below; preserve their mathematical content and attribution.
+
+
 
 ### B continuation — complete P.98 generated-factor exceptional budget (8 December 2026)
 
