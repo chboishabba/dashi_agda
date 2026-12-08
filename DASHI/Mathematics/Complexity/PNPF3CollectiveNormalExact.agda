@@ -1423,3 +1423,118 @@ module PantsColourOrbit where
   rainbowImpossible tri-low () _ _
   rainbowImpossible tri-mid _ () _
   rainbowImpossible tri-high _ _ ()
+
+
+-- §112: the hard side of the palette-invariant language is already
+-- present at a single nonempty relation that excludes the constant.
+module PaletteLanguageBoundary where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥; ⊥-elim)
+  open import Data.Product using (Σ; _,_; _×_)
+  open PantsColourOrbit using (Pattern; allSame; firstPair; outerPair; lastPair; rainbow; patternOf)
+  open ColourBoundaryOrbit using (same)
+
+  -- Repeated variables in a single factor are actual identification,
+  -- not pairwise relaxation.
+  firstLift : ∀ x y → same x y ≡ false → patternOf x x y ≡ firstPair
+  firstLift tri-low tri-low ()
+  firstLift tri-low tri-mid refl = refl
+  firstLift tri-low tri-high refl = refl
+  firstLift tri-mid tri-low refl = refl
+  firstLift tri-mid tri-mid ()
+  firstLift tri-mid tri-high refl = refl
+  firstLift tri-high tri-low refl = refl
+  firstLift tri-high tri-mid refl = refl
+  firstLift tri-high tri-high ()
+  outerLift : ∀ x y → same x y ≡ false → patternOf x y x ≡ outerPair
+  outerLift tri-low tri-low ()
+  outerLift tri-low tri-mid refl = refl
+  outerLift tri-low tri-high refl = refl
+  outerLift tri-mid tri-low refl = refl
+  outerLift tri-mid tri-mid ()
+  outerLift tri-mid tri-high refl = refl
+  outerLift tri-high tri-low refl = refl
+  outerLift tri-high tri-mid refl = refl
+  outerLift tri-high tri-high ()
+  lastLift : ∀ x y → same x y ≡ false → patternOf x y y ≡ lastPair
+  lastLift tri-low tri-low ()
+  lastLift tri-low tri-mid refl = refl
+  lastLift tri-low tri-high refl = refl
+  lastLift tri-mid tri-low refl = refl
+  lastLift tri-mid tri-mid ()
+  lastLift tri-mid tri-high refl = refl
+  lastLift tri-high tri-low refl = refl
+  lastLift tri-high tri-mid refl = refl
+  lastLift tri-high tri-high ()
+
+  constant : ∀ x → patternOf x x x ≡ allSame
+  constant tri-low = refl
+  constant tri-mid = refl
+  constant tri-high = refl
+
+  -- The rainbow-only language admits a fresh third colour precisely
+  -- when the two original endpoint colours differ.
+  rainbowSection : ∀ x y → same x y ≡ false →
+    Σ TriTruth (λ z → patternOf x y z ≡ rainbow)
+  rainbowSection tri-low tri-low ()
+  rainbowSection tri-low tri-mid refl = tri-high , refl
+  rainbowSection tri-low tri-high refl = tri-mid , refl
+  rainbowSection tri-mid tri-low refl = tri-high , refl
+  rainbowSection tri-mid tri-mid ()
+  rainbowSection tri-mid tri-high refl = tri-low , refl
+  rainbowSection tri-high tri-low refl = tri-mid , refl
+  rainbowSection tri-high tri-mid refl = tri-low , refl
+  rainbowSection tri-high tri-high ()
+
+  rainbowDistinct : ∀ x y z → patternOf x y z ≡ rainbow →
+    same x y ≡ false
+  rainbowDistinct tri-low tri-low tri-low ()
+  rainbowDistinct tri-low tri-low tri-mid ()
+  rainbowDistinct tri-low tri-low tri-high ()
+  rainbowDistinct tri-low tri-mid tri-low ()
+  rainbowDistinct tri-low tri-mid tri-mid ()
+  rainbowDistinct tri-low tri-mid tri-high refl = refl
+  rainbowDistinct tri-low tri-high tri-low ()
+  rainbowDistinct tri-low tri-high tri-mid refl = refl
+  rainbowDistinct tri-low tri-high tri-high ()
+  rainbowDistinct tri-mid tri-low tri-low ()
+  rainbowDistinct tri-mid tri-low tri-mid ()
+  rainbowDistinct tri-mid tri-low tri-high refl = refl
+  rainbowDistinct tri-mid tri-mid tri-low ()
+  rainbowDistinct tri-mid tri-mid tri-mid ()
+  rainbowDistinct tri-mid tri-mid tri-high ()
+  rainbowDistinct tri-mid tri-high tri-low refl = refl
+  rainbowDistinct tri-mid tri-high tri-mid ()
+  rainbowDistinct tri-mid tri-high tri-high ()
+  rainbowDistinct tri-high tri-low tri-low ()
+  rainbowDistinct tri-high tri-low tri-mid refl = refl
+  rainbowDistinct tri-high tri-low tri-high ()
+  rainbowDistinct tri-high tri-mid tri-low refl = refl
+  rainbowDistinct tri-high tri-mid tri-mid ()
+  rainbowDistinct tri-high tri-mid tri-high ()
+  rainbowDistinct tri-high tri-high tri-low ()
+  rainbowDistinct tri-high tri-high tri-mid ()
+  rainbowDistinct tri-high tri-high tri-high ()
+
+  -- Exact dichotomy on the three two-colour identification charts.
+  -- Any relation containing one of these patterns but not allSame
+  -- supplies the original graph inequality in both directions.
+  firstGadget : (R : Pattern → Set) →
+    (R allSame → ⊥) → R firstPair → ∀ x y →
+    (same x y ≡ false → R (patternOf x x y)) ×
+    (R (patternOf x x y) → same x y ≡ false)
+  firstGadget R reject admit x y =
+    forward x y , backward x y
+    where
+    forward : ∀ u v → same u v ≡ false → R (patternOf u u v)
+    forward u v h rewrite firstLift u v h = admit
+    backward : ∀ u v → R (patternOf u u v) → same u v ≡ false
+    backward tri-low tri-low h = ⊥-elim (reject h)
+    backward tri-low tri-mid h = refl
+    backward tri-low tri-high h = refl
+    backward tri-mid tri-low h = refl
+    backward tri-mid tri-mid h = ⊥-elim (reject h)
+    backward tri-mid tri-high h = refl
+    backward tri-high tri-low h = refl
+    backward tri-high tri-mid h = refl
+    backward tri-high tri-high h = ⊥-elim (reject h)
