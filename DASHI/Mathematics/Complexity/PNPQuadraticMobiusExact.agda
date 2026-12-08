@@ -347,3 +347,82 @@ module SimultaneousFibre where
   ... | ()
   anchoredPair tri-high tri-mid h = tri-mid , tri-mid , (λ ()) , (λ ()) , refl
   anchoredPair tri-high tri-high h = tri-high , tri-high , (λ ()) , (λ ()) , refl
+
+
+-- §114: eliminate the common quadratic contribution before selecting
+-- the common fibre. This is pointwise arithmetic on actual source rows.
+module AffineRowCancellation where
+  open import Data.Empty using (⊥)
+  open import Data.Product using (_×_; _,_)
+  add = F.triAdd
+  neg = F.triNeg
+
+  cancel : ∀ q l c → add (add q l) c ≡ tri-low →
+    add q c ≡ tri-low → l ≡ tri-low
+  cancel tri-low tri-low tri-low refl refl = refl
+  cancel tri-low tri-low tri-mid () _
+  cancel tri-low tri-low tri-high () _
+  cancel tri-low tri-mid tri-low () _
+  cancel tri-low tri-mid tri-mid () _
+  cancel tri-low tri-mid tri-high refl ()
+  cancel tri-low tri-high tri-low () _
+  cancel tri-low tri-high tri-mid refl ()
+  cancel tri-low tri-high tri-high () _
+  cancel tri-mid tri-low tri-low () _
+  cancel tri-mid tri-low tri-mid () _
+  cancel tri-mid tri-low tri-high refl refl = refl
+  cancel tri-mid tri-mid tri-low () _
+  cancel tri-mid tri-mid tri-mid refl ()
+  cancel tri-mid tri-mid tri-high () _
+  cancel tri-mid tri-high tri-low refl ()
+  cancel tri-mid tri-high tri-mid () _
+  cancel tri-mid tri-high tri-high () _
+  cancel tri-high tri-low tri-low () _
+  cancel tri-high tri-low tri-mid refl refl = refl
+  cancel tri-high tri-low tri-high () _
+  cancel tri-high tri-mid tri-low refl ()
+  cancel tri-high tri-mid tri-mid () _
+  cancel tri-high tri-mid tri-high () _
+  cancel tri-high tri-high tri-low () _
+  cancel tri-high tri-high tri-mid () _
+  cancel tri-high tri-high tri-high refl ()
+
+  restore : ∀ q l c → l ≡ tri-low → add q c ≡ tri-low →
+    add (add q l) c ≡ tri-low
+  restore tri-low tri-low tri-low refl h = h
+  restore tri-low tri-low tri-mid refl h = h
+  restore tri-low tri-low tri-high refl h = h
+  restore tri-mid tri-low tri-low refl h = h
+  restore tri-mid tri-low tri-mid refl h = h
+  restore tri-mid tri-low tri-high refl h = h
+  restore tri-high tri-low tri-low refl h = h
+  restore tri-high tri-low tri-mid refl h = h
+  restore tri-high tri-low tri-high refl h = h
+  restore tri-low tri-mid tri-low () _
+  restore tri-low tri-high tri-low () _
+  restore tri-low tri-mid tri-mid () _
+  restore tri-low tri-high tri-mid () _
+  restore tri-low tri-mid tri-high () _
+  restore tri-low tri-high tri-high () _
+  restore tri-mid tri-mid tri-low () _
+  restore tri-mid tri-high tri-low () _
+  restore tri-mid tri-mid tri-mid () _
+  restore tri-mid tri-high tri-mid () _
+  restore tri-mid tri-mid tri-high () _
+  restore tri-mid tri-high tri-high () _
+  restore tri-high tri-mid tri-low () _
+  restore tri-high tri-high tri-low () _
+  restore tri-high tri-mid tri-mid () _
+  restore tri-high tri-high tri-mid () _
+  restore tri-high tri-mid tri-high () _
+  restore tri-high tri-high tri-high () _
+
+  -- Row replacement with the original base row retained in both directions.
+  forward : ∀ q l c → (add q c ≡ tri-low) ×
+    (add (add q l) c ≡ tri-low) →
+    (add q c ≡ tri-low) × (l ≡ tri-low)
+  forward q l c (h , k) = h , cancel q l c k h
+
+  backward : ∀ q l c → (add q c ≡ tri-low) × (l ≡ tri-low) →
+    (add q c ≡ tri-low) × (add (add q l) c ≡ tri-low)
+  backward q l c (h , k) = h , restore q l c k h
