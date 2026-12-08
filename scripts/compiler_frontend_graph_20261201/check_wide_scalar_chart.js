@@ -29,7 +29,7 @@ function check(){
  const simple="local _0: t0 return\nlocal _1: t0 arg 0\nbb0:\n  _0 = copy _1\n  return\n";
  const reject=fn=>{let bad=false;try{fn()}catch(_){bad=true}need(bad,"expected refusal");refused++};
  reject(()=>lower(simple,"t0 Uint(Usize)\n",{wide:true}));
- reject(()=>lower(simple,"t0 Uint(U16)\n",{wide:true,linked:true}));
+ need(lower(simple,"t0 Uint(U16)\n",{wide:true,linked:true}).returns.length===1,"wide linked return metadata");extra++;
  reject(()=>lower(simple,"t0 Uint(U16)\n",{wide:true,guarded:true}));
  reject(()=>lower(simple,"t0 Float(F64)\n",{wide:true}));
  reject(()=>lower(simple.replace("copy _1","copy _0"),"t0 Uint(U16)\n",{wide:true}));

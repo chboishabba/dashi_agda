@@ -5,7 +5,7 @@ const {validate}=require("./cfg_wire"),Wide=require("./wide_scalar_chart");
 const {blockLabel,blockChart}=require("./bodyref_coordinates");
 const need=(b,m)=>{if(!b)throw Error(m)};
 function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=null}={}){
- need(!wide||(!linked&&!guarded),"wide call/memory ABI not yet admitted");
+ need(!wide||!guarded,"wide guarded memory ABI not yet admitted");
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
  const types=new Map(),typeRows=new Map(),lists=new Map(),locals=[],localTypes=[],constants=[],blocks=new Map();
  for(const l of table.split(/\r?\n/)){
@@ -56,11 +56,13 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
    if(wide&&!m){scalar(ty);continue}
    need(i>args&&m,"guarded non-scalar local");
    const start=+m[1],value=lists.get(start),flag=lists.get(start+1);
-   need((wide?!scalar(value).bool:types.get(value)===true)&&["Bool","bool"].includes(typeRows.get(flag)),"checked tuple type");
+   need((wide?scalar(value).width>1:types.get(value)===true)&&["Bool","bool"].includes(typeRows.get(flag)),"checked tuple type");
    tuples.set(i,{value,flag});
   }
  }else if(linked){localTypes.forEach(u8)}
- if(wide)localTypes.forEach((t,i)=>scalar(tuples.get(i)?.value??t));
+ if(wide){localTypes.forEach((t,i)=>scalar(tuples.get(i)?.value??t));
+  need(localTypes.slice(1,args+1).every(t=>!scalar(t).never),"uninhabited argument");
+ }
  const R=locals.length,parsed=new Map(),totalRef={value:0};
  const local=s=>{let i=small(s,R-1);return i};
  function operand(s){
@@ -68,7 +70,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
    if(guarded||wide)need(tuples.has(li)&&tuples.get(li).value===+field[2],"checked value projection");
    else need(!linked,"projected operand in linked body");
    return {reg:li,move:false,constant:false};}
-  let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);if(wide){need(!tuples.has(li),"unprojected wide checked tuple");scalar(localTypes[li])}else u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
+  let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);if(wide){need(!tuples.has(li),"unprojected wide checked tuple");need(!scalar(localTypes[li]).never,"uninhabited operand")}else u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
   m=s.match(/^const c(\d+)$/);need(m&&constants.length,"operand");return {reg:R+small(m[1],constants.length-1),move:false,constant:true};
  }
  for(const [id,lines] of chart.blocks.entries()){
@@ -78,18 +80,21 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
    need(++totalRef.value<=4096,"statement cap");const {s,origin}=lines[i];let m,r;const o="blaze:bb"+original+":"+i+"@"+origin;
    if((m=s.match(/^(?:live|dead) _(\d+)$/)))r={op:"kill",dst:local(m[1]),reads:[]};
    else if((m=s.match(/^fakeread _(\d+)$/)))r={op:"read",reads:[{reg:local(m[1]),move:false,constant:false}]};
-   else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/))){need(!wide&&!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]};}
-   else if(wide&&(m=s.match(/^_(\d+) = checked (add|sub)\((.+), (.+)\)$/))){
+   else if((m=s.match(/^_(\d+) = tuple t(\d+)\(\)$/))){
+    if(wide){const dst=local(m[1]);need(localTypes[dst]===+m[2]&&scalar(localTypes[dst]).unit,"unit tuple type");r={op:"unit",dst,reads:[]}}
+    else{need(!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]}}
+   }
+   else if(wide&&(m=s.match(/^_(\d+) = checked (add|sub|mul)\((.+), (.+)\)$/))){
     const dst=local(m[1]),t=tuples.get(dst);need(t&&!tupleDefs.has(dst),"unique wide checked tuple");
-    const guard=lines[i+1]?.s.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_(add|sub)\((.+), (.+)\) then bb(\d+) unwind continue$/);
+    const guard=lines[i+1]?.s.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_(add|sub|mul)\((.+), (.+)\) then bb(\d+) unwind continue$/);
     need(guard&&i+2===lines.length&&+guard[1]===dst&&+guard[2]===t.flag&&guard[3]===m[2]&&guard[4]===m[3]&&guard[5]===m[4],"adjacent exact wide checked guard");
     need(/^(?:copy _|const c)\d+$/.test(m[3])&&/^(?:copy _|const c)\d+$/.test(m[4]),"wide checked copy/constant operands");
-    tupleDefs.add(dst);r={op:m[2]==="add"?"checkedAddWide":"checkedSubWide",dst,reads:[operand(m[3]),operand(m[4])],targets:[target(guard[6])],guardOrigin:"blaze:bb"+original+":"+(i+1)+"@"+lines[i+1].origin};i++;
+    tupleDefs.add(dst);r={op:({add:"checkedAddWide",sub:"checkedSubWide",mul:"checkedMulWide"})[m[2]],dst,reads:[operand(m[3]),operand(m[4])],targets:[target(guard[6])],guardOrigin:"blaze:bb"+original+":"+(i+1)+"@"+lines[i+1].origin};i++;
    }
    else if(wide&&(m=s.match(/^_(\d+) = (eq|ne|lt|le|gt|ge)\((.+), (.+)\)$/))){
     r={op:"compare",comparison:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
    }
-   else if(wide&&(m=s.match(/^_(\d+) = (add|sub)\((.+), (.+)\)$/))){
+   else if(wide&&(m=s.match(/^_(\d+) = (add|sub|mul)\((.+), (.+)\)$/))){
     r={op:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
    }
    else if((m=s.match(/^_(\d+) = (checked )?add\((.+), (.+)\)$/))){
@@ -119,17 +124,17 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
    else if(s==="unreachable"){r={op:"unreachable",targets:[],reads:[]};}
    else if(s==="return")r={op:"halt",targets:[],reads:[{reg:0,move:false,constant:false}]};
    else throw Error("unsupported statement: "+s);
-   if((guarded||wide)&&r.dst!==undefined&&!["checkedAdd","checkedAddWide","checkedSubWide","kill"].includes(r.op))need(!tuples.has(r.dst),"non-checked write to tuple");
+   if((guarded||wide)&&r.dst!==undefined&&!["checkedAdd","checkedAddWide","checkedSubWide","checkedMulWide","kill"].includes(r.op))need(!tuples.has(r.dst),"non-checked write to tuple");
    need(Boolean(r.targets)===(i===lines.length-1),"terminator position");rs.push({...r,origin:o});
   }parsed.set(id,rs);
  }
  const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
  const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
  const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
- function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="unit"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="mul"||r.op==="checkedMulWide"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
  const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
- for(const i of reachable){need(parsed.get(i).at(-1).op!=="unreachable","reachable unreachable terminator");transfer(i,ins[i],true)}
- if(wide)return Wide.lowerParsed({localTypes:localTypes.map((t,i)=>scalar(tuples.get(i)?.value??t)),constants,args,parsed,blocks:blocks.size});
+ for(const i of reachable){const last=parsed.get(i).at(-1);need(last.op!=="unreachable","reachable unreachable terminator");if(wide&&last.op==="halt")need(!scalar(localTypes[0]).never,"reachable return of Never");transfer(i,ins[i],true)}
+ if(wide)return Wide.lowerParsed({localTypes:localTypes.map((t,i)=>scalar(tuples.get(i)?.value??t)),constants,args,parsed,blocks:blocks.size,linked});
  const starts=[];let cursor=constants.length;for(let i=0;i<blocks.size;i++){starts[i]=cursor;cursor+=parsed.get(i).length}
  const rows=[],origins=[],calls=[];const edge=(target=0,phi=[])=>({target,phi});const row=(op,dst=0,a=0,b=0,literal=0,yes=edge(),no=edge())=>({op,dst,a,b,literal,yes,no});
  for(let i=0;i<constants.length;i++){rows.push(row("constant",R+i,0,0,constants[i],edge(i+1)));origins.push("blaze:constant:"+i)}
