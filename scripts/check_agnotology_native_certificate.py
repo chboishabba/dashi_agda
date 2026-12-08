@@ -6,11 +6,11 @@ order and constant query. It neither synthesizes an admitted model from an
 untrusted JSON file nor certifies arbitrary real-world transitions.
 """
 from pathlib import Path
-from itertools import product
+from itertools import product, combinations
 import argparse
 import hashlib
 import json
-from agnotology_finite_quotient import Model, bits, compile_quotient, verify_quotient
+from agnotology_finite_quotient import Model, bits, compile_quotient, verify_quotient, minimum_portfolio
 
 STATES = ("x", "y", "p", "q", "r", "t")
 ACTIONS = ("a", "b", "c")
@@ -168,6 +168,25 @@ def emit(receipt):
     return "\n".join(lines)+"\n"
 
 
+def check_portfolio(receipt):
+    m = model()
+    code = receipt["code"]
+    probes = [{"values":[bool(m.step(1<<i,a)) for i in range(m.n)],
+               "cost":1,"admitted":True} for a in range(m.k)]
+    valid = []
+    for mask in product((False,True),repeat=m.k):
+        surface = [tuple(p["values"][i] for p,s in zip(probes,mask) if s)
+                   for i in range(m.n)]
+        if all(surface[i]!=surface[j] or code[i]==code[j]
+               for i,j in combinations(range(m.n),2)):
+            valid.append(mask)
+    assert valid == [(True,True,True)]
+    result = minimum_portfolio(code,[0]*m.n,probes,3)
+    assert result["probes"] == [0,1,2] and result["cost"] == 3
+    assert minimum_portfolio(code,[0]*m.n,probes,2)["status"] == "infeasible"
+    print("PASS 8 native-fixture portfolios; unique cost-three solution, budget-two rejection")
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--write",action="store_true",help="explicitly regenerate committed fixture files")
@@ -188,6 +207,7 @@ def main():
         pass
     else:
         raise AssertionError("missing certificates accepted")
+    check_portfolio(actual)
     print("PASS serialized quotient/native source consistency, all pair proofs and exact residual emitted; kernel acceptance separate")
 
 if __name__=="__main__":
