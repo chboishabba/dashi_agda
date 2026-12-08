@@ -384,3 +384,7 @@ Concurrent 122075a1 adds a finite correlated signed reweighting/weighted splitti
 
 Pass 34 inspected master 78b77e93 and selected actual specialist bodies/receipts; canonical Paper 11 re-audit 5229b53e retained, no new direct NS/GR/DHR proof. No new execution, CI, rendering, ESD or master mutation.
 
+
+
+**Concurrent GRH supersession.** Actual normalized count proof now constructs x=T^(-1/3) at every real T>=100000, with T*x³=1 and x<=.022, and uses actual_count_shifted_upper plus normalized_count_budget to write N(T)/T<=R(T)/pi+T^(-1/3)(.54 R(T)+2.1), R(T)=log(qT/(2pi))-1, under the same original GRH and character hypotheses. The high-count scalar loss is now source-attached, not kernel accepted. Original sharp contour, closed spectral/Abel integration and EP3 composition remain. [Actual all-real-height proof](https://github.com/chboishabba/dashi_agda/blob/3aa9f1098bd85b41a09dae994bffd6f34f551fcb/Docs/support/reference/GRHEPShiftedCountExact.lean).
+
