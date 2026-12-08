@@ -885,7 +885,8 @@ goMissingUnchanged c wanted actual = ≤-refl
 goPointDeficitBound : (c : GoColour) (wanted : GoCell) (d : GoPointDelta) →
   goMissingColour c wanted (goBefore d) ≤
   goColourGain c d + goMissingColour c wanted (goAfter d)
-goPointDeficitBound c wanted (unchanged x) = goMissingUnchanged c wanted x
+goPointDeficitBound goBlack wanted (unchanged x) = goMissingUnchanged goBlack wanted x
+goPointDeficitBound goWhite wanted (unchanged x) = goMissingUnchanged goWhite wanted x
 goPointDeficitBound goBlack emptyCell blackPlaced = z≤n
 goPointDeficitBound goBlack blackCell blackPlaced = s≤s z≤n
 goPointDeficitBound goBlack whiteCell blackPlaced = z≤n
@@ -1365,3 +1366,111 @@ closedComponentExcludesMate :
   GoReach Legal start target → Mate target → ⊥
 closedComponentExcludesMate Inside Mate root closed absent path mate =
   absent _ (goClosedReach Inside root closed path) mate
+
+
+------------------------------------------------------------------------
+-- One legal placement credit per turn (pass receives at most that credit).
+-- Concrete native correspondence must show that a legal Go receipt has
+-- this shape, using the existing exclusive point delta constructors.
+data GoPassiveDelta : GoPointDelta → Set where
+  goPassiveUnchanged : ∀ x → GoPassiveDelta (unchanged x)
+  goPassiveBlackCapture : GoPassiveDelta blackCaptured
+  goPassiveWhiteCapture : GoPassiveDelta whiteCaptured
+
+data GoNoInsert : List GoPointDelta → Set where
+  goNoInsertNil : GoNoInsert []
+  goNoInsertCons : ∀ {d ds} → GoPassiveDelta d → GoNoInsert ds →
+    GoNoInsert (d ∷ ds)
+
+goPassiveGainZero : ∀ c {d} → GoPassiveDelta d → goColourGain c d ≡ 0
+goPassiveGainZero goBlack (goPassiveUnchanged x) = refl
+goPassiveGainZero goWhite (goPassiveUnchanged x) = refl
+goPassiveGainZero goBlack goPassiveBlackCapture = refl
+goPassiveGainZero goWhite goPassiveBlackCapture = refl
+goPassiveGainZero goBlack goPassiveWhiteCapture = refl
+goPassiveGainZero goWhite goPassiveWhiteCapture = refl
+
+goNoInsertGainZero : ∀ c {ds} → GoNoInsert ds → goTotalGain c ds ≡ 0
+goNoInsertGainZero c goNoInsertNil = refl
+goNoInsertGainZero c (goNoInsertCons d ds)
+  rewrite goPassiveGainZero c d | goNoInsertGainZero c ds = refl
+
+data GoMoveShape (mover : GoColour) : List GoPointDelta → Set where
+  goMovePassShape : ∀ {ds} → GoNoInsert ds → GoMoveShape mover ds
+  goMoveBlackShape : ∀ {ds} → mover ≡ goBlack → GoNoInsert ds →
+    GoMoveShape mover (blackPlaced ∷ ds)
+  goMoveWhiteShape : ∀ {ds} → mover ≡ goWhite → GoNoInsert ds →
+    GoMoveShape mover (whitePlaced ∷ ds)
+  goMovePrefix : ∀ {d ds} → GoPassiveDelta d → GoMoveShape mover ds →
+    GoMoveShape mover (d ∷ ds)
+
+goTurnCredit : GoColour → GoColour → Nat
+goTurnCredit goBlack goBlack = 1
+goTurnCredit goBlack goWhite = 0
+goTurnCredit goWhite goBlack = 0
+goTurnCredit goWhite goWhite = 1
+
+goMoveGainBound : ∀ c {mover ds} → GoMoveShape mover ds →
+  goTotalGain c ds ≤ goTurnCredit c mover
+goMoveGainBound c (goMovePassShape ds) rewrite goNoInsertGainZero c ds = z≤n
+goMoveGainBound goBlack (goMoveBlackShape refl ds)
+  rewrite goNoInsertGainZero goBlack ds = ≤-refl
+goMoveGainBound goWhite (goMoveBlackShape refl ds)
+  rewrite goNoInsertGainZero goWhite ds = ≤-refl
+goMoveGainBound goBlack (goMoveWhiteShape refl ds)
+  rewrite goNoInsertGainZero goBlack ds = ≤-refl
+goMoveGainBound goWhite (goMoveWhiteShape refl ds)
+  rewrite goNoInsertGainZero goWhite ds = ≤-refl
+goMoveGainBound c (goMovePrefix d ds)
+  rewrite goPassiveGainZero c d = goMoveGainBound c ds
+
+goOtherColour : GoColour → GoColour
+goOtherColour goBlack = goWhite
+goOtherColour goWhite = goBlack
+
+goTurnBudget : GoColour → GoColour → Nat → Nat
+goTurnBudget c mover zero = 0
+goTurnBudget c mover (suc h) =
+  goTurnCredit c mover + goTurnBudget c (goOtherColour mover) h
+
+data GoAlternatingRun : GoColour → Nat → List GoCell → List GoCell → Set where
+  goAlternatingNil : ∀ {mover s} → GoAlternatingRun mover 0 s s
+  goAlternatingCons : ∀ {mover h final} (ds : List GoPointDelta) →
+    GoMoveShape mover ds →
+    GoAlternatingRun (goOtherColour mover) h (GL.map goAfter ds) final →
+    GoAlternatingRun mover (suc h) (GL.map goBefore ds) final
+
+goAlternatingDeficitBound : ∀ c {mover h initial final} (wanted : List GoCell) →
+  GoAlternatingRun mover h initial final →
+  goColourDeficit c wanted initial ≤
+    goTurnBudget c mover h + goColourDeficit c wanted final
+goAlternatingDeficitBound c wanted goAlternatingNil = ≤-refl
+goAlternatingDeficitBound c {mover} {suc h} {final = final} wanted
+  (goAlternatingCons ds shape tail) =
+  ≤-trans (goBoardDeficitBound c wanted ds)
+    (subst (λ n → goTotalGain c ds +
+      goColourDeficit c wanted (GL.map goAfter ds) ≤ n)
+      (sym (+-assoc (goTurnCredit c mover)
+        (goTurnBudget c (goOtherColour mover) h) (goColourDeficit c wanted final)))
+      (+-mono-≤ (goMoveGainBound c shape) (goAlternatingDeficitBound c wanted tail)))
+
+goHistoricalTurnCost : ∀ c {mover h initial wanted} →
+  GoAlternatingRun mover h initial wanted →
+  goColourDeficit c wanted initial ≤ goTurnBudget c mover h
+goHistoricalTurnCost c {mover} {h} {initial} {wanted} run =
+  subst (λ n → goColourDeficit c wanted initial ≤ n)
+    (trans (cong (goTurnBudget c mover h +_) (goDeficitSelf c wanted))
+      (+-identityʳ (goTurnBudget c mover h)))
+    (goAlternatingDeficitBound c wanted run)
+
+-- One-step no-reentry for a pruned historical board: if it could meet
+-- the next budget, the current board would already meet this budget.
+goHistoryNoReentry : ∀ c {mover h} (wanted : List GoCell)
+  (ds : List GoPointDelta) → GoMoveShape mover ds →
+  goColourDeficit c wanted (GL.map goAfter ds) ≤
+    goTurnBudget c (goOtherColour mover) h →
+  goColourDeficit c wanted (GL.map goBefore ds) ≤
+    goTurnBudget c mover (suc h)
+goHistoryNoReentry c wanted ds shape next =
+  ≤-trans (goBoardDeficitBound c wanted ds)
+    (+-mono-≤ (goMoveGainBound c shape) next)
