@@ -32,6 +32,7 @@ def main():
     for g,h in product(units,repeat=2):
         r=mul(bar(g),h);assert norm(r)==1
         same=axis(g)==axis(h)
+        assert norm(add(axis(g),scale(axis(h),-1)))==4*(r[1]**2+r[2]**2)
         assert same==(r[1]==r[2]==0)
         if same:
             assert mul(g,r)==h;axis_equal+=1
@@ -51,6 +52,9 @@ def main():
     for (a,b),(c,d) in product(pairs,repeat=2):
         u=relative(a,b,c,d)
         assert (hopf(a,b)==hopf(c,d))==(norm(u)==1 and mul(a,u)==c and mul(b,u)==d)
+        x,s=hopf(a,b);y,t=hopf(c,d)
+        assert norm(add(c,scale(mul(a,u),-1)))+norm(add(d,scale(mul(b,u),-1)))==1-norm(u)
+        assert norm(add(x,scale(y,-1)))+(s-t)**2==4*(1-norm(u))
     # Algebraic north/south spinor charts: actual transition on C*.
     def simp(z):return S.simplify(S.expand_complex(z))
     def sign(z):
@@ -90,7 +94,7 @@ def main():
     assert S.simplify(sx-Ax-y/(x*x+y*y))==0
     assert S.simplify(sy-Ay+x/(x*x+y*y))==0
     assert S.integrate(2*r/(1+r*r)**2,(r,0,S.oo))==1
-    print(f'PASS {len(units)**2} axis comparisons ({axis_equal} equal); {len(pairs)*len(units)} quaternionic relative witnesses; {len(pairs)**2} pair controls; {count} local section transitions; 64 lifted cocycles; winding -1 and curvature flux 2pi')
+    print(f'PASS {len(units)**2} axis comparisons ({axis_equal} equal); {len(pairs)*len(units)} quaternionic relative witnesses; {len(pairs)**2} pair/metric controls; {count} local section transitions; 64 lifted cocycles; winding -1 and curvature flux 2pi')
 
 
 if __name__=='__main__':main()
