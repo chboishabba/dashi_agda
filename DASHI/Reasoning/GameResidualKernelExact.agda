@@ -1669,3 +1669,179 @@ goOnePlacementNotBothRegions : ∀ {Region : Set} {a b hit : Region} →
   (a ≡ b → ⊥) → hit ≡ a → hit ≡ b → ⊥
 goOnePlacementNotBothRegions distinct first second =
   distinct (trans (sym first) second)
+
+
+------------------------------------------------------------------------
+-- First-event exclusion on the actual two-phase placement/capture
+-- geometry. Rule fields express local native obligations: one placement
+-- at an empty point, capture of complete adjacent owner chains only when
+-- they have no pre-removal liberty, and a post-removal invader liberty.
+-- No field asserts retained life, region preservation or a minimax value.
+record GoAttackRule {Point : Set} (Adj : Point → Point → Set)
+  (owner invader : GoCell) (before placed after : Point → GoCell)
+  (hit : Point) : Set where
+  field
+    ownerNotEmpty : owner ≡ emptyCell → ⊥
+    ownerNotInvader : owner ≡ invader → ⊥
+    hitWasEmpty : before hit ≡ emptyCell
+    onePlacement : (q : Point) → (q ≡ hit) ⊎ (placed q ≡ before q)
+    Removed : Point → Set
+    removedOwner : ∀ {q} → Removed q → placed q ≡ owner
+    removedEmpty : ∀ {q} → Removed q → after q ≡ emptyCell
+    removalSplit : (q : Point) → Removed q ⊎ (after q ≡ placed q)
+    removedChainClosed : ∀ {p q} →
+      Removed p → Adj p q → placed q ≡ owner → Removed q
+    removedNoLiberty : ∀ {p q} →
+      Removed p → Adj p q → placed q ≡ emptyCell → ⊥
+    invaderHasLiberty :
+      Σ Point (λ p → GoReach (goColourEdge Adj (λ q → after q ≡ invader)) hit p ×
+        Σ Point (λ q → Adj p q × (after q ≡ emptyCell)))
+
+open GoAttackRule
+
+-- All old owner points survive the placement phase, since the sole
+-- placement is at a point that was empty.
+goOldOwnerPlaced : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit}
+  (rule : GoAttackRule Adj owner invader before placed after hit)
+  (q : Point) → before q ≡ owner → placed q ≡ owner
+goOldOwnerPlaced {before = before} rule q old with onePlacement rule q
+... | inj₁ eq = ⊥-elim (ownerNotEmpty rule
+  (trans (sym old) (trans (cong before eq) (hitWasEmpty rule))))
+... | inj₂ same = trans same old
+
+goRemovedAlongOldPath : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit root target}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  Removed rule root →
+  GoReach (goColourEdge Adj (λ q → before q ≡ owner)) root target →
+  Removed rule target
+goRemovedAlongOldPath rule removed goHere = removed
+goRemovedAlongOldPath rule removed (goExtend {q = q} path (edge , old)) =
+  removedChainClosed rule (goRemovedAlongOldPath rule removed path) edge
+    (goOldOwnerPlaced rule q old)
+
+record GoTwoResidualLiberties {Point : Set} (Adj : Point → Point → Set)
+  (owner : GoCell) (before : Point → GoCell) (root : Point) : Set where
+  field
+    rootOwner : before root ≡ owner
+    a b pa pb : Point
+    distinctLiberties : a ≡ b → ⊥
+    aEmpty : before a ≡ emptyCell
+    bEmpty : before b ≡ emptyCell
+    pathA : GoReach (goColourEdge Adj (λ q → before q ≡ owner)) root pa
+    pathB : GoReach (goColourEdge Adj (λ q → before q ≡ owner)) root pb
+    edgeA : Adj pa a
+    edgeB : Adj pb b
+
+open GoTwoResidualLiberties
+
+-- At most one of the two residual liberties is consumed before capture.
+goUnconsumedLiberty : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit root}
+  (rule : GoAttackRule Adj owner invader before placed after hit)
+  (pair : GoTwoResidualLiberties Adj owner before root) →
+  (placed (a pair) ≡ emptyCell) ⊎ (placed (b pair) ≡ emptyCell)
+goUnconsumedLiberty rule pair with onePlacement rule (a pair)
+... | inj₂ same = inj₁ (trans same (aEmpty pair))
+... | inj₁ first with onePlacement rule (b pair)
+...   | inj₂ same = inj₂ (trans same (bEmpty pair))
+...   | inj₁ second = ⊥-elim (distinctLiberties pair (trans first (sym second)))
+
+goTwoLibertiesExcludeRemoval : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit root}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  GoTwoResidualLiberties Adj owner before root → Removed rule root → ⊥
+goTwoLibertiesExcludeRemoval rule pair removed with goUnconsumedLiberty rule pair
+... | inj₁ ea = removedNoLiberty rule
+  (goRemovedAlongOldPath rule removed (pathA pair)) (edgeA pair) ea
+... | inj₂ eb = removedNoLiberty rule
+  (goRemovedAlongOldPath rule removed (pathB pair)) (edgeB pair) eb
+
+goTwoLibertiesRetainStone : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit root}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  GoTwoResidualLiberties Adj owner before root → after root ≡ owner
+goTwoLibertiesRetainStone {root = root} rule pair with removalSplit rule root
+... | inj₁ removed = ⊥-elim (goTwoLibertiesExcludeRemoval rule pair removed)
+... | inj₂ same = trans same (goOldOwnerPlaced rule root (rootOwner pair))
+
+-- Finite region enumeration: actually construct an empty-coordinate
+-- witness or prove that none of the listed coordinates is empty.
+data GoPointIn {Point : Set} (p : Point) : List Point → Set where
+  goPointHere : ∀ {xs} → GoPointIn p (p ∷ xs)
+  goPointThere : ∀ {x xs} → GoPointIn p xs → GoPointIn p (x ∷ xs)
+
+goBlackNotEmpty : blackCell ≡ emptyCell → ⊥
+goBlackNotEmpty ()
+
+goWhiteNotEmpty : whiteCell ≡ emptyCell → ⊥
+goWhiteNotEmpty ()
+
+goRegionSearchCons : ∀ {Point : Set} (board : Point → GoCell)
+  (p : Point) (ps : List Point) →
+  (board p ≡ emptyCell → ⊥) →
+  ((Σ Point (λ q → GoPointIn q ps × (board q ≡ emptyCell))) ⊎
+    (∀ q → GoPointIn q ps → board q ≡ emptyCell → ⊥)) →
+  (Σ Point (λ q → GoPointIn q (p ∷ ps) × (board q ≡ emptyCell))) ⊎
+  (∀ q → GoPointIn q (p ∷ ps) → board q ≡ emptyCell → ⊥)
+goRegionSearchCons board p ps notEmpty (inj₁ (q , member , empty)) =
+  inj₁ (q , goPointThere member , empty)
+goRegionSearchCons board p ps notEmpty (inj₂ noEmpty) =
+  inj₂ λ where
+    .p goPointHere empty → notEmpty empty
+    q (goPointThere member) empty → noEmpty q member empty
+
+goFindRegionEmpty : ∀ {Point : Set} (board : Point → GoCell)
+  (region : List Point) →
+  (Σ Point (λ q → GoPointIn q region × (board q ≡ emptyCell))) ⊎
+  (∀ q → GoPointIn q region → board q ≡ emptyCell → ⊥)
+goFindRegionEmpty board [] = inj₂ (λ q ())
+goFindRegionEmpty board (p ∷ ps) with board p in eq
+... | emptyCell = inj₁ (p , goPointHere , eq)
+... | blackCell = goRegionSearchCons board p ps
+  (λ empty → goBlackNotEmpty (trans (sym eq) empty)) (goFindRegionEmpty board ps)
+... | whiteCell = goRegionSearchCons board p ps
+  (λ empty → goWhiteNotEmpty (trans (sym eq) empty)) (goFindRegionEmpty board ps)
+
+-- A closed original region retains a residual empty point. If the
+-- placement is elsewhere, its old witness remains empty. If inside,
+-- the invader's mandatory post-capture liberty cannot escape the
+-- surviving owner boundary. The finite scan returns the new witness.
+goRegionResidualStep : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit}
+  (rule : GoAttackRule Adj owner invader before placed after hit)
+  (Retained : Point → Set) (region : List Point) →
+  (∀ q → Retained q → GoTwoResidualLiberties Adj owner before q) →
+  (∀ {p q} → GoPointIn p region → Adj p q →
+    GoPointIn q region ⊎ Retained q) →
+  (Σ Point (λ q → GoPointIn q region × (before q ≡ emptyCell))) →
+  Σ Point (λ q → GoPointIn q region × (after q ≡ emptyCell))
+goRegionResidualStep {Adj = Adj} {owner} {invader} {before} {placed} {after} {hit}
+  rule Retained region pairs closed (old , member , empty)
+  with goFindRegionEmpty after region
+... | inj₁ witness = witness
+... | inj₂ noEmpty = ⊥-elim (impossible (onePlacement rule old))
+  where
+    retained : ∀ q → Retained q → after q ≡ owner
+    retained q r = goTwoLibertiesRetainStone rule (pairs q r)
+
+    edgeClosed : ∀ {p q} → GoPointIn p region →
+      goColourEdge Adj (λ x → after x ≡ invader) p q → GoPointIn q region
+    edgeClosed {q = q} inside (edge , colour) with closed inside edge
+    ... | inj₁ next = next
+    ... | inj₂ wall = ⊥-elim (ownerNotInvader rule (trans (sym (retained q wall)) colour))
+
+    insideImpossible : GoPointIn hit region → ⊥
+    insideImpossible start with invaderHasLiberty rule
+    ... | p , path , q , edge , liberty
+      with closed (goClosedReach {Edge = goColourEdge Adj (λ x → after x ≡ invader)}
+          (λ x → GoPointIn x region) start edgeClosed path) edge
+    ...   | inj₁ inside = noEmpty q inside liberty
+    ...   | inj₂ wall = ownerNotEmpty rule (trans (sym (retained q wall)) liberty)
+
+    impossible : (old ≡ hit) ⊎ (placed old ≡ before old) → ⊥
+    impossible (inj₁ eq) = insideImpossible (subst (λ x → GoPointIn x region) eq member)
+    impossible (inj₂ same) with removalSplit rule old
+    ... | inj₁ removed = noEmpty old member (removedEmpty rule removed)
+    ... | inj₂ unchangedCell = noEmpty old member (trans unchangedCell (trans same empty))
