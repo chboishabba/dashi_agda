@@ -109,3 +109,5 @@ import DASHI.Cognition.Teleodynamics.E8RamifiedFiniteRankExact
 import DASHI.Cognition.Teleodynamics.E8TransportedInnovationScoreExact
 
 import DASHI.Cognition.Teleodynamics.E8RamifiedOrdinarySumExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientPleccativeReadbackExact
