@@ -107,12 +107,12 @@ GRHEPRealMassExact, GRHEPReflectedBudgetExact.
    on [b,B], closedCarrier cumulative identity and critical-line complex
    norm. Original closedHeightZeros sum reindexed and unified in
    actual_narrow_height_budget. Hlow/Hhigh are the existing directed
-   checker expressions. Remaining Lemma30 mathematical-source cut is
-   formal scalar strict comparison Hlow/Hhigh < J(log x,log q) at
-   U=exp(.577 log x)+9.509, including domain split, conductor slope,
-   directed cells and positive polynomial tail, plus actual native
-   kernel elaboration of the whole chain. No new analytic premise or
-   second spectral construction.
+   checker expressions. GRHEPNarrowHeightScalarExact now contains
+   lemma30_scalar and actual_lemma30 with no supplied scalar certificate:
+   exact directed rational cells, conductor slope and positive tail.
+   Generator execution passed 47 compact cells and 9 endpoint checks;
+   whole analytic/Lean chain remains unelaborated. No new analytic
+   premise or second spectral construction.
 
 ### B. Actual shifted count (selected route; BMOR is independent)
 Owners GRHEPShiftedCountExact, GRHEPShiftedWidthMassExact,
@@ -130,8 +130,8 @@ GRHEPNarrowCutoffExact and GRHEPNarrowSpectralExact.
    count rate / t. Endpoint cancellation removes the negative upper
    error; lower boundary charge <=3*.022*(.54(R(A)+3)+2.1).
    The low/high expressions are exactly those of existing directed
-   scalar replay, not a new estimate. Remaining scalar kernelization
-   and formal acceptance as A5; no BMOR numerical or analytical premise.
+   scalar replay, not a new estimate. Scalar proof source now exists;
+   formal acceptance as A5 remains; no BMOR numerical or analytical premise.
    Independent BMOR formalization retained without promotion.
 
 ### C. Actual finite Perron / principal / progression terminal
@@ -143,12 +143,20 @@ GRHEPParityExact and new uniform assembly.
    source-written in GRHEPContourBandMassExact: old reflected mass is
    width 3/2 on original shiftedMass; actual height-sensitive cap plus
    log inequalities imply log(q*(T+1))+.5 uniformly on T-1<=|t|<=T+1,
-   T>=10. No new BMOR premise. Remaining scalar inverse Perron with
-   original half jump, absolutely convergent Dirichlet series on right
-   line and finite integration; actual selected rectangle heights,
-   multiplicities, origin/trivial residues, left vertical decay and
-   symmetric closed cutoff, using the existing original cap. The earlier
-   integrated Perron s(s+1) donor is not the sharp 1/s identity.
+   T>=10. No new BMOR premise. Original sharp scalar Perron Lemma27
+   now source-written in GRHEPPerronKernelExact, including remote-edge
+   elimination, conjugate pairing, strict min bound and half jump.
+   GRHEPPerronMangoldtExact supplies the actual twisted Mangoldt term,
+   summable majorant, finite-interval dominated convergence and the
+   original integer charPsiHalf with its absolutely summable error series.
+   GRHEPFarLeftExact supplies the actual global completed quotient,
+   arch derivative off poles and reflected L'/L via Mathlib
+   digamma_one_sub. Remaining source welds: Lemma28 explicit four-region
+   arithmetic estimate and rational rounding; cotangent comparison
+   and sharp far-left norm / left vertical decay; actual selected
+   rectangle heights, multiplicities, origin/trivial residues and
+   symmetric closed cutoff. Kernel acceptance of all bodies outstanding.
+   Do not substitute the integrated s(s+1) donor for the sharp 1/s kernel.
 2. Attach actual Theorem29 contour and A/B BMOR-free Lemma30 spectral estimate
    to primitive explicit formula with original signs, reflected Laurent
    and parity tails. No supplied new analytic inverse.
@@ -390,3 +398,68 @@ No reason to reopen the BMOR-free Lemma30 scalar design.
 Existing acquisition/native/V3 obligations and receipts unchanged.
 No CI, merge, unconditional GRH, or complete formal/native acceptance.
 Lean/Lake/Agda not available in this environment.
+
+
+### 8 December — actual sharp Perron scalar, Mangoldt and global reflection
+
+Entry 77d7a1cd, original PR #1559 retained. Source-recovered Mathlib
+56a00585:
+- IntervalIntegral/Basic.lean blob 19593e8be9597a78d5679bfc2d13c222abbd74d2,
+  integral_comp_neg, integral_add_adjacent_intervals, integral_ofReal,
+  integral_mono_on;
+- DominatedConvergence.lean blob e384bc77a1bc4f99b7184616b59ab61a3a881364,
+  intervalIntegral.hasSum_integral_of_dominated_convergence;
+- NumberTheory/LSeries/Basic.lean blob 763f9c232e2a0e79d4d1f4bcdacdae0cb8726b7c,
+  literal term/norm/re transport; original twisted Mangoldt summability;
+- Gamma/Digamma.lean blob 7a13afbf72c57f912beea85d5325ca7da3e66ed1,
+  actual digamma_one_sub, NOT a new reflection theorem;
+- DirichletContinuation.lean blob 0d4d390c33b8c9fe14f4b832459bde9a77f5e87e,
+  global LFunction_eq_completed_div_gammaFactor;
+- Gamma/Deligne.lean blob 77839e4b74ae7a0bbd1339b301f42d548dc1b209,
+  GammaR_def and original Gamma factor, LogDeriv.lean
+  08d54d356bcb2fd5e1aa24bde02529f2ec10e4c9.
+Upstream zeta23 GammaSideChi, FullLineChiProof, CountByIntegralChi
+re-read; original authorship and Apache-2.0 attribution preserved.
+No new package, no claim of priority for classical contour formulas.
+
+b34c3140, 7fee900c, abe682bd: actual perron_paired, pointwise
+small-window bounds, original strict min error and separate half
+weight c/T. Uses same normalized vertical integral, finite negative
+height substitution, positive cauchy density arctangent primitive.
+e05a3f7a, 19334c57, 2d9cdc58: actual twisted coefficient and real-x
+finite-height interchange, uniform summable majorant x^c/c times
+actual norm of Dirichlet series term. Integer cutoff literal
+step_hasSum_charPsiHalf, actual_half_error_le to explicit absolutely
+summable errorCap; no supplied scalar Perron or interchange premise.
+ba872d80, 514f4cdb: GRHEPFarLeftExact global original completed
+quotient, off-pole arch derivative and functional-equation identity
+F_chi(s)=-F_inv(1-s)-log(q/pi)
+  -(psi(1-w)+psi(z))/2+pi*cot(pi*w)/2,
+w=(s+parity)/2,z=(1-s+parity)/2. Valid with s.re<0 and w
+not an integer, or nonreal s. Actual nonvanishing and differentiation
+through the original completed actor, not a second character or L-function.
+All are unelaborated proof bodies; no kernel acceptance.
+
+Local check scripts/check_grh_ep_perron_actual.py committed e6a0cd9e,
+blob 564f73062251787791704a625911977d09bfdde7 matches local executed
+bytes. First larger quadrature replay exceeded 90s; no receipt from
+that run. Reduced 35-digit independent replay completed within 15s:
+63 pair, 36 small, 72 large, 18 half, 54 ratio, 46 reflection,
+12 series, 3 finite-interval controls, total 304 positive-margin
+checks. mpmath 1.3.0, SymPy 1.14.0. Primitive characters mod 3 and 5
+including complex character, independently evaluated Hurwitz-zeta
+L derivative; finite N=128 exact prime-power support, elementary
+log(n)n^-c tail, fixed 24-node Gaussian quadrature (not directed).
+No claim of formal, full real-domain numerical, or compiled native
+acceptance from these controls.
+
+Next source cut: explicit Lemma28 four-region sum and rounding;
+use existing ordinary bounds and previous exact constants, with
+sharp right-line Mangoldt cap (the original larger zeta derivative
+majorant is unnecessary for the far region). Cotangent bound for
+nonreal horizontal lines and quarter-integer left edge; sharp
+far-left and full original residue geometry (including origin double
+pole, trivial zeros, left-edge limit, signed omitted multiplicities).
+Then actual primitive estimate, principal Schoenfeld and uniform
+EP3 assembly. Independent native wide/V3 and formal kernel obligations
+unchanged. No CI, merge, unconditional RH/GRH or deployment claim.
