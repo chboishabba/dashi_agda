@@ -731,3 +731,55 @@ resourceReservationAdmission :
 resourceReservationAdmission used pending reserved cap admitted =
   subst (λ n → n N.≤ cap)
     (sym (resourceReservationAssoc used pending reserved)) admitted
+
+
+------------------------------------------------------------------------
+-- Exact action-class contraction: only the set of attained Boolean
+-- child values matters to the existential/universal fold. Multiplicity
+-- and enumeration order are irrelevant if both directions of coverage
+-- are supplied. Coverage is a producer obligation, not a heuristic.
+goAnyTrueWitness : (xs : GL.List Bool) → goAny xs ≡ true → GoSome true xs
+goAnyTrueWitness GL.[] ()
+goAnyTrueWitness (true GL.∷ xs) eq = goSomeHere refl
+goAnyTrueWitness (false GL.∷ xs) eq = goSomeLater (goAnyTrueWitness xs eq)
+
+goAllFalseWitness : (xs : GL.List Bool) → goAll xs ≡ false → GoSome false xs
+goAllFalseWitness GL.[] ()
+goAllFalseWitness (false GL.∷ xs) eq = goSomeHere refl
+goAllFalseWitness (true GL.∷ xs) eq = goSomeLater (goAllFalseWitness xs eq)
+
+goBoolTrueEquiv : (a b : Bool) →
+  (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b
+goBoolTrueEquiv true true f g = refl
+goBoolTrueEquiv false false f g = refl
+goBoolTrueEquiv true false f g with f refl
+... | ()
+goBoolTrueEquiv false true f g with g refl
+... | ()
+
+goBoolFalseEquiv : (a b : Bool) →
+  (a ≡ false → b ≡ false) → (b ≡ false → a ≡ false) → a ≡ b
+goBoolFalseEquiv true true f g = refl
+goBoolFalseEquiv false false f g = refl
+goBoolFalseEquiv true false f g with g refl
+... | ()
+goBoolFalseEquiv false true f g with f refl
+... | ()
+
+goCoveredAny : (full reps : GL.List Bool) →
+  (GoSome true full → GoSome true reps) →
+  (GoSome true reps → GoSome true full) →
+  goAny full ≡ goAny reps
+goCoveredAny full reps forward backward =
+  goBoolTrueEquiv (goAny full) (goAny reps)
+    (λ eq → goSomeTrueSound (forward (goAnyTrueWitness full eq)))
+    (λ eq → goSomeTrueSound (backward (goAnyTrueWitness reps eq)))
+
+goCoveredAll : (full reps : GL.List Bool) →
+  (GoSome false full → GoSome false reps) →
+  (GoSome false reps → GoSome false full) →
+  goAll full ≡ goAll reps
+goCoveredAll full reps forward backward =
+  goBoolFalseEquiv (goAll full) (goAll reps)
+    (λ eq → goSomeFalseSound (forward (goAllFalseWitness full eq)))
+    (λ eq → goSomeFalseSound (backward (goAllFalseWitness reps eq)))
