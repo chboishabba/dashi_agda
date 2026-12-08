@@ -55,3 +55,6 @@ Added firstReachIntroducesChildren, retainedReachPreservesChildren, lastReferenc
 
 ## Controlling whole-system P0
 The [whole-endpoint reverse-solve cut](GameWholeEndpointReverseSolve20261208.md) supersedes earlier outstanding lists. Original Sudoku #88 merged; chess threshold/irreversible epoch/finite closure/geometry/UCI and actual raster/device source advances recorded there. Do not repeat architecture; distinguish source-written, executed finite models and native acceptance.
+
+## Go geometric reverse-solve tranche
+Authoritative cut: [GameWholeEndpointReverseSolve20261208.md](GameWholeEndpointReverseSolve20261208.md). Supersedes earlier Go exterior quotient, protocol, strategic evaluation and variable raster gaps: actual finite-horizon colour-deficit history projection/no-reentry, liberty-clock cut, bidirectional region envelope with full-board fallback, source-written alternating credit and marked-tree proofs, GTP/SGF, DGP1, DGC1/DGG1, DGR2 and exact sparse heat evaluator. Existing named producers reused; native rule correspondence, kernel acceptance, real resource/fence receipts and competitive comparison remain explicit. Independent Go model receipts recorded in controlling cut.
