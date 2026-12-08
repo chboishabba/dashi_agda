@@ -59,6 +59,31 @@ def torus(L,M,w):
         a,b=node(L,2*np.pi*np.array(n)/M,w);d+=a;J+=b
     return d/(L*M)**4,J/(L*M)**4
 
+def direct_reference(L,M,w,ca=8.,c1=3.,c2=9.,casimir=False):
+    """Finite-torus regular direct p^2 and first orientation-source coefficients.
+
+    w is the six-vector of original source weights; all three Casimirs must
+    use the same original Lie metric. A scalar Wilson source uses W'=w;
+    an actual Casimir-energy source uses W'=c1*w and its quartic correction.
+    This reference is not a full finite-node marked determinant or a
+    directed infinite-volume integral.
+    """
+    w=np.asarray(w,float)
+    if w.shape!=(6,) or not np.all(np.isfinite(w)):raise ValueError('six finite orientation weights required')
+    if not np.all(np.isfinite([ca,c1,c2])) or ca<=0 or c1<0 or c2<c1*c1-1e-12:raise ValueError('inconsistent Casimir moments')
+    d,J=torus(L,M,np.ones(6));pref=(ca-6*c1)/24
+    base=pref*d
+    mark=pref*(J@w)*(c1 if casimir else 1.)
+    if casimir:mark-=.25*(c2-c1*c1)*w*d
+    return base,mark
+
+
+def adjacent_direct_reference(L,M,w,**kw):
+    if L<2 or L%2:raise ValueError('adjacent dyadic ratios required')
+    a,b=direct_reference(L,M,w,**kw);c,d=direct_reference(L//2,2*M,w,**kw)
+    return a-c,b-d
+
+
 def main():
     count=0
     for L,M,diag,adj in ((2,2,54247/282240,-54247/1128960),(4,1,150947/752640,-150947/3010560)):
@@ -83,6 +108,16 @@ def main():
             assert np.min(dd)>-1e-11 and abs(dd.sum()-r)<1e-10;count+=1
             assert np.linalg.norm(D,2)<=r/2+1e-10;count+=1
         last=d,J
+    # Adjacent direct trace and marked normalization on the exact side-four torus.
+    w=np.eye(6)[0]
+    base,mark=adjacent_direct_reference(4,1,w)
+    assert abs(base[0]+(5/12)*(15/512))<1e-12;count+=1
+    assert abs(mark[0]+(5/12)*(77/9216))<1e-12;count+=1
+    _,markC=adjacent_direct_reference(4,1,w,casimir=True)
+    assert np.max(abs(markC-3*mark))<1e-12;count+=1
+    _,u=adjacent_direct_reference(4,1,np.ones(6),ca=4,c1=3.5,c2=13.25,casimir=True)
+    assert np.max(abs(u+.25*(15/512)))<1e-12;count+=1
+    print('side-four adjacent SU2 scalar source mark',mark[0], 'Casimir mark',markC[0], 'reducible uniform Casimir mark',u[0],flush=True)
     print(count,'floating checks PASS (finite original additive geometry)',flush=True)
 
 if __name__=='__main__':main()
