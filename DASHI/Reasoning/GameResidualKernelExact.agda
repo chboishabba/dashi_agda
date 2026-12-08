@@ -2073,3 +2073,27 @@ goMarkedCaptureBudget : ∀ {Point : Set} (c : GoColour)
   goMarkCount marked points ≤ goTurnBudget c mover h
 goMarkedCaptureBudget c marked initial final points old new run =
   goCaptureRequiresLibertyBudget (goBuildCaptureMask c marked initial final points old new) run
+
+
+------------------------------------------------------------------------
+-- DCP1 uses signed scores; encode by a common nonnegative offset within
+-- the admitted bounded score range. These exact arithmetic laws pay the
+-- threshold and min/max transport, independently of any chosen offset.
+offsetThreshold : (k t x : Nat) →
+  atLeast (k + t) (k + x) ≡ atLeast t x
+offsetThreshold zero t x = refl
+offsetThreshold (suc k) t x = offsetThreshold k t x
+
+offsetMax : (k x y : Nat) →
+  k + (x N.⊔ y) ≡ (k + x) N.⊔ (k + y)
+offsetMax zero x y = refl
+offsetMax (suc k) x y = cong suc (offsetMax k x y)
+
+offsetMin : (k x y : Nat) →
+  k + (x N.⊓ y) ≡ (k + x) N.⊓ (k + y)
+offsetMin zero x y = refl
+offsetMin (suc k) x y = cong suc (offsetMin k x y)
+
+-- The finite wire receiver checks an exact root and every outgoing edge
+-- of every reached member. Its negative result uses the earlier
+-- closedComponentExcludesMate theorem, with no new inverse assumption.
