@@ -19,5 +19,6 @@ function cycleCampaign(K,A,S,E){
   rows.push({k,t,n,F,plant:String(plant),exchange:z,fibre:{status:a.status,work:a.work},signed:{status:b.status,work:b.work},watched:{status:w.status,work:w.work},modular:{status:s.status,work:s.work}})
  }return {points,rows}
 }
-module.exports={cycleFamily,cycleCampaign};
-if(require.main===module)console.log(JSON.stringify(cycleCampaign(...["check_pnp_mixed_source_certificate_20261129.js","check_pnp_conservation_fibre_walk_20261208.js","check_pnp_signed_one_conservation_20261208.js","check_pnp_overlapping_matching_exchange_20261208.js"].map(n=>require('./'+n))),null,2));
+function forcedCycleCampaign(K,E){let rows=[];for(let k of [4,8,16,32,64,96,128,192,256])for(let t=0;t<3;t++){let {n,F,plant}=cycleFamily(k,129987+100*k+t),Q=K.productiveSource(n,F,0n,new K.Work(100000000)),z=E.exchange(K,n,Q,1000000,{sourceOrder:true,audit:true});if(z.status!=="WITNESS"||BigInt(z.witness)!==plant||z.stats.cycles!==1||z.stats.changed!==2*k)throw Error("long cycle");rows.push({k,t,n,result:z})}return {rows}}
+module.exports={cycleFamily,cycleCampaign,forcedCycleCampaign};
+if(require.main===module)console.log(JSON.stringify((process.argv.includes('--source-order')?((K,A,S,E)=>forcedCycleCampaign(K,E)):cycleCampaign)(...["check_pnp_mixed_source_certificate_20261129.js","check_pnp_conservation_fibre_walk_20261208.js","check_pnp_signed_one_conservation_20261208.js","check_pnp_overlapping_matching_exchange_20261208.js"].map(n=>require('./'+n))),null,2));
