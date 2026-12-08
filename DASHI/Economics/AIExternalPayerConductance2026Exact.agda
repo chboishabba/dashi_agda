@@ -70,3 +70,110 @@ lowIndependentRevenueDoesNotAutoEraseSocialValue ()
 
 entanglementCalibration : Capital.EntanglementCoordinates
 entanglementCalibration = Capital.candidateOctober2026Entanglement
+
+------------------------------------------------------------------------
+-- Quantitative cut receiver. The ultimate financing origin must be supplied
+-- by an independently verified lot lineage, not inferred from legal payer.
+-- Unknown origin remains unresolved, never counted as terminal cash.
+------------------------------------------------------------------------
+data CashOrigin : Set where
+  terminalCustomerCash supplierRecycledCash debtDrawCash unresolvedCash : CashOrigin
+
+record CashLot : Set where
+  constructor cash-lot
+  field
+    amount : Nat
+    origin : CashOrigin
+
+open CashLot public
+
+grossCash : List CashLot → Nat
+grossCash [] = zero
+grossCash (lot ∷ lots) = amount lot + grossCash lots
+
+terminalCash : List CashLot → Nat
+terminalCash [] = zero
+terminalCash (cash-lot n terminalCustomerCash ∷ lots) = n + terminalCash lots
+terminalCash (cash-lot n supplierRecycledCash ∷ lots) = terminalCash lots
+terminalCash (cash-lot n debtDrawCash ∷ lots) = terminalCash lots
+terminalCash (cash-lot n unresolvedCash ∷ lots) = terminalCash lots
+
+unvalidatedCash : List CashLot → Nat
+unvalidatedCash [] = zero
+unvalidatedCash (cash-lot n terminalCustomerCash ∷ lots) = unvalidatedCash lots
+unvalidatedCash (cash-lot n supplierRecycledCash ∷ lots) = n + unvalidatedCash lots
+unvalidatedCash (cash-lot n debtDrawCash ∷ lots) = n + unvalidatedCash lots
+unvalidatedCash (cash-lot n unresolvedCash ∷ lots) = n + unvalidatedCash lots
+
+frontSwap : (a b c : Nat) → a + (b + c) ≡ b + (a + c)
+frontSwap a b c =
+  trans (sym (+-assoc a b c))
+    (trans (cong (λ x → x + c) (+-comm a b)) (+-assoc b a c))
+
+-- Exact exhaustive accounting split, not a claim that all unvalidated cash
+-- is fraudulent, or that terminal receipts are net profit.
+grossCashPartition : (lots : List CashLot) →
+  grossCash lots ≡ terminalCash lots + unvalidatedCash lots
+grossCashPartition [] = refl
+grossCashPartition (cash-lot n terminalCustomerCash ∷ lots) =
+  trans (cong (λ x → n + x) (grossCashPartition lots))
+    (sym (+-assoc n (terminalCash lots) (unvalidatedCash lots)))
+grossCashPartition (cash-lot n supplierRecycledCash ∷ lots) =
+  trans (cong (λ x → n + x) (grossCashPartition lots))
+    (frontSwap n (terminalCash lots) (unvalidatedCash lots))
+grossCashPartition (cash-lot n debtDrawCash ∷ lots) =
+  trans (cong (λ x → n + x) (grossCashPartition lots))
+    (frontSwap n (terminalCash lots) (unvalidatedCash lots))
+grossCashPartition (cash-lot n unresolvedCash ∷ lots) =
+  trans (cong (λ x → n + x) (grossCashPartition lots))
+    (frontSwap n (terminalCash lots) (unvalidatedCash lots))
+
+-- Origin-preserving split, needed when one cash receipt is allocated across
+-- multiple downstream obligations. Does not create a second cash lot.
+splitLot : (a b : Nat) → CashOrigin → List CashLot
+splitLot a b o = cash-lot a o ∷ cash-lot b o ∷ []
+
+splitGross : (a b : Nat) (o : CashOrigin) →
+  grossCash (splitLot a b o) ≡ a + b
+splitGross a b o = cong (λ x → a + x) (+-identityʳ b)
+
+splitTerminal : (a b : Nat) (o : CashOrigin) →
+  terminalCash (splitLot a b o) ≡
+  terminalCash (cash-lot (a + b) o ∷ [])
+splitTerminal a b terminalCustomerCash =
+  trans (cong (λ x → a + x) (+-identityʳ b)) (sym (+-identityʳ (a + b)))
+splitTerminal a b supplierRecycledCash = refl
+splitTerminal a b debtDrawCash = refl
+splitTerminal a b unresolvedCash = refl
+
+-- Existing direct payer receipt does not by itself identify origin.
+-- Admit only the terminal-tagged lot plus disjointness of the declared
+-- external and internal payer partitions; upstream lineage remains an
+-- independently supplied predicate with its actual witness.
+record OriginValidatedExternalReceipt
+  (sys : Flow.EconomicFlowSystem)
+  (partition : Flow.TerminalPayerPartition sys)
+  (seller payer : Flow.Entity sys)
+  (lot : CashLot)
+  (LineageValidated : CashLot → Set) : Set where
+  field
+    directReceipt : Flow.ExternalCashReceipt sys partition seller payer
+    notInternal : Flow.InternalEcosystemPayer partition payer → ⊥
+    terminalOrigin : origin lot ≡ terminalCustomerCash
+    lineage : LineageValidated lot
+
+externalOriginReceiptCounts :
+  ∀ {sys partition seller payer lot L} →
+  OriginValidatedExternalReceipt sys partition seller payer lot L →
+  terminalCash (lot ∷ []) ≡ amount lot
+externalOriginReceiptCounts {lot = cash-lot n terminalCustomerCash} receipt =
+  +-identityʳ n
+externalOriginReceiptCounts {lot = cash-lot n supplierRecycledCash} receipt
+  with OriginValidatedExternalReceipt.terminalOrigin receipt
+... | ()
+externalOriginReceiptCounts {lot = cash-lot n debtDrawCash} receipt
+  with OriginValidatedExternalReceipt.terminalOrigin receipt
+... | ()
+externalOriginReceiptCounts {lot = cash-lot n unresolvedCash} receipt
+  with OriginValidatedExternalReceipt.terminalOrigin receipt
+... | ()
