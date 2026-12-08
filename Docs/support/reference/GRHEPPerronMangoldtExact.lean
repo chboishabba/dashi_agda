@@ -428,5 +428,246 @@ theorem far_error_original_line {q : ℕ} (χ : DirichletCharacter ℂ q)
 
 #print axioms far_error_original_line
 
+
+-- The literal integer cutoff has five mutually exclusive pieces:
+-- far, diagonal, central off-diagonal, upper shoulder, lower shoulder.
+-- Keep the original EP endpoints; no enlargement or shifted cutoff.
+def centralRegion (x n : ℕ) : Prop :=
+  ¬farRegion x n ∧ n≠x ∧
+    (x:ℝ)-Real.sqrt x/5 < (n:ℝ) ∧ (n:ℝ)<(x:ℝ)+Real.sqrt x/4
+
+def upperRegion (x n : ℕ) : Prop :=
+  ¬farRegion x n ∧ (x:ℝ)+Real.sqrt x/4 ≤ (n:ℝ)
+
+def lowerRegion (x n : ℕ) : Prop :=
+  ¬farRegion x n ∧ (n:ℝ) ≤ (x:ℝ)-Real.sqrt x/5
+
+noncomputable instance (x n : ℕ) : Decidable (centralRegion x n) :=
+  Classical.propDecidable _
+noncomputable instance (x n : ℕ) : Decidable (upperRegion x n) :=
+  Classical.propDecidable _
+noncomputable instance (x n : ℕ) : Decidable (lowerRegion x n) :=
+  Classical.propDecidable _
+
+theorem diagonal_not_far {x : ℕ} (hx : 0<x) : ¬farRegion x x := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  intro h
+  rcases h with h | h <;> linarith
+
+theorem region_partition {x : ℕ} (hx : 0<x) (n : ℕ) :
+    (if farRegion x n then (1:ℕ) else 0) +
+    (if n=x then 1 else 0) +
+    (if centralRegion x n then 1 else 0) +
+    (if upperRegion x n then 1 else 0) +
+    (if lowerRegion x n then 1 else 0) = 1 := by
+  classical
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hs := Real.sqrt_pos.2 hxR
+  by_cases hf : farRegion x n
+  · have hne : n≠x := by
+      intro h; subst n
+      exact diagonal_not_far hx hf
+    simp [hf,hne,centralRegion,upperRegion,lowerRegion]
+  by_cases hd : n=x
+  · subst n
+    have hu : ¬(x:ℝ)+Real.sqrt x/4 ≤ (x:ℝ) := by linarith
+    have hl : ¬(x:ℝ) ≤ (x:ℝ)-Real.sqrt x/5 := by linarith
+    simp [hf,centralRegion,upperRegion,lowerRegion,hu,hl]
+  by_cases hu : (x:ℝ)+Real.sqrt x/4 ≤ (n:ℝ)
+  · have hl : ¬(n:ℝ) ≤ (x:ℝ)-Real.sqrt x/5 := by linarith
+    simp [hf,hd,centralRegion,upperRegion,lowerRegion,hu,hl,not_lt.mpr hu]
+  by_cases hl : (n:ℝ) ≤ (x:ℝ)-Real.sqrt x/5
+  · simp [hf,hd,centralRegion,upperRegion,lowerRegion,hu,hl,not_lt.mpr hl]
+  · simp [hf,hd,centralRegion,upperRegion,lowerRegion,hu,hl,
+      lt_of_not_ge hu,lt_of_not_ge hl]
+
+theorem coeff_norm_le_log {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) :
+    ‖coeff χ n‖ ≤ Real.log (n:ℝ) := by
+  rw [coeff,norm_mul,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
+  calc
+    _ ≤ 1*Λ n := mul_le_mul_of_nonneg_right
+      (DirichletCharacter.norm_le_one χ (n:ZMod q))
+      ArithmeticFunction.vonMangoldt_nonneg
+    _ ≤ _ := by simpa using (ArithmeticFunction.vonMangoldt_le_log (n:=n))
+
+-- Convert the original exponential address without losing the x/n base.
+theorem error_off_diagonal {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x n : ℕ} (hx : 0<x) (hn : 0<n) (hne : n≠x) (c T : ℝ) :
+    errorCap χ x c T n =
+      ‖coeff χ n‖*((x:ℝ)/(n:ℝ))^c*
+        min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|)) := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hnR : (0:ℝ)<n := by exact_mod_cast hn
+  rw [errorCap,if_neg hn.ne',if_neg hne,
+    Real.rpow_def_of_pos (div_pos hxR hnR)]
+
+-- Two directions of the same elementary logarithmic tangent bound.
+theorem upper_log_distance {x n : ℝ} (hx : 0<x) (hn : x<n) :
+    (n-x)/n ≤ |Real.log (x/n)| := by
+  have hn0 : 0<n := hx.trans hn
+  have h := Real.log_le_sub_one_of_pos (div_pos hx hn0)
+  have he : (n-x)/n=1-x/n := by ring
+  rw [he]
+  exact (show 1-x/n ≤ -Real.log (x/n) by linarith).trans (neg_le_abs _)
+
+theorem lower_log_distance {x n : ℝ} (hn : 0<n) (hx : n<x) :
+    (x-n)/x ≤ |Real.log (x/n)| := by
+  have hx0 : 0<x := hn.trans hx
+  have h := Real.one_sub_inv_le_log_of_pos (div_pos hx0 hn)
+  rw [inv_div] at h
+  have he : (x-n)/x=1-n/x := by ring
+  rw [he]
+  exact h.trans (le_abs_self _)
+
+private theorem reciprocal_min_le {T d l : ℝ} (hT : 0<T)
+    (hd : 0<d) (h : d≤l) :
+    min 1 (1/(T*l)) ≤ 1/(T*d) :=
+  (min_le_right _ _).trans (div_le_div_of_nonneg_left (by norm_num)
+    (mul_pos hT hd) (mul_le_mul_of_nonneg_left h hT.le))
+
+theorem upper_error_point {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x n : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1≤c) (hT : 0<T)
+    (hr : upperRegion x n) :
+    errorCap χ x c T n ≤
+      (x:ℝ)*Real.log (5*(x:ℝ)/4)/(T*((n:ℝ)-(x:ℝ))) := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hs := Real.sqrt_pos.2 hxR
+  have hxn : (x:ℝ)<n := by have h := hr.2; linarith
+  have hnR : (0:ℝ)<n := hxR.trans hxn
+  have hn : 0<n := by exact_mod_cast hnR
+  have hne : n≠x := by intro h; subst n; exact (lt_irrefl _ hxn)
+  have hfar : (n:ℝ)<5*(x:ℝ)/4 := by
+    exact lt_of_not_ge (fun h => hr.1 (Or.inr h))
+  have hlog := Real.log_le_log hnR hfar.le
+  have hcoef := (coeff_norm_le_log χ n).trans hlog
+  have hbase : (x:ℝ)/(n:ℝ)≤1 := (div_le_one hnR).2 hxn.le
+  have hp := Real.rpow_le_self_of_le_one (div_nonneg hxR.le hnR.le) hbase hc
+  have hgap : 0<(n:ℝ)-(x:ℝ) := sub_pos.mpr hxn
+  have hmin := reciprocal_min_le hT (div_pos hgap hnR)
+    (upper_log_distance hxR hxn)
+  have hmin0 : 0≤min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|)) := by positivity
+  rw [error_off_diagonal χ hx hn hne]
+  calc
+    _ ≤ (Real.log (5*(x:ℝ)/4)*((x:ℝ)/(n:ℝ)))*
+          min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|)) := by
+      apply mul_le_mul_of_nonneg_right _ hmin0
+      exact mul_le_mul hcoef hp (by positivity) ((norm_nonneg _).trans hcoef)
+    _ ≤ (Real.log (5*(x:ℝ)/4)*((x:ℝ)/(n:ℝ)))*
+          (1/(T*(((n:ℝ)-(x:ℝ))/(n:ℝ)))) :=
+      mul_le_mul_of_nonneg_left hmin (mul_nonneg ((norm_nonneg _).trans hcoef) (by positivity))
+    _ = _ := by field_simp [hnR.ne',hT.ne',hgap.ne'] <;> ring
+
+theorem lower_error_point {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x n : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1≤c) (hT : 0<T)
+    (hr : lowerRegion x n) :
+    errorCap χ x c T n ≤
+      (5/4:ℝ)^c*(x:ℝ)*Real.log (x:ℝ)/(T*((x:ℝ)-(n:ℝ))) := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hs := Real.sqrt_pos.2 hxR
+  have hnx : (n:ℝ)<x := by have h := hr.2; linarith
+  have hfar : 4*(x:ℝ)/5 < (n:ℝ) := lt_of_not_ge (fun h => hr.1 (Or.inl h))
+  have hnR : (0:ℝ)<n := by linarith
+  have hn : 0<n := by exact_mod_cast hnR
+  have hne : n≠x := by intro h; subst n; exact (lt_irrefl _ hnx)
+  have hcoef := (coeff_norm_le_log χ n).trans (Real.log_le_log hnR hnx.le)
+  have hbase : (x:ℝ)/(n:ℝ)≤5/4 := (div_le_iff₀ hnR).2 (by linarith)
+  have hp := Real.rpow_le_rpow (div_nonneg hxR.le hnR.le) hbase (by linarith : 0≤c)
+  have hgap : 0<(x:ℝ)-(n:ℝ) := sub_pos.mpr hnx
+  have hmin := reciprocal_min_le hT (div_pos hgap hxR)
+    (lower_log_distance hnR hnx)
+  have hmin0 : 0≤min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|)) := by positivity
+  rw [error_off_diagonal χ hx hn hne]
+  calc
+    _ ≤ (Real.log (x:ℝ)*(5/4:ℝ)^c)*
+          min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|)) := by
+      apply mul_le_mul_of_nonneg_right _ hmin0
+      exact mul_le_mul hcoef hp (by positivity) ((norm_nonneg _).trans hcoef)
+    _ ≤ (Real.log (x:ℝ)*(5/4:ℝ)^c)*
+          (1/(T*(((x:ℝ)-(n:ℝ))/(x:ℝ)))) :=
+      mul_le_mul_of_nonneg_left hmin (mul_nonneg ((norm_nonneg _).trans hcoef) (by positivity))
+    _ = _ := by field_simp [hxR.ne',hT.ne',hgap.ne'] <;> ring
+
+theorem central_error_point {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x n : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1≤c)
+    (hr : centralRegion x n) :
+    errorCap χ x c T n ≤
+      Real.log ((x:ℝ)+Real.sqrt x/4)*
+        ((x:ℝ)/((x:ℝ)-Real.sqrt x/5))^c := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hx1 : (1:ℝ)≤x := by exact_mod_cast hx
+  have hsq := Real.sq_sqrt hxR.le
+  have hs := Real.sqrt_nonneg (x:ℝ)
+  have hsx : Real.sqrt x≤(x:ℝ) := by nlinarith
+  have hd : 0<(x:ℝ)-Real.sqrt x/5 := by linarith
+  have hnR : (0:ℝ)<n := hd.trans hr.2.2.1
+  have hn : 0<n := by exact_mod_cast hnR
+  have hcoef := (coeff_norm_le_log χ n).trans
+    (Real.log_le_log hnR hr.2.2.2.le)
+  have hp : ((x:ℝ)/(n:ℝ))^c ≤ ((x:ℝ)/((x:ℝ)-Real.sqrt x/5))^c :=
+    Real.rpow_le_rpow (by positivity)
+      (div_le_div_of_nonneg_left hxR.le hd hr.2.2.1.le) (by linarith)
+  have hA : 0≤Real.log ((x:ℝ)+Real.sqrt x/4) := (norm_nonneg _).trans hcoef
+  rw [error_off_diagonal χ hx hn hr.2.1]
+  calc
+    _ ≤ ‖coeff χ n‖*((x:ℝ)/(n:ℝ))^c*1 :=
+      mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)
+    _ ≤ _ := by
+      rw [mul_one]
+      exact mul_le_mul hcoef hp (by positivity) hA
+
+theorem diagonal_error_original_line {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 2≤x) {T : ℝ} (hT : 0<T) :
+    errorCap χ x (1+1/Real.log x) T x ≤ (Real.log x+1)/T := by
+  have hx0 : x≠0 := by omega
+  have hxR : (1:ℝ)<x := by exact_mod_cast (show 1<x by omega)
+  have hl : 0<Real.log (x:ℝ) := Real.log_pos hxR
+  rw [errorCap,if_neg hx0,if_pos rfl]
+  calc
+    _ ≤ Real.log (x:ℝ)*((1+1/Real.log (x:ℝ))/T) :=
+      mul_le_mul_of_nonneg_right (coeff_norm_le_log χ x) (by positivity)
+    _ = _ := by field_simp [hl.ne',hT.ne'] <;> ring
+
+-- Discrete harmonic telescope for the actual integer shoulder distances.
+-- Sum 1/(m+j+1) <= log((m+N)/m), m>0. The first included
+-- reciprocal is treated separately, as in the original EP proof.
+theorem harmonic_tail_log (m N : ℕ) (hm : 0<m) :
+    (∑ j ∈ Finset.range N, 1/((m:ℝ)+j+1)) ≤
+      Real.log ((m:ℝ)+N)-Real.log (m:ℝ) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_range_succ]
+    have hmR : (0:ℝ)<m := by exact_mod_cast hm
+    let u : ℝ := (m:ℝ)+N
+    have hu : 0<u := by dsimp [u]; positivity
+    have h := Real.one_sub_inv_le_log_of_pos (div_pos (show 0<u+1 by linarith) hu)
+    rw [inv_div,Real.log_div (by linarith : u+1≠0) hu.ne'] at h
+    have he : 1-u/(u+1)=1/(u+1) := by
+      field_simp [show u+1≠0 by linarith] <;> ring
+    rw [he] at h
+    push_cast
+    change (∑ j ∈ Finset.range N, 1/((m:ℝ)+j+1))+1/(u+1) ≤
+      Real.log (u+1)-Real.log (m:ℝ)
+    change (∑ j ∈ Finset.range N, 1/((m:ℝ)+j+1))≤
+      Real.log u-Real.log (m:ℝ) at ih
+    linarith
+
+theorem harmonic_block_log (m N : ℕ) (hm : 0<m) :
+    (∑ j ∈ Finset.range (N+1), 1/((m:ℝ)+j)) ≤
+      1/(m:ℝ)+Real.log ((m:ℝ)+N)-Real.log (m:ℝ) := by
+  rw [Finset.sum_range_succ']
+  simp only [Nat.cast_zero,add_zero,Nat.cast_succ]
+  have h := harmonic_tail_log m N hm
+  simp only [add_assoc] at h ⊢
+  linarith
+
+#print axioms region_partition
+#print axioms upper_error_point
+#print axioms lower_error_point
+#print axioms central_error_point
+#print axioms diagonal_error_original_line
+#print axioms harmonic_block_log
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
