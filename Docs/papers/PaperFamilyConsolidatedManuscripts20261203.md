@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 8 December — portfolio pass 44 (current)
+## 8 December — portfolio pass 45 (current)
+
+P.408-only freeze retained: actual retained-pair high-action collar contribution vanishes conditionally; low-action coherent remainder open. Reverse productive envelope §127 on canonical Paper11 #1548, actual GRH raw budget and corrected contour, RTX resource comparator and material seam/scan attached to consumers. [Current roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
+
+## 8 December — portfolio pass 44
 
 Paper 3: one physical mathematical programme, sole active P.408 fixed-smear common-rate decrement. Latest direct P.408 first-shell whole-word error is source-written at f5616193, conditional on inherited halo/word admission. Existing architecture frozen; P.410 and all other stronger intermediates optional, not active separate targets. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). New material inverse source attached to Paper8/TOE. Canonical Paper11 unchanged. No terminal promotion.
 
