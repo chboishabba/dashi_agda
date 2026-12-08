@@ -6,7 +6,7 @@
 static uint64_t oracle_ct(unsigned n,uint64_t *memo){if(n<2)return 0;if(memo[n])return memo[n];uint64_t c=(uint64_t)n*(2*n-1);for(unsigned a=2;a<n;++a)if(n%a==0){unsigned b=n/a;uint64_t v=b*oracle_ct(a,memo)+a*oracle_ct(b,memo)+n;if(v<c)c=v;}return memo[n]=c;}
 static uint64_t check_row(const jp_plan *p,unsigned n,uint64_t *memo,unsigned *rader,unsigned *blue){if(n<2)return 0;jp_row r=p->rows[n];uint64_t c;
  if(r.kind==JP_DIRECT)c=(uint64_t)n*(2*n-1);
- else if(r.kind==JP_CT){assert(r.split>1&&r.split<n&&n%r.split==0);unsigned a=r.split,b=n/a;c=b*check_row(p,a,memo,rader,blue)+a*check_row(p,b,memo,rader,blue)+n;}
+ else if(r.kind==JP_CT){assert(r.split>1&&r.split<n&&n%r.split==0);unsigned a=r.split,b=n/a;c=b*check_row(p,a,memo,rader,blue)+a*check_row(p,b,memo,rader,blue)+(jp_gcd(a,b)==1?0:n);}
  else{unsigned req,m;assert(jp_requirement(n,r.kind,&req,&m)&&p->order%req==0);c=3*oracle_ct(m,memo)+2*m+(r.kind==JP_RADER?2*(n-1):2*n);if(r.kind==JP_RADER)++*rader;else ++*blue;}
  assert(c==r.cost);return c;}
 int main(void){uint64_t ct[JP_M+1],memo[JP_M+1]={0};jp_ct_cost(ct);for(unsigned n=1;n<=JP_M;++n)assert(ct[n]==oracle_ct(n,memo));
