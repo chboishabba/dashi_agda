@@ -38,12 +38,19 @@ inline void source(const T::State& s){
     }
     std::cout<<']';
 }
+inline void epochFields(const L::EpochHistory& e){
+    std::cout<<"\"current_generation\":\""<<e.current<<"\",\"next_generation\":\""<<e.next<<"\",\"suspended_generations\":[";
+    for(std::size_t i=0;i<e.suspended.size();++i){
+        if(i)std::cout<<',';std::cout<<'\"'<<e.suspended[i]<<'\"';
+    }
+    std::cout<<']';
+}
 inline void report(const Session& s,std::size_t old,bool complete){
     std::cout<<"{\"source_steps\":"<<s.records().size()<<",\"microclock\":\""<<s.clock()
       <<"\",\"segments\":"<<s.segments()<<",\"added\":"<<s.records().size()-old
       <<",\"budget_complete\":"<<(complete?"true":"false")<<",\"packing\":\""
       <<(s.layout().packing==L::Packing::dense?"dense":"padded")<<"\",";
-    source(s.observed());std::cout<<"}\n";
+    source(s.observed());if(s.layout().epochs){std::cout<<',';epochFields(s.epochs());}std::cout<<"}\n";
 }
 inline W::Bytes sourceFile(const std::filesystem::path& path){
     std::ifstream in(path,std::ios::binary);require(bool(in),"source wire open");
@@ -55,9 +62,14 @@ inline int run(int argc,char** argv){
     std::string_view cmd(argv[1]);std::filesystem::path path(argv[3]),tmp(path.string()+".tmp."+std::to_string(::getpid()));
     if(cmd=="init"){
         require((argc==5||argc==6)&&!std::filesystem::exists(path),"fresh widecfg init");
-        auto packing=L::Packing::dense;
-        if(argc==6){require(std::string_view(argv[5])=="padded","packing policy");packing=L::Packing::padded;}
-        Session h(sourceFile(argv[4]),packing);h.publish(path,tmp);report(h,0,true);return 0;
+        auto packing=L::Packing::dense;bool epochs=false;
+        if(argc==6){
+            const std::string_view policy(argv[5]);
+            require(policy=="padded"||policy=="epochs"||policy=="padded-epochs","packing policy");
+            if(policy=="padded"||policy=="padded-epochs")packing=L::Packing::padded;
+            epochs=policy=="epochs"||policy=="padded-epochs";
+        }
+        Session h(sourceFile(argv[4]),packing,epochs);h.publish(path,tmp);report(h,0,true);return 0;
     }
     require(cmd=="resume"||cmd=="verify"||cmd=="point"||cmd=="source-point","widecfg command");
     require(argc==(cmd=="verify"?4:5)||(cmd=="resume"&&argc==6),"widecfg argument count");
@@ -75,7 +87,9 @@ inline int run(int argc,char** argv){
     }
     if(cmd=="source-point"){
         auto k=parseSmall(argv[4]);auto s=h.sourcePoint(k);require(bool(s),"source point outside prefix");
-        std::cout<<"{\"source_steps\":"<<k<<',';source(*s);std::cout<<"}\n";return 0;
+        std::cout<<"{\"source_steps\":"<<k<<',';source(*s);
+        if(h.layout().epochs){auto e=h.epochPoint(k);require(bool(e),"epoch point");std::cout<<',';epochFields(*e);}
+        std::cout<<"}\n";return 0;
     }
     const auto old=h.records().size();bool complete=true;
     if(cmd=="resume"){
