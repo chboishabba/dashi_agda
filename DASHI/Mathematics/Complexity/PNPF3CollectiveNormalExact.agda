@@ -1290,3 +1290,136 @@ module ColourBoundaryOrbit where
     (λ p → backward
       (subst (R (act a b tri-low)) (sym hy)
         (subst (λ t → R t y) (sym hx) p)))
+
+
+-- §111: the actual five three-leg colour orbits, with constructive transport.
+module PantsColourOrbit where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+  open import Data.Product using (Σ; _×_; _,_)
+  open import Relation.Binary.PropositionalEquality using (subst)
+  open ColourBoundaryOrbit using (act; same)
+
+  data Pattern : Set where
+    allSame firstPair outerPair lastPair rainbow : Pattern
+
+  second : Pattern → TriTruth
+  second allSame = tri-low
+  second firstPair = tri-low
+  second outerPair = tri-mid
+  second lastPair = tri-mid
+  second rainbow = tri-mid
+
+  third : Pattern → TriTruth
+  third allSame = tri-low
+  third firstPair = tri-mid
+  third outerPair = tri-low
+  third lastPair = tri-mid
+  third rainbow = tri-high
+
+  patternOf : TriTruth → TriTruth → TriTruth → Pattern
+  patternOf tri-low tri-low tri-low = allSame
+  patternOf tri-low tri-low tri-mid = firstPair
+  patternOf tri-low tri-low tri-high = firstPair
+  patternOf tri-low tri-mid tri-low = outerPair
+  patternOf tri-low tri-mid tri-mid = lastPair
+  patternOf tri-low tri-mid tri-high = rainbow
+  patternOf tri-low tri-high tri-low = outerPair
+  patternOf tri-low tri-high tri-mid = rainbow
+  patternOf tri-low tri-high tri-high = lastPair
+  patternOf tri-mid tri-low tri-low = lastPair
+  patternOf tri-mid tri-low tri-mid = outerPair
+  patternOf tri-mid tri-low tri-high = rainbow
+  patternOf tri-mid tri-mid tri-low = firstPair
+  patternOf tri-mid tri-mid tri-mid = allSame
+  patternOf tri-mid tri-mid tri-high = firstPair
+  patternOf tri-mid tri-high tri-low = rainbow
+  patternOf tri-mid tri-high tri-mid = outerPair
+  patternOf tri-mid tri-high tri-high = lastPair
+  patternOf tri-high tri-low tri-low = lastPair
+  patternOf tri-high tri-low tri-mid = rainbow
+  patternOf tri-high tri-low tri-high = outerPair
+  patternOf tri-high tri-mid tri-low = rainbow
+  patternOf tri-high tri-mid tri-mid = lastPair
+  patternOf tri-high tri-mid tri-high = outerPair
+  patternOf tri-high tri-high tri-low = firstPair
+  patternOf tri-high tri-high tri-mid = firstPair
+  patternOf tri-high tri-high tri-high = allSame
+
+  record Section (x y z : TriTruth) : Set where
+    constructor section
+    field
+      scale offset : TriTruth
+      nonzero : scale ≡ tri-low → ⊥
+      firstLaw : act scale offset tri-low ≡ x
+      secondLaw : act scale offset (second (patternOf x y z)) ≡ y
+      thirdLaw : act scale offset (third (patternOf x y z)) ≡ z
+
+  normalize : (x y z : TriTruth) → Section x y z
+  normalize tri-low tri-low tri-low = section tri-mid tri-low (λ ()) refl refl refl
+  normalize tri-low tri-low tri-mid = section tri-mid tri-low (λ ()) refl refl refl
+  normalize tri-low tri-low tri-high = section tri-high tri-low (λ ()) refl refl refl
+  normalize tri-low tri-mid tri-low = section tri-mid tri-low (λ ()) refl refl refl
+  normalize tri-low tri-mid tri-mid = section tri-mid tri-low (λ ()) refl refl refl
+  normalize tri-low tri-mid tri-high = section tri-mid tri-low (λ ()) refl refl refl
+  normalize tri-low tri-high tri-low = section tri-high tri-low (λ ()) refl refl refl
+  normalize tri-low tri-high tri-mid = section tri-high tri-low (λ ()) refl refl refl
+  normalize tri-low tri-high tri-high = section tri-high tri-low (λ ()) refl refl refl
+  normalize tri-mid tri-low tri-low = section tri-high tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-low tri-mid = section tri-high tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-low tri-high = section tri-high tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-mid tri-low = section tri-high tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-mid tri-mid = section tri-mid tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-mid tri-high = section tri-mid tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-high tri-low = section tri-mid tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-high tri-mid = section tri-mid tri-mid (λ ()) refl refl refl
+  normalize tri-mid tri-high tri-high = section tri-mid tri-mid (λ ()) refl refl refl
+  normalize tri-high tri-low tri-low = section tri-mid tri-high (λ ()) refl refl refl
+  normalize tri-high tri-low tri-mid = section tri-mid tri-high (λ ()) refl refl refl
+  normalize tri-high tri-low tri-high = section tri-mid tri-high (λ ()) refl refl refl
+  normalize tri-high tri-mid tri-low = section tri-high tri-high (λ ()) refl refl refl
+  normalize tri-high tri-mid tri-mid = section tri-high tri-high (λ ()) refl refl refl
+  normalize tri-high tri-mid tri-high = section tri-high tri-high (λ ()) refl refl refl
+  normalize tri-high tri-high tri-low = section tri-mid tri-high (λ ()) refl refl refl
+  normalize tri-high tri-high tri-mid = section tri-high tri-high (λ ()) refl refl refl
+  normalize tri-high tri-high tri-high = section tri-mid tri-high (λ ()) refl refl refl
+
+  -- Exact joint membership, rather than membership in all pair projections.
+  classify : (R : TriTruth → TriTruth → TriTruth → Set) →
+    (∀ a b u v w → (a ≡ tri-low → ⊥) →
+      (R u v w → R (act a b u) (act a b v) (act a b w)) ×
+      (R (act a b u) (act a b v) (act a b w) → R u v w)) →
+    ∀ x y z →
+    (R tri-low (second (patternOf x y z)) (third (patternOf x y z)) → R x y z) ×
+    (R x y z → R tri-low (second (patternOf x y z)) (third (patternOf x y z)))
+  classify R inv x y z with normalize x y z
+  ... | section a b nz hx hy hz with inv a b tri-low (second (patternOf x y z)) (third (patternOf x y z)) nz
+  ... | f , g =
+    (λ p → subst (R x y) hz
+      (subst (λ t → R x t (act a b (third (patternOf x y z)))) hy
+        (subst (λ t → R t (act a b (second (patternOf x y z))) (act a b (third (patternOf x y z)))) hx (f p)))) ,
+    (λ p → g
+      (subst (R (act a b tri-low) (act a b (second (patternOf x y z)))) (sym hz)
+        (subst (λ t → R (act a b tri-low) t z) (sym hy)
+          (subst (λ t → R t y z) (sym hx) p))))
+
+  -- One eliminated vertex has an extension on every non-rainbow orbit.
+  data Repeated : Pattern → Set where
+    repeatAll : Repeated allSame
+    repeatFirst : Repeated firstPair
+    repeatOuter : Repeated outerPair
+    repeatLast : Repeated lastPair
+
+  starSection : ∀ p → Repeated p →
+    Σ TriTruth (λ t → (same t tri-low ≡ false) ×
+      ((same t (second p) ≡ false) × (same t (third p) ≡ false)))
+  starSection allSame repeatAll = tri-mid , refl , refl , refl
+  starSection firstPair repeatFirst = tri-high , refl , refl , refl
+  starSection outerPair repeatOuter = tri-high , refl , refl , refl
+  starSection lastPair repeatLast = tri-high , refl , refl , refl
+
+  rainbowImpossible : (t : TriTruth) →
+    same t tri-low ≡ false → same t tri-mid ≡ false → same t tri-high ≡ false → ⊥
+  rainbowImpossible tri-low () _ _
+  rainbowImpossible tri-mid _ () _
+  rainbowImpossible tri-high _ _ ()
