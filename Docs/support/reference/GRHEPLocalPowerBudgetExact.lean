@@ -72,7 +72,10 @@ theorem local_owner {q l h n : ℕ} [NeZero q] {a : ZMod q}
   obtain ⟨k,hk,hp,he,hhi⟩ := proper_owner H.1
   have hk' : exponent n=k := by
     unfold exponent
-    rw [he, Nat.log_pow hp.one_lt]
+    calc
+      Nat.log n.minFac n = Nat.log n.minFac (n.minFac^k) :=
+        congrArg (Nat.log n.minFac) he
+      _ = k := Nat.log_pow hp.one_lt
   have h2 : 2^k ≤ h :=
     (Nat.pow_le_pow_left hp.two_le k).trans (he ▸ hhi)
   rw [hk']
