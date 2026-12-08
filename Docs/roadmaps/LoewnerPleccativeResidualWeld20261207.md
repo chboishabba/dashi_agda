@@ -4127,3 +4127,181 @@ bodies now written. Actual cross-kernel elaboration, analytic kernel,
 native Fourier/acoustic GPU acceptance still outstanding. Preserve
 the user-provided acoustic native CPU receipts above. No CI, Agda,
 Lean, Cargo or GPU execution by this worker in this tranche.
+
+
+## AB. Original Hopf–Loewner–J+1 witnessed fibre and phase transport
+
+Starting verified #1582 9a723de3 (nonmergeable), #1580 9a9004ca
+(mergeable), #1579 a1abcdfd (nonmergeable). Recovered actual
+HopfQuaternionAxisProjectionExact, HopfU1CosetOrbitExact,
+HopfU1TransitionCocycleExact, QuaternionHopfRadiusExact,
+QuaternionHopfUnitOrbitExact, AbelSchroederLogCocycleTransportExact,
+JInvariantBishopQFromUnitPhaseExact and the original
+C3BraidFramingInformationLossExact documentation. Classical
+Hopf fibration and quaternionic projective geometry retain
+attribution (Hopf DOI 10.1007/BF01457962; Baez DOI
+10.1090/S0273-0979-01-00934-X); new contribution is actual
+carrier and consumer weld, not discovery of these classical
+bundles.
+
+### AB1. Pay original complex Hopf transverse-cancellation fields
+
+For g,h in actual SU2 and axisMap(g)=axisMap(h), set r=g^-1 h.
+Multiply axis equality by g^-1 on left and h on right:
+r k=k r. If r=a+b i+c j+d k, q1(r k)=c,
+q1(k r)=-c, q2(r k)=-b, q2(k r)=b. Thus b=-b,
+c=-c and b=c=0 by the existing ordered-real negation and
+antisymmetry (no extra inverse-of-two assumption). The existing
+planarUnitToU1 and planarUnitToU1Correct recover the relative
+phase. HopfAxisRelativeCompletionExact.agda at 2051a996
+writes these proofs using actual quaternion associativity,
+unit inverses, reflective ring solver and real order.
+Instantiates H.RelativeAxisTransverseCancellation,
+AxisOrbitClassification, AxisFibreNaturality and the existing
+CirclePrincipalBundle record. The latter does not require
+surjectivity onto its declared Quaternion base; interpret
+principality over the image only. SameOrbit implies axis
+equality by original phase invariance. Kernel acceptance not
+claimed; existing axiomatic real authority remains.
+
+### AB2. Division-free quaternionic relative witness and stability
+
+On normalized pairs x=(a,b), y=(c,d), let N be original norm
+square, N(a)+N(b)=N(c)+N(d)=1. Original Hopf scalar and
+quaternion coordinates determine the full Gram matrix xx*
+because the normalization and difference recover each
+diagonal and halving recovers a bar(b); other off diagonal
+by conjugation. Equality H(x)=H(y) implies xx*=yy*. Set
+  u=x*y=bar(a)c+bar(b)d.
+Then x u=(xx*)y=(yy*)y=y. Multiplicative norm and unit
+normalization imply N(u)=1. Uniqueness follows by x*(x v)=v.
+No division by a component, no excluded pole.
+QuaternionHopfRelativeCompletionExact.agda a5854695 imports
+actual rational Wilson quaternion Q, CD norm composition,
+original Hopf radius and unit orbit owners. fromHopf,
+reverseCross, reopenFirst, reopenSecond, relativeUnit and
+uniqueRelative supply proof bodies. Original unit-orbit
+invariance supplies converse.
+
+The same witness supplies quantitative information when base
+images differ. For unit columns, using real Euclidean norm
+and real part of the quaternion inner product:
+  ||y-xu||²=1-N(u),
+  ||y-xv||²=1-N(u)+N(v-u) for arbitrary quaternion v,
+  ||H(x)-H(y)||²=4(1-N(u)).
+Indeed x* (y-xu)=0, so the first two follow by orthogonal
+projection. The last follows by expanding the two Hopf
+images, H(x)·H(y)=2N(u)-1 (real scalar parts are cyclic
+under products). Thus the projection residual is exactly
+one quarter of squared base discrepancy. Unit-phase
+alignment uses v=u/|u| only when u !=0; when u=0 all unit
+phases give the same squared distance 2. Minimum squared
+unit-alignment distance is 2(1-sqrt(N(u))). For complex
+axis case r=g^-1 h, squared axis discrepancy equals
+4(q1(r)^2+q2(r)^2), by conjugation preserving norm and
+the commutator calculation. These are mathematical metric
+identities plus exact controls, not formal metric kernels.
+
+### AB3. Actual relative phase is the original transition; J+1
+
+HopfRelativeFibreReopeningExact.agda 8ec9ad6d proves
+phase uniqueness by left cancellation and existing subgroup
+inclusion injectivity, defines actual relativePhase(g,h)
+using AB1 and proves relativeComposition along witnessed
+same-axis triples. For fixed anchor g and same-axis h,k,
+relativePhase(h,k) equals original T.transition of
+relativePhase(g,h),relativePhase(g,k). Anchored.Fibre
+is the dependent pair of actual total point and same-axis
+proof; encode is relative phase, decode right phase action,
+both inverse directions written. Uses the existing
+CoarseFineReopening record, coarse singleton because this
+is one selected fibre, fine U1. Proof irrelevance is the
+existing unitNormProofIrrelevance owner. No global section
+or continuous choice is inferred. The anchored code's
+relative phase is exactly the discarded coordinate needed
+for phase-sensitive consumers. E8 finite mean-detail fibre
+is a different space, but both consume this same coarse/
+relative reopening architecture; moving-anchor phase
+transition is a specific model of witnessed transport,
+not an E8 lattice or group identification.
+
+### AB4. Classical north/south charts and actual Loewner pullback
+
+Identify the complex field C_k in H and express q=a+j b
+with a,b in C_k (quaternion coordinates
+(Re a, Im b, Re b, Im a)); right U1 multiplies both a,b.
+Projective coordinate z=b/a on a!=0. North and south
+sections of the classical Hopf sphere are
+ s_N(z)=(1,z)/sqrt(1+|z|²),
+ s_S(1/z)=(1/z,1)/sqrt(1+1/|z|²).
+On overlap z!=0, s_S=s_N tau(z),
+ tau(z)=conjugate(z)/|z|.
+These are mathematical smooth local sections; their
+embedding into actual axiomatic-real carrier and smooth
+atlas proof still require square-root/analytic transport.
+For a positive circuit in z, tau winds -1. The standard
+connection in this frame is A_N=Im(bar z dz)/(1+|z|²)
+=(-y dx+x dy)/(1+x²+y²). Substituting reciprocal coordinates
+gives A_S=A_N-d arg z. Differentiation gives
+ F=dA_N=2 dx wedge dy/(1+x²+y²)^2.
+The flux over the projective sphere with the z-oriented
+chart is 2pi; normalized flux is +1 with this convention
+(sign changes for opposite orientation/connection).
+Clutching winding -1 and curvature +1 have consistent
+orientation conventions. These are classical formulas
+and symbolic verification, not a formal Chern integration
+proof or a physical Maxwell identification.
+
+Pull back these frames via original Loewner chart w=h(x).
+Then tau(w(t))=exp(-iat) tau(w0) whenever
+w(t)=exp((-B+ia)t)w0, w0!=0. For stationary a=0
+there is no transition phase evolution despite contraction.
+For rotating a!=0 a continuous argument lift changes by
+-a t; retain integer branch carry when projecting to
+principal argument. This supplies the selected logarithm
+cocycle required by existing AbelSchroederLogCocycleTransportExact,
+provided the analytic branch/path is admitted. For algebraic
+sample phases and admitted incremental lifts AA1's exact
+multiplication composes the transports; arbitrary real
+time exponential and Bishop phase path producer remain.
+The lifted group is universal-cover argument transport;
+a Hopf fibre is a circle, not that cover. A product of
+principal increments is a path witness only if those arcs
+are actually selected; endpoints alone cannot determine
+integer winding (original C3BraidFramingInformationLossExact).
+In the north frame, connection evaluated on rotating flow
+is a |w(t)|²/(1+|w(t)|²); its time integral is
+ a/(2B) log[(1+|w0|²)/(1+e^(-2Bt)|w0|²)] for B>0.
+This differs from transition winding and from a closed-loop
+holonomy (contracting base path is not closed). The pullback
+over a disk is trivial as a bundle even if it carries a
+nonflat connection. No identification of Hopf charge with
+integer framing, E8 finite residual, physical spin or
+mass gap.
+
+### AB5. Executed controls and remaining P0
+
+check_hopf_loewner_relative.py at 3f830c82, metric extension
+475385fb. Local exact rational/SymPy replay passed in
+2.087 s (timeout 90): 784 pair comparisons on 28 rational
+SU2 points (60 equal-axis), 728 quaternionic relative
+witnesses on 26 normalized pairs including both poles,
+676 independent pair/metric controls, 12 north/south
+section transitions, 64 lifted transition composition
+controls on selected phases, explicit quarter-turn
+clutching path winding -1 and symbolic connection
+gauge difference, derivative and radial flux integral.
+Final local checker Git blob
+49d7ae90ab516c66884fa468764ccb3e113bfcc2, verified remote.
+Original complete check_loewner_log_winding.py restored
+locally, matching blob 60587bf00917fb6e4b8ebd0084fcbab28b6d437b,
+used directly. The quaternion samples implement the actual
+coordinate laws independently; no Agda interpreter run.
+No Agda, Lean, Cargo, GPU or CI execution. No modification
+to independent E8/native branches this tranche.
+Remain: kernel acceptance of new Hopf sources, formal
+north/south real/Bishop section and connection transport,
+actual continuous phase path and Abel normalization,
+general nonalgebraic Loewner wall coincidence, full
+modified phase/history replay, original chordal analytic
+kernel and E8/FFT/acoustic kernel/native acceptance.
