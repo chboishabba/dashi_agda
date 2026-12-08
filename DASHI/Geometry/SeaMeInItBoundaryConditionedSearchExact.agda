@@ -106,3 +106,83 @@ secondIsBetter = s≤s (s≤s (s≤s (s≤s z≤n)))
 -- Coarse bounds must be valid for every refinement; an infeasible relaxed
 -- optimum is not a candidate. Existing W.residualSafe and W.pruningSound
 -- supply the conservative refinement and hard-cap comparisons.
+
+
+-- Finite frozen physical factor tables. A constant local floor may be
+-- substituted only after checking all its admitted local states; the
+-- caller's full-feasible roster injects into the relaxed roster.
+record FrozenFactor (Design : Set) : Set where
+  field
+    value : Design → Nat
+    floor : Nat
+    floorSound : (x : Design) → floor ≤ value x
+
+open FrozenFactor
+
+factorCost : ∀ {D : Set} → List (FrozenFactor D) → D → Nat
+factorCost [] x = 0
+factorCost (f ∷ fs) x = value f x + factorCost fs x
+
+factorFloor : ∀ {D : Set} → List (FrozenFactor D) → Nat
+factorFloor [] = 0
+factorFloor (f ∷ fs) = floor f + factorFloor fs
+
+floorLower : ∀ {D : Set} (fs : List (FrozenFactor D)) (x : D) →
+  factorFloor fs ≤ factorCost fs x
+floorLower [] x = z≤n
+floorLower (f ∷ fs) x = +-mono-≤ (floorSound f x) (floorLower fs x)
+
+-- Moving one omitted factor to the actual retained owner increases
+-- the relaxed cost pointwise. No independence of the variables used
+-- by distinct factors is assumed.
+restoreFactorLower : ∀ {D : Set} (base : D → Nat)
+  (f : FrozenFactor D) (fs : List (FrozenFactor D)) (x : D) →
+  base x + (floor f + factorFloor fs) ≤
+  base x + (value f x + factorFloor fs)
+restoreFactorLower base f fs x =
+  +-mono-≤ ≤-refl (+-mono-≤ (floorSound f x) ≤-refl)
+
+finiteRelaxationLower : ∀ {D : Set}
+  (base : D → Nat) (omitted : List (FrozenFactor D))
+  (family : List D)
+  (m : W.Minimum (λ x → base x + factorFloor omitted) family)
+  (x : D) → W.Member x family →
+  base (W.Minimum.selected m) + factorFloor omitted ≤
+  base x + factorCost omitted x
+finiteRelaxationLower base fs family m x member =
+  ≤-trans (W.Minimum.minimal m x member)
+    (+-mono-≤ ≤-refl (floorLower fs x))
+
+-- A full-admitted incumbent whose actual score equals the relaxation
+-- bound is terminal for this finite family. Hard gates must have been
+-- paid before passing the incumbent; this theorem cannot admit it.
+finiteGapClosed : ∀ {D : Set}
+  (base : D → Nat) (omitted : List (FrozenFactor D))
+  (family : List D)
+  (m : W.Minimum (λ x → base x + factorFloor omitted) family)
+  (incumbent : D) →
+  base incumbent + factorCost omitted incumbent ≡
+  base (W.Minimum.selected m) + factorFloor omitted →
+  (x : D) → W.Member x family →
+  base incumbent + factorCost omitted incumbent ≤
+  base x + factorCost omitted x
+finiteGapClosed base fs family m incumbent eq x member =
+  subst (λ n → n ≤ base x + factorCost fs x) (sym eq)
+    (finiteRelaxationLower base fs family m x member)
+
+-- Exact owner accounting over a partition of factor identities.
+-- Concatenating owned lists contributes every occurrence once.
+sumOwned : ∀ {A : Set} → (A → Nat) → List A → Nat
+sumOwned cost [] = 0
+sumOwned cost (x ∷ xs) = cost x + sumOwned cost xs
+
+joinOwned : ∀ {A : Set} → List A → List A → List A
+joinOwned [] ys = ys
+joinOwned (x ∷ xs) ys = x ∷ joinOwned xs ys
+
+ownerCostAdditive : ∀ {A : Set} (cost : A → Nat) (xs ys : List A) →
+  sumOwned cost (joinOwned xs ys) ≡ sumOwned cost xs + sumOwned cost ys
+ownerCostAdditive cost [] ys = refl
+ownerCostAdditive cost (x ∷ xs) ys =
+  trans (cong (cost x +_) (ownerCostAdditive cost xs ys))
+    (sym (+-assoc (cost x) (sumOwned cost xs) (sumOwned cost ys)))
