@@ -2696,3 +2696,7 @@ Next C1: general nonlinear core, including actual three-boundary colour-partitio
 ## 8 December 2026 — portfolio pass 21
 
 Companion to §109: original graph proof 1c786162, exact replay and local polynomial contraction reference at 4f0453de. Native quotient replay and signed/CNF LRUP transport open. Irreducible controls prevent universal promotion. C1 nonlinear acquisition, C2 native ordinary clock, H1 universal expenditure, H2 fixed affordable MCSP, S1 universal misses unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+The finite linear residual-memory quotient is minimal at rank of the block Hankel C D^(i+j) B; generator intertwining implies exact polynomial consumer descent. This contracts only actual admitted explicit linear dynamics, not arbitrary nonlinear SAT cores or uncharged matrix acquisition. Sudoku signed box dual extends to explicit real-box feasibility via support functions, but odd-cycle equations have fractional witnesses without Boolean solutions. Product-box covering bound in latest six-lane source applies to the declared Cartesian history representation, not arbitrary machines. C1/C2/H1/H2/S1 remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

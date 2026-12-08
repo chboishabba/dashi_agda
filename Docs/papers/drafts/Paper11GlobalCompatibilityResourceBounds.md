@@ -601,3 +601,7 @@ The actual remaining H2/C2 obligations are positive threshold and nonzero-size w
 ## 8 December 2026 — portfolio pass 21
 
 Original §109 signed graph residual admits exact diamond forced equality (native source 1c786162) and standalone polynomial preprocessing by quotient and degree-two peeling. Exact 33867 labelled graph controls and original-colour reopening; irreducible K3,3 and Mycielski C5 distinguish the surviving nonlinear core. No default solver change, CNF/LRUP transport or universal resource claim. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+The finite linear residual-memory quotient is minimal at rank of the block Hankel C D^(i+j) B; generator intertwining implies exact polynomial consumer descent. This contracts only actual admitted explicit linear dynamics, not arbitrary nonlinear SAT cores or uncharged matrix acquisition. Sudoku signed box dual extends to explicit real-box feasibility via support functions, but odd-cycle equations have fractional witnesses without Boolean solutions. Product-box covering bound in latest six-lane source applies to the declared Cartesian history representation, not arbitrary machines. C1/C2/H1/H2/S1 remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
