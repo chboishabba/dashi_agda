@@ -88,9 +88,10 @@ antiSub : ∀ x y → B.anti (D.sub x y) ≡ D.sub y x
 antiSub (E.eisenstein a b) (E.eisenstein c d) = D.ext (antiDiff a c) (antiDiff b d)
 
 subZeroImpliesEqual : ∀ x y → D.sub x y ≡ D.zero → x ≡ y
-subZeroImpliesEqual x y eq =
-  trans (sym (D.reopenSub x y))
-    (trans (cong (E.add y) eq) (D.ext (P.+-identityʳ (E.realCoordinate y)) (P.+-identityʳ (E.omegaCoordinate y))))
+subZeroImpliesEqual x (E.eisenstein c d) eq =
+  trans (sym (D.reopenSub x (E.eisenstein c d)))
+    (trans (cong (E.add (E.eisenstein c d)) eq)
+      (D.ext (P.+-identityʳ c) (P.+-identityʳ d)))
 
 contextComplete : ∀ x y →
   (∀ t → D.coarse (D.sub x t) ≡ D.coarse (D.sub y t)) → x ≡ y
