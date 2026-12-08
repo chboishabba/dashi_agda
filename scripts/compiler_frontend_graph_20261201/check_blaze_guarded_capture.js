@@ -22,10 +22,10 @@ const profile=profiles[0],parsed=parse(log,source,{requireKeys:true,requireTable
 const bodies=parsed.records.filter(x=>x.rung==="hf-u8"&&x.name.split("::").at(-1)===profile.fn);assert.equal(bodies.length,1);
 const record=bodies[0],body=record.text.toString("utf8"),table=record.table.toString("utf8");
 Coordinates.crossCheck(Coordinates.parse(record.coordinates.toString("utf8")),body);
-const g=profile.wide?S.lower(body,table,{wide:true}):profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table);
+const g=profile.wide?S.lower(body,table,{wide:true}):profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table,{checkedLoans:!!profile.loan,coordinates:record.coordinates.toString("utf8")});
 assert.equal(g.args,profile.wide?32:profile.join?3:2);
 if(profile.wide)assert(g.sourceIntervals.some(r=>r.operation==="checkedAddWide"),"missing checked wide operation");
-else if(profile.loan){assert.match(body,/borrow mut /);assert.match(body,/\.\* = /);assert.match(body,/dead _/)}
+else if(profile.loan){assert.match(body,/borrow mut /);assert.match(body,/\.\* = /);assert.match(body,/dead _/);assert(g.loanEvents.some(e=>e.kind==="issue")&&g.loanEvents.some(e=>e.kind==="write"))}
 else assert(g.rows.some(r=>r.op===(profile.dynamic||profile.join?"storeIndexed":"checkedAdd")),"guarded operation absent");
 if(profile.join)assert(g.rows.some(r=>r.op==="branchZero")&&g.memory===4,"joined object geometry absent");
 fs.mkdirSync(out);fs.writeFileSync(path.join(out,"lowered.json"),JSON.stringify(g,null,2)+"\n");
@@ -44,10 +44,11 @@ for(const x of inputs){
  else if(profile.dynamic){const m=[0,0,0];if(!expectedFault)m[a]=b;assert.deepEqual(want.memory,m)}
  else if(!profile.scalar&&!profile.wide)assert.deepEqual(want.memory,[expectedFault?a:a+b]);
  const stem=path.join(out,x.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(g,flat));
- run("init","widecfg",ck,w);run("resume","widecfg",ck,"5");const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
+ run("init","widecfg",ck,w,...(profile.loan?["epochs"]:[]));run("resume","widecfg",ck,"5");const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
  for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],k==="fault"?(want[k]??0):k==="stack"?(want[k]??[]):want[k]);
  assert.equal(got.microclock,v.microclock);assert.equal(run("source-point","widecfg",ck,String(got.source_steps)).status,got.status);
+ if(profile.loan){assert.equal(got.current_generation,"0");assert.deepEqual(got.suspended_generations,[]);const direct=ck+".direct";run("init","widecfg",direct,w,"epochs");run("resume","widecfg",direct,"1000");assert(fs.readFileSync(direct).equals(fs.readFileSync(ck)),"epoch restart mismatch");}
  checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock,wire_sha256:hash(fs.readFileSync(w))});
 }
-const receipt={schema:"hf-blaze-guarded-capture-v1",profile:profile.file,source_sha256:hash(source),capture_sha256:hash(log),itemKey:record.itemKey,body_sha256:hash(record.text),table_sha256:hash(record.table),coordinates_sha256:hash(record.coordinates),checks,commands,accepted:true};
+const receipt={schema:"hf-blaze-guarded-capture-v1",profile:profile.file,checked_loans:!!profile.loan,lowered_sha256:hash(fs.readFileSync(path.join(out,"lowered.json"))),source_sha256:hash(source),capture_sha256:hash(log),itemKey:record.itemKey,body_sha256:hash(record.text),table_sha256:hash(record.table),coordinates_sha256:hash(record.coordinates),checks,commands,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
