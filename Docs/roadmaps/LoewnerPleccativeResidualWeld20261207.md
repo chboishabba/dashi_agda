@@ -4305,3 +4305,244 @@ actual continuous phase path and Abel normalization,
 general nonalgebraic Loewner wall coincidence, full
 modified phase/history replay, original chordal analytic
 kernel and E8/FFT/acoustic kernel/native acceptance.
+
+
+## AC. Pleccative–Hopf actual carrier, minimum residual and interference weld
+
+Starting #1582 f2767f98 (nonmergeable), #1580 9a9004ca
+(mergeable), #1579 a1abcdfd and #1291 e637a9a2 (reported
+mergeable). Preserve all AB and independent native receipts.
+Reuse original BasrakPolySignThreeExact, DirectionalMultisignResidualExact,
+DirectionalAntipodalFiveCompletenessExact, PolySignBoundaryPhaseHistoryExact,
+LoewnerMusicBeatReferenceExact, LoewnerBishopDirectionalObserverExact,
+LoewnerBishopEisensteinChartExact, PolynomialMonodromyTernaryQuaternionBridgeExact,
+C3CubeCyclotomicFourierExact and original Hopf/Q carriers. Attribution:
+Golden/von Eitzen PolySign, Basrak 2010 Eq. 4 doi:10.1239/jap/1294170525,
+Aliaga-Rojas et al arXiv:2512.05421, classical Hamilton/Hopf
+and Eisenstein field, phase-shifting interferometry/Jones-Stokes
+prior art. JMD/DASHI contribution is these actual carrier and
+consumer compositions and acquisition boundaries, not the
+original bundle, classical norm identities or phase-shifting technique.
+
+### AC1. Exact diagonal rational carrier, spin and central sign
+
+Original rotor q=(1+i+j+k)/2, q^3=-1, q^6=1.
+Embed E=Q(omega) by iota(a+b omega)=a-b/2+(b/2)(i+j+k).
+The diagonal imaginary generator squares to -3 before dividing
+by 2, so the embedded omega=(-1+i+j+k)/2=q² and
+iota(-omega²)=q. Inverse on the plane is a=q0+q1,b=2q1.
+This preserves multiplication, addition, conjugation and norm
+N=a²-ab+b² exactly, without irrational coordinate conversion.
+The imaginary axis is diagonal (i+j+k), not the k axis of AB1;
+the corresponding real complex plane is rotated, not identified
+coordinatewise with that fixed torus. Conjugation by q and
+right multiplication by q remain distinct actions.
+
+For normalized E spinors x=(a,b), y=(c,d), same Hopf Gram
+observations imply u=bar(a)c+bar(b)d, N(u)=1 and xu=y,
+via actual AB2 quaternionic relative theorem and injective
+iota. The relative quaternion is in the embedded E plane,
+so no unadmitted quaternionic phase is introduced.
+Original antipodal exact readback gives u=C(u)-C(-u).
+Thus the actual pair of pleccative observations reopens the
+spinor globally over an admitted anchor, including both poles,
+with no division and no radical. AB's relative uniqueness
+provides converse and no extra phase freedom.
+PleccativeHopfDiagonalExact.agda at fafc1189 writes the
+embedding laws, rotor correspondence, norm, same-base Gram
+transport and exact two-probe reopening.
+
+f861bd33 extends the original finite antipodal-five theorem to
+the whole rational E plane: unordered probes equal iff x=y
+or -x=y, by the exact ordered readback and swap under opposition.
+For a normalized fixed anchored spinor fibre, this loses exactly
+the central sign (phase modulo +/-1), not all U1 phase.
+For the full real spinor carrier this corresponds to the
+intermediate central quotient S3/{+/-1}, classically RP3,
+before the circle quotient. No smooth quotient kernel inferred.
+The zero state fixed by sign is outside the unit phase circle;
+the original nine-state 9->5->4 quotient retains its separate
+finite carrier and no identification with RP3.
+
+### AC2. Known radius reduces the missing directional observation
+
+Sort original raw coefficients (a,b,0), select distinct high
+and low positions i,j (ties may be broken arbitrarily).
+m=high-middle>=0, n=middle-low>=0. Original C(z)=m e_i,
+C(-z)=n e_j, z=m e_i-n e_j. Since distinct unit rays have
+inner product -1/2, N(z)=m²+mn+n². Direct six original
+weak-order chamber proofs (no replacement observer).
+At known N and m, n=(sqrt(4N-3m²)-m)/2 is the unique
+nonnegative solution: (m+2n)²=4N-3m².
+At fixed positive radius, m=0 gives exactly the three states
+-sqrt(N)e_j; 0<m<sqrt(N) gives exactly two states for the
+observed winning label, using either other losing label;
+m=sqrt(N) gives one, since n=0. At N=0 only origin.
+This proves complete fibre classification on the real
+plane. On rational admitted input the radical is rational
+because it equals m+2n; arbitrary inconsistent rational
+reports must refuse rather than round to a candidate.
+An additional ternary losing label suffices, and no two-value
+label can suffice on the whole unit circle, since -1,-omega,
+-omega² are distinct, share C=0 and norm 1. Away from m=0
+the two-branch ambiguity is one bit (if n>0). Not a claim
+that a discrete label is continuously decidable on arbitrary
+constructive real input or is a physically free sensor.
+If both gaps vanish, label is irrelevant. C3 phase rotations
+only cyclically permute the raw three positions, so
+C(omega^j z)=omega^j C(z); they cannot add information.
+Nonzero reflection collision x=(15/13,7/13) and conjugate
+x=(8/13,-7/13), same norm 1 and C=(8/13,0).
+Opposition is geometric multiplication by -1 here,
+not a claim about the logical opposite of an argument.
+
+PleccativeRadiusResidualExact.agda at 9ef8e4a9 supplies
+actual six-chamber GapCode, nonnegativity, both observation
+equations, norm identity, lower readback and concrete
+noBinaryResidual proof bodies. Lean
+PleccativeHopfRadiusNoise.lean at 6400f1df writes the
+real square-root inverse and nonnegative uniqueness.
+The rational checker uses exact integer square roots and
+verifies all branches. Bishop general square-root/radius
+admission and exact label availability remain explicit;
+existing comparison-free opposed readback avoids label
+decisions entirely.
+
+For base observation itself use s=N(a)-N(b),
+z=2a bar(b), N(z)=1-s². Thus s, C(z) and the losing
+label reconstruct the Hopf base (or s and both opposed
+observations without a radical). Then select a base anchor
+and independently measure its common phase to reconstruct
+the actual total point. Cannot obtain common phase merely
+by improving base observation. A global continuous anchor
+is forbidden by classical nontrivial Hopf clutching (AB);
+the selected anchor or two actual charts are essential.
+
+### AC3. Actual existing three-reference interference as acquisition
+
+Original LoewnerMusicBeatReferenceExact already has
+I_j(p,q)=N(p+omega^j q), beat=q bar(p), and
+beat=((I0-I1)/3)+((I2-I1)/3)omega.
+The raw pleccative triple is (I0,I2,I1), not (I0,I1,I2);
+its quotient chart is 3 times beat. Ranking intensities
+gives the same winner and loser and gaps scaled by 3.
+This is a concrete measurement weld rather than a new
+interference law. For Hopf base use p=b,q=a; known
+normalization implies sum I=3. Two fixed reads I0,I1
+recover I2=3-I0-I1 and cross, together with height
+give full base. For normalized anchor x and target y,
+sum per-coordinate original intensity reads:
+J_j=sum_l N(x_l+omega^j y_l)=2+2 Re(omega^j u).
+Sum J=6, original decoder recovers u=x*y. Thus J0,J1
+suffice (J2=6-J0-J1), independently of base equality;
+if same base, x u=y. Otherwise it reopens the projection
+and the AB2 orthogonal error is exactly 1-N(u).
+Each of the three single fixed reads has a distinct unit
+phase collision (rotate omega and omega² by inverse
+reference), even at pole anchor (1,0), so two fixed scalar
+intensity reads are necessary in this family. This is a
+different acquisition model from C plus a ternary label;
+no universal sensor-count/cost equivalence.
+
+If J0,J1 errors e,f obey |e|,|f|<=eps and total exactly
+known, decoded error is ((e-f)/3,(-e-2f)/3), norm-square
+(e²+ef+f²)/3<=eps², sharp at e=f=eps.
+Three independent errors e,f,g with magnitudes<=eps give
+norm-square (e²+f²+g²-ef-eg-fg)/9<=4eps²/9, sharp.
+For sorted error values gaps m,n have m+n<=2eps and
+numerator=m²+mn+n²<= (m+n)². Thus three reads cost
+more but improve worst-case error to 2eps/3 if each has
+same individual noise bound. If known total has separate
+error delta, add |delta|/3 to two-read phase error.
+On normalized anchor the action x*v is an isometry, and
+orthogonality gives squared spinor error
+1-N(u)+N(v-u) for arbitrary decoded v (not necessarily
+unit). If a unit phase output is required, separately
+normalize on nonzero admitted v, or refuse; do not silently
+assert noisy v is unit. Acoustic/physical calibration,
+correlated noise and experiment costs remain separate.
+
+PleccativeHopfInterferenceExact.agda at 5d62175d directly
+consumes existing B.decodeExact, derives known-DC identities,
+actual pair sum and two-read reopening plus base readback.
+Lean scalar sharp error proofs at 6400f1df.
+No general physical Jones/Stokes instrument is claimed.
+
+### AC4. E8 actual scalar and marks; Loewner and winding
+
+Rechecked #1580 9a9004ca E8PhaseMarkedFibreReopeningExact,
+E8AmbientPhaseReopening20261207, E8FutureFieldGram20261207:
+actual marked C3 DFT inverse and Unit6 gauge already exist.
+Actual ambient 81-fibre Fourier rank remains 81 complex
+rows including mean, or mean plus 40 conjugate pairs
+for real fields. The distinct 240-root unsigned observer
+has rank 232 and eight-dimensional missing coordinate span;
+no Hopf circle identity or one-label repair of those field
+kernels. Pleccative residual is per acquired complex
+coefficient, not a replacement for 80 independent details.
+Absolute higher-root phases are not all in Q(omega);
+selected relative/dephased local marks must be acquired.
+
+PleccativeCyclotomicFourierExact.agda at 8041dca4 uses
+actual C.Cyclotomic3 and both original inverses, scalar
+coordinate transport, gauge decode/transport/reencode,
+three-row Fourier roundtrip and explicit collision of
+distinct spectra with same DC and one-side observations.
+Same underlying scalar can be embedded by AC1.
+No branch merge pretended: BasrakPolySignThreeExact and
+DirectionalMultisignResidualExact are absent on #1580
+at that inspected head, whereas E8PhaseMarkedFibreReopeningExact
+is a sibling owner. After reconciling branches, consume
+scalar adapter on both actual marked residual rows
+before E8's unmark and inverse, and tensor rowwise on
+81-character receiver. No duplicate Fourier or phase ring.
+Actual source-level proof root PleccativeHopfEverything
+at 01685d10 includes AB and AC modules and existing
+Bishop chart/observer.
+
+Loewner h linearizes rotating phase and contraction.
+Known phase norm allows radius+loser readback when
+certified; at an undecidable boundary use existing
+comparison-free opposed Bishop observations and physical
+chart readback. Opposed unordered pair only loses central
+sign, whereas terminal U1 phase loses all integer winding.
+C3 charge history modulo three and C6 unit cycle need
+integer winding / witnessed increments for continuous
+path consumer, not a second cyclic phase label. Existing
+AA1 lifted product and original PolySignBoundaryPhaseHistory
+provide endpoint/increment owners; actual continuous
+Bishop argument and arbitrary nonalgebraic wall-coincidence
+admission remain. No claim that the new finite phase
+classification solves that analytic equality problem.
+
+### AC5. Actual receipts and controlling remaining cuts
+
+scripts/check_pleccative_hopf_diagonal.py at 5418244e,
+extended a3317bfd: actual local exact Fraction run, final
+1.67 s, exit 0 under timeout 90. Local Git blob
+adb8b2c051826520d37f81232249084e50f59b28 matches remote.
+169 rational embedding/gap/radius controls (incl C3
+equivariance), 28,561 quaternion/E multiplication pairs,
+75 fixed-gap fibres including origin, zero-gap 3-way,
+interior 2-way and maximum 1-way; existing q spin controls,
+522 anchored normalized E spinor reopenings by opposed
+probes AND original two-read intensity formula and raw
+intensity chart, 841 base/metric comparisons, 29 base
+two-read/height controls, 289 exact two-read error
+controls, 4,913 three-read errors and three single-read
+counterexamples. 18 exact unit phases and 29 normalized
+spinors including poles. Independent coordinate replay,
+not kernel or full original dependency execution.
+No Agda, Lean, Cargo, GPU or CI execution. No changes
+to independent E8 or native branches this tranche.
+Remaining: actual Agda/Lean elaboration on dedicated
+root; arbitrary real/Bishop normalized spinor Gram
+converse with original Bishop complex setoid and two
+charts (AB uses independent axiomatic real carrier),
+general real label/radical admission where required,
+smooth Hopf atlas and Chern formal transport; cross-PR
+actual E8 marked row adapter and full 81 Fourier/native
+acceptance; Bishop continuous phase and original Loewner
+nonalgebraic wall/analytic kernel plus modified
+phase/history stack; acoustic/repaired shader/GPU
+acceptance. No conditional substitute for these gates.
