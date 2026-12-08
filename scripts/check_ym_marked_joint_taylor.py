@@ -264,10 +264,12 @@ def adjacent(lifts,k,mu,nu,w,part='all',split_adjoint=False):
 def main():
     import argparse
     from check_ym_mixed_wave_generated import Mixed
-    ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,default=1);ap.add_argument('--source',choices=['uniform','weighted','spatial','zero'],default='weighted');ap.add_argument('--node',type=int,nargs=4,default=[0]*4);ap.add_argument('--mode',choices=['joint','linear','adjacent'],default='joint');ap.add_argument('--part',choices=['all','tadpole','tadpole0','tadpole2','same','forward','reverse'],default='all');ap.add_argument('--split-adjoint',action='store_true');ap.add_argument('--receipt');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,default=1);ap.add_argument('--source',choices=['uniform','weighted','spatial','zero'],default='weighted');ap.add_argument('--node',type=int,nargs=4,default=[0]*4);ap.add_argument('--node-denominator',type=int,default=1,help='internal k/pi = node/denominator');ap.add_argument('--mode',choices=['joint','linear','adjacent'],default='joint');ap.add_argument('--part',choices=['all','tadpole','tadpole0','tadpole2','same','forward','reverse'],default='all');ap.add_argument('--split-adjoint',action='store_true');ap.add_argument('--receipt');a=ap.parse_args()
     if a.receipt and not (a.depth==2 and a.mode=='adjacent' and a.source!='spatial' and a.part in ('tadpole0','tadpole2','same','forward','reverse')):ap.error('--receipt requires one complete orientation-marked adjacent component')
     if a.split_adjoint and (a.source=='spatial' or a.part!='all' or not ((a.depth==1 and a.mode=='joint') or (a.depth==2 and a.mode=='adjacent'))):ap.error('--split-adjoint requires complete orientation-marked depth-one joint or depth-two adjacent node')
-    lifts=Mixed(a.depth).lifts;ch=lifts[0].ch;k=np.pi*np.array(a.node);w=np.ones(len(ch.faces)) if a.source=='uniform' else (np.arange(len(ch.faces))%6==0).astype(float) if a.source=='weighted' else (np.arange(len(ch.faces))//6%2==0).astype(float) if a.source=='spatial' else np.zeros(len(ch.faces))
+    from ym_marked_momentum import canonical_node, momentum
+    node,den=canonical_node(a.node,a.node_denominator)
+    lifts=Mixed(a.depth).lifts;ch=lifts[0].ch;k=np.array(momentum(node,den));w=np.ones(len(ch.faces)) if a.source=='uniform' else (np.arange(len(ch.faces))%6==0).astype(float) if a.source=='weighted' else (np.arange(len(ch.faces))//6%2==0).astype(float) if a.source=='spatial' else np.zeros(len(ch.faces))
     if a.mode=='linear':linear_check(lifts,k,np.eye(4)[0],w);return
     if a.mode=='adjacent':
         out=adjacent(lifts,k,0,1,w,a.part,split_adjoint=a.split_adjoint)
@@ -276,12 +278,12 @@ def main():
             from ym_marked_shell_receipts import identity,producer_hashes,record,write
             weights=w.reshape(-1,6)
             if not np.all(weights==weights[0]):raise ValueError('receipt source is not plane-constant')
-            key=identity(a.node,weights[0],producer_hashes(Path(__file__).resolve().parent))
+            key=identity(node,weights[0],producer_hashes(Path(__file__).resolve().parent),den)
             write(a.receipt,record(key,a.part,out))
         return
     total,td,bb,hh,err=evaluate(lifts,k,0,1,w);print('Taylor total',total,'tadpole',td,'bubble',bb,'Haar',hh,'first residual',err,flush=True)
     assert err<1e-7
     if a.split_adjoint:report_outer_adjoint(total,lifts,k,0,1,w)
     if a.source=='uniform':assert max(abs(total[b]) for b in IDX if b[1])<1e-7
-    if a.depth==1 and not any(a.node):assert abs(total[Z]+.4583333333333333)<1e-8 and abs(total[2,0]-.2874348958333333)<1e-8
+    if a.depth==1 and not any(node):assert abs(total[Z]+.4583333333333333)<1e-8 and abs(total[2,0]-.2874348958333333)<1e-8
 if __name__=='__main__':main()

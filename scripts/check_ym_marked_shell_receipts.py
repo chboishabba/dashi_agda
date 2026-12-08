@@ -4,7 +4,8 @@ import copy
 import json
 from pathlib import Path
 import tempfile
-from ym_marked_shell_receipts import OWNERS,PARTS,identity,record,assemble,write
+from ym_marked_shell_receipts import OWNERS,PARTS,identity,record,assemble,assemble_grid,write
+from ym_marked_momentum import grid_nodes
 
 def main():
     key=identity([0,0,0,0],[1,0,0,0,0,0],{n:'0'*64 for n in OWNERS})
@@ -41,5 +42,20 @@ def main():
         try:assemble(bad)
         except (ValueError,ArithmeticError):count+=1
         else:raise AssertionError(mutate)
-    print(count,'receipt assembly controls PASS (recorded P88 fixture)')
+    # Non-sign nodes: recorded component numbers are synthetic fixtures at these
+    # nodes, not new nonlinear evaluations. Check admission and complete coverage.
+    assert identity([1,0,0,0],key['weights'],key['owners'],2)==identity([5,0,0,0],key['weights'],key['owners'],2)
+    assert identity([1,0,0,0],key['weights'],key['owners'],2)!=identity([1,0,0,0],key['weights'],key['owners'],1)
+    count+=2
+    assert assemble_grid(rec,1,key['owners'])['node_count']==1;count+=1
+    grid=[]
+    for n,d in grid_nodes(4):
+        k=identity(n,key['weights'],key['owners'],d)
+        grid.extend(record(k,p,{name:dict(zip(((0,0),(2,0),(0,1),(2,1)),rows[name])) for name in names}) for p,names in PARTS.items())
+    assert assemble_grid(grid,4,key['owners'])['node_count']==256;count+=1
+    for bad in (grid[:-5],grid+[grid[0]],grid[:-1]+[grid[0]]):
+        try:assemble_grid(bad,4,key['owners'])
+        except (ValueError,ArithmeticError):count+=1
+        else:raise AssertionError('incomplete/duplicate grid')
+    print(count,'receipt assembly controls PASS (recorded/synthetic fixtures)')
 if __name__=='__main__':main()
