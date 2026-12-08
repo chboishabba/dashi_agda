@@ -2,9 +2,9 @@
 // Johl Brown / DASHI, ChatGPT assisted. Exact palette anchoring and original paid binary receiver.
 function paletteAcquire(n,input,caps,M,O){
  const ck=(b,s)=>{if(!b)throw Error(s)},cap=caps.work??3e7,mem=caps.cells??5e6,B=new M.Work(cap);
- let cells=0,anchors=0,rounds=0,removed=0,binaryFactors=0,constantComponents=0;
+ let cells=0,anchors=0,secondAnchors=0,rounds=0,removed=0,binaryFactors=0,constantComponents=0;
  const pay=k=>B.pay(k),reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw Error("palette cells");cells+=k};
- const done=(status,extra={})=>({status,work:cap-B.left,cells,anchors,rounds,removed,binaryFactors,constantComponents,...extra});
+ const done=(status,extra={})=>({status,work:cap-B.left,cells,anchors,secondAnchors,rounds,removed,binaryFactors,constantComponents,...extra});
  const canon=x=>{pay(1+x.length);const a=[];return x.map(v=>{let j=a.indexOf(v);if(j<0){j=a.length;a.push(v)}return j}).join("")};
  try{
   ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(cap)&&cap>=0&&Number.isSafeInteger(mem)&&mem>=0,"limits");pay(1+n+input.length);reserve(3*n);
@@ -30,12 +30,30 @@ function paletteAcquire(n,input,caps,M,O){
   function tuples(f,callback){const x=Array(f.scope.length).fill(0);function visit(j){pay(1);if(j===x.length){if(f.A.has(canon(x)))callback(x);return}for(let a=0;a<3;a++)if(D[f.scope[j]]>>a&1){x[j]=a;visit(j+1)}}visit(0)}
   // Exact generalized arc consistency; each removed colour has no local
   // extension in the actual current domain box. Worklist is monotone.
-  for(let head=0;head<queue.length;head++){let j=queue[head];queued.delete(j);rounds++;pay(1);const f=F[j],support=new Uint8Array(f.scope.length);let any=false;
+  let head=0;
+  function propagate(){for(;head<queue.length;head++){let j=queue[head];queued.delete(j);rounds++;pay(1);const f=F[j],support=new Uint8Array(f.scope.length);let any=false;
    tuples(f,x=>{any=true;pay(x.length);x.forEach((a,k)=>support[k]|=1<<a)});
-   if(!any)return done("EMPTY",{reason:"anchored local contradiction"});
-   for(let k=0;k<f.scope.length;k++){const i=f.scope[k],old=D[i],next=old&support[k];pay(1);if(next===old)continue;D[i]=next;removed+=Number(Boolean((old^next)&1))+Number(Boolean((old^next)&2))+Number(Boolean((old^next)&4));if(!next)return done("EMPTY",{reason:"domain contradiction"});for(const t of incident[i]){pay(1);if(!queued.has(t)){queued.add(t);reserve(1);queue.push(t)}}}
-  }
+   if(!any)return "anchored local contradiction";
+   for(let k=0;k<f.scope.length;k++){const i=f.scope[k],old=D[i],next=old&support[k];pay(1);if(next===old)continue;D[i]=next;removed+=Number(Boolean((old^next)&1))+Number(Boolean((old^next)&2))+Number(Boolean((old^next)&4));if(!next)return "domain contradiction";for(const t of incident[i]){pay(1);if(!queued.has(t)){queued.add(t);reserve(1);queue.push(t)}}}
+  }return null;}
+  let failure=propagate();if(failure)return done("EMPTY",{reason:failure});
   if(D.some(a=>a===7))return done("UNKNOWN",{reason:"unreduced palette"});
+  if(caps.renamableHorn && caps.secondAnchor!==false){
+   // After the first exact closure, the surviving transposition fixes 0
+   // and swaps 1/2. Singleton 0 coordinates do not connect live fibres.
+   // Refuse unexpected domains rather than assuming an unsound symmetry.
+   if(D.some(a=>a!==1&&a!==6))throw Error("residual transposition invariant");
+   reserve(3*n+F.length);pay(1+3*n+F.length);
+   const rp=Array.from({length:n},(_,i)=>i),rs=Array(n).fill(1);
+   function rf(i){while(rp[i]!==i){pay(1);rp[i]=rp[rp[i]];i=rp[i]}return i}
+   function rj(i,j){i=rf(i);j=rf(j);if(i===j)return;if(rs[i]<rs[j])[i,j]=[j,i];rp[j]=i;rs[i]+=rs[j]}
+   for(const f of F){pay(1+f.scope.length);const live=f.scope.filter(i=>D[i]===6);for(let j=1;j<live.length;j++)rj(live[0],live[j])}
+   const roots=new Map();for(let i=0;i<n;i++)if(D[i]===6){pay(1);const p=rf(i);if(!roots.has(p)||degree[i]>degree[roots.get(p)])roots.set(p,i)}
+   // Pin one reference per independent residual component. Each component
+   // has its own transposition because all other scoped vertices are 0.
+   for(const i of roots.values()){pay(1);D[i]=2;secondAnchors++;for(const t of incident[i]){pay(1);if(!queued.has(t)){queued.add(t);reserve(1);queue.push(t)}}}
+   failure=propagate();if(failure)return done("EMPTY",{reason:"second anchor "+failure});
+  }
   const values=Array.from(D,a=>[0,1,2].filter(t=>a>>t&1)),ids=new Map();for(let i=0;i<n;i++){pay(1);if(values[i].length===2)ids.set(i,ids.size+1)}
   const clauses=[],tables=[];let nonbijunctive=false;
   for(const f of F){const vars=f.scope.filter(i=>ids.has(i)),k=vars.length,R=[];tuples(f,x=>{let a=0,j=0;for(let l=0;l<x.length;l++)if(ids.has(f.scope[l])){pay(1);a|=values[f.scope[l]].indexOf(x[l])<<j++}reserve(1);R.push(a)});
