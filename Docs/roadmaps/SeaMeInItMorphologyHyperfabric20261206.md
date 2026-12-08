@@ -637,3 +637,119 @@ common refinement and actual load/demand/boundary-condition producer
 from the personal body + ROM kernels, with generalized seam/contact
 constraints and continuous consumer residual. No implication of
 terminal garment or human safety acceptance.
+
+
+## 2026-12-08 — actual common refinement, moving anchor and native ROM source
+
+Retain G1–G9 and the independent body, ROM/demand and garment results.
+Reopened SMII #77, DASHI #1578 and #1291, the original
+rom_sample_morphology_and_transfer_contract.md and sampler_real,
+material_geometry, basis and aggregation owners. JMD/DASHI owns
+the integration; classical P1 Galerkin/common refinement, weighted
+SVD least squares and virtual-work adjoints are prior art. No claim
+of novelty for those general methods, nor inference of E8 or C3
+symmetry in anatomy.
+
+### P0.1: common refinement and work dual
+
+SeaMeInItRemeshWorkExact (cd2ff87e, validation import f933ed2a)
+reuses canonicalLeastTypedObservationJoin and proves concrete
+three-corner Nat work identity, composition of producer-paid duals,
+and a coarse observation non-inverse counterexample. It does not
+prove floating mesh predicates or analytic signed-real derivatives.
+Agda not installed; source-written, not kernel checked.
+
+SMII common_refinement.py constructs actual intersections of two
+positive oriented triangulations on a DECLARED shared chart. Refuse
+positive-area overlap, mismatched coverage or exhausted reference
+budget. Integrate degree-two products of P1 functions on fan
+triangles of overlay polygons. C_ij=int psi_i phi_j, P=M_t^-1 C,
+reverse Q=M_s^-1 C^T, load dual P^T=C^T M_t^-T, hence f^T Pv
+=(P^T f)^T v. Constants in the target basis imply conservation of
+the chart integral. Reverse projection is not an inverse in
+general. Measure max absolute field difference at overlay polygon
+vertices (affine on each intersection). At each target node retain
+the maximum face discrepancy of incident target faces; interpolation
+of this envelope bounds discrepancy everywhere in the finite overlay.
+This is numerical P1 geometry on the chart measure, not certified
+rounding, an anatomical registration, a surface area measure without
+the appropriate Jacobian, or universal cross-remesh inverse.
+
+Moving BodyClothMap consumes original reopen_material. For ordered
+body triangle edges e=x1-x0, f=x2-x0, c=e cross f, n=c/|c|,
+cloth node y=sum w_i x_i+r1 e+r2 f+r3 n. Keep separate cloth
+identities and actual anchor residual. Let alpha=(w0-r1-r2,w1+r1,
+w2+r2). Then Dy[dx]=sum alpha_i dx_i + r3 (I-nn^T)dc/|c|,
+dc=(dx1-dx0) cross f+e cross (dx2-dx0). For cloth force q define
+g=r3(I-nn^T)q/|c|, u=f cross g, v=g cross e. Transposed corner
+forces are alpha0 q-u-v, alpha1 q+u, alpha2 q+v; accumulate via
+actual body incidence. This is the derivative of the declared
+moving-anchor embedding, including normal offset, not an assertion
+of fixed physical contact or a body/cloth equality.
+
+### P0.2: actual producer, rank-aware basis and finite error
+
+Original KernelProjector.encode remains its historical adjoint.
+fit_field solves actual weighted SVD least squares sqrt(W)B, reports
+rank, coefficients and signed residual. Original coefficient exporter
+now uses this fit and retains uncompressed remapped kinematic proxy
+and signed residual. New optional --out-native-history in original
+sampler records neutral mesh, original native posed geometry and proxy
+for EVERY sampler-admitted original ordinal, including zero measure,
+and actual native legality rejections. Native writer/readback refuse
+incomplete or unordered roster; atomic archive write. Native archive
+aggregator consumes original gate/reduction, explicit demand and
+observations producers, same native reference basis; restores original
+ordinals after PDA filtering. No kinematic proxy becomes Pa, N/m or K.
+The added reader/aggregate path and sampler CLI are source-written,
+not full-package or asset executed.
+
+body_history_source.py and public partition_from_body_histories
+receive actual original aggregate and separately declared cloth
+carrier. Pull back basis and actual per-history demand through
+material anchors or optional verified common chart Galerkin transfer.
+When overlay supplied, require matching ordered source/target faces
+and agreement of anchor chart coordinates with target coordinates.
+Retain actual transferred field, original coefficients, source
+weights, native identities and measured transfer error. Total
+conservative demand bound is |transferred actual - reconstructed|
+plus nodal overlay error envelope. Existing history_physics and hard
+thermal/line-force/risk consumer receive the combined bound; do not
+invent a continuous-time guarantee. Explicit physical boundary
+conditions are required on cloth nodes with provenance. Body-to-cloth
+geometry is an initializer and dual load receiver, not a source of
+calibrated body loads. No source body/cloth identity is assumed.
+Nodal-only route remains finite nodal demand, no cross-face bound.
+
+### Evidence and remaining decisive cut
+
+Five isolated regressions passed (0.09 s latest local run) against
+exact committed overlay/body anchor/test blobs, fingerprint-matched
+latest writer prefix and basis fit with original relevant helper
+extracts. Crossed square: four overlay cells, integral 1/3 preserved
+to floating tolerance, nonlinear field discrepancy .25 per target
+face, reverse projection not inverse. Different node counts: affine
+field recovered. Irregular 4-to-5-node control: six overlay cells,
+face errors .24511055/.24511055/.23076923/.23076923, nodal envelope
+bounds all overlay vertices to 2.78e-17 numerical slack. Moving
+anchor centered FD max 6.19e-11, work difference 2.78e-17, net
+force translation check at roundoff. Nonorthogonal basis original
+adjoint [61,15] vs actual coefficient [2,-1]; rank-one minimum norm
+[1,1], residual [-1,0,1] to roundoff. Native zero-weight and
+rejected ordinal archive control passed. Full source-to-PDA and
+body-to-cloth integration tests written, unexecuted. See SMII ledger
+for exact provenance and limits.
+
+| P0 | This tranche | Remaining decisive producer |
+|---|---|---|
+| 1 | actual common-chart overlay, independent moving anchor, work adjoint | actual global anatomical chart acquisition/registration, partial or inserted material, multi-chart seams and global source geometry evidence |
+| 2 | rank-aware projection, native history export/reopening, overlay residual transfer to existing physical consumers | actual admitted personal capture/ROM, calibrated independent demand/observation producers, continuous time and directional tensor transport |
+| 3 | correct moving-normal force adjoint and preserved downstream physical history route | general surface contact/friction, bending, compliance and calibrated body reactions |
+| 4 | source uncertainty now available before manufacturing selection | actual material/process calibration, machine and allowance compiler |
+| 5 | whole-design route now has independent body/cloth input and common-chart error | sparse scalable overlay and separator solve, geometry-derived cut generation, full actual asset integration |
+
+G1/G2 goblin and G4 flailing refusal unchanged. New native archive
+is a source artifact, not admission to clinical, personal fit or
+manufacturing gates. Native legality and PDA are separate; explicit
+demand/observation and boundary providers remain controlling.
+No CI, new SLR dependency, merge, real asset, physical or kernel run.
