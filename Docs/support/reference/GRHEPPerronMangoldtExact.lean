@@ -4,6 +4,7 @@ import GRHEPShiftedWidthMassExact
 import GRHEPScalarIntervalExact
 import GRHEPFarLeftExact
 import GRHEPBoundedHeightExact
+import GRHEPContourBandMassExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Algebra.BigOperators.Intervals
@@ -2248,6 +2249,84 @@ theorem actual_contour_residual_limit {q : ℕ} [NeZero q]
 #print axioms trivialResidue_summable
 #print axioms trivialResidue_tail_bound
 #print axioms actual_contour_residual_limit
+
+
+-- Same literal carrier, with a subtype injection only for applying
+-- the existing signed-band mass theorem. No duplicate ordinates are
+-- collapsed and every multiplicity is kept.
+open Dashi.GRHEPContourBandMassExact Dashi.GRHEPRealMassExact
+
+theorem actual_omitted_band {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {T a b : ℝ} (hT : 10≤T)
+    (ha : -(T+1)≤a ∧ a≤-(T-1)) (hb : T-1≤b ∧ b≤T+1) :
+    ‖(∑ p∈closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1),
+        (zeroMultL χ p:ℂ)*((x:ℂ)^p/p))-
+      (∑ p∈actualStrip χ hq hp a b,(zeroMultL χ p:ℂ)*((x:ℂ)^p/p))‖≤
+      Real.sqrt x*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5))/(T-1) := by
+  classical
+  have ha0 : a<0 := by linarith [ha.2]
+  have hb0 : 0<b := by linarith [hb.1]
+  let Z := closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1)
+  let S := actualStrip χ hq hp a b
+  let O := Z \ S
+  let f : ℂ → ℂ := fun p => (zeroMultL χ p:ℂ)*((x:ℂ)^p/p)
+  have hsub : S⊆Z := by
+    intro p h
+    obtain ⟨hZ,h1,h2⟩ := (mem_actualStrip χ hq hp ha0 hb0 p).mp h
+    apply mem_closedHeightZeros.mpr
+    refine ⟨by simpa only [LZeros_carrier,Set.mem_setOf_eq] using hZ,?_⟩
+    rw [abs_le]
+    exact ⟨ha.1.trans h1,h2.trans hb.2⟩
+  have hcar (p : ℂ) (h : p∈O) : p∈(LZeros (LSeam_of hq hp)).carrier :=
+    (mem_closedHeightZeros.mp (Finset.mem_sdiff.mp h).1).1
+  have hnt (p : ℂ) (h : p∈O) : IsNontrivialZeroL χ p := by
+    simpa only [LZeros_carrier,Set.mem_setOf_eq] using hcar p h
+  have hband (p : ℂ) (h : p∈O) : T-1≤|p.im| ∧ |p.im|≤T+1 := by
+    have hh := Finset.mem_sdiff.mp h
+    have hZ := mem_closedHeightZeros.mp hh.1
+    refine ⟨?_,hZ.2⟩
+    by_contra! hsmall
+    have hlow : a≤p.im := by linarith [ha.2,neg_abs_le p.im]
+    have hhigh : p.im≤b := by linarith [hb.1,le_abs_self p.im]
+    exact hh.2 ((mem_actualStrip χ hq hp ha0 hb0 p).mpr ⟨hnt p h,hlow,hhigh⟩)
+  let e : {p // p∈O} ↪ Carrier χ hq hp :=
+    ⟨fun p => ⟨p.1,hcar p.1 p.2⟩,fun p p' h => Subtype.ext (congrArg Subtype.val h)⟩
+  let OS := O.attach.map e
+  have hOS : ∀ p∈OS, T-1≤|(p:ℂ).im| ∧ |(p:ℂ).im|≤T+1 := by
+    intro p h
+    obtain ⟨z,_,rfl⟩ := Finset.mem_map.mp h
+    exact hband z.1 z.2
+  have hM := actual_signed_band_uniform χ hq hp hGRH hT OS hOS
+  have hm : (∑ p∈O,(zeroMultL χ p:ℝ)) ≤
+      (13/6)*(Real.log ((q:ℝ)*(T+1))+0.5) := by
+    dsimp [OS] at hM
+    rw [Finset.sum_map] at hM
+    change (∑ p∈O.attach,(zeroMultL χ p.1:ℝ))≤_ at hM
+    simpa using hM
+  have hsum : (∑ p∈O,f p)=(∑ p∈Z,f p)-(∑ p∈S,f p) := by
+    exact eq_sub_of_add_eq (Finset.sum_sdiff hsub)
+  change ‖(∑ p∈Z,f p)-(∑ p∈S,f p)‖≤_
+  rw [← hsum]
+  have hh : 0<T-1 := by linarith
+  have hp (p : ℂ) (h : p∈O) :
+      ‖f p‖≤(Real.sqrt x/(T-1))*(zeroMultL χ p:ℝ) := by
+    have hnorm := (hband p h).1.trans (Complex.abs_im_le_norm p)
+    dsimp [f]
+    rw [norm_mul,norm_div,critical_line_power_norm hx (hGRH p (hnt p h)),Complex.norm_natCast]
+    have H := div_le_div_of_nonneg_left (Real.sqrt_nonneg x) hh hnorm
+    nlinarith only [mul_le_mul_of_nonneg_left H (Nat.cast_nonneg (α:=ℝ) (zeroMultL χ p))]
+  calc
+    _ ≤ ∑ p∈O,‖f p‖ := norm_sum_le _ _
+    _ ≤ ∑ p∈O,(Real.sqrt x/(T-1))*(zeroMultL χ p:ℝ) := Finset.sum_le_sum hp
+    _ = (Real.sqrt x/(T-1))*(∑ p∈O,(zeroMultL χ p:ℝ)) := by rw [Finset.mul_sum]
+    _ ≤ (Real.sqrt x/(T-1))*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5)) :=
+      mul_le_mul_of_nonneg_left hm (by positivity)
+    _ = _ := by ring
+
+#print axioms actual_omitted_band
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
