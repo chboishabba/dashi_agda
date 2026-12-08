@@ -12,6 +12,8 @@
 #include <limits>
 #include <numeric>
 #include <set>
+#include <functional>
+#include <optional>
 namespace dashi::hyperfabric::demand {
 using Id=std::size_t;
 using Roots=std::vector<Id>;
@@ -20,6 +22,8 @@ inline void need(bool x,const char* why){if(!x)throw std::runtime_error(why);}
 // All root IDs belong to the same append-only operation graph.
 class CT {
  const unsigned order;const bool inverse;const std::vector<unsigned> shape;
+ using Special=std::function<std::optional<Id>(const Roots&,unsigned,unsigned)>;
+ const Special special;
  unsigned size_=1;
  std::map<std::pair<unsigned,unsigned>,Id> points;
  std::map<std::tuple<unsigned,unsigned,Roots>,Id> rows;
@@ -28,6 +32,7 @@ class CT {
   unsigned n=unsigned(x.size());need(n&&n<=order&&order%n==0&&k<n,"row scope");
   if(n==1)return x[0];
   auto key=std::make_tuple(step,k,x);auto found=rows.find(key);if(found!=rows.end())return found->second;
+  if(special){auto v=special(x,step,k);if(v){rows.emplace(std::move(key),*v);return *v;}}
   unsigned a=split(n);Id out;
   if(!a){Roots terms;for(unsigned j=0;j<n;++j)terms.push_back(mul(x[j],uint64_t(step)*j*k%order));out=sum(terms);}
   else{need(a>1&&a<n&&n%a==0,"CT split");unsigned b=n/a;
@@ -55,8 +60,8 @@ class CT {
   points.emplace(key,out);return out;
  }
 public:
- CT(unsigned L,std::vector<unsigned> axes,bool inv):order(L),inverse(inv),shape(std::move(axes)){
-  need(L&&L<=4096,"phase order");for(unsigned m:shape){need(m&&L%m==0&&size_<=4096/m,"axis shape");size_*=m;}}
+ CT(unsigned L,std::vector<unsigned> axes,bool inv,Special hook={}):order(L),inverse(inv),shape(std::move(axes)),special(std::move(hook)){
+  need(L&&L<=8192,"phase order");for(unsigned m:shape){need(m&&L%m==0&&size_<=8192/m,"axis shape");size_*=m;}}
  unsigned size()const{return size_;}
  std::size_t rowEntries()const{return rows.size();}
  template<class Input,class Split,class Mul,class Sum>
