@@ -72,7 +72,23 @@ function paletteAcquire(n,input,caps,M,O){
   }
   if(nonbijunctive){
    const H=require("./pnp_renamable_horn_20261208.js").hornAcquire(ids.size,tables,M,B,reserve);
-   if(H.status==="UNKNOWN")return done("UNKNOWN",{reason:H.reason});
+   if(H.status==="UNKNOWN"){
+    if(!caps.affineResidual)return done("UNKNOWN",{reason:H.reason});
+    // Literal forbidden-tuple Boolean CNF, not a pairwise approximation.
+    const R=[];for(const t of tables){const allowed=new Set(t.rows);reserve(1+t.rows.length);pay(1+t.rows.length);
+     for(let x=0;x<2**t.vars.length;x++){pay(1+t.vars.length);if(allowed.has(x))continue;
+      const c=t.vars.map((v,j)=>x>>j&1?-v:v);reserve(1+c.length);R.push(c)}}
+    // Existing exact affine-flat solver, bounded on remaining logical work.
+    // Internal solver memory is not measured by palette cells; no total memory claim.
+    const q=M.affineFlatSolve(ids.size,R,B.left,true,true);pay(q.work);
+    // Positive replay only. Do not promote a semantic negative to anchored LRUP.
+    if(q.status!=="WITNESS")return done("UNKNOWN",{reason:"affine residual "+q.status,affineStatus:q.status});
+    const w=BigInt(q.witness);pay(1+ids.size+R.reduce((a,c)=>a+1+c.length,0));
+    ck(M.valid(R,w),"affine residual literal replay");
+    const colour=values.map((a,i)=>a[ids.has(i)?Number(Boolean(w&(1n<<BigInt(ids.get(i)-1)))):0]);pay(1+n);
+    ck(F.every(f=>f.A.has(canon(f.scope.map(i=>colour[i])))),"original affine palette replay");
+    return done("WITNESS",{colour,booleanVariables:ids.size,affineResidual:q.stats});
+   }
    if(H.status==="EMPTY")return done("EMPTY",{reason:"exact renamed Horn residual",horn:H});
    const colour=values.map((a,i)=>a[ids.has(i)?Number(Boolean(H.x&(1n<<BigInt(ids.get(i)-1)))):0]);pay(1+n);
    ck(F.every(f=>f.A.has(canon(f.scope.map(i=>colour[i])))),"original Horn palette replay");
