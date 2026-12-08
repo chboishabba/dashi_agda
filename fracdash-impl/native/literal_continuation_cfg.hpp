@@ -265,6 +265,60 @@ inline std::optional<G::State> point(const Layout& l,const G::State& s,const Mac
     }
     return k==0?std::optional<G::State>(cur):std::nullopt;
 }
+// The original finite mixed-radix carrier has site-dependent frame
+// width. Reopen an ancestor without materialising unrelated frame words.
+// PNPStandardStackCandidateRunExact retains the analogous extent on the
+// source tape. These are host-side numeric observer operations, NOT
+// generated rule execution or authority to write a live activation.
+struct RankSlice {
+    Nat prefix, suffix, suffixScale, frameDigits, frameScale;
+    std::size_t site, owned;
+};
+inline Nat rankPower(unsigned radix,std::size_t n){
+    Nat result=1;for(std::size_t i=0;i<n;++i)result*=radix;return result;
+}
+inline std::optional<RankSlice> reopenAncestor(const Layout& l,const Nat& rank,std::size_t depth){
+    if(rank<1||l.sites.empty()||l.siteRadix==0||l.wordRadix<256)return std::nullopt;
+    Nat current=rank,scale=1;
+    for(std::size_t skipped=0;;++skipped){
+        if(current<=1)return std::nullopt;
+        const auto site=(current%l.siteRadix).convert_to<std::size_t>();
+        if(site>=l.sites.size())return std::nullopt;
+        const auto& row=l.source[l.sites[site]];
+        const auto owned=row.op==T::Op::callLocal?row.b:0;
+        const Nat frameScale=rankPower(l.wordRadix,l.base.registers+owned)*l.siteRadix;
+        const Nat prefix=current/frameScale,digits=current%frameScale;
+        if(prefix<1)return std::nullopt;
+        if(skipped==depth){
+            return RankSlice{prefix,rank%scale,scale,digits,frameScale,site,owned};
+        }
+        scale*=frameScale;current=prefix;
+    }
+}
+inline Nat closeAncestor(const RankSlice& s){
+    return (s.prefix*s.frameScale+s.frameDigits)*s.suffixScale+s.suffix;
+}
+inline std::optional<unsigned> ancestorWord(const Layout& l,const RankSlice& s,bool memory,std::size_t offset){
+    const auto regs=l.base.registers;
+    if(offset>=(memory?s.owned:regs))return std::nullopt;
+    const std::size_t exponent=memory?regs+s.owned-1-offset:regs-1-offset;
+    const Nat weight=rankPower(l.wordRadix,exponent)*l.siteRadix;
+    const auto value=((s.frameDigits/weight)%l.wordRadix).convert_to<unsigned>();
+    if(value>255)return std::nullopt;
+    return value;
+}
+// Candidate numeric edit; caller must supply actual generation, lifetime
+// and permissions before any future generated macro can commit it.
+inline std::optional<Nat> replaceAncestorWord(const Layout& l,const Nat& rank,std::size_t depth,bool memory,std::size_t offset,unsigned value){
+    if(value>255)return std::nullopt;
+    auto s=reopenAncestor(l,rank,depth);if(!s)return std::nullopt;
+    auto old=ancestorWord(l,*s,memory,offset);if(!old)return std::nullopt;
+    const auto regs=l.base.registers;
+    const std::size_t exponent=memory?regs+s->owned-1-offset:regs-1-offset;
+    const Nat weight=rankPower(l.wordRadix,exponent)*l.siteRadix;
+    s->frameDigits+=(Nat(value)-Nat(*old))*weight;
+    return closeAncestor(*s);
+}
 // Observer is separate from all rule execution. Decode only for source
 // comparison/replay; no whole-stack integer is used as a FRACTRAN integer.
 inline T::State observe(const Layout& l,const Macro& m,const T::State& previous){

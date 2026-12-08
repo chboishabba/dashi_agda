@@ -188,3 +188,37 @@ module QuotientResidual (k : Nat) where
   subtractExact : (u : Nat) → u < suc k →
     B.pop (B.push 1 u) ≡ (1 , u)
   subtractExact u small = B.popPush 1 u small
+
+
+-- Exact ancestor zipper: an arbitrary skipped suffix is one mixed-radix
+-- digit in the product of the skipped frame radices. Keep the extent,
+-- as in the PNP split-stack numeric transport; do not infer it from zero
+-- digits or the magnitude of the payload.
+module RankedAncestor (frameRadixMinusOne suffixRadixMinusOne : Nat) where
+  module F = Radix frameRadixMinusOne
+  module S = Radix suffixRadixMinusOne
+
+  close : Nat → Nat → Nat → Nat
+  close prefix frame suffix = S.push (F.push prefix frame) suffix
+
+  reopen : Nat → Nat × (Nat × Nat)
+  reopen rank with S.pop rank
+  ... | trunk , suffix with F.pop trunk
+  ...   | prefix , frame = prefix , (frame , suffix)
+
+  reopenClose : (prefix frame suffix : Nat) →
+    frame < F.base → suffix < S.base →
+    reopen (close prefix frame suffix) ≡ (prefix , (frame , suffix))
+  reopenClose prefix frame suffix frameBound suffixBound
+    rewrite S.popPush (F.push prefix frame) suffix suffixBound
+          | F.popPush prefix frame frameBound = refl
+
+  -- A replacement changes only the selected frame digit. Prefix and
+  -- skipped suffix are the exact original values, including zero padding.
+  replacementExact : (prefix old new suffix : Nat) →
+    old < F.base → new < F.base → suffix < S.base →
+    reopen (close prefix old suffix) ≡ (prefix , (old , suffix)) ×
+    reopen (close prefix new suffix) ≡ (prefix , (new , suffix))
+  replacementExact prefix old new suffix oldBound newBound suffixBound =
+    reopenClose prefix old suffix oldBound suffixBound ,
+    reopenClose prefix new suffix newBound suffixBound

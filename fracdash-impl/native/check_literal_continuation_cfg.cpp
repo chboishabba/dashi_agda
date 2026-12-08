@@ -81,6 +81,35 @@ int main(int argc,char** argv){
         }
         assert(ref.status==T::Status::trapped&&ref.fault==T::Fault::stack);++traps;
     }
+    // Variable frame extent, exact suffix restoration and local edit.
+    // Use the actual native rank packing; do not inject the edited rank
+    // into a running history before reference authority is implemented.
+    {
+        const T::Program mixed{row(call,0,0,0,0,{1,{}},{1,{}}),
+            row(callLocal,0,0,2,0,{2,{}},{2,{}}),row(halt)};
+        const auto l=L::compile(mixed,3,2,packing);
+        Nat rank=1;
+        auto push=[&](std::size_t site,const std::vector<unsigned>& mem,const std::vector<unsigned>& regs){
+            for(auto v:mem)rank=rank*l.wordRadix+v;
+            for(auto v:regs)rank=rank*l.wordRadix+v;
+            rank=rank*l.siteRadix+site;
+        };
+        push(1,{9,10},{1,2,3});push(0,{},{4,5,6});push(1,{11,12},{7,8,9});
+        for(std::size_t d=0;d<3;++d){
+            const auto v=L::reopenAncestor(l,rank,d);assert(v&&L::closeAncestor(*v)==rank);
+            assert(L::ancestorWord(l,*v,false,0)==(d==0?7u:d==1?4u:1u));
+            assert(!L::ancestorWord(l,*v,false,3));
+        }
+        assert(!L::reopenAncestor(l,rank,3));
+        assert(!L::replaceAncestorWord(l,rank,1,true,0,42));
+        const auto edited=L::replaceAncestorWord(l,rank,2,true,1,42);assert(edited);
+        const auto before=L::reopenAncestor(l,rank,2),after=L::reopenAncestor(l,*edited,2);
+        assert(before&&after&&before->prefix==after->prefix&&before->suffix==after->suffix&&before->site==after->site);
+        assert(L::ancestorWord(l,*after,true,0)==9u&&L::ancestorWord(l,*after,true,1)==42u);
+        assert(L::replaceAncestorWord(l,*edited,2,true,1,10)==rank);
+        assert(!L::replaceAncestorWord(l,rank,2,true,1,256));
+        ++points;
+    }
     // Small original integer oracle: the same finite table has one prime
     // per control/lane, independent of call depth. Compare actual n*a % b
     // first-applicable scan at selected original microclock coordinates.
