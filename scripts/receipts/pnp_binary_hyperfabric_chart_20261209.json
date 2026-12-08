@@ -1,6 +1,6 @@
 {
   "cap": 10000000,
-  "source": "f8329d27a3c8948fd619964d76ce7001f4afd883",
+  "source": "31f6519f332371f42c000a872b97d34dcdd78990",
   "small": 6,
   "large": 18,
   "points": 26112,
@@ -703,6 +703,92 @@
         "chartPoints": 6656
       },
       "witness": "5186242493631865653132859726718394074067801536465758582912226874390895543864025663115354175999160495842151965945961633333438467357911483058426741441726775958460440955460312866043189241617540163"
+    }
+  ],
+  "additional": [
+    {
+      "kind": "wide-parity-tautology",
+      "k": 4,
+      "work": 10188,
+      "width": 4,
+      "tautologies": 1
+    },
+    {
+      "kind": "single-coordinate-interval",
+      "k": 4,
+      "work": 7929,
+      "rootFlip": true,
+      "width": 2
+    },
+    {
+      "kind": "wide-parity-tautology",
+      "k": 8,
+      "work": 28342,
+      "width": 4,
+      "tautologies": 1
+    },
+    {
+      "kind": "single-coordinate-interval",
+      "k": 8,
+      "work": 25044,
+      "rootFlip": false,
+      "width": 2
+    },
+    {
+      "kind": "wide-parity-tautology",
+      "k": 16,
+      "work": 89148,
+      "width": 4,
+      "tautologies": 1
+    },
+    {
+      "kind": "single-coordinate-interval",
+      "k": 16,
+      "work": 90249,
+      "rootFlip": false,
+      "width": 2
+    },
+    {
+      "kind": "wide-parity-tautology",
+      "k": 32,
+      "work": 308718,
+      "width": 4,
+      "tautologies": 1
+    },
+    {
+      "kind": "single-coordinate-interval",
+      "k": 32,
+      "work": 330166,
+      "rootFlip": true,
+      "width": 2
+    },
+    {
+      "kind": "wide-parity-tautology",
+      "k": 64,
+      "work": 1139667,
+      "width": 4,
+      "tautologies": 1
+    },
+    {
+      "kind": "single-coordinate-interval",
+      "k": 64,
+      "work": 1234402,
+      "rootFlip": false,
+      "width": 2
+    },
+    {
+      "kind": "wide-parity-tautology",
+      "k": 128,
+      "work": 4368465,
+      "width": 4,
+      "tautologies": 1
+    },
+    {
+      "kind": "single-coordinate-interval",
+      "k": 128,
+      "work": 4768816,
+      "rootFlip": true,
+      "width": 2
     }
   ]
 }
