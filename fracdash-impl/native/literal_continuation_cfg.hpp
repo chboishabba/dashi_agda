@@ -27,6 +27,11 @@ struct Layout{
     unsigned wordRadix=256,siteRadix=1;
     Packing packing=Packing::dense;
 };
+// Detached generated-rule receiver. The inputs are private ports; this
+// is NOT an admitted source reference instruction or a permission check.
+struct AncestorEditPorts {
+    std::size_t entry,success,failure,depth,value,suffix;
+};
 class Builder{
     Layout l_;
     G::Compiled& p(){return l_.base.rules;}
@@ -198,10 +203,109 @@ public:
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateLiteralTable(p());
     }
+    // Append a finite original-rule macro for a fixed coordinate and
+    // runtime ancestor depth. Its reverse stack uses the same radix chart,
+    // but stores each frame's site AFTER its reversed words. Thus site
+    // metadata is available before restoring the variable-width frame.
+    // Admitted inputs: canonical rank, byte value, other scratch zero.
+    // The depth is a consumed private request; value and all non-scratch
+    // lanes are retained. This detached receiver grants no loan authority.
+    AncestorEditPorts appendAncestorEdit(bool memory,std::size_t offset){
+        need(!l_.sites.empty(),"ancestor edit needs call sites");
+        const auto depth=++p().scratch,value=++p().scratch,suffix=++p().scratch;
+        const auto entry=fresh(),success=fresh(),failure=fresh(),loop=fresh();
+        const auto goodRestore=fresh(),badRestore=fresh(),invalid=fresh();
+        auto pushOn=[&](std::size_t q,std::size_t stack,std::size_t digit,unsigned radix){
+            q=move(q,stack,l_.work,1,radix);
+            q=move(q,l_.work,stack);
+            return move(q,digit,stack);
+        };
+        auto popOn=[&](std::size_t q,std::size_t stack,std::size_t digit,unsigned radix){
+            q=move(q,stack,l_.work,radix,1);
+            q=move(q,stack,digit);
+            return move(q,l_.work,stack);
+        };
+        auto sitePop=[&](std::size_t q,std::size_t stack){
+            return l_.siteRadix==1?q:popOn(q,stack,l_.siteLane,l_.siteRadix);
+        };
+        auto sitePush=[&](std::size_t q,std::size_t stack){
+            return l_.siteRadix==1?q:pushOn(q,stack,l_.siteLane,l_.siteRadix);
+        };
+        auto dispatch=[&](std::size_t q,std::size_t k,std::size_t dest){
+            if(k)pair(q,dest,{{l_.siteLane,static_cast<unsigned>(k),true}},
+                            {{l_.siteLane,static_cast<unsigned>(k),false}});
+            else pair(q,dest);
+        };
+        auto owned=[&](std::size_t k){
+            const auto& row=l_.source[l_.sites[k]];
+            return row.op==T::Op::callLocal?row.b:std::size_t(0);
+        };
+        // Refuse a non-byte replacement before changing the rank.
+        auto badValue=fresh();
+        pair(entry,badValue,{{value,256,true}},{{value,256,false}});
+        pair(drain(badValue,depth,1),failure);
+        pair(entry,loop,{{suffix,1,false}});
+        auto nonempty=fresh(),skip=fresh(),target=fresh();
+        pair(loop,nonempty,{{l_.stack,2,true}},{{l_.stack,2,false}});
+        pair(loop,badRestore);
+        pair(nonempty,skip,{{depth,1,true}});pair(nonempty,target);
+        const auto regs=l_.base.registers;
+        for(bool selected:{false,true}){
+            auto q=sitePop(selected?target:skip,l_.stack);
+            pair(q,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+            for(std::size_t k=l_.sites.size();k-->0;){
+                auto a=fresh();dispatch(q,k,a);
+                const auto n=owned(k);
+                if(selected&&offset>=(memory?n:regs)){
+                    pair(sitePush(a,l_.stack),badRestore);continue;
+                }
+                for(std::size_t j=0;j<regs+n;++j){
+                    a=popOn(a,l_.stack,l_.arg,l_.wordRadix);
+                    if(selected&&j==(memory?regs+n-1-offset:regs-1-offset))
+                        a=assign(a,value,l_.arg);
+                    a=pushOn(a,suffix,l_.arg,l_.wordRadix);
+                }
+                pair(sitePush(a,suffix),selected?goodRestore:loop);
+            }
+        }
+        // Reopen reverse frames in LIFO order. The site is popped first,
+        // then the words in original push order, then the site is appended
+        // to the original rank. Both exits consume only private request
+        // depth/suffix; refusal restores the entire original rank.
+        for(bool ok:{false,true}){
+            const auto restore=ok?goodRestore:badRestore;
+            auto nonemptySuffix=fresh(),emptySuffix=fresh();
+            pair(restore,nonemptySuffix,{{suffix,2,true}},{{suffix,2,false}});
+            pair(restore,emptySuffix);
+            auto q=sitePop(nonemptySuffix,suffix);
+            pair(q,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+            for(std::size_t k=l_.sites.size();k-->0;){
+                auto a=fresh();dispatch(q,k,a);
+                for(std::size_t j=0;j<regs+owned(k);++j){
+                    a=popOn(a,suffix,l_.arg,l_.wordRadix);
+                    a=pushOn(a,l_.stack,l_.arg,l_.wordRadix);
+                }
+                pair(sitePush(a,l_.stack),restore);
+            }
+            auto clear=drain(emptySuffix,suffix,1);
+            pair(drain(clear,depth,1),ok?success:failure);
+        }
+        p().index.assign(p().controls,{});
+        for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
+        G::validateLiteralTable(p());
+        return {entry,success,failure,depth,value,suffix};
+    }
     Layout finish(){return std::move(l_);}
 };
 inline Layout compile(T::Program p,std::size_t regs,std::size_t mem,Packing packing=Packing::dense){
     return Builder(std::move(p),regs,mem,packing).finish();
+}
+inline std::pair<Layout,AncestorEditPorts> compileAncestorEdit(
+    T::Program p,std::size_t regs,std::size_t mem,bool memory,std::size_t offset,
+    Packing packing=Packing::dense){
+    Builder b(std::move(p),regs,mem,packing);
+    auto ports=b.appendAncestorEdit(memory,offset);
+    return {b.finish(),ports};
 }
 inline G::State seed(const Layout& l,const T::State& s){
     need(s.status==T::Status::live&&s.fault==T::Fault::none&&s.stack.empty()&&s.effects.empty()&&s.wraps.empty(),"seed history");
