@@ -138,3 +138,27 @@ referenceSeparates :
   power (waveAdd positive positive) ≡ power (waveAdd positive negative) →
   ⊥
 referenceSeparates ()
+
+-- Signed defect in additive form. newInput = oldInput + dx and
+-- newOperator = oldOperator + dA. No cancellation assumption on dx or dA.
+-- The native fixed-topology update computes the equivalent per-edge
+-- difference of products and accumulates only affected destinations.
+operatorDefect : ∀ (old dA : Linear) x dx →
+  run (addLinear old dA) (waveAdd x dx) ≡
+  waveAdd (run old x)
+    (waveAdd (run dA x) (run (addLinear old dA) dx))
+operatorDefect old dA x dx =
+  trans (preservesAdd (addLinear old dA) x dx)
+        (waveAssoc (run old x) (run dA x) (run (addLinear old dA) dx))
+
+unchangedEdge : ∀ (f : Linear) x →
+  run f (waveAdd x zeroWave) ≡ run f x
+unchangedEdge f x = cong (run f) (waveRightZero x)
+
+-- Reopening after cancellation requires retained operators: the zero
+-- aggregate by itself has no record of the two contributing histories.
+cancelledWorld : waveAdd positive negative ≡ zeroWave
+cancelledWorld = oppositeCancellation
+
+reopenedWorld : power (waveAdd positive positive) ≡ (+ 4)
+reopenedWorld = refl
