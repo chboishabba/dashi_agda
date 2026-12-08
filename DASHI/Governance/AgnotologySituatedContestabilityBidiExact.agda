@@ -152,3 +152,52 @@ revisionAcquisitionNotCoarseTemporalUpdate = contestableSurfaceCannotRecoverRevi
 jointFaceStillIndependent :
   D.FactorsThrough Face.boundaryObserver Face.faceConsumer → ⊥
 jointFaceStillIndependent = Audit.pairwiseAgreementNotJointFace
+
+
+-- Use Brown's existing eleven-coordinate carrier, not a replacement ontology.
+-- This bounded audit asks whether three declared protections all hold.
+-- It is NOT a complete criterion for safety, consent, or autonomous choice.
+both : Bool → Bool → Bool
+both true b = b
+both false _ = false
+
+protectionGate : Epistemic.EpistemicReopeningState → Bool
+protectionGate s = both (Epistemic.disagreementWithoutBelongingPenalty s)
+  (both (Epistemic.revisionWithoutMaterialPenalty s)
+    (Epistemic.exitWithoutEpistemicIsolation s))
+
+visibleCounterEvidenceAndContest :
+  Epistemic.EpistemicReopeningState → Bool × Bool
+visibleCounterEvidenceAndContest =
+  O.pairObserver Epistemic.counterEvidenceAccessible Epistemic.authorityClaimsContestable
+
+protectionCoordinates :
+  Epistemic.EpistemicReopeningState → Bool × (Bool × Bool)
+protectionCoordinates s =
+  Epistemic.disagreementWithoutBelongingPenalty s ,
+  (Epistemic.revisionWithoutMaterialPenalty s , Epistemic.exitWithoutEpistemicIsolation s)
+
+protectionDecoder : Bool × (Bool × Bool) → Bool
+protectionDecoder (belonging , (material , isolation)) =
+  both belonging (both material isolation)
+
+protectedButSameAccess restrictedButSameAccess : Epistemic.EpistemicReopeningState
+protectedButSameAccess = Epistemic.openEpistemicState
+restrictedButSameAccess = Epistemic.epistemic-reopening-state
+  true true true true true true true false true true true
+
+counterEvidenceContestNotProtectionGate :
+  D.FactorsThrough visibleCounterEvidenceAndContest protectionGate → ⊥
+counterEvidenceContestNotProtectionGate =
+  D.nonDescentWitnessBlocksFactorization
+    (D.consumerNonDescentWitness protectedButSameAccess restrictedButSameAccess
+      refl (λ ()))
+
+-- Non-tautological positive factorisation: preserve the three separate
+-- protection coordinates rather than using the desired Boolean as residual.
+protectionCoordinatesRecoverGate :
+  D.FactorsThrough
+    (O.pairObserver visibleCounterEvidenceAndContest protectionCoordinates)
+    protectionGate
+protectionCoordinatesRecoverGate =
+  F.factorizedRefinement (λ p → protectionDecoder (proj₂ p)) (λ s → refl)
