@@ -92,7 +92,7 @@ function portfolio(n,F,K,P,Q,R,caps={}){
  let S=K.compile(n,F,limit);if(!pay(S.work,0)||S.status!=="SYSTEM")return done("UNKNOWN");
  let rows=[];for(let r of S.rows){if(!pay(2+r.terms.length,2+2*r.terms.length))return done("UNKNOWN");let a=r.terms.map(t=>t.slice()),h=mod(-r.target-a.reduce((s,[,b])=>s+b,0));if(h)a.push([S.variables,h]);rows.push(a)}
  let m=S.variables+1,share=caps.preShare??0.25;
- a=momentCuts(m,rows,{...caps,mode:caps.mode??"local",work:Math.floor((limit-work)*share),cells:Math.floor((mem-cells)*share)});if(!pay(a.work,a.cells))throw Error("moment charge");
+ a=(caps.mode==='triad'?triadCuts:momentCuts)(m,rows,{...caps,mode:caps.mode??"local",work:Math.floor((limit-work)*share),cells:Math.floor((mem-cells)*share)});if(!pay(a.work,a.cells))throw Error("moment charge");
  v=replayMoments(m,rows,a,{work:Math.floor((limit-work)*share),cells:Math.floor((mem-cells)*share)});if(!pay(v.work,v.cells))throw Error("replay charge");
  if(v.status==="VERIFIED_EMPTY"){route="sparse-moment-certificate";return done("EMPTY",{certificate:a})}
  function finish(word){let charge=1+S.variables+12*S.gates.length+F.reduce((s,r)=>s+1+r.length,0)+S.rows.reduce((s,r)=>s+1+r.terms.length,0);if(!pay(charge,S.variables))return done("UNKNOWN");let x=K.codeReopen(S,word),model=x.slice(0,n);if(!K.originalWitness(S,model)||!K.lift(S,model).every((v,i)=>v===x[i]))throw Error("literal replay");return done("WITNESS",{model})}
@@ -115,5 +115,29 @@ function campaign(K,G){
  const tamper=JSON.parse(JSON.stringify(full));if(tamper.cert.length)tamper.cert[0].terms[0][2]=3-tamper.cert[0].terms[0][2];else tamper.contradiction.terms[0][2]=3-tamper.contradiction.terms[0][2];if(replayMoments(12,H,tamper,caps).status!=="REJECTED")throw Error("tamper");
  return {stats,cnf,fixture:{local:{status:local.status,work:local.work,cuts:local.cert.length},full:{status:full.status,work:full.work,cuts:full.cert.length},verify:verify.status,replayWork:verify.work,quotient:q.status},tamper:"REJECTED"}
 }
-module.exports={momentCuts,replayMoments,signedQuotient,portfolio,campaign};
+function triadCuts(n,rows,caps={}){
+ const mod=x=>(x%3+3)%3,limit=caps.work??3e7,mem=caps.cells??5e6,stop={};let work=0,cells=0,cert=[],known=new Set();
+ const pay=(w,c=0)=>{if(w>limit-work||c>mem-cells)throw stop;work+=w;cells+=c};
+ const done=status=>({status,work,cells,cert,generated:0,peak:0});
+ try{
+  if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(limit)||limit<0||!Number.isSafeInteger(mem)||mem<0)throw Error("caps");
+  pay(1+n+rows.length);
+  for(let r=0;r<rows.length;r++){let row=rows[r],last=-1;pay(1+row.length);for(let [i,a] of row){if(!Number.isInteger(i)||i<=last||i>=n||(a!==1&&a!==2))throw Error("source");last=i}
+   if(row.length!==3)continue;let [[i,a],[j,b],[k,c]]=row;
+   for(let [v,s,w,t] of [[j,b,k,c],[k,c,j,b]]){let cut=[[i,1],[v,mod(-a*s)]],key=cut.map(z=>z.join(":")).join(",");pay(1+key.length);if(known.has(key))continue;
+    pay(6,1+key.length+4+9);known.add(key);cert.push({anchor:i,row:cut,terms:[[r,i,a],[r,v,s],[r,w,mod(-t)]]});
+   }
+  }return done("RESIDUAL")
+ }catch(e){if(e!==stop)throw e;return done("UNKNOWN")}
+}
+function debtCampaign(G,K){
+ const C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>i>>j&1?-v:v)),caps={work:3e7,cells:5e6,width:8,mode:"triad"};let stats={cases:0,points:0,witness:0,empty:0,unknown:0,baseUnknown:0,work:0,baseWork:0,seedChecks:0};
+ for(let mask=0;mask<256;mask++){let F=C.filter((_,i)=>mask>>i&1),Q=[...F.map(c=>[-4,...c]),[4]],S=K.compile(4,Q,caps.work),a=G.portfolio(4,Q,K,null,null,null,caps),b=K.hyperfabricSource(S,{...caps,work:caps.work-S.work,goal:"witness"});let yes=false;
+  for(let i=0;i<8;i++){let x=[i&1,i>>1&1,i>>2&1];let want=F.every(c=>c.some(l=>x[Math.abs(l)-1]===Number(l>0)));yes||=want;stats.points++;let defect=Q.filter(c=>!c.some(l=>[...x,0][Math.abs(l)-1]===Number(l>0))).length;if(defect!==1||K.originalWitness(S,[...x,1])!==want)throw Error("debt");stats.seedChecks++}
+  if(a.status!=="UNKNOWN"&&(a.status==="WITNESS")!==yes)throw Error("debt decision");
+  if(a.status==="WITNESS"&&(a.model[3]!==1||!F.every(c=>c.some(l=>a.model[Math.abs(l)-1]===Number(l>0)))))throw Error("debt pull");
+  stats.cases++;stats[a.status.toLowerCase()]++;stats.baseUnknown+=+(b.status==="UNKNOWN");stats.work+=a.work;stats.baseWork+=b.work+S.work;
+ }return stats
+}
+module.exports={momentCuts,replayMoments,signedQuotient,portfolio,campaign,triadCuts,debtCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_f3_functional_motif_20261208.js')),null,2));
