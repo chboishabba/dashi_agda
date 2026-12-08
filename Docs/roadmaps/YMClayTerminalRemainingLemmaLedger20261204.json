@@ -2316,5 +2316,18 @@
     "verification": "finite local reference controls and visual inspection; analytic and kernel acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P86InvariantJetReopening": {
+    "proof": "Docs/physics/YMClayTerminalInvariantJetReopening20261208.md",
+    "formal": "DASHI/Physics/YangMills/BalabanInvariantJetReopeningExact.agda",
+    "regression": "scripts/check_ym_invariant_jet_reopening.py",
+    "scriptBlob": "9e863071871285eea77dbd4bbfc4ff12aceee274",
+    "exactControls": 1623,
+    "status": "conditional",
+    "scope": "Galerkin solve-energy jet preservation through 2r+1; exact central dyadic transverse response rank 6; fixed finite regular source extraction of quantum marginal",
+    "remaining": "actual nonlinear adjoint vertex solve/trace support, directed integration, physical-depth running, reflected Gram and nonperturbative retained mass margin",
+    "verification": "local rational flat source replay; analytic and kernel acceptance pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
