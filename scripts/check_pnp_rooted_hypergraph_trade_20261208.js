@@ -127,6 +127,7 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  order.sort((a,b)=>{B.pay();return compare(b,a)});
  for(const v of order){const q=piv.get(v),a=new Set();let b=q.b;for(const w of q.a){B.pay();if(w===v)continue;const f=forms[w];if(!f)throw Error("chart ordering");xor(a,f.a);b^=f.b}forms[v]={a,b}}
  stats.chartRank=piv.size;stats.chartFree=free.length;stats.chartWidth=0;stats.chartClauses=0;stats.chartPoints=0;
+ if(opts.separator)return separatorFabric(K,n,H,forms,free,B,stats,opts.separatorWidth??6);
  let G=[];
  for(const c of H){let S=new Set();for(const l of c){B.pay();for(const j of forms[Math.abs(l)].a){B.pay();S.add(j)}}
   // A wide original clause may be a chart tautology. Its falsity is a
@@ -157,6 +158,87 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  const y=new Int8Array(n+1);B.pay(1+n);
  for(let v=1;v<=n;v++){const f=forms[v];let b=f.b;for(const j of f.a){B.pay(1+free.length);b^=Number(Boolean(I.x&(1n<<BigInt(j-1))))}y[v]=b}
  return {y};
+}
+
+function separatorFabric(K,n,H,forms,free,B,stats,width=6){
+ if(!Number.isInteger(width)||width<0||width>10)throw Error("separator width");
+ const q=free.length,adj=Array.from({length:q+1},()=>new Set()),factors=[],trace=[];
+ B.pay(1+q);
+ const sort=a=>a.sort((u,v)=>{B.pay();return u-v});
+ function clique(ids){for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){B.pay();adj[ids[i]].add(ids[j]);adj[ids[j]].add(ids[i])}}
+ function read(f,ids,mask){let a=0;for(let j=0;j<f.ids.length;j++){B.pay(1+ids.length);let p=ids.indexOf(f.ids[j]);if(p<0)throw Error("separator scope");a|=((mask>>p)&1)<<j}return f.table[a]}
+ stats.separatorWidth=0;stats.separatorRows=0;stats.separatorFactors=0;stats.separatorPivots=0;stats.separatorOrder=[];
+ // Actual original clauses: exact local pullback; remove only constants or
+ // full tables, never an untested marginal. A bounded bag includes pivot.
+ for(const c of H){
+  const S=new Set();for(const l of c){B.pay();for(const j of forms[Math.abs(l)].a){B.pay();S.add(j)}}
+  const ids=sort([...S]);if(ids.length>width+1)return {reason:"separator input width"};
+  const table=new Uint8Array(1<<ids.length);let count=0;B.pay(table.length);
+  for(let mask=0;mask<table.length;mask++){
+   let ok=false;for(const l of c){B.pay();const f=forms[Math.abs(l)];let b=f.b;for(const j of f.a){B.pay(1+ids.length);b^=(mask>>ids.indexOf(j))&1}if(b===Number(l>0))ok=true}
+   table[mask]=Number(ok);count+=Number(ok);stats.separatorRows++;
+  }
+  if(!count)return {reason:"separator local obstruction"};
+  if(count===table.length)continue;
+  // Exact inessential-coordinate removal, including constants after pullback.
+  let keep=ids.filter((_,j)=>{for(let m=0;m<table.length;m++){B.pay();if(table[m]!==table[m^(1<<j)])return true}return false});
+  let compact=new Uint8Array(1<<keep.length);B.pay(compact.length);for(let m=0;m<compact.length;m++){let a=0;for(let j=0;j<keep.length;j++){B.pay(1+ids.length);a|=((m>>j)&1)<<ids.indexOf(keep[j])}compact[m]=table[a]}
+  clique(keep);factors.push({ids:keep,table:compact});stats.separatorFactors++;
+ }
+ const live=new Set(Array.from({length:q},(_,i)=>i+1)),order=[],bags=[];
+ while(live.size){
+  let v=0;for(const u of live){B.pay();if(!v||adj[u].size<adj[v].size||adj[u].size===adj[v].size&&u<v)v=u}
+  const ns=sort([...adj[v]]);stats.separatorWidth=Math.max(stats.separatorWidth,ns.length);
+  if(ns.length>width)return {reason:"separator induced width"};
+  order.push(v);bags.push(ns);clique(ns);for(const u of ns){B.pay();adj[u].delete(v)}adj[v].clear();live.delete(v)
+ }
+ stats.separatorOrder=order.slice();const rank=new Int32Array(q+1);for(let i=0;i<q;i++){B.pay();rank[order[i]]=i}
+ const buckets=Array.from({length:q},()=>[]);
+ function route(f){let i=q;for(const v of f.ids){B.pay();i=Math.min(i,rank[v])}if(i===q){if(!f.table[0])return false}else buckets[i].push(f);return true}
+ for(const f of factors)if(!route(f))return {reason:"separator obstruction"};
+ for(let i=0;i<q;i++){
+  const v=order[i],active=buckets[i],S=new Set();for(const f of active)for(const u of f.ids){B.pay();if(u!==v)S.add(u)}
+  const ids=sort([...S]);if(ids.some(u=>!bags[i].includes(u)))throw Error("fill certificate");
+  const full=[v,...ids],table=new Uint8Array(1<<ids.length),choice=new Uint8Array(table.length);B.pay(2*table.length);
+  let count=0;for(let m=0;m<table.length;m++){let a=active.every(f=>read(f,full,m<<1)),b=active.every(f=>read(f,full,(m<<1)|1));B.pay(2+active.length);table[m]=Number(a||b);choice[m]=Number(!a&&b);count+=table[m];stats.separatorRows+=2}
+  trace.push({v,ids,table,choice});stats.separatorPivots++;
+  if(!count)return {reason:"separator obstruction"};
+  if(count!==table.length&&!route({ids,table}))return {reason:"separator obstruction"};
+ }
+ const bits=new Uint8Array(q+1);B.pay(q+1);
+ for(let i=trace.length-1;i>=0;i--){let t=trace[i],m=0;for(let j=0;j<t.ids.length;j++){B.pay();m|=bits[t.ids[j]]<<j}if(!t.table[m])throw Error("separator reopening");bits[t.v]=t.choice[m]}
+ const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++){let f=forms[v],b=f.b;for(let j of f.a){B.pay();b^=bits[j]}y[v]=b}return {y}
+}
+
+function separatorCampaign(K){
+ const cap=30000000,rows=[],controls=[];let points=0,small=0;
+ const ck=(x,m)=>{if(!x)throw Error(m)};
+ function specimen(k,t){
+  let seed=132369+k*137+t,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+  let n=4*k+1,ids=Array.from({length:4*k},(_,i)=>i+2);for(let i=ids.length-1;i>0;i--){let j=rnd(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}
+  const L=ids.map(v=>rnd(2)?v:-v),x=i=>L[i%k],p=i=>L[k+i],s=i=>L[2*k+i],z=i=>L[3*k+i],F=[[1]],scopes=[],cross=[];
+  function row(c){scopes.push(c);F.push([-1,...c]);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-1,-c[i],-c[j]])}
+  let plant=1n;function set(l,b){if((l>0)===b)plant|=1n<<BigInt(Math.abs(l)-1)}
+  for(let i=0;i<k;i++){row([x(i),p(i),s(i)]);row([x(i+1),-p(i),z(i)]);let c=[x(i),x(i+1),x(i+2)];cross.push(c);F.push([-1,...c]);let a=i%3===0,b=(i+1)%3===0,pp=b;set(x(i),a);set(p(i),pp);set(s(i),!a&&!pp);set(z(i),!b&&pp)}
+  return {n,F,plant,L,scopes,cross,k}
+ }
+ function run(a,opts={},budget=cap){let B=new K.Work(budget);try{let Q=K.productiveSource(a.n,a.F,0n,B);ck(Q.defect===1,"one defect");let r=hyperTrade(K,a.n,Q,B.left,{chart:true,chartCross:true,separator:true,...opts});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original replay");return {...r,totalWork:budget-B.left+r.work}}catch(e){if(!(e instanceof K.Refusal))throw e;return {status:"UNKNOWN",reason:"source budget",totalWork:budget-B.left}}}
+ for(let k of [3,6,12,24,48,96,144])for(let t=0;t<3;t++){
+  const a=specimen(k,t);ck(K.valid(a.F,a.plant),"fixture");let r=run(a);ck(r.status==="WITNESS","separator "+k+" "+JSON.stringify(r));ck(r.stats.chartFree===2*k&&r.stats.chartRank===2*k,"independent rows");ck(r.stats.separatorWidth<=6&&r.stats.separatorPivots===2*k,"width");
+  let solutions=null;if(k===3){solutions=0;for(let v=0n;v<1n<<BigInt(a.n);v++){points++;if(K.valid(a.F,v))solutions++}ck(solutions>0,"small");small++}
+  let prev=run(a,{separator:false,smallChart:true});ck(prev.status==="UNKNOWN"&&prev.reason==="nonbinary chart","prior refusal");
+  rows.push({k,t,n:a.n,solutions,prior:prev.status,result:r});
+  if(t===0){
+   const all=(1n<<BigInt(a.n))-1n,v=1n<<BigInt(Math.abs(a.L[0])-1),A=a.plant&v,S=A?all:all^v;
+   let pin=run(a,{interval:{x:0n,A,S}});ck(pin.status==="WITNESS"&&((BigInt(pin.witness)&v)===A),"interval");controls.push({kind:"pin",k,result:pin});
+   let budget=run(a,{},0);ck(budget.status==="UNKNOWN","cap");controls.push({kind:"cap",k,result:budget});
+   if(k>=12){let w={...a,F:a.F.concat([[-1,...a.L.slice(0,8)]])},z=run(w);ck(z.status==="UNKNOWN"&&z.reason==="separator input width","wide control");controls.push({kind:"wide",k,result:z})}
+  }
+ }
+ // All eight patterns forbidden on the SAME original triple. No positive
+ // result may be published for this inhabited-parity but empty CNF.
+ let a=specimen(3,0),c=a.L.slice(0,3),bad={...a,F:a.F.concat(Array.from({length:8},(_,m)=>[-1,...c.map((l,j)=>(m>>j&1)?-l:l)]))};let z=run(bad);ck(z.status==="UNKNOWN","empty control");controls.push({kind:"empty",result:z});
+ return {cap,small,points,rows,controls}
 }
 
 function smallFabricFactor(K,n,H,forms,free,B,stats){
@@ -234,5 +316,5 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
  return {cap,rows};
 }
 
-module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign};
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
