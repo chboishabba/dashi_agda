@@ -316,3 +316,7 @@ Actual original conductor tails are nonnegative and admit a common two-input pre
 ## 8 December 2026 — portfolio pass 24
 
 Nested orientation Gram Schur potential has a rank-sized positive-metric bound and exact derivative identities; this is a finite direct representation channel, not continuum coercivity. Residual stabilizer pinning requires exact local support closure and independent component admission. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Exact signed character contraction distinguishes row-space membership from nonzero source transport. The rank/phase receiver is finite, source-specific, and supplies no common strict physical margin by itself. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

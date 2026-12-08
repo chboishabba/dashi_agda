@@ -559,3 +559,7 @@ Original E8 Budget record sum/difference constructors and two-input scalar pairi
 ## 8 December 2026 — portfolio pass 24
 
 Nested Gram potential and self-dual stabilizer reduction operate on admitted explicit carriers. E8 two-input conductor budget source retained; real-coordinate completion and native Agda elaboration remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Rank/phase projection identifies actual supported signed source amplitudes; geometric support alone need not give a nonzero scalar pairing. E8 two-input budget source preserved; native elaboration and real-coordinate completion remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

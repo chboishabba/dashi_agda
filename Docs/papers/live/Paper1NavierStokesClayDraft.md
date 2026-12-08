@@ -885,3 +885,7 @@ Six-lane owner 1afe4680 retained. No new uniform surviving joint core estimate; 
 ## 8 December 2026 — portfolio pass 24
 
 The latest cross-paper controls distinguish independently admissible residual histories from joint synchronized coverage; the original surviving joint NS core is still unpaid. Neither the finite palette reduction nor the YM linear direct rank potential establishes Navier–Stokes nonlinear regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+The signed half-character example confirms that admissible geometry need not transmit a nonzero source amplitude. No new NS nonlinear estimate; the actual surviving joint core and physical regularity gate remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

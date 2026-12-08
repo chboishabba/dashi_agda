@@ -1018,3 +1018,7 @@ Two-input energy budget and positive-operator jet enclosure are finite/construct
 ## 8 December 2026 — portfolio pass 24
 
 The weighted nested Gram determinant quotient has an exact Schur minimum and rank-sized bound. It is not an identified constrained Einstein Hessian; accessible original physical Hessian remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Source-visible character elimination is an exact finite binary contraction, not an identified constrained physical Einstein Hessian. Preserve the original constrained producer and calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
