@@ -11,6 +11,7 @@ open import Data.Vec.Base using (Vec; []; _∷_)
 import Data.Fin.Base as F
 open import Relation.Nullary using (yes; no)
 import DASHI.ComputerScience.HyperfabricOwnedContinuationExact as O
+import DASHI.ComputerScience.HyperfabricMemoryLoanJoinExact as Loans
 
 module Lens (W : Set) where
   get : ∀ {n} → F.Fin n → Vec W n → W
@@ -132,6 +133,91 @@ module Address (W : Set) (z : W) (r n : Nat) where
     Frames.get j (replace p v xs) ≡ Frames.get j xs
   otherFrame p j apart v xs =
     Frames.getOther (position p) j apart (edit (owner p xs) (offset p) v) xs
+
+
+  -- A monotonically issued natural generation is separate from relative
+  -- stack position. No wrap or generation recycling is admitted.
+  stepBound : (n : Nat) → n ≤ suc n
+  stepBound zero = z≤n
+  stepBound (suc n) = s≤s (stepBound n)
+
+  oldNotIssued : ∀ {old next} → old < next → old ≡ next → ⊥
+  oldNotIssued {old} {next} older eq =
+    <⇒≱ older (subst (λ x → next ≤ x) (sym eq) ≤-refl)
+
+  record EpochStack : Set where
+    constructor epochStack
+    field
+      depth : Nat
+      frames : Vec Activation depth
+      nextGeneration : Nat
+      liveBelow : (i : F.Fin depth) →
+        generation (Frames.get i frames) < nextGeneration
+  open EpochStack public
+
+  emptyEpoch : EpochStack
+  emptyEpoch = epochStack zero [] zero (λ ())
+
+  pushFresh : EpochStack → Owned.Frame r n → EpochStack
+  pushFresh (epochStack d xs next below) f =
+    epochStack (suc d) (activation next f ∷ xs) (suc next) proof
+    where
+    proof : (i : F.Fin (suc d)) →
+      generation (Frames.get i (activation next f ∷ xs)) < suc next
+    proof F.zero = s≤s ≤-refl
+    proof (F.suc i) = ≤-trans (below i) (stepBound next)
+
+  retireTop : EpochStack → Maybe EpochStack
+  retireTop (epochStack zero [] next below) = nothing
+  retireTop (epochStack (suc d) (x ∷ xs) next below) =
+    just (epochStack d xs next (λ i → below (F.suc i)))
+
+  issueClock : (s : EpochStack) (f : Owned.Frame r n) →
+    nextGeneration (pushFresh s f) ≡ suc (nextGeneration s)
+  issueClock (epochStack d xs next below) f = refl
+
+  freshApart : (s : EpochStack) (i : F.Fin (depth s)) →
+    generation (Frames.get i (frames s)) ≡ nextGeneration s → ⊥
+  freshApart s i = oldNotIssued (liveBelow s i)
+
+  -- A reference to any earlier issued generation cannot authorize an edit
+  -- of the freshly allocated top slot, even when its offset is identical.
+  staleFreshTop : (s : EpochStack) (f : Owned.Frame r n)
+    (p : Ref (suc (depth s))) (v : W) →
+    position p ≡ F.zero →
+    ownerGeneration p < nextGeneration s →
+    write p v (frames (pushFresh s f)) ≡ nothing
+  staleFreshTop (epochStack d xs next below) f (ref F.zero g i) v refl older =
+    staleWrite (ref F.zero g i) v (activation next f ∷ xs) (oldNotIssued older)
+  staleFreshTop (epochStack d xs next below) f (ref (F.suc j) g i) v () older
+
+  -- Reuse the existing conservative may/must path envelope. The caller
+  -- must construct the write key and complete conflicting-loan key (or
+  -- aggregate) from the original typed place/loan relation. This is not
+  -- an issuance theorem or an assertion of full Rust borrow semantics.
+  module LoanWrite (K : Set) where
+    module L = Loans.Facts K
+
+    checkedWrite : ∀ {d} → L.Envelope → K → K → Ref d → W →
+      Vec Activation d → Maybe (Vec Activation d)
+    checkedWrite e permit conflict p v xs with L.must e permit | L.may e conflict
+    ... | true | false = write p v xs
+    ... | _ | _ = nothing
+
+    permittedExact : ∀ {d} (e : L.Envelope) (permit conflict : K)
+      (p : Ref d) (v : W) (xs : Vec Activation d) →
+      L.must e permit ≡ true → L.may e conflict ≡ false →
+      checkedWrite e permit conflict p v xs ≡ write p v xs
+    permittedExact e permit conflict p v xs yesPermit noConflict
+      rewrite yesPermit | noConflict = refl
+
+    pathPermit : ∀ {e actual} → L.Covers e actual →
+      (permit : K) → L.must e permit ≡ true → actual permit ≡ true
+    pathPermit = L.present
+
+    pathNoConflict : ∀ {e actual} → L.Covers e actual →
+      (conflict : K) → L.may e conflict ≡ false → actual conflict ≡ true → ⊥
+    pathNoConflict = L.absent
 
 
 -- Fixed arrays occupy consecutive word slices of the existing owned
