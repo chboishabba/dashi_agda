@@ -53,17 +53,22 @@ function place(t,id){
 // the diagnostic text consumed by the existing admitted frontend.
 // Other statements still use the original strict grammar; no generic
 // instance-resolution or full original-state refinement is asserted.
-function crossCheck(t,body){
- const statements=new Map();let block=null,at=0;
+function statementChart(t,body){
+ const statements=new Map(),locations=new Map(),seen=new Set();let block=null,at=0;
  for(const raw of body.split(/\r?\n/)){
   const b=raw.match(/^bb(\d+)( cleanup)?:$/);
   if(b){if(block!==null)need(at===t.B[block].end,"printed block end");
-   block=n(b[1],t.B.length-1);const x=t.B[block];need((x.kind==="Cleanup")===!!b[2],"printed block kind");at=x.start;continue}
+   block=n(b[1],t.B.length-1);need(!seen.has(block),"duplicate printed block");seen.add(block);const x=t.B[block];need((x.kind==="Cleanup")===!!b[2],"printed block kind");at=x.start;continue}
   if(!raw.trim()||block===null)continue;
   const m=raw.match(/^  (.+)$/);need(m&&at<t.B[block].end&&!statements.has(at),"printed statement");
+  locations.set("blaze:bb"+block+":"+(at-t.B[block].start),at);
   statements.set(at++,m[1].split(" ; ")[0].replace(/ @\d+\.\.\d+$/,""));
  }
- need(block!==null&&at===t.B[block].end&&statements.size===t.stmts,"printed statement coverage");
+ need(block!==null&&at===t.B[block].end&&statements.size===t.stmts&&seen.size===t.B.length,"printed statement coverage");
+ return {statements,locations};
+}
+function crossCheck(t,body){
+ const {statements}=statementChart(t,body),issued=new Set();
  for(const [at,s] of statements){
   const c=t.D.get(at),call=s.match(/^call fn k([0-9a-f]+)<(\d+),(\d+)>/);
   if(c!==undefined){
@@ -71,12 +76,21 @@ function crossCheck(t,body){
   }else need(!s.startsWith("call "),"unbound printed call");
   const borrow=s.match(/^_(\d+) = borrow (shared|mut) (.+) L(\d+) 'o(\d+)$/);
   if(borrow){
-   const l=t.L[+borrow[4]];need(l&&l.at===at&&l.kind===borrow[2]&&l.origin===+borrow[5]&&place(t,l.place)===borrow[3],"loan table/text mismatch");
+   const id=+borrow[4],l=t.L[id];need(l&&!issued.has(id)&&l.at===at&&l.kind===borrow[2]&&l.origin===+borrow[5]&&place(t,l.place)===borrow[3],"loan table/text mismatch");
+   need(+borrow[1]<t.locals&&t.P.some(p=>p.kind==="base"&&p.local===+borrow[1]&&!p.drop),"loan holder place");
+   issued.add(id);
+  }else need(!/\bborrow\b/.test(s),"unsupported printed borrow");
+  // Every printed scalar dereference must have an actual direct
+  // projected place. Unsupported nested/reborrow paths remain refused
+  // by the guarded adapter; this is not a generic operand export.
+  for(const m of s.matchAll(/_(\d+)\.\*/g)){
+   need(t.P.some(p=>p.kind==="deref"&&p.depth===1&&p.local===+m[1]&&!p.drop&&
+     t.P[p.parent]?.kind==="base"&&!t.P[p.parent].drop),"unbound printed dereference");
   }
  }
  for(let i=0;i<t.L.length;i++){
   const l=t.L[i],s=statements.get(l.at);
-  need(s?.endsWith(" L"+i+" 'o"+l.origin),"unbound loan issuance");
+  need(issued.has(i)&&s?.endsWith(" L"+i+" 'o"+l.origin),"unbound loan issuance");
  }
  return true;
 }
@@ -94,4 +108,4 @@ function blockChart(byLabel){
   const i=dense.get(blockLabel(s));need(i!==undefined,"unknown source block target bb"+s);return i;
  }};
 }
-module.exports={parse,crossCheck,blockLabel,blockChart};
+module.exports={parse,crossCheck,statementChart,blockLabel,blockChart};
