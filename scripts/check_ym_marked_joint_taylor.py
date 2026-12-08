@@ -217,10 +217,22 @@ def linear_check(lifts,k,s,w):
     assert max(defect,err)<1e-7
     return defect,err
 
-def adjacent(lifts,k,mu,nu,w,part='all'):
+def report_outer_adjoint(total,lifts,k,mu,nu,w):
+    """Separate only complete orientation-marked adjacent SU2 coefficients."""
+    from check_ym_outer_direct_node import split_su2_node
+    weights=np.asarray(w).reshape(-1,6)
+    if not np.all(weights==weights[0]):
+        raise ValueError('direct node reference requires plane-constant weights')
+    direct,pure=split_su2_node(total,2**len(lifts),k,mu,nu,weights[0])
+    print('outer direct p2 jets',direct,'pure adjoint p2 jets per CA',pure,flush=True)
+    return direct,pure
+
+
+def adjacent(lifts,k,mu,nu,w,part='all',split_adjoint=False):
     """Outer Schur determinant: subtract the actual inner determinant at same saddle.
     Both cross-shell orderings are retained at each node, not doubled.
     """
+    if split_adjoint and part!='all':raise ValueError('complete adjacent node required for adjoint split')
     s=np.eye(4)[mu];zero=np.zeros(4);q=np.zeros((4,3),complex);q[nu,2]=1
     _,_,_,_,T=shear(lifts,zero,s,w);v=mp(T,lambda a:a@q)
     Hi,Ho,I,O,_=shear(lifts,k,zero,w);Hr,Hor,Ir,Or,_=shear(lifts,k,-s,w)
@@ -244,6 +256,7 @@ def adjacent(lifts,k,mu,nu,w,part='all'):
         total={}
         for a in out.values():total=add(total,a)
         print('adjacent total',total,flush=True)
+        if split_adjoint:report_outer_adjoint(total,lifts,k,mu,nu,w)
         if not np.any(k):assert abs(total[Z]+3.3770833333333385)<1e-7
         if np.all(w==w[0]):assert max(abs(total[a]) for a in IDX if a[1])<1e-7
     return out
@@ -251,12 +264,14 @@ def adjacent(lifts,k,mu,nu,w,part='all'):
 def main():
     import argparse
     from check_ym_mixed_wave_generated import Mixed
-    ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,default=1);ap.add_argument('--source',choices=['uniform','weighted','spatial','zero'],default='weighted');ap.add_argument('--node',type=int,nargs=4,default=[0]*4);ap.add_argument('--mode',choices=['joint','linear','adjacent'],default='joint');ap.add_argument('--part',choices=['all','tadpole','tadpole0','tadpole2','same','forward','reverse'],default='all');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,default=1);ap.add_argument('--source',choices=['uniform','weighted','spatial','zero'],default='weighted');ap.add_argument('--node',type=int,nargs=4,default=[0]*4);ap.add_argument('--mode',choices=['joint','linear','adjacent'],default='joint');ap.add_argument('--part',choices=['all','tadpole','tadpole0','tadpole2','same','forward','reverse'],default='all');ap.add_argument('--split-adjoint',action='store_true');a=ap.parse_args()
+    if a.split_adjoint and (a.source=='spatial' or a.part!='all' or not ((a.depth==1 and a.mode=='joint') or (a.depth==2 and a.mode=='adjacent'))):ap.error('--split-adjoint requires complete orientation-marked depth-one joint or depth-two adjacent node')
     lifts=Mixed(a.depth).lifts;ch=lifts[0].ch;k=np.pi*np.array(a.node);w=np.ones(len(ch.faces)) if a.source=='uniform' else (np.arange(len(ch.faces))%6==0).astype(float) if a.source=='weighted' else (np.arange(len(ch.faces))//6%2==0).astype(float) if a.source=='spatial' else np.zeros(len(ch.faces))
     if a.mode=='linear':linear_check(lifts,k,np.eye(4)[0],w);return
-    if a.mode=='adjacent':adjacent(lifts,k,0,1,w,a.part);return
+    if a.mode=='adjacent':adjacent(lifts,k,0,1,w,a.part,split_adjoint=a.split_adjoint);return
     total,td,bb,hh,err=evaluate(lifts,k,0,1,w);print('Taylor total',total,'tadpole',td,'bubble',bb,'Haar',hh,'first residual',err,flush=True)
     assert err<1e-7
+    if a.split_adjoint:report_outer_adjoint(total,lifts,k,0,1,w)
     if a.source=='uniform':assert max(abs(total[b]) for b in IDX if b[1])<1e-7
     if a.depth==1 and not any(a.node):assert abs(total[Z]+.4583333333333333)<1e-8 and abs(total[2,0]-.2874348958333333)<1e-8
 if __name__=='__main__':main()
