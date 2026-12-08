@@ -1,5 +1,8 @@
 # DASHI Sudoku whole-geometry P0 — controlling reverse-solve cut (2026-12-08)
 
+**New controlling extension:** [SudokuNonBacktrackingTransferP0.md](SudokuNonBacktrackingTransferP0.md). Fixed-layer squarefree transfer replaces interior completion enumeration, with exact all-support coefficient payload, reverse replay and retained band relations. Full-degree parity corrects the old XOR warning; rank-compressed direct character evaluation is a separate low-rank consumer. See new executed controls and explicit resource bounds.
+
+
 This supersedes the incremental remaining-P0 tables in SudokuExactCoverP0
 and SudokuSpectralEnergy. Preserve their proof sources and receipts; do not
 restart the architecture or promote uncompiled sources. Work backwards
