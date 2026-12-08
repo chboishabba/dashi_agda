@@ -187,6 +187,30 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  function canonical(ids){
   B.pay(1+ids.length);let a=[...new Set(ids.filter(x=>x!==0))];a.sort((x,y)=>{B.pay();return x-y});return a
  }
+ // Unit closure within a residual language; retain every implied
+ // future bit as a unit factor, so no consumer-visible suffix is erased.
+ function close(ids){
+  ids=canonical(ids);if(!opts.quotientClose)return ids;
+  const forced=new Map();
+  for(;;){
+   let changed=false;
+   function pin(l,b){let v=Math.abs(l),bit=Number(l>0)===b?1:0;B.pay();if(forced.has(v))return forced.get(v)===bit;forced.set(v,bit);changed=true;return true}
+   for(let id of ids){B.pay();let a=atoms[id];
+    if(a.rule===0){for(let l of a.L)if(!pin(l,0))return null}
+    else if(a.L.length===1&&!pin(a.L[0],1))return null
+   }
+   if(!changed)return ids;
+   const rest=[];
+   for(let id of ids){let a=atoms[id],L=[],hits=0;
+    for(let l of a.L){B.pay();let b=forced.get(Math.abs(l));if(b===undefined)L.push(l);else hits+=Number(b===Number(l>0))}
+    if(a.rule===0&&hits||a.rule===1&&hits>1)return null;
+    if(a.rule===2&&hits)continue;
+    const t=atom(a.rule===1&&hits===1?0:a.rule,L);if(t<0)return null;if(t)rest.push(t)
+   }
+   for(let [v,b] of forced){B.pay();rest.push(atom(1,[b?v:-v]))}
+   ids=canonical(rest)
+  }
+ }
  let roots=[];
  for(let j=0;j<C.length;j++){
   let L=C[j].slice().sort((a,b)=>{B.pay();return rank[Math.abs(a)]-rank[Math.abs(b)]});B.pay(1+L.length);
@@ -195,7 +219,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   starts[rank[Math.abs(L[0])]]++;ends[rank[Math.abs(L[L.length-1])]]++;
   roots.push(atom(j<scopes.length?1:2,L))
  }
- roots=canonical(roots);
+ roots=close(roots);if(!roots)return {reason:"quotient closed obstruction"};
  function step(id,v,b){
   B.pay();const a=atoms[id],l=a.L[0];if(Math.abs(l)!==v){if(rank[Math.abs(l)]<rank[v])throw Error("late atom");return id}
   let t=a.next[b];if(t!==null)return t;
@@ -215,7 +239,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
     B.pay(1+countBits);stats.quotientTransitions++;let ids=[],bad=false;
     for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
     if(bad)continue;
-    ids=canonical(ids);B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
+    ids=close(ids);if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
     if(j===undefined){if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n});stats.quotientTotalStates++}
     next[j].count+=a.count;prefixes+=a.count;a.edges[b]=j;
    }
@@ -304,14 +328,16 @@ function quotientCampaign(K){
   let a=lift(3*k,T),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);
   ck(K.valid(a.F,x),"dense exact cover plant");
   let result=run(a,{quotientStates:2048});
-  rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result})
+  let closure=run(a,{quotientStates:2048,quotientClose:true});
+  rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result,closure})
  }
  function originalLift(n,F){let B=new K.Work(cap),Q=K.oneDefectLift(n,F,B);return {n:Q.N,F:Q.G,liftWork:cap-B.left}}
  for(let n=3;n<=6;n++)for(let t=0;t<10;t++){
   let F=Array.from({length:2*n},()=>{let v=new Set();while(v.size<3)v.add(1+rnd(n));return [...v].map(i=>rnd(2)?i:-i)}),a=originalLift(n,F),r=run(a),count=0;
   for(let x=0n;x<1n<<BigInt(n);x++){points++;if(K.valid(F,x))count++}
   ck((r.status==="WITNESS")===(count>0),"original width-three one defect");if(r.status==="WITNESS")ck(K.valid(F,BigInt(r.witness)&((1n<<BigInt(n))-1n)),"original lift pullback");
-  small.push({kind:"one-defect",n,t,count,result:r})
+  let closure=run(a,{quotientClose:true});ck((closure.status==="WITNESS")===(count>0),"closed original lift truth");if(count)ck(BigInt(closure.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1),"closure model count");
+  small.push({kind:"one-defect",n,t,count,result:r,closure})
  }
  // Source-order wide separator with 2^k viable prefixes, but only two
  // residual functions (true, r). Deduplicate before constructing codes.
