@@ -132,3 +132,22 @@ dynamicGS2026 = Sources.sourceReference
   2026
   "10.1109/TVCG.2026.3689199"
   "hybrid Gaussian and mesh approximate dynamic GI, stochastic tracing and caches; reported device-specific results not DASHI evidence"
+
+
+generalizedRay2024 : Sources.SourceReference
+generalizedRay2024 = Sources.sourceReference
+  "Shlomi Steinberg; Ravi Ramamoorthi; Benedikt Bitterli; Eugene d'Eon; Ling-Qi Yan; Matt Pharr"
+  "A Generalized Ray Formulation For Wave-Optical Light Transport"
+  "ACM Transactions on Graphics 43(6), article 241"
+  2024
+  "10.1145/3687902"
+  "backward weakly-local wave-optical observer queries; not implemented by the finite DASHI chart"
+
+waveTracing2026 : Sources.SourceReference
+waveTracing2026 = Sources.sourceReference
+  "Shlomi Steinberg; Matt Pharr"
+  "Wave Tracing: Generalizing The Path Integral To Wave Optics"
+  "Computer Graphics Forum / Eurographics"
+  2026
+  "https://research.nvidia.com/labs/rtr/publication/steinberg2026pathintegral/"
+  "bilinear interference and region-to-region elliptical cone acquisition; direct comparator, not reproduced"
