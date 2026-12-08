@@ -16,6 +16,8 @@ open import Data.Sum.Base using (inj₁; inj₂)
 open import Relation.Nullary.Decidable.Core using (yes; no; toWitness)
 import NonReflectiveQ as QS
 import DASHI.Foundations.BishopRegularRationalApproximationExact as Approx
+import DASHI.Foundations.BishopNatSquareRootSemanticSquareExact as Sq
+import DASHI.Mathematics.CrossPollination.PleccativeBishopHopfProjectorAtlasExact as Atlas
 import DASHI.Foundations.RationalDirectedDifferenceAbsoluteBoundExact as Abs
 import DASHI.Mathematics.NumberTheory.FinitePositiveScaledReciprocalExact as Recip
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
@@ -267,8 +269,6 @@ regularRoot d = Approx.realizeRegularApproximation (record
   ; regular = rootRegular d
   })
 
--- The actual square and positive pivot certificate are the remaining
--- finite vendor-product and order obligations; no postulate.
 
 
 quarterQ : ℚᵘ
@@ -309,3 +309,207 @@ pivotSamplePositive d pivot = QP.≰⇒> impossible
 regularRootPositive : ∀ d → R._≤_ quarter d → R._<_ R.0ℝ (regularRoot d)
 regularRootPositive d pivot =
   RP.posx⇒0<x (R.pos* (3 , pivotSamplePositive d pivot))
+
+
+-- Positive precision (rather than predecessor) view of the same sequence.
+delta : (p : Nat) → .{{_ : NonZero p}} → ℚᵘ
+delta p = + 1 Q./ (8 *N p)
+
+deltaNN : ∀ p → .{{_ : NonZero p}} → 0ℚᵘ ≤ delta p
+deltaNN p = Q.*≤* (+≤+ z≤n)
+
+sample : R.ℝ → Nat → ℚᵘ
+sample d p = R.seq d ((8 *N p) *N (8 *N p))
+
+sampleFloorNN : ∀ d p → .{{_ : NonZero p}} → 0ℚᵘ ≤ rootApprox d p
+sampleFloorNN d (suc p) = floorNN (raw d p) (mesh p)
+
+sampleFloorLower : ∀ d p → .{{_ : NonZero p}} →
+  rootApprox d p * rootApprox d p ≤ clip (sample d p)
+sampleFloorLower d (suc p) = floorLower (raw d p) (mesh p)
+
+sampleFloorUpper : ∀ d p → .{{_ : NonZero p}} →
+  clip (sample d p) ≤ (rootApprox d p + delta p) * (rootApprox d p + delta p)
+sampleFloorUpper d (suc p) = floorUpper (raw d p) (mesh p)
+
+sampleNonnegative : ∀ d → R.NonNegative d → (p : Nat) → .{{_ : NonZero p}} →
+  Q.- (delta p * delta p) ≤ sample d p
+sampleNonnegative d (R.nonNeg* proof) (suc p) =
+  QP.≤-respˡ-≃ (QP.neg-cong (QP.≃-sym (reciprocalSquare (mesh p))))
+    (proof (mesh p *N mesh p) {λ ()})
+
+clippingError : ∀ a e → 0ℚᵘ ≤ e → Q.- e ≤ a → clip a ≤ a + e
+clippingError a e en lo =
+  QP.≤-respˡ-≃ (QP.≃-sym (clipMax a))
+    (QP.⊔-lub
+      (QP.≤-respˡ-≃ (let open QS in solve 1 (λ e → (⊝ e) ⊕ e ⊜ Κ 0ℚᵘ) QP.≃-refl e)
+        (QP.+-monoˡ-≤ e lo))
+      (QP.p≤p+q a e {{Q.nonNegative en}}))
+
+sampleDistance : ∀ d p n → .{{_ : NonZero p}} → .{{_ : NonZero n}} →
+  ∣ sample d p - R.seq d n ∣ ≤ delta p * delta p + (+ 1 Q./ n)
+sampleDistance d (suc p) n =
+  QP.≤-respʳ-≃ (QP.+-cong (QP.≃-sym (reciprocalSquare (mesh p))) QP.≃-refl)
+    (R.fast-reg d (mesh p *N mesh p) n)
+
+sampleDistanceReverse : ∀ d p n → .{{_ : NonZero p}} → .{{_ : NonZero n}} →
+  ∣ R.seq d n - sample d p ∣ ≤ (+ 1 Q./ n) + delta p * delta p
+sampleDistanceReverse d (suc p) n =
+  QP.≤-respʳ-≃ (QP.+-cong QP.≃-refl (QP.≃-sym (reciprocalSquare (mesh p))))
+    (R.fast-reg d n (mesh p *N mesh p))
+
+-- Both directed estimates with ONE common radius give that radius,
+-- not the sum of the two errors.
+subBound : ∀ a b e → a ≤ b + e → a - b ≤ e
+subBound a b e le =
+  QP.≤-respʳ-≃
+    (let open QS in solve 2 (λ b e → (b ⊕ e) ⊖ b ⊜ e) QP.≃-refl b e)
+    (QP.+-monoˡ-≤ (Q.- b) le)
+
+absoluteTight : ∀ a b e → a ≤ b + e → b ≤ a + e → ∣ a - b ∣ ≤ e
+absoluteTight a b e ab ba with QP.∣p∣≡p∨∣p∣≡-p (a - b)
+... | inj₁ p = subst (λ t → t ≤ e) (sym p) (subBound a b e ab)
+... | inj₂ p = subst (λ t → t ≤ e) (sym p)
+  (QP.≤-respˡ-≃ (QP.≃-sym (Abs.negDifferenceEquivalentReverse a b)) (subBound b a e ba))
+
+scaleQ : Nat → ℚᵘ
+scaleQ k = + k Q./ 1
+
+scaleNN : ∀ k → 0ℚᵘ ≤ scaleQ k
+scaleNN k = Q.*≤* (+≤+ z≤n)
+
+oneBelowScale : ∀ k → .{{_ : NonZero k}} → (+ 1 Q./ 1) ≤ scaleQ k
+oneBelowScale (suc k) = Q.*≤* (+≤+ (NP.*-mono-≤ (s≤s z≤n) NP.≤-refl))
+
+deltaBelowOne : ∀ p → .{{_ : NonZero p}} → delta p ≤ (+ 1 Q./ 1)
+deltaBelowOne (suc p) = Q.*≤* (+≤+
+  (NP.*-mono-≤ NP.≤-refl (NP.*-mono-≤ (s≤s z≤n) (s≤s z≤n))))
+
+-- At the actual vendor multiplication precision p=2*k*n,
+-- 16*k*delta(p)=1/n, by TWO existing scaled-reciprocal laws.
+sixteenMargin : ∀ k n → .{{_ : NonZero k}} → .{{_ : NonZero n}} →
+  let p = Recip.productPrecision k n
+      u = delta p
+  in (+ 16 Q./ 1) * (scaleQ k * u) ≃ (+ 1 Q./ n)
+sixteenMargin k n =
+  let p = Recip.productPrecision k n
+      u = delta p
+      w = ((+ 4 Q./ 1) * u) + ((+ 4 Q./ 1) * u)
+      eight = Recip.doubleScaledReciprocalEquivalent 4 p
+  in QP.≃-trans
+    (let open QS in solve 2
+      (λ k u → Κ (+ 16 Q./ 1) ⊗ (k ⊗ u) ⊜
+        (k ⊗ ((Κ (+ 4 Q./ 1) ⊗ u) ⊕ (Κ (+ 4 Q./ 1) ⊗ u))) ⊕
+        (k ⊗ ((Κ (+ 4 Q./ 1) ⊗ u) ⊕ (Κ (+ 4 Q./ 1) ⊗ u))))
+      QP.≃-refl (scaleQ k) u)
+    (QP.≃-trans
+      (QP.+-cong (QP.*-cong QP.≃-refl eight) (QP.*-cong QP.≃-refl eight))
+      (Recip.doubleScaledReciprocalEquivalent k n))
+
+margin : ℚᵘ → ℚᵘ → ℚᵘ
+margin K u = (K * u + K * u) + (u * u + u * u)
+
+marginPaid : ∀ k n → .{{_ : NonZero k}} → .{{_ : NonZero n}} →
+  margin (scaleQ k) (delta (Recip.productPrecision k n)) ≤ (+ 1 Q./ n)
+marginPaid k n =
+  let
+    p = Recip.productPrecision k n
+    u = delta p
+    K = scaleQ k
+    a = K * u
+    an = mulNN K u (scaleNN k) (deltaNN p)
+    four = (a + a) + (a + a)
+    fourNN = addNN _ _ (addNN a a an an) (addNN a a an an)
+    extra = four + (four + four)
+    extraNN = addNN _ _ fourNN (addNN four four fourNN fourNN)
+    small = QP.*-monoˡ-≤-nonNeg u {{Q.nonNegative (deltaNN p)}}
+      (QP.≤-trans (deltaBelowOne p) (oneBelowScale k))
+  in QP.≤-trans
+    (QP.+-mono-≤ QP.≤-refl (QP.+-mono-≤ small small))
+    (QP.≤-respʳ-≃
+      (QP.≃-trans
+        (let open QS in solve 2
+          (λ K u →
+            (((K ⊗ u) ⊕ (K ⊗ u)) ⊕ ((K ⊗ u) ⊕ (K ⊗ u))) ⊕
+            ((((K ⊗ u) ⊕ (K ⊗ u)) ⊕ ((K ⊗ u) ⊕ (K ⊗ u))) ⊕
+             ((((K ⊗ u) ⊕ (K ⊗ u)) ⊕ ((K ⊗ u) ⊕ (K ⊗ u))) ⊕
+              (((K ⊗ u) ⊕ (K ⊗ u)) ⊕ ((K ⊗ u) ⊕ (K ⊗ u)))))
+            ⊜ Κ (+ 16 Q./ 1) ⊗ (K ⊗ u)) QP.≃-refl K u)
+        (sixteenMargin k n))
+      (QP.p≤p+q four extra {{Q.nonNegative extraNN}}))
+
+-- Actual semantic square estimate, without using sqrt(d) in its proof.
+squareAt : ∀ d → R.NonNegative d → (k n : Nat) → .{{_ : NonZero k}} → .{{_ : NonZero n}} →
+  let p = Recip.productPrecision k n
+  in rootApprox d p ≤ scaleQ k →
+    ∣ rootApprox d p * rootApprox d p - R.seq d n ∣ ≤ (+ 2 Q./ n)
+squareAt d nn k n upper =
+  let
+    p = Recip.productPrecision k n
+    u = delta p
+    a = rootApprox d p
+    b = R.seq d n
+    K = scaleQ k
+    e = + 1 Q./ n
+    v = u * u
+    vn = mulNN u u (deltaNN p) (deltaNN p)
+    en : 0ℚᵘ ≤ e
+    en = Q.*≤* (+≤+ z≤n)
+    w = K * u
+    wn = mulNN K u (scaleNN k) (deltaNN p)
+    gap = (w + w) + v
+    gNN = addNN _ _ (addNN _ _ wn wn) vn
+    m = margin K u
+    mn = addNN _ _ (addNN _ _ wn wn) (addNN _ _ vn vn)
+    sampleToB = fromAbsolute (sample d p) b (v + e)
+      (addNN v e vn en) (sampleDistance d p n)
+    bToSample = fromAbsolute b (sample d p) (e + v)
+      (addNN e v en vn) (sampleDistanceReverse d p n)
+    clipToSample = clippingError (sample d p) v vn (sampleNonnegative d nn p)
+    sqGap = QP.≤-trans (sampleFloorUpper d p)
+      (QP.≤-respˡ-≃ (QP.≃-sym (Sq.upperSquareExpansion a u))
+        (QP.+-monoʳ-≤ (a * a)
+          (QP.+-mono-≤
+            (QP.+-mono-≤ (QP.*-monoˡ-≤-nonNeg u {{Q.nonNegative (deltaNN p)}} upper)
+                          (QP.*-monoˡ-≤-nonNeg u {{Q.nonNegative (deltaNN p)}} upper))
+            QP.≤-refl)))
+    ab : a * a ≤ b + (e + m)
+    ab = QP.≤-trans (sampleFloorLower d p)
+      (QP.≤-trans clipToSample
+        (QP.≤-trans (QP.+-monoˡ-≤ v sampleToB)
+          (QP.≤-respʳ-≃
+            (let open QS in solve 4
+              (λ b v e w → ((b ⊕ (v ⊕ e)) ⊕ v) ⊕ (w ⊕ w) ⊜
+                b ⊕ (e ⊕ ((w ⊕ w) ⊕ (v ⊕ v)))) QP.≃-refl b v e w)
+            (QP.p≤p+q ((b + (v + e)) + v) (w + w) {{Q.nonNegative (addNN w w wn wn)}}))))
+    ba : b ≤ a * a + (e + m)
+    ba = QP.≤-trans bToSample
+      (QP.≤-trans (QP.+-monoˡ-≤ (e + v) (belowClip (sample d p)))
+        (QP.≤-respʳ-≃
+          (let open QS in solve 4
+            (λ a w v e → ((a ⊗ a) ⊕ ((w ⊕ w) ⊕ v)) ⊕ (e ⊕ v)
+              ⊜ (a ⊗ a) ⊕ (e ⊕ ((w ⊕ w) ⊕ (v ⊕ v)))) QP.≃-refl a w v e)
+          (QP.+-monoˡ-≤ (e + v) sqGap)))
+  in QP.≤-trans (absoluteTight (a * a) b (e + m) ab ba)
+    (QP.≤-respʳ-≃ (Recip.oneOverPlusOneOverEquivalentTwoOver n)
+      (QP.+-monoʳ-≤ e (marginPaid k n)))
+
+rootSquare : ∀ d → R.NonNegative d →
+  R._≃_ (R._*_ (regularRoot d) (regularRoot d)) d
+rootSquare d nn rewrite NP.⊔-idem (R.K (regularRoot d)) =
+  R.*≃* λ { (suc n) →
+    let x = regularRoot d
+        k = R.K x
+        p = Recip.productPrecision k (suc n)
+        upper = QP.≤-respˡ-≃ (QP.0≤p⇒∣p∣≃p (sampleFloorNN d p))
+          (QP.<⇒≤ (R.canonical-strict-upper-bound x p))
+    in squareAt d nn k (suc n) upper }
+
+-- Actual atlas consumer, with the selected positive pivot supplied by
+-- the original base chart admission. No external PositiveRoot provider.
+positiveRoot : ∀ d → R._≤_ quarter d → R.NonNegative d → Atlas.PositiveRoot d
+positiveRoot d pivot nn = record
+  { root = regularRoot d
+  ; positive = regularRootPositive d pivot
+  ; square = rootSquare d nn
+  }
