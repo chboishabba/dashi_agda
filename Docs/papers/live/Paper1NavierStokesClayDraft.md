@@ -889,3 +889,7 @@ The latest cross-paper controls distinguish independently admissible residual hi
 ## 8 December 2026 — portfolio pass 25
 
 The signed half-character example confirms that admissible geometry need not transmit a nonzero source amplitude. No new NS nonlinear estimate; the actual surviving joint core and physical regularity gate remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+The YM seam-reference calculation illustrates eliminating gauge coordinates without suppressing genuine joint interactions. It is not an NS estimate; the original surviving joint geometric core remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).

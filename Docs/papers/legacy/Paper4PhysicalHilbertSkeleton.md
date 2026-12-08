@@ -563,3 +563,7 @@ Nested Gram potential and self-dual stabilizer reduction operate on admitted exp
 ## 8 December 2026 — portfolio pass 25
 
 Rank/phase projection identifies actual supported signed source amplitudes; geometric support alone need not give a nonzero scalar pairing. E8 two-input budget source preserved; native elaboration and real-coordinate completion remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+Common orthogonal quotient isotropic extension applies to finite F3 quadratic forms, not positivity or completeness of the real Hilbert tower. Original scalar completion and budget construction retained; actual real field extension/kernel acceptance remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).

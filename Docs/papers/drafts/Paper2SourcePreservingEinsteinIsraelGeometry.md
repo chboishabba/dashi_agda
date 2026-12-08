@@ -1022,3 +1022,7 @@ The weighted nested Gram determinant quotient has an exact Schur minimum and ran
 ## 8 December 2026 — portfolio pass 25
 
 Source-visible character elimination is an exact finite binary contraction, not an identified constrained physical Einstein Hessian. Preserve the original constrained producer and calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+The block-root gauge and relative seam ribbon are original compact gauge constructions, not a constrained Einstein Hessian or GR physical-source correspondence. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
