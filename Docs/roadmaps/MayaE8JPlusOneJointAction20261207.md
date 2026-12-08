@@ -361,3 +361,62 @@ E8 section/J label transport and native admission remain.
 No reduction in the number of independent complex rows
 in arbitrary-field acquisition. Existing E8 reference
 minimality and moving-observer field kernel unchanged.
+
+
+## Actual ambient pleccative character readback (AE)
+
+Starting #1580 1abea40e, #1582 1f22678b, both reported mergeable.
+Recovered original E8AmbientOriginalChartExact (332a9349),
+E8AmbientSpectralReopeningExact (a03aa08d), local character
+mask and global ramified Fourier owners. Original JMD/DASHI
+attribution, classical subgroup Fourier and finite characters,
+Golden/von Eitzen and Basrak directional PolySign retained.
+No new ambient lattice, no alternate Fourier producer.
+
+7a258a72, 6caae1fa, 4711db11 share the actual
+ResidualAlgebraTransportExact, DirectionalMultisignResidualExact
+and BasrakPolySignThreeExact from #1582 at identical original
+paths and blobs (466591bb723373cbc899e357cd65755acf3e613a,
+cb233e011d774527975b82ca2b35312002c2328c,
+f6cc23d4f3a35d38adebea1a780169758223dccf). Existing shared
+Eisenstein and coarse/fine dependencies verified. No entire
+PR or master merge.
+
+7bdf2f67 E8AmbientPleccativeReadbackExact imports actual
+A.fibrePoint/fibreAddress/fibreReopen, A.frequencyRow/
+frequencyInverse/rowRight, A.originalMarked, F.transform/
+inverse/leftInverse, and original P.antipodalExact.
+tabulate/indexTabulate/tabulateIndex use original A.index
+digit order (zer,pos,neg), not shifted rank order.
+For actual x=pack(y,z) over F3, restrict f by f(pack(y,z));
+acquire opposed code of original marked row p, unmark by
+frequencyInverse before original inverse; receiveExact
+and ambientExact prove pointwise readback on actual
+ambient Word 8. rowReadback is converse on original labels.
+90f180eb adds to original Everything. This is first
+adjacent quotient (81 fibres x81 cells); not a global
+independent-digit C3^(4n) transform at higher depth.
+Global integer section, higher-root twiddle phase
+and conductor/source-native owners remain authoritative.
+
+Executed local exact integer-Eisenstein replay
+scripts/check_e8_ambient_pleccative.py 5c293bcf: exit 0
+under timeout 90, elapsed 1.48 s. Both directions of literal
+pack/unpack on 6,561 ambient addresses, 6,561 row pairing
+identities, all 81 local fibres/6,561 readbacks of one
+deterministic nontrivial full ambient field, 243 direct
+symplectic character sums over three fibres, all 81 fibres
+detect incorrect row direction. Executed local blob
+ef971b99e320add0dc69058b7df52d974476a866 matches Git.
+Independent finite coordinate replay, not Agda or Lean
+kernel execution. No GPU, Cargo or CI run.
+
+#1582 shares unchanged original F transform owner at
+acf32497 (blob a03aa08d63c784efc155b510ca49f3bd63f679da);
+4b5e1deb retires its duplicate fourth-axis implementation,
+aliases original F.transform/inverse/leftInverse/rightInverse.
+Actual local ambient labels now attached on #1580. Remaining
+higher-depth scalar twiddle/dephasing transport must use
+the original global Fourier factorization and Bishop spectral
+phase owner; exact-head kernel and native acceptance,
+and original 80-reference minimality/observer gates remain.
