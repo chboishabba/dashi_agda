@@ -2,7 +2,6 @@
 module DASHI.Mathematics.SudokuSquarefreeFrontierExact where
 
 open import DASHI.Core.Prelude
-import DASHI.Mathematics.SudokuBandBoundaryJoin as Band
 
 -- Actual squarefree bit transition: candidate footprint is the three
 -- non-cell incidence rows, one cell factor is consumed at each layer.
@@ -62,18 +61,20 @@ module Frontier (Row : Set) where
   ... | false = ok q
   ... | true = refl
 
+  restoreCollision : (a expired future : Bool) →
+    and expired future ≡ false →
+    and (and (not expired) a) future ≡ false →
+    and a future ≡ false
+  restoreCollision a false future absent ok = ok
+  restoreCollision false true false absent ok = refl
+  restoreCollision true true false absent ok = refl
+  restoreCollision a true true () ok
+
   forgetDisjointBackward : (a expired future : Mask) →
     Disjoint expired future →
     Disjoint (forget a expired) future → Disjoint a future
-  forgetDisjointBackward a expired future absent ok q with expired q
-  ... | false = ok q
-  ... | true with future q in eq
-  ...   | false with a q
-  ...     | false = refl
-  ...     | true = refl
-  forgetDisjointBackward a expired future absent ok q | true | true
-    with absent q
-  ... | ()
+  forgetDisjointBackward a expired future absent ok q =
+    restoreCollision (a q) (expired q) (future q) (absent q) (ok q)
 
   -- Admitted retirement cannot drop an unpaid internal constraint.
   paidBeforeRetirement : (a term expired : Mask) →
@@ -118,9 +119,9 @@ module Payload (Candidate : Set) where
   mergeForward {xs = []} (inj₂ y) = y
   mergeForward {xs = x ∷ xs} (inj₁ (first p)) = first p
   mergeForward {xs = x ∷ xs} (inj₁ (later p)) =
-    later (mergeForward (inj₁ p))
+    later (mergeForward {xs = xs} (inj₁ p))
   mergeForward {xs = x ∷ xs} (inj₂ p) =
-    later (mergeForward (inj₂ p))
+    later (mergeForward {xs = xs} (inj₂ p))
 
   mergeBackward : ∀ {i} (xs ys : List (List Candidate)) →
     Supported i (xs ++ ys) → Supported i xs ⊎ Supported i ys
