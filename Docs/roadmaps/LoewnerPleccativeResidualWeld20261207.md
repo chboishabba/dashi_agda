@@ -4975,3 +4975,101 @@ actual constructive root proof elaboration, smooth
 atlas/Chern, full history and native acceptance
 remain; do not reintroduce another local DFT or
 anchored phase reconstruction.
+
+
+## AG. Root-free vendored Bishop reification and actual higher-root phase
+
+Starting #1582 8ad81645, #1580 cd070240, #1579 a1abcdfd,
+#1576 723c632e, dashiCORE #5 230fbad5 all reported mergeable.
+Original Bishop/Murray/Csimma, Machin, classical root,
+Fourier and directional PolySign prior art retained.
+Actual source rechecked: vendor/bishop at
+240e38c7f6938f20f865b1f956c5f084da48bd54 Real.agda:
+Real.mkℝ seq/reg, fast-reg, *≃*, NonNegative and Positive
+constructors, K=1+floor(|seq x 1|+2), product samples
+2*(K x ⊔ K y)*n. Do not substitute a different real type.
+
+### AG1. Construct actual positive pivot on original vendored real
+
+21315d7e uses original natural floor-root maximality for
+strict next square, Nat division quotient/remainder and
+literal rational floor bracket. At positive precision n
+let M=8n, u=1/M, raw=seq(d,M²), q=max(0,raw),
+a=floor(M sqrt(q))/M via integer floor quotient then
+original Floor.floorSquareRoot. Strict integer bracket
+k²*den<=num*M²<(k+1)²*den yields a²<=q<=(a+u)².
+Sample index M² equals earlier 64n², now structurally
+aligned to the rational reciprocal-square proof.
+For m,n with u=1/(8m),v=1/(8n), actual fast-reg gives
+|raw_m-raw_n|<=u²+v². Clamp preserves directed bounds.
+Then a_m²<=(a_n+v)²+u²+v². Add nonnegative polynomial
+2(a_n+v)(u+v)+2uv to RHS to get (a_n+u+2v)².
+Reflect rational square order on the nonnegative RHS;
+a_m<=a_n+2u+2v, and reverse. Original directed-difference
+helper gives absolute error <=4u+4v, below actual
+vendor 1/m+1/n (no pre-existing real sqrt in proof).
+3b71ceb8, 1aef01bf write rootRegular and actual
+regularRoot = Approx.realizeRegularApproximation(...).
+7a44666c writes positivity from actual pivot >=1/4:
+nonNeg* of d-1/4 at precision 512 controls raw at 1024,
+raw>=127/512. If a_4<=1/4 then q<=(1/4+1/32)^2,
+contradiction. Hence a_4>1/4, actual R.pos* witness.
+
+5168eca6 writes rootSquare for any NonNegative d on
+the constructed regularRoot. At p=2*K*n, K=R.K root,
+u=1/(8p), a=rootApprox(d,p), b=seq(d,n), canonical
+bound a<=K. Nonnegative d gives raw>=-u², clipping
+error <=u², fast-reg |raw-b|<=u²+1/n.
+a²<=q<=a²+2Ku+u². Both directions give
+|a²-b|<=1/n+2Ku+2u². Because u<=1<=K,
+margin 2Ku+2u²<=4Ku<=16Ku=1/n using original
+scaled reciprocal laws. Thus <=2/n, exact vendor
+*≃* obligation. No upper bound d<=1 needed.
+c7027114 fixes rational negation congruence and
+admittedRoot constructs actual Atlas.PositiveRoot
+record (root, positivity, square) using selected
+quarter pivot, northAdmitted/southAdmitted instantiate
+both original chart pivots. All proof bodies written,
+not kernel checked. Actual chart selection given
+admitted pivot; global smooth atlas/Chern kernel
+and constructive cover transport still separate.
+No extra root premise or independent completion.
+
+Executed local check_bishop_pivot_direct_semantic.py
+41e26b27: 22 oracle fixtures (including sign-varying
+samples, negative input for regularity, irrational
+pivot and large d), 880 strict integer brackets,
+35200 root-free directed comparisons, 35200 actual
+regularity bounds, 1520 canonical K product-precision
+square checks and 13 positive pivots. 1.80s timeout 90
+exit 0, blob d8cb253f54a38e8cf5d52cedbe3962f85a6fbe44.
+Earlier root regression also replayed, 512/16384/1536.
+These are independent rational arithmetic, not kernel
+checking the new proof files. Original finite floor
+root remains reference exhaustive, not performance claim.
+
+### AG2. Actual analytic higher-root phase and sparse native improvement
+
+#1580 986379f1 -> 05e51299 builds original Bishop Machin
+phase tower angle_0=2*pi_B, angle_(r+1)=angle_r/3, cube,
+unit, lastThird=omega and full witnessed period iff by
+ternary division (raise putative period to last-third,
+omega residues force divisibility by three, recurse).
+Actual higher-root block Horner evaluation shiftEval
+and actualReceived a50bd3a3 -> 0c00ca20 consume original
+Eisenstein decoder and original analytic root, proof
+root 71062217. General finite orthogonality lowering
+remains distinct. dashiCORE #5 2e2fb926 -> ef87b681
+removes per-support degree-sized monomial temporary:
+at most two checked coefficient writes and atomic
+overflow refusal, actual selected paths consume it.
+Independent exact rational Machin/Taylor check
+94a17dfc: 358 nontrivial roots separated from one, five
+cube/selected carry, 1092 carry enclosures, 364
+monomial comparisons with 485 writes and atomic refusal.
+4.77s, blob 3902f06641a5b309b48f95850629748e74c32e02.
+Prior higher-root check replayed. No Agda/Lean/Rust/GPU
+or CI acceptance. No master merge. Full nonalgebraic
+Loewner wall/history, smooth atlas/Chern, continuous
+global Fourier/orthogonality, native execution and
+acoustic calibration remain.
