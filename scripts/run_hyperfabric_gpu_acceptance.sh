@@ -18,6 +18,8 @@ git ls-files "$native" | while IFS= read -r f; do printf '%s %s\n' "$(git hash-o
 if (( ${#wires[@]} )); then sha256sum -- "${wires[@]}" > "$out/wire-sha256"; else : > "$out/wire-sha256"; fi
 cxx=${CXX:-g++}
 "$cxx" --version > "$out/host-compiler"
+timeout --kill-after=5s 90s "$cxx" -std=c++20 -O0 -Wall -Wextra -Werror "$native/check_gpu_fractran_limbs.cpp" -o "$out/check_limbs" 2>&1 | tee "$out/limb-build.log"
+timeout --kill-after=5s 90s "$out/check_limbs" | tee "$out/limb.log"
 timeout --kill-after=5s 90s "$cxx" -std=c++20 -O2 -Wall -Wextra -Werror "$native/check_gpu_fractran.cpp" -o "$out/check_host" 2>&1 | tee "$out/host-build.log"
 timeout --kill-after=5s 90s "$out/check_host" --host "${wires[@]}" | tee "$out/host.log"
 if [[ $mode == --gpu ]]; then
