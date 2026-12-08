@@ -19,3 +19,5 @@ import DASHI.Governance.AgnotologySituatedSheafInterfaceExact
 import DASHI.Governance.AgnotologyAdmissibleFaceSuccessorExact
 
 import DASHI.Governance.AgnotologyAdmissibleFaceTraceExact
+
+import DASHI.Governance.AgnotologyFaceSuccessorMatchingExact
