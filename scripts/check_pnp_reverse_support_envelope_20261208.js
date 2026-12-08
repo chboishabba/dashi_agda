@@ -45,10 +45,10 @@ function replay(K,n,Q,x,P,cap){
  }catch(e){if(e instanceof K.Refusal||e instanceof RangeError)return false;throw e}
 }
 
-function campaign(K){
+function campaign(K,acquire=reverse){
  const ck=(b,m)=>{if(!b)throw Error(m)},bit=v=>1n<<BigInt(v-1);let seed=127369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},cases=0,points=0,positive=0,negative=0,mutated=0,single=0,zeroBranch=0,rows=[];
  for(let n=1;n<=8;n++)for(let j=0;j<100;j++){
-  let F=Array.from({length:1+rnd(5*n)},()=>Array.from({length:rnd(5)},()=> (rnd(2)?1:-1)*(1+rnd(n)))),x=BigInt(rnd(2**n)),Q=K.productiveSource(n,F,x,new K.Work(10000000));if(!Q.defect)continue;let z=reverse(K,n,Q,x,10000000),exists=false;
+  let F=Array.from({length:1+rnd(5*n)},()=>Array.from({length:rnd(5)},()=> (rnd(2)?1:-1)*(1+rnd(n)))),x=BigInt(rnd(2**n)),Q=K.productiveSource(n,F,x,new K.Work(10000000));if(!Q.defect)continue;let z=acquire(K,n,Q,x,10000000),exists=false;
   for(let y=0n;y<1n<<BigInt(n);y++){points++;exists||=K.valid(Q.F,y)}
   ck(z.status===(exists?"WITNESS":"EMPTY"),"complete finite relation");if(exists){positive++;ck(K.valid(Q.F,BigInt(z.witness)),"witness")}else{negative++;ck(replay(K,n,Q,x,z.receipt,10000000),"negative replay");let P=JSON.parse(JSON.stringify(z.receipt));P.nodes[P.root].start="0";ck(!replay(K,n,Q,x,P,10000000),"bad start");mutated++}
   let dual=Q.F.slice(0,-1).every(c=>new Set(c.filter(l=>K.valid([[l]],x)).map(Math.abs)).size===1);if(dual){single++;ck(z.stats.branches===0&&z.stats.nodes===1,"single support")}if(!z.stats.branches)zeroBranch++;cases++
@@ -59,7 +59,7 @@ function campaign(K){
   let n=3*k+1,F=[[n]],y=bit(n);
   for(let i=0;i<k;i++){let a=3*i+1,b=a+1,c=a+2;y|=bit(a+rnd(3));F.push([-n,a,b,c],[-a,-b],[-a,-c],[-b,-c])}
   for(let j=0;j<4*k;j++){let c=[];while(c.length<3){let v=1+rnd(n-1);if(!c.some(l=>Math.abs(l)===v))c.push(rnd(2)?v:-v)}if(c.some(l=>l<0)&&K.valid([c],y))F.push(c)}
-  let x=0n,Q=K.productiveSource(n,F,x,new K.Work(10000000));ck(Q.defect===1&&K.valid(F,y),"planted");let cap=1000000,z=reverse(K,n,Q,x,cap),arms={};if(z.status==="WITNESS")ck(K.valid(F,BigInt(z.witness)),"original");
+  let x=0n,Q=K.productiveSource(n,F,x,new K.Work(10000000));ck(Q.defect===1&&K.valid(F,y),"planted");let cap=1000000,z=acquire(K,n,Q,x,cap),arms={};if(z.status==="WITNESS")ck(K.valid(F,BigInt(z.witness)),"original");
   for(let mode of ["signed-original","implication-factor","cube-support-adaptive-projections","watched"]){let r=K.unitGeometrySolve(n,Q.F,cap,mode);if(r.status==="WITNESS")ck(K.valid(F,BigInt(r.witness)),"arm witness");arms[mode]={status:r.status,work:r.work}}
   rows.push({k,t,n,clauses:F.length,reverse:{status:z.status,work:z.work,stats:z.stats},arms})
  }
@@ -94,4 +94,4 @@ function incremental(K,n,Q,x,cap,maxNodes=4096){
  }catch(e){if(e instanceof K.Refusal||e instanceof RangeError)return {status:"UNKNOWN",stats,work:cap-B.left};throw e}
 }
 module.exports={reverse,replay,campaign,incremental};
-if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));
+if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js'),process.argv.includes('--incremental')?incremental:reverse),null,2));
