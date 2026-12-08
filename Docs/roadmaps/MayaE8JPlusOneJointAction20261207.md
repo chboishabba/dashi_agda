@@ -334,3 +334,30 @@ Native algebraic companion 013dd936 constructs the compatible sumThread, field/l
 ## Portfolio pass 23 — actual two-input conductor budget
 
 E8ConductorBudgetClosureExact.agda 35957c7b consumes the original finite energy, distanceTail, tail parallelogram and Bishop Budget record. Rational nonnegativity, energy monotonicity, later-cutoff transport, quarter precision and common cutoff construct sumBudget and differenceBudget; innerLimitFromTwo and innerConvergesFromTwo reuse original scalar convergence. Written proof bodies, no kernel acceptance or pinned stdlib replay. Independent local reference: 2899 normalized depth-two conductor assertions, committed byte identity verified. Real-coordinate extension and full physical Hilbert completion are still separate. No CI or GPU. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+
+## Actual pleccative marked coefficient transport (Loewner sibling AD)
+
+Starting 9a9004ca. 5a3f410b removes the unused Wave import
+from the original E8PhaseMarkedFibreReopeningExact owner only;
+its original definitions and proofs otherwise unchanged.
+The same source was ported to #1582 778fe673 with identical
+blob 0e38eeda9dfecf3799813284cb649738255b4c13, preserving the
+original path/ownership. No entire PR merged. #1582
+PleccativeE8MarkedFourierExact at 0d0cc304 -> 1f0f8b72
+directly consumes original M.marked/M.reopen/M.markedReopen
+and M.unit/M.gauge, retains raw DC and opposed pleccative
+code for each marked nontrivial row. Includes heterogeneous
+triple mapping and fourth-axis C3 transform with existing
+C.fourier27 and C.forward1, both inverses and per-row
+pleccative readback for local C3^4. Source in dedicated
+proof root 02afd311; controlling sibling roadmap AD at
+1f22678b. Independent local exact replay 2.71 s, 72
+marked inverse, 1296 six-unit gauge, 81 basis fields
+and 4 dense direct-transform/inverse controls, exact
+script blob 7e8571335ade9a33d5281388ad92f2c2ba56b372.
+Not an Agda/Lean or GPU receipt. Original ambient
+E8 section/J label transport and native admission remain.
+No reduction in the number of independent complex rows
+in arbitrary-field acquisition. Existing E8 reference
+minimality and moving-observer field kernel unchanged.
