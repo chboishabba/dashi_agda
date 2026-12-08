@@ -506,3 +506,7 @@ The actual palette residual now composes existing affine-flat acquisition and ca
 ## 8 December 2026 — portfolio pass 26
 
 Common orthogonal quotient extension supplies a bounded finite-field acquisition producer with a Chevalley-Warning dimension bound; arbitrary coarse enumeration remains exponential. Exact future trace quotient and resource reserve on admitted schedules do not imply universal acquisition. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Equation-rank exact Gauss count followed by witness reconstruction composes the original affine row-span and mixed/fibre fallback. Fixed rank is tractable, arbitrary rank and native clock remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).

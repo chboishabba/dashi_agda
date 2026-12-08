@@ -739,3 +739,7 @@ A row-space intersection selects possible transport, but source support and affi
 ## 8 December 2026 — portfolio pass 26
 
 Weld actual seam curvature ribbons, common isotropic hard-fibre extension, exact future-language quotient and fixed-schedule payer/root constraints only on their declared carriers. No automatic physical realization, normative policy or causal inference. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Exact additive character sum over independent equation space complements actual variable-fibre acquisition. Native serialized quotient and Sudoku band boundary join retain their own source/consumer constraints; common physical realization remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).

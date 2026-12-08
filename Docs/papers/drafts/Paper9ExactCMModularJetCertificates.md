@@ -2328,3 +2328,7 @@ The actual signed replica carrier is binary and is not the physical momentum or 
 ## 8 December 2026 — portfolio pass 26
 
 Canonical rational momentum node identity is not directed quadrature or arithmetic positivity. Original RH/BSD gates, recovery arithmetic provenance and EP admission retained. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Recovery #1559 c7216b52 conditional EP weighted interval receiver uses sign-correct directed log division and proper prime-power budget. No unconditional GRH or unbounded RH/BSD endpoint. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).

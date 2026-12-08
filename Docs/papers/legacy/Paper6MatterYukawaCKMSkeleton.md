@@ -747,3 +747,7 @@ The actual orientation-constant YM mark retains the reducible Casimir variance t
 ## 8 December 2026 — portfolio pass 26
 
 Actual seam reference H and relative R coordinates preserve original invariant marks. They supply no matter calibration, Yukawa coefficients or all-group physical representation correspondence. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Fixed-stencil mirror cancellation preserves source placement but does not calibrate matter/Yukawa or establish physical mixed responses. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
