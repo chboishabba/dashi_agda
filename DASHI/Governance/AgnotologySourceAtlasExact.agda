@@ -76,12 +76,31 @@ hermanChomsky = Attr.mkNoDOISource
   "Author-hosted propaganda-model excerpt; reuse ConsentDistrustDualityExact for DASHI algebra, not attribution of that algebra to the authors."
   Attr.publicAttribution
 
+anderau : Attr.AttributedSource
+anderau = Attr.mkDOISource
+  "Glenn Anderau" "Fake news and epistemic flooding"
+  "Synthese 202, article 106" "2023" "10.1007/s11229-023-04336-7"
+  "https://link.springer.com/article/10.1007/s11229-023-04336-7"
+  Attr.academicArticleSource
+  "Publisher article: sustained excessive epistemic demands; no imported empirical law or DASHI theorem."
+  Attr.publicAttribution
+
+cotta : Attr.AttributedSource
+cotta = Attr.mkDOISource
+  "Marcel Cotta" "Epistemic Exhaustion: Denial of Service Against Democratic Deliberation"
+  "Philosophy & Technology 39, article 231; version of record 18 November"
+  "2026" "10.1007/s13347-026-01232-z"
+  "https://link.springer.com/article/10.1007/s13347-026-01232-z"
+  Attr.academicArticleSource
+  "Conceptual article, sections 3 and 4: evaluation withdrawal differs from workload and Satta fatigue; no human-participant study, no new causal attribution."
+  Attr.publicAttribution
+
 agnotologySources : Attr.AttributedSourceAtlas
 agnotologySources = Attr.mkSourceAtlas
   "Agnotology and consumer-relative epistemic accessibility"
   "DASHI.Governance.AgnotologySourceAtlasExact"
   (tuana ∷ pohlhaus ∷ satta ∷ proctorSchiebinger ∷ fazioEtAl ∷
-   pennycookEtAl ∷ paulMatthews ∷ sweet ∷ hermanChomsky ∷ [])
+   pennycookEtAl ∷ paulMatthews ∷ sweet ∷ hermanChomsky ∷ anderau ∷ cotta ∷ [])
   "Source records and scoped readings; no full-text claim for the Cambridge abstract pages, no byte-span or empirical campaign admission."
 
 -- Original source and source-access ceiling are kept separately.
