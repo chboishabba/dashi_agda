@@ -216,3 +216,69 @@ rayMagnitudeUnique Ph.phaseOmegaSquared Ph.phaseOmega m n eq =
 
 readRayParityUnique : ∀ x y → readRay x ≡ readRay y → I.parity (proj₂ x) ≡ I.parity (proj₂ y)
 readRayParityUnique (p , m) (q , n) eq = cong I.parity (rayMagnitudeUnique p q m n eq)
+
+-- The universal factor is instantiated for a homomorphism of the actual
+-- selected rational operations restricted to integral ray magnitudes.
+module SourceReflection {A : Set}
+  (z : A) (_⊕_ : A → A → A)
+  (assoc : ∀ a b c → (a ⊕ b) ⊕ c ≡ a ⊕ (b ⊕ c))
+  (leftId : ∀ a → z ⊕ a ≡ a)
+  (rightId : ∀ a → a ⊕ z ≡ a)
+  (h : E.Eisenstein → A)
+  (zeroLaw : h D.zero ≡ z)
+  (addLaw : ∀ p q m n →
+    h (B.spiderAdd p q (embed m) (embed n)) ≡
+    h (B.ray p (embed m)) ⊕ h (B.ray q (embed n)))
+  where
+
+  hRay : Ph.TernaryPhase → Nat → A
+  hRay p n = h (B.ray p (embed n))
+
+  rayZero : ∀ p → hRay p zero ≡ z
+  rayZero p = trans (cong h (zeroRay p)) zeroLaw
+
+  plusOne : ∀ n → n +N 1 ≡ suc n
+  plusOne zero = refl
+  plusOne (suc n) = cong suc (plusOne n)
+
+  sameNat : ∀ p m n → addNat p p m n ≡ (p , m +N n)
+  sameNat Ph.phaseOne m n = refl
+  sameNat Ph.phaseOmega m n = refl
+  sameNat Ph.phaseOmegaSquared m n = refl
+
+  raySucc : ∀ p n → hRay p (suc n) ≡ hRay p n ⊕ hRay p 1
+  raySucc p n =
+    trans (cong (hRay p) (sym (plusOne n)))
+      (trans (cong (λ t → h (readRay t)) (sym (sameNat p n 1)))
+        (trans (cong h (sym (addRead p p n 1))) (addLaw p p n 1)))
+
+  ab : hRay Ph.phaseOne 1 ⊕ hRay Ph.phaseOmega 1 ≡ z
+  ab = trans (sym (addLaw Ph.phaseOne Ph.phaseOmega 1 1))
+    (trans (cong h (addRead Ph.phaseOne Ph.phaseOmega 1 1)) (rayZero Ph.phaseOmega))
+
+  bc : hRay Ph.phaseOmega 1 ⊕ hRay Ph.phaseOmegaSquared 1 ≡ z
+  bc = trans (sym (addLaw Ph.phaseOmega Ph.phaseOmegaSquared 1 1))
+    (trans (cong h (addRead Ph.phaseOmega Ph.phaseOmegaSquared 1 1)) (rayZero Ph.phaseOmegaSquared))
+
+  ac : hRay Ph.phaseOne 1 ⊕ hRay Ph.phaseOmegaSquared 1 ≡ z
+  ac = trans (sym (addLaw Ph.phaseOne Ph.phaseOmegaSquared 1 1))
+    (trans (cong h (addRead Ph.phaseOne Ph.phaseOmegaSquared 1 1)) (rayZero Ph.phaseOmegaSquared))
+
+  cb : hRay Ph.phaseOmegaSquared 1 ⊕ hRay Ph.phaseOmega 1 ≡ z
+  cb = trans (sym (addLaw Ph.phaseOmegaSquared Ph.phaseOmega 1 1))
+    (trans (cong h (addRead Ph.phaseOmegaSquared Ph.phaseOmega 1 1)) (rayZero Ph.phaseOmega))
+
+  module Universal = I.Reflection z _⊕_ assoc leftId rightId hRay rayZero raySucc ab bc ac cb
+
+  module SourceProduct (_⊗_ : A → A → A)
+    (zeroLeft : ∀ a → z ⊗ a ≡ z)
+    (zeroRight : ∀ a → a ⊗ z ≡ z)
+    (mulLaw : ∀ p q m n →
+      h (B.spiderMul p q (embed m) (embed n)) ≡ hRay p m ⊗ hRay q n)
+    where
+
+    unitSquare : Universal.u ⊗ Universal.u ≡ Universal.u
+    unitSquare = trans (sym (mulLaw Ph.phaseOne Ph.phaseOne 1 1))
+      (cong h (mulRead Ph.phaseOne Ph.phaseOne 1 1))
+
+    module UniversalProduct = Universal.Product _⊗_ zeroLeft zeroRight unitSquare
