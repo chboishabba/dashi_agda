@@ -313,6 +313,7 @@ pub fn verify_transfer_support(order:usize,clues:&[usize],p:&Proof,mut budget:u6
             }
             Node::Transfer(tab) if id==0=>break replay(&t,&s,order,tab,&mut budget,&mut w)?,
             Node::Regional(tab) if id==0=>break super::regional::replay(&t,&s,order,tab,&mut budget,&mut w)?,
+            Node::QuadraticRegional(tab) if id==0=>break super::quadratic::replay(&t,&s,order,tab,&mut budget,&mut w)?,
             _=>return None,
         }
     };

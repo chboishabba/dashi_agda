@@ -1,4 +1,4 @@
-//! DASHI/SLR exact-cover reference kernel. No uncharged spectral pruning.
+//! DASHI exact-cover reference kernel. No uncharged spectral pruning.
 //! Candidate order is (row, column, digit), all zero-based internally.
 //! Input and witness boards use 0=blank, 1..=side for digits.
 mod hall;
@@ -12,6 +12,7 @@ pub use certified::{solve_certified,solve_certified_banded,verify_proof,Certifie
 pub use certified::transfer::{solve_transfer,verify_transfer_support,TransferReport,TransferSession};
 pub use certified::character::{character_count,CharacterReport,CharacterWork};
 pub use certified::regional::{solve_regional,solve_interface,selected_box_coefficient,RegionalSession};
+pub use certified::quadratic::solve_quadratic_regional;
 pub use spectral::{spectral_dimensions, spectral_energy, Spectrum};
 pub use hall::HallWork;
 

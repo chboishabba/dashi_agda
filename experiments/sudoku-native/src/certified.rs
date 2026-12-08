@@ -6,6 +6,7 @@ pub mod band;
 pub mod transfer;
 pub mod character;
 pub mod regional;
+pub mod quadratic;
 
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub enum Node {
@@ -17,6 +18,7 @@ pub enum Node {
     Band(band::BandProof),
     Transfer(band::BandProof),
     Regional(band::BandProof),
+    QuadraticRegional(band::BandProof),
 }
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub struct Proof { pub nodes:Vec<Node>, pub root:usize }
@@ -32,6 +34,7 @@ pub struct Work {
     pub regional_box_keys:u64,pub regional_line_checks:u64,pub regional_filter_slots:u64,pub regional_removed:u64,pub regional_passes:u64,pub regional_products:u64,
     pub regional_cache_slots:u64,pub regional_cache_hits:u64,pub regional_cache_misses:u64,pub regional_cache_evictions:u64,pub regional_inverse_slots:u64,
     pub interface_transitions:u64,pub interface_keys:u64,pub interface_removed:u64,pub interface_decode_attempts:u64,
+    pub quadratic_ops:u64,pub quadratic_rounds:u64,pub quadratic_rows:u64,pub quadratic_initial_free:u64,pub quadratic_final_free:u64,pub quadratic_lift_rank:u64,pub quadratic_linear:u64,pub quadratic_removed:u64,
     pub conditional:super::conditional::ConditionalWork,
 }
 #[derive(Debug,Clone,PartialEq,Eq)]
@@ -346,6 +349,7 @@ impl Receiver<'_>{
             Node::Band(p)=>band::replay(self.t,&s,self.order,&p,&mut self.left,&mut self.work)?,
             Node::Transfer(p)=>transfer::replay(self.t,&s,self.order,&p,&mut self.left,&mut self.work)?.0,
             Node::Regional(p)=>regional::replay(self.t,&s,self.order,&p,&mut self.left,&mut self.work)?.0,
+            Node::QuadraticRegional(p)=>quadratic::replay(self.t,&s,self.order,&p,&mut self.left,&mut self.work)?.0,
             Node::Contract{certificate,child}=>{
                 if child>=id||!super::conditional::replay(self.t,&s.live,&s.uncovered,&certificate,&mut self.work.conditional){return None;}
                 if certificate.assumed{
@@ -412,8 +416,8 @@ impl Proof{
                     out.push(3);put(&mut out,parts.len())?;
                     for (qs,c) in parts{put(&mut out,qs.len())?;for &q in qs{put(&mut out,q)?;}put(&mut out,*c)?;}
                 }
-                Node::Band(p)|Node::Transfer(p)|Node::Regional(p)=>{
-                    out.push(match node{Node::Regional(_)=>7,Node::Transfer(_)=>6,_=>5});put(&mut out,p.tables.len())?;
+                Node::Band(p)|Node::Transfer(p)|Node::Regional(p)|Node::QuadraticRegional(p)=>{
+                    out.push(match node{Node::QuadraticRegional(_)=>8,Node::Regional(_)=>7,Node::Transfer(_)=>6,_=>5});put(&mut out,p.tables.len())?;
                     for table in &p.tables{
                         put(&mut out,table.len())?;
                         for (&key,ws) in table{
@@ -460,7 +464,7 @@ impl Proof{
                     }
                     Node::Split{parts}
                 }
-                tag @ (5|6|7)=>{
+                tag @ (5|6|7|8)=>{
                     let n=r.len(3,4)?;let mut tables=Vec::with_capacity(n);
                     for _ in 0..n{
                         let k=r.len(100_000,20)?;let mut table=band::Table::new();
@@ -476,7 +480,7 @@ impl Proof{
                         }
                         tables.push(table);
                     }
-                    match tag{7=>Node::Regional(band::BandProof{tables}),6=>Node::Transfer(band::BandProof{tables}),_=>Node::Band(band::BandProof{tables})}
+                    match tag{8=>Node::QuadraticRegional(band::BandProof{tables}),7=>Node::Regional(band::BandProof{tables}),6=>Node::Transfer(band::BandProof{tables}),_=>Node::Band(band::BandProof{tables})}
                 }
                 4=>{
                     let child=r.u()?;if child>=id{return None;}

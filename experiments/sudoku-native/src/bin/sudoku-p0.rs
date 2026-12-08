@@ -3,7 +3,7 @@
 //! proof encoding, decoding and replay are reported separately.
 use dashi_sudoku::{solve,solve_hall,solve_joint,solve_separator,solve_spectral,
     solve_projected,solve_conditioned,solve_certified,solve_certified_banded,
-    verify,verify_proof,solve_transfer,verify_transfer_support,TransferSession,character_count,solve_regional,solve_interface,RegionalSession,Status,certified::Proof};
+    verify,verify_proof,solve_transfer,verify_transfer_support,TransferSession,character_count,solve_regional,solve_interface,solve_quadratic_regional,RegionalSession,Status,certified::Proof};
 use std::{env,fs,time::Instant};
 
 fn main()->Result<(),Box<dyn std::error::Error>>{
@@ -98,6 +98,20 @@ fn main()->Result<(),Box<dyn std::error::Error>>{
                 println!("puzzle={} mode=interface status={:?} solve_us={} wire_bytes={} encode_us={} decode_us={} replay_us={} work={:?}",idx+1,r.status,solve_us,wire.len(),encode_us,decode_us,start.elapsed().as_micros(),r.work);
             }else{assert_eq!(r.status,Status::BudgetExhausted);
                 println!("puzzle={} mode=interface status=BudgetExhausted solve_us={} work={:?}",idx+1,solve_us,r.work);}
+            let start=Instant::now();
+            let r=solve_quadratic_regional(order,&clues,band_budget).map_err(|e|format!("input: {e:?}"))?;
+            compare(r.status,&r.witnesses);
+            let solve_us=start.elapsed().as_micros();
+            if let Some(p)=r.proof{
+                let start=Instant::now();let wire=p.encode().ok_or("quadratic wire cap")?;
+                let encode_us=start.elapsed().as_micros();
+                let start=Instant::now();let decoded=Proof::decode(&wire).ok_or("quadratic decode")?;
+                let decode_us=start.elapsed().as_micros();
+                let start=Instant::now();let got=verify_transfer_support(order,&clues,&decoded,band_budget.max(10_000_000)).ok_or("quadratic replay")?;
+                assert_eq!(got,(r.status,r.witnesses,r.support));
+                println!("puzzle={} mode=quadratic-regional status={:?} solve_us={} wire_bytes={} encode_us={} decode_us={} replay_us={} work={:?}",idx+1,r.status,solve_us,wire.len(),encode_us,decode_us,start.elapsed().as_micros(),r.work);
+            }else{assert_eq!(r.status,Status::BudgetExhausted);
+                println!("puzzle={} mode=quadratic-regional status=BudgetExhausted solve_us={} work={:?}",idx+1,r.status,solve_us,r.work);}
             let mut regional_session=RegionalSession::new(order).map_err(|e|format!("input: {e:?}"))?;
             for pass in 0..2{
                 let start=Instant::now();

@@ -194,14 +194,14 @@ fn bands(t:&Topology,s:&Residual,order:usize,boxes:&[BoxRelation],left:&mut u64,
     }
     Some(result)
 }
-fn compile(t:&Topology,s:&Residual,order:usize,reverse:bool,left:&mut u64,w:&mut Work)->Option<Vec<Relation>>{
+pub(super) fn compile(t:&Topology,s:&Residual,order:usize,reverse:bool,left:&mut u64,w:&mut Work)->Option<Vec<Relation>>{
     if !(1..=3).contains(&order){return None;}
     let mut boxes=Vec::new();
     for b in 0..order*order{boxes.push(box_relation(t,s,order,b,reverse,left,w)?);}
     semijoin(t,s,order,&mut boxes,left,w)?;
     bands(t,s,order,&boxes,left,w)
 }
-fn finish(t:&Topology,s:&Residual,rs:&[Relation],left:&mut u64,w:&mut Work)
+pub(super) fn finish(t:&Topology,s:&Residual,rs:&[Relation],left:&mut u64,w:&mut Work)
     ->Option<(band::BandProof,Witnesses,Support)>{
     let tables=transfer::tables(rs);
     let (ws,bits)=transfer::evaluate(t,s,rs,&tables,left,w)?;
