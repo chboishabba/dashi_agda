@@ -677,5 +677,65 @@ theorem actual_leftEdge_norm {q : ℕ} [NeZero q]
 #print axioms leftEdge_gamma_off_integer
 #print axioms actual_leftEdge_norm
 
+
+-- Actual zero partition from the original completed source and
+-- reciprocal Gamma. No enumeration assumption, no zero symmetry.
+theorem actual_L_zero_iff {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive) (s : ℂ) :
+    χ.LFunction s=0 ↔ IsNontrivialZeroL χ s ∨
+      ∃ n : ℕ, s= -(parity χ:ℂ)-2*(n:ℂ) := by
+  rw [actual_L_reciprocal χ hq]
+  constructor
+  · intro h
+    rcases mul_eq_zero.mp h with hC | hG
+    · rcases mul_eq_zero.mp hC with hZ | hA
+      · exact Or.inl ((completedLSym_eq_zero_iff hq hp).mp hZ)
+      · exact False.elim (archReciprocal_ne q (parity χ) s hA)
+    · have hG0 : Complex.Gamma ((s+(parity χ:ℂ))/2)=0 := inv_eq_zero.mp hG
+      by_contra h
+      have hnon : ∀ n : ℕ, (s+(parity χ:ℂ))/2≠-(n:ℂ) := by
+        intro n he
+        apply h
+        exact Or.inr ⟨n,by linear_combination 2*he⟩
+      exact Complex.Gamma_ne_zero hnon hG0
+  · rintro (h | ⟨n,hn⟩)
+    · rw [(completedLSym_eq_zero_iff hq hp).mpr h,zero_mul,zero_mul]
+    · rw [hn]
+      have he : (-(parity χ:ℂ)-2*(n:ℂ)+(parity χ:ℂ))/2=-(n:ℂ) := by ring
+      rw [he,Complex.Gamma_neg_nat_eq_zero,inv_zero,mul_zero]
+
+-- The fixed left edge has no actual zero: completed zeros are
+-- strictly inside the critical strip; Gamma addresses are integral.
+theorem actual_leftEdge_nonzero {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (n : ℕ) (t : ℝ) :
+    χ.LFunction (-(n:ℂ)-1/2+(t:ℂ)*I)≠0 := by
+  intro H
+  rcases (actual_L_zero_iff χ hq hp _).mp H with h | ⟨j,hj⟩
+  · have hr := h.2.1
+    simp [Complex.mul_re] at hr
+    linarith [Nat.cast_nonneg (α:=ℝ) n]
+  · have h : ((-(n:ℂ)-1/2+(t:ℂ)*I)+(parity χ:ℂ))/2 =
+        (-(j:ℤ):ℂ) := by
+      rw [hj]
+      push_cast
+      ring
+    exact leftEdge_gamma_off_integer n (parity χ) t (-(j:ℤ)) h
+
+-- On nonreal lines outside the critical strip, the only possible
+-- Gamma zeros (real addresses) have already been excluded.
+theorem actual_L_nonreal_outside {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {s : ℂ} (ht : s.im≠0) (hs : s.re≤0 ∨ 1≤s.re) : χ.LFunction s≠0 := by
+  intro h
+  rcases (actual_L_zero_iff χ hq hp s).mp h with hZ | ⟨j,hj⟩
+  · rcases hs with hs | hs <;> linarith [hZ.2.1,hZ.2.2]
+  · apply ht
+    rw [hj]
+    simp [Complex.mul_im]
+
+#print axioms actual_L_zero_iff
+#print axioms actual_leftEdge_nonzero
+
 #print axioms reflected_L_logDeriv
 end Dashi.GRHEPFarLeftExact
