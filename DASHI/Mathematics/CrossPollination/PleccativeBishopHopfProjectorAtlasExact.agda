@@ -48,7 +48,7 @@ scaleSpinor s (a , b) = scaleC s a , scaleC s b
 
 scaleSpinorCong : ∀ {s t x y} → R._≃_ s t → x ≈S y →
   scaleSpinor s x ≈S scaleSpinor t y
-scaleSpinorCong {x = a , b} {y = c , d} e (p , q) =
+scaleSpinorCong {x = (a , b)} {y = (c , d)} e (p , q) =
   H.scaleCong e p , H.scaleCong e q
 
 north south : Base → Spinor
@@ -175,7 +175,7 @@ spinorRefl : ∀ x → x ≈S x
 spinorRefl (a , b) = C.≈C-refl a , C.≈C-refl b
 
 spinorTrans : ∀ {x y z} → x ≈S y → y ≈S z → x ≈S z
-spinorTrans {a , b} {c , d} {e , f} (p , q) (r , s) = H.transC p r , H.transC q s
+spinorTrans {(a , b)} {(c , d)} {(e , f)} (p , q) (r , s) = H.transC p r , H.transC q s
 
 scaleSpinorOne : ∀ x → scaleSpinor R.1ℝ x ≈S x
 scaleSpinorOne (a , b) = H.scaleOne a , H.scaleOne b
@@ -216,3 +216,148 @@ southChartChange p q =
 -- Actual local projective frames are nonzero under the pivot
 -- certificate. Unit normalization and continuous smoothness are
 -- separate from this polynomial/reciprocal transition theorem.
+
+
+-- Positive roots are certificates consumed from a constructive
+-- producer, not postulates. The dyadic enclosure producer and its
+-- convergence proof are recorded in roadmap AE.
+record PositiveRoot (d : R.ℝ) : Set where
+  field
+    root : R.ℝ
+    positive : R._<_ R.0ℝ root
+    square : R._≃_ (R._*_ root root) d
+open PositiveRoot
+
+invRoot : ∀ {d} → PositiveRoot d → R.ℝ
+invRoot r = inverse (root r) (positive r)
+
+northUnit : (p : Base) → PositiveRoot (d p) → Spinor
+northUnit p r = real (root r) , scaleC (invRoot r) (bar (z p))
+
+southSection : (p : Base) → PositiveRoot (e p) → Spinor
+southSection p r = scaleC (invRoot r) (z p) , real (root r)
+
+normReal : ∀ r → R._≃_ (norm (real r)) (R._*_ r r)
+normReal r =
+  let open RP.ℝ-Solver in
+  solve 1 (λ r → (r ⊗ r) ⊕ (Κ (+ 0 / 1) ⊗ Κ (+ 0 / 1)) ⊜ r ⊗ r)
+    RP.≃-refl r
+
+normBar : ∀ z → R._≃_ (norm (bar z)) (norm z)
+normBar (C.complex a b) =
+  let open RP.ℝ-Solver in
+  solve 2 (λ a b → (a ⊗ a) ⊕ ((⊝ b) ⊗ (⊝ b)) ⊜ (a ⊗ a) ⊕ (b ⊗ b))
+    RP.≃-refl a b
+
+normScale : ∀ r z → R._≃_ (norm (scaleC r z)) (R._*_ (R._*_ r r) (norm z))
+normScale r (C.complex a b) =
+  let open RP.ℝ-Solver in
+  solve 3 (λ r a b → ((r ⊗ a) ⊗ (r ⊗ a)) ⊕ ((r ⊗ b) ⊗ (r ⊗ b))
+    ⊜ (r ⊗ r) ⊗ ((a ⊗ a) ⊕ (b ⊗ b))) RP.≃-refl r a b
+
+regroupRoot : ∀ i r q → R._≃_
+  (R._*_ (R._*_ i i) (R._*_ (R._*_ r r) q))
+  (R._*_ (R._*_ (R._*_ i r) (R._*_ i r)) q)
+regroupRoot i r q =
+  let open RP.ℝ-Solver in
+  solve 3 (λ i r q → (i ⊗ i) ⊗ ((r ⊗ r) ⊗ q)
+    ⊜ ((i ⊗ r) ⊗ (i ⊗ r)) ⊗ q) RP.≃-refl i r q
+
+oneSquareScale : ∀ q → R._≃_ (R._*_ (R._*_ R.1ℝ R.1ℝ) q) q
+oneSquareScale q =
+  let open RP.ℝ-Solver in
+  solve 1 (λ q → (Κ (+ 1 / 1) ⊗ Κ (+ 1 / 1)) ⊗ q ⊜ q) RP.≃-refl q
+
+cancelRoot : ∀ {d} (r : PositiveRoot d) q →
+  R._≃_ (R._*_ (R._*_ (invRoot r) (invRoot r)) (R._*_ d q)) q
+cancelRoot r q =
+  let i = invRoot r
+      u = root r
+      e = inverseLeft u (positive r)
+  in RP.≃-trans (RP.*-cong RP.≃-refl (RP.*-cong (RP.≃-symm (square r)) RP.≃-refl))
+    (RP.≃-trans (regroupRoot i u q)
+      (RP.≃-trans (RP.*-cong (RP.*-cong e e) RP.≃-refl) (oneSquareScale q)))
+
+northDiagFirst : ∀ p (r : PositiveRoot (d p)) →
+  R._≃_ (norm (real (root r))) (d p)
+northDiagFirst p r = RP.≃-trans (normReal (root r)) (square r)
+
+northDiagSecond : ∀ p (r : PositiveRoot (d p)) →
+  R._≃_ (norm (scaleC (invRoot r) (bar (z p)))) (e p)
+northDiagSecond p r =
+  RP.≃-trans (normScale (invRoot r) (bar (z p)))
+    (RP.≃-trans (RP.*-cong RP.≃-refl (RP.≃-trans (normBar (z p)) (determinantZero p)))
+      (cancelRoot r (e p)))
+
+southDiagFirst : ∀ p (r : PositiveRoot (e p)) →
+  R._≃_ (norm (scaleC (invRoot r) (z p))) (d p)
+southDiagFirst p r =
+  RP.≃-trans (normScale (invRoot r) (z p))
+    (RP.≃-trans (RP.*-cong RP.≃-refl (RP.≃-trans (determinantZero p) (RP.*-comm (d p) (e p))))
+      (cancelRoot r (d p)))
+
+southDiagSecond : ∀ p (r : PositiveRoot (e p)) →
+  R._≃_ (norm (real (root r))) (e p)
+southDiagSecond p r = RP.≃-trans (normReal (root r)) (square r)
+
+northIsUnit : ∀ p r → Unit (northUnit p r)
+northIsUnit p r = RP.≃-trans
+  (RP.+-cong (northDiagFirst p r) (northDiagSecond p r)) (traceOne p)
+
+southIsUnit : ∀ p r → Unit (southSection p r)
+southIsUnit p r = RP.≃-trans
+  (RP.+-cong (southDiagFirst p r) (southDiagSecond p r)) (traceOne p)
+
+northCrossPolynomial : ∀ r i z →
+  cross (real r , scaleC i (bar z)) ≈ scaleC (R._*_ i r) z
+northCrossPolynomial r i (C.complex a b) =
+  (let open RP.ℝ-Solver in
+   solve 4 (λ r i a b → (r ⊗ (i ⊗ a)) ⊖ (Κ (+ 0 / 1) ⊗ (⊝ (i ⊗ (⊝ b)))) ⊜ (i ⊗ r) ⊗ a)
+     RP.≃-refl r i a b)
+  ,
+  (let open RP.ℝ-Solver in
+   solve 4 (λ r i a b → (r ⊗ (⊝ (i ⊗ (⊝ b)))) ⊕ (Κ (+ 0 / 1) ⊗ (i ⊗ a)) ⊜ (i ⊗ r) ⊗ b)
+     RP.≃-refl r i a b)
+
+southCrossPolynomial : ∀ r i z →
+  cross (scaleC i z , real r) ≈ scaleC (R._*_ i r) z
+southCrossPolynomial r i (C.complex a b) =
+  (let open RP.ℝ-Solver in
+   solve 4 (λ r i a b → ((i ⊗ a) ⊗ r) ⊖ ((i ⊗ b) ⊗ (⊝ (Κ (+ 0 / 1)))) ⊜ (i ⊗ r) ⊗ a)
+     RP.≃-refl r i a b)
+  ,
+  (let open RP.ℝ-Solver in
+   solve 4 (λ r i a b → ((i ⊗ a) ⊗ (⊝ (Κ (+ 0 / 1)))) ⊕ ((i ⊗ b) ⊗ r) ⊜ (i ⊗ r) ⊗ b)
+     RP.≃-refl r i a b)
+
+northCross : ∀ p r → cross (northUnit p r) ≈ z p
+northCross p r = H.transC (northCrossPolynomial (root r) (invRoot r) (z p))
+  (H.transC (H.scaleCong (inverseLeft (root r) (positive r)) (C.≈C-refl (z p))) (H.scaleOne (z p)))
+
+southCross : ∀ p r → cross (southSection p r) ≈ z p
+southCross p r = H.transC (southCrossPolynomial (root r) (invRoot r) (z p))
+  (H.transC (H.scaleCong (inverseLeft (root r) (positive r)) (C.≈C-refl (z p))) (H.scaleOne (z p)))
+
+overlap : ∀ p r s → H.SameBase (northUnit p r) (southSection p s)
+overlap p r s = record
+  { sourceUnit = northIsUnit p r
+  ; targetUnit = southIsUnit p s
+  ; heightEqual = RP.≃-trans
+      (RP.+-cong (northDiagFirst p r) (RP.-‿cong (northDiagSecond p r)))
+      (RP.≃-symm (RP.+-cong (southDiagFirst p s) (RP.-‿cong (southDiagSecond p s))))
+  ; crossEqual = H.transC (northCross p r) (H.symC (southCross p s))
+  }
+
+unitTransition : ∀ p r s → Z
+unitTransition p r s = H.relative (northUnit p r) (southSection p s)
+
+unitTransitionNorm : ∀ p r s → R._≃_ (norm (unitTransition p r s)) R.1ℝ
+unitTransitionNorm p r s = H.relativeUnit _ _ (overlap p r s)
+
+unitTransitionPaid : ∀ p r s → act (northUnit p r) (unitTransition p r s) ≈S southSection p s
+unitTransitionPaid p r s = H.reopen _ _ (overlap p r s)
+
+-- The actual pleccative receiver can consume the overlap phase.
+unitTransitionProbes : ∀ p r s →
+  act (northUnit p r) (H.decode (H.probe (unitTransition p r s))) ≈S southSection p s
+unitTransitionProbes p r s = H.reopenFromProbes _ _ (overlap p r s)
