@@ -14,7 +14,7 @@ function campaign(P,R,S,T,A){
  }
  const F={entry:"stub",controlStates:["stub"],delta(q,s){return ["DONE",s,0]}},alphabet=["H","Q/inc","Q/incEnd","filler",..."G A R N u e o".split(" ")];
  for(let n=1;n<=7;n++)for(let s of [0,1,3])for(let oldSize of [2,7,13])for(let m of [0,2,9])for(let address of [0,2**n-1,2**n-2]){
-  let bits=Array.from({length:n},(_,i)=>address>>i&1),base=["W/H",...bits.map(b=>"W/"+b),"W/e",...Array(s).fill("W/S"),"W/e","W/old",...Array(oldSize).fill("W/c:o"),"W/end",...Array(m+4).fill("filler")],a=base.indexOf("W/old"),p=base.length,word=Array.from({length:m},(_,i)=>sym(i)),tape=[...base,"W/sourceHome",...word,"Q/incEnd"].map(x=>"D:"+x),K=R.local(F,["H"],alphabet,s);
+  let bits=Array.from({length:n},(_,i)=>address>>i&1),base=["W/H",...bits.map(b=>"W/"+b),"W/e",...Array(s).fill("W/S"),"W/e","W/old",...Array(oldSize).fill("W/c:o"),"W/end"],a=base.indexOf("W/old"),p=base.length,word=Array.from({length:m},(_,i)=>sym(i)),tape=[...base,"W/sourceHome",...word,"Q/incEnd"].map(x=>"D:"+x),K=R.local(F,["H"],alphabet,s);
   let r=run((q,v)=>K.delta(q,v,0),"commitLeft",tape,p-1,["done","unknown"]);let j=bits.indexOf(0)+1,carry=j?2*j:2*n+2,expected=(2*m+4)*(p-a)+p+2*m+2+carry;
   ck(r.q==="done"&&r.t===expected&&r.h===0&&tape[0]===(j?"D:W/H":"D:W/full")&&JSON.stringify(tape.slice(1,n+1))===JSON.stringify(Array.from({length:n},(_,i)=>"D:W/"+((address+1)>>i&1)))&&JSON.stringify(tape.slice(a,a+m+2))===JSON.stringify(["D:W/old",...word.map(x=>"D:W/c:"+x),"D:W/end"])&&tape.slice(a+m+2).every(x=>x==="_"),"commit "+JSON.stringify({n,s,oldSize,m,address,r,expected}));
   rows.push({kind:"commit",n,s,oldSize,m,address,a,p,steps:r.t,expected})
@@ -27,7 +27,7 @@ function campaign(P,R,S,T,A){
   ck(z.q===(relation?"WITNESS":"EMPTY")&&segments.length===(relation?3:1)&&segments.every(v=>v<=28)&&tape.slice(raw.length).every(x=>x===undefined||x==="_@-"||x==="_"),"selector");
   selector.push({relation,calls:segments.length,overhead:segments.reduce((a,b)=>a+b,0),segments,steps:z.t})
  }
- return {retirement:rows.filter(r=>r.kind==="retire").length,commit:rows.filter(r=>r.kind==="commit").length,overlaps,selectorCases:selector.length,steps:rows.reduce((s,r)=>s+r.steps,0)+selector.reduce((s,r)=>s+r.steps,0),selector,rows}
+ return {retirement:rows.filter(r=>r.kind==="retire").length,commit:rows.filter(r=>r.kind==="commit").length,overlaps,overlappingCommits:rows.filter(r=>r.kind==="commit"&&r.m+1>=r.p-r.a).length,selectorCases:selector.length,steps:rows.reduce((s,r)=>s+r.steps,0)+selector.reduce((s,r)=>s+r.steps,0),selector,rows}
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(...["check_pnp_physical_archive_publish_bridge.js","check_pnp_physical_archive_recurrent_bridge.js","check_pnp_physical_guarded_selector.js","check_pnp_physical_mismatch_template.js","check_pnp_terminal_archive_compiler.js"].map(n=>require('./'+n))),null,2));
