@@ -9,7 +9,7 @@ open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 open import Data.Vec.Base using (Vec; []; _∷_)
 import Data.Fin.Base as F
-open import Relation.Nullary using (yes; no)
+open import Relation.Nullary using (Dec; yes; no)
 import DASHI.ComputerScience.HyperfabricOwnedContinuationExact as O
 import DASHI.ComputerScience.HyperfabricMemoryLoanJoinExact as Loans
 
@@ -63,6 +63,45 @@ module Address (W : Set) (z : W) (r n : Nat) where
 
   owner : ∀ {d} → Ref d → Vec Activation d → Activation
   owner p xs = Frames.get (position p) xs
+
+  -- Identity lookup is independent of the current relative depth.
+  -- A positive result carries the exact owner equality; a negative
+  -- result excludes every coordinate, rather than just a chosen slot.
+  record Located {d : Nat} (g : Nat) (xs : Vec Activation d) : Set where
+    constructor located
+    field
+      slot : F.Fin d
+      identity : g ≡ generation (Frames.get slot xs)
+  open Located public
+
+  locate : ∀ {d} (g : Nat) (xs : Vec Activation d) → Dec (Located g xs)
+  locate g [] = no (λ { (located () _) })
+  locate g (x ∷ xs) with g ≟ generation x
+  ... | yes eq = yes (located F.zero eq)
+  ... | no apart with locate g xs
+  ...   | yes (located i eq) = yes (located (F.suc i) eq)
+  ...   | no absent = no λ
+    { (located F.zero eq) → apart eq
+    ; (located (F.suc i) eq) → absent (located i eq)
+    }
+
+  locatedRef : ∀ {d g} {xs : Vec Activation d} →
+    Located g xs → F.Fin n → Ref d
+  locatedRef {g = g} a i = ref (slot a) g i
+
+  locatedOwner : ∀ {d g} {xs : Vec Activation d}
+    (a : Located g xs) (i : F.Fin n) →
+    ownerGeneration (locatedRef a i) ≡ generation (owner (locatedRef a i) xs)
+  locatedOwner a i = identity a
+
+  reopenUnderPush : ∀ {d g} {xs : Vec Activation d} (x : Activation) →
+    Located g xs → Located g (x ∷ xs)
+  reopenUnderPush x (located i eq) = located (F.suc i) eq
+
+  reopenUnderPop : ∀ {d g} {xs : Vec Activation d} (x : Activation) →
+    (a : Located g (x ∷ xs)) → (g ≡ generation x → ⊥) → Located g xs
+  reopenUnderPop x (located F.zero eq) apart = ⊥-elim (apart eq)
+  reopenUnderPop x (located (F.suc i) eq) apart = located i eq
 
   -- Structural address witness is the checked offset in the owned region.
   -- A source object extent and permission witness must additionally be
