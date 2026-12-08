@@ -1849,3 +1849,7 @@ The original normalized conductor now has source-written two-input sum and diffe
 ## 8 December 2026 — portfolio pass 24
 
 The original single-anchored palette residual is self-dual, so renamed meet closure cannot improve on majority closure. Independent live-component stabilizer anchors now enable actual nonbijunctive acquisition with original-factor replay and checked anchored CNF support contradictions. The YM direct orientation Gram potential has exact rank-sized bounds and integrable derivative; it is not the full physical interacting determinant. Universal resource, common physical realization and real-coordinate completion remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Actual YM half-character rank and phase compute signed source-visible boundary contraction beyond the existence of an obstruction. The original direct and marked adjoint source gates are preserved; the interacting normalized physical covariance remains open. The palette continuation reuses existing affine-flat acquisition and capped original anchored proof replay; the selected 418-case cohort is decided, not universal polynomial acquisition. Real completion and common physical realization remain separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
