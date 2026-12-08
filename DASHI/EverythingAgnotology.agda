@@ -5,3 +5,5 @@ import DASHI.Governance.AgnotologySourceAtlasExact
 import DASHI.Governance.AgnotologyConsumerRelativeCoarseGrainingBidiExact
 
 import DASHI.Governance.AgnotologyTemporalClosureAuditExact
+
+import DASHI.Governance.AgnotologySituatedContestabilityBidiExact
