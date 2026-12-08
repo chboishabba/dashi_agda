@@ -1,6 +1,7 @@
 module DASHI.Governance.AgnotologySourceAtlasExact where
 
 open import DASHI.Core.Prelude
+open import Agda.Builtin.String using (String)
 import DASHI.Core.AttributedSourceCore as Attr
 import DASHI.Culture.CohnInstitutionalIbrahimDeweyAcquisitionExtensionTwoExact as Cohn
 import DASHI.Governance.EpistemicPowerSourceAtlasExact as Power
@@ -10,8 +11,11 @@ import DASHI.Governance.EpistemicPowerSourceAtlasExact as Power
 -- No source imports a DASHI theorem, proves a campaign, or grants authority.
 -- The Cambridge records for Tuana and Pohlhaus expose abstracts, not full text.
 
+tuana : Attr.AttributedSource
 tuana = Cohn.tuanaComingToUnderstand
+pohlhaus : Attr.AttributedSource
 pohlhaus = Cohn.pohlhausWillfulHermeneuticalIgnorance
+satta : Attr.AttributedSource
 satta = Power.satta2024
 
 proctorSchiebinger : Attr.AttributedSource
@@ -81,7 +85,9 @@ agnotologySources = Attr.mkSourceAtlas
   "Source records and scoped readings; no full-text claim for the Cambridge abstract pages, no byte-span or empirical campaign admission."
 
 -- Original source and source-access ceiling are kept separately.
+tuanaPublisherRecord : String
 tuanaPublisherRecord = "https://www.cambridge.org/core/journals/hypatia/article/abs/coming-to-understand-orgasm-and-the-epistemology-of-ignorance/DC9017AEF3C4C770ED5F32FA41C2D055"
+pohlhausPublisherRecord : String
 pohlhausPublisherRecord = "https://www.cambridge.org/core/journals/hypatia/article/abs/relational-knowing-and-epistemic-injustice-toward-a-theory-of-willful-hermeneutical-ignorance/D397726D9B1AEFCE11438A6E7417FAF2"
 
 data AccessCeiling : Set where
