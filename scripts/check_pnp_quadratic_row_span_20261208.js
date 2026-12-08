@@ -39,11 +39,16 @@ function rowSpanAcquire(n,input,caps,P,K,Q){
     if(M.size){next.push(M);reserve(1)}}
    history.push({forms,free:e});reserve(1);F=next;d=e;
   }
-  const reduced=F.map(A=>decode(A,d));const a=Q.quadraticAcquire(d,reduced,{...caps,directions:[],work:limit-work,cells:mem-cells},{P,K});
+  const reduced=F.map(A=>decode(A,d));let a=null;
+  if(caps.gaussEquations!==undefined){
+   a=require('./pnp_quadratic_gauss_count_20261208.js').acquire(d,reduced,{equations:caps.gaussEquations,work:limit-work,cells:mem-cells});
+   if(a.status==="UNKNOWN"){pay(a.work);reserve(a.cells);a=null}
+  }
+  if(!a)a=Q.quadraticAcquire(d,reduced,{...caps,directions:[],work:limit-work,cells:mem-cells},{P,K});
   pay(a.work);reserve(a.cells);if(a.status!=="WITNESS")return done(a.status,{residualDimension:d,reason:a.reason??"residual decision"});
   let x=a.word.map(mod);for(let i=history.length-1;i>=0;i--){const {forms}=history[i];x=forms.map(M=>{let a=0;for(const [j,b] of M){pay(1);a=mod(a+b*(j===0?1:x[j-1]))}return a});reserve(x.length)}
   ck(x.length===n,"reconstruction");for(const A of original){let z=0;for(const [k,a] of A){pay(1);z=mod(z+a*(k<n*n?x[Math.floor(k/n)]*x[k%n]:k<n*n+n?x[k-n*n]:1))}ck(z===0,"original replay")}
-  return done("WITNESS",{word:x.map(a=>a===2?-1:a),residualDimension:d,coarse:a.coarse,signedRows:a.signedRows})
+  return done("WITNESS",{word:x.map(a=>a===2?-1:a),residualDimension:d,coarse:a.coarse,signedRows:a.signedRows,gaussSolutions:a.solutions})
  }catch(e){if(e!==stop)throw e;return done("UNKNOWN",{reason:"budget"})}
 }
 
