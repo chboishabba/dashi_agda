@@ -188,3 +188,6 @@ import DASHI.Physics.YangMills.BalabanFiniteHorizontalTransportExact as FiniteHo
 
 -- P.84 finite normalized likelihood response identities; kernel replay pending.
 import DASHI.Physics.YangMills.BalabanHorizontalLikelihoodResponseExact as HorizontalLikelihoodResponse
+
+-- P.85 weighted direct energy rational identities; kernel replay pending.
+import DASHI.Physics.YangMills.BalabanWeightedEnergyCurrentExact as WeightedEnergyCurrent
