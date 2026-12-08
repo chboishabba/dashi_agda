@@ -64,3 +64,109 @@ prefixResponseBound k mono n endNN =
       (Ring.solve-∀ (k zero) (k (suc n)))
       (QP.+-mono-≤ QP.≤-refl endNN)
   in QP.≤-trans belowTel endBound
+
+
+------------------------------------------------------------------------
+-- P.408: denominator-cleared local free curvature reference.
+-- Johl Brown / DASHI, ChatGPT-assisted; classical Maxwell differentiation
+-- and Wick contraction. Reference obstruction, NOT an interacting bound.
+------------------------------------------------------------------------
+
+private
+  twoQ fourQ eightQ : ℚ
+  twoQ = 1ℚ + 1ℚ
+  fourQ = twoQ + twoQ
+  eightQ = fourQ + fourQ
+
+  addNN : ∀ {x y : ℚ} → 0ℚ ≤ x → 0ℚ ≤ y → 0ℚ ≤ x + y
+  addNN {x} {y} xNN yNN =
+    subst (λ z → z ≤ x + y) (QP.+-identityˡ 0ℚ)
+      (QP.+-mono-≤ xNN yNN)
+
+  twoNN : 0ℚ ≤ twoQ
+  twoNN = addNN (QP.nonNegative⁻¹ 1ℚ) (QP.nonNegative⁻¹ 1ℚ)
+
+-- u=t²+|z|², v=(t+s)²+|z|², q=z₁²+z₂².
+-- Curvature kernel without π⁻²: (u-2q)/u³.
+curvatureNumerator : ℚ → ℚ → ℚ
+curvatureNumerator u q = u - twoQ * q
+
+curvatureCore : ℚ → ℚ → ℚ → ℚ
+curvatureCore u v q =
+  (u * v) * (u + v) - (twoQ * q) * ((u * u + u * v) + v * v)
+
+curvatureClearedDifference : ℚ → ℚ → ℚ → ℚ
+curvatureClearedDifference u v q =
+  curvatureNumerator u q * ((v * v) * v) -
+  curvatureNumerator v q * ((u * u) * u)
+
+curvatureDifferenceFactor : ∀ u v q →
+  curvatureClearedDifference u v q ≡ (v - u) * curvatureCore u v q
+curvatureDifferenceFactor u v q = Ring.solve-∀ u v q
+
+curvatureCoreMargin : ℚ → ℚ → ℚ → ℚ
+curvatureCoreMargin u v q =
+  fourQ * curvatureCore u v q - (u * v) * (u + v)
+
+curvatureCoreMarginFactor : ∀ u v q →
+  curvatureCoreMargin u v q ≡
+    (twoQ * (u - fourQ * q)) * ((u * u + u * v) + v * v) +
+    (u * (v - u)) * (v + twoQ * u)
+curvatureCoreMarginFactor u v q = Ring.solve-∀ u v q
+
+curvatureCoreMarginNN : ∀ u v q →
+  0ℚ ≤ u → 0ℚ ≤ v → 0ℚ ≤ u - fourQ * q → 0ℚ ≤ v - u →
+  0ℚ ≤ curvatureCoreMargin u v q
+curvatureCoreMarginNN u v q uNN vNN smallQ stepNN =
+  subst (λ x → 0ℚ ≤ x) (sym (curvatureCoreMarginFactor u v q))
+    (addNN
+      (C.mul-nonNeg (C.mul-nonNeg twoNN smallQ)
+        (addNN (addNN (C.mul-nonNeg uNN uNN) (C.mul-nonNeg uNN vNN))
+          (C.mul-nonNeg vNN vNN)))
+      (C.mul-nonNeg (C.mul-nonNeg uNN stepNN)
+        (addNN vNN (C.mul-nonNeg twoNN uNN))))
+
+curvatureCoreLower : ∀ u v q →
+  0ℚ ≤ u → 0ℚ ≤ v → 0ℚ ≤ u - fourQ * q → 0ℚ ≤ v - u →
+  (u * v) * (u + v) ≤ fourQ * curvatureCore u v q
+curvatureCoreLower u v q uNN vNN smallQ stepNN =
+  C.transport-≤
+    (QP.+-identityʳ ((u * v) * (u + v)))
+    (Ring.solve-∀ u v q)
+    (QP.+-mono-≤ QP.≤-refl
+      (curvatureCoreMarginNN u v q uNN vNN smallQ stepNN))
+
+curvatureDifferenceLowerCleared : ∀ u v q →
+  0ℚ ≤ u → 0ℚ ≤ v → 0ℚ ≤ u - fourQ * q → 0ℚ ≤ v - u →
+  (v - u) * ((u * v) * (u + v)) ≤
+    fourQ * curvatureClearedDifference u v q
+curvatureDifferenceLowerCleared u v q uNN vNN smallQ stepNN =
+  C.transport-≤ refl (Ring.solve-∀ u v q)
+    (C.scaleˡ-nonNeg stepNN
+      (curvatureCoreLower u v q uNN vNN smallQ stepNN))
+
+curvatureDerivativeMargin : ℚ → ℚ → ℚ
+curvatureDerivativeMargin u q =
+  (eightQ * (u - twoQ * q)) * (u - (twoQ + 1ℚ) * q) - u * u
+
+curvatureDerivativeMarginFactor : ∀ u q →
+  curvatureDerivativeMargin u q ≡
+    (u - fourQ * q) *
+      (((fourQ + twoQ) + 1ℚ) * (u - fourQ * q) +
+       (eightQ + eightQ) * q)
+curvatureDerivativeMarginFactor u q = Ring.solve-∀ u q
+
+curvatureDerivativeMarginNN : ∀ u q →
+  0ℚ ≤ q → 0ℚ ≤ u - fourQ * q →
+  0ℚ ≤ curvatureDerivativeMargin u q
+curvatureDerivativeMarginNN u q qNN smallQ =
+  let
+    fourNN = addNN twoNN twoNN
+    eightNN = addNN fourNN fourNN
+    sevenNN = addNN (addNN fourNN twoNN) (QP.nonNegative⁻¹ 1ℚ)
+    sixteenNN = addNN eightNN eightNN
+  in
+  subst (λ x → 0ℚ ≤ x) (sym (curvatureDerivativeMarginFactor u q))
+    (C.mul-nonNeg smallQ
+      (addNN (C.mul-nonNeg sevenNN smallQ)
+        (C.mul-nonNeg sixteenNN qNN)))
