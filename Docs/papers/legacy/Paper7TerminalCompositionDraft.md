@@ -498,3 +498,7 @@ Actual two-input E8 budget and optional renamed Horn Boolean receiver extend com
 ## 8 December 2026 — portfolio pass 24
 
 Original palette second stabilizer anchor and original anchored one-hot LRUP extend the actual source portfolio. Independent pin validation is distinct from hinted clause replay; no unanchored LRUP or universal clock. Synchronized local language coverage requires joint successors. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+The actual palette residual now composes existing affine-flat acquisition and capped original anchored LRUP; all selected 418 systems decided, while arbitrary-size coarse cost and native clock remain open. Half-character matching retains actual amplitudes and phases. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

@@ -739,3 +739,7 @@ The latest weighted SU2 marked source is a selected adjacent-loop calculation, n
 ## 8 December 2026 — portfolio pass 24
 
 The actual YM orientation direct channel now retains the reducible Casimir source moment correction c2-c1²; the new Gram potential integrates orientation rank response only. No matter calibration or physical representation correspondence follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+The actual orientation-constant YM mark retains the reducible Casimir variance term and signed direct/adjoint source normalization; neither establishes matter/Yukawa calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

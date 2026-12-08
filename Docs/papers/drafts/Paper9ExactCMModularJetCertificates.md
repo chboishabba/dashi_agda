@@ -2320,3 +2320,7 @@ No new independent arithmetic endpoint. The rational marked-bubble jet certifica
 ## 8 December 2026 — portfolio pass 24
 
 Recovery #1559 36b33236 reports exact native C joint-root/CRT conductor Rader/Bluestein comparisons and explicit fallback; the used dependency portions were reconstructed, not a full checkout; operation ratio is not timing. No fresh arithmetic execution or EP/RH/BSD promotion in this pass. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+The actual signed replica carrier is binary and is not the physical momentum or arithmetic Fourier conductor. Retain prior recovery arithmetic receipts, EP admission, unbounded RH positivity and exact BSD cancellation as separate obligations. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

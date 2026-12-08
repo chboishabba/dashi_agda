@@ -877,3 +877,7 @@ The E8 original two-input conductor pairing has source-written budget terms; the
 ## 8 December 2026 — portfolio pass 24
 
 Sona #1572 reports actual mathematical atlas checks and distinct situated access/role/stance geometry; no Monster or cultural equivalence. E8 real-coordinate completion and native kernel acceptance unchanged. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Signed character rank/phase cancellation does not identify a binary replica character with a ternary or Monster representation. Original E8 real completion and authentic action remain separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

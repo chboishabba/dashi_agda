@@ -731,3 +731,7 @@ Original conductor sum/difference budgets now have native record terms; the opti
 ## 8 December 2026 — portfolio pass 24
 
 The previous Horn-only expansion needed a residual stabilizer correction: every self-dual renamed meet-closed table is majority-closed. The actual second reference on independent live fibres and checked anchored CNF proof now pay instance-specific acquisition. Sona geometry/roles and agnotology source authority remain distinct, and direct YM Gram response is not common physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+A row-space intersection selects possible transport, but source support and affine phase may cancel it. Actual YM signed contraction and bounded palette affine/ternary proof closure have independent finite replay; neither establishes common physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).

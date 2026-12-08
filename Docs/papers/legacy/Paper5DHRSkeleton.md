@@ -646,3 +646,7 @@ The source-specific marked Taylor response and conductor-budget closure do not e
 ## 8 December 2026 — portfolio pass 24
 
 Observation-preserving successor matching now has an actual synchronized face-trace receiver in #1586; this is a query-relative sufficient condition, not DHR localization or full joint coverage on arbitrary systems. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Source-visible signed contraction acts on actual finite binary replica carriers, not automatically on local DHR sectors. The original localization and representation obligations remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
