@@ -194,3 +194,76 @@ squarefree polynomial/finite group characters and semiring
 model counting are prior art. DASHI/Johl Brown for this six-coordinate
 geometry, same-source degree-saturation correction, consumer-relative
 support and incremental retained boundary integration.
+
+
+## Regional box separator cut — 2026-12-08
+
+The complete original band transfer is retained as comparator. The regional
+producer splits each band into box factors. A box coefficient retains the
+joint pair (row-digit mask, column-digit mask), not its separate marginals.
+Cell-first transfer retires box-digit fibres; the replay instead processes
+uncovered box-digit fibres and retires cells. Both preserve disjointness in
+the remaining occupancy. The local key decoder uses each required digit's
+unique row and column marker, checks the intersection against the live mask,
+and checks exact cell occupancy and both reconstructed boundary masks.
+Consequently each complete joint box key has coefficient 0 or 1; the
+native producer validates that property against its propagated witnesses and
+full support. This eliminates the need for a character sum for a *selected*
+box coefficient, but does not eliminate the cost of acquiring all relevant
+keys.
+
+Horizontal and vertical line semijoins project each box's joint key onto the
+appropriate interface, compute all disjoint exact complement tuples, and
+retain only keys with a line witness. A global solution supplies such a
+tuple in every line, so repeated deletion cannot remove a global solution.
+The fixed point alone is not assumed sufficient. A horizontal product
+reconstructs complete band coefficients, followed by the existing whole-board
+column complement join. Positive counts and full candidate support propagate
+together. DSCP tag 7 records the regional terminal. Replay reconstructs
+the regional relations with digit-first factors, recomputes line filtering,
+checks the submitted retained witnesses and capped counts and evaluates the
+full support. All bounds/refusals remain explicit.
+
+Incremental acquisition: RegionalSession caches only *unfiltered* exact box
+relations with full local cell, required-fibre and live-candidate keys.
+Two immutable entries per box allow exact rollback. Filtering and joins
+are recomputed on the current global residual: a previously excluded key
+is not assumed excluded after reopening. Changed boxes still rebuild;
+persistent factor subproducts and incremental global join invalidation
+remain open.
+
+Executed independent BigInt controls (scripts/sudoku_regional_box_probe.js):
+512 4x4 cases, 71 UNSAT / 200 unique / 241 multiple, identical complete
+support and capped count to the 288-board oracle; reverse order agrees
+on retained coefficients. Hard fixture: 19,688 box transfer attempts
+versus 229,805 prior whole-band attempts, 841 keys deleted over two passes,
+box key sizes 24/19/20/18/30/56/48/1280/60 -> 23/19/18/18/30/35/36/475/60,
+3,849 line complement checks, 3,307 horizontal products, 25,296 final
+join checks, 9,688 filter slots. Band key sizes 136/186/2028; unique and
+81 supported candidates. These count unlike operations separately and do
+not establish elapsed time superiority.
+
+Independent cell/digit orientation and direct inverse controls
+(scripts/sudoku_box_inverse_probe.js): 512 cases, 8,676 complete box
+keys, 49,465 cell-first and 49,968 digit-first attempts; hard fixture
+1,555 keys, 19,688 cell-first and 31,016 digit-first attempts. Every
+key has coefficient one, direct reconstruction and support agree.
+The original rank-97 direct dense Walsh obstruction remains; box affine
+ranks 14/13/14/13/15/18/16/27/18. No full dense regional transform is
+required in this path. The direct inverse is specific to complete joint
+box markers, not arbitrary spectral projections.
+
+Formal owner: SudokuBoxJointCoefficient.agda uses original indexed
+carrier and local box-digit uniqueness to prove marker intersection and
+two-way key determination. Finite bitmask bridge, line complement
+enumeration completeness and fixed-point preservation simulation remain
+kernel acceptance obligations. Existing squarefree retirement and band
+boundary owners remain controlling. No generic inverse assumption.
+
+Native owner: SLR #88 certified/regional.rs, shared transfer kernel,
+selected_box_coefficient, solve_regional, RegionalSession, DSCP tag 7,
+full-support receiver and sudoku-p0 runner. Native tests source-written;
+toolchains unavailable locally. All Rust/Agda acceptance, actual memory
+and runtime comparison, shared donor compiler/resource ledger integration,
+incremental changed-factor subproducts, generalized boundary words and
+uniform polynomial Boolean acquisition remain explicitly unpaid.
