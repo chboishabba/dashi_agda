@@ -594,3 +594,71 @@ Then lower existing Theorem29 scalar certificate, attach Lemma30
 and principal conditional Schoenfeld to uniform EP3. Native
 wide/V3 and full kernel admission remain independent. No new
 unconditional RH/GRH, production security or formal proof claim.
+
+
+### 8 December — whole Lemma28 raw budget and actual origin correction
+
+Entry 79caad67, original PR #1559 owner retained. Re-read original
+GRHEPPerronContour20261207, previous directed Perron constants checker,
+GRHEPPerronMangoldtExact, GRHEPFarLeftExact, GRHEPScalarIntervalExact.
+Mathlib 56a00585 ArithmeticFunction/VonMangoldt.lean cffb337f
+(vonMangoldt_le_log), Pow/Real.lean 97c12aed (rpow comparisons),
+Log/Basic.lean 67716c52 (log tangent, log_sqrt), interval/finset
+sum and cardinality APIs. Original EP attribution retained.
+No new generic Perron, residue or character carrier.
+
+Actual source-written proof candidates in original
+GRHEPPerronMangoldtExact:
+- f648fc94: disjoint far, central, upper/lower shoulder and diagonal
+  regions, actual pointwise errorCap bounds, harmonic_tail_log and
+  harmonic_block_log, actual diagonal charge (log x+1)/T.
+- 732e68c8: finite arbitrary integer window cardinality and harmonic
+  bound, pointwise partition, exact Laurent cancellation algebra.
+- 51db6f73: original HIntegral/VIntegral primitive -m/s on each
+  boundary edge; cancellation of m/s^2 on the original normalized
+  rectangle, actual originCorrected_rectangle_eq and
+  actual_rectangle_residues using the existing
+  Zeta23.Analytic.residueTheorem_finset. Upstream
+  anthropics/formal-math zeta23/Zeta23/FromPNTPlus/
+  ResidueCalcOnRectangles.lean blob 1f0119d42de0d67b003b84a66cb7eddc6e16d6d7,
+  actual RectangleBorderIntegrable.add and normalized contour
+  definitions consumed, original authorship/Apache-2.0 retained.
+  Local bounded Laurent remainders, actual pole set, holomorphy and
+  original contour border integrability remain hypotheses of the
+  receiver; not an actual unconditional residue assembly.
+- bc6faf25: actual finite region sets and two injective shoulder
+  distance maps, finite central and shoulder sums, summable five-way
+  partition, actual_half_error_raw_budget consumes the existing sharp
+  Perron and all regional bounds with no separate supplied regional
+  estimates. This is the literal pre-rounding integer Lemma28 budget,
+  with a stronger far-region term; kernel acceptance outstanding.
+
+Remaining Lemma28 source: formal monotonicity of central factor C(x)
+and A(x) and directed rounding from the already existing seven-cell
+constants checker via GRHEPScalarIntervalExact. With the stronger
+far charge the gamma and .478 terms may be dropped; preserve the
+original bound by nonnegativity of the published surplus. Do not
+rebuild the discrete region or finite Perron derivation.
+
+Actual local execution: timeout 90 python
+scripts/check_grh_ep_regional_transport.py, PASS 46199 controls
+(partition 37374, pointwise 8174, harmonic 324, central 162,
+budget 162, symbolic residues/primitive 3). Integer x=2..159 and
+256,511,1024,4096; exact squared integer region classification,
+Fraction reciprocal sums, mpmath 45 dps comparisons (pointwise
+tolerance 1e-39) and SymPy exact Laurent/derivative checks.
+Committed 448a38f7; fetched Git blob
+a416b9c6e0189366414d84c93d3f360ad15b5467 matches local git hash-object.
+Not a directed interval proof, whole-domain numerical proof, or
+Lean execution. Prior numerical receipts were not replayed here.
+
+Next terminal cut: scalar monotonicity/rounding for Lemma28;
+actual local origin/zero Laurent remainders and trivial-zero
+multiplicity (use existing completed divisor, actual Gamma
+pole orders and analytic order), actual finite pole set and
+border integrability, Lemma26 decimal comparison and left-edge
+limit, sharp Theorem29 scalar lowering, actual primitive estimate
+and uniform EP3 with existing Lemma30 and conditional Schoenfeld.
+Native wide/V3 separate. Lean/Lake unavailable locally; all proof
+bodies unelaborated. No CI, merge, new unconditional RH/GRH or
+production security claim.
