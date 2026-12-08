@@ -286,6 +286,107 @@ impl RegionalSession{
         })
     }
 }
+// Coarse acquisition: each uncovered box digit chooses a live row
+// (or column). The number of digits assigned to that line is exactly
+// its uncovered cell count. This necessary projection is cheaper than
+// constructing every joint key; no marginal is treated as sufficient.
+fn axis_relation(t:&Topology,s:&Residual,order:usize,b:usize,col:bool,left:&mut u64,w:&mut Work)
+    ->Option<BTreeSet<u128>>{
+    let n=t.side;let h=n*n;let (br,bc)=(b/order,b%order);
+    let (cells,required)=masks(t,s,order,b,false);
+    let mut capacity=vec![0usize;order];
+    for &q in &cells{capacity[if col{q%n-bc*order}else{q/n-br*order}]+=1;}
+    if required.len()!=cells.len(){return Some(BTreeSet::new());}
+    let start=if col{bc*order}else{br*order};
+    let offset=if col{2*h}else{h};
+    let mut keys=BTreeSet::from([0u128]);
+    for q in required{
+        let mut terms=BTreeSet::new();
+        for &i in &t.rows[q]{
+            transfer::charge(left)?;w.regional_filter_slots+=1;
+            if s.live[i]{
+                let p=t.cols[i][if col{2}else{1}]-offset;
+                terms.insert(p);
+            }
+        }
+        let mut next=BTreeSet::new();
+        for &key in &keys{for &p in &terms{
+            transfer::charge(left)?;w.interface_transitions+=1;
+            let line=p/n;
+            if line<start||line>=start+order{return None;}
+            let line_mask=((1u128<<n)-1)<<(line*n);
+            if (key&line_mask).count_ones() as usize>=capacity[line-start]{continue;}
+            if key&(1u128<<p)!=0{return None;}
+            if next.len()>=CAP&&!next.contains(&(key|(1u128<<p))){return None;}
+            next.insert(key|(1u128<<p));
+        }}
+        keys=next;
+        if keys.is_empty(){break;}
+    }
+    w.interface_keys+=keys.len() as u64;
+    Some(keys)
+}
+
+fn interface_compile(t:&Topology,s:&Residual,order:usize,left:&mut u64,w:&mut Work)->Option<Vec<Relation>>{
+    if !(1..=3).contains(&order){return None;}
+    let mut axes=Vec::new();
+    for b in 0..order*order{
+        axes.push([axis_relation(t,s,order,b,false,left,w)?,axis_relation(t,s,order,b,true,left,w)?]);
+    }
+    for axis in 0..2{
+        for g in 0..order{
+            let ids:Vec<usize>=(0..order).map(|j|if axis==1{j*order+g}else{g*order+j}).collect();
+            let mut sets=Vec::new();
+            for &i in &ids{
+                *left=left.checked_sub(axes[i][axis].len() as u64)?;
+                w.regional_filter_slots+=axes[i][axis].len() as u64;
+                sets.push(axes[i][axis].clone());
+            }
+            let mut ok:Vec<BTreeSet<u128>>=(0..order).map(|_|BTreeSet::new()).collect();
+            tuples(&sets,target(t,s,order,g,axis==1),left,w,|keys,_,_|{
+                for &(i,k) in keys{ok[i].insert(k);}Some(())
+            })?;
+            for (j,&i) in ids.iter().enumerate(){
+                w.interface_removed+=(axes[i][axis].len()-ok[j].len()) as u64;
+                axes[i][axis]=std::mem::take(&mut ok[j]);
+            }
+        }
+    }
+    let mut boxes=Vec::new();
+    for (b,[rs,cs]) in axes.into_iter().enumerate(){
+        let mut relation=BoxRelation::new();
+        for &r in &rs{for &c in &cs{
+            transfer::charge(left)?;w.interface_decode_attempts+=1;
+            let cost=(t.side*t.side+t.side) as u64;
+            *left=left.checked_sub(cost)?;w.regional_inverse_slots+=cost;
+            if let Some(witness)=decode_key(t,s,order,b,r,c){
+                if relation.len()>=CAP{return None;}
+                let mut support=[0u64;12];
+                for &i in &witness{support[i/64]|=1u64<<(i%64);}
+                relation.insert((r,c),Coeff{ws:vec![witness],support});
+                w.regional_box_keys+=1;
+            }
+        }}
+        boxes.push(relation);
+    }
+    semijoin(t,s,order,&mut boxes,left,w)?;
+    bands(t,s,order,&boxes,left,w)
+}
+
+/// Acquire necessary one-axis keys, contract full line compatibility,
+/// decode the remaining joint keys directly, then replay independently
+/// by the original digit-first regional transfer. No speculative
+/// assignment traversal. Budget refusal is not a Sudoku conclusion.
+pub fn solve_interface(order:usize,clues:&[usize],budget:u64)->Result<TransferReport,InputError>{
+    transfer::solve_terminal(order,clues,budget,|t,s,left,w|{
+        let rs=interface_compile(t,s,order,left,w)?;
+        let (p,ws,bits)=finish(t,s,&rs,left,w)?;
+        let (checked,other)=replay(t,s,order,&p,left,w)?;
+        if checked!=ws||other!=bits{return None;}
+        Some((Node::Regional(p),ws,bits))
+    })
+}
+
 pub fn solve_regional(order:usize,clues:&[usize],budget:u64)->Result<TransferReport,InputError>{
     transfer::solve_terminal(order,clues,budget,|t,s,left,w|{
         let rs=compile(t,s,order,false,left,w)?;
@@ -334,6 +435,17 @@ mod tests{
         let restored=session.solve(&a,1_000_000).unwrap();
         assert_eq!(restored.work.regional_cache_hits,4);assert_eq!(restored.support,original.support);
         assert_eq!(transfer::verify_transfer_support(2,&a,&restored.proof.unwrap(),1_000_000),Some((restored.status,restored.witnesses,restored.support)));
+    }
+    #[test]
+    fn interface_first_matches_original_regional(){
+        let hard:Vec<usize>=b"100007090030020008009600500005300900010080002600004000300000010040000007007000300".iter().map(|&d|(d-b'0')as usize).collect();
+        for (order,clues) in [(2,vec![0;16]),(2,b"1003200000000000".iter().map(|&d|(d-b'0')as usize).collect()),(3,hard)]{
+            let a=solve_interface(order,&clues,10_000_000).unwrap();
+            let b=solve_regional(order,&clues,10_000_000).unwrap();
+            assert_eq!(a.status,b.status);assert_eq!(a.support,b.support);
+            let p=a.proof.unwrap();
+            assert_eq!(transfer::verify_transfer_support(order,&clues,&p,10_000_000),Some((a.status,a.witnesses,a.support)));
+        }
     }
     #[test]
     fn empty_four_and_collision(){
