@@ -134,3 +134,16 @@ controls and 24 exact projector checks executed independently, classic
 9x9 recovered without branching, hard control unresolved. Remaining
 incremental shared projection, stronger phase compatibility, full proof
 and native acceptance, full certificate replay and costed comparison.
+
+
+## Nonlinear conditional moment extension
+See SudokuSpectralEnergy.md for the conditional Boolean moment identity,
+one-hot product-simplex support bound, integer marginal-innovation
+dual producer and finite-margin convergence proof. Formal receiver
+source-written, Rust conditioned acquisition/replay source-written.
+Actual independent 2048 literal oracle checks and hard 9x9 certificate
+executed; 4x4 dual added no deductions beyond singleton refutations.
+The hard residual permits a candidate at exact 11/12 fractional
+occupancy but excludes Boolean 1 via a strict signed dual. Remaining
+native/kernel acceptance, full trace wire, joint phase/moment transport,
+incremental acquisition and fully charged comparisons.
