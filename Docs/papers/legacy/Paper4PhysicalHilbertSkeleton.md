@@ -551,3 +551,7 @@ The actual sumThread and arbitrary-depth conductor-tail parallelogram now have n
 ## 8 December 2026 — portfolio pass 22
 
 Single-operator polynomial intertwining and exact returning-memory compression apply to an actual Hilbert contraction and projection. The finite rank result does not establish infinite-dimensional ISP or complete the real E8 tower. Native conductor order/Budget remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Original E8 Budget record sum/difference constructors and two-input scalar pairing limit/convergence source-written in 35957c7b. Pinned library elaboration and real-coordinate completion remain open; rational Thread incomplete. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).

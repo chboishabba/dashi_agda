@@ -1010,3 +1010,7 @@ The conductor identity is a compatible quadratic-form identity, not the accessib
 ## 8 December 2026 — portfolio pass 22
 
 Returning-memory Schur complement is exact for a specified contraction, not an identified physical Einstein Hessian or constrained inverse. The physical Hessian producer remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Two-input energy budget and positive-operator jet enclosure are finite/constructive mathematics. The accessible constrained physical Einstein Hessian is not thereby supplied. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).

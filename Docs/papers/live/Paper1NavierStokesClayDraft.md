@@ -877,3 +877,7 @@ Six-lane head e11b8377 unchanged. Preserve the surviving joint angular/radial co
 ## 8 December 2026 — portfolio pass 22
 
 The latest six-lane source 1afe4680 sharpens the discrete angular-floor absorption on its admitted mask; surviving NS joint core remains. A block return bound needs an actual contraction and calibrated same-operator leakage, not a replacement nonlinear Navier–Stokes estimate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Six-lane owner 1afe4680 retained. No new uniform surviving joint core estimate; the finite rational jet and Horn controls do not pay nonlinear NS regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).

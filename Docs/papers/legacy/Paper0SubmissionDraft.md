@@ -308,3 +308,7 @@ The original normalized E8 conductor-tail parallelogram supplies a finite additi
 ## 8 December 2026 — portfolio pass 22
 
 For a contraction and an orthogonal retained projection the original retained power error is at most binom(k,2)||QTP||||PTQ||; this is a two-sided finite-horizon margin, not continuum coercivity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Actual original conductor tails are nonnegative and admit a common two-input precision budget via q=4p+3. The native record constructor is source-written, not kernel accepted or a continuum strict-margin theorem. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
