@@ -94,49 +94,61 @@ GRHEPRealMassExact, GRHEPReflectedBudgetExact.
    reciprocal-cell/log telescope supplies the complex 1/Re z and signed
    real-axis cap. Source-written, unelaborated. No new probability layer,
    analytic actor, or assumed log derivative bound.
-4. Complete the actual arch derivative attachment at both endpoints:
-   logDeriv_completedLSym_sub_L + logDeriv_archChi, right-line nonzero,
-   actual parity 0/1, inverse character nonprincipal, Re(log z)=log norm.
-   Consume the above sharp right-line and digamma bodies to pay B(Q,w)
-   and the shifted cap. Theorem 29 additionally needs the height-sensitive
-   digamma norm <= pi/(2*|Im z|); retain the original finite derivative
-   discrepancy with arctan primitive and its limit (not implied by 1/Re z).
-   Do not weaken the already calibrated contour constants.
-5. Attach existing GRHEPNarrowSpectralExact low/hybrid finite compositions
-   to closedCarrier and the actual norm of x^rho under GRH. Use narrow
-   b=13/20, c=.402 and half endpoint. Integrate the actual real-width
-   cap on [b,B] with the finite elementary P(Q,w) upper primitive; consume
-   the existing scalar full-domain enclosure without a second spectral
-   construction. Kernelize its interval/tail comparisons.
+4. Actual arch derivative attachment source-written in
+   GRHEPShiftedWidthMassExact: original zeta23 logDeriv_completedLSym_sub_L,
+   logDeriv_archChi, right-line nonzero, parity_le_one', inverse character
+   nonprincipal and Re(log z)=log norm. Three original caps: real-width,
+   shifted-height and height-sensitive. Theorem29 pi/(2*|Im z|) digamma
+   estimate now has finite arctangent chord/primitive and series-limit
+   bodies; no improper integral, no weaker contour constants. Kernel
+   elaboration and source version compatibility still open.
+5. Actual GRHEPNarrowSpectralExact low/high finite compositions now
+   consume the original real-width/shifted-count caps, exact primitive
+   on [b,B], closedCarrier cumulative identity and critical-line complex
+   norm. Original closedHeightZeros sum reindexed and unified in
+   actual_narrow_height_budget. Hlow/Hhigh are the existing directed
+   checker expressions. Remaining Lemma30 mathematical-source cut is
+   formal scalar strict comparison Hlow/Hhigh < J(log x,log q) at
+   U=exp(.577 log x)+9.509, including domain split, conductor slope,
+   directed cells and positive polynomial tail, plus actual native
+   kernel elaboration of the whole chain. No new analytic premise or
+   second spectral construction.
 
 ### B. Actual shifted count (selected route; BMOR is independent)
 Owners GRHEPShiftedCountExact, GRHEPShiftedWidthMassExact,
 GRHEPNarrowCutoffExact and GRHEPNarrowSpectralExact.
-1. Existing finite_window_count_le, actual_closed_count_le and
-   normalized_count_budget are source-written. Specialize F to the
-   completed derivative cap with C=w+1.5, H=T+d, use exact finite log
-   antiderivative and bound by H log H-H+pi C/2. No infinite integral.
-2. For T>=100000 use w=T^(1/3), d=T^(2/3), x=T^(-1/3)<=.022.
-   Prove positive denominators, R=log(qT/(2pi))-1>=0 and eps<=5x.
-   Consume normalized_count_budget; obtain N(T)/T <= R/pi+x(.54R+2.1).
-3. Consume actual closedCarrier cumulative identity and clipped inverse
-   formula; the normalized tail error has bounded Abel charge.
-   Attach original low/high scalar comparisons over all q>=3, real x>=2
-   and original strict Lemma30 constants. No BMOR census, Backlund/Jensen,
-   weighted Rademacher or shifted Stirling admission prerequisite.
-   Independent BMOR original formalization retained without promotion.
+1. actual_count_shifted_upper consumes actual completed derivative cap,
+   original finite_window_count_le and actual closed count. Exact
+   logarithmic primitive and finite upper bound H log H-H+pi C/2
+   source-written. No infinite integral.
+2. actual_normalized_shifted_count_rpow constructs exact cubic address
+   x=T^(-1/3), x<=.022, T*x^3=1 for every T>=100000, then w=1/x,d=T*x;
+   positivity, epsilon<=5x and normalized_count_budget produce
+   N(T)/T <= R/pi+x(.54R+2.1), source-written, kernel not yet run.
+3. actual_narrow_high_evaluated and actual_narrow_high_budget consume
+   original clipped Abel identity and exact antiderivative of shifted
+   count rate / t. Endpoint cancellation removes the negative upper
+   error; lower boundary charge <=3*.022*(.54(R(A)+3)+2.1).
+   The low/high expressions are exactly those of existing directed
+   scalar replay, not a new estimate. Remaining scalar kernelization
+   and formal acceptance as A5; no BMOR numerical or analytical premise.
+   Independent BMOR formalization retained without promotion.
 
 ### C. Actual finite Perron / principal / progression terminal
 Owners GRHEPPerronPairedExact, GRHEPExistingAnalyticExact,
 GRHEPTheorem29DirectMass20261207.md, GRHEPPerronContour proofs,
 GRHDirichletWeightedPrimeExact, GRHAllCharacterSharpBudgetExact,
 GRHEPParityExact and new uniform assembly.
-1. Scalar inverse Perron with original half jump, absolutely convergent
-   Dirichlet series on right line and finite integration; original
-   rectangle residue theorem on actual selected heights, multiplicities,
-   origin and trivial residues, left vertical decay; return to symmetric
-   closed cutoff using exact positive mass boundary. The earlier integrated
-   Perron s(s+1) donor is not the sharp 1/s identity.
+1. Actual signed-band cap and signed omitted multiplicity bound now
+   source-written in GRHEPContourBandMassExact: old reflected mass is
+   width 3/2 on original shiftedMass; actual height-sensitive cap plus
+   log inequalities imply log(q*(T+1))+.5 uniformly on T-1<=|t|<=T+1,
+   T>=10. No new BMOR premise. Remaining scalar inverse Perron with
+   original half jump, absolutely convergent Dirichlet series on right
+   line and finite integration; actual selected rectangle heights,
+   multiplicities, origin/trivial residues, left vertical decay and
+   symmetric closed cutoff, using the existing original cap. The earlier
+   integrated Perron s(s+1) donor is not the sharp 1/s identity.
 2. Attach actual Theorem29 contour and A/B BMOR-free Lemma30 spectral estimate
    to primitive explicit formula with original signs, reflected Laurent
    and parity tails. No supplied new analytic inverse.
@@ -274,3 +286,50 @@ Theorem29 contour and Lemma30 closed spectral assembly still require their
 source welds and kernel replay. Exact remaining dependency cut is A-E above;
 D/E native receipts remain distinct, not blocked by conditional EP proof.
 No new unconditional RH/GRH result or cryptographic deployment claim.
+
+### 8 December — actual archimedean caps, closed count and evaluated spectral cut
+
+Entry 8581757a, original #1559 owner retained. Re-read actual upstream
+anthropics/formal-math zeta23/Zeta23/ThmE/GammaSideChi.lean blob
+07b64e0a553cf16d7498fb2ec52901ec7537d4ab, FullLineChiProof.lean blob
+9416a67313657b74c4c490f7fc262e07c4d0ce9c and VerticalLineChi.lean blob
+59b02623e04e65e37288e68b82a1ed1d32090612, matching previous inspected
+source. Existing upstream logDeriv_completedLSym_sub_L, logDeriv_archChi,
+parity_le_one', LFunction_ne_zero_of_one_le_re consumed. PNT+ original
+series and Mathlib real/complex derivative, interval FTC, norm integral,
+log and pi API source retained. No new novelty claim for classical
+arctangent integration, log comparison or finite Abel identities.
+
+Actual proof bodies:
+- e2d130d7 height-sensitive digamma chord, finite telescope and limit;
+- ffb5038f actual completed real/shifted/height-sensitive mass caps;
+- 5d661962 actual Theorem29 signed-band mass and omitted-count payment;
+- 98e59ef9, e5b09801 finite logarithmic primitive and actual closed count;
+- fab5ae8d, 3aa9f109, 11deed78 exact all-real-height normalized count;
+- 73d79049 Mathlib complex real derivative source API repair;
+- 0f4e20b0 low spectral original finite real-width cap and primitive;
+- 77095827, e7b6823f exact high Abel primitive and endpoint cancellation,
+  actual original closedHeightZeros complex norm and low/high spectral
+  estimate using the existing checker budgets.
+All new Lean terms unelaborated: proof candidates, not kernel receipts.
+
+Exact executed checker scripts/check_grh_ep_actual_caps.py, commit
+4bdaa28e, Git blob ce3fbb1505b5e18c5c726e9c6208f68314ffd4f9 matches local
+executed bytes; timeout90 Python mpmath 1.3.0 at 60 dps, 448 cell,
+560 prefix,112 limit,156 arch,30 integral,126 contour =1432 independent
+numerical controls PASS; minimum contour margin .0164057818354. Four
+exact SymPy identities PASS (real-width primitive derivative, shifted log
+primitive derivative, high Abel derivative, exact endpoint cancellation).
+Numerical controls are not directed interval proofs, native Lean runs or
+independent zero-divisor computation. Existing directed full-domain
+81cdf7b7 receipt retained, not rerun here. No native wide/V3 rebuild.
+
+Next actual cut: original Lemma30 scalar strict comparison against the
+already executed enclosure, actual sharp finite Perron, far-left Gamma
+reflection and contour/residue assembly, principal Schoenfeld and uniform
+EP3. Do not reconstruct the now source-written count/width/Abel receivers.
+Kernel admission of all new and previous proof bodies remains mandatory.
+No new unconditional RH/GRH theorem, no production security claim, no
+CI or merge. Existing independent native arithmetic acceptance remains
+separate, not blocked on conditional analytic theorem. DASHI arithmetic
+only.
