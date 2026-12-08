@@ -1,4 +1,5 @@
 import Zeta23.Analytic.RectangleLogDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Tactic
 
 /-! Sharp (unsmoothed) Perron kernel: direct use of the original
@@ -334,4 +335,204 @@ theorem nonzero_log_strict (a c T : ℝ) (ha : a ≠ 0)
   apply div_lt_div_of_pos_left (Real.exp_pos _) (by positivity)
   nlinarith [mul_pos hT (abs_pos.mpr ha)]
 
+
+-- Original finite symmetric vertical segment: conjugate pairing.
+-- No extension to a conditionally convergent infinite vertical integral.
+def pairedDensity (a c t : ℝ) : ℝ :=
+  (c*Real.cos (a*t)+t*Real.sin (a*t))/(c^2+t^2)
+
+private theorem point_ne_of_pos {c : ℝ} (hc : 0<c) (t : ℝ) : point c t ≠ 0 := by
+  intro h
+  have he := congrArg Complex.re h
+  simp at he
+  linarith
+
+private theorem kernel_pair (a c t : ℝ) :
+    kernel a (point c (-t))+kernel a (point c t) =
+      ((2*Real.exp (a*c)*pairedDensity a c t:ℝ):ℂ) := by
+  apply Complex.ext
+  · simp [kernel, point, pairedDensity, Complex.div_re, Complex.exp_re,
+      Complex.exp_im, Complex.normSq_apply, mul_neg, Real.cos_neg, Real.sin_neg]
+    ring
+  · simp [kernel, point, pairedDensity, Complex.div_im, Complex.exp_re,
+      Complex.exp_im, Complex.normSq_apply, mul_neg, Real.cos_neg, Real.sin_neg]
+    ring
+
+theorem perron_paired (a c T : ℝ) (hc : 0<c) :
+    perron a c T =
+      ((Real.exp (a*c)/Real.pi*(∫ t in (0:ℝ)..T, pairedDensity a c t):ℝ):ℂ) := by
+  let f : ℝ → ℂ := fun t => kernel a (point c t)
+  have hf : Continuous f := by
+    unfold f kernel
+    exact Continuous.div (by fun_prop) (by fun_prop) (point_ne_of_pos hc)
+  have hn : (∫ t in (0:ℝ)..T, f (-t)) = ∫ t in -T..0, f t := by
+    simpa using (intervalIntegral.integral_comp_neg (f:=f) (a:=0) (b:=T))
+  have hs := intervalIntegral.integral_add_adjacent_intervals
+    (hf.intervalIntegrable (a:=-T) (b:=0)) (hf.intervalIntegrable (a:=0) (b:=T))
+  rw [← hn, ← intervalIntegral.integral_add
+    ((hf.comp continuous_neg).intervalIntegrable) hf.intervalIntegrable] at hs
+  have he : (fun t => f (-t)+f t) =
+      (fun t : ℝ => ((2*Real.exp (a*c)*pairedDensity a c t:ℝ):ℂ)) :=
+    funext (kernel_pair a c)
+  rw [he, Complex.integral_ofReal, intervalIntegral.integral_const_mul] at hs
+  unfold perron VIntegral' VIntegral
+  change (1 / (2 * (Real.pi:ℂ) * I)) • (I • (∫ t in -T..T, f t)) = _
+  rw [← hs]
+  simp only [smul_eq_mul, Complex.ofReal_mul, Complex.ofReal_div]
+  have hp : (Real.pi:ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  field_simp [hp, Complex.I_ne_zero] <;> ring
+
+private theorem pairedDensity_cont (a : ℝ) {c : ℝ} (hc : 0<c) :
+    Continuous (pairedDensity a c) := by
+  unfold pairedDensity
+  apply Continuous.div (by fun_prop) (by fun_prop)
+  intro t h
+  nlinarith [sq_pos_of_pos hc, sq_nonneg t]
+
+private theorem cauchyDensity_cont {c : ℝ} (hc : 0<c) :
+    Continuous (fun t : ℝ => c/(c^2+t^2)) := by
+  apply Continuous.div (by fun_prop) (by fun_prop)
+  intro t h
+  nlinarith [sq_pos_of_pos hc, sq_nonneg t]
+
+private theorem cauchyDensity_integral {c T : ℝ} (hc : 0<c) :
+    (∫ t in (0:ℝ)..T, c/(c^2+t^2)) = Real.arctan (T/c) := by
+  have hd (t : ℝ) : HasDerivAt (fun u : ℝ => Real.arctan (u/c))
+      (c/(c^2+t^2)) t := by
+    have H := (Real.hasDerivAt_arctan (t/c)).comp t ((hasDerivAt_id t).div_const c)
+    convert H using 1
+    field_simp [hc.ne', show c^2+t^2 ≠ 0 by positivity] <;> ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hd t)
+    (cauchyDensity_cont hc).intervalIntegrable]
+  simp
+
+private theorem paired_point_bounds {a c t : ℝ} (hc : 0<c) (ht : 0≤t)
+    (hsmall : |a*t|≤1) :
+    -|a|≤pairedDensity a c t ∧
+      pairedDensity a c t≤c/(c^2+t^2)+|a| := by
+  have hp : 0<c^2+t^2 := by positivity
+  have harg := abs_le.mp hsmall
+  have hcos : 0≤Real.cos (a*t) :=
+    Real.cos_nonneg_of_neg_pi_div_two_le_of_le
+      (by linarith [Real.pi_gt_three,harg.1]) (by linarith [Real.pi_gt_three,harg.2])
+  have hs := abs_le.mp (Real.abs_sin_le_abs (x:=a*t))
+  rw [abs_mul,abs_of_nonneg ht] at hs
+  have hsl := mul_le_mul_of_nonneg_left hs.1 ht
+  have hsu := mul_le_mul_of_nonneg_left hs.2 ht
+  have hc0 := mul_nonneg hc.le hcos
+  have hc1 := mul_le_mul_of_nonneg_left (Real.cos_le_one (a*t)) hc.le
+  have ha0 := mul_nonneg (abs_nonneg a) (sq_nonneg c)
+  unfold pairedDensity
+  constructor
+  · apply (le_div_iff₀ hp).2
+    nlinarith only [hsl,hc0,ha0]
+  · rw [show c/(c^2+t^2)+|a| = (c+|a|*(c^2+t^2))/(c^2+t^2) by
+      field_simp [hp.ne'] <;> ring]
+    exact (div_le_div_iff_of_pos_right hp).2 (by nlinarith only [hc1,hsu,ha0])
+
+private theorem paired_point_nonneg {a c t : ℝ} (ha : 0≤a) (hc : 0<c)
+    (ht : 0≤t) (hsmall : |a*t|≤1) : 0≤pairedDensity a c t := by
+  have hat : 0≤a*t := mul_nonneg ha ht
+  have harg : a*t≤1 := (le_abs_self _).trans hsmall
+  have hcos := Real.cos_nonneg_of_neg_pi_div_two_le_of_le
+    (x:=a*t) (by linarith [Real.pi_gt_three]) (by linarith [Real.pi_gt_three])
+  have hsin := Real.sin_nonneg_of_nonneg_of_le_pi hat
+    (by linarith [Real.pi_gt_three])
+  unfold pairedDensity
+  exact div_nonneg (add_nonneg (mul_nonneg hc.le hcos) (mul_nonneg ht hsin))
+    (by positivity)
+
+private theorem paired_integral_bounds {a c T : ℝ} (hc : 0<c) (hT : 0<T)
+    (hsmall : |a|*T≤1) :
+    -( |a|*T) ≤ (∫ t in (0:ℝ)..T, pairedDensity a c t) ∧
+      (∫ t in (0:ℝ)..T, pairedDensity a c t) ≤ Real.arctan (T/c)+|a|*T := by
+  have hf := (pairedDensity_cont a hc).intervalIntegrable (a:=0) (b:=T)
+  have hg := (cauchyDensity_cont hc).intervalIntegrable (a:=0) (b:=T)
+  have hconst := (continuous_const : Continuous (fun _ : ℝ => |a|)).intervalIntegrable
+    (a:=0) (b:=T)
+  have ht (t : ℝ) (hm : t∈Icc (0:ℝ) T) : |a*t|≤1 := by
+    rw [abs_mul,abs_of_nonneg hm.1]
+    exact (mul_le_mul_of_nonneg_left hm.2 (abs_nonneg a)).trans hsmall
+  have hlo := intervalIntegral.integral_mono_on hT.le
+    hconst.neg hf (fun t hm => (paired_point_bounds hc hm.1 (ht t hm)).1)
+  have hhi := intervalIntegral.integral_mono_on hT.le
+    hf (hg.add hconst) (fun t hm => (paired_point_bounds hc hm.1 (ht t hm)).2)
+  rw [intervalIntegral.integral_add hg hconst,cauchyDensity_integral hc] at hhi
+  simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul] at hlo hhi
+  exact ⟨by linarith,by linarith⟩
+
+theorem small_window_error {a c T : ℝ} (ha : a≠0) (hc : 0<c) (hT : 0<T)
+    (hsmall : |a|*T≤1) :
+    ‖perron a c T-stepWeight a‖ < Real.exp (a*c) := by
+  let J := ∫ t in (0:ℝ)..T, pairedDensity a c t
+  let E := Real.exp (a*c)
+  have hE : 0<E := Real.exp_pos _
+  have hp := Real.pi_pos
+  obtain ⟨hlo,hhi⟩ := paired_integral_bounds hc hT hsmall
+  change -(|a|*T)≤J at hlo
+  change J≤Real.arctan (T/c)+|a|*T at hhi
+  have hJhi : J<Real.pi := by
+    linarith [Real.arctan_lt_pi_div_two (T/c),Real.pi_gt_three]
+  have hJlo : -Real.pi<J := by linarith [Real.pi_gt_three]
+  have hupper : E/Real.pi*J<E := by
+    have H := mul_lt_mul_of_pos_left hJhi (div_pos hE hp)
+    convert H using 1 <;> field_simp [hp.ne'] <;> ring
+  have hlower : -E<E/Real.pi*J := by
+    have H := mul_lt_mul_of_pos_left hJlo (div_pos hE hp)
+    convert H using 1 <;> field_simp [hp.ne'] <;> ring
+  rw [perron_paired a c T hc]
+  change ‖((E/Real.pi*J:ℝ):ℂ)-stepWeight a‖<E
+  rcases lt_or_gt_of_ne ha with han | hap
+  · simp only [stepWeight,if_pos han,sub_zero,Complex.norm_real,Real.norm_eq_abs]
+    exact abs_lt.mpr ⟨hlower,hupper⟩
+  · have hnon : 0≤J := by
+      apply intervalIntegral.integral_nonneg hT.le
+      intro t ht
+      have hh : |a*t|≤1 := by
+        rw [abs_mul,abs_of_nonneg ht.1]
+        exact (mul_le_mul_of_nonneg_left ht.2 (abs_nonneg a)).trans hsmall
+      exact paired_point_nonneg hap.le hc ht.1 hh
+    have hE1 : 1<E := by
+      dsimp [E]
+      rw [← Real.exp_zero]
+      exact Real.exp_lt_exp.mpr (mul_pos hap hc)
+    have hP0 := mul_nonneg (div_nonneg hE.le hp.le) hnon
+    simp only [stepWeight,if_neg (not_lt.mpr hap.le),if_neg hap.ne']
+    rw [← Complex.ofReal_one,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+    exact abs_lt.mpr ⟨by linarith,by linarith⟩
+
+-- Full EP Lemma27 nonzero-log minimum and its separate exact half jump.
+theorem sharp_min_error {a c T : ℝ} (ha : a≠0) (hc : 0<c) (hT : 0<T) :
+    ‖perron a c T-stepWeight a‖ <
+      Real.exp (a*c)*min 1 (1/(T*|a|)) := by
+  have hlarge := nonzero_log_strict a c T ha hc hT
+  have hunit : ‖perron a c T-stepWeight a‖<Real.exp (a*c) := by
+    by_cases hs : |a|*T≤1
+    · exact small_window_error ha hc hT hs
+    · apply hlarge.trans_le
+      exact (div_le_iff₀ (mul_pos hT (abs_pos.mpr ha))).2
+        (by nlinarith [mul_nonneg (Real.exp_pos (a*c)).le
+          (show 0≤T*|a|-1 by linarith)])
+  rw [mul_min_of_nonneg_left _ _ (Real.exp_pos _).le,mul_one]
+  exact lt_min hunit (by convert hlarge using 1 <;> ring)
+
+theorem half_weight_error {c T : ℝ} (hc : 0<c) (hT : 0<T) :
+    ‖perron 0 c T-stepWeight 0‖ < c/T := by
+  rw [half_weight_formula c T hc.ne']
+  simp only [stepWeight,lt_irrefl,if_false,if_true]
+  have hi := Real.arctan_inv_of_pos (div_pos hT hc)
+  rw [inv_div] at hi
+  have hatan := Real.arctan_pos.mpr (div_pos hc hT)
+  have hlt := Real.arctan_lt_self (div_pos hc hT)
+  have hpi : 1<Real.pi := by linarith [Real.pi_gt_three]
+  rw [← Complex.ofReal_ofNat,← Complex.ofReal_one,← Complex.ofReal_div,
+    ← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
+  have he : Real.arctan (T/c)/Real.pi-1/2 = -Real.arctan (c/T)/Real.pi := by
+    apply (eq_div_iff Real.pi_ne_zero).2
+    field_simp [Real.pi_ne_zero] <;> linarith
+  rw [he,neg_div,abs_neg,abs_of_nonneg (div_nonneg hatan.le Real.pi_pos.le)]
+  exact (div_lt_self hatan hpi).trans hlt
+
+#print axioms sharp_min_error
+#print axioms half_weight_error
 end Dashi.GRHEPPerronKernelExact
