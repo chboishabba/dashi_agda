@@ -137,3 +137,8 @@ The independent [Paper 11 — Global Compatibility, Constructive Recovery and Co
 ### Original coherent boundary-phase transport (6 December)
 
 [Ownership correction and concrete consumer](PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md#ownership-correction-coherent-boundary-phase-history): original wave-phase groupoid composition, inverse and restriction, depth wheel and path holonomy reused. Anchored phase/increment and compatible-history readbacks, constant-unit wheel equivalence, depth-path gauge covariance and Eisenstein wave update have native proof bodies. Not a terminal infinite parity or physical loop. Local independent exact checks passed; kernel pending.
+
+
+## 8 December 2026 — portfolio pass 41: signed anchor calibration and actual authority/publication
+
+Pass 41: [whole-portfolio current roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). Paper3 actual SU2 anchor curvature rules out pointwise nonpositive signed loss from zero coupling; W8 first-contact signed response remains unpaid. Papers7/8 and integrated TOE distinguish actual local source authority from generation address and detached edit, and original literal execution from compact evaluator execution. Paper11 canonical owner remains #1548; latest compact machine source/receipt at 25861e1a, beyond its §124 prose. Paper numbering/dispositions unchanged; no new theorem claims.
