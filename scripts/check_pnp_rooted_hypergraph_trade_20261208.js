@@ -18,7 +18,9 @@ function hyperTrade(K,n,Q,cap,opts={}){
  const rnd=k=>{B.pay();state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state/4294967296*k)};
  const y=new Int8Array(n+1),locked=new Uint8Array(n+1),counts=new Int32Array(scopes.length),bad=new Set(),trail=[];
  const truth=l=>y[Math.abs(l)]===Number(l>0);
- function flip(v){B.pay();let d=y[v]?-1:1;y[v]^=1;for(let [j,s] of inc[v]){B.pay();counts[j]+=d*s;if(counts[j]===1)bad.delete(j);else bad.add(j)}}
+ let joint=false,jcount=new Int32Array(cross.length),jbad=new Set();
+ function jointInit(){B.pay(1+cross.length);jbad.clear();for(let j=0;j<cross.length;j++){B.pay(1+cross[j].length);jcount[j]=cross[j].filter(truth).length;if(!jcount[j])jbad.add(j)}}
+ function flip(v){B.pay();let d=y[v]?-1:1;y[v]^=1;for(let [j,s] of inc[v]){B.pay();counts[j]+=d*s;if(counts[j]===1)bad.delete(j);else bad.add(j)}if(joint)for(let [j,s] of occ[v]){B.pay();jcount[j]+=d*s;if(jcount[j])jbad.delete(j);else jbad.add(j)}}
  function push(v){ck(!locked[v],"fresh flip");locked[v]=1;trail.push(v);flip(v)}
  function undo(mark){while(trail.length>mark){let v=trail.pop();flip(v);locked[v]=0;stats.rollbacks++}}
  function begin(){B.pay(n+1);locked.fill(0);trail.length=0;for(let v=1;v<=n;v++)if(fixed[v]>=0)locked[v]=1}
@@ -29,11 +31,18 @@ function hyperTrade(K,n,Q,cap,opts={}){
  let allowance=0;
  function repair(){
   let mark=trail.length;
-  for(;;){B.pay();if(!bad.size)return true;if(allowance--<=0){undo(mark);return false}stats.nodes++;
+  for(;;){B.pay();if(!bad.size&&(!joint||!jbad.size))return true;if(allowance--<=0){undo(mark);return false}stats.nodes++;
    // Select first broken row, avoiding a global scan per propagation.
-   let j=bad.values().next().value,c=scopes[j],a=[];
-   B.pay(1+c.length);if(counts[j]===0){a=c.filter(l=>!locked[Math.abs(l)]).map(Math.abs)}
-   else{let t=c.filter(truth).slice(0,2);a=t.filter(l=>!locked[Math.abs(l)]).map(Math.abs)}
+   let a=null;
+   if(!joint){let j=bad.values().next().value,c=scopes[j];B.pay(1+c.length);a=(counts[j]===0?c:c.filter(truth).slice(0,2)).filter(l=>!locked[Math.abs(l)]).map(Math.abs)}
+   else{
+    // Choose a narrow live obstruction across both carriers. Any
+    // candidate endpoint extending the locked flip prefix must hit it.
+    const consider=c=>{B.pay(1+c.length);let b=c.filter(l=>!locked[Math.abs(l)]).map(Math.abs);if(a===null||b.length<a.length)a=b};
+    for(let j of bad){B.pay();let c=scopes[j];consider(counts[j]===0?c:c.filter(truth).slice(0,2));if(a.length===0)break}
+    if(a===null||a.length>0)for(let j of jbad){B.pay();consider(cross[j]);if(a.length===0)break}
+    ck(a!==null,"joint conflict");
+   }
    if(!a.length){undo(mark);return false}
    if(a.length===1){push(a[0]);stats.forced++;continue}
    // Prefer additions in source order in initialization; no supplied plant.
@@ -42,7 +51,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
  }
  function audit(){for(let j=0;j<scopes.length;j++){B.pay(1+scopes[j].length);ck(scopes[j].filter(truth).length===1,"conservation")}stats.checks++}
  function endpoint(){let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"original witness");return done("WITNESS",{witness:String(x)})}
- for(let r=0;r<4;r++){init(r);allowance=opts.nodeCap??(8*(n+scopes.length+1));if(!repair())continue;if(opts.audit)audit();begin();
+ for(let r=0;r<4;r++){joint=!!opts.joint;init(r);if(joint)jointInit();allowance=opts.nodeCap??(8*(n+scopes.length+1));if(!repair())continue;if(opts.audit)audit();if(joint){ck(!jbad.size,"joint endpoint");stats.maxTrade=trail.length;return endpoint()}begin();
  let cc=new Int32Array(cross.length),broken=new Set();for(let j=0;j<cross.length;j++){B.pay(1+cross[j].length);cc[j]=cross[j].filter(truth).length;if(!cc[j])broken.add(j)}
  for(let t=0;t<=8*(n+cross.length+1);t++){B.pay();stats.best=Math.min(stats.best??broken.size,broken.size);if(!broken.size)return endpoint();let j=broken.values().next().value,c=cross[j],choices=[],min=Infinity;
   for(let l of c){B.pay();let v=Math.abs(l);if(locked[v])continue;stats.probes++;push(v);allowance=opts.nodeCap??(8*(n+scopes.length+1));if(repair()){
