@@ -2,6 +2,7 @@
 // The raw record and its type table remain the authority; this readout is
 // admitted only within the captured manifest. No parser of arbitrary Rust.
 const {validate}=require("./cfg_wire"),Wide=require("./wide_scalar_chart");
+const {blockLabel,blockChart}=require("./bodyref_coordinates");
 const need=(b,m)=>{if(!b)throw Error(m)};
 function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=null}={}){
  need(!wide||(!linked&&!guarded),"wide call/memory ABI not yet admitted");
@@ -22,7 +23,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
  for(const raw of body.split(/\r?\n/)){
   if(!raw.trim())continue;
   let m=raw.match(/^bb(\d+):$/);
-  if(m){let id=small(m[1],1023);need(!blocks.has(id),"duplicate block");current=[];blocks.set(id,current);continue}
+  if(m){let id=blockLabel(m[1]);need(!blocks.has(id),"duplicate block");current=[];blocks.set(id,current);continue}
   if(current!==null){
    m=raw.match(/^  (.+?)(?: @(\d+)\.\.(\d+))?$/);need(m&&!m[1].includes(" ; "),"statement or lifetime annotation");
    current.push({s:m[1],origin:m[2]===undefined?"unspanned":m[2]+".."+m[3]});continue;
@@ -45,7 +46,8 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
   throw Error("unsupported declaration: "+raw);
  }
  need(locals.length&&blocks.size&&blocks.has(0),"missing body");
- for(let i=0;i<blocks.size;i++)need(blocks.has(i),"block numbering");
+ const chart=blockChart(blocks),target=chart.target;
+ need(blocks.size<=1024,"block count");
  const tuples=new Map(),tupleDefs=new Set();
  if(guarded||wide){
   for(let i=0;i<localTypes.length;i++){
@@ -69,10 +71,11 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
   let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);if(wide){need(!tuples.has(li),"unprojected wide checked tuple");scalar(localTypes[li])}else u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
   m=s.match(/^const c(\d+)$/);need(m&&constants.length,"operand");return {reg:R+small(m[1],constants.length-1),move:false,constant:true};
  }
- for(const [id,lines] of blocks){
+ for(const [id,lines] of chart.blocks.entries()){
+  const original=chart.labels[id];
   need(lines.length>0,"empty block");let rs=[];
   for(let i=0;i<lines.length;i++){
-   need(++totalRef.value<=4096,"statement cap");const {s,origin}=lines[i];let m,r;const o="blaze:bb"+id+":"+i+"@"+origin;
+   need(++totalRef.value<=4096,"statement cap");const {s,origin}=lines[i];let m,r;const o="blaze:bb"+original+":"+i+"@"+origin;
    if((m=s.match(/^(?:live|dead) _(\d+)$/)))r={op:"kill",dst:local(m[1]),reads:[]};
    else if((m=s.match(/^fakeread _(\d+)$/)))r={op:"read",reads:[{reg:local(m[1]),move:false,constant:false}]};
    else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/))){need(!wide&&!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]};}
@@ -80,8 +83,11 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
     const dst=local(m[1]),t=tuples.get(dst);need(t&&!tupleDefs.has(dst),"unique wide checked tuple");
     const guard=lines[i+1]?.s.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_(add|sub)\((.+), (.+)\) then bb(\d+) unwind continue$/);
     need(guard&&i+2===lines.length&&+guard[1]===dst&&+guard[2]===t.flag&&guard[3]===m[2]&&guard[4]===m[3]&&guard[5]===m[4],"adjacent exact wide checked guard");
-    need(/^copy _\d+$/.test(m[3])&&/^copy _\d+$/.test(m[4]),"wide checked copy operands");
-    tupleDefs.add(dst);r={op:m[2]==="add"?"checkedAddWide":"checkedSubWide",dst,reads:[operand(m[3]),operand(m[4])],targets:[small(guard[6],blocks.size-1)],guardOrigin:"blaze:bb"+id+":"+(i+1)+"@"+lines[i+1].origin};i++;
+    need(/^(?:copy _|const c)\d+$/.test(m[3])&&/^(?:copy _|const c)\d+$/.test(m[4]),"wide checked copy/constant operands");
+    tupleDefs.add(dst);r={op:m[2]==="add"?"checkedAddWide":"checkedSubWide",dst,reads:[operand(m[3]),operand(m[4])],targets:[target(guard[6])],guardOrigin:"blaze:bb"+original+":"+(i+1)+"@"+lines[i+1].origin};i++;
+   }
+   else if(wide&&(m=s.match(/^_(\d+) = (eq|ne|lt|le|gt|ge)\((.+), (.+)\)$/))){
+    r={op:"compare",comparison:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
    }
    else if(wide&&(m=s.match(/^_(\d+) = (add|sub)\((.+), (.+)\)$/))){
     r={op:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
@@ -93,7 +99,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
      const guard=lines[i+1]?.s.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_add\((.+), (.+)\) then bb(\d+) unwind continue$/);
      need(guard&&i+2===lines.length&&+guard[1]===dst&&+guard[2]===t.flag&&guard[3]===m[3]&&guard[4]===m[4],"adjacent exact checked guard");
      need(/^copy _\d+$/.test(m[3])&&/^copy _\d+$/.test(m[4]),"checked copy operands");
-     tupleDefs.add(dst);r={op:"checkedAdd",dst,reads:[operand(m[3]),operand(m[4])],targets:[small(guard[5],blocks.size-1)]};i++;
+     tupleDefs.add(dst);r={op:"checkedAdd",dst,reads:[operand(m[3]),operand(m[4])],targets:[target(guard[5])]};i++;
     }else{
     if(m[2])need(!linked,"checked arithmetic needs fault lowering");
     if(m[2])need(lines.some(x=>/^assert copy _\d+\.1:t\d+ == false, overflow_add\(copy _\d+, copy _\d+\) then bb\d+ unwind continue$/.test(x.s)),"checked add assertion");
@@ -101,15 +107,15 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
     }
    }
    else if((m=s.match(/^assert copy _(\d+)\.1:t\d+ == false, overflow_add\(copy _(\d+), copy _(\d+)\) then bb(\d+) unwind continue$/))){
-    need(!wide&&!linked&&!guarded,"unmatched checked assert");local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[small(m[4],blocks.size-1)],reads:[]};
+    need(!wide&&!linked&&!guarded,"unmatched checked assert");local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[target(m[4])],reads:[]};
    }
    else if((m=s.match(/^_(\d+) = (.+)$/)))r={op:"copy",dst:local(m[1]),reads:[operand(m[2])]};
    else if(linked&&(m=s.match(/^call fn k(0|[1-9a-f][0-9a-f]{0,31})<\d+,0>\(([^()]*)\) -> _(\d+) then bb(\d+) unwind continue$/))){
     const reads=m[2]?m[2].split(", ").map(operand):[];
-    r={op:"call",callee:m[1],dst:local(m[3]),targets:[small(m[4],blocks.size-1)],reads};
+    r={op:"call",callee:m[1],dst:local(m[3]),targets:[target(m[4])],reads};
    }
-   else if((m=s.match(/^goto bb(\d+)$/)))r={op:"goto",targets:[small(m[1],blocks.size-1)],reads:[]};
-   else if((m=s.match(/^switch (.+) \[0 -> bb(\d+)\] else bb(\d+)$/)))r={op:"branchZero",targets:[small(m[2],blocks.size-1),small(m[3],blocks.size-1)],reads:[operand(m[1])]};
+   else if((m=s.match(/^goto bb(\d+)$/)))r={op:"goto",targets:[target(m[1])],reads:[]};
+   else if((m=s.match(/^switch (.+) \[0 -> bb(\d+)\] else bb(\d+)$/)))r={op:"branchZero",targets:[target(m[2]),target(m[3])],reads:[operand(m[1])]};
    else if(s==="unreachable"){r={op:"unreachable",targets:[],reads:[]};}
    else if(s==="return")r={op:"halt",targets:[],reads:[{reg:0,move:false,constant:false}]};
    else throw Error("unsupported statement: "+s);
@@ -120,7 +126,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
  const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
  const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
  const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
- function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="add"||r.op==="sub"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
  const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
  for(const i of reachable){need(parsed.get(i).at(-1).op!=="unreachable","reachable unreachable terminator");transfer(i,ins[i],true)}
  if(wide)return Wide.lowerParsed({localTypes:localTypes.map((t,i)=>scalar(tuples.get(i)?.value??t)),constants,args,parsed,blocks:blocks.size});

@@ -5,11 +5,11 @@
 // arbitrary usize arithmetic, two-phase loans or heap semantics.
 // Bounds assertion is an indexed read into a PRIVATE, unobserved scratch
 // (all array cells initialized); its fault precedes the original access.
-const {validate}=require("./cfg_wire");
+const {validate}=require("./cfg_wire"),{blockLabel,blockChart}=require("./bodyref_coordinates");
 const need=(b,m)=>{if(!b)throw Error(m)};
 function lower(body,table,{linked=false}={}){
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
- const types=new Map(),lists=new Map(),locals=[],mutable=[],constants=[],blocks=[];
+ const types=new Map(),lists=new Map(),locals=[],mutable=[],constants=[],byLabel=new Map();
  const lifetimeOrigins=new Set(),mentions=new Map(),subsets=[];
  const put=(m,k,v)=>{need(!m.has(k),"duplicate portable coordinate");m.set(k,v)};
  for(const l of table.split(/\r?\n/)){if(!l.trim())continue;
@@ -18,7 +18,7 @@ function lower(body,table,{linked=false}={}){
  }
  let listBase=null,overlay=false,current=null,args=0;
  for(const raw of body.split(/\r?\n/)){if(!raw.trim())continue;let m;
-  if((m=raw.match(/^bb(\d+):$/))){need(+m[1]===blocks.length,"sequential block numbering");current=[];blocks.push(current);continue}
+  if((m=raw.match(/^bb(\d+):$/))){const id=blockLabel(m[1]);need(!byLabel.has(id),"duplicate block");current=[];byLabel.set(id,current);continue}
   if(current){
    const parts=raw.split(" ; ");need(parts.length<=2,"statement annotation");
    m=parts[0].match(/^  (.+?)(?: @(\d+)\.\.(\d+))?$/);need(m,"statement");
@@ -40,6 +40,7 @@ function lower(body,table,{linked=false}={}){
   if((m=raw.match(/^mentions _(\d+) ('o\d+)$/))){need(lifetimeOrigins.has(m[2])&&!mentions.has(+m[1]),"local origin");mentions.set(+m[1],m[2]);continue}
   throw Error("unsupported declaration: "+raw);
  }
+ const chart=blockChart(byLabel),blocks=chart.blocks;
  const u8=t=>["Uint(U8)","u8"].includes(types.get(t)),size=t=>["Uint(Usize)","usize"].includes(types.get(t)),bool=t=>["Bool","bool"].includes(types.get(t));
  const tup=t=>types.get(t)?.match(/^Tuple\(List \{ start: (\d+), len: (\d+) \}\)$/)||types.get(t)?.match(/^tuple <(\d+),(\d+)>$/);
  const local=x=>{const n=+x;need(Number.isSafeInteger(n)&&n>=0&&n<locals.length,"local index");return n};
@@ -86,7 +87,7 @@ function lower(body,table,{linked=false}={}){
  function transfer(bi,entry){
   const f=clone(entry),rows=[],origins=[],calls=[];let origin="",targets=null;
   function emit(op,dst=0,a=0,b=0,literal=0,phi=[]){rows.push(row(op,dst,a,b,literal,edge(rows.length+1,phi)));origins.push(origin);need(rows.length<=10000,"row cap")}
-  function end(ts){need(!targets&&ts.every(t=>Number.isInteger(t)&&t>=0&&t<blocks.length),"block edge");targets=ts}
+  function end(ts){need(!targets,"block edge");targets=ts.map(chart.target)}
   function loans(set){return [...set].map(k=>{const z=loanSites.get(k);need(z,"unknown loan site");return z})}
   function owner(i,write){need(!loans(f.mayLoans).some(l=>l.owner===i&&(write||l.mut)),"conflicting direct owner access at "+origin)}
   function invalidate(i){f.init.delete(i);for(const set of [f.lengths,f.proved])for(const k of set){const [a,j]=k.split(":").map(Number);if(j===i||a===i)set.delete(k)}}
@@ -116,7 +117,7 @@ function lower(body,table,{linked=false}={}){
    const a=local(m[1]),r=region(a);emit("loadIndexed",d,index(a,m[2]),r.base,r.extent);return true}
   const lines=blocks[bi];need(lines.length>0,"empty block");
   for(let i=0;i<lines.length;i++){
-   let s=lines[i],m;origin="blaze:bb"+bi+":"+i;need(!targets,"statement after terminator");
+   let s=lines[i],m;origin="blaze:bb"+chart.labels[bi]+":"+i;need(!targets,"statement after terminator");
    if((m=s.match(/^(live|dead) _(\d+)$/))){const i=local(m[2]);
     if(m[1]==="live"&&refs.has(i))need(!loans(f.mayLoans).some(l=>l.ref===i),"reference storage reused before death");
     kill(i);emit("jump");continue}
@@ -144,14 +145,18 @@ function lower(body,table,{linked=false}={}){
     const owners=[...arrays.keys()].filter(a=>f.lengths.has(key(a,len)));
     need(bool(locals[d])&&owners.length===1&&guard&&i+2===lines.length&&+guard[1]===d&&+guard[2]===len&&+guard[3]===idx,"exact bounds assertion");
     const a=owners[0],r=region(a);kill(d);f.proved.add(key(a,idx));
-    emit("loadIndexed",guardScratch,idx,r.base,r.extent);end([+guard[4]]);i++;continue}
+    emit("loadIndexed",guardScratch,idx,r.base,r.extent);end([guard[4]]);i++;continue}
    if((m=s.match(/^_(\d+)\[_(\d+)\] = (.+)$/))){
-    const a=local(m[1]),r=region(a),idx=index(a,m[2]);emit("storeIndexed",r.base,operand(m[3],u8),idx,r.extent);continue}
+    const a=local(m[1]),r=region(a),idx=index(a,m[2]);
+    // Both regions require their own current bounds facts. Read RHS into
+    // private scratch before publishing the destination, including self-copy.
+    const value=fromArray(m[3],operandScratch)?operandScratch:operand(m[3],u8);
+    emit("storeIndexed",r.base,value,idx,r.extent);continue}
    if((m=s.match(/^_(\d+) = checked add\((.+), (.+)\)$/))){
     const d=local(m[1]),t=tuple.get(d),guard=lines[i+1]?.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_add\((.+), (.+)\) then bb(\d+) unwind continue$/);
     need(t&&guard&&i+2===lines.length&&+guard[1]===d&&+guard[2]===t.f&&guard[3]===m[2]&&guard[4]===m[3],"exact overflow assertion");
     const x=fromArray(m[2],operandScratch)?operandScratch:operand(m[2],u8),y=operand(m[3],u8);
-    write(d);emit("checkedAdd",d,x,y);end([+guard[5]]);i++;continue}
+    write(d);emit("checkedAdd",d,x,y);end([guard[5]]);i++;continue}
    if((m=s.match(/^_(\d+) = copy _(\d+)\.0:t(\d+)$/))){
     const d=local(m[1]),x=local(m[2]);need(u8(locals[d])&&tuple.get(x)?.v===+m[3]&&f.init.has(x),"checked result projection");write(d);emit("jump",0,0,0,0,[[d,x]]);continue}
    if((m=s.match(/^_(\d+) = tuple t(\d+)\(\)$/))){
@@ -171,11 +176,11 @@ function lower(body,table,{linked=false}={}){
     // refers to the caller's own saved register, never to callee state.
     const args=m[2]?m[2].split(", ").map(x=>operand(x,u8)):[];
     write(d);calls.push({row:rows.length,key:m[1],args});
-    emit("call",d,args[0]??0);end([+m[4]]);continue}
+    emit("call",d,args[0]??0);end([m[4]]);continue}
    if(s==="return"){need(i+1===lines.length&&f.init.has(0)&&f.mayLoans.size===0,"terminal return with outstanding loan");emit(linked?"ret":"halt");end([]);continue}
-   if((m=s.match(/^goto bb(\d+)$/))){need(i+1===lines.length,"goto terminator");emit("jump");end([+m[1]]);continue}
+   if((m=s.match(/^goto bb(\d+)$/))){need(i+1===lines.length,"goto terminator");emit("jump");end([m[1]]);continue}
    if((m=s.match(/^switch (.+) \[0 -> bb(\d+)\] else bb(\d+)$/))){
-    need(i+1===lines.length,"switch terminator");emit("branchZero",0,operand(m[1],u8));end([+m[2],+m[3]]);continue}
+    need(i+1===lines.length,"switch terminator");emit("branchZero",0,operand(m[1],u8));end([m[2],m[3]]);continue}
    throw Error("unsupported guarded array statement: "+s);
   }
   need(targets!==null,"block terminator");return {f,rows,origins,targets,calls};

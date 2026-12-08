@@ -2,7 +2,7 @@
 // No alternate runtime: emit ONLY the existing constant/jump/branchZero/halt
 // wire operations. Classical binary ripple arithmetic; DASHI valuation weld.
 // Explicit bit lanes retain every input/output coordinate and source interval.
-// Modular and checked add/sub, copies and zero branches. Checked signed
+// Modular and checked add/sub, typed comparisons, copies and zero branches. Checked signed
 // overflow uses the sign chart; calls/memory/generics/effects remain refused.
 const {validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
@@ -94,6 +94,33 @@ function lowerParsed({localTypes,constants,args,parsed,blocks}){
     case "copy":
      need(sameType(dest,left),"wide copy type mismatch");
      jump(o,dest.lanes.map((j,k)=>[j,left.lanes[k]]));break;
+    case "compare":{
+     const cmp=r.comparison,eq=cmp==="eq",ne=cmp==="ne",greater=cmp==="gt"||cmp==="ge";
+     need(dest.bool&&sameType(left,right)&&(!left.bool||eq||ne),"wide comparison type mismatch");
+     need(["eq","ne","lt","le","gt","ge"].includes(cmp),"wide comparison op");
+     set(carry,Number(eq||cmp==="le"||cmp==="ge"),o+":comparison-initial");
+     // For order, a more significant unequal digit overrides the lower
+     // prefix; equal digits preserve it. Signed order reverses the final
+     // sign digit only. Equality/inequality retain any earlier mismatch.
+     for(let j=0;j<left.width;j++){
+      const ends=[],tag=o+":compare-bit:"+j;
+      function visit(level,values){
+       if(level===2){
+        const [a,b]=values;
+        if(a===b){const at=jump(tag);ends.push(rows[at].yes);return at}
+        const signedTop=left.signed&&j===left.width-1;
+        const less=signedTop?a>b:a<b;
+        const at=set(carry,Number(eq?false:ne?true:greater?!less:less),tag);
+        ends.push(rows[at].yes);return at;
+       }
+       const at=emit(row("branchZero",0,[left.lanes[j],right.lanes[j]][level]),tag);
+       rows[at].yes.target=visit(level+1,[...values,0]);
+       rows[at].no.target=visit(level+1,[...values,1]);return at;
+      }
+      visit(0,[]);for(const e of ends)e.target=rows.length;
+     }
+     jump(o+":compare-publish",[[dest.lanes[0],carry]]);break;
+    }
     case "add":case "sub":case "checkedAddWide":case "checkedSubWide":{
      const op=r.op==="add"||r.op==="checkedAddWide"?"add":"sub",checked=r.op.startsWith("checked");
      need(!dest.bool&&sameType(dest,left)&&sameType(dest,right),"wide arithmetic type mismatch");

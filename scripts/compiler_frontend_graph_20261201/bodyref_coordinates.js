@@ -80,4 +80,18 @@ function crossCheck(t,body){
  }
  return true;
 }
-module.exports={parse,crossCheck};
+// Dense execution coordinates are a bijection on retained source block IDs.
+ // Entry is original bb0, never the first arbitrary printed label.
+function blockLabel(s){
+ need(typeof s==="string"&&/^(0|[1-9]\d*)$/.test(s)&&Number(s)<=1000000,"source block label");
+ return Number(s);
+}
+function blockChart(byLabel){
+ need(byLabel instanceof Map&&byLabel.size>0&&byLabel.has(0),"missing entry bb0");
+ const labels=[...byLabel.keys()].sort((a,b)=>a-b);
+ const dense=new Map(labels.map((id,i)=>[id,i]));
+ return {labels,blocks:labels.map(id=>byLabel.get(id)),target(s){
+  const i=dense.get(blockLabel(s));need(i!==undefined,"unknown source block target bb"+s);return i;
+ }};
+}
+module.exports={parse,crossCheck,blockLabel,blockChart};
