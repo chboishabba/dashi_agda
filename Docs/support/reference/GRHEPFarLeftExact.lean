@@ -563,5 +563,119 @@ theorem actual_negative_trivial_order {q : ℕ} [NeZero q]
 #print axioms actual_origin_order
 #print axioms actual_negative_trivial_order
 
+
+-- The quarter address avoids integer Gamma arguments for every
+-- ordinate, including zero. No distance-to-pole hypothesis.
+theorem leftEdge_gamma_off_integer (n κ : ℕ) (t : ℝ) (m : ℤ) :
+    ((-(n:ℂ)-1/2+(t:ℂ)*I)+(κ:ℂ))/2 ≠ (m:ℂ) := by
+  intro he
+  have hr := congrArg Complex.re he
+  simp [Complex.div_ofNat_re,Complex.mul_re] at hr
+  have hR : 2*(κ:ℝ)-2*(n:ℝ)-1=4*(m:ℝ) := by linarith
+  have hZ : 2*(κ:ℤ)-2*(n:ℤ)-1=4*m := by exact_mod_cast hR
+  omega
+
+private theorem digamma_norm_realpart {z : ℂ} (hz : 1≤z.re) :
+    ‖Complex.digamma z‖ ≤ ‖z‖+Real.pi/2 := by
+  have hz0 : 0<z.re := by linarith
+  have hn : 1≤‖z‖ := hz.trans (Complex.re_le_norm z)
+  have hlog := Real.log_le_sub_one_of_pos (show 0<‖z‖ by linarith)
+  have hrec : 1/z.re≤1 := (div_le_iff₀ hz0).2 (by linarith)
+  have h := norm_add_le (Complex.digamma z-Complex.log z) (Complex.log z)
+  rw [sub_add_cancel] at h
+  linarith [digamma_log_norm_sharp hz0,log_norm_right hz0 hn]
+
+-- A deliberately weaker linear majorant is enough for the fixed
+-- height left-edge limit: division by |s| cancels its linear growth.
+-- Do not reuse it for the sharp horizontal Lemma26 coefficient.
+theorem actual_leftEdge_norm {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (n : ℕ) (hn : 2≤n) (t : ℝ) :
+    ‖logDeriv χ.LFunction (-(n:ℂ)-1/2+(t:ℂ)*I)‖ ≤
+      (n:ℝ)+1/2+|t|+|Real.log q-Real.log Real.pi|+Real.pi+4 := by
+  let U : ℝ := (n:ℝ)+1/2
+  let s : ℂ := -(n:ℂ)-1/2+(t:ℂ)*I
+  let w := (s+(parity χ:ℂ))/2
+  let z := (1-s+(parity χ:ℂ))/2
+  have hU : 2≤U := by
+    have h : (2:ℝ)≤n := by exact_mod_cast hn
+    dsimp [U]; linarith
+  have hsr : s.re = -U := by simp [s,U]; ring
+  have hsi : s.im=t := by simp [s]
+  have hpar : (0:ℝ)≤parity χ := Nat.cast_nonneg _
+  have hpar1 : (parity χ:ℝ)≤1 := by exact_mod_cast parity_le_one' χ
+  have hwre : (1-w).re=1+(U-(parity χ:ℝ))/2 := by
+    simp [w,Complex.div_ofNat_re,hsr]; ring
+  have hzre : z.re=(1+U+(parity χ:ℝ))/2 := by
+    simp [z,Complex.div_ofNat_re,hsr]; ring
+  have hwi : (1-w).im= -t/2 := by simp [w,Complex.div_ofNat_im,hsi]
+  have hzi : z.im= -t/2 := by simp [z,Complex.div_ofNat_im,hsi]
+  have hw1 : 1≤(1-w).re := by rw [hwre]; linarith
+  have hz1 : 1≤z.re := by rw [hzre]; linarith
+  have hwN : ‖1-w‖≤U/2+1+|t|/2 := by
+    calc
+      _ ≤ |(1-w).re|+|(1-w).im| := Complex.norm_le_abs_re_add_abs_im _
+      _ ≤ _ := by
+        rw [abs_of_nonneg (by linarith),hwre,hwi,abs_div,abs_neg,
+          abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
+        linarith
+  have hzN : ‖z‖≤U/2+1+|t|/2 := by
+    calc
+      _ ≤ |z.re|+|z.im| := Complex.norm_le_abs_re_add_abs_im _
+      _ ≤ _ := by
+        rw [abs_of_nonneg (by linarith),hzre,hzi,abs_div,abs_neg,
+          abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
+        linarith
+  have hdw := digamma_norm_realpart hw1
+  have hdz := digamma_norm_realpart hz1
+  have hcot : ‖Complex.cot ((Real.pi:ℂ)*w)‖=1 :=
+    cot_norm_left_edge n (parity χ) t
+  have hni : χ⁻¹≠1 := by simpa using ne_one_of_primitive hq hp
+  have hR := logDeriv_sharp_right χ⁻¹ hni (c:=1+U) (by linarith) (-t)
+  have he : ((1+U:ℝ):ℂ)+((-t:ℝ):ℂ)*I=1-s := by
+    apply Complex.ext <;> simp [hsr,hsi]
+  rw [he] at hR
+  have hR1 : ‖logDeriv χ⁻¹.LFunction (1-s)‖≤1 := by
+    apply hR.trans
+    have h : 0<1+U-1 := by linarith
+    apply (div_le_iff₀ h).2
+    linarith
+  have hF := reflected_L_logDeriv χ hq hp (s:=s)
+    (by rw [hsr]; linarith) (leftEdge_gamma_off_integer n (parity χ) t)
+  change logDeriv χ.LFunction s =
+    -logDeriv χ⁻¹.LFunction (1-s)-(Real.log q:ℂ)+(Real.log Real.pi:ℂ)-
+    (Complex.digamma (1-w)+Complex.digamma z)/2+
+    (Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2 at hF
+  have hscalar : ‖(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ))‖ =
+      |Real.log q-Real.log Real.pi| := by
+    rw [← Complex.ofReal_neg,← Complex.ofReal_add,Complex.norm_real,Real.norm_eq_abs]
+    rw [show -Real.log q+Real.log Real.pi=-(Real.log q-Real.log Real.pi) by ring,abs_neg]
+  have hD : ‖(Complex.digamma (1-w)+Complex.digamma z)/2‖ ≤
+      (‖Complex.digamma (1-w)‖+‖Complex.digamma z‖)/2 := by
+    rw [norm_div,Complex.norm_two]
+    exact div_le_div_of_nonneg_right (norm_add_le _ _) (by norm_num)
+  have hC : ‖(Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2‖=Real.pi/2 := by
+    rw [norm_div,norm_mul,Complex.norm_real,Real.norm_eq_abs,
+      abs_of_pos Real.pi_pos,Complex.norm_two,hcot,mul_one]
+  let A := -logDeriv χ⁻¹.LFunction (1-s)
+  let B := -(Real.log q:ℂ)+(Real.log Real.pi:ℂ)
+  let D := (Complex.digamma (1-w)+Complex.digamma z)/2
+  let C := (Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2
+  have hAB := norm_add_le A B
+  have hABD := norm_sub_le (A+B) D
+  have hABDC := norm_add_le (A+B-D) C
+  have hA : ‖A‖≤1 := by dsimp [A]; rwa [norm_neg]
+  change ‖logDeriv χ.LFunction s‖≤U+|t|+|Real.log q-Real.log Real.pi|+Real.pi+4
+  rw [hF,show -logDeriv χ⁻¹.LFunction (1-s)-(Real.log q:ℂ)+(Real.log Real.pi:ℂ)-D+C
+      = A+B-D+C by dsimp [A,B]; ring]
+  change ‖A+B-D+C‖≤_
+  change ‖B‖=_ at hscalar
+  change ‖D‖≤_ at hD
+  change ‖C‖=_ at hC
+  linarith [Real.pi_pos]
+
+#print axioms leftEdge_gamma_off_integer
+#print axioms actual_leftEdge_norm
+
 #print axioms reflected_L_logDeriv
 end Dashi.GRHEPFarLeftExact
