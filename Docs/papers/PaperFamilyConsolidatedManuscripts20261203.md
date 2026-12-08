@@ -142,3 +142,8 @@ The independent [Paper 11 — Global Compatibility, Constructive Recovery and Co
 ## 8 December 2026 — portfolio pass 41: signed anchor calibration and actual authority/publication
 
 Pass 41: [whole-portfolio current roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). Paper3 actual SU2 anchor curvature rules out pointwise nonpositive signed loss from zero coupling; W8 first-contact signed response remains unpaid. Papers7/8 and integrated TOE distinguish actual local source authority from generation address and detached edit, and original literal execution from compact evaluator execution. Paper11 canonical owner remains #1548; latest compact machine source/receipt at 25861e1a, beyond its §124 prose. Paper numbering/dispositions unchanged; no new theorem claims.
+
+
+## 8 December 2026 — portfolio pass 42: physical endpoint scope and composed source execution
+
+Pass 42 reconciles YM P.408/optional isotropic purity/P.410 sufficient-route distinction; first-contact exclusion is not necessary. PNP §125 conditional composition, GRH existing Perron and principal RH donor, RTX coherent regional/TE-TM scope attached to their affected families. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
