@@ -1542,3 +1542,130 @@ twoThresholdExact : (v : Nat) (tree : BoundTree) →
   treeValue tree ≡ v
 twoThresholdExact v tree lo hi =
   adjacentThresholdValue v (treeValue tree) (thresholdProofSound lo) (thresholdProofSound hi)
+
+
+------------------------------------------------------------------------
+-- Concrete group retention over an induced colour graph. All paths in
+-- the old group stay inside its support, and a new path cannot leave
+-- through its unchanged one-hop rim. Reuse GoReach rather than introducing
+-- another abstract adequacy carrier.
+goColourEdge : ∀ {Point : Set} →
+  (Point → Point → Set) → (Point → Set) → Point → Point → Set
+goColourEdge Adj Colour p q = Adj p q × Colour q
+
+goTransportInsidePath : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {Old New Inside : Point → Set} {root target : Point} →
+  Inside root →
+  (∀ {p q} → Inside p → Adj p q → Old q → Inside q) →
+  (∀ p → Inside p → New p) →
+  GoReach (goColourEdge Adj Old) root target →
+  GoReach (goColourEdge Adj New) root target
+goTransportInsidePath root closed retained goHere = goHere
+goTransportInsidePath {Adj = Adj} {Old = Old} {Inside = Inside}
+  root closed retained (goExtend {p} {q} path (edge , old)) =
+  goExtend (goTransportInsidePath root closed retained path)
+    (edge , retained q (closed
+      (goClosedReach {Edge = goColourEdge Adj Old} Inside root
+        (λ inside (e , colour) → closed inside e colour) path) edge old))
+
+goRetainedGroupForward : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {Old New Inside : Point → Set} {root target : Point} →
+  Inside root →
+  (∀ {p q} → Inside p → Adj p q → Old q → Inside q) →
+  (∀ p → Inside p → New p) →
+  ((p : Point) → Inside p → GoReach (goColourEdge Adj Old) root p) →
+  Inside target → GoReach (goColourEdge Adj New) root target
+goRetainedGroupForward root closed retained witness inside =
+  goTransportInsidePath root closed retained (witness _ inside)
+
+goRetainedGroupBackward : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {Old New Inside : Point → Set} {root target : Point} →
+  Inside root →
+  (∀ {p q} → Inside p → Adj p q → Old q → Inside q) →
+  (∀ {p q} → Inside p → Adj p q → New q → Old q) →
+  GoReach (goColourEdge Adj New) root target → Inside target
+goRetainedGroupBackward {Adj = Adj} {New = New} {Inside = Inside}
+  root closed rimRetained =
+  goClosedReach {Edge = goColourEdge Adj New} Inside root
+    (λ inside (edge , colour) → closed inside edge (rimRetained inside edge colour))
+
+-- A liberty is an empty point incident to some member of the complete
+-- chain. Transport the actual existential witness in both directions.
+goLiberty : ∀ {Point : Set} →
+  (Point → Point → Set) → (Point → Set) → (Point → Set) → Point → Set
+goLiberty {Point} Adj Inside Empty q =
+  Σ Point (λ p → Inside p × (Adj p q × Empty q))
+
+goLibertyTransport : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {Inside NewInside Empty NewEmpty : Point → Set} {q : Point} →
+  (∀ p → Inside p → NewInside p) →
+  (∀ p → Inside p → Adj p q → Empty q → NewEmpty q) →
+  goLiberty Adj Inside Empty q → goLiberty Adj NewInside NewEmpty q
+goLibertyTransport member rim (p , inside , edge , empty) =
+  p , member p inside , edge , rim p inside edge empty
+
+------------------------------------------------------------------------
+-- Original-liberty injection into the finite attacking-turn budget.
+-- The marked carrier is a literal equal-length board mask: selected
+-- coordinates start empty and are occupied by the attacker at capture.
+-- Unselected coordinates contribute zero regardless of other captures.
+-- The concrete capture-boundary producer must establish this mask from
+-- initial liberties and first target removal under a defending pass.
+data GoLibertyMask (c : GoColour) : Nat →
+  List GoCell → List GoCell → List GoCell → Set where
+  goLibertyNil : GoLibertyMask c 0 [] [] []
+  goLibertySkip : ∀ {n wanted initial final} (a b : GoCell) →
+    GoLibertyMask c n wanted initial final →
+    GoLibertyMask c n (emptyCell ∷ wanted) (a ∷ initial) (b ∷ final)
+  goLibertyBlack : ∀ {n wanted initial final} →
+    c ≡ goBlack → GoLibertyMask c n wanted initial final →
+    GoLibertyMask c (suc n) (blackCell ∷ wanted)
+      (emptyCell ∷ initial) (blackCell ∷ final)
+  goLibertyWhite : ∀ {n wanted initial final} →
+    c ≡ goWhite → GoLibertyMask c n wanted initial final →
+    GoLibertyMask c (suc n) (whiteCell ∷ wanted)
+      (emptyCell ∷ initial) (whiteCell ∷ final)
+
+goMissingEmptyWanted : (c : GoColour) (x : GoCell) →
+  goMissingColour c emptyCell x ≡ 0
+goMissingEmptyWanted goBlack x = refl
+goMissingEmptyWanted goWhite x = refl
+
+goLibertyMaskInitial : ∀ {c n wanted initial final} →
+  GoLibertyMask c n wanted initial final →
+  goColourDeficit c wanted initial ≡ n
+goLibertyMaskInitial goLibertyNil = refl
+goLibertyMaskInitial {c} (goLibertySkip a b tail)
+  rewrite goMissingEmptyWanted c a = goLibertyMaskInitial tail
+goLibertyMaskInitial (goLibertyBlack refl tail) =
+  cong suc (goLibertyMaskInitial tail)
+goLibertyMaskInitial (goLibertyWhite refl tail) =
+  cong suc (goLibertyMaskInitial tail)
+
+goLibertyMaskFinal : ∀ {c n wanted initial final} →
+  GoLibertyMask c n wanted initial final →
+  goColourDeficit c wanted final ≡ 0
+goLibertyMaskFinal goLibertyNil = refl
+goLibertyMaskFinal {c} (goLibertySkip a b tail)
+  rewrite goMissingEmptyWanted c b = goLibertyMaskFinal tail
+goLibertyMaskFinal (goLibertyBlack refl tail) = goLibertyMaskFinal tail
+goLibertyMaskFinal (goLibertyWhite refl tail) = goLibertyMaskFinal tail
+
+goCaptureRequiresLibertyBudget : ∀ {c mover h n wanted initial final} →
+  GoLibertyMask c n wanted initial final →
+  GoAlternatingRun mover h initial final →
+  n ≤ goTurnBudget c mover h
+goCaptureRequiresLibertyBudget {c} {mover} {h} {n} {wanted} {initial} mask run =
+  subst (λ x → x ≤ goTurnBudget c mover h) (goLibertyMaskInitial mask)
+    (subst (λ x → goColourDeficit c wanted initial ≤ x)
+      (trans (cong (goTurnBudget c mover h +_) (goLibertyMaskFinal mask))
+        (+-identityʳ (goTurnBudget c mover h)))
+      (goAlternatingDeficitBound c wanted run))
+
+-- Distinct vital regions cannot both be filled by one placement.
+-- A point's region label is single-valued; the equality contradiction
+-- supplies the first-event exclusion used by the two-region life proof.
+goOnePlacementNotBothRegions : ∀ {Region : Set} {a b hit : Region} →
+  (a ≡ b → ⊥) → hit ≡ a → hit ≡ b → ⊥
+goOnePlacementNotBothRegions distinct first second =
+  distinct (trans (sym first) second)
