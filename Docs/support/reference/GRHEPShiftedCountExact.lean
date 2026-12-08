@@ -197,9 +197,10 @@ theorem shifted_log_integral_upper {C H : ℝ} (hC : 0<C) (hCH : C≤H) :
   have hv : 0<v := div_pos hC hH
   have hv1 : v≤1 := (div_le_iff₀ hH).2 (by simpa [v] using hCH)
   have hl := Real.log_one_add_le_self (x:=v^2) (by positivity)
-  have hv2 : v^2≤1 := by nlinarith [sq_nonneg (1-v)]
+  have hv2 : v^2≤1 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hv1) (show 0≤1+v by linarith)]
   have ha : v/2≤Real.arctan v := by
-    have h0 := arctan_lower hv.le
+    have h0 := (arctan_bounds hv.le).1
     have h1 : v/2≤v/(1+v^2) :=
       div_le_div_of_nonneg_left hv.le (by positivity) (by linarith)
     exact h1.trans h0
@@ -214,7 +215,8 @@ theorem shifted_log_integral_upper {C H : ℝ} (hC : 0<C) (hCH : C≤H) :
   have hrec : Real.arctan (H/C)+Real.arctan v=Real.pi/2 := by
     have h := Real.arctan_inv_of_pos hv
     have hinv : v⁻¹=H/C := by dsimp [v]; rw [inv_div]
-    rwa [hinv] at h
+    rw [hinv] at h
+    linarith
   rw [hlog]
   have hpay : H*v^2=C*v := by rw [pow_two,← mul_assoc,hrel]
   nlinarith
