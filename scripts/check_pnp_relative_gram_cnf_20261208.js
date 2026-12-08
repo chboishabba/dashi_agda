@@ -94,5 +94,23 @@ function campaign(P,K,Q,R){
  const zero=relativeGramAcquire(1,[],{...caps,work:0},P,K);ck(zero.status==="UNKNOWN","budget");
  return {systems,points,yes,no,unknown,merges,gramColumn,cnfs,cnfPoints,cnfRoutes,gramOnly,oldRefused,improved,refused,equalCapRefused,equalCapImproved}
 }
-module.exports={relativeGramAcquire,cnfAcquire,campaign};
+function cohort(P,K,Q,R,G,A,M,H,T){
+ const ck=(b,m)=>{if(!b)throw Error(m)},calls=[],stats={cases:0,positive:0,negative:0,unknown:0,gram:0,quadratic:0,points:0,work:0,previousWitness:0,previousEmpty:0,previousUnknown:0,capMatchWitness:0,capMatchEmpty:0,capMatchUnknown:0,rankOneRefused:0,maxVariables:0};
+ const wrapped={...M,affineFlatSolve(n,F,limit,...args){
+  const q=M.affineFlatSolve(n,F,limit,...args);
+  let yes=false;for(let t=0;t<2**n;t++){stats.points++;if(F.every(c=>c.some(l=>Boolean(t>>Math.abs(l)-1&1)===(l>0))))yes=true}
+  const caps={work:limit,cells:5e6,width:8,coarse:4},a=G.cnfAcquire(n,F,caps,P,K,Q,R);
+  stats.cases++;stats.work+=a.work;stats.maxVariables=Math.max(stats.maxVariables,n);stats["previous"+(q.status==="WITNESS"?"Witness":q.status==="EMPTY"?"Empty":"Unknown")]++;
+  if(a.status==="WITNESS"){ck(yes&&F.every(c=>c.some(l=>a.model[Math.abs(l)-1]===Number(l>0))),"cohort replay");stats.positive++}
+  else if(a.status==="EMPTY"){ck(!yes,"cohort negative");stats.negative++}else stats.unknown++;
+  if(a.status!=="UNKNOWN")stats[a.route==="quadratic"?"quadratic":"gram"]++;
+  const S=K.compile(n,F,limit);if(S.status==="SYSTEM"){const b=K.hyperfabricSource(S,{...caps,work:Math.max(0,limit-S.work),goal:"witness"});stats["capMatch"+(b.status==="WITNESS"?"Witness":b.status==="EMPTY"?"Empty":"Unknown")]++}
+  calls.push({n,clauses:F.length,expected:yes?"WITNESS":"EMPTY",status:a.status,route:a.route,work:a.work,reason:a.reason});
+  return q
+ }};
+ const wrap={...A,paletteAcquire(n,F,caps,M0,O){const a=A.paletteAcquire(n,F,caps,M0,O);if(caps.secondAnchor!==false&&a.status==="UNKNOWN")A.paletteAcquire(n,F,{...caps,affineResidual:true},wrapped,O);return a}};
+ const base=T.campaign(wrap,M,H);
+ return {stats,base,calls}
+}
+module.exports={relativeGramAcquire,cnfAcquire,campaign,cohort};
 if(require.main===module)console.log(JSON.stringify(campaign(...["./check_pnp_projective_column_witness_20261208.js","./check_pnp_f3_functional_motif_20261208.js","./check_pnp_simultaneous_quadratic_fibre_20261208.js","./check_pnp_quadratic_row_span_20261208.js"].map(p=>require(p))),null,2));
