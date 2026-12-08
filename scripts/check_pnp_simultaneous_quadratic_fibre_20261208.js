@@ -2,7 +2,7 @@
 // Johl Brown / DASHI, ChatGPT assisted. Balanced F3 simultaneous quadratic fibres.
 function quadraticAcquire(n,input,caps={}){
  const mod=x=>(x%3+3)%3,stop={},ck=(b,s)=>{if(!b)throw Error(s)},limit=caps.work??5e7,mem=caps.cells??5e6,cap=caps.coarse??6;
- ck([n,limit,mem,cap].every(Number.isSafeInteger)&&n>=0&&limit>=0&&mem>=0&&cap>=0&&cap<=12,"limits");
+ ck([n,limit,mem,cap].every(Number.isSafeInteger)&&n>=0&&Number.isSafeInteger(n*n)&&limit>=0&&mem>=0&&cap>=0&&cap<=12,"limits");
  let work=0,cells=0,radical=0,fibre=0,coarse=0,trials=0;
  const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>limit-work)throw stop;work+=k};
  const reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw stop;cells+=k};
@@ -13,10 +13,10 @@ function quadraticAcquire(n,input,caps={}){
  try{
   // Upper-triangular monomial inventory. Multiple occurrences add modulo 3.
   pay(1+n+input.length);const F=input.map(f=>{
-   ck(Number.isInteger(f.c)&&Array.isArray(f.l)&&Array.isArray(f.q),"polynomial");
+   ck(Number.isSafeInteger(f.c)&&Array.isArray(f.l)&&Array.isArray(f.q),"polynomial");
    const Q=new Map(),L=new Map();reserve(1);
-   for(const [i,a] of f.l){pay(1);ck(Number.isInteger(i)&&i>=0&&i<n&&Number.isInteger(a),"linear term");if(!L.has(i))reserve(1);L.set(i,mod((L.get(i)??0)+mod(a)))}
-   for(const [i,j,a] of f.q){pay(1);ck(Number.isInteger(i)&&Number.isInteger(j)&&i>=0&&i<=j&&j<n&&Number.isInteger(a),"quadratic term");const k=i*n+j;if(!Q.has(k))reserve(1);Q.set(k,mod((Q.get(k)??0)+mod(a)))}
+   for(const [i,a] of f.l){pay(1);ck(Number.isInteger(i)&&i>=0&&i<n&&Number.isSafeInteger(a),"linear term");if(!L.has(i))reserve(1);L.set(i,mod((L.get(i)??0)+mod(a)))}
+   for(const [i,j,a] of f.q){pay(1);ck(Number.isInteger(i)&&Number.isInteger(j)&&i>=0&&i<=j&&j<n&&Number.isSafeInteger(a),"quadratic term");const k=i*n+j;if(!Q.has(k))reserve(1);Q.set(k,mod((Q.get(k)??0)+mod(a)))}
    const l=[...L].filter(([,a])=>a),q=[...Q].filter(([,a])=>a).map(([k,a])=>[Math.floor(k/n),k%n,a]);reserve(l.length*2+q.length*3);return {c:mod(f.c),l,q}
   });
   function ev(f,x,hom=false){pay(1+f.q.length+(hom?0:f.l.length));let a=hom?0:f.c;if(!hom)for(const [i,b] of f.l)a=mod(a+b*x[i]);for(const [i,j,b] of f.q)a=mod(a+b*x[i]*x[j]);return a}
@@ -100,7 +100,7 @@ function campaign(){
 }
 function rankOneAcquire(n,input,caps,P,K){
  const mod=x=>(x%3+3)%3,stop={},ck=(b,s)=>{if(!b)throw Error(s)},limit=caps.work??5e7,mem=caps.cells??5e6;
- ck([n,limit,mem].every(Number.isSafeInteger)&&n>=0&&limit>=0&&mem>=0,"limits");
+ ck([n,limit,mem].every(Number.isSafeInteger)&&n>=0&&Number.isSafeInteger(n*n)&&limit>=0&&mem>=0,"limits");
  let work=0,cells=0,squares=0,equalities=0,nonzeros=0,m=2*n+1;
  const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>limit-work)throw stop;work+=k},reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw stop;cells+=k};
  const done=(status,extra={})=>({status,work,cells,squares,equalities,nonzeros,...extra});
@@ -108,9 +108,9 @@ function rankOneAcquire(n,input,caps,P,K){
   pay(1+n+input.length);reserve(m);const rows=[];
   function put(M,k,a){pay(1);const z=mod((M.get(k)??0)+mod(a));if(z){if(!M.has(k))reserve(1);M.set(k,z)}else M.delete(k)}
   function emit(L,h,active){const R=new Map();for(const [i,a] of L){put(R,2*i,a);put(R,2*i+1,a)}if(h)put(R,2*n,h);if(active){put(R,m++,2);nonzeros++}else equalities++;const row=[...R].sort((a,b)=>{pay(1);return a[0]-b[0]});reserve(1+2*row.length);rows.push(row)}
-  for(const f of input){ck(Number.isInteger(f.c)&&Array.isArray(f.l)&&Array.isArray(f.q),"polynomial");const Q=new Map(),B=new Map();
-   for(const [i,a] of f.l){ck(Number.isInteger(i)&&i>=0&&i<n&&Number.isInteger(a),"linear");put(B,i,a)}
-   for(const [i,j,a] of f.q){ck(Number.isInteger(i)&&Number.isInteger(j)&&i>=0&&i<=j&&j<n&&Number.isInteger(a),"quadratic");put(Q,i*n+j,a)}
+  for(const f of input){ck(Number.isSafeInteger(f.c)&&Array.isArray(f.l)&&Array.isArray(f.q),"polynomial");const Q=new Map(),B=new Map();
+   for(const [i,a] of f.l){ck(Number.isInteger(i)&&i>=0&&i<n&&Number.isSafeInteger(a),"linear");put(B,i,a)}
+   for(const [i,j,a] of f.q){ck(Number.isInteger(i)&&Number.isInteger(j)&&i>=0&&i<=j&&j<n&&Number.isSafeInteger(a),"quadratic");put(Q,i*n+j,a)}
    if(!Q.size){emit(B,mod(f.c),false);continue}
    let p=-1,a=0;for(const [k,v] of Q){pay(1);let i=Math.floor(k/n);if(i===k%n){p=i;a=v;break}}
    if(p<0)return done("UNKNOWN",{reason:"non-square quadratic"});
@@ -130,7 +130,7 @@ function rankOneAcquire(n,input,caps,P,K){
   const q=P.projectiveAcquire(m,rows,{...caps,work:limit-work,cells:mem-cells,width:caps.width??10,goal:"witness"},K.hyperfabricAcquire);
   pay(q.work);reserve(q.cells);if(q.status!=="WITNESS")return done(q.status,{reason:"signed receiver"});
   const t=q.word[2*n],word=Array.from({length:n},(_,i)=>{pay(1);let x=mod(t*(q.word[2*i]+q.word[2*i+1]));return x===2?-1:x});reserve(n);
-  for(const f of input){pay(1+f.l.length+f.q.length);ck(mod(f.c+f.l.reduce((s,[i,a])=>mod(s+mod(a)*word[i]),0)+f.q.reduce((s,[i,j,a])=>mod(s+mod(a)*word[i]*word[j]),0))===0,"original quadratic replay")}
+  for(const f of input){pay(1+f.l.length+f.q.length);ck(mod(mod(f.c)+f.l.reduce((s,[i,a])=>mod(s+mod(a)*word[i]),0)+f.q.reduce((s,[i,j,a])=>mod(s+mod(a)*word[i]*word[j]),0))===0,"original quadratic replay")}
   return done("WITNESS",{word})
  }catch(e){if(e!==stop)throw e;return done("UNKNOWN",{reason:"budget"})}
 }
