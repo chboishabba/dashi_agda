@@ -34,6 +34,12 @@ struct Layout{
 struct AncestorEditPorts {
     std::size_t entry,success,failure,depth,value,suffix;
 };
+// Identity-gated detached receiver. A matching owner/holder does NOT
+// by itself grant Rust loan authority. Source loan admission is separate.
+struct GenerationEditPorts {
+    AncestorEditPorts edit;
+    std::size_t entry,owner,holder;
+};
 class Builder{
     Layout l_;
     G::Compiled& p(){return l_.base.rules;}
@@ -339,6 +345,54 @@ public:
         G::validateLiteralTable(p());
         return {entry,success,failure,depth,value,suffix};
     }
+    // Resolve stable owner identity to the actual current relative depth
+    // using ordered rules alone. Copy the physical generation rank; never
+    // edit it, the current generation, or the monotone issuance counter.
+    // All private lanes except owner/holder/value are zero at entry.
+    GenerationEditPorts appendGenerationEdit(bool memory,std::size_t offset){
+        need(l_.epochs,"generation edit needs epoch carrier");
+        const auto edit=appendAncestorEdit(memory,offset);
+        const auto owner=++p().scratch,holder=++p().scratch,rank=++p().scratch;
+        const auto candidate=++p().scratch,left=++p().scratch,right=++p().scratch;
+        const auto entry=fresh(),refuse=fresh(),search=fresh(),found=fresh();
+        const auto digit=l_.generationDigit;
+        // Compare preserved natural-valued lanes with private scratch.
+        // Pair cancellation uses two distinct consume coordinates.
+        auto equal=[&](std::size_t q,std::size_t x,std::size_t y,std::size_t yes,std::size_t no){
+            q=copyAdd(q,x,left);q=copyAdd(q,y,right);
+            auto compare=fresh(),test=fresh(),dirty=fresh();
+            pair(q,compare);
+            pair(compare,compare,{{left,1,true},{right,1,true}});
+            pair(compare,test);
+            pair(test,dirty,{{left,1,true}});
+            pair(test,dirty,{{right,1,true}});
+            pair(test,yes);
+            dirty=drain(dirty,left,1);pair(drain(dirty,right,1),no);
+        };
+        auto holderOK=fresh();
+        equal(entry,holder,l_.currentGeneration,holderOK,refuse);
+        pair(copyAdd(holderOK,l_.generationRank,rank),search);
+        auto nonempty=fresh();
+        pair(search,nonempty,{{rank,2,true}},{{rank,2,false}});
+        pair(search,refuse);
+        // Reopen exactly one generation using the base-3 delimiter
+        // and least-significant-first bit word used by call/return.
+        auto loop=fresh(),one=fresh(),zero=fresh(),decoded=fresh();
+        pair(nonempty,loop);auto q=popLane(loop,rank,digit,3);
+        pair(q,one,{{digit,2,true}});pair(q,zero,{{digit,1,true}});pair(q,decoded);
+        pair(scaleLane(one,candidate,2),loop,{{candidate,1,false}});
+        pair(scaleLane(zero,candidate,2),loop);
+        auto miss=fresh();
+        equal(decoded,candidate,owner,found,miss);
+        miss=drain(miss,candidate,1);pair(miss,search,{{edit.depth,1,false}});
+        auto clean=drain(found,candidate,1);pair(drain(clean,rank,1),edit.entry);
+        clean=drain(refuse,rank,1);clean=drain(clean,candidate,1);
+        pair(drain(clean,edit.depth,1),edit.failure);
+        p().index.assign(p().controls,{});
+        for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
+        G::validateLiteralTable(p());
+        return {edit,entry,owner,holder};
+    }
     Layout finish(){return std::move(l_);}
 };
 inline Layout compile(T::Program p,std::size_t regs,std::size_t mem,Packing packing=Packing::dense,bool epochs=false){
@@ -349,6 +403,13 @@ inline std::pair<Layout,AncestorEditPorts> compileAncestorEdit(
     Packing packing=Packing::dense){
     Builder b(std::move(p),regs,mem,packing);
     auto ports=b.appendAncestorEdit(memory,offset);
+    return {b.finish(),ports};
+}
+inline std::pair<Layout,GenerationEditPorts> compileGenerationEdit(
+    T::Program p,std::size_t regs,std::size_t mem,bool memory,std::size_t offset,
+    Packing packing=Packing::dense){
+    Builder b(std::move(p),regs,mem,packing,true);
+    auto ports=b.appendGenerationEdit(memory,offset);
     return {b.finish(),ports};
 }
 inline G::State seed(const Layout& l,const T::State& s){
