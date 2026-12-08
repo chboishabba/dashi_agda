@@ -559,7 +559,6 @@ deferredContains lo hi v lower upper = lower , upper
 -- Persistent ordered index: a rotation does not alter its in-order
 -- observation. This proves the algebraic rotation weld, not AVL height
 -- balance, insertion complexity, Rust reference-count lifetime or hashing.
-import Data.List as GL
 import Data.List.Properties as GLP
 
 data OrderedCountTree (Entry : Set) : Set where
@@ -983,3 +982,166 @@ goHistoricalReachCost {c} {budget} {wanted = wanted} run =
   subst (λ n → goColourDeficit c wanted _ ≤ n)
     (trans (cong (budget +_) (goDeficitSelf c wanted)) (+-identityʳ budget))
     (goRunDeficitBound wanted run)
+
+
+------------------------------------------------------------------------
+-- Root-threshold transport: construct an actual unresolved leaf of the
+-- admitted finite minimax unfolding. No assumption of a heuristic cutoff.
+-- This pays the demand-existence lemma (not native graph scheduling).
+
+atLeast : Nat → Nat → Bool
+atLeast zero n = true
+atLeast (suc t) zero = false
+atLeast (suc t) (suc n) = atLeast t n
+
+gameOr gameAnd : Bool → Bool → Bool
+gameOr false b = b
+gameOr true b = true
+gameAnd false b = false
+gameAnd true b = b
+
+thresholdMax : (t x y : Nat) →
+  atLeast t (x N.⊔ y) ≡ gameOr (atLeast t x) (atLeast t y)
+thresholdMax zero x y = refl
+thresholdMax (suc t) zero y = refl
+thresholdMax (suc t) (suc x) zero with atLeast t x
+... | false = refl
+... | true = refl
+thresholdMax (suc t) (suc x) (suc y) = thresholdMax t x y
+
+thresholdMin : (t x y : Nat) →
+  atLeast t (x N.⊓ y) ≡ gameAnd (atLeast t x) (atLeast t y)
+thresholdMin zero x y = refl
+thresholdMin (suc t) zero y = refl
+thresholdMin (suc t) (suc x) zero with atLeast t x
+... | false = refl
+... | true = refl
+thresholdMin (suc t) (suc x) (suc y) = thresholdMin t x y
+
+BoolGap : Bool → Bool → Set
+BoolGap l h = (l ≡ false) × (h ≡ true)
+
+orGap : (a b c d : Bool) →
+  BoolGap (gameOr a c) (gameOr b d) → BoolGap a b ⊎ BoolGap c d
+orGap true b c d (() , high)
+orGap false b true d (() , high)
+orGap false true false d (refl , high) = inj₁ (refl , refl)
+orGap false false false true (refl , refl) = inj₂ (refl , refl)
+orGap false false false false (refl , ())
+
+andGap : (a b c d : Bool) →
+  BoolGap (gameAnd a c) (gameAnd b d) → BoolGap a b ⊎ BoolGap c d
+andGap a false c d (low , ())
+andGap a true c false (low , ())
+andGap false true c true (low , refl) = inj₁ (refl , refl)
+andGap true true false true (refl , refl) = inj₂ (refl , refl)
+andGap true true true true (() , refl)
+
+UnresolvedAt : Nat → GameBounds → Set
+UnresolvedAt t b = BoolGap (atLeast t (low b)) (atLeast t (high b))
+
+maxDemand : (t : Nat) (a b : GameBounds) →
+  UnresolvedAt t (joinMaxBounds a b) →
+  UnresolvedAt t a ⊎ UnresolvedAt t b
+maxDemand t a b (l , h) =
+  orGap (atLeast t (low a)) (atLeast t (high a))
+    (atLeast t (low b)) (atLeast t (high b))
+    (trans (sym (thresholdMax t (low a) (low b))) l ,
+     trans (sym (thresholdMax t (high a) (high b))) h)
+
+minDemand : (t : Nat) (a b : GameBounds) →
+  UnresolvedAt t (joinMinBounds a b) →
+  UnresolvedAt t a ⊎ UnresolvedAt t b
+minDemand t a b (l , h) =
+  andGap (atLeast t (low a)) (atLeast t (high a))
+    (atLeast t (low b)) (atLeast t (high b))
+    (trans (sym (thresholdMin t (low a) (low b))) l ,
+     trans (sym (thresholdMin t (high a) (high b))) h)
+
+data ThresholdLeaf (t : Nat) : BoundTree → Set where
+  thresholdHere : ∀ {b v} {p : ContainsValue b v} →
+    UnresolvedAt t b → ThresholdLeaf t (admittedLeaf b v p)
+  thresholdMaxLeft : ∀ {a b} → ThresholdLeaf t a → ThresholdLeaf t (maxNode a b)
+  thresholdMaxRight : ∀ {a b} → ThresholdLeaf t b → ThresholdLeaf t (maxNode a b)
+  thresholdMinLeft : ∀ {a b} → ThresholdLeaf t a → ThresholdLeaf t (minNode a b)
+  thresholdMinRight : ∀ {a b} → ThresholdLeaf t b → ThresholdLeaf t (minNode a b)
+
+constructThresholdLeaf : (t : Nat) (tree : BoundTree) →
+  UnresolvedAt t (treeBounds tree) → ThresholdLeaf t tree
+constructThresholdLeaf t (admittedLeaf b v proof) unresolved = thresholdHere unresolved
+constructThresholdLeaf t (maxNode a b) unresolved with maxDemand t (treeBounds a) (treeBounds b) unresolved
+... | inj₁ p = thresholdMaxLeft (constructThresholdLeaf t a p)
+... | inj₂ p = thresholdMaxRight (constructThresholdLeaf t b p)
+constructThresholdLeaf t (minNode a b) unresolved with minDemand t (treeBounds a) (treeBounds b) unresolved
+... | inj₁ p = thresholdMinLeft (constructThresholdLeaf t a p)
+... | inj₂ p = thresholdMinRight (constructThresholdLeaf t b p)
+
+------------------------------------------------------------------------
+-- Irreversible chess epochs. Strict progress at a boundary followed by
+-- nondecrease makes a past structural key impossible to revisit.
+-- The native board producer must establish rank monotonicity for captures,
+-- pawn advancement/promotion and castle-right losses.
+
+epochNoReturn : (past cut future : Nat) →
+  past N.< cut → cut N.≤ future → past ≡ future → ⊥
+epochNoReturn past cut future strict later same =
+  NP.<-irrefl same (NP.<-≤-trans strict later)
+
+-- A finite decreasing natural rank supplies an explicit path-length
+-- ceiling, without assuming a graph is acyclic merely because it is finite.
+data DecreasingPath : Nat → Nat → Nat → Set where
+  rankEnd : ∀ {r} → DecreasingPath r r zero
+  rankStep : ∀ {a b c n} → b N.< a →
+    DecreasingPath b c n → DecreasingPath a c (suc n)
+
+decreasingPathLength : ∀ {a b n} → DecreasingPath a b n → n N.≤ a
+decreasingPathLength rankEnd = N.z≤n
+decreasingPathLength (rankStep strict rest) =
+  NP.≤-trans (N.s≤s (decreasingPathLength rest)) strict
+
+------------------------------------------------------------------------
+-- Selected exact Walsh characters for the binary coordinate. Using a
+-- finite carrier makes the complete eight-coordinate identity executable
+-- by normalization, not a claim about unspecified Fourier weights.
+
+data BoardAxis : Set where ax0 ax1 ax2 ax3 ax4 ax5 ax6 ax7 : BoardAxis
+
+axisCentreTwice : BoardAxis → Nat
+axisCentreTwice ax0 = 0
+axisCentreTwice ax1 = 2
+axisCentreTwice ax2 = 4
+axisCentreTwice ax3 = 6
+axisCentreTwice ax4 = 6
+axisCentreTwice ax5 = 4
+axisCentreTwice ax6 = 2
+axisCentreTwice ax7 = 0
+
+-- (1 - chi)/2 indicators for masks 6 and 5.
+axisPhase6 axisPhase5 : BoardAxis → Nat
+axisPhase6 ax0 = 0
+axisPhase6 ax1 = 0
+axisPhase6 ax2 = 1
+axisPhase6 ax3 = 1
+axisPhase6 ax4 = 1
+axisPhase6 ax5 = 1
+axisPhase6 ax6 = 0
+axisPhase6 ax7 = 0
+axisPhase5 ax0 = 0
+axisPhase5 ax1 = 1
+axisPhase5 ax2 = 0
+axisPhase5 ax3 = 1
+axisPhase5 ax4 = 1
+axisPhase5 ax5 = 0
+axisPhase5 ax6 = 1
+axisPhase5 ax7 = 0
+
+axisCharacterCentre : (a : BoardAxis) →
+  axisCentreTwice a ≡ 4 * axisPhase6 a + 2 * axisPhase5 a
+axisCharacterCentre ax0 = refl
+axisCharacterCentre ax1 = refl
+axisCharacterCentre ax2 = refl
+axisCharacterCentre ax3 = refl
+axisCharacterCentre ax4 = refl
+axisCharacterCentre ax5 = refl
+axisCharacterCentre ax6 = refl
+axisCharacterCentre ax7 = refl
