@@ -94,6 +94,21 @@ function palettePortfolio(n,input,caps,M,O,Orbit){
   return {status:"WITNESS",work:cap-B.left,cells,route:"original-LRUP",colour};
  }catch(e){if(e.constructor.name==="Refusal")return {status:"UNKNOWN",work:cap-B.left,cells,reason:"budget"};throw e}
 }
+function identifyFactor(f,B){
+ const scope=[...new Set(f.scope)],positions=scope.map(u=>f.scope.indexOf(u)),allow=[],seen=new Set();
+ B.pay(1+f.scope.length**2);
+ for(const a of f.allow){
+  B.pay(1+f.scope.length**2);if(!f.scope.every((u,j)=>a[j]===a[positions[scope.indexOf(u)]]))continue;
+  const x=positions.map(j=>a[j]),names=[...new Set(x)],p=x.map(t=>names.indexOf(t)),k=p.join("");
+  if(!seen.has(k)){seen.add(k);allow.push(p)}
+ }
+ return {scope,allow}
+}
+function gadgetGraphSource(n,E,A,B){
+ const g=languageGadget(A);if(g.kind!=="neq")throw Error("not a hard relation");
+ let N=n,F=[];for(const [u,v] of E){B.pay(1+g.pattern.length);const ids=[u,v,g.existential?N++:u];F.push(identifyFactor({scope:g.pattern.map(i=>ids[i]),allow:A},B))}
+ return {n:N,F}
+}
 function campaign(M,O,Old){
  const ck=(b,s)=>{if(!b)throw Error(s)},caps={work:3e7,cells:5e6},R=[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,1,2]],key=x=>{let a=[...new Set(x)];return x.map(v=>a.indexOf(v)).join("")};
  let masks=0,hard=0,constant=0,empty=0,graphChecks=0,random=0,admitted=0,refused=0,points=0;
@@ -106,6 +121,11 @@ function campaign(M,O,Old){
  let portfolio={anchor:0,orbit:0,"original-LRUP":0,UNKNOWN:0};for(let n=1;n<=5;n++){let E=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)E.push([u,v]);for(let m=0;m<2**E.length;m++){let A=E.filter((_,i)=>m>>i&1),F=A.map(scope=>({scope,allow:[[0,1]]}));let yes=false;for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);if(A.every(([u,v])=>x[u]!==x[v]))yes=true}let q=palettePortfolio(n,F,{...caps,width:0},M,O,Old);if(q.status!=="UNKNOWN"){ck(q.status===(yes?"WITNESS":"EMPTY"),"portfolio");portfolio[q.route]++}else portfolio.UNKNOWN++}}
  // A source whose original exact CNF fallback decides at least one case;
  // all five factors are actual graph edges or fixed masks.
+ let hardGraphs=0;for(let mask=0;mask<32;mask++){let A=R.filter((_,i)=>mask>>i&1);if(languageGadget(A).kind!=="neq")continue;
+ for(let n=1;n<=4;n++){let E=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)E.push([u,v]);for(let m=0;m<2**E.length;m++){let G=E.filter((_,i)=>m>>i&1),S=gadgetGraphSource(n,G,A,new M.Work(100000)),yes=false;
+  for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);if(G.every(([u,v])=>x[u]!==x[v]))yes=true}
+  let q=Old.orbitAcquire(S.n,S.F,{...caps,width:4});ck(q.status===(yes?"WITNESS":"EMPTY"),"actual hard source");if(yes)ck(G.every(([u,v])=>q.colour[u]!==q.colour[v]),"hard source reopening");hardGraphs++
+ }}}
  let family=[];
  for(let k of [4,16,32,64]){const n=2*k+1,E=[];for(let i=1;i<n;i++)E.push([0,i]);for(let u=1;u<=k;u++)for(let v=k+1;v<n;v++)E.push([u,v]);
   let p=paletteGraph(n,E,caps,M,O),q=Old.graphOrbit(n,E,{...caps,width:3},O);ck(p.status==="WITNESS"&&q.status==="UNKNOWN","wide apex bipartite");
@@ -115,7 +135,7 @@ function campaign(M,O,Old){
  // any refusal is UNKNOWN, never a global negative.
  const no=paletteGraph(3,[[0,1],[0,2],[1,2]],caps,M,O);ck(no.status==="WITNESS","triangle");
  ck(paletteAcquire(1,[],{...caps,work:0},M,O).status==="UNKNOWN","budget");
- return {masks,hard,constant,empty,graphChecks,random,admitted,refused,points,portfolio,family}
+ return {masks,hard,constant,empty,graphChecks,random,admitted,refused,points,portfolio,hardGraphs,family}
 }
-module.exports={paletteAcquire,paletteGraph,languageGadget,compilePalette,palettePortfolio,campaign};
+module.exports={paletteAcquire,paletteGraph,languageGadget,compilePalette,palettePortfolio,identifyFactor,gadgetGraphSource,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js'),require('./check_pnp_kernel_overlap_20261208.js'),require('./check_pnp_pants_orbit_elimination_20261208.js')),null,2));
