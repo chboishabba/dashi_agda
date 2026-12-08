@@ -95,6 +95,31 @@ module Owned (W : Set) (z : W) where
   restorePrefix [] [] tail = refl
   restorePrefix (x ∷ xs) (y ∷ ys) tail rewrite restorePrefix xs ys tail = refl
 
+  -- The result mailbox is a disjoint suffix of the argument mailbox.
+  -- These are the actual prefix writes/reads used by the wide ABI, not
+  -- an inverse supplied as an extra assumption.
+  publishResult : ∀ {a n k} → Vec W n → Vec W (a + (n + k)) →
+    Vec W (a + (n + k))
+  publishResult {a} {n} {k} result shared with S.split a {n + k} shared
+  ... | args , rest = S.append args (ABI.writePrefix {n} {k} result rest)
+
+  receiveResult : (a n : Nat) → ∀ {k} → Vec W (a + (n + k)) →
+    Vec W n × Vec W (a + (n + k))
+  receiveResult a n {k} shared with S.split a {n + k} shared
+  ... | args , rest with ABI.readClear n {k} rest
+  ...   | result , cleared = result , S.append args cleared
+
+  resultMailboxExact : ∀ {a n k} (args : Vec W a) (result : Vec W n)
+    (tail : Vec W k) →
+    receiveResult a n {k}
+      (publishResult {a} {n} {k} result (S.append args (S.append (ABI.zeros n) tail)))
+    ≡ (result , S.append args (S.append (ABI.zeros n) tail))
+  resultMailboxExact {a} {n} {k} args result tail
+    rewrite S.splitAppend args (S.append (ABI.zeros n) tail)
+          | restorePrefix result (ABI.zeros n) tail
+          | S.splitAppend args (S.append result tail)
+          | captureClear result tail = refl
+
 -- Memory words precede register words, as in the generated stack rule
 -- table. The site identifies the frame width at decoding time. This
 -- fixed-width chart is the existing rank, not a new entropy theorem.

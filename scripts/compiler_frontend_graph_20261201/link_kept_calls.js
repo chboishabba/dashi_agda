@@ -49,7 +49,7 @@ function link(records,root,{wide=false,pointerBits=null}={}){
  need(cursor<=10000,"linked row cap");
  const edge=(target=0,phi=[])=>({target,phi});
  const row=(op,dst=0,a=0,yes=edge(),no=edge())=>({op,dst,a,b:0,literal:0,yes,no});
- const rows=[],origins=[],functions=[];
+ const rows=[],origins=[],functions=[],sourceIntervals=[];
  function emit(r,o){rows.push(r);origins.push(o)}
  function stores(args,o){for(let i=1;i<args.length;i++)emit(row("store",owned+i-1,args[i],edge(rows.length+1)),o+":arg-store:"+i)}
  function receive(lanes,o){for(let j=0;j<lanes.length;j++){emit(row("load",lanes[j],resultBase+j,edge(rows.length+1)),o+":result-load:"+j);emit(row("store",resultBase+j,zero,edge(rows.length+1)),o+":result-clear:"+j)}}
@@ -93,8 +93,9 @@ function link(records,root,{wide=false,pointerBits=null}={}){
    emit(out,o);
   }
   need(rows.length===end,"body extent");
+  if(wide)for(const v of g.sourceIntervals)sourceIntervals.push({...v,origin:"item:"+key+":"+v.origin,start:starts[v.start],end:v.end===g.rows.length?end:starts[v.end]});
   functions.push({key,name:byKey.get(key).name,entry,rows:end-entry,registers:g.registers,args:g.args,memory:g.memory});
  }
- return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root,ownedMemory:owned,mailbox,...(wide?{resultMailbox,wordLayout:bodies.get(root).wordLayout,sourceArity:bodies.get(root).sourceArity}:{})});
+ return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root,ownedMemory:owned,mailbox,...(wide?{resultMailbox,wordLayout:bodies.get(root).wordLayout,sourceArity:bodies.get(root).sourceArity,sourceIntervals}:{})});
 }
 module.exports={link};

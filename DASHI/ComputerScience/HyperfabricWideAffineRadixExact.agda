@@ -127,3 +127,19 @@ module OriginalPair (S : Set) (embed : Nat → Nat → S)
   originalOddPrefix n m r d =
     trans (runNext (double n) scan (embed ((n + m) * a + r) d))
       (cong (next scan) (originalPrefix n m r d))
+
+-- Shared binary multiplication macro: one iteration retains the product
+-- residual. The proof is natural arithmetic, so it also projects through
+-- any positive fixed-width residue chart. Classical shift/add identity.
+shiftAddResidual : (p a e q : Nat) →
+  p + a * (e + q * 2) ≡ (p + a * e) + (a * 2) * q
+shiftAddResidual p a e q =
+  trans (cong (p +_) (*-distribˡ-+ a e (q * 2)))
+    (trans (cong (λ x → p + (a * e + x))
+      (trans (cong (a *_) (*-comm q 2)) (sym (*-assoc a 2 q))))
+      (sym (+-assoc p (a * e) ((a * 2) * q))))
+
+-- Specialize the exact same equation to any positive-width radix.
+shiftAddResidue : (k p a e q : Nat) →
+  (p + a * (e + q * 2)) % suc k ≡ ((p + a * e) + (a * 2) * q) % suc k
+shiftAddResidue k p a e q = cong (λ x → x % suc k) (shiftAddResidual p a e q)
