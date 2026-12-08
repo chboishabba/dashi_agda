@@ -24,6 +24,8 @@ static void jp_ct_cost(uint64_t c[JP_M+1]){
  c[0]=c[1]=0;for(unsigned n=2;n<=JP_M;++n){c[n]=(uint64_t)n*(2*n-1);
   for(unsigned a=2;a<=n/a;++a)if(n%a==0){unsigned b=n/a;uint64_t v=b*c[a]+a*c[b]+n;if(v<c[n])c[n]=v;}}
 }
+/* Coprime factor splits use Good–Thomas, with no twiddle products.
+ * The convolution kernel cost stays pure CT, matching row_ct. */
 /* Cost per invocation, conservatively charges one kernel FFT per convolution
  * invocation even though a resident execution can reuse it. Inverse row
  * normalization is outside this score. Raw inverse convolution costs match
@@ -31,7 +33,7 @@ static void jp_ct_cost(uint64_t c[JP_M+1]){
 static void jp_build(unsigned base,unsigned order,const uint64_t *ct,jp_plan *p){
  memset(p,0,sizeof *p);p->order=order;
  for(unsigned n=2;n<=base;++n)if(base%n==0){jp_row r={(uint64_t)n*(2*n-1),0,JP_DIRECT};
-  for(unsigned a=2;a<=n/a;++a)if(n%a==0){unsigned b=n/a;uint64_t v=b*p->rows[a].cost+a*p->rows[b].cost+n;if(v<r.cost)r=(jp_row){v,a,JP_CT};}
+  for(unsigned a=2;a<=n/a;++a)if(n%a==0){unsigned b=n/a;uint64_t v=b*p->rows[a].cost+a*p->rows[b].cost+(jp_gcd(a,b)==1?0:n);if(v<r.cost)r=(jp_row){v,a,JP_CT};}
   for(enum jp_kind k=JP_RADER;k<=JP_BLUESTEIN;k=(enum jp_kind)(k+1)){unsigned req,m;if(!jp_requirement(n,k,&req,&m)||order%req)continue;
    uint64_t v=3*ct[m]+2*m+(k==JP_RADER?2*(n-1):2*n);if(v<r.cost)r=(jp_row){v,0,k};}
   p->rows[n]=r;}
