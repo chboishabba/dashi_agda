@@ -2734,7 +2734,7 @@ theorem actual_horizontal_exp_bound {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
     {x l r h C : ℝ} (hx : 1<x) (hlr : l≤r) (hh : h≠0) (hC : 0≤C)
     (hn : ∀ t∈Set.Icc l r, χ.LFunction (point t h)≠0)
-    (hcap : ∀ t∈Set.Icc l r, ‖actualIntegrand χ x (point t h)‖≤C*Real.exp (Real.log x*t)) :
+    (hcap : ∀ t∈Set.Ioo l r, ‖actualIntegrand χ x (point t h)‖≤C*Real.exp (Real.log x*t)) :
     ‖HIntegral' (actualIntegrand χ x) l r h‖≤
       C*Real.exp (Real.log x*r)/(2*Real.pi*Real.log x) := by
   have hL : 0<Real.log x := Real.log_pos hx
@@ -2750,7 +2750,7 @@ theorem actual_horizontal_exp_bound {q : ℕ} [NeZero q]
   have hm : Continuous (fun t : ℝ => C*Real.exp (Real.log x*t)) := by fun_prop
   have H := intervalIntegral.norm_integral_le_integral_norm
     (f:=fun t : ℝ => actualIntegrand χ x (point t h)) (μ:=volume) hlr
-  have H' := intervalIntegral.integral_mono_on hlr
+  have H' := intervalIntegral.integral_mono_on_of_le_Ioo hlr
     hc.norm.intervalIntegrable hm.intervalIntegrable hcap
   have hder (t : ℝ) : HasDerivAt
       (fun u => C*Real.exp (Real.log x*u)/Real.log x)
@@ -2852,6 +2852,221 @@ theorem actual_far_horizontal_point {q : ℕ} [NeZero q]
 #print axioms actual_horizontal_logDeriv
 #print axioms actual_horizontal_exp_bound
 #print axioms actual_far_horizontal_point
+
+
+-- All horizontal points are regular once actual nontrivial heights
+-- have positive clearance. Real Gamma zeros cannot occur at h≠0.
+theorem actual_horizontal_nonzero {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {h : ℝ} (hh : h≠0)
+    (hclear : ∀ p, IsNontrivialZeroL χ p → p.im≠h) (σ : ℝ) :
+    χ.LFunction (point σ h)≠0 := by
+  intro hL
+  rcases (actual_L_zero_iff χ hq hp _).mp hL with hZ | ⟨j,hj⟩
+  · exact hclear _ hZ (by simp [point])
+  · have H := congrArg Complex.im hj
+    simp [point,Complex.mul_im] at H
+    exact hh H
+
+def epNearBudget (q : ℕ) (T : ℝ) : ℝ :=
+  let M := Real.log ((q:ℝ)*(T+1))+0.5
+  let J := (13/12:ℝ)*M
+  2*J*(J+1)+1+6/(T-1)^2+3*Real.pi/(4*(T-1))
+
+def epFarBudget (q : ℕ) (T : ℝ) : ℝ :=
+  3*Real.log ((T+1)/2)+Real.log q+Real.log Real.pi+4.570+8/(T-1)
+
+theorem epNearBudget_nonneg {q : ℕ} (hq : 1<q) {T : ℝ} (hT : 10≤T) :
+    0≤epNearBudget q T := by
+  have hqR : (2:ℝ)≤q := by exact_mod_cast (show 2≤q by omega)
+  have hM : 0≤Real.log ((q:ℝ)*(T+1))+0.5 := by
+    have H := Real.log_nonneg (show 1≤(q:ℝ)*(T+1) by
+      nlinarith [mul_nonneg (show 0≤(q:ℝ)-2 by linarith) (show 0≤T+1 by linarith)])
+    linarith
+  have hd : 0<T-1 := by linarith
+  unfold epNearBudget
+  positivity
+
+theorem epFarBudget_nonneg {q : ℕ} (hq : 1<q) {T : ℝ} (hT : 10≤T) :
+    0≤epFarBudget q T := by
+  have hqR : (1:ℝ)≤q := by exact_mod_cast (show 1≤q by omega)
+  have h1 := Real.log_nonneg hqR
+  have h2 := Real.log_nonneg (show 1≤(T+1)/2 by linarith)
+  have h3 := Real.log_nonneg (show 1≤Real.pi by linarith [Real.pi_gt_three])
+  have hd : 0<T-1 := by linarith
+  unfold epFarBudget
+  positivity
+
+theorem actual_selected_horizontal_integral {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x T h c : ℝ} (hx : 1<x) (hT : 10≤T)
+    (hh1 : T-1≤|h|) (hh2 : |h|≤T+1)
+    (hc : 1<c ∧ c≤3)
+    (hsep : ∀ p, IsNontrivialZeroL χ p →
+      1/((13/12)*(Real.log ((q:ℝ)*(T+1))+0.5)+1)≤|p.im-h|)
+    (N : ℕ) (hN : 2≤N) :
+    ‖HIntegral' (actualIntegrand χ x) (-((N:ℝ)+1/2)) c h‖≤
+      epNearBudget q T*Real.exp (Real.log x*c)/(2*Real.pi*(T-1)*Real.log x)+
+      epFarBudget q T*Real.exp (-Real.log x)/(2*Real.pi*(T-1)*Real.log x) := by
+  let l := -((N:ℝ)+1/2)
+  let d := T-1
+  let G := actualIntegrand χ x
+  have hd : 0<d := by dsimp [d]; linarith
+  have hl : l≤-1 := by
+    have H : (2:ℝ)≤N := by exact_mod_cast hN
+    dsimp [l]; linarith
+  have hc' : (-1:ℝ)≤c := by linarith [hc.1]
+  have hh : h≠0 := by
+    intro he
+    rw [he,abs_zero] at hh1
+    linarith
+  have hJ : 0≤(13/12:ℝ)*(Real.log ((q:ℝ)*(T+1))+0.5) := by
+    have hqR : (2:ℝ)≤q := by exact_mod_cast (show 2≤q by omega)
+    have H := Real.log_nonneg (show 1≤(q:ℝ)*(T+1) by
+      nlinarith [mul_nonneg (show 0≤(q:ℝ)-2 by linarith) (show 0≤T+1 by linarith)])
+    linarith
+  have hclear : ∀ p, IsNontrivialZeroL χ p → p.im≠h := by
+    intro p hpZ he
+    have H := hsep p hpZ
+    rw [he,sub_self,abs_zero] at H
+    have hpos : 0<1/((13/12)*(Real.log ((q:ℝ)*(T+1))+0.5)+1) := by positivity
+    linarith
+  have hn := actual_horizontal_nonzero χ hq hp hh hclear
+  have hR := epNearBudget_nonneg hq hT
+  have hF := epFarBudget_nonneg hq hT
+  have hnear : ∀ t∈Set.Ioo (-1:ℝ) c,
+      ‖G (point t h)‖≤(epNearBudget q T/d)*Real.exp (Real.log x*t) := by
+    intro t ht
+    have H := actual_horizontal_logDeriv χ hq hp hGRH hT hh1 hh2
+      ⟨ht.1.le,ht.2.le.trans hc.2⟩ hsep
+    dsimp at H
+    have h6 : 6/|h|^2≤6/d^2 := by
+      apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+      exact pow_le_pow_left₀ hd.le hh1 2
+    have hpi : 3*Real.pi/(4*|h|)≤3*Real.pi/(4*d) :=
+      div_le_div_of_nonneg_left (by positivity) (by positivity)
+        (mul_le_mul_of_nonneg_left hh1 (by norm_num))
+    have H' : ‖logDeriv χ.LFunction (point t h)‖≤epNearBudget q T := by
+      unfold epNearBudget
+      linarith
+    have hs : d≤‖point t h‖ := hh1.trans (by simpa [point] using Complex.abs_im_le_norm (point t h))
+    have H'' := (div_le_div_of_nonneg_right H' (norm_nonneg _)).trans
+      (div_le_div_of_nonneg_left hR hd hs)
+    have H''' := mul_le_mul_of_nonneg_right H'' (Real.exp_pos (Real.log x*t)).le
+    dsimp [G]
+    rw [actual_integrand_norm χ (by linarith : 0<x)]
+    simp only [point_re]
+    convert H''' using 1 <;> ring
+  have hfar : ∀ t∈Set.Ioo l (-1:ℝ),
+      ‖G (point t h)‖≤(epFarBudget q T/d)*Real.exp (Real.log x*t) := by
+    intro t ht
+    exact actual_far_horizontal_point χ hq hp hx hT hh1 ht.2
+  have hA := actual_horizontal_exp_bound χ hq hp hx hl hh (div_nonneg hF hd.le)
+    (fun t _ => hn t) hfar
+  have hB := actual_horizontal_exp_bound χ hq hp hx hc' hh (div_nonneg hR hd.le)
+    (fun t _ => hn t) hnear
+  have hi (u v : ℝ) : IntervalIntegrable (fun t : ℝ => G (point t h)) volume u v := by
+    apply Continuous.intervalIntegrable
+    apply continuous_iff_continuousAt.mpr
+    intro t
+    have hs : point t h≠0 := by
+      intro he
+      have H := congrArg Complex.im he
+      exact hh (by simpa [point] using H)
+    exact (actual_integrand_diff χ hq hp (by linarith : 0<x) hs (hn t)).continuousAt.comp (by fun_prop)
+  have hsplit : HIntegral' G l c h=HIntegral' G l (-1) h+HIntegral' G (-1) c h := by
+    unfold HIntegral' HIntegral
+    rw [← smul_add,intervalIntegral.integral_add_adjacent_intervals (hi l (-1)) (hi (-1) c)]
+    rfl
+  change ‖HIntegral' G l c h‖≤_
+  rw [hsplit]
+  apply (norm_add_le _ _).trans
+  have hAB := add_le_add hA hB
+  convert hAB using 1
+  rw [show Real.log x*(-1) = -Real.log x by ring]
+  dsimp [d]
+  ring
+
+-- The right vertical line is regular and the endpoint changes lie
+-- on two intervals of length at most two each.
+theorem actual_right_segment_bound {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x c d u v : ℝ} (hx : 0<x) (hc : 1<c) (hd : 0<d)
+    (habs : ∀ t∈Set.uIcc u v, d≤|t|) :
+    ‖VIntegral' (actualIntegrand χ x) c u v‖≤
+      |v-u|*Real.exp (Real.log x*c)/(2*Real.pi*d*(c-1)) := by
+  have H := intervalIntegral.norm_integral_le_of_norm_le_const
+    (f:=fun t : ℝ => actualIntegrand χ x (point c t)) (a:=u) (b:=v)
+    (C:=Real.exp (Real.log x*c)/(d*(c-1))) (fun t ht => by
+      have hF := logDeriv_sharp_right χ (ne_one_of_primitive hq hp) hc t
+      have hnorm : d≤‖point c t‖ := (habs t (Set.uIoc_subset_uIcc ht)).trans
+        (by simpa [point] using Complex.abs_im_le_norm (point c t))
+      rw [actual_integrand_norm χ hx,point_re]
+      have hP := div_le_div_of_nonneg_left (Real.exp_pos (Real.log x*c)).le hd hnorm
+      have H' := mul_le_mul hF hP (by positivity) (by positivity)
+      convert H' using 1 <;> ring)
+  unfold VIntegral' VIntegral
+  have hf : ‖(1/(2*(Real.pi:ℂ)*I):ℂ)‖=1/(2*Real.pi) := by
+    simp [norm_div,norm_mul,Complex.norm_real,abs_of_pos Real.pi_pos]
+  rw [norm_smul,norm_smul,hf,Complex.norm_I,one_mul]
+  have H' := mul_le_mul_of_nonneg_left H (show 0≤1/(2*Real.pi) by positivity)
+  convert H' using 1 <;> ring
+
+theorem actual_right_cutoff_difference {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x c T a b : ℝ} (hx : 0<x) (hc : 1<c) (hT : 10≤T)
+    (ha : -(T+1)≤a ∧ a≤-(T-1)) (hb : T-1≤b ∧ b≤T+1) :
+    ‖actualPerron χ x c (T+1)-VIntegral' (actualIntegrand χ x) c a b‖≤
+      2*Real.exp (Real.log x*c)/(Real.pi*(T-1)*(c-1)) := by
+  let G := actualIntegrand χ x
+  let d := T-1
+  have hd : 0<d := by dsimp [d]; linarith
+  have hi (u v : ℝ) : IntervalIntegrable (fun t : ℝ => G (point c t)) volume u v := by
+    apply Continuous.intervalIntegrable
+    apply continuous_iff_continuousAt.mpr
+    intro t
+    have hs : point c t≠0 := by
+      intro he
+      have H := congrArg Complex.re he
+      simp [point] at H
+      linarith
+    have hn := DirichletCharacter.LFunction_ne_zero_of_one_le_re χ
+      (Or.inl (ne_one_of_primitive hq hp)) (s:=point c t) (by simp [point]; linarith)
+    exact (actual_integrand_diff χ hq hp hx hs hn).continuousAt.comp (by fun_prop)
+  have hadd (u v w : ℝ) :
+      VIntegral' G c u v+VIntegral' G c v w=VIntegral' G c u w := by
+    unfold VIntegral' VIntegral
+    rw [← smul_add,← smul_add,intervalIntegral.integral_add_adjacent_intervals (hi u v) (hi v w)]
+    rfl
+  have hA := actual_right_segment_bound χ hq hp hx hc hd (u:=-(T+1)) (v:=a) (by
+    intro t ht
+    rw [Set.uIcc_of_le ha.1] at ht
+    rw [abs_of_nonpos (by linarith [ht.2,ha.2])]
+    dsimp [d]; linarith [ht.2,ha.2])
+  have hB := actual_right_segment_bound χ hq hp hx hc hd (u:=b) (v:=T+1) (by
+    intro t ht
+    rw [Set.uIcc_of_le hb.2] at ht
+    rw [abs_of_nonneg (by linarith [ht.1,hb.1])]
+    dsimp [d]; linarith [ht.1,hb.1])
+  have he : actualPerron χ x c (T+1)-VIntegral' G c a b=
+      VIntegral' G c (-(T+1)) a+VIntegral' G c b (T+1) := by
+    unfold actualPerron
+    change VIntegral' G c (-(T+1)) (T+1)-VIntegral' G c a b=_
+    linear_combination -(hadd (-(T+1)) a b)-(hadd (-(T+1)) b (T+1))
+  rw [he]
+  apply (norm_add_le _ _).trans
+  have hsum := add_le_add hA hB
+  rw [abs_of_nonneg (by linarith [ha.1]),abs_of_nonneg (by linarith [hb.2])] at hsum
+  have hlength : a- -(T+1)+(T+1-b)≤4 := by linarith [ha.2,hb.1]
+  have H := mul_le_mul_of_nonneg_right hlength
+    (show 0≤Real.exp (Real.log x*c)/(2*Real.pi*d*(c-1)) by positivity)
+  apply hsum.trans
+  dsimp [d] at H ⊢
+  convert H using 1 <;> ring
+
+#print axioms actual_selected_horizontal_integral
+#print axioms actual_right_cutoff_difference
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
