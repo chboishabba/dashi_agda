@@ -18,7 +18,7 @@ const record=(itemKey,body,coordinates)=>({rung:"hf-u8",name:itemKey,itemKey,bod
 function fixtures(){return {local:A.lower(body,table,{checkedLoans:true,coordinates:coords()}),
  linked:link([record("a",callee,calleeCoords),record("b",caller,coords(true))],"b",{checkedLoans:true})}}
 function check(){
- const need=(b,m)=>{if(!b)throw Error(m)},f=fixtures();let comparisons=0,refusals=0,guardRefusals=0;
+ const need=(b,m)=>{if(!b)throw Error(m)},f=fixtures();let comparisons=0,refusals=0,guardRefusals=0,suspendedChecks=0;
  for(const g of Object.values(f)){
   need(g.loanEvents.filter(e=>e.kind==="issue").length===1&&g.loanEvents.filter(e=>e.kind==="read"||e.kind==="write").length===2,"loan evidence");
   for(const e of g.loanEvents){
@@ -33,6 +33,17 @@ function check(){
    const z=C.evaluate(g,[a,b],1000);need(z.status==="halted"&&z.registers[0]===b,"checked loan result");comparisons++;
   }
  }
+ const g=f.linked,issue=g.loanEvents.find(e=>e.kind==="issue"),access=g.loanEvents.find(e=>e.kind==="write");
+ for(const input of [[0,42],[7,255],[255,1]]){
+  let sawSuspended=false,sawRestored=false;
+  for(let k=0;k<100;k++){
+   const z=C.evaluate(g,input,k);
+   if(z.stack?.some(frame=>frame.saved[issue.holder]===1&&frame.saved[issue.owner]===input[0]))sawSuspended=true;
+   if(z.pc===access.row&&z.status==="live_prefix"){need(z.registers[issue.holder]===1,"restored permission");sawRestored=true;}
+   if(z.status!=="live_prefix")break;
+  }
+  need(sawSuspended&&sawRestored,"suspended token and restoration");suspendedChecks++;
+ }
  function reject(b,c){let refused=false;try{A.lower(b,table,{checkedLoans:true,coordinates:c})}catch(e){refused=true}need(refused,"expected source refusal");refusals++}
  reject(body,null);
  reject(body,coords().replace("L\t0\t3\tmut","L\t0\t1\tmut"));
@@ -40,7 +51,34 @@ function check(){
  reject(body.replace("borrow mut","borrow shared"),coords());
  reject(body.replace("  _4.* = copy _2","  _3 = copy _2"),coords());
  reject(body.replace("  dead _4","  dead _3"),coords());
- return {comparisons,refusals,guardRefusals,localRows:f.local.rows.length,linkedRows:f.linked.rows.length};
+ return {comparisons,refusals,guardRefusals,suspendedChecks,localRows:f.local.rows.length,linkedRows:f.linked.rows.length};
 }
 module.exports={check,fixtures};
-if(require.main===module)console.log(JSON.stringify(check()));
+if(require.main===module){
+ const report=check();console.log(JSON.stringify(report));
+ const [native,out]=process.argv.slice(2);
+ if(native&&out){
+  const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+  fs.mkdirSync(out);const records=[];
+  const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+  function run(...args){const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});assert.equal(p.status,0,p.stderr||p.error?.message);return JSON.parse(p.stdout)}
+  for(const [kind,g] of Object.entries(fixtures()))for(const input of [[0,42],[7,255],[255,1]]){
+   const stem=path.join(out,kind+"-"+input.join("-")),w=stem+".wire",ck=stem+".ck",direct=stem+".direct";
+   fs.writeFileSync(w,C.wire(g,input));
+   run("init","widecfg",ck,w,"epochs");run("resume","widecfg",ck,"5");const z=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
+   run("init","widecfg",direct,w,"epochs");run("resume","widecfg",direct,"1000");
+   assert(fs.readFileSync(ck).equals(fs.readFileSync(direct)));
+   const want=C.evaluate(g,input,1000);
+   for(const key of ["pc","registers","memory","effects","wraps","source_steps","status","fault","stack"])assert.deepEqual(z[key],want[key]);
+   assert.equal(z.microclock,v.microclock);assert.equal(z.current_generation,"0");assert.deepEqual(z.suspended_generations,[]);
+   if(kind==="linked"){
+    const issue=g.loanEvents.find(e=>e.kind==="issue");
+    let k=0;for(;k<z.source_steps;k++){const t=C.evaluate(g,input,k);if(t.stack?.some(frame=>frame.saved[issue.holder]===1&&frame.saved[issue.owner]===input[0]))break}
+    assert(k<z.source_steps);const t=run("source-point","widecfg",ck,String(k));
+    assert(t.stack.some(frame=>frame.saved[issue.holder]===1));assert.equal(t.stack.length,t.suspended_generations.length);
+   }
+   records.push({kind,input,source_steps:z.source_steps,clock:z.microclock,wire_sha256:sha(fs.readFileSync(w)),checkpoint_sha256:sha(fs.readFileSync(ck))});
+  }
+  fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify({report,records},null,2)+"\n");
+ }
+}
