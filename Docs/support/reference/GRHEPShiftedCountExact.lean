@@ -154,4 +154,119 @@ theorem normalized_count_budget {R x p : ℝ} (hR : 0≤R)
   exact add_le_add_left (mul_le_mul_of_nonneg_left
     (add_le_add (mul_le_mul_of_nonneg_left ha hR) hb) hx) _
 
+
+-- Exact primitive for the actual shifted logarithmic majorant.
+private def logPrimitive (C t : ℝ) :=
+    t/2*Real.log (C^2+t^2)-t+C*Real.arctan (t/C)
+
+private theorem logPrimitive_deriv {C : ℝ} (hC : 0<C) (t : ℝ) :
+    HasDerivAt (logPrimitive C) ((1/2)*Real.log (C^2+t^2)) t := by
+  have hpos : 0<C^2+t^2 := by positivity
+  have hsq := (hasDerivAt_const t (C^2)).add ((hasDerivAt_id t).pow 2)
+  have hl := hsq.log hpos.ne'
+  have ht := (hasDerivAt_id t).div_const 2
+  have ha := ((hasDerivAt_id t).div_const C).arctan.const_mul C
+  have hd := ((ht.mul hl).sub (hasDerivAt_id t)).add ha
+  convert hd using 1
+  · rfl
+  · field_simp [hC.ne',hpos.ne'] <;> ring
+
+theorem shifted_log_integral {C H : ℝ} (hC : 0<C) (hH : 0≤H) :
+    (∫ t in Icc (-H) H, (1/2)*Real.log (C^2+t^2)) =
+      H*Real.log (C^2+H^2)-2*H+2*C*Real.arctan (H/C) := by
+  have hcont : Continuous (fun t : ℝ => (1/2)*Real.log (C^2+t^2)) := by
+    apply continuous_const.mul
+    exact (continuous_const.add (continuous_id.pow 2)).log
+      (fun t => ne_of_gt (by positivity))
+  rw [integral_Icc_eq_integral_Ioc,
+    ← intervalIntegral.integral_of_le (by linarith : -H≤H),
+    intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun t _ => logPrimitive_deriv hC t) (hcont.intervalIntegrable _ _)]
+  unfold logPrimitive
+  rw [neg_sq,neg_div,Real.arctan_neg]
+  ring
+
+-- The positive arctangent identity pays the exact endpoint.  Do not
+-- discard the finite -H term or add an O(log H) surplus.
+theorem shifted_log_integral_upper {C H : ℝ} (hC : 0<C) (hCH : C≤H) :
+    (∫ t in Icc (-H) H, (1/2)*Real.log (C^2+t^2)) ≤
+      2*(H*Real.log H-H+Real.pi*C/2) := by
+  have hH : 0<H := hC.trans_le hCH
+  rw [shifted_log_integral hC hH.le]
+  let v := C/H
+  have hv : 0<v := div_pos hC hH
+  have hv1 : v≤1 := (div_le_iff₀ hH).2 (by simpa [v] using hCH)
+  have hl := Real.log_one_add_le_self (x:=v^2) (by positivity)
+  have hv2 : v^2≤1 := by nlinarith [sq_nonneg (1-v)]
+  have ha : v/2≤Real.arctan v := by
+    have h0 := arctan_lower hv.le
+    have h1 : v/2≤v/(1+v^2) :=
+      div_le_div_of_nonneg_left hv.le (by positivity) (by linarith)
+    exact h1.trans h0
+  have hprod := mul_le_mul_of_nonneg_left ha (show 0≤2*C by positivity)
+  have hrel : H*v=C := by dsimp [v]; field_simp [hH.ne'] <;> ring
+  have hmul := mul_le_mul_of_nonneg_left hl hH.le
+  have hlog : Real.log (C^2+H^2)=2*Real.log H+Real.log (1+v^2) := by
+    rw [← Real.log_pow,← Real.log_mul (pow_ne_zero _ hH.ne') (by positivity : 1+v^2≠0)]
+    congr 1
+    dsimp [v]
+    field_simp [hH.ne'] <;> ring
+  have hrec : Real.arctan (H/C)+Real.arctan v=Real.pi/2 := by
+    have h := Real.arctan_inv_of_pos hv
+    have hinv : v⁻¹=H/C := by dsimp [v]; rw [inv_div]
+    rwa [hinv] at h
+  rw [hlog]
+  have hpay : H*v^2=C*v := by rw [pow_two,← mul_assoc,hrel]
+  nlinarith
+
+-- Use the ACTUAL mass upper cap from the same completed-function
+-- producer; the previous finite-window theorem no longer needs a
+-- downstream supplied pointwise cap on this path.
+theorem actual_count_shifted_upper
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
+    (hCH : w+1.5≤T+d) :
+    closedCount (LZeros (LSeam_of hq hp)) T ≤
+      ((T+d)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
+        Real.log (T+d)-1+2/(w-1/2)+2/(w+1/2))+
+        Real.pi*(w+1.5)/2)/(2*Real.arctan (d/w)) := by
+  let H := T+d
+  let C := w+1.5
+  let K := Real.log (q:ℝ)-Real.log (2*Real.pi)+2/(w-1/2)+2/(w+1/2)
+  let F := fun t : ℝ => K+(1/2)*Real.log (C^2+t^2)
+  have hH : 0<H := by dsimp [H]; linarith
+  have hC : 0<C := by dsimp [C]; linarith
+  have hcont : Continuous (fun t : ℝ => (1/2)*Real.log (C^2+t^2)) := by
+    apply continuous_const.mul
+    exact (continuous_const.add (continuous_id.pow 2)).log
+      (fun t => ne_of_gt (by positivity))
+  have hF : IntegrableOn F (Icc (-H) H) :=
+    (continuous_const.add hcont).continuousOn.integrableOn_compact isCompact_Icc
+  have hcap : ∀ t∈Icc (-H) H, shiftedMass χ hq hp w t≤F t := by
+    intro t ht
+    have hc := shiftedMass_cap χ hq hp hGRH hw t
+    dsimp [F,K,C]
+    linarith
+  have hcount := actual_closed_count_le χ hq hp hGRH hT hd
+    (by linarith : 0<w) hF hcap
+  have hlog := shifted_log_integral_upper hC hCH
+  have hsum : (∫ t in Icc (-H) H, F t) =
+      2*H*K+∫ t in Icc (-H) H,(1/2)*Real.log (C^2+t^2) := by
+    unfold F
+    rw [integral_Icc_eq_integral_Ioc,
+      ← intervalIntegral.integral_of_le (by linarith : -H≤H),
+      intervalIntegral.integral_add intervalIntegrable_const (hcont.intervalIntegrable _ _),
+      intervalIntegral.integral_const,smul_eq_mul,
+      intervalIntegral.integral_of_le (by linarith : -H≤H),
+      ← integral_Icc_eq_integral_Ioc]
+    ring
+  change (4*Real.arctan (d/w))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+    ∫ t in Icc (-H) H,F t at hcount
+  rw [hsum] at hcount
+  have hatan : 0<Real.arctan (d/w) :=
+    Real.arctan_pos.mpr (div_pos hd (by linarith))
+  apply (le_div_iff₀ (by positivity : 0<2*Real.arctan (d/w))).2
+  dsimp [H,C,K] at hcount hlog
+  linarith
+
 end Dashi.GRHEPShiftedCountExact
