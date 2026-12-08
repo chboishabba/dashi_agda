@@ -10,6 +10,7 @@
 #include <iostream>
 #include <limits>
 #include <memory>
+#include <cstdlib>
 #include <string_view>
 namespace L=dashi::fractran::literal_continuation;
 namespace G=L::G;namespace T=L::T;namespace W=dashi::fractran::wide;
@@ -51,6 +52,7 @@ template<class A>struct Buffer{
     A* ptr=nullptr;std::size_t n;
     explicit Buffer(std::size_t size):n(size){hip(hipMalloc(reinterpret_cast<void**>(&ptr),sizeof(A)*(n?n:1)));}
     ~Buffer(){if(ptr)hipFree(ptr);}
+    void close(){if(ptr){hip(hipFree(ptr));ptr=nullptr;}}
     Buffer(const Buffer&)=delete;Buffer& operator=(const Buffer&)=delete;
     void put(const A* a){if(n)hip(hipMemcpy(ptr,a,n*sizeof(A),hipMemcpyHostToDevice));}
     void get(A* a){if(n)hip(hipMemcpy(a,ptr,n*sizeof(A),hipMemcpyDeviceToHost));}
@@ -70,6 +72,11 @@ struct Resident{
         // Initialize all trace bytes once; every used record is replaced before readback.
         hip(hipMemset(trace.ptr,0,trace.n*sizeof(K::Trace)));hip(hipMemset(repeats.ptr,0,repeats.n*sizeof(U)));
     }
+    void close(){
+        hip(hipDeviceSynchronize());
+        repeats.close();trace.close();job.close();clock.close();lanes.close();ordinals.close();offsets.close();deltas.close();rules.close();
+        hip(hipDeviceSynchronize());
+    }
     void dispatch(K::Job& j,std::vector<U>& s,std::vector<U>& c,std::vector<K::Trace>& tr,std::vector<U>& rep,U budget){
         hipLaunchKernelGGL(execute,dim3(1),dim3(64),0,0,table,job.ptr,lanes.ptr,clock.ptr,trace.ptr,repeats.ptr,budget);
         hip(hipGetLastError());hip(hipDeviceSynchronize());
@@ -84,7 +91,7 @@ static void compare(const G::Compiled& p,G::State ref,U words,bool device,Totals
     std::vector<U> state(std::size_t(f.lanes)*words),clock(words),repeats(std::size_t(budget)*words);
     std::vector<K::Trace> trace(budget);
     for(U i=0;i<f.lanes;++i)pack(W::value(ref.lanes[i]),state.data()+std::size_t(i)*words,words);
-    K::Job job{narrow(ref.pc),0,K::prefix};Nat elapsed=0,cap=Nat(1)<<(32*words);
+    K::Job job{narrow(ref.pc),0,K::prefix};Nat elapsed=0,cap=1;for(U i=0;i<words;++i)cap*=4294967296ull;
     if(layout)need(L::seed(*layout,source)==ref,"source seed");
     auto observe=[&](bool halted){
         if(!layout)return;
@@ -135,6 +142,9 @@ static void compare(const G::Compiled& p,G::State ref,U words,bool device,Totals
                 if(source.status==T::Status::live)observe(true);
                 need(source.status!=T::Status::live,"source terminal status");
             }
+            #ifdef __HIPCC__
+            if(device)gpu->close();
+            #endif
             ++totals.cases;return;
         }
     }
@@ -143,7 +153,7 @@ static void compare(const G::Compiled& p,G::State ref,U words,bool device,Totals
 static T::Row row(T::Op op,std::size_t d=0,std::size_t a=0,std::size_t b=0,unsigned literal=0,T::Edge yes={},T::Edge no={}){
     return {op,d,a,b,literal,std::move(yes),std::move(no)};
 }
-int main(int argc,char** argv){
+static int acceptance(int argc,char** argv){
     try{
         need(argc>=2,"usage: check_gpu_fractran --host|--gpu [canonical CFG wires...]");
         const bool device=std::string_view(argv[1])=="--gpu";
@@ -151,6 +161,8 @@ int main(int argc,char** argv){
 #ifdef __HIPCC__
         if(device){hipDeviceProp_t props{};hip(hipGetDeviceProperties(&props,0));
             need(std::string_view(props.gcnArchName).starts_with("gfx803"),"expected gfx803 device 0");
+            char bus[64]{};hip(hipDeviceGetPCIBusId(bus,sizeof(bus),0));
+            const char* expected=std::getenv("HF_LEASE_PCI");need(expected&&std::string_view(bus)==expected,"HIP device differs from lease");
             hip(hipSetDevice(0));std::cout<<"device="<<props.gcnArchName<<" "<<props.name<<"\n";}
 #else
         need(!device,"HIP binary required");
@@ -203,3 +215,12 @@ int main(int argc,char** argv){
         return 0;
     }catch(const std::exception& e){std::cerr<<"REFUSED: "<<e.what()<<"\n";return 1;}
 }
+
+#ifdef __HIPCC__
+// Loaded only inside the existing armed, supervised Python lease child.
+extern "C" int hf_gpu_acceptance(int argc,char** argv){
+    const int rc=acceptance(argc,argv);std::cout.flush();std::cerr.flush();return rc;
+}
+#else
+int main(int argc,char** argv){return acceptance(argc,argv);}
+#endif
