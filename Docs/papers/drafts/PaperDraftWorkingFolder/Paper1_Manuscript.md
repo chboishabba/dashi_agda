@@ -1845,3 +1845,7 @@ Exact polynomial intertwining, two-sided leakage and minimal returning-memory ra
 ## 8 December 2026 — portfolio pass 23
 
 The original normalized conductor now has source-written two-input sum and difference budget constructors; the palette receiver has an optional renamed-Horn Boolean acquisition route. Exact rational marked-bubble residual controls are finite references, not native physical acceptance. Universal resource, common physical realization and real-coordinate completion remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+The original single-anchored palette residual is self-dual, so renamed meet closure cannot improve on majority closure. Independent live-component stabilizer anchors now enable actual nonbijunctive acquisition with original-factor replay and checked anchored CNF support contradictions. The YM direct orientation Gram potential has exact rank-sized bounds and integrable derivative; it is not the full physical interacting determinant. Universal resource, common physical realization and real-coordinate completion remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
