@@ -297,10 +297,15 @@ Principal Schoenfeld analytic theorem remains separately
 required; the old finite principal patch is already executed.
 Full EP1 Abel/li remains independent.
 
-The four new Lean modules are source-written and unelaborated.
-No Lean/Lake/Agda tools available. The narrow finite mass sum
-and final actual spectral norm/height composition still need
-source attachment and elaboration, not a new receiver axiom.
+The five new Lean modules and modified original width-integral owner are source-written and unelaborated.
+No Lean/Lake/Agda tools available. The narrow finite mass sum and closed-carrier cumulative identity
+are now source-attached in GRHEPNarrowSpectralExact.lean 7022703d,
+refined 2b745a65 (blob cbd913068584f972151f7a921ce61ba1ce1e02ed).
+The original finite_width_integral_le_from generalized owner is
+0b4d61ea; the old width-one theorem remains a specialization.
+The final actual complex norm/height scalar and analytic cap
+composition still need source attachment and elaboration, not
+a new receiver axiom.
 No new full native wide/V3 build this tranche. Previous local
 fixed-width tree remains hash verified; direct GitHub DNS
 unavailable. Native wide EP3 handoff and latest joint V3
