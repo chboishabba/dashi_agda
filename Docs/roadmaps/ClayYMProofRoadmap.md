@@ -3488,3 +3488,8 @@ See the [terminal ledger](YMClayTerminalRemainingLemmaLedger20261204.md), [P.81 
 ## 8 December 2026 — P.83–84 collective normalized conditional response
 
 See the [terminal ledger](YMClayTerminalRemainingLemmaLedger20261204.md) and [P.84 full conditional likelihood and Casimir covariance](../physics/YMClayTerminalHorizontalLikelihood20261208.md). P.83 collective Fisher, P.84 fixed-order higher centered score bounds and variance-relative normalized finite likelihood separate the small conditional shape response from the actual direct moving-mark connected term and retained-mean covariance. Physical calibration, running-depth uniformity and common annular exclusion are still open. Both Clay flags false.
+
+
+## 8 December 2026 — P.85–86 neutral source response and invariant reopening
+
+See [P.85 weighted direct energy](../physics/YMClayTerminalWeightedEnergyCurrent20261208.md), [P.86 source-jet Galerkin reopening](../physics/YMClayTerminalInvariantJetReopening20261208.md), [inspected geometry](../physics/diagrams/YMClayTerminalInvariantJetReopening20261208.svg) and the [terminal ledger](YMClayTerminalRemainingLemmaLedger20261204.md). Reuse #1585/#1567 return memory in the actual §49 relative bubble, retaining complementary trace and source-dependent jet directions. Exact flat central transverse rank 6 is not full nonlinear adjoint rank. The frozen-chart action-minus-log-beta derivative isolates the regular quantum Hessian at fixed finite cutoff. Actual nonlinear vertex trial span, directed integral, normalized adjacent running and physical common mass exclusion remain open; both Clay flags false.
