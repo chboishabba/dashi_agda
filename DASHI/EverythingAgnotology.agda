@@ -13,3 +13,5 @@ import DASHI.Governance.AgnotologyDistributedEpistemicAuditExact
 import DASHI.Governance.AgnotologyCyberneticSubsidiarityFeedbackExact
 
 import DASHI.Governance.AgnotologyRecursiveSubsidiarityExact
+
+import DASHI.Governance.AgnotologySituatedSheafInterfaceExact
