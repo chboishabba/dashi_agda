@@ -362,3 +362,49 @@ This is a uniform quantitative payment of the combined double-excitation relativ
 What remains for this approach is a genuine interacting bound on the signed vacuum-to-excitation thermal response on the first-contact strip, e.g. proving that its integrated value cannot reach log 2-1/250. The small total excitation mass D does not itself bound the normalized excited mixture score; many high modes could contribute to it. Existing bridge cube density controls do not prove an extensive-score cancellation or this signed integral. This calculation does not pay the physical weak-coupling purity datum or the selected P.410 guarded initial and forcing budget. No new terminal or assumption that finite positivity creates a physical gap. Both Clay flags false.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s Python /tmp/ym-purity-pair/check_ym_purity_pair_sectors.py: 4500 exact Fraction assertions PASS; local git hash-object f1d9bed2508d77139c7c5d70fcf0b855196e1915 matches committed checker f76e962ac94692da0aed5e563db1cb5c2a5b5628. Arbitrary signed finite spectral scores, exact pair response and rational endpoint bounds tested, not continuous Wilson integration, independent analytical acceptance, Agda/Lean kernel, CI/master mutation or merge.
+
+
+## 8 December 2026 — weld W7 to the full coherent spectral response on the actual periodic half-history
+
+Entry #1557 4f041b0ce2c34905c475318fc84f483cd2c7f0e7, #1567 960cdf765e61baeb13324810df0e78b337928900; actual W7 and spectral-pair continuation both present in entry proof blob 53b64b1d230b347e629dcc941eac85cac56d8d35. Reuse them, SlabSameH §25.2 exact physical bridge, and existing weighted Hyperfabric conditional projections. Johl Brown/DASHI, ChatGPT-assisted; standard spectral projection, kernel trace calculus, conditional expectation and Cauchy-Schwarz retain attribution; original Wilson/Lüscher/Bałaban, BBLRSS v4 and separate donor/reviewer/JMD provenance retained. This calculation removes the previously missing periodic-to-excitation weld for the bounded score and half-history events on the first-contact strip. It is not a stationary/selected continuum order exchange or another terminal.
+
+### 1. The actual thermal half-history supports the complete signed excitation response
+
+At fixed original cutoff and spatial coupling s, take T=2l even, P=K_s/lambda_0 (this symbol is the Haar-symmetric normalized transfer, NOT its stochastic ground-state conjugate), H=P^l, Q0=|psi_0><psi_0|, H_e=H-Q0. Here psi_0=h is Haar-normalized and strictly positive, and Q0 H=H Q0=Q0. All kernels and traces are the same original physical ones used in W1/W3; H is strictly positive as a kernel, whereas H_e can have either pointwise sign. Write D=Tr H_e²=Tr H²-1. The two opposite endpoint marginal on the shorter periodic torus is J(dx,dz)=H(x,z)^2 dm(x)dm(z)/(1+D).
+
+Let mu_half be the marginal of the original periodic law on the entire first half-history, including all intermediate links, with endpoints x,z. Integrating its second half gives the closing factor H(z,x); the conditional first-half bridge given x,z is the original unmodified Wilson bridge. This identity holds with original temporal spectator variables kept or integrated in the admitted transfer representation. Define two endpoint multipliers
+    g0=(1+D) Q0(x,z)/H(x,z),
+    ge=(1+D) H_e(x,z)/(D H(x,z)).
+At finite cutoff with D>0 these are defined almost everywhere on the literal original periodic law. They are not arbitrary replacement sampling weights: multiplying the closing factor H by g0 or ge inserts exactly the vacuum or complete excited half-transfer closure, including its normalization. The first weighted law is the actual stationary Perron half-history law; the second is a signed measure, NOT in general a probability on whole histories. Both have total mass one. For any bounded spatial slice multiplication O and any slice t in the half-history (including endpoints), kernel cyclicity and commutation of Q0,H_e with P show
+    E_mu_half[g0 O(X_t)] = <h,O h>,
+    E_mu_half[ge O(X_t)] = Tr[(H²-Q0) O]/D.
+In particular the second one-slice marginal is the positive excited thermal density rho_e already used in the spectral-pair proof. To see the trace calculation directly, closing with H_e gives Tr[H_e P^t O P^(l-t)]/D = Tr[(H²-Q0) O]/D, since H_e H=H²-Q0; closing with Q0 is identical with Q0 H=Q0. No differentiability of individual excited eigenbranches, cutoff-independent Perron approximation or truncation of neutral states.
+
+There is an exact collective square-norm payment from Hilbert-Schmidt orthogonality:
+    E_J g0²=1+D,
+    E_J ge²=(1+D)/D,
+    E_J g0 ge=0.
+Indeed J cancels both kernel denominators, and ||Q0||_HS²=1, ||H_e||_HS²=D, <Q0,H_e>_HS=0. Both means equal one, so E_J (g0-1)²=D. For G=ge-g0=(1+D)(1-g0)/D,
+    E_J G=0,      E_J G²=(1+D)²/D.                         (W8a)
+These equalities also hold on full original periodic histories or the two-copy law after pullback along the two endpoints of the first replica, since its marginal is exactly J. No assumption of a small full-boundary cross ratio. On the first-contact strip d/2<=delta<=d=1/256, the earlier identities give delta<=2D and D<=1/500, so 1/1024<=D<=1/500. Hence ||G||_2<33 uniformly in cutoff, interface rank and volume. This is a bounded signed likelihood on the strip in L², not a pointwise bound or a norm estimate on every eigenvector.
+
+### 2. Actual coherent score on that half-history; exact removal of private mean-zero parts
+
+Let S=(1/l) sum_(t=0)^(l-1) B(X_t), B the full spatial normalized trace sum, |S|<=N_sp. By the preceding exact slice insertion, b_e-b_0=E_mu_half[G S]. This also holds for the symmetrically half-weighted endpoint average with full total weight l, if using the original half-action bridge convention. Since G is measurable with respect to the COMPLETE two endpoints, Sbar=E_mu_half[S|x,z] gives the exact same signed response:
+    b_e-b_0=E_J[G Sbar],     E_mu_half[G(S-Sbar)]=0.        (W8b)
+Sbar is the actual conditional half-history spatial score, not an unconditional local mean. Reopen any exact Hyperfabric filtration starting with these endpoints and ending with the original history, retaining all spectators. Each subsequent score martingale difference has conditional mean zero at the endpoints and pairs to zero with G. Thus the private interior score innovations cancel collectively in this signed response, without charging their absolute sum. The endpoint-conditioned mean includes their whole induced coherent response, so this does NOT permit discarding all relative interactions or taking only the bare boundary action. If the endpoint field is itself split into coarse/relative components, their signed pairing still has to be paid.
+
+Pull S and G to the full original two-copy law mu_s used in W7. Its W6/W7 good event G'_s can depend on both replicas and on the second half of the first replica. The pullback identities above are unchanged. For any bounded original half-history score O, Cauchy-Schwarz on the ACTUAL unconditioned law gives
+    |E_mu_s[G O 1_((G'_s)^c)]| <= ||G||_2 ||O||_infty sqrt(epsilon_T+eta_T).
+For O=S, this is <=33 N_sp sqrt(epsilon_T+eta_T) uniformly on the first-contact strip. Consequently the full spectral-pair first-contact integral obeys
+    | T int_(s0)^(s1) (b_e-b_0) ds
+         - T int_(s0)^(s1) E_mu_s[G S 1_(G'_s)] ds |
+       <=33 T N_sp b sqrt(epsilon_T+eta_T)=o(T^-k) for every fixed k.    (W8c)
+This is an UNNORMALIZED good-event expectation, not a recomputed transfer or conditioned vacuum. The square-root cost still vanishes superpolynomially by the actual W6/W7 bounds. The same proof applies to Sbar instead of S since |Sbar|<=N_sp and W8b holds before restriction. Thus W7 pays the dense and long exceptional-rich terms also in the actual normalized excited-minus-vacuum score integral, not just in the additive odd-defect covariance; the periodic-to-stationary/thermal-excitation issue for this particular insertion is resolved by exact closure, not by identifying the two history laws or importing their moments without proof. No extension to a whole infinite stationary history, all-energy normalized eigenstates, or exponentially small D outside the strip.
+
+Combined with the existing spectral-pair endpoint cancellation, the hypothetical first crossing must satisfy
+    |T int_(s0)^(s1) E_mu_s[G Sbar 1_(G'_s)] ds - log 2|
+        <=1/250+o(1).
+The sole unpaid part of this calculation is the signed endpoint-conditioned complete coherent score pairing. Even the exact norm W8a only gives Cauchy-Schwarz against the variance of Sbar, not the needed signed physical-volume scaling; bounded likelihood, cancellation of private conditional innovations and rare-sector removal do NOT prove a strict bound on this pairing. No claim of the uniform isotropic purity datum or P.410 forcing summability. Both Clay flags false, no additional mandatory terminal.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s Python check_ym_thermal_signed_bridge.py: 2880 exact rational assertions PASS, executed blob 1af4bbf4b7af722f607db3b75a2c40e46788662a matched committed checker 36110c368f424ada92cb819fd808fa60ebeac339. Positive symmetric finite PSD stochastic comparators, literal half-history enumeration, two signed likelihood norms, insertion at every slice, conditional-score projection and exceptional Cauchy-Schwarz tested. Not continuous Wilson integration, independent analytical acceptance, formal kernel run, CI, master mutation or merge.
