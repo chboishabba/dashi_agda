@@ -127,7 +127,7 @@ fn project_keys(boxes:&[BoxRelation],ids:&[usize],col:bool,left:&mut u64,w:&mut 
     }
     Some(sets)
 }
-fn semijoin(t:&Topology,s:&Residual,order:usize,boxes:&mut [BoxRelation],left:&mut u64,w:&mut Work)->Option<()>{
+fn semijoin_sweep(t:&Topology,s:&Residual,order:usize,boxes:&mut [BoxRelation],left:&mut u64,w:&mut Work)->Option<()>{
     loop{
         w.regional_passes+=1;let mut changed=false;
         for col in [false,true]{
@@ -149,6 +149,66 @@ fn semijoin(t:&Topology,s:&Residual,order:usize,boxes:&mut [BoxRelation],left:&m
         }
         if !changed{return Some(());}
     }
+}
+// Reverse demand on exact projected keys, not on a box-wide dirty flag.
+// A line is fixed after its own exact semijoin. Only an opposite
+// projection whose LAST supporting joint key disappears wakes its line.
+// This is the finite native instance of the PNP cached-demand geometry.
+fn decrement(m:&mut BTreeMap<u128,usize>,key:u128)->Option<bool>{
+    let n=m.get_mut(&key)?;
+    *n=n.checked_sub(1)?;
+    if *n==0{m.remove(&key);Some(true)}else{Some(false)}
+}
+fn semijoin(t:&Topology,s:&Residual,order:usize,boxes:&mut [BoxRelation],left:&mut u64,w:&mut Work)->Option<()>{
+    use std::collections::VecDeque;
+    let mut counts:Vec<[BTreeMap<u128,usize>;2]>=(0..boxes.len())
+        .map(|_|[BTreeMap::new(),BTreeMap::new()]).collect();
+    for (i,box_keys) in boxes.iter().enumerate(){
+        for &(r,c) in box_keys.keys(){
+            *left=left.checked_sub(2)?;w.regional_projection_slots+=2;
+            *counts[i][0].entry(r).or_default()+=1;
+            *counts[i][1].entry(c).or_default()+=1;
+        }
+    }
+    let mut queue:VecDeque<usize>=(0..2*order).collect();
+    let mut queued=vec![true;2*order];w.regional_queue_pushes+=2*order as u64;
+    while let Some(line)=queue.pop_front(){
+        transfer::charge(left)?;w.regional_line_wakes+=1;queued[line]=false;
+        let axis=line/order;let g=line%order;let col=axis==1;
+        let ids:Vec<usize>=(0..order).map(|j|if col{j*order+g}else{g*order+j}).collect();
+        let mut sets=Vec::new();
+        for &i in &ids{
+            let len=counts[i][axis].len() as u64;
+            *left=left.checked_sub(len)?;w.regional_projection_slots+=len;
+            sets.push(counts[i][axis].keys().copied().collect::<BTreeSet<_>>());
+        }
+        let mut ok:Vec<BTreeSet<u128>>=(0..order).map(|_|BTreeSet::new()).collect();
+        tuples(&sets,target(t,s,order,g,col),left,w,|keys,left,w|{
+            for &(i,k) in keys{
+                transfer::charge(left)?;w.regional_projection_slots+=1;
+                ok[i].insert(k);
+            }Some(())
+        })?;
+        for (j,&i) in ids.iter().enumerate(){
+            let before=boxes[i].len() as u64;
+            *left=left.checked_sub(before)?;w.regional_filter_slots+=before;
+            let bad:Vec<(u128,u128)>=boxes[i].keys().copied()
+                .filter(|&(r,c)|!ok[j].contains(&(if col{c}else{r}))).collect();
+            for key @ (r,c) in bad{
+                *left=left.checked_sub(2)?;w.regional_projection_slots+=2;
+                boxes[i].remove(&key)?;w.regional_removed+=1;
+                let died=[decrement(&mut counts[i][0],r)?,decrement(&mut counts[i][1],c)?];
+                w.regional_projection_zeroes+=died.iter().filter(|&&v|v).count() as u64;
+                if died[1-axis]{
+                    let other=if col{i/order}else{order+i%order};
+                    if !queued[other]{
+                        queued[other]=true;queue.push_back(other);w.regional_queue_pushes+=1;
+                    }
+                }
+            }
+        }
+    }
+    Some(())
 }
 fn product_add(out:&mut Relation,key:u128,ws:Witnesses,support:Support,left:&mut u64,w:&mut Work)->Option<()>{
     transfer::charge(left)?;w.regional_products+=1;
@@ -210,7 +270,7 @@ where F:FnMut(usize,&[usize],&mut u64,&mut Work)->Option<bool>{
         }
         boxes.push(filtered);
     }
-    semijoin(t,s,order,&mut boxes,left,w)?;
+    if reverse{semijoin_sweep(t,s,order,&mut boxes,left,w)?;}else{semijoin(t,s,order,&mut boxes,left,w)?;}
     bands(t,s,order,&boxes,left,w)
 }
 pub(super) fn finish(t:&Topology,s:&Residual,rs:&[Relation],left:&mut u64,w:&mut Work)
