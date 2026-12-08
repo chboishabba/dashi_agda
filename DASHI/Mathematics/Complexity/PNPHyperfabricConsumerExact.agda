@@ -233,3 +233,83 @@ sectionBagWorkExact : (c : Coupling.BoundedWidthDPCertificate) →
     Coupling.bagCount c * Coupling.statesPerBag c *
       (Coupling.transitionWorkPerState c + Coupling.reconciliationWorkPerState c)
 sectionBagWorkExact = Coupling.boundedWidthWorkIsBagStateProduct
+
+
+-- §133: fixed-cut suffix language is an actual declared consumer.
+-- At a cut, actions replace the complete remaining suffix. The prefix
+-- code must preserve every such observation, not just existential SAT.
+import DASHI.Core.ConsumerRelativeReductionKernelExact as CR
+import DASHI.Core.ConsumerRelativeReductionCanonicalBridgeExact as CB
+
+module SuffixConsumer (Prefix Suffix Code : Set)
+  (encodePrefix : Prefix → Code)
+  (accept : Prefix → Suffix → Bool)
+  (reducedAccept : Code → Suffix → Bool)
+  (factor : ∀ s r → accept s r ≡ reducedAccept (encodePrefix s) r) where
+
+  rom : CR.ConsumerRelativeReduction (Prefix × Suffix) Suffix Bool
+  rom = CR.consumerRelativeReduction
+    (Code × Suffix)
+    (λ x → encodePrefix (proj₁ x) , proj₂ x)
+    (λ r x → proj₁ x , r)
+    (λ r x → proj₁ x , r)
+    (λ x → accept (proj₁ x) (proj₂ x))
+    (λ x → reducedAccept (proj₁ x) (proj₂ x))
+    (λ r x → refl)
+    (λ x → factor (proj₁ x) (proj₂ x))
+
+  -- Arbitrary fine prefix identity is not recovered from the class alone.
+  -- This is exact reopening with the full prefix as retained residual,
+  -- distinct from selecting one acceptable new suffix.
+  exactPrefixReopening : CR.ExactResidualReopening rom
+  exactPrefixReopening = CR.exactResidualReopening
+    Prefix proj₁
+    (λ code s → s , proj₂ code)
+    (λ { (s , r) → refl })
+
+  sameLanguage : Prefix → Prefix → Set
+  sameLanguage s t = ∀ r → accept s r ≡ accept t r
+
+  codeSound : ∀ s t → encodePrefix s ≡ encodePrefix t → sameLanguage s t
+  codeSound s t eq r =
+    trans (factor s r)
+      (trans (cong (λ c → reducedAccept c r) eq) (sym (factor t r)))
+
+  codeExact :
+    (complete : ∀ s t → sameLanguage s t → encodePrefix s ≡ encodePrefix t) →
+    ∀ s t → (encodePrefix s ≡ encodePrefix t → sameLanguage s t) ×
+             (sameLanguage s t → encodePrefix s ≡ encodePrefix t)
+  codeExact complete s t = codeSound s t , complete s t
+
+-- Exact recursive language criterion: ordered cofactor pair, not
+-- unordered support or a single existential bit.
+module CofactorLanguage (R : Set) (f g : Bool → R → Bool) where
+
+  Whole : Set
+  Whole = ∀ b r → f b r ≡ g b r
+
+  Pair : Set
+  Pair = (∀ r → f false r ≡ g false r) ×
+         (∀ r → f true r ≡ g true r)
+
+  split : Whole → Pair
+  split h = h false , h true
+
+  join : Pair → Whole
+  join h false r = proj₁ h r
+  join h true r = proj₂ h r
+
+  joinSplitPointwise : (h : Whole) (b : Bool) (r : R) →
+    join (split h) b r ≡ h b r
+  joinSplitPointwise h false r = refl
+  joinSplitPointwise h true r = refl
+
+-- Unit conditioning is language-preserving only if the unit itself
+-- remains in the residual consumer. Do not erase the forced bit.
+module RetainedUnit (R : Set) (b : Bool) (F : Bool → R → Set) where
+
+  condition : ∀ {x r} → x ≡ b × F x r → x ≡ b × F b r
+  condition (eq , h) = eq , subst (λ v → F v _) eq h
+
+  reopenUnit : ∀ {x r} → x ≡ b × F b r → x ≡ b × F x r
+  reopenUnit (eq , h) = eq , subst (λ v → F v _) (sym eq) h
