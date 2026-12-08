@@ -669,5 +669,118 @@ theorem harmonic_block_log (m N : ℕ) (hm : 0<m) :
 #print axioms diagonal_error_original_line
 #print axioms harmonic_block_log
 
+
+-- Same harmonic bound for an arbitrary nonempty finite subset of a
+-- real window. Integer distances are obtained by the literal n-x or
+-- x-n reindexing; no assumption of aligned real endpoints.
+theorem harmonic_window_log (S : Finset ℕ) {u v : ℝ}
+    (hu : 0<u) (huv : u≤v)
+    (hS : ∀ k ∈ S, u≤(k:ℝ) ∧ (k:ℝ)≤v) :
+    (∑ k ∈ S, 1/(k:ℝ)) ≤ 1/u+Real.log (v/u) := by
+  classical
+  by_cases hne : S.Nonempty
+  · let m := S.min' hne
+    let M := S.max' hne
+    have hmS : m∈S := Finset.min'_mem _ _
+    have hMS : M∈S := Finset.max'_mem _ _
+    have hmM : m≤M := Finset.min'_le S M hMS
+    have hmR : 0<(m:ℝ) := hu.trans_le (hS m hmS).1
+    have hm : 0<m := by exact_mod_cast hmR
+    have hMR : 0<(M:ℝ) := hmR.trans_le (by exact_mod_cast hmM)
+    have hsub : S ⊆ Finset.Ico m (M+1) := by
+      intro k hk
+      exact Finset.mem_Ico.mpr ⟨Finset.min'_le S k hk,
+        Nat.lt_succ_of_le (Finset.le_max' S k hk)⟩
+    have hsum := Finset.sum_le_sum_of_subset_of_nonneg hsub
+      (fun k _ _ => by positivity : ∀ k ∈ Finset.Ico m (M+1), k∉S → 0≤1/(k:ℝ))
+    have hblock := harmonic_block_log m (M-m) hm
+    have hN : M+1-m = M-m+1 := by omega
+    have hcast : (m:ℝ)+(↑(M-m):ℝ) = (M:ℝ) := by
+      rw [Nat.cast_sub hmM]; ring
+    rw [Finset.sum_Ico_eq_sum_range,hN] at hsum
+    push_cast at hsum
+    rw [hcast] at hblock
+    have hlo := Real.log_le_log hu (hS m hmS).1
+    have hhi := Real.log_le_log hMR (hS M hMS).2
+    have hrec := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤1) hu (hS m hmS).1
+    rw [Real.log_div (hu.trans_le huv).ne' hu.ne']
+    linarith
+  · rw [Finset.not_nonempty_iff_eq_empty] at hne
+    rw [hne,Finset.sum_empty]
+    have hlog : 0≤Real.log (v/u) := Real.log_nonneg ((le_div_iff₀ hu).2 (by simpa using huv))
+    positivity
+
+-- Central cardinality bound on the actual finite set of integer points.
+theorem integer_window_card (S : Finset ℕ) {l r : ℝ} (hlr : l≤r)
+    (hS : ∀ k ∈ S, l≤(k:ℝ) ∧ (k:ℝ)≤r) :
+    (S.card:ℝ)≤r-l+1 := by
+  classical
+  by_cases hne : S.Nonempty
+  · let m := S.min' hne
+    let M := S.max' hne
+    have hmS : m∈S := Finset.min'_mem _ _
+    have hMS : M∈S := Finset.max'_mem _ _
+    have hmM : m≤M := Finset.min'_le S M hMS
+    have hs : S ⊆ Finset.Icc m M := by
+      intro k hk
+      exact Finset.mem_Icc.mpr ⟨Finset.min'_le S k hk,Finset.le_max' S k hk⟩
+    have hcard := Finset.card_le_card hs
+    rw [Nat.card_Icc] at hcard
+    have hR : (S.card:ℝ)≤(M:ℝ)+1-(m:ℝ) := by
+      have h := (show (S.card:ℝ)≤(↑(M+1-m):ℝ) by exact_mod_cast hcard)
+      rw [Nat.cast_sub (by omega : m≤M+1),Nat.cast_add,Nat.cast_one] at h
+      exact h
+    linarith [(hS m hmS).1,(hS M hMS).2]
+  · rw [Finset.not_nonempty_iff_eq_empty] at hne
+    simp [hne]
+    linarith
+
+-- Finite sum partition is produced on the original natural carrier.
+theorem error_partition_point {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) (c T : ℝ) (n : ℕ) :
+    errorCap χ x c T n =
+      (if farRegion x n then errorCap χ x c T n else 0)+
+      (if n=x then errorCap χ x c T n else 0)+
+      (if centralRegion x n then errorCap χ x c T n else 0)+
+      (if upperRegion x n then errorCap χ x c T n else 0)+
+      (if lowerRegion x n then errorCap χ x c T n else 0) := by
+  have h := region_partition hx n
+  split_ifs at h ⊢ <;> simp_all
+
+-- No change of residue coefficient or character; only remove the
+-- double-pole principal part at zero.
+def originCorrected {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (x : ℝ) (m : ℕ) (s : ℂ) : ℂ :=
+  actualIntegrand χ x s+(m:ℂ)/s^2
+
+theorem originCorrected_eq_local {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℝ) (m : ℕ)
+    (s b R : ℂ) (hs : s≠0)
+    (hF : logDeriv χ.LFunction s=(m:ℂ)/s+b+s*R) :
+    originCorrected χ x m s =
+      -(m:ℂ)*(((x:ℂ)^s-1)/s^2)-
+      b*((x:ℂ)^s/s)-R*(x:ℂ)^s := by
+  rw [originCorrected,actualIntegrand,hF]
+  field_simp [hs] <;> ring
+
+-- Exact subtraction identity after isolating the known first-order
+-- Taylor coefficient. The right side is bounded if the ordinary
+-- second-order exponential and first-order Laurent remainders are.
+theorem originCorrected_remainder {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℝ) (m : ℕ)
+    (s b R L E : ℂ) (hs : s≠0)
+    (hF : logDeriv χ.LFunction s=(m:ℂ)/s+b+s*R)
+    (hE : (x:ℂ)^s=1+L*s+s^2*E) :
+    originCorrected χ x m s-(-(b+(m:ℂ)*L))/s =
+      -(m:ℂ)*E-b*(L+s*E)-R*(x:ℂ)^s := by
+  rw [originCorrected_eq_local χ x m s b R hs hF]
+  rw [hE]
+  field_simp [hs] <;> ring
+
+#print axioms harmonic_window_log
+#print axioms integer_window_card
+#print axioms error_partition_point
+#print axioms originCorrected_remainder
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
