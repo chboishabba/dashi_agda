@@ -3,6 +3,8 @@ import GRHEPExistingAnalyticExact
 import GRHEPShiftedWidthMassExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Finset.Max
 
 /-! Johl Brown / DASHI. Original EP Lemma28 finite-height Dirichlet
 series transport. Use the actual twisted von Mangoldt L-series and
@@ -691,8 +693,8 @@ theorem harmonic_window_log (S : Finset ℕ) {u v : ℝ}
       intro k hk
       exact Finset.mem_Ico.mpr ⟨Finset.min'_le S k hk,
         Nat.lt_succ_of_le (Finset.le_max' S k hk)⟩
-    have hsum := Finset.sum_le_sum_of_subset_of_nonneg hsub
-      (fun k _ _ => by positivity : ∀ k ∈ Finset.Ico m (M+1), k∉S → 0≤1/(k:ℝ))
+    have hsum : (∑ k∈S, 1/(k:ℝ)) ≤ ∑ k∈Finset.Ico m (M+1), 1/(k:ℝ) :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun k _ _ => by positivity)
     have hblock := harmonic_block_log m (M-m) hm
     have hN : M+1-m = M-m+1 := by omega
     have hcast : (m:ℝ)+(↑(M-m):ℝ) = (M:ℝ) := by
@@ -914,6 +916,290 @@ theorem actual_rectangle_residues {q : ℕ} [NeZero q]
 #print axioms originPole_rectangle_zero
 #print axioms originCorrected_rectangle_eq
 #print axioms actual_rectangle_residues
+
+
+-- Finite source support for each of the three non-far, non-diagonal
+-- pieces. Restriction is on the same original natural cutoff.
+def regionSet (x : ℕ) (P : ℕ → Prop) [DecidablePred P] : Finset ℕ :=
+  (Finset.range (2*x)).filter P
+
+theorem not_far_support {x n : ℕ} (hx : 0<x)
+    (h : ¬farRegion x n) : n<2*x := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hn : (n:ℝ)<5*(x:ℝ)/4 := lt_of_not_ge (fun hn => h (Or.inr hn))
+  have hn' : (n:ℝ)<2*(x:ℝ) := by linarith
+  exact_mod_cast hn'
+
+theorem region_tsum_eq_finite {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) (P : ℕ → Prop) [DecidablePred P]
+    (hP : ∀ n, P n → ¬farRegion x n) (c T : ℝ) :
+    (∑' n : ℕ, if P n then errorCap χ x c T n else 0) =
+      ∑ n ∈ regionSet x P, errorCap χ x c T n := by
+  classical
+  have hz : ∀ n ∉ regionSet x P,
+      (if P n then errorCap χ x c T n else 0)=0 := by
+    intro n hn
+    have h : ¬P n := by
+      intro hp
+      apply hn
+      simp [regionSet,not_far_support hx (hP n hp),hp]
+    simp [h]
+  have H := hasSum_sum_of_ne_finset_zero hz
+  have he : (∑ n ∈ regionSet x P,
+      if P n then errorCap χ x c T n else 0) =
+      ∑ n ∈ regionSet x P, errorCap χ x c T n := by
+    apply Finset.sum_congr rfl
+    intro n hn
+    have hp : P n := (Finset.mem_filter.mp hn).2
+    simp [hp]
+  exact H.tsum_eq.trans he
+
+theorem central_finite_budget {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1≤c) :
+    (∑' n : ℕ, if centralRegion x n then errorCap χ x c T n else 0) ≤
+      (9/20*Real.sqrt x+1)*Real.log ((x:ℝ)+Real.sqrt x/4)*
+        ((x:ℝ)/((x:ℝ)-Real.sqrt x/5))^c := by
+  classical
+  let S := regionSet x (centralRegion x)
+  rw [region_tsum_eq_finite χ hx (centralRegion x) (fun n h => h.1)]
+  change (∑ n ∈ S, errorCap χ x c T n) ≤ _
+  have hmem : ∀ n∈S, centralRegion x n :=
+    fun n hn => (Finset.mem_filter.mp hn).2
+  have hs := Real.sqrt_nonneg (x:ℝ)
+  have hcard := integer_window_card S
+    (l:=(x:ℝ)-Real.sqrt x/5) (r:=(x:ℝ)+Real.sqrt x/4)
+    (by linarith) (fun n hn => ⟨(hmem n hn).2.2.1.le,(hmem n hn).2.2.2.le⟩)
+  let K := Real.log ((x:ℝ)+Real.sqrt x/4)*
+        ((x:ℝ)/((x:ℝ)-Real.sqrt x/5))^c
+  have hx1 : (1:ℝ)≤x := by exact_mod_cast hx
+  have hK : 0≤K := by
+    apply mul_nonneg (Real.log_nonneg (by linarith)) (Real.rpow_nonneg _ _)
+  calc
+    _ ≤ ∑ n ∈ S, K := Finset.sum_le_sum
+      (fun n hn => central_error_point χ hx hc (hmem n hn))
+    _ = (S.card:ℝ)*K := by simp
+    _ ≤ (9/20*Real.sqrt x+1)*K :=
+      mul_le_mul_of_nonneg_right (by linarith) hK
+    _ = _ := by dsimp [K]; ring
+
+-- Both shoulders use the same actual finite harmonic receiver,
+-- with opposite distance maps. No approximate lattice cardinality.
+private theorem shoulder_upper_harmonic (x : ℕ) (hx : 0<x) :
+    (∑ n ∈ regionSet x (upperRegion x), 1/((n:ℝ)-(x:ℝ))) ≤
+      4/Real.sqrt x+Real.log x/2 := by
+  classical
+  let S := regionSet x (upperRegion x)
+  let D := S.image (fun n => n-x)
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hx1 : (1:ℝ)≤x := by exact_mod_cast hx
+  have hs := Real.sqrt_pos.2 hxR
+  have hsq := Real.sq_sqrt hxR.le
+  have hs1 : 1≤Real.sqrt (x:ℝ) := by
+    simpa using Real.sqrt_le_sqrt hx1
+  have hsx : Real.sqrt x≤(x:ℝ) := by nlinarith
+  have hmem : ∀ n∈S, upperRegion x n :=
+    fun n hn => (Finset.mem_filter.mp hn).2
+  have hnle : ∀ n∈S, x≤n := by
+    intro n hn
+    have h := (hmem n hn).2
+    exact_mod_cast (show (x:ℝ)≤n by linarith)
+  have hD : ∀ k∈D, Real.sqrt x/4≤(k:ℝ) ∧ (k:ℝ)≤(x:ℝ)/4 := by
+    intro k hk
+    obtain ⟨n,hn,rfl⟩ := Finset.mem_image.mp hk
+    rw [Nat.cast_sub (hnle n hn)]
+    have hu := (hmem n hn).2
+    have hv : (n:ℝ)<5*(x:ℝ)/4 :=
+      lt_of_not_ge (fun h => (hmem n hn).1 (Or.inr h))
+    constructor <;> linarith
+  have H := harmonic_window_log D (show 0<Real.sqrt x/4 by positivity)
+    (show Real.sqrt x/4≤(x:ℝ)/4 by linarith) hD
+  have hinj : ∀ a∈S, ∀ d∈S, a-x=d-x → a=d := by
+    intro a ha d hd he
+    have h1 := hnle a ha
+    have h2 := hnle d hd
+    omega
+  have he : (∑ k∈D, 1/(k:ℝ)) =
+      ∑ n∈S, 1/((n:ℝ)-(x:ℝ)) := by
+    dsimp [D]
+    rw [Finset.sum_image hinj]
+    apply Finset.sum_congr rfl
+    intro n hn
+    rw [Nat.cast_sub (hnle n hn)]
+  rw [he] at H
+  have hratio : ((x:ℝ)/4)/(Real.sqrt x/4)=Real.sqrt x := by
+    field_simp [hs.ne'] <;> nlinarith
+  rw [hratio,Real.log_sqrt hxR.le] at H
+  change (∑ n∈S, 1/((n:ℝ)-(x:ℝ))) ≤ _
+  convert H using 1 <;> ring
+
+private theorem shoulder_lower_harmonic (x : ℕ) (hx : 0<x) :
+    (∑ n ∈ regionSet x (lowerRegion x), 1/((x:ℝ)-(n:ℝ))) ≤
+      5/Real.sqrt x+Real.log x/2 := by
+  classical
+  let S := regionSet x (lowerRegion x)
+  let D := S.image (fun n => x-n)
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hx1 : (1:ℝ)≤x := by exact_mod_cast hx
+  have hs := Real.sqrt_pos.2 hxR
+  have hsq := Real.sq_sqrt hxR.le
+  have hs1 : 1≤Real.sqrt (x:ℝ) := by
+    simpa using Real.sqrt_le_sqrt hx1
+  have hsx : Real.sqrt x≤(x:ℝ) := by nlinarith
+  have hmem : ∀ n∈S, lowerRegion x n :=
+    fun n hn => (Finset.mem_filter.mp hn).2
+  have hnle : ∀ n∈S, n≤x := by
+    intro n hn
+    have h := (hmem n hn).2
+    exact_mod_cast (show (n:ℝ)≤x by linarith)
+  have hD : ∀ k∈D, Real.sqrt x/5≤(k:ℝ) ∧ (k:ℝ)≤(x:ℝ)/5 := by
+    intro k hk
+    obtain ⟨n,hn,rfl⟩ := Finset.mem_image.mp hk
+    rw [Nat.cast_sub (hnle n hn)]
+    have hl := (hmem n hn).2
+    have hv : 4*(x:ℝ)/5<(n:ℝ) :=
+      lt_of_not_ge (fun h => (hmem n hn).1 (Or.inl h))
+    constructor <;> linarith
+  have H := harmonic_window_log D (show 0<Real.sqrt x/5 by positivity)
+    (show Real.sqrt x/5≤(x:ℝ)/5 by linarith) hD
+  have hinj : ∀ a∈S, ∀ d∈S, x-a=x-d → a=d := by
+    intro a ha d hd he
+    have h1 := hnle a ha
+    have h2 := hnle d hd
+    omega
+  have he : (∑ k∈D, 1/(k:ℝ)) =
+      ∑ n∈S, 1/((x:ℝ)-(n:ℝ)) := by
+    dsimp [D]
+    rw [Finset.sum_image hinj]
+    apply Finset.sum_congr rfl
+    intro n hn
+    rw [Nat.cast_sub (hnle n hn)]
+  rw [he] at H
+  have hratio : ((x:ℝ)/5)/(Real.sqrt x/5)=Real.sqrt x := by
+    field_simp [hs.ne'] <;> nlinarith
+  rw [hratio,Real.log_sqrt hxR.le] at H
+  change (∑ n∈S, 1/((x:ℝ)-(n:ℝ))) ≤ _
+  convert H using 1 <;> ring
+
+theorem upper_finite_budget {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1≤c) (hT : 0<T) :
+    (∑' n : ℕ, if upperRegion x n then errorCap χ x c T n else 0) ≤
+      ((x:ℝ)*Real.log (5*(x:ℝ)/4)/T)*(4/Real.sqrt x+Real.log x/2) := by
+  classical
+  rw [region_tsum_eq_finite χ hx (upperRegion x) (fun n h => h.1)]
+  let S := regionSet x (upperRegion x)
+  let K := (x:ℝ)*Real.log (5*(x:ℝ)/4)/T
+  have hx1 : (1:ℝ)≤x := by exact_mod_cast hx
+  have hK : 0≤K := by dsimp [K]; exact div_nonneg
+    (mul_nonneg (by positivity) (Real.log_nonneg (by linarith))) hT.le
+  change (∑ n∈S, errorCap χ x c T n) ≤ _
+  calc
+    _ ≤ ∑ n∈S, K*(1/((n:ℝ)-(x:ℝ))) := by
+      apply Finset.sum_le_sum
+      intro n hn
+      have H := upper_error_point χ hx hc hT (Finset.mem_filter.mp hn).2
+      convert H using 1 <;> dsimp [K] <;> ring
+    _ = K*(∑ n∈S, 1/((n:ℝ)-(x:ℝ))) := by rw [Finset.mul_sum]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (shoulder_upper_harmonic x hx) hK
+
+theorem lower_finite_budget {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1≤c) (hT : 0<T) :
+    (∑' n : ℕ, if lowerRegion x n then errorCap χ x c T n else 0) ≤
+      ((5/4:ℝ)^c*(x:ℝ)*Real.log (x:ℝ)/T)*(5/Real.sqrt x+Real.log x/2) := by
+  classical
+  rw [region_tsum_eq_finite χ hx (lowerRegion x) (fun n h => h.1)]
+  let S := regionSet x (lowerRegion x)
+  let K := (5/4:ℝ)^c*(x:ℝ)*Real.log (x:ℝ)/T
+  have hx1 : (1:ℝ)≤x := by exact_mod_cast hx
+  have hK : 0≤K := by
+    dsimp [K]
+    exact div_nonneg (mul_nonneg (by positivity) (Real.log_nonneg hx1)) hT.le
+  change (∑ n∈S, errorCap χ x c T n) ≤ _
+  calc
+    _ ≤ ∑ n∈S, K*(1/((x:ℝ)-(n:ℝ))) := by
+      apply Finset.sum_le_sum
+      intro n hn
+      have H := lower_error_point χ hx hc hT (Finset.mem_filter.mp hn).2
+      convert H using 1 <;> dsimp [K] <;> ring
+    _ = K*(∑ n∈S, 1/((x:ℝ)-(n:ℝ))) := by rw [Finset.mul_sum]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (shoulder_lower_harmonic x hx) hK
+
+private theorem error_indicator_summable {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1<c) (hT : 0<T)
+    (P : ℕ → Prop) [DecidablePred P] :
+    Summable (fun n : ℕ => if P n then errorCap χ x c T n else 0) := by
+  apply Summable.of_nonneg_of_le
+    (g:=errorCap χ x c T) _ _ (errorCap_summable χ hx hc hT)
+  · intro n
+    split_ifs
+    · exact errorCap_nonneg χ x (by linarith) hT n
+    · exact le_rfl
+  · intro n
+    split_ifs
+    · exact le_rfl
+    · exact errorCap_nonneg χ x (by linarith) hT n
+
+theorem error_tsum_partition {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1<c) (hT : 0<T) :
+    (∑' n, errorCap χ x c T n) =
+      (∑' n, if farRegion x n then errorCap χ x c T n else 0)+
+      errorCap χ x c T x+
+      (∑' n, if centralRegion x n then errorCap χ x c T n else 0)+
+      (∑' n, if upperRegion x n then errorCap χ x c T n else 0)+
+      (∑' n, if lowerRegion x n then errorCap χ x c T n else 0) := by
+  classical
+  let F := fun n : ℕ => if farRegion x n then errorCap χ x c T n else 0
+  let D := fun n : ℕ => if n=x then errorCap χ x c T n else 0
+  let C := fun n : ℕ => if centralRegion x n then errorCap χ x c T n else 0
+  let U := fun n : ℕ => if upperRegion x n then errorCap χ x c T n else 0
+  let L := fun n : ℕ => if lowerRegion x n then errorCap χ x c T n else 0
+  have hF : Summable F := error_indicator_summable χ hx hc hT _
+  have hD : Summable D := error_indicator_summable χ hx hc hT _
+  have hC : Summable C := error_indicator_summable χ hx hc hT _
+  have hU : Summable U := error_indicator_summable χ hx hc hT _
+  have hL : Summable L := error_indicator_summable χ hx hc hT _
+  have he : (∑' n, errorCap χ x c T n) =
+      ∑' n, F n+D n+C n+U n+L n := by
+    apply tsum_congr
+    exact error_partition_point χ hx c T
+  have hd : (∑' n,D n)=errorCap χ x c T x := by
+    have H := hasSum_sum_of_ne_finset_zero (s:={x}) (f:=D)
+      (by intro n hn; simp [D,show n≠x by simpa using hn])
+    simpa [D] using H.tsum_eq
+  rw [he,(((hF.add hD).add hC).add hU).tsum_add hL,
+    ((hF.add hD).add hC).tsum_add hU,(hF.add hD).tsum_add hC,
+    hF.tsum_add hD,hd]
+  rfl
+
+-- Whole literal Lemma28 pre-rounding budget, no regional estimate
+-- supplied as a premise. Remaining task is scalar monotonicity and
+-- directed rational rounding to the published constants.
+theorem actual_half_error_raw_budget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℕ} (hx : 2≤x) {T : ℝ} (hT : 0<T) :
+    let c := 1+1/Real.log (x:ℝ)
+    ‖actualPerron χ x c T-charPsiHalf χ x‖ ≤
+      Real.exp 1*(x:ℝ)*Real.log x/(T*Real.log (5/4))+
+      (Real.log x+1)/T+
+      (9/20*Real.sqrt x+1)*Real.log ((x:ℝ)+Real.sqrt x/4)*
+        ((x:ℝ)/((x:ℝ)-Real.sqrt x/5))^c+
+      ((x:ℝ)*Real.log (5*(x:ℝ)/4)/T)*(4/Real.sqrt x+Real.log x/2)+
+      ((5/4:ℝ)^c*(x:ℝ)*Real.log (x:ℝ)/T)*(5/Real.sqrt x+Real.log x/2) := by
+  dsimp
+  let c := 1+1/Real.log (x:ℝ)
+  have hx0 : 0<x := by omega
+  have hx1 : (1:ℝ)<x := by exact_mod_cast (show 1<x by omega)
+  have hc : 1<c := by dsimp [c]; positivity
+  have H := actual_half_error_le χ hq hp hx0 hc hT
+  rw [error_tsum_partition χ hx0 hc hT] at H
+  have hF := far_error_original_line χ hx hT
+  have hD := diagonal_error_original_line χ hx hT
+  have hC := central_finite_budget χ hx0 (T:=T) hc.le
+  have hU := upper_finite_budget χ hx0 hc.le hT
+  have hL := lower_finite_budget χ hx0 hc.le hT
+  change ‖actualPerron χ x c T-charPsiHalf χ x‖ ≤ _
+  linarith
+
+#print axioms actual_half_error_raw_budget
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
