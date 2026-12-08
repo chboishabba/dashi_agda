@@ -77,10 +77,13 @@ fromExactOne (there {xs} p) with fromExactOne p
 -- original coordinate y whenever x is selected.
 coSelectionExcluded : (x y : Bool) → mul x y ≡ false →
   x ≡ true → y ≡ true → ⊥
+coSelectionExcluded false y p () sy
+coSelectionExcluded true false p refl ()
 coSelectionExcluded true true () refl refl
 
 relativeImplication : (x y : Bool) →
   xor (mul x y) x ≡ false → x ≡ true → y ≡ true
+relativeImplication false y e ()
 relativeImplication true false () refl
 relativeImplication true true e refl = refl
 
@@ -88,3 +91,58 @@ relativeImplication true true e refl = refl
 -- packed monomial-address correspondence still require kernel lowering.
 -- These laws are the exact original-fibre and pair receiver, not a
 -- claim that arbitrary nonlinear row span is complete.
+
+
+-- Actual packed-row arithmetic receiver, over the same Boolean
+-- monomial valuation. This proves addition of two valid equations
+-- preserves validity; applying it repeatedly covers XOR row steps.
+import Data.Vec.Base as V
+
+mulXor : (a b x : Bool) → mul (xor a b) x ≡ xor (mul a x) (mul b x)
+mulXor false false false = refl
+mulXor false false true = refl
+mulXor false true false = refl
+mulXor false true true = refl
+mulXor true false false = refl
+mulXor true false true = refl
+mulXor true true false = refl
+mulXor true true true = refl
+
+xorInterchange : (a b c d : Bool) →
+  xor (xor a b) (xor c d) ≡ xor (xor a c) (xor b d)
+xorInterchange false false false false = refl
+xorInterchange false false false true = refl
+xorInterchange false false true false = refl
+xorInterchange false false true true = refl
+xorInterchange false true false false = refl
+xorInterchange false true false true = refl
+xorInterchange false true true false = refl
+xorInterchange false true true true = refl
+xorInterchange true false false false = refl
+xorInterchange true false false true = refl
+xorInterchange true false true false = refl
+xorInterchange true false true true = refl
+xorInterchange true true false false = refl
+xorInterchange true true false true = refl
+xorInterchange true true true false = refl
+xorInterchange true true true true = refl
+
+rowAdd : ∀ {n} → V.Vec Bool n → V.Vec Bool n → V.Vec Bool n
+rowAdd V.[] V.[] = V.[]
+rowAdd (a V.∷ as) (b V.∷ bs) = xor a b V.∷ rowAdd as bs
+
+evalRow : ∀ {n} → V.Vec Bool n → V.Vec Bool n → Bool
+evalRow V.[] V.[] = false
+evalRow (a V.∷ as) (x V.∷ xs) = xor (mul a x) (evalRow as xs)
+
+rowAddExact : ∀ {n} (a b v : V.Vec Bool n) →
+  evalRow (rowAdd a b) v ≡ xor (evalRow a v) (evalRow b v)
+rowAddExact V.[] V.[] V.[] = refl
+rowAddExact (a V.∷ as) (b V.∷ bs) (x V.∷ xs)
+  rewrite mulXor a b x | rowAddExact as bs xs =
+  xorInterchange (mul a x) (mul b x) (evalRow as xs) (evalRow bs xs)
+
+rowAddSound : ∀ {n} (a b v : V.Vec Bool n) →
+  evalRow a v ≡ false → evalRow b v ≡ false →
+  evalRow (rowAdd a b) v ≡ false
+rowAddSound a b v p q rewrite rowAddExact a b v | p | q = refl
