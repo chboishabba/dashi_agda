@@ -183,3 +183,93 @@ module Actual {cost : PR.PolynomialCostModel Cook.BooleanFormula}
 -- program is definitionally the original standard rule table after programExact.
 -- Native finite digit enumeration, ordered fraction compiler and physical
 -- same-target machine clock remain separate from this numeric run theorem.
+
+
+
+------------------------------------------------------------------------
+-- Same-table monotone sweep: original StandardExactRun, not a replacement
+-- cost model. Blaze #1560 ancestor drain / generation receipt inspiration.
+-- Johl Brown / DASHI, ChatGPT assisted. Classical run-length tape traversal.
+-- A word of admitted rows can be reopened at any prefix by this lemma.
+------------------------------------------------------------------------
+
+module Sweep {State Symbol : Set}
+    (machine : S.StandardSingleTapeMachine State Symbol) where
+
+  appendWord : List Symbol → List Symbol → List Symbol
+  appendWord [] ys = ys
+  appendWord (x ∷ xs) ys = x ∷ appendWord xs ys
+
+  wordLength : List Symbol → Nat
+  wordLength [] = zero
+  wordLength (_ ∷ xs) = suc (wordLength xs)
+
+  reverseWritten : (Symbol → Symbol) → List Symbol → List Symbol → List Symbol
+  reverseWritten f [] acc = acc
+  reverseWritten f (x ∷ xs) acc = reverseWritten f xs (f x ∷ acc)
+
+  data Admitted (q : State) (f : Symbol → Symbol)
+      (d : L.Direction) : List Symbol → Set where
+    sweepNil : Admitted q f d []
+    sweepCons : ∀ {x xs} →
+      S.transition machine q x ≡ just (S.standard-transition q (f x) d) →
+      Admitted q f d xs → Admitted q f d (x ∷ xs)
+
+  startRight : State → List Symbol → List Symbol → Symbol → List Symbol →
+    S.StandardConfiguration machine
+  startRight q ls [] stop rs = S.standard-configuration ls q stop rs
+  startRight q ls (x ∷ xs) stop rs =
+    S.standard-configuration ls q x (appendWord xs (stop ∷ rs))
+
+  startLeft : State → List Symbol → List Symbol → Symbol → List Symbol →
+    S.StandardConfiguration machine
+  startLeft q rs [] stop ls = S.standard-configuration ls q stop rs
+  startLeft q rs (x ∷ xs) stop ls =
+    S.standard-configuration (appendWord xs (stop ∷ ls)) q x rs
+
+  stepRight : ∀ {q f x xs} (ls : List Symbol) (stop : Symbol)
+      (rs : List Symbol) →
+    S.transition machine q x ≡
+      just (S.standard-transition q (f x) L.moveRight) →
+    S.standardNext machine (startRight q ls (x ∷ xs) stop rs) ≡
+      just (startRight q (f x ∷ ls) xs stop rs)
+  stepRight {xs = []} ls stop rs edge rewrite edge = refl
+  stepRight {xs = y ∷ ys} ls stop rs edge rewrite edge = refl
+
+  stepLeft : ∀ {q f x xs} (rs : List Symbol) (stop : Symbol)
+      (ls : List Symbol) →
+    S.transition machine q x ≡
+      just (S.standard-transition q (f x) L.moveLeft) →
+    S.standardNext machine (startLeft q rs (x ∷ xs) stop ls) ≡
+      just (startLeft q (f x ∷ rs) xs stop ls)
+  stepLeft {xs = []} rs stop ls edge rewrite edge = refl
+  stepLeft {xs = y ∷ ys} rs stop ls edge rewrite edge = refl
+
+  rightRun : ∀ {q f xs} (ls : List Symbol) (stop : Symbol)
+      (rs : List Symbol) →
+    Admitted q f L.moveRight xs →
+    R.StandardExactRun machine (wordLength xs)
+      (startRight q ls xs stop rs)
+      (S.standard-configuration (reverseWritten f xs ls) q stop rs)
+  rightRun ls stop rs sweepNil = R.standardRunDone
+  rightRun {f = f} {xs = x ∷ xs} ls stop rs (sweepCons edge rest) =
+    R.standardRunStep (stepRight ls stop rs edge)
+      (rightRun (f x ∷ ls) stop rs rest)
+
+  leftRun : ∀ {q f xs} (rs : List Symbol) (stop : Symbol)
+      (ls : List Symbol) →
+    Admitted q f L.moveLeft xs →
+    R.StandardExactRun machine (wordLength xs)
+      (startLeft q rs xs stop ls)
+      (S.standard-configuration ls q stop (reverseWritten f xs rs))
+  leftRun rs stop ls sweepNil = R.standardRunDone
+  leftRun {f = f} {xs = x ∷ xs} rs stop ls (sweepCons edge rest) =
+    R.standardRunStep (stepLeft rs stop ls edge)
+      (leftRun (f x ∷ rs) stop ls rest)
+
+  -- Prefix reopening needs no invented transition at the stopping cell.
+  prefixRows : ∀ {q f d xs ys} →
+    Admitted q f d (appendWord xs ys) → Admitted q f d xs
+  prefixRows {xs = []} rows = sweepNil
+  prefixRows {xs = x ∷ xs} (sweepCons edge rest) =
+    sweepCons edge (prefixRows {xs = xs} rest)
