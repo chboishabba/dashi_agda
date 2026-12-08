@@ -11,6 +11,7 @@ open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; _/_)
 open import Data.Integer.Base using (+_)
 open import Data.Product using (_×_; _,_)
 open import Data.Empty using (⊥)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
 import Data.Rational.Tactic.RingSolver as R
 import DASHI.Biology.EisensteinNineRingInterferenceExact as E
 import DASHI.Mathematics.CrossPollination.DirectionalMultisignResidualExact as D
@@ -150,3 +151,37 @@ unitCollisionNorm = refl
 
 unitCollisionDistinct : P.anti E.one ≡ P.anti E.omega → ⊥
 unitCollisionDistinct ()
+
+-- The original finite antipodal-five theorem extends to the whole
+-- rational phase plane. Unordering the two observations loses exactly
+-- the central sign, not the continuous Hopf fibre.
+antiTwice : ∀ x → P.anti (P.anti x) ≡ x
+antiTwice (E.eisenstein a b) = D.ext (R.solve-∀ a) (R.solve-∀ b)
+
+swap : Probes → Probes
+swap (a , b) = b , a
+
+probeSwap : ∀ x → probe (P.anti x) ≡ swap (probe x)
+probeSwap x rewrite antiTwice x = refl
+
+probeInjective : ∀ x y → probe x ≡ probe y → x ≡ y
+probeInjective x y e =
+  trans (sym (decodeProbe x)) (trans (cong decode e) (decodeProbe y))
+
+Unordered : E.Eisenstein → E.Eisenstein → Set
+Unordered x y = (probe x ≡ probe y) ⊎ (swap (probe x) ≡ probe y)
+
+unorderedToSign : ∀ x y → Unordered x y → (x ≡ y) ⊎ (P.anti x ≡ y)
+unorderedToSign x y (inj₁ e) = inj₁ (probeInjective x y e)
+unorderedToSign x y (inj₂ e) =
+  inj₂ (probeInjective (P.anti x) y (trans (probeSwap x) e))
+
+signToUnordered : ∀ x y → (x ≡ y) ⊎ (P.anti x ≡ y) → Unordered x y
+signToUnordered x y (inj₁ e) = inj₁ (cong probe e)
+signToUnordered x y (inj₂ e) = inj₂ (trans (sym (probeSwap x)) (cong probe e))
+
+-- Explicit same sign action on a selected spinor; no sign/rotation
+-- identification inferred from a cardinality alone.
+antiAction : ∀ a u → E.multiply a (P.anti u) ≡ P.anti (E.multiply a u)
+antiAction (E.eisenstein a b) (E.eisenstein c d) =
+  D.ext (R.solve-∀ a b c d) (R.solve-∀ a b c d)
