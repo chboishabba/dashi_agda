@@ -220,3 +220,44 @@ Equivalently the integrated SINGLE PLAQUETTE excess must be at most 1/(8 h N_sp)
 For integer n>=4, consider the strictly positive PSD finite matrix K0=[[1,n^-4],[n^-4,n^-2]], T=n. The diagonal congruence D K0 D with D=diag(1,n) is K1=[[1,n^-3],[n^-3,1]], a literal one-site positive spatial multiplier comparator, not a Wilson model. At K0 the smaller eigenvalue <=n^-2 and larger >=1, so normalized purity defect <=2 n^(-2n)->0. At K1 the ratio of eigenvalues is (1-n^-3)/(1+n^-3), whose n-th power tends to one; the defect tends to 1/2. Thus strict positivity, complete finite-dimensional signed gluing, and even an extremely small starting defect are not sufficient without a genuine bound on the signed excess along the path. This comparator does not assert failure for Wilson. Local exact Fraction checks verify literal trace derivatives, odd weighting, covariance/variance identities and the finite negative control.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s python /tmp/ym-swap-flow/check_ym_signed_purity_flow.py: 1734 exact Fraction assertions PASS; git blob b6ead5ed8e3d49ae49b441264e5ea650237c70b1 matched committed checker a3b055cfb5e20ae4e1f3435830b84614941c6a81. No continuous Wilson integration, actual bound (v4.W5), independent analytical acceptance, Agda/Lean kernel, CI, master mutation or merge. Both Clay flags false. Sole P0 remains complete signed physical decay.
+
+
+## 8 December 2026 — relax the actual integrated purity payment by fractional physical-volume ascent
+
+Entry #1557 e2a790c8, #1567 ab54d65a, #1536 884f78d4, #1444 4091fb4d, #1291 e637a9a2. Preserve concurrent v4.W3–W5 actual relative signed defect flow, strong-electric anchor and normalized odd-weighted score. No new independent terminal, no replacement for the actual coherent suppression. Johl Brown/DASHI, ChatGPT-assisted. Direct quantitative corollary of Bhattacharjee, Bhattacharya, Lockwood, Romanov, Sessford and Roy, *Proof of the Yang–Mills Mass Gap from a Finite-Volume Bound*, v4, doi:10.20944/preprints202611.1282.v4, uploaded 8 December 2026; actual Lemmas 34–35, Corollary 7 (printed p.81, PDF p.82), Theorems 12–15 and 43. Standard positive trace power inequalities and rational arithmetic retain attribution; Wilson/Lüscher/Bałaban and separate donor/reviewer/JMD/meta-introspector provenance preserved. This is a downstream numerical relaxation of the SAME physical crossing calculation, not a nonperturbative bound on it.
+
+### A. The full signed swap can start sixteen times larger
+
+For the positive symmetric torus system of v4 and our exact original K, let D(T)=Tr[(K/lambda0)^T]-1 on the spatial cube of side 2T, X(T)=log(1+D(T)), and delta(T)=1-exp(-psi_T) the actual integrated swap deficit v4.W1. With normalized eigenvalue weights p_i at the shorter torus, p_0=1/(1+D), and
+    1-delta=sum p_i²<=p_0,   delta>=2p_0(1-p_0)=2D/(1+D)².
+If delta<=1/256, then p_0>=255/256 and D<=1/255<1. On [0,1] the function 2D/(1+D)² is increasing, and its value at D=1/500 is 1000/251001>1/256. Consequently D<=1/500. No assumed simple vacuum is needed for these finite inequalities; p_0 refers to one largest weight.
+
+Use the actual v4 Corollary 7, valid for integer T' >= T >=3 at the SAME bare coupling, with k=T'/T:
+    D(T') <= [(1+D(T))^((2k-1)^3)-1]^k.
+This follows by the sharper spatial elongation factor (2k-1)^3 of Lemma 34, then the positive excited trace power inequality. Unlike the dyadic step, the factor tends to one as k tends to one. No RG coupling extrapolation or replacing the averaged action with a Wilson ansatz.
+
+For T>=1000 choose T'=floor(5T/4), so 1249/1000<=k<=5/4. For 0<=D<=d0=1/500 put A=27/8, L=A/(1-A d0)=13500/3973>1. By log(1+D)<=D and exp(u)-1<=u/(1-u) for 0<=u<1,
+    (1+D)^((2k-1)^3)-1 <= L D,
+    D(T') <= L^(5/4) D(T)^(1249/1000).
+The last step uses L>1, D<1 and the two separate bounds on k. For D=0 the inequality holds by continuity. Exact rational comparison L^1250 d0^249 < (99/100)^1000 proves this is strictly contractive on the whole starting interval, keeping D<=d0 at every step. No finite precision exponent test is needed.
+
+### B. Seventeen steps with exact outward arithmetic
+
+Iterate T_(i+1)=floor(5T_i/4), i=0,...,16. The following successive upper bounds on D(T_i), in units of 10^-9, are certified by integer powers:
+    2000000, 1963386, 1918595, 1864083, 1798168, 1719104,
+    1625218, 1515123, 1388029, 1244156, 1085220, 914915,
+    739237, 566409, 406143, 268077, 159557, 83457.
+If adjacent integers are x,y and M=10^9, verify
+    L_num^1250 x^1249 <= L_den^1250 M^249 y^1000.
+This is exactly the required power comparison after clearing denominators. Hence
+    X(T_17)<=D(T_17)<=83457/10^9<1/8192,
+    T_17<45 T_0.
+The v4 Theorem 12 pressure threshold now holds on the enlarged datum, with all channels retained. In particular if the ACTUAL original delta(T_0)<=1/256 on the selected tuning for sufficiently large meshes, T_0>=1000, a T_0<=t0, then the same v4 downstream theorem gives under its source/limit hypotheses a physical gap at least log(63/32)/(45 t0). The fractional ascent operates at fixed cutoff and fixed bare coupling, with the physical volume increased by a uniformly bounded factor; mesh-first, period-next quantifiers are preserved. This is not the strong-coupling pressure ladder (which changes coupling). The finite T>=1000 condition is automatic for a fixed positive initial physical extent as a->0. If the datum occurs at smaller T, retain the earlier criterion or establish an appropriate extension; no assertion for that case here.
+
+Thus the direct v4.W1 sufficient initial integrated signed swap budget improves from 1/4098 to 1/256, a factor 4098/256>16. The earlier Hellinger sufficient budget 1/8196 becomes 1/512 using delta<=2 E h². The earlier KL and chi-square sufficient thresholds 1/8194 can also be replaced by 1/512, since delta<=psi<=2 I<=2 chi². The exact relative signed flow v4.W5 can correspondingly replace the factor 4098 inside the logarithm by 256. None of these majorants is required independently. This trades a larger initial allowed defect for a weaker guaranteed gap lower bound; it does not improve the actual Wilson estimate or prove any of these thresholds along the tuning.
+
+### C. Controlling status
+
+The actual physical-scale integrated swap now only needs the relaxed sufficient bound delta<=1/256 (or any successful direct marked-decay route). Do not return to uniform worst-case full-slice diameter or individual absolute character charges. The normalized odd score from concurrent v4.W3–W5 remains the actual source-facing interaction and the integral is unpaid. In particular relaxing a constant cannot pay a diverging cutoff-dependent score error. The signed P.410 guarded initial/forcing sum remains the user's controlling sufficient target; direct P.408 common gap via v4 does not imply that stronger scale-wise absolute sum. Both Clay flags remain false.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_fractional_purity_ascent.py: 2059 exact assertions PASS, executed git blob 810ae5ec1a07351dfcea3fc8a35ac6ee00d9f886. These check only rational threshold arithmetic, integer rounding examples and outward power enclosures, not continuous Wilson integration, source/limit matching, independent analytic acceptance or Agda/Lean kernel. No CI/master mutation/merge.
