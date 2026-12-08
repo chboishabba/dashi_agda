@@ -49,7 +49,7 @@ fromTo (a , b) =
        RP.≃-refl a b s)
     (RP.≃-trans
       (RP.+-cong RP.≃-refl
-        (RP.*-cong RP.≃-refl (RP.+-cong sSquare RP.≃-refl)))
+        (RP.*-cong RP.≃-refl (RP.+-cong sSquare (RP.-‿cong RP.≃-refl))))
       (let open RP.ℝ-Solver in
        solve 2 (λ u v → u ⊕ ((Κ (+ 1 / 6) ⊗ v) ⊗
          (Κ (+ 3 / 1) ⊖ Κ (+ 3 / 1))) ⊜ u)
