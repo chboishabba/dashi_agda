@@ -487,3 +487,62 @@ transport recovered, general primitive higher-root analytic
 identification and actual Bishop coefficient/twiddle integration
 remain. No native GPU/CI, Agda/Lean or merge. Full Hilbert
 completion and formal kernel acceptance unchanged.
+
+
+## AG. Actual Bishop higher-root phase, period iff and sparse constant-write receiver
+
+Starting #1580 cd070240, #1582 8ad81645, #1579 a1abcdfd,
+#1576 723c632e, dashiCORE #5 230fbad5 (all reported mergeable).
+Original Machin, Bishop/Bridges, Murray/Csimma, classical
+cyclotomic and Fourier prior art retained; JMD/DASHI weld.
+
+986379f1 E8BishopHigherRootPhaseExact: actual selected
+Machin pi, angle_0=2*pi, angle_(r+1)=angle_r/3, actual
+E8BishopSpectralPhaseExact.phase. Cube reduces one level
+by original phaseAdd, period 3^r by powerMul and induction,
+last third is original selected omega by actual omegaPhase,
+nontriviality from original positive-before-pi sine, unit
+norm from original phaseUnit. 43551c81 proves positive
+block lengths; 05e51299 adds full witnessed period iff
+without least-order search: if zeta_(r+1)^k=1, raise to
+3^r and commute powers to get omega^k=1. Reduce k mod 3
+using original powerAdd and omega^3=1; residues 1 and 2
+contradict omegaNotOne and omegaSquareNotOne. Divide k
+by three, use cube and recursively get k=q*3^(r+1).
+Converse follows from order. No external primitive-root
+premise. General finite geometric sum/character
+orthogonality lowering remains distinct.
+a50bd3a3 -> 0c00ca20 E8BishopHigherRootBlockEvaluationExact:
+actual original Bishop complex Horner evaluation of the
+original Eisenstein blocks, pushRead and shiftEval, iterated
+carry and actualReceived at positive 3^r block length.
+Uses S.embedCyclotomicMul and the actual selected root,
+not another analytic scalar or DFT. 71062217 proof root.
+Proof bodies source-written, no kernel receipt.
+
+Native dashiCORE #5 2e2fb926 -> ef87b681 adds exact
+Ring.add_monomial, at most two checked coefficient writes
+with atomic refusal, used in both original dense-plan
+selected_sparse and allocation-free selected_sparse_depth.
+A sparse character now costs O(n) digit operations and
+O(1) coefficient updates per admitted support cell,
+after O(81*n) precomputation (fixed 8-dimensional integer
+matrix costs suppressed), plus output/codec O(phi(order)).
+No per-cell degree-sized scalar shift or monomial temporary.
+No acquisition of unknown support and no GPU claim.
+
+Independent local check_e8_analytic_phase_carry.py 94a17dfc
+uses alternating rational Machin bounds and prior
+rotation_sample Taylor enclosure, epsilon 2^-40. All 358
+nontrivial roots separated from 1 by certified lower
+distance >2/order, five cube/selected-carry controls,
+1092 analytic carry enclosure controls (three coefficient
+vectors per order, every shift), 364 direct monomial
+comparisons with 485 writes and atomic overflow refusal.
+Elapsed 4.77 s timeout 90; script blob
+3902f06641a5b309b48f95850629748e74c32e02; previous
+higher-root regression replayed successfully. These are
+independent rational enclosures, not execution of the
+Bishop source or native Rust. No Agda/Lean/Cargo/GPU/CI or
+merge. Formal orthogonality and full continuous/global
+higher-root Fourier transport still need acceptance.
