@@ -1684,6 +1684,8 @@ record GoAttackRule {Point : Set} (Adj : Point → Point → Set)
     ownerNotEmpty : owner ≡ emptyCell → ⊥
     ownerNotInvader : owner ≡ invader → ⊥
     hitWasEmpty : before hit ≡ emptyCell
+    hitPlaced : placed hit ≡ invader
+    invaderNotEmpty : invader ≡ emptyCell → ⊥
     onePlacement : (q : Point) → (q ≡ hit) ⊎ (placed q ≡ before q)
     Removed : Point → Set
     removedOwner : ∀ {q} → Removed q → placed q ≡ owner
@@ -1817,7 +1819,7 @@ goRegionResidualStep : ∀ {Point : Set} {Adj : Point → Point → Set}
     GoPointIn q region ⊎ Retained q) →
   (Σ Point (λ q → GoPointIn q region × (before q ≡ emptyCell))) →
   Σ Point (λ q → GoPointIn q region × (after q ≡ emptyCell))
-goRegionResidualStep {Adj = Adj} {owner} {invader} {before} {placed} {after} {hit}
+goRegionResidualStep {Adj = Adj} {owner = owner} {invader = invader} {before = before} {placed = placed} {after = after} {hit = hit}
   rule Retained region pairs closed (old , member , empty)
   with goFindRegionEmpty after region
 ... | inj₁ witness = witness
@@ -1845,3 +1847,162 @@ goRegionResidualStep {Adj = Adj} {owner} {invader} {before} {placed} {after} {hi
     impossible (inj₂ same) with removalSplit rule old
     ... | inj₁ removed = noEmpty old member (removedEmpty rule removed)
     ... | inj₂ unchangedCell = noEmpty old member (trans unchangedCell (trans same empty))
+
+
+-- The geometry certificate is fixed; residual empty witnesses change.
+-- Every retained point can reach a neighbour of EVERY point in each
+-- of its two disjoint vital regions using only retained owner support.
+record GoFixedVitalPair {Point Region : Set}
+  (Adj : Point → Point → Set) (Retained : Point → Set)
+  (cells : Region → List Point) (root : Point) : Set where
+  constructor goFixedVitalPair
+  field
+    leftRegion rightRegion : Region
+    separate : ∀ q → GoPointIn q (cells leftRegion) →
+      GoPointIn q (cells rightRegion) → ⊥
+    leftVital : ∀ q → GoPointIn q (cells leftRegion) →
+      Σ Point (λ p → GoReach (goColourEdge Adj Retained) root p × Adj p q)
+    rightVital : ∀ q → GoPointIn q (cells rightRegion) →
+      Σ Point (λ p → GoReach (goColourEdge Adj Retained) root p × Adj p q)
+
+open GoFixedVitalPair
+
+record GoLifeResidual {Point Region : Set}
+  (owner : GoCell) (Retained : Point → Set)
+  (cells : Region → List Point) (board : Point → GoCell) : Set where
+  constructor goLifeResidual
+  field
+    retainedOwner : ∀ p → Retained p → board p ≡ owner
+    regionEmpty : ∀ r → Σ Point (λ p → GoPointIn p (cells r) × (board p ≡ emptyCell))
+
+open GoLifeResidual
+
+goMapRetainedPath : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {Retained : Point → Set} {owner : GoCell} {board : Point → GoCell}
+  {root target : Point} →
+  (∀ p → Retained p → board p ≡ owner) →
+  GoReach (goColourEdge Adj Retained) root target →
+  GoReach (goColourEdge Adj (λ p → board p ≡ owner)) root target
+goMapRetainedPath keep goHere = goHere
+goMapRetainedPath keep (goExtend {q = q} path (edge , member)) =
+  goExtend (goMapRetainedPath keep path) (edge , keep q member)
+
+goBuildResidualLiberties : ∀ {Point Region : Set}
+  {Adj : Point → Point → Set} {Retained : Point → Set}
+  {cells : Region → List Point} {owner : GoCell} {board : Point → GoCell}
+  {root : Point} →
+  GoLifeResidual owner Retained cells board → Retained root →
+  GoFixedVitalPair Adj Retained cells root →
+  GoTwoResidualLiberties Adj owner board root
+goBuildResidualLiberties {cells = cells} {root = root} state rootMember pair
+  with regionEmpty state (leftRegion pair) | regionEmpty state (rightRegion pair)
+... | a₀ , ma , ea | b₀ , mb , eb
+  with leftVital pair a₀ ma | rightVital pair b₀ mb
+...   | pa₀ , la , aa | pb₀ , lb , ab =
+  record
+    { rootOwner = retainedOwner state root rootMember
+    ; a = a₀ ; b = b₀ ; pa = pa₀ ; pb = pb₀
+    ; distinctLiberties = λ eq → separate pair b₀
+        (subst (λ q → GoPointIn q (cells (leftRegion pair))) eq ma) mb
+    ; aEmpty = ea ; bEmpty = eb
+    ; pathA = goMapRetainedPath (retainedOwner state) la
+    ; pathB = goMapRetainedPath (retainedOwner state) lb
+    ; edgeA = aa ; edgeB = ab }
+
+-- Actual first-event induction: both halves of the residual are
+-- reconstructed from the fixed certificate after every attack.
+goLifeAttackStep : ∀ {Point Region : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit}
+  (rule : GoAttackRule Adj owner invader before placed after hit)
+  (Retained : Point → Set) (cells : Region → List Point) →
+  (∀ q → Retained q → GoFixedVitalPair Adj Retained cells q) →
+  (∀ r {p q} → GoPointIn p (cells r) → Adj p q →
+    GoPointIn q (cells r) ⊎ Retained q) →
+  GoLifeResidual owner Retained cells before →
+  GoLifeResidual owner Retained cells after
+goLifeAttackStep {Adj = Adj} {owner = owner} {before = before} rule Retained cells pairs closed state =
+  goLifeResidual
+    (λ q member → goTwoLibertiesRetainStone rule (liberties q member))
+    (λ r → goRegionResidualStep rule Retained (cells r) liberties
+      (closed r) (regionEmpty state r))
+  where
+    liberties : ∀ q → Retained q → GoTwoResidualLiberties Adj owner before q
+    liberties q member = goBuildResidualLiberties state member (pairs q member)
+
+data GoPassDefenseRun {Point : Set} (Adj : Point → Point → Set)
+  (owner invader : GoCell) : (Point → GoCell) → (Point → GoCell) → Set where
+  goDefenseDone : ∀ {board} → GoPassDefenseRun Adj owner invader board board
+  goDefensePass : ∀ {board final} →
+    GoPassDefenseRun Adj owner invader board final →
+    GoPassDefenseRun Adj owner invader board final
+  goDefenseAttack : ∀ {before placed after final hit} →
+    GoAttackRule Adj owner invader before placed after hit →
+    GoPassDefenseRun Adj owner invader after final →
+    GoPassDefenseRun Adj owner invader before final
+
+goLifePassDefense : ∀ {Point Region : Set} {Adj : Point → Point → Set}
+  {owner invader before final}
+  (Retained : Point → Set) (cells : Region → List Point) →
+  (∀ q → Retained q → GoFixedVitalPair Adj Retained cells q) →
+  (∀ r {p q} → GoPointIn p (cells r) → Adj p q →
+    GoPointIn q (cells r) ⊎ Retained q) →
+  GoPassDefenseRun Adj owner invader before final →
+  GoLifeResidual owner Retained cells before →
+  GoLifeResidual owner Retained cells final
+goLifePassDefense Retained cells pairs closed goDefenseDone state = state
+goLifePassDefense Retained cells pairs closed (goDefensePass tail) state =
+  goLifePassDefense Retained cells pairs closed tail state
+goLifePassDefense Retained cells pairs closed (goDefenseAttack rule tail) state =
+  goLifePassDefense Retained cells pairs closed tail
+    (goLifeAttackStep rule Retained cells pairs closed state)
+
+-- Attacker-only occupancy monotonicity on originally empty points.
+goPlacedInvaderRetained : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  (q : Point) → placed q ≡ invader → after q ≡ invader
+goPlacedInvaderRetained rule q colour with removalSplit rule q
+... | inj₁ removed = ⊥-elim (ownerNotInvader rule (trans (sym (removedOwner rule removed)) colour))
+... | inj₂ same = trans same colour
+
+goInvaderBeforeRetained : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  (q : Point) → before q ≡ invader → after q ≡ invader
+goInvaderBeforeRetained {before = before} rule q colour with onePlacement rule q
+... | inj₁ eq = ⊥-elim (invaderNotEmpty rule
+  (trans (sym colour) (trans (cong before eq) (hitWasEmpty rule))))
+... | inj₂ same = goPlacedInvaderRetained rule q (trans same colour)
+
+goEmptyOrInvaderStep : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  (q : Point) → (before q ≡ emptyCell) ⊎ (before q ≡ invader) →
+  (after q ≡ emptyCell) ⊎ (after q ≡ invader)
+goEmptyOrInvaderStep rule q (inj₂ colour) = inj₂ (goInvaderBeforeRetained rule q colour)
+goEmptyOrInvaderStep {placed = placed} rule q (inj₁ empty) with onePlacement rule q
+... | inj₁ eq = inj₂ (goPlacedInvaderRetained rule q (trans (cong placed eq) (hitPlaced rule)))
+... | inj₂ same with removalSplit rule q
+...   | inj₁ removed = inj₁ (removedEmpty rule removed)
+...   | inj₂ unchangedCell = inj₁ (trans unchangedCell (trans same empty))
+
+-- At actual first removal every marked original liberty adjacent to
+-- the still-intact chain is occupied by the attacker after the move.
+goFirstRemovalFillsLiberty : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader before placed after hit root p q}
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  Removed rule root →
+  GoReach (goColourEdge Adj (λ x → before x ≡ owner)) root p →
+  Adj p q → (before q ≡ emptyCell) ⊎ (before q ≡ invader) →
+  after q ≡ invader
+goFirstRemovalFillsLiberty {placed = placed} {q = q} rule removed path edge occupancy
+  with goEmptyOrInvaderStep rule q occupancy
+... | inj₂ colour = colour
+... | inj₁ afterEmpty with onePlacement rule q
+...   | inj₁ eq = ⊥-elim (invaderNotEmpty rule
+      (trans (sym (goPlacedInvaderRetained rule q
+        (trans (cong placed eq) (hitPlaced rule)))) afterEmpty))
+...   | inj₂ same with occupancy
+...     | inj₂ colour = goPlacedInvaderRetained rule q (trans same colour)
+...     | inj₁ empty = ⊥-elim (removedNoLiberty rule
+          (goRemovedAlongOldPath rule removed path) edge (trans same empty))
