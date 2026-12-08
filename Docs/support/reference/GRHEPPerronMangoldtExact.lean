@@ -1,6 +1,7 @@
 import GRHEPPerronKernelExact
 import GRHEPExistingAnalyticExact
 import GRHEPShiftedWidthMassExact
+import GRHEPScalarIntervalExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Algebra.BigOperators.Intervals
@@ -1200,6 +1201,172 @@ theorem actual_half_error_raw_budget {q : ℕ} [NeZero q]
   linarith
 
 #print axioms actual_half_error_raw_budget
+
+
+-- Integer EP cutoff: the narrow central window is empty up to 16.
+-- Above 16 its cardinality and base ratio admit simpler uniform
+-- rational majorants than the original real-cutoff endpoint C(2).
+theorem central_empty_small {x n : ℕ} (hx : x≤16) :
+    ¬centralRegion x n := by
+  intro h
+  have hxR : (x:ℝ)≤16 := by exact_mod_cast hx
+  have hs : Real.sqrt (x:ℝ)≤4 := by
+    have H := Real.sqrt_le_sqrt hxR
+    norm_num at H ⊢
+    exact H
+  rcases lt_or_gt_of_ne h.2.1 with hn | hn
+  · have hi : (n:ℝ)+1≤(x:ℝ) := by exact_mod_cast (show n+1≤x by omega)
+    linarith [h.2.2.1]
+  · have hi : (x:ℝ)+1≤(n:ℝ) := by exact_mod_cast (show x+1≤n by omega)
+    linarith [h.2.2.2]
+
+open Dashi.GRHEPScalarIntervalExact
+
+private theorem ep_round_exp_l2lo : IB (Real.exp 0.69314718) 1.9999999988 1.9999999989 := by
+  apply exp_point32 (p:=1.02189714863623522463) (q:=1.02189714863623522464)
+  all_goals norm_num [expSum16,expErr16,Finset.sum_range_succ,Nat.factorial]
+
+private theorem ep_round_exp_l2hi : IB (Real.exp 0.69314719) 2.0000000188 2.0000000189 := by
+  apply exp_point32 (p:=1.02189714895557808363) (q:=1.02189714895557808364)
+  all_goals norm_num [expSum16,expErr16,Finset.sum_range_succ,Nat.factorial]
+
+private theorem ep_round_exp_dlo : IB (Real.exp 0.22314355) 1.2499999983 1.2499999984 := by
+  apply exp_point32 (p:=1.00699760555932903156) (q:=1.00699760555932903157)
+  all_goals norm_num [expSum16,expErr16,Finset.sum_range_succ,Nat.factorial]
+
+private theorem ep_round_exp_dhi : IB (Real.exp 0.22314356) 1.2500000108 1.2500000109 := by
+  apply exp_point32 (p:=1.00699760587401578334) (q:=1.00699760587401578335)
+  all_goals norm_num [expSum16,expErr16,Finset.sum_range_succ,Nat.factorial]
+
+private theorem ep_round_exp_A : IB (Real.exp 0.54508) 1.7247463565 1.7247463566 := by
+  apply exp_point32 (p:=1.01717965155917178852) (q:=1.01717965155917178853)
+  all_goals norm_num [expSum16,expErr16,Finset.sum_range_succ,Nat.factorial]
+
+private theorem ep_round_exp_one : IB (Real.exp 1) 2.7182818284 2.7182818285 := by
+  apply exp_point32 (p:=1.03174340749910267093) (q:=1.03174340749910267094)
+  all_goals norm_num [expSum16,expErr16,Finset.sum_range_succ,Nat.factorial]
+
+theorem ep_round_log_two : IB (Real.log 2) 0.69314718 0.69314719 := by
+  apply ib_log (ib_point (2:ℝ)) (by norm_num)
+  · exact ep_round_exp_l2lo.2.trans (by norm_num)
+  · exact (by norm_num : (2:ℝ)≤2.0000000188).trans ep_round_exp_l2hi.1
+
+theorem ep_round_log_five_four : IB (Real.log (5/4)) 0.22314355 0.22314356 := by
+  apply ib_log (ib_point (5/4:ℝ)) (by norm_num)
+  · exact ep_round_exp_dlo.2.trans (by norm_num)
+  · exact (by norm_num : (5/4:ℝ)≤1.2500000108).trans ep_round_exp_dhi.1
+
+theorem ep_round_A {x : ℕ} (hx : 2≤x) :
+    (5/4:ℝ)^(1+1/Real.log (x:ℝ))≤1.7248 := by
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hL : 0.69314718≤Real.log (x:ℝ) :=
+    ep_round_log_two.1.trans (Real.log_le_log (by norm_num) hxR)
+  have hL0 : 0<Real.log (x:ℝ) := by linarith
+  have hc : 1+1/Real.log (x:ℝ)≤1+1/(0.69314718:ℝ) := by
+    have h := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤1)
+      (by norm_num : (0:ℝ)<0.69314718) hL
+    linarith
+  have hd0 : 0≤Real.log (5/4:ℝ) := by linarith [ep_round_log_five_four.1]
+  have h := mul_le_mul ep_round_log_five_four.2 hc
+    (by positivity : 0≤1+1/Real.log (x:ℝ)) (by norm_num : (0:ℝ)≤0.22314356)
+  have h' : Real.log (5/4:ℝ)*(1+1/Real.log (x:ℝ))≤0.54508 :=
+    h.trans (by norm_num)
+  rw [Real.rpow_def_of_pos (by norm_num : (0:ℝ)<5/4)]
+  exact (Real.exp_le_exp.mpr h').trans (ep_round_exp_A.2.trans (by norm_num))
+
+theorem ep_round_far_coeff :
+    Real.exp 1/Real.log (5/4)+Real.log (5/4)/2≤12.294 := by
+  have hd : 0<Real.log (5/4:ℝ) := by linarith [ep_round_log_five_four.1]
+  have h1 : Real.exp 1/Real.log (5/4)≤2.718282/0.22314355 := by
+    calc
+      _ ≤ 2.718282/Real.log (5/4) :=
+        div_le_div_of_nonneg_right (ep_round_exp_one.2.trans (by norm_num)) hd.le
+      _ ≤ _ := div_le_div_of_nonneg_left (by norm_num)
+        (by norm_num) ep_round_log_five_four.1
+  have h2 := ep_round_log_five_four.2
+  norm_num at h1 ⊢
+  linarith
+
+theorem ep_round_central_integer {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 2≤x) (T : ℝ) :
+    (∑' n : ℕ, if centralRegion x n then
+      errorCap χ x (1+1/Real.log x) T n else 0) ≤
+      (4/5:ℝ)*Real.sqrt x*Real.log x := by
+  classical
+  have hx0 : 0<x := by omega
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hL : 0<Real.log (x:ℝ) := Real.log_pos (by linarith)
+  by_cases hxsmall : x≤16
+  · simp only [central_empty_small hxsmall,if_false,tsum_zero]
+    positivity
+  have hx16 : (16:ℝ)≤x := by exact_mod_cast (show 16≤x by omega)
+  let S := Real.sqrt (x:ℝ)
+  let L := Real.log (x:ℝ)
+  let c := 1+1/L
+  have hS : 4≤S := by
+    have H := Real.sqrt_le_sqrt hx16
+    norm_num at H
+    exact H
+  have hS0 : 0<S := by linarith
+  have hSq : S^2=(x:ℝ) := Real.sq_sqrt (by positivity)
+  have hlog16 : Real.log (16:ℝ)=4*Real.log 2 := by
+    rw [show (16:ℝ)=2^4 by norm_num,Real.log_pow]
+    norm_num
+  have hL2 : 2≤L := by
+    have H := Real.log_le_log (by norm_num : (0:ℝ)<16) hx16
+    rw [hlog16] at H
+    dsimp [L]
+    linarith [ep_round_log_two.1]
+  have hc1 : 1≤c := by dsimp [c]; positivity
+  have hc2 : c≤2 := by
+    dsimp [c]
+    have h := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤1)
+      (by norm_num : (0:ℝ)<2) hL2
+    norm_num at h
+    linarith
+  have hxS : 4*S≤(x:ℝ) := by nlinarith
+  have hden : 0<(x:ℝ)-S/5 := by linarith
+  have hbase1 : 1≤(x:ℝ)/((x:ℝ)-S/5) := (le_div_iff₀ hden).2 (by linarith)
+  have hbase2 : (x:ℝ)/((x:ℝ)-S/5)≤20/19 := by
+    apply (div_le_iff₀ hden).2
+    linarith
+  have hpow : ((x:ℝ)/((x:ℝ)-S/5))^c≤(20/19:ℝ)^2 := by
+    calc
+      _ ≤ ((x:ℝ)/((x:ℝ)-S/5))^(2:ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le hbase1 hc2
+      _ ≤ _ := by
+        rw [Real.rpow_two]
+        exact pow_le_pow_left₀ (by positivity) hbase2 2
+  have hratio : ((x:ℝ)+S/4)/(x:ℝ)=1+1/(4*S) := by
+    field_simp [hS0.ne',show (x:ℝ)≠0 by positivity] <;> nlinarith
+  have hlog := Real.log_le_sub_one_of_pos
+    (show 0<((x:ℝ)+S/4)/(x:ℝ) by positivity)
+  rw [Real.log_div (by positivity : (x:ℝ)+S/4≠0)
+    (by positivity : (x:ℝ)≠0),hratio] at hlog
+  have hinv : 1/(4*S)≤1/16 := div_le_div_of_nonneg_left
+    (by norm_num) (by norm_num) (by linarith)
+  have hlogcap : Real.log ((x:ℝ)+S/4)≤(33/32:ℝ)*L := by
+    change Real.log ((x:ℝ)+S/4)-L≤1+1/(4*S)-1 at hlog
+    linarith
+  have hcard : (9/20:ℝ)*S+1≤(7/10:ℝ)*S := by linarith
+  have hraw := central_finite_budget χ hx0 (c:=c) (T:=T) hc1
+  change (∑' n : ℕ, if centralRegion x n then errorCap χ x c T n else 0)≤_ 
+  apply hraw.trans
+  change ((9/20:ℝ)*S+1)*Real.log ((x:ℝ)+S/4)*
+    ((x:ℝ)/((x:ℝ)-S/5))^c≤(4/5:ℝ)*S*L
+  have hlog0 : 0≤Real.log ((x:ℝ)+S/4) := Real.log_nonneg (by linarith)
+  have hp0 : 0≤((x:ℝ)/((x:ℝ)-S/5))^c := Real.rpow_nonneg _ _
+  have hprod := mul_le_mul (mul_le_mul hcard hlogcap hlog0 (by positivity))
+    hpow hp0 (by positivity)
+  apply hprod.trans
+  have hconst : (7/10:ℝ)*(33/32)*(20/19)^2≤4/5 := by norm_num
+  calc
+    _ = ((7/10:ℝ)*(33/32)*(20/19)^2)*(S*L) := by ring
+    _ ≤ (4/5:ℝ)*(S*L) := mul_le_mul_of_nonneg_right hconst (by positivity)
+    _ = _ := by ring
+
+#print axioms ep_round_A
+#print axioms ep_round_central_integer
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
