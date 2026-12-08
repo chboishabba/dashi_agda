@@ -3,6 +3,7 @@ import GRHEPExistingAnalyticExact
 import GRHEPShiftedWidthMassExact
 import GRHEPScalarIntervalExact
 import GRHEPFarLeftExact
+import GRHEPBoundedHeightExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Algebra.BigOperators.Intervals
@@ -1951,6 +1952,176 @@ theorem existing_good_height_clearance {q : ℕ} [NeZero q]
 
 #print axioms actual_selected_rectangle_residue_sum
 #print axioms existing_good_height_clearance
+
+
+-- Fixed nontrivial strip uses the original closed-height carrier.
+-- Only the negative real trivial prefix changes with the left edge.
+open Dashi.GRHEPBoundedHeightExact
+
+def actualStrip {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (a b : ℝ) : Finset ℂ :=
+  (closedHeightZeros (LZeros (LSeam_of hq hp)) (|a|+|b|)).filter
+    (fun p => a≤p.im ∧ p.im≤b)
+
+theorem mem_actualStrip {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {a b : ℝ} (ha : a<0) (hb : 0<b) (p : ℂ) :
+    p∈actualStrip χ hq hp a b ↔ IsNontrivialZeroL χ p ∧ a≤p.im ∧ p.im≤b := by
+  classical
+  simp only [actualStrip,Finset.mem_filter,mem_closedHeightZeros,LZeros_carrier,Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨⟨hZ,_⟩,h⟩
+    exact ⟨hZ,h⟩
+  · rintro ⟨hZ,h1,h2⟩
+    refine ⟨⟨hZ,?_⟩,h1,h2⟩
+    rw [abs_le]
+    constructor <;> linarith [neg_abs_le a,le_abs_self b,abs_nonneg a,abs_nonneg b]
+
+def trivialAddress (k j : ℕ) : ℂ := (k:ℂ)-2*((j:ℂ)+1)
+def trivialCount (k N : ℕ) : ℕ := (N+k)/2
+
+theorem trivialAddress_injective (k : ℕ) : Function.Injective (trivialAddress k) := by
+  intro i j h
+  have hr := congrArg Complex.re h
+  simp [trivialAddress,Complex.mul_re] at hr
+  have he : (i:ℝ)=(j:ℝ) := by linarith
+  exact_mod_cast he
+
+theorem trivialAddress_re_neg {k : ℕ} (hk : k≤1) (j : ℕ) :
+    (trivialAddress k j).re<0 := by
+  have hk' : (k:ℝ)≤1 := by exact_mod_cast hk
+  simp [trivialAddress,Complex.mul_re]
+  linarith [Nat.cast_nonneg (α:=ℝ) j]
+
+theorem trivialAddress_in_prefix {k : ℕ} (hk : k≤1) (N j : ℕ) :
+    -((N:ℝ)+1/2)≤(trivialAddress k j).re ↔ j<trivialCount k N := by
+  have he : (trivialAddress k j).re=(k:ℝ)-2*((j:ℝ)+1) := by
+    simp [trivialAddress,Complex.mul_re]
+  rw [he]
+  constructor
+  · intro h
+    have hR : (2:ℝ)*((j:ℝ)+1)≤(N:ℝ)+(k:ℝ)+1/2 := by linarith
+    have hI : 2*(j+1)≤N+k := by
+      by_contra hn
+      have hh : N+k+1≤2*(j+1) := by omega
+      have hh' : (N:ℝ)+(k:ℝ)+1≤2*((j:ℝ)+1) := by exact_mod_cast hh
+      linarith
+    dsimp [trivialCount]; omega
+  · intro h
+    have hI : 2*(j+1)≤N+k := by dsimp [trivialCount] at h; omega
+    have hR : (2:ℝ)*((j:ℝ)+1)≤(N:ℝ)+(k:ℝ) := by exact_mod_cast hI
+    linarith
+
+def trivialPrefix (k N : ℕ) : Finset ℂ :=
+  (Finset.range (trivialCount k N)).image (trivialAddress k)
+
+theorem actual_rectangle_zero_partition {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (N : ℕ) {r a b : ℝ} (hr : 1<r) (ha : a<0) (hb : 0<b)
+    (Z : Finset ℂ)
+    (hZ : ∀ p, p∈Z ↔ p≠0 ∧
+        p∈Rectangle (point (-((N:ℝ)+1/2)) a) (point r b) ∧ χ.LFunction p=0) :
+    Z=actualStrip χ hq hp a b ∪ trivialPrefix (parity χ) N := by
+  classical
+  have hk := parity_le_one' χ
+  have hl : -((N:ℝ)+1/2)≤r := by linarith [Nat.cast_nonneg (α:=ℝ) N]
+  have hab : a≤b := by linarith
+  have rect (p : ℂ) : p∈Rectangle (point (-((N:ℝ)+1/2)) a) (point r b) ↔
+      (-((N:ℝ)+1/2)≤p.re ∧ p.re≤r) ∧ (a≤p.im ∧ p.im≤b) := by
+    simp [Rectangle,mem_reProdIm,uIcc_of_le hl,uIcc_of_le hab]
+  ext p
+  rw [hZ,Finset.mem_union,mem_actualStrip χ hq hp ha hb,rect,
+    actual_L_zero_iff χ hq hp, trivialPrefix,Finset.mem_image]
+  constructor
+  · rintro ⟨hp0,⟨hRe,hIm⟩,hZero⟩
+    rcases hZero with hnt | ⟨j,hj⟩
+    · exact Or.inl ⟨hnt,hIm⟩
+    · have hpos : 0<j+parity χ := by
+        by_contra h
+        have h0 : j=0 ∧ parity χ=0 := by omega
+        exact hp0 (by simpa [h0.1,h0.2] using hj)
+      let i := j+parity χ-1
+      have hei : i+1=j+parity χ := by dsimp [i]; omega
+      have he : trivialAddress (parity χ) i=p := by
+        rw [hj]
+        have hi : (i:ℂ)+1=(j:ℂ)+(parity χ:ℂ) := by exact_mod_cast hei
+        dsimp [trivialAddress]; rw [hi]; ring
+      exact Or.inr ⟨i,Finset.mem_range.mpr ((trivialAddress_in_prefix hk N i).mp
+        (by rw [he]; exact hRe.1)),he⟩
+  · rintro (⟨hnt,hIm⟩ | ⟨j,hj,rfl⟩)
+    · have hp0 : p≠0 := by intro he; have H := hnt.2.1; rw [he] at H; simp at H
+      exact ⟨hp0,⟨⟨by linarith [hnt.2.1,Nat.cast_nonneg (α:=ℝ) N],
+        by linarith [hnt.2.2]⟩,hIm⟩,Or.inl hnt⟩
+    · have hn := trivialAddress_re_neg hk j
+      have hi : (trivialAddress (parity χ) j).im=0 := by simp [trivialAddress,Complex.mul_im]
+      have hp0 : trivialAddress (parity χ) j≠0 := by
+        intro he; rw [he] at hn; simp at hn
+      have hpre := (trivialAddress_in_prefix hk N j).mpr (Finset.mem_range.mp hj)
+      have hk' : parity χ≤j+1 := by omega
+      have he : trivialAddress (parity χ) j=
+        -(parity χ:ℂ)-2*((j+1-parity χ:ℕ):ℂ) := by
+        rw [Nat.cast_sub hk',Nat.cast_add,Nat.cast_one]
+        unfold trivialAddress; ring
+      exact ⟨hp0,⟨⟨hpre,by linarith⟩,by rw [hi]; exact ⟨ha.le,hb.le⟩⟩,
+        Or.inr ⟨j+1-parity χ,he⟩⟩
+
+-- This is a disjoint union: the nontrivial strip is strictly right
+-- of zero, the actual trivial prefix strictly left of zero.
+theorem actual_strip_prefix_disjoint {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (N : ℕ) {a b : ℝ} (ha : a<0) (hb : 0<b) :
+    Disjoint (actualStrip χ hq hp a b) (trivialPrefix (parity χ) N) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro p hp1 hp2
+  have hnt := ((mem_actualStrip χ hq hp ha hb p).mp hp1).1
+  obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hp2
+  linarith [hnt.2.1,trivialAddress_re_neg (parity_le_one' χ) j]
+
+-- Retain literal residue signs and use the original zeroMultL on
+-- the fixed nontrivial strip. The real negative prefix has order 1.
+def trivialResidue (x : ℝ) (k j : ℕ) : ℂ :=
+  -((x:ℂ)^(trivialAddress k j)/trivialAddress k j)
+
+theorem actual_selected_rectangle_split {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x) (N : ℕ) {r a b : ℝ}
+    (hr : 1<r) (ha : a<0) (hb : 0<b)
+    (hclear : ∀ s, IsNontrivialZeroL χ s → s.im≠a ∧ s.im≠b) :
+    RectangleIntegral' (actualIntegrand χ x)
+        (point (-((N:ℝ)+1/2)) a) (point r b) =
+      -(originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))-
+      (∑ p∈actualStrip χ hq hp a b, (zeroMultL χ p:ℂ)*((x:ℂ)^p/p))+
+      ∑ j∈Finset.range (trivialCount (parity χ) N),trivialResidue x (parity χ) j := by
+  classical
+  obtain ⟨Z,hZ,hR⟩ := actual_selected_rectangle_residue_sum χ hq hp hx N hr ha hb hclear
+  rw [actual_rectangle_zero_partition χ hq hp N hr ha hb Z hZ,
+    Finset.sum_union (actual_strip_prefix_disjoint χ hq hp N ha hb)] at hR
+  have hnt : (∑ p∈actualStrip χ hq hp a b,
+      -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p)) =
+      -(∑ p∈actualStrip χ hq hp a b,(zeroMultL χ p:ℂ)*((x:ℂ)^p/p)) := by
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro p _
+    simp [zeroMultL]
+  have ht : (∑ p∈trivialPrefix (parity χ) N,
+      -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p)) =
+      ∑ j∈Finset.range (trivialCount (parity χ) N),trivialResidue x (parity χ) j := by
+    unfold trivialPrefix
+    rw [Finset.sum_image (fun i _ j _ h => trivialAddress_injective _ h)]
+    apply Finset.sum_congr rfl
+    intro j _
+    have he : trivialAddress (parity χ) j=(parity χ:ℂ)-2*((j+1:ℕ):ℂ) := by
+      simp [trivialAddress,Nat.cast_add]
+    rw [he,actual_negative_trivial_order χ hq hp (j+1) (by omega)]
+    simp [trivialResidue,he]
+  rw [hnt,ht] at hR
+  rw [hR]
+  ring
+
+#print axioms actual_rectangle_zero_partition
+#print axioms actual_selected_rectangle_split
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
