@@ -55,10 +55,10 @@ theorem theta_interval_le_log (q a lo H : ℕ) [NeZero q]
 -- normalization and no global unweighted prime-count estimate.
 theorem weighted_interval_lower {q a lo hi : ℕ} [NeZero q]
     (hlo : lo ≤ hi) (hhi : 2 ≤ hi) {w R : ℝ}
-    (hel : |psi (a : ZMod q) lo - (lo : ℝ)/(q.totient : ℝ)| < epError q lo)
-    (heh : |psi (a : ZMod q) hi - (hi : ℝ)/(q.totient : ℝ)| < epError q hi)
+    (hel : |psi (a : ZMod q) lo - (lo : ℝ)/(q.totient : ℝ)| < Dashi.GRHDirichletWeightedPrimeExact.epError q lo)
+    (heh : |psi (a : ZMod q) hi - (hi : ℝ)/(q.totient : ℝ)| < Dashi.GRHDirichletWeightedPrimeExact.epError q hi)
     (hw : w ≤ (hi : ℝ)/(q.totient : ℝ)-(lo : ℝ)/(q.totient : ℝ)-
-      epError q lo-epError q hi)
+      Dashi.GRHDirichletWeightedPrimeExact.epError q lo-Dashi.GRHDirichletWeightedPrimeExact.epError q hi)
     (hR : residual (a : ZMod q) hi-residual (a : ZMod q) lo ≤ Real.log hi*R) :
     w / Real.log hi - R < ((publicCount q a hi-publicCount q a lo : ℕ) : ℝ) := by
   have hl := abs_lt.mp hel
@@ -76,10 +76,10 @@ theorem weighted_interval_lower {q a lo hi : ℕ} [NeZero q]
 
 theorem weighted_interval_count {q a lo hi k : ℕ} [NeZero q]
     {w R : ℝ} (hlo : lo ≤ hi) (hhi : 2 ≤ hi)
-    (hel : |psi (a : ZMod q) lo - (lo : ℝ)/(q.totient : ℝ)| < epError q lo)
-    (heh : |psi (a : ZMod q) hi - (hi : ℝ)/(q.totient : ℝ)| < epError q hi)
+    (hel : |psi (a : ZMod q) lo - (lo : ℝ)/(q.totient : ℝ)| < Dashi.GRHDirichletWeightedPrimeExact.epError q lo)
+    (heh : |psi (a : ZMod q) hi - (hi : ℝ)/(q.totient : ℝ)| < Dashi.GRHDirichletWeightedPrimeExact.epError q hi)
     (hw : w ≤ (hi : ℝ)/(q.totient : ℝ)-(lo : ℝ)/(q.totient : ℝ)-
-      epError q lo-epError q hi)
+      Dashi.GRHDirichletWeightedPrimeExact.epError q lo-Dashi.GRHDirichletWeightedPrimeExact.epError q hi)
     (hR : residual (a : ZMod q) hi-residual (a : ZMod q) lo ≤ Real.log hi*R)
     (hk : (k : ℝ)-1 ≤ w/Real.log hi-R) :
     k ≤ publicCount q a hi-publicCount q a lo :=
