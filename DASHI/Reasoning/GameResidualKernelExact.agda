@@ -852,3 +852,134 @@ foreignAckKeepsPending = refl
 
 matchingAckRetires : stageAck true stagePending ≡ stageRetired
 matchingAckRetires = refl
+
+
+------------------------------------------------------------------------
+-- Per-colour finite-horizon history obstruction, using the EXISTING
+-- exclusive GoPointDelta carrier, not a new abstract inverse interface.
+data GoColour : Set where goBlack goWhite : GoColour
+
+goHasColour : GoColour → GoCell → Bool
+goHasColour goBlack blackCell = true
+goHasColour goWhite whiteCell = true
+goHasColour _ _ = false
+
+goMissingBit : Bool → Bool → Nat
+goMissingBit true false = 1
+goMissingBit _ _ = 0
+
+goMissingColour : GoColour → GoCell → GoCell → Nat
+goMissingColour c wanted actual =
+  goMissingBit (goHasColour c wanted) (goHasColour c actual)
+
+goColourGain : GoColour → GoPointDelta → Nat
+goColourGain goBlack blackPlaced = 1
+goColourGain goWhite whitePlaced = 1
+goColourGain _ _ = 0
+
+goMissingUnchanged : (c : GoColour) (wanted actual : GoCell) →
+  goMissingColour c wanted actual ≤ goMissingColour c wanted actual
+goMissingUnchanged c wanted actual = ≤-refl
+
+-- Explicit finite cases: only insertion of the queried colour can
+-- reduce a missing-coordinate count, by at most one.
+goPointDeficitBound : (c : GoColour) (wanted : GoCell) (d : GoPointDelta) →
+  goMissingColour c wanted (goBefore d) ≤
+  goColourGain c d + goMissingColour c wanted (goAfter d)
+goPointDeficitBound c wanted (unchanged x) = goMissingUnchanged c wanted x
+goPointDeficitBound goBlack emptyCell blackPlaced = z≤n
+goPointDeficitBound goBlack blackCell blackPlaced = s≤s z≤n
+goPointDeficitBound goBlack whiteCell blackPlaced = z≤n
+goPointDeficitBound goWhite emptyCell blackPlaced = z≤n
+goPointDeficitBound goWhite blackCell blackPlaced = z≤n
+goPointDeficitBound goWhite whiteCell blackPlaced = s≤s z≤n
+goPointDeficitBound goBlack emptyCell whitePlaced = z≤n
+goPointDeficitBound goBlack blackCell whitePlaced = s≤s z≤n
+goPointDeficitBound goBlack whiteCell whitePlaced = z≤n
+goPointDeficitBound goWhite emptyCell whitePlaced = z≤n
+goPointDeficitBound goWhite blackCell whitePlaced = z≤n
+goPointDeficitBound goWhite whiteCell whitePlaced = s≤s z≤n
+goPointDeficitBound goBlack emptyCell blackCaptured = z≤n
+goPointDeficitBound goBlack blackCell blackCaptured = z≤n
+goPointDeficitBound goBlack whiteCell blackCaptured = z≤n
+goPointDeficitBound goWhite emptyCell blackCaptured = z≤n
+goPointDeficitBound goWhite blackCell blackCaptured = z≤n
+goPointDeficitBound goWhite whiteCell blackCaptured = s≤s z≤n
+goPointDeficitBound goBlack emptyCell whiteCaptured = z≤n
+goPointDeficitBound goBlack blackCell whiteCaptured = s≤s z≤n
+goPointDeficitBound goBlack whiteCell whiteCaptured = z≤n
+goPointDeficitBound goWhite emptyCell whiteCaptured = z≤n
+goPointDeficitBound goWhite blackCell whiteCaptured = z≤n
+goPointDeficitBound goWhite whiteCell whiteCaptured = z≤n
+
+goColourDeficit : GoColour → List GoCell → List GoCell → Nat
+goColourDeficit c [] actual = 0
+goColourDeficit c (w ∷ ws) [] = 0
+goColourDeficit c (w ∷ ws) (a ∷ as) =
+  goMissingColour c w a + goColourDeficit c ws as
+
+goTotalGain : GoColour → List GoPointDelta → Nat
+goTotalGain c [] = 0
+goTotalGain c (d ∷ ds) = goColourGain c d + goTotalGain c ds
+
+goFourReorder : (g a r b : Nat) →
+  (g + a) + (r + b) ≡ (g + r) + (a + b)
+goFourReorder g a r b =
+  trans (+-assoc g a (r + b))
+    (trans (cong (g +_) (sym (+-assoc a r b)))
+      (trans (cong (λ x → g + (x + b)) (+-comm a r))
+        (trans (cong (g +_) (+-assoc r a b))
+          (sym (+-assoc g r (a + b))))))
+
+goBoardDeficitBound : (c : GoColour) (wanted : List GoCell)
+  (ds : List GoPointDelta) →
+  goColourDeficit c wanted (GL.map goBefore ds) ≤
+  goTotalGain c ds + goColourDeficit c wanted (GL.map goAfter ds)
+goBoardDeficitBound c [] ds = z≤n
+goBoardDeficitBound c (w ∷ ws) [] = z≤n
+goBoardDeficitBound c (w ∷ ws) (d ∷ ds) =
+  subst (λ n → goMissingColour c w (goBefore d) +
+      goColourDeficit c ws (GL.map goBefore ds) ≤ n)
+    (goFourReorder (goColourGain c d) (goMissingColour c w (goAfter d))
+      (goTotalGain c ds) (goColourDeficit c ws (GL.map goAfter ds)))
+    (+-mono-≤ (goPointDeficitBound c w d) (goBoardDeficitBound c ws ds))
+
+data GoColourRun (c : GoColour) : Nat → List GoCell → List GoCell → Set where
+  goColourRunNil : ∀ {s} → GoColourRun c 0 s s
+  goColourRunCons : ∀ {budget final} (ds : List GoPointDelta) →
+    GoColourRun c budget (GL.map goAfter ds) final →
+    GoColourRun c (goTotalGain c ds + budget) (GL.map goBefore ds) final
+
+goRunDeficitBound : ∀ {c budget initial final} (wanted : List GoCell) →
+  GoColourRun c budget initial final →
+  goColourDeficit c wanted initial ≤ budget + goColourDeficit c wanted final
+goRunDeficitBound wanted goColourRunNil = ≤-refl
+goRunDeficitBound {c} {final = final} wanted
+  (goColourRunCons {budget} ds tail) =
+  ≤-trans (goBoardDeficitBound c wanted ds)
+    (subst (λ n → goTotalGain c ds +
+        goColourDeficit c wanted (GL.map goAfter ds) ≤ n)
+      (sym (+-assoc (goTotalGain c ds) budget (goColourDeficit c wanted final)))
+      (+-mono-≤ ≤-refl (goRunDeficitBound wanted tail)))
+
+goMissingSelf : (c : GoColour) (x : GoCell) → goMissingColour c x x ≡ 0
+goMissingSelf goBlack emptyCell = refl
+goMissingSelf goBlack blackCell = refl
+goMissingSelf goBlack whiteCell = refl
+goMissingSelf goWhite emptyCell = refl
+goMissingSelf goWhite blackCell = refl
+goMissingSelf goWhite whiteCell = refl
+
+goDeficitSelf : (c : GoColour) (xs : List GoCell) → goColourDeficit c xs xs ≡ 0
+goDeficitSelf c [] = refl
+goDeficitSelf c (x ∷ xs) rewrite goMissingSelf c x | goDeficitSelf c xs = refl
+
+-- A reachable historical board has missing-stone deficit no greater
+-- than the actual number of insertions of that colour.
+goHistoricalReachCost : ∀ {c budget initial wanted} →
+  GoColourRun c budget initial wanted →
+  goColourDeficit c wanted initial ≤ budget
+goHistoricalReachCost {c} {budget} {wanted = wanted} run =
+  subst (λ n → goColourDeficit c wanted _ ≤ n)
+    (trans (cong (budget +_) (goDeficitSelf c wanted)) (+-identityʳ budget))
+    (goRunDeficitBound wanted run)
