@@ -124,11 +124,44 @@ class Mixed:
             return np.concatenate(out)
         R=hess(s.real)+1j*hess(s.imag)
         return R/2 if quartic else R
-    def integrand(self,p,k,q=None):
+    @lru_cache(maxsize=32)
+    def stiffness_history(self,k):
+        # Replay the literal positive operators, not an inverse of a rounded G.
+        angle=np.array(k);m=self.lifts[0].m;ss=sites(m);N=m**4
+        waves=(angle+2*np.pi*ss)/m;E=np.exp(1j*ss@waves.T)/np.sqrt(N)
+        hs=[]
+        for w in waves:
+            _,_,A,_=self.base.linear(w);hs.append(A.conj().T@A)
+        a=np.stack(hs)
+        H=np.einsum('xi,iab,yi->xayb',E,a,E.conj(),optimize=True).reshape(N*45,N*45)
+        out=[H];hist=self.history(k)
+        for j,lift in enumerate(self.lifts[1:]):
+            U,_,_,_=lift.linear(angle);out.append(U.conj().T@hist[j][2]@U)
+        return tuple(out)
+
+    def integrand(self,p,k,q=None,bubble_spaces=None,bubble_receipts=None):
         G=self.history(tuple(k))[-1][0];hi=self.history(tuple(k-p));B=self.block(p,k,q=q);R=self.block(p,k,True,0,q);Z=self.block(p,k,True,2,q)
         td=.5*np.trace(G@(2*R+Z)).real;debts=[];off=0
+        if bubble_spaces is not None:
+            from ym_bubble_reopening import BubbleSpace
+            HL=self.stiffness_history(tuple(k))[-1]
+            HR=self.stiffness_history(tuple(k-p))
         for j,(g,_,_) in enumerate(hi):
-            m=g.shape[0];b=B[:,off:off+m];off+=m;debts.append(-np.trace(G@b@g@b.conj().T).real*(.5 if j==self.depth-1 else 1.))
+            m=g.shape[0];b=B[:,off:off+m];off+=m
+            factor=.5 if j==self.depth-1 else 1.
+            if bubble_spaces is None:
+                value=np.trace(G@b@g@b.conj().T).real
+            else:
+                # Spaces are private to this history/coordinate ordering and
+                # internal momentum/shell; each new p/q is residual-gated.
+                key=(self.depth,tuple(k),j)
+                if key not in bubble_spaces:bubble_spaces[key]=BubbleSpace()
+                value,receipt=bubble_spaces[key].evaluate(HL,HR[j],b)
+                if bubble_receipts is not None:
+                    bubble_receipts.append(dict(receipt,shell=j,shape=list(b.shape),
+                        p=list(map(float,p)),k=list(map(float,k)),signed_factor=-factor))
+            debts.append(-factor*value)
+        assert off==B.shape[1]
         return float(td),[float(v) for v in debts]
     def haar(self,p,q=None):
         ch=self.lifts[-1].ch;q=self.external() if q is None else q;v=self.history(tuple(p))[-1][1]@q.numpy()[:,2];x=np.zeros(ch.E+1,complex);x[ch.free]=v;l=x[ch.l1]+x[ch.l2];r=x[ch.r]*self.lifts[-1].phase(self.lifts[-1].rshift,p)
