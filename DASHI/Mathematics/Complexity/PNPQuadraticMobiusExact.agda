@@ -426,3 +426,123 @@ module AffineRowCancellation where
   backward : ∀ q l c → (add q c ≡ tri-low) × (l ≡ tri-low) →
     (add q c ≡ tri-low) × (add (add q l) c ≡ tri-low)
   backward q l c (h , k) = h , restore q l c k h
+
+
+-- §115: relative signs are the literal products in the native F3
+-- carrier. Zero is distinguished. Do not identify a diagonal lift
+-- with a joint original witness.
+module RelativeGram where
+  open import Data.Product using (Σ; _×_; _,_)
+  open import Relation.Binary.PropositionalEquality using (sym)
+
+  mul : TriTruth → TriTruth → TriTruth
+  mul = F.triMul
+
+  relativeTriad : ∀ x y z → square y ≡ tri-mid →
+    mul (mul x y) (mul y z) ≡ mul x z
+  relativeTriad tri-low tri-low tri-low ()
+  relativeTriad tri-low tri-low tri-mid ()
+  relativeTriad tri-low tri-low tri-high ()
+  relativeTriad tri-low tri-mid tri-low refl = refl
+  relativeTriad tri-low tri-mid tri-mid refl = refl
+  relativeTriad tri-low tri-mid tri-high refl = refl
+  relativeTriad tri-low tri-high tri-low refl = refl
+  relativeTriad tri-low tri-high tri-mid refl = refl
+  relativeTriad tri-low tri-high tri-high refl = refl
+  relativeTriad tri-mid tri-low tri-low ()
+  relativeTriad tri-mid tri-low tri-mid ()
+  relativeTriad tri-mid tri-low tri-high ()
+  relativeTriad tri-mid tri-mid tri-low refl = refl
+  relativeTriad tri-mid tri-mid tri-mid refl = refl
+  relativeTriad tri-mid tri-mid tri-high refl = refl
+  relativeTriad tri-mid tri-high tri-low refl = refl
+  relativeTriad tri-mid tri-high tri-mid refl = refl
+  relativeTriad tri-mid tri-high tri-high refl = refl
+  relativeTriad tri-high tri-low tri-low ()
+  relativeTriad tri-high tri-low tri-mid ()
+  relativeTriad tri-high tri-low tri-high ()
+  relativeTriad tri-high tri-mid tri-low refl = refl
+  relativeTriad tri-high tri-mid tri-mid refl = refl
+  relativeTriad tri-high tri-mid tri-high refl = refl
+  relativeTriad tri-high tri-high tri-low refl = refl
+  relativeTriad tri-high tri-high tri-mid refl = refl
+  relativeTriad tri-high tri-high tri-high refl = refl
+
+  antipodal : ∀ x y → mul (F.triNeg x) (F.triNeg y) ≡ mul x y
+  antipodal tri-low tri-low = refl
+  antipodal tri-low tri-mid = refl
+  antipodal tri-low tri-high = refl
+  antipodal tri-mid tri-low = refl
+  antipodal tri-mid tri-mid = refl
+  antipodal tri-mid tri-high = refl
+  antipodal tri-high tri-low = refl
+  antipodal tri-high tri-mid = refl
+  antipodal tri-high tri-high = refl
+
+  reopen : ∀ x a → square a ≡ tri-mid →
+    mul a (mul x a) ≡ x
+  reopen tri-low tri-low ()
+  reopen tri-low tri-mid refl = refl
+  reopen tri-low tri-high refl = refl
+  reopen tri-mid tri-low ()
+  reopen tri-mid tri-mid refl = refl
+  reopen tri-mid tri-high refl = refl
+  reopen tri-high tri-low ()
+  reopen tri-high tri-mid refl = refl
+  reopen tri-high tri-high refl = refl
+
+  -- Full matrix reconstruction from a single actual anchor column.
+  record Anchored {I : Set} (G : I → I → TriTruth) (a : I) : Set where
+    field
+      diagonal : ∀ i → G i i ≡ tri-mid
+      products : ∀ i j → G i j ≡ mul (G i a) (G j a)
+
+  columnActive : ∀ {I : Set} {G : I → I → TriTruth} {a : I} →
+    Anchored G a → ∀ i → square (G i a) ≡ tri-mid
+  columnActive h i = trans (sym (Anchored.products h i i))
+    (Anchored.diagonal h i)
+
+  anchorImage : ∀ {I : Set} (x : I → TriTruth) →
+    (∀ i → square (x i) ≡ tri-mid) → (a : I) →
+    Anchored (λ i j → mul (x i) (x j)) a
+  anchorImage x active a = record
+    { diagonal = active
+    ; products = λ i j → same (x i) (x j) (x a) (active a)
+    }
+    where
+    same : ∀ u v t → square t ≡ tri-mid →
+      mul u v ≡ mul (mul u t) (mul v t)
+    same tri-low tri-low tri-low ()
+    same tri-low tri-low tri-mid refl = refl
+    same tri-low tri-low tri-high refl = refl
+    same tri-low tri-mid tri-low ()
+    same tri-low tri-mid tri-mid refl = refl
+    same tri-low tri-mid tri-high refl = refl
+    same tri-low tri-high tri-low ()
+    same tri-low tri-high tri-mid refl = refl
+    same tri-low tri-high tri-high refl = refl
+    same tri-mid tri-low tri-low ()
+    same tri-mid tri-low tri-mid refl = refl
+    same tri-mid tri-low tri-high refl = refl
+    same tri-mid tri-mid tri-low ()
+    same tri-mid tri-mid tri-mid refl = refl
+    same tri-mid tri-mid tri-high refl = refl
+    same tri-mid tri-high tri-low ()
+    same tri-mid tri-high tri-mid refl = refl
+    same tri-mid tri-high tri-high refl = refl
+    same tri-high tri-low tri-low ()
+    same tri-high tri-low tri-mid refl = refl
+    same tri-high tri-low tri-high refl = refl
+    same tri-high tri-mid tri-low ()
+    same tri-high tri-mid tri-mid refl = refl
+    same tri-high tri-mid tri-high refl = refl
+    same tri-high tri-high tri-low ()
+    same tri-high tri-high tri-mid refl = refl
+    same tri-high tri-high tri-high refl = refl
+
+  -- Pointwise reconstruction, with the original orientation retained
+  -- separately. No assumption of function extensionality is needed.
+  reconstruct : ∀ {I : Set} (x : I → TriTruth) (a : I) →
+    square (x a) ≡ tri-mid → ∀ i →
+    mul (x a) (mul (x i) (x a)) ≡ x i
+  reconstruct x a active i = reopen (x i) (x a) active
