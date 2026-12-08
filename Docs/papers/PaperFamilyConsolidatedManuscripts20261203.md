@@ -179,3 +179,8 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — GRH fixed-strip ordered-limit follow-up
 
 #1559 [16e7c97c](https://github.com/chboishabba/dashi_agda/commit/16e7c97c39335d1ae8e1678ce0b6016e9353313a) fixed actual strip/trivial prefix, absolute tail, finite-to-infinite residual, omitted band, midpoint heights and single reflected mass source-written. Paper9 and roadmap reconcile scope; actual horizontal archimedean/integral and final EP3/kernel remain. No other paper terminal claim changed.
+
+
+## 9 December 2026 — GRH quantitative integer contour/global scalar follow-up
+
+#1559 [9d619785](https://github.com/chboishabba/dashi_agda/commit/9d619785b7c22a4a1de2a2102b4181bce2f4c310) actual edge and closed contour, canonical odd Laurent bound, global positive-polynomial Theorem29 and actual primitive integer estimate source-written; Paper9 and roadmap reconciled. Stronger integer route only, uniform EP3/real-cutoff and kernel remain. No other paper terminal claim changed.
