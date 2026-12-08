@@ -1,0 +1,80 @@
+'use strict';
+// Johl Brown / DASHI, ChatGPT assisted. Exact colour partition bucket elimination.
+function orbitAcquire(n,source,caps={}){
+ const ck=(b,s)=>{if(!b)throw Error(s)},stop={},limit=caps.work??3e7,mem=caps.cells??5e6,w=caps.width??3;
+ ck([n,limit,mem,w].every(Number.isSafeInteger)&&n>=0&&limit>=0&&mem>=0&&w>=0&&w<=9,"limits");
+ let work=0,cells=0,steps=0,peak=0,tests=0,rows=0,nonpair=0;
+ const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>limit-work)throw stop;work+=k},reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw stop;cells+=k};
+ const done=(status,extra={})=>({status,work,cells,steps,peak,tests,rows,nonpair,...extra});
+ const canon=x=>{pay(1+x.length);let p=[-1,-1,-1],k=0;return x.map(a=>{if(p[a]<0)p[a]=k++;return p[a]}).join("")};
+ const reps=(d)=>{let out=[],a=[];function go(k){pay(1);if(a.length===d){reserve(1+d);out.push(a.slice());return}for(let i=0;i<Math.min(3,k+1);i++){a.push(i);go(Math.max(k,i+1));a.pop()}}go(0);return out};
+ try{
+  pay(1+n+source.length);reserve(n);let factors=[],history=[],live=new Set(Array.from({length:n},(_,i)=>i)),cache=new Map();
+  const patterns=d=>{if(!cache.has(d))cache.set(d,reps(d));return cache.get(d)};
+  for(const f of source){
+   ck(Array.isArray(f.scope)&&Array.isArray(f.allow),"factor");pay(1+f.scope.length);reserve(1+f.scope.length);
+   ck(f.scope.length<=w+1&&f.scope.every(v=>Number.isSafeInteger(v)&&v>=0&&v<n)&&new Set(f.scope).size===f.scope.length,"scope");
+   const allow=new Set();for(const a of f.allow){pay(1+a.length);ck(a.length===f.scope.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<3),"pattern");const k=canon(a);reserve(k.length+1);allow.add(k)}
+   if(!allow.size)return done("EMPTY");factors.push({scope:f.scope.slice(),allow});
+  }
+  const original=factors.slice();reserve(factors.length);
+  const x=new Int8Array(n).fill(-1);reserve(n);
+  function admits(f){pay(1+f.scope.length);return f.allow.has(canon(f.scope.map(v=>x[v])))}
+  while(live.size){
+   // Greedy minimum current boundary; discover from actual factors.
+   // No claimed globally optimal width; refuse rather than truncate.
+   const adjacency=new Map();for(const v of live){pay(1);reserve(1);adjacency.set(v,new Set())}
+   for(const f of factors)for(const v of f.scope)for(const u of f.scope){pay(1);if(u!==v){const a=adjacency.get(v);if(!a.has(u)){reserve(1);a.add(u)}}}
+   let v=-1,d=Infinity;for(const [u,A] of adjacency){pay(1);if(A.size<d){v=u;d=A.size}}
+   peak=Math.max(peak,d);if(d>w)return done("UNKNOWN",{reason:"boundary width"});
+   const B=[...adjacency.get(v)].sort((a,b)=>{pay(1);return a-b}),bucket=[],rest=[];reserve(B.length+factors.length);
+   for(const f of factors){pay(1+f.scope.length);(f.scope.includes(v)?bucket:rest).push(f)}
+   const section=new Map();const allowed=new Set();let universal=true;
+   for(const a of patterns(d)){
+    rows++;pay(1+d);for(let i=0;i<d;i++)x[B[i]]=a[i];
+    let chosen=-1,k=a.length?Math.max(...a)+1:0;
+    // Try each existing colour class, plus exactly one unused colour.
+    for(let c=0;c<Math.min(3,k+1);c++){pay(1);tests++;x[v]=c;if(bucket.every(admits)){chosen=c;break}}
+    const key=a.join("");if(chosen>=0){reserve(2+key.length);section.set(key,chosen);allowed.add(key)}else universal=false
+   }
+   if(!allowed.size)return done("EMPTY");
+   history.push({v,B,section});reserve(1+B.length);steps++;live.delete(v);factors=rest;
+   if(!universal){factors.push({scope:B,allow:allowed});reserve(1);if(d>=3)nonpair++}
+  }
+  // Reopen actual colour names using the retained canonical section.
+  for(let i=history.length-1;i>=0;i--){const {v,B,section}=history[i],a=B.map(u=>x[u]);pay(1+B.length);ck(a.every(c=>c>=0),"reopen order");const key=canon(a),c=section.get(key);ck(c!==undefined,"section");
+   const names=[...new Set(a)];for(let t=0;t<3;t++)if(!names.includes(t))names.push(t);x[v]=names[c];
+  }
+  ck(original.every(admits),"original factor replay");return done("WITNESS",{colour:Array.from(x)})
+ }catch(e){if(e!==stop)throw e;return done("UNKNOWN",{reason:"budget"})}
+}
+
+function graphOrbit(n,E,caps,O){
+ const q=orbitAcquire(n,E.map(([u,v])=>({scope:[u,v],allow:[[0,1]]})),caps);if(q.status!=="WITNESS")return q;
+ const cost=1+2*n+12*E.length,mem=2*n+E.length;if(q.work+cost>(caps.work??3e7)||q.cells+mem>(caps.cells??5e6))return {...q,status:"UNKNOWN",colour:undefined,reason:"signed replay cap"};
+ const mod=x=>(x%3+3)%3,word=q.colour.flatMap(a=>a===0?[1,2]:a===1?[2,2]:[1,1]);for(const [u,v] of E)word.push(mod(q.colour[u]-q.colour[v]));const S=O.colouringSource(n,E);
+ if(!word.every(a=>a===1||a===2)||!S.rows.every(row=>mod(row.reduce((s,[j,a])=>s+a*word[j],0))===0))throw Error("signed replay");
+ return {...q,word,work:q.work+cost,cells:q.cells+mem}
+}
+
+function campaign(O,Old){
+ const ck=(b,s)=>{if(!b)throw Error(s)},caps={work:3e7,cells:5e6,width:4},R=[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,1,2]];
+ let graphs=0,points=0,random=0,factorPoints=0,refused=0;
+ for(let n=1;n<=5;n++){let P=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)P.push([i,j]);for(let m=0;m<2**P.length;m++){const E=P.filter((_,i)=>m>>i&1);let yes=false;for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);points++;if(E.every(([u,v])=>x[u]!==x[v]))yes=true}let q=graphOrbit(n,E,caps,O);ck(q.status===(yes?"WITNESS":"EMPTY"),"graph oracle");graphs++}}
+ let seed=369111,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+ const key=a=>{let names=[...new Set(a)];return a.map(x=>names.indexOf(x)).join("")};
+ for(let t=0;t<240;t++){let n=3+rnd(5),F=[];for(let k=0;k<1+rnd(12);k++){let I=new Set();while(I.size<3)I.add(rnd(n));let mask=rnd(32);F.push({scope:[...I],allow:R.filter((_,i)=>mask>>i&1)})}
+  let yes=false;for(let k=0;k<3**n;k++){let x=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);factorPoints++;if(F.every(f=>f.allow.some(a=>a.join("")===key(f.scope.map(i=>x[i])))))yes=true}
+  let q=orbitAcquire(n,F,caps);if(q.status==="UNKNOWN")refused++;else ck(q.status===(yes?"WITNESS":"EMPTY"),"factor oracle");random++
+ }
+ // All 32 ternary masks and every ordered pair of masks glued through one variable.
+ let maskTests=0;for(let a=0;a<32;a++)for(let b=0;b<32;b++){const F=[{scope:[0,1,2],allow:R.filter((_,i)=>a>>i&1)},{scope:[2,3,4],allow:R.filter((_,i)=>b>>i&1)}];let q=orbitAcquire(5,F,{...caps,width:3});ck(q.status===((a&&b)?"WITNESS":"EMPTY"),"one-leg gluing");maskTests++}
+ let family=[];for(let k of [4,16,64,256]){let n=k+3,E=[];for(let i=0;i<3;i++)for(let j=3;j<n;j++)E.push([i,j]);
+  let q=graphOrbit(n,E,{...caps,width:3},O),old=Old.graphAcquire(n,E,{...caps,core:0,piece:4});ck(q.status==="WITNESS"&&q.peak===3&&q.nonpair>0&&old.status==="UNKNOWN","three-connected family");family.push({n,edges:E.length,steps:q.steps,peak:q.peak,rows:q.rows,tests:q.tests,work:q.work,old:old.status})}
+ // Star plus triangle: K4, pair projections of star alone are universal.
+ const F=[{scope:[0,1,2],allow:R.slice(0,4)},...[ [0,1],[0,2],[1,2] ].map(scope=>({scope,allow:[[0,1]]}))];ck(orbitAcquire(3,F,caps).status==="EMPTY","rainbow obstruction");
+ for(let k of ["work","cells"])ck(orbitAcquire(1,[],{...caps,[k]:0}).status==="UNKNOWN","budget");
+ return {graphs,points,random,factorPoints,refused,maskTests,family}
+}
+module.exports={orbitAcquire,graphOrbit,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_kernel_overlap_20261208.js'),require('./check_pnp_colour_orbit_separator_20261208.js')),null,2));
