@@ -978,8 +978,8 @@ goDeficitSelf c (x ∷ xs) rewrite goMissingSelf c x | goDeficitSelf c xs = refl
 goHistoricalReachCost : ∀ {c budget initial wanted} →
   GoColourRun c budget initial wanted →
   goColourDeficit c wanted initial ≤ budget
-goHistoricalReachCost {c} {budget} {wanted = wanted} run =
-  subst (λ n → goColourDeficit c wanted _ ≤ n)
+goHistoricalReachCost {c} {budget} {initial = initial} {wanted = wanted} run =
+  subst (λ n → goColourDeficit c wanted initial ≤ n)
     (trans (cong (budget +_) (goDeficitSelf c wanted)) (+-identityʳ budget))
     (goRunDeficitBound wanted run)
 
@@ -1145,3 +1145,207 @@ axisCharacterCentre ax4 = refl
 axisCharacterCentre ax5 = refl
 axisCharacterCentre ax6 = refl
 axisCharacterCentre ax7 = refl
+
+
+------------------------------------------------------------------------
+-- Actual finite geometric restriction calculus. Edge labels are the
+-- regional inclusion bit (pass is true). Restrict exactly one player's
+-- inventory; keep every branch of the other player. The finite tree
+-- records a fixed horizon and actual terminal leaves.
+data GoTacticalTree : Nat → Set where
+  goTacticalLeaf : ∀ {h} → Bool → GoTacticalTree h
+  goTacticalAttack : ∀ {h} → List (Bool × GoTacticalTree h) → GoTacticalTree (suc h)
+  goTacticalDefend : ∀ {h} → List (Bool × GoTacticalTree h) → GoTacticalTree (suc h)
+
+goTacticalValue : (h : Nat) → GoTacticalTree h → Bool
+goTacticalValue h (goTacticalLeaf v) = v
+goTacticalValue (suc h) (goTacticalAttack xs) =
+  goAny (GL.map (λ e → goTacticalValue h (proj₂ e)) xs)
+goTacticalValue (suc h) (goTacticalDefend xs) =
+  goAll (GL.map (λ e → goTacticalValue h (proj₂ e)) xs)
+
+mutual
+  goRestrictTree : (h : Nat) → Bool → GoTacticalTree h → GoTacticalTree h
+  goRestrictTree h side (goTacticalLeaf v) = goTacticalLeaf v
+  goRestrictTree (suc h) true (goTacticalAttack xs) =
+    goTacticalAttack (goRestrictEdges h true true xs)
+  goRestrictTree (suc h) false (goTacticalAttack xs) =
+    goTacticalAttack (goRestrictEdges h false false xs)
+  goRestrictTree (suc h) true (goTacticalDefend xs) =
+    goTacticalDefend (goRestrictEdges h true false xs)
+  goRestrictTree (suc h) false (goTacticalDefend xs) =
+    goTacticalDefend (goRestrictEdges h false true xs)
+
+  goRestrictEdges : (h : Nat) → Bool → Bool →
+    List (Bool × GoTacticalTree h) → List (Bool × GoTacticalTree h)
+  goRestrictEdges h side filter [] = []
+  goRestrictEdges h side true ((false , t) ∷ xs) =
+    goRestrictEdges h side true xs
+  goRestrictEdges h side filter ((true , t) ∷ xs) =
+    (true , goRestrictTree h side t) ∷ goRestrictEdges h side filter xs
+  goRestrictEdges h side false ((false , t) ∷ xs) =
+    (false , goRestrictTree h side t) ∷ goRestrictEdges h side false xs
+
+-- At attack nodes the lower tree can omit branches; at defend nodes
+-- the upper tree can omit branches. Retained branches are recursively
+-- related, not assumed to have already equal values.
+mutual
+  data GoTreeBelow : ∀ {h} → GoTacticalTree h → GoTacticalTree h → Set where
+    goBelowLeaf : ∀ {h v} → GoTreeBelow {h} (goTacticalLeaf v) (goTacticalLeaf v)
+    goBelowAttack : ∀ {h xs ys} → GoAttackCover {h} xs ys →
+      GoTreeBelow (goTacticalAttack xs) (goTacticalAttack ys)
+    goBelowDefend : ∀ {h xs ys} → GoDefendCover {h} xs ys →
+      GoTreeBelow (goTacticalDefend xs) (goTacticalDefend ys)
+
+  data GoAttackCover {h : Nat} :
+    List (Bool × GoTacticalTree h) → List (Bool × GoTacticalTree h) → Set where
+    goAttackEmpty : ∀ {ys} → GoAttackCover [] ys
+    goAttackDrop : ∀ {xs ys y} → GoAttackCover xs ys → GoAttackCover xs (y ∷ ys)
+    goAttackKeep : ∀ {a b xs ys} →
+      GoTreeBelow (proj₂ a) (proj₂ b) → GoAttackCover xs ys →
+      GoAttackCover (a ∷ xs) (b ∷ ys)
+
+  data GoDefendCover {h : Nat} :
+    List (Bool × GoTacticalTree h) → List (Bool × GoTacticalTree h) → Set where
+    goDefendEmpty : ∀ {xs} → GoDefendCover xs []
+    goDefendDrop : ∀ {xs ys x} → GoDefendCover xs ys → GoDefendCover (x ∷ xs) ys
+    goDefendKeep : ∀ {a b xs ys} →
+      GoTreeBelow (proj₂ a) (proj₂ b) → GoDefendCover xs ys →
+      GoDefendCover (a ∷ xs) (b ∷ ys)
+
+goAllTrueWitness : (xs : List Bool) → goAll xs ≡ true → GoEvery true xs
+goAllTrueWitness [] eq = goEveryNil
+goAllTrueWitness (false ∷ xs) ()
+goAllTrueWitness (true ∷ xs) eq = goEveryCons refl (goAllTrueWitness xs eq)
+
+goEdgeValues : (h : Nat) → List (Bool × GoTacticalTree h) → List Bool
+goEdgeValues h = GL.map (λ e → goTacticalValue h (proj₂ e))
+
+mutual
+  goTreeBelowSound : ∀ {h x y} → GoTreeBelow {h} x y →
+    goTacticalValue h x ≡ true → goTacticalValue h y ≡ true
+  goTreeBelowSound goBelowLeaf eq = eq
+  goTreeBelowSound {suc h} (goBelowAttack {xs = xs} cover) eq =
+    goSomeTrueSound (goAttackSome cover (goAnyTrueWitness (goEdgeValues h xs) eq))
+  goTreeBelowSound {suc h} (goBelowDefend {xs = xs} cover) eq =
+    goEveryTrueSound (goDefendEvery cover (goAllTrueWitness (goEdgeValues h xs) eq))
+
+  goAttackSome : ∀ {h xs ys} → GoAttackCover {h} xs ys →
+    GoSome true (goEdgeValues h xs) → GoSome true (goEdgeValues h ys)
+  goAttackSome goAttackEmpty ()
+  goAttackSome (goAttackDrop rest) witness =
+    goSomeLater (goAttackSome rest witness)
+  goAttackSome (goAttackKeep pair rest) (goSomeHere eq) =
+    goSomeHere (goTreeBelowSound pair eq)
+  goAttackSome (goAttackKeep pair rest) (goSomeLater later) =
+    goSomeLater (goAttackSome rest later)
+
+  goDefendEvery : ∀ {h xs ys} → GoDefendCover {h} xs ys →
+    GoEvery true (goEdgeValues h xs) → GoEvery true (goEdgeValues h ys)
+  goDefendEvery goDefendEmpty witness = goEveryNil
+  goDefendEvery (goDefendDrop rest) (goEveryCons eq later) =
+    goDefendEvery rest later
+  goDefendEvery (goDefendKeep pair rest) (goEveryCons eq later) =
+    goEveryCons (goTreeBelowSound pair eq) (goDefendEvery rest later)
+
+-- Construct the coverage proofs from the actual restriction algorithm,
+-- rather than requiring the caller to assert coverage or value equality.
+mutual
+  goRestrictLower : (h : Nat) (t : GoTacticalTree h) →
+    GoTreeBelow (goRestrictTree h true t) t
+  goRestrictLower h (goTacticalLeaf v) = goBelowLeaf
+  goRestrictLower (suc h) (goTacticalAttack xs) =
+    goBelowAttack (goLowerAttackEdges h xs)
+  goRestrictLower (suc h) (goTacticalDefend xs) =
+    goBelowDefend (goLowerDefendEdges h xs)
+
+  goLowerAttackEdges : (h : Nat) (xs : List (Bool × GoTacticalTree h)) →
+    GoAttackCover (goRestrictEdges h true true xs) xs
+  goLowerAttackEdges h [] = goAttackEmpty
+  goLowerAttackEdges h ((false , t) ∷ xs) = goAttackDrop (goLowerAttackEdges h xs)
+  goLowerAttackEdges h ((true , t) ∷ xs) =
+    goAttackKeep (goRestrictLower h t) (goLowerAttackEdges h xs)
+
+  goLowerDefendEdges : (h : Nat) (xs : List (Bool × GoTacticalTree h)) →
+    GoDefendCover (goRestrictEdges h true false xs) xs
+  goLowerDefendEdges h [] = goDefendEmpty
+  goLowerDefendEdges h ((false , t) ∷ xs) =
+    goDefendKeep (goRestrictLower h t) (goLowerDefendEdges h xs)
+  goLowerDefendEdges h ((true , t) ∷ xs) =
+    goDefendKeep (goRestrictLower h t) (goLowerDefendEdges h xs)
+
+mutual
+  goRestrictUpper : (h : Nat) (t : GoTacticalTree h) →
+    GoTreeBelow t (goRestrictTree h false t)
+  goRestrictUpper h (goTacticalLeaf v) = goBelowLeaf
+  goRestrictUpper (suc h) (goTacticalAttack xs) =
+    goBelowAttack (goUpperAttackEdges h xs)
+  goRestrictUpper (suc h) (goTacticalDefend xs) =
+    goBelowDefend (goUpperDefendEdges h xs)
+
+  goUpperAttackEdges : (h : Nat) (xs : List (Bool × GoTacticalTree h)) →
+    GoAttackCover xs (goRestrictEdges h false false xs)
+  goUpperAttackEdges h [] = goAttackEmpty
+  goUpperAttackEdges h ((false , t) ∷ xs) =
+    goAttackKeep (goRestrictUpper h t) (goUpperAttackEdges h xs)
+  goUpperAttackEdges h ((true , t) ∷ xs) =
+    goAttackKeep (goRestrictUpper h t) (goUpperAttackEdges h xs)
+
+  goUpperDefendEdges : (h : Nat) (xs : List (Bool × GoTacticalTree h)) →
+    GoDefendCover xs (goRestrictEdges h false true xs)
+  goUpperDefendEdges h [] = goDefendEmpty
+  goUpperDefendEdges h ((false , t) ∷ xs) = goDefendDrop (goUpperDefendEdges h xs)
+  goUpperDefendEdges h ((true , t) ∷ xs) =
+    goDefendKeep (goRestrictUpper h t) (goUpperDefendEdges h xs)
+
+goRestrictedAttackWin : (h : Nat) (t : GoTacticalTree h) →
+  goTacticalValue h (goRestrictTree h true t) ≡ true →
+  goTacticalValue h t ≡ true
+goRestrictedAttackWin h t = goTreeBelowSound (goRestrictLower h t)
+
+goFalseFromNotTrue : (v : Bool) → (v ≡ true → ⊥) → v ≡ false
+goFalseFromNotTrue false contradiction = refl
+goFalseFromNotTrue true contradiction = ⊥-elim (contradiction refl)
+
+goRestrictedDefendSurvives : (h : Nat) (t : GoTacticalTree h) →
+  goTacticalValue h (goRestrictTree h false t) ≡ false →
+  goTacticalValue h t ≡ false
+goRestrictedDefendSurvives h t upperFalse =
+  goFalseFromNotTrue (goTacticalValue h t) (λ fullTrue →
+    goTrueNotFalse (trans (sym (goTreeBelowSound (goRestrictUpper h t) fullTrue)) upperFalse))
+  where
+    goTrueNotFalse : true ≡ false → ⊥
+    goTrueNotFalse ()
+
+-- Concrete full-region closure: all edge labels true. The whole-board
+-- receiver is reached by finite grid dilation in the native producer.
+mutual
+  data GoAllInside : ∀ {h} → GoTacticalTree h → Set where
+    goInsideLeaf : ∀ {h v} → GoAllInside {h} (goTacticalLeaf v)
+    goInsideAttack : ∀ {h xs} → GoInsideEdges {h} xs → GoAllInside (goTacticalAttack xs)
+    goInsideDefend : ∀ {h xs} → GoInsideEdges {h} xs → GoAllInside (goTacticalDefend xs)
+
+  data GoInsideEdges {h : Nat} : List (Bool × GoTacticalTree h) → Set where
+    goInsideNil : GoInsideEdges []
+    goInsideCons : ∀ {t xs} → GoAllInside t → GoInsideEdges xs →
+      GoInsideEdges ((true , t) ∷ xs)
+
+mutual
+  goWholeRegionTree : ∀ {h t} (side : Bool) → GoAllInside {h} t →
+    goRestrictTree h side t ≡ t
+  goWholeRegionTree side goInsideLeaf = refl
+  goWholeRegionTree {suc h} true (goInsideAttack xs) =
+    cong goTacticalAttack (goWholeRegionEdges true true xs)
+  goWholeRegionTree {suc h} false (goInsideAttack xs) =
+    cong goTacticalAttack (goWholeRegionEdges false false xs)
+  goWholeRegionTree {suc h} true (goInsideDefend xs) =
+    cong goTacticalDefend (goWholeRegionEdges true false xs)
+  goWholeRegionTree {suc h} false (goInsideDefend xs) =
+    cong goTacticalDefend (goWholeRegionEdges false true xs)
+
+  goWholeRegionEdges : ∀ {h xs} (side filter : Bool) → GoInsideEdges {h} xs →
+    goRestrictEdges h side filter xs ≡ xs
+  goWholeRegionEdges side filter goInsideNil = refl
+  goWholeRegionEdges side filter (goInsideCons head tail) =
+    cong₂ (λ a b → (true , a) ∷ b) (goWholeRegionTree side head)
+      (goWholeRegionEdges side filter tail)
