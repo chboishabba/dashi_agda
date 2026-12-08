@@ -79,7 +79,7 @@ repairMustReopenDistinction :
 repairMustReopenDistinction = Repair.refinementRepairSeparatesWitness
 
 -- One synthetic repetition collision. Counts of appearances do not
--- determine independent source roots, and perceived truth does not
+-- determine distinct source roots, and perceived truth does not
 -- determine truth. The numbers are fixture values, not study estimates.
 data ExposureWorld : Set where
   repeatedOneRoot independentTwoRoots : ExposureWorld
@@ -120,7 +120,8 @@ perceivedAccuracyNotTruth : D.FactorsThrough perceivedAccurate actualTruth → �
 perceivedAccuracyNotTruth = brokenConsumerSquare perceptionTruthCollision
 
 -- Positive closure: a genuine source-root coordinate repairs the ROOT COUNT
--- consumer, not the truth or intent consumer. It is a synthetic witness,
+-- consumer, not the truth or intent consumer. Distinct roots do not alone
+-- establish statistical independence or evidential quality. It is a synthetic witness,
 -- not permission to obtain private or otherwise inadmissible provenance.
 rootCoordinateRepairs :
   D.FactorsThrough (O.pairObserver appearanceCount rootCount) rootCount
@@ -138,26 +139,85 @@ rootRepairDoesNotRecoverTruth =
 record AffordableRepair
     {W Surface Outcome Route : Set}
     (observe : W → Surface) (query : W → Outcome)
+    (Refined : Route → Set)
+    (residual : (r : Route) → W → Refined r)
     (Admitted : Route → Set) (BudgetOK : Route → Set) : Set₁ where
   constructor affordableRepair
   field
     route : Route
     allowed : Admitted route
     affordable : BudgetOK route
-    Refined : Set
-    residual : W → Refined
-    sufficient : D.ConsumerSufficient (O.pairObserver observe residual) query
+    sufficient : D.ConsumerSufficient (O.pairObserver observe (residual route)) query
 
 weakerConstraintsRetainRepair :
   ∀ {W Surface Outcome Route : Set}
     {observe : W → Surface} {query : W → Outcome}
+    {Refined : Route → Set} {residual : (r : Route) → W → Refined r}
     {A B C E : Route → Set} →
   (∀ r → A r → B r) → (∀ r → C r → E r) →
-  AffordableRepair observe query A C →
-  AffordableRepair observe query B E
+  AffordableRepair observe query Refined residual A C →
+  AffordableRepair observe query Refined residual B E
 weakerConstraintsRetainRepair allow afford
-    (affordableRepair r a b Refined residual sufficient) =
-  affordableRepair r (allow r a) (afford r b) Refined residual sufficient
+    (affordableRepair r a b sufficient) =
+  affordableRepair r (allow r a) (afford r b) sufficient
+
+-- A route is tied to its actual observation, not an arbitrary residual.
+-- Equal public observations can coexist with unequal affordable access.
+data RootRoute : Set where
+  inspectRoot : RootRoute
+
+data Granted : Set where
+  granted : Granted
+
+data Denied : Set where
+
+rootRouteValue : RootRoute → Set
+rootRouteValue inspectRoot = Nat
+
+rootRouteResidual : (r : RootRoute) → ExposureWorld → rootRouteValue r
+rootRouteResidual inspectRoot = rootCount
+
+permitted : RootRoute → Set
+permitted _ = Granted
+
+excluded : RootRoute → Set
+excluded _ = Denied
+
+withinBudget : RootRoute → Set
+withinBudget _ = Granted
+
+outsideBudget : RootRoute → Set
+outsideBudget _ = Denied
+
+accessibleRootRepair :
+  AffordableRepair appearanceCount rootCount rootRouteValue rootRouteResidual
+    permitted withinBudget
+accessibleRootRepair = affordableRepair inspectRoot granted granted
+  (D.factorsThroughImpliesFibreConstant rootCoordinateRepairs)
+
+excludedRootRepairImpossible :
+  AffordableRepair appearanceCount rootCount rootRouteValue rootRouteResidual
+    excluded withinBudget → ⊥
+excludedRootRepairImpossible (affordableRepair inspectRoot () b s)
+
+unaffordableRootRepairImpossible :
+  AffordableRepair appearanceCount rootCount rootRouteValue rootRouteResidual
+    permitted outsideBudget → ⊥
+unaffordableRootRepairImpossible (affordableRepair inspectRoot a () s)
+
+-- A temporal commuting square asks whether the next observation can be
+-- computed from the present one, not whether a world transition exists.
+-- This is the existing FactorsThrough owner with a composed consumer.
+TemporalSquare :
+  ∀ {W W′ Surface Surface′ : Set} →
+  (W → Surface) → (W → W′) → (W′ → Surface′) → Set₁
+TemporalSquare before step after =
+  D.FactorsThrough before (λ w → after (step w))
+
+-- A new observation of roots is not a deterministic update of counts.
+rootReopeningNeedsFineState :
+  TemporalSquare appearanceCount (λ w → w) rootCount → ⊥
+rootReopeningNeedsFineState = appearanceNotIndependentSupport
 
 -- Application crosswalks: point to actual donor proofs, not new proxies.
 -- ESD: available does not imply accessible; a source audit or standard is
