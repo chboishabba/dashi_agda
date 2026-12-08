@@ -50,21 +50,21 @@ def contracted(rows,t,u):
     value=F(1)
     # Each target component uniquely found in the direct sum of block spans.
     for g in groups:
-        f=spectrum([rows[i] for i in g],[t[i] for i in g])
-        # use all subset spans, including exact zero coefficients
-        span=spectrum([rows[i] for i in g],[F(1)]*len(g))
-        candidates=[v for v in span if reduce(v)[1]&c==reduce(v)[1]]
-        # The basis support of this block can be recovered from its rows.
+        # Skip the entire block if the consumer has zero component in it.
         mask=0
         for i in g:mask|=reduce(rows[i])[1]
-        v=next(v for v in candidates if reduce(v)[1]==(c&mask))
+        if not c&mask:continue
+        f=spectrum([rows[i] for i in g],[t[i] for i in g])
+        # Positive unit coefficients enumerate the exact block span.
+        span=spectrum([rows[i] for i in g],[F(1)]*len(g))
+        v=next(v for v in span if reduce(v)[1]==(c&mask))
         assert f[0]>0
         value*=f.get(v,F(0))/f[0]
     return value
 
 
 def main():
-    rng=Random(369); checks=0; zeros=0; coloop=0
+    rng=Random(369); checks=0; zeros=0; coloop=0; activation=0
     for n in range(2,8):
         pool=[i for i in range(1,1<<n) if not parity(i)]
         for trial in range(48):
@@ -80,6 +80,20 @@ def main():
                 truth=sum(w*(-1)**parity(x&u) for x,w in enumerate(vals))/z
                 v=contracted(rows,t,u);assert v==truth;checks+=1
                 if u and not reduce(u)[0] and not v:zeros+=1
+            mandatory={g[0] for g in groups if len(g)==1}
+            # Literal positive activation expansion, not an independence assumption.
+            # e^(J chi)/cosh J = (1-|t|)+2|t| 1_(chi=sgn t).
+            for C in (mandatory, set(sorted(mandatory)[::2])):
+                num=F(0)
+                for x in range(1<<n):
+                    w=F(1)
+                    for i,(r,a) in enumerate(zip(rows,t)):
+                        chi=(-1)**parity(r&x)
+                        w*= (2*abs(a) if a*chi>0 else 0) if i in C else 1+a*chi
+                    num+=w
+                target=F(1)
+                for i in C:target*=abs(t[i])
+                assert num/z==target;checks+=1;activation+=1
             for g in groups:
                 if len(g)==1:
                     i=g[0];assert contracted(rows,t,rows[i])==t[i];checks+=1;coloop+=1
@@ -109,6 +123,6 @@ def main():
     assert not any(y&S==S and not y&E and all(not parity(y&r) for r in rows) for y in range(256));checks+=1
     # Explicit frustrated cancellation with a nonzero character in the row span.
     assert contracted([3,3],[F(1,2),F(-1,2)],3)==0;checks+=1
-    print(checks,'exact controls PASS;',zeros,'signed zero supported characters;',coloop,'single-row components; central star',len(rows),'literal faces')
+    print(checks,'exact controls PASS;',zeros,'signed zero supported characters;',coloop,'single-row components;',activation,'activation joint tests; central star',len(rows),'literal faces')
 
 if __name__=='__main__':main()
