@@ -1,5 +1,8 @@
 # Sudoku exact spectral distribution and separator geometry
 
+**Current controlling cut:** [SudokuWholeGeometryP0.md](SudokuWholeGeometryP0.md). Squarefree boundary convolution is the complete finite nonlinear receiver; generic phase search and uniform perceptron margin are no longer product correctness prerequisites. Historical proof bodies/receipts below remain separate from compiler acceptance.
+
+
 Owner: Johl Brown / DASHI, for the present coordinate decomposition and
 integration. Classical exact cover, tensor Fourier analysis, ANOVA/Möbius
 inversion, Hall matching, and Sudoku fish rules are prior art. This is not
