@@ -2463,5 +2463,127 @@ theorem actual_quantitative_height {q : ℕ} [NeZero q]
 #print axioms midpoint_clearance_with_boundary
 #print axioms actual_quantitative_height
 
+
+-- One positive mass pays both near and far paired differences.
+-- Earlier separate near/outer sums charged M twice. Pointwise
+-- domination by a COMMON coefficient removes the second charge.
+open Dashi.GRHEPPerronPairedExact Dashi.GRHEPDivisorFiberExact
+open Dashi.GRHEPReflectedBudgetExact
+
+theorem paired_mass_pointwise {s w p : ℂ} {h M : ℝ}
+    (hM : 1/2≤M)
+    (hsep : 1/((13/12)*M+1)≤|p.im-h|)
+    (hline : p.re=1/2) (hs : s.im=h)
+    (hw : w.re=2) (hwi : w.im=h) (hD : ‖w-s‖≤3) :
+    ‖(s-p)⁻¹-(w-p)⁻¹‖≤
+      (13/6)*((13/12)*M+1)*reflectedMass (p.im-h) := by
+  let J := (13/12:ℝ)*M
+  let y := p.im-h
+  have hJ : 1/2≤J := by dsimp [J]; linarith
+  have hd : 0<1/(J+1) := by positivity
+  have hsi : |y|≤‖s-p‖ := by
+    have H := Complex.abs_im_le_norm (s-p)
+    rw [Complex.sub_im,hs] at H
+    simpa [y,abs_sub_comm] using H
+  have hwi' : |y|≤‖w-p‖ := by
+    have H := Complex.abs_im_le_norm (w-p)
+    rw [Complex.sub_im,hwi] at H
+    simpa [y,abs_sub_comm] using H
+  have hwr : (3/2:ℝ)≤‖w-p‖ := by
+    have H := Complex.abs_re_le_norm (w-p)
+    rw [Complex.sub_re,hw,hline] at H
+    norm_num at H
+    exact H
+  change ‖(s-p)⁻¹-(w-p)⁻¹‖≤(13/6)*(J+1)*reflectedMass y
+  by_cases hy : |y|≤1
+  · have H := paired_norm_bound hd (by norm_num : (0:ℝ)<3/2)
+      (hsep.trans hsi) hwr hD
+    have he : 3/((1/(J+1))*(3/2))=2*(J+1) := by
+      field_simp [show J+1≠0 by linarith] <;> ring
+    rw [he] at H
+    have hm := reflected_near y hy
+    apply H.trans
+    have hp := mul_le_mul_of_nonneg_left hm
+      (show 0≤(13/6:ℝ)*(J+1) by positivity)
+    nlinarith only [hp]
+  · have hy1 : 1≤|y| := le_of_lt (lt_of_not_ge hy)
+    have hy0 : 0<|y| := by linarith
+    have H := paired_norm_bound hy0 hy0 hsi hwi' hD
+    rw [← sq, sq_abs] at H
+    apply H.trans
+    have ho := reflected_outer y hy1
+    apply ho.trans
+    apply mul_le_mul_of_nonneg_right _ (reflectedMass_nonneg y)
+    linarith
+
+theorem actual_paired_height_budget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {T h σ : ℝ} (hT : 10≤T) (hh1 : T-1≤|h|) (hh2 : |h|≤T+1)
+    (hσ : -1≤σ ∧ σ≤3)
+    (hsep : ∀ p, IsNontrivialZeroL χ p →
+      1/((13/12)*(Real.log ((q:ℝ)*(T+1))+0.5)+1)≤|p.im-h|) :
+    let M := Real.log ((q:ℝ)*(T+1))+0.5
+    let J := (13/12:ℝ)*M
+    ‖logDeriv (completedLSym χ) (point σ h)-
+      logDeriv (completedLSym χ) (point 2 h)‖≤2*J*(J+1) := by
+  dsimp
+  let M := Real.log ((q:ℝ)*(T+1))+0.5
+  let J := (13/12:ℝ)*M
+  let C := (13/6:ℝ)*(J+1)
+  let s := point σ h
+  let w := point 2 h
+  have hqR : (2:ℝ)≤q := by exact_mod_cast (show 2≤q by omega)
+  have hM : 1/2≤M := by
+    dsimp [M]
+    have H := Real.log_nonneg (show 1≤(q:ℝ)*(T+1) by nlinarith [mul_nonneg
+      (show 0≤(q:ℝ)-2 by linarith) (show 0≤T+1 by linarith)])
+    linarith
+  have hJ : 1/2≤J := by dsimp [J]; linarith
+  have hC : 0≤C := by dsimp [C]; positivity
+  have hsep0 : 0<1/(J+1) := by positivity
+  have hs : completedLSym χ s≠0 := by
+    intro h
+    have hZ := (completedLSym_eq_zero_iff hq hp).mp h
+    have H := hsep s hZ
+    simp [s] at H
+    exact (not_le_of_gt hsep0) H
+  have hw : completedLSym χ w≠0 :=
+    Dashi.GRHEPActualReflectionExact.completed_ne_of_re_outside χ hq hp
+      (Or.inr (by simp [w]))
+  have hD : ‖w-s‖≤3 := by
+    have he : w-s=((2-σ:ℝ):ℂ) := by
+      apply Complex.ext <;> simp [w,s,point] <;> ring
+    rw [he,Complex.norm_real,Real.norm_eq_abs,abs_le]
+    constructor <;> linarith [hσ.1,hσ.2]
+  have hMass := actual_mass_band_cap χ hq hp hGRH hT hh1 hh2
+  have hsum := (massTerm_summable χ hq hp hGRH h).hasSum.mul_left C
+  have hpoint (p : Carrier χ hq hp) :
+      ‖(zeroMultL χ p:ℂ)*((s-(p:ℂ))⁻¹-(w-(p:ℂ))⁻¹)‖≤
+      C*massTerm χ hq hp h p := by
+    have hZ : IsNontrivialZeroL χ p := by
+      simpa only [LZeros_carrier,Set.mem_setOf_eq] using p.2
+    have H := paired_mass_pointwise (s:=s) (w:=w) (p:=(p:ℂ))
+      hM (hsep p hZ) (hGRH p hZ) (by simp [s]) (by simp [w])
+      (by simp [w]) hD
+    rw [norm_mul,Complex.norm_natCast]
+    unfold massTerm
+    dsimp [C,J]
+    have H' := mul_le_mul_of_nonneg_left H (Nat.cast_nonneg (α:=ℝ) (zeroMultL χ p))
+    nlinarith only [H']
+  have H := tsum_of_norm_bounded hsum hpoint
+  have hpaired := completed_paired_actual χ hq hp (completed_order_actual χ hq hp) hs hw
+  change ‖logDeriv (completedLSym χ) s-logDeriv (completedLSym χ) w‖≤2*J*(J+1)
+  rw [hpaired]
+  simp only [one_div] at H ⊢
+  apply H.trans
+  change C*mass χ hq hp h≤_
+  have H' := mul_le_mul_of_nonneg_left hMass hC
+  dsimp [C,J] at H' ⊢
+  nlinarith only [H']
+
+#print axioms paired_mass_pointwise
+#print axioms actual_paired_height_budget
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
