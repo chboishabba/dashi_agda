@@ -13,7 +13,7 @@ namespace Dashi.GRHEPPerronMangoldtExact
 open Complex Set MeasureTheory Filter Zeta23 Zeta23.ThmE
 open Dashi.GRHEPPerronKernelExact Dashi.GRHEPExistingAnalyticExact
 open Dashi.GRHDirichletWeightedPrimeExact
-open scoped Interval ArithmeticFunction LSeries.notation
+open scoped Interval BigOperators ArithmeticFunction LSeries.notation
 
 def coeff {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) : ℂ :=
     χ (n : ZMod q)*(Λ n:ℂ)
@@ -88,7 +88,8 @@ def majorant {q : ℕ} (χ : DirichletCharacter ℂ q) (x c : ℝ) (n : ℕ) : �
 
 theorem majorant_summable {q : ℕ} (χ : DirichletCharacter ℂ q)
     (x : ℝ) {c : ℝ} (hc : 1<c) : Summable (majorant χ x c) := by
-  have h := coeff_summable χ (s:=(c:ℂ)) (by simpa using hc)
+  have h : Summable (LSeries.term (coeff χ) (c:ℂ)) :=
+    coeff_summable χ (s:=(c:ℂ)) (by simpa using hc)
   exact h.norm.mul_right _
 
 theorem summand_majorized {q : ℕ} (χ : DirichletCharacter ℂ q)
@@ -115,7 +116,8 @@ theorem integrand_hasSum {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     funext (summand_eq χ hx c t)
   rw [he,actualIntegrand,perron_integrand_source χ hq hp x hs]
   change HasSum _ ((LSeries (coeff χ) (point c t))*_)
-  exact h.hasSum.mul_right _
+  have hsum : Summable (LSeries.term (coeff χ) (point c t)) := h
+  exact hsum.hasSum.mul_right _
 
 -- The actual finite interval, not an infinite vertical integral. Use
 -- Mathlib's existing countable dominated-convergence theorem, with a
