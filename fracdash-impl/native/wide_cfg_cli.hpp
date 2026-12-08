@@ -41,7 +41,8 @@ inline void source(const T::State& s){
 inline void epochFields(const L::EpochHistory& e){
     std::cout<<"\"current_generation\":\""<<e.current<<"\",\"next_generation\":\""<<e.next<<"\",\"suspended_generations\":[";
     for(std::size_t i=0;i<e.suspended.size();++i){
-        if(i)std::cout<<',';std::cout<<'\"'<<e.suspended[i]<<'\"';
+        if(i)std::cout<<',';
+        std::cout<<'\"'<<e.suspended[i]<<'\"';
     }
     std::cout<<']';
 }
