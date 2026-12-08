@@ -305,3 +305,65 @@ receiverQuotaLeft a b = refl
 
 receiverQuotaRight : ∀ a b → cutAllowance (receiverSplit false a b) ≡ cutAllowance b
 receiverQuotaRight a b = refl
+
+
+-- Same-observation intersection. A retained receiver envelope constrains
+-- the entire contribution, not an extra additive term in the transport.
+-- The positive common witness is what makes the intersection nonempty.
+belowMin : ∀ {v a b : Nat} → v ≤ a → v ≤ b → v ≤ (a ⊓ b)
+belowMin z≤n q = z≤n
+belowMin (s≤s p) (s≤s q) = s≤s (belowMin p q)
+
+minBelowLeft : ∀ (a b : Nat) → (a ⊓ b) ≤ a
+minBelowLeft zero b = z≤n
+minBelowLeft (suc a) zero = z≤n
+minBelowLeft (suc a) (suc b) = s≤s (minBelowLeft a b)
+
+minBelowRight : ∀ (a b : Nat) → (a ⊓ b) ≤ b
+minBelowRight zero b = z≤n
+minBelowRight (suc a) zero = z≤n
+minBelowRight (suc a) (suc b) = s≤s (minBelowRight a b)
+
+meetSame : (a b : Enclosed) → value a ≡ value b → Enclosed
+meetSame a b eq =
+  enclosed (low a ⊔ low b) (value a) (high a ⊓ high b)
+    (⊔-least (lower a) (subst (λ v → low b ≤ v) (sym eq) (lower b)))
+    (belowMin (upper a) (subst (λ v → v ≤ high b) (sym eq) (upper b)))
+
+meetRetainsLeft : ∀ a b eq →
+  (low a ≤ low (meetSame a b eq)) ×
+  (high (meetSame a b eq) ≤ high a)
+meetRetainsLeft a b eq =
+  m≤m⊔n (low a) (low b) , minBelowLeft (high a) (high b)
+
+meetRetainsRight : ∀ a b eq →
+  (low b ≤ low (meetSame a b eq)) ×
+  (high (meetSame a b eq) ≤ high b)
+meetRetainsRight a b eq =
+  m≤n⊔m (low b) (low a) , minBelowRight (high a) (high b)
+
+meetPreservesBudget : ∀ (a : Budgeted) b eq →
+  high (meetSame (interval a) b eq) ≤
+  low (meetSame (interval a) b eq) + allowance a
+meetPreservesBudget a b eq =
+  ≤-trans (minBelowLeft (high (interval a)) (high b))
+    (≤-trans (widthBound a)
+      (+-mono-≤ (m≤m⊔n (low (interval a)) (low b)) ≤-refl))
+
+-- Revision equality is meaningful only within the SAME owning physical
+-- observation function. It is not global source identity, nor evidence
+-- that unrelated observations with equal integer stamps are equal.
+Revision : Set
+Revision = Nat × Nat
+
+sameRevisionValue : (physical : Revision → Nat)
+  {old current : Revision} → old ≡ current →
+  physical old ≡ physical current
+sameRevisionValue physical eq = cong physical eq
+
+meetAtRevision : (physical : Revision → Nat)
+  {old current : Revision} (a b : Enclosed) →
+  value a ≡ physical old → value b ≡ physical current →
+  old ≡ current → Enclosed
+meetAtRevision physical a b av bv revisionEq =
+  meetSame a b (trans av (trans (sameRevisionValue physical revisionEq) (sym bv)))
