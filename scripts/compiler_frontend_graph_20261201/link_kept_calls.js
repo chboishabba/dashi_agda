@@ -7,7 +7,8 @@
 const {lower}=require("./lower_kept_cfg"),G=require("./lower_kept_guarded_array"),{validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
 const keyOK=k=>typeof k==="string"&&/^(0|[1-9a-f][0-9a-f]{0,31})$/.test(k);
-function link(records,root,{wide=false,pointerBits=null}={}){
+function link(records,root,{wide=false,pointerBits=null,checkedLoans=false}={}){
+ need(!checkedLoans||!wide,"checked local loans use guarded scalar chart");
  need(Array.isArray(records)&&records.length>0&&records.length<=1000&&keyOK(root),"link input");
  const byKey=new Map();
  for(const x of records){
@@ -22,7 +23,7 @@ function link(records,root,{wide=false,pointerBits=null}={}){
   // Deterministic source-feature admission: never fall back from a
   // failed guarded/loan check into the legacy scalar adapter.
   const guarded=/\b(?:repeat\(|borrow |checked add\(|len _|origin 'o)|\[[_]/.test(x.body);
-  const g=wide?lower(x.body,x.table,{linked:true,wide:true,pointerBits}):guarded?G.lower(x.body,x.table,{linked:true}):lower(x.body,x.table,{linked:true});
+  const g=wide?lower(x.body,x.table,{linked:true,wide:true,pointerBits}):checkedLoans?G.lower(x.body,x.table,{linked:true,checkedLoans:true,coordinates:x.coordinates}):guarded?G.lower(x.body,x.table,{linked:true}):lower(x.body,x.table,{linked:true});
   bodies.set(key,g);
   for(const call of g.calls){need(byKey.has(call.key),"unresolved direct callee "+call.key);if(!bodies.has(call.key))queue.push(call.key)}
   need(queue.length<=10000,"link discovery budget");
@@ -49,7 +50,7 @@ function link(records,root,{wide=false,pointerBits=null}={}){
  need(cursor<=10000,"linked row cap");
  const edge=(target=0,phi=[])=>({target,phi});
  const row=(op,dst=0,a=0,yes=edge(),no=edge())=>({op,dst,a,b:0,literal:0,yes,no});
- const rows=[],origins=[],functions=[],sourceIntervals=[],sourceFaults=[];
+ const rows=[],origins=[],functions=[],sourceIntervals=[],sourceFaults=[],loanEvents=[];
  function emit(r,o){rows.push(r);origins.push(o)}
  function stores(args,o){for(let i=1;i<args.length;i++)emit(row("store",owned+i-1,args[i],edge(rows.length+1)),o+":arg-store:"+i)}
  function receive(lanes,o){for(let j=0;j<lanes.length;j++){emit(row("load",lanes[j],resultBase+j,edge(rows.length+1)),o+":result-load:"+j);emit(row("store",resultBase+j,zero,edge(rows.length+1)),o+":result-clear:"+j)}}
@@ -95,8 +96,9 @@ function link(records,root,{wide=false,pointerBits=null}={}){
   need(rows.length===end,"body extent");
   if(wide)for(const f of g.sourceFaults??[])sourceFaults.push({...f,row:starts[f.row],origin:"item:"+key+":"+f.origin});
   if(wide)for(const v of g.sourceIntervals)sourceIntervals.push({...v,origin:"item:"+key+":"+v.origin,start:starts[v.start],end:v.end===g.rows.length?end:starts[v.end]});
+  if(checkedLoans)for(const e of g.loanEvents)loanEvents.push({...e,itemKey:key,row:starts[e.row],origin:"item:"+key+":"+e.origin});
   functions.push({key,name:byKey.get(key).name,entry,rows:end-entry,registers:g.registers,args:g.args,memory:g.memory});
  }
- return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root,ownedMemory:owned,mailbox,...(wide?{resultMailbox,wordLayout:bodies.get(root).wordLayout,sourceArity:bodies.get(root).sourceArity,sourceIntervals,sourceFaults}:{})});
+ return validate({registers,memory,args:rootArity,entry:0,rows,origins,functions,root,ownedMemory:owned,mailbox,...(checkedLoans?{loanEvents}:{}),...(wide?{resultMailbox,wordLayout:bodies.get(root).wordLayout,sourceArity:bodies.get(root).sourceArity,sourceIntervals,sourceFaults}:{})});
 }
 module.exports={link};
