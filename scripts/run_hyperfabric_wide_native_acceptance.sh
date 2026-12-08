@@ -33,6 +33,7 @@ node "$frontend/check_guarded_blaze.js" "$out/hf_run" "$out/guarded-process" | t
 node "$frontend/check_guarded_array_cfg.js" "$out/hf_run" "$out/join-process" | tee "$out/join-process.log"
 node "$frontend/check_guarded_loans.js" "$out/hf_run" "$out/loan-process" | tee "$out/loan-process.log"
 node "$frontend/check_linked_memory.js" "$out/hf_run" "$out/frame-process" | tee "$out/frame-process.log"
+node "$frontend/check_wide_product_chart.js" | tee "$out/wide-product-chart.log"
 node "$frontend/check_wide_object_chart.js" "$out/hf_run" "$out/wide-object-process" | tee "$out/wide-object-chart.log"
 node "$frontend/check_wide_quotient_residual.js" "$out/hf_run" "$out/wide-quotient-process" | tee "$out/wide-quotient-residual.log"
 node "$frontend/check_wide_compound_abi.js" "$out/hf_run" "$out/wide-compound-process" | tee "$out/wide-compound-abi.log"

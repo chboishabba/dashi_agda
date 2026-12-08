@@ -19,8 +19,17 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
  const small=(s,cap)=>{let n=Number(s);need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"index bound");return n};
  function type(id){let k=types.get(small(id,1000000));need(k!==undefined,"unknown type")}
  function u8(id){need(types.get(small(id,1000000))===true,"not a resolved u8 type")}
- function scalar(id){
-  type(id);const name=typeRows.get(+id),a=name.match(/^Array\(PTy\((\d+)\), PTy\((\d+)\)\)$/)||name.match(/^array t(\d+) t(\d+)$/);
+ function scalar(id,seen=new Set()){
+  type(id);id=+id;need(!seen.has(id)&&seen.size<32,"recursive or excessively deep value type");
+  const next=new Set([...seen,id]),name=typeRows.get(id);
+  const tuple=name.match(/^Tuple\(List \{ start: (\d+), len: (\d+) \}\)$/)||name.match(/^tuple <(\d+),(\d+)>$/);
+  if(wide&&tuple&&+tuple[2]>0){
+   const start=small(tuple[1],1000000),n=small(tuple[2],256),fields=[];
+   for(let j=0;j<n;j++){const t=lists.get(start+j);need(t!==undefined,"tuple field type");const f=scalar(t,next);need(!f.never,"uninhabited tuple field");fields.push(f)}
+   const width=fields.reduce((v,f)=>v+f.width,0);need(width<=4096,"tuple chart capacity");
+   return {width,signed:false,bool:false,fields};
+  }
+  const a=name.match(/^Array\(PTy\((\d+)\), PTy\((\d+)\)\)$/)||name.match(/^array t(\d+) t(\d+)$/);
   if(!a)return Wide.scalar(name,pointerBits);
   need(wide,"wide array type");const elemName=typeRows.get(+a[1]),length=typeRows.get(+a[2]);
   const elem=Wide.scalar(elemName,pointerBits),n=length?.match(/^ConstValue \{ ty: PTy\((\d+)\), bits: (\d+) \}$/)||length?.match(/^constvalue t(\d+) 0x([0-9a-f]+)$/);
@@ -51,7 +60,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
   }
   m=raw.match(/^const c(\d+) = scalar 0x([0-9a-f]+): t(\d+)$/);
   if(m){need(+m[1]===constants.length&&constants.length<256&&m[2].length<=(wide?32:2),"constant row");
-   if(wide){const t=scalar(m[3]),value=BigInt("0x"+m[2]);need(value<(1n<<BigInt(t.width)),"wide constant range");constants.push({type:t,value})}
+   if(wide){const t=scalar(m[3]),value=BigInt("0x"+m[2]);need(!t.array&&!t.fields&&!t.never&&value<(1n<<BigInt(t.width)),"wide constant range");constants.push({type:t,value})}
    else{u8(m[3]);constants.push(parseInt(m[2],16))}continue}
   throw Error("unsupported declaration: "+raw);
  }
@@ -59,11 +68,12 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
  const chart=blockChart(blocks),target=chart.target;
  need(blocks.size<=1024,"block count");
  const tuples=new Map(),tupleDefs=new Set();
+ const checkedLocals=new Set(chart.blocks.flatMap(lines=>lines.map(x=>x.s.match(/^_(\d+) = checked (?:add|sub|mul)\(/)?.[1]).filter(x=>x!==undefined).map(Number)));
  if(guarded||wide){
   for(let i=0;i<localTypes.length;i++){
    const ty=localTypes[i];if(types.get(ty)===true)continue;
    const m=typeRows.get(ty)?.match(/^Tuple\(List \{ start: (\d+), len: 2 \}\)$/)||typeRows.get(ty)?.match(/^tuple <(\d+),2>$/);
-   if(wide&&!m){scalar(ty);continue}
+   if(wide&&!checkedLocals.has(i)){scalar(ty);continue}
    need(i>args&&m,"guarded non-scalar local");
    const start=+m[1],value=lists.get(start),flag=lists.get(start+1);
    need((wide?Wide.isInt(scalar(value)):types.get(value)===true)&&["Bool","bool"].includes(typeRows.get(flag)),"checked tuple type");
@@ -71,12 +81,18 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
   }
  }else if(linked){localTypes.forEach(u8)}
  if(wide){localTypes.forEach((t,i)=>scalar(tuples.get(i)?.value??t));
-  need(localTypes.slice(1,args+1).every(t=>!scalar(t).never&&!scalar(t).array)&&!scalar(localTypes[0]).array,"uninhabited argument or compound ABI");
+  need(localTypes.slice(1,args+1).every(t=>!scalar(t).never),"uninhabited argument");
  }
  const R=locals.length,parsed=new Map(),totalRef={value:0};
  const local=s=>{let i=small(s,R-1);return i};
  function operand(s){
   const indexed=wide&&s.match(/^copy _(\d+)\[_(\d+)\]$/);if(indexed){const reg=local(indexed[1]),index=local(indexed[2]);need(scalar(localTypes[reg]).array&&scalar(localTypes[index]).pointer&&!scalar(localTypes[index]).signed,"array index type");return {reg,index,move:false,constant:false}}
+  const projected=wide&&s.match(/^copy _(\d+)\.([0-9]+):t(\d+)$/);
+  if(projected&&!tuples.has(local(projected[1]))){
+   const reg=local(projected[1]),ty=typeRows.get(localTypes[reg]),m=ty.match(/^Tuple\(List \{ start: (\d+), len: (\d+) \}\)$/)||ty.match(/^tuple <(\d+),(\d+)>$/);
+   need(m&&+projected[2]<+m[2]&&lists.get(+m[1]+ +projected[2])===+projected[3],"tuple projection type");
+   return {reg,field:+projected[2],move:false,constant:false};
+  }
   let field=s.match(/^copy _([0-9]+)\.0:t(\d+)$/);if(field){const li=local(field[1]);
    if(guarded||wide)need(tuples.has(li)&&tuples.get(li).value===+field[2],"checked value projection");
    else need(!linked,"projected operand in linked body");
@@ -94,6 +110,16 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
    else if((m=s.match(/^_(\d+) = tuple t(\d+)\(\)$/))){
     if(wide){const dst=local(m[1]);need(localTypes[dst]===+m[2]&&scalar(localTypes[dst]).unit,"unit tuple type");r={op:"unit",dst,reads:[]}}
     else{need(!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]}}
+   }
+   else if(wide&&(m=s.match(/^_(\d+) = tuple t(\d+)\((.+)\)$/))){
+    const dst=local(m[1]),t=scalar(localTypes[dst]);need(localTypes[dst]===+m[2]&&t.fields,"tuple construction type");
+    const reads=m[3].split(", ").map(operand);need(reads.length===t.fields.length,"tuple arity");
+    r={op:"tuple",dst,reads};
+   }
+   else if(wide&&(m=s.match(/^_(\d+)\.([0-9]+):t(\d+) = (.+)$/))){
+    const dst=local(m[1]);need(!tuples.has(dst),"checked tuple field write");
+    const field=operand("copy _"+m[1]+"."+m[2]+":t"+m[3]);need(field.field!==undefined,"tuple field write");
+    const rhs=operand(m[4]);need(!rhs.move||rhs.reg!==dst,"move owner during field update");r={op:"fieldStore",dst,field:field.field,reads:[{reg:dst,move:false,constant:false},rhs]};
    }
    else if(wide&&(m=s.match(/^_(\d+) = checked (add|sub|mul)\((.+), (.+)\)$/))){
     const dst=local(m[1]),t=tuples.get(dst);need(t&&!tupleDefs.has(dst),"unique wide checked tuple");
@@ -167,7 +193,7 @@ function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=nul
  const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
  const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
  const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
- function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check){need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.index!==undefined)need(state.has(x.index),"uninitialized array index "+r.origin)}if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(["div","rem","shl","shr","bitand","bitor","bitxor","cast","arrayRepeat","arrayLen","arrayStore"].includes(r.op)||r.op==="copy"||r.op==="unit"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="mul"||r.op==="checkedMulWide"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check){need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.index!==undefined)need(state.has(x.index),"uninitialized array index "+r.origin)}if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(["div","rem","shl","shr","bitand","bitor","bitxor","cast","arrayRepeat","arrayLen","arrayStore","tuple","fieldStore"].includes(r.op)||r.op==="copy"||r.op==="unit"||r.op==="compare"||r.op==="add"||r.op==="sub"||r.op==="mul"||r.op==="checkedMulWide"||r.op==="checkedAdd"||r.op==="checkedAddWide"||r.op==="checkedSubWide"||r.op==="call")state.add(r.dst)}return state}
  const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
  for(const i of reachable){const last=parsed.get(i).at(-1);need(last.op!=="unreachable","reachable unreachable terminator");if(wide&&last.op==="halt")need(!scalar(localTypes[0]).never,"reachable return of Never");transfer(i,ins[i],true)}
  if(wide)return Wide.lowerParsed({localTypes:localTypes.map((t,i)=>scalar(tuples.get(i)?.value??t)),constants,args,parsed,blocks:blocks.size,linked});
