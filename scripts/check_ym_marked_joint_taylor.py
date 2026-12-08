@@ -200,9 +200,12 @@ def adjacent(lifts,k,mu,nu,w,part='all'):
     Hi,Ho,I,O,_=shear(lifts,k,zero,w);Hr,Hor,Ir,Or,_=shear(lifts,k,-s,w)
     _,_,_,On,_=shear(lifts,-k,zero,w);_,_,_,Onr,_=shear(lifts,-k,s,w)
     out={};errs=[]
-    if part in ('all','tadpole'):
-        R=block(lifts,k,s,w,v,nu,True,0,probes=(O,On));S=block(lifts,k,s,w,v,nu,True,2,probes=(O,On))
-        out['tadpole']=mp(mat(inv(Ho),add(mp(R,lambda a:2*a),S)),lambda a:.5*np.trace(a).real)
+    if part in ('all','tadpole','tadpole0'):
+        R=block(lifts,k,s,w,v,nu,True,0,probes=(O,On))
+        out['tadpole0']=mp(mat(inv(Ho),R),lambda a:np.trace(a).real)
+    if part in ('all','tadpole','tadpole2'):
+        S=block(lifts,k,s,w,v,nu,True,2,probes=(O,On))
+        out['tadpole2']=mp(mat(inv(Ho),S),lambda a:.5*np.trace(a).real)
         out['haar']=haar(lifts,s,v,outer_only=True)
     if part in ('all','same'):
         B=block(lifts,k,s,w,v,nu,probes=(Or,On));bb,err=bubble(Ho,Hor,B);out['same']=mp(bb,lambda a:-.5*a);errs.append(err)
@@ -224,7 +227,7 @@ def adjacent(lifts,k,mu,nu,w,part='all'):
 def main():
     import argparse
     from check_ym_mixed_wave_generated import Mixed
-    ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,default=1);ap.add_argument('--source',choices=['uniform','weighted','spatial','zero'],default='weighted');ap.add_argument('--node',type=int,nargs=4,default=[0]*4);ap.add_argument('--mode',choices=['joint','linear','adjacent'],default='joint');ap.add_argument('--part',choices=['all','tadpole','same','forward','reverse'],default='all');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--depth',type=int,default=1);ap.add_argument('--source',choices=['uniform','weighted','spatial','zero'],default='weighted');ap.add_argument('--node',type=int,nargs=4,default=[0]*4);ap.add_argument('--mode',choices=['joint','linear','adjacent'],default='joint');ap.add_argument('--part',choices=['all','tadpole','tadpole0','tadpole2','same','forward','reverse'],default='all');a=ap.parse_args()
     lifts=Mixed(a.depth).lifts;ch=lifts[0].ch;k=np.pi*np.array(a.node);w=np.ones(len(ch.faces)) if a.source=='uniform' else (np.arange(len(ch.faces))%6==0).astype(float) if a.source=='weighted' else (np.arange(len(ch.faces))//6%2==0).astype(float) if a.source=='spatial' else np.zeros(len(ch.faces))
     if a.mode=='linear':linear_check(lifts,k,np.eye(4)[0],w);return
     if a.mode=='adjacent':adjacent(lifts,k,0,1,w,a.part);return
