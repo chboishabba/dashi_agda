@@ -13,7 +13,8 @@ function orbitAcquire(n,source,caps={}){
   const patterns=d=>{if(!cache.has(d))cache.set(d,reps(d));return cache.get(d)};
   for(const f of source){
    ck(Array.isArray(f.scope)&&Array.isArray(f.allow),"factor");pay(1+f.scope.length);reserve(1+f.scope.length);
-   ck(f.scope.length<=w+1&&f.scope.every(v=>Number.isSafeInteger(v)&&v>=0&&v<n)&&new Set(f.scope).size===f.scope.length,"scope");
+   ck(f.scope.every(v=>Number.isSafeInteger(v)&&v>=0&&v<n)&&new Set(f.scope).size===f.scope.length,"scope");
+   if(f.scope.length>w+1)return done("UNKNOWN",{reason:"input factor width"});
    const allow=new Set();for(const a of f.allow){pay(1+a.length);ck(a.length===f.scope.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<3),"pattern");const k=canon(a);reserve(k.length+1);allow.add(k)}
    if(!allow.size)return done("EMPTY");factors.push({scope:f.scope.slice(),allow});
   }
@@ -68,13 +69,25 @@ function campaign(O,Old){
   let q=orbitAcquire(n,F,caps);if(q.status==="UNKNOWN")refused++;else ck(q.status===(yes?"WITNESS":"EMPTY"),"factor oracle");random++
  }
  // All 32 ternary masks and every ordered pair of masks glued through one variable.
+ let twoLeg=0,nonPairwise=0;const tuple=(n,k)=>Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);
+ const admits=(m,x)=>Boolean(m>>R.findIndex(a=>a.join("")===key(x))&1);
+ for(let m=0;m<32;m++){
+  const T=Array.from({length:27},(_,k)=>tuple(3,k)).filter(x=>admits(m,x)),P=[[0,1],[0,2],[1,2]].map(([i,j])=>new Set(T.map(x=>2*Number(x[i]===x[j]))));
+  const J=Array.from({length:27},(_,k)=>tuple(3,k)).filter(x=>[[0,1],[0,2],[1,2]].every(([i,j],l)=>P[l].has(2*Number(x[i]===x[j]))));
+  if(J.length!==T.length)nonPairwise++;
+ }
+ for(let a=0;a<32;a++)for(let b=0;b<32;b++){
+  const F=[{scope:[0,1,2],allow:R.filter((_,i)=>a>>i&1)},{scope:[1,2,3],allow:R.filter((_,i)=>b>>i&1)}];
+  let yes=false;for(let k=0;k<81;k++){let x=tuple(4,k);if(admits(a,x.slice(0,3))&&admits(b,x.slice(1)))yes=true}
+  const q=orbitAcquire(4,F,caps);ck(q.status===(yes?"WITNESS":"EMPTY"),"two-leg composition");twoLeg++;
+ }
  let maskTests=0;for(let a=0;a<32;a++)for(let b=0;b<32;b++){const F=[{scope:[0,1,2],allow:R.filter((_,i)=>a>>i&1)},{scope:[2,3,4],allow:R.filter((_,i)=>b>>i&1)}];let q=orbitAcquire(5,F,{...caps,width:3});ck(q.status===((a&&b)?"WITNESS":"EMPTY"),"one-leg gluing");maskTests++}
  let family=[];for(let k of [4,16,64,256]){let n=k+3,E=[];for(let i=0;i<3;i++)for(let j=3;j<n;j++)E.push([i,j]);
   let q=graphOrbit(n,E,{...caps,width:3},O),old=Old.graphAcquire(n,E,{...caps,core:0,piece:4});ck(q.status==="WITNESS"&&q.peak===3&&q.nonpair>0&&old.status==="UNKNOWN","three-connected family");family.push({n,edges:E.length,steps:q.steps,peak:q.peak,rows:q.rows,tests:q.tests,work:q.work,old:old.status})}
  // Star plus triangle: K4, pair projections of star alone are universal.
  const F=[{scope:[0,1,2],allow:R.slice(0,4)},...[ [0,1],[0,2],[1,2] ].map(scope=>({scope,allow:[[0,1]]}))];ck(orbitAcquire(3,F,caps).status==="EMPTY","rainbow obstruction");
  for(let k of ["work","cells"])ck(orbitAcquire(1,[],{...caps,[k]:0}).status==="UNKNOWN","budget");
- return {graphs,points,random,factorPoints,refused,maskTests,family}
+ return {graphs,points,random,factorPoints,refused,maskTests,twoLeg,nonPairwise,family}
 }
 module.exports={orbitAcquire,graphOrbit,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_kernel_overlap_20261208.js'),require('./check_pnp_colour_orbit_separator_20261208.js')),null,2));
