@@ -163,3 +163,73 @@ module SignedSource (Scope Var : Set) (Inc : Scope → Var → Set)
     subst (ruleOK (rule s)) (countCong a b eq (occurrences s))
 
   module Fabric = Incidence Scope Var Inc accept respect
+
+
+-- §132: exact cofactor join/reopen on the existing section consumer.
+-- The retained interface is shared by every active factor. The untouched
+-- factors are independent of the eliminated Bool, not of the interface.
+import DASHI.Crypto.ConstraintCouplingSearchExact as Coupling
+
+module Bucket (Port Rest : Set)
+  (Active : Bool → Port → Set)
+  (Untouched : Port → Rest → Set) where
+
+  Original : Port → Rest → Set
+  Original p r = Σ Bool (λ b → Active b p × Untouched p r)
+
+  Contracted : Port → Rest → Set
+  Contracted p r = (Active false p ⊎ Active true p) × Untouched p r
+
+  contract : ∀ {p r} → Original p r → Contracted p r
+  contract (false , (a , t)) = inj₁ a , t
+  contract (true , (a , t)) = inj₂ a , t
+
+  reopenBucket : ∀ {p r} → Contracted p r → Original p r
+  reopenBucket (inj₁ a , t) = false , (a , t)
+  reopenBucket (inj₂ a , t) = true , (a , t)
+
+  reopenContract : ∀ {p r} (x : Original p r) →
+    reopenBucket (contract x) ≡ x
+  reopenContract (false , (a , t)) = refl
+  reopenContract (true , (a , t)) = refl
+
+  contractReopen : ∀ {p r} (x : Contracted p r) →
+    contract (reopenBucket x) ≡ x
+  contractReopen (inj₁ a , t) = refl
+  contractReopen (inj₂ a , t) = refl
+
+-- Boolean table entry and selected existential witness. The choice is
+-- deterministic (false before true); it need not recover a previous
+-- arbitrary hidden choice if both cofactors hold.
+joinBit : Bool → Bool → Bool
+joinBit false b = b
+joinBit true b = true
+
+module BooleanBucket (Port : Set) (a : Bool → Port → Bool) where
+
+  contractedBit : Port → Bool
+  contractedBit p = joinBit (a false p) (a true p)
+
+  selectBit : (p : Port) → contractedBit p ≡ true →
+    Σ Bool (λ b → a b p ≡ true)
+  selectBit p h with a false p in eq
+  ... | false = true , h
+  ... | true = false , eq
+
+  soundBit : (p : Port) (b : Bool) → a b p ≡ true →
+    contractedBit p ≡ true
+  soundBit p false h rewrite h = refl
+  soundBit p true h rewrite h with a false p
+  ... | false = refl
+  ... | true = refl
+
+-- Preserve the actual existing bounded-width accounting owner. This
+-- identity does not assert that arbitrary source graphs have small bags.
+sectionBagWork : Coupling.BoundedWidthDPCertificate → Nat
+sectionBagWork = Coupling.boundedWidthDPBound
+
+sectionBagWorkExact : (c : Coupling.BoundedWidthDPCertificate) →
+  sectionBagWork c ≡
+    Coupling.bagCount c * Coupling.statesPerBag c *
+      (Coupling.transitionWorkPerState c + Coupling.reconciliationWorkPerState c)
+sectionBagWorkExact = Coupling.boundedWidthWorkIsBagStateProduct
