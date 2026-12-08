@@ -304,3 +304,7 @@ The actual publication-branch proofs/paper0/StrictMarginExact.lean (blob f550ef4
 ## 8 December 2026 — portfolio pass 21
 
 The original normalized E8 conductor-tail parallelogram supplies a finite additive energy margin and a mathematical budget from two input cutoffs, not a continuum coercivity theorem. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+For a contraction and an orthogonal retained projection the original retained power error is at most binom(k,2)||QTP||||PTQ||; this is a two-sided finite-horizon margin, not continuum coercivity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

@@ -1006,3 +1006,7 @@ The original [centre](https://github.com/chboishabba/dashi_agda/blob/90f57229754
 ## 8 December 2026 — portfolio pass 21
 
 The conductor identity is a compatible quadratic-form identity, not the accessible constrained physical Einstein Hessian. The latter remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Returning-memory Schur complement is exact for a specified contraction, not an identified physical Einstein Hessian or constrained inverse. The physical Hessian producer remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

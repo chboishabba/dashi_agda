@@ -547,3 +547,7 @@ The diagonal-only description is superseded on the TOE branch by [actual Matrix2
 ## 8 December 2026 — portfolio pass 21
 
 The actual sumThread and arbitrary-depth conductor-tail parallelogram now have native algebraic bodies. Rational order Budget construction and real-coordinate completion remain open; the rational Thread is incomplete. No physical Hilbert realization follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Single-operator polynomial intertwining and exact returning-memory compression apply to an actual Hilbert contraction and projection. The finite rank result does not establish infinite-dimensional ISP or complete the real E8 tower. Native conductor order/Budget remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

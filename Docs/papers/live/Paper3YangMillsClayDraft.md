@@ -1360,3 +1360,7 @@ The [original admitted F19 source](https://github.com/chboishabba/dashi_agda/blo
 ## 8 December 2026 — portfolio pass 21
 
 P66 recovers the selected same-actor trace band; P70 supplies a relative spatial half-torus conditional margin; P73 excludes independent global quotient swaps as a uniform full-domain lower producer; P80 charges microscopic root defects. Common strict physical decay, joint exterior law and calibrated dense native correspondence remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+P83 supplies fixed-depth horizontal Fisher and marked shape row estimates plus exact direct insertion minus conditional covariance. The new two-sided return bound is conditional on a calibrated physical contraction and both actual leakage directions; no identification with Fisher or common decay. Latest marked sweep/variance equivalence needs actual uniform contraction and repeated-domain control. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).

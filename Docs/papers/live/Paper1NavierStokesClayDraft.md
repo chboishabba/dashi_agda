@@ -873,3 +873,7 @@ Lean #123 59eafe9b67d5 / c515e2aa71e6 constructs the actual cutoff Banach carrie
 ## 8 December 2026 — portfolio pass 21
 
 Six-lane head e11b8377 unchanged. Preserve the surviving joint angular/radial core obligation; nonlinear graph contraction elsewhere does not pay the NS high-frequency estimate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+The latest six-lane source 1afe4680 sharpens the discrete angular-floor absorption on its admitted mask; surviving NS joint core remains. A block return bound needs an actual contraction and calibrated same-operator leakage, not a replacement nonlinear Navier–Stokes estimate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
