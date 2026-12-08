@@ -1,5 +1,6 @@
 import GRHEPActualReflectionExact
 import GRHEPShiftedWidthMassExact
+import GRHEPScalarIntervalExact
 import Zeta23.ThmE.FullLineChiProof
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
@@ -736,6 +737,70 @@ theorem actual_L_nonreal_outside {q : ℕ} [NeZero q]
 
 #print axioms actual_L_zero_iff
 #print axioms actual_leftEdge_nonzero
+
+
+-- The original Lemma26 allowance can in fact be reached without an
+-- Euler-constant lower bound. At heights <=4 use the surplus in 8/h;
+-- at heights >=4 use the surplus in the two logarithms.
+-- This preserves the original reflected proof and its hypotheses.
+open Dashi.GRHEPScalarIntervalExact
+
+theorem actual_lemma26_no_gamma {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {s : ℂ} (hs : s.re < -1) (ht : 2<|s.im|) :
+    let w := (s+(parity χ:ℂ))/2
+    let z := (1-s+(parity χ:ℂ))/2
+    ‖logDeriv χ.LFunction s‖ ≤
+      |Real.log q-Real.log Real.pi|+
+      1.5*(Real.log ‖w‖+Real.log ‖z‖)+3.570+8/|s.im| := by
+  dsimp
+  let w := (s+(parity χ:ℂ))/2
+  let z := (1-s+(parity χ:ℂ))/2
+  let H := |s.im|
+  have hH : 0<H := by dsimp [H]; linarith
+  have hw : H/2≤‖w‖ := by
+    have he := Complex.abs_im_le_norm w
+    have hi : |w.im|=H/2 := by simp [w,H,Complex.div_ofNat_im,abs_div]
+    rw [hi] at he
+    exact he
+  have hz : H/2≤‖z‖ := by
+    have he := Complex.abs_im_le_norm z
+    have hi : |z.im|=H/2 := by simp [z,H,Complex.div_ofNat_im,abs_div]
+    rw [hi] at he
+    exact he
+  have hw1 : 1≤‖w‖ := by dsimp [H] at hw; linarith
+  have hz1 : 1≤‖z‖ := by dsimp [H] at hz; linarith
+  have hlogs : 0≤Real.log ‖w‖+Real.log ‖z‖ :=
+    add_nonneg (Real.log_nonneg hw1) (Real.log_nonneg hz1)
+  have hpib : Real.pi≤3.142 := ib_pi.2.trans (by norm_num)
+  have Hraw := reflected_norm_original_shape χ hq hp hs ht
+  change ‖logDeriv χ.LFunction s‖≤
+      |Real.log q-Real.log Real.pi|+
+      (Real.log ‖w‖+Real.log ‖z‖)/2+1+Real.pi+(Real.pi+2)/H at Hraw
+  apply Hraw.trans
+  change |Real.log q-Real.log Real.pi|+
+      (Real.log ‖w‖+Real.log ‖z‖)/2+1+Real.pi+(Real.pi+2)/H ≤
+      |Real.log q-Real.log Real.pi|+
+      1.5*(Real.log ‖w‖+Real.log ‖z‖)+3.570+8/H
+  have hsurplus : 0≤(6-Real.pi)/H := div_nonneg (by linarith) hH.le
+  have he : 8/H-(Real.pi+2)/H=(6-Real.pi)/H := by ring
+  by_cases hsmall : H≤4
+  · have hpay : (2.858:ℝ)/4≤(6-Real.pi)/H := by
+      calc
+        _ ≤ (2.858:ℝ)/H :=
+          div_le_div_of_nonneg_left (by norm_num) hH hsmall
+        _ ≤ _ := div_le_div_of_nonneg_right (by linarith) hH.le
+    linarith
+  · have hlarge : 4≤H := le_of_lt (lt_of_not_ge hsmall)
+    have hw2 : 2≤‖w‖ := by linarith
+    have hz2 : 2≤‖z‖ := by linarith
+    have h2 := Real.one_sub_inv_le_log_of_pos (by norm_num : (0:ℝ)<2)
+    have hwl := Real.log_le_log (by norm_num : (0:ℝ)<2) hw2
+    have hzl := Real.log_le_log (by norm_num : (0:ℝ)<2) hz2
+    norm_num at h2
+    linarith
+
+#print axioms actual_lemma26_no_gamma
 
 #print axioms reflected_L_logDeriv
 end Dashi.GRHEPFarLeftExact
