@@ -533,3 +533,64 @@ existing Theorem29 scalar certificate, actual Laurent and primitive
 estimate, then uniform EP3. Native wide/V3 and formal admission
 remain separate. No new numerical replay, Lean/Agda run, CI,
 merge or unconditional GRH result in this audit.
+
+
+### 8 December — actual far-region and far-left source transport
+
+Entry 648ac0ec (PR #1559, existing owner retained). Re-read actual
+GRHEPPerronContour and GRHEPTheorem29DirectMass ordinary derivations,
+GRHEPPerronMangoldtExact, GRHEPFarLeftExact, GRHEPShiftedWidthMassExact,
+and the vendored zeta23 Analytic/RectangleLogDeriv.lean on Lean main.
+Perron/Mellin, residue and completed-character owners remain frozen.
+Mathlib 56a00585 Analysis/Complex/Trigonometric.lean supplies two_sin,
+two_cos, cot_eq_cos_div_sin, norm_exp_mul_I, sin_eq, cos_eq; Norm.lean
+supplies normSq_eq_norm_sq and norm_le_abs_re_add_abs_im; Arg.lean
+supplies abs_arg_le_pi_div_two_iff; Log/Basic.lean supplies the
+logarithmic tangent bound. Original attribution remains.
+
+Actual proof bodies, not yet elaborated:
+- a429ee76 / 9f712e41: cot_norm_height, cot_norm_quarter,
+  cot_norm_pi_height, cot_norm_left_edge, and reflected_norm_height
+  in the original GRHEPFarLeftExact. The quarter-integer address
+  retains the original parity and works at height zero, avoiding a
+  spurious nonreal hypothesis on the left edge.
+- feb8b2eb: reflected_norm_original_shape transports 1-w to w,
+  giving the ordinary stronger far-left estimate
+  |F(s)| <= |log q-log pi| + (log|w|+log|z|)/2
+            +1+pi+(pi+2)/|Im s| for Re s<-1, |Im s|>2.
+  Comparison to the original Lemma26 decimal/Euler-constant
+  allowance and explicit left-edge integral decay remain.
+- 3fd4c101: farRegion, far_log_separation, coeff_term_norm_le,
+  far_error_le, far_error_tsum_le, far_error_original_line in the
+  existing GRHEPPerronMangoldtExact. Use the actual sharp untwisted
+  Mangoldt series bound 1/(c-1) with the original twisted errorCap.
+  At c=1+1/log x the far-region charge is e*x*log x/(T*log(5/4)).
+  This is stronger than the previous far-region allowance; do not
+  reopen the Euler constant/log-zeta derivative budget.
+  The central, two shoulders, diagonal half-weight and their final
+  numerical rounding/sum transport remain formal tasks.
+
+Independent local scratch controls (mpmath 50 decimal digits):
+50 two-sided cotangent height inequalities, 120 quarter-edge
+modulus checks, 13,591 far-region logarithmic separations passed.
+Minimum height margin 0.05; exact SymPy scalar identities 2/2
+(cotangent normalization and reciprocal Perron-line factor).
+These are not directed intervals, execution of the committed Lean
+source, or analytic/kernel acceptance. Lean/Lake absent from local
+environment; no CI or merge.
+
+Remaining terminal contour: use existing residueTheorem_finset on
+the actual integrand with its origin double-pole part removed.
+For even primitive characters with F(s)=1/s+b+O(s), subtract
+the double-pole term -1/s^2 (equivalently add 1/s^2); residue
+is -b-log x. Odd case residue -b. Nonzero zeros contribute
+-m*x^rho/rho, including the trivial zeros with m=1.
+The term 1/s^2 has primitive -1/s on the boundary, hence closed
+boundary integral zero; this fact and actual local Laurent
+remainders, finite zero/pole geometry and edge limit still need
+formal source attachment. Do not apply the weighted log-derivative
+theorem directly with a weight singular at the origin.
+Then lower existing Theorem29 scalar certificate, attach Lemma30
+and principal conditional Schoenfeld to uniform EP3. Native
+wide/V3 and full kernel admission remain independent. No new
+unconditional RH/GRH, production security or formal proof claim.
