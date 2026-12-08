@@ -638,3 +638,7 @@ Selected spatial half-torus conditional estimates do not supply general DHR sect
 ## 8 December 2026 — portfolio pass 22
 
 Exact polynomial consumer descent and returning-memory quotient are linear operator statements, not general localized DHR transport; retain original physical locality and representation gates. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+The source-specific marked Taylor response and conductor-budget closure do not establish general local DHR transport; the retained direct forcing and localized sector representation remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).

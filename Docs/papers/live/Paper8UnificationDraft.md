@@ -723,3 +723,7 @@ Native conductor-tail algebra and observer-relative graph quotient share the ret
 ## 8 December 2026 — portfolio pass 22
 
 New precise crosswalk: retain/reopen contracts separate full-state reconstruction, polynomial descent and minimal returning memory. Native canonical Intertwiner consumer proof written; analytic block bounds and quotient rank mathematically proved, kernel and native execution pending. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Original conductor sum/difference budgets now have native record terms; the optional palette Horn route reuses exact prime clauses and original implicationChart. Both are consumer-relative and neither proves arbitrary global acquisition or common physical realization. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).

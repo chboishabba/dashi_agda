@@ -490,3 +490,7 @@ The signed-colour residual admits exact diamond identification and low-degree re
 ## 8 December 2026 — portfolio pass 22
 
 The minimal linear returning memory is rank of the block Hankel matrix C D^(i+j) B. Exact polynomial quotient requires generator intertwining, while exact projected powers may hold without either one-way leakage vanishing. Neither implies general nonlinear source resource bounds. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Actual two-input E8 budget and optional renamed Horn Boolean receiver extend composition of original owners. The original palette receiver retains its default, and a failed orientation is UNKNOWN. Native clocks and independent negative proof transport remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
