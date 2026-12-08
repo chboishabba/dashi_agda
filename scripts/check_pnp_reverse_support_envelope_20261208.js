@@ -65,5 +65,33 @@ function campaign(K){
  }
  return {cases,points,positive,negative,mutated,single,zeroBranch,rows}
 }
-module.exports={reverse,replay,campaign};
+function incremental(K,n,Q,x,cap,maxNodes=4096){
+ const B=new K.Work(cap),ck=(b,m)=>{if(!b)throw Error(m)},stats={nodes:0,forced:0,branches:0,deletions:0,incidences:0,leaves:0,maxDepth:0},nodes=[];
+ try{
+  ck(Number.isSafeInteger(n)&&n>=1&&x>=0n&&x<(1n<<BigInt(n))&&Q.defect>0&&Number.isSafeInteger(maxNodes)&&maxNodes>=0,"source");
+  const H=Q.F.slice(0,-1),R=Q.F.at(-1);ck(Array.isArray(R)&&R.length===Q.repair.length&&R.every((l,i)=>l===Q.repair[i]),"repair");
+  const size=Q.F.reduce((a,c)=>a+c.length+1,0),w=1+Math.ceil(Math.log2(n+size+2)),pay=(i=1)=>B.pay(i*w),active=new Uint8Array(n+1).fill(1),base=new Uint8Array(n+1),isRepair=new Uint8Array(n+1),inc=Array.from({length:n+1},()=>[]),rows=[],broken=Array.from({length:n+1},()=>new Set()),trail=[];
+  pay(n+size+1);let tmp=x;for(let v=1;v<=n;v++){B.pay(n+1);base[v]=Number(tmp&1n);tmp>>=1n}
+  const truth=l=>{ck(Number.isSafeInteger(l)&&l&&Math.abs(l)<=n,"literal");return base[Math.abs(l)]===Number(l>0)};
+  let repairs=0;
+  for(let l of R){pay();ck(!truth(l),"repair");let v=Math.abs(l);if(!isRepair[v]){isRepair[v]=1;repairs++}}
+  let mask=(1n<<BigInt(n))-1n;
+  const bad=r=>r.tc===r.t.length&&r.uc===0;
+  for(let j=0;j<H.length;j++){let t=new Set(),u=new Set();for(let l of H[j]){pay(3);(truth(l)?t:u).add(Math.abs(l))}ck(t.size>0,"retained");let r={t:[...t],u:[...u],tc:t.size,uc:u.size};rows.push(r);for(let v of r.t){pay();inc[v].push([j,0])}for(let v of r.u){pay();inc[v].push([j,1])}if(bad(r))broken[r.t.length].add(j)}
+  function change(v,d){pay();ck(active[v]===Number(d<0),"active");active[v]=Number(d>0);if(isRepair[v])repairs+=d;B.pay(n+1);mask^=1n<<BigInt(v-1);for(let [j,k] of inc[v]){pay(5);let r=rows[j],old=bad(r);if(k)r.uc+=d;else r.tc+=d;let now=bad(r);if(old!==now){if(now)broken[r.t.length].add(j);else broken[r.t.length].delete(j)}stats.incidences++}}
+  function del(v){change(v,-1);trail.push(v);stats.deletions++}
+  function restore(mark){while(trail.length>mark)change(trail.pop(),1)}
+  function visit(depth){pay();if(stats.nodes>=maxNodes)return {status:"UNKNOWN"};stats.nodes++;stats.maxDepth=Math.max(stats.maxDepth,depth);let start=String(mask),mark=trail.length,forced=[];B.pay(n+1);
+   while(broken[1].size){pay();let j=broken[1].values().next().value;del(rows[j].t[0]);forced.push(j);stats.forced++}
+   if(!repairs){pay(1+forced.length);stats.leaves++;nodes.push({start,forced,kind:"leaf"});restore(mark);return {status:"EMPTY",id:nodes.length-1}}
+   let j=-1;for(let k=2;k<=n;k++){pay();if(broken[k].size){j=broken[k].values().next().value;break}}
+   if(j<0){pay(size+n);for(let c of Q.F)ck(c.some(l=>(base[Math.abs(l)]^active[Math.abs(l)])===Number(l>0)),"independent original replay");B.pay(n+1);return {status:"WITNESS",witness:String(x^mask),support:String(mask)}}
+   stats.branches++;let children=[];
+   for(let v of rows[j].t){let at=trail.length;del(v);let z=visit(depth+1);if(z.status!=="EMPTY")return z;restore(at);children.push({v,id:z.id})}
+   pay(1+forced.length+2*children.length);nodes.push({start,forced,kind:"branch",clause:j,children});restore(mark);return {status:"EMPTY",id:nodes.length-1}
+  }
+  let z=visit(0);return {...z,stats,work:cap-B.left,...(z.status==="EMPTY"?{receipt:{nodes,root:z.id}}:{})}
+ }catch(e){if(e instanceof K.Refusal||e instanceof RangeError)return {status:"UNKNOWN",stats,work:cap-B.left};throw e}
+}
+module.exports={reverse,replay,campaign,incremental};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));
