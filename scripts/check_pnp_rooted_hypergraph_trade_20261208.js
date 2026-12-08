@@ -204,5 +204,17 @@ function binaryFabricCampaign(K){
  return {small,large,points,negative,maxFree,sharedCapRefusals,rows,additional};
 }
 
-module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+function binaryFabricOverlapCampaign(K){
+ const cap=10000000,rows=[];
+ for(let mode of ["cycle","random"])for(let k of [16,32,64,96,128])for(let t=0;t<3;t++){
+  const {n,F,plant}=fixture(k,130369+k*100+t,mode),B=new K.Work(cap),Q=K.productiveSource(n,F,0n,B);
+  if(Q.defect!==1||!K.valid(F,plant))throw Error("original source");
+  const result=hyperTrade(K,n,Q,B.left,{chart:true});
+  if(result.status==="WITNESS"&&!K.valid(F,BigInt(result.witness)))throw Error("original replay");
+  rows.push({mode,k,t,n,totalWork:cap-B.left+result.work,result})
+ }
+ return {cap,rows};
+}
+
+module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign};
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
