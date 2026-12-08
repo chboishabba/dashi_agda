@@ -1759,5 +1759,109 @@ theorem actual_finite_rectangle_residue_sum {q : ℕ} [NeZero q]
 
 #print axioms actual_finite_rectangle_residue_sum
 
+
+-- The actual left-edge integral is small without a sharp logarithmic
+-- asymptotic. The weaker linear growth cancels against the 1/s weight.
+theorem actual_left_integral_bound {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 1<x) (n : ℕ) (hn : 2≤n) (a b : ℝ) :
+    let U := (n:ℝ)+1/2
+    let K := 1+|a|+|b|+|Real.log q-Real.log Real.pi|+Real.pi+4
+    ‖VIntegral' (actualIntegrand χ x) (-U) a b‖ ≤
+      |b-a|/(2*Real.pi)*K*Real.exp (-U*Real.log x) := by
+  dsimp
+  let U := (n:ℝ)+1/2
+  let M := |a|+|b|+|Real.log q-Real.log Real.pi|+Real.pi+4
+  let K := 1+M
+  have hU : 1≤U := by
+    have H : (2:ℝ)≤n := by exact_mod_cast hn
+    dsimp [U]; linarith
+  have hU0 : 0<U := by linarith
+  have hM : 0≤M := by dsimp [M]; positivity
+  have hK : 0≤K := by dsimp [K]; linarith
+  have hbound (t : ℝ) (ht : t∈Set.uIcc a b) :
+      ‖actualIntegrand χ x (point (-U) t)‖ ≤ K*Real.exp (-U*Real.log x) := by
+    let s := point (-U) t
+    have hsN : U≤‖s‖ := by
+      have h := Complex.abs_re_le_norm s
+      simpa [s,abs_of_pos hU0] using h
+    have hs0 : 0<‖s‖ := hU0.trans_le hsN
+    have ht1 : |t|≤|a|+|b| := by
+      rcases le_total a b with hab | hba
+      · rw [Set.uIcc_of_le hab] at ht
+        rw [abs_le]
+        constructor <;> linarith [neg_abs_le a,le_abs_self b,abs_nonneg a,abs_nonneg b,ht.1,ht.2]
+      · rw [Set.uIcc_comm,Set.uIcc_of_le hba] at ht
+        rw [abs_le]
+        constructor <;> linarith [neg_abs_le b,le_abs_self a,abs_nonneg a,abs_nonneg b,ht.1,ht.2]
+    have he : s=-(n:ℂ)-1/2+(t:ℂ)*I := by
+      dsimp [s,point,U]
+      push_cast
+      ring
+    have hF : ‖logDeriv χ.LFunction s‖≤U+M := by
+      rw [he]
+      have H := actual_leftEdge_norm χ hq hp n hn t
+      dsimp [U,M]
+      linarith
+    have hx0 : 0<x := by linarith
+    have hP : ‖(x:ℂ)^s‖=Real.exp (-U*Real.log x) := by
+      rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hx0.ne'),
+        ← Complex.ofReal_log hx0.le,Complex.norm_exp]
+      congr 1
+      simp [Complex.mul_re,s]
+      ring
+    have hFU : ‖logDeriv χ.LFunction s‖≤K*‖s‖ := by
+      have h1 : U+M≤K*U := by dsimp [K]; nlinarith [mul_nonneg hM (show 0≤U-1 by linarith)]
+      exact hF.trans (h1.trans (mul_le_mul_of_nonneg_left hsN hK))
+    change ‖actualIntegrand χ x s‖≤_
+    rw [actualIntegrand,norm_mul,norm_neg,norm_div,hP]
+    have hh := mul_le_mul_of_nonneg_right hFU
+      (show 0≤Real.exp (-U*Real.log x)/‖s‖ by positivity)
+    apply hh.trans
+    field_simp [hs0.ne']
+    ring
+  have hnorm := intervalIntegral.norm_integral_le_of_norm_le_const
+    (f:=fun t : ℝ => actualIntegrand χ x (point (-U) t))
+    (a:=a) (b:=b) (C:=K*Real.exp (-U*Real.log x)) hbound
+  change ‖VIntegral' (actualIntegrand χ x) (-U) a b‖≤_
+  unfold VIntegral' VIntegral
+  have hf : ‖(1/(2*(Real.pi:ℂ)*I):ℂ)‖=1/(2*Real.pi) := by
+    simp [norm_div,norm_mul,Complex.norm_real,abs_of_pos Real.pi_pos]
+  rw [norm_smul,norm_smul,hf,Complex.norm_I,one_mul]
+  have H := mul_le_mul_of_nonneg_left hnorm (show 0≤1/(2*Real.pi) by positivity)
+  dsimp [point] at H
+  convert H using 1 <;> ring
+
+theorem actual_left_integral_tendsto_zero {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 1<x) (a b : ℝ) :
+    Tendsto (fun n : ℕ => VIntegral' (actualIntegrand χ x)
+      (-((n:ℝ)+1/2)) a b) atTop (𝓝 0) := by
+  let L := Real.log x
+  let K := 1+|a|+|b|+|Real.log q-Real.log Real.pi|+Real.pi+4
+  let C := |b-a|/(2*Real.pi)*K*Real.exp (-L/2)
+  have hL : 0<L := Real.log_pos hx
+  have hbase : Real.exp (-L)<1 := by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith)
+  have hpow := tendsto_pow_atTop_nhds_zero_of_lt_one (Real.exp_pos (-L)).le hbase
+  have hlim : Tendsto (fun n : ℕ => C*(Real.exp (-L))^n) atTop (𝓝 0) := by
+    simpa using hpow.const_mul C
+  apply squeeze_zero_norm' _ hlim
+  filter_upwards [eventually_ge_atTop (2:ℕ)] with n hn
+  have H := actual_left_integral_bound χ hq hp hx n hn a b
+  have he : Real.exp (-((n:ℝ)+1/2)*L) =
+      Real.exp (-L/2)*(Real.exp (-L))^n := by
+    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  change ‖VIntegral' (actualIntegrand χ x) (-((n:ℝ)+1/2)) a b‖≤
+    C*(Real.exp (-L))^n
+  dsimp [C]
+  rw [← mul_assoc,← he]
+  exact H
+
+#print axioms actual_left_integral_bound
+#print axioms actual_left_integral_tendsto_zero
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
