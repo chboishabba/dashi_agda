@@ -7,6 +7,9 @@
 
 ## P.408 — fixed-width smeared words suffice; no width-uniform exponential prefactor
 
+
+**Controlling owner directive, 8 December 2026 (roadmap commit cdcab4e44f82900c1ef5fa0d004de8b658b52fec):** architecture frozen. The sole active mathematical target is the actual same-source fixed-smear bound d_w(n)<=A_w exp(-2 kappa_G h n) with a common kappa_G>0 for this gauge group. Work directly on the original signed physical decrement, preserving the existing 369 native source/marked Haar weld, all residuals, the same actual H_G, and the original clock and order of limits. P.409–410 and the paired thermal pressure work are optional existing tools, not independent requirements. No new receiver, equivalent target, or unrelated regression. This directive does not assert the bound; the positive physical exponent remains unproved. All proof bodies below unchanged.
+
 Use the actual P.3 same selected source F, compact phase space, full-support phase probability, common countable distinct positive-time word family R dense in every reconstructed phase, and its positive reflected kernel. These are the recovered P.3 inputs, including same zero-energy vacuum line and actual physical translations. Let b in R, and choose a sequence of positive normalized smooth product approximate identities f_(b,k) supported in disjoint small neighborhoods of its distinct arguments, strictly inside positive time. All pairwise reflected configurations of arguments in these neighborhoods are separated. For each phase alpha, write v_alpha(z) for the actual planted word with arguments z. The squared OS distance
     ||v_alpha(z)-v_alpha(b)||²
       = K_alpha(z,z)+K_alpha(b,b)-2 Re K_alpha(b,z)
