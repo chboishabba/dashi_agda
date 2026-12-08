@@ -336,7 +336,7 @@ theorem actual_normalized_shifted_count
     rw [harg,Real.arctan_inv_of_pos hx]
     linarith [(arctan_bounds hx.le).2]
   have hp : 3.14≤Real.pi := Real.pi_gt_d2.le
-  have hp' : Real.pi≤22/7 := Real.pi_lt_22_div_7.le
+  have hp' : Real.pi≤22/7 := by linarith [Real.pi_lt_d4]
   have hden0 : 0<Real.pi-2*x := by linarith
   have hatan : 0<2*Real.arctan (d/w) := hden0.trans_le hden
   let N := closedCount (LZeros (LSeam_of hq hp)) T
@@ -375,15 +375,10 @@ theorem actual_normalized_shifted_count
   exact hnormalized.trans (normalized_count_budget hR hx.le hxe hp hp')
 
 
--- Literal all-real-height interface; the cubic address is constructed,
--- not supplied as an additional analytic hypothesis.
-theorem actual_normalized_shifted_count_rpow
-    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
-    {T : ℝ} (hT : 100000≤T) :
-    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
-      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
-      T^(-(1/3:ℝ))*
-        (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
+-- Exact address of the original height, also reused for the Abel endpoint.
+theorem shifted_height_cubic_address {T : ℝ} (hT : 100000≤T) :
+    0<T^(-(1/3:ℝ)) ∧ T^(-(1/3:ℝ))≤0.022 ∧
+      T*(T^(-(1/3:ℝ)))^3=1 := by
   let x := T^(-(1/3:ℝ))
   have hT0 : 0<T := by linarith
   have hx : 0<x := Real.rpow_pos_of_pos hT0 _
@@ -403,6 +398,18 @@ theorem actual_normalized_shifted_count_rpow
       (show 0≤(0.022:ℝ)^3 by norm_num)
     rw [hTx] at h
     linarith
+  exact ⟨hx,hxe,hTx⟩
+
+-- Literal all-real-height interface; the cubic address is constructed,
+-- not supplied as an additional analytic hypothesis.
+theorem actual_normalized_shifted_count_rpow
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T : ℝ} (hT : 100000≤T) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      T^(-(1/3:ℝ))*
+        (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
+  obtain ⟨hx,hxe,hTx⟩ := shifted_height_cubic_address hT
   exact actual_normalized_shifted_count χ hq hp hGRH hT hx hxe hTx
 
 end Dashi.GRHEPShiftedCountExact
