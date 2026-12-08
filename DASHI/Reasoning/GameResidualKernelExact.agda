@@ -1032,11 +1032,22 @@ orGap false false false false (refl , ())
 
 andGap : (a b c d : Bool) →
   BoolGap (gameAnd a c) (gameAnd b d) → BoolGap a b ⊎ BoolGap c d
-andGap a false c d (low , ())
-andGap a true c false (low , ())
-andGap false true c true (low , refl) = inj₁ (refl , refl)
+andGap false false false false (low , ())
+andGap false false false true (low , ())
+andGap false false true false (low , ())
+andGap false false true true (low , ())
+andGap false true false false (low , ())
+andGap false true false true (refl , refl) = inj₁ (refl , refl)
+andGap false true true false (low , ())
+andGap false true true true (refl , refl) = inj₁ (refl , refl)
+andGap true false false false (low , ())
+andGap true false false true (low , ())
+andGap true false true false (() , high)
+andGap true false true true (() , high)
+andGap true true false false (low , ())
 andGap true true false true (refl , refl) = inj₂ (refl , refl)
-andGap true true true true (() , refl)
+andGap true true true false (() , high)
+andGap true true true true (() , high)
 
 UnresolvedAt : Nat → GameBounds → Set
 UnresolvedAt t b = BoolGap (atLeast t (low b)) (atLeast t (high b))
@@ -1474,3 +1485,60 @@ goHistoryNoReentry : ∀ c {mover h} (wanted : List GoCell)
 goHistoryNoReentry c wanted ds shape next =
   ≤-trans (goBoardDeficitBound c wanted ds)
     (+-mono-≤ (goMoveGainBound c shape) next)
+
+
+------------------------------------------------------------------------
+-- Exact threshold certificate receiver for the actual minimax unfolding.
+-- These constructors carry the quantified coverage, not an asserted inverse.
+data ThresholdProof (t : Nat) : BoundTree → Bool → Set where
+  thresholdValue : ∀ {b v} {p : ContainsValue b v} {truth} →
+    atLeast t v ≡ truth → ThresholdProof t (admittedLeaf b v p) truth
+  maxTrueLeft : ∀ {a b} → ThresholdProof t a true → ThresholdProof t (maxNode a b) true
+  maxTrueRight : ∀ {a b} → ThresholdProof t b true → ThresholdProof t (maxNode a b) true
+  maxFalseBoth : ∀ {a b} → ThresholdProof t a false → ThresholdProof t b false →
+    ThresholdProof t (maxNode a b) false
+  minFalseLeft : ∀ {a b} → ThresholdProof t a false → ThresholdProof t (minNode a b) false
+  minFalseRight : ∀ {a b} → ThresholdProof t b false → ThresholdProof t (minNode a b) false
+  minTrueBoth : ∀ {a b} → ThresholdProof t a true → ThresholdProof t b true →
+    ThresholdProof t (minNode a b) true
+
+orTrueRight : (b : Bool) → gameOr b true ≡ true
+orTrueRight false = refl
+orTrueRight true = refl
+
+andFalseRight : (b : Bool) → gameAnd b false ≡ false
+andFalseRight false = refl
+andFalseRight true = refl
+
+thresholdProofSound : ∀ {t tree truth} →
+  ThresholdProof t tree truth → atLeast t (treeValue tree) ≡ truth
+thresholdProofSound (thresholdValue eq) = eq
+thresholdProofSound {t} (maxTrueLeft {a} {b} p)
+  rewrite thresholdMax t (treeValue a) (treeValue b) | thresholdProofSound p = refl
+thresholdProofSound {t} (maxTrueRight {a} {b} p)
+  rewrite thresholdMax t (treeValue a) (treeValue b) | thresholdProofSound p =
+  orTrueRight (atLeast t (treeValue a))
+thresholdProofSound {t} (maxFalseBoth {a} {b} p q)
+  rewrite thresholdMax t (treeValue a) (treeValue b) | thresholdProofSound p | thresholdProofSound q = refl
+thresholdProofSound {t} (minFalseLeft {a} {b} p)
+  rewrite thresholdMin t (treeValue a) (treeValue b) | thresholdProofSound p = refl
+thresholdProofSound {t} (minFalseRight {a} {b} p)
+  rewrite thresholdMin t (treeValue a) (treeValue b) | thresholdProofSound p =
+  andFalseRight (atLeast t (treeValue a))
+thresholdProofSound {t} (minTrueBoth {a} {b} p q)
+  rewrite thresholdMin t (treeValue a) (treeValue b) | thresholdProofSound p | thresholdProofSound q = refl
+
+-- Adjacent integer thresholds uniquely determine a value, including zero.
+adjacentThresholdValue : (v x : Nat) →
+  atLeast v x ≡ true → atLeast (suc v) x ≡ false → x ≡ v
+adjacentThresholdValue zero zero lo hi = refl
+adjacentThresholdValue zero (suc x) lo ()
+adjacentThresholdValue (suc v) zero () hi
+adjacentThresholdValue (suc v) (suc x) lo hi =
+  cong suc (adjacentThresholdValue v x lo hi)
+
+twoThresholdExact : (v : Nat) (tree : BoundTree) →
+  ThresholdProof v tree true → ThresholdProof (suc v) tree false →
+  treeValue tree ≡ v
+twoThresholdExact v tree lo hi =
+  adjacentThresholdValue v (treeValue tree) (thresholdProofSound lo) (thresholdProofSound hi)
