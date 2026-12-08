@@ -12,7 +12,6 @@ import Data.Rational.Tactic.RingSolver as Ring
 import DASHI.Biology.Physical.C3CubeCyclotomicFourierExact as C
 import DASHI.Physics.Closure.SSPPrimeLane369DepthWheelCantorBridge as P
 import DASHI.Core.CoarseFineRelativeFibreExact as Fibre
-import DASHI.Cognition.Teleodynamics.E8RamifiedDepthAverageExact as Wave
 
 Signal : Set
 Signal = C.Triple C.Cyclotomic3
