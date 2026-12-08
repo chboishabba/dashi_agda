@@ -261,3 +261,49 @@ Thus the direct v4.W1 sufficient initial integrated signed swap budget improves 
 The actual physical-scale integrated swap now only needs the relaxed sufficient bound delta<=1/256 (or any successful direct marked-decay route). Do not return to uniform worst-case full-slice diameter or individual absolute character charges. The normalized odd score from concurrent v4.W3–W5 remains the actual source-facing interaction and the integral is unpaid. In particular relaxing a constant cannot pay a diverging cutoff-dependent score error. The signed P.410 guarded initial/forcing sum remains the user's controlling sufficient target; direct P.408 common gap via v4 does not imply that stronger scale-wise absolute sum. Both Clay flags remain false.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_fractional_purity_ascent.py: 2059 exact assertions PASS, executed git blob 810ae5ec1a07351dfcea3fc8a35ac6ee00d9f886. These check only rational threshold arithmetic, integer rounding examples and outward power enclosures, not continuous Wilson integration, source/limit matching, independent analytic acceptance or Agda/Lean kernel. No CI/master mutation/merge.
+
+
+## 8 December 2026 — denominator-free actual crossover: remove dense bad-cube contributions from the full signed purity flow
+
+Entry cab1c44fb97c1c36b6862c549a8642119b6e1d96, verified 7ef73a2f information proof is ancestor and signed v4.W3–W5 and fractional physical-volume ascent are preserved. Reuse original SlabSameH P.20.1 (P.46) arbitrary-exterior cube estimate on the WHOLE anisotropic path, not the stationary low-energy version or isotropic-only collar admission. Reuse v4.W1/W3/W4 without relative odd normalization. Johl Brown/DASHI, ChatGPT-assisted; standard conditional probability, covariance, Wilson/Lüscher/Bałaban, BBLRSS v4 and distinct donor/reviewer/JMD provenance retained. This pays an actual part of the physical purity flow, not another purity criterion or terminal.
+
+### A. Full signed integral on ordinary original histories
+
+Fix the actual datum spatial cube (2T)^3 and original period T, T even, with Ta bounded above and below by positive physical constants, temporal coefficient b=O(log(1/a)), spatial coefficient s in [s_*,b]. Let mu_s be the product of TWO independent full original shorter-torus laws, not an independent-coordinate model. Its two time-zero slice marginal is pi_s tensor pi_s. W_s(X,Y)=1-A_s(X,Y)^2/[A_s(X,X)A_s(Y,Y)] is the exact fully integrated signed Gram defect, 0<=W_s<=1, and x_p(X) in [-1,1] is the normalized original real trace of a spatial plaquette at time zero. The actual additive v4.W3–W4 equation is
+
+    delta_s'=2T N_sp Cov_(mu_s)(W_s,x_p(X)),   N_sp=3(2T)^3.
+
+It holds even when delta_s is arbitrarily small. No event probability is divided by delta_s. In particular the entire integrated signed flow between s_* and b may be estimated on ordinary full histories, rather than requiring uniform moment transfer to the normalized odd law along the path.
+
+### B. Apply the existing uniform full anisotropic cube estimate
+
+Choose an odd integer R=2 ceil(b+log T)+1 (enlarge to >=3), with R+2<=T for fine enough mesh. On either original torus at every lifted translated R-cube, freeze the exterior precisely as in P.20.1. The original coupling-normalized internal action W_R^(s) and the exact counts P_R=6(R-1)^2 R², B_R=24(R-1)R² obey P.46:
+    E_mu exp(W_R^(s)/2)|ext <= exp(K_R),
+with K_R/P_R uniformly bounded for this R, independently of s in [0,b]. This follows from the explicit bound C_G+8 b/(R-1)+C'_G log(b)/(R-1) there (use b>=2 at the weak-coupling end). It is uniform in arbitrary frozen exterior, on the original periodic torus; no Perron transform, spectral state or volume-limit exchange is used. The second copy can also be frozen without changing this conditional law.
+
+Fix v=1 and declare a bad cube if W_R^(s)>=2 K_R+2P_R. The conditional and unconditional probability is <=exp(-P_R). Take G_s to be the event of NO such cube among all original translated R-cubes in BOTH shorter tori, including seam-crossing cubes with nonaliased lifts. There are at most 2T(2T)^3=16 T^4 cubes. Thus, uniformly for the entire interpolation path,
+    mu_s(G_s^c)<=epsilon_T=16 T^4 exp(-P_R).
+In particular R=O(log T) and R>=2 log T, so epsilon_T tends to zero faster than any T^-k. The event is invariant under common spatial translations and axis rotations (the action and counts are the same); it is not asserted to impose pointwise near-flatness or exclude sparse thin defects. Do not use it to replace the original full normalized slab kernel A_s or recompute W_s on a conditioned law.
+
+For any probability mu, event G of positive mass, epsilon=mu(G^c), U in [0,1], V in [-1,1], conditioning gives
+    |E_mu U-E_(mu|G) U|<=epsilon,
+    |E_mu V-E_(mu|G) V|<=2epsilon,
+    |E_mu UV-E_(mu|G) UV|<=2epsilon.
+Subtract the products of means, using their bounds, to obtain
+    |Cov_mu(U,V)-Cov_(mu|G)(U,V)|<=5epsilon.
+No independence, conditional sign or smallness of individual configurations is needed. Apply to the SAME full W_s and x_p on the actual two-copy history. Integrating the exact signed equation now gives
+
+    |delta_b-delta_(s_*)-
+      2T N_sp int_(s_*)^b Cov_(mu_s|G_s)(W_s,x_p(X)) ds|
+        <=10 T N_sp b epsilon_T = o(1).                            (v4.W6)
+
+The bound is superpolynomially small, since T N_sp=24 T^4, b=O(log T), P_R grows at least as a positive multiple of log^4 T. This is a uniform quantitative removal of the entire dense-bad-cube contribution to the normalized FULL isotropic purity change, including its covariance normalization, along the actual path. G_s may depend on s; no differentiation of G_s or of a conditioned partition is used. The exact W_s in the covariance is always from the original unconstrained slab. The estimate does not justify replacing the physical source by the regular history restriction for other observables, or a relative error in delta_s when delta_s is exponentially small.
+
+### C. First-contact version at the existing relaxed threshold
+
+Keep the fractional-volume ascent sufficient threshold d=1/256 from the preceding continuation. The existing anisotropic anchor has delta_(s_*)=o(1). If the actual path first reaches d at s_1, let s_0 be its last crossing of d/2 before s_1. Finite-cutoff smoothness and continuity give d/2<=delta_s<=d on [s_0,s_1]. Then (v4.W6) on this subinterval gives
+    2T N_sp int_(s_0)^(s_1) Cov_(mu_s|G_s)(W_s,x_p(X)) ds
+          = d/2 + o(1).
+On this strip the normalized odd history law W_s mu_s/delta_s also has bad-event probability <=2 epsilon_T/d, so neither a vanishing denominator nor dense exceptional cubes can be the obstruction to ruling out a first hit. This is a direct localization of the actual physical loss, not a proof that a hit is impossible. The full regular coherent response (including sparse/neutral contributions) still needs a genuine sign or quantitative bound. In particular a variance inequality with a factor T N_sp, an ordinary local curvature bound, or a finite nonzero projective contraction is not sufficient to show the integrated regular covariance is below d/2. No additional compulsory path, terminal or standalone regularity goal is introduced; if direct signed physical decay is proved, this optional purity producer is unnecessary.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s Python scripts/check_ym_additive_purity_regular.py: 3143 exact Fraction assertions PASS, actual executed git blob 8e5961992820906a7f55664598c80dde13f0026f matches committed checker 0042750ec2fe1a4b06ac76ec34b60702ff563fe3. These check arbitrary correlated finite conditional covariance, mixtures, tiny W, site counts and rational polynomial/tail controls; not continuous Wilson integration or acceptance of inherited P.46. No actual regular coherent covariance bound, uniform physical purity, P.410 absolute forcing sum, independent analytical acceptance, Agda/Lean kernel, CI, master mutation or merge. Both Clay flags false; sole P0 remains complete signed physical decay.
