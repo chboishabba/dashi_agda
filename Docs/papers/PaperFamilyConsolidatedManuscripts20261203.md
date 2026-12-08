@@ -169,3 +169,8 @@ Pass43 reconciles paired conditional relative normalization, ordered-root resolu
 ## 8 December 2026 — GRH specialist follow-up to pass 45
 
 Integer-rounded Lemma28 and actual local Laurent producer #1559 [3ff4a98d](https://github.com/chboishabba/dashi_agda/commit/3ff4a98d23100f2d2793db1eb8b26dc2efdc9249) reconciled in Paper9 and portfolio roadmap. Integer cutoff only; kernel, actual origin/trivial multiplicities and complete contour/EP3 remain. Preserve independent CM and native endpoints. No other paper's terminal claims changed.
+
+
+## 9 December 2026 — GRH selected rectangle specialist follow-up
+
+Actual Gamma multiplicities, canonical character Laurent constant, local BigO, finite selected contour, geometric left-edge limit and far-left Lemma26 source-written on #1559 [5bf24a4b](https://github.com/chboishabba/dashi_agda/commit/5bf24a4be1a80dca1f53d2edcf81cebb00858e03); Paper9 and portfolio roadmap reconciled. Sharp signed horizontal/omitted band, finite-to-infinite assembly, quantitative b_a and EP3/kernel remain. No other paper's terminal claims changed.
