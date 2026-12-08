@@ -61,9 +61,6 @@ strictNext t = NP.≰⇒> (λ nextFits → NP.1+n≰n
     {candidate = suc (Floor.floorSquareRoot t)}
     (s≤s (Floor.floorSquareRootLeTarget t)) nextFits))
 
-divUpperNormal : ∀ q d → d  +N  q *N d ≡ suc q *N d
-divUpperNormal q d = refl
-
 divUpper : ∀ t d → t N.< suc (Div._/_ t (suc d)) *N suc d
 divUpper t d =
   subst (λ x → x N.< suc (Div._/_ t (suc d)) *N suc d)
@@ -81,10 +78,10 @@ floorNatBounds p d m =
   let t = p *N m *N m
       q = Div._/_ t (suc d)
       k = Floor.floorSquareRoot q
-  in NP.≤-trans (NP.*-monoʳ-≤ (suc d) (Floor.floorSquareRootSquareBelow q))
+  in NP.≤-trans (NP.*-mono-≤ (Floor.floorSquareRootSquareBelow q) NP.≤-refl)
        (Div.m/n*n≤m t (suc d))
      ,
-     NP.<-≤-trans (divUpper t d) (NP.*-monoʳ-≤ (suc d) (strictNext q))
+     NP.<-≤-trans (divUpper t d) (NP.*-mono-≤ (strictNext q) NP.≤-refl)
 
 clip : Q.ℚᵘ → Q.ℚᵘ
 clip (Q.mkℚᵘ n d) = Q.mkℚᵘ (+ nonnegativeNumerator n) d
@@ -254,12 +251,10 @@ rootRegular : ∀ d m n → .{{_ : NonZero m}} → .{{_ : NonZero n}} →
   ∣ rootApprox d m - rootApprox d n ∣ ≤ (+ 1 Q./ m) + (+ 1 Q./ n)
 rootRegular d (suc m) (suc n) =
   let e = error m n
-      instance
-        en : Q.NonNegative e
-        en = Q.nonNegative (errorNN m n)
       doubleNN = addNN e e (errorNN m n) (errorNN m n)
   in QP.≤-trans
     (Abs.absoluteDifferenceBound {leftError = e} {rightError = e}
+      {{Q.nonNegative (errorNN m n)}} {{Q.nonNegative (errorNN m n)}}
       (rootUpper d m n)
       (QP.≤-respʳ-≃ (QP.+-cong QP.≃-refl (errorSym n m)) (rootUpper d n m)))
     (QP.≤-respʳ-≃ (errorFour m n)
