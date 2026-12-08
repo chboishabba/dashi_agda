@@ -49,6 +49,11 @@ coarseFine a d = F.coarseFineReopening
   (λ s r → markedReceive a d (s , r))
   (λ f → markedExact a d f)
 
+-- Existing mapTripleRoundTrip is endomorphic; the two code types differ.
+mapTripleHetero : ∀ {A B : Set} (f : A → B) (g : B → A) →
+  (∀ x → g (f x) ≡ x) → ∀ x → C.mapTriple g (C.mapTriple f x) ≡ x
+mapTripleHetero f g e (C.triple a b c) = C.triple-ext (e a) (e b) (e c)
+
 -- Nested triples retain the exact original cube layout.
 Tree : Nat → Set → Set
 Tree zero A = A
@@ -61,7 +66,7 @@ mapN (suc n) f = C.mapTriple (mapN n f)
 mapRound : ∀ {A B : Set} n (f : A → B) (g : B → A) →
   (∀ x → g (f x) ≡ x) → ∀ x → mapN n g (mapN n f x) ≡ x
 mapRound zero f g e x = e x
-mapRound (suc n) f g e x = C.mapTripleRoundTrip (mapN n f) (mapN n g) (mapRound n f g e) x
+mapRound (suc n) f g e x = mapTripleHetero (mapN n f) (mapN n g) (mapRound n f g e) x
 
 -- Move the outer coordinate through the existing three axes.
 push : ∀ {A : Set} n → C.Triple (Tree n A) → Tree n (C.Triple A)
@@ -75,14 +80,14 @@ pull (suc n) x = C.transpose2 (C.mapTriple (pull n) x)
 pullPush : ∀ {A : Set} n (x : C.Triple (Tree n A)) → pull n (push n x) ≡ x
 pullPush zero x = refl
 pullPush (suc n) x
-  rewrite C.mapTripleRoundTrip (push n) (pull n) (pullPush n) (C.transpose2 x)
+  rewrite mapTripleHetero (push n) (pull n) (pullPush n) (C.transpose2 x)
         | C.transpose2Involutive x = refl
 
 pushPull : ∀ {A : Set} n (x : Tree n (C.Triple A)) → push n (pull n x) ≡ x
 pushPull zero x = refl
 pushPull (suc n) x
   rewrite C.transpose2Involutive (C.mapTriple (pull n) x)
-        | C.mapTripleRoundTrip (pull n) (push n) (pushPull n) x = refl
+        | mapTripleHetero (pull n) (push n) (pushPull n) x = refl
 
 Field81 : Set
 Field81 = Tree 4 C.Cyclotomic3
