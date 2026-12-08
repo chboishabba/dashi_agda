@@ -2,25 +2,45 @@
  * No new prime/field authority. The C++ consumer replays the exported DAG.
  * Compile separately as C11 and link the original V3 graph consumer with GMP.
  */
-#include "grh_character_dynamic.c"
-typedef struct {dynamic_exec exec;pock_dag proof;unsigned Q;} graph_field;
+#include "grh_character_joint_exact.c"
+/* The joint owner chooses the immutable field before graph compilation.
+ * Histograms are checked independently by the graph constructor; the
+ * zero histogram here is only for field/plan acquisition. */
+typedef joint_consumer graph_field;
 void *dashi_graph_open(unsigned Q,uint64_t bound){
-    unit_chart c;if(!chart_any(Q,&c))return NULL;
-    graph_field *g=malloc(sizeof *g);if(!g)return NULL;dynamic_field f;
-    if(!dashi_dynamic_select(chart_order(&c),bound,4096,4096,&f,&g->proof)){free(g);return NULL;}
-    if(!dashi_dynamic_begin(&g->exec,f,&g->proof)){dashi_pock_clear(&g->proof);free(g);return NULL;}
-    g->Q=Q;return g;
+    uint64_t zero[CRT_MAX]={0};return dashi_joint_open(Q,zero,bound,JP_L,true,FIELD_ATTEMPTS);
 }
-void dashi_graph_close(void *handle){graph_field *g=handle;if(g){dashi_pock_clear(&g->proof);free(g);}}
-uint64_t dashi_graph_prime(const void *h){return ((const graph_field*)h)->exec.field.p;}
-unsigned dashi_graph_order(const void *h){return ((const graph_field*)h)->exec.field.order;}
-uint64_t dashi_graph_phase(const void *h,uint64_t k){return phase(&((const graph_field*)h)->exec,k);}
-unsigned dashi_graph_split(const void *h,unsigned n){const graph_field *g=h;return n<=CRT_MAX?g->exec.plan.split[n]:0;}
+void dashi_graph_close(void *handle){dashi_joint_close(handle);}
+uint64_t dashi_graph_prime(const void *h){return ((const graph_field*)h)->joint.p;}
+unsigned dashi_graph_order(const void *h){return ((const graph_field*)h)->primary.field.order;}
+unsigned dashi_graph_joint_order(const void *h){return ((const graph_field*)h)->joint.order;}
+uint64_t dashi_graph_phase(const void *h,uint64_t k){return phase(&((const graph_field*)h)->primary,k);}
+unsigned dashi_graph_split(const void *h,unsigned n){const graph_field *g=h;return n<=JP_N&&g->plan.rows[n].kind==JP_CT?g->plan.rows[n].split:0;}
+unsigned dashi_graph_kind(const void *h,unsigned n){
+    const graph_field *g=h;if(n>JP_N)return 0;
+    enum jp_kind k=g->plan.rows[n].kind;return k==JP_RADER?CONV_RADER:k==JP_BLUESTEIN?CONV_BLUESTEIN:0;
+}
+/* Kernel handle remains owned by this immutable field and native plan.
+ * Copy only the actual admitted arrays; no graph-provided scalar authority. */
+const void *dashi_graph_kernel(void *h,unsigned n){
+    graph_field *g=h;if(!dashi_graph_kind(h,n))return NULL;
+    joint_stats s={0};return joint_kernel(g,n,g->plan.rows[n].kind,false,&s);
+}
+unsigned dashi_graph_kernel_length(const void *h){return ((const conv_plan*)h)->m;}
+uint64_t dashi_graph_kernel_scale(const void *h){const conv_plan *p=h;return dp(p->m,p->primary.field.p-2,p->primary.field.p);}
+void dashi_graph_kernel_copy(const void *h,unsigned *perm,uint64_t *chirp,uint64_t *spectrum,uint64_t *phases,unsigned *splits){
+    const conv_plan *p=h;
+    if(p->kind==CONV_RADER)memcpy(perm,p->permutation,p->m*sizeof *perm);
+    else memcpy(chirp,p->chirp,p->n*sizeof *chirp);
+    memcpy(spectrum,p->kernel,p->m*sizeof *spectrum);
+    memcpy(phases,p->convolution.powers,p->m*sizeof *phases);
+    memcpy(splits,p->convolution.plan.split,(p->m+1)*sizeof *splits);
+}
 size_t dashi_graph_nodes(const void *h){return ((const graph_field*)h)->proof.len;}
 size_t dashi_graph_node(const void *h,size_t i,mpz_ptr n){const graph_field *g=h;assert(i<g->proof.len);mpz_set(n,g->proof.nodes[i].n);return g->proof.nodes[i].len;}
 void dashi_graph_factor(const void *h,size_t i,size_t j,size_t *child,unsigned *exp,unsigned long *witness){const graph_field *g=h;assert(i<g->proof.len&&j<g->proof.nodes[i].len);pock_factor f=g->proof.nodes[i].factors[j];*child=f.child;*exp=f.exponent;*witness=f.witness;}
-int dashi_graph_inflate(const void *h,unsigned q,unsigned k,unsigned *out){const graph_field *g=h;unit_chart f,c;return chart_any(g->Q,&f)&&chart_any(q,&c)&&inflate_phase(&f,&c,g->exec.field.order,k,out);}
-int dashi_graph_reference(const void *h,const uint64_t *hist,uint64_t *out){const graph_field *g=h;unit_chart c;dynamic_cost cost;if(!chart_any(g->Q,&c)||!mass_ok(&g->exec,&c,hist))return 0;for(unsigned i=0;i<c.n;++i)out[i]=hist[c.residue[i]];return dynamic_transform(&g->exec,&c,out,false,false,&cost);}
+int dashi_graph_inflate(const void *h,unsigned q,unsigned k,unsigned *out){const graph_field *g=h;unit_chart c;return chart_any(q,&c)&&inflate_phase(&g->chart,&c,g->primary.field.order,k,out);}
+int dashi_graph_reference(const void *h,const uint64_t *hist,uint64_t *out){const graph_field *g=h;const unit_chart *c=&g->chart;dynamic_cost cost;if(!mass_ok(&g->primary,c,hist))return 0;for(unsigned i=0;i<c->n;++i)out[i]=hist[c->residue[i]];return dynamic_transform(&g->primary,c,out,false,false,&cost);}
 /* Complete public progression -> exact histogram. Scope is independently
  * supplied, and no partial count or caller-provided cursor is admitted.
  * Input bytes must be immutable during the two passes. */
