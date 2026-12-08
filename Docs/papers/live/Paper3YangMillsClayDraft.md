@@ -2,7 +2,7 @@
 
 Author: Johl Brown  
 Originally initiated: 2026-09-17  
-Version: draft 7 — 2026-12-06, reviewed witness/native route separation and physical gap frontier  
+Version: draft 7 — updated 2026-12-09, same-actor P.408 physical gap frontier  
 Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
 Source snapshot: #1557 at e28dc43c448befa4e71cf7c3f7598ed539656c48 (latest source proof); cross-programme donor #1573 at 7e70c681ba9db8644434d207fd3cecf0cd8da858 (admitted-domain reflection audit, earlier trajectory data at fb6e971c); master audit 57e509d29202b85cbea10964911bd100fa818d81.
 
@@ -2076,3 +2076,38 @@ The [all-depth generated-action proof §31](../../physics/YMClayAllDepthOrthogon
 ## 8 December 2026 — P.77 invariant-mass annulus and finite spectral evidence obstruction
 
 [Proof P.342–346](../../physics/YMClayTerminalMassShellAnnulus20261208.md). Preserve concurrent P.76 weighted rough-component elimination c4e4bbe4. Actual P.75 inner Bloch cell |k_i|<=a_rec/4 (a_rec=2pi/d) separates noncentral alias squared momenta by >=a_rec²/2. Fixed annulus away from zero: apparent mass² E²-|k|² below threshold selects central alias and padded trace weight bounded above/below, giving c_K nu((0,u])<=||1_K 1_(0,u](S_app)v||²<=C_K nu((0,u])<=9C_K u² sigma((0,u]). No small-energy normalization loss. Actual Lorentz spectral covariance/countable boost cover: full nonvacuum mass²<m² exclusion including null on one nonzero physical momentum annulus across dense words equivalent to gap >=m. Stronger diagnostic: positive conserved spin-zero two-point measures with UV tail d_G/(16pi²) s²/log²(s) match leading trace coefficient 3d_G/pi^4; flat soft tail s² exp(-1/s) yields every fixed inverse moment finite yet gapless. For finite integrable real-analytic shell tests exact correction on hard interval preserves all tests and UV tail while adding arbitrarily low mass. NOT actual Wilson or translation-charge Ward; infinite table and P.56 not contradicted. Actual common interacting exclusion or physical cube contraction open. Local 47131 exact controls PASS, blob adc6bd8e3b8bfbe5da78ac9861a41987f403974c; no continuous Wilson, independent analytical/kernel acceptance, CI/master/merge. Both Clay flags false.
+
+
+## 9 December 2026 — P.408: signed forest-family composition and retained physical response
+
+[Detailed original Wilson argument (P.408, family.1–3)](../../physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md), source commit [b8002b78](https://github.com/chboishabba/dashi_agda/commit/b8002b78c68f329c49d6567647c207713d6a30d7). Johl Brown/DASHI, ChatGPT-assisted; original Wilson/Haar, classical replica-switch and conditional-expectation methods, existing source and reviewed-donor attribution retained.
+
+The controlling mass-gap estimate is the original same-actor dense fixed-smear decrement
+\[
+d_w(n)=\langle w,e^{-2nhH_G}w\rangle-\langle w,e^{-2(n+1)hH_G}w\rangle
+\le A_w e^{-2\kappa_Ghn},\qquad \kappa_G>0.
+\]
+One group-dependent common rate and finite word-dependent constants suffice by the existing weighted spectral argument; no uniform width prefactor or new native versus Clay-facing actor is introduced. Preserve the hypotheses and scope of the reviewed existence/nontriviality witness and original Wilson continuum identification.
+
+In the SU(2) transported temporal frame, the quaternionic Hopf decomposition yields the anchor-independent action identity
+\[
+\sum_j X_j=\beta(N-A)+\beta(A-\operatorname{Re}D),\qquad
+D=\sum_j\bar u_j u_j',\quad A=|D|.
+\]
+Both contributions are nonnegative, with \(N^2-A^2=\sum_{j<k}|d_j-d_k|^2\), \(d_j=\bar u_j u_j'\). This improves the relative-orientation charge without inferring physical decay from the auxiliary Hopf geometry.
+
+For a family of disjoint transverse blocks not sharing an original spatial plaquette, let \(W_j,b_j\) denote the actual individual forest width and weighted anchor congestion, and \(R_j=8b_j(4JW_j+1)/\theta\) on the inherited original all-set action moment calendar. Put \(\Psi_j(k)=\exp(-ke^{-R_j})+\exp(-k)\). The complete signed two-copy mark difference telescopes across the blocks, and the existing charged switch is integrated separately on each telescoping summand. It follows that
+\[
+\mathbb E_Q|\operatorname{Cov}(F,G\mid Q)|
+\le 2B_FB_G\sum_j\Psi_j(K).
+\]
+All original interacting spatial terms within each block are retained; hybrid marks are not used as replacement Wilson measures. The bound depends exponentially only on individual widths, not on their total. With the same switches in a common local exterior patch \(H\) of temporal padding \(r\),
+\[
+\|\mathbb E[F\mid Q]-\mathbb E[F\mid H]\|_1
+\le 2B_F\sum_j\Psi_j(r-O(1)).
+\]
+This permits a polynomial-size transverse family of fixed-width anchored blocks, including a full spatial colour class, with superpolynomially vanishing calibrated conditional contribution.
+
+Successive original conditional projections may overlap and need not commute. Their repeated time-local approximants preserve sup bounds, enlarge temporal support by at most the sum of paddings, and accumulate errors additively under the same Wilson law. For \(L=O(a^{-\alpha})\), \(0<\alpha<1\), padding \(r=\lceil\log^2(1/a)\rceil\) and fixed individual block widths/congestion, both the cumulative approximation and the covariance replacement error are superpolynomially small at each admitted fixed separated physical placement. Writing \(f_L=P_L\cdots P_1F_a\), this establishes equality in the ordered mesh-first limit between the original separated covariance and the retained covariance with \(f_L\), at each fixed translation, not decay of the latter. The complete retained interacting covariance is still unpaid. In particular no quantitative equilibration to vacuum, uniform physical mass threshold, or arbitrary iteration of generated-action contraction is inferred. Positive finite latent-exterior controls show why conditional localization alone is insufficient; they are not Wilson counterexamples.
+
+Executed local finite algebra controls: five symbolic Gram identities, 576 exact block-switch orbits and 24 retained-exterior controls. These are not continuous Wilson integration, independent analytic verification or Agda/Lean kernel acceptance. The common positive physical exponent remains open, and both Clay flags remain false.
