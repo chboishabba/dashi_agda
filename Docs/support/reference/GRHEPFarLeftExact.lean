@@ -358,5 +358,57 @@ theorem reflected_norm_height {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ 
 #print axioms cot_norm_left_edge
 #print axioms reflected_norm_height
 
+
+-- Transfer the reflected argument 1-w back to the original EP
+-- argument w. This is the stronger ordinary bound immediately
+-- preceding Lemma26 in GRHEPTheorem29DirectMass20261207.md.
+theorem reflected_norm_original_shape {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {s : ℂ} (hs : s.re < -1) (ht : 2 < |s.im|) :
+    let w := (s+(parity χ:ℂ))/2
+    let z := (1-s+(parity χ:ℂ))/2
+    ‖logDeriv χ.LFunction s‖ ≤
+      |Real.log q-Real.log Real.pi|+
+      (Real.log ‖w‖+Real.log ‖z‖)/2+
+      1+Real.pi+(Real.pi+2)/|s.im| := by
+  dsimp
+  let w := (s+(parity χ:ℂ))/2
+  let z := (1-s+(parity χ:ℂ))/2
+  have h := reflected_norm_height χ hq hp hs ht
+  change ‖logDeriv χ.LFunction s‖ ≤
+      |Real.log q-Real.log Real.pi|+
+      (Real.log ‖1-w‖+Real.log ‖z‖)/2+
+      1+Real.pi+(Real.pi+1)/|s.im| at h
+  have hi : |w.im|=|s.im|/2 := by
+    simp [w,Complex.div_ofNat_im,abs_div]
+  have hN := Complex.abs_im_le_norm w
+  rw [hi] at hN
+  have hw : 0<‖w‖ := by linarith
+  have hw' : 0<‖1-w‖ := by
+    have h' := Complex.abs_im_le_norm (1-w)
+    have he : |(1-w).im|=|w.im| := by simp
+    rw [he,hi] at h'
+    linarith
+  have htri : ‖1-w‖≤1+‖w‖ := by simpa using norm_sub_le (1:ℂ) w
+  have hlog : Real.log ‖1-w‖ ≤ Real.log (1+‖w‖) :=
+    Real.log_le_log hw' htri
+  have hratio := Real.log_le_sub_one_of_pos
+    (div_pos (by positivity : 0<1+‖w‖) hw)
+  rw [Real.log_div (by positivity : (1+‖w‖)≠0) hw.ne'] at hratio
+  have hEq : (1+‖w‖)/‖w‖-1=1/‖w‖ := by
+    field_simp [hw.ne'] <;> ring
+  rw [hEq] at hratio
+  have hh : 0<|s.im|/2 := by linarith
+  have hInv := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤1) hh hN
+  have hEq' : 1/(|s.im|/2)=2/|s.im| := by ring
+  rw [hEq'] at hInv
+  have hc : Real.log ‖1-w‖ ≤ Real.log ‖w‖+2/|s.im| := by linarith
+  have he : (Real.pi+2)/|s.im| =
+      (Real.pi+1)/|s.im|+1/|s.im| := by ring
+  rw [he]
+  linarith
+
+#print axioms reflected_norm_original_shape
+
 #print axioms reflected_L_logDeriv
 end Dashi.GRHEPFarLeftExact
