@@ -1588,19 +1588,37 @@ theorem actual_nonzero_residue_bigO {q : ℕ} [NeZero q]
   dsimp [W,m]
   field_simp [hs0] <;> ring
 
+
+-- The Laurent coefficient belongs to the character, not to the
+-- cutoff x, rectangle or contour height. Fix it once from the actual
+-- local analytic producer, so all expanding rectangles share it.
+def originLaurentConstant {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive) : ℂ :=
+  Classical.choose (actual_L_local_logDeriv χ hq hp (0:ℂ))
+
+theorem originLaurentConstant_spec {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive) :
+    ∃ R : ℂ → ℂ, ∃ d : ℂ,
+      Tendsto R (𝓝[≠] (0:ℂ)) (𝓝 d) ∧
+      ∀ᶠ s in 𝓝[≠] (0:ℂ), logDeriv χ.LFunction s =
+        ((1-parity χ:ℕ):ℂ)/s+originLaurentConstant χ hq hp+s*R s := by
+  obtain ⟨R,d,hR,hF⟩ := Classical.choose_spec
+    (actual_L_local_logDeriv χ hq hp (0:ℂ))
+  refine ⟨R,d,hR,?_⟩
+  rw [actual_origin_order χ hq hp] at hF
+  simpa [originLaurentConstant] using hF
+
 -- Specialize the actual origin Laurent order to the parity value.
 -- The only bounded term without a supplied limit is the Taylor
 -- remainder E, whose direct norm estimate was already written.
 theorem actual_origin_residue_bigO {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
     {x : ℝ} (hx : 0<x) :
-    ∃ b : ℂ,
-      (originCorrected χ x (1-parity χ) -
-        fun s => (-(b+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ)))/s)
-        =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
-  obtain ⟨b,R,d,hR,hF⟩ := actual_L_local_logDeriv χ hq hp (0:ℂ)
-  rw [actual_origin_order χ hq hp] at hF
-  refine ⟨b,?_⟩
+    (originCorrected χ x (1-parity χ) -
+      fun s => (-(originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ)))/s)
+      =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+  let b := originLaurentConstant χ hq hp
+  obtain ⟨R,d,hR,hF⟩ := originLaurentConstant_spec χ hq hp
   let m : ℕ := 1-parity χ
   let L : ℂ := (Real.log x:ℂ)
   let E := originExpRemainder x
@@ -1686,22 +1704,22 @@ theorem actual_finite_rectangle_residue_sum {q : ℕ} [NeZero q]
     {x : ℝ} (hx : 0<x) {l r h₁ h₂ : ℝ}
     (hl : l<0) (hr : 1<r) (h1 : h₁<0) (h2 : 0<h₂)
     (hborder : ∀ s∈RectangleBorder (point l h₁) (point r h₂), χ.LFunction s≠0) :
-    ∃ b : ℂ, ∃ Z : Finset ℂ,
+    ∃ Z : Finset ℂ,
       (∀ p, p∈Z ↔ p≠0 ∧ p∈Rectangle (point l h₁) (point r h₂) ∧ χ.LFunction p=0) ∧
       RectangleIntegral' (actualIntegrand χ x) (point l h₁) (point r h₂) =
-        -(b+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
+        -(originLaurentConstant χ hq hp+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
         ∑ p∈Z, -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p) := by
   classical
   let z := point l h₁
   let w := point r h₂
   have hre : z.re≤w.re := by simp [z,w]; linarith
   have him : z.im≤w.im := by simp [z,w]; linarith
+  have hr0 : 0<r := by linarith
   have h0 : Rectangle z w ∈ 𝓝 (0:ℂ) := by
     rw [rectangle_mem_nhds_iff,mem_reProdIm,uIoo_of_le hre,uIoo_of_le him]
-    simp [z,w,hl,hr,h1,h2]
-    linarith
+    simp [z,w,hl,hr0,h1,h2]
   have h0b : (0:ℂ)∉RectangleBorder z w := by
-    simp [RectangleBorder,mem_reProdIm,z,w,hl.ne,hr.ne',h1.ne,h2.ne']
+    simp [RectangleBorder,mem_reProdIm,z,w,hl.ne,Ne.symm hl.ne,hr0.ne',hr0.ne,h1.ne,Ne.symm h1.ne,h2.ne',h2.ne]
   have hDiff := DirichletCharacter.differentiable_LFunction (ne_one_of_primitive hq hp)
   have hAnalytic : AnalyticOnNhd ℂ χ.LFunction (Rectangle z w) :=
     fun s _ => hDiff.analyticAt s
@@ -1715,11 +1733,12 @@ theorem actual_finite_rectangle_residue_sum {q : ℕ} [NeZero q]
     simp [Z,Set.mem_inter_iff,Set.mem_preimage]
   have h0Z : (0:ℂ)∉Z := by simp [Z]
   let S := insert (0:ℂ) Z
-  obtain ⟨b,hOrigin⟩ := actual_origin_residue_bigO χ hq hp hx
+  let b := originLaurentConstant χ hq hp
+  have hOrigin := actual_origin_residue_bigO χ hq hp hx
   let A : ℂ → ℂ := fun p => if p=0 then
     -(b+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ)) else
     -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p)
-  refine ⟨b,Z,hZ,?_⟩
+  refine ⟨Z,hZ,?_⟩
   have hint : ∀ p∈S, Rectangle z w∈𝓝 p := by
     intro p hpS
     rcases Finset.mem_insert.mp hpS with rfl | hmem
