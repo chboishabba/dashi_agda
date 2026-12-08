@@ -1,0 +1,37 @@
+# Dialectical material repricing / strategic optionality — P0
+2026-12-08. JMD/DASHI reconstruction; Xi and other sources retain separate attribution.
+Source commit baseline: master at branch creation. No Agda acceptance or runtime receipt claimed.
+
+## Coarse whole-system weld
+Material contradiction -> changed feasible set -> anticipatory positioning -> shock/repricing -> differentiated actor outcomes -> revised material state.
+A synthesis is a new feasible axis (e.g. inventory-backed abstention or local inference), not merely a compromise between two positions. Reopen the consumer if retained evidence cannot determine it. Xi's 2020 dialectical strategy and 2024 real-economy finance doctrine are attributed priors, not laws of history or proofs of Chinese implementation. The same test applies to China's property/LGFV exposures and industrial overcapacity.
+
+| P0 | Existing owner / newly written body | Remaining admission |
+|---|---|---|
+| Xi provenance | Culture/XiDialecticalStrategicSource20261208Exact; DialecticalMaterialismObserverRevisionCrossPollinationExact | kernel; add source-linked Mao contradiction/practice comparison, distinct authorship |
+| Relative monetary valuation | Economics/MaterialRepricingStrategicOptionality20261208Exact.commonScaleCross | price/total-return windows, FX, CPI, wages, housing, gold; positive comparable denominators and timestamped receipts |
+| Physical optionality | InventoryCoverage / abstain / paperAccessCollision; FinancialPhysicalBackingMarketControlExact | actual accessible inventory, quality, delivery, reserve mandates, horizon, import restrictions, liquidity; stress substitute failure |
+| Relative versus absolute benefit | bothLose / relativePositionImproves; MacroFinancialTemporalConsumer20261121Exact | actual actor exposures, simultaneous world counterfactual; no intent from benefit |
+| AI abundance inversion | fivefoldOutput / revenueFallsTo35Percent; AIUbiquityRentInversionExact | matched useful tasks, latency, energy, utilisation, prices, independent payer and retention; no tok/s to frontier-quality promotion |
+| Circular financing | AICircularFinancingSourceAtlas2026Exact; AIExternalPayerConductance2026Exact; AICounterpartyRoleOverlap2026Exact | dated issuer/counterparty roles, transaction-level external funds, cash recovery, contingent obligations and overlap |
+| Recognition wall | AICapitalRecoveryEntanglement2026Exact; AICompanyReturnRolloverTrajectory2026Exact | vintage-specific economic versus book depreciation, residual value, maturities, fixed/floating rates, debt service, covenant and collateral haircut; stress 2027/28 without date prediction |
+| Household incidence | AICapitalBurdenRelocation20261012Exact; WealthInheritanceVacancyTaxMaxCut20261027Exact | percentile-specific earnings, essentials basket, housing/mortgage arrears, food insecurity, asset ownership and credit incidence; construction/land/grid/ecological opportunity cost; causal identification versus energy/fiscal/supply shocks |
+| Intermediary optionality | CommonFactorStructuredFinanceExact; compare DashiTradeFibreBridgeExact | fee/interest/rental profits, loss allocation, distressed purchase/recovery, investor vs manager; joint failure of funding and asset values |
+| Gold and oil | ChinaRetailGoldMarketTopology2026Exact; FinancialPhysicalBackingMarketControlExact | SAFE official physical accumulation policy, SGE premium after FX/tax/transport, inventory/withdrawals, open interest vs deliverable stock and net delivery, oil flows and stocks; no blanket ban or suppression inference |
+| Financial hegemony | GlobalFundingLiquidityRealisationExact; MacroFinancialTemporalConsumer20261121Exact | separate reserve, funding, market liquidity; repo vs token collateral, settlement finality, haircuts, netting, reuse and liquidation cascades; compare market-making/fee utility vs productive capital recovery |
+| Political knowledge and conflict | MacroFinancialTemporalConsumer20261121Exact; Governance/KnowledgeCaptureSecondThirdOrder20261101Exact | event/disclosure/knowledge/decision/trade/settlement dates; original documents; independent conflict exposure vs direction of trade or policy; do not promote pardon or intelligence allegations without primary receipts |
+
+## Exact proposed next consumers
+* Net incidence: for each population, a vector of wages, rent, interest, taxes, asset returns, and material access, with transfers cancelling only within a closed accounting perimeter. Separate physical externalities and ecological loss from cash. Same aggregate GDP can coexist with opposite household incidence. Build explicit collision and refinement witness.
+* Independent terminal demand: consolidate intra-network transfers; never infer cash demand from contracted backlog. For nonnegative flow operator A and external injection b, x=b+Ax; require convergence evidence before inverse. Same aggregate sales can have distinct b. Use existing conductance owner, not duplicate it.
+* Recognition: cash available for debt service versus interest+principal; economic collateral recovery vs book value; vintages and realised recovery. Keep contingent guarantees distinct from direct debt, commitments and equity incentives. AMD vs NVIDIA disclosure join by as-of and scope.
+* Strategic optionality: define feasible action set F(s, shock) from material stocks and funding constraints, not nominal mark. Hedge preserves floor; opportunistic positioning may enlarge feasible set after correction. Relative improvement does not prove absolute gain or deliberate causation. Compare positive and negative controls including collateral unavailable, demand growth outrunning price falls, Chinese export shock, and intermediary losses.
+* Tokenised collateral: conservation of underlying legal claim under representation change; faster settlement may release immobilised collateral without creating reserves. Model time-to-liquidation and refinancing; test both stabilising netting and destabilising common haircuts. No trade permission.
+* Causal macro gate: matched-region construction/energy shocks with exposure and counterfactual; decompose inflation contribution before principal-cause promotion. Separate asset price inflation from CPI and household-specific cost-of-living.
+* Political prior is a hypothesis generator, not a classifier: documentary doctrine -> candidate mechanisms -> discriminating observations -> independent evidence -> revision. Retain rival explanations and negative observations. No numeric probability without calibrated data.
+
+## Source discipline
+Xi 2020 and 2024 speeches independently recovered in the source atlas. Xu's SGE 2014 International Board speech https://en.sge.com.cn/eng_news_News/520471 supports domestic price discovery, not an official proof of Western mispricing. All prior conversation numerical claims are acquisition candidates, not newly admitted facts; verify primary sources before adding numeric fixtures. Keep reported knowledge separate from established knowledge and formal legal dispositions. Do not hardcode a crash, political intent, or an AI valuation target.
+
+## Acceptance
+Run locally (no GitHub CI): agda -i . DASHI/Culture/XiDialecticalStrategicSource20261208Exact.agda; agda -i . DASHI/Economics/MaterialRepricingStrategicOptionality20261208Exact.agda; then touched roots, with bounded individual runs and retained logs. No proof execution or empirical acceptance is claimed by source commit. Rust runtime consumer only in SLR after proof and source contracts; ITIR is thin glue. No live financial execution.
