@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 8 December — portfolio pass 44 (current)
+
+Paper 3: one physical mathematical programme, sole active P.408 fixed-smear common-rate decrement. Latest direct P.408 first-shell whole-word error is source-written at f5616193, conditional on inherited halo/word admission. Existing architecture frozen; P.410 and all other stronger intermediates optional, not active separate targets. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). New material inverse source attached to Paper8/TOE. Canonical Paper11 unchanged. No terminal promotion.
+
 ## 7 December thirteenth source pass
 
 [Actual sparse33 and dense SU2 mark proofs §§38–40](../proofs/PortfolioRelativeObservationWindowWeld20261207.md); [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). Canonical Paper11 #1548; original Bishop Machin terminal source-written, not kernel-accepted.
