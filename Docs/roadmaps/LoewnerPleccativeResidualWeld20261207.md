@@ -4546,3 +4546,127 @@ acceptance; Bishop continuous phase and original Loewner
 nonalgebraic wall/analytic kernel plus modified
 phase/history stack; acoustic/repaired shader/GPU
 acceptance. No conditional substitute for these gates.
+
+
+## AD. Constructive complex Hopf Gram converse and actual E8 marked/four-axis integration
+
+Starting #1582 440ead82, #1580 9a9004ca, #1579 a1abcdfd,
+#1576 723c632e all reported mergeable. Retain AC's rational
+carrier, minimal ternary residual, original interference and
+sharp noise bounds. Recovered BishopSetoidComplexExact,
+YMClayBishopSU2UnitarityExact, TSVFBishopSetoidComplexCyclicSpanGramExact,
+BishopComplexSeriesConvergenceExact and BishopComplexAlgebraExact.
+The latter two are the actual Loewner chart carrier and its
+componentwise equality; do not silently identify this with the
+separate axiomatic-real SU2 or other BishopComplex record.
+Classical Hamilton/Hopf, Gram projections, finite Fourier,
+Golden/von Eitzen, Basrak, Murray/Bishop/Csimma and original
+E8 marked owners retain attribution. JMD/DASHI weld only.
+
+### AD1. Constructive spinor converse and metric
+
+PleccativeBishopHopfExact.agda df62fb98, refined 331bedc8,
+defines Spinor on original Loewner C.BishopComplex pair, with
+actual componentwise setoid equality, conjugate/norm and actual
+A._+C_, _*C_, _-C_, scaleC. For normalized x=(a,b), y=(c,d),
+the height N(a)-N(b) and unscaled cross a bar(b) recover both
+diagonal norms via half(sum +/- difference); opposite cross
+by conjugation. Define u=bar(a)c+bar(b)d. Expand first row
+a u=N(a)c+(a bar(b))d; after same-base replacement this is
+(N(c)+N(d))c=c. Similarly second row. Norm composition
+total(xu)=total(x) N(u) gives N(u)=1. Conversely
+height(xu)=height(x)N(u), cross(xu)=N(u)cross(x), and total
+are unchanged for unit u. Relative uniqueness follows
+x*(xv)=total(x)v. All polynomial identities use the original
+Bishop real ring solver and congruences; no order decisions,
+nonzero component selection, reciprocals, or extra axioms.
+Existing physicalAntipodalReadback of LoewnerBishopEisensteinChartExact
+then reconstructs u from the two comparison-free observations,
+and action reconstructs y. This is a same-base iff witnessed
+unit action theorem with explicit witness, including both poles,
+on arbitrary constructive real coordinates. Anchored inverse,
+not a global continuous section. Exact label/square-root
+compressed alternative still separately admitted. ce7518ed
+repairs actual fromTo subtraction congruence of chart owner
+(s²-3 must use negation congruence). 331bedc8 explicitly
+splits the dependent carrier patterns before projecting
+setoid equalities and writes metric identities on same carrier.
+For arbitrary v and normalized source:
+  distanceSq(y,xv)=total(y)-N(u)+N(v-u).
+For both normalized and doubled-cross Hopf base metric:
+  baseDistanceSq(x,y)=4(1-N(u)).
+This avoids a new conditional inverse. The polynomial expansion
+for arbitrary source adds (total(x)-1)N(v); base expansion is
+(total(x)+total(y))²-4N(u). Proof bodies, not Agda kernel receipt.
+
+### AD2. Actual E8 marked source and fourth-axis receiver
+
+E8PhaseMarkedFibreReopeningExact is the original #1580 owner,
+not a parallel receiver. Its Wave import had no usages.
+5a3f410b removes only that unused import on #1580; 778fe673
+ports the resulting exact file at original path to #1582
+without importing unrelated deep-field dependencies. Both
+branches have identical Git blob 0e38eeda9dfecf3799813284cb649738255b4c13.
+No entire PR merged or master mutated. Preserve sibling
+ownership and reconcile identical file on eventual merge.
+PleccativeE8MarkedFourierExact 0d0cc304 uses M.marked,
+M.reopen, M.markedReopen, M.unit and M.gauge directly.
+Keep raw DC and encode the two marked nontrivial rows with
+opposed pleccative probes. Unpack via exact scalar decode
+before original unmark/inverse. Both original orientation
+choices and all three marks are supported. Actual coarseFine
+receiver instantiated, six-unit gauge transport uses the
+same M.gauge operation. No single-sided spectral promotion.
+
+81 local coordinate transform: Tree 4 = Triple CubeSignal;
+apply actual C.fourier27 to each outer branch, transpose the
+outer axis through the inner three via push/pull, apply actual
+C.forward1 to each resulting scalar triple, pull back.
+Inverse reverses fourth-axis transform and then C.inverseFourier27.
+push/pull are mutual inverses at arbitrary depth by induction,
+using C.transpose2Involutive and heterogeneous triple mapping.
+Both Fourier roundtrip proof bodies plus exact rowwise
+pleccative read81Exact written. 632e0395 fixes actual
+previous scalar spectrumExact call: C.mapTripleRoundTrip
+only supports endomorphisms, whereas encoder and decoder
+have different types; use original C.triple-ext directly.
+1f0f8b72 fixes analogous calls for push/pull and mapRound
+using a heterogeneous triple lemma. No new DFT arithmetic.
+02afd311 imports new Bishop and E8 modules into dedicated
+PleccativeHopfEverything proof root.
+Field81 here is explicit local C3^4 coordinates; existing
+actual E8 affine section and nondegenerate J covector relabeling
+must still connect the local receiver to absolute ambient
+character labels; higher-root absolute marks and signed phase
+offset acquisition retained. No claim of ambient label/kernel
+or GPU acceptance.
+
+### AD3. Executed controls and remaining terminal cuts
+
+Actual standalone script check_pleccative_bishop_marked.py
+at 854d58fc, local 2.71 s under 90 s timeout, exit 0:
+13 symbolic Cartesian polynomial Gram/metric identities
+and two inverse-chart reductions; 72 marked inverse
+controls (12 deterministic triples x three marks x two
+directions), 1296 six-unit gauge controls, all 81
+basis fields checked against exact direct character
+formula and inverse, four dense fields checked against
+direct 81-row DFT and inverse; every transformed scalar
+reopened through literal opposed observer. Executed script
+blob 7e8571335ade9a33d5281388ad92f2c2ba56b372 matches remote;
+imports existing AC checker local blob
+adb8b2c051826520d37f81232249084e50f59b28, matching previous pin.
+This independently exercises coordinate formulas, not
+the Agda proof files as programs. No Agda, Lean, Cargo,
+GPU or CI execution. No merge into master. Actual
+Bishop Gram and metric source now written; E8 marked
+receiver cross-PR seam implemented and local 81 DFT
+source written. Remaining: exact-head kernel elaboration
+(including older AB/AC modules), actual ambient E8
+coordinate/character relabeling attachment, native
+Fourier and acoustic/GPU acceptance, constructive local
+Hopf atlas and continuous phase lift, general radius
+label admission, original Loewner nonalgebraic wall
+coincidence, full modified phase/history replay and
+analytic kernels. Do not recast these as missing
+rational/real anchored Hopf inverse mathematics.
