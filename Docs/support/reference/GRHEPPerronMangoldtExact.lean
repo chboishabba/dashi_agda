@@ -2,6 +2,7 @@ import GRHEPPerronKernelExact
 import GRHEPExistingAnalyticExact
 import GRHEPShiftedWidthMassExact
 import GRHEPScalarIntervalExact
+import GRHEPFarLeftExact
 import GRHDirichletWeightedPrimeExact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Algebra.BigOperators.Intervals
@@ -1543,6 +1544,107 @@ theorem originExpRemainder_bound {x : ℝ} (hx : 0<x)
 #print axioms actual_L_order_finite
 #print axioms actual_L_local_logDeriv
 #print axioms originExpRemainder_bound
+
+
+-- Actual local BigO receiver, with the original weight x^s/s at
+-- nonzero p and the already-corrected double pole at zero.
+open Dashi.GRHEPFarLeftExact
+
+private theorem actual_weight_analytic {x : ℝ} (hx : 0<x) {p : ℂ} (hp : p≠0) :
+    AnalyticAt ℂ (fun s : ℂ => -((x:ℂ)^s/s)) p := by
+  have hx0 : (x:ℂ)≠0 := by exact_mod_cast hx.ne'
+  have H : Differentiable ℂ (fun s : ℂ => (x:ℂ)^s) :=
+    fun s => DifferentiableAt.const_cpow (by fun_prop) (Or.inl hx0)
+  exact ((H.analyticAt p).div analyticAt_id hp).neg
+
+theorem actual_nonzero_residue_bigO {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x) (m₀ : ℕ) {p : ℂ} (hp0 : p≠0) :
+    (originCorrected χ x m₀ -
+      fun s => (-(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p))/(s-p))
+      =O[𝓝[≠] p] (1:ℂ → ℂ) := by
+  obtain ⟨b,R,d,hR,hF⟩ := actual_L_local_logDeriv χ hq hp p
+  let m := analyticOrderNatAt χ.LFunction p
+  let W : ℂ → ℂ := fun s => -((x:ℂ)^s/s)
+  have hW : AnalyticAt ℂ W p := actual_weight_analytic hx hp0
+  have hSlope : Tendsto (fun s => (W s-W p)/(s-p)) (𝓝[≠] p) (𝓝 (deriv W p)) := by
+    simpa only [slope_fun_def_field] using
+      (hasDerivAt_iff_tendsto_slope.mp hW.differentiableAt.hasDerivAt)
+  have hP : Tendsto (fun s : ℂ => s-p) (𝓝[≠] p) (𝓝 0) := by
+    have H : ContinuousAt (fun s : ℂ => s-p) p := by fun_prop
+    simpa using H.tendsto.mono_left nhdsWithin_le_nhds
+  have hB : Tendsto (fun s => b+(s-p)*R s) (𝓝[≠] p) (𝓝 b) := by
+    simpa using (hP.mul hR).const_add b
+  have hWt := hW.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hC : ContinuousAt (fun s : ℂ => (m₀:ℂ)/s^2) p := by
+    exact continuousAt_const.div (by fun_prop) (pow_ne_zero _ hp0)
+  have hT := ((hSlope.const_mul (m:ℂ)).add (hWt.mul hB)).add
+    (hC.tendsto.mono_left nhdsWithin_le_nhds)
+  refine (hT.isBigO_one ℂ).congr' ?_ EventuallyEq.rfl
+  filter_upwards [self_mem_nhdsWithin,hF] with s hs he
+  have hs0 : s-p≠0 := sub_ne_zero.mpr (by simpa using hs)
+  change (m:ℂ)*((W s-W p)/(s-p))+W s*(b+(s-p)*R s)+(m₀:ℂ)/s^2 = _
+  simp only [originCorrected,actualIntegrand,Pi.sub_apply,he]
+  dsimp [W,m]
+  field_simp [hs0] <;> ring
+
+-- Specialize the actual origin Laurent order to the parity value.
+-- The only bounded term without a supplied limit is the Taylor
+-- remainder E, whose direct norm estimate was already written.
+theorem actual_origin_residue_bigO {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x) :
+    ∃ b : ℂ,
+      (originCorrected χ x (1-parity χ) -
+        fun s => (-(b+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ)))/s)
+        =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+  obtain ⟨b,R,d,hR,hF⟩ := actual_L_local_logDeriv χ hq hp (0:ℂ)
+  rw [actual_origin_order χ hq hp] at hF
+  refine ⟨b,?_⟩
+  let m : ℕ := 1-parity χ
+  let L : ℂ := (Real.log x:ℂ)
+  let E := originExpRemainder x
+  let P : ℂ → ℂ := fun s => (x:ℂ)^s
+  have hP : ContinuousAt P 0 := by
+    have H : Differentiable ℂ P := by
+      intro s
+      exact DifferentiableAt.const_cpow (by fun_prop) (Or.inl (by exact_mod_cast hx.ne'))
+    exact (H 0).continuousAt
+  have hP' : P =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) :=
+    (hP.tendsto.mono_left nhdsWithin_le_nhds).isBigO_one ℂ
+  have hR' : R =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := hR.isBigO_one ℂ
+  have hId : (fun s : ℂ => s) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) :=
+    ((continuousAt_id (x:=(0:ℂ))).tendsto.mono_left nhdsWithin_le_nhds).isBigO_one ℂ
+  have hSmall : ∀ᶠ s : ℂ in 𝓝 (0:ℂ), ‖L*s‖<1 := by
+    have H : ContinuousAt (fun s : ℂ => ‖L*s‖) 0 := by fun_prop
+    exact H.eventually_lt (continuousAt_const (c:=(1:ℝ))) (by simp)
+  have hE : E =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+    apply IsBigO.of_bound (‖L‖^2)
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds hSmall] with s hs hsm
+    simpa using originExpRemainder_bound hx (by simpa using hs) hsm.le
+  have hconst (a : ℂ) : (fun _ : ℂ => a) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) :=
+    (tendsto_const_nhds : Tendsto (fun _ : ℂ => a) (𝓝[≠] (0:ℂ)) (𝓝 a)).isBigO_one ℂ
+  have hSE : (fun s : ℂ => s*E s) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+    simpa using hId.mul hE
+  have hRP : (fun s : ℂ => R s*P s) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+    simpa using hR'.mul hP'
+  have hA : (fun s : ℂ => -(m:ℂ)*E s) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+    simpa using (hconst (-(m:ℂ))).mul hE
+  have hB : (fun s : ℂ => -b*(L+s*E s)) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) := by
+    have H : (fun s : ℂ => L+s*E s) =O[𝓝[≠] (0:ℂ)] (1:ℂ → ℂ) :=
+      (hconst L).add hSE
+    simpa using (hconst (-b)).mul H
+  refine ((hA.add hB).sub hRP).congr' ?_ EventuallyEq.rfl
+  filter_upwards [self_mem_nhdsWithin,hF] with s hs he
+  have hs0 : s≠0 := by simpa using hs
+  have hF' : logDeriv χ.LFunction s = (m:ℂ)/s+b+s*R s := by
+    simpa [m] using he
+  have hE' := originExpRemainder_identity x s hs0
+  have H := originCorrected_remainder χ x m s b (R s) L (E s) hs0 hF' hE'
+  simpa [Pi.sub_apply,m,L,E,P,sub_eq_add_neg] using H.symm
+
+#print axioms actual_nonzero_residue_bigO
+#print axioms actual_origin_residue_bigO
 
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
