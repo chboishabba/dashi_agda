@@ -162,3 +162,31 @@ cancelledWorld = oppositeCancellation
 
 reopenedWorld : power (waveAdd positive positive) ≡ (+ 4)
 reopenedWorld = refl
+
+
+-- Polynomial seam of the physical regional diffraction chart, before
+-- square roots, division and analytic phase remainder bounds.
+-- Same Rayleigh-Sommerfeld/Fresnel convention as the optics producer.
+module RegionalPhase where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- With r²=z²+s, clearing positive denominators in
+  -- z+s/(2z)-r = s²/(2z(r+z)²) gives exactly this identity.
+  phaseRemainderNumerator : ∀ (r z : ℚ) →
+    ((r *q r +q z *q z) - (z *q r +q z *q r)) *q
+      ((r +q z) *q (r +q z))
+    ≡ (r *q r - z *q z) *q (r *q r - z *q z)
+  phaseRemainderNumerator r z = solve-∀
+
+  -- The first component of k cross (k cross e). The remaining two are
+  -- cyclic permutations. With k dot k = 1 and k dot e = 0 this is -e.
+  -- Exact rational polynomial identity; the native complex/evanescent
+  -- evaluation and analytic/machine error remain separate obligations.
+  doubleCrossX : ∀ (kx ky kz ex ey ez : ℚ) →
+    (ky *q (kx *q ey - ky *q ex) -
+     kz *q (kz *q ex - kx *q ez))
+    ≡ kx *q (kx *q ex +q ky *q ey +q kz *q ez) -
+      (kx *q kx +q ky *q ky +q kz *q kz) *q ex
+  doubleCrossX kx ky kz ex ey ez = solve-∀
