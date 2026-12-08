@@ -21,15 +21,31 @@ function orbitAcquire(n,source,caps={}){
   const original=factors.slice();reserve(factors.length);
   const x=new Int8Array(n).fill(-1);reserve(n);
   function admits(f){pay(1+f.scope.length);return f.allow.has(canon(f.scope.map(v=>x[v])))}
+  // Maintain actual incidence and pair multiplicities incrementally.
+  // An eligible degree bucket contains exactly the live vertices with that degree.
+  const incidence=Array.from({length:n},()=>new Set()),adj=Array.from({length:n},()=>new Map()),byScope=new Map(),eligible=Array.from({length:w+1},()=>new Set());
+  reserve(2*n+w+1);
+  for(let u=0;u<n;u++){pay(1);eligible[0].add(u)}
+  function shift(u,v,delta){
+   pay(1);const A=adj[u],before=A.size,old=A.get(v)??0,next=old+delta;ck(next>=0,"multiplicity");
+   if(live.has(u)&&before<=w)eligible[before].delete(u);
+   if(next){if(!old)reserve(1);A.set(v,next)}else A.delete(v);
+   if(live.has(u)&&A.size<=w)eligible[A.size].add(u);
+  }
+  function scopeKey(B){pay(1+B.length);return B.join(",")}
+  function insert(f){const k=scopeKey(f.scope);if(!byScope.has(k)){reserve(1+k.length);byScope.set(k,new Set())}
+   reserve(1);byScope.get(k).add(f);
+   for(const u of f.scope){pay(1);reserve(1);incidence[u].add(f);for(const v of f.scope)if(v!==u)shift(u,v,1)}
+  }
+  function remove(f){const k=scopeKey(f.scope),S=byScope.get(k);ck(S&&S.delete(f),"scope index");if(!S.size)byScope.delete(k);
+   for(const u of f.scope){pay(1);ck(incidence[u].delete(f),"incidence");for(const v of f.scope)if(v!==u)shift(u,v,-1)}
+  }
+  for(const f of factors)insert(f);
   while(live.size){
-   // Greedy minimum current boundary; discover from actual factors.
-   // No claimed globally optimal width; refuse rather than truncate.
-   const adjacency=new Map();for(const v of live){pay(1);reserve(1);adjacency.set(v,new Set())}
-   for(const f of factors)for(const v of f.scope)for(const u of f.scope){pay(1);if(u!==v){const a=adjacency.get(v);if(!a.has(u)){reserve(1);a.add(u)}}}
-   let v=-1,d=Infinity;for(const [u,A] of adjacency){pay(1);if(A.size<d){v=u;d=A.size}}
-   peak=Math.max(peak,d);if(d>w)return done("UNKNOWN",{reason:"boundary width"});
-   const B=[...adjacency.get(v)].sort((a,b)=>{pay(1);return a-b}),bucket=[],rest=[];reserve(B.length+factors.length);
-   for(const f of factors){pay(1+f.scope.length);(f.scope.includes(v)?bucket:rest).push(f)}
+   let d=0;while(d<=w&&!eligible[d].size){pay(1);d++}
+   if(d>w)return done("UNKNOWN",{reason:"boundary width"});
+   const v=eligible[d].values().next().value;peak=Math.max(peak,d);
+   const B=[...adj[v].keys()].sort((a,b)=>{pay(1);return a-b}),bucket=[...incidence[v]];reserve(B.length+bucket.length);pay(1+bucket.length);
    const section=new Map();const allowed=new Set();let universal=true;
    for(const a of patterns(d)){
     rows++;pay(1+d);for(let i=0;i<d;i++)x[B[i]]=a[i];
@@ -39,15 +55,15 @@ function orbitAcquire(n,source,caps={}){
     const key=a.join("");if(chosen>=0){reserve(2+key.length);section.set(key,chosen);allowed.add(key)}else universal=false
    }
    if(!allowed.size)return done("EMPTY");
-   history.push({v,B,section});reserve(1+B.length);steps++;live.delete(v);factors=rest;
+   history.push({v,B,section});reserve(1+B.length);steps++;eligible[d].delete(v);live.delete(v);for(const f of bucket)remove(f);
    if(!universal){
     if(d>=3)nonpair++;
     // Same ordered boundary: conjunction is intersection, not a new dimension.
-    let match=null;for(const f of factors){pay(1+f.scope.length);if(f.scope.length===B.length&&f.scope.every((u,i)=>u===B[i])){match=f;break}}
+    const match=byScope.get(scopeKey(B))?.values().next().value;
     if(match){const intersection=new Set();for(const a of allowed){pay(1+a.length);if(match.allow.has(a)){reserve(1+a.length);intersection.add(a)}}if(!intersection.size)return done("EMPTY");
      // Do not mutate the original replay factor or earlier history.
-     factors=factors.map(f=>{pay(1);return f===match?{scope:B,allow:intersection}:f});coalesced++;
-    }else{factors.push({scope:B,allow:allowed});reserve(1)}
+     remove(match);insert({scope:B,allow:intersection});coalesced++;
+    }else{insert({scope:B,allow:allowed});reserve(1)}
    }
   }
   // Reopen actual colour names using the retained canonical section.
