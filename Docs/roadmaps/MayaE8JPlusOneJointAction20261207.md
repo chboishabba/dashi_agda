@@ -330,3 +330,7 @@ native gates. Ordinary finite-sum discovery no longer outstanding.
 ## 8 December 2026 — portfolio pass 21
 
 Native algebraic companion 013dd936 constructs the compatible sumThread, field/level and arbitrary conductor-tail parallelogram by original energy and distance owners. 15625 exact rational repeated-triple 81-child comparisons on portfolio checker, not native kernel. Budget order transport and real-coordinate extension remain open; mathematical two-input cutoff q=4p+3 already derived in pass 19. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## Portfolio pass 23 — actual two-input conductor budget
+
+E8ConductorBudgetClosureExact.agda 35957c7b consumes the original finite energy, distanceTail, tail parallelogram and Bishop Budget record. Rational nonnegativity, energy monotonicity, later-cutoff transport, quarter precision and common cutoff construct sumBudget and differenceBudget; innerLimitFromTwo and innerConvergesFromTwo reuse original scalar convergence. Written proof bodies, no kernel acceptance or pinned stdlib replay. Independent local reference: 2899 normalized depth-two conductor assertions, committed byte identity verified. Real-coordinate extension and full physical Hilbert completion are still separate. No CI or GPU. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
