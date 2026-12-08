@@ -2097,3 +2097,109 @@ offsetMin (suc k) x y = cong suc (offsetMin k x y)
 -- The finite wire receiver checks an exact root and every outgoing edge
 -- of every reached member. Its negative result uses the earlier
 -- closedComponentExcludesMate theorem, with no new inverse assumption.
+
+
+------------------------------------------------------------------------
+-- Concrete point-delta lowering from the two-phase attack facts.
+-- A board enumeration records the unique hit and all other points as
+-- nonhits. The result constructs GoMoveShape rather than assumes it.
+goPlacedDelta : GoColour → GoPointDelta
+goPlacedDelta goBlack = blackPlaced
+goPlacedDelta goWhite = whitePlaced
+
+goOpponentRemovedDelta : GoColour → GoPointDelta
+goOpponentRemovedDelta goBlack = whiteCaptured
+goOpponentRemovedDelta goWhite = blackCaptured
+
+goPlacedBefore : ∀ c → goBefore (goPlacedDelta c) ≡ emptyCell
+goPlacedBefore goBlack = refl
+goPlacedBefore goWhite = refl
+
+goPlacedAfter : ∀ c → goAfter (goPlacedDelta c) ≡ goMarkColour c
+goPlacedAfter goBlack = refl
+goPlacedAfter goWhite = refl
+
+goRemovedBefore : ∀ c → goBefore (goOpponentRemovedDelta c) ≡ goMarkColour (goOtherColour c)
+goRemovedBefore goBlack = refl
+goRemovedBefore goWhite = refl
+
+goRemovedAfter : ∀ c → goAfter (goOpponentRemovedDelta c) ≡ emptyCell
+goRemovedAfter goBlack = refl
+goRemovedAfter goWhite = refl
+
+goRemovedPassive : ∀ c → GoPassiveDelta (goOpponentRemovedDelta c)
+goRemovedPassive goBlack = goPassiveWhiteCapture
+goRemovedPassive goWhite = goPassiveBlackCapture
+
+goHitLower : ∀ {Point : Set} {Adj : Point → Point → Set}
+  (c : GoColour) {before placed after hit} →
+  (rule : GoAttackRule Adj (goMarkColour (goOtherColour c))
+    (goMarkColour c) before placed after hit) →
+  (goBefore (goPlacedDelta c) ≡ before hit) ×
+  (goAfter (goPlacedDelta c) ≡ after hit)
+goHitLower c {hit = hit} rule =
+  trans (goPlacedBefore c) (sym (hitWasEmpty rule)) ,
+  trans (goPlacedAfter c) (sym (goPlacedInvaderRetained rule hit (hitPlaced rule)))
+
+goAwayLower : ∀ {Point : Set} {Adj : Point → Point → Set}
+  (c : GoColour) {before placed after hit} →
+  (rule : GoAttackRule Adj (goMarkColour (goOtherColour c))
+    (goMarkColour c) before placed after hit) →
+  (q : Point) → (q ≡ hit → ⊥) →
+  Σ GoPointDelta (λ d → GoPassiveDelta d ×
+    ((goBefore d ≡ before q) × (goAfter d ≡ after q)))
+goAwayLower c {before = before} rule q away with onePlacement rule q
+... | inj₁ eq = ⊥-elim (away eq)
+... | inj₂ same with removalSplit rule q
+...   | inj₁ gone =
+  goOpponentRemovedDelta c , goRemovedPassive c ,
+    trans (goRemovedBefore c) (sym (trans (sym same) (removedOwner rule gone))) ,
+    trans (goRemovedAfter c) (sym (removedEmpty rule gone))
+...   | inj₂ equal =
+  unchanged (before q) , goPassiveUnchanged (before q) , refl , sym (trans equal same)
+
+goLowerPassiveList : ∀ {Point : Set} {Adj : Point → Point → Set}
+  (c : GoColour) {before placed after hit} →
+  (rule : GoAttackRule Adj (goMarkColour (goOtherColour c))
+    (goMarkColour c) before placed after hit) →
+  (xs : List Point) → (∀ q → GoPointIn q xs → q ≡ hit → ⊥) →
+  Σ (List GoPointDelta) (λ ds → GoNoInsert ds ×
+    ((GL.map goBefore ds ≡ GL.map before xs) ×
+     (GL.map goAfter ds ≡ GL.map after xs)))
+goLowerPassiveList c rule [] away = [] , goNoInsertNil , refl , refl
+goLowerPassiveList c rule (q ∷ qs) away
+  with goAwayLower c rule q (away q goPointHere)
+     | goLowerPassiveList c rule qs (λ p member → away p (goPointThere member))
+... | d , passive , old , new | ds , noInsert , olds , news =
+  (d ∷ ds) , goNoInsertCons passive noInsert ,
+    cong₂ _∷_ old olds , cong₂ _∷_ new news
+
+data GoUniqueHit {Point : Set} (hit : Point) : List Point → Set where
+  goHitHead : ∀ {qs} →
+    (∀ q → GoPointIn q qs → q ≡ hit → ⊥) →
+    GoUniqueHit hit (hit ∷ qs)
+  goHitLater : ∀ {q qs} → (q ≡ hit → ⊥) →
+    GoUniqueHit hit qs → GoUniqueHit hit (q ∷ qs)
+
+goInsertShape : ∀ c {ds} → GoNoInsert ds → GoMoveShape c (goPlacedDelta c ∷ ds)
+goInsertShape goBlack noInsert = goMoveBlackShape refl noInsert
+goInsertShape goWhite noInsert = goMoveWhiteShape refl noInsert
+
+goLowerAttackList : ∀ {Point : Set} {Adj : Point → Point → Set}
+  (c : GoColour) {before placed after hit} →
+  (rule : GoAttackRule Adj (goMarkColour (goOtherColour c))
+    (goMarkColour c) before placed after hit) →
+  (xs : List Point) → GoUniqueHit hit xs →
+  Σ (List GoPointDelta) (λ ds → GoMoveShape c ds ×
+    ((GL.map goBefore ds ≡ GL.map before xs) ×
+     (GL.map goAfter ds ≡ GL.map after xs)))
+goLowerAttackList c rule (hit ∷ qs) (goHitHead away)
+  with goHitLower c rule | goLowerPassiveList c rule qs away
+... | old , new | ds , noInsert , olds , news =
+  (goPlacedDelta c ∷ ds) , goInsertShape c noInsert ,
+    cong₂ _∷_ old olds , cong₂ _∷_ new news
+goLowerAttackList c rule (q ∷ qs) (goHitLater away tail)
+  with goAwayLower c rule q away | goLowerAttackList c rule qs tail
+... | d , passive , old , new | ds , shape , olds , news =
+  (d ∷ ds) , goMovePrefix passive shape ,
+    cong₂ _∷_ old olds , cong₂ _∷_ new news
