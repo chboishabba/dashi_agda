@@ -417,3 +417,48 @@ Preserve the stronger W8 signed half-history closure and its conditional interio
 Using separately normalized lifts conditioned on G'_s instead gives error <=2054 z_T (bounded-observable conditioning; for fine mesh both events have positive mass). Consequently the full signed integrated spatial score has exceptional error <=2054 T N_sp b z_T=o(T^-k) for every k. This is only a sharper bound for the spatial insertion; W8's exact signed half-history is the controlling geometry for conditional interior response. Both descriptions retain all high-energy and neutral excited modes. No additional terminal, and no identification of the two history extensions. The regular signed endpoint pairing remains unpaid: bounded relative densities by themselves do not bound its signed integral at physical-volume scaling. Both Clay flags false.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s Python scripts/check_ym_spectral_exception_weld.py: 6000 exact Fraction assertions PASS, executed git blob 059e098f031996617c50ac2e7116208be064167d. Finite mixture/conditioning arithmetic, not Wilson integration or independent analytical/kernel acceptance. Attribution as W8, Johl Brown/DASHI source-specific combination, ChatGPT-assisted.
+
+
+## 8 December 2026 — full thermal anchor curvature: actual Wilson signed loss is not monotone
+
+Entry #1557 e39bfa6db7c892870d00a3af35a7f959d5bfb89e. Actual W7, pair-sector, W8 and its positive-diagonal lift all present, no duplication. Reuse SlabSameH §§24.1–24.3 exact SU2 fundamental plaquette spectral band, §25 temporal anchor and W3 signed purity flow. Johl Brown/DASHI, ChatGPT-assisted; standard trace divided differences / Riesz projection perturbation, Peter-Weyl, Haar character expansion, Bessel asymptotics, Wilson/Lüscher/Bałaban and BBLRSS v4 retain attribution; distinct JMD/meta-introspector/donor/reviewer attribution unchanged. This is a calibration of the ACTUAL complete signed coherent response, not a new receiver, and not an isotropic result.
+
+### 1. Uniform thermal isolation of the complete lowest SU2 excitation band on the datum calendar
+
+For fundamental SU2, temporal b->infinity with b=O(log T), original even cubic spatial side 2T, T even tending to infinity, temporal-only convolution C on the actual gauge-invariant boundary Hilbert space normalized by its trivial coefficient. Write t=I_2(b)/I_1(b), u=I_3(b)/I_1(b), q=t^4, F=3(2T)^3. By SlabSameH §24.1 the q-band consists of the F orthonormal fundamental plaquette characters. All other excited eigenvalues are bounded by r=max(t^6,u^4)<q. Indeed a nontrivial representation subgraph cannot have degree one at a gauge-invariant vertex, is simple and bipartite, and if it has at most five edges its only nonempty possibility with minimum degree two is a four-cycle: with five edges there are at most five vertices, four vertices support at most four bipartite edges, and five vertices would force a five-cycle. On a four-cycle the two-valent invariants force the same irrep throughout; if not fundamental, the eigenvalue is <=u^4. With six or more nontrivial edges each edge eigenvalue is <=t. For large b, q=1-6/b+O(b^-2), r=1-9/b+O(b^-2), so q-r>=c/b and r/q<=exp(-c/b), and r>=exp(-C/b).
+
+Let E=3(2T)^3 be the original link count. The ungauged normalized one-link convolution has trace sum sum_j (2j+1)^2 r_j = k_b(1)<=C b^(3/2), by the Haar ball lower bound on the normalization. For any integer m>=1,
+    Tr C^m <= [1+C b^(3/2) t^(m-1)]^E.
+This follows by restricting the positive product convolution to its invariant subspace and by the one-link spectral upper bound t for all nontrivial irreps; no independent gauge-invariant excitation approximation. Choose m=ceil(A b log T) with A a sufficiently large fixed constant (use t<=exp(-c/b)). Then m<T for all sufficiently large T and Tr C^m<=2. If L_T denotes the complete higher-band trace at time T, excluding vacuum and the entire q-band, positivity implies
+    L_T <= r^(T-m) Tr C^m <= 2 r^(T-m),
+    L_T/q^T <= poly(T) exp(-c T/b).
+Thus the ratio is o(T^-k) for every k along this actual calendar. Same bound at 2T using the SAME spatial side 2T. No use of the unknown interacting isotropic trace or physical mass.
+
+### 2. The complete thermal second derivative, not just a selected low eigenbranch
+
+Use the isospectral positive transfer A(s)=C^(1/2) exp(s B) C^(1/2), B=sum_p chi_f(U_p)/2, ||B||<=F. All derivatives here are at s=0, at fixed b and lattice; no claimed uniform Taylor radius. The vacuum eigenvalue and the q-band are isolated. Let L_T(s) be the trace of A(s)^T on the continuation of the remaining high spectral subspace. For an eigenbasis of C, with eigenvalues c_i, use the analytic function f(x)=x^T in a neighborhood of [0,r], zero in disjoint neighborhoods of q and 1. Trace perturbation gives
+    L_T''(0)=sum_i f'(c_i) c_i (B²)_ii
+        +sum_(i,j) f'^[1](c_i,c_j) c_i c_j |B_ij|².
+Here f'^[1](x,y)=(f'(x)-f'(y))/(x-y), extended by f''(x) on the diagonal. This follows from the Riesz resolvent trace derivative of the analytic function on the disjoint spectral neighborhoods, or finite rank trace perturbation and trace-norm approximation: C trace class at every fixed cutoff, C^(1/2) Hilbert-Schmidt, A(s) and its bounded-order s derivatives converge in trace norm under finite-rank compression; the isolating contours stay away from the spectrum, and the estimates below make the sums absolutely convergent. The high-high summands are bounded in absolute value by T(T-1) max(c_i,c_j)^T |B_ij|². Sum separately according to which eigenvalue is larger, giving 2 T(T-1) ||B||² L_T. The high-to-vacuum/band terms and their transposes cost at most 2T ||B||² L_T/(q-r). The single sum costs at most T ||B||² L_T. Hence
+    |L_T''(0)| <= [T+2T(T-1)+2T/(q-r)] F² L_T.
+There is no inverse of a small spacing INSIDE the high spectrum. The vacuum-normalized higher-band trace L_T(s)/lambda_0(s)^T has additional second derivative term -T lambda_0''(0) L_T since lambda_0(0)=1, lambda_0'(0)=0 by the original centre grading. The existing vacuum coefficient lambda_0''(0)=F(1+q)/(4(1-q))=O(F b) is polynomial. Thus all higher-band normalized second derivatives, divided by q^T, are superpolynomially small in T. The exact trace first derivative at zero is zero for both T and 2T: a center flip on any chosen edge of a plaquette negates that insertion while commuting with C and the gauge projection. This proves vanishing termwise in the sum defining B, without needing a global sign flip of all plaquettes.
+
+On the whole q-band the first-order matrix vanishes and the vacuum-subtracted second log-eigenvalue response from SlabSameH §24.2 is
+    d_self I + Delta(12 I+A_adj),
+where A_adj is the original plaquette adjacency (zero diagonal), Delta=b/84+O(1), d_self=-7b/60+O(1). Its trace is F(d_self+12 Delta)=F(11b/420+O(1)), strictly positive for sufficiently large b. Since first derivatives vanish on the band, its contribution to the second derivative of the actual vacuum-normalized excited trace is precisely T q^T times this trace. Consequently for D_T(s)=Tr[(A(s)/lambda_0(s))^T]-1,
+    D_T(0)=F q^T(1+o(T^-k)),
+    D_T'(0)=0,
+    D_T''(0)=T F q^T(11 b/420+O(1)+o(1)).
+The first display holds for every fixed k (constants depend on k); the second derivative error from the higher band has the same superpolynomial suppression after removing q^T. These are actual full thermal trace asymptotics of the temporal anchor, with multiplicities and the growing volume retained.
+
+### 3. Sign of the actual purity response
+
+On this SAME spatial torus delta_s=1-(1+D_(2T)(s))/(1+D_T(s))². The two excited traces have zero first derivative at zero and D_(2T)'' is suppressed by an additional q^T relative to D_T''. In particular D_T(0)=o(T^-k), delta_0=2D_T(0)(1+o(T^-k)). Exact differentiation gives
+    delta'_0=0,
+    delta''_0=2(1+D_(2T)(0)) D_T''(0)/(1+D_T(0))³
+                   - D_(2T)''(0)/(1+D_T(0))².
+Combining with the complete trace estimates,
+    (d²/ds² log delta_s)|_(s=0) = (11/420) T b + O(T) + o(1).
+In particular it is strictly POSITIVE for all sufficiently large T on the stated b->infinity calendar. Since the derivative is zero at s=0, each such finite actual Wilson theory has a sufficiently small positive spatial coupling interval on which the purity defect increases. This is an actual non-Abelian Wilson calibration, not a generic positive-matrix counterexample. No uniform radius of that interval, no estimate on the subsequent first-contact strip, and no failure of the isotropic mass gap is inferred. A proof requiring nonpositive signed loss everywhere from s=0 is incompatible with this calculation. The existing signed integral allowance and W8 regular endpoint pairing remain the appropriate quantities; the positive anchor curvature alone does not pay any upper bound on that integral. It is not another terminal or an assertion that the difficult physical crossover has been solved.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90s python /tmp/ym-anchor/check_ym_thermal_anchor_curvature.py: 1441 exact Fraction assertions PASS; git blob 04fc25a47e0e4cf7ab1c6e7eb325c09dfb21713f matched committed checker a0c953f021f1b21d06038fbeb3925bb73d8aebe4. Finite symmetric perturbation trace split, high-tail divided-difference bounds, normalization cancellation and rational coefficient arithmetic checked, not continuous interacting Haar integration or independent analytical/kernel acceptance. No CI/master edit/merge. Sole P0 remains complete signed physical decay / guarded P.410 budget with common positive physical exponent. Both flags false.
