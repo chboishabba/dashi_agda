@@ -170,3 +170,37 @@ curvatureDerivativeMarginNN u q qNN smallQ =
     (C.mul-nonNeg smallQ
       (addNN (C.mul-nonNeg sevenNN smallQ)
         (C.mul-nonNeg sixteenNN qNN)))
+
+
+------------------------------------------------------------------------
+-- P.408 transverse Hopf common-phase edge amplitude.
+-- Relative rotation r = conjugate(q_i) *q q_(i+1).
+-- The common phase edge is left multiplication by (1+r).
+-- Existing rational Hopf carrier; no continuum contraction claimed.
+------------------------------------------------------------------------
+
+import DASHI.Physics.YangMills.BalabanP33RationalQuaternionWilsonSecondVariationExact as Quat
+import DASHI.Mathematics.Algebra.CayleyDicksonRationalComplexQuaternionExact as CD
+import DASHI.Mathematics.Topology.QuaternionHopfRadiusExact as Hopf
+
+pairPhaseAmplitudeSq : Hopf.QuaternionCarrier → ℚ
+pairPhaseAmplitudeSq (Quat.quat a b c d) =
+  CD.quaternionNormSq (Quat.quat (1ℚ + a) b c d)
+
+pairPhaseMismatchSq : Hopf.QuaternionCarrier → ℚ
+pairPhaseMismatchSq (Quat.quat a b c d) =
+  CD.quaternionNormSq (Quat.quat (a - 1ℚ) b c d)
+
+pairPhaseAmplitudeMismatch : ∀ r →
+  pairPhaseAmplitudeSq r + pairPhaseMismatchSq r
+  ≡ twoQ * (1ℚ + CD.quaternionNormSq r)
+pairPhaseAmplitudeMismatch (Quat.quat a b c d) =
+  Ring.solve-∀ a b c d
+
+unitPairPhaseAmplitudeMismatch : ∀ r →
+  CD.quaternionNormSq r ≡ 1ℚ →
+  pairPhaseAmplitudeSq r + pairPhaseMismatchSq r ≡ fourQ
+unitPairPhaseAmplitudeMismatch r unit =
+  trans (pairPhaseAmplitudeMismatch r)
+    (trans (cong (λ x → twoQ * (1ℚ + x)) unit)
+      (Ring.solve-∀))
