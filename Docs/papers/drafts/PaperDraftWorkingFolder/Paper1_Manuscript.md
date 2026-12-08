@@ -1853,3 +1853,7 @@ The original single-anchored palette residual is self-dual, so renamed meet clos
 ## 8 December 2026 — portfolio pass 25
 
 Actual YM half-character rank and phase compute signed source-visible boundary contraction beyond the existence of an obstruction. The original direct and marked adjoint source gates are preserved; the interacting normalized physical covariance remains open. The palette continuation reuses existing affine-flat acquisition and capped original anchored proof replay; the selected 418-case cohort is decided, not universal polynomial acquisition. Real completion and common physical realization remain separate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+The original YM block-face reference and relative seam chart extend fixed-block curvature charge to one-direction mixed plaquette labels, without suppressing genuine coarse holonomy. Common orthogonal quotient extension gives a constructive finite-field isotropic dimension bound under explicit slice width and work caps, not universal polynomial acquisition. Common physical realization, directed physical integration, real-coordinate native completion and terminal acceptance remain independent. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
