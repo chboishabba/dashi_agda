@@ -1448,5 +1448,101 @@ theorem actual_half_error_integer_rounded {q : ℕ} [NeZero q]
 
 #print axioms actual_half_error_integer_rounded
 
+
+-- Specialize the same local analytic factorization used by zeta23
+-- RectangleLogDeriv to the actual entire primitive nonprincipal L.
+-- Mathlib Analytic/Order and zeta23 Apache-2.0 attribution retained.
+theorem actual_L_order_finite {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (p : ℂ) : analyticOrderAt χ.LFunction p ≠ ⊤ := by
+  have hn := ne_one_of_primitive hq hp
+  have hd := DirichletCharacter.differentiable_LFunction hn
+  have ha : ∀ z, AnalyticAt ℂ χ.LFunction z := fun z => hd.analyticAt z
+  intro ht
+  have he := (AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero p ha).mp ht
+  have h2 := DirichletCharacter.LFunction_ne_zero_of_one_le_re χ
+    (Or.inl hn) (s:=(2:ℂ)) (by norm_num)
+  apply h2
+  rw [he]
+  rfl
+
+-- The analytic nonvanishing factor comes from actual L, not a
+-- supplied Laurent function. Its logarithmic derivative is analytic
+-- at p, so the difference quotient has an actual finite limit.
+theorem actual_L_local_logDeriv {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (p : ℂ) :
+    ∃ b : ℂ, ∃ R : ℂ → ℂ, ∃ d : ℂ,
+      Tendsto R (𝓝[≠] p) (𝓝 d) ∧
+      ∀ᶠ s in 𝓝[≠] p,
+        logDeriv χ.LFunction s =
+          (analyticOrderNatAt χ.LFunction p:ℂ)/(s-p)+b+(s-p)*R s := by
+  have hd := DirichletCharacter.differentiable_LFunction (ne_one_of_primitive hq hp)
+  have ha := hd.analyticAt p
+  obtain ⟨g,hg,hg0,hfg⟩ := ha.analyticOrderAt_ne_top.mp
+    (actual_L_order_finite χ hq hp p)
+  let m := analyticOrderNatAt χ.LFunction p
+  let B : ℂ → ℂ := logDeriv g
+  have hB : AnalyticAt ℂ B p := by
+    change AnalyticAt ℂ (fun z => deriv g z / g z) p
+    exact hg.deriv.div hg hg0
+  let R : ℂ → ℂ := fun s => (B s-B p)/(s-p)
+  have hlim : Tendsto R (𝓝[≠] p) (𝓝 (deriv B p)) := by
+    simpa [R,slope_fun_def_field] using
+      (hasDerivAt_iff_tendsto_slope.mp hB.differentiableAt.hasDerivAt)
+  refine ⟨B p,R,deriv B p,hlim,?_⟩
+  have hgn : ∀ᶠ s in 𝓝 p, g s≠0 := hg.continuousAt.eventually_ne hg0
+  have hga : ∀ᶠ s in 𝓝 p, AnalyticAt ℂ g s := hg.eventually_analyticAt
+  have hge : ∀ᶠ s in 𝓝 p,
+      χ.LFunction =ᶠ[𝓝 s] (fun z => (z-p)^m • g z) :=
+    hfg.eventually_nhds
+  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds hgn,
+    mem_nhdsWithin_of_mem_nhds hga,mem_nhdsWithin_of_mem_nhds hge]
+    with s hs hgs hgas hfs
+  have hsp : s-p≠0 := sub_ne_zero.mpr (by simpa using hs)
+  have hld : logDeriv χ.LFunction s = (m:ℂ)/(s-p)+logDeriv g s := by
+    have e1 : logDeriv χ.LFunction s =
+        logDeriv (fun z : ℂ => (z-p)^m * g z) s := by
+      simp only [logDeriv_apply,hfs.deriv_eq,hfs.self_of_nhds,smul_eq_mul]
+    rw [e1,logDeriv_mul (f:=fun z : ℂ => (z-p)^m) (g:=g) s
+      (pow_ne_zero _ hsp) hgs (by fun_prop) hgas.differentiableAt]
+    have e2 : logDeriv (fun z : ℂ => (z-p)^m) s=(m:ℂ)/(s-p) := by
+      rw [show (fun z : ℂ => (z-p)^m) =
+          (fun z : ℂ => z^m) ∘ (fun z => z-p) from rfl,
+        logDeriv_comp (by fun_prop) (by fun_prop),logDeriv_pow]
+      simp
+    rw [e2]
+  change logDeriv χ.LFunction s=(m:ℂ)/(s-p)+B p+(s-p)*R s
+  rw [hld]
+  dsimp [R,B]
+  field_simp [hsp] <;> ring
+
+-- The second-order coefficient of the actual sharp cutoff kernel is
+-- locally bounded by the existing complex exponential Taylor bound.
+def originExpRemainder (x : ℝ) (s : ℂ) : ℂ :=
+    ((x:ℂ)^s-1-(Real.log x:ℂ)*s)/s^2
+
+theorem originExpRemainder_identity (x : ℝ) (s : ℂ) (hs : s≠0) :
+    (x:ℂ)^s=1+(Real.log x:ℂ)*s+s^2*originExpRemainder x s := by
+  unfold originExpRemainder
+  field_simp [hs] <;> ring
+
+theorem originExpRemainder_bound {x : ℝ} (hx : 0<x)
+    {s : ℂ} (hs : s≠0) (hsmall : ‖(Real.log x:ℂ)*s‖≤1) :
+    ‖originExpRemainder x s‖≤‖(Real.log x:ℂ)‖^2 := by
+  have h := Complex.norm_exp_sub_one_sub_id_le hsmall
+  have he : (x:ℂ)^s=Complex.exp ((Real.log x:ℂ)*s) := by
+    rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hx.ne'),
+      ← Complex.ofReal_log hx.le]
+    congr 1 <;> ring
+  rw [originExpRemainder,he,norm_div,norm_pow]
+  apply (div_le_iff₀ (pow_pos (norm_pos_iff.mpr hs) 2)).2
+  rw [norm_mul,mul_pow] at h
+  exact h
+
+#print axioms actual_L_order_finite
+#print axioms actual_L_local_logDeriv
+#print axioms originExpRemainder_bound
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
