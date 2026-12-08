@@ -1646,5 +1646,118 @@ theorem actual_origin_residue_bigO {q : ℕ} [NeZero q]
 #print axioms actual_nonzero_residue_bigO
 #print axioms actual_origin_residue_bigO
 
+
+-- Actual rectangle carrier. The finite set is manufactured by the
+-- original analytic finiteness theorem; no caller-supplied pole list,
+-- multiplicities, local BigO, holomorphy or integrability.
+private theorem actual_integrand_diff {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x) {s : ℂ} (hs : s≠0) (hL : χ.LFunction s≠0) :
+    DifferentiableAt ℂ (actualIntegrand χ x) s := by
+  have h := (DirichletCharacter.differentiable_LFunction
+    (ne_one_of_primitive hq hp)).analyticAt s
+  have hF : DifferentiableAt ℂ (logDeriv χ.LFunction) s := by
+    change DifferentiableAt ℂ (fun z => deriv χ.LFunction z / χ.LFunction z) s
+    exact h.deriv.differentiableAt.div h.differentiableAt hL
+  have hw := (actual_weight_analytic hx hs).differentiableAt
+  have he : actualIntegrand χ x =
+      fun z => logDeriv χ.LFunction z * (-((x:ℂ)^z/z)) := by
+    funext z; unfold actualIntegrand; ring
+  rw [he]
+  exact hF.mul hw
+
+private theorem actual_rectangle_interior {z w p : ℂ}
+    (hre : z.re≤w.re) (him : z.im≤w.im)
+    (hp : p∈Rectangle z w) (hb : p∉RectangleBorder z w) :
+    Rectangle z w ∈ 𝓝 p := by
+  obtain ⟨h1,h2⟩ := hp
+  have h1' : z.re≤p.re ∧ p.re≤w.re := by simpa [uIcc_of_le hre] using h1
+  have h2' : z.im≤p.im ∧ p.im≤w.im := by simpa [uIcc_of_le him] using h2
+  simp only [RectangleBorder,mem_union,mem_reProdIm,mem_singleton_iff,not_or] at hb
+  obtain ⟨⟨⟨hb1,hb2⟩,hb3⟩,hb4⟩ := hb
+  rw [rectangle_mem_nhds_iff,mem_reProdIm,uIoo_of_le hre,uIoo_of_le him]
+  exact ⟨⟨lt_of_le_of_ne h1'.1 (fun h => hb2 ⟨h.symm,h2⟩),
+    lt_of_le_of_ne h1'.2 (fun h => hb4 ⟨h,h2⟩)⟩,
+    ⟨lt_of_le_of_ne h2'.1 (fun h => hb1 ⟨h1,h.symm⟩),
+    lt_of_le_of_ne h2'.2 (fun h => hb3 ⟨h1,h⟩)⟩⟩
+
+theorem actual_finite_rectangle_residue_sum {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℝ} (hx : 0<x) {l r h₁ h₂ : ℝ}
+    (hl : l<0) (hr : 1<r) (h1 : h₁<0) (h2 : 0<h₂)
+    (hborder : ∀ s∈RectangleBorder (point l h₁) (point r h₂), χ.LFunction s≠0) :
+    ∃ b : ℂ, ∃ Z : Finset ℂ,
+      (∀ p, p∈Z ↔ p≠0 ∧ p∈Rectangle (point l h₁) (point r h₂) ∧ χ.LFunction p=0) ∧
+      RectangleIntegral' (actualIntegrand χ x) (point l h₁) (point r h₂) =
+        -(b+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ))+
+        ∑ p∈Z, -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p) := by
+  classical
+  let z := point l h₁
+  let w := point r h₂
+  have hre : z.re≤w.re := by simp [z,w]; linarith
+  have him : z.im≤w.im := by simp [z,w]; linarith
+  have h0 : Rectangle z w ∈ 𝓝 (0:ℂ) := by
+    rw [rectangle_mem_nhds_iff,mem_reProdIm,uIoo_of_le hre,uIoo_of_le him]
+    simp [z,w,hl,hr,h1,h2]
+    linarith
+  have h0b : (0:ℂ)∉RectangleBorder z w := by
+    simp [RectangleBorder,mem_reProdIm,z,w,hl.ne,hr.ne',h1.ne,h2.ne']
+  have hDiff := DirichletCharacter.differentiable_LFunction (ne_one_of_primitive hq hp)
+  have hAnalytic : AnalyticOnNhd ℂ χ.LFunction (Rectangle z w) :=
+    fun s _ => hDiff.analyticAt s
+  have hwR : w∈Rectangle z w := by simp [Rectangle,mem_reProdIm]
+  have hwL : χ.LFunction w≠0 :=
+    DirichletCharacter.LFunction_ne_zero_of_one_le_re χ
+      (Or.inl (ne_one_of_primitive hq hp)) (by simp [w]; linarith)
+  have hfin := Zeta23.Analytic.finite_zeros_rectangle hAnalytic hwR hwL
+  let Z := hfin.toFinset.erase (0:ℂ)
+  have hZ (p : ℂ) : p∈Z ↔ p≠0 ∧ p∈Rectangle z w ∧ χ.LFunction p=0 := by
+    simp [Z,Set.mem_inter_iff,Set.mem_preimage]
+  have h0Z : (0:ℂ)∉Z := by simp [Z]
+  let S := insert (0:ℂ) Z
+  obtain ⟨b,hOrigin⟩ := actual_origin_residue_bigO χ hq hp hx
+  let A : ℂ → ℂ := fun p => if p=0 then
+    -(b+((1-parity χ:ℕ):ℂ)*(Real.log x:ℂ)) else
+    -(analyticOrderNatAt χ.LFunction p:ℂ)*((x:ℂ)^p/p)
+  refine ⟨b,Z,hZ,?_⟩
+  have hint : ∀ p∈S, Rectangle z w∈𝓝 p := by
+    intro p hpS
+    rcases Finset.mem_insert.mp hpS with rfl | hmem
+    · exact h0
+    · obtain ⟨_,hR,hL⟩ := (hZ p).mp hmem
+      exact actual_rectangle_interior hre him hR (fun hb => hborder p hb hL)
+  have hG : RectangleBorderIntegrable (actualIntegrand χ x) z w := by
+    apply ContinuousOn.rectangleBorder_integrable
+    intro p hb
+    exact (actual_integrand_diff χ hq hp hx
+      (fun h => h0b (h ▸ hb)) (hborder p hb)).continuousAt.continuousWithinAt
+  have hholo : HolomorphicOn (originCorrected χ x (1-parity χ))
+      (Rectangle z w \ (S:Set ℂ)) := by
+    intro p hpR
+    have hp0 : p≠0 := by intro h; apply hpR.2; simp [S,h]
+    have hpL : χ.LFunction p≠0 := by
+      intro h
+      apply hpR.2
+      exact Finset.mem_coe.mpr (Finset.mem_insert_of_mem ((hZ p).mpr ⟨hp0,hpR.1,h⟩))
+    have hC : DifferentiableAt ℂ (fun s : ℂ => ((1-parity χ:ℕ):ℂ)/s^2) p :=
+      differentiableAt_const.div (by fun_prop) (pow_ne_zero _ hp0)
+    exact ((actual_integrand_diff χ hq hp hx hp0 hpL).add hC).differentiableWithinAt
+  have hnear : ∀ p∈S, (originCorrected χ x (1-parity χ) -
+      fun s => A p/(s-p)) =O[𝓝[≠] p] (1:ℂ → ℂ) := by
+    intro p hpS
+    by_cases he : p=0
+    · subst p; simpa [A] using hOrigin
+    · simpa [A,he] using actual_nonzero_residue_bigO χ hq hp hx (1-parity χ) he
+  have H := actual_rectangle_residues χ x (1-parity χ) l r h₁ h₂
+    hl.ne (by linarith) h1.ne h2.ne' (by linarith) (by linarith) S A hG hint hholo hnear
+  rw [H,show S=insert 0 Z from rfl,Finset.sum_insert h0Z]
+  simp only [A,if_pos rfl]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro p hpZ
+  simp [A,((hZ p).mp hpZ).1]
+
+#print axioms actual_finite_rectangle_residue_sum
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
