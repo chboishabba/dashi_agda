@@ -5,10 +5,16 @@
 // arbitrary usize arithmetic, two-phase loans or heap semantics.
 // Bounds assertion is an indexed read into a PRIVATE, unobserved scratch
 // (all array cells initialized); its fault precedes the original access.
-const {validate}=require("./cfg_wire"),{blockLabel,blockChart}=require("./bodyref_coordinates");
+const {validate}=require("./cfg_wire"),Coordinates=require("./bodyref_coordinates"),{blockLabel,blockChart}=Coordinates;
 const need=(b,m)=>{if(!b)throw Error(m)};
-function lower(body,table,{linked=false}={}){
+function lower(body,table,{linked=false,coordinates=null,checkedLoans=false}={}){
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
+ let coordinateTable=null,sourceLocations=null;
+ if(checkedLoans){
+  need(typeof coordinates==="string","checked loans need verified BodyRef coordinate sidecar");
+  coordinateTable=Coordinates.parse(coordinates);Coordinates.crossCheck(coordinateTable,body);
+  sourceLocations=Coordinates.statementChart(coordinateTable,body).locations;
+ }
  const types=new Map(),lists=new Map(),locals=[],mutable=[],constants=[],byLabel=new Map();
  const lifetimeOrigins=new Set(),mentions=new Map(),subsets=[];
  const put=(m,k,v)=>{need(!m.has(k),"duplicate portable coordinate");m.set(k,v)};
@@ -41,6 +47,7 @@ function lower(body,table,{linked=false}={}){
   throw Error("unsupported declaration: "+raw);
  }
  const chart=blockChart(byLabel),blocks=chart.blocks;
+ if(checkedLoans)need(coordinateTable.locals===locals.length,"checked loan local chart");
  const u8=t=>["Uint(U8)","u8"].includes(types.get(t)),size=t=>["Uint(Usize)","usize"].includes(types.get(t)),bool=t=>["Bool","bool"].includes(types.get(t));
  const tup=t=>types.get(t)?.match(/^Tuple\(List \{ start: (\d+), len: (\d+) \}\)$/)||types.get(t)?.match(/^tuple <(\d+),(\d+)>$/);
  const local=x=>{const n=+x;need(Number.isSafeInteger(n)&&n>=0&&n<locals.length,"local index");return n};
@@ -85,8 +92,9 @@ function lower(body,table,{linked=false}={}){
  // Each block is compiled from its entry facts. Relocations retain block
  // identity until ALL entry facts converge, then receive actual row PCs.
  function transfer(bi,entry){
-  const f=clone(entry),rows=[],origins=[],calls=[];let origin="",targets=null;
+  const f=clone(entry),rows=[],origins=[],calls=[],loanEvents=[];let origin="",targets=null;
   function emit(op,dst=0,a=0,b=0,literal=0,phi=[]){rows.push(row(op,dst,a,b,literal,edge(rows.length+1,phi)));origins.push(origin);need(rows.length<=10000,"row cap")}
+  function event(kind,details){if(checkedLoans){const statement=sourceLocations.get(origin);need(statement!==undefined,"loan statement coordinate");loanEvents.push({kind,row:rows.length,statement,origin,...details})}}
   function end(ts){need(!targets,"block edge");targets=ts.map(chart.target)}
   function loans(set){return [...set].map(k=>{const z=loanSites.get(k);need(z,"unknown loan site");return z})}
   function owner(i,write){need(!loans(f.mayLoans).some(l=>l.owner===i&&(write||l.mut)),"conflicting direct owner access at "+origin)}
@@ -103,6 +111,7 @@ function lower(body,table,{linked=false}={}){
    need(candidates.length===1&&possible.length===1&&candidates[0]===possible[0],"ambiguous reference at "+origin);
    const l=candidates[0];need(f.init.has(l.owner)&&(!write||l.mut),"invalid reference access");
    need(!loans(f.mayLoans).some(x=>x!==l&&x.owner===l.owner&&(write||x.mut)),"conflicting reference access");
+   event(write?"write":"read",{loan:l.id,owner:l.owner,holder:l.ref,mode:l.mut?"mut":"shared",must:[...f.mustLoans].sort(),may:[...f.mayLoans].sort()});
    return l.owner
   }
   function operand(s,pred){
@@ -120,15 +129,17 @@ function lower(body,table,{linked=false}={}){
    let s=lines[i],m;origin="blaze:bb"+chart.labels[bi]+":"+i;need(!targets,"statement after terminator");
    if((m=s.match(/^(live|dead) _(\d+)$/))){const i=local(m[2]);
     if(m[1]==="live"&&refs.has(i))need(!loans(f.mayLoans).some(l=>l.ref===i),"reference storage reused before death");
-    kill(i);emit("jump");continue}
+    if(checkedLoans&&refs.has(i)){event("retire",{holder:i,loans:[...f.mayLoans].filter(k=>loanSites.get(k).ref===i).sort()});kill(i);emit("constant",i,0,0,0)}else{kill(i);emit("jump")}continue}
    if((m=s.match(/^_(\d+) = borrow (shared|mut) _(\d+) (L\d+) ('o\d+)$/))){
     const d=local(m[1]),o=local(m[3]),ref=refs.get(d),mut=m[2]==="mut",id=m[4];
     need(ref&&ref.mut===mut&&(!mut||mutable[o])&&ref.origin===m[5]&&lifetimeOrigins.has(m[5])&&u8(locals[o])&&locals[o]===ref.target&&f.init.has(o),"direct scalar borrow type/origin");
     need(!loans(f.mayLoans).some(l=>l.ref===d||l.owner===o&&(mut||l.mut)),"conflicting or overwritten loan");
-    const site={ref:d,owner:o,mut,at:origin};
+    const site={id,ref:d,owner:o,mut,at:origin};
     if(loanSites.has(id)){const old=loanSites.get(id);need(old.ref===d&&old.owner===o&&old.mut===mut&&old.at===origin,"duplicate loan identity")}
     else loanSites.set(id,site);
-    write(d);f.mustLoans.add(id);f.mayLoans.add(id);emit("jump");continue}
+    write(d);f.mustLoans.add(id);f.mayLoans.add(id);
+    event("issue",{loan:id,owner:o,holder:d,mode:mut?"mut":"shared",must:[...f.mustLoans].sort(),may:[...f.mayLoans].sort()});
+    if(checkedLoans)emit("constant",d,0,0,1);else emit("jump");continue}
    if((m=s.match(/^_(\d+)\.\* = (.+)$/))){
     const o=deref(local(m[1]),true),x=operand(m[2],u8);
     invalidate(o);f.init.add(o);emit("jump",0,0,0,0,[[o,x]]);continue}
@@ -183,7 +194,7 @@ function lower(body,table,{linked=false}={}){
     need(i+1===lines.length,"switch terminator");emit("branchZero",0,operand(m[1],u8));end([m[2],m[3]]);continue}
    throw Error("unsupported guarded array statement: "+s);
   }
-  need(targets!==null,"block terminator");return {f,rows,origins,targets,calls};
+  need(targets!==null,"block terminator");return {f,rows,origins,targets,calls,loanEvents};
  }
  // First-arrival facts are an upper approximation of the eventual must
  // permissions and a lower approximation of may-loans. Later predecessors
@@ -202,13 +213,14 @@ function lower(body,table,{linked=false}={}){
  // Conservatively refuse unsupported unreachable blocks rather than
  // silently erase original source material from the accepted subset.
  need(out.size===blocks.length,"unreachable block outside admitted subset");
- const rows=[],origins=[],starts=[],calls=[];
+ const rows=[],origins=[],starts=[],calls=[],loanEvents=[];
  constants.forEach((c,i)=>{rows.push(row("constant",R+i,0,0,c.v,edge(i+1)));origins.push("constant")});
  let cursor=rows.length;for(let b=0;b<blocks.length;b++){starts[b]=cursor;cursor+=out.get(b).rows.length}
  need(cursor<=10000,"CFG row cap");
  for(let b=0;b<blocks.length;b++){
   const t=out.get(b),base=starts[b];
   for(const c of t.calls)calls.push({...c,row:base+c.row});
+  for(const e of t.loanEvents)loanEvents.push({...e,row:base+e.row});
   for(let j=0;j<t.rows.length;j++){
    const x=t.rows[j],last=j===t.rows.length-1;
    const yes=last?edge(t.targets.length?starts[t.targets[0]]:0,x.yes.phi):edge(base+x.yes.target,x.yes.phi);
@@ -216,6 +228,6 @@ function lower(body,table,{linked=false}={}){
    rows.push(x.op==="call"?{...x,yes:edge(),no:yes}:{...x,yes,no});origins.push(t.origins[j]);
   }
  }
- return validate({registers:operandScratch+1,memory,args,entry:0,rows,origins,...(linked?{calls}: {})});
+ return validate({registers:operandScratch+1,memory,args,entry:0,rows,origins,...(linked?{calls}: {}),...(checkedLoans?{loanEvents}: {})});
 }
 module.exports={lower};
