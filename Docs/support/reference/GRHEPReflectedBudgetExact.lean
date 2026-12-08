@@ -94,7 +94,7 @@ private theorem consecutive_blocks (f : ℕ → ℝ) (k J : ℕ) :
     apply Finset.sum_congr rfl
     intro i hi
     congr 1
-    omega
+    simp [Nat.succ_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 def zetaWeight (σ : ℝ) (n : ℕ) : ℝ :=
   1/((n+1:ℕ):ℝ)^σ
