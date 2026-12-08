@@ -58,7 +58,7 @@ decodeSpectrum : Code → Signal
 decodeSpectrum = C.mapTriple decode
 
 spectrumExact : ∀ s → decodeSpectrum (encodeSpectrum s) ≡ s
-spectrumExact = C.mapTripleRoundTrip encode decode decodeExact
+spectrumExact (C.triple a b c) = C.triple-ext (decodeExact a) (decodeExact b) (decodeExact c)
 
 forward : Signal → Code
 forward f = encodeSpectrum (C.forward1 f)
