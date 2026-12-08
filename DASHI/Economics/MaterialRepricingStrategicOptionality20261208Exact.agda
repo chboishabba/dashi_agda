@@ -400,3 +400,149 @@ feesPersist = refl
 investorResidualContracts :
   (investorResidual boom ≡ 8) × (investorResidual bust ≡ 0)
 investorResidualContracts = refl , refl
+
+------------------------------------------------------------------------
+-- Backward temporal cut: minimum opening liquid reserve for a declared
+-- ordered stream of already admissible incoming cash and due payments.
+-- No future inflow may pay an earlier due amount. A refinancing draw enters
+-- only the funding schedule, not the independent-payer schedule.
+------------------------------------------------------------------------
+
+gap : Nat → Nat → Nat
+gap incoming due = unitsFromMarket (choice (solvePurchase incoming due))
+
+swapTail : (a b c : Nat) → (a + b) + c ≡ (a + c) + b
+swapTail a b c = trans (+-assoc a b c)
+  (trans (cong (λ x → a + x) (+-comm b c)) (sym (+-assoc a c b)))
+
+openingBalance : (incoming due : Nat) →
+  Σ Nat (λ spare → gap incoming due + incoming ≡ due + spare)
+openingBalance incoming due with solvePurchase incoming due
+... | minimal-purchase (purchase-choice u b r se st) tight =
+  r , trans (cong (λ x → b + x) (sym st))
+      (trans (sym (+-assoc b u r))
+        (trans (cong (λ x → x + r) (+-comm b u))
+          (cong (λ x → x + r) se)))
+
+openingOptimalFor : ∀ {incoming due} (p : MinimalPurchase incoming due) →
+  (opening spare : Nat) → opening + incoming ≡ due + spare →
+  Σ Nat (λ excess → opening ≡ unitsFromMarket (choice p) + excess)
+openingOptimalFor
+  (minimal-purchase (purchase-choice u b r se st) (inj₂ z)) opening spare eq =
+  opening , sym (cong (λ x → x + opening) z)
+openingOptimalFor
+  (minimal-purchase (purchase-choice u b .zero se st) (inj₁ refl)) opening spare eq =
+  spare , cancelPrefix u
+    (trans (+-comm u opening)
+      (trans (cong (λ x → opening + x)
+        (trans (sym (+-identityʳ u)) st))
+        (trans eq
+          (trans (cong (λ x → x + spare) (sym se))
+            (+-assoc u b spare)))))
+
+openingOptimal : (incoming due opening spare : Nat) →
+  opening + incoming ≡ due + spare →
+  Σ Nat (λ excess → opening ≡ gap incoming due + excess)
+openingOptimal incoming due = openingOptimalFor (solvePurchase incoming due)
+
+record CashWindow : Set where
+  constructor cash-window
+  field
+    receivedBeforeDue dueNow : Nat
+
+open CashWindow public
+
+minimumOpening : List CashWindow → Nat → Nat
+minimumOpening [] floor = floor
+minimumOpening (w ∷ ws) floor =
+  gap (receivedBeforeDue w) (dueNow w + minimumOpening ws floor)
+
+data CashTrace : Nat → List CashWindow → Nat → Set where
+  final : ∀ {opening floor} (extra : Nat) →
+    opening ≡ floor + extra → CashTrace opening [] floor
+  advance : ∀ {opening closing floor w ws} →
+    opening + receivedBeforeDue w ≡ dueNow w + closing →
+    CashTrace closing ws floor → CashTrace opening (w ∷ ws) floor
+
+extendTrace : ∀ {opening ws floor} →
+  CashTrace opening ws floor → (extra : Nat) → CashTrace (opening + extra) ws floor
+extendTrace {floor = floor} (final spare eq) extra =
+  final (spare + extra)
+    (trans (cong (λ x → x + extra) eq) (+-assoc floor spare extra))
+extendTrace {opening = opening}
+  (advance {closing = closing} {w = w} eq rest) extra =
+  advance
+    (trans (swapTail opening extra (receivedBeforeDue w))
+      (trans (cong (λ x → x + extra) eq) (+-assoc (dueNow w) closing extra)))
+    (extendTrace rest extra)
+
+-- Reverse construction gives a fully feasible trace at the computed lower
+-- bound, including the final reserve floor.
+minimumTrace : (ws : List CashWindow) (floor : Nat) →
+  CashTrace (minimumOpening ws floor) ws floor
+minimumTrace [] floor = final zero (sym (+-identityʳ floor))
+minimumTrace (w ∷ ws) floor with
+  openingBalance (receivedBeforeDue w) (dueNow w + minimumOpening ws floor)
+... | spare , eq =
+  advance (trans eq (+-assoc (dueNow w) (minimumOpening ws floor) spare))
+    (extendTrace (minimumTrace ws floor) spare)
+
+-- Forward proof: any feasible trajectory has opening reserve at least
+-- the backward solution. The returned excess is an exact Nat witness.
+traceOptimal : ∀ {opening ws floor} → CashTrace opening ws floor →
+  Σ Nat (λ excess → opening ≡ minimumOpening ws floor + excess)
+traceOptimal (final spare eq) = spare , eq
+traceOptimal {opening = opening} {floor = floor}
+  (advance {closing = closing} {w = w} {ws = ws} eq rest)
+  with traceOptimal rest
+... | excess , e =
+  openingOptimal (receivedBeforeDue w) (dueNow w + minimumOpening ws floor)
+    opening excess
+    (trans eq
+      (trans (cong (λ x → dueNow w + x) e)
+        (sym (+-assoc (dueNow w) (minimumOpening ws floor) excess))))
+
+-- Explicit netting/order negative control: same receipts and payments,
+-- different prefix ordering, hence different opening reserve.
+earlyDebit lateDebit : List CashWindow
+earlyDebit = cash-window 0 10 ∷ cash-window 10 0 ∷ []
+lateDebit = cash-window 10 0 ∷ cash-window 0 10 ∷ []
+
+orderingChangesReserve :
+  (minimumOpening earlyDebit 0 ≡ 10) × (minimumOpening lateDebit 0 ≡ 0)
+orderingChangesReserve = refl , refl
+
+-- Anticipatory preparation is not a scalar prediction. For every declared
+-- future window sequence, expansion of reserves preserves its feasible trace.
+scenarioExpansion : ∀ {Scenario : Set} {opening floor : Nat}
+  (schedule : Scenario → List CashWindow) →
+  ((s : Scenario) → CashTrace opening (schedule s) floor) →
+  (extra : Nat) →
+  (s : Scenario) → CashTrace (opening + extra) (schedule s) floor
+scenarioExpansion schedule viable extra s = extendTrace (viable s) extra
+
+-- Aggregate inflation cannot identify a principal causal contribution even
+-- in an additive nonnegative toy model. Actual contributions can interact
+-- and have signs; no empirical share is obtained from this fixture.
+data InflationWorld : Set where
+  aiDominant otherDominant : InflationWorld
+
+aiContribution : InflationWorld → Nat
+aiContribution aiDominant = 4
+aiContribution otherDominant = 1
+
+otherContribution : InflationWorld → Nat
+otherContribution aiDominant = 2
+otherContribution otherDominant = 5
+
+totalInflation : InflationWorld → Nat
+totalInflation w = aiContribution w + otherContribution w
+
+aiIsMajority : InflationWorld → Bool
+aiIsMajority w = atLeast (aiContribution w) (suc (otherContribution w))
+
+totalCannotIdentifyPrincipalCause :
+  Descent.FactorsThrough totalInflation aiIsMajority → ⊥
+totalCannotIdentifyPrincipalCause =
+  Descent.nonDescentWitnessBlocksFactorization
+    (Descent.consumerNonDescentWitness aiDominant otherDominant refl (λ ()))
