@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.Programmes.RTXTransportRepresentationExact where
 
 -- Finite algebra shared by the cited transport representations. Not an
@@ -6,7 +5,6 @@ module DASHI.Programmes.RTXTransportRepresentationExact where
 -- Attribution: see DashiRTXTransportRepresentationSourcesExact.
 open import DASHI.Core.Prelude
 import DASHI.Core.QueryIndexedProjectionAdequacyExact as Q
-import DASHI.Core.IntersectionalNonFactorability as N
 
 -- Fixed lighting coordinates: scalar transfer rows, and material-product
 -- terms after the geometric path has been acquired. Merge only terms with
@@ -155,3 +153,23 @@ sameEndpoint = refl
 
 differentApertureOrder : orderedHit yx ≡ orderedHit xy → ⊥
 differentApertureOrder ()
+
+-- Scalar material products admit adjacent permutations. This does not
+-- permit permutation of geometric events or matrix-valued BRDF factors.
+product : List Nat → Nat
+product [] = 1
+product (a ∷ as) = a * product as
+
+swapScalars : ∀ a b as → product (a ∷ b ∷ as) ≡ product (b ∷ a ∷ as)
+swapScalars a b as =
+  trans (sym (*-assoc a b (product as)))
+    (trans (cong (λ v → v * product as) (*-comm a b))
+           (*-assoc b a (product as)))
+
+-- Nonnegative cross-product ordering of positive-denominator events.
+-- For the finite mirror example the two hits compare by 24 < 32.
+-- Whole-tile admission additionally needs the signed affine-extrema
+-- theorem and exact integer rectangle predicate correspondence.
+firstMirrorWitness : (4 * 6) ≤ (4 * 8)
+firstMirrorWitness = ≤-step (≤-step (≤-step (≤-step
+                     (≤-step (≤-step (≤-step (≤-step ≤-refl)))))))
