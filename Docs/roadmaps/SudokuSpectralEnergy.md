@@ -248,3 +248,85 @@ the convex relaxation; measure productive acquisition on hard cases,
 prove signed integer/native correspondence and independent full trace
 replay. The fixed-point loop is not a convergence proof or a uniform
 polynomial solver.
+
+
+## Conditional nonlinear moment and product-simplex dual cut (2026-12-08)
+
+For Boolean residual y, multiply A_R y=b by y_j. The rank-one moment
+M=y y^T obeys A_R M=b y^T, M_jj=y_j, and M_ij=0 for conflicting
+candidates. The complementary conditional moment is (1-y_j)y=y-M_:j.
+These are necessary lifted equations, not a claim that first/second
+moments alone characterize Boolean rank one. Classical Boolean moment
+lifting / Sherali-Adams linearization and perceptron separation are
+prior art. The current acquisition visits one conditioned literal at
+a time rather than materializing the dense pair matrix or performing a
+full hierarchy. It is not a direct convolution-phase solver.
+
+For any weight w, let a=A_R^T w, beta=w^T b. In the product of one-hot
+uncovered cell simplices, the support function is
+h(w)=sum_q max_{i in U_q} a_i; its lower endpoint similarly sums minima.
+This is exact because the cell groups partition the live candidates.
+For every compatible completion, beta<=h(w); beta>h(w) certifies
+infeasibility even of the conditioned real simplex relaxation.
+The positive squared residual lower bound is (beta-h(w))^2/||w||^2
+for this residual and product-simplex domain. This contains the
+independent-coordinate box receiver's upper bound as a weaker bound
+on the larger cube. Other observer families also partition candidates.
+
+Integer producer: initialize w=0; choose a cell-wise maximizing one-hot
+vector v, so h(w)=w^T A_R v; if w^T b>h(w), return the exact integer
+certificate. Otherwise set w <- w + (b-A_R v). On covered rows keep
+weights zero. Let D={b-A_R v: v ranges over all cell choices}.
+If 0 is outside conv(D), strict separation supplies a unit u and
+delta>0 with u^T d>=delta for every d in D. Let B=max_{d in D}||d||.
+At every failed round w^T d<=0, so ||w+d||²<=||w||²+B²; after t failed
+updates, u^T w>=t delta and ||w||²<=t B². Thus t<=B²/delta².
+This is a finite-margin convergence argument for infeasible real
+product-simplex residuals, not a uniform polynomial margin bound.
+If the relaxation is feasible no strict witness exists; budget stops
+are unresolved. The lifted Boolean problem can still be infeasible
+even if every one-literal real relaxation survives.
+
+Native SLR conditional.rs acquires a positive or negative literal
+hypothesis, closes singleton fibres on a private residual, then seeks
+an EmptyFibre or CellDual endpoint. Independent replay derives the
+hypothesis mask, verifies every singleton before selecting, and computes
+the final inequality with i128 arithmetic from original incidences.
+Only then does the parent trail admit the opposite Boolean literal.
+No hypothetical state is committed to the parent. solve_conditioned
+tries inexpensive singleton refutations first, then capped dual
+acquisition, retaining exhaustive fallback and a cumulative trial+round
+budget. This is bounded single-literal probing, not free search or
+incremental moment factorization. Certificate struct is standalone
+but full path serialization and independent native binary execution
+are still open. Hypotheses and repeated snapshots must be charged.
+
+Actual local independent Python execution in this turn:
+- 128 seeded 4x4 masks (77 feasible), 2048 literal hypotheses, checked
+  against the complete 288-board oracle. 1154 singleton refutations,
+  894 unresolved, 228864 dual rounds, zero extra dual refutations.
+  No invalid deduction; these controls do NOT demonstrate a dual gain.
+- Hard 9x9 fixture, root singleton closure 24 fixed / 216 live.
+  Exact rational parent relaxation witness: denominator 12, candidate
+  613 (zero-based r8c6 digit2) has numerator 11. LP only proposed this
+  rational vector; original integer incidence equations and box bounds
+  were independently verified. With candidate 613 true, singleton
+  trace [605,74,209,433,34] leaves 171 live and no empty fibre.
+  Integer dual in 803 rounds: beta=0, h=-6, squared norm=35322.
+  Hence the Boolean endpoint is impossible with positive conditional
+  energy gap 36/35322. Independent cell-mask DFS confirmed the
+  fixture has exactly one solution (2232 recursive calls under the
+  independent order), and r8c6=5. Direct gradient control did not
+  find a certificate in 64 rounds. The 30 candidates incident to
+  binary fibres gave no positive-literal dual within 1024 rounds each;
+  the productive 613 candidate is outside that shortlist.
+- These are independent algorithm experiments, not compiled Rust,
+  kernel verification, or an end-to-end performance result. The
+  retained probe combines the executed controls and explicit rational
+  witness; no exact committed-byte execution receipt is claimed.
+
+Next P0: sparse retained marginal sums, normalized witness/condition
+transport, complete two-polarity joint constraint propagation and
+separator correlations, sharper margin acquisition, benchmark with
+all trial/round/scan/replay costs, native and kernel acceptance,
+and complete clue-to-terminal independent certificate replay.
