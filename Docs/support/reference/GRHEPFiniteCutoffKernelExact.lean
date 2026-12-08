@@ -20,8 +20,11 @@ def cutoffIntegral (B y : ℝ) : ℝ :=
 
 theorem arctan_bounds {y : ℝ} (hy : 0 ≤ y) :
     y/(1+y^2) ≤ Real.arctan y ∧ Real.arctan y ≤ y := by
+  have hc : Continuous (fun t : ℝ => 1/(1+t^2)) :=
+    continuous_const.div (continuous_const.add (continuous_id.pow 2))
+      (fun t => by positivity)
   have hi : IntervalIntegrable (fun t : ℝ => 1/(1+t^2)) volume 0 y :=
-    intervalIntegrable_one_div_one_add_sq
+    hc.intervalIntegrable _ _
   have hlow := intervalIntegral.integral_mono_on hy
     (f := fun _ : ℝ => 1/(1+y^2)) intervalIntegrable_const hi
     (fun t ht => by
@@ -55,7 +58,7 @@ theorem cutoffIntegral_eq {B y : ℝ} (hB : 1 ≤ B) (hy : 0 < y) :
   have h2 := Real.arctan_inv_of_pos (div_pos hy hB0)
   have he1 : (y/B)⁻¹ = B/y := by field_simp
   rw [he1] at h2
-  rw [one_div] at h1
+  rw [← one_div] at h1
   rw [h1,h2]
   ring
 
@@ -72,8 +75,10 @@ theorem spectral_small {y : ℝ} (hy : 0 ≤ y) (h1 : y ≤ 1) :
   have hsq : (1+y^2)^2 ≤ (2*Real.sqrt (1/4+y^2))^2 := by
     nlinarith [mul_nonneg (sq_nonneg y) (show 0 ≤ 2-y^2 by nlinarith)]
   have H : 1+y^2 ≤ 2*Real.sqrt (1/4+y^2) := by
-    nlinarith [mul_nonneg (show 0 ≤ 1+y^2+2*Real.sqrt (1/4+y^2) by positivity)
-      (show 0 ≤ 1+y^2+2*Real.sqrt (1/4+y^2) by positivity)]
+    by_contra! hn
+    have H := mul_pos (sub_pos.mpr hn)
+      (show 0 < 1+y^2+2*Real.sqrt (1/4+y^2) by positivity)
+    nlinarith only [H,hsq]
   unfold spectralWeight
   exact (div_le_div_iff₀ hs0 (by positivity)).2 (by linarith)
 
@@ -81,7 +86,11 @@ theorem spectral_large {y : ℝ} (hy : 0 < y) :
     spectralWeight y ≤ 1/y := by
   have hs := Real.sq_sqrt (show 0 ≤ (1/4:ℝ)+y^2 by positivity)
   have hs0 : 0 < Real.sqrt ((1/4:ℝ)+y^2) := Real.sqrt_pos.2 (by positivity)
-  have H : y ≤ Real.sqrt (1/4+y^2) := by nlinarith
+  have H : y ≤ Real.sqrt (1/4+y^2) := by
+    by_contra! hn
+    have H := mul_pos (sub_pos.mpr hn)
+      (show 0 < y+Real.sqrt (1/4+y^2) by positivity)
+    nlinarith only [H,hs]
   exact one_div_le_one_div_of_le hy H
 
 -- Finite cutoff only, with the original 0.71 coefficient and 1/B
@@ -104,9 +113,12 @@ theorem finite_cutoff_kernel {B y : ℝ} (hB : 1 ≤ B) (hy : 0 ≤ y) :
     have h2 : Real.sqrt (1/4:ℝ)=1/2 := by
       have H := Real.sq_sqrt (by norm_num : (0:ℝ)≤1/4)
       nlinarith [Real.sqrt_nonneg (1/4)]
-    norm_num [spectralWeight,widthKernel,h2]
-    rw [show (2/Real.pi)*(1-1/B)+(2/Real.pi)/B=2/Real.pi by ring]
-    linarith
+    have hw : widthKernel 1 0=2 := by norm_num [widthKernel]
+    have hf : spectralWeight 0=2 := by
+      unfold spectralWeight
+      norm_num [h2]
+    rw [hw,hf]
+    linarith only [hc1,show (2/Real.pi)*(1-1/B)+(2/Real.pi)/B=2/Real.pi by ring]
   · have hy0 : 0<y := lt_of_le_of_ne hy (Ne.symm hz)
     have htail := (arctan_bounds (div_nonneg hy hB0.le)).2
     have hJ : Real.arctan y/y ≤ cutoffIntegral B y+1/B := by
@@ -115,6 +127,7 @@ theorem finite_cutoff_kernel {B y : ℝ} (hB : 1 ≤ B) (hy : 0 ≤ y) :
         exact (le_div_iff₀ hB0).1 htail)
       linarith
     have hcharge := mul_le_mul_of_nonneg_left hJ hc0
+    rw [mul_add,show (2/Real.pi)*(1/B)=(2/Real.pi)/B by ring] at hcharge
     by_cases hsmall : y≤1
     · have H := spectral_small hy hsmall
       have ha := (arctan_bounds hy).1
