@@ -3,12 +3,16 @@ module DASHI.Cognition.Teleodynamics.E8BishopHigherRootPhaseExact where
 -- JMD/DASHI: actual original Machin exponential tower, not a new
 -- primitive-root parameter. Classical roots of unity retain attribution.
 -- Source-written, kernel acceptance pending.
-open import Agda.Builtin.Nat using (Nat; zero; suc; _*_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _*_; _+_)
 open import Data.Integer.Base using (+_)
 open import Data.Rational.Unnormalised using (0ℚᵘ; 1ℚᵘ; _/_)
 import Data.Rational.Unnormalised.Properties as QP
 open import Relation.Nullary.Decidable.Core using (toWitness)
-open import Data.Empty using (⊥)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
+open import Data.Product using (Σ; _,_)
+open import Data.Nat.DivMod as Div using (_/_; _%_; m≡m%n+[m/n]*n; m%n<n)
+open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Nat.Base as Nat using (s≤s; z≤n)
 import Data.Nat.Properties as NP
 import Real as R
@@ -101,7 +105,74 @@ module Actual (inputs : Round11.BishopCutset) where
   unit : ∀ n → R._≃_ (S.normSq (zeta n)) R.1ℝ
   unit n = S.phaseUnit inputs (angle n)
 
--- Order and notLastThird give the usual prime-power exact-order
--- argument: the least positive order divides 3^(n+1); every proper
--- divisor divides 3^n. The finite divisor lemma/orthogonality
--- lowering is separate from these actual analytic phase laws.
+
+  eqRead : ∀ {a b : C.BishopComplex} → a ≡ b → a ≈C b
+  eqRead refl = ≈C-refl _
+
+  onePower : ∀ k → powC C.oneC k ≈C C.oneC
+  onePower zero = ≈C-refl _
+  onePower (suc k) = ≈C-trans (mulCongruent (≈C-refl _) (onePower k)) (A.mulOneL _)
+
+  omegaSquareNotOne : powC (zeta 1) 2 ≈C C.oneC → ⊥
+  omegaSquareNotOne eq = omegaNotOne
+    (≈C-trans (≈C-sym (A.mulOneR (zeta 1)))
+      (≈C-trans (≈C-sym (mulCongruent (≈C-refl (zeta 1)) eq)) (order 1)))
+
+  omegaModulo : ∀ k → powC (zeta 1) k ≈C powC (zeta 1) (k % 3)
+  omegaModulo k =
+    let w = zeta 1
+        q = k / 3
+        r = k % 3
+        multipleOne = ≈C-trans (≈C-sym (A.powerMul w 3 q))
+          (≈C-trans (C.powCongruent q (order 1)) (onePower q))
+    in ≈C-trans (eqRead (cong (powC w) (m≡m%n+[m/n]*n k 3)))
+      (≈C-trans (A.powerAdd w r (q * 3))
+        (≈C-trans (mulCongruent (≈C-refl (powC w r)) multipleOne) (A.mulOneR (powC w r))))
+
+  residueZero : ∀ k → powC (zeta 1) k ≈C C.oneC → k % 3 ≡ zero
+  residueZero k eq with k % 3 | m%n<n k 3 | omegaModulo k
+  ... | zero | b | read = refl
+  ... | suc zero | b | read =
+    ⊥-elim (omegaNotOne (≈C-trans (≈C-sym (A.mulOneR (zeta 1))) (≈C-trans (≈C-sym read) eq)))
+  ... | suc (suc zero) | b | read =
+    ⊥-elim (omegaSquareNotOne (≈C-trans (≈C-sym read) eq))
+  ... | suc (suc (suc j)) | s≤s (s≤s (s≤s ())) | read
+
+  -- Raise a purported period to the actual last-third exponent.
+  -- Interchange the two natural powers, then use the original omega.
+  omegaPeriod : ∀ n k → powC (zeta (suc n)) k ≈C C.oneC → powC (zeta 1) k ≈C C.oneC
+  omegaPeriod n k eq =
+    let z = zeta (suc n)
+        h = pow3 n
+    in ≈C-trans (C.powCongruent k (≈C-sym (lastThird n)))
+      (≈C-trans (A.powerMul z h k)
+        (≈C-trans (eqRead (cong (powC z) (NP.*-comm k h)))
+          (≈C-trans (≈C-sym (A.powerMul z k h))
+            (≈C-trans (C.powCongruent h eq) (onePower h)))))
+
+  dividePeriod : ∀ n k → powC (zeta n) k ≈C C.oneC →
+    Σ Nat (λ q → k ≡ q * pow3 n)
+  dividePeriod zero k eq = k , sym (NP.*-identityʳ k)
+  dividePeriod (suc n) k eq =
+    let z = zeta (suc n)
+        q = k / 3
+        digit = residueZero k (omegaPeriod n k eq)
+        kEq = trans (m≡m%n+[m/n]*n k 3) (cong (λ t → t + q * 3) digit)
+        coarseEq = ≈C-trans (C.powCongruent q (≈C-sym (cube n)))
+          (≈C-trans (A.powerMul z 3 q)
+            (≈C-trans (eqRead (cong (powC z) (sym kEq))) eq))
+    in finish n k q kEq (dividePeriod n q coarseEq)
+    where
+    finish : ∀ n k q → k ≡ q * 3 → Σ Nat (λ j → q ≡ j * pow3 n) →
+      Σ Nat (λ j → k ≡ j * pow3 (suc n))
+    finish n k q kEq (j , qEq) =
+      j , trans kEq (trans (cong (λ t → t * 3) qEq) (NP.*-assoc j (pow3 n) 3))
+
+  multiplePeriod : ∀ n k q → k ≡ q * pow3 n → powC (zeta n) k ≈C C.oneC
+  multiplePeriod n k q eq =
+    ≈C-trans (eqRead (cong (powC (zeta n)) eq))
+      (≈C-trans (≈C-sym (A.powerMul (zeta n) (pow3 n) q))
+        (≈C-trans (C.powCongruent q (order n)) (onePower q)))
+
+-- Full witnessed period iff for every natural exponent. No least-order
+-- search, primality oracle, or unproved primitive-root premise.
