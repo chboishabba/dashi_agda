@@ -155,4 +155,147 @@ theorem actualPerron_eq_tsum {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
   (actualPerron_hasSum χ hq hp (T:=T) hx hc).tsum_eq.symm
 
 #print axioms actualPerron_hasSum
+
+-- The step at an integer cutoff is literally the existing charPsiHalf.
+theorem step_nat {x n : ℕ} (hx : 0<x) (hn : 0<n) :
+    stepWeight (Real.log ((x:ℝ)/(n:ℝ))) =
+      if n<x then 1 else if n=x then 1/2 else 0 := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hnR : (0:ℝ)<n := by exact_mod_cast hn
+  rcases lt_trichotomy n x with h | h | h
+  · have hR : (n:ℝ)<x := by exact_mod_cast h
+    have hl := Real.log_pos ((lt_div_iff₀ hnR).2 (by simpa using hR))
+    simp [stepWeight,h,not_lt.mpr hl.le,hl.ne']
+  · subst n
+    rw [div_self hxR.ne',Real.log_one]
+    simp [stepWeight]
+  · have hR : (x:ℝ)<n := by exact_mod_cast h
+    have hl := Real.log_neg (div_pos hxR hnR)
+      ((div_lt_iff₀ hnR).2 (by simpa using hR))
+    simp [stepWeight,hl,not_lt.mpr h.le,ne_of_gt h]
+
+theorem step_hasSum_charPsiHalf {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) {x : ℕ} (hx : 0<x) :
+    HasSum (fun n : ℕ => coeff χ n*stepWeight (Real.log ((x:ℝ)/(n:ℝ))))
+      (charPsiHalf χ x) := by
+  classical
+  have hz : ∀ n ∉ Finset.range (x+1),
+      coeff χ n*stepWeight (Real.log ((x:ℝ)/(n:ℝ)))=0 := by
+    intro n hn
+    have h : x<n := by simp only [Finset.mem_range,not_lt] at hn; omega
+    rw [step_nat hx (hx.trans h)]
+    simp [not_lt.mpr h.le,ne_of_gt h]
+  have hsum := hasSum_sum_of_ne_finset_zero hz
+  have he : (∑ n ∈ Finset.range (x+1),
+      coeff χ n*stepWeight (Real.log ((x:ℝ)/(n:ℝ))))=charPsiHalf χ x := by
+    rw [Finset.sum_range_succ, charPsiHalf, charPsi, twistedWeight, Finset.sum_range_succ]
+    have hprefix : (∑ n ∈ Finset.range x,
+        coeff χ n*stepWeight (Real.log ((x:ℝ)/(n:ℝ)))) =
+        ∑ n ∈ Finset.range x, (Λ n:ℂ)*χ (n:ZMod q) := by
+      apply Finset.sum_congr rfl
+      intro n hn
+      rcases eq_or_ne n 0 with rfl | hn0
+      · simp [coeff]
+      · rw [step_nat hx (Nat.pos_of_ne_zero hn0)]
+        simp [Finset.mem_range.mp hn,coeff,mul_comm]
+    rw [hprefix,step_nat hx hx]
+    simp [coeff]
+    ring
+  rwa [he] at hsum
+
+def errorCap {q : ℕ} (χ : DirichletCharacter ℂ q)
+    (x : ℕ) (c T : ℝ) (n : ℕ) : ℝ :=
+  if n=0 then 0 else if n=x then ‖coeff χ n‖*(c/T) else
+    ‖coeff χ n‖*Real.exp (Real.log ((x:ℝ)/(n:ℝ))*c)*
+      min 1 (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|))
+
+private theorem exp_ratio {x n : ℝ} (hx : 0<x) (hn : 0<n) (c : ℝ) :
+    Real.exp (Real.log (x/n)*c)=x^c/n^c := by
+  rw [Real.log_div hx.ne' hn.ne',sub_mul,Real.exp_sub,
+    ← Real.rpow_def_of_pos hx,← Real.rpow_def_of_pos hn]
+
+theorem errorCap_nonneg {q : ℕ} (χ : DirichletCharacter ℂ q) (x : ℕ)
+    {c T : ℝ} (hc : 0<c) (hT : 0<T) (n : ℕ) :
+    0≤errorCap χ x c T n := by
+  unfold errorCap
+  split_ifs <;> positivity
+
+theorem errorCap_summable {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 1<c) (hT : 0<T) :
+    Summable (errorCap χ x c T) := by
+  classical
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  let f : ℕ → ℝ := fun n => (x:ℝ)^c*‖LSeries.term (coeff χ) (c:ℂ) n‖
+  let g : ℕ → ℝ := fun n => if n=x then ‖coeff χ n‖*(c/T) else 0
+  have hs : Summable (LSeries.term (coeff χ) (c:ℂ)) :=
+    coeff_summable χ (by simpa using hc)
+  have hf : Summable f := hs.norm.mul_left _
+  have hg : Summable g := by
+    apply (hasSum_sum_of_ne_finset_zero (s:={x}) (f:=g) ?_).summable
+    intro n hn
+    simp [g,show n≠x by simpa using hn]
+  apply Summable.of_nonneg_of_le (errorCap_nonneg χ x (by linarith) hT)
+    (g:=fun n => f n+g n) _ (hf.add hg)
+  intro n
+  have hf0 : 0≤f n := by dsimp [f]; positivity
+  have hg0 : 0≤g n := by dsimp [g]; split_ifs <;> positivity
+  by_cases hn : n=0
+  · simpa [errorCap,hn] using add_nonneg hf0 hg0
+  by_cases he : n=x
+  · simp only [errorCap,if_neg hn,if_pos he,g]
+    linarith
+  have hnR : (0:ℝ)<n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  have hpos : 0≤‖coeff χ n‖*Real.exp (Real.log ((x:ℝ)/(n:ℝ))*c) := by positivity
+  have hmul := mul_le_mul_of_nonneg_left
+    (min_le_left (1:ℝ) (1/(T*|Real.log ((x:ℝ)/(n:ℝ))|))) hpos
+  have heq : ‖coeff χ n‖*Real.exp (Real.log ((x:ℝ)/(n:ℝ))*c)=f n := by
+    unfold f
+    rw [exp_ratio hxR hnR,LSeries.norm_term_eq,if_neg hn,Complex.ofReal_re]
+    ring
+  rw [errorCap,if_neg hn,if_neg he,← heq]
+  linarith
+
+theorem term_error_le {q : ℕ} (χ : DirichletCharacter ℂ q)
+    {x : ℕ} (hx : 0<x) {c T : ℝ} (hc : 0<c) (hT : 0<T) (n : ℕ) :
+    ‖coeff χ n*(perron (Real.log ((x:ℝ)/(n:ℝ))) c T-
+      stepWeight (Real.log ((x:ℝ)/(n:ℝ))))‖ ≤ errorCap χ x c T n := by
+  by_cases hn : n=0
+  · simp [hn,errorCap]
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have hnR : (0:ℝ)<n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  rw [norm_mul,errorCap,if_neg hn]
+  by_cases he : n=x
+  · subst n
+    rw [if_pos rfl,div_self hxR.ne',Real.log_one]
+    exact mul_le_mul_of_nonneg_left (half_weight_error hc hT).le (norm_nonneg _)
+  · rw [if_neg he]
+    have ha : Real.log ((x:ℝ)/(n:ℝ))≠0 := by
+      intro hz
+      have hp := div_pos hxR hnR
+      have h2 : (x:ℝ)/(n:ℝ)=1 :=
+        Real.log_injOn_pos hp (by norm_num) (by simpa using hz)
+      have h3 : (x:ℝ)=(n:ℝ) := by
+        simpa using (div_eq_iff hnR.ne').1 h2
+      exact he (by exact_mod_cast h3.symm)
+    have hh := mul_le_mul_of_nonneg_left (sharp_min_error ha hc hT).le (norm_nonneg (coeff χ n))
+    convert hh using 1 <;> ring
+
+-- Exact original integer half-cutoff with its actual character coefficient.
+-- This is the arithmetic error SERIES before EP's four region estimates.
+theorem actual_half_error_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hq : 1<q) (hp : χ.IsPrimitive) {x : ℕ} (hx : 0<x)
+    {c T : ℝ} (hc : 1<c) (hT : 0<T) :
+    ‖actualPerron χ x c T-charPsiHalf χ x‖ ≤ ∑' n, errorCap χ x c T n := by
+  have hxR : (0:ℝ)<x := by exact_mod_cast hx
+  have h1 := actualPerron_hasSum χ hq hp (T:=T) hxR hc
+  have h2 := step_hasSum_charPsiHalf χ hx
+  have H := h1.sub h2
+  simp only [← mul_sub] at H
+  have hs := errorCap_summable χ hx hc hT
+  have hb := term_error_le χ hx (by linarith : 0<c) hT
+  have hn := Summable.of_nonneg_of_le (fun n => norm_nonneg _) hb hs
+  rw [← H.tsum_eq]
+  exact (norm_tsum_le_tsum_norm hn).trans (Summable.tsum_le_tsum hb hn hs)
+
+#print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
