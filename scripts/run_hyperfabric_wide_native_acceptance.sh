@@ -33,8 +33,8 @@ node "$frontend/check_guarded_blaze.js" "$out/hf_run" "$out/guarded-process" | t
 node "$frontend/check_guarded_array_cfg.js" "$out/hf_run" "$out/join-process" | tee "$out/join-process.log"
 node "$frontend/check_guarded_loans.js" "$out/hf_run" "$out/loan-process" | tee "$out/loan-process.log"
 node "$frontend/check_linked_memory.js" "$out/hf_run" "$out/frame-process" | tee "$out/frame-process.log"
-node "$frontend/check_wide_compound_abi.js" | tee "$out/wide-compound-abi.log"
+node "$frontend/check_wide_compound_abi.js" "$out/hf_run" "$out/wide-compound-process" | tee "$out/wide-compound-abi.log"
 node "$frontend/check_sparse_comparison_copy.js" | tee "$out/sparse-comparison-copy.log"
 node "$frontend/check_wide_scalar_chart.js" "$out/hf_run" "$out/word-process" | tee "$out/word-process.log"
-(cd "$out"; sha256sum head compiler source-blobs *.log process/receipt.json bounded-process/receipt.json linked-process/receipt.json guarded-process/receipt.json join-process/receipt.json loan-process/receipt.json frame-process/receipt.json word-process/receipt.json > SHA256SUMS)
+(cd "$out"; sha256sum head compiler source-blobs *.log process/receipt.json bounded-process/receipt.json linked-process/receipt.json guarded-process/receipt.json join-process/receipt.json loan-process/receipt.json frame-process/receipt.json wide-compound-process/receipt.json word-process/receipt.json > SHA256SUMS)
 echo "Accepted native wide history campaign: $out"

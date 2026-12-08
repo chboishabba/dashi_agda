@@ -1,8 +1,8 @@
 // Retained actual Blaze master records plus independent source-level oracles.
 const {lower}=require("./lower_kept_cfg"),W=require("./wide_scalar_chart"),C=require("./cfg_wire"),{link}=require("./link_kept_calls"),{fixture}=require("./check_wide_scalar_chart");
 const need=(b,m)=>{if(!b)throw Error(m)};
-function check(){
- let mul=0,traps=0,loop=0,divergent=0,calls=0,refusals=0;
+function check(selected=[]){
+ let mul=0,traps=0,loop=0,divergent=0,calls=0,refusals=0,unitCalls=0;
  for(const width of [8,16,32,64,128])for(const signed of [false,true])for(const checked of [false,true]){
   const {g}=fixture(width,signed,"mul",checked),cast=x=>signed?BigInt.asIntN(width,x):BigInt.asUintN(width,x);
   const min=signed?-(1n<<BigInt(width-1)):0n,max=signed?(1n<<BigInt(width-1))-1n:(1n<<BigInt(width))-1n;
@@ -50,13 +50,52 @@ bb2:
   return
 `};
  const g=link([rec,root],"2",{wide:true});
+ need(g.sourceIntervals.every(x=>x.start<x.end&&x.end<=g.rows.length&&g.origins[x.start].startsWith("item:")),"relocated source interval");
+ selected.push({name:"wide-recursion",g,input:[1n,0n],budget:10000});
+ selected.push({name:"multiply",g:fixture(8,false,"mul",false).g,input:[3n,4n],budget:10000});
+ selected.push({name:"multiply-overflow",g:fixture(8,false,"mul",true).g,input:[128n,2n],budget:10000});
  for(const a of [0n,1n,4n,8n])for(const b of [0n,1n,5n,9n]){
   const v=C.evaluate(g,W.inputs(g,[a,b]),200000);need(v.status==="halted"&&W.decode(v.registers,g.wordLayout[0])===a+b,"wide recursive result");need(v.memory.every(x=>x===0)&&v.stack.length===0,"ABI clear");calls++;
  }
+ const unit={rung:"hf-u8",itemKey:"3",name:"unit",table,body:"local _0: t2 return\nlocal _1: t2 arg 0\nbb0:\n  _0 = copy _1\n  return\n"};
+ const unitRoot={rung:"hf-u8",itemKey:"4",name:"unitRoot",table,body:"local _0: t0 return\nlocal _1: t0 arg 0\nlocal _2: t2 temp e0 value\nlocal _3: t2 temp e1 value\nbb0:\n  _2 = tuple t2()\n  call fn k3<0,0>(copy _2) -> _3 then bb1 unwind continue\nbb1:\n  _0 = copy _1\n  return\n"};
+ const ug=link([unit,unitRoot],"4",{wide:true});
+ for(const a of [0n,1n,65535n]){const v=C.evaluate(ug,W.inputs(ug,[a]),10000);need(v.status==="halted"&&W.decode(v.registers,ug.wordLayout[0])===a&&v.memory.every(x=>x===0),"zero-lane unit ABI");unitCalls++}
+ selected.push({name:"unit-abi",g:ug,input:[42n],budget:10000});
  const reject=f=>{let bad=false;try{f()}catch(e){bad=true}need(bad,"expected refusal");refusals++};
  reject(()=>link([rec,{...root,table:table.replace("Uint(U16)","Int(I16)")}],"2",{wide:true}));
  reject(()=>lower("local _0: t0 return\nbb0:\n  return\n","t0 Never\n",{wide:true}));
  reject(()=>lower("local _0: t0 return\nbb0:\n  return\n","t0 Tuple(List { start: 0, len: 0 })\n",{wide:true}));
- return {mul,traps,loop,divergent,calls,refusals};
+ return {mul,traps,loop,divergent,calls,unitCalls,refusals};
 }
-module.exports={check};if(require.main===module)console.log(JSON.stringify(check()));
+module.exports={check};
+if(require.main===module){
+ const selected=[],report=check(selected);console.log(JSON.stringify(report));
+ const [native,out]=process.argv.slice(2);
+ if(native&&out){
+  const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+  fs.mkdirSync(out);let serial=0;const records=[];
+  function run(...args){
+   const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
+   fs.writeFileSync(path.join(out,"command-"+serial++ +".json"),JSON.stringify({args,status:p.status,signal:p.signal,stdout:p.stdout,stderr:p.stderr},null,2)+"\n");
+   assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout);
+  }
+  function same(g,flat,state){const want=C.evaluate(g,flat,state.source_steps);
+   for(const k of ["pc","registers","memory","effects","wraps","status","source_steps"])assert.deepEqual(state[k],want[k],k);
+   assert.equal(state.fault??0,want.fault??0);assert.deepEqual(state.stack??[],want.stack??[]);
+  }
+  for(const {name,g,input,budget} of selected){
+   const flat=W.inputs(g,input),stem=path.join(out,name),w=stem+".wire",ck=stem+".ck",direct=stem+".direct.ck";
+   const bytes=C.wire(g,flat);fs.writeFileSync(w,bytes);
+   fs.writeFileSync(stem+".source.json",JSON.stringify(g,null,2)+"\n");
+   run("init","widecfg",ck,w);same(g,flat,run("resume","widecfg",ck,"5"));
+   const got=run("resume","widecfg",ck,String(budget)),v=run("verify","widecfg",ck),want=C.evaluate(g,flat,budget);
+   same(g,flat,got);assert.notEqual(want.status,"live_prefix");assert.equal(got.status,want.status);
+   assert.equal(v.microclock,got.microclock);assert.deepEqual(v.registers,got.registers);
+   run("init","widecfg",direct,w);run("resume","widecfg",direct,String(budget+5));
+   assert.deepEqual(fs.readFileSync(direct),fs.readFileSync(ck));
+   records.push({name,input:input.map(String),status:got.status,fault:got.fault??0,steps:got.source_steps,clock:got.microclock,wire_sha256:crypto.createHash("sha256").update(bytes).digest("hex")});
+  }
+  fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify({report,records,commands:serial},null,2)+"\n");
+ }
+}
