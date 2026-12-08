@@ -143,6 +143,58 @@ int main(int argc,char** argv){
         }
         ++points;
     }
+    // Actual generated call rules establish identity. Detached edit inputs
+    // are injected only into private request ports for this regression,
+    // NOT as a source-language loan admission or live session mutation.
+    {
+        const T::Program nested{
+            row(callLocal,0,0,2,0,{1,{}},{3,{}}),
+            row(call,0,0,0,0,{2,{}},{4,{}}),row(ret),row(halt),row(ret)};
+        for(bool memory:{false,true})for(std::size_t offset:{0u,1u,2u}){
+            auto [l,p]=L::compileGenerationEdit(nested,2,2,memory,offset,packing);
+            T::State t;t.regs={T::Word(7),T::Word(11)};
+            t.memory={T::Word(31),T::Word(47)};
+            auto s=L::seed(l,t);L::EpochHistory epochs;
+            for(unsigned k=0;k<2;++k){
+                auto m=L::step(l,s,budget);assert(m);
+                auto next=T::step(nested,t);
+                epochs=L::epochStep(epochs,nested[t.pc].op,next.status);
+                assert(L::epochMatches(l,m->endpoint,epochs)&&L::observe(l,*m,t)==next);
+                t=std::move(next);s=std::move(m->endpoint);
+            }
+            assert(epochs.current==2&&epochs.suspended.size()==2);
+            const auto rank=dashi::fractran::wide::value(s.lanes[l.stack]);
+            for(unsigned owner:{0u,1u,2u,3u,255u})for(unsigned holder:{1u,2u,3u})
+            for(unsigned value:{0u,42u,255u,256u}){
+                auto initial=s;initial.pc=p.entry;
+                using Counter=decltype(initial.lanes)::value_type;
+                auto put=[&](std::size_t lane,unsigned v){
+                    initial.lanes[lane]=dashi::fractran::wide::counter<Counter>(Nat(v));
+                };
+                put(p.owner,owner);put(p.holder,holder);put(p.edit.value,value);
+                auto cur=initial;Nat clock=0;std::size_t count=0;
+                while(cur.pc!=p.edit.success&&cur.pc!=p.edit.failure){
+                    assert(++count<100000);
+                    auto e=G::scan(l.base.rules,cur);assert(e.second&&e.first+1<l.base.rules.rules.size());
+                    dashi::fractran::wide::Segment w{{e.first,e.first+1},1};
+                    if(auto n=dashi::fractran::wide::count(l.base.rules,cur,w);n&&*n>0)w.repeats=*n;
+                    auto out=dashi::fractran::wide::certify(l.base.rules,cur,w,G::scan);assert(out);
+                    auto first=dashi::fractran::wide::reopen(l.base.rules,cur,w,Nat(1),G::scan);
+                    assert(first&&first==e.second);
+                    clock+=2*w.repeats;assert(clock<=budget);cur=std::move(*out);
+                }
+                const auto depth=L::ownerDepth(epochs,Nat(owner));
+                std::optional<Nat> expected;
+                if(holder==2&&depth)expected=L::replaceAncestorWord(l,rank,*depth,memory,offset,value);
+                assert((cur.pc==p.edit.success)==bool(expected));
+                assert(dashi::fractran::wide::value(cur.lanes[l.stack])==(expected?*expected:rank));
+                assert(L::epochMatches(l,cur,epochs));
+                for(std::size_t j=0;j<cur.lanes.size();++j)
+                    if(j!=l.stack)assert(cur.lanes[j]==initial.lanes[j]);
+                ++points;
+            }
+        }
+    }
     // Small original integer oracle: the same finite table has one prime
     // per control/lane, independent of call depth. Compare actual n*a % b
     // first-applicable scan at selected original microclock coordinates.
