@@ -298,8 +298,8 @@ private theorem shiftedRate_continuousOn (Q : ℝ) {A U : ℝ} (hA : 0<A) :
   have hr : ContinuousOn (shiftedR Q) (Icc A U) :=
     (continuousOn_const.add hlog).sub continuousOn_const
   have hp : ContinuousOn (fun t : ℝ => t^(-(1/3:ℝ))) (Icc A U) :=
-    fun t ht => (Real.continuousAt_rpow_const t (-(1/3:ℝ))
-      (Or.inl (hA.trans_le ht.1).ne')).continuousWithinAt
+    fun t ht => ((hasDerivAt_id t).rpow_const (p:= -(1/3:ℝ))
+      (Or.inl (hA.trans_le ht.1).ne')).continuousAt.continuousWithinAt
   unfold shiftedRate
   exact ContinuousOn.div
     ((hr.div_const Real.pi).add
@@ -402,5 +402,103 @@ theorem actual_narrow_complex_norm
       rw [hn]
       unfold mult spectralWeight
       ring
+
+
+-- Exact scalar expressions consumed by check_grh_ep_bmor_free_height.py.
+-- The primitive retains its original 1/pi receiver, not a second one.
+def narrowLowBudget (Q U : ℝ) :=
+    0.402*realWidthBudget Q b+
+      (realWidthPrimitive Q U-realWidthPrimitive Q b)/Real.pi+
+      (1/2)*realWidthBudget Q U
+
+def narrowHighBudget (Q U : ℝ) :=
+    0.402*realWidthBudget Q b+
+      (realWidthPrimitive Q 100000-realWidthPrimitive Q b)/Real.pi+
+      ((Real.log U)^2/2+(Q-Real.log (2*Real.pi))*Real.log U+
+        Q-Real.log (2*Real.pi)-1-
+        ((Real.log 100000)^2/2+
+          (Q-Real.log (2*Real.pi)-1)*Real.log 100000))/Real.pi+
+      3*0.022*(0.54*(Q-Real.log (2*Real.pi)+Real.log 100000+2)+2.1)
+
+private theorem shiftedR_nonneg {q : ℕ} (hq : 1<q) {U : ℝ}
+    (hU : 100000≤U) : 0≤shiftedR (Real.log (q:ℝ)) U := by
+  have hqR : 1<(q:ℝ) := by exact_mod_cast hq
+  have hqlog := Real.log_nonneg hqR.le
+  have hp : Real.pi<4 := by linarith [Real.pi_lt_d2]
+  have hlogpi : Real.log (2*Real.pi)≤Real.log 8 :=
+    Real.log_le_log (by positivity) (by linarith)
+  have hlogU : Real.log 32≤Real.log U :=
+    Real.log_le_log (by norm_num) (by linarith)
+  have h8 : Real.log (8:ℝ)=3*Real.log 2 := by
+    rw [show (8:ℝ)=2^3 by norm_num,Real.log_pow]; norm_num
+  have h32 : Real.log (32:ℝ)=5*Real.log 2 := by
+    rw [show (32:ℝ)=2^5 by norm_num,Real.log_pow]; norm_num
+  unfold shiftedR
+  linarith [Real.log_two_gt_d9]
+
+theorem actual_narrow_high_budget
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {U : ℝ} (hU : 100000≤U) :
+    (∑ r ∈ closedCarrier χ hq hp U, mult χ hq hp r*spectralWeight (y χ hq hp r)) ≤
+      narrowHighBudget (Real.log (q:ℝ)) U := by
+  let Q := Real.log (q:ℝ)
+  have h := actual_narrow_high_evaluated χ hq hp hGRH hU
+  have hRU := shiftedR_nonneg hq hU
+  have hRA := shiftedR_nonneg hq (U:=100000) le_rfl
+  obtain ⟨hxU,_,_⟩ := shifted_height_cubic_address hU
+  obtain ⟨_,hxA,_⟩ := shifted_height_cubic_address (T:=100000) le_rfl
+  have hdrop : 0≤U^(-(1/3:ℝ))*(2*(0.54*shiftedR Q U+2.1)+9*0.54) := by
+    apply mul_nonneg hxU.le
+    dsimp [Q]
+    linarith
+  have hcoef : 0≤0.54*(shiftedR Q 100000+3)+2.1 := by dsimp [Q]; linarith
+  have htail := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left hxA (show (0:ℝ)≤3 by norm_num)) hcoef
+  have he := shiftedAbel_endpoint Q U
+  have hA : shiftedAbelPrimitive Q 100000 =
+      ((Real.log 100000)^2/2+(Q-Real.log (2*Real.pi)-1)*Real.log 100000)/Real.pi-
+      3*(100000:ℝ)^(-(1/3:ℝ))*(0.54*(shiftedR Q 100000+3)+2.1) := rfl
+  dsimp [Q] at he hA htail hdrop
+  unfold narrowHighBudget shiftedR at *
+  linarith
+
+-- Original closedHeightZeros, not the subtype view as an endpoint.
+theorem actual_narrow_complex_norm_original
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {x U : ℝ} (hx : 0<x) :
+    ‖∑ r ∈ closedHeightZeros (LZeros (LSeam_of hq hp)) U,
+      (zeroMultL χ r:ℂ)*((x:ℂ)^r/r)‖ ≤
+      Real.sqrt x*(∑ r ∈ closedCarrier χ hq hp U,
+        mult χ hq hp r*spectralWeight (y χ hq hp r)) := by
+  classical
+  have he : (∑ r ∈ closedCarrier χ hq hp U,
+      (zeroMultL χ r:ℂ)*((x:ℂ)^(r:ℂ)/(r:ℂ))) =
+      ∑ r ∈ closedHeightZeros (LZeros (LSeam_of hq hp)) U,
+        (zeroMultL χ r:ℂ)*((x:ℂ)^r/r) := by
+    unfold closedCarrier
+    rw [Finset.sum_map]
+    simp [Finset.sum_attach]
+  rw [← he]
+  exact actual_narrow_complex_norm χ hq hp hGRH hx
+
+-- Unified actual low/high estimate. The only remaining Lemma30 scalar
+-- step is strict comparison to the original J(L,Q), already checked
+-- externally on the full domain by the existing directed checker.
+theorem actual_narrow_height_budget
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {x U : ℝ} (hx : 0<x) (hU : b≤U) :
+    ‖∑ r ∈ closedHeightZeros (LZeros (LSeam_of hq hp)) U,
+      (zeroMultL χ r:ℂ)*((x:ℂ)^r/r)‖ ≤
+      Real.sqrt x*(if U≤100000 then narrowLowBudget (Real.log (q:ℝ)) U
+        else narrowHighBudget (Real.log (q:ℝ)) U) := by
+  refine (actual_narrow_complex_norm_original χ hq hp hGRH hx).trans
+    (mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg x))
+  by_cases h : U≤100000
+  · rw [if_pos h]
+    have hl := actual_narrow_low_budget χ hq hp hGRH hU
+    unfold narrowLowBudget
+    linarith
+  · rw [if_neg h]
+    exact actual_narrow_high_budget χ hq hp hGRH (le_of_lt (lt_of_not_ge h))
 
 end Dashi.GRHEPNarrowSpectralExact
