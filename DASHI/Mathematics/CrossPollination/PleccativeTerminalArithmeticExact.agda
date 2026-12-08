@@ -5,6 +5,10 @@ module DASHI.Mathematics.CrossPollination.PleccativeTerminalArithmeticExact wher
 -- No new arithmetic carrier, postulates, or kernel-acceptance claim.
 open import DASHI.Core.Prelude using (_≡_; refl; cong; cong₂; sym; trans; subst; ⊥; inj₁; inj₂; _×_; _,_)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; -_; _≤_; 1/_; NonZero)
+open import Data.Integer using (+_)
+open import Data.Rational.Base using (_/_)
+open import Data.Rational.Properties using (_≤?_)
+open import Relation.Nullary.Decidable using (toWitness)
 import Data.Rational.Properties as P
 import Data.Rational.Tactic.RingSolver as Q
 import DASHI.Codec.TriadicMaskSignFactorization as T
@@ -14,6 +18,7 @@ import DASHI.Mathematics.CrossPollination.BasrakPolySignThreeExact as B
 import DASHI.Moonshine.C3CyclotomicAmplitudeAlgebraExact as C
 import DASHI.Moonshine.Monster3BCyclotomicNormSeparationExact as S
 import DASHI.Moonshine.Monster3BCyclotomicNonzeroInverseExact as I
+import DASHI.Physics.Closure.NSTriadKNRationalOrderedFiniteL2 as L2
 
 toC : E.Eisenstein → C.Cyclotomic3
 toC (E.eisenstein a b) = C.cyclotomic3 a b
@@ -327,3 +332,24 @@ imageReverse (gapA0B p q pp qq) = reverseA0B p q pp qq
 imageReverse (gapB0A p q pp qq) = reverseB0A p q pp qq
 imageReverse (gap0AB p q pp qq) = reverse0AB p q pp qq
 imageReverse (gap0BA p q pp qq) = reverse0BA p q pp qq
+
+-- Positive definiteness is paid by the original separation proof and
+-- an explicit nonnegative sum of squares, not by an extra premise.
+half threeQuarters : ℚ
+half = + 1 / 2
+threeQuarters = + 3 / 4
+
+threeQuartersNonnegative : 0ℚ ≤ threeQuarters
+threeQuartersNonnegative = toWitness {a? = 0ℚ ≤? threeQuarters} _
+
+normSquareIdentity : ∀ (a b : ℚ) →
+  E.norm (E.eisenstein a b) ≡
+  L2.square (a - half * b) + threeQuarters * L2.square b
+normSquareIdentity = Q.solve-∀
+
+normNonnegative : ∀ x → 0ℚ ≤ E.norm x
+normNonnegative (E.eisenstein a b) =
+  subst (0ℚ ≤_) (sym (normSquareIdentity a b))
+    (L2.addNonnegative
+      (L2.squareNonnegative (a - half * b))
+      (P.*-nonNegative threeQuartersNonnegative (L2.squareNonnegative b)))
