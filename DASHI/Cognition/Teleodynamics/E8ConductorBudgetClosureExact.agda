@@ -11,7 +11,7 @@ import Real as R
 import Sequence as Seq
 open import Data.Integer.Base using (+_)
 open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _-_; _*_; _≤_)
-open import Relation.Binary.PropositionalEquality using (subst; sym; trans)
+open import Relation.Binary.PropositionalEquality using (subst; sym; trans; cong)
 open import Relation.Nullary.Decidable.Core using (toWitness)
 import Data.Nat.Base as N
 import Data.Nat.Properties as NP
@@ -34,7 +34,7 @@ squareNN a with QP.≤-total 0ℚ a
   {{QP.nonPos*nonPos⇒nonNeg a {{Q.nonPositive h}} a {{Q.nonPositive h}}}}
 
 addNN : ∀ {a b} → 0ℚ ≤ a → 0ℚ ≤ b → 0ℚ ≤ a + b
-addNN h k = subst (_≤ _) (QP.+-identityˡ 0ℚ) (QP.+-mono-≤ h k)
+addNN {a} {b} h k = subst (_≤ (a + b)) (QP.+-identityˡ 0ℚ) (QP.+-mono-≤ h k)
 
 thirdNN : 0ℚ ≤ W.qThird
 thirdNN = toWitness {a? = QP._≤?_ 0ℚ W.qThird} _
@@ -77,13 +77,8 @@ tailLater t b p n k h with B.gapOf (NP.≤-trans h (advanceLE n k))
       (QP.+-mono-≤ QP.≤-refl (QP.neg-antimono-≤ (energyMonotone t h))))
     (subst (_≤ B.precision p)
       (trans (P.tailEnergy t (C.cutoff b p) l)
-        (congEnergy eq)) (C.pays b p l))
-  where
-  open import Relation.Binary.PropositionalEquality using (cong)
-  congEnergy : C.advance (C.cutoff b p) l ≡ C.advance n k →
-    C.energyAt t (C.advance (C.cutoff b p) l) - C.energyAt t (C.cutoff b p) ≡
-    C.energyAt t (C.advance n k) - C.energyAt t (C.cutoff b p)
-  congEnergy e = cong (λ m → C.energyAt t m - C.energyAt t (C.cutoff b p)) e
+        (cong (λ m → C.energyAt t m - C.energyAt t (C.cutoff b p)) eq))
+      (C.pays b p l))
 
 -- suc (quarterIndex p) is definitionally 4 * suc p, not a new precision.
 quarterIndex : Nat → Nat
