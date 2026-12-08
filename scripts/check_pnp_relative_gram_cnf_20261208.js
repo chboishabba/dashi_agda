@@ -12,7 +12,7 @@ function relativeGramAcquire(n,input,caps,P,K){
    function reduce(A,b){for(const [j,row] of [...R].sort((a,b)=>{pay(1);return a[0]-b[0]})){pay(1);let a=A.get(j)??0;if(a){for(const [i,c] of row.A)put(A,i,-a*c);b=mod(b-a*row.b)}}return b}
    function insert(A,b){b=reduce(A,b);if(!A.size)return !b;
     let j=Infinity;for(let i of A.keys()){pay(1);j=Math.min(i,j)}let a=A.get(j);for(const [i,c] of A){pay(1);A.set(i,mod(a*c))}R.set(j,{A,b:mod(a*b)});reserve(1);return true}
-   function section(){reserve(d);let x=Array(d).fill(0);for(const [j,row] of [...R].sort((a,b)=>{pay(1);return b[0]-a[0]})){let b=row.b;for(const [i,c] of row.A){pay(1);if(i!==j)b=mod(b-c*x[i])}x[j]=b}return x}
+   function section(fill=0){reserve(d);let x=Array.from({length:d},(_,i)=>{pay(1);return typeof fill==='function'?fill(i):fill});for(const [j,row] of [...R].sort((a,b)=>{pay(1);return b[0]-a[0]})){let b=row.b;for(const [i,c] of row.A){pay(1);if(i!==j)b=mod(b-c*x[i])}x[j]=b}return x}
    return {R,reduce,insert,section}
   }
   let d=n,rows=[],owner=Array.from({length:n},(_,i)=>[i,1]);reserve(2*n);pay(1+n+input.length);
@@ -30,11 +30,11 @@ function relativeGramAcquire(n,input,caps,P,K){
    function pair(A,B){let z=new Map();for(const [i,a] of A)for(const [j,b] of B){pay(1);put(z,Math.min(i,j)*k+Math.max(i,j),a*b)}return z}
    const G=echelon(k*k);
    for(const A of forms)if(!G.insert(pair(A,A),1))return done("EMPTY",{reason:"inconsistent diagonal lift"});
-   gramRank=G.R.size;let g=G.section();
+   gramRank=G.R.size;let g;
    function evalPair(A,B){let z=0;for(let [i,a] of A)for(let [j,b] of B){pay(1);z=mod(z+a*b*g[Math.min(i,j)*k+Math.max(i,j)])}return z}
    // No rank-one assumption: any complete nonzero column of this matrix
    // satisfies the original Hx=0. Replay original rows before acceptance.
-   for(let j=0;j<d;j++){columns++;let x=[];for(let i=0;i<d;i++){pay(1);let a=evalPair(forms[i],forms[j]);if(!a)break;x.push(a)}if(x.length===d)return finish(x,"gram-column")}
+   for(const fill of [0,1,2,i=>((i%k+Math.floor(i/k))%2?2:1)]){g=G.section(fill);for(let j=0;j<d;j++){columns++;let x=[];for(let i=0;i<d;i++){pay(1);let a=evalPair(forms[i],forms[j]);if(!a)break;x.push(a)}if(x.length===d)return finish(x,"gram-column")}}
    // A fixed off-diagonal entry is a necessary relative sign, not a
    // free Gram approximation. If forced zero, no full-support witness.
    const par=Array.from({length:d},(_,i)=>i),sign=Array(d).fill(1);reserve(2*d);
@@ -85,14 +85,14 @@ function campaign(P,K,Q,R){
   let want=false;for(let j=0;j<2**n;j++){let x=Array.from({length:n},(_,i)=>1+(j>>i&1));points++;if(rows.every(r=>r.reduce((a,[i,b])=>a+b*x[i],0)%3===0))want=true}
   let a=relativeGramAcquire(n,rows,{...caps,delegate:false},P,K);if(a.status==="UNKNOWN")unknown++;else{ck(a.status===(want?"WITNESS":"EMPTY"),"gram oracle");if(want)yes++;else no++}merges+=a.merges;if(a.route==="gram-column")gramColumn++;systems++
  }
- let cnfs=0,cnfPoints=0,cnfRoutes={},gramOnly=0,oldRefused=0,improved=0,refused=0;
+ let cnfs=0,cnfPoints=0,cnfRoutes={},gramOnly=0,oldRefused=0,improved=0,refused=0,equalCapRefused=0,equalCapImproved=0;
  const C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>i>>j&1?-v:v));
  for(let mask=0;mask<256;mask++){let F=C.filter((_,i)=>mask>>i&1),S=K.compile(3,F),want=false;for(let j=0;j<8;j++){cnfPoints++;if(K.originalWitness(S,[j&1,j>>1&1,j>>2&1]))want=true}
   const a=cnfAcquire(3,F,caps,P,K,Q,R);if(a.status==="UNKNOWN")refused++;else ck(a.status===(want?"WITNESS":"EMPTY"),"literal CNF");cnfRoutes[a.route]=(cnfRoutes[a.route]??0)+1;if(a.gram.status!=="UNKNOWN")gramOnly++;
-  const old=K.hyperfabricSource(S,{...caps,width:0,goal:"witness"});if(old.status==="UNKNOWN"){oldRefused++;if(a.status!=="UNKNOWN")improved++}cnfs++;
+  const old=K.hyperfabricSource(S,{...caps,width:0,goal:"witness"});if(old.status==="UNKNOWN"){oldRefused++;if(a.status!=="UNKNOWN")improved++}const same=K.hyperfabricSource(S,{...caps,goal:"witness"});if(same.status==="UNKNOWN"){equalCapRefused++;if(a.status!=="UNKNOWN")equalCapImproved++}cnfs++;
  }
  const zero=relativeGramAcquire(1,[],{...caps,work:0},P,K);ck(zero.status==="UNKNOWN","budget");
- return {systems,points,yes,no,unknown,merges,gramColumn,cnfs,cnfPoints,cnfRoutes,gramOnly,oldRefused,improved,refused}
+ return {systems,points,yes,no,unknown,merges,gramColumn,cnfs,cnfPoints,cnfRoutes,gramOnly,oldRefused,improved,refused,equalCapRefused,equalCapImproved}
 }
 module.exports={relativeGramAcquire,cnfAcquire,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(...["./check_pnp_projective_column_witness_20261208.js","./check_pnp_f3_functional_motif_20261208.js","./check_pnp_simultaneous_quadratic_fibre_20261208.js","./check_pnp_quadratic_row_span_20261208.js"].map(p=>require(p))),null,2));
