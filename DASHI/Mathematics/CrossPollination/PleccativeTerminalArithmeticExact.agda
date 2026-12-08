@@ -7,6 +7,7 @@ open import DASHI.Core.Prelude using (_≡_; refl; cong; cong₂; sym; trans; su
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; -_; _≤_; 1/_; NonZero)
 import Data.Rational.Properties as P
 import Data.Rational.Tactic.RingSolver as Q
+import DASHI.Codec.TriadicMaskSignFactorization as T
 import DASHI.Biology.EisensteinNineRingInterferenceExact as E
 import DASHI.Mathematics.CrossPollination.DirectionalMultisignResidualExact as D
 import DASHI.Mathematics.CrossPollination.BasrakPolySignThreeExact as B
@@ -176,3 +177,152 @@ gapNorm0AB : ∀ (p q : ℚ) → E.norm (D.sub (D.rayOmega p) (D.rayOmegaSquared
 gapNorm0AB = Q.solve-∀
 gapNorm0BA : ∀ (p q : ℚ) → E.norm (D.sub (D.rayOne p) (D.rayOmegaSquared q)) ≡ p * p + p * q + q * q
 gapNorm0BA = Q.solve-∀
+
+-- Reverse image: place +p at the upper label, -q at the lower label,
+-- and 0 at the median label. The original chart proves each observation.
+reverseAB0R : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple (- q) 0ℚ p)) ≡ E.realCoordinate (D.sub (D.rayOmegaSquared p) (D.rayOne q))
+reverseAB0R = Q.solve-∀
+
+reverseAB0W : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple (- q) 0ℚ p)) ≡ E.omegaCoordinate (D.sub (D.rayOmegaSquared p) (D.rayOne q))
+reverseAB0W = Q.solve-∀
+
+reverseAB0AntiR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple q 0ℚ (- p))) ≡ E.realCoordinate (B.anti (D.sub (D.rayOmegaSquared p) (D.rayOne q)))
+reverseAB0AntiR = Q.solve-∀
+
+reverseAB0AntiW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple q 0ℚ (- p))) ≡ E.omegaCoordinate (B.anti (D.sub (D.rayOmegaSquared p) (D.rayOne q)))
+reverseAB0AntiW = Q.solve-∀
+
+reverseAB0 : ∀ p q → 0ℚ ≤ p → 0ℚ ≤ q →
+  (D.coarse (D.sub (D.rayOmegaSquared p) (D.rayOne q)) ≡ D.rayOmegaSquared p) ×
+  (D.coarse (B.anti (D.sub (D.rayOmegaSquared p) (D.rayOne q))) ≡ D.rayOne q)
+reverseAB0 p q pp qq =
+  (trans (cong D.coarse (sym (D.ext (reverseAB0R p q) (reverseAB0W p q))))
+    (trans (B.chartABC (- q) 0ℚ p (B.negLE qq) pp)
+      (cong D.rayOmegaSquared (B.minusZero p)))) ,
+  (trans (cong D.coarse (sym (D.ext (reverseAB0AntiR p q) (reverseAB0AntiW p q))))
+    (trans (B.chartCBA q 0ℚ (- p) (B.negLE pp) qq)
+      (cong D.rayOne (B.minusZero q))))
+
+reverseBA0R : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple 0ℚ (- q) p)) ≡ E.realCoordinate (D.sub (D.rayOmegaSquared p) (D.rayOmega q))
+reverseBA0R = Q.solve-∀
+
+reverseBA0W : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple 0ℚ (- q) p)) ≡ E.omegaCoordinate (D.sub (D.rayOmegaSquared p) (D.rayOmega q))
+reverseBA0W = Q.solve-∀
+
+reverseBA0AntiR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple 0ℚ q (- p))) ≡ E.realCoordinate (B.anti (D.sub (D.rayOmegaSquared p) (D.rayOmega q)))
+reverseBA0AntiR = Q.solve-∀
+
+reverseBA0AntiW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple 0ℚ q (- p))) ≡ E.omegaCoordinate (B.anti (D.sub (D.rayOmegaSquared p) (D.rayOmega q)))
+reverseBA0AntiW = Q.solve-∀
+
+reverseBA0 : ∀ p q → 0ℚ ≤ p → 0ℚ ≤ q →
+  (D.coarse (D.sub (D.rayOmegaSquared p) (D.rayOmega q)) ≡ D.rayOmegaSquared p) ×
+  (D.coarse (B.anti (D.sub (D.rayOmegaSquared p) (D.rayOmega q))) ≡ D.rayOmega q)
+reverseBA0 p q pp qq =
+  (trans (cong D.coarse (sym (D.ext (reverseBA0R p q) (reverseBA0W p q))))
+    (trans (B.chartBAC 0ℚ (- q) p (B.negLE qq) pp)
+      (cong D.rayOmegaSquared (B.minusZero p)))) ,
+  (trans (cong D.coarse (sym (D.ext (reverseBA0AntiR p q) (reverseBA0AntiW p q))))
+    (trans (B.chartCAB 0ℚ q (- p) (B.negLE pp) qq)
+      (cong D.rayOmega (B.minusZero q))))
+
+reverseA0BR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple (- q) p 0ℚ)) ≡ E.realCoordinate (D.sub (D.rayOmega p) (D.rayOne q))
+reverseA0BR = Q.solve-∀
+
+reverseA0BW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple (- q) p 0ℚ)) ≡ E.omegaCoordinate (D.sub (D.rayOmega p) (D.rayOne q))
+reverseA0BW = Q.solve-∀
+
+reverseA0BAntiR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple q (- p) 0ℚ)) ≡ E.realCoordinate (B.anti (D.sub (D.rayOmega p) (D.rayOne q)))
+reverseA0BAntiR = Q.solve-∀
+
+reverseA0BAntiW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple q (- p) 0ℚ)) ≡ E.omegaCoordinate (B.anti (D.sub (D.rayOmega p) (D.rayOne q)))
+reverseA0BAntiW = Q.solve-∀
+
+reverseA0B : ∀ p q → 0ℚ ≤ p → 0ℚ ≤ q →
+  (D.coarse (D.sub (D.rayOmega p) (D.rayOne q)) ≡ D.rayOmega p) ×
+  (D.coarse (B.anti (D.sub (D.rayOmega p) (D.rayOne q))) ≡ D.rayOne q)
+reverseA0B p q pp qq =
+  (trans (cong D.coarse (sym (D.ext (reverseA0BR p q) (reverseA0BW p q))))
+    (trans (B.chartACB (- q) p 0ℚ (B.negLE qq) pp)
+      (cong D.rayOmega (B.minusZero p)))) ,
+  (trans (cong D.coarse (sym (D.ext (reverseA0BAntiR p q) (reverseA0BAntiW p q))))
+    (trans (B.chartBCA q (- p) 0ℚ (B.negLE pp) qq)
+      (cong D.rayOne (B.minusZero q))))
+
+reverseB0AR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple p (- q) 0ℚ)) ≡ E.realCoordinate (D.sub (D.rayOne p) (D.rayOmega q))
+reverseB0AR = Q.solve-∀
+
+reverseB0AW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple p (- q) 0ℚ)) ≡ E.omegaCoordinate (D.sub (D.rayOne p) (D.rayOmega q))
+reverseB0AW = Q.solve-∀
+
+reverseB0AAntiR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple (- p) q 0ℚ)) ≡ E.realCoordinate (B.anti (D.sub (D.rayOne p) (D.rayOmega q)))
+reverseB0AAntiR = Q.solve-∀
+
+reverseB0AAntiW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple (- p) q 0ℚ)) ≡ E.omegaCoordinate (B.anti (D.sub (D.rayOne p) (D.rayOmega q)))
+reverseB0AAntiW = Q.solve-∀
+
+reverseB0A : ∀ p q → 0ℚ ≤ p → 0ℚ ≤ q →
+  (D.coarse (D.sub (D.rayOne p) (D.rayOmega q)) ≡ D.rayOne p) ×
+  (D.coarse (B.anti (D.sub (D.rayOne p) (D.rayOmega q))) ≡ D.rayOmega q)
+reverseB0A p q pp qq =
+  (trans (cong D.coarse (sym (D.ext (reverseB0AR p q) (reverseB0AW p q))))
+    (trans (B.chartBCA p (- q) 0ℚ (B.negLE qq) pp)
+      (cong D.rayOne (B.minusZero p)))) ,
+  (trans (cong D.coarse (sym (D.ext (reverseB0AAntiR p q) (reverseB0AAntiW p q))))
+    (trans (B.chartACB (- p) q 0ℚ (B.negLE pp) qq)
+      (cong D.rayOmega (B.minusZero q))))
+
+reverse0ABR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple 0ℚ p (- q))) ≡ E.realCoordinate (D.sub (D.rayOmega p) (D.rayOmegaSquared q))
+reverse0ABR = Q.solve-∀
+
+reverse0ABW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple 0ℚ p (- q))) ≡ E.omegaCoordinate (D.sub (D.rayOmega p) (D.rayOmegaSquared q))
+reverse0ABW = Q.solve-∀
+
+reverse0ABAntiR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple 0ℚ (- p) q)) ≡ E.realCoordinate (B.anti (D.sub (D.rayOmega p) (D.rayOmegaSquared q)))
+reverse0ABAntiR = Q.solve-∀
+
+reverse0ABAntiW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple 0ℚ (- p) q)) ≡ E.omegaCoordinate (B.anti (D.sub (D.rayOmega p) (D.rayOmegaSquared q)))
+reverse0ABAntiW = Q.solve-∀
+
+reverse0AB : ∀ p q → 0ℚ ≤ p → 0ℚ ≤ q →
+  (D.coarse (D.sub (D.rayOmega p) (D.rayOmegaSquared q)) ≡ D.rayOmega p) ×
+  (D.coarse (B.anti (D.sub (D.rayOmega p) (D.rayOmegaSquared q))) ≡ D.rayOmegaSquared q)
+reverse0AB p q pp qq =
+  (trans (cong D.coarse (sym (D.ext (reverse0ABR p q) (reverse0ABW p q))))
+    (trans (B.chartCAB 0ℚ p (- q) (B.negLE qq) pp)
+      (cong D.rayOmega (B.minusZero p)))) ,
+  (trans (cong D.coarse (sym (D.ext (reverse0ABAntiR p q) (reverse0ABAntiW p q))))
+    (trans (B.chartBAC 0ℚ (- p) q (B.negLE pp) qq)
+      (cong D.rayOmegaSquared (B.minusZero q))))
+
+reverse0BAR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple p 0ℚ (- q))) ≡ E.realCoordinate (D.sub (D.rayOne p) (D.rayOmegaSquared q))
+reverse0BAR = Q.solve-∀
+
+reverse0BAW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple p 0ℚ (- q))) ≡ E.omegaCoordinate (D.sub (D.rayOne p) (D.rayOmegaSquared q))
+reverse0BAW = Q.solve-∀
+
+reverse0BAAntiR : ∀ (p q : ℚ) → E.realCoordinate (B.chart (T.triple (- p) 0ℚ q)) ≡ E.realCoordinate (B.anti (D.sub (D.rayOne p) (D.rayOmegaSquared q)))
+reverse0BAAntiR = Q.solve-∀
+
+reverse0BAAntiW : ∀ (p q : ℚ) → E.omegaCoordinate (B.chart (T.triple (- p) 0ℚ q)) ≡ E.omegaCoordinate (B.anti (D.sub (D.rayOne p) (D.rayOmegaSquared q)))
+reverse0BAAntiW = Q.solve-∀
+
+reverse0BA : ∀ p q → 0ℚ ≤ p → 0ℚ ≤ q →
+  (D.coarse (D.sub (D.rayOne p) (D.rayOmegaSquared q)) ≡ D.rayOne p) ×
+  (D.coarse (B.anti (D.sub (D.rayOne p) (D.rayOmegaSquared q))) ≡ D.rayOmegaSquared q)
+reverse0BA p q pp qq =
+  (trans (cong D.coarse (sym (D.ext (reverse0BAR p q) (reverse0BAW p q))))
+    (trans (B.chartCBA p 0ℚ (- q) (B.negLE qq) pp)
+      (cong D.rayOne (B.minusZero p)))) ,
+  (trans (cong D.coarse (sym (D.ext (reverse0BAAntiR p q) (reverse0BAAntiW p q))))
+    (trans (B.chartABC (- p) 0ℚ q (B.negLE pp) qq)
+      (cong D.rayOmegaSquared (B.minusZero q))))
+
+imageReverse : ∀ {u v} → GapImage u v →
+  (D.coarse (D.sub u v) ≡ u) × (D.coarse (B.anti (D.sub u v)) ≡ v)
+imageReverse (gapAB0 p q pp qq) = reverseAB0 p q pp qq
+imageReverse (gapBA0 p q pp qq) = reverseBA0 p q pp qq
+imageReverse (gapA0B p q pp qq) = reverseA0B p q pp qq
+imageReverse (gapB0A p q pp qq) = reverseB0A p q pp qq
+imageReverse (gap0AB p q pp qq) = reverse0AB p q pp qq
+imageReverse (gap0BA p q pp qq) = reverse0BA p q pp qq
