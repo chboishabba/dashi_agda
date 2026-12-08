@@ -112,6 +112,13 @@ function lower(body,table,{linked=false,coordinates=null,checkedLoans=false}={})
    const l=candidates[0];need(f.init.has(l.owner)&&(!write||l.mut),"invalid reference access");
    need(!loans(f.mayLoans).some(x=>x!==l&&x.owner===l.owner&&(write||x.mut)),"conflicting reference access");
    event(write?"write":"read",{loan:l.id,owner:l.owner,holder:l.ref,mode:l.mut?"mut":"shared",must:[...f.mustLoans].sort(),may:[...f.mayLoans].sort()});
+   if(checkedLoans){
+    // The reference lane is private to the admitted no-copy lexical
+    // discipline. Only issue and retirement publish 1 and 0.
+    const q=rows.length;emit("branchZero",0,i);rows[q].no=edge(q+2);
+    // A failed permission guard cannot modify the source owner.
+    emit("loadIndexed",guardScratch,i,0,0);
+   }
    return l.owner
   }
   function operand(s,pred){
@@ -224,7 +231,7 @@ function lower(body,table,{linked=false,coordinates=null,checkedLoans=false}={})
   for(let j=0;j<t.rows.length;j++){
    const x=t.rows[j],last=j===t.rows.length-1;
    const yes=last?edge(t.targets.length?starts[t.targets[0]]:0,x.yes.phi):edge(base+x.yes.target,x.yes.phi);
-   const no=last&&t.targets.length===2?edge(starts[t.targets[1]]):edge();
+   const no=last&&t.targets.length===2?edge(starts[t.targets[1]]):!last&&x.op==="branchZero"?edge(base+x.no.target,x.no.phi):edge();
    rows.push(x.op==="call"?{...x,yes:edge(),no:yes}:{...x,yes,no});origins.push(t.origins[j]);
   }
  }
