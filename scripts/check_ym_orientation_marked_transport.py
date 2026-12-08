@@ -50,6 +50,7 @@ def actual():
         assert avg[i,j]==avg[0,k];count+=1
     print('exact sign-grid per-fine-site response: diagonal',avg[0,0],'shared-axis',avg[0,1],'disjoint',avg[0,5],flush=True)
     return count
+
 def nested():
     count=0
     for a,b in product(range(-2,3),repeat=2):
