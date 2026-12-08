@@ -14,7 +14,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
  stats.rows=scopes.length;if(!scopes.length)return done("UNKNOWN",{reason:"no scopes"});for(let a of inc){B.pay();stats.maxDegree=Math.max(stats.maxDegree,a.length)}
  let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
  for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
- if(opts.chart){const z=binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"chart original witness");return done("WITNESS",{witness:String(x)})}
+ if(opts.chart){const z=binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"chart original witness");return done("WITNESS",{witness:String(x)})}
  let state=130369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
  const rnd=k=>{B.pay();state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state/4294967296*k)};
  const y=new Int8Array(n+1),locked=new Uint8Array(n+1),counts=new Int32Array(scopes.length),bad=new Set(),trail=[];
@@ -110,10 +110,11 @@ function intervalCampaign(K){
  }return {cases,inhabited,witness,points,refused,rows}
 }
 // §131: source incidence chart + existing implicationChart; classical GF(2) elimination and 2-SAT SCC.
-function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats){
+function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  B.pay(1+n);const degree=inc.map(a=>a.length),piv=new Map(),forms=Array(n+1),order=[];
  const xor=(a,b)=>{for(const v of b){B.pay();if(a.has(v))a.delete(v);else a.add(v)}};
- const less=(a,b)=>degree[a]<degree[b]||degree[a]===degree[b]&&a<b;
+ const compare=(a,b)=>degree[a]-degree[b]||(opts.chartCross?occ[a].length-occ[b].length:0)||a-b;
+ const less=(a,b)=>compare(a,b)<0;
  for(const c of scopes){B.pay(1+c.length);let a=new Set(c.map(Math.abs)),b=1^(c.filter(l=>l<0).length&1);
   while(a.size){let v=0;for(const w of a){B.pay();if(!v||less(w,v))v=w}
    if(!piv.has(v)){piv.set(v,{a,b});order.push(v);break}
@@ -123,7 +124,7 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats){
  }
  B.pay(1+n);let free=[];
  for(let v=1;v<=n;v++)if(fixed[v]>=0)forms[v]={a:new Set(),b:fixed[v]};else if(!piv.has(v)){free.push(v);forms[v]={a:new Set([free.length]),b:0}}
- order.sort((a,b)=>{B.pay();return degree[b]-degree[a]||b-a});
+ order.sort((a,b)=>{B.pay();return compare(b,a)});
  for(const v of order){const q=piv.get(v),a=new Set();let b=q.b;for(const w of q.a){B.pay();if(w===v)continue;const f=forms[w];if(!f)throw Error("chart ordering");xor(a,f.a);b^=f.b}forms[v]={a,b}}
  stats.chartRank=piv.size;stats.chartFree=free.length;stats.chartWidth=0;stats.chartClauses=0;stats.chartPoints=0;
  let G=[];
@@ -141,7 +142,7 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats){
     }
     if(!a.size&&b){contradiction=true;break}
    }
-   if(!contradiction)return {reason:"nonbinary chart"};
+   if(!contradiction){if(opts.smallChart&&free.length<=4)return smallFabricFactor(K,n,H,forms,free,B,stats);return {reason:"nonbinary chart"}}
    stats.chartTautologies=(stats.chartTautologies??0)+1;continue
   }
   const ids=[...S];for(let k=0;k<(1<<ids.length);k++){
@@ -155,6 +156,23 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats){
  if(!I.binary)throw Error("binary chart compilation");
  const y=new Int8Array(n+1);B.pay(1+n);
  for(let v=1;v<=n;v++){const f=forms[v];let b=f.b;for(const j of f.a){B.pay(1+free.length);b^=Number(Boolean(I.x&(1n<<BigInt(j-1))))}y[v]=b}
+ return {y};
+}
+
+function smallFabricFactor(K,n,H,forms,free,B,stats){
+ const G=K.factorDAG(free.length,B),order=free.map((_,i)=>i+1),g=Array(n+1);
+ for(let v=1;v<=n;v++){
+  const f=forms[v];let a=f.b?-1:1,ids=[...f.a].sort((x,y)=>{B.pay();return x-y});
+  for(const j of ids){B.pay();const u=j+1;a=G.or(G.and(a,-u),G.and(-a,u))}
+  g[v]=a;
+ }
+ const factors=new Set();
+ for(const c of H){B.pay(1+c.length);const lits=[...new Set(c.map(l=>l>0?g[l]:-g[-l]))].sort((a,b)=>{B.pay();return a-b});factors.add(G.any(lits))}
+ const z=G.projectBuckets([...factors],order),ev=G.evaluator(0n);
+ stats.chartFactorCount=factors.size;stats.chartFactorPeak=z.peak;stats.chartFactorPivots=z.trace.length;
+ if(!z.factors.every(ev))return {reason:"small factor obstruction"};
+ const seed=G.reopen(z,0n),read=G.evaluator(seed),y=new Int8Array(n+1);B.pay(1+n);
+ for(let v=1;v<=n;v++)y[v]=Number(read(g[v]));
  return {y};
 }
 
@@ -204,12 +222,12 @@ function binaryFabricCampaign(K){
  return {small,large,points,negative,maxFree,sharedCapRefusals,rows,additional};
 }
 
-function binaryFabricOverlapCampaign(K){
+function binaryFabricOverlapCampaign(K,hybrid=false){
  const cap=10000000,rows=[];
  for(let mode of ["cycle","random"])for(let k of [16,32,64,96,128])for(let t=0;t<3;t++){
   const {n,F,plant}=fixture(k,130369+k*100+t,mode),B=new K.Work(cap),Q=K.productiveSource(n,F,0n,B);
   if(Q.defect!==1||!K.valid(F,plant))throw Error("original source");
-  const result=hyperTrade(K,n,Q,B.left,{chart:true});
+  const result=hyperTrade(K,n,Q,B.left,{chart:true,chartCross:hybrid,smallChart:hybrid});
   if(result.status==="WITNESS"&&!K.valid(F,BigInt(result.witness)))throw Error("original replay");
   rows.push({mode,k,t,n,totalWork:cap-B.left+result.work,result})
  }
@@ -217,4 +235,4 @@ function binaryFabricOverlapCampaign(K){
 }
 
 module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
