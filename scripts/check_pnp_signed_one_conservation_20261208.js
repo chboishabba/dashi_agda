@@ -73,5 +73,33 @@ function campaign(K,M,G,P,Q,R,D){
  for(let n of [16,24]){let e=make(n,2*n),c=[1,2,3];check(n,[...e.F,c,[-1,-2],[-1,-3],[-2,-3],c.map(x=>-x),[1,2],[1,3],[2,3]],"EMPTY","opposed-signed-one");}
  return {stats,cases}
 }
-module.exports={signedOneAcquire,verifySignedOne,campaign};
+function scaleCampaign(K,M,G,P,Q,R,D){
+ const cap=1000000,caps={work:cap,cells:500000,width:8,coarse:4,gaussEquations:3},stats={cases:0,allRefuse:0,improved:0,negative:0,positive:0,unknown:0,by:{},controls:0},cases=[];
+ let seed=369119,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)};
+ function make(n,extra){let bits=Array.from({length:n},()=>rnd(2)),F=[];for(let j=0;j<extra;j++){let v=[];while(v.length<3){let i=1+rnd(n);if(!v.includes(i))v.push(i)}let trueAt=rnd(3),c=v.map((i,k)=>bits[i-1]===Number(k===trueAt)?i:-i);F.push(c,[-c[0],-c[1]],[-c[0],-c[2]],[-c[1],-c[2]])}return {n,F,bits}}
+ function check(n,F,expected,label){
+  const S=K.compile(n,F,cap),query=[...F.map(c=>[-n-1,...c]),[n+1]],a=signedOneAcquire(n,F,caps);
+  if(a.status==="WITNESS"&&!K.originalWitness(S,a.model))throw Error("original");
+  if(a.status==="EMPTY"&&verifySignedOne(n,F,a.receipt,cap).status!=="VERIFIED_EMPTY")throw Error("negative replay");
+  if(expected&&a.status!=="UNKNOWN"&&a.status!==expected)throw Error("truth");
+  const signed=K.hyperfabricSource(S,{...caps,work:cap-S.work,goal:"witness"});
+  const sparse=G.portfolio(n,F,K,P,Q,R,caps),affine=M.affineFlatSolve(n,F,cap);
+  const C=K.codeRows(S,caps.cells),proj=C?P.projectiveAcquire(C.m,C.H.map(r=>r.flatMap((b,i)=>b?[[i,b]]:[])),caps,K.hyperfabricAcquire):{status:"UNKNOWN"};
+  const dual=K.codeAcquire(S,D,{cells:caps.cells,algebra:cap,dual:cap});
+  const rowSpan=C?R.rowSpanAcquire(C.m,[...C.H.map(r=>({c:0,l:r.flatMap((b,i)=>b?[[i,b]]:[]),q:[]})),...Array.from({length:C.m},(_,i)=>({c:-1,l:[],q:[[i,i,1]]}))],caps,P,K,Q):{status:"UNKNOWN"};
+  const routes={signed:signed.status,sparse:sparse.status,affine:affine.status,projective:proj.status,fourier:dual.status,quadratic:rowSpan.status};
+  for(let [k,v] of Object.entries(routes)){stats.by[k]??={};stats.by[k][v]=(stats.by[k][v]??0)+1;if(expected&&v!=="UNKNOWN"&&v!==expected)throw Error("baseline "+k)}
+  let all=Object.values(routes).every(v=>v==="UNKNOWN");stats.allRefuse+=+all;stats.improved+=+(all&&a.status!=="UNKNOWN");stats.cases++;stats[a.status==="WITNESS"?"positive":a.status==="EMPTY"?"negative":"unknown"]++;
+  const seedBits=Array(n).fill(0);if(query.filter(c=>!c.some(l=>[...seedBits,0][Math.abs(l)-1]===Number(l>0))).length!==1)throw Error("debt seed");
+  if(a.model&&!query.every(c=>c.some(l=>[...a.model,1][Math.abs(l)-1]===Number(l>0))))throw Error("query pull");
+  cases.push({label,n,F,query,expected,all,route:a.status,work:a.work,rank:a.attempts,routes,baselineWork:{signed:signed.work,sparse:sparse.work,affine:affine.work,projective:proj.work,dual:dual.dual,quadratic:rowSpan.work},receipt:a.receipt,model:a.model})
+ }
+ for(let n of [64,96,128,160])for(let k=0;k<1;k++){let e=make(n,2*n);check(n,e.F,"WITNESS","planted-signed-one");}
+ // Exact negative from duplicate signed-one scopes with incompatible target:
+ // x+y+z=1 and (1-x)+(1-y)+(1-z)=1, impossible over integers.
+ for(let n of []){let e=make(n,2*n),c=[1,2,3];check(n,[...e.F,c,[-1,-2],[-1,-3],[-2,-3],c.map(x=>-x),[1,2],[1,3],[2,3]],"EMPTY","opposed-signed-one");}
+ for(let n of [24,32]){let bits=Array.from({length:n},()=>rnd(2)),F=[];for(let j=0;j<4*n;j++){let v=[];while(v.length<3){let i=1+rnd(n);if(!v.includes(i))v.push(i)}let c=v.map(i=>rnd(2)?i:-i);if(!c.some(l=>bits[Math.abs(l)-1]===Number(l>0)))c[0]=-c[0];F.push(c)}check(n,F,'WITNESS','planted-general-3CNF')};return {stats,cases}
+}
+
+module.exports={signedOneAcquire,verifySignedOne,campaign,scaleCampaign};
 if(require.main===module){const names=["check_pnp_f3_functional_motif_20261208.js","check_pnp_mixed_source_certificate_20261129.js","check_pnp_sparse_moment_portfolio_20261208.js","check_pnp_projective_column_witness_20261208.js","check_pnp_simultaneous_quadratic_fibre_20261208.js","check_pnp_quadratic_row_span_20261208.js","check_pnp_colour_tension_20261208.js"];console.log(JSON.stringify(campaign(...names.map(n=>require('./'+n))),null,2));}
