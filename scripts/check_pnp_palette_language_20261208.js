@@ -25,6 +25,14 @@ function paletteAcquire(n,input,caps,M,O){
   for(let i=0;i<n;i++){pay(1);let p=find(i);if(degree[i]>degree[root.get(p)])root.set(p,i)}
   for(const [p,i] of root){pay(1);if(hard.has(p)){D[i]=1;anchors++}else constantComponents++}
   for(let i=0;i<n;i++){pay(1);if(!hard.has(find(i)))D[i]=1}
+  const firstPins=caps.anchorProof?Array.from({length:n},(_,i)=>i).filter(i=>D[i]===1):[],secondPins=[];
+  if(caps.anchorProof){pay(1+n);reserve(1+n)}
+  function supportFailure(reason){
+   if(!caps.anchorProof)return done('EMPTY',{reason});
+   // The proof route is defined for the two-stage stabilized domain path.
+   const cert=require('./pnp_palette_anchor_proof_20261208.js').produce(n,input,firstPins,secondPins,compilePalette,M,B,reserve);
+   return done('EMPTY',{reason,anchorProof:cert});
+  }
   const incident=Array.from({length:n},()=>[]),queue=F.map((_,i)=>i),queued=new Set(queue);reserve(n+2*F.length);
   F.forEach((f,j)=>f.scope.forEach(i=>{pay(1);reserve(1);incident[i].push(j)}));
   function tuples(f,callback){const x=Array(f.scope.length).fill(0);function visit(j){pay(1);if(j===x.length){if(f.A.has(canon(x)))callback(x);return}for(let a=0;a<3;a++)if(D[f.scope[j]]>>a&1){x[j]=a;visit(j+1)}}visit(0)}
@@ -36,7 +44,7 @@ function paletteAcquire(n,input,caps,M,O){
    if(!any)return "anchored local contradiction";
    for(let k=0;k<f.scope.length;k++){const i=f.scope[k],old=D[i],next=old&support[k];pay(1);if(next===old)continue;D[i]=next;removed+=Number(Boolean((old^next)&1))+Number(Boolean((old^next)&2))+Number(Boolean((old^next)&4));if(!next)return "domain contradiction";for(const t of incident[i]){pay(1);if(!queued.has(t)){queued.add(t);reserve(1);queue.push(t)}}}
   }return null;}
-  let failure=propagate();if(failure)return done("EMPTY",{reason:failure});
+  let failure=propagate();if(failure)return supportFailure(failure);
   if(D.some(a=>a===7))return done("UNKNOWN",{reason:"unreduced palette"});
   if(caps.renamableHorn && caps.secondAnchor!==false){
    // After the first exact closure, the surviving transposition fixes 0
@@ -51,8 +59,8 @@ function paletteAcquire(n,input,caps,M,O){
    const roots=new Map();for(let i=0;i<n;i++)if(D[i]===6){pay(1);const p=rf(i);if(!roots.has(p)||degree[i]>degree[roots.get(p)])roots.set(p,i)}
    // Pin one reference per independent residual component. Each component
    // has its own transposition because all other scoped vertices are 0.
-   for(const i of roots.values()){pay(1);D[i]=2;secondAnchors++;for(const t of incident[i]){pay(1);if(!queued.has(t)){queued.add(t);reserve(1);queue.push(t)}}}
-   failure=propagate();if(failure)return done("EMPTY",{reason:"second anchor "+failure});
+   for(const i of roots.values()){pay(1);D[i]=2;secondAnchors++;if(caps.anchorProof){reserve(1);secondPins.push(i)}for(const t of incident[i]){pay(1);if(!queued.has(t)){queued.add(t);reserve(1);queue.push(t)}}}
+   failure=propagate();if(failure)return supportFailure("second anchor "+failure);
   }
   const values=Array.from(D,a=>[0,1,2].filter(t=>a>>t&1)),ids=new Map();for(let i=0;i<n;i++){pay(1);if(values[i].length===2)ids.set(i,ids.size+1)}
   const clauses=[],tables=[];let nonbijunctive=false;
