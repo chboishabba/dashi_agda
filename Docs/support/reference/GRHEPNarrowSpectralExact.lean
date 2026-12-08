@@ -261,4 +261,146 @@ theorem actual_narrow_low_budget
   unfold realWidthBudget
   linarith
 
+
+-- Original high-height normalized count and its exact Abel primitive.
+-- The -3 power boundary is essential: dropping the cancelling term
+-- would introduce a spurious growing logarithmic charge.
+def shiftedR (Q t : ℝ) := Q-Real.log (2*Real.pi)+Real.log t-1
+
+def shiftedRate (Q t : ℝ) :=
+    shiftedR Q t/Real.pi+t^(-(1/3:ℝ))*(0.54*shiftedR Q t+2.1)
+
+def shiftedAbelPrimitive (Q t : ℝ) :=
+    ((Real.log t)^2/2+(Q-Real.log (2*Real.pi)-1)*Real.log t)/Real.pi-
+      3*t^(-(1/3:ℝ))*(0.54*(shiftedR Q t+3)+2.1)
+
+private theorem shiftedAbelPrimitive_deriv (Q : ℝ) {t : ℝ} (ht : 0<t) :
+    HasDerivAt (shiftedAbelPrimitive Q) (shiftedRate Q t/t) t := by
+  have hl := Real.hasDerivAt_log ht.ne'
+  have hp := (hasDerivAt_id t).rpow_const (p:= -(1/3:ℝ)) (Or.inl ht.ne')
+  have hmain := (((hl.pow 2).div_const 2).add
+    (hl.const_mul (Q-Real.log (2*Real.pi)-1))).div_const Real.pi
+  have hr := ((hl.const_add (Q-Real.log (2*Real.pi)-1)).add_const 3).const_mul 0.54
+  have htail := (hp.mul (hr.add_const 2.1)).const_mul 3
+  have hd := hmain.sub htail
+  convert hd using 1
+  · funext v
+    unfold shiftedAbelPrimitive shiftedR
+    ring
+  · unfold shiftedRate shiftedR
+    rw [show -(1/3:ℝ)-1= -(1/3:ℝ)-1 by rfl,Real.rpow_sub ht,Real.rpow_one]
+    field_simp [ht.ne',Real.pi_ne_zero] <;> ring
+
+private theorem shiftedRate_continuousOn (Q : ℝ) {A U : ℝ} (hA : 0<A) :
+    ContinuousOn (fun t => shiftedRate Q t/t) (Icc A U) := by
+  have hlog : ContinuousOn Real.log (Icc A U) :=
+    fun t ht => (Real.continuousAt_log (hA.trans_le ht.1).ne').continuousWithinAt
+  have hr : ContinuousOn (shiftedR Q) (Icc A U) :=
+    (continuousOn_const.add hlog).sub continuousOn_const
+  have hp : ContinuousOn (fun t : ℝ => t^(-(1/3:ℝ))) (Icc A U) :=
+    fun t ht => (Real.continuousAt_rpow_const t (-(1/3:ℝ))
+      (Or.inl (hA.trans_le ht.1).ne')).continuousWithinAt
+  unfold shiftedRate
+  exact ContinuousOn.div
+    ((hr.div_const Real.pi).add
+      (hp.mul ((continuousOn_const.mul hr).add continuousOn_const)))
+    continuousOn_id (fun t ht => (hA.trans_le ht.1).ne')
+
+theorem shiftedAbel_integral (Q : ℝ) {A U : ℝ} (hA : 0<A) (hU : A≤U) :
+    (∫ t in Icc A U, shiftedRate Q t/t) =
+      shiftedAbelPrimitive Q U-shiftedAbelPrimitive Q A := by
+  rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hU]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro t ht
+    rw [Set.uIcc_of_le hU] at ht
+    exact shiftedAbelPrimitive_deriv Q (hA.trans_le ht.1)
+  · exact (shiftedRate_continuousOn Q hA).intervalIntegrable_of_Icc hU
+
+-- Actual closed spectral sum and high-height count; the old clipped
+-- identity consumes the actual count rate, not a BMOR premise.
+theorem actual_narrow_high_evaluated
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {U : ℝ} (hU : 100000≤U) :
+    (∑ r ∈ closedCarrier χ hq hp U, mult χ hq hp r*spectralWeight (y χ hq hp r)) ≤
+      0.402*realWidthBudget (Real.log (q:ℝ)) b+
+      (1/Real.pi)*(realWidthPrimitive (Real.log (q:ℝ)) 100000-
+        realWidthPrimitive (Real.log (q:ℝ)) b)+
+      shiftedRate (Real.log (q:ℝ)) U+
+      shiftedAbelPrimitive (Real.log (q:ℝ)) U-
+      shiftedAbelPrimitive (Real.log (q:ℝ)) 100000 := by
+  let A : ℝ := 100000
+  let Q := Real.log (q:ℝ)
+  let S := closedCarrier χ hq hp U
+  have hA : 0<A := by norm_num [A]
+  have hU0 : 0<U := hA.trans_le hU
+  have hb : 1/2<b := by norm_num [b]
+  have hBA : b≤A := by norm_num [b,A]
+  have H := narrow_hybrid_spectral_finite χ hq hp hGRH hBA hU S
+    (fun r hr => (mem_closedCarrier χ hq hp).mp hr)
+    (realWidth_integrable Q hBA)
+    (fun w hw => actual_width_integral_cap χ hq hp hGRH (hb.trans_le hw.1))
+  rw [realWidth_integral_identity Q hBA] at H
+  have he : ∀ t∈Icc A U,
+      cumulative S (y χ hq hp) (mult χ hq hp) t/t^2 ≤ shiftedRate Q t/t := by
+    intro t ht
+    have hh := actual_normalized_shifted_count_rpow χ hq hp hGRH ht.1
+    rw [show cumulative S (y χ hq hp) (mult χ hq hp) t =
+      closedCount (LZeros (LSeam_of hq hp)) t from cumulative_closedCarrier χ hq hp ht.2]
+    have ht0 := hA.trans_le ht.1
+    rw [show (closedCount (LZeros (LSeam_of hq hp)) t)/t^2 =
+      (closedCount (LZeros (LSeam_of hq hp)) t/t)/t by ring]
+    exact div_le_div_of_nonneg_right hh ht0.le
+  have hi := setIntegral_mono_on
+    (cumulative_integrable S (y χ hq hp) (mult χ hq hp) hA)
+    ((shiftedRate_continuousOn Q hA).integrableOn_compact isCompact_Icc)
+    measurableSet_Icc he
+  rw [shiftedAbel_integral Q hA hU] at hi
+  have hcount := actual_normalized_shifted_count_rpow χ hq hp hGRH hU
+  have hend : cumulative S (y χ hq hp) (mult χ hq hp) U/U≤shiftedRate Q U := by
+    rw [show cumulative S (y χ hq hp) (mult χ hq hp) U =
+      closedCount (LZeros (LSeam_of hq hp)) U from cumulative_closedCarrier χ hq hp le_rfl]
+    exact hcount
+  have hlow := widthMass_cap χ hq hp hGRH hb
+  unfold realWidthBudget
+  dsimp [A,Q,S] at H hi hend
+  linarith
+
+-- Exact cancellation of the endpoint and integrated error. This is the
+-- numerical scalar certificate's high-domain expression.
+theorem shiftedAbel_endpoint (Q U : ℝ) :
+    shiftedRate Q U+shiftedAbelPrimitive Q U =
+      ((Real.log U)^2/2+(Q-Real.log (2*Real.pi))*Real.log U+
+        Q-Real.log (2*Real.pi)-1)/Real.pi-
+      U^(-(1/3:ℝ))*(2*(0.54*shiftedR Q U+2.1)+9*0.54) := by
+  unfold shiftedRate shiftedAbelPrimitive shiftedR
+  ring
+
+-- Direct norm transport from the actual critical line and original
+-- closed-height finset. The scalar budget remains to be kernelized.
+theorem actual_narrow_complex_norm
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {x U : ℝ} (hx : 0<x) :
+    ‖∑ r ∈ closedCarrier χ hq hp U,
+      (zeroMultL χ r:ℂ)*((x:ℂ)^(r:ℂ)/(r:ℂ))‖ ≤
+      Real.sqrt x*(∑ r ∈ closedCarrier χ hq hp U,
+        mult χ hq hp r*spectralWeight (y χ hq hp r)) := by
+  classical
+  calc
+    _ ≤ ∑ r ∈ closedCarrier χ hq hp U,
+        ‖(zeroMultL χ r:ℂ)*((x:ℂ)^(r:ℂ)/(r:ℂ))‖ := norm_sum_le _ _
+    _ = _ := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro r hr
+      have hl := hGRH r r.2
+      rw [norm_mul,norm_div,critical_line_power_norm hx hl,Complex.norm_natCast]
+      have hn : ‖(r:ℂ)‖=Real.sqrt (1/4+(y χ hq hp r)^2) := by
+        rw [Complex.norm_eq_sqrt_sq_add_sq,hl]
+        unfold y
+        rw [sq_abs]
+        norm_num
+      rw [hn]
+      unfold mult spectralWeight
+      ring
+
 end Dashi.GRHEPNarrowSpectralExact
