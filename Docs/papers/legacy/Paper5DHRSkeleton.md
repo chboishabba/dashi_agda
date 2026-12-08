@@ -12,6 +12,11 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+On the actual E8 ramified lattice, spatial and dual digit sections give the character recursion F_n(p+81l)=F_(n-1)(tau_(n,p)Y_p)(l); the twiddle cannot be deleted. Actual quotient exponent is 3^ceil(n/2), not an independent C3^(4n) tensor. Dense output still costs 81^n entries; selected sparse coefficients can accumulate modular digit exponents without dense allocation. The latest checker explicitly covers depths 1–10, full-range sparse indices and dense depth <=2; inspection here is not a fresh execution or native Rust/GPU receipt. [Original character derivation](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/Docs/proofs/E8GlobalRamifiedFourier20261207.md); [Higher-root checker](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/scripts/check_e8_higher_root_pleccative.py). The signed finite character decomposition is not a DHR superselection classification: the localized endomorphisms, transportability, tensor duality, faithful fibre functor and global compact gauge form must refer to the same actual physical net. [P.98](https://github.com/chboishabba/dashi_agda/blob/5b16484ba3dc8fa378b8ed2913b53dc44fa932d1/Docs/physics/YMClayTerminalReferenceSkeletonDecimation20261208.md) supplies a conditional gauge-factor estimate, not that net or a sector equivalence. No new DHR-specific proof was inspected; existing source and classification boundaries retained.
+
+
 ### Same-product algebra and actual sector reconstruction
 
 P51 positive relative-energy detector includes separated nonselfadjoint words and high-high pairs on the original doubled transfer. Dense calibrated selected-word attachment and actual localized sector construction not supplied by elementary halo comparison. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/72fa5686e444f1ee7b8c254683969f42b9e637ef/Docs/physics/YMClayTerminalPeriodicTimeDifference20261207.md).

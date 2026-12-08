@@ -12,6 +12,15 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+The new original-divisor Lean candidate identifies shifted positive zero mass with the paired completed logarithmic derivatives at width w>1/2 on the explicit hypothesis GRH, and constructs a right-line Mangoldt series norm majorant for nonprincipal characters at c>1. This is source-written, unelaborated and conditional, not a new proof of RH/GRH, unconditional arithmetic positivity, or CM-period acceptance. [Actual Lean candidate](https://github.com/chboishabba/dashi_agda/blob/970a9ee778936e19a1c65300abef6aeca5cc928f/Docs/support/reference/GRHEPShiftedWidthMassExact.lean).
+
+On the actual E8 ramified lattice, spatial and dual digit sections give the character recursion F_n(p+81l)=F_(n-1)(tau_(n,p)Y_p)(l); the twiddle cannot be deleted. Actual quotient exponent is 3^ceil(n/2), not an independent C3^(4n) tensor. Dense output still costs 81^n entries; selected sparse coefficients can accumulate modular digit exponents without dense allocation. The latest checker explicitly covers depths 1–10, full-range sparse indices and dense depth <=2; inspection here is not a fresh execution or native Rust/GPU receipt. [Original character derivation](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/Docs/proofs/E8GlobalRamifiedFourier20261207.md); [Higher-root checker](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/scripts/check_e8_higher_root_pleccative.py).
+
+Exact higher-root selection is a separate arithmetic consumer, not a same-real CM-period proof or a dense performance receipt. Retain original unparameterized sameReal/allRaw/allExpanded source and exact native replay as first acceptance gates.
+
+
 ### Original analytic terminal and source-bound execution
 
 Latest crypto source reconciles executed EP scheduling/native handoff and paid receipt integration, no unconditional external GRH acceptance. Prior RH152 all-shift and selected BSD cluster/cancellation boundary unchanged; E8 finite reference orthogonality is not a new arithmetic theorem. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/723382186e1fe6b65e5eeff4a453a47722d9add7/Docs/roadmaps/CryptoWholeSystemCompletion20261202.md).

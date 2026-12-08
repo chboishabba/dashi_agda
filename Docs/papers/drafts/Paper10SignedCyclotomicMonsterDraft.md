@@ -12,6 +12,13 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+On the actual E8 ramified lattice, spatial and dual digit sections give the character recursion F_n(p+81l)=F_(n-1)(tau_(n,p)Y_p)(l); the twiddle cannot be deleted. Actual quotient exponent is 3^ceil(n/2), not an independent C3^(4n) tensor. Dense output still costs 81^n entries; selected sparse coefficients can accumulate modular digit exponents without dense allocation. The latest checker explicitly covers depths 1–10, full-range sparse indices and dense depth <=2; inspection here is not a fresh execution or native Rust/GPU receipt. [Original character derivation](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/Docs/proofs/E8GlobalRamifiedFourier20261207.md); [Higher-root checker](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/scripts/check_e8_higher_root_pleccative.py).
+
+The higher-root coefficient encoding and phase readback extend the available signed arithmetic controls beyond the Eisenstein subgroup. They do not authenticate the original Monster marked representation, identify E8 with its normalizer, or supply same-group nonidentity and proof-relevant intertwiners. Preserve those original source gates and native acceptance.
+
+
 ### Original marked action, signed form and oriented arithmetic
 
 Actual fixed 81-child carrier admits exactly 80 signed linear references plus mean; rational hierarchical contrasts reconstruct orthogonally and energy is redundant for reconstruction. Lean anchored upper and finite energy-difference leaf written; native Field/Fin correspondence and authentic Monster marked action remain. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).

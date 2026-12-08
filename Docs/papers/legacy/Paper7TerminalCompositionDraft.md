@@ -12,6 +12,15 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+Paper 11 §117 now emits original-coordinate anchor-image contraction receipts. On x=Bz, f_i=(b_i^T z)^2-1, replay checks (u^T z)(b_a^T z)=sum_i lambda_i f_i; multiplying by b_a^T z and subtracting (u^T z)f_a gives the linear cut u^T z. Pivot row combinations and repeated descent preserve original witnesses; zero forms or nonzero constant combinations certify EMPTY, while a nonproductive fixed point remains UNKNOWN. Owner reports 400 signed systems, 213 verified negatives, 140 replayed fixed-point residuals and five corrupted receipts rejected; 256/256 small CNFs and 48/48 prior palette residuals decided. The matched 48-case cost is 126365077 versus 958130 logical units, both 48/48, so dense Gram stays optional and the signed default is retained. These are not target-machine clocks or universal acquisition. C1 productivity, C2 complete ordinary-machine clock, H1 mandatory unrestricted expenditure, H2 affordable exact MCSP producer and S1 universal inhabited misses remain. [Canonical Paper 11 §117](https://github.com/chboishabba/dashi_agda/blob/fa4ddbe4538dbf034cda22b85b8ea109ce9943b6/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md).
+
+The Sudoku interface-first exact filter takes necessary row and column capacity relations, filters them by line complements, then decodes joint keys against actual box interiors. If J is the original joint relation and J' its prefiltered subrelation, every key of the greatest simultaneous joint-semijoin fixed point survives, so monotone iteration below J' gives the same fixed point as below J. This is not global sufficiency. Owner reports full support parity on 512 clue sets against all 288 boards; native lowering, measured cost, incremental products and uniform Boolean acquisition remain. [Sudoku original owner and replay](https://github.com/chboishabba/dashi_agda/blob/39be696df9d86053d19770079c93ab06aea5f248/Docs/roadmaps/SudokuNonBacktrackingTransferP0.md).
+
+These are concrete typed acquisition/replay compositions, not a common physical state/action/clock or unrestricted machine theorem. Preserve actual cost and source identity at every seam.
+
+
 ### Typed composition with actual metrics, domains and resource
 
 Original bounded frontier now emits explicit two-parent LRUP hints and exact pinned CSLib Nat-ID word ABI; two independent local replays, strict budget refusal, actual donor instruction bound conditional on fit and correspondence, native linkage and proof-finding cost distinct. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/commit/99dd395b3565551f667ab02d3149ec6035e90c5d).

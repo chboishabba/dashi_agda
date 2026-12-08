@@ -12,6 +12,11 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+The finite GR antecedent must retain its original constrained metric/clock rather than inherit the E8 phase or YM factor radius as a physical Hessian. For a continuous nonzero complex path with witnessed lower norm m, Lipschitz modulus L and rational samples of error eps<=m/8, choose n>=max(1,4L/m). The polygon is within 3m/8 of the true path; straight homotopy avoids zero, and adjacent segment ratios have positive real part. Closed paths with common endpoint sample have the true winding; open lifted argument has endpoint error <=2eps/(m-eps). A branch-cut integer of the polygon need not be a stable true endpoint coordinate. Actual rotating Loewner transition exp(-iaTt) uses a certified rate box and rational Taylor remainder; no inference of Berry holonomy/Chern number or full PDE. Source reports 25 atlas bases, 14 closed lifts and six rotation lifts; Bishop real/path topology and native replay remain. [Attributed Loewner/Hopf proof and receipts](https://github.com/chboishabba/dashi_agda/blob/eb54965ac4ba7f2fcad6e64df461cfe7d43ff57a/Docs/roadmaps/LoewnerPleccativeResidualWeld20261207.md). A certified nonzero path lift can support a future geometric chart transition only with an actual GR source map and witnessed norm/modulus. No new Einstein source was inspected in this pass; existing coupled backreaction, intermediate clock, physical scalar/vector stability and nonlinear matching remain at their recorded scopes.
+
+
 ### Original finite antecedent and separate physical source
 
 The [revived source-preserving Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) consolidates W101 joint Airy poles and W102 tensor/vector energy, non-turning forced estimates and the remaining scalar/turning/joint-range obligations. The finite DCHoTT carrier is distinct from the F8 dynamic and W71 static physical sources. [Relative row and contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible rechart, exact admitted local squares, joint a priori norm estimates and full physical compatible evolution. Do not infer the latter from the former.

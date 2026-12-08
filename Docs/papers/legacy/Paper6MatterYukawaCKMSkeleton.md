@@ -12,6 +12,11 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+On the actual E8 ramified lattice, spatial and dual digit sections give the character recursion F_n(p+81l)=F_(n-1)(tau_(n,p)Y_p)(l); the twiddle cannot be deleted. Actual quotient exponent is 3^ceil(n/2), not an independent C3^(4n) tensor. Dense output still costs 81^n entries; selected sparse coefficients can accumulate modular digit exponents without dense allocation. The latest checker explicitly covers depths 1–10, full-range sparse indices and dense depth <=2; inspection here is not a fresh execution or native Rust/GPU receipt. [Original character derivation](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/Docs/proofs/E8GlobalRamifiedFourier20261207.md); [Higher-root checker](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/scripts/check_e8_higher_root_pleccative.py). [Constructive phase atlas](https://github.com/chboishabba/dashi_agda/blob/eb54965ac4ba7f2fcad6e64df461cfe7d43ff57a/Docs/roadmaps/LoewnerPleccativeResidualWeld20261207.md) distinguishes a lifted transition phase from Berry holonomy or Chern data; neither is automatically the calibrated relative weak-basis phase. Keep the original CY residue, kinetic normalization, two-sector mass operators and physical calibration as source obligations. No new matter-specific proof or physical prediction established.
+
+
 ### Actual cubic and kinetic-normalized mixing operators
 
 Dense signed elementary halo can be removed at fixed positive physical separation with subexponential calibration under actual fixed-depth assumptions; this does not establish general matter word attachment or calibrated masses and kinetic mixing. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/72fa5686e444f1ee7b8c254683969f42b9e637ef/Docs/physics/YMClayTerminalPeriodicTimeDifference20261207.md).

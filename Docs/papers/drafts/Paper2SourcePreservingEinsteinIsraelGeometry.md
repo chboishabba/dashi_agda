@@ -12,6 +12,11 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+The new constructive polygon lift is a comparison of chart-transition geometry, not a source-preserving Einstein–Israel completion. For a continuous nonzero complex path with witnessed lower norm m, Lipschitz modulus L and rational samples of error eps<=m/8, choose n>=max(1,4L/m). The polygon is within 3m/8 of the true path; straight homotopy avoids zero, and adjacent segment ratios have positive real part. Closed paths with common endpoint sample have the true winding; open lifted argument has endpoint error <=2eps/(m-eps). A branch-cut integer of the polygon need not be a stable true endpoint coordinate. Actual rotating Loewner transition exp(-iaTt) uses a certified rate box and rational Taylor remainder; no inference of Berry holonomy/Chern number or full PDE. Source reports 25 atlas bases, 14 closed lifts and six rotation lifts; Bishop real/path topology and native replay remain. [Attributed Loewner/Hopf proof and receipts](https://github.com/chboishabba/dashi_agda/blob/eb54965ac4ba7f2fcad6e64df461cfe7d43ff57a/Docs/roadmaps/LoewnerPleccativeResidualWeld20261207.md). A future seam application must retain the actual metric, action, junction source, constrained current and norm lower bound. No new gravity-specific source was inspected; the existing physical background, turning/glancing, joint-range and variable-time stability obligations are not discharged by this result.
+
+
 ### Separate original boundary and static source problems
 
 Exact 81-child reference rank and stable reopening concern a finite normalized conductor carrier, not accessible constrained scalar/longitudinal physical Hessian. Preserve original same-clock GR receiver and separate source obligations. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
