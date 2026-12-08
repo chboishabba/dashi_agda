@@ -334,3 +334,26 @@ pruningSound = ≤-trans
 residualSafe : ∀ {actual estimate residual cap : Nat} →
   actual ≤ estimate + residual → estimate + residual ≤ cap → actual ≤ cap
 residualSafe = ≤-trans
+
+
+-- Actual outer selection score, not the distinct finite initializer
+-- potential. Stored mechanical and process summands are nonnegative.
+-- Nat costs are exact nonnegative numerators under a common scale.
+outerScore : Nat → Nat → Nat → Nat
+outerScore seam stored process = seam + (stored + process)
+
+outerSeamFloor : (seam stored process : Nat) →
+  seam ≤ outerScore seam stored process
+outerSeamFloor seam stored process =
+  subst (λ n → n ≤ seam + (stored + process)) (+-identityʳ seam)
+    (+-mono-≤ ≤-refl z≤n)
+
+-- Strict domination preserves equal-score tie selection, whereas the
+-- older non-strict pruning lemma only establishes objective optimality.
+outerStrictPrune : (incumbent seam stored process : Nat) →
+  incumbent < seam → incumbent < outerScore seam stored process
+outerStrictPrune incumbent seam stored process p =
+  ≤-trans p (outerSeamFloor seam stored process)
+
+zeroRemainderTies : (seam : Nat) → outerScore seam 0 0 ≡ seam
+zeroRemainderTies = +-identityʳ
