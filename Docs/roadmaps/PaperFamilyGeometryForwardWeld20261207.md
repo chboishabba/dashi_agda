@@ -250,3 +250,5 @@ Concurrent [reference corner erasure](https://github.com/chboishabba/dashi_agda/
 ## 8 December 2026 — portfolio pass 27
 
 New actual equation-rank exact Gauss count and original row-span/mixed/fibre optional weld; 336+336 selected cases replayed, three character sums for dense n96 single equation, no general polynomial acquisition. P.231 exact cancelled temporal mirror order p^(-2s-1), 26730 rational inequalities; not actual mixed physical decay. P.95 corner-width obstruction and primary P.3 restored. #1586 serialized-native concrete receipt, #1583 band join, #1559 conditional EP weighted interval checked at source scope. [Proof and receipts](../proofs/PortfolioGaussRankCancelledMirror20261208.md). Other P0 retained. No CI/GPU/kernel/full render/merge.
+
+Pass 27 publication: Papers 0–4 48d838f1, Papers 5–10 d5d40f6a, canonical Paper 11 and PNP theorem 5c7e780f, integrated TOE formats in this commit. Full render unrun.

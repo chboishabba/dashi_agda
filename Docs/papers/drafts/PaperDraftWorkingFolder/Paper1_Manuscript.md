@@ -1857,3 +1857,7 @@ Actual YM half-character rank and phase compute signed source-visible boundary c
 ## 8 December 2026 — portfolio pass 26
 
 The original YM block-face reference and relative seam chart extend fixed-block curvature charge to one-direction mixed plaquette labels, without suppressing genuine coarse holonomy. Common orthogonal quotient extension gives a constructive finite-field isotropic dimension bound under explicit slice width and work caps, not universal polynomial acquisition. Common physical realization, directed physical integration, real-coordinate native completion and terminal acceptance remain independent. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Exact finite quadratic acquisition now counts over independent equation space and reuses original affine sections and mixed-fibre fallback. The method is exponential in equation rank, not a universal polynomial algorithm. The original periodic mirror has a higher-order absolute cancellation bound for exact fixed temporal stencils, not a physical mass gap. The common-rate mixed interacting estimate, native real-coordinate completion and universal resource obligations remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
