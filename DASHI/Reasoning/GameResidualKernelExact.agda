@@ -1995,14 +1995,81 @@ goFirstRemovalFillsLiberty : ∀ {Point : Set} {Adj : Point → Point → Set}
   GoReach (goColourEdge Adj (λ x → before x ≡ owner)) root p →
   Adj p q → (before q ≡ emptyCell) ⊎ (before q ≡ invader) →
   after q ≡ invader
-goFirstRemovalFillsLiberty {placed = placed} {q = q} rule removed path edge occupancy
-  with goEmptyOrInvaderStep rule q occupancy
-... | inj₂ colour = colour
-... | inj₁ afterEmpty with onePlacement rule q
-...   | inj₁ eq = ⊥-elim (invaderNotEmpty rule
-      (trans (sym (goPlacedInvaderRetained rule q
-        (trans (cong placed eq) (hitPlaced rule)))) afterEmpty))
-...   | inj₂ same with occupancy
-...     | inj₂ colour = goPlacedInvaderRetained rule q (trans same colour)
-...     | inj₁ empty = ⊥-elim (removedNoLiberty rule
-          (goRemovedAlongOldPath rule removed path) edge (trans same empty))
+goFirstRemovalFillsLiberty {q = q} rule removed path edge (inj₂ colour) =
+  goInvaderBeforeRetained rule q colour
+goFirstRemovalFillsLiberty {placed = placed} {q = q} rule removed path edge (inj₁ empty)
+  with onePlacement rule q
+... | inj₁ eq = goPlacedInvaderRetained rule q (trans (cong placed eq) (hitPlaced rule))
+... | inj₂ same = ⊥-elim (removedNoLiberty rule
+  (goRemovedAlongOldPath rule removed path) edge (trans same empty))
+
+goOriginalLibertyAfterPrefix : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader initial final} →
+  GoPassDefenseRun Adj owner invader initial final →
+  (q : Point) → (initial q ≡ emptyCell) ⊎ (initial q ≡ invader) →
+  (final q ≡ emptyCell) ⊎ (final q ≡ invader)
+goOriginalLibertyAfterPrefix goDefenseDone q occupancy = occupancy
+goOriginalLibertyAfterPrefix (goDefensePass tail) q occupancy =
+  goOriginalLibertyAfterPrefix tail q occupancy
+goOriginalLibertyAfterPrefix (goDefenseAttack rule tail) q occupancy =
+  goOriginalLibertyAfterPrefix tail q (goEmptyOrInvaderStep rule q occupancy)
+
+goOriginalLibertyAtFirstRemoval : ∀ {Point : Set} {Adj : Point → Point → Set}
+  {owner invader initial before placed after hit root p q} →
+  GoPassDefenseRun Adj owner invader initial before →
+  (rule : GoAttackRule Adj owner invader before placed after hit) →
+  Removed rule root →
+  GoReach (goColourEdge Adj (λ x → before x ≡ owner)) root p →
+  Adj p q → initial q ≡ emptyCell → after q ≡ invader
+goOriginalLibertyAtFirstRemoval {q = q} prefix rule removed path edge empty =
+  goFirstRemovalFillsLiberty rule removed path edge
+    (goOriginalLibertyAfterPrefix prefix q (inj₁ empty))
+
+-- Enumerate the actual finite marked board, constructing the mask
+-- consumed by goCaptureRequiresLibertyBudget. No asserted cardinality
+-- or assumed aggregate deficit equality is needed.
+goMarkColour : GoColour → GoCell
+goMarkColour goBlack = blackCell
+goMarkColour goWhite = whiteCell
+
+goMarkCount : ∀ {Point : Set} → (Point → Bool) → List Point → Nat
+goMarkCount marked [] = 0
+goMarkCount marked (p ∷ ps) with marked p
+... | false = goMarkCount marked ps
+... | true = suc (goMarkCount marked ps)
+
+goMarkWanted : ∀ {Point : Set} → GoColour → (Point → Bool) →
+  List Point → List GoCell
+goMarkWanted c marked [] = []
+goMarkWanted c marked (p ∷ ps) with marked p
+... | false = emptyCell ∷ goMarkWanted c marked ps
+... | true = goMarkColour c ∷ goMarkWanted c marked ps
+
+goBuildCaptureMask : ∀ {Point : Set} (c : GoColour)
+  (marked : Point → Bool) (initial final : Point → GoCell)
+  (points : List Point) →
+  (∀ p → marked p ≡ true → initial p ≡ emptyCell) →
+  (∀ p → marked p ≡ true → final p ≡ goMarkColour c) →
+  GoLibertyMask c (goMarkCount marked points)
+    (goMarkWanted c marked points) (GL.map initial points) (GL.map final points)
+goBuildCaptureMask c marked initial final [] old new = goLibertyNil
+goBuildCaptureMask goBlack marked initial final (p ∷ ps) old new with marked p in eq
+... | false = goLibertySkip (initial p) (final p)
+  (goBuildCaptureMask goBlack marked initial final ps old new)
+... | true rewrite old p eq | new p eq =
+  goLibertyBlack refl (goBuildCaptureMask goBlack marked initial final ps old new)
+goBuildCaptureMask goWhite marked initial final (p ∷ ps) old new with marked p in eq
+... | false = goLibertySkip (initial p) (final p)
+  (goBuildCaptureMask goWhite marked initial final ps old new)
+... | true rewrite old p eq | new p eq =
+  goLibertyWhite refl (goBuildCaptureMask goWhite marked initial final ps old new)
+
+goMarkedCaptureBudget : ∀ {Point : Set} (c : GoColour)
+  (marked : Point → Bool) (initial final : Point → GoCell)
+  (points : List Point) {mover h} →
+  (∀ p → marked p ≡ true → initial p ≡ emptyCell) →
+  (∀ p → marked p ≡ true → final p ≡ goMarkColour c) →
+  GoAlternatingRun mover h (GL.map initial points) (GL.map final points) →
+  goMarkCount marked points ≤ goTurnBudget c mover h
+goMarkedCaptureBudget c marked initial final points old new run =
+  goCaptureRequiresLibertyBudget (goBuildCaptureMask c marked initial final points old new) run
