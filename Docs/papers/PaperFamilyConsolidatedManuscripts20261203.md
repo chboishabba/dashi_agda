@@ -160,3 +160,8 @@ Pass 42 reconciles YM P.408/optional isotropic purity/P.410 sufficient-route dis
 ## 8 December 2026 — portfolio pass 43: paired normalization and source acquisition
 
 Pass43 reconciles paired conditional relative normalization, ordered-root resolution barrier/fair acquisition, actual GRH far-left/far-region source transport, and coherent moment restriction/edits. Canonical Paper11 §126 stays on #1548. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md). No terminal promotion.
+
+
+## 8 December 2026 — GRH specialist follow-up to pass 45
+
+Integer-rounded Lemma28 and actual local Laurent producer #1559 [3ff4a98d](https://github.com/chboishabba/dashi_agda/commit/3ff4a98d23100f2d2793db1eb8b26dc2efdc9249) reconciled in Paper9 and portfolio roadmap. Integer cutoff only; kernel, actual origin/trivial multiplicities and complete contour/EP3 remain. Preserve independent CM and native endpoints. No other paper's terminal claims changed.
