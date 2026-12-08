@@ -148,4 +148,117 @@ theorem cumulative_closedCarrier {t U : ℝ} (ht : t≤U) :
   rw [he]
   exact closedCarrier_count χ hq hp t
 
+
+open Dashi.GRHEPShiftedWidthMassExact
+
+-- Exact same real-width cap and elementary antiderivative from the
+-- existing BMOR-free proof. pi is charged by the finite receiver,
+-- NOT also by the primitive below.
+def realWidthBudget (Q w : ℝ) :=
+    Q-Real.log (2*Real.pi)+Real.log (w+1.5)+2/(w-1/2)
+
+def realWidthIntegrand (Q w : ℝ) :=
+    (Q-Real.log (2*Real.pi)+Real.log w)/w+
+      1.5/w^2+2/(w*(w-1/2))
+
+def realWidthPrimitive (Q w : ℝ) :=
+    (Q-Real.log (2*Real.pi))*Real.log w+(Real.log w)^2/2-
+      1.5/w+4*Real.log (2-1/w)
+
+private theorem realWidthPrimitive_deriv (Q : ℝ) {w : ℝ} (hw : 1/2<w) :
+    HasDerivAt (realWidthPrimitive Q) (realWidthIntegrand Q w) w := by
+  have hw0 : 0<w := by linarith
+  have h2 : 0<2-1/w := by
+    have hi : 1/w<2 := (div_lt_iff₀ hw0).2 (by linarith)
+    linarith
+  have hlog := Real.hasDerivAt_log hw0.ne'
+  have hinv := (hasDerivAt_id w).inv hw0.ne'
+  have hA := hlog.const_mul (Q-Real.log (2*Real.pi))
+  have hB := (hlog.pow 2).div_const 2
+  have hC := hinv.const_mul (1.5:ℝ)
+  have hD := ((hinv.const_sub 2).log h2.ne').const_mul 4
+  have hd := ((hA.add hB).sub hC).add hD
+  convert hd using 1
+  · funext t
+    unfold realWidthPrimitive
+    ring
+  · unfold realWidthIntegrand
+    field_simp [hw0.ne',h2.ne',show w-1/2≠0 by linarith] <;> ring
+
+theorem realWidth_integrable (Q : ℝ) {B : ℝ} (hB : b≤B) :
+    IntegrableOn (realWidthIntegrand Q) (Icc b B) := by
+  have hb : 1/2<b := by norm_num [b]
+  have hw : ∀ w ∈ Icc b B, 0<w := fun w hw => by linarith [hw.1]
+  apply ContinuousOn.integrableOn_compact _ isCompact_Icc
+  unfold realWidthIntegrand
+  apply ContinuousOn.add
+  · apply ContinuousOn.add
+    · apply ContinuousOn.div
+      · apply continuousOn_const.add
+        exact continuousOn_id.log (fun w hw' => (hw w hw').ne')
+      · exact continuousOn_id
+      · exact fun w hw' => (hw w hw').ne'
+    · apply ContinuousOn.div continuousOn_const (continuousOn_id.pow 2)
+      intro w hw'
+      exact pow_ne_zero _ (hw w hw').ne'
+  · apply ContinuousOn.div continuousOn_const
+      (continuousOn_id.mul (continuousOn_id.sub continuousOn_const))
+    intro w hw'
+    exact mul_ne_zero (hw w hw').ne' (by linarith [hw'.1])
+
+theorem actual_width_integral_cap
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {w : ℝ} (hw : 1/2<w) :
+    widthMass χ hq hp w/w ≤ realWidthIntegrand (Real.log (q:ℝ)) w := by
+  have hw0 : 0<w := by linarith
+  have H := div_le_div_of_nonneg_right (widthMass_cap χ hq hp hGRH hw) hw0.le
+  have hl : Real.log (w+1.5)≤Real.log w+1.5/w := by
+    have HH := Real.log_one_add_le_self (x:=1.5/w) (by positivity)
+    rw [show w+1.5=w*(1+1.5/w) by field_simp [hw0.ne'] <;> ring,
+      Real.log_mul hw0.ne' (by positivity : 1+1.5/w≠0)]
+    linarith
+  have HH := div_le_div_of_nonneg_right hl hw0.le
+  unfold realWidthIntegrand
+  rw [add_div,add_div] at H
+  rw [add_div] at HH
+  have h1 : (1.5/w)/w=1.5/w^2 := by ring
+  have h2 : (2/(w-1/2))/w=2/(w*(w-1/2)) := by ring
+  rw [h1] at HH
+  rw [h2] at H
+  linarith
+
+theorem realWidth_integral_identity (Q : ℝ) {B : ℝ} (hB : b≤B) :
+    (∫ w in Icc b B, realWidthIntegrand Q w) =
+      realWidthPrimitive Q B-realWidthPrimitive Q b := by
+  rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hB]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro w hw
+    rw [Set.uIcc_of_le hB] at hw
+    exact realWidthPrimitive_deriv Q (by have hb : (1/2:ℝ)<b := by norm_num [b]; linarith [hw.1])
+  · rw [intervalIntegrable_iff_integrableOn_Icc_of_le hB]
+    exact realWidth_integrable Q hB
+
+-- Actual finite closed window: the old pointwise spectral and
+-- finite integration owners now consume their genuine producers.
+theorem actual_narrow_low_budget
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {B : ℝ} (hB : b≤B) :
+    (∑ r ∈ closedCarrier χ hq hp B, mult χ hq hp r*spectralWeight (y χ hq hp r)) ≤
+      0.402*realWidthBudget (Real.log (q:ℝ)) b+
+      (1/Real.pi)*(realWidthPrimitive (Real.log (q:ℝ)) B-
+        realWidthPrimitive (Real.log (q:ℝ)) b)+
+      (1/2)*realWidthBudget (Real.log (q:ℝ)) B := by
+  have hb : 1/2<b := by norm_num [b]
+  have hB' := hb.trans_le hB
+  have H := narrow_low_spectral_finite χ hq hp hGRH hB
+    (closedCarrier χ hq hp B)
+    (fun r hr => (mem_closedCarrier χ hq hp).mp hr)
+    (realWidth_integrable (Real.log (q:ℝ)) hB)
+    (fun w hw => actual_width_integral_cap χ hq hp hGRH (hb.trans_le hw.1))
+  rw [realWidth_integral_identity (Real.log (q:ℝ)) hB] at H
+  have h1 := widthMass_cap χ hq hp hGRH hb
+  have h2 := widthMass_cap χ hq hp hGRH hB'
+  unfold realWidthBudget
+  linarith
+
 end Dashi.GRHEPNarrowSpectralExact
