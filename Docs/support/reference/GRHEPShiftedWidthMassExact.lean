@@ -1,5 +1,6 @@
 import GRHEPVariableWidthMassExact
 import Zeta23.ThmE.FullLineChiProof
+import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
 
 /-! DASHI / Johl Brown. Shifted width of the original completed Dirichlet
 divisor. Reflection is at 1/2 ± w at the SAME height, not opposite
@@ -202,7 +203,7 @@ theorem mangoldt_norm_sharp {c : ℝ} (hc : 1<c) :
   have he := LSeries_convolution' hm hz
   rw [hconv,real_series_eq l c hl,real_series_eq f c hm,real_series_eq g c hz] at he
   have heR := congrArg Complex.re he
-  simp only [Complex.ofReal_mul,Complex.ofReal_re] at heR
+  simp only [← Complex.ofReal_mul,Complex.ofReal_re] at heR
   simp only [g,one_mul] at heR
   have hbound := zeta_log_tsum hc hs hls
   have hM : (∑' n : ℕ, ‖LSeries.term (fun k => (f k:ℂ)) (c:ℂ) n‖) =
@@ -228,5 +229,183 @@ theorem mangoldt_norm_sharp {c : ℝ} (hc : 1<c) :
 theorem logDeriv_sharp_right (hχ1 : χ≠1) {c : ℝ} (hc : 1<c) (t : ℝ) :
     ‖logDeriv χ.LFunction ((c:ℂ)+(t:ℂ)*I)‖ ≤ 1/(c-1) :=
   (logDeriv_le_mangoldt_norm χ hχ1 hc t).trans (mangoldt_norm_sharp hc)
+
+
+open Filter Topology MeasureTheory
+open scoped Interval
+
+private theorem real_shift_ne {z : ℂ} (hz : 0<z.re) {t : ℝ} (ht : 0≤t) :
+    (t:ℂ)+z ≠ 0 := by
+  intro h
+  have hr := congrArg Complex.re h
+  simp at hr
+  linarith
+
+-- The complex logarithm remains on its original right-half-plane
+-- branch. The finite cell has length one and the actual derivative 1/z.
+theorem digamma_cell_log {z : ℂ} (hz : 0<z.re) (j : ℕ) :
+    ‖1/((j:ℂ)+z) -
+      (Complex.log ((j:ℂ)+1+z)-Complex.log ((j:ℂ)+z))‖ ≤
+      1/((j:ℝ)+z.re)-1/((j:ℝ)+1+z.re) := by
+  let a : ℝ := j
+  let f : ℝ → ℂ := fun t => 1/((t:ℂ)+z)
+  let L : ℝ → ℂ := fun t => Complex.log ((t:ℂ)+z)
+  have ha : 0≤a := by dsimp [a]; positivity
+  have hab : a≤a+1 := by linarith
+  have hi : IntervalIntegrable f volume a (a+1) := by
+    apply ContinuousOn.intervalIntegrable
+    apply continuousOn_const.div
+      (Complex.continuous_ofReal.continuousOn.add continuousOn_const)
+    intro t ht
+    rw [Set.uIcc_of_le hab] at ht
+    exact real_shift_ne hz (ha.trans ht.1)
+  have hder : ∀ t ∈ Set.uIcc a (a+1), HasDerivAt L (f t) t := by
+    intro t ht
+    rw [Set.uIcc_of_le hab] at ht
+    have hsl : (t:ℂ)+z ∈ Complex.slitPlane := by
+      apply Complex.mem_slitPlane_iff.mpr
+      left
+      simp
+      linarith [ht.1]
+    have h := (Complex.hasDerivAt_ofReal t).add_const z
+    simpa [L,f] using h.clog_real hsl
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt hder hi
+  have hconst : IntervalIntegrable (fun _ : ℝ => f a) volume a (a+1) :=
+    intervalIntegrable_const
+  have hB : ‖∫ t in a..a+1, f a-f t‖ ≤
+      (1/(a+z.re)-1/(a+1+z.re))*|a+1-a| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro t ht
+    rw [Set.uIoc_of_le hab] at ht
+    exact reciprocal_cell_norm hz ha ht.1.le ht.2
+  rw [intervalIntegral.integral_sub hconst hi,he,
+    intervalIntegral.integral_const] at hB
+  have hunit : a+1-a=1 := by ring
+  rw [hunit,one_smul,abs_one,mul_one] at hB
+  simpa [a,f,L,Nat.cast_succ,add_assoc] using hB
+
+private theorem log_cells_telescope (z : ℂ) (N : ℕ) :
+    (∑ j ∈ Finset.range N,
+      (Complex.log ((j:ℂ)+1+z)-Complex.log ((j:ℂ)+z))) =
+      Complex.log ((N:ℂ)+z)-Complex.log z := by
+  induction N with
+  | zero => simp
+  | succ N ih => rw [Finset.sum_range_succ,ih,Nat.cast_succ]; ring
+
+theorem digamma_prefix_discrepancy {z : ℂ} (hz : 0<z.re) (N : ℕ) :
+    ‖(∑ j ∈ Finset.range N, 1/((j:ℂ)+z)) -
+      (Complex.log ((N:ℂ)+z)-Complex.log z)‖ ≤
+      1/z.re-1/((N:ℝ)+z.re) := by
+  have H := reciprocal_cell_sum hz
+    (fun j => 1/((j:ℂ)+z) -
+      (Complex.log ((j:ℂ)+1+z)-Complex.log ((j:ℂ)+z)))
+    N (digamma_cell_log hz)
+  rw [Finset.sum_sub_distrib,log_cells_telescope] at H
+  exact H
+
+-- The actual PNT+ harmonic/Dirichlet series, not an assumed limit
+-- supplied by a downstream receiver.
+theorem digamma_actual_prefix_limit {z : ℂ} (hz : 0<z.re) :
+    Tendsto (fun N : ℕ => (Real.log (N:ℝ):ℂ) -
+      ∑ j ∈ Finset.range N, 1/((j:ℂ)+z))
+      atTop (𝓝 (Complex.digamma z)) := by
+  have hp : ∀ n : ℕ, z ≠ -(n:ℂ) := by
+    intro n h
+    have hr := congrArg Complex.re h
+    simp at hr
+    linarith [Nat.cast_nonneg (α:=ℝ) n]
+  have hs := (Complex.hasSum_digamma hp).tendsto_sum_nat
+  have hhR := Real.tendsto_harmonic_sub_log.neg
+  have hh := (Complex.continuous_ofReal.tendsto _).comp hhR
+  have H := hs.add hh
+  convert H using 1
+  · funext N
+    rw [Finset.sum_sub_distrib]
+    simp only [one_div,Complex.sum_inv_natCast_add_one,Complex.ofReal_neg,
+      Complex.ofReal_sub]
+    push_cast
+    ring
+  · push_cast
+    ring
+
+private theorem log_shift_limit {z : ℂ} (hz : 0<z.re) :
+    Tendsto (fun N : ℕ => Complex.log ((N:ℂ)+z)-(Real.log (N:ℝ):ℂ))
+      atTop (𝓝 0) := by
+  have hiR : Tendsto (fun n : ℕ => (n:ℝ)⁻¹) atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+  have hi := (Complex.continuous_ofReal.tendsto 0).comp hiR
+  have h1 : Tendsto (fun n : ℕ => (1:ℂ)+z*((n:ℝ)⁻¹:ℝ)) atTop (𝓝 1) := by
+    simpa using tendsto_const_nhds.add (tendsto_const_nhds.mul hi)
+  have h2 := h1.clog (by simp : (1:ℂ) ∈ Complex.slitPlane)
+  rw [Complex.log_one] at h2
+  apply h2.congr'
+  filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
+  have hnR : 0<(n:ℝ) := by exact_mod_cast hn
+  have hnC : (n:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
+  have he : ((n:ℂ)+z) =
+      (n:ℂ)*((1:ℂ)+z*((n:ℝ)⁻¹:ℝ)) := by
+    push_cast
+    field_simp [hnC] <;> ring
+  have hne : (1:ℂ)+z*((n:ℝ)⁻¹:ℝ) ≠ 0 := by
+    intro h
+    rw [h,mul_zero] at he
+    exact real_shift_ne hz hnR.le (by simpa using he)
+  rw [he,← Complex.ofReal_natCast,Complex.log_ofReal_mul _ hnR _ hne]
+  ring
+
+theorem digamma_log_norm_sharp {z : ℂ} (hz : 0<z.re) :
+    ‖Complex.digamma z-Complex.log z‖ ≤ 1/z.re := by
+  have hlim := (digamma_actual_prefix_limit hz).add (log_shift_limit hz)
+  have hlim' := (hlim.sub tendsto_const_nhds :
+    Tendsto (fun N : ℕ => ((Real.log (N:ℝ):ℂ)-
+      ∑ j ∈ Finset.range N, 1/((j:ℂ)+z))+
+      (Complex.log ((N:ℂ)+z)-(Real.log (N:ℝ):ℂ))-Complex.log z)
+      atTop (𝓝 ((Complex.digamma z+0)-Complex.log z)))
+  simp only [add_zero] at hlim'
+  apply le_of_tendsto hlim'.norm
+  filter_upwards with N
+  have H := digamma_prefix_discrepancy hz N
+  rw [show ((Real.log (N:ℝ):ℂ)-∑ j ∈ Finset.range N, 1/((j:ℂ)+z))+
+      (Complex.log ((N:ℂ)+z)-(Real.log (N:ℝ):ℂ))-Complex.log z =
+      -((∑ j ∈ Finset.range N, 1/((j:ℂ)+z))-
+      (Complex.log ((N:ℂ)+z)-Complex.log z)) by ring,norm_neg]
+  exact H.trans (by have Hpos : 0≤1/((N:ℝ)+z.re) := by positivity
+                    linarith)
+
+-- The signed real specialization must NOT pay the complex error;
+-- the low-height conductor slope depends on this sharper bound.
+theorem digamma_real_re_sharp {a : ℝ} (ha : 0<a) :
+    (Complex.digamma (a:ℂ)).re ≤ Real.log a := by
+  have hlim := (digamma_actual_prefix_limit (z:=(a:ℂ)) (by simpa using ha)).add
+    (log_shift_limit (z:=(a:ℂ)) (by simpa using ha))
+  have hreal := (Complex.continuous_re.tendsto _).comp hlim
+  simp only [add_zero] at hreal
+  apply le_of_tendsto hreal
+  filter_upwards with N
+  have hstep : ∀ j : ℕ,
+      Real.log ((j:ℝ)+1+a)-Real.log ((j:ℝ)+a) ≤ 1/((j:ℝ)+a) := by
+    intro j
+    have hj : 0<(j:ℝ)+a := by positivity
+    have hk : 0<(j:ℝ)+1+a := by positivity
+    have H := Real.log_le_sub_one_of_pos (div_pos hk hj)
+    rw [Real.log_div hk.ne' hj.ne'] at H
+    have he : ((j:ℝ)+1+a)/((j:ℝ)+a)-1=1/((j:ℝ)+a) := by
+      field_simp [hj.ne'] <;> ring
+    rwa [he] at H
+  have htel : (∑ j ∈ Finset.range N,
+      (Real.log ((j:ℝ)+1+a)-Real.log ((j:ℝ)+a))) =
+      Real.log ((N:ℝ)+a)-Real.log a := by
+    induction N with
+    | zero => simp
+    | succ N ih => rw [Finset.sum_range_succ,ih,Nat.cast_succ]; ring
+  have H := Finset.sum_le_sum (fun j (_ : j ∈ Finset.range N) => hstep j)
+  rw [htel] at H
+  have hlog : Complex.log ((N:ℂ)+(a:ℂ)) = (Real.log ((N:ℝ)+a):ℂ) := by
+    rw [← Complex.ofReal_natCast,← Complex.ofReal_add,← Complex.ofReal_log (by positivity)]
+  have hsum : (∑ j ∈ Finset.range N, 1/((j:ℂ)+(a:ℂ))) =
+      ((∑ j ∈ Finset.range N, 1/((j:ℝ)+a)):ℂ) := by push_cast; rfl
+  rw [hlog,hsum]
+  simp only [Complex.add_re,Complex.sub_re,Complex.ofReal_re]
+  linarith
 
 end Dashi.GRHEPShiftedWidthMassExact
