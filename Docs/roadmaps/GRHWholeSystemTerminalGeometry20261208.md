@@ -937,3 +937,136 @@ left decay. Canonical b_a actual bound, Theorem29 scalar lowering,
 primitive estimate, existing narrow Lemma30 and principal
 conditional Schoenfeld into uniform EP3. Real cutoff and native
 wide/V3 independent. No unconditional RH/GRH or kernel claim.
+
+
+### 9 December — actual quantitative contour, global Theorem29 scalar, primitive integer composition
+
+Entry 16e7c97c. Original EP arXiv:2003.01925v4, PNT+ and
+zeta23 actual Dirichlet functions, Mathlib digamma/interval
+integration and original Lemma30 attribution retained.
+No new count authority or generic contour architecture.
+
+9eddc712 reciprocal_square_prefix and digamma_same_height_difference
+in existing GRHEPShiftedWidthMassExact: for B>0,
+sum_(j<N) 1/((j+.5)^2+B^2)<=1/B^2+pi/(2B)
+by right-cell integral and arctan primitive. For u,v real
+parts >=-.5, same imaginary part of absolute value B>0,
+|u-v|<=1.5, shift both once, subtract actual digamma prefix
+limits, use the product of denominators and recurrence.
+|psi(u)-psi(v)|/2<=3/(2B^2)+3pi/(8B).
+At B=|h|/2 this is 6/h^2+3pi/(4|h|).
+8f33291d actual_horizontal_logDeriv eliminates supplied arch
+cap from original F(s) on -1<=sigma<=3.
+far_log_ratio: log((r+2)/2)/r decreasing for r>0 by upper
+log tangent and lower log tangent at inner radius. Actual
+far_left Lemma26 divided by |s|, log arguments bounded by
+(|s|+2)/2, r>=d=T-1, gives pointwise exp(L sigma)*C/d
+with C=3log((T+1)/2)+Q+log pi+4.570+8/d.
+9033ebf8 actual_selected_horizontal_integral, normalized
+near+far per edge <= R exp(L c)/(2pi d L)+C exp(-L)/(2pi d L).
+Use open interior for pointwise far bound, original closed
+interval continuity, no false assumption at sigma=-1.
+actual_right_cutoff_difference actual two right vertical
+tails total length <=4, <=2exp(Lc)/(pi d(c-1)).
+61d6b948 scripts/check_grh_ep_horizontal_edges.py local timeout90
+PASS 1236: 340 actual digamma diagnostics,35 rational prefix,
+500 mixed exact algebra/floating log-ratio checks,288 actual
+mod3/mod5 far points,72 actual right-line points,1 SymPy sign
+identity. mpmath 40 dps; not directed analytic intervals.
+First test-only stronger rational lower pi=3 check failed;
+replaced by valid sharper lower 3.14159 and reran PASS.
+Target inequality was not contradicted by that first run.
+Executed bytes hash 51e0ead54f000385f07bf3f74f65b5ca51fd2b6d
+matched committed blob.
+
+d7366638 actual_closed_contour_budget consumes actual selected
+heights, finite horizontal integrals, actual ordered residual
+limit, right tails and omitted band on symmetric H=T+1.
+actual_integer_explicit_formula_budget adds rounded actual
+Perron at c=1+1/L and H. For integer x>=2, primitive q>1,
+T>=10 and GRH on chi, actual residual
+ |psi_half+b_a+(1-a)L+sum_closed m x^rho/rho-P_inf|
+ <= .8 sqrt(x)L +
+ [1.363 x L^2+12.294 xL+12.624 sqrt(x)L+.893 sqrt(x)+L+1]/H
+ +2 e x L/(pi d)+ e x R/(pi d L)+C/(pi d x L)
+ +sqrt(x)*(13/6)M/d,
+ R=2J(J+1)+1+6/d^2+3pi/(4d), M=log(qH)+.5,
+ J=(13/12)M. No supplied quantitative edge, selection, zero
+inventory or remainder assumption in statement.
+
+db74c6f9 originLaurentConstant_completed: exact same b_a
+from punctured Laurent regular part, completed derivative D,
+Gamma recurrence at even origin, continuous positive-real
+Gamma arguments, yields b_a=F(2)+a+D(0)-D(2).
+Original reflected_laurent_sq and completed_paired_actual
+at 0,2 give |D(0)-D(2)|<=2 M(0). Existing shiftedMass_cap at
+w=3/2,t=0 gives M(0)<=Q+3, since log3<=log(2pi).
+Thus actual_originLaurent_bound <=2Q+7+a. 6f235e95
+actual_odd_origin_eq and actual_odd_origin_bound identify
+literal F(0)=b_1 and |F(0)|<=2Q+8 at parity 1. Actual
+level-q primitive projection/parity/odd census consumer
+attachment remains; no fresh supplied arbitrary b.
+
+NEW GLOBAL SCALAR PROOF (166dcdfb ep29_scalar_global):
+integer stronger .8 central, stronger far no gamma terms,
+single reflected mass remove need for the earlier compact
+1324-cell comparison on this route. Retain old certificate.
+L>=log2, Q>=1, p=exp(.577L), T=p+8.509, H=p+9.509,
+d=p+7.509, E=exp(-L/2), f=p/H,g=p/d,V=log(Q+L).
+Taylor lower p>=1.491 => T>=10, d>=9. H<=8p<=exp(2.1)p,
+M<=M0=Q+.577L+2.6. e/pi<=.866, V>=.5 (exp(.5)<=1.65),
+A=6/d^2+3pi/(4d)<=1. f,g<=1. E L<=1 and
+E^2 L(L+1)<=2 from positive Taylor quadratic.
+exp(-2L)<=1/4, L exp(-2L)<=1/2; log pi<=1.2,
+far C<=Q+1.731L+13, normalized far <=Q+2.
+Normalized raw beyond .8 sqrt(x)L:
+ f*(1.363 L^3+12.294 L^2+12.624 E L^2+.893 E L+
+ E^2 L(L+1))+2(e/pi)g L^2+(e/pi)g R
+ +g E L(13/6)M+g exp(-2L)C/pi.
+Combine E terms: 12.624 L+.893+(13/6)M0 <=
+13.962 L+8.4V+1.255Q+8.510+Q. E L<=1 charges extra Q.
+Cancel common 1.363L^3 and target E terms.
+Remaining upper U=14.026L^2+.866[(169/72)M0^2+
+(13/6)M0+2]+2Q+4.
+Target lower D=14.712L^2+(2.382Q+17.323)L+
+2.064Q^2+22.7945Q+110.1765 by V>=.5.
+D-U exactly
+ (333254567/36000000000)L^2+(652871/18000000)LQ+
+ (912731333/90000000)L+(1127/36000)Q^2+
+ (375667/45000)Q+77242517/900000.
+All coefficients positive for L,Q>=0. Thus whole normalized
+original Theorem29 comparison follows, no compact splitting,
+no unproved numerical approximation. This uses new stronger
+budgets, not an assertion about the previous larger raw
+budget. 6 coefficients and 14 exact rational comparisons
+checked, 2240 independent numerical stress cases PASS,
+mpmath 50 dps, SymPy exact; script ae1b4042 and executed
+blob 29587f304b12d83397c0acb7bc1712ecd61ce216 matched.
+
+041781c6 actual_integer_theorem29 attaches this global source
+to actual raw contour. W=x/(p L)=x^.423/L, E sqrt(x)=1,
+x E^2=1, exp(-2L)=1/x^2, log(qH)=Q+log H.
+Conclusion residual <.8 sqrt(x)L+W ep29Target(L,Q),
+stronger than original 2.074 central allowance. Same file
+actual_trivial_series_small <=2/3, actual_primitive_integer_budget
+consumes existing actual_lemma30 on identical epCutoff
+exp(.577L)+9.509, canonical Laurent cap and half-jump:
+ |charPsi chi x| < .8 sqrt(x)L+W ep29Target(L,Q)
+ +sqrt(x) lemma30Target(L,Q)+(1.5-a)L+2Q+7+a+2/3.
+No supplied zero sum, Laurent, contour or primitive bound
+in statement beyond actual primitive GRH. This is a source
+candidate, not a kernel-accepted theorem or original uniform
+progression constant bound.
+
+Remaining exact terminal cut: kernel/API/tactic repair and
+acceptance for entire actual imported graph; primitive budget
+to original EP3 coefficients, actual level/conductor character
+averaging and parity projection of odd F(0) bound, prime-power
+and principal conditional Schoenfeld with small-x domain,
+literal real-cutoff transport and original EP1 Abel/li.
+No new mandatory Perron/contour/scalar-cell architecture.
+Independent native wide/V3 and same-real CM endpoints retained.
+Lean/Lake unavailable (command -v no result); no CI, merge,
+unconditional RH/GRH or production/security claim. All new
+Lean proofs unelaborated. New local regression controls total
+3496 (1236 edge checks plus 2260 scalar controls).
