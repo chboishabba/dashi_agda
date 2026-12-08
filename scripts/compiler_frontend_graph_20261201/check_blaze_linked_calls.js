@@ -22,13 +22,13 @@ assert.equal(profiles.length,1,"unknown exact linked fixture");const profile=pro
 const log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
 assert.equal(fs.readFileSync(path.join(capture,"exit-status"),"utf8").trim(),"0");
 const parsed=parse(log,source,{requireKeys:true,requireTables:true});
-const records=parsed.records.filter(x=>x.rung==="hf-u8").map(x=>({rung:x.rung,name:x.name,itemKey:x.itemKey,body:x.text.toString("utf8"),table:x.table.toString("utf8")}));
+const records=parsed.records.filter(x=>x.rung==="hf-u8").map(x=>({rung:x.rung,name:x.name,itemKey:x.itemKey,body:x.text.toString("utf8"),table:x.table.toString("utf8"),coordinates:x.coordinates.toString("utf8")}));
 const roots=records.filter(x=>x.name.split("::").at(-1)==="hf_linked");assert.equal(roots.length,1);
-const g=link(records,roots[0].itemKey);
+const g=link(records,roots[0].itemKey,{checkedLoans:!!profile.loan});
 for(const f of g.functions){const raw=parsed.records.find(x=>x.rung==="hf-u8"&&x.itemKey===f.key);Coordinates.crossCheck(Coordinates.parse(raw.coordinates.toString("utf8")),raw.text.toString("utf8"));}assert.equal(g.functions.length,profile.functions??3);
 assert.equal(g.rows.filter(x=>x.op==="call"||x.op==="callLocal").length,profile.sites??4);
 if(profile.owned){assert.equal(g.ownedMemory,1);assert.equal(g.mailbox,1);assert(g.rows.some(x=>x.op==="callLocal"));}
-if(profile.loan)assert(records.some(x=>x.itemKey===g.root&&/borrow mut /.test(x.body)));
+if(profile.loan){assert(records.some(x=>x.itemKey===g.root&&/borrow mut /.test(x.body)));assert(g.loanEvents.some(e=>e.kind==="issue")&&g.loanEvents.some(e=>e.kind==="write"));}
 assert.equal(g.args,profile.arity);
 if(profile.name!=="identity")assert(g.rows.some(r=>r.op==="branchZero"),"actual branch absent");
 fs.mkdirSync(out);fs.writeFileSync(path.join(out,"linked.json"),JSON.stringify(g,null,2)+"\n");
@@ -43,13 +43,16 @@ for(const input of inputs){
  const stem=input.join("-"),w=path.join(out,stem+".wire"),ck=path.join(out,stem+".ck");
  fs.writeFileSync(w,C.wire(g,input));
  const expected=C.evaluate(g,input,1000);assert.equal(expected.status,"halted");assert.equal(expected.registers[0],profile.want(input));
- invoke(["init","widecfg",ck,w]);const result=invoke(["resume","widecfg",ck,"1000"]),verified=invoke(["verify","widecfg",ck]);
+ invoke(["init","widecfg",ck,w,...(profile.loan?["epochs"]:[])]);
+ if(profile.loan)invoke(["resume","widecfg",ck,"12"]);
+ const result=invoke(["resume","widecfg",ck,"1000"]),verified=invoke(["verify","widecfg",ck]);
  for(const key of ["pc","registers","memory","effects","wraps","source_steps","status"])assert.deepEqual(result[key],expected[key]);
  assert.equal(result.fault,0);assert.deepEqual(result.stack,[]);assert(result.memory.slice(g.ownedMemory).every(x=>x===0),"ABI mailbox not cleared");
  if(profile.owned)assert.equal(result.memory[0],profile.loan?0:input[0],"caller region restored");assert.equal(result.microclock,verified.microclock);assert(BigInt(result.microclock)>0n);
  for(const key of ["pc","registers","memory","effects","wraps","source_steps","status","fault","stack"])assert.deepEqual(verified[key],result[key]);
  const point=invoke(["source-point","widecfg",ck,String(result.source_steps)]);assert.equal(point.status,"halted");assert.deepEqual(point.registers,result.registers);
+ if(profile.loan){assert.equal(result.current_generation,"0");assert.deepEqual(result.suspended_generations,[]);assert.equal(verified.next_generation,result.next_generation);const direct=ck+".direct";invoke(["init","widecfg",direct,w,"epochs"]);invoke(["resume","widecfg",direct,"1000"]);assert(fs.readFileSync(direct).equals(fs.readFileSync(ck)),"epoch restart mismatch");}
  checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock,wire_sha256:sha(fs.readFileSync(w)),checkpoint_sha256:sha(fs.readFileSync(ck))});
 }
-const receipt={schema:"hf-blaze-linked-calls-v1",profile:profile.name,fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,linked_sha256:sha(fs.readFileSync(path.join(out,"linked.json"))),body_records:g.functions.map(f=>{const raw=parsed.records.find(x=>x.itemKey===f.key&&x.rung==="hf-u8");return {key:f.key,kept_sha256:sha(raw.record),body_sha256:sha(raw.text),types_sha256:sha(raw.table),coordinates_sha256:sha(raw.coordinates)}}),checks,calls,accepted:true};
+const receipt={schema:"hf-blaze-linked-calls-v1",profile:profile.name,checked_loans:!!profile.loan,fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,linked_sha256:sha(fs.readFileSync(path.join(out,"linked.json"))),body_records:g.functions.map(f=>{const raw=parsed.records.find(x=>x.itemKey===f.key&&x.rung==="hf-u8");return {key:f.key,kept_sha256:sha(raw.record),body_sha256:sha(raw.text),types_sha256:sha(raw.table),coordinates_sha256:sha(raw.coordinates)}}),checks,calls,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
