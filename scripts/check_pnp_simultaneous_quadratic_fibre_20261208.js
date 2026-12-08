@@ -3,10 +3,10 @@
 function quadraticAcquire(n,input,caps={},deps=null){
  const mod=x=>(x%3+3)%3,stop={},ck=(b,s)=>{if(!b)throw Error(s)},limit=caps.work??5e7,mem=caps.cells??5e6,cap=caps.coarse??6;
  ck([n,limit,mem,cap].every(Number.isSafeInteger)&&n>=0&&Number.isSafeInteger(n*n)&&limit>=0&&mem>=0&&cap>=0&&cap<=12,"limits");
- let work=0,cells=0,radical=0,fibre=0,coarse=0,trials=0,signedRows=0,signedTrials=0,refusedFibres=0,unarySolved=0;
+ let work=0,cells=0,radical=0,fibre=0,coarse=0,trials=0,signedRows=0,signedTrials=0,refusedFibres=0,unarySolved=0,isotropicProbes=0,isotropicExtensions=0;
  const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>limit-work)throw stop;work+=k};
  const reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>mem-cells)throw stop;cells+=k};
- const done=(status,extra={})=>({status,work,cells,radical,fibre,coarse,trials,signedRows,signedTrials,refusedFibres,unarySolved,...extra});
+ const done=(status,extra={})=>({status,work,cells,radical,fibre,coarse,trials,signedRows,signedTrials,refusedFibres,unarySolved,isotropicProbes,isotropicExtensions,...extra});
  const vec=()=>{reserve(n);return Array(n).fill(0)};
  const axis=i=>{const v=vec();v[i]=1;return v};
  const dot=(x,y)=>{pay(1+x.size);let a=0;for(const [i,b] of x)a=mod(a+b*y[i]);return a};
@@ -63,6 +63,30 @@ function quadraticAcquire(n,input,caps={},deps=null){
    const v=typeof v0==="number"?axis(v0):v0.map(mod);let ok=true;
    for(const f of hard){if(ev(f,v,true)!==0){ok=false;break}const b=polar(f,v);if(b.size)for(const k of K){if(dot(b,k)!==0){ok=false;break}}if(!ok)break}
    if(ok&&P.insert(v)===1)K.push(v);
+  }
+  // Optional common orthogonal quotient extension on the actual hard
+  // quadratic rows. The concurrent soft signed-square receiver is retained.
+  const width=caps.isotropicSearch??0;
+  ck(Number.isSafeInteger(width)&&width>=0&&width<=10,"isotropic search width");
+  if(width){
+   const active=hard.filter(f=>f.q.length);pay(1+hard.length);
+   while(K.length<n){
+    const A=echelon(n),J=echelon(n);for(const v of K){ck(J.insert(v)===1,"existing fibre basis");
+     for(const f of active){const row=vec();for(const [i,a] of polar(f,v))row[i]=a;A.insert(row)}}
+    const W=[];for(let i=0;i<n&&W.length<width;i++)if(!A.P[i]){
+     const v=A.section(axis(i));if(J.insert(v)===1)W.push(v)}
+    if(!W.length)break;
+    let found=null;
+    for(let t=1;t<3**W.length;t++){
+     pay(1);let z=t;while(z%3===0){pay(1);z=Math.floor(z/3)}if(z%3===2)continue;
+     const v=vec();z=t;
+     for(const w of W){const a=z%3;z=Math.floor(z/3);pay(1+n);for(let j=0;j<n;j++)v[j]=mod(v[j]+a*w[j])}
+     isotropicProbes++;if(active.every(f=>ev(f,v,true)===0)){found=v;break}
+    }
+    if(!found)break; // bounded slice refusal is not maximality
+    for(const f of active){const b=polar(f,found);ck(K.every(k=>dot(b,k)===0),"extension orthogonality")}
+    ck(P.insert(found)===1,"independent extension");K.push(found);isotropicExtensions++;
+   }
   }
   fibre=K.length;
   // Complete to a basis, then certify every common fibre pair explicitly.
