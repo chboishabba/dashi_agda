@@ -74,17 +74,17 @@ def br(a,b):
 def bch(a,b):
     h=br(a,b);return ma(ma(ma(a,b),h),mm(ma(br(a,h),mm(br(b,h),lambda x:-x)),lambda x:x/3))
 def shift(a,sh,mom):
-    return {k:mul(v,mp(phase(sh,*mom[k]),lambda x:t.as_tensor(x)),lambda x,y:x*y[...,None]) for k,v in a.items()}
+    return {k:mul(v,mp(phase(sh,*mom[k]),lambda x:t.as_tensor(x)),lambda x,y:x*y.reshape(y.shape+(1,)*(x.ndim-y.ndim))) for k,v in a.items()}
 def lift(l,v,q,mom):
     ch=l.ch
-    x=mm(v,lambda a:t.zeros((ch.E+1,3),dtype=t.complex128).index_copy(0,t.as_tensor(ch.free),a.reshape(-1,3).to(t.complex128)))
+    x=mm(v,lambda a:t.zeros((ch.E+1,)+a.shape[1:],dtype=t.complex128).index_copy(0,t.as_tensor(ch.free),a.to(t.complex128)))
     lx=bch(mm(x,lambda a:a[ch.l1]),mm(x,lambda a:a[ch.l2]));r=shift(mm(x,lambda a:a[ch.r]),l.rshift,mom)
-    qq=mm(q,lambda a:-a.reshape(ch.C,1,3));u={}
+    qq=mm(q,lambda a:-a[:,None,...]);u={}
     for degree in (1,2,3):
         res=bch(bch(bch(lx,mm(u,lambda a:a[:,None,:])),r),qq)
         for k,vv in res.items():
             if k.bit_count()==degree:u[k]=mp(vv,lambda a:-a.mean(1))
-    return bch(mm(x,lambda a:a[:ch.E]),mm(u,lambda a:t.cat((a,t.zeros((1,3),dtype=t.complex128)),0)[ch.cross]))
+    return bch(mm(x,lambda a:a[:ch.E]),mm(u,lambda a:t.cat((a,t.zeros((1,)+a.shape[1:],dtype=t.complex128)),0)[ch.cross]))
 def action(lifts,angles,q,rel,w):
     target=(1<<len(angles))-1
     mom={k:tuple(sum((angles[i][j] for i in range(len(angles)) if k>>i&1),np.zeros(4)) for j in (0,1)) for k in range(1,target+1)}
@@ -101,7 +101,7 @@ def action(lifts,angles,q,rel,w):
         f1={k:v for k,v in f.items() if k.bit_count()==1}
         for i in range(1,target):
             if i.bit_count()==2:r=add(r,mp(mul(dotmask(f1,f1,i),dotmask(f1,f1,target^i)),lambda a:-a/24))
-    return mp(mul(r,{Z:t.ones(len(w)),(0,1):t.as_tensor(w)}),lambda a:a.sum())
+    return mp(mul(r,{Z:t.ones(len(w)),(0,1):t.as_tensor(w)},lambda x,y:x*y.reshape(y.shape+(1,)*(x.ndim-y.ndim))),lambda a:a.sum())
 
 def block(lifts,k,s,w,stationary,polarization,quartic=False,colour=0,ks=None,probes=None):
     n=sum(l.ch.n for l in lifts);zero=np.zeros(4);ks=zero if ks is None else ks
@@ -135,6 +135,28 @@ def block(lifts,k,s,w,stationary,polarization,quartic=False,colour=0,ks=None,pro
         v=vals[a];out[a]=(hess(v.real)+1j*hess(v.imag))/(2 if quartic else 1)
     return out
 
+def trace_quartic(lifts,k,s,w,stationary,polarization,G,O,On,colour,batch=4):
+    """Contract the actual quartic vertex directly; no dense Hessian or AD.
+    G is the covariance in the selected probe coordinates. x=O G e_j,
+    y=On e_j; both include their momentum/source jets. Each batch sums j.
+    """
+    xp=mat(O,G);n=G[Z].shape[0];zero=np.zeros(4);e=t.eye(3,dtype=t.complex128);out={}
+    angles=[(zero,s),(zero,-s),(k,zero),(-k,zero)]
+    with t.no_grad():
+        for start in range(0,n,batch):
+            end=min(start+batch,n);b=end-start
+            q0=t.zeros((4,b,3),dtype=t.complex128);q0[polarization,:,2]=1
+            q={1:c(q0),2:c(q0.conj())};rel=[];off=0
+            for l in lifts:
+                m=l.ch.n
+                v=mp(stationary,lambda a:t.as_tensor(a[off:off+m,None,:]).expand(-1,b,-1))
+                xx=mp(xp,lambda a:t.as_tensor(a[off:off+m,start:end,None])*e[colour])
+                yy=mp(On,lambda a:t.as_tensor(a[off:off+m,start:end,None])*e[colour])
+                rel.append({1:v,2:mp(v,t.conj),4:xx,8:yy});off+=m
+            vals=mp(action(lifts,angles,q,rel,w),lambda a:a.real.item()/2)
+            out=add(out,vals)
+    return out
+
 def inner(a,b):return mul(mp(a,np.conj),b,lambda x,y:np.sum(x*y))
 def bubble(HL,HR,B):
     gl=np.linalg.inv(HL[Z]);gr=np.linalg.inv(HR[Z]);x={Z:gl@B[Z]@gr}
@@ -163,6 +185,10 @@ def evaluate(lifts,k,mu,nu,w):
     HL,_=joint(lifts,k,zero,w);HR,_=joint(lifts,k,-s,w)
     B=block(lifts,k,s,w,v,nu);R=block(lifts,k,s,w,v,nu,True,0);S=block(lifts,k,s,w,v,nu,True,2)
     G=inv(HL);td=mp(mat(G,add(mp(R,lambda a:2*a),S)),lambda a:.5*np.trace(a).real)
+    if len(lifts)==1:
+        I=c(np.eye(HL[Z].shape[0],dtype=complex));direct=add(trace_quartic(lifts,k,s,w,v,nu,G,I,I,0),mp(trace_quartic(lifts,k,s,w,v,nu,G,I,I,2),lambda a:.5*a))
+        assert max(abs(td[a]-direct.get(a,0.)) for a in IDX)<1e-8
+        print('direct quartic contraction comparator PASS',flush=True)
     bb,err=bubble(HL,HR,B);hh=haar(lifts,s,v)
     total=add(add(td,mp(bb,lambda a:-.5*a)),hh)
     return total,td,bb,hh,err
@@ -201,11 +227,9 @@ def adjacent(lifts,k,mu,nu,w,part='all'):
     _,_,_,On,_=shear(lifts,-k,zero,w);_,_,_,Onr,_=shear(lifts,-k,s,w)
     out={};errs=[]
     if part in ('all','tadpole','tadpole0'):
-        R=block(lifts,k,s,w,v,nu,True,0,probes=(O,On))
-        out['tadpole0']=mp(mat(inv(Ho),R),lambda a:np.trace(a).real)
+        out['tadpole0']=trace_quartic(lifts,k,s,w,v,nu,inv(Ho),O,On,0)
     if part in ('all','tadpole','tadpole2'):
-        S=block(lifts,k,s,w,v,nu,True,2,probes=(O,On))
-        out['tadpole2']=mp(mat(inv(Ho),S),lambda a:.5*np.trace(a).real)
+        out['tadpole2']=mp(trace_quartic(lifts,k,s,w,v,nu,inv(Ho),O,On,2),lambda a:.5*a)
         out['haar']=haar(lifts,s,v,outer_only=True)
     if part in ('all','same'):
         B=block(lifts,k,s,w,v,nu,probes=(Or,On));bb,err=bubble(Ho,Hor,B);out['same']=mp(bb,lambda a:-.5*a);errs.append(err)
