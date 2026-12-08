@@ -56,3 +56,30 @@ kineticDimension : Dim.dimensionless Dim.⊗ᴰ TextileDim.tensionDimension ≡ 
 kineticDimension = Slip.kineticFrictionDimensionallyTyped
 bendingDimension : TextileDim.bendingRigidityDimension Dim.⊗ᴰ TextileDim.curvatureDimension ≡ Bend.momentDimension
 bendingDimension = Bend.bendingLawDimensionallyTyped
+
+
+-- Nonnegative coordinate displacement numerators with a common scale.
+-- The Euclidean squared radius of a 3D coordinate box is at most 3*r².
+boxSquaredRadius : (x y z r : Nat) →
+  x ≤ r → y ≤ r → z ≤ r →
+  x * x + (y * y + z * z) ≤ r * r + (r * r + r * r)
+boxSquaredRadius x y z r px py pz =
+  +-mono-≤ (*-mono-≤ px px)
+    (+-mono-≤ (*-mono-≤ py py) (*-mono-≤ pz pz))
+
+-- Exact additive radius budget after the metric triangle inequality.
+-- D is the centre distance; e encloses both initial radii and both
+-- maximum corner movements. The numerical producer must establish
+-- D ≤ e + actual, not merely disjoint bounding boxes at time zero.
+cancelTrustPrefix : (e : Nat) {a b : Nat} → e + a ≤ e + b → a ≤ b
+cancelTrustPrefix zero p = p
+cancelTrustPrefix (suc e) (s≤s p) = cancelTrustPrefix e p
+
+trustGap : (e d D actual : Nat) →
+  e + d ≤ D → D ≤ e + actual → d ≤ actual
+trustGap e d D actual p q = cancelTrustPrefix e (≤-trans p q)
+
+-- Reusing the bound for every point of a segment requires the corner
+-- displacement budget to hold throughout; the existing sweptGap
+-- supplies the retained-axis endpoint-to-segment transport.
+-- No claim of exact predicates for the floating KD-tree implementation.
