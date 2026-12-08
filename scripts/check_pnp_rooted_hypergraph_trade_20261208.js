@@ -165,7 +165,17 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  // Canonical residual atoms: exact zero, exact one, or at least one.
  // Equal suffix predicates are interned before states are materialized.
  const order=[];for(let v=1;v<=n;v++){B.pay();if(fixed[v]<0)order.push(v)}
- const q=order.length,C=scopes.concat(cross),atoms=[null],intern=new Map(),rank=new Int32Array(n+1),starts=new Int32Array(q),ends=new Int32Array(q);
+ const q=order.length,C=scopes.concat(cross);
+ if(opts.quotientComponents){
+  // Actual source components, no fixture-provided reordering.
+  const parent=Array.from({length:n+1},(_,i)=>i),size=Array(n+1).fill(1);
+  B.pay(2*(n+1));
+  function root(v){while(parent[v]!==v){B.pay();v=parent[v]}B.pay();return v}
+  for(let c of C)for(let l of c){let a=root(Math.abs(c[0])),b=root(Math.abs(l));if(a===b)continue;if(size[a]<size[b])[a,b]=[b,a];parent[b]=a;size[a]+=size[b];B.pay(2)}
+  const groups=new Map();for(let v of order){let p=root(v);if(!groups.has(p))groups.set(p,[]);groups.get(p).push(v)}
+  order.splice(0,order.length,...[...groups.values()].flat());stats.quotientComponents=groups.size
+ }
+ const atoms=[null],intern=new Map(),rank=new Int32Array(n+1),starts=new Int32Array(q),ends=new Int32Array(q);
  B.pay(1+n+3*q);for(let i=0;i<q;i++)rank[order[i]]=i;
  function atom(rule,L){
   B.pay(1+L.length*(1+Math.ceil(Math.log2(n+2)/32)));
@@ -179,7 +189,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  }
  let roots=[];
  for(let j=0;j<C.length;j++){
-  let L=C[j].slice().sort((a,b)=>{B.pay();return Math.abs(a)-Math.abs(b)});B.pay(1+L.length);
+  let L=C[j].slice().sort((a,b)=>{B.pay();return rank[Math.abs(a)]-rank[Math.abs(b)]});B.pay(1+L.length);
   if(!L.length)return {reason:"quotient empty source factor"};
   if(L.some(l=>fixed[Math.abs(l)]>=0))throw Error("unrestricted factor");
   starts[rank[Math.abs(L[0])]]++;ends[rank[Math.abs(L[L.length-1])]]++;
@@ -187,7 +197,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  }
  roots=canonical(roots);
  function step(id,v,b){
-  B.pay();const a=atoms[id],l=a.L[0];if(Math.abs(l)!==v){if(Math.abs(l)<v)throw Error("late atom");return id}
+  B.pay();const a=atoms[id],l=a.L[0];if(Math.abs(l)!==v){if(rank[Math.abs(l)]<rank[v])throw Error("late atom");return id}
   let t=a.next[b];if(t!==null)return t;
   const hit=Number(l>0)===b;
   if(a.rule===0&&hit)t=-1;else if(a.rule===2&&hit)t=0;else t=atom(a.rule===1&&hit?0:a.rule,a.L.slice(1));
@@ -217,10 +227,11 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  if(layer.some(a=>a.ids.length))throw Error("unclosed frontier");
  for(let a of layer){B.pay();a.code=1}
  if(q)stats.quotientLayers[q-1].semantic=1;stats.quotientSemanticMax=1;
+ const reduced=Array.from({length:q},()=>[null]);B.pay(q);
  for(let i=q-1;i>=0;i--){
   const M=new Map(),A=layers[i],N=layers[i+1];let dead=0;
   for(let a of A){B.pay(4);let x=a.edges[0]<0?0:N[a.edges[0]].code,y=a.edges[1]<0?0:N[a.edges[1]].code;
-   if(!x&&!y){a.code=0;dead++;continue}let key=x+","+y;if(!M.has(key))M.set(key,M.size+1);a.code=M.get(key)}
+   if(!x&&!y){a.code=0;dead++;continue}let key=x+","+y;if(!M.has(key)){M.set(key,M.size+1);reduced[i].push([x,y]);B.pay(2)}a.code=M.get(key)}
   let size=M.size+Number(dead>0);stats.quotientSemanticMax=Math.max(stats.quotientSemanticMax,size);if(i)stats.quotientLayers[i-1].semantic=size
  }
  // Independent truth-table audit on small admitted suffixes, not used
@@ -241,7 +252,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  stats.quotientAtoms=atoms.length-1;
  if(!layers[0][0].code)return {reason:"quotient empty language"};
  const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++)if(fixed[v]>=0)y[v]=fixed[v];
- let j=0;for(let i=0;i<q;i++){B.pay(4);let a=layers[i][j],N=layers[i+1],lo=a.edges[0],hi=a.edges[1],b=lo>=0&&N[lo].code?0:1;j=b?hi:lo;if(j<0||!N[j].code)throw Error("quotient reopen");y[order[i]]=b}
+ let code=layers[0][0].code;for(let i=0;i<q;i++){B.pay(4);const edge=reduced[i][code];if(!edge)throw Error("quotient missing class");const b=edge[0]?0:1;code=edge[b];if(!code)throw Error("quotient reopen");y[order[i]]=b}
  return {y}
 }
 
@@ -258,13 +269,15 @@ function quotientCampaign(K){
   let a=hub(k),r=run(a);ck(r.status==="WITNESS","hub "+k+" "+r.reason+" "+r.totalWork);
   let prior=run(a,{quotient:false,chart:true,chartCross:true,separator:true,separatorLift:true});
   rows.push({kind:"hub",k,n:a.n,u:a.u,result:r,prior:{status:prior.status,reason:prior.reason,work:prior.totalWork,width:prior.stats?.separatorWidth}});
-  if(k===2){let c=truth(a);ck(c===2,"hub truth");small.push({kind:"hub",k,count:c})}
+  if(k===2){let c=truth(a);ck(c===2&&BigInt(r.stats.quotientLayers.at(-1).prefixes)===BigInt(c),"hub truth");small.push({kind:"hub",k,count:c})}
   if(k===96){let tight=run(a,{},30000000);controls.push({kind:"tight-budget",k,result:tight})}
  }
  for(let k of [2,4,6,8,10,12]){
   let a=split(k,false),r=run(a,{quotientStates:1024}),b=split(k,true),s=run(b,{quotientStates:1024});
   ck(s.status==="WITNESS","interleaved");if(k<=10){ck(r.status==="WITNESS","split positive "+k+" "+r.reason);let cut=r.stats.quotientLayers[2*k-1];ck(cut.states===2**k&&cut.semantic===2**k,"injective semantic cut "+JSON.stringify(cut))}else ck(r.status==="UNKNOWN"&&r.reason==="quotient state cap","split cap");
-  controls.push({kind:"split-order",k,n:a.n,result:r,interleaved:s});
+  let discovered=run(a,{quotientStates:1024,quotientComponents:true});
+  ck(discovered.status==="WITNESS"&&discovered.stats.quotientMaxStates===2,"source component order");
+  controls.push({kind:"split-order",k,n:a.n,result:r,interleaved:s,discovered});
   if(k===2){let c=truth(a);ck(c===4,"split count");small.push({kind:"split",k,count:c})}
  }
  for(let k of [2,3,4,6,8,10])for(let t=0;t<4;t++){
@@ -273,8 +286,25 @@ function quotientCampaign(K){
   while(T.length<4*k){let C=new Set();while(C.size<3)C.add(rnd(3*k));add([...C])}
   for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
   let a=lift(3*k,T),r=run(a,{quotientStates:2048}),count=null;
-  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");small.push({kind:"random",k,t,count})}
+  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");if(count)ck(BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(count),"small exact count");small.push({kind:"random",k,t,count})}
   rows.push({kind:"random-x3c",k,t,n:a.n,u:a.u,count,planted:t%2===0,result:r})
+ }
+ // Inconsistent original X3C with every element occurring multiple times.
+ // All triples contain element zero, so no exact cover of six elements.
+ let unsat=lift(6,[[0,1,2],[0,1,3],[0,2,4],[0,3,5],[0,4,5]]),un=run(unsat),uc=truth(unsat);
+ ck(uc===0&&un.status==="UNKNOWN","uninhabited original exact cover");
+ small.push({kind:"uninhabited-x3c",count:uc,result:un});
+ // Growing connected planted 3-partite matching source, random triple order.
+ // A retained plant only qualifies inhabitation, never enters receiver.
+ for(let k of [8,12,16,24,32])for(let t=0;t<2;t++){
+  let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};
+  for(let i=0;i<k;i++)add([i,k+i,2*k+i]);
+  while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);
+  let plant=T.slice(0,k).map(c=>c.join(","));for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+  let a=lift(3*k,T),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);
+  ck(K.valid(a.F,x),"dense exact cover plant");
+  let result=run(a,{quotientStates:2048});
+  rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result})
  }
  function originalLift(n,F){let B=new K.Work(cap),Q=K.oneDefectLift(n,F,B);return {n:Q.N,F:Q.G,liftWork:cap-B.left}}
  for(let n=3;n<=6;n++)for(let t=0;t<10;t++){
