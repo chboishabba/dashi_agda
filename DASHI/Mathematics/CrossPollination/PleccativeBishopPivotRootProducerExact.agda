@@ -3,7 +3,7 @@ module DASHI.Mathematics.CrossPollination.PleccativeBishopPivotRootProducerExact
 -- JMD/DASHI. Actual rational approximation sequence for a nonnegative
 -- Bishop pivot, using the original Nat floor-square-root producer.
 -- Actual finite regularity proof written against pinned vendor Real.mkℝ.
--- Semantic square elaboration remains separate; no root axiom.
+-- Semantic square and atlas record construction written below; no root axiom.
 
 open import Agda.Builtin.Nat using (Nat; zero; suc) renaming (_*_ to _*N_; _+_ to _+N_)
 open import Agda.Builtin.Equality using (_≡_; refl)
@@ -335,7 +335,7 @@ sampleFloorUpper d (suc p) = floorUpper (raw d p) (mesh p)
 sampleNonnegative : ∀ d → R.NonNegative d → (p : Nat) → .{{_ : NonZero p}} →
   Q.- (delta p * delta p) ≤ sample d p
 sampleNonnegative d (R.nonNeg* proof) (suc p) =
-  QP.≤-respˡ-≃ (QP.neg-cong (QP.≃-sym (reciprocalSquare (mesh p))))
+  QP.≤-respˡ-≃ (QP.-‿cong (QP.≃-sym (reciprocalSquare (mesh p))))
     (proof (mesh p *N mesh p) {λ ()})
 
 clippingError : ∀ a e → 0ℚᵘ ≤ e → Q.- e ≤ a → clip a ≤ a + e
@@ -513,3 +513,17 @@ positiveRoot d pivot nn = record
   ; positive = regularRootPositive d pivot
   ; square = rootSquare d nn
   }
+
+
+quarterNonnegative : R._≤_ R.0ℝ quarter
+quarterNonnegative = RP.p≤q⇒p⋆≤q⋆ 0ℚᵘ quarterQ (Q.*≤* (+≤+ z≤n))
+
+admittedRoot : ∀ d → R._≤_ quarter d → Atlas.PositiveRoot d
+admittedRoot d p = positiveRoot d p
+  (RP.0≤x⇒nonNegx (RP.≤-trans quarterNonnegative p))
+
+northAdmitted : ∀ p → R._≤_ quarter (Atlas.d p) → Atlas.PositiveRoot (Atlas.d p)
+northAdmitted p q = admittedRoot (Atlas.d p) q
+
+southAdmitted : ∀ p → R._≤_ quarter (Atlas.e p) → Atlas.PositiveRoot (Atlas.e p)
+southAdmitted p q = admittedRoot (Atlas.e p) q
