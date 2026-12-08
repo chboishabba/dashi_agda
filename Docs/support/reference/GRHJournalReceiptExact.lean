@@ -66,7 +66,7 @@ theorem exhausted_ep_consistency {q a lo cur hi c k : ℕ}
     (hq : 3 ≤ q) (hlo : q ≤ lo) (hhi : lo ≤ hi)
     (ha : a.Coprime q) (hs : EPSource li)
     (hm : main ≤ li hi/(q.totient:ℝ)-li lo/(q.totient:ℝ))
-    (hel : epError q lo ≤ elo) (heh : epError q hi ≤ ehi)
+    (hel : Dashi.GRHEPIntervalAcquisitionExact.epError q lo ≤ elo) (heh : Dashi.GRHEPIntervalAcquisitionExact.epError q hi ≤ ehi)
     (hk : (k:ℝ)-1 ≤ main-elo-ehi)
     (hprefix : Prefix q a lo cur c) (hcur : cur ≤ hi)
     (htail : NoHit q a cur hi) : k ≤ c := by
