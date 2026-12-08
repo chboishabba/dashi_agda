@@ -1,0 +1,101 @@
+module DASHI.Cognition.Teleodynamics.E8BishopHigherRootPhaseExact where
+
+-- JMD/DASHI: actual original Machin exponential tower, not a new
+-- primitive-root parameter. Classical roots of unity retain attribution.
+-- Source-written, kernel acceptance pending.
+open import Agda.Builtin.Nat using (Nat; zero; suc; _*_)
+open import Data.Integer.Base using (+_)
+open import Data.Rational.Unnormalised using (0ℚᵘ; 1ℚᵘ; _/_)
+import Data.Rational.Unnormalised.Properties as QP
+open import Relation.Nullary.Decidable.Core using (toWitness)
+open import Data.Empty using (⊥)
+import Real as R
+import RealProperties as RP
+import DASHI.Analysis.BishopSetoidComplexExact as C
+import DASHI.Analysis.BishopRationalPolynomialEvaluationExact as A
+import DASHI.Analysis.BishopMachinPrimitiveThirtyPhaseExact as Thirty
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact as Selected
+import DASHI.Analysis.BishopMachinTwoPiPeriodFromImaginaryProductExact as Period
+import DASHI.Cognition.Teleodynamics.E8BishopSpectralPhaseExact as S
+import DASHI.Cognition.Teleodynamics.E8BishopSelectedSpectralWeldExact as W
+import DASHI.Biology.Physical.C3CubeCyclotomicFourierExact as F
+import DASHI.Physics.YangMills.YangMillsSubmissionBishopCutsetExact as Round11
+open C using (_≈C_; _*C_; powC; ≈C-refl; ≈C-sym; ≈C-trans; mulCongruent)
+
+pow3 : Nat → Nat
+pow3 zero = 1
+pow3 (suc n) = pow3 n * 3
+
+angle : Nat → R.ℝ
+angle zero = Period.twoMachinPi
+angle (suc n) = R._*_ (R._⋆ (+ 1 / 3)) (angle n)
+
+angleTriple : ∀ n → R._≃_ (R._+_ (angle (suc n)) (R._+_ (angle (suc n)) (angle (suc n)))) (angle n)
+angleTriple n =
+  let open RP.ℝ-Solver in
+  solve 1 (λ a → (Κ (+ 1 / 3) ⊗ a) ⊕ ((Κ (+ 1 / 3) ⊗ a) ⊕ (Κ (+ 1 / 3) ⊗ a)) ⊜ a)
+    RP.≃-refl (angle n)
+
+angleOne : R._≃_ (angle 1) (Selected.angle (+ 2 / 3))
+angleOne =
+  let open RP.ℝ-Solver in
+  solve 1 (λ p → Κ (+ 1 / 3) ⊗ (p ⊕ p) ⊜ Κ (+ 2 / 3) ⊗ p)
+    RP.≃-refl Selected.pi
+
+module Actual (inputs : Round11.BishopCutset) where
+  module Native = Thirty.Native inputs
+  module Sel = Selected.Selected inputs
+  module Weld = W.Actual inputs
+
+  zeta : Nat → C.BishopComplex
+  zeta n = S.phase inputs (angle n)
+
+  cube : ∀ n → powC (zeta (suc n)) 3 ≈C zeta n
+  cube n =
+    let a = angle (suc n)
+        z = zeta (suc n)
+    in ≈C-trans (mulCongruent (≈C-refl z) (mulCongruent (≈C-refl z) (A.mulOneR z)))
+      (≈C-trans (mulCongruent (≈C-refl z) (≈C-sym (S.phaseAdd inputs a a)))
+        (≈C-trans (≈C-sym (S.phaseAdd inputs a (R._+_ a a)))
+          (Native.phaseCong (angleTriple n))))
+
+  zeroRoot : zeta zero ≈C C.oneC
+  zeroRoot = Native.phaseTwoPi
+
+  omegaRoot : zeta 1 ≈C S.embedCyclotomic F.omega
+  omegaRoot = ≈C-trans (Native.phaseCong angleOne) Weld.omegaPhase
+
+  omegaNotOne : zeta 1 ≈C C.oneC → ⊥
+  omegaNotOne eq =
+    let p = Sel.positive (+ 2 / 3)
+          (toWitness {a? = QP._<?_ 0ℚᵘ (+ 2 / 3)} _)
+          (toWitness {a? = QP._<?_ (+ 2 / 3) 1ℚᵘ} _)
+        read = ≈C-trans (Native.phaseCong angleOne) (S.phaseCartesian inputs (Selected.angle (+ 2 / 3)))
+        sinZero = C.imEquivalent (≈C-trans (≈C-sym read) eq)
+    in RP.<-irrefl RP.≃-refl (RP.<-respʳ-≃ sinZero p)
+
+  order : ∀ n → powC (zeta n) (pow3 n) ≈C C.oneC
+  order zero = ≈C-trans (A.mulOneR (zeta zero)) zeroRoot
+  order (suc n) =
+    ≈C-trans (≈C-sym (A.powerMul (zeta (suc n)) 3 (pow3 n)))
+      (≈C-trans (C.powCongruent (pow3 n) (cube n)) (order n))
+
+  lastThird : ∀ n → powC (zeta (suc n)) (pow3 n) ≈C zeta 1
+  lastThird zero = A.mulOneR (zeta 1)
+  lastThird (suc n) =
+    ≈C-trans (≈C-sym (A.powerMul (zeta (suc (suc n))) 3 (pow3 n)))
+      (≈C-trans (C.powCongruent (pow3 n) (cube (suc n))) (lastThird n))
+
+  carryRoot : ∀ n → powC (zeta (suc n)) (pow3 n) ≈C S.embedCyclotomic F.omega
+  carryRoot n = ≈C-trans (lastThird n) omegaRoot
+
+  notLastThird : ∀ n → powC (zeta (suc n)) (pow3 n) ≈C C.oneC → ⊥
+  notLastThird n eq = omegaNotOne (≈C-trans (≈C-sym (lastThird n)) eq)
+
+  unit : ∀ n → R._≃_ (S.normSq (zeta n)) R.1ℝ
+  unit n = S.phaseUnit inputs (angle n)
+
+-- Order and notLastThird give the usual prime-power exact-order
+-- argument: the least positive order divides 3^(n+1); every proper
+-- divisor divides 3^n. The finite divisor lemma/orthogonality
+-- lowering is separate from these actual analytic phase laws.
