@@ -157,7 +157,7 @@ private theorem cot_norm_pos_im {z : ℂ} (hy : 0 < z.im) :
     have he : 2*‖Complex.sin z‖ = ‖A-B‖ := by
       calc
         _ = ‖(2:ℂ)*Complex.sin z‖ := by rw [norm_mul,Complex.norm_two]
-        _ = ‖(A-B)*I‖ := by rw [Complex.two_sin]; rfl
+        _ = ‖(A-B)*I‖ := by rw [Complex.two_sin] <;> rfl
         _ = _ := by simp [norm_mul]
     linarith
   have hs : 0<‖Complex.sin z‖ := by linarith
@@ -318,7 +318,7 @@ theorem reflected_norm_height {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ 
       (Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2 at href
   have hscalar : ‖(-(Real.log q:ℂ)+(Real.log Real.pi:ℂ))‖ =
       |Real.log q-Real.log Real.pi| := by
-    rw [← Complex.ofReal_neg,← Complex.ofReal_add,Complex.norm_real]
+    rw [← Complex.ofReal_neg,← Complex.ofReal_add,Complex.norm_real,Real.norm_eq_abs]
     rw [show -Real.log q+Real.log Real.pi = -(Real.log q-Real.log Real.pi) by ring,abs_neg]
   have hD : ‖(Complex.digamma (1-w)+Complex.digamma z)/2‖ ≤
       (‖Complex.digamma (1-w)‖+‖Complex.digamma z‖)/2 := by
@@ -326,7 +326,7 @@ theorem reflected_norm_height {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ 
     exact div_le_div_of_nonneg_right (norm_add_le _ _) (by norm_num)
   have hC : ‖(Real.pi:ℂ)*Complex.cot ((Real.pi:ℂ)*w)/2‖ ≤
       Real.pi/2+1/|s.im| := by
-    rw [norm_div,norm_mul,Complex.norm_real,abs_of_pos Real.pi_pos,Complex.norm_two]
+    rw [norm_div,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos Real.pi_pos,Complex.norm_two]
     have hh := mul_le_mul_of_nonneg_left hcot Real.pi_pos.le
     apply (div_le_iff₀ (by norm_num : (0:ℝ)<2)).2
     have heq : Real.pi*(1+1/(Real.pi*(|s.im|/2))) =
