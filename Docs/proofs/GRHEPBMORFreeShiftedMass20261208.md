@@ -171,7 +171,9 @@ For any w>1/2,d>0,H=T+d, every such zero contributes at least
 
 Only integrate this FINITE subset; its mass is pointwise <=M(w,t).
 Therefore
-  4 atan(d/w) N(T) <= int_(-H)^H M(w,t) dt upper majorant.
+  4 atan(d/w) N(T) <= int_(-H)^H F(t) dt,
+where F(t)=K+.5 log((w+1.5)^2+t²)+eps(w) is the explicit
+pointwise upper majorant of M(w,t).
 No need to assert integrability of the infinite sum itself.
 
 Use the complex cap from Section2. Set C=w+1.5. For C<=H,
@@ -236,7 +238,7 @@ the decaying error give, with a=log A, u=log U,
        +3e*(.54*(K+a+2)+2.1).
 
 Indeed E(U)+int_A^U E(t)/t dt =
-3 E(A)+3*.54*A^(-1/3)-2 E(U)-3*.54*U^(-1/3)
+3 E(A)+9*.54*A^(-1/3)-2 E(U)-9*.54*U^(-1/3)
 <=3e*(.54*(R(A)+3)+2.1).
 In particular the high tail adds only a bounded correction
 in L, not the previous O(log U) surplus.
