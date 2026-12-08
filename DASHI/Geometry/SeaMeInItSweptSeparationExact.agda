@@ -4,6 +4,8 @@ open import DASHI.Core.Prelude
 import DASHI.Physics.Textile.QuasiStaticTextileLoadTransferExact as Load
 import DASHI.Physics.Textile.KineticSlipEvolutionExact as Slip
 import DASHI.Physics.Textile.BendingTorsionTextileLawExact as Bend
+import DASHI.Physics.Units.MechanicalDimensionExact as Dim
+import DASHI.Physics.Textile.TextileMechanicalDimensionExact as TextileDim
 
 -- JMD / DASHI finite support-inequality weld.
 -- Prior art: Li, Kaufman, Jiang, Codimensional Incremental Potential
@@ -48,6 +50,9 @@ midpointCollision = refl
 -- Reuse existing physical dimension owners. A sliding force capacity is
 -- a tension, while bending moment has its own dimension. Neither is a
 -- pressure; the new finite shell evaluator requires calibrated coefficients.
+frictionDimension : Dim.dimensionless Dim.⊗ᴰ TextileDim.tensionDimension ≡ TextileDim.tensionDimension
 frictionDimension = Load.frictionCapacityDimensionallyTyped
+kineticDimension : Dim.dimensionless Dim.⊗ᴰ TextileDim.tensionDimension ≡ TextileDim.tensionDimension
 kineticDimension = Slip.kineticFrictionDimensionallyTyped
+bendingDimension : TextileDim.bendingRigidityDimension Dim.⊗ᴰ TextileDim.curvatureDimension ≡ Bend.momentDimension
 bendingDimension = Bend.bendingLawDimensionallyTyped
