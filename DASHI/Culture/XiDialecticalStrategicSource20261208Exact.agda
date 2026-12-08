@@ -59,3 +59,31 @@ existingMaterialRevision = Revision.canonicalDialecticalMaterialRevisionBoundary
 
 existingMarxBoundary : Marx.DialecticalMaterialismObserverRevisionBoundary
 existingMarxBoundary = Marx.canonicalDialecticalMaterialismObserverRevisionBoundary
+
+-- Separate comparative genealogy. Mao's texts are historical philosophical
+-- priors, not sources of the arithmetic cut or a theorem of policy success.
+maoContradiction1937 : Source.AttributedSource
+maoContradiction1937 = Source.mkNoDOISource
+  "Mao Zedong" "On Contradiction"
+  "Selected Works, Volume I; historical English translation mirror" "1937-08"
+  "https://www.marxists.org/reference/archive/mao/selected-works/volume-1/mswv1_17.htm"
+  Source.archivalSource
+  "Particularity, principal contradiction, principal aspect and changes of material conditions; comparative philosophical provenance, not a numerical causal-ranking rule."
+  Source.publicAttribution
+
+maoPractice1937 : Source.AttributedSource
+maoPractice1937 = Source.mkNoDOISource
+  "Mao Zedong" "On Practice"
+  "Selected Works, Volume I; historical English translation mirror" "1937-07"
+  "https://www.marxists.info/reference/archive/mao/selected-works/volume-1/mswv1_16.htm"
+  Source.archivalSource
+  "Knowledge and practice, revision through changed conditions; not a proof of any particular contemporary policy."
+  Source.publicAttribution
+
+comparativeAtlas : Source.AttributedSourceAtlas
+comparativeAtlas = Source.mkSourceAtlas
+  "Mao and Xi comparative material-dialectical priors"
+  "DASHI.Culture.XiDialecticalStrategicSource20261208Exact"
+  (maoPractice1937 ∷ maoContradiction1937 ∷ opportunity2020 ∷
+   dependence2020 ∷ finance2024 ∷ [])
+  "Separate historical sources; comparative correspondence does not establish literal formal derivation or political authority."
