@@ -8,7 +8,8 @@ open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Vec using ([]; _∷_)
 open import Data.Product using (proj₁; proj₂)
-open import Relation.Binary.PropositionalEquality using (cong)
+open import Relation.Binary.PropositionalEquality using (cong; subst; sym)
+open import Data.Nat.Base using (s≤s)
 open import Data.Integer.Base using (+_)
 open import Data.Rational.Unnormalised using (_/_)
 import RealProperties as RP
@@ -100,3 +101,29 @@ received z carry k xs =
 -- At actual depth r+1, instantiate with H.Actual.zeta (suc r)
 -- and H.Actual.carryRoot r. No analytic scalar can be replaced by
 -- an arbitrary coefficient permutation without that equality.
+
+
+pred : Nat → Nat
+pred zero = zero
+pred (suc n) = n
+
+tailLength : Nat → Nat
+tailLength r = pred (H.pow3 r)
+
+lengthExact : ∀ r → suc (tailLength r) ≡ H.pow3 r
+lengthExact r with H.pow3 r | H.pow3Positive r
+... | zero | ()
+... | suc n | s≤s p = refl
+
+module Actual (inputs : Round11.BishopCutset) where
+  module Roots = H.Actual inputs
+
+  actualCarry : ∀ r → powC (Roots.zeta (suc r)) (suc (tailLength r)) ≈C S.embedCyclotomic F.omega
+  actualCarry r = subst
+    (λ m → powC (Roots.zeta (suc r)) m ≈C S.embedCyclotomic F.omega)
+    (sym (lengthExact r)) (Roots.carryRoot r)
+
+  actualReceived : ∀ r k (xs : B.Blocks (suc (tailLength r))) →
+    eval (Roots.zeta (suc r)) (B.decode (B.shiftCodeN k (B.encode xs)))
+    ≈C powC (Roots.zeta (suc r)) k *C eval (Roots.zeta (suc r)) xs
+  actualReceived r k xs = received (Roots.zeta (suc r)) (actualCarry r) k xs
