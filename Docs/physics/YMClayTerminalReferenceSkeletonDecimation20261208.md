@@ -178,3 +178,43 @@ At each fixed physical period the weighted row sum of the difference in the exis
 Use the existing separated positive-exponent cylinder, never the unrestricted contact-divergent norm. The new bound controls exceptional weighted attachments on all long animals of the actual microscopic retained marginal, including isolated high-response factors attached to otherwise regular chains. Pure regular coherent transmission (and its actual nonlinear signed assembly including the noncontact reference) still lacks a strictly subcritical physical estimate. Do not mistake a small fraction or small average exceptional attachment weight for a small entire regular influence row; the local quadratic response may be order one. Also do not assume all-depth generated supports obey the same microscopic geometry. The target remains the full signed separated initial/forcing budget or its sufficient directly resummed fixed-smear decrement, followed by P.409/P.408/P.3. Both Clay flags false.
 
 Local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_weighted_exceptional_collars.py: 232503 exact assertions PASS; executed blob c0c4930fdd3bc60be2eb940e2b47361e8427301a. Periodic block cover and traversal geometry, dyadic weighted-tail arithmetic, distinct-set rational union controls, and normalized rare restriction/covariance controls. Not a continuous Wilson integration, independent verification of the inherited all-set analytic moments, full nonlinear kernel, Agda/Lean replay, CI, master change or merge.
+
+
+## 6. Exact regular singleton pair-action extraction with joint small remainder (sole B continuation)
+
+8 December 2026. Entry #1557 4b52bcebaddb3fb459661bb829eee13f8a9b3491; portfolio #1567 a75ba3496285cab9dd58a33d382f1ee4169324bc. Johl Brown / DASHI, ChatGPT-assisted. Original Wilson/Balaban, standard spherical Haar Laplace integral, quaternion chord identity, joint conditional moment and exact cochain geometry retain attribution, distinct JMD/meta-introspector and reviewed donor scope. Use actual P.98 section 1 singleton geometry, SU(2) in its fundamental trace normalization; no extension to arbitrary represented groups or root stars asserted. This attacks the predominantly regular retained sector of the sole P.410 guarded physical budget, not a new terminal.
+
+For six literal retained staples V_i, set r=|sum_i V_i|, Q=sum_(i<j)|V_i-V_j|²=36-r². Quaternion norm and dot product are the real four-dimensional Euclidean ones. The original generated action is F_beta(r)=6 beta-log Z(beta r), Z(t)=2 I_1(t)/t with Z(0)=1. Let m(t)=(log Z)'(t), the tilted spherical mean of u dot n. By symmetry and positivity 0<=m(t)<=1 for t>=0. Section 2's integration-by-parts identity gives 1-m(t)<=3/(2t) for t>0. Exact identity:
+    F_beta(r)-F_beta(6)
+       = beta Q/12 + R_beta(r),
+    R_beta(r)
+       = beta Q²/[12(6+r)²] - beta int_r^6 [1-m(beta t)] dt.
+Indeed 6-r=Q/(6+r) and 6-r-Q/12=Q²/[12(6+r)²]. The leading compact pair action equals (beta/6) sum_(i<j) s(V_i V_j^-1). It is gauge invariant on the actual retained link coordinates, since each staple has the same endpoints. Do not replace it by a decoupled Gaussian, and do not delete any untouched or star factor.
+
+### 6.1 Global nonlinear action remainder, not only a regular frozen-exterior estimate
+
+If r>=3, beta int_r^6 (1-m(beta t))dt <= (6-r)/2 <= Q/18. The geometric term is <= beta Q²/108. If r<3, use 0<=F_beta(r)-F_beta(6)<=beta(6-r), hence |R_beta|<=beta[(6-r)+Q/12]<=beta Q²/108 (since Q>27 and 6-r<=Q/6). Thus globally
+    |R_beta(r)| <= beta Q²/108 + Q/18.
+No Taylor remainder at a singular complex radius, and no bad-exterior assumption.
+
+Use exactly section 5.1 L_C=1+log E[exp(theta E_C)|S]. Original E_C=beta(6-u dot v)>=beta(6-r), so theta beta(6-r)<=L_C-1. Therefore Q<=12(L_C-1)/(theta beta) and
+    |R_beta(r_C)| <= beta^-1 [(4/3) theta^-2 (L_C-1)²
+                                    +(2/3) theta^-1 (L_C-1)].
+For any deterministic distinct singleton set I, choose D_theta finite such that the bracket is <=D_theta exp(L_C/2); by actual P.98 joint exponential moment,
+    E_S prod_(C in I)|R_beta(r_C)|
+      <= (D_theta exp(K_G)/beta)^|I|.
+No independence of S, no product comparison law. This is a genuinely small generated action residual in simultaneous annealed products on the original normalized interacting measure; the leading compact pair interaction is not small. More generally for a deterministic distinct mixed inventory of m factors, with l singleton residuals and fixed local jet products of budget R at the other factors, their joint absolute product is bounded by beta^-l D_(G,R,theta)^m exp(K_G m); imposing a specified k exceptional factors at threshold T costs exp(-Tk/2), using the other half of the joint exponential budget as in 5.3. If a singleton carries BOTH its residual and a fixed jet product, absorb their combined polynomial in L_C into the SAME half exponent and retain beta^-1. No repeated label charge. This is a factor-level bound, not an identification with all terms of a connected expansion.
+
+One also has the uniform signed lower bound R_beta>=-3/beta for beta>=1. For r>=3, the geometric term >= beta Q²/1728, so completing the square against Q/18 gives R_beta>=-4/(3 beta). For 1<=r<3, the geometric term =beta(6-r)²/12>=3 beta/4, and the deficit integral <=(3/2)log 6<3. Completing the square in beta gives >=-3/beta. For 0<=r<1, F_beta(r)-F_beta(6)>=5 beta-(3/2)log 6 and beta Q/12<=3 beta, hence R_beta>=2 beta-3>=-9/(8 beta). Thus |exp(-R_beta)-1|<=e³ |R_beta| globally. The same distinct-factor annealed smallness applies to these actual relative weight corrections, still on the original marginal. It does NOT transfer to expectations under the pair-only law without a separately paid normalized reweighting estimate; do not multiply local activity estimates to assume independence or a zero-free global partition.
+
+### 6.2 Exact retained quadratic coupling that cannot be dropped
+
+At aligned staples V_i=V, vary them in a common unit tangent direction by angles beta^-1/2 t_i. The exact Hessian of F_beta at t=0 on these six staple slots is
+    m(6 beta) (I_6 - 11^T/6).
+This follows by differentiating the norm of sum_i exp(beta^-1/2 t_i K) V: r has vanishing first derivatives and Hessian -beta^-1 (I_6-11^T/6). The common mode is exactly null, the relative five-dimensional Hessian has positive eigenvalue m(6 beta)->1, and the off-diagonal signed entries are -m(6 beta)/6. Each diagonal equals the sum of absolute off-diagonal entries. This is the staple-slot form on this source factor, not a claim of a physical null state or of a full retained Hessian after all link dependencies. It quantifies why the regular factor cannot be treated as an O(beta^-1) perturbation merely by making its rare configurations negligible.
+
+### 6.3 Sole remaining physical estimate and execution boundary
+
+The new exact local resummation can remove one source of nonlinear action complexity in the regular singleton inventory. The complete signed connected physical decrement is still unproved: the actual retained compact pair interactions, untouched original plaquettes, root stars and all generated nonlinear/mark responses must remain in the same source. Joint annealed smallness of distinct-factor remainders does not prove summability of connected correlations on this law; it gives neither a uniform physical rate nor the summed multiscale forcing budget. Do not make this decomposition a compulsory independent route for other groups or require a stronger operator-uniform estimate. Preserve the corrected P.410 guarded norm, P.408/409 and the same-H implication. B sole P0: d_w(n)<=A_w q_G^n with one q_G<1; no Clay promotion.
+
+Locally executed OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_singleton_pair_remainder.py: 3005 exact radial arithmetic cases plus exact six-slot projection identities PASS; 50 high-precision Bessel numerical diagnostics PASS (not certified intervals). Executed blob 623fa6df426fe989637a8ad7e8577694f0468a0c matches committed checker cade47b12cd5fe0f79f917cb679c2052b372d7e5. Independently replayed previous contact guard checker 18500 controls PASS, blob fe8d830db8036eae6eef671aecaa4326aa751f86. No CI, Agda/Lean kernel, master mutation, merge, or independently reviewed continuous analytic acceptance. Both Clay flags false.
