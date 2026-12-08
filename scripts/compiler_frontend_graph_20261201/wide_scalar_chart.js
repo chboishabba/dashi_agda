@@ -19,9 +19,10 @@ function scalar(name,pointerBits=null){
  need(m,"unresolved integer type");
  const width=m[2]==="size"?pointerBits:Number(m[2]);
  if(m[2]==="size")need(width===32||width===64,"explicit target pointer width required");
- return {width,signed:m[1]==="i",bool:false};
+ return {width,signed:m[1]==="i",bool:false,...(m[2]==="size"?{pointer:true}:{})};
 }
-const sameType=(a,b)=>a.width===b.width&&a.signed===b.signed&&a.bool===b.bool&&!!a.unit===!!b.unit&&!!a.never===!!b.never;
+const isInt=t=>t.width>1&&!t.array;
+const sameType=(a,b)=>a.width===b.width&&a.signed===b.signed&&a.bool===b.bool&&!!a.pointer===!!b.pointer&&!!a.unit===!!b.unit&&!!a.never===!!b.never&&!!a.array===!!b.array&&(!a.array||a.array.extent===b.array.extent&&sameType(a.array.elem,b.array.elem));
 function bits(v,t){
  need(!t.never&&typeof v==="bigint","exact inhabited BigInt word input");
  const n=BigInt(t.width),lo=t.signed?-(1n<<(n-1n)):0n;
@@ -54,11 +55,13 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
  for(let i=1;i<=args;i++)allocate(i);
  const inputBits=count-1;
  allocate(0);for(let i=args+1;i<all.length;i++)allocate(i);
- const width=Math.max(...localTypes.map(t=>t.width)),carry=count++;
+ const width=Math.max(...localTypes.map(t=>t.array?t.array.elem.width:t.width)),carry=count++;
  const hasMul=[...parsed.values()].some(rs=>rs.some(r=>r.op==="mul"||r.op==="checkedMulWide"));
  const alloc=n=>Array.from({length:n},()=>count++);
  const mulA=hasMul?alloc(2*width):[],mulB=hasMul?alloc(2*width):[],mulP=hasMul?alloc(2*width):[];
  const calls=[],returns=[];
+ const indexedCount=Math.max(0,...[...parsed.values()].flatMap(rs=>rs.map(r=>r.reads.filter(x=>x.index!==undefined).length)));
+ const indexedScratch=Array.from({length:indexedCount},()=>alloc(width));
  const hasDiv=[...parsed.values()].some(rs=>rs.some(r=>r.op==="div"||r.op==="rem"));
  const divA=hasDiv?alloc(width):[],divB=hasDiv?alloc(width+1):[],divR=hasDiv?alloc(width+1):[],divQ=hasDiv?alloc(width):[],divT=hasDiv?alloc(width+1):[],divMark=hasDiv?alloc(width):[],divSign=hasDiv?alloc(2):[];
  const scratch=Array.from({length:width},()=>count++),overflow=count++,faultA=count++,faultB=count++;
@@ -94,6 +97,10 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
  }
  // Source fault class is separate from the existing physical overflow trap.
  function trap(reason,o){
+  if(reason==="bounds"){
+   const t=row("loadIndexed",faultA,faultB,0,edge(0));t.b=0;
+   const at=emit(t,o+":fault:"+reason);sourceFaults.push({row:at,origin:o,reason,physicalFault:3});return;
+  }
   set(faultA,255,o+":fault:"+reason);set(faultB,1,o+":fault:"+reason);
   const t=row("checkedAdd",faultA,faultA,0,edge(0));t.b=faultB;
   const at=emit(t,o+":fault:"+reason);sourceFaults.push({row:at,origin:o,reason,physicalFault:8});
@@ -132,20 +139,58 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
   }
   return misses;
  }
+ // Select the element chart by the source usize bits. No global memory
+ // or host-side indexing: all selection and publication are CFG rows.
+ function selectIndex(arr,idx,phi,o){
+  need(arr.array&&idx.pointer&&!idx.signed,"typed array selection");
+  const n=arr.array.extent,k=Math.ceil(Math.log2(Math.max(1,n))),failures=[],successes=[];
+  for(let j=k;j<idx.width;j++){
+   const at=emit(row("branchZero",0,idx.lanes[j],0,edge(rows.length+1)),o+":index-high");failures.push(rows[at].no);
+  }
+  function visit(j,v){
+   if(j<0){
+    if(v>=n){const at=emit(row("jump"),o+":index-oob");failures.push(rows[at].yes);return at}
+    const at=jump(o+":element:"+v,phi(arr.lanes.slice(v*arr.array.elem.width,(v+1)*arr.array.elem.width)));
+    successes.push(rows[at].yes);return at;
+   }
+   const at=emit(row("branchZero",0,idx.lanes[j]),o+":index-bit:"+j);
+   rows[at].yes.target=visit(j-1,v);rows[at].no.target=visit(j-1,v+2**j);return at;
+  }
+  visit(k-1,0);for(const e of failures)e.target=rows.length;
+  trap("bounds",o);for(const e of successes)e.target=rows.length;
+ }
  for(let i=0;i<blocks;i++){
   starts[i]=rows.length;
   for(const r of parsed.get(i)){
-   const start=rows.length,o=r.origin,x=r.reads[0]?.reg,y=r.reads[1]?.reg,d=r.dst;
-   const dest=wordLayout[d],left=wordLayout[x],right=wordLayout[y];let flag=null;
+   const start=rows.length,o=r.origin,d=r.dst;let used=0;
+   const words=r.reads.map(x=>{
+    const w=wordLayout[x.reg];if(x.index===undefined)return w;
+    const elem=w.array.elem,lanes=indexedScratch[used++].slice(0,elem.width);
+    selectIndex(w,wordLayout[x.index],cells=>lanes.map((q,j)=>[q,cells[j]]),o+":indexed-read:"+used);
+    return {...elem,lanes};
+   });
+   const dest=wordLayout[d],left=words[0],right=words[1];let flag=null;
    switch(r.op){
     case "kill":case "read":case "nop":jump(o);break;
     case "unit":need(dest.unit,"unit destination");jump(o);break;
     case "copy":
      need(sameType(dest,left),"wide copy type mismatch");
      jump(o,dest.lanes.map((j,k)=>[j,left.lanes[k]]));break;
+    case "arrayRepeat":{
+     need(dest.array&&sameType(dest.array.elem,left),"array repeat type");
+     jump(o+":repeat",dest.lanes.map((q,j)=>[q,left.lanes[j%left.width]]));break;
+    }
+    case "arrayLen":{
+     need(left.array&&dest.pointer&&!dest.signed,"array length");
+     rawBits(BigInt(left.array.extent),dest.width).forEach((v,j)=>set(dest.lanes[j],v,o+":len:"+j));break;
+    }
+    case "arrayStore":{
+     need(dest.array&&sameType(dest.array.elem,words[2]),"array store type");
+     selectIndex(dest,right,cells=>cells.map((q,j)=>[q,words[2].lanes[j]]),o+":indexed-write");break;
+    }
     case "compare":{
      const cmp=r.comparison,eq=cmp==="eq",ne=cmp==="ne",greater=cmp==="gt"||cmp==="ge";
-     need(dest.bool&&left.width>0&&sameType(left,right)&&(!left.bool||eq||ne),"wide comparison type mismatch");
+     need(dest.bool&&left.width>0&&!left.array&&sameType(left,right)&&(!left.bool||eq||ne),"wide comparison type mismatch");
      need(["eq","ne","lt","le","gt","ge"].includes(cmp),"wide comparison op");
      set(carry,Number(eq||cmp==="le"||cmp==="ge"),o+":comparison-initial");
      // For order, a more significant unequal digit overrides the lower
@@ -172,7 +217,7 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
     }
     case "add":case "sub":case "checkedAddWide":case "checkedSubWide":{
      const op=r.op==="add"||r.op==="checkedAddWide"?"add":"sub",checked=r.op.startsWith("checked");
-     need(dest.width>1&&sameType(dest,left)&&sameType(dest,right),"wide arithmetic type mismatch");
+     need(isInt(dest)&&sameType(dest,left)&&sameType(dest,right),"wide arithmetic type mismatch");
      set(carry,0,o+":initial-carry");
      for(let j=0;j<dest.width;j++)digit(op,left.lanes[j],right.lanes[j],carry,scratch[j],o+":bit:"+j);
      const phi=dest.lanes.map((v,j)=>[v,scratch[j]]);
@@ -204,7 +249,7 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
     }
     case "mul":case "checkedMulWide":{
      const checked=r.op==="checkedMulWide",w=dest.width,n=checked?2*w:w;
-     need(w>1&&sameType(dest,left)&&sameType(dest,right),"wide multiplication type");
+     need(isInt(dest)&&sameType(dest,left)&&sameType(dest,right),"wide multiplication type");
      const a=mulA.slice(0,n),b=mulB.slice(0,n),p=mulP.slice(0,n);
      set(faultB,0,o+":zero");
      const extend=(word,j)=>j<w?word.lanes[j]:word.signed?word.lanes[w-1]:faultB;
@@ -248,25 +293,26 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
      const trap=row("checkedAdd",faultA,faultA,0,edge(0));trap.b=faultB;emit(trap,r.guardOrigin);break;
     }
     case "bitand":case "bitor":case "bitxor":{
-     need(dest.width>0&&sameType(dest,left)&&sameType(dest,right),"bitwise type");
+     need(dest.width>0&&!dest.array&&sameType(dest,left)&&sameType(dest,right),"bitwise type");
      const f=r.op==="bitand"?(a,b)=>a&b:r.op==="bitor"?(a,b)=>a|b:(a,b)=>a^b;
      for(let j=0;j<dest.width;j++)bitFn(left.lanes[j],right.lanes[j],scratch[j],f,o+":bit:"+j);
      jump(o+":publish",dest.lanes.map((q,j)=>[q,scratch[j]]));break;
     }
     case "cast":{
-     need(dest.width>1&&left.width>1,"integer cast type");
+     need(isInt(dest)&&isInt(left),"integer cast type");
      set(faultB,0,o+":cast-zero");
      jump(o+":publish",dest.lanes.map((q,j)=>[q,j<left.width?left.lanes[j]:left.signed?left.lanes[left.width-1]:faultB]));break;
     }
     case "assertBool":{
-     need(left.bool&&r.reads.slice(1).every(x=>wordLayout[x.reg].width>1),"division assertion type");
+     need(left.bool&&words.slice(1).every(isInt),"assertion payload type");
+     if(r.reason==="bounds")need(words.slice(1).every(t=>t.pointer&&!t.signed),"bounds payload usize");
      const at=emit(row("branchZero",0,left.lanes[0]),o);
      const ok=r.expected?rows[at].no:rows[at].yes,bad=r.expected?rows[at].yes:rows[at].no;
      relocate(ok,r.targets[0]);bad.target=rows.length;trap(r.reason,o);
      sourceFaults[sourceFaults.length-1].payload=r.payload;break;
     }
     case "shl":case "shr":{
-     const w=dest.width;need(w>1&&sameType(dest,left)&&right.width>1,"shift type");
+     const w=dest.width;need(isInt(dest)&&sameType(dest,left)&&isInt(right),"shift type");
      const k=Math.log2(w);need(Number.isInteger(k),"shift width");
      const failures=[];
      for(let j=k;j<right.width;j++){
@@ -285,7 +331,7 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
      break;
     }
     case "div":case "rem":{
-     const w=dest.width;need(w>1&&sameType(dest,left)&&sameType(dest,right),"division type");
+     const w=dest.width;need(isInt(dest)&&sameType(dest,left)&&sameType(dest,right),"division type");
      let misses=failIfPattern(right.lanes,Array(w).fill(0),o+":zero-test");
      trap(r.op+"_zero",o);for(const e of misses)e.target=rows.length;
      if(dest.signed){
@@ -325,13 +371,13 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
     }
     case "call":{
      need(linked&&!dest.never,"wide call result type");
-     const words=r.reads.map(x=>wordLayout[x.reg]);need(words.every(t=>!t.never),"uninhabited call input");
+     need(words.every(t=>!t.never&&!t.array),"uninhabited or compound call input");
      calls.push({row:rows.length,key:r.callee,args:words.flatMap(t=>t.lanes),argumentTypes:words,resultType:dest,resultLanes:dest.lanes});
      emit(row("call",0,0,0,edge(),relocate(edge(),r.targets[0])),o);break;
     }
     case "goto":emit(row("jump",0,0,0,relocate(edge(),r.targets[0])),o);break;
     case "branchZero":
-     need(left.width>0,"zero test requires inhabited scalar bits");left.lanes.forEach((reg,j)=>{
+     need(left.width>0&&!left.array,"zero test requires inhabited scalar bits");left.lanes.forEach((reg,j)=>{
       const yes=j+1===left.width?relocate(edge(),r.targets[0]):edge(rows.length+1);
       emit(row("branchZero",0,reg,0,yes,relocate(edge(),r.targets[1])),o+":zero:"+j);
      });break;
@@ -347,4 +393,4 @@ function lowerParsed({localTypes,constants,args,parsed,blocks,linked=false}){
  return validate({registers:count,memory:0,args:inputBits,sourceArity:args,entry:0,rows,origins,
   wordLayout:wordLayout.slice(0,R),sourceIntervals,sourceFaults,...(linked?{calls,returns}:{})});
 }
-module.exports={scalar,sameType,lowerParsed,inputs,decode,bits};
+module.exports={scalar,sameType,isInt,lowerParsed,inputs,decode,bits};
