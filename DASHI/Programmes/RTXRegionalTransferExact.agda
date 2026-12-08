@@ -49,3 +49,47 @@ sumLower as = lower (sumEnclosed as)
 
 sumUpper : ∀ as → value (sumEnclosed as) ≤ high (sumEnclosed as)
 sumUpper as = upper (sumEnclosed as)
+
+
+-- Nonnegative mass-weighted transfer. Existing geometric min/max bounds
+-- apply to each point, but the source need not be constant in the cell.
+-- The only source statistic needed for this enclosure is its total mass.
+-- Rational quadrature, outward division and continuum integration are
+-- separate from this exact numerator-level result.
+record MassPoint (lo hi : Nat) : Set where
+  constructor massPoint
+  field
+    mass weight : Nat
+    weightLower : lo ≤ weight
+    weightUpper : weight ≤ hi
+open MassPoint
+
+massTotal : ∀ {lo hi} → List (MassPoint lo hi) → Nat
+massTotal [] = 0
+massTotal (p ∷ ps) = mass p + massTotal ps
+
+weightedTotal : ∀ {lo hi} → List (MassPoint lo hi) → Nat
+weightedTotal [] = 0
+weightedTotal (p ∷ ps) = mass p * weight p + weightedTotal ps
+
+massLower : ∀ lo hi (ps : List (MassPoint lo hi)) →
+  massTotal ps * lo ≤ weightedTotal ps
+massLower lo hi [] = ≤-refl
+massLower lo hi (p ∷ ps)
+  rewrite R.mergeCoefficients (mass p) (massTotal ps) lo =
+    +-mono-≤ (R.scaleBound (mass p) (weightLower p))
+             (massLower lo hi ps)
+
+massUpper : ∀ lo hi (ps : List (MassPoint lo hi)) →
+  weightedTotal ps ≤ massTotal ps * hi
+massUpper lo hi [] = ≤-refl
+massUpper lo hi (p ∷ ps)
+  rewrite R.mergeCoefficients (mass p) (massTotal ps) hi =
+    +-mono-≤ (R.scaleBound (mass p) (weightUpper p))
+             (massUpper lo hi ps)
+
+massEnclosure : ∀ lo hi (ps : List (MassPoint lo hi)) → Enclosed
+massEnclosure lo hi ps =
+  enclosed (massTotal ps * lo) (weightedTotal ps) (massTotal ps * hi)
+    (massLower lo hi ps) (massUpper lo hi ps)
+
