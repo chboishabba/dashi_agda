@@ -232,3 +232,74 @@ transferRatioUpperCleared eps l ln x xn xnNN lnNN mono step =
     (C.transport-≤ refl (Ring.solve-∀ xn eps l ln)
       (C.scaleʳ-nonNeg lnNN step))
     (QP.+-mono-≤ (C.scaleˡ-nonNeg xnNN mono) QP.≤-refl)
+
+
+------------------------------------------------------------------------
+-- P.408: dyadic crossing failure-budget coefficient <= 50.
+-- With x=8q and t=2x, this is the positive Bernstein expansion of
+-- 32 (50-C(x)) (1-x)^3 (1+x)^2, where C is the analytical path budget.
+-- Rational certificate only; the original Wilson moment and planar
+-- gluing hypotheses are proved/recorded in the existing cylinder note.
+------------------------------------------------------------------------
+
+open import Data.Integer.Base using (+_)
+open import Data.Rational.Base using (_/_)
+
+private
+  activationNat : Nat → ℚ
+  activationNat n = + n / 1
+
+  activationPow : ℚ → Nat → ℚ
+  activationPow x zero = 1ℚ
+  activationPow x (suc n) = x * activationPow x n
+
+  activationPowNN : ∀ n {x} → 0ℚ ≤ x → 0ℚ ≤ activationPow x n
+  activationPowNN zero xNN = QP.nonNegative⁻¹ 1ℚ
+  activationPowNN (suc n) xNN =
+    C.mul-nonNeg xNN (activationPowNN n xNN)
+
+  activationTerm : Nat → ℚ → ℚ → Nat → Nat → ℚ
+  activationTerm c t d i j =
+    activationNat c * (activationPow t i * activationPow d j)
+
+activationBudgetScaledMargin : ℚ → ℚ
+activationBudgetScaledMargin t =
+  activationNat 832 - activationNat 464 * t
+    - activationNat 600 * activationPow t 2
+    + activationNat 204 * activationPow t 3
+    + activationNat 62 * activationPow t 4
+    - activationNat 26 * activationPow t 5
+
+activationBudgetBernstein : ℚ → ℚ
+activationBudgetBernstein t =
+  activationTerm 832 t (1ℚ - t) 0 5
+  + activationTerm 3696 t (1ℚ - t) 1 4
+  + activationTerm 5864 t (1ℚ - t) 2 3
+  + activationTerm 3940 t (1ℚ - t) 3 2
+  + activationTerm 974 t (1ℚ - t) 4 1
+  + activationTerm 8 t (1ℚ - t) 5 0
+
+activationBudgetFactor : ∀ t →
+  activationBudgetScaledMargin t ≡ activationBudgetBernstein t
+activationBudgetFactor t = Ring.solve-∀ t
+
+activationBudgetNN : ∀ t →
+  0ℚ ≤ t → 0ℚ ≤ 1ℚ - t → 0ℚ ≤ activationBudgetScaledMargin t
+activationBudgetNN t tNN dNN =
+  subst (λ x → 0ℚ ≤ x) (sym (activationBudgetFactor t))
+    (addNN
+      (addNN
+        (addNN
+          (addNN
+            (addNN (term 832 0 5 (QP.nonNegative⁻¹ (activationNat 832)))
+                   (term 3696 1 4 (QP.nonNegative⁻¹ (activationNat 3696))))
+            (term 5864 2 3 (QP.nonNegative⁻¹ (activationNat 5864))))
+          (term 3940 3 2 (QP.nonNegative⁻¹ (activationNat 3940))))
+        (term 974 4 1 (QP.nonNegative⁻¹ (activationNat 974))))
+      (term 8 5 0 (QP.nonNegative⁻¹ (activationNat 8))))
+  where
+    term : ∀ c i j → 0ℚ ≤ activationNat c →
+      0ℚ ≤ activationTerm c t (1ℚ - t) i j
+    term c i j cNN =
+      C.mul-nonNeg cNN
+        (C.mul-nonNeg (activationPowNN i tNN) (activationPowNN j dNN))
