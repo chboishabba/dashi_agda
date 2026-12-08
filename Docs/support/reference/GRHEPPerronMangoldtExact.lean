@@ -2328,5 +2328,140 @@ theorem actual_omitted_band {q : ℕ} [NeZero q]
 
 #print axioms actual_omitted_band
 
+
+-- Finite candidate grid is the same largest-gap clearance guarantee,
+-- but avoids sorting heights or losing duplicate actual zero fibres.
+-- Each actual zero can obstruct at most one of K+1 midpoints.
+-- Strengthen the midpoint lemma with boundary clearance. This
+-- pays zeros outside the original closed band, not just listed ones.
+theorem midpoint_clearance_with_boundary (S : Finset ℂ) (v : ℝ) :
+    ∃ h : ℝ, v-1+1/((S.card:ℝ)+1)≤h ∧
+      h≤v+1-1/((S.card:ℝ)+1) ∧
+      ∀ p∈S, 1/((S.card:ℝ)+1)≤|p.im-h| := by
+  classical
+  let d : ℝ := 1/((S.card:ℝ)+1)
+  let grid : ℕ → ℝ := fun i => v-1+(2*(i:ℝ)+1)*d
+  have hd : 0<d := by dsimp [d]; positivity
+  have hgrid (i : ℕ) (hi : i∈Finset.range (S.card+1)) :
+      v-1+d≤grid i ∧ grid i≤v+1-d := by
+    have hi' : (i:ℝ)≤S.card := by exact_mod_cast (show i≤S.card by simpa using hi)
+    have hunit : ((S.card:ℝ)+1)*d=1 := by
+      dsimp [d]; field_simp
+    dsimp [grid]
+    constructor
+    · nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) i) hd.le]
+    · nlinarith [mul_nonneg (sub_nonneg.mpr hi') hd.le]
+  by_contra! h
+  have hevery : ∀ i∈Finset.range (S.card+1), ∃ p∈S, |p.im-grid i|<d := by
+    intro i hi
+    exact h (grid i) (hgrid i hi).1 (hgrid i hi).2
+  let F : ℕ → ℂ := fun i =>
+    if hi : i∈Finset.range (S.card+1) then Classical.choose (hevery i hi) else 0
+  have hF (i : ℕ) (hi : i∈Finset.range (S.card+1)) :
+      F i∈S ∧ |(F i).im-grid i|<d := by
+    simpa [F,hi] using Classical.choose_spec (hevery i hi)
+  have hmaps : Set.MapsTo F (↑(Finset.range (S.card+1)):Set ℕ) (S:Set ℂ) :=
+    fun i hi => (hF i hi).1
+  obtain ⟨i,hi,j,hj,hij,he⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+    (show S.card<(Finset.range (S.card+1)).card by simp) hmaps
+  have h1 := abs_lt.mp (hF i hi).2
+  have h2 := abs_lt.mp (hF j hj).2
+  rw [he] at h1
+  rcases lt_or_gt_of_ne hij with hlt | hgt
+  · have hI : (i:ℝ)+1≤j := by exact_mod_cast (show i+1≤j by omega)
+    have hG : grid i-grid j≤-2*d := by
+      dsimp [grid]
+      nlinarith [mul_nonneg (show 0≤(j:ℝ)-i-1 by linarith) hd.le]
+    linarith [h1.2,h2.1]
+  · have hI : (j:ℝ)+1≤i := by exact_mod_cast (show j+1≤i by omega)
+    have hG : 2*d≤grid i-grid j := by
+      dsimp [grid]
+      nlinarith [mul_nonneg (show 0≤(i:ℝ)-j-1 by linarith) hd.le]
+    linarith [h1.1,h2.2]
+
+theorem actual_zeroMult_positive {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {p : ℂ} (h : IsNontrivialZeroL χ p) : 1≤zeroMultL χ p := by
+  have ha := (DirichletCharacter.differentiable_LFunction (ne_one_of_primitive hq hp)).analyticAt p
+  have ht := actual_L_order_finite χ hq hp p
+  have hn : analyticOrderAt χ.LFunction p≠0 := by
+    intro he
+    exact ((ha.analyticOrderAt_eq_zero).mp he) h.1
+  have hcast := Nat.cast_analyticOrderNatAt ht
+  change 1≤analyticOrderNatAt χ.LFunction p
+  by_contra! hbad
+  have hzero : analyticOrderNatAt χ.LFunction p=0 := by omega
+  rw [hzero,Nat.cast_zero] at hcast
+  exact hn hcast.symm
+
+-- Actual signed-band selection. Use the original reflected mass at
+-- v only for its own closed band; use the shifted mass at h later.
+theorem actual_quantitative_height {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {T v : ℝ} (hT : 10≤T) (hv : |v|=T) :
+    let M := Real.log ((q:ℝ)*(T+1))+0.5
+    ∃ h : ℝ, v-1<h ∧ h<v+1 ∧
+      ∀ p, IsNontrivialZeroL χ p → 1/((13/12)*M+1)≤|p.im-h| := by
+  classical
+  dsimp
+  let M := Real.log ((q:ℝ)*(T+1))+0.5
+  let S := (closedHeightZeros (LZeros (LSeam_of hq hp)) (T+1)).filter
+    (fun p => |p.im-v|≤1)
+  have hS (p : ℂ) : p∈S ↔ IsNontrivialZeroL χ p ∧ |p.im-v|≤1 := by
+    simp only [S,Finset.mem_filter,mem_closedHeightZeros,LZeros_carrier,Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨⟨hp,_⟩,hh⟩
+      exact ⟨hp,hh⟩
+    · rintro ⟨hp,hh⟩
+      refine ⟨⟨hp,?_⟩,hh⟩
+      have H := abs_add_le (p.im-v) v
+      rw [sub_add_cancel,hv] at H
+      linarith
+  let e : {p // p∈S} ↪ Carrier χ hq hp :=
+    ⟨fun p => ⟨p.1,by simpa only [LZeros_carrier,Set.mem_setOf_eq] using ((hS p.1).mp p.2).1⟩,
+      fun p p' he => Subtype.ext (congrArg Subtype.val he)⟩
+  let SS := S.attach.map e
+  have hSS : ∀ p∈SS, |(p:ℂ).im-v|≤1 := by
+    intro p hh
+    obtain ⟨z,_,rfl⟩ := Finset.mem_map.mp hh
+    exact ((hS z.1).mp z.2).2
+  have hm := near_multiplicity_le χ hq hp hGRH v SS hSS
+  have hmass := actual_mass_band_cap χ hq hp hGRH hT
+    (show T-1≤|v| by rw [hv]; linarith) (show |v|≤T+1 by rw [hv]; linarith)
+  have hmass' : (∑ p∈S,(zeroMultL χ p:ℝ))≤(13/12)*M := by
+    dsimp [SS] at hm
+    rw [Finset.sum_map] at hm
+    change (∑ p∈S.attach,(zeroMultL χ p.1:ℝ))≤_ at hm
+    have H : (∑ p∈S,(zeroMultL χ p:ℝ))≤(13/12)*mass χ hq hp v := by simpa using hm
+    exact H.trans (mul_le_mul_of_nonneg_left hmass (by norm_num))
+  have hc : (S.card:ℝ)≤(13/12)*M := by
+    calc
+      _ = ∑ p∈S,(1:ℝ) := by simp
+      _ ≤ ∑ p∈S,(zeroMultL χ p:ℝ) := Finset.sum_le_sum (fun p hh => by
+        exact_mod_cast actual_zeroMult_positive χ hq hp ((hS p).mp hh).1)
+      _ ≤ _ := hmass'
+  obtain ⟨h,hl,hr,hsep⟩ := midpoint_clearance_with_boundary S v
+  let d := 1/((S.card:ℝ)+1)
+  have hd : 0<d := by dsimp [d]; positivity
+  have hδ : 1/((13/12)*M+1)≤d :=
+    div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
+  refine ⟨h,by linarith,by linarith,?_⟩
+  intro p hpZ
+  by_cases hs : p∈S
+  · exact hδ.trans (hsep p hs)
+  · have hh : 1<|p.im-v| := lt_of_not_ge (fun he => hs ((hS p).mpr ⟨hpZ,he⟩))
+    have he : p.im-v< -1 ∨ 1<p.im-v := by
+      rcases le_total 0 (p.im-v) with hpos | hneg
+      · right; rwa [abs_of_nonneg hpos] at hh
+      · left; rw [abs_of_nonpos hneg] at hh; linarith
+    apply hδ.trans
+    rcases he with hleft | hright
+    · exact (show d≤ -(p.im-h) by linarith).trans (neg_le_abs _)
+    · exact (show d≤p.im-h by linarith).trans (le_abs_self _)
+
+#print axioms midpoint_clearance_with_boundary
+#print axioms actual_quantitative_height
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
