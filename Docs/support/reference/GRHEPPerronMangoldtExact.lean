@@ -1368,5 +1368,85 @@ theorem ep_round_central_integer {q : ℕ} (χ : DirichletCharacter ℂ q)
 #print axioms ep_round_A
 #print axioms ep_round_central_integer
 
+
+-- Rounded original integer Lemma28 with the stronger far and central
+-- charges. The two unused published Euler-constant terms can be added
+-- by nonnegativity; no extra analytic premise.
+theorem actual_half_error_integer_rounded {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1<q) (hp : χ.IsPrimitive)
+    {x : ℕ} (hx : 2≤x) {T : ℝ} (hT : 0<T) :
+    let L := Real.log (x:ℝ)
+    let c := 1+1/L
+    ‖actualPerron χ x c T-charPsiHalf χ x‖ ≤
+      0.8*Real.sqrt x*L+
+      (1.363*(x:ℝ)*L^2+12.294*(x:ℝ)*L+
+        12.624*Real.sqrt x*L+0.893*Real.sqrt x+L+1)/T := by
+  dsimp
+  let L := Real.log (x:ℝ)
+  let S := Real.sqrt (x:ℝ)
+  let c := 1+1/L
+  let A := (5/4:ℝ)^c
+  let d := Real.log (5/4:ℝ)
+  have hx0 : 0<x := by omega
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hS : 0<S := Real.sqrt_pos.2 (by positivity)
+  have hsq : S^2=(x:ℝ) := Real.sq_sqrt (by positivity)
+  have hc : 1<c := by dsimp [c]; positivity
+  have hd : 0<d := Real.log_pos (by norm_num)
+  have hA : A≤1.7248 := ep_round_A hx
+  have hcoef1 : (1+A)/2≤1.363 := by linarith
+  have hcoef2 : Real.exp 1/d+d/2≤12.294 := ep_round_far_coeff
+  have hcoef3 : 4+5*A≤12.624 := by linarith
+  have hcoef4 : 4*d≤0.893 := by
+    dsimp [d]; linarith [ep_round_log_five_four.2]
+  have H := actual_half_error_le χ hq hp hx0 hc hT
+  rw [error_tsum_partition χ hx0 hc hT] at H
+  have hF := far_error_original_line χ hx hT
+  have hD := diagonal_error_original_line χ hx hT
+  have hC := ep_round_central_integer χ hx T
+  have hU := upper_finite_budget χ hx0 (c:=c) hc.le hT
+  have hB := lower_finite_budget χ hx0 (c:=c) hc.le hT
+  have hlog : Real.log (5*(x:ℝ)/4)=L+d := by
+    rw [show 5*(x:ℝ)/4=(5/4:ℝ)*(x:ℝ) by ring,
+      Real.log_mul (by norm_num) (by positivity)]
+    dsimp [L,d]; ring
+  rw [hlog] at hU
+  change ‖actualPerron χ x c T-charPsiHalf χ x‖ ≤ _
+  have hraw : ‖actualPerron χ x c T-charPsiHalf χ x‖ ≤
+      Real.exp 1*(x:ℝ)*L/(T*d)+(L+1)/T+
+      (4/5:ℝ)*S*L+
+      ((x:ℝ)*(L+d)/T)*(4/S+L/2)+
+      (A*(x:ℝ)*L/T)*(5/S+L/2) := by
+    change (∑' n, if farRegion x n then errorCap χ x c T n else 0)≤_ at hF
+    change errorCap χ x c T x≤_ at hD
+    change (∑' n, if centralRegion x n then errorCap χ x c T n else 0)≤_ at hC
+    dsimp [A] at *
+    linarith
+  have heq : Real.exp 1*(x:ℝ)*L/(T*d)+(L+1)/T+
+      (4/5:ℝ)*S*L+
+      ((x:ℝ)*(L+d)/T)*(4/S+L/2)+
+      (A*(x:ℝ)*L/T)*(5/S+L/2) =
+      (4/5:ℝ)*S*L+
+      (((1+A)/2)*(x:ℝ)*L^2+(Real.exp 1/d+d/2)*(x:ℝ)*L+
+        (4+5*A)*S*L+4*d*S+L+1)/T := by
+    have hxS : (x:ℝ)=S*S := by nlinarith
+    rw [hxS]
+    field_simp [hT.ne',hd.ne',hS.ne'] <;> ring
+  rw [heq] at hraw
+  apply hraw.trans
+  apply add_le_add_left
+  apply div_le_div_of_nonneg_right _ hT.le
+  have h1 := mul_le_mul_of_nonneg_right hcoef1
+    (show 0≤(x:ℝ)*L^2 by positivity)
+  have h2 := mul_le_mul_of_nonneg_right hcoef2
+    (show 0≤(x:ℝ)*L by positivity)
+  have h3 := mul_le_mul_of_nonneg_right hcoef3
+    (show 0≤S*L by positivity)
+  have h4 := mul_le_mul_of_nonneg_right hcoef4 hS.le
+  nlinarith only [h1,h2,h3,h4]
+
+#print axioms actual_half_error_integer_rounded
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
