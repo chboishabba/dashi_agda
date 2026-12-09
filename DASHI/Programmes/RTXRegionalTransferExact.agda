@@ -708,3 +708,56 @@ module DeferredSurfaceRows where
   inheritCover f Parent Left Right lo hi cover bounds x p with cover x p
   ... | inj₁ l = inj₁ (l , bounds x p)
   ... | inj₂ r = inj₂ (r , bounds x p)
+
+
+-- Internal source nodes bound EVERY descendant value, not their sum.
+-- A child cover selects a pointwise hull witness. Source contributions
+-- themselves are additive after integration. Reuse the same Enclosed
+-- and same-witness meet used by the original regional owner.
+module HierarchicalSourceCut where
+  open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+
+  hullLeft : Enclosed → Enclosed → Enclosed
+  hullLeft a b =
+    enclosed (low a ⊓ low b) (value a) (high a ⊔ high b)
+      (≤-trans (minBelowLeft (low a) (low b)) (lower a))
+      (≤-trans (upper a) (m≤m⊔n (high a) (high b)))
+
+  hullRight : Enclosed → Enclosed → Enclosed
+  hullRight a b =
+    enclosed (low a ⊓ low b) (value b) (high a ⊔ high b)
+      (≤-trans (minBelowRight (low a) (low b)) (lower b))
+      (≤-trans (upper b) (m≤n⊔m (high a) (high b)))
+
+  hullCover : ∀ {X : Set} (f : X → Nat)
+    (Parent Left Right : X → Set) (loL hiL loR hiR : Nat) →
+    (∀ x → Parent x → Left x ⊎ Right x) →
+    (∀ x → Left x → (loL ≤ f x) × (f x ≤ hiL)) →
+    (∀ x → Right x → (loR ≤ f x) × (f x ≤ hiR)) →
+    ∀ x → Parent x →
+      ((loL ⊓ loR) ≤ f x) × (f x ≤ (hiL ⊔ hiR))
+  hullCover f Parent Left Right loL hiL loR hiR cover left right x p
+    with cover x p
+  ... | inj₁ l with left x l
+  ...   | lowProof , highProof =
+    ≤-trans (minBelowLeft loL loR) lowProof ,
+    ≤-trans highProof (m≤m⊔n hiL hiR)
+  hullCover f Parent Left Right loL hiL loR hiR cover left right x p
+    | inj₂ r with right x r
+  ...   | lowProof , highProof =
+    ≤-trans (minBelowRight loL loR) lowProof ,
+    ≤-trans highProof (m≤n⊔m hiL hiR)
+
+  -- Complete source refinement needs the physical additive partition
+  -- identity (boundary measure zero and no omitted source mass).
+  -- Once supplied, a finer sum meets the original contribution.
+  refineContribution : (parent a b : Enclosed) →
+    value parent ≡ value (plus a b) → Enclosed
+  refineContribution parent a b exactPartition =
+    meetSame parent (plus a b) exactPartition
+
+  refineRetains : ∀ parent a b eq →
+    (low parent ≤ low (refineContribution parent a b eq)) ×
+    (high (refineContribution parent a b eq) ≤ high parent)
+  refineRetains parent a b eq =
+    meetRetainsLeft parent (plus a b) eq

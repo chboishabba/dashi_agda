@@ -1028,3 +1028,18 @@ module RetainedSchurExact where
       ((t +q dt) *q dx - dx)
   physicalRevision e t x de dt dx =
     DirectReturnNumerators.editedResidual e de t dt x dx
+
+
+-- Algebra behind the finite-radius parallel-plane normalization.
+-- The radial antiderivative is 1 - z²/(z²+r²); after multiplication
+-- by the positive denominator this equals r². Differentiation,
+-- polar integration, the infinite-radius limit and visibility
+-- monotonicity remain analytic obligations.
+module PlaneMassNumerator where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  finiteDisc : ∀ (z r : ℚ) →
+    (z *q z +q r *q r) - z *q z ≡ r *q r
+  finiteDisc z r = solve-∀

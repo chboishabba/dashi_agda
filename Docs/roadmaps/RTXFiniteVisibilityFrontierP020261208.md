@@ -888,3 +888,28 @@ cover inheritance. Full matrix summation, analytic full-plane
 integral and fixed-point norm convergence, native enclosure
 correspondence and kernel execution remain separate. Independent
 exact/Q40 testing is recorded in the native roadmap.
+
+
+### Complete hierarchical source interaction cuts and prior art
+
+Native b4f382b9 retains source-tree hulls and uses a complete
+best-first source cut for each requested physical row. Root-first
+actual CIE acquisition doubles the bounded node budget only on
+unresolved observations, and local virtual splits evaluate two
+receiver rows without opening every source leaf. 42c1dd3b pins
+independent exact finite testing: 696 queries, 4518 cut replacement
+checks, 6241 vs 8783 full-tree node visits, 58 root-only stops.
+Regional HierarchicalSourceCut proves the pointwise hull and
+same-witness partition-meet seams. Coherent PlaneMassNumerator
+records the finite-disc cleared numerator, not the analytic
+integral or limit theorem.
+
+Prior art: Hanrahan, Salzman, Aupperle, A Rapid Hierarchical
+Radiosity Algorithm (SIGGRAPH 1991), https://graphics.stanford.edu/papers/rad/ ;
+Lischinski, Smits, Greenberg, Bounds and Error Estimates for
+Radiosity (SIGGRAPH 1994), https://doi.org/10.1145/192161.192176 .
+Hierarchical form factors and conservative exact radiosity
+enclosures are established prior art, not novelty claims. The
+DASHI-specific target is the retained indexed geometry, same-scene
+and revision-local receipts, actual spectral consumer admission,
+and eventual unified coherent and diffuse Vulkan implementation.
