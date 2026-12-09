@@ -365,6 +365,10 @@ import DASHI.ComputerScience.TekumDASHIRoundingBoundaryExact as TekumRoundingTOE
 import DASHI.ComputerScience.TekumProposition5FiniteNearestNoGoExact as TekumP5
 import DASHI.ComputerScience.TekumRawNearestCorrectionExact as TekumRaw
 import DASHI.ComputerScience.TekumNearestNoDoubleRoundingExact as TekumNoDouble
+import DASHI.Unified.TOEExistingNonPromotionReuseExact as ExistingBoundary
+import DASHI.Core.AuthorityNonPromotionCore as AuthorityOwner
+import DASHI.Unified.GRQuantumProofTerms as GRTypes
+import DASHI.Physics.Closure.FiniteRegionalSpectrum as UVSpectrum
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -3629,3 +3633,18 @@ unifierBOMRawErrorNoTrendPromotion :
     BOMVersioned.seenRawError BOMVersioned.downstreamTrendEffect → ⊥
 unifierBOMRawErrorNoTrendPromotion =
   BOMVersioned.rawErrorCannotByItselfEstablishTrendImpact
+------------------------------------------------------------------------
+-- Direct non-promotion of finite-model and authority receipts.
+-- Proof ownership remains with the existing canonical source modules.
+------------------------------------------------------------------------
+
+unifierAuthorityBundleCannotPromote :
+  AuthorityOwner.promotesAnyAuthority
+    ExistingBoundary.toeAuthorityBundle ≡ false
+unifierAuthorityBundleCannotPromote =
+  ExistingBoundary.toeAuthorityDoesNotPromote
+
+unifierFiniteUVCannotCloseTerminalPhysicalMatch :
+  GRTypes.UVSpectralClosed UVSpectrum.regulatedUVSurface → ⊥
+unifierFiniteUVCannotCloseTerminalPhysicalMatch =
+  ExistingBoundary.toeFiniteUVDoesNotCreateTerminalPhysicalMatch
