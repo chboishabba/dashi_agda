@@ -322,3 +322,45 @@ module DirectionalPhase where
       a *q ((one *q one +q one *q one +q one *q one) -
             (one *q a +q one *q a +q one *q a) +q a *q a)
   amplitudeThree one a = solve-∀
+
+
+-- Quadratic correction of the SAME directional kernel. The six source
+-- coordinates (1,x,y,x²,xy,y²) are acquired with the existing character
+-- and affine-moment grammar. Ring identities here are exact; analytic
+-- remainder, transcendental evaluation and machine rounding are separate.
+module DirectionalQuadratic where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- Difference between exact distance residual numerator and the
+  -- quadratic approximation, with the positive denominator cleared.
+  residualNumerator : ∀ (e h D two : ℚ) →
+    (two *q e - h) *q D ≡
+      (two *q (e *q D - h)) +q h *q (two - D)
+  residualNumerator e h D two = solve-∀
+
+  -- A quadratic in displacement separates into source and receiver
+  -- quadratics plus two cross terms. Here s/r are already normalized.
+  transverseSeparation : ∀ (sx sy rx ry ux uy : ℚ) →
+    (((rx - sx) *q (rx - sx) +q (ry - sy) *q (ry - sy)) -
+      ((ux *q (rx - sx) +q uy *q (ry - sy)) *q
+       (ux *q (rx - sx) +q uy *q (ry - sy)))) ≡
+    (((rx *q rx +q ry *q ry) -
+        ((ux *q rx +q uy *q ry) *q (ux *q rx +q uy *q ry))) -
+      ((sx *q rx +q sy *q ry - (ux *q sx +q uy *q sy) *q (ux *q rx +q uy *q ry)) +q
+       (sx *q rx +q sy *q ry - (ux *q sx +q uy *q sy) *q (ux *q rx +q uy *q ry)))) +q
+      ((sx *q sx +q sy *q sy) -
+        ((ux *q sx +q uy *q sy) *q (ux *q sx +q uy *q sy)))
+  transverseSeparation sx sy rx ry ux uy = solve-∀
+
+  -- Degree-two specialization of existing affine moment translation.
+  affineSquare : ∀ (a b x : ℚ) →
+    (a +q b *q x) *q (a +q b *q x) ≡
+    (a *q a +q (a *q b +q a *q b) *q x) +q b *q b *q x *q x
+  affineSquare a b x = solve-∀
+
+  affineMixed : ∀ (a b c x y : ℚ) →
+    (a +q c *q x) *q (b +q c *q y) ≡
+    ((a *q b +q b *q c *q x) +q a *q c *q y) +q c *q c *q x *q y
+  affineMixed a b c x y = solve-∀
