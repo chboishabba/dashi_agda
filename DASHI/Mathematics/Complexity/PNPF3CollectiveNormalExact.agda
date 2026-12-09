@@ -1613,3 +1613,60 @@ module PaletteLanguageBoundary where
     backwardXY tri-high tri-high (z , h) = ⊥-elim (rejectEqual tri-high z h)
     backward : Σ TriTruth (λ z → R (patternOf x y z)) → same x y ≡ false
     backward = backwardXY x y
+
+
+-- §141: the affine compatible boundary is a translate of the entire
+-- collective intersection. Reuse exchangeV and differenceMember;
+-- no additional abstract separator carrier or rank postulate.
+module AffineBoundary {n : Nat}
+  (U W : L.F3Subspace (syndromeSpace n))
+  (target base : V n)
+  (baseOK : S.Boundary U W target base) where
+
+  open import Data.Product using (_×_; _,_; proj₁; proj₂)
+
+  Intersection : V n → Set
+  Intersection d = L.Member U d × L.Member W d
+
+  offset : (s : V n) → S.Boundary U W target s →
+    Intersection (minusV s base)
+  offset s ok =
+    differenceMember U (proj₁ ok) (proj₁ baseOK) ,
+    transport (sym exchange)
+      (differenceMember W (proj₂ baseOK) (proj₂ ok))
+    where
+      exchange : minusV s base ≡
+        minusV (minusV target base) (minusV target s)
+      exchange = exchangeV s (minusV target s) base (minusV target base)
+        (trans (restoreV s target) (sym (restoreV base target)))
+
+      transport : ∀ {a b} → a ≡ b → L.Member W a → L.Member W b
+      transport refl h = h
+
+  shiftPair : ∀ (a b d : V n) →
+    addV (addV a d) (minusV b d) ≡ addV a b
+  shiftPair [] [] [] = refl
+  shiftPair (a ∷ as) (b ∷ bs) (d ∷ ds) =
+    cong₂ _∷_ (trans (sym (F.triAdd-assoc a d
+      (F.triAdd (F.triNeg d) b)))
+      (cong (F.triAdd a) (S.restoreTrit d b)))
+      (shiftPair as bs ds)
+
+  shift : (d : V n) → Intersection d →
+    S.Boundary U W target (addV base d)
+  shift d ok =
+    L.addMember U (proj₁ baseOK) (proj₁ ok) ,
+    transport eq (differenceMember W (proj₂ baseOK) (proj₂ ok))
+    where
+      eq : minusV (minusV target base) d ≡ minusV target (addV base d)
+      eq = S.uniqueRight
+        (trans (shiftPair base (minusV target base) d) (restoreV base target))
+
+      transport : ∀ {a b} → a ≡ b → L.Member W a → L.Member W b
+      transport refl h = h
+
+  reopenLabel : ∀ s → addV base (minusV s base) ≡ s
+  reopenLabel s = restoreV base s
+
+  recoverDirection : ∀ d → minusV (addV base d) base ≡ d
+  recoverDirection d = S.cancelV base d
