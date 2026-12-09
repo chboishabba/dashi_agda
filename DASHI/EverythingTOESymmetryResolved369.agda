@@ -1121,6 +1121,8 @@ open import Agda.Builtin.Bool using (Bool; false)
 open import Data.Empty using (⊥)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 open import Data.Nat.Base using (ℕ)
+import DASHI.Reasoning.Trialectic369Selected3BFullGradeActionMaxCutExact as FullGradeCut
+import DASHI.Wikimedia.IbrahimMonster3BLinearShortestFrontierCorrectionExact as IbrahimCut
 
 open import Agda.Builtin.Bool using (false)
 open import Agda.Builtin.Equality using (_≡_; refl)
@@ -11568,3 +11570,33 @@ toeActionstepStyleTargetNeedsOwnAuthorityWitness =
 toeActionstepStyleTargetNeedsOwnAuthorityWitnessIsTrue =
   LegalSemanticTOE.toeActionstepStyleTargetNeedsOwnAuthorityWitnessIsTrue
 
+-- Direct TOE proof-term exports for the canonical Max Cut / kernel BIDI /
+-- ternary-27 / Ibrahim separation. Donor modules retain theorem ownership.
+-- No 27-state coincidence is promoted to Monster representation.
+------------------------------------------------------------------------
+
+toeMaxCut27RotationNotFree :
+  MaxCut369.FullCubeRotationFree → ⊥
+toeMaxCut27RotationNotFree =
+  MaxCut369.toe27FullCubeRotationNotFree
+
+toeMaxCutFullGradeDimensionNotFaithfulness :
+  FullGradeCut.LinearDimensionCreatesFaithfulness → ⊥
+toeMaxCutFullGradeDimensionNotFaithfulness =
+  MaxCut369.toeFullGradeDimensionDoesNotCreateFaithfulness
+
+toeMaxCutIbrahimChartNotAction :
+  IbrahimCut.FiniteChartCreatesLinearMultiplicityAction → ⊥
+toeMaxCutIbrahimChartNotAction =
+  MaxCut369.toeFiniteChartDoesNotCreateLinearMultiplicityAction
+
+toeMaxCutBalabanScaleTransferNotPromoted :
+  ParetoSnowballTOE.BalabanScaleTransferPromotion → ⊥
+toeMaxCutBalabanScaleTransferNotPromoted =
+  ParetoSnowballTOE.balabanScaleTransferPromotionImpossible
+
+toeMaxCutFleet58PlanningDoesNotProve :
+  FleetGapTOE.externalCountCreatesFormalProof
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ false
+toeMaxCutFleet58PlanningDoesNotProve =
+  FleetGapTOE.fleetExternalCountDoesNotCreateFormalDischarge
