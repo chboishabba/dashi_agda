@@ -588,6 +588,10 @@ toeRiemannRHStillOpen :
 toeRiemannRHStillOpen =
   RiemannFrontier.rhNotClaimedByAgdaStatusMirror
 
+open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Bool using (false)
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+
 ------------------------------------------------------------------------
 -- Focused TOE aggregate: generic symmetry-resolved fibre calculus plus the
 -- existing SSP/369 representation-reduction and physics instances.
@@ -679,6 +683,9 @@ open QuantumMetrologyTOE public using
 -- These names come from the normalized YM TOE owner.
 -- No proof is copied here.
 ------------------------------------------------------------------------
+
+-- Reuse the strict Balaban RG normalization and its fail-closed continuum boundary.
+import DASHI.Unified.BalabanRGTOERegression as BalabanRGTOE
 
 open BalabanRGTOE public using
   ( sourceCouplingIsBetaHistoryCoupling
@@ -794,6 +801,9 @@ open YMTOE public using
   ; h6MinimalWardNontriviality
   )
 
+toeBalabanRGReceipt : BalabanRGTOE.BalabanRGTOEReceipt
+toeBalabanRGReceipt =
+  BalabanRGTOE.canonicalBalabanRGTOEReceipt
 
 ------------------------------------------------------------------------
 -- Normalized Balaban density, regular-E, stress, and continuum surfaces.

@@ -62,6 +62,8 @@ on:
       - 'DASHI/Unified/BalabanR559TOEMaxCutValidation.agda'
       - 'DASHI/Unified/BalabanR559TOEUnifiedEverythingValidation.agda'
       - 'DASHI/Physics/Closure/BalabanRGScaleTransferFrontierReceipt.agda'
+      - 'DASHI/EverythingTOESymmetryResolved369.agda'
+      - 'DASHI/Unified/**'
       - 'DASHI/Unifier.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
   push:
@@ -164,6 +166,9 @@ on:
       - 'DASHI/Unifier.agda'
       - 'DASHI/Reasoning/Trialectic369Selected3BFullGradeActionMaxCutExact.agda'
       - 'DASHI/Reasoning/Trialectic369Selected3BProjectedActionMaxCutExact.agda'
+      - 'DASHI/Unified/BalabanRGTOERegression.agda'
+      - 'DASHI/Unified/Everything.agda'
+      - 'DASHI/Unifier.agda'
       - 'DASHI/Physics/Closure/Everything.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
 
@@ -377,6 +382,11 @@ jobs:
           dashi-repo related balabanRGScaleTransferPromotionImpossibleHere --root . --limit 20
           dashi-repo discover 'Balaban R559 same owner direct scale transfer non-promotion TOE max cut' --root . --limit 50
           dashi-repo lineage --prefix DASHI.Unified.BalabanR559 --root .
+          dashi-repo diagnose DASHI/EverythingTOESymmetryResolved369.agda --root .
+          dashi-repo diagnose DASHI/Unifier.agda --root .
+          dashi-repo related BalabanRGTOEReceipt --root .
+          dashi-repo discover 'Balaban regular-E localization Casimir stress RG' --root .
+          dashi-repo lineage --prefix DASHI.Physics.YangMills.Balaban --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -589,6 +599,7 @@ jobs:
             DASHI/Unified/Physics.agda
             DASHI/Unified/OggSSP2BTOEExact.agda
             DASHI/Unified/Physics.agda
+            DASHI/Unified/Everything.agda
             DASHI/Unifier.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda

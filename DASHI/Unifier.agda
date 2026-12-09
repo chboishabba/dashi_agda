@@ -638,6 +638,8 @@ open QuantumMetrologyTOE public using
 -- The legacy Unifier remains a carrier surface.
 -- These proofs are owned by the normalized Yang-Mills TOE module.
 ------------------------------------------------------------------------
+-- Keep theorem-bearing Balaban RG results outside the placeholder axioms below.
+import DASHI.Unified.BalabanRGTOERegression as BalabanRGTOE
 
 open BalabanRGTOE public using
   ( sourceCouplingIsBetaHistoryCoupling
