@@ -238,8 +238,8 @@ decodeEncodeLabel s b tags rest =
 
 -- Consume the literal original four dependent tags in their order.
 sourceTags : ∀ {n} (s : R.Source n) → Tags (phases s)
-sourceTags (R.source h v c (R.tags a b d e) w) with R.rawFour v c
-... | H.four i j k l = a , (b , (d , (e , tt)))
+sourceTags (R.source h v c tags w) with R.rawFour v c | tags
+... | H.four i j k l | R.tags a b d e = a , (b , (d , (e , tt)))
 
 -- Complete native budgeted encoding of an existing source, with
 -- the missing bits supplied by the retained original reservoir.
