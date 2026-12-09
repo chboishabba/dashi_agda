@@ -1755,3 +1755,29 @@ No adaptive Haar flow is asserted. For deterministic normalized retained shifts 
 These are dimension-free direct seam estimates with \(O(\sqrt a)\) gain at a fixed physical separator, for the specified mark class and bounded normalized displacements. They apply to invariant rotated orbit sums by equivariance. In the original triple-copy annealed residual, removal of the large rough event costs at most \(3L_M\sqrt{\Pr(R_k^3)}\|B\|_2\) for one such direct term \(B\) and another mark capped by \(L_M\). No differentiation of the rough indicator or restricted-law RP. The actual raw shape term must still be retained; do not substitute P.83/P.84's fixed-depth horizontal smallness into this distinct raw chart. Arbitrary independent physical exterior changes need not have bounded normalized displacement. The coefficient-norm gain does not establish physical Gram-relative smallness after calibration. The full invariant interacting retained covariance, short/mixed coherent interaction and §57 nonlinear forcing remain unpaid. No common positive physical exponent or new terminal criterion.
 
 Local Python exact 1346 assertions PASS; [checker](https://github.com/chboishabba/dashi_agda/blob/b5bf8d1d81987885ddb8d3b0b476b5426039e053/scripts/check_ym_p408_separator_direct.py), executed Git blob 475e4e15263bb1abfd6de4b7d17ca93dabdae066 matches committed readback. Finite incidence, gradient synthesis, normalization and moment-exponent controls, not continuous Wilson integration or independent analytical or kernel acceptance. Both Clay flags false.
+
+
+## 9 December 2026 — P.408: guard the fixed-smear calibration through the P.98 normalization square
+
+[Full proof, guard.1–4](https://github.com/chboishabba/dashi_agda/blob/b1138eb04e83926eaa94c28c68b881f789bbeb9c/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md). Johl Brown/DASHI, ChatGPT-assisted, user-directed commuting-square continuation; original Wilson/Bałaban, separate JMD/meta-introspector, donor and reviewer attribution retained. P.408 common-rate fixed-smear decrement remains the sole active mathematical target, with individual finite word constants. Reuse the supplied [three fixed local translation probes](https://github.com/chboishabba/dashi_agda/blob/134c59514e1d563bfa60786b1a59e5cc6ec02266/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md) on their existing physical locality/spectral hypotheses, without requiring a uniform inverse or unbounded translations.
+
+For each admitted fixed smeared reflected word and the two right placements at \(n,n+1\), choose two original protected temporal base planes in the common blank periodic arcs. Retain every link based there. Puncture the P.63 raw grid around all complete marked dependencies and their P.98 component incident blankets, leaving the protected planes intact; alternatively use the two planes alone. No original Wilson plaquette has eliminated links on opposite open arcs. Hence the original conditional law factors between the marked interiors, and the exact original decrement is
+\[
+d_{a,p,w}(n)=E[(Q_S F)(Q_S G_n-Q_S G_{n+1})].
+\]
+The grid and guards may depend on the fixed word/placement, with no change to the original law or physical clock. Rectangular-cell response constants are not automatically inherited on the punctured grid. For every retained-link shift \(T_t\) on \(S\), the complete raw marks are unchanged, so the direct term is identically zero, for any deterministic calibration, not just \(O(\sqrt a)\|\alpha_a\|_2\).
+
+Integrate the actual P.98 singleton/root-star components disjoint from \(S\), retaining entire components meeting \(S\). Their incident face inventories remain disjoint and their full compact normalization factors retained in the intermediate marginal on \(R\supset S\). By the guard on the complete incident blankets, \(F_R=Q_R F\) is itself unchanged by shifts of \(S\). With \(L_t=\exp(\mathcal S-\mathcal S\circ T_t)\), \(L_t^R=Q_R L_t\), \(L_t^S=Q_S L_t\), exact Haar marginalization gives \(Q_R(L_tF)=L_t^R F_R\), and
+\[
+Q_S[(L_t/L_t^S-1)F]
+=Q_S[(L_t^R/L_t^S-1)F_R]
+=(Q_S F)(T_t S)-(Q_S F)(S).
+\]
+The analogous identities hold for complete one- and two-mark products. In particular the exact derivative is
+\[
+D_k Q_S F=-\operatorname{Cov}(F,A_k\mid S)
+=-\operatorname{Cov}(F_R,Q_R A_k\mid S)
+\]
+with the true generated score, including all normalization factors. Thus the direct calibration cost is removed by exact support geometry and the normalization square, not by a stronger absolute gradient estimate or a uniform relative Gram condition. The statement is for shifts on the original retained coordinates alone, not arbitrary lifted horizontal shifts. The complete conditional shape response and covariance on the actual retained law remain. P.83/P.84 apply only on their compatible admitted chart; P.98 regular generated action bounds do not imply a subcritical physical interaction. Retain the actual annealed \(\zeta\) covariance, 369 residuals and P.76/P.98 exceptional budgets without conditioning away the retained response. Common fixed-smear physical decrement remains open, no new terminal.
+
+Local Python 168876 exact assertions PASS, [checker](https://github.com/chboishabba/dashi_agda/blob/ea50a50f8658f77f4c0107a045926f89dae6fd37/scripts/check_ym_p408_guarded_normalization.py), executed Git blob 7f0348e3bb9c5c9e17bd731c986c7e0bc3705aae matches committed readback. Actual periodic 4D incidence, guarded P.98 components, rational normalized two-stage shift and retained covariance, negative control of regenerated direct dependence. Existing rational normalization proof owners reused, no new formal kernel replay, continuous Wilson integration or independent analytical acceptance. Both Clay flags false.
