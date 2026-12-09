@@ -15,20 +15,34 @@ function rank(rows,p,pay=()=>{}){
 }
 
 function standard(ids,rowList,pay=()=>{}){
- const n=ids.length,rows=new Map();
- for(let j=0;j<n;j++)for(const r of rowList[ids[j]]){pay();if(!rows.has(r)){pay(n);rows.set(r,Array(n).fill(0))}rows.get(r)[j]=1}
- const a=[...rows.values()],basis=[];let k=0;
- for(let j=0;j<n&&k<a.length;j++){
-  let i=k;while(i<a.length&&!a[i][j]){pay();i++}pay();
-  if(i===a.length)continue;
-  [a[k],a[i]]=[a[i],a[k]];const inv=a[k][j];
-  for(let c=0;c<n;c++){pay();a[k][c]=a[k][c]*inv%3}
-  for(let h=0;h<a.length;h++)if(h!==k){pay();const f=a[h][j];if(f)for(let c=0;c<n;c++){pay();a[h][c]=(a[h][c]+9-f*a[k][c])%3}}
-  basis.push(j);k++;
+ const n=ids.length,piv=new Map(),basis=[],other=[],deps=[];
+ function add(dst,src,f){for(const [i,v] of src){pay();const q=((dst.get(i)??0)+f*v)%3;if(q)dst.set(i,q);else dst.delete(i)}}
+ for(let j=0;j<n;j++){
+  pay();const z=new Map(),p=new Map();for(const i of rowList[ids[j]]){pay();z.set(i,1)}
+  while(z.size){
+   let i=Infinity;for(const q of z.keys()){pay();if(q<i)i=q}
+   const f=z.get(i),old=piv.get(i);
+   if(old){add(z,old.z,3-f);add(p,old.p,f)}
+   else{
+    // z=a_j-A_B p; normalize pivot and retain its exact basis provenance.
+    const zz=new Map(),pp=new Map();add(zz,z,f);add(pp,p,3-f);pp.set(j,f);
+    piv.set(i,{z:zz,p:pp});basis.push(j);break
+   }
+  }
+  if(!z.size){other.push(j);deps.push(p)}
  }
- const bs=new Set(basis),other=[];for(let j=0;j<n;j++){pay();if(!bs.has(j))other.push(j)}
- const D=basis.map((_,i)=>other.map(j=>{pay();return a[i][j]}));
+ const D=basis.map(j=>deps.map(p=>{pay();return p.get(j)??0}));
  return {ids:ids.slice(),basis,other,D}
+}
+
+function components(s,pay=()=>{}){
+ const n=s.ids.length,parent=Array.from({length:n},(_,j)=>j);pay(n);
+ function root(j){while(parent[j]!==j){pay();parent[j]=parent[parent[j]];j=parent[j]}pay();return j}
+ for(let i=0;i<s.basis.length;i++)for(let j=0;j<s.other.length;j++){pay();if(s.D[i][j]){const a=root(s.basis[i]),b=root(s.other[j]);if(a!==b)parent[b]=a}}
+ const groups=new Map(),index=new Map();for(let j=0;j<n;j++){pay();const r=root(j);if(!groups.has(r))groups.set(r,{ids:[],basis:[],other:[],bi:[],oi:[]});const g=groups.get(r);index.set(j,{g,local:g.ids.length});g.ids.push(s.ids[j])}
+ s.basis.forEach((v,i)=>{pay();const {g,local}=index.get(v);g.basis.push(local);g.bi.push(i)});
+ s.other.forEach((v,j)=>{pay();const {g,local}=index.get(v);g.other.push(local);g.oi.push(j)});
+ return [...groups.values()].map(g=>({ids:g.ids,basis:g.basis,other:g.other,D:g.bi.map(i=>g.oi.map(j=>{pay();return s.D[i][j]}))}))
 }
 
 function cutWidth(s,I,pay=()=>{}){
@@ -57,32 +71,33 @@ function projectEntryTree(s,g,tree,pay=()=>{}){
 
 function discover(ids,rowList,k,pay=()=>{},maxExact=12){
  if(!ids.length)return {status:"UNKNOWN"};
- const s=standard(ids,rowList,pay),n=ids.length,all=(1n<<BigInt(n))-1n,cache=new Map(),memo=new Map();
- function width(x){pay();let y=all^x;if(y<x)x=y;if(!cache.has(x))cache.set(x,cutWidth(s,x,pay));return cache.get(x)}
- function count(x){let c=0;while(x){pay();x&=x-1n;c++}return c}
- function leaf(x){let j=0;while(x>1n){pay();x>>=1n;j++}return ids[j]}
- function exact(x){pay();if(memo.has(x))return memo.get(x);
-  let z=null;if(width(x)<=k){
-   if(!(x&(x-1n)))z=leaf(x);
-   else{const first=x&-x;for(let l=(x-1n)&x;l;l=(l-1n)&x){pay();if(!(l&first))continue;const a=exact(l);if(a===null)continue;const b=exact(x^l);if(b!==null){z=[a,b];break}}}
-  }memo.set(x,z);return z
- }
- // Deterministic source-only coalescence; failure is not a width proof.
- let parts=ids.map((v,j)=>({mask:1n<<BigInt(j),tree:v,size:1}));pay(n);
- if(parts.some(p=>width(p.mask)>k))return {status:"WIDTH_GT",reason:"singleton",cuts:cache.size};
- while(parts.length>1){
-  let best=null;
-  for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
-   pay();const a=parts[i],b=parts[j],m=a.mask|b.mask,d=width(m),size=a.size+b.size;
-   if(d<=k&&(!best||d<best.d||d===best.d&&size<best.size))best={i,j,m,d,size}
+ const s=standard(ids,rowList,pay),parts=components(s,pay);
+ let cuts=0,states=0,exactUsed=false;
+ function solve(s){
+  const n=s.ids.length,all=(1n<<BigInt(n))-1n,cache=new Map(),memo=new Map(),ids=s.ids;
+  function width(x){pay();let y=all^x;if(y<x)x=y;if(!cache.has(x)){cache.set(x,cutWidth(s,x,pay));cuts++}return cache.get(x)}
+  function leaf(x){let j=0;while(x>1n){pay();x>>=1n;j++}return ids[j]}
+  function exact(x){pay();if(memo.has(x))return memo.get(x);
+   let z=null;if(width(x)<=k){if(!(x&(x-1n)))z=leaf(x);else{const first=x&-x;for(let l=(x-1n)&x;l;l=(l-1n)&x){pay();if(!(l&first))continue;const a=exact(l);if(a===null)continue;const b=exact(x^l);if(b!==null){z=[a,b];break}}}}
+   memo.set(x,z);states++;return z
   }
-  if(!best)break;
-  const {i,j,m,size}=best,a=parts[i],b=parts[j];pay(parts.length);
-  parts.splice(j,1);parts.splice(i,1,{mask:m,tree:[a.tree,b.tree],size});
+  let p=ids.map((v,j)=>({mask:1n<<BigInt(j),tree:v,size:1}));pay(n);
+  if(p.some(x=>width(x.mask)>k))return {status:"WIDTH_GT",reason:"singleton"};
+  while(p.length>1){
+   let best=null;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){
+    pay();const a=p[i],b=p[j],m=a.mask|b.mask,d=width(m),size=a.size+b.size;
+    if(d<=k&&(!best||d<best.d||d===best.d&&size<best.size))best={i,j,m,d,size}
+   }
+   if(!best)break;
+   const {i,j,m,size}=best,a=p[i],b=p[j];pay(p.length);p.splice(j,1);p.splice(i,1,{mask:m,tree:[a.tree,b.tree],size})
+  }
+  if(p.length===1)return {status:"TREE",tree:p[0].tree};
+  if(n>maxExact)return {status:"UNKNOWN"};
+  exactUsed=true;const tree=exact(all);return tree===null?{status:"WIDTH_GT",reason:"complete subset recurrence"}:{status:"TREE",tree}
  }
- if(parts.length===1)return {status:"TREE",tree:parts[0].tree,method:"coalescence",cuts:cache.size};
- if(n>maxExact)return {status:"UNKNOWN",cuts:cache.size};
- const tree=exact(all);return tree===null?{status:"WIDTH_GT",reason:"complete subset recurrence",cuts:cache.size,states:memo.size}:{status:"TREE",tree,method:"subset recurrence",cuts:cache.size,states:memo.size}
+ const trees=[];for(const part of parts){pay();const z=solve(part);if(z.status!=="TREE")return {...z,cuts,states,components:parts.length};trees.push(z.tree)}
+ function combine(l,r){pay();if(r-l===1)return trees[l];const m=(l+r)>>1;return [combine(l,m),combine(m,r)]}
+ return {status:"TREE",tree:combine(0,trees.length),method:(parts.length>1?"components+":"")+(exactUsed?"subset recurrence":"coalescence"),cuts,states,components:parts.length}
 }
 
 function selfTest(){
@@ -109,5 +124,5 @@ function selfTest(){
  }
  return {cutEqualities:nChecks,entryBounds:graphs,minorChecks:minor,verifiedTrees:trees,verifiedWidthRefusals:neg,entryProjections:100}
 }
-module.exports={standard,cutWidth,entryGraph,projectEntryTree,discover,selfTest};
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,selfTest};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
