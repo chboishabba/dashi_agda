@@ -1968,3 +1968,91 @@ correspondence, persistence/crash recovery, resource/performance
 qualification (no timing gain claimed). Direct repository checkout
 DNS failed and raw URL unavailable; local rustc/cargo/lean/lake/agda
 absent, only focused C++ and Python runs executed. No CI or merge.
+
+
+### 9 December — original-wire theorem source and native persistence execution
+
+Entry 5a20ac4b. Wire source commits fe27d1af, 11112cc0, 102cc940,
+09352f14; native fixture ea8e5a71 and executed qualification cfb2a08a.
+The actual DPR1/DPJ1 format now has a pure structural Lean decoder in
+GRHWireTraceExact. Canonical naturals, header, frame lengths, bounded
+graph/decision records, and independent scope are retained. A DPR1
+root graph survives even an empty record list; DPJ1 frames retain local
+graph/root indices and derive their one-candidate scopes from the
+original progression. No serialized count/cursor authority. GraphProof
+checks every node, including unused ones. WireTrace consumes proofs of
+the actual decisions, not asserted Boolean primality values, and
+maps to the original FrameTrace before exact exhaustion/count.
+
+Pocklington uses the pinned PNT+ donor PrimeCert (Kenny Lau and Bhavik
+Mehta, Apache-2.0), revision 916ee9c35a57af128d5089a69172415051e700ca,
+PrimeCert/Pocklington.lean blob 181b9dcb9a948dd61931d1b37d0518058b18ad39.
+The per-factor pocklington_test supports different witnesses for each
+prime factor of the partial product; no replacement by a common
+primitive-root certificate. Uses donor powModTR/predModKR and
+PocklingtonPred.base. Divisor and prime-field strong rejection have
+literal proof-source theorems. The generic byte_exhausted_count
+conclusion binds decoder equality, root graph evidence and exact
+publicCount. It requires the WireTrace proof; it is not a general
+refinement theorem for C/Rust parsers. No Lean execution.
+
+grh_wire_receipt_lean.py 32b46d3ef62ac400c97b7d6e6b0c2aa648393cff
+reuses original independent Python replay with assertions enabled.
+Concrete source lane caps 64KiB/256 decisions, not native wire limits.
+Emits original bytes, resolved factor proofs, graph/cell/trace
+constructors and actual scoped exact count theorem. No native_decide
+or trusted arithmetic oracle. Six deterministic fixture sources
+executed: DPR1 and DPJ1, 69-bit prime, per-factor distinct witnesses,
+empty interval with unused graph, and divisor; 784 invalid/incomplete
+inputs refused. Source generation does not establish elaboration.
+
+Original pinned C/GMP native suites reconstructed byte-exact, strict
+-O2 -Wall -Wextra -Werror and timeout90; executed:
+- Pocklington 8abd498a: 168 small primes, 831 refusals, 5 wide,
+  173 graph nodes, 4 mutations, 2 wide progression decisions.
+- Restart 9143cb9a: 168 primes, 831 refusals, 4 wide dependencies,
+  3 prefix replays, 129 truncation refusals, strong replay,
+  6 invalid controls and 6 disk controls.
+- Journal 772c5679: 3 frames, 4 valid boundaries, 311 torn-prefix
+  refusals, 7 controls, 314 bytes, 2 primes. This original producer
+  graph is different from the earlier 290-byte hand fixture.
+- CRT 2574e737: 7524 count comparisons, 2340 modes, 677 roundtrips,
+  50 new-prime extensions, 4 refusals, 95 primes.
+- Dynamic scalar ef13d3cb: 14 fields, 3341 modes, 16481 folds,
+  126356 fast vs 4455544 direct arithmetic operations, large-bound
+  fixture passed. Narrow scalar operation counts, not a full-system
+  speedup or signed V3 result.
+
+New test-only check_grh_wire_native.c 1f8be29f6bb71abde8979f2147cc7c78009ff7c6
+uses original discovery and durable writer, closes/reopens every
+journal frame with independent rollback floor, publishes and loads
+original wide snapshot. Native-produced journal (2,1,6,15) has 5
+decisions, 3 primes, all three evidence kinds, 443 bytes. SHA256
+9bc962add4099aeed66063e04e3c440b91e269cfb76d1000dba13b614c4838b1;
+Lean source ee9ede75fc9555c2127cf38204e81bc504b8a82018ffcd85114d09212dad031c.
+Native wide snapshot (1,0,461168601842738790400,461168601842738790401)
+has 1 decision, 1 prime, 106 bytes. SHA256
+8b0c3b5635d228ee932a3edc9961964b6b30c3844a7f418e54b80376329a2757;
+Lean source a43da7b914e022ae28c0b0ac69a69e3b248ab50f0b3b8ccf725136b3f7c37fa2.
+Both generated through the independent emitter, not hand-coded bytes.
+Exact executed check_grh_wire_receipt.py 6c625635bc2db46f3e605c34daa627d24f806a89
+with --native-output FRESH_DIR preserves compiler/native logs, both
+byte files, both Lean sources and native-source.json with explicit
+kernel_accepted false. Seven source blobs pinned; timeout90 per command.
+No actual power-loss simulation or hostile-directory guarantee.
+
+Original local kernel runner check_grh_ep_unconditional.py adds
+--primecert, --wire, --wire-{q,a,lo,hi}, --wire-only; ten wire generic
+audit names statically matched separately from sixty analytic names.
+Wire-only does not build adopted Main, uses same pinned Mathlib
+environment and requires local checkouts. Only after fresh generic
+and concrete Lean replay, audit, and input/source hash checks may
+wire-accepted.json be written. Plan/source receipt is not acceptance.
+Rust/Cargo/Lean/Lake/Agda still unavailable; direct checkout and raw
+URL failed. Eight of fifteen original V3 include source blobs locally
+reconstructed and verified, but full V3/GMP and Rust resident linkage
+not executed; focused resident and original scalar lanes only.
+No new Rust product owner, no changed V3 ABI/source pins, no CI or merge.
+Remaining: actual kernel elaboration/repair, generic native byte
+refinement, full original V3 build/parity and Rust qualification,
+real crash recovery/resource performance, independent RH/GRH.
