@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Local same-toolchain EP admission. No CI, no cross-version oleans.
+Run from clean pinned source checkouts; use --build only after materializing
+all packages of the compact project. Stops at the first missing import or
+failed compiler/axiom receipt. A plan is not a kernel receipt.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+PINS = {
+    'compact': '72fead102f663d5c7a407964a13dc0cf9d977207',
+    'schoenfeld': '0e52d7b1a83fb548f6395546828a923a2e3d9627',
+    'pnt': 'a4fb6989b07e9c76b511807ae93e33e25b820e9b',
+    'zeta': '3e3fef3ffe538d84a5ef7aa986448658b23b7028',
+}
+MATHLIB = '56a005855ea17e0b0958f73ec801ae140b0a1679'
+VERSION = 'leanprover/lean4:v4.35.0'
+TERMINAL = 'GRHEPAlpogeUnconditionalExact'
+NAMES = ('actual_zero_line', 'actual_principal_source', 'unconditional_ep1',
+         'unconditional_ep3', 'unconditional_least_prime_margin',
+         'actual_interval_source', 'actual_li_increment',
+         'unconditional_interval_count', 'unconditional_interval_witness')
+PREFIX = 'Dashi.GRHEPAlpogeUnconditionalExact.'
+AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+
+
+def git(root, *args):
+    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def verify_checkout(root, pin):
+    require(git(root, 'rev-parse', 'HEAD') == pin, f'wrong revision: {root}')
+    require(not git(root, 'status', '--porcelain', '--untracked-files=no'), f'dirty tracked files: {root}')
+    require(not any(x[0] == 'S' or x[0].islower() for x in git(root, 'ls-files', '-v').splitlines()),
+            f'hidden tracked files: {root}')
+
+
+def check_project(root):
+    require((root/'lean-toolchain').read_text().strip() == VERSION, f'wrong toolchain: {root}')
+    manifest = json.loads((root/'lake-manifest.json').read_text())
+    require([p['rev'] for p in manifest['packages'] if p['name'] == 'mathlib'] == [MATHLIB],
+            f'wrong Mathlib pin: {root}')
+    return manifest
+
+
+def imports(source):
+    # Lean nested block comments and line comments; imports in comments do not count.
+    depth = 0
+    clean = []
+    i = 0
+    while i < len(source):
+        if source.startswith('/-', i):
+            depth += 1; i += 2
+        elif depth and source.startswith('-/', i):
+            depth -= 1; i += 2
+        elif not depth and source.startswith('--', i):
+            end = source.find('\n', i)
+            i = len(source) if end < 0 else end
+        else:
+            clean.append(source[i] if not depth else ('\n' if source[i] == '\n' else ' '))
+            i += 1
+    require(depth == 0, 'unterminated block comment')
+    out = []
+    for line in ''.join(clean).splitlines():
+        m = re.match(r'^\s*(?:(?:public|private|meta)\s+)*import\s+(.*)$', line)
+        if m:
+            out.extend(x for x in m.group(1).split() if x != 'all')
+    return out
+
+
+def graph(roots, endpoint, external):
+    order, visiting, done = [], set(), set()
+    def visit(name):
+        if name in done or external(name):
+            return
+        require(name not in visiting, 'import cycle: '+name)
+        require(re.fullmatch(r'[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*', name), 'unsupported module: '+name)
+        rel = Path(*name.split('.')).with_suffix('.lean')
+        candidates = [r/rel for r in roots if (r/rel).is_file()]
+        require(candidates, 'missing source import: '+name)
+        source = candidates[0].read_bytes()
+        require(all(p.read_bytes() == source for p in candidates), 'conflicting module bytes: '+name)
+        visiting.add(name)
+        for dep in imports(source.decode('utf-8')):
+            visit(dep)
+        visiting.remove(name)
+        done.add(name)
+        order.append((name, candidates[0], hashlib.sha256(source).hexdigest()))
+    visit(endpoint)
+    return order
+
+
+def audit(log):
+    found = {}
+    for match in re.finditer(r"(?:^|\n)[^\n]*?'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log):
+        name, deps = match.groups()
+        if name not in {PREFIX+n for n in NAMES}:
+            continue
+        require(name not in found, 'duplicate axiom receipt: '+name)
+        values = set(x.strip() for x in (deps or '').split(',') if x.strip())
+        require(values <= AXIOMS, 'unexpected axioms: '+name+' '+str(values-AXIOMS))
+        found[name] = sorted(values)
+    require(set(found) == {PREFIX+n for n in NAMES}, 'missing terminal axiom receipts')
+    return found
+
+
+def self_test():
+    import tempfile
+    assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
+    good = '\n'.join(f"'{PREFIX+n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in NAMES)
+    assert len(audit(good)) == 9
+    for bad in (good.replace('propext', 'sorryAx', 1), good.split('\n',1)[1], good+'\n'+good):
+        try: audit(bad)
+        except ValueError: pass
+        else: raise AssertionError('accepted bad receipt')
+    with tempfile.TemporaryDirectory() as tmp:
+        a,b = Path(tmp)/'a',Path(tmp)/'b'; a.mkdir(); b.mkdir()
+        (a/'A.lean').write_text('import B\n'); (a/'B.lean').write_text('import Mathlib\n')
+        assert [x[0] for x in graph([a,b], 'A', lambda n:n=='Mathlib')] == ['B','A']
+        (b/'B.lean').write_text('import C\n')
+        for roots, name in (([a,b],'A'),([a],'C')):
+            try: graph(roots,name,lambda n:n=='Mathlib')
+            except ValueError: pass
+            else: raise AssertionError('accepted invalid graph')
+        (a/'B.lean').write_text('import A\n')
+        try: graph([a],'A',lambda n:False)
+        except ValueError: pass
+        else: raise AssertionError('accepted cycle')
+    print('PASS: comment/import parsing, nine axiom receipts, three receipt refusals, graph order and three graph refusals')
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ('compact','schoenfeld','pnt','zeta','ep','output'):
+        p.add_argument('--'+k,type=Path)
+    p.add_argument('--ep-revision')
+    p.add_argument('--timeout',type=int,default=90)
+    p.add_argument('--build',action='store_true')
+    p.add_argument('--self-test',action='store_true')
+    args = p.parse_args()
+    if args.self_test:
+        self_test(); return
+    require(all(getattr(args,k) is not None for k in ('compact','schoenfeld','pnt','zeta','ep','output','ep_revision')), 'all checkout paths, output and EP revision required')
+    require(args.timeout>0, 'positive timeout required')
+    if args.build:
+        require(shutil.which('lake') and shutil.which('lean'), 'local Lean/Lake unavailable; no kernel receipt')
+    paths = {k:getattr(args,k).resolve() for k in PINS}
+    ep = args.ep.resolve()
+    out = args.output.resolve()
+    require(not out.exists(), 'output must be a fresh directory')
+    for k,root in paths.items(): verify_checkout(root,PINS[k])
+    verify_checkout(ep,args.ep_revision)
+    compact = paths['compact']/'grh-compact'
+    manifests = [check_project(x) for x in (compact,paths['schoenfeld'],paths['pnt'])]
+    roots = [ep/'Docs/support/reference', paths['zeta']/'Imported/reference/zeta23', paths['schoenfeld'], paths['pnt']]
+    # Use the full same-revision PNT source, rejecting any conflicting
+    # duplicate module in the Schoenfeld subset rather than shadowing it.
+    def is_core(n): return n=='Main' or n.split('.')[0] in {'Mathlib','Init','Lean','Std','Batteries','Aesop','Qq','ProofWidgets','Plausible','LeanSearchClient','ImportGraph','Cli'}
+    order = graph(roots,TERMINAL,is_core)
+    def verify_graph_sources():
+        for name,src,digest in order:
+            owner=next(r for r in [ep,*paths.values()] if src.is_relative_to(r))
+            rel=str(src.relative_to(owner))
+            require(git(owner,'rev-parse','HEAD:'+rel)==git(owner,'hash-object','--no-filters',str(src)), 'untracked or altered source: '+name)
+            require(hashlib.sha256(src.read_bytes()).hexdigest()==digest,'source changed: '+name)
+    verify_graph_sources()
+    out.mkdir(parents=True)
+    (out/'graph.json').write_text(json.dumps([(n,str(f),h) for n,f,h in order],indent=2)+'\n')
+    print('source graph:',len(order),'modules; plan only' if not args.build else 'build requested')
+    if not args.build: return
+    # One toolchain environment. Build original Main from pinned source,
+    # not imported from a differently versioned workspace.
+    env = dict(os.environ)
+    for k in ('ELAN_TOOLCHAIN','LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT','LEAN_CC'): env.pop(k,None)
+    def run(cmd, label, cwd=compact, e=env):
+        with (out/(label+'.log')).open('w') as log:
+            subprocess.run(cmd,cwd=cwd,env=e,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=args.timeout)
+        return (out/(label+'.log')).read_text()
+    version=run(['lake','env','lean','--version'],'version')
+    require(re.search(r'\bversion 4\.35\.0\b',version), 'unexpected compiler version')
+    for pkg in manifests[0]['packages']:
+        verify_checkout(compact/manifests[0].get('packagesDir','.lake/packages')/pkg['name'],pkg['rev'])
+    run(['lake','build','Main'],'main')
+    # Lake supplies the pinned binary and environment. Prepend only the
+    # fresh output root after Lake sets its own LEAN_PATH.
+    build=out/'olean'; build.mkdir()
+    local=['lake','env','bash','-c','export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"; shift; exec "$@"','_',str(build)]
+    for name,src,digest in order:
+        require(hashlib.sha256(src.read_bytes()).hexdigest()==digest,'source changed: '+name)
+        dest=build/Path(*name.split('.')).with_suffix('.olean'); dest.parent.mkdir(parents=True,exist_ok=True)
+        root=next(r for r in roots if src.is_relative_to(r))
+        run(local+['lean','--root='+str(root),'-o',str(dest),str(src)],name)
+    receipts=audit((out/(TERMINAL+'.log')).read_text())
+    run(local+['leanchecker','--fresh','--verbose',TERMINAL],'fresh-replay')
+    require('replaying '+TERMINAL+' with --fresh' in (out/'fresh-replay.log').read_text(),'missing fresh replay marker')
+    for k,root in paths.items(): verify_checkout(root,PINS[k])
+    verify_checkout(ep,args.ep_revision)
+    for pkg in manifests[0]['packages']:
+        verify_checkout(compact/manifests[0].get('packagesDir','.lake/packages')/pkg['name'],pkg['rev'])
+    verify_graph_sources()
+    (out/'accepted.json').write_text(json.dumps({'ep_revision':args.ep_revision,'pins':PINS,'axioms':receipts},indent=2)+'\n')
+    print('LOCAL KERNEL RECEIPT:',out/'accepted.json')
+
+
+if __name__=='__main__':
+    try: main()
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        sys.exit('BLOCKED: '+str(exc))
