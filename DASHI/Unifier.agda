@@ -6,6 +6,8 @@ import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact
 import DASHI.Interop.SLRStructuralReceiptFirewallExact
 import DASHI.Interop.SLRNoPathFirewallExact
 import DASHI.Biology.EmbodiedSocialEcologyRelationalHistoryObligationExact as SituatedReachabilityTOE
+
+import DASHI.Physics.Foundations.PhasedArrayDirectionFindingExact as PlasmaAperture
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -1838,3 +1840,19 @@ unifierSituatedReachabilityZKPFrame :
   SituatedReachabilityTOE.SituatedReachabilityZKPFrame
 unifierSituatedReachabilityZKPFrame =
   SituatedReachabilityTOE.canonicalSituatedReachabilityZKPFrame
+------------------------------------------------------------------------
+-- Reuse the finite aperture-support discriminator.
+-- The source experiment does not discharge a Maxwell far-field theorem.
+------------------------------------------------------------------------
+
+toeLaserSupportIsNotElectronicWeighting :
+  PlasmaAperture.laserInducedPlasmaSupport ≡
+  PlasmaAperture.electronicallyWeightedSupport → ⊥
+toeLaserSupportIsNotElectronicWeighting =
+  PlasmaAperture.laserSupportIsNotElectronicWeighting
+
+toeNearFieldContrastIsNotFarFieldGain :
+  PlasmaAperture.measuredNearFieldContrast ≡
+  PlasmaAperture.demonstratedFarFieldGain → ⊥
+toeNearFieldContrastIsNotFarFieldGain =
+  PlasmaAperture.nearFieldContrastIsNotFarFieldGain
