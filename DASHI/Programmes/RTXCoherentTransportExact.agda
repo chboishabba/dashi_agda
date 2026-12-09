@@ -510,3 +510,27 @@ module LearnedMaterialConsumers where
   -- with the six spatial monomials is required. Once the decoder emits
   -- a physical response and a signed defect, the exact finite detector
   -- integral is the same SpectralResponse.spectralControlExact theorem.
+
+
+-- Keep the quadratic phase exponential rather than its first-order
+-- expansion. DirectionalQuadratic.transverseSeparation provides the
+-- source/receiver split. This child law transports the chirp to an affine
+-- radix placement. For x=a+b*v: Q'=b²Q, f'=b(f+2Qa).
+-- The placement-dependent frequency is essential: caching only by grammar
+-- node and depth is not valid for different chirp child frequencies.
+module ChirpRadix where
+  open import Data.Rational.Base using (ℚ)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  childChirp : ∀ (f g A B C a b t x y : ℚ) →
+    (f *q (a +q t *q x) +q g *q (b +q t *q y)) +q
+      ((A *q (a +q t *q x) *q (a +q t *q x) +q
+        B *q (a +q t *q x) *q (b +q t *q y)) +q
+        C *q (b +q t *q y) *q (b +q t *q y)) ≡
+    (((f *q a +q g *q b) +q
+        ((A *q a *q a +q B *q a *q b) +q C *q b *q b)) +q
+      (t *q (f +q A *q a +q A *q a +q B *q b) *q x +q
+       t *q (g +q B *q a +q C *q b +q C *q b) *q y)) +q
+      t *q t *q ((A *q x *q x +q B *q x *q y) +q C *q y *q y)
+  childChirp f g A B C a b t x y = solve-∀
