@@ -266,6 +266,7 @@ on:
       - 'DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda'
       - 'tests/test_governed_legal_workflow_toe_convergence.py'
       - 'Docs/architecture/GovernedLegalWorkflowTOEDirectFirewalls.puml'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda'
       - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda'
       - 'DASHI/Unified/FleetFormalGapTOEExact.agda'
       - 'DASHI/Unified/FleetFormalGapTOERegression.agda'
@@ -940,6 +941,10 @@ jobs:
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+            DASHI/Unified/FleetFormalGapTOEExact.agda
+            DASHI/Unified/FleetFormalGapTOERegression.agda
             DASHI/Unifier.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
