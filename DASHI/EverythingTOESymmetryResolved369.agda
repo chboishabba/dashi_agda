@@ -3896,3 +3896,10 @@ toeNavierStokesR650ClayPromotionRemainsFalse :
   NSTOE.NSR650.round650ClayPromotion ≡ false
 toeNavierStokesR650ClayPromotionRemainsFalse =
   NSTOE.toeNSR650ClayPromotionRemainsFalse
+-- Reuse the existing exact finite GR/quantum proof-term regression.
+-- It contains a terminal physical non-promotion theorem.
+import DASHI.Unified.GRQuantumProofTermRegression
+
+-- Exact complexity non-promotion and simulation-preservation gates.
+import DASHI.Unified.ResidualWidthNonPromotionTOEExact
+import DASHI.Unified.ResidualWidthNonPromotionTOERegression
