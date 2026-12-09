@@ -940,3 +940,34 @@ Remaining: direct original-stencil conic geometry inverse, normal fusion,
 actual spectral/calibration and correspondence error, real capture,
 independent morphology, personal ROM/manufacture, interval and kernel
 acceptance. No native RTX invocation, SLR or CI.
+
+
+## 2026-12-09 — direct RGB/photometric mesh inverse
+
+The existing SMII differential owner now includes finite cleared-centroid
+and two-slope parameter recovery on a restricted fixed-xy nonnegative
+graph chart, a centroid-only collision, and an explicit free-tangent
+centroid+normal collision. Source-written, no Agda kernel check.
+Attribution: Kahl/Hartley, Multiple-View Geometry Under the L-infinity
+Norm (2008), DOI 10.1109/TPAMI.2007.70824; Park, Sinha, Matsushita,
+Tai, Kweon, Multiview Photometric Stereo Using Planar Mesh
+Parameterization (ICCV 2013). Continuous perspective and cross-product
+normal cone, SVD/float correspondence are separate analytic obligations.
+
+SMII direct_capture.py reuses original camera and photometric observation
+owners; fixed positive-depth perspective cone on each original stencil,
+nonlinear oriented face normal cone, declared displacement/regularization
+policy, bounded local dense SLSQP, independent original pixel/depth/
+visibility/normal holdout and existing deformation gates. No common
+anchor, matched sample roster or intermediate metric sphere. Training
+necessary tangent and camera rows yield conservative pairwise SVD
+coordinate bounds retaining weak directions and unobserved prior.
+51 isolated tests passed (7 new); distinct centroid-only tilt fixture
+rank 3->5 of 9, depth coordinate bound 100->16.71146mm, tangent
+coordinates remain prior-limited. 100 exact tangent collision controls.
+See SMII PR #77 roadmap for analytic derivation, numerical guard,
+source hashes, limitations, synthetic outcomes and PlantUML. No
+full installed/whole-body, real calibration, licensed model or kernel
+acceptance. Next: bounded sparse regional inversion, real calibrated
+appearance correspondence and actual independent morphology, personal
+ROM/manufacture. No SLR or CI.
