@@ -303,3 +303,14 @@ activationBudgetNN t tNN dNN =
     term c i j cNN =
       C.mul-nonNeg cNN
         (C.mul-nonNeg (activationPowNN i tNN) (activationPowNN j dNN))
+
+
+------------------------------------------------------------------------
+-- P.408: fixing the identity temporal holonomy adds gauge-charged
+-- trace weights to BOTH numerator and denominator. Exact cleared
+-- comparison; no assumption on the sign of the normalized difference.
+------------------------------------------------------------------------
+
+holonomyChargeRatioDifference : ∀ d0 dc z0 zc →
+  (d0 + dc) * z0 - d0 * (z0 + zc) ≡ dc * z0 - d0 * zc
+holonomyChargeRatioDifference d0 dc z0 zc = Ring.solve-∀ d0 dc z0 zc
