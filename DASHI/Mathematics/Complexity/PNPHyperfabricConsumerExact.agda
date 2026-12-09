@@ -861,3 +861,55 @@ module DetachedIncidence (Scope Var : Set)
     H.GlobalSection Fabric.fabric
   glueSection l r left right =
     Fabric.realize (glue l r) (glueFeasible l r left right)
+
+
+-- §140: instantiate the retained suffix fibre on the exact original
+-- uncovered-row and available-column masks. This does not identify
+-- selected prefix histories or grant authority to historical blockers.
+module CoverBoundaryFibre (Row Var : Set) (Inc : Row → Var → Set) where
+  record Key : Set where
+    field
+      remaining : Row → Bool
+      available : Var → Bool
+  open Key
+
+  ExactlyOne : (Var → Bool) → Row → Set
+  ExactlyOne x j = Σ Var (λ v → Inc j v ×
+    ((x v ≡ true) × (∀ u → Inc j u → x u ≡ true → u ≡ v)))
+
+  Accept : Key → (Var → Bool) → Set
+  Accept k x =
+    (∀ v → x v ≡ true → available k v ≡ true) ×
+    (∀ j → remaining k j ≡ true → ExactlyOne x j)
+
+  SameKey : Key → Key → Set
+  SameKey k l =
+    (∀ j → remaining k j ≡ remaining l j) ×
+    (∀ v → available k v ≡ available l v)
+
+  transportLocal : ∀ {k l x} → SameKey k l → Accept k x → Accept l x
+  transportLocal (rows , cols) (inside , cover) =
+    (λ v selected → trans (sym (cols v)) (inside v selected)) ,
+    (λ j live → cover j (trans (rows j) live))
+
+  sameKeySym : ∀ {k l} → SameKey k l → SameKey l k
+  sameKeySym (rows , cols) = (λ j → sym (rows j)) , (λ v → sym (cols v))
+
+  Fibre : Key → Set
+  Fibre k = Σ (Var → Bool) (Accept k)
+
+  reopenLocal : ∀ {k l} → SameKey k l → Fibre k → Fibre l
+  reopenLocal eq (x , ok) = x , transportLocal eq ok
+
+  reopenPreservesAssignment : ∀ {k l} (eq : SameKey k l) (w : Fibre k) →
+    proj₁ (reopenLocal eq w) ≡ proj₁ w
+  reopenPreservesAssignment eq (x , ok) = refl
+
+  localEmptyTransport : ∀ {k l} → SameKey k l → (Fibre k → ⊥) → Fibre l → ⊥
+  localEmptyTransport eq reject w = reject (reopenLocal (sameKeySym eq) w)
+
+-- The existing SelectedCore.blockedAlternative and rowExhaust
+-- constructors authorize a freshly rebuilt original proof. A same-key
+-- local emptiness result is deliberately NOT an automatic Dead proof
+-- for a different selected prefix. The executable rebind supplies the
+-- new conflict witnesses and replays these same constructors.
