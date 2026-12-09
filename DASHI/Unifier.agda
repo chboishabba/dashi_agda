@@ -359,6 +359,8 @@ import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
 import DASHI.Unified.Fleet58ManifestAcquisitionExact as FleetManifestTOE
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 import DASHI.Unified.SingularBasinCoarseRGTOEExact as SingularBasinTOE
+import DASHI.Moonshine.Base369Monster3BSeventyEightExceptionalE6BidiExact as E6F3Five
+import DASHI.Moonshine.MonsterThreeLocalE8LeechBridgeExact as E8E6A2
 import DASHI.Unified.BrainFMRI as BrainFMRI
 import DASHI.Reasoning.TrialecticBraidedTwoEyedCoordinationExact as BraidedTransferTOE
 import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryTOE
@@ -2495,3 +2497,34 @@ unifierCurrentFleet58DoesNotBecomeGate4SameObject :
   CurrentHyper.Fleet58IsGate4SameObject → ⊥
 unifierCurrentFleet58DoesNotBecomeGate4SameObject =
   CurrentHyper.currentFleet58DoesNotBecomeGate4SameObject
+
+------------------------------------------------------------------------
+-- E6 / F3^5 quadratic and E8 / E6 x A2 comparison max-cut.
+-- Owner modules retain theorem authority.
+------------------------------------------------------------------------
+
+unifierE6F3FiveQuadraticBoundary :
+  E6F3Five.E6F3FiveQuadraticBoundary
+unifierE6F3FiveQuadraticBoundary =
+  E6F3Five.canonicalE6F3FiveQuadraticBoundary
+
+unifierE6F3FivePartition =
+  E6F3Five.fiveTritQuadraticPartition
+
+unifierE6F3FiveCardinalityDoesNotCreateRecognition :
+  E6F3Five.F3FiveCardinalityCreatesE6RootRecognition → ⊥
+unifierE6F3FiveCardinalityDoesNotCreateRecognition =
+  E6F3Five.f3FiveCardinalityDoesNotCreateE6RootRecognition
+
+unifierE8E6A2RootArithmeticBoundary :
+  E8E6A2.E8E6A2RootArithmeticBoundary
+unifierE8E6A2RootArithmeticBoundary =
+  E8E6A2.canonicalE8E6A2RootArithmeticBoundary
+
+unifierE8RootArithmeticAsE6PlusA2Orbits =
+  E8E6A2.eEightRootCountAsE6PlusA2Orbits
+
+unifierE8E6A2ArithmeticDoesNotCreateF3FiveRecognition :
+  E8E6A2.E6A2ArithmeticCreatesF3FiveE8Recognition → ⊥
+unifierE8E6A2ArithmeticDoesNotCreateF3FiveRecognition =
+  E8E6A2.e6A2ArithmeticDoesNotCreateF3FiveE8Recognition
