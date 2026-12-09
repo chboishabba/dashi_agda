@@ -381,6 +381,7 @@ import DASHI.Physics.Closure.BrainConnectomeFMRIObservationQuotient as BrainObse
 import DASHI.Physics.Closure.BidirectionalBrainObservationQuotient as BrainBidirectional
 import DASHI.Unified.InvariantSpine as BrainSpine
 
+import DASHI.Promotion.CrossDomainClaimPromotionBoundary as CrossDomainBoundary
 
 -- Reuse source-owned legal governance non-promotion proofs.
 import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
@@ -2016,3 +2017,45 @@ toeRHCanonicalNearSignForcesLinearCutoff :
     RHAdaptiveCutoff.canonicalAdaptiveCutoffCrossingBoundary ≡ true
 toeRHCanonicalNearSignForcesLinearCutoff =
   RHAdaptiveCutoff.canonicalNearSignWindowForcesLinearCutoff
+-- Fermentation control observation and non-promotion surface.
+------------------------------------------------------------------------
+
+toeFermentationControlBoundary :
+  CrossDomainBoundary.FermentationControlBoundary
+toeFermentationControlBoundary =
+  CrossDomainBoundary.canonicalFermentationControlBoundary
+
+toeFermentationControlZKPFrame :
+  CrossDomainBoundary.FermentationControlZKPFrame
+toeFermentationControlZKPFrame =
+  CrossDomainBoundary.canonicalFermentationControlZKPFrame
+
+toeClockElapsedDoesNotCreateFeedReadiness :
+  CrossDomainBoundary.ClockElapsedCreatesFeedReadiness → ⊥
+toeClockElapsedDoesNotCreateFeedReadiness =
+  CrossDomainBoundary.clockElapsedDoesNotCreateFeedReadiness
+
+toeVisibleVolumeDoesNotCreateSubstrateDepletion :
+  CrossDomainBoundary.VisibleVolumeCreatesSubstrateDepletion → ⊥
+toeVisibleVolumeDoesNotCreateSubstrateDepletion =
+  CrossDomainBoundary.visibleVolumeDoesNotCreateSubstrateDepletion
+
+toePHDoesNotCreateTotalTitratableAcidity :
+  CrossDomainBoundary.PHCreatesTotalTitratableAcidity → ⊥
+toePHDoesNotCreateTotalTitratableAcidity =
+  CrossDomainBoundary.pHDoesNotCreateTotalTitratableAcidity
+
+toeActivationProtocolDoesNotCreateMaintenancePolicy :
+  CrossDomainBoundary.ActivationProtocolCreatesMaintenancePolicy → ⊥
+toeActivationProtocolDoesNotCreateMaintenancePolicy =
+  CrossDomainBoundary.activationProtocolDoesNotCreateMaintenancePolicy
+
+toeHighHydrationPreferenceDoesNotCreateMachineAdmissibility :
+  CrossDomainBoundary.HighHydrationPreferenceCreatesMachineAdmissibility → ⊥
+toeHighHydrationPreferenceDoesNotCreateMachineAdmissibility =
+  CrossDomainBoundary.highHydrationPreferenceDoesNotCreateMachineAdmissibility
+
+toeSingleTrajectoryDoesNotCreateOptimalFeedPolicy :
+  CrossDomainBoundary.SingleTrajectoryCreatesOptimalFeedPolicy → ⊥
+toeSingleTrajectoryDoesNotCreateOptimalFeedPolicy =
+  CrossDomainBoundary.singleTrajectoryDoesNotCreateOptimalFeedPolicy
