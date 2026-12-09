@@ -1360,11 +1360,14 @@ function supportCoreCampaign(){
 
 // Source-local lookup antichain; proof node IDs and old DAGs never deleted.
 // Reuse subsumeSource's first-literal indexing on relative support masks.
-function supportCoreIndex(n,cores,B,packed=false){
+function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0){
  const active=new Set(),pivot=new Map(),inc=new Map(),bits=new Map();
  const stats={coreLookups:0,coreTests:0,coreInsertions:0,coreSubsumed:0,coreRetired:0,maxCoreFrontier:0};
  const unit=packed?1+Math.ceil(n/32):n+1,pay=()=>B.pay(unit);
  let stamped=false,generation=0;const cleanTokens=new WeakMap();
+ ck(Number.isSafeInteger(publicationWindow)&&publicationWindow>=0&&publicationWindow<=2048,"publication window");
+ const journal=[],published=new Map();
+ if(publicationWindow){B.pay(1+publicationWindow);Object.assign(stats,{corePublicationQueries:0,corePublicationTests:0,corePublicationRetired:0,corePublicationOverflow:0})}
  function members(k){let a=[];while(k){pay();let b=k&-k;a.push(b);k^=b}return a}
  function add(M,b,i){pay();if(!M.has(b))M.set(b,new Set());M.get(b).add(i)}
  function remove(M,b,i){pay();let z=M.get(b);ck(z&&z.delete(i),"core posting");if(!z.size)M.delete(b)}
@@ -1380,14 +1383,32 @@ function supportCoreIndex(n,cores,B,packed=false){
  function probe(k,prior=null,added=0n){
   if(!stamped){stamped=true;Object.assign(stats,{coreDeltaLookups:0,coreDeltaFallbacks:0,coreDeltaTests:0})}
   pay();let p=prior&&cleanTokens.get(prior),hit=null,best=null;
-  if(p&&p.generation===generation&&typeof added==="bigint"&&added>0n&&!(added&(added-1n))&&!(p.mask&added)&&(p.mask|added)===k){
+  const extendsOne=p&&typeof added==="bigint"&&added>0n&&!(added&(added-1n))&&!(p.mask&added)&&(p.mask|added)===k;
+  const age=p?generation-p.generation:Infinity;
+  if(extendsOne&&(age===0||publicationWindow&&age<=publicationWindow)){
    stats.coreLookups++;stats.coreDeltaLookups++;
    for(let i of inc.get(added)??[]){pay();stats.coreTests++;stats.coreDeltaTests++;
     if((cores[i]&k)!==cores[i])continue;let b=bits.get(i)[0]??0n;
     // Both posting sets preserve insertion order on shared IDs.
     if(hit===null||b<best){hit=i;best=b}
    }
-  }else{stats.coreDeltaFallbacks++;hit=find(k)}
+   // Old surviving cores without added were excluded by the token.
+   // Only the bounded publication delta may introduce another hit.
+   if(age>0){
+    stats.corePublicationQueries++;
+    for(let g=p.generation+1;g<=generation;g++){
+     pay();let entry=journal[(g-1)%publicationWindow];
+     ck(entry&&entry.g===g,"publication journal generation");
+     let i=entry.i;
+     if(!active.has(i)||published.get(i)!==g){stats.corePublicationRetired++;continue}
+     if(cores[i]&added)continue; // already checked in incidence posting
+     stats.corePublicationTests++;stats.coreTests++;
+     if((cores[i]&k)!==cores[i])continue;
+     let b=bits.get(i)[0]??0n;
+     if(hit===null||b<best||b===best&&g<(published.get(hit)??0)){hit=i;best=b}
+    }
+   }
+  }else{if(publicationWindow&&extendsOne&&age>publicationWindow)stats.corePublicationOverflow++;stats.coreDeltaFallbacks++;hit=find(k)}
   let token=null;
   if(hit===null){B.pay();token={};cleanTokens.set(token,{mask:k,generation})}
   return {hit,token}
@@ -1407,13 +1428,13 @@ function supportCoreIndex(n,cores,B,packed=false){
    for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
    // Precharge all exact retirement and publication operations.
    for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay(unit*(2*bs.length+3))}
-   B.pay(unit*(2*a.length+3)+(stamped?1:0));
+   B.pay(unit*(2*a.length+3)+(stamped?1:0)+(publicationWindow&&stamped?2+drop.length:0));
    // No meter calls below this point: one synchronous publication.
-   for(let j of drop)retire(j);
+   for(let j of drop){retire(j);if(publicationWindow)published.delete(j)}
    active.add(i);bits.set(i,a);
    const put=(M,b)=>{if(!M.has(b))M.set(b,new Set());M.get(b).add(i)};
    put(pivot,a[0]??0n);for(let b of a)put(inc,b);
-   stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size);if(stamped)generation++
+   stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size);if(stamped){generation++;if(publicationWindow){published.set(i,generation);journal[(generation-1)%publicationWindow]={g:generation,i}}}
   }catch(e){if(e instanceof Refusal){Object.assign(stats,prior)}throw e}
  }
  return {find,probe,insert,stats,frontier:()=>[...active]}
