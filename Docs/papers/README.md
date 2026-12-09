@@ -134,3 +134,6 @@ remain separate.
 - [Paper 10: Exact cyclotomic intertwiners for finite Heisenberg representations](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) on #1545 retains its ternary Monster normalizer focus and adds a binary Leech central-extension comparison. Mathematical consolidation remains #1217.
 
 Neither is promoted into the live core corpus. See PublicationRoadmap.md for dependencies, acceptance and scope. Paper 9 stays independent; no new Paper 11, PDF generation, Clay or terminal unification promotion.
+## 28 November 2026 — paper-family reconciliation
+
+See [PaperFamilyReconciliation20261128.md](PaperFamilyReconciliation20261128.md) for all ten numbered families and pinned owner drafts. Independent working manuscripts now include revived Paper 2 (#1554), Paper 9 and Paper 10 (#1546, Paper 10 mathematical owner TOE #1217). The historical Paper 2 and Papers 4–7 remain support. The three live core papers, renderer and generated satellite index stay unchanged in scope. The older #1529 Paper 9 pointer is historical; use the #1546 owner draft. Current source claims and proof acceptance are separate.
