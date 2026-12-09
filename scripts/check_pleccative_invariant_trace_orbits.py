@@ -73,6 +73,21 @@ def certify():
         if norm==2:return 'norm_two',2,norm
         if v in residues:return 'root',3,norm
         return 'norm_one_other',1,norm
+    relative_gram=mod(qchart.T*g*qchart)
+    js=j[:4,:4]
+    assert relative_gram[:4,4:]==mod(-js)
+    assert relative_gram[4:,4:]==zeros(4)
+    parents=list(product(range(3),repeat=4))
+    for y in parents:
+        values=Counter()
+        yy=Matrix(y)
+        base=int((yy.T*relative_gram[:4,:4]*yy)[0])*2
+        for z in parents:
+            x=Matrix(y+z)
+            q=int((x.T*relative_gram*x)[0])*2%3
+            assert q==(base-int((yy.T*js*Matrix(z))[0]))%3
+            values[q]+=1
+        assert values==(Counter({0:27,1:27,2:27}) if any(y) else Counter({0:81}))
     states=list(product(range(3),repeat=8));classes=Counter()
     norms=Counter();hidden=spurious=0;checks=0;max_zero=Counter()
     for x in states:
