@@ -2,7 +2,7 @@
 
 Reuse the original pinned literal Golay/MOG alignment and real lift.
 No source word is accepted merely because it has the correct order.
-The intrinsic W word is optional and must be supplied by a real producer.
+The intrinsic W word can be supplied or constructed from the actual xi lift.
 """
 import argparse
 import hashlib
@@ -17,9 +17,9 @@ from scripts.check_pleccative_intrinsic_leech_ramification import numerator
 def perm(p):
     return Matrix(24,24,lambda i,j:int(i==p[j]))
 
-def run(alignment,sha,seconds=90,intrinsic_word=None):
+def run(alignment,sha,seconds=90,intrinsic_word=None,auto_intrinsic=False):
     from mmgroup import MM,AutPL
-    assert 0<seconds<=90
+    assert 0<seconds<=90 and not (intrinsic_word and auto_intrinsic)
     deadline=monotonic()+seconds
     data=alignment.read_bytes()
     assert hashlib.sha256(data).hexdigest()==sha
@@ -51,6 +51,13 @@ def run(alignment,sha,seconds=90,intrinsic_word=None):
         w,wr=checked(MM(intrinsic_word),numerator()/2)
         out.update(intrinsic_W=wr,intrinsic_source_word_recognized=True,
                    intrinsic_word_cube_identity=w**3==MM())
+    if auto_intrinsic:
+        from scripts.pleccative_intrinsic_xi_factor import source_candidate
+        w,wr=source_candidate(f,deadline,checked)
+        out.update(intrinsic_W=wr,intrinsic_source_word_constructed=True,
+                   intrinsic_source_word_recognized=True,
+                   intrinsic_word_cube_identity=w**3==MM(),
+                   coordinate_intrinsic_word_commutation=dict(P=p*w==w*p,Q=q*w==w*q))
     return out
 
 if __name__=='__main__':
@@ -59,9 +66,10 @@ if __name__=='__main__':
     p.add_argument('--alignment-sha256',required=True)
     p.add_argument('--seconds',type=float,default=90)
     p.add_argument('--intrinsic-word')
+    p.add_argument('--auto-intrinsic',action='store_true')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
-    r=run(a.alignment,a.alignment_sha256,a.seconds,a.intrinsic_word)
+    r=run(a.alignment,a.alignment_sha256,a.seconds,a.intrinsic_word,a.auto_intrinsic)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     with a.output.open('x') as f:json.dump(r,f,indent=2);f.write('\n')
     print(r['status'])
