@@ -241,3 +241,40 @@ module ForcedNonBoolean where
   samePhaseImpossible b c same edge =
     noBooleanTwo b (closingEdge (TripleRegion.bit b)
       (TripleRegion.bit c) same edge)
+
+-- §143: one fixed physical/original target at all decomposition nodes.
+-- Complement of a child includes its sibling AND the outside carrier.
+module GlobalComplement where
+  assocV : ∀ {n} (a b c : V n) →
+    addV (addV a b) c ≡ addV a (addV b c)
+  assocV [] [] [] = refl
+  assocV (a ∷ as) (b ∷ bs) (c ∷ cs) =
+    cong₂ _∷_ (F.triAdd-assoc a b c) (assocV as bs cs)
+
+  commV : ∀ {n} (a b : V n) → addV a b ≡ addV b a
+  commV [] [] = refl
+  commV (a ∷ as) (b ∷ bs) =
+    cong₂ _∷_ (F.triAdd-comm a b) (commV as bs)
+
+  leftOutside : ∀ {n} (a b c t : V n) →
+    addV (addV a b) c ≡ t → addV b c ≡ minusV t a
+  leftOutside a b c t eq =
+    uniqueRight (trans (sym (assocV a b c)) eq)
+
+  rightOutside : ∀ {n} (a b c t : V n) →
+    addV (addV a b) c ≡ t → addV a c ≡ minusV t b
+  rightOutside a b c t eq =
+    leftOutside b a c t
+      (trans (cong (λ s → addV s c) (commV b a)) eq)
+
+  doubleMinusZero : ∀ {n} (s : V n) →
+    minusV (zeroV n) (minusV (zeroV n) s) ≡ s
+  doubleMinusZero [] = refl
+  doubleMinusZero (tri-low ∷ xs) =
+    cong (tri-low ∷_) (doubleMinusZero xs)
+  doubleMinusZero (tri-mid ∷ xs) =
+    cong (tri-mid ∷_) (doubleMinusZero xs)
+  doubleMinusZero (tri-high ∷ xs) =
+    cong (tri-high ∷_) (doubleMinusZero xs)
+
+
