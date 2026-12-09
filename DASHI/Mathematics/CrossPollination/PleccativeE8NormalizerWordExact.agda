@@ -4,6 +4,7 @@ module DASHI.Mathematics.CrossPollination.PleccativeE8NormalizerWordExact where
 -- directional words. The reversing actors interchange / and //.
 -- Proof terms generated from the literal source definitions.
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Data.Product using (_×_; _,_; proj₂)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Integer using (+_; -[1+_])
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym)
@@ -14,6 +15,9 @@ import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact as H
 import DASHI.Cognition.Teleodynamics.T5E8NormalizerHistoryExact as N
 import DASHI.Mathematics.CrossPollination.PleccativeRamifiedDivisionExact as D
 import DASHI.Mathematics.CrossPollination.PleccativeFourBlockReceiverExact as R
+import DASHI.Foundations.SSPTritCarrier as T
+import DASHI.Moonshine.Griess1990Moufang81IbrahimProjective13Exact as F
+import DASHI.Mathematics.CrossPollination.PleccativeIndexedFacetSheafExact as S
 
 phaseChoice : N.Actor → H.Lattice → H.Lattice
 phaseChoice N.centralA x = E.phaseZ x
@@ -162,3 +166,67 @@ wordDigits a n v w x =
 
 -- Full history retains the original tail. A moving normalizer action
 -- on local reference/centre charts must derive the new tags separately.
+
+
+-- Selected relative phase lift in actual original Smith coordinates.
+-- The finite coefficient audit is in check_pleccative_e8_reference_lift.
+-- These lifts are individually equivariant; their composition may
+-- differ by a common-mode translation. They are NOT a group action
+-- unless the actual reference cocycle is retained/corrected.
+References : Set
+References = H.Four T.SSPTrit
+
+refA : N.Actor → References → References
+refA N.centralA (H.four a b c d) = H.four a b (F.add3 (F.add3 (F.add3 a b) c) (F.neg3 d)) (F.add3 (F.neg3 b) c)
+refA N.centralB (H.four a b c d) = H.four b (F.add3 (F.add3 (F.neg3 a) c) (F.neg3 d)) a (F.add3 a d)
+refA N.normalizer (H.four a b c d) = H.four (F.neg3 c) (F.add3 (F.neg3 b) (F.neg3 d)) (F.neg3 a) d
+refA N.inverseA (H.four a b c d) = H.four a b (F.add3 b d) (F.add3 (F.add3 (F.add3 a (F.neg3 b)) (F.neg3 c)) d)
+refA N.inverseB (H.four a b c d) = H.four c a (F.add3 b d) (F.add3 (F.neg3 c) d)
+refA N.inverseN (H.four a b c d) = H.four (F.neg3 c) (F.add3 (F.neg3 b) (F.neg3 d)) (F.neg3 a) d
+
+refC : N.Actor → References → References
+refC N.centralA (H.four a b c d) = H.four T.sspZero T.sspZero (F.add3 (F.add3 a (F.neg3 c)) d) (F.add3 b (F.neg3 c))
+refC N.centralB (H.four a b c d) = H.four T.sspZero (F.neg3 a) T.sspZero (F.neg3 d)
+refC N.normalizer (H.four a b c d) = H.four c b a d
+refC N.inverseA (H.four a b c d) = H.four T.sspZero T.sspZero d (F.add3 (F.add3 (F.add3 (F.neg3 a) b) (F.neg3 c)) d)
+refC N.inverseB (H.four a b c d) = H.four T.sspZero T.sspZero d (F.add3 (F.neg3 c) d)
+refC N.inverseN (H.four a b c d) = H.four c b a d
+
+referenceLift : N.Actor → H.Lattice → References → References
+referenceLift a v c =
+  H.zip4 F.add3 (refA a c)
+    (refC a (H.map4 (λ p → S.digitTrit (proj₂ p)) (R.pairs v)))
+
+newReference : ∀ {n} → N.Actor → R.Source n → References
+newReference a s = referenceLift a (R.displacement s) (R.reference s)
+
+newCentreType : ∀ {n} → N.Actor → R.Source n → Set
+newCentreType a s =
+  R.CentreTags (R.rawFour (N.act a (R.displacement s)) (newReference a s))
+
+transport : ∀ {n} (a : N.Actor) (s : R.Source n) → newCentreType a s → R.Source n
+transport {n} a s tags =
+  R.source (H.decode4 n (N.act a (H.encode4 (R.initial s))))
+    (N.act a (R.displacement s)) (newReference a s) tags
+    (transportWord a (R.word s))
+
+transportEndpoint : ∀ {n} a (s : R.Source n) tags →
+  H.encode4 (R.endpoint (transport a s tags)) ≡
+  N.act a (H.encode4 (R.endpoint s))
+transportEndpoint {n} a s tags =
+  trans (R.runReopens n (N.act a (R.displacement s))
+      (transportWord a (R.word s)) (H.decode4 n (N.act a (H.encode4 (R.initial s)))))
+    (trans (cong (R.latticeRun (N.act a (R.displacement s)) (transportWord a (R.word s)))
+        (H.encodeDecode4 n (N.act a (H.encode4 (R.initial s)))))
+      (trans (sym (wordCovariance a (R.displacement s) (R.word s) (H.encode4 (R.initial s))))
+        (cong (N.act a) (sym (R.runReopens n (R.displacement s) (R.word s) (R.initial s))))))
+
+-- The earlier centre tags and original word remain in the source of
+-- this dependent transition. Do not reconstruct them from its target:
+-- an actual normalizer may change the number of local zero blocks.
+record Transition {n} (a : N.Actor) (s : R.Source n) : Set where
+  constructor transition
+  field targetTags : newCentreType a s
+
+target : ∀ {n a} {s : R.Source n} → Transition a s → R.Source n
+target {a = a} {s = s} t = transport a s (Transition.targetTags t)
