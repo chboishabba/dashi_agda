@@ -932,10 +932,15 @@ unifiedSingleTrajectoryDoesNotCreateOptimalFeedPolicy =
 
 ------------------------------------------------------------------------
 -- Current-master governance x fleet x Balaban/R559 x Ibrahim max-cut.
+
+------------------------------------------------------------------------
+-- Current-master cross-domain max-cut and contextual 369 handoff.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.TOECurrentMaxCutGovernanceFleetExact as CurrentMaxCut
 import DASHI.Unified.TOECurrentMaxCutGovernanceFleetRegression
+import DASHI.Core.GovernanceTrajectoryRealisationExact as CurrentTrajectory
+import DASHI.Foundations.SSPTritCarrier as CurrentSSP
 
 unifiedCurrentMaxCutGovernanceFleetReceipt :
   CurrentMaxCut.TOECurrentMaxCutGovernanceFleetReceipt
@@ -1078,6 +1083,33 @@ unifiedCurrent369AppraisalFibreStatesIsSevenHundredTwentyNine :
   unifiedCurrent369AppraisalFibreStates ≡ 729
 unifiedCurrent369AppraisalFibreStatesIsSevenHundredTwentyNine =
   CurrentMaxCut.appraisalFibreStateCountIsSevenHundredTwentyNine
+
+unifiedCurrent369DecisionSheetStatesIsNine :
+  CurrentMaxCut.decisionSheetStateCount ≡ 9
+unifiedCurrent369DecisionSheetStatesIsNine =
+  CurrentMaxCut.decisionSheetStateCountIsNine
+
+unifiedCurrent369InteractionCubeStatesIsTwentySeven :
+  CurrentMaxCut.interactionCubeStateCount ≡ 27
+unifiedCurrent369InteractionCubeStatesIsTwentySeven =
+  CurrentMaxCut.interactionCubeStateCountIsTwentySeven
+
+unifiedCurrent369AppraisalFibreStatesIsSevenHundredTwentyNine :
+  CurrentMaxCut.appraisalFibreStateCount ≡ 729
+unifiedCurrent369AppraisalFibreStatesIsSevenHundredTwentyNine =
+  CurrentMaxCut.appraisalFibreStateCountIsSevenHundredTwentyNine
+
+unifiedCurrent369SupportIsPositive :
+  CurrentMaxCut.relativeOrientationTrit CurrentTrajectory.supports
+  ≡ CurrentSSP.sspPosOne
+unifiedCurrent369SupportIsPositive =
+  CurrentMaxCut.supportOrientationIsPositive
+
+unifiedCurrent369CounterIsNegative :
+  CurrentMaxCut.relativeOrientationTrit CurrentTrajectory.counters
+  ≡ CurrentSSP.sspNegOne
+unifiedCurrent369CounterIsNegative =
+  CurrentMaxCut.counterOrientationIsNegative
 
 unifiedCurrent369SynthesisDoesNotEraseComparator :
   CurrentMaxCut.synthesisErasesComparator ≡ false
@@ -1589,3 +1621,7 @@ unifiedNSWholeSpaceNotDerivedFromPeriodic :
   NSCut.aDerivedFromB ≡ false
 unifiedNSWholeSpaceNotDerivedFromPeriodic =
   NSCut.aDerivedFromBIsFalse
+unifiedCurrentFiniteRGStillDoesNotPromoteContinuum :
+  CurrentMaxCut.finiteRGCreatesContinuumPromotion ≡ false
+unifiedCurrentFiniteRGStillDoesNotPromoteContinuum =
+  CurrentMaxCut.finiteRGCreatesContinuumPromotionIsFalse
