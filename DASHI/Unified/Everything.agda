@@ -329,6 +329,7 @@ import DASHI.Reasoning.TrialecticWeightedDirectedGraph369Exact as WeightedGraph3
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
+import DASHI.Analysis.RiemannG2AdaptiveCutoffCrossingCompatibilityLeanDonorExact as RHAdaptiveCutoff
 import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 
@@ -839,3 +840,35 @@ unifiedSituatedReachabilityZKPFrame :
   SituatedReachabilityTOE.SituatedReachabilityZKPFrame
 unifiedSituatedReachabilityZKPFrame =
   SituatedReachabilityTOE.canonicalSituatedReachabilityZKPFrame
+-- RH adaptive-cutoff / centered-near-sign max-cut.
+-- Agda records the companion Lean proof boundary without promoting Lean proof
+-- terms to Agda kernel proofs.
+------------------------------------------------------------------------
+
+toeRHAdaptiveCutoffNearSignBoundary :
+  RHAdaptiveCutoff.AdaptiveCutoffCrossingBoundary
+toeRHAdaptiveCutoffNearSignBoundary =
+  RHAdaptiveCutoff.canonicalAdaptiveCutoffCrossingBoundary
+
+toeRHAdaptiveCutoffNearSignZKPFrame :
+  RHAdaptiveCutoff.AdaptiveCutoffNearSignZKPFrame
+toeRHAdaptiveCutoffNearSignZKPFrame =
+  RHAdaptiveCutoff.canonicalAdaptiveCutoffNearSignZKPFrame
+
+toeRHAdaptiveCrossingLeavesCenteredNearSignWindow :
+  RHAdaptiveCutoff.AdaptiveCutoffCrossingBoundary.crossingSelectorInsideCenteredNearSignWindow
+    RHAdaptiveCutoff.canonicalAdaptiveCutoffCrossingBoundary ≡ false
+toeRHAdaptiveCrossingLeavesCenteredNearSignWindow =
+  RHAdaptiveCutoff.adaptiveCrossingSelectorLeavesNearSignWindow
+
+toeRHAdaptiveDirectNearSignWeldStillOpen :
+  RHAdaptiveCutoff.AdaptiveCutoffCrossingBoundary.directAdaptiveCutoffNearSignWeldPaid
+    RHAdaptiveCutoff.canonicalAdaptiveCutoffCrossingBoundary ≡ false
+toeRHAdaptiveDirectNearSignWeldStillOpen =
+  RHAdaptiveCutoff.directAdaptiveCutoffNearSignWeldStillOpen
+
+toeRHCanonicalNearSignForcesLinearCutoff :
+  RHAdaptiveCutoff.AdaptiveCutoffCrossingBoundary.canonicalFixedSupportSignWindowForcesLinearCutoff
+    RHAdaptiveCutoff.canonicalAdaptiveCutoffCrossingBoundary ≡ true
+toeRHCanonicalNearSignForcesLinearCutoff =
+  RHAdaptiveCutoff.canonicalNearSignWindowForcesLinearCutoff
