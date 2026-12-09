@@ -97,6 +97,10 @@ on:
       - 'DASHI/Core/IndexedRelationalHyperfabricSpineExact.agda'
       - 'DASHI/Core/IndexedRelationalPadicWaveContinuousAdaptersExact.agda'
       - 'DASHI/Law/SensibLawWrongTypeGenericHyperfabricAdapterExact.agda'
+      - 'DASHI/Core/IndexedRelationalHyperfabricSpineExact.agda'
+      - 'DASHI/Core/IndexedRelationalPadicWaveContinuousAdaptersExact.agda'
+      - 'DASHI/Law/SensibLawWrongTypeGenericHyperfabricAdapterExact.agda'
+      - 'Docs/architecture/R559IbrahimFleetHyperfabricTOE.puml'
       - 'Docs/architecture/YMGoal1R559IbrahimTOE.puml'
       - 'Docs/architecture/R559IbrahimFleetHyperfabricTOE.puml'
       - 'DASHI/Physics/Closure/BalabanRGScaleTransferFrontierReceipt.agda'
@@ -205,6 +209,8 @@ on:
       - 'DASHI/Physics/YangMills/YangMillsClayGoal1MaximumCutRound485Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda'
+      - 'DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda'
+      - 'DASHI/Physics/YangMills/YangMillsSubmissionObligationCardinalityExact.agda'
       - 'Docs/diagrams/ym_toe_r559_current_master_convergence.puml'
       - 'DASHI/Physics/Closure/NSTriadKNPeriodicTwoInequalityMaxCutRound650Exact.agda'
       - 'DASHI/Unified/Physics.agda'
@@ -696,6 +702,7 @@ jobs:
           dashi-repo diagnose DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda --root .
           dashi-repo diagnose DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6Ledger.agda --root .
           dashi-repo related physicalClosureRound6LedgerLevel --root . --limit 20
+          dashi-repo diagnose DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda --root .
           dashi-repo diagnose DASHI/Physics/YangMills/YangMillsSubmissionObligationCardinalityExact.agda --root .
           dashi-repo related physicalClosureRound6CutsetInhabitantsLevel --root . --limit 20
           dashi-repo related gate4ObligationCount --root . --limit 20
@@ -882,6 +889,7 @@ jobs:
           dashi-repo lineage --prefix DASHI.ComputerScience.Triadic --root .
           dashi-repo lineage --prefix DASHI.Moonshine.MonsterGradedVOAActual3B --root .
           dashi-agda-preflight DASHI/Unified/R559IbrahimFleetKernelBidiTernary27TOEValidation.agda --root .
+          dashi-agda-preflight DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -1299,9 +1307,16 @@ jobs:
             DASHI/Unified/YMImplementAToDTOEMaxCutValidation.agda
             DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda
             DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6Ledger.agda
+            DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda
             DASHI/Physics/YangMills/YangMillsSubmissionObligationCardinalityExact.agda
             DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
             DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda
+            DASHI/Law/SensibLawWrongTypeGenericHyperfabricAdapterExact.agda
+            DASHI/Core/IndexedRelationalPadicWaveContinuousAdaptersExact.agda
+            DASHI/Core/IndexedRelationalHyperfabricSpineExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/YMGoal1R559IbrahimTOEValidation.agda
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
@@ -1318,6 +1333,12 @@ jobs:
             DASHI/Core/IndexedRelationalHyperfabricSpineExact.agda
             DASHI/Core/IndexedRelationalPadicWaveContinuousAdaptersExact.agda
             DASHI/Law/SensibLawWrongTypeGenericHyperfabricAdapterExact.agda
+            DASHI/Law/SensibLawWrongTypeGenericHyperfabricAdapterExact.agda
+            DASHI/Core/IndexedRelationalPadicWaveContinuousAdaptersExact.agda
+            DASHI/Core/IndexedRelationalHyperfabricSpineExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Physics/Closure/BalabanRGScaleTransferFrontierReceipt.agda
             DASHI/Unified/ContextualSemanticFractranTOEMaxCutExact.agda
             DASHI/Unified/ContextualSemanticFractranTOEMaxCutValidation.agda
@@ -1537,6 +1558,8 @@ jobs:
             DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda
+            DASHI/Physics/YangMills/YangMillsSubmissionObligationCardinalityExact.agda
             DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
             DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda

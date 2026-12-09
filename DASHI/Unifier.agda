@@ -1972,6 +1972,7 @@ import DASHI.Core.ConsumerDescentMinimalObserverExact as TOE27Descent
 import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as TOE27Orbit
 -- These are two independent 27-state owners. No same-carrier assertion follows.
 import DASHI.Core.ConsumerDescentMinimalObserverExact as TOE27Descent
+import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as TOE27Orbit
 import Data.Empty as TOE27Empty
 
 toeTernary27FaceCannotDescend :
@@ -2689,6 +2690,8 @@ unifierBalabanScaleTransferNonPromotion =
 ------------------------------------------------------------------------
 -- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
 -- Unifier is a facade. It does not own the theorem bodies.
+
+------------------------------------------------------------------------
 -- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
 ------------------------------------------------------------------------
 

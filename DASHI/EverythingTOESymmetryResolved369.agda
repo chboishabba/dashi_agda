@@ -641,6 +641,7 @@ open import Agda.Builtin.Bool using (false)
 open import Data.Empty using (⊥)
 open import Agda.Builtin.Bool using (Bool; false; true)
 import Data.Empty using (⊥)
+open import Data.Nat.Base using (ℕ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 
 ------------------------------------------------------------------------
@@ -1736,6 +1737,28 @@ toeBalabanR559Gate4InhabitantsLevel : ProofLevel
 toeBalabanR559Gate4InhabitantsLevel =
   BalabanR559TOE.gate4InhabitantsLevel
     BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+toeBalabanScaleTransferNonPromotion :
+  BalabanR559TOE.ScaleTransferPromotion → ⊥
+toeBalabanScaleTransferNonPromotion =
+  BalabanR559TOE.scaleTransferPromotionEliminator
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+toeBalabanR559Gate4UnresolvedCountIs58 :
+  toeBalabanR559Gate4UnresolvedCount ≡ 58
+toeBalabanR559Gate4UnresolvedCountIs58 =
+  BalabanR559TOE.gate4UnresolvedCountIs58
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+toeBalabanR559Gate4DefinitionLevel : ProofLevel
+toeBalabanR559Gate4DefinitionLevel =
+  BalabanR559TOE.gate4DefinitionLevel
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+toeBalabanR559Gate4InhabitantsLevel : ProofLevel
+toeBalabanR559Gate4InhabitantsLevel =
+  BalabanR559TOE.gate4InhabitantsLevel
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
 toeBalabanR559CurrentGate4FrontierLedgerLevel : ProofLevel
 toeBalabanR559CurrentGate4FrontierLedgerLevel =
   BalabanR559TOE.currentGate4FrontierLedgerLevel
@@ -1891,6 +1914,7 @@ import DASHI.Core.ConsumerDescentMinimalObserverExact as TOE27Descent
 import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as TOE27Orbit
 -- These are two independent 27-state owners. No same-carrier assertion follows.
 import DASHI.Core.ConsumerDescentMinimalObserverExact as TOE27Descent
+import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as TOE27Orbit
 import Data.Empty as TOE27Empty
 
 toeTernary27FaceCannotDescend :
@@ -2636,6 +2660,9 @@ toeBalabanScaleTransferNonPromotion =
 ------------------------------------------------------------------------
 -- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
 -- The theorem owners remain in DASHI.Unified.R559IbrahimFleetHyperfabricTOEExact.
+-- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
+
+------------------------------------------------------------------------
 -- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
 ------------------------------------------------------------------------
 
