@@ -13,7 +13,7 @@ open import Data.Product using (_×_; _,_; proj₁; proj₂; Σ)
 open import Data.Nat using (_∸_; _≟_)
 open import Relation.Nullary using (yes; no)
 open import Data.Maybe using (Maybe; just; nothing)
-open import Relation.Binary.PropositionalEquality using (cong₂; cong; subst; sym)
+open import Relation.Binary.PropositionalEquality using (cong₂; cong; subst; sym; trans)
 import Data.Vec as V
 import Base369 as Base
 import DASHI.Foundations.SSPTritCarrier as Trit
@@ -186,3 +186,68 @@ decodeLabel : ∀ {n} (s : R.Source n) (b : Budget s) →
   Tags (phases s) × V.Vec Bit (Budget.hiddenWidth b)
 decodeLabel s b bits = split (phases s) (Budget.hiddenWidth b)
   (subst (V.Vec Bit) (sym (Budget.exactWidth b)) bits)
+
+
+-- Conversely every admitted visible/dormant pair is represented.
+splitJoin : ∀ ps n tags rest → split ps n (join ps n (tags , rest)) ≡ (tags , rest)
+splitJoin [] n tt rest = refl
+splitJoin ((Base.tri-mid , Base.tri-mid) ∷ ps) n (b , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-low , Base.tri-low) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-low , Base.tri-mid) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-low , Base.tri-high) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-mid , Base.tri-low) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-mid , Base.tri-high) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-high , Base.tri-low) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-high , Base.tri-mid) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+splitJoin ((Base.tri-high , Base.tri-high) ∷ ps) n (tt , ts) rest
+  rewrite splitJoin ps n ts rest = refl
+
+encodeLabel : ∀ {n} (s : R.Source n) (b : Budget s) →
+  Tags (phases s) × V.Vec Bit (Budget.hiddenWidth b) →
+  V.Vec Bit (capacity (relative (R.displacement s)))
+encodeLabel s b t = subst (V.Vec Bit) (Budget.exactWidth b)
+  (join (phases s) (Budget.hiddenWidth b) t)
+
+castCancel : ∀ {m n : Nat} (eq : m ≡ n) (bs : V.Vec Bit n) →
+  subst (V.Vec Bit) eq (subst (V.Vec Bit) (sym eq) bs) ≡ bs
+castCancel refl bs = refl
+
+encodeDecodeLabel : ∀ {n} (s : R.Source n) (b : Budget s) bits →
+  encodeLabel s b (decodeLabel s b bits) ≡ bits
+encodeDecodeLabel s b bits =
+  trans (cong (subst (V.Vec Bit) (Budget.exactWidth b))
+    (reopenExact (phases s) (Budget.hiddenWidth b)
+      (subst (V.Vec Bit) (sym (Budget.exactWidth b)) bits)))
+    (castCancel (Budget.exactWidth b) bits)
+
+decodeEncodeLabel : ∀ {n} (s : R.Source n) (b : Budget s) tags rest →
+  decodeLabel s b (encodeLabel s b (tags , rest)) ≡ (tags , rest)
+decodeEncodeLabel s b tags rest =
+  trans (cong (split (phases s) (Budget.hiddenWidth b))
+    (castCancel (sym (Budget.exactWidth b))
+      (join (phases s) (Budget.hiddenWidth b) (tags , rest))))
+    (splitJoin (phases s) (Budget.hiddenWidth b) tags rest)
+
+-- Consume the literal original four dependent tags in their order.
+sourceTags : ∀ {n} (s : R.Source n) → Tags (phases s)
+sourceTags (R.source h v c (R.tags a b d e) w) with R.rawFour v c
+... | H.four i j k l = a , (b , (d , (e , tt)))
+
+-- Complete native budgeted encoding of an existing source, with
+-- the missing bits supplied by the retained original reservoir.
+encodeSource : ∀ {n} (s : R.Source n) (b : Budget s) →
+  V.Vec Bit (Budget.hiddenWidth b) →
+  V.Vec Bit (capacity (relative (R.displacement s)))
+encodeSource s b rest = encodeLabel s b (sourceTags s , rest)
+
+sourceReopens : ∀ {n} (s : R.Source n) (b : Budget s) rest →
+  decodeLabel s b (encodeSource s b rest) ≡ (sourceTags s , rest)
+sourceReopens s b rest = decodeEncodeLabel s b (sourceTags s) rest
