@@ -1718,6 +1718,7 @@ module ProjectedKernelCut {n : Nat} {A B : L.F3Space}
 
   open import Data.Product using (Σ; _×_; _,_)
 
+  U W : L.F3Subspace (syndromeSpace n)
   U = L.imageSubspace f
   W = L.imageSubspace g
 
