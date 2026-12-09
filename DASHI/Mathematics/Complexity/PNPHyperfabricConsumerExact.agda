@@ -620,5 +620,6 @@ module CutF3 where
   zeroRow (a ∷ b ∷ c ∷ d ∷ xs) = refl
 
   selectorValue : ∀ a xs → Satisfies (a ∷ xs) selector → a ≡ T.tri-mid
-  selectorValue a xs h rewrite zeroRow xs =
-    trans (sym (F3.triAdd-identityʳ a)) h
+  selectorValue a xs h =
+    trans (sym (F3.triAdd-identityʳ a))
+      (trans (cong (F3.triAdd a) (sym (zeroRow xs))) h)
