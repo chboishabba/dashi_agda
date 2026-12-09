@@ -808,3 +808,21 @@ module SparseChirpRestriction where
   affineMomentTerm : ∀ (w p s x : ℚ) →
     w *q (p +q s *q x) ≡ p *q w +q s *q (w *q x)
   affineMomentTerm w p s x = solve-∀
+
+
+-- Signed complex rectangle endpoints use additive group replacement.
+-- This is the signed counterpart of RTXRegionalTransferExact.replaceExact,
+-- not interval subtraction and not a claim of rounded multiplication
+-- reassociation. Native checked integer range remains separate.
+module RetainedSignedEndpoints where
+  open import Data.Integer.Base using (-_)
+  open import Data.Integer.Properties using (+-inverseʳ)
+
+  removeSigned : ∀ (rest old : ℤ) → (rest + old) + (- old) ≡ rest
+  removeSigned rest old =
+    trans (+-assoc rest old (- old))
+      (trans (cong (rest +_) (+-inverseʳ old)) (+-identityʳ rest))
+
+  replaceSigned : ∀ (rest old new : ℤ) →
+    ((rest + old) + (- old)) + new ≡ rest + new
+  replaceSigned rest old new = cong (_+ new) (removeSigned rest old)

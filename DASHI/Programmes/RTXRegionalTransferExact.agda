@@ -506,3 +506,33 @@ weightedModeEnclosures ((w , (re , im)) ∷ xs) =
 
 detectorEnergy : Enclosed → List (Nat × (Enclosed × Enclosed)) → Enclosed
 detectorEnergy diffuse modes = plus diffuse (sumEnclosed (weightedModeEnclosures modes))
+
+
+-- Nonnegative detector-weighted residual majorant on one original
+-- finite material column. Reuse the existing area-share sum pattern
+-- and the same endpoint enclosure convention. Absolute residual
+-- extraction from the calibrated response and the signed triangle
+-- inequality precede this scalar monotonicity step.
+module MaterialColumnResidual where
+  record Atom (cap : Nat) : Set where
+    constructor atom
+    field
+      weight magnitude : Nat
+      weightBound : weight ≤ cap
+  open Atom
+
+  magnitudes : ∀ {cap} → List (Atom cap) → Nat
+  magnitudes [] = 0
+  magnitudes (a ∷ as) = magnitude a + magnitudes as
+
+  weighted : ∀ {cap} → List (Atom cap) → Nat
+  weighted [] = 0
+  weighted (a ∷ as) = weight a * magnitude a + weighted as
+
+  weightedBound : ∀ cap (as : List (Atom cap)) →
+    weighted as ≤ cap * magnitudes as
+  weightedBound cap [] rewrite *-zeroʳ cap = ≤-refl
+  weightedBound cap (a ∷ as)
+    rewrite *-distribˡ-+ cap (magnitude a) (magnitudes as) =
+      +-mono-≤ (*-mono-≤ (weightBound a) ≤-refl)
+                (weightedBound cap as)

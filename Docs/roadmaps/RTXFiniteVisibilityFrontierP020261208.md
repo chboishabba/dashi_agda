@@ -720,3 +720,40 @@ residuals; native compilation, pinned kernel, resident Vulkan and
 matched PBRT/RTX quality/runtime/memory. No CI, GPU, SLR or subagents.
 
 Formal owner: [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda). Paper 9 [#1546](https://github.com/chboishabba/dashi_agda/pull/1546), native RTX [#6](https://github.com/chboishabba/dashiRTX/pull/6).
+
+
+## Bounded endpoint acquisition, persistence and material residual — 2026-12-09
+
+Native RTX research/dashirtx-geometric-frontier-20261208:
+febae6ff removes floating directional chart/cut acquisition from the
+bounded endpoint consumer and splits refused source cells into all
+nine original children. Terminal center samples use zero chart extent
+and retain their original quadrature area. f7ab6dfd adds grammar-only
+construction and copy-on-write editing without eager floating moments.
+624ae88b retains one fixed endpoint's bounded support and opens only
+the unique affected row after a placed edit. Multiple edits union
+dirty rows; checked signed sum endpoint replacement is staged before
+publication. Repeat endpoint requires no new chart, address or moment
+acquisition. Existing replaceExact is the nonnegative donor;
+RetainedSignedEndpoints extends that identity to signed wave
+coordinates in the original coherent owner.
+
+2d720069 certifies the existing passive decoded spectral mixture
+against complete finite reference intervals in the original bins.
+Column L1 residual includes all unseen/off-diagonal entries, with
+upper column passivity and explicit dense reference acquisition.
+MaterialColumnResidual adds the finite nonnegative detector
+majorant to the regional owner using the existing sum pattern.
+Actual signed absolute triangle, exact reference generation,
+continuous material calibration and machine correspondence remain
+separate. No new material latent or spectral semantics.
+
+Native independent model 1e653a5d (blob
+19565bf82d11f74fbba9844ab15ee7e2bdaf6d79): 48 mixed-depth complete
+cuts, 960 local sum replacements, 960 staged-publication invariance
+checks, 80,000 exhaustive two-bin passive detector residual checks.
+No native or Agda execution in this environment. Remaining P0:
+bounded receiver-region producer/admission and coarsening, revision
+local geometry/envelope preservation, calibrated material/refraction/
+polarization/visibility/multiple scattering, native + pinned kernel
+acceptance, resident Vulkan and matched PBRT/RTX comparison.
