@@ -1364,6 +1364,7 @@ function supportCoreIndex(n,cores,B,packed=false){
  const active=new Set(),pivot=new Map(),inc=new Map(),bits=new Map();
  const stats={coreLookups:0,coreTests:0,coreInsertions:0,coreSubsumed:0,coreRetired:0,maxCoreFrontier:0};
  const unit=packed?1+Math.ceil(n/32):n+1,pay=()=>B.pay(unit);
+ let stamped=false,generation=0;const cleanTokens=new WeakMap();
  function members(k){let a=[];while(k){pay();let b=k&-k;a.push(b);k^=b}return a}
  function add(M,b,i){pay();if(!M.has(b))M.set(b,new Set());M.get(b).add(i)}
  function remove(M,b,i){pay();let z=M.get(b);ck(z&&z.delete(i),"core posting");if(!z.size)M.delete(b)}
@@ -1372,6 +1373,24 @@ function supportCoreIndex(n,cores,B,packed=false){
   const z=pivot.get(0n);if(z&&z.size){stats.coreTests++;return z.values().next().value}
   for(let b of members(k))for(let i of pivot.get(b)??[]){pay();stats.coreTests++;if((cores[i]&k)===cores[i])return i}
   return null
+ }
+ // Exact extension query: a clean parent at the same publication
+ // generation excludes old cores. Any new hit must contain added.
+ // Tokens are issued only after a complete negative query.
+ function probe(k,prior=null,added=0n){
+  if(!stamped){stamped=true;Object.assign(stats,{coreDeltaLookups:0,coreDeltaFallbacks:0,coreDeltaTests:0})}
+  pay();let p=prior&&cleanTokens.get(prior),hit=null,best=null;
+  if(p&&p.generation===generation&&typeof added==="bigint"&&added>0n&&!(added&(added-1n))&&!(p.mask&added)&&(p.mask|added)===k){
+   stats.coreLookups++;stats.coreDeltaLookups++;
+   for(let i of inc.get(added)??[]){pay();stats.coreTests++;stats.coreDeltaTests++;
+    if((cores[i]&k)!==cores[i])continue;let b=bits.get(i)[0]??0n;
+    // Both posting sets preserve insertion order on shared IDs.
+    if(hit===null||b<best){hit=i;best=b}
+   }
+  }else{stats.coreDeltaFallbacks++;hit=find(k)}
+  let token=null;
+  if(hit===null){B.pay();token={};cleanTokens.set(token,{mask:k,generation})}
+  return {hit,token}
  }
  // Plan and meter before publishing any posting change. Refusal
  // preserves the active frontier and proof IDs; meter is NOT refunded.
@@ -1388,16 +1407,16 @@ function supportCoreIndex(n,cores,B,packed=false){
    for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
    // Precharge all exact retirement and publication operations.
    for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay(unit*(2*bs.length+3))}
-   B.pay(unit*(2*a.length+3));
+   B.pay(unit*(2*a.length+3)+(stamped?1:0));
    // No meter calls below this point: one synchronous publication.
    for(let j of drop)retire(j);
    active.add(i);bits.set(i,a);
    const put=(M,b)=>{if(!M.has(b))M.set(b,new Set());M.get(b).add(i)};
    put(pivot,a[0]??0n);for(let b of a)put(inc,b);
-   stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size)
+   stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size);if(stamped)generation++
   }catch(e){if(e instanceof Refusal){Object.assign(stats,prior)}throw e}
  }
- return {find,insert,stats,frontier:()=>[...active]}
+ return {find,probe,insert,stats,frontier:()=>[...active]}
 }
 
 
