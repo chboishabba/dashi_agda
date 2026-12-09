@@ -1112,3 +1112,28 @@ whole-body and support-local qualification, condensed nonlinear
 solve, real raw-image/calibration and actual personal morphology/
 ROM/manufacture, complete installed and kernel acceptance.
 No CI, SLR or physical promotion.
+
+
+## 2026-12-09 — compact complementary and separator panel rows
+
+Extend existing SeparatorGlueExact with rational PanelResidualExact
+cleared two-row split retaining the constant cross residual, and
+ConstantResidualMinimum finite Nat offset equivalence; no kernel run
+or complete numerical QR proof. SMII compact_schur.py applies packed
+Householder transforms to the existing thin Q and original local
+separator/RHS, retaining complementary coordinates. Additional tall
+panel QR keeps triangular rows plus coefficient-free residual norm.
+No small-coefficient dropping. Existing nested readback and original
+stationarity remain. New optional separator_row_mode in direct capture,
+default unchanged; active nonlinear solve unchanged. Upper reuse on
+actual coefficients, full panel acquisition remains. Nine isolated
+exact-source operator tests pass, NOT full capture. 324-vertex
+assembled operator root rows 5987->493, QR charges 2485134->644622,
+median nested solve .134284->.037321s (excluding fine factor and
+capture gates). 576-vertex assembled operator succeeds under same
+QR budget where previous two representations refuse. Full capture
+integration regression source written, unexecuted. See SMII roadmap
+for exact hashes, detailed metrics, independent synthetic fixture
+scope and PlantUML. No real morphology, whole-body qualification,
+ROM/manufacture, kernel or complete installed acceptance. Remaining
+support-local panel reuse, nonlinear condensation and actual capture.
