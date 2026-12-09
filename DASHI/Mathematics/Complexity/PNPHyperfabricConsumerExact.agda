@@ -313,3 +313,77 @@ module RetainedUnit (R : Set) (b : Bool) (F : Bool → R → Set) where
 
   reopenUnit : ∀ {x r} → x ≡ b × F b r → x ≡ b × F x r
   reopenUnit (eq , h) = eq , subst (λ v → F v _) (sym eq) h
+
+
+-- §134: support shrink and exact discriminators on the actual suffix
+-- consumer. No assumption that arbitrary syntactic residuals merge.
+import DASHI.Core.ConsumerIndexedResidualRefinementExact as IR
+
+module PostingClosure (Var : Set)
+  (S : Var → Set)
+  (F : (Var → Bool) → Bool)
+  (depends : ∀ x y → (∀ v → S v → x v ≡ y v) → F x ≡ F y)
+  (write : (Var → Bool) → Var → Bool → Var → Bool)
+  (written : ∀ x v b → write x v b v ≡ b)
+  (untouched : ∀ x v b w → (w ≡ v → ⊥) → write x v b w ≡ x w) where
+
+  -- If a coordinate has no posting, it cannot affect this factor.
+  noPosting : ∀ x v b → (S v → ⊥) →
+    (∀ w → S w → (w ≡ v → ⊥)) →
+    F (write x v b) ≡ F x
+  noPosting x v b absent separate =
+    depends (write x v b) x
+      (λ w sw → untouched x v b w (separate w sw))
+
+  -- Cofactor dependencies are contained in the original support.
+  -- The caller supplies decidable coordinate equality for the split.
+  cofactorShrink : ∀ v b x y →
+    (∀ w → S w → (w ≡ v → ⊥) → x w ≡ y w) →
+    (∀ w → (w ≡ v) ⊎ (w ≡ v → ⊥)) →
+    F (write x v b) ≡ F (write y v b)
+  cofactorShrink v b x y agree dec =
+    depends (write x v b) (write y v b) local
+    where
+    local : ∀ w → S w → write x v b w ≡ write y v b w
+    local w sw with dec w
+    ... | inj₁ refl = trans (written x v b) (sym (written y v b))
+    ... | inj₂ ne =
+      trans (untouched x v b w ne)
+        (trans (agree w sw ne) (sym (untouched y v b w ne)))
+
+-- A signed parity path is composition of Bool translations. The star
+-- representation is justified by this local transport, plus graph
+-- traversal and consistency checks in the executable receiver.
+parityShift : Bool → Bool → Bool
+parityShift false b = b
+parityShift true false = true
+parityShift true true = false
+
+parityCompose : ∀ p q b →
+  parityShift p (parityShift q b) ≡ parityShift (parityShift p q) b
+parityCompose false q b = refl
+parityCompose true false b = refl
+parityCompose true true false = refl
+parityCompose true true true = refl
+
+parityStarEdge : ∀ p q b →
+  parityShift (parityShift p q) (parityShift p b) ≡ parityShift q b
+parityStarEdge false q b = refl
+parityStarEdge true false false = refl
+parityStarEdge true false true = refl
+parityStarEdge true true b = refl
+
+module SuffixDiscriminator (Prefix Suffix Surface : Set)
+  (coarse : Prefix → Surface) (accept : Prefix → Suffix → Bool) where
+
+  actualCollision : ∀ s t r → coarse s ≡ coarse t →
+    (accept s r ≡ accept t r → ⊥) →
+    IR.ConsumerRelevantCollision coarse (λ x → accept x r)
+  actualCollision s t r eq ne =
+    IR.consumer-relevant-collision s t eq ne
+
+  cannotMerge : ∀ {Code : Set} (encode : Prefix → Code) →
+    (∀ s t → encode s ≡ encode t → ∀ r → accept s r ≡ accept t r) →
+    ∀ s t r → (accept s r ≡ accept t r → ⊥) →
+    encode s ≡ encode t → ⊥
+  cannotMerge encode sound s t r ne eq = ne (sound s t eq r)
