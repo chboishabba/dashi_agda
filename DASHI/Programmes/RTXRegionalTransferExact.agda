@@ -812,3 +812,60 @@ module MixedEnergyRegrid where
     scale * value (detectorEnergy diffuse modes) ≡
     scale * value (plus diffuse (sumEnclosed (weightedModeEnclosures modes)))
   regridTotal scale diffuse modes = refl
+
+
+-- A scene receiver consumes a forest of complete source cuts. The
+-- mass bound is the SUM of the complete pair masses; no independent
+-- per-plane unit-mass hypothesis is promoted to a scene unit bound.
+module OrientedSceneForest where
+  open SurfaceComparison
+
+  pairContribution : List (Enclosed × Enclosed) → Enclosed
+  pairContribution xs = sumEnclosed (terms xs)
+
+  forestContributions : List (List (Enclosed × Enclosed)) → List Enclosed
+  forestContributions [] = []
+  forestContributions (xs ∷ xss) =
+    pairContribution xs ∷ forestContributions xss
+
+  row : Enclosed → Enclosed →
+    List (List (Enclosed × Enclosed)) → Enclosed
+  row emission reflectance xss =
+    plus emission (productEnclosed reflectance
+      (sumEnclosed (forestContributions xss)))
+
+  -- One fixed physical receiver witness; different source trees
+  -- may be opened to different depths. This is the finite seam,
+  -- not a proof of continuum integration or exclusive visibility.
+  tighten : (old emission reflectance : Enclosed) →
+    (xss : List (List (Enclosed × Enclosed))) →
+    value old ≡ value (row emission reflectance xss) → Enclosed
+  tighten old emission reflectance xss eq =
+    meetSame old (row emission reflectance xss) eq
+
+  tightenRetains : ∀ old emission reflectance xss eq →
+    (low old ≤ low (tighten old emission reflectance xss eq)) ×
+    (high (tighten old emission reflectance xss eq) ≤ high old)
+  tightenRetains old emission reflectance xss eq =
+    meetRetainsLeft old (row emission reflectance xss) eq
+
+  -- The upper bound on the COMPLETE row mass, after reflectance,
+  -- is the admission witness. Strict contraction of the real
+  -- integral operator and the common physical chart remain external.
+  combinedRowBound : ∀ (reflectance : Enclosed)
+    (masses : List Enclosed) →
+    value (productEnclosed reflectance (sumEnclosed masses)) ≤
+      high (productEnclosed reflectance (sumEnclosed masses))
+  combinedRowBound reflectance masses =
+    upper (productEnclosed reflectance (sumEnclosed masses))
+
+  -- Opening one source within the forest preserves endpoint
+  -- replacement independently of all other source roots.
+  openSource : ∀ rest parent left right →
+    ((((low rest + low parent) ∸ low parent) +
+      (low left + low right)) ≡
+      (low rest + (low left + low right))) ×
+    ((((high rest + high parent) ∸ high parent) +
+      (high left + high right)) ≡
+      (high rest + (high left + high right)))
+  openSource = RetainedActiveSourceCut.replaceChildren
