@@ -128,3 +128,63 @@ prefixSameSource n =
   trans (sym (recoverPrefix (S.partialSum3 n)))
     (cong (λ w → (w + O.minusOneQ) * O.halfQ)
       (trans (prefixInvariant n) (powParity n)))
+
+-- Rotation is the original Eisenstein multiplication by omega transported
+-- through the chart, not a permutation inferred from the three labels.
+rotate : ℚ × ℚ → ℚ × ℚ
+rotate (u , v) = (0ℚ - v) , (u - v)
+
+rotateFirst : ∀ (a b : ℚ) →
+  (0ℚ * a - E.qOne * b) -
+    (0ℚ * b + E.qOne * a - E.qOne * b) ≡ 0ℚ - a
+rotateFirst = Q.solve-∀
+
+rotateSecond : ∀ (a b : ℚ) →
+  0ℚ * a - E.qOne * b ≡ (a - b) - a
+rotateSecond = Q.solve-∀
+
+rotateSameSource : ∀ x → chart (E.multiply E.omega x) ≡ rotate (chart x)
+rotateSameSource (E.eisenstein a b) =
+  cong₂ _,_ (rotateFirst a b) (rotateSecond a b)
+
+rotationCubeFirst : ∀ (u v : ℚ) →
+  0ℚ - ((0ℚ - v) - (u - v)) ≡ u
+rotationCubeFirst = Q.solve-∀
+
+rotationCubeSecond : ∀ (u v : ℚ) →
+  (0ℚ - (u - v)) - ((0ℚ - v) - (u - v)) ≡ v
+rotationCubeSecond = Q.solve-∀
+
+rotateCube : ∀ p → rotate (rotate (rotate p)) ≡ p
+rotateCube (u , v) =
+  cong₂ _,_ (rotationCubeFirst u v) (rotationCubeSecond u v)
+
+reflectionFirst : ∀ (u v : ℚ) → v - u ≡ 0ℚ - (u - v)
+reflectionFirst = Q.solve-∀
+
+reflectionSecond : ∀ (u v : ℚ) → 0ℚ - u ≡ (0ℚ - v) - (u - v)
+reflectionSecond = Q.solve-∀
+
+dihedralSquare : ∀ p → swap (rotate (swap p)) ≡ rotate (rotate p)
+dihedralSquare (u , v) =
+  cong₂ _,_ (reflectionFirst u v) (reflectionSecond u v)
+
+-- Commuting square of independent directional contractions in log space.
+contractFirst : ℚ → ℚ × ℚ → ℚ × ℚ
+contractFirst d (u , v) = (u - d) , v
+
+contractSecond : ℚ → ℚ × ℚ → ℚ × ℚ
+contractSecond d (u , v) = u , (v - d)
+
+contractSquare : ∀ d e p →
+  contractFirst d (contractSecond e p) ≡
+  contractSecond e (contractFirst d p)
+contractSquare d e (u , v) = refl
+
+undoExpansionFirst : ∀ (d u : ℚ) → (u + d) - d ≡ u
+undoExpansionFirst = Q.solve-∀
+
+jointContractionsUndoExpansion : ∀ d u v →
+  contractSecond d (contractFirst d ((u + d) , (v + d))) ≡ (u , v)
+jointContractionsUndoExpansion d u v =
+  cong₂ _,_ (undoExpansionFirst d u) (undoExpansionFirst d v)
