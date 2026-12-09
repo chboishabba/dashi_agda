@@ -215,4 +215,33 @@ theorem frameTrace_exhausted {q a lo cur hi : ℕ} {bs : List Bool}
     have hc := frameTrace_next tr (by simp)
     exact exhausted_step H hr hcur (by rwa [hc])
 
+-- All residues are indexed by Fin q, so nonunits and residue zero are
+-- included. The histogram is a projection of exhausted original traces,
+-- not of analytical lower bounds or unverified supplied counts.
+theorem frameTrace_histogram_exact {q lo hi : ℕ} (hq : 0<q)
+    (bs : Fin q → List Bool) (cur : Fin q → ℕ)
+    (ht : ∀ a, FrameTrace q a.val lo (bs a) (cur a))
+    (hc : ∀ a, cur a≤hi)
+    (he : ∀ a, hi<nextAddress q a.val lo (bs a)) :
+    (fun a : Fin q => hits (bs a)) =
+      (fun a : Fin q => publicCount q a.val hi-publicCount q a.val lo) := by
+  funext a
+  exact (frameTrace_exhausted hq (ht a) (hc a) (he a)).symm
+
+-- Any character/linear readout of that vector has the same value on the
+-- literal prime census. Root/field admission and actual FFT equivalence
+-- remain distinct obligations of the original Fourier owner.
+theorem frameTrace_character_readout {q lo hi : ℕ} {R : Type*}
+    [Semiring R] (hq : 0<q) (bs : Fin q → List Bool) (cur : Fin q → ℕ)
+    (ht : ∀ a, FrameTrace q a.val lo (bs a) (cur a))
+    (hc : ∀ a, cur a≤hi)
+    (he : ∀ a, hi<nextAddress q a.val lo (bs a))
+    (weight : Fin q → R) :
+    (∑ a : Fin q, (hits (bs a) : R)*weight a) =
+      ∑ a : Fin q, ((publicCount q a.val hi-publicCount q a.val lo : ℕ) : R)*weight a := by
+  classical
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [← frameTrace_exhausted hq (ht a) (hc a) (he a)]
+
 end Dashi.GRHJournalEuclideanExact
