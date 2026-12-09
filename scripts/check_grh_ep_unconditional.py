@@ -33,7 +33,7 @@ AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 ARITH_PREFIX = 'Dashi.GRHEPIntervalAcquisitionExact.'
 ARITH_NAMES = ('root_caps', 'epError_le_endpointUpper', 'rectangle_projected_lower',
                'logOdd_enclosure', 'dyadic_log_enclosure', 'totient_coarse_caps',
-               'totient_exact_census')
+               'totient_exact_census', 'rectangleSum_split', 'rectangle_margin_glue')
 EXPECTED = {PREFIX+n for n in NAMES} | {ARITH_PREFIX+n for n in ARITH_NAMES}
 
 
@@ -165,7 +165,7 @@ def self_test():
     except ValueError: pass
     else: raise AssertionError('accepted mismatched package pin')
     print('PASS: shared package pins and mismatch refusal')
-    print('PASS: comment/import parsing, eighteen axiom receipts, three receipt refusals, graph order and three graph refusals')
+    print('PASS: comment/import parsing, twenty axiom receipts, three receipt refusals, graph order and three graph refusals')
 
 
 def main():

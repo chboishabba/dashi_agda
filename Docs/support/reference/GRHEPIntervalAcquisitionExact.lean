@@ -204,6 +204,24 @@ theorem right_rectangle_lower {a b L : ℝ}
 def rectangleSum (p logs : ℕ → ℝ) (n : ℕ) : ℝ :=
   ∑ j ∈ Finset.range n,(p (j+1)-p j)/logs (j+1)
 
+-- Contiguous sections of the same partition glue before integer projection.
+theorem rectangleSum_split (p logs : ℕ → ℝ) (m n : ℕ) :
+    rectangleSum p logs (m+n) =
+      rectangleSum p logs m +
+      rectangleSum (fun j => p (m+j)) (fun j => logs (m+j)) n := by
+  unfold rectangleSum
+  rw [Finset.sum_range_add]
+  <;> simp only [Nat.add_assoc]
+
+theorem rectangle_margin_glue (p logs : ℕ → ℝ) (m n : ℕ)
+    (phiU E0 E1 E2 : ℝ) :
+    rectangleSum p logs (m+n)/phiU-E0-E2 =
+      (rectangleSum p logs m/phiU-E0-E1) +
+      (rectangleSum (fun j => p (m+j)) (fun j => logs (m+j)) n/phiU-E1-E2) +
+      2*E1 := by
+  rw [rectangleSum_split, add_div]
+  ring
+
 theorem rectangleSum_nonneg (p logs : ℕ → ℝ) (n : ℕ)
     (hp : Monotone p) (h0 : 3≤p 0)
     (hl : ∀ j, Real.log (p j)≤logs j) :

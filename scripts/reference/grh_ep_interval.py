@@ -115,6 +115,70 @@ class IntervalBound:
     count: int
 
 
+@dataclass(frozen=True)
+class PartitionBound(IntervalBound):
+    """Explicit monotone partition; legacy equal-grid receipts remain unchanged."""
+    points: tuple[int, ...]
+
+
+def partition_points(receipt):
+    if type(receipt) is PartitionBound:
+        return receipt.points
+    return tuple(receipt.lo+(receipt.hi-receipt.lo)*j//receipt.pieces
+                 for j in range(receipt.pieces+1))
+
+
+def certify_partition(q,a,points):
+    """Same EP enclosure, retaining the actual partition instead of a grid size."""
+    if (type(q) is not int or type(a) is not int or type(points) is not tuple
+            or not 2 <= len(points) <= 33 or any(type(x) is not int for x in points)):
+        raise ValueError('partition shape')
+    lo,hi = points[0],points[-1]
+    if not (3 <= q <= lo < hi and hi.bit_length() <= MAX_BITS and gcd(a,q)==1
+            and all(u <= v for u,v in zip(points,points[1:]))):
+        raise ValueError('partition scope')
+    _,pu = phi_bounds(q)
+    main = sum((F(v-u,pu)/log_bounds(v)[1]
+                for u,v in zip(points,points[1:])), F(0))
+    m = main-error_upper(q,lo)-error_upper(q,hi)
+    return PartitionBound(SOURCE,q,a%q,lo,hi,len(points)-1,m,
+                          max(0,floor(m)+1),points)
+
+
+def glue(left,right):
+    """Glue verified adjacent sections, retaining every original rectangle."""
+    if not (verify(left,left.q,left.a,left.lo,left.hi)
+            and verify(right,right.q,right.a,right.lo,right.hi)):
+        raise ValueError('invalid child section')
+    if (left.q,left.a,left.hi)!=(right.q,right.a,right.lo):
+        raise ValueError('incompatible seam')
+    result = certify_partition(left.q,left.a,
+                               partition_points(left)+partition_points(right)[1:])
+    if result.lower != left.lower+right.lower+2*error_upper(left.q,left.hi):
+        raise ArithmeticError('seam identity mismatch')
+    return result
+
+
+def restrict(receipt,lo,hi):
+    """Re-enclose a subinterval, not a projection of the parent's integer count."""
+    if not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
+        raise ValueError('invalid parent section')
+    if not (type(lo) is int and type(hi) is int and receipt.lo <= lo < hi <= receipt.hi):
+        raise ValueError('restriction scope')
+    return certify_partition(receipt.q,receipt.a,
+                             (lo,)+tuple(x for x in partition_points(receipt) if lo<x<hi)+(hi,))
+
+
+def refine(receipt,points):
+    """Insert cuts into the retained partition; no new numerical authority."""
+    if not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
+        raise ValueError('invalid parent section')
+    if type(points) is not tuple or any(type(x) is not int or not receipt.lo<x<receipt.hi for x in points):
+        raise ValueError('refinement scope')
+    return certify_partition(receipt.q,receipt.a,
+                             tuple(sorted(partition_points(receipt)+points)))
+
+
 def certify(q,a,lo,hi,pieces=8):
     if not (3 <= q <= lo < hi and hi.bit_length() <= MAX_BITS and gcd(a,q)==1 and 1 <= pieces <= 32):
         raise ValueError('EP scope')
@@ -140,7 +204,9 @@ def verify(receipt,q,a,lo,hi):
     if (receipt.q,receipt.a,receipt.lo,receipt.hi)!=(q,a%q,lo,hi):
         return False
     try:
-        return receipt==certify(receipt.q,receipt.a,receipt.lo,receipt.hi,receipt.pieces)
+        if type(receipt) is PartitionBound:
+            return receipt==certify_partition(receipt.q,receipt.a,receipt.points)
+        return type(receipt) is IntervalBound and receipt==certify(receipt.q,receipt.a,receipt.lo,receipt.hi,receipt.pieces)
     except (ValueError,ArithmeticError,TypeError,OverflowError):
         return False
 

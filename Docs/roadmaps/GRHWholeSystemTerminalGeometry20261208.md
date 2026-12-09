@@ -1505,3 +1505,38 @@ The reference compiler now writes the requested concrete
 proof terms as tactic source; no further generic analytic
 enclosure architecture needed. Need actual kernel results
 before saying the native receipt compiler produces proofs.
+
+
+### 9 December — Hyperfabric indexed EP partition weld
+
+The lower count is only a consumer projection of the retained section.
+Canonical owners on master: DASHI/Core/QueryFactorisationSufficiency.agda,
+ConsumerFibreRepairExact.agda and FactorisationSpineCrosswalkExact.agda.
+The original EP interval scheduler is still the sole arithmetic reference.
+PartitionBound preserves explicit monotone integer points and reuses the
+same endpoint/log/totient enclosures, with legacy equal-grid receipts
+unchanged. Glue requires independently replayable children with identical
+canonical modulus/residue and a common endpoint; concatenate the
+partitions, retaining repeated points (zero-width rectangles). Restrict
+re-encloses the requested subinterval; refine inserts cuts. The existing
+32-rectangle resource limit is retained, so this is a partial gluing
+operation, not a global closure theorem.
+
+For compatible children the exact rectangle sum is additive, and the
+glued rational margin is left.lower + right.lower + 2*error_upper(q,seam).
+No sum of rounded integer counts is substituted for this margin.
+Lean source candidates rectangleSum_split and rectangle_margin_glue
+are in the existing arithmetic owner and added to the terminal axiom
+audit. The existing receipt emitter now parses explicit point lists,
+replays the indexed partition, and emits the same actual unconditional
+enclosed-count receiver, not a separate theorem authority. Zero-count
+source still needs only Nat.zero_le; the receipt bytes retain the carrier.
+The runner already binds input and emitted source hashes and pins both
+reference files. The regression checker covers nonuniform/repeated
+points, canonical residue, positive/zero cases, restriction/refinement,
+associativity and malformed or incompatible sections.
+
+Source-written only pending actual local execution and Lean kernel
+acceptance. Native Rust integration and performance qualification remain
+open; do not confuse an analytical count with certified prime coverage.
+No new Python production path. No CI.

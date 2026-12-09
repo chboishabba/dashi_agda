@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from grh_ep_interval import (
     IntervalBound, SOURCE, TERMS, certify, verify, log_bounds,
-    root_upper, phi_bounds, error_upper,
+    root_upper, phi_bounds, error_upper, PartitionBound, partition_points,
 )
 
 
@@ -19,7 +19,7 @@ def real(x):
 
 def read_receipt(obj):
     keys = {"source", "q", "a", "lo", "hi", "pieces", "lower", "count"}
-    if type(obj) is not dict or set(obj) != keys:
+    if type(obj) is not dict or set(obj) not in (keys, keys | {"points"}):
         raise ValueError("receipt fields")
     for k in keys - {"source", "lower"}:
         if type(obj[k]) is not int:
@@ -29,7 +29,14 @@ def read_receipt(obj):
         raise ValueError("rational margin")
     if F(*v).as_integer_ratio() != tuple(v):
         raise ValueError("noncanonical rational margin")
-    rec = IntervalBound(**{**obj, "lower": F(*v)})
+    fields = {**obj, "lower": F(*v)}
+    if "points" in obj:
+        if type(obj["points"]) is not list or any(type(x) is not int for x in obj["points"]):
+            raise ValueError("partition points")
+        fields["points"] = tuple(obj["points"])
+        rec = PartitionBound(**fields)
+    else:
+        rec = IntervalBound(**fields)
     if rec.source != SOURCE or not verify(rec, rec.q, rec.a, rec.lo, rec.hi):
         raise ValueError("receipt replay mismatch")
     return rec
@@ -56,7 +63,7 @@ def emit(rec, q, a, lo, hi):
     tail = ["#print axioms receipt_count", "end Dashi.EPReceipt", ""]
     if k == 0:
         return "\n".join(header + [goal, "  exact Nat.zero_le _"] + tail)
-    points = [lo+(hi-lo)*j//n for j in range(n+1)]
+    points = partition_points(rec)
     caps = {F(x): log_bounds(x) for x in [q, *points]}
     for x in (lo, hi):
         L = caps[F(x)][1]
