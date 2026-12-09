@@ -2056,3 +2056,77 @@ No new Rust product owner, no changed V3 ABI/source pins, no CI or merge.
 Remaining: actual kernel elaboration/repair, generic native byte
 refinement, full original V3 build/parity and Rust qualification,
 real crash recovery/resource performance, independent RH/GRH.
+
+
+### 9 December — literal original-wire histogram and independent chart qualification
+
+Entry 2079e3ae. Source commits fd251ae3, fc4e1d67, e9fd8d84;
+SLR #91 at 7571c6db28c2f2962c2e15023140f9ed8997ecc0.
+Original wire-only local Lean runner was already present at entry.
+The actual unrestricted WireTrace now projects every residue via
+binBit, wireBin and binPrefix_cell. A prime outside the requested
+residue is a miss for that bin, not declared composite. Original
+sparse Prefix handles the initial gap (no prime below 2), ordered
+modulus-one steps, empty trace cursor and exhaustion. The
+wireTrace_bin_exact, byte_exhausted_histogram and
+byte_histogram_character sources relate literal decoded bytes,
+retained root graph, each publicCount difference and arbitrary
+same-chart fixedMode readout. No per-residue prime search or supplied
+count. Still proof-source candidates, not kernel elaboration or
+universal Rust/C parser refinement. Wire generic audit names 18/18
+statically match; original analytic 60 unchanged.
+
+Existing grh_wire_receipt_lean.py now optionally emits the actual
+literal vector theorem byte_histogram (Q in 1..4096, source must be
+canonical exhausted modulus-one interval). Existing byte_count
+output without this option preserved. Local kernel runner adds
+--wire-histogram Q, records requested modulus and audits both
+concrete byte_count and byte_histogram before accepting. 64KiB/256
+concrete source-lane caps unchanged. Exact new emitter blob
+07f1b5a5da7869b88fc3f1f9e97bbb48a2a7696f and checker
+ea8daa33d5d89ca9f9e1307b570d1a18577495db, full original donor
+4104eaf6f253a68f56e493cc79d0849c5141b379 reconstructed and
+Git-blob verified locally. Executed timeout90 with the two unchanged
+independent replay functions AST-loaded from the hash-verified
+donor (unrelated scheduler/native-process tests not invoked).
+Six original count candidates, 784 invalid/incomplete refusals;
+26 new histogram source candidates, 9258 literal bin comparisons
+against bounded independent trial census, 15 additional refusals.
+Both DPR1 and DPJ1, all three evidence kinds, nonunits, empty,
+wide 69-bit and modulus 4096. Original wide count-source SHA256
+a43da7b914e022ae28c0b0ac69a69e3b248ab50f0b3b8ccf725136b3f7c37fa2
+unchanged. No actual Lean execution.
+
+The original V3 C++ reference adapter only exports its actual
+ordered CRT chart (radices, lifted generators, ordered unit
+residues); no new planner/field/certificate owner. Updated
+DynamicGraph blob ec755453cdb887bca19e3e910cc1331f39b1b5bf.
+SLR private Rust character_witness checks exact primary root
+order, generator closure, product cardinality, actual mixed-radix
+enumeration and complete unit coverage. Field prime authority is
+the original signed V3 Pocklington admission, not this comparator.
+Signed qualification additionally evaluates each requested literal
+finite character sum using exact u128 modular multiplication over
+the admitted histogram, not another FFT. Ordinary resident reads
+do not incur direct-transform qualification. Full chart equality
+(including ordered coordinates) is required across resident/fresh
+comparators. CLI emits actual chart arrays only after all parity
+checks. SLR independent Python output comparator checks every
+epoch against the literal prime labels from the original wire
+fixture, direct character sums via modular pow and residue folds,
+including nonunits in the folds, not the unit-character sums.
+Extracted new comparator fixture executed: six mutations refused
+(chart order, phase root, coefficient, bins, interval, generation).
+Synthetic output tests comparator logic, not actual native output.
+Updated pinned build.rs includes final dynamic adapter; 14 other
+include pins unchanged. No new Cargo dependency.
+
+No Rust/Cargo/Lean/Lake/Agda in current container; no direct checkout
+DNS; complete V3/GMP build and SLR feature integration still not run.
+Earlier original C/GMP and focused C++ results retained at their
+recorded scope, not repeated as new full backend results. Remaining:
+native locked build/actual mixed-wire resident and signed/independent
+character parity, real kernel replay on original and generated
+wire histogram/analytic sources, universal native refinement,
+durable crash recovery and measured resource/performance evidence.
+Independent geometric RH remains open. No CI or merge.
