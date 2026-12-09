@@ -541,6 +541,34 @@ module CoreGeneration (Generation Var Id : Set)
   extensionClean t clean dec posting i active hit =
     posting i active (newHit i t clean active hit (dec i)) hit
 
+  -- §137: a negative certificate survives retirement, and only newly
+  -- published active entries or the added coordinate can introduce a hit.
+  publicationCandidate : ∀ {g h P} (Published : Id → Set) i t →
+    Clean g P → Active h i → Contained (Extend P t) i →
+    (Active h i → Active g i ⊎ Published i) →
+    (Member i t ⊎ (Member i t → ⊥)) →
+    Member i t ⊎ Published i
+  publicationCandidate {g} {h} {P} Published i t clean active hit cover dec
+    with cover active
+  ... | inj₁ old = inj₁ (newHit i t clean old hit dec)
+  ... | inj₂ fresh = inj₂ fresh
+
+  publicationExtensionClean : ∀ {g h P} (Published : Id → Set) t →
+    Clean g P →
+    (∀ i → Active h i → Active g i ⊎ Published i) →
+    (∀ i → Member i t ⊎ (Member i t → ⊥)) →
+    (∀ i → Active h i → Member i t → Contained (Extend P t) i → ⊥) →
+    (∀ i → Active h i → Published i → Contained (Extend P t) i → ⊥) →
+    Clean h (Extend P t)
+  publicationExtensionClean Published t clean cover dec posting journal i active hit
+    with publicationCandidate Published i t clean active hit (cover i) (dec i)
+  ... | inj₁ member = posting i active member hit
+  ... | inj₂ fresh = journal i active fresh hit
+
+  retirementClean : ∀ {g h P} →
+    Clean g P → (∀ i → Active h i → Active g i) → Clean h P
+  retirementClean clean survives i active hit = clean i (survives i active) hit
+
 import Base369 as T
 import DASHI.Foundations.Base369TriTruthField as F3
 import DASHI.Foundations.FiniteLinear.F3Subspace as L3
