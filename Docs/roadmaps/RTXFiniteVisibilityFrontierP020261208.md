@@ -457,3 +457,78 @@ Formal owners: [coherent](../../DASHI/Programmes/RTXCoherentTransportExact.agda)
 [NS Gram](../../DASHI/Physics/Closure/NSTriadKN369HighHighGramBridgeReceipt.agda),
 [source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda).
 Native [RTX #6](https://github.com/chboishabba/dashiRTX/pull/6) and [CORE #5](https://github.com/chboishabba/dashiCORE/pull/5).
+
+
+## Exact terminal sRGB8 admission and finite coherent producer — 2026-12-09
+
+The physical cut remains the existing 369/Hyperfabric regional support
+owner. No new renderer. Fixed observer normalization and physical
+revision are mandatory. Exact native integer admission 5efa4bd1 uses
+all 255 transition preimages for clipped nearest-code sRGB8, ties up.
+For transition t=(j+1/2)/255 the linear branch compares x*12.92 with
+t; nonlinear branch compares x^5 with ((t+0.055)/1.055)^12.
+Each table entry is the first Q40 grid integer satisfying that exact
+comparison. The tiny rounded-standard knee discontinuity does not
+change the nearest 8-bit code (10) on either side. The Q40 input
+floor/ceiling uses checked multiplication or bounded long division,
+and clipped endpoints share a code only if every value in the
+enclosure has that code. The conservative grid may refuse an exact
+rational lying within one grid unit of a transition. Refusal is not
+an incorrect colour. Signed rational D65 XYZ to linear-sRGB matrix
+is applied by choosing endpoints according to coefficient sign and
+then clipping. This is a declared display transfer, not HDR,
+adaptation, tone mapping, ICC calibration or CIE spectral quadrature.
+
+5efa4bd1 adds exact complex rectangles and energy intervals on
+declared common integer units. Sum each coherent (bin,mode) group
+before squaring; minimum square is zero for an interval containing
+zero, else minimum endpoint square. Independent modes add energies
+with declared nonnegative weights. All integer products/sums refuse
+overflow. aac4779a consumes existing wave_chart pulled amplitude
+rows and certified source L1 residuals, then the exact spectral
+observer; counts coefficient visits. Geometry/weight/phase and
+physical source uncertainty must already be bounded by the producer.
+No claim of certification for floating chirp/FFT input or arbitrary
+partially coherent scene. 023b1357 attaches the same code admission
+to actual existing Q40 diffuse JointResident publication and
+refinement. A declared white normalization maps the original linear
+RGB radiance units to display-linear one. Existing same-revision
+envelopes intersect; conflicts refuse. Colour policy may refine when
+the original radiometric queue is empty, and skips already resolved
+receiver subtrees. It snapshots admission once per call, so newly
+resolved leaves may incur additional acquisition before next round.
+No measured speedup or global work optimum.
+
+Formal 14968d80 extends the original RTXRegionalTransferExact
+Enclosed owner with threshold counting monotonicity, subinterval
+code preservation including same-observation meet, nonnegative
+square, weighted independent-mode and diffuse energy enclosures.
+Absolute-coordinate bound extraction from signed rectangles, exact
+sRGB cut-table correspondence, native compiler and Agda kernel
+acceptance remain separate. No new postulates or competing interval
+owner.
+
+Independent exact-rational model 995c31ec: 765 threshold endpoint/
+crossing checks, 4000 rational interval checks (3762 admitted),
+12000 signed XYZ corner/channel checks, 2500 coherent rectangle
+and explicit pair-power identities, 1500 weighted detector
+enclosures. All passed locally; committed model blob
+1cd60087d9ff765db92b0c65f651ab583fb3c68b matches executed bytes.
+Table independently regenerated with matching length, sum and
+index-weighted sum. One Q40 unit spanning the 100/101 threshold
+refuses, whereas normalized interval [1,5] admits saturated code
+255. SVG 976a4b48 was rendered and inspected; exact source SVG
+blob 18acbc1fba737c90979d4567fd7577cba8d957b5 matches committed
+bytes. No native/Agda/Lean/GPU compilation or execution.
+
+Remaining P0: exact signed physical field and spectral source
+calibration (CIE 1 nm data and energy measure), machine-enclosed
+chirp/FFT and transcendental weights, persistent colour-query
+admission summaries and coarsening/revision-local envelope reuse,
+physical material/refraction/polarization/multiple-scattering
+acquisition and certified learned operator residuals, resident
+Vulkan and matched PBRT/RTX quality/time/memory comparison.
+Retain the original paper owners and their full learning obligations;
+do not promote finite inference proofs to full neural training.
+
+Owners: [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda), [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda), [native RTX #6](https://github.com/chboishabba/dashiRTX/pull/6).
