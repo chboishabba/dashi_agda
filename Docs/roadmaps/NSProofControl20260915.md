@@ -1,3 +1,40 @@
+# 2026-12-03 parallel P0: independent unforced backward DSS construction
+
+See [NSUnforcedDSSSimilarityMaximumCut20261203](../research/NSUnforcedDSSSimilarityMaximumCut20261203.md).
+This branch is independent discovery, not an Alpoge–Buckmaster certificate
+replay, and does not displace the existing A/B signed-bound audit.
+W1/W1b: classical physical free similarity inverse on homogeneous H1
+including radial scale transport, bounded by 4 in periodic L2_s H1;
+actual quadratic map into continuous periodic H1 via the H^(-1/2)
+source and explicit beta-integral bound. Nonzero fixed point has
+a positive norm lower threshold. Native formalization still pending.
+W2: actual divergence-free Gaussian Galerkin search, normalized to
+exclude zero, 11 spatial modes and three time modes; negative first run.
+Do not treat finite projected residual as full PDE certification.
+W3: phase-constrained nonlinear inverse, tail/coarse complement
+and contraction certificate on a real nonzero profile remain open.
+W4: unforced whole-space and periodic localization, unstable-direction
+correction, finite-energy initial data and exact breakdown transport.
+Use existing terminal owners; do not transfer a forced construction
+into an unforced theorem. Retain the independent A/B reverse checks.
+No new native kernel run or Clay promotion.
+
+## W2b follow-up: physical algebraic-tail search (3 Dec 2026)
+
+The max-cut now includes a classical conditional proof of stationary
+leading 1/r tail, actual divergence-free algebraic core/exterior basis,
+hard unit-norm and nonstationary chart, variable period/phase and
+analytic Jacobian, plus retained/discarded temporal residual checks.
+42/42 exact symbolic identities passed; local 19- and 49-spatial-mode
+campaigns (3 and 5 temporal modes) had normalized residuals 1.39644
+and 0.813298, respectively, no root. Different test spaces: no
+convergence claim. Both approach the imposed 0.1 oscillation floor.
+Next P0: nested radial/angular basis, genuine branch continuation and
+spatial holdout/continuum residual, then W3 certified inverse and W4
+unforced localization. Do not enlarge random fits as the sole strategy.
+See W2b in the same [maximum-cut proof note](../research/NSUnforcedDSSSimilarityMaximumCut20261203.md).
+No native kernel verification or promotion.
+
 # 2026-10-25 PARETO OWNER DELIVERABLE: BISHOP A1 INVERSE AND PHYSICAL W1 CONDITIONAL BOUND
 
 ## 23 November 2026 — original physical R236 helical source large-bite
