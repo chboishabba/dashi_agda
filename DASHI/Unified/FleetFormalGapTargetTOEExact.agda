@@ -400,6 +400,10 @@ fleetTextFallbackAuthorityStillFalse =
 -- They do not manufacture names for the 58 formal-gap rows.
 -- Downstream proof work ranges over exactly 58 target slots.
 -- The 584 discharged slots and 44 contradiction slots remain separate.
+-- They do not identify persisted PostgreSQL rows.
+-- They do not manufacture names for the 58 formal-gap rows.
+-- They let downstream proof work range over exactly 58 target slots while
+-- keeping the 584 discharged slots and 44 contradiction slots disjoint.
 ------------------------------------------------------------------------
 
 FleetDischargedOrdinal : Set
@@ -438,6 +442,10 @@ fleetContradictionOrdinalCountIs44 :
 fleetContradictionOrdinalCountIs44 =
   fleetRecordedContradictionCountIs44
 
+-- The checked-in R5 sources currently supply the partition cardinalities.
+-- They do not supply a named row-to-ordinal bijection.
+-- Keep this distinction explicit at the theorem boundary.
+
 fleetOrdinalCarriesPersistedRowIdentity : Bool
 fleetOrdinalCarriesPersistedRowIdentity = false
 
@@ -459,6 +467,7 @@ fleetSharedCardinalityDoesNotCreateIdentity =
 --
 -- O: Fleet R5 target partition.
 -- R: Reuse the recorded 584/44/58 receipt and identity firewall.
+-- R: Reuse the recorded 584/44/58 receipt and generic identity firewall.
 -- C: Add exact ordinal carriers only.
 -- S: Names, row identity, theorem authority, and discharge do not follow.
 -- L: Fleet receipt -> ordinal cut -> TOE consumers.
@@ -468,6 +477,7 @@ fleetSharedCardinalityDoesNotCreateIdentity =
 ------------------------------------------------------------------------
 
 record FleetR5OrdinalCutReceipt : Set₁ where
+record FleetR5OrdinalCutReceipt : Set where
   constructor fleet-r5-ordinal-cut-receipt
   field
     dischargedOrdinal : Set

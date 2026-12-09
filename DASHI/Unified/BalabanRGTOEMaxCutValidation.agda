@@ -1311,3 +1311,13 @@ physicsPhysicalSameFamilyIncrementStillConditional :
   Physics.yangMillsBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel ≡ conditional
 physicsPhysicalSameFamilyIncrementStillConditional =
   Physics.yangMillsBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional
+
+toeJointDepthContinuumLimitPromotionMatchesJointOwner :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+toeJointDepthContinuumLimitPromotionMatchesJointOwner =
+  TOE.toeBalabanR559DepthContinuumLimitPromotionImpossible
+
+unifierJointDepthContinuumLimitPromotionMatchesJointOwner :
+  Balaban.DepthContinuumLimitPromotion → ⊥
+unifierJointDepthContinuumLimitPromotionMatchesJointOwner =
+  Unifier.unifierBalabanR559DepthContinuumLimitPromotionImpossible

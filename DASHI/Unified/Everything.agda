@@ -1295,6 +1295,11 @@ unifiedPMDDSymptomResponseMechanismIdentificationImpossible =
 
 ------------------------------------------------------------------------
 -- Fleet R5 ordinal cut and joint Balaban/R559 continuum firewalls.
+
+------------------------------------------------------------------------
+-- Fleet R5 exact ordinal max-cut.
+-- The ordinal carrier targets exactly 58 slots.
+-- It does not claim persisted R5 row identity.
 ------------------------------------------------------------------------
 
 unifiedFleetR5OrdinalCutReceipt :
@@ -1522,6 +1527,10 @@ unified369Ternary27MonsterEmbeddingNotPromoted =
 
 ------------------------------------------------------------------------
 -- Joint Balaban/R559 typed continuum non-promotion.
+
+------------------------------------------------------------------------
+-- Joint Balaban/R559 typed continuum non-promotion.
+-- Reuse the source-owned typed eliminators carried by the canonical max-cut.
 ------------------------------------------------------------------------
 
 unifiedBalabanR559ContinuumLimitPromotionImpossible :
