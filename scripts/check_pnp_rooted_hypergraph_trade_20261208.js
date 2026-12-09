@@ -272,9 +272,12 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   return {count,x}
  }
  // Monotone selected-triple nogoods, replayed by original row exhaustion.
- const learned=[],proofs=[];
- const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,opts.coverMinCore?"rare":true,opts.coverPublicationWindow??0,Boolean(opts.coverSparseCore),Boolean(opts.coverGroupedCore)):null;
- if(ci)Object.assign(stats,{coverCoreHits:0,coverCoreBackjumps:0,coverCorePublications:0,coverCoreMaxSize:0,coverCoreChecks:0,coverCoreIndex:ci.stats});
+ const learned=[],proofs=[],freeSlots=[];
+ const recycle=Boolean(opts.coverRecycle);
+ if(recycle&&(!opts.coverCore||!opts.coverReplay))throw Error("recycled proof frontier requires original replay");
+ const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,opts.coverMinCore?"rare":true,opts.coverPublicationWindow??0,Boolean(opts.coverSparseCore),Boolean(opts.coverGroupedCore),recycle?limit:0):null;
+ if(ci)Object.assign(stats,{coverCoreHits:0,coverCoreBackjumps:0,coverCorePublications:0,coverCoreMaxSize:0,coverCoreChecks:0,coverCoreIndex:ci.stats,coverCoreSkipped:0});
+ if(recycle)Object.assign(stats,{coverSlotPeak:0,coverSlotReuse:0,coverSlotReleases:0});
  // Independent source-row proof replay. Child proof nodes are shared;
  // the checker computes each conclusion from original row alternatives.
  const verified=new WeakMap();
@@ -303,13 +306,27 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   if(seen!==rv[row])return null;verified.set(proof,out);stats.coverProofNodes++;return out
  }
  if(opts.coverReplay||opts.coverLocalMod){stats.coverProofNodes=0;stats.coverProofRoots=0;stats.coverProofTamper=0}
+ function ckSlot(i){if(i>limit||learned[i]!==undefined||proofs[i]!==undefined)throw Error("proof slot authority")}
  function learn(core,proof,branching){
   let size=0;for(let u=core;u;u&=u-1n){B.pay(w);size++}
   stats.coverCoreMaxSize=Math.max(stats.coverCoreMaxSize,size);
-  if(learned.length<limit&&size<=(opts.coverCoreWidth??12)&&branching){
+  if((recycle||learned.length<limit)&&size<=(opts.coverCoreWidth??12)&&branching){
    B.pay(w);if(opts.coverReplay){if(verifyCore(proof)!==core)throw Error('independent core replay');stats.coverProofRoots++;if(opts.coverAudit&&!stats.coverProofTamper){const bad=proof.kind==='modular'?{...proof,weights:[...proof.weights,proof.weights[0]]}:{row:proof.row,children:proof.children.slice(1)};if(verifyCore(bad)!==null)throw Error('tampered core accepted');stats.coverProofTamper++}}
-   learned.push(core);proofs.push(proof);ci.insert(learned.length-1);stats.coverCorePublications++;if(opts.coverPublish)opts.coverPublish(core,B)
-  }
+   if(recycle){
+    // A query slot owns only an active root. Children keep direct proof
+    // objects, never recyclable slot IDs. No historical proof is rewritten.
+    B.pay(3);let reused=freeSlots.length>0,i=reused?freeSlots.pop():learned.length;
+    ckSlot(i);
+    learned[i]=core;proofs[i]=proof;
+    let result;
+    try{result=ci.insert(i)}catch(e){learned[i]=undefined;proofs[i]=undefined;freeSlots.push(i);throw e}
+    // Index has already charged the returned retire-list and slot release.
+    for(let j of result.accepted?result.retired:[i]){learned[j]=undefined;proofs[j]=undefined;freeSlots.push(j);stats.coverSlotReleases++}
+    if(reused)stats.coverSlotReuse++;
+    stats.coverSlotPeak=Math.max(stats.coverSlotPeak,learned.length);
+   }else{learned.push(core);proofs.push(proof);ci.insert(learned.length-1)}
+   stats.coverCorePublications++;if(opts.coverPublish)opts.coverPublish(core,B)
+  }else if(branching&&size<=(opts.coverCoreWidth??12))stats.coverCoreSkipped++;
   return {core,proof}
  }
  // Incremental degree buckets for original row-cover geometry.
@@ -1188,7 +1205,7 @@ function cutModularCampaign(K,dense=true,search=false){
   // Mixed-sign controls have no required one-defect base: use original
   // source unchanged, never the productive relaxation of multiple defects.
   const r=hyperTrade(K,a.n,originalOnly?{F:a.F}:Q,B.left,{...opts,...extra});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original endpoint");
-  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst,scalarScores:s.coverScalarScores,scalarHits:s.coverScalarHits,owned:s.coverOwnedForces,delta:s.coverCoreIndex?.coreDeltaLookups,fallback:s.coverCoreIndex?.coreDeltaFallbacks,deltaTests:s.coverCoreIndex?.coreDeltaTests,pubQueries:s.coverCoreIndex?.corePublicationQueries,pubTests:s.coverCoreIndex?.corePublicationTests,pubRetired:s.coverCoreIndex?.corePublicationRetired,pubOverflow:s.coverCoreIndex?.corePublicationOverflow,sparseQueries:s.coverCoreIndex?.coreSparseQueries,sparseWords:s.coverCoreIndex?.coreSparseWords,packedMoves:s.coverPackedMoves,packedCopies:s.coverPackedCopies,groupQueries:s.coverCoreIndex?.coreGroupQueries,groupVisits:s.coverCoreIndex?.coreGroupVisits,groupTests:s.coverCoreIndex?.coreGroupTests}
+  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst,scalarScores:s.coverScalarScores,scalarHits:s.coverScalarHits,owned:s.coverOwnedForces,delta:s.coverCoreIndex?.coreDeltaLookups,fallback:s.coverCoreIndex?.coreDeltaFallbacks,deltaTests:s.coverCoreIndex?.coreDeltaTests,pubQueries:s.coverCoreIndex?.corePublicationQueries,pubTests:s.coverCoreIndex?.corePublicationTests,pubRetired:s.coverCoreIndex?.corePublicationRetired,pubOverflow:s.coverCoreIndex?.corePublicationOverflow,sparseQueries:s.coverCoreIndex?.coreSparseQueries,sparseWords:s.coverCoreIndex?.coreSparseWords,packedMoves:s.coverPackedMoves,packedCopies:s.coverPackedCopies,groupQueries:s.coverCoreIndex?.coreGroupQueries,groupVisits:s.coverCoreIndex?.coreGroupVisits,groupTests:s.coverCoreIndex?.coreGroupTests,attempts:s.coverCorePublications,skipped:s.coverCoreSkipped,activePeak:s.coverCoreIndex?.maxCoreFrontier,insertions:s.coverCoreIndex?.coreInsertions,subsumed:s.coverCoreIndex?.coreSubsumed,retired:s.coverCoreIndex?.coreRetired,evictions:s.coverCoreIndex?.coreEvictions,slotPeak:s.coverSlotPeak,slotReuse:s.coverSlotReuse,slotReleases:s.coverSlotReleases,proofNodes:s.coverProofNodes,proofRoots:s.coverProofRoots}
  }
  function liftRows(n,C){
   const F=[[1]];for(let R of C){let c=[-1,...R.map(l=>l>0?l+1:l-1)];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
@@ -1206,7 +1223,29 @@ function cutModularCampaign(K,dense=true,search=false){
   if(name==="F2-odd")ck(f2.prunes>0,"F2 control");
   controls.push({name,count,base,f2,f3,both});
  }
- if(search==='grouped'){
+ if(search==='recycle'){
+  const B=new K.Work(80000000),cores=[],ix=K.supportCoreIndex(8,cores,B,"rare",4,true,true,3);
+  let seed=138369,checks=0,free=[],serial=0,stamp=new Map(),reuse=0;
+  const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+  function add(c){let reused=free.length>0,i=reused?free.pop():cores.length;cores[i]=c;let r=ix.insert(i);if(r.accepted){stamp.set(i,++serial);for(let j of r.retired){stamp.delete(j);cores[j]=undefined;free.push(j)}}else{cores[i]=undefined;free.push(i)}if(reused)reuse++;ck(cores.length<=4&&ix.frontier().length<=3,"bounded slots")}
+  // explicit old slot reused before a negative parent token is consumed
+  add(3n);add(12n);add(48n);let p=ix.probe(1n);add(192n);add(5n);ck(ix.probe(5n,p.token,4n).hit===ix.find(5n),"recycled journal");
+  for(let t=0;t<2048;t++){
+   let mask=BigInt(rnd(256)),bit=1n<<BigInt(rnd(8));mask&=~bit;let p=ix.probe(mask);
+   if(t%4===0)for(let j=0;j<t%7+1;j++)add(BigInt(1+rnd(255)));
+   let key=mask|bit,hit=ix.probe(key,p.token,bit).hit,full=ix.find(key);
+   ck(hit===full,"recycle exact hit");let candidates=ix.frontier().filter(i=>(cores[i]&key)===cores[i]);
+   ck((full===null)===(candidates.length===0)&& (full===null||candidates.includes(full)),"recycle membership");checks++
+  }
+  ck(ix.stats.coreEvictions>0&&reuse>0,"recycling exercised");
+  controls.push({name:"bounded-index",checks,reuse,stats:ix.stats});
+  const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]],cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverMemo:1};
+  for(let mask=0;mask<64;mask++){
+   const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),base=run(a,cfg,true),opt=run(a,{...cfg,coverRecycle:true},true);
+   for(let z of [base,opt]){ck((z.status==="WITNESS")===(count>0),"recycle truth "+mask);if(count)ck(Number(z.count)===count,"recycle count "+mask)}
+   ck(opt.slotPeak<=2,"receiver slot cap");controls.push({name:"recycle-"+mask,count,base,opt})
+  }
+ }else if(search==='grouped'){
   const B=new K.Work(80000000),cores=[],ix=K.supportCoreIndex(12,cores,B,"rare",8,true,true),ref=K.supportCoreIndex(12,cores,B,"rare",8,true,false);
   let seed=137693,queries=0,extensions=0;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
   for(let t=0;t<2048;t++){
@@ -1338,7 +1377,11 @@ function cutModularCampaign(K,dense=true,search=false){
    let a=liftRows(T.length,C),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);ck(K.valid(a.F,x),"heldout plant");
    if(search){
     const cfg={cover:true,coverCore:true,coverMinCore:true,coverFirst:true,coverTie:true,coverMemo:2048,coverCoreWidth:8};
-    if(search==='grouped'){
+    if(search==='recycle'){
+     const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverReplay:true};
+     const base=run(a,old),opt=run(a,{...old,coverRecycle:true});
+     rows.push({k,t,n:a.n,base,opt})
+    }else if(search==='grouped'){
      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true};
      const base=run(a,old),opt=run(a,{...old,coverGroupedCore:true});
      if(base.status==='WITNESS'&&opt.status==='WITNESS')ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,'same grouped trace');
@@ -1376,4 +1419,4 @@ function cutModularCampaign(K,dense=true,search=false){
 }
 
 module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
