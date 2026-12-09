@@ -221,3 +221,44 @@ cellDeterminantCompose : ∀ p q u v →
   (p * u + q * v) - (p * v + q * u)
   ≡ (p - q) * (u - v)
 cellDeterminantCompose = Ring.solve-∀
+
+
+-- P.408 full27: three closed relative increments x+y+z=0 in C3.
+-- The neutral cubic character has grade 2*x+y.  Its real and imaginary
+-- Eisenstein coordinates are the three pair Fourier products, after
+-- clearing the factor three. No division by a pointwise closure mass.
+-- Actual slab integration, global normalization and physical decay
+-- are separate analytic obligations.
+threeArcCubicReal : ∀ a0 a1 a2 b0 b1 b2 c0 c1 c2 →
+  (1ℚ + 1ℚ + 1ℚ) *
+    (a0 * b0 * c0 + a1 * b1 * c1 + a2 * b2 * c2
+      - (a0 * b2 * c1 + a1 * b0 * c2 + a2 * b1 * c0))
+  ≡ ((a0 - a1) * (b0 - b2) - (a2 - a1) * (b1 - b2)) * (c0 + c1 + c2)
+    + ((b0 - b1) * (c0 - c2) - (b2 - b1) * (c1 - c2)) * (a0 + a1 + a2)
+    + ((c0 - c1) * (a0 - a2) - (c2 - c1) * (a1 - a2)) * (b0 + b1 + b2)
+threeArcCubicReal = Ring.solve-∀
+
+threeArcCubicImag : ∀ a0 a1 a2 b0 b1 b2 c0 c1 c2 →
+  (1ℚ + 1ℚ + 1ℚ) *
+    (a0 * b1 * c2 + a1 * b2 * c0 + a2 * b0 * c1
+      - (a0 * b2 * c1 + a1 * b0 * c2 + a2 * b1 * c0))
+  ≡ ((a0 - a1) * (b1 - b2) + (a2 - a1) * (b0 - b2)
+       - (a2 - a1) * (b1 - b2)) * (c0 + c1 + c2)
+    + ((b0 - b1) * (c1 - c2) + (b2 - b1) * (c0 - c2)
+       - (b2 - b1) * (c1 - c2)) * (a0 + a1 + a2)
+    + ((c0 - c1) * (a1 - a2) + (c2 - c1) * (a0 - a2)
+       - (c2 - c1) * (a1 - a2)) * (b0 + b1 + b2)
+threeArcCubicImag = Ring.solve-∀
+
+-- The real part of the cyclic pair sum is the coherent Gram cross
+-- term; the imaginary part is the oriented triangle area.
+-- Coordinates (a,b) represent a+b*zeta.
+threeArcRealGram : ∀ a b c d e f →
+  (a + c + e) * (a + c + e) - (a + c + e) * (b + d + f)
+    + (b + d + f) * (b + d + f)
+    - (a * a - a * b + b * b)
+    - (c * c - c * d + d * d)
+    - (e * e - e * f + f * f)
+  ≡ (1ℚ + 1ℚ) * (a * c + c * e + e * a + b * d + d * f + f * b)
+      - (a * d + b * c + c * f + d * e + e * b + f * a)
+threeArcRealGram = Ring.solve-∀
