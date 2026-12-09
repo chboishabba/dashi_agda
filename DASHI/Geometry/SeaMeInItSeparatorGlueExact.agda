@@ -192,3 +192,45 @@ module FixedInteriorReuse {Block Factor : Set}
     old ≡ new → valid old factor → valid new factor
   reuseOnEqualBlock {factor = factor} eq proof =
     subst (λ block → valid block factor) eq proof
+
+
+-- Recursive separator minimization: each reduction carries a lower
+-- bound for every original state AND a realizing readback for every
+-- reduced state. Compose those witnesses, not only the reduced cost.
+-- Finite Nat cost abstraction; QR/real least squares must instantiate
+-- the lower and readback premises separately.
+module NestedMinimum {Fine Mid Coarse : Set}
+  (fineCost : Fine → Nat) (midCost : Mid → Nat) (coarseCost : Coarse → Nat)
+  (restrictFine : Fine → Mid) (restrictMid : Mid → Coarse)
+  (reopenFine : Mid → Fine) (reopenMid : Coarse → Mid)
+  (fineLower : ∀ x → midCost (restrictFine x) ≤ fineCost x)
+  (midLower : ∀ x → coarseCost (restrictMid x) ≤ midCost x)
+  (fineRealizes : ∀ x → fineCost (reopenFine x) ≡ midCost x)
+  (midRealizes : ∀ x → midCost (reopenMid x) ≡ coarseCost x) where
+
+  nestedLower : ∀ x →
+    coarseCost (restrictMid (restrictFine x)) ≤ fineCost x
+  nestedLower x = ≤-trans (midLower (restrictFine x)) (fineLower x)
+
+  nestedRealizes : ∀ x →
+    fineCost (reopenFine (reopenMid x)) ≡ coarseCost x
+  nestedRealizes x = trans (fineRealizes (reopenMid x)) (midRealizes x)
+
+  nestedMinimum : (root : Coarse) →
+    (∀ x → coarseCost root ≤ coarseCost x) →
+    ∀ y → fineCost (reopenFine (reopenMid root)) ≤ fineCost y
+  nestedMinimum root minimal y =
+    subst (λ n → n ≤ fineCost y) (sym (nestedRealizes root))
+      (≤-trans (minimal (restrictMid (restrictFine y))) (nestedLower y))
+
+-- An omitted correction coordinate remains in the original residual.
+-- A strict sub-budget cannot imply a full budget without accounting
+-- for the omitted component. Finite nonnegative majorant seam.
+module FullResidualBudget where
+  combinedBudget : ∀ {local outside localCap outsideCap : Nat} →
+    local ≤ localCap → outside ≤ outsideCap →
+    local + outside ≤ localCap + outsideCap
+  combinedBudget = +-mono-≤
+
+  omittedResidualRefuses : (0 + 1) ≤ 0 → ⊥
+  omittedResidualRefuses ()
