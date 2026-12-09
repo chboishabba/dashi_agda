@@ -126,4 +126,42 @@ theorem unconditional_interval_witness {q a lo hi : ℕ}
 #print axioms unconditional_interval_count
 #print axioms unconditional_interval_witness
 
+
+-- Numerical source obligations are now elementary enclosure checks.
+-- They do not include an assumed prime-distribution or integral bound.
+open Dashi.GRHEPIntervalAcquisitionExact in
+theorem unconditional_enclosed_interval_count {q a lo hi k : ℕ}
+    (hq : 3≤q) (hlo : q≤lo) (hhi : lo≤hi) (ha : a.Coprime q)
+    (p logs : ℕ → ℝ) (n : ℕ)
+    (hp : Monotone p) (hp0 : p 0=(lo:ℝ)) (hpn : p n=(hi:ℝ))
+    (hlogs : ∀ j, Real.log (p j)≤logs j)
+    {phiL phiU Q l0 L0 V0 X0 Y0 l1 L1 V1 X1 Y1 : ℝ}
+    (hphiL0 : 0<phiL) (hphiL : phiL≤(q.totient:ℝ))
+    (hphiU : (q.totient:ℝ)≤phiU) (hQ : Real.log (q:ℝ)≤Q)
+    (hl0 : 1≤l0) (hl0x : l0≤Real.log (lo:ℝ))
+    (hL0 : Real.log (lo:ℝ)≤L0) (hV0 : Real.log L0≤V0)
+    (hX0 : 0≤X0) (hY0 : 0≤Y0)
+    (hX0sq : (lo:ℝ)≤X0^2) (hY0four : (lo:ℝ)≤Y0^4)
+    (hl1 : 1≤l1) (hl1x : l1≤Real.log (hi:ℝ))
+    (hL1 : Real.log (hi:ℝ)≤L1) (hV1 : Real.log L1≤V1)
+    (hX1 : 0≤X1) (hY1 : 0≤Y1)
+    (hX1sq : (hi:ℝ)≤X1^2) (hY1four : (hi:ℝ)≤Y1^4)
+    (hk : (k:ℝ)-1≤rectangleSum p logs n/phiU-
+      endpointUpper phiL Q l0 L0 V0 X0 Y0-
+      endpointUpper phiL Q l1 L1 V1 X1 Y1) :
+    k≤publicCount q a hi-publicCount q a lo := by
+  have h3 : (3:ℝ)≤lo := by exact_mod_cast hq.trans hlo
+  have h0 : 3≤p 0 := by rwa [hp0]
+  have horder : (lo:ℝ)≤hi := by exact_mod_cast hhi
+  have hM := rectangle_projected_lower hq p logs n hp h0 hlogs hphiU
+  rw [hp0,hpn,← actual_li_increment _ _ h3 horder,sub_div] at hM
+  have hE0 := epError_le_endpointUpper hq hlo hphiL0 hphiL hQ
+    hl0 hl0x hL0 hV0 hX0 hY0 hX0sq hY0four
+  have hE1 := epError_le_endpointUpper hq (hlo.trans hhi) hphiL0 hphiL hQ
+    hl1 hl1x hL1 hV1 hX1 hY1 hX1sq hY1four
+  exact unconditional_interval_count hq hlo hhi ha hM hE0 hE1 hk
+
+#print axioms actual_level_zero_line
+#print axioms unconditional_enclosed_interval_count
+
 end Dashi.GRHEPAlpogeUnconditionalExact
