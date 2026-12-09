@@ -50,25 +50,34 @@ def diagnostic(state):
     return tuple(run(state, word)[-1] for word in WORDS)
 
 
-def partition(labels):
+def partition(labels, states=STATES):
     keys = list(dict.fromkeys(labels))
     indices = {k: i for i, k in enumerate(keys)}
-    return {s: indices[label] for s, label in zip(STATES, labels)}
+    return {s: indices[label] for s, label in zip(states, labels)}
 
 
-def refine():
-    classes = partition([s[-1] for s in STATES])
+def refine(states=STATES, actions=ACTIONS, advance=step, observe=lambda s:s[-1], *, history=None):
+    """Existing finite refinement, now reusable on other closed finite carriers.
+    IDs assigned in fixed state order; equality of the dictionaries is exactly
+    equality of the partitions under that canonical labeling.
+    """
+    states=tuple(states);actions=tuple(actions)
+    if not states or len(set(states))!=len(states) or not actions:
+        raise ValueError("finite distinct state carrier and action alphabet")
+    classes = partition([observe(s) for s in states], states)
     sizes = [len(set(classes.values()))]
-    for _ in range(20):
+    if history is not None:history.append(classes)
+    for _ in range(len(states)+1):
         updated = partition([
-            (classes[s], *(classes[step(a, s)] for a in ACTIONS))
-            for s in STATES
-        ])
+            (classes[s], *(classes[advance(a, s)] for a in actions))
+            for s in states
+        ], states)
         sizes.append(len(set(updated.values())))
-        if all((classes[s] == classes[t]) == (updated[s] == updated[t])
-               for s in STATES for t in STATES):
+        if classes == updated:
             return updated, sizes
+        if sizes[-1]<=sizes[-2]:raise AssertionError("nonmonotone refinement")
         classes = updated
+        if history is not None:history.append(classes)
     raise AssertionError("finite partition refinement did not stabilize")
 
 
