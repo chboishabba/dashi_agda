@@ -209,6 +209,25 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  function canonical(ids){
   B.pay(1+ids.length);let a=[...new Set(ids.filter(x=>x!==0))];a.sort((x,y)=>{B.pay();return x-y});return a
  }
+ // Canonical early semantic normalization of exact-one pairs:
+ // parity-connected components, anchored at earliest remaining variable.
+ // Replace every parity graph by its unique signed star; retain all
+ // nonpair factors verbatim. No existential projection of future bits.
+ function pairNormal(ids){
+  if(!opts.quotientPairs)return ids;
+  const adj=new Map(),other=[];
+  function add(v,w,d){B.pay();if(!adj.has(v))adj.set(v,[]);adj.get(v).push([w,d])}
+  for(let id of ids){B.pay();let a=atoms[id];if(a.rule!==1||a.L.length!==2){other.push(id);continue}
+   let [l,m]=a.L,v=Math.abs(l),w=Math.abs(m),d=1^Number(l<0)^Number(m<0);add(v,w,d);add(w,v,d)}
+  const seen=new Map(),vs=[...adj.keys()].sort((a,b)=>{B.pay();return rank[a]-rank[b]});
+  for(let root of vs){B.pay();if(seen.has(root))continue;seen.set(root,0);const queue=[root];
+   for(let i=0;i<queue.length;i++){let v=queue[i],p=seen.get(v);for(let [w,d] of adj.get(v)){B.pay();let t=p^d;
+    if(seen.has(w)){if(seen.get(w)!==t)return null;continue}seen.set(w,t);queue.push(w)}}
+   for(let v of queue.slice(1)){B.pay();other.push(atom(1,[root,seen.get(v)?v:-v]));stats.quotientPairEdges++}
+  }
+  let out=canonical(other);if(out.length!==ids.length||out.some((x,i)=>x!==ids[i]))stats.quotientPairRewrites++;
+  return out
+ }
  // Unit closure within a residual language; retain every implied
  // future bit as a unit factor, so no consumer-visible suffix is erased.
  function close(ids){
@@ -292,7 +311,8 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   starts[rank[Math.abs(L[0])]]++;ends[rank[Math.abs(L[L.length-1])]]++;
   roots.push(atom(j<scopes.length?1:2,L))
  }
- roots=opts.quotientIndexed?indexedClose(roots,index(roots),0,0,true):close(roots);if(!roots)return {reason:"quotient closed obstruction"};
+ if(opts.quotientPairs){stats.quotientPairEdges=0;stats.quotientPairRewrites=0}
+ roots=opts.quotientIndexed?indexedClose(roots,index(roots),0,0,true):close(roots);if(roots)roots=pairNormal(roots);if(!roots)return {reason:"quotient closed obstruction"};
  function step(id,v,b){
   B.pay();const a=atoms[id],l=a.L[0];if(Math.abs(l)!==v){if(rank[Math.abs(l)]<rank[v])throw Error("late atom");return id}
   let t=a.next[b];if(t!==null)return t;
@@ -321,7 +341,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
     else if(idx)ids=indexedClose(a.ids,idx,order[i],b);
     else{for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
      if(bad)continue;ids=close(ids)}
-    if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
+    if(!ids)continue;if(!pinned)ids=pairNormal(ids);if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
     if(j===undefined){if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n});stats.quotientTotalStates++}
     next[j].count+=a.count;prefixes+=a.count;a.edges[b]=j;
    }
@@ -355,6 +375,23 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
    a.set(node.code,truth);b.set(truth,node.code)
   }
  }
+ // A concrete suffix discriminator between different class codes,
+ // extracted from the actual ordered cofactor table, then independently
+ // replayed against the two original residual atom conjunctions.
+ if(opts.quotientDiscriminator){
+  stats.quotientDiscriminators=[];
+  for(let i=0;i<q;i++){
+   let A=layers[i],a=A[0],b=null;for(let z of A){B.pay();if(z.code!==a.code){b=z;break}}
+   if(!b)continue;
+   let c=a.code,d=b.code,suffix=[];
+   for(let j=i;j<q;j++){B.pay();let x=c?reduced[j][c]:[0,0],y=d?reduced[j][d]:[0,0],bit=x[0]!==y[0]?0:1;
+    if(x[bit]===y[bit])throw Error("no discriminator");suffix.push(bit);c=x[bit];d=y[bit]}
+   function check(node){for(let id of node.ids){let f=atoms[id],count=0;for(let l of f.L){B.pay();count+=Number(suffix[rank[Math.abs(l)]-i]===Number(l>0))}if(f.rule===2?count===0:count!==f.rule)return false}return true}
+   let left=check(a),right=check(b);if(left===right||left!==Boolean(c)||right!==Boolean(d))throw Error("discriminator replay");
+   stats.quotientDiscriminators.push({stage:i,left:a.code,right:b.code,suffix:suffix.join(""),leftAccept:left,rightAccept:right});
+   if(stats.quotientDiscriminators.length===4)break
+  }
+ }
  stats.quotientAtoms=atoms.length-1;
  if(!layers[0][0].code)return {reason:"quotient empty language"};
  const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++)if(fixed[v]>=0)y[v]=fixed[v];
@@ -362,7 +399,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  return {y}
 }
 
-function quotientCampaign(K,advanced=false){
+function quotientCampaign(K,advanced=false,extended=false){
  const cap=80000000,rows=[],controls=[],small=[];let points=0,seed=133369;
  const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(b,m)=>{if(!b)throw Error(m)};
  function lift(u,T){let n=T.length+1,F=[[1]],C=Array.from({length:u},()=>[]);for(let j=0;j<T.length;j++)for(let v of T[j])C[v].push(j+2);
@@ -415,7 +452,8 @@ function quotientCampaign(K,advanced=false){
    extra.indexed=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true});
    extra.ordered=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true});
    extra.lazy=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
-   for(let z of [extra.indexed,extra.ordered,extra.lazy])if(z.status==="WITNESS"&&closure.status==="WITNESS")ck(z.stats.quotientLayers.at(-1).prefixes===closure.stats.quotientLayers.at(-1).prefixes,"dense exact count");
+   if(extended)extra.pairs=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true});
+   for(let z of [extra.indexed,extra.ordered,extra.lazy,...(extended?[extra.pairs]:[])])if(z.status==="WITNESS"&&closure.status==="WITNESS")ck(z.stats.quotientLayers.at(-1).prefixes===closure.stats.quotientLayers.at(-1).prefixes,"dense exact count");
   }
   rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result,closure,...extra})
  }
@@ -426,7 +464,8 @@ function quotientCampaign(K,advanced=false){
   ck((r.status==="WITNESS")===(count>0),"original width-three one defect");if(r.status==="WITNESS")ck(K.valid(F,BigInt(r.witness)&((1n<<BigInt(n))-1n)),"original lift pullback");
   let closure=run(a,{quotientClose:true});ck((closure.status==="WITNESS")===(count>0),"closed original lift truth");if(count)ck(BigInt(closure.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1),"closure model count");
   let extra={};if(advanced){extra.indexed=run(a,{quotientIndexed:true,quotientNormalize:true});extra.ordered=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true});extra.lazy=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
-   for(let z of [extra.indexed,extra.ordered,extra.lazy]){ck((z.status==="WITNESS")===(count>0),"indexed original truth");if(count)ck((z.stats.quotientLayers.at(-1)?.prefixes??"1")===(r.stats.quotientLayers.at(-1)?.prefixes??"1"),"indexed exact count")}}
+   if(extended)extra.pairs=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true});
+   for(let z of [extra.indexed,extra.ordered,extra.lazy,...(extended?[extra.pairs]:[])]){ck((z.status==="WITNESS")===(count>0),"indexed original truth");if(count)ck((z.stats.quotientLayers.at(-1)?.prefixes??"1")===(r.stats.quotientLayers.at(-1)?.prefixes??"1"),"indexed exact count")}}
   small.push({kind:"one-defect",n,t,count,result:r,closure,...extra})
  }
  // Source-order wide separator with 2^k viable prefixes, but only two
@@ -436,6 +475,22 @@ function quotientCampaign(K,advanced=false){
   ck(r.status==="WITNESS"&&r.stats.quotientMaxStates===2,"star quotient "+k+" "+r.reason);
   let cut=r.stats.quotientLayers[k-1];ck(cut.states===2&&cut.semantic===2&&BigInt(cut.prefixes)===(1n<<BigInt(k)),"star cut");
   rows.push({kind:"one-defect-star",k,n:a.n,result:r})
+ }
+ if(extended){
+  // Held-out sources: independent fixed seed, same density and ingress;
+  // no tuning to a supplied endpoint. Keep all refusals.
+  seed=1342026;
+  for(let k of [40,48,64])for(let t=0;t<2;t++){
+   let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};
+   for(let i=0;i<k;i++)add([i,k+i,2*k+i]);
+   while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);
+   let plant=T.slice(0,k).map(c=>c.join(","));for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+   let a=lift(3*k,T),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);ck(K.valid(a.F,x),"heldout plant");
+   const lazy=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
+   const pairs=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true});
+   if(lazy.status==="WITNESS"&&pairs.status==="WITNESS")ck(lazy.stats.quotientLayers.at(-1).prefixes===pairs.stats.quotientLayers.at(-1).prefixes,"heldout exact count");
+   rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
+  }
  }
  let z=run(hub(4),{},0);ck(z.status==="UNKNOWN","zero cap");controls.push({kind:"budget",result:z});
  return {cap,points,rows,controls,small}
@@ -641,4 +696,4 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
 }
 
 module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
