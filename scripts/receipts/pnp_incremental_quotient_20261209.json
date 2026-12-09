@@ -1,5 +1,5 @@
 {
-  "source": "991ab63c37b346ef06922b9e21fb11587ea2167f",
+  "source": "c61f350e6c56da7c026f311a85c6fc7f1fef5e56",
   "priorExact": true,
   "cap": 80000000,
   "points": 38640,
@@ -76099,6 +76099,3692 @@
         },
         "witness": "375299968947541",
         "totalWork": 109370
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 0,
+      "n": 10,
+      "A": "0",
+      "S": "1005",
+      "count": 0,
+      "checks": 1024,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 927,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 2310
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 1,
+      "n": 10,
+      "A": "128",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 2551,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "965",
+        "totalWork": 3934
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 2,
+      "n": 10,
+      "A": "0",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 19788,
+        "stats": {
+          "rows": 9,
+          "maxDegree": 3,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            3,
+            5,
+            9,
+            10,
+            4,
+            6,
+            7,
+            8
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 16,
+          "quotientIncidenceVisits": 54,
+          "quotientLazyUnits": 7,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 3,
+          "quotientPairRewrites": 0,
+          "quotientFree": 9,
+          "quotientFactors": 10,
+          "quotientWidth": 6,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 18,
+          "quotientTotalStates": 10,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 1023,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 31
+        },
+        "witness": "41",
+        "totalWork": 21171
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 3,
+      "n": 10,
+      "A": "128",
+      "S": "1021",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 2538,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "141",
+        "totalWork": 3921
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 4,
+      "n": 10,
+      "A": "0",
+      "S": "957",
+      "count": 0,
+      "checks": 1024,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 888,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 2271
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 5,
+      "n": 10,
+      "A": "96",
+      "S": "1007",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 2590,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "611",
+        "totalWork": 3973
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 6,
+      "n": 10,
+      "A": "512",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 11557,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            4,
+            7,
+            9,
+            3,
+            5,
+            8,
+            6
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 15,
+          "quotientIncidenceVisits": 45,
+          "quotientLazyUnits": 6,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 7,
+          "quotientPairRewrites": 2,
+          "quotientFree": 8,
+          "quotientFactors": 13,
+          "quotientWidth": 7,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 16,
+          "quotientTotalStates": 9,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 511,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 32
+        },
+        "witness": "743",
+        "totalWork": 12940
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 7,
+      "n": 10,
+      "A": "128",
+      "S": "1015",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 7426,
+        "stats": {
+          "rows": 15,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            5,
+            3,
+            9,
+            6,
+            7,
+            10
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 14,
+          "quotientIncidenceVisits": 35,
+          "quotientLazyUnits": 5,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 9,
+          "quotientPairRewrites": 2,
+          "quotientFree": 7,
+          "quotientFactors": 16,
+          "quotientWidth": 9,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 14,
+          "quotientTotalStates": 8,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 9,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 255,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 31
+        },
+        "witness": "195",
+        "totalWork": 8809
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 8,
+      "n": 10,
+      "A": "392",
+      "S": "1023",
+      "count": 0,
+      "checks": 1024,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 841,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 2224
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 9,
+      "n": 10,
+      "A": "8",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 2551,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "365",
+        "totalWork": 3934
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 10,
+      "n": 10,
+      "A": "0",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 19790,
+        "stats": {
+          "rows": 9,
+          "maxDegree": 3,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            3,
+            4,
+            2,
+            5,
+            10,
+            6,
+            9,
+            7,
+            8
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 16,
+          "quotientIncidenceVisits": 54,
+          "quotientLazyUnits": 7,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 3,
+          "quotientPairRewrites": 0,
+          "quotientFree": 9,
+          "quotientFactors": 10,
+          "quotientWidth": 6,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 18,
+          "quotientTotalStates": 10,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 1023,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 31
+        },
+        "witness": "861",
+        "totalWork": 21173
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 3,
+      "t": 11,
+      "n": 10,
+      "A": "0",
+      "S": "1007",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 2538,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "997",
+        "totalWork": 3921
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 0,
+      "n": 13,
+      "A": "34",
+      "S": "6135",
+      "count": 0,
+      "checks": 8192,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1222,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 3529
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 1,
+      "n": 13,
+      "A": "2056",
+      "S": "7919",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 3992,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "3823",
+        "totalWork": 6299
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 2,
+      "n": 13,
+      "A": "32",
+      "S": "8189",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 38212,
+        "stats": {
+          "rows": 18,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            3,
+            5,
+            11,
+            8,
+            9,
+            4,
+            10,
+            7,
+            12,
+            13
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 19,
+          "quotientIncidenceVisits": 58,
+          "quotientLazyUnits": 8,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 11,
+          "quotientPairRewrites": 2,
+          "quotientFree": 10,
+          "quotientFactors": 19,
+          "quotientWidth": 9,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 20,
+          "quotientTotalStates": 11,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 9,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 2047,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 43
+        },
+        "witness": "5989",
+        "totalWork": 40519
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 3,
+      "n": 13,
+      "A": "256",
+      "S": "8191",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 3920,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "6141",
+        "totalWork": 6227
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 4,
+      "n": 13,
+      "A": "640",
+      "S": "8187",
+      "count": 0,
+      "checks": 8192,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1278,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 3585
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 5,
+      "n": 13,
+      "A": "128",
+      "S": "6143",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 3928,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "5097",
+        "totalWork": 6235
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 6,
+      "n": 13,
+      "A": "24",
+      "S": "6143",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 3965,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "5471",
+        "totalWork": 6272
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 7,
+      "n": 13,
+      "A": "512",
+      "S": "8175",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 3910,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "3051",
+        "totalWork": 6217
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 8,
+      "n": 13,
+      "A": "1024",
+      "S": "6143",
+      "count": 0,
+      "checks": 8192,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1279,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 3586
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 9,
+      "n": 13,
+      "A": "0",
+      "S": "8189",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 76179,
+        "stats": {
+          "rows": 15,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            3,
+            7,
+            9,
+            8,
+            13,
+            11,
+            4,
+            5,
+            6,
+            10,
+            12
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 20,
+          "quotientIncidenceVisits": 65,
+          "quotientLazyUnits": 9,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 8,
+          "quotientPairRewrites": 2,
+          "quotientFree": 11,
+          "quotientFactors": 16,
+          "quotientWidth": 8,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 22,
+          "quotientTotalStates": 12,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 11,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 4095,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 42
+        },
+        "witness": "5097",
+        "totalWork": 78486
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 10,
+      "n": 13,
+      "A": "1024",
+      "S": "8191",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 75050,
+        "stats": {
+          "rows": 15,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            3,
+            7,
+            6,
+            12,
+            10,
+            5,
+            13,
+            8,
+            4,
+            9
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 19,
+          "quotientIncidenceVisits": 64,
+          "quotientLazyUnits": 9,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 8,
+          "quotientPairRewrites": 2,
+          "quotientFree": 11,
+          "quotientFactors": 16,
+          "quotientWidth": 8,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 22,
+          "quotientTotalStates": 12,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 11,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 4095,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 42
+        },
+        "witness": "5773",
+        "totalWork": 77357
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "cycle",
+      "k": 4,
+      "t": 11,
+      "n": 13,
+      "A": "1088",
+      "S": "8191",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 38805,
+        "stats": {
+          "rows": 18,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            13,
+            9,
+            12,
+            3,
+            4,
+            6,
+            8,
+            10,
+            5
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 17,
+          "quotientIncidenceVisits": 53,
+          "quotientLazyUnits": 8,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 11,
+          "quotientPairRewrites": 2,
+          "quotientFree": 10,
+          "quotientFactors": 19,
+          "quotientWidth": 9,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 20,
+          "quotientTotalStates": 11,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 9,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 2047,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 43
+        },
+        "witness": "1861",
+        "totalWork": 41112
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 0,
+      "n": 10,
+      "A": "256",
+      "S": "1005",
+      "count": 0,
+      "checks": 1024,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1118,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 2951
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 1,
+      "n": 10,
+      "A": "128",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 3230,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "965",
+        "totalWork": 5018
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 2,
+      "n": 10,
+      "A": "0",
+      "S": "831",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 9330,
+        "stats": {
+          "rows": 14,
+          "maxDegree": 6,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            5,
+            4,
+            9,
+            6,
+            10,
+            3
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 8,
+          "quotientIncidenceVisits": 46,
+          "quotientLazyUnits": 6,
+          "quotientIndexes": 1,
+          "quotientPairEdges": 5,
+          "quotientPairRewrites": 1,
+          "quotientFree": 7,
+          "quotientFactors": 22,
+          "quotientWidth": 13,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 14,
+          "quotientTotalStates": 8,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 11,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 13,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 12,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 9,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 255,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 36
+        },
+        "witness": "41",
+        "totalWork": 11163
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 3,
+      "n": 10,
+      "A": "128",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 3224,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "141",
+        "totalWork": 5012
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 4,
+      "n": 10,
+      "A": "196",
+      "S": "1023",
+      "count": 0,
+      "checks": 1024,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1059,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 2892
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 5,
+      "n": 10,
+      "A": "0",
+      "S": "639",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 3211,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "611",
+        "totalWork": 4999
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 6,
+      "n": 10,
+      "A": "36",
+      "S": "1007",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 3214,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "743",
+        "totalWork": 5002
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 7,
+      "n": 10,
+      "A": "0",
+      "S": "1023",
+      "count": 2,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 27958,
+        "stats": {
+          "rows": 8,
+          "maxDegree": 3,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            9,
+            10,
+            7,
+            2,
+            3,
+            5,
+            4,
+            6,
+            8
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 18,
+          "quotientIncidenceVisits": 84,
+          "quotientLazyUnits": 7,
+          "quotientIndexes": 3,
+          "quotientPairEdges": 4,
+          "quotientPairRewrites": 1,
+          "quotientFree": 9,
+          "quotientFactors": 19,
+          "quotientWidth": 12,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 20,
+          "quotientTotalStates": 11,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "2",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 11,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 12,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 11,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 11,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 8,
+              "width": 7,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 0,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 1027,
+          "quotientDiscriminators": [
+            {
+              "stage": 7,
+              "left": 1,
+              "right": 2,
+              "suffix": "01",
+              "leftAccept": true,
+              "rightAccept": false
+            }
+          ],
+          "quotientAtoms": 53
+        },
+        "witness": "195",
+        "totalWork": 29791
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 8,
+      "n": 10,
+      "A": "0",
+      "S": "767",
+      "count": 0,
+      "checks": 1024,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1186,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 3064
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 9,
+      "n": 10,
+      "A": "72",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 3224,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "365",
+        "totalWork": 5012
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 10,
+      "n": 10,
+      "A": "516",
+      "S": "1023",
+      "count": 1,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 3185,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "861",
+        "totalWork": 4928
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 3,
+      "t": 11,
+      "n": 10,
+      "A": "512",
+      "S": "1023",
+      "count": 3,
+      "checks": 1024,
+      "result": {
+        "status": "WITNESS",
+        "work": 16640,
+        "stats": {
+          "rows": 10,
+          "maxDegree": 4,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            3,
+            6,
+            2,
+            9,
+            8,
+            5,
+            7,
+            4
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 19,
+          "quotientIncidenceVisits": 77,
+          "quotientLazyUnits": 11,
+          "quotientIndexes": 3,
+          "quotientPairEdges": 7,
+          "quotientPairRewrites": 1,
+          "quotientFree": 8,
+          "quotientFactors": 18,
+          "quotientWidth": 10,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 28,
+          "quotientTotalStates": 15,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "3",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 4,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 7,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 3,
+              "width": 10,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 4,
+              "width": 10,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 5,
+              "width": 10,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 6,
+              "width": 7,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 7,
+              "width": 6,
+              "states": 2,
+              "prefixes": "3",
+              "semantic": 2
+            },
+            {
+              "stage": 8,
+              "width": 0,
+              "states": 1,
+              "prefixes": "3",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 637,
+          "quotientDiscriminators": [
+            {
+              "stage": 2,
+              "left": 1,
+              "right": 2,
+              "suffix": "011001",
+              "leftAccept": false,
+              "rightAccept": true
+            },
+            {
+              "stage": 3,
+              "left": 1,
+              "right": 2,
+              "suffix": "10101",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 4,
+              "left": 1,
+              "right": 2,
+              "suffix": "0101",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 5,
+              "left": 1,
+              "right": 2,
+              "suffix": "001",
+              "leftAccept": false,
+              "rightAccept": true
+            }
+          ],
+          "quotientAtoms": 41
+        },
+        "witness": "799",
+        "totalWork": 18473
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 0,
+      "n": 13,
+      "A": "8",
+      "S": "7919",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 5147,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "6283",
+        "totalWork": 8252
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 1,
+      "n": 13,
+      "A": "0",
+      "S": "8191",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 220040,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 3,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            7,
+            11,
+            2,
+            5,
+            6,
+            4,
+            13,
+            10,
+            3,
+            12,
+            9,
+            8
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 24,
+          "quotientIncidenceVisits": 136,
+          "quotientLazyUnits": 10,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 3,
+          "quotientPairRewrites": 0,
+          "quotientFree": 12,
+          "quotientFactors": 25,
+          "quotientWidth": 17,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 24,
+          "quotientTotalStates": 13,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 11,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 14,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 16,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 17,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 17,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 14,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 10,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 11,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 12,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 8191,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 76
+        },
+        "witness": "3823",
+        "totalWork": 223088
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 2,
+      "n": 13,
+      "A": "256",
+      "S": "8189",
+      "count": 2,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 5340,
+        "stats": {
+          "rows": 2,
+          "maxDegree": 2,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            4,
+            12
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 4,
+          "quotientIncidenceVisits": 4,
+          "quotientLazyUnits": 2,
+          "quotientIndexes": 1,
+          "quotientPairEdges": 1,
+          "quotientPairRewrites": 0,
+          "quotientFree": 2,
+          "quotientFactors": 2,
+          "quotientWidth": 2,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 6,
+          "quotientTotalStates": 4,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "2",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 2,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 2,
+              "width": 0,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 9,
+          "quotientDiscriminators": [
+            {
+              "stage": 1,
+              "left": 1,
+              "right": 2,
+              "suffix": "0",
+              "leftAccept": true,
+              "rightAccept": false
+            }
+          ],
+          "quotientAtoms": 3
+        },
+        "witness": "5989",
+        "totalWork": 8331
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 3,
+      "n": 13,
+      "A": "512",
+      "S": "6143",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 4907,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "6141",
+        "totalWork": 7841
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 4,
+      "n": 13,
+      "A": "16",
+      "S": "8191",
+      "count": 0,
+      "checks": 8192,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1747,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict",
+        "totalWork": 4852
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 5,
+      "n": 13,
+      "A": "0",
+      "S": "8191",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 257343,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 3,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            11,
+            4,
+            12,
+            10,
+            2,
+            5,
+            7,
+            6,
+            13,
+            9,
+            3,
+            8
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 26,
+          "quotientIncidenceVisits": 171,
+          "quotientLazyUnits": 9,
+          "quotientIndexes": 3,
+          "quotientPairEdges": 9,
+          "quotientPairRewrites": 2,
+          "quotientFree": 12,
+          "quotientFactors": 27,
+          "quotientWidth": 16,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 24,
+          "quotientTotalStates": 13,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 7,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 11,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 13,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 15,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 15,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 16,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 16,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 15,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 13,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 11,
+              "width": 8,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 12,
+              "width": 0,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 8191,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 86
+        },
+        "witness": "5097",
+        "totalWork": 260448
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 6,
+      "n": 13,
+      "A": "0",
+      "S": "8063",
+      "count": 3,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 11622,
+        "stats": {
+          "rows": 11,
+          "maxDegree": 4,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            3,
+            4,
+            10,
+            12,
+            5,
+            13,
+            7
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 18,
+          "quotientIncidenceVisits": 56,
+          "quotientLazyUnits": 11,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 7,
+          "quotientPairRewrites": 2,
+          "quotientFree": 7,
+          "quotientFactors": 15,
+          "quotientWidth": 6,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 26,
+          "quotientTotalStates": 14,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "3",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 4,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 2,
+              "width": 6,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 3,
+              "width": 6,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 2,
+              "prefixes": "3",
+              "semantic": 2
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 2,
+              "prefixes": "3",
+              "semantic": 2
+            },
+            {
+              "stage": 6,
+              "width": 4,
+              "states": 2,
+              "prefixes": "3",
+              "semantic": 2
+            },
+            {
+              "stage": 7,
+              "width": 0,
+              "states": 1,
+              "prefixes": "3",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 381,
+          "quotientDiscriminators": [
+            {
+              "stage": 1,
+              "left": 1,
+              "right": 2,
+              "suffix": "010000",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 2,
+              "left": 1,
+              "right": 2,
+              "suffix": "00111",
+              "leftAccept": false,
+              "rightAccept": true
+            },
+            {
+              "stage": 3,
+              "left": 1,
+              "right": 2,
+              "suffix": "0000",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 4,
+              "left": 1,
+              "right": 2,
+              "suffix": "000",
+              "leftAccept": true,
+              "rightAccept": false
+            }
+          ],
+          "quotientAtoms": 31
+        },
+        "witness": "1795",
+        "totalWork": 14670
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 7,
+      "n": 13,
+      "A": "576",
+      "S": "8191",
+      "count": 1,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 4968,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 0,
+          "quotientIncidenceVisits": 0,
+          "quotientLazyUnits": 0,
+          "quotientIndexes": 0,
+          "quotientPairEdges": 0,
+          "quotientPairRewrites": 0,
+          "quotientFree": 0,
+          "quotientFactors": 0,
+          "quotientWidth": 0,
+          "quotientMaxStates": 1,
+          "quotientTransitions": 0,
+          "quotientTotalStates": 1,
+          "quotientSemanticMax": 1,
+          "quotientMaxPrefixes": "1",
+          "quotientLayers": [],
+          "quotientAudit": 1,
+          "quotientDiscriminators": [],
+          "quotientAtoms": 0
+        },
+        "witness": "3051",
+        "totalWork": 7959
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 8,
+      "n": 13,
+      "A": "0",
+      "S": "7935",
+      "count": 2,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 6310,
+        "stats": {
+          "rows": 8,
+          "maxDegree": 4,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            5,
+            10,
+            7
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 8,
+          "quotientIncidenceVisits": 16,
+          "quotientLazyUnits": 6,
+          "quotientIndexes": 1,
+          "quotientPairEdges": 3,
+          "quotientPairRewrites": 1,
+          "quotientFree": 4,
+          "quotientFactors": 9,
+          "quotientWidth": 5,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 14,
+          "quotientTotalStates": 8,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "2",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 4,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 2,
+              "width": 5,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 3,
+              "width": 4,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 4,
+              "width": 0,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 45,
+          "quotientDiscriminators": [
+            {
+              "stage": 1,
+              "left": 1,
+              "right": 2,
+              "suffix": "011",
+              "leftAccept": false,
+              "rightAccept": true
+            },
+            {
+              "stage": 2,
+              "left": 1,
+              "right": 2,
+              "suffix": "00",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 3,
+              "left": 1,
+              "right": 2,
+              "suffix": "0",
+              "leftAccept": true,
+              "rightAccept": false
+            }
+          ],
+          "quotientAtoms": 12
+        },
+        "witness": "5301",
+        "totalWork": 9358
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 9,
+      "n": 13,
+      "A": "264",
+      "S": "8191",
+      "count": 2,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 5517,
+        "stats": {
+          "rows": 2,
+          "maxDegree": 2,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            6,
+            10
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 4,
+          "quotientIncidenceVisits": 4,
+          "quotientLazyUnits": 2,
+          "quotientIndexes": 1,
+          "quotientPairEdges": 1,
+          "quotientPairRewrites": 0,
+          "quotientFree": 2,
+          "quotientFactors": 2,
+          "quotientWidth": 2,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 6,
+          "quotientTotalStates": 4,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "2",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 2,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 2,
+              "width": 0,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 9,
+          "quotientDiscriminators": [
+            {
+              "stage": 1,
+              "left": 1,
+              "right": 2,
+              "suffix": "0",
+              "leftAccept": true,
+              "rightAccept": false
+            }
+          ],
+          "quotientAtoms": 3
+        },
+        "witness": "4553",
+        "totalWork": 8622
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 10,
+      "n": 13,
+      "A": "0",
+      "S": "8191",
+      "count": 2,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 253273,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 3,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            11,
+            12,
+            10,
+            7,
+            4,
+            13,
+            8,
+            5,
+            3,
+            2,
+            6,
+            9
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 27,
+          "quotientIncidenceVisits": 148,
+          "quotientLazyUnits": 11,
+          "quotientIndexes": 3,
+          "quotientPairEdges": 8,
+          "quotientPairRewrites": 1,
+          "quotientFree": 12,
+          "quotientFactors": 24,
+          "quotientWidth": 13,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 28,
+          "quotientTotalStates": 15,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "2",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 6,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 3,
+              "width": 8,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 4,
+              "width": 9,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 5,
+              "width": 11,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 12,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 13,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 12,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 11,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 9,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 11,
+              "width": 5,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 12,
+              "width": 0,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 9727,
+          "quotientDiscriminators": [
+            {
+              "stage": 2,
+              "left": 1,
+              "right": 2,
+              "suffix": "0011101000",
+              "leftAccept": false,
+              "rightAccept": true
+            }
+          ],
+          "quotientAtoms": 65
+        },
+        "witness": "5773",
+        "totalWork": 256207
+      }
+    },
+    {
+      "kind": "indexed-interval",
+      "mode": "random",
+      "k": 4,
+      "t": 11,
+      "n": 13,
+      "A": "0",
+      "S": "8063",
+      "count": 2,
+      "checks": 8192,
+      "result": {
+        "status": "WITNESS",
+        "work": 129566,
+        "stats": {
+          "rows": 14,
+          "maxDegree": 5,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientSourceOrder": [
+            2,
+            11,
+            10,
+            3,
+            6,
+            9,
+            12,
+            4,
+            7,
+            13,
+            5
+          ],
+          "quotientUnitFast": 0,
+          "quotientPropagations": 27,
+          "quotientIncidenceVisits": 149,
+          "quotientLazyUnits": 13,
+          "quotientIndexes": 2,
+          "quotientPairEdges": 8,
+          "quotientPairRewrites": 2,
+          "quotientFree": 11,
+          "quotientFactors": 25,
+          "quotientWidth": 14,
+          "quotientMaxStates": 2,
+          "quotientTransitions": 30,
+          "quotientTotalStates": 16,
+          "quotientSemanticMax": 2,
+          "quotientMaxPrefixes": "2",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 4,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 2,
+              "width": 7,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 3,
+              "width": 10,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 4,
+              "width": 12,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 5,
+              "width": 14,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 6,
+              "width": 14,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 7,
+              "width": 13,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 8,
+              "width": 12,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 9,
+              "width": 10,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 10,
+              "width": 7,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            },
+            {
+              "stage": 11,
+              "width": 0,
+              "states": 1,
+              "prefixes": "2",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 6015,
+          "quotientDiscriminators": [
+            {
+              "stage": 1,
+              "left": 1,
+              "right": 2,
+              "suffix": "1110100100",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 2,
+              "left": 1,
+              "right": 2,
+              "suffix": "110100100",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 3,
+              "left": 1,
+              "right": 2,
+              "suffix": "10100100",
+              "leftAccept": true,
+              "rightAccept": false
+            },
+            {
+              "stage": 4,
+              "left": 1,
+              "right": 2,
+              "suffix": "0100100",
+              "leftAccept": true,
+              "rightAccept": false
+            }
+          ],
+          "quotientAtoms": 68
+        },
+        "witness": "1861",
+        "totalWork": 132500
       }
     },
     {
