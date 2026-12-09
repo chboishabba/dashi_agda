@@ -412,6 +412,7 @@ import DASHI.Unified.ResearchCapsuleNonPromotionExact
 -- Do not replace this import with DASHI.Unifier placeholder axioms.
 import DASHI.Unified.GRQuantumProofTermRegression
 
+import DASHI.Unified.E8ExceptionalActorTOECompatibilityExact as E8ActorTOE
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 
 -- Reuse the strict Balaban RG normalization and its fail-closed continuum boundary.
@@ -2313,3 +2314,22 @@ toeE8E6A2ArithmeticDoesNotCreateF3FiveRecognition :
   E8E6A2.E6A2ArithmeticCreatesF3FiveE8Recognition → ⊥
 toeE8E6A2ArithmeticDoesNotCreateF3FiveRecognition =
   E8E6A2.e6A2ArithmeticDoesNotCreateF3FiveE8Recognition
+-- E8 local completeness and Monster actor-scope non-promotion.
+------------------------------------------------------------------------
+
+open E8ActorTOE public using
+  ( toeE8IntegerIndexedRootsCompleteForTwoSparseShape
+  ; toeE8RootEnumerationPromotionBoundary
+  ; toeE8UpstreamCompleteReceiptPromotionAudit
+  ; toeE8UpstreamPromotionStillFalse
+  ; toeE8ExactMissingPromotionBlocker
+  ; toeMonster53ActorFrontier
+  ; toeMonsterCentralObserverIs65663
+  ; toeMonsterNormalizerObserverIs65663
+  ; toeMonsterTwelvePlusSeventyEightIsNinety
+  ; toeMonsterNinetyPlusFiftyThreeIsOneFortyThree
+  ; toeArithmetic143DoesNotCreateSuzukiSubmodule
+  ; toeCentralC3ResidualDoesNotCreateNormalizerResidual
+  ; toeCarrier53DoesNotCreateNormalizerAction
+  ; toeExceptional53ArithmeticDoesNotCreateMonsterIntertwiner
+  )

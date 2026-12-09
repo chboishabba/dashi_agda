@@ -366,6 +366,7 @@ import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryT
 import DASHI.Unified.CarrierGrammar as CarrierGrammar
 import DASHI.Unified.ChemistrySupervoxel as ChemistrySupervoxel
 import DASHI.Unified.CrossScaleMatterPhysics as CrossScaleMatterPhysics
+import DASHI.Unified.E8ExceptionalActorTOECompatibilityExact as E8ActorTOE
 import DASHI.Unified.FormalObjectParents as FormalObjectParents
 import DASHI.Unified.InvariantSpine as Spine
 import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
@@ -1136,3 +1137,17 @@ unifiedE8E6A2ArithmeticDoesNotCreateF3FiveRecognition :
   E8E6A2.E6A2ArithmeticCreatesF3FiveE8Recognition → ⊥
 unifiedE8E6A2ArithmeticDoesNotCreateF3FiveRecognition =
   E8E6A2.e6A2ArithmeticDoesNotCreateF3FiveE8Recognition
+------------------------------------------------------------------------
+-- Exceptional finite boundary reuse.
+------------------------------------------------------------------------
+
+open E8ActorTOE public using
+  ( toeE8RootEnumerationPromotionBoundary
+  ; toeE8UpstreamCompleteReceiptPromotionAudit
+  ; toeE8UpstreamPromotionStillFalse
+  ; toeMonster53ActorFrontier
+  ; toeArithmetic143DoesNotCreateSuzukiSubmodule
+  ; toeCentralC3ResidualDoesNotCreateNormalizerResidual
+  ; toeCarrier53DoesNotCreateNormalizerAction
+  ; toeExceptional53ArithmeticDoesNotCreateMonsterIntertwiner
+  )
