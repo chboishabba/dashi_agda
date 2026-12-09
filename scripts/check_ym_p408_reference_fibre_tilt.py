@@ -63,6 +63,12 @@ for delta in (Q(1, 2), Q(1, 10), Q(1, 1000), Q(1, 10**12)):
                 W[t,t]=max(1,W[t,t])
             Z={t:sum(p*W[t,h] for (tt,b,h),p in mu.items() if tt==t)/mt[t] for t in range(2)}
             nu=normalize({x:p*W[x[0],x[2]] for x,p in mu.items()})
+            J={t:sum(W[t,h] for h in range(3))/3 for t in range(2)}
+            haar=normalize({x:p*J[x[0]] for x,p in mu.items()})
+            for t in range(2):
+                check((1-delta)*J[t]<=Z[t]<=(1+delta)*J[t])
+            # Direct comparison on the joint marked and untouched marginal.
+            check(sharp_bound(delta,tv(marginal(nu,lambda x:x[:2]),marginal(haar,lambda x:x[:2]))))
             bar=normalize({x:p*Z[x[0]] for x,p in mu.items()})
             check(marginal(nu,lambda x:x[0])==marginal(bar,lambda x:x[0]))
             for t in range(2):
@@ -80,7 +86,7 @@ for delta in (Q(1, 2), Q(1, 10), Q(1, 1000), Q(1, 10**12)):
             for a,b in ((1,1),(10**6,10**12)):
                 f=lambda x:a*(x[1]-1)
                 g=lambda x:b*(2*x[0]-1)*(x[1]-1)
-                for u,v in ((nu,bar),(wf,mu)):
+                for u,v in ((nu,bar),(nu,haar),(wf,mu)):
                     check(abs(expect(u,f)-expect(v,f))<=2*delta*a)
                     check(abs(expect(u,g)-expect(v,g))<=2*delta*b)
                     check(abs(expect(u,lambda x:f(x)*g(x))-expect(v,lambda x:f(x)*g(x)))<=2*delta*a*b)
