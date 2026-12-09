@@ -169,3 +169,18 @@ noDefectConditionalMeanVariance :
                  * (b - (z * a + (1ℚ - z) * b))
   ≡ z * (1ℚ - z) * (a - b) * (a - b)
 noDefectConditionalMeanVariance = Ring.solve-∀
+
+
+-- P.98 sep.trial.7: signed Schur response of the leading Gaussian cost.
+-- In the repeated independent-pair diagnostic, the conditional cubic
+-- response is (z^3 + 3 z)/sqrt(2). With actual Gaussian moments
+-- E z^2 = 1, E z^4 = 3 and E z^6 = 15, the squared norm is 21.
+-- This polynomial identity does NOT formalize Gaussian integration,
+-- adjoint Haar orthogonality or the physical interacting response.
+referenceCubicSquare : ∀ z →
+  (z * z * z + (1ℚ + 1ℚ + 1ℚ) * z)
+    * (z * z * z + (1ℚ + 1ℚ + 1ℚ) * z)
+  ≡ z * z * z * z * z * z
+    + (1ℚ + 1ℚ + 1ℚ + 1ℚ + 1ℚ + 1ℚ) * z * z * z * z
+    + (1ℚ + 1ℚ + 1ℚ) * (1ℚ + 1ℚ + 1ℚ) * z * z
+referenceCubicSquare = Ring.solve-∀
