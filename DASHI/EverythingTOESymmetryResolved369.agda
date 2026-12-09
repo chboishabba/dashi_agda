@@ -5,6 +5,7 @@ import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact
 import DASHI.Interop.SLRStructuralReceiptFirewallExact
 import DASHI.Interop.SLRNoPathFirewallExact
+import DASHI.Biology.EmbodiedSocialEcologyRelationalHistoryObligationExact as SituatedReachabilityTOE
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -1589,3 +1590,20 @@ import DASHI.Biology.IITHigherOrderGluingDiscriminationExact
 import DASHI.Biology.IITParityGluingConjectureMaxCutExact
 
 import DASHI.Unified.IITExactNonPromotion
+
+------------------------------------------------------------------------
+-- Neurodivergent situated reachability TOE receipt.
+--
+-- This is a domain receipt.  It does not alter the Fleet/Yang-Mills 58-gap
+-- cardinality or promote a universal autism mechanism.
+------------------------------------------------------------------------
+
+toeSituatedReachabilityReceipt :
+  SituatedReachabilityTOE.SituatedReachabilityTOEReceipt
+toeSituatedReachabilityReceipt =
+  SituatedReachabilityTOE.canonicalSituatedReachabilityTOEReceipt
+
+toeSituatedReachabilityZKPFrame :
+  SituatedReachabilityTOE.SituatedReachabilityZKPFrame
+toeSituatedReachabilityZKPFrame =
+  SituatedReachabilityTOE.canonicalSituatedReachabilityZKPFrame

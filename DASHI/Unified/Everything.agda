@@ -4,6 +4,7 @@ import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact
 import DASHI.Interop.SLRStructuralReceiptFirewallExact
 import DASHI.Interop.SLRNoPathFirewallExact
+import DASHI.Biology.EmbodiedSocialEcologyRelationalHistoryObligationExact as SituatedReachabilityTOE
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -502,3 +503,18 @@ import DASHI.Physics.Foundations.Round5FullBoundary as Round5
 
 -- Source-owned Occupy non-factorability and proof-relevant non-domination gate.
 import DASHI.Unified.OccupyNonDominationTOEExact
+-- Neurodivergent situated reachability TOE receipt.
+--
+-- This is a domain receipt.  It does not alter the Fleet/Yang-Mills 58-gap
+-- cardinality or promote a universal autism mechanism.
+------------------------------------------------------------------------
+
+unifiedSituatedReachabilityReceipt :
+  SituatedReachabilityTOE.SituatedReachabilityTOEReceipt
+unifiedSituatedReachabilityReceipt =
+  SituatedReachabilityTOE.canonicalSituatedReachabilityTOEReceipt
+
+unifiedSituatedReachabilityZKPFrame :
+  SituatedReachabilityTOE.SituatedReachabilityZKPFrame
+unifiedSituatedReachabilityZKPFrame =
+  SituatedReachabilityTOE.canonicalSituatedReachabilityZKPFrame
