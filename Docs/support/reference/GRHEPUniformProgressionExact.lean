@@ -1,6 +1,7 @@
 import GRHEPPerronMangoldtExact
 import GRHAllCharacterSharpBudgetExact
 import GRHEPProgressionReceiverExact
+import Mathlib.NumberTheory.AbelSummation
 
 /-! Original EP Theorem 3 integer progression, stronger raw contour route.
 Original Ernvall-Hytönen–Palojärvi, Mathlib, PNT+, zeta23, Schoenfeld
@@ -607,6 +608,92 @@ theorem actual_real_theta_ep1_input (hs : PrincipalSource)
 
 #print axioms actual_real_ep3_published
 #print axioms actual_real_theta_ep1_input
+
+
+open MeasureTheory Filter Set
+open scoped Interval
+
+-- Public counting retains the original natural residue predicate
+-- and closed floor cutoff. Abel uses the literal selected log sum.
+def publicCountReal (q a : ℕ) (t : ℝ) : ℝ :=
+  publicCount q a ⌊t⌋₊
+
+private theorem range_eq_Icc_zero (n : ℕ) :
+    Finset.range (n+1)=Finset.Icc 0 n := by
+  ext k
+  simp only [Finset.mem_range,Finset.mem_Icc,Nat.zero_le,true_and]
+  omega
+
+theorem actual_public_abel (q a : ℕ) [NeZero q] {t : ℝ} (ht : 2≤t) :
+    publicCountReal q a t =
+      thetaReal (a:ZMod q) t/Real.log t+
+        ∫ u in 2..t, thetaReal (a:ZMod q) u/(u*(Real.log u)^2) := by
+  classical
+  let c : ℕ → ℝ := fun k => if (a:ZMod q)=(k:ZMod q) ∧ k.Prime then Real.log k else 0
+  let f : ℝ → ℝ := fun u => 1/Real.log u
+  have hc0 : c 0=0 := by simp [c]
+  have hc1 : c 1=0 := by simp [c]
+  have hder (u : ℝ) (hu : u∈Set.Icc (2:ℝ) t) :
+      HasDerivAt f (-(1/(u*(Real.log u)^2))) u := by
+    have h0 : 0<u := by linarith [hu.1]
+    have hlog : 0<Real.log u := Real.log_pos (by linarith [hu.1])
+    have H := (Real.hasDerivAt_log h0.ne').inv hlog.ne'
+    convert H using 1
+    · funext z
+      simp [f,one_div]
+    · field_simp [h0.ne',hlog.ne'] <;> ring
+  have hcont : ContinuousOn (fun u : ℝ => -(1/(u*(Real.log u)^2))) (Set.Icc (2:ℝ) t) := by
+    apply ContinuousOn.neg
+    apply continuousOn_const.div
+    · apply continuousOn_id.mul
+      apply ContinuousOn.pow
+      exact Real.continuousOn_log.mono (fun u hu => by
+        have H := hu.1
+        simp only [Set.mem_compl_iff,Set.mem_singleton_iff]
+        linarith)
+    · intro u hu
+      have h0 : 0<u := by linarith [hu.1]
+      have hlog : 0<Real.log u := Real.log_pos (by linarith [hu.1])
+      positivity
+  have hfi : IntegrableOn (deriv f) (Set.Icc (2:ℝ) t) := by
+    apply ContinuousOn.integrableOn_compact isCompact_Icc
+    exact hcont.congr (fun u hu => (hder u hu).deriv)
+  have H := sum_mul_eq_sub_integral_mul₁ (f:=f) (c:=c) hc0 hc1 t
+    (fun u hu => (hder u hu).differentiableAt) hfi
+  have htheta (u : ℝ) :
+      (∑ k∈Finset.Icc 0 ⌊u⌋₊,c k)=thetaReal (a:ZMod q) u := by
+    unfold thetaReal
+    rw [theta_log,range_eq_Icc_zero]
+    rfl
+  have hcount : (∑ k∈Finset.Icc 0 ⌊t⌋₊,f k*c k)=publicCountReal q a t := by
+    unfold publicCountReal
+    rw [publicCount_eq_sum,range_eq_Icc_zero]
+    push_cast
+    apply Finset.sum_congr rfl
+    intro k hk
+    by_cases h : (a:ZMod q)=(k:ZMod q) ∧ k.Prime
+    · have hlog : Real.log (k:ℝ)≠0 :=
+        (Real.log_pos (by exact_mod_cast h.2.one_lt)).ne'
+      have hr := (nat_residue_iff q a k).mp h.1
+      simp [f,c,h,h.2,hr,hlog]
+    · have hr : ¬ (k.Prime ∧ k%q=a%q) := by
+        intro hh
+        exact h ⟨(nat_residue_iff q a k).mpr hh.2,hh.1⟩
+      simp [f,c,h,hr]
+  rw [hcount,htheta t] at H
+  simp_rw [htheta] at H
+  have hi : (∫ u in Set.Ioc (2:ℝ) t, deriv f u*thetaReal (a:ZMod q) u) =
+      -(∫ u in 2..t,thetaReal (a:ZMod q) u/(u*(Real.log u)^2)) := by
+    rw [intervalIntegral.integral_of_le ht,← integral_neg]
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with u hu
+    rw [(hder u ⟨hu.1.le,hu.2⟩).deriv]
+    ring
+  rw [hi] at H
+  dsimp [f] at H
+  linarith
+
+#print axioms actual_public_abel
 
 #print axioms actual_real_ep3_uniform
 
