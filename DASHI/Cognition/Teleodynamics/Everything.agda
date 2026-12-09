@@ -75,3 +75,44 @@ import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationExact
 import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationRegression
 import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
 import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression
+import DASHI.Cognition.Teleodynamics.T5E8JointPhaseActionExact
+import DASHI.Cognition.Teleodynamics.T5E8CartanAugmentationWeldExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedWaveRefinementExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedDepthAverageExact
+
+import DASHI.Cognition.Teleodynamics.E8MovingRamifiedObserverExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedLocalCharacterMaskExact
+
+import DASHI.Cognition.Teleodynamics.E8PhaseMarkedFibreReopeningExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientSpectralReopeningExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientOriginalChartExact
+
+import DASHI.Cognition.Teleodynamics.E8CyclotomicWaveEvolutionExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopSpectralPhaseExact
+
+import DASHI.Cognition.Teleodynamics.E8SignedReferenceQueryExact
+
+import DASHI.Cognition.Teleodynamics.E8ConductorCauchyModulusExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopSelectedSpectralWeldExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopConductorScalarCompletionExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedFiniteRankExact
+
+import DASHI.Cognition.Teleodynamics.E8TransportedInnovationScoreExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedOrdinarySumExact
+
+import DASHI.Cognition.Teleodynamics.E8AmbientPleccativeReadbackExact
+
+import DASHI.Cognition.Teleodynamics.E8HigherRootPleccativeBlocksExact
+
+import DASHI.Cognition.Teleodynamics.E8BishopHigherRootPhaseExact
+import DASHI.Cognition.Teleodynamics.E8BishopHigherRootBlockEvaluationExact
