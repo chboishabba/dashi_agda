@@ -1275,8 +1275,9 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
 }
 
 
-function cutModularCampaign(K,dense=true,search=false){
- const cap=80000000,rows=[],controls=[],ck=(b,m)=>{if(!b)throw Error(m)},opts={quotient:true,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientStates:2048,quotientAudit:true};
+function cutModularCampaign(K,dense=true,search=false,cap=80000000){
+ if(!Number.isSafeInteger(cap)||cap<=0)throw Error('campaign cap');
+ const rows=[],controls=[],ck=(b,m)=>{if(!b)throw Error(m)},opts={quotient:true,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientStates:2048,quotientAudit:true};
  function run(a,extra={},originalOnly=false){
   const B=new K.Work(cap),Q=K.productiveSource(a.n,a.F,0n,B);
   if(!originalOnly)ck(Q.defect===1,"one defect");
@@ -1316,7 +1317,7 @@ function cutModularCampaign(K,dense=true,search=false){
    for(let z of [base,opt]){ck((z.status==="WITNESS")===(count>0),"adjacency truth "+mask);if(count)ck(Number(z.count)===count,"adjacency count "+mask)}
    controls.push({name:"adjacency-"+mask,count,base,opt})
   }
- }else if(search==='recycle'){
+ }else if(search==='recycle'||search==='frontier'||search==='diagnostic'){
   const B=new K.Work(80000000),cores=[],ix=K.supportCoreIndex(8,cores,B,"rare",4,true,true,3);
   let seed=138369,checks=0,free=[],serial=0,stamp=new Map(),reuse=0;
   const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
@@ -1331,7 +1332,19 @@ function cutModularCampaign(K,dense=true,search=false){
    ck((full===null)===(candidates.length===0)&& (full===null||candidates.includes(full)),"recycle membership");checks++
   }
   ck(ix.stats.coreEvictions>0&&reuse>0,"recycling exercised");
-  controls.push({name:"bounded-index",checks,reuse,stats:ix.stats});
+  // Test refusal on every precharge boundary for a full frontier.
+  let refused=0,committed=0,queryChecks=0;
+  for(let budget=0;budget<240;budget++){
+   const W=new K.Work(100000),cs=[3n,12n,48n,192n],j=K.supportCoreIndex(8,cs,W,"rare",4,true,true,3);
+   j.insert(0);j.insert(1);j.insert(2);const tok=j.probe(128n).token,old=j.frontier().join(","),oldStats=JSON.stringify(j.stats);
+   W.left=budget;
+   try{const z=j.insert(3);ck(z.accepted,"frontier victim");committed++}
+   catch(e){if(!(e instanceof K.Refusal))throw e;refused++;ck(j.frontier().join(",")===old&&JSON.stringify(j.stats)===oldStats,"refused publication changed frontier")}
+   W.left=100000; // independent test harness resumes only for comparison
+   for(let i=0;i<7;i++){let bit=1n<<BigInt(i),q=128n|bit;ck(j.probe(q,tok,bit).hit===j.find(q),"refusal token");queryChecks++}
+  }
+  ck(refused>0&&committed>0,"refusal sweep");
+  controls.push({name:"bounded-index",checks,reuse,stats:ix.stats,refused,committed,queryChecks});
   const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]],cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverMemo:1};
   for(let mask=0;mask<64;mask++){
    const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),base=run(a,cfg,true),opt=run(a,{...cfg,coverRecycle:true},true);
@@ -1478,6 +1491,12 @@ function cutModularCampaign(K,dense=true,search=false){
      const base=run(a,old),opt=run(a,{...old,coverPackedAdjacency:true});
      if(base.status==='WITNESS'&&opt.status==='WITNESS')ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,'same adjacency trace');
      rows.push({k,t,n:a.n,base,opt})
+    }else if(search==='frontier'||search==='diagnostic'){
+     if(k===64&&t===0){
+      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true};
+      if(search==='diagnostic'){rows.push({k,t,opt:run(a,{...old,coverMemo:64,coverCoreWidth:3,coverRecycle:true})})}
+      else{const base=run(a,old),runs=[];for(let [activeCap,width] of [[64,3],[256,3],[1024,3],[256,4],[512,5],[2048,8]])runs.push({activeCap,width,...run(a,{...old,coverMemo:activeCap,coverCoreWidth:width,coverRecycle:true})});rows.push({k,t,base,runs})}
+     }
     }else if(search==='recycle'){
      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverReplay:true};
      const base=run(a,old),opt=run(a,{...old,coverRecycle:true});
@@ -1520,4 +1539,4 @@ function cutModularCampaign(K,dense=true,search=false){
 }
 
 module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-proof-snapshot')?cutModularCampaign(K,true,'snapshot'):process.argv.includes('--cover-packed-adjacency')?cutModularCampaign(K,true,'adjacency'):process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-frontier-diagnostic')?cutModularCampaign(K,true,'diagnostic',160000000):process.argv.includes('--cover-frontier')?cutModularCampaign(K,true,'frontier'):process.argv.includes('--cover-proof-snapshot')?cutModularCampaign(K,true,'snapshot'):process.argv.includes('--cover-packed-adjacency')?cutModularCampaign(K,true,'adjacency'):process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
