@@ -1,0 +1,20 @@
+{
+  "literalPolynomialCertificates": 320,
+  "fieldChecks": 320,
+  "weightChecks": 16,
+  "projectorChecks": 513,
+  "strictWeightBounds": [
+    1,
+    10
+  ],
+  "weightQuartic": [
+    45,
+    -90,
+    60,
+    -15,
+    1
+  ],
+  "scope": "exact coefficient and polynomial list arithmetic; no Agda kernel run",
+  "paddingRepairs": 188,
+  "donor": "e23f0b66cc3b280ddf8efb30e1deac394723ce3a"
+}

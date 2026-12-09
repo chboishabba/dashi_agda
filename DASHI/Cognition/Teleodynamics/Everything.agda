@@ -116,3 +116,89 @@ import DASHI.Cognition.Teleodynamics.E8HigherRootPleccativeBlocksExact
 
 import DASHI.Cognition.Teleodynamics.E8BishopHigherRootPhaseExact
 import DASHI.Cognition.Teleodynamics.E8BishopHigherRootBlockEvaluationExact
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8BracketTransportExact
+
+-- Selected T5+antipodal-five basis chart; no kernel or physical promotion.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
+
+-- Concrete E8 lattice and original quotient arithmetic; source-written.
+import DASHI.Cognition.Teleodynamics.T5E8DirectionalLatticeExact
+import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact
+
+-- Actual selected free-module bracket; finite tensor/kernel acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact
+
+-- Concrete sparse Lie-law proof bodies; kernel acceptance remains separate.
+import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8SignedRamifiedHistoryExact
+
+import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldTraceExact
+import DASHI.Cognition.Teleodynamics.T5E8OriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8OriginalFieldRingExact
+
+-- Original Weyl/Tits lift on the native coefficient bracket; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8ElserSloaneSourceChartExact
+import DASHI.Analysis.BishopMachinCayleyCoefficientReceiverExact
+
+-- Original normalizer history, joint Weyl observation, dual and scalar receivers.
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerHistoryExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureObservationExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureTowerExact
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RectangularPeriodExact
+import DASHI.Cognition.Teleodynamics.T5E8UnimodularDualExact
+import DASHI.Analysis.BishopMachinOriginalAtanFiniteStageLimitExact
+
+-- Original integral Coxeter chart, field residue and literal ES weld.
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterCyclotomicChartExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterTraceResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterOriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
+
+-- Original native Machin Cayley terminal proof; kernel acceptance separate.
+import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
+
+-- Original Bishop finite convolution / uniform outer-cutoff certificate.
+import DASHI.Analysis.BishopMachinFiniteHornerOuterLimitExact
+
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact
+
+-- Original normalized rectangular Fourier conductor and metric labels.
+import DASHI.Cognition.Teleodynamics.T5E8RectangularConductorExact
+
+-- Original Bishop cyclotomic eigenmodes; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCyclotomicModesExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCoxeterReadExact
+
+-- Native original Bishop inverse, trace and golden projectors.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMetricDataExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMatrixExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopReadbackExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopTraceExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopGoldenProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopHermitianExact
+
+-- Literal original source projector receiver; kernel acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectorDataExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopSourceProjectionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticOrderExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWeightPositiveExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopPolynomialGuardExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticGuardReadExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCertificateExact
+
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCheckExact

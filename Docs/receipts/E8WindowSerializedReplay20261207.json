@@ -1,0 +1,5 @@
+{
+  "serializedReceipts": 25,
+  "rejectedMalformedOrFalse": 15,
+  "scope": "actual committed serialized receipts; exact arithmetic verifier, no prover kernel"
+}

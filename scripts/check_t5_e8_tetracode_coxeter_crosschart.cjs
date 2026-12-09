@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {build}=require('./check_t5_antipodal5_e8_chevalley.cjs');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
-function crossAudit(tetracodeSource,coxeterSource,build,coxeterAudit){
+function crossAudit(tetracodeSource,coxeterSource,build,coxeterAudit,details=false){
  const {assert:ok,key,dot,mod,roots,labels,grades,index,labelIndex,S,sc,eisenstein,N,T,H,hc,epsilon,prod}=build(tetracodeSource);
  const c=coxeterAudit(coxeterSource,true);
  const perms=a=>a.length===0?[[]]:a.flatMap((v,i)=>perms(a.filter((_,j)=>i!==j)).map(p=>[v,...p]));
@@ -70,6 +70,8 @@ function crossAudit(tetracodeSource,coxeterSource,build,coxeterAudit){
   ok(eq(act(actions[d],actions[e][i]),act(actions[e],actions[d][i])),"full lifted commute");groupLawChecks++
  }
 
+ if(details)return {actions,perms:[wp,gp,np]};
  return {bracketLiftChecks,groupLawChecks,coherentCoxeterLiftOrder:30,dynkinPermutation:p,sharedRoots:240,chartRoundTrips:roundtrip,antipodalChecks:anti,coincidences,gramChecks,actorReport,goldenShellsByTetracodeGrade:shellByGrade};
 }
-console.log(JSON.stringify(crossAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),build,coxeterAudit),null,2));
+module.exports={crossAudit};
+if(require.main===module)console.log(JSON.stringify(crossAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),build,coxeterAudit),null,2));
