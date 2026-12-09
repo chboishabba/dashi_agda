@@ -611,3 +611,80 @@ photometricResidualMass :
   ∀ {rows : List (Nat × Nat)} → WeightedEnvelope 1 rows →
   weightedTotal rows ≤ weightTotal rows * 1
 photometricResidualMass = weightedEnvelopeSound
+
+
+-- Direct original-stencil perspective and normal fusion (finite chart).
+-- Prior art: Fredrik Kahl and Richard Hartley, Multiple-View Geometry
+-- Under the L-infinity Norm (2008), DOI 10.1109/TPAMI.2007.70824;
+-- Jaesik Park, Sudipta N. Sinha, Yasuyuki Matsushita, Yu-Wing Tai,
+-- In So Kweon, Multiview Photometric Stereo Using Planar Mesh
+-- Parameterization (ICCV 2013, pp. 1161-1168).
+-- Real second-order cone and oriented cross-product constraints are
+-- separately derived in the SMII roadmap; no continuous solver theorem.
+
+directTriple : Nat → Nat
+directTriple zero = zero
+directTriple (suc n) = suc (suc (suc (directTriple n)))
+
+directSucInjective : ∀ {a b : Nat} → suc a ≡ suc b → a ≡ b
+directSucInjective refl = refl
+
+directTripleInjective : ∀ {a b} → directTriple a ≡ directTriple b → a ≡ b
+directTripleInjective {zero} {zero} p = refl
+directTripleInjective {zero} {suc b} ()
+directTripleInjective {suc a} {zero} ()
+directTripleInjective {suc a} {suc b} p =
+  cong suc (directTripleInjective {a} {b}
+    (directSucInjective (directSucInjective (directSucInjective p))))
+
+directPrefixCancel : (p : Nat) → ∀ {a b} → p + a ≡ p + b → a ≡ b
+directPrefixCancel zero eq = eq
+directPrefixCancel (suc p) eq = directPrefixCancel p (directSucInjective eq)
+
+-- A restricted graph chart with fixed unit xy edges and nonnegative
+-- height offsets u,v: actual heights (a,a+u,a+v). Cleared centroid
+-- is 3a+u+v; the two oriented slopes are independent of base height.
+HeightChart : Set
+HeightChart = Nat × (Nat × Nat)
+
+clearedHeightCentroid : HeightChart → Nat
+clearedHeightCentroid (a , (u , v)) = (u + v) + directTriple a
+
+heightSlope : HeightChart → Nat × Nat
+heightSlope = proj₂
+
+heightObservation : HeightChart → Nat × (Nat × Nat)
+heightObservation x = clearedHeightCentroid x , heightSlope x
+
+heightCentroidCollision :
+  C.ConsumerNonDescentWitness clearedHeightCentroid heightSlope
+heightCentroidCollision =
+  C.consumerNonDescentWitness (0 , (0 , 3)) (1 , (0 , 0)) refl (λ ())
+
+-- Within this restricted graph chart the added slopes and metric
+-- centroid recover every parameter. This does not hold for free xy.
+heightObservationSeparates :
+  C.ConsumerSufficient heightObservation (λ x → x)
+heightObservationSeparates (a , (u , v)) (b , (w , z)) eq
+  with cong proj₂ eq
+... | refl = cong (λ t → t , (u , v))
+  (directTripleInjective {a} {b} (directPrefixCancel (u + v) (cong proj₁ eq)))
+
+-- Free tangent coordinates break the stronger claim: planar triangles
+-- (a,0),(b,0),(0,6) with z fixed have cleared centroid (a+b,6)
+-- and upward oriented normal whenever (b-a)*6 > 0.
+directPositive : Nat → Bool
+directPositive zero = false
+directPositive (suc _) = true
+
+tangentCentroidNormal : Nat × Nat → Nat × Bool
+tangentCentroidNormal (a , b) = a + b , directPositive ((b ∸ a) * 6)
+
+tangentFibreCollision :
+  C.ConsumerNonDescentWitness tangentCentroidNormal proj₁
+tangentFibreCollision =
+  C.consumerNonDescentWitness (0 , 6) (1 , 5) refl (λ ())
+
+tangentFibreNotClosed :
+  C.ConsumerSufficient tangentCentroidNormal proj₁ → ⊥
+tangentFibreNotClosed = C.nonDescentWitnessBlocksSufficiency tangentFibreCollision
