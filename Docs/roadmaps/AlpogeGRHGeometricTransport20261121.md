@@ -2283,3 +2283,64 @@ Audit master tree 62ec619064fde954e6e8e335f211cfd2c831b3cb; #1533 entry 20267883
 **Analytic J reuse:** JInvariantBishopUnitDiskEisensteinCompletionExact ad240520 constructs actual E4/E6 limits and component absolute convergence from genuine unit disk radius evidence; JInvariantBishopLatticeEisensteinSameObjectCompilerExact 9f0be2e9 compiles weight 4/6 transformation given same-object Fourier/lattice identities, not unconditional Fourier identification. JInvariantAnalyticNormalizedKleinAdapterExact 2fb21df2 owns normalized standard j, weight-zero and reflection compilers, retaining J=j/1728 distinction. Directly reusable for RH: same Bishop completion, setoid algebra, polynomial-geometric and absolute convergence machinery, source/native coordinate correspondence. Not a theorem equating modular j with zeta or identifying arbitrary Dirichlet zeros. For complex exp addition, BishopComplexExpFactEqualsNativeExpExact 904fcc2e already gives all-degree factorial series = actual native expC; BishopComplexFactorialBinomialCapstoneExact 0065a2bd owns arbitrary z,w finite binomial coefficients and BishopComplexFactorialTriangleCoefficientWeldExact c590c0d4 identifies them with original scalar Cauchy rows. Remaining product tail must generalize the existing real-axis x imaginary-axis four-wing bound in BishopComplexTriangleTailsVanishingExact 240ad951 to two arbitrary complex inputs, then use BishopComplexCauchyTriangleLimitTransportExact e97b2ed7 and actual rectangle convergence. This avoids separately proving two trig addition laws; alternatively instantiate existing trig-add consumer if found. Do not rebuild finite binomial or exp series.
 
 **Exact native eta analytic cut:** after exp addition, original finite dyadic identity for every cutoff; actual shifted pair variation bound on compact Re(s)>=sigma0>0, |s|<=M, e.g. |a_j-a_(j+1)| <= M/sigma0 *(j^(-sigma0)-(j+1)^(-sigma0)) for j>=1, from original source derivative/FTC (or equivalent direct exponential/log estimates). Then existing shifted pairs and raw odd/even SeriesOf identification give uniform Cauchy tail <= M/sigma0*(2N+1)^(-sigma0) for paired tails plus one term for odd endpoint. Reuse native uniform completion; identify actual eta limit, holomorphy and eta quotient away from all zeros of 1-2^(1-s); removable singularities, completed xi, actual same-object zero semantics and cross-kernel proof transfer remain. This classical tail derivation is not a native proof yet. External compact admission still P0 primary, independent curvature/strict far estimates separate. No CI explicitly invoked; no default branch modifications. Local tool check confirms Agda, Lean, Lake, Elan unavailable.
+
+
+### 9 December — adopted compact RH/GRH to unconditional EP endpoints
+
+Correction to earlier status: independent DASHI critical-line proof is a
+separate research programme, not a prerequisite for adopted Dirichlet
+GRH. The original Alpöge–Claude result and compact Sernau et al. rewrite
+have independently reported kernel/statement/axiom verification
+(https://math.mit.edu/~drew/grh/ and https://math.mit.edu/~drew/shortgrh/).
+The compact audit also reports actual strict Schoenfeld bound composed
+from compact RH. Prefer common Lean 4.35.0 and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679:
+- lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207,
+  grh-compact project; Statements.lean blob 1cd1bce93344065936b2b392b23306254e0785ef.
+- AndrewVSutherland/schoenfeld-rh-lean 0e52d7b1a83fb548f6395546828a923a2e3d9627,
+  SchoenfeldRH.Main, strict theorem schoenfeldBoundStrict_of_riemannHypothesis.
+  Both source trees independently reported standard three axioms only.
+- Full PNT+ a4fb6989b07e9c76b511807ae93e33e25b820e9b (same toolchain/Mathlib),
+  same revision as Schoenfeld's 62 vendored modules; compare duplicate bytes.
+- Existing vendored zeta23 source at dashi_lean4
+  3e3fef3ffe538d84a5ef7aa986448658b23b7028.
+  Its actual IsNontrivialZeroL is LFunction=0 AND 0<re AND re<1.
+  Root dashi_lean4 remains 4.28; use source only, not root oleans.
+
+42372da8 GRHEPAlpogeUnconditionalExact.lean imports actual Main,
+SchoenfeldRH.Main, EP terminal and existing interval acquisition.
+actual_zero_line is literal projection of source LFunction_eq_zero_re,
+actual_level_zero_line restricts to divisors without new assumptions.
+actual_principal_source consumes strict Schoenfeld from riemannHypothesis.
+unconditional_ep1, unconditional_ep3, unconditional_least_prime_margin,
+actual_interval_source, actual_li_increment, unconditional_interval_count,
+unconditional_interval_witness source-written with no RH/GRH or
+PrincipalSource premise. Least-prime/interval statements still need the
+specified arithmetic margin and error enclosure inputs. Existing conditional
+endpoints remain reusable. No new analytical proof or copied donor.
+
+00ffd46a scripts/check_grh_ep_unconditional.py builds a proposed local
+source graph, checks pinned tracked source bytes, rejects incompatible
+duplicate modules, uses one compact Lake environment, fresh EP oleans,
+nine exact terminal axiom receipts (only propext/Classical.choice/Quot.sound),
+and requests fresh terminal replay before accepted.json. Default 90s
+per subprocess; cold Main build may require previously materialized cache
+or explicit larger timeout. Use --self-test for isolated controls.
+Actually executed locally: comment/import parsing, nine synthetic axiom
+receipts, three negative receipt controls, topological order and three
+negative graph controls PASS; --build missing Lean/Lake refused with
+exit 1 before checkout. Local script blob d6bae9168960d69c798c018ce44b364465f21ec8
+matches committed readback. The full real import closure has NOT been
+materialized or elaborated; scanner is a planning implementation, not
+Lean's import authority. Additional package imports, source collision or
+API/tactic repairs may arise. No CI; no local kernel receipt.
+
+Next actual P0: materialize exact pins, reconcile real import closure and
+elaborate in common 4.35.0 environment, audit/replay terminal statements.
+Use existing #121 original admission harness (compact default) and retain
+original 4.33.1 fallback and #1533 native Agda same-object work. Cross-version
+Schoenfeld donor route is no longer required for this path. Then bind
+native interval scheduler rational enclosures to the accepted actual
+endpoint theorem, preserving actual candidate coverage and prime certificates.
+Do not treat an analytic lower count as a native prime certificate. Independent
+DASHI geometric proof and Hecke/automorphic GRH not prerequisites or claimed.
