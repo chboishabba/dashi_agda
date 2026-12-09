@@ -3443,3 +3443,17 @@ toePositiveEulerianIsNotFullWEC :
   GraphenePhysicalTOE.positiveEulerianCountsAsFullWEC ≡ false
 toePositiveEulerianIsNotFullWEC =
   GraphenePhysicalTOE.positiveEulerianRemainsNonPromoting
+------------------------------------------------------------------------
+-- Direct constructive non-promotion theorem from the existing RG owner.
+-- Preconditions: a proposed scale-transfer promotion token.
+-- Invariant: the current Balaban frontier supplies no such token.
+-- Postcondition: any proposed token yields a contradiction.
+-- This does not assert that continuum RG construction is impossible.
+------------------------------------------------------------------------
+
+import DASHI.Physics.Closure.BalabanRGScaleTransferFrontierReceipt as RGNonPromotion
+
+
+unifierBalabanScaleTransferNonPromotion :
+  RGNonPromotion.BalabanRGScaleTransferPromotion → ⊥
+unifierBalabanScaleTransferNonPromotion = RGNonPromotion.balabanRGScaleTransferPromotionImpossibleHere
