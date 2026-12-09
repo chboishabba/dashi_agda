@@ -118,4 +118,33 @@ for scale in (1,10**3,10**6):
 
 # Fewer than r+s+1 offsets need not leave any common safe choice.
 check(not (set(range(2))-{0,1}))
+# The actual signed time decrement: choose a single separator for BOTH
+# placements before subtracting. The mask of the shifted mark is retained.
+L,b=12,4
+fs=[planes(L,b,o) for o in offsets(L,b,0,4)]
+xs=list(product((-1,1),repeat=L))
+ws=[3**sum(x[i]==x[(i+1)%L] for i in range(L)) for x in xs]
+Z=sum(ws)
+for scale in (1,10**3,10**6):
+    left=[(0,2*scale),(1,-3*scale)]
+    right=[(5,5*scale),(6,7*scale)]
+    Lg,Rg={},{}
+    for site,c in left:
+        Lg.setdefault(mask(fs,{site}),[]).append((site,c))
+    for site,c in right:
+        signature=(mask(fs,{site}),mask(fs,{site+1}))
+        Rg.setdefault(signature,[]).append((site,c))
+    shifted=lambda terms:[(i+1,c) for i,c in terms]
+    original=cov(mark(left),mark(right))-cov(mark(left),mark(shifted(right)))
+    total=Q(0)
+    for a,lt in Lg.items():
+        for (c,d),rt in Rg.items():
+            S=fs[min(set(range(4))-(a|c|d))]
+            check(not S & {i for i,_ in lt+rt+shifted(rt)})
+            first=transported(mark(lt),mark(rt),S)
+            second=transported(mark(lt),mark(shifted(rt)),S)
+            check(first-second==cov(mark(lt),mark(rt))-cov(mark(lt),mark(shifted(rt))))
+            total+=first-second
+    check(total==original)
+    check(original!=0)
 print(f'{checks} exact assertions PASS')
