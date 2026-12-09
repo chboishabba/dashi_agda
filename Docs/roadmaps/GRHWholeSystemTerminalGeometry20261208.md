@@ -1070,3 +1070,107 @@ Lean/Lake unavailable (command -v no result); no CI, merge,
 unconditional RH/GRH or production/security claim. All new
 Lean proofs unelaborated. New local regression controls total
 3496 (1236 edge checks plus 2260 scalar controls).
+
+
+### 9 December — stronger raw EP3 through real theta and actual Abel carrier
+
+Entry 9d619785; latest manuscript head 73628635 checked before
+specialist work; retain concurrent portfolio. Original published
+EP Theorem3 pp38–40 (DOI 10.1090/mcom/3691, arXiv:2003.01925v4)
+rechecked in AMS text. PDF screenshot retrieval unavailable.
+Mathlib/PNT+/zeta23/Schoenfeld and original EP authorship retained.
+
+dd5ee1d4 local exact checker and d9360aec raw normalized route:
+let L=log x,Q=log q,E=exp(-L/2),M0=Q+.577L+2.6.
+Retain prior raw normalized bounds from ep29_scalar_global
+without widening to the older log-log target. The polynomial
+14.026L²+.866[(169/72)M0²+(13/6)M0+2]+Q+4 is coefficientwise
+bounded by P=14.704L²+2.346LQ+7.182L+2.033Q²+13.447Q+24.352.
+Hence raw <=1.363L³+P+E L(14L+(13/6)Q+7).
+All six rounding differences strictly positive; existing global
+EP29 polynomial retained independently. actual_integer_raw_scaled
+reuses actual normalization W=x/(exp(.577L)L) and literal closed
+carrier, without a new analytical assumption.
+
+006a1402 ep3_decay and ep3_scaled_raw_upper: t=exp(-.077L),
+0<t<=1,t L<=5 because exp(z)>=e*z for z=.077L and e>=2.6.
+W=X*t/L, X=exp(L/2), X E=1. Bound W raw <=
+X[6.815L+2.346Q+80.702+(2.033Q²+13.447Q+24.352)/L]+
+(13/6)Q+77. Combine actual Lemma30, .8 central, actual Laurent,
+trivial <=2/3 and half-jump. Uniform primitive bound:
+|psi_chi(x)|<=X[L²/(6pi)+(.184Q+7.278)L+4.039Q+92.648+
+(2.033Q²+13.447Q+24.352)/L]+1.5L+(25/6)Q+86.
+Worst parity used deliberately; no sharper odd-character average
+needed for EP3. Existing odd bound and census retained.
+
+b6d23c51 new GRHEPUniformProgressionExact.lean uses actual
+conductor projection, principalTerm, primitivePsi_conductor_one,
+primitive_difference_le_scalar, character_error_assembly. 6a6a8a78
+exposes existing e bracket [2.7,2.72]. Small principal integer
+0<=x<74: Mathlib Chebyshev.psi_eq_log_lcmUpto, eleven exact
+natural LCM checkpoints n=0,8,...,72,73 and log brackets n±10,
+monotonicity => |psi(x)-x|<=20. For x>=74 use existing
+PrincipalSource (literal Schoenfeld conditional RH statement,
+isolated donor not imported due mixed versions). No separately
+supplied small-x estimate. No nonprincipal conductor two.
+Missing factors <=1.443 Q L, from existing log2 bracket.
+Use 1.5L+1.443QL <=(2.015Q+.5)L+.5XL (Q>=1,X>=1);
+retain all-level common bound even for principal. Principal
+additional X L²/(8pi)+20 charged once. 009c35ed uses original
+parity census for phi>=2. Final integer common coefficients
+B=.184Q+7.778, C=4.039Q+92.648, D=2.033Q²+13.447Q+24.352,
+A=1/(8pi phi)+1/(6pi), E=2.015Q+.5,
+remainder (25/6)Q+96. Actual all-character theorem assumes
+only original GRH on primitive images and PrincipalSource.
+Not yet kernel-accepted or mixed-version donor composition.
+
+12b90cd8 real floor psiReal on original actual sum; n=floor t,
+t-n<1, for n>=8 all coefficient factors monotone including
+sqrt(u)/log(u) via r=sqrt(v)/sqrt(u)>=1:
+log v=log u+2log r<=log u+2(r-1)<=r log u.
+For n<8 use actual psi>=0, psi<=psi_total(8)<=18; t<=8.
+Real remainder <=(25/6)Q+97<=4.179Q+108.563 (uniformR).
+0683e637 deliberately retains stronger B,C,D through real
+cutoff. Use existing Mathlib psi_sub_theta_le_psi_add_psi_add_psi
+and psi_le_const_mul_self at roots 2,3,5 to bound total proper
+powers <=3(log4+4)sqrt(t)<=16.2sqrt(t).
+Actual residual support subset of total nonprime Mangoldt sum;
+same thetaReal. New raw room: 92.648+16.2<124.318 and
+4.039<5.314, other published coefficients dominate.
+actual_real_ep3_published and actual_real_theta_ep1_input now
+source-written on original EP3 published A,B,C,D,E, uniformR;
+the latter already pays proper prime powers with no extra
+1.4262 coefficient. Old Rosser–Schoenfeld sharp requirement
+not necessary for this stronger route. Original EP3 piecewise
+R1 comparison retained in prior manuscript, not re-elaborated.
+
+a0ed5b08 actual_public_abel uses Mathlib
+sum_mul_eq_sub_integral_mul₁, actual publicCount_eq_sum,
+nat_residue_iff, theta_log and same floor. Identity
+ pi(t;q,a)=theta(t;q,a)/log t+
+ integral_2^t theta(u;q,a)/(u log²u) du.
+No smoothed or interpolated prime count. Weighted residual
+integration and li normalization still to attach; previous
+GRHEPProgressionUniformLaurent20261207 ordinary signed
+partial-summation derivation and positive_coefficients,
+signed_remainder owners now have the required real theta
+input. Their previous larger C=5.314Q+125.7442 may be kept
+as a safe upper bound. Need actual integral inequalities,
+log-integral normalization, terminal strict EP1 inequality
+and original EP3 piecewise R1 comparison; no new primitive
+architecture required.
+
+8d5d222d scripts/check_grh_ep3_raw.py actually executed locally
+with timeout90; exact Fraction/SymPy six raw roundings, prior
+global polynomial coefficients, scalar margins, eleven natural
+LCM checkpoints, 24 Taylor rational premises from all six
+existing integer exp enclosures; prime-power and floor room.
+2247 independent numerical raw/scaled cases (mpmath 45dps)
+and 384 actual residue-class Abel identities with integer and
+fractional cutoffs, exact step integral evaluated numerically.
+PASS, executed hash 86aeb15c4cf928c4a4a9d4cddff4b5ec1844c32f
+matches committed blob. No claim of re-executing all historical
+checkers; local prior session files absent. Lean/Lake absent,
+no CI, no kernel acceptance, all new source candidates.
+No unconditional RH/GRH, original strict EP1 completion,
+native wide/V3, same-real CM or security claim.
