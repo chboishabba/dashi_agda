@@ -332,6 +332,166 @@ theorem actual_integer_ep3_uniform (hs : PrincipalSource)
   unfold K ep3Common at H
   nlinarith only [H,h20]
 
+
+-- Literal real cutoff on the original progression sum. This agrees
+-- term-for-term with n<=t, not a real interpolation of psi.
+def psiReal {q : ℕ} [NeZero q] (a : ZMod q) (t : ℝ) : ℝ :=
+  psi a ⌊t⌋₊
+
+theorem psi_le_total {q : ℕ} [NeZero q] (a : ZMod q) (n : ℕ) :
+    0≤psi a n ∧ psi a n≤Chebyshev.psi (n:ℝ) := by
+  classical
+  constructor
+  · unfold psi
+    apply Finset.sum_nonneg
+    intro k hk
+    split_ifs <;> simp [ArithmeticFunction.vonMangoldt_nonneg]
+  · unfold psi
+    rw [Chebyshev.psi_eq_sum_Icc,Nat.floor_natCast]
+    have he : Finset.Icc 0 n=Finset.range (n+1) := by
+      ext j
+      simp only [Finset.mem_Icc,Finset.mem_range,Nat.zero_le,true_and]
+      omega
+    rw [he]
+    apply Finset.sum_le_sum
+    intro k hk
+    split_ifs <;> simp [ArithmeticFunction.vonMangoldt_nonneg]
+
+-- The only non-obvious monotone factor in EP3 is sqrt(t)/log(t).
+-- Use the logarithmic tangent at the ratio sqrt(v)/sqrt(u).
+theorem sqrt_div_log_mono {u v : ℝ} (hu : 8≤u) (huv : u≤v) :
+    Real.sqrt u/Real.log u≤Real.sqrt v/Real.log v := by
+  have hu0 : 0<u := by linarith
+  have hv0 : 0<v := by linarith
+  have hU : 0<Real.sqrt u := Real.sqrt_pos.2 hu0
+  have hV : 0<Real.sqrt v := Real.sqrt_pos.2 hv0
+  have hLu : 2≤Real.log u := by
+    have h := Real.log_le_log (by norm_num : (0:ℝ)<8) hu
+    have he : Real.log 8=3*Real.log 2 := by
+      rw [show (8:ℝ)=2^3 by norm_num,Real.log_pow]
+      norm_num
+    linarith [ep_round_log_two.1]
+  have hLv : 0<Real.log v := Real.log_pos (by linarith)
+  let t := Real.sqrt v/Real.sqrt u
+  have ht : 1≤t := (le_div_iff₀ hU).2 (by
+    simpa using Real.sqrt_le_sqrt huv)
+  have ht0 : 0<t := by linarith
+  have hlog := Real.log_le_sub_one_of_pos ht0
+  have he : Real.log v=Real.log u+2*Real.log t := by
+    dsimp [t]
+    rw [Real.log_div hV.ne' hU.ne',Real.log_sqrt hv0.le,Real.log_sqrt hu0.le]
+    ring
+  have hT : Real.log v≤t*Real.log u := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr ht) (sub_nonneg.mpr hLu)]
+  apply (div_le_div_iff₀ (by linarith : 0<Real.log u) hLv).2
+  have H := mul_le_mul_of_nonneg_left hT hU.le
+  dsimp [t] at H
+  have he' : Real.sqrt u*(Real.sqrt v/Real.sqrt u*Real.log u)=
+      Real.sqrt v*Real.log u := by field_simp [hU.ne']
+  rw [he'] at H
+  exact H
+
+def ep3RealMain (q : ℕ) (t : ℝ) : ℝ :=
+  let L := Real.log t
+  let Q := Real.log (q:ℝ)
+  let X := Real.sqrt t
+  X*((1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi))*L^2+
+    (0.184*Q+8.250)*L+5.314*Q+124.318+
+    (5.048*Q^2+109.573*Q+725.316)/L)+(2.015*Q+0.5)*L
+
+theorem ep3RealMain_mono {q : ℕ} (hq : 3≤q) {u v : ℝ} (hu : 8≤u) (huv : u≤v) :
+    ep3RealMain q u≤ep3RealMain q v := by
+  let Q := Real.log (q:ℝ)
+  let A := 1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi)
+  let B := 0.184*Q+8.250
+  let C := 5.314*Q+124.318
+  let D := 5.048*Q^2+109.573*Q+725.316
+  let E := 2.015*Q+0.5
+  have hQ : 0≤Q := Real.log_nonneg (by exact_mod_cast (show 1≤q by omega))
+  have hA : 0≤A := by dsimp [A]; positivity
+  have hB : 0≤B := by dsimp [B]; positivity
+  have hC : 0≤C := by dsimp [C]; positivity
+  have hD : 0≤D := by dsimp [D]; positivity
+  have hE : 0≤E := by dsimp [E]; positivity
+  have hLu : 0≤Real.log u := Real.log_nonneg (by linarith)
+  have hLv : 0≤Real.log v := Real.log_nonneg (by linarith)
+  have hlog := Real.log_le_log (show 0<u by linarith) huv
+  have hs := Real.sqrt_le_sqrt huv
+  have h1 := mul_le_mul hs (pow_le_pow_left₀ hLu hlog 2) (sq_nonneg _) (Real.sqrt_nonneg _)
+  have h2 := mul_le_mul hs hlog hLu (Real.sqrt_nonneg _)
+  have h3 := sqrt_div_log_mono hu huv
+  have h4 := mul_le_mul_of_nonneg_left h1 hA
+  have h5 := mul_le_mul_of_nonneg_left h2 hB
+  have h6 := mul_le_mul_of_nonneg_left hs hC
+  have h7 := mul_le_mul_of_nonneg_left h3 hD
+  have h8 := mul_le_mul_of_nonneg_left hlog hE
+  change Real.sqrt u*(A*(Real.log u)^2+B*Real.log u+C+D/Real.log u)+E*Real.log u≤
+    Real.sqrt v*(A*(Real.log v)^2+B*Real.log v+C+D/Real.log v)+E*Real.log v
+  nlinarith only [h4,h5,h6,h7,h8]
+
+-- Real x need not be integral; the integer main term is displaced
+-- by strictly less than 1/phi. Small x uses the same LCM endpoint.
+theorem actual_real_ep3_uniform (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {t : ℝ} (ht : 2≤t) :
+    |psiReal a t-t/(q.totient:ℝ)|≤ep3RealMain q t+uniformR (Real.log q) := by
+  let n := ⌊t⌋₊
+  have ht0 : 0≤t := by linarith
+  have hn : (n:ℝ)≤t := Nat.floor_le ht0
+  have hn1 : t<(n:ℝ)+1 := Nat.lt_floor_add_one t
+  have hn2 : 2≤n := by
+    by_contra! h
+    have hr : (n:ℝ)≤1 := by exact_mod_cast (show n≤1 by omega)
+    linarith
+  have hphi : 0<(q.totient:ℝ) := by
+    exact_mod_cast Nat.totient_pos.mpr (show 0<q by omega)
+  have hphi1 : 1≤(q.totient:ℝ) := by
+    exact_mod_cast (show 1≤q.totient by have H := Nat.totient_pos.mpr (show 0<q by omega); omega)
+  have hQ : 0≤Real.log (q:ℝ) := Real.log_nonneg (by exact_mod_cast (show 1≤q by omega))
+  have hR : (25/6:ℝ)*Real.log (q:ℝ)+97≤uniformR (Real.log q) := by
+    unfold uniformR
+    linarith
+  by_cases h8 : 8≤n
+  · have h8R : (8:ℝ)≤n := by exact_mod_cast h8
+    have H := actual_integer_ep3_uniform hs hq a ha hGRH hn2
+    change |psi a n-(n:ℝ)/(q.totient:ℝ)|≤ep3RealMain q n+(25/6)*Real.log (q:ℝ)+96 at H
+    have HM := ep3RealMain_mono hq h8R hn
+    have hshift : |(n:ℝ)/(q.totient:ℝ)-t/(q.totient:ℝ)|≤1 := by
+      rw [← sub_div,abs_div,abs_of_pos hphi,abs_of_nonpos (sub_nonpos.mpr hn)]
+      apply (div_le_iff₀ hphi).2
+      linarith
+    have he : psiReal a t-t/(q.totient:ℝ)=
+      (psi a n-(n:ℝ)/(q.totient:ℝ))+((n:ℝ)/(q.totient:ℝ)-t/(q.totient:ℝ)) := by
+      unfold psiReal
+      change psi a n-t/(q.totient:ℝ)=_
+      ring
+    rw [he]
+    exact (abs_add_le _ _).trans (by linarith)
+  · have hnr : (n:ℝ)≤8 := by exact_mod_cast (show n≤8 by omega)
+    have ht8 : t≤8 := by
+      have h7 : (n:ℝ)≤7 := by exact_mod_cast (show n≤7 by omega)
+      linarith
+    have H := psi_le_total a n
+    have hp := Chebyshev.psi_mono hnr
+    have hψ : psi a n≤18 := by linarith [H.2,checkpoint8.2]
+    have hdiv : t/(q.totient:ℝ)≤8 := by
+      apply (div_le_iff₀ hphi).2
+      linarith
+    have hsmall : |psiReal a t-t/(q.totient:ℝ)|≤26 := by
+      change |psi a n-t/(q.totient:ℝ)|≤26
+      rw [abs_le]
+      constructor <;> linarith [H.1,show 0≤t/(q.totient:ℝ) by positivity]
+    have hmain : 0≤ep3RealMain q t := by
+      have hlog := Real.log_pos (show 1<t by linarith)
+      unfold ep3RealMain
+      positivity
+    unfold uniformR
+    linarith
+
+#print axioms actual_real_ep3_uniform
+
 #print axioms principal_small_integer
 #print axioms actual_integer_ep3_uniform
 end Dashi.GRHEPUniformProgressionExact
