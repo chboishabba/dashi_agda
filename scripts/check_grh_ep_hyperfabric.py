@@ -65,7 +65,16 @@ def main():
     refused(lambda: glue(A,certify(3,2,10,20,2)))
     refused(lambda: glue(certify(3,1,3,10,32),B))
     refused(lambda: certify_partition(3,1,(3,5,4,10)))
-    print('PASS 4 section cases, 44 refusals, associativity, 3 extra refusals; no kernel acceptance')
+    refused(lambda: glue(None,A))
+    refused(lambda: restrict(None,3,4))
+    refused(lambda: refine(None,(4,)))
+    for legacy in (certify(3,1,3,4,32), certify(7,-4,100,10**9,8),
+                   certify(3,1,3,2**4095+123,2)):
+        section = certify_partition(legacy.q,legacy.a,partition_points(legacy))
+        assert section.lower == legacy.lower and section.count == legacy.count
+        assert emit(section,section.q,section.a,section.lo,section.hi) == emit(legacy,legacy.q,legacy.a,legacy.lo,legacy.hi)
+        assert read_receipt(obj(section)) == section
+    print('PASS 4 section cases, 44 refusals, associativity, 6 extra refusals, 3 legacy equivalence cases; no kernel acceptance')
 
 
 if __name__ == '__main__':

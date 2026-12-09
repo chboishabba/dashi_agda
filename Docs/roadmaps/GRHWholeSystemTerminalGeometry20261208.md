@@ -1540,3 +1540,34 @@ Source-written only pending actual local execution and Lean kernel
 acceptance. Native Rust integration and performance qualification remain
 open; do not confuse an analytical count with certified prime coverage.
 No new Python production path. No CI.
+
+
+### 9 December — executed indexed partition weld and legacy equivalence
+
+Entry 6d0581e4. Now both equal-grid and explicit partition receipt
+construction call certify_partition as the single arithmetic owner.
+The legacy eight-field JSON remains accepted and emits identical Lean
+source for its equivalent explicit partition. Strict local input types
+are checked; non-receipt operations refuse rather than dereference.
+Executed local timeout90 from byte-matched reconstructed sources:
+scheduler f2b59b6234ed80d42b1d22b42fb495d03d91c47d, emitter
+266ffd8e53360faed8b2a5e6f41fc0f5d566776d, legacy checker
+d8860c156c1083ef15ecf69339a836ec2bedf60b, weld checker
+57cf939573dcf2082298c3fd87c715e99e8eddba.
+Original scheduler PASS 8 log,18 endpoint,5 schedules,25 mutations,
+4 domain refusals,1 exhaustion; existing compiler PASS 5 generated
+candidates,65 refusals; new weld PASS 4 sections,50 refusals,
+associativity,3 exact legacy equivalences including 4096-bit endpoints.
+In q=3,a=1,(3,6291459], seam 3145731, 4+3 rectangles, both child
+lower counts are zero but glued lower count 55049. q=7 (100,10^9],
+seam 10^8, a=-4: 6527177 -> 7322783. q=4097 (4097,10^16],
+seam 10^12: 64979400074 -> 65016147752. Small zero case retained.
+These are scheduler outputs under the EP analytical authority, not
+actual prime census or kernel certificates. Gluing recomputes
+children and the joined section; no runtime speedup is claimed.
+No Lean/Lake/Rust compiler or network clone available locally.
+Remaining: real pinned import closure and actual Lean elaboration
+(including new split and margin lemma audits), generated receipt
+kernel replay; source-backed Rust consumer integration with unchanged
+native actual-prime and coverage authority. No second native solver,
+no additional Python production path, no CI or merge.

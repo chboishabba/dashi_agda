@@ -147,7 +147,8 @@ def certify_partition(q,a,points):
 
 def glue(left,right):
     """Glue verified adjacent sections, retaining every original rectangle."""
-    if not (verify(left,left.q,left.a,left.lo,left.hi)
+    if not (isinstance(left,IntervalBound) and isinstance(right,IntervalBound)
+            and verify(left,left.q,left.a,left.lo,left.hi)
             and verify(right,right.q,right.a,right.lo,right.hi)):
         raise ValueError('invalid child section')
     if (left.q,left.a,left.hi)!=(right.q,right.a,right.lo):
@@ -161,7 +162,7 @@ def glue(left,right):
 
 def restrict(receipt,lo,hi):
     """Re-enclose a subinterval, not a projection of the parent's integer count."""
-    if not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
+    if not isinstance(receipt,IntervalBound) or not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
         raise ValueError('invalid parent section')
     if not (type(lo) is int and type(hi) is int and receipt.lo <= lo < hi <= receipt.hi):
         raise ValueError('restriction scope')
@@ -171,7 +172,7 @@ def restrict(receipt,lo,hi):
 
 def refine(receipt,points):
     """Insert cuts into the retained partition; no new numerical authority."""
-    if not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
+    if not isinstance(receipt,IntervalBound) or not verify(receipt,receipt.q,receipt.a,receipt.lo,receipt.hi):
         raise ValueError('invalid parent section')
     if type(points) is not tuple or any(type(x) is not int or not receipt.lo<x<receipt.hi for x in points):
         raise ValueError('refinement scope')
@@ -182,24 +183,18 @@ def refine(receipt,points):
 def certify(q,a,lo,hi,pieces=8):
     if not (3 <= q <= lo < hi and hi.bit_length() <= MAX_BITS and gcd(a,q)==1 and 1 <= pieces <= 32):
         raise ValueError('EP scope')
-    _,pu = phi_bounds(q)
-    # Lower Riemann sum for decreasing 1/log(t), integer partition.
-    main = F(0)
-    left = lo
-    for j in range(1,pieces+1):
-        right = lo+(hi-lo)*j//pieces
-        if right>left:
-            main += F(right-left,pu)/log_bounds(right)[1]
-        left=right
-    m = main-error_upper(q,lo)-error_upper(q,hi)
-    # EP strict endpoint errors give integer count strictly larger than m.
-    count=max(0,floor(m)+1)
-    return IntervalBound(SOURCE,q,a%q,lo,hi,pieces,m,count)
+    # Legacy equal grids and retained sections have one arithmetic owner.
+    section = certify_partition(q,a,tuple(lo+(hi-lo)*j//pieces for j in range(pieces+1)))
+    return IntervalBound(section.source,section.q,section.a,section.lo,section.hi,
+                         section.pieces,section.lower,section.count)
 
 
 def verify(receipt,q,a,lo,hi):
     """Replay numerical evidence; not proof of GRH or the EP theorem."""
-    if not isinstance(receipt,IntervalBound) or receipt.source!=SOURCE or q<=0:
+    if (type(receipt) not in (IntervalBound,PartitionBound) or receipt.source!=SOURCE
+            or any(type(x) is not int for x in (q,a,lo,hi,receipt.q,receipt.a,
+                                                  receipt.lo,receipt.hi,receipt.pieces,receipt.count))
+            or type(receipt.lower) is not F or q<=0):
         return False
     if (receipt.q,receipt.a,receipt.lo,receipt.hi)!=(q,a%q,lo,hi):
         return False
