@@ -3874,5 +3874,284 @@ theorem actual_odd_origin_bound {q : ℕ} [NeZero q]
 
 #print axioms actual_odd_origin_bound
 
+
+-- Direct EP3 reduction of the stronger raw contour, avoiding the
+-- older log-log envelope. All six rounded coefficients are upward.
+def ep3RawPoly (L Q : ℝ) : ℝ :=
+  14.704*L^2+2.346*L*Q+7.182*L+2.033*Q^2+13.447*Q+24.352
+
+theorem ep29_raw_polynomial_upper {L Q : ℝ} (hL : Real.log 2≤L) (hQ : 1≤Q) :
+    ep29RawNormalized L Q ≤ 1.363*L^3+ep3RawPoly L Q+
+      Real.exp (-L/2)*L*(14*L+(13/6)*Q+7) := by
+  let p := Real.exp (0.577*L)
+  let H := p+9.509
+  let d := p+7.509
+  let f := p/H
+  let g := p/d
+  let E := Real.exp (-L/2)
+  let M := Q+Real.log H+0.5
+  let J := (13/12:ℝ)*M
+  let M0 := Q+0.577*L+2.6
+  let V := Real.log (Q+L)
+  let R := (169/72:ℝ)*M0^2+(13/6)*M0+2
+  have hl := ep_round_log_two.1.trans hL
+  have hL0 : 0≤L := by linarith
+  have hQ0 : 0≤Q := by linarith
+  have hp := ep29_height_lower hL
+  have hp0 : 0<p := Real.exp_pos _
+  have hd : 9≤d := by dsimp [d,p]; linarith
+  have hd0 : 0<d := by linarith
+  have hH : 1≤H := by dsimp [H]; linarith
+  have hH0 : 0<H := by linarith
+  have hf0 : 0≤f := by dsimp [f]; positivity
+  have hg0 : 0≤g := by dsimp [g]; positivity
+  have hf : f≤1 := (div_le_iff₀ hH0).2 (by dsimp [H]; linarith)
+  have hg : g≤1 := (div_le_iff₀ hd0).2 (by dsimp [d]; linarith)
+  have hE : 0<E := Real.exp_pos _
+  have hEL : 0≤E*L := by positivity
+  have h2 := Real.sum_le_exp_of_nonneg (x:=(2.1:ℝ)) (by norm_num) 7
+  norm_num [Finset.sum_range_succ,Nat.factorial] at h2
+  have h8 : 8≤Real.exp 2.1 := by linarith
+  have hHp : H≤p*Real.exp 2.1 := by
+    have h7 : 9.509≤7*p := by dsimp [p]; linarith
+    have H' := mul_le_mul_of_nonneg_left h8 hp0.le
+    dsimp [H]; linarith
+  have hlogH : Real.log H≤0.577*L+2.1 := by
+    have HH := Real.log_le_log hH0 hHp
+    rw [Real.log_mul hp0.ne' (Real.exp_pos _).ne',Real.log_exp] at HH
+    dsimp [p] at HH
+    rwa [Real.log_exp] at HH
+  have hM : 0≤M := by dsimp [M]; linarith [Real.log_nonneg hH]
+  have hM0 : 0≤M0 := by dsimp [M0]; positivity
+  have hMM : M≤M0 := by dsimp [M,M0]; linarith
+  have hJ : 0≤J := by dsimp [J]; positivity
+  have he := ep_round_exp_one.2.trans (by norm_num : (2.7182818285:ℝ)≤2.718282)
+  have hpi := ib_pi.1
+  have hpi' := ib_pi.2
+  have hepi : Real.exp 1/Real.pi≤0.866 := by
+    apply (div_le_iff₀ Real.pi_pos).2
+    linarith
+  have hV : 1/2≤V := by
+    have hs : (Real.exp (1/2))^2=Real.exp 1 := by
+      rw [pow_two,← Real.exp_add]; norm_num
+    have h65 : Real.exp (1/2)≤1.65 := by
+      by_contra! h
+      nlinarith [mul_nonneg (sub_nonneg.mpr h.le) (Real.exp_pos (1/2)).le]
+    have hqL : Real.exp (1/2)≤Q+L := by linarith
+    exact (Real.le_log_iff_exp_le (by linarith : 0<Q+L)).2 hqL
+  have hV0 : 0≤V := by linarith
+  have hEL1 : E*L≤1 := by
+    have hh := Real.sum_le_exp_of_nonneg (x:=L/2) (by positivity) 3
+    norm_num [Finset.sum_range_succ,Nat.factorial] at hh
+    have he' : L≤Real.exp (L/2) := by nlinarith [sq_nonneg (L/2-1)]
+    dsimp [E]
+    rw [show -L/2=-(L/2) by ring,Real.exp_neg,← div_eq_inv_mul]
+    exact (div_le_iff₀ (Real.exp_pos _)).2 (by simpa using he')
+  have hE2 : E^2*L*(L+1)≤2 := by
+    have hh := Real.sum_le_exp_of_nonneg hL0 3
+    norm_num [Finset.sum_range_succ,Nat.factorial] at hh
+    have h' : L*(L+1)≤2*Real.exp L := by linarith
+    have he' : E^2=(Real.exp L)⁻¹ := by
+      dsimp [E]
+      rw [pow_two,← Real.exp_add,show -L/2 + -L/2= -L by ring,Real.exp_neg]
+    rw [he']
+    have h'' := (div_le_iff₀ (Real.exp_pos L)).2 h'
+    convert h'' using 1 <;> ring
+  have hd6 : 6/d^2≤6/81 := by
+    apply div_le_div_of_nonneg_left (by norm_num) (by norm_num)
+    nlinarith [mul_nonneg (show 0≤d-9 by linarith) (show 0≤d+9 by linarith)]
+  have hdpi : 3*Real.pi/(4*d)≤3*Real.pi/36 := by
+    apply div_le_div_of_nonneg_left (by positivity) (by norm_num)
+    linarith
+  have hA : 6/d^2+3*Real.pi/(4*d)≤1 := by linarith
+  have hR : 2*J*(J+1)+1+6/d^2+3*Real.pi/(4*d)≤R := by
+    have hsq : M^2≤M0^2 := pow_le_pow_left₀ hM hMM 2
+    dsimp [J,R]
+    nlinarith only [hsq,hMM,hA]
+  have hP0 : 0≤1.363*L^3+12.294*L^2+12.624*E*L^2+0.893*E*L+E^2*L*(L+1) := by positivity
+  have hP : f*(1.363*L^3+12.294*L^2+12.624*E*L^2+0.893*E*L+E^2*L*(L+1))≤
+      1.363*L^3+12.294*L^2+E*L*(12.624*L+0.893)+2 := by
+    have hh := mul_le_mul_of_nonneg_right hf hP0
+    nlinarith only [hh,hE2]
+  have hgL : g*L^2≤L^2 := by
+    simpa using mul_le_mul_of_nonneg_right hg (sq_nonneg L)
+  have hRight : 2*Real.exp 1/Real.pi*g*L^2≤1.732*L^2 := by
+    have h := mul_le_mul (show 2*(Real.exp 1/Real.pi)≤1.732 by linarith)
+      hgL (by positivity) (by norm_num : 0≤(1.732:ℝ))
+    convert h using 1 <;> ring
+  have hR0 : 0≤R := by dsimp [R]; positivity
+  have hRg : g*(2*J*(J+1)+1+6/d^2+3*Real.pi/(4*d))≤R := by
+    have H' := mul_le_mul hg hR (by positivity) (by norm_num : 0≤(1:ℝ))
+    simpa using H'
+  have hNear : Real.exp 1/Real.pi*g*(2*J*(J+1)+1+6/d^2+3*Real.pi/(4*d))≤0.866*R := by
+    have hh := mul_le_mul hepi hRg (by positivity) (by norm_num : 0≤(0.866:ℝ))
+    convert hh using 1 <;> ring
+  have hBand : g*E*L*(13/6)*M≤E*L*(13/6)*M0 := by
+    have hh := mul_le_mul hg hMM hM (by norm_num : (0:ℝ)≤1)
+    have H' := mul_le_mul_of_nonneg_right hh (show 0≤E*L*(13/6) by positivity)
+    convert H' using 1 <;> ring
+  have hExpL : 2≤Real.exp L := by
+    rw [← Real.exp_log (by norm_num : (0:ℝ)<2)]
+    exact Real.exp_le_exp.mpr hL
+  have hExp2 : Real.exp (-2*L)≤1/4 := by
+    have hh : Real.exp (2*L)=(Real.exp L)^2 := by
+      rw [show 2*L=L+L by ring,Real.exp_add,pow_two]
+    rw [show -2*L= -(2*L) by ring,Real.exp_neg,hh,← one_div]
+    exact div_le_div_of_nonneg_left (by norm_num) (by norm_num)
+      (by nlinarith [mul_nonneg (show 0≤Real.exp L-2 by linarith) (Real.exp_pos L).le])
+  have hExp2L : Real.exp (-2*L)*L≤1/2 := by
+    have hh := Real.add_one_le_exp (2*L)
+    rw [show -2*L= -(2*L) by ring,Real.exp_neg,← div_eq_inv_mul]
+    exact (div_le_iff₀ (Real.exp_pos _)).2 (by linarith)
+  have hLogPi : Real.log Real.pi≤1.2 := by
+    have H' := Real.sum_le_exp_of_nonneg (x:=(1.2:ℝ)) (by norm_num) 4
+    norm_num [Finset.sum_range_succ,Nat.factorial] at H'
+    exact (Real.log_le_iff_le_exp Real.pi_pos).2 (by linarith)
+  have hLogHalf : Real.log (H/2)≤0.577*L+2.1 :=
+    (Real.log_le_log (by positivity) (by linarith)).trans hlogH
+  have hLogHalf0 : 0≤Real.log (H/2) := by
+    apply Real.log_nonneg
+    dsimp [H]; linarith
+  have h8d : 8/d≤8/9 := div_le_div_of_nonneg_left (by norm_num) (by norm_num) hd
+  have hFarC : 3*Real.log (H/2)+Q+Real.log Real.pi+4.570+8/d≤Q+1.731*L+13 := by
+    linarith
+  have hFarC0 : 0≤3*Real.log (H/2)+Q+Real.log Real.pi+4.570+8/d := by
+    have hlogp := Real.log_nonneg (show 1≤Real.pi by linarith)
+    positivity
+  have hFar : g*Real.exp (-2*L)/Real.pi*
+      (3*Real.log (H/2)+Q+Real.log Real.pi+4.570+8/d)≤Q+2 := by
+    have h1 := mul_le_mul hg hFarC hFarC0 (by norm_num : (0:ℝ)≤1)
+    simp only [one_mul] at h1
+    have h2 := mul_le_mul_of_nonneg_right h1 (Real.exp_pos (-2*L)).le
+    have h3 := div_le_div_of_nonneg_right h2 Real.pi_pos.le
+    have h4 := mul_le_mul_of_nonneg_right hExp2 (show 0≤Q+13 by positivity)
+    have h5 := mul_le_mul_of_nonneg_right hExp2L (by norm_num : (0:ℝ)≤1.731)
+    have h6 : (Q+1.731*L+13)*Real.exp (-2*L)≤3*(Q+2) := by
+      nlinarith only [h4,h5,hQ0]
+    have h7 : (Q+1.731*L+13)*Real.exp (-2*L)/Real.pi≤Q+2 := by
+      apply (div_le_iff₀ Real.pi_pos).2
+      have hh := mul_le_mul_of_nonneg_right (show (3:ℝ)≤Real.pi by linarith) (show 0≤Q+2 by positivity)
+      linarith
+    convert h3.trans h7 using 1 <;> ring
+
+  have hPoly : 14.026*L^2+0.866*R+Q+4≤ep3RawPoly L Q := by
+    have h : ep3RawPoly L Q-(14.026*L^2+0.866*R+Q+4)=
+        (45254567/36000000000)*L^2+(4871/18000000)*L*Q+
+        (41333/90000000)*L+(11/36000)*Q^2+(59/90000)*Q+467/900000 := by
+      dsimp [ep3RawPoly,R,M0]
+      ring
+    have hpos : 0≤(45254567/36000000000:ℝ)*L^2+(4871/18000000)*L*Q+
+        (41333/90000000)*L+(11/36000)*Q^2+(59/90000)*Q+467/900000 := by positivity
+    linarith
+  have hDec : E*L*(12.624*L+0.893)+E*L*(13/6)*M0≤E*L*(14*L+(13/6)*Q+7) := by
+    have h : 12.624*L+0.893+(13/6)*M0≤14*L+(13/6)*Q+7 := by
+      dsimp [M0]; linarith
+    have hh := mul_le_mul_of_nonneg_left h hEL
+    nlinarith only [hh]
+  unfold ep29RawNormalized
+  change f*(1.363*L^3+12.294*L^2+12.624*E*L^2+0.893*E*L+E^2*L*(L+1))+
+    2*Real.exp 1/Real.pi*g*L^2+
+    Real.exp 1/Real.pi*g*(2*J*(J+1)+1+6/d^2+3*Real.pi/(4*d))+
+    g*E*L*(13/6)*M+
+    g*Real.exp (-2*L)/Real.pi*(3*Real.log (H/2)+Q+Real.log Real.pi+4.570+8/d)≤_
+  change _≤1.363*L^3+ep3RawPoly L Q+E*L*(14*L+(13/6)*Q+7)
+  linarith only [hP,hRight,hNear,hBand,hFar,hDec,hPoly]
+
+-- Same normalization as actual_integer_theorem29, retaining the
+-- actual raw expression rather than applying its older EP29 target.
+theorem actual_integer_raw_scaled {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 3≤q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x : ℕ} (hx : 2≤x) :
+    let L := Real.log (x:ℝ)
+    let Q := Real.log (q:ℝ)
+    ‖charPsiHalf χ x+
+      (originLaurentConstant χ (show 1<q by omega) hp+
+        ((1-parity χ:ℕ):ℂ)*(L:ℂ))+
+      (∑ p∈closedHeightZeros (LZeros (LSeam_of (show 1<q by omega) hp)) (epCutoff L),
+        (zeroMultL χ p:ℂ)*(((x:ℝ):ℂ)^p/p))-
+      (∑' j : ℕ,trivialResidue x (parity χ) j)‖ ≤
+      0.8*Real.sqrt x*L+
+      ((x:ℝ)/(Real.exp (0.577*L)*L))*ep29RawNormalized L Q := by
+  dsimp
+  let L := Real.log (x:ℝ)
+  let Q := Real.log (q:ℝ)
+  let p := Real.exp (0.577*L)
+  let T := p+8.509
+  let H := p+9.509
+  let d := p+7.509
+  let E := Real.exp (-L/2)
+  let W := (x:ℝ)/(p*L)
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hqR : (3:ℝ)≤q := by exact_mod_cast hq
+  have hx0 : 0<(x:ℝ) := by linarith
+  have hq0 : 0<(q:ℝ) := by linarith
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hL2 : Real.log 2≤L := Real.log_le_log (by norm_num) hxR
+  have hQ : 1≤Q := by
+    have h := Real.log_le_log (by norm_num : (0:ℝ)<3) hqR
+    dsimp [Q]; linarith [Real.log_three_gt_d9]
+  have hp0 : 0<p := Real.exp_pos _
+  have hW : 0<W := by dsimp [W]; positivity
+  have hT : 10≤T := by
+    have hh := ep29_height_lower hL2
+    dsimp [T,p]; linarith
+  have hH : 0<H := by dsimp [H]; positivity
+  have hd : 0<d := by dsimp [d]; positivity
+  have hTH : T+1=H := by dsimp [T,H]; ring
+  have hTd : T-1=d := by dsimp [T,d]; ring
+  have hcut : epCutoff L=H := rfl
+  have hS : 0<Real.sqrt (x:ℝ) := Real.sqrt_pos.2 hx0
+  have hSq : (Real.sqrt (x:ℝ))^2=x := Real.sq_sqrt hx0.le
+  have hEs : E*Real.sqrt (x:ℝ)=1 := by
+    have h := Real.exp_log hS
+    rw [Real.log_sqrt hx0.le] at h
+    have he : E=(Real.exp (L/2))⁻¹ := by dsimp [E]; rw [show -L/2= -(L/2) by ring,Real.exp_neg]
+    rw [he,h,inv_mul_cancel₀ hS.ne']
+  have hXE : (x:ℝ)*E=Real.sqrt (x:ℝ) := by
+    calc
+      _ = (Real.sqrt (x:ℝ))^2*E := by rw [hSq]
+      _ = Real.sqrt (x:ℝ)*(E*Real.sqrt (x:ℝ)) := by ring
+      _ = _ := by rw [hEs,mul_one]
+  have hXE2 : (x:ℝ)*E^2=1 := by
+    calc
+      _ = ((x:ℝ)*E)*E := by ring
+      _ = _ := by rw [hXE,mul_comm,hEs]
+  have hExp2 : Real.exp (-2*L)=1/(x:ℝ)^2 := by
+    rw [show -2*L= -(L+L) by ring,Real.exp_neg,Real.exp_add]
+    dsimp [L]
+    rw [Real.exp_log hx0,← pow_two,one_div]
+  have hLog : Real.log ((q:ℝ)*(T+1))=Q+Real.log H := by
+    rw [hTH,Real.log_mul hq0.ne' hH.ne']
+  have hR := actual_integer_explicit_formula_budget χ (show 1<q by omega) hp hGRH hx hT
+  dsimp at hR
+  rw [hTH,hTd] at hR
+  have hN : W*ep29RawNormalized L Q =
+      (1.363*(x:ℝ)*L^2+12.294*(x:ℝ)*L+
+        12.624*Real.sqrt x*L+0.893*Real.sqrt x+L+1)/H+
+      2*Real.exp 1*x*L/(Real.pi*d)+
+      Real.exp 1*x*epNearBudget q T/(Real.pi*d*L)+
+      epFarBudget q T/(Real.pi*d*x*L)+
+      Real.sqrt x*((13/6)*(Real.log ((q:ℝ)*(T+1))+0.5))/d := by
+    unfold ep29RawNormalized epNearBudget epFarBudget
+    change W*(p/H*(1.363*L^3+12.294*L^2+12.624*E*L^2+0.893*E*L+
+      E^2*L*(L+1))+2*Real.exp 1/Real.pi*(p/d)*L^2+
+      Real.exp 1/Real.pi*(p/d)*(2*((13/12)*(Q+Real.log H+0.5))*
+        ((13/12)*(Q+Real.log H+0.5)+1)+1+6/d^2+3*Real.pi/(4*d))+
+      (p/d)*E*L*(13/6)*(Q+Real.log H+0.5)+
+      (p/d)*Real.exp (-2*L)/Real.pi*(3*Real.log (H/2)+Q+Real.log Real.pi+4.570+8/d))=_
+    rw [hExp2,hLog,hTd,hTH]
+    dsimp [W]
+    field_simp [hp0.ne',hL.ne',hH.ne',hd.ne',Real.pi_ne_zero,hx0.ne']
+    ring_nf
+    nlinarith [hXE,hXE2,hSq]
+
+  change ‖charPsiHalf χ x+_+_ - _‖ ≤ 0.8*Real.sqrt x*L+W*ep29RawNormalized L Q
+  rw [hcut,hN]
+  exact hR
+
+#print axioms ep29_raw_polynomial_upper
+#print axioms actual_integer_raw_scaled
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
