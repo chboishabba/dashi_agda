@@ -774,3 +774,18 @@ index/cosine fixtures (1,280 propagating, 717 TIR, 3 critical refusals),
 refusal. No native or kernel execution. Actual global geometry and
 basis rotation, wavelength-dependent calibrated index acquisition,
 absorption/roughness and multiple interactions remain P0.
+
+
+## Bounded Jones and coherent return seam — 2026-12-09
+
+Native specialist f8ef8ec5 adds ordered 2x2 Q40 Jones composition,
+phase-turn basis rotations, separate orthogonal detector coordinates,
+and a fixed strict-contracting coherent return operator. The existing
+RTXCoherentTransportExact owner now has JonesFrameExact rational
+rotation power and inverse-coordinate identities, the existing DielectricFluxIdentities already owns TIR normalization;
+and CoherentReturnExact.nextReturn on the original
+DiscreteWave/Linear carrier: partial + next = b + K(partial).
+The finite recurrence is not an infinite-series convergence proof.
+Physical frame geometry, norm/tail semantics for interval arithmetic,
+strict contraction acquisition, general scattering and local kernel
+acceptance remain open. No CI or kernel execution.

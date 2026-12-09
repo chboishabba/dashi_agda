@@ -851,3 +851,55 @@ module DielectricFluxIdentities where
     square (square a - square b) +q square (a *q b +q a *q b) ≡
       square (square a +q square b)
   totalInternalNumerators a b = solve-∀
+
+
+-- Exact polynomial seam of coherent Jones coordinate changes.
+-- The sine/cosine normalization and physical frame matching are separate
+-- from this rational identity; apply to real and imaginary components.
+module JonesFrameExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  rotationPower : ∀ (c s x y : ℚ) →
+    (c *q x - s *q y) *q (c *q x - s *q y) +q
+    (s *q x +q c *q y) *q (s *q x +q c *q y) ≡
+    (c *q c +q s *q s) *q (x *q x +q y *q y)
+  rotationPower c s x y = solve-∀
+
+  inverseFirst : ∀ (c s x y : ℚ) →
+    c *q (c *q x - s *q y) +q s *q (s *q x +q c *q y) ≡
+      (c *q c +q s *q s) *q x
+  inverseFirst c s x y = solve-∀
+
+  inverseSecond : ∀ (c s x y : ℚ) →
+    c *q (s *q x +q c *q y) - s *q (c *q x - s *q y) ≡
+      (c *q c +q s *q s) *q y
+  inverseSecond c s x y = solve-∀
+
+
+-- Exact finite return-series recurrence on the original coherent
+-- DiscreteWave and Linear owners. No new independent wave carrier.
+-- The analytic infinite tail needs a norm and strict contraction;
+-- this proof gives the literal finite algebraic residual.
+module CoherentReturnExact where
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+
+  term : Linear → Nat → DiscreteWave → DiscreteWave
+  term f zero b = b
+  term f (suc n) b = run f (term f n b)
+
+  partial : Linear → Nat → DiscreteWave → DiscreteWave
+  partial f zero b = b
+  partial f (suc n) b = waveAdd b (run f (partial f n b))
+
+  nextReturn : ∀ f n b →
+    waveAdd (partial f n b) (term f (suc n) b) ≡
+      waveAdd b (run f (partial f n b))
+  nextReturn f zero b = refl
+  nextReturn f (suc n) b =
+    trans (waveAssoc b (run f (partial f n b))
+                         (run f (term f (suc n) b)))
+      (trans (cong (waveAdd b)
+                (sym (preservesAdd f (partial f n b) (term f (suc n) b))))
+             (cong (λ x → waveAdd b (run f x)) (nextReturn f n b)))
