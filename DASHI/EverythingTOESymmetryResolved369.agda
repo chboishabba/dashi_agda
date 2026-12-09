@@ -384,6 +384,10 @@ import DASHI.Unified.TOEExistingNonPromotionReuseExact as ExistingBoundary
 import DASHI.Core.AuthorityNonPromotionCore as AuthorityOwner
 import DASHI.Unified.GRQuantumProofTerms as GRTypes
 import DASHI.Physics.Closure.FiniteRegionalSpectrum as UVSpectrum
+import DASHI.Trading.DashiTradeDreamOptionConeExact as DashiTradeDream
+import DASHI.Finance.DashiTradeFibreBridgeExact as DashiTradeFibre
+import DASHI.Law.SensibLawDashiTradeComparativeAdapterExact as DashiTradeLaw
+import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as AgdaFirstLegalRuntime
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -3582,3 +3586,53 @@ toeReviewedContractsClosedDoesNotMeanAdequate :
 toeReviewedContractsClosedDoesNotMeanAdequate =
   ContractsHop.ReviewedContractsRuntimeParityBoundary.frontierClosureMeansFormalConsumerAdequacyIsFalse
     ContractsHop.canonicalReviewedContractsRuntimeParityBoundary
+
+------------------------------------------------------------------------
+-- dashiTRADE and Agda-first legal governance convergence.
+------------------------------------------------------------------------
+
+toeDashiTradeZKPFrame : DashiTradeDream.DashiTradeZKPFrame
+toeDashiTradeZKPFrame = DashiTradeDream.canonicalDashiTradeZKPFrame
+
+toeDashiTradeDecisionInvariants : DashiTradeDream.DashiTradeDecisionInvariants
+toeDashiTradeDecisionInvariants =
+  DashiTradeDream.canonicalDashiTradeDecisionInvariants
+
+toeDashiTradeDecisionPostconditions : DashiTradeDream.DashiTradeDecisionPostconditions
+toeDashiTradeDecisionPostconditions =
+  DashiTradeDream.canonicalDashiTradeDecisionPostconditions
+
+toeDashiTradeFinanceAuthorityBoundary :
+  DashiTradeFibre.ResidualToTradeAuthorityBoundary
+toeDashiTradeFinanceAuthorityBoundary =
+  DashiTradeFibre.canonicalResidualToTradeAuthorityBoundary
+
+toeDashiTradeComparativeBoundary :
+  DashiTradeLaw.DashiTradeComparativeBoundary
+toeDashiTradeComparativeBoundary =
+  DashiTradeLaw.canonicalDashiTradeComparativeBoundary
+
+toeAgdaFirstLegalRuntimeContract :
+  AgdaFirstLegalRuntime.AgdaFirstLegalRuntimeContract
+toeAgdaFirstLegalRuntimeContract =
+  AgdaFirstLegalRuntime.canonicalAgdaFirstLegalRuntimeContract
+
+toeDashiTradeRuntimeConformanceCannotAutoPromote :
+  DashiTradeDream.RuntimeConformancePromotion → ⊥
+toeDashiTradeRuntimeConformanceCannotAutoPromote =
+  DashiTradeDream.runtimeConformanceCannotBePromotedWithoutReceipt
+
+toeDashiTradeJustificationDoesNotProveMarketCausation :
+  DashiTradeLaw.JustificationChainProvesMarketCausation → ⊥
+toeDashiTradeJustificationDoesNotProveMarketCausation =
+  DashiTradeLaw.justificationChainDoesNotProveMarketCausation
+
+toeDashiTradeProfitDoesNotProveGlobalTheory :
+  DashiTradeLaw.ProfitableTrajectoryProvesGlobalTheory → ⊥
+toeDashiTradeProfitDoesNotProveGlobalTheory =
+  DashiTradeLaw.profitableTrajectoryDoesNotProveGlobalTheory
+
+toeReferenceLegalRuntimeCannotOverrideAgda :
+  AgdaFirstLegalRuntime.ReferenceImplementationMayOverrideAgdaContract → ⊥
+toeReferenceLegalRuntimeCannotOverrideAgda =
+  AgdaFirstLegalRuntime.referenceImplementationDoesNotOverrideFormalContract

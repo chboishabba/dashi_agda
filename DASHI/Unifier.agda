@@ -369,6 +369,10 @@ import DASHI.Unified.TOEExistingNonPromotionReuseExact as ExistingBoundary
 import DASHI.Core.AuthorityNonPromotionCore as AuthorityOwner
 import DASHI.Unified.GRQuantumProofTerms as GRTypes
 import DASHI.Physics.Closure.FiniteRegionalSpectrum as UVSpectrum
+import DASHI.Trading.DashiTradeDreamOptionConeExact as DashiTradeDream
+import DASHI.Finance.DashiTradeFibreBridgeExact as DashiTradeFibre
+import DASHI.Law.SensibLawDashiTradeComparativeAdapterExact as DashiTradeLaw
+import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as AgdaFirstLegalRuntime
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -3839,3 +3843,29 @@ unifierReviewedContractsRuntimeCoverageNotFactorsThrough :
 unifierReviewedContractsRuntimeCoverageNotFactorsThrough =
   ContractsHop.ReviewedContractsRuntimeParityBoundary.runtimeCoverageIsFormalFactorsThroughProofIsFalse
     ContractsHop.canonicalReviewedContractsRuntimeParityBoundary
+
+------------------------------------------------------------------------
+-- Golden dashiTRADE/legal convergence.
+------------------------------------------------------------------------
+
+unifierDashiTradeZKPFrame : DashiTradeDream.DashiTradeZKPFrame
+unifierDashiTradeZKPFrame = DashiTradeDream.canonicalDashiTradeZKPFrame
+
+unifierDashiTradeDecisionInvariants : DashiTradeDream.DashiTradeDecisionInvariants
+unifierDashiTradeDecisionInvariants =
+  DashiTradeDream.canonicalDashiTradeDecisionInvariants
+
+unifierDashiTradeFinanceAuthorityBoundary :
+  DashiTradeFibre.ResidualToTradeAuthorityBoundary
+unifierDashiTradeFinanceAuthorityBoundary =
+  DashiTradeFibre.canonicalResidualToTradeAuthorityBoundary
+
+unifierDashiTradeComparativeBoundary :
+  DashiTradeLaw.DashiTradeComparativeBoundary
+unifierDashiTradeComparativeBoundary =
+  DashiTradeLaw.canonicalDashiTradeComparativeBoundary
+
+unifierAgdaFirstLegalRuntimeContract :
+  AgdaFirstLegalRuntime.AgdaFirstLegalRuntimeContract
+unifierAgdaFirstLegalRuntimeContract =
+  AgdaFirstLegalRuntime.canonicalAgdaFirstLegalRuntimeContract
