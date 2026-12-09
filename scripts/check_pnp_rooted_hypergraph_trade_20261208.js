@@ -477,6 +477,18 @@ function quotientCampaign(K,advanced=false,extended=false){
   rows.push({kind:"one-defect-star",k,n:a.n,result:r})
  }
  if(extended){
+  // Reuse actual §130 mixed-gauge interval fixtures and all their pins.
+  // Independent exhaustive counts, including empty intervals, no witness
+  // supplied to any acquisition arm.
+  for(let row of intervalCampaign(K).rows){
+   let {mode,k,t,n,A,S,exists}=row,a=fixture(k,130987+k*100+t,mode),pins={x:0n,A:BigInt(A),S:BigInt(S)},count=0,checks=0;
+   for(let y=0n;y<1n<<BigInt(n);y++){checks++;if((y&pins.A)===pins.A&&(y&pins.S)===y&&K.valid(a.F,y))count++}
+   ck(Boolean(count)===exists,"original interval oracle");
+   let z=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true,interval:pins});
+   ck((z.status==="WITNESS")===exists,"indexed interval outcome "+mode+" "+k+" "+t+" "+z.reason);
+   if(exists){let y=BigInt(z.witness);ck((y&pins.A)===pins.A&&(y&pins.S)===y&&BigInt(z.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(count),"indexed interval exact count")}
+   controls.push({kind:"indexed-interval",mode,k,t,n,A,S,count,checks,result:z})
+  }
   // Held-out sources: independent fixed seed, same density and ingress;
   // no tuning to a supplied endpoint. Keep all refusals.
   seed=1342026;
