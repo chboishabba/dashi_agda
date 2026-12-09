@@ -369,6 +369,7 @@ import DASHI.Unified.QwenputerBinaryTernaryTOEExact as QwenputerTOE
 import DASHI.Promotion.CrossDomainClaimPromotionBoundary as TechnicalSafety
 import DASHI.Interop.SLRSemanticWorldClosureExact as LegalSemanticClosure
 import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHFrontier
+import DASHI.Finance.SolarBatteryArbitrageFeasibilityExact as BatteryArbitrageTOE
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -3015,3 +3016,57 @@ toeEvidenceDoesNotCreateDigitalESDAdmission :
   SLREvidence.CanonicalEvidenceCreatesDigitalESDAdmission → ⊥
 toeEvidenceDoesNotCreateDigitalESDAdmission =
   SLREvidence.canonicalEvidenceDoesNotCreateDigitalESDAdmission
+------------------------------------------------------------------------
+-- Solar / battery / grid arbitrage feasibility boundary.
+------------------------------------------------------------------------
+
+toeBatteryArbitrageZKPFrame :
+  BatteryArbitrageTOE.BatteryArbitrageZKPFrame
+toeBatteryArbitrageZKPFrame =
+  BatteryArbitrageTOE.canonicalBatteryArbitrageZKPFrame
+
+toeBatteryGrossSpreadDoesNotCreateNetProfit :
+  BatteryArbitrageTOE.GrossSpreadCreatesNetProfit → ⊥
+toeBatteryGrossSpreadDoesNotCreateNetProfit =
+  BatteryArbitrageTOE.grossSpreadDoesNotCreateNetProfit
+
+toeBatteryLowHouseholdLoadDoesNotCapTradableThroughput :
+  BatteryArbitrageTOE.LowHouseholdLoadCapsTradableThroughput → ⊥
+toeBatteryLowHouseholdLoadDoesNotCapTradableThroughput =
+  BatteryArbitrageTOE.lowHouseholdLoadDoesNotCapTradableThroughput
+
+toeBatteryTariffSnapshotDoesNotCreateFutureTariff :
+  BatteryArbitrageTOE.TariffSnapshotCreatesFutureTariff → ⊥
+toeBatteryTariffSnapshotDoesNotCreateFutureTariff =
+  BatteryArbitrageTOE.tariffSnapshotDoesNotCreateFutureTariff
+
+toeBatterySmartMeterDoesNotCreateSavings :
+  BatteryArbitrageTOE.SmartMeterCreatesSavings → ⊥
+toeBatterySmartMeterDoesNotCreateSavings =
+  BatteryArbitrageTOE.smartMeterDoesNotCreateSavings
+
+toeBatterySeparateEVNMIDoesNotCreateApartmentTariffEligibility :
+  BatteryArbitrageTOE.SeparateEVNMICreatesApartmentTariffEligibility → ⊥
+toeBatterySeparateEVNMIDoesNotCreateApartmentTariffEligibility =
+  BatteryArbitrageTOE.separateEVNMIDoesNotCreateApartmentTariffEligibility
+
+toeBatteryCommonPropertySolarDoesNotCreateApartmentAccess :
+  BatteryArbitrageTOE.CommonPropertySolarCreatesApartmentAccess → ⊥
+toeBatteryCommonPropertySolarDoesNotCreateApartmentAccess =
+  BatteryArbitrageTOE.commonPropertySolarDoesNotCreateApartmentAccess
+
+toeBatteryExistingConduitDoesNotCreateElectricalCompatibility :
+  BatteryArbitrageTOE.ExistingConduitCreatesElectricalCompatibility → ⊥
+toeBatteryExistingConduitDoesNotCreateElectricalCompatibility =
+  BatteryArbitrageTOE.existingConduitDoesNotCreateElectricalCompatibility
+
+toeBatteryRetailerIncentiveDoesNotCreateGuaranteedPayback :
+  BatteryArbitrageTOE.RetailerIncentiveCreatesGuaranteedPayback → ⊥
+toeBatteryRetailerIncentiveDoesNotCreateGuaranteedPayback =
+  BatteryArbitrageTOE.retailerIncentiveDoesNotCreateGuaranteedPayback
+
+toeBatterySourceExampleDoesNotCreateUniversalOptimalBatterySize :
+  BatteryArbitrageTOE.SourceExampleCreatesUniversalOptimalBatterySize → ⊥
+toeBatterySourceExampleDoesNotCreateUniversalOptimalBatterySize =
+  BatteryArbitrageTOE.sourceExampleDoesNotCreateUniversalOptimalBatterySize
+
