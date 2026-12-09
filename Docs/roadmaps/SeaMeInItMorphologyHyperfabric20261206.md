@@ -1042,3 +1042,38 @@ PlantUML and full numerical limitations. Remaining real whole-body
 and hierarchical qualification, raw-image/calibration evidence,
 independent morphology/ROM/manufacture and kernel acceptance.
 No CI or SLR.
+
+
+## 2026-12-09 — retained operator edits and atomic capture generation
+
+Existing SeparatorGlueExact.SquareRootSchurExact now contains rational
+edited-equation residual and projected correction residual identities,
+including the old residual; FixedInteriorReuse transports a validity
+premise on equality of actual interior blocks. Source written, kernel
+not checked; no continuous QR or machine residual theorem.
+
+SMII RegionalSchur(previous=...) compares actual ordered local CSR
+interior matrices, recompiles changed blocks, reuses unchanged QR and
+rebuilds new separator slices. Solve the NEW projected residual
+P'(b'-A'_s s0) for separator correction and reopen with new RHS;
+local edit can affect remote coordinates. SchurCaptureResident
+stages a new snapshot with reference/free/ownership identity and
+rescaled separator, publishes only after original full capture gates,
+exact unchanged A/scale/RHS skips separator LSQR. Active constraints
+still full nonlinear solve; full assembly/binding/visibility and
+readback remain, no recursive hierarchy or sublinear global work.
+Positive ridge yields algorithmic initializer bound
+||D(u-u*)||<=||A^T(Au-b)||/(D ridge), not physical uncertainty,
+float evaluation not interval-certified.
+
+71 isolated tests passed (4 new); 100 revised operators vs cold
+and dense solutions, actual edited 144-vertex fixture reuses 15/16
+blocks, iterations 328 cold ->274 retained, unchanged replay 0.
+Warm/cold max vertex discrepancy 1.23e-10mm in synthetic geometry,
+nonzero far-edge correction, failed holdout/QR budget leaves resident
+unchanged. See SMII roadmap for source hashes, visualization,
+actual timing samples and scope. Remaining recursive separator/
+support-local acquisition, demand-certified correction, condensed
+active constraints, actual whole-body runtime, raw image/calibration,
+real personal morphology/ROM/manufacture, kernel/installed acceptance.
+No CI, SLR or physical promotion.
