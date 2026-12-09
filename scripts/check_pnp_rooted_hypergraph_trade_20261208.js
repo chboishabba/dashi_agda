@@ -1146,8 +1146,104 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    if(result!==null)save(sections,id,result);S.sectionPeak=Math.max(S.sectionPeak,sections.size);
    return result
   }
+  // §143: fixed original-carrier decomposition; every chart is against
+  // the entire active-source complement, never just the sibling.
+  // Donor trees use original variable IDs as leaves. No claimed width
+  // or cached label is trusted. Refusal and empty result use old receiver.
+  function globalSection(V){
+   Object.assign(S,{globalAttempts:0,globalCharts:0,globalWidth:0,globalPairs:0,globalEntries:0,globalPeak:0,globalCompleted:false,globalEmpty:false});
+   if(!V.length)return null;
+   const active=new Set(V);pay(V.length);
+   function build(order,l=0,r=order.length){
+    pay();if(r-l===1)return order[l];let m=Math.floor((l+r)/2);
+    return [build(order,l,m),build(order,m,r)]
+   }
+   function prepare(tree){
+    let seen=new Set();
+    function walk(t){
+     pay();
+     if(Number.isSafeInteger(t)){
+      if(!active.has(t)||seen.has(t))throw Error("global decomposition leaf");
+      seen.add(t);return {v:t,basis:[t]}
+     }
+     if(!Array.isArray(t)||t.length!==2)throw Error("global decomposition binary node");
+     const L=walk(t[0]),Q=walk(t[1]);
+     return {L,Q,basis:basis(L.basis.concat(Q.basis))}
+    }
+    const root=walk(tree);if(seen.size!==V.length)throw Error("global decomposition missing leaf");return root
+   }
+   function admit(node,out){
+    // Bottom-up inside bases and top-down outside bases: span is
+    // preserved, including rank-deficient original duplicate columns.
+    const h=openChart(prepareChart(node.basis,out),R);S.globalCharts++;
+    S.globalWidth=Math.max(S.globalWidth,h.d);
+    if(h.d>width)return false;
+    node.chart=h;
+    if(node.v!==undefined)return true;
+    return admit(node.L,basis(out.concat(node.Q.basis)))&&admit(node.Q,basis(out.concat(node.L.basis)))
+   }
+   function labels(h){
+    const out=new Set();
+    if(h.empty)return out;
+    function visit(i,s){
+     pay(w);
+     if(i===h.d){S.labels++;if(!s[1]&&!(s[0]&~R)){out.add(s[0]);S.booleanLabels++}return}
+     for(let j=0,t=s;j<3;j++,t=add(t,h.dirs[i]))visit(i+1,t)
+    }
+    visit(0,h.base);return out
+   }
+   function run(node){
+    let allowed=labels(node.chart),T=new Map();
+    if(!allowed.size)return T;
+    function put(s,count,x){
+     pay(w+1+Math.ceil(count.toString(2).length/32));
+     if(!allowed.has(s))return;
+     let old=T.get(s);
+     if(old){if(!opts.coverFirst){pay(1+Math.ceil((old.count.toString(2).length+count.toString(2).length)/32));old.count+=count}}
+     else T.set(s,{count:opts.coverFirst?1n:count,x})
+    }
+    if(node.v!==undefined){put(0n,1n,0n);put(vr[node.v],1n,vb[node.v])}
+    else{
+     let L=run(node.L),Q=run(node.Q);
+     // Exact integer guard: no shared selected row. F3 consistency
+     // alone would not justify this Boolean section multiplication.
+     for(let [s,l] of L)for(let [t,q] of Q){
+      pay(w);S.globalPairs++;
+      if((s&t)||!allowed.has(s|t))continue;
+      pay(1+Math.ceil((l.count.toString(2).length+q.count.toString(2).length)/32)**2);
+      put(s|t,l.count*q.count,l.x|q.x);S.joined++
+     }
+    }
+    S.globalEntries+=T.size;S.globalPeak=Math.max(S.globalPeak,T.size);
+    return T
+   }
+   const supplied=opts.coverF3GlobalTree;
+   let orders=[];
+   if(supplied===undefined){
+    // Qualified deterministic fallback, NOT the Choi-Korhonen-Oum
+    // fixed-parameter discovery algorithm. Supplied trees use same check.
+    let sorted=V.slice();pay(V.length);sorted.sort((u,v)=>{pay();return rowList[u][0]-rowList[v][0]||u-v});
+    orders=[build(sorted),build(V)];
+   }else orders=[supplied];
+   for(let tree of orders){
+    S.globalAttempts++;
+    let node;try{node=prepare(tree)}catch(e){if(e instanceof K.Refusal||e instanceof RangeError)throw e;S.globalReason=e.message;return null}
+    if(!admit(node,[])){S.rankRefusals++;continue}
+    let result=run(node).get(R);
+    S.globalCompleted=true;S.globalEmpty=!result;
+    return result??null
+   }
+   S.globalReason="candidate width";return null
+  }
   try{
    let V=[];for(let t=A;t;){pay(w);let e=t&-t;t^=e;V.push(vId.get(e))}
+   if(opts.coverF3Global){
+    const result=globalSection(V);
+    if(!result?.count)return null;
+    let covered=0n;for(let v of V){pay(w);if(result.x&vb[v]){if(covered&vr[v])throw Error("global witness overlap");covered|=vr[v]}}
+    if(covered!==R||(result.x&~A))throw Error("global original cover");
+    return result
+   }
    if(recursive){
     let result=section(V,R,0);
     if(!result?.count)return null;
