@@ -57,4 +57,25 @@ for _ in range(20):
     ck(all(fa[w]==zero for w in X if w[2]!=0))
     for w in X:
         ck(ft(AB,w,X)==sm(mul(fa[t],fb[tuple((wi-ti)%3 for wi,ti in zip(w,t))]) for t in X))
+# Literal 24-edge root-star incidence, four antipodal vertex pairs.
+verts=list(range(8)); edges=[(i,j) for i in verts for j in verts if i<j and i//2!=j//2]
+D=s.zeros(len(edges),8)
+for e,(i,j) in enumerate(edges):D[e,i]=1;D[e,j]=-1
+L=D.T*D
+J=s.ones(8)/8
+W=s.zeros(8)
+for i in range(4):
+    W[2*i,2*i]=W[2*i+1,2*i+1]=s.Rational(1,2)
+    W[2*i,2*i+1]=W[2*i+1,2*i]=-s.Rational(1,2)
+Linv=W/6+(s.eye(8)-J-W)/8
+ck(L*Linv==s.eye(8)-J)
+P=s.eye(24)-D*Linv*D.T
+ck(P*P==P);ck(P*D==s.zeros(24,8));ck(s.trace(P)==17)
+for e,(i,j) in enumerate(edges):
+    ck(P[e,e]==s.Rational(17,24))
+    for f,(k,l) in enumerate(edges):
+        if e==f or len({i,j}&{k,l})!=1:continue
+        a=next(iter({i,j}&{k,l}));b=next(iter({i,j}-{a}));c=next(iter({k,l}-{a}))
+        sign=(1 if a==i else -1)*(1 if a==k else -1)
+        ck(-sign*P[e,f]==(s.Rational(1,8) if b//2==c//2 else s.Rational(7,48)))
 print(f'{checks} exact rational/symbolic/cyclotomic assertions PASS')
