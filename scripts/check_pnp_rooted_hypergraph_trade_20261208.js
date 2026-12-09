@@ -2333,7 +2333,7 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    const opt=run(a,{...cfg,coverF3GlobalLabelAudit:true,coverF3GlobalNegative:true,coverSnapshot:true},true),
     ternary=run(a,{...cfg,coverF3GlobalTernaryLabels:true,coverF3GlobalPairJoin:true},true),
     rank=run(a,{...cfg,coverF3GlobalRankChart:true},true),
-    first=run(a,{...cfg,coverFirst:true},true);
+    first=run(a,{...cfg,coverFirst:true,coverF3GlobalEarlyCut:true},true);
    for(let z of [opt,ternary,rank,first])ck((z.status==="WITNESS")===(count>0),"global truth "+name);
    if(count)for(let z of [opt,ternary,rank])ck(Number(z.count)===count,"global count "+name);
    if(opt.globalZeroReplay)ck(!count&&opt.snapshot?.exhaustion&&opt.globalZeroReplay>=2&&opt.globalZeroTamper&&!opt.nodes,"global zero receipt "+name);
@@ -2366,6 +2366,11 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    ck(opt.status==="WITNESS"&&opt.count==="2","global donor tree fallback");
    ck(name==="valid"?opt.f3Algebraic.globalCompleted:!opt.f3Algebraic.globalCompleted&&opt.f3Algebraic.globalReason,"global donor tree authority");
    controls.push({name:"global-tree-"+name,count:2,opt})
+  }
+  for(let [name,extra] of [["work",{coverF3Algebraic:1}],["width",{coverF3AlgebraicWidth:0}]]){
+   const a=liftRows(4,[[1,2],[2,3],[3,4],[4,1]]),opt=run(a,{...cfg,...extra,coverF3GlobalNegative:true},true);
+   ck(opt.status==="WITNESS"&&opt.count==="2"&&!opt.f3Algebraic.globalCompleted&&!opt.globalZeroReplay,"global transactional refusal");
+   controls.push({name:"global-refusal-"+name,count:2,opt})
   }
  }else if(search==='f3-recursive'){
   const cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3};
