@@ -40,3 +40,5 @@ C2: portable original-source proof, actual fixed-code native refinement and comm
 H1: universal calibrated original-machine failure, not restricted Tseitin/branching-program bounds.
 H2: native conditional composition, D=1440 max(1,p)^2 unchanged.
 S1: universal successful-bound existence.
+
+Continuation: [§140 original F3 boundary and retained local fibre](PNPF3SharedBoundaryFibre20261209.md).
