@@ -922,6 +922,8 @@ navierStokesHistoricalExternalCommutatorRouteDoesNotPromoteClay =
 ------------------------------------------------------------------------
 -- Legacy R736 compatibility surface.
 -- R736 remains theorem-bearing provenance.  It is not the current B max-cut.
+-- Current periodic-B shared weighted wall from R736.
+-- Proof ownership remains in R736 through the canonical NS Clay facade.
 ------------------------------------------------------------------------
 
 navierStokesSharedWeightedExactlyTwoLeaves : Bool

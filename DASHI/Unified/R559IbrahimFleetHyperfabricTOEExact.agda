@@ -73,6 +73,7 @@ import DASHI.Unified.BalabanRGTOERegression as Balaban
 import DASHI.Biology.EqualCardinalityStructureBoundaryExact as EqualCardinality
 import DASHI.Physics.YangMills.BalabanClayGate4CurrentFrontierReceipt as Gate4Current
 import DASHI.Physics.YangMills.CompactLieProofLevel as Proof
+import DASHI.Core.RelationalTrialecticDisambiguationExact as IdentityFirewall
 
 ------------------------------------------------------------------------
 -- Exact existing owners.
@@ -432,6 +433,20 @@ historicalGate4CountSelectedAsFleetTargetIsFalse :
   historicalGate4CountSelectedAsFleetTarget ≡ false
 historicalGate4CountSelectedAsFleetTargetIsFalse = refl
 
+ymGate4FormalGaps : Nat
+ymGate4FormalGaps =
+  YM.gate4UnresolvedObligationCount
+
+ymGate4FormalGapsAre58 : ymGate4FormalGaps ≡ 58
+ymGate4FormalGapsAre58 =
+  YM.gate4UnresolvedObligationCountIs58
+
+ymGate4PaidReductionLevel =
+  YM.gate4PaidReductionLedgerLevel
+
+ymGate4InhabitantsLevel =
+  YM.gate4CutsetInhabitantsLevel
+
 fleetEigenPriorityDoesNotCreateProof :
   Fleet.eigenvalueMagnitudeCreatesProofAuthority fleetFormalGapTargetReceipt ≡ false
   Fleet.eigenvalueMagnitudeCreatesProofAuthority fleetFormalGapTargetReceipt
@@ -461,6 +476,25 @@ fleetContradictionGapsStaySeparate =
   ≡ true
 fleetContradictionGapsStaySeparate =
   Fleet.fleetContradictionGapsRemainSeparate
+
+
+Fleet58EqualsYMGate4SameObject : Set
+Fleet58EqualsYMGate4SameObject =
+  IdentityFirewall.SharedCardinalityCreatesIdentity
+
+fleet58CardinalityDoesNotProveYMGate4Identity :
+  Fleet58EqualsYMGate4SameObject → ⊥
+fleet58CardinalityDoesNotProveYMGate4Identity =
+  IdentityFirewall.sharedCardinalityDoesNotCreateIdentity
+
+Fleet58Gate458SameIdentityFromCount : Set
+Fleet58Gate458SameIdentityFromCount =
+  Fleet58EqualsYMGate4SameObject
+
+fleet58AndGate458CardinalityDoesNotCreateSameGapIdentity :
+  Fleet58Gate458SameIdentityFromCount → ⊥
+fleet58AndGate458CardinalityDoesNotCreateSameGapIdentity =
+  fleet58CardinalityDoesNotProveYMGate4Identity
 
 
 Fleet58EqualsYMGate4SameObject : Set
