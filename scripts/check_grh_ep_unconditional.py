@@ -26,9 +26,15 @@ TERMINAL = 'GRHEPAlpogeUnconditionalExact'
 NAMES = ('actual_zero_line', 'actual_principal_source', 'unconditional_ep1',
          'unconditional_ep3', 'unconditional_least_prime_margin',
          'actual_interval_source', 'actual_li_increment',
-         'unconditional_interval_count', 'unconditional_interval_witness')
+         'unconditional_interval_count', 'unconditional_interval_witness',
+         'actual_level_zero_line', 'unconditional_enclosed_interval_count')
 PREFIX = 'Dashi.GRHEPAlpogeUnconditionalExact.'
 AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+ARITH_PREFIX = 'Dashi.GRHEPIntervalAcquisitionExact.'
+ARITH_NAMES = ('root_caps', 'epError_le_endpointUpper', 'rectangle_projected_lower',
+               'logOdd_enclosure', 'dyadic_log_enclosure', 'totient_coarse_caps',
+               'totient_exact_census')
+EXPECTED = {PREFIX+n for n in NAMES} | {ARITH_PREFIX+n for n in ARITH_NAMES}
 
 
 def git(root, *args):
@@ -53,6 +59,15 @@ def check_project(root):
     require([p['rev'] for p in manifest['packages'] if p['name'] == 'mathlib'] == [MATHLIB],
             f'wrong Mathlib pin: {root}')
     return manifest
+
+
+def shared_package_pins(manifests):
+    core = {p['name']:p['rev'] for p in manifests[0]['packages']}
+    for manifest in manifests[1:]:
+        other = {p['name']:p['rev'] for p in manifest['packages']}
+        require(all(other.get(name)==rev for name,rev in core.items()),
+                'shared package revision mismatch')
+    return core
 
 
 def imports(source):
@@ -106,21 +121,21 @@ def audit(log):
     found = {}
     for match in re.finditer(r"(?:^|\n)[^\n]*?'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log):
         name, deps = match.groups()
-        if name not in {PREFIX+n for n in NAMES}:
+        if name not in EXPECTED:
             continue
         require(name not in found, 'duplicate axiom receipt: '+name)
         values = set(x.strip() for x in (deps or '').split(',') if x.strip())
         require(values <= AXIOMS, 'unexpected axioms: '+name+' '+str(values-AXIOMS))
         found[name] = sorted(values)
-    require(set(found) == {PREFIX+n for n in NAMES}, 'missing terminal axiom receipts')
+    require(set(found) == EXPECTED, 'missing terminal axiom receipts')
     return found
 
 
 def self_test():
     import tempfile
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
-    good = '\n'.join(f"'{PREFIX+n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in NAMES)
-    assert len(audit(good)) == 9
+    good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
+    assert len(audit(good)) == 18
     for bad in (good.replace('propext', 'sorryAx', 1), good.split('\n',1)[1], good+'\n'+good):
         try: audit(bad)
         except ValueError: pass
@@ -138,7 +153,13 @@ def self_test():
         try: graph([a],'A',lambda n:False)
         except ValueError: pass
         else: raise AssertionError('accepted cycle')
-    print('PASS: comment/import parsing, nine axiom receipts, three receipt refusals, graph order and three graph refusals')
+    core = {'packages':[{'name':'mathlib','rev':MATHLIB}]}
+    assert shared_package_pins([core,core]) == {'mathlib':MATHLIB}
+    try: shared_package_pins([core,{'packages':[{'name':'mathlib','rev':'wrong'}]}])
+    except ValueError: pass
+    else: raise AssertionError('accepted mismatched package pin')
+    print('PASS: shared package pins and mismatch refusal')
+    print('PASS: comment/import parsing, eighteen axiom receipts, three receipt refusals, graph order and three graph refusals')
 
 
 def main():
@@ -164,6 +185,8 @@ def main():
     verify_checkout(ep,args.ep_revision)
     compact = paths['compact']/'grh-compact'
     manifests = [check_project(x) for x in (compact,paths['schoenfeld'],paths['pnt'])]
+    shared = shared_package_pins(manifests)
+    print('shared package pins:',len(shared))
     roots = [ep/'Docs/support/reference', paths['zeta']/'Imported/reference/zeta23', paths['schoenfeld'], paths['pnt']]
     # Use the full same-revision PNT source, rejecting any conflicting
     # duplicate module in the Schoenfeld subset rather than shadowing it.
