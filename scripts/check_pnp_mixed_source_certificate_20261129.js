@@ -1368,7 +1368,7 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=fals
  ck(Number.isSafeInteger(publicationWindow)&&publicationWindow>=0&&publicationWindow<=2048,"publication window");
  const journal=[],published=new Map(),chunks=new Map(),groups=new Map();
  ck(Number.isSafeInteger(frontierLimit)&&frontierLimit>=0,"frontier limit");
- if(frontierLimit)Object.assign(stats,{coreEvictions:0,coreSlotReuse:0});
+ if(frontierLimit)Object.assign(stats,{coreEvictions:0});
  if(grouped)Object.assign(stats,{coreGroupQueries:0,coreGroupVisits:0,coreGroupTests:0});
  if(sparse)Object.assign(stats,{coreSparseQueries:0,coreSparseWords:0});
  if(publicationWindow){B.pay(1+publicationWindow);Object.assign(stats,{corePublicationQueries:0,corePublicationTests:0,corePublicationRetired:0,corePublicationOverflow:0})}
