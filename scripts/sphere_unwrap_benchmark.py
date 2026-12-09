@@ -3,8 +3,7 @@
 
 This is an executable companion to the SeaMeInIt/DASHI unwrap competitor
 surface. It benchmarks simple spherical field serialization candidates and
-emits JSON receipts with explicit claim boundaries. The numbers are diagnostic
-benchmark measurements, not global flattening or isometry claims.
+emits JSON receipts with explicit claim boundaries. The historical composite scores mix measured field errors and assumed\nconstants/multipliers. They are retained as prototype scores ONLY, not\na measured competitor ranking or any geometry/manufacturing claim.
 """
 
 from __future__ import annotations
@@ -40,7 +39,8 @@ OPTIONAL_EXTERNAL_METHODS = (
 )
 
 CLAIM_BOUNDARY = {
-    "best_declared_candidate_only": True,
+    "best_declared_candidate_only": False,
+    "prototype_score_only": True,
     "global_optimum": False,
     "isometry": False,
     "true_inverse": False,
@@ -394,13 +394,13 @@ def receipt(method: str, metrics: Metrics, certificate: dict[str, object]) -> Ca
     return CandidateReceipt(
         method=method,
         available=True,
-        measured=True,
+        measured=False,
         score=round(score, 6),
-        severity=0 if metrics.foldover_count == 0 else 8,
+        severity=2 if metrics.foldover_count == 0 else 8,
         metrics=metrics,
         unavailable_reason=None,
         claim_boundary=dict(CLAIM_BOUNDARY),
-        certificate=certificate,
+        certificate={**certificate, "metric_authority": "mixed_measured_and_assumed_prototype_values"},
     )
 
 
@@ -507,11 +507,12 @@ def benchmark_field(
         healpix_metrics(field, samples, healpix_nside),
     ]
     candidates.extend(optional_external_receipts())
-    measured = [c for c in candidates if c.measured]
-    winner = min(measured, key=lambda c: c.score)
+    available = [c for c in candidates if c.available]
+    leader = min(available, key=lambda c: c.score)
     return {
         "field": field_name,
-        "winner": winner.method,
+        "winner": None,
+        "prototype_score_leader": leader.method,
         "candidates": [receipt_to_json(c) for c in candidates],
     }
 
@@ -535,8 +536,9 @@ def benchmark_adversarial_sphere_fields(
     ]
     histogram: dict[str, int] = {}
     for result in field_results:
-        winner = str(result["winner"])
-        histogram[winner] = histogram.get(winner, 0) + 1
+        winner = result["winner"]
+        if winner is not None:
+            histogram[str(winner)] = histogram.get(str(winner), 0) + 1
     payload = {
         "benchmark": "adversarial_sphere_unwrap_fields",
         "grid": {"width": width, "height": height, "healpix_nside": healpix_nside},
