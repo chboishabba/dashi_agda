@@ -43,3 +43,20 @@ fourthCentralMoment = Ring.solve-∀
 
 horizontalLikelihoodResponseLevel : ProofLevel
 horizontalLikelihoodResponseLevel = conditional
+
+-- Annealed normalization: the two-state weighted connected numerator is
+-- exactly the signed product of differences, without a likelihood ratio.
+-- Weights and normalization are supplied by the original conditional law.
+annealedTwoStateConnected : ∀ p q f g x y →
+  (p + q) * (p * f * x + q * g * y)
+    - (p * f + q * g) * (p * x + q * y)
+  ≡ p * q * (f - g) * (x - y)
+annealedTwoStateConnected = Ring.solve-∀
+
+-- Three original copies: the connected C3 phase sum is the three pair
+-- differences after clearing denominators. No positivity or gap inference.
+threeCopyConnectedNumerator : ∀ f g h x y z →
+  (1ℚ + 1ℚ + 1ℚ) * (f * x + g * y + h * z)
+    - (f + g + h) * (x + y + z)
+  ≡ (f - g) * (x - y) + (f - h) * (x - z) + (g - h) * (y - z)
+threeCopyConnectedNumerator = Ring.solve-∀
