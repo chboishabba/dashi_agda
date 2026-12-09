@@ -1,0 +1,1813 @@
+{
+  "source": "820c230bc729a892d69abdd79eb7018f41dba361",
+  "visual": [
+    {
+      "p": 2,
+      "total_j": 1,
+      "rational_j": 1,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "total_j": 1,
+      "rational_j": 1,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 5,
+      "total_j": 1,
+      "rational_j": 1,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 7,
+      "total_j": 1,
+      "rational_j": 1,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            6,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            6,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 11,
+      "total_j": 2,
+      "rational_j": 2,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            1,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 13,
+      "total_j": 1,
+      "rational_j": 1,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            5,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 17,
+      "total_j": 2,
+      "rational_j": 2,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            8,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 19,
+      "total_j": 2,
+      "rational_j": 2,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            7,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            7,
+            0
+          ]
+        },
+        {
+          "j": [
+            18,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            18,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 23,
+      "total_j": 3,
+      "rational_j": 3,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            3,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            3,
+            0
+          ]
+        },
+        {
+          "j": [
+            19,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            19,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 29,
+      "total_j": 3,
+      "rational_j": 3,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            2,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            2,
+            0
+          ]
+        },
+        {
+          "j": [
+            25,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 31,
+      "total_j": 3,
+      "rational_j": 3,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            2,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            2,
+            0
+          ]
+        },
+        {
+          "j": [
+            4,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            4,
+            0
+          ]
+        },
+        {
+          "j": [
+            23,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            23,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 37,
+      "total_j": 3,
+      "rational_j": 1,
+      "nonrational_j": 2,
+      "property_pass": false,
+      "invariants": [
+        {
+          "j": [
+            3,
+            10
+          ],
+          "base_field": false,
+          "frobenius": [
+            3,
+            27
+          ]
+        },
+        {
+          "j": [
+            3,
+            27
+          ],
+          "base_field": false,
+          "frobenius": [
+            3,
+            10
+          ]
+        },
+        {
+          "j": [
+            8,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 41,
+      "total_j": 4,
+      "rational_j": 4,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            3,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            3,
+            0
+          ]
+        },
+        {
+          "j": [
+            28,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            28,
+            0
+          ]
+        },
+        {
+          "j": [
+            32,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            32,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 43,
+      "total_j": 4,
+      "rational_j": 2,
+      "nonrational_j": 2,
+      "property_pass": false,
+      "invariants": [
+        {
+          "j": [
+            8,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            8,
+            0
+          ]
+        },
+        {
+          "j": [
+            12,
+            8
+          ],
+          "base_field": false,
+          "frobenius": [
+            12,
+            35
+          ]
+        },
+        {
+          "j": [
+            12,
+            35
+          ],
+          "base_field": false,
+          "frobenius": [
+            12,
+            8
+          ]
+        },
+        {
+          "j": [
+            41,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            41,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 47,
+      "total_j": 5,
+      "rational_j": 5,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            9,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            9,
+            0
+          ]
+        },
+        {
+          "j": [
+            10,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            10,
+            0
+          ]
+        },
+        {
+          "j": [
+            36,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            36,
+            0
+          ]
+        },
+        {
+          "j": [
+            44,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            44,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 53,
+      "total_j": 5,
+      "rational_j": 3,
+      "nonrational_j": 2,
+      "property_pass": false,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            28,
+            9
+          ],
+          "base_field": false,
+          "frobenius": [
+            28,
+            44
+          ]
+        },
+        {
+          "j": [
+            28,
+            44
+          ],
+          "base_field": false,
+          "frobenius": [
+            28,
+            9
+          ]
+        },
+        {
+          "j": [
+            46,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            46,
+            0
+          ]
+        },
+        {
+          "j": [
+            50,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            50,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 59,
+      "total_j": 6,
+      "rational_j": 6,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            15,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            15,
+            0
+          ]
+        },
+        {
+          "j": [
+            17,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            17,
+            0
+          ]
+        },
+        {
+          "j": [
+            28,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            28,
+            0
+          ]
+        },
+        {
+          "j": [
+            47,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            47,
+            0
+          ]
+        },
+        {
+          "j": [
+            48,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            48,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 61,
+      "total_j": 5,
+      "rational_j": 3,
+      "nonrational_j": 2,
+      "property_pass": false,
+      "invariants": [
+        {
+          "j": [
+            9,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            9,
+            0
+          ]
+        },
+        {
+          "j": [
+            41,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            41,
+            0
+          ]
+        },
+        {
+          "j": [
+            42,
+            4
+          ],
+          "base_field": false,
+          "frobenius": [
+            42,
+            57
+          ]
+        },
+        {
+          "j": [
+            42,
+            57
+          ],
+          "base_field": false,
+          "frobenius": [
+            42,
+            4
+          ]
+        },
+        {
+          "j": [
+            50,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            50,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 67,
+      "total_j": 6,
+      "rational_j": 2,
+      "nonrational_j": 4,
+      "property_pass": false,
+      "invariants": [
+        {
+          "j": [
+            45,
+            30
+          ],
+          "base_field": false,
+          "frobenius": [
+            45,
+            37
+          ]
+        },
+        {
+          "j": [
+            45,
+            37
+          ],
+          "base_field": false,
+          "frobenius": [
+            45,
+            30
+          ]
+        },
+        {
+          "j": [
+            53,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            53,
+            0
+          ]
+        },
+        {
+          "j": [
+            63,
+            32
+          ],
+          "base_field": false,
+          "frobenius": [
+            63,
+            35
+          ]
+        },
+        {
+          "j": [
+            63,
+            35
+          ],
+          "base_field": false,
+          "frobenius": [
+            63,
+            32
+          ]
+        },
+        {
+          "j": [
+            66,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            66,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "p": 71,
+      "total_j": 7,
+      "rational_j": 7,
+      "nonrational_j": 0,
+      "property_pass": true,
+      "invariants": [
+        {
+          "j": [
+            0,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            0,
+            0
+          ]
+        },
+        {
+          "j": [
+            17,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            17,
+            0
+          ]
+        },
+        {
+          "j": [
+            24,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            24,
+            0
+          ]
+        },
+        {
+          "j": [
+            40,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            40,
+            0
+          ]
+        },
+        {
+          "j": [
+            41,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            41,
+            0
+          ]
+        },
+        {
+          "j": [
+            48,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            48,
+            0
+          ]
+        },
+        {
+          "j": [
+            66,
+            0
+          ],
+          "base_field": true,
+          "frobenius": [
+            66,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "qualia": {
+    "circle_a": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        22
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        5,
+        17
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        23
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        27
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        14,
+        26
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        17,
+        26
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        20,
+        21
+      ],
+      [
+        21,
+        11
+      ],
+      [
+        21,
+        20
+      ],
+      [
+        22,
+        4
+      ],
+      [
+        22,
+        27
+      ],
+      [
+        23,
+        8
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        26,
+        14
+      ],
+      [
+        26,
+        17
+      ],
+      [
+        27,
+        9
+      ],
+      [
+        27,
+        22
+      ],
+      [
+        29,
+        0
+      ]
+    ],
+    "circle_b": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        29
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        17
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        23
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        27
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        13,
+        21
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        16,
+        26
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        19,
+        26
+      ],
+      [
+        22,
+        10
+      ],
+      [
+        22,
+        21
+      ],
+      [
+        23,
+        11
+      ],
+      [
+        23,
+        20
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        24,
+        27
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        25,
+        23
+      ],
+      [
+        28,
+        14
+      ],
+      [
+        28,
+        17
+      ],
+      [
+        29,
+        9
+      ],
+      [
+        29,
+        22
+      ]
+    ],
+    "fibers": [
+      [
+        "O",
+        "(1, 0)",
+        "O"
+      ],
+      [
+        "(11, 7)",
+        "(26, 29)",
+        "(5, 5)"
+      ],
+      [
+        "(11, 24)",
+        "(26, 2)",
+        "(5, 26)"
+      ],
+      [
+        "(14, 23)",
+        "(25, 10)",
+        "(7, 2)"
+      ],
+      [
+        "(14, 8)",
+        "(25, 21)",
+        "(7, 29)"
+      ],
+      [
+        "(13, 18)",
+        "(27, 23)",
+        "(8, 10)"
+      ],
+      [
+        "(13, 13)",
+        "(27, 8)",
+        "(8, 21)"
+      ],
+      [
+        "(16, 22)",
+        "(28, 10)",
+        "(12, 1)"
+      ],
+      [
+        "(16, 9)",
+        "(28, 21)",
+        "(12, 30)"
+      ],
+      [
+        "(24, 6)",
+        "(24, 25)",
+        "(16, 0)"
+      ],
+      [
+        "(9, 10)",
+        "(9, 21)",
+        "(17, 0)"
+      ],
+      [
+        "(21, 8)",
+        "(29, 26)",
+        "(18, 3)"
+      ],
+      [
+        "(21, 23)",
+        "(29, 5)",
+        "(18, 28)"
+      ],
+      [
+        "(8, 15)",
+        "(19, 19)",
+        "(26, 3)"
+      ],
+      [
+        "(8, 16)",
+        "(19, 12)",
+        "(26, 28)"
+      ],
+      [
+        "(0, 0)",
+        "(30, 0)",
+        "(29, 0)"
+      ]
+    ]
+  },
+  "graph": [
+    {
+      "p": 2,
+      "nodes": [
+        [
+          8,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "nodes": [
+        [
+          8,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "p": 5,
+      "nodes": [
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "p": 7,
+      "nodes": [
+        [
+          6,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "p": 11,
+      "nodes": [
+        [
+          6,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "p": 13,
+      "nodes": [
+        [
+          0,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "p": 17,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "p": 19,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          6,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 23,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          6,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 29,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 31,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          6,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 37,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 41,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 47,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          6,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 59,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          3,
+          false
+        ],
+        [
+          6,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          5,
+          3
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          4,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 71,
+      "nodes": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          3,
+          false
+        ],
+        [
+          4,
+          false
+        ],
+        [
+          6,
+          false
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          5,
+          2
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          6,
+          3
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          5,
+          5,
+          1
+        ]
+      ]
+    }
+  ]
+}
