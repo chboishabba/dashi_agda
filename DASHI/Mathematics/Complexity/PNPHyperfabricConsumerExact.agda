@@ -385,3 +385,80 @@ module SuffixDiscriminator (Prefix Suffix Surface : Set)
     ∀ s t r → (accept s r ≡ accept t r → ⊥) →
     encode s ≡ encode t → ⊥
   cannotMerge encode sound s t r ne eq = ne (sound s t eq r)
+
+
+-- §135: retain the actual source obstruction rather than a dead cut ID.
+-- A selected core is impossible under the original valid assignment
+-- consumer, independently of any variable order or residual encoding.
+module SelectedCore (Var Assignment : Set)
+  (Valid : Assignment → Set)
+  (Selected : Assignment → Var → Set) where
+
+  Contains : (Var → Set) → Assignment → Set
+  Contains C x = ∀ v → C v → Selected x v
+
+  Dead : (Var → Set) → Set
+  Dead C = ∀ x → Valid x → Contains C x → ⊥
+
+  transportDead : ∀ {C P : Var → Set} →
+    Dead C → (∀ v → C v → P v) → Dead P
+  transportDead dead includes x ok p =
+    dead x ok (λ v c → p v (includes v c))
+
+  Extend : (Var → Set) → Var → Var → Set
+  Extend C t v = C v ⊎ (v ≡ t)
+
+  extendContains : ∀ {C : Var → Set} {x t} →
+    Contains C x → Selected x t → Contains (Extend C t) x
+  extendContains p hit v (inj₁ c) = p v c
+  extendContains p hit v (inj₂ refl) = hit
+
+  -- All original row alternatives, not only the surviving candidates,
+  -- must be represented. A source row supplies an actual selected t.
+  rowExhaust : ∀ {C Row : Var → Set} →
+    (∀ x → Valid x → Σ Var (λ t → Row t × Selected x t)) →
+    (∀ t → Row t → Dead (Extend C t)) →
+    Dead C
+  rowExhaust choose reject x ok p with choose x ok
+  ... | t , (member , hit) =
+    reject t member x ok (extendContains p hit)
+
+  blockedAlternative : ∀ {C : Var → Set} (u t : Var) →
+    C u →
+    (∀ x → Valid x → Selected x u → Selected x t → ⊥) →
+    Dead (Extend C t)
+  blockedAlternative u t inCore conflict x ok p =
+    conflict x ok (p u (inj₁ inCore)) (p t (inj₂ refl))
+
+  -- A child proof independent of the newly selected t can be returned
+  -- directly to the ancestor that already contains its core.
+  ancestorBackjump : ∀ {C P : Var → Set} →
+    Dead C → (∀ v → C v → P v) → Dead P
+  ancestorBackjump = transportDead
+
+  -- This is the suffix-consumer zero-language transport. Prefix
+  -- realization is required; merely sharing a coarse code is not enough.
+  module Residual (Prefix Suffix : Set)
+    (realize : Prefix → Suffix → Assignment)
+    (accept : Prefix → Suffix → Set)
+    (sound : ∀ s r → accept s r → Valid (realize s r)) where
+
+    zeroLanguage : ∀ {C : Var → Set} (s : Prefix) →
+      Dead C →
+      (∀ r → Contains C (realize s r)) →
+      ∀ r → accept s r → ⊥
+    zeroLanguage s dead retained r ok =
+      dead (realize s r) (sound s r ok) (retained r)
+
+    -- Add the globally entailed obstruction to the actual consumer
+    -- before quotienting, without relying on a representative prefix.
+    retainsClause : ∀ {C : Var → Set} s r →
+      Dead C → accept s r →
+      accept s r × (Contains C (realize s r) → ⊥)
+    retainsClause s r dead ok =
+      ok , dead (realize s r) (sound s r ok)
+
+    forgetClause : ∀ {C : Var → Set} s r →
+      accept s r × (Contains C (realize s r) → ⊥) →
+      accept s r
+    forgetClause s r = proj₁
