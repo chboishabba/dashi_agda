@@ -1,0 +1,1154 @@
+{
+  "status": "PASS",
+  "trials": 160,
+  "points": 11988,
+  "witnesses": 45,
+  "empty": 115,
+  "tamper": 7,
+  "rows": [
+    {
+      "bits": 8,
+      "N": "169",
+      "n": 185,
+      "m": 719,
+      "oldChart": {
+        "extracted": 77,
+        "affineRank": 77,
+        "status": "CHART",
+        "free": 108,
+        "active": 108,
+        "flats": 363,
+        "vanished": 356,
+        "work": 2928251
+      },
+      "chart": {
+        "extracted": 53,
+        "affineRank": 53,
+        "status": "CHART",
+        "free": 69,
+        "active": 69,
+        "flats": 254,
+        "vanished": 164,
+        "work": 1267999,
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1999827,
+        "stats": {
+          "nodes": 15,
+          "units": 14,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 77,
+          "rootRank": 77,
+          "preSplitRank": 91,
+          "maxBranchRank": 91
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999787,
+        "first": "UNKNOWN",
+        "firstWork": 999978
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1996717,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 26,
+            "units": 21,
+            "hall": 0,
+            "splits": 3,
+            "extracted": 53,
+            "rootRank": 53,
+            "preSplitRank": 53,
+            "maxBranchRank": 76,
+            "firstSplitFree": 69
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1996729,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 16,
+            "units": 11,
+            "hall": 0,
+            "splits": 3,
+            "extracted": 53,
+            "rootRank": 53,
+            "preSplitRank": 53,
+            "maxBranchRank": 67,
+            "firstSplitFree": 69
+          }
+        }
+      }
+    },
+    {
+      "bits": 8,
+      "N": "169",
+      "n": 185,
+      "m": 719,
+      "oldChart": {
+        "extracted": 77,
+        "affineRank": 77,
+        "status": "CHART",
+        "free": 108,
+        "active": 108,
+        "flats": 363,
+        "vanished": 356,
+        "work": 2928251
+      },
+      "chart": {
+        "extracted": 53,
+        "affineRank": 53,
+        "status": "CHART",
+        "free": 69,
+        "active": 69,
+        "flats": 254,
+        "vanished": 164,
+        "work": 1267999,
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1999827,
+        "stats": {
+          "nodes": 15,
+          "units": 14,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 77,
+          "rootRank": 77,
+          "preSplitRank": 91,
+          "maxBranchRank": 91
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999787,
+        "first": "UNKNOWN",
+        "firstWork": 999978
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1996717,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 26,
+            "units": 21,
+            "hall": 0,
+            "splits": 3,
+            "extracted": 53,
+            "rootRank": 53,
+            "preSplitRank": 53,
+            "maxBranchRank": 76,
+            "firstSplitFree": 69
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1996729,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 16,
+            "units": 11,
+            "hall": 0,
+            "splits": 3,
+            "extracted": 53,
+            "rootRank": 53,
+            "preSplitRank": 53,
+            "maxBranchRank": 67,
+            "firstSplitFree": 69
+          }
+        }
+      }
+    },
+    {
+      "bits": 12,
+      "N": "2773",
+      "n": 409,
+      "m": 1605,
+      "oldChart": {
+        "extracted": 163,
+        "affineRank": 163,
+        "status": "CHART",
+        "free": 246,
+        "active": 246,
+        "flats": 855,
+        "vanished": 750,
+        "work": 19186661
+      },
+      "chart": {
+        "extracted": 117,
+        "affineRank": 117,
+        "status": "CHART",
+        "free": 170,
+        "active": 170,
+        "flats": 634,
+        "vanished": 382,
+        "work": 9250522,
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1999869,
+        "stats": {
+          "nodes": 9,
+          "units": 8,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 163,
+          "rootRank": 163,
+          "preSplitRank": 170,
+          "maxBranchRank": 170
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999917,
+        "first": "UNKNOWN",
+        "firstWork": 999789
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1992591,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 3,
+            "units": 0,
+            "hall": 0,
+            "splits": 1,
+            "extracted": 117,
+            "rootRank": 117,
+            "preSplitRank": 117,
+            "maxBranchRank": 118,
+            "firstSplitFree": 170
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1992549,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 117,
+            "rootRank": 117,
+            "preSplitRank": 117,
+            "maxBranchRank": 117
+          }
+        }
+      }
+    },
+    {
+      "bits": 12,
+      "N": "3233",
+      "n": 409,
+      "m": 1605,
+      "oldChart": {
+        "extracted": 163,
+        "affineRank": 163,
+        "status": "CHART",
+        "free": 246,
+        "active": 246,
+        "flats": 855,
+        "vanished": 750,
+        "work": 19184181
+      },
+      "chart": {
+        "extracted": 117,
+        "affineRank": 117,
+        "status": "CHART",
+        "free": 170,
+        "active": 170,
+        "flats": 634,
+        "vanished": 382,
+        "work": 9251106,
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1999869,
+        "stats": {
+          "nodes": 9,
+          "units": 8,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 163,
+          "rootRank": 163,
+          "preSplitRank": 170,
+          "maxBranchRank": 170
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999917,
+        "first": "UNKNOWN",
+        "firstWork": 999789
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1992720,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 3,
+            "units": 0,
+            "hall": 0,
+            "splits": 1,
+            "extracted": 117,
+            "rootRank": 117,
+            "preSplitRank": 117,
+            "maxBranchRank": 118,
+            "firstSplitFree": 170
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1992545,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 117,
+            "rootRank": 117,
+            "preSplitRank": 117,
+            "maxBranchRank": 117
+          }
+        }
+      }
+    },
+    {
+      "bits": 16,
+      "N": "43811",
+      "n": 721,
+      "m": 2843,
+      "oldChart": {
+        "extracted": 281,
+        "affineRank": 281,
+        "status": "UNKNOWN",
+        "work": 39999753
+      },
+      "chart": {
+        "extracted": 205,
+        "affineRank": 205,
+        "status": "CHART",
+        "free": 315,
+        "active": 315,
+        "flats": 1182,
+        "vanished": 688,
+        "work": 37085001,
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1999938,
+        "stats": {
+          "nodes": 4,
+          "units": 3,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 281,
+          "rootRank": 281,
+          "preSplitRank": 284,
+          "maxBranchRank": 284
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999234,
+        "first": "UNKNOWN",
+        "firstWork": 999795
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1986827,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 205,
+            "rootRank": 205,
+            "preSplitRank": 205,
+            "maxBranchRank": 205
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1986745,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 205,
+            "rootRank": 205,
+            "preSplitRank": 205,
+            "maxBranchRank": 205
+          }
+        }
+      }
+    },
+    {
+      "bits": 16,
+      "N": "43357",
+      "n": 721,
+      "m": 2843,
+      "oldChart": {
+        "extracted": 281,
+        "affineRank": 281,
+        "status": "UNKNOWN",
+        "work": 39996764
+      },
+      "chart": {
+        "extracted": 205,
+        "affineRank": 205,
+        "status": "CHART",
+        "free": 315,
+        "active": 315,
+        "flats": 1182,
+        "vanished": 688,
+        "work": 37084476,
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1999938,
+        "stats": {
+          "nodes": 4,
+          "units": 3,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 281,
+          "rootRank": 281,
+          "preSplitRank": 284,
+          "maxBranchRank": 284
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999234,
+        "first": "UNKNOWN",
+        "firstWork": 999795
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1986827,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 205,
+            "rootRank": 205,
+            "preSplitRank": 205,
+            "maxBranchRank": 205
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1986748,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 205,
+            "rootRank": 205,
+            "preSplitRank": 205,
+            "maxBranchRank": 205
+          }
+        }
+      }
+    },
+    {
+      "bits": 20,
+      "N": "891581",
+      "n": 1121,
+      "m": 4433,
+      "oldChart": {
+        "extracted": 431,
+        "affineRank": 431,
+        "status": "UNKNOWN",
+        "work": 39998998
+      },
+      "chart": {
+        "extracted": 317,
+        "affineRank": 317,
+        "status": "UNKNOWN",
+        "work": 39996532,
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1998763,
+        "stats": {
+          "nodes": 2,
+          "units": 1,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 431,
+          "rootRank": 431,
+          "preSplitRank": 431,
+          "maxBranchRank": 431
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999479,
+        "first": "UNKNOWN",
+        "firstWork": 999850
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1979346,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 317,
+            "rootRank": 317,
+            "preSplitRank": 317,
+            "maxBranchRank": 317
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1979105,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 317,
+            "rootRank": 317,
+            "preSplitRank": 317,
+            "maxBranchRank": 317
+          }
+        }
+      }
+    },
+    {
+      "bits": 20,
+      "N": "692831",
+      "n": 1121,
+      "m": 4433,
+      "oldChart": {
+        "extracted": 431,
+        "affineRank": 431,
+        "status": "UNKNOWN",
+        "work": 39998998
+      },
+      "chart": {
+        "extracted": 317,
+        "affineRank": 317,
+        "status": "UNKNOWN",
+        "work": 39998184,
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1998763,
+        "stats": {
+          "nodes": 2,
+          "units": 1,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 431,
+          "rootRank": 431,
+          "preSplitRank": 431,
+          "maxBranchRank": 431
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1999479,
+        "first": "UNKNOWN",
+        "firstWork": 999850
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1979346,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 317,
+            "rootRank": 317,
+            "preSplitRank": 317,
+            "maxBranchRank": 317
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1979105,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 317,
+            "rootRank": 317,
+            "preSplitRank": 317,
+            "maxBranchRank": 317
+          }
+        }
+      }
+    },
+    {
+      "bits": 24,
+      "N": "9390947",
+      "n": 1609,
+      "m": 6375,
+      "oldChart": {
+        "extracted": 613,
+        "affineRank": 613,
+        "status": "UNKNOWN",
+        "work": 39998978
+      },
+      "chart": {
+        "extracted": 453,
+        "affineRank": 453,
+        "status": "UNKNOWN",
+        "work": 39999064,
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1998876,
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 613
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1998956,
+        "first": "UNKNOWN",
+        "firstWork": 998366
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1971062,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 453,
+            "rootRank": 453,
+            "preSplitRank": 453,
+            "maxBranchRank": 453
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1969959,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 453
+          }
+        }
+      }
+    },
+    {
+      "bits": 24,
+      "N": "12637567",
+      "n": 1609,
+      "m": 6375,
+      "oldChart": {
+        "extracted": 613,
+        "affineRank": 613,
+        "status": "UNKNOWN",
+        "work": 39998978
+      },
+      "chart": {
+        "extracted": 453,
+        "affineRank": 453,
+        "status": "UNKNOWN",
+        "work": 39999057,
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1998876,
+        "stats": {
+          "nodes": 1,
+          "units": 0,
+          "hall": 0,
+          "splits": 0,
+          "extracted": 613
+        }
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1998956,
+        "first": "UNKNOWN",
+        "firstWork": 998366
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1971062,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 453,
+            "rootRank": 453,
+            "preSplitRank": 453,
+            "maxBranchRank": 453
+          }
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1969959,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346,
+          "inner": "UNKNOWN",
+          "innerStage": "produce",
+          "innerStats": {
+            "nodes": 1,
+            "units": 0,
+            "hall": 0,
+            "splits": 0,
+            "extracted": 453
+          }
+        }
+      }
+    },
+    {
+      "bits": 32,
+      "N": "2438779747",
+      "n": 2849,
+      "m": 11315,
+      "oldChart": {
+        "extracted": 1073,
+        "affineRank": 1073,
+        "status": "UNKNOWN",
+        "work": 39998537
+      },
+      "chart": {
+        "extracted": 797,
+        "affineRank": 797,
+        "status": "UNKNOWN",
+        "work": 39998084,
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1998902,
+        "stats": null
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1996564,
+        "first": "UNKNOWN",
+        "firstWork": 998282
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1946752,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1947745,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      }
+    },
+    {
+      "bits": 32,
+      "N": "2997895471",
+      "n": 2849,
+      "m": 11315,
+      "oldChart": {
+        "extracted": 1073,
+        "affineRank": 1073,
+        "status": "UNKNOWN",
+        "work": 39998537
+      },
+      "chart": {
+        "extracted": 797,
+        "affineRank": 797,
+        "status": "UNKNOWN",
+        "work": 39998083,
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1998902,
+        "stats": null
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1996564,
+        "first": "UNKNOWN",
+        "firstWork": 998282
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1946752,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1947745,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      }
+    },
+    {
+      "bits": 40,
+      "N": "760479445469",
+      "n": 4441,
+      "m": 17663,
+      "oldChart": {
+        "extracted": 1661,
+        "affineRank": 1661,
+        "status": "UNKNOWN",
+        "work": 39999081
+      },
+      "chart": {
+        "extracted": 1237,
+        "affineRank": 1237,
+        "status": "UNKNOWN",
+        "work": 39998469,
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1994182,
+        "stats": null
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1998460,
+        "first": "UNKNOWN",
+        "firstWork": 999230
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1919292,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1918694,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      }
+    },
+    {
+      "bits": 40,
+      "N": "724348204039",
+      "n": 4441,
+      "m": 17663,
+      "oldChart": {
+        "extracted": 1661,
+        "affineRank": 1661,
+        "status": "UNKNOWN",
+        "work": 39999081
+      },
+      "chart": {
+        "extracted": 1237,
+        "affineRank": 1237,
+        "status": "UNKNOWN",
+        "work": 39998466,
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370
+        }
+      },
+      "oldCompact": {
+        "status": "UNKNOWN",
+        "work": 1994182,
+        "stats": null
+      },
+      "oldGeometry": {
+        "status": "UNKNOWN",
+        "work": 1998460,
+        "first": "UNKNOWN",
+        "firstWork": 999230
+      },
+      "compact": {
+        "status": "UNKNOWN",
+        "work": 1919292,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      },
+      "geometry": {
+        "status": "UNKNOWN",
+        "work": 1918694,
+        "stage": "reduced_solver",
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370,
+          "inner": "UNKNOWN",
+          "innerStage": "compact_discovery",
+          "innerStats": null
+        }
+      }
+    }
+  ]
+}

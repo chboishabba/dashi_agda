@@ -1,0 +1,21 @@
+{
+  "source_commit": "f2f2d6929566248684d39284b8817100e204619e",
+  "execution": "V8 literal finite transition tables; actual original fixed-seed/address semantic differential",
+  "cases": 6,
+  "checks": 347,
+  "clauses": 139,
+  "maxSteps": 6344232,
+  "maxExtent": 1749,
+  "states": [
+    43702,
+    60579
+  ],
+  "rules": [
+    3015438,
+    4179951
+  ],
+  "program": [
+    2192,
+    3101
+  ]
+}

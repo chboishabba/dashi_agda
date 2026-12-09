@@ -1,0 +1,3874 @@
+{
+  "matched": {
+    "sums": {
+      "signed-break": {
+        "w": 24,
+        "cost": 759986,
+        "max": 149091
+      },
+      "signed-original": {
+        "w": 22,
+        "cost": 10978258,
+        "max": 2000000
+      },
+      "switch-factored-wide": {
+        "w": 22,
+        "cost": 9039588,
+        "max": 2000000
+      },
+      "break-first": {
+        "w": 24,
+        "cost": 759986,
+        "max": 149091
+      }
+    },
+    "rows": [
+      {
+        "n": 16,
+        "t": 0,
+        "m": 68,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 2034
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 81428
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 33958,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 8,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 32887,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 2034,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 16,
+        "t": 1,
+        "m": 68,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 1877
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1876
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 5141,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 4,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4070,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 1877,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 16,
+        "t": 2,
+        "m": 68,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 1810
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1810
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 5419,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 11,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 4348,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 1810,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 16,
+        "t": 3,
+        "m": 68,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 2481
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 2487
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 7428,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 16,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 6357,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 493,
+              "compact": 493
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 2481,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 24,
+        "t": 0,
+        "m": 102,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 3771
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 3975
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 62599,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 14,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 60994,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 3771,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 24,
+        "t": 1,
+        "m": 102,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 5553
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 3106
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 17950,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 16345,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 5553,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 24,
+        "t": 2,
+        "m": 102,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 7579
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 30518
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 12666,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 12,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 11061,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 7579,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 24,
+        "t": 3,
+        "m": 102,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 3391
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 3199
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 11516,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 15,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 9911,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 739,
+              "compact": 739
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 3391,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 32,
+        "t": 0,
+        "m": 136,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6069
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 6925
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 24220,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 23,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 22081,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6069,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 32,
+        "t": 1,
+        "m": 136,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 57813
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 336105
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 95181,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 21,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 93042,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 57813,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 32,
+        "t": 2,
+        "m": 136,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4583
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5291
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 20180,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 19,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 18041,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4583,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 32,
+        "t": 3,
+        "m": 136,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 13954
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 653604
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 87908,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 85769,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 985,
+              "compact": 985
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 13954,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 48,
+        "t": 0,
+        "m": 204,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 7905
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 55750
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 56070,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 31,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 52863,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1477,
+              "compact": 1477
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 7905,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 48,
+        "t": 1,
+        "m": 204,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 8346
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 271027
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 52884,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 17,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 49677,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1477,
+              "compact": 1477
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 8346,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 48,
+        "t": 2,
+        "m": 204,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 31512
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1560764
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 186496,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 25,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 183289,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1477,
+              "compact": 1477
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 31512,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 48,
+        "t": 3,
+        "m": 204,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 28323
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1747932
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1492175,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 1,
+            "rounds": 2,
+            "forest": 2,
+            "binary": 2,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198594,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 197126,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 71215,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 1,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 1541,
+              "compact": 4412
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 28323,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 64,
+        "t": 0,
+        "m": 273,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 88555
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 24099
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 117845,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 29,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 113555,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1976,
+              "compact": 1976
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 88555,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 64,
+        "t": 1,
+        "m": 273,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 34862
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1059429
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 126392,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 39,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 122102,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1976,
+              "compact": 1976
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 34862,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 64,
+        "t": 2,
+        "m": 273,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 149091
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1683879,
+          "arm": "learned-demand",
+          "stats": {
+            "learned": 2,
+            "rounds": 3,
+            "forest": 3,
+            "binary": 3,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1198120,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 195748,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 142873,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 96974,
+                "status": "WITNESS"
+              }
+            ],
+            "factored": 2,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 2195,
+              "compact": 12227
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 149091,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 64,
+        "t": 3,
+        "m": 273,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 12844
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 17514
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 133993,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 129703,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 1976,
+              "compact": 1976
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 12844,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 96,
+        "t": 0,
+        "m": 409,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 108784
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 32754
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 276463,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 46,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 270037,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 2960,
+              "compact": 2960
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 108784,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 96,
+        "t": 1,
+        "m": 409,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 108337
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 560147
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999998,
+          "stats": {
+            "learned": 4,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 193699,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 139426,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 46003,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29139,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16998,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 6059,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 4,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 4868,
+              "compact": 50692
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 108337,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 96,
+        "t": 2,
+        "m": 409,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 29882
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 518518
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "stats": {
+            "learned": 5,
+            "rounds": 10,
+            "forest": 9,
+            "binary": 9,
+            "best": 1,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 1197184,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 194286,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 140399,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 99522,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 68858,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 45830,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 29097,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 16600,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 5933,
+                "status": "UNKNOWN"
+              },
+              {
+                "kind": "demand",
+                "work": 0,
+                "status": "UNKNOWN"
+              }
+            ],
+            "factored": 5,
+            "wideRoots": 0,
+            "ledgerReplay": {
+              "expanded": 4094,
+              "compact": 58870
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 29882,
+          "arm": "signed-break"
+        }
+      },
+      {
+        "n": 96,
+        "t": 3,
+        "m": 409,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 40630
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 529227,
+          "arm": "demand",
+          "stats": {
+            "learned": 0,
+            "rounds": 0,
+            "forest": 0,
+            "binary": 0,
+            "best": 42,
+            "arms": [
+              {
+                "kind": "demand",
+                "work": 522801,
+                "status": "WITNESS"
+              }
+            ],
+            "ledgerReplay": {
+              "expanded": 2960,
+              "compact": 2960
+            }
+          }
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 40630,
+          "arm": "signed-break"
+        }
+      }
+    ]
+  },
+  "heldout": {
+    "sums": {
+      "signed-break": {
+        "w": 48,
+        "cost": 2192350,
+        "max": 239569
+      },
+      "signed-original": {
+        "w": 37,
+        "cost": 37581458,
+        "max": 2000000
+      },
+      "switch-factored-wide": {
+        "w": 37,
+        "cost": 38468138,
+        "max": 2000000
+      },
+      "break-first": {
+        "w": 48,
+        "cost": 2192350,
+        "max": 239569
+      }
+    },
+    "rows": [
+      {
+        "seed": 58101,
+        "n": 32,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4495,
+          "flips": 13,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4453,
+          "flips": 12,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 24464,
+          "best": 14
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4495,
+          "flips": 13,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 32,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6579,
+          "flips": 49,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 8980,
+          "flips": 94,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 64159,
+          "best": 26
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6579,
+          "flips": 49,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 32,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 5676,
+          "flips": 32,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 13371,
+          "flips": 159,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 23038,
+          "best": 13
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 5676,
+          "flips": 32,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 32,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4568,
+          "flips": 14,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5113,
+          "flips": 24,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 38483,
+          "best": 13
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4568,
+          "flips": 14,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 64,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 16892,
+          "flips": 119,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 15599,
+          "flips": 96,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 305145,
+          "best": 29
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 16892,
+          "flips": 119,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 64,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 12507,
+          "flips": 49,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 484815,
+          "flips": 7810,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999997,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 12507,
+          "flips": 49,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 64,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 18909,
+          "flips": 159,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 335523,
+          "flips": 5539,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 205892,
+          "best": 38
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 18909,
+          "flips": 159,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 64,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 18053,
+          "flips": 137,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 30880,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 162497,
+          "best": 27
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 18053,
+          "flips": 137,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 96,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 23356,
+          "flips": 96,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 33472,
+          "flips": 252,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 279556,
+          "best": 38
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 23356,
+          "flips": 96,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 96,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 62323,
+          "flips": 714,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 30665,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 889881,
+          "best": 55
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 62323,
+          "flips": 714,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 96,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 79296,
+          "flips": 992,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 20709,
+          "flips": 55,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 358849,
+          "best": 57
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 79296,
+          "flips": 992,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 96,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 22226,
+          "flips": 80,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 580722,
+          "flips": 9825,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 301857,
+          "best": 45
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 22226,
+          "flips": 80,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 128,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 50959,
+          "flips": 405,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1361716,
+          "flips": 21697,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 649485,
+          "best": 62
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 50959,
+          "flips": 405,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 128,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 83241,
+          "flips": 900,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 636469,
+          "flips": 9731,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 777218,
+          "best": 61
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 83241,
+          "flips": 900,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 128,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 62458,
+          "flips": 579,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 33608,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999942,
+          "best": 4
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 62458,
+          "flips": 579,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58101,
+        "n": 128,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 239569,
+          "flips": 3498,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 31523,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 239569,
+          "flips": 3498,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 32,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4417,
+          "flips": 11,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4325,
+          "flips": 10,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 17803,
+          "best": 9
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4417,
+          "flips": 11,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 32,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4848,
+          "flips": 19,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5431,
+          "flips": 28,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 21818,
+          "best": 16
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4848,
+          "flips": 19,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 32,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 5276,
+          "flips": 25,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 177885,
+          "flips": 2836,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 32655,
+          "best": 19
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 5276,
+          "flips": 25,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 32,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 31337,
+          "flips": 451,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 511756,
+          "flips": 8235,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1704804,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 31337,
+          "flips": 451,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 64,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 12702,
+          "flips": 49,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 12833,
+          "flips": 54,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 89963,
+          "best": 39
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 12702,
+          "flips": 49,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 64,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 14345,
+          "flips": 74,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1140731,
+          "flips": 16434,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 524631,
+          "best": 40
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 14345,
+          "flips": 74,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 64,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 15953,
+          "flips": 106,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 11941,
+          "flips": 42,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 96970,
+          "best": 31
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 15953,
+          "flips": 106,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 64,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 20889,
+          "flips": 181,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 29024,
+          "flips": 322,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 811937,
+          "best": 26
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 20889,
+          "flips": 181,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 96,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 42741,
+          "flips": 416,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 998333,
+          "flips": 16444,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 729848,
+          "best": 57
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 42741,
+          "flips": 416,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 96,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 41516,
+          "flips": 398,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 399639,
+          "flips": 5960,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 41516,
+          "flips": 398,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 96,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 24531,
+          "flips": 118,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 54088,
+          "flips": 663,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 24531,
+          "flips": 118,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 96,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 31677,
+          "flips": 237,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 33564,
+          "flips": 238,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 505651,
+          "best": 50
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 31677,
+          "flips": 237,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 128,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 66745,
+          "flips": 641,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1430504,
+          "flips": 23259,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1998866,
+          "best": 2
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 66745,
+          "flips": 641,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 128,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 62754,
+          "flips": 579,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 29765,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 62754,
+          "flips": 579,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 128,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 120511,
+          "flips": 1432,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 29128,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999578,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 120511,
+          "flips": 1432,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58102,
+        "n": 128,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 138110,
+          "flips": 1749,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 29545,
+          "best": 2
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1398766,
+          "best": 2
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 138110,
+          "flips": 1749,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 32,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 114949,
+          "flips": 1807,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 6316,
+          "flips": 41,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 26205,
+          "best": 20
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 114949,
+          "flips": 1807,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 32,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4999,
+          "flips": 21,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 7024,
+          "flips": 50,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 45591,
+          "best": 20
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4999,
+          "flips": 21,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 32,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 7938,
+          "flips": 67,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 174186,
+          "flips": 2722,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 28016,
+          "best": 13
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 7938,
+          "flips": 67,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 32,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4604,
+          "flips": 14,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4686,
+          "flips": 16,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 30315,
+          "best": 15
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4604,
+          "flips": 14,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 64,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 78046,
+          "flips": 1097,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 35739,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1112981,
+          "best": 35
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 78046,
+          "flips": 1097,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 64,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 26181,
+          "flips": 270,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 666907,
+          "flips": 11182,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1277665,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 26181,
+          "flips": 270,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 64,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 12181,
+          "flips": 44,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 732237,
+          "flips": 10861,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 117373,
+          "best": 35
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 12181,
+          "flips": 44,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 64,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 78627,
+          "flips": 1123,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1075801,
+          "flips": 16298,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 78627,
+          "flips": 1123,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 96,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 22278,
+          "flips": 81,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 922856,
+          "flips": 14246,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 436204,
+          "best": 53
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 22278,
+          "flips": 81,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 96,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 47228,
+          "flips": 484,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 979851,
+          "flips": 16491,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 807755,
+          "best": 58
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 47228,
+          "flips": 484,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 96,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 36145,
+          "flips": 312,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 496467,
+          "flips": 8199,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 365693,
+          "best": 60
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 36145,
+          "flips": 312,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 96,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 98209,
+          "flips": 1300,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 31833,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 490555,
+          "best": 59
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 98209,
+          "flips": 1300,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 128,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 113163,
+          "flips": 1407,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 814947,
+          "flips": 12691,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 972718,
+          "best": 67
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 113163,
+          "flips": 1407,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 128,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 91996,
+          "flips": 1048,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 31270,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 91996,
+          "flips": 1048,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 128,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 70028,
+          "flips": 680,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 31137,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 2
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 70028,
+          "flips": 680,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58103,
+        "n": 128,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 36319,
+          "flips": 148,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1389184,
+          "flips": 22720,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 743314,
+          "best": 64
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 36319,
+          "flips": 148,
+          "best": 0
+        }
+      }
+    ]
+  },
+  "uniformPlanted": {
+    "sums": {
+      "signed-break": {
+        "w": 48,
+        "cost": 1284518,
+        "max": 68484
+      },
+      "signed-original": {
+        "w": 41,
+        "cost": 24854597,
+        "max": 2000000
+      },
+      "switch-factored-wide": {
+        "w": 41,
+        "cost": 27780333,
+        "max": 2000000
+      },
+      "break-first": {
+        "w": 48,
+        "cost": 1284518,
+        "max": 68484
+      }
+    },
+    "rows": [
+      {
+        "seed": 58201,
+        "n": 32,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 10062,
+          "flips": 99,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 8936,
+          "flips": 80,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 24729,
+          "best": 10
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 10062,
+          "flips": 99,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 32,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6289,
+          "flips": 43,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5028,
+          "flips": 21,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 23798,
+          "best": 21
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6289,
+          "flips": 43,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 32,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4359,
+          "flips": 10,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4890,
+          "flips": 17,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 72760,
+          "best": 13
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4359,
+          "flips": 10,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 32,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4743,
+          "flips": 16,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4446,
+          "flips": 12,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 18818,
+          "best": 15
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4743,
+          "flips": 16,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 64,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 16510,
+          "flips": 115,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 722589,
+          "flips": 10884,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 128430,
+          "best": 33
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 16510,
+          "flips": 115,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 64,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 38961,
+          "flips": 507,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 292623,
+          "flips": 5432,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 136474,
+          "best": 42
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 38961,
+          "flips": 507,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 64,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 11519,
+          "flips": 32,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 11723,
+          "flips": 34,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 92359,
+          "best": 25
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 11519,
+          "flips": 32,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 64,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 21716,
+          "flips": 202,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 341235,
+          "flips": 5494,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 179707,
+          "best": 35
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 21716,
+          "flips": 202,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 96,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 27851,
+          "flips": 176,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 30553,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 394646,
+          "best": 53
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 27851,
+          "flips": 176,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 96,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 56239,
+          "flips": 594,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1608936,
+          "flips": 24333,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999998,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 56239,
+          "flips": 594,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 96,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 22413,
+          "flips": 81,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 20831,
+          "flips": 58,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 335308,
+          "best": 54
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 22413,
+          "flips": 81,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 96,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 22108,
+          "flips": 75,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 31529,
+          "flips": 241,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 376673,
+          "best": 57
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 22108,
+          "flips": 75,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 128,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 44466,
+          "flips": 273,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 55800,
+          "flips": 454,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999580,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 44466,
+          "flips": 273,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 128,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 54754,
+          "flips": 429,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 31505,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 919295,
+          "best": 78
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 54754,
+          "flips": 429,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 128,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 35980,
+          "flips": 139,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 40975,
+          "flips": 216,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 981013,
+          "best": 75
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 35980,
+          "flips": 139,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58201,
+        "n": 128,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 68484,
+          "flips": 650,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 34522,
+          "flips": 113,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 784342,
+          "best": 69
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 68484,
+          "flips": 650,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 32,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6548,
+          "flips": 44,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4513,
+          "flips": 13,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 23672,
+          "best": 16
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6548,
+          "flips": 44,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 32,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6003,
+          "flips": 38,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 4435,
+          "flips": 12,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 20449,
+          "best": 21
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6003,
+          "flips": 38,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 32,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 8269,
+          "flips": 76,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5917,
+          "flips": 37,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 17466,
+          "best": 22
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 8269,
+          "flips": 76,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 32,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4759,
+          "flips": 17,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5253,
+          "flips": 25,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 29292,
+          "best": 17
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4759,
+          "flips": 17,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 64,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 14677,
+          "flips": 82,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 13499,
+          "flips": 64,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1254302,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 14677,
+          "flips": 82,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 64,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 24426,
+          "flips": 243,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 968061,
+          "flips": 16303,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 136933,
+          "best": 36
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 24426,
+          "flips": 243,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 64,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 14295,
+          "flips": 77,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 35876,
+          "flips": 482,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 96585,
+          "best": 33
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 14295,
+          "flips": 77,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 64,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 12081,
+          "flips": 42,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 12495,
+          "flips": 48,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 106616,
+          "best": 34
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 12081,
+          "flips": 42,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 96,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 30987,
+          "flips": 218,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 32059,
+          "flips": 238,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 403389,
+          "best": 55
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 30987,
+          "flips": 218,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 96,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 58160,
+          "flips": 660,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 529780,
+          "flips": 8534,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 384112,
+          "best": 53
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 58160,
+          "flips": 660,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 96,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 29449,
+          "flips": 189,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 29069,
+          "flips": 190,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999931,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 29449,
+          "flips": 189,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 96,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 29326,
+          "flips": 193,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 568473,
+          "flips": 9186,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 376908,
+          "best": 54
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 29326,
+          "flips": 193,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 128,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 34028,
+          "flips": 110,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 34199,
+          "flips": 107,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 1366288,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 34028,
+          "flips": 110,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 128,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 37798,
+          "flips": 174,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1429287,
+          "flips": 21647,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 37798,
+          "flips": 174,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 128,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 44288,
+          "flips": 270,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 39345,
+          "flips": 197,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 711492,
+          "best": 64
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 44288,
+          "flips": 270,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58202,
+        "n": 128,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 58268,
+          "flips": 450,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 29061,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 58268,
+          "flips": 450,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 32,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6089,
+          "flips": 39,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 155138,
+          "flips": 2713,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 37935,
+          "best": 21
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6089,
+          "flips": 39,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 32,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 11785,
+          "flips": 132,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5007,
+          "flips": 22,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 21186,
+          "best": 20
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 11785,
+          "flips": 132,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 32,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 6458,
+          "flips": 46,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 10374,
+          "flips": 108,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 19126,
+          "best": 18
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 6458,
+          "flips": 46,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 32,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 4657,
+          "flips": 16,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 5033,
+          "flips": 22,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 28574,
+          "best": 19
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 4657,
+          "flips": 16,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 64,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 17781,
+          "flips": 135,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 18036,
+          "flips": 130,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 111052,
+          "best": 44
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 17781,
+          "flips": 135,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 64,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 12686,
+          "flips": 50,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1163079,
+          "flips": 16310,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 191827,
+          "best": 32
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 12686,
+          "flips": 50,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 64,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 14591,
+          "flips": 83,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 16587,
+          "flips": 113,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 116831,
+          "best": 38
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 14591,
+          "flips": 83,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 64,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 33446,
+          "flips": 386,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 1897469,
+          "flips": 27657,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 224348,
+          "best": 27
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 33446,
+          "flips": 386,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 96,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 34456,
+          "flips": 274,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 31642,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 34456,
+          "flips": 274,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 96,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 26676,
+          "flips": 153,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 605282,
+          "flips": 8215,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 302138,
+          "best": 43
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 26676,
+          "flips": 153,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 96,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 42505,
+          "flips": 388,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 27342,
+          "flips": 162,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 404039,
+          "best": 56
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 42505,
+          "flips": 388,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 96,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 26281,
+          "flips": 144,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 23548,
+          "flips": 100,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "UNKNOWN",
+          "work": 1999083,
+          "best": 1
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 26281,
+          "flips": 144,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 128,
+        "t": 0,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 36427,
+          "flips": 151,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 33588,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 746241,
+          "best": 59
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 36427,
+          "flips": 151,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 128,
+        "t": 1,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 66958,
+          "flips": 615,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 29203,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 891932,
+          "best": 66
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 66958,
+          "flips": 615,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 128,
+        "t": 2,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 48075,
+          "flips": 331,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 2000000,
+          "flips": 29815,
+          "best": 1
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 701581,
+          "best": 63
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 48075,
+          "flips": 331,
+          "best": 0
+        }
+      },
+      {
+        "seed": 58203,
+        "n": 128,
+        "t": 3,
+        "signed-break": {
+          "status": "WITNESS",
+          "work": 35831,
+          "flips": 139,
+          "best": 0
+        },
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 31378,
+          "flips": 68,
+          "best": 0
+        },
+        "switch-factored-wide": {
+          "status": "WITNESS",
+          "work": 589075,
+          "best": 54
+        },
+        "break-first": {
+          "status": "WITNESS",
+          "work": 35831,
+          "flips": 139,
+          "best": 0
+        }
+      }
+    ]
+  },
+  "scope": "Original planted generator, fresh seeds, and separate uniform conditional clause signs. Fixed quarter-budget optional break-first arm, fallback receives remaining budget; no universal or native physical guarantee."
+}

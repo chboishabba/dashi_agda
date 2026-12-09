@@ -1,0 +1,9 @@
+{
+  "source_commit": "5b241ddf6bf7beed1a8b3e71c8cace38d216818c",
+  "execution": "V8 literal composed physical tables, synthetic relations and prepared guarded selector frames",
+  "cases": 23,
+  "relations": 15,
+  "prepared": 8,
+  "maxSteps": 15290,
+  "maxRules": 319960
+}

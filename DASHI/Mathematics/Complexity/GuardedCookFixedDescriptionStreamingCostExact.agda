@@ -195,3 +195,26 @@ fixedDescriptionBitWorkLinearInCanonicalInput description index =
 -- the requested bit index varying.  The returned bit and charged work are now
 -- produced by the same streamed recursion.
 ------------------------------------------------------------------------
+
+
+-- The description itself can now vary in input and clock. The
+-- polynomial's coefficients depend only on descriptionMachine.
+-- In a family sharing that machine this is a single uniform bound
+-- in the admitted dimension N and index; it is NOT physical time.
+varyingDescriptionBitWorkBound :
+  (description : Description.GuardedCookFormulaDescription)
+  (index N : Nat) →
+  Description.steps description ≤ N →
+  descriptionCols description ≤ N →
+  fixedDescriptionBitWork description index
+  ≤ suc index * CostedBit.fixedMachineBitEnvelope
+      (descriptionMachine description) N
+varyingDescriptionBitWorkBound description index N steps≤N cols≤N =
+  CostedBit.streamedCookBitFixedMachineUniform
+    (Coded.codedStateCoverage (Description.code description))
+    (Coded.codedSymbolCoverage (Description.code description))
+    (Description.nonemptyRules description)
+    (Description.steps description)
+    (descriptionCols description)
+    (descriptionInitialTarget description)
+    index N steps≤N cols≤N

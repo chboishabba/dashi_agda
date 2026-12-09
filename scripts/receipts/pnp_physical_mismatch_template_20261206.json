@@ -1,0 +1,19 @@
+{
+  "source_commit": "608355a1ff3f5906d5a5101e3b601e9043b44f94",
+  "donor_ref": "000735c8bd4a8104cfe3e77ca79a043c5b58a640",
+  "execution": "V8 exact finite local transitions; original mismatch templates; synthetic standard machine",
+  "cases": 29,
+  "materialized": 41,
+  "calls": 26,
+  "bits": 26196,
+  "holes": 160,
+  "counts": {
+    "readyA": 8,
+    "readyN": 17,
+    "readyI": 1
+  },
+  "maxSteps": 9998825,
+  "maxExtent": 3812,
+  "maxStates": 84,
+  "maxRules": 11172
+}

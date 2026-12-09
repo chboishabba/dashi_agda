@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "exact committed source bodies in V8 module shim; not native kernel",
+  "source_commit": "961068c64b77d13684e505aa93bfcba71d2b6266",
+  "blobs": [
+    "9860d89edbfdcfc0145bb06a3e72088eab1afdec",
+    "6721d516f869487a95cabbe2ed3083be165bf613"
+  ],
+  "fixtures": 842,
+  "empty": 655,
+  "inhabited": 187,
+  "points": 35876,
+  "anchorChecks": 1684,
+  "reflection": 842
+}

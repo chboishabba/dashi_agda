@@ -1,0 +1,59 @@
+{
+  "cases": 320,
+  "points": 20400,
+  "positive": 84,
+  "negative": 236,
+  "refusals": 0,
+  "work": [
+    428568,
+    433701
+  ],
+  "allFunctional": 256,
+  "rows": [
+    {
+      "n": 3,
+      "lifted": 16,
+      "baseline": 15644,
+      "factored": 16201,
+      "components": 1,
+      "maxComponent": 3,
+      "negativeWork": 16838
+    },
+    {
+      "n": 6,
+      "lifted": 32,
+      "baseline": 53610,
+      "factored": 54743,
+      "components": 2,
+      "maxComponent": 3,
+      "negativeWork": 51045
+    },
+    {
+      "n": 12,
+      "lifted": 64,
+      "baseline": 196545,
+      "factored": 198877,
+      "components": 4,
+      "maxComponent": 3,
+      "negativeWork": 175661
+    },
+    {
+      "n": 24,
+      "lifted": 128,
+      "baseline": 750422,
+      "factored": 755345,
+      "components": 8,
+      "maxComponent": 3,
+      "negativeWork": 649701
+    },
+    {
+      "n": 48,
+      "lifted": 256,
+      "baseline": 2930207,
+      "factored": 2941081,
+      "components": 16,
+      "maxComponent": 3,
+      "negativeWork": 2497013
+    }
+  ]
+}

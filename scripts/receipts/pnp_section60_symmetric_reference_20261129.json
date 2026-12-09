@@ -1,0 +1,317 @@
+{
+  "sourceCommit": "0c5ecb9e39daf3181a2908a74dda870abf2f800c",
+  "fixtureOrigin": "Section59 exact generator replay, seed5902",
+  "status": "PASS",
+  "stats": {
+    "small": 96,
+    "points": 22184,
+    "conditioned": 96,
+    "conditionedPoints": 6156,
+    "channels": 1152,
+    "dense": [
+      {
+        "n": 12,
+        "hybrid": {
+          "status": "EXACT",
+          "hist": [
+            "1906",
+            "1492",
+            "540",
+            "136",
+            "18",
+            "4"
+          ],
+          "witness": [
+            "2048",
+            "0",
+            "2432",
+            "256",
+            "172",
+            "1199"
+          ],
+          "cut": 4,
+          "prefixStates": 16,
+          "prefixPeak": 16,
+          "suffixBits": 8,
+          "work": 73056,
+          "suffixCalls": 16,
+          "cacheHits": 322,
+          "cacheMisses": 62
+        },
+        "integerPolynomial": {
+          "status": "EXACT",
+          "hist": [
+            "1906",
+            "1492",
+            "540",
+            "136",
+            "18",
+            "4"
+          ],
+          "witness": [
+            "1",
+            "0",
+            "2",
+            "164",
+            "172",
+            "848"
+          ],
+          "terms": 427,
+          "l1": "493",
+          "work": 86955,
+          "free": 12,
+          "compileWork": 29184
+        }
+      },
+      {
+        "n": 16,
+        "hybrid": {
+          "status": "EXACT",
+          "hist": [
+            "7056",
+            "8442",
+            "12387",
+            "14634",
+            "13333",
+            "9684"
+          ],
+          "witness": [
+            "64",
+            "32832",
+            "128",
+            "32800",
+            "0",
+            "32768"
+          ],
+          "cut": 7,
+          "prefixStates": 128,
+          "prefixPeak": 128,
+          "suffixBits": 9,
+          "work": 891512,
+          "suffixCalls": 128,
+          "cacheHits": 3961,
+          "cacheMisses": 135
+        },
+        "integerPolynomial": {
+          "status": "EXACT",
+          "hist": [
+            "7056",
+            "8442",
+            "12387",
+            "14634",
+            "13333",
+            "9684"
+          ],
+          "witness": [
+            "16",
+            "1",
+            "20",
+            "8",
+            "0",
+            "2"
+          ],
+          "terms": 4126,
+          "l1": "22210",
+          "work": 1388574,
+          "free": 16,
+          "compileWork": 204800
+        }
+      },
+      {
+        "n": 20,
+        "hybrid": {
+          "status": "EXACT",
+          "hist": [
+            "176246",
+            "183215",
+            "181528",
+            "173675",
+            "166650",
+            "167262"
+          ],
+          "witness": [
+            "262144",
+            "65792",
+            "65536",
+            "0",
+            "262400",
+            "256"
+          ],
+          "cut": 7,
+          "prefixStates": 128,
+          "prefixPeak": 128,
+          "suffixBits": 13,
+          "work": 16184963,
+          "suffixCalls": 128,
+          "cacheHits": 4956,
+          "cacheMisses": 164
+        },
+        "integerPolynomial": {
+          "status": "EXACT",
+          "hist": [
+            "176246",
+            "183215",
+            "181528",
+            "173675",
+            "166650",
+            "167262"
+          ],
+          "witness": [
+            "5",
+            "2",
+            "18",
+            "0",
+            "1",
+            "15"
+          ],
+          "terms": 26249,
+          "l1": "476572",
+          "work": 24364681,
+          "free": 20,
+          "compileWork": 1269760
+        }
+      },
+      {
+        "n": 24,
+        "hybrid": {
+          "status": "UNKNOWN",
+          "stage": "suffix",
+          "cut": 7,
+          "work": 99989067,
+          "suffixCalls": 25,
+          "cacheHits": 1088,
+          "cacheMisses": 160
+        },
+        "integerPolynomial": {
+          "status": "UNKNOWN",
+          "stage": "preflight",
+          "work": 7274496,
+          "compileWork": 7274496
+        }
+      }
+    ],
+    "ordering": [
+      {
+        "n": 32,
+        "greedy": {
+          "status": "EXACT",
+          "hist": [
+            "748620747",
+            "732156341",
+            "699403442",
+            "683043950",
+            "699492227",
+            "732250589"
+          ],
+          "witness": [
+            "2214600720",
+            "25088",
+            "8704",
+            "8192",
+            "67117072",
+            "67117056"
+          ],
+          "cut": 24,
+          "prefixStates": 4,
+          "prefixPeak": 4,
+          "suffixBits": 8,
+          "work": 69919,
+          "suffixCalls": 4,
+          "cacheHits": 25,
+          "cacheMisses": 11
+        },
+        "natural": {
+          "status": "UNKNOWN",
+          "stage": "prefix",
+          "cut": 8,
+          "work": 22791,
+          "suffixCalls": 0,
+          "cacheHits": 0,
+          "cacheMisses": 0
+        },
+        "knownOrderWork": 11411
+      },
+      {
+        "n": 64,
+        "greedy": {
+          "status": "EXACT",
+          "hist": [
+            "3076385695421697250",
+            "3077299523414281699",
+            "3075371175691559486",
+            "3072528995805323786",
+            "3071615167889002720",
+            "3073543515487686675"
+          ],
+          "witness": [
+            "69793218816",
+            "17179877376",
+            "17179869184",
+            "0",
+            "68719476992",
+            "68719476736"
+          ],
+          "cut": 56,
+          "prefixStates": 2,
+          "prefixPeak": 2,
+          "suffixBits": 8,
+          "work": 418278,
+          "suffixCalls": 2,
+          "cacheHits": 7,
+          "cacheMisses": 9
+        },
+        "natural": {
+          "status": "UNKNOWN",
+          "stage": "prefix",
+          "cut": 8,
+          "work": 27511,
+          "suffixCalls": 0,
+          "cacheHits": 0,
+          "cacheMisses": 0
+        },
+        "knownOrderWork": 25011
+      },
+      {
+        "n": 128,
+        "greedy": {
+          "status": "EXACT",
+          "hist": [
+            "56713722582177060852050421002265775805",
+            "56713742039064160980119481372923595104",
+            "56713747277043510714521269313632254960",
+            "56713733058135760302404232205934804755",
+            "56713713601248660174338985436840850771",
+            "56713708363269310439940218100170930061"
+          ],
+          "witness": [
+            "19342813113834067067937792",
+            "19342813113834067063743488",
+            "41538374887621434142078037697495040",
+            "19342813113834067063734272",
+            "41538374887621434142078037701690368",
+            "19342813113834067063735296"
+          ],
+          "cut": 120,
+          "prefixStates": 4,
+          "prefixPeak": 4,
+          "suffixBits": 8,
+          "work": 3243055,
+          "suffixCalls": 4,
+          "cacheHits": 25,
+          "cacheMisses": 11
+        },
+        "natural": {
+          "status": "UNKNOWN",
+          "stage": "prefix",
+          "cut": 7,
+          "work": 23151,
+          "suffixCalls": 0,
+          "cacheHits": 0,
+          "cacheMisses": 0
+        },
+        "knownOrderWork": 58355
+      }
+    ]
+  },
+  "scope": "independent exact multilinear integer polynomial compile + two-dimensional subset zeta batch; full 2^k outputs, not Beigel–Tarui or fast rectangular multiplication"
+}

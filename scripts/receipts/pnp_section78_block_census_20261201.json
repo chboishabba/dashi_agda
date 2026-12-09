@@ -1,0 +1,286 @@
+{
+  "status": "PASS",
+  "git_blob": "676270feb4db761190daa469e1c285be7b95aac3",
+  "sha256": "35688594a3254de81e93535f939fd2d6694a402c779b4231c916533611800a00",
+  "scope": "local Python timeout90s normal exit, selected original function extracts in scratch; no full checkout/native acceptance/CI",
+  "rows": [
+    {
+      "cohort": "section51",
+      "n": 12,
+      "density": 4.26,
+      "planted": false,
+      "positive": 0,
+      "total": 8,
+      "max": "-21/8"
+    },
+    {
+      "cohort": "section51",
+      "n": 12,
+      "density": 4.26,
+      "planted": true,
+      "positive": 0,
+      "total": 8,
+      "max": "-85/32"
+    },
+    {
+      "cohort": "section51",
+      "n": 20,
+      "density": 4.26,
+      "planted": false,
+      "positive": 0,
+      "total": 8,
+      "max": "-45/8"
+    },
+    {
+      "cohort": "section51",
+      "n": 20,
+      "density": 4.26,
+      "planted": true,
+      "positive": 0,
+      "total": 8,
+      "max": "-183/32"
+    },
+    {
+      "cohort": "section51",
+      "n": 32,
+      "density": 4.26,
+      "planted": false,
+      "positive": 0,
+      "total": 8,
+      "max": "-329/32"
+    },
+    {
+      "cohort": "section51",
+      "n": 32,
+      "density": 4.26,
+      "planted": true,
+      "positive": 0,
+      "total": 8,
+      "max": "-327/32"
+    },
+    {
+      "cohort": "section51",
+      "n": 48,
+      "density": 4.26,
+      "planted": false,
+      "positive": 0,
+      "total": 8,
+      "max": "-267/16"
+    },
+    {
+      "cohort": "section51",
+      "n": 48,
+      "density": 4.26,
+      "planted": true,
+      "positive": 0,
+      "total": 8,
+      "max": "-133/8"
+    },
+    {
+      "cohort": "section51",
+      "n": 72,
+      "density": 4.26,
+      "planted": false,
+      "positive": 0,
+      "total": 8,
+      "max": "-423/16"
+    },
+    {
+      "cohort": "section51",
+      "n": 72,
+      "density": 4.26,
+      "planted": true,
+      "positive": 0,
+      "total": 8,
+      "max": "-837/32"
+    },
+    {
+      "cohort": "section51",
+      "n": 96,
+      "density": 4.26,
+      "planted": false,
+      "positive": 0,
+      "total": 8,
+      "max": "-143/4"
+    },
+    {
+      "cohort": "section51",
+      "n": 96,
+      "density": 4.26,
+      "planted": true,
+      "positive": 0,
+      "total": 8,
+      "max": "-573/16"
+    },
+    {
+      "cohort": "density",
+      "n": 8,
+      "density": 0.25,
+      "positive": 12,
+      "total": 12,
+      "max": "25/32"
+    },
+    {
+      "cohort": "density",
+      "n": 8,
+      "density": 0.5,
+      "positive": 12,
+      "total": 12,
+      "max": "5/8"
+    },
+    {
+      "cohort": "density",
+      "n": 8,
+      "density": 1,
+      "positive": 12,
+      "total": 12,
+      "max": "11/32"
+    },
+    {
+      "cohort": "density",
+      "n": 8,
+      "density": 2,
+      "positive": 0,
+      "total": 12,
+      "max": "-5/32"
+    },
+    {
+      "cohort": "density",
+      "n": 8,
+      "density": 4.26,
+      "positive": 0,
+      "total": 12,
+      "max": "-9/8"
+    },
+    {
+      "cohort": "density",
+      "n": 16,
+      "density": 0.25,
+      "positive": 12,
+      "total": 12,
+      "max": "5/8"
+    },
+    {
+      "cohort": "density",
+      "n": 16,
+      "density": 0.5,
+      "positive": 12,
+      "total": 12,
+      "max": "17/64"
+    },
+    {
+      "cohort": "density",
+      "n": 16,
+      "density": 1,
+      "positive": 0,
+      "total": 12,
+      "max": "-3/8"
+    },
+    {
+      "cohort": "density",
+      "n": 16,
+      "density": 2,
+      "positive": 0,
+      "total": 12,
+      "max": "-25/16"
+    },
+    {
+      "cohort": "density",
+      "n": 16,
+      "density": 4.26,
+      "positive": 0,
+      "total": 12,
+      "max": "-131/32"
+    },
+    {
+      "cohort": "density",
+      "n": 32,
+      "density": 0.25,
+      "positive": 12,
+      "total": 12,
+      "max": "11/64"
+    },
+    {
+      "cohort": "density",
+      "n": 32,
+      "density": 0.5,
+      "positive": 0,
+      "total": 12,
+      "max": "-33/64"
+    },
+    {
+      "cohort": "density",
+      "n": 32,
+      "density": 1,
+      "positive": 0,
+      "total": 12,
+      "max": "-121/64"
+    },
+    {
+      "cohort": "density",
+      "n": 32,
+      "density": 2,
+      "positive": 0,
+      "total": 12,
+      "max": "-73/16"
+    },
+    {
+      "cohort": "density",
+      "n": 32,
+      "density": 4.26,
+      "positive": 0,
+      "total": 12,
+      "max": "-327/32"
+    },
+    {
+      "cohort": "density",
+      "n": 64,
+      "density": 0.25,
+      "positive": 0,
+      "total": 12,
+      "max": "-37/64"
+    },
+    {
+      "cohort": "density",
+      "n": 64,
+      "density": 0.5,
+      "positive": 0,
+      "total": 12,
+      "max": "-129/64"
+    },
+    {
+      "cohort": "density",
+      "n": 64,
+      "density": 1,
+      "positive": 0,
+      "total": 12,
+      "max": "-79/16"
+    },
+    {
+      "cohort": "density",
+      "n": 64,
+      "density": 2,
+      "positive": 0,
+      "total": 12,
+      "max": "-21/2"
+    },
+    {
+      "cohort": "density",
+      "n": 64,
+      "density": 4.26,
+      "positive": 0,
+      "total": 12,
+      "max": "-741/32"
+    }
+  ],
+  "stats": {
+    "batch_reopens": 16,
+    "block_receipts": 255,
+    "forest_parity": 100,
+    "independent_boundary_checks": 6,
+    "negative_root_batches": 6,
+    "random_discovery_attempts": 96,
+    "random_discovery_admitted": 0,
+    "source_discovered_batches": 5
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "status": "PASS",
+  "checks": 300,
+  "rows": [
+    {
+      "bits": 8,
+      "N": "169",
+      "old": {
+        "extracted": 53,
+        "affineRank": 53,
+        "status": "CHART",
+        "free": 69,
+        "active": 69,
+        "flats": 254,
+        "vanished": 164,
+        "work": 1267999,
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418
+        }
+      },
+      "new": {
+        "extracted": 53,
+        "affineRank": 53,
+        "free": 69,
+        "status": "CHART",
+        "active": 69,
+        "flats": 254,
+        "vanished": 164,
+        "work": 56333,
+        "ops": {
+          "rowAdds": 1926,
+          "xor": 3133,
+          "entries": 11046,
+          "peak": 6
+        },
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418
+        }
+      }
+    },
+    {
+      "bits": 8,
+      "N": "169",
+      "old": {
+        "extracted": 53,
+        "affineRank": 53,
+        "status": "CHART",
+        "free": 69,
+        "active": 69,
+        "flats": 254,
+        "vanished": 164,
+        "work": 1267999,
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418
+        }
+      },
+      "new": {
+        "extracted": 53,
+        "affineRank": 53,
+        "free": 69,
+        "status": "CHART",
+        "active": 69,
+        "flats": 254,
+        "vanished": 164,
+        "work": 56333,
+        "ops": {
+          "rowAdds": 1926,
+          "xor": 3133,
+          "entries": 11046,
+          "peak": 6
+        },
+        "stats": {
+          "units": 63,
+          "n": 122,
+          "m": 418
+        }
+      }
+    },
+    {
+      "bits": 12,
+      "N": "2773",
+      "old": {
+        "extracted": 117,
+        "affineRank": 117,
+        "status": "CHART",
+        "free": 170,
+        "active": 170,
+        "flats": 634,
+        "vanished": 382,
+        "work": 9250522,
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016
+        }
+      },
+      "new": {
+        "extracted": 117,
+        "affineRank": 117,
+        "free": 170,
+        "status": "CHART",
+        "active": 170,
+        "flats": 634,
+        "vanished": 382,
+        "work": 159287,
+        "ops": {
+          "rowAdds": 4817,
+          "xor": 10096,
+          "entries": 39871,
+          "peak": 10
+        },
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016
+        }
+      }
+    },
+    {
+      "bits": 12,
+      "N": "3233",
+      "old": {
+        "extracted": 117,
+        "affineRank": 117,
+        "status": "CHART",
+        "free": 170,
+        "active": 170,
+        "flats": 634,
+        "vanished": 382,
+        "work": 9251106,
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016
+        }
+      },
+      "new": {
+        "extracted": 117,
+        "affineRank": 117,
+        "free": 170,
+        "status": "CHART",
+        "active": 170,
+        "flats": 634,
+        "vanished": 382,
+        "work": 159194,
+        "ops": {
+          "rowAdds": 4819,
+          "xor": 10086,
+          "entries": 39828,
+          "peak": 10
+        },
+        "stats": {
+          "units": 122,
+          "n": 287,
+          "m": 1016
+        }
+      }
+    },
+    {
+      "bits": 16,
+      "N": "43811",
+      "old": {
+        "extracted": 205,
+        "affineRank": 205,
+        "status": "CHART",
+        "free": 315,
+        "active": 315,
+        "flats": 1182,
+        "vanished": 688,
+        "work": 37085001,
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870
+        }
+      },
+      "new": {
+        "extracted": 205,
+        "affineRank": 205,
+        "free": 315,
+        "status": "CHART",
+        "active": 315,
+        "flats": 1182,
+        "vanished": 688,
+        "work": 338354,
+        "ops": {
+          "rowAdds": 8982,
+          "xor": 23025,
+          "entries": 98781,
+          "peak": 14
+        },
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870
+        }
+      }
+    },
+    {
+      "bits": 16,
+      "N": "43357",
+      "old": {
+        "extracted": 205,
+        "affineRank": 205,
+        "status": "CHART",
+        "free": 315,
+        "active": 315,
+        "flats": 1182,
+        "vanished": 688,
+        "work": 37084476,
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870
+        }
+      },
+      "new": {
+        "extracted": 205,
+        "affineRank": 205,
+        "free": 315,
+        "status": "CHART",
+        "active": 315,
+        "flats": 1182,
+        "vanished": 688,
+        "work": 338349,
+        "ops": {
+          "rowAdds": 8981,
+          "xor": 23025,
+          "entries": 98781,
+          "peak": 14
+        },
+        "stats": {
+          "units": 201,
+          "n": 520,
+          "m": 1870
+        }
+      }
+    },
+    {
+      "bits": 20,
+      "N": "891581",
+      "old": {
+        "extracted": 317,
+        "affineRank": 317,
+        "status": "UNKNOWN",
+        "work": 39996532,
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980
+        }
+      },
+      "new": {
+        "extracted": 317,
+        "affineRank": 317,
+        "free": 504,
+        "status": "CHART",
+        "active": 504,
+        "flats": 1898,
+        "vanished": 1082,
+        "work": 614960,
+        "ops": {
+          "rowAdds": 14415,
+          "xor": 43716,
+          "entries": 200658,
+          "peak": 18
+        },
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980
+        }
+      }
+    },
+    {
+      "bits": 20,
+      "N": "692831",
+      "old": {
+        "extracted": 317,
+        "affineRank": 317,
+        "status": "UNKNOWN",
+        "work": 39998184,
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980
+        }
+      },
+      "new": {
+        "extracted": 317,
+        "affineRank": 317,
+        "free": 504,
+        "status": "CHART",
+        "active": 504,
+        "flats": 1898,
+        "vanished": 1082,
+        "work": 614970,
+        "ops": {
+          "rowAdds": 14417,
+          "xor": 43716,
+          "entries": 200658,
+          "peak": 18
+        },
+        "stats": {
+          "units": 300,
+          "n": 821,
+          "m": 2980
+        }
+      }
+    },
+    {
+      "bits": 24,
+      "N": "9390947",
+      "old": {
+        "extracted": 453,
+        "affineRank": 453,
+        "status": "UNKNOWN",
+        "work": 39999064,
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346
+        }
+      },
+      "new": {
+        "extracted": 453,
+        "affineRank": 453,
+        "free": 737,
+        "status": "CHART",
+        "active": 737,
+        "flats": 2782,
+        "vanished": 1564,
+        "work": 1012712,
+        "ops": {
+          "rowAdds": 21125,
+          "xor": 74009,
+          "entries": 360082,
+          "peak": 22
+        },
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346
+        }
+      }
+    },
+    {
+      "bits": 24,
+      "N": "12637567",
+      "old": {
+        "extracted": 453,
+        "affineRank": 453,
+        "status": "UNKNOWN",
+        "work": 39999057,
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346
+        }
+      },
+      "new": {
+        "extracted": 453,
+        "affineRank": 453,
+        "free": 737,
+        "status": "CHART",
+        "active": 737,
+        "flats": 2782,
+        "vanished": 1564,
+        "work": 1012942,
+        "ops": {
+          "rowAdds": 21124,
+          "xor": 74031,
+          "entries": 360179,
+          "peak": 22
+        },
+        "stats": {
+          "units": 419,
+          "n": 1190,
+          "m": 4346
+        }
+      }
+    },
+    {
+      "bits": 32,
+      "N": "2438779747",
+      "old": {
+        "extracted": 797,
+        "affineRank": 797,
+        "status": "UNKNOWN",
+        "work": 39998084,
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846
+        }
+      },
+      "new": {
+        "extracted": 797,
+        "affineRank": 797,
+        "free": 1335,
+        "status": "CHART",
+        "active": 1335,
+        "flats": 5054,
+        "vanished": 2792,
+        "work": 2271539,
+        "ops": {
+          "rowAdds": 38358,
+          "xor": 170591,
+          "entries": 916668,
+          "peak": 30
+        },
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846
+        }
+      }
+    },
+    {
+      "bits": 32,
+      "N": "2997895471",
+      "old": {
+        "extracted": 797,
+        "affineRank": 797,
+        "status": "UNKNOWN",
+        "work": 39998083,
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846
+        }
+      },
+      "new": {
+        "extracted": 797,
+        "affineRank": 797,
+        "free": 1335,
+        "status": "CHART",
+        "active": 1335,
+        "flats": 5054,
+        "vanished": 2792,
+        "work": 2271872,
+        "ops": {
+          "rowAdds": 38360,
+          "xor": 170621,
+          "entries": 916801,
+          "peak": 30
+        },
+        "stats": {
+          "units": 717,
+          "n": 2132,
+          "m": 7846
+        }
+      }
+    },
+    {
+      "bits": 40,
+      "N": "760479445469",
+      "old": {
+        "extracted": 1237,
+        "affineRank": 1237,
+        "status": "UNKNOWN",
+        "work": 39998469,
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370
+        }
+      },
+      "new": {
+        "extracted": 1237,
+        "affineRank": 1237,
+        "free": 2109,
+        "status": "CHART",
+        "active": 2109,
+        "flats": 7998,
+        "vanished": 4372,
+        "work": 4330550,
+        "ops": {
+          "rowAdds": 60679,
+          "xor": 327221,
+          "entries": 1914078,
+          "peak": 38
+        },
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370
+        }
+      }
+    },
+    {
+      "bits": 40,
+      "N": "724348204039",
+      "old": {
+        "extracted": 1237,
+        "affineRank": 1237,
+        "status": "UNKNOWN",
+        "work": 39998466,
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370
+        }
+      },
+      "new": {
+        "extracted": 1237,
+        "affineRank": 1237,
+        "free": 2109,
+        "status": "CHART",
+        "active": 2109,
+        "flats": 7998,
+        "vanished": 4372,
+        "work": 4330976,
+        "ops": {
+          "rowAdds": 60682,
+          "xor": 327259,
+          "entries": 1914247,
+          "peak": 38
+        },
+        "stats": {
+          "units": 1095,
+          "n": 3346,
+          "m": 12370
+        }
+      }
+    }
+  ]
+}

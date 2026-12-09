@@ -1,0 +1,10 @@
+{
+  "level2": 387420489,
+  "counts": {
+    "addressRoundtrips": 4096,
+    "originalWitnessComparisons": 8176,
+    "sparseHits": 129,
+    "missedSingletonTraces": 129
+  },
+  "scope": "finite independent JS model; no native kernel, no uniform complexity claim"
+}

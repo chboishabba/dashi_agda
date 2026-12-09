@@ -1,0 +1,183 @@
+{
+  "source": "ce9b31e7959d9de8b872aa149af097009ce0842f",
+  "index": "hierarchical",
+  "q": "[\"sub\",\"chain/outer/base/B/seek/10\",1]",
+  "h": 11101,
+  "t": 10600000000,
+  "cursor": 2,
+  "extent": 103791,
+  "dispatch": 4588425,
+  "lookups": 19856842,
+  "skips": 10595411575,
+  "shifts": 1,
+  "work": {
+    "cellReads": 85998848,
+    "cellWrites": 2075360,
+    "indexUpdates": 4150720,
+    "blockTests": 1300496,
+    "symbolTests": 17758658,
+    "cacheHits": 172035,
+    "blockSkips": 82466583,
+    "skippedCells": 10520103100,
+    "treeUpdates": 7437114,
+    "treeTests": 10142247
+  },
+  "mode": "success",
+  "reads": [
+    {
+      "h": 1,
+      "t": 3219,
+      "cursor": 2,
+      "view": [
+        "D:W/H",
+        "D:W/0",
+        "D:W/e",
+        "D:W/S",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    },
+    {
+      "h": 2,
+      "t": 10547162095,
+      "cursor": 2,
+      "view": [
+        "D:W/H",
+        "D:W/1",
+        "D:W/e",
+        "D:W/S",
+        "D:W/e",
+        "D:W/old",
+        "D:W/c:G",
+        "D:W/c:A",
+        "D:W/c:e",
+        "D:W/c:e",
+        "D:W/c:o",
+        "D:W/c:e",
+        "D:W/end"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "outer/base/A/",
+      "q": "chain/outer/base/A/exec/0",
+      "h": 10,
+      "t": 4434,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/D/",
+      "q": "chain/outer/base/D/g/exec/0",
+      "h": 588,
+      "t": 787661,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/B/",
+      "q": "chain/outer/base/B/start",
+      "h": 3462,
+      "t": 13341929,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/T/",
+      "q": "chain/outer/base/T/exec/0",
+      "h": 7972,
+      "t": 44182905,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/J/",
+      "q": "chain/outer/base/J/exec/0",
+      "h": 14555,
+      "t": 140431720,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/outer/",
+      "q": "chain/outer/outer/scanO",
+      "h": 14555,
+      "t": 255913519,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/sel/",
+      "q": "chain/outer/sel/init",
+      "h": 44556,
+      "t": 1185852620,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "decodeBridge/",
+      "q": "chain/decodeBridge/start",
+      "h": 44563,
+      "t": 10544696385,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "decode/",
+      "q": "chain/decode/exec/0",
+      "h": 64371,
+      "t": 10545646312,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "retire/",
+      "q": "chain/retire/seekO",
+      "h": 64371,
+      "t": 10545652133,
+      "cursor": 2,
+      "update": 1
+    },
+    {
+      "name": "outer/base/A/",
+      "q": "chain/outer/base/A/exec/0",
+      "h": 15,
+      "t": 10547163736,
+      "cursor": 2,
+      "update": 2
+    },
+    {
+      "name": "outer/base/D/",
+      "q": "chain/outer/base/D/g/exec/0",
+      "h": 598,
+      "t": 10547958311,
+      "cursor": 2,
+      "update": 2
+    },
+    {
+      "name": "outer/base/B/",
+      "q": "chain/outer/base/B/start",
+      "h": 3890,
+      "t": 10564317920,
+      "cursor": 2,
+      "update": 2
+    }
+  ],
+  "fixture": {
+    "n": 1,
+    "s": 1,
+    "b": 101,
+    "word": [
+      0,
+      1
+    ],
+    "synthetic": true
+  },
+  "checked": 1,
+  "complete": false,
+  "bounded": true
+}

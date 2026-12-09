@@ -8,7 +8,7 @@ open import Agda.Builtin.Bool using (Bool)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using ([]; _∷_)
 open import Agda.Builtin.Maybe using (Maybe; nothing; just)
-open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_; _^_)
 open import Data.Nat.Base using (_≤_)
 open import Data.Product using (_×_; _,_)
 import Data.Fin.Base as Fin
@@ -20,6 +20,7 @@ import DASHI.Mathematics.Complexity.ConcreteTapeCanonicalCellBitsExact as Canoni
 import DASHI.Mathematics.Complexity.ConcreteTapeRuleSelectorExact as Selector
 import DASHI.Mathematics.Complexity.ConcreteTapeFixedDimensionDecodeExact as Decode
 import DASHI.Mathematics.Complexity.ConcreteTapeEndpointCNFExact as Endpoint
+import DASHI.Mathematics.Complexity.ConcreteTapeSelectedRuleWindowCNFExact as Selected
 import DASHI.Mathematics.Complexity.CNFStreamingSeekExact as Seek
 import DASHI.Mathematics.Complexity.ConcreteTapeGlobalCookLevinStreamingClauseCostExact as ClauseBudget
 import DASHI.Mathematics.Complexity.ConcreteTapeGlobalCookLevinStreamingClauseCostedExact as CostedClause
@@ -404,3 +405,54 @@ streamedCookBitCostedWorkBound
 ------------------------------------------------------------------------
 -- Returned bit and charged work now come from the SAME streamed recursion.
 ------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------
+-- Section 62: reuse the existing closed clause budget uniformly over
+-- changing input and clock dimensions of ONE fixed machine.
+-- This is in the existing predicate/cell-visit currency, not a physical
+-- standard-TM run certificate. No new tableau or bit generator.
+------------------------------------------------------------------------
+
+fixedMachineBitEnvelope :
+  Local.ConcreteTapeMachine → Nat → Nat
+fixedMachineBitEnvelope machine N =
+  suc (suc
+    (((N * N) * (2 ^ Selected.TransitionLocalWidth machine)
+       + N * Canonical.CellWidth machine)
+       + N * (2 ^ Endpoint.AcceptanceLocalWidth machine)))
+
+bitStepBudgetUniform :
+  (machine : Local.ConcreteTapeMachine) (steps cols N : Nat) →
+  steps ≤ N → cols ≤ N →
+  bitStepBudget machine steps cols ≤ fixedMachineBitEnvelope machine N
+bitStepBudgetUniform machine steps cols N steps≤N cols≤N =
+  NatP.s≤s (NatP.s≤s
+    (NatP.+-mono-≤
+      (NatP.+-mono-≤
+        (NatP.*-mono-≤
+          (NatP.*-mono-≤ steps≤N
+            (NatP.≤-trans (NatP.m∸n≤m cols 2) cols≤N))
+          NatP.≤-refl)
+        (NatP.*-mono-≤ cols≤N NatP.≤-refl))
+      (NatP.*-mono-≤ cols≤N NatP.≤-refl)))
+
+streamedCookBitFixedMachineUniform :
+  ∀ {machine : Local.ConcreteTapeMachine}
+    (stateCoverage : Canonical.EnumerationCoverage (Local.finiteState machine))
+    (symbolCoverage : Canonical.EnumerationCoverage (Local.finiteSymbol machine))
+    (nonempty : Selector.NonemptyRuleTable machine)
+    (steps cols : Nat)
+    (initialTarget : CNF.Bits (Decode.RowBitsWidth machine cols))
+    (index N : Nat) →
+    steps ≤ N → cols ≤ N →
+  work (streamedCookBitCosted
+    stateCoverage symbolCoverage nonempty steps cols initialTarget index)
+  ≤ suc index * fixedMachineBitEnvelope machine N
+streamedCookBitFixedMachineUniform {machine}
+    stateCoverage symbolCoverage nonempty steps cols initialTarget index N steps≤N cols≤N =
+  NatP.≤-trans
+    (streamedCookBitCostedWorkBound
+      stateCoverage symbolCoverage nonempty steps cols initialTarget index)
+    (NatP.*-mono-≤ NatP.≤-refl
+      (bitStepBudgetUniform machine steps cols N steps≤N cols≤N))

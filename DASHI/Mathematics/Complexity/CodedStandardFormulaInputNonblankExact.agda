@@ -12,6 +12,7 @@ open import Agda.Builtin.Nat using (zero; suc)
 import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
 import DASHI.Mathematics.Complexity.CodedFiniteStandardMachineExact as Coded
 import DASHI.Mathematics.Complexity.CodedStandardPolynomialDeciderExact as Decider
+import DASHI.Mathematics.Complexity.CodedStandardHaltingPolynomialDeciderExact as Halting
 import DASHI.Mathematics.Complexity.ConcreteTapeGuardedNonblankExact as GuardedNonblank
 import DASHI.Mathematics.Complexity.ConcreteTapeNonblankWriteBoundExact as Nonblank
 import DASHI.Mathematics.Complexity.PNotEqualsNPCookFormulaBinaryCodecExact as Binary
@@ -72,3 +73,57 @@ formulaInputNonblankCountExact witness formula =
 -- The literal payload size and nonblank information content therefore coincide
 -- for the canonical coded BooleanFormula input.
 ------------------------------------------------------------------------
+
+-- The actual-halting witness uses the identical literal binary codec.
+haltingMappedBitsNonblankCountExact :
+  ∀ {decider : Cook.BooleanFormula → Bool}
+    (witness : Halting.CodedStandardHaltingPolynomialDecider decider)
+    (bits : List Bool) →
+  Nonblank.nonblankCount
+    (Coded.canonicalFinEnumeration
+      (Coded.symbolCount (Halting.code witness)))
+    (Coded.blank (Halting.code witness))
+    (Decider.mapFormulaBits
+      (Halting.zeroSymbol witness)
+      (Halting.oneSymbol witness)
+      bits)
+  ≡ Binary.listLength bits
+haltingMappedBitsNonblankCountExact witness [] = refl
+haltingMappedBitsNonblankCountExact witness (false ∷ bits)
+  rewrite GuardedNonblank.nonblankBitOneFromDistinct
+            (Coded.canonicalFinEnumeration
+              (Coded.symbolCount (Halting.code witness)))
+            (Coded.blank (Halting.code witness))
+            (Halting.zeroSymbol witness)
+            (Halting.zeroSymbolNotBlank witness)
+        | haltingMappedBitsNonblankCountExact witness bits =
+  refl
+haltingMappedBitsNonblankCountExact witness (true ∷ bits)
+  rewrite GuardedNonblank.nonblankBitOneFromDistinct
+            (Coded.canonicalFinEnumeration
+              (Coded.symbolCount (Halting.code witness)))
+            (Coded.blank (Halting.code witness))
+            (Halting.oneSymbol witness)
+            (Halting.oneSymbolNotBlank witness)
+        | haltingMappedBitsNonblankCountExact witness bits =
+  refl
+
+haltingFormulaInputNonblankCountExact :
+  ∀ {decider : Cook.BooleanFormula → Bool}
+    (witness : Halting.CodedStandardHaltingPolynomialDecider decider)
+    (formula : Cook.BooleanFormula) →
+  Nonblank.nonblankCount
+    (Coded.canonicalFinEnumeration
+      (Coded.symbolCount (Halting.code witness)))
+    (Coded.blank (Halting.code witness))
+    (Decider.formulaInput
+      (Halting.code witness)
+      (Halting.zeroSymbol witness)
+      (Halting.oneSymbol witness)
+      formula)
+  ≡ Binary.formulaBitCodeLength formula
+haltingFormulaInputNonblankCountExact witness formula =
+  haltingMappedBitsNonblankCountExact
+    witness
+    (Binary.encodeFormulaBits formula)
+

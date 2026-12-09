@@ -1,0 +1,13 @@
+{
+  "source_commit": "e69e16290ad5926afe527bb3a68a5bb86652dbe8",
+  "execution": "V8 exact integer/rational geometry controls; no kernel or spectral existence execution",
+  "stars": 12,
+  "starPairs": 52650,
+  "trees": 96,
+  "treePairs": 21624,
+  "laminarPairs": 19120,
+  "geometricMeanCover": {
+    "candidateSum": 10,
+    "coverSum": 6
+  }
+}

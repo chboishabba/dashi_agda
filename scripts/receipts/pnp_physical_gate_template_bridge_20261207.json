@@ -1,0 +1,12 @@
+{
+  "source": "ea9cea71bfec7e417d47d994bfccf53555c43843",
+  "method": "local V8 exact source finite table controls",
+  "cases": 3,
+  "words": 3861,
+  "clauses": 58,
+  "checks": 26,
+  "maxSteps": 14797071,
+  "maxExtent": 5590,
+  "gateRules": 5901300,
+  "templateRules": 21924
+}

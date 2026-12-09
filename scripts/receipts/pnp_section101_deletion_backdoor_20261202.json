@@ -1,0 +1,63 @@
+{
+  "checks": 625,
+  "rows": [
+    {
+      "n": 32,
+      "k": 3,
+      "old": "WITNESS",
+      "oldWork": 5640,
+      "new": "WITNESS",
+      "newWork": 9775,
+      "deletion": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "n": 64,
+      "k": 4,
+      "old": "WITNESS",
+      "oldWork": 1582431,
+      "new": "WITNESS",
+      "newWork": 31251,
+      "deletion": [
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "n": 128,
+      "k": 5,
+      "old": "WITNESS",
+      "oldWork": 15990455,
+      "new": "WITNESS",
+      "newWork": 127778,
+      "deletion": [
+        5,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "n": 256,
+      "k": 6,
+      "old": "UNKNOWN",
+      "oldWork": 49997932,
+      "new": "WITNESS",
+      "newWork": 185338,
+      "deletion": [
+        3,
+        6,
+        1,
+        2,
+        4,
+        5
+      ]
+    }
+  ]
+}

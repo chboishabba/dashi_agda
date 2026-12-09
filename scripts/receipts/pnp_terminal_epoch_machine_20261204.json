@@ -1,0 +1,37 @@
+{
+  "entry": "791a17709d00413d3d8a39c948acaa67a94e567d",
+  "scope": "Exact locally executed full standalone script; original finite-control model matching transition semantics, not Lean kernel acceptance.",
+  "expected_blob": "b309ff0ea92c7b1408d608bdb1a8458d5aeca3fa",
+  "states": 109,
+  "work_symbols": 12,
+  "transitions": 3924,
+  "small_promise_controls": 336,
+  "peak_transitions_per_N": 10.34375,
+  "large_columns": [
+    "N",
+    "pattern_period",
+    "low_steps",
+    "mismatch_steps"
+  ],
+  "large": [
+    [
+      4096,
+      16,
+      14653,
+      14653
+    ],
+    [
+      16384,
+      32,
+      48919,
+      48919
+    ],
+    [
+      65536,
+      64,
+      173975,
+      173975
+    ]
+  ],
+  "arbitrary_small_inputs_terminated": 8191
+}

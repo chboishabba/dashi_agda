@@ -1,0 +1,671 @@
+{
+  "status": "PASS",
+  "fixtures": 70,
+  "original": 13164,
+  "coverage": 12231,
+  "rankChecks": 438,
+  "verified": 121,
+  "unknown": 89,
+  "controls": [
+    {
+      "name": "reverse equality",
+      "N": 4,
+      "T": 4,
+      "graph": 12,
+      "nonreject": 4,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 2,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "4",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 7,
+            "rowAdds": 13,
+            "rowOps": 4,
+            "prefixClasses": 12,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 2,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "4",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 7,
+            "rowAdds": 13,
+            "rowOps": 4,
+            "prefixClasses": 12,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 4,
+          "maxRank": 0,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 3,
+          "selected": 4,
+          "word": "4",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 0,
+            "rowAdds": 0,
+            "rowOps": 0,
+            "prefixClasses": 23,
+            "terminals": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 6,
+      "T": 6,
+      "graph": 29,
+      "nonreject": 8,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 3,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "8",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 22,
+            "rowAdds": 33,
+            "rowOps": 26,
+            "prefixClasses": 29,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 3,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "8",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 22,
+            "rowAdds": 33,
+            "rowOps": 26,
+            "prefixClasses": 29,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 4,
+          "maxRank": 1,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 3,
+          "selected": 4,
+          "word": "8",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 12,
+            "rowAdds": 24,
+            "rowOps": 0,
+            "prefixClasses": 43,
+            "terminals": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 8,
+      "T": 8,
+      "graph": 62,
+      "nonreject": 16,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 4,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "16",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 53,
+            "rowAdds": 85,
+            "rowOps": 88,
+            "prefixClasses": 62,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 4,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "16",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 53,
+            "rowAdds": 85,
+            "rowOps": 88,
+            "prefixClasses": 62,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 4,
+          "maxRank": 2,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 3,
+          "selected": 4,
+          "word": "16",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 40,
+            "rowAdds": 80,
+            "rowOps": 24,
+            "prefixClasses": 79,
+            "terminals": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 10,
+      "T": 10,
+      "graph": 143,
+      "nonreject": 32,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 5,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "32",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 132,
+            "rowAdds": 185,
+            "rowOps": 288,
+            "prefixClasses": 143,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 5,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "32",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 132,
+            "rowAdds": 185,
+            "rowOps": 288,
+            "prefixClasses": 143,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 4,
+          "maxRank": 3,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 3,
+          "selected": 4,
+          "word": "32",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 116,
+            "rowAdds": 184,
+            "rowOps": 140,
+            "prefixClasses": 163,
+            "terminals": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 12,
+      "T": 12,
+      "graph": 304,
+      "nonreject": 64,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 6,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "64",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 291,
+            "rowAdds": 429,
+            "rowOps": 766,
+            "prefixClasses": 304,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 6,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 1,
+          "selected": 1,
+          "word": "64",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 291,
+            "rowAdds": 429,
+            "rowOps": 766,
+            "prefixClasses": 304,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 4,
+          "maxRank": 4,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 3,
+          "selected": 4,
+          "word": "64",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 272,
+            "rowAdds": 432,
+            "rowOps": 464,
+            "prefixClasses": 327,
+            "terminals": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "two stop-position affine fibres",
+      "N": 4,
+      "T": 4,
+      "graph": 8,
+      "nonreject": 8,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 4,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 11,
+            "rowOps": 1,
+            "prefixClasses": 8,
+            "terminals": 2
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 2,
+          "maxRank": 2,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 2,
+          "selected": 2,
+          "word": "2",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 1,
+            "rowAdds": 10,
+            "rowOps": 0,
+            "prefixClasses": 8,
+            "terminals": 2
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 3,
+          "maxRank": 2,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 2,
+          "selected": 3,
+          "word": "2",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 0,
+            "rowAdds": 8,
+            "rowOps": 0,
+            "prefixClasses": 11,
+            "terminals": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "two stop-position affine fibres",
+      "N": 8,
+      "T": 4,
+      "graph": 8,
+      "nonreject": 128,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 8,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 27,
+            "rowOps": 5,
+            "prefixClasses": 8,
+            "terminals": 2
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 2,
+          "maxRank": 6,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 2,
+          "selected": 2,
+          "word": "2",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 1,
+            "rowAdds": 26,
+            "rowOps": 0,
+            "prefixClasses": 8,
+            "terminals": 2
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 3,
+          "maxRank": 6,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 2,
+          "selected": 3,
+          "word": "2",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 0,
+            "rowAdds": 32,
+            "rowOps": 0,
+            "prefixClasses": 11,
+            "terminals": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "two stop-position affine fibres",
+      "N": 12,
+      "T": 4,
+      "graph": 8,
+      "nonreject": 2048,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 12,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 43,
+            "rowOps": 9,
+            "prefixClasses": 8,
+            "terminals": 2
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 2,
+          "maxRank": 10,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 2,
+          "selected": 2,
+          "word": "2",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 1,
+            "rowAdds": 42,
+            "rowOps": 0,
+            "prefixClasses": 8,
+            "terminals": 2
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 3,
+          "maxRank": 10,
+          "status": "WITNESS",
+          "weight": 1,
+          "rank": 2,
+          "selected": 3,
+          "word": "2",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 0,
+            "rowAdds": 56,
+            "rowOps": 0,
+            "prefixClasses": 11,
+            "terminals": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "nonlinear full hull",
+      "N": 4,
+      "T": 2,
+      "graph": 5,
+      "nonreject": 12,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 4,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 8,
+            "rowOps": 0,
+            "prefixClasses": 5,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 4,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 8,
+            "rowOps": 0,
+            "prefixClasses": 5,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 3,
+          "maxRank": 2,
+          "status": "WITNESS",
+          "weight": 2,
+          "rank": 2,
+          "selected": 3,
+          "word": "3",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 0,
+            "rowAdds": 12,
+            "rowOps": 0,
+            "prefixClasses": 7,
+            "terminals": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "nonlinear full hull",
+      "N": 8,
+      "T": 2,
+      "graph": 5,
+      "nonreject": 192,
+      "results": [
+        {
+          "depth": 0,
+          "group": "global",
+          "hulls": 1,
+          "maxRank": 8,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 16,
+            "rowOps": 0,
+            "prefixClasses": 5,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 0,
+          "group": "position",
+          "hulls": 1,
+          "maxRank": 8,
+          "status": "UNKNOWN",
+          "weight": null,
+          "rank": null,
+          "selected": null,
+          "word": null,
+          "envelopeStatus": "EMPTY",
+          "stats": {
+            "joins": 2,
+            "rowAdds": 16,
+            "rowOps": 0,
+            "prefixClasses": 5,
+            "terminals": 1
+          }
+        },
+        {
+          "depth": 2,
+          "group": "position",
+          "hulls": 3,
+          "maxRank": 6,
+          "status": "WITNESS",
+          "weight": 2,
+          "rank": 2,
+          "selected": 3,
+          "word": "3",
+          "envelopeStatus": null,
+          "stats": {
+            "joins": 0,
+            "rowAdds": 36,
+            "rowOps": 0,
+            "prefixClasses": 7,
+            "terminals": 3
+          }
+        }
+      ]
+    }
+  ]
+}

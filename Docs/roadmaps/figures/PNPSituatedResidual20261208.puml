@@ -1,0 +1,31 @@
+@startuml
+title Situated residual acquisition
+skinparam monochrome true
+skinparam shadowing false
+start
+:Retain original source and coordinate map;
+:Choose homogeneous reference sign;
+:Restrict future forbidden sets;
+repeat
+  :Normalize sparse forms and exact forbidden masks;
+  if (Exact contradiction?) then (yes)
+    :Return empty for this residual;
+    stop
+  endif
+  if (Previously solved local block?) then (yes)
+    :Reuse count or witness in local coordinates;
+  else (no)
+    if (Unary forced sign?) then (yes)
+      :Restrict forced coordinate;
+    elseif (Witness goal and all forms binary?) then (yes)
+      :Use original SCC implication chart;
+    elseif (Independent residual components?) then (yes)
+      :Solve each local block and compose;
+    else (no)
+      :Branch on selected active sign;
+    endif
+  endif
+repeat while (Unresolved residual?) is (yes)
+:Reopen original coordinates and verify;
+stop
+@enduml

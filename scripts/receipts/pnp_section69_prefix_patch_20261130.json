@@ -1,0 +1,48 @@
+{
+  "status": "PASS_WITH_TIMING_CAVEAT",
+  "prefix": {
+    "blob": "c355db6e3549762b48ea2e24af1aefc2eec59428",
+    "cover_checks": 87890,
+    "synthesis_rounds": 284,
+    "sat_calls": 574,
+    "cnf_variables": 15114,
+    "cnf_clauses": 123067,
+    "merge_checks": 116,
+    "merge_yes": 102,
+    "refinements": 168,
+    "large_prefix_checks": 20,
+    "scope": "local Python/SymPy normal completion; SAT result cross-checked against independent finite B2 enumeration"
+  },
+  "pointPatch": {
+    "blob": "98fc0b1e26041e69a9f73c2ffb9ccbf59ae7412c",
+    "point_checks": 1396052,
+    "rivals": 2035,
+    "sat_calls": 25,
+    "cnf_variables": 373,
+    "cnf_clauses": 1069,
+    "sat_unique_mismatch": 25,
+    "patch_checks": 311688,
+    "patch_budget_admissions": 2136,
+    "patch_budget_refusals": 37314,
+    "needle_bypasses": 9,
+    "hybrid_checks": 116,
+    "baseline_sat_calls": 566,
+    "hybrid_sat_calls": 348,
+    "fast_path": 47,
+    "fallback": 69,
+    "scope": "complete PASS JSON produced; outer tool invocation timed out near 90s and normal exit not independently captured; not a clean 90s acceptance; SAT counts depend on solver order"
+  },
+  "visual": {
+    "blob": "a94c46dcb867b320cf1d316ea0353ac6f2eb4dbb",
+    "dimensions": [
+      1040,
+      760
+    ],
+    "xml": "PASS",
+    "accessibleTitleDescription": "PASS",
+    "renderedAndVisuallyInspected": true
+  },
+  "static": "both Python files py_compile PASS; source and visual Git blobs match locally inspected bytes",
+  "native": "Lean/Lake/Agda/Elan absent; proof bodies source-written, kernel pending",
+  "scope": "finite controls only; no uniform polynomial or superpolynomial lower bound; no CI, no subagents, no ITIR proof-search connector available"
+}

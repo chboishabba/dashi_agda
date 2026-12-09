@@ -1,0 +1,1604 @@
+{
+  "status": "PASS",
+  "scope": "actual Section65 canonical run and replay; correct length-specialized finite-control lookup machines; delay pair is cost-blind geometry control, not MMW oracle implementation",
+  "stats": {
+    "originalRuns": 3312,
+    "componentComparisons": 61504,
+    "correctnessChecks": 3312,
+    "positiveReplays": 9936,
+    "oracleSemanticPairs": 828,
+    "ordinaryExtraSteps": 6624
+  },
+  "rows": [
+    {
+      "N": 2,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        3
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 2,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        3,
+        1
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 3,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        3,
+        1
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        4
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 8,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        8,
+        8
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 8,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        8,
+        8
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 8,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        8,
+        8
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 8,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        8,
+        8
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 4,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 1,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        16
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 20,
+      "acceptingLabels": 4,
+      "maxAcceptingRectangle": 2,
+      "maxInputOwners": 3,
+      "acceptedSizes": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        4,
+        1
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 20,
+      "acceptingLabels": 4,
+      "maxAcceptingRectangle": 2,
+      "maxInputOwners": 3,
+      "acceptedSizes": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 4,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        4,
+        1
+      ]
+    },
+    {
+      "N": 8,
+      "s": 0,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 5,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 32,
+      "acceptingLabels": 16,
+      "maxAcceptingRectangle": 6,
+      "maxInputOwners": 3,
+      "acceptedSizes": [
+        6,
+        4,
+        4,
+        4,
+        4,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 19,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        19,
+        19
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 32,
+      "acceptingLabels": 16,
+      "maxAcceptingRectangle": 6,
+      "maxInputOwners": 3,
+      "acceptedSizes": [
+        6,
+        4,
+        4,
+        4,
+        4,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 19,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        19,
+        19
+      ]
+    },
+    {
+      "N": 8,
+      "s": 1,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 38,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        38
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 0,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 0,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 3,
+      "observedLabels": 30,
+      "acceptingLabels": 16,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 3,
+      "acceptedSizes": [
+        16,
+        8,
+        8,
+        10,
+        8,
+        10,
+        8,
+        8,
+        8,
+        8,
+        10,
+        8,
+        10,
+        8,
+        8,
+        16
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 6,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 76,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        76,
+        76
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 1,
+      "delay": 0,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 3,
+      "observedLabels": 30,
+      "acceptingLabels": 16,
+      "maxAcceptingRectangle": 16,
+      "maxInputOwners": 3,
+      "acceptedSizes": [
+        16,
+        8,
+        8,
+        10,
+        8,
+        10,
+        8,
+        8,
+        8,
+        8,
+        10,
+        8,
+        10,
+        8,
+        8,
+        16
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 6,
+      "observedLabels": 4,
+      "acceptingLabels": 2,
+      "maxAcceptingRectangle": 76,
+      "maxInputOwners": 2,
+      "acceptedSizes": [
+        76,
+        76
+      ]
+    },
+    {
+      "N": 8,
+      "s": 2,
+      "move": 1,
+      "delay": 8,
+      "b": 9,
+      "observedLabels": 2,
+      "acceptingLabels": 1,
+      "maxAcceptingRectangle": 152,
+      "maxInputOwners": 1,
+      "acceptedSizes": [
+        152
+      ]
+    }
+  ]
+}

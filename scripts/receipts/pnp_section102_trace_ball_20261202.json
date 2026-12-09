@@ -1,0 +1,36 @@
+{
+  "tests": 1293,
+  "points": 14100,
+  "empty": 433,
+  "hit": 860,
+  "omitted": 9584,
+  "controls": [
+    {
+      "N": 8,
+      "old": "UNKNOWN",
+      "reason": "degree",
+      "new": "WITNESS",
+      "patch": 0,
+      "omitted": 4,
+      "work": 1368
+    },
+    {
+      "N": 32,
+      "old": "UNKNOWN",
+      "reason": "degree",
+      "new": "WITNESS",
+      "patch": 0,
+      "omitted": 4,
+      "work": 12168
+    },
+    {
+      "N": 128,
+      "old": "UNKNOWN",
+      "reason": "degree",
+      "new": "WITNESS",
+      "patch": 0,
+      "omitted": 4,
+      "work": 159048
+    }
+  ]
+}
