@@ -7,6 +7,9 @@ mode="--smoke"
 if [ "$#" -gt 0 ]; then mode="$1"; fi
 export PYTHONPATH="scripts:."
 python3 -m unittest discover -s scripts -p 'test_ksw668_f8_*.py' -v
+python3 scripts/test_ksw668_f8_moving_maxcut.py
+python3 scripts/test_ksw668_f8_non_glancing_source.py
+python3 scripts/ksw668_f8_non_glancing_source.py
 if [ "$mode" = "--smoke" ]; then
   echo "F8 smoke PASS only: 255 distinct local source-level tests."
   echo "3D tensor/Weyl convergence, Agda, matter action and observation NOT ACCEPTED."
