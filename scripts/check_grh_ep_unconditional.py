@@ -29,7 +29,8 @@ NAMES = ('actual_zero_line', 'actual_principal_source', 'unconditional_ep1',
          'unconditional_interval_count', 'unconditional_interval_witness',
          'actual_level_zero_line', 'unconditional_enclosed_interval_count',
          'unconditional_weighted_interval_count', 'exhausted_frame_lower_consistency',
-         'unconditional_weighted_enclosed_interval_count')
+         'unconditional_weighted_enclosed_interval_count',
+         'exhausted_histogram_glue','exhausted_character_glue')
 PREFIX = 'Dashi.GRHEPAlpogeUnconditionalExact.'
 AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 ARITH_PREFIX = 'Dashi.GRHEPIntervalAcquisitionExact.'
@@ -147,7 +148,7 @@ def self_test():
     import tempfile
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
-    assert len(EXPECTED) == 44 and len(audit(good)) == len(EXPECTED)
+    assert len(EXPECTED) == 46 and len(audit(good)) == len(EXPECTED)
     leaf = "'Dashi.EPReceipt.receipt_count' depends on axioms: [Classical.choice]"
     assert audit(leaf, {'Dashi.EPReceipt.receipt_count'}) == {
         'Dashi.EPReceipt.receipt_count':['Classical.choice']}
@@ -177,7 +178,7 @@ def self_test():
     except ValueError: pass
     else: raise AssertionError('accepted mismatched package pin')
     print('PASS: shared package pins and mismatch refusal')
-    print('PASS: comment/import parsing, forty-four axiom receipts, three receipt refusals, graph order and three graph refusals')
+    print('PASS: comment/import parsing, forty-six axiom receipts, three receipt refusals, graph order and three graph refusals')
 
 
 def main():

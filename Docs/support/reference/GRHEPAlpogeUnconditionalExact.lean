@@ -289,4 +289,50 @@ theorem unconditional_weighted_enclosed_interval_count {q a lo hi k : ℕ} [NeZe
 #print axioms Dashi.GRHEPLocalPowerBudgetExact.endpointLedger_consumer_square
 #print axioms Dashi.GRHEPLocalPowerBudgetExact.ledger_recovers_main
 
+-- Exact count composition is a DIFFERENT commuting square from the
+-- analytical ledger: it has no endpoint-loss correction and no clamp.
+-- The two admitted traces cover all residues of adjacent intervals.
+open Dashi.GRHJournalEuclideanExact in
+theorem exhausted_histogram_glue {q lo mid hi : ℕ}
+    (hq : 0<q) (hl : lo≤mid) (hh : mid≤hi)
+    (bl br : Fin q → List Bool) (cl cr : Fin q → ℕ)
+    (tl : ∀ a, FrameTrace q a.val lo (bl a) (cl a))
+    (tr : ∀ a, FrameTrace q a.val mid (br a) (cr a))
+    (hcl : ∀ a, cl a≤mid) (hcr : ∀ a, cr a≤hi)
+    (hel : ∀ a, mid<nextAddress q a.val lo (bl a))
+    (her : ∀ a, hi<nextAddress q a.val mid (br a)) :
+    (fun a : Fin q => hits (bl a)+hits (br a)) =
+      (fun a : Fin q => publicCount q a.val hi-publicCount q a.val lo) := by
+  funext a
+  change hits (bl a)+hits (br a)=_
+  rw [← frameTrace_exhausted hq (tl a) (hcl a) (hel a),
+      ← frameTrace_exhausted hq (tr a) (hcr a) (her a)]
+  exact (Dashi.GRHEPIntervalAcquisitionExact.publicCount_interval_compose q a.val lo mid hi hl hh).symm
+
+-- Character projection and exact interval composition commute over any
+-- semiring, provided both histograms use the same weight / field chart.
+open Dashi.GRHJournalEuclideanExact in
+theorem exhausted_character_glue {q lo mid hi : ℕ} {R : Type*} [Semiring R]
+    (hq : 0<q) (hl : lo≤mid) (hh : mid≤hi)
+    (bl br : Fin q → List Bool) (cl cr : Fin q → ℕ)
+    (tl : ∀ a, FrameTrace q a.val lo (bl a) (cl a))
+    (tr : ∀ a, FrameTrace q a.val mid (br a) (cr a))
+    (hcl : ∀ a, cl a≤mid) (hcr : ∀ a, cr a≤hi)
+    (hel : ∀ a, mid<nextAddress q a.val lo (bl a))
+    (her : ∀ a, hi<nextAddress q a.val mid (br a))
+    (weight : Fin q → R) :
+    (∑ a : Fin q, (hits (bl a):R)*weight a) +
+      (∑ a : Fin q, (hits (br a):R)*weight a) =
+      ∑ a : Fin q, ((publicCount q a.val hi-publicCount q a.val lo:ℕ):R)*weight a := by
+  classical
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [← add_mul, ← Nat.cast_add]
+  exact congrArg (fun n : ℕ => (n:R)*weight a)
+    (congrFun (exhausted_histogram_glue hq hl hh bl br cl cr tl tr hcl hcr hel her) a)
+
+#print axioms exhausted_histogram_glue
+#print axioms exhausted_character_glue
+
 end Dashi.GRHEPAlpogeUnconditionalExact

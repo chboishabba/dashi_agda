@@ -15,7 +15,8 @@ module DASHI.Analysis.RHGRHIndexedZeroZetaResidualFluxExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; suc; _+_)
 open import Agda.Builtin.Bool using (Bool)
-open import Relation.Binary.PropositionalEquality using (trans; cong; cong₂)
+open import Relation.Binary.PropositionalEquality using (trans; cong; cong₂; sym)
+import Relation.Binary.PropositionalEquality as Eq
 import DASHI.Analysis.RHGRHIndexedZeroZetaPhaseResidualWeldExact as P
 import DASHI.Analysis.ZetaIrrationalFibreCommutingSquareBidiExact as Stage
 
@@ -241,3 +242,90 @@ module WeightedSectionSquare
   consumerAgreement : ∀ {Y : Set} (read : Ledger → Y) (s : Split) →
     read (observeJoined (glue s)) ≡ read (observeFine (childLedgers s))
   consumerAgreement = Stage.squareConsumerAgreement square
+
+  -- The original zeta reflection is an independent commuting face:
+  -- it preserves the full split residual and historical observation.
+  phaseConsumerAgreement : ∀ {Index Sign Y : Set} (read : Ledger → Y)
+    (f : P.IndexedZeroPhaseFrame Index Sign Split) →
+    read (observeJoined (glue (Frame.residual (P.reflectFrame f)))) ≡
+    read (observeFine (childLedgers (Frame.residual f)))
+  phaseConsumerAgreement read f =
+    trans (P.consumerReflectsAt
+      (λ x → read (observeJoined (glue (Frame.residual x))))
+      (residualConsumerReflects (λ s → read (observeJoined (glue s)))) f)
+      (consumerAgreement read (Frame.residual f))
+
+-- Discharge the two seam laws using ordinary abelian-group laws. No
+-- assumed square, cancellation axiom specific to EP3, or zeta identity.
+-- This is generic algebra; the actual real/root-budget specialization is
+-- in Lean, not claimed as cross-kernel transport.
+module WeightedSectionAdditiveGroup
+  (R : Set) (_⊕_ : R → R → R) (neg : R → R) (e : R)
+  (assoc : ∀ x y z → (x ⊕ y) ⊕ z ≡ x ⊕ (y ⊕ z))
+  (comm : ∀ x y → x ⊕ y ≡ y ⊕ x)
+  (unit : ∀ x → x ⊕ e ≡ x)
+  (inverse : ∀ x → neg x ⊕ x ≡ e) where
+
+  open Eq.≡-Reasoning
+  infixl 6 _⊖_
+  _⊖_ : R → R → R
+  x ⊖ y = x ⊕ neg y
+
+  swapTail : ∀ x y z → (x ⊕ y) ⊕ z ≡ (x ⊕ z) ⊕ y
+  swapTail x y z = begin
+    (x ⊕ y) ⊕ z ≡⟨ assoc x y z ⟩
+    x ⊕ (y ⊕ z) ≡⟨ cong (λ u → x ⊕ u) (comm y z) ⟩
+    x ⊕ (z ⊕ y) ≡⟨ sym (assoc x z y) ⟩
+    (x ⊕ z) ⊕ y ∎
+
+  shuffle : ∀ a b c d → (a ⊕ b) ⊕ (c ⊕ d) ≡ (a ⊕ c) ⊕ (b ⊕ d)
+  shuffle a b c d = begin
+    (a ⊕ b) ⊕ (c ⊕ d) ≡⟨ assoc a b (c ⊕ d) ⟩
+    a ⊕ (b ⊕ (c ⊕ d)) ≡⟨ cong (λ u → a ⊕ u) (sym (assoc b c d)) ⟩
+    a ⊕ ((b ⊕ c) ⊕ d) ≡⟨ cong (λ u → a ⊕ (u ⊕ d)) (comm b c) ⟩
+    a ⊕ ((c ⊕ b) ⊕ d) ≡⟨ cong (λ u → a ⊕ u) (assoc c b d) ⟩
+    a ⊕ (c ⊕ (b ⊕ d)) ≡⟨ sym (assoc a c (b ⊕ d)) ⟩
+    (a ⊕ c) ⊕ (b ⊕ d) ∎
+
+  doubleInverse : ∀ x → (neg x ⊕ neg x) ⊕ (x ⊕ x) ≡ e
+  doubleInverse x = begin
+    (neg x ⊕ neg x) ⊕ (x ⊕ x) ≡⟨ shuffle (neg x) (neg x) x x ⟩
+    (neg x ⊕ x) ⊕ (neg x ⊕ x) ≡⟨ cong₂ _⊕_ (inverse x) (inverse x) ⟩
+    e ⊕ e ≡⟨ unit e ⟩
+    e ∎
+
+  weightedSeam : ∀ M N El Em Eh →
+    ((M ⊕ N) ⊖ El) ⊖ Eh ≡
+    (((M ⊖ El) ⊖ Em) ⊕ ((N ⊖ Em) ⊖ Eh)) ⊕ (Em ⊕ Em)
+  weightedSeam M N El Em Eh = sym (begin
+    (((M ⊖ El) ⊖ Em) ⊕ ((N ⊖ Em) ⊖ Eh)) ⊕ (Em ⊕ Em)
+      ≡⟨ cong (λ u → (((M ⊖ El) ⊖ Em) ⊕ u) ⊕ (Em ⊕ Em))
+            (swapTail N (neg Em) (neg Eh)) ⟩
+    (((M ⊖ El) ⊖ Em) ⊕ ((N ⊖ Eh) ⊖ Em)) ⊕ (Em ⊕ Em)
+      ≡⟨ cong (λ u → u ⊕ (Em ⊕ Em))
+            (shuffle (M ⊖ El) (neg Em) (N ⊖ Eh) (neg Em)) ⟩
+    (((M ⊖ El) ⊕ (N ⊖ Eh)) ⊕ (neg Em ⊕ neg Em)) ⊕ (Em ⊕ Em)
+      ≡⟨ assoc ((M ⊖ El) ⊕ (N ⊖ Eh)) (neg Em ⊕ neg Em) (Em ⊕ Em) ⟩
+    ((M ⊖ El) ⊕ (N ⊖ Eh)) ⊕ ((neg Em ⊕ neg Em) ⊕ (Em ⊕ Em))
+      ≡⟨ cong (λ u → ((M ⊖ El) ⊕ (N ⊖ Eh)) ⊕ u) (doubleInverse Em) ⟩
+    ((M ⊖ El) ⊕ (N ⊖ Eh)) ⊕ e ≡⟨ unit ((M ⊖ El) ⊕ (N ⊖ Eh)) ⟩
+    (M ⊖ El) ⊕ (N ⊖ Eh) ≡⟨ shuffle M (neg El) N (neg Eh) ⟩
+    (M ⊕ N) ⊕ (neg El ⊕ neg Eh) ≡⟨ sym (assoc (M ⊕ N) (neg El) (neg Eh)) ⟩
+    ((M ⊕ N) ⊖ El) ⊖ Eh ∎)
+
+  powerSeam : ∀ Pl Pm Ph →
+    Ph ⊖ Pl ≡ (Pm ⊖ Pl) ⊕ (Ph ⊖ Pm)
+  powerSeam Pl Pm Ph = sym (begin
+    (Pm ⊖ Pl) ⊕ (Ph ⊖ Pm)
+      ≡⟨ cong (λ u → (Pm ⊖ Pl) ⊕ u) (comm Ph (neg Pm)) ⟩
+    (Pm ⊕ neg Pl) ⊕ (neg Pm ⊕ Ph)
+      ≡⟨ shuffle Pm (neg Pl) (neg Pm) Ph ⟩
+    (Pm ⊕ neg Pm) ⊕ (neg Pl ⊕ Ph)
+      ≡⟨ cong (λ u → u ⊕ (neg Pl ⊕ Ph))
+            (trans (comm Pm (neg Pm)) (inverse Pm)) ⟩
+    e ⊕ (neg Pl ⊕ Ph) ≡⟨ comm e (neg Pl ⊕ Ph) ⟩
+    (neg Pl ⊕ Ph) ⊕ e ≡⟨ unit (neg Pl ⊕ Ph) ⟩
+    neg Pl ⊕ Ph ≡⟨ comm (neg Pl) Ph ⟩
+    Ph ⊖ Pl ∎)
+
+  module Square = WeightedSectionSquare R _⊕_ _⊖_ weightedSeam powerSeam
