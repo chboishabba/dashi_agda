@@ -741,8 +741,8 @@ module ProofReceiptCell (Source Mask Var Assignment : Set)
       (∀ t → Row t → Σ Mask (λ k → Receipt s k ×
         (∀ v → Member k v → Core.Extend (Member m) t v))) →
       Receipt s m
-    composeRow choose children =
-      Core.rowExhaust choose
+    composeRow {m} {Row} choose children =
+      Core.rowExhaust {C = Member m} {Row = Row} choose
         (λ t inRow → Core.transportDead
           (proj₁ (proj₂ (children t inRow)))
           (proj₂ (proj₂ (children t inRow))))
@@ -751,7 +751,8 @@ module ProofReceiptCell (Source Mask Var Assignment : Set)
       Member m u →
       (∀ x → Valid s x → Selected x u → Selected x t → ⊥) →
       Core.Dead (Core.Extend (Member m) t)
-    composeBlocked = Core.blockedAlternative
+    composeBlocked {m} u t inCore conflict =
+      Core.blockedAlternative {C = Member m} u t inCore conflict
 
   -- Retiring a query root does not remove the already retained dependent
   -- proof term. Only an exact source/mask receipt permits original replay.
