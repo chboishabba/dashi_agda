@@ -65,6 +65,18 @@ public:
  unsigned phaseOrder() const{return order;}
  uint64_t phaseRoot() const{return dashi_graph_phase(field.get(),1%order);}
  unsigned modeCount() const{return fine.n;}
+ // Export only the chart actually used by the resident builder. The
+ // Rust qualification consumer independently checks mixed-radix
+ // coordinates and evaluates literal character sums. No new planner.
+ bool copyChart(unsigned* axes,unsigned* radix,unsigned* gen,size_t cap,
+                unsigned* residues,size_t n) const{
+  if(!axes||!radix||!gen||!residues||cap<fine.axes||n!=fine.n)return false;
+  *axes=fine.axes;
+  std::copy(fine.radix,fine.radix+fine.axes,radix);
+  std::copy(fine.gen,fine.gen+fine.axes,gen);
+  std::copy(fine.residue,fine.residue+fine.n,residues);
+  return true;
+ }
  std::size_t generation() const{return deltas.size();}
  // Trusted local exact-census adapter, not a proof decoder. The Rust
  // owner admits complete interval scopes before calling this method.
@@ -234,6 +246,12 @@ int dashi_resident_info(const void* h,uint64_t* p,unsigned* order,uint64_t* root
  if(!h||!p||!order||!root||!modes||!gen)return 0;
  const auto& g=*static_cast<const ResidentGraph*>(h);
  *p=g.fieldPrime();*order=g.phaseOrder();*root=g.phaseRoot();*modes=g.modeCount();*gen=g.generation();return 1;
+}
+int dashi_resident_chart(const void* h,unsigned* axes,unsigned* radix,unsigned* gen,size_t cap,unsigned* residues,size_t n){
+ try{
+  if(!h||cap>AXES||n>CRT_MAX)return 0;
+  return static_cast<const ResidentGraph*>(h)->copyChart(axes,radix,gen,cap,residues,n)?1:0;
+ }catch(...){return 0;}
 }
 int dashi_resident_append(void* h,const uint64_t* bins,size_t n){
  try{if(!h||!bins||!n||n>CRT_MAX)return 0;static_cast<ResidentGraph*>(h)->appendHistogram(std::vector<uint64_t>(bins,bins+n));return 1;}catch(...){return 0;}
