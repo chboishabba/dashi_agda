@@ -5,6 +5,11 @@ module DASHI.Mathematics.CrossPollination.PleccativeRamifiedDivisionExact where
 -- Generated coefficient proofs use literal source phaseZ/refineZ expressions.
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Agda.Builtin.Unit using (⊤; tt)
+open import Data.Empty using (⊥)
+import DASHI.Core.TypedDependencyCore as Dep
+import DASHI.Core.AdmissibleReachability as Reach
 open import Data.Integer using (ℤ; +_; -[1+_]; _+_; _*_)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 open import Data.Integer.Solver using (module +-*-Solver)
@@ -187,3 +192,69 @@ firstHistoryReopens n v h = H.encodeDecode4 n (divisionFirst v (H.encode4 h))
 secondHistoryReopens : ∀ n v h →
   H.encode4 (secondHistory n v h) ≡ divisionSecond v (H.encode4 h)
 secondHistoryReopens n v h = H.encodeDecode4 n (divisionSecond v (H.encode4 h))
+
+-- The ORIGINAL admissible execution carrier keeps the word independently
+-- of endpoint closure. Its state is the actual digit/tail history.
+data Direction : Set where
+  expand divide divideAgain : Direction
+
+step : ∀ n → H.Lattice → Direction → H.History n → H.History n
+step n v expand h = H.decode4 n (H.addZ (H.encode4 h) v)
+step n v divide h = firstHistory n v h
+step n v divideAgain h = secondHistory n v h
+
+system : ∀ n → H.Lattice → Dep.DependentActionSystem (H.History n) Direction
+system n v = record
+  { Precondition = λ _ _ → ⊤
+  ; Postcondition = λ h a g → step n v a h ≡ g
+  ; actionLabel = λ { expand → "expand" ; divide → "/" ; divideAgain → "//" }
+  }
+
+admit : ∀ n v h a → Dep.AdmissibleAction (system n v) h a
+admit n v h a = record
+  { precondition = tt
+  ; after = step n v a h
+  ; postcondition = refl
+  ; dependencyReceipt = "original lattice digit/tail reopening"
+  }
+
+run : ∀ n → H.Lattice → List Direction → H.History n → H.History n
+run n v [] h = h
+run n v (a ∷ as) h = run n v as (step n v a h)
+
+runProof : ∀ n v as h → Reach.Executes (system n v) as h (run n v as h)
+runProof n v [] h = Reach.executesNil
+runProof n v (a ∷ as) h =
+  Reach.executesCons (admit n v h a) (runProof n v as (step n v a h))
+
+zeroScalar : ∀ (a : ℤ) → a + (+ 0) ≡ a
+zeroScalar a = solve 1 (λ a → a :+ con (+ 0) := a) refl a
+
+addZero : ∀ x → H.addZ x zeroZ ≡ x
+addZero (v8 a b c d e f g h) = v8Cong
+  (zeroScalar a) (zeroScalar b) (zeroScalar c) (zeroScalar d)
+  (zeroScalar e) (zeroScalar f) (zeroScalar g) (zeroScalar h)
+
+triangleEndpoint : ∀ v x →
+  H.addZ (H.addZ (H.addZ x v) (E.phaseZ v)) (E.phaseZ (E.phaseZ v)) ≡ x
+triangleEndpoint v x =
+  trans (addAssoc (H.addZ x v) (E.phaseZ v) (E.phaseZ (E.phaseZ v)))
+    (trans (trans (addAssoc x v (H.addZ (E.phaseZ v) (E.phaseZ (E.phaseZ v))))
+      (cong (H.addZ x) (sym (addAssoc v (E.phaseZ v) (E.phaseZ (E.phaseZ v))))))
+      (trans (cong (H.addZ x) (threeClose v)) (addZero x)))
+
+triangle : List Direction
+triangle = expand ∷ divide ∷ divideAgain ∷ []
+
+triangleWordDistinct : triangle ≡ [] → ⊥
+triangleWordDistinct ()
+
+triangleRunCloses : ∀ n v h → run n v triangle h ≡ h
+triangleRunCloses n v h =
+  trans (cong (H.decode4 n)
+    (trans (cong (λ x → H.addZ x (E.phaseZ (E.phaseZ v)))
+      (H.encodeDecode4 n (H.addZ (H.encode4 (H.decode4 n (H.addZ (H.encode4 h) v))) (E.phaseZ v))))
+      (trans (cong (λ x → H.addZ (H.addZ x (E.phaseZ v)) (E.phaseZ (E.phaseZ v)))
+        (H.encodeDecode4 n (H.addZ (H.encode4 h) v)))
+        (triangleEndpoint v (H.encode4 h)))))
+    (H.decodeEncode4 h)
