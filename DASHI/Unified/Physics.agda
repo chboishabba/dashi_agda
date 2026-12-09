@@ -53,6 +53,11 @@ open YMTOE public using
 import DASHI.Unified.AntigravityTOENonPromotionBridgeExact as AntigravityTOE
 import DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact as YMTOE
 open import DASHI.Physics.YangMills.CompactLieProofLevel
+import DASHI.Physics.Closure.NSABCDMaxCut20261002Exact as NSMaxCut
+import DASHI.Unified.InvariantSpine as Spine
+import DASHI.Unified.NSABCDTOENonPromotionBridgeExact as NSABCDTOE
+import DASHI.Physics.Closure.TOESymmetryResolved369BridgeExact as NSTOE
+import DASHI.Unified.NavierStokesR650DecisionTOEConvergenceExact as NSDecisionTOE
 
 navierStokesObject : Spine.UnifiedObjectInvariant
 navierStokesObject =
@@ -1122,3 +1127,33 @@ yangMillsTOEAntigravityLocalRemainderLevel :
   ProofLevel
 yangMillsTOEAntigravityLocalRemainderLevel =
   YMTOE.toeAntigravityP3GLocalRemainderLevel
+
+------------------------------------------------------------------------
+-- Exact NS max-cut TOE attachment.
+------------------------------------------------------------------------
+
+navierStokesABCDTOEConvergenceReceipt :
+  NSABCDTOE.NSABCDTOEConvergenceReceipt
+navierStokesABCDTOEConvergenceReceipt =
+  NSABCDTOE.canonicalNSABCDTOEConvergenceReceipt
+
+navierStokesClayPromotionRemainsFalse :
+  NSMaxCut.clayPromotion ≡ false
+navierStokesClayPromotionRemainsFalse =
+  NSABCDTOE.nsClayPromotionRemainsFalse
+
+
+navierStokesR650CombinedSelfExternalRecombined :
+  NSTOE.NSR650.round650SelfExternalRecombineToSingleGlobalCommutator ≡ true
+navierStokesR650CombinedSelfExternalRecombined =
+  NSTOE.toeNSR650CombinedSelfExternalRecombined
+
+navierStokesR650CombinedPaymentRemainsOpen :
+  NSTOE.NSR650.round650CombinedSelfExternalCutoffUniformPaymentClosed ≡ false
+navierStokesR650CombinedPaymentRemainsOpen =
+  NSTOE.toeNSR650CombinedCutoffUniformPaymentRemainsOpen
+
+navierStokesR650ClayPromotionRemainsFalse :
+  NSTOE.NSR650.round650ClayPromotion ≡ false
+navierStokesR650ClayPromotionRemainsFalse =
+  NSTOE.toeNSR650ClayPromotionRemainsFalse

@@ -446,6 +446,7 @@ import DASHI.Physics.Closure.TOESymmetryResolved369BridgeExact
 
 -- Research capsule reuses existing boundaries. It does not promote proxy checks.
 import DASHI.Unified.ResearchCapsuleNonPromotionExact
+import DASHI.Physics.Closure.TOESymmetryResolved369BridgeExact as NSTOE
 
 -- Reuse the existing exact finite GR/quantum proof-term regression.
 -- It contains a terminal physical non-promotion theorem.
@@ -3867,3 +3868,31 @@ toe369YMResidualWeldClayStillNotPromoted :
   YMTOE.toeClayYangMillsPromoted ≡ false
 toe369YMResidualWeldClayStillNotPromoted =
   YMResidualWeld.toeResidualWeldDoesNotPromoteClay
+import DASHI.Physics.Closure.NSABCDMaxCut20261002Exact as NSMaxCut
+import DASHI.Unified.NSABCDTOENonPromotionBridgeExact as NSABCDTOE
+import DASHI.Unified.NSABCDTOENonPromotionBridgeValidation
+import DASHI.Unified.NavierStokesR650DecisionTOEConvergenceExact as NSDecisionTOE
+
+open import Agda.Builtin.Bool using (false; true)
+open import Agda.Builtin.Equality using (_≡_)
+
+toeNavierStokesClayPromotionRemainsFalse :
+  NSMaxCut.clayPromotion ≡ false
+toeNavierStokesClayPromotionRemainsFalse =
+  NSABCDTOE.nsClayPromotionRemainsFalse
+
+
+toeNavierStokesR650CombinedSelfExternalRecombined :
+  NSTOE.NSR650.round650SelfExternalRecombineToSingleGlobalCommutator ≡ true
+toeNavierStokesR650CombinedSelfExternalRecombined =
+  NSTOE.toeNSR650CombinedSelfExternalRecombined
+
+toeNavierStokesR650CombinedPaymentRemainsOpen :
+  NSTOE.NSR650.round650CombinedSelfExternalCutoffUniformPaymentClosed ≡ false
+toeNavierStokesR650CombinedPaymentRemainsOpen =
+  NSTOE.toeNSR650CombinedCutoffUniformPaymentRemainsOpen
+
+toeNavierStokesR650ClayPromotionRemainsFalse :
+  NSTOE.NSR650.round650ClayPromotion ≡ false
+toeNavierStokesR650ClayPromotionRemainsFalse =
+  NSTOE.toeNSR650ClayPromotionRemainsFalse
