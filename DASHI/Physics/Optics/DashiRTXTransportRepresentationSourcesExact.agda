@@ -246,3 +246,13 @@ cie1931Table = Sources.sourceReference
   2019
   "https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer"
   "Reference for physical tristimulus integration; synthetic observer tests are not CIE calibration"
+
+
+srgbDisplayStandard : Sources.SourceReference
+srgbDisplayStandard = Sources.sourceReference
+  "International Electrotechnical Commission; World Wide Web Consortium"
+  "IEC 61966-2-1 sRGB and CSS Color Module Level 4 sample colour conversion"
+  "IEC standard; W3C CSS Color Module Level 4"
+  1999
+  "https://www.w3.org/TR/css-color-4/#color-conversion-code"
+  "Established sRGB transfer and D65 conversion; clipped nearest-code Q40 threshold specialization is a DASHI consumer, not CSS gamut mapping or display certification"
