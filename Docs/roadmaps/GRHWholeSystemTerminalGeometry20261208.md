@@ -1693,3 +1693,37 @@ No actual SLR compilation, Cargo transitive lock, native parity,
 native measured speed or consumer acceptance. No CI or merge.
 Next: finish local toolchain build/repair and formal dependency
 materialization; qualify existing actual prime consumer separately.
+
+
+### 9 December — exact native qualification inputs pinned
+
+SLR #91 current native head 3ab529900d372644019b3d4fe11c924c75d0741d.
+Supersedes intermediate 52d580d2. Five exact non-yanked package
+records verified from the authoritative rust-lang/crates.io-index
+entries; Cargo.lock v3 candidate includes autocfg 1.5.0 and exact
+checksums/feature-enabled dependency edges. No Cargo-generated
+lock evidence; actual --locked resolution remains a local gate.
+Rust two-zero unit test includes exact 340-digit numerator and
+335-digit denominator, not just 55049. The reference parity harness
+pins scheduler Git blob 3772aca09b47ecf09deab3ccf078a3803a60abdf,
+and SHA256 of all six full canonical JSON vectors. Corrected literal
+NUL in Git blob header. Reconstructed committed checker blob
+04e02ed98836bc45004dc57188893cd8e6f63eb6 exactly and executed
+timeout90 --reference-only: all six pinned vectors PASS, including
+4096-bit endpoint. No native parity execution. Original zeta
+square checker 2d0f185f... reran PASS. New check_consumer.py
+3f57deebd2b2c7f3b282d3251a3dd1d476cdaa3b exact Git blob
+reconstructed, Python syntax and missing-argument refusal PASS.
+Its native actual-consumer path (9 status checks) is written,
+not executed: fixed-width INCOMPLETE/FOUND/EXHAUSTED and zero
+analytic count vs exhaustion; wide original DPJ1 journal fixture,
+independent replay, witness-budget and resume checks. Pins both
+original independent checker blobs and reference/Lean emitter.
+No new primality code, or trust in a lower-count flag.
+Current formal audit set exact 25-name static match, not Lean
+execution. No rustc/cargo/lean/lake/agda present locally and
+direct checkout DNS failed. Remaining runtime gates are actual
+Cargo locked build, six full native parity cases, matched-work
+timing, actual consumer join, pinned Lean graph and kernel/fresh
+replay. Native source integration into root SLR workspace only
+after qualification. No automatic CI deliberately invoked.
