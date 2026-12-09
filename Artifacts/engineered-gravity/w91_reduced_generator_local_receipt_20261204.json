@@ -1,0 +1,17 @@
+{
+  "symplectic_checks": 6,
+  "translation": {
+    "regularized_positive": true,
+    "actual_energy_conserved": true,
+    "centre_drift_retained": true,
+    "quotient_dimension": 3
+  },
+  "F8": {
+    "adapted_clock_fluid_rows": "exact",
+    "all_stress_rows": "exact",
+    "tangential_trace_loss_control": "exact",
+    "coupled_feedback_closed": false
+  },
+  "native_evolution": false,
+  "physical_admission": false
+}

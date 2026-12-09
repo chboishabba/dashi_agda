@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "879191be3320edc17ecbbb6ad838b481031720f3",
+  "checks": [
+    {
+      "path": "scripts/check_engineered_gravity_original_history_receiver.py",
+      "git_blob_sha1": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+      "sha256": "c0824fa82ea7174889ae443ea3de5819196a623b2860a6990a5cdc1d1b656cb4",
+      "stdout_sha256": "524042dad39441ad8c4cb696c91a816794c13e6b9178bf78410998872a7c7d8b",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Standalone flat and analytic curvature jet, numerical geodesic/frame/KK fixture checks only. Original G3/G4 owner capture and seed integration source-written, not executed. No continuum, formal or physical acceptance.",
+  "physical_paid": false
+}

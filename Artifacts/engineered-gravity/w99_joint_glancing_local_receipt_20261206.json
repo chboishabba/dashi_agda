@@ -1,0 +1,9 @@
+{
+  "exact_checks": 7,
+  "flat_joint_kernel_excluded": true,
+  "clock": "lambda^3+8K lambda^2-2K k^2",
+  "fluid": "lambda*(z^2+k^2/3)-6w z^2-4w k^2",
+  "boundary_trace_ratio": "k",
+  "curved_uniform_admission": false,
+  "physical_admission": false
+}
