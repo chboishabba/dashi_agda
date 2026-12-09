@@ -296,12 +296,67 @@ FindMN3BDescent := function(mainPos)
   return matches[1];
 end;
 
+# The original main->MN3B quotient kills the NORMAL diagonal C3, whose
+# two nonidentity elements form the ORIGINAL size-two class qKernel3 = 20.
+# For any irreducible main character chi of degree d the K-invariant
+# projector is central, hence has rank either 0 or d. Its character
+# formula (d+2*chi(qKernel3))/3 gives the exact alternatives
+# chi(qKernel3)=d (descends) or chi(qKernel3)=-d/2 (does NOT descend).
+# This is a source-CLASS test, not a guessed a/b or zeta orientation.
+MainClass20Mode := function(mainPos, expectedDegree)
+  local d, value;
+  d := mainIrr[mainPos][1];
+  value := mainIrr[mainPos][qKernel3];
+  if d <> expectedDegree then
+    Error("main-table diagonal C3 classifier received wrong character degree");
+  fi;
+  if value = d then
+    return "K_TRIVIAL";
+  fi;
+  if 2 * value = -d then
+    return "K_NONTRIVIAL_PAIRED";
+  fi;
+  Error("main-table irreducible violates normal diagonal C3 projector dichotomy");
+end;
+
+Class20SelectedDescender := function(support, degree)
+  local selected, rejected;
+  if Length(support) <> 2 then
+    Error("source C3 selector expects exactly two main-table constituents");
+  fi;
+  selected := Filtered(support, i -> MainClass20Mode(i, degree) = "K_TRIVIAL");
+  rejected := Filtered(support, i -> MainClass20Mode(i, degree) = "K_NONTRIVIAL_PAIRED");
+  # Other degree78 candidate families can have NO K-trivial constituent.
+  # Skipping such families preserves Barraclough-Wilson's ALL-78 selection.
+  # A 2/0 candidate is likewise not a UNIQUE descender; full source
+  # admission is never inferred from degrees or class20 alone.
+  if Length(selected) = 0 and Length(rejected) = 2 then
+    return fail;
+  fi;
+  if Length(selected) = 2 and Length(rejected) = 0 then
+    return fail;
+  fi;
+  if Length(selected) <> 1 or Length(rejected) <> 1 then
+    Error("source class20 K-invariant pair has impossible mixed modes");
+  fi;
+  return selected[1];
+end;
+
 desc12 := List(dec12.support, FindMN3BDescent);
 paid12 := Filtered([1..Length(desc12)], k -> desc12[k] <> fail);
 if Length(paid12) <> 1 then
   Error("expected one degree17496 main constituent to descend to MN3B");
 fi;
 main12DescendingPos := dec12.support[paid12[1]];
+main12Class20Position := Class20SelectedDescender(dec12.support, 17496);
+if main12Class20Position <> main12DescendingPos then
+  Error("source class20 K-invariant row disagrees with full MN3B character descent");
+fi;
+# Keep the two original C3 objects DISTINCT: class20 K is trivial
+# in the selected MN3B representation, but the E-centre z3B is NOT.
+if 2 * mainIrr[main12DescendingPos][mainCentral3] <> -17496 then
+  Error("selected degree17496 failed the distinct E-centre paired-phase screen");
+fi;
 mn3b12Pos := desc12[paid12[1]];
 
 # Use the ACTUAL restricted Monster character to SELECT the 78 family,
@@ -323,19 +378,27 @@ for family in outer78Families do
   if Length(trial78.support) = 2 and
      ForAll(trial78.support, i ->
        trial78.coeffs[i] = 1 and mainIrr[i][1] = 113724) then
-    trialDesc78 := List(trial78.support, FindMN3BDescent);
-    trialPaid78 := Filtered([1..Length(trialDesc78)],
-                           k -> trialDesc78[k] <> fail);
-    if Length(trialPaid78) = 1 then
-      trialMN3B := trialDesc78[trialPaid78[1]];
-      if IsInt(monsterMults[trialMN3B]) and
-         monsterMults[trialMN3B] > 0 then
-        Add(surviving78Families,
-          rec(outerPos:=family.outerPos,
-              sixPositions:=family.sixPositions,
-              split:=trial78,
-              descend:=trialDesc78,
-              paid:=trialPaid78));
+    # Class20 one-class projector first; full pullback and the actual
+    # Monster character remain indispensable same-object selection.
+    trialClass20Position := Class20SelectedDescender(trial78.support, 113724);
+    if trialClass20Position <> fail then
+      trialDesc78 := List(trial78.support, FindMN3BDescent);
+      trialPaid78 := Filtered([1..Length(trialDesc78)],
+                             k -> trialDesc78[k] <> fail);
+      if Length(trialPaid78) = 1 then
+        if trial78.support[trialPaid78[1]] <> trialClass20Position then
+          Error("78 descent full-row pullback disagrees with class20 invariant projector");
+        fi;
+        trialMN3B := trialDesc78[trialPaid78[1]];
+        if IsInt(monsterMults[trialMN3B]) and
+           monsterMults[trialMN3B] > 0 then
+          Add(surviving78Families,
+            rec(outerPos:=family.outerPos,
+                sixPositions:=family.sixPositions,
+                split:=trial78,
+                descend:=trialDesc78,
+                paid:=trialPaid78));
+        fi;
       fi;
     fi;
   fi;
@@ -350,6 +413,13 @@ dec78 := selected78.split;
 desc78 := selected78.descend;
 paid78 := selected78.paid;
 main78DescendingPos := dec78.support[paid78[1]];
+main78Class20Position := Class20SelectedDescender(dec78.support, 113724);
+if main78Class20Position <> main78DescendingPos then
+  Error("selected 78 source-class20 and full-character selectors disagree");
+fi;
+if 2 * mainIrr[main78DescendingPos][mainCentral3] <> -113724 then
+  Error("selected degree113724 failed distinct E-centre paired-phase screen");
+fi;
 mn3b78Pos := desc78[paid78[1]];
 
 # THE DECISIVE full-character comparison, on the ACTUAL selected 78
@@ -430,6 +500,27 @@ if common729C3PairCount > 2 then
   Error("unexpected excess central C3 alignments");
 fi;
 
+# For the same original 729 extension and the same quotient K, both
+# descended 12 and descended 78 MUST have the same Suzuki central C3
+# character, modulo a single simultaneous zeta<->zeta^2 gauge swap.
+# The two conjugate members therefore admit exactly two equal-phase
+# pairings. This does NOT fix an absolute chosen z3B orientation.
+if common729C3PairCount <> 2 then
+  Error("source 12 and selected 78 have no full conjugate-pair C3 descent alignment");
+fi;
+# Full selected Sym2 family + nonzero faithful12 C3 forces DUAL Sym2
+# on the same-C3 12/78 pairs: -2k=k mod3, while direct 2k=-k.
+selectedSamePhaseDualSym2 :=
+  selected78IsNebeSym2Family and
+  Set(common729C3MatchedPairs) = Set(selectedDualSym2Pairs);
+if selected78IsNebeSym2Family then
+  if not selectedSamePhaseDualSym2 then
+    Error("same-C3 pairs are not the source full-character dual Sym2 pairs");
+  fi;
+  if ForAny(common729C3MatchedPairs, pair -> pair in selectedDirectSym2Pairs) then
+    Error("direct Sym2 incorrectly paired to faithful12 same C3 scalar");
+  fi;
+fi;
 selected78C2Trace := sixIrr[p78[1]][central2Class];
 if not (selected78C2Trace in [-78,78]) then
   Error("selected irreducible 78 is not central C2 scalar +/-1");
@@ -478,6 +569,16 @@ SixSuzJSONIntArray := function(xs)
   for k in [1..Length(xs)] do
     if k > 1 then Append(result, ","); fi;
     Append(result, String(xs[k]));
+  od;
+  Append(result, "]");
+  return result;
+end;
+SixSuzJSONPairArray := function(pairs)
+  local result, k;
+  result := "[";
+  for k in [1..Length(pairs)] do
+    if k > 1 then Append(result, ","); fi;
+    Append(result, SixSuzJSONIntArray(pairs[k]));
   od;
   Append(result, "]");
   return result;
@@ -542,6 +643,14 @@ PrintTo(output,
   "  \"suzuki_central_involution_class_position\": ", central2Class, ",\n",
   "  \"suzuki_central_order_three_class_position\": ", central3Class, ",\n",
   "  \"common_729_necessary_equal_C3_phase_pair_count\": ", common729C3PairCount, ",\n",
+  "  \"six_suz_same_c3_12_to_78_irr_pairs\": ",
+      SixSuzJSONPairArray(common729C3MatchedPairs), ",\n",
+  "  \"six_suz_direct_sym2_12_to_78_irr_pairs\": ",
+      SixSuzJSONPairArray(selectedDirectSym2Pairs), ",\n",
+  "  \"six_suz_dual_sym2_12_to_78_irr_pairs\": ",
+      SixSuzJSONPairArray(selectedDualSym2Pairs), ",\n",
+  "  \"selected_same_c3_90_is_12_plus_dual_sym2_12\": ",
+      SourceBoolText(selectedSamePhaseDualSym2), ",\n",
   "  \"selected_78_direct_sym2_full_character_pair_count\": ", selectedDirectSym2Count, ",\n",
   "  \"selected_78_dual_sym2_full_character_pair_count\": ", selectedDualSym2Count, ",\n",
   "  \"selected_78_is_nebe_sym2_family_full_character_equal\": ", SourceBoolText(selected78IsNebeSym2Family), ",\n",
@@ -552,6 +661,20 @@ PrintTo(output,
   "  \"outer_78_pair_position\": ", outer78Pos, ",\n",
   "  \"main_12_split_positions\": [", dec12.support[1], ", ", dec12.support[2], "],\n",
   "  \"main_78_split_positions\": [", dec78.support[1], ", ", dec78.support[2], "],\n",
+  "  \"main_12_class20_trace_values\": [",
+        mainIrr[dec12.support[1]][qKernel3], ", ",
+        mainIrr[dec12.support[2]][qKernel3], "],\n",
+  "  \"main_78_class20_trace_values\": [",
+        mainIrr[dec78.support[1]][qKernel3], ", ",
+        mainIrr[dec78.support[2]][qKernel3], "],\n",
+  "  \"main_12_class20_selected_position\": ", main12Class20Position, ",\n",
+  "  \"main_78_class20_selected_position\": ", main78Class20Position, ",\n",
+  "  \"main_12_selected_extraspecial_c3_trace\": ",
+        mainIrr[main12DescendingPos][mainCentral3], ",\n",
+  "  \"main_78_selected_extraspecial_c3_trace\": ",
+        mainIrr[main78DescendingPos][mainCentral3], ",\n",
+  "  \"two_distinct_c3_source_projectors_agree_with_full_character_descent\": true,\n",
+  "  \"selected_12_78_equal_c3_phase_pair_count_exactly_two\": true,\n",
   "  \"main_12_descending_position\": ", main12DescendingPos, ",\n",
   "  \"main_78_descending_position\": ", main78DescendingPos, ",\n",
   "  \"mn3b_12_position\": ", mn3b12Pos, ",\n",

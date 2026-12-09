@@ -16,6 +16,8 @@ module DASHI.Moonshine.Y443Universal80SimpleQuotientKernelReflectionExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (true)
+import DASHI.Moonshine.Y443AllCoxeterGraphLawsFrom80Exact as Graph
 open import Agda.Builtin.Sigma using (Σ; _,_)
 open import Data.Product using (_×_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
@@ -177,6 +179,102 @@ module Selected
             simple selected
       }
 
+
+
+  -- A nontrivial selected group need not supply a designated moved node
+  -- or a fifth-power certificate. Connected Coxeter graph forces collapse
+  -- of every node if any single node is identity.
+  module GraphLaws = Graph.Source gi nodes originalRelators
+
+  identityPropagatesAcrossEdge :
+    (x y : Y.Node) → Y.adjacent x y ≡ true →
+    nodes x ≡ A.e → nodes y ≡ A.e
+  identityPropagatesAcrossEdge x y adjacent xId =
+    Algebra.trans
+      (Algebra.sym
+        (Algebra.trans
+          (Algebra.cong₂ A.mul xId
+            (Algebra.cong (A.mul (nodes y)) xId))
+          (Algebra.trans (A.leftId (A.mul (nodes y) A.e))
+            (A.rightId (nodes y)))))
+      (Algebra.trans
+        (GraphLaws.braidAdjacent x y adjacent)
+        (Algebra.trans
+          (Algebra.cong (A.mul (nodes y))
+            (Algebra.cong (λ z → A.mul z (nodes y)) xId))
+          (Algebra.trans
+            (Algebra.cong (A.mul (nodes y)) (A.leftId (nodes y)))
+            (GraphLaws.squareOriginal y))))
+
+  identityAtRoot :
+    (n : Y.Node) → nodes n ≡ A.e → nodes Y.a ≡ A.e
+  identityAtRoot Y.a p = p
+  identityAtRoot Y.b1 p = (identityPropagatesAcrossEdge Y.b1 Y.a refl p)
+  identityAtRoot Y.c1 p = (identityPropagatesAcrossEdge Y.b1 Y.a refl (identityPropagatesAcrossEdge Y.c1 Y.b1 refl p))
+  identityAtRoot Y.d1 p = (identityPropagatesAcrossEdge Y.b1 Y.a refl (identityPropagatesAcrossEdge Y.c1 Y.b1 refl (identityPropagatesAcrossEdge Y.d1 Y.c1 refl p)))
+  identityAtRoot Y.e1 p = (identityPropagatesAcrossEdge Y.b1 Y.a refl (identityPropagatesAcrossEdge Y.c1 Y.b1 refl (identityPropagatesAcrossEdge Y.d1 Y.c1 refl (identityPropagatesAcrossEdge Y.e1 Y.d1 refl p))))
+  identityAtRoot Y.b2 p = (identityPropagatesAcrossEdge Y.b2 Y.a refl p)
+  identityAtRoot Y.c2 p = (identityPropagatesAcrossEdge Y.b2 Y.a refl (identityPropagatesAcrossEdge Y.c2 Y.b2 refl p))
+  identityAtRoot Y.d2 p = (identityPropagatesAcrossEdge Y.b2 Y.a refl (identityPropagatesAcrossEdge Y.c2 Y.b2 refl (identityPropagatesAcrossEdge Y.d2 Y.c2 refl p)))
+  identityAtRoot Y.e2 p = (identityPropagatesAcrossEdge Y.b2 Y.a refl (identityPropagatesAcrossEdge Y.c2 Y.b2 refl (identityPropagatesAcrossEdge Y.d2 Y.c2 refl (identityPropagatesAcrossEdge Y.e2 Y.d2 refl p))))
+  identityAtRoot Y.b3 p = (identityPropagatesAcrossEdge Y.b3 Y.a refl p)
+  identityAtRoot Y.c3 p = (identityPropagatesAcrossEdge Y.b3 Y.a refl (identityPropagatesAcrossEdge Y.c3 Y.b3 refl p))
+  identityAtRoot Y.d3 p = (identityPropagatesAcrossEdge Y.b3 Y.a refl (identityPropagatesAcrossEdge Y.c3 Y.b3 refl (identityPropagatesAcrossEdge Y.d3 Y.c3 refl p)))
+
+  identityFromRoot :
+    nodes Y.a ≡ A.e → (n : Y.Node) → nodes n ≡ A.e
+  identityFromRoot p Y.a = p
+  identityFromRoot p Y.b1 = (identityPropagatesAcrossEdge Y.a Y.b1 refl p)
+  identityFromRoot p Y.c1 = (identityPropagatesAcrossEdge Y.b1 Y.c1 refl (identityPropagatesAcrossEdge Y.a Y.b1 refl p))
+  identityFromRoot p Y.d1 = (identityPropagatesAcrossEdge Y.c1 Y.d1 refl (identityPropagatesAcrossEdge Y.b1 Y.c1 refl (identityPropagatesAcrossEdge Y.a Y.b1 refl p)))
+  identityFromRoot p Y.e1 = (identityPropagatesAcrossEdge Y.d1 Y.e1 refl (identityPropagatesAcrossEdge Y.c1 Y.d1 refl (identityPropagatesAcrossEdge Y.b1 Y.c1 refl (identityPropagatesAcrossEdge Y.a Y.b1 refl p))))
+  identityFromRoot p Y.b2 = (identityPropagatesAcrossEdge Y.a Y.b2 refl p)
+  identityFromRoot p Y.c2 = (identityPropagatesAcrossEdge Y.b2 Y.c2 refl (identityPropagatesAcrossEdge Y.a Y.b2 refl p))
+  identityFromRoot p Y.d2 = (identityPropagatesAcrossEdge Y.c2 Y.d2 refl (identityPropagatesAcrossEdge Y.b2 Y.c2 refl (identityPropagatesAcrossEdge Y.a Y.b2 refl p)))
+  identityFromRoot p Y.e2 = (identityPropagatesAcrossEdge Y.d2 Y.e2 refl (identityPropagatesAcrossEdge Y.c2 Y.d2 refl (identityPropagatesAcrossEdge Y.b2 Y.c2 refl (identityPropagatesAcrossEdge Y.a Y.b2 refl p))))
+  identityFromRoot p Y.b3 = (identityPropagatesAcrossEdge Y.a Y.b3 refl p)
+  identityFromRoot p Y.c3 = (identityPropagatesAcrossEdge Y.b3 Y.c3 refl (identityPropagatesAcrossEdge Y.a Y.b3 refl p))
+  identityFromRoot p Y.d3 = (identityPropagatesAcrossEdge Y.c3 Y.d3 refl (identityPropagatesAcrossEdge Y.b3 Y.c3 refl (identityPropagatesAcrossEdge Y.a Y.b3 refl p)))
+
+  inverseIdentity : A.inv A.e ≡ A.e
+  inverseIdentity = Algebra.sym
+    (GraphLaws.R.leftInverseUnique A.e A.e (A.leftId A.e))
+
+  allGroupCollapsesFromOneNode :
+    Presented.PresentedByY443Nodes gi nodes →
+    (n : Y.Node) → nodes n ≡ A.e → (g : G) → g ≡ A.e
+  allGroupCollapsesFromOneNode presented n p g =
+    Pair.allFromNodes
+      (Presented.nodeGenerationFromPresentedSyntax gi nodes presented)
+      (λ z → z ≡ A.e)
+      refl
+      (λ px py → Algebra.trans (Algebra.cong₂ A.mul px py) (A.leftId A.e))
+      (λ px → Algebra.trans (Algebra.cong A.inv px) inverseIdentity)
+      (identityFromRoot (identityAtRoot n p)) g
+
+  everyNodeNonidentityFromGroupWitness :
+    Presented.PresentedByY443Nodes gi nodes →
+    (g : G) → g ≢ A.e → (n : Y.Node) → nodes n ≢ A.e
+  everyNodeNonidentityFromGroupWitness presented g nontrivial n p =
+    nontrivial (allGroupCollapsesFromOneNode presented n p g)
+
+  nontrivialNodeFromAnyGroupWitness :
+    Presented.PresentedByY443Nodes gi nodes →
+    (g : G) → g ≢ A.e → ActualSelectedNontrivialNode
+  nontrivialNodeFromAnyGroupWitness presented g nontrivial = record
+    { witnessNode = Y.a
+    ; witnessNonidentity =
+        everyNodeNonidentityFromGroupWitness presented g nontrivial Y.a
+    }
+
+  kernelReflectionFromAnyGroupWitness :
+    Original80SimpleCongruenceAuthority →
+    Presented.PresentedByY443Nodes gi nodes →
+    (g : G) → g ≢ A.e →
+    I.NoExtraSelectedRelations
+  kernelReflectionFromAnyGroupWitness simple presented g nontrivial =
+    actualKernelReflectionFromPublishedSimplicity simple
+      (nontrivialNodeFromAnyGroupWitness presented g nontrivial)
 
   -- The subgroup/image actually generated by the 12 selected nodes can
   -- be defined as a setoid group on original words, modulo equality
