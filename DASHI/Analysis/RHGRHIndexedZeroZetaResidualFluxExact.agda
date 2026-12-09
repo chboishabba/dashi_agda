@@ -15,8 +15,9 @@ module DASHI.Analysis.RHGRHIndexedZeroZetaResidualFluxExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; suc; _+_)
 open import Agda.Builtin.Bool using (Bool)
-open import Relation.Binary.PropositionalEquality using (trans; cong)
+open import Relation.Binary.PropositionalEquality using (trans; cong; cong₂)
 import DASHI.Analysis.RHGRHIndexedZeroZetaPhaseResidualWeldExact as P
+import DASHI.Analysis.ZetaIrrationalFibreCommutingSquareBidiExact as Stage
 
 private
   module Frame = P.IndexedZeroPhaseFrame
@@ -158,3 +159,85 @@ sampleStillObservedZero :
     (appendResidualFlux 4 P.balancedObservedZeroWithZeta)
     ≡ Frame.observedZero P.balancedObservedZeroWithZeta
 sampleStillObservedZero = refl
+
+-- EP3: instantiate the original StageCommutingSquare on a shared indexed
+-- seam. Algebraic laws are explicit inputs, not phase identities or
+-- arithmetic acceptance. The concrete real EP3 laws are source-written
+-- in GRHEPLocalPowerBudgetExact (endpointLedger_square, intervalLedger_square).
+-- The index includes q,a and actual endpoint addresses; the common seam
+-- is present once, not recovered from projected counts.
+module WeightedSectionSquare
+  (R : Set) (_⊕_ _⊖_ : R → R → R)
+  (weightedSeam : ∀ M N El Em Eh →
+    ((M ⊕ N) ⊖ El) ⊖ Eh ≡
+    ((((M ⊖ El) ⊖ Em) ⊕ ((N ⊖ Em) ⊖ Eh)) ⊕ (Em ⊕ Em)))
+  (powerSeam : ∀ Pl Pm Ph →
+    Ph ⊖ Pl ≡ (Pm ⊖ Pl) ⊕ (Ph ⊖ Pm)) where
+
+  record Boundary : Set where
+    constructor boundary
+    field
+      address : Nat
+      cap potential lowerLog upperLog : R
+  open Boundary
+
+  record Split : Set where
+    constructor split
+    field
+      modulus residue : Nat
+      left middle right : Boundary
+      mainLeft mainRight : R
+
+  record Joined : Set where
+    constructor joined
+    field
+      modulus residue : Nat
+      left right : Boundary
+      main : R
+
+  record Fine : Set where
+    constructor fine
+    field
+      modulus residue : Nat
+      left middle right : Boundary
+      weightedLeft weightedRight powerLeft powerRight : R
+
+  record Ledger : Set where
+    constructor ledger
+    field
+      modulus residue : Nat
+      left right : Boundary
+      weighted powers : R
+
+  glue : Split → Joined
+  glue (split q a l m h M N) = joined q a l h (M ⊕ N)
+
+  childLedgers : Split → Fine
+  childLedgers (split q a l m h M N) =
+    fine q a l m h ((M ⊖ cap l) ⊖ cap m)
+      ((N ⊖ cap m) ⊖ cap h)
+      (potential m ⊖ potential l) (potential h ⊖ potential m)
+
+  observeJoined : Joined → Ledger
+  observeJoined (joined q a l h M) =
+    ledger q a l h ((M ⊖ cap l) ⊖ cap h) (potential h ⊖ potential l)
+
+  observeFine : Fine → Ledger
+  observeFine (fine q a l m h w v p s) =
+    ledger q a l h ((w ⊕ v) ⊕ (cap m ⊕ cap m)) (p ⊕ s)
+
+  square : Stage.StageCommutingSquare Split Joined Fine Ledger
+  square = record
+    { toCoarse = glue
+    ; toFine = childLedgers
+    ; observeCoarse = observeJoined
+    ; observeFine = observeFine
+    ; commute = λ { (split q a l m h M N) →
+        cong₂ (ledger q a l h)
+          (weightedSeam M N (cap l) (cap m) (cap h))
+          (powerSeam (potential l) (potential m) (potential h)) }
+    }
+
+  consumerAgreement : ∀ {Y : Set} (read : Ledger → Y) (s : Split) →
+    read (observeJoined (glue s)) ≡ read (observeFine (childLedgers s))
+  consumerAgreement = Stage.squareConsumerAgreement square

@@ -293,4 +293,70 @@ theorem powerBudget_range (h : ℕ) (rl rh : ℕ → ℕ) :
   simp only [Finset.mem_Icc,Finset.mem_filter,Finset.mem_range]
   omega
 
+-- The two consumers are deliberately evaluated BEFORE signed log division
+-- and integer projection. The right log bracket belongs to the whole
+-- joined interval, not to each child.
+structure WeightedLedger where
+  numerator : ℝ
+  powers : ℝ
+  lowerLog : ℝ
+  upperLog : ℝ
+
+def endpointLedger (M El Eh Pl Ph L U : ℝ) : WeightedLedger :=
+  ⟨M-El-Eh, Ph-Pl, L, U⟩
+
+def mergeLedger (a b : WeightedLedger) (Em : ℝ) : WeightedLedger :=
+  ⟨a.numerator+b.numerator+2*Em, a.powers+b.powers,
+    b.lowerLog, b.upperLog⟩
+
+noncomputable def ledgerMargin (a : WeightedLedger) : ℝ :=
+  a.numerator/(if 0≤a.numerator then a.upperLog else a.lowerLog)-a.powers
+
+-- The shared endpoint is the compatibility witness; no count projection
+-- is involved. Equality is at the full intermediate ledger.
+theorem endpointLedger_square (M N El Em Eh Pl Pm Ph Lm Um Lh Uh : ℝ) :
+    endpointLedger (M+N) El Eh Pl Ph Lh Uh =
+      mergeLedger (endpointLedger M El Em Pl Pm Lm Um)
+        (endpointLedger N Em Eh Pm Ph Lh Uh) Em := by
+  have hw : M+N-El-Eh=(M-El-Em)+(N-Em-Eh)+2*Em := by ring
+  have hp : Ph-Pl=(Pm-Pl)+(Ph-Pm) := by ring
+  simp only [endpointLedger, mergeLedger, hw, hp]
+
+-- Specialization to the actual EP3 width / totient enclosure and original
+-- finite integer-root budget, including varying exponent cutoffs.
+def intervalLedger (l h : ℕ) (phiU El Eh L U : ℝ) (rl rh : ℕ → ℕ) :
+    WeightedLedger :=
+  ⟨((h:ℝ)-(l:ℝ))/phiU-El-Eh, powerBudget h rl rh,L,U⟩
+
+theorem intervalLedger_square {l m h : ℕ} (hl : 1≤l)
+    (hlm : l≤m) (hmh : m≤h) (rl rm rh : ℕ → ℕ)
+    (hroots : ∀ k ∈ Finset.Icc 2 (Nat.log 2 h),
+       RootBracket l k (rl k) ∧ RootBracket m k (rm k) ∧ RootBracket h k (rh k))
+    (phiU El Em Eh Lm Um Lh Uh : ℝ) :
+    intervalLedger l h phiU El Eh Lh Uh rl rh =
+      mergeLedger (intervalLedger l m phiU El Em Lm Um rl rm)
+        (intervalLedger m h phiU Em Eh Lh Uh rm rh) Em := by
+  have hw : ((h:ℝ)-(l:ℝ))/phiU-El-Eh =
+      (((m:ℝ)-(l:ℝ))/phiU-El-Em)+(((h:ℝ)-(m:ℝ))/phiU-Em-Eh)+2*Em := by
+    rw [sub_div,sub_div,sub_div]
+    ring
+  have hp := powerBudget_glue hl hlm hmh rl rm rh hroots
+  simp only [intervalLedger,mergeLedger,hw,hp]
+
+-- Any downstream consumer of the complete ledger follows the square,
+-- in particular the sign-sensitive rational margin.
+theorem endpointLedger_consumer_square {Y : Type*} (read : WeightedLedger → Y)
+    (M N El Em Eh Pl Pm Ph Lm Um Lh Uh : ℝ) :
+    read (endpointLedger (M+N) El Eh Pl Ph Lh Uh) =
+      read (mergeLedger (endpointLedger M El Em Pl Pm Lm Um)
+        (endpointLedger N Em Eh Pm Ph Lh Uh) Em) :=
+  congrArg read (endpointLedger_square M N El Em Eh Pl Pm Ph Lm Um Lh Uh)
+
+-- Exact information recovery when endpoint caps are retained. Ledger
+-- equality by itself does not recover the ordered child history.
+theorem ledger_recovers_main (M El Eh Pl Ph L U : ℝ) :
+    (endpointLedger M El Eh Pl Ph L U).numerator+El+Eh=M := by
+  simp only [endpointLedger]
+  ring
+
 end Dashi.GRHEPLocalPowerBudgetExact

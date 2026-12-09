@@ -284,4 +284,9 @@ theorem unconditional_weighted_enclosed_interval_count {q a lo hi k : ℕ} [NeZe
 #print axioms Dashi.GRHJournalEuclideanExact.frameTrace_histogram_exact
 #print axioms Dashi.GRHJournalEuclideanExact.frameTrace_character_readout
 
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.endpointLedger_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.intervalLedger_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.endpointLedger_consumer_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.ledger_recovers_main
+
 end Dashi.GRHEPAlpogeUnconditionalExact
