@@ -18,6 +18,9 @@ import DASHI.Physics.Closure.BidirectionalBrainObservationQuotient as BrainBidir
 import DASHI.Unified.InvariantSpine as BrainSpine
 
 
+-- Reuse source-owned legal governance non-promotion proofs.
+import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
+
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Data.Empty using (⊥)
