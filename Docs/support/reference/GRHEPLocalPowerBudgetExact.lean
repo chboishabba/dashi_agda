@@ -338,7 +338,7 @@ theorem intervalLedger_square {l m h : ℕ} (hl : 1≤l)
         (intervalLedger m h phiU Em Eh Lh Uh rm rh) Em := by
   have hw : ((h:ℝ)-(l:ℝ))/phiU-El-Eh =
       (((m:ℝ)-(l:ℝ))/phiU-El-Em)+(((h:ℝ)-(m:ℝ))/phiU-Em-Eh)+2*Em := by
-    rw [sub_div,sub_div,sub_div]
+    simp only [sub_div]
     ring
   have hp := powerBudget_glue hl hlm hmh rl rm rh hroots
   simp only [intervalLedger,mergeLedger,hw,hp]
@@ -358,5 +358,28 @@ theorem ledger_recovers_main (M El Eh Pl Ph L U : ℝ) :
     (endpointLedger M El Eh Pl Ph L U).numerator+El+Eh=M := by
   simp only [endpointLedger]
   ring
+
+-- Actual signed rational margin commutes, not only the generic
+-- endpoint-potential representation. Integer clamping occurs afterwards.
+theorem intervalLedger_margin_square {l m h : ℕ} (hl : 1≤l)
+    (hlm : l≤m) (hmh : m≤h) (rl rm rh : ℕ → ℕ)
+    (hroots : ∀ k ∈ Finset.Icc 2 (Nat.log 2 h),
+       RootBracket l k (rl k) ∧ RootBracket m k (rm k) ∧ RootBracket h k (rh k))
+    (phiU El Em Eh Lm Um Lh Uh : ℝ) :
+    ledgerMargin (intervalLedger l h phiU El Eh Lh Uh rl rh) =
+      ledgerMargin (mergeLedger (intervalLedger l m phiU El Em Lm Um rl rm)
+        (intervalLedger m h phiU Em Eh Lh Uh rm rh) Em) :=
+  congrArg ledgerMargin (intervalLedger_square hl hlm hmh rl rm rh hroots
+    phiU El Em Eh Lm Um Lh Uh)
+
+-- For three compatible adjacent sections, E1 and E2 are the two
+-- distinct seams. This arithmetic law does not authorize invalid joins.
+theorem mergeLedger_assoc (a b c : WeightedLedger) (E1 E2 : ℝ) :
+    mergeLedger (mergeLedger a b E1) c E2 =
+      mergeLedger a (mergeLedger b c E2) E1 := by
+  have hw : (a.numerator+b.numerator+2*E1)+c.numerator+2*E2 =
+    a.numerator+(b.numerator+c.numerator+2*E2)+2*E1 := by ring
+  have hp : (a.powers+b.powers)+c.powers=a.powers+(b.powers+c.powers) := by ring
+  simp only [mergeLedger,hw,hp]
 
 end Dashi.GRHEPLocalPowerBudgetExact

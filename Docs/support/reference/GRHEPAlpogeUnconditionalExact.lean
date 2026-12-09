@@ -335,4 +335,7 @@ theorem exhausted_character_glue {q lo mid hi : ℕ} {R : Type*} [Semiring R]
 #print axioms exhausted_histogram_glue
 #print axioms exhausted_character_glue
 
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.intervalLedger_margin_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.mergeLedger_assoc
+
 end Dashi.GRHEPAlpogeUnconditionalExact

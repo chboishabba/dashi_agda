@@ -1814,3 +1814,72 @@ native writer/crash recovery and V3 field/graph/FFT owner. No new
 abstract architecture, no CI or merge. Current environment still
 lacks Rust/Cargo/Lean/Lake/Agda, direct repository clone DNS fails.
 Independent DASHI RH/GRH remains an open separate research lane.
+
+
+### 9 December — actual EP3 ledger commuting square and exact census square
+
+Entry ee62cf60. Specialist source commits 476e98d2 and 53b5b501;
+SLR #91 current 0b52c362d3d583941ba7edd38eab0133f0d2bcbc.
+The original StageCommutingSquare constructor in
+ZetaIrrationalFibreCommutingSquareBidiExact is instantiated in
+RHGRHIndexedZeroZetaResidualFluxExact.WeightedSectionSquare.
+Its Split retains q,a, actual left/middle/right boundary records
+(address, cap, root potential, log bracket), and both main terms.
+The two paths are full endpoint gluing then ledger projection,
+or child ledger projection then correction on the common seam.
+The shared seam is structurally supplied once, not reconstructed
+from a count. Ordinary abelian-group associativity, commutativity,
+identity and inverse discharge weightedSeam and powerSeam via
+WeightedSectionAdditiveGroup; no supplied EP3 cancellation axiom.
+The original phase reflection also commutes with this residual
+consumer, preserving historical observedZero while the fresh
+readout may change. This is a finite indexed application, not a
+cyclotomic or analytic-zeta identification. Agda algebra is generic;
+actual ordered-interval/root-bracket obligations reside in Lean.
+
+Actual EP3 ledger is (W,B,Llo,Lhi) with W=M-E(l)-E(h),
+B=P(h)-P(l). Lower path is W1+W2+2E(m), B1+B2, right
+child's final log bracket. The unsigned repeated cap is corrected
+while the oriented power coordinate telescopes. The Lean owner
+adds endpointLedger_square, intervalLedger_square (actual width /
+totient enclosure and original root budget), endpointLedger_consumer_square,
+ledger_recovers_main, intervalLedger_margin_square and mergeLedger_assoc.
+The latter is conditional on valid seams for application, not a
+permission to join arbitrary intervals. No addition of clamped child
+counts or reuse of a child's sign choice. Main is recoverable from
+W and retained outer caps; ordered child history is not inferred.
+Native Section::receipt uses a private Ledger and test-only corrected
+merge; no additional public admission or independently trusted ledger.
+Exact checker blob c2258fc07747ba79498ce032bafcc2cc6fe44ca1
+reconstructed and executed under timeout90 in reference-only mode:
+8 direct/corrected squares, 3 negative-child/positive-join cases,
+11 full rational vectors, 36 integer-power controls, 5
+parenthesizations, 3 seam refusals. In the original q=3 split
+at 393219, both child W values are negative, joined W positive;
+wrong left-endpoint or lower-log denominator gives unequal rational
+margin. Both zero lower counts recover 7345. Canonical EP3 one-shot
+query needs no split; reuse applies to already admitted sections,
+not a claim of computational savings for deliberately splitting.
+
+Exact exhausted histograms have a DIFFERENT commuting square:
+binwise addition on adjacent same-modulus scopes is exact, with
+no EP endpoint penalty or clamp. The original publicCount interval
+additivity and FrameTrace exhaustion pay exhausted_histogram_glue
+and exhausted_character_glue for any common semiring weight.
+SLR private Histogram now composes checked bins and independently
+checks final chain scope, refuses overlaps/gaps/modulus changes,
+and tests the actual exhausted 2,3,4,5 wire fixture. No proof history
+reconstruction from bins and no cross-field spectral addition.
+Native tests remain uncompiled. Full original independent Python
+wire checker was reconstructed byte-exact (4104eaf6f253a68f56e493cc79d0849c5141b379);
+SLR expanded checker acf27caf0737ad92777253f04e335f134532c6b1
+executed under timeout90: 287 torn prefix refusals, 4 valid boundaries,
+30 exhausted histogram squares (including empty sections, nonunits
+and all residue classes), 120 fixed-small-field mode sums; same
+reference snapshot/journal evidence. This supersedes the extracted-only
+reference limitation for the fixture, not actual Rust parity or V3.
+Static exact terminal audit set 48/48. Rust/Cargo and Lean/Lake/Agda
+still absent, DNS clone refused; no native compile, kernel acceptance,
+CI, merge or measured speedup. Remaining A/B gates, byte-to-FrameTrace
+formal refinement, durable recovery, V3 integrated root/field/FFT
+qualification and independent RH remain as previously recorded.

@@ -42,7 +42,8 @@ ARITH_NAMES = ('root_caps', 'epError_le_endpointUpper', 'rectangle_projected_low
 EXPECTED = ({PREFIX+n for n in NAMES} | {ARITH_PREFIX+n for n in ARITH_NAMES} |
     {'Dashi.GRHEPLocalPowerBudgetExact.'+n for n in
      ('powerBudget_potential','powerBudget_glue','signed_division_lower','powerBudget_range',
-      'endpointLedger_square','intervalLedger_square','endpointLedger_consumer_square','ledger_recovers_main')} |
+      'endpointLedger_square','intervalLedger_square','endpointLedger_consumer_square','ledger_recovers_main',
+      'intervalLedger_margin_square','mergeLedger_assoc')} |
     {'Dashi.GRHEPWeightedIntervalExact.'+n for n in
      ('epR1_le_weightedR1Upper','epError_le_weightedErrorUpper','weighted_main_lower')} |
     {'Dashi.GRHJournalEuclideanExact.'+n for n in
@@ -148,7 +149,7 @@ def self_test():
     import tempfile
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
-    assert len(EXPECTED) == 46 and len(audit(good)) == len(EXPECTED)
+    assert len(EXPECTED) == 48 and len(audit(good)) == len(EXPECTED)
     leaf = "'Dashi.EPReceipt.receipt_count' depends on axioms: [Classical.choice]"
     assert audit(leaf, {'Dashi.EPReceipt.receipt_count'}) == {
         'Dashi.EPReceipt.receipt_count':['Classical.choice']}
@@ -178,7 +179,7 @@ def self_test():
     except ValueError: pass
     else: raise AssertionError('accepted mismatched package pin')
     print('PASS: shared package pins and mismatch refusal')
-    print('PASS: comment/import parsing, forty-six axiom receipts, three receipt refusals, graph order and three graph refusals')
+    print('PASS: comment/import parsing, forty-eight axiom receipts, three receipt refusals, graph order and three graph refusals')
 
 
 def main():
