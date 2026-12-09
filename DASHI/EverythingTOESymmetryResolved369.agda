@@ -2333,3 +2333,7 @@ open E8ActorTOE public using
   ; toeCarrier53DoesNotCreateNormalizerAction
   ; toeExceptional53ArithmeticDoesNotCreateMonsterIntertwiner
   )
+-- Reuse exact forecast and comparative non-promotion owners.
+-- The regression also checks the exact Unifier aliases.
+import DASHI.Unified.ForecastComparativeNonPromotionTOEBridgeExact
+import DASHI.Unified.ForecastComparativeNonPromotionTOEBridgeRegression
