@@ -129,3 +129,37 @@ thermalSchurDefinition : ∀ {V : Set} (B : Schur.BlockSchurStructure V) →
       (Schur.compose B (Schur.aInverse B) (Schur.bBlock B)))
 thermalSchurDefinition B = trans (Schur.schurDefinition B)
   (cong (Schur.subtract B (Schur.dBlock B)) (Schur.crossDefinition B))
+
+
+-- Square-root Schur seam: exact rational scalar identities underlying
+-- local orthogonal elimination. RTX donor: RTXCoherentTransportExact.
+-- PositiveSchurExact at f75d5ec184f33a0aff64a317cab5111f1b169745.
+-- These identities do not assert a floating QR factorization, a
+-- positive-definite pivot, or convergence of a constrained solver.
+module SquareRootSchurExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- Two-coordinate orthogonal transform preserves squared norm
+  -- when the rotation coefficients have unit squared mass.
+  orthogonalSquaredMass : ∀ (a b x y : ℚ) →
+    (a *q x +q b *q y) *q (a *q x +q b *q y) +q
+    (a *q y - b *q x) *q (a *q y - b *q x) ≡
+    (a *q a +q b *q b) *q (x *q x +q y *q y)
+  orthogonalSquaredMass a b x y = solve-∀
+
+  -- Same physical equations after cleared-denominator elimination.
+  -- Retain the original interior residual as well as the separator
+  -- residual; a vanishing reduced residual alone is insufficient.
+  clearedSeparatorResidual : ∀ (p b c d x y f g : ℚ) →
+    p *q (c *q x +q d *q y - g) -
+    c *q (p *q x +q b *q y - f) ≡
+    (p *q d - c *q b) *q y - (p *q g - c *q f)
+  clearedSeparatorResidual p b c d x y f g = solve-∀
+
+  -- Fixed operator and separator: changed RHS induces a signed local
+  -- correction. A changed operator is not covered by this identity.
+  retainedInteriorRHS : ∀ (q b b′ a s : ℚ) →
+    q *q (b′ - a *q s) - q *q (b - a *q s) ≡ q *q (b′ - b)
+  retainedInteriorRHS q b b′ a s = solve-∀
