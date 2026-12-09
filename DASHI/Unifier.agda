@@ -390,6 +390,7 @@ import DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact as YMMaxCut
 -- Current-master R485/R546/R558 Goal-1/Pareto normalization.
 -- The imported source owners remain theorem authority.
 open YMMaxCut public
+import DASHI.Unified.BalabanAntigravityTOEConvergenceExact as BalabanAntiTOE
 
 open BalabanRGTOE public using
   ( sourceCouplingIsBetaHistoryCoupling
@@ -458,6 +459,18 @@ unifierDepthContinuumLimitPromotionImpossible :
   BalabanRGTOE.DepthContinuumLimitPromotion → ⊥
 unifierDepthContinuumLimitPromotionImpossible =
   BalabanRGTOE.depthContinuumLimitPromotionImpossible
+balabanAntigravityTOEReceipt :
+  BalabanAntiTOE.BalabanAntigravityTOEReceipt
+balabanAntigravityTOEReceipt =
+  BalabanAntiTOE.canonicalBalabanAntigravityTOEReceipt
+
+balabanAntigravityS4CompilerLevel : ProofLevel
+balabanAntigravityS4CompilerLevel =
+  BalabanAntiTOE.balabanAntigravityS4CompilerLevel
+
+balabanAntigravityP3GCompilerLevel : ProofLevel
+balabanAntigravityP3GCompilerLevel =
+  BalabanAntiTOE.balabanAntigravityP3GCompilerLevel
 
 balabanRGTOEReceipt : BalabanRGTOE.BalabanRGTOEReceipt
 balabanRGTOEReceipt =
