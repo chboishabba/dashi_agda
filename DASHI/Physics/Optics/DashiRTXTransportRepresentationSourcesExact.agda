@@ -227,3 +227,22 @@ spectralPBRT4 = Sources.sourceReference
   2023
   "https://www.pbr-book.org/4ed/Radiometry%2C_Spectra%2C_and_Color/Color"
   "Spectral transport and terminal colour projection; comparator, not DASHI novelty"
+
+
+shannon1948 : Sources.SourceReference
+shannon1948 = Sources.sourceReference
+  "Claude E. Shannon"
+  "A Mathematical Theory of Communication"
+  "Bell System Technical Journal 27, 379–423 and 623–656"
+  1948
+  "10.1002/j.1538-7305.1948.tb01338.x"
+  "Source entropy and noiseless coding; finite RGB alphabet size does not prove rendering work optimality"
+
+cie1931Table : Sources.SourceReference
+cie1931Table = Sources.sourceReference
+  "International Commission on Illumination (CIE)"
+  "CIE 1931 colour-matching functions, 2 degree observer"
+  "CIE 018:2019, Table 6 (1 nm sampled data)"
+  2019
+  "https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer"
+  "Reference for physical tristimulus integration; synthetic observer tests are not CIE calibration"
