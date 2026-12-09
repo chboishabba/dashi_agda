@@ -2462,3 +2462,31 @@ unifiedRHG21RHNotPromoted :
 unifiedRHG21RHNotPromoted =
   RHG21.StrictTP2TrancheReceipt.riemannHypothesisDerivedIsFalse
     unifiedRHG21StrictTP2Receipt
+
+------------------------------------------------------------------------
+-- Computational-imaging observer unified projection.
+------------------------------------------------------------------------
+
+unifiedDiffuserImagingZKPFrame :
+  Physics.DiffuserImagingTOEZKPFrame
+unifiedDiffuserImagingZKPFrame =
+  Physics.diffuserImagingZKPFrame
+
+open Physics public using
+  ( roundTripImpliesIdentifiable
+  ; noUniversalDecoderAfterClip
+  ; saturatedCollision
+  ; overlapThenClip
+  ; redundantRecovery
+  ; recordedCodeInjective
+  ; firstPixelOnlyCannotRecoverDepth
+  ; depthRecoveryReceipt
+  ; recordedCollisionWouldContradictDepth
+  ; RestrictedInverseBudget
+  ; MeasuredReconstruction
+  ; stableReconstructionBound
+  ; stableWithMatchedResidual
+  ; codedDepthRoundTrip
+  ; noUniversalDepthDecoder
+  ; noRechartRepairsSaturatedDepth
+  )
