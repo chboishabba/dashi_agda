@@ -1,5 +1,5 @@
 import GRHEPPerronMangoldtExact
-import GRHAllCharacterSharpBudgetExact
+import GRHPrincipalCharacterExact
 import GRHEPProgressionReceiverExact
 import Mathlib.NumberTheory.AbelSummation
 
