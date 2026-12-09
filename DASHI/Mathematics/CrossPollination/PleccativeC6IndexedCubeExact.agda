@@ -22,6 +22,8 @@ import DASHI.Moonshine.Griess1990Moufang81IbrahimProjective13Exact as A
 import DASHI.Codec.TriadicMaskSignFactorization as Mask
 import DASHI.Codec.TriadicMaskSignSSPBridge as Bridge
 import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact as E
+import DASHI.Foundations.SSPTritCarrier as S
+open import Data.Empty using (⊥)
 
 -- +4 mod6 advances mod3 and preserves mod2. The original Smith +3
 -- half-turn is reused verbatim; CRT parity is not the original high-half
@@ -103,6 +105,85 @@ module Transport {X Y : Set}
 
   terminalReopen : ∀ x → decode (C.xyz cube x) ≡ q (p x)
   terminalReopen x = left (q (p x))
+
+  -- Typed path attachment to the ORIGINAL Hyperfibre interface.
+  data Vertex : Set where
+    a b c d e f h i : Vertex
+
+  State : Vertex → Set
+  State a = X
+  State b = X
+  State c = X
+  State d = X
+  State e = Y
+  State f = Y
+  State h = Y
+  State i = Y
+
+  data Edge : Vertex → Vertex → Set where
+    ab : Edge a b
+    cd : Edge c d
+    ef : Edge e f
+    hi : Edge h i
+    ac : Edge a c
+    bd : Edge b d
+    eh : Edge e h
+    fi : Edge f i
+    ae : Edge a e
+    bf : Edge b f
+    ch : Edge c h
+    di : Edge d i
+
+  move : ∀ {u v} → Edge u v → State u → State v
+  move ab = C.x00 cube
+  move cd = C.x10 cube
+  move ef = C.x01 cube
+  move hi = C.x11 cube
+  move ac = C.y00 cube
+  move bd = C.y10 cube
+  move eh = C.y01 cube
+  move fi = C.y11 cube
+  move ae = C.z00 cube
+  move bf = C.z10 cube
+  move ch = C.z01 cube
+  move di = C.z11 cube
+
+  data Path : Vertex → Vertex → Set where
+    done : ∀ {u} → Path u u
+    next : ∀ {u v w} → Edge u v → Path v w → Path u w
+
+  walk : ∀ {u v} → Path u v → State u → State v
+  walk done x = x
+  walk (next edge tail) x = walk tail (move edge x)
+
+  reopenAt : (v : Vertex) → State v → X
+  reopenAt a x = x
+  reopenAt b x = x
+  reopenAt c x = x
+  reopenAt d x = x
+  reopenAt e x = decode x
+  reopenAt f x = decode x
+  reopenAt h x = decode x
+  reopenAt i x = decode x
+
+  hyperfibre : ∀ {Residual : Set} → (X → Residual) → H.Hyperfibre State
+  hyperfibre {Residual} observe = H.hyperfibre (λ _ → Residual) Path walk
+    (λ {source} {target} p x → observe (reopenAt target (walk p x)))
+    (λ _ → H.resolution3)
+
+  xyzPath zyxPath : Path a i
+  xyzPath = next ab (next bd (next di done))
+  zyxPath = next ae (next eh (next hi done))
+
+  pathEndpoints : ∀ x → walk xyzPath x ≡ walk zyxPath x
+  pathEndpoints = endpoint
+
+  pathDistinct : xyzPath ≡ zyxPath → ⊥
+  pathDistinct ()
+
+  pathResidualAgrees : ∀ {Residual : Set} (observe : X → Residual) x →
+    observe (reopenAt i (walk xyzPath x)) ≡ observe (reopenAt i (walk zyxPath x))
+  pathResidualAgrees observe x = cong (λ y → observe (decode y)) (pathEndpoints x)
 
 -- The original support/sign codec on the raw ternary point, with the
 -- chamber retained. Both raw and factorized carriers have the zero.
@@ -191,3 +272,18 @@ depthReopens m h = E.encodeDecode4 m (E.encode4 h)
 depthComposes : ∀ {n} k m (h : E.History n) →
   depth k (depth m h) ≡ depth k h
 depthComposes k m h = cong (E.decode4 k) (depthReopens m h)
+
+
+-- The retained chamber and actual selected reference trit, computed
+-- from the reopened raw point; no assumption of minimality.
+referenceResidual : Raw → Base.HexTruth × S.SSPTrit
+referenceResidual (h , P.ternary27Point p n t) = h , t
+
+rawHyperfibre : H.Hyperfibre RawCube.State
+rawHyperfibre = RawCube.hyperfibre referenceResidual
+
+-- Match the original history/time/depth/Frobenius/version index. This
+-- assigns the certified local diagram, not arbitrary cross-time dynamics.
+indexedRawHyperfibre : ∀ {History Time Depth Frob Version : Set} →
+  C.Index History Time Depth Frob Version → H.Hyperfibre RawCube.State
+indexedRawHyperfibre k = rawHyperfibre
