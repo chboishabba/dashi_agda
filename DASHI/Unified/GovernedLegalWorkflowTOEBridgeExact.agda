@@ -62,6 +62,8 @@ open import Data.Empty using (⊥)
 
 import DASHI.Core.CompositionalComplianceExact as Compliance
 import DASHI.Core.ITIRGovernanceControlCaseExact as Control
+import DASHI.Core.BoundAcquisitionDemandExact as BoundAcquisition
+import DASHI.Core.AuthorityNonPromotionCore as AuthorityNonPromotion
 import DASHI.Governance.FormalisationGovernanceCapstoneExact as Formalisation
 import DASHI.Cognition.PNF.SensibLawOperationalSemanticBoundaryExact as Operational
 import DASHI.Cognition.PNF.SensibLawLiveReviewMutationExact as Review
@@ -72,6 +74,15 @@ import DASHI.Cognition.PNF.SensibLawSourceConditionedApplicabilityViolationExact
 import DASHI.Interop.ITIRFederatedTypedWorldProjectionExact as Suite
 import DASHI.Interop.DistributedEpistemicFabricSourceAtlasExact as Fabric
 import DASHI.Security.AgentAuthorityTrajectoryExact as Authority
+import DASHI.Interop.SLRReviewPromoteAbstainConsumerExact as PromotionReview
+import DASHI.Interop.SLRRuntimeValidationHandoffExact as RuntimeValidation
+import DASHI.Interop.SLRValidationRoadmapPromotionExact as ValidationRoadmap
+import DASHI.Cognition.PNF.SensibLawLegalSemanticAdmissionFrontierExact as Admission
+import DASHI.Cognition.PNF.SensibLawLegalSourceAuthorityEvidenceExact as LegalAuthority
+import DASHI.Cognition.PNF.SensibLawSemanticExpansionSoftwareValidationExact as SoftwareValidation
+import DASHI.Cognition.PNF.SensibLawDbNativeCorpusCompilerExact as DbNative
+import DASHI.Interop.SensibLawSemanticPromotionPolicy as SemanticPromotion
+import DASHI.Interop.IntrospectiveProofLoopExact as Introspection
 
 ------------------------------------------------------------------------
 -- Type aliases keep Unifier thin.
@@ -223,6 +234,76 @@ toeKernelClosureDoesNotMeanSemanticClosure =
   Formalisation.ThreeStoreyBoundary.kernelClosureEqualsSemanticClosureIsFalse
     Formalisation.canonicalThreeStoreyBoundary
 
+
+------------------------------------------------------------------------
+-- Canonical semantic-authority and bound-acquisition non-promotion.
+--
+-- Reuse the existing owners.
+-- Semantic evidence classification creates no truth or legal authority.
+-- Binding work to an exact residual and producer still does not pay the
+-- requirement or close the consumer.
+------------------------------------------------------------------------
+
+BoundDemandAutomaticallyPaysRequirement : Set
+BoundDemandAutomaticallyPaysRequirement =
+  BoundAcquisition.BoundDemandAutomaticallyPaysRequirement
+
+BoundDemandAutomaticallyClosesConsumer : Set
+BoundDemandAutomaticallyClosesConsumer =
+  BoundAcquisition.BoundDemandAutomaticallyClosesConsumer
+
+SameProducerIdentifiesResidual : Set
+SameProducerIdentifiesResidual =
+  BoundAcquisition.SameProducerIdentifiesResidual
+
+SemanticPromotionTruthAuthorityClosed : Set
+SemanticPromotionTruthAuthorityClosed =
+  AuthorityNonPromotion.truthAuthorityFlag
+    SemanticPromotion.semanticPromotionAuthorityBoundary
+  ≡ false
+
+SemanticPromotionLegalAuthorityClosed : Set
+SemanticPromotionLegalAuthorityClosed =
+  AuthorityNonPromotion.legalAuthorityFlag
+    SemanticPromotion.semanticPromotionAuthorityBoundary
+  ≡ false
+
+SemanticPromotionAllAuthorityClosed : Set
+SemanticPromotionAllAuthorityClosed =
+  AuthorityNonPromotion.promotesAnyAuthority
+    SemanticPromotion.semanticPromotionAuthorityBoundary
+  ≡ false
+
+toeSemanticPromotionTruthAuthorityClosed :
+  SemanticPromotionTruthAuthorityClosed
+toeSemanticPromotionTruthAuthorityClosed =
+  SemanticPromotion.semantic-promotion-truth-authority-closed
+
+toeSemanticPromotionLegalAuthorityClosed :
+  SemanticPromotionLegalAuthorityClosed
+toeSemanticPromotionLegalAuthorityClosed =
+  SemanticPromotion.semantic-promotion-legal-authority-closed
+
+toeSemanticPromotionAllAuthorityClosed :
+  SemanticPromotionAllAuthorityClosed
+toeSemanticPromotionAllAuthorityClosed =
+  SemanticPromotion.semantic-promotion-all-authority-closed
+
+toeBoundAcquisitionDoesNotPayRequirement :
+  BoundDemandAutomaticallyPaysRequirement → ⊥
+toeBoundAcquisitionDoesNotPayRequirement =
+  BoundAcquisition.bindingDoesNotPayRequirement
+
+toeBoundAcquisitionDoesNotCloseConsumer :
+  BoundDemandAutomaticallyClosesConsumer → ⊥
+toeBoundAcquisitionDoesNotCloseConsumer =
+  BoundAcquisition.bindingDoesNotCloseConsumer
+
+toeProducerIdentityDoesNotIdentifyResidual :
+  SameProducerIdentifiesResidual → ⊥
+toeProducerIdentityDoesNotIdentifyResidual =
+  BoundAcquisition.producerIdentityDoesNotIdentifyResidual
+
 ------------------------------------------------------------------------
 -- Existing proof-carrying compliance handoff.
 ------------------------------------------------------------------------
@@ -256,6 +337,200 @@ toeComposeCertifiedStages :
     (Compliance.output right)
 toeComposeCertifiedStages =
   Compliance.composeCertifiedStages
+
+------------------------------------------------------------------------
+-- Promotion, validation, and admission non-promotion handoff.
+--
+-- Reuse exact owners.
+-- Review eligibility is not promotion.
+-- Runtime parity is not world truth.
+-- Implementation is not runtime certification.
+-- Parser output is not admission authority.
+-- Software validation is not publication authority.
+------------------------------------------------------------------------
+
+ReviewEligibilityCreatesPromotionReceipt : Set
+ReviewEligibilityCreatesPromotionReceipt =
+  PromotionReview.ReviewEligibilityCreatesPromotionReceipt
+
+EligibilityMeansTruth : Set
+EligibilityMeansTruth =
+  PromotionReview.EligibilityMeansTruth
+
+ZeroParityFailuresMeansWorldTruth : Set
+ZeroParityFailuresMeansWorldTruth =
+  RuntimeValidation.ZeroParityFailuresMeansWorldTruth
+
+DiagnosticLegalStreamMeansLegalCertification : Set
+DiagnosticLegalStreamMeansLegalCertification =
+  RuntimeValidation.DiagnosticLegalStreamMeansLegalCertification
+
+CanonicalClaimProjectionPaysClaimTruth : Set
+CanonicalClaimProjectionPaysClaimTruth =
+  ValidationRoadmap.CanonicalClaimProjectionPaysClaimTruth
+
+ReviewRouterImplementationPaysConsumerAdequacy : Set
+ReviewRouterImplementationPaysConsumerAdequacy =
+  ValidationRoadmap.ReviewRouterImplementationPaysConsumerAdequacy
+
+ParserCandidateAloneAuthorizesAdmission : Set
+ParserCandidateAloneAuthorizesAdmission =
+  Admission.ParserCandidateAloneAuthorizesAdmission
+
+ResidualPriorityScoreIsTruthConfidence : Set
+ResidualPriorityScoreIsTruthConfidence =
+  Admission.ResidualPriorityScoreIsTruthConfidence
+
+AdmissionReceiptPublishesGeneration : Set
+AdmissionReceiptPublishesGeneration =
+  Admission.AdmissionReceiptPublishesGeneration
+
+SoftwareValidationAuthorizesPublication : Set
+SoftwareValidationAuthorizesPublication =
+  SoftwareValidation.SoftwareValidationAuthorizesPublication
+
+LaterValidatedHeadRetroactivelyChangesCertifiedBaseline : Set
+LaterValidatedHeadRetroactivelyChangesCertifiedBaseline =
+  SoftwareValidation.LaterValidatedHeadRetroactivelyChangesCertifiedBaseline
+
+toeReviewEligibilityDoesNotCreatePromotion :
+  ReviewEligibilityCreatesPromotionReceipt → ⊥
+toeReviewEligibilityDoesNotCreatePromotion =
+  PromotionReview.eligibilityCannotManufacturePromotion
+
+toeReviewEligibilityDoesNotCreateTruth :
+  EligibilityMeansTruth → ⊥
+toeReviewEligibilityDoesNotCreateTruth =
+  PromotionReview.eligibilityDoesNotMeanTruth
+
+toeRuntimeParityDoesNotCreateWorldTruth :
+  ZeroParityFailuresMeansWorldTruth → ⊥
+toeRuntimeParityDoesNotCreateWorldTruth =
+  RuntimeValidation.zeroParityFailuresDoNotMeanWorldTruth
+
+toeDiagnosticStreamDoesNotCreateLegalCertification :
+  DiagnosticLegalStreamMeansLegalCertification → ⊥
+toeDiagnosticStreamDoesNotCreateLegalCertification =
+  RuntimeValidation.diagnosticStreamDoesNotMeanLegalCertification
+
+toeProjectionDoesNotCreateClaimTruth :
+  CanonicalClaimProjectionPaysClaimTruth → ⊥
+toeProjectionDoesNotCreateClaimTruth =
+  ValidationRoadmap.projectionDoesNotPayClaimTruth
+
+toeReviewRouterDoesNotCreateConsumerAdequacy :
+  ReviewRouterImplementationPaysConsumerAdequacy → ⊥
+toeReviewRouterDoesNotCreateConsumerAdequacy =
+  ValidationRoadmap.routerDoesNotPayAdequacy
+
+toeParserCandidateDoesNotAuthorizeAdmission :
+  ParserCandidateAloneAuthorizesAdmission → ⊥
+toeParserCandidateDoesNotAuthorizeAdmission =
+  Admission.parserCandidateAloneCannotAuthorizeAdmission
+
+toeResidualPriorityDoesNotCreateTruthConfidence :
+  ResidualPriorityScoreIsTruthConfidence → ⊥
+toeResidualPriorityDoesNotCreateTruthConfidence =
+  Admission.residualPriorityIsNotTruthConfidence
+
+toeAdmissionReceiptDoesNotPublishGeneration :
+  AdmissionReceiptPublishesGeneration → ⊥
+toeAdmissionReceiptDoesNotPublishGeneration =
+  Admission.admissionReceiptDoesNotPublishGeneration
+
+toeSoftwareValidationDoesNotAuthorizePublication :
+  SoftwareValidationAuthorizesPublication → ⊥
+toeSoftwareValidationDoesNotAuthorizePublication =
+  SoftwareValidation.softwareValidationDoesNotAuthorizePublication
+
+toeLaterValidationDoesNotRewriteCertifiedBaseline :
+  LaterValidatedHeadRetroactivelyChangesCertifiedBaseline → ⊥
+toeLaterValidationDoesNotRewriteCertifiedBaseline =
+  SoftwareValidation.laterValidationDoesNotRewriteCertifiedBaseline
+
+toeRuntimeReviewContract : PromotionReview.RuntimeReviewContract
+toeRuntimeReviewContract =
+  PromotionReview.canonicalRuntimeReviewContract
+
+toeRuntimeValidationBoundary : RuntimeValidation.SLRValidationBoundary
+toeRuntimeValidationBoundary =
+  RuntimeValidation.canonicalSLRValidationBoundary
+
+toeValidationPromotionBoundary :
+  ValidationRoadmap.ValidationPromotionBoundary
+toeValidationPromotionBoundary =
+  ValidationRoadmap.canonicalValidationPromotionBoundary
+
+toeLegalSemanticAdmissionFrontier :
+  Admission.LegalSemanticAdmissionFrontier
+toeLegalSemanticAdmissionFrontier =
+  Admission.currentLegalSemanticAdmissionFrontier
+
+toeSemanticExpansionValidationReceipt :
+  SoftwareValidation.SemanticExpansionSoftwareValidationReceipt
+toeSemanticExpansionValidationReceipt =
+  SoftwareValidation.semanticExpansionSoftwareValidation
+
+record GovernedLegalWorkflowPromotionBoundary : Set where
+  constructor governed-legal-workflow-promotion-boundary
+  field
+    reviewEligibilityCreatesPromotion : Bool
+    reviewEligibilityCreatesPromotionIsFalse :
+      reviewEligibilityCreatesPromotion ≡ false
+
+    runtimeParityCreatesWorldTruth : Bool
+    runtimeParityCreatesWorldTruthIsFalse :
+      runtimeParityCreatesWorldTruth ≡ false
+
+    diagnosticStreamCreatesLegalCertification : Bool
+    diagnosticStreamCreatesLegalCertificationIsFalse :
+      diagnosticStreamCreatesLegalCertification ≡ false
+
+    claimProjectionCreatesTruth : Bool
+    claimProjectionCreatesTruthIsFalse :
+      claimProjectionCreatesTruth ≡ false
+
+    reviewRouterCreatesConsumerAdequacy : Bool
+    reviewRouterCreatesConsumerAdequacyIsFalse :
+      reviewRouterCreatesConsumerAdequacy ≡ false
+
+    parserCandidateCreatesAdmissionAuthority : Bool
+    parserCandidateCreatesAdmissionAuthorityIsFalse :
+      parserCandidateCreatesAdmissionAuthority ≡ false
+
+    residualPriorityCreatesTruthConfidence : Bool
+    residualPriorityCreatesTruthConfidenceIsFalse :
+      residualPriorityCreatesTruthConfidence ≡ false
+
+    admissionReceiptCreatesPublicationAuthority : Bool
+    admissionReceiptCreatesPublicationAuthorityIsFalse :
+      admissionReceiptCreatesPublicationAuthority ≡ false
+
+    softwareValidationCreatesPublicationAuthority : Bool
+    softwareValidationCreatesPublicationAuthorityIsFalse :
+      softwareValidationCreatesPublicationAuthority ≡ false
+
+    laterValidationRewritesCertifiedBaseline : Bool
+    laterValidationRewritesCertifiedBaselineIsFalse :
+      laterValidationRewritesCertifiedBaseline ≡ false
+
+open GovernedLegalWorkflowPromotionBoundary public
+
+canonicalGovernedLegalWorkflowPromotionBoundary :
+  GovernedLegalWorkflowPromotionBoundary
+canonicalGovernedLegalWorkflowPromotionBoundary =
+  governed-legal-workflow-promotion-boundary
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+
 
 ------------------------------------------------------------------------
 -- Normalized TOE boundary.
@@ -378,6 +653,32 @@ toeMetaIntrospectorAttributionRule : String
 toeMetaIntrospectorAttributionRule =
   Fabric.attributionRule
 
+
+------------------------------------------------------------------------
+-- Canonical generic ZKP frame.
+--
+-- Reuse the existing IntrospectiveProofLoopExact ZKPFrame.
+-- The legal-workflow receipt below remains the detailed control ledger.
+-- This value binds that ledger to the repository-wide O/R/C/S/L/P/G/F frame.
+------------------------------------------------------------------------
+
+GovernedLegalWorkflowIntrospectiveZKPFrame : Set
+GovernedLegalWorkflowIntrospectiveZKPFrame =
+  Introspection.ZKPFrame
+
+canonicalGovernedLegalWorkflowIntrospectiveZKPFrame :
+  GovernedLegalWorkflowIntrospectiveZKPFrame
+canonicalGovernedLegalWorkflowIntrospectiveZKPFrame =
+  Introspection.zkp-frame
+    "dashi_agda focused DASHI TOE legal-governance lane"
+    "Converge SensibLaw and Actionstep-style legal workflow governance into existing TOE owners."
+    "DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact"
+    "canonicalGovernedLegalWorkflowTOEInvariantHandoff"
+    "SensibLaw residual, review, admission, compliance, and authority non-promotion surfaces"
+    "Reuse exact owners; expose one bridge through Unified.Everything, Unifier, and EverythingTOESymmetryResolved369."
+    "One canonical governed legal-workflow handoff with fail-closed semantic and authority promotion."
+    "Jurisdiction-specific evidence, exact-head kernel receipt, and external empirical receipts remain open."
+
 ------------------------------------------------------------------------
 -- ZKP O/R/C/S/L/P/G/F control receipt.
 --
@@ -435,6 +736,14 @@ canonicalGovernedLegalWorkflowZKPReceipt =
     ∷ "DASHI.Cognition.PNF.SensibLawSourceConditionedApplicabilityViolationExact"
     ∷ "DASHI.Interop.ITIRFederatedTypedWorldProjectionExact"
     ∷ "DASHI.Security.AgentAuthorityTrajectoryExact"
+    ∷ "DASHI.Interop.SLRReviewPromoteAbstainConsumerExact"
+    ∷ "DASHI.Interop.SLRRuntimeValidationHandoffExact"
+    ∷ "DASHI.Interop.SLRValidationRoadmapPromotionExact"
+    ∷ "DASHI.Cognition.PNF.SensibLawLegalSemanticAdmissionFrontierExact"
+    ∷ "DASHI.Cognition.PNF.SensibLawSemanticExpansionSoftwareValidationExact"
+    ∷ "DASHI.Interop.SensibLawSemanticPromotionPolicy"
+    ∷ "DASHI.Core.BoundAcquisitionDemandExact"
+    ∷ "DASHI.Cognition.PNF.SensibLawDbNativeCorpusCompilerExact"
     ∷ [] )
     ( "Normalize exact theorem aliases only."
     ∷ "Retain the intermediate compliance witness."
@@ -451,6 +760,20 @@ canonicalGovernedLegalWorkflowZKPReceipt =
     ∷ "Casey selection does not create world truth."
     ∷ "Knowledge does not create execution authority."
     ∷ "Kernel closure does not create semantic closure."
+    ∷ "Review eligibility does not create promotion or truth."
+    ∷ "Runtime parity does not create world truth."
+    ∷ "A diagnostic legal stream does not create legal certification."
+    ∷ "Claim projection does not create claim truth."
+    ∷ "A review router does not create consumer adequacy."
+    ∷ "A parser candidate does not authorize admission."
+    ∷ "Residual priority does not create truth confidence."
+    ∷ "An admission receipt does not authorize publication."
+    ∷ "Software validation does not authorize publication."
+    ∷ "Later validation does not rewrite the certified baseline."
+    ∷ "Semantic promotion creates no truth authority, legal authority, or generic authority."
+    ∷ "Bound acquisition does not pay the requirement or close the consumer."
+    ∷ "Producer identity does not identify the residual."
+    ∷ "Exact compiler-product reuse does not create semantic admission, authority, applicability, entity identity, proposition identity, event identity, or claim truth."
     ∷ [] )
     ( "dashi_agda is the formal reference lane."
     ∷ "SensibLaw/SLR owns review, admission, semantic construction, and legal consumer projection."
@@ -469,6 +792,12 @@ canonicalGovernedLegalWorkflowZKPReceipt =
     ∷ "Original theorem owners keep proof ownership."
     ∷ "Meta-introspector repositories keep source attribution."
     ∷ "Standards remain control lenses only."
+    ∷ "The TOE root reaches review-to-promotion non-promotion proofs."
+    ∷ "The TOE root reaches runtime-validation and roadmap-promotion firewalls."
+    ∷ "The TOE root reaches legal semantic admission and software-validation firewalls."
+    ∷ "The TOE root reaches canonical semantic-authority non-promotion."
+    ∷ "The TOE root reaches exact-live bound-acquisition non-promotion."
+    ∷ "The TOE root reaches exact compiler-product reuse non-promotion."
     ∷ [] )
     ( "ITIL change and service-management lens."
     ∷ "ISO 9000 family quality-management lens."
@@ -490,11 +819,265 @@ canonicalGovernedLegalWorkflowZKPReceipt =
     ∷ "Reject trust escapes."
     ∷ "Reject ESD path changes."
     ∷ "Kernel-check the focused Agda path."
+    ∷ "Resolve review, validation, promotion, admission, and software-validation owners with repository intelligence."
+    ∷ "Resolve exact compiler-product reuse with related/discover/lineage before reuse."
     ∷ [] )
     true refl
     false refl
     false refl
     false refl
+
+
+------------------------------------------------------------------------
+-- Exact compiler-product reuse remains below semantic and legal promotion.
+--
+-- Reuse the existing SCALE-1 owner.
+-- Exact replay is an execution optimisation.
+-- It does not create admission, authority, applicability, semantic identity,
+-- event identity, proposition identity, or claim truth.
+------------------------------------------------------------------------
+
+ExactReuseCreatesSemanticAdmission : Set
+ExactReuseCreatesSemanticAdmission =
+  DbNative.ExactReuseCreatesSemanticAdmission
+
+ExactReuseCreatesSemanticAuthority : Set
+ExactReuseCreatesSemanticAuthority =
+  DbNative.ExactReuseCreatesSemanticAuthority
+
+ExactReuseCreatesApplicability : Set
+ExactReuseCreatesApplicability =
+  DbNative.ExactReuseCreatesApplicability
+
+ExactReuseCreatesEntityIdentity : Set
+ExactReuseCreatesEntityIdentity =
+  DbNative.ExactReuseCreatesEntityIdentity
+
+ExactReuseCreatesPropositionIdentity : Set
+ExactReuseCreatesPropositionIdentity =
+  DbNative.ExactReuseCreatesPropositionIdentity
+
+ExactReuseCreatesEventIdentity : Set
+ExactReuseCreatesEventIdentity =
+  DbNative.ExactReuseCreatesEventIdentity
+
+ExactReuseCreatesClaimTruth : Set
+ExactReuseCreatesClaimTruth =
+  DbNative.ExactReuseCreatesClaimTruth
+
+toeExactReuseDoesNotCreateSemanticAdmission :
+  ExactReuseCreatesSemanticAdmission → ⊥
+toeExactReuseDoesNotCreateSemanticAdmission =
+  DbNative.exactReuseDoesNotCreateSemanticAdmission
+
+toeExactReuseDoesNotCreateSemanticAuthority :
+  ExactReuseCreatesSemanticAuthority → ⊥
+toeExactReuseDoesNotCreateSemanticAuthority =
+  DbNative.exactReuseDoesNotCreateSemanticAuthority
+
+toeExactReuseDoesNotCreateApplicability :
+  ExactReuseCreatesApplicability → ⊥
+toeExactReuseDoesNotCreateApplicability =
+  DbNative.exactReuseDoesNotCreateApplicability
+
+toeExactReuseDoesNotCreateEntityIdentity :
+  ExactReuseCreatesEntityIdentity → ⊥
+toeExactReuseDoesNotCreateEntityIdentity =
+  DbNative.exactReuseDoesNotCreateEntityIdentity
+
+toeExactReuseDoesNotCreatePropositionIdentity :
+  ExactReuseCreatesPropositionIdentity → ⊥
+toeExactReuseDoesNotCreatePropositionIdentity =
+  DbNative.exactReuseDoesNotCreatePropositionIdentity
+
+toeExactReuseDoesNotCreateEventIdentity :
+  ExactReuseCreatesEventIdentity → ⊥
+toeExactReuseDoesNotCreateEventIdentity =
+  DbNative.exactReuseDoesNotCreateEventIdentity
+
+toeExactReuseDoesNotCreateClaimTruth :
+  ExactReuseCreatesClaimTruth → ⊥
+toeExactReuseDoesNotCreateClaimTruth =
+  DbNative.exactReuseDoesNotCreateClaimTruth
+
+
+------------------------------------------------------------------------
+-- Canonical governance invariant handoff.
+--
+-- This record unifies existing exact proof owners.
+-- It adds no new legal semantics.
+-- It adds no new authority.
+-- It keeps the ZKP control receipt, governance boundaries, and non-promotion
+-- theorems on one same-object TOE surface.
+------------------------------------------------------------------------
+
+record GovernedLegalWorkflowTOEInvariantHandoff : Set₁ where
+  constructor governed-legal-workflow-toe-invariant-handoff
+  field
+    governanceBoundary :
+      GovernedLegalWorkflowTOEBoundary
+
+    governanceBoundaryIsCanonical :
+      governanceBoundary
+      ≡
+      canonicalGovernedLegalWorkflowTOEBoundary
+
+    promotionBoundary :
+      GovernedLegalWorkflowPromotionBoundary
+
+    promotionBoundaryIsCanonical :
+      promotionBoundary
+      ≡
+      canonicalGovernedLegalWorkflowPromotionBoundary
+
+    zkpReceipt :
+      GovernedLegalWorkflowZKPReceipt
+
+    zkpReceiptIsCanonical :
+      zkpReceipt
+      ≡
+      canonicalGovernedLegalWorkflowZKPReceipt
+
+    introspectiveZKPFrame :
+      GovernedLegalWorkflowIntrospectiveZKPFrame
+
+    introspectiveZKPFrameIsCanonical :
+      introspectiveZKPFrame
+      ≡
+      canonicalGovernedLegalWorkflowIntrospectiveZKPFrame
+
+    taskCompletionNonPromotion :
+      TaskCompletionCreatesTruth →
+      ⊥
+
+    databaseCommitNonPromotion :
+      DatabaseCommitCreatesSemanticAuthority →
+      ⊥
+
+    acceptedReviewApplicabilityFirewall :
+      AcceptedStatusPaysApplicability →
+      ⊥
+
+    reviewEligibilityPromotionFirewall :
+      ReviewEligibilityCreatesPromotionReceipt →
+      ⊥
+
+    runtimeParityTruthFirewall :
+      ZeroParityFailuresMeansWorldTruth →
+      ⊥
+
+    parserAdmissionFirewall :
+      ParserCandidateAloneAuthorizesAdmission →
+      ⊥
+
+    softwarePublicationFirewall :
+      SoftwareValidationAuthorizesPublication →
+      ⊥
+
+    semanticPromotionTruthAuthorityClosed :
+      AuthorityNonPromotion.truthAuthorityFlag
+        SemanticPromotion.semanticPromotionAuthorityBoundary
+      ≡ false
+
+    semanticPromotionLegalAuthorityClosed :
+      AuthorityNonPromotion.legalAuthorityFlag
+        SemanticPromotion.semanticPromotionAuthorityBoundary
+      ≡ false
+
+    semanticPromotionAllAuthorityClosed :
+      AuthorityNonPromotion.promotesAnyAuthority
+        SemanticPromotion.semanticPromotionAuthorityBoundary
+      ≡ false
+
+    boundAcquisitionPaymentFirewall :
+      BoundDemandAutomaticallyPaysRequirement →
+      ⊥
+
+    boundAcquisitionClosureFirewall :
+      BoundDemandAutomaticallyClosesConsumer →
+      ⊥
+
+    producerIdentityResidualFirewall :
+      SameProducerIdentifiesResidual →
+      ⊥
+
+    caseySelectionTruthFirewall :
+      CaseySelectionCreatesWorldTruth →
+      ⊥
+
+    formalProofExternalTruthFirewall :
+      Suite.FormalProofCreatesExternalWorldTruth →
+      ⊥
+
+    knowledgeExecutionAuthorityFirewall :
+      KnowledgeIsAuthority →
+      ⊥
+
+    exactReuseAdmissionFirewall :
+      ExactReuseCreatesSemanticAdmission →
+      ⊥
+
+    exactReuseAuthorityFirewall :
+      ExactReuseCreatesSemanticAuthority →
+      ⊥
+
+    exactReuseApplicabilityFirewall :
+      ExactReuseCreatesApplicability →
+      ⊥
+
+    exactReuseEntityIdentityFirewall :
+      ExactReuseCreatesEntityIdentity →
+      ⊥
+
+    exactReusePropositionIdentityFirewall :
+      ExactReuseCreatesPropositionIdentity →
+      ⊥
+
+    exactReuseEventIdentityFirewall :
+      ExactReuseCreatesEventIdentity →
+      ⊥
+
+    exactReuseClaimTruthFirewall :
+      ExactReuseCreatesClaimTruth →
+      ⊥
+
+open GovernedLegalWorkflowTOEInvariantHandoff public
+
+canonicalGovernedLegalWorkflowTOEInvariantHandoff :
+  GovernedLegalWorkflowTOEInvariantHandoff
+canonicalGovernedLegalWorkflowTOEInvariantHandoff =
+  governed-legal-workflow-toe-invariant-handoff
+    canonicalGovernedLegalWorkflowTOEBoundary
+    refl
+    canonicalGovernedLegalWorkflowPromotionBoundary
+    refl
+    canonicalGovernedLegalWorkflowZKPReceipt
+    refl
+    canonicalGovernedLegalWorkflowIntrospectiveZKPFrame
+    refl
+    toeTaskCompletionDoesNotCreateTruth
+    toeDatabaseCommitDoesNotCreateSemanticAuthority
+    toeAcceptedReviewDoesNotPayApplicability
+    toeReviewEligibilityDoesNotCreatePromotion
+    toeRuntimeParityDoesNotCreateWorldTruth
+    toeParserCandidateDoesNotAuthorizeAdmission
+    toeSoftwareValidationDoesNotAuthorizePublication
+    toeSemanticPromotionTruthAuthorityClosed
+    toeSemanticPromotionLegalAuthorityClosed
+    toeSemanticPromotionAllAuthorityClosed
+    toeBoundAcquisitionDoesNotPayRequirement
+    toeBoundAcquisitionDoesNotCloseConsumer
+    toeProducerIdentityDoesNotIdentifyResidual
+    toeCaseySelectionDoesNotCreateWorldTruth
+    toeFormalProofDoesNotCreateExternalWorldTruth
+    toeKnowledgeDoesNotCreateExecutionAuthority
+    toeExactReuseDoesNotCreateSemanticAdmission
+    toeExactReuseDoesNotCreateSemanticAuthority
+    toeExactReuseDoesNotCreateApplicability
+    toeExactReuseDoesNotCreateEntityIdentity
+    toeExactReuseDoesNotCreatePropositionIdentity
+    toeExactReuseDoesNotCreateEventIdentity
+    toeExactReuseDoesNotCreateClaimTruth
 
 toeProcessContextRefs : List String
 toeProcessContextRefs =
@@ -504,3 +1087,51 @@ toeProcessContextRefs =
   ∷ "meta-introspector/aristotle-cli-rs — proof-project tooling context; original attribution retained"
   ∷ "chboishabba/zkSEC — authority/receipt process context; no theorem copied"
   ∷ []
+
+
+------------------------------------------------------------------------
+-- Reuse legal-source authority and applicability non-promotion.
+-- An Actionstep-style matter action is not a legal authority certificate.
+------------------------------------------------------------------------
+
+toeCandidateSourceDoesNotCloseAuthority :
+  LegalAuthority.CandidateSourceIsAuthoritative → ⊥
+toeCandidateSourceDoesNotCloseAuthority =
+  LegalAuthority.candidateSourceDoesNotCloseAuthority
+
+toeSameSystemDoesNotAutomaticallyCloseAuthority :
+  LegalAuthority.SameLegalSystemAutomaticallyMeansAuthority → ⊥
+toeSameSystemDoesNotAutomaticallyCloseAuthority =
+  LegalAuthority.sameSystemDoesNotAutomaticallyCloseAuthority
+
+toeCurrentValidityDoesNotAutomaticallyEstablishApplicability :
+  LegalAuthority.CurrentValidityAutomaticallyMeansApplicability → ⊥
+toeCurrentValidityDoesNotAutomaticallyEstablishApplicability =
+  LegalAuthority.currentValidityDoesNotAutomaticallyEstablishApplicability
+
+toeSemanticAdmissionDoesNotBecomeLegalSourceAuthority :
+  LegalAuthority.SemanticAdmissionAuthorityIsLegalSourceAuthority → ⊥
+toeSemanticAdmissionDoesNotBecomeLegalSourceAuthority =
+  LegalAuthority.semanticAdmissionDoesNotBecomeLegalSourceAuthority
+
+toeDocumentRoleDoesNotSupplyLegalSourceAuthority :
+  LegalAuthority.DocumentRoleSuppliesLegalSourceAuthority → ⊥
+toeDocumentRoleDoesNotSupplyLegalSourceAuthority =
+  LegalAuthority.documentRoleDoesNotSupplyLegalSourceAuthority
+
+toeCanonicalLegalSourceAuthorityBoundary :
+  LegalAuthority.LegalSourceAuthorityBoundary
+toeCanonicalLegalSourceAuthorityBoundary =
+  LegalAuthority.canonicalLegalSourceAuthorityBoundary
+
+
+CandidateSourceIsAuthoritative : Set
+CandidateSourceIsAuthoritative = LegalAuthority.CandidateSourceIsAuthoritative
+
+CurrentValidityAutomaticallyMeansApplicability : Set
+CurrentValidityAutomaticallyMeansApplicability =
+  LegalAuthority.CurrentValidityAutomaticallyMeansApplicability
+
+SemanticAdmissionAuthorityIsLegalSourceAuthority : Set
+SemanticAdmissionAuthorityIsLegalSourceAuthority =
+  LegalAuthority.SemanticAdmissionAuthorityIsLegalSourceAuthority

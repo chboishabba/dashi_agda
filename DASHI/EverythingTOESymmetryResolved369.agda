@@ -618,6 +618,11 @@ open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Bool using (false)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (false)
+open import Data.Empty using (⊥)
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+
 ------------------------------------------------------------------------
 -- Focused TOE aggregate: generic symmetry-resolved fibre calculus plus the
 -- existing SSP/369 representation-reduction and physics instances.
@@ -709,6 +714,278 @@ open QuantumMetrologyTOE public using
 -- These names come from the normalized YM TOE owner.
 -- No proof is copied here.
 ------------------------------------------------------------------------
+
+
+-- Use the existing source-to-proof governance theorem.
+-- The TOE import graph does not turn a finite proof into source meaning.
+-- This imports the original theorem owner. It does not copy the proof.
+import DASHI.Governance.FormalisationGovernanceCapstoneExact as Governance
+import DASHI.Core.KernelSemanticClosureBoundaryExact as Closure
+
+-- The existing theorem closes the exact semantic-promotion guard.
+toeKernelProofDoesNotEstablishSourceSemantics :
+  Closure.semanticallyExhaustive
+    Closure.criticalCapstoneStatus ≡ false
+toeKernelProofDoesNotEstablishSourceSemantics =
+  Governance.kernelClosureIsNotSemanticExhaustiveness
+import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernance
+import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
+import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
+import DASHI.Unified.FleetFormalGapTOERegression
+import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
+import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
+import DASHI.Unified.PNFDistilledNonPromotionTOEValidation
+
+
+------------------------------------------------------------------------
+-- Canonical PNF source boundary.
+------------------------------------------------------------------------
+
+toePNFSourceBoundaryReceipt :
+  PNFSource.PNFSourceBoundaryTOEReceipt
+toePNFSourceBoundaryReceipt =
+  PNFSource.canonicalPNFSourceBoundaryTOEReceipt
+
+toePNFGluingProxyDoesNotProveTrueLinearity =
+  PNFSource.gluingProxyDoesNotProveTrueLinearity
+
+toePNFSelfAdjointProxyDoesNotProveFiniteTheorem =
+  PNFSource.selfAdjointProxyDoesNotProveFiniteTheorem
+
+toePNFDominationProxyDoesNotProveHamiltonianTheorem =
+  PNFSource.dominationProxyDoesNotProveHamiltonianTheorem
+
+toePNFFungalNetworkClaimsRequireSpeciesEvidence =
+  PNFSource.fungalNetworkClaimsRequireSpeciesEvidence
+
+toePNFKluverCobwebForm =
+  PNFSource.kluverCobwebForm
+
+toePNFPsychogeographyWebIdentifierKind =
+  PNFSource.psychogeographyWebIdentifierKind
+
+toePNFIdenticalWordsDoNotPayPredicate :
+  PNFSource.IdenticalWordsProveSamePredicate → ⊥
+toePNFIdenticalWordsDoNotPayPredicate =
+  PNFSource.identicalWordsDoNotPayPredicate
+
+toePNFCommonFingerprintDoesNotCreateTruth :
+  PNFSource.CommonPnfFingerprintProvesClaimTruth → ⊥
+toePNFCommonFingerprintDoesNotCreateTruth =
+  PNFSource.commonPnfFingerprintDoesNotCreateClaimTruth
+
+toePNFPerceivedIndependenceDoesNotCreateProvenanceIndependence :
+  PNFSource.PerceivedIndependenceMeansActualIndependence → ⊥
+toePNFPerceivedIndependenceDoesNotCreateProvenanceIndependence =
+  PNFSource.perceivedIndependenceDoesNotCreateProvenanceIndependence
+
+toePNFRepetitionDoesNotCreateIndependentEvidence :
+  PNFSource.RepetitionMeansIndependentEvidence → ⊥
+toePNFRepetitionDoesNotCreateIndependentEvidence =
+  PNFSource.repetitionDoesNotCreateIndependentEvidence
+
+toePNFCommonSourceDoesNotEraseEvidence :
+  PNFSource.CommonSourceMeansNoEvidence → ⊥
+toePNFCommonSourceDoesNotEraseEvidence =
+  PNFSource.commonSourceDoesNotEraseEvidence
+
+------------------------------------------------------------------------
+-- PNF-distilled fail-closed reuse boundary.
+------------------------------------------------------------------------
+
+toePNFDistilledNonPromotionBoundary :
+  PNFDistilled.PNFDistilledNonPromotionBoundary
+toePNFDistilledNonPromotionBoundary =
+  PNFDistilled.canonicalPNFDistilledNonPromotionBoundary
+
+toePNFDistilledReuseZKPReceipt :
+  PNFDistilled.PNFDistilledReuseZKPReceipt
+toePNFDistilledReuseZKPReceipt =
+  PNFDistilled.canonicalPNFDistilledReuseZKPReceipt
+
+toePNFDistilledBoundaryIsCanonical :
+  toePNFDistilledNonPromotionBoundary
+  ≡
+  PNFDistilled.canonicalPNFDistilledNonPromotionBoundary
+toePNFDistilledBoundaryIsCanonical =
+  refl
+
+------------------------------------------------------------------------
+-- Governed legal-workflow TOE receipt.
+------------------------------------------------------------------------
+
+toeGovernedLegalWorkflowInvariantHandoff :
+  LegalGovernance.GovernedLegalWorkflowTOEInvariantHandoff
+toeGovernedLegalWorkflowInvariantHandoff =
+  LegalGovernance.canonicalGovernedLegalWorkflowTOEInvariantHandoff
+
+toeGovernedLegalWorkflowZKPReceipt :
+  LegalGovernance.GovernedLegalWorkflowZKPReceipt
+toeGovernedLegalWorkflowZKPReceipt =
+  LegalGovernance.canonicalGovernedLegalWorkflowZKPReceipt
+
+toeGovernedLegalWorkflowIntrospectiveZKPFrame :
+  LegalGovernance.GovernedLegalWorkflowIntrospectiveZKPFrame
+toeGovernedLegalWorkflowIntrospectiveZKPFrame =
+  LegalGovernance.canonicalGovernedLegalWorkflowIntrospectiveZKPFrame
+
+
+toeGovernedLegalWorkflowBoundary :
+  LegalGovernance.GovernedLegalWorkflowTOEBoundary
+toeGovernedLegalWorkflowBoundary =
+  LegalGovernance.canonicalGovernedLegalWorkflowTOEBoundary
+
+toeWorkflowTaskCompletionDoesNotCreateTruth :
+  LegalGovernance.TaskCompletionCreatesTruth → ⊥
+toeWorkflowTaskCompletionDoesNotCreateTruth =
+  LegalGovernance.toeTaskCompletionDoesNotCreateTruth
+
+toeDatabaseCommitDoesNotCreateSemanticAuthority :
+  LegalGovernance.DatabaseCommitCreatesSemanticAuthority → ⊥
+toeDatabaseCommitDoesNotCreateSemanticAuthority =
+  LegalGovernance.toeDatabaseCommitDoesNotCreateSemanticAuthority
+
+toeAcceptedReviewDoesNotPayApplicability :
+  LegalGovernance.AcceptedStatusPaysApplicability → ⊥
+toeAcceptedReviewDoesNotPayApplicability =
+  LegalGovernance.toeAcceptedReviewDoesNotPayApplicability
+
+toeMatterAcceptanceDoesNotCreateTruth :
+  LegalGovernance.AcceptanceRoleCreatesTruth → ⊥
+toeMatterAcceptanceDoesNotCreateTruth =
+  LegalGovernance.toeMatterAcceptanceDoesNotCreateTruth
+
+toeCitationAloneDoesNotRealiseLegalRule :
+  LegalGovernance.CitationAloneRealisesLegalRule → ⊥
+toeCitationAloneDoesNotRealiseLegalRule =
+  LegalGovernance.toeCitationAloneDoesNotRealiseLegalRule
+
+toeSemanticMeetDoesNotProveLegalApplicability :
+  LegalGovernance.SemanticMeetAloneProvesLegalApplicability → ⊥
+toeSemanticMeetDoesNotProveLegalApplicability =
+  LegalGovernance.toeSemanticMeetDoesNotProveLegalApplicability
+
+toeControlEvidenceDoesNotCreateTruth :
+  LegalGovernance.ControlEvidenceCreatesTruth → ⊥
+toeControlEvidenceDoesNotCreateTruth =
+  LegalGovernance.toeControlEvidenceDoesNotCreateTruth
+
+toePassingControlDoesNotMeanCertified :
+  LegalGovernance.PassingControlMeansCertified → ⊥
+toePassingControlDoesNotMeanCertified =
+  LegalGovernance.toePassingControlDoesNotMeanCertified
+
+toeCaseySelectionDoesNotCreateWorldTruth :
+  LegalGovernance.CaseySelectionCreatesWorldTruth → ⊥
+toeCaseySelectionDoesNotCreateWorldTruth =
+  LegalGovernance.toeCaseySelectionDoesNotCreateWorldTruth
+
+toeKnowledgeDoesNotCreateExecutionAuthority :
+  LegalGovernance.KnowledgeIsAuthority → ⊥
+toeKnowledgeDoesNotCreateExecutionAuthority =
+  LegalGovernance.toeKnowledgeDoesNotCreateExecutionAuthority
+
+------------------------------------------------------------------------
+-- Promotion, runtime-validation, and semantic-admission governance aliases.
+------------------------------------------------------------------------
+
+toeGovernedLegalWorkflowPromotionBoundary :
+  LegalGovernance.GovernedLegalWorkflowPromotionBoundary
+toeGovernedLegalWorkflowPromotionBoundary =
+  LegalGovernance.canonicalGovernedLegalWorkflowPromotionBoundary
+
+toeReviewEligibilityDoesNotCreatePromotion :
+  LegalGovernance.ReviewEligibilityCreatesPromotionReceipt → ⊥
+toeReviewEligibilityDoesNotCreatePromotion =
+  LegalGovernance.toeReviewEligibilityDoesNotCreatePromotion
+
+toeReviewEligibilityDoesNotCreateTruth :
+  LegalGovernance.EligibilityMeansTruth → ⊥
+toeReviewEligibilityDoesNotCreateTruth =
+  LegalGovernance.toeReviewEligibilityDoesNotCreateTruth
+
+toeRuntimeParityDoesNotCreateWorldTruth :
+  LegalGovernance.ZeroParityFailuresMeansWorldTruth → ⊥
+toeRuntimeParityDoesNotCreateWorldTruth =
+  LegalGovernance.toeRuntimeParityDoesNotCreateWorldTruth
+
+toeDiagnosticStreamDoesNotCreateLegalCertification :
+  LegalGovernance.DiagnosticLegalStreamMeansLegalCertification → ⊥
+toeDiagnosticStreamDoesNotCreateLegalCertification =
+  LegalGovernance.toeDiagnosticStreamDoesNotCreateLegalCertification
+
+toeProjectionDoesNotCreateClaimTruth :
+  LegalGovernance.CanonicalClaimProjectionPaysClaimTruth → ⊥
+toeProjectionDoesNotCreateClaimTruth =
+  LegalGovernance.toeProjectionDoesNotCreateClaimTruth
+
+toeReviewRouterDoesNotCreateConsumerAdequacy :
+  LegalGovernance.ReviewRouterImplementationPaysConsumerAdequacy → ⊥
+toeReviewRouterDoesNotCreateConsumerAdequacy =
+  LegalGovernance.toeReviewRouterDoesNotCreateConsumerAdequacy
+
+toeParserCandidateDoesNotAuthorizeAdmission :
+  LegalGovernance.ParserCandidateAloneAuthorizesAdmission → ⊥
+toeParserCandidateDoesNotAuthorizeAdmission =
+  LegalGovernance.toeParserCandidateDoesNotAuthorizeAdmission
+
+toeResidualPriorityDoesNotCreateTruthConfidence :
+  LegalGovernance.ResidualPriorityScoreIsTruthConfidence → ⊥
+toeResidualPriorityDoesNotCreateTruthConfidence =
+  LegalGovernance.toeResidualPriorityDoesNotCreateTruthConfidence
+
+toeAdmissionReceiptDoesNotPublishGeneration :
+  LegalGovernance.AdmissionReceiptPublishesGeneration → ⊥
+toeAdmissionReceiptDoesNotPublishGeneration =
+  LegalGovernance.toeAdmissionReceiptDoesNotPublishGeneration
+
+toeSoftwareValidationDoesNotAuthorizePublication :
+  LegalGovernance.SoftwareValidationAuthorizesPublication → ⊥
+toeSoftwareValidationDoesNotAuthorizePublication =
+  LegalGovernance.toeSoftwareValidationDoesNotAuthorizePublication
+
+toeLaterValidationDoesNotRewriteCertifiedBaseline :
+  LegalGovernance.LaterValidatedHeadRetroactivelyChangesCertifiedBaseline → ⊥
+toeLaterValidationDoesNotRewriteCertifiedBaseline =
+  LegalGovernance.toeLaterValidationDoesNotRewriteCertifiedBaseline
+
+
+------------------------------------------------------------------------
+-- Canonical semantic-authority and exact-live acquisition firewalls.
+------------------------------------------------------------------------
+
+toeSemanticPromotionTruthAuthorityClosed :
+  LegalGovernance.SemanticPromotionTruthAuthorityClosed
+toeSemanticPromotionTruthAuthorityClosed =
+  LegalGovernance.toeSemanticPromotionTruthAuthorityClosed
+
+toeSemanticPromotionLegalAuthorityClosed :
+  LegalGovernance.SemanticPromotionLegalAuthorityClosed
+toeSemanticPromotionLegalAuthorityClosed =
+  LegalGovernance.toeSemanticPromotionLegalAuthorityClosed
+
+toeSemanticPromotionAllAuthorityClosed :
+  LegalGovernance.SemanticPromotionAllAuthorityClosed
+toeSemanticPromotionAllAuthorityClosed =
+  LegalGovernance.toeSemanticPromotionAllAuthorityClosed
+
+toeBoundAcquisitionDoesNotPayRequirement :
+  LegalGovernance.BoundDemandAutomaticallyPaysRequirement → ⊥
+toeBoundAcquisitionDoesNotPayRequirement =
+  LegalGovernance.toeBoundAcquisitionDoesNotPayRequirement
+
+toeBoundAcquisitionDoesNotCloseConsumer :
+  LegalGovernance.BoundDemandAutomaticallyClosesConsumer → ⊥
+toeBoundAcquisitionDoesNotCloseConsumer =
+  LegalGovernance.toeBoundAcquisitionDoesNotCloseConsumer
+
+toeProducerIdentityDoesNotIdentifyResidual :
+  LegalGovernance.SameProducerIdentifiesResidual → ⊥
+toeProducerIdentityDoesNotIdentifyResidual =
+  LegalGovernance.toeProducerIdentityDoesNotIdentifyResidual
+
+
+import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 
 -- Reuse the strict Balaban RG normalization and its fail-closed continuum boundary.
 import DASHI.Unified.BalabanRGTOERegression as BalabanRGTOE
@@ -933,6 +1210,9 @@ toeBalabanDensityAnchoredStressLaneCompilerLevel =
 toeBalabanLiteralDensityAnchoredStressLaneInstantiationLevel : ProofLevel
 toeBalabanLiteralDensityAnchoredStressLaneInstantiationLevel =
   BalabanRGTOE.balabanLiteralDensityAnchoredStressLaneInstantiationLevel
+
+-- Normalized Balaban density, regular-E, stress, and continuum surfaces.
+------------------------------------------------------------------------
 
 toeBalabanGeneratedActionDensityCompilerLevel : ProofLevel
 toeBalabanGeneratedActionDensityCompilerLevel =
@@ -5873,3 +6153,166 @@ toe369Ternary27StateCodeStateDecode :
   (i : MaxCut369.TernaryState27) →
   toe369Ternary27StateCode (toe369Ternary27StateDecode i) ≡ i
 toe369Ternary27StateCodeStateDecode = MaxCut369.toe27StateCodeStateDecode
+-- Legal authority remains independent of matter workflow and semantic admission.
+toe369LegalCandidateIsNotAuthority :
+  LegalGovernance.CandidateSourceIsAuthoritative → ⊥
+toe369LegalCandidateIsNotAuthority =
+  LegalGovernance.toeCandidateSourceDoesNotCloseAuthority
+
+toe369LegalValidityIsNotApplicability :
+  LegalGovernance.CurrentValidityAutomaticallyMeansApplicability → ⊥
+toe369LegalValidityIsNotApplicability =
+  LegalGovernance.toeCurrentValidityDoesNotAutomaticallyEstablishApplicability
+
+toe369SemanticAdmissionIsNotLegalAuthority :
+  LegalGovernance.SemanticAdmissionAuthorityIsLegalSourceAuthority → ⊥
+toe369SemanticAdmissionIsNotLegalAuthority =
+  LegalGovernance.toeSemanticAdmissionDoesNotBecomeLegalSourceAuthority
+
+------------------------------------------------------------------------
+-- Exact compiler-product reuse remains execution-only.
+------------------------------------------------------------------------
+
+toeExactReuseDoesNotCreateSemanticAdmission :
+  LegalGovernance.ExactReuseCreatesSemanticAdmission → ⊥
+toeExactReuseDoesNotCreateSemanticAdmission =
+  LegalGovernance.toeExactReuseDoesNotCreateSemanticAdmission
+
+toeExactReuseDoesNotCreateSemanticAuthority :
+  LegalGovernance.ExactReuseCreatesSemanticAuthority → ⊥
+toeExactReuseDoesNotCreateSemanticAuthority =
+  LegalGovernance.toeExactReuseDoesNotCreateSemanticAuthority
+
+toeExactReuseDoesNotCreateApplicability :
+  LegalGovernance.ExactReuseCreatesApplicability → ⊥
+toeExactReuseDoesNotCreateApplicability =
+  LegalGovernance.toeExactReuseDoesNotCreateApplicability
+
+toeExactReuseDoesNotCreateEntityIdentity :
+  LegalGovernance.ExactReuseCreatesEntityIdentity → ⊥
+toeExactReuseDoesNotCreateEntityIdentity =
+  LegalGovernance.toeExactReuseDoesNotCreateEntityIdentity
+
+toeExactReuseDoesNotCreatePropositionIdentity :
+  LegalGovernance.ExactReuseCreatesPropositionIdentity → ⊥
+toeExactReuseDoesNotCreatePropositionIdentity =
+  LegalGovernance.toeExactReuseDoesNotCreatePropositionIdentity
+
+toeExactReuseDoesNotCreateEventIdentity :
+  LegalGovernance.ExactReuseCreatesEventIdentity → ⊥
+toeExactReuseDoesNotCreateEventIdentity =
+  LegalGovernance.toeExactReuseDoesNotCreateEventIdentity
+
+toeExactReuseDoesNotCreateClaimTruth :
+  LegalGovernance.ExactReuseCreatesClaimTruth → ⊥
+toeExactReuseDoesNotCreateClaimTruth =
+  LegalGovernance.toeExactReuseDoesNotCreateClaimTruth
+
+------------------------------------------------------------------------
+-- Direct governed legal-workflow firewalls.
+--
+-- Reuse only. The theorem owner remains
+-- GovernedLegalWorkflowTOEBridgeExact and its original donor modules.
+-- An Actionstep-style task, matter, review, or document role does not gain
+-- product-specific legal meaning from this TOE alias surface.
+------------------------------------------------------------------------
+
+toe369DurableReviewStateDoesNotCreateTruth :
+  LegalGovernance.DurableReviewStateCreatesTruth → ⊥
+toe369DurableReviewStateDoesNotCreateTruth =
+  LegalGovernance.toeDurableReviewStateDoesNotCreateTruth
+
+toe369AcceptanceReceiptDoesNotMutateMatter :
+  LegalGovernance.AcceptanceReceiptMutatesMatter → ⊥
+toe369AcceptanceReceiptDoesNotMutateMatter =
+  LegalGovernance.toeAcceptanceReceiptDoesNotMutateMatter
+
+toe369ExternalSourceDoesNotAdmitTruth :
+  LegalGovernance.ExternalSourceClaimImpliesTruthAdmitted → ⊥
+toe369ExternalSourceDoesNotAdmitTruth =
+  LegalGovernance.toeExternalSourceDoesNotAdmitTruth
+
+toe369LegalAuthorityDoesNotCreateTruthStatus :
+  LegalGovernance.LegalAuthorityCreatesTruthStatus → ⊥
+toe369LegalAuthorityDoesNotCreateTruthStatus =
+  LegalGovernance.toeLegalAuthorityDoesNotCreateTruthStatus
+
+toe369PromotionStageDoesNotBypassPromotionAuthority :
+  LegalGovernance.PromotionStageMaySkipPromotionAuthority → ⊥
+toe369PromotionStageDoesNotBypassPromotionAuthority =
+  LegalGovernance.toePromotionStageDoesNotBypassPromotionAuthority
+
+toe369SourceRealisedWrongTypeDoesNotAutoViolate :
+  LegalGovernance.SourceRealisedWrongTypeAutomaticallyViolated → ⊥
+toe369SourceRealisedWrongTypeDoesNotAutoViolate =
+  LegalGovernance.toeSourceRealisedWrongTypeDoesNotAutoViolate
+
+toe369ElementsDoNotEraseExceptionsOrDefences :
+  LegalGovernance.AllElementsProvedIgnoresExceptionsDefences → ⊥
+toe369ElementsDoNotEraseExceptionsOrDefences =
+  LegalGovernance.toeElementsDoNotEraseExceptionsOrDefences
+
+toe369KernelClosureDoesNotMeanSemanticClosure =
+  LegalGovernance.toeKernelClosureDoesNotMeanSemanticClosure
+
+toe369FormalProofDoesNotCreateExternalWorldTruth =
+  LegalGovernance.toeFormalProofDoesNotCreateExternalWorldTruth
+
+toe369ComplianceCompositionRetainsIntermediateWitness =
+  LegalGovernance.complianceCompositionRetainsIntermediateWitnessIsTrue
+    LegalGovernance.canonicalGovernedLegalWorkflowTOEBoundary
+
+toe369LegalCandidateSourceDoesNotCloseAuthority =
+  LegalGovernance.toeCandidateSourceDoesNotCloseAuthority
+
+toe369SameLegalSystemDoesNotCloseAuthority =
+  LegalGovernance.toeSameSystemDoesNotAutomaticallyCloseAuthority
+
+toe369CurrentValidityDoesNotEstablishApplicability =
+  LegalGovernance.toeCurrentValidityDoesNotAutomaticallyEstablishApplicability
+
+toe369SemanticAdmissionDoesNotCreateLegalSourceAuthority =
+  LegalGovernance.toeSemanticAdmissionDoesNotBecomeLegalSourceAuthority
+
+toe369DocumentRoleDoesNotSupplyLegalSourceAuthority =
+  LegalGovernance.toeDocumentRoleDoesNotSupplyLegalSourceAuthority
+
+toe369CanonicalLegalSourceAuthorityBoundary =
+  LegalGovernance.toeCanonicalLegalSourceAuthorityBoundary
+
+
+------------------------------------------------------------------------
+-- Fleet R5 formal-gap convergence.
+------------------------------------------------------------------------
+
+toeFleetFormalGapReceipt :
+  FleetFormalGap.FleetFormalGapTOEReceipt
+toeFleetFormalGapReceipt =
+  FleetFormalGap.canonicalFleetFormalGapReceipt
+
+toeFleetOnlyFormalResidualDispatches :
+  FleetFormalGap.dispatchAllowed FleetFormalGap.unformalisedFormalGap ≡ true
+toeFleetOnlyFormalResidualDispatches = refl
+
+toeFleetDischargedFibresDoNotRedispatch :
+  FleetFormalGap.dispatchAllowed FleetFormalGap.dischargedCoreKnowledge ≡ false
+toeFleetDischargedFibresDoNotRedispatch = refl
+
+toeFleetContradictionsRemainSeparate :
+  FleetFormalGap.dispatchAllowed FleetFormalGap.polarityContradictionGap ≡ false
+toeFleetContradictionsRemainSeparate = refl
+
+toeFleetSpectralMotifDoesNotCreateTruth :
+  FleetFormalGap.SpectralMotifCreatesTruth → ⊥
+toeFleetSpectralMotifDoesNotCreateTruth =
+  FleetFormalGap.spectralMotifDoesNotCreateTruth
+
+toeFleetGapCountDoesNotCreateProof :
+  FleetFormalGap.FormalGapCountCreatesProof → ⊥
+toeFleetGapCountDoesNotCreateProof =
+  FleetFormalGap.formalGapCountDoesNotCreateProof
+
+toeFleetGapCountDoesNotDetermineIdentity :
+  FleetFormalGap.GapCountDeterminesGapIdentity → ⊥
+toeFleetGapCountDoesNotDetermineIdentity =
+  FleetFormalGap.gapCountDoesNotDetermineGapIdentity

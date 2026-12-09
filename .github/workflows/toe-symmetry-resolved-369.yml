@@ -15,6 +15,7 @@ on:
       - 'DASHI/Physics/Dynamics/BasinResolutionRobustnessExact.agda'
       - 'DASHI/Physics/Dynamics/BasinSeparatingStableManifoldExact.agda'
       - 'DASHI/Physics/Dynamics/YanchukStableManifoldCrossingTargetExact.agda'
+      - 'DASHI/Physics/Closure/TOESymmetryResolved369BridgeExact.agda'
       - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalSelectedBSourceRound435Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsClayGoal1CanonicalCSourceRound437Exact.agda'
@@ -76,6 +77,32 @@ on:
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Unified/**'
       - 'DASHI/Unifier.agda'
+      - 'DASHI/EverythingTOESymmetryResolved369.agda'
+      - 'DASHI/Unified/**'
+      - 'DASHI/Unifier.agda'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTOERegression.agda'
+      - 'tests/test_fleet_formal_gap_toe_convergence.py'
+      - 'scripts/check_fleet_formal_gap_toe.py'
+      - 'Docs/architecture/FleetFormalGapTOE.puml'
+      - 'DASHI/Cognition/PNF/SensibLawDbNativeCorpusCompilerRegression.agda'
+      - 'DASHI/Cognition/PNF/SensibLawDbNativeCorpusCompilerExact.agda'
+      - 'DASHI/Unified/PNFSourceBoundaryTOEExact.agda'
+      - 'DASHI/Unified/PNFSourceBoundaryTOEValidation.agda'
+      - 'DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda'
+      - 'DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda'
+      - 'tests/test_pnf_distilled_nonpromotion_toe.py'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda'
+      - 'DASHI/Governance/FormalisationGovernanceCapstoneExact.agda'
+      - 'DASHI/Core/KernelSemanticClosureBoundaryExact.agda'
+      - 'DASHI/Interop/SLRReviewPromoteAbstainConsumerExact.agda'
+      - 'DASHI/Interop/SLRRuntimeValidationHandoffExact.agda'
+      - 'DASHI/Interop/SLRValidationRoadmapPromotionExact.agda'
+      - 'DASHI/Cognition/PNF/SensibLawLegalSemanticAdmissionFrontierExact.agda'
+      - 'DASHI/Cognition/PNF/SensibLawSemanticExpansionSoftwareValidationExact.agda'
+      - 'DASHI/Interop/IntrospectiveProofLoopExact.agda'
+      - 'tests/test_governed_legal_workflow_toe_convergence.py'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
   push:
     paths:
@@ -190,6 +217,32 @@ on:
       - 'DASHI/Unified/BalabanRGTOERegression.agda'
       - 'DASHI/Unified/Everything.agda'
       - 'DASHI/Unifier.agda'
+      - 'DASHI/Unified/YMGoal1TOECompatibilityExact.agda'
+      - 'DASHI/Unified/YMGoal1TOECompatibilityValidation.agda'
+      - 'DASHI/Unified/Physics.agda'
+      - 'DASHI/Unified/Everything.agda'
+      - 'DASHI/Unifier.agda'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTOERegression.agda'
+      - 'tests/test_fleet_formal_gap_toe_convergence.py'
+      - 'scripts/check_fleet_formal_gap_toe.py'
+      - 'Docs/architecture/FleetFormalGapTOE.puml'
+      - 'DASHI/Unified/PNFSourceBoundaryTOEExact.agda'
+      - 'DASHI/Unified/PNFSourceBoundaryTOEValidation.agda'
+      - 'DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda'
+      - 'DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda'
+      - 'tests/test_pnf_distilled_nonpromotion_toe.py'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda'
+      - 'DASHI/Governance/FormalisationGovernanceCapstoneExact.agda'
+      - 'DASHI/Core/KernelSemanticClosureBoundaryExact.agda'
+      - 'DASHI/Interop/SLRReviewPromoteAbstainConsumerExact.agda'
+      - 'DASHI/Interop/SLRRuntimeValidationHandoffExact.agda'
+      - 'DASHI/Interop/SLRValidationRoadmapPromotionExact.agda'
+      - 'DASHI/Cognition/PNF/SensibLawLegalSemanticAdmissionFrontierExact.agda'
+      - 'DASHI/Cognition/PNF/SensibLawSemanticExpansionSoftwareValidationExact.agda'
+      - 'DASHI/Interop/IntrospectiveProofLoopExact.agda'
+      - 'tests/test_governed_legal_workflow_toe_convergence.py'
       - 'DASHI/Physics/Closure/Everything.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
 
@@ -551,6 +604,46 @@ jobs:
           for file in "${files[@]}"; do
             dashi-agda-preflight --root . "$file"
           done
+          dashi-repo diagnose DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda --root .
+          dashi-repo related canonicalGovernedLegalWorkflowTOEBoundary --root . --limit 20
+          dashi-repo related canonicalGovernedLegalWorkflowTOEInvariantHandoff --root . --limit 20
+          dashi-repo related canonicalGovernedLegalWorkflowIntrospectiveZKPFrame --root . --limit 20
+          dashi-repo related exactReuseDoesNotCreateSemanticAdmission --root . --limit 20
+          dashi-repo related exactReuseDoesNotCreateSemanticAuthority --root . --limit 20
+          dashi-repo discover 'SensibLaw exact compiler product reuse semantic admission authority applicability identity truth' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Cognition.PNF.SensibLawDbNativeCorpusCompiler --root .
+          dashi-repo discover 'SensibLaw governance legal workflow non promotion TOE' --root . --limit 40
+          dashi-repo discover 'IntrospectiveProofLoop ZKPFrame governed legal workflow TOE Unified Everything' --root . --limit 40
+          dashi-repo discover 'Actionstep matter workflow review admission legal applicability' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Cognition.PNF.SensibLaw --root .
+          dashi-repo lineage --prefix DASHI.Unified.GovernedLegalWorkflowTOE --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTOEExact.agda --root .
+          dashi-repo related canonicalFleetFormalGapReceipt --root . --limit 20
+          dashi-repo related canonicalPNFSpectralNumericABICoreReceipt --root . --limit 20
+          dashi-repo related bM2ToR568CompilerClosedIsTrue --root . --limit 20
+          dashi-repo related canonicalQuantumMereologyBoundary --root . --limit 20
+          dashi-repo discover 'Fleet formal gap residual PNF spectral Balaban Navier Stokes quantum mereology TOE' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Unified.FleetFormalGapTOE --root .
+          dashi-repo diagnose DASHI/Unified/PNFSourceBoundaryTOEExact.agda --root .
+          dashi-repo related canonicalPNFSourceBoundaryTOEReceipt --root . --limit 20
+          dashi-repo discover 'PNF source boundary diagnostic proxy fungal species evidence Kluver form constant web identifier' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Unified.PNFSourceBoundaryTOE --root .
+          dashi-repo diagnose DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda --root .
+          dashi-repo related canonicalPNFDistilledNonPromotionBoundary --root . --limit 20
+          dashi-repo related canonicalPNFDistilledReuseZKPReceipt --root . --limit 20
+          dashi-repo discover 'PNF distilled diagnostic check cobweb fungal web publication identifier non promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Unified.PNFDistilledNonPromotionTOE --root .
+
+      - name: Verify governed legal-workflow convergence
+        run: python -m pytest -q tests/test_governed_legal_workflow_toe_convergence.py
+
+      - name: Verify PNF distilled non-promotion convergence
+        run: python -m pytest -q tests/test_pnf_distilled_nonpromotion_toe.py
+
+      - name: Verify Fleet formal-gap convergence
+        run: |
+          python -m pytest -q tests/test_fleet_formal_gap_toe_convergence.py
+          python scripts/check_fleet_formal_gap_toe.py
 
       - name: Install Agda and standard library
         uses: wenkokke/setup-agda@v2
@@ -614,6 +707,49 @@ jobs:
           done
 
           dashi-repo lineage --prefix DASHI.Physics.YangMills.Balaban --root .
+      - name: Preflight governed legal-workflow TOE path
+        run: |
+          dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
+          dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Cognition/PNF/SensibLawDbNativeCorpusCompilerExact.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Cognition/PNF/SensibLawDbNativeCorpusCompilerRegression.agda
+          dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/PNFSourceBoundaryTOEExact.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/PNFSourceBoundaryTOEValidation.agda
+          dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+          dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/FleetFormalGapTOEExact.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/FleetFormalGapTOERegression.agda
+
+      - name: Reject ESD surface changes
+        shell: bash
+        run: |
+          git fetch origin master --depth=1
+          changed="$(git diff --name-only origin/master...HEAD)"
+          printf '%s\n' "$changed"
+          if printf '%s\n' "$changed" | grep -E '(^|/)([^/]*digital_esd[^/]*|[^/]*ESD[^/]*)($|/)' ; then
+            echo "ESD surface change detected" >&2
+            exit 1
+          fi
 
       - name: Reject trust escapes
         run: |
@@ -728,6 +864,16 @@ jobs:
             DASHI/Unified/OggSSP2BTOEExact.agda
             DASHI/Unified/Physics.agda
             DASHI/Unified/Everything.agda
+            DASHI/Unified/YMGoal1TOECompatibilityExact.agda
+            DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
+            DASHI/Unified/Physics.agda
+            DASHI/Unified/Everything.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+            DASHI/Unified/FleetFormalGapTOEExact.agda
+            DASHI/Unified/FleetFormalGapTOERegression.agda
+            DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda
+            DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda
             DASHI/Unifier.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
@@ -880,3 +1026,24 @@ jobs:
           agda -i . -l standard-library DASHI/Unifier.agda
           agda -i . -l standard-library DASHI/Unified/SensibLawActionstepGovernanceTOEValidation.agda
           agda -i . -l standard-library DASHI/Unified/MissingDeceasedIbrahimDeweyParetoTOEValidation.agda
+      - name: Kernel-check connected TOE graph
+        run: |
+          agda --version
+          modules=(
+            DASHI/Unified/BalabanRGTOERegression.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+            DASHI/Unified/FleetFormalGapTOEExact.agda
+            DASHI/Unified/FleetFormalGapTOERegression.agda
+            DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda
+            DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda
+            DASHI/Unified/YMGoal1TOECompatibilityExact.agda
+            DASHI/Unified/Physics.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Unifier.agda
+            DASHI/Unified/Everything.agda
+            DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
+          )
+          for module in "${modules[@]}"; do
+            agda -i . -l standard-library "$module"
+          done
