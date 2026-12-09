@@ -327,6 +327,7 @@ import DASHI.Reasoning.TrialecticWeightedGraphFaceMediationSelectedExact as Sele
 import DASHI.Combinatorics.GraphColouring369PantsHomomorphismBoundaryExact as GridPants369
 import DASHI.Reasoning.TrialecticWeightedDirectedGraph369Exact as WeightedGraph369
 import DASHI.Promotion.CrossDomainClaimPromotionBoundary as TechnicalSafety
+import DASHI.Interop.SLRSemanticWorldClosureExact as LegalSemanticClosure
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -1440,3 +1441,27 @@ unifiedLegalSnowballSourceIdentityDoesNotSetClaimStage :
     unifiedLegalSnowballBoundary
   ≡ false
 unifiedLegalSnowballSourceIdentityDoesNotSetClaimStage = refl
+-- SensibLaw semantic governance: imported proof ownership stays in SLR.
+-- Propagated QID evidence is not a target-surface assertion or legal truth.
+-- These direct eliminators do not confer legal or external authority.
+------------------------------------------------------------------------
+
+unifiedLegalSourceNonPromotion :
+  LegalSemanticClosure.PropagationRewritesSource → ⊥
+unifiedLegalSourceNonPromotion =
+  LegalSemanticClosure.propagationDoesNotRewriteSource
+
+unifiedLegalIdentityNonPromotion :
+  LegalSemanticClosure.SharedQidCreatesSemanticEquivalence → ⊥
+unifiedLegalIdentityNonPromotion =
+  LegalSemanticClosure.sharedQidDoesNotCreateSemanticEquivalence
+
+unifiedLegalClaimTruthNonPromotion :
+  LegalSemanticClosure.ArticleLinkCreatesClaimTruth → ⊥
+unifiedLegalClaimTruthNonPromotion =
+  LegalSemanticClosure.articleLinkDoesNotCreateClaimTruth
+
+unifiedLegalUnweldedFactNonPromotion :
+  LegalSemanticClosure.UnweldedPnfMayBecomeSharedFact → ⊥
+unifiedLegalUnweldedFactNonPromotion =
+  LegalSemanticClosure.unweldedPnfDoesNotBecomeSharedFact
