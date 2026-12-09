@@ -9139,3 +9139,8 @@ open YMTOE public using
   ; toeLiteralTwoWilsonR453ConnectedCoreLevel
   ; toeLiteralTwoWilsonR451PhysicalCalibrationLevel
   )
+-- Reuse exact 369/tetration/corner/S3 proofs and explicit non-promotion gates.
+import DASHI.Unified.TOE369TetratedCornerCocycleConvergenceExact
+
+-- Original Bishop analytical J phase imported as actual Pickover signed-history consumer.
+import DASHI.Analysis.PickoverAnalyticJHistoricalPhaseConsumerExact as PickoverAnalyticJHistory

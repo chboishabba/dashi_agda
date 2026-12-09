@@ -9729,3 +9729,9 @@ import DASHI.Mathematics.Topology.AlexanderHornedS3SignQuotientSetoidBidiExact
 import DASHI.Mathematics.Topology.AlexanderHornedTernaryPantsMeridianBoundaryExact
 import DASHI.Mathematics.Topology.AlexanderHornedFiveOrbitNamedWordWaveTransportExact
 import DASHI.Mathematics.Topology.AlexanderHornedTetralemmaRelativeHandleSlideGateExact
+
+-- Reuse exact 369/tetration/corner/S3 proofs and explicit non-promotion gates.
+import DASHI.Unified.TOE369TetratedCornerCocycleConvergenceExact
+
+-- Original Bishop analytical J phase imported as actual Pickover signed-history consumer.
+import DASHI.Analysis.PickoverAnalyticJHistoricalPhaseConsumerExact as PickoverAnalyticJHistory

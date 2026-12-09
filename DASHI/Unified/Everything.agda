@@ -5666,3 +5666,5 @@ unifiedGovernanceFleetFormalGapsAre58 =
 
 unifiedGovernanceFleetSpectralLabelsDoNotIdentifyTheoremOwners =
   GovernanceFleet.governanceFleetSpectralLabelsDoNotIdentifyTheoremOwners
+-- Original Bishop analytical J phase imported as actual Pickover signed-history consumer.
+import DASHI.Analysis.PickoverAnalyticJHistoricalPhaseConsumerExact as PickoverAnalyticJHistory
