@@ -283,7 +283,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   for(let [w,p] of forced){B.pay();if(p.retain)slots.push(atom(1,[p.b?w:-w]))}
   return canonical(slots)
  }
- if(opts.quotientIndexed){stats.quotientUnitFast=0;stats.quotientPropagations=0;stats.quotientIncidenceVisits=0}
+ if(opts.quotientIndexed){stats.quotientUnitFast=0;stats.quotientPropagations=0;stats.quotientIncidenceVisits=0;if(opts.quotientLazy){stats.quotientLazyUnits=0;stats.quotientIndexes=0}}
  let roots=[];
  for(let j=0;j<C.length;j++){
   let L=C[j].slice().sort((a,b)=>{B.pay();return rank[Math.abs(a)]-rank[Math.abs(b)]});B.pay(1+L.length);
@@ -307,10 +307,18 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   B.pay();live+=starts[i]-ends[i];stats.quotientWidth=Math.max(stats.quotientWidth,live);
   const next=[],keys=new Map();let prefixes=0n;
   for(let a of layer){
-   a.edges=[-1,-1];const idx=opts.quotientIndexed?index(a.ids):null;
+   a.edges=[-1,-1];let pinned=null;
+   if(opts.quotientLazy&&opts.quotientIndexed){
+    // The indexed closure invariant: every retained unit is canonical
+    // and its coordinate occurs nowhere else in the conjunction.
+    for(let j=0;j<a.ids.length;j++){B.pay();let atom=atoms[a.ids[j]];if(atom.L.length===1&&Math.abs(atom.L[0])===order[i]){pinned={j,b:Number(atom.L[0]>0)^(atom.rule===0?1:0)};break}}
+   }
+   const idx=opts.quotientIndexed&&!pinned?index(a.ids):null;
+   if(opts.quotientLazy&&idx)stats.quotientIndexes++;
    for(let b=0;b<2;b++){
     B.pay(1+countBits);stats.quotientTransitions++;let ids=[],bad=false;
-    if(idx)ids=indexedClose(a.ids,idx,order[i],b);
+    if(pinned){if(pinned.b!==b)continue;B.pay(1+a.ids.length);ids=a.ids.slice();ids.splice(pinned.j,1);stats.quotientLazyUnits++}
+    else if(idx)ids=indexedClose(a.ids,idx,order[i],b);
     else{for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
      if(bad)continue;ids=close(ids)}
     if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
@@ -406,7 +414,8 @@ function quotientCampaign(K,advanced=false){
   let extra={};if(advanced){
    extra.indexed=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true});
    extra.ordered=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true});
-   for(let z of [extra.indexed,extra.ordered])if(z.status==="WITNESS"&&closure.status==="WITNESS")ck(z.stats.quotientLayers.at(-1).prefixes===closure.stats.quotientLayers.at(-1).prefixes,"dense exact count");
+   extra.lazy=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
+   for(let z of [extra.indexed,extra.ordered,extra.lazy])if(z.status==="WITNESS"&&closure.status==="WITNESS")ck(z.stats.quotientLayers.at(-1).prefixes===closure.stats.quotientLayers.at(-1).prefixes,"dense exact count");
   }
   rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result,closure,...extra})
  }
@@ -416,8 +425,8 @@ function quotientCampaign(K,advanced=false){
   for(let x=0n;x<1n<<BigInt(n);x++){points++;if(K.valid(F,x))count++}
   ck((r.status==="WITNESS")===(count>0),"original width-three one defect");if(r.status==="WITNESS")ck(K.valid(F,BigInt(r.witness)&((1n<<BigInt(n))-1n)),"original lift pullback");
   let closure=run(a,{quotientClose:true});ck((closure.status==="WITNESS")===(count>0),"closed original lift truth");if(count)ck(BigInt(closure.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1),"closure model count");
-  let extra={};if(advanced){extra.indexed=run(a,{quotientIndexed:true,quotientNormalize:true});extra.ordered=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true});
-   for(let z of [extra.indexed,extra.ordered]){ck((z.status==="WITNESS")===(count>0),"indexed original truth");if(count)ck((z.stats.quotientLayers.at(-1)?.prefixes??"1")===(r.stats.quotientLayers.at(-1)?.prefixes??"1"),"indexed exact count")}}
+  let extra={};if(advanced){extra.indexed=run(a,{quotientIndexed:true,quotientNormalize:true});extra.ordered=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true});extra.lazy=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
+   for(let z of [extra.indexed,extra.ordered,extra.lazy]){ck((z.status==="WITNESS")===(count>0),"indexed original truth");if(count)ck((z.stats.quotientLayers.at(-1)?.prefixes??"1")===(r.stats.quotientLayers.at(-1)?.prefixes??"1"),"indexed exact count")}}
   small.push({kind:"one-defect",n,t,count,result:r,closure,...extra})
  }
  // Source-order wide separator with 2^k viable prefixes, but only two
