@@ -12,6 +12,11 @@ import DASHI.Physics.Foundations.PhasedArrayDirectionFindingExact as PlasmaApert
 -- PV-first 369/optical-conversion spine. Thermal only as an auxiliary.
 -- Source-written draft: physical same-material and Agda acceptance remain open.
 import DASHI.Unified.PVPrimaryTOESpliceExact as PVPrimaryTOE
+
+-- BOM 2026 additive governance export: reuse original proof owner.
+import DASHI.Governance.BOMVersionedSameObjectCorrectionExact as BOMVersioned
+import DASHI.Core.IntersectionalNonFactorability as BOMNonFactor
+
 import DASHI.Unified.AdelicSpectralPaperTOEExact as AdelicSpectralTOE
 
 -- September 2026 source-typed finite spectral closure and fail-closed gates.
@@ -3339,3 +3344,17 @@ toe369Global1975CoolingMediaIsNotConsensus :
     Climate.sampledHistoricalMediaPresence Climate.hypotheticalScientificMajority → ⊥
 toe369Global1975CoolingMediaIsNotConsensus =
   U.toeGlobal1975CoolingMediaIsNotConsensus
+toeBalabanRouteSP2R445CompilerLevel : ProofLevel
+toeBalabanRouteSP2R445CompilerLevel =
+  BalabanRGTOE.balabanRouteSP2R445NativeCompilerLevel
+
+------------------------------------------------------------------------
+-- BOM 2026 versioned raw-data correction: narrowly scoped non-promotion.
+-- This is a finite information-loss result, not an estimated climate trend.
+------------------------------------------------------------------------
+
+toe369BOMRawErrorNoTrendPromotion :
+  BOMNonFactor.FactorsThrough
+    BOMVersioned.seenRawError BOMVersioned.downstreamTrendEffect → ⊥
+toe369BOMRawErrorNoTrendPromotion =
+  BOMVersioned.rawErrorCannotByItselfEstablishTrendImpact
