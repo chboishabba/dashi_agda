@@ -71,3 +71,18 @@ SemanticVsSyntacticReadKPincer: deterministic read-one collapse cannot be promot
 KnapsackLayeredEngine reuses a VeriPB proof-log runner with explicit node reification, transition and domain-removal proofs. Candidate donor for C2 portable source replay; our receiver uses exact cover and selected-core DAGs, not a knapsack instance by fiat. Need actual original-factor-to-PB reification, explicit proof-log cost, dependency and checker acceptance. Not yet adopted as executable code.
 
 Decision: no terminal promotion. Prior donor pin bodies retained. New focused source audit complements [§137](../proofs/PNPPublicationPackedCore20261209.md); the empirical receiver remains the original Boolean consumer. 
+
+
+## §138 — reuse-first Tseitin/Pincer reconciliation (9 December)
+
+The user correctly points to prior Tseitin work. Reopened actual master source at 78b77e939ce81ebdc958243e8294ac20bc1670af:
+
+- [OpenAIMathSharedTseitinGateCNFExact](../../DASHI/Research/OpenAIMath/OpenAIMathSharedTseitinGateCNFExact.agda), blob d65ec605897a555fdc6e27683bc3341ea768ab90: local three-bit gate CNF sound/complete, placement, gate-output forcing.
+- [OpenAIMathSharedTseitinUniqueExtensionExact](../../DASHI/Research/OpenAIMath/OpenAIMathSharedTseitinUniqueExtensionExact.agda), blob 0b33c1c569a20af24daab34289aebe24f890198e: unique auxiliary gate values on finitely used coordinates.
+- [OpenAIMathFiniteSupportedTseitinModelsExact](../../DASHI/Research/OpenAIMath/OpenAIMathFiniteSupportedTseitinModelsExact.agda), blob 43b1cacd59e3d53f815be269199b38804653b065: actual finite supported count, chronological gate identity and original compiled CNF model count.
+- [OpenAIMathOriginalOptimizedSATDecisionBitExact](../../DASHI/Research/OpenAIMath/OpenAIMathOriginalOptimizedSATDecisionBitExact.agda), blob dca75601d188ea548f37e1541622cae8e272dd55: original/optimized/creation-order SAT bit from count.
+- [PNotEqualsNPDiagonalizationSourceAtlasExact](../../DASHI/Mathematics/Complexity/PNotEqualsNPDiagonalizationSourceAtlasExact.agda), blob 471580e0b8b724c51339df1e88c37663a811a7e2: Tseitin historical attribution, no lower-bound authority from bibliography.
+
+These are the definitional Tseitin/Cook-Levin gate and counting owners and must not be reimplemented. Distinguish from graph-Tseitin odd parity charge contradiction and its characteristic-specific proof-system size separation; that donor theorem is not paid by a parsimonious gate encoding. The source owner PNotEqualsNPBranchingProgramSourceAttributionExact at #1040 aa40c276b7a3569fb7123b0fb945972fcb157b7d covers Li/McKenzie read-once, Bollig/Wegener ordering and Jones self-reference attribution, not the semantic/syntactic read-k pincer proof. Scoped default-branch code searches across dashi_agda/dashi_lean4 for Pincer, SemanticVsSyntacticReadK, IsSemanticReadK, tseitinFormula and TseitinCharacteristicSeparations returned no exact named match; targeted PR file lists and commit searches checked, no comprehensive branch/vendor census. Do not conclude absolute absence. No duplicated donor files, external pin changes or kernel claims.
+
+The actual §138 proof cell reuses the canonical factorisation spine and #1559 shared replay/certified cut/operation receipt owners, see [proof](../proofs/PNPProofReceiptCell20261209.md). The existing source carrier and acceptance boundary remain unchanged.
