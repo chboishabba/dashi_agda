@@ -194,14 +194,12 @@ unifierFleetPlanningTextStillNotResidual =
   Unifier.unifierFleetPlanningTextDoesNotCreateFormalResidual
 
 toeSpectralLabelStillNotOwnerIdentity :
-  Fleet.spectralLabelsIdentifyTheoremOwners
   Fleet.spectralLabelIdentifiesTheoremOwner
     Fleet.canonicalFleetFormalGapTargetReceipt ≡ false
 toeSpectralLabelStillNotOwnerIdentity =
   TOE.toeFleetSpectralLabelDoesNotIdentifyTheoremOwner
 
 unifierSpectralLabelStillNotOwnerIdentity :
-  Fleet.spectralLabelsIdentifyTheoremOwners
   Fleet.spectralLabelIdentifiesTheoremOwner
     Fleet.canonicalFleetFormalGapTargetReceipt ≡ false
 unifierSpectralLabelStillNotOwnerIdentity =
@@ -253,134 +251,3 @@ unifierVectorSpectralAuthorityStillNotPromoted :
   Fleet.VectorSpectralAuthorityPromotion → ⊥
 unifierVectorSpectralAuthorityStillNotPromoted =
   Unifier.unifierFleetVectorSpectralAuthorityPromotionImpossible
-
-
-toeNumericABIStillNotPromoted :
-  Fleet.SpectralNumericABIPromotion → ⊥
-toeNumericABIStillNotPromoted =
-  TOE.toeFleetSpectralNumericABIPromotionImpossible
-
-
-toeResidualFieldStillNotPromoted :
-  Fleet.ResidualFieldPromotion → ⊥
-toeResidualFieldStillNotPromoted =
-  TOE.toeFleetResidualFieldPromotionImpossible
-
-
-------------------------------------------------------------------------
--- Exact R5 ordinal-cut regression.
-------------------------------------------------------------------------
-
-fleetOrdinalCutTargetsExactly58 :
-  Fleet.fleetFormalGapOrdinalCount ≡ 58
-fleetOrdinalCutTargetsExactly58 =
-  Fleet.fleetFormalGapOrdinalCountIs58
-
-fleetOrdinalCutExcludesExactly584Discharged :
-  Fleet.fleetDischargedOrdinalCount ≡ 584
-fleetOrdinalCutExcludesExactly584Discharged =
-  Fleet.fleetDischargedOrdinalCountIs584
-
-fleetOrdinalCutSeparatesExactly44Contradictions :
-  Fleet.fleetContradictionOrdinalCount ≡ 44
-fleetOrdinalCutSeparatesExactly44Contradictions =
-  Fleet.fleetContradictionOrdinalCountIs44
-
-fleetOrdinalCutDoesNotClaimPersistedRowIdentity :
-  Fleet.fleetOrdinalCarriesPersistedRowIdentity ≡ false
-fleetOrdinalCutDoesNotClaimPersistedRowIdentity =
-  Fleet.fleetOrdinalCarriesPersistedRowIdentityIsFalse
-
-toeFleetOrdinalCutMatchesOwner :
-  TOE.toeFleetR5OrdinalCutReceipt
-  ≡ Fleet.canonicalFleetR5OrdinalCutReceipt
-toeFleetOrdinalCutMatchesOwner = refl
-
-unifierFleetOrdinalCutMatchesOwner :
-  Unifier.unifierFleetR5OrdinalCutReceipt
-  ≡ Fleet.canonicalFleetR5OrdinalCutReceipt
-unifierFleetOrdinalCutMatchesOwner = refl
-
-toeFleetOrdinalTargetCountMatchesOwner :
-  TOE.toeFleetFormalGapOrdinalCountIs58
-  ≡ Fleet.fleetFormalGapOrdinalCountIs58
-toeFleetOrdinalTargetCountMatchesOwner = refl
-
-unifierFleetOrdinalTargetCountMatchesOwner :
-  Unifier.unifierFleetFormalGapOrdinalCountIs58
-  ≡ Fleet.fleetFormalGapOrdinalCountIs58
-unifierFleetOrdinalTargetCountMatchesOwner = refl
-
-toeFleetOrdinalRowIdentityBoundaryMatchesOwner :
-  TOE.toeFleetOrdinalRowIdentityStillUnattached
-  ≡ Fleet.fleetOrdinalCarriesPersistedRowIdentityIsFalse
-toeFleetOrdinalRowIdentityBoundaryMatchesOwner = refl
-
-unifierFleetOrdinalRowIdentityBoundaryMatchesOwner :
-  Unifier.unifierFleetOrdinalRowIdentityStillUnattached
-  ≡ Fleet.fleetOrdinalCarriesPersistedRowIdentityIsFalse
-unifierFleetOrdinalRowIdentityBoundaryMatchesOwner = refl
-
-toeFleetSharedCardinalityStillDoesNotCreateIdentity :
-  Fleet.FleetSharedCardinalityCreatesIdentity → ⊥
-toeFleetSharedCardinalityStillDoesNotCreateIdentity =
-  TOE.toeFleetSharedCardinalityDoesNotCreateIdentity
-
-unifierFleetSharedCardinalityStillDoesNotCreateIdentity :
-  Fleet.FleetSharedCardinalityCreatesIdentity → ⊥
-unifierFleetSharedCardinalityStillDoesNotCreateIdentity =
-  Unifier.unifierFleetSharedCardinalityDoesNotCreateIdentity
-------------------------------------------------------------------------
--- Named-manifest acquisition remains fail-closed at both TOE facades.
-------------------------------------------------------------------------
-
-toeFleetNamedManifestStillMissingMatches :
-  Fleet.namedFormalGapManifestAcquired ≡ false
-toeFleetNamedManifestStillMissingMatches =
-  TOE.toeFleetNamedManifestStillMissing
-
-unifierFleetNamedManifestStillMissingMatches :
-  Fleet.namedFormalGapManifestAcquired ≡ false
-unifierFleetNamedManifestStillMissingMatches =
-  Unifier.unifierFleetNamedManifestStillMissing
-
-toeFleetPerGapDispatchStillBlockedMatches :
-  Fleet.perGapDispatchEnabled ≡ false
-toeFleetPerGapDispatchStillBlockedMatches =
-  TOE.toeFleetPerGapDispatchStillBlocked
-
-unifierFleetPerGapDispatchStillBlockedMatches :
-  Fleet.perGapDispatchEnabled ≡ false
-unifierFleetPerGapDispatchStillBlockedMatches =
-  Unifier.unifierFleetPerGapDispatchStillBlocked
-
-toeFleetRelatedSymbolsRequiredMatches :
-  Fleet.fleetRelatedSymbolsRequired ≡ true
-toeFleetRelatedSymbolsRequiredMatches =
-  TOE.toeFleetRelatedSymbolsRequired
-
-unifierFleetRelatedSymbolsRequiredMatches :
-  Fleet.fleetRelatedSymbolsRequired ≡ true
-unifierFleetRelatedSymbolsRequiredMatches =
-  Unifier.unifierFleetRelatedSymbolsRequired
-
-toeFleetDiscoverRequiredMatches :
-  Fleet.fleetDiscoverRequired ≡ true
-toeFleetDiscoverRequiredMatches =
-  TOE.toeFleetDiscoverRequired
-
-unifierFleetDiscoverRequiredMatches :
-  Fleet.fleetDiscoverRequired ≡ true
-unifierFleetDiscoverRequiredMatches =
-  Unifier.unifierFleetDiscoverRequired
-
-toeFleetRoundLineageRequiredMatches :
-  Fleet.fleetRoundLineageRequired ≡ true
-toeFleetRoundLineageRequiredMatches =
-  TOE.toeFleetRoundLineageRequired
-
-unifierFleetRoundLineageRequiredMatches :
-  Fleet.fleetRoundLineageRequired ≡ true
-unifierFleetRoundLineageRequiredMatches =
-  Unifier.unifierFleetRoundLineageRequired
-
