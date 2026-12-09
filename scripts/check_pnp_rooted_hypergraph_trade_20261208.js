@@ -361,6 +361,72 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  return {y}
 }
 
+// §136: original signed exact-one equations; reverse-cut F2/F3 projection.
+// A contradiction certifies an empty language, consistency never certifies SAT.
+function cutModularReceiver(scopes,order,rank,B,stats,mode){
+ const q=order.length,m=scopes.length,w=1+Math.ceil(q/32)+Math.ceil(m/32),bits=order.map((_,i)=>1n<<BigInt(i)),id=new Map(bits.map((b,i)=>[b,i]));
+ const mod=(x,p)=>((x%p)+p)%p,support=a=>a[0]|a[1],swap=a=>[a[1],a[0]];
+ const add=(a,b,p)=>p===2?[a[0]^b[0],0n]:[(a[0]&~support(b))|(~support(a)&b[0])|(a[1]&b[1]),(a[1]&~support(b))|(~support(a)&b[1])|(a[0]&b[0])];
+ const scale=(a,k,p)=>k===0?[0n,0n]:p===3&&k===2?swap(a):a;
+ const fields=mode===2?[2]:mode===3?[3]:[2,3],initial=B.left,bases=[];
+ Object.assign(stats,{cutModularBuild:0,cutModularQueries:0,cutModularChecks:0,cutModularPrunes:0,cutModularReplay:0,cutModularAudit:0,cutModularKeyHits:0,cutModularFields:fields,cutModularRanks:[],cutModularFirst:null});
+ for(let p of fields){
+  const piv=new Map();let mask=0n,empty=null;B.pay(1+q+m);
+  for(let j=0;j<m;j++){
+   let a=[0n,0n],b=1,proof=[1n<<BigInt(j),0n];B.pay(w);
+   for(let l of scopes[j]){
+    B.pay(w);let v=Math.abs(l),z=bits[rank[v]];if(z===undefined||order[rank[v]]!==v)throw Error("modular source variable");
+    a=add(a,scale([z,0n],mod(l>0?1:-1,p),p),p);if(l<0)b--;
+   }
+   b=mod(b,p);
+   while(support(a)){
+    B.pay(3*w);let i=support(a).toString(2).length-1,z=bits[i],c=a[0]&z?1:2,old=piv.get(i);
+    if(!old){if(c===2){a=swap(a);proof=swap(proof);b=mod(2*b,p)}
+     piv.set(i,{a,b,proof});mask|=z;break}
+    let k=mod(-c,p);a=add(a,scale(old.a,k,p),p);proof=add(proof,scale(old.proof,k,p),p);b=mod(b+k*old.b,p);
+   }
+   if(!support(a)&&b){empty={a,b,proof};break}
+  }
+  bases.push({p,piv,mask,empty});stats.cutModularRanks.push(piv.size);
+ }
+ stats.cutModularBuild=initial-B.left;
+ function sum(mask,p){let r=0;while(mask){B.pay(w);mask&=mask-1n;r=(r+1)%p}return r}
+ // Independent scalar replay from source rows, not bit-plane elimination.
+ function replay(row,p,known,ones,stage){
+  const coeff=new Int32Array(q),weights=[],core=[];let rhs=0;B.pay(1+q+m);
+  for(let j=0;j<m;j++){
+   B.pay(w);let z=1n<<BigInt(j),c=row.proof[0]&z?1:row.proof[1]&z?2:0;
+   if(!c)continue;weights.push([j,c]);rhs+=c;
+   for(let l of scopes[j]){B.pay();coeff[rank[Math.abs(l)]]+=l>0?c:-c;if(l<0)rhs-=c}
+  }
+  let a=[0n,0n],lhs=0;for(let i=0;i<q;i++){
+   B.pay(w);let c=mod(coeff[i],p),z=bits[i];if(!c)continue;
+   if(!(known&z))throw Error("modular proof unknown coordinate");
+   a[c-1]|=z;let b=Number(Boolean(ones&z));lhs+=c*b;core.push(b?order[i]:-order[i])
+  }
+  if(a[0]!==row.a[0]||a[1]!==row.a[1]||mod(rhs,p)!==row.b||mod(rhs-lhs,p)===0)throw Error("modular independent replay");
+  stats.cutModularReplay++;if(!stats.cutModularFirst)stats.cutModularFirst={p,stage,weights,core,residue:mod(rhs-lhs,p)};
+ }
+ function check(ids,atoms,rep,stage){
+  stats.cutModularQueries++;B.pay(w);
+  let known=(1n<<BigInt(stage))-1n,ones=rep;
+  for(let i of ids){B.pay();let f=atoms[i];if(f.rule!==0&&f.L.length!==1)continue;
+   for(let l of f.L){B.pay(w);let z=bits[rank[Math.abs(l)]],b=Number(l>0)^(f.rule===0?1:0);if(!(known&z)){known|=z;if(b)ones|=z}}}
+  for(let {p,piv,mask,empty} of bases){
+   if(empty){replay(empty,p,known,ones,stage);stats.cutModularPrunes++;return true}
+   // Earlier prefix pivots were tested at their own layer; suffix units
+   // can also activate later pivots. Unknown is not a live certificate.
+   B.pay(w);let t=mask&known&~((1n<<BigInt(Math.max(0,stage-1)))-1n);
+   while(t){B.pay(w);let z=t&-t;t^=z;let row=piv.get(id.get(z));if(support(row.a)&~known)continue;
+    stats.cutModularChecks++;
+    if(mod(sum(row.a[0]&ones,p)+2*sum(row.a[1]&ones,p),p)!==row.b){replay(row,p,known,ones,stage);stats.cutModularPrunes++;return true}
+   }
+  }
+  return false
+ }
+ return {check};
+}
+
 function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  // Canonical residual atoms: exact zero, exact one, or at least one.
  // Equal suffix predicates are interned before states are materialized.
@@ -522,7 +588,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  }
  const limit=opts.quotientStates??8192;if(!Number.isSafeInteger(limit)||limit<1)throw Error("quotient state cap");
  stats.quotientFree=q;stats.quotientFactors=C.length;stats.quotientWidth=0;stats.quotientMaxStates=1;stats.quotientTransitions=0;stats.quotientTotalStates=1;stats.quotientSemanticMax=0;stats.quotientMaxPrefixes="1";stats.quotientLayers=[];stats.quotientAudit=0;
- const monitor=opts.monitor,word=1+Math.ceil(n/32);
+ const monitor=opts.monitor,word=1+Math.ceil(n/32),cut=opts.cutModular?cutModularReceiver(scopes,order,rank,B,stats,opts.cutModular):null;
  if(monitor)Object.assign(stats,{coverMonitorPrunes:0,coverMonitorKeyHits:0,coverMonitorCalls:0,coverMonitorAudit:0,coverMonitorIndex:monitor.stats});
  function deadRepresentative(ids,rep,stage){
   if(!monitor||!monitor.cores.length)return false;
@@ -543,10 +609,22 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   }
   return true
  }
+ function modularDead(ids,rep,stage){
+  if(!cut||!cut.check(ids,atoms,rep,stage))return false;
+  if(opts.quotientAudit&&q<=12)for(let x=0;x<(1<<(q-stage));x++){
+   B.pay(1+ids.length);let ok=true;
+   for(let id of ids){let a=atoms[id],count=0;for(let l of a.L){B.pay();count+=Number(Boolean(x>>(rank[Math.abs(l)]-stage)&1)===(l>0))}
+    if(a.rule===2?count===0:count!==a.rule){ok=false;break}}
+   if(ok)throw Error("modular rejected live residual");stats.cutModularAudit++
+  }
+  return true
+ }
+ if(modularDead(roots,0n,0))return {reason:"quotient modular root obstruction"};
  let live=0,layer=[{ids:roots,count:1n,...(monitor?{rep:0n}:{})}],layers=[layer],countBits=1+Math.ceil(q/32);
+ if(cut)layer[0].cutRep=0n;
  for(let i=0;i<q;i++){
   B.pay();live+=starts[i]-ends[i];stats.quotientWidth=Math.max(stats.quotientWidth,live);
-  const next=[],keys=new Map(),dead=monitor?new Set():null;let prefixes=0n;
+  const next=[],keys=new Map(),dead=monitor||cut?new Set():null;let prefixes=0n;
   for(let a of layer){
    a.edges=[-1,-1];let pinned=null;
    if(opts.quotientLazy&&opts.quotientIndexed){
@@ -564,12 +642,13 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
      if(bad)continue;ids=close(ids)}
     if(!ids)continue;if(!pinned)ids=pairNormal(ids);if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
     if(j===undefined){
-     let rep=0n;
+     let rep=0n,cutRep=0n;
+     if(cut){B.pay(word);if(dead.has(key)){stats.cutModularKeyHits++;continue}cutRep=a.cutRep|(b?1n<<BigInt(i):0n);if(modularDead(ids,cutRep,i+1)){B.pay(1+ids.length);dead.add(key);continue}}
      if(monitor){B.pay(word);if(dead.has(key)){stats.coverMonitorKeyHits++;continue}
       rep=a.rep|(b?((1n<<BigInt(order[i]-1))&monitor.support):0n);
       if(deadRepresentative(ids,rep,i+1)){B.pay(1+ids.length);dead.add(key);continue}
      }
-     if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n,...(monitor?{rep}:{})});stats.quotientTotalStates++
+     if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n,...(monitor?{rep}:{}),...(cut?{cutRep}:{})});stats.quotientTotalStates++
     }
     next[j].count+=a.count;prefixes+=a.count;a.edges[b]=j;
    }
@@ -956,5 +1035,47 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
  return {cap,rows};
 }
 
-module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+
+function cutModularCampaign(K,dense=true){
+ const cap=80000000,rows=[],controls=[],ck=(b,m)=>{if(!b)throw Error(m)},opts={quotient:true,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientStates:2048,quotientAudit:true};
+ function run(a,extra={},originalOnly=false){
+  const B=new K.Work(cap),Q=K.productiveSource(a.n,a.F,0n,B);
+  if(!originalOnly)ck(Q.defect===1,"one defect");
+  // Mixed-sign controls have no required one-defect base: use original
+  // source unchanged, never the productive relaxation of multiple defects.
+  const r=hyperTrade(K,a.n,originalOnly?{F:a.F}:Q,B.left,{...opts,...extra});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original endpoint");
+  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?s.quotientLayers.at(-1)?.prefixes??"1":null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst}
+ }
+ function liftRows(n,C){
+  const F=[[1]];for(let R of C){let c=[-1,...R.map(l=>l>0?l+1:l-1)];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
+  return {n:n+1,F}
+ }
+ function truth(a){let count=0;for(let x=0n;x<1n<<BigInt(a.n);x++)if(K.valid(a.F,x))count++;return count}
+ const triple=[];for(let j=2;j<=5;j++)triple.push([1,...[2,3,4,5].filter(i=>i!==j)]);
+ const cases=[["F3-selective",liftRows(5,triple)],["F2-odd",liftRows(4,[[1,2,3],[1,3,4],[1,4,2]])],["signed",liftRows(4,[[1,-2,3],[1,3,4],[1,4,-2]])],["wide-relaxation",liftRows(4,[[1,2,3,4]])]];
+ let R=[[1,2],[1,3],[2,3],[1,2,3],[-1,2],[-2,3]];
+ for(let mask=0;mask<64;mask++)cases.push(["enumerated-"+mask,liftRows(3,R.filter((_,j)=>mask>>j&1))]);
+ for(let [name,a] of cases){
+  let count=truth(a),base=run(a,{quotientOrder:false},true),f2=run(a,{quotientOrder:false,cutModular:2},true),f3=run(a,{quotientOrder:false,cutModular:3},true),both=run(a,{quotientOrder:false,cutModular:true},true);
+  for(let z of [base,f2,f3,both]){ck((z.status==="WITNESS")===(count>0),"truth "+name);if(count)ck(Number(z.count)===count,"count "+name)}
+  if(name==="F3-selective")ck(f3.first?.stage===1&&f3.first.core.length===1&&f3.first.core[0]===-2&&(!f2.first||f2.first.stage>1),"F3 distinct cut "+JSON.stringify({f2,f3}));
+  if(name==="F2-odd")ck(f2.prunes>0,"F2 control");
+  controls.push({name,count,base,f2,f3,both});
+ }
+ if(dense){
+  let seed=1342026;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+  for(let k of [40,48,64])for(let t=0;t<2;t++){
+   let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};
+   for(let i=0;i<k;i++)add([i,k+i,2*k+i]);while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);
+   let plant=T.slice(0,k).map(c=>c.join(","));for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+   const C=Array.from({length:3*k},()=>[]);for(let j=0;j<T.length;j++)for(let v of T[j])C[v].push(j+1);
+   let a=liftRows(T.length,C),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);ck(K.valid(a.F,x),"heldout plant");
+   let base=run(a),both=run(a,{cutModular:true});if(base.status==="WITNESS"&&both.status==="WITNESS")ck(base.count===both.count,"heldout count");
+   rows.push({k,t,n:a.n,base,both})
+  }
+ }
+ return {cap,controls,rows}
+}
+
+module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
