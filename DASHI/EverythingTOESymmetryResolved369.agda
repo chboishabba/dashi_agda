@@ -388,6 +388,12 @@ import DASHI.Trading.DashiTradeDreamOptionConeExact as DashiTradeDream
 import DASHI.Finance.DashiTradeFibreBridgeExact as DashiTradeFibre
 import DASHI.Law.SensibLawDashiTradeComparativeAdapterExact as DashiTradeLaw
 import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as AgdaFirstLegalRuntime
+
+import DASHI.Unified.SensibLawGovernanceTOEExact as GovernanceTOE
+import DASHI.Core.AuthorityNonPromotionCore as Authority
+import DASHI.Promotion.AuthorityBoundaryCore as AuthorityBoundary
+import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as LegalRuntime
+import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -419,6 +425,7 @@ import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Bool using (Bool; false; true)
+open import Agda.Builtin.Bool using (false; true)
 open import Data.Empty using (⊥)
 open import Data.Product using (_×_; _,_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
