@@ -431,3 +431,78 @@ module ColourCode where
   -- Finite cardinal arithmetic, not a source-coding achievability result.
   rgb8Codes : 256 * 256 * 256 ≡ 16777216
   rgb8Codes = refl
+
+
+  -- Count crossed thresholds instead of evaluating a transcendental
+  -- transfer at run time. Order of the cuts is unnecessary for this
+  -- monotonicity proof; the binary-search implementation additionally
+  -- requires sorted cuts. Native Q40 cut calibration is a separate gate.
+  open import Relation.Nullary using (yes; no)
+
+  countCuts : List Nat → Nat → Nat
+  countCuts [] x = 0
+  countCuts (c ∷ cs) x with c ≤? x
+  ... | yes _ = suc (countCuts cs x)
+  ... | no _ = countCuts cs x
+
+  countCutsMono : ∀ cs {x y} → x ≤ y → countCuts cs x ≤ countCuts cs y
+  countCutsMono [] xy = z≤n
+  countCutsMono (c ∷ cs) {x} {y} xy with c ≤? x | c ≤? y
+  ... | yes p | yes q = s≤s (countCutsMono cs xy)
+  ... | yes p | no q = ⊥-elim (q (≤-trans p xy))
+  ... | no p | yes q = N.≤-step (countCutsMono cs xy)
+  ... | no p | no q = countCutsMono cs xy
+
+  thresholdAdmission : ∀ cs a →
+    countCuts cs (low a) ≡ countCuts cs (high a) →
+    countCuts cs (value a) ≡ countCuts cs (low a)
+  thresholdAdmission cs = sameCode (countCuts cs) (countCutsMono cs)
+
+  -- Once a region's output is determined, any sound subinterval of it
+  -- retains the code. This does not require its width to reach zero.
+  subintervalCode : ∀ (q : Nat → Nat) →
+    (∀ {x y} → x ≤ y → q x ≤ q y) →
+    (a b : Enclosed) → low a ≤ low b → high b ≤ high a →
+    q (low a) ≡ q (high a) → q (low b) ≡ q (high b)
+  subintervalCode q mono a b l h ends =
+    N.≤-antisym
+      (mono (≤-trans (lower b) (upper b)))
+      (≤-trans (mono h)
+        (≤-trans (≤-reflexive (sym ends)) (mono l)))
+
+  meetPreservesCode : ∀ cs a b eq →
+    countCuts cs (low a) ≡ countCuts cs (high a) →
+    countCuts cs (low (meetSame a b eq)) ≡
+      countCuts cs (high (meetSame a b eq))
+  meetPreservesCode cs a b eq =
+    subintervalCode (countCuts cs) (countCutsMono cs) a
+      (meetSame a b eq)
+      (proj₁ (meetRetainsLeft a b eq))
+      (proj₂ (meetRetainsLeft a b eq))
+
+-- Exact nonnegative power intervals. For an integer complex rectangle
+-- the real/imaginary absolute-coordinate enclosures must be established
+-- before this step, including rectangles crossing zero.
+squareEnclosed : Enclosed → Enclosed
+squareEnclosed a = enclosed
+  (low a * low a) (value a * value a) (high a * high a)
+  (*-mono-≤ (lower a) (lower a)) (*-mono-≤ (upper a) (upper a))
+
+powerEnclosed : Enclosed → Enclosed → Enclosed
+powerEnclosed re im = plus (squareEnclosed re) (squareEnclosed im)
+
+scaleEnclosed : Nat → Enclosed → Enclosed
+scaleEnclosed w a =
+  enclosed (w * low a) (w * value a) (w * high a)
+    (R.scaleBound w (lower a)) (R.scaleBound w (upper a))
+
+-- Independent coherence modes add ENERGY, not complex amplitudes.
+-- This consumes the existing finite sum enclosure; the mode separation
+-- and common physical energy units are external physical premises.
+weightedModeEnclosures : List (Nat × (Enclosed × Enclosed)) → List Enclosed
+weightedModeEnclosures [] = []
+weightedModeEnclosures ((w , (re , im)) ∷ xs) =
+  scaleEnclosed w (powerEnclosed re im) ∷ weightedModeEnclosures xs
+
+detectorEnergy : Enclosed → List (Nat × (Enclosed × Enclosed)) → Enclosed
+detectorEnergy diffuse modes = plus diffuse (sumEnclosed (weightedModeEnclosures modes))
