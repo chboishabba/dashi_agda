@@ -436,8 +436,9 @@ open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Bool using (false; true)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; false)
 open import Data.Empty using (⊥)
-open import Data.Product using (_×_; _,_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 open import Data.Nat.Base using (ℕ)
 
@@ -1382,6 +1383,40 @@ toeFleetFormalGapTargetReceipt :
   FleetGapTOE.FleetFormalGapTargetReceipt
 toeFleetFormalGapTargetReceipt =
   FleetGapTOE.canonicalFleetFormalGapTargetReceipt
+
+
+toeFleetDischargedCoreKnowledgeFibres : ℕ
+toeFleetDischargedCoreKnowledgeFibres =
+  FleetGapTOE.dischargedCoreKnowledgeFibres
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt
+
+toeFleetDischargedCoreKnowledgeFibresIs584 :
+  toeFleetDischargedCoreKnowledgeFibres ≡ 584
+toeFleetDischargedCoreKnowledgeFibresIs584 = refl
+
+toeFleetPolarityContradictionGaps : ℕ
+toeFleetPolarityContradictionGaps =
+  FleetGapTOE.polarityContradictionGaps
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt
+
+toeFleetPolarityContradictionGapsIs44 :
+  toeFleetPolarityContradictionGaps ≡ 44
+toeFleetPolarityContradictionGapsIs44 = refl
+
+toeFleetUnformalisedFormalGaps : ℕ
+toeFleetUnformalisedFormalGaps =
+  FleetGapTOE.unformalisedFormalGaps
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt
+
+toeFleetUnformalisedFormalGapsIs58 :
+  toeFleetUnformalisedFormalGaps ≡ 58
+toeFleetUnformalisedFormalGapsIs58 = refl
+
+toeFleetTargetsOnlyUnformalisedFormalGaps :
+  FleetGapTOE.targetOnlyUnformalisedFormalGaps
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt
+  ≡ true
+toeFleetTargetsOnlyUnformalisedFormalGaps = refl
 
 toeFleetCoordinateRebuildabilityReceipt =
   FleetGapTOE.fleetCoordinateRebuildabilityReceipt
