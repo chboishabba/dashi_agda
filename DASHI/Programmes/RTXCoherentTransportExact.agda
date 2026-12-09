@@ -460,3 +460,53 @@ module EarlySpectralProjection where
   differentAfterMaterial :
     redFilter (+ 1) (+ 0) ≡ redFilter (+ 0) (+ 1) → ⊥
   differentAfterMaterial ()
+
+
+-- Paper-specific finite consumers. These state the algebra at the
+-- inference/renderer interface, not correctness of a trained network.
+module LearnedMaterialConsumers where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- GMS: fixed GP posterior weights (solved by the training owner).
+  -- This is one posterior-mean contribution plus its prior; covariance
+  -- validity, matrix solve and nonlinear GPLVM/preview training remain
+  -- outside this finite linear inference identity.
+  gpMeanUpdate : ∀ (prior w y dy : ℚ) →
+    prior +q w *q (y +q dy) ≡ (prior +q w *q y) +q w *q dy
+  gpMeanUpdate prior w y dy = solve-∀
+
+  -- NeRFactor and physical PRT: fixed geometry/material/visibility
+  -- quadrature entry. Separate light queries distribute through it.
+  factorizedRelight : ∀ (cosine visibility brdf l dl : ℚ) →
+    (cosine *q visibility *q brdf) *q (l +q dl) ≡
+    (cosine *q visibility *q brdf) *q l +q
+    (cosine *q visibility *q brdf) *q dl
+  factorizedRelight cosine visibility brdf l dl = solve-∀
+
+  -- NPRT: the learned shader is not automatically linear in illumination.
+  -- A decoder may have nonlinear activations; physical linearity must
+  -- be built into the factorization or separately established.
+  nonlinearLight : ℤ → ℤ
+  nonlinearLight x = x * x
+
+  nonLinearLightCounterexample :
+    nonlinearLight ((+ 1) + (+ 1)) ≡
+    nonlinearLight (+ 1) + nonlinearLight (+ 1) → ⊥
+  nonLinearLightCounterexample ()
+
+  -- Neural appearance / shared material latent: interpolation in a
+  -- nonlinear decoder does not commute with physical interpolation.
+  -- For D(z)=z², endpoints x,y, midpoint error after clearing denominator
+  -- 4 is (x-y)². The material LOD must bound this defect.
+  decoderMipDefect : ∀ (x y : ℚ) →
+    ((x *q x +q x *q x) +q (y *q y +q y *q y)) -
+      ((x +q y) *q (x +q y)) ≡ (x - y) *q (x - y)
+  decoderMipDefect x y = solve-∀
+
+  -- Yu et al.'s six learned latent coordinates may parameterize an
+  -- emission/excitation basis or a nonlinear generator. No identification
+  -- with the six spatial monomials is required. Once the decoder emits
+  -- a physical response and a signed defect, the exact finite detector
+  -- integral is the same SpectralResponse.spectralControlExact theorem.
