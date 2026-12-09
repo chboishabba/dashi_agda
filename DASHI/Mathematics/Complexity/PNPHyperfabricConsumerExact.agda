@@ -958,3 +958,25 @@ module CoverBoundaryFibre (Row Var : Set) (Inc : Row → Var → Set) where
 -- local emptiness result is deliberately NOT an automatic Dead proof
 -- for a different selected prefix. The executable rebind supplies the
 -- new conflict witnesses and replays these same constructors.
+
+-- §143: a completely reopened root label table can authorize a
+-- source-scoped empty selected core. An unverified zero scalar or
+-- refused chart cannot supply the complete-table premise.
+module RootFoldAuthority (Var Assignment Label : Set)
+  (Valid : Assignment → Set)
+  (Selected : Assignment → Var → Set)
+  (labelOf : Assignment → Label)
+  (target : Label)
+  (Recorded : Label → Set)
+  (rootLabel : ∀ x → Valid x → labelOf x ≡ target)
+  (complete : ∀ x → Valid x → Recorded (labelOf x)) where
+
+  module Core = SelectedCore Var Assignment Valid Selected
+
+  rootObstruction : (Recorded target → ⊥) → Core.Dead (λ _ → ⊥)
+  rootObstruction empty x ok _ =
+    empty (subst Recorded (rootLabel x ok) (complete x ok))
+
+  -- No historical blockers are needed only because this is the
+  -- ORIGINAL root carrier. It says nothing about a conditioned
+  -- selected history without a separate transport receipt.
