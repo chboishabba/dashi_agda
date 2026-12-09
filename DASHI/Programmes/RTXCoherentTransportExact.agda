@@ -690,3 +690,93 @@ module SpectralObserver where
 compiledPowerEqualsExpanded : ∀ es →
   power (compiled es) ≡ power (sumWave (expanded es))
 compiledPowerEqualsExpanded es = cong power (compiledEqualsExpanded es)
+
+
+-- Numerical source weld for the Q40 optical carrier. The actual original
+-- Bishop Machin real is retained; use its existing all-stage remainder
+-- theorem, not a replacement pi or a floating-point constant.
+module BoundedPhaseSource where
+  import Real as B
+  import RealProperties as BP
+  import Data.Rational.Unnormalised as Q
+  import Data.Rational.Unnormalised.Properties as QP
+  import Data.Nat.Properties as NP
+  open import Data.Nat.Base using (_<_)
+  open import Relation.Nullary.Decidable.Core using (toWitness)
+  import DASHI.Foundations.BishopMachinArctanConstructionExact as M
+  import DASHI.Analysis.BishopMachinRationalStageEmbeddingExact as Stage
+  import DASHI.Analysis.BishopMachinCrossEnvelopeBishopOrderExact as Rate
+
+  -- The native endpoints are 3454217652357 and 3454217652358 over 2^40.
+  -- Their midpoint/half-width form avoids a separate order conversion.
+  midpoint radius stage16 tail16 offset16 : Q.ℚᵘ
+  midpoint = Q._/_ (+ 6908435304715) 2199023255552
+  radius = Q._/_ (+ 1) 2199023255552
+  stage16 = Stage.qMachinStage 16
+  tail16 = Rate.sourceGeometricRationalEnvelope 16
+  offset16 = stage16 Q.- midpoint
+
+  offsetNonnegative : Q._≤_ Q.0ℚᵘ offset16
+  offsetNonnegative = toWitness {a? = QP._≤?_ Q.0ℚᵘ offset16} _
+
+  finiteSlack : Q._≤_ (tail16 Q.+ offset16) radius
+  finiteSlack = toWitness {a? = QP._≤?_ (tail16 Q.+ offset16) radius} _
+
+  offsetAbs :
+    B._≃_
+      (B.∣_∣ (B._-_ (B._⋆ stage16) (B._⋆ midpoint)))
+      (B._⋆ offset16)
+  offsetAbs =
+    BP.≃-trans
+      (BP.∣-∣-cong (BP.≃-symm (BP.⋆-distrib-to-p⋆-q⋆ stage16 midpoint)))
+      (BP.nonNegx⇒∣x∣≃x
+        (BP.0≤x⇒nonNegx
+          (BP.p≤q⇒p⋆≤q⋆ Q.0ℚᵘ offset16 offsetNonnegative)))
+
+  -- Actual Bishop real belongs to the native Q40 closed ball.
+  -- Identification of this real with the conventional trig period uses
+  -- the original Machin semantics owner; no new real/limit is supplied.
+  machinQ40Window :
+    B._≤_
+      (B.∣_∣ (B._-_ M.bishopMachinPi (B._⋆ midpoint)))
+      (B._⋆ radius)
+  machinQ40Window =
+    let
+      p = M.bishopMachinPi
+      a = B._⋆ stage16
+      m = B._⋆ midpoint
+      split : B._≃_ (B._-_ p m) (B._+_ (B._-_ p a) (B._-_ a m))
+      split =
+        let open BP.ℝ-Solver
+        in solve 3 (λ x y z → (x ⊖ z) ⊜ ((x ⊖ y) ⊕ (y ⊖ z)))
+             BP.≃-refl p a m
+      first = Rate.machinActualCrossDenominatorFourOver25 16
+      second = BP.≤-reflexive offsetAbs
+      sumBound = BP.+-mono-≤ first second
+      embeddedSum = BP.≃-symm (BP.⋆-distrib-+ tail16 offset16)
+    in
+    BP.≤-respˡ-≃ (BP.≃-symm (BP.∣-∣-cong split))
+      (BP.≤-trans
+        (BP.∣x+y∣≤∣x∣+∣y∣ (B._-_ p a) (B._-_ a m))
+        (BP.≤-trans (BP.≤-respʳ-≃ embeddedSum sumBound)
+          (BP.p≤q⇒p⋆≤q⋆ (tail16 Q.+ offset16) radius finiteSlack)))
+
+  -- For |theta| <= 2, the degree-21 real sine/cosine Taylor remainder
+  -- numerator after Q40 scaling is 2^(22+40), less than 22!.
+  -- This is the concrete integer comparison; the analytic remainder
+  -- theorem and executable interval traversal are separate obligations.
+  taylorOneGrid : 4611686018427387904 < 1124000727777607680000
+  taylorOneGrid = toWitness {a? = NP._<?_ 4611686018427387904 1124000727777607680000} _
+
+module CenteredSelectedCharacter where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- The centered texel coordinate is (2j+1-n)/n. Multiplying
+  -- by m/2 turns gives the ordinary cyclic character m*j/n plus
+  -- one shared phase m*(1-n)/(2n). Clear the common denominator.
+  centeredPhaseNumerator : ∀ (m j n one two : ℚ) →
+    m *q ((two *q j +q one) - n) ≡
+      (two *q m *q j) +q m *q (one - n)
+  centeredPhaseNumerator m j n one two = solve-∀
