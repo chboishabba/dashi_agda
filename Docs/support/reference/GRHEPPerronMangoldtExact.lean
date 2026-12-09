@@ -4153,5 +4153,144 @@ theorem actual_integer_raw_scaled {q : ℕ} [NeZero q]
 #print axioms ep29_raw_polynomial_upper
 #print axioms actual_integer_raw_scaled
 
+
+-- The stronger integer contour permits this global decay bound
+-- with 5 instead of the original optimized 4.778.
+theorem ep3_decay {L : ℝ} (hL : 0≤L) :
+    0≤Real.exp (-0.077*L) ∧ Real.exp (-0.077*L)≤1 ∧
+      Real.exp (-0.077*L)*L≤5 := by
+  let z := 0.077*L
+  have hz : 0≤z := by dsimp [z]; positivity
+  have he : 2.6≤Real.exp 1 := (show (2.6:ℝ)≤2.7182818284 by norm_num).trans ep_round_exp_one.1
+  have ht := Real.add_one_le_exp (z-1)
+  have hmul := mul_le_mul_of_nonneg_left (show z≤Real.exp (z-1) by linarith)
+    (Real.exp_pos 1).le
+  rw [← Real.exp_add,show 1+(z-1)=z by ring] at hmul
+  have hl := mul_le_mul_of_nonneg_right he hz
+  have h5 : L≤5*Real.exp z := by
+    dsimp [z] at hl hmul
+    linarith
+  refine ⟨(Real.exp_pos _).le,?_,?_⟩
+  · rw [← Real.exp_zero]; exact Real.exp_le_exp.mpr (by linarith)
+  · change Real.exp (-z)*L≤5
+    rw [Real.exp_neg,← div_eq_inv_mul]
+    exact (div_le_iff₀ (Real.exp_pos _)).2 h5
+
+theorem ep3_scaled_raw_upper {L Q : ℝ} (hL : Real.log 2≤L) (hQ : 1≤Q) :
+    (Real.exp L/(Real.exp (0.577*L)*L))*ep29RawNormalized L Q ≤
+      Real.exp (L/2)*(6.815*L+2.346*Q+80.702+
+        (2.033*Q^2+13.447*Q+24.352)/L)+(13/6)*Q+77 := by
+  let t := Real.exp (-0.077*L)
+  let X := Real.exp (L/2)
+  let E := Real.exp (-L/2)
+  let W := Real.exp L/(Real.exp (0.577*L)*L)
+  let P := 2.033*Q^2+13.447*Q+24.352
+  have hL0 : 0<L := (Real.log_pos (by norm_num : (1:ℝ)<2)).trans_le hL
+  have hQ0 : 0≤Q := by linarith
+  have hX : 0<X := Real.exp_pos _
+  have hW : 0≤W := by dsimp [W]; positivity
+  have ⟨ht0,ht,htL⟩ := ep3_decay hL0.le
+  change 0≤t at ht0
+  change t≤1 at ht
+  change t*L≤5 at htL
+  have hW' : W=X*t/L := by
+    dsimp [W,X,t]
+    rw [← Real.exp_add,show L/2 + -0.077*L=0.423*L by ring]
+    have he : Real.exp L=Real.exp (0.577*L)*Real.exp (0.423*L) := by
+      rw [← Real.exp_add,show 0.577*L+0.423*L=L by ring]
+    rw [he]
+    field_simp [(Real.exp_pos (0.577*L)).ne',hL0.ne']
+  have hXE : X*E=1 := by
+    dsimp [X,E]
+    rw [← Real.exp_add,show L/2 + -L/2=0 by ring,Real.exp_zero]
+  have h := mul_le_mul_of_nonneg_left (ep29_raw_polynomial_upper hL hQ) hW
+  change W*ep29RawNormalized L Q≤W*(1.363*L^3+ep3RawPoly L Q+E*L*(14*L+(13/6)*Q+7)) at h
+  have hsplit : W*(1.363*L^3+ep3RawPoly L Q+E*L*(14*L+(13/6)*Q+7)) =
+      X*(1.363*(t*L)*L+14.704*(t*L)+t*(2.346*Q+7.182)+t*(P/L))+
+      t*(14*L+(13/6)*Q+7) := by
+    rw [hW']
+    unfold ep3RawPoly
+    dsimp [P]
+    field_simp [hL0.ne']
+    linear_combination t*L*(14*L+(13/6)*Q+7)*hXE
+  have h1 := mul_le_mul_of_nonneg_right htL (show 0≤1.363*L by positivity)
+  have h2 := mul_le_mul_of_nonneg_left htL (by norm_num : (0:ℝ)≤14.704)
+  have h3 := mul_le_mul_of_nonneg_right ht (show 0≤2.346*Q+7.182 by positivity)
+  have h4 := mul_le_mul_of_nonneg_right ht (show 0≤P/L by dsimp [P]; positivity)
+  have hmain : 1.363*(t*L)*L+14.704*(t*L)+t*(2.346*Q+7.182)+t*(P/L)≤
+      6.815*L+2.346*Q+80.702+P/L := by linarith only [h1,h2,h3,h4]
+  have h5 := mul_le_mul_of_nonneg_left hmain hX.le
+  have h6 := mul_le_mul_of_nonneg_left htL (by norm_num : (0:ℝ)≤14)
+  have h7 := mul_le_mul_of_nonneg_right ht (show 0≤(13/6)*Q+7 by positivity)
+  have h8 : t*(14*L+(13/6)*Q+7)≤(13/6)*Q+77 := by nlinarith only [h6,h7]
+  change W*ep29RawNormalized L Q≤X*(6.815*L+2.346*Q+80.702+P/L)+(13/6)*Q+77
+  rw [hsplit] at h
+  linarith
+
+-- Primitive budget with all parity and half-weight costs included;
+-- no assumption about the average distribution of primitive images.
+def ep3PrimitiveMain (L Q : ℝ) : ℝ :=
+  L^2/(6*Real.pi)+(0.184*Q+7.278)*L+4.039*Q+92.648+
+    (2.033*Q^2+13.447*Q+24.352)/L
+
+theorem actual_primitive_ep3_raw {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 3≤q) (hp : χ.IsPrimitive)
+    (hGRH : ∀ p, IsNontrivialZeroL χ p → p.re=1/2)
+    {x : ℕ} (hx : 2≤x) :
+    let L := Real.log (x:ℝ)
+    let Q := Real.log (q:ℝ)
+    ‖charPsi χ x‖ ≤ Real.sqrt x*ep3PrimitiveMain L Q+1.5*L+(25/6)*Q+86 := by
+  classical
+  dsimp
+  let L := Real.log (x:ℝ)
+  let Q := Real.log (q:ℝ)
+  let O := originLaurentConstant χ (show 1<q by omega) hp+
+    ((1-parity χ:ℕ):ℂ)*(L:ℂ)
+  let Z := ∑ p∈closedHeightZeros (LZeros (LSeam_of (show 1<q by omega) hp)) (epCutoff L),
+        (zeroMultL χ p:ℂ)*(((x:ℝ):ℂ)^p/p)
+  let P := ∑' j : ℕ,trivialResidue x (parity χ) j
+  have hxR : (2:ℝ)≤x := by exact_mod_cast hx
+  have hqR : (3:ℝ)≤q := by exact_mod_cast hq
+  have hx0 : 0<(x:ℝ) := by linarith
+  have hL : 0≤L := Real.log_nonneg (by linarith)
+  have hL2 : Real.log 2≤L := Real.log_le_log (by norm_num) hxR
+  have hQ : 1≤Q := by
+    have h := Real.log_le_log (by norm_num : (0:ℝ)<3) hqR
+    dsimp [Q]; linarith [Real.log_three_gt_d9]
+  have hX : Real.exp (L/2)=Real.sqrt (x:ℝ) := by
+    rw [← Real.log_sqrt hx0.le,Real.exp_log (Real.sqrt_pos.2 hx0)]
+  have hS := ep3_scaled_raw_upper hL2 hQ
+  rw [show Real.exp L=(x:ℝ) by dsimp [L]; rw [Real.exp_log hx0],hX] at hS
+  have hB := actual_integer_raw_scaled χ hq hp hGRH hx
+  have hZ := actual_lemma30 χ hq hp hGRH hxR
+  have hO := actual_originLaurent_bound χ (show 1<q by omega) hp hGRH
+  have hpar := parity_le_one' χ
+  have hparR : (parity χ:ℝ)≤1 := by exact_mod_cast hpar
+  have hpar0 : (0:ℝ)≤parity χ := Nat.cast_nonneg _
+  have hP := actual_trivial_series_small hxR hpar
+  have hJump := charPsi_half_jump χ x
+  have hOn : ‖O‖≤2*Q+8+L := by
+    have H := norm_add_le (originLaurentConstant χ (show 1<q by omega) hp)
+      (((1-parity χ:ℕ):ℂ)*(L:ℂ))
+    rw [norm_mul,Complex.norm_natCast,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hL,
+      Nat.cast_sub hpar,Nat.cast_one] at H
+    change ‖O‖≤_
+    dsimp [O,Q]
+    nlinarith [mul_nonneg hpar0 hL]
+  let A := charPsiHalf χ x+O+Z-P
+  have H1 := norm_add_le (charPsi χ x-charPsiHalf χ x) A
+  have H2 := norm_sub_le ((charPsi χ x-charPsiHalf χ x)+A) O
+  have H3 := norm_sub_le ((charPsi χ x-charPsiHalf χ x)+A-O) Z
+  have H4 := norm_add_le ((charPsi χ x-charPsiHalf χ x)+A-O-Z) P
+  have he : (charPsi χ x-charPsiHalf χ x)+A-O-Z+P=charPsi χ x := by dsimp [A]; ring
+  rw [he] at H4
+  change ‖A‖≤_ at hB
+  change ‖Z‖<_ at hZ
+  change ‖P‖≤_ at hP
+  unfold ep3PrimitiveMain lemma30Target at *
+  nlinarith only [hS,hB,hZ,hOn,hP,hJump,H1,H2,H3,H4]
+
+#print axioms actual_primitive_ep3_raw
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
