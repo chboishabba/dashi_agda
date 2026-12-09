@@ -4258,6 +4258,10 @@ import Data.Empty as UnifiedEmpty
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernanceTOE
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as IbrahimTOE
 import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetTOE
+-- Governed legal-source authority handoff.
+------------------------------------------------------------------------
+
+import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernanceTOE
 
 unifiedGovernedLegalWorkflowAuthorityInvariantHandoff :
   LegalGovernanceTOE.GovernedLegalWorkflowAuthorityInvariantHandoff
@@ -4271,21 +4275,26 @@ unifiedCanonicalLegalSourceAuthorityBoundary =
 
 unifiedCandidateSourceIsNotLegalAuthority :
   LegalGovernanceTOE.CandidateSourceIsAuthoritative → UnifiedEmpty.⊥
+unifiedCandidateSourceIsNotLegalAuthority :
+  LegalGovernanceTOE.CandidateSourceIsAuthoritative → ⊥
 unifiedCandidateSourceIsNotLegalAuthority =
   LegalGovernanceTOE.toeCandidateSourceDoesNotCloseAuthority
 
 unifiedSameLegalSystemIsNotLegalAuthority :
   LegalGovernanceTOE.SameLegalSystemAutomaticallyMeansAuthority → UnifiedEmpty.⊥
+  LegalGovernanceTOE.SameLegalSystemAutomaticallyMeansAuthority → ⊥
 unifiedSameLegalSystemIsNotLegalAuthority =
   LegalGovernanceTOE.toeSameSystemDoesNotAutomaticallyCloseAuthority
 
 unifiedCurrentValidityIsNotApplicability :
   LegalGovernanceTOE.CurrentValidityAutomaticallyMeansApplicability → UnifiedEmpty.⊥
+  LegalGovernanceTOE.CurrentValidityAutomaticallyMeansApplicability → ⊥
 unifiedCurrentValidityIsNotApplicability =
   LegalGovernanceTOE.toeCurrentValidityDoesNotAutomaticallyEstablishApplicability
 
 unifiedSemanticAdmissionIsNotLegalAuthority :
   LegalGovernanceTOE.SemanticAdmissionAuthorityIsLegalSourceAuthority → UnifiedEmpty.⊥
+  LegalGovernanceTOE.SemanticAdmissionAuthorityIsLegalSourceAuthority → ⊥
 unifiedSemanticAdmissionIsNotLegalAuthority =
   LegalGovernanceTOE.toeSemanticAdmissionDoesNotBecomeLegalSourceAuthority
 
@@ -4476,3 +4485,6 @@ open import DASHI.Unified.Fleet58ManifestAcquisitionExact public using
   )
 ------------------------------------------------------------------------
 ------------------------------------------------------------------------
+  LegalGovernanceTOE.DocumentRoleSuppliesLegalSourceAuthority → ⊥
+unifiedDocumentRoleIsNotLegalAuthority =
+  LegalGovernanceTOE.toeDocumentRoleDoesNotSupplyLegalSourceAuthority
