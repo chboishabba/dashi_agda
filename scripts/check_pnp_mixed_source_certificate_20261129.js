@@ -1382,6 +1382,7 @@ function supportCoreIndex(n,cores,B,packed=false){
   try{
    let k=cores[i];ck(typeof k==="bigint"&&k>=0n&&(k>>BigInt(n))===0n,"core range");let j=find(k);if(j!==null){stats.coreSubsumed++;return}
    let a=members(k),cand;
+   if(packed==="rare"&&a.length){let j=0;for(let i=1;i<a.length;i++){pay();if((pivot.get(a[i])?.size??0)<(pivot.get(a[j])?.size??0))j=i}if(j)[a[0],a[j]]=[a[j],a[0]]}
    if(!a.length)cand=active;else{let b=a[0];for(let c of a){pay();if((inc.get(c)?.size??0)<(inc.get(b)?.size??0))b=c}cand=inc.get(b)??[]}
    let ids=[...cand],drop=[];B.pay(1+ids.length);
    for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
