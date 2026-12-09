@@ -5386,6 +5386,29 @@ unifierRHG21RHNotPromoted =
 ------------------------------------------------------------------------
 -- Fleet named-manifest acquisition boundary.
 ------------------------------------------------------------------------
+-- Current Gate-4 frontier, Fleet target split, and manifest boundary.
+------------------------------------------------------------------------
+
+unifierCurrentGate4FrontierLedgerLevel : ProofLevel
+unifierCurrentGate4FrontierLedgerLevel =
+  FleetHyperTOE.currentGate4FrontierLedgerLevel
+
+unifierCurrentGate4ClusteringToTransferGapLevel : ProofLevel
+unifierCurrentGate4ClusteringToTransferGapLevel =
+  FleetHyperTOE.currentGate4ClusteringToTransferGapLevel
+
+unifierFleetFormalGapTargetSelected : Bool
+unifierFleetFormalGapTargetSelected =
+  FleetHyperTOE.fleetFormalGapTargetSelected
+
+unifierHistoricalGate4CountSelectedAsFleetTarget : Bool
+unifierHistoricalGate4CountSelectedAsFleetTarget =
+  FleetHyperTOE.historicalGate4CountSelectedAsFleetTarget
+
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap :
+  FleetHyperTOE.fleetGate4EqualCardinalitySelectsCanonicalMap ≡ false
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
+  FleetHyperTOE.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
 
 unifierFleetManifestAcquisitionDemand =
   FleetGapTOE.fleetManifestAcquisitionDemand
@@ -5598,3 +5621,9 @@ unifierContextualFleetDischargedFibresRemainOutOfTarget :
   FleetGapTOE.FleetDischargedFibreRetargetPermission → ⊥
 unifierContextualFleetDischargedFibresRemainOutOfTarget =
   ContextualTOE.fleetDischargedFibresRemainOutOfTarget
+unifier369Ternary27MonsterRepresentationNotPromoted =
+  MaxCut369.toe27MonsterRepresentationNotPromoted
+
+unifier369Ternary27MonsterEmbeddingNotPromoted =
+  MaxCut369.toe27MonsterEmbeddingNotPromoted
+

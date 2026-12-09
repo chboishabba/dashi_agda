@@ -425,6 +425,7 @@ import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
 import DASHI.Biology.PMDDHistamineAmplificationExact as PMDDHistamine
 import DASHI.Biology.PMDDHistamineMolecularTargetInstantiationExact as PMDDMolecular
 import DASHI.Biology.PMDDHistamineInterventionIdentificationBoundaryExact as PMDDIntervention
+import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 
 open import Agda.Primitive using (Setω)
 open import Agda.Builtin.Bool using (Bool; false; true)
@@ -904,6 +905,7 @@ unifiedNavierStokesBM2ZKPFrame =
 
 ------------------------------------------------------------------------
 -- Typed Balaban continuum and Fleet target aggregate aliases.
+-- Typed Balaban continuum non-promotion.
 ------------------------------------------------------------------------
 
 unifiedBalabanContinuumLimitReceipt :
@@ -926,6 +928,10 @@ unifiedDepthContinuumLimitPromotionImpossible :
 unifiedDepthContinuumLimitPromotionImpossible =
   BalabanRGTOE.depthContinuumLimitPromotionImpossible
 
+------------------------------------------------------------------------
+-- Fleet 584 / 44 / 58 target partition.
+------------------------------------------------------------------------
+
 unifiedFleetDischargedCoreKnowledgeFibres : ℕ
 unifiedFleetDischargedCoreKnowledgeFibres =
   FleetGapTOE.dischargedCoreKnowledgeFibres
@@ -935,6 +941,7 @@ unifiedFleetDischargedCoreKnowledgeFibresIs584 :
   unifiedFleetDischargedCoreKnowledgeFibres ≡ 584
 unifiedFleetDischargedCoreKnowledgeFibresIs584 =
   FleetGapTOE.fleetRecordedDischargedCountIs584
+unifiedFleetDischargedCoreKnowledgeFibresIs584 = refl
 
 unifiedFleetPolarityContradictionGaps : ℕ
 unifiedFleetPolarityContradictionGaps =
@@ -945,6 +952,7 @@ unifiedFleetPolarityContradictionGapsIs44 :
   unifiedFleetPolarityContradictionGaps ≡ 44
 unifiedFleetPolarityContradictionGapsIs44 =
   FleetGapTOE.fleetRecordedContradictionCountIs44
+unifiedFleetPolarityContradictionGapsIs44 = refl
 
 unifiedFleetUnformalisedFormalGaps : ℕ
 unifiedFleetUnformalisedFormalGaps =
@@ -955,6 +963,7 @@ unifiedFleetUnformalisedFormalGapsIs58 :
   unifiedFleetUnformalisedFormalGaps ≡ 58
 unifiedFleetUnformalisedFormalGapsIs58 =
   FleetGapTOE.fleetRecordedUnformalisedGapCountIs58
+unifiedFleetUnformalisedFormalGapsIs58 = refl
 
 unifiedFleetTargetsOnlyUnformalisedFormalGaps :
   FleetGapTOE.targetOnlyUnformalisedFormalGaps
@@ -1094,6 +1103,30 @@ unifiedFleetPlanningTextDoesNotCreateFormalResidual :
 unifiedFleetPlanningTextDoesNotCreateFormalResidual =
   FleetGapTOE.fleetExternalPlanningTextDoesNotCreateFormalResidual
 
+------------------------------------------------------------------------
+-- Live Gate-4 frontier and Fleet target selection.
+------------------------------------------------------------------------
+
+unifiedCurrentGate4FrontierLedgerLevel : ProofLevel
+unifiedCurrentGate4FrontierLedgerLevel =
+  FleetHyperTOE.currentGate4FrontierLedgerLevel
+
+unifiedCurrentGate4ClusteringToTransferGapLevel : ProofLevel
+unifiedCurrentGate4ClusteringToTransferGapLevel =
+  FleetHyperTOE.currentGate4ClusteringToTransferGapLevel
+
+unifiedFleetFormalGapTargetSelected : Bool
+unifiedFleetFormalGapTargetSelected =
+  FleetHyperTOE.fleetFormalGapTargetSelected
+
+unifiedHistoricalGate4CountSelectedAsFleetTarget : Bool
+unifiedHistoricalGate4CountSelectedAsFleetTarget =
+  FleetHyperTOE.historicalGate4CountSelectedAsFleetTarget
+
+unifiedFleetGate4EqualCardinalityDoesNotSelectCanonicalMap :
+  FleetHyperTOE.fleetGate4EqualCardinalitySelectsCanonicalMap ≡ false
+unifiedFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
+  FleetHyperTOE.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
 
 ------------------------------------------------------------------------
 -- Fleet named-manifest acquisition boundary.
@@ -1140,6 +1173,7 @@ unifiedFleetCountDoesNotCreateNamedManifest =
 ------------------------------------------------------------------------
 -- Direct Pareto / snowball / Ibrahim and ternary-27 non-promotion surface.
 -- Canonical owners retain theorem authority.
+-- Pareto / snowball / Ibrahim and ternary-27 non-promotion.
 ------------------------------------------------------------------------
 
 unifiedBalabanScaleTransferPromotionImpossible :
