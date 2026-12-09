@@ -2873,6 +2873,23 @@ toeRHClayNotPromoted :
 toeRHClayNotPromoted =
   RHFrontier.StrictTP2TrancheReceipt.riemannHypothesisDerivedIsFalse
     toeRHStrictTP2Receipt
+
+------------------------------------------------------------------------
+-- RH transformed-prime and current Route-A/Route-B max-cut convergence.
+-- Analysis modules remain the theorem and provenance owners.
+------------------------------------------------------------------------
+
+toeRHCompletedTraceCrossPollinationBoundary :
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary
+toeRHCompletedTraceCrossPollinationBoundary =
+  RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary
+
+toeRHPrimeActivationRequiresFirstPrimeSupport :
+  RHPrimeAudit.nonzeroPrimeRequiresFirstPrimeSupportSourceWritten
+    RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ true
+toeRHPrimeActivationRequiresFirstPrimeSupport =
+  RHPrimeAudit.firstPrimeSupportNecessary
+
 toeRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
   RHPrimeAudit.selectedUnmarkedTerminalEqualsMarkedArithmetic
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
@@ -2937,11 +2954,47 @@ toeRHThreeTapCurrentLeanFrontier :
 toeRHThreeTapCurrentLeanFrontier =
   RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier
 
+toeRHThreeTapA1FiniteAndDecayPaid :
+  RHThreeTapFrontier.a1FiniteAndDecaySourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+toeRHThreeTapA1FiniteAndDecayPaid =
+  RHThreeTapFrontier.a1FiniteAndDecayPaid
+
+toeRHThreeTapA1InverseSquareWindowsPaid :
+  RHThreeTapFrontier.a1LiteralWindowMachinerySourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+toeRHThreeTapA1InverseSquareWindowsPaid =
+  RHThreeTapFrontier.a1LiteralWindowsPaid
+
+toeRHThreeTapA1DyadicSeriesPaid :
+  RHThreeTapFrontier.a1DyadicSeriesSourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+toeRHThreeTapA1DyadicSeriesPaid =
+  RHThreeTapFrontier.a1SeriesPaid
+
+toeRHThreeTapA1CarrierToTailCompilerPaid :
+  RHThreeTapFrontier.a1CarrierToTailCompilerSourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+toeRHThreeTapA1CarrierToTailCompilerPaid =
+  RHThreeTapFrontier.a1ConditionalTailCompilerPaid
+
 toeRHThreeTapA1CarrierSummationStillOpen :
   RHThreeTapFrontier.a1CarrierSummationPaid
     RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
 toeRHThreeTapA1CarrierSummationStillOpen =
   RHThreeTapFrontier.a1CarrierIsStillOpen
+
+toeRHThreeTapA1UniformCurvatureStillOpen :
+  RHThreeTapFrontier.a1UniformCurvaturePaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+toeRHThreeTapA1UniformCurvatureStillOpen =
+  RHThreeTapFrontier.a1CurvatureStillOpen
+
+toeRHThreeTapA1CompensationStillOpen :
+  RHThreeTapFrontier.a1CompensationPaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+toeRHThreeTapA1CompensationStillOpen =
+  RHThreeTapFrontier.a1CompensationStillOpen
 
 toeRHThreeTapA2StrictScalarStillOpen :
   RHThreeTapFrontier.a2StrictScalarPaid

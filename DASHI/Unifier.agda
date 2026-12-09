@@ -387,6 +387,7 @@ import DASHI.Promotion.CrossDomainClaimPromotionBoundary as CrossDomainBoundary
 import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
 
 import DASHI.Unified.E8ExceptionalActorTOECompatibilityExact as E8ActorTOE
+
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 
 import DASHI.Unified.ForecastComparativeNonPromotionTOEBridgeExact as ForecastTOE
@@ -3166,6 +3167,10 @@ unifierRHClayNotPromoted =
     unifierRHStrictTP2Receipt
 -- RH transformed-prime / three-tap facade.
 -- The Analysis modules remain the only theorem/status owners.
+
+------------------------------------------------------------------------
+-- RH transformed-prime and current Route-A/Route-B facade.
+-- Analysis modules remain the theorem and provenance owners.
 ------------------------------------------------------------------------
 
 unifierRHCompletedTraceCrossPollinationBoundary :
@@ -3203,6 +3208,12 @@ unifierRHTerminalStrictSignedEstimateStillOpen :
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifierRHTerminalStrictSignedEstimateStillOpen =
   RHPrimeAudit.terminalStrictSignedEstimateStillOpen
+unifierRHHeisenbergTraceTransportStillBlocked :
+  RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
+    RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
+unifierRHHeisenbergTraceTransportStillBlocked =
+  RHPrimeAudit.noUnjustifiedAnalyticTransport
+
 unifierRHPrimeAuditDoesNotPromoteRH :
   RHPrimeAudit.rhDerived
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
@@ -3213,6 +3224,48 @@ unifierRHThreeTapCurrentLeanFrontier :
   RHThreeTapFrontier.ThreeTapCurrentLeanFrontier
 unifierRHThreeTapCurrentLeanFrontier =
   RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier
+
+unifierRHThreeTapA1FiniteAndDecayPaid :
+  RHThreeTapFrontier.a1FiniteAndDecaySourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifierRHThreeTapA1FiniteAndDecayPaid =
+  RHThreeTapFrontier.a1FiniteAndDecayPaid
+
+unifierRHThreeTapA1InverseSquareWindowsPaid :
+  RHThreeTapFrontier.a1LiteralWindowMachinerySourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifierRHThreeTapA1InverseSquareWindowsPaid =
+  RHThreeTapFrontier.a1LiteralWindowsPaid
+
+unifierRHThreeTapA1DyadicSeriesPaid :
+  RHThreeTapFrontier.a1DyadicSeriesSourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifierRHThreeTapA1DyadicSeriesPaid =
+  RHThreeTapFrontier.a1SeriesPaid
+
+unifierRHThreeTapA1CarrierToTailCompilerPaid :
+  RHThreeTapFrontier.a1CarrierToTailCompilerSourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifierRHThreeTapA1CarrierToTailCompilerPaid =
+  RHThreeTapFrontier.a1ConditionalTailCompilerPaid
+
+unifierRHThreeTapA1CarrierSummationStillOpen :
+  RHThreeTapFrontier.a1CarrierSummationPaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRHThreeTapA1CarrierSummationStillOpen =
+  RHThreeTapFrontier.a1CarrierIsStillOpen
+
+unifierRHThreeTapA1UniformCurvatureStillOpen :
+  RHThreeTapFrontier.a1UniformCurvaturePaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRHThreeTapA1UniformCurvatureStillOpen =
+  RHThreeTapFrontier.a1CurvatureStillOpen
+
+unifierRHThreeTapA1CompensationStillOpen :
+  RHThreeTapFrontier.a1CompensationPaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRHThreeTapA1CompensationStillOpen =
+  RHThreeTapFrontier.a1CompensationStillOpen
 
 unifierRHThreeTapA2StrictScalarStillOpen :
   RHThreeTapFrontier.a2StrictScalarPaid

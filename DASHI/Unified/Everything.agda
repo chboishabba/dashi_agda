@@ -338,6 +338,9 @@ import DASHI.ComputerScience.TekumProposition5FiniteNearestNoGoExact as TekumP5
 import DASHI.ComputerScience.TekumRawNearestCorrectionExact as TekumRaw
 import DASHI.ComputerScience.TekumNearestNoDoubleRoundingExact as TekumNoDouble
 import DASHI.Unified.CollatzSyracuseTOEMaxCutExact as CollatzTOE
+import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact as RHPrimeAudit
+import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact as RHThreeTapFrontier
+import DASHI.Analysis.RiemannThreeTapTerminalCompletionLeanDonorExact as RHTerminal
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -1638,6 +1641,10 @@ unifiedCurrentFiniteRGStillDoesNotPromoteContinuum =
 
 ------------------------------------------------------------------------
 -- RH transformed-prime / three-tap normalized aggregate reachability.
+
+------------------------------------------------------------------------
+-- RH transformed-prime and current Route-A/Route-B unified reachability.
+-- Analysis modules remain the theorem and provenance owners.
 ------------------------------------------------------------------------
 
 unifiedRHCompletedTraceCrossPollinationBoundary :
@@ -1675,10 +1682,64 @@ unifiedRHTerminalStrictSignedEstimateStillOpen :
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHTerminalStrictSignedEstimateStillOpen =
   RHPrimeAudit.terminalStrictSignedEstimateStillOpen
+unifiedRHHeisenbergTraceTransportStillBlocked :
+  RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
+    RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
+unifiedRHHeisenbergTraceTransportStillBlocked =
+  RHPrimeAudit.noUnjustifiedAnalyticTransport
+
+unifiedRHPrimeAuditDoesNotPromoteRH :
+  RHPrimeAudit.rhDerived
+    RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
+unifiedRHPrimeAuditDoesNotPromoteRH =
+  RHPrimeAudit.noUnjustifiedRH
+
 unifiedRHThreeTapCurrentLeanFrontier :
   RHThreeTapFrontier.ThreeTapCurrentLeanFrontier
 unifiedRHThreeTapCurrentLeanFrontier =
   RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier
+
+unifiedRHThreeTapA1FiniteAndDecayPaid :
+  RHThreeTapFrontier.a1FiniteAndDecaySourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifiedRHThreeTapA1FiniteAndDecayPaid =
+  RHThreeTapFrontier.a1FiniteAndDecayPaid
+
+unifiedRHThreeTapA1InverseSquareWindowsPaid :
+  RHThreeTapFrontier.a1LiteralWindowMachinerySourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifiedRHThreeTapA1InverseSquareWindowsPaid =
+  RHThreeTapFrontier.a1LiteralWindowsPaid
+
+unifiedRHThreeTapA1DyadicSeriesPaid :
+  RHThreeTapFrontier.a1DyadicSeriesSourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifiedRHThreeTapA1DyadicSeriesPaid =
+  RHThreeTapFrontier.a1SeriesPaid
+
+unifiedRHThreeTapA1CarrierToTailCompilerPaid :
+  RHThreeTapFrontier.a1CarrierToTailCompilerSourceWritten
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ true
+unifiedRHThreeTapA1CarrierToTailCompilerPaid =
+  RHThreeTapFrontier.a1ConditionalTailCompilerPaid
+
+unifiedRHThreeTapA1CarrierSummationStillOpen :
+  RHThreeTapFrontier.a1CarrierSummationPaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRHThreeTapA1CarrierSummationStillOpen =
+  RHThreeTapFrontier.a1CarrierIsStillOpen
+
+unifiedRHThreeTapA1UniformCurvatureStillOpen :
+  RHThreeTapFrontier.a1UniformCurvaturePaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRHThreeTapA1UniformCurvatureStillOpen =
+  RHThreeTapFrontier.a1CurvatureStillOpen
+
+unifiedRHThreeTapA1CompensationStillOpen :
+  RHThreeTapFrontier.a1CompensationPaid
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRHThreeTapA1CompensationStillOpen =
+  RHThreeTapFrontier.a1CompensationStillOpen
 
 unifiedRHThreeTapA2StrictScalarStillOpen :
   RHThreeTapFrontier.a2StrictScalarPaid
@@ -1691,6 +1752,12 @@ unifiedRHSignedFifthRouteStillOpen :
     RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
 unifiedRHSignedFifthRouteStillOpen =
   RHThreeTapFrontier.routeBIsStillOpen
+
+unifiedRHThreeTapFrontierDoesNotPromoteRH :
+  RHThreeTapFrontier.rhDerivedHere
+    RHThreeTapFrontier.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRHThreeTapFrontierDoesNotPromoteRH =
+  RHThreeTapFrontier.rhNotClaimedByAgdaStatusMirror
 
 unifiedRHThreeTapTerminalBoundary :
   RHTerminal.ThreeTapTerminalCompletionBoundary
