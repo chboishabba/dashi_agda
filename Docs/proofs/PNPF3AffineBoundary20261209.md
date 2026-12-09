@@ -25,3 +25,5 @@ Same80M logical allowance, baseline §139 hard k64t0 reaches107797 nodes UNKNOWN
 
 ## Remaining
 C1: source-derived balanced algebraic cut discovery and affordable original Boolean lifts; exploit exact retained boundary without repeatedly reifying a large complement. Sparse cycle proof acquisition still has overhead. C2: native fixed-code refinement, portable source-bound proof receipt and common ordinary-machine clock. H1: universal calibrated original-machine failure. H2: native conditional composition, D=1440 max(1,p)^2 unchanged. S1: universal successful-bound existence.
+
+Continuation: [§142 recursive original conditional sections and checked Hall receipts](PNPRecursiveSections20261209.md).
