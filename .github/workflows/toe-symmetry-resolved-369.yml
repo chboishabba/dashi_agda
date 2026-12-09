@@ -107,6 +107,8 @@ on:
       - 'DASHI/Unified/ResidualWidthNonPromotionTOEExact.agda'
       - 'DASHI/Unified/ResidualWidthNonPromotionTOERegression.agda'
       - 'DASHI/Unifier.agda'
+      - 'DASHI/Reasoning/Trialectic369Selected3BFullGradeActionMaxCutExact.agda'
+      - 'DASHI/Reasoning/Trialectic369Selected3BProjectedActionMaxCutExact.agda'
       - 'DASHI/Physics/Closure/Everything.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
 
@@ -417,6 +419,8 @@ jobs:
             DASHI/Unified/ResidualWidthNonPromotionTOEExact.agda
             DASHI/Unified/ResidualWidthNonPromotionTOERegression.agda
             DASHI/Unifier.agda
+            DASHI/Reasoning/Trialectic369Selected3BFullGradeActionMaxCutExact.agda
+            DASHI/Reasoning/Trialectic369Selected3BProjectedActionMaxCutExact.agda
           )
           for source in "${sources[@]}"; do
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|NON_TERMINATING|TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
