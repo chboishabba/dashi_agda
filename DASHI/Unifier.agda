@@ -392,6 +392,33 @@ import DASHI.Governance.TypedBranchingOptionConeBridgeExact as OptionConeTOE
 import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHFrontier
 import DASHI.Mathematics.CrossPollination.MillenniumResidualDescentClassifierExact as MillenniumResidual
 import DASHI.Mathematics.CrossPollination.MillenniumLeanAssistReceiptExact as MillenniumLean
+import DASHI.Physics.Closure.R2P227729PairOrbit365CanonicalSymmetryExact as Pair365
+import DASHI.Physics.Closure.R2P227729FourierObserverIncidenceExact as Pairs365Owner
+open import Agda.Builtin.Nat using (Nat)
+open import Data.Maybe using (just)
+import DASHI.Physics.Closure.R2P2ThreeModeBinaryTernaryNSAliasingCutExact as ModeNSCut
+import DASHI.Physics.Closure.R2P227729FiniteQuadraticConvolutionExact as Convolution729
+import DASHI.Physics.Closure.R2P227729BilinearCyclotomicPadCutExact as Bilinear729
+import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as OriginalAntipodalSym729
+import DASHI.Physics.Closure.R2P227729HermitianThirteenPairFourierCodecExact as HermitianSym729
+import DASHI.Physics.Closure.R2P227729HermitianConvolutionTransportExact as HermitianConv729
+import DASHI.Physics.Closure.R2P281PlaneHermitianFiveOrbitConvolutionExact as HermitianPlane81
+import DASHI.Physics.Closure.R2P2C4C5NyquistAntipodalFixedPointExact as NyquistSym729
+import DASHI.Physics.Closure.R2P227729AntipodalThirteenFiveOrbitFourierCutExact as AntipodalSym729
+import DASHI.Physics.Closure.R2P227729FourGridRetainedQuadraticParetoExact as FourGridPareto729
+import DASHI.Core.IndexedRelationalHyperfabricSpineExact as Fourier729Core
+import DASHI.Physics.Closure.R2P227729ExistingC3FourierConvolutionReuseExact as PeriodicFourier729
+import DASHI.Biology.Physical.C3CubeCyclotomicFourierExact as Fourier729Owner
+import DASHI.Physics.Closure.R2P227729PairSixTritFibreBidiExact as Pair729
+import DASHI.Physics.Closure.R2P227729FourierObserverIncidenceExact as Fourier729
+import DASHI.Physics.Closure.R2P2OpticalLattice369HamiltonianCutExact as R2P2Lattice
+import DASHI.Foundations.Base369WaveContinuousSymbolicCodingExact as R2P2Symbolic
+import DASHI.Physics.Closure.R2P2369WaveOpticalCombInformationCutExact as R2P2Wave
+import DASHI.Physics.Closure.R2P2ThreeClockLoopClosure369Exact as R2P2Loop
+import DASHI.Physics.Closure.R2P2ClockBiasIdentifiabilityMaxCutExact as R2P2Bias
+import DASHI.Physics.Closure.R2P2369AtomicQuantumDiamondArchitectureExact as R2P2369
+import DASHI.Foundations.Base369BinaryTernaryRefinement as RefineR2P2
+import DASHI.Physics.Closure.R2P2MountainOpticalClockComparisonExact as R2P2
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -612,6 +639,7 @@ open import Agda.Builtin.Bool using (false; true)
 open import Agda.Builtin.Bool using (false)
 open import Agda.Builtin.Bool using (Bool)
 open import Agda.Builtin.Bool using (false)
+open import Agda.Builtin.Nat using (_+_)
 open import Data.Empty using (⊥)
 open import Data.Nat as Nat using (ℕ; _*_; _≤_; _<_; _⊔_; _∸_)
 open import Data.Integer using (ℤ)
@@ -9144,3 +9172,830 @@ import DASHI.Unified.TOE369TetratedCornerCocycleConvergenceExact
 
 -- Original Bishop analytical J phase imported as actual Pickover signed-history consumer.
 import DASHI.Analysis.PickoverAnalyticJHistoricalPhaseConsumerExact as PickoverAnalyticJHistory
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap :
+  FleetHyperTOE.fleetGate4EqualCardinalitySelectsCanonicalMap ≡ false
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
+  FleetHyperTOE.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+
+------------------------------------------------------------------------
+-- R2P2 source-typed optical-clock comparison; do not promote quantum gravity.
+------------------------------------------------------------------------
+
+unifierR2P2NoQGDiscovery :
+  R2P2.quantumGravityEstablishedHere R2P2.canonicalR2P2ClockComparisonBoundary ≡ false
+unifierR2P2NoQGDiscovery =
+  R2P2.r2p2HasNoClaimedQGDiscovery
+
+unifierR2P2NoAcceptedClockRatio :
+  R2P2.fullClockComparisonUncertaintyAcceptedHere R2P2.canonicalR2P2ClockComparisonBoundary ≡ false
+unifierR2P2NoAcceptedClockRatio =
+  R2P2.r2p2HasNoAcceptedClockRatio
+
+------------------------------------------------------------------------
+-- R2P2 369/atomic/quantum/diamond source-typed composition.
+-- Exact finite index and graph assertions; no promoted GR/QG measurement.
+------------------------------------------------------------------------
+
+unifierR2P2369Architecture :
+  R2P2369.R2P2369FullLogicalArchitecture
+unifierR2P2369Architecture =
+  R2P2369.canonicalR2P2369FullLogicalArchitecture
+
+unifierR2P2369RefinementDiamond :
+  RefineR2P2.binaryRefine
+    (RefineR2P2.ternaryRefine
+      RefineR2P2.phase3Resolution)
+  ≡ RefineR2P2.ternaryRefine
+      (RefineR2P2.binaryRefine
+        RefineR2P2.phase3Resolution)
+unifierR2P2369RefinementDiamond =
+  R2P2369.resolutionDiamondAgrees
+
+unifierR2P2369NoQGPromotion :
+  R2P2369.fullQGClaimProved unifierR2P2369Architecture ≡ false
+unifierR2P2369NoQGPromotion =
+  R2P2369.fullArchitectureDoesNotConstructQuantumGravity
+
+unifierR2P2369NoMeasurements :
+  R2P2369.externalMeasurementsIngested unifierR2P2369Architecture ≡ false
+unifierR2P2369NoMeasurements =
+  R2P2369.fullArchitectureDoesNotIngestMeasurements
+
+------------------------------------------------------------------------
+-- Independent R2P2 max-cut: one-height clock-bias confounding is exact.
+-- The second finite height separates only this selected candidate pair.
+------------------------------------------------------------------------
+
+unifierR2P2BiasFiniteAmbiguity :
+  R2P2Bias.syntheticRate R2P2Bias.baselineWithLargeBias 3
+  ≡ R2P2Bias.syntheticRate R2P2Bias.doubledSlopeWithSmallBias 3
+unifierR2P2BiasFiniteAmbiguity =
+  R2P2Bias.oneHeightCannotDiscriminate
+
+unifierR2P2BiasNoQuantumGravity :
+  R2P2Bias.physicalQuantumGravityIdentified
+    R2P2Bias.canonicalR2P2BiasIdentifiabilityMaxCut ≡ false
+unifierR2P2BiasNoQuantumGravity =
+  R2P2Bias.thisExampleDoesNotProveQuantumGravity
+
+------------------------------------------------------------------------
+-- Three-clock ratio-loop integrity: conditional 369 finite witness only.
+------------------------------------------------------------------------
+
+unifierR2P2LoopSyntheticClosure :
+  R2P2Loop.loopNumerator ≡ R2P2Loop.loopDenominator
+unifierR2P2LoopSyntheticClosure =
+  R2P2Loop.syntheticCycleCloses
+
+unifierR2P2LoopNullCannotProveCurvature :
+  R2P2Loop.threeClockLoopNullImpliesCurvature
+    R2P2Loop.canonicalThreeClockLoopSourceBoundary ≡ false
+unifierR2P2LoopNullCannotProveCurvature =
+  R2P2Loop.threeClockLoopCannotClaimCurvature
+
+------------------------------------------------------------------------
+-- R2P2 / existing 369 wave constructor: exact fibre vs lossy trit.
+-- This is not a measured optical phase, unitarity or gravity theorem.
+------------------------------------------------------------------------
+
+unifierR2P2WaveSignedBeatRetained :
+  (branch : R2P2Wave.BeatBranch) →
+  R2P2Symbolic.decode
+    (R2P2Symbolic.encode R2P2Wave.signedBeatWaveCoding branch)
+    ≡ branch
+unifierR2P2WaveSignedBeatRetained =
+  R2P2Wave.signedBeatEncodeDecode
+
+unifierR2P2WaveNoPhysicalPhasePromotion :
+  R2P2Wave.c3ProvesOpticalCarrierPhaseCalibration
+    R2P2Wave.canonicalWaveCombAuthorityBoundary ≡ false
+unifierR2P2WaveNoPhysicalPhasePromotion =
+  R2P2Wave.waveBridgeDoesNotCalibratePhysicalPhase
+
+------------------------------------------------------------------------
+-- Same-clock optical-lattice control boundary: imported finite witness.
+-- Ma 87Sr AA, Bothwell/Ye Sr and R2P2 Yb remain distinct instruments.
+------------------------------------------------------------------------
+
+unifierR2P2FiniteLatticeNoncommuting :
+  R2P2Lattice.nearestNeighbourAdjacency
+    (R2P2Lattice.siteDependentPotential R2P2Lattice.leftBasisState)
+  ≡ R2P2Lattice.siteDependentPotential
+    (R2P2Lattice.nearestNeighbourAdjacency R2P2Lattice.leftBasisState)
+  → ⊥
+unifierR2P2FiniteLatticeNoncommuting =
+  R2P2Lattice.finiteLatticeOperatorsFailToCommute
+
+unifierR2P2NoInfiniteAAFromFinite3 :
+  R2P2Lattice.finiteP3ProvesInfiniteAAThreshold
+    R2P2Lattice.canonicalOpticalLattice369PhysicalAuthority ≡ false
+unifierR2P2NoInfiniteAAFromFinite3 =
+  R2P2Lattice.latticeCannotProveInfiniteAAThreshold
+
+unifierR2P2OpticalLatticeNotQuantumGravity :
+  R2P2Lattice.measuredQuantumGravityObserved
+    R2P2Lattice.canonicalOpticalLattice369PhysicalAuthority ≡ false
+unifierR2P2OpticalLatticeNotQuantumGravity =
+  R2P2Lattice.latticeDoesNotObserveQuantumGravity
+
+------------------------------------------------------------------------
+-- Ma 2026 S4 supercell N497=18, N813=11, nominal cross-product.
+-- Equal number 18 does not identify a physical R2P2/369 wave carrier.
+------------------------------------------------------------------------
+
+unifierMaSupercellNominal18to11 :
+  R2P2Lattice.maFirst813Periods * R2P2Lattice.nominal813Nm + 3
+  ≡ R2P2Lattice.maFirst497Periods * R2P2Lattice.nominal497Nm
+unifierMaSupercellNominal18to11 =
+  R2P2Lattice.maFirstNominalSupercellOffset
+
+unifierMaSupercell18NotPhysicalC18 :
+  R2P2Lattice.paperSupercell18EqualsPhysicalC18Realization
+    R2P2Lattice.canonicalOpticalLattice369PhysicalAuthority ≡ false
+unifierMaSupercell18NotPhysicalC18 =
+  R2P2Lattice.maSupercell18IsNotAnIdentifiedC18PhysicsRealization
+
+------------------------------------------------------------------------
+-- Reused exact balanced trit/binary codec and C3 aliasing NS cut.
+-- Mathematical modes are labels. Codec inversion is not quadratic
+-- Fourier fidelity, a Yb clock measurement, or a Clay NS theorem.
+------------------------------------------------------------------------
+
+unifierThreeModeBinaryTernaryCodecRoundTrip :
+  (m : ModeNSCut.ThreeMode) →
+  ModeNSCut.twoBitsToThreeMode (ModeNSCut.threeModeToTwoBits m)
+    ≡ just m
+unifierThreeModeBinaryTernaryCodecRoundTrip =
+  ModeNSCut.threeModeTwoBitRoundTrip
+
+unifierThreeModeFourierQuadraticAlias :
+  ModeNSCut.periodicQuadraticModeSum ModeNSCut.modePlus ModeNSCut.modePlus
+    ≡ ModeNSCut.modeMinus
+unifierThreeModeFourierQuadraticAlias =
+  ModeNSCut.positivePositiveAliasesToNegative
+
+unifierThreeModeBinaryTernaryDoesNotProveNS :
+  ModeNSCut.nsClayRegularityProved
+    ModeNSCut.canonicalThreeModeCodecNSAuthority ≡ false
+unifierThreeModeBinaryTernaryDoesNotProveNS =
+  ModeNSCut.threeModeCodecIsNotAnNSProof
+
+-- Existing framed-27 trit codec is a basis-label representation.
+-- Exact NS k in Z^3 must not be confused with its C3^3 sample residue.
+unifierNS27ModeCubeQuadraticAlias :
+  ModeNSCut.threeAxisPeriodicallyAliasedPlusXSquare
+    ≡ ModeNSCut.threeAxisBalancedModeCube
+        ModeNSCut.modeMinus ModeNSCut.modeZero ModeNSCut.modeZero
+unifierNS27ModeCubeQuadraticAlias =
+  ModeNSCut.periodicThreeAxisPositiveXSquareWrapsToNegativeX
+
+------------------------------------------------------------------------
+-- 27x27 original ternary pair reused as source T^6, not GF(729).
+-- Numeric pair incidence, exact integer-frequency output and five-point
+-- index recovery are separate from original NS analytic and optical claims.
+------------------------------------------------------------------------
+
+unifier729ActualInsidePairs :
+  Fourier729.countWhereL Fourier729.insidePair27 Fourier729.pair729 ≡ 343
+unifier729ActualInsidePairs = Fourier729.exact343InWindowPairs
+
+unifier729ActualOutsidePairs :
+  Fourier729.countWhereL
+    (λ pair → Fourier729.notB (Fourier729.insidePair27 pair))
+    Fourier729.pair729 ≡ 386
+unifier729ActualOutsidePairs = Fourier729.exact386OutOfWindowPairs
+
+unifier729SixTritPairBidi :
+  (pair : Pair729.OrderedPair729) →
+  Pair729.sixTritsToOrderedPair (Pair729.orderedPairToSixTrits pair) ≡ pair
+unifier729SixTritPairBidi =
+  Pair729.sixTritsAfterOrderedPairRoundTrip
+
+unifier729PairExactConvolution :
+  (amplitude : Fourier729.ModeCube27 → Nat)
+  (target : Convolution729.WideCube125) →
+  Convolution729.fiveIndexRecoveredConvolutionAt amplitude target
+    ≡ Convolution729.exactConvolutionAt amplitude target
+unifier729PairExactConvolution =
+  Convolution729.all729PairsFiveIndexRecoveryIsExact
+
+------------------------------------------------------------------------
+-- Original exact C3^3 cyclotomic DFT and Parseval are source-owned.
+-- This carrier is cyclic; integer NS/Galerkin sums remain separate.
+------------------------------------------------------------------------
+
+unifierExistingC3FourierInverse :
+  (f : PeriodicFourier729.ModeCoefficient27)
+  (m : Fourier729.ModeCube27) →
+  PeriodicFourier729.unpackModeSignal
+    (Fourier729Owner.inverseFourier27
+      (Fourier729Owner.fourier27 (PeriodicFourier729.packModeSignal f))) m
+    ≡ f m
+unifierExistingC3FourierInverse =
+  PeriodicFourier729.existingPeriodic27FourierRoundTrip
+
+unifierExistingC3CyclicConvolution :
+  (f g : PeriodicFourier729.ModeCoefficient27)
+  (m : Fourier729.ModeCube27) →
+  PeriodicFourier729.periodicC3ConvolutionOfModeCoefficients f g m
+    ≡ PeriodicFourier729.spectralC3ConvolutionOfModeCoefficients f g m
+unifierExistingC3CyclicConvolution =
+  PeriodicFourier729.periodic27DirectEqualsSpectralAtEveryMode
+
+-- Original C3^3 DFT is exact ON THE CYCLIC QUOTIENT. Integer outputs
+-- (2,0,0) and (-1,0,0) collide on that quotient.
+unifierCyclic27CannotRecoverTrueWideFourierMode :
+  Fourier729Core.ConsumerSufficient
+    Convolution729.wideIntegerOutputToThreeResidues (λ w → w)
+    → ⊥
+unifierCyclic27CannotRecoverTrueWideFourierMode =
+  Convolution729.noDecoderOfActualWideModeFromCyclic27
+
+------------------------------------------------------------------------
+-- 4³ = 64 retained-output Pareto vs 5³ = 125 full-output labels.
+-- Source-inherited Q(omega) arithmetic, arbitrary distinct inputs.
+-- No 4-grid sampled-physical-space DFT/NS/clock/Monster identity.
+------------------------------------------------------------------------
+
+unifierFourGridBilinearRetained :
+  (f g : Fourier729.ModeCube27 → Fourier729Owner.Cyclotomic3)
+  (target : Fourier729.ModeCube27) →
+  Bilinear729.fourGridBilinearRetainedAt Bilinear729.cyclotomicOps f g target
+    ≡ Bilinear729.trueBilinearConvolutionAt Bilinear729.cyclotomicOps
+        f g (Convolution729.retainedToWide target)
+unifierFourGridBilinearRetained =
+  Bilinear729.cyclotomicFourGridRetainedBilinearExact
+
+unifierFiveGridBilinearFull :
+  (f g : Fourier729.ModeCube27 → Fourier729Owner.Cyclotomic3)
+  (target : Convolution729.WideCube125) →
+  Bilinear729.fiveGridBilinearFullAt Bilinear729.cyclotomicOps f g target
+    ≡ Bilinear729.trueBilinearConvolutionAt Bilinear729.cyclotomicOps f g target
+unifierFiveGridBilinearFull =
+  Bilinear729.cyclotomicFiveGridFullBilinearExact
+
+unifierFourGridDoesNotIdentifyOuterTwoFrequencies :
+  FourGridPareto729.foldFour ModeNSCut.wideMinusTwo
+    ≡ FourGridPareto729.foldFour ModeNSCut.widePlusTwo
+unifierFourGridDoesNotIdentifyOuterTwoFrequencies =
+  FourGridPareto729.outerFrequencyCollisionAtFour
+
+------------------------------------------------------------------------
+-- Original strict global antipodes: 27=centre+13 pairs and
+-- 9=centre+4 pairs. Source Q(omega) Hermitian real-field packing
+-- is invertible, but bare orbit labels cannot encode convolution.
+-- This is NOT the D4 irreducible-character count or Monster3B action.
+------------------------------------------------------------------------
+
+unifierFiveOrbitNineSymmetry :
+  OriginalAntipodalSym729.antipodalClass9Count ≡ 5
+unifierFiveOrbitNineSymmetry =
+  AntipodalSym729.sourceFiveNineOrbitCount
+
+unifierThirteenPairsTwentySevenSymmetry :
+  27 ≡ 1 + 13 * 2
+unifierThirteenPairsTwentySevenSymmetry =
+  AntipodalSym729.sourceThirteenNonzeroPairs
+
+unifierHermitianThirteenPairRoundTrip :
+  (s : HermitianSym729.Hermitian27)
+  (mode : Fourier729.ModeCube27) →
+  HermitianSym729.packedMode
+    (HermitianSym729.packHermitian27 s) mode
+    ≡ HermitianSym729.coefficient s mode
+unifierHermitianThirteenPairRoundTrip =
+  HermitianSym729.decodeAfterEncodeHermitian27
+
+unifierHermitianFiveNineRoundTrip :
+  (s : HermitianSym729.Hermitian9)
+  (plane : AntipodalSym729.Plane9) →
+  HermitianSym729.packedPlane9
+    (HermitianSym729.packHermitian9 s) plane
+    ≡ HermitianSym729.coefficient9 s plane
+unifierHermitianFiveNineRoundTrip =
+  HermitianSym729.decodeAfterEncodeHermitian9
+
+unifierTrueIntegerPairNegationCovariance :
+  (p q : Fourier729.ModeCube27) →
+  Convolution729.exactPairOutput
+    (AntipodalSym729.negateCube p)
+    (AntipodalSym729.negateCube q)
+    ≡ AntipodalSym729.negateWideCube
+        (Convolution729.exactPairOutput p q)
+unifierTrueIntegerPairNegationCovariance =
+  AntipodalSym729.trueIntegerQuadraticPairSumNegationEquivariance
+
+------------------------------------------------------------------------
+-- True Hermitian compact Fourier carrier BIDI through the original
+-- 729 ordered integer Z3 coefficient interaction consumer. This does
+-- not assert a faster 13-only algorithm or global NS/Monster physics.
+------------------------------------------------------------------------
+
+unifierCompact13PairsExactIntegerConvolution :
+  (a b : HermitianSym729.Hermitian27)
+  (target : Convolution729.WideCube125) →
+  HermitianConv729.compactFullBilinearAt
+    (HermitianSym729.packHermitian27 a)
+    (HermitianSym729.packHermitian27 b) target
+    ≡ HermitianConv729.originalFullBilinearAt a b target
+unifierCompact13PairsExactIntegerConvolution =
+  HermitianConv729.compact13PairTransportPreservesAll125IntegerOutputs
+
+unifierCompact13PairsFourGridRetained :
+  (a b : HermitianSym729.Hermitian27)
+  (target : Fourier729.ModeCube27) →
+  HermitianConv729.compactFourGridRetainedAt
+    (HermitianSym729.packHermitian27 a)
+    (HermitianSym729.packHermitian27 b) target
+    ≡ HermitianConv729.originalFullBilinearAt a b
+      (Convolution729.retainedToWide target)
+unifierCompact13PairsFourGridRetained =
+  HermitianConv729.compact13PairsPreserveFourGridRetainedQuadratic
+
+unifierCompact13PairsFiveGridFull :
+  (a b : HermitianSym729.Hermitian27)
+  (target : Convolution729.WideCube125) →
+  HermitianConv729.compactFiveGridFullAt
+    (HermitianSym729.packHermitian27 a)
+    (HermitianSym729.packHermitian27 b) target
+    ≡ HermitianConv729.originalFullBilinearAt a b target
+unifierCompact13PairsFiveGridFull =
+  HermitianConv729.compact13PairsPreserveFiveGridFullQuadratic
+
+------------------------------------------------------------------------
+-- Source-owned five antipodal classes in 9 are a REAL Fourier plane
+-- codec with 1 real centre + 4 complex conjugate pairs. All 81
+-- ordered quadratic pair coefficients and 25 wide outputs preserved.
+------------------------------------------------------------------------
+
+unifierFiveInNineHermitian81PairConvolution :
+  (a b : HermitianSym729.Hermitian9)
+  (target : HermitianPlane81.WidePlane25) →
+  HermitianPlane81.packedFivePlaneBilinearAt
+    (HermitianSym729.packHermitian9 a)
+    (HermitianSym729.packHermitian9 b) target
+    ≡ HermitianPlane81.truePlaneBilinearAt
+        (HermitianSym729.coefficient9 a)
+        (HermitianSym729.coefficient9 b) target
+unifierFiveInNineHermitian81PairConvolution =
+  HermitianPlane81.fiveOrbitPlaneCodecPreservesAll25QuadraticOutputs
+
+------------------------------------------------------------------------
+-- Four-grid cyclic Fourier has eight self-antipodal frequency corners
+-- (0 or Nyquist 2 in each axis). Odd C3/5 grids have only one centre.
+-- Actual 4th/5th root FFT field transport remains a separate producer.
+------------------------------------------------------------------------
+
+unifierFourGridEightFixedNyquist :
+  Fourier729.countWhereL NyquistSym729.fourFixedCube
+    NyquistSym729.allFourGridCubes ≡ 8
+unifierFourGridEightFixedNyquist =
+  NyquistSym729.fourCubeHasEightFixedAntipodes
+
+unifierFiveGridOneFixedCentre :
+  Fourier729.countWhereL NyquistSym729.fiveFixedCube
+    NyquistSym729.allFiveGridCubes ≡ 1
+unifierFiveGridOneFixedCentre =
+  NyquistSym729.fiveCubeHasOneFixedAntipode
+
+unifierFourGrid36OrbitClasses :
+  8 + 28 ≡ 36
+unifierFourGrid36OrbitClasses =
+  NyquistSym729.fourCubeOrbitClasses36
+
+unifierFiveGrid63OrbitClasses :
+  1 + 62 ≡ 63
+unifierFiveGrid63OrbitClasses =
+  NyquistSym729.fiveCubeOrbitClasses63
+
+-- Simultaneous inversion of ordered pair labels: 729 -> 365 classes.
+-- This is NOT independent antipodal quotienting of either input mode.
+unifierActual729PositivePairOrbitCount :
+  Pairs365Owner.countWhereL Pair365.positivePair Pairs365Owner.pair729 ≡ 365
+unifierActual729PositivePairOrbitCount = Pair365.actualPositivePairRepresentatives
+
+
+------------------------------------------------------------------------
+-- 365 canonical pair events: exact reflected contribution and counts.
+-- Global permutation/sum equivalence to all 729 ordered terms is open.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P227729OrbitWeighted365ConvolutionExact as OrbitWeighted365
+
+unifierOrbit365CanonicalPairCount :
+  Pairs365Owner.lengthL OrbitWeighted365.canonicalOrderedPairs ≡ 365
+unifierOrbit365CanonicalPairCount =
+  OrbitWeighted365.actual365CanonicalPairEntries
+
+unifierOrbit365EventCount :
+  (a b : HermitianSym729.Hermitian27) →
+  Pairs365Owner.lengthL (OrbitWeighted365.orbitWeightedEvents a b) ≡ 729
+unifierOrbit365EventCount =
+  OrbitWeighted365.actual729WeightedEvents
+
+unifierOrbit365ReflectedEventExact :
+  (a b : HermitianSym729.Hermitian27)
+  (pair : Pairs365Owner.ModePair729) →
+  OrbitWeighted365.sourceEvent a b
+    (AntipodalSym729.simultaneouslyNegateOrderedPair pair)
+  ≡ OrbitWeighted365.invertedEvent (OrbitWeighted365.sourceEvent a b pair)
+unifierOrbit365ReflectedEventExact =
+  OrbitWeighted365.reflectedEventIsConjugate
+
+
+-- Five-in-nine plane -> 41 actual ordered pair orbits -> 81 events.
+unifierPlane41CanonicalCount :
+  Pairs365Owner.lengthL OrbitWeighted365.canonicalPlaneOrderedPairs ≡ 41
+unifierPlane41CanonicalCount =
+  OrbitWeighted365.actual41PlanePairOrbits
+
+unifierPlane41Emits81Events :
+  (a b : HermitianSym729.Hermitian9) →
+  Pairs365Owner.lengthL (OrbitWeighted365.orbitWeightedPlaneEvents a b) ≡ 81
+unifierPlane41Emits81Events =
+  OrbitWeighted365.actual81WeightedPlaneEvents
+
+unifierPlane41ConjugateEvent :
+  (a b : HermitianSym729.Hermitian9)
+  (pair : HermitianPlane81.PlanePair81) →
+  OrbitWeighted365.planeSourceEvent a b
+    (OrbitWeighted365.negatePlaneOrderedPair pair)
+  ≡ OrbitWeighted365.invertedPlaneEvent
+      (OrbitWeighted365.planeSourceEvent a b pair)
+unifierPlane41ConjugateEvent =
+  OrbitWeighted365.reflectedPlaneEventIsConjugate
+
+
+------------------------------------------------------------------------
+-- New independent Gaussian Q(i) C4³ Fourier character orthogonality.
+-- Do not substitute the source-owned Q(omega) C3³ FFT for fourth roots.
+-- A fully normalized sampled-product Agda theorem still remains open.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P2C4GaussianFourierCharacterExact as C4Gaussian
+
+unifierC4GaussianOneDimOrthogonality :
+  (k l : FourGridPareto729.FourGridMode) →
+  C4Gaussian.inner4 k l ≡ C4Gaussian.delta4 k l
+unifierC4GaussianOneDimOrthogonality =
+  C4Gaussian.oneDimensionalCharacterOrthogonality
+
+unifierC4GaussianCubeOrthogonality :
+  (k l : C4Gaussian.Cube4) →
+  C4Gaussian.cubeInner4 k l ≡ C4Gaussian.cubeDelta4 k l
+unifierC4GaussianCubeOrthogonality =
+  C4Gaussian.cubeCharacterOrthogonality
+
+
+------------------------------------------------------------------------
+-- C4 Gaussian exact 64-sample tensor DFT: both inverse directions.
+-- Reuses the C4 Q(i) character owner and the C3 tensor-proof method.
+-- No projected quadratic product claim is promoted here.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P2C4GaussianSampledFourierBidiExact as C4Sampled64
+
+unifierC4SampledForwardInverse :
+  (s : C4Sampled64.CubeSignal64) →
+  C4Sampled64.fourier64 (C4Sampled64.inverseFourier64 s) ≡ s
+unifierC4SampledForwardInverse =
+  C4Sampled64.cubeFourierForwardInverse
+
+unifierC4SampledInverseForward :
+  (s : C4Sampled64.CubeSignal64) →
+  C4Sampled64.inverseFourier64 (C4Sampled64.fourier64 s) ≡ s
+unifierC4SampledInverseForward =
+  C4Sampled64.cubeFourierInversion
+
+
+------------------------------------------------------------------------
+-- Explicit 27 signed integer Fourier modes -> zero-pad 64 -> C4^3
+-- unscaled synthesis -> pointwise sampled product -> normalized forward
+-- -> 27 retained outputs. No silent same-object NS promotion.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P2C4RetainedSampledOperatorExact as C4Retained
+
+unifierC4Pad27RoundTrip :
+  (f : Fourier729.ModeCube27 → C4Gaussian.Gaussian4)
+  (mode : Fourier729.ModeCube27) →
+  C4Retained.readRetained (C4Retained.pad27To64 f) mode ≡ f mode
+unifierC4Pad27RoundTrip = C4Retained.paddingRetainsAll27
+
+unifierC4RetainedSampledBilinear :
+  (Fourier729.ModeCube27 → C4Gaussian.Gaussian4) →
+  (Fourier729.ModeCube27 → C4Gaussian.Gaussian4) →
+  Fourier729.ModeCube27 → C4Gaussian.Gaussian4
+unifierC4RetainedSampledBilinear =
+  C4Retained.retainedSampledBilinear
+
+
+-- Original polymorphic true integer 729-pair theorem, now at exactly
+-- the same Q(i) scalar carrier as the new C4 64-sample FFT.
+unifierC4GaussianIndexPreservesTrueIntegerConvolution :
+  (f g : Fourier729.ModeCube27 → C4Gaussian.Gaussian4)
+  (target : Fourier729.ModeCube27) →
+  C4Retained.fourGridGaussianIndexConvolutionAt f g target
+  ≡ C4Retained.trueGaussianIntegerConvolutionAt f g
+      (Convolution729.retainedToWide target)
+unifierC4GaussianIndexPreservesTrueIntegerConvolution =
+  C4Retained.fourGridGaussianIndexIsTrueIntegerConvolution
+
+
+------------------------------------------------------------------------
+-- Reuse original finite weighted reindexing and physical NS permutation
+-- METHOD for the distinct 365/729 simultaneous-inversion action.
+-- This is explicitly CONDITIONAL on the actual ordered address
+-- permutation; its concrete unique/membership proof remains open.
+------------------------------------------------------------------------
+import Data.List.Relation.Binary.Permutation.Propositional as PairPerm365
+import DASHI.Physics.Closure.R2P227729Orbit365PermutationReductionExact as Orbit365Perm
+
+unifierExpanded365Has729OrderedAddresses :
+  Pairs365Owner.lengthL Orbit365Perm.expandedCanonicalPairs ≡ 729
+unifierExpanded365Has729OrderedAddresses =
+  Orbit365Perm.expandedCanonicalPairCount
+
+unifierFull365HermitianSumGivenAddressPermutation :
+  (a b : HermitianSym729.Hermitian27)
+  (target : Convolution729.WideCube125) →
+  Pairs365Owner.pair729 PairPerm365.↭ Orbit365Perm.expandedCanonicalPairs →
+  OrbitWeighted365.unreducedConvolutionAt a b target
+    ≡ OrbitWeighted365.orbitWeightedConvolutionAt a b target
+unifierFull365HermitianSumGivenAddressPermutation =
+  Orbit365Perm.fullPairSumEqualsOrbitSumGivenPermutation
+
+
+------------------------------------------------------------------------
+-- Source-written unconditional 365 / 729 finite convolution theorem:
+-- exact dense rank-sorted 729 address permutation; the prior
+-- hypothesis-bearing permutation boundary is now supplied in source.
+-- Exact-head Agda kernel validation remains necessary.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P227729Orbit365RankSortPermutationExact as Orbit365Rank
+
+unifierActual729AddressesPermuteFrom365 :
+  Pairs365Owner.pair729 PairPerm365.↭ Orbit365Perm.expandedCanonicalPairs
+unifierActual729AddressesPermuteFrom365 =
+  Orbit365Rank.actualOriginal729PermutesToExpanded365
+
+unifierOrbit365FullHermitianConvolutionMatches729 :
+  (a b : HermitianSym729.Hermitian27)
+  (k : Convolution729.WideCube125) →
+  OrbitWeighted365.unreducedConvolutionAt a b k
+    ≡ OrbitWeighted365.orbitWeightedConvolutionAt a b k
+unifierOrbit365FullHermitianConvolutionMatches729 =
+  Orbit365Rank.orbit365FullHermitianConvolutionEquals729
+
+
+------------------------------------------------------------------------
+-- Independently source-written complete five-in-nine / 41-in-81 plane
+-- Hermitian Q(omega) operator identity for the original 25 integer
+-- outputs. Uses the SAME generic rank-sort permutation proof as 3D.
+-- Kernel execution pending. Does not imply D4 or physical NS.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P281PlaneOrbit41RankSortConvolutionExact as Plane41Rank
+
+unifierOriginal81PlanePermutesFrom41 :
+  HermitianPlane81.planePairs81 PairPerm365.↭ Plane41Rank.expanded41PlanePairs
+unifierOriginal81PlanePermutesFrom41 =
+  Plane41Rank.originalPlanePairsPermuteToExpanded41
+
+unifierOriginalFiveInNineConvolutionMatches41 :
+  (a b : HermitianSym729.Hermitian9)
+  (target : HermitianPlane81.WidePlane25) →
+  HermitianPlane81.truePlaneBilinearAt
+    (HermitianSym729.coefficient9 a)
+    (HermitianSym729.coefficient9 b) target
+  ≡ OrbitWeighted365.orbitWeightedPlaneConvolutionAt a b target
+unifierOriginalFiveInNineConvolutionMatches41 =
+  Plane41Rank.sourceFiveInNineTrueConvolutionEqualsOrbit41
+
+
+------------------------------------------------------------------------
+-- Original C5 group indexed at real five-point residues, with NEW
+-- exact Q(zeta_5) character algebra and 125-point tensor orthogonality.
+-- No imported C3/4 character or Monster same-object shortcut.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P2C5CyclotomicFullFourierCharacterExact as C5Character125
+
+unifierC5FifthRootExact :
+  C5Character125._*5_ C5Character125.zetaFourth C5Character125.zeta5
+  ≡ C5Character125.one5
+unifierC5FifthRootExact = C5Character125.zetaFifthLaw
+
+unifierC5Full125CharacterOrthogonality :
+  (k l : Convolution729.GridCube125) →
+  C5Character125.cubeInner5 k l ≡ C5Character125.cubeDelta5 k l
+unifierC5Full125CharacterOrthogonality =
+  C5Character125.cubeCharacterOrthogonality
+
+
+------------------------------------------------------------------------
+-- Full 125-sample Q(zeta5) actual finite FFT, input 27-to-125 padding,
+-- pointwise spectral multiplication and original coefficient-polymorphic
+-- 729 pair / 125 exact integer outputs. SAME scalar carrier only.
+-- The sample-to-index equation is still a separate analytic-algebraic
+-- finite kernel obligation; never replace it by a synthetic receipt.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P2C5FullSampledFourierBidiExact as C5Sampled125
+import DASHI.Physics.Closure.R2P2C5FullSampledIntegerOperatorExact as C5FullOperator
+
+unifierC5Actual125SampledForwardInverse :
+  (s : C5Sampled125.CubeSignal125) →
+  C5Sampled125.fourier125 (C5Sampled125.inverseFourier125 s) ≡ s
+unifierC5Actual125SampledForwardInverse =
+  C5Sampled125.cubeFourierForwardInverse
+
+unifierC5Actual125SampledInverseForward :
+  (s : C5Sampled125.CubeSignal125) →
+  C5Sampled125.inverseFourier125 (C5Sampled125.fourier125 s) ≡ s
+unifierC5Actual125SampledInverseForward =
+  C5Sampled125.cubeFourierInversion
+
+unifierC5Pad27RetainsCoefficients :
+  (f : Fourier729.ModeCube27 → C5Character125.Cyclotomic5)
+  (k : Fourier729.ModeCube27) →
+  C5FullOperator.readRetained (C5FullOperator.pad27To125 f) k ≡ f k
+unifierC5Pad27RetainsCoefficients =
+  C5FullOperator.paddingRetainsAll27
+
+unifierC5FullIndexedEqualsOriginalInteger :
+  (f g : Fourier729.ModeCube27 → C5Character125.Cyclotomic5)
+  (k : Convolution729.WideCube125) →
+  C5FullOperator.indexedFiveGridBilinearAt f g k
+    ≡ C5FullOperator.originalTrue125BilinearAt f g k
+unifierC5FullIndexedEqualsOriginalInteger =
+  C5FullOperator.indexedFiveGridEqualsTrueFullInteger
+
+unifierC5ActualFull125SampledOperator :
+  (Fourier729.ModeCube27 → C5Character125.Cyclotomic5) →
+  (Fourier729.ModeCube27 → C5Character125.Cyclotomic5) →
+  Convolution729.WideCube125 → C5Character125.Cyclotomic5
+unifierC5ActualFull125SampledOperator =
+  C5FullOperator.fullSampledBilinear125
+
+
+------------------------------------------------------------------------
+-- Source-written C5 Q(zeta5) one-axis ACTUAL sampled multiplication
+-- equals original five-group cyclic convolution, arbitrary inputs.
+-- Preserves the three-axis sampled/index and NS analytic gates.
+------------------------------------------------------------------------
+unifierC5OneAxisSampledConvolutionEqualsIndexed :
+  (a b : C5Sampled125.Quint C5Character125.Cyclotomic5) →
+  C5Sampled125.sampledConvolution5 a b
+    ≡ C5Sampled125.cyclicConvolution5 a b
+unifierC5OneAxisSampledConvolutionEqualsIndexed =
+  C5Sampled125.oneAxisSampledConvolutionIsCyclic
+
+
+------------------------------------------------------------------------
+-- New actual 27-by-27 distributive expansion on 729 ORIGINAL ordered
+-- Fourier pairs, instantiated separately over the existing Q(i)
+-- and Q(zeta5) scalar owners. Proves a finite source-level step toward
+-- sampled/index equality; DOES NOT claim the missing character sum step.
+------------------------------------------------------------------------
+import Data.Product as FourierPairProjection
+
+unifierC4Actual729ProductExpansion :
+  (f g : Fourier729.ModeCube27 → C4Gaussian.Gaussian4) →
+  C4Gaussian._*G_
+    (Bilinear729.sumAll C4Retained.gaussianCoefficientOps Fourier729.cube27 f)
+    (Bilinear729.sumAll C4Retained.gaussianCoefficientOps Fourier729.cube27 g)
+  ≡ Bilinear729.sumAll C4Retained.gaussianCoefficientOps Fourier729.pair729
+    (λ pair → C4Gaussian._*G_
+      (f (FourierPairProjection.proj₁ pair))
+      (g (FourierPairProjection.proj₂ pair)))
+unifierC4Actual729ProductExpansion =
+  C4Retained.gaussianActual729InputProductExpansion
+
+unifierC5Actual729ProductExpansion :
+  (f g : Fourier729.ModeCube27 → C5Character125.Cyclotomic5) →
+  C5Character125._*5_
+    (Bilinear729.sumAll C5FullOperator.cyclotomicFiveOps Fourier729.cube27 f)
+    (Bilinear729.sumAll C5FullOperator.cyclotomicFiveOps Fourier729.cube27 g)
+  ≡ Bilinear729.sumAll C5FullOperator.cyclotomicFiveOps Fourier729.pair729
+    (λ pair → C5Character125._*5_
+      (f (FourierPairProjection.proj₁ pair))
+      (g (FourierPairProjection.proj₂ pair)))
+unifierC5Actual729ProductExpansion =
+  C5FullOperator.cyclotomicFiveActual729InputProductExpansion
+
+
+------------------------------------------------------------------------
+-- Literal 27-into-729 Fourier CHARACTER-WEIGHTED product at each sample.
+-- Source Fubini + original character-addition law; no premature
+-- normalized sampled→indexed/physical NS promotion.
+------------------------------------------------------------------------
+import DASHI.Physics.Closure.R2P227729FourGridRetainedQuadraticParetoExact as SampledC4Group
+
+unifierC4Source729CharacterWeightedSample :
+  (f g : Fourier729.ModeCube27 → C4Gaussian.Gaussian4)
+  (x : SampledC4Group.FourGridCube64) →
+  C4Gaussian._*G_
+    (C4Retained.gaussianOriginal27UnscaledSynthesisAt f x)
+    (C4Retained.gaussianOriginal27UnscaledSynthesisAt g x)
+  ≡ Bilinear729.sumAll C4Retained.gaussianCoefficientOps Fourier729.pair729
+      (C4Retained.gaussianOriginal729PhaseContribution f g x)
+unifierC4Source729CharacterWeightedSample =
+  C4Retained.gaussianSourceSampledProductExpands729
+
+unifierC5Source729CharacterWeightedSample :
+  (f g : Fourier729.ModeCube27 → C5Character125.Cyclotomic5)
+  (x : Convolution729.GridCube125) →
+  C5Character125._*5_
+    (C5FullOperator.cyclotomicFiveOriginal27UnscaledSynthesisAt f x)
+    (C5FullOperator.cyclotomicFiveOriginal27UnscaledSynthesisAt g x)
+  ≡ Bilinear729.sumAll C5FullOperator.cyclotomicFiveOps Fourier729.pair729
+      (C5FullOperator.cyclotomicFiveOriginal729PhaseContribution f g x)
+unifierC5Source729CharacterWeightedSample =
+  C5FullOperator.cyclotomicFiveSourceSampledProductExpands729
+
+
+------------------------------------------------------------------------
+-- CONDITIONAL extraction is deliberately typed with an unresolved
+-- C4/C5 finite character-resolution payment, not an inferred proof.
+-- This isolates the remaining source sample-sum/index step before the
+-- independently open actual FFT tensor-array identification.
+------------------------------------------------------------------------
+
+unifierC4CharacterResolutionExtractsSourceIndexed :
+  (f g : Fourier729.ModeCube27 → C4Gaussian.Gaussian4)
+  (k : Fourier729.ModeCube27) →
+  C4Retained.gaussianActualCharacterResolution k →
+  C4Retained.gaussianSourceNormalizedSampledAt f g k
+    ≡ C4Retained.fourGridGaussianIndexConvolutionAt f g k
+unifierC4CharacterResolutionExtractsSourceIndexed =
+  C4Retained.gaussianSourceSampledEqualsIndexedGivenResolution
+
+unifierC5CharacterResolutionExtractsSourceIndexed :
+  (f g : Fourier729.ModeCube27 → C5Character125.Cyclotomic5)
+  (k : Convolution729.WideCube125) →
+  C5FullOperator.cyclotomicFiveActualCharacterResolution k →
+  C5FullOperator.cyclotomicFiveSourceNormalizedSampledAt f g k
+    ≡ C5FullOperator.indexedFiveGridBilinearAt f g k
+unifierC5CharacterResolutionExtractsSourceIndexed =
+  C5FullOperator.cyclotomicFiveSourceSampledEqualsIndexedGivenResolution
+
+
+------------------------------------------------------------------------
+-- FIRST UNCONDITIONAL C4(27 retained) / C5(125 full) ORIGINAL SOURCE
+-- CHARACTER-SUM CONVOLUTION, WITHOUT AN ABSTRACT RESOLUTION PREMISE.
+-- EXACT sampled tensor-FFT arrays have a separate transport obligation.
+-- These source-written terms remain kernel-pending, not machine-green.
+------------------------------------------------------------------------
+
+unifierC4OriginalNyquistAxisResolution :
+  (a b : SampledC4Group.FourGridMode) →
+  C4Retained.gaussianSourceAxisCharacterKernel a b
+    ≡ Bilinear729.choose C4Gaussian.zeroG
+        (SampledC4Group.eqFour a b) C4Gaussian.oneG
+unifierC4OriginalNyquistAxisResolution =
+  C4Retained.gaussianOriginalAxisCharacterResolution
+
+unifierC5OriginalNyquistAxisResolution :
+  (a b : Fourier729.FiveGridMode) →
+  C5FullOperator.cyclotomicFiveSourceAxisCharacterKernel a b
+    ≡ Bilinear729.choose C5Character125.zero5
+        (C5Character125.eq5 a b) C5Character125.one5
+unifierC5OriginalNyquistAxisResolution =
+  C5FullOperator.cyclotomicFiveOriginalAxisCharacterResolution
+
+unifierC4ActualSourceCharacterIndexedEquality :
+  (f g : Fourier729.ModeCube27 → C4Gaussian.Gaussian4)
+  (k : Fourier729.ModeCube27) →
+  C4Retained.gaussianSourceNormalizedSampledAt f g k
+    ≡ C4Retained.fourGridGaussianIndexConvolutionAt f g k
+unifierC4ActualSourceCharacterIndexedEquality =
+  C4Retained.gaussianSourceSampledEqualsIndexed
+
+unifierC5ActualSourceCharacterIndexedEquality :
+  (f g : Fourier729.ModeCube27 → C5Character125.Cyclotomic5)
+  (k : Convolution729.WideCube125) →
+  C5FullOperator.cyclotomicFiveSourceNormalizedSampledAt f g k
+    ≡ C5FullOperator.indexedFiveGridBilinearAt f g k
+unifierC5ActualSourceCharacterIndexedEquality =
+  C5FullOperator.cyclotomicFiveSourceSampledEqualsIndexed
+
+
+------------------------------------------------------------------------
+-- ORIGINAL INTEGER-FREQUENCY C4/C5 SOURCE CHARACTER-SUM THEOREMS.
+-- One-axis Nyquist and 3-axis normalized character deltas are
+-- source-written. The 729 indexed pair consumer is original.
+-- DO NOT PROMOTE to actual padded tensor FFT array or physical NS.
+------------------------------------------------------------------------
+
+unifierC4OriginalIntegerSourceCharacterClosure :
+  (f g : Fourier729.ModeCube27 → C4Gaussian.Gaussian4)
+  (k : Fourier729.ModeCube27) →
+  C4Retained.gaussianSourceNormalizedSampledAt f g k
+    ≡ C4Retained.trueGaussianIntegerConvolutionAt
+        f g (Convolution729.retainedToWide k)
+unifierC4OriginalIntegerSourceCharacterClosure =
+  C4Retained.gaussianSourceCharacterSumRecoversTrueIntegerRetained
+
+unifierC5OriginalIntegerSourceCharacterClosure :
+  (f g : Fourier729.ModeCube27 → C5Character125.Cyclotomic5)
+  (k : Convolution729.WideCube125) →
+  C5FullOperator.cyclotomicFiveSourceNormalizedSampledAt f g k
+    ≡ C5FullOperator.originalTrue125BilinearAt f g k
+unifierC5OriginalIntegerSourceCharacterClosure =
+  C5FullOperator.cyclotomicFiveSourceCharacterSumRecoversTrueIntegerFull
+
+-- Kernel status PENDING; actual array source transport still open.

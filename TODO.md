@@ -17340,3 +17340,50 @@ Cleanup
 ### 2026-10-31 effective phase-precision cut
 - [x] Independently certify true real sine signs at k=1!,2!,3!,4!,5!,6! using dynamic decimal precision P=2k+25 and exact Gaussian fixed-point error propagation; largest k=720, P=1465, 7088 multiplications.
 - [ ] Obtain source-specific actual phase certificate for exponent k=9999! with provable production/checking resources; current exact methods require precision exponential in the 35,656-digit integer k itself (proportional to k), so no terminal answer is claimed.
+
+
+## 2026-10-30 — PR #1407 cyclotomic Fourier 27×729 Fubini / sample max-cut (Golden Agda)
+
+See `.planning/ROADMAP.md` and `Docs/papers/R2P2ThreeModeBinaryTernaryNSAliasingMaxCut.md` §5j for proof ownership and attribution.
+
+- [x] Reuse original Agda `cube27`/`pair729`, 365/41 orbit owners, source group addition, generic coefficient convolution, Yang–Mills/NS finite Fubini methods; inspect actual dashi_lean4 NS donor code and newest #1437/#1438.
+- [x] Source-write exact Q(i) and Q(ζ5) scalar ring laws in their owners and generic `FiniteSumAlgebra`, `sumAllSwap`, `sumAllScaleLeft/Right`, `sumAllDoubleProduct`, `sumAllPair729AsDouble`, and `source729ProductExpansion` in the original coefficient-polymorphic convolution owner.
+- [x] Source-write C4/C5 character-addition compatibility for the original cyclic index tables; project both 729-term expansions into the three TOE roots.
+- [x] Independently test 64 C4 / 125 C5 exact original group-index clauses and 8/64 scalar algebra basis triples plus 5 separate 729-pair dense profiles per carrier. Existing scripts have matching new regression checks; exact-branch Python suite not run.
+- [ ] **P0 Agda kernel:** typecheck the new scalar finite-sum and character-adapter owners, then current rank-sorted 365/729 and 41/81 source candidates; fix actual errors, using original proof owners first.
+- [ ] **P0 main theorem:** prove C4 64-point retained sampled/index and C5 125-point full sampled/index tensor equations by applying 729-term expansion plus exact finite character orthogonality and normalized inverse/forward.
+- [ ] **P1 finite physics:** obtain same-object Complex3/Leray projection of the finite convolution (including Hermitian and energy constraints) from original NS triads.
+- [ ] **P2 analysis/empiricism:** R440/R736/B4 cutoff-uniform estimates, real-time Galerkin transport and real R2P2 clock systematics remain distinct; preserve original Ibrahim snowball, Monster 3B and external NS/OpenAI attribution.
+
+
+### 2026-10-30 5k sampled-character 729-product follow-up (PR #1407)
+- [x] Original source C4/C5 character addition, six-factor scalar regrouping and actual 27→729 character-weighted source sampled product are source-written and TOE-connected (Agda kernel pending).
+- [x] Independent exact arithmetic passed all 64 C4 / 125 C5 samples at 729 ordered pair terms each; existing Python diagnostics extended in place.
+- [ ] **P0 next:** establish `synthesiseUnscaled∘pad27To64` and `unscaledSynthesis125∘pad27To125` equal source `Original27UnscaledSynthesisAt` on all actual sample cells; then normalized forward Fourier character extraction and exact tensor orthogonality give sampled→indexed coefficient equality.
+- [ ] Require pinned Agda type-check and original Complex3/Leray physical audit before any theorem-promotion; retain R440/B4 and all empirical/Monster nonpromotion gates.
+
+
+### 2026-10-30 5l exact normalized kernel and original 729 extraction (PR #1407)
+- [x] Original source finite Fubini source-generic extraction theorem requires explicit normalized character-resolution witness instead of assuming sample/index equality.
+- [x] C4 retained and C5 full-output actual normalized Fourier phase definitions, original sample lists, source selected-pair booleans and conditional extraction theorems are source-written/TOE-wired.
+- [x] Independent pure exact arithmetic checked 4096+15625 full-group ordered character comparisons and 19683+91125 original input-pair/output resolutions in correct source order; existing universal certificate updated in-place. No Agda typecheck or committed checkout tests.
+- [ ] **P0** Construct finite-list 3D character-resolution bridge from existing C4/C5 tensor orthogonality (including original enumeration and factor (N^{-3})).
+- [ ] **P0** Connect actual C4/C5 padded array tensor transforms with source literal sample sums; compose generic extraction with indexed 729 equality and kernel-check under the golden Agdas.
+- [ ] **P1** Reuse native NS Complex3/Leray and preserve R440/R736/B4 analytic/real-ODE root; keep original Ibrahim Monster 3B proof custody separate.
+
+
+### 2026-10-30 exact source --safe gate (PR #1407)
+- [x] Actual `Core.Prelude`, original 27/729 incidence and C4/C5/bilinear owners lack top-level `{-# OPTIONS --safe #-}`; trust-escape scan is necessary, not sufficient. Historical Orszag/Patterson 1971 journal source attributions now pinned in paper §5l.
+- [x] C4 one-axis forward product scale uses explicit `normalize 4 1`.
+- [ ] **P0:** establish transitive Agda `--safe` eligibility of the source proof graph, exact-head typecheck without postulates/metas/termination bypasses, then discharge C4/C5 actual finite character-resolution and tensor sample-array bridges. Do not make a fake kernel-green receipt.
+
+
+## 2026-10-30 5m source Nyquist cube and actual integer convolution (PR #1407)
+
+- [x] Re-read original source Agda/Lean and #1441/#1440/#1438/#1437 PR code; inherited `BalabanIbrahimParetoSnowballTOEExact.currentQidDoesNotIdentifyHistoricalTitle` already guards current QIDs, so do not duplicate or promote that carrier.
+- [x] 16 C4/25 C5 concrete original-order one-axis exact character equalities; generic original 3-axis list Fubini, scalar conjugation and (N^{-3}) factorization, and Boolean triple selector transport (source-written).
+- [x] `gaussianActualCharacterResolutionPaid`, `cyclotomicFiveActualCharacterResolutionPaid`, source sampled/indexed and true **integer 729-ordered-pair** convolution lemmas projected to three TOE roots (source-written, unverified kernel).
+- [x] Independent local exact checks: 16/25 source-order normalized axis deltas, 19,683/91,125 pair/target no-alias facts. These are NOT formal Agda kernel receipts.
+- [ ] **P0:** type-check all changed source and imports using actual Agda, repair errors, and establish `--safe` compatibility; do not mistake a static escape scan for compiler evidence.
+- [ ] **P0:** identify actual padded tensor 64/125-point FFT arrays with the source Fourier character sum, then compose to theorem for `retainedSampledBilinear` and `fullSampledBilinear125` (not yet source-written).
+- [ ] **P1/P2:** native physical NS estimates and real-time transport, clock empirical calibration, and original historical Ibrahim dump/parser/hash and Monster 3B representation remain separate.
