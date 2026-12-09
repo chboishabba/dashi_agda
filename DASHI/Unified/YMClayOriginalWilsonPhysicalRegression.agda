@@ -194,3 +194,73 @@ import DASHI.Physics.YangMills.BalabanWeightedEnergyCurrentExact as WeightedEner
 
 -- P.86 finite Galerkin source-jet algebra; kernel replay pending.
 import DASHI.Physics.YangMills.BalabanInvariantJetReopeningExact as InvariantJetReopening
+-- P0 original SOURCE C3 weighted Wilson reflected-Gram BIDI:
+-- exact same native side-four SU(N) Gibbs expectation and partition;
+-- conditional original density/permutation and time-reflection C3
+-- commute imply finite reflected Gram and seminorm-zero preservation.
+-- Full complex OS quotient, same-H completion/semigroup and D1/D2
+-- uniform gap remain OPEN, no Agda kernel receipt.
+import DASHI.Physics.YangMills.YMClayOriginalC3WeightedOSGramBidiExact as OriginalC3OSGram
+
+-- Original same-Wilson full reflected-Gram ROW equivalence under spatial C3:
+-- stronger observation/quotient guard than diagonal semiform zero alone.
+-- Conditions are source-visible; full complex RP/E1 OS still OPEN.
+import DASHI.Physics.YangMills.YMClayOriginalC3GramRowEquivalenceBidiExact as OriginalC3GramRow
+
+-- Consume original finite REAL Wilson reflected Gram with the existing
+-- full complex-coefficient physical test double sum (ALL mixed entries).
+-- Positive-time support, continuum OS and same-H identification remain open.
+import DASHI.Physics.YangMills.YMClayOriginalC3FullFiniteComplexCoefficientGramBidiExact as OriginalC3ComplexGram
+
+-- P0 original actual R445 time-mirror/native C3 BIDI: source-owned
+-- 1024-bond time-link inverse commutes with physical spatial rotation;
+-- canonical Vec weld discharges former abstract Gram commute premise.
+-- Full Gibbs density C3, complex RP, E1 and same-H remain OPEN.
+import DASHI.Physics.YangMills.YMClayOriginalWilsonSpatialC3TimeMirrorBIDIExact as OriginalC3TimeMirror
+
+-- Exact SAME original n=3 Wilson density / native side-four six-plane C3
+-- source BIDI: flat canonical 4^4 site list -> original nested real sum,
+-- original signed Wilson plaquettes, and native real trace-inverse donor.
+-- Actual original weighted C3 and R445 mirror Gram follow conditionally
+-- on that scalar donor plus closed 1024-label canonical permutation.
+-- No new Gibbs/OS/Hamiltonian, full CMP119 extras, or kernel receipt.
+import DASHI.Physics.YangMills.YMClayOriginalWilsonN3NativeC3DensityBIDIExact as OriginalN3NativeC3Density
+
+-- W0 corrected source-owned CMP98-average / original F19 functional triangle:
+-- keeps native R445 even/odd pair, actual 896 spectators, all original
+-- fine marks and arbitrary nonlinear fine-field coarse observable Q(U).
+-- CMP98 Eq.(15) source Q construction and CMP119 constrained localized
+-- history equality remain explicit open physical inputs; this import
+-- is a source-type regression request, not a compiler receipt.
+import DASHI.Physics.YangMills.YMClayOriginalWilsonF19FineTwoMarkMomentBIDIExact as OriginalF19FineFourMoments
+import DASHI.Physics.YangMills.YMClayW0OriginalF19CandidateEquation171TExact as OriginalF19ActualQFunctionalT
+
+-- Original P0.W3 1528-plaquette source-coupling return requires the 4
+-- additional ORIGINAL F19 fine marked coefficients H/FH/GH/FGH.
+-- This reuses the EXISTING W0 candidate physical-fine conditional T and
+-- actual 896 spectators; does not assert CMP119/122 selected physical T,
+-- absolute W3, interacting OS H or Agda kernel acceptance.
+import DASHI.Physics.YangMills.YMClayOriginalWilsonW3ThirdMomentF19W0BIDIExact as OriginalW3ThirdFineMoments
+
+
+-- YM P0 / RH #1533 Singer k-index × original 369 zero-branch:
+-- all 1024 actual Wilson links, original 1536 plaquettes, original
+-- one-source F19 marked 1/F/G/FG and one source Z, with exact inverse
+-- physical sorted bond permutation. t,k are chart/history labels,
+-- NOT a new independent nine-dimensional Yang-Mills measure or
+-- automatic CMP119/122 RG/localized T or all-scale OS mass gap.
+import DASHI.Physics.YangMills.YMClayY369OriginalSingerWilsonFourMarkSourceWeldExact as OriginalY369IndexedWilsonFourMark
+
+-- CMP102 P0: exact original master CMP109 A/B represented series source
+-- and its native finite signed-row coefficient/convergence BIDI.
+-- This is an import-graph regression request, NOT a pinned Agda receipt.
+import DASHI.Physics.YangMills.YMClayCMP102OriginalCMP109BishopSeriesSameSourceBIDIExact as OriginalCMP102CMP109SeriesBIDI
+-- Actual original G_N → G source-limit transport; G_N → 0 still OPEN.
+import DASHI.Physics.YangMills.YMClayCMP102OriginalGFiniteLimitTransportExact as OriginalCMP102GFiniteLimit
+
+-- P0 MASS GAP: reuse the existing master/native original connecting charge
+-- small/large/mixed SECTOR compiler, byte-identically imported onto #1536.
+-- Source-native SU(N) high-beta local-excess bound is a mathematical
+-- reference, NOT an Agda proof of physical CMP116 rooted shell; the THREE
+-- integrated physical source estimates remain explicit supplied hypotheses.
+import DASHI.Physics.YangMills.YMClayOriginalConnectingChargeSectorWeldExact as OriginalCMP116IntegratedSectorCompiler

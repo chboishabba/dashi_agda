@@ -39,6 +39,9 @@ import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClayNativeC3SingleVectorPermutationCertificateExact as Single
 import DASHI.Physics.YangMills.YMClayNativeC3AdjacentSortProgramExact as Sort
 import DASHI.Physics.YangMills.YMClayOriginalWilsonC3WeightedHaarTransferExact as WilsonC3
+import DASHI.Physics.YangMills.YMClayOriginalWilsonN3NativeC3DensityBIDIExact as DensityC3
+import DASHI.Physics.YangMills.YMClaySUNMatrixNativeInversePlaquetteRealTraceExact as InverseTrace
+import DASHI.Physics.YangMills.YMClayNativeClosedThreeEqualitiesCandidateExact as ClosedLabels
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.YangMills.YMClayOriginalWilsonSpatialC3TimeMirrorBIDIExact as NativeMirror
 import DASHI.Physics.YangMills.YMClayOriginalC3WeightedOSGramBidiExact as Source
@@ -238,6 +241,35 @@ module _
       (NativeMirror.actualOriginalMirrorC3Vector
         theory traceData exponential betaFine oneLink bilateral divide)
       canonical density family
+
+  -- Bundle I: reuse the existing closed native 1024-label computation
+  -- and the literal n=3 density transport. Only the standard actual
+  -- matrix-adjoint real-trace identity and existing Haar inputs remain.
+  -- This is a source-written algebraic attachment; it does NOT make
+  -- the legacy total-function integral a physically admitted Haar
+  -- inhabitant, nor establish RP or physical support of these tests.
+  originalNativeMirrorFullFiniteGramC3FromAdjointTrace :
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink) →
+    InverseTrace.SUNMatrixAdjointRealTraceLaw theory traceData →
+    ∀ family →
+      Gram.physicalReflectedGramQuadraticForm
+        (originalOperations
+          (NativeMirror.mirrorVector
+            theory traceData exponential betaFine oneLink bilateral divide))
+        tt (rotateFamily family)
+      ≡
+      Gram.physicalReflectedGramQuadraticForm
+        (originalOperations
+          (NativeMirror.mirrorVector
+            theory traceData exponential betaFine oneLink bilateral divide))
+        tt family
+  originalNativeMirrorFullFiniteGramC3FromAdjointTrace bilateral law family =
+    originalNativeMirrorFullFiniteGramC3 bilateral
+      ClosedLabels.originalC3CanonicalLabelsClosed
+      (DensityC3.originalActualGibbsC3FromNativeInverseTrace
+        theory traceData exponential betaFine oneLink divide
+        (InverseTrace.matrixAdjointGivesSUNTraceInverse theory traceData law))
+      family
 
 ------------------------------------------------------------------------
 -- NEXT physical attachments: prove the original positive-time/gauge
