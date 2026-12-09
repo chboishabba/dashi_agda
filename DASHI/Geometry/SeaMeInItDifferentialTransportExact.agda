@@ -420,3 +420,64 @@ interiorSupportCollision = C.consumerNonDescentWitness 1 2 refl (λ ())
 addressedSupportSufficient :
   C.ConsumerSufficient (λ x → interiorSupport x , x) (λ x → x)
 addressedSupportSufficient x y eq = cong proj₂ eq
+
+
+-- RGB perspective: positive-depth denominator clearing reduces the
+-- per-camera pixel residual to a depth-scaled numerator budget.
+-- Prior art: Richard Hartley and Peter Sturm, Triangulation (1997),
+-- DOI 10.1006/cviu.1997.0547. Finite Nat algebra only; the real SVD,
+-- calibration and pixel-error premises are not kernel-proved here.
+clearedPixelExpansion : (z pixel err : Nat) →
+  z * (pixel + err) ≡ z * pixel + z * err
+clearedPixelExpansion = *-distribˡ-+
+
+depthScaledPixelBudget :
+  ∀ {err eps z Z : Nat} → err ≤ eps → z ≤ Z →
+  z * err ≤ Z * eps
+depthScaledPixelBudget e d = *-mono-≤ d e
+
+-- Squared norm budgets are monotone before stacking camera blocks.
+squaredPixelBudget : ∀ {a A b B : Nat} →
+  a ≤ A → b ≤ B → a * a + b * b ≤ A * A + B * B
+squaredPixelBudget p q = +-mono-≤ (*-mono-≤ p p) (*-mono-≤ q q)
+
+data UnitCameraBudget (unit : Nat) : List Nat → Set where
+  noCameraBudget : UnitCameraBudget unit []
+  addCameraBudget : ∀ {e es} → e ≤ unit → UnitCameraBudget unit es →
+    UnitCameraBudget unit (e ∷ es)
+
+cameraCount : List Nat → Nat
+cameraCount [] = 0
+cameraCount (_ ∷ es) = suc (cameraCount es)
+
+stackedCameraBudget : ∀ {unit es} → UnitCameraBudget unit es →
+  pathTotal es ≤ cameraCount es * unit
+stackedCameraBudget noCameraBudget = z≤n
+stackedCameraBudget (addCameraBudget p ps) =
+  +-mono-≤ p (stackedCameraBudget ps)
+
+-- A single calibrated ray may still contain different depths. Retaining
+-- a ray label does not imply a depth consumer has descended.
+data RayDepth : Set where
+  nearRay farRay : RayDepth
+
+rayLabel : RayDepth → Nat
+rayLabel _ = 1
+
+rayDepth : RayDepth → Nat
+rayDepth nearRay = 2
+rayDepth farRay = 3
+
+singleRayDepthCollision : C.ConsumerNonDescentWitness rayLabel rayDepth
+singleRayDepthCollision = C.consumerNonDescentWitness nearRay farRay refl (λ ())
+
+-- Rectified stereo: the positive-baseline numerator changes under
+-- depth scaling, so equal first-ray homogeneous coordinates do not
+-- preserve the second ray. Concrete exact control with unit baseline.
+secondRayNumerator : RayDepth → Nat
+secondRayNumerator p = rayDepth p ∸ 1
+
+secondRayClearedDifference :
+  secondRayNumerator nearRay * rayDepth farRay ≡
+  secondRayNumerator farRay * rayDepth nearRay → ⊥
+secondRayClearedDifference ()
