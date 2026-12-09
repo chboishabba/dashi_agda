@@ -1646,3 +1646,50 @@ constructor) and transportResidualReadout (fresh consumer of updated
 residual, not copied historical zero). These Agda and Lean sources
 remain unelaborated; no native port/performance claim. Direct clone
 DNS and compiler availability still block local kernel/native work.
+
+
+### 9 December — SLR native EP lowering and actual rectangle-chain weld
+
+Entry 52988934. Native product candidate moved to dedicated SLR draft
+PR #91, head 52d580d276d411f498b47e7066165d228a3975ac:
+tools/ep-interval-native/{Cargo.toml,src/lib.rs,src/main.rs,
+check_reference.py,README.md}. No unrelated SLR workspace/lock
+changes and no ITIR product code. The exact original reference and
+the Lean receipt compiler remain here; SLR is the Rust lowering.
+Original arithmetic source 3772aca0, EP1 DOI 10.1090/MCOM/3691.
+Rust uses pinned num-bigint/num-rational/num-integer/num-traits,
+32-term log series with directed dyadic 64-bit rounding, exact
+integer roots, exact/coarse totient, original seven endpoint terms,
+same rectangle sum and strict integer clamp. Retains 4096-bit
+endpoints/32 rectangles; bounds signed residue input to 4096 bits.
+Private Section cannot be constructed from external summaries;
+Engine::admit replays independently supplied query, source,
+partition, canonical rational and count. Composition checks matching
+query/seam and equal caps, adds main, retains outside caps and
+evaluates count only at readout. Engine::search ports original
+bounded doubling schedule. Fixed-width handoff is original query
+plus independent target/budget only, refuses narrowing; actual
+prime/coverage and wide journal owners unchanged. No prime search
+or proof authority inferred from an analytical receipt. CLI emits
+existing exact JSON; reference parity checker tests full rational
+receipt (not just count), including 4096-bit endpoints. Matched
+warm fold/recompute benchmark source retains equal outputs and
+counts rectangle work separately from elapsed time.
+
+Added rectangleChain and rectangleChain_eq in the existing Lean
+arithmetic owner to identify the actual list of section widths with
+the original rectangle sum, not just generic main-term sums.
+publicCount_interval_compose uses existing publicCount_mono and
+Nat subtraction to prove actual strict-interval additivity.
+Terminal axiom audit expanded to 25 declarations. Source candidates,
+not accepted. Local prior pinned reference source/checker reverified
+by git hash-object and reran: five parenthesizations, disabled
+arithmetic replay, four refusals, full replay and two-zero recovery.
+Independent reference cohort: two zero leaves -> 55049; four zero
+leaves -> 56097; q=7 -> 7322783; q=4097 -> 65016147752; small zero
+case. Exact full receipt fixture hashes obtained separately.
+No rustc/cargo/lean/lake/agda found; git ls-remote fails DNS.
+No actual SLR compilation, Cargo transitive lock, native parity,
+native measured speed or consumer acceptance. No CI or merge.
+Next: finish local toolchain build/repair and formal dependency
+materialization; qualify existing actual prime consumer separately.

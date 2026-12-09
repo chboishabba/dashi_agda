@@ -222,6 +222,34 @@ theorem rectangle_margin_glue (p logs : ℕ → ℝ) (m n : ℕ)
   rw [rectangleSum_split, add_div]
   ring
 
+-- Finite-chain actual rectangle identity, not only an arbitrary list of
+-- supplied main terms. The offsets address the same original partition.
+def rectangleChain (p logs : ℕ → ℝ) (start : ℕ) : List ℕ → ℝ
+  | [] => 0
+  | k :: ks =>
+      rectangleSum (fun j => p (start+j)) (fun j => logs (start+j)) k +
+        rectangleChain p logs (start+k) ks
+
+theorem rectangleChain_eq (p logs : ℕ → ℝ) (start : ℕ) (widths : List ℕ) :
+    rectangleChain p logs start widths =
+      rectangleSum (fun j => p (start+j)) (fun j => logs (start+j)) widths.sum := by
+  induction widths generalizing start with
+  | nil => simp [rectangleChain, rectangleSum]
+  | cons k ks ih =>
+    rw [rectangleChain, ih, List.sum_cons]
+    rw [rectangleSum_split (fun j => p (start+j)) (fun j => logs (start+j)) k ks.sum]
+    simp only [Nat.add_assoc]
+
+-- Literal public count is additive on the same strict interval base.
+theorem publicCount_interval_compose (q a lo mid hi : ℕ)
+    (hl : lo≤mid) (hr : mid≤hi) :
+    publicCount q a hi-publicCount q a lo =
+      (publicCount q a mid-publicCount q a lo) +
+      (publicCount q a hi-publicCount q a mid) := by
+  have h₁ := publicCount_mono q a hl
+  have h₂ := publicCount_mono q a hr
+  omega
+
 -- The oriented boundary readout is distinct from the unsigned EP loss.
 -- Each internal endpoint cancels once with its oppositely oriented copy.
 theorem oriented_endpoint_chain (E : ℕ → ℝ) (n : ℕ) :
