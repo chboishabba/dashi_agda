@@ -126,3 +126,9 @@ canonicalPrincipleDerivationBoundary =
 principleDerivationReading : String
 principleDerivationReading =
   "The manuscript derives a provisional principle framework from the source-attributed Alice Brown / colleague digital-education corpus, then attaches the canonical pedagogy/institution/professional-development/policy scaling conditions and independent sustainability constraints. This pre-search synthesis is allowed as candidate framework generation, not as a claim of evidence completeness. The eventual database search, screening and structured extraction must challenge and revise the framework before final review findings or global contribution claims are promoted."
+
+
+-- The publication-version index is a current view of the dated corpus,
+-- not an alteration of the September derivation or its selection debt.
+derivationPublicationIndex : List Sources.PaperReference
+derivationPublicationIndex = Sources.canonicalEducationCorpusPublicationIndex

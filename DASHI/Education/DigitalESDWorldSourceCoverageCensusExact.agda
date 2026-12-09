@@ -83,3 +83,24 @@ data RegistryRowImpliesReviewedEvidence : Set where
 registryRowDoesNotProveReview :
   RegistryRowImpliesReviewedEvidence → ⊥
 registryRowDoesNotProveReview () 
+
+
+-- Distinguish independent source fibres from publication manifestations.
+-- The existing 9 + 16 counts remain valid at the fibre level.
+alicePublicationCoverageRows : List WorldSourceCoverageRow
+alicePublicationCoverageRows =
+  map aliceRow Alice.canonicalEducationCorpusPublicationIndex
+
+worldPublicationCoverageRows : List WorldSourceCoverageRow
+worldPublicationCoverageRows = alicePublicationCoverageRows ++ efsCoverageRows
+
+alicePublicationRegistryCount : length alicePublicationCoverageRows ≡ 10
+alicePublicationRegistryCount = refl
+
+combinedPublicationRegistryCount : length worldPublicationCoverageRows ≡ 26
+combinedPublicationRegistryCount = refl
+
+-- Related Cairns dissemination is separately indexed but is not included
+-- in either independent-fibre or admitted publication-version counts.
+relatedHumourDisseminationRow : WorldSourceCoverageRow
+relatedHumourDisseminationRow = aliceRow Alice.humourFrameworkRelatedCairnsPaper

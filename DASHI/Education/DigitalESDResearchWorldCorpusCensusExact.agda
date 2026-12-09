@@ -187,3 +187,22 @@ metadataNotWorldReconstruction ()
 studyProfileDoesNotAdmitSpan :
   StudyProfileImpliesSourceSpanAdmission → ⊥
 studyProfileDoesNotAdmitSpan ()
+
+
+-- A second census resolves bibliographic manifestations without changing
+-- the existing occurrence/fibre census or study-profile claims.
+registeredPublicationOccurrences : List CorpusOccurrence
+registeredPublicationOccurrences =
+  Registry.map inheritedRegistry Registry.worldPublicationCoverageRows
+
+combinedPublicationOccurrences : List CorpusOccurrence
+combinedPublicationOccurrences =
+  Registry._++_ registeredPublicationOccurrences studyProfileOccurrences
+
+registeredPublicationOccurrenceCount :
+  Registry.length registeredPublicationOccurrences ≡ 26
+registeredPublicationOccurrenceCount = refl
+
+expandedPublicationOccurrenceCount :
+  Registry.length combinedPublicationOccurrences ≡ 40
+expandedPublicationOccurrenceCount = refl
