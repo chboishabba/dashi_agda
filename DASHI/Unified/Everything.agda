@@ -5615,6 +5615,7 @@ scaleEvidenceReviewFewCommitBarriersDoNotProveSemanticIndependence :
   SCALEReview.FewCommitBarriersProveSemanticIndependence → ⊥
 scaleEvidenceReviewFewCommitBarriersDoNotProveSemanticIndependence =
   SCALEReview.fewCommitBarriersDoNotProveSemanticIndependence
+------------------------------------------------------------------------
 -- Current-master SensibLaw governance / fleet target normalization.
 ------------------------------------------------------------------------
 

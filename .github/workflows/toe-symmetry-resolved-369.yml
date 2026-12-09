@@ -1727,6 +1727,7 @@ jobs:
             DASHI/Unified/ContextualSemanticFractranTOEMaxCutExact.agda
             DASHI/Unified/ContextualSemanticFractranTOEMaxCutValidation.agda
             DASHI/Unified/PNFHyperfabric.agda
+            DASHI/Unified/SensibLawGovernanceFleetTOEExact.agda
             DASHI/Unified/Physics.agda
             DASHI/Geo/EarthEmbeddingAcquisitionExact.agda
             DASHI/Unified/NavierStokesClayFrontierTOEConvergenceExact.agda

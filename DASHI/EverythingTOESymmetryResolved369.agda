@@ -9244,6 +9244,7 @@ toeSensibLawLegalityAloneDoesNotCreateLegitimacy :
   ComplianceTOE.LegalOnlyCreatesLegitimacy → ⊥
 toeSensibLawLegalityAloneDoesNotCreateLegitimacy =
   ComplianceTOE.sensibLawLegalityAloneDoesNotCreateLegitimacy
+------------------------------------------------------------------------
 -- Current-master SensibLaw governance / fleet target normalization.
 ------------------------------------------------------------------------
 

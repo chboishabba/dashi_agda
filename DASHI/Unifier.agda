@@ -8570,6 +8570,7 @@ unifierSensibLawLegalityAloneDoesNotCreateLegitimacy :
   ComplianceTOE.LegalOnlyCreatesLegitimacy → ⊥
 unifierSensibLawLegalityAloneDoesNotCreateLegitimacy =
   ComplianceTOE.sensibLawLegalityAloneDoesNotCreateLegitimacy
+------------------------------------------------------------------------
 -- Current-master SensibLaw governance / fleet target normalization.
 ------------------------------------------------------------------------
 
