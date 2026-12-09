@@ -1360,13 +1360,14 @@ function supportCoreCampaign(){
 
 // Source-local lookup antichain; proof node IDs and old DAGs never deleted.
 // Reuse subsumeSource's first-literal indexing on relative support masks.
-function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=false){
+function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=false,grouped=false){
  const active=new Set(),pivot=new Map(),inc=new Map(),bits=new Map();
  const stats={coreLookups:0,coreTests:0,coreInsertions:0,coreSubsumed:0,coreRetired:0,maxCoreFrontier:0};
  const unit=packed?1+Math.ceil(n/32):n+1,pay=()=>B.pay(unit);
  let stamped=false,generation=0;const cleanTokens=new WeakMap();
  ck(Number.isSafeInteger(publicationWindow)&&publicationWindow>=0&&publicationWindow<=2048,"publication window");
- const journal=[],published=new Map(),chunks=new Map();
+ const journal=[],published=new Map(),chunks=new Map(),groups=new Map();
+ if(grouped)Object.assign(stats,{coreGroupQueries:0,coreGroupVisits:0,coreGroupTests:0});
  if(sparse)Object.assign(stats,{coreSparseQueries:0,coreSparseWords:0});
  if(publicationWindow){B.pay(1+publicationWindow);Object.assign(stats,{corePublicationQueries:0,corePublicationTests:0,corePublicationRetired:0,corePublicationOverflow:0})}
  function members(k){let a=[];while(k){pay();let b=k&-k;a.push(b);k^=b}return a}
@@ -1405,7 +1406,16 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=fals
   const age=p?generation-p.generation:Infinity;
   if(extendsOne&&(age===0||publicationWindow&&age<=publicationWindow)){
    stats.coreLookups++;stats.coreDeltaLookups++;const contains=queryContains(k);
-   for(let i of inc.get(added)??[]){stats.coreTests++;stats.coreDeltaTests++;
+   if(grouped){
+    stats.coreGroupQueries++;pay();let group=groups.get(added),t=(group?.mask??0n)&k;
+    // Ascending pivots and insertion order within each pivot exactly
+    // match find(). Pivots absent from k cannot have a contained core.
+    outer:while(t){pay();let b=t&-t;t^=b;stats.coreGroupVisits++;
+     for(let i of group.by.get(b)){stats.coreTests++;stats.coreDeltaTests++;stats.coreGroupTests++;
+      if(contains(i)){hit=i;best=b;break outer}
+     }
+    }
+   }else for(let i of inc.get(added)??[]){stats.coreTests++;stats.coreDeltaTests++;
     if(!contains(i))continue;let b=bits.get(i)[0]??0n;
     // Both posting sets preserve insertion order on shared IDs.
     if(hit===null||b<best){hit=i;best=b}
@@ -1433,7 +1443,11 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=fals
  }
  // Plan and meter before publishing any posting change. Refusal
  // preserves the active frontier and proof IDs; meter is NOT refunded.
- function retire(i){let a=bits.get(i);const del=(M,b)=>{let z=M.get(b);ck(z&&z.delete(i),"core posting");if(!z.size)M.delete(b)};del(pivot,a[0]??0n);for(let b of a)del(inc,b);active.delete(i);bits.delete(i);stats.coreRetired++}
+ function groupPut(b,p,i){let g=groups.get(b);if(!g){g={mask:0n,by:new Map()};groups.set(b,g)}
+  let s=g.by.get(p);if(!s){s=new Set();g.by.set(p,s);g.mask|=p}s.add(i)}
+ function groupDrop(b,p,i){let g=groups.get(b),s=g?.by.get(p);ck(s&&s.delete(i),"group retirement");
+  if(!s.size){g.by.delete(p);g.mask&=~p}if(!g.by.size)groups.delete(b)}
+ function retire(i){let a=bits.get(i);if(grouped)for(let b of a)groupDrop(b,a[0],i);const del=(M,b)=>{let z=M.get(b);ck(z&&z.delete(i),"core posting");if(!z.size)M.delete(b)};del(pivot,a[0]??0n);for(let b of a)del(inc,b);active.delete(i);bits.delete(i);stats.coreRetired++}
  function insert(i){
   ck(Number.isSafeInteger(i)&&i>=0&&i<cores.length&&!active.has(i),"proof id");
   let prior={...stats};
@@ -1445,15 +1459,15 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=fals
    let ids=[...cand],drop=[];B.pay(1+ids.length);
    for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
    // Precharge all exact retirement and publication operations.
-   for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay(unit*(2*bs.length+3))}
+   for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay(unit*(2*bs.length+3)+(grouped?unit*bs.length:0))}
    let sparseRow=null;
    if(sparse){sparseRow=[];let z=words(k);for(let j=0;j<z.length;j++){B.pay();if(z[j]){B.pay(2);sparseRow.push([j,z[j]])}}B.pay(1+drop.length)}
-   B.pay(unit*(2*a.length+3)+(stamped?1:0)+(publicationWindow&&stamped?2+drop.length:0));
+   B.pay(unit*(2*a.length+3)+(stamped?1:0)+(publicationWindow&&stamped?2+drop.length:0)+(grouped?unit*a.length:0));
    // No meter calls below this point: one synchronous publication.
    for(let j of drop){retire(j);if(publicationWindow)published.delete(j);if(sparse)chunks.delete(j)}
    active.add(i);bits.set(i,a);if(sparse)chunks.set(i,sparseRow);
    const put=(M,b)=>{if(!M.has(b))M.set(b,new Set());M.get(b).add(i)};
-   put(pivot,a[0]??0n);for(let b of a)put(inc,b);
+   put(pivot,a[0]??0n);for(let b of a){put(inc,b);if(grouped)groupPut(b,a[0],i)}
    stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size);if(stamped){generation++;if(publicationWindow){published.set(i,generation);journal[(generation-1)%publicationWindow]={g:generation,i}}}
   }catch(e){if(e instanceof Refusal){Object.assign(stats,prior)}throw e}
  }
