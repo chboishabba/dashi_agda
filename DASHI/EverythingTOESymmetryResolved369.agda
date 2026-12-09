@@ -396,6 +396,14 @@ import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as LegalRuntime
 import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
 import DASHI.Mathematics.CrossPollination.MillenniumResidualDescentClassifierExact as MillenniumResidual
 import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHFrontier
+import DASHI.Core.SituatedFibreDynamicsEverything as SituatedFibreTOE
+import DASHI.Core.DecimalStageResidualBarrierExact as DecimalStageTOE
+import DASHI.Core.FiniteTypedBranchingReachabilityBridgeExact as BranchReachTOE
+import DASHI.Core.HistoryConditionedChoiceExact as HistoryTOE
+import DASHI.Core.TrajectoryEndpointNonfactorabilityExact as TrajectoryTOE
+import DASHI.Governance.TypedBranchingOptionConeBridgeExact as OptionConeTOE
+import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHFrontier
+import DASHI.Mathematics.CrossPollination.MillenniumResidualDescentClassifierExact as MillenniumResidual
 import DASHI.Mathematics.CrossPollination.MillenniumLeanAssistReceiptExact as MillenniumLean
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
@@ -437,6 +445,11 @@ import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
 import DASHI.Biology.PMDDHistamineAmplificationExact as PMDDHistamine
 import DASHI.Biology.PMDDHistamineMolecularTargetInstantiationExact as PMDDMolecular
 import DASHI.Biology.PMDDHistamineInterventionIdentificationBoundaryExact as PMDDIntervention
+import DASHI.Biology.PMDDHistamineAmplificationExact as PMDDHistamine
+import DASHI.Biology.PMDDHistamineMolecularTargetInstantiationExact as PMDDMolecular
+import DASHI.Biology.PMDDHistamineInterventionIdentificationBoundaryExact as PMDDIntervention
+import DASHI.Culture.ArabicRootPatternMorphologyProcessingBoundaryExact as ArabicMorphology
+import DASHI.Core.DependentRecoverableProjectionExact as Recoverable
 
 
 open import Agda.Builtin.Equality using (_≡_)
@@ -1039,6 +1052,19 @@ toeBalabanPublishedNonlinearRGCoreLevel =
 toeBalabanPublishedRGPhysicalSameObjectLevel : ProofLevel
 toeBalabanPublishedRGPhysicalSameObjectLevel =
   BalabanRGTOE.balabanPublishedRGPhysicalSameObjectLevel
+
+toeBalabanSummableRGIncrementCauchyCompilerLevel : ProofLevel
+toeBalabanSummableRGIncrementCauchyCompilerLevel =
+  BalabanRGTOE.balabanSummableRGIncrementCauchyCompilerLevel
+
+toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel : ProofLevel
+toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel =
+  BalabanRGTOE.balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel
+
+toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional :
+  toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel ≡ conditional
+toeBalabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional =
+  BalabanRGTOE.balabanPhysicalSameFamilyNormalizedCharacteristicIncrementStillConditional
 
 toeBalabanPublishedRGContinuumTransferStillOpen :
   BalabanRGTOE.balabanPublishedRGContinuumTransferOpenFlag ≡ false
@@ -3523,6 +3549,41 @@ toeFleetContradictionGapReclassificationImpossible =
 -- Reuse the existing cross-prover receipt.  These aliases do not transport
 -- Lean proof terms into Agda.  They attach exact source identity, same-object
 -- payments, and non-promotion eliminators to this canonical TOE facade.
+-- Arabic root-pattern morphology exact reopening.
+-- Reuse the culture owner and the generic dependent residual architecture.
+------------------------------------------------------------------------
+
+toeArabicRootPatternIntegrationBoundary :
+  ArabicMorphology.ArabicRootPatternIntegrationBoundary
+toeArabicRootPatternIntegrationBoundary =
+  ArabicMorphology.canonicalArabicRootPatternIntegrationBoundary
+
+toeArabicKTBRecoverableProjection :
+  Recoverable.DependentExactRecoverableProjection
+    ArabicMorphology.KTBResolvedReading
+    ArabicMorphology.KTBUndiacritizedSurface
+toeArabicKTBRecoverableProjection =
+  ArabicMorphology.ktbDependentRecoverableProjection
+
+toeArabicKTBDependentCodeSeparating :
+  Recoverable.DependentCodeSeparating
+    ArabicMorphology.ktbDependentRecoverableProjection
+toeArabicKTBDependentCodeSeparating =
+  ArabicMorphology.ktbDependentCodeSeparating
+
+toeArabicSurfaceAloneDoesNotDetermineResolvedReading :
+  ArabicMorphology.SurfaceAloneDeterminesResolvedKTBReading → ⊥
+toeArabicSurfaceAloneDoesNotDetermineResolvedReading =
+  ArabicMorphology.surfaceAloneDoesNotDetermineResolvedKTBReading
+
+toeArabicRootPatternZKPFrame :
+  ArabicMorphology.ArabicRootPatternZKPFrame
+toeArabicRootPatternZKPFrame =
+  ArabicMorphology.canonicalArabicRootPatternZKPFrame
+
+
+------------------------------------------------------------------------
+-- Lean Millennium external-target reconciliation.
 ------------------------------------------------------------------------
 
 toeLeanMillenniumExternalAcceptanceReceipt :
@@ -3585,6 +3646,51 @@ toeLeanMillenniumSourceWrittenKernelPromotionImpossible =
 toeRHStrictTP2Receipt : RHFrontier.StrictTP2TrancheReceipt
 toeRHStrictTP2Receipt =
   RHFrontier.canonicalStrictTP2TrancheReceipt
+-- Millennium residual-classifier non-promotion.
+------------------------------------------------------------------------
+
+toeMillenniumResidualClassifierBoundary :
+  MillenniumResidual.MillenniumResidualClassifierBoundary
+toeMillenniumResidualClassifierBoundary =
+  MillenniumResidual.canonicalMillenniumResidualClassifierBoundary
+
+toeMillenniumHodgeAlgebraicLiftStillNotConstructed :
+  MillenniumResidual.hodgeAlgebraicLiftConstructed
+    MillenniumResidual.canonicalMillenniumResidualClassifierBoundary ≡ false
+toeMillenniumHodgeAlgebraicLiftStillNotConstructed =
+  MillenniumResidual.millenniumHodgeAlgebraicLiftStillNotConstructed
+
+toeMillenniumBSDRankWeldStillNotUnconditional :
+  MillenniumResidual.bsdRankWeldConstructedUnconditionally
+    MillenniumResidual.canonicalMillenniumResidualClassifierBoundary ≡ false
+toeMillenniumBSDRankWeldStillNotUnconditional =
+  MillenniumResidual.millenniumBSDRankWeldStillNotUnconditional
+
+toeMillenniumPolynomialAlgorithmCoverageStillNotConstructed :
+  MillenniumResidual.polynomialAlgorithmFamilyExhaustionConstructed
+    MillenniumResidual.canonicalMillenniumResidualClassifierBoundary ≡ false
+toeMillenniumPolynomialAlgorithmCoverageStillNotConstructed =
+  MillenniumResidual.millenniumPolynomialAlgorithmCoverageStillNotConstructed
+
+toeMillenniumResidualClassifierDoesNotSolveAnyProblem :
+  MillenniumResidual.anyOfThreeMillenniumProblemsSolvedHere
+    MillenniumResidual.canonicalMillenniumResidualClassifierBoundary ≡ false
+toeMillenniumResidualClassifierDoesNotSolveAnyProblem =
+  MillenniumResidual.millenniumResidualClassifierDoesNotSolveAnyProblem
+
+toeMillenniumPvsNPNotDerivedFromNonDescentGrammar :
+  MillenniumResidual.pNotEqualsNPDerived
+    MillenniumResidual.canonicalPvsNPUniformNonDescentResearchBoundary ≡ false
+toeMillenniumPvsNPNotDerivedFromNonDescentGrammar =
+  MillenniumResidual.millenniumPvsNPNotDerivedFromNonDescentGrammar
+
+
+------------------------------------------------------------------------
+-- Riemann G21 canonical non-promotion.
+------------------------------------------------------------------------
+
+toeRHStrictTP2Receipt : RHFrontier.StrictTP2TrancheReceipt
+toeRHStrictTP2Receipt = RHFrontier.canonicalStrictTP2TrancheReceipt
 
 toeRHActualSinhTP2StillOpen :
   RHFrontier.StrictTP2TrancheReceipt.actualSinhTP2Derived
@@ -5457,3 +5563,57 @@ toe369Ternary27MonsterRepresentationNotPromoted =
 toe369Ternary27MonsterEmbeddingNotPromoted =
   MaxCut369.toe27MonsterEmbeddingNotPromoted
 
+
+
+------------------------------------------------------------------------
+-- Current coarse/fine, branch, history, and option-cone TOE convergence.
+--
+-- Golden source: Agda owners imported above.
+-- Lean mirrors and external receipts are correspondence evidence only.
+-- No ESD surface participates in this theorem path.
+------------------------------------------------------------------------
+
+toeSituatedFibreZKPFrame =
+  SituatedFibreTOE.canonicalSituatedFibreTOEZKPFrame
+
+toeDecimalRefinementPreservesCoarseStage =
+  DecimalStageTOE.refinementDepthPreservesCoarseStage
+
+toeNonNineFiniteRefinementRetainsResidual =
+  DecimalStageTOE.nonNineRefinementRetainsResidualAtEveryFiniteDepth
+
+toeStage9SelfLoop =
+  DecimalStageTOE.stage9HasCanonicalSelfLoop
+
+toeStage9ExternalCoordinateEdge =
+  DecimalStageTOE.stage9To10RequiresCanonicalExternalCoordinateEdge
+
+toeEqualLocalBranchMass =
+  BranchReachTOE.sameStartRowMass
+
+toeEqualLocalBranchRegime =
+  BranchReachTOE.sameStartRowRegime
+
+toeEscapeStartReachesGoal =
+  BranchReachTOE.escapeStartReachesGoal
+
+toeTrapStartCannotReachGoal =
+  BranchReachTOE.trapStartCannotReachGoal
+
+toeTypedBranchTrapBarrier =
+  BranchReachTOE.canonicalTypedBranchTrapBarrier
+
+toeTrajectoryEndpointNonfactorability =
+  TrajectoryTOE.demoTrajectoryDoesNotFactorThroughEndpoints
+
+toeHistoryConditionedChoiceBoundary =
+  HistoryTOE.canonicalHistoryConditionedChoiceBoundary
+
+toeHistoryFutureConeWitness =
+  HistoryTOE.canonicalToyFutureConeWitness
+
+toeEqualLocalMassDifferentOptionCone =
+  OptionConeTOE.canonicalEqualLocalMassDifferentOptionCone
+
+toeTypedBranchingOptionConeBoundary =
+  OptionConeTOE.canonicalTypedBranchingOptionConeBoundary

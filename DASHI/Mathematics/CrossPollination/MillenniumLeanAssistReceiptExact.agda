@@ -489,6 +489,76 @@ currentMillenniumExternalAcceptanceReceipt =
     false
     false
 
+
+------------------------------------------------------------------------
+-- CURRENT LEAN MILLENNIUM EXTERNAL-ACCEPTANCE CUSTODY
+--
+-- This receipt updates external target custody without replacing the older
+-- theorem-source receipt above. It records the exact independent target pin,
+-- the existing DASHI same-object weld reuse rule, and the fail-closed status
+-- of targets that LeanDojo marks as incomplete.
+--
+-- Attribution:
+--   * LeanDojo and its contributors own the external Lean statements.
+--   * Existing DASHI Lean/Agda theorem owners retain proof ownership.
+--   * This Agda owner records custody and non-promotion only.
+------------------------------------------------------------------------
+
+record MillenniumExternalAcceptanceReceipt : Set where
+  constructor millennium-external-acceptance-receipt
+  field
+    leanRepository : String
+    leanPullRequest : String
+    leanBranch : String
+    leanObservedHead : String
+    leanDojoRepository : String
+    leanDojoCommit : String
+    leanDojoVendorPath : String
+    riemannExternalTarget : String
+    navierStokesExternalTargets : String
+    bsdExternalTarget : String
+    hodgeExternalTarget : String
+    yangMillsExternalTarget : String
+    riemannExistingTerminalSource : String
+    navierStokesLiteralTerminalSource : String
+    bsdExistingRankWeldSource : String
+    yangMillsExistingPhysicalWeldSource : String
+    exactExternalDeclarationsPinned : Bool
+    existingSameObjectWeldsReused : Bool
+    hodgeExternalTargetValid : Bool
+    yangMillsExternalTargetValid : Bool
+    directCrossToolchainAdapterKernelChecked : Bool
+    receiptCreatesPrizeProof : Bool
+
+open MillenniumExternalAcceptanceReceipt public
+
+currentMillenniumExternalAcceptanceReceipt :
+  MillenniumExternalAcceptanceReceipt
+currentMillenniumExternalAcceptanceReceipt =
+  millennium-external-acceptance-receipt
+    "chboishabba/dashi_lean4"
+    "#53"
+    "agent/millennium-submission-maxcut-restacked-20261007"
+    "e34477885ad64cb569a17e1a663092cd3fd783d3"
+    "lean-dojo/LeanMillenniumPrizeProblems"
+    "603053dc267cf3efe422f438eb78098c0ececd6f"
+    "vendor/LeanMillenniumPrizeProblems"
+    "Millennium.ClayRiemannHypothesis"
+    "MillenniumNavierStokes.FeffermanA|B|C|D"
+    "MillenniumBirchSwinnertonDyer.ClayBirchSwinnertonDyer"
+    "MillenniumHodge.ClayHodge"
+    "MillenniumYangMills.ClayYangMills"
+    "MillenniumExternal/ExactTargetSurface.lean"
+    "ExternalClayNS/LeanDojoExactTerminal.lean"
+    "Synthesis/MillenniumBSDProjectiveRankWeld.lean"
+    "Welds/YMClayAssembly.lean"
+    true
+    true
+    false
+    false
+    false
+    false
+
 millenniumExternalDeclarationsPinned :
   exactExternalDeclarationsPinned currentMillenniumExternalAcceptanceReceipt ≡ true
 millenniumExternalDeclarationsPinned = refl

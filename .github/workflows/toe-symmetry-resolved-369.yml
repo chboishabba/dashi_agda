@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'DASHI/Core/SymmetryResolvedFibreExact.agda'
+      - 'DASHI/Core/SituatedFibreDynamicsEverything.agda'
+      - 'DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda'
       - 'DASHI/Physics/Closure/TOESymmetryResolved369BridgeExact.agda'
       - 'DASHI/Physics/Closure/NSClayFacingBPureAnalysisFrontier20261005Exact.agda'
       - 'DASHI/Physics/Closure/NSTriadKNPhysicalCriticalTouchingDefectR44020261007Exact.agda'
@@ -49,6 +51,8 @@ on:
       - 'DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda'
       - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda'
+      - 'DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda'
+      - 'DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda'
       - 'DASHI/Unified/**'
       - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
@@ -73,6 +77,8 @@ on:
   push:
     paths:
       - 'DASHI/Core/SymmetryResolvedFibreExact.agda'
+      - 'DASHI/Core/SituatedFibreDynamicsEverything.agda'
+      - 'DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda'
       - 'DASHI/Physics/Closure/TOESymmetryResolved369BridgeExact.agda'
       - 'DASHI/Physics/Closure/NSClayFacingBPureAnalysisFrontier20261005Exact.agda'
       - 'DASHI/Physics/Closure/NSTriadKNPhysicalCriticalTouchingDefectR44020261007Exact.agda'
@@ -97,6 +103,8 @@ on:
       - 'DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda'
       - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda'
+      - 'DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda'
+      - 'DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda'
       - 'DASHI/Unified/BalabanRGTOERegression.agda'
       - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalSelectedBSourceRound435Exact.agda'
@@ -216,6 +224,16 @@ jobs:
           dashi-repo discover 'Yang Mills Goal1 TOE variable domain Peter Weyl compactness stress non-promotion' --root . --limit 40
           dashi-repo lineage --prefix DASHI.Physics.YangMills.YangMillsClayGoal1 --root .
           dashi-repo lineage --prefix DASHI.Physics.YangMills.BalabanCMP116 --root .
+          dashi-repo diagnose DASHI/Core/SituatedFibreDynamicsEverything.agda --root .
+          dashi-repo diagnose DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda --root .
+          dashi-repo related oneStepMarkovLumping --root . --limit 30
+          dashi-repo related allFiniteHorizonsRemainCoarseFactored --root . --limit 30
+          dashi-repo related canonicalSituatedFibreTOEZKPFrame --root . --limit 30
+          dashi-repo related refinementDepthPreservesCoarseStage --root . --limit 30
+          dashi-repo related canonicalTypedBranchTrapBarrier --root . --limit 30
+          dashi-repo related canonicalEqualLocalMassDifferentOptionCone --root . --limit 30
+          dashi-repo discover 'coarse fine finite refinement typed branching reachability trajectory residue history future option cone stage barrier' --root . --limit 50
+          dashi-repo lineage --prefix DASHI.Core.SituatedFibre --root .
           dashi-repo diagnose DASHI/EverythingTOESymmetryResolved369.agda --root .
           dashi-repo diagnose DASHI/Unifier.agda --root .
           dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEExact.agda --root .
@@ -241,6 +259,8 @@ jobs:
           dashi-repo discover 'Ibrahim Pareto snowball Monster 3B historical discriminator non-promotion' --root . --limit 40
           dashi-repo lineage --prefix DASHI.Wikimedia.IbrahimMonster3B --root .
           dashi-repo diagnose DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda --root .
+          dashi-repo diagnose DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda --root .
+          dashi-repo diagnose DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda --root .
           dashi-repo diagnose DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda --root .
           dashi-repo related currentMillenniumExternalAcceptanceReceipt --root . --limit 30
           dashi-repo related leanMillenniumHodgePrizePromotionImpossible --root . --limit 30
@@ -271,9 +291,18 @@ jobs:
           dashi-repo related round555CriticalPathCompilerLevel --root . --limit 20
           dashi-repo related balabanC4DensityAnchoredStressLaneLevel --root . --limit 20
           dashi-repo related r129ExportsLiteralSchwingerMembership --root . --limit 20
+          dashi-repo related balabanC4DensityAnchoredStressLaneLevel --root . --limit 20
+          dashi-repo related r129ExportsLiteralSchwingerMembership --root . --limit 20
+          dashi-repo related ktbDependentRecoverableProjection --root . --limit 20
+          dashi-repo related ktbDependentCodeSeparating --root . --limit 20
+          dashi-repo discover 'Arabic root pattern undiacritized surface dependent residual exact reopening non-promotion' --root .
+          dashi-repo lineage --prefix DASHI.Culture.ArabicRootPattern --root .
+          dashi-repo diagnose DASHI/Culture/ArabicRootPatternMorphologyProcessingBoundaryExact.agda --root .
           dashi-repo related balabanStressHilbertBoundCompilerLevel --root . --limit 20
           dashi-repo related balabanGeneratedActionStressScaleCompilerLevel --root . --limit 20
           dashi-repo related balabanPublishedRGPhysicalSameObjectLevel --root . --limit 20
+          dashi-repo related balabanSummableRGIncrementCauchyCompilerLevel --root . --limit 20
+          dashi-repo related balabanPhysicalSameFamilyNormalizedCharacteristicIncrementLevel --root . --limit 20
           dashi-repo related balabanContinuumRouteMassGapPromotionStillOpen --root . --limit 20
           dashi-repo related balabanScaleDensityFiniteMeasureWeldLevel --root . --limit 20
           dashi-repo related balabanRegularELocalizationCarrierLevel --root . --limit 20
@@ -286,6 +315,7 @@ jobs:
           dashi-repo related toeFleetUnformalisedFormalGaps --root . --limit 20
           dashi-repo related toeFleetDischargedCoreKnowledgeFibres --root . --limit 20
           dashi-repo discover 'Balaban continuum limit depth continuum promotion impossible fleet 584 44 58 formal gaps' --root . --limit 40
+          dashi-repo discover 'Balaban scale density regular-E localization Casimir stress Cauchy telescope Schwinger same-family summable increment dyadic RG continuum non-promotion' --root .
           dashi-repo lineage --prefix DASHI.Physics.YangMills.Balaban --root .
           dashi-repo related canonicalEarthEmbeddingTOEReceipt --root . --limit 20
           dashi-repo related learnedCoordinateDoesNotCreatePhysicalIdentity --root . --limit 20
@@ -553,11 +583,15 @@ jobs:
           sources=(
             DASHI/Unified/Fleet58ManifestAcquisitionExact.agda
             DASHI/Core/SymmetryResolvedFibreExact.agda
+            DASHI/Core/SituatedFibreDynamicsEverything.agda
+            DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda
             DASHI/Physics/Closure/TOESymmetryResolved369BridgeExact.agda
             DASHI/Unified/BalabanRGTOERegression.agda
             DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda
             DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda
             DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda
+            DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda
+            DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Unified/NavierStokesClayFrontierTOEConvergenceExact.agda
@@ -694,6 +728,8 @@ jobs:
             DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
             DASHI/Unified/SensibLawGovernanceTOEExact.agda
             DASHI/Unified/SensibLawGovernanceTOEValidation.agda
+            DASHI/Core/SituatedFibreDynamicsEverything.agda
+            DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda
             DASHI/Unified/BalabanRGTOERegression.agda
             DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
