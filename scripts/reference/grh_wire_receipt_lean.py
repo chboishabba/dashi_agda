@@ -116,8 +116,19 @@ def node(n): return '⟨'+str(n[0])+', '+seq(map(tri,n[1]))+'⟩'
 def graph(g): return seq(map(node,g))
 
 
-def emit(raw, scope):
+def histogram_bins(cells, q):
+    need(type(q) is int and 1<=q<=4096,'histogram modulus')
+    bins=[0]*q
+    for _,(kind,n,_) in cells:
+        if kind==1: bins[n%q]+=1
+    return bins
+
+
+def emit(raw, scope, histogram=None):
     root, cells, count = decode(raw,scope)
+    if histogram is not None:
+        need(scope[:2]==(1,0),'histogram requires exhausted modulus-one scope')
+        bins=histogram_bins(cells,histogram)
     out = ['import GRHWireTraceExact','namespace Dashi.WireReceipt',
            'open Dashi.GRHWireTraceExact Dashi.GRHJournalEuclideanExact Dashi.GRHDirichletWeightedPrimeExact',
            'set_option maxRecDepth 100000','set_option maxHeartbeats 8000000',
@@ -177,7 +188,16 @@ def emit(raw, scope):
             f'theorem byte_count : decodeWire sc raw=some packet ∧ GraphProof [] packet.rootGraph ∧ publicCount {scope[0]} {scope[1]} {scope[3]}-publicCount {scope[0]} {scope[1]} {scope[2]}={count} := by',
             f'  have h := byte_exhausted_count sc raw packet {cur} decoded (by decide) {graphs[root]}_ok trace{len(cells)} (by decide) (by decide)',
             f'  have hc : hits (bits packet.cells)={count} := by decide',
-            '  exact ⟨h.1,h.2.1,h.2.2.trans hc⟩', '#print axioms byte_count', 'end Dashi.WireReceipt','']
+            '  exact ⟨h.1,h.2.1,h.2.2.trans hc⟩', '#print axioms byte_count']
+    if histogram is not None:
+        Q=histogram
+        out += [f'private def histogramBins : List Nat := {seq(map(str,bins))}',
+                f'theorem byte_histogram : decodeWire sc raw=some packet ∧ GraphProof [] packet.rootGraph ∧ ∀ a : Fin {Q}, publicCount {Q} a.val {scope[3]}-publicCount {Q} a.val {scope[2]}=(histogramBins[a.val]?).getD 0 := by',
+                f'  have h := byte_exhausted_histogram sc raw packet {cur} {Q} decoded (by decide) {graphs[root]}_ok trace{len(cells)} (by decide) (by decide)',
+                f'  have hb : ∀ a : Fin {Q}, wireBin {Q} a.val packet.cells=(histogramBins[a.val]?).getD 0 := by decide',
+                '  exact ⟨h.1,h.2.1,fun a => (h.2.2 a).trans (hb a)⟩',
+                '#print axioms byte_histogram']
+    out += ['end Dashi.WireReceipt','']
     return '\n'.join(out)
 
 
@@ -185,9 +205,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('input',type=Path);p.add_argument('output',type=Path)
     for k in ('q','a','lo','hi'):p.add_argument('--'+k,type=int,required=True)
+    p.add_argument('--histogram',type=int)
     args=p.parse_args()
     with args.input.open('rb') as f: raw=f.read(MAX_BYTES+1)
-    source=emit(raw,(args.q,args.a,args.lo,args.hi))
+    source=emit(raw,(args.q,args.a,args.lo,args.hi),args.histogram)
     with args.output.open('x',encoding='utf-8') as f:f.write(source)
     print('SOURCE ONLY: literal byte/count theorem candidate')
 

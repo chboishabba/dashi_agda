@@ -23,7 +23,7 @@ PINS = {
 PRIMECERT = '916ee9c35a57af128d5089a69172415051e700ca'
 WIRE_TERMINAL = 'GRHWireTraceExact'
 WIRE_EXPECTED = {'Dashi.GRHWireTraceExact.'+n for n in
-    ('factorPrimitive','factorProduct_primitive','multiPocklington','squareChain','strongReject','nodePrime','graphPrime','cellSound','wireTrace_frame','byte_exhausted_count')}
+    ('factorPrimitive','factorProduct_primitive','multiPocklington','squareChain','strongReject','nodePrime','graphPrime','cellSound','wireTrace_frame','byte_exhausted_count','wireBin_snoc','binBit_sound','binPrefix_cell','wireTrace_bin_prefix','wireTrace_bin_exact','byte_exhausted_histogram','byte_histogram_character')}
 MATHLIB = '56a005855ea17e0b0958f73ec801ae140b0a1679'
 VERSION = 'leanprover/lean4:v4.35.0'
 TERMINAL = 'GRHEPAlpogeUnconditionalExact'
@@ -157,7 +157,7 @@ def self_test():
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
     assert len(EXPECTED) == 60 and len(audit(good)) == len(EXPECTED)
     wire_good='\n'.join(f"'{n}' does not depend on any axioms" for n in sorted(WIRE_EXPECTED))
-    assert len(WIRE_EXPECTED)==10 and len(audit(wire_good,WIRE_EXPECTED))==10
+    assert len(WIRE_EXPECTED)==17 and len(audit(wire_good,WIRE_EXPECTED))==10
     try: audit(wire_good.replace('does not depend on any axioms','depends on axioms: [sorryAx]',1),WIRE_EXPECTED)
     except ValueError: pass
     else: raise AssertionError('accepted bad wire audit')
@@ -202,6 +202,7 @@ def main():
     p.add_argument('--wire',type=Path,help='optional exhausted original DPR1/DPJ1 bytes')
     for field in ('q','a','lo','hi'):
         p.add_argument('--wire-'+field,type=int)
+    p.add_argument('--wire-histogram',type=int,help='also prove every bin of an exhausted modulus-one wire interval')
     p.add_argument('--wire-only',action='store_true',help='build literal wire/count route without adopted GRH terminal')
     p.add_argument('--receipt',type=Path,help='optional scheduler JSON receipt')
     for field in ('q','a','lo','hi'):
@@ -224,6 +225,8 @@ def main():
     require((args.wire is None and args.primecert is None and all(v is None for v in wire_query)) or
             (args.wire is not None and args.primecert is not None and all(v is not None for v in wire_query)),
             'wire, PrimeCert checkout and four canonical scope fields must be supplied together')
+    require(args.wire_histogram is None or (args.wire is not None and wire_query[:2]==[1,0] and 1<=args.wire_histogram<=4096),
+            'wire histogram requires modulus-one wire scope and modulus 1..4096')
     require(not args.wire_only or (args.wire is not None and args.receipt is None),
             'wire-only requires wire and excludes analytic receipt')
     if args.build:
@@ -305,10 +308,11 @@ def main():
              str(snapshot),str(wire_source)]
         for field,value in zip(('q','a','lo','hi'),wire_query):
             cmd+=['--'+field,str(value)]
+        if args.wire_histogram is not None: cmd+=['--histogram',str(args.wire_histogram)]
         with (out/'wire-generation.log').open('w') as log:
             subprocess.run(cmd,cwd=ep,stdout=log,stderr=subprocess.STDOUT,
                            check=True,timeout=args.timeout)
-        wire_record={'query':wire_query,'input_sha256':hashlib.sha256(raw).hexdigest(),
+        wire_record={'query':wire_query,'histogram_modulus':args.wire_histogram,'input_sha256':hashlib.sha256(raw).hexdigest(),
                      'source_sha256':hashlib.sha256(wire_source.read_bytes()).hexdigest()}
         (out/'wire-source.json').write_text(json.dumps(wire_record,indent=2)+'\n')
     if not args.build: return
@@ -351,7 +355,9 @@ def main():
                 'generated wire source changed')
         run(local+['lean','--root='+str(out),'-o',str(build/'WireReceipt.olean'),str(wire_source)],
             'wire-kernel')
-        wire_record['axioms']=audit((out/'wire-kernel.log').read_text(),{'Dashi.WireReceipt.byte_count'})
+        concrete={'Dashi.WireReceipt.byte_count'}
+        if args.wire_histogram is not None: concrete.add('Dashi.WireReceipt.byte_histogram')
+        wire_record['axioms']=audit((out/'wire-kernel.log').read_text(),concrete)
         run(local+['leanchecker','--fresh','--verbose','WireReceipt'],'wire-fresh-replay')
         require('replaying WireReceipt with --fresh' in (out/'wire-fresh-replay.log').read_text(),
                 'missing concrete wire fresh replay marker')

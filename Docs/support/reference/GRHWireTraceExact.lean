@@ -388,6 +388,119 @@ theorem byte_exhausted_count (sc : Scope) (raw : Bytes) (packet : Packet) (cur :
       publicCount sc.q sc.a sc.hi-publicCount sc.q sc.a sc.lo=hits (bits packet.cells) :=
   ⟨hd,hg,frameTrace_exhausted hq (wireTrace_frame ht) hc he⟩
 
+-- An unrestricted wire trace determines every residue bin, including
+-- nonunits. No extra primality search or per-residue proof input.
+open Dashi.GRHJournalReceiptExact
+
+def binBit (q a : Nat) (c : Cell) : Bool :=
+  bit c && decide (c.decision.candidate%q=a%q)
+
+def wireBin (q a : Nat) (cs : List Cell) : Nat :=
+  hits (cs.map (binBit q a))
+
+theorem wireBin_snoc (q a : Nat) (cs : List Cell) (c : Cell) :
+    wireBin q a (cs++[c])=wireBin q a cs+(if binBit q a c then 1 else 0) := by
+  simp only [wireBin,List.map_append,List.map_cons,List.map_nil,hits_snoc]
+
+theorem binBit_sound (q a : Nat) {c : Cell} (hc : CellProof c) :
+    binBit q a c=true ↔
+      c.decision.candidate.Prime ∧ c.decision.candidate%q=a%q := by
+  simp [binBit,cellSound hc]
+
+-- Reuse the original sparse Prefix constructor. A prime in a different
+-- residue is a miss for this consumer, not a claim of compositeness.
+theorem binPrefix_cell {q a lo cur k : Nat} {c : Cell}
+    (hp : Prefix q a lo cur k) (hc : CellProof c)
+    (hpos : 0<c.decision.candidate)
+    (hle : cur≤c.decision.candidate-1)
+    (hg : NoHit q a cur (c.decision.candidate-1)) :
+    Prefix q a lo c.decision.candidate (k+if binBit q a c then 1 else 0) := by
+  have hn : c.decision.candidate-1+1=c.decision.candidate := by omega
+  have hs := binBit_sound q a hc
+  by_cases hb : binBit q a c=true
+  · have h := hs.mp hb
+    have H := Prefix.hit (n:=c.decision.candidate-1) hp hle hg
+      (by simpa only [hn] using h.1) (by simpa only [hn] using h.2)
+    simpa only [hb,if_true,hn] using H
+  · have hfalse : binBit q a c=false := by
+      cases h : binBit q a c <;> simp_all
+    have H := Prefix.miss (n:=c.decision.candidate-1) hp hle hg
+      (fun h => hb (hs.mpr (by simpa only [hn] using h)))
+    simpa only [hfalse,Bool.false_eq_true,if_false,add_zero,hn] using H
+
+theorem wireTrace_bin_prefix {sc : Scope} {cs : List Cell} {cur : Nat}
+    (hq : sc.q=1) (ht : WireTrace sc cs cur) (q a : Nat) :
+    Prefix q a sc.lo cur (wireBin q a cs) := by
+  induction ht with
+  | empty => exact Prefix.empty
+  | first c he hc =>
+    have hn : c.decision.candidate=start sc.lo := by
+      rw [he,hq]
+      simp [Dashi.GRHJournalEuclideanExact.first,offset]
+    have hpos : 0<c.decision.candidate := by rw [hn]; unfold start; omega
+    have hle : sc.lo≤c.decision.candidate-1 := by rw [hn]; unfold start; omega
+    have hg : NoHit q a sc.lo (c.decision.candidate-1) := by
+      rintro ⟨p,hp1,hp2,hp3,_⟩
+      rw [hn] at hp2
+      have h := hp3.two_le
+      unfold start at hp2
+      omega
+    have H := binPrefix_cell (Prefix.empty (q:=q) (a:=a) (lo:=sc.lo)) hc hpos hle hg
+    simpa [wireBin,hits] using H
+  | @step cs cur c hne htr he hc ih =>
+    have hn : c.decision.candidate=cur+1 := by simpa [hq] using he
+    have hg : NoHit q a cur (c.decision.candidate-1) := by
+      rintro ⟨p,hp1,hp2,_,_⟩
+      omega
+    rw [wireBin_snoc]
+    exact binPrefix_cell ih hc (by omega) (by omega) hg
+
+theorem wireTrace_bin_exact {sc : Scope} {cs : List Cell} {cur : Nat}
+    (hq : sc.q=1) (ht : WireTrace sc cs cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits cs))
+    (q a : Nat) :
+    publicCount q a sc.hi-publicCount q a sc.lo=wireBin q a cs := by
+  have hp := wireTrace_bin_prefix hq ht q a
+  apply exhausted_exact hp hc
+  by_cases hn : cs=[]
+  · subst cs
+    have hcur : cur=sc.lo := by cases ht; rfl
+    have hend : sc.hi<start sc.lo := by
+      simpa [nextAddress,bits,hq,Dashi.GRHJournalEuclideanExact.first,offset] using he
+    rintro ⟨p,hp1,hp2,hp3,_⟩
+    have h := hp3.two_le
+    unfold start at hend
+    omega
+  · have hb : bits cs≠[] := by
+      cases cs <;> simp_all [bits]
+    have H := frameTrace_next (wireTrace_frame ht) hb
+    rw [hq] at H he
+    rintro ⟨p,hp1,hp2,_,_⟩
+    omega
+
+-- Concrete byte equality and all exact bins, on the same carrier used by
+-- the Rust Histogram. The theorem takes the actual proved wire trace;
+-- no assertion that the external Rust decoder itself is verified.
+theorem byte_exhausted_histogram (sc : Scope) (raw : Bytes) (packet : Packet)
+    (cur Q : Nat) (hd : decodeWire sc raw=some packet) (hq : sc.q=1)
+    (hg : GraphProof [] packet.rootGraph) (ht : WireTrace sc packet.cells cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits packet.cells)) :
+    decodeWire sc raw=some packet ∧ GraphProof [] packet.rootGraph ∧
+      ∀ a : Fin Q, publicCount Q a.val sc.hi-publicCount Q a.val sc.lo=
+        wireBin Q a.val packet.cells :=
+  ⟨hd,hg,fun a => wireTrace_bin_exact hq ht hc he Q a.val⟩
+
+theorem byte_histogram_character (sc : Scope) (raw : Bytes) (packet : Packet)
+    (cur Q : Nat) {R : Type*} [Semiring R] (weight : Fin Q → R)
+    (hd : decodeWire sc raw=some packet) (hq : sc.q=1)
+    (hg : GraphProof [] packet.rootGraph) (ht : WireTrace sc packet.cells cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits packet.cells)) :
+    fixedMode weight (fun a => publicCount Q a.val sc.hi-publicCount Q a.val sc.lo)=
+      fixedMode weight (fun a => wireBin Q a.val packet.cells) := by
+  apply congrArg (fixedMode weight)
+  funext a
+  exact (byte_exhausted_histogram sc raw packet cur Q hd hq hg ht hc he).2.2 a
+
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
@@ -398,5 +511,12 @@ theorem byte_exhausted_count (sc : Scope) (raw : Bytes) (packet : Packet) (cur :
 #print axioms cellSound
 #print axioms wireTrace_frame
 #print axioms byte_exhausted_count
+#print axioms wireBin_snoc
+#print axioms binBit_sound
+#print axioms binPrefix_cell
+#print axioms wireTrace_bin_prefix
+#print axioms wireTrace_bin_exact
+#print axioms byte_exhausted_histogram
+#print axioms byte_histogram_character
 
 end Dashi.GRHWireTraceExact
