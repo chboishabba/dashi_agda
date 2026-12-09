@@ -805,3 +805,18 @@ is also valid on the parent; closedSplit establishes the finite
 integer axis cover. Native midpoint, signed coordinate correspondence,
 sound classifier production, persistent revision-local admission tree,
 physical geometry edit and kernel acceptance are separate gates.
+
+
+## Compressed geometric words and secondary-source solves — 2026-12-09
+
+Native dade3c34 discovers a finite parallel-mirror corridor word without
+enumerating reflections, with rational endpoint, parity, squared
+length and affine aperture support. b3240b58 transports one homogeneous
+path phase and solves a restricted passive two-patch secondary-source
+state and its signed residual on edit. Original coherent owner gains
+CompressedMirrorAffine, DirectReturnNumerators and RepeatedFibreExact.
+These are exact ring and finite composition identities, not the full
+Euclidean quotient/aperture proof, complex interval enclosure proof
+or infinite norm convergence. Preserve the original dielectric,
+coherent and regional owners. Kernel acceptance, general geometry and
+physical phase/frame/energy normalization remain separate.

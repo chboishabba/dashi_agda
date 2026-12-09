@@ -903,3 +903,71 @@ module CoherentReturnExact where
       (trans (cong (waveAdd b)
                 (sym (preservesAdd f (partial f n b) (term f (suc n) b))))
              (cong (λ x → waveAdd b (run f x)) (nextReturn f n b)))
+
+
+-- Closed mirror corridor: every pair of opposite-wall reflections is a
+-- translation by two widths in unfolded coordinates. The two parity
+-- formulas below are the exact affine algebra, before Euclidean quotient,
+-- aperture coverage and integer-machine correspondence.
+module CompressedMirrorAffine where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  reflect : ℚ → ℚ → ℚ
+  reflect wall x = wall +q wall - x
+
+  pairTranslation : ∀ (lo hi x : ℚ) →
+    reflect hi (reflect lo x) ≡ x +q ((hi - lo) +q (hi - lo))
+  pairTranslation lo hi x = solve-∀
+
+  foldEven : ∀ (lo h n r : ℚ) →
+    (lo +q (n *q (h +q h) +q r)) - n *q (h +q h) ≡ lo +q r
+  foldEven lo h n r = solve-∀
+
+  foldOdd : ∀ (lo h n r : ℚ) →
+    reflect (lo +q h)
+      ((lo +q (n *q (h +q h) +q r)) - n *q (h +q h)) ≡
+      lo +q (h +q h - r)
+  foldOdd lo h n r = solve-∀
+
+-- Exact numerator identities of the direct two-component solver.
+-- The rational scalar components establish the ring seam, not the
+-- machine enclosure or complex determinant exclusion theorem.
+module DirectReturnNumerators where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  first : ∀ (a d m n x y : ℚ) →
+    a *q (d *q x +q m *q y) - m *q (n *q x +q a *q y) ≡
+      (a *q d - m *q n) *q x
+  first a d m n x y = solve-∀
+
+  second : ∀ (a d m n x y : ℚ) →
+    d *q (n *q x +q a *q y) - n *q (d *q x +q m *q y) ≡
+      (a *q d - m *q n) *q y
+  second a d m n x y = solve-∀
+
+  -- One coordinate of the new fixed-point residual after a source
+  -- and operator edit. Old approximation residual is NOT dropped.
+  editedResidual : ∀ (e de t dt x dx : ℚ) →
+    ((e +q de) +q (t +q dt) *q (x +q dx)) - (x +q dx) ≡
+      ((e +q t *q x) - x) +q (de +q dt *q x) +q
+      ((t +q dt) *q dx - dx)
+  editedResidual e de t dt x dx = solve-∀
+
+-- Composition and repeated block transport reuse the original Linear
+-- owner. The binary native schedule is a lowering of this exact
+-- iteration, not an assertion of interval-associative rounding.
+module RepeatedFibreExact where
+  open import Agda.Builtin.Nat using (Nat; zero; suc) renaming (_+_ to _+n_)
+
+  iterate : Linear → Nat → DiscreteWave → DiscreteWave
+  iterate f zero x = x
+  iterate f (suc n) x = run f (iterate f n x)
+
+  concatenate : ∀ f m n x →
+    iterate f (m +n n) x ≡ iterate f m (iterate f n x)
+  concatenate f zero n x = refl
+  concatenate f (suc m) n x = cong (run f) (concatenate f m n x)
