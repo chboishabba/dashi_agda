@@ -5,9 +5,10 @@ module DASHI.Mathematics.CrossPollination.PleccativeLiteralSquare24Exact where
 -- each square to ONE of its two incident cubic facets, three per facet.
 -- This is an explicit equivariant chart, not an isometry of raw F3^3.
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat; _+_)
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
-open import Data.Product using (_×_; _,_)
+open import Data.Product using (Σ; _×_; _,_)
 import DASHI.Cognition.PNF.X369BinaryOuterT27HyperfabricExact as B
 import DASHI.Foundations.Base369FaceSheetPunctureIncidenceIdentityExact as A
 import DASHI.Foundations.SSPTritCarrier as S
@@ -210,3 +211,122 @@ squareIncident N.negativeFirstAxis S.sspNegOne = refl
 -- Decoder is partial precisely because not every face of the full
 -- cubical atlas is a square. The original 27 full state and common
 -- axis remain in P.FullChart; only the active 24 have square ports.
+
+fixedCount : B.FaceAxis → Nat
+fixedCount B.free = 0
+fixedCount (B.fixed b) = 1
+
+squareCount : B.Face4 → Nat
+squareCount (B.face4 a b c d) =
+  fixedCount a + fixedCount b + fixedCount c + fixedCount d
+
+isLiteralSquare : ∀ x → squareCount (toSquare x) ≡ 2
+isLiteralSquare (N.positiveFirstAxis , S.sspZero) = refl
+isLiteralSquare (N.negativeFirstAxis , S.sspZero) = refl
+isLiteralSquare (N.positiveSecondAxis , S.sspZero) = refl
+isLiteralSquare (N.positiveEqualDiagonal , S.sspZero) = refl
+isLiteralSquare (N.negativeOppositeDiagonal , S.sspZero) = refl
+isLiteralSquare (N.negativeSecondAxis , S.sspZero) = refl
+isLiteralSquare (N.positiveOppositeDiagonal , S.sspZero) = refl
+isLiteralSquare (N.negativeEqualDiagonal , S.sspZero) = refl
+isLiteralSquare (N.negativeEqualDiagonal , S.sspPosOne) = refl
+isLiteralSquare (N.negativeSecondAxis , S.sspPosOne) = refl
+isLiteralSquare (N.positiveOppositeDiagonal , S.sspPosOne) = refl
+isLiteralSquare (N.negativeFirstAxis , S.sspPosOne) = refl
+isLiteralSquare (N.positiveFirstAxis , S.sspPosOne) = refl
+isLiteralSquare (N.negativeOppositeDiagonal , S.sspPosOne) = refl
+isLiteralSquare (N.positiveSecondAxis , S.sspPosOne) = refl
+isLiteralSquare (N.positiveEqualDiagonal , S.sspPosOne) = refl
+isLiteralSquare (N.positiveEqualDiagonal , S.sspNegOne) = refl
+isLiteralSquare (N.negativeOppositeDiagonal , S.sspNegOne) = refl
+isLiteralSquare (N.positiveSecondAxis , S.sspNegOne) = refl
+isLiteralSquare (N.positiveOppositeDiagonal , S.sspNegOne) = refl
+isLiteralSquare (N.negativeEqualDiagonal , S.sspNegOne) = refl
+isLiteralSquare (N.negativeSecondAxis , S.sspNegOne) = refl
+isLiteralSquare (N.positiveFirstAxis , S.sspNegOne) = refl
+isLiteralSquare (N.negativeFirstAxis , S.sspNegOne) = refl
+
+-- All 81 original Face4 codes, including the 57 nonsquares.
+-- Exhaustiveness is with respect to the actual fixed/free geometry.
+squareComplete : ∀ f → squareCount f ≡ 2 → Σ Active (λ x → toSquare x ≡ f)
+squareComplete (B.face4 B.free B.free B.free B.free) ()
+squareComplete (B.face4 B.free B.free B.free (B.fixed false)) ()
+squareComplete (B.face4 B.free B.free B.free (B.fixed true)) ()
+squareComplete (B.face4 B.free B.free (B.fixed false) B.free) ()
+squareComplete (B.face4 B.free B.free (B.fixed false) (B.fixed false)) eq = (N.negativeEqualDiagonal , S.sspZero) , refl
+squareComplete (B.face4 B.free B.free (B.fixed false) (B.fixed true)) eq = (N.positiveOppositeDiagonal , S.sspPosOne) , refl
+squareComplete (B.face4 B.free B.free (B.fixed true) B.free) ()
+squareComplete (B.face4 B.free B.free (B.fixed true) (B.fixed false)) eq = (N.negativeOppositeDiagonal , S.sspNegOne) , refl
+squareComplete (B.face4 B.free B.free (B.fixed true) (B.fixed true)) eq = (N.positiveEqualDiagonal , S.sspZero) , refl
+squareComplete (B.face4 B.free (B.fixed false) B.free B.free) ()
+squareComplete (B.face4 B.free (B.fixed false) B.free (B.fixed false)) eq = (N.negativeOppositeDiagonal , S.sspPosOne) , refl
+squareComplete (B.face4 B.free (B.fixed false) B.free (B.fixed true)) eq = (N.negativeSecondAxis , S.sspPosOne) , refl
+squareComplete (B.face4 B.free (B.fixed false) (B.fixed false) B.free) eq = (N.negativeSecondAxis , S.sspNegOne) , refl
+squareComplete (B.face4 B.free (B.fixed false) (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 B.free (B.fixed false) (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 B.free (B.fixed false) (B.fixed true) B.free) eq = (N.negativeSecondAxis , S.sspZero) , refl
+squareComplete (B.face4 B.free (B.fixed false) (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 B.free (B.fixed false) (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 B.free (B.fixed true) B.free B.free) ()
+squareComplete (B.face4 B.free (B.fixed true) B.free (B.fixed false)) eq = (N.positiveSecondAxis , S.sspNegOne) , refl
+squareComplete (B.face4 B.free (B.fixed true) B.free (B.fixed true)) eq = (N.positiveOppositeDiagonal , S.sspNegOne) , refl
+squareComplete (B.face4 B.free (B.fixed true) (B.fixed false) B.free) eq = (N.positiveSecondAxis , S.sspZero) , refl
+squareComplete (B.face4 B.free (B.fixed true) (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 B.free (B.fixed true) (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 B.free (B.fixed true) (B.fixed true) B.free) eq = (N.positiveSecondAxis , S.sspPosOne) , refl
+squareComplete (B.face4 B.free (B.fixed true) (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 B.free (B.fixed true) (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) B.free B.free B.free) ()
+squareComplete (B.face4 (B.fixed false) B.free B.free (B.fixed false)) eq = (N.negativeOppositeDiagonal , S.sspZero) , refl
+squareComplete (B.face4 (B.fixed false) B.free B.free (B.fixed true)) eq = (N.negativeFirstAxis , S.sspPosOne) , refl
+squareComplete (B.face4 (B.fixed false) B.free (B.fixed false) B.free) eq = (N.negativeEqualDiagonal , S.sspNegOne) , refl
+squareComplete (B.face4 (B.fixed false) B.free (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) B.free (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) B.free (B.fixed true) B.free) eq = (N.positiveEqualDiagonal , S.sspNegOne) , refl
+squareComplete (B.face4 (B.fixed false) B.free (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) B.free (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) B.free B.free) eq = (N.negativeFirstAxis , S.sspZero) , refl
+squareComplete (B.face4 (B.fixed false) (B.fixed false) B.free (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) B.free (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) (B.fixed false) B.free) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) (B.fixed true) B.free) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed false) (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) B.free B.free) eq = (N.negativeFirstAxis , S.sspNegOne) , refl
+squareComplete (B.face4 (B.fixed false) (B.fixed true) B.free (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) B.free (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) (B.fixed false) B.free) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) (B.fixed true) B.free) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed false) (B.fixed true) (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) B.free B.free B.free) ()
+squareComplete (B.face4 (B.fixed true) B.free B.free (B.fixed false)) eq = (N.positiveFirstAxis , S.sspNegOne) , refl
+squareComplete (B.face4 (B.fixed true) B.free B.free (B.fixed true)) eq = (N.positiveOppositeDiagonal , S.sspZero) , refl
+squareComplete (B.face4 (B.fixed true) B.free (B.fixed false) B.free) eq = (N.negativeEqualDiagonal , S.sspPosOne) , refl
+squareComplete (B.face4 (B.fixed true) B.free (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) B.free (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) B.free (B.fixed true) B.free) eq = (N.positiveEqualDiagonal , S.sspPosOne) , refl
+squareComplete (B.face4 (B.fixed true) B.free (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) B.free (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) B.free B.free) eq = (N.positiveFirstAxis , S.sspPosOne) , refl
+squareComplete (B.face4 (B.fixed true) (B.fixed false) B.free (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) B.free (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) (B.fixed false) B.free) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) (B.fixed true) B.free) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed false) (B.fixed true) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) B.free B.free) eq = (N.positiveFirstAxis , S.sspZero) , refl
+squareComplete (B.face4 (B.fixed true) (B.fixed true) B.free (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) B.free (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) (B.fixed false) B.free) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) (B.fixed false) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) (B.fixed false) (B.fixed true)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) (B.fixed true) B.free) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) (B.fixed true) (B.fixed false)) ()
+squareComplete (B.face4 (B.fixed true) (B.fixed true) (B.fixed true) (B.fixed true)) ()
