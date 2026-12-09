@@ -199,3 +199,8 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — unconditional EP composition candidate
 
 #1559 [db666e30](https://github.com/chboishabba/dashi_agda/commit/db666e30074bceaa5d70e9cfebbfed245b700a3e) and #1533 [add4ded6](https://github.com/chboishabba/dashi_agda/commit/add4ded6473cb426858627805695858ccb9dd237): adopt independently machine-verified compact RH/GRH and same-toolchain strict Schoenfeld; direct same-object EP1/EP3 and interval consumer candidates remove analytical hypotheses. Local graph/audit fixtures PASS; real graph and kernel acceptance blocked by missing Lean/Lake. Paper9 and controlling roadmap reconciled; independent spectral proof separate, no other terminal claim changed.
+
+
+## 9 December 2026 — reduced EP dependency cut and native enclosure proof source
+
+#1559 [a93f5b22](https://github.com/chboishabba/dashi_agda/commit/a93f5b220195b3ee677f7a7c9edcdae35d2b5860) shared principal owner, direct closed-height import, nine common package pins reconciled, actual native enclosure leaves and unconditional enclosed interval count source-written. Local synthetic audit and 206 arithmetic controls passed; actual kernel replay and concrete native proof instantiation remain. Paper9 and roadmap updated; no other terminal claim changed.
