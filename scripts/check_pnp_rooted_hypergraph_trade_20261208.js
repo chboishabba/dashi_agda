@@ -2353,6 +2353,18 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    if(gauge)R=R.reverse().map(row=>row.map(v=>n+1-v));
    check(liftRows(n,R),1n<<BigInt(k),"matroid-nested-"+k+"-"+gauge);
   }
+  // Both original column order and first-row sweep separate roles
+  // rather than blocks. Only the original source permutation changes.
+  for(let k of [8,16,32]){
+   let R=[],n=4*k+1;for(let j=0;j<5;j++)for(let i=0;i<k;i++){
+    let a=i+1,b=k+i+1,c=2*k+i+1,d=3*k+i+1;
+    R.push([[a,b],[b,c],[c,d],[d,a],[a,b,n]][j]);
+   }
+   const a=liftRows(n,R),count=1n<<BigInt(k),base=run(a,cfg,true),opt=run(a,{...cfg,coverF3MatroidDiscovery:300000},true);
+   if(base.status==="WITNESS")ck(BigInt(base.count)===count,"interleaved baseline count");
+   ck(opt.status==="WITNESS"&&BigInt(opt.count)===count&&opt.f3Algebraic?.globalCompleted&&opt.f3Algebraic?.matroidDiscovery?.status==="TREE","interleaved discovered count");
+   controls.push({name:"matroid-interleaved-"+k,count:String(count),base,opt});
+  }
   check(liftRows(4,[[1,2],[2,3],[3,4],[4,1]]),2n,"matroid-budget-refusal",1);
 
  }else if(search==='f3-global'){
