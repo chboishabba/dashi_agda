@@ -63,3 +63,19 @@ for cost in [(1,0),(0,1)]:
  drifts.append(-sum(pi[i]*cost[i]*(f[i]**2-1) for i in range(2)))
 ck(drifts[0]<0<drifts[1]);ck(sum(drifts)==0)
 print(f'{checks} total exact rational/symbolic assertions PASS')
+# The same residual on a periodic trace need not be orthogonal in time.
+h=s.Matrix([s.Rational(1,3),s.Rational(2,3),s.Rational(2,3)]);n=3
+K=h*h.T+s.Rational(1,2)*(s.eye(n)-h*h.T);w=s.diag(*h)*K*s.diag(*h)
+Q0=s.eye(n)-h*h.T
+positive_example=False
+for _ in range(12):
+ S=s.Matrix(n,n,lambda i,j:rng.randrange(-4,5));S=S+S.T
+ pi,P,u,R=split(w,S);J=K.multiply_elementwise(R)
+ ck(J*h==s.zeros(n,1));ck(J==J.T)
+ for L in [3,4,7]:
+  for d in range(1,L):
+   term=s.trace(J*K**(d-1)*J*K**(L-d-1));ck(term>=0)
+   ck(term==s.Rational(1,2)**(L-2)*s.trace(J*J))
+   positive_example=positive_example or term>0
+ck(positive_example)
+print(f'{checks} total exact rational/symbolic assertions PASS including periodic trace')
