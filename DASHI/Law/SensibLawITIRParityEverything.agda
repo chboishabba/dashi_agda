@@ -22,6 +22,15 @@ import DASHI.Cognition.PNF.SensibLawFriendlyjordiesCausalIdentificationMaxCutExa
 import DASHI.Cognition.PNF.SensibLawFriendlyjordiesReviewedWorldEvidenceExact as FriendlyjordiesReview
 import DASHI.Cognition.PNF.SensibLawFriendlyjordiesReviewedCausalIdentificationExact as FriendlyjordiesReviewedCausal
 import DASHI.Cognition.PNF.SensibLawFriendlyjordiesAttributionCausalMaxCutExact as FriendlyjordiesAttribution
+import DASHI.Cognition.PNF.SensibLawFriendlyjordiesSouthAustraliaGovernanceWeldExact as FriendlyjordiesGovernanceMaxCut
+import DASHI.Cognition.PNF.SensibLawFriendlyjordiesGovernanceMaxCutExact as FriendlyjordiesRootedMaxCut
+import DASHI.Cognition.PNF.SensibLawFriendlyjordiesWorldEvidenceExact as FriendlyjordiesWorldEvidence
+
+------------------------------------------------------------------------
+-- Terminal parity surface for the current housing / ITIR / SensibLaw tranche.
+-- Importing this module requires all boundaries to coexist with the existing
+-- Agda-first legal runtime; none replaces another owner.
+------------------------------------------------------------------------
 
 selectedLegalRuntimeContract : LegalRuntime.AgdaFirstLegalRuntimeContract
 selectedLegalRuntimeContract = LegalRuntime.canonicalAgdaFirstLegalRuntimeContract
@@ -123,3 +132,16 @@ selectedFriendlyjordiesAttributionCausalBoundary :
   FriendlyjordiesAttribution.FriendlyjordiesAttributionCausalBoundary
 selectedFriendlyjordiesAttributionCausalBoundary =
   FriendlyjordiesAttribution.canonicalFriendlyjordiesAttributionCausalBoundary
+  FriendlyjordiesGovernanceMaxCut.FriendlyjordiesSouthAustraliaGovernanceBoundary
+selectedFriendlyjordiesSouthAustraliaGovernanceBoundary =
+  FriendlyjordiesGovernanceMaxCut.canonicalFriendlyjordiesSouthAustraliaGovernanceBoundary
+
+selectedFriendlyjordiesRootedGovernanceMaxCutBoundary :
+  FriendlyjordiesRootedMaxCut.FriendlyjordiesGovernanceMaxCutBoundary
+selectedFriendlyjordiesRootedGovernanceMaxCutBoundary =
+  FriendlyjordiesRootedMaxCut.canonicalFriendlyjordiesGovernanceMaxCutBoundary
+
+selectedFriendlyjordiesWorldEvidenceBoundary :
+  FriendlyjordiesWorldEvidence.FriendlyjordiesWorldEvidenceBoundary
+selectedFriendlyjordiesWorldEvidenceBoundary =
+  FriendlyjordiesWorldEvidence.canonicalFriendlyjordiesWorldEvidenceBoundary
