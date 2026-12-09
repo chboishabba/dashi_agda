@@ -1377,6 +1377,8 @@ jobs:
             DASHI/Unifier.agda
             DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
             DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEValidation.agda
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda

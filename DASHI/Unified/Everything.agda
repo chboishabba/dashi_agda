@@ -502,6 +502,9 @@ import DASHI.Unified.GovernanceMaxCutParetoSnowballTOEConvergenceExact as Govern
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact
 import DASHI.Unified.GovernedLegalWorkflowComplianceTOEValidation
+import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact
+import DASHI.Unified.GovernedLegalWorkflowComplianceTOEValidation
+import DASHI.Physics.Foundations.CMP119CosmologyLatestParetoFrontierExact as CMP119Preferred
 import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
@@ -704,6 +707,32 @@ scaleEvidenceReviewDoesNotAuthorizeFromFrontier :
   SCALEReview.FrontierRouteMeansAuthorized → ⊥
 scaleEvidenceReviewDoesNotAuthorizeFromFrontier =
   SCALEReview.frontierRouteDoesNotGrantAuthorization
+
+unifiedGovernedLegalWorkflowComplianceZKPFrame :
+  ParetoSnowballTOE.TOEZKPFrame
+unifiedGovernedLegalWorkflowComplianceZKPFrame =
+  DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact.canonicalGovernedLegalWorkflowComplianceZKPFrame
+
+------------------------------------------------------------------------
+-- Current CMP119 preferred source frontier.
+-- Historical numbered overlays remain provenance only.
+-- The latest owner carries zero adapter debt and four physical/source packages.
+------------------------------------------------------------------------
+
+unifiedCMP119PreferredSourcePackageCount =
+  CMP119Preferred.remainingPreferredPackageCount
+
+unifiedCMP119PreferredAdapterDebt =
+  CMP119Preferred.remainingAdapterDebt
+
+unifiedCMP119PreferredWorkIsPhysicalSourcePackages =
+  CMP119Preferred.remainingWorkIsFourPhysicalSourcePackages
+
+unifiedCMP119NoSyntheticPhysicalIdentificationAdded =
+  CMP119Preferred.noSyntheticPhysicalIdentificationAdded
+
+unifiedCMP119RepresentationOnlySameObjectDebtRemains =
+  CMP119Preferred.representationOnlySameObjectDebtRemains
 
 canonicalUnifiedObjects : List Spine.UnifiedObjectInvariant
 canonicalUnifiedObjects =
