@@ -671,3 +671,40 @@ module SurfaceComparison where
     ... | a , b =
       (λ i → ≤-trans (ml a i) (lf (iterate F n x) i)) ,
       (λ i → ≤-trans (fu (iterate F n x) i) (mu b i))
+
+
+-- A selected physical row can tighten independently of every other
+-- row. The entire old state remains valid at the same scene revision.
+-- Explicit pointwise enclosure families retain the exact witness.
+module DeferredSurfaceRows where
+  open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+
+  Covers : ∀ {X : Set} → (X → Nat) → (X → Enclosed) → Set
+  Covers f b = ∀ x → value (b x) ≡ f x
+
+  localMeet : ∀ {X : Set} (f : X → Nat) (old probe : X → Enclosed) →
+    Covers f old → Covers f probe → X → Enclosed
+  localMeet f old probe ho hp x =
+    meetSame (old x) (probe x) (trans (ho x) (sym (hp x)))
+
+  -- Lower and upper endpoints of the selected meet remain inside
+  -- the old enclosure. Unselected sections need no new proof.
+  retained : ∀ {X : Set} (f : X → Nat) (old probe : X → Enclosed)
+    (ho : Covers f old) (hp : Covers f probe) x →
+    (low (old x) ≤ low (localMeet f old probe ho hp x)) ×
+    (high (localMeet f old probe ho hp x) ≤ high (old x))
+  retained f old probe ho hp x =
+    meetRetainsLeft (old x) (probe x) (trans (ho x) (sym (hp x)))
+
+  -- At each point of a complete two-child cover, inherit the parent
+  -- enclosure even before acquiring either new child transport row.
+  inheritCover : ∀ {X : Set} (f : X → Nat)
+    (Parent Left Right : X → Set) (lo hi : Nat) →
+    (∀ x → Parent x → Left x ⊎ Right x) →
+    (∀ x → Parent x → (lo ≤ f x) × (f x ≤ hi)) →
+    ∀ x → Parent x →
+      ((Left x × ((lo ≤ f x) × (f x ≤ hi))) ⊎
+       (Right x × ((lo ≤ f x) × (f x ≤ hi))))
+  inheritCover f Parent Left Right lo hi cover bounds x p with cover x p
+  ... | inj₁ l = inj₁ (l , bounds x p)
+  ... | inj₂ r = inj₂ (r , bounds x p)

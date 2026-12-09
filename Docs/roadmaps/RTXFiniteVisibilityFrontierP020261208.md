@@ -866,3 +866,25 @@ aa02671d reports 120 physical quadrature fixtures including 58
 nonuniform, 960 coarse and 1,920 fine inclusions, 1,440 parent meets,
 960 point probes and 1,353 Schur-coordinate inclusions. It is not
 native i128 execution or a continuum experiment.
+
+
+## Retained coarse operator and deferred fine physical equations
+
+Native 97550725 retains a positive interval inverse, deletes a
+selected principal coordinate and borders two children. Successful
+updates reuse the unchanged coefficient block and have quadratic
+product count; dependency inflation can cause a counted cold
+fallback. 81cf32a7 adds same-scene local equation meets without
+materializing a fine inverse, up to 4096 leaves. The actual colour
+consumer chooses local splits. fd7c7221 adds the analytic full-plane
+unit-kernel-mass majorant and signed revision transport on deferred
+cuts. The strict reflectance bound provides the new contraction;
+old/new blocker footprints select direct defect rows. Old fields
+widen by the certified physical difference radius before meeting
+the new prior. This is restricted parallel diffuse geometry.
+RetainedSchurExact supplies cleared-denominator entry identities;
+DeferredSurfaceRows reuses same-witness meets and complete child
+cover inheritance. Full matrix summation, analytic full-plane
+integral and fixed-point norm convergence, native enclosure
+correspondence and kernel execution remain separate. Independent
+exact/Q40 testing is recorded in the native roadmap.

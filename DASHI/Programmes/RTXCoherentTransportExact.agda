@@ -988,3 +988,43 @@ module PositiveSchurExact where
     (p - (p *q e +q d *q a)) *q y -
       (p *q c +q d *q b)
   substituteNumerator p b a c d e x y = solve-∀
+
+
+-- Cleared-denominator identities for principal deletion and bordering.
+-- These are the scalar entry seams of the finite block algebra;
+-- summation, inverse existence, interval dependence and machine
+-- realization are separate. No determinant premise is hidden.
+module RetainedSchurExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  -- A*R_uu + B*R_pu = I, A*R_up + B*R_pp = 0:
+  -- eliminate the common B term without reconstructing A.
+  deletionNumerator : ∀ (a b r s p v : ℚ) →
+    (a *q r +q b *q v) *q p -
+      (a *q s +q b *q p) *q v ≡
+      a *q (r *q p - s *q v)
+  deletionNumerator a b r s p v = solve-∀
+
+  -- Cancellation of the unchanged-block cross terms after bordering:
+  -- x = c + u*z*v, y = z*v; x - u*y = c.
+  retainedDiagonal : ∀ (c u z v : ℚ) →
+    (c +q u *q z *q v) - u *q (z *q v) ≡ c
+  retainedDiagonal c u z v = solve-∀
+
+  -- The lower row of the bordered solve uses the effective Schur
+  -- interaction rather than replaying the old eliminated states.
+  effectiveRow : ∀ (d t u z v c : ℚ) →
+    d *q (z *q v) - t *q (c +q u *q z *q v) ≡
+      (d - t *q u) *q (z *q v) - t *q c
+  effectiveRow d t u z v c = solve-∀
+
+  -- Exact old-to-new physical defect identity. If x=e+t*x then
+  -- new residual is delta-e + delta-t*x; signed, not absolute mass.
+  physicalRevision : ∀ (e t x de dt dx : ℚ) →
+    ((e +q de) +q (t +q dt) *q (x +q dx)) - (x +q dx) ≡
+      (e +q t *q x - x) +q (de +q dt *q x) +q
+      ((t +q dt) *q dx - dx)
+  physicalRevision e t x de dt dx =
+    DirectReturnNumerators.editedResidual e de t dt x dx
