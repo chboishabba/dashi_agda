@@ -924,4 +924,34 @@ theorem actual_real_ep1_integer_residue (hs : PrincipalSource)
 #print axioms publicCountIntReal_literal
 #print axioms actual_real_ep1_integer_residue
 
+
+-- Feed the existing public least-prime receiver without changing
+-- its epError definition or requiring a new analytic estimate input.
+theorem actual_integer_ep3_original (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {x : ℕ} (hx : 2≤x) :
+    |psi a x-(x:ℝ)/(q.totient:ℝ)|<epError q x := by
+  have H := actual_real_ep3_original hs hq a ha hGRH (show (2:ℝ)≤x by exact_mod_cast hx)
+  unfold psiReal at H
+  rw [Nat.floor_natCast] at H
+  have he : ep3PublishedMain q (x:ℝ)+epR1 q=epError q x := by
+    unfold ep3PublishedMain epError
+    ring
+  rwa [he] at H
+
+theorem actual_prime_exists_of_ep_margin (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {x : ℕ} (hx : 2≤x)
+    (hmargin : epError q x+(properSupport a x).card*Real.log x<
+      (x:ℝ)/(q.totient:ℝ)) :
+    ∃ p : ℕ, p≤x ∧ p.Prime ∧ a=(p:ZMod q) :=
+  prime_exists_of_ep_estimate a x hq hx ha (actual_integer_ep3_original hs hq a ha hGRH hx) hmargin
+
+#print axioms actual_integer_ep3_original
+#print axioms actual_prime_exists_of_ep_margin
+
 end Dashi.GRHEPPublicEP1Exact
