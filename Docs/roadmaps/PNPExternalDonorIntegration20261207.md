@@ -46,3 +46,28 @@ DPLL program_spec has 2^(d+1)(37E+62)+10N+14 instructions, fit E+5N+3. Logging v
 ## P0 decision and acceptance
 
 C1: retain §94 exact functional hard carrier, no solver-wide polynomial guarantee. C2: literal word ABI and negative receiver implemented; actual donor dependency integration, clock and ordinary-machine lowering remain. H1: use CommunicationCut equality restriction, AdaptiveWitnesses pins/pair and sharp magnification as source-family candidates; quadratic threshold and fixed-cut / full B2 conditions do not pay CHMY small-threshold, adaptive all-machine theorem. H2: reuse word-RAM step induction, list-output wrapper and bounded conversion; physical one-tape clock open. S1: programLog and §94 enumeration bounds only on selected algorithms. Native statuses partialPaid/sourceBacked, terminal leaves open. No external proof submission. Next: pull full donor source inventory in manageable ranges, inspect remaining relevant changed proof bodies, bind dependency versions, test actual donor-to-original replay with native kernels when authorized.
+
+
+## 9 December 2026 — focused §137 donor recheck
+
+Checked actual current default-branch commit listings for the three named primary donor repositories. PEqualNP remains 4db4bf951404b36631eab8311508cfb712268273, Anthropic remains 6bb031d7ecd6f25331359cd20e5d4333f389da9b at retrieval. CSLib Frontier advanced to [0505b95c](https://github.com/cslib-community/cslib-frontier/tree/0505b95c532213b85acc14caadc0d9c14c01f243). Retain previous reproducible pins; this is a targeted source audit, not a dependency bump, full corpus census, donor kernel run, or acceptance. Six other historical pins were not enumerated by the available §93/§136 material; no fabricated identities or current checks for those.
+
+Actual new source bodies inspected at that CSLib candidate:
+
+| Path within CslibFrontier | Blob | Relevant exact scope |
+|---|---|---|
+| Logics/Propositional/Algebraic/PolynomialCalculus/TseitinCharacteristicSeparations.lean | c63459086c262e8c4c42084a4ac5da17e558c026 | Samuel Schlesinger; graph-level PC and PCR monomial size bounds over fields char != 2; explicit separation from char-2 PC/PCR/NS for bounded-width Tseitin CNFs |
+| Logics/Propositional/Algebraic/PolynomialCalculus/TseitinCharTwoResolutionSeparation.lean | 9bc5b34d9b60c29f27142abe3fb2646062e1154f | Samuel Schlesinger; quadratic PCR char-2 refutations vs exponential resolution on specified expanders |
+| Computability/BranchingProgram/PaddedEpochColoring.lean | 31c9b75328f05a8d39280fa58c246b2c32a19502 | Karn Seth, contributors, Samuel Schlesinger; padded epoch moment ratio and sharpened time-space cut bound |
+| Computability/BranchingProgram/SemanticVsSyntacticReadKPincer.lean | e827e9e7f49b16b2e23531d61188d57c5c4eab3e | Samuel Schlesinger; deterministic semantic read-one equals syntactic read-one, explicit five-node read-two counterexample, restricted all-k nondeterministic separation |
+| Logics/Propositional/PseudoBoolean/KnapsackLayeredEngine.lean | 56022c2db6c81cc2cf6c7dd67bf3ec471d53194d | Matthew Doty, Samuel Schlesinger; layered reification, forward/backward dead-state and RUP proof emission |
+
+The PC theorem exists_tseitin_pc_charTwo_vs_ne_two_exp_separation quantifies n >= 8784000, m <= 120 n, CNF length <= 2^120 n, clause length <=120. Char-2 proof size is at most (2^240 n)^2+121(2^240 n); other characteristic field PC monomial size is at least exp(n/(480*72000^2)). PCR uses the twin-variable encoding and lower denominator 960*72000^2; separate NS transport. This supports retaining both F2 and F3 proof carriers; it does NOT show our F3 chart or unrestricted SAT solving has this lower bound. Classical sources: Buss, Grigoriev, Impagliazzo, Pitassi (2001), DOI 10.1006/jcss.2000.1726; Impagliazzo, Pudlak, Sgall (1999). Actual source-to-CNF encoding/strict degree and monomial count transport remain obligations.
+
+PaddedEpochColoring.exists_padded_twoColoring_min_ge: nonempty epoch sets E(i), |E(i)| <= d_max; ordered disjoint-pair count D. Padding each to d_max yields E[A+B]=2|V|2^-d_max, E[AB]=D 4^-d_max. Ratio via AB <= min(A,B)(A+B) gives a coloring with both feet at least ceil(D/(2|V|2^d_max)). The original proof uses integer rounding and deletes private padding. This is a useful upgrade to H1/H2 cut accounting on the admitted query model. cauchyQuadForm_timeSpace_sharp_log_lower_bound: odd prime p >=4m^4, exact Cauchy quadratic form over ZMod p, finite branching program time T and size <=2^S; m log2(floor(m/(S+1))) <= T + m(5 log2(floor(T/m)+4)+12). Not a lower bound for arbitrary Boolean SAT or an ordinary tape compiler.
+
+SemanticVsSyntacticReadKPincer: deterministic read-one collapse cannot be promoted to read-k at k>=2; explicit counterexample establishes the missing semantic-to-syntactic weld. hamPathIP semantic read-one NBP has <=96m^4+7 wires; for k>=1 and m>=2600*4^k, any syntactic read-k NBP computing either polarity obeys 2^(floor(m/(2600*4^k))-1) <= (wireCount+1)^(4k^2). Retain quantified model; no automatic arbitrary-machine lower bound. Classical Wegener, Borodin/Razborov/Smolensky and Jukna credited in donor.
+
+KnapsackLayeredEngine reuses a VeriPB proof-log runner with explicit node reification, transition and domain-removal proofs. Candidate donor for C2 portable source replay; our receiver uses exact cover and selected-core DAGs, not a knapsack instance by fiat. Need actual original-factor-to-PB reification, explicit proof-log cost, dependency and checker acceptance. Not yet adopted as executable code.
+
+Decision: no terminal promotion. Prior donor pin bodies retained. New focused source audit complements [§137](../proofs/PNPPublicationPackedCore20261209.md); the empirical receiver remains the original Boolean consumer. 
