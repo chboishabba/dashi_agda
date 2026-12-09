@@ -15,3 +15,4 @@ import DASHI.Foundations.BishopConcreteTrigSeriesConvergenceExact
 import DASHI.Foundations.AutoformalisationBCH2026Exact
 import DASHI.Foundations.AutoformalisationBCH2026SCIInterface
 import DASHI.Foundations.AutoformalisationBCH2026Sources
+import DASHI.Foundations.BishopNegativeLogGeometricSourceConvergenceExact
