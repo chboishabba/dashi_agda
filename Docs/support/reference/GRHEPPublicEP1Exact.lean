@@ -784,7 +784,7 @@ theorem ep1_signed_scalar {Q L X Y φ : ℝ}
 theorem actual_real_ep1 (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (a : ℕ) (ha : IsUnit (a:ZMod q))
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {x : ℝ} (hx : (q:ℝ)≤x) :
     |publicCountReal q a x-classicalLi x/(q.totient:ℝ)|<ep1Target q x := by
   let Q := Real.log (q:ℝ)
@@ -877,7 +877,7 @@ theorem uniformR_lt_epR1 {q : ℕ} (hq : 3≤q) :
 theorem actual_real_ep3_original (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {x : ℝ} (hx : 2≤x) :
     |psiReal a x-x/(q.totient:ℝ)|<ep3PublishedMain q x+epR1 q := by
   have H := actual_real_ep3_published hs hq a ha hGRH hx
