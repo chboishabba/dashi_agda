@@ -172,8 +172,8 @@ private theorem primitive_conductor_ge_three {q : ℕ} [NeZero q]
   exact H _ he χ.primitiveCharacter χ.primitiveCharacter_isPrimitive
 
 def ep3Common (L Q X : ℝ) : ℝ :=
-    X*(L^2/(6*Real.pi)+(0.184*Q+8.250)*L+
-      5.314*Q+124.318+(5.048*Q^2+109.573*Q+725.316)/L)+
+    X*(L^2/(6*Real.pi)+(0.184*Q+7.778)*L+
+      4.039*Q+92.648+(2.033*Q^2+13.447*Q+24.352)/L)+
       (2.015*Q+0.5)*L+(25/6)*Q+86
 
 theorem ep3Common_nonneg {L Q X : ℝ} (hL : 0<L) (hQ : 0≤Q) (hX : 0≤X) :
@@ -198,12 +198,12 @@ theorem ep3_raw_level_bound {L D Q X : ℝ}
       (show 2.033*D^2+13.447*D+24.352≤2.033*Q^2+13.447*Q+24.352 by linarith)
       hL.le
     nlinarith only [h1,h2,hDQ]
-  have hS : 0≤(5.048*Q^2+109.573*Q+725.316)-
+  have hS : 0≤(2.033*Q^2+13.447*Q+24.352)-
       (2.033*Q^2+13.447*Q+24.352) := by nlinarith [sq_nonneg Q]
   have hdiv := div_le_div_of_nonneg_right (sub_nonneg.mp hS) hL.le
   have hB : ep3PrimitiveMain L D+0.5*L≤
-      L^2/(6*Real.pi)+(0.184*Q+8.250)*L+5.314*Q+124.318+
-      (5.048*Q^2+109.573*Q+725.316)/L := by linarith
+      L^2/(6*Real.pi)+(0.184*Q+7.778)*L+4.039*Q+92.648+
+      (2.033*Q^2+13.447*Q+24.352)/L := by linarith
   have hBX := mul_le_mul_of_nonneg_left hB hX0
   have hJ : 1.5*L+1.443*Q*L≤(2.015*Q+0.5)*L+X*(0.5*L) := by
     have hq1 : 1≤Q := hD.trans hDQ
@@ -262,8 +262,8 @@ theorem actual_all_character_raw (hs : PrincipalSource)
       ← Complex.ofReal_natCast,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs]
     have H := actual_principal_with_additive hs x
     have hC : 1.443*Q*L≤ep3Common L Q X := by
-      have hA : 0≤L^2/(6*Real.pi)+(0.184*Q+8.250)*L+
-          5.314*Q+124.318+(5.048*Q^2+109.573*Q+725.316)/L := by positivity
+      have hA : 0≤L^2/(6*Real.pi)+(0.184*Q+7.778)*L+
+          4.039*Q+92.648+(2.033*Q^2+13.447*Q+24.352)/L := by positivity
       have hB := mul_nonneg (show 0≤X by linarith) hA
       have hD := mul_nonneg (show 0≤Q by linarith) hL.le
       unfold ep3Common
@@ -297,8 +297,8 @@ theorem actual_integer_ep3_uniform (hs : PrincipalSource)
     let X := Real.sqrt (x:ℝ)
     |psi a x-(x:ℝ)/(q.totient:ℝ)|≤
       X*((1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi))*L^2+
-        (0.184*Q+8.250)*L+5.314*Q+124.318+
-        (5.048*Q^2+109.573*Q+725.316)/L)+
+        (0.184*Q+7.778)*L+4.039*Q+92.648+
+        (2.033*Q^2+13.447*Q+24.352)/L)+
       (2.015*Q+0.5)*L+(25/6)*Q+96 := by
   classical
   dsimp
@@ -396,16 +396,16 @@ def ep3RealMain (q : ℕ) (t : ℝ) : ℝ :=
   let Q := Real.log (q:ℝ)
   let X := Real.sqrt t
   X*((1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi))*L^2+
-    (0.184*Q+8.250)*L+5.314*Q+124.318+
-    (5.048*Q^2+109.573*Q+725.316)/L)+(2.015*Q+0.5)*L
+    (0.184*Q+7.778)*L+4.039*Q+92.648+
+    (2.033*Q^2+13.447*Q+24.352)/L)+(2.015*Q+0.5)*L
 
 theorem ep3RealMain_mono {q : ℕ} (hq : 3≤q) {u v : ℝ} (hu : 8≤u) (huv : u≤v) :
     ep3RealMain q u≤ep3RealMain q v := by
   let Q := Real.log (q:ℝ)
   let A := 1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi)
-  let B := 0.184*Q+8.250
-  let C := 5.314*Q+124.318
-  let D := 5.048*Q^2+109.573*Q+725.316
+  let B := 0.184*Q+7.778
+  let C := 4.039*Q+92.648
+  let D := 2.033*Q^2+13.447*Q+24.352
   let E := 2.015*Q+0.5
   have hQ : 0≤Q := Real.log_nonneg (by exact_mod_cast (show 1≤q by omega))
   have hA : 0≤A := by dsimp [A]; positivity
@@ -489,6 +489,124 @@ theorem actual_real_ep3_uniform (hs : PrincipalSource)
       positivity
     unfold uniformR
     linarith
+
+
+-- Original published EP3 budget, but with a uniform remainder.
+-- Keep the stronger raw coefficients until after the prime-power
+-- transport, so the existing coarse Mathlib bound is sufficient.
+def ep3PublishedMain (q : ℕ) (t : ℝ) : ℝ :=
+  let L := Real.log t
+  let Q := Real.log (q:ℝ)
+  let X := Real.sqrt t
+  X*((1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi))*L^2+
+    (0.184*Q+8.250)*L+5.314*Q+124.318+
+    (5.048*Q^2+109.573*Q+725.316)/L)+(2.015*Q+0.5)*L
+
+theorem raw_room_for_powers {q : ℕ} (hq : 3≤q) {t : ℝ} (ht : 2≤t) :
+    ep3RealMain q t+16.2*Real.sqrt t≤ep3PublishedMain q t := by
+  let Q := Real.log (q:ℝ)
+  let L := Real.log t
+  have hQ : 0≤Q := Real.log_nonneg (by exact_mod_cast (show 1≤q by omega))
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hB : (0.184*Q+7.778)*L≤(0.184*Q+8.250)*L :=
+    mul_le_mul_of_nonneg_right (by linarith) hL.le
+  have hD : (2.033*Q^2+13.447*Q+24.352)/L≤(5.048*Q^2+109.573*Q+725.316)/L :=
+    div_le_div_of_nonneg_right (by nlinarith [sq_nonneg Q]) hL.le
+  have hC : 4.039*Q+92.648+16.2≤5.314*Q+124.318 := by linarith
+  let A := 1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi)
+  have H : A*L^2+(0.184*Q+7.778)*L+4.039*Q+92.648+
+      (2.033*Q^2+13.447*Q+24.352)/L+16.2≤
+      A*L^2+(0.184*Q+8.250)*L+5.314*Q+124.318+
+      (5.048*Q^2+109.573*Q+725.316)/L := by linarith
+  have HH := mul_le_mul_of_nonneg_left H (Real.sqrt_nonneg t)
+  unfold ep3RealMain ep3PublishedMain
+  change Real.sqrt t*(A*L^2+(0.184*Q+7.778)*L+4.039*Q+92.648+
+    (2.033*Q^2+13.447*Q+24.352)/L)+(2.015*Q+0.5)*L+16.2*Real.sqrt t≤_
+  change _≤Real.sqrt t*(A*L^2+(0.184*Q+8.250)*L+5.314*Q+124.318+
+    (5.048*Q^2+109.573*Q+725.316)/L)+(2.015*Q+0.5)*L
+  linarith only [HH]
+
+theorem actual_real_ep3_published (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {t : ℝ} (ht : 2≤t) :
+    |psiReal a t-t/(q.totient:ℝ)|≤ep3PublishedMain q t+uniformR (Real.log q) := by
+  have H := actual_real_ep3_uniform hs hq a ha hGRH ht
+  have H' := raw_room_for_powers hq ht
+  linarith [Real.sqrt_nonneg t]
+
+theorem total_proper_powers_le {t : ℝ} (ht : 2≤t) :
+    Chebyshev.psi t-Chebyshev.theta t≤16.2*Real.sqrt t := by
+  have h := Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi t
+  have hroot (n : ℕ) (hn : 2≤n) :
+      Chebyshev.psi (t^(1/(n:ℝ)))≤(Real.log 4+4)*Real.sqrt t := by
+    grw [Chebyshev.psi_le_const_mul_self (by positivity),Real.sqrt_eq_rpow t]
+    gcongr
+    norm_cast
+  have h4 : Real.log 4≤1.4 := by
+    rw [show (4:ℝ)=2^2 by norm_num,Real.log_pow]
+    norm_num
+    linarith [ep_round_log_two.2]
+  have h2 := hroot 2 (by decide)
+  have h3 := hroot 3 (by decide)
+  have h5 := hroot 5 (by decide)
+  norm_num [one_div] at h2 h3 h5
+  nlinarith [h,h2,h3,h5,mul_nonneg (sub_nonneg.mpr h4) (Real.sqrt_nonneg t)]
+
+theorem residual_le_total {q : ℕ} [NeZero q] (a : ZMod q) (n : ℕ) :
+    0≤residual a n ∧ residual a n≤Chebyshev.psi (n:ℝ)-Chebyshev.theta (n:ℝ) := by
+  classical
+  constructor
+  · unfold residual
+    exact Finset.sum_nonneg (fun _ _ => ArithmeticFunction.vonMangoldt_nonneg)
+  · rw [Chebyshev.psi_sub_theta_eq_sum_not_prime,Nat.floor_natCast]
+    unfold residual
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · intro k hk
+      have H := Finset.mem_filter.mp hk
+      have hpos : 0<k := by
+        by_contra! h
+        have he : k=0 := by omega
+        rw [he] at H
+        exact not_isPrimePow_zero H.2.2.2
+      exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr
+        ⟨hpos,by have h := Finset.mem_range.mp H.1; omega⟩,H.2.2.1⟩
+    · intro k hk hnot
+      exact ArithmeticFunction.vonMangoldt_nonneg
+
+def thetaReal {q : ℕ} [NeZero q] (a : ZMod q) (t : ℝ) : ℝ :=
+  theta a ⌊t⌋₊
+
+theorem actual_real_theta_ep1_input (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {t : ℝ} (ht : 2≤t) :
+    |thetaReal a t-t/(q.totient:ℝ)|≤ep3PublishedMain q t+uniformR (Real.log q) := by
+  let n := ⌊t⌋₊
+  have h := actual_real_ep3_uniform hs hq a ha hGRH ht
+  have hsplit := prime_power_split a n
+  have hR := residual_le_total a n
+  have hP := total_proper_powers_le ht
+  rw [Chebyshev.psi_eq_psi_coe_floor t,Chebyshev.theta_eq_theta_coe_floor t] at hP
+  change Chebyshev.psi (n:ℝ)-Chebyshev.theta (n:ℝ)≤_ at hP
+  have H : |residual a n|≤16.2*Real.sqrt t := by
+    rw [abs_of_nonneg hR.1]
+    exact hR.2.trans hP
+  have he : thetaReal a t-t/(q.totient:ℝ)=
+      (psiReal a t-t/(q.totient:ℝ))-residual a n := by
+    unfold thetaReal psiReal
+    change theta a n-t/(q.totient:ℝ)=_
+    rw [hsplit]
+    ring
+  rw [he]
+  apply (abs_sub _ _).trans
+  have HH := raw_room_for_powers hq ht
+  linarith
+
+#print axioms actual_real_ep3_published
+#print axioms actual_real_theta_ep1_input
 
 #print axioms actual_real_ep3_uniform
 
