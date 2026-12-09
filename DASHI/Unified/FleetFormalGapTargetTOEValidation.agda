@@ -195,12 +195,14 @@ unifierFleetPlanningTextStillNotResidual =
 
 toeSpectralLabelStillNotOwnerIdentity :
   Fleet.spectralLabelsIdentifyTheoremOwners
+  Fleet.spectralLabelIdentifiesTheoremOwner
     Fleet.canonicalFleetFormalGapTargetReceipt ≡ false
 toeSpectralLabelStillNotOwnerIdentity =
   TOE.toeFleetSpectralLabelDoesNotIdentifyTheoremOwner
 
 unifierSpectralLabelStillNotOwnerIdentity :
   Fleet.spectralLabelsIdentifyTheoremOwners
+  Fleet.spectralLabelIdentifiesTheoremOwner
     Fleet.canonicalFleetFormalGapTargetReceipt ≡ false
 unifierSpectralLabelStillNotOwnerIdentity =
   Unifier.unifierFleetSpectralLabelDoesNotIdentifyTheoremOwner

@@ -174,6 +174,11 @@ fleetSpectralLabelDoesNotIdentifyTheoremOwner :
   spectralLabelsIdentifyTheoremOwners canonicalFleetFormalGapTargetReceipt
   ≡ false
 fleetSpectralLabelDoesNotIdentifyTheoremOwner = refl
+data FleetSpectralLabelIdentifiesTheoremOwner : Set where
+
+fleetSpectralLabelDoesNotIdentifyTheoremOwner :
+  FleetSpectralLabelIdentifiesTheoremOwner → ⊥
+fleetSpectralLabelDoesNotIdentifyTheoremOwner ()
 
 ------------------------------------------------------------------------
 -- Reused canonical proof and receipt owners.
@@ -285,6 +290,21 @@ fleetDischargedFibresCannotBeRetargetedByThisBoundary ()
 fleetContradictionsCannotBeRelabelledAsFormalGaps :
   FleetContradictionGapReclassificationPermission → ⊥
 fleetContradictionsCannotBeRelabelledAsFormalGaps ()
+
+fleetDischargedFibresRemainOutOfTarget :
+  dischargedFibresRemainDischarged canonicalFleetFormalGapTargetReceipt
+  ≡ true
+fleetDischargedFibresRemainOutOfTarget = refl
+
+fleetContradictionGapsRemainSeparate :
+  contradictionGapsRemainSeparate canonicalFleetFormalGapTargetReceipt
+  ≡ true
+fleetContradictionGapsRemainSeparate = refl
+
+fleetExternalPlanningTextDoesNotCreateFormalResidual :
+  externalPlanningTextCreatesFormalResidual canonicalFleetFormalGapTargetReceipt
+  ≡ false
+fleetExternalPlanningTextDoesNotCreateFormalResidual = refl
 
 ------------------------------------------------------------------------
 -- Reuse the existing O/R/C/S/L/P/G/F process carrier.
