@@ -10,6 +10,9 @@
 # downstream scheduler must consume these rows rather than reconstruct worlds
 # from the compatible-fusion count.
 #
+# Stage 2 rejects AtlasRep matrix-group candidates before Size/Sylow. This
+# deliberately fails closed when no suitable permutation-group model exists;
+# it does not certify general GAP memory safety.
 # Stage 2 tries to realize an actual D8 subgroup inside the constructible MN3B
 # model already used by monster_3b_actual_kernel_structure.g. A concrete
 # subgroup is promoted only after an explicit isomorphism from the canonical D4
@@ -46,6 +49,7 @@ r := (1,2,3,4);
 s := (2,4);
 d4Group := Group([r,s]);
 if Size(d4Group) <> 8 or not (not IsAbelian(d4Group)) then
+if Size(d4Group) <> 8 or IsAbelian(d4Group) then
   Error("failed to construct the canonical order-eight dihedral group");
 fi;
 d4 := CharacterTable(d4Group);

@@ -196,6 +196,7 @@ qKernelOuterClass := mainToOuter[qKernel3];
 # The current main-table identity fixes the ORIGINAL class positions;
 # do not apply these integers to arbitrarily permuted class tables.
 if qKernel3 <> 20 or (qKernelOuterClass <> 3 and qKernelOuterClass <> 6) then
+if qKernel3 <> 20 or qKernelOuterClass <> 6 then
   Error("main->MN3B quotient disagrees with original BW and BMW24 class20 selection");
 fi;
 outerOrders := OrdersClassRepresentatives(outer);
