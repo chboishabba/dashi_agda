@@ -462,3 +462,11 @@ module SelectedCore (Var Assignment : Set)
       accept s r × (Contains C (realize s r) → ⊥) →
       accept s r
     forgetClause s r = proj₁
+
+    -- The representative need not be an injective encoding of all
+    -- prefixes. Its language must be pointwise equal to the others.
+    deadRepresentative : ∀ s t →
+      (∀ r → accept t r → accept s r) →
+      (∀ r → accept s r → ⊥) →
+      ∀ r → accept t r → ⊥
+    deadRepresentative s t same dead r ok = dead r (same r ok)
