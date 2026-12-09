@@ -388,4 +388,15 @@ theorem byte_exhausted_count (sc : Scope) (raw : Bytes) (packet : Packet) (cur :
       publicCount sc.q sc.a sc.hi-publicCount sc.q sc.a sc.lo=hits (bits packet.cells) :=
   ⟨hd,hg,frameTrace_exhausted hq (wireTrace_frame ht) hc he⟩
 
+#print axioms factorPrimitive
+#print axioms factorProduct_primitive
+#print axioms multiPocklington
+#print axioms squareChain
+#print axioms strongReject
+#print axioms nodePrime
+#print axioms graphPrime
+#print axioms cellSound
+#print axioms wireTrace_frame
+#print axioms byte_exhausted_count
+
 end Dashi.GRHWireTraceExact
