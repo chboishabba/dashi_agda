@@ -1574,3 +1574,8 @@ toeDMTUnkeyedMarginalsCannotRecoverPairedVariance :
   NF.FactorsThrough DMT.unkeyedObserver DMT.pairedCenteredSquares → ⊥
 toeDMTUnkeyedMarginalsCannotRecoverPairedVariance =
   DMT.noPairedVarianceFromUnkeyedMarginals
+-- Source-typed banking, Palantir, and systemic-incidence non-promotion.
+import DASHI.Unified.RescueFinancePalantirTOENonPromotionExact
+
+-- Exact MAPS/Epstein source and governance non-promotion adapter.
+import DASHI.Unified.MAPSEpsteinTOENonPromotionExact
