@@ -84,6 +84,7 @@ desiredMustCompareCurrent ()
 -- A transaction-local reconciliation observation is not a surviving runtime
 -- receipt.  Runtime certification requires a persisted receipt after commit.
 -- This keeps rollback evidence separate from durable execution evidence.
+-- receipt. Runtime certification requires a persisted receipt after commit.
 ------------------------------------------------------------------------
 
 record PersistedRelationDeltaReceipt : Set where

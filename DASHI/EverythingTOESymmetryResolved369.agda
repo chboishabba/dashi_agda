@@ -470,6 +470,9 @@ import DASHI.Mathematics.CrossPollination.MillenniumSubstantiveCrossPollinationG
 -- Agda remains the golden owner.  SensibLaw migration 209 is structurally live,
 -- but runtime certification requires both exact budget admission and a receipt
 -- that survives transaction commit.
+
+------------------------------------------------------------------------
+-- SensibLaw parent exact-work admission and durable relation reconciliation.
 ------------------------------------------------------------------------
 
 toeSensibLawParentBudgetAdmission :
