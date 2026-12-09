@@ -1,0 +1,161 @@
+module DASHI.Mathematics.CrossPollination.PleccativeIndexedFacetSheafExact where
+
+-- Original four direction/two orientation labels. Selected 4D cube
+-- atlas, not a claim that original spatial P3^3 has eight outer faces.
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.List using (List)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
+import DASHI.Foundations.Base369FaceSheetPunctureIncidenceIdentityExact as A
+import DASHI.Foundations.StageValuationBundleAtlas as B
+import DASHI.Mathematics.CrossPollination.PleccativePuncturedFacetIncidenceExact as P
+import DASHI.Mathematics.CrossPollination.PleccativeGF27FrobeniusWeldExact as G
+import DASHI.Mathematics.CrossPollination.PleccativeRamifiedDivisionExact as D
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact as H
+import DASHI.Moonshine.OggSSPP2BalancedTernaryPuncturedPlaneExact as N
+import DASHI.Moonshine.OggSSPP2TrialecticNineCentreResidualBidiExact as Z
+import DASHI.Moonshine.OggSSPEllipticNineWeilHeisenbergFiniteActionExact as W
+import DASHI.Core.AdmissibleReachability as R
+
+Facet : Set
+Facet = P.Facet
+
+Vertex : Set
+Vertex = A.FaceDirection4 → A.FaceEndpointOrientation2
+
+OnFacet : Facet → Vertex → Set
+OnFacet (d , e) v = v d ≡ e
+
+-- Chosen covering facet of each vertex, using actual direction type.
+cover : Vertex → Facet
+cover v = A.horizontalDirection , v A.horizontalDirection
+
+coverContains : ∀ v → OnFacet (cover v) v
+coverContains v = refl
+
+-- Only values on the incident vertices are observations. Compatibility
+-- is actual equality on every shared vertex, including proof witnesses.
+LocalFamily : Set → Set
+LocalFamily X = (f : Facet) → (v : Vertex) → OnFacet f v → X
+
+Matching : ∀ {X} → LocalFamily X → Set
+Matching l = ∀ f g v (p : OnFacet f v) (q : OnFacet g v) →
+  l f v p ≡ l g v q
+
+glue : ∀ {X} → LocalFamily X → Vertex → X
+glue l v = l (cover v) v (coverContains v)
+
+restrict : ∀ {X} → (Vertex → X) → LocalFamily X
+restrict x f v p = x v
+
+glueRestricts : ∀ {X} (l : LocalFamily X) → Matching l →
+  ∀ f v (p : OnFacet f v) → restrict (glue l) f v p ≡ l f v p
+glueRestricts l match f v p = match (cover v) f v (coverContains v) p
+
+restrictMatches : ∀ {X} (x : Vertex → X) → Matching (restrict x)
+restrictMatches x f g v p q = refl
+
+glueUniquePointwise : ∀ {X} (l : LocalFamily X) (x : Vertex → X) →
+  (∀ f v (p : OnFacet f v) → x v ≡ l f v p) →
+  ∀ v → x v ≡ glue l v
+glueUniquePointwise l x agrees v = agrees (cover v) v (coverContains v)
+
+mapLocal : ∀ {X Y} → (X → Y) → LocalFamily X → LocalFamily Y
+mapLocal h l f v p = h (l f v p)
+
+mapMatching : ∀ {X Y} (h : X → Y) (l : LocalFamily X) →
+  Matching l → Matching (mapLocal h l)
+mapMatching h l m f g v p q = cong h (m f g v p q)
+
+mapGlue : ∀ {X Y} (h : X → Y) (l : LocalFamily X) v →
+  glue (mapLocal h l) v ≡ h (glue l v)
+mapGlue h l v = refl
+
+-- Exact source history and word. The endpoint and phase are derived
+-- from the retained source, not free unverified copies.
+record Receipt (n : Nat) : Set where
+  constructor receipt
+  field
+    raw : G.Point
+    markedCentre : N.DuplicatedCentreNineSheet
+    initialHistory : H.History n
+    displacement : H.Lattice
+    word : List D.Direction
+    traceInput : W.V
+open Receipt public
+
+rawChart : ∀ {n} → Receipt n → P.FullChart
+rawChart r = P.project (raw r)
+
+fieldChart : ∀ {n} → Receipt n → G.Point
+fieldChart r = G.normal (raw r)
+
+endpoint : ∀ {n} → Receipt n → H.History n
+endpoint {n} r = D.run n (displacement r) (word r) (initialHistory r)
+
+execution : ∀ {n} (r : Receipt n) →
+  R.Executes (D.system n (displacement r)) (word r) (initialHistory r) (endpoint r)
+execution {n} r = D.runProof n (displacement r) (word r) (initialHistory r)
+
+-- The centre constructor reopens through the original dependent residual.
+centreReopens : ∀ {n} (r : Receipt n) →
+  Z.reopenPhaseNine (Z.projectToPhaseNine (markedCentre r))
+    (Z.centreResidualOf (markedCentre r)) ≡ markedCentre r
+centreReopens r = Z.reopenPhaseNineExact (markedCentre r)
+
+fieldReopens : ∀ {n} (r : Receipt n) → G.unNormal (fieldChart r) ≡ raw r
+fieldReopens r = G.normalRoundtrip (raw r)
+
+rawReopens : ∀ {n} (r : Receipt n) → P.reopen (rawChart r) ≡ raw r
+rawReopens r = P.projectReopens (raw r)
+
+-- Reindex the entire digit/tail history, not a lossy finite quotient.
+atDepth : ∀ {n} m → Receipt n → Receipt m
+atDepth m (receipt raw centre h v w t) =
+  receipt raw centre (H.decode4 m (H.encode4 h)) v w t
+
+depthReopens : ∀ {n} m (r : Receipt n) →
+  H.encode4 (initialHistory (atDepth m r)) ≡ H.encode4 (initialHistory r)
+depthReopens m r = H.encodeDecode4 m (H.encode4 (initialHistory r))
+
+depthIdentity : ∀ {n} (r : Receipt n) → atDepth n r ≡ r
+depthIdentity (receipt raw centre h v w t) =
+  cong (λ h' → receipt raw centre h' v w t) (H.decodeEncode4 h)
+
+depthCompose : ∀ {n} k m (r : Receipt n) →
+  atDepth k (atDepth m r) ≡ atDepth k r
+depthCompose k m (receipt raw centre h v w t) =
+  cong (λ x → receipt raw centre (H.decode4 k x) v w t)
+    (H.encodeDecode4 m (H.encode4 h))
+
+depthWord : ∀ {n} m (r : Receipt n) → word (atDepth m r) ≡ word r
+depthWord m r = refl
+
+-- Naturality of glued receipts under exact depth change.
+depthGlue : ∀ {n} m (l : LocalFamily (Receipt n)) v →
+  glue (mapLocal (atDepth m) l) v ≡ atDepth m (glue l v)
+depthGlue m l v = refl
+
+-- Original BundleSheaf interface: actual facet-indexed payload with a
+-- common source receipt. This is in addition to the overlap theorem above.
+Global : Set → Set → Set
+Global X Q = (Facet → X) × Q
+
+Local : Set → Set → Set
+Local X Q = X × Q
+
+sameSource : ∀ {X Q} → (Facet → Local X Q) → Set
+sameSource l = ∀ f → proj₂ (l f) ≡ proj₂ (l (A.horizontalDirection , A.positiveEndpoint))
+
+bundle : ∀ {X Q} → B.BundleSheaf Facet (Local X Q) (Global X Q)
+bundle = record
+  { restrict = λ { (values , source) f → values f , source }
+  ; compatible = sameSource
+  ; glue = λ l m → (λ f → proj₁ (l f)) , proj₂ (l (A.horizontalDirection , A.positiveEndpoint))
+  ; glueRestricts = λ l m f → cong₂ _,_ refl (sym (m f))
+  }
+
+-- This source record retains distinct source operands (no assertion
+-- that traceInput or markedCentre are canonical functions of raw).
+-- Their same-object identification requires an additional producer.
