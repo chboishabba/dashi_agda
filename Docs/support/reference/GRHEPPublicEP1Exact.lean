@@ -597,4 +597,295 @@ theorem actual_abel_weighted_bound (q a : ℕ) [NeZero q]
 #print axioms actual_abel_residual_identity
 #print axioms actual_abel_weighted_bound
 
+
+-- Exponential tangent: the two lower bounds used in the existing
+-- signed remainder, without optimizing by derivative/root finding.
+theorem ep1_quarter_bounds {L : ℝ} (hL : 0<L) :
+    0.67≤Real.exp (L/4)/L ∧ 0.113≤Real.exp (L/4)/L^2 ∧
+    Real.log L≤3*(Real.exp (L/4)/L) := by
+  have htan (z : ℝ) : Real.exp 1*z≤Real.exp z := by
+    have H := mul_le_mul_of_nonneg_left
+      (show z≤Real.exp (z-1) by linarith [Real.add_one_le_exp (z-1)])
+      (Real.exp_pos 1).le
+    rwa [← Real.exp_add,show 1+(z-1)=z by ring] at H
+  have he := ep3_exp_one_bounds.1
+  have hY : 0<Real.exp (L/4) := Real.exp_pos _
+  have hY8 : Real.exp (L/4)=(Real.exp (L/8))^2 := by
+    rw [pow_two,← Real.exp_add,show L/8+L/8=L/4 by ring]
+  have h1 := htan (L/4)
+  have h2 := mul_le_mul_of_nonneg_right he (show 0≤L/4 by positivity)
+  have h3 := htan (L/8)
+  have h4 := mul_le_mul_of_nonneg_right he (show 0≤L/8 by positivity)
+  have h5 : 2.7*(L/8)≤Real.exp (L/8) := h4.trans h3
+  have h6 := pow_le_pow_left₀ (show 0≤2.7*(L/8) by positivity) h5 2
+  rw [← hY8] at h6
+  have hW : 0.67≤Real.exp (L/4)/L := by
+    apply (le_div_iff₀ hL).2
+    linarith
+  have hZ : 0.113≤Real.exp (L/4)/L^2 := by
+    apply (le_div_iff₀ (by positivity : 0<L^2)).2
+    nlinarith only [h6,sq_nonneg L]
+  have hLog4 : Real.log 4≤1.4 := by
+    rw [show (4:ℝ)=2^2 by norm_num,Real.log_pow]
+    norm_num
+    linarith [ep_round_log_two.2]
+  have H := Real.log_le_sub_one_of_pos (show 0<L/4 by positivity)
+  rw [Real.log_div hL.ne' (by norm_num : (4:ℝ)≠0)] at H
+  have hlog : Real.log L≤L/4+0.4 := by linarith
+  have hz := (le_div_iff₀ (by positivity : 0<L^2)).1 hZ
+  have hW' : 0.113*L≤Real.exp (L/4)/L := by
+    apply (le_div_iff₀ hL).2
+    nlinarith only [hz]
+  have hpart1 : L/4≤2.3*(Real.exp (L/4)/L) := by
+    linarith
+  have hpart2 : (0.4:ℝ)≤0.6*(Real.exp (L/4)/L) := by
+    linarith
+  have hW0 : 0≤Real.exp (L/4)/L := by positivity
+  exact ⟨hW,hZ,by linarith⟩
+
+-- Published EP1 target, with x^(1/4) written as sqrt(sqrt x).
+def ep1Target (q : ℕ) (x : ℝ) : ℝ :=
+  let L := Real.log x
+  let Q := Real.log (q:ℝ)
+  let X := Real.sqrt x
+  let Y := Real.sqrt X
+  let A := 1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi)
+  A*X*L+(0.184*Q+8.396)*X+(6.05*Q+158.745)*X/L+
+    (5.048*Q^2+152.085*Q+1731.270)*X/L^2+
+    (0.184*Q+8.250)*Y*Real.log L+
+    (5.254*Q^2+121.765*Q+939.260)*Y+
+    (80.768*Q^2+1753.168*Q+11605.056)*X/L^3-237.934
+
+-- Exact scalar transport of the old (slightly wider) theta budget.
+-- The old 1.4262 allowance is deliberately retained in C here:
+-- the new actual theta bound is stronger, so its prior signed
+-- remainder proof remains valid without altering any constants.
+theorem ep1_signed_scalar {Q L X Y φ : ℝ}
+    (hQ : 0≤Q) (hL : 0<L) (hX : 0<X)
+    (hY : Y=Real.exp (L/4)) (hφ : 2≤φ) :
+    let l := Real.log 2
+    let A := 1/(8*Real.pi*φ)+1/(6*Real.pi)
+    let B := 0.184*Q+8.250
+    let C := 5.314*Q+125.7442
+    let D := 5.048*Q^2+109.573*Q+725.316
+    let E := 2.015*Q+0.5
+    let R := uniformR Q
+    A*X*L+B*X+C*X/L+D*X/L^2+E+R/L+
+      2*A*(X-Real.sqrt 2)+
+      B*(Y*(Real.log (L/2)-Real.log l)+4*(X-Y)/L)+
+      C*(Y*(1/l-2/L)+8*(X-Y)/L^2)+
+      D*(Y*(1/(2*l^2)-2/L^2)+16*(X-Y)/L^3)+
+      E*(Real.log L-Real.log l)+R*(1/l-1/L)+1.45 <
+    A*X*L+(0.184*Q+8.396)*X+(6.05*Q+158.745)*X/L+
+      (5.048*Q^2+152.085*Q+1731.270)*X/L^2+
+      B*Y*Real.log L+(5.254*Q^2+121.765*Q+939.260)*Y+
+      (80.768*Q^2+1753.168*Q+11605.056)*X/L^3-237.934 := by
+  dsimp
+  let l := Real.log 2
+  let A := 1/(8*Real.pi*φ)+1/(6*Real.pi)
+  let B := 0.184*Q+8.250
+  let C := 5.314*Q+125.7442
+  let D := 5.048*Q^2+109.573*Q+725.316
+  let E := 2.015*Q+0.5
+  let R := uniformR Q
+  have hl : 0<l := Real.log_pos (by norm_num)
+  have hY0 : 0<Y := by rw [hY]; positivity
+  have hφ0 : 0<φ := by linarith
+  have hA : 0<A := by dsimp [A]; positivity
+  have hB : 0≤B := by dsimp [B]; positivity
+  have hC : 0≤C := by dsimp [C]; positivity
+  have hD : 0≤D := by dsimp [D]; positivity
+  have hE : 0≤E := by dsimp [E]; positivity
+  have hR : 0≤R := by dsimp [R,uniformR]; positivity
+  have hlog2lo : 0.693147≤l := by linarith [ep_round_log_two.1]
+  have hlInv : 1/l≤1.45 := by
+    apply (div_le_iff₀ hl).2
+    linarith [ep_round_log_two.1]
+  have hll : -0.45≤Real.log l := by
+    have H := Real.one_sub_inv_le_log_of_pos hl
+    rw [← one_div] at H
+    linarith
+  have hlogpart : Real.log (L/2)-Real.log l≤Real.log L := by
+    rw [Real.log_div hL.ne' (by norm_num : (2:ℝ)≠0)]
+    linarith
+  have hlogcharge := mul_le_mul_of_nonneg_left hlogpart (mul_nonneg hB hY0.le)
+  have hA1 : 1/(8*Real.pi*φ)≤1/(16*Real.pi) := by
+    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hφ) Real.pi_pos.le]
+  have hA2 : 11/(24*Real.pi)<0.146 := by
+    apply (div_lt_iff₀ (by positivity : 0<24*Real.pi)).2
+    linarith [Real.pi_gt_d20]
+  have hA3 : 2*A≤0.146 := by
+    dsimp [A]
+    have he : 2*(1/(16*Real.pi)+1/(6*Real.pi))=11/(24*Real.pi) := by ring
+    linarith
+  have h1 : B+2*A≤0.184*Q+8.396 := by dsimp [B]; linarith
+  have h2 : C+4*B≤6.05*Q+158.745 := by dsimp [B,C]; linarith
+  have h3 : D+8*C≤5.048*Q^2+152.085*Q+1731.270 := by dsimp [C,D]; linarith
+  have h4 : C/l+D/(2*l^2)≤5.254*Q^2+121.765*Q+939.260 :=
+    positive_coefficients hQ hlog2lo
+  have h5 : 16*D=80.768*Q^2+1753.168*Q+11605.056 := by dsimp [D]; ring
+  have h6 : 11.364*Q+284.488≤4*B+2*C := by dsimp [B,C]; linarith
+  have h7 : 10.096*Q^2+261.658*Q+2456.585≤8*C+2*D := by dsimp [C,D]; linarith
+  have h8 : E*(1-Real.log l)+1.45≤3*Q+3 := by
+    have H := mul_le_mul_of_nonneg_left (show 1-Real.log l≤1.45 by linarith) hE
+    dsimp [E] at *
+    linarith
+  have h9 : R/l≤1.45*R := by
+    have H := mul_le_mul_of_nonneg_left hlInv hR
+    convert H using 1 <;> ring
+  have h10 : 0≤16*D*Y/L^3 := by positivity
+  have h11 : 0<2*A*Real.sqrt 2 := by positivity
+  have ⟨hW,hZ,hV⟩ := ep1_quarter_bounds hL
+  rw [← hY] at hW hZ hV
+  have hSig := signed_remainder hQ hW hZ hV
+  have H1 := mul_le_mul_of_nonneg_right h1 hX.le
+  have H2 := mul_le_mul_of_nonneg_right h2 (show 0≤X/L by positivity)
+  have H3 := mul_le_mul_of_nonneg_right h3 (show 0≤X/L^2 by positivity)
+  have H4 := mul_le_mul_of_nonneg_right h4 hY0.le
+  have H6 := mul_le_mul_of_nonneg_right h6 (show 0≤Y/L by positivity)
+  have H7 := mul_le_mul_of_nonneg_right h7 (show 0≤Y/L^2 by positivity)
+  let U := A*X*L+(B+2*A)*X+(C+4*B)*(X/L)+(D+8*C)*(X/L^2)+
+    B*Y*Real.log L+(C/l+D/(2*l^2))*Y+16*D*(X/L^3)
+  let S := -(4*B+2*C)*(Y/L)-(8*C+2*D)*(Y/L^2)-
+    16*D*Y/L^3-2*A*Real.sqrt 2+E*Real.log L+E*(1-Real.log l)+R/l+1.45
+  have hExpand :
+      A*X*L+B*X+C*X/L+D*X/L^2+E+R/L+2*A*(X-Real.sqrt 2)+
+      B*(Y*(Real.log (L/2)-Real.log l)+4*(X-Y)/L)+
+      C*(Y*(1/l-2/L)+8*(X-Y)/L^2)+
+      D*(Y*(1/(2*l^2)-2/L^2)+16*(X-Y)/L^3)+
+      E*(Real.log L-Real.log l)+R*(1/l-1/L)+1.45 =
+      U+S+B*Y*(Real.log (L/2)-Real.log l-Real.log L) := by
+    dsimp [U,S]
+    ring
+  have hSmall : B*Y*(Real.log (L/2)-Real.log l-Real.log L)≤0 := by
+    exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hB hY0.le) (by linarith)
+  have hSU : S < -237.934 := by
+    dsimp [S]
+    linarith only [h10,h11,h8,h9,H6,H7,hSig]
+  have hU : U≤A*X*L+(0.184*Q+8.396)*X+(6.05*Q+158.745)*X/L+
+      (5.048*Q^2+152.085*Q+1731.270)*X/L^2+
+      B*Y*Real.log L+(5.254*Q^2+121.765*Q+939.260)*Y+
+      (80.768*Q^2+1753.168*Q+11605.056)*X/L^3 := by
+    dsimp [U]
+    rw [h5]
+    linarith only [H1,H2,H3,H4]
+  change A*X*L+B*X+C*X/L+D*X/L^2+E+R/L+2*A*(X-Real.sqrt 2)+
+      B*(Y*(Real.log (L/2)-Real.log l)+4*(X-Y)/L)+
+      C*(Y*(1/l-2/L)+8*(X-Y)/L^2)+
+      D*(Y*(1/(2*l^2)-2/L^2)+16*(X-Y)/L^3)+
+      E*(Real.log L-Real.log l)+R*(1/l-1/L)+1.45 < _
+  rw [hExpand]
+  linarith only [hSmall,hSU,hU]
+
+-- End-to-end actual public count with the strict original EP1
+-- coefficient target. Conditional only on the original primitive
+-- zero-line hypotheses and isolated principal RH source.
+theorem actual_real_ep1 (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ℕ) (ha : IsUnit (a:ZMod q))
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {x : ℝ} (hx : (q:ℝ)≤x) :
+    |publicCountReal q a x-classicalLi x/(q.totient:ℝ)|<ep1Target q x := by
+  let Q := Real.log (q:ℝ)
+  let L := Real.log x
+  let X := Real.sqrt x
+  let Y := Real.sqrt X
+  let A := 1/(8*Real.pi*(q.totient:ℝ))+1/(6*Real.pi)
+  let B := 0.184*Q+8.250
+  let C := 5.314*Q+125.7442
+  let D := 5.048*Q^2+109.573*Q+725.316
+  let E := 2.015*Q+0.5
+  let R := uniformR Q
+  have hqR : (3:ℝ)≤q := by exact_mod_cast hq
+  have hx3 : 3≤x := hqR.trans hx
+  have hx2 : 2≤x := by linarith
+  have hx0 : 0<x := by linarith
+  have hQ : 0≤Q := Real.log_nonneg (by linarith)
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hX : 0<X := Real.sqrt_pos.2 hx0
+  have hφN : 2≤q.totient := by
+    have H := Dashi.GRHEPParityExact.primitive_odd_census hq
+    have hpos := Nat.totient_pos.mpr (show 0<q by omega)
+    omega
+  have hφ : (2:ℝ)≤q.totient := by exact_mod_cast hφN
+  have hA : 0≤A := by dsimp [A]; positivity
+  have hB : 0≤B := by dsimp [B]; positivity
+  have hC : 0≤C := by dsimp [C]; positivity
+  have hD : 0≤D := by dsimp [D]; positivity
+  have hE : 0≤E := by dsimp [E]; positivity
+  have hR : 0≤R := by dsimp [R,uniformR]; positivity
+  have hY : Y=Real.exp (L/4) := by
+    have hY0 : 0<Y := Real.sqrt_pos.2 hX
+    have he : Real.log Y=L/4 := by
+      dsimp [Y,X,L]
+      rw [Real.log_sqrt (Real.sqrt_nonneg x),Real.log_sqrt hx0.le]
+      ring
+    rw [← he,Real.exp_log hY0]
+  have hθ (u : ℝ) (hu : u∈Icc 2 x) :
+      |thetaReal (a:ZMod q) u-u/(q.totient:ℝ)|≤thetaEnvelope A B C D E R u := by
+    have H := actual_real_theta_ep1_input hs hq (a:ZMod q) ha hGRH hu.1
+    apply H.trans
+    unfold ep3PublishedMain thetaEnvelope
+    dsimp [A,B,C,D,E,R,Q]
+    have H' := mul_nonneg (Real.sqrt_nonneg u) (show 0≤(1.4262:ℝ) by norm_num)
+    nlinarith
+  have H := actual_abel_weighted_bound q a hx2 hφ hA hB hC hD hE hR hθ
+  have H1 := mul_le_mul_of_nonneg_left (split_log_one hx3) hB
+  have H2 := mul_le_mul_of_nonneg_left (split_log_two hx3) hC
+  have H3 := mul_le_mul_of_nonneg_left (split_log_three hx3) hD
+  have HS := ep1_signed_scalar hQ hL hX hY hφ
+  dsimp at H HS
+  unfold ep1Target
+  dsimp [A,B,C,D,E,R,L,Q,X,Y] at *
+  linarith only [H,H1,H2,H3,HS]
+
+-- Original EP3 piecewise remainder, using the stronger uniform
+-- bound and the already-certified e enclosure. No interval grid.
+theorem uniformR_lt_epR1 {q : ℕ} (hq : 3≤q) :
+    uniformR (Real.log (q:ℝ))<epR1 q := by
+  let Q := Real.log (q:ℝ)
+  have hq0 : 0<(q:ℝ) := by exact_mod_cast (show 0<q by omega)
+  have hQ : 0≤Q := Real.log_nonneg (by exact_mod_cast (show 1≤q by omega))
+  have hExp12 : Real.exp 12<400000 := by
+    have H := pow_le_pow_left₀ (Real.exp_pos 1).le ep3_exp_one_bounds.2 12
+    rw [← Real.exp_nat_mul] at H
+    norm_num at H
+    exact H.trans_lt (by norm_num)
+  have hExp13 : 400000<Real.exp 13 := by
+    have H := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2.7) ep3_exp_one_bounds.1 13
+    rw [← Real.exp_nat_mul] at H
+    norm_num at H
+    exact (by norm_num : (400000:ℝ)<2.7^13).trans_le H
+  unfold epR1 uniformR
+  dsimp
+  split_ifs with h h'
+  · have hqr : (q:ℝ)<400000 := by exact_mod_cast h
+    have h13 : Q<13 := (Real.log_lt_iff_lt_exp hq0).2 (hqr.trans hExp13)
+    have h1 : 0≤0.014*Real.sqrt (q:ℝ)*Q := by positivity
+    have h2 : 0≤0.034*Real.sqrt (q:ℝ) := by positivity
+    linarith
+  · have hqr : (400000:ℝ)≤q := by exact_mod_cast (show 400000≤q by omega)
+    have h12 : 12≤Q := (Real.le_log_iff_exp_le hq0).2 (hExp12.le.trans hqr)
+    nlinarith [sq_nonneg (Q-12)]
+  · have hqr : (400000:ℝ)≤q := by exact_mod_cast (show 400000≤q by omega)
+    have h12 : 12≤Q := (Real.le_log_iff_exp_le hq0).2 (hExp12.le.trans hqr)
+    have hlog : 0≤Real.log Q := Real.log_nonneg (by linarith)
+    have hpos : 0≤0.297*Real.log Q*Q^2 := by positivity
+    nlinarith [sq_nonneg (Q-12)]
+
+theorem actual_real_ep3_original (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {x : ℝ} (hx : 2≤x) :
+    |psiReal a x-x/(q.totient:ℝ)|<ep3PublishedMain q x+epR1 q := by
+  have H := actual_real_ep3_published hs hq a ha hGRH hx
+  have HR := uniformR_lt_epR1 hq
+  linarith
+
+#print axioms ep1_signed_scalar
+#print axioms actual_real_ep1
+#print axioms actual_real_ep3_original
+
 end Dashi.GRHEPPublicEP1Exact
