@@ -688,3 +688,33 @@ tangentFibreCollision =
 tangentFibreNotClosed :
   C.ConsumerSufficient tangentCentroidNormal proj₁ → ⊥
 tangentFibreNotClosed = C.nonDescentWitnessBlocksSufficiency tangentFibreCollision
+
+
+-- Regional observer pull: absolute coefficients of chosen rows and
+-- residual vertex-block norms are separately paid. This finite envelope
+-- is valid even for a truncated adjoint solve, provided the actual
+-- residual contribution is included; real dot/norm duality is analytic.
+regionalPulledBudget :
+  ∀ {target : Nat} {observed residual : List (Nat × Nat)} →
+  WeightedEnvelope 2 observed → WeightedEnvelope 2 residual →
+  target ≤ weightedTotal observed + weightedTotal residual →
+  target ≤ weightTotal observed * 2 + weightTotal residual * 2
+regionalPulledBudget o r p =
+  ≤-trans p (+-mono-≤ (weightedEnvelopeSound o) (weightedEnvelopeSound r))
+
+-- Dropping a local row's separator dependence does not identify its
+-- interior coordinate. Adding the other endpoint recovers it on this
+-- exact finite sum chart (no real inverse or solver claim).
+regionalSum : Nat × Nat → Nat
+regionalSum (a , s) = a + s
+
+regionalSumCollision : C.ConsumerNonDescentWitness regionalSum proj₁
+regionalSumCollision = C.consumerNonDescentWitness (1 , 2) (2 , 1) refl (λ ())
+
+regionalSumWithSeparator : Nat × Nat → Nat × Nat
+regionalSumWithSeparator x = regionalSum x , proj₂ x
+
+regionalSumReopen : (x : Nat × Nat) →
+  (proj₁ (regionalSumWithSeparator x) ∸ proj₂ (regionalSumWithSeparator x))
+  ≡ proj₁ x
+regionalSumReopen (a , s) = cancelNuisance a s
