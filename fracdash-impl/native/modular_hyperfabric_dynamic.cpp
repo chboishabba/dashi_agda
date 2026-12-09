@@ -37,14 +37,17 @@ class DynamicGraph {
  // Immutable per-section input plans; hist is only the current exact sum.
  // All old root IDs retain their original meaning in the append-only builder.
  std::vector<uint64_t> hist;const std::vector<uint64_t> initialHist;Roots spectrum;
- struct Delta {std::vector<uint64_t> hist;std::unique_ptr<demand::CT> plan;};
+ struct Delta {
+  std::vector<uint64_t> hist;std::unique_ptr<demand::CT> plan;
+  std::map<unsigned,std::unique_ptr<demand::CT>> inverse;
+ };
  std::vector<Delta> deltas;
  demand::ResidentModes cumulative;
  static constexpr std::size_t maxDeltas=32;
  std::unique_ptr<demand::ConvolutionRows> convolutionRows;
  std::size_t raderKernels=0,blueKernels=0;
  std::unique_ptr<demand::CT> forwardPlan;std::map<unsigned,std::unique_ptr<demand::CT>> inversePlans;
- std::map<std::pair<unsigned,unsigned>,std::size_t> projected;
+ std::map<unsigned,demand::ResidentModes> projected;
  std::map<std::tuple<Op,std::size_t,std::size_t>,std::size_t> forks;
  demand::Paid<Receipt> paid;std::size_t paidBits=0;bool paidAdmitted=false;
 public:
@@ -72,12 +75,11 @@ public:
   uint64_t mass=0;for(auto n:hist){require(n<=bound-mass,"old histogram mass");mass+=n;}
   for(auto n:counts){require(n<=bound-mass,"resident total mass");mass+=n;}
   auto next=hist;for(unsigned i=0;i<Q;++i)next[i]+=counts[i];
-  Delta delta{counts,makePlan(fine,false)};
+  Delta delta{counts,makePlan(fine,false),{}};
   deltas.push_back(std::move(delta)); // all fallible staging before publication
   hist.swap(next);spectrum.clear();
-  // Inverse CT caches are tied to immutable spectrum inputs. Never
-  // feed changed inputs into old point(stage,index) memoization.
-  inversePlans.clear();projected.clear();
+  // Both forward and inverse plans are section-local immutable inputs.
+  // Existing projection folds reopen only their missing suffix as well.
  }
  std::pair<std::size_t,std::size_t> convolutionKernels() const{return {raderKernels,blueKernels};}
  static DynamicGraph fromTranscript(unsigned q,uint64_t B,Context c,const Bytes& bytes,uint64_t lo,uint64_t hi,Limits l={}){
@@ -124,14 +126,35 @@ private:
    [&](std::size_t r,uint64_t e){return multiply(r,dashi_graph_phase(field.get(),e));},
    [&](const Roots& x){return sum(x);});
  }
+ std::size_t sectionMode(std::size_t section,unsigned k){
+  if(!section)return coefficient(*forwardPlan,k,[&](unsigned i){return constant(initialHist[fine.residue[i]]);});
+  auto& d=deltas.at(section-1);
+  return coefficient(*d.plan,k,[&](unsigned i){return constant(d.hist[fine.residue[i]]);});
+ }
  std::size_t mode(unsigned k){
   require(k<fine.n,"mode scope");
   // A previously paid mode reopens only its missing delta plans and
   // exact addition edges. An unqueried mode traverses all its sections.
   return cumulative.get(k,deltas.size(),
-   [&](unsigned mode){return coefficient(*forwardPlan,mode,[&](unsigned i){return constant(initialHist[fine.residue[i]]);});},
-   [&](std::size_t i,unsigned mode){auto& d=deltas[i];return coefficient(*d.plan,mode,[&](unsigned j){return constant(d.hist[fine.residue[j]]);});},
+   [&](unsigned mode){return sectionMode(0,mode);},
+   [&](std::size_t i,unsigned mode){return sectionMode(i+1,mode);},
    [&](std::size_t a,std::size_t b){return sharedFork(Op::plus,a,b);});
+ }
+ std::size_t sectionProjection(std::size_t section,const unit_chart& coarse,unsigned a){
+  unsigned q=coarse.q;
+  auto& plans=section?deltas.at(section-1).inverse:inversePlans;
+  const auto& bins=section?deltas.at(section-1).hist:initialHist;
+  auto& ptr=plans[q];if(!ptr)ptr=makePlan(coarse,true);
+  Z p=prime;uint64_t inv=boost::multiprecision::powm(Z(coarse.n),p-2,p).convert_to<uint64_t>();
+  std::size_t r=constant(0);
+  if(coarse.index[a]>=0){
+   r=coefficient(*ptr,unsigned(coarse.index[a]),[&](unsigned k){unsigned j;require(dashi_graph_inflate(field.get(),q,k,&j),"inflate");return sectionMode(section,j);});
+   r=multiply(r,inv);
+  }
+  // Retain the original nonunit sideband in its OWN section. A fine
+  // nonunit can become a unit in the coarse chart.
+  for(unsigned i=a;i<Q;i+=q)if(fine.index[i]<0&&bins[i])r=sharedFork(Op::plus,r,constant(bins[i]));
+  return r;
  }
  std::size_t directMode(unsigned k){
   require(k<fine.n,"mode scope");Roots terms;
@@ -151,14 +174,14 @@ public:
   auto result=readPaid(choice.roots);require(result.counts.cells==choice.missing,"portfolio quote mismatch");
   return {std::move(choice.roots),std::move(result),choice.missing};
  }
- Roots projectSelected(unsigned q,const std::vector<unsigned>& residues){unit_chart c;require(q&&Q%q==0&&chart_any(q,&c),"projection scope");for(auto a:residues)require(a<q,"residue scope");
-  auto& ptr=inversePlans[q];if(!ptr)ptr=makePlan(c,true);
-  Z p=prime;uint64_t inv=boost::multiprecision::powm(Z(c.n),p-2,p).convert_to<uint64_t>();Roots out;
-  for(auto a:residues){auto key=std::make_pair(q,a);auto hit=projected.find(key);if(hit!=projected.end()){out.push_back(hit->second);continue;}
-   std::size_t r=constant(0);if(c.index[a]>=0){r=coefficient(*ptr,unsigned(c.index[a]),[&](unsigned k){unsigned j;require(dashi_graph_inflate(field.get(),q,k,&j),"inflate");return mode(j);});r=multiply(r,inv);}
-   for(unsigned i=a;i<Q;i+=q)if(fine.index[i]<0&&hist[i])r=sharedFork(Op::plus,r,constant(hist[i]));
-   projected.emplace(key,r);out.push_back(r);
-  }return out;
+ Roots projectSelected(unsigned q,const std::vector<unsigned>& residues){
+  unit_chart c;require(q&&Q%q==0&&chart_any(q,&c),"projection scope");for(auto a:residues)require(a<q,"residue scope");
+  auto& fold=projected[q];Roots out;
+  for(auto a:residues)out.push_back(fold.get(a,deltas.size(),
+    [&](unsigned a){return sectionProjection(0,c,a);},
+    [&](std::size_t i,unsigned a){return sectionProjection(i+1,c,a);},
+    [&](std::size_t a,std::size_t b){return sharedFork(Op::plus,a,b);}));
+  return out;
  }
  Roots project(unsigned q){require(q&&q<=Q&&Q%q==0,"projection scope");std::vector<unsigned> a;for(unsigned i=0;i<q;++i)a.push_back(i);return projectSelected(q,a);}
  // Local immutable source/compiler scope only. External wire readers still
@@ -277,15 +300,27 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
   for(unsigned n=2;n<=500;++n){bool p=true;for(unsigned d=2;d<=n/d;++d)if(n%d==0){p=false;break;}if(p)++(n<=100?a:n<=250?b:c)[n%Q];}
   DynamicGraph g(Q,500,ctx,a,big);auto prime=g.fieldPrime(),root=g.phaseRoot();auto order=g.phaseOrder();unit_chart chart;ck(chart_any(Q,&chart));
   std::vector<unsigned> ks{0,chart.n-1};auto old=g.selectModes(ks);auto oldPaid=g.readPaid(old);auto kernels=g.convolutionKernels();
+  // Avoid inadvertently demanding an entire large inverse chart in a
+  // selected-mode test. Small charts cover all divisors and nonunits.
+  unsigned cq=Q<=121?Q:1;auto oldProjection=g.projectSelected(cq,{0,cq-1});auto oldProjected=g.readPaid(oldProjection);
   for(unsigned step=0;step<2;++step){
    g.appendHistogram(step?c:b);ck(g.generation()==step+1&&g.fieldPrime()==prime&&g.phaseRoot()==root&&g.phaseOrder()==order);
    ck(g.readPaid(old).counts.cells==0&&g.readPaid(old).values==oldPaid.values);
+   ck(g.readPaid(oldProjection).counts.cells==0&&g.readPaid(oldProjection).values==oldProjected.values);
    auto selected=g.selectModes({0,chart.n-1,chart.n/2});auto answer=g.readPaid(selected);uint64_t expected[CRT_MAX];ck(g.reference(expected));
    ck(g.readback(answer.values[0].r)==expected[0]&&g.readback(answer.values[1].r)==expected[chart.n-1]&&g.readback(answer.values[2].r)==expected[chart.n/2]);
    ck(g.readPaid(selected).counts.cells==0);
    ScopedDynamicRead external(g,selected);ck(external.read(external.bytes()).values==answer.values);
    for(unsigned i=0;i<Q;++i)total[i]=a[i]+b[i]+(step?c[i]:0);
-   auto projected=g.readPaid(g.projectSelected(Q,{0,Q-1}));ck(g.readback(projected.values[0].r)==total[0]&&g.readback(projected.values[1].r)==total[Q-1]);
+   auto roots=g.projectSelected(cq,{0,cq-1});auto projected=g.readPaid(roots);
+   std::vector<uint64_t> want(cq);for(unsigned i=0;i<Q;++i)want[i%cq]+=total[i];
+   ck(g.readback(projected.values[0].r)==want[0]&&g.readback(projected.values[1].r)==want[cq-1]);
+   ck(g.readPaid(roots).counts.cells==0);
+   if(Q<=121)for(unsigned q=1;q<=Q;++q)if(Q%q==0){
+    auto got=g.readPaid(g.project(q));std::vector<uint64_t> fold(q);
+    for(unsigned i=0;i<Q;++i)fold[i%q]+=total[i];
+    for(unsigned a=0;a<q;++a)ck(g.readback(got.values[a].r)==fold[a]);
+   }
   }
   auto gen=g.generation();auto invalid=a;invalid[0]=501;reject([&]{g.appendHistogram(invalid);});ck(g.generation()==gen);
   auto k=g.convolutionKernels();ck(k.first>=kernels.first&&k.second>=kernels.second);

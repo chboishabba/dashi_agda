@@ -15,7 +15,7 @@ struct Graph {uint64_t p;std::vector<Cell> cells;std::map<uint64_t,Id> constants
  Roots children(Id i)const{auto c=cells[i];return c.kind?Roots{c.a,c.b}:Roots{};}
  template<class Lookup> uint64_t eval(Id i,Lookup get)const{auto c=cells[i];return !c.kind?c.v:c.kind==1?(get(c.a)+get(c.b))%p:mulmod(get(c.a),get(c.b),p);}
 };
-int main(){size_t comparisons=0,first=0,full=0,repeats=0,loads=0;
+int main(){size_t comparisons=0,first=0,full=0,repeats=0,loads=0,resident_modes=0,resident_repeats=0;
  for(auto [N,n,kind]:std::vector<std::tuple<unsigned,unsigned,unsigned>>{{2,2,1},{17,17,1},{13,13,2},{51,17,1},{65,13,2},{25,25,2},{257,257,1},{97,97,2}}){
   unsigned m=n-1;if(kind==2){m=1;while(m<2*n-1)m*=2;}
   unsigned J=std::lcm(N,std::lcm(kind==1?n:2*n,m));uint64_t p=J+1;while(!prime(p))p+=J;
@@ -32,6 +32,21 @@ int main(){size_t comparisons=0,first=0,full=0,repeats=0,loads=0;
    auto direct=[&](unsigned k){uint64_t s=0;for(unsigned j=0;j<N;++j){auto e=uint64_t(j)*k%N;if(inv)e=(N-e)%N;s=(s+mulmod(x[j],powmod(w,e,p),p))%p;}return s;};
    Roots selected{get(N/2),get(0),get(N/2)};first+=g.cells.size();auto a=read(selected);assert(a.first[0]==direct(N/2)&&a.first[1]==direct(0)&&a.first[2]==a.first[0]);comparisons+=3;assert(read(selected).second==0);++repeats;
    Roots all;for(unsigned k=0;k<N;++k)all.push_back(get(k));full+=g.cells.size();auto b=read(all);for(unsigned k=0;k<N;++k){assert(b.first[k]==direct(k));++comparisons;}assert(read(all).second==0);++repeats;
+   // Same original convolution owner, same field, immutable delta CT,
+   // and actual resident prefix fold in both directions.
+   auto old=get(N/2);auto oldAnswer=read(Roots{old});assert(oldAnswer.second==0);
+   std::vector<uint64_t> y(N);for(unsigned j=0;j<N;++j)y[j]=(5ull*j*j+13*j+7)%p;
+   CT delta(N,{N},inv,[&](const Roots& rs,unsigned step,unsigned k){return conv.get(rs,step,k,load,constant,scalar,sum);});
+   auto getDelta=[&](std::size_t i,unsigned k){assert(i==0);return delta.get(k,[&](unsigned j){return constant(y[j]);},split,[&](Id r,uint64_t e){return scalar(r,powmod(w,e,p));},sum);};
+   ResidentModes resident;
+   auto merged=[&](unsigned k){return resident.get(k,1,get,getDelta,[&](Id l,Id r){return g.op(1,l,r);});};
+   Roots joined;for(unsigned k:{0u,N/2,N-1})joined.push_back(merged(k));
+   auto out=read(joined);
+   unsigned i=0;for(unsigned k:{0u,N/2,N-1}){
+    uint64_t expected=0;for(unsigned j=0;j<N;++j){auto e=uint64_t(j)*k%N;if(inv)e=(N-e)%N;expected=(expected+mulmod((x[j]+y[j])%p,powmod(w,e,p),p))%p;}
+    assert(out.first[i++]==expected);++resident_modes;
+   }
+   assert(read(joined).second==0&&read(Roots{old}).second==0&&read(Roots{old}).first==oldAnswer.first);++resident_repeats;
   }
- }assert(first<full&&loads==16);std::cout<<"PASS comparisons="<<comparisons<<" selected_cells="<<first<<" full_cells="<<full<<" repeat_batches="<<repeats<<" kernel_loads="<<loads<<"\n";
+ }assert(first<full&&loads==16);std::cout<<"PASS comparisons="<<comparisons<<" selected_cells="<<first<<" full_cells="<<full<<" repeat_batches="<<repeats<<" kernel_loads="<<loads<<" resident_modes="<<resident_modes<<" resident_repeats="<<resident_repeats<<"\n";
 }

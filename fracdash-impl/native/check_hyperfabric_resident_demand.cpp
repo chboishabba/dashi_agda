@@ -46,7 +46,7 @@ int main(){
    input.push_back(v);plans.push_back(std::make_unique<CT>(n,std::vector<unsigned>{n},false));
    // Retain a previously queried mode and introduce a new mode on later epochs.
    for(unsigned k:{0u,epoch%n,n-1}){
-    auto prev=requests[k];auto root=mode(k,epoch);assert(requests[k]-prev<=epoch+1);
+    auto root=mode(k,epoch);assert(requests[k]==epoch+1);
     auto answer=read(root);assert(answer.first[0]==direct(k,epoch));cells+=answer.second;++modes;
     auto r=requests[k];assert(mode(k,epoch)==root&&requests[k]==r&&read(root).second==0);++repeated;
     old.push_back(root);oldValues.push_back(answer.first[0]);oldEpoch.push_back(epoch);
