@@ -208,3 +208,22 @@ neuralCV2020 = Sources.sourceReference
   2020
   "10.1145/3414685.3417804"
   "Unbiased residual sampling under the original measure; cheap control integral and correct proposal support required"
+
+
+bispectral2010 : Sources.SourceReference
+bispectral2010 = Sources.sourceReference
+  "Matthias B. Hullin et al."
+  "Acquisition and analysis of bispectral bidirectional reflectance and reradiation distribution functions"
+  "SIGGRAPH 2010"
+  2010
+  "10.1145/1833349.1778834"
+  "Measured bispectral angular reradiation; wavelength conversion is established prior art"
+
+spectralPBRT4 : Sources.SourceReference
+spectralPBRT4 = Sources.sourceReference
+  "Matt Pharr; Wenzel Jakob; Greg Humphreys"
+  "Physically Based Rendering: From Theory to Implementation, fourth edition"
+  "MIT Press"
+  2023
+  "https://www.pbr-book.org/4ed/Radiometry%2C_Spectra%2C_and_Color/Color"
+  "Spectral transport and terminal colour projection; comparator, not DASHI novelty"
