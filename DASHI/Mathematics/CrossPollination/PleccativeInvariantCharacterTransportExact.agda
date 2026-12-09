@@ -76,9 +76,24 @@ pushRows : N.Actor → C.Rows → C.Rows
 pushRows a p = C.pullRows (N.inverse a) p
 
 phasePush : ∀ a p x → F.phase (pushRows a p) (N.act a x) ≡ F.phase p x
-phasePush a p x =
-  trans (C.phasePull a (pushRows a p) x)
-    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse a) p))
+phasePush N.centralA p x =
+  trans (C.phasePull N.centralA (pushRows N.centralA p) x)
+    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse N.centralA) p))
+phasePush N.centralB p x =
+  trans (C.phasePull N.centralB (pushRows N.centralB p) x)
+    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse N.centralB) p))
+phasePush N.normalizer p x =
+  trans (C.phasePull N.normalizer (pushRows N.normalizer p) x)
+    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse N.normalizer) p))
+phasePush N.inverseA p x =
+  trans (C.phasePull N.inverseA (pushRows N.inverseA p) x)
+    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse N.inverseA) p))
+phasePush N.inverseB p x =
+  trans (C.phasePull N.inverseB (pushRows N.inverseB p) x)
+    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse N.inverseB) p))
+phasePush N.inverseN p x =
+  trans (C.phasePull N.inverseN (pushRows N.inverseN p) x)
+    (cong (λ r → F.phase r x) (C.pullInverse (N.inverse N.inverseN) p))
 
 endpointPhase : ∀ {n} → C.Rows → R.Source n → ℤ
 endpointPhase p s = F.phase p (H.encode4 (R.endpoint s))
