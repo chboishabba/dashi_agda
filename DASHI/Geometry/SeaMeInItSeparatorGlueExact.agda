@@ -131,6 +131,9 @@ thermalSchurDefinition B = trans (Schur.schurDefinition B)
   (cong (Schur.subtract B (Schur.dBlock B)) (Schur.crossDefinition B))
 
 
+-- Prior art: Nikolaus Demmel, Christiane Sommer, Daniel Cremers,
+-- Vladyslav Usenko, Square Root Bundle Adjustment for Large-Scale
+-- Reconstruction (CVPR 2021), DOI 10.1109/CVPR46437.2021.01155.
 -- Square-root Schur seam: exact rational scalar identities underlying
 -- local orthogonal elimination. RTX donor: RTXCoherentTransportExact.
 -- PositiveSchurExact at f75d5ec184f33a0aff64a317cab5111f1b169745.
