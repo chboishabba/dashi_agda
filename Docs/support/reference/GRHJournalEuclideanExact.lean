@@ -244,4 +244,71 @@ theorem frameTrace_character_readout {q lo hi : ℕ} {R : Type*}
   intro a _
   rw [← frameTrace_exhausted hq (ht a) (hc a) (he a)]
 
+-- The resident fold uses exact histograms with the SAME finite residue
+-- index. Every weight is fixed for the entire fold (one field/chart).
+-- This is the mathematical readout contract, not V3 byte extraction.
+def histAdd {q : ℕ} (A B : Fin q → ℕ) : Fin q → ℕ :=
+  fun a => A a+B a
+
+def histFold {q : ℕ} : List (Fin q → ℕ) → Fin q → ℕ
+  | [] => fun _ => 0
+  | A :: xs => histAdd A (histFold xs)
+
+def fixedMode {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (H : Fin q → ℕ) : R :=
+  ∑ a : Fin q, (H a : R)*weight a
+
+theorem histFold_append {q : ℕ} (xs ys : List (Fin q → ℕ)) :
+    histFold (xs++ys)=histAdd (histFold xs) (histFold ys) := by
+  induction xs with
+  | nil => funext a; simp [histFold,histAdd]
+  | cons A xs ih =>
+    simp only [List.cons_append,histFold,ih]
+    funext a
+    simp only [histAdd,Nat.add_assoc]
+
+theorem fixedMode_add {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (A B : Fin q → ℕ) :
+    fixedMode weight (histAdd A B)=fixedMode weight A+fixedMode weight B := by
+  unfold fixedMode histAdd
+  simp only [Nat.cast_add,add_mul,Finset.sum_add_distrib]
+
+-- A previously paid coordinate can be extended with ONLY the missing
+-- suffix. The old coordinate is the exact one for the old section list.
+theorem fixedMode_reopen {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (old suffix : List (Fin q → ℕ)) (paid : R)
+    (hpaid : paid=fixedMode weight (histFold old)) :
+    fixedMode weight (histFold (old++suffix)) =
+      paid+fixedMode weight (histFold suffix) := by
+  rw [histFold_append,fixedMode_add,hpaid]
+
+-- Reopening through two successive epochs agrees with one larger suffix.
+theorem fixedMode_reopen_assoc {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (old d₁ d₂ : List (Fin q → ℕ)) :
+    (fixedMode weight (histFold old)+fixedMode weight (histFold d₁))+
+      fixedMode weight (histFold d₂) =
+    fixedMode weight (histFold (old++(d₁++d₂))) := by
+  rw [histFold_append,fixedMode_add,histFold_append,fixedMode_add,add_assoc]
+
+def histMass {q : ℕ} (H : Fin q → ℕ) : ℕ := ∑ a : Fin q, H a
+
+theorem histMass_add {q : ℕ} (A B : Fin q → ℕ) :
+    histMass (histAdd A B)=histMass A+histMass B := by
+  unfold histMass histAdd
+  exact Finset.sum_add_distrib
+
+-- The *total* integer count mass, including nonunits, must remain
+-- below the immutable auxiliary prime. Individual child bounds do not
+-- imply the combined bound. These lemmas explain the native guard.
+theorem resident_bin_lt {q p B : ℕ} (H : Fin q → ℕ)
+    (hm : histMass H≤B) (hp : B<p) (a : Fin q) : H a<p := by
+  have h : H a≤histMass H := by
+    unfold histMass
+    exact Finset.single_le_sum (fun b _ => Nat.zero_le (H b)) (Finset.mem_univ a)
+  exact (h.trans hm).trans_lt hp
+
+theorem resident_lift_unique {n m B p : ℕ}
+    (hn : n≤B) (hm : m≤B) (hp : B<p) (he : n%p=m%p) : n=m := by
+  simpa only [Nat.mod_eq_of_lt (hn.trans_lt hp),Nat.mod_eq_of_lt (hm.trans_lt hp)] using he
+
 end Dashi.GRHJournalEuclideanExact

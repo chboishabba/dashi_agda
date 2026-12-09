@@ -338,4 +338,12 @@ theorem exhausted_character_glue {q lo mid hi : ℕ} {R : Type*} [Semiring R]
 #print axioms Dashi.GRHEPLocalPowerBudgetExact.intervalLedger_margin_square
 #print axioms Dashi.GRHEPLocalPowerBudgetExact.mergeLedger_assoc
 
+#print axioms Dashi.GRHJournalEuclideanExact.histFold_append
+#print axioms Dashi.GRHJournalEuclideanExact.fixedMode_add
+#print axioms Dashi.GRHJournalEuclideanExact.fixedMode_reopen
+#print axioms Dashi.GRHJournalEuclideanExact.fixedMode_reopen_assoc
+#print axioms Dashi.GRHJournalEuclideanExact.histMass_add
+#print axioms Dashi.GRHJournalEuclideanExact.resident_bin_lt
+#print axioms Dashi.GRHJournalEuclideanExact.resident_lift_unique
+
 end Dashi.GRHEPAlpogeUnconditionalExact
