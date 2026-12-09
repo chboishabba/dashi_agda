@@ -9367,3 +9367,8 @@ toeSensibLawLegalLaneDoesNotRetargetDischargedFleetFibres :
   SensibLawGovTOE.legalGovernanceLaneRetargetsDischargedFleetFibres ≡ false
 toeSensibLawLegalLaneDoesNotRetargetDischargedFleetFibres =
   SensibLawGovTOE.sensibLawLegalLaneDoesNotRetargetDischargedFleetFibres
+
+-- Reuse exact current YM/RH non-promotion proofs.
+-- The bridge imports theorem-bearing owners only.
+-- It does not identify YM with RH and does not promote either lane to TOE.
+import DASHI.Unified.YMRHNonPromotionTOEBridgeExact

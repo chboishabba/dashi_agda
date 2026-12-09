@@ -235,6 +235,9 @@ on:
       - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
       - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
       - 'DASHI/Law/SensibLawITIRParityEverything.agda'
+      - 'DASHI/Unified/YMRHNonPromotionTOEBridgeExact.agda'
+      - 'DASHI/Physics/Closure/YangMillsMassGapBoundary.agda'
+      - 'DASHI/Analysis/RiemannG2CurrentDirectOneLeafFrontierExact.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
@@ -1569,6 +1572,7 @@ jobs:
             DASHI/Core/CompositionalComplianceExact.agda
             DASHI/Law/LegalAuthorityCitationExact.agda
             DASHI/Law/SensibLawITIRParityEverything.agda
+            DASHI/Unified/YMRHNonPromotionTOEBridgeExact.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
