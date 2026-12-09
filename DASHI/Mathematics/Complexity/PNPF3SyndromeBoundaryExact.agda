@@ -249,7 +249,7 @@ module GlobalComplement where
     addV (addV a b) c ≡ addV a (addV b c)
   assocV [] [] [] = refl
   assocV (a ∷ as) (b ∷ bs) (c ∷ cs) =
-    cong₂ _∷_ (F.triAdd-assoc a b c) (assocV as bs cs)
+    cong₂ _∷_ (sym (F.triAdd-assoc a b c)) (assocV as bs cs)
 
   commV : ∀ {n} (a b : V n) → addV a b ≡ addV b a
   commV [] [] = refl
