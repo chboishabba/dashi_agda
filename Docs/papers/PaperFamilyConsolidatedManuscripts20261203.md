@@ -194,3 +194,8 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — GRH strict original EP1/EP3 source-terminal follow-up
 
 #1559 [a9d88ad4](https://github.com/chboishabba/dashi_agda/commit/a9d88ad4d2407e269468384e8a7bb635ed7db250) actual paired principal-value li, weighted oriented Abel integrals, strict original EP1 coefficients, strict original piecewise EP3 and existing least-prime receiver source-written. Hypotheses restricted to primitive divisors of q plus existing PrincipalSource. Paper9/roadmap reconciled. Local kernel/axiom audit and principal donor compatibility remain; no other terminal claim changed.
+
+
+## 9 December 2026 — unconditional EP composition candidate
+
+#1559 [db666e30](https://github.com/chboishabba/dashi_agda/commit/db666e30074bceaa5d70e9cfebbfed245b700a3e) and #1533 [add4ded6](https://github.com/chboishabba/dashi_agda/commit/add4ded6473cb426858627805695858ccb9dd237): adopt independently machine-verified compact RH/GRH and same-toolchain strict Schoenfeld; direct same-object EP1/EP3 and interval consumer candidates remove analytical hypotheses. Local graph/audit fixtures PASS; real graph and kernel acceptance blocked by missing Lean/Lake. Paper9 and controlling roadmap reconciled; independent spectral proof separate, no other terminal claim changed.
