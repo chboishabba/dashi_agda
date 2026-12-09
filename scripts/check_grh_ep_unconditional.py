@@ -232,7 +232,7 @@ def main():
     if args.receipt is not None:
         # Use the checked-in emitter and scheduler, not caller-supplied Lean code.
         reference = ep/'scripts/reference'
-        for name in ('grh_ep_receipt_lean.py','grh_ep_interval.py'):
+        for name in ('grh_ep_receipt_lean.py','grh_ep_interval.py','grh_ep_weighted_interval.py'):
             src = reference/name
             rel = str(src.relative_to(ep))
             require(git(ep,'rev-parse','HEAD:'+rel)==git(ep,'hash-object','--no-filters',str(src)),
