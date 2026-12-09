@@ -437,6 +437,14 @@ on:
       - 'DASHI/Unified/Physics.agda'
       - 'DASHI/Unifier.agda'
       - 'Docs/diagrams/ym_toe_r559_convergence.puml'
+      - 'DASHI/Moonshine/OggSSPP2F4CurveShearReflectionExact.agda'
+      - 'DASHI/Unified/ArithmeticMoonshine.agda'
+      - 'DASHI/Reasoning/ClaimAuditManifestExact.agda'
+      - 'DASHI/Law/SensibLawGovernedLegalNetworkStrategyExact.agda'
+      - 'DASHI/Law/SensibLawITIRParityEverything.agda'
+      - 'DASHI/Interop/SensibLawSemanticPromotionPolicy.agda'
+      - 'DASHI/Unified/TOELegalGovernanceHandoffExact.agda'
+      - 'DASHI/Unified/TOE369InvariantRegressionExact.agda'
       - 'DASHI/Physics/Closure/Everything.agda'
       - 'Docs/bridges/GovernedLegalWorkflowTOEHandoff20261027.md'
       - 'Docs/diagrams/governed_legal_source_authority_toe.puml'
@@ -1756,6 +1764,9 @@ jobs:
             DASHI/Core/ITIRGovernanceControlCaseExact.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
+            DASHI/Moonshine/OggSSPP2F4CurveShearReflectionExact.agda
+            DASHI/Unified/TOELegalGovernanceHandoffExact.agda
+            DASHI/Unified/TOE369InvariantRegressionExact.agda
           )
           for source in "${sources[@]}"; do
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|NON_TERMINATING|TERMINATING|NO_POSITIVITY_CHECK' "$source"; then

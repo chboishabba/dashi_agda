@@ -1309,6 +1309,7 @@ open import Agda.Builtin.Bool using (false)
 open import Agda.Builtin.Equality using (_≡_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 
+import DASHI.Unified.TOELegalGovernanceHandoffExact
 ------------------------------------------------------------------------
 -- Focused TOE aggregate: generic symmetry-resolved fibre calculus plus the
 -- existing SSP/369 representation-reduction and physics instances.
@@ -11359,3 +11360,7 @@ toeFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
 
 -- Prime-gap SOTA: exact shift-two BIDI; larger published bounds remain distinct.
 import DASHI.Arithmetic.TwinPrimeSOTABoundedGapBidiExact as PrimeGapSOTABidi
+
+import DASHI.Unified.ArithmeticMoonshine
+import DASHI.Moonshine.OggSSPP2F4CurveShearReflectionExact
+import DASHI.Unified.TOE369InvariantRegressionExact
