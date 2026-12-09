@@ -3424,3 +3424,28 @@ unified369MaxCutZKPFrame :
   ParetoSnowballTOE.TOEZKPFrame
 unified369MaxCutZKPFrame =
   MaxCut369.canonicalTOE369MaxCutZKPFrame
+------------------------------------------------------------------------
+-- Current max-cut + generic hyperfabric convergence.
+------------------------------------------------------------------------
+
+import DASHI.Unified.TOECurrentMaxCutHyperfabricExact as CurrentHyper
+
+unifiedCurrentMaxCutHyperfabricReceipt :
+  CurrentHyper.TOECurrentMaxCutHyperfabricReceipt
+unifiedCurrentMaxCutHyperfabricReceipt =
+  CurrentHyper.canonicalTOECurrentMaxCutHyperfabricReceipt
+
+unifiedCurrentHyperformNineCount :
+  CurrentHyper.HyperformNineCountProof
+unifiedCurrentHyperformNineCount =
+  CurrentHyper.currentHyperformNineCount
+
+unifiedCurrentHyperformTwentySevenCount :
+  CurrentHyper.HyperformTwentySevenCountProof
+unifiedCurrentHyperformTwentySevenCount =
+  CurrentHyper.currentHyperformTwentySevenCount
+
+unifiedCurrentHyperformEightyOneCount :
+  CurrentHyper.HyperformEightyOneCountProof
+unifiedCurrentHyperformEightyOneCount =
+  CurrentHyper.currentHyperformEightyOneCount
