@@ -1,5 +1,80 @@
 # Paper 7 Terminal Composition Draft: Terminal Composition And Blocker Map
 
+Author: Johl Brown
+
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+Existing cross-gate receipts compose finite carrier witnesses and construct a partial TOE candidate. The preferred selected continuum recovery removes an independent diagonal-measure identity and total-limit authority from the shared pre-gap route, but the physical local net, Hilbert/action/stress, matter source, arithmetic and empirical premises remain distinct. The terminal product is already available at its stated scope; no physical closure follows from arbitrary Set-valued fields.
+
+A stable joint relative reconstruction criterion adds a quantitative composition receiver.
+
+## Main results and proof dependencies
+
+### Typed composition with actual metrics, domains and resource
+
+The original GovernedIndexedResidualCubeExact and IndexedCubeGeometryChartExact give eight typed vertices, six faces and reversible charts; latest homogeneous CommutingActions handles arbitrary permutations. On finite ideals of a poset, actual enabled contextual diamonds imply endpoint coherence: move the first target action left across incomparable actions and induct. Two-order admission is required, not equality on an accidentally common terminal subset. Augment the state by additive cost; equality on all subpaths is equivalent to equality of reachable cost diamonds. With local discrepancy eta the global discrepancy is <=n(n-1)eta/2. [Proof §11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). No identity of proof paths, intermediate histories, or cost of finding the schedule.
+
+The same-source analytic composition is quantitative: positive lower frame bound iff bounded linear reopening, with explicit relative row and clean-band angle bounds. For joint forced operators complementary row estimates yield only an a priori bound until compatible range is proved. Transport the actual kinetic metric G'=U*GU and domain, not coordinate labels. [Proof §§2–3,7,9](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Native history donor [#1560](https://github.com/chboishabba/dashi_agda/blob/54273d2e49a294aa5bfa53aae5934d21c969d522/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) reports exact checkpoint restart and synthetic linked native differential (15 wires, 45 processes, 913 source steps); real keyed Blaze capture remains open; tested aggregate gate updated below. None supplies a common physical action/clock or a universal language execution theorem.
+
+The exact conditional midpoint chain in [proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives a concrete nonnegative telescoping budget on the actual P25 readouts; upper bounds use distinct prefix midpoint laws. In the native history owner [#1560 0852dcc2](https://github.com/chboishabba/dashi_agda/blob/0852dcc293e7002b9f6db230bfdaaac4b98544cc/fracdash-impl/native/literal_continuation_cfg.hpp), checked add and bounded indexed memory have source-written lowering into the existing literal continuation CFG, with original full scan, exact macro clock and certificate reopen. Do not infer compiled or actual keyed Blaze acceptance. The [whole-garment typed weld](https://github.com/chboishabba/dashi_agda/blob/eef24ef6f842e056da82e00bc3a0361c2d95b24f/Docs/roadmaps/SeaMeInItMorphologyHyperfabric20261206.md) is another actual source-controlled conditional composition, not physical TOE closure.
+
+[Latest actual native aggregate roadmap](https://github.com/chboishabba/dashi_agda/blob/9d1d6f2ac5d8b4849533ec3d0ab91f4a984d61bd/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) now reports exact 18-blob GCC14 aggregate build and bounded CFG replay (84 seeds,761 macros,201790 microsteps,726 tamper and 726 budget refusals); actual aggregate linked synthetic and ordered scalar ABI campaigns 4096 JS inputs and ten native histories/547 steps. This pays aggregate compilation/tested dispatch and finite scalar arity synthetic gates, NOT actual keyed Blaze host capture, arbitrary types, ownership or source-statement atomicity. The [guarded capture gate](https://github.com/chboishabba/dashi_agda/blob/9d1d6f2ac5d8b4849533ec3d0ab91f4a984d61bd/scripts/compiler_frontend_graph_20261201/check_blaze_guarded_capture.js) is source-written. Exact midpoint prefix correction (§17) and proof-preserving core lookup on original PNP are concrete examples of paying intermediate state, not general path equality.
+
+The [actual native history roadmap](https://github.com/chboishabba/dashi_agda/blob/2fa4edfa30ff5b060a6dac83ce9f5b0b96f9e507/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) reports exact GCC aggregate guarded build, 13 selected histories, 52 processes, 1510 lowered steps and checkpoint/state parity; latest frame-owned/shared memory source tests at 2fa4edfa are source changes, not newly inspected execution. Actual keyed Blaze capture, generalized ownership/type/instance and kernel remain. [Thin-path conditional chain §19](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) requires actual conditional domain at every composed readout; endpoint equality alone cannot pay loss.
+
+### Scope of inherited mathematical tools — 6 December
+
+The [mathematical reconstruction note](../ResidualDirectionalArithmeticManuscript20261206.md) contracts inherited representation dependencies: arbitrary finite recharting, rational cyclic product descent, sectioned completeness, joint-vs-marginal separation and coherent phase histories have written proof bodies. Native acceptance, full analytic/spectral/topological integration and physical common-source closure are still separate. The existing terminal composition remains the owner; these are not new physical inhabitants of its required fields.
+
+### Existing cross-gate composition
+Canonical Gate1/6 DHR limit, Gate5 Stone/GNS, Gate7 mass/mixing and Gate8 term3 DHR/Yukawa receipts compose definitionally equal finite matrices and selected carrier data. The terminal module already constructs a partial physical closure inhabitant. R131/R457 wrapper debt and generic Monster classifier/isotypic assembly are not primitive source obligations.
+
+### True terminal cut
+Require actual YM/QFT target identity, stress/metric/action laws, arithmetic CM source equivalence, physical Hilbert/g-TPS/Hamiltonian and quantum minimizer continuum, calibrated matter observables, held-out prediction and independent replication. These are substantive physical premises, not generated by the composition code. Reuse existing wrappers and do not construct another terminal product.
+
+### Dependency-contracted terminal composition
+
+[R440](https://github.com/chboishabba/dashi_agda/blob/7d4061fcf9d14b1a291eca6370a17ebff2ddbdfd/DASHI/Physics/YangMills/BalabanClayT5BoundedWeakPreGapCoreRound440Exact.agda) supplies same-family reconstruction and covariance transport without an unrestricted total scalar limit; retain the actual source estimates and actual reconstruction. Paper 9's concrete intended original sameReal proof is an arithmetic donor, not a proof of all CM or physical terms. Paper 2's coupled monopole/quadrupole construction remains prepared-family and finite-domain. [PhysicallyClosedTOE](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Unified/DASHITOETerminalMaxCutExact.agda) still requires actual state, action, controlled reductions, stress, Einstein closure, calibrated observables, held-out success and independent replication. Do not fill these Set fields with unrelated inhabited types. Reuse original cross-gate composition after actual physical sources and compatibility are established.
+
+### Shared continuum dependency update
+
+The actual selected diagonal and moment recovery now includes the typed adjacent-defect Cauchy telescope, selected polynomial-moment upper bound and common expectation/Gram scalar algebra. See [source-owner audit](https://github.com/chboishabba/dashi_agda/blob/210ba5dde5aa46582777958954bfb2230711b178/Docs/physics/YMClaySelectedT5DiagonalMomentRecovery20261203.md). No total real sequence limit or independent generic moment framework needed on the preferred path. The actual source marked estimates, chosen test class, physical reconstruction and same-H/local representation obligations remain. Migration preserves old source blobs but does not certify them. Historical iteration numbers are not mathematical dependencies.
+
+### Recovered shared source interfaces
+
+The restored original Wilson local-loop family, marked normalized derivative, arbitrary real reflected-word identity, source-first clustering and minimal Ward nontriviality interfaces are present at 61bb918a6ce0fae254c68410a943cd96a9c86566; see Paper3's current theorem section. The original forward cyclic-image left action in Paper4 is also source-written. These shrink upstream obligations, not the actual shared physical state/action/representation laws. Restore source identity and use existing terminal composition after inhabiting actual premises, rather than new product wrappers. No claim that the separately typed finite/continuum systems coincide.
+
+### Source-specific quantitative inputs
+
+The new original Wilson continuous conditional normalization/moment estimates (Paper3), NS joint heat-Gram estimates (Paper1) and exact radial center/exterior coefficient enclosures (Paper2) are source-specific, not replacement terminal compilers. The physical shared action and same-object representation remain required. See the current quantitative source register.
+
+## Original source owners and evidence
+
+Actual [CrossGateCompositionTheorems.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CrossGateCompositionTheorems.agda) (6c68692d) already constructs canonicalGate1Gate6DHRLimitCompositionReceipt, canonicalGate5StoneGNSCarrierFunctorCompositionReceipt, canonicalGate7ElectroweakMassMixingCompositionReceipt, canonicalGate8Term3DHRYukawaCompatibilityReceipt and canonicalGate8CrossGateCompositionTheorems. These thread the same carrier CKM/up/down matrices definitionally; physical masses, generic eigenbasis, absolute Higgs scale, nonidentity DHR action and Gate8 promotion remain false. [TOEPrimitiveMaxCutExact.agda](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/DASHI/Unified/TOEPrimitiveMaxCutExact.agda) explicitly contracts R131/R457 wrapper debt and generic Monster classifier/isotypic assembly; [DASHITOETerminalMaxCutExact.agda](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/DASHI/Unified/DASHITOETerminalMaxCutExact.agda) constructs currentTOECandidate and currentPartialPhysicalClosureInhabitant, but currentPhysicalClosureStatus=physicalClosureOpen. Do not rebuild the terminal product or cross-gate wrappers; fill primitive original-source leaves and propagate through existing compilers.
+
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+[Lean #126 original Hecke terminal](https://github.com/chboishabba/dashi_lean4/blob/99fd05fc20da51df02e0baf6e8496c039ca87c73/Integration/EisensteinJZeroOriginalHeckeTerminalExact.lean) (blob bd6ae270) contains fractionalValue_eq_iff_crossProduct, fractionalValue_mul, character_principal_ray_one, ellipticReciprocal_hasProd, heckeReciprocal_hasProd, and originalEulerTerminal. On the original E36 coprime integral ideal carrier, equality of character ratios iff I*L=K*J; both actual reciprocal rational-prime Euler products are Multipliable, equal and nonzero for Re(s)>3/2. The all-prime local factor and denominator convergence owners are already imported, not open prerequisites. Remaining actual quotient to fractional-ideal group/idèle, standard ideal-indexed series and continuation/FE with normalization; no zero-location conclusion. Distinct E32/BSD source and CM163 degree-41 analytic germ not discharged. Native source-written, kernel pending. Existing arithmetic primitive flags predate these source-written E36 producers; do not treat them as unpaid generic evaluation work, or promote Lean source to local Agda proof.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
+## Further primitive source-owner contraction — 3 December 2026
+
+[UCT analytic spine](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/UnificationUCTFullProofSpineExact.agda) (836fb85c) has actual uct4CrossTermNullityTheorem and asU1aCrossTermNullityTheoremTarget. These apply supplied residual-PDE, operator-regime, unique-continuation applicability and nullity fields to the exact original cross term, not an independent proof of those fields. [four-point compiler](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/UnificationFourPointToParallelogramExact.agda) (afc2477b) identifies fourPointDefectZero with the existing normalized parallelogram law; UCT.7 is not a separate analytic task. UCT.5→6 still requires actual quotient-compatible four-point cancellation. The generic [Jordan–von Neumann interface](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Geometry/UniqueInnerProduct.agda) (bfedf902) has Nat-valued pairing and supplied fromParallelogram field, not a constructed real/complex Hilbert inner product. Once the actual real normed linear quotient and parallelogram law are established, invoke the classical JvN theorem (with original attribution), and certify its concrete native adapter only if claiming native proof. Do not rebuild a generic UCT consumer or present status flags as physical nullity. Actual [Mosco constructed receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3MoscoRecoveryConstructedReceipt.agda) (a8e9f9ea) and [no-pollution constructed receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3NoSpectralPollutionConstructedReceipt.agda) (cd0753a1) set constructed/proved flags and discharge equalities of those flags by refl. Their types do not quantify actual form/sequence/operator spectra. The former mixes historical labels for Mosco conditions, so use the definitions (weak liminf and strong recovery), not condition-number labels. The existing [dual-frame recovery surface](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3MoscoConstructiveSequenceReceipt.agda) canonical Scale and H are both unit types, not the noncollapsed physical carrier. The actual PAWOTG concrete condition owner (a566c560) distinguishes the conditional normalized Gershgorin row-sum estimate and selected p=2 evidence from uniform p≥3 proof. Reuse the recorded construction plan and conditional consumers, but do not promote their flags into physical Mosco/strong resolvent/no-pollution results. Actual uniform frame/PAWOTG, physical density/recovery and spectral compactness or stronger convergence appropriate to the target remain; strong resolvent convergence alone does not exclude spectral pollution.
+
+This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
+
+## Terminal-first owner status — latest 3 December
+
+[TOE terminal](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Unified/DASHITOETerminalMaxCutExact.agda) has currentPartialPhysicalClosureInhabitant but PhysicallyClosedTOE requires actual UniversalPhysicalState, UniversalDynamicsAction, ControlledSectorReductions, QFTStressEnergyClosure, EinsteinLorentzianGeometryClosure, CalibratedMatterObservables, HeldOutEmpiricalSuccess and IndependentReplication. Not all these Set-valued fields are concrete physical target definitions yet. No new product/receipt; derive source-specific inhabitants, attach physical action/stress and independent predictions. Paper9's unparameterized intended native theorem is an arithmetic donor, not the entire cubic-character/Jacobi or physical TOE cut.
+
+
+## Technical derivations and historical source record
+
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper7TerminalCompositionDraft.md) (blob `20930c99567537cc2cbe8929f08b522341fec222`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
+
 Date: `2026-05-29`
 Status: standalone draft; docs-only; non-constructive; fail-closed
 Scope: terminal composition remains non-constructible in the current repository
@@ -11,6 +86,11 @@ Historical support manuscript; Paper 8 remains the live closure-grammar owner. C
 
 ## Abstract
 
+## Current proof-state note — 28 November 2026
+
+Historical support manuscript; Paper 8 remains the live closure-grammar owner. Current source-written NS local flow, original BSD arithmetic signs, Hodge fixed-address projection, connected PNP and YM nonflat Path13 estimates do not jointly inhabit the terminal product. The positive and negative NS outcomes are alternative lanes, not simultaneous obligations of that product. The [current endpoint roadmap](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) controls current proof states; all physical/continuum/authority compatibility gates remain individually typed and unpaid where indicated.
+
+## Earlier abstract (source provenance)
 This paper states the terminal composition target for DASHI as a typed
 obligation and blocker map rather than as a completed theorem.  The intended
 terminal product would require the simultaneous promotion of the
@@ -145,7 +225,7 @@ This obligation shape is intentionally strict.  It prevents a proof-engineering
 artifact from being described as a physics solution before the corresponding
 mathematical and authority receipts exist.
 
-## 4. Blocker Map
+## Historical source-era 4. Blocker Map
 
 The terminal product is currently blocked by unresolved obligations in each
 major lane.
@@ -358,3 +438,32 @@ This is a proof-governance result, not a completed physical unification.
 The [aggregate trialectic implementation](../../../DASHI/Interop/TrialecticGoldenGeometryEverything.agda) now collects constructive finite reflection charts, history-language transports, signed graph witnesses, material and optical consumers. A source-written construction is not an accepted terminal receipt. In particular common reflection eigenspaces do not identify fitted coefficients with physical interaction semantics; finite Gibbs frustration and a selected optical ray do not pay the physical global measure or the same OS Hamiltonian.
 
 Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
+
+### Current dedicated TOE and arithmetic source handoff (3 December 2026)
+
+The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md) is a distinct historical lineage, not present NS Paper 1. [Unified actual terminal](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/DASHI/Unified/DASHITOETerminalMaxCutExact.agda) already has currentTOECandidate and currentPartialPhysicalClosureInhabitant; do not rebuild them. [Lean E36 original Hecke terminal](https://github.com/chboishabba/dashi_lean4/blob/99fd05fc20da51df02e0baf6e8496c039ca87c73/Integration/EisensteinJZeroOriginalHeckeTerminalExact.lean) now gives principal ray, fractional cross-product character and convergent equal nonzero original reciprocal prime products in Re(s)>3/2, not generic CM or physical spectrum. [Selected E32 central Mellin terminal](https://github.com/chboishabba/dashi_lean4/blob/7f4b60a3f07c0f741e668076a3e601ac90cea089/Synthesis/MillenniumBSDCMActualCentralMellinPositiveExact.lean) has an unconditional source-written coefficient agreement/entire continuation/FE/nonzero central theorem, distinct curve and trust boundary. These shrink arithmetic donor acquisition, not actual common universal physical state/action or empirical success. Native acceptance pending.
+
+
+### Original finite physical-input matrix correction — 4 December 2026
+
+[Original full finite matrix source and classical completion](https://github.com/chboishabba/dashi_agda/blob/2575966e85094b6e194eb3dede65cea33e23c7e1/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) recovers selected Matrix2C multiplication, adjoint, normalized state, cyclic Gram, left-kernel quotient and section, then completes to C² and M2(C) on the same finite forward ket. This pays finite-source algebra/GNS mathematics, not physical local net, reconstructed OS, clock or common action. No new native acceptance.
+
+
+### Exceptional algebra local terminal — 4 December 2026
+
+[Actual directPaidRationalFirstTitsLaws source](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) joins existing bilinearity, unit and cubic proofs with a generated 27-coordinate Jordan proof term, bypassing separate polarized-basis extension. Source-written, exact polynomial verification and exact regeneration, kernel/resource acceptance pending. This is the literal split rational carrier, not a universal physical action.
+
+
+### Actual all-word moment transport — 4 December 2026
+
+[Original finite-word proof owner](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Foundations/TSVFOriginalAllWordMomentTransportExact.agda) already transports arbitrary finite composed pairing words under literal pointwise letter agreement and same expectation pushforward. Reuse with actual admitted Wilson block source only for marks satisfying those premises. Conditional disintegration of products is not product of conditional means; actual noncommutative star/OS/observer compatibility remains. No new all-order induction needed.
+
+
+### Actual exceptional same-action and scale comparison — 4 December 2026
+
+[Literal cubic/unit theorem](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) now proves the same original Jordan product is reconstructed from the cubic and unit, and the original product determines cubic preservation through trace of multiplication and Newton identity. [Time-dependent positive comparison](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) extends the existing rational affine owner to actual trajectories with arbitrary initial states and moving supersolution. These are scoped source mathematics, not a common physical action or lane estimate. Native and physical attachment remain.
+
+
+### Actual source transport is not bare-retained reconstruction (4 December 2026)
+
+[Wilson thin-path source](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) proves under the stated schedule that a centered spectator mark loses almost all variance under optimal retained-only reconstruction. Same-source all-word transport requires actual mark factorization or conditional joint residual retention; it cannot identify original full state with bare thin Haar. Covariance loss in Loewner order supplies an explicit finite negative consumer, not a universal quantum or continuum result.

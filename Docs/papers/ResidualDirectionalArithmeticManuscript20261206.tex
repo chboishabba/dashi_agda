@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,hyperref,enumitem}
+\hypersetup{hidelinks,pdftitle={Residual-Preserving Directional Arithmetic},pdfauthor={Johl Brown / DASHI}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\im}{im}
+\title{Residual-Preserving Directional Arithmetic\\\large Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport}
+\author{Johl Brown / DASHI}
+\date{6 December 2026 --- mathematical review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify selected three-sign magnitude arithmetic as an observation of associative PolySign/Eisenstein arithmetic. We prove exact antipodal reconstruction, characterize operation descent by partition completeness and contextual congruence, and distinguish pointwise reconstruction from relational completeness. Arbitrary-base coefficient charts, an affine higher-order obstruction, its diagonal Fourier modes and coherent infinite phase histories instantiate the existing DASHI indexed residual architecture. The particular synthesis is a candidate contribution, not a priority claim for the classical antecedents. Mathematical arguments, written Agda sources and finite execution evidence are distinguished from kernel acceptance. No physical or complexity separation claim is made.
+\end{abstract}
+\section{Observation and descent}
+Let $A$ be a finitary algebra, $C:A\to O$ an observation and $E(x)=(C(x),R(x))$ a retained encoding, with $R$ possibly dependent on $C$. Suppose a decoder $D$ satisfies $D(E(x))=x$. The valid encoded image is the carrier; arbitrary pairs need not be valid.
+\begin{proposition}[Transport and descent]
+On $E(A)$ the operation $f$ of arity $k$ transports to $E(f(D(u_1),\ldots,D(u_k)))$. Every equational identity is preserved. An operation on $C(A)$ giving the observed source result exists exactly when equality of observation fibres is preserved in each argument.
+\end{proposition}
+\begin{proof}
+The decoder is inverse to the encoder on its image. Induction on terms proves identity transport. A descended operation must take equal observed inputs to equal observed outputs. Conversely, define the result using representatives of the input fibres; replacement of arguments one at a time proves independence of their choice. A constructive implementation on a larger declared codomain needs a section or appropriate quotient elimination.
+\end{proof}
+For $X\subseteq A$ let $\rho_C(X)=C^{-1}(C[X])$ and let $f_*$ denote direct image under a unary operation $f$.
+\begin{theorem}[Partition completeness]
+The equation $\rho_C f_*\rho_C=\rho_C f_*$ is equivalent to
+\[C(x)=C(y)\ \Longrightarrow\ C(f(x))=C(f(y)).\]
+For an observer with a section onto its image this is exactly the deterministic factorisation $C\circ f=\bar f\circ C$ used by \texttt{FactorsThrough}.
+\end{theorem}
+\begin{proof}
+Apply the closure equation to the singleton $\{x\}$: every $y$ in its observation fibre has $f(y)$ in the fibre of $f(x)$. Conversely, every element of the left-hand closure has a witness $y\in\rho_C(X)$ with $C(y)=C(x)$ for some $x\in X$. Fibre invariance replaces $f(y)$ by $f(x)$. The reverse inclusion follows from extensivity. A section supplies $\bar f$ by applying $C\circ f$ to its chosen representative.
+\end{proof}
+For all unary polynomial contexts $p$, including identity, put $x\sim y$ iff $C(p(x))=C(p(y))$ for every $p$. This is the largest algebraic congruence inside $\ker C$: composition of contexts proves stability under replacement of one argument; replacement in sequence gives full congruence. Any congruence contained in $\ker C$ is stable in all such contexts. Equivalently, $\sim$ is the intersection of the syntactic congruences of all fibres $C^{-1}(v)$. This is the partition-induced case of GRS completeness \cite{grs} and the algebraic syntactic-congruence construction in \cite{stone}, not an identification of their full theories.
+\section{The directional observer}
+For $K=\Q$ or $\R$, put $P_n(K)=K[t]/(s_n(t))$, where $s_n(t)=1+t+\cdots+t^{n-1}$. At $n=3$, write $\omega=t$ in the quotient, so $1+\omega+\omega^2=0$. A labelled coefficient triple represents $a+b\omega+c\omega^2$ modulo common translation. The associative coefficient arithmetic is classical PolySign \cite{polysign}, not the spider operation \cite{basrak,multisign}.
+\begin{definition}
+For a triple representing $x$, define $C(x)$ as the largest-minus-middle coefficient gap times the ray of the maximum coefficient. If the maximum is tied, set $C(x)=0$. The definition is independent of common translation.
+\end{definition}
+\begin{theorem}[Antipodal reconstruction]
+For every $x\in P_3(K)$,
+\[\boxed{x=C(x)-C(-x).}\]
+The ordered pair separates states. Any observation sufficient for both components is injective on this carrier.
+\end{theorem}
+\begin{proof}
+Subtract the median coefficient from all three coefficients. The remaining nonzero terms are the maximum gap in its labelled ray and the negative minimum gap in its labelled ray. Negation exchanges the upper and lower gaps, including ties. Thus their difference equals the original quotient element. Equal retained pairs give equal differences.
+\end{proof}
+For nonnegative $a,b$, adding two rays and then observing gives $a+b$ on the same ray, or the magnitude $|a-b|$ on the dominant ray for different rays (zero for a tie). These are the selected Basrak/multisign rules. The coarse sum is not associative: $(1\boxplus\omega)\boxplus\omega^2=\omega^2$ but $1\boxplus(\omega\boxplus\omega^2)=1$. Moreover $C(1+\omega)=C(0)=0$ but adding $\omega^2$ separates their observations. Hence addition cannot descend through $C$. The two-component encoding restores source arithmetic; it does not turn the coarse spider into a ring.
+
+On the chosen nine-point lift $\{a+b\omega:a,b\in\{-1,0,1\}\}$, negation swaps the two probes. Unordered probe equality is therefore exactly the orbit relation $x\sim\pm x$, with five orbits. Coordinatewise binary support further identifies the two diagonal orbits, leaving four classes. A one-ray observation also has four outputs but is not that quotient. A full binary encoding with retained orientation can be lossless. For any abelian group without nonzero $2$-torsion, two orbit observations $\{\pm x\},\{\pm(x+h)\}$ with $h\ne0$ determine $x$: if a distinct $y=-x$ shares the second orbit, either $2x=0$ or $2h=0$, a contradiction.
+\section{Arbitrary base and conductor refinement}
+The quotient $P_n(K)$ has $n-1$ independent differences $a_i-a_0$. Recover a representative by prepending zero; retain $a_0$ to recover the raw vector. Equivalently, labelled adjacent differences recover all coefficients by telescoping. Pair independent differences in local Eisenstein charts, padding the final coordinate by zero when necessary. The antipodal theorem reopens each chart. These are coordinate changes, not a product decomposition of the source ring. Two global extreme gaps are generally insufficient for $n\ge4$: $(2,1,0,-1)$ and $(3,2,0,-1)$ have the same labelled extremes but different middle gaps (extra zero coefficients preserve the example). At $n=2$ the signed observer is exact.
+
+The original product is cyclic convolution, $(x*y)_j=\sum_i x_i y_{j-i\bmod n}$. A constant-vector shift in the first operand adds only the constant vector $c(\sum_i y_i)\mathbf1$; the second operand is analogous. Thus common mode is an ideal. For $n\mid m$, the coefficient fold
+\[ (\pi_{m,n}x)_j=\sum_{i\equiv j\ (\mathrm{mod}\ n)}x_i \]
+is multiplicative: both sides of $\pi(x*y)=\pi(x)*\pi(y)$ sum the same pairs of indices with sum congruent to $j$ modulo $n$. It maps a constant shift to a constant shift and composes under further divisibility. Ordinary prefix truncation is not this ring map: in $P_3$, $t^2t=1$, while truncating the raw $t^2$ coefficient vector to length two yields zero.
+
+Over $\Q$, $s_{3^d}=\prod_{j=1}^d\Phi_{3^j}$, with pairwise coprime factors. The rational inverse limit under conductor restriction is $\prod_{j\ge1}\Q(\zeta_{3^j})$, not $\Q_3$. Over $\Z_3$ the integral factors can fail to be comaximal and their shared residue compatibility must be retained. For finite coefficient rings the corresponding inverse limit of finite discrete quotient rings is profinite. These classical CRT and inverse-limit facts are separate from the full native Stone-algebra criterion.
+\section{Joint reconstruction and higher-order residuals}
+A marginal saturation $\rho_C(X)\cap\rho_R(X)$ permits independent witnesses in $X$ for the two observations. Joint saturation requires one witness matching both. When $(C,R)$ separates states, joint saturation is exactly $X$. Even with this pointwise exactness, independent saturation may lose correlations.
+
+For the involution $N(x)=-x$, the pointwise intersection of the closures $\rho_C$ and $N^{-1}\rho_C N_*$ is a closure: extensivity and monotonicity are immediate; applying either original closure to the intersection can only shrink its corresponding bound, proving idempotence. The intersection commutes with $N$, which exchanges its two factors. Every equivariant closure refining $\rho_C$ refines both factors, hence their intersection. This is the coarsest such refinement, not a shell for every ring operation. For $X=\{1-\omega,2-2\omega\}$ its independent antipodal saturation contains $1-2\omega$, whereas the joint saturation rejects this cross combination.
+\begin{theorem}[Proper projections do not determine the joint relation]
+For $k\ge2$ and $s\in\F$, let $R_s=\{x\in\F^k:\sum_i x_i=s\}$. Each class has $3^{k-1}$ elements. Every proper coordinate projection of each class is full, yet the classes are disjoint.
+\end{theorem}
+\begin{proof}
+Given a proper assignment, set all missing coordinates except one to zero and fill the last by $s$ minus the assigned sum. For a projection omitting just one coordinate this completion is unique, giving the count. Different sums cannot coincide.
+\end{proof}
+For $k=3$ the nine true tuples have the same pairwise shadows as either other class. The full pairwise join contains 27 tuples, of which 18 are spurious relative to the selected class. One trit $s$ specifies the missing relation label; when it is supplied, membership and completion require only linear time. This is a concrete instance of the original indexed hyperfabric and trialectic non-descent, not a hardness theorem or a general effective gluing result. Pants interfaces still need an actual joint compatibility witness.
+\section{Finite operators and wave transport}
+In $\F$, $\delta_a(x)=1-(x-a)^2$ is the indicator of $x=a$. Every function $f:\F^k\to\F$ admits the classical interpolation formula
+\[ f(x)=\sum_{a\in\F^k}f(a)\prod_{i=1}^k\delta_{a_i}(x_i). \]
+The existing finite compiler builds actual field expressions recursively. This does not establish an efficient compiler for arbitrary succinct functions or analytic operator universality. Higher-order predicate spaces grow by $h_{j+1}=3^{h_j}$ with $h_0=3$, distinct from coordinate growth $3^k$.
+\begin{theorem}[Diagonal spectral residual]
+With $\omega=e^{2\pi i/3}$, the unnormalized Fourier transform is
+\[\widehat{\mathbf1_{R_s}}(r)=\begin{cases}3^{k-1}\omega^{-as},&r=(a,\ldots,a),\\0,&\text{otherwise}.\end{cases}\]
+\end{theorem}
+\begin{proof}
+Substitute $x_k=s-\sum_{i<k}x_i$ in the character sum. It becomes
+\[\omega^{-r_k s}\prod_{i<k}\sum_{u\in\F}\omega^{-(r_i-r_k)u}.\]
+Every factor is three if the difference is zero and zero otherwise.
+\end{proof}
+Every proper marginal sees frequencies with a zero omitted component, retaining DC but losing both nonconstant diagonal modes. The phase $\omega^{\sum_i x_i}$ distinguishes the classes exactly. This is a finite wave representation of the joint residual, not a physical wave equation. The cyclic fold from Section 3 likewise satisfies $\widehat{\pi_{m,n}x}(r)=\widehat{x}((m/n)r)$ for unnormalized Fourier transforms; substitute the coefficient fold into the defining sum. Common mode is DC over characteristic zero.
+\section{Coherent depth and analytic separation}
+Fixed-sum uniform laws do not form a consistent prefix tower: at each next depth every prefix has exactly one completion regardless of the prescribed sum. Instead retain an initial phase $q_0$ and increments $x_k\in\F$.
+\begin{theorem}[Boundary history]
+The maps $q_{k+1}=q_k+x_k$ and $x_k=q_{k+1}-q_k$, together with the retained $q_0$, are mutually inverse between anchored increment streams and complete phase streams, pointwise at every depth.
+\end{theorem}
+\begin{proof}
+Subtraction cancels each step. For the other direction, reconstruct the original phase inductively from its initial value and consecutive differences.
+\end{proof}
+This instantiates the original DASHI phase groupoid, depth wheel and ordered holonomy. A finite segment has $H_{ab}=\sum_{a\le k<b}x_k$, $q_b=q_a+H_{ab}$ and, with the original gauge convention, $H'_{ab}=g_a+H_{ab}-g_b$. Wave phases multiply by $\omega^{H_{ab}}$. The history exists even for constant unit increments, when terminal phases cycle and never converge. No continuous all-coordinate parity extends finite-support sum on $\F^{\mathbb N}$ with product topology: at the zero stream any finite prefix neighbourhood contains a remote single nonzero increment.
+
+For balanced digits $d_k\in\{-1,0,1\}$, the real envelope $\Phi_\lambda(d)=\sum_{k\ge0}d_k\lambda^k$ converges absolutely when $0<\lambda<1$. Agreement in the first $n$ digits bounds the difference by $2\lambda^n/(1-\lambda)$. If the first difference is at $n$, the leading contribution is at least $\lambda^n$ and the tail is at most $2\lambda^{n+1}/(1-\lambda)$, so
+\[ |\Phi_\lambda(d)-\Phi_\lambda(e)|\ge \lambda^n\frac{1-3\lambda}{1-\lambda}. \]
+For $0<\lambda<1/3$ the bound is positive, giving an injective continuous envelope and continuous inverse on its compact image. At the threshold endpoint collisions occur. The original Bishop majorant is the native donor; its specific instantiation remains pending. Infinite coherent histories, profinite completions and analytic or physical Hilbert completions are distinct.
+\section{Evidence, attribution and scope}
+The repository retains source-written proof bodies in the following modules:
+\begin{itemize}[nosep]
+\item \texttt{BasrakPolySignThreeExact}
+\item \texttt{FactorsThroughCompletenessExact}
+\item \texttt{PolySignArbitraryBaseResidualExact}
+\item \texttt{Base369FiniteOperatorRelationalShellExact}
+\item \texttt{PolySignWaveDepthTransportExact}
+\item \texttt{PolySignBoundaryPhaseHistoryExact}
+\end{itemize}
+Prior independent exact arithmetic, relational, spectral and phase checks are recorded in the source crosswalks. The corresponding Agda modules have not been kernel accepted at the revised head; the general native spectral, analytic and Stone integrations remain outstanding. The evidence inventory is at \href{https://github.com/chboishabba/dashi_agda/pull/1567}{DASHI PR 1567}. Original DASHI/JMD and other source-specific attributions are retained. No result here promotes physical continuum, representation recognition, empirical authority or P versus NP.
+
+The candidate contribution is the particular explicit observation, antipodal inverse and cross-framework residual synthesis. Classical transport of structure, PolySign, spider arithmetic, finite-field interpolation, Fourier orthogonality, CRT, completeness and syntactic congruence are not claimed as new. Independent novelty review remains necessary.
+\begin{thebibliography}{9}
+\bibitem{basrak} B. Basrak. Limit Theorems for the Inductive Mean on Metric Trees. \emph{J. Appl. Probab.} 47 (2010), 1136--1149. \href{https://doi.org/10.1239/jap/1294170525}{doi:10.1239/jap/1294170525}, Eq.~(4).
+\bibitem{polysign} H. von Eitzen. \emph{Understanding Polysign Numbers the Standard Way}, 23 February 2009. \href{https://www.academia.edu/95859789/Understanding_Polysign_Numbers_the_Standard_Way}{Accessible transcription}; credits T. Golden and earlier Usenet work including R. Chapman. Original PDF custody pending.
+\bibitem{multisign} S. Aliaga-Rojas, P. Landero-Sep\'ulveda and M. Inostroza-Ponta. \emph{The Multisign Algebra: A Generalization of the Sign Concept}. \href{https://arxiv.org/abs/2512.05421v3}{arXiv:2512.05421v3}, 3 December 2026. Version-three text recovered via mirror in prior audit; original PDF rendering and exact reel transcription remain pending.
+\bibitem{grs} R. Giacobazzi, F. Ranzato and F. Scozzari. Making Abstract Interpretations Complete. \emph{J. ACM} 47(2) (2000), 361--416. \href{https://doi.org/10.1145/333979.333989}{doi:10.1145/333979.333989}.
+\bibitem{stone} J. Almeida, H. Goulet-Ouellet and O. Kl\'ima. What makes a Stone topological algebra profinite. \emph{Algebra universalis} (2023). \href{https://doi.org/10.1007/s00012-023-00804-w}{doi:10.1007/s00012-023-00804-w}. Lemma 3.1 and Theorem 4.1.
+\end{thebibliography}
+\end{document}

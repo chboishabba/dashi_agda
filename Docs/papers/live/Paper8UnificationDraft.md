@@ -1,6 +1,90 @@
 # Paper 8 Draft: Closure Grammar, Jordan-von Neumann Recovery, and Controlled Consumers
 
 Author: Johl Brown
+
+Revised 7 December 2026. Live mathematical/conditional architecture manuscript; source-written proofs and executed diagnostics distinguished from kernel acceptance; no physical theorem promotion.
+
+## Abstract
+
+We give a constructive account of observation, residual reconstruction and conditional analytic closure. On a three-direction Eisenstein carrier the coarse magnitude observer reproduces selected spider/multisign arithmetic, fails additive descent, and admits exact antipodal reopening. We identify sectioned FactorsThrough with partition completeness, and contextual equivalence with intersections of syntactic congruences. Arbitrary-base residual charts, finite ternary operator compilation, joint-versus-marginal counterexamples and their diagonal Fourier modes exhibit the scope of the existing indexed hyperfabric. Coherent phase histories transport increments across arbitrary depth without assuming an infinite terminal parity. These results lead to, but do not imply, the existing null-quotient, Jordan–von Neumann and Hilbert-completion grammar. Native proof bodies and independent finite regressions are distinguished from kernel acceptance; the actual physical quotient, continuum, action and empirical hypotheses remain unresolved. No Clay, complexity or terminal unification claim is made.
+
+The analytic relative frame/window exclusion and finite-projection/critical-tail theorems connect the original state-level reopening to distinct normed consumers.
+
+## Main results and proof dependencies
+
+### Mathematical spine: exact descent, normed recovery and contextual composition
+
+The original sectioned FactorsThrough and residual chart govern state-level descent; the normed extension is a distinct theorem. A weighted observation A on closed L has a bounded linear exact decoder iff its frame floor is positive; a decoder defect epsilon and norm K give floor (1-epsilon)²/K². Parity on two independent signs separates jointly but not by the two marginal expectations. For the same positive T, a retained-window upper bound supplies the opposing spectral bound and a strict exclusion. Relative signed rows give the floor (g-d)²/(g²+b²) on actual low-band states. P23 actual conditional pair costs yield V>=r exp(-B/(2r)) and the reverse logarithmic threshold under the same retained margin. These require actual source and norm, not merely state labels. In the original NS source, high/high localization gives critical defect mu<=4KE0 xi for its actual dissipation excess (earlier factor 32 superseded). [Proof §§2–3,7–8,10,12–13](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
+Existing independently typed cube and reversible chart owners extend by linear-extension normalization on finite ideals. Reachable exact contextual diamonds imply endpoint equality; additive cost equality requires augmented diamonds, and local discrepancy eta accumulates at most n(n-1)eta/2. Physical metric is preserved by congruence on matched carriers; the joint forced row estimate gives a lower norm bound, not full range. [Proof §§7,9,11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). These are analytic/discrete consumers of the original residual geometry, not proofs of the actual physical PDE/null quotient, global action or standard-machine acquisition.
+
+The original residual geometry now also has two concrete cost-producing consumers: [proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives exact conditional affinity factorization and prefix midpoint-cost upper bounds on P25's actual history, and [actual PNP support proof](https://github.com/chboishabba/dashi_agda/blob/015a5ce80a1d37b06b24671577c12a3d6ca8f629/Docs/proofs/PNPActualSupportBranchProduct20261207.md) gives calls<=r n P for the genuine branch product on the original productive source. They are distinct laws with distinct currencies. The former needs actual physical conditional scores and the latter a uniform polynomial P/physical lowering; no equivalence of normed information and machine acquisition. Actual NS shellwise continuation and nonlinear transported residual telescoping are in the original six-lane proof (§15).
+
+The new [shared proof §§16–18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) exhibits three distinct consumers of relative transport: a time-integrable switching NS shell budget on one derivative; exact midpoint marginal reweighting cost on the actual P25 history; and spectral-block overlap invariants in the original kinetic metric. The actual PNP indexed core frontier preserves the union of upward closures while retiring only lookup IDs, never proof nodes. [Source proof](https://github.com/chboishabba/dashi_agda/blob/a57a67e29e135f73c5132c2a53d547e2003c0787/Docs/proofs/PNPActualSupportCoreAntichain20261207.md). This is exact set-level reduction; neither a polynomial-size antichain nor physical quotient inhabitation follows. Do not conflate logical, analytic and physical costs.
+
+[Proof §§19–21](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) now sharpens the same actual spectator obstruction through successive conditional residuals, counts connected normalized log coefficients without ordered tuple inflation, and contracts the active signed NS production to dissipation-weighted depletion. Paper11's original factored seed restriction evaluates the actual projected predicate without explicit core expansion; construction and universal acquisition still unpaid. These are distinct original carriers, not an equivalence between their costs or physical nullity.
+
+### Mathematical reconstruction and non-descent
+
+The main theorem sequence in Section 2.0 below is self-contained: valid-image algebra transport; partition and contextual completeness; exact antipodal observation; arbitrary-base recharting; joint versus marginal witnesses; finite operator, spectral and coherent-depth transport. See the [typeset theorem-and-proof source](../ResidualDirectionalArithmeticManuscript20261206.tex) and the [directional research note](../ResidualDirectionalArithmeticManuscript20261206.md) for attributed derivations and [source crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md), [higher-base note](../PolySignArbitraryBase369RelationalResidual20261206.md) and [wave/infinite-depth note](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) for detailed source provenance. This is the mathematical architecture, not a physical UCT nullity proof.
+
+### Controlled reconstruction and non-descent
+For the centered symmetric polynomial two-slice observation, ker O=xy(x−y)² Q[x+y,xy]. Compatible observations admit a section, but higher branch jets can depend on the retained residual. The signed Hopf normal-jet example has an analogous loss mechanism, not the same physical carrier. Preserve source, indexed observation and complement; a finite bijection is not automatically equivariant or physically identical.
+
+### Computation and terminal leaves
+The original CM2 compiler and inverse-limit history distinguish productive infinite observation from deciding divergence. Existing literal SAT coded receivers supply bounded execution and witness reopening. The controlling C/H/S cut is polynomial recovery, universal clocked-machine failure, or universal inhabited miss; all remain open. The planted-family near-linear competitor refutes that restricted H strategy, not H itself. The optional sparse producer and point-query controls do not settle arbitrary SAT. [Current terminal ledger](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md).
+
+### Exact frontier
+Reuse actual cross-gate composition and terminal candidate. UCT.1–4, noncollapsed physical carrier, analytic continuum, same-object action and empirical admission remain distinct. No additional generic terminal or quotient infrastructure required.
+
+### Quotient law and selected consumer frontier
+
+Use the existing actual UCT compiler and four-point-to-parallelogram identity rather than reconstruct downstream consumers. On an actual real normed vector quotient satisfying ||x+y||²+||x−y||²=2||x||²+2||y||², the classical Jordan–von Neumann polarization (||x+y||²−||x−y||²)/4 yields the inner product. The original residual PDE, nullity, quotient linearity and four-point identity are the missing physical hypotheses; no arbitrary gauge quotient is assumed linear. The shared R440 selected core avoids the impossible unrestricted scalar limit, not the physical state/representation premise.
+
+[Cut64 terminal spectral transport](https://github.com/chboishabba/dashi_agda/blob/c895f0ceb6b3fdcf1430d91b1aef5e8e42b781ed/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) gives an alternative to repeated intermediate Gram evolution for a fixed operator and fixed terminal horizon: transform all axes, power the eigenvalues, invert retained axes and contract the tail squared norm with the original weights. Reported 4,698 exact marginal equalities on selected 729/19683-state fixtures. For 19683→27 at t=64, spectral 355,575 versus direct 10,117,062 scalar multiplications; dense acquisition/arrays remain, bit complexity and peak memory not paid. This is a terminal consumer improvement, not a universal dynamic or cryptographic bound.
+
+[C/H/S terminal ledger](https://github.com/chboishabba/dashi_agda/blob/e172b7efab9e2ba70e2f6cfaed9420f5b1fd66bf/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) constructs opposite full-language witnesses for a restricted observer combining smaller verdicts, hybrid and phase probes; the coherent baseline inner product N−2·2^k wt(g) distinguishes every nonzero g from zero, so restricted collisions do not imply universal machine failure. Smaller residual circuit complexity differs from original by O(n), but smaller threshold N^(μ/2) is not original N^μ. C/H/S remain open, no additional milestone or proof of P≠NP.
+
+### Shared continuum dependency update
+
+The actual selected diagonal and moment recovery now includes the typed adjacent-defect Cauchy telescope, selected polynomial-moment upper bound and common expectation/Gram scalar algebra. See [source-owner audit](https://github.com/chboishabba/dashi_agda/blob/210ba5dde5aa46582777958954bfb2230711b178/Docs/physics/YMClaySelectedT5DiagonalMomentRecovery20261203.md). No total real sequence limit or independent generic moment framework needed on the preferred path. The actual source marked estimates, chosen test class, physical reconstruction and same-H/local representation obligations remain. Migration preserves old source blobs but does not certify them. Historical iteration numbers are not mathematical dependencies.
+
+### Growing source-specific factor transport
+
+[Factorized terminal and path-rank proof ledger](https://github.com/chboishabba/dashi_agda/blob/3535f7c139f3901ebe3efbcc72599daaceeb75a7/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) now provides actual factor acquisition for the original polynomial cylinder generator, not a supplied low-rank oracle. For fixed separable-sum operator A and horizon t, a supplied R-term product sum across l|r coordinates has flattening rank ≤min(3^l,3^r,R min(t+1,3l+1,3r+1)), by binomial/shell separation and invertible local transforms. It is an ordinary flattening-rank upper bound, not minimal CP rank or generic time-varying dynamics closure. Source-written Lean split bodies await kernel acceptance. Reported local 8,712 terminal amplitude equalities, 120 exact rank tests, 20,574 original generator/marginal comparisons. The actual original field 2x0−3x1+x2²+4xlast+x0xlast−xmid²+1 admits three product terms for k=3 and midpoint in tail. At d=9,t=32, 135 supplied scalar entries and 1,729 compact counted multiplications vs 2,539,107 real-only direct occurrences; at d=63, 621 supplied entries and 4,834 compact multiplications, no independent dense comparison. Counts exclude full bit arithmetic and allocation; not a generic complexity or peak-memory result. This contracts the acquisition gap for this actual generator and terminal consumer. Remaining source-specific transition closure, live-width/bit ledger, joint output, formal graph identity and kernel. 
+
+[Latest full-language complexity boundary](https://github.com/chboishabba/dashi_agda/blob/dc8c930a26d2bd6aa5cb2906156491d53a63c53f/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) supplies exact threshold alignment for repetition families and an ordinary one-work-head conditional competitor accepting all lows in that family and rejecting all original highs, for fixed exponent μ<ν/200 under a successful ν machine. The unrestricted smaller membership gate itself has too many relevant inputs for the outer circuit budget; its restricted pullback could be cheaper. Neither the restricted competitor nor failure of gate inlining proves the universal lower bound or upper bound. No P versus NP promotion.
+
+### Quantitative original-carrier donors
+
+Paper1's original joint-output heat-Gram estimate, Paper2's actual center/exterior radial coefficient bounds, and Paper3's original continuous conditional marked Haar integration are explicit source-specific consumers. They do not supply UCT residual nullity, quotient linearity or arbitrary physical unification. Keep these theorem scopes and original assumptions separate; no new general framework.
+
+## Original source theorem owners
+
+Rechecked actual TOE primitive/terminal sources and CrossGateCompositionTheorems as in Paper 7; wrapper debt contracted, candidate and partial inhabitants already exist, not physically closed. Latest #1548 [PNPTerminalCodedRecoveryExact.agda](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/DASHI/Mathematics/Complexity/PNPTerminalCodedRecoveryExact.agda) has literal SearchCode, boundedHaltComplete, executeExact, S-blocks-C and compiledDecisionGivesC; [PNPTetrationalDemandExact.agda](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/DASHI/Mathematics/Complexity/PNPTetrationalDemandExact.agda) has actual chart retraction, recovery and point-query trace control. [PNPTerminalThreeLeavesConsumerExact20261203.md](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) supersedes older four-leaf priorities: only C/H/S control, R1 dependent under paid coverage/anchor. C actual polynomial SAT recovery, H universal clocked-machine failure, S universal inhabited miss. All open; explicit planted-family near-linear competing machine defeats that restricted H strategy, not H itself. [PNPTetrationalDemandRecovery20261203.md](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/Docs/roadmaps/PNPTetrationalDemandRecovery20261203.md) reports optional sparse producer in actual Section107 residual: 392 sources, 209 inhabited, 38 sparse exits, 42799→38475 declared work, no universal source certificate or bit-clock guarantee. No further abstract receiver required. Original RH Lean #121 repaired parser, #123 NS and #124 BSD/Hodge native source heads remain distinct from admitted original proofs and universal endpoints.
+
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+[Lean #126 original Hecke terminal](https://github.com/chboishabba/dashi_lean4/blob/99fd05fc20da51df02e0baf6e8496c039ca87c73/Integration/EisensteinJZeroOriginalHeckeTerminalExact.lean) (blob bd6ae270) contains fractionalValue_eq_iff_crossProduct, fractionalValue_mul, character_principal_ray_one, ellipticReciprocal_hasProd, heckeReciprocal_hasProd, and originalEulerTerminal. On the original E36 coprime integral ideal carrier, equality of character ratios iff I*L=K*J; both actual reciprocal rational-prime Euler products are Multipliable, equal and nonzero for Re(s)>3/2. The all-prime local factor and denominator convergence owners are already imported, not open prerequisites. Remaining actual quotient to fractional-ideal group/idèle, standard ideal-indexed series and continuation/FE with normalization; no zero-location conclusion. Distinct E32/BSD source and CM163 degree-41 analytic germ not discharged. Native source-written, kernel pending. Latest [C/H/S ledger](https://github.com/chboishabba/dashi_agda/blob/3a9e1a9adc0e624a34bb9dc86103cdc744c28f29/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) derives actual full-language threshold/one-gate boundary and explains why fixed-polynomial overhead at sufficiently small μ does not close H; no universal clock failure or diagonal. Existing C/S receivers unchanged; all three terminal leaves remain open. [Cut61](https://github.com/chboishabba/dashi_agda/blob/5e024689163c446a5ea91b37fff5fe82cde90f68/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) derives exact moment/coherent consumer transport on fixed three-component carrier, not a general growing-state complexity bound.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
+## Further primitive source-owner contraction — 3 December 2026
+
+[UCT analytic spine](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/UnificationUCTFullProofSpineExact.agda) (836fb85c) has actual uct4CrossTermNullityTheorem and asU1aCrossTermNullityTheoremTarget. These apply supplied residual-PDE, operator-regime, unique-continuation applicability and nullity fields to the exact original cross term, not an independent proof of those fields. [four-point compiler](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/UnificationFourPointToParallelogramExact.agda) (afc2477b) identifies fourPointDefectZero with the existing normalized parallelogram law; UCT.7 is not a separate analytic task. UCT.5→6 still requires actual quotient-compatible four-point cancellation. The generic [Jordan–von Neumann interface](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Geometry/UniqueInnerProduct.agda) (bfedf902) has Nat-valued pairing and supplied fromParallelogram field, not a constructed real/complex Hilbert inner product. Once the actual real normed linear quotient and parallelogram law are established, invoke the classical JvN theorem (with original attribution), and certify its concrete native adapter only if claiming native proof. Do not rebuild a generic UCT consumer or present status flags as physical nullity. Latest [C/H/S actual two-scale argument](https://github.com/chboishabba/dashi_agda/blob/b2ecec68146e67d1ca78d3756df24ad1198ed898/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) derives explicit restricted small-query oracle elimination into ordinary circuits of size O(poly(n) N^(2.02 alpha)) < N^mu for sufficiently small alpha, conditional on the specified finite machine and query generators. This is resource closure for that restricted composition, not the required semantic contradiction: simple padding of a smaller NO may become a larger YES by the paid DNF. C/H/S remain open; no new receiver or independent milestone. [Cut62](https://github.com/chboishabba/dashi_agda/blob/2ddbe1df3b1ccfd47aac289696fbcb5748e15083/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) reuses existing cylinder inclusion/average and Laplacian intertwining, with reported exact original checker replay and 2349 exact new coordinate comparisons. For 19683→27 the 3-stage literal fine/update reads are 1476225 vs 729 retained, with initial dense projection 19683 reads. This is actual scoped linear consumer reduction and measured program-access count, not optimal algorithm or machine time; mean-zero discarded fibre can retain positive full squared mass, so Born law/nonlinear closure is not established.
+
+This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
+
+## Terminal-first owner status — latest 3 December
+
+Existing UCT.1–4 conditional compiler and UCT.6→7 exact law retained; actual residual PDE/operator class/unique continuation/nullity and quotient-compatible four-point law are controlling. Classical JvN on actual normed linear quotient is downstream, not a new universal geometry theorem. Do not conflate conditional gluing and nonlinear YM gauge quotient. The shared YM selected convergence and physical Hilbert/gauge semantic problems are upstream, not additional wrappers.
+
+
+## Technical derivations and historical source record
+
+Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper8UnificationDraft.md) (blob `aa4428328699ceda5e62132438ec7a466e14a5f9`) and distinct branch supplements retained below. Earlier abstracts and dated status/priority statements are historical where superseded by the current mathematical contribution. Branch-specific links are pinned; no proof branches are merged. No fresh kernel, local run or external acceptance asserted.
+
+Author: Johl Brown
 Date: `2026-06-09`
 Version: `draft 1`
 Status: live closure-architecture manuscript; non-promoting
@@ -41,6 +125,40 @@ The NS finite-flow source now gives an actual topology distinction and compatibl
 
 ## Abstract
 
+
+
+
+
+## Historical source-era Current proof state — 28 November 2026, Section 16
+
+All-Clay parallel implementation explicitly reuses the existing RSA/Shor exact hidden-subgroup coset law in the original elliptic geometry. Actual geometric doubling fibre E[2]≃[2]⁻¹(P) uses Q+T and R−Q, and the Galois address σQ−Q equals the actual Kummer cocycle. The distinct rational Kummer observation has kernel 2E(K), not E[2]. The even sign action now feeds Mathlib affine secant addition by the actual root point (e0,0), with nonsingularity from the same split curve (Lean #124 `462c91fa2a12`, `65a1cc338de2`). The old RSA/SSP local-product nonseparation control and finite cyclic Shor scope are preserved: no quantum speedup, rational rank conclusion or Selmer proof follows from finite fibre counts. Actual x−T cohomological comparison, all-place arithmetic exhaustion and analytic rank remain.
+
+NS source-written pressure and half-weight integrated convergence, forced replay hardening and unforced certificate blocker are retained. Hodge's actual chart denominator squared descends from the base discriminant; finite/proper localized base change and global primitive cycle remain. RH revalidates the pinned target vendor before/after replay; no native proof receipt. PNP actual bounded larger-block normal-fold ingress passed 44 checks on top of the connected cubic carrier, not a universal resource bound. YM actual unit quaternion conjugation and chord/angle bound feed the signed word, with differential/selected operator still open. Local exact controls total 14,022; no native kernel available. See [Section 16](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical source-era Current proof state — 28 November 2026, Section 15
+
+Parallel original-source proofs: NS A has the signed continuum involution and Lebesgue integral commutator; A/B retain the exact radial numerator, critical ceiling open. Forced C/D consume the canonical Fefferman carrier, fresh kernel pending; original unforced data still absent. BSD reverse-solves the nonexceptional geometric half from signed roots and recovers the same tangent-root coordinates, not yet actual arithmetic Kummer/analytic rank equality. Hodge has an explicit point and nonzero denominator in the coupled affine quotient, not a proper global primitive cycle. RH consumes the pinned external proof through actual universal xi/zeta subtype endpoints, native replay pending. PNP has a bounded original Boolean CNF ingress through the actual compiler body (190 local controls), not the unrestricted resource theorem. YM actual quaternion word angle/ad-radius feeds the previous series bound, pending actual differential and selected CMP102 identification. 5,347 algebraic/CNF controls plus 52 parser fixtures in each mode; no native kernel acceptance. See [Section 15](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md). Earlier sections are historical snapshots.
+
+## Historical source-era Current proof state — 28 November 2026, cross-Clay P0 (Section 14)
+
+The cross-programme implementation remains parallel. NS has the joint periodic limit energy inequality and signed commutator, original forced-source pin audit and fresh-replay gate, and conditional unforced interval margin compiler. BSD has the split x−T Galois sign character and exact tangent product, not yet the actual cocycle comparison or analytic rank equality. Hodge has a universal six-coordinate monic quotient algebra over the explicit Dickson/Q0 and derivative-product base, with a source-written proper affine projection (Lean #124, `0e6f49de3d78`); saturation, global projective cycle and primitive pairing remain open. RH has a strengthened original-source pinned admission runner and a matched compact upstream statement/main source, not a locally replayed proof. PNP's production phase contractor now attempts connected separator elimination and exact completed-residual sharing (Agda #1548, `d7ab0b9e3dda`); full CNF campaign and unrestricted resource bound are not established. YM has the quantitative exponential-differential/inverse series bounds (Lean #15, `7071c042ed1d`), pending actual principal-differential and CMP102 source-ball attachment.
+
+The local exact regression passed 77,672 algebraic controls, including the extracted changed PNP recursion against independent donors, not a full production CNF execution. All new native proof bodies await elaboration. No external recognition or unconditional Clay claim follows. The [consolidated roadmap, Section 14](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) records source owners, exact commits, remaining cuts and regression scope. Earlier status sections are historical snapshots.
+
+## Historical source-era Current proof state — 28 November 2026 (same-source diagonal and signed limit)
+
+The clopen continuation construction now feeds a source-written finite-horizon periodic modal integral equation: one compact countable product of actual Fourier time charts, one increasing cutoff subsequence, explicit original initial data, integrated strong modal error, and original absolutely summable signed nonlinear convolution primitive. This is a substantive same-carrier limiting construction, not an assertion of strong infinite-dimensional ball compactness. N2e's weighted signed energy-square FTC is attached to the actual finite trajectories; its uniform signed ceiling remains unproved. Preserve the distinction between weak Fourier modal limit, physical-space PDE formulation, critical smooth continuation and terminal UCT. [Section 13 proof ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md), 192975 exact local algebraic controls, native pending. Other programme claims unchanged.
+
+## Historical source-era Current proof state — 28 November 2026 (P0)
+
+Current same-object examples: (i) NS local original Galerkin flow with conjugate-reality uniqueness and finite energy FTC, not a uniform critical bound; (ii) YM signed path derivative recursion and conditional quantitative nonflat Path13 inverse budget, not same-H_OS; (iii) original BSD split-cubic torsion translation gives (+,−,−) tangent-root signs, with actual continuous H1/point-group arithmetic character and analytic rank still distinct; (iv) Hodge generic Dickson projection is injective on fixed seventh-power addresses away from y²=a⁷, and five free deck coordinates determine the sixth, not a Chow pairing; (v) connected PNP cubic characters admit affine orthogonality and nonlinear square elimination when no quartic spill occurs. The local extracted phase core passed 284/284 controls including a 256-variable connected chain with one quadratic leaf; exact quartic escape is retained. Newer PNP source #1548 also has fixed-program compressed exact-extent stack simulation, actual constructive witness search and restricted same-input multiple-cut bounds; ordinary integer FRACTRAN time and unrestricted complexity not identified. RH pinned admission remains kernel-blocked. The [live endpoint roadmap](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) carries actual source revisions and exact remaining cuts. No U-1a/UCT or physical terminal claim is promoted.
+
+
+## Historical source-era Current proof state — 28 November 2026 (clopen real continuation)
+
+The NS finite-flow source now gives an actual topology distinction and compatible-chart construction: symbolic Base369 prefix equivalence supplies refinement; real closed energy cells shrink to a singleton on a compact fixed-dimensional carrier; the equality set of actual ODE solution charts, not the ambient physical ball, is clopen on their connected time overlap. This source-written attachment to original R27/R29/R30 yields global finite forward flow at fixed N, integrated high-mode tails and cutoff-independent fixed-mode equicontinuity. It does not make the infinite-dimensional strong energy ball compact or prove the signed critical NS budget. [Current proof ledger, Section 12](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md); exact local regressions passed, kernel pending. No change to U-1a/UCT or other physical endpoints.
+
+## Earlier abstract and theorem formulation (source provenance)
 This paper is the canonical home for the DASHI closure grammar. Its core claim
 is not a new Yang-Mills or Navier-Stokes theorem. Its core claim is that the
 repository now supports a disciplined closure pipeline
@@ -84,6 +202,8 @@ without silently promoting finite or conditional structure into completed
 continuum claims.
 
 ## 1. Introduction
+
+The first mathematical question is whether a selected observation preserves enough information for its consumers. Section 2.0 answers this with an exact directional example, a general descent criterion and a higher-order obstruction, before the conditional analytic construction. The original arbitrary-arity fibre, wave and phase-history owners are reused rather than introduced as new general machinery.
 
 The previous version of Paper 8 was organized around a tower-centered walk
 through multiple frontier lanes. That made the paper useful as a governance
@@ -132,6 +252,48 @@ importing the matching Carleman/unique-continuation theorem, and deriving
 cross-term nullity. The downstream `UCT.5-UCT.8` consumers remain locked until
 that frontier is promoted.
 
+## 2.0 Observation, residual and refinement theorems
+
+### 2.0.1 Observations, residuals and algebraic descent
+
+Let A be a finitary algebra, C:A→O an observer, and R a retained (possibly dependent) residual. Write E(x)=(C(x),R(x)) in the valid encoded image and let D satisfy D(E(x))=x. This is the general reconstruction law; addition of a projection and defect is only a special case.
+
+**Proposition A (transport and descent).** For each source operation f of arity k, define its encoded operation on the valid image by E(f(D(u₁),…,D(uₖ))). Every equational identity of A holds on that image, by induction on terms and D∘E=id. A coarse-only operation exists on C(A) exactly when equal C-fibres are preserved in every argument of f. Necessity follows by applying the descended operation to equal inputs; sufficiency follows by choosing representatives on the image and using fibre invariance. Constructive implementation on an arbitrary declared codomain needs a section or suitable quotient elimination. This is classical transport of structure and congruence, implemented using the existing coarse/fine reopening and FactorsThrough owners.
+
+For an admitted unary context f, define rho_C(X)=C^{-1}(C[X]). The partition-completeness equation rho_C f_* rho_C = rho_C f_* holds iff C(x)=C(y) implies C(f(x))=C(f(y)): test singletons for necessity and use witnesses in the same fibre for sufficiency. With a section, this is exactly FactorsThrough(C,C∘f). The full contextual profile (C(p(x)))_p over unary polynomial contexts has kernel equal to the largest congruence contained in ker C; equivalently intersect the syntactic congruences of every observation fibre C^{-1}(v). The profile includes identity and is closed under precomposition; replacement of arguments one at a time proves the congruence assertion. This identifies the partition-induced case of Giacobazzi–Ranzato–Scozzari completeness and the algebraic syntactic-congruence construction of Almeida–Goulet-Ouellet–Klíma, not their entire abstract-domain lattice or unrestricted topological theorem.
+
+### 2.0.2 A concrete directional reconstruction
+
+Take K=Q or R, omega²+omega+1=0, and P₃(K)=K[t]/(1+t+t²). For a labelled triple modulo common shifts, define C(x) as the largest-minus-middle coefficient gap along the maximal ray; ties at the top give zero. Subtract the middle coefficient from all three: the remaining coordinates are a nonnegative maximum gap and a nonpositive minimum gap. Hence
+
+$$
+x=C(x)-C(-x).
+$$
+
+On individual rays, C(x+y) gives the same-ray magnitude sum or different-ray magnitude subtraction retaining the dominant phase, exactly the selected Basrak/multisign rule. But C(1+omega)=C(0)=0 and C(1+omega+omega²)=0 differs from C(omega²)=omega². Thus addition does not descend. The ordered antipodal pair reopens the state and negation exchanges its coordinates; any refinement sufficient for both observations is injective. On the original balanced nine-state lift, unordered pair equality identifies precisely x and -x (five classes), while binary support further reduces to four classes; a one-ray observer with four outputs is not that same quotient. This does not imply binary encodings in general are lossy.
+
+For n>=2 the PolySign quotient P_n(K)=K[t]/(1+…+t^(n-1)) has n-1 independent coefficient differences relative to a retained anchor. Pair those differences into local Eisenstein charts, padding the last coordinate if necessary, or use the labelled adjacent differences. Telescoping reconstructs the entire chart; the original local antipodal proof reconstructs each paired chart. Cyclic convolution remains the original product, since (x+c1)*y=x*y+c(sum y_i)1. This is a representation, not independent blockwise ring multiplication. Two global extreme probes suffice for n=3 but not n>=4; for n=2 the signed observation is already exact.
+
+### 2.0.3 Joint witnesses and higher-order compatibility
+
+For observers C,R and a set X, the intersection rho_C(X)∩rho_R(X) allows two independent witnesses. The joint saturation instead requires a single y in X matching both observations. If (C,R) separates states, joint saturation is X, whereas independent saturation need not be. For the involution N=-id, rho_C(X)∩N^{-1}rho_C(N[X]) is the coarsest closure refining rho_C and commuting with N: intersection of the two conjugate closures is a closure and any equivariant refinement lies below both. It is not automatically complete for addition. In the directional chart X={1-omega,2-2omega}, the independent shell admits 1-2omega, which is not in X.
+
+More generally on F3^k, k>=2, the sum classes R_s={x:sum x_i=s} have 3^(k-1) states each. Every proper projection is full: fill any missing coordinate with s minus the sum of the others (set other missing coordinates to zero). All lower-order marginals can thus agree while the joint relation differs. The original 27-cell example has nine true tuples and 18 spurious tuples in the full pairwise join. This is an explicit instance of the original indexed hyperfabric, attached trialectic face and non-factorability machinery; it is not a new gluing axiom. Pants gluing still requires the original typed InterfaceMatch and actual joint compatibility. Nor does this example imply computational hardness: with s supplied, membership and completion are linear in the coordinate count (Paper 11).
+
+### 2.0.4 Finite operators, wave transport and coherent refinement
+
+Over F3 the polynomial delta_a(x)=1-(x-a)^2 selects exactly a. Therefore any f:F3^k→F3 equals the sum over a of f(a) times the product of delta_(a_i)(x_i). The source compiler recursively constructs actual field expressions; this is classical finite-field interpolation. The original recursive predicate tower has h_(j+1)=3^h_j, h_0=3, distinct from dimensional growth 3^k. No analytic single-operator universality follows.
+
+The diagonal character chi(x)=omega^(sum x_i) identifies the sum-class. With unnormalized Fourier convention exp(-2 pi i r·x/3), the Fourier transform of 1_Rs vanishes off r=(a,…,a) and equals 3^(k-1) omega^(-as) there. Substitute the final coordinate s minus the other coordinates: each remaining one-dimensional sum is 3 for equal frequencies and zero otherwise. Proper marginalization retains only frequencies whose omitted components are zero, hence loses the two nonconstant diagonal modes. This is a concrete wave residual, not a physical PDE theorem.
+
+Finite coordinate histories use the existing arbitrary-arity Address, multiscale residual codec and inverse-limit tower. Truncation of coordinates is not generally a cyclic-ring map. For n dividing m, use instead the sum over coefficient classes i mod n; convolution descends by grouping pairs with i+j congruent to the output index, and Fourier projection selects the corresponding conductor modes. The rational 3^d tower splits by cyclotomic conductor; over the 3-adic integers retain the ramified compatibility quotient (Paper 10).
+
+The fixed sum-class laws do not themselves form a coherent prefix tower: each next-depth uniform class projects to unrestricted uniform prefixes. Retain the original phase/holonomy boundary q_0 and increments x_k with q_(k+1)=q_k+x_k in F3. The inverse x_k=q_(k+1)-q_k reopens every increment and q_0 recovers the anchor. The phase groupoid and ordered-path holonomy already own the composition law. Constant unit increments give the original period-three depth wheel, not a convergent terminal phase. No continuous all-coordinate parity extends the finite-support sum on the product topology.
+
+For balanced digits d_k, the real envelope sum d_k lambda^k converges for 0<lambda<1. Agreement of the first n digits bounds differences by 2 lambda^n/(1-lambda); a first difference at n yields separation at least lambda^n(1-3lambda)/(1-lambda), positive when lambda<1/3. These follow by summing the geometric tail. The Bishop analytic donor is already present; the particular native analytic instantiation and full Stone topological criterion remain pending. Infinite histories, compact profinite rings, and physical Hilbert or continuum completion are different constructions.
+
+**Evidence and attribution.** The [self-contained directional note](../ResidualDirectionalArithmeticManuscript20261206.md) gives the primary source references and exact proof-to-source index. The original DASHI indexed fibre, trialectic, wave and holonomy machinery predates this application. New Agda proof bodies and independently executed exact finite regressions support the specified examples; no exact-head kernel result is asserted. The specific observation/reconstruction/completeness synthesis is a candidate contribution of Johl Brown / DASHI, subject to novelty review; the underlying PolySign (Golden/von Eitzen), spider (Basrak), multisign (Aliaga-Rojas et al.), GRS, syntactic-congruence, Fourier, CRT and interpolation results retain their original ownership.
+
 ## 2. Canonical closure grammar
 
 We write `ClosurePipeline` for the canonical route
@@ -150,12 +312,9 @@ The paper's core theorem is a grammar theorem.
 > on a vector space `V` together with the null-class stability needed for a
 > quotient and the parallelogram-law structure needed for Jordan-von Neumann
 > recovery. Then the closure grammar canonically produces an inner-product
-> space on `V/null`; its completion is the unique admissible base for any
-> Hilbert, C*-algebraic, or operator consumer attached to that lane.
+> space on `V/null`; its Hilbert completion is unique up to the canonical isometry fixing the dense pre-Hilbert image. A downstream C*-algebraic or operator consumer additionally requires its own multiplication, involution, representation, continuity and domain laws.
 
-Theorem 2.1 is a structural theorem about the canonical form of Hilbert-space
-construction: it establishes uniqueness of the inner-product structure on
-`V/null` under the stated hypotheses. Its force is therefore both mathematical
+Theorem 2.1 is a structural theorem about Hilbert-space construction under the stated norm, quotient and parallelogram hypotheses. It establishes the unique compatible inner product and canonical isometric completion, not the uniqueness or existence of an arbitrary C*-algebra, operator representation or physical realization. Its force is therefore both mathematical
 and governance-facing: later consumers are licensed only after the quotient and
 JvN steps have been passed. This prevents the repository from acting as if a
 consumer can be attached directly to raw bilinear data when null directions or
@@ -395,13 +554,15 @@ the first-wave submissions.
 | `ClosurePipeline` | canonical quotient -> JvN -> completion -> consumer grammar | structural theorem only; no analytic Clay theorem follows from grammar alone |
 | `U-1a` | closure grammar theorem on `V/null` | each lane still needs its own hypothesis verification, including quotient-domain correctness where null directions are physical |
 | `U-1a-H` | per-lane justification surface | lane compatibility is bounded and does not substitute for Paper 1 or Paper 3 proofs; nonlinear YM requires gauge-quotient semantics before JvN |
-| cross-term nullity frontier | the one live theorem-sized unification obstruction | modulo-null gluing linearity still needs the cross-term-null / unique-continuation step; 2-homogeneity alone does not supply it |
+| cross-term nullity frontier | a live theorem-sized obstruction in the selected UCT route | modulo-null gluing linearity still needs the cross-term-null / unique-continuation step; 2-homogeneity alone does not supply it |
 | JvN recovery | canonical inner-product recovery step | requires the actual parallelogram-law and null-space / quotient hypotheses |
 | DHR consumer route | legitimate post-completion illustration | controlled consumer only; not a proof of full DHR reconstruction, internal compact-group construction, or `G_DHR ~= G_SM` |
 | empirical consumers | controlled downstream interfaces | no authority, calibration, or acceptance theorem follows automatically |
 | observer-quotient consumer | constrained perceptual/report quotient geometry, audit-bounded PNF receipts, and multi-observer partial reconstruction | no latent manifold recovery, no qualia geometry, no inhabited phenomenal experience recovery |
 
 ## 9. Receipt and formal-support index
+
+The expanded theorem-variable manifest identifies the actual directional, partition, arbitrary-base, relational and phase-history proof names with status `source-written-kernel-pending`. Mathematical derivations of full spectral support, cyclic conductor projection and analytic separation are explicitly prose-level until their native integration is accepted.
 
 The new receipt index is conceptual rather than archival. The paper's active
 receipts are the closure grammar, the JvN recovery step, the completion step,
@@ -431,6 +592,8 @@ the terminal unification guard remains false.
 - It does not prove terminal unification.
 
 ## 11. Conclusion
+
+The concrete reconstruction theorems demonstrate the architecture without either Clay-facing programme: information loss is consumer-relative, algebraic descent is a fibre condition, and compatible lower-order marginals do not determine all higher-order relations. Canonical analytic closure still requires its own hypotheses. The mathematical note may be reviewed independently; publication sequencing is an editorial choice, not a theorem dependency.
 
 Paper 8 should now be read as the canonical closure-architecture manuscript of
 the corpus. Papers 1 and 3 carry the analytic Clay-facing narratives. The
@@ -474,6 +637,43 @@ mathematical-physics readership.
 The [native trialectic reflection codec](../../../DASHI/Reasoning/TrialecticKernel5ReflectionCodecExact.agda) gives T^5 ≃ T^3 × T^2. The [rational parity carry transport](../../../DASHI/Reasoning/TrialecticDashifineParityCarryExact.agda) binds the literal AC,BC,CA,CB,CC chart to the original centered-log-x polynomial parity decomposition without silently discarding integer multiples of three. The [tetrational write journal](../../../DASHI/Topology/TetrationalContextWriteTraceExact.agda) characterizes the selected read/write future language by current value and pointwise field equality at every address, and reverses arbitrary finite words pointwise. The [weighted quadratic centroid](../../../DASHI/Physics/QuantumSensors/QuadraticTightFrameCentroidExact.agda) shows a tight Gram with its trace normalization forces a dependence on the original five probe coordinates. The [native frustration graph](../../../DASHI/Unified/NativePG13FrustrationPartitionExact.agda) separates a local-to-global residual from non-equilibrium, while the [indexed zero history](../../../DASHI/Interop/IndexedZeroHistoryLanguageExact.agda) separates scalar observation from future phase consumers. These are controlled finite instances of the existing grammar. Empirical, continuum and terminal claim levels do not change.
 
 Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
+## 28 November — original-carrier closure and non-descent examples
+
+Cross-paper updates use the existing FactorsThrough / indexed-residual governance, not a new claim of U-1a or UCT closure. Paper 1 gives an instructive counterexample: exact positive Cauchy Gram does not imply positive centered signed remainder; ordinary kinetic energy does not control a D^(3/2) time integral; quartic and quintic observables are not interchangeable. Paper 3's 12-channel pivot and mixed inverse preserve the actual signed free-coordinate defect; finite jets do not determine the nonflat source-ball inverse. General Weierstrass doubling and actual place-indexed Kummer exactness are classical algebraic constructions, source-written in Lean #124; no analytic BSD rank equality follows. The signed Dickson full deck trace has 64 delta on full support and zero on proper supports; a proper algebraic cycle-class pairing is a separate consumer. PNP's character product applies to actually separated pulled-back phase supports, not arbitrary connected problems or a universal resource closure. RH's pinned proof admission is not a replacement for kernel execution.
+
+Retain original mathematical attribution, especially JMD finite algebra/action and DASHI source-specific attachment. The #1546 Paper 9 two-slice residual and #1554 Paper 2 source-preserving metric/normal-jet examples are independent working-draft donors, not coequal live corpus additions or evidence of terminal unification. Their distinct Paper 8 branch appendices should be reconciled by source-linked union, not by replacing one with the other. See [paper-family reconciliation](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md). No new U-1a/UCT theorem or verification status promotion.
+
+
+## Section 17 and 17a cross-programme source-state update
+
+Actual BSD split sign rows and first root cocycle difference (Lean #124 6dea0c83e043), Hodge canonical source/pulled localization equivalence and finite/proper localized projection (f7017b2748cd), NS mean and transverse force/tail (#123 d04a2fff44d8), same-run PNP support criterion attached to separated_epoch and survives_epoch (#119 f5b3c14e68db), actual quaternion tangent (#15 2f1f58f30b6f), and strengthened RH/forced NS admission are source-written. See the consolidated roadmap Section 17/17a at ba318f0100d6. 4503 independently executed exact controls, committed matching blob 0feec3741f7a. Native elaboration and universal mathematical endpoints remain open; no proof promotion. PNP default-branch merge-forward confirmed; other branch transitive compatibility still pending.
+
+
+## Section 18 — actual carrier geometry
+
+NS divergence heat identity and integrated energy tail, Hodge actual affine closure saturation (Lean #124 2cc4f8dfdd8d), BSD actual cyclic split sign differences (339eb7fb57bf), original-source PNP component planner (Agda #1548 8d26c500b2c1), and YM signed exponential tangent (Lean #15 711fa9bdf761) advance the original carriers. See consolidated roadmap 6b4b13d80e6e. 6475 exact local controls; planner and regression blob parity; donor function slices rather than full checkout. RH and NS C/D pinned replay, all universal endpoint cuts, native proof elaboration remain outstanding. No claim promotion.
+
+
+## Section 19 — original carrier advances
+
+BSD explicit actual split doubling 1cba973d61a4, Hodge full-coordinate homogenized cone kernel and h-saturation b257907ab3f8, NS ordered reality covariance 62ef5713d71a and AB import 7999cc7057da, YM signed ordered derivative 595945568544, PNP reserved exterior search 7987ab9699bd. See consolidated roadmap 703761273f04. 2827 local scoped controls, not native acceptance. RH/forced NS pinned replay and unforced physical certificate remain blocked. No universal endpoint promotion.
+
+
+## Section 20 — original carrier advances
+
+Original finite NS ODE/local existence and bounded-ball reality (#123 c515e2aa71e6; AB import 28ab0c54090d), actual split BSD Kummer value (#124 226757cc1778), actual Hodge cone homogeneous ideal (#124 178be82a6f1b), reversible signed-word body velocity (#15 79d5b59751a5), and actual disjoint epoch injection (#119 1d1a435ba629) are source-written. See consolidated Section 20 roadmap 92e26c2caa51. Independent regression 6172/6172, tested bytes verified at a0c3795c7390. Native kernel absent; no universal endpoint promotion.
+
+
+## 25 November — controlled signed residual annihilation (Paper 9 example)
+
+Over a commutative ring, observe (u,v)=(ar,b(r+d)) with fixed a,b. The signed covector (-b,a) gives av-bu=ab d, without division or reconstruction of r. In particular the weighted consumer ab d factors through the paired observation even in singular sectors. For unrestricted (r,d), raw d is fibre-constant exactly when multiplication by a and by b are both injective: sufficiency follows from the two equal observations; necessity uses a nonzero kernel element k, the collision (0,0) versus (k,-k) for a, or (0,k) for b. If ab is a unit, an explicit decoder is (av-bu)/(ab); fibre constancy alone is not a constructive global decoder on arbitrary observations. Use the existing ConsumerDescentMinimalObserverExact/FactorsThrough and ObserverRefinementLatticeExact, not a new observation grammar. The identity is standard commutative algebra. Paper 9 is a source-specific conditional instantiation, not a proof of Hilbert recovery, unification or a physical PDE estimate. Paper 9 does not depend on Paper 8.
+
+
+## 25 November — concrete graded non-descent donor from Paper 9
+
+The centered symmetric polynomial observation O(F)=(F(x,0),F(x,x)) has full kernel xy(x-y)^2 Q[x+y,xy]. It has an explicit degree-indexed section on the compatible observation image, so F=I O(F)+xy(x-y)^2 H is a lossless retained-residual decomposition. Degree-three consumers descend; the fourth-degree perturbation can change a downstream normalized third branch jet. Minimal transverse slopes repair the selected consumer at each homogeneous order. This is the exact algebraic analogue of the Hopf P0AB coarse/fine future-non-descent report, not identification of the electromagnetic and modular objects. Reuse FactorsThrough and governed indexed residuals. See Paper9TwoSliceIndexedResidualFibre20261125.md. Classical polynomial algebra attribution retained; no unification or native kernel promotion.
+
+
 ## Bounded realization case study — signed Hopf, KK and Moonshine geometry (26 November 2026)
 
 Source custody: [Paper 2 revived draft](https://github.com/chboishabba/dashi_agda/blob/db4e6fdad79e91043fb5449f77e326cdc6c16c1b/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md), [Hopf #1554 P0AK–AO](https://github.com/chboishabba/dashi_agda/blob/7914ec131be930eb8baa237f3489930ec91c2d24/docs/c3-hopfion-abha-prior-art-maxcut-20261125.md), [Paper 10 binary supplement](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md). The selected examples instantiate parts of the existing realization grammar; they are not new universal axioms or proofs of UCT.1–UCT.4.
@@ -520,3 +720,37 @@ BSD explicit actual split doubling 1cba973d61a4, Hodge full-coordinate homogeniz
 ## Section 20 — original carrier advances
 
 Original finite NS ODE/local existence and bounded-ball reality (#123 c515e2aa71e6; AB import 28ab0c54090d), actual split BSD Kummer value (#124 226757cc1778), actual Hodge cone homogeneous ideal (#124 178be82a6f1b), reversible signed-word body velocity (#15 79d5b59751a5), and actual disjoint epoch injection (#119 1d1a435ba629) are source-written. See consolidated Section 20 roadmap 92e26c2caa51. Independent regression 6172/6172, tested bytes verified at a0c3795c7390. Native kernel absent; no universal endpoint promotion.
+
+
+
+### Exact quotient transport and original TOE arithmetic/geometry (3 December 2026)
+
+[UCT4ToModuloNullLinearityExact](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/UnificationUCT4ToModuloNullLinearityExact.agda) already derives uct5ModuloNullAdditivity by consuming the existing UCT4 cross-term theorem and residualZeroImpliesModuloAdditivity/nullToZero package. Its safe local pragma and machineChecked status are not fresh transitive kernel evidence. Actual representative invariance, null-to-zero and quotient transport on the physical carrier are distinct from cross-term PDE nullity. Reuse that compiler and classical JvN. [Native selected KK/Hopf source](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/DASHI/Unified/TOEHopfMonsterSourceRealizationsExact.agda) already provides invertible shear pullback, three-probe metric recovery, signed endpoints and marked optical/mixed recovery identities. [Dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md) retained separately. No new generic gluing, metric or terminal wrapper; original physical quotient/action and continuum remain.
+
+
+### Finite quotient sidedness and exact original matrix completion — 4 December 2026
+
+[AZ actual source](https://github.com/chboishabba/dashi_agda/blob/2575966e85094b6e194eb3dede65cea33e23c7e1/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) shows original finite cyclic quotient M2(Q(i))/N, N={a:a(1,1)=0}, has completed Hilbert C², faithful left action M2(C), nonfaithful rank-one state. N is a left ideal, NOT an algebra congruence; right multiplication counterexample exact. This selected finite null-quotient construction must not be mistaken for the physical UCT gluing residual quotient or its PDE nullity. Reuse original finite state and action, retain actual physical common-source and continuum quotient obligations.
+
+
+### Coordinate-first algebra closure and native acceptance — 4 December 2026
+
+[Literal first-Tits Jordan coordinate proof](https://github.com/chboishabba/dashi_agda/blob/5555f9750572dd9ae0665b815f1c8a741cee32f8/DASHI/Mathematics/Algebra/Ternary27RationalFirstTitsJordanCoordinateExact.agda) uses existing ring and matrix extensionality owners to prove the original 27-coordinate identity directly. Exact dyadic polynomial generation matches all coordinates, source-writes full law terminal, no native elaboration or resource acceptance yet. Distinguish this local algebra closure candidate from physical gluing nullity and quotient, positive rational form and global groups.
+
+
+### Same-object exceptional symmetry and trajectory comparison — 4 December 2026
+
+[Actual cubic/unit stabilizer](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) proves Aut(J)=Stab_Isom(N)(e) by the literal trace, adjoint and Newton relations over characteristic zero. This is independent of root-count diagnostics and does not identify the physical gauge group or positive rational form. [Actual arbitrary-trajectory affine supersolution proof](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) supplies time-dependent finite rational comparison, not physical PDE cancellation or continuum quotient. Native acceptance pending.
+
+
+### Coarse residual necessity on actual Wilson law (4 December 2026)
+
+[Thin-path Hilbert consumer](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) makes the retained/fibre distinction quantitative: Cov(E[F|W]) <=min(1,a_B)^2 Cov(F), a_B=2delta_B/(1-delta_B) on actual joint probability law, and a_B->0 on the stated schedule. This is not a failure of exact source transport: full conditional residuals retain the missing covariance. No physical PDE nullity or quotient identification inferred.
+
+## Historical source-update record — integrated in Section 2.0 (6 December)
+
+[Source crosswalk](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) identifies the already-owned arbitrary-arity hyperfabric and anchored normalization, exact symbolic wave payload, coherent end tower and Bishop majorant. New concrete coefficient history and diagonal-phase consumer source written; distinct multiplicative divisibility/conductor tower and proper marginal spectral loss derived. Infinite fixed-s sum classes fail prefix compatibility; retain boundary charge. No generic native Fourier, analytic or kernel promotion.
+
+### Original coherent boundary-phase transport (6 December)
+
+[Ownership correction and concrete consumer](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md#ownership-correction-coherent-boundary-phase-history): original wave-phase groupoid composition, inverse and restriction, depth wheel and path holonomy reused. Anchored phase/increment and compatible-history readbacks, constant-unit wheel equivalence, depth-path gauge covariance and Eisenstein wave update have native proof bodies. Not a terminal infinite parity or physical loop. Local independent exact checks passed; kernel pending.

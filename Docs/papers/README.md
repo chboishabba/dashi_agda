@@ -1,5 +1,26 @@
 # Papers Index
 
+## 6 December mathematical manuscript revision
+
+[Directional reconstruction and completeness note](ResidualDirectionalArithmeticManuscript20261206.md) is an unnumbered standalone review draft and the main mathematical case study of Paper 8. Paper 10 specializes its signed arithmetic; Paper 11's canonical owner carries the resource distinction. The full physical corpus sequence and historic integrated manuscript identity remain unchanged. No submission or promotion.
+
+## Current TOE manuscript identity and source reconciliation — 3 December 2026
+
+The historical integrated manuscript is **DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures**, subtitle *Ultrametric Carrier Geometry, Projection-Defect Semantics, and Mechanized Closure Frontiers*, at [PaperDraftWorkingFolder/Paper1_Manuscript.md](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md). Its workspace README preserves the earlier working title *A Fail-Closed Constructive TOE Architecture With Typed Obstruction Semantics*. The historical Paper 1 name is NOT current numbered Paper 1 (Navier–Stokes). The original integrated Markdown, TeX, bibliography, source/claim ledgers and section drafts remain a distinct historical manuscript lineage, not a new numbered Paper 11 or an additional live submission by editorial fiat. Paper 7 is terminal composition; Paper 8 is the live narrower closure grammar/JvN unification manuscript. Track all three explicitly.
+
+The [actual unified TOE design](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/specs/2026-10-16-dashi-toe-universal-realization-design.md) and [execution ledger](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) are the current source-level synthesis (Agda #1217, Lean #80 and #122), not merely a governance proposal. Read the [updated actual-source register](PaperFamilyActualSourceQuantitative20261203.md) for the current conditional theorem bodies, native acceptance boundaries, same-object physical and empirical gaps. Historical manuscript claims retain their original evidence/authority; do not silently refresh old experimental values or promote a completed physical TOE. No new paper number, rendering, submission or merge is implied.
+
+
+## Current consolidated manuscripts — 3 December 2026
+
+[Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
+
+
+## Current endpoint reconciliation — 3 December 2026
+
+Use [the current paper-family endpoint reconciliation](PaperFamilyEndpointReconciliation20261203.md) before historical priority or proof-state text below. Eleven numbered families (0–10); three live core manuscripts (1, 3, 8), independent revived Paper 2, Paper 9 and Paper 10, historical support 0 and 4–7. Current expanded owner manuscripts: [revived Paper 2 BR229 manuscript](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md); [Paper 9 #1546](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md); [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md); [rollup #1551 family audit](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md). No corpus promotion, proof-kernel acceptance or external publication implied. Preserve source-native parallel work rather than replacing it with master versions.
+
+
 Date: `2026-06-14`
 Declared surface level: `router`
 
@@ -113,7 +134,12 @@ Everything else under `papers/` is support, draft, or legacy material unless a
 later router explicitly promotes it.
 
 
-## Independent working manuscript — Paper 9 (20 November 2026)
+## Independent working manuscripts — Papers 2, 9 and 10
+
+- [Paper 2 — Source-Preserving Einstein–Israel Geometry](drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md)
+- [Paper 10 — Signed Cyclotomic Monster](drafts/Paper10SignedCyclotomicMonsterDraft.md)
+
+### Paper 9 (original 20 November designation)
 
 - `drafts/Paper9ExactCMModularJetCertificates.md`: Exact CM Derivative
   Certificates from Modular Polynomial Slices (math.NT; math.NA, cs.SC).
@@ -137,3 +163,6 @@ Neither is promoted into the live core corpus. See PublicationRoadmap.md for dep
 ## 28 November 2026 — paper-family reconciliation
 
 See [PaperFamilyReconciliation20261128.md](PaperFamilyReconciliation20261128.md) for all ten numbered families and pinned owner drafts. Independent working manuscripts now include revived Paper 2 (#1554), Paper 9 and Paper 10 (#1546, Paper 10 mathematical owner TOE #1217). The historical Paper 2 and Papers 4–7 remain support. The three live core papers, renderer and generated satellite index stay unchanged in scope. The older #1529 Paper 9 pointer is historical; use the #1546 owner draft. Current source claims and proof acceptance are separate.
+## Independent working manuscript — Paper 11 (4 December 2026)
+
+- [Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/c90e0ab829cc0663544ef8504fc47e132239ec6c/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md), a geometric investigation of P versus NP, owned by Agda #1548 and Lean #119. Draft only; no terminal theorem or kernel promotion. See the publication roadmap and controlling C/H/S ledger. The owner branch holds the canonical manuscript; do not create a divergent duplicate. Existing three-core submission and rendering priorities unchanged.

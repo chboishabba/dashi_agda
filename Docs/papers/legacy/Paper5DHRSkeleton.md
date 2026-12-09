@@ -4,9 +4,73 @@
 ## Current proof-state note — 28 November 2026
 
 Historical support manuscript. The current endpoint and TOE/CM/Monster advances do not inhabit arbitrary localized transportable endomorphisms or a complete symmetric tensor category. Preserve the selected finite sectors and conditional authority, with full DHR/DR reconstruction, exact compact group realization and Standard Model identification open. See the [current paper-family ledger](../PaperFamilyReconciliation20261128.md); no new DHR theorem or promotion in this cut.
+Author: Johl Brown
+
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
+We describe selected finite sector data, conditional DR reconstruction and tensor/dual consumers. The shared selected Wilson continuum path avoids an invalid total-limit authority, but does not itself produce arbitrary transportable sectors or gauge action. Actual local net, representation semantics and faithful carrier-functor equivalence, including the global gauge quotient, remain. No Standard Model equivalence is inferred from finite group labels.
+
+The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, distinct from a physical DHR category.
+
+## Main results and proof dependencies
+
+### Same-product algebra and actual sector reconstruction
+
+The [first-Tits source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) recovers trace and nondegenerate bilinear form from the cubic norm at the unit, then adjoint/square from its differential. A unit-fixing norm isometry preserves the Jordan product; conversely product automorphisms preserve trace and Newton norm. Classical cubic Jordan provenance retained. This is same-carrier algebra in characteristic zero, not a DHR gauge equivalence.
+
+The [original master DHR owner](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) needs actual localized transportable sectors, tensor/dual assignment, conjugate equations and a faithful fibre functor on Paper4's actual net. For invertible U, G'=U*GU preserves actual adjoints and metric, not merely labels. Contextual path coherence follows from actual commuting enabled maps on typed vertices, not dimensions, braiding or proof-path identity. [Proof §§9,11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Compare kernel/image/global quotient of the actual group; reviewed donor local fields do not supply this category for a distinct DASHI net.
+
+Conditional likelihood comparison in [proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) is invariant under an actual common measure-preserving chart (or the correctly transported common density), not arbitrary sector labels. This reinforces the requirement for original localized intertwiners and the faithful physical fibre functor; the P25 gauge alignment on its first-step histories is not a DR reconstruction of the DASHI net.
+
+In the positive actual Hilbert metric, full spectral-block overlaps are invariant under a common isometric rechart and changes of orthonormal basis inside each block ([proof §18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)). This provides a basis-independent diagnostic on admitted sectors, not the tensor/conjugate relations or a faithful DHR functor. In particular multiplicity or trace agreement alone cannot identify inequivalent actions.
+
+The actual spectator loss proof (§19 of the [shared source](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) supplies a negative control for bare retained fields as sector labels. A faithful sector realization cannot infer all-word recovery from an observation that loses actual spectator variance. This is not a theorem about the full localized sector category or arbitrary quantum channels. Preserve the actual original local algebra, conjugates, faithful functor and same group.
+
+### Scope of inherited mathematical tools — 6 December
+
+The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.
+
+### Finite theorem and conditional authority
+The selected sector fibre functor and finite internal condition are inhabited. The DR/Tannaka authority is explicitly conditional. Use original Gate1 semantics and arbitrary-sector localization/transport on the same net; establish actual tensor/conjugate/naturality laws, genuine colimit and faithful carrier-functor comparison. No physical gauge group follows from matching the selected sector dimensions; low-energy breaking and global quotient remain explicit. Do not reimplement the finite sector or generic reconstruction receiver.
+
+### Actual sector construction versus finite recognition
+
+The existing R440 selected pre-gap recovery in Paper 3 supplies conditional same-family OS/Gram transport, not an independent DHR representation. [Tensor/dual reconstruction](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) explicitly retains missing Gate1 gauge representation semantics. Once an actual physical local algebra net and vacuum representation are inhabited, establish localized transportable endomorphisms, morphisms, fusion and duals, naturality and symmetric braiding with the required finite-statistics/DR hypotheses on the same net. The classical DR reconstruction consumer then applies. The finite U(1), SU(2), SU(3) evidence does not determine a global quotient or faithful tensor equivalence. The actual representations and sector hypotheses are the remaining source, not another finite fusion table.
+
+### Shared continuum dependency update
+
+The actual selected diagonal and moment recovery now includes the typed adjacent-defect Cauchy telescope, selected polynomial-moment upper bound and common expectation/Gram scalar algebra. See [source-owner audit](https://github.com/chboishabba/dashi_agda/blob/210ba5dde5aa46582777958954bfb2230711b178/Docs/physics/YMClaySelectedT5DiagonalMomentRecovery20261203.md). No total real sequence limit or independent generic moment framework needed on the preferred path. The actual source marked estimates, chosen test class, physical reconstruction and same-H/local representation obligations remain. Migration preserves old source blobs but does not certify them. Historical iteration numbers are not mathematical dependencies.
+
+### Original theorem authority and actual category
+
+[Original DHR authority](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHROriginalPaperAuthorityReceipt.agda) (b1c766fb) already threads finite localized endomorphism/star, naturality, pair-swap braiding, both hexagons, statistics and conjugate-dual zigzags. It explicitly marks theorem application, compact gauge construction, Rep(G) equivalence and SM matching false and identifies the arbitrary-localized-endomorphism category laws as first blocker. Do not schedule another finite hexagon or citation receipt. Supply the actual local net, full transportable category with C*-norm, tensor/unit/conjugate and symmetry hypotheses, faithful fiber/category equivalence and global gauge quotient on the original physical source. DHR sector structure and Doplicher–Roberts reconstruction retain distinct original attribution.
+
+## Original source owners and evidence
+
+Actual [ConditionalGDHRSMPromotionReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/ConditionalGDHRSMPromotionReceipt.agda) inhabits finiteInternalConditionSatisfied and conditionalOnDRAuthority. [DHRTensorDualGroupReconstruction.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) has concrete localization/fusion/dual/hexagon target wiring, but canonicalGate6DHRConcreteLocalFusionDualHexagonReceipt sets semantic action/tensor/conjugate/naturality/hexagon laws false and first blocker blockedByMissingGate1GaugeRepresentationSemantics. [ExactSMMatchToken.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/ExactSMMatchToken.agda) packages finite U1/SU2/SU3 and names first carrier-functor equivalence; [DHRThermodynamicLimit.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRThermodynamicLimit.agda) records diagram/colimit target without inhabited infinite-volume theorem. So do not rederive selected finite sectors, generic DR theorem or their existing conditional compiler; instantiate actual Gate1 representation semantics and arbitrary-sector transport, genuine colimit and faithful carrier-functor comparison before any compact group/SM match. Global gauge quotient and low-energy breaking remain independent.
+
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+[Gate3/SM evidence reducer](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Promotion/Gate3StandardModelClayEvidenceReducer.agda) actual source explicitly reduces internal candidate vs authority/proof/translation missing tokens and retains false exact SM promotion. No new composition or evidence layer required; first actual representation semantics and carrier-functor equivalence remain. Targeted search did not establish an inhabited arbitrary-sector physical limit.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
+## Terminal-first owner status — latest 3 December
+
+[actual tensor/dual endpoint](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) explicitly retains missing Gate1 gauge representation semantics, arbitrary-sector identity and exact carrier-functor equivalence. Classical DR conditional theorem and finite wiring reused; actual local net/transportable category and matching global quotient remain.
+
+
+## Technical derivations and historical source record
+
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper5DHRSkeleton.md) (blob `aa723a162a3e59c7b7f815ea99896d65edece060`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
+
+## Current proof-state note — 28 November 2026
+
+Historical support manuscript. The current endpoint and TOE/CM/Monster advances do not inhabit arbitrary localized transportable endomorphisms or a complete symmetric tensor category. Preserve the selected finite sectors and conditional authority, with full DHR/DR reconstruction, exact compact group realization and Standard Model identification open. See the [current paper-family ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md); no new DHR theorem or promotion in this cut.
+
+## Earlier abstract (source provenance)
 This paper records the finite prime-lane part of the DASHI DHR/DR
 reconstruction story.  The verified object is not the full category of
 localized transportable DHR endomorphisms.  It is the finite carrier-level
@@ -525,3 +589,27 @@ reconstruction should pass the following checks:
 The [music/atomic chart](../../../DASHI/Music/MusicalFifthAtomicChargeTransportExact.agda) transports the C12 exponent action through the original C3 charge step and a C4 step. The [golden generator module](../../../DASHI/Foundations/GoldenIcosahedralAxisActionExact.agda) separately implements signed lifts of icosahedral generators, preserving the distinction between cyclic product and noncommuting generator relations. These finite actions are examples of action-sensitive carrier comparison, not constructions of localized transportable DHR endomorphisms, a symmetric tensor category or a DR field algebra.
 
 Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
+
+### Same-action physical category frontier (3 December 2026)
+
+[Original functoriality facade](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRSectorFunctoriality.agda) explicitly records sector composition and inclusion transport as target shapes, not an actual DHR functor. The existing [faithful diagonal Z3 action](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Gravity/KKE6TrinificationDiagonalZThreeQuotientExact.agda) and selected residual global SM Z6 quotient are available as algebraic donors. Do not require another finite group or tensor-category prototype. Actual compatible local net, arbitrary localized transportable finite-statistics endomorphisms, intertwiners and category laws followed by classical DR and same-action identification remain. No inference from finite cyclic charge arithmetic to physical DHR.
+
+
+### Exceptional same-carrier boundary recheck — 4 December 2026
+
+[Actual rational first-Tits recognition receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Mathematics/Algebra/Ternary27FirstTitsRationalE6F4RecognitionExact.agda) records the original cubic 729 unknowns, rank 651 and E6 rank-six/72 root spaces, unit/derivation rank 677 and F4 rank-four/48 roots (24 short/24 long), with explicit root-set weld. These are source-reported local Lie algebra computations, not global group proof or DR. [Positive rational Albert same-action receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Reasoning/AlbertF4LeanNormStabilizerSameObjectReceiptExact.agda) distinguishes the native Lean norm/unit-stabilizer iff Jordan automorphism from external characteristic-zero classification and no cross-kernel transfer. Do not reopen root dimension or conflate split and positive Q forms. Actual original Q-form classification and local physical net/category same-action reconstruction remain.
+
+
+### Literal first-Tits local Jordan terminal — 4 December 2026
+
+[Generated original-coordinate proof](https://github.com/chboishabba/dashi_agda/blob/5555f9750572dd9ae0665b815f1c8a741cee32f8/DASHI/Mathematics/Algebra/Ternary27RationalFirstTitsJordanCoordinateExact.agda) and [actual law consumer](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) now source-write directJordanWitness and directPaidRationalFirstTitsLaws on the literal rational M3(Q)^3 product. Generator performs exact dyadic polynomial comparison (27 coordinates, 54 variables, 14,451 matching nonzero terms), reuses existing rational solver and record extensionality; regenerated committed source byte-for-byte identical. Native elaboration/resource acceptance not run. The previous separate multilinearity/basis extension is bypassed by direct coordinate proof source, not by importing executable success as a proposition. Actual global classification, positive-versus-split form, local physical net and DHR same-action remain distinct.
+
+
+### Same-carrier cubic/unit stabilizer theorem — 4 December 2026
+
+[Literal proof](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) derives trace t, quadratic coefficient sigma and nondegenerate pairing b from the original cubic expanded around e=(I,0,0). Its adjoint satisfies x#=x∘x-t(x)x+sigma(x)e, giving Jordan product preservation by polarization for any unit-fixing linear norm isometry. Conversely Tr L_x=9t(x) and 6N=t³-3t*t(x²)+2t(x³) show original Jordan automorphisms preserve N. Thus Aut(J)=Stab_Isom(N)(e) on the same characteristic-zero M3³ carrier, not a Lie-root count. 31 exact symbolic identities pass in extended existing generator, Jordan output unchanged. Classical proof, not native theorem/accepted kernel or independent global F4/E6 classification; positive rational form and physical local DHR category distinct.
+
+
+### Additional same-carrier cubic diagnostic (4 December 2026)
+
+[Original cubic all-rank Hessian proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) retains same literal carrier and shows rank strata on the one-block slice and its critical rank<=1 locus, rather than an unrelated quadratic comparison. This does not pay global E6/F4 classification, native acceptance or physical DHR category.

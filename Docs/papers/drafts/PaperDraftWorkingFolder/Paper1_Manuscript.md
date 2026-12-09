@@ -8,40 +8,17 @@ non-promoting beyond `ClaimLedger.md`.
 
 ## Abstract
 
-Background: physics-unification programs often state target equations before
-making explicit which carrier, quotient, source, and calibration obligations
-are actually inhabited. Objective: this paper constructs a typed ultrametric
-carrier geometry for staging those obligations without collapsing theorem,
-target, obstruction, and empirical receipt into one status. Methods: DASHI
-combines a ternary/refinement carrier, `FactorVec` valuation coordinates,
-projection-defect decomposition, filtered operator surfaces, local transport,
-root-shell boundaries, UFT/motif compression, and mechanized admissibility
-receipts. Results: the manuscript derives a carrier spine from unresolvedness
-through recursive refinement, ultrametric distance, tracked lane commutation,
-projection residuals, and quotient-sensitive filtration; then applies that
-spine to gauge curvature, Yang-Mills ordering defects, QFT commutator targets,
-GR curvature/Bianchi targets, measurement residuals, sector splitting,
-compression admissibility, and a P5' anomaly-candidate empirical contact
-surface: `empiricalContactReached = true` for
-`p5PrimeBorderlineAnomalyCandidate`, with residuals \(-2.8\sigma\) and
-\(-3.0\sigma\) in the \(q^2\) bins \([4,6]\) and \([6,8]\)
-\(\mathrm{GeV}^2/c^4\), under digest-bound SHA256 artifact discipline using
-`flavio 2.7.0` and the BSZ baseline. The same typed discipline blocks stronger
-readings: no new physics is claimed, no `acceptedResidualCandidate` is
-inhabited, no full covariance matrix has been found, upstream E8 completion is
-not promoted, and accepted empirical authority, sourced non-flat GR, continuum
-recovery, GRQFT closure, and completed unification remain open. Conclusion:
-DASHI proposes a
-constructive ultrametric carrier geometry in which admissible refinement,
-compression, transport, and quotient structure generate staged physics-facing
-derivation surfaces, while typed closure semantics track the residual
-obligations that block stronger promotion.
+We develop a constructive carrier architecture in which observations, residuals, refinement and controlled consumers are distinguished by their actual mathematical laws. An explicit three-direction Eisenstein observation reproduces selected spider/multisign addition and fails coarse-only additive descent, yet admits exact antipodal reconstruction. Sectioned observation completeness, contextual congruence, arbitrary-base coordinate charts, higher-order relational obstructions, diagonal wave characters and coherent phase histories provide concrete mathematical instances of the original indexed hyperfabric and multiscale residual architecture. The separate analytic and physical programme uses ultrametric refinement, FactorVec lane coordinates, filtered operators, local transport and projection-defect decompositions. Existing finite examples and bounded empirical receipts do not supply physical continuum, common action, accepted empirical authority or completed unification. Native proof bodies, mathematical derivations and executed finite checks are distinguished from proof-kernel acceptance. The contribution is a mathematical carrier and reconstruction architecture with explicit closure frontiers, not a completed theory of physics.
 
 **Keywords:** ultrametric geometry; physics unification; gauge theory; filtered
 operator algebras; projection-defect decomposition; dependent type theory;
 constructive mathematics; formal methods.
 
+The analytic extension gives stable relative reconstruction, same-transfer spectral exclusion, source-specific continuum defect bounds and a logarithmic action threshold; the contextual composition theorem separates endpoint equality from actual cost equality. These are conditional on their stated carriers and source estimates.
+
 ## 1. Introduction
+
+The core mathematical architecture admits a direct worked example independent of the physics targets. An observation C on the three-direction Eisenstein carrier loses mixed-ray information; the additional antipodal observation recovers it exactly, x=C(x)-C(-x). The full reconstruction law uses a typed decoder on a coarse/residual pair, and only specializes to an additive defect where the carrier supports addition. The following sections identify the exact descent condition, joint compatibility and coherent depth before attaching physical consumers.
 
 DASHI separates proved structure, target equations, empirical fits, and
 unresolved obstructions inside one constructive carrier geometry. A state
@@ -159,11 +136,11 @@ valuation data, \(\tau\) is the ternary coordinate, \(d\) is refinement depth,
 surface \(s\) exposes only its admitted projection:
 
 \[
-x = P_s(x) + D_s(x), \qquad
+D_s^{\rm dec}(P_s(x),R_s(x))=x, \qquad
 \rho(x,y)=\alpha^{k(x,y)},\; 0<\alpha<1.
 \]
 
-\(P_s(x)\) is the promoted component; \(D_s(x)\) is the residual defect; and
+\(P_s(x)\) is the promoted component; \(R_s(x)\) is the typed residual and \(D_s^{\rm dec}\) its decoder. Only on an additive embedded carrier is the residual written \(x-P_s(x)\); and
 \(k(x,y)\) is the first incompatible address, valuation, or prefix depth.
 Filtered operator surfaces use \(F_0 \subseteq F_1 \subseteq \cdots\),
 \(\operatorname{gr}_nF=F_n/F_{n-1}\), and descended brackets only where
@@ -188,6 +165,8 @@ carrier, followed by the adapter still needed for a calibrated physics claim.
 | Sector splitting | projection preserves a subgroup \(H\subseteq G\), leaving residual cosets \(G/H\) | concrete SM representation, subgroup projection law, coupling/mixing calibration |
 
 ## 2. Background and Related Work
+
+The directional application credits Basrak (2010, Eq. (4)) for metric-spider addition, Golden/von Eitzen (2009 transcription) for PolySign, and Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta (arXiv:2512.05421v3) for multisign arithmetic. GRS (JACM 2000) owns abstract-interpretation completeness; Almeida, Goulet-Ouellet and Klíma (2023) identify Stone algebra profiniteness through syntactic congruences. Classical transport, interpolation, Fourier orthogonality and CRT remain classical. The specific observation/antipodal/completeness/phase synthesis is Johl Brown / DASHI, subject to novelty review; established JMD and other source-specific attribution remains unchanged. See [mathematical note](../../ResidualDirectionalArithmeticManuscript20261206.md) for source links and access limits.
 
 DASHI draws on standard mathematical neighborhoods including ultrametric and
 p-adic structure, lattice and gauge language, contraction and associated
@@ -350,6 +329,8 @@ claim path.
 
 
 ## 3. Derivation Spine
+
+The discrete mathematical derivation runs from arbitrary labelled coordinates and dependent fibres to residual reopening, operation descent, relational compatibility, finite polynomial operators and wave characters, then coherent boundary histories. The original indexed hyperfabric and recursive predicate tower already own arbitrary arity and tetrational predicate growth; the directional application is a concrete instance, not their origin. Analytic convergence is a subsequent theorem with separate norm and compactness hypotheses.
 
 The carrier geometry is not introduced as an inventory. It is derived from a
 small sequence of representational obligations: unresolved local state,
@@ -642,6 +623,8 @@ different projections of this same carrier.
 
 ### 4.1 Carrier Coordinates and Depth
 
+Distinguish symbolic alphabet size, arithmetic base n (the cyclic coefficient quotient), tensor arity k and refinement depth d. The original indexed Address B k allows arbitrary B and k. A trit tag is not a restriction on the retained wave-valued payload. Anchored differences and local ternary charts reconstruct arbitrary finite coefficient vectors modulo common mode, without identifying their ring as a blockwise product.
+
 States are indexed by ternary local coordinates, refinement depth, and tracked
 prime-lane valuation vectors. Prime and supersingular-prime coordinates provide
 addressable lanes. Trit and Base369-style carriers distinguish positive,
@@ -658,17 +641,11 @@ precision.
 
 ### 4.2 Projection-Defect Decomposition
 
-The central local equation is the projection-defect split:
+The general local reconstruction law is a typed encoding E(x)=(P(x),R(x)) with decoder D(E(x))=x on the valid encoded image. The residual may be dependent on the coarse observation. Only when P embeds in an additive source carrier and R=x-P(x) is defined do we write x=P(x)+R(x). Historical D(x) in that additive schema denotes the defect, not the new decoder. Authority tokens and unrelated typed obligations are not additive vectors.
 
-```text
-x = P(x) + D(x)
-```
+A finitary source operation descends to P(A) iff equal observation fibres are preserved in each argument. On the valid full encoding, operations transported by decode, apply and encode inherit all source equations. For a sectioned observer, FactorsThrough(P,P∘f) is equivalent to partition-induced completeness rho_P f_* rho_P=rho_P f_*. The intersection of syntactic congruences of all observation fibres gives the contextual kernel when all unary polynomial contexts are admitted. This does not equate all abstract domains or topological closure with the selected partition.
 
-Here `P(x)` denotes the promoted projection visible to a chosen surface, and
-`D(x)` denotes the residual defect left by that projection. Projection exposes
-the admissible component of a carrier state while retaining the unresolved
-residual. Later promotion requires a typed bridge from `D(x)` into the stronger
-surface.
+The explicit directional instance is x=C(x)-C(-x), proved in the next mathematical section. It demonstrates a computable residual rather than just an unspecified obligation. Other lanes retain their own typed defects and authority boundaries.
 
 This split is what lets the paper connect mathematical and physical layers
 without flattening them. In G3, the admissible projection is a selected
@@ -681,6 +658,8 @@ again in the cross-domain spine, where the architecture records a shared
 projection grammar without claiming domain recovery.
 
 ### 4.3 Filtration, Lane Action, and Compression
+
+Ordinary prefix truncation of anchored coordinates yields a coherent coefficient history but is not a cyclic ring homomorphism. For n dividing m, coefficient fibre sums modulo n instead preserve cyclic convolution, and Fourier transformation selects the corresponding conductor modes. Over Q the 3-power tower splits by cyclotomic conductor; over Z_3 the integral compatibility residual remains. Distinguish these algebraic limits from analytic completion.
 
 Filtrations organize limiting behavior and associated graded constructions.
 For an operator surface, the key question is whether restricted operators
@@ -724,7 +703,48 @@ The intervening sections use this rule locally: each lane states its promoted
 surface, its first residual obligation, and no stronger reading unless the
 corresponding surface is inhabited.
 
+### 4.5 Quantitative reconstruction and contextual composition
+
+The exact typed decoder of Section 4.2 does not in general give stable Hilbert reconstruction. On a closed band \(L\) of an actual physical Hilbert space, take the analysis \(Af=(\sqrt{a_i}E_i f)_i\) with positive weights and orthogonal projections. If \(\|I_L-RA\|\leq\epsilon<1\) and \(\|R\|\leq K\), the triangle inequality gives
+\[
+ \sum_i a_i\|E_i f\|^2\geq (1-\epsilon)^2K^{-2}\|f\|^2.
+\]
+Conversely a positive floor gives an injective analysis with closed range and bounded inverse there, extended by the range projection. Exact joint observation does not imply visibility in separate marginals: the parity of two independent signs has zero conditional expectation given either sign.
+
+For the same positive transfer \(T\), set \(W_N(T)=I+2\sum_{j=1}^{N-1}(1-j/N)T^j\). If \(E_i W_N(T)E_i\preceq M_i E_i\), spectral calculus on \(T\geq t\) implies \(\|E_i\Pi\|^2\leq M_i/W_N(t)\). Consequently the band is excluded if
+\[
+ W_N(t)(1-\epsilon)^2>K^2\sum_i a_i M_i .
+\]
+A relative signed Schur row \(g\|q\|\leq b\|p\|+d\|f\|\), \(p=Ef,\ q=(I-E)f,\ 0\leq d<g\), yields the alternative visibility floor \((g-d)^2/(g^2+b^2)\) by orthogonal decomposition and the Euclidean triangle inequality. Only actual low-band projected rows need be estimated, not a global residual inverse. For a general joint forced operator the analogous complementary row bound is an a priori estimate, not surjectivity.
+
+The actual Yang–Mills P23 pair source gives \(r=\mathbb E W\), \(W=|f(x)-f(y)|^2/2\), \(B=\mathbb E[W\Delta_+]\), and \(V\geq r e^{-B/(2r)}\) by normalized weighted Jensen. If the same retained window forces \(r\geq A=1-M/w>v>0\) and the actual prediction gives \(V\leq v=\tanh(abm)\), then \(B\geq2A\log(A/v)\). For a collapsing band with fixed \(M<N\), bounded physical durations and \(w\to N\), this requires
+\[
+ \liminf_{m\to0}\frac{B}{\log(1/(\tau_0 m))}\geq2(1-M/N).
+\]
+Thus sublogarithmic source cost is sufficient for exclusion under the retained margin; actual Wilson bounds and selected actor identification are not supplied. On the original NS Leray sequence, the entire critical signed-output defect localizes to high/high mixed helicity. Orthogonality and fixed-mode convergence subtract the low gradient energy, giving the sharpened measure bound \(\mu\leq4KE_0\xi\) for the actual dissipation excess \(\xi\). No vanishing of \(\xi\) or unweighted continuation is asserted.
+
+The actual P25 midpoint refinement has \(J=-2\log H\), where \(H\) is the affinity of the two aligned first-step histories. On an actual retained-prefix disintegration, \(H_{\rm joint}=H_{\rm prefix}\mathbb E_{\rm mid}H_{\rm cond}\), so \(0\leq J_{\rm joint}-J_{\rm prefix}\leq\mathbb E_{\rm mid}J_{\rm cond}\). Prefix-specific midpoint measures, not endpoint laws, enter the weighted sum. For \(\mathcal J=\mathbb E[WJ]\), the P25 bound \(V\geq r\exp(-\mathcal J/r)\) and actual microscopic \(V\leq2am\) imply \(\liminf\mathcal J/\log(1/(am))\geq1-M/N\) along collapsing bands under the fixed strict retained window. P25's explicit nested separator pays the auxiliary erosion geometry, not the retained physical margin. The actual NS shell donor gives conditional continuation from uniform smallness of the minimum of the two high-shell helicity amplitudes, with switching allowed on the same total critical energy. On the actual PNP source, branch-product \(P\) bounds support calls by \(rnP\) for \(r\) attempted repair roots and \(n\) variables; uniform polynomial \(P\) and paid lowering remain unproved. These source-specific conditions are distinct.
+
+On the original NS shell estimate, a chosen triad leg \(k\) satisfies \(LH\leq\sqrt{2}|k|\sqrt{|p||q|}\); its low-shell sum gives a sharper critical energy comparison. For \(0<\delta<2\), write \(A=\min_s\sup_j 2^{(1/2+\delta)j}\|u_j^s\|_2\). Choosing the comparison cutoff pointwise yields \(X'+\nu Y\leq C_\delta\nu^{1-2/\delta}A^{2/\delta}X\). The corresponding uniform time integral is sufficient for the original Serrin continuation, not established unconditionally. On the actual P25 history, the full midpoint marginal \(h_U\) is a tilt of the prefix midpoint \(\nu_{\rm mid}\), and
+\[
+ J_{\rm joint}-J_{\rm prefix}
+ =\mathbb E_{h_U}J_{\rm cond}+2D_{\rm KL}(h_U\|\nu_{\rm mid}).
+\]
+The prefix Jensen upper bound exceeds this by \(2D_{\rm KL}(\nu_{\rm mid}\|h_U)\). Actual conditional source costs and selected physical margin remain unpaid. On a common positive kinetic carrier, full spectral blocks have basis-invariant \(\operatorname{tr}(PQ)=\sum_{ij}|\langle u_i,v_j\rangle_G|^2\); individual overlaps in a degenerate block are not canonical. On the original PNP support source, lookup subsumption preserves the upward-closed dead-mask set but all prior proof IDs must remain for replay. No uniform polynomial frontier is inferred. These are distinct source-specific mathematical and computational claims.
+
+For contextual composition, retain distinct state carriers on ideals of a finite partially ordered action set. Actual commuting, simultaneously enabled diamonds with both orders admitted imply endpoint equality for all linear extensions: move the first target action left across incomparable actions and induct. Augment the carrier by additive cost to obtain cost coherence on all subpaths iff each reachable cost diamond agrees. A discrepancy at most \(\eta\) per diamond gives total discrepancy at most \(n(n-1)\eta/2\). Neither proof-path equality, intermediate-history identity nor the cost of finding the path follows. Transport physical metric and operator by \(G'=U^*GU,\ M'=U^*MU\) on matched carriers, preserving generalized eigenvalues and normalized overlaps. Retain actual action, clock, phase, domain and standard-machine acquisition cost.
+
+The [source proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md), §§2–3,7,9–13, records the complete arguments and original source owners. Fusion frames (Casazza–Kutyniok), classical Schur elimination, Jensen and finite poset linear extensions are inherited mathematics; DASHI here attaches their quantitative consumers to its original residual and indexed-cube geometry. No completed physical TOE, Clay or complexity result is implied.
+
+On the actual thin-path spectator law, centered-kernel Cauchy--Schwarz and channel minorization give explained variance fraction \(c(\delta)=\min(\delta,\delta^2/(1-\delta))\). Successive original disjoint-path conditional bounds give residual variance at least \(\prod_i(1-c_i)\operatorname{Var}(F)\); marginal mixing alone does not compose. The P28 grouped transfer log cancels disconnected normalized coefficients; connected degree-\(k\) multisets meeting a link have an exponential inventory bound, but actual exponential coefficient estimates and interacting-band continuation are not established. The original NS active signed block estimate gives \(B_N\leq C\epsilon^{-1}\sum_j D_j L b_j^2 g_j\); actual depletion control remains necessary for this route. These are same-source estimates, not a common physical realization or unconditional Clay result. Paper11 evaluates original singleton repair demands directly on the factored obstruction DAG, with paid construction and reverse verification distinct from query evaluation.
+
 ## 5. Mathematical Constructions as Applications
+
+### 5.0 Directional arithmetic and exact reopening
+
+For omega²+omega+1=0, represent x by a labelled triple (a,b,c) modulo common shift. In C(x) retain only the largest-minus-middle coefficient along the maximum ray (top ties give zero). Subtracting the median from all coefficients leaves one positive and one negative gap, so x=C(x)-C(-x). On two original rays, the observed sum is exactly the selected spider/multisign magnitude rule. C(1+omega)=C(0)=0 but translating by omega² separates the two, proving failure of additive descent. The valid pair restores ordinary arithmetic by transport.
+
+For arbitrary n, n-1 anchored differences or labelled adjacent gaps recover the whole quotient K[t]/(1+…+t^(n-1)); local Eisenstein pairs reconstruct the differences but do not split the ring product. Convolution with a common shift adds only a common output shift. On the nine-state balanced lift the ordered pair recovers nine states, unordered pair gives five antipodal orbits, binary support four; these are distinct observers. With an explicit section the original FactorsThrough criterion characterizes precisely which consumers survive a reduction. Source and proof details: [directional mathematical note](../../ResidualDirectionalArithmeticManuscript20261206.md).
 
 The G2, G3, G6, and E8/LILA constructions instantiate the derivation spine on
 specific local carriers: discrete plaquette transport, finite-support
@@ -923,6 +943,8 @@ The present paper does not inhabit that target; it names the adapter from
 finite traversal to invariant cone geometry. \(\square\)
 
 ## 7. Gauge Transport from Local Sections
+
+The finite algebraic boundary-phase instance uses the original phase groupoid and CompactLieLatticeGauge ordered holonomy. For increments x_k in F3 and retained q_0, q_(k+1)=q_k+x_k; conversely x_k=q_(k+1)-q_k. A segment has transport H_ab=sum_(a≤k<b)x_k and q_b=q_a+H_ab. Under the original gauge convention H'_ab=g_a+H_ab-g_b, intermediate terms cancel. The Eisenstein phase multiplies by omega^H_ab. This is open-path algebraic transport; it supplies neither a physical Wilson loop nor a terminal infinite parity. The original unit depth wheel is periodic, not convergent.
 
 **Definition 9.1 (Local section and transition).** Let \(C\) be the finite
 carrier and let \(\pi:P\to C\) be a bundle target. A local chart over
@@ -1188,6 +1210,8 @@ and an inhabited sourced equation.
 
 ## 10. Measurement, Interference, Entropy, and Sector Splitting
 
+A finite mathematical control isolates joint information loss: R_s={x in F3^k:sum x_i=s}, k≥2, has every proper projection full, yet different s give disjoint relations. Its unnormalized Fourier transform is supported on diagonal frequencies (a,…,a) with amplitude 3^(k-1) omega^(-as). The nonconstant modes are erased by every proper marginal. This follows by eliminating the final coordinate and summing the remaining geometric characters. It exemplifies the original trialectic face residual; it is not an empirical interference result or a proof of quantum dynamics.
+
 Let \(X\) be a carrier state space and let
 \[
 \pi:X\to Q
@@ -1372,6 +1396,8 @@ calibration.
 
 ## 12. Compression and Semantic Geometry
 
+Independent marginal saturation allows different witnesses for different observations. Exact joint saturation requires the same witness and, when the joint observer is separating, recovers the original set. For C and C∘negation, a negation-complete shell can still lose set-level correlations. The dependent relation over the shared boundary is therefore part of the retained residual; matching pants interfaces is necessary, not automatically sufficient for full descent. Binary representation can be exact with sufficient sign fibres; one bit per trit and a lossy aggregate are different restrictions.
+
 UFT addresses compress repeated refinement structure. Two states may share a
 motif at grade \(\Omega\) only when the distinctions required below \(\Omega\)
 remain recoverable. A coarse address names a region of structure; descending
@@ -1471,6 +1497,8 @@ Every row identifies a residual defect: the exact bridge, authority, quotient
 law, adapter, or calibration object required for a stronger projection.
 
 ## 15. Reproducibility and Assembly
+
+The [directional note](../../ResidualDirectionalArithmeticManuscript20261206.md) indexes source-written proof bodies and the previously executed exact arithmetic, relational, Fourier and phase-history checkers. The expanded core theorem manifest records source names, not successful elaboration. Historical empirical values and authority receipts are unchanged; no new kernel or physical run is claimed by this revision.
 
 The canonical manuscript, claim ledger, source ledger, archive-topic plan, and
 relative archive-location reference are included in the accompanying
@@ -1589,7 +1617,7 @@ unqualified terminal theorem.
 | Residual / defect | Residual structure after projection. |
 | Obstruction | A named missing bridge, law, token, adapter, or authority value that blocks a stronger claim. |
 | Calibration | The units, constants, empirical convention, or source-coupling normalization needed for a physical claim. |
-| Projection-defect decomposition | The reading \(x=P_s(x)+D_s(x)\), where \(P_s(x)\) is the admitted projection and \(D_s(x)\) is residual structure. |
+| Projection-defect decomposition | A typed retained/residual pair with a decoder on its valid image; the additive reading \(x=P_s(x)+D_s(x)\) applies only on an additive embedded carrier. |
 | UFT | Ultrametric Floating Trie: a hierarchical refinement-address structure where shared prefixes induce ultrametric distance. |
 | `FactorVec` | Prime-lane valuation vector indexed by the tracked prime coordinate set. |
 
@@ -1701,6 +1729,8 @@ to be typed, projected, tested, and closed.
 
 ## 17. Conclusions
 
+The exact mathematical reconstruction and non-descent results now provide a standalone demonstration of the carrier architecture. The physical theorem programme remains conditional on its own common-source, quotient, action, continuum and empirical obligations. The historic integrated manuscript is distinct from numbered Paper 1 (NS) and the narrower live Paper 8.
+
 DASHI is a constructive physics-unification program centered on a coherent
 carrier geometry. Prime-coordinate structure, ultrametric refinement,
 projection-defect decomposition, filtered operator surfaces, tracked lane
@@ -1721,3 +1751,59 @@ Paper 1's contribution is a constructive ultrametric carrier geometry whose
 refinement, transport, projection, compression, and quotient structures support
 staged physics-facing derivation surfaces with a visible certification
 frontier.
+
+
+## 18. Current mathematical synthesis — 3 December 2026 (source-owned update)
+
+This is the original dedicated TOE manuscript, historically Paper 1 before the current NS numbering. Preserve the original claims and empirical receipts above as dated evidence; the later work does not turn those diagnostics into an accepted physical prediction. [Publication inventory](../../PaperFamilyConsolidatedManuscripts20261203.md) tracks this lineage separately from Papers 7 and 8. The [actual universal-realization design and execution ledger](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) treats the original 369/C3 hyperfabric as candidate common refinement/orientation substrate, with proof-relevant realization maps into representation, gauge, geometry, arithmetic, quantum and matter sectors. The existing terminal constructs currentTOECandidate and currentPartialPhysicalClosureInhabitant, not a physically selected common dynamics/action. The mathematical constructions, not governance wrappers, are central.
+
+Selected advances on their original source owners:
+
+* Original [KK/Hopf realization](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/DASHI/Unified/TOEHopfMonsterSourceRealizationsExact.agda) supplies gauge-invariant graph metric, invertible shear and three-probe recovery, signed fibre-null endpoints and marked mixed observation. An even readout cannot determine a nonzero signed amplitude; a marked mixed observation recovers it under source/calibration conditions. The revived Paper 2 now supplies local centre/exterior contractions, support-regular matter moments and numerical two-ended matching, not validated global equilibrium.
+* [Original finite Wilson source](https://github.com/chboishabba/dashi_agda/blob/34b06aee86a1f661e0dc856c637256c497f23ee2/Docs/proofs/YMClayActualGroupAdmittedHaarComplexRP20261203.md) constructs faithful compact-group curvature deficit, actual Haar and finite complex RP; the admitted E1 source retains selected convergence. Physical interacting continuum and same-H gap not paid.
+* [Finite quantum mereology](https://github.com/chboishabba/dashi_lean4/pull/76) already provides Hilbert-Schmidt projection onto A+A', generalized TPS metric and same-global-state finite marginals. Actual physical Hilbert/operator-algebra attachment and continuum selection remain.
+* [Original E36 Hecke terminal](https://github.com/chboishabba/dashi_lean4/blob/99fd05fc20da51df02e0baf6e8496c039ca87c73/Integration/EisensteinJZeroOriginalHeckeTerminalExact.lean) derives equal convergent nonzero reciprocal prime-indexed Euler products in Re(s)>3/2 and fractional ideal cross-product readout. Separate [E32 analytic terminal](https://github.com/chboishabba/dashi_lean4/blob/7f4b60a3f07c0f741e668076a3e601ac90cea089/Synthesis/MillenniumBSDCMActualCentralMellinPositiveExact.lean) source-writes entire FE-compatible continuation and central nonvanishing. Neither supplies physical spectrum or universal BSD; CM163 Paper 9 remains distinct.
+* [Signed Monster manuscript](../Paper10SignedCyclotomicMonsterDraft.md) retains the actual 729-dimensional Heisenberg geometry, 90-copy character normalization and 12+78 signed normalizer source. Original Y443 word, simple quotient kernel and VOA compilers already exist under explicit same-object inputs. Actual source attachment and native acceptance, not another generic representation theorem. 
+* [Paper 6](../../legacy/Paper6MatterYukawaCKMSkeleton.md) retains the failed numerical CKM control and actual nonidentity mass/sector requirements; selected E6 charge, central quotient and two-VEV gauge spectrum do not derive physical masses.
+
+The current [source-specific quantitative register](../../PaperFamilyActualSourceQuantitative20261203.md) separates mathematical proof bodies, conditional implications, source-reported executions, native kernel acceptance and empirical claims. Cross-branch results are not local imported proof terms. Actual noncollapsed physical state, common action and stress variation, controlled sector reductions, full Einstein evolution, calibrated same-object observations and independent experimental success remain. No newly accepted experimental claim, kernel check, PDF/TeX synchronization, submission or universal closure is asserted by this Markdown update.
+
+
+### Current mathematical synthesis continuation: original finite interacting and validated geometry (3 December 2026)
+
+[Full admitted original F19 source](https://github.com/chboishabba/dashi_agda/blob/42a7bcdc3354ae8f3409b656179768e8920a67e9/DASHI/Physics/YangMills/YMClayNative1024WeightedWilsonReindexExact.agda) now transports 64 coarse pairs and all 896 interacting spectators to a common normalized marked marginal. [All-group polynomial finite OS floor](https://github.com/chboishabba/dashi_agda/blob/79836301bdc8c2800bd72b97709b0cf215994568/Docs/proofs/YMClayActualGroupAdmittedHaarComplexRP20261203.md) yields c(G,rho)(1+|beta|)^(-k), k<=2d, via same original one-link Haar perturbations; existing explicit SU2 beta-scaled bound retained. This is an ultraviolet finite-source result, not continuum noncollapse. [Gravity matter-surface exterior and validated tubes](https://github.com/chboishabba/dashi_agda/blob/31af09fcbad737539b2363d0ee5270c46bf2f5e3/Docs/proofs/EngineeredGravitySurfaceExteriorInteriorTubes20261203.md) reduce global matching to three central parameters and give conditional kinetic bounds; no matched root or full stability. These strengthen specialist physical-input owners without supplying a complete universal action. Historical empirical evidence unchanged; no TeX/PDF synchronization or kernel acceptance.
+
+
+### 4 December — source-specific physical synthesis update
+
+The selected mathematical gravity model now has [W65 matching-root existence/local uniqueness](https://github.com/chboishabba/dashi_agda/blob/de9a624298290a626fc7cf704d0e2b816929002a/Docs/proofs/EngineeredGravityCorrelatedMatching20261203.md) conditional on inherited interval certificates, not full stability or physical admission. The actual native YM explicit/implicit mean schemes now share the quadratic low-momentum one-loop marginal by [full difference contraction](https://github.com/chboishabba/dashi_agda/blob/e5271a609804fc29de349c021712d373a387d99b/Docs/physics/YMClayWholeCutMeanSchemeTransport20261203.md). The [original NS heat Gram](https://github.com/chboishabba/dashi_agda/blob/e20cb9fce7891388ad6491b07510b0db2d1e420a/Docs/roadmaps/NSOriginalMixedHelicityJointOutputHeatGram20261203.md) is identified strongly in L¹ on actual weak continuum subsequence, not global regularity. These are shared physical source advances, not completed universal action or empirical calibration. Original historical evidence and separate arithmetic/representation sectors retained.
+
+
+### 4 December — original finite noncommutative input and physical cut
+
+[AZ actual original finite matrix source](https://github.com/chboishabba/dashi_agda/blob/2575966e85094b6e194eb3dede65cea33e23c7e1/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) recovers full Matrix2C adjoint/action, normalized Gram, left cyclic quotient and section, and mathematically completes to C² with faithful M2(C) left representation and nonfaithful rank-one state. Not a physical local net or common H. [W66 reduced radial residual](https://github.com/chboishabba/dashi_agda/blob/dcc4644b05f1a398f7bbcb48d898340ad6e843d0/Docs/proofs/EngineeredGravityReducedRadialResidual20261204.md) supplies .117 conditional joint floor with only actual coarse residual matrix unpaid in that reduced route. [YM physical-slab/metric terminal](https://github.com/chboishabba/dashi_agda/blob/289c9242f16b6ee25a5ac4fe6079bebce26d14df/Docs/physics/YMClayTerminalMetricSourceHalfCylinder20261204.md) supplies explicit finite metric variations and conditional slab barrier, not uniform interacting physical estimates. Actual common physical source and empirical calibration remain.
+
+
+### 4 December — local exceptional algebra and independent physical routes
+
+The [literal rational first-Tits terminal](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) now consumes a generated direct coordinate Jordan proof rather than requiring a separate basis extension; all 27 polynomial coordinates agree exactly, native kernel/resource pending. [Weighted YM slab source](https://github.com/chboishabba/dashi_agda/blob/0141bab095037a205ae8b925da1729bf083024d1/Docs/physics/YMClayTerminalWeightedPerronWeld20261204.md) identifies original conditional boundary score covariance as physical influence source; actual estimates remain. [Independent NS DSS programme](https://github.com/chboishabba/dashi_agda/blob/05dc901da4b0964d98fd950d92794986bd541660/Docs/research/NSUnforcedDSSSimilarityMaximumCut20261203.md) owns free inverse and exact tail geometry but no recurrent solution. [Bi-fractal benchmark](https://github.com/chboishabba/dashi_agda/blob/b87aa3a1b7faf192e5d9a95bd12e32bea322d1c7/Docs/roadmaps/BiFractal369PhysicalBenchmark20261202.md) supplies selected graph/resolvent and passive frame controls, not physical QCD or measured transport. Preserve all actual source distinctions, common action and empirical frontiers.
+
+
+### 4 December — actual original-source recovery
+
+[YM all-group microscopic UV estimates](https://github.com/chboishabba/dashi_agda/blob/ebcedc9bf68e1180faf33cb2a570d5cb67493729/Docs/physics/YMClayTerminalAllGroupUniformMarkedUV20261204.md) now bound original beta-scaled microscopic variance and all ten bare metric marks, with connecting exceptional-event contributions suppressed for polynomially growing marks under stated schedules. No continuum noncollapse or actual full gap. [W68 gravity](https://github.com/chboishabba/dashi_agda/blob/f142eae9c3e733230760a6e42231a329479b45f3/Docs/proofs/EngineeredGravityCutoffCenteredResidual20261204.md) implements the actual correlated residual pipeline; no matrix PASS. [Original Monster kernel source](https://github.com/chboishabba/dashi_agda/blob/b1f73ea4a091dd68ef9768f45ba049dc768e8f6a/DASHI/Moonshine/Y443Universal80SimpleQuotientKernelReflectionExact.agda) reduces nontriviality to any actual same-group witness and original generation, no specific node witness needed. [All-word transport](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Foundations/TSVFOriginalAllWordMomentTransportExact.agda) already consumes pointwise and pushforward laws for all finite word pairs; no physical star/OS identification follows automatically. All original common-action and empirical gates retained.
+
+
+### 4 December — original exceptional symmetry and scale barrier
+
+[Literal first-Tits cubic/unit stabilizer](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) now derives the same Jordan product from cubic/unit and recovers cubic invariance from original product; exact generator verifies 31 additional identities while preserving generated Jordan source. [Existing weighted affine comparison extended](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) proves arbitrary initial actual trajectory below a time-dependent supersolution under original row inequalities. This pays scoped algebraic and discrete comparison mathematics, not the common physical action, global physical gauge group, continuum dynamics or empirical calibration. Native acceptance not run.
+
+
+### 4 December — actual radial, angular geometry and critical output source
+
+[W69/W70](https://github.com/chboishabba/dashi_agda/blob/fd13da455a687ab4408180206ca7068b64c7562d/Docs/proofs/EngineeredGravityCenteredRadialCertificate20261204.md) gives source-reported actual selected radial Gram certificates, .131 radial coercivity and explicit all-angular momentum metric coercivity; full nonspherical Hamiltonian/dynamics still unpaid. [NS original subcritical signed output](https://github.com/chboishabba/dashi_agda/blob/be5c26ddc4dbe7e9aed85bf08f339141d4dc66cc/Docs/roadmaps/NSOriginalMixedHelicityJointOutputHeatGram20261203.md) supplies full weighted signed distributional limit strictly below the critical weight and isolates a nonnegative critical defect measure, not regularity. [Original cubic all-rank Hessian](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) gives rank and inertia on a selected single-block slice, not physical masses or scalar stability. Actual common physical source, state and action remain; no external validation, kernel acceptance or empirical promotion.
+
+
+### 4 December — actual energy-class momentum and coarse observation boundary
+
+[W71](https://github.com/chboishabba/dashi_agda/blob/059627f771def2fcb5cd382f49ed859336e867dd/Docs/proofs/EngineeredGravityCenteredRadialCertificate20261204.md) attaches existing occupied kinetic norm and scalar gradient bounds to the all-angular momentum inverse on inherited matched backgrounds; additional canonical source terms and nonspherical Hamiltonian/dynamics remain. [Original axial score and thin-path sources](https://github.com/chboishabba/dashi_agda/blob/4bde75d71b314ffd7706c8c94ed3c4cdcaaa5eb1/Docs/physics/YMClayFullAxialGeneratedScoreMarkedJets20261204.md) and [Hilbert loss theorem](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) provide all-depth integrated bare jets, actual conditional Haar erasure of thin path products and quantitative failure of spectator retained-only L² reconstruction on the stated schedule. Full marked residuals or actual averaged coarse fields are essential. No common physical action, continuum YM gap, empirical or kernel acceptance inferred.

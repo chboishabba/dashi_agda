@@ -1,11 +1,91 @@
 # Paper 0 Submission Draft: Shared Margin Grammar
 
+Author: Johl Brown
+
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+We prove elementary strict-margin comparison, integrated and quantitative decay, with exact counterexamples to promotion from pointwise strictness alone. The existing shared NS, Yang–Mills and Gate 3 consumers are conditional applications, not proofs of their physical estimates. The standalone mathematical contribution is independent of Clay closure; native ordered-scalar certification remains separate.
+
+The existing portfolio Lean owner now also contains the finite weighted-window and strict spectral exclusion scalar proof bodies.
+
+## Main results and proof dependencies
+
+### Strict margins on the original comparison carrier
+
+The relative-observation results extend the elementary comparison grammar without changing its scalar owner. Let E_i be orthogonal projections, L a closed band, and Af=(sqrt(a_i)E_i f)_i. A bounded decoder R with ||I-RA||<=epsilon<1, ||R||<=K yields sum a_i||E_i f||² >= (1-epsilon)²||f||²/K²; conversely a positive floor gives a bounded inverse on the closed range. For the actual positive transfer T, W_N(T)=I+2 sum_(j=1)^(N-1)(1-j/N)T^j. The inequalities E_i W_N(T) E_i<=M_i E_i on the same operator exclude T>=t if W_N(t)(1-epsilon)²>K² sum a_i M_i. Proof: spectral calculus gives W_N(T)>=W_N(t)Pi and hence ||E_i Pi||²<=M_i/W_N(t); combine with the lower frame bound.
+
+The original shared Schur row gives g||q||<=b||p||+d||f|| for p=Ef,q=(I-E)f on D=I-T<=d<g. The Euclidean triangle inequality gives (g-d)||f||<=sqrt(g²+b²)||p||. The same window excludes the band if W_N(1-d)(g-d)²>M(g²+b²). In the original P23 pair law, the alternative r<=exp(L/2)V+B/L follows from a gradient-weighted Markov bound; the stronger Jensen receiver yields the reverse logarithmic action threshold when the retained window has a strict margin. These are distinct sufficient routes, not physical inputs.
+
+[Full proof §§2–3,7,10,13](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Existing Lean owner `proofs/paper0/StrictMarginExact.lean` contains weighted_window, relative_window_exclusion, finite_relative_window_exclusion, relative_row_norm, relative_row_window and pair_cost_residual. Native elaboration/axiom output pending. The actual normed Hilbert and source-law estimates are not supplied by scalar arithmetic. The contextual finite path theorem (§11) separately bounds cumulative discrepancies by n(n-1)eta/2.
+
+The actual P25 midpoint refinement replaces B_+/2 by mathcal J<=B_+/2 and yields V>=r exp(-mathcal J/r). Under actual conditional disintegration, J_joint=J_prefix−2log E_mid exp(-J_cond/2), so 0<=increment<=E_mid J_cond. Multiplying by the fixed pair gradient weight preserves the sum of conditional bounds. This is a sharper scalar/conditional receiver, not a bound on physical scores. [Proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
+The exact midpoint cost has the variational identity KL(z||p)+KL(z||q)=J+2 KL(z||h), h the actual normalized geometric mixture. On the original prefix law, J increment equals E_full-mid J_cond plus twice the full/prefix midpoint KL; the Jensen upper bound differs from it by the reverse KL. [Proof §17](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). This pays an accounting identity, not the physical cost. The original NS strict margin also admits the time-integrable shell budget of §16, with a variable comparison cutoff but unchanged physical derivative.
+
+The [centered-kernel and conditional-chain proof §§19–21](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives an actual thin-path explained variance bound c(delta)=min(delta,delta²/(1-delta)), with successive residual floor prod(1-c_i). Its independent signed NS estimate charges actual active production to the weighted dissipation, not unsigned occupancy. These are source-specific inequalities, not new scalar assumptions.
+
+### Scope of inherited mathematical tools — 6 December
+
+The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.
+
+### Proposition 1 — integrated strict absorption and ratio equivalence
+
+Let R be absolutely continuous on [0,T], P,A measurable real functions with P−A integrable, A>0 almost everywhere, θ<1 almost everywhere, P≤θA and R′≤P−A. Assume (1−θ)A integrable. Then R′≤−(1−θ)A and
+
+    R(t)+∫_0^t (1−θ(s))A(s) ds ≤ R(0).
+
+Proof. Subtract A and apply the fundamental theorem for absolutely continuous functions. At A>0, P/A<1 iff P<A iff A−P>0, by positive multiplication and division. This proves the scalar result without asserting any physical premise.
+
+### Proposition 2 — quantitative rate requires a cumulative budget
+
+If R≥0 and (1−θ)A≥b(t)R with b nonnegative locally integrable, the integrating factor yields R(t)≤R(0) exp(−∫_0^t b). Thus A≥cR and θ≤1−δ with c,δ>0 give exponential decay, while divergence of ∫b suffices for convergence to zero. For discrete R_(n+1)≤(1−δ_n)R_n with R_n≥0 and 0≤δ_n≤1, induction and 1−x≤e^(−x) give R_n≤R_0 exp(−Σ_(j<n)δ_j).
+
+Strict decrease alone does not imply a zero limit: R(t)=1+e^(−t), P=0, A=e^(−t), θ=0 satisfies strict absorption yet tends to 1. R(t)=1/(1+t), A=R, P=(1−1/(1+t))A, θ=P/A has only algebraic decay. These counterexamples separate a strict pointwise margin from uniform or cumulative control.
+
+### Scope
+
+These classical ordered-scalar and comparison arguments are self-contained as a methods contribution. NS production/dissipation, YM polymer/covariance and Gate3 frame estimates are distinct physical premises. The existing Agda grammar supplies the scalar implication as a field; native certification remains separate. No new classical inequality or Clay result is claimed.
+
+### Native ordered-real source
+
+[StrictMarginExact.lean](../../../proofs/paper0/StrictMarginExact.lean) implements actual Mathlib real absorption, strict negativity, the bidirectional ratio equivalence, finite cumulative additive budget and exponential bound. It uses real arithmetic/order, induction and exp addition, not a supplied margin theorem or status flag. Source-written only; check with pinned sibling Mathlib environment (`lake env lean /absolute/path/to/dashi_agda/proofs/paper0/StrictMarginExact.lean` from dashi_lean4). The axiom reports must be reviewed. Continuous absolutely-continuous integration and integrating-factor theorem remain prose/classical, not yet native formalized. No new Agda bridge or physical theorem implied.
+
+### Verification boundary
+
+The native ordered-real source is present at [StrictMarginExact.lean](../../../proofs/paper0/StrictMarginExact.lean), blob f550ef44 at publication entry f7f692f. Rechecked theorem scope: pointwise absorption, strict negativity, ratio equivalence, finite additive and exponential recurrences. These cover discrete scalar mathematics; no native absolutely continuous integration proof or kernel receipt yet. Do not reopen already-proved elementary prose or confuse Mathlib import with executed acceptance.
+
+## Original source owners and evidence
+
+Actual [StrictMarginImpliesAbsorptionReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/StrictMarginImpliesAbsorptionReceipt.agda) (d56cf1da) defines MarginFunctional with arbitrary domain-specific propositions and requires strictMarginImpliesAbsorption and ratioSignedEquiv as fields; the latter is typed only forward. Its canonical receipt records formula strings and proposition tags. The ordinary ordered-real inequality is elementary and may be proved directly in prose, but do not describe this receipt as a generic formal ordered-field proof or BIDI equivalence. [Paper0SharedMarginGrammarConsolidationReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Paper0SharedMarginGrammarConsolidationReceipt.agda) already composes NS, YM and Gate3 instantiations; no new grammar is needed. Pay each actual inequality and use the existing carrier consumers, or prove the scalar implication on an explicit ordered scalar carrier if claiming formal arithmetic certification.
+
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+Reopened [scale-graph algebra receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/ScaleGraphBarrierAlgebraProofReceipt.agda) and [theta-tail receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/NSThetaImpliesTailDecayReceipt.agda). The former explicitly has orderedRingCarrierSuppliedHere=false and comparisonPrincipleProvedHere=false; the latter's thetaLessThanOneImpliesTailDecay returns a constructor tag, not an ordered scalar inequality. The prose elementary theorem in this revision is valid; neither receipt is its explicit native arithmetic proof. Actual physical edge law remains distinct.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
+## Further primitive source-owner contraction — 3 December 2026
+
+Actual [Mosco constructed receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3MoscoRecoveryConstructedReceipt.agda) (a8e9f9ea) and [no-pollution constructed receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3NoSpectralPollutionConstructedReceipt.agda) (cd0753a1) set constructed/proved flags and discharge equalities of those flags by refl. Their types do not quantify actual form/sequence/operator spectra. The former mixes historical labels for Mosco conditions, so use the definitions (weak liminf and strong recovery), not condition-number labels. The existing [dual-frame recovery surface](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3MoscoConstructiveSequenceReceipt.agda) canonical Scale and H are both unit types, not the noncollapsed physical carrier. The actual PAWOTG concrete condition owner (a566c560) distinguishes the conditional normalized Gershgorin row-sum estimate and selected p=2 evidence from uniform p≥3 proof. Reuse the recorded construction plan and conditional consumers, but do not promote their flags into physical Mosco/strong resolvent/no-pollution results. Actual uniform frame/PAWOTG, physical density/recovery and spectral compactness or stronger convergence appropriate to the target remain; strong resolvent convergence alone does not exclude spectral pollution.
+
+This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
+
+## Terminal-first owner status — latest 3 December
+
+Standalone ordered scalar theorem is ordinary mathematical closure; native proof may be made acceptance-first after direct ordered real arithmetic, independent of NS/YM/Gate3 instantiations. The inspected strict-margin owner d56cf1da supplies the implication rather than proving it, so no Paper9-style unconditional native endpoint found. No need to wait on a Clay theorem to publish a clearly scoped method note.
+
+
+## Technical derivations and historical source record
+
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper0SubmissionDraft.md) (blob `bf46d8902ec10ace89f44c8847da8816998343e9`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
+
 ## Working Title
 
 Fail-Closed Margin Grammar for Scale-Resolved Physical Closure
 
-## Abstract
-
+## Earlier abstract (source provenance)
 We present a small typed grammar for conditional absorption arguments across
 scale-resolved physical systems.  The grammar separates residual, production,
 absorption, ratio, and signed margin data, and proves the domain-independent
@@ -195,3 +275,7 @@ These fields are checked by
 The native signed PG13 graph is a finite example with positive unavoidable residual: the source-written minimum is 5 and ground multiplicity 48, while the exact finite Metropolis model has detailed balance. This distinguishes residual lower bounds from failure of equilibrium or a universal absorption inequality. See [native graph](../../../DASHI/Unified/NativePG13FrustrationPartitionExact.agda) and [finite reference](../../../scripts/check_native_pg13_frustration.py). No universal margin or PDE theorem follows.
 
 Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
+
+### Actual finite discrete graph comparison — 4 December 2026
+
+The actual publication-branch proofs/paper0/StrictMarginExact.lean (blob f550ef44515eff8e38a454f6086894634409b89d) remain present; failed master lookup was a path/branch issue, not loss of proof. The existing [weighted YM rational affine owner](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) already contains affineInfluenceBelowSupersolution for zero-start fixed rows. New affineTrajectoryBelowSupersolution extends it on the same finite sum algebra to any original trajectory q, time-varying nonnegative M_n, source f_n and comparison b_n, with q_0<=b_0, q_{n+1}<=f_n+M_n q_n and f_n+M_n b_n<=b_{n+1}. Induction gives q_n<=b_n, hence strict ratio <1 if b_n<1 pointwise (uniform if uniform margin supplied). This is the actual discrete comparison theorem, not a proof of the lane premises or continuous-time ratio dynamics. Older universal target receipt remains scoped to physical projection and original edge laws. Native source acceptance pending; no Agda/Lean executable here.

@@ -1,11 +1,68 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
+Author: Johl Brown
+
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+We distinguish explicit finite mass and mixing operators and a two-sector Higgs-loading comparator from a physical prediction. The selected numerical CKM mismatch, target-dependent fits and real CM period phase obstruction remain negative controls. Actual left mixing eigenspaces in a common weak basis, physical kinetic normalization, complex source phase and independent calibrated mass operators are required; no further generic diagonalization algorithm is necessary.
+
+The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not physical kinetic-normalized masses.
+
+## Main results and proof dependencies
+
+### Actual cubic and kinetic-normalized mixing operators
+
+The [first-Tits single-block source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) gives rank 6r plus determinant Hessian ranks 0,4,6,9, hence total 0,10,18,27. Real inertias (0,0,27),(5,5,17),(9,9,9),(13,14,0) or (14,13,0) by determinant sign. This is not the calibrated physical scalar potential. For original positive kinetic form G use Mv=lambda Gv; under rechart G'=U*GU, M'=U*MU, this equation and normalized overlaps v*G'w=(Uv)*G(Uw) are invariant by invertibility. [Proof §§9,11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Actual mixing requires one weak carrier and metric, or a proved isometric bridge; independent diagonalization and endpoint eigenvalues do not identify phases. The [original CKM diagnostic](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) marks PDG agreement and physical promotion false. Pay actual CY residue, kinetic metric, complex phase, action and calibrated source mass matrices; reuse existing SVD.
+
+The [actual whole-garment material donor](https://github.com/chboishabba/dashi_agda/blob/eef24ef6f842e056da82e00bc3a0361c2d95b24f/Docs/roadmaps/SeaMeInItMorphologyHyperfabric20261206.md) is a separate applied example of typed contact, material-relative deformation and constrained candidate selection. Its source-written whole-garment weld and bounded controls do not supply physical particle masses or CKM. It illustrates why the metric, material/source and actual compatible receiver cannot be inferred from equal coordinates; keep the original kinetic normalization and mass-source proof independent.
+
+For full degenerate mass eigenspaces on the SAME admitted weak metric, let P,Q be their G-orthogonal projections. Then tr(PQ)=sum_(i,j)|u_i*G v_j|² is basis invariant and lies between zero and min(rank P,rank Q); summing across a full opposite resolution gives rank P. [Proof §18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Individual mixing entries inside a degenerate block are not invariant: bases rotate the overlap matrix by unitary left/right factors. Use actual mass-squared operators if mass matrices are nonselfadjoint; common left/right kinetic normalization and physical source remain necessary. Block overlaps cannot determine a CP phase. This narrows the original diagnostic's admissible observable, not a prediction.
+
+Actual spectral-block mixing from the previous kinetic theorem must be computed on the full common physical weak carrier; lossy marginal observation cannot substitute for its metric. The [thin-path variance-loss example §19](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) is a separate physical-law countercontrol, not a CKM estimate. Calibrated particle mass source, complex phase, degeneracy splitting and normalization remain distinct.
+
+### Existing diagnostic calculation and its failure
+The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.
+
+For M_d=vY_d/√2, M_d M_d†=(v²/2)Y_d Y_d† and M_d†M_d=(v²/2)Y_d†Y_d. Positive scalar v does not change either eigenspace; left SVD is the mixing convention used here. Correct source-derived up/down operators and common weak-basis transport are required to compute U_u†U_d. The earlier identity carrier and failed nonidentity numerical diagnostic are distinct; preserve both. No fit of the global scale can repair the relative eigenbasis.
+
+### Prediction discipline
+The six-quantity honesty receipt treats λ as a literature structural relation, |Vcb| with supplied A as tautological, |Vub| as leading order, γ as ungrounded D=−7, β as dependent, α as triangle identity. None is an independent physical CKM prediction. Correct the physical two-sector action and normalization, certify eigenbasis and common renormalization scheme/scale, and freeze uncertainty-bearing mass/CKM/CP predictions before empirical comparison.
+
+### Physical relative eigenbasis and source normalization
+
+For a mass operator M=UΣV†, left mixing is determined by MM†, not M†M. The existing two-sector SVD comparator uses V_CKM=U_u†U_d. A common weak-basis transformation W sends U_u,U_d to WU_u,WU_d and cancels from V_CKM; a down-only reversal is not such a transformation. Positive common scalar VEV rescaling changes singular values, not eigenvectors. With positive kinetic metrics, choose canonically normalized fields first: M_can=K_L^(-1/2) M K_R^(-1/2) in a fixed convention, then use its left SVD. Actual kinetic metrics and source chart are inputs, not fitted rotations. [two-sector comparator](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/scripts/check_string369_joint_higgs_two_sector_ckm.py) implements the numerical comparison. The original observed mismatch is retained; do not use an independently selected experimental angle as a prediction. Physical masses require source action/Higgs scale, scheme/scale and pole corrections; non-real CKM phase must come from the actual source rather than a positive real period ratio.
+
+### Existing parity-projected Higgs stability donor
+
+[Orbifold boundary Higgs Hessian](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/physics/KKE6OrbifoldBoundaryHiggsHessianMaxCut20261025.md) (eee8b7a0) reports the actual two complex bifundamental source with 36 real components and 18 parity-even constant modes: Φ contributes 8 and Χ 10. The full Hessian has 2 negative, 11 near-zero and 23 positive numerical modes; the correctly projected even block has 0 negative, 7 gauge zero and 11 positive, smallest positive .0036216304 in dimensionless source units. Odd negative directions cannot be constant modes, but the odd KK tower and gradient/boundary terms remain; this does not establish full interval stability. Reported local SymPy/PyTorch checks only. The same source still requires global Green–Schwarz quotient/charge-lattice consistency, dimensionful boundary action, full spectrum/radiative vacuum and actual Yukawa/exotic operators. Reuse only with actual same-source action and kinetic/weak-basis attachment to Paper6, not as a proof of physical masses or a substitute for the distinct two-sector comparator.
+
+## Original source owners and evidence
+
+**Correction to the earlier absence language:** [YukawaMatrixFullReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/YukawaMatrixFullReceipt.agda) inhabits explicit down-type carrier matrix including diagnostic y13. [PhysicalMassMatrixReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/PhysicalMassMatrixReceipt.agda) (4df4753e) records computed VEV-scaled eigenvalues [0.0134, 7.148, 59.687] GeV using external PDG VEV, PSD construction, and false mass match. [CKMFromPhysicalMassMatrix.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) (master) records a nonidentity numerical CKM diagnostic: |Vus|=.0897650, |Vub|=.7557621, |Vcb|=.6548045, |Vtb|=.00739823; far from the target. Overall VEV scaling cannot fix eigenvectors. The identity CKM carrier is a separate earlier symbolic model; numerical diagonalization and a nonidentity diagnostic are NOT absent. [CKMFullHonestyReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMFullHonestyReceipt.agda) demotes Vcb to PDG-input tautology, gamma to ungrounded D=-7, beta to inherited uncertainty, alpha to dependent identity; lambda is literature structural connection and Vub leading-order estimate. [StandardModelHiggsYukawaParameterFrontier.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Promotion/StandardModelHiggsYukawaParameterFrontier.agda) inventories six finite arithmetic surfaces and five diagonalization surfaces; physical guards false. True frontier: source-correct two-sector operators/relative eigenbasis, first-principles absolute normalization and common scheme/scale, independent uncertainty-bound spectral/CKM/CP prediction. Do not just fit VEV, repeat initial eigensolve or promote old near-hits.
+
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+[existing two-sector/Higgs comparator](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/scripts/check_string369_joint_higgs_two_sector_ckm.py) already implements left SVD of both actual diagnostic operators, symbolic up off-diagonal alternative, common CKM U_u†U_d, unitarity/Jarlskog and kinetic/quartic/Schur loading family at a supplied target. A down-only reversal is NOT a common basis change; requires independent intertwiner. For M=UΣV†, the left mixing eigenspaces belong to MM† (right eigenspaces to M†M); the scalar VEV does not change either. Use actual physical kinetic metrics, shared weak chart, CY Hessian and pole self-energy; no repeated SVD or fitting target asserted as prediction. [CM phase negative control](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMPhaseFromCMFieldsReceipt.agda) gives argument zero for positive real period ratio, not the recorded target 1.196 rad; non-real source phase must be derived. No fresh script replay.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
+## Terminal-first owner status — latest 3 December
+
+Existing two-sector comparator and Higgs load are already implemented, not empirical prediction. Same physical kinetic metrics and left SVD eigenvectors (MM†), genuine common weak chart, CY Hessian and pole-self energy required. Source phase negative control and failed prior CKM remain. No need for another eigensolver or fitted angle.
+
+
+## Technical derivations and historical source record
+
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6MatterYukawaCKMSkeleton.md) (blob `82322005a9dc2b0360e08d93624eeeb176348b06`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
+
 Date: `2026-05-29`
 Status: docs-only substantive draft; fail-closed; non-promoting
 
 Manager A final CKM consolidation is in
-[`Docs/papers/legacy/Paper6FinalDraftUpdate.md`](./Paper6FinalDraftUpdate.md), with the
-companion CKM section in [`Docs/papers/legacy/Paper6CKMSection.md`](./Paper6CKMSection.md).
+[`Docs/papers/legacy/Paper6FinalDraftUpdate.md`](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6FinalDraftUpdate.md), with the
+companion CKM section in [`Docs/papers/legacy/Paper6CKMSection.md`](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6CKMSection.md).
 That update records the `y13` bridge formula
 `(Y_d)13 = (24*pi/sqrt6) * exp(i delta_29)`, the Hecke `p=29` phase diagnostic,
 the now-specified diagnostic CKM diagonalisation pipeline, and the deg23
@@ -37,6 +94,7 @@ Historical support manuscript. The independent Paper 9 #1546 now has native sour
 
 ## Abstract
 
+## Earlier abstract (source provenance)
 We describe the matter/Yukawa/CKM frontier currently formalized in DASHI as a
 fail-closed carrier geometry.  The positive content is a concrete carrier-side
 Yukawa package: canonical up/down `3x3` matrices, carrier flavor bases,
@@ -559,19 +617,19 @@ diagnostics, including `alpha1`, `alpha2`, and `alpha1^2`, but it does not yet
 contain the authority-bound experimental table or error model needed to turn
 those diagnostics into accepted physical predictions.
 
-## 10. Blocker Map
+## Historical source-era 10. Blocker Map
 
 The current blockers are:
 
 - physical Yukawa promotion: missing absolute Higgs/VEV/W4 calibration,
-  physical fermion mass eigenvalue receipts, splitting-field/eigenbasis lifts,
+  certified physical eigenvalues (the failing numerical VEV-scaled diagnostic already exists), splitting-field/eigenbasis lifts,
   and physical Yukawa matrices;
 - ratio validation: missing authority-bound mass table, scale convention,
   uncertainty model, accepted alpha target value, and accepted alpha bound;
 - charged leptons: named `e/mu` and `mu/tau` targets, but no charged-lepton
   Yukawa carrier matrix;
 - CKM transport: missing non-diagonal physical Yukawa matrices, physical
-  weak/mass-basis identification, non-identity diagonalizers, exact physical
+  weak/mass-basis identification, certified physical non-identity diagonalizers (the numerical diagnostic already exists), exact physical
   CKM product, and CP/Jarlskog derivation;
 - Cabibbo target: missing accepted common alpha, evaluated `g12`, arcsin error
   bound, and PDG authority binding in the legacy parametrization; in the active
@@ -622,3 +680,32 @@ the theorem statements, the alpha diagnostic section, and the blocker map.
 The six quadratic golden lines attain isotropy with t^4-3t²+1=0, hence positive t=phi or phi^-1. The [original NV action](../../../DASHI/Physics/QuantumSensors/NVGoldenQuadraticActionExact.agda) pays the rational energy-split algebra; [golden axis matrices](../../../DASHI/Foundations/GoldenIcosahedralAxisActionExact.agda) pay exact generator and Gram identities in Z[phi]. The atomic C3 charge transport is an actual mod-three sector action, not a spatial rotation. No coefficient in the selected Yukawa matrix, Cabibbo angle or CKM fit is inferred from the golden observer condition.
 
 Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
+## 25 November — Paper 9 ramified CM diagnostic donor (not physical calibration)
+
+Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the original elliptic anchors: i, j=1728, e=2, prime 5, reciprocal trace -14/25 in W=w²; rho, j=0, e=3, prime 7, reciprocal trace -286/343 in W=w³. Conditional signed disk jet ratios are 23/46656 and -23/55296 respectively. See the current Paper 9 manuscript and original elliptic special-value owners. Distinguish the stabilizer ramification from the Hecke prime and from the selected physical carrier's depth. These numbers do not identify the 0.98976 correction, alpha2, p=29 Hecke character, degree-23 Faltings route, or physical CKM. Future target: derive the actual Kronecker/eta normalization observable in the same geometry, or prove non-identifiability with a concrete collision. No physical promotion; original classical and repository attribution retained.
+
+
+
+### Exact identity-action firewall (3 December 2026)
+
+[YukawaDHRIntertwinerCompatibility](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/YukawaDHRIntertwinerCompatibility.agda) explicitly composes the carrier identity action and canonical diagonal matrices with symbolic U1 charge/SU2 doublet witnesses, not physical nonidentity sector actions. The existing [general two-VEV gauge spectrum](https://github.com/chboishabba/dashi_agda/blob/10262c0a888521e3e045d6bcede54c72182acc74/DASHI/Physics/Closure/Ternary27TrinificationTwoVEVGeneralMassSpectrumExact.agda) has 4 zero and 12 positive modes for independent positive couplings/VEVs; it is not a calibrated fermion mass matrix. The previously failed full numerical CKM comparison remains negative knowledge. Need actual nonidentity common weak action, complex kinetic-normalized physical mass matrices and phase, not another identity carrier compatibility or initial diagonalization.
+
+
+### Actual cubic rank-one benchmark and modular volume scope — 4 December 2026
+
+[Original Tian-Yau/first-Tits Hessian checker](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/scripts/check_string369_tian_yau_first_tits_yukawa_rank.py) gives source-reported rank 6+4=10 for three chosen rank-one C VEVs, plus permitted rank-seven family coefficient benchmark and pure bilinear rank<=4 under two independent conjugate VEVs. The rank-one Hessian theorem extends to every nonzero rank-one C over Q or C: for N=det A+det B+det C-tr(ACB) at A=B=0, the mixed AB bilinear form tr(ACB) has rank 3 (trace pairing nondegenerate and A->AC has rank 3), hence its symmetric AB Hessian has rank 6. The C-only determinant Hessian has rank 4: invertible row/column changes bring rank-one C to diag(1,0,0), multiplying determinant by a nonzero constant; there the quadratic term is precisely the bottom-right 2x2 determinant, a nondegenerate quadratic on its four entries. All cross C-A/B terms vanish, so rank 10, nullity 17. Classical linear algebra on exact original cubic, no claim of actual CY overlap/mass/metric. [Original Tian-Yau quotient pairing](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/physics/String369TianYauThreeFamilyE6ZetaSquareMaxCut20261118.md) already owns rank-23 degree pairing/radical and equivariant split; actual residue identification remains. [Historical Vcb lane](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper6Section3Draft.md) already gives modular hyperbolic area 8pi/3 and ratio 4pi/(3sqrt6), explicitly superseded as physical prediction. Do not reopen selected arithmetic factor; actual physically induced kinetic metric/normalization, residue and nonidentity weak action remain. No new native or full checker replay.
+
+
+### Actual rational cubic carrier local-law source — 4 December 2026
+
+[Direct first-Tits law terminal](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) applies existing local-law compiler to the generated direct Jordan identity on literal M3(Q)^3. All 27 symbolic coordinate differences vanish in exact dyadic polynomial arithmetic; native kernel pending. Existing cubic, rank-one Hessian, global quotient and residue/physical normalization boundaries unchanged. No inference of physical Yukawa or CKM calibration from the algebra law.
+
+
+### Original cubic and product compatibility — 4 December 2026
+
+[Literal first-Tits stabilizer proof](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) verifies original adjoint, trace pairing and Newton identities on the same cubic used by the rank-one Hessian. Any original norm/unit-preserving linear action preserves the exact Jordan product and conversely. The actual physical CY residue, kinetic metric and complex mass matrices are not implied by this algebraic weld. 31 exact symbolic checks, not native acceptance.
+
+
+### All-rank original cubic Hessian, not physical mass stability (4 December 2026)
+
+[All-rank literal first-Tits proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) generalizes previous rank-one slice to rank r of the single nonzero matrix C: AB Hessian rank 6r, determinant block ranks 0,4,6,9, total 0,10,18,27. Real inertia (positive,negative,zero) is (0,0,27),(5,5,17),(9,9,9),(13,14,0) for positive determinant at r=3 and (14,13,0) for negative determinant. Cubic critical slice precisely rank<=1, from adj(C)=0. Existing [checker extended](https://github.com/chboishabba/dashi_agda/commit/3c2918ed66adb1acc274d22be237cde4881d4450); five canonical inertia and five dense transformed rank/gradient local SymPy controls passed; not full committed checker replay. Cubic Hessian is not Hessian of |dN|², actual scalar potential, calibrated fermion mass or physical tachyon diagnosis. Same-source CY overlap, normalization and nonidentity weak action remain.

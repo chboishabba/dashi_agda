@@ -12,7 +12,7 @@
   ],
   "compatibility_alias": false,
   "generator": "scripts/generate_paper_proof_manifest.py",
-  "row_count": 77,
+  "row_count": 101,
   "rows": [
     {
       "agda_file": "DASHI/Physics/Closure/NSPaper1ClayTargetReceipt.agda",
@@ -783,6 +783,246 @@
       "lemma": "Cubical adapter incompatibility surface",
       "paper": "Paper8 Unification",
       "section": "Paper 8 adapter appendix"
+    },
+    {
+      "agda_file": "DASHI/Core/ResidualAlgebraTransportExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "associative",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Encoded associativity",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.1"
+    },
+    {
+      "agda_file": "DASHI/Core/ResidualAlgebraTransportExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "binaryCongruence",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Contextual binary congruence",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.1"
+    },
+    {
+      "agda_file": "DASHI/Core/ResidualAlgebraTransportExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "largestStable",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Contextual refinement maximality",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.1"
+    },
+    {
+      "agda_file": "DASHI/Core/FactorsThroughCompletenessExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "kernelToComplete",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Fibre invariance implies partition completeness",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.1"
+    },
+    {
+      "agda_file": "DASHI/Core/FactorsThroughCompletenessExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "completeToKernel",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Partition completeness implies fibre invariance",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.1"
+    },
+    {
+      "agda_file": "DASHI/Core/FactorsThroughCompletenessExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "completeToFactors",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Sectioned factorisation",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.1"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/BasrakPolySignThreeExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "antipodalExact",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Rational antipodal reconstruction",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/BasrakPolySignThreeExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "spiderAddParity",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Original spider addition parity",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/DirectionalAntipodalFiveCompletenessExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "probeExact",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Finite probe reopening",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/DirectionalAntipodalFiveCompletenessExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "unorderedToOrbit",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Unordered probes identify antipodal orbits",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/DirectionalAntipodalFiveCompletenessExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "supportFactorsThroughFive",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Support factors through five",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignArbitraryBaseResidualExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "decodeEncode",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Arbitrary-length local chart reopening",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignArbitraryBaseResidualExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "gapsExact",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Adjacent gap reopening",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignArbitraryBaseResidualExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "chartMulCongruence",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Cyclic multiplication quotient congruence",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.2"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/Base369FiniteOperatorRelationalShellExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "jointExact",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Separating joint saturation",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.3-4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/Base369FiniteOperatorRelationalShellExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "shellMaximal",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Involution shell maximality",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.3-4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/Base369FiniteOperatorRelationalShellExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "sumClassCompletesEveryOmission",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Every proper marginal is full",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.3-4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/Base369FiniteOperatorRelationalShellExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "compileCorrect",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Finite field expression compiler",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.3-4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignWaveDepthTransportExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "historyRoundTrip",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Coefficient history readback",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignWaveDepthTransportExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "sumWave",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Diagonal wave character",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignBoundaryPhaseHistoryExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "incrementsRoundTrip",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Boundary increments readback",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignBoundaryPhaseHistoryExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "chargeRoundTrip",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Phase history readback",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignBoundaryPhaseHistoryExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "endpointCovariance",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Path gauge endpoint covariance",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.4"
+    },
+    {
+      "agda_file": "DASHI/Mathematics/CrossPollination/PolySignBoundaryPhaseHistoryExact.agda",
+      "authority": "repo-native Agda proof source; declaration inspected",
+      "exact_var": "waveStep",
+      "expected_status": "source-written-kernel-pending",
+      "governance_note": "Scoped mathematical transport only; no kernel, physical or terminal promotion.",
+      "lemma": "Eisenstein wave step",
+      "paper": "Paper8 Unification",
+      "section": "Paper 8 Section 2.0.4"
     }
   ]
 }

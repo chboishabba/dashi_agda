@@ -8,6 +8,8 @@ receipt, diagnostic, audit, or literature surfaces.
 
 ## Repo-Local Control Sources
 
+The [directional mathematical note](../../ResidualDirectionalArithmeticManuscript20261206.md) and its three detailed crosswalks govern the new mathematical claims. They preserve Golden/von Eitzen, Basrak, multisign v3, GRS and Stone source attribution, with original-PDF access limits retained. Original indexed hyperfabric, phase groupoid, path holonomy and Bishop majorant are reused. The six new proof-owner groups are source-written, not kernel-certified. Historical source and empirical authority remain unchanged.
+
 - `Docs/papers/drafts/Paper1DraftSkeleton.md`
 - `Docs/papers/drafts/Paper1InternalFormalMethodsOutline.md`
 - `Docs/CurrentGateStatus.md`
