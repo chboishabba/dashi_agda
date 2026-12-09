@@ -4,7 +4,7 @@ module DASHI.Mathematics.CrossPollination.PleccativeIndexedFacetSheafExact where
 -- atlas, not a claim that original spatial P3^3 has eight outer faces.
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
-open import Agda.Builtin.List using (List)
+open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 import DASHI.Foundations.Base369FaceSheetPunctureIncidenceIdentityExact as A
@@ -17,6 +17,14 @@ import DASHI.Moonshine.OggSSPP2BalancedTernaryPuncturedPlaneExact as N
 import DASHI.Moonshine.OggSSPP2TrialecticNineCentreResidualBidiExact as Z
 import DASHI.Moonshine.OggSSPEllipticNineWeilHeisenbergFiniteActionExact as W
 import DASHI.Core.AdmissibleReachability as R
+import DASHI.Mathematics.CrossPollination.PleccativeDivisionWeilTraceExact as T
+import DASHI.Analysis.GeometricFourierRamifiedDigitInductionExact as Digit
+import DASHI.Foundations.SSPTritCarrier as S
+import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as C
+import DASHI.Moonshine.Griess1990Moufang81IbrahimProjective13Exact as F
+import Data.Fin.Base as Fin
+import Data.Vec as Vec
+import Base369 as Base
 
 Facet : Set
 Facet = P.Facet
@@ -117,7 +125,7 @@ atDepth m (receipt raw centre h v w t) =
 
 depthReopens : ∀ {n} m (r : Receipt n) →
   H.encode4 (initialHistory (atDepth m r)) ≡ H.encode4 (initialHistory r)
-depthReopens m r = H.encodeDecode4 m (H.encode4 (initialHistory r))
+depthReopens m (receipt raw centre h v w t) = H.encodeDecode4 m (H.encode4 h)
 
 depthIdentity : ∀ {n} (r : Receipt n) → atDepth n r ≡ r
 depthIdentity (receipt raw centre h v w t) =
@@ -130,7 +138,7 @@ depthCompose k m (receipt raw centre h v w t) =
     (H.encodeDecode4 m (H.encode4 h))
 
 depthWord : ∀ {n} m (r : Receipt n) → word (atDepth m r) ≡ word r
-depthWord m r = refl
+depthWord m (receipt raw centre h v w t) = refl
 
 -- Naturality of glued receipts under exact depth change.
 depthGlue : ∀ {n} m (l : LocalFamily (Receipt n)) v →
@@ -159,3 +167,66 @@ bundle = record
 -- This source record retains distinct source operands (no assertion
 -- that traceInput or markedCentre are canonical functions of raw).
 -- Their same-object identification requires an additional producer.
+
+
+-- An executable same-source selection: first original Eisenstein
+-- block, first two ramified digits, plus the retained reference.
+-- y=a+b, z=-b conjugates the raw relative phase to the signed shear.
+digitTrit : Digit.Digit → S.SSPTrit
+digitTrit Fin.zero = S.sspZero
+digitTrit (Fin.suc Fin.zero) = S.sspPosOne
+digitTrit (Fin.suc (Fin.suc Fin.zero)) = S.sspNegOne
+
+digitWeil : Digit.Digit → W.F3
+digitWeil Fin.zero = W.z
+digitWeil (Fin.suc Fin.zero) = W.p
+digitWeil (Fin.suc (Fin.suc Fin.zero)) = W.m
+
+selectedDigits : H.Lattice → Digit.Digit × Digit.Digit
+selectedDigits v with H.Four.first (H.digits4 2 v)
+... | y Vec.∷ z Vec.∷ Vec.[] = y , z
+
+selectedRaw : H.Lattice → S.SSPTrit → G.Point
+selectedRaw v c with selectedDigits v
+... | y , z =
+  C.ternary27Point (F.add3 (F.add3 (digitTrit y) (digitTrit z)) c)
+    (F.sub3 c (digitTrit z)) c
+
+selectedTraceInput : H.Lattice → W.V
+selectedTraceInput v with selectedDigits v
+... | y , z = digitWeil y , digitWeil z
+
+phaseRaw : G.Point → Base.TriTruth × Base.TriTruth
+phaseRaw raw with G.difference raw
+... | a , b = S.toTriTruth a , S.toTriTruth b
+
+-- Centre tag comes from the original dependent residual family, not
+-- an unrelated independent choice off the zero locus.
+linkedReceipt : ∀ {n} (h : H.History n) (v : H.Lattice)
+  (c : S.SSPTrit) → Z.CentreResidual (phaseRaw (selectedRaw v c)) →
+  List D.Direction → Receipt n
+linkedReceipt h v c branch word =
+  receipt (selectedRaw v c) (Z.reopenPhaseNine (phaseRaw (selectedRaw v c)) branch)
+    h v word (selectedTraceInput v)
+
+-- Compute the ordered central product from the SAME retained word.
+traceStep : W.V → D.Direction → W.H3
+traceStep v D.expand = W.heis W.z v
+traceStep v D.divide = W.heis W.z (T.rotateDigit v)
+traceStep v D.divideAgain = W.heis W.z (T.rotateDigit (T.rotateDigit v))
+
+traceFold : W.V → List D.Direction → W.H3 → W.H3
+traceFold v [] state = state
+traceFold v (a ∷ as) state = traceFold v as (W.hprod state (traceStep v a))
+
+traceWord : ∀ {n} → Receipt n → W.H3
+traceWord r = traceFold (traceInput r) (word r) (W.centre W.z)
+
+traceDepth : ∀ {n} m (r : Receipt n) →
+  traceWord (atDepth m r) ≡ traceWord r
+traceDepth m (receipt raw centre h v w t) = refl
+
+linkedDepth : ∀ {n} m (h : H.History n) v c branch word →
+  atDepth m (linkedReceipt h v c branch word) ≡
+    linkedReceipt (H.decode4 m (H.encode4 h)) v c branch word
+linkedDepth m h v c branch word = refl
