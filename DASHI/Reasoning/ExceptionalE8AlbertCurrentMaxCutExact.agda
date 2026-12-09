@@ -15,6 +15,31 @@ module DASHI.Reasoning.ExceptionalE8AlbertCurrentMaxCutExact where
 -- for the selected source word an exact asymmetric-Heisenberg quadratic central
 -- correction.  Full-normalizer extension/kernelization and downstream Monster
 -- orbit/stabilizer/output/physical semantics remain separate.
+-- Structured E8 (companion Lean) is source-written through an intrinsic
+-- inverse-Cartan glue reflection and E8 Coxeter root datum on 240 roots.
+--
+-- Rational Albert (this Agda branch) now contains:
+--   * H_3(O_Q) = Q^3 + O_Q^3, coordinate dimension 27;
+--   * identity, trace and cubic norm;
+--   * explicit Jordan product, commutativity, unit and Jordan identity;
+--   * coordinate S3 automorphisms preserving product/cubic;
+--   * two explicit octonion signed-monomial automorphism generators;
+--   * exhaustive signed-basis runtime closure 1344;
+--   * diagonal Albert lift, commuting with coordinate S3, combined runtime
+--     automorphism subgroup order 8064;
+--   * exact rational derivation system rank 677 in 729 unknowns, hence
+--     dim Der(J)=52;
+--   * all 351 inner commutators span exact rational rank 52.
+--
+-- Negative control:
+-- a natural order-192 signed-monomial line stabilizer times the independent
+-- coordinate S3 has order 1152, but this is NOT promoted to W(F4); the missing
+-- ingredient is the nontrivial D4 triality action, not order alone.
+--
+-- Remaining exceptional-algebra wall:
+--   source-native D4/Spin(8) triality (or equivalent Cartan/root recognition),
+--   then identify Der(J) as Lie type F4 and Aut(J) as the corresponding F4
+--   algebraic/Lie group.
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Bool using (Bool; false; true)
@@ -35,6 +60,7 @@ import DASHI.Mathematics.Algebra.RationalAlbertLinearJordanAutomorphismExact as 
 import DASHI.Mathematics.Algebra.RationalAlbertF4ClassificationInstantiationBoundaryExact as Classification
 import DASHI.Reasoning.AlbertF4LeanCrossProverMaxCutReceiptExact as LeanF4
 import DASHI.Reasoning.Trialectic369Monster3BAtlasNormalizerMaxCutExact as MonsterAtlas
+import DASHI.Mathematics.Algebra.RationalAlbertF4CurrentMaxCutExact as F4Cut
 
 record ExceptionalCurrentMaxCut : Set where
   constructor exceptional-current-max-cut
@@ -87,6 +113,19 @@ record ExceptionalCurrentMaxCut : Set where
     monsterSelectedWordHeisenbergCentralCorrectionPaid : Bool
     monsterSelectedWordHeisenbergLiftRuntimePaid : Bool
     monsterFullNormalizerHeisenbergActionPaid : Bool
+    rationalAlbertJordanLawsSourceWritten : Bool
+    rationalAlbertCoordinateS3AutomorphismsSourceWritten : Bool
+    signedMonomialOctonionAutomorphismsSourceWritten : Bool
+    signedMonomialClosure1344RuntimeChecked : Bool
+    signedMonomialAlbertLiftSourceWritten : Bool
+    explicitAlbertAutomorphismSubgroup8064RuntimeChecked : Bool
+    derivationConstraintRank677RuntimeChecked : Bool
+    derivationDimension52RuntimeChecked : Bool
+    innerDerivationSpan52RuntimeChecked : Bool
+    order1152RejectedAsWeylF4Recognition : Bool
+    nontrivialD4TrialityPaid : Bool
+    f4LieAlgebraRecognitionPaid : Bool
+    fullF4AutomorphismRecognitionPaid : Bool
     monsterNormalizerPhysicalRealizationPaid : Bool
 
     originalPuncturedT5SameObjectRecognitionPaid : Bool
@@ -120,3 +159,8 @@ canonicalExceptionalCurrentMaxCut =
     MonsterAtlas.canonicalMonster3BAtlasNormalizerBoundary.physicalNormalizerRealizationPaid
     false false
     "Structured E8 is paid through the intrinsic 240-root Coxeter datum. The rational Albert programme is paid through exact split-Q(i) F4 root grading; its formal seam is classification of the original Q-form and full groups. Monster 3B now has vendored ATLAS matrices, exact X6+X6* normalization, the selected degree-six GF(729) field weld and an exact selected-word Heisenberg quadratic central correction; remaining Monster work is extension/kernelization to the consumed full normalizer subgroup plus orbit/stabilizer, output-equivariance and physical-realization semantics. Original-T5 recognition and empirical LILA remain independent lanes."
+    true true true true true true
+    true true true true
+    true true true true
+    false false false false false false
+    "Structured E8 is closed at source level. The rational Albert algebra, cubic norm, Jordan laws, explicit S3 and signed-monomial automorphisms are source-written; exact rational runtime gives dim Der(J)=52 with inner span 52. The active exceptional wall is nontrivial D4/Spin(8) triality and Lie/root classification to identify Der(J) and Aut(J) as F4, not another cardinality match."
