@@ -646,6 +646,10 @@ import Data.Empty using (⊥)
 open import Data.Nat.Base using (ℕ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 
+open import Agda.Builtin.Bool using (false)
+open import Agda.Builtin.Equality using (_≡_)
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+
 ------------------------------------------------------------------------
 -- Focused TOE aggregate: generic symmetry-resolved fibre calculus plus the
 -- existing SSP/369 representation-reduction and physics instances.
@@ -1502,6 +1506,8 @@ toeBalabanTerminalPromotionStillOpen :
   BalabanRGTOE.balabanTerminalPromotionOpenFlag ≡ false
 toeBalabanTerminalPromotionStillOpen =
   BalabanRGTOE.balabanTerminalPromotionStillOpen
+
+import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 
 ------------------------------------------------------------------------
 -- Current-branch Yang-Mills Goal-1 compatibility exports.

@@ -206,6 +206,12 @@ on:
       - 'DASHI/Unified/SCALEEvidenceReviewTOEConvergenceExact.agda'
       - 'DASHI/Unified/SCALEEvidenceReviewTOEConvergenceValidation.agda'
       - 'tests/test_scale_evidence_review_toe_convergence.py'
+      - 'DASHI/Unified/YMGoal1TOECompatibilityExact.agda'
+      - 'DASHI/Unified/YMGoal1TOECompatibilityValidation.agda'
+      - 'DASHI/Unified/Physics.agda'
+      - 'DASHI/Unified/Everything.agda'
+      - 'DASHI/Unifier.agda'
+      - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
   push:
     paths:
@@ -446,6 +452,22 @@ on:
       - 'tests/test_pnf_distilled_nonpromotion_toe.py'
       - 'tests/test_scale_evidence_review_toe_convergence.py'
       - 'tests/test_governed_fleet_residual_toe.py'
+      - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalSelectedBSourceRound435Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayGoal1CanonicalCSourceRound437Exact.agda'
+      - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalLiteralRateSourceRound438Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayGoal1SameHNontrivialityRound439Exact.agda'
+      - 'DASHI/Physics/YangMills/BalabanCMP116VariableDomainPreferredR415Round440Exact.agda'
+      - 'DASHI/Physics/YangMills/BalabanCMP116R429RootedTraceCountingRound441Exact.agda'
+      - 'DASHI/Physics/YangMills/BalabanCMP116R429TraceEntropyBudgetRound442Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsCMP119WilsonGibbsHaarActionRound443Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsCMP119PeterWeylWilsonSquareRound444Exact.agda'
+      - 'DASHI/Unified/YMGoal1TOECompatibilityExact.agda'
+      - 'DASHI/Unified/YMGoal1TOECompatibilityValidation.agda'
+      - 'DASHI/Unified/Physics.agda'
+      - 'DASHI/Unified/Everything.agda'
+      - 'DASHI/Unifier.agda'
+      - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
 
 concurrency:
@@ -1017,6 +1039,22 @@ jobs:
           dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
             --agda-extra-args='-i . -l standard-library' \
             DASHI/Unified/SensibLawGovernanceFleetTOEExact.agda
+          dashi-repo diagnose DASHI/Unified/YMGoal1TOECompatibilityExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/YMGoal1TOECompatibilityValidation.agda --root .
+          dashi-repo diagnose DASHI/Unified/Physics.agda --root .
+          dashi-repo diagnose DASHI/EverythingTOESymmetryResolved369.agda --root .
+          dashi-repo diagnose DASHI/Unifier.agda --root .
+          dashi-repo related literalRound437Goal1CSourceLevel --root . --limit 20
+          dashi-repo related literalRound440VariableDomainCMP116SourceLevel --root . --limit 20
+          dashi-repo related literalRound441R429RootedTraceEncodingLevel --root . --limit 20
+          dashi-repo related literalRound442SourceDecayReserveLevel --root . --limit 20
+          dashi-repo related literalRound443FiniteWilsonActionInvarianceLevel --root . --limit 20
+          dashi-repo related literalRound444PeterWeylWilsonIdentificationLevel --root . --limit 20
+          dashi-repo related literalCMP119UniformCompactContainmentLevel --root . --limit 20
+          dashi-repo related physicalSameFamilyOPECoefficientOneStepAFIdentificationLevel --root . --limit 20
+          dashi-repo discover 'Yang Mills Goal1 TOE variable domain Peter Weyl compactness stress non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Physics.YangMills.YangMillsClayGoal1 --root .
+          dashi-repo lineage --prefix DASHI.Physics.YangMills.BalabanCMP116 --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -1198,6 +1236,10 @@ jobs:
 
       - name: Verify SCALE evidence-review convergence
         run: python -m pytest -q tests/test_scale_evidence_review_toe_convergence.py
+          if printf '%s\n' "$changed" | grep -E '(^|/)([^/]*digital_esd[^/]*|[^/]*ESD[^/]*)($|/)'; then
+            echo "ESD surface change detected" >&2
+            exit 1
+          fi
 
       - name: Install Agda and standard library
         uses: wenkokke/setup-agda@v2
@@ -1640,6 +1682,11 @@ jobs:
             DASHI/Unifier.agda
             DASHI/Reasoning/Trialectic369Selected3BFullGradeActionMaxCutExact.agda
             DASHI/Reasoning/Trialectic369Selected3BProjectedActionMaxCutExact.agda
+            DASHI/Unified/YMGoal1TOECompatibilityExact.agda
+            DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
+            DASHI/Unified/Physics.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Unifier.agda
           )
           for source in "${sources[@]}"; do
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|NON_TERMINATING|TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
@@ -1878,6 +1925,16 @@ jobs:
             DASHI/Unified/GovernanceBalabanIbrahim58GapTOEValidation.agda
             DASHI/Unified/BalabanFleetDual58TOEExact.agda
             DASHI/Unified/BalabanFleetDual58TOEValidation.agda
+      - name: Kernel-check TOE Goal-1 compatibility graph
+        run: |
+          agda --version
+          modules=(
+            DASHI/Unified/YMGoal1TOECompatibilityExact.agda
+            DASHI/Unified/Physics.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Unifier.agda
+            DASHI/Unified/Everything.agda
+            DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
           )
           for module in "${modules[@]}"; do
             agda -i . -l standard-library "$module"

@@ -590,6 +590,9 @@ import DASHI.Unified.Relate369HyperfabricPantsTOEExact as Relate369PantsTOE
 import DASHI.Unified.TOE369CoarseFineIntertwinerMaxCutExact as MaxCutTOE
 import DASHI.Unified.SensibLawGovernanceTOEExact as SensibLawGovTOE
 
+import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+
 open import Agda.Primitive using (Level; lzero; lsuc)
 open import Agda.Builtin.Bool using (false)
 open import Agda.Builtin.Equality using (_≡_; refl)
