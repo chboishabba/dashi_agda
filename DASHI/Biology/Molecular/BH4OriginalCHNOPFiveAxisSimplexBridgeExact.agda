@@ -110,8 +110,9 @@ original369x29x12EveryCHNOPBalance :
   Rate.spatialRateWeightedProducts
     (Panel.sourceElementWeights certificate element)
     (Panel.sourceFiniteColumns certificate) multiplicities
-original369x29x12EveryCHNOPBalance =
+original369x29x12EveryCHNOPBalance certificate multiplicities element =
   Rate.original369x29x12SpatialRateCHNOPBalance
+    certificate element multiplicities
 
 ------------------------------------------------------------------------
 -- The original Brouwer positive-weight simplex uses ONE aggregate mass
