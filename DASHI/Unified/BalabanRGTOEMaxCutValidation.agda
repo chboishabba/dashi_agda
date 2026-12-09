@@ -634,6 +634,26 @@ unifierClayStillFalse :
 unifierClayStillFalse =
   Unifier.balabanRGClayPromotionStillFalse
 
+
+------------------------------------------------------------------------
+-- Direct scale-transfer non-promotion reachability.
+------------------------------------------------------------------------
+
+validationBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+validationBalabanScaleTransferPromotionImpossible =
+  Balaban.balabanScaleTransferPromotionImpossible
+
+toeBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+toeBalabanScaleTransferPromotionImpossible =
+  TOE.toeBalabanScaleTransferPromotionImpossible
+
+unifierBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+unifierBalabanScaleTransferPromotionImpossible =
+  Unifier.unifierBalabanScaleTransferPromotionImpossible
+
 ------------------------------------------------------------------------
 -- Direct scale-transfer non-promotion reachability.
 ------------------------------------------------------------------------
@@ -1117,6 +1137,8 @@ physicsR445NativeP2AgreesWithOwner = refl
 
 ------------------------------------------------------------------------
 -- Current five-package C max-cut agreement.
+------------------------------------------------------------------------
+-- Canonical five-package C max-cut agreement.
 ------------------------------------------------------------------------
 
 receiptCPhysicalPackageMaxCutMatchesOwner :

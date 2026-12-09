@@ -272,6 +272,7 @@ open SameFamilyRecovery public using
   ( r129ExportsLiteralContinuumLimit
   ; r129ExportsLiteralSchwingerMembership
   ; r129ExportsLiteralStressDerivative
+  ; r129ExportsCompositeMarkedSourceData
   )
 
 balabanSameFamilyRecoveryCompilerLevel : ProofLevel
@@ -338,6 +339,8 @@ balabanGoal1CLiteralSourceInstantiationLevel =
 --
 -- Five physical source packages are the authoritative C research cut.
 -- Historical round numbers remain provenance only.
+-- Canonical five-package C max-cut.
+-- Historical round labels remain provenance only.
 ------------------------------------------------------------------------
 
 balabanCPhysicalPackageMaxCutCompilerLevel : ProofLevel
@@ -507,6 +510,15 @@ balabanRGClayPromotionStillFalse :
   balabanRGClayPromotionFlag ≡ false
 balabanRGClayPromotionStillFalse =
   RGFrontier.canonicalBalabanRGScaleTransferNoClayPromotion
+
+BalabanScaleTransferPromotion : Set
+BalabanScaleTransferPromotion =
+  RGFrontier.BalabanRGScaleTransferPromotion
+
+balabanScaleTransferPromotionImpossible :
+  BalabanScaleTransferPromotion → ⊥
+balabanScaleTransferPromotionImpossible =
+  RGFrontier.balabanRGScaleTransferPromotionImpossibleHere
 
 legacyBalabanLaneAlsoDeclaresNoClayPromotion :
   SUN.clayYangMillsPromoted ≡ false
