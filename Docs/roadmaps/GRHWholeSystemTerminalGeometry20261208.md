@@ -1727,3 +1727,90 @@ Cargo locked build, six full native parity cases, matched-work
 timing, actual consumer join, pinned Lean graph and kernel/fresh
 replay. Native source integration into root SLR workspace only
 after qualification. No automatic CI deliberately invoked.
+
+
+### 9 December — EP3 potential weld, ordered proof replay, Fourier admission
+
+Entry 2e951c54; formal sources d0c4d4a0, dc83da62, 40dba30c,
+e9a0bfc0. SLR #91 at 2ae7f75973f7038d9aabd7c5dac90ebd8e251231.
+Existing local power-budget and Euclidean coverage owners had already
+been source-developed; this tranche connects them, not replaces them.
+
+EP3 is the original weighted psi route, distinct from EP1. On x>=2
+retain P(x)=sum_{k=2..floor(log2 x)} (floor(x^(1/k))-1)/k.
+Every omitted exponent contributes zero. RootBracket uniqueness,
+monotonicity and padding permit powerBudget(l,h)=P(h)-P(l) and
+exact telescoping across a seam even when the exponent cutoffs differ.
+The weighted main term adds, both the power potential and endpoint
+error cap must agree at the seam, only the outside caps survive.
+The right log is used at final observation, with upper or lower
+denominator chosen according to the numerator sign. No child count
+addition or copied zero observation. Original five EP3 endpoint terms,
+three R1 branches, root brackets and rational enclosure owner retained.
+The separate native weighted query admits lo<q, with lo>=2, q>=3 and
+4096-bit bounds, and does not change the EP1 scope. New EP3 CLI caps
+the number of leaves at 32; private sections fold without arithmetic
+replay. Exact Rust source written, not yet compiled.
+
+Actual local original weighted reference replay: 108 root controls,
+44 power intervals, 28 endpoints, 7 schedules, 42 mutations refused,
+2 bounded enumerations, 4 domain refusals. New reference checker exact
+blob 15517bcc: 11/11 pinned full rational vector matches, 36 independent
+integer-power controls, both numerator signs (5/6), five parenthesizations,
+three incompatible seams refused, 4096-bit endpoint. For q=3, a=1,
+(3,786435], splitting at 393219 gives two zero child lower counts;
+four zero children at cuts 3,1000,200000,400000,786435 likewise give
+7345 on the union. These are analytical lower bounds, not enumerated
+prime counts. Original schedule EP1 reaches 6291459 for this target
+versus EP3 786435; this is a smaller scheduled endpoint, not a runtime
+speedup or global optimum.
+
+The existing receipt emitter now dispatches strict EP1/EP3 schemas
+to the same literal publicCount theorem, retaining independently
+expected q,a,lo,hi and exact arithmetic replay. EP3 emits finite
+integer root brackets, log enclosures, phi bounds, weighted error
+and sign-aware rational margin via unconditional_weighted_enclosed_interval_count.
+No supplied analytical or power-budget bound in that terminal theorem.
+Five exact generated-source SHA256 cases (including 4096-bit, zero,
+lo<q, coarse totient); 80 scope/schema refusals passed locally.
+Committed regression blob 7d176a6b matches executed local source.
+One original EP1 output compared byte-identical before/after refactor.
+The pinned acceptance runner now covers both emitter dependencies,
+40 exact statically matched audit names, not a real kernel audit.
+
+Native SLR journal module independently replays the original immutable
+DPR1/DPJ1 formats; no new prime-discovery algorithm or persistent writer.
+Exact Pocklington descriptor reuse retains child prime labels, exponents
+and witnesses, not ambiguous local indices; child proofs still checked.
+Invalid frames cannot extend the prefix. Optional bounded compaction
+retains actual prime labels with sorted index remap, emits original
+DPR1, independently replays and compares the semantic decision trace.
+Original writer owns publication, locking, fsync and durability.
+Independent external min_checked is still required for rollback.
+Reference diagnostic using extracted original Python replay functions:
+287 torn prefixes refused, four valid boundaries, 290 journal bytes
+versus 165 compact fixture bytes, same two primes 7 and 11, exact
+exhaustion, 9 rejected. The full pinned checker and native parity are
+not run; committed checker 640f6f46 awaits that qualification.
+Formal FrameTrace ties each admitted Boolean to actual primality
+and derives candidate address, exact prefix and exhausted count;
+analytical lower consistency uses that same publicCount. Formal
+byte-decoder-to-FrameTrace refinement remains open.
+
+Histogram admission in the same Rust crate requires either complete
+modulus-one coverage of the exact interval or every distinct exhausted
+residue with that same modulus and interval; no dropped nonunits.
+Cap 4096. In the existing Lean Euclidean owner, frameTrace_histogram_exact
+and frameTrace_character_readout preserve the full finite census and
+any linear character readout on the identical carrier. No field/order
+or FFT equivalence is inferred. Actual V3 CRT/Rader/Bluestein backend
+and its previous source remain unchanged. New native histogram tests
+written; integrated V3 build and same-field transform qualification open.
+
+Next: local Cargo locked build, full EP1/EP3 parity, journal and
+histogram tests, real pinned Lean graph build and audit with generated
+EP1/EP3 receipts; establish byte-to-trace refinement and qualify actual
+native writer/crash recovery and V3 field/graph/FFT owner. No new
+abstract architecture, no CI or merge. Current environment still
+lacks Rust/Cargo/Lean/Lake/Agda, direct repository clone DNS fails.
+Independent DASHI RH/GRH remains an open separate research lane.
