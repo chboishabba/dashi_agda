@@ -264,6 +264,8 @@ fleetExternalPlanningTextDoesNotCreateFormalResidual = refl
 --
 -- The Boolean receipt fields remain audit facts.
 -- These constructorless types give consumers exact fail-closed gates.
+-- The Boolean receipt fields remain useful audit facts.
+-- These empty types add constructive fail-closed gates for consumers.
 -- They do not validate the external producer run.
 ------------------------------------------------------------------------
 
