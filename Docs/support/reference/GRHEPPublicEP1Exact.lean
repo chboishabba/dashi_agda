@@ -85,12 +85,10 @@ private theorem reciprocal_log_integrable {a b : ℝ} (ha : 1<a) (hb : 1<b) :
   apply continuousOn_const.div
   · apply Real.continuousOn_log.mono
     intro u hu
-    have h := (min_le_iff.mp (show min a b≤u from hu.1))
-    have h' : 1<u := by rcases h with h|h <;> linarith
+    have h' : 1<u := (lt_min ha hb).trans_le hu.1
     simp; linarith
   · intro u hu
-    have h := (min_le_iff.mp (show min a b≤u from hu.1))
-    have h' : 1<u := by rcases h with h|h <;> linarith
+    have h' : 1<u := (lt_min ha hb).trans_le hu.1
     exact (Real.log_pos h').ne'
 
 -- Exact paired change of variables at the original t=1±epsilon.
@@ -130,8 +128,7 @@ theorem classicalLi_truncation {x e : ℝ} (hx : 2≤x) (he : 0<e) (he1 : e<1) :
       (∫ t in 0..1-e,f t)+(∫ t in 1+e..2,f t) := by
     unfold pairedLi
     rw [intervalIntegral.integral_add hpos hneg,hleft,hright]
-    norm_num
-    ring
+    norm_num <;> ring
   have hsplit := intervalIntegral.integral_add_adjacent_intervals
     (pairedLi_integrable (a:=0) (b:=e) le_rfl he.le he1.le)
     (pairedLi_integrable he.le he1.le le_rfl)
@@ -551,9 +548,13 @@ theorem actual_abel_weighted_bound (q a : ℕ) [NeZero q]
     have H := mul_le_mul_of_nonneg_left (hθ u hu) hw
     have he : w u*thetaEnvelope A B C D E R u=G u := by
       dsimp [w,G,thetaEnvelope,logWeight]
-      field_simp [hu0.ne',hus.ne',hul.ne']
-      have hs := Real.sq_sqrt hu0.le
-      linear_combination (A*(Real.log u)^3)*hs
+      set S := Real.sqrt u
+      set l := Real.log u
+      have hS : 0<S := hus
+      have hlog : 0<l := hul
+      have hs : S^2=u := Real.sq_sqrt hu0.le
+      rw [← hs]
+      field_simp [hS.ne',hlog.ne'] <;> ring
     dsimp [F]
     rw [norm_mul,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg hw]
     exact H.trans_eq he
@@ -887,5 +888,40 @@ theorem actual_real_ep3_original (hs : PrincipalSource)
 #print axioms ep1_signed_scalar
 #print axioms actual_real_ep1
 #print axioms actual_real_ep3_original
+
+
+-- Integer representatives, including negative a, stay on the same
+-- natural prime carrier; no replacement arithmetic progression.
+def publicCountIntReal (q : ℕ) [NeZero q] (a : ℤ) (x : ℝ) : ℝ :=
+  publicCountReal q (a:ZMod q).val x
+
+theorem publicCountIntReal_literal (q : ℕ) [NeZero q] (a : ℤ) (x : ℝ) :
+    publicCountIntReal q a x=
+      ∑ n∈Finset.range (⌊x⌋₊+1), if n.Prime ∧ (n:ℤ) ≡ a [ZMOD (q:ℤ)]
+        then (1:ℝ) else 0 := by
+  classical
+  unfold publicCountIntReal publicCountReal
+  rw [publicCount_eq_sum]
+  push_cast
+  apply Finset.sum_congr rfl
+  intro n hn
+  have he : n%q=(a:ZMod q).val%q ↔ (n:ℤ) ≡ a [ZMOD (q:ℤ)] := by
+    rw [← nat_residue_iff q (a:ZMod q).val n,ZMod.natCast_zmod_val]
+    rw [← ZMod.intCast_eq_intCast_iff]
+    simp only [Int.cast_natCast,eq_comm]
+  by_cases hp : n.Prime <;> simp [hp,he]
+
+theorem actual_real_ep1_integer_residue (hs : PrincipalSource)
+    {q : ℕ} [NeZero q] (hq : 3≤q) (a : ℤ) (ha : IsUnit (a:ZMod q))
+    (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+    {x : ℝ} (hx : (q:ℝ)≤x) :
+    |publicCountIntReal q a x-classicalLi x/(q.totient:ℝ)|<ep1Target q x := by
+  have hunit : IsUnit ((a:ZMod q).val:ZMod q) := by
+    rwa [ZMod.natCast_zmod_val]
+  exact actual_real_ep1 hs hq (a:ZMod q).val hunit hGRH hx
+
+#print axioms publicCountIntReal_literal
+#print axioms actual_real_ep1_integer_residue
 
 end Dashi.GRHEPPublicEP1Exact
