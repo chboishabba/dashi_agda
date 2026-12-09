@@ -79,6 +79,26 @@ module Glue {Node State : Set}
     ... | inj₁ i = sharedAgreement c n i j
     ... | inj₂ i = rightProofIndependent n i j
 
+    -- Two original regional factors read the SAME reopened carrier.
+    -- Neither observation is replaced by a boundary-only proxy.
+    regionalFactorReadback :
+      (n m : Node) (i : left n) (j : right m) →
+      (observeL observeR : State → Nat) →
+      observeL (global n) + observeR (global m) ≡
+      observeL (l c n i) + observeR (r c m j)
+    regionalFactorReadback n m i j observeL observeR =
+      cong₂ _+_
+        (cong observeL (leftReadback n i))
+        (cong observeR (rightReadback m j))
+
+    sharedFactorReadback :
+      (n : Node) (i : left n) (j : right n) →
+      (observeL observeR : State → Nat) →
+      observeL (l c n i) + observeR (r c n j) ≡
+      observeL (global n) + observeR (global n)
+    sharedFactorReadback n i j observeL observeR =
+      sym (regionalFactorReadback n n i j observeL observeR)
+
 -- Indexed table elimination: replacing an interior realization by a
 -- no-more-expensive realization with the SAME retained separator state
 -- preserves all boundary-conditioned feasible continuations.  This is
