@@ -1,0 +1,148 @@
+{
+  "moduleSource": "9b7685c6f1526356a587dbf364a1c1e7f86f2992",
+  "receiverSource": "9cbfc471cf4389dd3a30504dadf974d92fe7d57f",
+  "execution": "Fetched CommonJS source executed in isolated V8 with explicit module loader; not native Node/Agda/Lean.",
+  "module": {
+    "cutEqualities": 7408,
+    "entryBounds": 7408,
+    "minorChecks": 7408,
+    "verifiedTrees": 338,
+    "verifiedWidthRefusals": 62,
+    "entryProjections": 100
+  },
+  "campaign": {
+    "controls": 137,
+    "discovery": {
+      "not invoked": 1,
+      "TREE": 135,
+      "UNKNOWN": 1
+    },
+    "globalCompleted": 136,
+    "globalNegative": 17,
+    "structured": [
+      {
+        "name": "matroid-nested-3-0",
+        "base": 6697,
+        "opt": 7304,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 25,
+          "states": 0,
+          "components": 4,
+          "work": 755
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-3-1",
+        "base": 6730,
+        "opt": 7299,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 25,
+          "states": 0,
+          "components": 4,
+          "work": 761
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-4-0",
+        "base": 10768,
+        "opt": 11396,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 33,
+          "states": 0,
+          "components": 5,
+          "work": 1027
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-4-1",
+        "base": 10939,
+        "opt": 11411,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 33,
+          "states": 0,
+          "components": 5,
+          "work": 1035
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-8-0",
+        "base": 31096,
+        "opt": 31557,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 65,
+          "states": 0,
+          "components": 9,
+          "work": 2235
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-8-1",
+        "base": 31358,
+        "opt": 31627,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 65,
+          "states": 0,
+          "components": 9,
+          "work": 2251
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-16-0",
+        "base": 100015,
+        "opt": 98730,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 129,
+          "states": 0,
+          "components": 17,
+          "work": 5227
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-nested-16-1",
+        "base": 100446,
+        "opt": 98897,
+        "discovery": {
+          "status": "TREE",
+          "method": "components+coalescence",
+          "cuts": 129,
+          "states": 0,
+          "components": 17,
+          "work": 5259
+        },
+        "global": true
+      },
+      {
+        "name": "matroid-budget-refusal",
+        "base": 1345,
+        "opt": 1346,
+        "discovery": {
+          "status": "UNKNOWN",
+          "reason": "budget",
+          "work": 1
+        },
+        "global": true
+      }
+    ]
+  }
+}
