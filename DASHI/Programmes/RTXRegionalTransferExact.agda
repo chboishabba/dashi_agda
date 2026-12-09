@@ -761,3 +761,54 @@ module HierarchicalSourceCut where
     (high (refineContribution parent a b eq) ≤ high parent)
   refineRetains parent a b eq =
     meetRetainsLeft parent (plus a b) eq
+
+
+-- Retain the SAME complete source partition, replacing exactly one
+-- additive contribution. Endpoint removal uses the original
+-- replaceExact lemma, not generic interval subtraction.
+module RetainedActiveSourceCut where
+  replaceEndpoints : (rest old new : Enclosed) →
+    ((((low rest + low old) ∸ low old) + low new) ≡
+      (low rest + low new)) ×
+    ((((high rest + high old) ∸ high old) + high new) ≡
+      (high rest + high new))
+  replaceEndpoints rest old new =
+    replaceExact (low rest) (low old) (low new) ,
+    replaceExact (high rest) (high old) (high new)
+
+  replaceChildren : (rest old l r : Enclosed) →
+    ((((low rest + low old) ∸ low old) + (low l + low r)) ≡
+      (low rest + (low l + low r))) ×
+    ((((high rest + high old) ∸ high old) + (high l + high r)) ≡
+      (high rest + (high l + high r)))
+  replaceChildren rest old l r =
+    replaceExact (low rest) (low old) (low l + low r) ,
+    replaceExact (high rest) (high old) (high l + high r)
+
+  -- The old best total is admissible as a meet only at the same
+  -- physical revision, not merely the same active geometric cut.
+  retainBest : (physical : Revision → Nat) →
+    {old current : Revision} → (prior fresh : Enclosed) →
+    value prior ≡ physical old → value fresh ≡ physical current →
+    old ≡ current → Enclosed
+  retainBest physical prior fresh p f eq =
+    meetAtRevision physical prior fresh p f eq
+
+  -- Unchanged coefficient/field identities suffice for the positive
+  -- term itself. Other terms and the terminal observation may change.
+  reuseTerm : ∀ {a a' b b' : Nat} →
+    a ≡ a' → b ≡ b' → a * b ≡ a' * b'
+  reuseTerm refl refl = refl
+
+-- The diffuse term stays nonnegative energy. Its exact Q40-to-Q80
+-- numerator regrid is multiplication by the common scale. This is
+-- not a conversion of energy into a coherent field coordinate.
+module MixedEnergyRegrid where
+  regridAddition : ∀ scale a b →
+    scale * (a + b) ≡ scale * a + scale * b
+  regridAddition scale a b = *-distribˡ-+ scale a b
+
+  regridTotal : ∀ scale diffuse modes →
+    scale * value (detectorEnergy diffuse modes) ≡
+    scale * value (plus diffuse (sumEnclosed (weightedModeEnclosures modes)))
+  regridTotal scale diffuse modes = refl

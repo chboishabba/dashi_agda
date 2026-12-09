@@ -1043,3 +1043,63 @@ module PlaneMassNumerator where
   finiteDisc : ∀ (z r : ℚ) →
     (z *q z +q r *q r) - z *q z ≡ r *q r
   finiteDisc z r = solve-∀
+
+
+-- Polynomial vector geometry of the native oriented rectangle and
+-- ray frames. Normalization, strict side predicates, positive
+-- distance, Snell branch and interval correspondence are separate.
+-- Reuse the established Snell receipt owner rather than introduce a
+-- new law of refraction. These are rational numerator identities.
+module OrientedRayExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+  import DASHI.Physics.Optics.GeometricalOpticsRefractionLensPrismExact as Optics
+
+  dot3 : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
+  dot3 a b c x y z = a *q x +q b *q y +q c *q z
+
+  reflectedNormal : ∀ (x y z a b c t : ℚ) →
+    dot3 (x +q t *q a) (y +q t *q b) (z +q t *q c) a b c ≡
+    dot3 x y z a b c +q t *q dot3 a b c a b c
+  reflectedNormal x y z a b c t = solve-∀
+
+  shiftedNorm : ∀ (x y z a b c t : ℚ) →
+    dot3 (x +q t *q a) (y +q t *q b) (z +q t *q c)
+         (x +q t *q a) (y +q t *q b) (z +q t *q c) ≡
+    dot3 x y z x y z +q
+    (t +q t) *q dot3 x y z a b c +q
+    t *q t *q dot3 a b c a b c
+  shiftedNorm x y z a b c t = solve-∀
+
+  -- Reversal of both geometric legs preserves the cosine kernel
+  -- numerator. Clamping to front sides and symmetric visibility
+  -- are required separately for the physical reciprocity statement.
+  reversedKernelNumerator : ∀ (a b x y : ℚ) →
+    (a - b) *q (x - y) ≡ (y - x) *q (b - a)
+  reversedKernelNumerator a b x y = solve-∀
+
+  -- A physical refraction witness continues to use the existing
+  -- geometry optics law and explicit wavelength/material data.
+  snellWitness : ∀ {Scalar : Set}
+    (algebra : Optics.GeometricalOpticsAlgebra Scalar) →
+    Optics.SnellRefractionReceipt algebra →
+    Optics.SnellRefractionReceipt algebra
+  snellWitness algebra receipt = receipt
+
+-- The original coherent grouping is intentionally not replaced by
+-- an addition of independent per-path powers.
+module MixedCoherentEnergyExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  coherentCrossTerms : ∀ (a b x y : ℚ) →
+    (a +q x) *q (a +q x) +q (b +q y) *q (b +q y) ≡
+    (a *q a +q b *q b) +q (x *q x +q y *q y) +q
+    (a *q x +q a *q x +q b *q y +q b *q y)
+  coherentCrossTerms a b x y = solve-∀
+
+  cancellation : ∀ (d a b : ℚ) →
+    d +q (a - a) *q (a - a) +q (b - b) *q (b - b) ≡ d
+  cancellation d a b = solve-∀

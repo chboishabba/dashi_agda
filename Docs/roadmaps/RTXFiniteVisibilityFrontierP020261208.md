@@ -913,3 +913,37 @@ enclosures are established prior art, not novelty claims. The
 DASHI-specific target is the retained indexed geometry, same-scene
 and revision-local receipts, actual spectral consumer admission,
 and eventual unified coherent and diffuse Vulkan implementation.
+
+
+## Persistent active interaction partitions and oriented mixed observation
+
+Native e01c4ef3 retains complete active source contributions, exact
+endpoint totals, same-revision best meets, split priority and dependency
+snapshots. Stable probes replay no old terms; changed hulls/topology
+are checked on the active cut, old/new blocker footprints mark dirty
+terms. Dirty refresh beyond the budget restarts at a certified root.
+The original retained source cut and same-revision meet owners are
+reused by RetainedActiveSourceCut. No old best meet across physical
+revision. Active checks and blocker marking still scan retained
+terms; no inverse incidence claim.
+
+Native 0e7eddeabb adds separated oriented integer orthogonal
+rectangle charts, nonparallel positive cosine kernel enclosures,
+conservative opaque axis-aligned blocker projections, and geometry
+derived incident/reflected/transmitted s/p frames for the original
+Fresnel/Jones owner. OrientedRayExact supplies rational vector
+normal/length expansion and reciprocity numerator seams and keeps
+the existing Optics.SnellRefractionReceipt as physical law owner.
+Neither exact vector normalization, analytic hemispherical bound,
+full scene visibility nor native interval correspondence is proved
+by these numerator identities.
+
+Native de9e1dc3 integrates actual diffuse surface acquisition,
+coherent sparse-field acquisition and optional fixed coherent
+endpoints in the original spectral point observer, with explicit
+common Q80 energy units and same-mode amplitude grouping.
+MixedEnergyRegrid and MixedCoherentEnergyExact retain the existing
+finite positive energy and coherent cross-term algebra. No automatic
+geometry/frame/phase registration, physical calibration or full
+coupled diffuse/specular solve. Source-written proofs, not kernel
+accepted. See native roadmap for exact finite model executions.
