@@ -599,3 +599,19 @@ The deeper audit recovers master YMClayOriginalConnectingChargeSectorWeldExact.p
 ### 12.6 Verification
 
 [Exact local checker](../../scripts/check_ym_p98_trial_gauge.py) b87a7c86: OPENBLAS_NUM_THREADS=1 timeout 90s Python, 2738 exact assertions PASS, blob bf910768957e94f2727c017930f04b91ecfd5ae1 matches committed readback. Literal singleton/star incidence and rational quaternion Cayley jets through cubic order, arbitrary second-order gauge corrections, positive quadratic loss for first-order mismatch, exact correlated positive-flag disintegration. Cayley has the required first derivative; this is a finite jet test, not the all-group proof or an exact nonlinear minimizer test. [Numerical diagnostic](../../scripts/plot_ym_p98_trial_gauge.py) cfa7611a, blob bea85ae6cb1e0da0a23266a5142613f6991c7dcf matches; actual 24-edge root-star local least-squares minimization, first ten small-perturbation fitted slopes 3.9986 and 2.8970 (compact trial vs quadratic energy), rendered and inspected. Numerical minimum not independently certified; no physical ensemble or rate measured. Existing Lean scalar owner P98TwistedWire.lean extended 66bd1b85 with residual sign, positive flag bound and exact scalar decomposition, proof bodies written pending kernel. Analytic source §8/9 premises inherited, no independent acceptance or full continuous Wilson integration, CI, master mutation or merge.
+
+
+### 12.7 Unit-removal normalized signed comparison without a small-t assumption
+
+The globally nonpositive sign supplies a direct normalized comparison for the actual selected trial-residual removal. This is distinct from §10's small-t product comparison of the older signed chord remainder. For any deterministic set I of m generated factors put U=-sum_I R_trial,C>=0, W_t=exp(-t U), Z_t=E_mu W_t, r_t=W_t/Z_t for t>=0. From (98.18) and the original individual exponential moment, E U<=C m/beta and ||U||_2<=C m/beta (Minkowski, no independence). Jensen yields Z_t>=exp(-C t m/beta). Since 0<=W_t<=1 and 0<=1-W_t<=min(1,t U),
+
+    ||r_t-1||_2 = sqrt(Var(W_t))/Z_t
+      <= exp(C t m/beta) min(1,C t m/beta).
+    ||r_t-1||_2^2 <= 1/Z_t-1 <= exp(C t m/beta)-1.
+
+The second follows W_t²<=W_t. Use the smaller bound. This is valid at t=1, exact normalized replacement of the selected generated factors, without an iteration through unknown tilted moment laws. For an actual separated marked pair with unchanged eliminated conditional means, set f=F-E_mu F (conjugated left mark if required) and d=(G_n-G_(n+1))-E_mu(G_n-G_(n+1)). The exact covariance difference on the same retained carrier is
+
+    Cov_(mu_t)(F,G_n-G_(n+1))-Cov_mu(F,G_n-G_(n+1))
+      = E_mu[(r_t-1) f d] - E_mu[(r_t-1)f] E_mu[(r_t-1)d].
+
+With delta_t=||r_t-1||_2 this is bounded by delta_t ||f||_4 ||d||_4 + delta_t² ||f||_2 ||d||_2. This is a signed covariance difference, not a separate absolute bound on mixed log terms. The bound gives vanishing comparison for inventories m=o(beta) AND the requisite calibrated moment budgets, in particular a bounded mark on finitely many root-star removals. It does not show the physical calibrated norms are uniform, does not justify removal of all O(a^-1) generated factors at fixed physical spacing, and supplies no rate for the leading interacting compact trial law. On the actual fixed-smear guarded route the conditional factorization is unchanged by retained-only tilts. Preserve the true normalization and full interaction. This strengthens the prior positive-defect disintegration and the §10 normalized comparison without a new B criterion. No new numerical tests needed for these classical scalar inequalities; earlier exact positive disintegration tests remain at their stated scope. Both Clay flags false.
