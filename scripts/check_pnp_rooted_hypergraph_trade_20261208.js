@@ -498,7 +498,23 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   // The optional value policy uses the source incidence only. It never
   // receives a planted endpoint. Every original branch remains available.
   let choices=null;
-  if(opts.coverValue&&degree>1){
+  if(opts.coverCellOrder&&degree>1){
+   if(!packedAdj)throw Error("cell order requires packed adjacency");
+   choices=[];
+   // All source alternatives retained. No endpoint, random seed or
+   // model count enters the ordering. Scores use the actual row degree
+   // displacement of each original compatible candidate.
+   for(let v of scoreChoices(row,a,bag)){
+    let losses=new Map(),dead=0,forced=0,pressure=0,own=0;
+    for(let j of rowList[v]){B.pay();own+=deg[j]}
+    for(let u of confList[v]){B.pay();let i=u-1;if(!(bag.aw[i>>>5]&(1<<(i&31))))continue;
+     for(let j of rowList[u]){B.pay();if(deg[j]<0||rowList[v].includes(j))continue;losses.set(j,(losses.get(j)??0)+1)}
+    }
+    for(let [j,d] of losses){B.pay();let remain=deg[j]-d;if(remain<0)throw Error("projected degree");if(remain===0)dead++;else if(remain===1)forced++;pressure+=Math.floor(256*d/deg[j])}
+    choices.push({l:vb[v],dead,forced,pressure,own})
+   }
+   choices.sort((u,v)=>{B.pay();return u.dead-v.dead||(opts.coverCellOrder==="force"?v.forced-u.forced:opts.coverCellOrder==="slack"?u.forced-v.forced:0)||(opts.coverCellOrder==="pressure"?v.pressure-u.pressure:u.pressure-v.pressure)||u.own-v.own||(u.l<v.l?-1:1)})
+  }else if(opts.coverValue&&degree>1){
    choices=[];for(let c=best;c;){B.pay(w);let l=c&-c;c^=l;let v=vId.get(l),cost=0;
     for(let t=a&conf[v];t;t&=t-1n){B.pay(w);cost++}
     choices.push({l,cost})}
@@ -1320,6 +1336,15 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    ck((opt.status==="WITNESS")===(count>0),"snapshot truth "+mask);if(count)ck(Number(opt.count)===count,"snapshot count "+mask);
    if(opt.snapshot)ck(opt.snapshot.tamper>=1,"snapshot audit");controls.push({name:"snapshot-"+mask,count,opt})
   }
+ }else if(search==='cell-order'){
+  const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]],cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:3,coverCellCompose:true,coverSnapshot:true,coverSnapshotAudit:true};
+  for(let mask=0;mask<64;mask++){
+   const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),runs=[];
+   for(let order of ["force","slack","pressure"]){
+    const z=run(a,{...cfg,coverCellOrder:order},true);
+    ck((z.status==="WITNESS")===(count>0),"cell-order truth "+mask);if(count)ck(Number(z.count)===count,"cell-order count "+mask);ck(z.snapshot&&z.snapshot.tamper>=1,"cell-order snapshot");runs.push({order,...z})
+   }controls.push({name:"order-"+mask,count,runs})
+  }
  }else if(search==='cell'){
   const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]],cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:3};
   for(let mask=0;mask<64;mask++){
@@ -1510,6 +1535,11 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
      const base=run(a,old),opt=run(a,{...old,coverPackedAdjacency:true});
      if(base.status==='WITNESS'&&opt.status==='WITNESS')ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,'same adjacency trace');
      rows.push({k,t,n:a.n,base,opt})
+    }else if(search==='cell-order'){
+     if(k===64&&t===0){
+      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true,coverRecycle:true,coverMemo:64,coverCoreWidth:3,coverCellCompose:true};
+      const base=run(a,old),runs=[];for(let order of ["force","slack","pressure"])runs.push({order,...run(a,{...old,coverCellOrder:order})});rows.push({k,t,base,runs})
+     }
     }else if(search==='cell'){
      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true,coverRecycle:true,coverMemo:64,coverCoreWidth:3};
      const base=run(a,old),opt=run(a,{...old,coverCellCompose:true}),reopen=k===40?run(a,{...old,coverCellCompose:true,coverSnapshot:true,coverSnapshotAudit:true}):null;
@@ -1564,4 +1594,4 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
 }
 
 module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-cell-compose')?cutModularCampaign(K,true,'cell'):process.argv.includes('--cover-frontier-diagnostic')?cutModularCampaign(K,true,'diagnostic',160000000):process.argv.includes('--cover-frontier')?cutModularCampaign(K,true,'frontier'):process.argv.includes('--cover-proof-snapshot')?cutModularCampaign(K,true,'snapshot'):process.argv.includes('--cover-packed-adjacency')?cutModularCampaign(K,true,'adjacency'):process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-cell-order')?cutModularCampaign(K,true,'cell-order'):process.argv.includes('--cover-cell-compose')?cutModularCampaign(K,true,'cell'):process.argv.includes('--cover-frontier-diagnostic')?cutModularCampaign(K,true,'diagnostic',160000000):process.argv.includes('--cover-frontier')?cutModularCampaign(K,true,'frontier'):process.argv.includes('--cover-proof-snapshot')?cutModularCampaign(K,true,'snapshot'):process.argv.includes('--cover-packed-adjacency')?cutModularCampaign(K,true,'adjacency'):process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
