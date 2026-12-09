@@ -345,3 +345,78 @@ surfaceAugmentationSufficient x y eq = cong proj₂ eq
 squaredSpanExpansion : (d h : Nat) →
   (d + h) * (d + h) ≡ ((d * d + h * d) + d * h) + h * h
 squaredSpanExpansion d h = scaleShapeExpansion d h d h
+
+
+-- Moving silhouette support: finite maximum and common nonnegative
+-- remainder interval. Attribution: Aldo Laurentini, The Visual Hull
+-- Concept for Silhouette-Based Image Understanding (1994),
+-- DOI 10.1109/34.273735. The following finite witnesses are independent.
+supportMax : Nat → Nat → Nat
+supportMax zero y = y
+supportMax (suc x) zero = suc x
+supportMax (suc x) (suc y) = suc (supportMax x y)
+
+supportMaxUpper : ∀ {x y bound} →
+  x ≤ bound → y ≤ bound → supportMax x y ≤ bound
+supportMaxUpper {zero} p q = q
+supportMaxUpper {suc x} {zero} p q = p
+supportMaxUpper {suc x} {suc y} (s≤s p) (s≤s q) =
+  s≤s (supportMaxUpper p q)
+
+supportOfRows : List Nat → Nat
+supportOfRows [] = 0
+supportOfRows (x ∷ xs) = supportMax x (supportOfRows xs)
+
+data SupportRowsBound (bound : Nat) : List Nat → Set where
+  noSupportRows : SupportRowsBound bound []
+  boundedSupportRow : ∀ {x xs} → x ≤ bound → SupportRowsBound bound xs →
+    SupportRowsBound bound (x ∷ xs)
+
+finiteSupportBound : ∀ {bound xs} → SupportRowsBound bound xs →
+  supportOfRows xs ≤ bound
+finiteSupportBound noSupportRows = z≤n
+finiteSupportBound (boundedSupportRow p ps) =
+  supportMaxUpper p (finiteSupportBound ps)
+
+supportStepUpper : (n : Nat) → n ≤ suc n
+supportStepUpper zero = z≤n
+supportStepUpper (suc n) = s≤s (supportStepUpper n)
+
+supportDifferenceLe : (a b : Nat) → a ∸ b ≤ a
+supportDifferenceLe a zero = ≤-refl
+supportDifferenceLe zero (suc b) = z≤n
+supportDifferenceLe (suc a) (suc b) =
+  ≤-trans (supportDifferenceLe a b) (supportStepUpper a)
+
+-- In contrast to the signed two-endpoint triangle budget, two
+-- nonnegative remainders in [0,R] differ by at most R in either direction.
+commonSupportRemainderBound : ∀ {a b R} →
+  a ≤ R → b ≤ R → ((a ∸ b) ≤ R) × ((b ∸ a) ≤ R)
+commonSupportRemainderBound {a} {b} pa pb =
+  ≤-trans (supportDifferenceLe a b) pa ,
+  ≤-trans (supportDifferenceLe b a) pb
+
+-- The maximizer changes; retaining the original first address fails.
+movingSupport : Nat × Nat → Nat
+movingSupport (a , b) = supportMax a b
+
+baseSupportFirst : movingSupport (2 , 1) ≡ 2
+baseSupportFirst = refl
+
+switchedSupportSecond : movingSupport (2 , 3) ≡ 3
+switchedSupportSecond = refl
+
+frozenAddressFails : movingSupport (2 , 3) ≡ proj₁ (2 , 3) → ⊥
+frozenAddressFails ()
+
+-- An interior addressed point is not recoverable from unchanged support.
+interiorSupport : Nat → Nat
+interiorSupport x = supportMax 3 (supportMax 0 x)
+
+interiorSupportCollision :
+  C.ConsumerNonDescentWitness interiorSupport (λ x → x)
+interiorSupportCollision = C.consumerNonDescentWitness 1 2 refl (λ ())
+
+addressedSupportSufficient :
+  C.ConsumerSufficient (λ x → interiorSupport x , x) (λ x → x)
+addressedSupportSufficient x y eq = cong proj₂ eq
