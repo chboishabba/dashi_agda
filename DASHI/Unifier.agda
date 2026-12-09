@@ -7544,6 +7544,7 @@ unifierQualificationDoesNotAutomaticallyProveForensicCompliance =
 
 ------------------------------------------------------------------------
 -- Governed legal workflow / source-genealogy handoff.
+-- This is a theorem facade.  Unifier does not become proof authority.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.GovernedLegalWorkflowSourceGenealogyTOEExact as LegalSourceGenealogy
@@ -7576,6 +7577,42 @@ unifierGenealogyCurrentValidityDoesNotCreateApplicability =
 unifierGenealogyDocumentRoleDoesNotCreateLegalAuthority =
   LegalSourceGenealogy.toeGenealogyDocumentRoleDoesNotCreateLegalAuthority
 
+
+unifierLegalRepetitionDoesNotCreateIndependentEvidence =
+  LegalSourceGenealogy.toeRepetitionDoesNotCreateIndependentLegalEvidence
+
+unifierLegalCommonSourceDoesNotEraseEvidence =
+  LegalSourceGenealogy.toeCommonSourceDependenceDoesNotEraseLegalEvidence
+
+unifierSourceMultiplicityDoesNotAdmitTruth =
+  LegalSourceGenealogy.toeExternalSourceMultiplicityDoesNotAdmitTruth
+
+unifierGenealogyDoesNotPromoteLegalAuthorityTruth =
+  LegalSourceGenealogy.toeLegalAuthorityStillDoesNotCreateTruthAfterGenealogy
+
+unifierReviewedGenealogyDoesNotPayApplicability =
+  LegalSourceGenealogy.toeReviewedGenealogyDoesNotPayApplicability
+
+unifierGenealogyAdmissionDoesNotBecomeLegalSourceAuthority =
+  LegalSourceGenealogy.toeGenealogyAdmissionDoesNotBecomeLegalSourceAuthority
+
+
+unifierGenealogyCandidateSourceDoesNotCreateLegalAuthority =
+  LegalSourceGenealogy.toeGenealogyCandidateSourceDoesNotCreateLegalAuthority
+
+unifierGenealogySameLegalSystemDoesNotCreateLegalAuthority =
+  LegalSourceGenealogy.toeGenealogySameLegalSystemDoesNotCreateLegalAuthority
+
+unifierGenealogyCurrentValidityDoesNotCreateApplicability =
+  LegalSourceGenealogy.toeGenealogyCurrentValidityDoesNotCreateApplicability
+
+unifierGenealogyDocumentRoleDoesNotCreateLegalAuthority =
+  LegalSourceGenealogy.toeGenealogyDocumentRoleDoesNotCreateLegalAuthority
+
+------------------------------------------------------------------------
+-- Governed legal/source/semantic non-promotion handoff.
+------------------------------------------------------------------------
+
 import DASHI.Unified.GovernedLegalWorkflowSourceSemanticTOEExact as LegalSourceSemantic
 
 unifierGovernedLegalWorkflowSourceSemanticHandoff :
@@ -7591,3 +7628,28 @@ unifierGovernedSourceIdentifierDoesNotCreateProofAuthority =
   LegalSourceSemantic.toeSourceIdentifierDoesNotCreateProofAuthority
 unifierGovernedESDSurfaceMutationRemainsForbidden =
   LegalSourceSemantic.toeESDSurfaceMutationRemainsForbidden
+
+unifierGovernedDiagnosticCheckDoesNotCreateTheoremPromotion =
+  LegalSourceSemantic.toeDiagnosticCheckDoesNotCreateTheoremPromotion
+
+unifierGovernedSourceIdentifierDoesNotCreateProofAuthority =
+  LegalSourceSemantic.toeSourceIdentifierDoesNotCreateProofAuthority
+
+unifierGovernedESDSurfaceMutationRemainsForbidden =
+  LegalSourceSemantic.toeESDSurfaceMutationRemainsForbidden
+
+
+unifierGovernedRuntimeCannotInventLegalSemantics =
+  LegalSourceSemantic.toeRuntimeCannotInventLegalSemantics
+
+unifierGovernedSourceFollowCannotCreateAuthorityByTransport =
+  LegalSourceSemantic.toeSourceFollowCannotCreateAuthorityByTransport
+
+unifierGovernedTargetDomainNeedsOwnAuthorityWitness =
+  LegalSourceSemantic.toeTargetDomainNeedsOwnAuthorityWitness
+
+unifierGovernedRepresentationEqualityDoesNotCreateLegalAuthority =
+  LegalSourceSemantic.toeRepresentationEqualityDoesNotCreateLegalAuthority
+
+unifierGovernedVendorIdentityDoesNotCreateAuthority =
+  LegalSourceSemantic.toeVendorIdentityDoesNotCreateAuthority
