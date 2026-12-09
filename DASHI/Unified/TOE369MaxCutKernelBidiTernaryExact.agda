@@ -22,6 +22,8 @@ import DASHI.Moonshine.MonsterGradedVOASelected3BSameElementBidiExact as Selecte
 import DASHI.Moonshine.Base369Monster3BSingleActionProducerBidiExact as SingleAction
 import DASHI.Wikimedia.IbrahimMonsterTernary27PhasePreservingFiveOrbitReductionExact as TernaryReduction
 import DASHI.Wikimedia.IbrahimMonster3BLinearShortestFrontierCorrectionExact as Ibrahim
+import DASHI.ComputerScience.TriadicFin27Byte256ABIExact as ABI
+import DASHI.ComputerScience.TriadicScalarCompactCodecReferenceExact as CodecRef
 
 ------------------------------------------------------------------------
 -- ZKP O/R/C/S/L/P/G/F.
@@ -227,6 +229,14 @@ toePermutationNoGoDoesNotCreateLinearAction :
   Ibrahim.NonPermutationNoGoCreatesLinearAction → ⊥
 toePermutationNoGoDoesNotCreateLinearAction =
   Ibrahim.noGoDoesNotCreateLinearAction
+
+------------------------------------------------------------------------
+-- Exact finite-27 codec BIDI normalization.
+--
+-- Reuse the canonical ABI functions and both inverse laws. This pays the
+-- finite Agda carrier BIDI coordinate only. Runtime and device promotion are
+-- separate claims and are not inferred here.
+------------------------------------------------------------------------
 
 TernaryEncodedState : Set
 TernaryEncodedState = CodecRef.Encoded3

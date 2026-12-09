@@ -42,6 +42,9 @@ on:
       - 'DASHI/Physics/YangMills/YangMillsSubmissionObligationCardinalityExact.agda'
       - 'Docs/diagrams/ym_toe_r559_current_master_convergence.puml'
       - 'Docs/diagrams/contextual_semantic_fractran_toe_maxcut.puml'
+      - 'DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
@@ -94,6 +97,9 @@ on:
       - 'DASHI/Unified/Physics.agda'
       - 'DASHI/Unifier.agda'
       - 'Docs/diagrams/contextual_semantic_fractran_toe_maxcut.puml'
+      - 'DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
@@ -473,6 +479,14 @@ jobs:
           dashi-repo related toePadicPrefixCannotRecoverDiscardedDigit --root . --limit 20
           dashi-repo discover 'R559 Ibrahim fleet 584 discharged 44 contradiction 58 formal gaps hyperfabric p-adic non-promotion' --root . --limit 50
           dashi-repo lineage --prefix DASHI.Core.IndexedRelational --root .
+          dashi-repo diagnose DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda --root .
+          dashi-repo related stateDecode-stateCode --root . --limit 20
+          dashi-repo related stateCode-stateDecode --root . --limit 20
+          dashi-repo discover 'finite 27 ternary state code decode bidirectional ABI max cut TOE' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.ComputerScience.Triadic --root .
+          dashi-repo lineage --prefix DASHI.Unified.TOE369MaxCutKernelBidiTernary --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -608,6 +622,9 @@ jobs:
             DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
             DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
             DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
+            DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
             DASHI/Core/SymmetryResolvedFibreExact.agda
             DASHI/Core/SituatedFibreDynamicsEverything.agda
             DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda
@@ -759,6 +776,9 @@ jobs:
             DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
             DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
             DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
+            DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
             DASHI/Unified/BalabanRGTOERegression.agda
             DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
