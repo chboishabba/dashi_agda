@@ -2162,3 +2162,15 @@ unifiedJMDPosterDoesNotCreateLegalAuthority :
   unifiedJMDPosterCreatesLegalAuthority ≡ false
 unifiedJMDPosterDoesNotCreateLegalAuthority =
   FleetGapTOE.fleetJMDPosterDoesNotCreateLegalAuthority
+-- Numeric PNF delta-fed projection aliases.
+------------------------------------------------------------------------
+
+unifiedPNFAnaphorSurfaceIdentityPromotionImpossible :
+  PNFHyperfabric.PNFAnaphorSurfaceIdentityPromotion → ⊥
+unifiedPNFAnaphorSurfaceIdentityPromotionImpossible =
+  PNFHyperfabric.pnfAnaphorSurfaceIdentityPromotionImpossible
+
+unifiedPNFAnaphorCandidateResolutionPromotionImpossible :
+  PNFHyperfabric.PNFAnaphorCandidateResolutionPromotion → ⊥
+unifiedPNFAnaphorCandidateResolutionPromotionImpossible =
+  PNFHyperfabric.pnfAnaphorCandidateResolutionPromotionImpossible

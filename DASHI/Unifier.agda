@@ -396,6 +396,7 @@ import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact as RHThreeTapFront
 import DASHI.Analysis.RiemannThreeTapTerminalCompletionLeanDonorExact as RHTerminal
 
 import DASHI.Promotion.CrossDomainClaimPromotionBoundary as CrossDomainBoundary
+import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 
 -- Reuse source-owned legal governance non-promotion proofs.
 import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
@@ -4513,3 +4514,20 @@ unifierJMDPosterDoesNotCreateLegalAuthority :
   unifierJMDPosterCreatesLegalAuthority ≡ false
 unifierJMDPosterDoesNotCreateLegalAuthority =
   FleetGapTOE.fleetJMDPosterDoesNotCreateLegalAuthority
+-- Numeric PNF delta-fed projection consumer boundary.
+------------------------------------------------------------------------
+
+unifierPNFAnaphorSurfaceIdentityPromotionImpossible :
+  PNFHyperfabric.PNFAnaphorSurfaceIdentityPromotion → ⊥
+unifierPNFAnaphorSurfaceIdentityPromotionImpossible =
+  PNFHyperfabric.pnfAnaphorSurfaceIdentityPromotionImpossible
+
+unifierPNFAnaphorCandidateResolutionPromotionImpossible :
+  PNFHyperfabric.PNFAnaphorCandidateResolutionPromotion → ⊥
+unifierPNFAnaphorCandidateResolutionPromotionImpossible =
+  PNFHyperfabric.pnfAnaphorCandidateResolutionPromotionImpossible
+
+unifierPNFAnaphorProceduralProjectionCannotClaimSetBased :
+  PNFHyperfabric.PNFAnaphorProceduralProjectionClaim → ⊥
+unifierPNFAnaphorProceduralProjectionCannotClaimSetBased =
+  PNFHyperfabric.pnfAnaphorProceduralProjectionCannotClaimSetBased

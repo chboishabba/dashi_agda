@@ -12,6 +12,9 @@ import DASHI.Interop.UnifiedMathLanguageAssertedProofs as Asserted
 import DASHI.Interop.UnifiedMathLanguageSpine as Unified
 import DASHI.Unified.InvariantSpine as Spine
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
+import DASHI.Cognition.PNF.SetwiseGroupedFibreProjectionExact as DeltaProjection
+import DASHI.Cognition.PNF.AffectedBoundaryLocalReductionExact as LocalReduction
+import DASHI.Cognition.PNF.SentenceAnaphorSetwiseProjectionExact as Anaphor
 
 pnfHyperfabricSurface : Hyperfabric.PNFHyperfabric369Surface
 pnfHyperfabricSurface =
@@ -161,3 +164,46 @@ import DASHI.ComputerScience.HyperfabricGraphCopyWrapExact as GraphCopyWrap
 
 module PNFGraphCopyWrap where
   open GraphCopyWrap public
+
+------------------------------------------------------------------------
+-- SensibLaw delta-fed PNF execution surface.
+--
+-- The unified layer is a consumer.  The theorem owners remain in
+-- DASHI.Cognition.PNF.
+------------------------------------------------------------------------
+
+PNFAnaphorSurfaceIdentityPromotion : Set
+PNFAnaphorSurfaceIdentityPromotion =
+  Anaphor.SurfaceSpellingIsWitnessIdentity
+
+PNFAnaphorCandidateResolutionPromotion : Set
+PNFAnaphorCandidateResolutionPromotion =
+  Anaphor.CandidateEvidenceResolvesProjectedAnaphor
+
+PNFAnaphorRecursiveSelfUpdate : Set
+PNFAnaphorRecursiveSelfUpdate =
+  Anaphor.SetwiseProjectionRequiresRecursiveDemandUpdate
+
+PNFAnaphorProceduralProjectionClaim : Set
+PNFAnaphorProceduralProjectionClaim =
+  Anaphor.ProceduralPerOccurrenceProjectionIsSetBased
+
+pnfAnaphorSurfaceIdentityPromotionImpossible :
+  PNFAnaphorSurfaceIdentityPromotion → ⊥
+pnfAnaphorSurfaceIdentityPromotionImpossible =
+  Anaphor.surfaceSpellingIsNotWitnessIdentity
+
+pnfAnaphorCandidateResolutionPromotionImpossible :
+  PNFAnaphorCandidateResolutionPromotion → ⊥
+pnfAnaphorCandidateResolutionPromotionImpossible =
+  Anaphor.candidateEvidenceCannotResolveProjection
+
+pnfAnaphorRecursiveSelfUpdateImpossible :
+  PNFAnaphorRecursiveSelfUpdate → ⊥
+pnfAnaphorRecursiveSelfUpdateImpossible =
+  Anaphor.setwiseProjectionNeedsNoRecursiveDemandRewrite
+
+pnfAnaphorProceduralProjectionCannotClaimSetBased :
+  PNFAnaphorProceduralProjectionClaim → ⊥
+pnfAnaphorProceduralProjectionCannotClaimSetBased =
+  Anaphor.perOccurrenceProceduralProjectionIsNotSetBased

@@ -406,6 +406,7 @@ import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryT
 import DASHI.Physics.Closure.BrainConnectomeFMRIObservationQuotient as BrainObservation
 import DASHI.Physics.Closure.BidirectionalBrainObservationQuotient as BrainBidirectional
 import DASHI.Unified.InvariantSpine as BrainSpine
+import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 
 import DASHI.Promotion.CrossDomainClaimPromotionBoundary as CrossDomainBoundary
 import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact as RHPrimeAudit
@@ -4328,3 +4329,20 @@ toeJMDPosterDoesNotCreateLegalAuthority :
   toeJMDPosterCreatesLegalAuthority ≡ false
 toeJMDPosterDoesNotCreateLegalAuthority =
   FleetGapTOE.fleetJMDPosterDoesNotCreateLegalAuthority
+-- Numeric PNF delta-fed projection non-promotion.
+------------------------------------------------------------------------
+
+toePNFAnaphorSurfaceIdentityPromotionImpossible :
+  PNFHyperfabric.PNFAnaphorSurfaceIdentityPromotion → ⊥
+toePNFAnaphorSurfaceIdentityPromotionImpossible =
+  PNFHyperfabric.pnfAnaphorSurfaceIdentityPromotionImpossible
+
+toePNFAnaphorCandidateResolutionPromotionImpossible :
+  PNFHyperfabric.PNFAnaphorCandidateResolutionPromotion → ⊥
+toePNFAnaphorCandidateResolutionPromotionImpossible =
+  PNFHyperfabric.pnfAnaphorCandidateResolutionPromotionImpossible
+
+toePNFAnaphorRecursiveSelfUpdateImpossible :
+  PNFHyperfabric.PNFAnaphorRecursiveSelfUpdate → ⊥
+toePNFAnaphorRecursiveSelfUpdateImpossible =
+  PNFHyperfabric.pnfAnaphorRecursiveSelfUpdateImpossible
