@@ -714,6 +714,7 @@ balabanAntigravityP3GCompilerLevel : ProofLevel
 balabanAntigravityP3GCompilerLevel =
   BalabanAntiTOE.balabanAntigravityP3GCompilerLevel
 
+
 balabanRGTOEReceipt : BalabanRGTOE.BalabanRGTOEReceipt
 balabanRGTOEReceipt =
   BalabanRGTOE.canonicalBalabanRGTOEReceipt

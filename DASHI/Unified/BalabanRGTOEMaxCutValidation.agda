@@ -653,6 +653,7 @@ unifierBalabanScaleTransferPromotionImpossible =
 
 ------------------------------------------------------------------------
 -- Typed continuum and depth-limit non-promotion reachability.
+-- Typed continuum/RG non-promotion reachability.
 ------------------------------------------------------------------------
 
 toeBalabanContinuumLimitReceiptMatchesOwner :

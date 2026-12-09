@@ -489,6 +489,7 @@ yangMillsDepthContinuumLimitPromotionImpossible :
 yangMillsDepthContinuumLimitPromotionImpossible =
   BalabanRGTOE.depthContinuumLimitPromotionImpossible
 
+
 yangMillsGoal1ParetoZKPFrame : YMMaxCut.Goal1ParetoTOEZKPFrame
 yangMillsGoal1ParetoZKPFrame = YMMaxCut.canonicalGoal1ParetoTOEZKPFrame
 
