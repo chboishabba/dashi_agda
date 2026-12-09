@@ -1,0 +1,29 @@
+# Portfolio pass 21 — nonlinear colour contraction and conductor-tail algebra
+
+8 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Classical three-colouring diamond reduction, Mycielski construction and Hilbert parallelogram retain their provenance.
+
+## A. Original PNP residual
+
+§109 (PNP #1548 be287e9a) represents each vertex colour by two active ternary signs and each edge by a nonzero colour difference. If adjacent u,v have common neighbours a,b, their distinct colours leave one possible colour for a,b. Thus identifying a=b preserves every proper colouring bijectively. A quotient self-loop contradicts proper colouring. Deleting a vertex of degree <=2 preserves satisfiability (not generally model count), because at least one colour remains available during reverse reconstruction. Each step removes one vertex, so repeated explicit adjacency scans and reduction replay are polynomial (e.g. O(n^4) elementary adjacency operations). This does not bound residual solution cost.
+
+[Native source](https://github.com/chboishabba/dashi_agda/blob/1c78616243156797b939e2067c7b7d92f94566d5/DASHI/Mathematics/Complexity/PNPColourDiamondExact.agda) consumes the original SignedGraph / toColouring / ProperColouring equivalence. The standalone Python graph reducer is not integrated into §109's default route. For a witness, reverse replay reconstructs colours and the existing fromColouring reconstructs signed witnesses. Negative replay requires a quotient self-loop or independently certified negative residual; no new LRUP proof, native machine clock or upstream CSLib execution.
+
+K3,3 is triangle-free, minimum degree 3, colourable. The Mycielskian of C5 is triangle-free, minimum degree 3, not three-colourable: in any hypothetical colouring put the apex in colour 0, hence copies have colours 1 or 2. Recolour each original vertex of colour 0 using its copy; adjacent originals cannot both have colour 0 and copies see the original neighbours. This would two-colour C5. Both survive the identical contraction. This is a representation countercontrol, not a lower bound against arbitrary algorithms.
+
+## B. Actual native conductor identity
+
+Specialist #1580 at 38026bd5 gives the actual Field/Fin normalized sum correspondence. [New native source](https://github.com/chboishabba/dashi_agda/blob/013dd93620784f486215fae703992ec9d4b8deef/DASHI/Cognition/Teleodynamics/E8ConductorTailParallelogramExact.agda) consumes W.energyAdd, C.energySub, C.distanceTail, C.distanceIncrement and B.differenceThread: addition commutes with four-step averaging, yielding compatible sumThread; field and level parallelograms imply for every n,k on the original rational tower
+
+    tail(x+y,n,k)+tail(x-y,n,k)=2(tail(x,n,k)+tail(y,n,k)).
+
+Since each tail is a squared lifted distance, either tail <=2(tail(x)+tail(y)). Choose q=4p+3 and n=max(cutoff_x(q),cutoff_y(q)); monotonic cumulative energy transports both input bounds, yielding 4/(q+1)=1/(p+1). This is the ordinary mathematical budget; native rational order and Budget record inhabitant still open. The original rational carrier remains incomplete; real-coordinate and physical Hilbert realization remain separate. Source-written, not kernel-checked.
+
+## C. YM source reconciliation
+
+#1557 b9f3a1e9, 54 commits beyond pass-20 pin. [P66](https://github.com/chboishabba/dashi_agda/blob/b9f3a1e9d8780679d522fd614f9894e4de81f10c/Docs/physics/YMClayTerminalSelectedPhysicalTraceBand20261208.md) recovers same-actor centered selected trace under inherited leading trace law and correspondence, with >4/5 normalized positive-energy mass in [4/t,12/t] at sufficiently small fixed t. [P70](https://github.com/chboishabba/dashi_agda/blob/b9f3a1e9d8780679d522fd614f9894e4de81f10c/Docs/physics/YMClayTerminalSpatialHalfConditional20261208.md) supplies relative conditional margin for a fixed-family half-torus update, not fixed physical cube or joint exterior. [P73](https://github.com/chboishabba/dashi_agda/blob/b9f3a1e9d8780679d522fd614f9894e4de81f10c/Docs/physics/YMClayTerminalQuotientSwapUVObstruction20261208.md) excludes independent global gauge-quotient swaps as a uniform full-domain lower producer under inherited UV inputs, not genuine local conditional dynamics or mass gap. P80 root-witness charge covers admitted rough microscopic halos, not low-order coherent rows or uniform physical-scale dynamics. Common interacting strict physical decay, dense native correspondence and growing calibrated support remain open. Targeted source read, not independent continuous proof review or Wilson integration.
+
+## D. Exact local controls and portfolio scope
+
+[Checker](https://github.com/chboishabba/dashi_agda/blob/4f0453defb25620eedba4cf1b3d514cd93109700/scripts/check_portfolio_colour_tail_20261208.py), local Git blob 1a9b688a3185f79b1fd8f7bfac5427acf3392d93 equals committed readback. Exhaustive labelled simple graphs n=1..6: 33867, 28586 positive reopened, 5281 negative quotient loops, 30322 merges, 146054 peels, 70 nonempty loop-free residuals, two irreducible controls. 15625 exact rational paired detail identities on repeated-triple 81-child fields, not exhaustive 81-dimensional census.
+
+Remaining: PNP arbitrary nonlinear acquisition / native clock / universal mandatory cost / affordable MCSP / universal misses; NS surviving joint core; RH unbounded cofinal positivity or nonreal-atom exclusion; BSD central cancellation; Hodge actual algebraic determinant generator; GR accessible physical Hessian; E8 native order budget and real extension; YM common physical decay and joint law; DHR localization, matter calibration, Monster action, common realization. #1551 e11b8377 unchanged; #1559 1e7efc7e metadata checked only. No new Clay flag, physical gap, native run, proof-kernel acceptance, CI, GPU, merge, full render or independent arithmetic execution.
