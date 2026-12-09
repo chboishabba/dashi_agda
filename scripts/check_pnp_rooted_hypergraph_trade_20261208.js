@@ -666,6 +666,16 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
  ck(uc===0&&un.status==="UNKNOWN","uninhabited original exact cover");
  small.push({kind:"uninhabited-x3c",count:uc,result:un});
  if(obstruction){
+  // Positive transport fixture: selecting a=2 deletes p,q,r through
+  // three actual rows, leaving an odd exact-one cycle on x,y,z.
+  // Unit closure alone cannot refute that residual before another bit.
+  let witnessCase={n:12,F:[[1]]},C=[[2,3],[4,5,7],[5,6,8],[6,4,9],[2,7,10],[2,8,11],[2,9,12]];
+  for(let c of C){witnessCase.F.push([-1,...c]);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)witnessCase.F.push([-1,-c[i],-c[j]])}
+  let count=0,checks=0;for(let x=0n;x<1n<<BigInt(witnessCase.n);x++){checks++;if(K.valid(witnessCase.F,x))count++}
+  let plain=run(witnessCase,{quotientIndexed:true,quotientNormalize:true,quotientLazy:true}),m=run(witnessCase,{quotientIndexed:true,quotientNormalize:true,quotientLazy:true,coverMonitor:true});
+  ck(plain.status==="WITNESS"&&m.status==="WITNESS"&&Number(plain.stats.quotientLayers.at(-1).prefixes)===count&&Number(m.stats.quotientLayers.at(-1).prefixes)===count,"actual monitor exact count");
+  ck(m.stats.coverMonitorPrunes>0&&m.stats.coverMonitorAudit>0&&m.stats.quotientTotalStates<plain.stats.quotientTotalStates,"actual early dead class "+JSON.stringify(m.stats));
+  controls.push({kind:"cover-monitor-positive",count,checks,plain,monitor:m});
   const z=run(unsat,{cover:true,coverCore:true,coverReplay:true,coverAudit:true});ck(z.status==="UNKNOWN"&&z.stats.coverCount==="0","independent empty cover");
   controls.push({kind:"cover-empty",result:z});
   let a={n:4,F:[[1],[-1,2,3],[-1,-2,-3]]},u=run(a,{cover:true,coverCore:true,coverReplay:true,coverAudit:true});ck(u.status==="WITNESS"&&u.stats.coverCount==="4","unused coordinates counted");controls.push({kind:"cover-unused",result:u});
