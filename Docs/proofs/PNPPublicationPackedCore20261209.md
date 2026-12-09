@@ -47,3 +47,6 @@ H2: native conditional composition; D=1440 max(1,p)^2 unchanged.
 S1: universal successful-bound existence.
 
 Quality gates: exact source identity, first-hit ordering, fail-closed publication, cap accounting, no default promotion without independent evidence. Standards guidance used as engineering controls, not audited certification.
+
+
+Continuation: [§138 indexed proof receipt cells](PNPProofReceiptCell20261209.md). Active-root vs historical dependency separation is now implemented with bounded slot recycling, original proof replay, dependency closure reopening and refusal-atomicity controls. FIFO cap2048 is not promoted; the independent local packed adjacency improvement and narrow retention experiments retain UNKNOWN on the unresolved hard source.
