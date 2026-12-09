@@ -145,19 +145,57 @@ def certify_partition(q,a,points):
                           max(0,floor(m)+1),points)
 
 
-def glue(left,right):
-    """Glue verified adjacent sections, retaining every original rectangle."""
-    if not (isinstance(left,IntervalBound) and isinstance(right,IntervalBound)
-            and verify(left,left.q,left.a,left.lo,left.hi)
-            and verify(right,right.q,right.a,right.lo,right.hi)):
+@dataclass(frozen=True)
+class _AdmittedSection:
+    """Internal, in-process reference summary, NOT a serialized proof token."""
+    q: int
+    a: int
+    points: tuple[int, ...]
+    main: F
+    left_cap: F
+    right_cap: F
+
+
+def _admit_section(receipt,q,a,lo,hi):
+    """One independent numerical replay at the boundary of the local fold."""
+    if not verify(receipt,q,a,lo,hi):
         raise ValueError('invalid child section')
-    if (left.q,left.a,left.hi)!=(right.q,right.a,right.lo):
+    left_cap,right_cap = error_upper(q,lo),error_upper(q,hi)
+    return _AdmittedSection(q,receipt.a,partition_points(receipt),
+                            receipt.lower+left_cap+right_cap,left_cap,right_cap)
+
+
+def _compose_sections(left,right):
+    """Only for admitted in-process values; no log/endpoint reevaluation."""
+    if type(left) is not _AdmittedSection or type(right) is not _AdmittedSection:
+        raise ValueError('unadmitted section')
+    if (left.q,left.a,left.points[-1])!=(right.q,right.a,right.points[0]):
         raise ValueError('incompatible seam')
-    result = certify_partition(left.q,left.a,
-                               partition_points(left)+partition_points(right)[1:])
-    if result.lower != left.lower+right.lower+2*error_upper(left.q,left.hi):
-        raise ArithmeticError('seam identity mismatch')
-    return result
+    if left.right_cap != right.left_cap:
+        raise ValueError('nonzero oriented seam residual')
+    if len(left.points)+len(right.points)-2 > 32:
+        raise ValueError('partition budget')
+    return _AdmittedSection(left.q,left.a,left.points+right.points[1:],
+                            left.main+right.main,left.left_cap,right.right_cap)
+
+
+def _project_section(section):
+    """Recompute observed zero/count, never copy the children's observations."""
+    if type(section) is not _AdmittedSection:
+        raise ValueError('unadmitted section')
+    p = section.points
+    m = section.main-section.left_cap-section.right_cap
+    return PartitionBound(SOURCE,section.q,section.a,p[0],p[-1],len(p)-1,m,
+                          max(0,floor(m)+1),p)
+
+
+def glue(left,right):
+    """Public replay boundary. Only local admitted summaries compose cheaply."""
+    if not isinstance(left,IntervalBound) or not isinstance(right,IntervalBound):
+        raise ValueError('invalid child section')
+    A = _admit_section(left,left.q,left.a,left.lo,left.hi)
+    B = _admit_section(right,right.q,right.a,right.lo,right.hi)
+    return _project_section(_compose_sections(A,B))
 
 
 def restrict(receipt,lo,hi):

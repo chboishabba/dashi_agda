@@ -21,6 +21,35 @@ import DASHI.Analysis.RHGRHIndexedZeroZetaPhaseResidualWeldExact as P
 private
   module Frame = P.IndexedZeroPhaseFrame
 
+-- Generalise the existing flux step to a source-selected residual map.
+-- This is the original reflection square: observedZero is retained history,
+-- not a newly evaluated observation of the updated residual.
+transportResidual :
+  ∀ {Index Sign Residual} →
+  (Index → Index) → (Residual → Residual) →
+  P.IndexedZeroPhaseFrame Index Sign Residual →
+  P.IndexedZeroPhaseFrame Index Sign Residual
+transportResidual next update (P.indexedZeroPhaseFrame k m s r z) =
+  P.indexedZeroPhaseFrame (next k) m s (update r) z
+
+transportResidualReflects :
+  ∀ {Index Sign Residual}
+  (next : Index → Index) (update : Residual → Residual)
+  (f : P.IndexedZeroPhaseFrame Index Sign Residual) →
+  transportResidual next update (P.reflectFrame f)
+  ≡ P.reflectFrame (transportResidual next update f)
+transportResidualReflects next update (P.indexedZeroPhaseFrame k m s r z) = refl
+
+composeResidualTransport :
+  ∀ {Index Sign Residual}
+  (next1 next2 : Index → Index) (update1 update2 : Residual → Residual)
+  (f : P.IndexedZeroPhaseFrame Index Sign Residual) →
+  transportResidual next2 update2 (transportResidual next1 update1 f)
+  ≡ transportResidual (λ k → next2 (next1 k))
+       (λ r → update2 (update1 r)) f
+composeResidualTransport next1 next2 update1 update2
+  (P.indexedZeroPhaseFrame k m s r z) = refl
+
 -- The index and residual are Nat for this exact, subtraction-free
 -- accumulation model. Sign remains a separate, explicit field rather
 -- than being reconstructed from a net cancellation.
@@ -29,8 +58,7 @@ FrameAt = P.IndexedZeroPhaseFrame Nat Bool Nat
 
 -- Source flux is NOT assumed zero. Mode and sign remain intact.
 appendResidualFlux : Nat → FrameAt → FrameAt
-appendResidualFlux delta (P.indexedZeroPhaseFrame k m s r z) =
-  P.indexedZeroPhaseFrame (suc k) m s (r + delta) z
+appendResidualFlux delta = transportResidual suc (λ r → r + delta)
 
 appendResidualFluxIndex :
   (delta : Nat) (f : FrameAt) →
@@ -65,7 +93,7 @@ appendResidualFluxReflects :
   (delta : Nat) (f : FrameAt) →
   appendResidualFlux delta (P.reflectFrame f)
     ≡ P.reflectFrame (appendResidualFlux delta f)
-appendResidualFluxReflects delta (P.indexedZeroPhaseFrame k m s r z) = refl
+appendResidualFluxReflects delta = transportResidualReflects suc (λ r → r + delta)
 
 -- The source residual, not just its final numerical value, is preserved
 -- in the exact order of two additions. This theorem uses two explicit

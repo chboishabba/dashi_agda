@@ -1578,3 +1578,48 @@ The new two arithmetic lemma names must be printed by the actual terminal
 module, not merely expected by the Python parser. Added both #print axioms
 commands and synchronized the synthetic audit cardinality (20). This
 closes the source-level audit wiring, not kernel acceptance.
+
+
+### 9 December — original zero/ζ/ζ² indexed residual commuting square
+
+Reopened master RHGRHIndexedZeroZetaPhaseResidualWeldExact,
+RHGRHIndexedZeroZetaTransitionSquareExact and
+RHGRHIndexedZeroZetaResidualFluxExact, plus
+ZetaIrrationalFibreCommutingSquareBidiExact and
+Core.ZeroValueFibreNontrivialityExact. The original mode carrier tags
+scalar zero separately from exponent-zero (unity), ζ3 and ζ3².
+Reflection exchanges the latter two, preserves index/sign/residual/
+historical observedZero, and commutes with source-accounted flux.
+Generalized the ORIGINAL residual flux owner with transportResidual,
+transportResidualReflects and composeResidualTransport; original Nat
+append is its specialization. These Agda sources are unelaborated.
+Historical observation preservation is NOT the EP fresh readout law:
+the projected count may change from zero to positive after gluing.
+
+EP specialization: for one shared indexed cap E(m), the oriented
+seam residual is E_right(m)-E_left(m)=0, while the sum of independently
+charged losses is 2 E(m). Do not identify ζ+ζ² with zero (it equals -1)
+or confuse cyclotomic ζ with analytic ζ. The oriented seam and the
+unsigned loss projection are different consumers of the same carrier.
+Lean adds oriented_endpoint_chain, endpoint_margin_chain (arbitrary
+nonempty finite chain of main terms with common endpoint caps), and
+endpoint_seam_zero to the existing arithmetic owner and 23-name
+terminal audit. No new analytic hypothesis or phase-based prime bound.
+
+Reference scheduler now independently replays each leaf into internal
+_AdmittedSection (original q,a,points, exact main and outer caps).
+_compose_sections compares scope and equal seam caps, adds main,
+concatenates points and retains only outer caps. _project_section
+computes fresh margin/count. Public glue still verifies each external
+child; within a fold already admitted sections need no log/root/
+rectangle/child replay. Internal Python values are not authenticated
+or serialized acceptance tokens; full independent receipt replay
+remains the external boundary. The 32-rectangle cap is retained.
+New checker tests all five four-leaf parenthesizations while mocking
+out arithmetic replay and tests incompatible scopes/caps, plus the
+original two-zero count recovery. Source-written pending exact
+committed-source replay; independent rational diagnostic reproduced
+the previous four numeric weld results. No claim of native speed,
+Lean/Agda acceptance, or product Rust implementation. Native port
+must preserve private construction and externally checked query,
+not trust arbitrary cached summaries.

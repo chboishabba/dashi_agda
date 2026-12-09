@@ -222,6 +222,33 @@ theorem rectangle_margin_glue (p logs : ℕ → ℝ) (m n : ℕ)
   rw [rectangleSum_split, add_div]
   ring
 
+-- The oriented boundary readout is distinct from the unsigned EP loss.
+-- Each internal endpoint cancels once with its oppositely oriented copy.
+theorem oriented_endpoint_chain (E : ℕ → ℝ) (n : ℕ) :
+    (∑ j ∈ Finset.range n, (E (j+1)-E j)) = E n-E 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    linarith only [ih]
+
+-- Universal nonempty chain of compatible sections. M is their already
+-- enclosed main term; E is one shared cap at each indexed boundary.
+theorem endpoint_margin_chain (M E : ℕ → ℝ) (n : ℕ) :
+    (∑ j ∈ Finset.range (n+1), M j)-E 0-E (n+1) =
+      (∑ j ∈ Finset.range (n+1), (M j-E j-E (j+1))) +
+      2*(∑ j ∈ Finset.range n, E (j+1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [Nat.succ_eq_add_one, Finset.sum_range_succ] at ih ⊢
+    linarith only [ih]
+
+-- The opposite phase labels are not scalars identified with zero.
+-- This is the arithmetic seam comparison used by the EP specialization.
+theorem endpoint_seam_zero (rightCap leftCap : ℝ) (h : rightCap=leftCap) :
+    rightCap-leftCap=0 := sub_eq_zero.mpr h
+
 theorem rectangleSum_nonneg (p logs : ℕ → ℝ) (n : ℕ)
     (hp : Monotone p) (h0 : 3≤p 0)
     (hl : ∀ j, Real.log (p j)≤logs j) :

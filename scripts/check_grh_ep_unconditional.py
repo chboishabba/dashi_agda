@@ -33,7 +33,8 @@ AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 ARITH_PREFIX = 'Dashi.GRHEPIntervalAcquisitionExact.'
 ARITH_NAMES = ('root_caps', 'epError_le_endpointUpper', 'rectangle_projected_lower',
                'logOdd_enclosure', 'dyadic_log_enclosure', 'totient_coarse_caps',
-               'totient_exact_census', 'rectangleSum_split', 'rectangle_margin_glue')
+               'totient_exact_census', 'rectangleSum_split', 'rectangle_margin_glue',
+               'oriented_endpoint_chain', 'endpoint_margin_chain', 'endpoint_seam_zero')
 EXPECTED = {PREFIX+n for n in NAMES} | {ARITH_PREFIX+n for n in ARITH_NAMES}
 
 
@@ -135,7 +136,7 @@ def self_test():
     import tempfile
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
-    assert len(EXPECTED) == 20 and len(audit(good)) == len(EXPECTED)
+    assert len(EXPECTED) == 23 and len(audit(good)) == len(EXPECTED)
     leaf = "'Dashi.EPReceipt.receipt_count' depends on axioms: [Classical.choice]"
     assert audit(leaf, {'Dashi.EPReceipt.receipt_count'}) == {
         'Dashi.EPReceipt.receipt_count':['Classical.choice']}
@@ -165,7 +166,7 @@ def self_test():
     except ValueError: pass
     else: raise AssertionError('accepted mismatched package pin')
     print('PASS: shared package pins and mismatch refusal')
-    print('PASS: comment/import parsing, twenty axiom receipts, three receipt refusals, graph order and three graph refusals')
+    print('PASS: comment/import parsing, twenty-three axiom receipts, three receipt refusals, graph order and three graph refusals')
 
 
 def main():

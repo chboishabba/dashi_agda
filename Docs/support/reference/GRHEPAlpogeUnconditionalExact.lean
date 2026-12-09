@@ -175,5 +175,8 @@ theorem unconditional_enclosed_interval_count {q a lo hi k : ℕ}
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.totient_exact_census
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.rectangleSum_split
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.rectangle_margin_glue
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.oriented_endpoint_chain
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.endpoint_margin_chain
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.endpoint_seam_zero
 
 end Dashi.GRHEPAlpogeUnconditionalExact
