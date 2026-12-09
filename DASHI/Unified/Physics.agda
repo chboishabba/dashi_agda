@@ -404,6 +404,55 @@ yangMillsBalabanGoal1CLiteralSourceInstantiationLevel : ProofLevel
 yangMillsBalabanGoal1CLiteralSourceInstantiationLevel =
   BalabanRGTOE.balabanGoal1CLiteralSourceInstantiationLevel
 
+yangMillsBalabanCPhysicalPackageMaxCutCompilerLevel : ProofLevel
+yangMillsBalabanCPhysicalPackageMaxCutCompilerLevel =
+  BalabanRGTOE.balabanCPhysicalPackageMaxCutCompilerLevel
+
+yangMillsBalabanC0LiteralGaugeInvariantLocalObservableFamilyLevel : ProofLevel
+yangMillsBalabanC0LiteralGaugeInvariantLocalObservableFamilyLevel =
+  BalabanRGTOE.balabanC0LiteralGaugeInvariantLocalObservableFamilyLevel
+
+yangMillsBalabanC1MarkedCurvatureFamilyLevel : ProofLevel
+yangMillsBalabanC1MarkedCurvatureFamilyLevel =
+  BalabanRGTOE.balabanC1MarkedCurvatureFamilyLevel
+
+yangMillsBalabanC2PhysicalRemainderSharedTailLevel : ProofLevel
+yangMillsBalabanC2PhysicalRemainderSharedTailLevel =
+  BalabanRGTOE.balabanC2PhysicalRemainderSharedTailLevel
+
+yangMillsBalabanC3OneStepAFRecurrenceIdentificationLevel : ProofLevel
+yangMillsBalabanC3OneStepAFRecurrenceIdentificationLevel =
+  BalabanRGTOE.balabanC3OneStepAFRecurrenceIdentificationLevel
+
+yangMillsBalabanC4DensityAnchoredStressLaneLevel : ProofLevel
+yangMillsBalabanC4DensityAnchoredStressLaneLevel =
+  BalabanRGTOE.balabanC4DensityAnchoredStressLaneLevel
+
+yangMillsBalabanCPhysicalPackageCount : ℕ
+yangMillsBalabanCPhysicalPackageCount =
+  BalabanRGTOE.balabanCPhysicalPackageCount
+
+
+yangMillsBalabanCriticalPathCompilerLevel : ProofLevel
+yangMillsBalabanCriticalPathCompilerLevel =
+  BalabanRGTOE.balabanCriticalPathCompilerLevel
+
+yangMillsBalabanCriticalFamilyCount : ℕ
+yangMillsBalabanCriticalFamilyCount =
+  BalabanRGTOE.balabanCriticalFamilyCount
+
+yangMillsBalabanFullCLayerRequiredForMassGapCompiler : Bool
+yangMillsBalabanFullCLayerRequiredForMassGapCompiler =
+  BalabanRGTOE.balabanFullCLayerRequiredForMassGapCompiler
+
+yangMillsBalabanFullCLayerRequiredForMinimalH6Contradiction : Bool
+yangMillsBalabanFullCLayerRequiredForMinimalH6Contradiction =
+  BalabanRGTOE.balabanFullCLayerRequiredForMinimalH6Contradiction
+
+yangMillsBalabanFullCLayerRetainedForConservativeClayLocalFieldExistence : Bool
+yangMillsBalabanFullCLayerRetainedForConservativeClayLocalFieldExistence =
+  BalabanRGTOE.balabanFullCLayerRetainedForConservativeClayLocalFieldExistence
+
 yangMillsBalabanLevel2ClayPromotionStillFalse :
   BalabanRGTOE.balabanLevel2ClayPromotionFlag ≡ false
 yangMillsBalabanLevel2ClayPromotionStillFalse =
@@ -1453,3 +1502,67 @@ open ZonePlate public using
   ; noUniversalDepthDecoder
   ; noRechartRepairsSaturatedDepth
   )
+-- Joint Balaban/R559 typed continuum non-promotion.
+------------------------------------------------------------------------
+
+physicsBalabanR559ContinuumLimitPromotionImpossible :
+  BalabanRGTOE.BalabanContinuumLimitPromotion → ⊥
+physicsBalabanR559ContinuumLimitPromotionImpossible =
+  BalabanR559TOE.continuumLimitPromotionEliminator
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+physicsBalabanR559DepthContinuumLimitPromotionImpossible :
+  BalabanRGTOE.DepthContinuumLimitPromotion → ⊥
+physicsBalabanR559DepthContinuumLimitPromotionImpossible =
+  BalabanR559TOE.depthContinuumLimitPromotionEliminator
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+
+------------------------------------------------------------------------
+-- R829-vector instantaneous snapshot and exact non-promotion boundary.
+------------------------------------------------------------------------
+
+navierStokesInstantaneousVectorSnapshotClosed : Bool
+navierStokesInstantaneousVectorSnapshotClosed =
+  NSClayTOE.instantaneousVectorSnapshotClosed
+
+navierStokesInstantaneousVectorSnapshotClosedIsTrue :
+  navierStokesInstantaneousVectorSnapshotClosed ≡ true
+navierStokesInstantaneousVectorSnapshotClosedIsTrue =
+  NSClayTOE.instantaneousVectorSnapshotClosedIsTrue
+
+navierStokesInstantaneousRepositoryRateStrictlyNegative : Bool
+navierStokesInstantaneousRepositoryRateStrictlyNegative =
+  NSClayTOE.instantaneousRepositoryRateStrictlyNegative
+
+navierStokesInstantaneousRepositoryRateStrictlyNegativeIsTrue :
+  navierStokesInstantaneousRepositoryRateStrictlyNegative ≡ true
+navierStokesInstantaneousRepositoryRateStrictlyNegativeIsTrue =
+  NSClayTOE.instantaneousRepositoryRateStrictlyNegativeIsTrue
+
+navierStokesRealFiniteODETransportClosed : Bool
+navierStokesRealFiniteODETransportClosed =
+  NSClayTOE.realFiniteODETransportClosed
+
+navierStokesRealFiniteODETransportStillOpen :
+  navierStokesRealFiniteODETransportClosed ≡ false
+navierStokesRealFiniteODETransportStillOpen =
+  NSClayTOE.realFiniteODETransportStillOpen
+
+navierStokesUniversalR823IntegratedReserveRefuted : Bool
+navierStokesUniversalR823IntegratedReserveRefuted =
+  NSClayTOE.universalR823IntegratedReserveRefuted
+
+navierStokesUniversalR823IntegratedReserveStillUnrefuted :
+  navierStokesUniversalR823IntegratedReserveRefuted ≡ false
+navierStokesUniversalR823IntegratedReserveStillUnrefuted =
+  NSClayTOE.universalR823IntegratedReserveStillUnrefuted
+
+navierStokesInstantaneousSnapshotClayPromotion : Bool
+navierStokesInstantaneousSnapshotClayPromotion =
+  NSClayTOE.instantaneousSnapshotClayPromotion
+
+navierStokesInstantaneousSnapshotClayPromotionStillFalse :
+  navierStokesInstantaneousSnapshotClayPromotion ≡ false
+navierStokesInstantaneousSnapshotClayPromotionStillFalse =
+  NSClayTOE.instantaneousSnapshotClayPromotionStillFalse

@@ -760,6 +760,18 @@ canonicalNavierStokesClayFrontierTOEZKPFrame =
         "Preserve theorem ownership. Preserve the literal physical R440 payment as the current highest-information B leaf. Preserve the open B1/B2/B3 producer and continuation leaves. Do not reopen R823. Do not promote the historical Waleffe/commutator chain, R736, producer strategies, finite carriers, or released C/D audit facts into a Clay proof."
     ; postconditionRule =
         "Expose the current literal R440 B wall, open physical B producer leaves, historical donor/non-promotion receipts, structural gap, and exact false promotion gates through TOE, Unifier, and Unified.Physics. Retain the R736 aliases for compatibility only."
+    ; constructionRule =
+        "Expose exact owner aliases and theorem-level non-promotion only."
+    ; scopeRule =
+        "Treat the R829-vector snapshot as closed finite same-object evidence only. Keep real-time transport and integrated reserve refutation separate. Treat R736 as the preferred periodic-B analytic max-cut. Keep its two weighted leaves open. Keep A/B internal theorem development separate from released C/D audit and from carrier-structured completion."
+    ; laneRule =
+        "Use one Navier-Stokes normalization lane and keep ESD surfaces unchanged."
+    ; preconditionRule =
+        "Require the source-owned R829-vector snapshot closure, canonical R736 owner, A/B/C/D max-cut, residual scheduler, Clay-distance receipt, authority guard, roadmap, and submission-eligibility owners to exist before normalization."
+    ; invariantRule =
+        "Preserve theorem ownership. Preserve the R829-vector closure without promoting it to real-time transport, integrated reserve refutation, or Clay completion. Preserve exactly two preferred R736 analytic leaves. Preserve the shared weighted/input-Laplacian carrier. Do not promote producer strategies, circular Q-plus-minus shortcuts, finite carriers, or released C/D audit facts into a Clay proof."
+    ; postconditionRule =
+        "Expose the closed R829-vector snapshot, its open real-time boundary, the R736 shared wall, both open leaves, barrier compiler, structural gap, and exact false promotion gates through TOE, Unifier, and Unified.Physics."
     ; governanceRule =
         "Preserve theorem ownership, source attribution, A/B/C/D lane separation, and failure-closed promotion."
     ; verificationRule =
