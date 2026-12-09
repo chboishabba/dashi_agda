@@ -1077,3 +1077,38 @@ support-local acquisition, demand-certified correction, condensed
 active constraints, actual whole-body runtime, raw image/calibration,
 real personal morphology/ROM/manufacture, kernel/installed acceptance.
 No CI, SLR or physical promotion.
+
+
+## 2026-12-09 — nested separator elimination and bounded warm correction
+
+Existing SeparatorGlueExact adds NestedMinimum composing two
+lower-bound and realizing-readback seams into a minimizing fine
+witness, FullResidualBudget adds finite omitted-component control.
+No Agda kernel run; real QR/norm/error theorem separate.
+
+SMII schur_refinement.py extends retained regional square-root Schur:
+project actual regional separator columns with local fill budget,
+recursively eliminate caller-supplied nested material ownership,
+reverse reopen and recheck original stationarity. Upper factors
+reused only on actual ordered CSR equality and surviving ID/owner
+agreement. Optional initializer_tolerance_m tries warm separator
+with new interiors then gradient-ranked 3,9,27,... restricted
+separator corrections; FULL original unscaled ridge residual bound
+required, otherwise ordinary coupled solve. Tolerance is numerical
+initializer error only, not anatomy or nonlinear optimum. All original
+gates retained; active cones still full nonlinear solve. No automatic
+hierarchy, compact complementary-row representation or local
+coefficient acquisition; full validation and global residual checks.
+
+78 isolated tests passed (7 new), 40 random nested dense comparisons.
+144-vertex fixture 432->189->69->0, 324-vertex 972->465->105->0
+separator coordinates with small root QR; max coordinate differences
+vs one-level <1.6e-11m. .002px edit larger fixture retains 35/36
+fine and 3/4 parent QR, rebuilds root. Bounded restricted nonzero
+admission only independent six-coordinate model; actual capture
+unchanged replay and exact tightening exercised. See SMII roadmap
+for hashes, timing limitations, fill, PlantUML and tests. Outstanding
+whole-body and support-local qualification, condensed nonlinear
+solve, real raw-image/calibration and actual personal morphology/
+ROM/manufacture, complete installed and kernel acceptance.
+No CI, SLR or physical promotion.
