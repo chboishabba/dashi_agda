@@ -169,3 +169,55 @@ noDefectConditionalMeanVariance :
                  * (b - (z * a + (1ℚ - z) * b))
   ≡ z * (1ℚ - z) * (a - b) * (a - b)
 noDefectConditionalMeanVariance = Ring.solve-∀
+
+
+-- P.98 sep.trial.7: signed Schur response of the leading Gaussian cost.
+-- In the repeated independent-pair diagnostic, the conditional cubic
+-- response is (z^3 + 3 z)/sqrt(2). With actual Gaussian moments
+-- E z^2 = 1, E z^4 = 3 and E z^6 = 15, the squared norm is 21.
+-- This polynomial identity does NOT formalize Gaussian integration,
+-- adjoint Haar orthogonality or the physical interacting response.
+referenceCubicSquare : ∀ z →
+  (z * z * z + (1ℚ + 1ℚ + 1ℚ) * z)
+    * (z * z * z + (1ℚ + 1ℚ + 1ℚ) * z)
+  ≡ z * z * z * z * z * z
+    + (1ℚ + 1ℚ + 1ℚ + 1ℚ + 1ℚ + 1ℚ) * z * z * z * z
+    + (1ℚ + 1ℚ + 1ℚ) * (1ℚ + 1ℚ + 1ℚ) * z * z
+referenceCubicSquare = Ring.solve-∀
+
+
+-- HC.3: exact scalar residual in the four-edge holonomy telescope.
+-- Apply to transported vector coordinates and sum. Orthogonality,
+-- path geometry and the original conditional law are analytic inputs.
+holonomyFourEdgeCauchyResidual : ∀ a b c d →
+  (1ℚ + 1ℚ + 1ℚ + 1ℚ) * (a * a + b * b + c * c + d * d)
+    - (a + b + c + d) * (a + b + c + d)
+  ≡ (a - b) * (a - b) + (a - c) * (a - c) + (a - d) * (a - d)
+    + (b - c) * (b - c) + (b - d) * (b - d) + (c - d) * (c - d)
+holonomyFourEdgeCauchyResidual = Ring.solve-∀
+
+-- HC.3: compare the transported root direction with the actual site
+-- direction; an orthogonal holonomy difference has operator norm <=2.
+holonomyTransportSplitResidual : ∀ a b →
+  (1ℚ + 1ℚ) * a * a
+    + (1ℚ + 1ℚ) * (b + b) * (b + b)
+    - (a + b + b) * (a + b + b)
+  ≡ (a - b - b) * (a - b - b)
+holonomyTransportSplitResidual = Ring.solve-∀
+
+
+-- P.408 cell determinant: one internal exchange average. With
+-- unmarked even coefficients A,B and endpoint-odd coefficients L,R,
+-- the two orientations give the signed propagation coefficient.
+-- The actual Haar integration and infinite-volume estimate are separate.
+cellOddEvenExchangeSum : ∀ a b l r →
+  (l + r) * (a + b) + (l - r) * (a - b)
+  ≡ (1ℚ + 1ℚ) * (l * a + r * b)
+cellOddEvenExchangeSum = Ring.solve-∀
+
+-- Denominator-cleared two-copy composition: aligned and crossed
+-- intermediate orientations combine before any absolute bound.
+cellDeterminantCompose : ∀ p q u v →
+  (p * u + q * v) - (p * v + q * u)
+  ≡ (p - q) * (u - v)
+cellDeterminantCompose = Ring.solve-∀
