@@ -1581,3 +1581,11 @@ import DASHI.Unified.RescueFinancePalantirTOENonPromotionExact
 import DASHI.Unified.MAPSEpsteinTOENonPromotionExact
 -- Source-owned Occupy non-factorability and proof-relevant non-domination gate.
 import DASHI.Unified.OccupyNonDominationTOEExact
+-- Reuse the proved IIT/ternary-cube owners. These imports add no physical
+-- promotion and do not depend on any ESD surface.
+import DASHI.Biology.IITFullStructureHigherFaceNonDescentExact
+import DASHI.Biology.IITCubeTrinificationSymmetryBreakingExact
+import DASHI.Biology.IITHigherOrderGluingDiscriminationExact
+import DASHI.Biology.IITParityGluingConjectureMaxCutExact
+
+import DASHI.Unified.IITExactNonPromotion
