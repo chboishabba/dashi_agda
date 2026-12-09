@@ -4624,6 +4624,7 @@ governedQualificationDoesNotAutomaticallyProveForensicCompliance :
   LegalGovernance.QualificationAutomaticallyForensicCompliance → ⊥
 governedQualificationDoesNotAutomaticallyProveForensicCompliance =
   LegalGovernance.toeQualificationDoesNotAutomaticallyProveForensicCompliance
+
 ------------------------------------------------------------------------
 -- Governed legal workflow / source-genealogy and semantic handoffs.
 ------------------------------------------------------------------------
