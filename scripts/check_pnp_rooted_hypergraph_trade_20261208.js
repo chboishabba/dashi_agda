@@ -305,8 +305,64 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  if(cellCompose&&!opts.coverReplay)throw Error("cell composition requires original replay");
  if(cellCompose)Object.assign(stats,{coverCellNodes:0,coverCellEdges:0});
 
+ // Root-only obstruction receipt for the actual original carrier.
+ // Independent dense F3 complement membership (no producer kernel,
+ // affine chart, counts, selected witness or cached label is trusted).
+ function globalZeroReplay(tree,W){
+  const pay=(n=1)=>W.pay(n);
+  function parse(t){
+   pay(w);
+   if(Number.isSafeInteger(t)&&t>=1&&t<=n&&(A&vb[t]))return {v:t,mask:vb[t]};
+   if(!Array.isArray(t)||t.length!==2)return null;
+   let L=parse(t[0]),Q=parse(t[1]);
+   return L&&Q&&!(L.mask&Q.mask)?{L,Q,mask:L.mask|Q.mask}:null
+  }
+  const root=parse(tree);if(!root||root.mask!==A)return false;
+  function vector(bits){
+   pay(m+1);let z=new Uint8Array(m);
+   for(let t=bits;t;){pay(w);let b=t&-t;t^=b;z[rId.get(b)]=1}return z
+  }
+  function reduce(z,piv,add){
+   for(let j=m-1;j>=0;j--){
+    pay();let c=z[j];if(!c)continue;
+    let row=piv[j];
+    if(!row){if(!add)return false;
+     if(c===2){pay(j+1);for(let k=0;k<=j;k++)z[k]=2*z[k]%3}
+     piv[j]=z;return true
+    }
+    pay(j+1);for(let k=0;k<=j;k++)z[k]=(z[k]+(3-c)*row[k])%3
+   }
+   return true
+  }
+  function run(node){
+   let T=new Set(),piv=null;
+   function keep(s){
+    pay(w);
+    if(T.has(s))return;
+    if(!piv){
+     pay(m+1);piv=Array(m);
+     for(let t=A&~node.mask;t;){pay(w);let e=t&-t;t^=e;reduce(vector(vr[vId.get(e)]),piv,true)}
+    }
+    if(reduce(vector(R^s),piv,false)){pay();T.add(s)}
+   }
+   if(node.v!==undefined){keep(0n);keep(vr[node.v])}
+   else{
+    let L=run(node.L);if(!L.size)return T;
+    let Q=run(node.Q);for(let s of L)for(let t of Q){pay(w);if(!(s&t))keep(s|t)}
+   }
+   return T
+  }
+  return !run(root).has(R)
+ }
+ function copyGlobalTree(t,W){
+  W.pay(w);return Number.isSafeInteger(t)?t:[copyGlobalTree(t[0],W),copyGlobalTree(t[1],W)]
+ }
  function verifyCore(proof){
   B.pay(w);if(verified.has(proof))return verified.get(proof);
+  if(proof.kind==="global-cover"){
+   if(!globalZeroReplay(proof.tree,B))return null;
+   verified.set(proof,0n);stats.coverProofNodes++;stats.coverGlobalZeroReplay=(stats.coverGlobalZeroReplay??0)+1;return 0n
+  }
   if(proof.kind==="hall"){
    const {left,right,blockers}=proof;
    if(typeof left!=="bigint"||typeof right!=="bigint"||left<=0n||right<0n||((left|right)&~R)||(left&right)||!Array.isArray(blockers))return null;
@@ -961,7 +1017,9 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   function pack(p){
    B.pay();if(seen.has(p))return seen.get(p);
    let cell;
-   if(p.kind==="hall"){
+   if(p.kind==="global-cover"){
+    cell={kind:"global-cover",tree:copyGlobalTree(p.tree,B)}
+   }else if(p.kind==="hall"){
     B.pay(2*w+1+2*p.blockers.length);cell={kind:"hall",left:p.left,right:p.right,blockers:p.blockers.map(x=>({...x}))}
    }else if(p.kind==="modular"){
     B.pay(1+p.weights.length+2*p.blockers.length);
@@ -979,7 +1037,9 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   const cells=[];
   for(let node of frame.nodes){
    B.pay();if(!node)return null;let proof;
-   if(node.kind==="hall"){
+   if(node.kind==="global-cover"){
+    proof={kind:"global-cover",tree:node.tree}
+   }else if(node.kind==="hall"){
     if(typeof node.left!=="bigint"||typeof node.right!=="bigint"||!Array.isArray(node.blockers)||node.blockers.some(x=>!x||typeof x.blocker!=="bigint"))return null;
     B.pay(2*w+1+2*node.blockers.length);proof={kind:"hall",left:node.left,right:node.right,blockers:node.blockers.map(x=>({...x}))}
    }else if(node.kind==="modular"){
@@ -1233,19 +1293,45 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     for(let z of M.values()){pay(w);insert(piv,z)}
     let d=piv.size;S.globalCharts++;S.globalWidth=Math.max(S.globalWidth,d);
     if(d>width)return null;
-    pay(d);node.chart={base,dirs:[...piv.values()].map(x=>x.z),d,empty:false};
+    pay(d);node.chart={base,dirs:[...piv.values()].map(x=>x.z),piv,d,empty:false};
     S.globalKernelProjected=(S.globalKernelProjected??0)+M.size;
     return {base,M}
    }
    function labels(h){
     const out=new Set();
     if(h.empty)return out;
-    function visit(i,s){
-     pay(w);
-     if(i===h.d){S.labels++;if(!s[1]&&!(s[0]&~R)){out.add(s[0]);S.booleanLabels++}return}
-     for(let j=0,t=s;j<3;j++,t=add(t,h.dirs[i]))visit(i+1,t)
+    function emit(s){pay(w);S.labels++;if(!s[1]&&!(s[0]&~R)){out.add(s[0]);S.booleanLabels++}}
+    if(opts.coverF3GlobalTernaryLabels){
+     function visit(i,s){pay(w);if(i===h.d){emit(s);return}
+      for(let j=0,t=s;j<3;j++,t=add(t,h.dirs[i]))visit(i+1,t)}
+     visit(0,h.base);return out
     }
-    visit(0,h.base);return out
+    // Pivot coordinates are an information set for the affine chart.
+    // Enumerate only the two Boolean values at each pivot, not 3^d
+    // coefficients, then check the remaining original row coordinates.
+    const piv=h.piv??new Map();
+    if(!h.piv)for(let z of h.dirs){pay(w);if(!insert(piv,z).independent)throw Error("global label dependence")}
+    if(piv.size!==h.d)throw Error("global label dimension");
+    let P=[...piv.keys()];pay(P.length);
+    P.sort((x,y)=>{pay(w);return x>y?-1:x<y?1:0});
+    function visit(i,s){
+     pay(w);if(i===P.length){emit(s);return}
+     let b=P[i],z=piv.get(b).z,c=s[0]&b?1:s[1]&b?2:0;
+     for(let v=0;v<2;v++){
+      let d=(v-c+3)%3;
+      visit(i+1,d===0?s:add(s,d===1?z:neg(z)))
+     }
+    }
+    visit(0,h.base);
+    if(opts.coverF3GlobalLabelAudit){
+     let ref=new Set();
+     function audit(i,s){pay(w);if(i===h.d){if(!s[1]&&!(s[0]&~R))ref.add(s[0]);return}
+      for(let j=0,t=s;j<3;j++,t=add(t,h.dirs[i]))audit(i+1,t)}
+     audit(0,h.base);if(ref.size!==out.size)throw Error("global Boolean label cardinality");
+     for(let s of ref){pay(w);if(!out.has(s))throw Error("global Boolean information set")}
+     S.globalLabelAudits=(S.globalLabelAudits??0)+1
+    }
+    return out
    }
    function run(node){
     let allowed=labels(node.chart),T=new Map();
@@ -1262,11 +1348,19 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
      let L=run(node.L),Q=run(node.Q);
      // Exact integer guard: no shared selected row. F3 consistency
      // alone would not justify this Boolean section multiplication.
-     for(let [s,l] of L)for(let [t,q] of Q){
-      pay(w);S.globalPairs++;
-      if((s&t)||!allowed.has(s|t))continue;
+     function join(u,l,q){
       pay(1+Math.ceil((l.count.toString(2).length+q.count.toString(2).length)/32)**2);
-      put(s|t,l.count*q.count,l.x|q.x);S.joined++
+      put(u,l.count*q.count,l.x|q.x);S.joined++
+     }
+     if(L.size>Q.size)[L,Q]=[Q,L];
+     if(!opts.coverF3GlobalPairJoin&&allowed.size<Q.size){
+      for(let u of allowed)for(let [s,l] of L){
+       pay(w);S.globalPairs++;if(s&~u)continue;
+       let q=Q.get(u^s);if(q)join(u,l,q)
+      }
+     }else for(let [s,l] of L)for(let [t,q] of Q){
+      pay(w);S.globalPairs++;
+      if(!(s&t)&&allowed.has(s|t))join(s|t,l,q)
      }
     }
     S.globalEntries+=T.size;S.globalPeak=Math.max(S.globalPeak,T.size);
@@ -1280,8 +1374,22 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     let sorted=V.slice();pay(V.length);sorted.sort((u,v)=>{pay();return rowList[u][0]-rowList[v][0]||u-v});
     orders=[build(sorted),build(V)];
    }else orders=[supplied];
+   function negative(tree){
+    if(!opts.coverF3GlobalNegative)return null;
+    // Complete producer emptiness does not itself authorize a core.
+    // Reopen the actual source independently under the same allowance.
+    if(!globalZeroReplay(tree,P)){S.globalReason="zero replay refused";return null}
+    const proof={kind:"global-cover",tree:copyGlobalTree(tree,P)};
+    verified.set(proof,0n);stats.coverProofNodes++;
+    stats.coverGlobalZeroReplay=(stats.coverGlobalZeroReplay??0)+1;
+    if(opts.coverAudit){
+     if(globalZeroReplay([V[0],V[0]],P))throw Error("global duplicate leaf accepted");
+     stats.coverGlobalZeroTamper=(stats.coverGlobalZeroTamper??0)+1
+    }
+    return {count:0n,core:0n,proof}
+   }
    const Kc=rankMode?null:kernelChart();
-   if(!rankMode&&!Kc){S.globalCompleted=true;S.globalEmpty=true;return null}
+   if(!rankMode&&!Kc){S.globalCompleted=true;S.globalEmpty=true;return negative(orders[0])}
    for(let tree of orders){
     S.globalAttempts++;
     let node;try{node=prepare(tree)}catch(e){if(e instanceof K.Refusal||e instanceof RangeError)throw e;S.globalReason=e.message;return null}
@@ -1290,7 +1398,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
      if(q.M.size||q.base[0]!==R||q.base[1])throw Error("global kernel root projection")}
     let result=run(node).get(R);
     S.globalCompleted=true;S.globalEmpty=!result;
-    return result??null
+    return result??negative(tree)
    }
    S.globalReason="candidate width";return null
   }
@@ -1298,7 +1406,8 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    let V=[];for(let t=A;t;){pay(w);let e=t&-t;t^=e;V.push(vId.get(e))}
    if(opts.coverF3Global){
     const result=globalSection(V);
-    if(!result?.count)return null;
+    if(!result)return null;
+    if(!result.count)return result.proof?result:null;
     let covered=0n;for(let v of V){pay(w);if(result.x&vb[v]){if(covered&vr[v])throw Error("global witness overlap");covered|=vr[v]}}
     if(covered!==R||(result.x&~A))throw Error("global original cover");
     return result
