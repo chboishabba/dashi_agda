@@ -184,3 +184,8 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — GRH quantitative integer contour/global scalar follow-up
 
 #1559 [9d619785](https://github.com/chboishabba/dashi_agda/commit/9d619785b7c22a4a1de2a2102b4181bce2f4c310) actual edge and closed contour, canonical odd Laurent bound, global positive-polynomial Theorem29 and actual primitive integer estimate source-written; Paper9 and roadmap reconciled. Stronger integer route only, uniform EP3/real-cutoff and kernel remain. No other paper terminal claim changed.
+
+
+## 9 December 2026 — GRH uniform real EP3 and actual Abel follow-up
+
+#1559 [29714e31](https://github.com/chboishabba/dashi_agda/commit/29714e31659ef5269056e05795dcbb7ea26dacb0) stronger raw primitive budget, actual finite character average, real floor, prime-power correction paid by raw slack, actual real theta and public Abel identity source-written. Paper9/roadmap reconciled. Final weighted integral/li/strict EP1, piecewise R1 and kernel remain; no other terminal claim changed.
