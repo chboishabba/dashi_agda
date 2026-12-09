@@ -417,6 +417,8 @@ unifiedRiemannRHStillOpen :
 unifiedRiemannRHStillOpen =
   RiemannFrontier.rhNotClaimedByAgdaStatusMirror
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
+import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
+import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
 
 open import Agda.Primitive using (Setω)
 open import Agda.Builtin.Bool using (Bool; false; true)
@@ -443,6 +445,10 @@ import DASHI.Unified.YMGoal1R559IbrahimTOEValidation
 import DASHI.Unified.BalabanAntigravityTOEConvergenceExact as BalabanAntiTOE
 import DASHI.Unified.SensibLawGovernanceTOEExact as SensibLawGovernanceTOE
 import DASHI.Unified.SensibLawGovernanceTOEValidation
+import DASHI.Unified.BalabanIbrahimParetoSnowballTOEValidation
+import DASHI.Unified.FleetFormalGapTargetTOEValidation
+import DASHI.Unified.TOE369MaxCutKernelBidiTernaryValidation
+import DASHI.Unified.SingularBasinCoarseRGTOEValidation
 import DASHI.Unified.BrainFMRI as BrainFMRI
 import DASHI.Reasoning.TrialecticBraidedTwoEyedCoordinationExact as BraidedTransferTOE
 import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryTOE

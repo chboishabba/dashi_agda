@@ -9,6 +9,10 @@ on:
       - 'DASHI/Physics/Closure/NSClayFacingBPureAnalysisFrontier20261005Exact.agda'
       - 'DASHI/Physics/Closure/NSTriadKNPhysicalCriticalTouchingDefectR44020261007Exact.agda'
       - 'DASHI/Physics/Closure/NSHistoricalSignedExternalCommutatorSnowballLineageExact.agda'
+      - 'DASHI/Physics/Dynamics/SingularBasin*.agda'
+      - 'DASHI/Physics/Dynamics/BasinResolutionRobustnessExact.agda'
+      - 'DASHI/Physics/Dynamics/BasinSeparatingStableManifoldExact.agda'
+      - 'DASHI/Physics/Dynamics/YanchukStableManifoldCrossingTargetExact.agda'
       - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalSelectedBSourceRound435Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsClayGoal1CanonicalCSourceRound437Exact.agda'
@@ -37,6 +41,14 @@ on:
       - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
       - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
       - 'DASHI/Unified/BalabanRGTOEMaxCutValidation.agda'
+      - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda'
+      - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
+      - 'DASHI/Unified/SingularBasinCoarseRGTOEExact.agda'
+      - 'DASHI/Unified/SingularBasinCoarseRGTOEValidation.agda'
       - 'DASHI/Unifier.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
   push:
@@ -90,6 +102,8 @@ on:
       - 'Docs/diagrams/SensibLawGovernanceTOE.puml'
       - 'DASHI/Unified/YMGoal1TOECompatibilityValidation.agda'
       - 'DASHI/Unified/BalabanRGTOEMaxCutValidation.agda'
+      - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
       - 'DASHI/Unified/Physics.agda'
       - 'DASHI/Unifier.agda'
       - 'Docs/diagrams/ym_toe_r559_convergence.puml'
@@ -118,6 +132,10 @@ on:
       - 'DASHI/Unified/YMCMP119ResidualWeldTOEExact.agda'
       - 'DASHI/Unified/ResidualWidthNonPromotionTOEExact.agda'
       - 'DASHI/Unified/ResidualWidthNonPromotionTOERegression.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
+      - 'DASHI/Unified/SingularBasinCoarseRGTOEExact.agda'
+      - 'DASHI/Unified/SingularBasinCoarseRGTOEValidation.agda'
       - 'DASHI/Unifier.agda'
       - 'DASHI/Reasoning/Trialectic369Selected3BFullGradeActionMaxCutExact.agda'
       - 'DASHI/Reasoning/Trialectic369Selected3BProjectedActionMaxCutExact.agda'
@@ -282,6 +300,35 @@ jobs:
           dashi-repo lineage --prefix DASHI.Interop.SensibLaw --root .
           dashi-repo lineage --prefix DASHI.Law.SensibLaw --root .
           dashi-repo lineage --prefix DASHI.Governance.DomainPermeability --root .
+          dashi-repo diagnose DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEValidation.agda --root .
+          dashi-repo related canonicalFleetFormalGapTargetReceipt --root . --limit 20
+          dashi-repo related fleetEigenPriorityDoesNotCreateProof --root . --limit 20
+          dashi-repo discover 'fleet formal gap target spectral numeric ABI discharged fibres contradiction gaps non-promotion' --root . --limit 40
+          dashi-repo diagnose DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda --root .
+          dashi-repo diagnose DASHI/Unified/SingularBasinCoarseRGTOEExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/SingularBasinCoarseRGTOEValidation.agda --root .
+          dashi-repo related finiteReductionNotBasinPreserving --root . --limit 20
+          dashi-repo related selectedProjectionNotResolutionAdequate --root . --limit 20
+          dashi-repo discover 'singular basin coarse RG projection basin preservation resolution robustness non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Physics.Dynamics.SingularBasin --root .
+          dashi-repo related monsterAxisReflectionIntertwines --root . --limit 20
+          dashi-repo related dimensionDoesNotCreateFaithfulness --root . --limit 20
+          dashi-repo related dimensionDoesNotCreateProjectedAction --root . --limit 20
+          dashi-repo related canonicalActual3BKernelSameElementBoundary --root . --limit 20
+          dashi-repo related phasePreservingReductionEqualsFullGlobalInversionIsFalse --root . --limit 20
+          dashi-repo discover 'ternary 27 selected 3B max cut kernel BIDI phase intertwiner non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Moonshine.Base369Ternary27 --root .
+          dashi-repo lineage --prefix DASHI.Reasoning.Trialectic369Selected3B --root .
+          dashi-repo related balabanRGScaleTransferPromotionImpossibleHere --root . --limit 20
+          dashi-repo related canonicalRecognitionRouteParetoBoundary --root . --limit 20
+          dashi-repo related currentMonster3BCharacterExecutionFrontier --root . --limit 20
+          dashi-repo related canonicalTrialectic369SchrodingerHZetaRecognitionMaxCutBoundary --root . --limit 20
+          dashi-repo discover 'Balaban RG scale transfer non-promotion Ibrahim Pareto snowball Monster 3B H-zeta recognition' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Wikimedia.IbrahimMonster3B --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -316,6 +363,24 @@ jobs:
             DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
             DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
             DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda
+      - name: Fast Agda preflight on connected TOE graph
+        run: |
+          files=(
+            DASHI/Unified/BalabanRGTOERegression.agda
+            DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
+            DASHI/Unified/SingularBasinCoarseRGTOEExact.agda
+            DASHI/Unified/SingularBasinCoarseRGTOEValidation.agda
+            DASHI/Physics/Dynamics/SingularBasinReductionExact.agda
+            DASHI/Physics/Dynamics/SingularBasinFiniteWitnessExact.agda
+            DASHI/Physics/Dynamics/BasinResolutionRobustnessExact.agda
+            DASHI/Physics/Dynamics/SingularBasinResolutionWitnessExact.agda
+            DASHI/Physics/Dynamics/YanchukStableManifoldCrossingTargetExact.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
             DASHI/Unified/Everything.agda
@@ -435,6 +500,22 @@ jobs:
             DASHI/Governance/DomainPermeabilityAuthorityTransport.agda
             DASHI/Core/AuthorityNonPromotionCore.agda
             DASHI/Promotion/AuthorityBoundaryCore.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
+            DASHI/Unified/SingularBasinCoarseRGTOEExact.agda
+            DASHI/Unified/SingularBasinCoarseRGTOEValidation.agda
+            DASHI/Physics/Dynamics/SingularBasinReductionExact.agda
+            DASHI/Physics/Dynamics/SingularBasinFiniteWitnessExact.agda
+            DASHI/Physics/Dynamics/BasinResolutionRobustnessExact.agda
+            DASHI/Physics/Dynamics/SingularBasinResolutionWitnessExact.agda
+            DASHI/Physics/Dynamics/SingularBasinValidatedNumericsArtifactExact.agda
+            DASHI/Physics/Dynamics/BasinSeparatingStableManifoldExact.agda
+            DASHI/Physics/Dynamics/StableManifoldCrossingValidatedArtifactExact.agda
+            DASHI/Physics/Dynamics/YanchukStableManifoldCrossingTargetExact.agda
             DASHI/Unified/Physics.agda
             DASHI/Unified/NavierStokesClayFrontierTOEConvergenceExact.agda
             DASHI/Unified/NavierStokesClayFrontierTOEConvergenceValidation.agda
@@ -509,6 +590,14 @@ jobs:
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
             DASHI/Unified/SensibLawGovernanceTOEExact.agda
             DASHI/Unified/SensibLawGovernanceTOEValidation.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEValidation.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
+            DASHI/Unified/SingularBasinCoarseRGTOEExact.agda
+            DASHI/Unified/SingularBasinCoarseRGTOEValidation.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
             DASHI/Unified/YMGoal1TOECompatibilityExact.agda
             DASHI/Unified/Physics.agda
             DASHI/Geo/EarthEmbeddingAcquisitionExact.agda
