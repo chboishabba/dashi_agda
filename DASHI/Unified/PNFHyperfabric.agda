@@ -15,6 +15,9 @@ import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Cognition.PNF.SetwiseGroupedFibreProjectionExact as DeltaProjection
 import DASHI.Cognition.PNF.AffectedBoundaryLocalReductionExact as LocalReduction
 import DASHI.Cognition.PNF.SentenceAnaphorSetwiseProjectionExact as Anaphor
+import DASHI.Cognition.PNF.RelationDeltaReconciliationExact as RelationDeltaExact
+import DASHI.Cognition.PNF.RelationDeltaReconciliationRegression as RelationDelta
+import DASHI.Interop.IntrospectiveProofLoopExact as Introspective
 
 pnfHyperfabricSurface : Hyperfabric.PNFHyperfabric369Surface
 pnfHyperfabricSurface =
@@ -207,3 +210,26 @@ pnfAnaphorProceduralProjectionCannotClaimSetBased :
   PNFAnaphorProceduralProjectionClaim → ⊥
 pnfAnaphorProceduralProjectionCannotClaimSetBased =
   Anaphor.perOccurrenceProceduralProjectionIsNotSetBased
+
+------------------------------------------------------------------------
+-- SensibLaw relation-delta authority routing.
+--
+-- The unified surface consumes the golden PNF reconciliation theorem. It does
+-- not become an independent candidate mutation authority.
+------------------------------------------------------------------------
+
+unifiedCandidateRelationOwnerRouting :
+  RelationDeltaExact.RelationDeltaOwnerRouting
+unifiedCandidateRelationOwnerRouting =
+  RelationDelta.singleCandidateRelationOwner
+
+
+unifiedCandidateRelationExecutionBoundary :
+  RelationDeltaExact.RelationDeltaAuthorityBoundary
+unifiedCandidateRelationExecutionBoundary =
+  RelationDelta.candidateRelationExecutionBoundary
+
+
+unifiedCandidateRelationZKPFrame : Introspective.ZKPFrame
+unifiedCandidateRelationZKPFrame =
+  RelationDelta.candidateRelationZKPFrame

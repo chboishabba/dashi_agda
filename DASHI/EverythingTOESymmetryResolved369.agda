@@ -421,6 +421,10 @@ import DASHI.Analysis.RiemannThreeTapTerminalCompletionLeanDonorExact as RHTermi
 import DASHI.Cognition.PNF.DeltaNativeParentFrontierEverything as SensibLawParentFrontier
 import DASHI.Cognition.PNF.DeltaNativeParentRuntimeBridgeExact as SensibLawRuntime
 import DASHI.Cognition.PNF.RelationDeltaReconciliationExact as SensibLawReconcile
+import DASHI.Unified.PNFHyperfabric as UnifiedPNF
+import DASHI.Cognition.PNF.RelationDeltaReconciliationExact as RelationDeltaExact
+import DASHI.Core.AuthorityNonPromotionCore as Authority
+import DASHI.Interop.IntrospectiveProofLoopExact as Introspective
 
 -- Reuse source-owned legal governance non-promotion proofs.
 import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
@@ -4484,3 +4488,34 @@ toeSensibLawGovernanceZKPFrame :
   GovernanceTOE.SensibLawGovernanceTOEZKPFrame
 toeSensibLawGovernanceZKPFrame =
   GovernanceTOE.canonicalSensibLawGovernanceTOEZKPFrame
+-- SensibLaw direct-delta reconciliation boundary.
+--
+-- The TOE aggregate consumes one golden candidate mutation owner. It does not
+-- promote runtime execution evidence into semantic or theorem authority.
+------------------------------------------------------------------------
+
+toeCandidateRelationOwnerRouting :
+  RelationDeltaExact.RelationDeltaOwnerRouting
+toeCandidateRelationOwnerRouting =
+  UnifiedPNF.unifiedCandidateRelationOwnerRouting
+
+
+toeCandidateRelationExecutionBoundary :
+  RelationDeltaExact.RelationDeltaAuthorityBoundary
+toeCandidateRelationExecutionBoundary =
+  UnifiedPNF.unifiedCandidateRelationExecutionBoundary
+
+toeCandidateRelationRuntimeAuthorityStillFalse :
+  Authority.runtimeAuthorityFlag
+    (RelationDeltaExact.executionNonPromotion
+      toeCandidateRelationExecutionBoundary)
+  ≡ false
+toeCandidateRelationRuntimeAuthorityStillFalse =
+  Authority.bundleRuntimeAuthorityIsFalse
+    (RelationDeltaExact.executionNonPromotion
+      toeCandidateRelationExecutionBoundary)
+
+
+toeCandidateRelationZKPFrame : Introspective.ZKPFrame
+toeCandidateRelationZKPFrame =
+  UnifiedPNF.unifiedCandidateRelationZKPFrame
