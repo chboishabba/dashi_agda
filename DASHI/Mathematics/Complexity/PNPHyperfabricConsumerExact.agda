@@ -651,3 +651,98 @@ module CutF3 where
   selectorValue a xs h =
     trans (sym (F3.triAdd-identityʳ a))
       (trans (cong (F3.triAdd a) (sym (zeroRow xs))) h)
+
+
+-- §138: specialize the existing factorisation spine to proof receipts.
+-- A source/version is part of the dependent cell. An active query slot
+-- is not a historical proof ID; reuse changes its publication coordinate.
+import DASHI.Core.QueryFactorisationSufficiency as Query
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
+import DASHI.Core.ConsumerFibreRepairExact as Repair
+import DASHI.Core.FactorisationSpineCrosswalkExact as Spine
+
+module ProofReceiptCell (Source Mask Var Assignment : Set)
+  (Valid : Source → Assignment → Set)
+  (Selected : Assignment → Var → Set)
+  (Member : Mask → Var → Set) where
+
+  Receipt : Source → Mask → Set
+  Receipt s m = SelectedCore.Dead Var Assignment (Valid s) Selected (Member m)
+
+  Cell : Set
+  Cell = Σ Source (λ s → Σ Mask (Receipt s))
+
+  sourceOf : Cell → Source
+  sourceOf = proj₁
+
+  maskOf : Cell → Mask
+  maskOf c = proj₁ (proj₂ c)
+
+  replay : (c : Cell) → Receipt (sourceOf c) (maskOf c)
+  replay c = proj₂ (proj₂ c)
+
+  data Question : Set where
+    supportQuery sourceQuery : Question
+
+  Answer : Question → Set
+  Answer supportQuery = Mask
+  Answer sourceQuery = Source
+
+  ask : (q : Question) → Cell → Answer q
+  ask supportQuery = maskOf
+  ask sourceQuery = sourceOf
+
+  questions : Query.InquiryQuestionFamily Cell Question
+  questions = Query.inquiryQuestionFamily Answer ask
+
+  supportFactors : Query.FactorsThrough questions maskOf supportQuery
+  supportFactors = Query.factorsThrough (λ m → m) (λ _ → refl)
+
+  supportAndSource : Cell → Mask × Source
+  supportAndSource c = maskOf c , sourceOf c
+
+  indexedSourceFactors :
+    Query.FactorsThrough questions supportAndSource sourceQuery
+  indexedSourceFactors = Query.factorsThrough proj₂ (λ _ → refl)
+
+  -- The source query need not descend through the support alone.
+  -- The canonical fibre repair requires every sufficient refinement
+  -- to distinguish an actual same-support/different-source collision.
+  sourceCollision : (a b : Cell) →
+    maskOf a ≡ maskOf b → (sourceOf a ≡ sourceOf b → ⊥) →
+    Descent.ConsumerNonDescentWitness maskOf sourceOf
+  sourceCollision a b same different =
+    Descent.consumerNonDescentWitness a b same different
+
+  sourceDoesNotDescend : (a b : Cell) →
+    maskOf a ≡ maskOf b → (sourceOf a ≡ sourceOf b → ⊥) →
+    Query.FactorsThrough questions maskOf sourceQuery → ⊥
+  sourceDoesNotDescend a b same different factor =
+    different (Descent.factorsThroughImpliesFibreConstant
+      (Spine.queryFactorsToFactorized factor) a b same)
+
+  sourceRepairSeparates : ∀ {Fine : Set} (refine : Cell → Fine)
+    (a b : Cell) → maskOf a ≡ maskOf b →
+    (sourceOf a ≡ sourceOf b → ⊥) →
+    Repair.RefinementRepairs maskOf refine sourceOf →
+    refine a ≡ refine b → ⊥
+  sourceRepairSeparates refine a b same different =
+    Repair.refinementRepairSeparatesWitness
+      (sourceCollision a b same different)
+
+  -- Retiring a query root does not remove the already retained dependent
+  -- proof term. Only an exact source/mask receipt permits original replay.
+  retainedSound : (c : Cell) (x : Assignment) →
+    Valid (sourceOf c) x → (∀ v → Member (maskOf c) v → Selected x v) → ⊥
+  retainedSound c = replay c
+
+-- A recycled slot must never be used as the immutable Id parameter of
+-- CoreGeneration. Instantiate with (slot , publication), so Member is
+-- stable for the full identity, including if its slot is later recycled.
+module PublicationIdentity (Slot Generation : Set) where
+  Id : Set
+  Id = Slot × Generation
+
+  distinctPublication : ∀ {slot g h} →
+    (g ≡ h → ⊥) → ((slot , g) ≡ (slot , h) → ⊥)
+  distinctPublication different same = different (cong proj₂ same)
