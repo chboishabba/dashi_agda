@@ -1,0 +1,129 @@
+import Main
+import SchoenfeldRH.Main
+import GRHEPPublicEP1Exact
+import GRHEPIntervalAcquisitionExact
+
+/-! DASHI same-toolchain terminal composition. Source pins:
+Alpöge/Claude, Sernau et al. compact rewrite, lsernau/grh-lean
+72fead102f663d5c7a407964a13dc0cf9d977207 (Apache-2.0);
+AndrewVSutherland/schoenfeld-rh-lean
+0e52d7b1a83fb548f6395546828a923a2e3d9627 (Apache-2.0);
+both Lean v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+External verification https://math.mit.edu/~drew/shortgrh/
+EP: Ernvall-Hytönen–Palojärvi, DOI 10.1090/MCOM/3691.
+No donor proof copied, no cross-version olean, no new axiom.
+These local compositions require kernel replay before admission.
+-/
+noncomputable section
+namespace Dashi.GRHEPAlpogeUnconditionalExact
+open Zeta23 Zeta23.ThmE
+open Dashi.GRHEPPublicEP1Exact Dashi.GRHEPUniformProgressionExact
+open Dashi.GRHDirichletWeightedPrimeExact Dashi.GRHAllCharacterSharpBudgetExact
+open MeasureTheory intervalIntegral
+
+-- Literally the same Mathlib Dirichlet L-function and strip.
+theorem actual_zero_line (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d)
+    (ρ : ℂ) (h : IsNontrivialZeroL η ρ) : ρ.re = 1/2 := by
+  exact _root_.LFunction_eq_zero_re d η ρ h.2.1 h.2.2 h.1
+
+theorem actual_level_zero_line (q : ℕ) :
+    ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2 := by
+  intro d inst η hd hp ρ hρ
+  exact actual_zero_line d η ρ hρ
+
+theorem actual_principal_source : PrincipalSource := by
+  intro t ht
+  have H := SchoenfeldRH.schoenfeldBoundStrict_of_riemannHypothesis
+    _root_.riemannHypothesis t ht
+  convert H using 1 <;> ring
+
+theorem unconditional_ep1 {q : ℕ} [NeZero q] (hq : 3≤q)
+    (a : ℤ) (ha : IsUnit (a:ZMod q)) {x : ℝ} (hx : (q:ℝ)≤x) :
+    |publicCountIntReal q a x-classicalLi x/(q.totient:ℝ)|<ep1Target q x :=
+  actual_real_ep1_integer_residue actual_principal_source hq a ha
+    (actual_level_zero_line q) hx
+
+theorem unconditional_ep3 {q : ℕ} [NeZero q] (hq : 3≤q)
+    (a : ZMod q) (ha : IsUnit a) {x : ℝ} (hx : 2≤x) :
+    |psiReal a x-x/(q.totient:ℝ)|<ep3PublishedMain q x+epR1 q :=
+  actual_real_ep3_original actual_principal_source hq a ha
+    (actual_level_zero_line q) hx
+
+theorem unconditional_least_prime_margin {q : ℕ} [NeZero q] (hq : 3≤q)
+    (a : ZMod q) (ha : IsUnit a) {x : ℕ} (hx : 2≤x)
+    (hmargin : epError q x+(properSupport a x).card*Real.log x<
+      (x:ℝ)/(q.totient:ℝ)) :
+    ∃ p : ℕ, p≤x ∧ p.Prime ∧ a=(p:ZMod q) :=
+  actual_prime_exists_of_ep_margin actual_principal_source hq a ha
+    (actual_level_zero_line q) hx hmargin
+
+-- Reuse the original integer-endpoint receiver, not a new count.
+theorem actual_interval_source :
+    Dashi.GRHEPIntervalAcquisitionExact.EPSource classicalLi := by
+  intro q a x hq hx ha
+  letI : NeZero q := ⟨by omega⟩
+  have hu : IsUnit (a:ZMod q) := (ZMod.isUnit_iff_coprime a q).2 ha
+  have H := actual_real_ep1 actual_principal_source hq a hu
+    (actual_level_zero_line q) (show (q:ℝ)≤x by exact_mod_cast hx)
+  unfold publicCountReal at H
+  rw [Nat.floor_natCast] at H
+  change _ < Dashi.GRHEPIntervalAcquisitionExact.epError q x
+  exact H
+
+theorem actual_li_increment :
+    Dashi.GRHEPIntervalAcquisitionExact.LiIncrement classicalLi := by
+  intro lo hi hlo hhi
+  have hcont : ContinuousOn (fun t : ℝ => 1/Real.log t) (Set.Icc 2 hi) := by
+    apply continuousOn_const.div
+    · exact Real.continuousOn_log.mono (fun t ht => by
+        have H := ht.1
+        simp; linarith)
+    · intro t ht
+      exact (Real.log_pos (by linarith [ht.1])).ne'
+  have ha : IntervalIntegrable (fun t : ℝ => 1/Real.log t) volume 2 lo := by
+    apply ContinuousOn.intervalIntegrable
+    rw [Set.uIcc_of_le (by linarith : (2:ℝ)≤lo)]
+    exact hcont.mono (fun t ht => ⟨ht.1,ht.2.trans hhi⟩)
+  have hb : IntervalIntegrable (fun t : ℝ => 1/Real.log t) volume lo hi := by
+    apply ContinuousOn.intervalIntegrable
+    rw [Set.uIcc_of_le hhi]
+    exact hcont.mono (fun t ht => ⟨by linarith [ht.1],ht.2⟩)
+  have H := intervalIntegral.integral_add_adjacent_intervals ha hb
+  unfold classicalLi
+  linarith
+
+theorem unconditional_interval_count {q a lo hi k : ℕ}
+    (hq : 3≤q) (hlo : q≤lo) (hhi : lo≤hi) (ha : a.Coprime q)
+    {main elo ehi : ℝ}
+    (hm : main ≤ classicalLi hi/(q.totient:ℝ)-classicalLi lo/(q.totient:ℝ))
+    (hel : Dashi.GRHEPIntervalAcquisitionExact.epError q lo ≤ elo)
+    (heh : Dashi.GRHEPIntervalAcquisitionExact.epError q hi ≤ ehi)
+    (hk : (k:ℝ)-1 ≤ main-elo-ehi) :
+    k ≤ publicCount q a hi-publicCount q a lo :=
+  Dashi.GRHEPIntervalAcquisitionExact.integer_lower
+    (Dashi.GRHEPIntervalAcquisitionExact.endpoint_lower hq hlo hhi ha
+      actual_interval_source hm hel heh) hk
+
+theorem unconditional_interval_witness {q a lo hi : ℕ}
+    (hq : 3≤q) (hlo : q≤lo) (hhi : lo≤hi) (ha : a.Coprime q)
+    {main elo ehi : ℝ}
+    (hm : main ≤ classicalLi hi/(q.totient:ℝ)-classicalLi lo/(q.totient:ℝ))
+    (hel : Dashi.GRHEPIntervalAcquisitionExact.epError q lo ≤ elo)
+    (heh : Dashi.GRHEPIntervalAcquisitionExact.epError q hi ≤ ehi)
+    (hmargin : 0≤main-elo-ehi) :
+    ∃ p : ℕ, lo<p ∧ p≤hi ∧ p.Prime ∧ p%q=a%q :=
+  Dashi.GRHEPIntervalAcquisitionExact.ep_scheduled_witness hq hlo hhi ha
+    actual_interval_source hm hel heh hmargin
+
+#print axioms actual_zero_line
+#print axioms actual_principal_source
+#print axioms unconditional_ep1
+#print axioms unconditional_ep3
+#print axioms unconditional_least_prime_margin
+#print axioms actual_interval_source
+#print axioms actual_li_increment
+#print axioms unconditional_interval_count
+#print axioms unconditional_interval_witness
+
+end Dashi.GRHEPAlpogeUnconditionalExact
