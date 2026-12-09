@@ -947,3 +947,37 @@ finite positive energy and coherent cross-term algebra. No automatic
 geometry/frame/phase registration, physical calibration or full
 coupled diffuse/specular solve. Source-written proofs, not kernel
 accepted. See native roadmap for exact finite model executions.
+
+
+## Persistent oriented source forest and common observation
+
+Native 17287b9b adds the complete many-surface row forest with stable
+nodes, same-scene local field meets, strict combined row upper mass
+after reflectance, and explicit source partitions. Individual planar
+mass <=1 does NOT imply a unit scene bound; overlapping angular
+supports require a combined certificate. OrientedSceneForest in
+RTXRegionalTransferExact provides finite product/sum, same-witness
+row meet, combined mass upper and exact endpoint replacement seams.
+The real norm/continuum/visibility correspondence is not proved by
+these numerator-level enclosures.
+
+Native 6dcdf698, 60aa3e64, b7243edc, 82b19850 integrate bounded fair
+row sweeps, normalized exact hitscan, shared calibrated energy
+regrid and the original mixed observer. 2f53b193 and de6d691b add
+generation-safe material cuts and selective opaque blocker revision
+reopening; the field prior is reset rather than transported by a
+signed difference radius. Pending dirty terms cannot admit stale
+totals. Existing RetainedActiveSourceCut.retainBest/reuseTerm and
+DeferredSurfaceRows.inheritCover are the algebraic owners; actual
+geometry dirtiness completeness and native implementation acceptance
+remain distinct. Exact finite revision reference c0dd0df4 reports
+207106 field inclusions over 5000 operations, 200 emission and
+200 visibility-matrix revisions; exact rational reference, not native
+or analytic qualification.
+
+Remaining: combined first-hit mass/weighted contraction, scalable
+interaction incidence and observer-directed scheduling, general scene
+visibility and geometric path/frame closure, rough/angular scattering,
+coupled coherent/diffuse transport, measured radiometry, native and
+Agda kernel acceptance, resident Vulkan. See native roadmap for caps
+and exact execution evidence. No CI or GPU execution.
