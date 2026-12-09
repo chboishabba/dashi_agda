@@ -1492,6 +1492,14 @@ toeMedicarePublicReportExactTraceNotGrounded :
   AgentIncident.exactMedicareTraceGrounded AgentIncident.medicarePublicReportProposal ≡ false
 toeMedicarePublicReportExactTraceNotGrounded =
   AgentIncident.medicarePublicReportExactTraceNotGrounded
+toeYMA1CompletionDoesNotSelfPromote :
+  Proof.promotable
+    (YMA1Frontier.rowACompletion
+      YMA1Frontier.canonicalYMA1SourceFrontierReceipt)
+  ≡ false
+toeYMA1CompletionDoesNotSelfPromote =
+  YMA1Frontier.rowACompletionDoesNotSelfPromote
+
 ------------------------------------------------------------------------
 -- Braided transfer / narrative calibration TOE normalization.
 --

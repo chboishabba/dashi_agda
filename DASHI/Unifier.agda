@@ -1738,6 +1738,21 @@ toeMedicarePublicReportExactTraceNotGrounded =
 -- This aggregate adds no new Kimmerer, Two-Eyed Seeing, or topology claim.
 ------------------------------------------------------------------------
 
+unifierYMA1CompletionDoesNotSelfPromote :
+  Proof.promotable
+    (YMA1Frontier.rowACompletion
+      YMA1Frontier.canonicalYMA1SourceFrontierReceipt)
+  ≡ false
+unifierYMA1CompletionDoesNotSelfPromote =
+  YMA1Frontier.rowACompletionDoesNotSelfPromote
+
+------------------------------------------------------------------------
+-- Braided transfer / narrative calibration TOE normalization.
+--
+-- Reuse the canonical reasoning owners.
+-- This aggregate adds no new Kimmerer, Two-Eyed Seeing, or topology claim.
+------------------------------------------------------------------------
+
 toeBraidedTransferZKPFrame :
   BraidedTransferTOE.BraidTransferZKPFrame
 toeBraidedTransferZKPFrame =
