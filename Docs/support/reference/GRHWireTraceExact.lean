@@ -1,0 +1,364 @@
+import GRHJournalEuclideanExact
+import PrimeCert.Pocklington
+import Mathlib.FieldTheory.Finite.Basic
+
+/-! Johl Brown / DASHI. Original DPR1/DPJ1 byte-specific proof receiver.
+Classical Pocklington and Fermat/prime-field strong rejection. Uses
+Kenny Lau and Bhavik Mehta's PrimeCert.Pocklington (Apache-2.0),
+in particular the actual per-factor-witness pocklington_test and
+kernel-reducible modular exponentiation. No primality oracle, GRH,
+native_decide or trusted serialized count. Source candidate.
+The literal decoder and proof relation are distinct from a proved
+refinement of the external Rust/C decoder or filesystem durability. -/
+namespace Dashi.GRHWireTraceExact
+open Dashi.GRHJournalEuclideanExact Dashi.GRHDirichletWeightedPrimeExact
+
+structure Scope where
+  q : Nat
+  a : Nat
+  lo : Nat
+  hi : Nat
+  deriving DecidableEq, Repr
+
+structure Factor where
+  child : Nat
+  exponent : Nat
+  witness : Nat
+  deriving DecidableEq, Repr
+
+structure Node where
+  value : Nat
+  factors : List Factor
+  deriving DecidableEq, Repr
+
+structure Decision where
+  kind : Nat
+  candidate : Nat
+  payload : Nat
+  deriving DecidableEq, Repr
+
+structure Snapshot where
+  scope : Scope
+  nodes : List Node
+  decisions : List Decision
+  deriving DecidableEq, Repr
+
+structure Cell where
+  graph : List Node
+  decision : Decision
+  deriving DecidableEq, Repr
+
+abbrev Bytes := List Nat
+abbrev Parser (α : Type) := Bytes → Option (α × Bytes)
+
+def takeExact (n : Nat) : Parser Bytes := fun xs =>
+  if n ≤ xs.length then some (xs.take n, xs.drop n) else none
+
+def be (xs : Bytes) : Nat := xs.foldl (fun a b => 256*a+b) 0
+
+def u32 : Parser Nat := fun xs => do
+  let (v,rest) ← takeExact 4 xs
+  return (be v,rest)
+
+def natural : Parser Nat := fun xs => do
+  let (n,rest) ← u32 xs
+  if n>512 then none else do
+    let (v,tail) ← takeExact n rest
+    if v.head?=some 0 then none else return (be v,tail)
+
+def many {α : Type} (p : Parser α) : Nat → Parser (List α)
+  | 0 => fun xs => some ([],xs)
+  | n+1 => fun xs => do
+    let (a,rest) ← p xs
+    let (as,tail) ← many p n rest
+    return (a::as,tail)
+
+def boundedList {α : Type} (cap : Nat) (p : Parser α) : Parser (List α) := fun xs => do
+  let (n,rest) ← u32 xs
+  if n>cap then none else many p n rest
+
+def scopeParser : Parser Scope := fun xs => do
+  let (q,xs) ← natural xs
+  let (a,xs) ← natural xs
+  let (l,xs) ← natural xs
+  let (h,xs) ← natural xs
+  return (⟨q,a,l,h⟩,xs)
+
+def factorParser : Parser Factor := fun xs => do
+  let (c,xs) ← u32 xs
+  let (e,xs) ← u32 xs
+  let (w,xs) ← u32 xs
+  return (⟨c,e,w⟩,xs)
+
+def nodeParser : Parser Node := fun xs => do
+  let (n,xs) ← natural xs
+  let (fs,xs) ← boundedList 64 factorParser xs
+  return (⟨n,fs⟩,xs)
+
+def decisionParser : Parser Decision := fun xs => do
+  let (k,xs) ← u32 xs
+  let (n,xs) ← natural xs
+  let (v,xs) ← (if k=1 then u32 else if k=2 ∨ k=3 then natural else fun _ => none) xs
+  return (⟨k,n,v⟩,xs)
+
+def decodeSnapshot (expected : Scope) (xs : Bytes) : Option Snapshot := do
+  if xs.length>4194304 then none else do
+    let (magic,xs) ← takeExact 4 xs
+    if magic≠[68,80,82,49] then none else do
+      let (sc,xs) ← scopeParser xs
+      if sc≠expected then none else do
+        let (g,xs) ← boundedList 512 nodeParser xs
+        let (ds,xs) ← boundedList 8192 decisionParser xs
+        if xs.isEmpty then some ⟨sc,g,ds⟩ else none
+
+def frameParser : Parser Bytes := fun xs => do
+  let (n,xs) ← u32 xs
+  if n=0 ∨ n>4194304 then none else takeExact n xs
+
+-- The expected one-candidate scope is derived from the original
+-- Euclidean progression, never from a saved cursor or count.
+def journalTail (sc : Scope) : Nat → Nat → Bytes → Option (List Cell)
+  | 0,_,xs => if xs.isEmpty then some [] else none
+  | fuel+1,next,xs =>
+    if xs.isEmpty then some [] else if next>sc.hi then none else do
+      let (raw,rest) ← frameParser xs
+      let snap ← decodeSnapshot ⟨sc.q,sc.a,next-1,next⟩ raw
+      match snap.decisions with
+      | [d] =>
+        if d.candidate≠next then none else do
+          let tail ← journalTail sc fuel (next+sc.q) rest
+          return ⟨snap.nodes,d⟩::tail
+      | _ => none
+
+def decodeJournal (sc : Scope) (xs : Bytes) : Option (List Cell) := do
+  if xs.length>67108864 then none else do
+    let (magic,xs) ← takeExact 4 xs
+    if magic≠[68,80,74,49] then none else do
+      let (raw,rest) ← frameParser xs
+      let header ← decodeSnapshot sc raw
+      if header.nodes.isEmpty && header.decisions.isEmpty then
+        journalTail sc 8192 (first sc.q sc.a sc.lo) rest
+      else none
+
+-- Both formats share the literal record carrier; a DPJ1 cell keeps its
+-- own graph and its own local root indices. No graph remap is trusted.
+def decodeWire (sc : Scope) (xs : Bytes) : Option (List Cell) := do
+  if !(xs.all (fun b => b<256)) || sc.q=0 || sc.a≥sc.q || sc.lo>sc.hi then none
+  else if xs.take 4=[68,80,82,49] then do
+    let snap ← decodeSnapshot sc xs
+    return snap.decisions.map (fun d => ⟨snap.nodes,d⟩)
+  else decodeJournal sc xs
+
+structure Claim where
+  p : Nat
+  e : Nat
+  a : Nat
+  deriving DecidableEq, Repr
+
+def resolveFactors (prev : List Node) : List Factor → Option (List Claim)
+  | [] => some []
+  | f::fs => do
+    let child ← prev[f.child]?
+    let tail ← resolveFactors prev fs
+    return ⟨child.value,f.exponent,f.witness⟩::tail
+
+def factorProduct : List Claim → Nat
+  | [] => 1
+  | f::fs => f.p^f.e * factorProduct fs
+
+-- Original wire uses one witness PER factor, not necessarily a common
+-- primitive root. PrimeCert's per-factor test is the correct donor.
+def FactorProof (n : Nat) (f : Claim) : Prop :=
+  f.p.Prime ∧ 0<f.e ∧ 2≤f.a ∧ f.a<n ∧
+  (powModTR f.a (n-1) n).beq 1 = true ∧
+  ((predModKR (powModTR f.a ((n-1)/f.p) n) n).gcd n).beq 1 = true
+
+def FactorsProof (n : Nat) : List Claim → Prop
+  | [] => True
+  | f::fs => FactorProof n f ∧ FactorsProof n fs
+
+theorem factorProduct_ne_zero {n : Nat} {fs : List Claim}
+    (h : FactorsProof n fs) : factorProduct fs≠0 := by
+  induction fs with
+  | nil => simp [factorProduct]
+  | cons f fs ih =>
+    exact mul_ne_zero (pow_ne_zero _ h.1.1.ne_zero) (ih h.2)
+
+theorem factorPrimitive {n : Nat} (hn : 2≤n) {f : Claim}
+    (h : FactorProof n f) :
+    ∃ a : Nat, a^(n-1) ≡ 1 [MOD n] ∧
+      Nat.gcd (a^((n-1)/f.p)-1) n=1 := by
+  obtain ⟨hp,he,ha,han,hfer,hg⟩ := h
+  refine ⟨f.a,?_,?_⟩
+  · have H := powMod_eq_of_powModTR _ _ _ _ hfer
+    change f.a^(n-1)%n=1%n
+    rw [Nat.mod_eq_of_lt (show 1<n by omega)]
+    exact H
+  · have H : PocklingtonPred n f.a f.p :=
+      PocklingtonPred.base hp (by simpa only [Nat.pred_eq_sub_one,Nat.div_eq_div] using hg)
+        (by simp [Nat.blt_eq]; omega)
+    exact H f.p (Nat.mem_primeFactors.mpr ⟨hp,dvd_rfl,hp.ne_zero⟩)
+
+theorem factorProduct_primitive {n : Nat} (hn : 2≤n) {fs : List Claim}
+    (h : FactorsProof n fs) :
+    ∀ p ∈ (factorProduct fs).primeFactors, ∃ a : Nat,
+      a^(n-1) ≡ 1 [MOD n] ∧ Nat.gcd (a^((n-1)/p)-1) n=1 := by
+  induction fs with
+  | nil => simp [factorProduct]
+  | cons f fs ih =>
+    intro p hp
+    change p ∈ (f.p^f.e * factorProduct fs).primeFactors at hp
+    rw [Nat.primeFactors_mul (pow_ne_zero _ h.1.1.ne_zero) (factorProduct_ne_zero h.2),
+      Nat.primeFactors_prime_pow h.1.2.1.ne' h.1.1,Finset.mem_union,Finset.mem_singleton] at hp
+    rcases hp with rfl | hp
+    · exact factorPrimitive hn h.1
+    · exact ih h.2 p hp
+
+-- Same final argument as PrimeCert.pocklington_certify (Lau/Mehta),
+-- but consumes the donor's general per-factor witness hypothesis.
+theorem multiPocklington (n : Nat) (fs : List Claim) (hn : 2≤n)
+    (hd : factorProduct fs ∣ n-1) (hF : n<factorProduct fs^2)
+    (hf : FactorsProof n fs) : n.Prime := by
+  by_contra hnp
+  have H := pocklington_test n (factorProduct fs) (by omega) hd
+    (factorProduct_primitive hn hf) n.minFac (n.minFac_prime (by omega)) n.minFac_dvd
+  have hp : 2≤n.minFac := (n.minFac_prime (by omega)).two_le
+  rw [Nat.ModEq.comm,Nat.modEq_iff_dvd' (by omega : 1≤n.minFac)] at H
+  have hle := Nat.le_of_dvd (by omega : 0<n.minFac-1) H
+  have hlt : factorProduct fs<n.minFac := by omega
+  exact lt_asymm hF (((Nat.pow_lt_pow_iff_left (by decide : 2≠0)).mpr hlt).trans_le
+    (Nat.minFac_sq_le_self (by omega) hnp))
+
+-- The first two-adic power equal to one either starts at one or has
+-- a preceding root -1. This holds over the actual prime field.
+theorem squareChain {K : Type*} [Field K] (x : K) (s : Nat)
+    (h : x^(2^s : Nat)=1) :
+    x=1 ∨ ∃ j<s, x^(2^j : Nat) = -1 := by
+  induction s with
+  | zero => left; simpa using h
+  | succ s ih =>
+    have H : x^(2^s : Nat)*x^(2^s : Nat)=1 := by
+      simpa only [pow_succ (2:Nat),pow_mul,pow_two] using h
+    rcases mul_self_eq_one_iff.mp H with H | H
+    · rcases ih H with H | ⟨j,hj,H⟩
+      · exact Or.inl H
+      · exact Or.inr ⟨j,by omega,H⟩
+    · exact Or.inr ⟨s,by omega,H⟩
+
+theorem strongReject (n a d s : Nat) (hn : 3≤n) (ha : 1<a) (han : a<n)
+    (hdecomp : n-1=d*2^s)
+    (h0 : (powModTR a d n).beq 1=false)
+    (hneg : ∀ j<s, (powModTR a (d*2^j) n).beq (n-1)=false) :
+    ¬ n.Prime := by
+  intro hp
+  letI : Fact n.Prime := ⟨hp⟩
+  have haz : (a:ZMod n)≠0 := by
+    intro hz
+    have H := (ZMod.natCast_eq_zero_iff a n).mp hz
+    exact (not_le_of_gt han) (Nat.le_of_dvd (by omega) H)
+  have hf := ZMod.pow_card_sub_one_eq_one haz
+  rw [hdecomp,pow_mul] at hf
+  rcases squareChain ((a:ZMod n)^d) s hf with H | ⟨j,hj,H⟩
+  · have H' : ((a^d : Nat):ZMod n)=(1:Nat) := by simpa only [Nat.cast_pow,Nat.cast_one] using H
+    have Hr := (ZMod.natCast_eq_natCast_iff' _ _ _).mp H'
+    rw [Nat.mod_eq_of_lt (show 1<n by omega)] at Hr
+    exact powMod_ne_of_powModTR _ _ _ _ h0 Hr
+  · have hminus : ((n-1:Nat):ZMod n) = -1 := by
+      apply eq_neg_of_add_eq_zero_left
+      rw [← Nat.cast_one,← Nat.cast_add,show n-1+1=n by omega,ZMod.natCast_self]
+    have H' : ((a^(d*2^j):Nat):ZMod n)=((n-1:Nat):ZMod n) := by
+      rw [Nat.cast_pow,pow_mul,hminus]
+      exact H
+    have Hr := (ZMod.natCast_eq_natCast_iff' _ _ _).mp H'
+    rw [Nat.mod_eq_of_lt (show n-1<n by omega)] at Hr
+    exact powMod_ne_of_powModTR _ _ _ _ (hneg j hj) Hr
+
+-- A node is proved from precisely its resolved wire factor labels;
+-- previous graph proof may be reused across records, never across an
+-- unrelated root index. GraphProof checks every node, even unused ones.
+def NodeProof (prev : List Node) (v : Node) : Prop :=
+  (v.value=2 ∧ v.factors=[]) ∨
+    ∃ fs, resolveFactors prev v.factors=some fs ∧ 2≤v.value ∧
+      factorProduct fs ∣ v.value-1 ∧ v.value<factorProduct fs^2 ∧ FactorsProof v.value fs
+
+theorem nodePrime {prev : List Node} {v : Node} (h : NodeProof prev v) : v.value.Prime := by
+  rcases h with ⟨h,_⟩ | ⟨fs,_,hn,hd,hF,hf⟩
+  · rw [h]; exact Nat.prime_two
+  · exact multiPocklington v.value fs hn hd hF hf
+
+inductive GraphProof : List Node → List Node → Prop
+  | nil (prev : List Node) : GraphProof prev []
+  | cons {prev : List Node} {v : Node} {vs : List Node} :
+    NodeProof prev v → GraphProof (prev++[v]) vs → GraphProof prev (v::vs)
+
+theorem graphPrime {prev vs : List Node} (h : GraphProof prev vs) :
+    ∀ v ∈ vs, v.value.Prime := by
+  induction h with
+  | nil => simp
+  | cons hv ht ih =>
+    intro v hm
+    rcases List.mem_cons.mp hm with rfl | hm
+    · exact nodePrime hv
+    · exact ih v hm
+
+def bit (c : Cell) : Bool := c.decision.kind==1
+def bits (cs : List Cell) : List Bool := cs.map bit
+
+def CellProof (c : Cell) : Prop :=
+  GraphProof [] c.graph ∧
+    ((c.decision.kind=1 ∧ ∃ v, c.graph[c.decision.payload]?=some v ∧ v.value=c.decision.candidate) ∨
+    (c.decision.kind=2 ∧ 2≤c.decision.payload ∧ c.decision.payload<c.decision.candidate ∧
+      c.decision.payload ∣ c.decision.candidate) ∨
+    (c.decision.kind=3 ∧ ∃ d s, 3≤c.decision.candidate ∧ 1<c.decision.payload ∧
+      c.decision.payload<c.decision.candidate ∧ c.decision.candidate-1=d*2^s ∧
+      (powModTR c.decision.payload d c.decision.candidate).beq 1=false ∧
+      ∀ j<s, (powModTR c.decision.payload (d*2^j) c.decision.candidate).beq
+        (c.decision.candidate-1)=false))
+
+theorem cellSound {c : Cell} (h : CellProof c) :
+    bit c=true ↔ c.decision.candidate.Prime := by
+  obtain ⟨hg,h⟩ := h
+  rcases h with ⟨hk,v,hr,hv⟩ | ⟨hk,hd,hlt,hdvd⟩ | ⟨hk,d,s,hn,ha,han,hdecomp,h0,hneg⟩
+  · have hp := graphPrime hg v (List.mem_of_getElem? hr)
+    simp [bit,hk,← hv,hp]
+  · have hp := Nat.not_prime_of_dvd_of_lt hdvd hd hlt
+    simp [bit,hk,hp]
+  · have hp := strongReject _ _ d s hn ha han hdecomp h0 hneg
+    simp [bit,hk,hp]
+
+-- Proof construction follows the same original first and next addresses,
+-- not a list of caller-supplied primality Booleans.
+inductive WireTrace (sc : Scope) : List Cell → Nat → Prop
+  | empty : WireTrace sc [] sc.lo
+  | first (c : Cell) : c.decision.candidate=first sc.q sc.a sc.lo →
+    CellProof c → WireTrace sc [c] c.decision.candidate
+  | step {cs : List Cell} {cur : Nat} (c : Cell) : cs≠[] →
+    WireTrace sc cs cur → c.decision.candidate=cur+sc.q →
+    CellProof c → WireTrace sc (cs++[c]) c.decision.candidate
+
+theorem wireTrace_frame {sc : Scope} {cs : List Cell} {cur : Nat}
+    (h : WireTrace sc cs cur) : FrameTrace sc.q sc.a sc.lo (bits cs) cur := by
+  induction h with
+  | empty => exact FrameTrace.empty
+  | first c he hc =>
+    have hp := cellSound hc
+    rw [he] at hp ⊢
+    exact FrameTrace.first (bit c) hp
+  | step c hn ht he hc ih =>
+    have hp := cellSound hc
+    rw [he] at hp ⊢
+    have hb : bits _ ≠ [] := by simpa [bits] using hn
+    simpa only [bits,List.map_append,List.map_cons,List.map_nil] using
+      (FrameTrace.step (bit c) hb ih hp)
+
+-- A concrete receiver emits this statement on literal original bytes,
+-- proving the decoder equality and all actual wire evidence separately.
+-- This does not yet prove general Rust/C implementation refinement.
+theorem byte_exhausted_count (sc : Scope) (raw : Bytes) (cs : List Cell) (cur : Nat)
+    (hd : decodeWire sc raw=some cs) (hq : 0<sc.q) (ht : WireTrace sc cs cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits cs)) :
+    decodeWire sc raw=some cs ∧
+      publicCount sc.q sc.a sc.hi-publicCount sc.q sc.a sc.lo=hits (bits cs) :=
+  ⟨hd,frameTrace_exhausted hq (wireTrace_frame ht) hc he⟩
+
+end Dashi.GRHWireTraceExact
