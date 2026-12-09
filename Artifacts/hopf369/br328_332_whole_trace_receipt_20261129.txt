@@ -1,0 +1,34 @@
+# BR328–332 acceptance receipt — 2026-11-29
+
+Local root: /mnt/data/hopf_work. Each command: OPENBLAS_NUM_THREADS=1 timeout 45s python check_hopf369_brNNN_*.py [--n N]. All **18** final invocations exited zero: BR328 1; BR329 manufactured n4,5,7,9 4; BR330 exact n3–9 7; BR331 manufactured n4,5,7,8,9 5; BR332 symbolic all-n 1. Original BR329 n7/n9 are REGISTERED BUT UNRUN. No Agda/Lean, GitHub CI, mmgroup or full regression replay.
+
+Exact locally executed git blobs, checked against remote branch:
+- BR328 scripts/check_hopf369_br328_moving_worldtube_exact.py 93bc1dbd46a746bc0547583f35a5856374d79e2f
+- BR329 scripts/check_hopf369_br329_full_face_packet.py 8c2d5f702516e1eba8acd1ab916171f316ddeb4b
+- BR330 scripts/check_hopf369_br330_parity_trace.py 1708bcf9a0b8fa843ff514412e696b00be76f199
+- BR331 scripts/check_hopf369_br331_full_trace_bidirectional.py 1c5a41b7592a9c56d0a9779610851312b0fe764d
+- BR332 scripts/check_hopf369_br332_universal_parity_proof.py 465d87b8c322578e7e2b3bfe603eac1fa00e2a4a
+
+BR328 exact nonzero-shift SPD ADM 4x4 metric with off-diagonal spatial h: source 16-coordinate den*g^-1*T, ten symmetric covariant T degrees, four-component moving conormal (-v,nx,ny,nz). The actual signed flux is xi_mu A^mu_nu = outward spatial flux - v U_nu; wrong sign and dropped moving correction both rejected. Spacelike xi squared at exact rational sample = 16142622035723/32003134458372>0. Actual source formulas reused from BR283; independent **symbolic test metric**, not original physical moving-wall Einstein solution.
+
+BR329 manufactured fully non-diagonal spatial h, nonzero shift beta, positive lapse, 4x4 covariant stress reconstructed from rho,j,S; six oriented faces each carry all four covector source components, moving speed and normalized spacelike conormal. Original BR283 actual data execution separately registered/unrun.
+n4: max full 16-source inverse discrepancy 6.661338147750939e-16, metric symmetry 4.163336342344337e-17, rho min 1.28, moving vs stationary flux max .10757654547143429, wrong-sign flux max .21515309094286855, xi^2 min .8886367218624409.
+n5: max inverse 8.881784197001252e-16, rho min1.28, moving .10804183732705769, wrong sign .21608367465411538, xi² min .8795449535654158.
+n7: max inverse 6.661338147750939e-16, symmetry 5.551115123125783e-17; moving .10804183732705769, wrong sign .21608367465411538.
+n9: max inverse 8.881784197001252e-16, symmetry 5.551115123125783e-17; same moving/sign diagnostics. All 6 face momentum components are nontrivial; no scalar-only source promotion.
+
+BR330 exact SBP one-dimensional left kernel l=(-1,2,-2,...,(-1)^n), dx=3/(n-1), weighted transverse sum L=h^T l equals dx when n odd, 0 when n even. Dual positive sum h^T(l²)=dx(4n-7). Opposite oriented face trace of H_axis has amplitude +/-L² for ordinary and +/-L2² for dual, before normalizing harmonic columns. Exact ranks ordinary n3=3,n4=0,n5=3,n6=0,n7=3,n8=0,n9=3; dual rank3 on all seven grids. Signed rational triple (2/7,-3/11,5/13) exactly reconstructed each run. No original physical detector asserted.
+
+BR331 fully independent six-face finite numerical comparison with BR321 manufactured curl magnetic source and explicit signed harmonic z=(+.08,-.05,+.03), simultaneously retaining six 4-component stress source face fluxes from BR329. Rdual is 6x3 rank3 all n, Rordinary is rank0 even and rank3 odd. Exact signed harmonic recovery:
+n4: [.08,-.05,.03] max error ~1.74e-17, curl-background dual trace 4.34e-19; all 6 stress face packets (6,4).
+n5: [.08,-.05,.03] max reconstruction 3.47e-18, curl background .0004655499359421113, full-source closure residual if background erased .0004655499359421146.
+n7: max reconstruction 6.94e-18, curl background 2.9733587270840066e-05, wrong full six-row closure 2.973358727084187e-05.
+n8: max reconstruction 1.735e-18, curl background 2.45e-18, ordinary rank0.
+n9: max reconstruction 6.94e-18, curl background 2.0856787564860955e-06, wrong full six-row closure 2.0856787564813364e-06.
+Crucial subtlety: ignoring curl-background can still recover the **same three harmonic coefficients** by least squares even though the six face measurements fail. The negative control uses full six-face residual, not a coefficient-only comparison. Wrong orientation also explicitly refused. Full stress momentum on faces max>5 on all grids, independent of magnetic trace data.
+
+BR332 symbolic general n>=3 conditional tensor SBP formula: left-null Euclidean squared norm 4n-6, dual transverse integral dx(4n-7), normalized face gain g(n)=9(4n-7)^2/[2 sqrt(n)(n-1)^2(2n-3)]>0, exact six-face Gram R^T R=2 g(n)^2 I3 and exact rank3 inverse; oriented six-face residual of a corrupted face strictly nonzero. Ordinary flux loses all three modes for even n. SymPy confirms analytic expression and 13 exact finite witnesses n3–15. This is an algebraic proof pattern with assumed SBP tensor complex, not a kernel-accepted uniform Agda theorem or proof for a physical continuum surface.
+
+Initial development failures preserved in process: BR328 wrong Q transpose, BR329 NumPy 2D solve/vector broadcast, BR330 wrong sign for endpoint null vector, BR331 incorrect initial claim that omitting curl baseline changes harmonic coefficient (the correct full six-face residual detects it), BR332 removed inert positivity assertion. Each corrected **before** the 18 final PASS invocations and exact-blob comparison.
+
+Remaining real P0 source demand: an actual physical stress/induction trace-to-harmonic intertwiner, authenticated dual face measurement/curl remainder and correct physical boundary topology, external reservoir action and momentum conservation, causal radiative Einstein–RMHD exterior, sourced subsidiary stability. BR241 is synthetic. No theorem acceptance, no physical completion percentage.

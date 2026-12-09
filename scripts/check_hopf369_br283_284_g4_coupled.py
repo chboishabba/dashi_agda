@@ -46,8 +46,8 @@ def matter(g,U):
     F[...,4:]=transport[..., :,None]*U[...,None,4:]-U[...,4:,None]*transport[...,None,:]
     return T,up,F,den,margin
 
-def run(n,steps,dt,initial_data=None,observer=None):
-    g,v,U,dx=initial(n) if initial_data is None else initial_data(n);g0=g.copy();sl=(slice(2,-2),)*3;worst=0.;margin=1.
+def run(n,steps,dt):
+    g,v,U,dx=initial(n);g0=g.copy();sl=(slice(2,-2),)*3;worst=0.;margin=1.
     def rhs(g,v,U):
         T,up,F,den,m=matter(g,U);I=np.linalg.inv(g);tr=np.einsum('...ij,...ij->...',I,T);S=src.KAP*(T-.5*g*tr[...,None,None]);a=acc(g,v,dx)-2*S/I[...,0,0,None,None]
         d=spatial(g,dx);d[...,0,:,:]=v;source=np.zeros_like(U);source[...,:4]=.5*den[...,None]*np.einsum('...ij,...kij->...k',up,d)
@@ -61,10 +61,8 @@ def run(n,steps,dt,initial_data=None,observer=None):
         return vv,a,du,m,source
     def divB(U):return sum((np.roll(U[...,4+i],-1,axis=i)-np.roll(U[...,4+i],1,axis=i))/(2*dx) for i in range(3))
     b0=divB(U); initial_gauge=np.max(abs(jets(g,v,dx)[3]));
-    if observer is not None:observer(0.,g,v,rhs(g,v,U)[1],U)
-    for step in range(steps):
+    for _ in range(steps):
         w,a,b,m,_=rhs(g,v,U);wm,am,bm,mm,source=rhs(g+dt*w/2,v+dt*a/2,U+dt*b/2);old=U.copy();g+=dt*wm;v+=dt*am;U+=dt*bm; margin=min(margin,m,mm);worst=max(worst,np.max(abs((U-old)-dt*bm)))
-        if observer is not None:observer((step+1)*dt,g,v,rhs(g,v,U)[1],U)
     _,_,_,_,m=matter(g,U);margin=min(margin,m);gauge=np.max(abs(jets(g,v,dx)[3][sl]));bd=np.max(abs((divB(U)-b0)[sl]));assert margin>0 and bd<1e-10 and worst<1e-12
     print('BR283-284',n,steps,dt,'initial gauge',initial_gauge,'final gauge',gauge,'magnetic divergence drift',bd,'update arithmetic',worst,'margin',margin,'metric change',np.max(abs(g-g0)),flush=True)
 
