@@ -1321,6 +1321,10 @@ yangMillsTOECriticalFamilyLevel =
 ------------------------------------------------------------------------
 -- Cross-domain governance facade.
 -- This facade exposes legal-governance non-promotion beside physics.
+
+------------------------------------------------------------------------
+-- Cross-domain governance facade.
+-- This exposes governance non-promotion beside physics.
 -- It does not turn governance evidence into physics or legal authority.
 ------------------------------------------------------------------------
 
@@ -1361,6 +1365,7 @@ governanceSensibLawDomainTransportReceipt =
 
 governanceSensibLawRepresentationEqualityDoesNotCreateLegalAuthority :
   Domain.representationEqualityCreatesLegalAuthority
+  Domain.DomainTransportReceipt.representationEqualityCreatesLegalAuthority
     governanceSensibLawDomainTransportReceipt
   ≡ false
 governanceSensibLawRepresentationEqualityDoesNotCreateLegalAuthority =
@@ -1368,12 +1373,14 @@ governanceSensibLawRepresentationEqualityDoesNotCreateLegalAuthority =
 
 governanceSensibLawVendorIdentityDoesNotCreateAuthority :
   Domain.vendorIdentityCreatesAuthority governanceSensibLawDomainTransportReceipt
+  Domain.DomainTransportReceipt.vendorIdentityCreatesAuthority governanceSensibLawDomainTransportReceipt
   ≡ false
 governanceSensibLawVendorIdentityDoesNotCreateAuthority =
   GovernanceTOE.governanceVendorIdentityDoesNotCreateAuthority
 
 governanceSensibLawTargetDomainNeedsOwnAuthorityWitness :
   Domain.targetDomainNeedsOwnAuthorityWitness governanceSensibLawDomainTransportReceipt
+  Domain.DomainTransportReceipt.targetDomainNeedsOwnAuthorityWitness governanceSensibLawDomainTransportReceipt
   ≡ true
 governanceSensibLawTargetDomainNeedsOwnAuthorityWitness =
   GovernanceTOE.governanceTargetDomainNeedsOwnAuthorityWitness

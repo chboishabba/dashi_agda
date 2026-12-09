@@ -435,6 +435,12 @@ import DASHI.Promotion.AuthorityBoundaryCore as AuthorityBoundary
 import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as LegalRuntime
 import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
 
+import DASHI.Unified.SensibLawGovernanceTOEExact as GovernanceTOE
+import DASHI.Core.AuthorityNonPromotionCore as Authority
+import DASHI.Promotion.AuthorityBoundaryCore as AuthorityBoundary
+import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as LegalRuntime
+import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
+
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Bool using (false)
 import Data.Empty
@@ -4353,3 +4359,67 @@ toePNFAnaphorRecursiveSelfUpdateImpossible :
   PNFHyperfabric.PNFAnaphorRecursiveSelfUpdate → ⊥
 toePNFAnaphorRecursiveSelfUpdateImpossible =
   PNFHyperfabric.pnfAnaphorRecursiveSelfUpdateImpossible
+
+------------------------------------------------------------------------
+-- SensibLaw / legal governance TOE normalization.
+-- The imported governance owner remains the theorem authority.
+------------------------------------------------------------------------
+
+toeSensibLawGovernanceSemanticBoundary :
+  Authority.AuthorityNonPromotionBundle
+toeSensibLawGovernanceSemanticBoundary =
+  GovernanceTOE.governanceSemanticAuthorityBoundary
+
+toeSensibLawSemanticTruthAuthorityStillClosed :
+  Authority.truthAuthorityFlag toeSensibLawGovernanceSemanticBoundary ≡ false
+toeSensibLawSemanticTruthAuthorityStillClosed =
+  GovernanceTOE.governanceSemanticTruthAuthorityStillClosed
+
+toeSensibLawSemanticLegalAuthorityStillClosed :
+  Authority.legalAuthorityFlag toeSensibLawGovernanceSemanticBoundary ≡ false
+toeSensibLawSemanticLegalAuthorityStillClosed =
+  GovernanceTOE.governanceSemanticLegalAuthorityStillClosed
+
+toeSensibLawSemanticAllAuthorityStillClosed :
+  Authority.promotesAnyAuthority toeSensibLawGovernanceSemanticBoundary ≡ false
+toeSensibLawSemanticAllAuthorityStillClosed =
+  GovernanceTOE.governanceSemanticAllAuthorityStillClosed
+
+toeSensibLawLegalAuthorityBoundaryReceipt :
+  AuthorityBoundary.AuthorityBoundaryReceipt
+toeSensibLawLegalAuthorityBoundaryReceipt =
+  GovernanceTOE.governanceLegalAuthorityBoundaryReceipt
+
+toeSensibLawLegalRuntimeContract :
+  LegalRuntime.AgdaFirstLegalRuntimeContract
+toeSensibLawLegalRuntimeContract =
+  GovernanceTOE.governanceLegalRuntimeContract
+
+toeSensibLawDomainTransportReceipt :
+  Domain.DomainTransportReceipt
+toeSensibLawDomainTransportReceipt =
+  GovernanceTOE.governanceDomainTransportReceipt
+
+toeSensibLawRepresentationEqualityDoesNotCreateLegalAuthority :
+  Domain.DomainTransportReceipt.representationEqualityCreatesLegalAuthority
+    toeSensibLawDomainTransportReceipt
+  ≡ false
+toeSensibLawRepresentationEqualityDoesNotCreateLegalAuthority =
+  GovernanceTOE.governanceRepresentationEqualityDoesNotCreateLegalAuthority
+
+toeSensibLawVendorIdentityDoesNotCreateAuthority :
+  Domain.DomainTransportReceipt.vendorIdentityCreatesAuthority toeSensibLawDomainTransportReceipt
+  ≡ false
+toeSensibLawVendorIdentityDoesNotCreateAuthority =
+  GovernanceTOE.governanceVendorIdentityDoesNotCreateAuthority
+
+toeSensibLawTargetDomainNeedsOwnAuthorityWitness :
+  Domain.DomainTransportReceipt.targetDomainNeedsOwnAuthorityWitness toeSensibLawDomainTransportReceipt
+  ≡ true
+toeSensibLawTargetDomainNeedsOwnAuthorityWitness =
+  GovernanceTOE.governanceTargetDomainNeedsOwnAuthorityWitness
+
+toeSensibLawGovernanceZKPFrame :
+  GovernanceTOE.SensibLawGovernanceTOEZKPFrame
+toeSensibLawGovernanceZKPFrame =
+  GovernanceTOE.canonicalSensibLawGovernanceTOEZKPFrame
