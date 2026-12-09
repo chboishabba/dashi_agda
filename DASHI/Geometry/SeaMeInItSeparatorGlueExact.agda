@@ -234,3 +234,42 @@ module FullResidualBudget where
 
   omittedResidualRefuses : (0 + 1) ≤ 0 → ⊥
   omittedResidualRefuses ()
+
+
+-- A two-row cleared-denominator orthogonal split. The cross residual
+-- is independent of the retained variable s and is not zero in general.
+-- This is the scalar rational seam for panel compression, not a proof
+-- of the numerical LAPACK transform or of a complete matrix QR.
+module PanelResidualExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  splitTwoRows : ∀ (a b u v s : ℚ) →
+    (a *q a +q b *q b) *q
+      ((a *q s - u) *q (a *q s - u) +q
+       (b *q s - v) *q (b *q s - v)) ≡
+    ((a *q a +q b *q b) *q s - (a *q u +q b *q v)) *q
+      ((a *q a +q b *q b) *q s - (a *q u +q b *q v)) +q
+    (a *q v - b *q u) *q (a *q v - b *q u)
+  splitTwoRows a b u v s = solve-∀
+
+-- A constant residual leaves minimizers unchanged, but must remain in
+-- any absolute objective or evidence-mismatch budget. Nat abstraction.
+module ConstantResidualMinimum {State : Set} (cost : State → Nat) where
+  cancelConstant : ∀ (c : Nat) {x y : Nat} → c + x ≤ c + y → x ≤ y
+  cancelConstant zero p = p
+  cancelConstant (suc c) (s≤s p) = cancelConstant c p
+
+  liftMinimum : ∀ (c : Nat) (x : State) →
+    (∀ y → cost x ≤ cost y) →
+    ∀ y → c + cost x ≤ c + cost y
+  liftMinimum c x minimum y = +-mono-≤ ≤-refl (minimum y)
+
+  reopenMinimum : ∀ (c : Nat) (x : State) →
+    (∀ y → c + cost x ≤ c + cost y) →
+    ∀ y → cost x ≤ cost y
+  reopenMinimum c x minimum y = cancelConstant c (minimum y)
+
+  omittedConstantRefuses : (1 + 0) ≤ 0 → ⊥
+  omittedConstantRefuses ()
