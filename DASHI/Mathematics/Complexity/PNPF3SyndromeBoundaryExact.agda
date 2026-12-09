@@ -153,3 +153,62 @@ omittedMass h j p q
         | massAdd (H.conv p j) (H.conv p q)
         | massProduct h q | massProduct p j | massProduct p q =
   solve (mass h List.∷ mass j List.∷ mass p List.∷ mass q List.∷ List.[])
+
+
+-- §140: original three-incidence columns. The seam labels are Boolean
+-- contributions, not arbitrary elements of the field.
+module TripleRegion where
+  open import Agda.Builtin.Nat using (_+_)
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+
+  residue : Nat → TriTruth
+  residue zero = tri-low
+  residue (suc n) = F.triAdd tri-mid (residue n)
+
+  tripleCount : Nat → Nat
+  tripleCount zero = zero
+  tripleCount (suc n) = suc (suc (suc (tripleCount n)))
+
+  threeStep : ∀ t →
+    F.triAdd tri-mid (F.triAdd tri-mid (F.triAdd tri-mid t)) ≡ t
+  threeStep tri-low = refl
+  threeStep tri-mid = refl
+  threeStep tri-high = refl
+
+  residueAdd : ∀ m n → residue (m + n) ≡ F.triAdd (residue m) (residue n)
+  residueAdd zero n = sym (F.triAdd-identityˡ (residue n))
+  residueAdd (suc m) n =
+    trans (cong (F.triAdd tri-mid) (residueAdd m n))
+      (F.triAdd-assoc tri-mid (residue m) (residue n))
+
+  tripleZero : ∀ n → residue (tripleCount n) ≡ tri-low
+  tripleZero zero = refl
+  tripleZero (suc n) = trans (threeStep (residue (tripleCount n))) (tripleZero n)
+
+  -- Exact integer incidence counting must supply this premise. Field
+  -- consistency alone is not a Boolean exact-cover witness.
+  seamNormal : ∀ m k n → m + k ≡ tripleCount n →
+    F.triAdd (residue m) (residue k) ≡ tri-low
+  seamNormal m k n eq =
+    trans (sym (residueAdd m k)) (trans (cong residue eq) (tripleZero n))
+
+  closedMismatch : ∀ m n → (residue m ≡ tri-low → ⊥) →
+    m ≡ tripleCount n → ⊥
+  closedMismatch m n bad eq = bad (trans (cong residue eq) (tripleZero n))
+
+  bit : Bool → TriTruth
+  bit false = tri-low
+  bit true = tri-mid
+
+  oneSeam : ∀ t b → F.triAdd t (bit b) ≡ tri-low → bit b ≡ F.triNeg t
+  oneSeam tri-low false refl = refl
+  oneSeam tri-low true ()
+  oneSeam tri-mid false ()
+  oneSeam tri-mid true ()
+  oneSeam tri-high false ()
+  oneSeam tri-high true refl = refl
+
+  noOneSeam : ∀ b → F.triAdd tri-mid (bit b) ≡ tri-low → ⊥
+  noOneSeam false ()
+  noOneSeam true ()
