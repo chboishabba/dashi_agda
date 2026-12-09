@@ -42,4 +42,31 @@ theorem quantumDeficit (β M c D F : ℝ)
   rw [hF]
   nlinarith
 
+
+-- The compact trial comparator is evaluated at an actual admissible
+-- gauge, so its energy exceeds the classical minimum.
+theorem trialRemainderNonpositive (β M A F : ℝ)
+    (hβ : 0 ≤ β) (hMA : M ≤ A) (hF : F ≤ β * M) :
+    F - β * A ≤ 0 := by
+  have h := mul_le_mul_of_nonneg_left hMA hβ
+  linarith
+
+-- Exact nonnegative removal weight on the ORIGINAL normalized law.
+theorem residualFlagBound (R : ℝ) (hR : R ≤ 0) :
+    0 ≤ 1 - Real.exp R ∧ 1 - Real.exp R ≤ -R := by
+  constructor
+  · have h := Real.exp_le_exp.mpr hR
+    rw [Real.exp_zero] at h
+    linarith
+  · linarith [Real.add_one_le_exp R]
+
+theorem trialEnergyError (β M A Q F : ℝ)
+    (hβ : 0 ≤ β) (hMA : M ≤ A) (hQ : Q ≤ 0)
+    (hF : F = β * M + Q) :
+    |F - β * A| = β * (A - M) - Q := by
+  have h := mul_le_mul_of_nonneg_left hMA hβ
+  have hs : F - β * A ≤ 0 := by linarith
+  rw [abs_of_nonpos hs, hF]
+  ring
+
 end DASHI.YM.P98
