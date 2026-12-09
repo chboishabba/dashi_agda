@@ -3,6 +3,8 @@ module DASHI.Geometry.SeaMeInItDifferentialTransportExact where
 open import DASHI.Core.Prelude
 import DASHI.Core.ReopenableConsumerInterventionKernelExact as I
 import DASHI.Core.ConsumerDescentMinimalObserverExact as C
+open import Agda.Builtin.Maybe using (Maybe; nothing; just)
+import DASHI.Programmes.RTXLightTransportRefinementExact as RTX
 
 -- Exact discrete interventions, not an assertion that arbitrary finite
 -- secants equal a continuous derivative. The existing Intertwiner owns
@@ -481,3 +483,77 @@ secondRayClearedDifference :
   secondRayNumerator nearRay * rayDepth farRay ≡
   secondRayNumerator farRay * rayDepth nearRay → ⊥
 secondRayClearedDifference ()
+
+
+-- Signed material-stencil residual. The positive/negative parts retain
+-- all absolute coefficient masses; a cancelled signed sum is not evidence
+-- that the individual contributions were absent.
+stencilResidualBudget :
+  ∀ {D rows} → WeightedEnvelope D rows →
+  weightedTotal rows ≤ weightTotal rows * D
+stencilResidualBudget = weightedEnvelopeSound
+
+-- A numerator residual comprises the sensor budget and the projected
+-- material transport budget. The latter is charged on the actual retained
+-- coefficient mass. The real norm bound is a separate analytic premise.
+transportedPixelBudget :
+  ∀ {actual sensor transport eps Z mass D gain : Nat} →
+  actual ≤ sensor + transport →
+  sensor ≤ eps * Z →
+  transport ≤ gain * (mass * D) →
+  actual ≤ eps * Z + gain * (mass * D)
+transportedPixelBudget tri s t = ≤-trans tri (+-mono-≤ s t)
+
+-- Positive normalized image coordinate cone: if a hit at depth z
+-- lies in the box and its ray ratio lies in [u,v], it necessarily passes
+-- the cross-multiplied box test. This is the nonnegative Nat specialization
+-- of RTX's signed positive-depth cone. The signed real/machine lowering
+-- remains separate.
+positiveConeNecessary :
+  ∀ {lo hi u v z zl zh x : Nat} →
+  zl ≤ z → z ≤ zh → lo ≤ x → x ≤ hi →
+  u * z ≤ x → x ≤ v * z →
+  (u * zl ≤ hi) × (lo ≤ v * zh)
+positiveConeNecessary {u = u} {v = v} dzl dzh l h a b =
+  ≤-trans (*-mono-≤ ≤-refl dzl) (≤-trans a h) ,
+  ≤-trans l (≤-trans b (*-mono-≤ ≤-refl dzh))
+
+-- Reuse the MERGED RTX refinement interface. The current specialist
+-- RTXFiniteVisibilityFrontierExact.Filter (PR 1588, a805e8ae) uses a
+-- nearest-hit reduction. For body inversion retain the entire hit list,
+-- not a winner with arbitrary material identity tie-breaking. Importing
+-- the unmerged specialist module would introduce a branch dependency.
+-- A candidate may be omitted only with a proof of miss.
+module MaterialVisibilityFilter {Face : Set} (keep : Face → Bool)
+  (hit : Face → Maybe Nat)
+  (omittedMiss : ∀ a → keep a ≡ false → hit a ≡ nothing) where
+
+  retainedFaces : List Face → List Face
+  retainedFaces [] = []
+  retainedFaces (a ∷ as) with keep a
+  ... | true = a ∷ retainedFaces as
+  ... | false = retainedFaces as
+
+  prependHit : Maybe Nat → List Nat → List Nat
+  prependHit nothing rest = rest
+  prependHit (just rank) rest = rank ∷ rest
+
+  allHits : List Face → List Nat
+  allHits [] = []
+  allHits (a ∷ as) = prependHit (hit a) (allHits as)
+
+  retainedHitsExact : ∀ as → allHits (retainedFaces as) ≡ allHits as
+  retainedHitsExact [] = refl
+  retainedHitsExact (a ∷ as) with keep a in eq
+  ... | true = cong (prependHit (hit a)) (retainedHitsExact as)
+  ... | false rewrite omittedMiss a eq = retainedHitsExact as
+
+  materialVisibilityRefinement : RTX.LightTransportRefinementInterface
+  materialVisibilityRefinement =
+    RTX.lightTransportRefinementInterface
+      (List Face) (List Nat) retainedFaces allHits retainedHitsExact
+
+  repeatedMaterialVisibilityExact : ∀ n as →
+    allHits (RTX.refineN materialVisibilityRefinement n as) ≡ allHits as
+  repeatedMaterialVisibilityExact =
+    RTX.iteratedRefinementPreservesObservation materialVisibilityRefinement
