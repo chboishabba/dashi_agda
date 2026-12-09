@@ -59,3 +59,5 @@ H1: universal calibrated original-machine failure remains; donor restricted proo
 H2: native conditional composition, D=1440 max(1,p)^2 unchanged.
 S1: universal successful-bound existence remains open.
 No Clay resolution, no audited standards certification.
+
+Continuation: [§139 checked-cell composition and bounded publication observation](PNPComposedProofCell20261209.md).
