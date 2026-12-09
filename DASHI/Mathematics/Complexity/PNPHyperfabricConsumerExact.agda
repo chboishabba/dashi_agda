@@ -908,6 +908,51 @@ module CoverBoundaryFibre (Row Var : Set) (Inc : Row → Var → Set) where
   localEmptyTransport : ∀ {k l} → SameKey k l → (Fibre k → ⊥) → Fibre l → ⊥
   localEmptyTransport eq reject w = reject (reopenLocal (sameKeySym eq) w)
 
+
+  -- §142: an inhabited conditional cover with no available column
+  -- crossing its target has exactly the union of its available
+  -- column supports as its target. Thus a cache keyed *after*
+  -- conditioning cannot ordinarily share charts across distinct
+  -- inhabited targets. Keep the unfiltered parent carrier instead.
+  ClosedCarrier : Key → Set
+  ClosedCarrier k = ∀ j v → available k v ≡ true → Inc j v →
+    remaining k j ≡ true
+
+  SupportUnion : Key → Row → Set
+  SupportUnion k j = Σ Var (λ v → available k v ≡ true × Inc j v)
+
+  liveToUnion : ∀ {k} → Fibre k → ∀ j →
+    remaining k j ≡ true → SupportUnion k j
+  liveToUnion (x , inside , cover) j live with cover j live
+  ... | v , inc , selected , unique = v , inside v selected , inc
+
+  unionToLive : ∀ {k} → ClosedCarrier k → ∀ j →
+    SupportUnion k j → remaining k j ≡ true
+  unionToLive closed j (v , av , inc) = closed j v av inc
+
+  transportUnion : ∀ {k l} →
+    (∀ v → available k v ≡ available l v) → ∀ j →
+    SupportUnion k j → SupportUnion l j
+  transportUnion cols j (v , av , inc) =
+    v , trans (sym (cols v)) av , inc
+
+  sameBool : ∀ (a b : Bool) →
+    (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b
+  sameBool true b f g = sym (f refl)
+  sameBool false true f g = g refl
+  sameBool false false f g = refl
+
+  targetDetermined : ∀ {k l} → ClosedCarrier k → ClosedCarrier l →
+    Fibre k → Fibre l →
+    (∀ v → available k v ≡ available l v) → ∀ j →
+    remaining k j ≡ remaining l j
+  targetDetermined {k} {l} ck cl fk fl cols j =
+    sameBool (remaining k j) (remaining l j)
+      (λ live → unionToLive cl j
+        (transportUnion cols j (liveToUnion fk j live)))
+      (λ live → unionToLive ck j
+        (transportUnion (λ v → sym (cols v)) j (liveToUnion fl j live)))
+
 -- The existing SelectedCore.blockedAlternative and rowExhaust
 -- constructors authorize a freshly rebuilt original proof. A same-key
 -- local emptiness result is deliberately NOT an automatic Dead proof
