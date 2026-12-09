@@ -1670,3 +1670,40 @@ module AffineBoundary {n : Nat}
 
   recoverDirection : ∀ d → minusV (addV base d) base ≡ d
   recoverDirection d = S.cancelV base d
+
+
+-- §142: retain the collective intersection across different targets.
+-- Only the affine origin changes. This transports FIELD labels, not
+-- Boolean lift evidence; each original section must still be acquired.
+module ReopenAcrossTargets {n : Nat}
+  (U W : L.F3Subspace (syndromeSpace n))
+  (t t′ base base′ : V n)
+  (ok : S.Boundary U W t base)
+  (ok′ : S.Boundary U W t′ base′) where
+
+  module Old = AffineBoundary U W t base ok
+  module New = AffineBoundary U W t′ base′ ok′
+
+  reopen : V n → V n
+  reopen s = addV base′ (minusV s base)
+
+  recover : V n → V n
+  recover s = addV base (minusV s base′)
+
+  reopenCompatible : ∀ s → S.Boundary U W t s →
+    S.Boundary U W t′ (reopen s)
+  reopenCompatible s hs = New.shift (minusV s base) (Old.offset s hs)
+
+  recoverCompatible : ∀ s → S.Boundary U W t′ s →
+    S.Boundary U W t (recover s)
+  recoverCompatible s hs = Old.shift (minusV s base′) (New.offset s hs)
+
+  recoverReopen : ∀ s → recover (reopen s) ≡ s
+  recoverReopen s =
+    trans (cong (addV base) (New.recoverDirection (minusV s base)))
+      (Old.reopenLabel s)
+
+  reopenRecover : ∀ s → reopen (recover s) ≡ s
+  reopenRecover s =
+    trans (cong (addV base′) (Old.recoverDirection (minusV s base′)))
+      (New.reopenLabel s)
