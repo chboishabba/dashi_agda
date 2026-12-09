@@ -1397,7 +1397,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
      const spend=(n=1)=>{if(n>limit-used)throw stop;pay(n);used+=n};
      try{
       const z=require('./check_pnp_matroid_discovery_20261209.js').discover(V,rowList,width,spend);
-      S.matroidDiscovery={status:z.status,method:z.method,reason:z.reason,cuts:z.cuts,states:z.states,work:used};
+      S.matroidDiscovery={status:z.status,method:z.method,reason:z.reason,cuts:z.cuts,states:z.states,components:z.components,work:used};
       if(z.status==="TREE")orders.unshift(z.tree);
      }catch(e){if(e!==stop)throw e;S.matroidDiscovery={status:"UNKNOWN",reason:"budget",work:used}}
     }
