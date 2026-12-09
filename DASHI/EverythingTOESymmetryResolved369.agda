@@ -2663,6 +2663,55 @@ toeNSABCDMaxCutReceipt = NSCut.canonicalNSABCDTOEMaxCutReceipt
 toeNSABCDZKPFrame : NSCut.NSABCDTOEZKPFrame
 toeNSABCDZKPFrame = NSCut.canonicalNSABCDTOEZKPFrame
 
+------------------------------------------------------------------------
+-- Navier-Stokes A/B/C/D native-proof max-cut.
+-- Source owner remains NSABCDConcentratedCompletionCutExact.
+------------------------------------------------------------------------
+
+toeNSABCDMaxCutReceipt : NSCut.NSABCDTOEMaxCutReceipt
+toeNSABCDMaxCutReceipt =
+  NSCut.canonicalNSABCDTOEMaxCutReceipt
+
+toeNSABCDZKPFrame : NSCut.NSABCDTOEZKPFrame
+toeNSABCDZKPFrame =
+  NSCut.canonicalNSABCDTOEZKPFrame
+
+toeNSR540OrderedOffDiagonalM2CompilerClosed :
+  NSCut.bR540OrderedOffDiagonalM2CompilerClosed ≡ true
+toeNSR540OrderedOffDiagonalM2CompilerClosed =
+  NSCut.bR540OrderedOffDiagonalM2CompilerClosedIsTrue
+
+toeNSM2ToR568CompilerClosed :
+  NSCut.bM2ToR568CompilerClosed ≡ true
+toeNSM2ToR568CompilerClosed =
+  NSCut.bM2ToR568CompilerClosedIsTrue
+
+toeNSR567FullSquareNotCanonicalM2Consumer :
+  NSCut.bR567FullSquarePointwiseM2IsCanonicalConsumer ≡ false
+toeNSR567FullSquareNotCanonicalM2Consumer =
+  NSCut.bR567FullSquarePointwiseM2IsCanonicalConsumerIsFalse
+
+toeNSPhysicalWeightedSecondMomentPaymentStillOpen :
+  NSCut.bPhysicalWeightedSecondMomentPaymentClosed ≡ false
+toeNSPhysicalWeightedSecondMomentPaymentStillOpen =
+  NSCut.bPhysicalWeightedSecondMomentPaymentClosedIsFalse
+
+toeNSLiteralAlternativeStillOpen :
+  NSCut.anyLiteralAlternativeClosedInAgdaHere ≡ false
+toeNSLiteralAlternativeStillOpen =
+  NSCut.anyLiteralAlternativeClosedInAgdaHereIsFalse
+
+toeNSExternalReceiptNotPromoted :
+  NSCut.externalReceiptPromotedToAgdaProof ≡ false
+toeNSExternalReceiptNotPromoted =
+  NSCut.externalReceiptPromotedToAgdaProofIsFalse
+
+toeNSWholeSpaceNotDerivedFromPeriodic :
+  NSCut.aDerivedFromB ≡ false
+toeNSWholeSpaceNotDerivedFromPeriodic =
+  NSCut.aDerivedFromBIsFalse
+
+
 toeNSLiteralFixedOutputCovarianceM2PaymentClosed :
   NSCut.bLiteralFixedOutputCovarianceM2PaymentClosed ≡ true
 toeNSLiteralFixedOutputCovarianceM2PaymentClosed =

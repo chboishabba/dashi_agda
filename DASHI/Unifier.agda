@@ -2955,6 +2955,54 @@ unifierNSABCDMaxCutReceipt = NSCut.canonicalNSABCDTOEMaxCutReceipt
 unifierNSABCDZKPFrame : NSCut.NSABCDTOEZKPFrame
 unifierNSABCDZKPFrame = NSCut.canonicalNSABCDTOEZKPFrame
 
+------------------------------------------------------------------------
+-- Navier-Stokes native-proof max-cut consumer facade.
+------------------------------------------------------------------------
+
+unifierNSABCDMaxCutReceipt : NSCut.NSABCDTOEMaxCutReceipt
+unifierNSABCDMaxCutReceipt =
+  NSCut.canonicalNSABCDTOEMaxCutReceipt
+
+unifierNSABCDZKPFrame : NSCut.NSABCDTOEZKPFrame
+unifierNSABCDZKPFrame =
+  NSCut.canonicalNSABCDTOEZKPFrame
+
+unifierNSR540OrderedOffDiagonalM2CompilerClosed :
+  NSCut.bR540OrderedOffDiagonalM2CompilerClosed ≡ true
+unifierNSR540OrderedOffDiagonalM2CompilerClosed =
+  NSCut.bR540OrderedOffDiagonalM2CompilerClosedIsTrue
+
+unifierNSM2ToR568CompilerClosed :
+  NSCut.bM2ToR568CompilerClosed ≡ true
+unifierNSM2ToR568CompilerClosed =
+  NSCut.bM2ToR568CompilerClosedIsTrue
+
+unifierNSR567FullSquareNotCanonicalM2Consumer :
+  NSCut.bR567FullSquarePointwiseM2IsCanonicalConsumer ≡ false
+unifierNSR567FullSquareNotCanonicalM2Consumer =
+  NSCut.bR567FullSquarePointwiseM2IsCanonicalConsumerIsFalse
+
+unifierNSPhysicalWeightedSecondMomentPaymentStillOpen :
+  NSCut.bPhysicalWeightedSecondMomentPaymentClosed ≡ false
+unifierNSPhysicalWeightedSecondMomentPaymentStillOpen =
+  NSCut.bPhysicalWeightedSecondMomentPaymentClosedIsFalse
+
+unifierNSLiteralAlternativeStillOpen :
+  NSCut.anyLiteralAlternativeClosedInAgdaHere ≡ false
+unifierNSLiteralAlternativeStillOpen =
+  NSCut.anyLiteralAlternativeClosedInAgdaHereIsFalse
+
+unifierNSExternalReceiptNotPromoted :
+  NSCut.externalReceiptPromotedToAgdaProof ≡ false
+unifierNSExternalReceiptNotPromoted =
+  NSCut.externalReceiptPromotedToAgdaProofIsFalse
+
+unifierNSWholeSpaceNotDerivedFromPeriodic :
+  NSCut.aDerivedFromB ≡ false
+unifierNSWholeSpaceNotDerivedFromPeriodic =
+  NSCut.aDerivedFromBIsFalse
+
+
 unifierNSLiteralFixedOutputCovarianceM2PaymentClosed :
   NSCut.bLiteralFixedOutputCovarianceM2PaymentClosed ≡ true
 unifierNSLiteralFixedOutputCovarianceM2PaymentClosed =

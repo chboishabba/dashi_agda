@@ -52,6 +52,8 @@ import DASHI.Physics.Closure.NSTriadKNR571PhysicalM2DissipationFoldExact as BFol
 import DASHI.Physics.Closure.NSTriadKNLiteralFixedOutputCovarianceM2PaymentExact as BFixedM2
 import DASHI.Physics.Closure.NSTriadKNR650BadCollarRateWeightedWorkRound664Exact as BWeightedWork
 import DASHI.Physics.Closure.NSTriadKNR650LiveRateKernelCrossGradientRound682Exact as BCrossGradient
+import DASHI.Physics.Closure.NSTriadKNR650LiveRateKernelCrossGradientRound682Exact as BCrossGradient
+import DASHI.Physics.Closure.NSTriadKNR650BadCollarRateWeightedWorkRound664Exact as BWeightedWork
 import DASHI.Physics.Closure.NSWholeSpacePhysicalMajorantDominationExact as ADom
 import DASHI.Physics.Closure.NSWholeSpacePhysicalMajorantDominationProducerExact as ADomProducer
 import DASHI.Physics.Closure.NSWholeSpaceActualPhysicalCompensatedFieldExact as AActualField
@@ -775,6 +777,15 @@ externalReceiptPromotedToAgdaProofIsFalse = refl
 aDerivedFromBIsFalse : aDerivedFromB ≡ false
 aDerivedFromBIsFalse = refl
 
+
+------------------------------------------------------------------------
+-- TOE convergence receipt: current NS A/B/C/D max-cut.
+--
+-- This record does not prove a Clay alternative.
+-- It packages the current theorem-bearing compiler surface and the exact
+-- non-promotion boundary for direct reuse by the TOE roots.
+------------------------------------------------------------------------
+
 bR540OrderedOffDiagonalM2CompilerClosedIsTrue :
   bR540OrderedOffDiagonalM2CompilerClosed ≡ true
 bR540OrderedOffDiagonalM2CompilerClosedIsTrue =
@@ -784,6 +795,11 @@ bR567FullSquarePointwiseM2IsCanonicalConsumerIsFalse :
   bR567FullSquarePointwiseM2IsCanonicalConsumer ≡ false
 bR567FullSquarePointwiseM2IsCanonicalConsumerIsFalse =
   BOffdiagM2.r567FullSquarePointwiseM2IsCanonicalConsumerIsFalse
+
+bM2ToR568CompilerClosedIsTrue :
+  bM2ToR568CompilerClosed ≡ true
+bM2ToR568CompilerClosedIsTrue =
+  BR568.r571PhysicalM2ToR568CompilerClosedIsTrue
 
 bPhysicalWeightedSecondMomentPaymentClosedIsFalse :
   bPhysicalWeightedSecondMomentPaymentClosed ≡ false
@@ -839,6 +855,59 @@ record NSABCDTOEMaxCutReceipt : Set where
     externalReceiptPromotedToAgdaProof : Bool
     externalReceiptPromotedToAgdaProofProof :
       externalReceiptPromotedToAgdaProof ≡ false
+
+    m2ToR568CompilerClosed : Bool
+    m2ToR568CompilerClosedProof :
+      m2ToR568CompilerClosed ≡ true
+
+    literalFixedOutputCovarianceM2PaymentClosed : Bool
+    literalFixedOutputCovarianceM2PaymentClosedProof :
+      literalFixedOutputCovarianceM2PaymentClosed ≡ true
+
+    liveResidualWeightedWorkIdentityClosed : Bool
+    liveResidualWeightedWorkIdentityClosedProof :
+      liveResidualWeightedWorkIdentityClosed ≡ true
+
+    selfRateIsIndependentAnalyticLeaf : Bool
+    selfRateIsIndependentAnalyticLeafProof :
+      selfRateIsIndependentAnalyticLeaf ≡ false
+
+    canonicalRouteRequiresM2Majorant : Bool
+    canonicalRouteRequiresM2MajorantProof :
+      canonicalRouteRequiresM2Majorant ≡ false
+
+    liveResidualCrossGradientNormalFormClosed : Bool
+    liveResidualCrossGradientNormalFormClosedProof :
+      liveResidualCrossGradientNormalFormClosed ≡ true
+
+    remainingCoordinateUsesLiteralPDotQ : Bool
+    remainingCoordinateUsesLiteralPDotQProof :
+      remainingCoordinateUsesLiteralPDotQ ≡ true
+
+    crossGradientQuantitativePaymentClosed : Bool
+    crossGradientQuantitativePaymentClosedProof :
+      crossGradientQuantitativePaymentClosed ≡ false
+
+    crossGradientCutoffUniformAggregationClosed : Bool
+    crossGradientCutoffUniformAggregationClosedProof :
+      crossGradientCutoffUniformAggregationClosed ≡ false
+
+    r567FullSquareIsCanonicalM2Consumer : Bool
+    r567FullSquareIsCanonicalM2ConsumerProof :
+      r567FullSquareIsCanonicalM2Consumer ≡ false
+
+    physicalWeightedSecondMomentPaymentClosed : Bool
+    physicalWeightedSecondMomentPaymentClosedProof :
+      physicalWeightedSecondMomentPaymentClosed ≡ false
+
+    literalAlternativeClosedInAgda : Bool
+    literalAlternativeClosedInAgdaProof :
+      literalAlternativeClosedInAgda ≡ false
+
+    externalReceiptPromotedToAgdaProof : Bool
+    externalReceiptPromotedToAgdaProofProof :
+      externalReceiptPromotedToAgdaProof ≡ false
+
     wholeSpaceDerivedFromPeriodic : Bool
     wholeSpaceDerivedFromPeriodicProof :
       wholeSpaceDerivedFromPeriodic ≡ false
@@ -884,6 +953,18 @@ record NSABCDTOEZKPFrame : Set where
   field
     objective reuse construction safetyInvariant lane preconditions governance postconditions verification : String
     esdMutationAllowed createsClayPromotion promotesExternalReceipt : Bool
+    objective : String
+    reuse : String
+    construction : String
+    safetyInvariant : String
+    lane : String
+    preconditions : String
+    governance : String
+    postconditions : String
+    verification : String
+    esdMutationAllowed : Bool
+    createsClayPromotion : Bool
+    promotesExternalReceipt : Bool
 
 canonicalNSABCDTOEZKPFrame : NSABCDTOEZKPFrame
 canonicalNSABCDTOEZKPFrame =
@@ -898,3 +979,6 @@ canonicalNSABCDTOEZKPFrame =
     "TOE root, Unifier, and Unified aggregate reach the same canonical NS max-cut and exact non-promotion proofs"
     "code search, related-symbol lineage, trust-escape scan, ESD diff audit, duplicate-signature audit, and exact-head Agda kernel check"
     false false false
+    false
+    false
+    false
