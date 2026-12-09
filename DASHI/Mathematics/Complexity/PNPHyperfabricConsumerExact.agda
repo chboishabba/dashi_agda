@@ -470,3 +470,155 @@ module SelectedCore (Var Assignment : Set)
       (∀ r → accept s r → ⊥) →
       ∀ r → accept t r → ⊥
     deadRepresentative s t same dead r ok = dead r (same r ok)
+
+
+-- §136: signed original-coordinate obstructions and generation-bound
+-- extension lookup. These specialize the §135 owner, not a new quotient.
+module SignedCutObstruction (Var Assignment : Set)
+  (Valid : Assignment → Set) (value : Assignment → Var → Bool) where
+
+  Literal : Set
+  Literal = Var × Bool
+
+  Holds : Assignment → Literal → Set
+  Holds x l = value x (proj₁ l) ≡ proj₂ l
+
+  module Core = SelectedCore Literal Assignment Valid Holds
+
+  trueNotFalse : true ≡ false → ⊥
+  trueNotFalse ()
+
+  blockedRejected : ∀ {C : Literal → Set} t →
+    C (t , false) → Core.Dead (Core.Extend C (t , true))
+  blockedRejected t rejected x ok p =
+    trueNotFalse (trans (sym (p (t , true) (inj₂ refl)))
+      (p (t , false) (inj₁ rejected)))
+
+  module Residual (Prefix Suffix : Set)
+    (realize : Prefix → Suffix → Assignment)
+    (accept : Prefix → Suffix → Set)
+    (sound : ∀ s r → accept s r → Valid (realize s r)) where
+
+    -- Retained units need only hold on accepting continuations.
+    zeroWithUnits : ∀ {C : Literal → Set} s →
+      Core.Dead C →
+      (∀ r → accept s r → Core.Contains C (realize s r)) →
+      ∀ r → accept s r → ⊥
+    zeroWithUnits s dead retained r ok =
+      dead (realize s r) (sound s r ok) (retained r ok)
+
+module CoreGeneration (Generation Var Id : Set)
+  (Active : Generation → Id → Set) (Member : Id → Var → Set) where
+
+  Contained : (Var → Set) → Id → Set
+  Contained P i = ∀ v → Member i v → P v
+
+  Clean : Generation → (Var → Set) → Set
+  Clean g P = ∀ i → Active g i → Contained P i → ⊥
+
+  Extend : (Var → Set) → Var → Var → Set
+  Extend P t v = P v ⊎ (v ≡ t)
+
+  -- A hit at the same generation must lie in the added coordinate's
+  -- incidence posting. Negative membership at t is impossible.
+  newHit : ∀ {g P} i t →
+    Clean g P → Active g i → Contained (Extend P t) i →
+    (Member i t ⊎ (Member i t → ⊥)) → Member i t
+  newHit {g} {P} i t clean active hit (inj₁ yes) = yes
+  newHit {g} {P} i t clean active hit (inj₂ no) =
+    ⊥-elim (clean i active old)
+    where
+    old : Contained P i
+    old v mv with hit v mv
+    ... | inj₁ pv = pv
+    ... | inj₂ eq = ⊥-elim (no (subst (Member i) eq mv))
+
+  extensionClean : ∀ {g P} t →
+    Clean g P →
+    (∀ i → Member i t ⊎ (Member i t → ⊥)) →
+    (∀ i → Active g i → Member i t → Contained (Extend P t) i → ⊥) →
+    Clean g (Extend P t)
+  extensionClean t clean dec posting i active hit =
+    posting i active (newHit i t clean active hit (dec i)) hit
+
+import Base369 as T
+import DASHI.Foundations.Base369TriTruthField as F3
+import DASHI.Foundations.FiniteLinear.F3Subspace as L3
+
+module CutF3 where
+
+  -- Weighted row combinations use the existing Base369 field and
+  -- finite-linear distributivity. No assumption of Boolean completeness.
+  record Equation : Set where
+    constructor equation
+    field
+      row : List T.TriTruth
+      rhs : T.TriTruth
+
+  add : Equation → Equation → Equation
+  add (equation a b) (equation c d) =
+    equation (L3.zipAdd a c) (F3.triAdd b d)
+
+  scale : T.TriTruth → Equation → Equation
+  scale k (equation a b) =
+    equation (L3.scaleList k a) (F3.triMul k b)
+
+  Satisfies : List T.TriTruth → Equation → Set
+  Satisfies x (equation a b) = L3.dotList a x ≡ b
+
+  addSound : ∀ {x} a b → Satisfies x a → Satisfies x b →
+    Satisfies x (add a b)
+  addSound {x} (equation a b) (equation c d) h k =
+    trans (L3.dotAddLeft a c x) (cong₂ F3.triAdd h k)
+
+  scaleSound : ∀ {x} k a → Satisfies x a → Satisfies x (scale k a)
+  scaleSound {x} k (equation a b) h =
+    trans (L3.dotScaleLeft k a x) (cong (F3.triMul k) h)
+
+  -- Any independently reconstructed row consequence whose evaluation
+  -- is fixed by the retained literals is an exact rejecting witness.
+  module Obstruction (Var Assignment : Set)
+    (Valid : Assignment → Set) (value : Assignment → Var → Bool)
+    (embed : Assignment → List T.TriTruth) where
+    module Signed = SignedCutObstruction Var Assignment Valid value
+
+    reject : ∀ {C : Signed.Literal → Set} (a : Equation) k →
+      (∀ x → Valid x → Satisfies (embed x) a) →
+      (∀ x → Valid x → Signed.Core.Contains C x →
+        L3.dotList (Equation.row a) (embed x) ≡ k) →
+      (k ≡ Equation.rhs a → ⊥) → Signed.Core.Dead C
+    reject a k consequence fixed different x ok holds =
+      different (trans (sym (fixed x ok holds)) (consequence x ok))
+
+  -- Concrete four-row F3 separator: one coefficient survives.
+  row1 row2 row3 row4 : Equation
+  row1 = equation (T.tri-mid ∷ T.tri-low ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ []) T.tri-mid
+  row2 = equation (T.tri-mid ∷ T.tri-mid ∷ T.tri-low ∷ T.tri-mid ∷ T.tri-mid ∷ []) T.tri-mid
+  row3 = equation (T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-low ∷ T.tri-mid ∷ []) T.tri-mid
+  row4 = equation (T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-low ∷ []) T.tri-mid
+
+  selector : Equation
+  selector = equation (T.tri-mid ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ []) T.tri-mid
+
+  selectorCombination : add (add row1 row2) (add row3 row4) ≡ selector
+  selectorCombination = refl
+
+  selectorSound : ∀ {x} →
+    Satisfies x row1 → Satisfies x row2 →
+    Satisfies x row3 → Satisfies x row4 → Satisfies x selector
+  selectorSound {x} h1 h2 h3 h4 =
+    subst (Satisfies x) selectorCombination
+      (addSound (add row1 row2) (add row3 row4)
+        (addSound row1 row2 h1 h2) (addSound row3 row4 h3 h4))
+
+  zeroRow : ∀ xs → L3.dotList
+    (T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ []) xs ≡ T.tri-low
+  zeroRow [] = refl
+  zeroRow (a ∷ []) = refl
+  zeroRow (a ∷ b ∷ []) = refl
+  zeroRow (a ∷ b ∷ c ∷ []) = refl
+  zeroRow (a ∷ b ∷ c ∷ d ∷ xs) = refl
+
+  selectorValue : ∀ a xs → Satisfies (a ∷ xs) selector → a ≡ T.tri-mid
+  selectorValue a xs h rewrite zeroRow xs =
+    trans (sym (F3.triAdd-identityʳ a)) h
