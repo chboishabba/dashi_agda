@@ -1766,3 +1766,64 @@ module ProjectedKernelCut {n : Nat} {A B : L.F3Space}
           S.Boundary U W t u → S.Boundary U W t v
         transport refl p = p
 
+
+-- §144: a checked coordinate-separation witness has zero intersection.
+-- Standardization must preserve the original image; this module does
+-- not postulate a rank oracle or certify the numerical producer.
+data CoordinateSeparated144 : ∀ {n} → V n → V n → Set where
+  sepNil144 : CoordinateSeparated144 [] []
+  sepLeft144 : ∀ {n} {xs ys : V n} {y : TriTruth} →
+    CoordinateSeparated144 xs ys →
+    CoordinateSeparated144 (F.triZero ∷ xs) (y ∷ ys)
+  sepRight144 : ∀ {n} {xs ys : V n} {x : TriTruth} →
+    CoordinateSeparated144 xs ys →
+    CoordinateSeparated144 (x ∷ xs) (F.triZero ∷ ys)
+
+equalSeparated144 : ∀ {n} {v : V n} →
+  CoordinateSeparated144 v v → v ≡ S.zeroV n
+equalSeparated144 sepNil144 = refl
+equalSeparated144 (sepLeft144 h) =
+  cong (F.triZero ∷_) (equalSeparated144 h)
+equalSeparated144 (sepRight144 h) =
+  cong (F.triZero ∷_) (equalSeparated144 h)
+
+componentAddZeroRight144 : ∀ {n} (v : V n) →
+  addV v (S.zeroV n) ≡ v
+componentAddZeroRight144 [] = refl
+componentAddZeroRight144 (x ∷ xs) =
+  cong₂ _∷_ (F.triAdd-identityʳ x) (componentAddZeroRight144 xs)
+
+module ZeroWidthChart144 {n : Nat}
+  (U W : L.F3Subspace (syndromeSpace n))
+  (separated : ∀ u v → L.Member U u → L.Member W v →
+    CoordinateSeparated144 u v)
+  (target base : V n) (baseOK : S.Boundary U W target base) where
+
+  open import Data.Product using (proj₁; proj₂)
+  module Chart = AffineBoundary U W target base baseOK
+
+  zeroIntersection : ∀ d → L.Member U d → L.Member W d →
+    d ≡ S.zeroV n
+  zeroIntersection d hu hw = equalSeparated144 (separated d d hu hw)
+
+  uniqueLabel : ∀ s → S.Boundary U W target s → s ≡ base
+  uniqueLabel s ok =
+    trans (sym (Chart.reopenLabel s))
+      (trans (cong (addV base)
+        (zeroIntersection (minusV s base)
+          (proj₁ (Chart.offset s ok)) (proj₂ (Chart.offset s ok))))
+        (componentAddZeroRight144 base))
+
+-- Deleting original columns restricts each of the two images. The
+-- restricted intersection embeds into the old one; dimension/rank
+-- reification and the conditioned integer lift remain separate.
+module RestrictedIntersection144 {n : Nat}
+  (U W U′ W′ : L.F3Subspace (syndromeSpace n))
+  (leftIn : ∀ d → L.Member U′ d → L.Member U d)
+  (rightIn : ∀ d → L.Member W′ d → L.Member W d) where
+
+  open import Data.Product using (_×_; _,_; proj₁; proj₂)
+
+  embed : ∀ d → L.Member U′ d × L.Member W′ d →
+    L.Member U d × L.Member W d
+  embed d h = leftIn d (proj₁ h) , rightIn d (proj₂ h)
