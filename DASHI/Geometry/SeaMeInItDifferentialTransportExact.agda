@@ -239,3 +239,67 @@ pairwiseRemainderBudget : ∀ {actual e₁ e₂ bound : Nat} →
   actual ≤ bound + bound
 pairwiseRemainderBudget tri left right =
   ≤-trans tri (+-mono-≤ left right)
+
+
+-- Active acquisition extends the same observer fibre; a valid old
+-- consumer theorem cannot be lost by retaining an extra observation.
+augmentObservationSufficient :
+  ∀ {State A B Outcome : Set}
+    {old : State → A} {new : State → B} {consumer : State → Outcome} →
+  C.ConsumerSufficient old consumer →
+  C.ConsumerSufficient (λ s → old s , new s) consumer
+augmentObservationSufficient oldSufficient x y eq =
+  oldSufficient x y (cong proj₁ eq)
+
+-- Integer analogue of convex mixing with a common denominator D.
+-- Any nonnegative weighted combination of already valid quadratic
+-- bounds is valid; this proves budget algebra, not a real QR theorem.
+data WeightedEnvelope (D : Nat) : List (Nat × Nat) → Set where
+  noWeights : WeightedEnvelope D []
+  addWeight : ∀ {w e rest} → e ≤ D → WeightedEnvelope D rest →
+    WeightedEnvelope D ((w , e) ∷ rest)
+
+weightTotal : List (Nat × Nat) → Nat
+weightTotal [] = 0
+weightTotal ((w , e) ∷ rest) = w + weightTotal rest
+
+weightedTotal : List (Nat × Nat) → Nat
+weightedTotal [] = 0
+weightedTotal ((w , e) ∷ rest) = w * e + weightedTotal rest
+
+weightedEnvelopeSound : ∀ {D rows} → WeightedEnvelope D rows →
+  weightedTotal rows ≤ weightTotal rows * D
+weightedEnvelopeSound noWeights = z≤n
+weightedEnvelopeSound {D} (addWeight {w} {e} {rest} eb tail) =
+  subst (λ z → w * e + weightedTotal rest ≤ z)
+    (sym (*-distribʳ-+ D w (weightTotal rest)))
+    (+-mono-≤ (*-mono-≤ ≤-refl eb) (weightedEnvelopeSound tail))
+
+-- Controlled acquisition: visible width, hidden depth and pose nuisance.
+AcquisitionState : Set
+AcquisitionState = Nat × (Nat × Nat)
+
+frontObservation : AcquisitionState → Nat
+frontObservation = proj₁
+
+depthConsumer : AcquisitionState → Nat
+depthConsumer s = proj₁ (proj₂ s)
+
+freeSideObservation : AcquisitionState → Nat × Nat
+freeSideObservation (w , (d , p)) = w , (d + p)
+
+repeatFrontCollision :
+  C.ConsumerNonDescentWitness (λ s → frontObservation s , frontObservation s) depthConsumer
+repeatFrontCollision =
+  C.consumerNonDescentWitness (0 , (0 , 1)) (0 , (1 , 0)) refl (λ ())
+
+freeSideCollision : C.ConsumerNonDescentWitness freeSideObservation depthConsumer
+freeSideCollision =
+  C.consumerNonDescentWitness (0 , (0 , 1)) (0 , (1 , 0)) refl (λ ())
+
+calibratedSideObservation : AcquisitionState → Nat × Nat
+calibratedSideObservation s = frontObservation s , depthConsumer s
+
+calibratedSideSufficient :
+  C.ConsumerSufficient calibratedSideObservation depthConsumer
+calibratedSideSufficient x y eq = cong proj₂ eq
