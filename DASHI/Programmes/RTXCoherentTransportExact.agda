@@ -780,3 +780,31 @@ module CenteredSelectedCharacter where
     m *q ((two *q j +q one) - n) ≡
       (two *q m *q j) +q m *q (one - n)
   centeredPhaseNumerator m j n one two = solve-∀
+
+
+-- Same affine restriction as the existing 369 source grammar.
+-- Classical polynomial substitution; no optical model or numerical
+-- rounding premise is discharged by these exact rational identities.
+module SparseChirpRestriction where
+  open import Data.Rational.Base using (ℚ)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  phase : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
+  phase f g a b c x y =
+    f *q x +q g *q y +q a *q x *q x +q b *q x *q y +q c *q y *q y
+
+  -- Arbitrary affine child scale s; s=1/3 yields curvature /9.
+  affinePhase : ∀ (f g a b c p r s x y : ℚ) →
+    phase f g a b c (p +q s *q x) (r +q s *q y) ≡
+      phase f g a b c p r +q
+      phase (s *q (f +q a *q p +q a *q p +q b *q r))
+            (s *q (g +q b *q p +q c *q r +q c *q r))
+            (s *q s *q a) (s *q s *q b) (s *q s *q c) x y
+  affinePhase f g a b c p r s x y = solve-∀
+
+  -- Weighted first coordinate moments use the same constant and
+  -- linear child moments, without materializing their descendants.
+  affineMomentTerm : ∀ (w p s x : ℚ) →
+    w *q (p +q s *q x) ≡ p *q w +q s *q (w *q x)
+  affineMomentTerm w p s x = solve-∀
