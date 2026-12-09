@@ -171,6 +171,7 @@ open YMTOE public using
 
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+import DASHI.Unified.BalabanRGTOEConvergenceExact as BalabanTOE
 
 navierStokesObject : Spine.UnifiedObjectInvariant
 navierStokesObject =
@@ -1958,3 +1959,22 @@ open YMTOE public using
   ; toeLiteralTwoWilsonR453ConnectedCoreLevel
   ; toeLiteralTwoWilsonR451PhysicalCalibrationLevel
   )
+
+------------------------------------------------------------------------
+-- Bałaban RG convergence is attached to the Unified Yang-Mills parent.
+------------------------------------------------------------------------
+
+yangMillsBalabanRGTOESurface :
+  BalabanTOE.BalabanRGTOEConvergenceSurface
+yangMillsBalabanRGTOESurface =
+  BalabanTOE.canonicalBalabanRGTOEConvergenceSurface
+
+yangMillsBalabanFiniteToContinuumPromotionBlocked :
+  BalabanTOE.continuumPromotion yangMillsBalabanRGTOESurface ≡ false
+yangMillsBalabanFiniteToContinuumPromotionBlocked =
+  BalabanTOE.continuumPromotionIsFalse yangMillsBalabanRGTOESurface
+
+yangMillsBalabanTerminalPromotionBlocked :
+  BalabanTOE.terminalPromotion yangMillsBalabanRGTOESurface ≡ false
+yangMillsBalabanTerminalPromotionBlocked =
+  BalabanTOE.terminalPromotionIsFalse yangMillsBalabanRGTOESurface

@@ -244,6 +244,9 @@ on:
       - 'DASHI/Unified/YMRHNonPromotionTOEBridgeExact.agda'
       - 'DASHI/Physics/Closure/YangMillsMassGapBoundary.agda'
       - 'DASHI/Analysis/RiemannG2CurrentDirectOneLeafFrontierExact.agda'
+      - 'DASHI/Unified/BalabanRGTOEConvergenceExact.agda'
+      - 'DASHI/Unified/Physics.agda'
+      - 'DASHI/Unifier.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
@@ -1715,6 +1718,8 @@ jobs:
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Unified/GovernedFleetResidualTOEHandoffExact.agda
             DASHI/Unified/GovernedFleetResidualTOEHandoffValidation.agda
+            DASHI/Unified/BalabanRGTOEConvergenceExact.agda
+            DASHI/Unified/Physics.agda
             DASHI/Unifier.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
