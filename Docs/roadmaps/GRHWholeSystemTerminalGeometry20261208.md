@@ -1267,3 +1267,64 @@ prime-power, partial summation or li architecture required
 by these statements. Preserve independent native wide/V3,
 CM and unconditional RH/GRH programmes as distinct. No CI,
 merge, or formal/production/security acceptance claimed.
+
+
+### 9 December — adopted compact RH/GRH to unconditional EP endpoints
+
+Correction to earlier status: independent DASHI critical-line proof is a
+separate research programme, not a prerequisite for adopted Dirichlet
+GRH. The original Alpöge–Claude result and compact Sernau et al. rewrite
+have independently reported kernel/statement/axiom verification
+(https://math.mit.edu/~drew/grh/ and https://math.mit.edu/~drew/shortgrh/).
+The compact audit also reports actual strict Schoenfeld bound composed
+from compact RH. Prefer common Lean 4.35.0 and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679:
+- lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207,
+  grh-compact project; Statements.lean blob 1cd1bce93344065936b2b392b23306254e0785ef.
+- AndrewVSutherland/schoenfeld-rh-lean 0e52d7b1a83fb548f6395546828a923a2e3d9627,
+  SchoenfeldRH.Main, strict theorem schoenfeldBoundStrict_of_riemannHypothesis.
+  Both source trees independently reported standard three axioms only.
+- Full PNT+ a4fb6989b07e9c76b511807ae93e33e25b820e9b (same toolchain/Mathlib),
+  same revision as Schoenfeld's 62 vendored modules; compare duplicate bytes.
+- Existing vendored zeta23 source at dashi_lean4
+  3e3fef3ffe538d84a5ef7aa986448658b23b7028.
+  Its actual IsNontrivialZeroL is LFunction=0 AND 0<re AND re<1.
+  Root dashi_lean4 remains 4.28; use source only, not root oleans.
+
+42372da8 GRHEPAlpogeUnconditionalExact.lean imports actual Main,
+SchoenfeldRH.Main, EP terminal and existing interval acquisition.
+actual_zero_line is literal projection of source LFunction_eq_zero_re,
+actual_level_zero_line restricts to divisors without new assumptions.
+actual_principal_source consumes strict Schoenfeld from riemannHypothesis.
+unconditional_ep1, unconditional_ep3, unconditional_least_prime_margin,
+actual_interval_source, actual_li_increment, unconditional_interval_count,
+unconditional_interval_witness source-written with no RH/GRH or
+PrincipalSource premise. Least-prime/interval statements still need the
+specified arithmetic margin and error enclosure inputs. Existing conditional
+endpoints remain reusable. No new analytical proof or copied donor.
+
+00ffd46a scripts/check_grh_ep_unconditional.py builds a proposed local
+source graph, checks pinned tracked source bytes, rejects incompatible
+duplicate modules, uses one compact Lake environment, fresh EP oleans,
+nine exact terminal axiom receipts (only propext/Classical.choice/Quot.sound),
+and requests fresh terminal replay before accepted.json. Default 90s
+per subprocess; cold Main build may require previously materialized cache
+or explicit larger timeout. Use --self-test for isolated controls.
+Actually executed locally: comment/import parsing, nine synthetic axiom
+receipts, three negative receipt controls, topological order and three
+negative graph controls PASS; --build missing Lean/Lake refused with
+exit 1 before checkout. Local script blob d6bae9168960d69c798c018ce44b364465f21ec8
+matches committed readback. The full real import closure has NOT been
+materialized or elaborated; scanner is a planning implementation, not
+Lean's import authority. Additional package imports, source collision or
+API/tactic repairs may arise. No CI; no local kernel receipt.
+
+Next actual P0: materialize exact pins, reconcile real import closure and
+elaborate in common 4.35.0 environment, audit/replay terminal statements.
+Use existing #121 original admission harness (compact default) and retain
+original 4.33.1 fallback and #1533 native Agda same-object work. Cross-version
+Schoenfeld donor route is no longer required for this path. Then bind
+native interval scheduler rational enclosures to the accepted actual
+endpoint theorem, preserving actual candidate coverage and prime certificates.
+Do not treat an analytic lower count as a native prime certificate. Independent
+DASHI geometric proof and Hecke/automorphic GRH not prerequisites or claimed.
