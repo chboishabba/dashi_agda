@@ -10978,3 +10978,6 @@ toeMaxCutFleet58PlanningDoesNotProve :
     FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ false
 toeMaxCutFleet58PlanningDoesNotProve =
   FleetGapTOE.fleetExternalCountDoesNotCreateFormalDischarge
+DASHI-Unification-Theorem : Set₁
+DASHI-Unification-Theorem = DASHIUnificationAxiom
+import DASHI.Unified.AustralianProvenanceTOENonPromotionExact
