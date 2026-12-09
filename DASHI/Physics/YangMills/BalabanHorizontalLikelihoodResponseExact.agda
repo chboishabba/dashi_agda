@@ -114,3 +114,33 @@ cubicPhaseOrbitImag : ∀ x y u v →
   + ((y - x) * v + (0ℚ - x) * u - (0ℚ - x) * v)
   ≡ 0ℚ
 cubicPhaseOrbitImag = Ring.solve-∀
+
+
+-- P.98 separator trial: denominator-cleared pair monotonicity.
+-- For 0 <= v <= u and decreasing weights wu <= wv, the right side
+-- is nonpositive; ordering and positive probability integration are
+-- analytic, not claims supplied by this rational identity.
+trialSecondMomentPair : ∀ u v wu wv →
+  (u * u - v * v) * (wu - wv)
+  ≡ (u - v) * (u + v) * (wu - wv)
+trialSecondMomentPair = Ring.solve-∀
+
+-- Brillinger third cumulance: conditional raw moments a,b,c,p,q,r,s,
+-- with p=E[FD|S], q=E[FU|S], r=E[DU|S], s=E[FDU|S].
+-- Global means A,B,C. Integrating the right side gives the full
+-- five-term total cumulance; no conditional covariance term is erased.
+separatorThirdCumulance : ∀ a b c p q r s A B C →
+  s - A * r - B * q - C * p + A * B * c + A * C * b + B * C * a - A * B * C
+  ≡ (s - a * r - b * q - c * p + (1ℚ + 1ℚ) * a * b * c)
+    + (a - A) * (r - b * c)
+    + (b - B) * (q - a * c)
+    + (c - C) * (p - a * b)
+    + (a - A) * (b - B) * (c - C)
+separatorThirdCumulance = Ring.solve-∀
+
+-- Under conditional independence of complete block costs, the cross
+-- moment equals the product of their means. Exact variance addition.
+separatorIndependentVariance : ∀ a b aa bb →
+  aa + (1ℚ + 1ℚ) * a * b + bb - (a + b) * (a + b)
+  ≡ (aa - a * a) + (bb - b * b)
+separatorIndependentVariance = Ring.solve-∀
