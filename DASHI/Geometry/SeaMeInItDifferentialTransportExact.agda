@@ -303,3 +303,45 @@ calibratedSideObservation s = frontObservation s , depthConsumer s
 calibratedSideSufficient :
   C.ConsumerSufficient calibratedSideObservation depthConsumer
 calibratedSideSufficient x y eq = cong proj₂ eq
+
+
+-- Surface regressor cancellation: two different material point coordinates
+-- give the same sum, hence the same average wherever division is defined.
+-- This witness is independent of every subsequent skeletal-only observer.
+-- Model attribution: Loper, Mahmood, Romero, Pons-Moll, Black,
+-- SMPL: A Skinned Multi-Person Linear Model (2015),
+-- DOI 10.1145/2816795.2818013. Finite witness here is independent.
+regressedPair : Nat × Nat → Nat
+regressedPair (a , b) = a + b
+
+surfaceRegressorCollision :
+  C.ConsumerNonDescentWitness regressedPair proj₁
+surfaceRegressorCollision =
+  C.consumerNonDescentWitness (1 , 3) (2 , 2) refl (λ ())
+
+-- Any number of poses/cameras can be packed into Outcome. If the entire
+-- observer factors through the same skeletal carrier, the collision survives.
+skeletalOnlyCollision :
+  ∀ {Outcome : Set} (observe : Nat → Outcome) →
+  C.ConsumerNonDescentWitness (λ s → observe (regressedPair s)) proj₁
+skeletalOnlyCollision observe =
+  C.consumerNonDescentWitness (1 , 3) (2 , 2)
+    (cong observe refl) (λ ())
+
+skeletalOnlyCannotRecoverSurface :
+  ∀ {Outcome : Set} (observe : Nat → Outcome) →
+  C.ConsumerSufficient (λ s → observe (regressedPair s)) proj₁ → ⊥
+skeletalOnlyCannotRecoverSurface observe =
+  C.nonDescentWitnessBlocksSufficiency (skeletalOnlyCollision observe)
+
+-- Direct addressed observation restores this particular surface consumer.
+surfaceAugmentationSufficient :
+  C.ConsumerSufficient (λ s → regressedPair s , proj₁ s) proj₁
+surfaceAugmentationSufficient x y eq = cong proj₂ eq
+
+-- Squared-length observation contains a quadratic increment. This exact
+-- natural scalar specialization uses the existing scale/shape expansion;
+-- continuous signed vector inner products remain a separate proof boundary.
+squaredSpanExpansion : (d h : Nat) →
+  (d + h) * (d + h) ≡ ((d * d + h * d) + d * h) + h * h
+squaredSpanExpansion d h = scaleShapeExpansion d h d h
