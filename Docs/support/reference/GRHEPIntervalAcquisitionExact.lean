@@ -261,4 +261,125 @@ theorem rectangle_projected_lower {q : ℕ} (hq : 3≤q)
 #print axioms epError_le_endpointUpper
 #print axioms rectangle_projected_lower
 
+
+-- The native log enclosure uses the positive odd-power series with
+-- the first omitted denominator retained. Mathlib owns the exact
+-- derivative of its finite residual (Log/Deriv.lean).
+def logOddSum (n : ℕ) (z : ℝ) : ℝ :=
+  2*(∑ j ∈ Finset.range n,z^(2*j+1)/(2*j+1:ℕ))
+
+def logOddTail (n : ℕ) (z : ℝ) : ℝ :=
+  2*z^(2*n+1)/((2*n+1:ℕ)*(1-z^2))
+
+theorem logOdd_enclosure (n : ℕ) {z : ℝ} (hz : 0≤z) (hz1 : z<1) :
+    logOddSum n z≤Real.log ((1+z)/(1-z)) ∧
+    Real.log ((1+z)/(1-z))≤logOddSum n z+logOddTail n z := by
+  have hz2 : 0<1-z^2 := by nlinarith [mul_nonneg hz (sub_nonneg.mpr hz1.le)]
+  let F := fun t : ℝ => 1/2*Real.log ((1+t)/(1-t))-
+    ∑ j ∈ Finset.range n,t^(2*j+1)/(2*j+1:ℕ)
+  let G := fun t : ℝ => (t^2)^n/(1-t^2)
+  let H := fun t : ℝ => t^(2*n)/(1-z^2)
+  have hF (t : ℝ) (ht : t∈Set.Icc 0 z) :
+      HasDerivAt F (G t) t := by
+    simpa [F,G,Nat.cast_add,Nat.cast_mul,Nat.cast_one] using
+      (Real.hasDerivAt_half_log_one_add_div_one_sub_sub_sum_range n
+        (show -1<t by linarith [ht.1]) (ht.2.trans_lt hz1))
+  have hG : ContinuousOn G (Set.Icc 0 z) := by
+    dsimp [G]
+    apply ContinuousOn.div ((continuousOn_id.pow 2).pow n)
+      (continuousOn_const.sub (continuousOn_id.pow 2))
+    intro t ht
+    have ht0 : 0≤t := ht.1
+    have ht1 : t<1 := ht.2.trans_lt hz1
+    have hp : 0<1-t^2 := by nlinarith [mul_nonneg ht0 (sub_nonneg.mpr ht1.le)]
+    exact hp.ne'
+  have hH : Continuous H := by
+    dsimp [H]; fun_prop
+  have hiG := hG.intervalIntegrable_of_Icc hz
+  have hiH := hH.intervalIntegrable 0 z
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t ht => hF t (by simpa [Set.uIcc_of_le hz] using ht)) hiG
+  have hF0 : F 0=0 := by
+    simp [F,Finset.sum_eq_zero]
+  rw [hF0,sub_zero] at hFTC
+  have hmono := intervalIntegral.integral_mono_on hz hiG hiH (fun t ht => by
+    have ht0 : 0≤t := ht.1
+    have hsq := pow_le_pow_left₀ ht0 ht.2 2
+    dsimp [G,H]
+    rw [← pow_mul]
+    exact div_le_div_of_nonneg_left (by positivity) hz2 (by linarith))
+  have hder (t : ℝ) : HasDerivAt
+      (fun u : ℝ => u^(2*n+1)/((2*n+1:ℕ)*(1-z^2))) (H t) t := by
+    have hden : (0:ℝ)<((2*n+1:ℕ):ℝ)*(1-z^2) := by positivity
+    convert (hasDerivAt_pow (2*n+1) t).div_const
+      (((2*n+1:ℕ):ℝ)*(1-z^2)) using 1
+    dsimp [H]
+    simp only [Nat.add_sub_cancel]
+    field_simp [hden.ne',hz2.ne'] <;> ring
+  have hFTC' := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t _ => hder t) hiH
+  rw [hFTC,hFTC'] at hmono
+  have hzero : (0:ℝ)^(2*n+1)=0 := zero_pow (by omega)
+  simp only [hzero,zero_div,sub_zero] at hmono
+  have hlow := Real.sum_range_le_log_div hz hz1 n
+  unfold logOddSum logOddTail
+  dsimp [F] at hmono
+  push_cast at hlow ⊢
+  constructor
+  · linarith
+  · push_cast at hmono
+    linarith
+
+-- Dyadic range reduction is exactly x=2^k*y, 1<=y<2.
+-- The native binary length computation only proposes k; replay needs
+-- these algebraic premises and the finite rational enclosure.
+theorem dyadic_log_enclosure (n k : ℕ) {x y : ℝ}
+    (hy : 1≤y) (hy2 : y≤2) (hx : x=2^k*y) :
+    (k:ℝ)*logOddSum n (1/3)+logOddSum n ((y-1)/(y+1))≤Real.log x ∧
+    Real.log x≤(k:ℝ)*(logOddSum n (1/3)+logOddTail n (1/3))+
+      logOddSum n ((y-1)/(y+1))+logOddTail n ((y-1)/(y+1)) := by
+  have hy0 : 0<y := by linarith
+  have hy1 : 0<y+1 := by linarith
+  let z := (y-1)/(y+1)
+  have hz : 0≤z := by dsimp [z]; positivity
+  have hz1 : z<1 := by dsimp [z]; apply (div_lt_iff₀ hy1).2; linarith
+  have he : (1+z)/(1-z)=y := by
+    have hden : 1-z≠0 := by linarith
+    apply (div_eq_iff hden).2
+    dsimp [z]
+    field_simp [hy1.ne'] <;> ring
+  have H := logOdd_enclosure n hz hz1
+  rw [he] at H
+  have H2 := logOdd_enclosure n (show (0:ℝ)≤1/3 by norm_num) (by norm_num)
+  norm_num at H2
+  have hxlog : Real.log x=(k:ℝ)*Real.log 2+Real.log y := by
+    rw [hx,Real.log_mul (by positivity : (2:ℝ)^k≠0) hy0.ne',Real.log_pow]
+  rw [hxlog]
+  have Hlo := mul_le_mul_of_nonneg_left H2.1 (Nat.cast_nonneg k)
+  have Hhi := mul_le_mul_of_nonneg_left H2.2 (Nat.cast_nonneg k)
+  change (k:ℝ)*logOddSum n (1/3)+logOddSum n z≤_ ∧
+    _≤(k:ℝ)*(logOddSum n (1/3)+logOddTail n (1/3))+logOddSum n z+logOddTail n z
+  constructor <;> linarith [H.1,H.2]
+
+-- Both branches of the native totient estimator have exact support.
+theorem totient_coarse_caps {q : ℕ} (hq : 3≤q) :
+    (2:ℝ)≤q.totient ∧ (q.totient:ℝ)≤q := by
+  have hp := Nat.totient_pos.mpr (show 0<q by omega)
+  have h2 : 2≤q.totient := by
+    by_contra! h
+    have hd := Nat.dvd_two_of_totient_le_one (show 0<q by omega) (by omega : q.totient≤1)
+    have H := Nat.le_of_dvd (by decide : 0<2) hd
+    omega
+  exact ⟨by exact_mod_cast h2,by exact_mod_cast Nat.totient_le q⟩
+
+theorem totient_exact_census (q : ℕ) :
+    q.totient = ((Finset.range q).filter (fun a => a.Coprime q)).card := by
+  rw [Nat.totient_eq_card_coprime]
+  simp only [Nat.coprime_comm]
+
+#print axioms logOdd_enclosure
+#print axioms dyadic_log_enclosure
+#print axioms totient_coarse_caps
+#print axioms totient_exact_census
+
 end Dashi.GRHEPIntervalAcquisitionExact
