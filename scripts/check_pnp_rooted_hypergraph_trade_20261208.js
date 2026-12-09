@@ -15,17 +15,20 @@ function hyperTrade(K,n,Q,cap,opts={}){
  let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
  for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
  if(opts.cover){const z=coverObstruction(K,n,H,scopes,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"cover original witness");return done("WITNESS",{witness:String(x)})}
- if(opts.coverWeld&&opts.quotient){
-  const clauses=[],seen=new Set(),cap=Math.min(10000000,Math.floor(B.left/8)),P=new K.Work(cap),st={};
+ if((opts.coverWeld||opts.coverMonitor)&&opts.quotient){
+  const clauses=[],masks=[],seen=new Set(),cap=Math.min(10000000,Math.floor(B.left/8)),P=new K.Work(cap),st={};
   let stop=null;
   try{let z=coverObstruction(K,n,H,scopes,fixed,P,st,{coverCore:true,coverFirst:true,coverTie:true,coverMinCore:true,coverCoreWidth:6,coverMemo:128,coverReplay:true,coverPublish:(mask,W)=>{
-    let c=[];for(let t=mask;t;){W.pay(1+Math.ceil(n/32));let z=t&-t;t^=z;c.push(-z.toString(2).length)}W.pay(1+c.length);let key=c.join(",");if(!seen.has(key)){seen.add(key);clauses.push(c)}
+    let c=[];for(let t=mask;t;){W.pay(1+Math.ceil(n/32));let z=t&-t;t^=z;c.push(-z.toString(2).length)}W.pay(1+c.length);let key=c.join(",");if(!seen.has(key)){seen.add(key);clauses.push(c);masks.push(mask)}
    }});stop=z.y?"positive prepass":z.reason}
   catch(e){if(!(e instanceof K.Refusal))throw e;stop="bounded prepass"}
   B.pay(cap-P.left);stats.coverWeld={work:cap-P.left,stop,clauses:clauses.length,proofRoots:st.coverProofRoots??0,proofNodes:st.coverProofNodes??0,firstClauses:clauses.slice(0,4)};
   // These verified clauses are consequences of the restricted source.
   // They participate in the residual conjunction before any state merge.
-  for(let c of clauses){B.pay(1+c.length);cross.push(c)}
+  if(opts.coverMonitor){
+   const index=K.supportCoreIndex(n,masks,B,"rare");let support=0n;for(let j=0;j<masks.length;j++){B.pay(1+Math.ceil(n/32));support|=masks[j];index.insert(j)}
+   opts={...opts,monitor:{find:x=>index.find(x),cores:masks,support,stats:index.stats}};
+  }else for(let c of clauses){B.pay(1+c.length);cross.push(c)}
  }
  if(opts.quotient){const z=quotientFabric(n,scopes,cross,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(K.valid(F,x),"quotient original witness");return done("WITNESS",{witness:String(x)})}
  if(opts.chart){const z=binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"chart original witness");return done("WITNESS",{witness:String(x)})}
@@ -519,10 +522,31 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  }
  const limit=opts.quotientStates??8192;if(!Number.isSafeInteger(limit)||limit<1)throw Error("quotient state cap");
  stats.quotientFree=q;stats.quotientFactors=C.length;stats.quotientWidth=0;stats.quotientMaxStates=1;stats.quotientTransitions=0;stats.quotientTotalStates=1;stats.quotientSemanticMax=0;stats.quotientMaxPrefixes="1";stats.quotientLayers=[];stats.quotientAudit=0;
- let live=0,layer=[{ids:roots,count:1n}],layers=[layer],countBits=1+Math.ceil(q/32);
+ const monitor=opts.monitor,word=1+Math.ceil(n/32);
+ if(monitor)Object.assign(stats,{coverMonitorPrunes:0,coverMonitorKeyHits:0,coverMonitorCalls:0,coverMonitorAudit:0,coverMonitorIndex:monitor.stats});
+ function deadRepresentative(ids,rep,stage){
+  if(!monitor||!monitor.cores.length)return false;
+  let mask=rep;B.pay(word);
+  // Only a positive retained singleton can certify a future selected
+  // triple. Do not infer a selected bit from a coarse class identity.
+  for(let id of ids){B.pay();let a=atoms[id];if(a.L.length!==1)continue;let l=a.L[0];if((a.rule===0?l<0:l>0)){B.pay(word);mask|=(1n<<BigInt(Math.abs(l)-1))&monitor.support}}
+  stats.coverMonitorCalls++;let z=monitor.find(mask);if(z===null)return false;
+  if((mask&monitor.cores[z])!==monitor.cores[z])throw Error("monitor inclusion");
+  stats.coverMonitorPrunes++;
+  // Independent small-case check of the *entire* residual function.
+  if(opts.quotientAudit&&q<=12)for(let x=0;x<(1<<(q-stage));x++){
+   B.pay(1+ids.length);let ok=true;for(let id of ids){let a=atoms[id],count=0;
+    for(let l of a.L){B.pay();count+=Number(Boolean(x>>(rank[Math.abs(l)]-stage)&1)===(l>0))}
+    if(a.rule===2?count===0:count!==a.rule){ok=false;break}
+   }
+   if(ok)throw Error("monitor rejected live residual");stats.coverMonitorAudit++
+  }
+  return true
+ }
+ let live=0,layer=[{ids:roots,count:1n,...(monitor?{rep:0n}:{})}],layers=[layer],countBits=1+Math.ceil(q/32);
  for(let i=0;i<q;i++){
   B.pay();live+=starts[i]-ends[i];stats.quotientWidth=Math.max(stats.quotientWidth,live);
-  const next=[],keys=new Map();let prefixes=0n;
+  const next=[],keys=new Map(),dead=monitor?new Set():null;let prefixes=0n;
   for(let a of layer){
    a.edges=[-1,-1];let pinned=null;
    if(opts.quotientLazy&&opts.quotientIndexed){
@@ -539,7 +563,14 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
     else{for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
      if(bad)continue;ids=close(ids)}
     if(!ids)continue;if(!pinned)ids=pairNormal(ids);if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
-    if(j===undefined){if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n});stats.quotientTotalStates++}
+    if(j===undefined){
+     let rep=0n;
+     if(monitor){B.pay(word);if(dead.has(key)){stats.coverMonitorKeyHits++;continue}
+      rep=a.rep|(b?((1n<<BigInt(order[i]-1))&monitor.support):0n);
+      if(deadRepresentative(ids,rep,i+1)){B.pay(1+ids.length);dead.add(key);continue}
+     }
+     if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n,...(monitor?{rep}:{})});stats.quotientTotalStates++
+    }
     next[j].count+=a.count;prefixes+=a.count;a.edges[b]=j;
    }
   }
@@ -626,7 +657,7 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
   while(T.length<4*k){let C=new Set();while(C.size<3)C.add(rnd(3*k));add([...C])}
   for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
   let a=lift(3*k,T),r=run(a,{quotientStates:2048}),count=null;
-  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");if(count)ck(BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(count),"small exact count");small.push({kind:"random",k,t,count});if(obstruction){let z=run(a,{cover:true,coverCore:true,coverMemo:2048,coverReplay:true,coverAudit:true}),w=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverWeld:true});ck((z.status==="WITNESS")===(count>0)&&Number(z.stats.coverCount??0)===count,"cover small exact count");ck((w.status==="WITNESS")===(count>0),"transport small truth");if(count)ck(Number(w.stats.quotientLayers.at(-1)?.prefixes??1)===count,"transport exact count");controls.push({kind:"cover-small",k,t,count,cover:z,weld:w})}}
+  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");if(count)ck(BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(count),"small exact count");small.push({kind:"random",k,t,count});if(obstruction){let z=run(a,{cover:true,coverCore:true,coverMemo:2048,coverReplay:true,coverAudit:true}),w=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverWeld:true});ck((z.status==="WITNESS")===(count>0)&&Number(z.stats.coverCount??0)===count,"cover small exact count");ck((w.status==="WITNESS")===(count>0),"transport small truth");if(count)ck(Number(w.stats.quotientLayers.at(-1)?.prefixes??1)===count,"transport exact count");let m=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverMonitor:true});ck((m.status==="WITNESS")===(count>0),"monitor small truth");if(count)ck(Number(m.stats.quotientLayers.at(-1)?.prefixes??1)===count,"monitor exact count");controls.push({kind:"cover-small",k,t,count,cover:z,weld:w,monitor:m})}}
   rows.push({kind:"random-x3c",k,t,n:a.n,u:a.u,count,planted:t%2===0,result:r})
  }
  // Inconsistent original X3C with every element occurring multiple times.
@@ -708,7 +739,8 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
    let first=run(a,{cover:true,coverMemo:2048,coverCore:true,coverFirst:true,coverTie:true,coverCoreWidth:8});
    let minCore=run(a,{cover:true,coverMemo:2048,coverCore:true,coverFirst:true,coverTie:true,coverCoreWidth:8,coverMinCore:true});
    let weld=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverWeld:true});
-   rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall,core,first,minCore,weld})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
+   let monitor=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverMonitor:true});
+   rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall,core,first,minCore,weld,monitor})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
   }
  }
  let z=run(hub(4),{},0);ck(z.status==="UNKNOWN","zero cap");controls.push({kind:"budget",result:z});
