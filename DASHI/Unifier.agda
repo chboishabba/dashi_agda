@@ -571,6 +571,11 @@ import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as GovernanceTOE
 import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact as LegalCompliance
 open import Agda.Builtin.Bool using (Bool; false; true)
+-- TOE ternary-27: retain dependent residual; never identify a three-edge boundary with its face.
+import DASHI.ComputerScience.Ternary27ResidualProgramDecisionBridgeExact as Recoverable27TOE
+import DASHI.Reasoning.TrialecticBoundaryFaceNonfactorabilityExact as Face27TOE
+import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
+
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 import DASHI.Unified.NavierStokesBM2TOEConvergenceExact as NSBM2TOE
 
@@ -1965,6 +1970,8 @@ unifierIbrahimCurrentQidDoesNotIdentifyHistoricalTitle =
 -- These are two independent 27-state owners. No same-carrier assertion follows.
 import DASHI.Core.ConsumerDescentMinimalObserverExact as TOE27Descent
 import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as TOE27Orbit
+-- These are two independent 27-state owners. No same-carrier assertion follows.
+import DASHI.Core.ConsumerDescentMinimalObserverExact as TOE27Descent
 import Data.Empty as TOE27Empty
 
 toeTernary27FaceCannotDescend :
@@ -8231,3 +8238,6 @@ unifierQuantumMereologyTOEReceipt =
 unifierQuantumMereologyTOEReceiptZKPFrame : ParetoSnowballTOE.TOEZKPFrame
 unifierQuantumMereologyTOEReceiptZKPFrame =
   QMT.canonicalQuantumMereologyTOEZKPFrame
+  ∀ {Outcome : Set} → (consumer : Recoverable27TOE.Orbit.TritTriple → Outcome) →
+  Recoverable27TOE.Descent.ConsumerSufficient Recoverable27TOE.ternary27ExactCodeObserver consumer
+toeTernary27DependentCodePreservesConsumer = Recoverable27TOE.ternary27ExactCodeAdequateForEveryConsumer
