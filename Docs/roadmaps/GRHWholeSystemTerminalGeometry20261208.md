@@ -1883,3 +1883,88 @@ still absent, DNS clone refused; no native compile, kernel acceptance,
 CI, merge or measured speedup. Remaining A/B gates, byte-to-FrameTrace
 formal refinement, durable recovery, V3 integrated root/field/FFT
 qualification and independent RH remain as previously recorded.
+
+
+### 9 December — resident same-chart modes and divisor projections
+
+Entry 4129b3fb. Reference graph commits 5e678a3b, 820d54d4,
+ae1ccaf2; SLR native #91 at 4b0e05cd99c3dab7892a6184b8498c34c7d9b553.
+The original V3 DynamicGraph selects ONE certified field and joint plan,
+retains its phase/chart, convolution kernel owner, append-only signed
+builder and Paid table. Each newly admitted exact histogram section owns
+immutable forward CT input and its own inverse CT plans. Do not change
+the input to a CT with memoized point(stage,index). The same original
+demand header now owns ResidentModes: each requested coordinate records
+the last compiled generation and root; subsequent reads request only
+missing suffix sections and append original plus edges. Unqueried modes
+may need all previous sections. Failure in a delta callback/merge does
+not advance that coordinate's generation; prior valid compiled subnodes
+may remain. A copied old root keeps its original meaning; forwardRoots
+vector borrow is invalidated by append. Paid still independently charges
+the unpaid closure. No inference of zero new graph work for a new epoch.
+
+Divisor projection uses the same resident fold over coordinates on each
+coarse chart; per-section inverse input is immutable original inflated
+fine modes, and separately retained nonunit bins are folded at their
+coarse addresses. This replaces the intermediate inverse cache reset
+approach. A fine nonunit can become a coarse unit. The combined integer
+mass (including nonunits) must fit the ORIGINAL bound < field prime;
+no silent field reselection or addition across fields. 32 appended
+sections and original graph/table/trit limits. Exhausted histogram
+admission and interval compatibility are enforced in the Rust owner.
+A lazy read refusal need not roll back already admitted histogram scope.
+
+Formal additions in original GRHJournalEuclideanExact: histFold_append,
+fixedMode_add/reopen/reopen_assoc, histMass_add, resident_bin_lt,
+resident_lift_unique, coarseBin_add, unit_nonunit_partition,
+coarseBin_sideband, coarseBin_reopen, coarseBin_lt. Literal finite residue
+mass, same-chart semiring readout, exact suffix fold and unique integer
+lift under combined mass bound. The unit predicate is Nat.Coprime;
+the original chart inflation/FFT/byte correspondence remains a separate
+acceptance obligation. Terminal statically matched audit set 60/60;
+not a Lean kernel run.
+
+SLR Rust opt-in v3-resident feature consumes private exhausted Histogram,
+checks scope and mass before native append, wraps the original V3 local
+ABI (reference adapter, no new C++ product planner). Observations carry
+scope, epoch, chart and requested modes; no external spectrum merge.
+Signed replay optionally invokes original ScopedDynamicRead against
+exact compiled bytes and selected roots. Coarse reconstruction compared
+to independent integer bin fold. The local build.rs binds all 15
+transitive quoted C/C++ include source blobs, no downloads, Linux LP64
+host-only, local 90-second compiler command guards. Final dynamic
+adapter blob a08c7aec, demand header e399bae0. Rust crate default feature
+unchanged; no new Cargo dependencies. Resident CLI independently checks
+the complete interval and all original DPR1/DPJ1 sections, refuses
+partial/excess/mismatched input, compares repeated read and fresh whole
+backend on same chart and publishes only on success. Full signed V3
+and Rust CLI tests written, not run.
+
+Executed focused native qualification, with all four exact committed
+file blobs reconstructed locally and hash-verified:
+demand.hpp e399bae00c2413574faaa418c97c07f5c8785a9c;
+convolution_demand.hpp 8c14508f720b9d614c3978edf4f4c637f13caca5;
+check_resident_demand.cpp 7592783fb46dc0a249f90178244b4ee5173f82af;
+check_convolution_demand.cpp 0ea364cd57c7f0402d7884a65ceb28dbc1642c1b.
+Both -O2 -Wall -Wextra -Werror and -O1 -g UBSan (nonrecovering)
+compiled and executed with timeout90, both suites PASS:
+modes=172 repeated=120 suffix=32 refusals=16 evaluated_cells=3025;
+comparisons=1102 selected_cells=29345 full_cells=49386 repeat_batches=32
+kernel_loads=16 resident_modes=48 resident_repeats=16.
+Actual shared CT, Paid, ResidentModes and original Rader/Bluestein
+ConvolutionRows in the focused independent modular graph fixture,
+not full production signed V3 or GMP admission. Eight convolution
+shapes in each direction; added delta comparisons, same retained
+kernel loads, paid old roots and repeat zero-new-cell controls.
+Exact committed reference checker 6bd11da594a095a0564b60faa8592e7ab9f83328
+executed against original pinned Python wire replay: 30 histogram
+squares, 120 same-chart mode squares, 210 divisor/sideband coordinates,
+287 torn-prefix refusals, four valid boundaries. Mixed native CLI
+option has five cases and three refusals, not executed.
+
+Remaining: full original V3/GMP compile and signed replay, Cargo locked
+feature build/parity/CLI, kernel audit, formal byte-to-trace and chart
+correspondence, persistence/crash recovery, resource/performance
+qualification (no timing gain claimed). Direct repository checkout
+DNS failed and raw URL unavailable; local rustc/cargo/lean/lake/agda
+absent, only focused C++ and Python runs executed. No CI or merge.
