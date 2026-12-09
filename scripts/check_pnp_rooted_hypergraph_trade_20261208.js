@@ -273,7 +273,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  }
  // Monotone selected-triple nogoods, replayed by original row exhaustion.
  const learned=[],proofs=[];
- const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,opts.coverMinCore?"rare":true):null;
+ const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,opts.coverMinCore?"rare":true,opts.coverPublicationWindow??0):null;
  if(ci)Object.assign(stats,{coverCoreHits:0,coverCoreBackjumps:0,coverCorePublications:0,coverCoreMaxSize:0,coverCoreChecks:0,coverCoreIndex:ci.stats});
  // Independent source-row proof replay. Child proof nodes are shared;
  // the checker computes each conclusion from original row alternatives.
@@ -422,7 +422,10 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   }
   let count=0n,x=0n,core=0n,children=[];
   let blocked=[];
-  for(let t=rv[row]&~best;t;){B.pay(w);let l=t&-t;t^=l;let v=vId.get(l),bad=chosen&conf[v];if(!bad)throw Error("cover blocker");if(opts.coverMinCore)blocked.push({v,bad});else{let blocker=bad&-bad;core|=blocker;children.push({v,blocker})}}
+  function collectBlocked(){for(let t=rv[row]&~best;t;){B.pay(w);let l=t&-t;t^=l;let v=vId.get(l),bad=chosen&conf[v];if(!bad)throw Error("cover blocker");if(opts.coverMinCore)blocked.push({v,bad});else{let blocker=bad&-bad;core|=blocker;children.push({v,blocker})}}}
+  // Only min-core mode can defer blocked alternatives without changing
+  // proof child order. A witness/backjump has no row proof to construct.
+  if(!(opts.coverDeferredProof&&opts.coverMinCore))collectBlocked();
   // The optional value policy uses the source incidence only. It never
   // receives a planted endpoint. Every original branch remains available.
   let choices=null;
@@ -442,6 +445,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    core|=z.core&~l;children.push({v,child:z});
   }
   if(count)return {count,x};
+  if(opts.coverDeferredProof&&opts.coverMinCore)collectBlocked();
   if(opts.coverMinCore){
    let unresolved=[];
    for(let c of blocked){B.pay(w);let z=c.bad&core;if(z)children.push({v:c.v,blocker:z&-z});else unresolved.push(c)}
@@ -1151,7 +1155,7 @@ function cutModularCampaign(K,dense=true,search=false){
   // Mixed-sign controls have no required one-defect base: use original
   // source unchanged, never the productive relaxation of multiple defects.
   const r=hyperTrade(K,a.n,originalOnly?{F:a.F}:Q,B.left,{...opts,...extra});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original endpoint");
-  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst,scalarScores:s.coverScalarScores,scalarHits:s.coverScalarHits,owned:s.coverOwnedForces,delta:s.coverCoreIndex?.coreDeltaLookups,fallback:s.coverCoreIndex?.coreDeltaFallbacks,deltaTests:s.coverCoreIndex?.coreDeltaTests}
+  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst,scalarScores:s.coverScalarScores,scalarHits:s.coverScalarHits,owned:s.coverOwnedForces,delta:s.coverCoreIndex?.coreDeltaLookups,fallback:s.coverCoreIndex?.coreDeltaFallbacks,deltaTests:s.coverCoreIndex?.coreDeltaTests,pubQueries:s.coverCoreIndex?.corePublicationQueries,pubTests:s.coverCoreIndex?.corePublicationTests,pubRetired:s.coverCoreIndex?.corePublicationRetired,pubOverflow:s.coverCoreIndex?.corePublicationOverflow}
  }
  function liftRows(n,C){
   const F=[[1]];for(let R of C){let c=[-1,...R.map(l=>l>0?l+1:l-1)];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
@@ -1169,7 +1173,32 @@ function cutModularCampaign(K,dense=true,search=false){
   if(name==="F2-odd")ck(f2.prunes>0,"F2 control");
   controls.push({name,count,base,f2,f3,both});
  }
- if(search==='delta'){
+ if(search==='publication'){
+  let seed=137369,queries=0,stale=0,cores=[],B=new K.Work(80000000),ix=K.supportCoreIndex(12,cores,B,"rare",8);
+  const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+  for(let t=0;t<2048;t++){
+   let mask=BigInt(rnd(4096)),bit=1n<<BigInt(rnd(12));mask&=~bit;
+   const p=ix.probe(mask);ck(p.hit===ix.find(mask),"parent probe");
+   if(p.hit===null){for(let j=0;j<t%5;j++){cores.push(BigInt(1+rnd(4095)));ix.insert(cores.length-1);stale++}
+    ck(ix.probe(mask|bit,p.token,bit).hit===ix.find(mask|bit),"publication delta probe");queries++}
+   if(t%7===0){cores.push(BigInt(1+rnd(4095)));ix.insert(cores.length-1)}
+  }
+  // Explicit retirement, equal-pivot precedence, journal overflow, empty
+  // core and foreign token. All compare exact ID, not just hit existence.
+  const cc=[14n,13n,4n,8n,16n,0n],jj=K.supportCoreIndex(8,cc,B,"rare",2);
+  jj.insert(0);let p=jj.probe(3n);jj.insert(1);ck(jj.probe(15n,p.token,12n).hit===jj.find(15n),"invalid extension fallback");
+  let t=jj.probe(1n);jj.insert(2);jj.insert(3);jj.insert(4);ck(jj.probe(5n,t.token,4n).hit===jj.find(5n),"overflow");
+  let u=jj.probe(1n);jj.insert(5);ck(jj.probe(3n,u.token,2n).hit===5,"empty publication");ck(jj.probe(3n,{},2n).hit===5,"foreign token");
+  controls.push({name:"publication-index",queries,stale,stats:ix.stats,explicit:jj.stats});
+  const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]];
+  const cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true};
+  for(let mask=0;mask<64;mask++){
+   const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),base=run(a,cfg,true),opt=run(a,{...cfg,coverPublicationWindow:64,coverDeferredProof:true},true);
+   ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,"same publication trace "+mask);
+   for(let z of [base,opt]){ck((z.status==="WITNESS")===(count>0),"publication truth "+mask);if(count)ck(Number(z.count)===count,"publication count "+mask)}
+   controls.push({name:"publication-"+mask,count,base,opt})
+  }
+ }else if(search==='delta'){
   let seed=136369,queries=0,stale=0,cores=[],B=new K.Work(80000000),ix=K.supportCoreIndex(8,cores,B,"rare");
   const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
   for(let t=0;t<512;t++){
@@ -1230,7 +1259,9 @@ function cutModularCampaign(K,dense=true,search=false){
    let a=liftRows(T.length,C),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);ck(K.valid(a.F,x),"heldout plant");
    if(search){
     const cfg={cover:true,coverCore:true,coverMinCore:true,coverFirst:true,coverTie:true,coverMemo:2048,coverCoreWidth:8};
-    if(search==='delta'){
+    if(search==='publication'){
+     const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true};const base=run(a,old),pub=run(a,{...old,coverPublicationWindow:64}),opt=run(a,{...old,coverPublicationWindow:64,coverDeferredProof:true});for(let z of [pub,opt])if(base.status==='WITNESS'&&z.status==='WITNESS')ck(base.nodes===z.nodes&&base.branches===z.branches&&base.coreHits===z.coreHits&&base.backjumps===z.backjumps,'same dense publication trace');rows.push({k,t,n:a.n,base,pub,opt})
+    }else if(search==='delta'){
      const base=run(a,cfg),owned=run(a,{...cfg,coverScalarScore:true,coverOwnedForces:true}),opt=run(a,{...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true});
      for(let z of [owned,opt])if(base.status==="WITNESS"&&z.status==="WITNESS")ck(base.nodes===z.nodes&&base.branches===z.branches&&base.coreHits===z.coreHits&&base.backjumps===z.backjumps,"same dense delta trace");
      rows.push({k,t,n:a.n,base,owned,opt})
@@ -1251,4 +1282,4 @@ function cutModularCampaign(K,dense=true,search=false){
 }
 
 module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
