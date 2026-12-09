@@ -34,7 +34,14 @@ class DynamicGraph {
  std::unique_ptr<void,decltype(&dashi_graph_close)> field;
  uint64_t prime;unsigned order;unit_chart fine;
  Builder b;std::map<uint64_t,std::size_t> constants;
- const std::vector<uint64_t> hist;Roots spectrum;
+ // Immutable per-section input plans; hist is only the current exact sum.
+ // All old root IDs retain their original meaning in the append-only builder.
+ std::vector<uint64_t> hist;const std::vector<uint64_t> initialHist;Roots spectrum;
+ struct Delta {std::vector<uint64_t> hist;std::unique_ptr<demand::CT> plan;};
+ std::vector<Delta> deltas;
+ struct ModeState {std::size_t generation,root;};
+ std::map<unsigned,ModeState> cumulative;
+ static constexpr std::size_t maxDeltas=32;
  std::unique_ptr<demand::ConvolutionRows> convolutionRows;
  std::size_t raderKernels=0,blueKernels=0;
  std::unique_ptr<demand::CT> forwardPlan;std::map<unsigned,std::unique_ptr<demand::CT>> inversePlans;
@@ -42,7 +49,7 @@ class DynamicGraph {
  std::map<std::tuple<Op,std::size_t,std::size_t>,std::size_t> forks;
  demand::Paid<Receipt> paid;std::size_t paidBits=0;bool paidAdmitted=false;
 public:
- explicit DynamicGraph(unsigned q,uint64_t B,Context c,std::vector<uint64_t> counts,Limits l={}):Q(q),bound(B),ctx(c),lim(l),field(dashi_graph_open(q,B),dashi_graph_close),prime(0),order(0),b(c,l),hist(std::move(counts)){
+ explicit DynamicGraph(unsigned q,uint64_t B,Context c,std::vector<uint64_t> counts,Limits l={}):Q(q),bound(B),ctx(c),lim(l),field(dashi_graph_open(q,B),dashi_graph_close),prime(0),order(0),b(c,l),hist(std::move(counts)),initialHist(hist){
   require(bool(field)&&chart_any(Q,&fine),"dynamic field/chart");prime=dashi_graph_prime(field.get());order=dashi_graph_order(field.get());require(prime>bound,"mass bound");
   require(hist.size()==Q,"histogram shape");uint64_t mass=0;for(auto n:hist){require(n<=bound-mass,"histogram mass");mass+=n;}
   convolutionRows=std::make_unique<demand::ConvolutionRows>(order);
@@ -52,6 +59,27 @@ public:
  DynamicGraph(const DynamicGraph&)=delete;DynamicGraph& operator=(const DynamicGraph&)=delete;
  DynamicGraph(DynamicGraph&&)=delete;DynamicGraph& operator=(DynamicGraph&&)=delete;
  unsigned jointOrder() const{return dashi_graph_joint_order(field.get());}
+ uint64_t fieldPrime() const{return prime;}
+ unsigned phaseOrder() const{return order;}
+ uint64_t phaseRoot() const{return dashi_graph_phase(field.get(),1%order);}
+ unsigned modeCount() const{return fine.n;}
+ std::size_t generation() const{return deltas.size();}
+ // Trusted local exact-census adapter, not a proof decoder. The Rust
+ // owner admits complete interval scopes before calling this method.
+ // No field reselection, no reinterpretation of cached CT input points.
+ // A failed shape/mass/resource check does not publish a new generation.
+ void appendHistogram(const std::vector<uint64_t>& counts){
+  require(counts.size()==Q&&deltas.size()<maxDeltas,"resident section scope");
+  uint64_t mass=0;for(auto n:hist){require(n<=bound-mass,"old histogram mass");mass+=n;}
+  for(auto n:counts){require(n<=bound-mass,"resident total mass");mass+=n;}
+  auto next=hist;for(unsigned i=0;i<Q;++i)next[i]+=counts[i];
+  Delta delta{counts,makePlan(fine,false)};
+  deltas.push_back(std::move(delta)); // all fallible staging before publication
+  hist.swap(next);spectrum.clear();
+  // Inverse CT caches are tied to immutable spectrum inputs. Never
+  // feed changed inputs into old point(stage,index) memoization.
+  inversePlans.clear();projected.clear();
+ }
  std::pair<std::size_t,std::size_t> convolutionKernels() const{return {raderKernels,blueKernels};}
  static DynamicGraph fromTranscript(unsigned q,uint64_t B,Context c,const Bytes& bytes,uint64_t lo,uint64_t hi,Limits l={}){
   require(q&&q<=CRT_MAX,"histogram modulus");std::vector<uint64_t> counts(q);require(dashi_graph_histogram(bytes.data(),bytes.size(),lo,hi,q,counts.data(),counts.size()),"complete proof transcript");return DynamicGraph(q,B,c,std::move(counts),l);
@@ -96,7 +124,24 @@ private:
    [&](std::size_t r,uint64_t e){return multiply(r,dashi_graph_phase(field.get(),e));},
    [&](const Roots& x){return sum(x);});
  }
- std::size_t mode(unsigned k){return coefficient(*forwardPlan,k,[&](unsigned i){return constant(hist[fine.residue[i]]);});}
+ std::size_t mode(unsigned k){
+  require(k<fine.n,"mode scope");
+  auto it=cumulative.find(k);
+  if(it==cumulative.end()){
+   auto root=coefficient(*forwardPlan,k,[&](unsigned i){return constant(initialHist[fine.residue[i]]);});
+   it=cumulative.emplace(k,ModeState{0,root}).first;
+  }
+  auto& m=it->second;
+  // A previously paid mode reopens only its missing delta plans and
+  // exact addition edges. An unqueried mode traverses all its sections.
+  while(m.generation<deltas.size()){
+   auto& d=deltas[m.generation];
+   auto r=coefficient(*d.plan,k,[&](unsigned i){return constant(d.hist[fine.residue[i]]);});
+   auto joined=sharedFork(Op::plus,m.root,r);
+   m.root=joined;++m.generation;
+  }
+  return m.root;
+ }
  std::size_t directMode(unsigned k){
   require(k<fine.n,"mode scope");Roots terms;
   for(unsigned j=0;j<fine.n;++j){unsigned a=j,bk=k;uint64_t e=0;for(unsigned i=0;i<fine.axes;++i){unsigned m=fine.radix[i];e+=uint64_t(order/m)*(a%m)*(bk%m);a/=m;bk/=m;}
@@ -158,6 +203,50 @@ public:
  Answer read(const Bytes& bytes){require(bytes==expected,"compiled graph identity");return receiver.read(bytes,view);}
 };
 } // namespace
+#ifdef DASHI_RESIDENT_ABI
+// Local qualification ABI. The Rust scope/Histogram owner is the caller;
+// raw C counts are not proof-bearing. Exceptions never cross the ABI.
+using ResidentGraph=dashi::hyperfabric::operations::DynamicGraph;
+extern "C" {
+void* dashi_resident_open(unsigned q,uint64_t bound,const uint64_t* bins,size_t n){
+ try{
+  if(!bins||!q||q>CRT_MAX||n!=q)return nullptr;
+  dashi::hyperfabric::Limits l;l.cells=1500000;l.table_bits=160000000;l.trits=100000000;
+  return new ResidentGraph(q,bound,{1,2,3},std::vector<uint64_t>(bins,bins+n),l);
+ }catch(...){return nullptr;}
+}
+void dashi_resident_close(void* h){delete static_cast<ResidentGraph*>(h);}
+int dashi_resident_info(const void* h,uint64_t* p,unsigned* order,uint64_t* root,unsigned* modes,size_t* gen){
+ if(!h||!p||!order||!root||!modes||!gen)return 0;
+ const auto& g=*static_cast<const ResidentGraph*>(h);
+ *p=g.fieldPrime();*order=g.phaseOrder();*root=g.phaseRoot();*modes=g.modeCount();*gen=g.generation();return 1;
+}
+int dashi_resident_append(void* h,const uint64_t* bins,size_t n){
+ try{if(!h||!bins||!n||n>CRT_MAX)return 0;static_cast<ResidentGraph*>(h)->appendHistogram(std::vector<uint64_t>(bins,bins+n));return 1;}catch(...){return 0;}
+}
+int dashi_resident_modes(void* h,const unsigned* ks,size_t n,uint64_t* out,size_t* cells,size_t* compiled,int external){
+ try{
+  if(!h||!ks||!out||!cells||!compiled||!n||n>CRT_MAX||(external!=0&&external!=1))return 0;
+  auto& g=*static_cast<ResidentGraph*>(h);auto roots=g.selectModes(std::vector<unsigned>(ks,ks+n));
+  auto a=g.readPaid(roots);
+  if(external){
+   dashi::hyperfabric::operations::ScopedDynamicRead checked(g,roots);
+   dashi::hyperfabric::require(checked.read(checked.bytes()).values==a.values,"resident signed replay");
+  }
+  std::vector<uint64_t> v;for(const auto& x:a.values)v.push_back(g.readback(x.r));
+  std::copy(v.begin(),v.end(),out);*cells=a.counts.cells;*compiled=g.compiledCells();return 1;
+ }catch(...){return 0;}
+}
+int dashi_resident_project(void* h,unsigned q,uint64_t* out,size_t n){
+ try{
+  if(!h||!out||!q||q>CRT_MAX||n!=q)return 0;
+  auto& g=*static_cast<ResidentGraph*>(h);auto roots=g.project(q);auto a=g.readPaid(roots);
+  std::vector<uint64_t> v;for(const auto& x:a.values)v.push_back(g.readback(x.r));
+  std::copy(v.begin(),v.end(),out);return 1;
+ }catch(...){return 0;}
+}
+}
+#endif
 #ifdef DASHI_DYNAMIC_GRAPH_TEST
 int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric::operations;
  size_t checks=0,modes=0,counts=0,refusals=0,full=0,sparse=0;auto ck=[&](bool x){require(x,"test failure");++checks;};auto reject=[&](auto f){try{f();}catch(const std::runtime_error&){++refusals;return;}throw std::runtime_error("expected refusal");};
@@ -189,6 +278,26 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
   auto best=g.readBestModes({1,c.n/2+1,c.n-2});ck(g.readback(best.answer.values[0].r)==ref[1]&&g.readback(best.answer.values[1].r)==ref[c.n/2+1]&&g.readback(best.answer.values[2].r)==ref[c.n-2]);ck(g.readBestModes({1,c.n/2+1,c.n-2}).quoted==0);
   auto [r,b]=g.convolutionKernels();rader+=r;blue+=b;
   ScopedDynamicRead external(g,selected);ck(external.read(external.bytes()).values==ans.values);
+ }
+ // Actual resident graph, with all previous paid roots still valid.
+ // Include nonunit bins, an unqueried mode and a second append.
+ for(unsigned Q:{1,8,49,121,1031,2039}){
+  std::vector<uint64_t> a(Q),b(Q),c(Q),total(Q);
+  for(unsigned n=2;n<=500;++n){bool p=true;for(unsigned d=2;d<=n/d;++d)if(n%d==0){p=false;break;}if(p)++(n<=100?a:n<=250?b:c)[n%Q];}
+  DynamicGraph g(Q,500,ctx,a,big);auto prime=g.fieldPrime(),root=g.phaseRoot();auto order=g.phaseOrder();unit_chart chart;ck(chart_any(Q,&chart));
+  std::vector<unsigned> ks{0,chart.n-1};auto old=g.selectModes(ks);auto oldPaid=g.readPaid(old);auto kernels=g.convolutionKernels();
+  for(unsigned step=0;step<2;++step){
+   g.appendHistogram(step?c:b);ck(g.generation()==step+1&&g.fieldPrime()==prime&&g.phaseRoot()==root&&g.phaseOrder()==order);
+   ck(g.readPaid(old).counts.cells==0&&g.readPaid(old).values==oldPaid.values);
+   auto selected=g.selectModes({0,chart.n-1,chart.n/2});auto answer=g.readPaid(selected);uint64_t expected[CRT_MAX];ck(g.reference(expected));
+   ck(g.readback(answer.values[0].r)==expected[0]&&g.readback(answer.values[1].r)==expected[chart.n-1]&&g.readback(answer.values[2].r)==expected[chart.n/2]);
+   ck(g.readPaid(selected).counts.cells==0);
+   ScopedDynamicRead external(g,selected);ck(external.read(external.bytes()).values==answer.values);
+   for(unsigned i=0;i<Q;++i)total[i]=a[i]+b[i]+(step?c[i]:0);
+   auto projected=g.readPaid(g.projectSelected(Q,{0,Q-1}));ck(g.readback(projected.values[0].r)==total[0]&&g.readback(projected.values[1].r)==total[Q-1]);
+  }
+  auto gen=g.generation();auto invalid=a;invalid[0]=501;reject([&]{g.appendHistogram(invalid);});ck(g.generation()==gen);
+  auto k=g.convolutionKernels();ck(k.first>=kernels.first&&k.second>=kernels.second);
  }
  ck(rader>0&&blue>0);
  std::cout<<"joint_graph_kernels rader="<<rader<<" bluestein="<<blue<<"\n";
