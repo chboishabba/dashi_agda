@@ -2978,6 +2978,7 @@ toeBrainJPromotionBlocked = BrainFMRI.brainFMRIJPromotionBlocked
 
 ------------------------------------------------------------------------
 -- Live Gate-4 frontier and Fleet target selection.
+-- Current Gate-4 frontier, Fleet target split, and manifest boundary.
 ------------------------------------------------------------------------
 
 unifierCurrentGate4FrontierLedgerLevel : ProofLevel
@@ -7653,3 +7654,36 @@ unifierGovernedRepresentationEqualityDoesNotCreateLegalAuthority =
 
 unifierGovernedVendorIdentityDoesNotCreateAuthority =
   LegalSourceSemantic.toeVendorIdentityDoesNotCreateAuthority
+unifierFleetManifestAcquisitionDemand =
+  FleetGapTOE.fleetManifestAcquisitionDemand
+
+unifierFleetNamedManifestStillMissing :
+  FleetGapTOE.namedFormalGapManifestAcquired ≡ false
+unifierFleetNamedManifestStillMissing =
+  FleetGapTOE.namedFormalGapManifestAcquiredIsFalse
+
+unifierFleetPerGapDispatchStillBlocked :
+  FleetGapTOE.perGapDispatchEnabled ≡ false
+unifierFleetPerGapDispatchStillBlocked =
+  FleetGapTOE.perGapDispatchEnabledIsFalse
+
+unifierFleetRelatedSymbolsRequired :
+  FleetGapTOE.fleetRelatedSymbolsRequired ≡ true
+unifierFleetRelatedSymbolsRequired =
+  FleetGapTOE.fleetRelatedSymbolsRequiredIsTrue
+
+unifierFleetDiscoverRequired :
+  FleetGapTOE.fleetDiscoverRequired ≡ true
+unifierFleetDiscoverRequired =
+  FleetGapTOE.fleetDiscoverRequiredIsTrue
+
+unifierFleetRoundLineageRequired :
+  FleetGapTOE.fleetRoundLineageRequired ≡ true
+unifierFleetRoundLineageRequired =
+  FleetGapTOE.fleetRoundLineageRequiredIsTrue
+
+unifierFleetCountDoesNotCreateNamedManifest :
+  FleetGapTOE.CountCreatesNamedManifest → ⊥
+unifierFleetCountDoesNotCreateNamedManifest =
+  FleetGapTOE.fleetCountDoesNotCreateNamedManifest
+
