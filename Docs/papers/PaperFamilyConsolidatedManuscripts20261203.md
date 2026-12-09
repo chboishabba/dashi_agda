@@ -189,3 +189,8 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — GRH uniform real EP3 and actual Abel follow-up
 
 #1559 [29714e31](https://github.com/chboishabba/dashi_agda/commit/29714e31659ef5269056e05795dcbb7ea26dacb0) stronger raw primitive budget, actual finite character average, real floor, prime-power correction paid by raw slack, actual real theta and public Abel identity source-written. Paper9/roadmap reconciled. Final weighted integral/li/strict EP1, piecewise R1 and kernel remain; no other terminal claim changed.
+
+
+## 9 December 2026 — GRH strict original EP1/EP3 source-terminal follow-up
+
+#1559 [a9d88ad4](https://github.com/chboishabba/dashi_agda/commit/a9d88ad4d2407e269468384e8a7bb635ed7db250) actual paired principal-value li, weighted oriented Abel integrals, strict original EP1 coefficients, strict original piecewise EP3 and existing least-prime receiver source-written. Hypotheses restricted to primitive divisors of q plus existing PrincipalSource. Paper9/roadmap reconciled. Local kernel/axiom audit and principal donor compatibility remain; no other terminal claim changed.
