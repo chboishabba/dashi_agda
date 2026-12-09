@@ -971,3 +971,41 @@ full installed/whole-body, real calibration, licensed model or kernel
 acceptance. Next: bounded sparse regional inversion, real calibrated
 appearance correspondence and actual independent morphology, personal
 ROM/manufacture. No SLR or CI.
+
+
+## 2026-12-09 — sparse regional direct capture and canonical matching
+
+Existing SeaMeInItSeparatorGlueExact.Glue.Reopen now has two original
+regional consumer-factor readbacks and shared-node specialization.
+Differential owner adds finite pulled observation + residual budget
+using weightedEnvelopeSound, separator sum ambiguity and reopening,
+necessary candidate-filter retention and conditional singleton identity,
+uniform appearance collision. No kernel run or continuous proof claim.
+Prior art: Paige/Saunders, LSQR: An Algorithm for Sparse Linear Equations
+and Sparse Least Squares (1982), DOI 10.1145/355984.355989.
+
+SMII PR #77 direct_capture now optionally uses regional_capture, constant
+width original face factors, globally shared vertex DOFs, column-scaled
+LSQR and sparse analytic Jacobian/Hessian trust-constr fallback; old
+holdout and deformation/visibility gates unchanged. Regional adjoint
+bound |t^T delta|<=2||w||_1+2 sum_v||t-B^T w||_(v,2) charges all
+separator residual and keeps unqueried prior. Caller supplies regions.
+This is sparse global solve with regional queries, not completed
+hierarchical Schur or real whole-body scale. appearance_correspondence
+uses calibrated canonical interval overlap and swept perspective
+necessary tests, only complete finite-roster singleton acceptance;
+unresolved candidates and duplicate claims retained, original UVRGBView
+and final inverse gates reused. No automatic raw-image feature detector,
+complete real roster or appearance calibration.
+
+62 isolated tests pass (11 new). Connected 144-vertex 242-face 16-region
+grid beyond prior dense cap, 63 shared vertices, 8550 augmented sparse
+nonzeros, scaled LSQR 542 iterations, heldout pixel gates pass. Same
+tilt fixture 100 -> 13.74689 mm depth bound, tangent prior unchanged.
+Four-camera shuffled colour samples matched from two calibrated
+illumination models; synthetic sparse reconstruction and ambiguity,
+100 swept truth-retention controls. See SMII roadmap for hashes, exact
+derivations, PlantUML and verification boundary. Remaining: actual
+hierarchical regional/whole-body qualification, image/atlas/camera/light
+acquisition and real independent morphology/ROM/manufacture, numerical
+and kernel acceptance. No SLR or CI.
