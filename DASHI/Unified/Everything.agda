@@ -5,6 +5,7 @@ import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact
 import DASHI.Interop.SLRStructuralReceiptFirewallExact
 import DASHI.Interop.SLRNoPathFirewallExact
 import DASHI.Biology.EmbodiedSocialEcologyRelationalHistoryObligationExact as SituatedReachabilityTOE
+import DASHI.Mathematics.CrossPollination.MillenniumThreeLaneContinuationValidation as MillenniumThreeLane
 
 -- PV-first 369/optical-conversion spine. Thermal only as an auxiliary.
 -- Source-written draft: physical same-material and Agda acceptance remain open.
@@ -1997,3 +1998,19 @@ round5FullFoundationsBoundary =
 round5FullPolicy : String
 round5FullPolicy =
   "Every unified facade object exposes observation, projection, carrier/role vector, residual, proof posture, invariant strength, and the required formal parent projection bundle. Literal authority is lane-specific. Formal projections remain non-promoting. Round Five keeps constants, dimension, atomic and nuclear structure, causal cosmological observation, and GR-QFT emergence boundaries fail closed."
+import DASHI.Physics.Foundations.Round5FullBoundary as Round5Full
+
+canonicalUnifiedRound5FullBoundary :
+  Round5Full.Round5FullBoundary
+canonicalUnifiedRound5FullBoundary =
+  Round5Full.canonicalRound5FullBoundary
+
+
+------------------------------------------------------------------------
+-- Golden Millennium three-lane aggregate consumer.
+------------------------------------------------------------------------
+
+millenniumThreeLaneContract :
+  MillenniumThreeLane.MillenniumThreeLaneTOEContract
+millenniumThreeLaneContract =
+  MillenniumThreeLane.canonicalMillenniumThreeLaneTOEContract
