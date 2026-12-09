@@ -355,6 +355,7 @@ import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 import DASHI.Moonshine.Base369Monster3BSeventyEightExceptionalE6BidiExact as E6F3Five
 import DASHI.Moonshine.MonsterThreeLocalE8LeechBridgeExact as E8E6A2
+import DASHI.Unified.RiemannRHMaxCutTOEExact as RiemannRHTOE
 
 -- Reuse source-owned legal governance non-promotion proofs.
 import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
@@ -2014,3 +2015,36 @@ millenniumThreeLaneContract :
   MillenniumThreeLane.MillenniumThreeLaneTOEContract
 millenniumThreeLaneContract =
   MillenniumThreeLane.canonicalMillenniumThreeLaneTOEContract
+------------------------------------------------------------------------
+-- Riemann / RH current max-cut TOE surface.
+------------------------------------------------------------------------
+
+unifiedRiemannRHCurrentFrontier :
+  RiemannRHTOE.CurrentThreeTapFrontier
+unifiedRiemannRHCurrentFrontier =
+  RiemannRHTOE.currentThreeTapFrontier
+
+unifiedRiemannRHZKPFrame :
+  RiemannRHTOE.RiemannRHTOEZKPFrame
+unifiedRiemannRHZKPFrame =
+  RiemannRHTOE.canonicalRiemannRHTOEZKPFrame
+
+unifiedRiemannRHA1CarrierStillOpen :
+  RiemannRHTOE.currentA1CarrierSummationPaid ≡ false
+unifiedRiemannRHA1CarrierStillOpen =
+  RiemannRHTOE.a1CarrierSummationStillOpen
+
+unifiedRiemannRHA2ScalarStillOpen :
+  RiemannRHTOE.currentA2StrictScalarPaid ≡ false
+unifiedRiemannRHA2ScalarStillOpen =
+  RiemannRHTOE.a2StrictScalarStillOpen
+
+unifiedRiemannRHRouteBStillOpen :
+  RiemannRHTOE.currentRouteBEventualGapPaid ≡ false
+unifiedRiemannRHRouteBStillOpen =
+  RiemannRHTOE.routeBEventualGapStillOpen
+
+unifiedRiemannRHStillOpen :
+  RiemannRHTOE.currentRHDerived ≡ false
+unifiedRiemannRHStillOpen =
+  RiemannRHTOE.riemannHypothesisStillOpen

@@ -399,6 +399,7 @@ import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 import DASHI.Unified.SingularBasinCoarseRGTOEExact as SingularBasinTOE
 import DASHI.Moonshine.Base369Monster3BSeventyEightExceptionalE6BidiExact as E6F3Five
 import DASHI.Moonshine.MonsterThreeLocalE8LeechBridgeExact as E8E6A2
+import DASHI.Unified.RiemannRHMaxCutTOEExact as RiemannRHTOE
 import DASHI.Unified.BrainFMRI as BrainFMRI
 import DASHI.Reasoning.TrialecticBraidedTwoEyedCoordinationExact as BraidedTransferTOE
 import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryTOE
@@ -4099,3 +4100,46 @@ toe369YangMillsCriticalFamilyLevel :
   CriticalFamily → ProofLevel
 toe369YangMillsCriticalFamilyLevel =
   YMTOE.toeCriticalFamilyLevel
+------------------------------------------------------------------------
+-- Riemann / RH max-cut TOE convergence.
+------------------------------------------------------------------------
+
+toeRiemannRHCurrentFrontier :
+  RiemannRHTOE.CurrentThreeTapFrontier
+toeRiemannRHCurrentFrontier =
+  RiemannRHTOE.currentThreeTapFrontier
+
+toeRiemannRHZKPFrame :
+  RiemannRHTOE.RiemannRHTOEZKPFrame
+toeRiemannRHZKPFrame =
+  RiemannRHTOE.canonicalRiemannRHTOEZKPFrame
+
+toeRiemannRHA1CarrierStillOpen :
+  RiemannRHTOE.currentA1CarrierSummationPaid ≡ false
+toeRiemannRHA1CarrierStillOpen =
+  RiemannRHTOE.a1CarrierSummationStillOpen
+
+toeRiemannRHA2ScalarStillOpen :
+  RiemannRHTOE.currentA2StrictScalarPaid ≡ false
+toeRiemannRHA2ScalarStillOpen =
+  RiemannRHTOE.a2StrictScalarStillOpen
+
+toeRiemannRHRouteBStillOpen :
+  RiemannRHTOE.currentRouteBEventualGapPaid ≡ false
+toeRiemannRHRouteBStillOpen =
+  RiemannRHTOE.routeBEventualGapStillOpen
+
+toeRiemannRHStillOpen :
+  RiemannRHTOE.currentRHDerived ≡ false
+toeRiemannRHStillOpen =
+  RiemannRHTOE.riemannHypothesisStillOpen
+
+toeRiemannTerminalOffPaymentType : Set₁
+toeRiemannTerminalOffPaymentType =
+  RiemannRHTOE.terminalOffPaymentType
+
+toeRiemannTerminalGammaPaymentType : Set₁
+toeRiemannTerminalGammaPaymentType =
+  RiemannRHTOE.terminalGammaPaymentType
+
+

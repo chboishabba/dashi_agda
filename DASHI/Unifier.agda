@@ -384,6 +384,7 @@ import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 import DASHI.Unified.SingularBasinCoarseRGTOEExact as SingularBasinTOE
 import DASHI.Moonshine.Base369Monster3BSeventyEightExceptionalE6BidiExact as E6F3Five
 import DASHI.Moonshine.MonsterThreeLocalE8LeechBridgeExact as E8E6A2
+import DASHI.Unified.RiemannRHMaxCutTOEExact as RiemannRHTOE
 import DASHI.Unified.BrainFMRI as BrainFMRI
 import DASHI.Reasoning.TrialecticBraidedTwoEyedCoordinationExact as BraidedTransferTOE
 import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryTOE
@@ -4286,3 +4287,44 @@ unifierYangMillsCriticalFamilyLevel :
   CriticalFamily → ProofLevel
 unifierYangMillsCriticalFamilyLevel =
   YMTOE.toeCriticalFamilyLevel
+------------------------------------------------------------------------
+-- Riemann current max-cut convergence.
+------------------------------------------------------------------------
+
+unifierRiemannRHCurrentFrontier :
+  RiemannRHTOE.CurrentThreeTapFrontier
+unifierRiemannRHCurrentFrontier =
+  RiemannRHTOE.currentThreeTapFrontier
+
+unifierRiemannRHZKPFrame :
+  RiemannRHTOE.RiemannRHTOEZKPFrame
+unifierRiemannRHZKPFrame =
+  RiemannRHTOE.canonicalRiemannRHTOEZKPFrame
+
+unifierRiemannRHA1CarrierStillOpen :
+  RiemannRHTOE.currentA1CarrierSummationPaid ≡ false
+unifierRiemannRHA1CarrierStillOpen =
+  RiemannRHTOE.a1CarrierSummationStillOpen
+
+unifierRiemannRHA2ScalarStillOpen :
+  RiemannRHTOE.currentA2StrictScalarPaid ≡ false
+unifierRiemannRHA2ScalarStillOpen =
+  RiemannRHTOE.a2StrictScalarStillOpen
+
+unifierRiemannRHRouteBStillOpen :
+  RiemannRHTOE.currentRouteBEventualGapPaid ≡ false
+unifierRiemannRHRouteBStillOpen =
+  RiemannRHTOE.routeBEventualGapStillOpen
+
+unifierRiemannRHStillOpen :
+  RiemannRHTOE.currentRHDerived ≡ false
+unifierRiemannRHStillOpen =
+  RiemannRHTOE.riemannHypothesisStillOpen
+
+unifierRiemannTerminalOffPaymentType : Set₁
+unifierRiemannTerminalOffPaymentType =
+  RiemannRHTOE.terminalOffPaymentType
+
+unifierRiemannTerminalGammaPaymentType : Set₁
+unifierRiemannTerminalGammaPaymentType =
+  RiemannRHTOE.terminalGammaPaymentType
