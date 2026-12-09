@@ -247,9 +247,8 @@ theorem actual_all_character_raw (hs : PrincipalSource)
     have H := Real.log_le_log (by norm_num : (0:ℝ)<3) hqR
     dsimp [Q]; linarith [Real.log_three_gt_d9]
   have hX : 1≤X := by
-    apply (Real.le_sqrt (by norm_num) (by positivity)).2
-    norm_num
-    linarith
+    have H := Real.sqrt_le_sqrt (show (1:ℝ)≤x by linarith)
+    simpa [X] using H
   have hmissing := missing_round hq hx χ
   letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero (NeZero.ne q)⟩
   have he : charPsi χ x-principalTerm χ x =
@@ -315,8 +314,9 @@ theorem actual_integer_ep3_uniform (hs : PrincipalSource)
     rw [← Nat.card_eq_fintype_card]
     exact DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ q
   have hphi : 2≤q.totient := by
-    -- Mathlib totient lower bound for n>2.
-    exact Nat.two_le_totient (by omega)
+    have hcard := Dashi.GRHEPParityExact.primitive_odd_census hq
+    have hpos := Nat.totient_pos.mpr (show 0<q by omega)
+    omega
   have hphiR : (2:ℝ)≤q.totient := by exact_mod_cast hphi
   have hp0 : 0<(q.totient:ℝ) := by linarith
   have hsum : (∑ χ : DirichletCharacter ℂ q, K+if χ=1 then P else 0)=
