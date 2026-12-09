@@ -30,6 +30,14 @@ import DASHI.Physics.Foundations.TSFVFeynmanDerivationObligationsExact as Feynma
 import DASHI.Physics.Closure.FeynmanKelvinTrajectoryCrossPollinationExact as FeynmanExperiment
 import DASHI.Physics.Closure.QuantumPathFibreObservationQuotient as QuantumPath
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
+import DASHI.Unified.NavierStokesBM2TOEConvergenceExact as NSBM2TOE
+
+open NSBM2TOE public using
+  ( LiteralR571DissipationFold
+  ; ExactLiteralR571DissipationFold
+  ; literalR571M2BelowPhysicalDissipation
+  ; exactLiteralR571M2BelowPhysicalDissipation
+  )
 import DASHI.Unified.BalabanRGTOERegression as BalabanRGTOE
 import DASHI.Unified.YMA1SourceFrontierExact as YMA1Frontier
 import DASHI.Physics.YangMills.CompactLieProofLevel as Proof
@@ -561,6 +569,8 @@ yangMillsGoal1ParetoZKPFrame = YMMaxCut.canonicalGoal1ParetoTOEZKPFrame
 ------------------------------------------------------------------------
 -- Joint Balaban RG + R559 same-owner max-cut physics facade.
 ------------------------------------------------------------------------
+-- Joint Balaban RG + R559 maximum-cut physics facade.
+------------------------------------------------------------------------
 
 import DASHI.Unified.BalabanR559TOEMaxCutExact as BalabanR559TOE
 
@@ -568,6 +578,11 @@ yangMillsBalabanR559MaxCutReceipt :
   BalabanR559TOE.BalabanR559TOEMaxCutReceipt
 yangMillsBalabanR559MaxCutReceipt =
   BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+yangMillsBalabanR559ZKPFrame :
+  BalabanR559TOE.BalabanR559ZKPFrame
+yangMillsBalabanR559ZKPFrame =
+  BalabanR559TOE.canonicalBalabanR559ZKPFrame
 
 yangMillsBalabanR559PublishedContinuumStillOpen :
   BalabanR559TOE.publishedContinuumPromotion
@@ -685,6 +700,7 @@ open NSBM2TOE public using
   ; literalR571M2BelowPhysicalDissipation
   ; exactLiteralR571M2BelowPhysicalDissipation
   )
+
 ------------------------------------------------------------------------
 -- Navier-Stokes B / R571 M2 producer-strategy physics facade.
 ------------------------------------------------------------------------

@@ -570,7 +570,16 @@ import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as GovernanceTOE
 import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as GovernanceTOE
 import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact as LegalCompliance
+open import Agda.Builtin.Bool using (Bool; false; true)
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
+import DASHI.Unified.NavierStokesBM2TOEConvergenceExact as NSBM2TOE
+
+open NSBM2TOE public using
+  ( LiteralR571DissipationFold
+  ; ExactLiteralR571DissipationFold
+  ; literalR571M2BelowPhysicalDissipation
+  ; exactLiteralR571M2BelowPhysicalDissipation
+  )
 
 open import Agda.Primitive using (Level; lzero; lsuc)
 open import Agda.Builtin.Bool using (false)
@@ -691,6 +700,7 @@ open QuantumMetrologyTOE public using
 ------------------------------------------------------------------------
 -- Keep theorem-bearing Balaban RG results outside the placeholder axioms below.
 import DASHI.Unified.BalabanRGTOERegression as BalabanRGTOE
+import DASHI.Physics.Closure.BalabanRGScaleTransferFrontierReceipt as RGNonPromotion
 
 open BalabanRGTOE public using
   ( sourceCouplingIsBetaHistoryCoupling
@@ -1756,6 +1766,19 @@ unifierBalabanScaleTransferPromotionImpossible =
   
   BalabanRGTOE.balabanRGScaleTransferPromotionImpossible
 -- Joint Balaban RG + R559 same-owner max-cut facade.
+
+------------------------------------------------------------------------
+-- Direct constructive RG scale-transfer non-promotion facade.
+------------------------------------------------------------------------
+
+unifierBalabanScaleTransferNonPromotion :
+  RGNonPromotion.BalabanRGScaleTransferPromotion → ⊥
+unifierBalabanScaleTransferNonPromotion =
+  RGNonPromotion.balabanRGScaleTransferPromotionImpossibleHere
+
+
+------------------------------------------------------------------------
+-- Joint Balaban RG + R559 maximum-cut facade.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.BalabanR559TOEMaxCutExact as BalabanR559TOE
@@ -1764,6 +1787,11 @@ unifierBalabanR559MaxCutReceipt :
   BalabanR559TOE.BalabanR559TOEMaxCutReceipt
 unifierBalabanR559MaxCutReceipt =
   BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+unifierBalabanR559ZKPFrame :
+  BalabanR559TOE.BalabanR559ZKPFrame
+unifierBalabanR559ZKPFrame =
+  BalabanR559TOE.canonicalBalabanR559ZKPFrame
 
 unifierBalabanR559PublishedContinuumStillOpen :
   BalabanR559TOE.publishedContinuumPromotion

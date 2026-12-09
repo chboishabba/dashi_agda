@@ -20,7 +20,6 @@ module DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact where
 -- R546 owns the authoritative fourteen-family irreducible source frontier.
 -- R558 owns the seven-family critical mass-gap/nontriviality path.
 -- YMClayPromotionBoundary owns the terminal fail-closed Clay boundary.
--- The antigravity S4/P3G files own the current local same-object min-cut.
 --
 -- C. Concrete result.
 -- This file exposes exact theorem levels, current family counts, current
@@ -41,8 +40,6 @@ module DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact where
 -- It does not copy code from meta-introspector repositories.
 --
 -- P. Postcondition.
--- TOE consumers reach canonical RG, regular-E, Casimir, stress, antigravity
--- S4/P3G, continuum non-promotion, and Clay-boundary owners through one surface.
 -- TOE consumers reach canonical RG, regular-E, Casimir, stress, irreducible
 -- Goal-1, source-family, critical-path, concrete-semantics, and Clay-boundary owners
 -- through one normalized surface.
@@ -84,10 +81,22 @@ open import Agda.Builtin.Nat using (Nat)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
 import DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact as R219
+import DASHI.Physics.YangMills.Balaban1989BetaDrivenCompleteDensityFlowExact as BetaDensity
+import DASHI.Physics.YangMills.Balaban1989BetaHistoryToCanonicalCompleteDensityExact as CanonicalDensity
 import DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound225Exact as R225
+import DASHI.Physics.YangMills.BalabanPublishedFlowToRegularEProjectionRound241Exact as R241
+import DASHI.Physics.YangMills.BalabanCMP119RegularELocalizationSourceRound244Exact as R244
+import DASHI.Physics.YangMills.BalabanCMP119RegularESection2PredicateRound246Exact as R246
+import DASHI.Physics.YangMills.BalabanCMP119RawActiveRegularEDecoderRound248Exact as R248
 import DASHI.Physics.YangMills.BalabanPublishedUVStabilityNonlinearRGCoreExact as PublishedRG
 import DASHI.Physics.YangMills.CompactSimpleClassificationAdjointCasimirExact as Casimir
+import DASHI.Physics.YangMills.BalabanCompactSimpleUniversalBetaFloorExact as BetaFloor
 import DASHI.Physics.YangMills.BalabanCMP116CanonicalMetricStressRepresentationRound106Exact as Stress106
+import DASHI.Physics.YangMills.BalabanCMP116FirstVariationStressPairingRound105Exact as Stress105
+import DASHI.Physics.YangMills.BalabanStressShellEnergyToHilbertRound112Exact as Stress112
+import DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionDensityRound132Exact as GeneratedDensity132
+import DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionStressScaleRound135Exact as StressScale135
+import DASHI.Physics.YangMills.BalabanCombinedRGUnifiedActionRound141Exact as CombinedAction141
 import DASHI.Physics.YangMills.YMClayOSLiteralStressRouteParetoExact as StressPareto
 import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound84SixAnalyticLemmaExact as Stress84
 import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound85SixAnalyticLemmaAttackExact as Stress85
@@ -97,8 +106,55 @@ import DASHI.Physics.YangMills.YangMillsClayIrreducibleSourceFamiliesRound546Exa
 import DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact as R558
 import DASHI.Physics.Closure.YMClayPromotionBoundary as Promotion
 import DASHI.Physics.Closure.YMBTToFourDimensionalContinuumRouteBoundary as ContinuumBoundary
-import DASHI.Physics.Foundations.CMP119AntigravityCanonicalS4PhysicalMinCutExact as AntigravityS4
-import DASHI.Physics.Foundations.CMP119AntigravityP3GPhysicalProducerMinCutExact as AntigravityP3G
+
+
+------------------------------------------------------------------------
+-- Exact theorem-owner re-exports.
+--
+-- Re-export canonical theorem owners.
+-- Do not duplicate their proofs.
+------------------------------------------------------------------------
+
+open BetaDensity public using
+  ( sourceCouplingIsBetaHistoryCoupling
+  ; sourceSmallnessIsDerivedFromBetaHistory
+  )
+
+open CanonicalDensity public using
+  ( betaHistoryGivesRepositoryCouplingCap
+  ; canonicalStateRunningCouplingIsBetaHistory
+  ; betaHistoryAndSourceTheoremGiveLiteralInvariantRegion
+  )
+
+open GeneratedDensity132 public using
+  ( selectedDensityRepresentsExactBC1Potential
+  ; selectedDensityRepresentsBC2InitialPotential
+  )
+
+open StressScale135 public using
+  ( stressSelectedDensityIndexIsUnifiedActionIndex
+  )
+
+open Stress105 public using
+  ( sourceDerivativeBelowExistingMarkedShell
+  )
+
+open Stress112 public using
+  ( stressCoefficientEnergyUniformBound
+  ; stressPairingSquaredCauchyFromShellEnergy
+  )
+
+open R244 public using
+  ( selectedRegularEIsLocalizedCompositeSum
+  )
+
+open BetaFloor public using
+  ( universalCompactSimpleCasimirFloor
+  ; universalCompactSimpleBetaFloor
+  ; classificationAdjointCasimirAtLeastTwo
+  ; classificationGroupUniversalCoefficientAtLeastElevenTwelfths
+  ; uniformRemainderBelowEveryCompactSimpleCoefficient
+  )
 
 ------------------------------------------------------------------------
 -- Balaban RG density and regular-E localization.
@@ -119,6 +175,49 @@ toeLiteralBetaDrivenResidualFamilyLevel =
 toeLiteralBetaDrivenDifferentiatedCoordinateLevel : ProofLevel
 toeLiteralBetaDrivenDifferentiatedCoordinateLevel =
   R219.literalBetaDrivenCMP119DifferentiatedCoordinateLevel
+
+-- Exact same-object RG density/coupling owners.
+-- These are not new RG facts.
+-- They expose the canonical repository identity between the finite beta history,
+-- the CMP122 effective-density flow, and the canonical complete-density state.
+toeBetaDrivenSourceFlowLevel : ProofLevel
+toeBetaDrivenSourceFlowLevel =
+  BetaDensity.balabanBetaDrivenSourceFlowLevel
+
+toeBetaHistoryIsLiteralCMP122CouplingLevel : ProofLevel
+toeBetaHistoryIsLiteralCMP122CouplingLevel =
+  BetaDensity.balabanBetaHistoryIsLiteralCMP122CouplingLevel
+
+toeBetaHistorySameStateCouplingLevel : ProofLevel
+toeBetaHistorySameStateCouplingLevel =
+  CanonicalDensity.balabanBetaHistorySameStateCouplingLevel
+
+toeBetaHistoryToCanonicalCompleteDensityLevel : ProofLevel
+toeBetaHistoryToCanonicalCompleteDensityLevel =
+  CanonicalDensity.balabanBetaHistoryToCanonicalCompleteDensityLevel
+
+-- Round132 is the canonical same-action weld.
+-- It maps the selected beta-driven density to the exact BC1/BC2 effective potential.
+-- The compiler is checked.
+-- The literal source realization remains conditional.
+toeUnifiedGeneratedActionDensityCompilerLevel : ProofLevel
+toeUnifiedGeneratedActionDensityCompilerLevel =
+  GeneratedDensity132.unifiedGeneratedActionDensityCompilerLevel
+
+toeLiteralUnifiedGeneratedActionDensityLevel : ProofLevel
+toeLiteralUnifiedGeneratedActionDensityLevel =
+  GeneratedDensity132.literalUnifiedGeneratedActionDensityLevel
+
+-- Round141 reuses the existing CombinedRG trajectory.
+-- It connects the complete density to the same effective-action realization.
+-- It does not create a second RG state.
+toeCompleteDensityEffectiveActionRealizationCompilerLevel : ProofLevel
+toeCompleteDensityEffectiveActionRealizationCompilerLevel =
+  CombinedAction141.completeDensityEffectiveActionRealizationCompilerLevel
+
+toeLiteralCompleteDensityEffectiveActionRealizationLevel : ProofLevel
+toeLiteralCompleteDensityEffectiveActionRealizationLevel =
+  CombinedAction141.literalCompleteDensityEffectiveActionRealizationLevel
 
 toeRegularESourceProjectionLevel : ProofLevel
 toeRegularESourceProjectionLevel =
@@ -144,6 +243,34 @@ toeRegularEPhysicalSourceClosureIsFalse :
   toeRegularEPhysicalSourceClosure ≡ false
 toeRegularEPhysicalSourceClosureIsFalse =
   R225.round225PhysicalSourceClosureIsFalse
+
+------------------------------------------------------------------------
+-- Source-native regular-E normalization.
+--
+-- These aliases keep the older preferred frontier for compatibility.
+-- They also expose the later source-native path that starts from the literal
+-- published density, selected regular-E coordinate, and active localization.
+------------------------------------------------------------------------
+
+toePublishedFlowToRegularEProjectionCompilerLevel : ProofLevel
+toePublishedFlowToRegularEProjectionCompilerLevel =
+  R241.publishedFlowToRegularEProjectionCompilerLevel
+
+toeCMP119RegularELocalizationSourceLevel : ProofLevel
+toeCMP119RegularELocalizationSourceLevel =
+  R244.cmp119RegularELocalizationSourceLevel
+
+toeLiteralCMP119RegularELocalizationCarrierLevel : ProofLevel
+toeLiteralCMP119RegularELocalizationCarrierLevel =
+  R244.literalCMP119RegularELocalizationCarrierLevel
+
+toeRegularESection2PredicateCompilerLevel : ProofLevel
+toeRegularESection2PredicateCompilerLevel =
+  R246.regularESection2PredicateCompilerLevel
+
+toeConcreteELocalizationSourceWitnessLevel : ProofLevel
+toeConcreteELocalizationSourceWitnessLevel =
+  R248.literalCMP122Theorem1OnConcreteELocalizationPredicateLevel
 
 ------------------------------------------------------------------------
 -- Published nonlinear RG and continuum non-promotion.
@@ -183,6 +310,46 @@ toePublishedRGDoesNotPromoteContinuum :
 toePublishedRGDoesNotPromoteContinuum =
   toeFlat4DContinuumTransferProvedHereIsFalse
 
+-- The same boundary applies after the density/action normalization.
+-- Round132 and Round141 are finite same-object compilers.
+-- They do not construct the missing continuum transfer.
+toeGeneratedActionDensityDoesNotPromoteContinuum :
+  toeFlat4DContinuumTransferProvedHere ≡ false
+toeGeneratedActionDensityDoesNotPromoteContinuum =
+  toeFlat4DContinuumTransferProvedHereIsFalse
+
+toeCombinedRGUnifiedActionDoesNotPromoteContinuum :
+  toeFlat4DContinuumTransferProvedHere ≡ false
+toeCombinedRGUnifiedActionDoesNotPromoteContinuum =
+  toeFlat4DContinuumTransferProvedHereIsFalse
+
+toeDepthLimitNoSpectralPollutionProvedHere : Bool
+toeDepthLimitNoSpectralPollutionProvedHere =
+  ContinuumBoundary.depthLimitNoSpectralPollutionProvedHere
+
+toeDepthLimitNoSpectralPollutionProvedHereIsFalse :
+  toeDepthLimitNoSpectralPollutionProvedHere ≡ false
+toeDepthLimitNoSpectralPollutionProvedHereIsFalse =
+  ContinuumBoundary.depthLimitNoSpectralPollutionProvedHereIsFalse
+
+toeOSWightmanContinuumConstructionProvedHere : Bool
+toeOSWightmanContinuumConstructionProvedHere =
+  ContinuumBoundary.osWightmanContinuumConstructionProvedHere
+
+toeOSWightmanContinuumConstructionProvedHereIsFalse :
+  toeOSWightmanContinuumConstructionProvedHere ≡ false
+toeOSWightmanContinuumConstructionProvedHereIsFalse =
+  ContinuumBoundary.osWightmanContinuumConstructionProvedHereIsFalse
+
+toeTerminalPromotion : Bool
+toeTerminalPromotion =
+  ContinuumBoundary.terminalPromotion
+
+toeTerminalPromotionIsFalse :
+  toeTerminalPromotion ≡ false
+toeTerminalPromotionIsFalse =
+  ContinuumBoundary.terminalPromotionIsFalse
+
 ------------------------------------------------------------------------
 -- Compact-simple Casimir and stress.
 ------------------------------------------------------------------------
@@ -191,9 +358,22 @@ toeAdjointCasimirStrictPositivityLevel : ProofLevel
 toeAdjointCasimirStrictPositivityLevel =
   Casimir.classificationAdjointCasimirStrictPositivityLevel
 
+
+toeCompactSimpleUniversalBetaFloorLevel : ProofLevel
+toeCompactSimpleUniversalBetaFloorLevel =
+  BetaFloor.compactSimpleUniversalBetaFloorLevel
+
+toeLiteralUniformRegularRemainderBelowUniversalFloorLevel : ProofLevel
+toeLiteralUniformRegularRemainderBelowUniversalFloorLevel =
+  BetaFloor.literalUniformRegularRemainderBelowUniversalFloorLevel
+
 toeWilsonGhostHaarToClassifiedCasimirLevel : ProofLevel
 toeWilsonGhostHaarToClassifiedCasimirLevel =
   Casimir.literalWilsonGhostHaarToClassifiedCasimirLevel
+
+toeStrictCasimirCarrierCompilerLevel : ProofLevel
+toeStrictCasimirCarrierCompilerLevel =
+  Casimir.classificationToStrictCasimirCarrierLevel
 
 toeMetricStressRepresentationCompilerLevel : ProofLevel
 toeMetricStressRepresentationCompilerLevel =
@@ -202,6 +382,39 @@ toeMetricStressRepresentationCompilerLevel =
 toeLiteralMetricStressRepresentationLevel : ProofLevel
 toeLiteralMetricStressRepresentationLevel =
   Stress106.literalCMP116MetricStressRepresentationLevel
+
+
+toeStressFirstVariationMarkedShellBoundLevel : ProofLevel
+toeStressFirstVariationMarkedShellBoundLevel =
+  Stress105.cmp116StressReusesFirstGradientMarkedShellLevel
+
+toeLiteralStressMetricSourceCoordinateWeldLevel : ProofLevel
+toeLiteralStressMetricSourceCoordinateWeldLevel =
+  Stress105.literalCMP116MetricSourceCoordinateWeldLevel
+
+toeLiteralFirstVariationStressPairingLevel : ProofLevel
+toeLiteralFirstVariationStressPairingLevel =
+  Stress105.literalCMP116FirstVariationStressPairingLevel
+
+toeStressShellEnergyToHilbertCompilerLevel : ProofLevel
+toeStressShellEnergyToHilbertCompilerLevel =
+  Stress112.stressShellEnergyToHilbertCompilerLevel
+
+toeLiteralStressActivityEntropyInstantiationLevel : ProofLevel
+toeLiteralStressActivityEntropyInstantiationLevel =
+  Stress112.literalStressCMP116ActivityEntropyInstantiationLevel
+
+toeLiteralStressCoefficientEnergyShellPrefixLevel : ProofLevel
+toeLiteralStressCoefficientEnergyShellPrefixLevel =
+  Stress112.literalStressCoefficientEnergyIsShellPrefixLevel
+
+toeUnifiedGeneratedActionStressScaleCompilerLevel : ProofLevel
+toeUnifiedGeneratedActionStressScaleCompilerLevel =
+  StressScale135.unifiedGeneratedActionStressScaleCompilerLevel
+
+toeLiteralUnifiedGeneratedActionStressScaleLevel : ProofLevel
+toeLiteralUnifiedGeneratedActionStressScaleLevel =
+  StressScale135.literalUnifiedGeneratedActionStressScaleLevel
 
 toeStressRouteClayPromotion : Bool
 toeStressRouteClayPromotion =
@@ -221,12 +434,6 @@ toeStressLevel2ShortDistanceOPELevel =
   StressPareto.level2ShortDistanceOPEStressAFLevel
 
 ------------------------------------------------------------------------
--- Antigravity S4 / P3G same-object min-cut.
-------------------------------------------------------------------------
-
-toeAntigravityS4PhysicalMinCutCompilerLevel : ProofLevel
-toeAntigravityS4PhysicalMinCutCompilerLevel =
-  AntigravityS4.canonicalS4PhysicalMinCutCompilerLevel
 -- Current Casimir/stress hard-analysis cutset.
 --
 -- Round84 keeps the conservative six-family count.
@@ -749,17 +956,17 @@ toeSeparateContinuumWilsonFamilyRequiredIsFalse :
   toeSeparateContinuumWilsonFamilyRequired ≡ false
 toeSeparateContinuumWilsonFamilyRequiredIsFalse = refl
 
-toeAntigravityP3GPhysicalProducerCompilerLevel : ProofLevel
-toeAntigravityP3GPhysicalProducerCompilerLevel =
-  AntigravityP3G.p3GPhysicalProducerMinCutCompilerLevel
+toeFiniteHamiltonianMoscoRouteRequired : Bool
+toeFiniteHamiltonianMoscoRouteRequired =
+  R558.finiteHamiltonianMoscoRouteRequired
 
-toeAntigravityP3GInitialSharedCouplingLevel : ProofLevel
-toeAntigravityP3GInitialSharedCouplingLevel =
-  AntigravityP3G.p3GInitialSharedCouplingPhysicalLevel
+toeFiniteHamiltonianMoscoRouteRequiredIsFalse :
+  toeFiniteHamiltonianMoscoRouteRequired ≡ false
+toeFiniteHamiltonianMoscoRouteRequiredIsFalse = refl
 
-toeAntigravityP3GLocalRemainderLevel : ProofLevel
-toeAntigravityP3GLocalRemainderLevel =
-  AntigravityP3G.p3GLocalRemainderPhysicalLevel
+toeFullCLayerRetainedForConservativeClayExistence : Bool
+toeFullCLayerRetainedForConservativeClayExistence =
+  R558.fullCLayerRetainedForConservativeClayExistence
 
 ------------------------------------------------------------------------
 -- Exact non-promotion boundary.

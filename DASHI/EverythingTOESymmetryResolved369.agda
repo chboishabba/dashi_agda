@@ -633,6 +633,8 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Bool using (false)
 open import Data.Empty using (⊥)
+open import Agda.Builtin.Bool using (Bool; false; true)
+import Data.Empty using (⊥)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
 
 ------------------------------------------------------------------------
@@ -1003,9 +1005,18 @@ toeProducerIdentityDoesNotIdentifyResidual =
 
 
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
+import DASHI.Unified.NavierStokesBM2TOEConvergenceExact as NSBM2TOE
+
+open NSBM2TOE public using
+  ( LiteralR571DissipationFold
+  ; ExactLiteralR571DissipationFold
+  ; literalR571M2BelowPhysicalDissipation
+  ; exactLiteralR571M2BelowPhysicalDissipation
+  )
 
 -- Reuse the strict Balaban RG normalization and its fail-closed continuum boundary.
 import DASHI.Unified.BalabanRGTOERegression as BalabanRGTOE
+import DASHI.Physics.Closure.BalabanRGScaleTransferFrontierReceipt as RGNonPromotion
 
 open BalabanRGTOE public using
   ( sourceCouplingIsBetaHistoryCoupling
@@ -1634,6 +1645,24 @@ toe369YangMillsGoal1ParetoZKPFrame = YMMaxCut.canonicalGoal1ParetoTOEZKPFrame
 
 ------------------------------------------------------------------------
 -- Joint Balaban RG + R559 same-owner max-cut receipt.
+
+------------------------------------------------------------------------
+-- Direct constructive RG scale-transfer non-promotion.
+--
+-- Precondition: a proposed Balaban scale-transfer promotion token.
+-- Invariant: the canonical frontier defines no constructor for that token.
+-- Postcondition: any proposed token yields contradiction.
+-- This is a frontier theorem. It is not an impossibility theorem for continuum RG.
+------------------------------------------------------------------------
+
+toeBalabanScaleTransferNonPromotion :
+  RGNonPromotion.BalabanRGScaleTransferPromotion → ⊥
+toeBalabanScaleTransferNonPromotion =
+  RGNonPromotion.balabanRGScaleTransferPromotionImpossibleHere
+
+
+------------------------------------------------------------------------
+-- Joint Balaban RG + R559 maximum-cut TOE receipt.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.BalabanR559TOEMaxCutExact as BalabanR559TOE
@@ -1642,6 +1671,11 @@ toeBalabanR559MaxCutReceipt :
   BalabanR559TOE.BalabanR559TOEMaxCutReceipt
 toeBalabanR559MaxCutReceipt =
   BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+
+toeBalabanR559ZKPFrame :
+  BalabanR559TOE.BalabanR559ZKPFrame
+toeBalabanR559ZKPFrame =
+  BalabanR559TOE.canonicalBalabanR559ZKPFrame
 
 toeBalabanR559PublishedContinuumStillOpen :
   BalabanR559TOE.publishedContinuumPromotion

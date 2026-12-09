@@ -61,6 +61,8 @@ on:
       - 'DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda'
       - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda'
       - 'DASHI/Unified/**'
       - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
       - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
@@ -79,6 +81,8 @@ on:
       - 'DASHI/Physics/Closure/BalabanRGScaleTransferFrontierReceipt.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Unified/**'
+      - 'DASHI/Unified/BalabanR559TOEMaxCutExact.agda'
+      - 'DASHI/Unified/BalabanR559TOEMaxCutValidation.agda'
       - 'DASHI/Unifier.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Unified/**'
@@ -479,6 +483,25 @@ jobs:
           dashi-repo related rhNotClaimedByAgdaStatusMirror --root . --limit 20
           dashi-repo discover 'Riemann three tap inverse square A1 A2 signed fifth non-promotion' --root . --limit 40
           dashi-repo lineage --prefix DASHI.Analysis.RiemannThreeTap --root .
+          dashi-repo diagnose DASHI/Unified/NavierStokesClayFrontierTOEConvergenceExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/NavierStokesClayFrontierTOEConvergenceValidation.agda --root .
+          dashi-repo diagnose DASHI/Physics/Closure/NSTriadKNR650CurrentSharedWeightedWallRound736Exact.agda --root .
+          dashi-repo related round736ExactlyTwoPreferredAnalyticLeaves --root . --limit 20
+          dashi-repo related round736BothLeavesUseSameWeightedCarrier --root . --limit 20
+          dashi-repo related round736WeightedCarrierIsInputLaplacianWork --root . --limit 20
+          dashi-repo related round736ClayPromotion --root . --limit 20
+          dashi-repo discover 'Navier Stokes R736 shared weighted quartic input Laplacian two leaf Clay non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Physics.Closure.NSTriadKNR650 --root .
+          dashi-repo related terminalClayPromotionImpossible --root . --limit 20
+          dashi-repo related carrierToGeneralNSImplicationStillOpen --root . --limit 20
+          dashi-repo related navierStokesPromotionGuardStillFalse --root . --limit 20
+          dashi-repo related continuumBKMPassageStillOpen --root . --limit 20
+          dashi-repo related allDataBridgeStillOpen --root . --limit 20
+          dashi-repo related clayEligibilityStillFalse --root . --limit 20
+          dashi-repo discover 'Navier Stokes roadmap Gate 1 Gate 2 BKM all-data gateway submission eligibility' --root . --limit 40
+          dashi-repo discover 'Navier Stokes A B C D canonical Clay frontier carrier-to-general non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Physics.Closure.NSCanonical --root .
+          dashi-repo lineage --prefix DASHI.Physics.Closure.NSClay --root .
           dashi-repo related BalabanRGTOEReceipt --root .
           dashi-repo related BalabanScaleTransferPromotion --root . --limit 20
           dashi-repo related balabanScaleTransferPromotionImpossible --root . --limit 20
@@ -782,6 +805,14 @@ jobs:
           dashi-repo related canonicalFleetR5OrdinalCutReceipt --root . --limit 20
           dashi-repo related fleetSharedCardinalityDoesNotCreateIdentity --root . --limit 20
           dashi-repo discover 'Fleet 584 discharged 44 contradiction 58 formal gaps ordinal identity non-promotion' --root . --limit 40
+          dashi-repo diagnose DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda --root .
+          dashi-repo diagnose DASHI/Unified/BalabanR559TOEMaxCutExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/BalabanR559TOEMaxCutValidation.agda --root .
+          dashi-repo related densityFlowSameOwner --root . --limit 20
+          dashi-repo related regularELocalizationSameOwner --root . --limit 20
+          dashi-repo related stressHilbertCompilerSameOwner --root . --limit 20
+          dashi-repo discover 'R559 Balaban Goal1 density regular-E Casimir stress critical path continuum non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Physics.YangMills.YangMillsTOEConvergence --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -1325,6 +1356,12 @@ jobs:
             DASHI/Unified/MissingDeceasedIbrahimDeweyParetoTOEValidation.agda
             DASHI/Physics/Foundations/CMP119AntigravityCanonicalS4PhysicalMinCutExact.agda
             DASHI/Physics/Foundations/CMP119AntigravityP3GPhysicalProducerMinCutExact.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Unified/BalabanR559TOEMaxCutExact.agda
+            DASHI/Unified/BalabanR559TOEMaxCutValidation.agda
+            DASHI/Unified/NavierStokesClayFrontierTOEConvergenceExact.agda
+            DASHI/Unified/NavierStokesClayFrontierTOEConvergenceValidation.agda
             DASHI/Unified/Physics.agda
             DASHI/Unified/YMBlockDMaxCutTOEExact.agda
             DASHI/Unified/YMBlockDMaxCutTOEValidation.agda
@@ -1516,7 +1553,12 @@ jobs:
             DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda
             DASHI/Unified/SCALEEvidenceReviewTOEConvergenceExact.agda
             DASHI/Unified/SCALEEvidenceReviewTOEConvergenceValidation.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Unified/BalabanR559TOEMaxCutExact.agda
+            DASHI/Unified/BalabanR559TOEMaxCutValidation.agda
             DASHI/Unified/YMGoal1TOECompatibilityExact.agda
+            DASHI/Unified/NavierStokesClayFrontierTOEConvergenceExact.agda
+            DASHI/Unified/NavierStokesClayFrontierTOEConvergenceValidation.agda
             DASHI/Unified/Physics.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda

@@ -12,12 +12,36 @@ import DASHI.Unified.Physics as UnifiedPhysics
 import DASHI.Unifier as U
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
+irreducibleFamilyCountIsFourteen :
+  TOE.toeIrreducibleSourceFamilyCount ≡ 14
+irreducibleFamilyCountIsFourteen = refl
 
+criticalFamilyCountIsSeven :
+  TOE.toeCriticalFamilyCount ≡ 7
+criticalFamilyCountIsSeven = refl
 
+concreteSemanticResidualIsThirtyThree :
+  TOE.toeConcreteSemanticResidualCount ≡ 33
+concreteSemanticResidualIsThirtyThree = refl
 
+endpointSemanticResidualIsZero :
+  TOE.toeEndpointSemanticResidualCount ≡ 0
+endpointSemanticResidualIsZero = refl
 
+opaqueEndpointsAreGone :
+  TOE.toeOpaqueEndpointPredicatesRemaining ≡ false
+opaqueEndpointsAreGone =
+  TOE.toeOpaqueEndpointPredicatesRemainingIsFalse
 
+constructorChoiceEqualitiesAreGone :
+  TOE.toeConstructorChoiceEqualitiesRemaining ≡ false
+constructorChoiceEqualitiesAreGone =
+  TOE.toeConstructorChoiceEqualitiesRemainingIsFalse
 
+remainingFamiliesAreNotAllProved :
+  TOE.toeAllRemainingFamiliesAlreadyProved ≡ false
+remainingFamiliesAreNotAllProved =
+  TOE.toeAllRemainingFamiliesAlreadyProvedIsFalse
 
 publishedRGDoesNotPromoteContinuum :
   TOE.toeFlat4DContinuumTransferProvedHere ≡ false
@@ -34,36 +58,140 @@ regularESourceClosureRemainsOpen :
 regularESourceClosureRemainsOpen =
   TOE.toeRegularEPhysicalSourceClosureIsFalse
 
+sourceNativeRegularEProjectionCompilerIsChecked :
+  TOE.toePublishedFlowToRegularEProjectionCompilerLevel ≡ machineChecked
+sourceNativeRegularEProjectionCompilerIsChecked = refl
+
+regularESection2PredicateCompilerIsChecked :
+  TOE.toeRegularESection2PredicateCompilerLevel ≡ machineChecked
+regularESection2PredicateCompilerIsChecked = refl
+
+regularELocalizationSourceIsImported :
+  TOE.toeCMP119RegularELocalizationSourceLevel ≡ standardImported
+regularELocalizationSourceIsImported = refl
+
+regularELocalizationCarrierRemainsConditional :
+  TOE.toeLiteralCMP119RegularELocalizationCarrierLevel ≡ conditional
+regularELocalizationCarrierRemainsConditional = refl
+
+concreteELocalizationSourceWitnessRemainsConditional :
+  TOE.toeConcreteELocalizationSourceWitnessLevel ≡ conditional
+concreteELocalizationSourceWitnessRemainsConditional = refl
+
 stressRouteDoesNotPromoteClay :
   TOE.toeStressRouteClayPromotion ≡ false
 stressRouteDoesNotPromoteClay =
   TOE.toeStressRouteClayPromotionIsFalse
+
+currentHardAnalyticCutsetIsSix :
+  TOE.toeHardAnalyticLemmaUpperCount ≡ 6
+currentHardAnalyticCutsetIsSix =
+  TOE.toeHardAnalyticLemmaUpperCountIsSix
+
+casimirFloorCompilerIsChecked :
+  TOE.toeCompactSimpleUniversalCasimirFloorLevel ≡ machineChecked
+casimirFloorCompilerIsChecked = refl
+
+stressChargeCutoffRemovalCompilerIsChecked :
+  TOE.toeStressChargeLocalCoreCutoffRemovalLevel ≡ machineChecked
+stressChargeCutoffRemovalCompilerIsChecked = refl
+
+literalWilsonFPHaarLeafRemainsConditional :
+  TOE.toeLiteralWilsonFPHaarFourJointOrbitHalfEnclosuresLevel ≡ conditional
+literalWilsonFPHaarLeafRemainsConditional = refl
+
+physicalStressWardLeafRemainsConditional :
+  TOE.toePhysicalStressWardCommonCoreAndEssentialSelfAdjointnessLevel ≡ conditional
+physicalStressWardLeafRemainsConditional = refl
 
 clayYangMillsNotPromoted :
   TOE.toeClayYangMillsPromoted ≡ false
 clayYangMillsNotPromoted =
   TOE.toeClayYangMillsPromotedIsFalse
 
-
-antigravityS4CompilerMachineChecked :
-  TOE.toeAntigravityS4PhysicalMinCutCompilerLevel ≡ machineChecked
-antigravityS4CompilerMachineChecked = refl
-
-antigravityP3GCompilerMachineChecked :
-  TOE.toeAntigravityP3GPhysicalProducerCompilerLevel ≡ machineChecked
-antigravityP3GCompilerMachineChecked = refl
-
-antigravityInitialSharedCouplingStillConditional :
-  TOE.toeAntigravityP3GInitialSharedCouplingLevel ≡ conditional
-antigravityInitialSharedCouplingStillConditional = refl
-
-antigravityLocalRemainderStillConditional :
-  TOE.toeAntigravityP3GLocalRemainderLevel ≡ conditional
-antigravityLocalRemainderStillConditional = refl
-
 toeConvergenceCompilerMachineChecked :
   TOE.round559TOEConvergenceCompilerLevel ≡ machineChecked
 toeConvergenceCompilerMachineChecked = refl
+
+
+------------------------------------------------------------------------
+-- Same-object scale-density-stress convergence regressions.
+------------------------------------------------------------------------
+
+betaDrivenSourceFlowIsChecked :
+  TOE.toeBetaDrivenSourceFlowLevel ≡ machineChecked
+betaDrivenSourceFlowIsChecked = refl
+
+betaHistoryIsLiteralCMP122CouplingIsChecked :
+  TOE.toeBetaHistoryIsLiteralCMP122CouplingLevel ≡ machineChecked
+betaHistoryIsLiteralCMP122CouplingIsChecked = refl
+
+betaHistorySameStateCouplingIsChecked :
+  TOE.toeBetaHistorySameStateCouplingLevel ≡ machineChecked
+betaHistorySameStateCouplingIsChecked = refl
+
+canonicalCompleteDensityCouplingIsChecked :
+  TOE.toeBetaHistoryToCanonicalCompleteDensityLevel ≡ machineChecked
+canonicalCompleteDensityCouplingIsChecked = refl
+
+generatedActionDensityCompilerIsChecked :
+  TOE.toeUnifiedGeneratedActionDensityCompilerLevel ≡ machineChecked
+generatedActionDensityCompilerIsChecked = refl
+
+generatedActionDensityLiteralSourceRemainsConditional :
+  TOE.toeLiteralUnifiedGeneratedActionDensityLevel ≡ conditional
+generatedActionDensityLiteralSourceRemainsConditional = refl
+
+combinedRGUnifiedActionCompilerIsChecked :
+  TOE.toeCompleteDensityEffectiveActionRealizationCompilerLevel ≡ machineChecked
+combinedRGUnifiedActionCompilerIsChecked = refl
+
+combinedRGUnifiedActionLiteralSourceRemainsConditional :
+  TOE.toeLiteralCompleteDensityEffectiveActionRealizationLevel ≡ conditional
+combinedRGUnifiedActionLiteralSourceRemainsConditional = refl
+
+generatedActionDensityStillDoesNotPromoteContinuum :
+  TOE.toeFlat4DContinuumTransferProvedHere ≡ false
+generatedActionDensityStillDoesNotPromoteContinuum =
+  TOE.toeGeneratedActionDensityDoesNotPromoteContinuum
+
+combinedRGUnifiedActionStillDoesNotPromoteContinuum :
+  TOE.toeFlat4DContinuumTransferProvedHere ≡ false
+combinedRGUnifiedActionStillDoesNotPromoteContinuum =
+  TOE.toeCombinedRGUnifiedActionDoesNotPromoteContinuum
+
+stressScaleCompilerIsChecked :
+  TOE.toeUnifiedGeneratedActionStressScaleCompilerLevel ≡ machineChecked
+stressScaleCompilerIsChecked = refl
+
+literalStressScaleRemainsConditional :
+  TOE.toeLiteralUnifiedGeneratedActionStressScaleLevel ≡ conditional
+literalStressScaleRemainsConditional = refl
+
+strictCasimirCarrierIsChecked :
+  TOE.toeStrictCasimirCarrierCompilerLevel ≡ machineChecked
+strictCasimirCarrierIsChecked = refl
+
+depthLimitStillNotPromoted :
+  TOE.toeDepthLimitNoSpectralPollutionProvedHere ≡ false
+depthLimitStillNotPromoted =
+  TOE.toeDepthLimitNoSpectralPollutionProvedHereIsFalse
+
+osWightmanContinuumStillNotConstructed :
+  TOE.toeOSWightmanContinuumConstructionProvedHere ≡ false
+osWightmanContinuumStillNotConstructed =
+  TOE.toeOSWightmanContinuumConstructionProvedHereIsFalse
+
+terminalPromotionStillBlocked :
+  TOE.toeTerminalPromotion ≡ false
+terminalPromotionStillBlocked =
+  TOE.toeTerminalPromotionIsFalse
+
+
+------------------------------------------------------------------------
+-- Normalized facade regressions.
+------------------------------------------------------------------------
+
 unifiedPhysicsBetaHistorySameStateCouplingMatchesTOE :
   UnifiedPhysics.yangMillsTOEBetaHistorySameStateCouplingLevel
   ≡ TOE.toeBetaHistorySameStateCouplingLevel
