@@ -49,6 +49,16 @@ for _ in range(60):
     cov=s.trace((dB-X*B+B*X)*P**r*C*P**t+B*P**r*(dC-X*C+C*X)*P**t+B*r*P**(r-1)*Z*C*P**t+B*P**r*C*t*P**(t-1)*Z)
     ck(raw==cov)
     ck(s.trace(der(6))==6*s.trace(P**5*Z))
+# Nonuniform insertion scores: preserve the seam difference of frame lifts.
+for _ in range(30):
+    l=[Q(1),Q(1,2),Q(1,2),Q(0)]; P=s.diag(*l); n=5
+    A=[s.Matrix(4,4,lambda i,j:Q(rng.randrange(-5,6),7)) for k in range(n)]
+    Z=[s.Matrix(4,4,lambda i,j:a[i,j] if l[i]==l[j] else 0) for a in A]
+    X=[s.Matrix(4,4,lambda i,j:0 if l[i]==l[j] else a[i,j]/(l[j]-l[i])) for a in A]
+    raw=sum((P**j*A[j]*P**(n-1-j) for j in range(n)),s.zeros(4))
+    bulk=sum((P**j*Z[j]*P**(n-1-j) for j in range(n)),s.zeros(4))
+    seam=sum((P**j*(X[j]-X[j-1])*P**(n-j) for j in range(1,n)),s.zeros(4))
+    ck(raw==bulk+X[0]*P**n-P**n*X[-1]+seam)
 # Exact cyclic three-point wave of score insertion positions, retain q=0.
 w=s.symbols('w');poly=w*w+w+1
 for m in (3,6,9):
