@@ -1,5 +1,5 @@
 {
-  "source": "bf14ff35dd74e7c2c11da003dffc51af70b4c4df",
+  "source": "ad37bf71def2e0797058df04f58b91633b292001",
   "priorExact": true,
   "cap": 80000000,
   "rows": [
@@ -25347,6 +25347,269 @@
         },
         "witness": "1409",
         "totalWork": 159959
+      }
+    },
+    {
+      "kind": "cover-monitor-positive",
+      "count": 4,
+      "checks": 4096,
+      "plain": {
+        "status": "WITNESS",
+        "work": 83677,
+        "stats": {
+          "rows": 8,
+          "maxDegree": 5,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "quotientUnitFast": 0,
+          "quotientPropagations": 45,
+          "quotientIncidenceVisits": 78,
+          "quotientLazyUnits": 27,
+          "quotientIndexes": 5,
+          "quotientFree": 11,
+          "quotientFactors": 8,
+          "quotientWidth": 6,
+          "quotientMaxStates": 4,
+          "quotientTransitions": 64,
+          "quotientTotalStates": 33,
+          "quotientSemanticMax": 4,
+          "quotientMaxPrefixes": "4",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 5,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 3,
+              "prefixes": "3",
+              "semantic": 3
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 6,
+              "width": 5,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 7,
+              "width": 4,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 8,
+              "width": 3,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 9,
+              "width": 2,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 10,
+              "width": 1,
+              "states": 2,
+              "prefixes": "4",
+              "semantic": 2
+            },
+            {
+              "stage": 11,
+              "width": 0,
+              "states": 1,
+              "prefixes": "4",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 6517,
+          "quotientAtoms": 40
+        },
+        "witness": "453",
+        "totalWork": 84812
+      },
+      "monitor": {
+        "status": "WITNESS",
+        "work": 78418,
+        "stats": {
+          "rows": 8,
+          "maxDegree": 5,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null,
+          "coverWeld": {
+            "work": 1081,
+            "stop": "positive prepass",
+            "clauses": 3,
+            "proofRoots": 3,
+            "proofNodes": 3,
+            "firstClauses": [
+              [
+                -2,
+                -4
+              ],
+              [
+                -2,
+                -5
+              ],
+              [
+                -2
+              ]
+            ]
+          },
+          "quotientUnitFast": 0,
+          "quotientPropagations": 41,
+          "quotientIncidenceVisits": 70,
+          "quotientLazyUnits": 26,
+          "quotientIndexes": 4,
+          "quotientFree": 11,
+          "quotientFactors": 8,
+          "quotientWidth": 6,
+          "quotientMaxStates": 4,
+          "quotientTransitions": 60,
+          "quotientTotalStates": 31,
+          "quotientSemanticMax": 4,
+          "quotientMaxPrefixes": "4",
+          "quotientLayers": [
+            {
+              "stage": 1,
+              "width": 5,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 2,
+              "width": 3,
+              "states": 1,
+              "prefixes": "1",
+              "semantic": 1
+            },
+            {
+              "stage": 3,
+              "width": 5,
+              "states": 2,
+              "prefixes": "2",
+              "semantic": 2
+            },
+            {
+              "stage": 4,
+              "width": 6,
+              "states": 3,
+              "prefixes": "3",
+              "semantic": 3
+            },
+            {
+              "stage": 5,
+              "width": 6,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 6,
+              "width": 5,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 7,
+              "width": 4,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 8,
+              "width": 3,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 9,
+              "width": 2,
+              "states": 4,
+              "prefixes": "4",
+              "semantic": 4
+            },
+            {
+              "stage": 10,
+              "width": 1,
+              "states": 2,
+              "prefixes": "4",
+              "semantic": 2
+            },
+            {
+              "stage": 11,
+              "width": 0,
+              "states": 1,
+              "prefixes": "4",
+              "semantic": 1
+            }
+          ],
+          "quotientAudit": 4981,
+          "coverMonitorPrunes": 1,
+          "coverMonitorKeyHits": 0,
+          "coverMonitorCalls": 31,
+          "coverMonitorAudit": 1024,
+          "coverMonitorIndex": {
+            "coreLookups": 34,
+            "coreTests": 5,
+            "coreInsertions": 3,
+            "coreSubsumed": 0,
+            "coreRetired": 2,
+            "maxCoreFrontier": 2
+          },
+          "quotientAtoms": 38
+        },
+        "witness": "453",
+        "totalWork": 79553
       }
     },
     {
