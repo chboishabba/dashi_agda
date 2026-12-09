@@ -231,3 +231,21 @@ The Lean mirror is `AgdaMirror/Law/AustralianContractsReviewedHopCompiler.lean`.
 The C4-style PlantUML view is `Docs/architecture/SensibLawReviewedLegalFollow.puml`. The diagram is documentation only. It creates no proof or legal authority.
 
 The process lenses named by the project, including ITIL, ISO 9000, ISO/IEC 42001, ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 23894, ISO 9241, NIST AI RMF, Six Sigma, C4, and PlantUML, organize review and traceability. They do not certify legal truth or theorem authority.
+## Resource-admission non-promotion
+
+Exact-work admission is separate from semantic promotion.
+
+The current parent-frontier regression observes 8,206 object keys against an
+8,192 exact-work budget. The golden Agda owner records that execution as
+rejected. The rejection does not delete, truncate, weaken, or relabel the
+semantic key set. Increasing a runtime budget also does not create truth,
+admissibility, empirical, theorem, runtime, or legal authority.
+
+A migration-209 runtime claim requires a reconciliation receipt that survives
+the database transaction. A receipt observed only inside a transaction that
+later rolls back is not a durable certification receipt.
+
+This extends the existing promotion policy without changing the tetralemma
+semantic carrier. Resource admission controls whether an exact execution may
+run. The semantic promotion gate controls what evidence may become a promoted
+semantic position. Neither gate can impersonate the other.
