@@ -2654,6 +2654,8 @@ toeLegalUnweldedFactNonPromotion :
   LegalSemanticClosure.UnweldedPnfMayBecomeSharedFact → ⊥
 toeLegalUnweldedFactNonPromotion =
   LegalSemanticClosure.unweldedPnfDoesNotBecomeSharedFact
+
+------------------------------------------------------------------------
 -- Navier-Stokes A/B/C/D native-proof max-cut.
 ------------------------------------------------------------------------
 

@@ -2946,6 +2946,8 @@ unifierLegalUnweldedFactNonPromotion :
   LegalSemanticClosure.UnweldedPnfMayBecomeSharedFact → ⊥
 unifierLegalUnweldedFactNonPromotion =
   LegalSemanticClosure.unweldedPnfDoesNotBecomeSharedFact
+
+------------------------------------------------------------------------
 -- Navier-Stokes native-proof max-cut consumer facade.
 ------------------------------------------------------------------------
 
