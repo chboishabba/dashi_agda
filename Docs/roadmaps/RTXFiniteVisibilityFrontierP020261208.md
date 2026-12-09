@@ -820,3 +820,27 @@ Euclidean quotient/aperture proof, complex interval enclosure proof
 or infinite norm convergence. Preserve the original dielectric,
 coherent and regional owners. Kernel acceptance, general geometry and
 physical phase/frame/energy normalization remain separate.
+
+
+### Persistent passive graph, phase sections and actual observation loop
+
+Native specialist 2a06d17d includes sealed compressed MirrorRun,
+direct Jones solve and phase, PassivePairResident signed corrections,
+PassiveNetwork fixed-support SCC-local direct solve (size <=2),
+bounded uniform Lambertian Region-to-energy coupling and diffuse Q80
+regrid, common-frame phase alignment and same-field intersection,
+actual SpectralReceiver CIE/sRGB acquisition, per-source revision
+retention and source-wide RS absolute-mass priors. The regional owner
+adds CoarseFieldMajorant nonnegative square/cube denominator
+monotonicity and two-component power bound plus SourceLocalReuse
+predicate transport. These are exact finite seams, not analytic RS,
+physical radiometry, general SCC correctness or machine interval
+certification. Existing meetSame and receiver cover proofs retained.
+
+Two independent executed Fraction models are pinned in native
+2a06d17d: compressed geometry 1,944 traversal comparisons, 500
+power/500 direct solve/500 residual checks; passive graph 18,850
+reachability checks, 1,280 exact cold equalities over 80 initial
+networks and 1,200 edits, 1,746 vs 7,200 component solves, 2,000
+RS magnitude and 500 revision checks. Not native or kernel execution.
+Remaining physical and acceptance gates recorded in native roadmap.

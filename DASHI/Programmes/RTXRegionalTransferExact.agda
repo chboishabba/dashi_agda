@@ -575,3 +575,45 @@ module ReceiverObservationCoarsening where
   closedCode observe lo mid hi code =
     coarsenCover observe (Closed lo hi) (Closed lo mid)
       (Closed mid hi) code (closedSplit lo mid hi)
+
+
+-- Nonnegative cleared-denominator seams of the source-wide RS prior.
+-- Physical r>=gap, positive denominator and exact real embedding are
+-- separate. These do not establish the analytic RS propagation law.
+module CoarseFieldMajorant where
+  import Data.Nat.Properties as N
+
+  distanceSquareMono : ∀ z r → z ≤ r → z * z ≤ r * r
+  distanceSquareMono z r p = *-mono-≤ p p
+
+  distanceCubeMono : ∀ z r → z ≤ r → z * z * z ≤ r * r * r
+  distanceCubeMono z r p = *-mono-≤ (distanceSquareMono z r p) p
+
+  twoComponentPower : ∀ a b → a * a + b * b ≤ (a + b) * (a + b)
+  twoComponentPower a b =
+    ≤-trans
+      (+-mono-≤ (*-mono-≤ ≤-refl (N.m≤m+n a b))
+                (*-mono-≤ ≤-refl (N.m≤n+m b a)))
+      (≤-reflexive (sym (R.mergeCoefficients a b (a + b))))
+
+  boundedComponentPower : ∀ a b A B →
+    a ≤ A → b ≤ B → a * a + b * b ≤ (A + B) * (A + B)
+  boundedComponentPower a b A B p q =
+    ≤-trans (+-mono-≤ (*-mono-≤ p p) (*-mono-≤ q q))
+            (twoComponentPower A B)
+
+-- Reuse a physical field constraint only for its own unchanged
+-- source revision. Other sources and the terminal observer may change.
+-- The owner-local observation function and common point/phase frame
+-- are explicit parameters, not inferred from equal integer stamps.
+module SourceLocalReuse where
+  retainedField : ∀ {X A : Set} (field : Nat → X → A)
+    {old current : Nat} → old ≡ current →
+    ∀ x → field old x ≡ field current x
+  retainedField field refl x = refl
+
+  retainedPredicate : ∀ {X A : Set} (field : Nat → X → A)
+    (P : A → Set) {old current : Nat} → old ≡ current →
+    ∀ x → P (field old x) → P (field current x)
+  retainedPredicate field P eq x proof =
+    subst P (retainedField field eq x) proof
