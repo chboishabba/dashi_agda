@@ -4,7 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 from hashlib import sha256, sha1
-from grh_wire_receipt_lean import emit, decode, MAX_BYTES
+from grh_wire_receipt_lean import emit, decode, histogram_bins, MAX_BYTES
 
 
 def u32(n): return n.to_bytes(4,'big')
@@ -47,6 +47,48 @@ def refuse(f):
     raise AssertionError('accepted invalid input')
 
 
+def check_histograms():
+    # All selected integers, not merely the primes; both original formats.
+    sc=(1,0,1,11)
+    g=[(2,[]),(3,[(0,1,2)]),(5,[(0,2,2)]),(7,[(1,1,2)]),(11,[(2,1,2)])]
+    ds=[(1,2,0),(1,3,1),(2,4,2),(1,5,2),(2,6,2),
+        (1,7,3),(2,8,2),(3,9,2),(2,10,2),(1,11,4)]
+    dpr=snapshot(sc,g,ds)
+    dpj=b'DPJ1'+frame(snapshot(sc,[],[]))+b''.join(
+        frame(snapshot((1,0,n-1,n),g if k==1 else [],[(k,n,v)])) for k,n,v in ds)
+    coords=sources=refusals=0
+    for raw in (dpr,dpj):
+        _,cs,count=decode(raw,sc);assert count==5
+        for q in (1,2,8,9,49,121,343,4096):
+            bins=histogram_bins(cs,q)
+            # Independent bounded trial census, including nonunits and 0.
+            expected=[sum(n%q==a and all(n%d for d in range(2,n))
+                          for n in range(2,12)) for a in range(q)]
+            assert bins==expected and sum(bins)==5
+            src=emit(raw,sc,q);assert src==emit(raw,sc,q)
+            assert f'private def histogramBins : List Nat := {bins}' in src
+            assert '#print axioms byte_histogram' in src and '#print axioms byte_count' in src
+            assert all(x not in src for x in ('sorry','native_decide','admit','axiom '))
+            coords+=q;sources+=1
+        for q in (0,-1,4097,True):
+            refuse(lambda:emit(raw,sc,q));refusals+=1
+        refuse(lambda:emit(raw[:-1],sc,8));refusals+=1
+        refuse(lambda:emit(raw,(1,0,1,12),8));refusals+=1
+    for sc,raw,k in fixture():
+        if sc[:2]!=(1,0):
+            refuse(lambda:emit(raw,sc,8));refusals+=1
+        else:
+            _,cs,_=decode(raw,sc)
+            for q in (1,8,49):
+                bins=histogram_bins(cs,q)
+                assert sum(bins)==k and f'private def histogramBins : List Nat := {bins}' in emit(raw,sc,q)
+                sources+=1
+    empty=(1,0,0,1);raw=snapshot(empty,[(2,[])],[])
+    assert 'private def histogramBins : List Nat := [0, 0]' in emit(raw,empty,2)
+    sources+=1
+    print('PASS literal histogram sources',sources,'bin coordinates',coords,
+          'histogram refusals',refusals,'; no kernel acceptance')
+
 def native(output):
     """Native writer qualification; preserved bytes, source, and logs, not a kernel receipt."""
     root=Path(__file__).resolve().parent
@@ -55,7 +97,7 @@ def native(output):
         'grh_pocklington_journal.c':'772c567973433ddcb282f795d3496fe86d2d8656',
         'grh_pocklington_restart.c':'9143cb9a7520177ab49f6649d21d112ff7c55676',
         'grh_pocklington_gmp.c':'8abd498a94ebb5787baff4238203b76af8e97488',
-        'grh_wire_receipt_lean.py':'32b46d3ef62ac400c97b7d6e6b0c2aa648393cff',
+        'grh_wire_receipt_lean.py':'07f1b5a5da7869b88fc3f1f9e97bbb48a2a7696f',
         'check_grh_ep_wide_handoff.py':'4104eaf6f253a68f56e493cc79d0849c5141b379',
         'grh_ep_interval.py':'3772aca09b47ecf09deab3ccf078a3803a60abdf',
     }
@@ -113,6 +155,7 @@ def main():
     sc=(1,0,1,2);bad=b'DPJ1'+frame(snapshot(sc,[(2,[])],[]))+frame(snapshot(sc,[(2,[])],[(1,2,0)]))
     refuse(lambda:emit(bad,sc));total+=1
     print('PASS refusals',total,'; no kernel acceptance')
+    check_histograms()
     if args.native_output is not None: native(args.native_output)
 
 if __name__=='__main__':main()

@@ -455,6 +455,13 @@ theorem wireTrace_bin_prefix {sc : Scope} {cs : List Cell} {cur : Nat}
     rw [wireBin_snoc]
     exact binPrefix_cell ih hc (by omega) (by omega) hg
 
+theorem wireTrace_empty_cursor {sc : Scope} {cs : List Cell} {cur : Nat}
+    (ht : WireTrace sc cs cur) : cs=[] → cur=sc.lo := by
+  induction ht with
+  | empty => intro _; rfl
+  | first c he hc => simp
+  | step c hne htr he hc ih => simp
+
 theorem wireTrace_bin_exact {sc : Scope} {cs : List Cell} {cur : Nat}
     (hq : sc.q=1) (ht : WireTrace sc cs cur)
     (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits cs))
@@ -464,7 +471,7 @@ theorem wireTrace_bin_exact {sc : Scope} {cs : List Cell} {cur : Nat}
   apply exhausted_exact hp hc
   by_cases hn : cs=[]
   · subst cs
-    have hcur : cur=sc.lo := by cases ht; rfl
+    have hcur : cur=sc.lo := wireTrace_empty_cursor ht rfl
     have hend : sc.hi<start sc.lo := by
       simpa [nextAddress,bits,hq,Dashi.GRHJournalEuclideanExact.first,offset] using he
     rintro ⟨p,hp1,hp2,hp3,_⟩
@@ -515,6 +522,7 @@ theorem byte_histogram_character (sc : Scope) (raw : Bytes) (packet : Packet)
 #print axioms binBit_sound
 #print axioms binPrefix_cell
 #print axioms wireTrace_bin_prefix
+#print axioms wireTrace_empty_cursor
 #print axioms wireTrace_bin_exact
 #print axioms byte_exhausted_histogram
 #print axioms byte_histogram_character
