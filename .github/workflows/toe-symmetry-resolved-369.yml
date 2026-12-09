@@ -421,6 +421,22 @@ on:
       - 'DASHI/Unified/SCALEEvidenceReviewTOEConvergenceExact.agda'
       - 'DASHI/Unified/SCALEEvidenceReviewTOEConvergenceValidation.agda'
       - 'tests/test_scale_evidence_review_toe_convergence.py'
+      - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ConcreteOS1SystemExact.agda'
+      - 'DASHI/Physics/YangMills/BalabanCMP116SelectedMarkedExpansionRound415Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119StressCommonCoreExact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ConcreteLocalCExact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119GRQFTStressExportExact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralStressAttachmentExact.agda'
+      - 'DASHI/Physics/YangMills/BalabanClayT5WeakMeasureSemanticsRound437Exact.agda'
+      - 'DASHI/Physics/YangMills/BalabanClayT5PreferredSameFamilyMeasureRecoveryRound428Exact.agda'
+      - 'DASHI/Physics/YangMills/BalabanClayT5SameFamilyContinuumRecoveryRound425Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealR415ClusteringExact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda'
+      - 'DASHI/Unified/Physics.agda'
+      - 'DASHI/Unifier.agda'
+      - 'Docs/diagrams/ym_toe_r559_convergence.puml'
       - 'DASHI/Physics/Closure/Everything.agda'
       - 'Docs/bridges/GovernedLegalWorkflowTOEHandoff20261027.md'
       - 'Docs/diagrams/governed_legal_source_authority_toe.puml'
@@ -1268,6 +1284,19 @@ jobs:
             DASHI/Physics/YangMills/BalabanCMP119RegularEReflectionSupportCutExact.agda
             DASHI/Physics/YangMills/BalabanCMP119LiteralResidualWeldMaxCut20261002Exact.agda
             DASHI/Unified/YMCMP119ResidualWeldTOEExact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ConcreteOS1SystemExact.agda
+            DASHI/Physics/YangMills/BalabanCMP116SelectedMarkedExpansionRound415Exact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119StressCommonCoreExact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ConcreteLocalCExact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealR415ClusteringExact.agda
+            DASHI/Physics/YangMills/BalabanClayT5SameFamilyContinuumRecoveryRound425Exact.agda
+            DASHI/Physics/YangMills/BalabanClayT5PreferredSameFamilyMeasureRecoveryRound428Exact.agda
+            DASHI/Physics/YangMills/BalabanClayT5WeakMeasureSemanticsRound437Exact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralStressAttachmentExact.agda
+            DASHI/Physics/YangMills/YangMillsClayPinnedCMP119GRQFTStressExportExact.agda
+            DASHI/Unified/Physics.agda
+            DASHI/Unifier.agda
           )
           for module in "${modules[@]}"; do
             dashi-agda-preflight --root . "$module"
@@ -1284,6 +1313,7 @@ jobs:
           dashi-repo related DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact.criticalLevel --root . --limit 20
           dashi-repo related DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact.round558CriticalPathCompilerLevel --root . --limit 20
           dashi-repo lineage --prefix DASHI.Physics.YangMills.YangMillsClayGoal1 --root .
+          dashi-repo discover "Balaban RG scale density regular-E Casimir stress continuum non-promotion" --root . --limit 30
 
           symbols=(
             DASHI.Physics.YangMills.Balaban1989BetaDrivenCompleteDensityFlowExact.sourceCouplingIsBetaHistoryCoupling
@@ -1686,6 +1716,9 @@ jobs:
             DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
             DASHI/Unified/Physics.agda
             DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Unified/Physics.agda
             DASHI/Unifier.agda
           )
           for source in "${sources[@]}"; do
@@ -2105,5 +2138,14 @@ jobs:
         run: |
           for module in             DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda             DASHI/EverythingTOESymmetryResolved369.agda             DASHI/Unifier.agda             DASHI/Unified/Everything.agda             DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda             DASHI/Unified/GovernedLegalCurrentTOEValidation.agda
           do
+        run: |
+          agda --version
+          modules=(
+            DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Unified/Physics.agda
+            DASHI/Unifier.agda
+          )
+          for module in "${modules[@]}"; do
             agda -i . -l standard-library "$module"
           done

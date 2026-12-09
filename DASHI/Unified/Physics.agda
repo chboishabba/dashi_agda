@@ -223,6 +223,59 @@ yangMillsTOECriticalFamilyCountIsSeven =
 yangMillsTOEIrreducibleFamilyCountIsFourteen =
   YMTOE.toeIrreducibleSourceFamilyCountIsFourteen
 
+-- Exact Yang-Mills plaquette-to-TOE non-promotion projections.
+------------------------------------------------------------------------
+
+yangMillsPlaquetteTOEMassGapPromotionBlocked :
+  PlaquetteTOE.toeMassGapPromoted ≡ false
+yangMillsPlaquetteTOEMassGapPromotionBlocked =
+  PlaquetteTOE.toeMassGapPromotedIsFalse
+
+yangMillsPlaquetteTOEClayPromotionBlocked :
+  PlaquetteTOE.toeClayYangMillsPromoted ≡ false
+yangMillsPlaquetteTOEClayPromotionBlocked =
+  PlaquetteTOE.toeClayYangMillsPromotedIsFalse
+
+yangMillsPlaquetteTOEBridgeAddsNoNewPhysicalTheorem :
+  PlaquetteTOE.plaquetteTOEBridgeAddsNewPhysicalTheorem ≡ false
+yangMillsPlaquetteTOEBridgeAddsNoNewPhysicalTheorem =
+  PlaquetteTOE.plaquetteTOEBridgeAddsNewPhysicalTheoremIsFalse
+
+
+yangMillsRouteSCrossProverPhysicalCutHasExactlyThreeClasses :
+  PlaquetteTOE.toeRouteSCrossProverPhysicalCutHasExactlyThreeClasses ≡ true
+yangMillsRouteSCrossProverPhysicalCutHasExactlyThreeClasses =
+  PlaquetteTOE.toeRouteSCrossProverPhysicalCutHasExactlyThreeClassesIsTrue
+
+yangMillsD2PublishedSourceEntryDoesNotPayInsertionNaturality :
+  PlaquetteTOE.toeD2PublishedSourceEntryPaysInsertionNaturality ≡ false
+yangMillsD2PublishedSourceEntryDoesNotPayInsertionNaturality =
+  PlaquetteTOE.toeD2PublishedSourceEntryPaysInsertionNaturalityIsFalse
+
+
+------------------------------------------------------------------------
+-- Normalized Yang-Mills TOE convergence facade.
+------------------------------------------------------------------------
+
+open YMTOE public using
+  ( sourceCouplingIsBetaHistoryCoupling
+  ; sourceSmallnessIsDerivedFromBetaHistory
+  ; betaHistoryGivesRepositoryCouplingCap
+  ; canonicalStateRunningCouplingIsBetaHistory
+  ; betaHistoryAndSourceTheoremGiveLiteralInvariantRegion
+  ; selectedDensityRepresentsExactBC1Potential
+  ; selectedDensityRepresentsBC2InitialPotential
+  ; stressSelectedDensityIndexIsUnifiedActionIndex
+  ; sourceDerivativeBelowExistingMarkedShell
+  ; stressCoefficientEnergyUniformBound
+  ; stressPairingSquaredCauchyFromShellEnergy
+  ; selectedRegularEIsLocalizedCompositeSum
+  ; universalCompactSimpleCasimirFloor
+  ; universalCompactSimpleBetaFloor
+  ; classificationAdjointCasimirAtLeastTwo
+  ; classificationGroupUniversalCoefficientAtLeastElevenTwelfths
+  ; uniformRemainderBelowEveryCompactSimpleCoefficient
+  )
 
 yangMillsTOEPublishedRGDoesNotPromoteContinuum :
   YMTOE.toeFlat4DContinuumTransferProvedHere ≡ false
@@ -1697,3 +1750,106 @@ yangMillsGoal1ClayStillBlocked :
   YMGoal1TOE.clayYangMillsPromoted ≡ false
 yangMillsGoal1ClayStillBlocked =
   YMGoal1TOE.clayYangMillsStillNotPromoted
+yangMillsTOEClayPromotionBlocked :
+  YMTOE.toeClayYangMillsPromoted ≡ false
+yangMillsTOEClayPromotionBlocked =
+  YMTOE.toeClayYangMillsPromotedIsFalse
+
+yangMillsTOEBetaHistorySameStateCouplingLevel : ProofLevel
+yangMillsTOEBetaHistorySameStateCouplingLevel =
+  YMTOE.toeBetaHistorySameStateCouplingLevel
+
+yangMillsTOEGeneratedActionDensityCompilerLevel : ProofLevel
+yangMillsTOEGeneratedActionDensityCompilerLevel =
+  YMTOE.toeUnifiedGeneratedActionDensityCompilerLevel
+
+yangMillsTOECombinedRGUnifiedActionCompilerLevel : ProofLevel
+yangMillsTOECombinedRGUnifiedActionCompilerLevel =
+  YMTOE.toeCompleteDensityEffectiveActionRealizationCompilerLevel
+
+yangMillsTOERegularEProjectionCompilerLevel : ProofLevel
+yangMillsTOERegularEProjectionCompilerLevel =
+  YMTOE.toePublishedFlowToRegularEProjectionCompilerLevel
+
+yangMillsTOEStressScaleCompilerLevel : ProofLevel
+yangMillsTOEStressScaleCompilerLevel =
+  YMTOE.toeUnifiedGeneratedActionStressScaleCompilerLevel
+
+yangMillsTOEStrictCasimirCarrierLevel : ProofLevel
+yangMillsTOEStrictCasimirCarrierLevel =
+  YMTOE.toeStrictCasimirCarrierCompilerLevel
+
+yangMillsTOEUniversalBetaFloorLevel : ProofLevel
+yangMillsTOEUniversalBetaFloorLevel =
+  YMTOE.toeCompactSimpleUniversalBetaFloorLevel
+
+yangMillsTOELiteralUniformRemainderFloorLevel : ProofLevel
+yangMillsTOELiteralUniformRemainderFloorLevel =
+  YMTOE.toeLiteralUniformRegularRemainderBelowUniversalFloorLevel
+
+yangMillsTOEStressMarkedShellBoundLevel : ProofLevel
+yangMillsTOEStressMarkedShellBoundLevel =
+  YMTOE.toeStressFirstVariationMarkedShellBoundLevel
+
+yangMillsTOEStressShellEnergyHilbertLevel : ProofLevel
+yangMillsTOEStressShellEnergyHilbertLevel =
+  YMTOE.toeStressShellEnergyToHilbertCompilerLevel
+
+yangMillsTOEOSWightmanContinuumBlocked :
+  YMTOE.toeOSWightmanContinuumConstructionProvedHere ≡ false
+yangMillsTOEOSWightmanContinuumBlocked =
+  YMTOE.toeOSWightmanContinuumConstructionProvedHereIsFalse
+
+yangMillsTOEPinnedAOS1CompilerLevel : ProofLevel
+yangMillsTOEPinnedAOS1CompilerLevel =
+  YMTOE.toePinnedAOS1LimitCompilerLevel
+
+yangMillsTOESelectedBSourceDecayCompilerLevel : ProofLevel
+yangMillsTOESelectedBSourceDecayCompilerLevel =
+  YMTOE.toeSelectedCMP116SourceDecayCompilerLevel
+
+yangMillsTOEPinnedCStressSameHamiltonianCompilerLevel : ProofLevel
+yangMillsTOEPinnedCStressSameHamiltonianCompilerLevel =
+  YMTOE.toePinnedConcreteStressSameHamiltonianAdapterLevel
+
+
+------------------------------------------------------------------------
+-- Later preferred A/B/C convergence aliases.
+------------------------------------------------------------------------
+
+yangMillsTOEPinnedRealBPostCoordinateCompilerLevel : ProofLevel
+yangMillsTOEPinnedRealBPostCoordinateCompilerLevel =
+  YMTOE.toePinnedRealBPostCoordinateCompilerLevel
+
+yangMillsTOER415ToContinuumPhysicalClusteringCompilerLevel : ProofLevel
+yangMillsTOER415ToContinuumPhysicalClusteringCompilerLevel =
+  YMTOE.toeR415ToContinuumPhysicalClusteringCompilerLevel
+
+yangMillsTOESameFamilyContinuumCoreRecoveryCompilerLevel : ProofLevel
+yangMillsTOESameFamilyContinuumCoreRecoveryCompilerLevel =
+  YMTOE.toeSameFamilyContinuumCoreRecoveryCompilerLevel
+
+yangMillsTOEPreferredSameFamilyMeasureCompilerLevel : ProofLevel
+yangMillsTOEPreferredSameFamilyMeasureCompilerLevel =
+  YMTOE.toePreferredSameFamilyMeasureCompilerLevel
+
+yangMillsTOEWeakMeasureFullConvergenceLevel : ProofLevel
+yangMillsTOEWeakMeasureFullConvergenceLevel =
+  YMTOE.toeWeakMeasureFullConvergenceLevel
+
+yangMillsTOEWeakMeasurePreGapCoreCompilerLevel : ProofLevel
+yangMillsTOEWeakMeasurePreGapCoreCompilerLevel =
+  YMTOE.toeWeakMeasurePreGapCoreCompilerLevel
+
+yangMillsTOEPinnedLiteralStressAttachmentCompilerLevel : ProofLevel
+yangMillsTOEPinnedLiteralStressAttachmentCompilerLevel =
+  YMTOE.toePinnedLiteralStressAttachmentCompilerLevel
+
+yangMillsTOEPinnedGRQFTStressExportLevel : ProofLevel
+yangMillsTOEPinnedGRQFTStressExportLevel =
+  YMTOE.toePinnedGRQFTStressExportLevel
+
+yangMillsTOEGRQFTStressWeldNotPromoted :
+  YMTOE.toeGRQFTStressWeldPromoted ≡ false
+yangMillsTOEGRQFTStressWeldNotPromoted =
+  YMTOE.toeGRQFTStressWeldPromotedIsFalse
