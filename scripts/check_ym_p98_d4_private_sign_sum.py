@@ -65,3 +65,34 @@ for _ in range(48):
             expected=4*s*dot(m[a],m[b])+4*eps[a]*eps[b]*qm(qm(d[a],(F(0),)+u),conj(d[b]))[0]
             ck(actual==expected)
 print(f'{checks} exact rational assertions PASS')
+# Arbitrary actual star transports, including all mixed linear cycles.
+# Fourier transform each 2-by-2 quaternion array.  Sign averaging is on
+# the four *integrated arm pairs*, not the retained physical replica phases.
+for _ in range(24):
+    q=[[unit(),unit()] for a in range(4)]
+    W=[[[unit() for k in range(2)] for j in range(2)] for e in E]
+    m=[sc(F(1,2),add(*p)) for p in q];d=[sc(F(1,2),add(p[0],sc(-1,p[1]))) for p in q]
+    v=list(zip(m,d));Vhat=[]
+    for w in W:
+        Vhat.append([[tuple(sum((-1)**(i*j+l*k)*w[j][k][c] for j,k in product(range(2),repeat=2))/4 for c in range(4)) for l in range(2)] for i in range(2)])
+    for eps in S:
+        for e,(a,b) in enumerate(E):
+            original=sum(qm(qm(add(m[a],sc((-1)**j*eps[a],d[a])),W[e][j][k]),conj(add(m[b],sc((-1)**k*eps[b],d[b]))))[0] for j,k in product(range(2),repeat=2))
+            reconstructed=4*sum(eps[a]**i*eps[b]**l*qm(qm(v[a][i],Vhat[e][i][l]),conj(v[b][l]))[0] for i,l in product(range(2),repeat=2))
+            ck(original==reconstructed)
+# Four fields represented by bonds to a fixed ghost vertex.
+E5=E+[(a,4) for a in range(4)]
+by_mask={u:[] for u in product((0,1),repeat=4)}
+for bits in product((0,1),repeat=10):
+    I=tuple(i for i,b in enumerate(bits) if b)
+    mask=tuple(sum(a in E5[i] for i in I)%2 for a in range(4))
+    by_mask[mask].append(I)
+ck(all(len(x)==64 for x in by_mask.values()))
+for _ in range(24):
+    x=[F(rng.randrange(1,10),rng.randrange(1,10)) for i in E5]
+    t=[(y-1/y)/(y+1/y) for y in x];C=prod((y+1/y)/2 for y in x)
+    for u,inventory in by_mask.items():
+        a=sum(prod(eps[j]**u[j] for j in range(4))*prod(x[i]**((eps+(1,))[j]*(eps+(1,))[k]) for i,(j,k) in enumerate(E5)) for eps in S)/16
+        b=C*sum(prod(t[i] for i in I) for I in inventory)
+        ck(a==b)
+print(f'{checks} total exact rational assertions PASS')
