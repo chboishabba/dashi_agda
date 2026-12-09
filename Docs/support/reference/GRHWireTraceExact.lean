@@ -48,6 +48,13 @@ structure Cell where
   decision : Decision
   deriving DecidableEq, Repr
 
+structure Packet where
+  -- Preserve the global DPR1 graph even for zero decisions.
+  -- DPJ1 has an empty header graph and local graphs in the cells.
+  rootGraph : List Node
+  cells : List Cell
+  deriving DecidableEq, Repr
+
 abbrev Bytes := List Nat
 abbrev Parser (α : Type) := Bytes → Option (α × Bytes)
 
@@ -70,8 +77,8 @@ def many {α : Type} (p : Parser α) : Nat → Parser (List α)
   | 0 => fun xs => some ([],xs)
   | n+1 => fun xs => do
     let (a,rest) ← p xs
-    let (as,tail) ← many p n rest
-    return (a::as,tail)
+    let (ys,tail) ← many p n rest
+    return (a::ys,tail)
 
 def boundedList {α : Type} (cap : Nat) (p : Parser α) : Parser (List α) := fun xs => do
   let (n,rest) ← u32 xs
@@ -142,12 +149,15 @@ def decodeJournal (sc : Scope) (xs : Bytes) : Option (List Cell) := do
 
 -- Both formats share the literal record carrier; a DPJ1 cell keeps its
 -- own graph and its own local root indices. No graph remap is trusted.
-def decodeWire (sc : Scope) (xs : Bytes) : Option (List Cell) := do
-  if !(xs.all (fun b => b<256)) || sc.q=0 || sc.a≥sc.q || sc.lo>sc.hi then none
+def decodeWire (sc : Scope) (xs : Bytes) : Option Packet := do
+  if !(xs.all (fun b => decide (b<256))) then none
+  else if sc.q=0 ∨ sc.a≥sc.q ∨ sc.lo>sc.hi then none
   else if xs.take 4=[68,80,82,49] then do
     let snap ← decodeSnapshot sc xs
-    return snap.decisions.map (fun d => ⟨snap.nodes,d⟩)
-  else decodeJournal sc xs
+    return ⟨snap.nodes,snap.decisions.map (fun d => ⟨snap.nodes,d⟩)⟩
+  else do
+    let cells ← decodeJournal sc xs
+    return ⟨[],cells⟩
 
 structure Claim where
   p : Nat
@@ -276,13 +286,28 @@ theorem strongReject (n a d s : Nat) (hn : 3≤n) (ha : 1<a) (han : a<n)
 -- A node is proved from precisely its resolved wire factor labels;
 -- previous graph proof may be reused across records, never across an
 -- unrelated root index. GraphProof checks every node, even unused ones.
+def strictlyIncreasing : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | a::b::rest => decide (a<b) && strictlyIncreasing (b::rest)
+
+def nodeShape (prev : List Node) (v : Node) : Bool :=
+  decide (2≤v.value) &&
+  (match prev.getLast? with | none => true | some p => decide (p.value<v.value)) &&
+  (if v.value=2 then prev.isEmpty && v.factors.isEmpty
+   else decide (v.value%2=1) && !v.factors.isEmpty &&
+     strictlyIncreasing (v.factors.map Factor.child) &&
+     v.factors.all (fun f => decide (f.child<prev.length ∧
+       0<f.exponent ∧ f.exponent≤v.value.log2+1)))
+
 def NodeProof (prev : List Node) (v : Node) : Prop :=
-  (v.value=2 ∧ v.factors=[]) ∨
+  nodeShape prev v=true ∧
+    ((v.value=2 ∧ v.factors=[]) ∨
     ∃ fs, resolveFactors prev v.factors=some fs ∧ 2≤v.value ∧
-      factorProduct fs ∣ v.value-1 ∧ v.value<factorProduct fs^2 ∧ FactorsProof v.value fs
+      factorProduct fs ∣ v.value-1 ∧ v.value<factorProduct fs^2 ∧ FactorsProof v.value fs)
 
 theorem nodePrime {prev : List Node} {v : Node} (h : NodeProof prev v) : v.value.Prime := by
-  rcases h with ⟨h,_⟩ | ⟨fs,_,hn,hd,hF,hf⟩
+  rcases h.2 with ⟨h,_⟩ | ⟨fs,_,hn,hd,hF,hf⟩
   · rw [h]; exact Nat.prime_two
   · exact multiPocklington v.value fs hn hd hF hf
 
@@ -309,7 +334,7 @@ def CellProof (c : Cell) : Prop :=
     ((c.decision.kind=1 ∧ ∃ v, c.graph[c.decision.payload]?=some v ∧ v.value=c.decision.candidate) ∨
     (c.decision.kind=2 ∧ 2≤c.decision.payload ∧ c.decision.payload<c.decision.candidate ∧
       c.decision.payload ∣ c.decision.candidate) ∨
-    (c.decision.kind=3 ∧ ∃ d s, 3≤c.decision.candidate ∧ 1<c.decision.payload ∧
+    (c.decision.kind=3 ∧ ∃ d s, 3≤c.decision.candidate ∧ c.decision.candidate%2=1 ∧ 1<c.decision.payload ∧
       c.decision.payload<c.decision.candidate ∧ c.decision.candidate-1=d*2^s ∧
       (powModTR c.decision.payload d c.decision.candidate).beq 1=false ∧
       ∀ j<s, (powModTR c.decision.payload (d*2^j) c.decision.candidate).beq
@@ -318,7 +343,7 @@ def CellProof (c : Cell) : Prop :=
 theorem cellSound {c : Cell} (h : CellProof c) :
     bit c=true ↔ c.decision.candidate.Prime := by
   obtain ⟨hg,h⟩ := h
-  rcases h with ⟨hk,v,hr,hv⟩ | ⟨hk,hd,hlt,hdvd⟩ | ⟨hk,d,s,hn,ha,han,hdecomp,h0,hneg⟩
+  rcases h with ⟨hk,v,hr,hv⟩ | ⟨hk,hd,hlt,hdvd⟩ | ⟨hk,d,s,hn,hodd,ha,han,hdecomp,h0,hneg⟩
   · have hp := graphPrime hg v (List.mem_of_getElem? hr)
     simp [bit,hk,← hv,hp]
   · have hp := Nat.not_prime_of_dvd_of_lt hdvd hd hlt
@@ -330,7 +355,7 @@ theorem cellSound {c : Cell} (h : CellProof c) :
 -- not a list of caller-supplied primality Booleans.
 inductive WireTrace (sc : Scope) : List Cell → Nat → Prop
   | empty : WireTrace sc [] sc.lo
-  | first (c : Cell) : c.decision.candidate=first sc.q sc.a sc.lo →
+  | first (c : Cell) : c.decision.candidate=Dashi.GRHJournalEuclideanExact.first sc.q sc.a sc.lo →
     CellProof c → WireTrace sc [c] c.decision.candidate
   | step {cs : List Cell} {cur : Nat} (c : Cell) : cs≠[] →
     WireTrace sc cs cur → c.decision.candidate=cur+sc.q →
@@ -344,21 +369,23 @@ theorem wireTrace_frame {sc : Scope} {cs : List Cell} {cur : Nat}
     have hp := cellSound hc
     rw [he] at hp ⊢
     exact FrameTrace.first (bit c) hp
-  | step c hn ht he hc ih =>
+  | @step cs cur c hn ht he hc ih =>
     have hp := cellSound hc
     rw [he] at hp ⊢
-    have hb : bits _ ≠ [] := by simpa [bits] using hn
+    have hb : bits cs ≠ [] := by
+      cases cs <;> simp_all [bits]
     simpa only [bits,List.map_append,List.map_cons,List.map_nil] using
       (FrameTrace.step (bit c) hb ih hp)
 
 -- A concrete receiver emits this statement on literal original bytes,
 -- proving the decoder equality and all actual wire evidence separately.
 -- This does not yet prove general Rust/C implementation refinement.
-theorem byte_exhausted_count (sc : Scope) (raw : Bytes) (cs : List Cell) (cur : Nat)
-    (hd : decodeWire sc raw=some cs) (hq : 0<sc.q) (ht : WireTrace sc cs cur)
-    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits cs)) :
-    decodeWire sc raw=some cs ∧
-      publicCount sc.q sc.a sc.hi-publicCount sc.q sc.a sc.lo=hits (bits cs) :=
-  ⟨hd,frameTrace_exhausted hq (wireTrace_frame ht) hc he⟩
+theorem byte_exhausted_count (sc : Scope) (raw : Bytes) (packet : Packet) (cur : Nat)
+    (hd : decodeWire sc raw=some packet) (hq : 0<sc.q)
+    (hg : GraphProof [] packet.rootGraph) (ht : WireTrace sc packet.cells cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits packet.cells)) :
+    decodeWire sc raw=some packet ∧ GraphProof [] packet.rootGraph ∧
+      publicCount sc.q sc.a sc.hi-publicCount sc.q sc.a sc.lo=hits (bits packet.cells) :=
+  ⟨hd,hg,frameTrace_exhausted hq (wireTrace_frame ht) hc he⟩
 
 end Dashi.GRHWireTraceExact
