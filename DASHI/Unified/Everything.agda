@@ -446,6 +446,7 @@ import DASHI.Unified.FleetFormalGapTargetTOEValidation
 import DASHI.Mathematics.CrossPollination.MillenniumThreeLaneContinuationValidation
 import DASHI.Unified.Fleet58ManifestAcquisitionExact
 import DASHI.Unified.Fleet58ManifestAcquisitionRegression
+import DASHI.Unified.ContextualSemanticFractranTOEMaxCutValidation
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryValidation
 import DASHI.Unified.SingularBasinCoarseRGTOEValidation
 import DASHI.Unified.YMGoal1R559IbrahimTOEValidation

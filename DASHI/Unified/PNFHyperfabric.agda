@@ -49,6 +49,8 @@ pnfHyperfabricJPromotionBlocked =
 
 ------------------------------------------------------------------------
 -- CONTEXTUAL-SEMANTIC-FRACTRAN-TOE-MAXCUT
+-- Contextual semantic FRACTRAN / SSSP max-cut normalization.
+-- The theorem owner remains DASHI.Unified.ContextualSemanticFractranTOEMaxCutExact.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.ContextualSemanticFractranTOEMaxCutExact as ContextualTOE
