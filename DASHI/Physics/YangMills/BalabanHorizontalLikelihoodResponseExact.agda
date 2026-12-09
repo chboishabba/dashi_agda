@@ -77,3 +77,20 @@ referenceTiltSharpSquare : ∀ x y m →
     - (y * y - m) * (m - x * x)
   ≡ (m - x * y) * (m - x * y)
 referenceTiltSharpSquare = Ring.solve-∀
+
+
+-- P.98 normalized retained tilt: subtracting the exact mean is the
+-- L2 projection. With second = E[R^2], mass = E[R], this is the
+-- variance plus squared mean drift decomposition of E[(R-1)^2].
+-- Positivity, integration and the actual Wilson all-set bound are analytic.
+normalizedTiltVarianceSplit : ∀ second mass →
+  (second - mass * mass) + (mass - 1ℚ) * (mass - 1ℚ)
+  ≡ second - (mass + mass) + 1ℚ
+normalizedTiltVarianceSplit = Ring.solve-∀
+
+-- Form the actual signed temporal difference before estimating the
+-- covariance response. The generated mean drifts must also be differenced.
+signedCovarianceResponse : ∀ cross0 cross1 meanF meanG0 meanG1 →
+  (cross0 - meanF * meanG0) - (cross1 - meanF * meanG1)
+  ≡ (cross0 - cross1) - meanF * (meanG0 - meanG1)
+signedCovarianceResponse = Ring.solve-∀
