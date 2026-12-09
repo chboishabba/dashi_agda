@@ -455,6 +455,24 @@ jobs:
           dashi-repo discover 'contextual FRACTRAN SSSP consumer quotient Pareto ternary residual Monster non-promotion 58 formal gaps' --root . --limit 50
           dashi-repo lineage --prefix DASHI.Cognition.PNF.ContextualFractran --root .
           dashi-repo lineage --prefix DASHI.Computation.SSSP --root .
+          dashi-repo diagnose DASHI/Unified/Fleet58ManifestAcquisitionExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda --root .
+          dashi-repo related fleetRecordedMacroscopicMotifCountIs3 --root . --limit 20
+          dashi-repo related named58ManifestAcquired --root . --limit 20
+          dashi-repo related perGapDispatchEnabled --root . --limit 20
+          dashi-repo related searchPriorityDoesNotCreateProof --root . --limit 20
+          dashi-repo discover 'Fleet 584 44 58 three motifs manifest acquisition target' --root . --limit 50
+          dashi-repo discover 'Ibrahim Pareto snowball Monster 3B non-promotion' --root . --limit 50
+          dashi-repo lineage --prefix DASHI.Wikimedia.Ibrahim --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEValidation.agda --root .
+          dashi-repo diagnose DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda --root .
+          dashi-repo related canonicalFleetFormalGapTargetReceipt --root . --limit 20
+          dashi-repo related canonicalR559IbrahimFleetHyperfabricTOEReceipt --root . --limit 20
+          dashi-repo related fleetExternalCountDoesNotCreateFormalDischarge --root . --limit 20
+          dashi-repo related toePadicPrefixCannotRecoverDiscardedDigit --root . --limit 20
+          dashi-repo discover 'R559 Ibrahim fleet 584 discharged 44 contradiction 58 formal gaps hyperfabric p-adic non-promotion' --root . --limit 50
+          dashi-repo lineage --prefix DASHI.Core.IndexedRelational --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -471,6 +489,9 @@ jobs:
         run: |
           files=(
             DASHI/Unified/Fleet58ManifestAcquisitionExact.agda
+            DASHI/Unified/Fleet58ManifestAcquisitionRegression.agda
+            DASHI/Unified/Fleet58ManifestAcquisitionExact.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
             DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
             DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
             DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
@@ -507,6 +528,8 @@ jobs:
             DASHI/Physics/Dynamics/BasinResolutionRobustnessExact.agda
             DASHI/Physics/Dynamics/SingularBasinResolutionWitnessExact.agda
             DASHI/Physics/Dynamics/YanchukStableManifoldCrossingTargetExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
             DASHI/Unified/Everything.agda
@@ -582,6 +605,9 @@ jobs:
         run: |
           sources=(
             DASHI/Unified/Fleet58ManifestAcquisitionExact.agda
+            DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
+            DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
+            DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
             DASHI/Core/SymmetryResolvedFibreExact.agda
             DASHI/Core/SituatedFibreDynamicsEverything.agda
             DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda
@@ -730,6 +756,9 @@ jobs:
             DASHI/Unified/SensibLawGovernanceTOEValidation.agda
             DASHI/Core/SituatedFibreDynamicsEverything.agda
             DASHI/Cognition/PNF/RationalMarkovLumpingFutureExact.agda
+            DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
+            DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
+            DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
             DASHI/Unified/BalabanRGTOERegression.agda
             DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
@@ -749,6 +778,10 @@ jobs:
             DASHI/Unified/YMImplementAToDTOEMaxCutValidation.agda
             DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda
             DASHI/Physics/YangMills/YangMillsSubmissionObligationCardinalityExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
             DASHI/Unified/SensibLawGovernanceTOEExact.agda
