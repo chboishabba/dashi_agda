@@ -64,7 +64,6 @@ def plaquette(x):
 def incident4(x, d, shape):
     return {((x if s == 0 else tuple((v-(i==j))%n for i,(v,n) in enumerate(zip(x,shape)))), min(d,j), max(d,j)) for j in range(4) if j!=d for s in (0,1)}
 
-
 # Actual coordinate boxes, including rectangular and whole-period blocks.
 for shape in ((6,6,6), (8,9,7), (10,10,10), (12,9,8), (13,14,9)):
     sites = list(product(*(range(n) for n in shape)))
