@@ -1360,13 +1360,15 @@ function supportCoreCampaign(){
 
 // Source-local lookup antichain; proof node IDs and old DAGs never deleted.
 // Reuse subsumeSource's first-literal indexing on relative support masks.
-function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=false,grouped=false){
+function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=false,grouped=false,frontierLimit=0){
  const active=new Set(),pivot=new Map(),inc=new Map(),bits=new Map();
  const stats={coreLookups:0,coreTests:0,coreInsertions:0,coreSubsumed:0,coreRetired:0,maxCoreFrontier:0};
  const unit=packed?1+Math.ceil(n/32):n+1,pay=()=>B.pay(unit);
  let stamped=false,generation=0;const cleanTokens=new WeakMap();
  ck(Number.isSafeInteger(publicationWindow)&&publicationWindow>=0&&publicationWindow<=2048,"publication window");
  const journal=[],published=new Map(),chunks=new Map(),groups=new Map();
+ ck(Number.isSafeInteger(frontierLimit)&&frontierLimit>=0,"frontier limit");
+ if(frontierLimit)Object.assign(stats,{coreEvictions:0,coreSlotReuse:0});
  if(grouped)Object.assign(stats,{coreGroupQueries:0,coreGroupVisits:0,coreGroupTests:0});
  if(sparse)Object.assign(stats,{coreSparseQueries:0,coreSparseWords:0});
  if(publicationWindow){B.pay(1+publicationWindow);Object.assign(stats,{corePublicationQueries:0,corePublicationTests:0,corePublicationRetired:0,corePublicationOverflow:0})}
@@ -1452,12 +1454,22 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=fals
   ck(Number.isSafeInteger(i)&&i>=0&&i<cores.length&&!active.has(i),"proof id");
   let prior={...stats};
   try{
-   let k=cores[i];ck(typeof k==="bigint"&&k>=0n&&(k>>BigInt(n))===0n,"core range");let j=find(k);if(j!==null){stats.coreSubsumed++;return}
+   let k=cores[i];ck(typeof k==="bigint"&&k>=0n&&(k>>BigInt(n))===0n,"core range");let j=find(k);if(j!==null){stats.coreSubsumed++;return frontierLimit?{accepted:false,retired:[]}:undefined}
    let a=members(k),cand;
    if(packed==="rare"&&a.length){let j=0;for(let i=1;i<a.length;i++){pay();if((pivot.get(a[i])?.size??0)<(pivot.get(a[j])?.size??0))j=i}if(j)[a[0],a[j]]=[a[j],a[0]]}
    if(!a.length)cand=active;else{let b=a[0];for(let c of a){pay();if((inc.get(c)?.size??0)<(inc.get(b)?.size??0))b=c}cand=inc.get(b)??[]}
    let ids=[...cand],drop=[];B.pay(1+ids.length);
    for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
+   // Bounded active observer, not a bound on historical proof DAGs.
+   // Subsumption is handled first. If still full, retire the oldest
+   // surviving active entry. A retirement can only remove possible hits.
+   let evicted=0;
+   if(frontierLimit&&active.size-drop.length>=frontierLimit){
+    const gone=new Set(drop);B.pay(1+drop.length);
+    for(let j of active){B.pay();if(!gone.has(j)){drop.push(j);evicted=1;break}}
+    ck(evicted===1,"bounded frontier victim")
+   }
+   if(frontierLimit)B.pay(2+drop.length);
    // Precharge all exact retirement and publication operations.
    for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay(unit*(2*bs.length+3)+(grouped?unit*bs.length:0))}
    let sparseRow=null;
@@ -1469,6 +1481,7 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=fals
    const put=(M,b)=>{if(!M.has(b))M.set(b,new Set());M.get(b).add(i)};
    put(pivot,a[0]??0n);for(let b of a){put(inc,b);if(grouped)groupPut(b,a[0],i)}
    stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size);if(stamped){generation++;if(publicationWindow){published.set(i,generation);journal[(generation-1)%publicationWindow]={g:generation,i}}}
+   if(frontierLimit){stats.coreEvictions+=evicted;ck(active.size<=frontierLimit,"frontier cap");return {accepted:true,retired:drop}}
   }catch(e){if(e instanceof Refusal){Object.assign(stats,prior)}throw e}
  }
  return {find,probe,insert,stats,frontier:()=>[...active]}
