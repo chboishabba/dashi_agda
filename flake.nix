@@ -193,8 +193,8 @@
             --user-regs=AX,BX,CX,DX,SI,DI,BP,SP,IP,FLAGS,R8,R9,R10,R11,R12,R13,R14,R15 \
             -e cycles:u,instructions:u,cache-misses:u,branch-misses:u \
             -c 100 \
-            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$file" \
-            2>"$outdir/$base.record.log" || true
+            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$FILE" \
+            2>"$OUTDIR/$BASE.record.log" || true
 
           # perf report
           ${perf}/bin/perf report -i "$OUTDIR/$BASE.perf.data" --stdio \
@@ -212,8 +212,8 @@
           # perf stat counters (separate run for clean numbers)
           ${perf}/bin/perf stat \
             -e cycles,instructions,cache-misses,cache-references,branch-misses,branches \
-            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$file" \
-            2>"$outdir/$base.stat.txt" || true
+            -- ${agdaWithDashiDeps}/bin/agda ${agdaArgs} "$FILE" \
+            2>"$OUTDIR/$BASE.stat.txt" || true
 
           # Parse stat to witness JSON (stat file written by now)
           ${zkperfParse}/bin/zkperf-parse "$OUTDIR/$BASE.stat.txt" "$FILE" \

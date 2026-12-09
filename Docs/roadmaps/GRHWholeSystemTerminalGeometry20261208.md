@@ -1,0 +1,1507 @@
+# RH/GRH crypto P0 — whole-system terminal geometry, 2026-12-08
+
+Owner: Johl Brown / DASHI integration. Recovery-first successor to
+CryptoWholeSystemCompletion20261202.md; historical receipts retained there.
+Scope: conditional explicit prime progression acquisition, unconditional
+arithmetic certificates, original Fourier/hyperfabric consumers and their
+formal/native correspondence. No unconditional RH/GRH, RSA factoring,
+deployment or production security claim. No CI or merge.
+
+## 1. Coarse terminal solve before fine elaboration
+
+Reverse from the actual requested outputs, not a new abstract inverse.
+
+* Exact prime or composite decision / complete progression count:
+  original Pocklington and negative witnesses, consecutive progression
+  geometry, independent replay. Analytical estimates are scheduling hints.
+* Exact character/residue consumer: complete verified source histogram,
+  admitted prime field and root order, same original unit chart,
+  demand-first direct/CT/CRT/Rader/Bluestein graph, stable signed receipts.
+* Conditional finite acquisition: actual EP3 weighted interval estimate,
+  exact local proper-power residual and literal natural count. EP1
+  unweighted theorem and its li normalization remain independent targets,
+  not prerequisites for EP3 acquisition.
+* Actual EP3 estimate: finite original character projection of the actual
+  principal estimate and primitive explicit formula. Use a single uniform
+  missing Euler-factor charge and original even/odd census.
+* Primitive explicit formula: actual finite Perron and contour residue
+  identity, original multiplicity carrier, actual completed-function
+  Hadamard/reflection, right-line and gamma bounds.
+* Sharp finite spectral sum: narrow-width reflected mass at low heights,
+  shifted-height positive mass at high heights, exact clipped Abel boundary.
+  No BMOR numerical or analytical counting premise on the selected nonprincipal
+  EP3 route under GRH.
+
+These routes are compatible with the existing architecture, rather than
+replacing it. The terminal mathematical hypothesis is the original GRH
+at the required characters; the native positive certificate never needs
+GRH. Every acceptance claim retains its exact executed source scope.
+
+## 2. Recovered source and dependency disposition
+
+Entry #1559 1aaaca91, proof cut bd75e52a. #1576 723c632e,
+#1551 1afe4680, #1580 9a9004ca, #1582 5d62175d, Lean #121
+8d026b2e checked; #1560 and #1583 changed paths reviewed. Master
+ConsumerDescentMinimalObserverExact d0961074 and
+PrimeCountingTransforms 97af064d recovered; exact requested master
+ModularHyperfabricMemoizedConsumerExact and
+ModularHyperfabricCertifiedConsumerCutExact paths return 404, retain branch
+owners rather than presume merge. Source audit is targeted, not exhaustive
+enumeration of every PR. Original EP/BMOR pages and donor attribution in
+Docs/proofs/GRHEPCensusFreeSpectralAndUniformAssembly20261208.md.
+
+Eliminated as dependencies of new nonprincipal EP3 proof route:
+- all low/high BMOR counting on the selected nonprincipal EP3 route under GRH (NOT an unconditional replacement of the full BMOR theorem);
+- separate parity-specific Laurent bounds and q=6 missing-factor case;
+- duplicated principal/nonprincipal missing-factor correction;
+- li normalization and Abel prime-count transport as requirements for
+  direct EP3 prime acquisition (NOT for the published EP1 theorem).
+
+Ordinary proof plus executed scalar enclosure:
+- original sharp Lemma30 constants over all q>=3 and real x>=2, using
+  narrow-width low-height mass / shifted-height count and exact clipped boundary;
+- uniform EP3 remainder 3.81 log q + 101, below original R1 branches,
+  principal finite integer patch 1..74;
+- previous original Theorem29 direct signed-band/left contour scalar
+  comparison, real-width right-line/Laurent ordinary bounds;
+- exact rational EP3 interval scheduling and local integer-power charge.
+
+Actual Lean proof bodies (unelaborated):
+- GRHEPVariableWidthMassExact 33f9efa0 actual original completed pair,
+  summability, finite mass/integral transport;
+- GRHEPUniformCharacterAssemblyExact 80bbafe9 actual original finite
+  projection, conductor transport, parity/half-jump and uniform assembly.
+
+## 3. Exact remaining lemmas, owners and discharge order
+
+### A. Common analytic foundation and actual spectral composition (first weld)
+Owner GRHEPActualHadamardExact, GRHEPDivisorFiberExact,
+GRHEPActualReflectionExact, GRHEPCompletedGrowthExact,
+GRHEPCompletedOrderAssemblyExact, GRHEPCanonicalKernelExact,
+GRHEPRealMassExact, GRHEPReflectedBudgetExact.
+1. Pin a compatible Lean/Mathlib/PNT+/zeta23 local package; elaborate
+   the existing completed actor, entire order and exact divisor equivalence.
+   Do not introduce a second zero enumeration.
+2. Actual paired canonical logarithmic derivative, absolute summability,
+   differentiated functional equation and finite positive mass. Repair
+   any type errors against the original upstream names.
+3. Right-line bound: original GRHEPReflectedBudgetExact finite block,
+   positive tail, logarithmic summation by parts and finite exponential
+   comparison, then actual Mathlib convolution_vonMangoldt_const_one and
+   LSeries_convolution' in GRHEPShiftedWidthMassExact. The original
+   Mangoldt norm bound and sharp log derivative theorem now have bodies.
+   Pinned PNT+ DigammaSeries supplies actual harmonic limit; the finite
+   reciprocal-cell/log telescope supplies the complex 1/Re z and signed
+   real-axis cap. Source-written, unelaborated. No new probability layer,
+   analytic actor, or assumed log derivative bound.
+4. Actual arch derivative attachment source-written in
+   GRHEPShiftedWidthMassExact: original zeta23 logDeriv_completedLSym_sub_L,
+   logDeriv_archChi, right-line nonzero, parity_le_one', inverse character
+   nonprincipal and Re(log z)=log norm. Three original caps: real-width,
+   shifted-height and height-sensitive. Theorem29 pi/(2*|Im z|) digamma
+   estimate now has finite arctangent chord/primitive and series-limit
+   bodies; no improper integral, no weaker contour constants. Kernel
+   elaboration and source version compatibility still open.
+5. Actual GRHEPNarrowSpectralExact low/high finite compositions now
+   consume the original real-width/shifted-count caps, exact primitive
+   on [b,B], closedCarrier cumulative identity and critical-line complex
+   norm. Original closedHeightZeros sum reindexed and unified in
+   actual_narrow_height_budget. Hlow/Hhigh are the existing directed
+   checker expressions. GRHEPNarrowHeightScalarExact now contains
+   lemma30_scalar and actual_lemma30 with no supplied scalar certificate:
+   exact directed rational cells, conductor slope and positive tail.
+   Generator execution passed 47 compact cells and 9 endpoint checks;
+   whole analytic/Lean chain remains unelaborated. No new analytic
+   premise or second spectral construction.
+
+### B. Actual shifted count (selected route; BMOR is independent)
+Owners GRHEPShiftedCountExact, GRHEPShiftedWidthMassExact,
+GRHEPNarrowCutoffExact and GRHEPNarrowSpectralExact.
+1. actual_count_shifted_upper consumes actual completed derivative cap,
+   original finite_window_count_le and actual closed count. Exact
+   logarithmic primitive and finite upper bound H log H-H+pi C/2
+   source-written. No infinite integral.
+2. actual_normalized_shifted_count_rpow constructs exact cubic address
+   x=T^(-1/3), x<=.022, T*x^3=1 for every T>=100000, then w=1/x,d=T*x;
+   positivity, epsilon<=5x and normalized_count_budget produce
+   N(T)/T <= R/pi+x(.54R+2.1), source-written, kernel not yet run.
+3. actual_narrow_high_evaluated and actual_narrow_high_budget consume
+   original clipped Abel identity and exact antiderivative of shifted
+   count rate / t. Endpoint cancellation removes the negative upper
+   error; lower boundary charge <=3*.022*(.54(R(A)+3)+2.1).
+   The low/high expressions are exactly those of existing directed
+   scalar replay, not a new estimate. Scalar proof source now exists;
+   formal acceptance as A5 remains; no BMOR numerical or analytical premise.
+   Independent BMOR formalization retained without promotion.
+
+### C. Actual finite Perron / principal / progression terminal
+Owners GRHEPPerronPairedExact, GRHEPExistingAnalyticExact,
+GRHEPTheorem29DirectMass20261207.md, GRHEPPerronContour proofs,
+GRHDirichletWeightedPrimeExact, GRHAllCharacterSharpBudgetExact,
+GRHEPParityExact and new uniform assembly.
+1. Actual signed-band cap and signed omitted multiplicity bound now
+   source-written in GRHEPContourBandMassExact: old reflected mass is
+   width 3/2 on original shiftedMass; actual height-sensitive cap plus
+   log inequalities imply log(q*(T+1))+.5 uniformly on T-1<=|t|<=T+1,
+   T>=10. No new BMOR premise. Original sharp scalar Perron Lemma27
+   now source-written in GRHEPPerronKernelExact, including remote-edge
+   elimination, conjugate pairing, strict min bound and half jump.
+   GRHEPPerronMangoldtExact supplies the actual twisted Mangoldt term,
+   summable majorant, finite-interval dominated convergence and the
+   original integer charPsiHalf with its absolutely summable error series.
+   GRHEPFarLeftExact supplies the actual global completed quotient,
+   arch derivative off poles and reflected L'/L via Mathlib
+   digamma_one_sub. Remaining source welds: Lemma28 explicit four-region
+   arithmetic estimate and rational rounding; cotangent comparison
+   and sharp far-left norm / left vertical decay; actual selected
+   rectangle heights, multiplicities, origin/trivial residues and
+   symmetric closed cutoff. Kernel acceptance of all bodies outstanding.
+   Do not substitute the integrated s(s+1) donor for the sharp 1/s kernel.
+2. Attach actual Theorem29 contour and A/B BMOR-free Lemma30 spectral estimate
+   to primitive explicit formula with original signs, reflected Laurent
+   and parity tails. No supplied new analytic inverse.
+3. Principal conductor one: existing GRHDirectSchoenfeld adapter
+   now consumes explicit RH, not an unconditional Main theorem.
+   Upstream conditional theorem recovered (Schoenfeld/Rosser.lean
+   2fc23e8f, senamakel/schoenfeld-rh 0d24a0c5), including the
+   Rosser count and finite input proofs. Remaining: version-matched
+   local admission/axiom audit (upstream sharp finite certificates
+   use native_decide), statement transport, existing finite integer
+   patch and real floor interval comparison. No new Schoenfeld proof
+   or unconditional RH proof is required for conditional EP3.
+4. Actual uniform character assembly: single missing mass average,
+   parity charge, half-jump, principal; apply six original scalar
+   coefficient bounds and uniformR. Conclude original strict EP3 bound
+   on actual weighted carrier; replay numerical inequalities in Lean.
+5. Separately finish original real cutoff and EP1 Abel/li normalization
+   with existing finite owners; new uniform remainder strengthens prior
+   bound. EP3 acquisition does not wait for this lane.
+
+### D. Exact literal acquisition and proof persistence
+Owners GRHEPWeightedIntervalExact, GRHJournalReceiptExact, original
+proper_owner/ownerFibre, weighted prime carrier and native progression.
+1. Exact remaining proper-power lemma: difference of nested
+   properSupport at endpoints equals residual interval sum. Use actual
+   minFac p and k=Nat.log p n, n=p^k, Nat.log_pow; inject into
+   (k,p), k<=floor(log2 hi). Verified integer roots r satisfy
+   r^k<=endpoint<(r+1)^k; hence r_lo<p<=r_hi. Weight log p<=log hi/k;
+   sum all integer bases by exponent and bound by log hi*S(lo,hi).
+   Transport the exact rational scheduler enclosures to this lemma.
+2. Original Euclidean candidate stepping: for consecutive selected
+   candidates n,n+q, no selected integer strictly between, using quotient
+   and remainder equality. First candidate and terminal tail analogues.
+   Discharge NoHit premises in existing journal prefix proof; no saved
+   cursor/count as authority. Native byte refinement and finite-range
+   seven-base theorem or certified replacement remain formal tasks.
+3. Run direct EP3 schedule -> actual existing u64 and wide DPR1/DPJ1
+   consumer with independently bound scope, separate conditional count
+   from verified acquisition; no need for a new CLI arithmetic authority.
+4. Journal scaling: existing one-candidate verified frame replay and
+   append accepted. Shared factor DAG dedup with stable actual prime
+   identities and exact reference remap; compaction iff replayed scope,
+   prefix decisions and count unchanged. Crash-injection, rollback anchor,
+   torn-tail explicit recovery and concurrent/hostile filesystem scope
+   before stronger persistence claims. Reuse finite/repeating donor only
+   where the actual proof object agrees.
+
+### E. Native Fourier / hyperfabric terminal
+Owners existing certified joint scalar field, row planner, signed evaluator,
+demand header, joint bridge and DynamicGraph. No new backend needed.
+1. Exact current source build: original joint scalar and convolution
+   tests, CRT planner/canonical child, field/wire/operations, demand
+   convolution, paid portfolio, current integrated joint V3/GMP adapter.
+   Previous standalone and CT-only receipts do not accept revised V3.
+   Compare actual selected and full modes and all divisor projections,
+   signed receipts within each graph, mixed roots residue parity, zero
+   repeated work, invalid scope and late resource refusal. Current
+   complete adapter source already written; build/fix actual errors.
+2. Stable semantic provenance for external artifacts: bind source query
+   and proof coverage, chart/conductor, prime certificate and exact joint
+   root order, canonical kernel descriptor, requested coordinate and
+   exact graph bytes/view. V3 arithmetic alone does not prove Fourier
+   meaning. Never infer scope from untrusted labels.
+3. Exact bounded paid union executed; extend objective to compilation
+   and retained resource costs (both alternatives currently compiled),
+   cold field/kernel acquisition and warm paid execution. Do not call
+   current finite portfolio a global optimal FFT. Keep original direct
+   comparator and honest fallback.
+4. Matched end-to-end benchmarks including setup/verification and memory,
+   GPU/VkFFT only when native hardware acceptance available.
+5. Formal correspondence between actual scalar/graph/native arithmetic,
+   centered signed receipts and existing Agda/Lean owners; kernel replay.
+
+## 4. Acceptance and execution discipline
+
+Proof -> implementation -> local execution. Actual kernel elaboration is
+required before calling source theorems kernel-accepted. Exact directed
+arithmetic can establish scalar inequalities but does not elaborate the
+analytic source. Current tranche executes two scalar scripts, not a fresh
+full native adapter. Direct repository DNS unavailable; connector can
+fetch exact source and previous local full reconstruction is absent.
+Lean/Lake/Agda unavailable. Do not trigger CI, merge, or hand off fake
+completed acceptance. A compile/refinement failure is a genuine P0
+defect: repair in its original owner, retain attribution, update this
+ledger with exact head and receipts. No additional conditional inverse
+theorem in lieu of the surviving actual analytic or implementation welds.
+
+
+### 8 December — exact root/coverage transport and finite cutoff; actual EP3 fixed-width handoff
+
+Entry 025f9e1e, mathematical proof/receipts Docs/proofs/GRHEPExactIntervalAndFiniteCutoff20261208.md 0aeb80dd. Qualified the two distinct EP1/EP3 error owners in journal e629229d and weighted receiver 6ca68f53. Original first64/next64 geometry recovered from actual source 7b0a9e8d: normalized residue, offset branch, first=max(2,lo+1)+delta, delta<q; same residue implies positive difference divisible by q and thus >=q. GRHJournalEuclideanExact.lean caf0ca31 writes first/consecutive gap exclusion, original Prefix construction, empty and nonempty exhaustion without supplied NoHit on these routes. GRHEPLocalPowerBudgetExact.lean 79fc599e refined 65b21954 (8848c51d01652ed8edb15afeed170f6f5767411b) uses nested original properSupport, sum_sdiff, actual minFac and Nat.log exponent, injective base per exponent, exact integer root brackets and log(p)<=log(h)/k. Direct weighted interval count from root brackets; no supplied residual budget. Both unelaborated; numerical/cast/native byte refinement remains.
+
+Actual original fixed-width native handoff rebuilt, all seven original dependency source hashes match (listed in proof). GCC optimized and UBSan original progression regression both PASS sieve=200001 primes=17984 products=4678910 wide=12 intervals=8320 pages=4608 decisions=13248 baseline=430560 rejected_mutations=23040 edge_controls=8. New scripts/reference/check_grh_ep_weighted_handoff.py 228a4aa8 blob477a04fa65646407d082c9dc693870714bfac2bd, both actual native builds timeout90 PASS EP3_handoffs=7 native_primes=21 native_decisions=149 root_brackets=448 residue_power_fibres=23232 controls=47. Independent SymPy prefix/prime checks, all residue power fibres q1..32, zero/one budgets and UINT64_MAX exhaustion. No full large interval count or runtime improvement claim. Wide EP3 DPR1/DPJ1 and latest full joint V3 build still pending; old scoped receipts unchanged.
+
+Analytical simplification: prior improper Stieltjes substitution replaced by finite integral arctan identity, I_B(y)=(atan(y)-atan(y/B))/y for y>0; atan bounds y/(1+y²)<=atan(y)<=y, reciprocal identity. For y<=1 use f<=2/(1+y²) and 2/pi>=.58; for y>=1 use f<=1/y, atan y>=pi/2-1/y, 2/pi<=.71 and 1+y²<=2y². Same .71 K1+(2/pi)I_B+(2/pi)/B bound, including y=0; low tail <=(2/3)K_B, hybrid clipped term 1/max(B,y). Actual finite mass/integral/clipped inverse composition written in GRHEPFiniteCutoffKernelExact.lean c8cd1a2c refined 13571edc and GRHEPFiniteWidthSpectralExact.lean 01264865. No new count premise or infinite sum/integral interchange; previous scalar certificates apply unchanged, not newly rerun. Formal actual full closed carrier reindex, right-line/digamma mass cap, primitive norm, high-ell BMOR, sharp Perron contour and principal Schoenfeld admission remain; no kernel runs. All proofs source-written. No CI, merge, unconditional GRH, or GPU claims. DASHI arithmetic only.
+
+
+### 8 December — decisive nonprincipal EP3 cut: eliminate all BMOR count authority
+
+Entry c17d9741; original latest PR scan #1559 unchanged at entry, Lean #121 8d026b2e unchanged; inspected latest relevant PR titles including #1551/#1560/#1580/#1582/#1585 and original zeta23 FullLineChiProof 9416a673, VerticalLineChi 59b02623, GammaSideChi 07b64e0a; PNT+ DigammaSeries 81685e8d at 471f10c8. The earlier high-ell BMOR requirement is now superseded **on the reconstructed nonprincipal EP3 path under GRH**, not on the independent full BMOR theorem. New ordinary proof Docs/proofs/GRHEPBMORFreeShiftedMass20261208.md 09eccb03. Actual shifted positive mass M(w,t)=sum m*2w/(w²+(gamma-t)²), w>1/2; pair original completed function at 1/2±w+it, reflection to inverse character at -t. Original right-line log derivative cap 1/(sigma-1), real digamma <=log z and complex discrepancy <=1/Re z yield B(Q,w)=Q-log(2pi)+log(w+1.5)+2/(w-.5) at t=0, and shifted cap Q-log(2pi)+.5log((w+1.5)²+t²)+2/(w-.5)+2/(w+.5). Same actual analytic obligations, not a new zero count premise.
+
+Narrow width b=13/20, coefficient .402; finite arctan inequalities and exact Bernstein positivity give f(y)<=.402 K_b+(2/pi)atan(y/b)/y for y>0; exact finite integral I_B and sharp endpoint ratio (1+t²)atan(t)/t<=pi/2 on 0<t<=1 give low charge .5 K_B, including zero directly. Hybrid clip 1/max(B,y). No improper Stieltjes substitution. Exact rational script c117a3e0 blob b2d61e6255d0b8e76701d417cdbcbd737495c0c0 executed PASS polynomials=3 nonnegative_coefficients=17 exact_count_constants=3. Actual shifted finite counting integral each zero within T contributes >=4 atan(d/w) over [-T-d,T+d], integrate finite subset and upper majorant only. For T>=A=100000 choose x=T^(-1/3)<=.022,w=1/x,d=T*x; derive N(T)/T<=R(T)/pi+x(.54 R(T)+2.1), R=log(qT/(2pi))-1. This is a GRH-conditional coarser count, sufficient for spectral consumer; NOT unconditional BMOR replacement. Exact clipped Abel identity plus integrable normalized error <=3*.022*(.54(R(A)+3)+2.1). Low and high affine conductor slopes positive (derivative >=.184-.577/pi), so Q=1 covers all q>=3. Directed scalar script 81cdf7b7 blob f4849f0ed724396e19441f4b1e28f130f755603c local timeout90 PASS low22 cells min .0310408025, high25 min .0238202344, slopes .0181213194991/.8062439165710, tail coefficients >2.26970276235/.00482336816/.00006435164865. Whole real x>=2 and all conductor domain, original EP Lemma30 constants preserved, no BMOR input. Both executed script blob hashes matched.
+
+New actual source: GRHEPShiftedWidthMassExact.lean 970a9ee7 paired reflection/explicit Mangoldt series norm; GRHEPShiftedCountExact.lean a9a47027 closed carrier reindex, finite arctan counting and normalized loss; GRHEPNarrowKernelExact.lean fef7a986 exact polynomial and finite arctan; GRHEPNarrowCutoffExact.lean 97c90e56 half endpoint and clip; generalized old finite width integral 0b4d61ea, new GRHEPNarrowSpectralExact.lean 7022703d refined 2b745a65 actual finite mass sum and cumulative closed count. All source-written, unelaborated. Remaining common analytic cut: actual completed order/divisor/reflection elaboration, actual infinite zeta block/log expectation and digamma finite discrepancy/reflection, shifted cap and log primitive and final spectral scalar/complex norm transport, original sharp Perron and rectangle residues/limits, principal Schoenfeld, actual finite EP3 assembly and formal scalar enclosures. Remove BMOR high/low, Backlund/Jensen, Rademacher and shifted Stirling as prerequisites of this reconstructed nonprincipal EP3 lane only; retain independent original proofs. No new native wide/V3 acceptance in this tranche; earlier fixed-width local source tree retained, direct repository DNS unavailable, Lean/Lake/Agda unavailable. No CI, merge, GPU or unconditional GRH claim. DASHI arithmetic only.
+
+### 8 December — common finite analytical producers and terminal dependency correction
+
+Entry d3c7f1cd, existing #1559 owner retained; checked #1567 a75ba349,
+#1576 723c632e, #1585 edf93054, #1581 d1e7ad3f, #1551 1afe4680 and Lean
+#121 8d026b2e. Default-branch exact reference paths for shifted mass,
+reflected budget, existing analytic, narrow spectral and uniform assembly
+returned 404; they remain specialist branch owners, not claimed on master.
+Targeted audit only; #1559 full diff exceeds GitHub 300-file limit.
+PNT+ original DigammaSeries at 471f10c8 blob
+81685e8d0bce956856c8a7076e200e306782eacd re-read. Mathlib existing
+Dirichlet convolution and LSeries multiplication inspected via public docs
+(https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/Dirichlet.html
+and Convolution.html); actual pinned version compatibility remains kernel work.
+Original EP publication DOI 10.1090/MCOM/3691 retained. No new novelty claim
+for classical summation by parts or digamma estimates.
+
+Existing GRHEPReflectedBudgetExact extended 2b879ecc, index normalization
+41f7ad2f: consecutive blocks, finite tail domination, tail tsum, exact
+weighted tail identity, finite log comparison by exp(u)>=1+u, log prefix
+and tsum budget; exact reciprocal cell difference and telescoping norm.
+GRHEPShiftedWidthMassExact cea79943 and 8e14e1d0: real original LSeries term
+reflection, actual Mathlib Mangoldt convolution cancellation, sharp right
+line log derivative; original PNT+ harmonic/series limit, finite complex
+log cell and prefix telescope, actual log shift limit, norm and signed
+real digamma candidates. These are proof bodies, not accepted kernel results.
+Independent local scratch: 480 exact rational block identities/domination,
+35 high-precision real log-prefix and 120 high-precision complex digamma
+prefix controls passed (mpmath 55 dps, not directed intervals or source-byte
+Lean execution). No native wide/V3 rebuild, no CI invoked or merge.
+
+Important nonpayment: 1/Re z digamma bound alone does not pay the actual
+height-sensitive pi/(2|Im z|) used in Theorem29. Use the same original cell
+FTC discrepancy with integral 1/((t+Re z)^2+(Im z)^2), finite arctan telescope,
+then the existing series/branch limit. Both completed arch caps and actual
+Theorem29 contour and Lemma30 closed spectral assembly still require their
+source welds and kernel replay. Exact remaining dependency cut is A-E above;
+D/E native receipts remain distinct, not blocked by conditional EP proof.
+No new unconditional RH/GRH result or cryptographic deployment claim.
+
+### 8 December — actual archimedean caps, closed count and evaluated spectral cut
+
+Entry 8581757a, original #1559 owner retained. Re-read actual upstream
+anthropics/formal-math zeta23/Zeta23/ThmE/GammaSideChi.lean blob
+07b64e0a553cf16d7498fb2ec52901ec7537d4ab, FullLineChiProof.lean blob
+9416a67313657b74c4c490f7fc262e07c4d0ce9c and VerticalLineChi.lean blob
+59b02623e04e65e37288e68b82a1ed1d32090612, matching previous inspected
+source. Existing upstream logDeriv_completedLSym_sub_L, logDeriv_archChi,
+parity_le_one', LFunction_ne_zero_of_one_le_re consumed. PNT+ original
+series and Mathlib real/complex derivative, interval FTC, norm integral,
+log and pi API source retained. No new novelty claim for classical
+arctangent integration, log comparison or finite Abel identities.
+
+Actual proof bodies:
+- e2d130d7 height-sensitive digamma chord, finite telescope and limit;
+- ffb5038f actual completed real/shifted/height-sensitive mass caps;
+- 5d661962 actual Theorem29 signed-band mass and omitted-count payment;
+- 98e59ef9, e5b09801 finite logarithmic primitive and actual closed count;
+- fab5ae8d, 3aa9f109, 11deed78 exact all-real-height normalized count;
+- 73d79049 Mathlib complex real derivative source API repair;
+- 0f4e20b0 low spectral original finite real-width cap and primitive;
+- 77095827, e7b6823f exact high Abel primitive and endpoint cancellation,
+  actual original closedHeightZeros complex norm and low/high spectral
+  estimate using the existing checker budgets.
+All new Lean terms unelaborated: proof candidates, not kernel receipts.
+
+Exact executed checker scripts/check_grh_ep_actual_caps.py, commit
+4bdaa28e, Git blob ce3fbb1505b5e18c5c726e9c6208f68314ffd4f9 matches local
+executed bytes; timeout90 Python mpmath 1.3.0 at 60 dps, 448 cell,
+560 prefix,112 limit,156 arch,30 integral,126 contour =1432 independent
+numerical controls PASS; minimum contour margin .0164057818354. Four
+exact SymPy identities PASS (real-width primitive derivative, shifted log
+primitive derivative, high Abel derivative, exact endpoint cancellation).
+Numerical controls are not directed interval proofs, native Lean runs or
+independent zero-divisor computation. Existing directed full-domain
+81cdf7b7 receipt retained, not rerun here. No native wide/V3 rebuild.
+
+Next actual cut: original Lemma30 scalar strict comparison against the
+already executed enclosure, actual sharp finite Perron, far-left Gamma
+reflection and contour/residue assembly, principal Schoenfeld and uniform
+EP3. Do not reconstruct the now source-written count/width/Abel receivers.
+Kernel admission of all new and previous proof bodies remains mandatory.
+No new unconditional RH/GRH theorem, no production security claim, no
+CI or merge. Existing independent native arithmetic acceptance remains
+separate, not blocked on conditional analytic theorem. DASHI arithmetic
+only.
+
+
+### 8 December — strict Lemma30 scalar certificate and sharp Perron edge
+
+Entry 801d3319, original PR #1559. Retain the original analytic
+budgets and same finite closed divisor. Mathlib pinned 56a00585,
+Analysis/Complex/Exponential.lean blob 3a772ecf1e240f311ddc2e295106acc12098d08a:
+Real.exp_bound (signed argument abs <= 1, explicit Taylor remainder)
+and Real.exp_nat_mul. Newer interval extensions not assumed present
+at the existing pin. No new toolchain dependency or numerical axiom.
+
+460ac7fa, ec5514d5 GRHEPScalarIntervalExact: exact interval operations,
+signed square, reciprocal, monotone exp/log transport and exp_point32
+using 16-term Mathlib Taylor remainder and exact 32nd power.
+9b3f8f4e scripts/generate_grh_ep_narrow_height_scalar.js executed
+in the available JS computation runtime using exact BigInt rational
+arithmetic. Floating log guesses merely choose candidates; exact
+exp enclosure inequalities authorize each endpoint. 22 low + 25 high
+cells, 9 endpoint inequalities, 263 exponential proof candidates.
+Minimum exact rational cell margin .023820231282; conductor slopes
+.018121319345 and .806243916504; infinite-tail coefficients
+2.269702759387, .004823368122, .000064351648. These are generation
+receipts, not Lean acceptance. a274cb8d GRHEPNarrowHeightScalarExact
+blob 53c465d933ef008e9c7c59436dc3fa717ab3ceb2 attaches all-domain
+lemma30_scalar and actual_lemma30 on the original spectral sum.
+No supplied scalar certificate premise; ordinary norm_num proof
+bodies plus affine and log-increment arguments. No claim of local
+Node execution of repository bytes. Kernel performance and source API
+compatibility are still untested.
+
+53c6458a, ea6fae76, b8ba5815 GRHEPPerronKernelExact:
+actual original zeta23 RectangleIntegral'/VIntegral'/HIntegral'
+on exp(a*s)/s, slope at origin and upstream simple-pole residue,
+left/right displacement, finite horizontal/vertical bounds, exact
+zero-log half-weight arctangent formula. Explicit reciprocal error
+elimination (R=(D+1)/(X-B)) removes remote vertical edges without
+a supplied vanishing premise. Nonzero-log bound
+||P-step|| <= exp(a*c)/(pi*T*abs a) < exp(a*c)/(T*abs a)
+for c,T>0, a!=0. Original upstream rectangle owner
+anthropics/formal-math zeta23/Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean
+blob 1f0119d42de0d67b003b84a66cb7eddc6e16d6d7 and
+Analytic/RectangleLogDeriv.lean db30df619c414827f45a20b95fd173edd3600ee1
+reused, original authorship retained. Source candidates, not kernel
+receipts. Existing PNT+ smoothed kernel x^s/(s(s+1)) not substituted.
+Local SymPy independent generic affine, edge normalization and
+reciprocal removal identities PASS 3/3; not a full analytic proof.
+
+Remaining analytical cut: kernel admit/revise existing actual bodies;
+sharp Perron small-window conjugate pairing and strict half-weight
+error, transport to original twisted Mangoldt termwise finite-height
+Perron and full explicit-formula contour (far-left Gamma reflection,
+trivial zeros, origin, horizontal and omitted-band assembly).
+Formal principal Schoenfeld and actual uniform EP3 remain.
+No reason to reopen the BMOR-free Lemma30 scalar design.
+Existing acquisition/native/V3 obligations and receipts unchanged.
+No CI, merge, unconditional GRH, or complete formal/native acceptance.
+Lean/Lake/Agda not available in this environment.
+
+
+### 8 December — actual sharp Perron scalar, Mangoldt and global reflection
+
+Entry 77d7a1cd, original PR #1559 retained. Source-recovered Mathlib
+56a00585:
+- IntervalIntegral/Basic.lean blob 19593e8be9597a78d5679bfc2d13c222abbd74d2,
+  integral_comp_neg, integral_add_adjacent_intervals, integral_ofReal,
+  integral_mono_on;
+- DominatedConvergence.lean blob e384bc77a1bc4f99b7184616b59ab61a3a881364,
+  intervalIntegral.hasSum_integral_of_dominated_convergence;
+- NumberTheory/LSeries/Basic.lean blob 763f9c232e2a0e79d4d1f4bcdacdae0cb8726b7c,
+  literal term/norm/re transport; original twisted Mangoldt summability;
+- Gamma/Digamma.lean blob 7a13afbf72c57f912beea85d5325ca7da3e66ed1,
+  actual digamma_one_sub, NOT a new reflection theorem;
+- DirichletContinuation.lean blob 0d4d390c33b8c9fe14f4b832459bde9a77f5e87e,
+  global LFunction_eq_completed_div_gammaFactor;
+- Gamma/Deligne.lean blob 77839e4b74ae7a0bbd1339b301f42d548dc1b209,
+  GammaR_def and original Gamma factor, LogDeriv.lean
+  08d54d356bcb2fd5e1aa24bde02529f2ec10e4c9.
+Upstream zeta23 GammaSideChi, FullLineChiProof, CountByIntegralChi
+re-read; original authorship and Apache-2.0 attribution preserved.
+No new package, no claim of priority for classical contour formulas.
+
+b34c3140, 7fee900c, abe682bd: actual perron_paired, pointwise
+small-window bounds, original strict min error and separate half
+weight c/T. Uses same normalized vertical integral, finite negative
+height substitution, positive cauchy density arctangent primitive.
+e05a3f7a, 19334c57, 2d9cdc58: actual twisted coefficient and real-x
+finite-height interchange, uniform summable majorant x^c/c times
+actual norm of Dirichlet series term. Integer cutoff literal
+step_hasSum_charPsiHalf, actual_half_error_le to explicit absolutely
+summable errorCap; no supplied scalar Perron or interchange premise.
+ba872d80, 514f4cdb: GRHEPFarLeftExact global original completed
+quotient, off-pole arch derivative and functional-equation identity
+F_chi(s)=-F_inv(1-s)-log(q/pi)
+  -(psi(1-w)+psi(z))/2+pi*cot(pi*w)/2,
+w=(s+parity)/2,z=(1-s+parity)/2. Valid with s.re<0 and w
+not an integer, or nonreal s. Actual nonvanishing and differentiation
+through the original completed actor, not a second character or L-function.
+All are unelaborated proof bodies; no kernel acceptance.
+
+Local check scripts/check_grh_ep_perron_actual.py committed e6a0cd9e,
+blob 564f73062251787791704a625911977d09bfdde7 matches local executed
+bytes. First larger quadrature replay exceeded 90s; no receipt from
+that run. Reduced 35-digit independent replay completed within 15s:
+63 pair, 36 small, 72 large, 18 half, 54 ratio, 46 reflection,
+12 series, 3 finite-interval controls, total 304 positive-margin
+checks. mpmath 1.3.0, SymPy 1.14.0. Primitive characters mod 3 and 5
+including complex character, independently evaluated Hurwitz-zeta
+L derivative; finite N=128 exact prime-power support, elementary
+log(n)n^-c tail, fixed 24-node Gaussian quadrature (not directed).
+No claim of formal, full real-domain numerical, or compiled native
+acceptance from these controls.
+
+Next source cut: explicit Lemma28 four-region sum and rounding;
+use existing ordinary bounds and previous exact constants, with
+sharp right-line Mangoldt cap (the original larger zeta derivative
+majorant is unnecessary for the far region). Cotangent bound for
+nonreal horizontal lines and quarter-integer left edge; sharp
+far-left and full original residue geometry (including origin double
+pole, trivial zeros, left-edge limit, signed omitted multiplicities).
+Then actual primitive estimate, principal Schoenfeld and uniform
+EP3 assembly. Independent native wide/V3 and formal kernel obligations
+unchanged. No CI, merge, unconditional RH/GRH or deployment claim.
+
+
+### 8 December — explicit Perron ownership reconciliation (user correction)
+
+Entry ffd0207a. Do not rebuild Perron or generic residue calculus.
+Master recursive tree (41800 paths, not truncated), merged Agda PR
+#128, active #1559, #1533, Lean #113/#121/#50 and Lean main
+Imported/reference inspected. Lean main root recursive tree was
+truncated; targeted vendored source inspection performed, not
+an exhaustive negative result for every imported branch.
+Master PrimeCountingTransforms.agda 97af064d already owns
+PrimePowerPerronMellinBridge.perronMellinIdentity (forward log-zeta
+Mellin, proof-bearing record field). PrimeCountingAnalyticBridge
+052daf42 already owns ChebyshevPsiExplicitFormula and RH pi
+error-bound interface. Do not mistake these fields for an
+unconditional sharp finite-height inverse theorem.
+Lean main vendored zeta23 RectangleLogDeriv db30df61 already
+has actual residueTheorem_finset and
+rectangleIntegral'_mul_logDeriv_of_poles; use directly.
+Existing GRHEPExistingPerronHadamard d6387616, GRHEPPerronContour
+7b235f14 and GRHEPTheorem29DirectMass eea88c0d contain the ordinary
+sharp Perron, arithmetic four-region, reflected Gamma/cotangent,
+left-edge, signed band, residue and scalar comparison proofs.
+Theorem29 scalar replay 1324 directed cells and exact positive tail
+previously recorded, not rerun here. None are newly outstanding
+mathematical architecture. Only exact proof transport, actual
+local Laurent/residue and limit specialization, scalar proof
+lowering, and kernel acceptance remain.
+
+Additional actual upstream Perron owners recovered via existing
+Schoenfeld dependency erdos-985 9538edb73dc72c8fdc04b4e0df076c8930ee2fba:
+Erdos985/Analytic/Perron/Kernel.lean 8528667d, Weighted.lean
+e31ccfb8, Bounds.lean 8e4e7852, Mellin.lean 9a20a04f and
+Residue.lean f5faecdc. Their actual perron_weighted and
+perron_cesaro_aux have kernel y^s/[s(s+1)], and
+perron_of_mellin requires vertical integrability and continuity
+at the inverse argument. They are not the original sharp 1/s
+finite-height theorem: the discontinuous step and non-absolutely
+integrable infinite line cannot be substituted. Retain as
+existing donor, not another replacement architecture.
+Current GRHEPPerronKernelExact and GRHEPPerronMangoldtExact are
+specializations of actual existing calculus; no further generic
+Perron work. Original theorem bodies still unelaborated.
+
+Principal donor correction e7087563: existing GRHDirectSchoenfeld
+adapter now takes hRH : RiemannHypothesis directly, eliminating
+import Main and reliance on an unconditional RH proof for this
+conditional application. Actual source senamakel/schoenfeld-rh
+0d24a0c5, Schoenfeld/Rosser.lean 2fc23e8f, Statement.lean 590ec17c,
+Lean 4.36.0 / Mathlib fc4f59e5. Upstream README reports no
+sorryAx for its named sharp theorem and native_decide dependencies
+for its finite certificates; do not equate the reported result
+with independent local replay or the standard-three-axiom
+analytic-input-only theorem. Exact local dependency and admission
+remain, not a new proof obligation for the classical estimate.
+
+Next: existing sharp errorCap -> original four-region constants
+(use right-line bound 1/(c-1) already written, rather than reopen
+zeta Euler constants); actual far-left norm/left-edge and original
+residue assembly directly through vendored generic theorem; lower
+existing Theorem29 scalar certificate, actual Laurent and primitive
+estimate, then uniform EP3. Native wide/V3 and formal admission
+remain separate. No new numerical replay, Lean/Agda run, CI,
+merge or unconditional GRH result in this audit.
+
+
+### 8 December — actual far-region and far-left source transport
+
+Entry 648ac0ec (PR #1559, existing owner retained). Re-read actual
+GRHEPPerronContour and GRHEPTheorem29DirectMass ordinary derivations,
+GRHEPPerronMangoldtExact, GRHEPFarLeftExact, GRHEPShiftedWidthMassExact,
+and the vendored zeta23 Analytic/RectangleLogDeriv.lean on Lean main.
+Perron/Mellin, residue and completed-character owners remain frozen.
+Mathlib 56a00585 Analysis/Complex/Trigonometric.lean supplies two_sin,
+two_cos, cot_eq_cos_div_sin, norm_exp_mul_I, sin_eq, cos_eq; Norm.lean
+supplies normSq_eq_norm_sq and norm_le_abs_re_add_abs_im; Arg.lean
+supplies abs_arg_le_pi_div_two_iff; Log/Basic.lean supplies the
+logarithmic tangent bound. Original attribution remains.
+
+Actual proof bodies, not yet elaborated:
+- a429ee76 / 9f712e41: cot_norm_height, cot_norm_quarter,
+  cot_norm_pi_height, cot_norm_left_edge, and reflected_norm_height
+  in the original GRHEPFarLeftExact. The quarter-integer address
+  retains the original parity and works at height zero, avoiding a
+  spurious nonreal hypothesis on the left edge.
+- feb8b2eb: reflected_norm_original_shape transports 1-w to w,
+  giving the ordinary stronger far-left estimate
+  |F(s)| <= |log q-log pi| + (log|w|+log|z|)/2
+            +1+pi+(pi+2)/|Im s| for Re s<-1, |Im s|>2.
+  Comparison to the original Lemma26 decimal/Euler-constant
+  allowance and explicit left-edge integral decay remain.
+- 3fd4c101: farRegion, far_log_separation, coeff_term_norm_le,
+  far_error_le, far_error_tsum_le, far_error_original_line in the
+  existing GRHEPPerronMangoldtExact. Use the actual sharp untwisted
+  Mangoldt series bound 1/(c-1) with the original twisted errorCap.
+  At c=1+1/log x the far-region charge is e*x*log x/(T*log(5/4)).
+  This is stronger than the previous far-region allowance; do not
+  reopen the Euler constant/log-zeta derivative budget.
+  The central, two shoulders, diagonal half-weight and their final
+  numerical rounding/sum transport remain formal tasks.
+
+Independent local scratch controls (mpmath 50 decimal digits):
+50 two-sided cotangent height inequalities, 120 quarter-edge
+modulus checks, 13,591 far-region logarithmic separations passed.
+Minimum height margin 0.05; exact SymPy scalar identities 2/2
+(cotangent normalization and reciprocal Perron-line factor).
+These are not directed intervals, execution of the committed Lean
+source, or analytic/kernel acceptance. Lean/Lake absent from local
+environment; no CI or merge.
+
+Remaining terminal contour: use existing residueTheorem_finset on
+the actual integrand with its origin double-pole part removed.
+For even primitive characters with F(s)=1/s+b+O(s), subtract
+the double-pole term -1/s^2 (equivalently add 1/s^2); residue
+is -b-log x. Odd case residue -b. Nonzero zeros contribute
+-m*x^rho/rho, including the trivial zeros with m=1.
+The term 1/s^2 has primitive -1/s on the boundary, hence closed
+boundary integral zero; this fact and actual local Laurent
+remainders, finite zero/pole geometry and edge limit still need
+formal source attachment. Do not apply the weighted log-derivative
+theorem directly with a weight singular at the origin.
+Then lower existing Theorem29 scalar certificate, attach Lemma30
+and principal conditional Schoenfeld to uniform EP3. Native
+wide/V3 and full kernel admission remain independent. No new
+unconditional RH/GRH, production security or formal proof claim.
+
+
+### 8 December — whole Lemma28 raw budget and actual origin correction
+
+Entry 79caad67, original PR #1559 owner retained. Re-read original
+GRHEPPerronContour20261207, previous directed Perron constants checker,
+GRHEPPerronMangoldtExact, GRHEPFarLeftExact, GRHEPScalarIntervalExact.
+Mathlib 56a00585 ArithmeticFunction/VonMangoldt.lean cffb337f
+(vonMangoldt_le_log), Pow/Real.lean 97c12aed (rpow comparisons),
+Log/Basic.lean 67716c52 (log tangent, log_sqrt), interval/finset
+sum and cardinality APIs. Original EP attribution retained.
+No new generic Perron, residue or character carrier.
+
+Actual source-written proof candidates in original
+GRHEPPerronMangoldtExact:
+- f648fc94: disjoint far, central, upper/lower shoulder and diagonal
+  regions, actual pointwise errorCap bounds, harmonic_tail_log and
+  harmonic_block_log, actual diagonal charge (log x+1)/T.
+- 732e68c8: finite arbitrary integer window cardinality and harmonic
+  bound, pointwise partition, exact Laurent cancellation algebra.
+- 51db6f73: original HIntegral/VIntegral primitive -m/s on each
+  boundary edge; cancellation of m/s^2 on the original normalized
+  rectangle, actual originCorrected_rectangle_eq and
+  actual_rectangle_residues using the existing
+  Zeta23.Analytic.residueTheorem_finset. Upstream
+  anthropics/formal-math zeta23/Zeta23/FromPNTPlus/
+  ResidueCalcOnRectangles.lean blob 1f0119d42de0d67b003b84a66cb7eddc6e16d6d7,
+  actual RectangleBorderIntegrable.add and normalized contour
+  definitions consumed, original authorship/Apache-2.0 retained.
+  Local bounded Laurent remainders, actual pole set, holomorphy and
+  original contour border integrability remain hypotheses of the
+  receiver; not an actual unconditional residue assembly.
+- bc6faf25: actual finite region sets and two injective shoulder
+  distance maps, finite central and shoulder sums, summable five-way
+  partition, actual_half_error_raw_budget consumes the existing sharp
+  Perron and all regional bounds with no separate supplied regional
+  estimates. This is the literal pre-rounding integer Lemma28 budget,
+  with a stronger far-region term; kernel acceptance outstanding.
+
+Remaining Lemma28 source: formal monotonicity of central factor C(x)
+and A(x) and directed rounding from the already existing seven-cell
+constants checker via GRHEPScalarIntervalExact. With the stronger
+far charge the gamma and .478 terms may be dropped; preserve the
+original bound by nonnegativity of the published surplus. Do not
+rebuild the discrete region or finite Perron derivation.
+
+Actual local execution: timeout 90 python
+scripts/check_grh_ep_regional_transport.py, PASS 46199 controls
+(partition 37374, pointwise 8174, harmonic 324, central 162,
+budget 162, symbolic residues/primitive 3). Integer x=2..159 and
+256,511,1024,4096; exact squared integer region classification,
+Fraction reciprocal sums, mpmath 45 dps comparisons (pointwise
+tolerance 1e-39) and SymPy exact Laurent/derivative checks.
+Committed 448a38f7; fetched Git blob
+a416b9c6e0189366414d84c93d3f360ad15b5467 matches local git hash-object.
+Not a directed interval proof, whole-domain numerical proof, or
+Lean execution. Prior numerical receipts were not replayed here.
+
+Next terminal cut: scalar monotonicity/rounding for Lemma28;
+actual local origin/zero Laurent remainders and trivial-zero
+multiplicity (use existing completed divisor, actual Gamma
+pole orders and analytic order), actual finite pole set and
+border integrability, Lemma26 decimal comparison and left-edge
+limit, sharp Theorem29 scalar lowering, actual primitive estimate
+and uniform EP3 with existing Lemma30 and conditional Schoenfeld.
+Native wide/V3 separate. Lean/Lake unavailable locally; all proof
+bodies unelaborated. No CI, merge, new unconditional RH/GRH or
+production security claim.
+
+
+### 8 December — integer rounding and actual local Laurent producer
+
+Entry c9e1179f, existing #1559 specialist owner. Latest manuscript
+#1567 inspected at 79ec697e and concurrent da4d18de: Paper9 and
+portfolio pass45 already incorporate the preceding raw-budget and
+origin-corrected contour receiver. Do not duplicate that pass.
+Retain independent CM/sameReal and native wide/V3 endpoints.
+
+The integer cutoff is an actual scope simplification, not a changed
+Perron kernel. For x integer, 2<=x<=16, the strict central window
+contains no off-diagonal integer: distances >=1, sqrt(x)/4<=1 and
+sqrt(x)/5<1. For x>=16 put S=sqrt x, L=log x, c=1+1/L. Then
+S>=4, L>=2, c<=2. Central count <=.7 S, log(x+S/4)<=
+L+1/(4S)<=(33/32)L, x/(x-S/5)<=20/19. Hence actual central
+charge <=(.7)(33/32)(20/19)^2 S L <.8 S L. The original
+real-cutoff C(2)<2.074 ordinary proof remains intact; the stronger
+.8 bound is NOT asserted on arbitrary real cutoffs.
+
+Actual exact rational generator scripts/check_grh_ep_integer_rounding.py,
+commit 97c18625; timeout90 local Python PASS 6 exponential brackets,
+11 rational comparisons and 255 integer exclusions. Uses Fraction,
+16-term signed Taylor enclosure at argument/32 and exact 32nd power,
+matching existing GRHEPScalarIntervalExact.exp_point32. Fetched Git blob
+63a90aa351c49537eee2b270606ed74ff4e7969f matches locally executed
+bytes. Bounds log2 in [.69314718,.69314719], log(5/4) in
+[.22314355,.22314356], A<1.7248, e<2.718282.
+Independently re-executed previous committed regional checker
+a416b9c6e0189366414d84c93d3f360ad15b5467: PASS 46199 controls
+with identical per-category counts. This is numerical/exact arithmetic
+regression, not proof kernel execution.
+
+Actual proof candidates in GRHEPPerronMangoldtExact:
+e4b6feed central_empty_small, six exp_point32 instances,
+ep_round_log_two, ep_round_log_five_four, ep_round_A,
+ep_round_far_coeff and ep_round_central_integer. 37fa8d92
+actual_half_error_integer_rounded consumes actual full partition and
+all producers without supplied regional estimates. With integer x>=2,
+T>0, primitive q>1, c=1+1/L:
+ |actualPerron-charPsiHalf| <= .8 S L +
+ (1.363 x L^2+12.294 x L+12.624 S L+.893 S+L+1)/T.
+Original published integer Lemma28 allowance follows by adding
+nonnegative surplus (including the unused Euler-constant terms);
+formal comparison to its exact named predicate remains to be
+attached. Do not reopen central monotonicity or rounding for the
+integer receiver; real endpoint transport remains distinct.
+
+3d597339: actual_L_order_finite and actual_L_local_logDeriv,
+using actual primitive nonprincipal Dirichlet L entire, nonzero at
+2, Mathlib AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero and
+AnalyticAt.analyticOrderAt_ne_top; specialize the same local analytic
+factorization and logDeriv rules as zeta23 RectangleLogDeriv. For
+each actual p, m=analyticOrderNatAt L p, obtains b, R, d with
+R(s)->d punctured near p and F(s)=m/(s-p)+b+(s-p)R(s).
+originExpRemainder_identity and originExpRemainder_bound specialize
+Complex.norm_exp_sub_one_sub_id_le to actual x^s, x>0. At nonzero
+s with |log(x)s|<=1, |E(s)|<=|log x|^2. Actual local bounded
+origin remainder is now supplied by these producers and prior
+originCorrected_remainder in ordinary mathematics; final filter/BigO
+attachment, m=1/0 at origin by Gamma simple pole/parity, nonzero
+trivial orders, finite selected pole set and border integrability
+still need Lean source composition. No new residue theorem.
+Mathlib 56a00585 Analytic/Order blob 18e1b9c5,
+DirichletContinuation 0d4d390c and existing exponential bounds;
+zeta23/Mathlib original authorship and EP attribution retained.
+
+All Lean bodies unelaborated: lean/lake not available locally.
+Remaining contour: actual bounded remainders and original multiplicities,
+finite pole geometry and selected heights, original Lemma26 comparison
+and explicit left-edge decay, Theorem29 directed scalar lowering,
+primitive formula and uniform EP3 with existing Lemma30 and conditional
+Schoenfeld. The real cutoff/EP1, formal admission, independent native
+wide/V3 are separate. No CI, merge, unconditional RH/GRH,
+production security or manuscript submission claim.
+
+
+### 9 December — actual multiplicities, selected rectangle and vanishing left edge
+
+Entry 3ff4a98d. Existing zeta23 completed_ne_of_re_outside and
+completedLSym_eq_zero_iff retained; no new zero conjecture. Pinned
+Mathlib Gamma/Beta owns entire reciprocal Gamma and
+one_div_Gamma_eq_self_mul_one_div_Gamma_add_one; Analytic/Order
+blob 18e1b9c5 and Gamma/Basic 98c7c52e, Gamma/Deriv 4315fae7
+used. Original Mathlib, zeta23/PNT+ and EP attribution retained.
+
+7bfe8cb2: actual reciprocal Gamma factor (Gamma(z))^-1 =
+(z+n) gammaPoleUnit(n,z), recursive unit G_0(z)=1/Gamma(z+1),
+G_(n+1)(z)=z G_n(z+1). Unit analytic everywhere, nonzero at -n
+with value (-1)^n n!. Completed L nonzero at actual p=-a-2n;
+nonzero exponential archimedean unit. Thus actual uncompleted
+L has order exactly 1 there, origin order 1-a, and negative
+trivial orders at a-2n, n>=1, equal 1. No GRH required.
+5068a903 actual_L_zero_iff: zero iff actual nontrivial zero OR
+one of those Gamma addresses. No inferred zero symmetry.
+
+1a06e8a2 actual_nonzero_residue_bigO and actual_origin_residue_bigO
+consume actual Laurent and Taylor remainder. Nonzero residue
+-m(p)x^p/p; at zero corrected residue -b_a-(1-a)log x.
+a9d5c535 fixes originLaurentConstant once from the actual character
+local producer, independent of x and every rectangle. This removes
+the potential quantifier defect of a fresh existential b per
+expanding rectangle. Need bound on this specific b_a, not on an
+arbitrary finite constant.
+
+c01cfba5 actual_finite_rectangle_residue_sum consumes original
+Zeta23.Analytic.finite_zeros_rectangle and residueTheorem_finset;
+constructs actual finite nonzero zero set, inserts origin separately
+(including odd case), derives holomorphy, border integrability and
+all local BigO. bc26cfd2 actual_selected_border_nonzero and
+actual_selected_rectangle_residue_sum remove supplied border
+nonvanishing: only selected actual nontrivial heights must avoid
+zeros. Quarter left edge and right Re>1 intrinsically zero-free;
+nonreal horizontal edges avoid all Gamma poles. Existing upstream
+good_heights_chi via perron_good_height provides symmetric inhabited
+heights under GRH, not the sharper EP signed-band quantitative cap.
+Finite contour identity now source-written at actual selected
+heights, with actual pole inventory and one shared Laurent constant.
+
+dee1542c actual_leftEdge_norm, U=n+.5, n>=2:
+ |F(-U+it)|<=U+|t|+|log q-log pi|+pi+4.
+Reuse digamma_log_norm_sharp at positive real arguments, exact
+quarter-address |cot|=1. Linear growth sufficient, not the sharp
+horizontal estimate. e8d6945d actual_left_integral_bound:
+ |VIntegral' G (-U) a b| <= |b-a|/(2pi) K exp(-U log x),
+ K=1+|a|+|b|+|log q-log pi|+pi+4; x>1.
+actual_left_integral_tendsto_zero via exp(-log x)^n, same fixed
+heights. No left-edge limit hypothesis.
+
+e2e67bdf actual_lemma26_no_gamma closes original far-left
+Lem26 allowance even without gamma term. Earlier raw estimate
+|F|<=|log(q/pi)|+.5(log|w|+log|z|)+1+pi+(pi+2)/H.
+For 2<H<=4, surplus (6-pi)/H >= (6-3.142)/4 > 1+3.142-3.570.
+For H>=4, each |w|,|z|>=2 and log2>=1/2 (log tangent),
+hence their sum>=1 > same deficit. Existing ib_pi used.
+Thus |F|<=|log(q/pi)|+1.5(log|w|+log|z|)+3.570+8/H.
+Local Fraction check exact margins 57/400 and 107/250, 2/2 passed.
+No new Gamma Euler-constant numerical premise; original allowance
+follows using nonnegative gamma.
+
+Executed local timeout90 Python scripts/check_grh_ep_actual_residue.py,
+PASS 738 (41 exact Gamma factorial units,200 parity reindexings,
+200 exact quarter addresses,2 exact symbolic Laurent algebra,
+15 actual local character numerical checks,70 actual reflected
+left-edge norm controls,210 integrand decay controls).
+Primitive real characters mod3 and mod5, mpmath 55 dps, near-zero
+h=1e-18, tolerance 1e-14 for h*L'/L; not directed intervals or
+zero-order kernel proof. Commit 6a8559fc, blob
+6827c865774fad2f96049392b207644337d6d317 matches locally executed
+bytes. Separate two exact rational Lem26 comparisons as above.
+Lean/Lake absent; all newly written Lean proof bodies unelaborated.
+
+Remaining exact contour cut: split actual finite rectangle zero
+set into original nontrivial strip and finite negative trivial
+prefix (use actual_L_zero_iff, orders and existing zeroMultL);
+attach absolute geometric trivial tail; quantitative selected
+signed heights/near-outer bound R, horizontal integral estimates
+including far-left integration using new Lem26, omitted-band sum
+on actual closed carrier; take expanding-left limit with shared
+b_a. Attach actual quantitative bound on b_a, Theorem29 scalar
+lowering, actual primitive estimate and uniform EP3 with existing
+Lemma30 and principal conditional Schoenfeld. Original integer
+rounded Perron retained, real-cutoff EP1 distinct. No new generic
+residue theorem, CI, merge, kernel, unconditional RH/GRH or native
+wide/V3 acceptance.
+
+
+### 9 December — fixed strip, ordered residual limit, one-mass horizontal budget
+
+Entry #1559 5bf24a4b, portfolio #1567 bc4bbc95 inspected (Paper8
+ordered same-object limits, Paper9 exact directed arithmetic and
+separate kernel acceptance, portfolio pass45). Reuse the pattern
+of bounding the entire signed residual before its limit; no
+physical/YM hypothesis imported into GRH. Existing original
+LZeros/zeroMultL, closedHeightZeros, actual selected rectangle,
+reflected mass, canonical pair tsum and actual Hadamard owners.
+
+17b75913 actual_rectangle_zero_partition and
+actual_selected_rectangle_split: U=N+.5, parity a, actual
+negative trivial addresses a-2j (j>=1) included iff 2j<=N+a.
+Original fixed nontrivial strip, filtered from the closed actual
+height carrier at |h_-|+|h_+|; disjoint union with image of natural
+range floor((N+a)/2) via j=i+1. Nontrivial residues negative
+-m x^rho/rho, trivial residues positive x^(a-2j)/(2j-a), canonical
+b_a shared. No caller-supplied zero list or conditional rearrangement.
+09465ce6 absolute trivialResidue_summable and tail bound:
+tail after K terms <= x^(a-2)*x^(-2K)/(1-x^-2) (x>1);
+trivialCount cofinal, prefix tends to full tsum. Actual
+actual_contour_residual_limit: normalize R, B, T, V left integrals;
+R+B-T-V=origin-NZ+P_N. Let D=R-origin+NZ. Then D-P_N-V=T-B.
+For fixed heights and uniform finite horizontal bounds B1,B2,
+take limit of norm D-P_N-V, using actual left integral ->0
+and trivial prefix ->sum. Obtain |D-P_inf|<=B1+B2. This is a
+quantitative finite-to-infinite receiver, NOT an equality to two
+separately constructed improper horizontal integrals. No need to
+construct those integrals for the desired EP bound. Horizontal
+bounds remain explicit premises at this receiver.
+
+2c10b39c actual_omitted_band: fixed signed strip within symmetric
+closed T+1 family, omitted zeros satisfy T-1<=|gamma|<=T+1.
+Inject finite difference into same Carrier subtype preserving all
+multiplicities, actual_signed_band_uniform and critical line power
+norm yield omitted spectral norm <=sqrt(x)*(13/6)M/(T-1),
+M=log(q(T+1))+.5, GRH conditional. No BMOR count authority in
+this omitted-band step.
+
+b92eee6e actual_quantitative_height: choose K+1 equally spaced
+midpoints in closed unit-radius band, K cardinal of actual zero
+set in that band. A zero obstructs at most one midpoint at strict
+distance <1/(K+1), so finite pigeonhole gives unblocked midpoint.
+Boundary distance >=1/(K+1) pays all exterior zeros too. Multiplicity
+>=1 from finite analytic order at actual nontrivial zeros. K<=J
+=(13/12)M by actual near_multiplicity_le and mass at original
+center v=+/-T, T>=10. Thus actual selected h strictly inside band,
+clearance >=1/(J+1) from EVERY actual nontrivial zero. No sorting
+or loss of repeated ordinate fibres. Reuse shifted actual mass
+at selected h separately, not original band count for shifted band.
+
+5d5143bd paired_mass_pointwise and actual_paired_height_budget:
+f=(s-rho)^-1-(w-rho)^-1, w=2+ih, -1<=Re(s)<=3, Im(s)=h,
+y=gamma-h, reflected kernel k(y)=3/(9/4+y^2).
+If |y|<=1, |f|<=2(J+1) and k>=12/13, so
+ |f|<=(13/6)(J+1)k.
+If |y|>=1, |f|<=3/y^2<=(13/4)k and J>=1/2
+(the actual M>=.5 suffices), so SAME coefficient dominates.
+Multiply by actual m(rho), sum once by existing positive
+massTerm_summable and completed_paired_actual:
+ |D(s)-D(w)|<= (13/6)(J+1)M =2J(J+1).
+This avoids prior duplicate near+outer payment (13/4)M;
+no assumption that both subsets separately exhaust M.
+b3155abc actual_horizontal_logDeriv_from_arch consumes actual
+off-Gamma-pole arch identity, original right line norm<=1,
+and this one-mass bound. Conclusion |F(s)|<=2J(J+1)+1+A
+with explicit remaining half-digamma difference bound A.
+
+Ordinary derivation for next existing digamma transport (not yet
+Lean source): a0=(s+parity)/2, b0=(w+parity)/2, both imaginary
+parts h/2, Re(a0)>=-.5, Re(b0)>=1, |a0-b0|<=1.5.
+Shift both once by 1; positive real parts >=.5. Existing digamma
+prefix limits yield difference bounded by |a0-b0| times
+sum_n 1/((n+.5)^2+(h/2)^2). Monotone integral comparison <=
+4/h^2+pi/|h| (separate n=0 and integrate from 0), and recurrence
+adds |a0-b0|/(|a0||b0|)<=6/h^2. Dividing by 2 gives
+A<=6/h^2+3pi/(4|h|), original allowance retained. Remaining
+source: recurrence, positive prefix comparison and arctan integral
+attachment on pinned actual digamma, no new archimedean actor.
+Original Theorem29 ordinary scalar certificate with previous
+larger R remains sufficient once its source premises are attached;
+do not rerun optimization of all decimal constants prematurely.
+
+Actual local execution (timeout90 Python, SymPy/Fraction, no CI):
+6e1787d0 scripts/check_grh_ep_prefix_limit.py PASS 5454:
+200 exact prefix counts,4000 tail/term comparisons,2 symbolic
+contour identities,468 strip tests,784 monotone tail checks;
+blob 92bc4de7537049bcd5a6bee040968b9c35d0528c matched.
+842b30c6 scripts/check_grh_ep_grid_clearance.py PASS 79981:
+5005 multisets of rational ordinates,74976 exterior checks,
+blob 4c621cc773e5684c1a3862ddeefe3f7bb3662412 matched.
+734cdad7 scripts/check_grh_ep_paired_mass.py PASS 12886:
+2006 near,10880 far exact squared rational paired inequalities,
+blob c03323d8a80460d8850a1a04d9cb01244b4ea3cc matched.
+Total 98321 finite controls (not directed whole analytic proof).
+Lean/Lake absent, all new Lean bodies unelaborated candidates.
+Mathlib finite pigeonhole, summability, PNT+ canonical product,
+zeta23 original contour and EP authorship retained.
+
+Remaining controlling quantitative cut: actual half-digamma
+difference, finite horizontal integrals including far-left
+monotonic log ratio bound and right tails; combine existing
+actual_contour_residual_limit, actual_omitted_band, rounded
+integer Perron, selected height clearance and source-written
+left decay. Canonical b_a actual bound, Theorem29 scalar lowering,
+primitive estimate, existing narrow Lemma30 and principal
+conditional Schoenfeld into uniform EP3. Real cutoff and native
+wide/V3 independent. No unconditional RH/GRH or kernel claim.
+
+
+### 9 December — actual quantitative contour, global Theorem29 scalar, primitive integer composition
+
+Entry 16e7c97c. Original EP arXiv:2003.01925v4, PNT+ and
+zeta23 actual Dirichlet functions, Mathlib digamma/interval
+integration and original Lemma30 attribution retained.
+No new count authority or generic contour architecture.
+
+9eddc712 reciprocal_square_prefix and digamma_same_height_difference
+in existing GRHEPShiftedWidthMassExact: for B>0,
+sum_(j<N) 1/((j+.5)^2+B^2)<=1/B^2+pi/(2B)
+by right-cell integral and arctan primitive. For u,v real
+parts >=-.5, same imaginary part of absolute value B>0,
+|u-v|<=1.5, shift both once, subtract actual digamma prefix
+limits, use the product of denominators and recurrence.
+|psi(u)-psi(v)|/2<=3/(2B^2)+3pi/(8B).
+At B=|h|/2 this is 6/h^2+3pi/(4|h|).
+8f33291d actual_horizontal_logDeriv eliminates supplied arch
+cap from original F(s) on -1<=sigma<=3.
+far_log_ratio: log((r+2)/2)/r decreasing for r>0 by upper
+log tangent and lower log tangent at inner radius. Actual
+far_left Lemma26 divided by |s|, log arguments bounded by
+(|s|+2)/2, r>=d=T-1, gives pointwise exp(L sigma)*C/d
+with C=3log((T+1)/2)+Q+log pi+4.570+8/d.
+9033ebf8 actual_selected_horizontal_integral, normalized
+near+far per edge <= R exp(L c)/(2pi d L)+C exp(-L)/(2pi d L).
+Use open interior for pointwise far bound, original closed
+interval continuity, no false assumption at sigma=-1.
+actual_right_cutoff_difference actual two right vertical
+tails total length <=4, <=2exp(Lc)/(pi d(c-1)).
+61d6b948 scripts/check_grh_ep_horizontal_edges.py local timeout90
+PASS 1236: 340 actual digamma diagnostics,35 rational prefix,
+500 mixed exact algebra/floating log-ratio checks,288 actual
+mod3/mod5 far points,72 actual right-line points,1 SymPy sign
+identity. mpmath 40 dps; not directed analytic intervals.
+First test-only stronger rational lower pi=3 check failed;
+replaced by valid sharper lower 3.14159 and reran PASS.
+Target inequality was not contradicted by that first run.
+Executed bytes hash 51e0ead54f000385f07bf3f74f65b5ca51fd2b6d
+matched committed blob.
+
+d7366638 actual_closed_contour_budget consumes actual selected
+heights, finite horizontal integrals, actual ordered residual
+limit, right tails and omitted band on symmetric H=T+1.
+actual_integer_explicit_formula_budget adds rounded actual
+Perron at c=1+1/L and H. For integer x>=2, primitive q>1,
+T>=10 and GRH on chi, actual residual
+ |psi_half+b_a+(1-a)L+sum_closed m x^rho/rho-P_inf|
+ <= .8 sqrt(x)L +
+ [1.363 x L^2+12.294 xL+12.624 sqrt(x)L+.893 sqrt(x)+L+1]/H
+ +2 e x L/(pi d)+ e x R/(pi d L)+C/(pi d x L)
+ +sqrt(x)*(13/6)M/d,
+ R=2J(J+1)+1+6/d^2+3pi/(4d), M=log(qH)+.5,
+ J=(13/12)M. No supplied quantitative edge, selection, zero
+inventory or remainder assumption in statement.
+
+db74c6f9 originLaurentConstant_completed: exact same b_a
+from punctured Laurent regular part, completed derivative D,
+Gamma recurrence at even origin, continuous positive-real
+Gamma arguments, yields b_a=F(2)+a+D(0)-D(2).
+Original reflected_laurent_sq and completed_paired_actual
+at 0,2 give |D(0)-D(2)|<=2 M(0). Existing shiftedMass_cap at
+w=3/2,t=0 gives M(0)<=Q+3, since log3<=log(2pi).
+Thus actual_originLaurent_bound <=2Q+7+a. 6f235e95
+actual_odd_origin_eq and actual_odd_origin_bound identify
+literal F(0)=b_1 and |F(0)|<=2Q+8 at parity 1. Actual
+level-q primitive projection/parity/odd census consumer
+attachment remains; no fresh supplied arbitrary b.
+
+NEW GLOBAL SCALAR PROOF (166dcdfb ep29_scalar_global):
+integer stronger .8 central, stronger far no gamma terms,
+single reflected mass remove need for the earlier compact
+1324-cell comparison on this route. Retain old certificate.
+L>=log2, Q>=1, p=exp(.577L), T=p+8.509, H=p+9.509,
+d=p+7.509, E=exp(-L/2), f=p/H,g=p/d,V=log(Q+L).
+Taylor lower p>=1.491 => T>=10, d>=9. H<=8p<=exp(2.1)p,
+M<=M0=Q+.577L+2.6. e/pi<=.866, V>=.5 (exp(.5)<=1.65),
+A=6/d^2+3pi/(4d)<=1. f,g<=1. E L<=1 and
+E^2 L(L+1)<=2 from positive Taylor quadratic.
+exp(-2L)<=1/4, L exp(-2L)<=1/2; log pi<=1.2,
+far C<=Q+1.731L+13, normalized far <=Q+2.
+Normalized raw beyond .8 sqrt(x)L:
+ f*(1.363 L^3+12.294 L^2+12.624 E L^2+.893 E L+
+ E^2 L(L+1))+2(e/pi)g L^2+(e/pi)g R
+ +g E L(13/6)M+g exp(-2L)C/pi.
+Combine E terms: 12.624 L+.893+(13/6)M0 <=
+13.962 L+8.4V+1.255Q+8.510+Q. E L<=1 charges extra Q.
+Cancel common 1.363L^3 and target E terms.
+Remaining upper U=14.026L^2+.866[(169/72)M0^2+
+(13/6)M0+2]+2Q+4.
+Target lower D=14.712L^2+(2.382Q+17.323)L+
+2.064Q^2+22.7945Q+110.1765 by V>=.5.
+D-U exactly
+ (333254567/36000000000)L^2+(652871/18000000)LQ+
+ (912731333/90000000)L+(1127/36000)Q^2+
+ (375667/45000)Q+77242517/900000.
+All coefficients positive for L,Q>=0. Thus whole normalized
+original Theorem29 comparison follows, no compact splitting,
+no unproved numerical approximation. This uses new stronger
+budgets, not an assertion about the previous larger raw
+budget. 6 coefficients and 14 exact rational comparisons
+checked, 2240 independent numerical stress cases PASS,
+mpmath 50 dps, SymPy exact; script ae1b4042 and executed
+blob 29587f304b12d83397c0acb7bc1712ecd61ce216 matched.
+
+041781c6 actual_integer_theorem29 attaches this global source
+to actual raw contour. W=x/(p L)=x^.423/L, E sqrt(x)=1,
+x E^2=1, exp(-2L)=1/x^2, log(qH)=Q+log H.
+Conclusion residual <.8 sqrt(x)L+W ep29Target(L,Q),
+stronger than original 2.074 central allowance. Same file
+actual_trivial_series_small <=2/3, actual_primitive_integer_budget
+consumes existing actual_lemma30 on identical epCutoff
+exp(.577L)+9.509, canonical Laurent cap and half-jump:
+ |charPsi chi x| < .8 sqrt(x)L+W ep29Target(L,Q)
+ +sqrt(x) lemma30Target(L,Q)+(1.5-a)L+2Q+7+a+2/3.
+No supplied zero sum, Laurent, contour or primitive bound
+in statement beyond actual primitive GRH. This is a source
+candidate, not a kernel-accepted theorem or original uniform
+progression constant bound.
+
+Remaining exact terminal cut: kernel/API/tactic repair and
+acceptance for entire actual imported graph; primitive budget
+to original EP3 coefficients, actual level/conductor character
+averaging and parity projection of odd F(0) bound, prime-power
+and principal conditional Schoenfeld with small-x domain,
+literal real-cutoff transport and original EP1 Abel/li.
+No new mandatory Perron/contour/scalar-cell architecture.
+Independent native wide/V3 and same-real CM endpoints retained.
+Lean/Lake unavailable (command -v no result); no CI, merge,
+unconditional RH/GRH or production/security claim. All new
+Lean proofs unelaborated. New local regression controls total
+3496 (1236 edge checks plus 2260 scalar controls).
+
+
+### 9 December — stronger raw EP3 through real theta and actual Abel carrier
+
+Entry 9d619785; latest manuscript head 73628635 checked before
+specialist work; retain concurrent portfolio. Original published
+EP Theorem3 pp38–40 (DOI 10.1090/mcom/3691, arXiv:2003.01925v4)
+rechecked in AMS text. PDF screenshot retrieval unavailable.
+Mathlib/PNT+/zeta23/Schoenfeld and original EP authorship retained.
+
+dd5ee1d4 local exact checker and d9360aec raw normalized route:
+let L=log x,Q=log q,E=exp(-L/2),M0=Q+.577L+2.6.
+Retain prior raw normalized bounds from ep29_scalar_global
+without widening to the older log-log target. The polynomial
+14.026L²+.866[(169/72)M0²+(13/6)M0+2]+Q+4 is coefficientwise
+bounded by P=14.704L²+2.346LQ+7.182L+2.033Q²+13.447Q+24.352.
+Hence raw <=1.363L³+P+E L(14L+(13/6)Q+7).
+All six rounding differences strictly positive; existing global
+EP29 polynomial retained independently. actual_integer_raw_scaled
+reuses actual normalization W=x/(exp(.577L)L) and literal closed
+carrier, without a new analytical assumption.
+
+006a1402 ep3_decay and ep3_scaled_raw_upper: t=exp(-.077L),
+0<t<=1,t L<=5 because exp(z)>=e*z for z=.077L and e>=2.6.
+W=X*t/L, X=exp(L/2), X E=1. Bound W raw <=
+X[6.815L+2.346Q+80.702+(2.033Q²+13.447Q+24.352)/L]+
+(13/6)Q+77. Combine actual Lemma30, .8 central, actual Laurent,
+trivial <=2/3 and half-jump. Uniform primitive bound:
+|psi_chi(x)|<=X[L²/(6pi)+(.184Q+7.278)L+4.039Q+92.648+
+(2.033Q²+13.447Q+24.352)/L]+1.5L+(25/6)Q+86.
+Worst parity used deliberately; no sharper odd-character average
+needed for EP3. Existing odd bound and census retained.
+
+b6d23c51 new GRHEPUniformProgressionExact.lean uses actual
+conductor projection, principalTerm, primitivePsi_conductor_one,
+primitive_difference_le_scalar, character_error_assembly. 6a6a8a78
+exposes existing e bracket [2.7,2.72]. Small principal integer
+0<=x<74: Mathlib Chebyshev.psi_eq_log_lcmUpto, eleven exact
+natural LCM checkpoints n=0,8,...,72,73 and log brackets n±10,
+monotonicity => |psi(x)-x|<=20. For x>=74 use existing
+PrincipalSource (literal Schoenfeld conditional RH statement,
+isolated donor not imported due mixed versions). No separately
+supplied small-x estimate. No nonprincipal conductor two.
+Missing factors <=1.443 Q L, from existing log2 bracket.
+Use 1.5L+1.443QL <=(2.015Q+.5)L+.5XL (Q>=1,X>=1);
+retain all-level common bound even for principal. Principal
+additional X L²/(8pi)+20 charged once. 009c35ed uses original
+parity census for phi>=2. Final integer common coefficients
+B=.184Q+7.778, C=4.039Q+92.648, D=2.033Q²+13.447Q+24.352,
+A=1/(8pi phi)+1/(6pi), E=2.015Q+.5,
+remainder (25/6)Q+96. Actual all-character theorem assumes
+only original GRH on primitive images and PrincipalSource.
+Not yet kernel-accepted or mixed-version donor composition.
+
+12b90cd8 real floor psiReal on original actual sum; n=floor t,
+t-n<1, for n>=8 all coefficient factors monotone including
+sqrt(u)/log(u) via r=sqrt(v)/sqrt(u)>=1:
+log v=log u+2log r<=log u+2(r-1)<=r log u.
+For n<8 use actual psi>=0, psi<=psi_total(8)<=18; t<=8.
+Real remainder <=(25/6)Q+97<=4.179Q+108.563 (uniformR).
+0683e637 deliberately retains stronger B,C,D through real
+cutoff. Use existing Mathlib psi_sub_theta_le_psi_add_psi_add_psi
+and psi_le_const_mul_self at roots 2,3,5 to bound total proper
+powers <=3(log4+4)sqrt(t)<=16.2sqrt(t).
+Actual residual support subset of total nonprime Mangoldt sum;
+same thetaReal. New raw room: 92.648+16.2<124.318 and
+4.039<5.314, other published coefficients dominate.
+actual_real_ep3_published and actual_real_theta_ep1_input now
+source-written on original EP3 published A,B,C,D,E, uniformR;
+the latter already pays proper prime powers with no extra
+1.4262 coefficient. Old Rosser–Schoenfeld sharp requirement
+not necessary for this stronger route. Original EP3 piecewise
+R1 comparison retained in prior manuscript, not re-elaborated.
+
+a0ed5b08 actual_public_abel uses Mathlib
+sum_mul_eq_sub_integral_mul₁, actual publicCount_eq_sum,
+nat_residue_iff, theta_log and same floor. Identity
+ pi(t;q,a)=theta(t;q,a)/log t+
+ integral_2^t theta(u;q,a)/(u log²u) du.
+No smoothed or interpolated prime count. Weighted residual
+integration and li normalization still to attach; previous
+GRHEPProgressionUniformLaurent20261207 ordinary signed
+partial-summation derivation and positive_coefficients,
+signed_remainder owners now have the required real theta
+input. Their previous larger C=5.314Q+125.7442 may be kept
+as a safe upper bound. Need actual integral inequalities,
+log-integral normalization, terminal strict EP1 inequality
+and original EP3 piecewise R1 comparison; no new primitive
+architecture required.
+
+8d5d222d scripts/check_grh_ep3_raw.py actually executed locally
+with timeout90; exact Fraction/SymPy six raw roundings, prior
+global polynomial coefficients, scalar margins, eleven natural
+LCM checkpoints, 24 Taylor rational premises from all six
+existing integer exp enclosures; prime-power and floor room.
+2247 independent numerical raw/scaled cases (mpmath 45dps)
+and 384 actual residue-class Abel identities with integer and
+fractional cutoffs, exact step integral evaluated numerically.
+PASS, executed hash 86aeb15c4cf928c4a4a9d4cddff4b5ec1844c32f
+matches committed blob. No claim of re-executing all historical
+checkers; local prior session files absent. Lean/Lake absent,
+no CI, no kernel acceptance, all new source candidates.
+No unconditional RH/GRH, original strict EP1 completion,
+native wide/V3, same-real CM or security claim.
+
+
+### 9 December — strict original EP1 and EP3 source-terminal composition
+
+Entry 29714e31, portfolio entry d2849587; latest concurrent
+portfolio 56f30c4d inspected, Paper9 and controlling ledger
+remain original owners. EP arXiv:2003.01925v4 original page 2
+text and rendered screenshot inspected, Theorem1 real x>=q>=3
+and original symmetric principal value; Theorem3 pp2–3.
+No change to EP authorship, Mathlib, PNT+, zeta23, Schoenfeld
+attribution. Prior stronger raw progression route retained.
+
+New GRHEPPublicEP1Exact.lean:
+* d4066e68 pairedLi, classicalLi_is_original_PV,
+  classicalLi_normalization. Pair both sides of t=1:
+  g(u)=1/log(1+u)+1/log(1-u), 0<u<1.
+  log tangents yield 0<=g<=2, bounded measurable integrand.
+  Exact reflected/translated integrals give original truncation
+  at 1±epsilon differs from paired full integral by <=2epsilon.
+  Thus literal original principal value, 0<=li(2)<=2,
+  normalized |(2/log2-li(2))/phi|<=1.45, no Euler constant,
+  Ei or arbitrary additive normalization input.
+* cfeb9eb7 actual logWeight k, logPrimitive k, invRoot_integral,
+  split_log_one/two/three. First segment [2,sqrt x] oriented
+  including 3<=x<4; reverse comparison when orientation reverses.
+  Second log u>=log x/2. Same previous inequalities exactly.
+* fe55ae11 actual_abel_residual_identity,
+  actual_abel_weighted_bound. Integrable actual floor theta
+  carrier via Mathlib integrableOn_mul_sum_Icc. Main integral
+  derivative of x/log x gives the original li normalization.
+  Actual residual endpoint+weighted integral+normalization.
+* d20a0c17 ep1_quarter_bounds, ep1_signed_scalar,
+  actual_real_ep1 and uniformR_lt_epR1, actual_real_ep3_original.
+  For L>0 use exp(z)>=e*z, e>=2.7 to get Y/L>=.67,
+  Y/L²>=.113, log L<=L/4+.4<=2.3Y/L+.6Y/L<=3Y/L.
+  Keep the old slightly wider C=5.314Q+125.7442 in final
+  scalar consumer, though prime-power payment already supplied
+  by raw slack. All coefficients as original EP1. Negative
+  signed remainder polynomial exactly
+  -71303Q²/62500-12035767Q/500000-61355943/200000 < -300.
+  Source retains existing signed_remainder <=-237.934 plus
+  strictly negative -2A sqrt2, so strict terminal inequality.
+  uniformR=4.179Q+108.563<original epR1 piecewise:
+  Q<13 below 400000, Q>=12 otherwise, exp12<400000<exp13
+  from e enclosure, no separate numerical grid.
+* 4ad0efde,83c93990 restrict actual progression zero-line
+  hypothesis to primitive d dividing actual q, not all d.
+  fd4f9ecc publicCountIntReal_literal on signed integer
+  representatives and strict actual_real_ep1_integer_residue.
+  bdff45b3 actual_integer_ep3_original produces exact original
+  epError, actual_prime_exists_of_ep_margin consumes original
+  least-prime receiver. No new arbitrary analytic estimate input.
+
+Terminal source candidates:
+ actual_real_ep1_integer_residue: original strict EP1,
+ x>=q>=3, literal public count and original symmetric PV li,
+ full original coefficients and -237.934.
+ actual_real_ep3_original: original strict EP3,
+ real x>=2, original piecewise epR1.
+ actual_integer_ep3_original: exact epError consumer.
+ Both condition on primitive GRH for d|q and PrincipalSource
+ (existing isolated conditional RH/Schoenfeld theorem).
+ This is source-terminal composition, NOT kernel acceptance
+ or unconditional GRH/RH. Remaining proof obligations may
+ emerge during actual elaboration; do not characterize all
+ imported hypotheses as paid until checking actual axiom graph.
+
+Tests ACTUALLY executed locally this turn (timeout90, no CI):
+ previous script check_grh_ep3_raw.py hash
+ 86aeb15c4cf928c4a4a9d4cddff4b5ec1844c32f matched and replayed:
+ 2247 raw/scaled cases,384 Abel,24 exact Taylor,11 LCM,
+ previous exact coefficient comparisons PASS.
+ new check_grh_ep1_terminal.py commit 0d8121b5,
+ local hash b5819e8eb899c3bc0fe35fdecd49550b754dfd70 matches
+ fetched committed blob. PASS 53 directed rational paired-log
+ checks (atanh with geometric error),7 exact coefficient
+ comparisons,3 piecewise R1 comparisons, exact signed
+ polynomial,48 PV truncations,192 split-integral comparisons
+ (15 x<4),1344 strict scalar numerical comparisons.
+ Numerical mpmath 45dps not formal or universal. No historical
+ checker execution beyond the two actual current local runs
+ claimed. Lean/Lake command -v unavailable. Source proof note
+ ceb5a9e9 updates prior GRHEPProgressionUniformLaurent20261207.
+
+P0 next: import graph/toolchain compatibility and actual local
+kernel elaboration/axiom audit on pinned Mathlib/PNT+/zeta23;
+compose isolated Schoenfeld RH donor across toolchain versions,
+repair actual failures, then verify original strict endpoints and
+native consumer. No new Perron, contour, odd-Laurent, sharp
+prime-power, partial summation or li architecture required
+by these statements. Preserve independent native wide/V3,
+CM and unconditional RH/GRH programmes as distinct. No CI,
+merge, or formal/production/security acceptance claimed.
+
+
+### 9 December — adopted compact RH/GRH to unconditional EP endpoints
+
+Correction to earlier status: independent DASHI critical-line proof is a
+separate research programme, not a prerequisite for adopted Dirichlet
+GRH. The original Alpöge–Claude result and compact Sernau et al. rewrite
+have independently reported kernel/statement/axiom verification
+(https://math.mit.edu/~drew/grh/ and https://math.mit.edu/~drew/shortgrh/).
+The compact audit also reports actual strict Schoenfeld bound composed
+from compact RH. Prefer common Lean 4.35.0 and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679:
+- lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207,
+  grh-compact project; Statements.lean blob 1cd1bce93344065936b2b392b23306254e0785ef.
+- AndrewVSutherland/schoenfeld-rh-lean 0e52d7b1a83fb548f6395546828a923a2e3d9627,
+  SchoenfeldRH.Main, strict theorem schoenfeldBoundStrict_of_riemannHypothesis.
+  Both source trees independently reported standard three axioms only.
+- Full PNT+ a4fb6989b07e9c76b511807ae93e33e25b820e9b (same toolchain/Mathlib),
+  same revision as Schoenfeld's 62 vendored modules; compare duplicate bytes.
+- Existing vendored zeta23 source at dashi_lean4
+  3e3fef3ffe538d84a5ef7aa986448658b23b7028.
+  Its actual IsNontrivialZeroL is LFunction=0 AND 0<re AND re<1.
+  Root dashi_lean4 remains 4.28; use source only, not root oleans.
+
+42372da8 GRHEPAlpogeUnconditionalExact.lean imports actual Main,
+SchoenfeldRH.Main, EP terminal and existing interval acquisition.
+actual_zero_line is literal projection of source LFunction_eq_zero_re,
+actual_level_zero_line restricts to divisors without new assumptions.
+actual_principal_source consumes strict Schoenfeld from riemannHypothesis.
+unconditional_ep1, unconditional_ep3, unconditional_least_prime_margin,
+actual_interval_source, actual_li_increment, unconditional_interval_count,
+unconditional_interval_witness source-written with no RH/GRH or
+PrincipalSource premise. Least-prime/interval statements still need the
+specified arithmetic margin and error enclosure inputs. Existing conditional
+endpoints remain reusable. No new analytical proof or copied donor.
+
+00ffd46a scripts/check_grh_ep_unconditional.py builds a proposed local
+source graph, checks pinned tracked source bytes, rejects incompatible
+duplicate modules, uses one compact Lake environment, fresh EP oleans,
+nine exact terminal axiom receipts (only propext/Classical.choice/Quot.sound),
+and requests fresh terminal replay before accepted.json. Default 90s
+per subprocess; cold Main build may require previously materialized cache
+or explicit larger timeout. Use --self-test for isolated controls.
+Actually executed locally: comment/import parsing, nine synthetic axiom
+receipts, three negative receipt controls, topological order and three
+negative graph controls PASS; --build missing Lean/Lake refused with
+exit 1 before checkout. Local script blob d6bae9168960d69c798c018ce44b364465f21ec8
+matches committed readback. The full real import closure has NOT been
+materialized or elaborated; scanner is a planning implementation, not
+Lean's import authority. Additional package imports, source collision or
+API/tactic repairs may arise. No CI; no local kernel receipt.
+
+Next actual P0: materialize exact pins, reconcile real import closure and
+elaborate in common 4.35.0 environment, audit/replay terminal statements.
+Use existing #121 original admission harness (compact default) and retain
+original 4.33.1 fallback and #1533 native Agda same-object work. Cross-version
+Schoenfeld donor route is no longer required for this path. Then bind
+native interval scheduler rational enclosures to the accepted actual
+endpoint theorem, preserving actual candidate coverage and prime certificates.
+Do not treat an analytic lower count as a native prime certificate. Independent
+DASHI geometric proof and Hecke/automorphic GRH not prerequisites or claimed.
+
+
+### 9 December — reduce actual EP import cut and attach native arithmetic enclosures
+
+Entry db666e30. Existing compact Alpöge and Sutherland strict
+Schoenfeld sources remain the adopted unconditional route.
+Rechecked all three actual lake manifests at their pinned commits:
+compact blob 4fb97032cff9044f1ad40f17668f4fcb8ec6d2c7,
+Schoenfeld blob 27c0b8d4d9aa9ceef48e32f065a2849267b53678,
+PNT+ blob b30c751f1b3d4999f881bdbcc0ea8d0430a43a5e.
+All nine shared package names and revisions match, including Mathlib.
+Full PNT+ also has four extra packages (PrimeCert, leancert,
+checkdecls, LeanArchitect); actual selected import closure still
+needs materialization to determine if any is required. Inspected
+direct imports of EP/legacy sharp, actual Hadamard/digamma and
+Schoenfeld modules. No claim of full resolved compiler graph.
+
+6aaffce6/1fa3c523/4ac90279 extracted unchanged level-one character
+lemma, primitivePsi_conductor_one and PrincipalSource into
+GRHPrincipalCharacterExact.lean, same namespace
+Dashi.GRHAllCharacterSharpBudgetExact. Old smoothed sharp
+budget imports shared owner; actual EP uniform progression
+imports it directly. d7b2d7fd closed-height finite Abel receiver
+imports actual Zeta23.ThmE.SeamL directly instead of
+GRHSharpCutoffInfiniteExact. This removes two unnecessary
+legacy sharp-architecture edges; may expose implicit transitive
+imports during compilation. No duplicated principal theorem,
+no discarded older smoothing results.
+
+8308c2af/40f4e60c existing GRHEPIntervalAcquisitionExact:
+endpointUpper uses literal seven EP1 terms and signed -237.934,
+same fixed pi lower 3141592653589793/10^15 (Mathlib pi_gt_d20).
+root_caps from nonnegative upper root candidates and exact
+square/fourth-power comparisons. epError_le_endpointUpper
+monotone factors with lower phi/log denominators, upper
+log/log-log/root numerators. right_rectangle_lower and
+rectangleSum_lower integrate decreasing 1/log on a monotone
+partition, including equal consecutive endpoints; projected
+lower uses upper phi. No supplied integral bound required.
+logOdd_enclosure uses Mathlib's actual finite residual derivative
+hasDerivAt_half_log_one_add_div_one_sub_sub_sum_range:
+half-log residual derivative t^(2n)/(1-t²) on [0,z].
+Bound denominator by 1-z², integrate polynomial primitive;
+exact lower and upper
+  S_n(z)=2 sum_{j<n} z^(2j+1)/(2j+1),
+  S_n(z)<=log((1+z)/(1-z))<=S_n(z)+2z^(2n+1)/((2n+1)(1-z²)).
+dyadic_log_enclosure x=2^k*y, 1<=y<=2 uses z=(y-1)/(y+1)
+and same sum at 1/3 for log2. Matches native N=32 series before
+outward dyadic rounding. totient_exact_census and
+totient_coarse_caps match exact gcd enumeration and [2,q].
+These are source candidates; rational evaluation/rounding
+premises need proof-producing native-to-Lean instantiation.
+
+1405f12f/d63f7a6b unconditional_enclosed_interval_count consumes
+monotone partition, arithmetic log/root/phi enclosures at literal
+endpoints, and strict lower margin. No RH/GRH, supplied EP or
+supplied li/integral bound. k=0 branch matches native clamp
+when margin is negative; positive k uses k-1<=margin and
+existing actual integer lower-count receiver. bbcb0836/6b481ce6
+terminal audit expanded to 18 declarations (11 terminal and
+7 arithmetic leaves); all nine shared package revision equality
+checked by runner. No new CI, no change to native search truth
+semantics or security claims.
+
+Actually executed local timeout90:
+- Original checker d6bae9168960d69c798c018ce44b364465f21ec8
+  self-test replay PASS.
+- Updated checker c8478976c607ebde09b830642a696db53de96327
+  PASS parser, graph order, 18 synthetic standard-axiom receipts,
+  3 invalid receipt and 3 invalid graph refusals, shared-package
+  matching and mismatch refusal. Executed bytes match commit.
+- New check_grh_ep_interval_enclosures.py dae6d3a7,
+  hash 70404cc5a49ac9b9a94d31b49aa0494df367a7f0 matches
+  local executed bytes. PASS 44 exact odd-series nesting,
+  14 exact root checks,7 gcd totient census controls,
+  8 log,21 endpoint,112 right-rectangle numerical comparisons
+  (mpmath 100dps). Includes 4096-bit log and repeated partition
+  points. Total 206 controls, not a universal or kernel proof.
+  Does not assert every resulting lower-count is attained.
+
+Blocker: command -v lean/lake/elan absent; git ls-remote fails
+DNS in container. No local actual checkout/Lean build or fresh
+terminal replay performed. Need full real closure, API/tactic
+repairs, proof graph axiom audit, then concrete native receipt
+to arithmetic theorem instantiation (including dyadic rounding
+and partition evidence) and Rust consumer qualification.
+Do not request new independent RH proof, new interval architecture
+or confuse the numerical checker with proof acceptance.
+
+
+### 9 December — exact scheduler receipt to closed Lean source
+
+Entry a93f5b22. Retain actual compact Alpöge/Schoenfeld route,
+existing EP1, exact arithmetic enclosure lemmas, and original
+public residue count. No new prime search or mathematical donor.
+
+05f4b263 scripts/reference/grh_ep_receipt_lean.py consumes the
+existing IntervalBound, calls the original scheduler verify, and
+binds the external requested q,a,lo,hi (equivalent residue
+representatives canonicalize to a mod q). JSON has exactly
+source,q,a,lo,hi,pieces,lower,count. lower is a two-integer
+canonical numerator/positive-denominator pair, not a float;
+integer fields refuse booleans. Rebuild the same partition and
+rational margin. For k=0 emit literal Nat.zero_le. For k>0 emit
+a closed theorem Dashi.EPReceipt.receipt_count on the original
+publicCount q a hi-publicCount q a lo. For each distinct
+rational logarithm argument reconstruct dyadic shift and
+normalized y and instantiate dyadic_log_enclosure with 32 terms;
+norm_num expands finite sum and checks outward bounds. Include
+actual log-log endpoints, root upper power checks, exact small
+totient equality (decide) or existing coarse caps, explicit
+finite partition clamped at final endpoint, monotonicity and
+log enclosures, and the exact rational inequality k-1<=margin
+in unconditional_enclosed_interval_count. All source candidates,
+no native_decide, new axioms, or trusted emitted proof token.
+A large norm_num computation may need Lean tactic or resource
+repair; generation speed is not kernel speed. One receipt per
+fresh module/output. Python is offline proof-source generation
+beside existing reference scheduler, not a new native Rust
+search engine.
+
+Usage from pinned EP checkout:
+ python scripts/reference/grh_ep_receipt_lean.py receipt.json EPReceipt.lean --q 3 --a 1 --lo 3 --hi 6291459
+ Create JSON from the original scheduler's dataclass via asdict
+ and replace lower with list(receipt.lower.as_integer_ratio()).
+ Existing source label retained: EP:arXiv:2003.01925v4:Theorem1.
+ No source-generation output is an accepted theorem.
+
+9b0220b6 scripts/check_grh_ep_receipt_lean.py exercises exact
+scheduler serialization, deterministic generation, expected
+query scope, zero clamp, exact/coarse totient and large inputs.
+0780b971 updated local acceptance runner:
+ optional --receipt plus all --receipt-q, --receipt-a,
+ --receipt-lo, --receipt-hi; snapshot input, verify checked-in
+ generator and scheduler blob bytes, emit from pinned sources,
+ record SHA256 of input and generated source. Plan-only writes
+ receipt-source.json, never acceptance. Build mode requests
+ base terminal graph audit/fresh replay, separate EPReceipt
+ elaboration and one exact theorem axiom receipt, separate
+ fresh replay, recheck input/source hashes and pins, then
+ receipt-accepted.json. No caller-provided arbitrary Lean
+ source accepted in this path. Existing runner is not a
+ security sandbox; actual compiled import resolution and
+ checker invocation still require local qualification.
+
+Actual local executions this turn, 90s bound for checkers:
+ original scheduler blob 8785d4fade6c7038c3af224a4783b88edb41a78a
+ PASS 8 log,18 endpoint,5 positive schedules,25 mutation refusals,
+ 4 domain refusals,1 exhaustion. New emitter blob
+ c61330020e5e59495ca058ca2b696c3c0b873f8d and regression blob
+ d8860c156c1083ef15ecf69339a836ec2bedf60b match committed bytes.
+ PASS 5 generated source candidates (4 positive and 1 zero),
+ 65 mutation/scope/schema refusals. 4096-bit endpoint candidate
+ 18101 bytes; exact/coarse phi, negative representative, 32-piece
+ zero-clamp included. CLI actual fresh generation, overwrite
+ refusal and mismatched query refusal PASS. Example existing
+ search q=3,a=1,(3,6291459],4 pieces proposes lower count 52782;
+ emitted 6999 bytes, SHA256
+ 5e7c66febd208550ecf3cc1a15f3c4fe562c9617e41a92630b306494f6a8803f.
+ This number is a scheduler output, not a newly accepted proof.
+ Replayed existing enclosure checker PASS 206 controls.
+ Updated runner blob 022a1040ad58b2569e1be4234be56cc688eab551
+ matches executed bytes; 18 synthetic terminal receipts,
+ generated theorem standard-axiom positive/negative fixtures,
+ existing graph/package controls PASS. Partial expected query
+ and missing Lean/Lake refused. Actual git clone DNS unavailable;
+ no real closure or Lean compilation, no accepted.json.
+ No CI, merge, production performance or security claim.
+
+Remaining P0: actual pinned import materialization, local
+elaboration/repair of base graph and generated arithmetic
+certificate, fresh kernel and axiom audit, then Rust search
+coverage/prime-certificate integration and qualification.
+The reference compiler now writes the requested concrete
+proof terms as tactic source; no further generic analytic
+enclosure architecture needed. Need actual kernel results
+before saying the native receipt compiler produces proofs.
