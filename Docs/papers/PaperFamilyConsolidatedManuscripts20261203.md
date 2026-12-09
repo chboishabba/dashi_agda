@@ -204,3 +204,8 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — reduced EP dependency cut and native enclosure proof source
 
 #1559 [a93f5b22](https://github.com/chboishabba/dashi_agda/commit/a93f5b220195b3ee677f7a7c9edcdae35d2b5860) shared principal owner, direct closed-height import, nine common package pins reconciled, actual native enclosure leaves and unconditional enclosed interval count source-written. Local synthetic audit and 206 arithmetic controls passed; actual kernel replay and concrete native proof instantiation remain. Paper9 and roadmap updated; no other terminal claim changed.
+
+
+## 9 December 2026 — exact concrete EP receipt source compiler
+
+#1559 [2ecd6943](https://github.com/chboishabba/dashi_agda/commit/2ecd6943e60e476f8bbc558f703d0e60c54e5f39) original scheduler to closed Lean source, exact arithmetic witnesses and query binding, optional pinned receipt audit runner. Five source cases and 65 refusals passed, previous numerical controls replayed; real kernel acceptance remains. Paper9 and roadmap updated; no other terminal claim changed.
