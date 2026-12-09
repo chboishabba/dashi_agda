@@ -508,6 +508,11 @@ unifierRiemannRHStillOpen :
 unifierRiemannRHStillOpen =
   RiemannFrontier.rhNotClaimedByAgdaStatusMirror
 import DASHI.Geo.EarthEmbeddingAcquisitionExact as EarthEmbeddingTOE
+import DASHI.Geo.EarthEmbeddingAcquisitionExact as EarthEmbeddingTOE
+import DASHI.Unified.BrainFMRI as BrainFMRI
+import DASHI.Physics.Closure.BrainConnectomeFMRIObservationQuotient as BrainObservation
+import DASHI.Physics.Closure.BidirectionalBrainObservationQuotient as BrainBidirectional
+import DASHI.Unified.InvariantSpine as BrainSpine
 
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
@@ -799,6 +804,11 @@ unifierEmbeddingDoesNotCreateLegalAuthority :
   EarthEmbeddingTOE.EmbeddingCreatesLegalAuthority → ⊥
 unifierEmbeddingDoesNotCreateLegalAuthority =
   EarthEmbeddingTOE.embeddingDoesNotCreateLegalAuthority
+
+unifierGeographicRecoverabilityDoesNotCreatePhysicalIdentity :
+  EarthEmbeddingTOE.GeographicRecoverabilityCreatesPhysicalIdentity → ⊥
+unifierGeographicRecoverabilityDoesNotCreatePhysicalIdentity =
+  EarthEmbeddingTOE.geographicRecoverabilityDoesNotCreatePhysicalIdentity
 
 ------------------------------------------------------------------------
 -- Normalized Balaban density, regular-E, stress, and continuum surfaces.

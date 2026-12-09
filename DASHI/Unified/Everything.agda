@@ -441,6 +441,7 @@ import DASHI.Biology.PMDDHistamineMolecularTargetInstantiationExact as PMDDMolec
 import DASHI.Biology.PMDDHistamineInterventionIdentificationBoundaryExact as PMDDIntervention
 import DASHI.Culture.ArabicRootPatternMorphologyProcessingBoundaryExact as ArabicMorphology
 import DASHI.Core.DependentRecoverableProjectionExact as Recoverable
+import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 
 import DASHI.Unified.Fleet58ManifestAcquisitionExact as FleetManifestTOE
 import DASHI.ComputerScience.TriadicFin27Byte256ABIExact as TriadicABI
@@ -703,6 +704,11 @@ unifiedEmbeddingDoesNotCreateLegalAuthority :
   EarthEmbeddingTOE.EmbeddingCreatesLegalAuthority → ⊥
 unifiedEmbeddingDoesNotCreateLegalAuthority =
   EarthEmbeddingTOE.embeddingDoesNotCreateLegalAuthority
+
+unifiedGeographicRecoverabilityDoesNotCreatePhysicalIdentity :
+  EarthEmbeddingTOE.GeographicRecoverabilityCreatesPhysicalIdentity → ⊥
+unifiedGeographicRecoverabilityDoesNotCreatePhysicalIdentity =
+  EarthEmbeddingTOE.geographicRecoverabilityDoesNotCreatePhysicalIdentity
 
 unifiedBalabanDirectScaleTransferNonPromotion :
   BalabanRGTOE.BalabanRGScaleTransferPromotion → ⊥

@@ -451,6 +451,11 @@ import DASHI.Biology.PMDDHistamineInterventionIdentificationBoundaryExact as PMD
 import DASHI.Culture.ArabicRootPatternMorphologyProcessingBoundaryExact as ArabicMorphology
 import DASHI.Core.DependentRecoverableProjectionExact as Recoverable
 import DASHI.Geo.EarthEmbeddingAcquisitionExact as EarthEmbeddingTOE
+import DASHI.Geo.EarthEmbeddingAcquisitionExact as EarthEmbeddingTOE
+import DASHI.Unified.BrainFMRI as BrainFMRI
+import DASHI.Physics.Closure.BrainConnectomeFMRIObservationQuotient as BrainObservation
+import DASHI.Physics.Closure.BidirectionalBrainObservationQuotient as BrainBidirectional
+import DASHI.Unified.InvariantSpine as BrainSpine
 
 
 open import Agda.Builtin.Equality using (_≡_)
@@ -874,6 +879,11 @@ toeEmbeddingDoesNotCreateLegalAuthority :
   EarthEmbeddingTOE.EmbeddingCreatesLegalAuthority → ⊥
 toeEmbeddingDoesNotCreateLegalAuthority =
   EarthEmbeddingTOE.embeddingDoesNotCreateLegalAuthority
+
+toeGeographicRecoverabilityDoesNotCreatePhysicalIdentity :
+  EarthEmbeddingTOE.GeographicRecoverabilityCreatesPhysicalIdentity → ⊥
+toeGeographicRecoverabilityDoesNotCreatePhysicalIdentity =
+  EarthEmbeddingTOE.geographicRecoverabilityDoesNotCreatePhysicalIdentity
 
 ------------------------------------------------------------------------
 -- Normalized Balaban density, regular-E, stress, and continuum surfaces.
