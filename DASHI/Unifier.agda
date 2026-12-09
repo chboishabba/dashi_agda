@@ -6190,6 +6190,7 @@ import DASHI.Unified.BalabanFleetDual58TOEExact as Dual58
 ------------------------------------------------------------------------
 -- Canonical PNF source-boundary aliases.
 -- Exact proof authority remains in the native imported owners.
+import DASHI.Unified.GovernedFleetResidualTOEHandoffExact as GovernedFleet
 
 ------------------------------------------------------------------------
 
@@ -7096,3 +7097,22 @@ unifierGovernanceMaxCutIbrahimSearchPriorityNotProof :
   GovernanceMaxCut.SearchPriorityCreatesProof → ⊥
 unifierGovernanceMaxCutIbrahimSearchPriorityNotProof =
   GovernanceMaxCut.ibrahimSearchPriorityDoesNotCreateProof
+
+------------------------------------------------------------------------
+-- Governed Fleet residual handoff.
+------------------------------------------------------------------------
+
+unifierGovernedFleetResidualTOEHandoff :
+  GovernedFleet.GovernedFleetResidualTOEHandoff
+unifierGovernedFleetResidualTOEHandoff =
+  GovernedFleet.canonicalGovernedFleetResidualTOEHandoff
+
+unifierFleetNamedManifestStillMissing :
+  FleetManifest.named58ManifestAcquired ≡ false
+unifierFleetNamedManifestStillMissing =
+  GovernedFleet.namedManifestStillMissing
+
+unifierFleetPerGapDispatchStillDisabled :
+  FleetManifest.perGapDispatchEnabled ≡ false
+unifierFleetPerGapDispatchStillDisabled =
+  GovernedFleet.perGapDispatchStillDisabled
