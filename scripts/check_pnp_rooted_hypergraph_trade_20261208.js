@@ -15,6 +15,18 @@ function hyperTrade(K,n,Q,cap,opts={}){
  let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
  for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
  if(opts.cover){const z=coverObstruction(K,n,H,scopes,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"cover original witness");return done("WITNESS",{witness:String(x)})}
+ if(opts.coverWeld&&opts.quotient){
+  const clauses=[],seen=new Set(),cap=Math.min(10000000,Math.floor(B.left/8)),P=new K.Work(cap),st={};
+  let stop=null;
+  try{let z=coverObstruction(K,n,H,scopes,fixed,P,st,{coverCore:true,coverFirst:true,coverTie:true,coverMinCore:true,coverCoreWidth:6,coverMemo:128,coverReplay:true,coverPublish:(mask,W)=>{
+    let c=[];for(let t=mask;t;){W.pay(1+Math.ceil(n/32));let z=t&-t;t^=z;c.push(-z.toString(2).length)}W.pay(1+c.length);let key=c.join(",");if(!seen.has(key)){seen.add(key);clauses.push(c)}
+   }});stop=z.y?"positive prepass":z.reason}
+  catch(e){if(!(e instanceof K.Refusal))throw e;stop="bounded prepass"}
+  B.pay(cap-P.left);stats.coverWeld={work:cap-P.left,stop,clauses:clauses.length,proofRoots:st.coverProofRoots??0,proofNodes:st.coverProofNodes??0,firstClauses:clauses.slice(0,4)};
+  // These verified clauses are consequences of the restricted source.
+  // They participate in the residual conjunction before any state merge.
+  for(let c of clauses){B.pay(1+c.length);cross.push(c)}
+ }
  if(opts.quotient){const z=quotientFabric(n,scopes,cross,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(K.valid(F,x),"quotient original witness");return done("WITNESS",{witness:String(x)})}
  if(opts.chart){const z=binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"chart original witness");return done("WITNESS",{witness:String(x)})}
  let state=130369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
@@ -221,7 +233,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   for(let p=0;p<2;p++)for(let q=p+1;q<3;q++){a=projected(r,a,p,q);if(a===null)return null}
   return a
  }
- let memo=new Map(),byR=new Map(),limit=opts.coverMemo??2048;
+ let memo=new Map(),byR=new Map(),limit=opts.coverMemo??2048;if(!Number.isSafeInteger(limit)||limit<1)throw Error('cover memo cap');
  Object.assign(stats,{coverRows:m,coverNodes:0,coverBranches:0,coverDead:0,coverExactHits:0,coverSubsetHits:0,coverCachePeak:0,coverEvictions:0,coverDepth:0,...(opts.coverHall?{coverHallPartition:part,coverHallTests:0,coverHallCores:0,coverHallDrops:0,coverHallHits:0,coverHallEvictions:0}:{})});
  const mk=(r,a)=>{B.pay(w);return r.toString(16)+":"+a.toString(16)};
  function lookup(r,a){
@@ -258,18 +270,33 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  }
  // Monotone selected-triple nogoods, replayed by original row exhaustion.
  const learned=[],proofs=[];
- const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,true):null;
+ const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,opts.coverMinCore?"rare":true):null;
  if(ci)Object.assign(stats,{coverCoreHits:0,coverCoreBackjumps:0,coverCorePublications:0,coverCoreMaxSize:0,coverCoreChecks:0,coverCoreIndex:ci.stats});
+ // Independent source-row proof replay. Child proof nodes are shared;
+ // the checker computes each conclusion from original row alternatives.
+ const verified=new WeakMap();
+ function verifyCore(proof){
+  B.pay(w);if(verified.has(proof))return verified.get(proof);
+  const row=proof.row;if(!Number.isInteger(row)||row<0||row>=m)return null;
+  let seen=0n,out=0n;
+  for(let c of proof.children){B.pay(w);if(!Number.isInteger(c.v)||c.v<1||c.v>n)return null;let l=vb[c.v];if(!(rv[row]&l)||(seen&l))return null;seen|=l;
+   if(c.blocker){let u=c.blocker;if(u===l||(u&(u-1n))||!(u&conf[c.v]))return null;out|=u}
+   else{if(!c.child||c.child.count||!c.child.proof)return null;let z=verifyCore(c.child.proof);if(z===null||z!==c.child.core||!(z&l))return null;out|=z&~l}
+  }
+  if(seen!==rv[row])return null;verified.set(proof,out);stats.coverProofNodes++;return out
+ }
+ if(opts.coverReplay){stats.coverProofNodes=0;stats.coverProofRoots=0;stats.coverProofTamper=0}
  function learn(core,proof,branching){
   let size=0;for(let u=core;u;u&=u-1n){B.pay(w);size++}
   stats.coverCoreMaxSize=Math.max(stats.coverCoreMaxSize,size);
   if(learned.length<limit&&size<=(opts.coverCoreWidth??12)&&branching){
-   B.pay(w);learned.push(core);proofs.push(proof);ci.insert(learned.length-1);stats.coverCorePublications++
+   B.pay(w);if(opts.coverReplay){if(verifyCore(proof)!==core)throw Error('independent core replay');stats.coverProofRoots++;if(opts.coverAudit&&!stats.coverProofTamper){const bad={row:proof.row,children:proof.children.slice(1)};if(verifyCore(bad)!==null)throw Error('tampered core accepted');stats.coverProofTamper++}}
+   learned.push(core);proofs.push(proof);ci.insert(learned.length-1);stats.coverCorePublications++;if(opts.coverPublish)opts.coverPublish(core,B)
   }
   return {core,proof}
  }
  // Incremental degree buckets for original row-cover geometry.
- const degrees=new Int32Array(m),buckets=Array(n+1).fill(0n);
+ const degrees=new Int32Array(m),buckets=Array(opts.coverMinCore?1+C.reduce((a,c)=>Math.max(a,c.length),0):n+1).fill(0n);if(opts.coverMinCore)B.pay(1+C.length);
  if(ci)for(let j=0;j<m;j++){B.pay(w);degrees[j]=C[j].length;buckets[degrees[j]]|=rb[j]}
  function update(r,a,v,deg,bag){
   B.pay(m+bag.length+w);let d=deg.slice(),b=bag.slice(),rr=r&~vr[v],aa=a&~conf[v];
@@ -295,7 +322,8 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    }
   }
   let count=0n,x=0n,core=0n,children=[];
-  for(let t=rv[row]&~best;t;){B.pay(w);let l=t&-t;t^=l;let v=vId.get(l),bad=chosen&conf[v];if(!bad)throw Error("cover blocker");let blocker=bad&-bad;core|=blocker;children.push({v,blocker})}
+  let blocked=[];
+  for(let t=rv[row]&~best;t;){B.pay(w);let l=t&-t;t^=l;let v=vId.get(l),bad=chosen&conf[v];if(!bad)throw Error("cover blocker");if(opts.coverMinCore)blocked.push({v,bad});else{let blocker=bad&-bad;core|=blocker;children.push({v,blocker})}}
   for(let c=best;c;){B.pay(w);let l=c&-c;c^=l;let v=vId.get(l);stats.coverBranches++;
    let [rr,aa,d,b]=update(r,a,v,deg,bag),z=coreVisit(rr,aa,chosen|l,depth+1,d,b);
    if(z.count){if(!count)x=z.x|l;count+=z.count;if(opts.coverFirst)return {count,x};continue}
@@ -304,14 +332,27 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    core|=z.core&~l;children.push({v,child:z});
   }
   if(count)return {count,x};
+  if(opts.coverMinCore){
+   let unresolved=[];
+   for(let c of blocked){B.pay(w);let z=c.bad&core;if(z)children.push({v:c.v,blocker:z&-z});else unresolved.push(c)}
+   while(unresolved.length){
+    let score=new Map(),best=0n,max=0;
+    for(let c of unresolved)for(let t=c.bad;t;){B.pay(w);let z=t&-t;t^=z;let d=(score.get(z)??0)+1;score.set(z,d);if(d>max||d===max&&z<best){best=z;max=d}}
+    if(!best)throw Error("empty blocker cover");core|=best;let next=[];
+    for(let c of unresolved){B.pay(w);if(c.bad&best)children.push({v:c.v,blocker:best});else next.push(c)}unresolved=next;
+   }
+  }
   let covered=0n,replay=0n;for(let c of children){B.pay(w);stats.coverCoreChecks++;let l=vb[c.v];if(!(rv[row]&l)||(covered&l))throw Error("cover proof alternative");covered|=l;
-   if(c.blocker){let u=c.blocker;if(!(u&conf[c.v])||(u&(u-1n))||!(chosen&u))throw Error("cover proof blocker");replay|=u}
+   if(c.blocker){let u=c.blocker;if(u===l||!(u&conf[c.v])||(u&(u-1n))||!(chosen&u))throw Error("cover proof blocker");replay|=u}
    else{if(c.child.count||!(c.child.core&l))throw Error("cover proof child");replay|=c.child.core&~l}
   }
   if(covered!==rv[row]||replay!==core||(core&~chosen))throw Error("cover proof replay");
   const result=learn(core,{row,children},degree!==1);stats.coverDead++;return {count:0n,x:0n,...result}
  }
- const z=ci?coreVisit(R,A,0n,0,degrees,buckets):visit(R,A,0);stats.coverCount=opts.coverFirst?null:String(z.count);
+ const z=ci?coreVisit(R,A,0n,0,degrees,buckets):visit(R,A,0);
+ if(opts.coverReplay&&ci&&!z.count){if(verifyCore(z.proof)!==0n)throw Error("independent root exhaustion replay");stats.coverProofRoots++}
+ let unused=0;for(let v=1;v<=n;v++)if(fixed[v]<0&&!(A&vb[v]))unused++;
+ stats.coverCount=opts.coverFirst?null:String(z.count<<BigInt(unused));
  if(!z.count)return {reason:"cover obstruction exhausted"};
  const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++){B.pay(w);y[v]=fixed[v]>=0?fixed[v]:Number(Boolean(z.x&vb[v]))}
  return {y}
@@ -585,7 +626,7 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
   while(T.length<4*k){let C=new Set();while(C.size<3)C.add(rnd(3*k));add([...C])}
   for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
   let a=lift(3*k,T),r=run(a,{quotientStates:2048}),count=null;
-  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");if(count)ck(BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(count),"small exact count");small.push({kind:"random",k,t,count})}
+  if(k<=3){count=truth(a);ck((r.status==="WITNESS")===(count>0),"small X3C truth");if(count)ck(BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(count),"small exact count");small.push({kind:"random",k,t,count});if(obstruction){let z=run(a,{cover:true,coverCore:true,coverMemo:2048,coverReplay:true,coverAudit:true}),w=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverWeld:true});ck((z.status==="WITNESS")===(count>0)&&Number(z.stats.coverCount??0)===count,"cover small exact count");ck((w.status==="WITNESS")===(count>0),"transport small truth");if(count)ck(Number(w.stats.quotientLayers.at(-1)?.prefixes??1)===count,"transport exact count");controls.push({kind:"cover-small",k,t,count,cover:z,weld:w})}}
   rows.push({kind:"random-x3c",k,t,n:a.n,u:a.u,count,planted:t%2===0,result:r})
  }
  // Inconsistent original X3C with every element occurring multiple times.
@@ -593,6 +634,12 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
  let unsat=lift(6,[[0,1,2],[0,1,3],[0,2,4],[0,3,5],[0,4,5]]),un=run(unsat),uc=truth(unsat);
  ck(uc===0&&un.status==="UNKNOWN","uninhabited original exact cover");
  small.push({kind:"uninhabited-x3c",count:uc,result:un});
+ if(obstruction){
+  const z=run(unsat,{cover:true,coverCore:true,coverReplay:true,coverAudit:true});ck(z.status==="UNKNOWN"&&z.stats.coverCount==="0","independent empty cover");
+  controls.push({kind:"cover-empty",result:z});
+  let a={n:4,F:[[1],[-1,2,3],[-1,-2,-3]]},u=run(a,{cover:true,coverCore:true,coverReplay:true,coverAudit:true});ck(u.status==="WITNESS"&&u.stats.coverCount==="4","unused coordinates counted");controls.push({kind:"cover-unused",result:u});
+  let bad={n:3,F:[[1],[-1,-2,3],[-1,2,-3]]},v=run(bad,{cover:true});ck(v.status==="UNKNOWN"&&v.reason==="cover obstruction ingress","mixed sign refusal");controls.push({kind:"cover-mixed",result:v});
+ }
  // Growing connected planted 3-partite matching source, random triple order.
  // A retained plant only qualifies inhabitation, never enters receiver.
  for(let k of [8,12,16,24,32])for(let t=0;t<2;t++){
@@ -657,7 +704,11 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
    const lazy=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
    const pairs=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true});
    if(lazy.status==="WITNESS"&&pairs.status==="WITNESS")ck(lazy.stats.quotientLayers.at(-1).prefixes===pairs.stats.quotientLayers.at(-1).prefixes,"heldout exact count");
-   if(obstruction){let cover=run(a,{cover:true,coverMemo:2048}),hall=run(a,{cover:true,coverMemo:2048,coverHall:true});let core=run(a,{cover:true,coverMemo:2048,coverCore:true,coverCoreWidth:12});rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall,core})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
+   if(obstruction){let cover=run(a,{cover:true,coverMemo:2048}),hall=run(a,{cover:true,coverMemo:2048,coverHall:true}),core=run(a,{cover:true,coverMemo:2048,coverCore:true,coverCoreWidth:12});
+   let first=run(a,{cover:true,coverMemo:2048,coverCore:true,coverFirst:true,coverTie:true,coverCoreWidth:8});
+   let minCore=run(a,{cover:true,coverMemo:2048,coverCore:true,coverFirst:true,coverTie:true,coverCoreWidth:8,coverMinCore:true});
+   let weld=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,coverWeld:true});
+   rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall,core,first,minCore,weld})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
   }
  }
  let z=run(hub(4),{},0);ck(z.status==="UNKNOWN","zero cap");controls.push({kind:"budget",result:z});
@@ -864,4 +915,4 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
 }
 
 module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
