@@ -2689,6 +2689,7 @@ unifierBalabanScaleTransferNonPromotion =
 ------------------------------------------------------------------------
 -- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
 -- Unifier is a facade. It does not own the theorem bodies.
+-- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.R559IbrahimFleetHyperfabricTOEExact as FleetHyperTOE
@@ -8257,3 +8258,20 @@ unifierQuantumMereologyTOEReceiptZKPFrame =
   ∀ {Outcome : Set} → (consumer : Recoverable27TOE.Orbit.TritTriple → Outcome) →
   Recoverable27TOE.Descent.ConsumerSufficient Recoverable27TOE.ternary27ExactCodeObserver consumer
 toeTernary27DependentCodePreservesConsumer = Recoverable27TOE.ternary27ExactCodeAdequateForEveryConsumer
+------------------------------------------------------------------------
+-- Kernel-bidi / ternary-27 / byte-ABI max-cut facade.
+------------------------------------------------------------------------
+
+import DASHI.Unified.R559IbrahimFleetKernelBidiTernary27TOEExact as Kernel27TOE
+
+unifierR559IbrahimFleetKernelBidiTernary27Receipt =
+  Kernel27TOE.canonicalR559IbrahimFleetKernelBidiTernary27TOEReceipt
+
+unifierTriadicMachineBindingStillUnpaid =
+  Kernel27TOE.roadmapMachineU8BindingStillUnpaid
+
+unifierKernelActionIntertwinerStillUnpaid =
+  Kernel27TOE.kernelCharacterIsotypyStillDoesNotConstructActionIntertwiner
+
+unifierTernary27UniversalHaltingStillNotClaimed =
+  Kernel27TOE.ternary27UniversalHaltingStillNotClaimed

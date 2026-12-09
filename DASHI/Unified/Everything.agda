@@ -5372,3 +5372,15 @@ unifiedNavierStokesBM2ZKPFrame :
   NSBM2TOE.NavierStokesBM2TOEZKPFrame
 unifiedNavierStokesBM2ZKPFrame =
   NSBM2TOE.canonicalNavierStokesBM2TOEZKPFrame
+------------------------------------------------------------------------
+-- Kernel-bidi / ternary-27 / byte-ABI convergence.
+------------------------------------------------------------------------
+
+import DASHI.Unified.R559IbrahimFleetKernelBidiTernary27TOEExact as Kernel27TOE
+import DASHI.Unified.R559IbrahimFleetKernelBidiTernary27TOEValidation
+
+unifiedR559IbrahimFleetKernelBidiTernary27Receipt =
+  Kernel27TOE.canonicalR559IbrahimFleetKernelBidiTernary27TOEReceipt
+
+unifiedKernelActionIntertwinerStillUnpaid =
+  Kernel27TOE.kernelCharacterIsotypyStillDoesNotConstructActionIntertwiner
