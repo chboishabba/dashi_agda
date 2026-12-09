@@ -1,0 +1,78 @@
+{
+  "schema": "paper9-native-checkpoint-resident-v1",
+  "entry_head": "68266a98a233abe7b7596979fdd90fa097139204",
+  "tested_blobs": {
+    "scripts/pi_p0_prefix_checkpoint.hpp": "7b7c3d117a31dab2841bf7130b5fc379f1e0e5c9",
+    "scripts/pi_p0_stable_prefix_forest.hpp": "f4af28f350536a6b355499aff75a198c9d5f047c",
+    "scripts/pi_p0_valuation_midpoint.hpp": "c3b4b90bf351e3916cac6f0994c556d3e06d2acb",
+    "scripts/check_pi_prefix_checkpoint.cpp": "2e8df8ef4b4e8b2fc48ed44d920b6453e060b8de"
+  },
+  "reference": {
+    "original_blob": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "scope": "Original split helper and constants copied literally from connector source into reduced local translation unit; full original file not compiled."
+  },
+  "environment": {
+    "compiler": "GCC Debian 14.2.0-19",
+    "gmp": "6.3.0",
+    "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp -lcrypto",
+    "retention_bytes": 16777216,
+    "threads": 4
+  },
+  "native": {
+    "exit": 0,
+    "stages": [
+      [
+        257,
+        8207,
+        5,
+        7
+      ],
+      [
+        513,
+        16294,
+        10,
+        14
+      ],
+      [
+        7144,
+        226434,
+        15,
+        21
+      ],
+      [
+        71430,
+        2263824,
+        20,
+        28
+      ]
+    ],
+    "stage_columns": [
+      "cutoff",
+      "checkpoint_bytes",
+      "cumulative_exact",
+      "cumulative_refusals"
+    ],
+    "exact": 20,
+    "refusals": 28,
+    "reused_merge_occurrences": 198347,
+    "restore_ms": 937.943,
+    "oracle_ms": 2364.15,
+    "timing_scope": "Cumulative single run, restore and independent comparison across different schedules; not matched cold-start speed comparison."
+  },
+  "sanitizer": {
+    "flags": "-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "completed_stages": 3,
+    "exact": 15,
+    "refusals": 21,
+    "full_exit": "outer 20-second tool wrapper interrupted largest stage; not complete"
+  },
+  "source_only": {
+    "full_adapter": true,
+    "publication_resume": true,
+    "gpu_resident": true,
+    "shader_compilation": true,
+    "hardware_acceptance": true,
+    "formal_kernel": true
+  },
+  "notes": "GitHub raw DNS unavailable; exact tested headers and referee transferred via connector and verified with git hash-object. No CI. Checkpoint only latest arithmetic prefix, no trace cache or all-subtree persistence. Native acceptance validates replay, no faster cold-restore claim."
+}

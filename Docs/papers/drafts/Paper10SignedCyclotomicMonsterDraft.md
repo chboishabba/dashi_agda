@@ -4,6 +4,11 @@ Author: Johl Brown
 
 Revised 7 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
 
+
+## Current proof-state note — 28 November 2026
+
+TOE mathematical owner #1217 checked at 09166d57a3cb; its latest AX/AY work is selected normalized Hilbert and Hopf seam geometry, not new Monster recognition. Retain the existing exact quotient-first D8 route, reported M08 pair-family occurrence, independent full character-table and selected 78 join pending, M09/M10d and M10f.7 open. New Paper 9 reduced cyclic norm and uniform cusp majorant are arithmetic donors only; neither establishes a finite Heisenberg character identification, actual Hom/D8, nor a full VOA construction. Paper 10 remains an independent working candidate. No new GAP or native receipt from this manuscript synchronization.
+
 ## Abstract
 
 We distinguish signed, antipodal and integral cyclotomic coordinate transport from representation recognition, then investigate exact signed polarization transport for nontrivial central characters of the six-position F3 Heisenberg group. The reported original character comparison selects a faithful 12 plus dual symmetric-square 78 Hom factor in each marked phase, with involution trace 66 and selected class fusion 4D. Exact Weyl-frame, signed linear composition and original-field descent narrow the remaining proof to authentic marked source A–C and proof-bearing linear instances. Actual raw source custody, formal kernel and optional coordinate realization remain distinct; no full Monster VOA or physical claim is inferred.
@@ -989,3 +994,6 @@ The F3 common isotropic quotient is exact finite quadratic geometry, not a Monst
 ## 8 December 2026 — portfolio pass 27
 
 Exact Z[omega] quadratic count uses classical finite-field Gauss sums, not authentic Monster representation or E8 real-coordinate completion. No carrier equivalence inferred. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+## 25 November — Paper 9 reciprocal quadratic arithmetic donor
+
+Keep finite Heisenberg/Monster action and modular Hecke correspondence distinct. The shared rank-two algebra R[u]/(u²-hu+k) has conjugation u -> h-u, multiplication matrix [[a,-kb],[b,a+hb]] and determinant a²+hab+kb². Paper 9 reciprocal phase uses (h,k)=(-81/41,1); the original Eisenstein phase uses (-1,1), and the root-free CMP102 generator uses (0,-z). Preserve split/zero/nilpotent cases; only an invertible norm licenses division. Existing EisensteinLeanJZeroCMOrderActionReceiptExact points to Lean PR #69's native Mathlib QuadraticAlgebra and exact point-group action. Reuse that generic owner and existing MLKEM adjugate inverse donor instead of duplicating field machinery. The generic norm identity passed local SymPy, not a new native proof. This is shared arithmetic only; no selected 78, actual Hom, D8, Monster VOA, or physical recognition follows. Paper 9 remains independent.

@@ -805,3 +805,6 @@ Actual seam reference H and relative R coordinates preserve original invariant m
 ## 8 December 2026 — portfolio pass 27
 
 Fixed-stencil mirror cancellation preserves source placement but does not calibrate matter/Yukawa or establish physical mixed responses. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+## 25 November — Paper 9 ramified CM diagnostic donor (not physical calibration)
+
+Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the original elliptic anchors: i, j=1728, e=2, prime 5, reciprocal trace -14/25 in W=w²; rho, j=0, e=3, prime 7, reciprocal trace -286/343 in W=w³. Conditional signed disk jet ratios are 23/46656 and -23/55296 respectively. See the current Paper 9 manuscript and original elliptic special-value owners. Distinguish the stabilizer ramification from the Hecke prime and from the selected physical carrier's depth. These numbers do not identify the 0.98976 correction, alpha2, p=29 Hecke character, degree-23 Faltings route, or physical CKM. Future target: derive the actual Kronecker/eta normalization observable in the same geometry, or prove non-identifiability with a concrete collision. No physical promotion; original classical and repository attribution retained.

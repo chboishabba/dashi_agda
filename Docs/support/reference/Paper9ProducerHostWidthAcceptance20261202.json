@@ -1,0 +1,105 @@
+{
+  "schema": "paper9-producer-and-host-width-acceptance-v1",
+  "status": "executed_reduced_native_only",
+  "date": "2026-12-02",
+  "base": "1aaf1f95b3c965e824fca9a5b96fbc051911e99c",
+  "source_blobs": {
+    "scripts/pi_p0_factorized_endpoint.hpp": "6e0a6e637ef0426538c7925c9f364345bfebfac0",
+    "scripts/pi_p0_peeled_corner.hpp": "a2fd53b1ef99f3ae53a889cfc99b109f5f984b2c",
+    "scripts/check_pi_p0_factorized_endpoint.cpp": "d99e249cd7fc79543dd746c5a8ed835868490eae",
+    "scripts/pi_p0_affine_edge_retry.hpp": "2fff5404c755a4f8c464b93d53de4a09cdafb0a2",
+    "scripts/check_pi_p0_factorized_retry.cpp": "7485b228dab632f2faf9784b5de16ea3ab083bc3",
+    "scripts/pi_gpu/check_pi_gpu_literal_shader.cpp": "6336c0d370dd0bc0dfe3d1b79d5426e651f020c0",
+    "scripts/pi_gpu/check_pi_gpu_literal_shader.py": "9a4a5da3e04a4e099f962183a88ce05b3f6d4557",
+    "scripts/pi_gpu/limb_refusal_u32.comp": "60c1a385be40d6f80582e8f83266c928343bade2"
+  },
+  "endpoint": {
+    "algebra_cases": 12144,
+    "admitted": 3799,
+    "held": 8345,
+    "source_depths": [
+      0,
+      16,
+      128,
+      1024,
+      10000,
+      100000,
+      1000000
+    ],
+    "source_controls_per_depth": 6,
+    "reps_per_mode": 5,
+    "measurements": [
+      {
+        "digits": 0,
+        "direct_s": 5.71e-7,
+        "factorized_s": 4.51e-7,
+        "peeled_s": 4.61e-7
+      },
+      {
+        "digits": 16,
+        "direct_s": 6.2e-7,
+        "factorized_s": 5e-7,
+        "peeled_s": 4.9e-7
+      },
+      {
+        "digits": 128,
+        "direct_s": 0.000001091,
+        "factorized_s": 7.81e-7,
+        "peeled_s": 7.31e-7
+      },
+      {
+        "digits": 1024,
+        "direct_s": 0.000022995,
+        "factorized_s": 0.000008272,
+        "peeled_s": 0.000011857
+      },
+      {
+        "digits": 10000,
+        "direct_s": 0.000674652,
+        "factorized_s": 0.000251548,
+        "peeled_s": 0.000356866
+      },
+      {
+        "digits": 100000,
+        "direct_s": 0.0173547,
+        "factorized_s": 0.00653848,
+        "peeled_s": 0.00873862
+      },
+      {
+        "digits": 1000000,
+        "direct_s": 0.199701,
+        "factorized_s": 0.0932553,
+        "peeled_s": 0.116887
+      }
+    ]
+  },
+  "retry": {
+    "cases": 48,
+    "root_repairs": 24,
+    "series_repairs": 15,
+    "square_slack": 0,
+    "reused_basis": 24
+  },
+  "host_width_shader": {
+    "products": 120,
+    "stage_coordinates": 217104,
+    "coefficient_slots": 6216,
+    "carry_columns": 2519,
+    "padded_groups": 829,
+    "refusal_controls": 480,
+    "refusal_bits": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "compiler": "g++ -O2 -std=c++17 -Wall -Wextra -Werror; GMP endpoint/retry and scalar translation",
+  "limitations": [
+    "Reduced producer endpoint and retry fixtures, not full producer translation unit or bundle campaign.",
+    "Native scalar shader translation with sequential atomicOr, no actual SPIR-V or Vulkan memory acceptance.",
+    "First new test-harness run failed because the refusal dispatch changed the global invocation index; fixed before recorded pass.",
+    "Agda/GHC/Vulkan/SPIR-V tools absent; no kernel check, no CI.",
+    "Endpoint timings exclude producer/trace/publication/replay; no end-to-end crossover claim."
+  ]
+}

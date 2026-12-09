@@ -1,0 +1,171 @@
+{
+  "schema": "paper9-retained-cell-retry-v1",
+  "sourceBlobs": {
+    "original": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "header": "19ae6f288a477275ce15b665dc41c1e9f8eb0cd1",
+    "unit": "06ba4f4b4ab4dbbe9821a22947621f9a78e96a9a",
+    "retry": "7f08aa1fbff3d1b0b3cf61b7889b2a84356d9023"
+  },
+  "compilerFlags": "g++ -O3 -std=c++17 -Wall -Wextra, GMP/OpenSSL",
+  "unit": {
+    "cases": 1100892,
+    "same": 8409,
+    "successor": 6820,
+    "miss": 1085663
+  },
+  "singleBoundary": {
+    "direct": 65,
+    "widthChecks": 65,
+    "forced": 42,
+    "lower": 22,
+    "upper": 20,
+    "allDepthApartnessProved": false,
+    "normalityProved": false
+  },
+  "rows": [
+    {
+      "digits": 100000,
+      "guard": 64,
+      "division": {
+        "cell": [
+          6.195,
+          6.065,
+          6.772
+        ],
+        "total": [
+          45.416,
+          42.317,
+          43.323
+        ]
+      },
+      "retained": {
+        "cell": [
+          6.35,
+          6.307,
+          6.17
+        ],
+        "total": [
+          43.131,
+          43.014,
+          43.173
+        ]
+      },
+      "attempts": 1,
+      "divs": [
+        1,
+        1
+      ],
+      "hits": 0,
+      "wideSkips": 0
+    },
+    {
+      "digits": 100000,
+      "guard": -5,
+      "division": {
+        "cell": [
+          12.214,
+          12.022,
+          13.766
+        ],
+        "total": [
+          82.039,
+          79.317,
+          89.979
+        ]
+      },
+      "retained": {
+        "cell": [
+          12.065,
+          11.966,
+          11.678
+        ],
+        "total": [
+          89.307,
+          84.511,
+          78.462
+        ]
+      },
+      "attempts": 2,
+      "divs": [
+        2,
+        1
+      ],
+      "hits": 1,
+      "wideSkips": 0
+    },
+    {
+      "digits": 100000,
+      "guard": -6,
+      "division": {
+        "cell": [
+          13.804,
+          11.995,
+          12.161
+        ],
+        "total": [
+          86.096,
+          79.435,
+          78.533
+        ]
+      },
+      "retained": {
+        "cell": [
+          14.064,
+          12.459,
+          12.417
+        ],
+        "total": [
+          86.868,
+          81.08,
+          83.341
+        ]
+      },
+      "attempts": 2,
+      "divs": [
+        2,
+        2
+      ],
+      "hits": 0,
+      "wideSkips": 1
+    },
+    {
+      "digits": 1000000,
+      "guard": -5,
+      "division": {
+        "cell": [
+          152.051,
+          150.329,
+          156.261
+        ],
+        "total": [
+          1314.915,
+          1371.332,
+          1283.757
+        ]
+      },
+      "retained": {
+        "cell": [
+          145.136,
+          148.599,
+          153.129
+        ],
+        "total": [
+          1307.251,
+          1317.158,
+          1283.365
+        ]
+      },
+      "attempts": 2,
+      "divs": [
+        2,
+        1
+      ],
+      "hits": 1,
+      "wideSkips": 0
+    }
+  ],
+  "hash100000": "79b862cc31ceb97bb3c39d05ae74664c99f0ff7670b3e08a4b21a31ef84d7711",
+  "hash1000000": "130203eb055a962b8441af76c22b75627ec18c672a485904e567f59251e8ee18",
+  "nativeKernelExecuted": false,
+  "fastestClaim": false
+}

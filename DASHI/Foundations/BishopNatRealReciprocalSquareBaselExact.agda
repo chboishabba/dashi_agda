@@ -175,6 +175,8 @@ reciprocalExtraPowersBelowSquare n k =
   in
   BishopP.≤-respˡ-≃
     (BishopP.xⁿxᵐ≃xⁿ⁺ᵐ q (suc (suc zero)) k)
+    (BishopP.≃-symm
+      (BishopP.xⁿxᵐ≃xⁿ⁺ᵐ q (suc (suc zero)) k))
     (BishopP.≤-respʳ-≃
       (BishopP.*-identityʳ qSquare)
       productBound)
