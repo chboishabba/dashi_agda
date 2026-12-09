@@ -1154,6 +1154,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    Object.assign(S,{globalAttempts:0,globalCharts:0,globalWidth:0,globalPairs:0,globalEntries:0,globalPeak:0,globalCompleted:false,globalEmpty:false});
    if(!V.length)return null;
    const active=new Set(V);pay(V.length);
+   const rankMode=opts.coverF3GlobalRankChart===true;
    function build(order,l=0,r=order.length){
     pay();if(r-l===1)return order[l];let m=Math.floor((l+r)/2);
     return [build(order,l,m),build(order,m,r)]
@@ -1168,7 +1169,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
      }
      if(!Array.isArray(t)||t.length!==2)throw Error("global decomposition binary node");
      const L=walk(t[0]),Q=walk(t[1]);
-     return {L,Q,basis:basis(L.basis.concat(Q.basis))}
+     return {L,Q,basis:rankMode?basis(L.basis.concat(Q.basis)):null}
     }
     const root=walk(tree);if(seen.size!==V.length)throw Error("global decomposition missing leaf");return root
    }
@@ -1181,6 +1182,60 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     node.chart=h;
     if(node.v!==undefined)return true;
     return admit(node.L,basis(out.concat(node.Q.basis)))&&admit(node.Q,basis(out.concat(node.L.basis)))
+   }
+   // All global cuts are projections of ONE original affine fibre.
+   // The pivot provenance is packed in original column coordinates.
+   function kernelChart(){
+    const piv=new Map(),post=new Map(),orig=new Map();
+    for(let v of V){pay();post.set(v,new Map())}
+    let k=0;
+    function distribute(z,fn){
+     for(let i=0;i<2;i++)for(let t=z[i];t;){
+      pay(w);let bit=t&-t;t^=bit;let v=vId.get(bit);
+      if(!active.has(v))throw Error("global kernel provenance");
+      fn(v,i?[0n,vr[v]]:[vr[v],0n])
+     }
+    }
+    for(let v of V){
+     pay(w);let z=insert(piv,[vr[v],0n],[vb[v],0n]);
+     if(!z.independent){
+      let id=k++,check=zero();
+      distribute(z.s,(u,s)=>{pay(w);post.get(u).set(id,s);check=add(check,s)});
+      if(support(check))throw Error("global kernel relation")
+     }
+    }
+    S.globalKernelRank=piv.size;S.globalKernelNullity=k;
+    if(piv.size+k!==V.length)throw Error("global kernel dimension");
+    let t=openChart({piv,dirs:[],d:0,rankL:piv.size,rankR:0,rank:piv.size},R);
+    if(t.empty)return null;
+    let check=zero();distribute(t.base,(v,s)=>{pay(w);orig.set(v,s);check=add(check,s)});
+    if(check[0]!==R||check[1])throw Error("global kernel affine origin");
+    return {post,orig}
+   }
+   function admitKernel(node,Kc){
+    let base,M;
+    if(node.v!==undefined){
+     base=Kc.orig.get(node.v)??zero();let p=Kc.post.get(node.v);pay(1+p.size);M=new Map(p)
+    }else{
+     let l=admitKernel(node.L,Kc);if(!l)return null;
+     let q=admitKernel(node.Q,Kc);if(!q)return null;
+     pay(w);base=add(l.base,q.base);
+     if(l.M.size<q.M.size)[l,q]=[q,l];
+     M=l.M;
+     for(let [j,s] of q.M){
+      pay(w);let t=add(M.get(j)??zero(),s);
+      if(support(t))M.set(j,t);else M.delete(j)
+     }
+    }
+    // Eliminate projected dependency contributions, not the whole
+    // complement. Internal relations cancel at the first containing node.
+    const piv=new Map();
+    for(let z of M.values()){pay(w);insert(piv,z)}
+    let d=piv.size;S.globalCharts++;S.globalWidth=Math.max(S.globalWidth,d);
+    if(d>width)return null;
+    pay(d);node.chart={base,dirs:[...piv.values()].map(x=>x.z),d,empty:false};
+    S.globalKernelProjected=(S.globalKernelProjected??0)+M.size;
+    return {base,M}
    }
    function labels(h){
     const out=new Set();
@@ -1225,10 +1280,14 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     let sorted=V.slice();pay(V.length);sorted.sort((u,v)=>{pay();return rowList[u][0]-rowList[v][0]||u-v});
     orders=[build(sorted),build(V)];
    }else orders=[supplied];
+   const Kc=rankMode?null:kernelChart();
+   if(!rankMode&&!Kc){S.globalCompleted=true;S.globalEmpty=true;return null}
    for(let tree of orders){
     S.globalAttempts++;
     let node;try{node=prepare(tree)}catch(e){if(e instanceof K.Refusal||e instanceof RangeError)throw e;S.globalReason=e.message;return null}
-    if(!admit(node,[])){S.rankRefusals++;continue}
+    if(rankMode){if(!admit(node,[])){S.rankRefusals++;continue}}
+    else{let q=admitKernel(node,Kc);if(!q){S.rankRefusals++;continue}
+     if(q.M.size||q.base[0]!==R||q.base[1])throw Error("global kernel root projection")}
     let result=run(node).get(R);
     S.globalCompleted=true;S.globalEmpty=!result;
     return result??null
