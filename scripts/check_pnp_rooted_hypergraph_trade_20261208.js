@@ -1963,6 +1963,23 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    ck(opt.hallAdmitted,"Hall source admission");if(t<6)ck(count===0&&opt.hallHits===1&&opt.nodes===1&&opt.hallReplay>=2,"Hall root proof");
    controls.push({name:"hall-core-"+t,count,base,opt})
   }
+  // Conditioned Hall deficit: selecting column 1 removes L0,R0,Z0.
+  // L1,L2 then have only R1 as a projected neighbour; choosing the
+  // other original L0 alternative allows valid lifts.
+  {
+   const T=[[0,0,0],[0,2,1],[1,1,2],[1,1,3],[1,2,0],[2,1,3],[2,1,4],[2,3,0],[3,2,2],[3,2,4],[3,3,1],[3,4,2],[4,3,2],[4,3,4],[4,4,1],[4,4,3],[1,0,4],[2,0,2],[3,3,0],[4,4,4]];
+   const R=Array.from({length:15},()=>[]);for(let i=0;i<T.length;i++){let [l,r,z]=T[i];R[l].push(i+1);R[5+r].push(i+1);R[10+z].push(i+1)}
+   const a=liftRows(T.length,R);
+   // Exhaust exactly one original column per first-part row and replay
+   // each full candidate against the original CNF. This enumerates all
+   // original models because the first-part rows partition columns.
+   let count=0;
+   function enumerate(j,x){if(j===5){if(K.valid(a.F,x))count++;return}for(let v of R[j])enumerate(j+1,x|(1n<<BigInt(v)))}
+   enumerate(0,1n);
+   const base=run(a,{...cfg,coverTie:false},true),opt=run(a,{...cfg,coverTie:false,coverHallCore:1},true);
+   ck(count>0&&base.count===String(count)&&opt.count===String(count)&&opt.hallBlockers>0&&opt.hallTamper===2&&opt.snapshot,"conditioned Hall proof "+JSON.stringify(opt));
+   controls.push({name:"hall-conditioned",count,base,opt})
+  }
   // Deterministic small planted incidence systems; source and witness
   // are independently enumerated, no plant enters the receiver.
   let seed=1420369;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
