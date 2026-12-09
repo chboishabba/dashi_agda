@@ -403,6 +403,9 @@ import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHG21
 import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact as RHPrimeAudit
 import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact as RiemannFrontier
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
+import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact as RHPrimeAudit
+import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact as RHThreeTapFrontier
+import DASHI.Analysis.RiemannThreeTapTerminalCompletionLeanDonorExact as RHTerminal
 import DASHI.Unified.SingularBasinCoarseRGTOEExact as SingularBasinTOE
 import DASHI.Moonshine.Base369Monster3BSeventyEightExceptionalE6BidiExact as E6F3Five
 import DASHI.Moonshine.MonsterThreeLocalE8LeechBridgeExact as E8E6A2
@@ -3975,6 +3978,64 @@ unifierPMDDSymptomResponseMechanismIdentificationImpossible =
 
 ------------------------------------------------------------------------
 -- Fleet R5 ordinal cut and joint Balaban/R559 continuum firewalls.
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap :
+  FleetHyperTOE.fleetGate4EqualCardinalitySelectsCanonicalMap ≡ false
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
+  FleetHyperTOE.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+
+------------------------------------------------------------------------
+-- Canonical ternary-27 codec / ABI max-cut.
+------------------------------------------------------------------------
+
+unifier369Ternary27StateCode :
+  MaxCut369.TernaryEncodedState → MaxCut369.TernaryState27
+unifier369Ternary27StateCode = MaxCut369.toe27StateCode
+
+unifier369Ternary27StateDecode :
+  MaxCut369.TernaryState27 → MaxCut369.TernaryEncodedState
+unifier369Ternary27StateDecode = MaxCut369.toe27StateDecode
+
+unifier369Ternary27StateDecodeStateCode :
+  (e : MaxCut369.TernaryEncodedState) →
+  unifier369Ternary27StateDecode (unifier369Ternary27StateCode e) ≡ e
+unifier369Ternary27StateDecodeStateCode =
+  MaxCut369.toe27StateDecodeStateCode
+
+unifier369Ternary27StateCodeStateDecode :
+  (i : MaxCut369.TernaryState27) →
+  unifier369Ternary27StateCode (unifier369Ternary27StateDecode i) ≡ i
+unifier369Ternary27StateCodeStateDecode =
+  MaxCut369.toe27StateCodeStateDecode
+
+unifier369Ternary27FiniteStateABIExact =
+  MaxCut369.toe27FiniteStateABIExact
+
+unifier369Ternary27ByteCarrierABIExact =
+  MaxCut369.toe27ByteCarrierABIExact
+
+unifier369Ternary27CompiledHostU8Exact =
+  MaxCut369.toe27CompiledHostU8Exact
+
+unifier369Ternary27RustBindingStillUnpaid =
+  MaxCut369.toe27RustBindingStillUnpaid
+
+unifier369Ternary27CUDABindingStillUnpaid =
+  MaxCut369.toe27CUDABindingStillUnpaid
+
+unifier369Ternary27ROCmBindingStillUnpaid =
+  MaxCut369.toe27ROCmBindingStillUnpaid
+
+unifier369Ternary27HostByteDoesNotCreateDeviceByte =
+  MaxCut369.toe27HostByteDoesNotCreateDeviceByte
+
+unifier369Ternary27RuntimeSourceDoesNotCreateKernelCertification =
+  MaxCut369.toe27RuntimeSourceDoesNotCreateKernelCertification
+
+unifier369Ternary27CompilerSuccessDoesNotCreateAgdaKernelSuccess =
+  MaxCut369.toe27CompilerSuccessDoesNotCreateAgdaKernelSuccess
+
+------------------------------------------------------------------------
+-- Fleet-58 ordinal max-cut.
 ------------------------------------------------------------------------
 
 unifierFleetR5OrdinalCutReceipt :
@@ -4334,6 +4395,51 @@ unifierRHClayNotPromoted =
     unifierRHStrictTP2Receipt
 -- RH transformed-prime / three-tap facade.
 -- The Analysis modules remain the only theorem/status owners.
+------------------------------------------------------------------------
+-- Current Lean three-route RH max-cut status in Unifier.
+-- Lean owns the real analysis. This root only exports the exact mirror.
+------------------------------------------------------------------------
+
+unifierRiemannThreeTapCurrentLeanFrontier :
+  RiemannThreeTap.ThreeTapCurrentLeanFrontier
+unifierRiemannThreeTapCurrentLeanFrontier =
+  RiemannThreeTap.currentThreeTapCurrentLeanFrontier
+
+unifierRiemannA2DominantCoefficientPaid :
+  RiemannThreeTap.a2DominantCoefficientPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ true
+unifierRiemannA2DominantCoefficientPaid =
+  RiemannThreeTap.a2DominantCoefficientIsPaid
+
+unifierRiemannA2MuGainPositiveSourceWritten :
+  RiemannThreeTap.a2CanonicalMuGainPositiveSourceWritten
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ true
+unifierRiemannA2MuGainPositiveSourceWritten =
+  RiemannThreeTap.a2MuGainIsPositiveSourceWritten
+
+unifierRiemannA1CarrierSummationStillOpen :
+  RiemannThreeTap.a1CarrierSummationPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRiemannA1CarrierSummationStillOpen =
+  RiemannThreeTap.a1CarrierIsStillOpen
+
+unifierRiemannA2StrictScalarStillOpen :
+  RiemannThreeTap.a2StrictScalarPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRiemannA2StrictScalarStillOpen =
+  RiemannThreeTap.a2ScalarIsStillOpen
+
+unifierRiemannRouteBEventualGapStillOpen :
+  RiemannThreeTap.routeBEventualGapPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRiemannRouteBEventualGapStillOpen =
+  RiemannThreeTap.routeBIsStillOpen
+
+unifierRiemannRHNotPromoted :
+  RiemannThreeTap.rhDerivedHere
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifierRiemannRHNotPromoted =
+  RiemannThreeTap.rhNotClaimedByAgdaStatusMirror
 
 ------------------------------------------------------------------------
 -- RH transformed-prime and current Route-A/Route-B facade.
@@ -4365,6 +4471,8 @@ unifierRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
   RHPrimeAudit.selectedUnmarkedTerminalEqualsMarkedArithmetic
 unifierRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
   RHPrimeAudit.CompletedTraceCrossPollinationBoundary.selectedUnmarkedTerminalEqualsMarkedArithmetic
+unifierRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
+  RHPrimeAudit.selectedUnmarkedTerminalEqualsMarkedArithmetic
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifierRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic =
   RHPrimeAudit.selectedUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic
@@ -4385,6 +4493,8 @@ unifierRHHeisenbergTraceTransportStillBlocked :
   RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
 unifierRHHeisenbergTraceTransportStillBlocked :
   RHPrimeAudit.CompletedTraceCrossPollinationBoundary.actualHeisenbergTraceEqualsSelectedZetaFunctional
+unifierRHHeisenbergTraceTransportStillBlocked :
+  RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifierRHHeisenbergTraceTransportStillBlocked =
   RHPrimeAudit.noUnjustifiedAnalyticTransport

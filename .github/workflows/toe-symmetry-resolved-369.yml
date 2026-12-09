@@ -60,6 +60,7 @@ on:
       - 'DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda'
+      - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
       - 'DASHI/Unified/**'
       - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
       - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
@@ -200,6 +201,7 @@ on:
       - 'DASHI/Mathematics/CrossPollination/MillenniumLeanAssistReceiptExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumResidualDescentClassifierExact.agda'
       - 'DASHI/Mathematics/CrossPollination/MillenniumThreeLaneContinuationValidation.agda'
+      - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
       - 'DASHI/Unified/BalabanRGTOERegression.agda'
       - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalSelectedBSourceRound435Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda'
@@ -217,6 +219,13 @@ on:
       - 'DASHI/Physics/YangMills/BalabanCMP119LiteralResidualWeldMaxCut20261002Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsProjectiveCylinderMeasureRepresentationRound534Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsPhysicalProjectiveCylinderRepresentationRound535Exact.agda'
+      - 'DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda'
+      - 'DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda'
+      - 'DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
+      - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
+      - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
       - 'DASHI/Unified/YMGoal1TOECompatibilityExact.agda'
       - 'DASHI/Unified/SensibLawGovernanceTOEExact.agda'
       - 'DASHI/Unified/SensibLawGovernanceTOEValidation.agda'
@@ -463,6 +472,13 @@ jobs:
           dashi-repo related instantaneousVectorSnapshotClosed --root . --limit 30
           dashi-repo related instantaneousRepositoryRateStrictlyNegative --root . --limit 30
           dashi-repo discover 'Navier Stokes R829 vector instantaneous snapshot signed rate finite ODE integrated reserve Clay non-promotion' --root . --limit 40
+          dashi-repo diagnose DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda --root .
+          dashi-repo diagnose DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda --root .
+          dashi-repo diagnose DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda --root .
+          dashi-repo related currentThreeTapCurrentLeanFrontier --root . --limit 20
+          dashi-repo related rhNotClaimedByAgdaStatusMirror --root . --limit 20
+          dashi-repo discover 'Riemann three tap inverse square A1 A2 signed fifth non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Analysis.RiemannThreeTap --root .
           dashi-repo related BalabanRGTOEReceipt --root .
           dashi-repo related BalabanScaleTransferPromotion --root . --limit 20
           dashi-repo related balabanScaleTransferPromotionImpossible --root . --limit 20
@@ -733,6 +749,29 @@ jobs:
         run: python -m pytest -q tests/test_balaban_fleet_dual58_toe.py
       - name: Verify governed Fleet residual convergence
         run: python -m pytest -q tests/test_governed_fleet_residual_toe.py
+          dashi-repo diagnose DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda --root .
+          dashi-repo related stateDecode-stateCode --root . --limit 20
+          dashi-repo related stateCode-stateDecode --root . --limit 20
+          dashi-repo related compilerSuccessDoesNotCreateKernelSuccess --root . --limit 20
+          dashi-repo discover '369 max cut kernel bidi ternary 27 codec ABI Monster non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Reasoning.Trialectic369Selected3B --root .
+          dashi-repo lineage --prefix DASHI.Moonshine.Base369Ternary27 --root .
+          dashi-repo diagnose DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda --root .
+          dashi-repo related searchPriorityDoesNotCreateProof --root . --limit 20
+          dashi-repo related degree729DoesNotCreateMonsterHZetaRecognition --root . --limit 20
+          dashi-repo related currentQidDoesNotIdentifyHistoricalTitle --root . --limit 20
+          dashi-repo discover 'Ibrahim Pareto snowball Monster 3B historical discriminator non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Wikimedia.IbrahimMonster3B --root .
+          dashi-repo lineage --prefix DASHI.Wikimedia.IbrahimFirstLink --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEValidation.agda --root .
+          dashi-repo diagnose DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda --root .
+          dashi-repo diagnose DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda --root .
+          dashi-repo related canonicalFleetR5OrdinalCutReceipt --root . --limit 20
+          dashi-repo related fleetSharedCardinalityDoesNotCreateIdentity --root . --limit 20
+          dashi-repo discover 'Fleet 584 discharged 44 contradiction 58 formal gaps ordinal identity non-promotion' --root . --limit 40
 
       - name: Reject ESD surface changes
         shell: bash
@@ -752,6 +791,9 @@ jobs:
             DASHI/Unified/Fleet58ManifestAcquisitionRegression.agda
             DASHI/Unified/Fleet58ManifestAcquisitionExact.agda
             DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+      - name: Fast Agda preflight on converged max-cut graph
+        run: |
+          files=(
             DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
             DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
             DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
@@ -793,6 +835,16 @@ jobs:
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
             DASHI/Unified/Everything.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Unifier.agda
+            DASHI/Unified/Everything.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Analysis/Everything.agda
+            DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda
+            DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
+            DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
           )
           for file in "${files[@]}"; do
             dashi-agda-preflight --root . "$file"
@@ -1277,6 +1329,18 @@ jobs:
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|NON_TERMINATING|TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|TERMINATING|NON_TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|TERMINATING|NON_TERMINATING|NO_POSITIVITY_CHECK|\{!|!\}' "$source"; then
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Analysis/Everything.agda
+            DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda
+            DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
+            DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
+            DASHI/Unifier.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+          )
+          for source in "${sources[@]}"; do
+            if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|NON_TERMINATING|TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
               echo "forbidden trust escape in $source" >&2
               exit 1
             fi
@@ -1305,6 +1369,13 @@ jobs:
             DASHI/Core/CompositionalComplianceExact.agda
             DASHI/Law/LegalAuthorityCitationExact.agda
             DASHI/Law/SensibLawITIRParityEverything.agda
+            DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
+            DASHI/ComputerScience/TriadicU8RuntimeOracleCrossRepoExact.agda
+            DASHI/ComputerScience/TriadicCompiledScalarU8RuntimeExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
+            DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
             DASHI/Unified/BalabanRGTOERegression.agda
             DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
@@ -1372,6 +1443,14 @@ jobs:
             DASHI/Physics/YangMills/BalabanCMP119RegularEReflectionSupportCutExact.agda
             DASHI/Physics/YangMills/BalabanCMP119LiteralResidualWeldMaxCut20261002Exact.agda
             DASHI/Unified/YMCMP119ResidualWeldTOEExact.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Analysis/Everything.agda
+            DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda
+            DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
+            DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
+            DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
           )
           for module in "${modules[@]}"; do
             agda -i . -l standard-library "$module"

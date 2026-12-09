@@ -2,6 +2,7 @@
 module DASHI.Unified.R559IbrahimFleetHyperfabricTOEValidation where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (false; true)
 open import Data.Empty using (⊥)
 
 import DASHI.EverythingTOESymmetryResolved369 as TOE
@@ -82,6 +83,10 @@ fleetEigenPriorityStillHasNoProofAuthority :
   Fleet.eigenvalueMagnitudeCreatesProofAuthority
     Owner.fleetFormalGapTargetReceipt ≡ false
 fleetEigenPriorityStillHasNoProofAuthority =
+fleetEigenPriorityStillDoesNotCreateProof :
+  Fleet.eigenvalueMagnitudeCreatesProofAuthority
+    Owner.fleetFormalGapTargetReceipt ≡ false
+fleetEigenPriorityStillDoesNotCreateProof =
   Owner.fleetEigenPriorityDoesNotCreateProof
 
 fleetCountStillDoesNotCreateFormalDischarge :
@@ -182,6 +187,14 @@ unifiedCompilerSuccessDoesNotCreateAgdaKernelSuccess :
   CompiledU8.CompilerSuccessImpliesAgdaKernelSuccess → ⊥
 unifiedCompilerSuccessDoesNotCreateAgdaKernelSuccess =
   Unified.unifiedCompilerSuccessDoesNotCreateAgdaKernelSuccess
+fleetDischargedFibresStillCannotBeRetargeted =
+  Owner.fleetDischargedFibresStayOutOfTarget
+
+fleetContradictionGapsStillStaySeparate :
+  Fleet.contradictionGapsRemainSeparate
+    Owner.fleetFormalGapTargetReceipt ≡ true
+fleetContradictionGapsStillStaySeparate =
+  Owner.fleetContradictionGapsStaySeparate
 
 toeYMGate4CountIs58 :
   TOE.toeYMGate4FormalGapsAre58

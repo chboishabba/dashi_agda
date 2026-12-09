@@ -442,6 +442,9 @@ import DASHI.Biology.PMDDHistamineInterventionIdentificationBoundaryExact as PMD
 import DASHI.Culture.ArabicRootPatternMorphologyProcessingBoundaryExact as ArabicMorphology
 import DASHI.Core.DependentRecoverableProjectionExact as Recoverable
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
+import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact as RHPrimeAudit
+import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact as RHThreeTapFrontier
+import DASHI.Analysis.RiemannThreeTapTerminalCompletionLeanDonorExact as RHTerminal
 
 import DASHI.Unified.Fleet58ManifestAcquisitionExact as FleetManifestTOE
 import DASHI.ComputerScience.TriadicFin27Byte256ABIExact as TriadicABI
@@ -2852,6 +2855,137 @@ unifiedCurrentFiniteRGStillDoesNotPromoteContinuum =
 
 ------------------------------------------------------------------------
 -- RH transformed-prime / three-tap normalized aggregate reachability.
+------------------------------------------------------------------------
+-- Canonical ternary-27 codec / ABI max-cut.
+------------------------------------------------------------------------
+
+unified369Ternary27StateCode :
+  MaxCut369.TernaryEncodedState → MaxCut369.TernaryState27
+unified369Ternary27StateCode = MaxCut369.toe27StateCode
+
+unified369Ternary27StateDecode :
+  MaxCut369.TernaryState27 → MaxCut369.TernaryEncodedState
+unified369Ternary27StateDecode = MaxCut369.toe27StateDecode
+
+unified369Ternary27StateDecodeStateCode :
+  (e : MaxCut369.TernaryEncodedState) →
+  unified369Ternary27StateDecode (unified369Ternary27StateCode e) ≡ e
+unified369Ternary27StateDecodeStateCode =
+  MaxCut369.toe27StateDecodeStateCode
+
+unified369Ternary27StateCodeStateDecode :
+  (i : MaxCut369.TernaryState27) →
+  unified369Ternary27StateCode (unified369Ternary27StateDecode i) ≡ i
+unified369Ternary27StateCodeStateDecode =
+  MaxCut369.toe27StateCodeStateDecode
+
+unified369Ternary27FiniteStateABIExact =
+  MaxCut369.toe27FiniteStateABIExact
+
+unified369Ternary27ByteCarrierABIExact =
+  MaxCut369.toe27ByteCarrierABIExact
+
+unified369Ternary27CompiledHostU8Exact =
+  MaxCut369.toe27CompiledHostU8Exact
+
+unified369Ternary27RustBindingStillUnpaid =
+  MaxCut369.toe27RustBindingStillUnpaid
+
+unified369Ternary27CUDABindingStillUnpaid =
+  MaxCut369.toe27CUDABindingStillUnpaid
+
+unified369Ternary27ROCmBindingStillUnpaid =
+  MaxCut369.toe27ROCmBindingStillUnpaid
+
+unified369Ternary27HostByteDoesNotCreateDeviceByte =
+  MaxCut369.toe27HostByteDoesNotCreateDeviceByte
+
+unified369Ternary27RuntimeSourceDoesNotCreateKernelCertification =
+  MaxCut369.toe27RuntimeSourceDoesNotCreateKernelCertification
+
+unified369Ternary27CompilerSuccessDoesNotCreateAgdaKernelSuccess =
+  MaxCut369.toe27CompilerSuccessDoesNotCreateAgdaKernelSuccess
+
+------------------------------------------------------------------------
+-- Fleet-58 ordinal max-cut.
+------------------------------------------------------------------------
+
+unifiedFleetR5OrdinalCutReceipt :
+  FleetGapTOE.FleetR5OrdinalCutReceipt
+unifiedFleetR5OrdinalCutReceipt =
+  FleetGapTOE.canonicalFleetR5OrdinalCutReceipt
+
+unifiedFleetFormalGapOrdinalCountIs58 :
+  FleetGapTOE.fleetFormalGapOrdinalCount ≡ 58
+unifiedFleetFormalGapOrdinalCountIs58 =
+  FleetGapTOE.fleetFormalGapOrdinalCountIs58
+
+unifiedFleetDischargedOrdinalCountIs584 :
+  FleetGapTOE.fleetDischargedOrdinalCount ≡ 584
+unifiedFleetDischargedOrdinalCountIs584 =
+  FleetGapTOE.fleetDischargedOrdinalCountIs584
+
+unifiedFleetContradictionOrdinalCountIs44 :
+  FleetGapTOE.fleetContradictionOrdinalCount ≡ 44
+unifiedFleetContradictionOrdinalCountIs44 =
+  FleetGapTOE.fleetContradictionOrdinalCountIs44
+
+unifiedFleetOrdinalRowIdentityStillUnattached :
+  FleetGapTOE.fleetOrdinalCarriesPersistedRowIdentity ≡ false
+unifiedFleetOrdinalRowIdentityStillUnattached =
+  FleetGapTOE.fleetOrdinalCarriesPersistedRowIdentityIsFalse
+
+unifiedFleetSharedCardinalityDoesNotCreateIdentity :
+  FleetGapTOE.FleetSharedCardinalityCreatesIdentity → ⊥
+unifiedFleetSharedCardinalityDoesNotCreateIdentity =
+  FleetGapTOE.fleetSharedCardinalityDoesNotCreateIdentity
+
+
+------------------------------------------------------------------------
+-- Current Lean three-route RH max-cut status in Unified.
+-- Lean owns the real analysis. This root only exports the exact mirror.
+------------------------------------------------------------------------
+
+unifiedRiemannThreeTapCurrentLeanFrontier :
+  RiemannThreeTap.ThreeTapCurrentLeanFrontier
+unifiedRiemannThreeTapCurrentLeanFrontier =
+  RiemannThreeTap.currentThreeTapCurrentLeanFrontier
+
+unifiedRiemannA2DominantCoefficientPaid :
+  RiemannThreeTap.a2DominantCoefficientPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ true
+unifiedRiemannA2DominantCoefficientPaid =
+  RiemannThreeTap.a2DominantCoefficientIsPaid
+
+unifiedRiemannA2MuGainPositiveSourceWritten :
+  RiemannThreeTap.a2CanonicalMuGainPositiveSourceWritten
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ true
+unifiedRiemannA2MuGainPositiveSourceWritten =
+  RiemannThreeTap.a2MuGainIsPositiveSourceWritten
+
+unifiedRiemannA1CarrierSummationStillOpen :
+  RiemannThreeTap.a1CarrierSummationPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannA1CarrierSummationStillOpen =
+  RiemannThreeTap.a1CarrierIsStillOpen
+
+unifiedRiemannA2StrictScalarStillOpen :
+  RiemannThreeTap.a2StrictScalarPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannA2StrictScalarStillOpen =
+  RiemannThreeTap.a2ScalarIsStillOpen
+
+unifiedRiemannRouteBEventualGapStillOpen :
+  RiemannThreeTap.routeBEventualGapPaid
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannRouteBEventualGapStillOpen =
+  RiemannThreeTap.routeBIsStillOpen
+
+unifiedRiemannRHNotPromoted :
+  RiemannThreeTap.rhDerivedHere
+    RiemannThreeTap.currentThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannRHNotPromoted =
+  RiemannThreeTap.rhNotClaimedByAgdaStatusMirror
 
 ------------------------------------------------------------------------
 -- RH transformed-prime and current Route-A/Route-B unified reachability.
@@ -2883,6 +3017,8 @@ unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
   RHPrimeAudit.selectedUnmarkedTerminalEqualsMarkedArithmetic
 unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
   RHPrimeAudit.CompletedTraceCrossPollinationBoundary.selectedUnmarkedTerminalEqualsMarkedArithmetic
+unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
+  RHPrimeAudit.selectedUnmarkedTerminalEqualsMarkedArithmetic
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic =
   RHPrimeAudit.selectedUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic
@@ -2903,6 +3039,8 @@ unifiedRHHeisenbergTraceTransportStillBlocked :
   RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
 unifiedRHHeisenbergTraceTransportStillBlocked :
   RHPrimeAudit.CompletedTraceCrossPollinationBoundary.actualHeisenbergTraceEqualsSelectedZetaFunctional
+unifiedRHHeisenbergTraceTransportStillBlocked :
+  RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHHeisenbergTraceTransportStillBlocked =
   RHPrimeAudit.noUnjustifiedAnalyticTransport
