@@ -484,6 +484,11 @@ on:
       - 'DASHI/Unified/Everything.agda'
       - 'DASHI/Unifier.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Validation.agda'
+      - 'DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Exact.agda'
+      - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda'
+      - 'DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda'
+      - 'DASHI/Unifier.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
 
 concurrency:
@@ -1296,6 +1301,11 @@ jobs:
             DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralStressAttachmentExact.agda
             DASHI/Physics/YangMills/YangMillsClayPinnedCMP119GRQFTStressExportExact.agda
             DASHI/Unified/Physics.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Exact.agda
+            DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Validation.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
           )
           for module in "${modules[@]}"; do
@@ -1719,6 +1729,11 @@ jobs:
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
             DASHI/Unified/Physics.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Exact.agda
+            DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Validation.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
           )
           for source in "${sources[@]}"; do
@@ -2144,6 +2159,14 @@ jobs:
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
             DASHI/Unified/Physics.agda
+            DASHI/Unifier.agda
+      - name: Kernel-check TOE symmetry-resolved aggregate and YM frontier
+        run: |
+          agda --version
+          modules=(
+            DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
+            DASHI/Physics/YangMills/YangMillsClayCriticalPathRound578Validation.agda
+            DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
           )
           for module in "${modules[@]}"; do

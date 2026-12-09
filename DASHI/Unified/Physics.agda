@@ -115,6 +115,33 @@ import DASHI.Unified.InvariantSpine as Spine
 import DASHI.Unified.NSABCDTOENonPromotionBridgeExact as NSABCDTOE
 import DASHI.Physics.Closure.TOESymmetryResolved369BridgeExact as NSTOE
 import DASHI.Unified.NavierStokesR650DecisionTOEConvergenceExact as NSDecisionTOE
+import DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact as YMTOE
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+
+
+------------------------------------------------------------------------
+-- Exact Yang-Mills theorem-owner exports.
+------------------------------------------------------------------------
+
+open YMTOE public using
+  ( sourceCouplingIsBetaHistoryCoupling
+  ; sourceSmallnessIsDerivedFromBetaHistory
+  ; betaHistoryGivesRepositoryCouplingCap
+  ; canonicalStateRunningCouplingIsBetaHistory
+  ; betaHistoryAndSourceTheoremGiveLiteralInvariantRegion
+  ; selectedDensityRepresentsExactBC1Potential
+  ; selectedDensityRepresentsBC2InitialPotential
+  ; stressSelectedDensityIndexIsUnifiedActionIndex
+  ; sourceDerivativeBelowExistingMarkedShell
+  ; stressCoefficientEnergyUniformBound
+  ; stressPairingSquaredCauchyFromShellEnergy
+  ; selectedRegularEIsLocalizedCompositeSum
+  ; universalCompactSimpleCasimirFloor
+  ; universalCompactSimpleBetaFloor
+  ; classificationAdjointCasimirAtLeastTwo
+  ; classificationGroupUniversalCoefficientAtLeastElevenTwelfths
+  ; uniformRemainderBelowEveryCompactSimpleCoefficient
+  )
 
 open YMTOE public using
   ( SourceFamily
@@ -276,6 +303,9 @@ open YMTOE public using
   ; classificationGroupUniversalCoefficientAtLeastElevenTwelfths
   ; uniformRemainderBelowEveryCompactSimpleCoefficient
   )
+yangMillsTOEIrreducibleFamilyCountIsFourteen =
+  YMTOE.toeIrreducibleSourceFamilyCountIsFourteen
+
 
 yangMillsTOEPublishedRGDoesNotPromoteContinuum :
   YMTOE.toeFlat4DContinuumTransferProvedHere ≡ false
@@ -1398,6 +1428,60 @@ navierStokesR650ClayPromotionRemainsFalse :
   NSTOE.NSR650.round650ClayPromotion ≡ false
 navierStokesR650ClayPromotionRemainsFalse =
   NSTOE.toeNSR650ClayPromotionRemainsFalse
+yangMillsTOEBetaDrivenSourceFlowLevel : ProofLevel
+yangMillsTOEBetaDrivenSourceFlowLevel =
+  YMTOE.toeBetaDrivenSourceFlowLevel
+
+yangMillsTOEBetaHistorySameStateCouplingLevel : ProofLevel
+yangMillsTOEBetaHistorySameStateCouplingLevel =
+  YMTOE.toeBetaHistorySameStateCouplingLevel
+
+yangMillsTOECanonicalCompleteDensityLevel : ProofLevel
+yangMillsTOECanonicalCompleteDensityLevel =
+  YMTOE.toeBetaHistoryToCanonicalCompleteDensityLevel
+
+yangMillsTOEGeneratedActionDensityCompilerLevel : ProofLevel
+yangMillsTOEGeneratedActionDensityCompilerLevel =
+  YMTOE.toeUnifiedGeneratedActionDensityCompilerLevel
+
+yangMillsTOECombinedRGUnifiedActionCompilerLevel : ProofLevel
+yangMillsTOECombinedRGUnifiedActionCompilerLevel =
+  YMTOE.toeCompleteDensityEffectiveActionRealizationCompilerLevel
+
+yangMillsTOEStressScaleCompilerLevel : ProofLevel
+yangMillsTOEStressScaleCompilerLevel =
+  YMTOE.toeUnifiedGeneratedActionStressScaleCompilerLevel
+
+yangMillsTOEStrictCasimirCarrierLevel : ProofLevel
+yangMillsTOEStrictCasimirCarrierLevel =
+  YMTOE.toeStrictCasimirCarrierCompilerLevel
+
+yangMillsTOEOSWightmanContinuumBlocked :
+  YMTOE.toeOSWightmanContinuumConstructionProvedHere ≡ false
+yangMillsTOEOSWightmanContinuumBlocked =
+  YMTOE.toeOSWightmanContinuumConstructionProvedHereIsFalse
+
+yangMillsTOETerminalPromotionBlocked :
+  YMTOE.toeTerminalPromotion ≡ false
+yangMillsTOETerminalPromotionBlocked =
+  YMTOE.toeTerminalPromotionIsFalse
+
+yangMillsTOEUniversalBetaFloorLevel : ProofLevel
+yangMillsTOEUniversalBetaFloorLevel =
+  YMTOE.toeCompactSimpleUniversalBetaFloorLevel
+
+yangMillsTOELiteralUniformRemainderFloorLevel : ProofLevel
+yangMillsTOELiteralUniformRemainderFloorLevel =
+  YMTOE.toeLiteralUniformRegularRemainderBelowUniversalFloorLevel
+
+yangMillsTOEStressMarkedShellBoundLevel : ProofLevel
+yangMillsTOEStressMarkedShellBoundLevel =
+  YMTOE.toeStressFirstVariationMarkedShellBoundLevel
+
+yangMillsTOEStressShellEnergyHilbertLevel : ProofLevel
+yangMillsTOEStressShellEnergyHilbertLevel =
+  YMTOE.toeStressShellEnergyToHilbertCompilerLevel
+
 yangMillsTOELiteralStressActivityEntropyLevel : ProofLevel
 yangMillsTOELiteralStressActivityEntropyLevel =
   YMTOE.toeLiteralStressActivityEntropyInstantiationLevel
@@ -1853,3 +1937,24 @@ yangMillsTOEGRQFTStressWeldNotPromoted :
   YMTOE.toeGRQFTStressWeldPromoted ≡ false
 yangMillsTOEGRQFTStressWeldNotPromoted =
   YMTOE.toeGRQFTStressWeldPromotedIsFalse
+
+-- Literal two-Wilson source-native path.
+open YMTOE public using
+  ( LiteralTwoWilsonR413FourStageSource
+  ; toeLiteralTwoWilsonR413ToR444
+  ; LiteralTwoWilsonQuarterDyadicFamily
+  ; toeLiteralTwoWilsonQuarterDyadicToR556
+  ; toeLiteralTwoWilsonFiniteCovarianceBelowCanonicalDyadicShell
+  ; LiteralTwoWilsonGeneralGeometricFamily
+  ; toeLiteralTwoWilsonFiniteCovarianceGeneralGeometricBound
+  ; toeLiteralTwoWilsonGeneralGeometricTrajectory
+  )
+
+
+open YMTOE public using
+  ( toeLiteralTwoWilsonR415CompilerLevel
+  ; toeLiteralTwoWilsonR444TermConstructionLevel
+  ; toeLiteralTwoWilsonR445MixedLogIdentificationLevel
+  ; toeLiteralTwoWilsonR453ConnectedCoreLevel
+  ; toeLiteralTwoWilsonR451PhysicalCalibrationLevel
+  )
