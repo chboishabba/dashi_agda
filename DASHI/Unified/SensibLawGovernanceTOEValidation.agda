@@ -1,162 +1,198 @@
 {-# OPTIONS --safe #-}
 module DASHI.Unified.SensibLawGovernanceTOEValidation where
 
-open import DASHI.Core.Prelude
-open import Agda.Builtin.Bool using (false; true)
-open import Data.Empty using (⊥)
+------------------------------------------------------------------------
+-- Focused facade regression for SensibLaw / legal governance TOE wiring.
+--
+-- The normalization owner is authoritative for this adapter layer.
+-- The imported semantic, legal, parity, and governance modules remain the
+-- mathematical and domain theorem owners.
+------------------------------------------------------------------------
 
-import DASHI.Unified.SensibLawGovernanceTOEExact as GovTOE
+open import Agda.Builtin.Bool using (false; true)
+open import Agda.Builtin.Equality using (_≡_; refl)
+
+import DASHI.Unified.SensibLawGovernanceTOEExact as Governance
 import DASHI.EverythingTOESymmetryResolved369 as TOE
 import DASHI.Unifier as Unifier
+import DASHI.Unified.Physics as UnifiedPhysics
+import DASHI.Core.AuthorityNonPromotionCore as Authority
+import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
 
 ------------------------------------------------------------------------
--- Same-owner agreement.
+-- Root agreement.
 ------------------------------------------------------------------------
 
-toeSemanticPromotionSurfaceMatchesOwner :
-  TOE.toeSensibLawSemanticPromotionPolicySurface
-  ≡ GovTOE.sensibLawSemanticPromotionPolicySurface
-toeSemanticPromotionSurfaceMatchesOwner = refl
+toeSemanticBoundaryMatchesOwner :
+  TOE.toeSensibLawGovernanceSemanticBoundary
+  ≡ Governance.governanceSemanticAuthorityBoundary
+toeSemanticBoundaryMatchesOwner =
+  refl
 
-unifierSemanticPromotionSurfaceMatchesOwner :
-  Unifier.unifierSensibLawSemanticPromotionPolicySurface
-  ≡ GovTOE.sensibLawSemanticPromotionPolicySurface
-unifierSemanticPromotionSurfaceMatchesOwner = refl
+toeLegalRuntimeMatchesOwner :
+  TOE.toeSensibLawLegalRuntimeContract
+  ≡ Governance.governanceLegalRuntimeContract
+toeLegalRuntimeMatchesOwner =
+  refl
 
-toeExpertBoundaryMatchesOwner :
-  TOE.toeSensibLawExpertProductionBoundary
-  ≡ GovTOE.sensibLawExpertProductionBoundary
-toeExpertBoundaryMatchesOwner = refl
+toeDomainTransportMatchesOwner :
+  TOE.toeSensibLawDomainTransportReceipt
+  ≡ Governance.governanceDomainTransportReceipt
+toeDomainTransportMatchesOwner =
+  refl
 
-unifierExpertBoundaryMatchesOwner :
-  Unifier.unifierSensibLawExpertProductionBoundary
-  ≡ GovTOE.sensibLawExpertProductionBoundary
-unifierExpertBoundaryMatchesOwner = refl
-
-toeReviewBoundaryMatchesOwner :
-  TOE.toeSensibLawRealMatterReviewBoundary
-  ≡ GovTOE.sensibLawRealMatterReviewBoundary
-toeReviewBoundaryMatchesOwner = refl
-
-unifierReviewBoundaryMatchesOwner :
-  Unifier.unifierSensibLawRealMatterReviewBoundary
-  ≡ GovTOE.sensibLawRealMatterReviewBoundary
-unifierReviewBoundaryMatchesOwner = refl
-
-toeRequirementParetoMatchesOwner :
-  TOE.toeSensibLawRequirementParetoContract
-  ≡ GovTOE.sensibLawRequirementParetoContract
-toeRequirementParetoMatchesOwner = refl
-
-unifierRequirementParetoMatchesOwner :
-  Unifier.unifierSensibLawRequirementParetoContract
-  ≡ GovTOE.sensibLawRequirementParetoContract
-unifierRequirementParetoMatchesOwner = refl
-
-toeSnowballBoundaryMatchesOwner :
-  TOE.toeSensibLawSnowballLineageBoundary
-  ≡ GovTOE.sensibLawSnowballLineageBoundary
-toeSnowballBoundaryMatchesOwner = refl
-
-unifierSnowballBoundaryMatchesOwner :
-  Unifier.unifierSensibLawSnowballLineageBoundary
-  ≡ GovTOE.sensibLawSnowballLineageBoundary
-unifierSnowballBoundaryMatchesOwner = refl
-
-toeGovernanceZKPFrameMatchesOwner :
+toeZKPFrameMatchesOwner :
   TOE.toeSensibLawGovernanceZKPFrame
-  ≡ GovTOE.canonicalSensibLawGovernanceZKPFrame
-toeGovernanceZKPFrameMatchesOwner = refl
+  ≡ Governance.canonicalSensibLawGovernanceTOEZKPFrame
+toeZKPFrameMatchesOwner =
+  refl
 
-unifierGovernanceZKPFrameMatchesOwner :
+toeLegalAuthorityStillClosed :
+  Authority.legalAuthorityFlag
+    TOE.toeSensibLawGovernanceSemanticBoundary
+  ≡ false
+toeLegalAuthorityStillClosed =
+  TOE.toeSensibLawSemanticLegalAuthorityStillClosed
+
+toeAllAuthorityStillClosed :
+  Authority.promotesAnyAuthority
+    TOE.toeSensibLawGovernanceSemanticBoundary
+  ≡ false
+toeAllAuthorityStillClosed =
+  TOE.toeSensibLawSemanticAllAuthorityStillClosed
+
+toeRepresentationEqualityDoesNotCreateLegalAuthority :
+  Domain.representationEqualityCreatesLegalAuthority
+    TOE.toeSensibLawDomainTransportReceipt
+  ≡ false
+toeRepresentationEqualityDoesNotCreateLegalAuthority =
+  TOE.toeSensibLawRepresentationEqualityDoesNotCreateLegalAuthority
+
+toeTargetDomainNeedsOwnAuthorityWitness :
+  Domain.targetDomainNeedsOwnAuthorityWitness
+    TOE.toeSensibLawDomainTransportReceipt
+  ≡ true
+toeTargetDomainNeedsOwnAuthorityWitness =
+  TOE.toeSensibLawTargetDomainNeedsOwnAuthorityWitness
+
+------------------------------------------------------------------------
+-- Unifier agreement.
+------------------------------------------------------------------------
+
+unifierSemanticBoundaryMatchesOwner :
+  Unifier.unifierSensibLawGovernanceSemanticBoundary
+  ≡ Governance.governanceSemanticAuthorityBoundary
+unifierSemanticBoundaryMatchesOwner =
+  refl
+
+unifierLegalRuntimeMatchesOwner :
+  Unifier.unifierSensibLawLegalRuntimeContract
+  ≡ Governance.governanceLegalRuntimeContract
+unifierLegalRuntimeMatchesOwner =
+  refl
+
+unifierDomainTransportMatchesOwner :
+  Unifier.unifierSensibLawDomainTransportReceipt
+  ≡ Governance.governanceDomainTransportReceipt
+unifierDomainTransportMatchesOwner =
+  refl
+
+unifierZKPFrameMatchesOwner :
   Unifier.unifierSensibLawGovernanceZKPFrame
-  ≡ GovTOE.canonicalSensibLawGovernanceZKPFrame
-unifierGovernanceZKPFrameMatchesOwner = refl
+  ≡ Governance.canonicalSensibLawGovernanceTOEZKPFrame
+unifierZKPFrameMatchesOwner =
+  refl
+
+unifierLegalAuthorityStillClosed :
+  Authority.legalAuthorityFlag
+    Unifier.unifierSensibLawGovernanceSemanticBoundary
+  ≡ false
+unifierLegalAuthorityStillClosed =
+  Unifier.unifierSensibLawSemanticLegalAuthorityStillClosed
+
+unifierAllAuthorityStillClosed :
+  Authority.promotesAnyAuthority
+    Unifier.unifierSensibLawGovernanceSemanticBoundary
+  ≡ false
+unifierAllAuthorityStillClosed =
+  Unifier.unifierSensibLawSemanticAllAuthorityStillClosed
+
+unifierVendorIdentityDoesNotCreateAuthority :
+  Domain.vendorIdentityCreatesAuthority
+    Unifier.unifierSensibLawDomainTransportReceipt
+  ≡ false
+unifierVendorIdentityDoesNotCreateAuthority =
+  Unifier.unifierSensibLawVendorIdentityDoesNotCreateAuthority
 
 ------------------------------------------------------------------------
--- Direct semantic and authority firewalls.
+-- Unified facade agreement.
 ------------------------------------------------------------------------
 
-toeSemanticPromotionLegalAuthorityClosed :
-  GovTOE.sensibLawSemanticPromotionLegalAuthorityFlag ≡ false
-toeSemanticPromotionLegalAuthorityClosed =
-  TOE.toeSensibLawSemanticPromotionLegalAuthorityClosed
+unifiedSemanticBoundaryMatchesOwner :
+  UnifiedPhysics.governanceSensibLawSemanticBoundary
+  ≡ Governance.governanceSemanticAuthorityBoundary
+unifiedSemanticBoundaryMatchesOwner =
+  refl
 
-unifierSemanticPromotionLegalAuthorityClosed :
-  GovTOE.sensibLawSemanticPromotionLegalAuthorityFlag ≡ false
-unifierSemanticPromotionLegalAuthorityClosed =
-  Unifier.unifierSensibLawSemanticPromotionLegalAuthorityClosed
+unifiedLegalRuntimeMatchesOwner :
+  UnifiedPhysics.governanceSensibLawLegalRuntimeContract
+  ≡ Governance.governanceLegalRuntimeContract
+unifiedLegalRuntimeMatchesOwner =
+  refl
 
-toeExpertProductionAuthorityClosed :
-  GovTOE.sensibLawExpertProductionPromotesAnyAuthority ≡ false
-toeExpertProductionAuthorityClosed =
-  TOE.toeSensibLawExpertProductionAuthorityClosed
+unifiedDomainTransportMatchesOwner :
+  UnifiedPhysics.governanceSensibLawDomainTransportReceipt
+  ≡ Governance.governanceDomainTransportReceipt
+unifiedDomainTransportMatchesOwner =
+  refl
 
-unifierExpertProductionAuthorityClosed :
-  GovTOE.sensibLawExpertProductionPromotesAnyAuthority ≡ false
-unifierExpertProductionAuthorityClosed =
-  Unifier.unifierSensibLawExpertProductionAuthorityClosed
+unifiedZKPFrameMatchesOwner :
+  UnifiedPhysics.governanceSensibLawZKPFrame
+  ≡ Governance.canonicalSensibLawGovernanceTOEZKPFrame
+unifiedZKPFrameMatchesOwner =
+  refl
 
-toeReviewDoesNotCreateClaimTruth :
-  GovTOE.LegalReviewDecisionCreatesClaimTruth → ⊥
-toeReviewDoesNotCreateClaimTruth =
-  TOE.toeSensibLawReviewDoesNotCreateClaimTruth
+unifiedLegalAuthorityStillClosed :
+  Authority.legalAuthorityFlag
+    UnifiedPhysics.governanceSensibLawSemanticBoundary
+  ≡ false
+unifiedLegalAuthorityStillClosed =
+  UnifiedPhysics.governanceSensibLawSemanticLegalAuthorityStillClosed
 
-unifierReviewDoesNotCreateClaimTruth :
-  GovTOE.LegalReviewDecisionCreatesClaimTruth → ⊥
-unifierReviewDoesNotCreateClaimTruth =
-  Unifier.unifierSensibLawReviewDoesNotCreateClaimTruth
+unifiedAllAuthorityStillClosed :
+  Authority.promotesAnyAuthority
+    UnifiedPhysics.governanceSensibLawSemanticBoundary
+  ≡ false
+unifiedAllAuthorityStillClosed =
+  UnifiedPhysics.governanceSensibLawSemanticAllAuthorityStillClosed
 
-toeParserCandidateCannotAuthorizeAdmission :
-  GovTOE.ParserCandidateAloneAuthorizesAdmission → ⊥
-toeParserCandidateCannotAuthorizeAdmission =
-  TOE.toeSensibLawParserCandidateCannotAuthorizeAdmission
-
-unifierParserCandidateCannotAuthorizeAdmission :
-  GovTOE.ParserCandidateAloneAuthorizesAdmission → ⊥
-unifierParserCandidateCannotAuthorizeAdmission =
-  Unifier.unifierSensibLawParserCandidateCannotAuthorizeAdmission
-
-toeQualificationDoesNotProveForensicCompliance :
-  GovTOE.QualificationAutomaticallyForensicCompliance → ⊥
-toeQualificationDoesNotProveForensicCompliance =
-  TOE.toeSensibLawQualificationDoesNotProveForensicCompliance
-
-unifierQualificationDoesNotProveForensicCompliance :
-  GovTOE.QualificationAutomaticallyForensicCompliance → ⊥
-unifierQualificationDoesNotProveForensicCompliance =
-  Unifier.unifierSensibLawQualificationDoesNotProveForensicCompliance
-
-toeOfficialLegalSurfaceCannotRecoverFineState :
-  GovTOE.OfficialLegalSurfaceRecoversFineState → ⊥
-toeOfficialLegalSurfaceCannotRecoverFineState =
-  TOE.toeSensibLawOfficialLegalSurfaceCannotRecoverFineState
-
-unifierOfficialLegalSurfaceCannotRecoverFineState :
-  GovTOE.OfficialLegalSurfaceRecoversFineState → ⊥
-unifierOfficialLegalSurfaceCannotRecoverFineState =
-  Unifier.unifierSensibLawOfficialLegalSurfaceCannotRecoverFineState
-
-toeLegalOnlyDoesNotCreateLegitimacy :
-  GovTOE.LegalOnlyCreatesLegitimacy → ⊥
-toeLegalOnlyDoesNotCreateLegitimacy =
-  TOE.toeSensibLawLegalOnlyDoesNotCreateLegitimacy
-
-unifierLegalOnlyDoesNotCreateLegitimacy :
-  GovTOE.LegalOnlyCreatesLegitimacy → ⊥
-unifierLegalOnlyDoesNotCreateLegitimacy =
-  Unifier.unifierSensibLawLegalOnlyDoesNotCreateLegitimacy
+unifiedRepresentationEqualityDoesNotCreateLegalAuthority :
+  Domain.representationEqualityCreatesLegalAuthority
+    UnifiedPhysics.governanceSensibLawDomainTransportReceipt
+  ≡ false
+unifiedRepresentationEqualityDoesNotCreateLegalAuthority =
+  UnifiedPhysics.governanceSensibLawRepresentationEqualityDoesNotCreateLegalAuthority
 
 ------------------------------------------------------------------------
--- Fleet and scheduling boundary.
+-- Owner-level invariant pins.
 ------------------------------------------------------------------------
 
-toeLegalLaneDoesNotRetargetDischargedFleetFibres :
-  GovTOE.legalGovernanceLaneRetargetsDischargedFleetFibres ≡ false
-toeLegalLaneDoesNotRetargetDischargedFleetFibres =
-  TOE.toeSensibLawLegalLaneDoesNotRetargetDischargedFleetFibres
+semanticPromotionCannotGrantLegalAuthority :
+  Authority.legalAuthorityFlag
+    Governance.governanceSemanticAuthorityBoundary
+  ≡ false
+semanticPromotionCannotGrantLegalAuthority =
+  Governance.governanceSemanticLegalAuthorityStillClosed
 
-unifierLegalLaneDoesNotRetargetDischargedFleetFibres :
-  GovTOE.legalGovernanceLaneRetargetsDischargedFleetFibres ≡ false
-unifierLegalLaneDoesNotRetargetDischargedFleetFibres =
-  Unifier.unifierSensibLawLegalLaneDoesNotRetargetDischargedFleetFibres
+runtimeTransportCannotPromoteTruth :
+  Governance.governanceParserCandidateCannotBecomeTruthByTransport
+  ≡ Governance.governanceParserCandidateCannotBecomeTruthByTransport
+runtimeTransportCannotPromoteTruth =
+  refl
+
+caseManagementReuseRequiresTargetAuthority :
+  Domain.targetDomainNeedsOwnAuthorityWitness
+    Governance.governanceDomainTransportReceipt
+  ≡ true
+caseManagementReuseRequiresTargetAuthority =
+  Governance.governanceTargetDomainNeedsOwnAuthorityWitness

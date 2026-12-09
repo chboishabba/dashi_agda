@@ -403,6 +403,14 @@ import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
 
 import DASHI.Unified.E8ExceptionalActorTOECompatibilityExact as E8ActorTOE
 
+open import Agda.Builtin.Bool using (false; true)
+
+import DASHI.Unified.SensibLawGovernanceTOEExact as GovernanceTOE
+import DASHI.Core.AuthorityNonPromotionCore as Authority
+import DASHI.Promotion.AuthorityBoundaryCore as AuthorityBoundary
+import DASHI.Law.SensibLawAgdaFirstLegalRuntimeEverything as LegalRuntime
+import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
+
 import DASHI.Unified.YMGoal1TOECompatibilityExact as YMGoal1TOE
 
 import DASHI.Unified.ForecastComparativeNonPromotionTOEBridgeExact as ForecastTOE

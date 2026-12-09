@@ -382,6 +382,8 @@ import DASHI.Unified.TOE369MaxCutKernelBidiTernaryValidation
 import DASHI.Unified.SingularBasinCoarseRGTOEValidation
 import DASHI.Unified.YMGoal1R559IbrahimTOEValidation
 import DASHI.Unified.BalabanAntigravityTOEConvergenceExact as BalabanAntiTOE
+import DASHI.Unified.SensibLawGovernanceTOEExact as SensibLawGovernanceTOE
+import DASHI.Unified.SensibLawGovernanceTOEValidation
 import DASHI.Unified.BrainFMRI as BrainFMRI
 import DASHI.Reasoning.TrialecticBraidedTwoEyedCoordinationExact as BraidedTransferTOE
 import DASHI.Reasoning.TrialecticThreeStrandBraidHistoryExact as BraidedHistoryTOE
