@@ -2233,3 +2233,20 @@ Fixing identity holonomy instead gives \((d_{\rm trivial}+d_c)/(z_{\rm trivial}+
 The original complete gauge-singlet signed interacting response still requires a common positive physical exponent. No independent acceptance or new terminal criterion; both Clay flags remain false.
 
 [Full derivation](https://github.com/chboishabba/dashi_agda/blob/d5a5bfc6e08e02f56e2774f539ca925f043339e5/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md).
+
+
+## 9 December 2026 — P.408: existing indexed ζ/ζ²/zero normalization square
+
+[Original proof, zeta.norm.1–2](https://github.com/chboishabba/dashi_agda/blob/55049e2e90e53693a10c3f63fea694472daabb6e/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md). Johl Brown/DASHI, ChatGPT-assisted, user-directed reuse of the existing indexed phase/reflection owners and original F19 four-mark square (#1536); classical C3 Fourier/covariance and Haar/Fubini, Wilson/Bałaban, donor and distinct contributor attribution retained.
+
+For two actual compact pivots with positive conditional weight \(w(u,v)\), let \(Z(v)=\int w(u,v)du\), \(M(v)=c(v)B(v)\) be the first projected contrast, \(\nu\) the original normalized \(v\) law at frozen \(u_*\), and \(R(v)=Z(v)/w(u_*,v)>0\). The exact joint-minus-successive normalization correction is \(\operatorname{Cov}_\nu(R,M)/\mathbb E_\nu R\), the actual F19 determinant \(K_0K_{RM}-K_RK_M\) divided by \(K_0K_R\).
+
+Take three independent replicas from this SAME \(\nu\), keeping \(R,M\) jointly evaluated within each replica. The actual cyclic permutation and reflection act on Fourier coefficients \(\widehat A_k=3^{-1}\sum_j\zeta^{-kj}A_j\), with conjugate nontrivial grades. The grade-zero product is \(\widehat{RM}_0=\widehat R_0\widehat M_0+\widehat R_1\widehat M_2+\widehat R_2\widehat M_1\). Therefore the exact joint-minus-successive difference is
+\[
+\frac{3}{2\mathbb E_\nu R}\mathbb E_{\nu^3}[\widehat R_1\widehat M_2+\widehat R_2\widehat M_1].
+\]
+Permutation/reflection commute with the same unnormalized triple-copy Haar integration by Fubini; normalized multiplication retains the paired residual. Scalar zero, exponent-zero character (unity) and observed zero are distinct. The selected reference triple \((0,\zeta,\zeta^2)\) has Fourier coefficients \((-1/3,2/3,-1/3)\); centering removes its trivial grade but not its two nontrivial grades. No physical gauge C3, Riemann zeta or arbitrary physical time-transition identification is inferred.
+
+In the literal two-pivot strip of the preceding calculation, the fixed-pivot Gaussian limit has \(y\sim N(0,I/6)\); the integrated first pivot tilts its weight by \(\exp(|\xi+y|^2/12)\) up to a common determinant. This yields the actual Schur precision \(35I/6\), mean \(\xi/35\) and limiting normalization residual \(-|\xi|^2/210\), giving the \(69/70\) ratio. The paired-phase correction is not an independent contraction factor. This is exact finite normalization transport and a scoped conditional weak-coupling calculation; the full signed physical paired response still requires P.408's common positive exponent. No new terminal criterion.
+
+Local executed Python/SymPy: 9 symbolic C3 identities, 4374 rational normalization checks, 3 Gaussian Schur checks, matched script blob b0ff26e731ae46ae110ac6c6433225d8943f255d, commit 8ea171b3717a4de2b37a22392ac75f10354a8ba3. No continuous numerical Wilson integral, Agda/Lean or independent analytical acceptance. Both Clay flags false.
