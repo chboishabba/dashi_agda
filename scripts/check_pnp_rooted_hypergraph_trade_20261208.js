@@ -170,8 +170,59 @@ function coverObstruction(n,H,scopes,fixed,B,stats,opts){
  B.pay(w*(n+m+1));let A=0n,R=(1n<<BigInt(m))-1n;
  for(let j=0;j<m;j++)for(let v of C[j]){B.pay(w);if(fixed[v]>=0)throw Error("cover fixed");vr[v]|=rb[j];rv[j]|=vb[v];A|=vb[v]}
  for(let v=1;v<=n;v++)for(let t=vr[v];t;){B.pay(w);let l=t&-t;t^=l;conf[v]|=rv[rId.get(l)]}
+ let part=null,coords=Array(n+1);
+ if(opts.coverHall&&m%3===0){
+  let h=m/3,ok=true;
+  for(let v=1;v<=n;v++){if(!(A&vb[v]))continue;let t=vr[v],c=[-1,-1,-1];while(t){B.pay(w);let l=t&-t;t^=l;let j=rId.get(l),p=Math.floor(j/h);if(c[p]>=0)ok=false;c[p]=j}if(c.some(j=>j<0))ok=false;coords[v]=c}
+  if(ok)part=h;
+ }
+ // Exact projected Hall certificate: each selected triple covers one
+ // row of each part. An active left subset cannot exceed its available
+ // right neighbours. The certificate is reusable on ANY residual cut.
+ let hallCores=[],hallSeen=new Set();
+ function projected(r,a,p,q){
+  let h=part,L=[],R=[],E=new Map(),byV=new Map();
+  for(let i=0;i<h;i++){B.pay(w);let u=p*h+i,v=q*h+i;if(r&rb[u]){L.push(u);E.set(u,[])}if(r&rb[v])R.push(v)}
+  if(L.length!==R.length)throw Error("balanced cover residual");
+  for(let t=a;t;){B.pay(w);let z=t&-t;t^=z;let v=vId.get(z),[u,j]=[coords[v][p],coords[v][q]];if(!E.has(u)||!(r&rb[j]))throw Error("active cover edge");E.get(u).push(j);byV.set(v,[u,j])}
+  let M=new Map(),seenL=new Set(),seenR=new Set();
+  function aug(u){B.pay();seenL.add(u);for(let v of E.get(u)){B.pay();if(seenR.has(v))continue;seenR.add(v);if(!M.has(v)||aug(M.get(v))){M.set(v,u);return true}}return false}
+  for(let u of L){seenL.clear();seenR.clear();if(!aug(u)){
+   if(seenL.size<=seenR.size)throw Error("Hall size");
+   // Independent replay against actual available triples.
+   let left=0n,right=0n,outside=0n;
+   for(let j of seenL){B.pay(w);left|=rb[j]}for(let j of seenR){B.pay(w);right|=rb[j]}
+   for(let t=A;t;){B.pay(w);let z=t&-t;t^=z;let v=vId.get(z);if((left&rb[coords[v][p]])&&!(right&rb[coords[v][q]]))outside|=z}
+   if((r&left)!==left||(a&outside)!==0n)throw Error("Hall replay");
+   let key=left.toString(16)+":"+outside.toString(16);
+   if(!hallSeen.has(key)){B.pay(w);if(hallCores.length===2048){hallSeen.delete(hallCores.shift().key);stats.coverHallEvictions++}hallCores.push({left,outside,key});hallSeen.add(key);stats.coverHallCores++}
+   return null
+  }}
+  // Alternating graph on left rows. A nonmatching edge u->v can
+  // participate in a perfect matching iff both ends are in one SCC.
+  const graph=new Map(),rev=new Map();for(let u of L){B.pay();graph.set(u,[]);rev.set(u,[])}
+  for(let [u,vs] of E)for(let v of vs){B.pay();let w=M.get(v);graph.get(u).push(w);rev.get(w).push(u)}
+  let order=[],seen=new Set();
+  function dfs(u){if(seen.has(u))return;seen.add(u);B.pay();for(let v of graph.get(u)){B.pay();dfs(v)}order.push(u)}
+  for(let u of L)dfs(u);
+  const comp=new Map();
+  function label(u,j){if(comp.has(u))return;comp.set(u,j);B.pay();for(let v of rev.get(u)){B.pay();label(v,j)}}
+  for(let i=order.length-1;i>=0;i--)label(order[i],i);
+  let out=a;
+  for(let [v,[u,j]] of byV){B.pay(w);if(comp.get(u)!==comp.get(M.get(j))){out&=~vb[v];stats.coverHallDrops++}}
+  return out
+ }
+ function hallFilter(r,a){
+  if(part===null)return a;
+  stats.coverHallTests++;
+  // Reusable raw subset certificates, not whole residual equality.
+  // Limit the lookup to recent records, charging every examined core.
+  for(let j=hallCores.length-1;j>=Math.max(0,hallCores.length-32);j--){let c=hallCores[j];B.pay(w);if((r&c.left)===c.left&&!(a&c.outside)){stats.coverHallHits++;return null}}
+  for(let p=0;p<2;p++)for(let q=p+1;q<3;q++){a=projected(r,a,p,q);if(a===null)return null}
+  return a
+ }
  let memo=new Map(),byR=new Map(),limit=opts.coverMemo??2048;
- Object.assign(stats,{coverRows:m,coverNodes:0,coverBranches:0,coverDead:0,coverExactHits:0,coverSubsetHits:0,coverCachePeak:0,coverEvictions:0,coverDepth:0});
+ Object.assign(stats,{coverRows:m,coverNodes:0,coverBranches:0,coverDead:0,coverExactHits:0,coverSubsetHits:0,coverCachePeak:0,coverEvictions:0,coverDepth:0,...(opts.coverHall?{coverHallPartition:part,coverHallTests:0,coverHallCores:0,coverHallDrops:0,coverHallHits:0,coverHallEvictions:0}:{})});
  const mk=(r,a)=>{B.pay(w);return r.toString(16)+":"+a.toString(16)};
  function lookup(r,a){
   let p=memo.get(mk(r,a));if(p){stats.coverExactHits++;return p}
@@ -194,6 +245,9 @@ function coverObstruction(n,H,scopes,fixed,B,stats,opts){
    if(d<degree){best=c;degree=d;if(!d)break}
   }
   if(!degree){publish(r,a);return {count:0n,x:0n}}
+  // A forced row is cheaper than a matching test. Test at branching
+  // states only, then recompute the selected minimum row after drops.
+  if(opts.coverHall&&part!==null&&degree>1){let z=hallFilter(r,a);if(z===null){publish(r,a);return {count:0n,x:0n}}if(z!==a)return visit(r,z,depth)}
   let count=0n,x=0n;
   for(let c=best;c;){B.pay(w);let l=c&-c;c^=l;let v=vId.get(l);stats.coverBranches++;
    const z=visit(r&~vr[v],a&~conf[v],depth+1);
@@ -548,7 +602,7 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
    const lazy=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
    const pairs=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true});
    if(lazy.status==="WITNESS"&&pairs.status==="WITNESS")ck(lazy.stats.quotientLayers.at(-1).prefixes===pairs.stats.quotientLayers.at(-1).prefixes,"heldout exact count");
-   if(obstruction){let cover=run(a,{cover:true,coverMemo:2048});rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
+   if(obstruction){let cover=run(a,{cover:true,coverMemo:2048}),hall=run(a,{cover:true,coverMemo:2048,coverHall:true});rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
   }
  }
  let z=run(hub(4),{},0);ck(z.status==="UNKNOWN","zero cap");controls.push({kind:"budget",result:z});
