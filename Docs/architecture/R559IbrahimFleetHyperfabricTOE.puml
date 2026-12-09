@@ -6,6 +6,8 @@ skinparam componentStyle rectangle
 package "Canonical owners" {
   component "BalabanR559TOEMaxCutExact" as YM
   component "BalabanRGTOERegression" as Balaban
+  component "YMBalabanContinuumLimitReceipt" as Continuum
+  component "YMDepthAsContinuumLimitReceipt" as Depth
   component "BalabanClayGate4CurrentFrontierReceipt" as Gate4Current
   component "EqualCardinalityStructureBoundaryExact" as EqualCardinality
   component "BalabanIbrahimParetoSnowballTOEExact" as Ibrahim
@@ -25,6 +27,10 @@ YM --> Joint : exact receipt + RG non-promotion
 Balaban --> Joint : typed continuum no-promotion
 Gate4Current --> Joint : live frontier levels
 EqualCardinality --> Joint : equal count != canonical map
+Continuum --> Joint : typed continuum no-promotion
+Depth --> Joint : typed depth/continuum no-promotion
+Gate4Current --> Joint : live frontier levels
+EqualCardinality --> Joint : count equality != object identity
 Ibrahim --> Joint : Pareto / snowball boundaries
 Fleet --> Joint : 584 discharged / 44 contradiction / 58 target
 Fabric --> Joint : B^k + factorisation
@@ -45,6 +51,7 @@ External fleet counts remain planning receipts.
 Counts do not create proof authority.
 Only the reported 58 formal gaps are targeted.
 Historical Gate-4 count 58 is not this target.
+The historical Gate-4 count 58 is not this target.
 end note
 
 note right of Fabric

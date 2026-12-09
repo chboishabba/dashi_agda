@@ -74,6 +74,11 @@ import DASHI.Biology.EqualCardinalityStructureBoundaryExact as EqualCardinality
 import DASHI.Physics.YangMills.BalabanClayGate4CurrentFrontierReceipt as Gate4Current
 import DASHI.Physics.YangMills.CompactLieProofLevel as Proof
 import DASHI.Core.RelationalTrialecticDisambiguationExact as IdentityFirewall
+import DASHI.Biology.EqualCardinalityStructureBoundaryExact as EqualCardinality
+import DASHI.Physics.Closure.YMBalabanContinuumLimitReceipt as Continuum
+import DASHI.Physics.Closure.YMDepthAsContinuumLimitReceipt as Depth
+import DASHI.Physics.YangMills.BalabanClayGate4CurrentFrontierReceipt as Gate4Current
+import DASHI.Physics.YangMills.CompactLieProofLevel as Proof
 
 ------------------------------------------------------------------------
 -- Exact existing owners.
@@ -600,16 +605,23 @@ BalabanContinuumPromotion =
 DepthContinuumPromotion : Set
 DepthContinuumPromotion =
   Balaban.DepthContinuumLimitPromotion
+  Continuum.YMBalabanContinuumLimitPromotion
+
+DepthContinuumPromotion : Set
+DepthContinuumPromotion =
+  Depth.YMDepthContinuumLimitPromotion
 
 toeBalabanContinuumPromotionImpossible :
   BalabanContinuumPromotion → ⊥
 toeBalabanContinuumPromotionImpossible =
   Balaban.balabanContinuumLimitPromotionImpossible
+  Continuum.ymBalabanContinuumLimitPromotionImpossibleHere
 
 toeDepthContinuumPromotionImpossible :
   DepthContinuumPromotion → ⊥
 toeDepthContinuumPromotionImpossible =
   Balaban.depthContinuumLimitPromotionImpossible
+  Depth.ymDepthContinuumLimitPromotionImpossibleHere
 
 currentGate4FrontierLedgerLevel : Proof.ProofLevel
 currentGate4FrontierLedgerLevel =

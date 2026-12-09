@@ -2918,6 +2918,18 @@ toeBrainJPromotionBlocked = BrainFMRI.brainFMRIJPromotionBlocked
 -- Live Gate-4 frontier and Fleet target selection.
 -- Current Gate-4 frontier, Fleet target split, and manifest boundary.
 ------------------------------------------------------------------------
+-- Current Gate-4 frontier and typed continuum non-promotion.
+------------------------------------------------------------------------
+
+toeBalabanContinuumPromotionImpossible :
+  FleetHyperTOE.BalabanContinuumPromotion → ⊥
+toeBalabanContinuumPromotionImpossible =
+  FleetHyperTOE.toeBalabanContinuumPromotionImpossible
+
+toeDepthContinuumPromotionImpossible :
+  FleetHyperTOE.DepthContinuumPromotion → ⊥
+toeDepthContinuumPromotionImpossible =
+  FleetHyperTOE.toeDepthContinuumPromotionImpossible
 
 toeCurrentGate4FrontierLedgerLevel : ProofLevel
 toeCurrentGate4FrontierLedgerLevel =

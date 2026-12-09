@@ -2043,6 +2043,18 @@ unifiedMillenniumPvsNPNotDerivedFromNonDescentGrammar =
 ------------------------------------------------------------------------
 -- Live Gate-4 frontier and Fleet target selection.
 ------------------------------------------------------------------------
+-- Current Gate-4 frontier and typed continuum non-promotion.
+------------------------------------------------------------------------
+
+unifiedBalabanContinuumPromotionImpossible :
+  FleetHyperTOE.BalabanContinuumPromotion → ⊥
+unifiedBalabanContinuumPromotionImpossible =
+  FleetHyperTOE.toeBalabanContinuumPromotionImpossible
+
+unifiedDepthContinuumPromotionImpossible :
+  FleetHyperTOE.DepthContinuumPromotion → ⊥
+unifiedDepthContinuumPromotionImpossible =
+  FleetHyperTOE.toeDepthContinuumPromotionImpossible
 
 unifiedCurrentGate4FrontierLedgerLevel : ProofLevel
 unifiedCurrentGate4FrontierLedgerLevel =

@@ -221,6 +221,9 @@ unifierFleet58DoesNotIdentifyYMGate4 =
 
 ------------------------------------------------------------------------
 -- Live frontier, target split, and canonical continuum no-go validation.
+
+------------------------------------------------------------------------
+-- Current frontier and typed continuum no-go agreement.
 ------------------------------------------------------------------------
 
 toeCurrentGate4FrontierMatchesOwner :
@@ -257,11 +260,16 @@ rootBalabanContinuumNoGoReachable :
   Owner.BalabanContinuumPromotion → ⊥
 rootBalabanContinuumNoGoReachable =
   TOE.toeBalabanContinuumLimitPromotionImpossible
+toeBalabanContinuumNoGoReachable :
+  Owner.BalabanContinuumPromotion → ⊥
+toeBalabanContinuumNoGoReachable =
+  TOE.toeBalabanContinuumPromotionImpossible
 
 unifierBalabanContinuumNoGoReachable :
   Owner.BalabanContinuumPromotion → ⊥
 unifierBalabanContinuumNoGoReachable =
   Unifier.unifierBalabanContinuumLimitPromotionImpossible
+  Unifier.unifierBalabanContinuumPromotionImpossible
 
 unifiedBalabanContinuumNoGoReachable :
   Owner.BalabanContinuumPromotion → ⊥
@@ -272,14 +280,22 @@ rootDepthContinuumNoGoReachable :
   Owner.DepthContinuumPromotion → ⊥
 rootDepthContinuumNoGoReachable =
   TOE.toeDepthContinuumLimitPromotionImpossible
+  Unified.unifiedBalabanContinuumPromotionImpossible
+
+toeDepthContinuumNoGoReachable :
+  Owner.DepthContinuumPromotion → ⊥
+toeDepthContinuumNoGoReachable =
+  TOE.toeDepthContinuumPromotionImpossible
 
 unifierDepthContinuumNoGoReachable :
   Owner.DepthContinuumPromotion → ⊥
 unifierDepthContinuumNoGoReachable =
   Unifier.unifierDepthContinuumLimitPromotionImpossible
+  Unifier.unifierDepthContinuumPromotionImpossible
 
 unifiedDepthContinuumNoGoReachable :
   Owner.DepthContinuumPromotion → ⊥
 unifiedDepthContinuumNoGoReachable =
   Unified.unifiedDepthContinuumLimitPromotionImpossible
 
+  Unified.unifiedDepthContinuumPromotionImpossible
