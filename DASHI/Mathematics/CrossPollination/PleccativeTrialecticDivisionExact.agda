@@ -14,6 +14,7 @@ import DASHI.Biology.EisensteinNineRingInterferenceExact as E
 import DASHI.Mathematics.CrossPollination.DirectionalMultisignResidualExact as D
 import DASHI.Analysis.ThreeAdicGeometricSeries as S
 import DASHI.Core.Q as CQ
+import DASHI.Foundations.OperationalQ3GeometricSeries as O
 import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
 
 chart : E.Eisenstein → ℚ × ℚ
@@ -93,7 +94,8 @@ equalRolesClose p = trans (synthesisChart p p p)
   (cong₂ _,_ (selfDiff p) (selfDiff p))
 
 -- The arithmetic finite invariant belongs to the existing 3-adic prefix.
--- It does not instantiate the owner's abstract metric/convergence witness.
+-- This relates the recursive prefix to the already-owned operational closed
+-- form; it does not instantiate the abstract metric/convergence witness.
 prefixStep : ∀ (h t : ℚ) →
   E.qTwo * (h + t) + 1ℚ ≡ (E.qTwo * h + 1ℚ) + E.qTwo * t
 prefixStep = Q.solve-∀
@@ -107,3 +109,22 @@ prefixInvariant (suc n) =
   trans (prefixStep (S.partialSum3 n) (S.pow3 n))
     (trans (cong (λ w → w + E.qTwo * S.pow3 n) (prefixInvariant n))
       (prefixFinish (S.pow3 n)))
+
+powComm : ∀ (t : ℚ) → CQ.threeℚ * t ≡ t * O.threeQ
+powComm = Q.solve-∀
+
+powParity : ∀ n → S.pow3 n ≡ O.pow3Q n
+powParity zero = refl
+powParity (suc n) =
+  trans (cong (λ w → CQ.threeℚ * w) (powParity n))
+    (powComm (O.pow3Q n))
+
+recoverPrefix : ∀ (h : ℚ) →
+  (E.qTwo * h + 1ℚ + O.minusOneQ) * O.halfQ ≡ h
+recoverPrefix = Q.solve-∀
+
+prefixSameSource : ∀ n → S.partialSum3 n ≡ O.geometricPartial n
+prefixSameSource n =
+  trans (sym (recoverPrefix (S.partialSum3 n)))
+    (cong (λ w → (w + O.minusOneQ) * O.halfQ)
+      (trans (prefixInvariant n) (powParity n)))
