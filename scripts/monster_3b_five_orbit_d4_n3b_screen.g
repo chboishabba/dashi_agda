@@ -218,7 +218,7 @@ canonicalIsomorphismFound := false;
 ambientClassFusionUnique := false;
 actualFusionIsPossible := false;
 
-if G <> fail then
+if G <> fail and IsPermGroup(G) then
   P := SylowSubgroup(G,2);
   pElements := Elements(P);
   order4Elements := Filtered(pElements, x -> Order(x) = 4);
@@ -341,6 +341,11 @@ AppendTo(output,"  \"character_compatible_fusions\": ");
 PrintCompatibleRows(output,compatible);
 AppendTo(output,",\n");
 AppendTo(output,"  \"atlas_group_realized\": ",JsonBool(atlasGroupRealized),",\n");
+if G = fail then
+  AppendTo(output,"  \"stage\": \"atlas-group-realization-residual\",\n");
+else
+  AppendTo(output,"  \"stage\": \"permutation-subgroup-realization\",\n");
+fi;
 if selectedConstructionSource = fail then
   AppendTo(output,"  \"group_construction_source\": null,\n");
 else
