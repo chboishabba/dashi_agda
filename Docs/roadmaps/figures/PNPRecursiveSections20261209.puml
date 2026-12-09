@@ -1,0 +1,24 @@
+@startuml
+title Recursive original exact-cover sections (example)
+skinparam monochrome false
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+rectangle "Original connected source\nPer block: a+b=1, b+c=1, c+d=1, d+a=1, a+b+h=1" as Source
+rectangle "Boundary normal: subtract the two a+b rows\nh=0 (the common bridge is inactive)" as Seam
+rectangle "Retained parent chart\nSame intersection directions; new affine origin" as Chart
+rectangle "Block 1\nh=0: two alternating covers" as B1
+rectangle "Block 2\nh=0: two alternating covers" as B2
+rectangle "Block 3\nh=0: two alternating covers" as B3
+rectangle "Block 4\nh=0: two alternating covers" as B4
+rectangle "Exact joined count = 2 x 2 x 2 x 2 = 16\nRetain original witnesses; no joint enumeration" as Result
+Source --> Seam
+Seam --> Chart
+Chart --> B1
+Chart --> B2
+Chart --> B3
+Chart --> B4
+B1 --> Result
+B2 --> Result
+B3 --> Result
+B4 --> Result
+@enduml
