@@ -1,6 +1,5 @@
 """Exact normal-space component witness solver; bounded, never claims UNSAT externally."""
 from itertools import combinations
-from heapq import heappush,heappop
 from random import Random
 from collections import Counter
 
@@ -53,7 +52,7 @@ def restrict(n,rows,F,B):
         B.pay('restrict')
     return u,V,tuple(sorted(set(out)))
 
-def simplify_scan(F,B):
+def simplify(F,B):
     """Union of forbidden flats: subsumption and parallel siblings only."""
     S=set(F)
     while True:
@@ -68,41 +67,6 @@ def simplify_scan(F,B):
                 H=canon((u^a,v^b) if v!=C[i][1] else (u,v) for i,(u,v) in enumerate(A) if i!=j)
                 S.remove(A);S.remove(C);S.add(H);break
         else:return tuple(sorted(S))
-
-def simplify_indexed(F,B):
-    """Original greedy order, no repeated tests of unchanged pairs."""
-    S=set(F);pending=[]
-    if () in S:return ((),)
-    def offer(A,C):
-        if C<A:A,C=C,A
-        B.pay('coface')
-        P,Q=(C,A) if len(A)>len(C) else (A,C)
-        if canon(P+Q)==Q:
-            heappush(pending,(A,C,Q,None));return
-        if tuple(a for a,b in P)==tuple(a for a,b in Q):
-            j=next(i for i,(a,b) in enumerate(P) if b!=Q[i][1]);a,b=P[j]
-            H=canon((u^a,v^b) if v!=Q[i][1] else (u,v) for i,(u,v) in enumerate(P) if i!=j)
-            heappush(pending,(A,C,None,H))
-    for A,C in combinations(sorted(S),2):offer(A,C)
-    while pending:
-        B.pay('coface_queue');A,C,remove,H=heappop(pending)
-        if A not in S or C not in S:continue
-        if remove is not None:S.remove(remove);continue
-        S.remove(A);S.remove(C)
-        if H==():return ((),)
-        if H not in S:
-            for P in sorted(S):offer(P,H)
-            S.add(H)
-    return tuple(sorted(S))
-
-
-def simplify(F,B):
-    # Preserve cheap early exits on small/tight-budget inputs.
-    S=tuple(sorted(set(F)));m=len(S)
-    if m>32 and m*(m-1)//2<=B.left:
-        return simplify_indexed(S,B)
-    return simplify_scan(S,B)
-
 
 def split(n,F,B):
     """Independent normal basis; each forbidden flat connects its coordinate supports."""
@@ -143,132 +107,12 @@ def reopen(n,basis,y):
     R=canon((a,(y>>i)&1) for i,a in enumerate(basis));assert R is not None
     return chart(n,R)[0]
 
-def articulation(n,F,B):
-    """One balanced variable articulation in the actual normal/flat incidence graph."""
-    N=n+len(F);B.pay('separator_graph',1+N)
-    G=[[] for _ in range(N)]
-    for i,A in enumerate(F,n):
-        mask=0
-        for a,b in A:mask|=a;B.pay('separator_row')
-        for j in bits(mask):
-            B.pay('separator_edge');G[j].append(i);G[i].append(j)
-    if not n:return None
-    tin=[-1]*N;low=[0]*N;parent=[-1]*N;size=[0]*N
-    sep=[0]*N;largest=[0]*N;timer=1
-    tin[0]=low[0]=0;size[0]=1;stack=[(0,iter(G[0]))]
-    while stack:
-        u,it=stack[-1]
-        v=next(it,None);B.pay('separator_dfs')
-        if v is not None:
-            if v==parent[u]:continue
-            if tin[v]>=0:low[u]=min(low[u],tin[v]);continue
-            parent[v]=u;tin[v]=low[v]=timer;timer+=1
-            size[v]=int(v<n);stack.append((v,iter(G[v])))
-        else:
-            stack.pop();p=parent[u]
-            if p>=0:
-                size[p]+=size[u];low[p]=min(low[p],low[u])
-                if low[u]>=tin[p]:sep[p]+=size[u];largest[p]=max(largest[p],size[u])
-    assert timer==N
-    best=None
-    for j in range(n):
-        B.pay('separator_select')
-        worst=max(largest[j],n-1-sep[j])
-        if worst<n-1 and (best is None or (worst,j)<best):best=(worst,j)
-    return None if best is None else best[1]
-
-
-def pair_separator(n,F,B,limit=8):
-    """Bounded candidate pair acquisition; exact balanced cut check."""
-    if n<4:return None
-    N=n+len(F);B.pay('pair_graph',1+N)
-    G=[[] for _ in range(N)];neighbors=[0]*n
-    for i,A in enumerate(F,n):
-        mask=0
-        for a,b in A:mask|=a;B.pay('pair_row')
-        for j in bits(mask):
-            B.pay('pair_edge');G[j].append(i);G[i].append(j);neighbors[j]|=mask
-    B.pay('pair_order',n*max(1,n.bit_length()))
-    order=sorted(range(n),key=lambda j:(-neighbors[j].bit_count(),j))[:limit]
-    bound=1+2*N+sum(map(len,G))
-    for u,v in combinations(order,2):
-        if bound>B.left//2:return None
-        B.pay('pair_probe');seen={u,v};worst=0
-        for j in range(n):
-            B.pay('pair_start')
-            if j in seen:continue
-            seen.add(j);todo=[j];size=0
-            while todo:
-                w=todo.pop();B.pay('pair_visit');size+=int(w<n)
-                for t in G[w]:
-                    B.pay('pair_arc')
-                    if t not in seen:seen.add(t);todo.append(t)
-            worst=max(worst,size)
-        if 3*worst<=2*(n-2):return u,v
-    return None
-
-
-def solve(n,rows,F,B,preflight=True,separator=True,pair=True,guard=True):
+def solve(n,rows,F,B):
     """Exact answer internally if cap suffices, otherwise raises Exhausted. Cache only completed results."""
     B.pay('input',n+len(rows)+sum(len(G)+1 for G in F)+1)
     memo={}
     def go(n,F):
         B.pay('node',1+n+sum(len(G)+1 for G in F))
-        # Recover actual source geometry before acquiring unrelated cofaces.
-        if preflight and len(F)>32:
-            if () in F:return None
-            if satisfies(0,(),F):return 0
-            units=tuple((G[0][0],G[0][1]^1) for G in F if len(G)==1)
-            if units:
-                q=restrict(n,units,F,B)
-                if q is None:return None
-                u,V,H=q;y=go(len(V),H)
-                if y is None:return None
-                x=lift(u,V,y);assert satisfies(x,(),F)
-                return x
-            basis,parts=split(n,F,B)
-            if len(parts)>1 or len(basis)<n:
-                y=0
-                for I,H in parts:
-                    v=go(len(I),H)
-                    if v is None:return None
-                    y^=sum(((v>>j)&1)<<i for j,i in enumerate(I))
-                x=reopen(n,basis,y);assert satisfies(x,(),F)
-                B.pay('component_preflight')
-                return x
-            if separator:
-                I,H=parts[0]
-                j=articulation(len(I),H,B)
-                if j is not None:
-                    a=basis[I[j]]
-                    for b in (0,1):
-                        B.pay('separator_branch')
-                        u,V,G=restrict(n,((a,b),),F,B)
-                        y=go(len(V),G)
-                        if y is not None:
-                            x=lift(u,V,y);assert satisfies(x,(),F)
-                            return x
-                    return None
-                if pair:
-                    if guard:
-                        from check_pnp_guarded_binary_boundary import guarded_boundary_point
-                        cap=B.left//2;L=Budget(cap);x=None
-                        try:x=guarded_boundary_point(n,F,L)
-                        except Exhausted:pass
-                        B.pay('guarded_boundary_work',min(cap,cap-L.left))
-                        if x is not None:
-                            B.pay('guarded_boundary_exit');return x
-                    J=pair_separator(len(I),H,B)
-                    if J is not None:
-                        for t in range(4):
-                            B.pay('pair_branch')
-                            rows=tuple((basis[I[j]],(t>>i)&1) for i,j in enumerate(J))
-                            u,V,G=restrict(n,rows,F,B)
-                            y=go(len(V),G)
-                            if y is not None:
-                                x=lift(u,V,y);assert satisfies(x,(),F)
-                                return x
-                        return None
         F=simplify(F,B);key=(n,F)
         if key in memo:B.pay('cache_hit');return memo[key]
         if () in F:x=None
