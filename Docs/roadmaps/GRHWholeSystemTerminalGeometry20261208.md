@@ -1174,3 +1174,96 @@ checkers; local prior session files absent. Lean/Lake absent,
 no CI, no kernel acceptance, all new source candidates.
 No unconditional RH/GRH, original strict EP1 completion,
 native wide/V3, same-real CM or security claim.
+
+
+### 9 December — strict original EP1 and EP3 source-terminal composition
+
+Entry 29714e31, portfolio entry d2849587; latest concurrent
+portfolio 56f30c4d inspected, Paper9 and controlling ledger
+remain original owners. EP arXiv:2003.01925v4 original page 2
+text and rendered screenshot inspected, Theorem1 real x>=q>=3
+and original symmetric principal value; Theorem3 pp2–3.
+No change to EP authorship, Mathlib, PNT+, zeta23, Schoenfeld
+attribution. Prior stronger raw progression route retained.
+
+New GRHEPPublicEP1Exact.lean:
+* d4066e68 pairedLi, classicalLi_is_original_PV,
+  classicalLi_normalization. Pair both sides of t=1:
+  g(u)=1/log(1+u)+1/log(1-u), 0<u<1.
+  log tangents yield 0<=g<=2, bounded measurable integrand.
+  Exact reflected/translated integrals give original truncation
+  at 1±epsilon differs from paired full integral by <=2epsilon.
+  Thus literal original principal value, 0<=li(2)<=2,
+  normalized |(2/log2-li(2))/phi|<=1.45, no Euler constant,
+  Ei or arbitrary additive normalization input.
+* cfeb9eb7 actual logWeight k, logPrimitive k, invRoot_integral,
+  split_log_one/two/three. First segment [2,sqrt x] oriented
+  including 3<=x<4; reverse comparison when orientation reverses.
+  Second log u>=log x/2. Same previous inequalities exactly.
+* fe55ae11 actual_abel_residual_identity,
+  actual_abel_weighted_bound. Integrable actual floor theta
+  carrier via Mathlib integrableOn_mul_sum_Icc. Main integral
+  derivative of x/log x gives the original li normalization.
+  Actual residual endpoint+weighted integral+normalization.
+* d20a0c17 ep1_quarter_bounds, ep1_signed_scalar,
+  actual_real_ep1 and uniformR_lt_epR1, actual_real_ep3_original.
+  For L>0 use exp(z)>=e*z, e>=2.7 to get Y/L>=.67,
+  Y/L²>=.113, log L<=L/4+.4<=2.3Y/L+.6Y/L<=3Y/L.
+  Keep the old slightly wider C=5.314Q+125.7442 in final
+  scalar consumer, though prime-power payment already supplied
+  by raw slack. All coefficients as original EP1. Negative
+  signed remainder polynomial exactly
+  -71303Q²/62500-12035767Q/500000-61355943/200000 < -300.
+  Source retains existing signed_remainder <=-237.934 plus
+  strictly negative -2A sqrt2, so strict terminal inequality.
+  uniformR=4.179Q+108.563<original epR1 piecewise:
+  Q<13 below 400000, Q>=12 otherwise, exp12<400000<exp13
+  from e enclosure, no separate numerical grid.
+* 4ad0efde,83c93990 restrict actual progression zero-line
+  hypothesis to primitive d dividing actual q, not all d.
+  fd4f9ecc publicCountIntReal_literal on signed integer
+  representatives and strict actual_real_ep1_integer_residue.
+  bdff45b3 actual_integer_ep3_original produces exact original
+  epError, actual_prime_exists_of_ep_margin consumes original
+  least-prime receiver. No new arbitrary analytic estimate input.
+
+Terminal source candidates:
+ actual_real_ep1_integer_residue: original strict EP1,
+ x>=q>=3, literal public count and original symmetric PV li,
+ full original coefficients and -237.934.
+ actual_real_ep3_original: original strict EP3,
+ real x>=2, original piecewise epR1.
+ actual_integer_ep3_original: exact epError consumer.
+ Both condition on primitive GRH for d|q and PrincipalSource
+ (existing isolated conditional RH/Schoenfeld theorem).
+ This is source-terminal composition, NOT kernel acceptance
+ or unconditional GRH/RH. Remaining proof obligations may
+ emerge during actual elaboration; do not characterize all
+ imported hypotheses as paid until checking actual axiom graph.
+
+Tests ACTUALLY executed locally this turn (timeout90, no CI):
+ previous script check_grh_ep3_raw.py hash
+ 86aeb15c4cf928c4a4a9d4cddff4b5ec1844c32f matched and replayed:
+ 2247 raw/scaled cases,384 Abel,24 exact Taylor,11 LCM,
+ previous exact coefficient comparisons PASS.
+ new check_grh_ep1_terminal.py commit 0d8121b5,
+ local hash b5819e8eb899c3bc0fe35fdecd49550b754dfd70 matches
+ fetched committed blob. PASS 53 directed rational paired-log
+ checks (atanh with geometric error),7 exact coefficient
+ comparisons,3 piecewise R1 comparisons, exact signed
+ polynomial,48 PV truncations,192 split-integral comparisons
+ (15 x<4),1344 strict scalar numerical comparisons.
+ Numerical mpmath 45dps not formal or universal. No historical
+ checker execution beyond the two actual current local runs
+ claimed. Lean/Lake command -v unavailable. Source proof note
+ ceb5a9e9 updates prior GRHEPProgressionUniformLaurent20261207.
+
+P0 next: import graph/toolchain compatibility and actual local
+kernel elaboration/axiom audit on pinned Mathlib/PNT+/zeta23;
+compose isolated Schoenfeld RH donor across toolchain versions,
+repair actual failures, then verify original strict endpoints and
+native consumer. No new Perron, contour, odd-Laurent, sharp
+prime-power, partial summation or li architecture required
+by these statements. Preserve independent native wide/V3,
+CM and unconditional RH/GRH programmes as distinct. No CI,
+merge, or formal/production/security acceptance claimed.
