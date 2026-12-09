@@ -1,0 +1,2094 @@
+{
+  "schema": 1,
+  "sourceHead": "d7cd91dd585d122436e2d0d45e44cf197ff41ed4",
+  "campaign": "cutModularCampaign(K,true,'delta')",
+  "result": {
+    "cap": 80000000,
+    "controls": [
+      {
+        "name": "posting-generation",
+        "queries": 122,
+        "stale": 37,
+        "stats": {
+          "coreLookups": 1379,
+          "coreTests": 2802,
+          "coreInsertions": 32,
+          "coreSubsumed": 79,
+          "coreRetired": 26,
+          "maxCoreFrontier": 12,
+          "coreDeltaLookups": 105,
+          "coreDeltaFallbacks": 529,
+          "coreDeltaTests": 296
+        }
+      },
+      {
+        "name": "delta-0",
+        "count": 16,
+        "base": {
+          "status": "WITNESS",
+          "work": 98,
+          "count": "16",
+          "nodes": 1,
+          "branches": 0,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 104,
+          "count": "16",
+          "nodes": 1,
+          "branches": 0,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 0,
+          "scalarHits": 0,
+          "owned": 0
+        }
+      },
+      {
+        "name": "delta-1",
+        "count": 8,
+        "base": {
+          "status": "WITNESS",
+          "work": 327,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 346,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-2",
+        "count": 8,
+        "base": {
+          "status": "WITNESS",
+          "work": 327,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 346,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-3",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-4",
+        "count": 8,
+        "base": {
+          "status": "WITNESS",
+          "work": 327,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 346,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-5",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-6",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-7",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 815,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 844,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 3,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-8",
+        "count": 6,
+        "base": {
+          "status": "WITNESS",
+          "work": 524,
+          "count": "6",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 548,
+          "count": "6",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-9",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 693,
+          "count": "4",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 713,
+          "count": "4",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-10",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 693,
+          "count": "4",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 713,
+          "count": "4",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-11",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 953,
+          "count": "2",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 975,
+          "count": "2",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-12",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 693,
+          "count": "4",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 713,
+          "count": "4",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-13",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 953,
+          "count": "2",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 975,
+          "count": "2",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-14",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 953,
+          "count": "2",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 975,
+          "count": "2",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-15",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1150,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1173,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 3,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-16",
+        "count": 8,
+        "base": {
+          "status": "WITNESS",
+          "work": 327,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 346,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-17",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-18",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 614,
+          "count": "4",
+          "nodes": 7,
+          "branches": 6,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 657,
+          "count": "4",
+          "nodes": 7,
+          "branches": 6,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 8,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-19",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 783,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-20",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-21",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 789,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-22",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 783,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-23",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1011,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1041,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-24",
+        "count": 3,
+        "base": {
+          "status": "WITNESS",
+          "work": 747,
+          "count": "3",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 775,
+          "count": "3",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-25",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 924,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 939,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-26",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 942,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 955,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 0,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-27",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1185,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1201,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 1,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-28",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 924,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 939,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-29",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1164,
+          "count": "1",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1185,
+          "count": "1",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-30",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1185,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1205,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-31",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1348,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1370,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-32",
+        "count": 8,
+        "base": {
+          "status": "WITNESS",
+          "work": 327,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 346,
+          "count": "8",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 2,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 0,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-33",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 614,
+          "count": "4",
+          "nodes": 7,
+          "branches": 6,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 657,
+          "count": "4",
+          "nodes": 7,
+          "branches": 6,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 8,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-34",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-35",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 783,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-36",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-37",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 783,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-38",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 789,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-39",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1011,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1041,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-40",
+        "count": 3,
+        "base": {
+          "status": "WITNESS",
+          "work": 747,
+          "count": "3",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 775,
+          "count": "3",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 0,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-41",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 942,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 955,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 0,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-42",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 924,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 939,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-43",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1185,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1201,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 1,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-44",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 924,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 939,
+          "count": "2",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-45",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1185,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1201,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 1,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-46",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1164,
+          "count": "1",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1185,
+          "count": "1",
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-47",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1348,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1370,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-48",
+        "count": 4,
+        "base": {
+          "status": "WITNESS",
+          "work": 554,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 572,
+          "count": "4",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-49",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 783,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-50",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 783,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 798,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-51",
+        "count": 2,
+        "base": {
+          "status": "WITNESS",
+          "work": 996,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1009,
+          "count": "2",
+          "nodes": 5,
+          "branches": 4,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 2,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-52",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 815,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 844,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 3,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-53",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1011,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1041,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-54",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1011,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1041,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-55",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1215,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1241,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 6,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-56",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 991,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1012,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 1,
+          "owned": 1,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-57",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1191,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1209,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 1,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-58",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1191,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1209,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 2,
+          "owned": 1,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-59",
+        "count": 1,
+        "base": {
+          "status": "WITNESS",
+          "work": 1399,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 1412,
+          "count": "1",
+          "nodes": 4,
+          "branches": 3,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 1,
+          "delta": 2,
+          "fallback": 1,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-60",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1162,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1188,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 3,
+          "scalarHits": 3,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-61",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1356,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1380,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-62",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1356,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1380,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 4,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      },
+      {
+        "name": "delta-63",
+        "count": 0,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1554,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "cover obstruction exhausted",
+          "work": 1570,
+          "count": null,
+          "nodes": 3,
+          "branches": 2,
+          "coreHits": 0,
+          "backjumps": 0,
+          "scalarScores": 4,
+          "scalarHits": 6,
+          "owned": 0,
+          "delta": 1,
+          "fallback": 2,
+          "deltaTests": 0
+        }
+      }
+    ],
+    "rows": [
+      {
+        "k": 40,
+        "t": 0,
+        "n": 241,
+        "base": {
+          "status": "WITNESS",
+          "work": 17437653,
+          "count": null,
+          "nodes": 9305,
+          "branches": 9304,
+          "coreHits": 149,
+          "backjumps": 827
+        },
+        "owned": {
+          "status": "WITNESS",
+          "work": 15809609,
+          "count": null,
+          "nodes": 9305,
+          "branches": 9304,
+          "coreHits": 149,
+          "backjumps": 827,
+          "scalarScores": 26938,
+          "scalarHits": 5668,
+          "owned": 7121
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 11650827,
+          "count": null,
+          "nodes": 9305,
+          "branches": 9304,
+          "coreHits": 149,
+          "backjumps": 827,
+          "scalarScores": 26938,
+          "scalarHits": 5668,
+          "owned": 7121,
+          "delta": 8299,
+          "fallback": 1005,
+          "deltaTests": 117078
+        }
+      },
+      {
+        "k": 40,
+        "t": 1,
+        "n": 241,
+        "base": {
+          "status": "WITNESS",
+          "work": 2242382,
+          "count": null,
+          "nodes": 387,
+          "branches": 386,
+          "coreHits": 3,
+          "backjumps": 32
+        },
+        "owned": {
+          "status": "WITNESS",
+          "work": 2180107,
+          "count": null,
+          "nodes": 387,
+          "branches": 386,
+          "coreHits": 3,
+          "backjumps": 32,
+          "scalarScores": 1050,
+          "scalarHits": 154,
+          "owned": 294
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 2112100,
+          "count": null,
+          "nodes": 387,
+          "branches": 386,
+          "coreHits": 3,
+          "backjumps": 32,
+          "scalarScores": 1050,
+          "scalarHits": 154,
+          "owned": 294,
+          "delta": 347,
+          "fallback": 39,
+          "deltaTests": 221
+        }
+      },
+      {
+        "k": 48,
+        "t": 0,
+        "n": 289,
+        "base": {
+          "status": "WITNESS",
+          "work": 58526070,
+          "count": null,
+          "nodes": 22009,
+          "branches": 22008,
+          "coreHits": 448,
+          "backjumps": 2286
+        },
+        "owned": {
+          "status": "WITNESS",
+          "work": 54004235,
+          "count": null,
+          "nodes": 22009,
+          "branches": 22008,
+          "coreHits": 448,
+          "backjumps": 2286,
+          "scalarScores": 68643,
+          "scalarHits": 11244,
+          "owned": 17071
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 33016314,
+          "count": null,
+          "nodes": 22009,
+          "branches": 22008,
+          "coreHits": 448,
+          "backjumps": 2286,
+          "scalarScores": 68643,
+          "scalarHits": 11244,
+          "owned": 17071,
+          "delta": 19928,
+          "fallback": 2080,
+          "deltaTests": 566168
+        }
+      },
+      {
+        "k": 48,
+        "t": 1,
+        "n": 289,
+        "base": {
+          "status": "WITNESS",
+          "work": 53930204,
+          "count": null,
+          "nodes": 21495,
+          "branches": 21494,
+          "coreHits": 561,
+          "backjumps": 2288
+        },
+        "owned": {
+          "status": "WITNESS",
+          "work": 49389468,
+          "count": null,
+          "nodes": 21495,
+          "branches": 21494,
+          "coreHits": 561,
+          "backjumps": 2288,
+          "scalarScores": 66612,
+          "scalarHits": 10636,
+          "owned": 16743
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 31332393,
+          "count": null,
+          "nodes": 21495,
+          "branches": 21494,
+          "coreHits": 561,
+          "backjumps": 2288,
+          "scalarScores": 66612,
+          "scalarHits": 10636,
+          "owned": 16743,
+          "delta": 19446,
+          "fallback": 2048,
+          "deltaTests": 458519
+        }
+      },
+      {
+        "k": 64,
+        "t": 0,
+        "n": 385,
+        "base": {
+          "status": "UNKNOWN",
+          "reason": "budget or stack",
+          "work": 79999994,
+          "count": null,
+          "nodes": 23537,
+          "branches": 23537,
+          "coreHits": 516,
+          "backjumps": 3118
+        },
+        "owned": {
+          "status": "UNKNOWN",
+          "reason": "budget or stack",
+          "work": 79999989,
+          "count": null,
+          "nodes": 25414,
+          "branches": 25413,
+          "coreHits": 554,
+          "backjumps": 3422,
+          "scalarScores": 92993,
+          "scalarHits": 16163,
+          "owned": 20645
+        },
+        "opt": {
+          "status": "UNKNOWN",
+          "reason": "budget or stack",
+          "work": 79999985,
+          "count": null,
+          "nodes": 43649,
+          "branches": 43648,
+          "coreHits": 838,
+          "backjumps": 5874,
+          "scalarScores": 155574,
+          "scalarHits": 27544,
+          "owned": 35768,
+          "delta": 41346,
+          "fallback": 2303,
+          "deltaTests": 1236458
+        }
+      },
+      {
+        "k": 64,
+        "t": 1,
+        "n": 385,
+        "base": {
+          "status": "WITNESS",
+          "work": 8929900,
+          "count": null,
+          "nodes": 2172,
+          "branches": 2171,
+          "coreHits": 25,
+          "backjumps": 311
+        },
+        "owned": {
+          "status": "WITNESS",
+          "work": 8280295,
+          "count": null,
+          "nodes": 2172,
+          "branches": 2171,
+          "coreHits": 25,
+          "backjumps": 311,
+          "scalarScores": 7471,
+          "scalarHits": 1211,
+          "owned": 1815
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 7250041,
+          "count": null,
+          "nodes": 2172,
+          "branches": 2171,
+          "coreHits": 25,
+          "backjumps": 311,
+          "scalarScores": 7471,
+          "scalarHits": 1211,
+          "owned": 1815,
+          "delta": 2011,
+          "fallback": 160,
+          "deltaTests": 3994
+        }
+      }
+    ]
+  }
+}
