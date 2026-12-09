@@ -1643,7 +1643,7 @@ module AffineBoundary {n : Nat}
       transport : ∀ {a b} → a ≡ b → L.Member W a → L.Member W b
       transport refl h = h
 
-  shiftPair : ∀ (a b d : V n) →
+  shiftPair : ∀ {m : Nat} (a b d : V m) →
     addV (addV a d) (minusV b d) ≡ addV a b
   shiftPair [] [] [] = refl
   shiftPair (a ∷ as) (b ∷ bs) (d ∷ ds) =
