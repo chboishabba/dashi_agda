@@ -5,7 +5,8 @@ module DASHI.Mathematics.CrossPollination.PleccativeInvariantCharacterTransportE
 -- contragredient Fourier phase as different consumers of one receipt.
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
-open import Data.Integer using (ℤ; _+_; _*_; _-_)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Data.Integer using (ℤ; +_; _+_; _*_; _-_)
 open import Data.Product using (Σ; _,_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym)
 import DASHI.Cognition.Teleodynamics.T5E8DirectionalLatticeExact as E
@@ -15,6 +16,7 @@ import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact as C
 import DASHI.Cognition.Teleodynamics.T5E8RamifiedCharacterExact as F
 import DASHI.Mathematics.CrossPollination.PleccativeE8NormalizerWordExact as A
 import DASHI.Mathematics.CrossPollination.PleccativeFourBlockReceiverExact as R
+import DASHI.Mathematics.CrossPollination.PleccativeRamifiedDivisionExact as D
 
 metricBoth : ∀ a x y → C.metric (N.act a x) (N.act a y) ≡ C.metric x y
 metricBoth a x y =
@@ -107,3 +109,64 @@ endpointPhaseFactors m d p s t c eq =
 
 -- Selected traceVector remains in R.  Equality of endpoint phases
 -- does not assert equality of an ordered central interaction or path.
+
+
+-- Actual ordered pair-area of the same operand directional path.
+-- No endpoint-only reduction, and no arbitrary division of omega by 3.
+offset : H.Lattice → D.Direction → H.Lattice
+offset v D.expand = v
+offset v D.divide = E.phaseZ v
+offset v D.divideAgain = E.phaseZ (E.phaseZ v)
+
+offsetCovariance : ∀ a v d →
+  N.act a (offset v d) ≡ offset (N.act a v) (A.transportDirection a d)
+offsetCovariance a v D.expand = refl
+offsetCovariance N.centralA v D.divide = A.phaseCovariance N.centralA v
+offsetCovariance N.centralA v D.divideAgain = A.phaseSecond N.centralA v
+offsetCovariance N.centralB v D.divide = A.phaseCovariance N.centralB v
+offsetCovariance N.centralB v D.divideAgain = A.phaseSecond N.centralB v
+offsetCovariance N.normalizer v D.divide = A.phaseCovariance N.normalizer v
+offsetCovariance N.normalizer v D.divideAgain = trans (A.phaseSecond N.normalizer v) (A.phaseFourth (N.act N.normalizer v))
+offsetCovariance N.inverseA v D.divide = A.phaseCovariance N.inverseA v
+offsetCovariance N.inverseA v D.divideAgain = A.phaseSecond N.inverseA v
+offsetCovariance N.inverseB v D.divide = A.phaseCovariance N.inverseB v
+offsetCovariance N.inverseB v D.divideAgain = A.phaseSecond N.inverseB v
+offsetCovariance N.inverseN v D.divide = A.phaseCovariance N.inverseN v
+offsetCovariance N.inverseN v D.divideAgain = trans (A.phaseSecond N.inverseN v) (A.phaseFourth (N.act N.inverseN v))
+
+pairArea : (H.Lattice → H.Lattice → ℤ) → H.Lattice → H.Lattice → List D.Direction → ℤ
+pairArea f v x [] = + 0
+pairArea f v x (d ∷ ds) = f x (offset v d) + pairArea f v x ds
+
+wordArea : (H.Lattice → H.Lattice → ℤ) → H.Lattice → List D.Direction → ℤ
+wordArea f v [] = + 0
+wordArea f v (d ∷ ds) = pairArea f v (offset v d) ds + wordArea f v ds
+
+pairAreaTransport : ∀ a v x w →
+  pairArea omega (N.act a v) (N.act a x) (A.transportWord a w) ≡
+  pairArea (orientedOmega a) v x w
+pairAreaTransport a v x [] = refl
+pairAreaTransport a v x (d ∷ ds) = cong₂ _+_
+  (trans (cong (omega (N.act a x)) (sym (offsetCovariance a v d)))
+    (omegaCovariance a x (offset v d)))
+  (pairAreaTransport a v x ds)
+
+wordAreaTransport : ∀ a v w →
+  wordArea omega (N.act a v) (A.transportWord a w) ≡
+  wordArea (orientedOmega a) v w
+wordAreaTransport a v [] = refl
+wordAreaTransport a v (d ∷ ds) = cong₂ _+_
+  (trans (cong (λ x → pairArea omega (N.act a v) x (A.transportWord a ds))
+    (sym (offsetCovariance a v d))) (pairAreaTransport a v (offset v d) ds))
+  (wordAreaTransport a v ds)
+
+sourceArea : ∀ {n} → R.Source n → ℤ
+sourceArea s = wordArea omega (R.displacement s) (R.word s)
+
+sourceAreaTransport : ∀ {n} a (s : R.Source n) tags →
+  sourceArea (A.transport a s tags) ≡ wordArea (orientedOmega a) (R.displacement s) (R.word s)
+sourceAreaTransport a s tags = wordAreaTransport a (R.displacement s) (R.word s)
+
+sourceAreaDepth : ∀ {n} m (s : R.Source n) →
+  sourceArea (R.atDepth m s) ≡ sourceArea s
+sourceAreaDepth m (R.source h v c tags w) = refl
