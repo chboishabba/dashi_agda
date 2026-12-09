@@ -403,6 +403,10 @@ balabanAntigravityTOEReceipt =
   BalabanAntiTOE.canonicalBalabanAntigravityTOEReceipt
 
 open MaxCut369 public
+import DASHI.Unified.YMBlockDMaxCutTOEExact as YMBlockD
+import DASHI.Unified.YMCMP119ResidualWeldTOEExact as YMResidualWeld
+import DASHI.Physics.Foundations.Round5CompleteBoundary as Round5
+import DASHI.Physics.Foundations.Round5FullBoundary as Round5Full
 canonicalUnifiedObjects : List Spine.UnifiedObjectInvariant
 canonicalUnifiedObjects =
   CarrierGrammar.carrierGrammarObject
@@ -469,11 +473,13 @@ navierStokesRemainsNonPromoting :
   Spine.objectExternalJPromotion Physics.navierStokesObject ≡ false
 navierStokesRemainsNonPromoting =
   refl
+  Physics.navierStokesJPromotionBlocked
 
 yangMillsRemainsNonPromoting :
   Spine.objectExternalJPromotion Physics.yangMillsObject ≡ false
 yangMillsRemainsNonPromoting =
   refl
+  Physics.yangMillsJPromotionBlocked
 
 brainFMRIFormalProjectionsRemainNonPromoting :
   ∀ kind →
@@ -1980,3 +1986,14 @@ unifiedAgdaFirstLegalRuntimeContract :
   AgdaFirstLegalRuntime.AgdaFirstLegalRuntimeContract
 unifiedAgdaFirstLegalRuntimeContract =
   AgdaFirstLegalRuntime.canonicalAgdaFirstLegalRuntimeContract
+-- Full Round-Five owner.
+-- Keep the complete-boundary field above for compatibility.
+------------------------------------------------------------------------
+
+round5FullFoundationsBoundary : Round5Full.Round5FullBoundary
+round5FullFoundationsBoundary =
+  Round5Full.canonicalRound5FullBoundary
+
+round5FullPolicy : String
+round5FullPolicy =
+  "Every unified facade object exposes observation, projection, carrier/role vector, residual, proof posture, invariant strength, and the required formal parent projection bundle. Literal authority is lane-specific. Formal projections remain non-promoting. Round Five keeps constants, dimension, atomic and nuclear structure, causal cosmological observation, and GR-QFT emergence boundaries fail closed."

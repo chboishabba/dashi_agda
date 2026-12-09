@@ -51,6 +51,8 @@ open YMTOE public using
   ; uniformRemainderBelowEveryCompactSimpleCoefficient
   )
 import DASHI.Unified.AntigravityTOENonPromotionBridgeExact as AntigravityTOE
+import DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact as YMTOE
+open import DASHI.Physics.YangMills.CompactLieProofLevel
 
 navierStokesObject : Spine.UnifiedObjectInvariant
 navierStokesObject =
@@ -122,6 +124,11 @@ yangMillsTOECriticalFamilyCountIsSeven =
 
 yangMillsTOEIrreducibleFamilyCountIsFourteen :
   YMTOE.toeIrreducibleSourceFamilyCount ≡ 14
+
+yangMillsTOECriticalFamilyCountIsSeven =
+  YMTOE.toeCriticalFamilyCountIsSeven
+
+
 yangMillsTOEIrreducibleFamilyCountIsFourteen =
   YMTOE.toeIrreducibleSourceFamilyCountIsFourteen
 
@@ -1092,3 +1099,26 @@ open BalabanRGTOE public using
   ; balabanPiPhiPsiRemainRolesNotOntology
   ; balabanTauZetaRemainDomainSpecific
   )
+------------------------------------------------------------------------
+-- Antigravity S4 / P3G normalized TOE surface.
+------------------------------------------------------------------------
+
+yangMillsTOEAntigravityS4CompilerLevel :
+  ProofLevel
+yangMillsTOEAntigravityS4CompilerLevel =
+  YMTOE.toeAntigravityS4PhysicalMinCutCompilerLevel
+
+yangMillsTOEAntigravityP3GCompilerLevel :
+  ProofLevel
+yangMillsTOEAntigravityP3GCompilerLevel =
+  YMTOE.toeAntigravityP3GPhysicalProducerCompilerLevel
+
+yangMillsTOEAntigravityInitialSharedCouplingLevel :
+  ProofLevel
+yangMillsTOEAntigravityInitialSharedCouplingLevel =
+  YMTOE.toeAntigravityP3GInitialSharedCouplingLevel
+
+yangMillsTOEAntigravityLocalRemainderLevel :
+  ProofLevel
+yangMillsTOEAntigravityLocalRemainderLevel =
+  YMTOE.toeAntigravityP3GLocalRemainderLevel
