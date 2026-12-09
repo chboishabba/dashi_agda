@@ -367,3 +367,67 @@ meetAtRevision : (physical : Revision → Nat)
   old ≡ current → Enclosed
 meetAtRevision physical a b av bv revisionEq =
   meetSame a b (trans av (trans (sameRevisionValue physical revisionEq) (sym bv)))
+
+
+-- Observer code admission specializes the existing Enclosed owner.
+-- The actual display transfer must be monotone on the declared scalar
+-- channel (or have its nonlinear threshold preimages separately bounded).
+module ColourCode where
+  import Data.Nat.Properties as N
+  import Relation.Binary.PropositionalEquality as E
+  import DASHI.Core.QueryIndexedProjectionAdequacyExact as Query
+  import DASHI.Visualisation.ColourProjectionDiagnosticsExact as Colour
+
+  sameCode : (q : Nat → Nat) →
+    (∀ {x y} → x ≤ y → q x ≤ q y) →
+    (a : Enclosed) → q (low a) ≡ q (high a) →
+    q (value a) ≡ q (low a)
+  sameCode q mono a ends =
+    N.≤-antisym
+      (E.subst (λ t → q (value a) ≤ t) (sym ends) (mono (upper a)))
+      (mono (lower a))
+
+  -- Synthetic four-bin observer. All quantities are explicit; this is
+  -- a finite metamer witness, not the measured CIE matching functions.
+  record FourBins : Set where
+    constructor bins
+    field a b c d : Nat
+  open FourBins
+
+  project : FourBins → Colour.RGB3
+  project (bins a b c d) = Colour.rgb3 (a + d) (b + d) (c + d)
+
+  firstBinFilter : FourBins → FourBins
+  firstBinFilter (bins a b c d) = bins a 0 0 0
+
+  spectrumA spectrumB : FourBins
+  spectrumA = bins 1 1 1 0
+  spectrumB = bins 0 0 0 1
+
+  data ColourQuery : Set where
+    direct filtered : ColourQuery
+
+  answer : ColourQuery → FourBins → Colour.RGB3
+  answer direct x = project x
+  answer filtered x = project (firstBinFilter x)
+
+  semantics : Query.QuerySemantics FourBins ColourQuery Colour.RGB3
+  semantics = Query.querySemantics answer
+
+  directAdequate : Query.AdequateFor project semantics direct
+  directAdequate = Query.factorsForQuery
+    {project = project} {semantics = semantics} {query = direct}
+    (λ rgb → rgb) (λ x → refl)
+
+  filteredDefect : Query.QueryAdequacyDefect project semantics filtered
+  filteredDefect = Query.queryAdequacyDefect
+    {project = project} {semantics = semantics} {query = filtered}
+    spectrumA spectrumB refl (λ ())
+
+  filteredNotAdequate : Query.AdequateFor project semantics filtered → ⊥
+  filteredNotAdequate = Query.queryAdequacyDefectBlocksFactorisation
+    {project = project} {semantics = semantics} {query = filtered} filteredDefect
+
+  -- Finite cardinal arithmetic, not a source-coding achievability result.
+  rgb8Codes : 256 * 256 * 256 ≡ 16777216
+  rgb8Codes = refl
