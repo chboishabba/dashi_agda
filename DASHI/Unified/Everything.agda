@@ -1542,6 +1542,27 @@ unifiedFleetPlanningTextDoesNotCreateFormalResidual =
 ------------------------------------------------------------------------
 -- Live Gate-4 frontier and Fleet target selection.
 ------------------------------------------------------------------------
+unifiedFleetGate4CountAgreement :
+  FleetHyperTOE.fleetFormalGaps
+  ≡ BalabanR559TOE.gate4UnresolvedCount
+      BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+unifiedFleetGate4CountAgreement =
+  FleetHyperTOE.fleetFormalGapCountEqualsGate4Count
+
+
+------------------------------------------------------------------------
+-- Typed Balaban continuum no-go and live Gate-4 frontier.
+------------------------------------------------------------------------
+
+unifiedBalabanContinuumPromotionImpossible :
+  FleetHyperTOE.BalabanContinuumPromotion → ⊥
+unifiedBalabanContinuumPromotionImpossible =
+  FleetHyperTOE.toeBalabanContinuumPromotionImpossible
+
+unifiedDepthContinuumPromotionImpossible :
+  FleetHyperTOE.DepthContinuumPromotion → ⊥
+unifiedDepthContinuumPromotionImpossible =
+  FleetHyperTOE.toeDepthContinuumPromotionImpossible
 
 unifiedCurrentGate4FrontierLedgerLevel : ProofLevel
 unifiedCurrentGate4FrontierLedgerLevel =

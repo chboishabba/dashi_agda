@@ -2688,6 +2688,7 @@ unifierBalabanScaleTransferNonPromotion =
 
 ------------------------------------------------------------------------
 -- R559 / Ibrahim / fleet-58 / generic-hyperfabric TOE convergence.
+-- Unifier is a facade. It does not own the theorem bodies.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.R559IbrahimFleetHyperfabricTOEExact as FleetHyperTOE
@@ -2914,6 +2915,21 @@ toeBrainJPromotionBlocked = BrainFMRI.brainFMRIJPromotionBlocked
 -- Current Gate-4 frontier, Fleet target split, and manifest boundary.
 ------------------------------------------------------------------------
 -- Current Gate-4 frontier and typed continuum non-promotion.
+unifierFleetGate4CountAgreement :
+  FleetHyperTOE.fleetFormalGaps
+  ≡ BalabanR559TOE.gate4UnresolvedCount
+      BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
+unifierFleetGate4CountAgreement =
+  FleetHyperTOE.fleetFormalGapCountEqualsGate4Count
+
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap :
+  FleetHyperTOE.fleetGate4CountEqualitySelectsCanonicalMap ≡ false
+unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap =
+  FleetHyperTOE.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+
+
+------------------------------------------------------------------------
+-- Typed Balaban continuum no-go and live Gate-4 frontier.
 ------------------------------------------------------------------------
 
 unifierBalabanContinuumPromotionImpossible :

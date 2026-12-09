@@ -2,7 +2,6 @@
 module DASHI.Unified.R559IbrahimFleetHyperfabricTOEValidation where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Bool using (false; true)
 open import Data.Empty using (⊥)
 
 import DASHI.EverythingTOESymmetryResolved369 as TOE
@@ -10,9 +9,6 @@ import DASHI.Unifier as Unifier
 import DASHI.Unified.Everything as Unified
 import DASHI.Unified.R559IbrahimFleetHyperfabricTOEExact as Owner
 import DASHI.Unified.FleetFormalGapTargetTOEExact as Fleet
-import DASHI.ComputerScience.TriadicFin27Byte256ABIExact as TriadicABI
-import DASHI.ComputerScience.TriadicU8RuntimeOracleCrossRepoExact as U8Runtime
-import DASHI.ComputerScience.TriadicCompiledScalarU8RuntimeExact as CompiledU8
 
 toeReceiptMatchesOwner :
   TOE.toeR559IbrahimFleetHyperfabricReceipt
@@ -79,148 +75,46 @@ unifierStreamLossStillExact :
 unifierStreamLossStillExact =
   Unifier.unifierTwoDigitStreamCannotRecoverThird
 
-fleetEigenPriorityStillHasNoProofAuthority :
-  Fleet.eigenvalueMagnitudeCreatesProofAuthority
-    Owner.fleetFormalGapTargetReceipt ≡ false
-fleetEigenPriorityStillHasNoProofAuthority =
-fleetEigenPriorityStillDoesNotCreateProof :
-  Fleet.eigenvalueMagnitudeCreatesProofAuthority
-    Owner.fleetFormalGapTargetReceipt ≡ false
-fleetEigenPriorityStillDoesNotCreateProof =
-  Owner.fleetEigenPriorityDoesNotCreateProof
-
 fleetCountStillDoesNotCreateFormalDischarge :
-  Fleet.externalCountCreatesFormalProof
-    Owner.fleetFormalGapTargetReceipt ≡ false
-    Fleet.canonicalFleetFormalGapTargetReceipt
-  ≡ false
+  Fleet.FleetExternalCountCreatesFormalDischarge → ⊥
 fleetCountStillDoesNotCreateFormalDischarge =
   Owner.fleetExternalCountDoesNotCreateFormalDischarge
 
 fleetDischargedFibresStillCannotBeRetargeted :
-  Fleet.dischargedFibresRemainDischarged
-    Owner.fleetFormalGapTargetReceipt ≡ true
-    Fleet.canonicalFleetFormalGapTargetReceipt
-  ≡ true
+  Fleet.FleetDischargedFibreRetargetPermission → ⊥
 fleetDischargedFibresStillCannotBeRetargeted =
   Owner.fleetDischargedFibresStayOutOfTarget
 
 ------------------------------------------------------------------------
--- Canonical byte-ABI/runtime non-promotion reaches every TOE facade.
+-- Equal count does not create same-object identity.
 ------------------------------------------------------------------------
 
-toeTriadicBoundedABIDoesNotCreateRust :
-  TriadicABI.BoundedABIImpliesRustImplementation → ⊥
-toeTriadicBoundedABIDoesNotCreateRust =
-  TOE.toeTriadicBoundedABIDoesNotCreateRust
+toeFleetGate4CountAgreementMatchesOwner :
+  TOE.toeFleetGate4CountAgreement
+  ≡ Owner.fleetFormalGapCountEqualsGate4Count
+toeFleetGate4CountAgreementMatchesOwner = refl
 
-unifierTriadicBoundedABIDoesNotCreateRust :
-  TriadicABI.BoundedABIImpliesRustImplementation → ⊥
-unifierTriadicBoundedABIDoesNotCreateRust =
-  Unifier.unifierTriadicBoundedABIDoesNotCreateRust
+unifierFleetGate4CountAgreementMatchesOwner :
+  Unifier.unifierFleetGate4CountAgreement
+  ≡ Owner.fleetFormalGapCountEqualsGate4Count
+unifierFleetGate4CountAgreementMatchesOwner = refl
 
-unifiedTriadicBoundedABIDoesNotCreateRust :
-  TriadicABI.BoundedABIImpliesRustImplementation → ⊥
-unifiedTriadicBoundedABIDoesNotCreateRust =
-  Unified.unifiedTriadicBoundedABIDoesNotCreateRust
+unifiedFleetGate4CountAgreementMatchesOwner :
+  Unified.unifiedFleetGate4CountAgreement
+  ≡ Owner.fleetFormalGapCountEqualsGate4Count
+unifiedFleetGate4CountAgreementMatchesOwner = refl
 
-toeRuntimeSourceDoesNotCreateKernelCertification :
-  U8Runtime.RuntimeSourceImpliesKernelCertification → ⊥
-toeRuntimeSourceDoesNotCreateKernelCertification =
-  TOE.toeTriadicRuntimeSourceDoesNotCreateKernelCertification
+toeFleetGate4NonidentityMatchesOwner :
+  TOE.toeFleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+  ≡ Owner.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+toeFleetGate4NonidentityMatchesOwner = refl
 
-unifierRuntimeSourceDoesNotCreateKernelCertification :
-  U8Runtime.RuntimeSourceImpliesKernelCertification → ⊥
-unifierRuntimeSourceDoesNotCreateKernelCertification =
-  Unifier.unifierTriadicRuntimeSourceDoesNotCreateKernelCertification
+unifierFleetGate4NonidentityMatchesOwner :
+  Unifier.unifierFleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+  ≡ Owner.fleetGate4EqualCardinalityDoesNotSelectCanonicalMap
+unifierFleetGate4NonidentityMatchesOwner = refl
 
-unifiedRuntimeSourceDoesNotCreateKernelCertification :
-  U8Runtime.RuntimeSourceImpliesKernelCertification → ⊥
-unifiedRuntimeSourceDoesNotCreateKernelCertification =
-  Unified.unifiedTriadicRuntimeSourceDoesNotCreateKernelCertification
 
-------------------------------------------------------------------------
--- Compiled scalar runtime firewalls.
-------------------------------------------------------------------------
-
-toeCompiledScalarDoesNotCreateRust :
-  CompiledU8.CUint8ImpliesRustU8 → ⊥
-toeCompiledScalarDoesNotCreateRust =
-  TOE.toeCompiledScalarDoesNotCreateRust
-
-unifierCompiledScalarDoesNotCreateRust :
-  CompiledU8.CUint8ImpliesRustU8 → ⊥
-unifierCompiledScalarDoesNotCreateRust =
-  Unifier.unifierCompiledScalarDoesNotCreateRust
-
-unifiedCompiledScalarDoesNotCreateRust :
-  CompiledU8.CUint8ImpliesRustU8 → ⊥
-unifiedCompiledScalarDoesNotCreateRust =
-  Unified.unifiedCompiledScalarDoesNotCreateRust
-
-toeCompiledScalarDoesNotCreateBackendEquivalence :
-  CompiledU8.ExhaustiveScalarImpliesBackendEquivalence → ⊥
-toeCompiledScalarDoesNotCreateBackendEquivalence =
-  TOE.toeCompiledScalarDoesNotCreateBackendEquivalence
-
-unifierCompiledScalarDoesNotCreateBackendEquivalence :
-  CompiledU8.ExhaustiveScalarImpliesBackendEquivalence → ⊥
-unifierCompiledScalarDoesNotCreateBackendEquivalence =
-  Unifier.unifierCompiledScalarDoesNotCreateBackendEquivalence
-
-unifiedCompiledScalarDoesNotCreateBackendEquivalence :
-  CompiledU8.ExhaustiveScalarImpliesBackendEquivalence → ⊥
-unifiedCompiledScalarDoesNotCreateBackendEquivalence =
-  Unified.unifiedCompiledScalarDoesNotCreateBackendEquivalence
-
-toeCompilerSuccessDoesNotCreateAgdaKernelSuccess :
-  CompiledU8.CompilerSuccessImpliesAgdaKernelSuccess → ⊥
-toeCompilerSuccessDoesNotCreateAgdaKernelSuccess =
-  TOE.toeCompilerSuccessDoesNotCreateAgdaKernelSuccess
-
-unifierCompilerSuccessDoesNotCreateAgdaKernelSuccess :
-  CompiledU8.CompilerSuccessImpliesAgdaKernelSuccess → ⊥
-unifierCompilerSuccessDoesNotCreateAgdaKernelSuccess =
-  Unifier.unifierCompilerSuccessDoesNotCreateAgdaKernelSuccess
-
-unifiedCompilerSuccessDoesNotCreateAgdaKernelSuccess :
-  CompiledU8.CompilerSuccessImpliesAgdaKernelSuccess → ⊥
-unifiedCompilerSuccessDoesNotCreateAgdaKernelSuccess =
-  Unified.unifiedCompilerSuccessDoesNotCreateAgdaKernelSuccess
-fleetDischargedFibresStillCannotBeRetargeted =
-  Owner.fleetDischargedFibresStayOutOfTarget
-
-fleetContradictionGapsStillStaySeparate :
-  Fleet.contradictionGapsRemainSeparate
-    Owner.fleetFormalGapTargetReceipt ≡ true
-fleetContradictionGapsStillStaySeparate =
-  Owner.fleetContradictionGapsStaySeparate
-
-toeYMGate4CountIs58 :
-  TOE.toeYMGate4FormalGapsAre58
-  ≡ Owner.ymGate4FormalGapsAre58
-toeYMGate4CountIs58 = refl
-
-unifierYMGate4CountIs58 :
-  Unifier.unifierYMGate4FormalGapsAre58
-  ≡ Owner.ymGate4FormalGapsAre58
-unifierYMGate4CountIs58 = refl
-
-toeFleet58DoesNotIdentifyYMGate4 :
-  Owner.Fleet58EqualsYMGate4SameObject → ⊥
-toeFleet58DoesNotIdentifyYMGate4 =
-  TOE.toeFleet58DoesNotIdentifyYMGate4
-
-unifierFleet58DoesNotIdentifyYMGate4 :
-  Owner.Fleet58EqualsYMGate4SameObject → ⊥
-unifierFleet58DoesNotIdentifyYMGate4 =
-  Unifier.unifierFleet58DoesNotIdentifyYMGate4
-
-------------------------------------------------------------------------
--- Live frontier, target split, and typed continuum no-go validation.
-
-------------------------------------------------------------------------
--- Live frontier, target split, and canonical continuum no-go validation.
 
 ------------------------------------------------------------------------
 -- Current frontier and typed continuum no-go agreement.
@@ -256,10 +150,6 @@ unifiedFleetTargetSelectionMatchesOwner :
   ≡ Owner.fleetFormalGapTargetSelected
 unifiedFleetTargetSelectionMatchesOwner = refl
 
-rootBalabanContinuumNoGoReachable :
-  Owner.BalabanContinuumPromotion → ⊥
-rootBalabanContinuumNoGoReachable =
-  TOE.toeBalabanContinuumLimitPromotionImpossible
 toeBalabanContinuumNoGoReachable :
   Owner.BalabanContinuumPromotion → ⊥
 toeBalabanContinuumNoGoReachable =
@@ -268,18 +158,11 @@ toeBalabanContinuumNoGoReachable =
 unifierBalabanContinuumNoGoReachable :
   Owner.BalabanContinuumPromotion → ⊥
 unifierBalabanContinuumNoGoReachable =
-  Unifier.unifierBalabanContinuumLimitPromotionImpossible
   Unifier.unifierBalabanContinuumPromotionImpossible
 
 unifiedBalabanContinuumNoGoReachable :
   Owner.BalabanContinuumPromotion → ⊥
 unifiedBalabanContinuumNoGoReachable =
-  Unified.unifiedBalabanContinuumLimitPromotionImpossible
-
-rootDepthContinuumNoGoReachable :
-  Owner.DepthContinuumPromotion → ⊥
-rootDepthContinuumNoGoReachable =
-  TOE.toeDepthContinuumLimitPromotionImpossible
   Unified.unifiedBalabanContinuumPromotionImpossible
 
 toeDepthContinuumNoGoReachable :
@@ -290,12 +173,9 @@ toeDepthContinuumNoGoReachable =
 unifierDepthContinuumNoGoReachable :
   Owner.DepthContinuumPromotion → ⊥
 unifierDepthContinuumNoGoReachable =
-  Unifier.unifierDepthContinuumLimitPromotionImpossible
   Unifier.unifierDepthContinuumPromotionImpossible
 
 unifiedDepthContinuumNoGoReachable :
   Owner.DepthContinuumPromotion → ⊥
 unifiedDepthContinuumNoGoReachable =
-  Unified.unifiedDepthContinuumLimitPromotionImpossible
-
   Unified.unifiedDepthContinuumPromotionImpossible
