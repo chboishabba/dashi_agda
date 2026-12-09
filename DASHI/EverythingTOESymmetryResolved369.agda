@@ -475,6 +475,7 @@ open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Bool using (Bool; false)
 open import Data.Empty using (⊥)
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
+open import Data.Nat.Base using (ℕ)
 
 open import Agda.Builtin.Equality using (_≡_)
 import DASHI.Mathematics.CrossPollination.MillenniumThreeLaneContinuationValidation as MillenniumThreeLane
@@ -1795,6 +1796,12 @@ toeBalabanR559CurrentGate4PostulateFreeSurfaceLevel =
   BalabanR559TOE.currentGate4PostulateFreeSurfaceLevel
     BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
 
+
+
+toeBalabanR559Gate4PaidReductionLedgerLevel : ProofLevel
+toeBalabanR559Gate4PaidReductionLedgerLevel =
+  BalabanR559TOE.gate4PaidReductionLevel
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
 
 toeBalabanScaleTransferNonPromotion :
   BalabanR559TOE.ScaleTransferPromotion → ⊥

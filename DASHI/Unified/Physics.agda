@@ -10,6 +10,8 @@ import DASHI.Governance.DomainPermeabilityAuthorityTransport as Domain
 open import Agda.Builtin.Bool using (false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
+open import Data.Nat.Base using (ℕ)
+open import Data.Empty using (⊥)
 open import Data.List.Base using (List; _∷_; [])
 import Data.Empty
 
@@ -493,6 +495,7 @@ yangMillsDepthContinuumLimitPromotionImpossible =
 yangMillsGoal1ParetoZKPFrame : YMMaxCut.Goal1ParetoTOEZKPFrame
 yangMillsGoal1ParetoZKPFrame = YMMaxCut.canonicalGoal1ParetoTOEZKPFrame
 
+
 ------------------------------------------------------------------------
 -- Joint Balaban RG + R559 same-owner max-cut physics facade.
 ------------------------------------------------------------------------
@@ -558,6 +561,12 @@ yangMillsBalabanR559CurrentGate4PostulateFreeSurfaceLevel =
   BalabanR559TOE.currentGate4PostulateFreeSurfaceLevel
     BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
 
+
+
+yangMillsBalabanR559Gate4PaidReductionLedgerLevel : ProofLevel
+yangMillsBalabanR559Gate4PaidReductionLedgerLevel =
+  BalabanR559TOE.gate4PaidReductionLevel
+    BalabanR559TOE.canonicalBalabanR559TOEMaxCutReceipt
 
 yangMillsBalabanScaleTransferNonPromotion :
   BalabanR559TOE.ScaleTransferPromotion → ⊥
