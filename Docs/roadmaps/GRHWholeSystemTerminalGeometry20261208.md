@@ -1328,3 +1328,91 @@ native interval scheduler rational enclosures to the accepted actual
 endpoint theorem, preserving actual candidate coverage and prime certificates.
 Do not treat an analytic lower count as a native prime certificate. Independent
 DASHI geometric proof and Hecke/automorphic GRH not prerequisites or claimed.
+
+
+### 9 December — reduce actual EP import cut and attach native arithmetic enclosures
+
+Entry db666e30. Existing compact Alpöge and Sutherland strict
+Schoenfeld sources remain the adopted unconditional route.
+Rechecked all three actual lake manifests at their pinned commits:
+compact blob 4fb97032cff9044f1ad40f17668f4fcb8ec6d2c7,
+Schoenfeld blob 27c0b8d4d9aa9ceef48e32f065a2849267b53678,
+PNT+ blob b30c751f1b3d4999f881bdbcc0ea8d0430a43a5e.
+All nine shared package names and revisions match, including Mathlib.
+Full PNT+ also has four extra packages (PrimeCert, leancert,
+checkdecls, LeanArchitect); actual selected import closure still
+needs materialization to determine if any is required. Inspected
+direct imports of EP/legacy sharp, actual Hadamard/digamma and
+Schoenfeld modules. No claim of full resolved compiler graph.
+
+6aaffce6/1fa3c523/4ac90279 extracted unchanged level-one character
+lemma, primitivePsi_conductor_one and PrincipalSource into
+GRHPrincipalCharacterExact.lean, same namespace
+Dashi.GRHAllCharacterSharpBudgetExact. Old smoothed sharp
+budget imports shared owner; actual EP uniform progression
+imports it directly. d7b2d7fd closed-height finite Abel receiver
+imports actual Zeta23.ThmE.SeamL directly instead of
+GRHSharpCutoffInfiniteExact. This removes two unnecessary
+legacy sharp-architecture edges; may expose implicit transitive
+imports during compilation. No duplicated principal theorem,
+no discarded older smoothing results.
+
+8308c2af/40f4e60c existing GRHEPIntervalAcquisitionExact:
+endpointUpper uses literal seven EP1 terms and signed -237.934,
+same fixed pi lower 3141592653589793/10^15 (Mathlib pi_gt_d20).
+root_caps from nonnegative upper root candidates and exact
+square/fourth-power comparisons. epError_le_endpointUpper
+monotone factors with lower phi/log denominators, upper
+log/log-log/root numerators. right_rectangle_lower and
+rectangleSum_lower integrate decreasing 1/log on a monotone
+partition, including equal consecutive endpoints; projected
+lower uses upper phi. No supplied integral bound required.
+logOdd_enclosure uses Mathlib's actual finite residual derivative
+hasDerivAt_half_log_one_add_div_one_sub_sub_sum_range:
+half-log residual derivative t^(2n)/(1-t²) on [0,z].
+Bound denominator by 1-z², integrate polynomial primitive;
+exact lower and upper
+  S_n(z)=2 sum_{j<n} z^(2j+1)/(2j+1),
+  S_n(z)<=log((1+z)/(1-z))<=S_n(z)+2z^(2n+1)/((2n+1)(1-z²)).
+dyadic_log_enclosure x=2^k*y, 1<=y<=2 uses z=(y-1)/(y+1)
+and same sum at 1/3 for log2. Matches native N=32 series before
+outward dyadic rounding. totient_exact_census and
+totient_coarse_caps match exact gcd enumeration and [2,q].
+These are source candidates; rational evaluation/rounding
+premises need proof-producing native-to-Lean instantiation.
+
+1405f12f/d63f7a6b unconditional_enclosed_interval_count consumes
+monotone partition, arithmetic log/root/phi enclosures at literal
+endpoints, and strict lower margin. No RH/GRH, supplied EP or
+supplied li/integral bound. k=0 branch matches native clamp
+when margin is negative; positive k uses k-1<=margin and
+existing actual integer lower-count receiver. bbcb0836/6b481ce6
+terminal audit expanded to 18 declarations (11 terminal and
+7 arithmetic leaves); all nine shared package revision equality
+checked by runner. No new CI, no change to native search truth
+semantics or security claims.
+
+Actually executed local timeout90:
+- Original checker d6bae9168960d69c798c018ce44b364465f21ec8
+  self-test replay PASS.
+- Updated checker c8478976c607ebde09b830642a696db53de96327
+  PASS parser, graph order, 18 synthetic standard-axiom receipts,
+  3 invalid receipt and 3 invalid graph refusals, shared-package
+  matching and mismatch refusal. Executed bytes match commit.
+- New check_grh_ep_interval_enclosures.py dae6d3a7,
+  hash 70404cc5a49ac9b9a94d31b49aa0494df367a7f0 matches
+  local executed bytes. PASS 44 exact odd-series nesting,
+  14 exact root checks,7 gcd totient census controls,
+  8 log,21 endpoint,112 right-rectangle numerical comparisons
+  (mpmath 100dps). Includes 4096-bit log and repeated partition
+  points. Total 206 controls, not a universal or kernel proof.
+  Does not assert every resulting lower-count is attained.
+
+Blocker: command -v lean/lake/elan absent; git ls-remote fails
+DNS in container. No local actual checkout/Lean build or fresh
+terminal replay performed. Need full real closure, API/tactic
+repairs, proof graph axiom audit, then concrete native receipt
+to arithmetic theorem instantiation (including dyadic rounding
+and partition evidence) and Rust consumer qualification.
+Do not request new independent RH proof, new interval architecture
+or confuse the numerical checker with proof acceptance.
