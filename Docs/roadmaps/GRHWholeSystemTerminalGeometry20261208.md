@@ -1623,3 +1623,26 @@ the previous four numeric weld results. No claim of native speed,
 Lean/Agda acceptance, or product Rust implementation. Native port
 must preserve private construction and externally checked query,
 not trust arbitrary cached summaries.
+
+
+### 9 December — executed local residual-fold replay
+
+Entry faaf8bf8. Reconstructed the complete committed scheduler and
+new regression source locally; git hash-object matches
+3772aca09b47ecf09deab3ccf078a3803a60abdf and
+2d0f185f6760483dc2cd891ba312ca9ff95eab23 respectively.
+Both ran with timeout90. New checker PASS all five parenthesizations
+of four leaves, no log/cap/rectangle/child replay during composition
+(mocked evaluators would raise), four incompatibility/unadmitted
+refusals, independent final replay, exact seam-margin identity and
+original 0+0 -> 55049 recovery. Original scheduler PASS 8 logs,
+18 endpoint comparisons, 5 schedules, 25 mutation refusals, 4
+domain refusals and 1 exhausted case. Independent rational diagnostic
+reproduced all four previous weld values. Static exact terminal
+audit name set matches all 23 #print axioms commands; no real axiom
+audit executed. Extended original Agda flux owner further with
+residualConsumerReflects (existing IndexedCommutingConsumer
+constructor) and transportResidualReadout (fresh consumer of updated
+residual, not copied historical zero). These Agda and Lean sources
+remain unelaborated; no native port/performance claim. Direct clone
+DNS and compiler availability still block local kernel/native work.

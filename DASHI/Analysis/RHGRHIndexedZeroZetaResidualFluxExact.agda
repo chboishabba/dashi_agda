@@ -50,6 +50,27 @@ composeResidualTransport :
 composeResidualTransport next1 next2 update1 update2
   (P.indexedZeroPhaseFrame k m s r z) = refl
 
+-- A fresh consumer may read the updated residual; it need not preserve
+-- the historical observedZero flag as its new answer. The same readout
+-- descends through the phase-reflection square, with no phase promotion.
+residualConsumerReflects :
+  ∀ {Index Sign Residual Answer : Set}
+  (read : Residual → Answer) →
+  P.IndexedCommutingConsumer
+    (λ (f : P.IndexedZeroPhaseFrame Index Sign Residual) →
+       read (Frame.residual f))
+residualConsumerReflects read = record
+  { reflectedConsumer = λ { (P.indexedZeroPhaseFrame k m s r z) → refl } }
+
+transportResidualReadout :
+  ∀ {Index Sign Residual Answer : Set}
+  (next : Index → Index) (update : Residual → Residual)
+  (read : Residual → Answer)
+  (f : P.IndexedZeroPhaseFrame Index Sign Residual) →
+  read (Frame.residual (transportResidual next update f))
+  ≡ read (update (Frame.residual f))
+transportResidualReadout next update read (P.indexedZeroPhaseFrame k m s r z) = refl
+
 -- The index and residual are Nat for this exact, subtraction-free
 -- accumulation model. Sign remains a separate, explicit field rather
 -- than being reconstructed from a net cancellation.
