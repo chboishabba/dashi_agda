@@ -1080,6 +1080,12 @@ toeFleetNumericABIReceipt =
 toeFleetResidualInvariantReceipt =
   FleetGapTOE.fleetResidualInvariantReceipt
 
+toeFleetPlanningBoundary =
+  FleetGapTOE.fleetPlanningBoundary
+
+toeFleetVectorCoordinateDoesNotCreateTruth =
+  FleetGapTOE.fleetVectorCoordinateDoesNotCreateTruth
+
 toeFleetPromotionObligationIndex =
   FleetGapTOE.fleetPromotionObligationIndex
 
@@ -2073,3 +2079,204 @@ toeSingleTrajectoryDoesNotCreateOptimalFeedPolicy :
   CrossDomainBoundary.SingleTrajectoryCreatesOptimalFeedPolicy → ⊥
 toeSingleTrajectoryDoesNotCreateOptimalFeedPolicy =
   CrossDomainBoundary.singleTrajectoryDoesNotCreateOptimalFeedPolicy
+
+------------------------------------------------------------------------
+-- Current-master governance x fleet x Balaban/R559 x Ibrahim max-cut.
+------------------------------------------------------------------------
+
+import DASHI.Unified.TOECurrentMaxCutGovernanceFleetExact as CurrentMaxCut
+import DASHI.Unified.TOECurrentMaxCutGovernanceFleetRegression
+
+toeCurrentMaxCutGovernanceFleetReceipt :
+  CurrentMaxCut.TOECurrentMaxCutGovernanceFleetReceipt
+toeCurrentMaxCutGovernanceFleetReceipt =
+  CurrentMaxCut.canonicalTOECurrentMaxCutGovernanceFleetReceipt
+
+toeCurrentFormalGapTarget : ℕ
+toeCurrentFormalGapTarget =
+  CurrentMaxCut.gate4FormalGapCount
+
+toeCurrentFormalGapTargetIs58 :
+  toeCurrentFormalGapTarget ≡ 58
+toeCurrentFormalGapTargetIs58 =
+  CurrentMaxCut.gate4FormalGapCountIs58
+
+toeCurrentFleetReportedFormalGapTarget : ℕ
+toeCurrentFleetReportedFormalGapTarget =
+  CurrentMaxCut.fleetReportedFormalGapCount
+
+toeCurrentFleetReportedFormalGapTargetIs58 :
+  toeCurrentFleetReportedFormalGapTarget ≡ 58
+toeCurrentFleetReportedFormalGapTargetIs58 =
+  CurrentMaxCut.fleetReportedFormalGapCountIs58
+
+
+toeCurrentFleetDischargedFibresExcluded :
+  CurrentMaxCut.dischargedFleetFibresExcluded ≡ true
+toeCurrentFleetDischargedFibresExcluded = refl
+
+toeCurrentFiniteRGStillDoesNotPromoteContinuum :
+  CurrentMaxCut.finiteRGCreatesContinuumPromotion ≡ false
+toeCurrentFiniteRGStillDoesNotPromoteContinuum =
+  CurrentMaxCut.finiteRGCreatesContinuumPromotionIsFalse
+
+toeCurrentCandidateLegalSourceStillDoesNotCreateAuthority :
+  CurrentMaxCut.candidateLegalSourceCreatesAuthority ≡ false
+toeCurrentCandidateLegalSourceStillDoesNotCreateAuthority =
+  CurrentMaxCut.candidateLegalSourceCreatesAuthorityIsFalse
+
+toeCurrentFormalGovernanceStillDoesNotCreatePoliticalLegitimacy :
+  CurrentMaxCut.formalGovernanceCreatesPoliticalLegitimacy ≡ false
+toeCurrentFormalGovernanceStillDoesNotCreatePoliticalLegitimacy =
+  CurrentMaxCut.formalGovernanceCreatesPoliticalLegitimacyIsFalse
+
+toeCurrentIbrahimSearchPriorityDoesNotCreateProof :
+  CurrentMaxCut.IbrahimSearchPriorityCreatesProof → ⊥
+toeCurrentIbrahimSearchPriorityDoesNotCreateProof =
+  CurrentMaxCut.ibrahimSearchPriorityCannotCreateProof
+
+
+------------------------------------------------------------------------
+-- Direct legal-governance semantic non-promotion at the TOE consumer.
+-- The theorem owner remains TOECurrentMaxCutGovernanceFleetExact.
+------------------------------------------------------------------------
+
+toeCurrentLegalAuthorityDoesNotEstablishApplicability :
+  CurrentMaxCut.legalAuthorityCreatesApplicability ≡ false
+toeCurrentLegalAuthorityDoesNotEstablishApplicability =
+  CurrentMaxCut.legalAuthorityCreatesApplicabilityIsFalse
+
+
+
+toeCurrentSemanticAdmissionCannotCreateLegalAuthority :
+  CurrentMaxCut.SemanticAdmissionIsLegalSourceAuthority → ⊥
+toeCurrentSemanticAdmissionCannotCreateLegalAuthority =
+  CurrentMaxCut.semanticAdmissionAuthorityNonPromotion
+
+toeCurrentDocumentRoleCannotCreateLegalAuthority :
+  CurrentMaxCut.DocumentRoleIsLegalSourceAuthority → ⊥
+toeCurrentDocumentRoleCannotCreateLegalAuthority =
+  CurrentMaxCut.documentRoleAuthorityNonPromotion
+
+------------------------------------------------------------------------
+-- Numeric equality is not same-object identification.
+-- Reuse current master's existing theorem owner without a new carrier.
+------------------------------------------------------------------------
+
+toeCurrentFleet58CannotPromoteToGate4SameObject :
+  CurrentMaxCut.Fleet58IsGate4SameObject → ⊥
+toeCurrentFleet58CannotPromoteToGate4SameObject =
+  CurrentMaxCut.fleet58DoesNotBecomeGate4SameObject
+
+------------------------------------------------------------------------
+-- Direct governed workflow and observer future-safety firewalls.
+------------------------------------------------------------------------
+
+toeCurrentTaskCompletionDoesNotCreateTruth :
+  CurrentMaxCut.TaskCompletionCreatesTruth → ⊥
+toeCurrentTaskCompletionDoesNotCreateTruth =
+  CurrentMaxCut.taskCompletionCannotCreateTruth
+
+toeCurrentAcceptedReviewDoesNotPayApplicability :
+  CurrentMaxCut.AcceptedStatusPaysApplicability → ⊥
+toeCurrentAcceptedReviewDoesNotPayApplicability =
+  CurrentMaxCut.acceptedReviewCannotPayApplicability
+
+toeCurrentCitationDoesNotRealiseLegalRule :
+  CurrentMaxCut.CitationAloneRealisesLegalRule → ⊥
+toeCurrentCitationDoesNotRealiseLegalRule =
+  CurrentMaxCut.citationCannotRealiseLegalRule
+
+toeCurrentStaticRefinementDoesNotCreateDynamicSafety :
+  CurrentMaxCut.StaticSeparationCreatesDynamicSafetyPermission → ⊥
+toeCurrentStaticRefinementDoesNotCreateDynamicSafety =
+  CurrentMaxCut.staticObserverSeparationStillDoesNotCreateDynamicSafety
+
+toeCurrentProvenanceDoesNotCreateTruth :
+  CurrentMaxCut.ProvenanceAxisCreatesTruthPermission → ⊥
+toeCurrentProvenanceDoesNotCreateTruth =
+  CurrentMaxCut.provenanceAxisStillDoesNotCreateTruth
+
+
+------------------------------------------------------------------------
+-- Context-indexed 369 sheet/cube/appraisal-fibre TOE handoff.
+------------------------------------------------------------------------
+
+toeCurrent369ContextualFibreWeldReceipt :
+  CurrentMaxCut.TOE369ContextualFibreWeldReceipt
+toeCurrent369ContextualFibreWeldReceipt =
+  CurrentMaxCut.canonicalTOE369ContextualFibreWeldReceipt
+
+toeCurrent369DecisionSheetStates : ℕ
+toeCurrent369DecisionSheetStates =
+  CurrentMaxCut.decisionSheetStateCount
+
+toeCurrent369DecisionSheetStatesIsNine :
+  toeCurrent369DecisionSheetStates ≡ 9
+toeCurrent369DecisionSheetStatesIsNine =
+  CurrentMaxCut.decisionSheetStateCountIsNine
+
+toeCurrent369InteractionCubeStates : ℕ
+toeCurrent369InteractionCubeStates =
+  CurrentMaxCut.interactionCubeStateCount
+
+toeCurrent369InteractionCubeStatesIsTwentySeven :
+  toeCurrent369InteractionCubeStates ≡ 27
+toeCurrent369InteractionCubeStatesIsTwentySeven =
+  CurrentMaxCut.interactionCubeStateCountIsTwentySeven
+
+toeCurrent369AppraisalFibreStates : ℕ
+toeCurrent369AppraisalFibreStates =
+  CurrentMaxCut.appraisalFibreStateCount
+
+toeCurrent369AppraisalFibreStatesIsSevenHundredTwentyNine :
+  toeCurrent369AppraisalFibreStates ≡ 729
+toeCurrent369AppraisalFibreStatesIsSevenHundredTwentyNine =
+  CurrentMaxCut.appraisalFibreStateCountIsSevenHundredTwentyNine
+
+toeCurrent369SynthesisDoesNotEraseComparator :
+  CurrentMaxCut.synthesisErasesComparator ≡ false
+toeCurrent369SynthesisDoesNotEraseComparator =
+  CurrentMaxCut.synthesisErasesComparatorIsFalse
+
+------------------------------------------------------------------------
+-- Current max-cut + generic hyperfabric convergence.
+-- The joint owner reuses the current governance/fleet/Balaban/Ibrahim receipt.
+------------------------------------------------------------------------
+
+import DASHI.Unified.TOECurrentMaxCutHyperfabricExact as CurrentHyper
+
+toeCurrentMaxCutHyperfabricReceipt :
+  CurrentHyper.TOECurrentMaxCutHyperfabricReceipt
+toeCurrentMaxCutHyperfabricReceipt =
+  CurrentHyper.canonicalTOECurrentMaxCutHyperfabricReceipt
+
+toeCurrentHyperformNineCount :
+  CurrentHyper.HyperformNineCountProof
+toeCurrentHyperformNineCount =
+  CurrentHyper.currentHyperformNineCount
+
+toeCurrentHyperformTwentySevenCount :
+  CurrentHyper.HyperformTwentySevenCountProof
+toeCurrentHyperformTwentySevenCount =
+  CurrentHyper.currentHyperformTwentySevenCount
+
+toeCurrentHyperformEightyOneCount :
+  CurrentHyper.HyperformEightyOneCountProof
+toeCurrentHyperformEightyOneCount =
+  CurrentHyper.currentHyperformEightyOneCount
+
+toeCurrentPadicPrefixCannotRecoverDiscardedDigit :
+  CurrentHyper.PadicPrefixRecovery → ⊥
+toeCurrentPadicPrefixCannotRecoverDiscardedDigit =
+  CurrentHyper.currentPadicPrefixCannotRecoverDiscardedDigit
+
+toeCurrentTwoDigitStreamCannotRecoverThird :
+  CurrentHyper.StreamThirdPrefixRecovery → ⊥
+toeCurrentTwoDigitStreamCannotRecoverThird =
+  CurrentHyper.currentTwoDigitStreamCannotRecoverThird
+
+toeCurrentFleet58DoesNotBecomeGate4SameObject :
+  CurrentHyper.Fleet58IsGate4SameObject → ⊥
+toeCurrentFleet58DoesNotBecomeGate4SameObject =
+  CurrentHyper.currentFleet58DoesNotBecomeGate4SameObject
