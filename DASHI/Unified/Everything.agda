@@ -499,6 +499,9 @@ import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.FleetFormalGapTOERegression
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.GovernanceMaxCutParetoSnowballTOEConvergenceExact as GovernanceMaxCut
+import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
+import DASHI.Unified.GovernedLegalWorkflowComplianceTOEExact
+import DASHI.Unified.GovernedLegalWorkflowComplianceTOEValidation
 import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled

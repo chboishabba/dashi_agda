@@ -987,6 +987,11 @@ jobs:
           dashi-agda-preflight --root . --agda-auto-refine=typecheck \
             --agda-extra-args='-i . -l standard-library' \
             DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEValidation.agda
           dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
             --agda-extra-args='-i . -l standard-library' \
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
@@ -1154,6 +1159,13 @@ jobs:
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Unified/GovernedFleetResidualTOEHandoffExact.agda
             DASHI/Unified/GovernedFleetResidualTOEHandoffValidation.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
+            DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEValidation.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Unifier.agda
             DASHI/Governance/PromotionSpineTests.agda
             DASHI/Interop/SensibLawSemanticPromotionPolicy.agda
@@ -1370,6 +1382,11 @@ jobs:
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Unified/FleetFormalGapTOEExact.agda
             DASHI/Unified/FleetFormalGapTOERegression.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowComplianceTOEValidation.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
             DASHI/Unified/Everything.agda
             DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
             DASHI/Unified/PNFSourceBoundaryTOEExact.agda
