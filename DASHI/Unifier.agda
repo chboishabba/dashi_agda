@@ -1,4 +1,5 @@
 module DASHI.Unifier where
+import DASHI.Foundations.BalancedTernaryPointedDepthRefinementExact
 import DASHI.Interop.ITIRMCPFullRegistryCoverageExact
 import DASHI.Interop.SLRFullWorkspaceCrateCoverageExact
 import DASHI.Interop.SLRPNFToAgdaPreflightProofJoinPipelineExact
