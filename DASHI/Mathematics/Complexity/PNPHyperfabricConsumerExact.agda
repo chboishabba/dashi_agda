@@ -328,12 +328,10 @@ module PostingClosure (Var : Set)
   (untouched : ∀ x v b w → (w ≡ v → ⊥) → write x v b w ≡ x w) where
 
   -- If a coordinate has no posting, it cannot affect this factor.
-  noPosting : ∀ x v b → (S v → ⊥) →
-    (∀ w → S w → (w ≡ v → ⊥)) →
-    F (write x v b) ≡ F x
-  noPosting x v b absent separate =
+  noPosting : ∀ x v b → (S v → ⊥) → F (write x v b) ≡ F x
+  noPosting x v b absent =
     depends (write x v b) x
-      (λ w sw → untouched x v b w (separate w sw))
+      (λ w sw → untouched x v b w (λ eq → absent (subst S eq sw)))
 
   -- Cofactor dependencies are contained in the original support.
   -- The caller supplies decidable coordinate equality for the split.
