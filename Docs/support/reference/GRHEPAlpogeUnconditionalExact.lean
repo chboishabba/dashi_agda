@@ -146,10 +146,12 @@ theorem unconditional_enclosed_interval_count {q a lo hi k : ℕ}
     (hL1 : Real.log (hi:ℝ)≤L1) (hV1 : Real.log L1≤V1)
     (hX1 : 0≤X1) (hY1 : 0≤Y1)
     (hX1sq : (hi:ℝ)≤X1^2) (hY1four : (hi:ℝ)≤Y1^4)
-    (hk : (k:ℝ)-1≤rectangleSum p logs n/phiU-
+    (hk : k=0 ∨ (k:ℝ)-1≤rectangleSum p logs n/phiU-
       endpointUpper phiL Q l0 L0 V0 X0 Y0-
       endpointUpper phiL Q l1 L1 V1 X1 Y1) :
     k≤publicCount q a hi-publicCount q a lo := by
+  rcases hk with rfl | hk
+  · exact Nat.zero_le _
   have h3 : (3:ℝ)≤lo := by exact_mod_cast hq.trans hlo
   have h0 : 3≤p 0 := by rwa [hp0]
   have horder : (lo:ℝ)≤hi := by exact_mod_cast hhi
