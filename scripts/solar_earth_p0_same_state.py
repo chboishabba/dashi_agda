@@ -1,0 +1,391 @@
+"""Same-object causal/spectral/entropy receiving terminal.
+Consumes the existing path_inertial owner, not separately fitted operators.
+All geometric, material, source, reservoir and cost data are supplied;
+numerical diagnostics are not physical certificates.
+"""
+import numpy as np
+from scipy.sparse import csr_matrix,diags,vstack,block_diag
+from scipy.sparse.linalg import splu
+from solar_earth_p0_path_inertial import advance
+from solar_earth_p0_entropy import energy, reverse_heat
+from solar_earth_p0_conservative_transport import kinetic
+from solar_earth_p0_global_receiving import herm
+from solar_earth_p0_whole_closure import norm
+
+
+def frozen_transfer(args, wave, omega, retain=None, potential=None):
+    """Same actual midpoint pencil, all incident columns.
+    Optional exact-in-algebra Schur reopening, including interior forcing.
+    Frozen inventory/coefficients; not linearization of nonlinear entropy.
+    """
+    if not np.isfinite(omega) or omega<=0:raise ValueError("positive frequency")
+    if wave is None:raise ValueError('explicit source and receiver ports')
+    z=advance(*args,wave=wave,potential=potential,frozen_only=True)
+    M,A=z["M"],z["A"];n=z["n"];N=M.shape[0]
+    P=vstack([z["source"],csr_matrix((N-n,z["source"].shape[1]))],format="csr")
+    D=block_diag([z["environment"],z["material_drag"],csr_matrix((N-n-z["material_drag"].shape[0],)*2)],format="csr")
+    R=block_diag([z["receiver"],csr_matrix((N-n,N-n))],format="csr")
+    scale=diags(1/np.sqrt(M.diagonal()))
+    Q=(scale@(1j*omega*M-A)@scale).tocsc()
+    F=2*(scale@P).toarray()
+    if retain is None:
+        X=splu(Q).solve(F)
+    else:
+        e=np.asarray(retain,int)
+        if e.ndim!=1 or not len(e) or len(np.unique(e))!=len(e) or np.any(e<0) or np.any(e>=N):
+            raise ValueError("retained support")
+        i=np.setdiff1d(np.arange(N),e)
+        if not len(i):X=splu(Q).solve(F)
+        else:
+            # Keep the same eliminated interior source and field; do not
+            # discard its receiving work or assume it has zero source.
+            Aee=Q[e,:][:,e].toarray();Aei=Q[e,:][:,i];Aie=Q[i,:][:,e].toarray()
+            fac=splu(Q[i,:][:,i].tocsc());V=fac.solve(Aie);W=fac.solve(F[i])
+            Xe=np.linalg.solve(Aee-Aei@V,F[e]-Aei@W)
+            X=np.zeros_like(F);X[e]=Xe;X[i]=W-V@Xe
+    residual=norm(Q@X-F)/max(norm(F),1e-300)
+    X=scale@X;S=np.eye(P.shape[1])-P.T@X
+    G=herm(X.conj().T@(D@X));L=herm(X.conj().T@(R@X))
+    ledger=norm(np.eye(len(S))-S.conj().T@S-G-L)
+    if max(residual,ledger)>1e-7:raise ValueError("unresolved pencil or work partition")
+    return dict(X=X,scattering=S,voltage_scattering=-S,environment=G,receiver=L,
+                residual=residual,ledger=ledger,physical_admission=False,
+                outward_enclosure=False,entropy_linearization=False)
+
+
+
+def frozen_inventory_leverage(args,wave,omega,source_columns,directions):
+    """Actual inventory pullback of the frozen inertial source response.
+
+    M,A are affine in inventory on this fixed geometry/collision chart;
+    B(N), Mv(N), Hv(N), Jv(N) are built by advance, not free tensors.
+    Common external incident and receiver factors remain fixed.
+    Directions conserve each species total, not a claim of dynamic
+    reachability or Gauss-compatible endpoint. No entropy linearization.
+    """
+    N=np.asarray(args[6],float);directions=np.asarray(directions,float)
+    a=np.asarray(source_columns,complex)
+    if not np.isfinite(omega) or omega<=0 or directions.ndim!=3 or directions.shape[1:]!=N.shape or not len(directions) or not np.isfinite(directions).all() or not np.isfinite(a).all() or a.ndim!=2:
+        raise ValueError("inventory direction support")
+    z=advance(*args,wave=wave,frozen_only=True)
+    M,A=z["M"],z["A"];n=z["n"];d=M.shape[0]
+    P=vstack([z["source"],csr_matrix((d-n,z["source"].shape[1]))],format="csr")
+    R=block_diag([z["receiver"],csr_matrix((d-n,d-n))],format="csr")
+    if a.shape[0]!=P.shape[1] or not a.shape[1]:raise ValueError("common source columns")
+    scale=diags(1/np.sqrt(M.diagonal()))
+    Q=(scale@(1j*omega*M-A)@scale).tocsc()
+    fac=splu(Q);F=2*(scale@P)@a
+    X=fac.solve(F);x=scale@X;b=a-P.T@x
+    zu=fac.solve(scale@(R@x),trans="H")
+    zn=fac.solve(scale@(P@b),trans="H")
+    eta=float(wave["eta"]);rows=[]
+    for dn in directions:
+        if np.max(abs(dn.sum(axis=0)))>1e-12*max(1.,np.sum(abs(dn))):
+            raise ValueError("species total not conserved")
+        nz=abs(dn)>0
+        if not np.any(nz):
+            rows.append(dict(natural=0.,useful=0.,receiver=0.,affine_error=0.));continue
+        h=min(1.,float(np.min(N[nz]/abs(dn[nz])))/4)
+        if h<=0:raise ValueError("positive inventory support")
+        arms=[]
+        for sign in (-1,1):
+            t=list(args);t[6]=N+sign*h*dn
+            arms.append(advance(*t,wave=wave,frozen_only=True))
+        lo,hi=arms
+        dM=(hi["M"]-lo["M"])/(2*h);dA=(hi["A"]-lo["A"])/(2*h)
+        def snorm(x):return float(np.linalg.norm(x.data))
+        err=max(snorm(hi["M"]+lo["M"]-2*M)/max(snorm(M),1e-300),
+                snorm(hi["A"]+lo["A"]-2*A)/max(snorm(A),1e-300))
+        if err>1e-10:raise ValueError("nonaffine inventory pencil")
+        rhs=scale@((dA-1j*omega*dM)@x)
+        recv=float(2*np.vdot(zu,rhs).real)
+        natural=float(2*np.vdot(zn,rhs).real)
+        rows.append(dict(natural=natural,receiver=recv,useful=eta*recv,
+                         affine_error=err,inventory_step=h))
+    return dict(rows=rows,base_natural=float(np.vdot(a,a).real-np.vdot(b,b).real),
+                base_receiver=float(np.vdot(x,R@x).real),
+                base_residual=norm(Q@X-F)/max(norm(F),1e-300),
+                physical_admission=False,reachability_certified=False,
+                scope="FROZEN_ACTUAL_INVENTORY_PENCIL_NOT_RESTORED_HISTORY")
+
+
+def initial_store(base,x,N,P,U,E,mass,formation,volumes,eos):
+    c,theta,ref=eos
+    return float(.5*x@(base[0]@x)+kinetic(N,P,mass).sum()+U.sum()+
+                 energy(N,E,volumes,c,theta,ref).sum()+np.sum(N@formation))
+
+
+def paired_history(common, arms, incident, dt, retain_history=False):
+    """One fixed physical/reference chart and shared incident history.
+    Loads fixed within each arm. Heat exchange is an explicit prescribed
+    schedule, not a physically validated actuator. No implicit entropy sink.
+    """
+    if len(arms)!=2:raise ValueError("baseline and candidate")
+    a=np.asarray(incident,float);dt=np.asarray(dt,float)
+    if dt.ndim!=1 or not len(dt) or a.ndim!=2 or len(a)!=len(dt) or np.any(dt<=0) or not np.isfinite(dt).all() or not np.isfinite(a).all():
+        raise ValueError("common incident history")
+    base,K,L,G,C=(common[k] for k in ("base","K","L","G","C"))
+    x0,N0,P0,U0,o0,E0=[np.asarray(common[k],float) for k in ("x","N","momentum","U","other","entropy")]
+    m,q,form,el,vol,ta,tb,area,B,nu=[common[k] for k in ("mass","charge","formation","elements","volumes","tails","heads","area","fields","nu")]
+    eos=common["eos"];Pwave=csr_matrix(common["source_ports"])
+    if Pwave.shape!=(len(x0),a.shape[1]) or not common.get("source_frame_receipt") or not common.get("state_frame_receipt"):
+        raise ValueError("common source/state frame")
+    start=initial_store(base,x0,N0,P0,U0,E0,m,form,vol,eos)
+    results=[]
+    for arm in arms:
+        x,N,P,U,o,E=[v.copy() for v in (x0,N0,P0,U0,o0,E0)]
+        V=csr_matrix(arm["receiver_factor"]);R=V@V.T
+        Qheat=np.asarray(arm["heat_schedule"],float)
+        if Qheat.shape!=(len(dt),*E.shape) or not np.isfinite(Qheat).all():raise ValueError("explicit heat support")
+        force=np.asarray(arm.get("material_force_schedule",np.zeros((len(dt),*P.shape))),float)
+        if force.shape!=(len(dt),*P.shape) or not np.isfinite(force).all():raise ValueError("explicit material force schedule")
+        recovery=float(arm.get("material_recovery",0.))
+        if not np.isfinite(recovery) or not 0<=recovery<=1:raise ValueError("material recovery")
+        eta=float(arm["eta"])
+        # Explicit independent cost lower/upper; includes pump,
+        # maintenance, heat handling and all other external charges.
+        costs=arm["cost_J"]
+        if set(costs)!={"pump","maintenance","heat_handling","other"}:raise ValueError("cost partition")
+        bounds=np.array(list(costs.values()),float)
+        if bounds.shape!=(4,2) or np.any(bounds[:,0]<0) or np.any(bounds[:,0]>bounds[:,1]) or not np.isfinite(bounds).all():raise ValueError("cost interval")
+        sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
+        prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.;outgoing_energy=0.;unrecovered=0.
+        max_inventory_excursion=0.;max_momentum_excursion=0.
+        history=[]
+        def snapshot(t):
+            return dict(time_s=float(t),field=x.copy().tolist(),inventory=N.copy().tolist(),
+                        momentum=P.copy().tolist(),thermal_pool=U.copy().tolist(),
+                        boundary_charge=o.copy().tolist(),entropy=E.copy().tolist())
+        if retain_history:history.append(snapshot(0.))
+        elapsed=0.
+        for j,h in enumerate(dt):
+            wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
+            z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
+                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j])
+            for k in sums:sums[k]+=z[k]
+            w=z["material_work_by_species_J"]
+            # No free cross-channel recovery through an unspecified bus.
+            positive=float(np.maximum(w,0).sum());negative=float(np.maximum(-w,0).sum())
+            actuator_charge+=positive-recovery*negative
+            unrecovered+=(1-recovery)*negative
+            outgoing_energy+=float(h*(z["outgoing"]@z["outgoing"]))
+            t=z["entropy_data"];prod+=t["entropy_production"]
+            max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
+            x,N,P,U,o=[z[k] for k in ("state","N","P","U","other")];E=t["entropy"]
+            elapsed+=h
+            if retain_history:
+                frame=snapshot(elapsed)
+                frame.update(incident=a[j].tolist(),outgoing=np.asarray(z["outgoing"]).tolist(),
+                    natural_J=float(z["natural_J"]),receiver_J=float(z["receiver_J"]),
+                    loss_J=float(z["loss"]),material_work_J=float(z["signed_material_work_J"]),
+                    external_heat_J=float(z["external_heat_J"]))
+                history.append(frame)
+            max_inventory_excursion=max(max_inventory_excursion,float(np.linalg.norm(N-N0)))
+            max_momentum_excursion=max(max_momentum_excursion,float(np.linalg.norm(P-P0)))
+            rows.append(dict(step=j,energy_error=z["energy_error"],gauss_error=z["gauss_error"],
+                             natural_J=z["natural_J"],useful_J=z["useful_J"],loss_J=z["loss"],
+                             signed_material_work_J=z["signed_material_work_J"],external_heat_J=z["external_heat_J"],
+                             entropy_production=t["entropy_production"],external_entropy=t["external_entropy"]))
+        finish=initial_store(base,x,N,P,U,E,m,form,vol,eos)
+        # Each returned coordinate remains visible; not replace by a single
+        # scalar store residual (equal energy does not imply restoration).
+        residuals={k:float(np.linalg.norm(v-w)) for k,v,w in zip(
+          ("field","inventory","momentum","thermal_pool","boundary_charge","entropy"),
+          (x,N,P,U,o,E),(x0,N0,P0,U0,o0,E0))}
+        req=reverse_heat(N,E,E0,vol,*eos)
+        supplied_energy=float(np.maximum(Qheat,0).sum())
+        # Charge at least positive injected thermal energy; heat handling
+        # interval must represent additional expenditure, no export credit.
+        c=bounds.sum(axis=0)+supplied_energy+actuator_charge
+        net=(sums["useful_J"]-c[1],sums["useful_J"]-c[0])
+        results.append(dict(**sums,net_diagnostic_J=net,external_cost_J=c.tolist(),
+                    material_actuator_charge_J=actuator_charge, outgoing_energy_J=outgoing_energy,
+                    unrecovered_material_work_J=unrecovered, exported_heat_J=float(np.maximum(-Qheat,0).sum()),
+                    independent_cost_J=bounds.sum(axis=0).tolist(),storage_change_J=finish-start,
+                    energy_balance_J=finish-start+sums["receiver_J"]+sums["loss"]-sums["natural_J"]-sums["external_heat_J"]-sums["signed_material_work_J"],
+                    max_step_energy_error=max_energy,max_gauss_error=max_gauss,
+                    entropy_balance=float(E.sum()-E0.sum()-prod-sums["external_entropy"]),
+                    entropy_production=prod,restoration_residuals=residuals,
+                    max_inventory_excursion=max_inventory_excursion,max_momentum_excursion=max_momentum_excursion,
+                    reverse_heat_at_final_inventory_J=req.tolist(),
+                    required_entropy_export_if_restored=prod,
+                    numerical_closed_entropy_obstruction_indicator=bool(not np.any(Qheat) and prod>0),
+                    rows=rows,**({'history':history} if retain_history else {})))
+    b,z=results
+    incident_energy=float(np.sum(dt[:,None]*a*a))
+    for result in results:
+        leak=result["outgoing_energy_J"]+result["loss"]+result["parasitic_J"]+result["exported_heat_J"]+result["unrecovered_material_work_J"]
+        # Retain storage difference until actual restoration. Same incident
+        # energy in both arms; difference of leakage is the restored contrast.
+        ledger=[incident_energy-leak-result["storage_change_J"]-c for c in result["independent_cost_J"][::-1]]
+        result["leakage_net_J"]=ledger
+        result["leakage_identity_error_J"]=float(np.max(np.abs(np.asarray(ledger)-result["net_diagnostic_J"])))
+    lo=z["net_diagnostic_J"][0]-b["net_diagnostic_J"][1]
+    hi=z["net_diagnostic_J"][1]-b["net_diagnostic_J"][0]
+    contrast={k:float(z[k]-b[k]) for k in ("natural_J","receiver_J","useful_J","loss",
+        "parasitic_J","exported_heat_J","unrecovered_material_work_J","storage_change_J")}
+    return dict(baseline=b,candidate=z,absolute_J=z["net_diagnostic_J"],incremental_J=(lo,hi),
+                matched_work_contrast=contrast,
+                incident_reference_energy_J=float(np.sum(dt[:,None]*a*a)),
+                decision="UNKNOWN",physical_admission=False,restoration_certified=False,
+                source_admission=False,outward_enclosure=False)
+
+
+
+def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J):
+    """Replay supplied reference controls, never infer physical actuation.
+
+    Same initial state, receiver, operator chart, natural incident history.
+    No free resets. The source-off port remains connected (zero incident).
+    Force/heat are existing material controls, not an invented RF pump.
+    Independent external costs for pump-off are supplied, not prorated.
+    All contrasts are finite-history diagnostics including storage change.
+    """
+    a=np.asarray(incident,float);dt=np.asarray(dt,float)
+    if dt.ndim!=1 or not len(dt) or type(pump_off_step)!=int or not 0<pump_off_step<len(dt):
+        raise ValueError("interior pump-off index")
+    force=np.asarray(arm["material_force_schedule"],float)
+    heat=np.asarray(arm["heat_schedule"],float)
+    if force.shape!=(len(dt),*np.shape(common["momentum"])) or heat.shape!=(len(dt),*np.shape(common["entropy"])):
+        raise ValueError("full control schedules")
+    zero=dict(arm,material_force_schedule=np.zeros_like(force),heat_schedule=np.zeros_like(heat))
+    # Non-pump charges are not silently removed from control arms.
+    # Pump cost alone is absent in zero-control arms.
+    zero["cost_J"]=dict(arm["cost_J"],pump=[0.,0.])
+    f=force.copy();q=heat.copy();f[pump_off_step:]=0.;q[pump_off_step:]=0.
+    off=dict(arm,material_force_schedule=f,heat_schedule=q,cost_J=off_cost_J)
+    ab=paired_history(common,[zero,arm],np.zeros_like(a),dt,retain_history=True)
+    cd=paired_history(common,[zero,arm],a,dt,retain_history=True)
+    ef=paired_history(common,[zero,off],a,dt,retain_history=True)
+    arms=dict(neither=ab["baseline"],controller_only=ab["candidate"],
+              natural_only=cd["baseline"],both=cd["candidate"],pump_off=ef["candidate"])
+    if ef["baseline"]["history"]!=arms["natural_only"]["history"]:
+        raise ValueError("common baseline replay mismatch")
+    A,B,C,D=(arms[k] for k in ("neither","natural_only","controller_only","both"))
+    names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    residuals=[]
+    for frames in zip(*(x["history"] for x in (A,B,C,D))):
+        residuals.append(dict(time_s=frames[0]["time_s"],**{
+            k:(np.asarray(frames[3][k])-np.asarray(frames[1][k])
+               -np.asarray(frames[2][k])+np.asarray(frames[0][k])).tolist() for k in names}))
+    keys=("natural_J","receiver_J","useful_J","loss","signed_material_work_J",
+          "external_heat_J","storage_change_J")
+    return dict(scope="MATCHED_NONLINEAR_REFERENCE_HISTORY_NOT_PHYSICAL_ADMISSION",
+        source_frame_receipt=common["source_frame_receipt"],state_frame_receipt=common["state_frame_receipt"],
+        pump_off_step=pump_off_step,arms=arms,interaction_history=residuals,
+        interaction_work={k:D[k]-B[k]-C[k]+A[k] for k in keys},
+        natural_increment_J=D["natural_J"]-B["natural_J"],
+        useful_increment_J=D["useful_J"]-B["useful_J"],
+        net_increment_interval_J=cd["incremental_J"],
+        physical_admission=False,restoration_certified=False,
+        best_passive_certified=False,decision="UNKNOWN")
+
+
+
+def export_reference_pumping(path):
+    """Existing radial subcomplex reference; not full planet or RF pump."""
+    import json
+    from pathlib import Path
+    from check_path_inertial import graph,fixture
+    from solar_earth_p0_path_current import chart
+    rows,S,J,K=fixture(1);n=len(S);vertices,edges,ta,tb=graph()
+    L,G,C0,C1=chart(rows,1,vertices,edges,n);nv=len(vertices)
+    N=np.full((nv,3),10.);E=N*.01
+    m=np.array([1.,2.,3.])*1e-8;q=np.array([-1.,1.,0.])*1e-4
+    v=L[:,0].toarray().reshape(n,1);v*=1e-5/max(np.linalg.norm(v),1e-300)
+    P=np.zeros((nv,3,3))
+    common=dict(base=(S,np.zeros_like(S),J),K=K,L=L,G=G,C=np.r_[C0,C1],
+        x=np.zeros(n),N=N,momentum=P,U=np.zeros(nv),other=np.zeros(K.shape[1]),
+        entropy=E,mass=m,charge=q,formation=np.zeros(3),elements=np.array([[1,0,1],[0,1,1]]),
+        volumes=np.ones(nv),tails=ta,heads=tb,area=np.ones(len(edges)),
+        fields=np.tile([0.,0.,1e-5],(nv,1)),nu=np.full((nv,2),1e4),
+        eos=(np.full(3,1.5),np.full(3,1e-8),np.full(3,10.)),source_ports=csr_matrix(v),
+        source_frame_receipt="check_path_inertial.fixture(1):edge0",
+        state_frame_receipt="check_path_current.fixture(1):graph")
+    dt=np.full(8,1e-5);force=np.zeros((len(dt),*P.shape))
+    # Manufactured regression pulse only, not physical actuator parameters.
+    force[:4,0,0,0]=1e-10
+    costs={k:[0.,0.] for k in ("pump","maintenance","heat_handling","other")}
+    arm=dict(receiver_factor=csr_matrix(v*.5),eta=.8,heat_schedule=np.zeros((len(dt),nv,3)),
+        material_force_schedule=force,cost_J=costs)
+    out=matched_pumping_history(common,arm,np.full((len(dt),1),.01),dt,2,costs)
+    out["geometry"]=dict(vertices=[dict(radial_fraction=float(t),direction=np.asarray(x).tolist())
+        for t,x in vertices],edges=[list(e) for e in edges],altitude_mid_m=float(rows[0][0]),
+        radial_width_m=float(rows[0][1]),trace="L.T @ field",spatial_scope="RADIAL_SUBCOMPLEX_REFERENCE")
+    for h in [a["history"] for a in out["arms"].values()]+[out["interaction_history"]]:
+        for frame in h:
+            frame["edge_voltage"]=(L.T@np.asarray(frame["field"])).tolist()
+    for a in out["arms"].values():
+        if abs(a["energy_balance_J"])>1e-10 or abs(a["entropy_balance"])>1e-9 or abs(a["leakage_identity_error_J"])>1e-10:
+            raise ValueError("reference ledger acceptance")
+    if not all(np.array_equal(out["arms"]["both"]["history"][i]["field"],
+                             out["arms"]["pump_off"]["history"][i]["field"]) for i in range(3)):
+        raise ValueError("pump-off prefix mismatch")
+    Path(path).write_text(json.dumps(out,allow_nan=False,separators=(",",":"))+"\n")
+    return out
+
+
+def selftest():
+    # Same prior geometry fixture, not invented independent operators.
+    from check_path_inertial import graph,fixture
+    from solar_earth_p0_path_current import chart
+    from solar_earth_p0_entropy import exchange_heat
+    rows,S,J,K=fixture(1);n=len(S);vertices,edges,ta,tb=graph()
+    L,G,C0,C1=chart(rows,1,vertices,edges,n);C=np.r_[C0,C1];nv=len(vertices)
+    N=np.full((nv,3),10.);E=N*.01
+    m=np.array([1.,2.,3.])*1e-8;q=np.array([-1.,1.,0.])*1e-4
+    el=np.array([[1,0,1],[0,1,1]]);vol=np.ones(nv);area=np.ones(len(edges))
+    fields=np.tile([0.,0.,1e-5],(nv,1));nu=np.full((nv,2),1e4)
+    base=(S,np.zeros_like(S),J);x=np.zeros(n);P=np.zeros((nv,3,3));U=np.zeros(nv);other=np.zeros(K.shape[1])
+    eos=(np.full(3,1.5),np.full(3,1e-8),np.full(3,10.))
+    # Use the same edge trace for one manufactured source/load port.
+    v=np.asarray(L[:,0].toarray() if hasattr(L[:,0],"toarray") else L[:,0]).reshape(n,1)
+    v=v*(1e-5/max(np.linalg.norm(v),1e-300));Pw=csr_matrix(v);V=csr_matrix(v*.5)
+    args=(base,K,L,G,C,x,N,P,U,m,q,np.zeros(3),el,vol,ta,tb,area,fields,nu,1e-5,other)
+    wave=dict(P=Pw,R=V@V.T,receiver_factor=V,incident=np.array([.01]),eta=.8)
+    f=frozen_transfer(args,wave,200.)
+    g=frozen_transfer(args,wave,200.,retain=np.arange(n))
+    assert np.allclose(f["receiver"],g["receiver"],atol=1e-12)
+    assert np.allclose(f["X"],g["X"],rtol=1e-7,atol=1e-10)
+    dn=np.zeros_like(N);dn[0,0]=dn[0,1]=1.;dn[1,0]=dn[1,1]=-1.
+    z=frozen_inventory_leverage(args,wave,200.,np.array([[1.]]),[dn])
+    eps=1e-3
+    out=[]
+    for sign in (-1,1):
+        tmp=list(args);tmp[6]=N+sign*eps*dn
+        out.append(frozen_transfer(tuple(tmp),wave,200.))
+    expected=float((out[1]["receiver"][0,0]-out[0]["receiver"][0,0]).real/(2*eps))
+    assert np.isclose(z["rows"][0]["receiver"],expected,rtol=1e-5,atol=1e-12)
+    tgt=E-.001;heat=reverse_heat(N,E,tgt,vol,*eos)
+    back,_=exchange_heat(N,E,vol,*eos,heat);assert np.allclose(back,tgt)
+    common=dict(base=base,K=K,L=L,G=G,C=C,x=x,N=N,momentum=P,U=U,other=other,entropy=E,mass=m,charge=q,
+                formation=np.zeros(3),elements=el,volumes=vol,tails=ta,heads=tb,area=area,fields=fields,nu=nu,
+                eos=eos,source_ports=Pw,source_frame_receipt="fixture",state_frame_receipt="fixture")
+    arm=dict(receiver_factor=V,eta=.8,heat_schedule=np.zeros((2,nv,3)),cost_J={k:[0.,0.] for k in ("pump","maintenance","heat_handling","other")})
+    z=paired_history(common,[arm,dict(arm,receiver_factor=2*V)],[[.01],[.02]],[1e-5,1e-5])
+    assert z["decision"]=="UNKNOWN"
+    for a in (z["baseline"],z["candidate"]):
+        assert abs(a["energy_balance_J"])<1e-10
+        assert abs(a["entropy_balance"])<1e-9
+        assert abs(a["leakage_identity_error_J"])<1e-10
+    force=np.zeros((2,*P.shape));force[0,0,0,0]=1e-10
+    active=dict(arm,material_force_schedule=force)
+    z=matched_pumping_history(common,active,[[.01],[.02]],[1e-5,1e-5],1,arm["cost_J"])
+    assert len(z["arms"])==5 and len(z["interaction_history"])==3
+    for a in z["arms"].values():
+        assert len(a["history"])==3
+        assert a["history"][0]["field"]==x.tolist()
+        assert abs(a["energy_balance_J"])<1e-10
+    assert z["arms"]["both"]["history"]==z["arms"]["pump_off"]["history"]
+    assert not z["physical_admission"] and not z["restoration_certified"]
+    print("same-state frozen/Schur/entropy receiving and five-arm controls PASS (manufactured)")
+
+
+if __name__=="__main__":
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument("--export-reference")
+    a=p.parse_args()
+    if a.export_reference:
+        export_reference_pumping(a.export_reference)
+    else:selftest()

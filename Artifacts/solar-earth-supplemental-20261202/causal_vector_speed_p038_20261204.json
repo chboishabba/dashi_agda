@@ -1,0 +1,119 @@
+{
+  "scope": "BOUNDED_CHARACTERISTIC_SPEED_REFERENCE_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "090c9edfaa6a40399afa9a5927d069c03e826fed",
+  "legacy": {
+    "reference_speed_m_s": 313446098.6938732,
+    "ratio_to_c": 1.045543643042125,
+    "status": "REJECT_PHYSICAL_SPEED; retain P0.37 historical manufactured receipt"
+  },
+  "solver": {
+    "commit": "a1ed3e458e7dd79696f5b7d96f2cb390aca75316",
+    "blob": "6feb8df55866bfeebac779497bf9eb1c3a1721e7"
+  },
+  "test": {
+    "commit": "b25e7c9f8d334e5bf89c51bbbfd8aa8c84430f8f",
+    "blob": "c1279dfe2c75d2430d0b75c839b9d952c87c5477",
+    "checks": 30,
+    "max_characteristic_identity_error": 5.785642325964492e-16
+  },
+  "constant_ceiling": {
+    "speed_m_s": 299792458,
+    "labels": 36,
+    "frequency_Hz": [
+      5,
+      7.83,
+      14.3
+    ],
+    "flight_time_range_s": [
+      0.009908169446764179,
+      0.1380313500856381
+    ],
+    "rows": [
+      {
+        "states": 19134,
+        "step_m": 1000,
+        "segments": 24,
+        "relative_trace_errors": [
+          0.0018055194916805964,
+          0.0026053100332648557,
+          0.008388305292933735
+        ],
+        "max_work_error": 1.2212453270876722e-15,
+        "max_step_error": 2.439454888092385e-18
+      },
+      {
+        "states": 38340,
+        "step_m": 500,
+        "segments": 48,
+        "relative_trace_errors": [
+          0.00045303200668371724,
+          0.000652189697838302,
+          0.0020764394194892144
+        ],
+        "max_work_error": 3.552713678800501e-15,
+        "max_step_error": 4.87890977618477e-18
+      },
+      {
+        "states": 76752,
+        "step_m": 250,
+        "segments": 96,
+        "relative_trace_errors": [
+          0.00011336571108963346,
+          0.00016311052502137067,
+          0.000517586238374513
+        ],
+        "max_work_error": 8.881784197001252e-15,
+        "max_step_error": 4.038653092508504e-18
+      }
+    ],
+    "time_steps": 60
+  },
+  "variable_reference": {
+    "description": "Manufactured linear segment-index profile from c/2 to c; not measured, not optimized; resampled profile at each resolution",
+    "rows": [
+      {
+        "states": 19134,
+        "step_m": 1000,
+        "segments": 24,
+        "flight_time_range_s": [
+          0.013784824881898257,
+          0.19203728795372094
+        ],
+        "relative_trace_errors": [
+          0.0025977890063018983,
+          0.011342860919960696,
+          0.08565825691583516
+        ],
+        "pass_5pct": false
+      },
+      {
+        "states": 76752,
+        "step_m": 250,
+        "segments": 96,
+        "flight_time_range_s": [
+          0.013747510804127689,
+          0.19151746312033016
+        ],
+        "relative_trace_errors": [
+          0.00015769960084009856,
+          0.0007323457813994152,
+          0.006019046807158801
+        ],
+        "pass_5pct": true
+      }
+    ],
+    "time_steps": 40,
+    "max_step_error": 7.697835424647081e-18
+  },
+  "prior_work_regression": {
+    "script_blob": "6fedda4f822c2d11b6157fd04f85763b57b75a75",
+    "positive_real_samples": 4,
+    "max_relative_identity_error": 1.2089760886843022e-15,
+    "time_steps": 40,
+    "max_step_error": 2.3852447794681098e-18,
+    "restored_state": false
+  },
+  "strict_signal_front_certified": false,
+  "physical_admission": false,
+  "limits": "Speed ceiling is a characteristic bound on reference line coefficients, not a measured Alfven speed or global numerical light cone. Angular spectral projection, finite spatial semi-discretization and implicit midpoint do not guarantee exact finite support. Existing P0.37 source/profile/geometry limitations persist; local earlier reconstructed donors, no full checkout, CI, or Agda kernel. No physical material evolution or actuator result."
+}

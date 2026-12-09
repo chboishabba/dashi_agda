@@ -1,0 +1,146 @@
+{
+  "scope": "WHOLE_COARSE_REVERSE_SCALE_COMPARISON_NOT_PHYSICAL_FEASIBILITY",
+  "source_head": "0b27b9ea6a384928720d732f3bf1dc397c3ec6e9",
+  "source_blobs": {
+    "event": "1a7b2ce0712eec115d54f6e906134aa102d6499b",
+    "lin": "2cdba12216bc6ad0e804a7c89554cfb6cf71f4df"
+  },
+  "literature": {
+    "solar": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/",
+    "gec": "https://doi.org/10.3390/atmos16030348",
+    "lin": "https://doi.org/10.1029/2025GL118532"
+  },
+  "event_duration_s": 6392.399999856949,
+  "sourceScales": [
+    {
+      "id": "solar_toa",
+      "W": 173421920449328000,
+      "scope": "external irradiance scale; not electromagnetic receiver source",
+      "required_fraction_for_99MW": 5.708620902334358e-10,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 5.7662837397316743e-11
+    },
+    {
+      "id": "solar_absorbed",
+      "W": 122415473258349170,
+      "scope": "downstream radiative budget; not independent from solar_toa",
+      "required_fraction_for_99MW": 8.087212944973674e-10,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 8.168901964619873e-11
+    },
+    {
+      "id": "proton_kinetic_10RE",
+      "W": 14633086769478.943,
+      "scope": "observed proxy scenario; not cap",
+      "required_fraction_for_99MW": 0.000006765489849106198,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 6.833828130410301e-7
+    },
+    {
+      "id": "epsilon_total_B",
+      "W": 300669358041.1538,
+      "scope": "proxy alternative",
+      "required_fraction_for_99MW": 0.0003292653453114749,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 0.00003325912578903787
+    },
+    {
+      "id": "epsilon_transverse_B",
+      "W": 108091998483.28557,
+      "scope": "proxy alternative",
+      "required_fraction_for_99MW": 0.0009158864799350391,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 0.00009251378585202415
+    },
+    {
+      "id": "lin_wave_5S",
+      "W": 5614449936.095215,
+      "scope": "modeled northern hemisphere wave deposition",
+      "required_fraction_for_99MW": 0.017633072006489982,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 0.0017811183844939375
+    },
+    {
+      "id": "lin_quasistatic_5S",
+      "W": 8107237110.958106,
+      "scope": "same model partition",
+      "required_fraction_for_99MW": 0.012211311775523027,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 0.001233465835911417
+    },
+    {
+      "id": "gec_throughput",
+      "W": 250000000,
+      "scope": "literature nominal electrical throughput; not available terminal power",
+      "required_fraction_for_99MW": 0.396,
+      "required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2": 0.04
+    }
+  ],
+  "lin_same_driver_comparisons": [
+    {
+      "conductance_S": 3,
+      "external_period_s": 200,
+      "wave_W": 6561084810.974287,
+      "quasistatic_W": 8043491419.729089,
+      "model_total_W": 14604576230.703377,
+      "delta_wave_W": 946634874.8790722,
+      "delta_quasistatic_W": -63745691.22901726,
+      "delta_model_total_W": 882889183.6500549,
+      "conditional_equal_useful_fraction_needed_for_1MW_incremental_cost": 0.0011326449780093392,
+      "conditional_equal_useful_fraction_needed_for_99MW_incremental_net_plus_cost": 0.1121318528229246
+    },
+    {
+      "conductance_S": 5,
+      "external_period_s": 200,
+      "wave_W": 5614449936.095215,
+      "quasistatic_W": 8107237110.958106,
+      "model_total_W": 13721687047.053322,
+      "delta_wave_W": 0,
+      "delta_quasistatic_W": 0,
+      "delta_model_total_W": 0,
+      "conditional_equal_useful_fraction_needed_for_1MW_incremental_cost": null,
+      "conditional_equal_useful_fraction_needed_for_99MW_incremental_net_plus_cost": null
+    },
+    {
+      "conductance_S": 10,
+      "external_period_s": 200,
+      "wave_W": 4671236904.926805,
+      "quasistatic_W": 7826604996.151381,
+      "model_total_W": 12497841901.078186,
+      "delta_wave_W": -943213031.1684103,
+      "delta_quasistatic_W": -280632114.8067255,
+      "delta_model_total_W": -1223845145.9751358,
+      "conditional_equal_useful_fraction_needed_for_1MW_incremental_cost": null,
+      "conditional_equal_useful_fraction_needed_for_99MW_incremental_net_plus_cost": null
+    },
+    {
+      "conductance_S": 20,
+      "external_period_s": 200,
+      "wave_W": 4132068602.2203417,
+      "quasistatic_W": 7325664396.673518,
+      "model_total_W": 11457732998.89386,
+      "delta_wave_W": -1482381333.8748732,
+      "delta_quasistatic_W": -781572714.2845879,
+      "delta_model_total_W": -2263954048.159461,
+      "conditional_equal_useful_fraction_needed_for_1MW_incremental_cost": null,
+      "conditional_equal_useful_fraction_needed_for_99MW_incremental_net_plus_cost": null
+    }
+  ],
+  "dc_fixed_column": [
+    {
+      "load_W": 1,
+      "matched_full_column_area_km2": 8
+    },
+    {
+      "load_W": 1000,
+      "matched_full_column_area_km2": 8000
+    },
+    {
+      "load_W": 1000000,
+      "matched_full_column_area_km2": 8000000
+    },
+    {
+      "load_W": 100000000,
+      "matched_full_column_area_km2": 800000000
+    }
+  ],
+  "physical_admission": false,
+  "actual_source_cap_W": null,
+  "actual_best_passive_net_W": null,
+  "actual_control_cost_W": null,
+  "actual_net_W": null,
+  "method": "connector JS replay on committed original-derived receipts; illustrative 99 MW natural funding from 100 MW output/1 MW delivered controller at zero losses; independent scenario scales not summable; exact source proofs separate"
+}
