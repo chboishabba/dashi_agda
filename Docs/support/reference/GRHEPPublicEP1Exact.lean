@@ -313,8 +313,8 @@ theorem split_log_integral {k : ℕ} (hk : k=1 ∨ k=2 ∨ k=3)
         (fun u hu => mul_le_mul_of_nonneg_right
           (Real.sqrt_le_sqrt hu.1) (logWeight_nonneg k (hX.trans_le hu.1)))
       rw [intervalIntegral.integral_const_mul] at H
-      rw [intervalIntegral.integral_symm (a:=2) (b:=X),
-        intervalIntegral.integral_symm (a:=2) (b:=X) (f:=logWeight k)]
+      rw [intervalIntegral.integral_symm (f:=fun u => Real.sqrt u*logWeight k u) X 2,
+        intervalIntegral.integral_symm (f:=logWeight k) X 2]
       linarith
   have hlogX : Real.log X=L/2 := Real.log_sqrt hx0.le
   let C := (2/L)^k
@@ -383,5 +383,218 @@ theorem split_log_three {x : ℝ} (hx : 3≤x) :
   convert H using 1 <;> field_simp [hL.ne',hl.ne'] <;> ring
 
 #print axioms split_log_integral
+
+
+private theorem theta_weight_integrable (q a : ℕ) [NeZero q]
+    {x : ℝ} (hx : 2≤x) :
+    IntervalIntegrable (fun u => logWeight 2 u*thetaReal (a:ZMod q) u) volume 2 x := by
+  let c : ℕ → ℝ := fun n => if (a:ZMod q)=(n:ZMod q) ∧ n.Prime then Real.log n else 0
+  have hsum (u : ℝ) : (∑ n∈Finset.Icc 0 ⌊u⌋₊,c n)=thetaReal (a:ZMod q) u := by
+    unfold thetaReal
+    rw [theta_log]
+    have he : Finset.range (⌊u⌋₊+1)=Finset.Icc 0 ⌊u⌋₊ := by
+      ext n
+      simp only [Finset.mem_range,Finset.mem_Icc,Nat.zero_le,true_and]
+      omega
+    rw [he]
+    rfl
+  rw [intervalIntegrable_iff_integrableOn_Icc_of_le hx]
+  have H := integrableOn_mul_sum_Icc (m:=0) c (show (0:ℝ)≤2 by norm_num)
+    ((intervalIntegrable_iff_integrableOn_Icc_of_le hx).mp
+      (logWeight_integrable 2 (by norm_num) (by linarith)))
+  simpa only [hsum] using H
+
+private theorem logSquared_integrable {x : ℝ} (hx : 2≤x) :
+    IntervalIntegrable (fun u : ℝ => 1/(Real.log u)^2) volume 2 x := by
+  apply ContinuousOn.intervalIntegrable
+  apply continuousOn_const.div
+  · apply ContinuousOn.pow
+    exact Real.continuousOn_log.mono (fun u hu => by
+      have H := uIcc_gt_one (by norm_num : (1:ℝ)<2) (by linarith : 1<x) hu
+      simp; linarith)
+  · intro u hu
+    have H := uIcc_gt_one (by norm_num : (1:ℝ)<2) (by linarith : 1<x) hu
+    have h := Real.log_pos H
+    positivity
+
+theorem abel_main_integral {x : ℝ} (hx : 2≤x) :
+    x/Real.log x+(∫ u in 2..x,1/(Real.log u)^2)=
+      2/Real.log 2+(∫ u in 2..x,1/Real.log u) := by
+  have h1 := reciprocal_log_integrable (by norm_num : (1:ℝ)<2) (by linarith : 1<x)
+  have h2 := logSquared_integrable hx
+  have H := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f:=fun u : ℝ => u/Real.log u)
+    (f':=fun u : ℝ => 1/Real.log u-1/(Real.log u)^2)
+    (fun u hu => by
+      have hu1 := uIcc_gt_one (by norm_num : (1:ℝ)<2) (by linarith : 1<x) hu
+      have hu0 : 0<u := by linarith
+      have hlog := Real.log_pos hu1
+      convert (hasDerivAt_id u).div (Real.hasDerivAt_log hu0.ne') hlog.ne' using 1
+      field_simp [hu0.ne',hlog.ne'] <;> ring)
+    (h1.sub h2)
+  rw [intervalIntegral.integral_sub h1 h2] at H
+  linarith
+
+private theorem weighted_main_integrable {φ x : ℝ} (hx : 2≤x) :
+    IntervalIntegrable (fun u => logWeight 2 u*(u/φ)) volume 2 x := by
+  apply ContinuousOn.intervalIntegrable
+  apply ContinuousOn.mul
+  · unfold logWeight
+    apply continuousOn_const.div
+    · apply continuousOn_id.mul
+      apply ContinuousOn.pow
+      exact Real.continuousOn_log.mono (fun u hu => by
+        have H := uIcc_gt_one (by norm_num : (1:ℝ)<2) (by linarith : 1<x) hu
+        simp; linarith)
+    · intro u hu
+      have H := uIcc_gt_one (by norm_num : (1:ℝ)<2) (by linarith : 1<x) hu
+      have h := Real.log_pos H
+      positivity
+  · exact (continuous_id.div_const φ).continuousOn
+
+theorem actual_abel_residual_identity (q a : ℕ) [NeZero q] {x : ℝ} (hx : 2≤x) :
+    publicCountReal q a x-classicalLi x/(q.totient:ℝ)=
+      (thetaReal (a:ZMod q) x-x/(q.totient:ℝ))/Real.log x+
+      (∫ u in 2..x,logWeight 2 u*(thetaReal (a:ZMod q) u-u/(q.totient:ℝ)))+
+      (2/Real.log 2-classicalLi 2)/(q.totient:ℝ) := by
+  let φ : ℝ := q.totient
+  let θ := thetaReal (a:ZMod q)
+  let w := logWeight 2
+  have hφ : 0<φ := by
+    dsimp [φ]; exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  have hA := actual_public_abel q a hx
+  have hA' : publicCountReal q a x=θ x/Real.log x+(∫ u in 2..x,w u*θ u) := by
+    rw [hA]
+    congr 1
+    apply intervalIntegral.integral_congr
+    intro u hu
+    dsimp [w,logWeight]
+    ring
+  have hi := theta_weight_integrable q a hx
+  have hm := weighted_main_integrable (φ:=φ) hx
+  have hsub : (∫ u in 2..x,w u*(θ u-u/φ))=
+      (∫ u in 2..x,w u*θ u)-(∫ u in 2..x,w u*(u/φ)) := by
+    simp_rw [mul_sub]
+    exact intervalIntegral.integral_sub hi hm
+  have hM : (∫ u in 2..x,w u*(u/φ))=(∫ u in 2..x,1/(Real.log u)^2)/φ := by
+    rw [← intervalIntegral.integral_div]
+    apply intervalIntegral.integral_congr
+    intro u hu
+    have hu1 := uIcc_gt_one (by norm_num : (1:ℝ)<2) (by linarith : 1<x) hu
+    have hu0 : 0<u := by linarith
+    have hl := Real.log_pos hu1
+    dsimp [w,logWeight]
+    field_simp [hu0.ne',hl.ne',hφ.ne']
+  have hI := abel_main_integral hx
+  have hLi : classicalLi x=classicalLi 2+(∫ u in 2..x,1/Real.log u) := by
+    simp [classicalLi]
+  change publicCountReal q a x-classicalLi x/φ=
+    (θ x-x/φ)/Real.log x+(∫ u in 2..x,w u*(θ u-u/φ))+
+      (2/Real.log 2-classicalLi 2)/φ
+  rw [hA',hsub,hM,hLi]
+  have H := congrArg (fun v : ℝ => v/φ) hI
+  dsimp at H
+  linarith only [H, show (θ x-x/φ)/Real.log x=
+      θ x/Real.log x-(x/Real.log x)/φ by ring]
+
+-- General coefficients are just the fixed existing EP3 envelope,
+-- not a supplied alternative arithmetic actor.
+def thetaEnvelope (A B C D E R : ℝ) (u : ℝ) : ℝ :=
+  Real.sqrt u*(A*(Real.log u)^2+B*Real.log u+C+D/Real.log u)+E*Real.log u+R
+
+theorem actual_abel_weighted_bound (q a : ℕ) [NeZero q]
+    {x A B C D E R : ℝ} (hx : 2≤x) (hφ : 2≤(q.totient:ℝ))
+    (hA : 0≤A) (hB : 0≤B) (hC : 0≤C) (hD : 0≤D) (hE : 0≤E) (hR : 0≤R)
+    (hθ : ∀ u∈Icc 2 x, |thetaReal (a:ZMod q) u-u/(q.totient:ℝ)|≤
+      thetaEnvelope A B C D E R u) :
+    let L := Real.log x
+    let X := Real.sqrt x
+    let l := Real.log 2
+    |publicCountReal q a x-classicalLi x/(q.totient:ℝ)|≤
+      A*X*L+B*X+C*X/L+D*X/L^2+E+R/L+
+      2*A*(X-Real.sqrt 2)+
+      B*(∫ u in 2..x,Real.sqrt u*logWeight 1 u)+
+      C*(∫ u in 2..x,Real.sqrt u*logWeight 2 u)+
+      D*(∫ u in 2..x,Real.sqrt u*logWeight 3 u)+
+      E*(Real.log L-Real.log l)+R*(1/l-1/L)+1.45 := by
+  dsimp
+  let L := Real.log x
+  let X := Real.sqrt x
+  let l := Real.log 2
+  let φ : ℝ := q.totient
+  let θ := thetaReal (a:ZMod q)
+  let w := logWeight 2
+  let F := fun u => w u*(θ u-u/φ)
+  let G := fun u => A*(1/Real.sqrt u)+
+    B*(Real.sqrt u*logWeight 1 u)+C*(Real.sqrt u*logWeight 2 u)+
+    D*(Real.sqrt u*logWeight 3 u)+E*logWeight 1 u+R*logWeight 2 u
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hl : 0<l := Real.log_pos (by norm_num)
+  have hi : IntervalIntegrable F volume 2 x := by
+    dsimp [F]
+    simp_rw [mul_sub]
+    exact (theta_weight_integrable q a hx).sub (weighted_main_integrable hx)
+  have hbase : 1<x := by linarith
+  have hAint := (invRoot_integrable (by norm_num : (1:ℝ)<2) hbase).const_mul A
+  have hBint := (rootWeight_integrable 1 (by norm_num : (1:ℝ)<2) hbase).const_mul B
+  have hCint := (rootWeight_integrable 2 (by norm_num : (1:ℝ)<2) hbase).const_mul C
+  have hDint := (rootWeight_integrable 3 (by norm_num : (1:ℝ)<2) hbase).const_mul D
+  have hEint := (logWeight_integrable 1 (by norm_num : (1:ℝ)<2) hbase).const_mul E
+  have hRint := (logWeight_integrable 2 (by norm_num : (1:ℝ)<2) hbase).const_mul R
+  have hg : IntervalIntegrable G volume 2 x :=
+    ((((hAint.add hBint).add hCint).add hDint).add hEint).add hRint
+  have hpoint (u : ℝ) (hu : u∈Icc 2 x) : ‖F u‖≤G u := by
+    have hu0 : 0<u := by linarith [hu.1]
+    have hus := Real.sqrt_pos.2 hu0
+    have hul := Real.log_pos (show 1<u by linarith [hu.1])
+    have hw := logWeight_nonneg 2 (show 1<u by linarith [hu.1])
+    have H := mul_le_mul_of_nonneg_left (hθ u hu) hw
+    have he : w u*thetaEnvelope A B C D E R u=G u := by
+      dsimp [w,G,thetaEnvelope,logWeight]
+      field_simp [hu0.ne',hus.ne',hul.ne']
+      have hs := Real.sq_sqrt hu0.le
+      linear_combination (A*(Real.log u)^3)*hs
+    dsimp [F]
+    rw [norm_mul,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg hw]
+    exact H.trans_eq he
+  have hI := (intervalIntegral.norm_integral_le_integral_norm (f:=F) hx).trans
+    (intervalIntegral.integral_mono_on hx hi.norm hg hpoint)
+  have hG : (∫ u in 2..x,G u)=
+      2*A*(X-Real.sqrt 2)+
+      B*(∫ u in 2..x,Real.sqrt u*logWeight 1 u)+
+      C*(∫ u in 2..x,Real.sqrt u*logWeight 2 u)+
+      D*(∫ u in 2..x,Real.sqrt u*logWeight 3 u)+
+      E*(Real.log L-Real.log l)+R*(1/l-1/L) := by
+    unfold G
+    rw [intervalIntegral.integral_add ((((hAint.add hBint).add hCint).add hDint).add hEint) hRint,
+      intervalIntegral.integral_add (((hAint.add hBint).add hCint).add hDint) hEint,
+      intervalIntegral.integral_add ((hAint.add hBint).add hCint) hDint,
+      intervalIntegral.integral_add (hAint.add hBint) hCint,
+      intervalIntegral.integral_add hAint hBint]
+    simp_rw [intervalIntegral.integral_const_mul]
+    rw [invRoot_integral (by norm_num : (1:ℝ)<2) hbase,
+      logWeight_integral (k:=1) (by decide) (by norm_num) hbase,
+      logWeight_integral (k:=2) (by decide) (by norm_num) hbase]
+    simp only [logPrimitive,if_pos rfl,show (2:ℕ)≠1 by decide,if_false]
+    dsimp [X,L,l]
+    ring
+  rw [hG,Real.norm_eq_abs] at hI
+  have hN := classicalLi_normalization hφ
+  have hEnd := div_le_div_of_nonneg_right (hθ x ⟨hx,le_rfl⟩) hL.le
+  have hEnd' : |(θ x-x/φ)/L|≤A*X*L+B*X+C*X/L+D*X/L^2+E+R/L := by
+    rw [abs_div,abs_of_pos hL]
+    apply hEnd.trans_eq
+    dsimp [thetaEnvelope,X,L]
+    field_simp [hL.ne'] <;> ring
+  have hEq := actual_abel_residual_identity q a hx
+  change publicCountReal q a x-classicalLi x/φ=
+    (θ x-x/φ)/L+(∫ u in 2..x,F u)+(2/Real.log 2-classicalLi 2)/φ at hEq
+  rw [hEq]
+  have hT := abs_add_le ((θ x-x/φ)/L) (∫ u in 2..x,F u)
+  have hT' := abs_add_le ((θ x-x/φ)/L+(∫ u in 2..x,F u)) ((2/Real.log 2-classicalLi 2)/φ)
+  linarith only [hEnd',hI,hN,hT,hT']
+
+#print axioms actual_abel_residual_identity
+#print axioms actual_abel_weighted_bound
 
 end Dashi.GRHEPPublicEP1Exact
