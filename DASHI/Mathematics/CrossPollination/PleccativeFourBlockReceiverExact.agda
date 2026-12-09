@@ -6,7 +6,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Product using (_×_; _,_)
-open import Relation.Binary.PropositionalEquality using (cong)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
 import Data.Vec as Vec
 import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact as H
 import DASHI.Analysis.GeometricFourierRamifiedDigitInductionExact as Digit
@@ -22,6 +22,7 @@ import DASHI.Moonshine.Griess1990Moufang81IbrahimProjective13Exact as F
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as C
 import DASHI.Foundations.SSPTritCarrier as Trit
 import DASHI.Core.AdmissibleReachability as R
+import DASHI.Reasoning.TypedHyperfabricCore as Fabric
 
 open W using (_⊕_; _⊗_)
 
@@ -147,3 +148,71 @@ gluedDepth m l v = refl
 
 -- The selected four-block trace is not the original alternating E8
 -- Fourier pairing or the actual Monster 3B source. No identity claimed.
+
+
+-- The actual directional word acts on the decoded lattice; therefore
+-- depth change commutes with the word, not just with the stored trace.
+latticeStep : H.Lattice → D.Direction → H.Lattice → H.Lattice
+latticeStep v D.expand x = H.addZ x v
+latticeStep v D.divide x = D.divisionFirst v x
+latticeStep v D.divideAgain x = D.divisionSecond v x
+
+stepReopens : ∀ n v a h →
+  H.encode4 (D.step n v a h) ≡ latticeStep v a (H.encode4 h)
+stepReopens n v D.expand h = H.encodeDecode4 n (H.addZ (H.encode4 h) v)
+stepReopens n v D.divide h = D.firstHistoryReopens n v h
+stepReopens n v D.divideAgain h = D.secondHistoryReopens n v h
+
+latticeRun : H.Lattice → List D.Direction → H.Lattice → H.Lattice
+latticeRun v [] x = x
+latticeRun v (a ∷ as) x = latticeRun v as (latticeStep v a x)
+
+runReopens : ∀ n v as h →
+  H.encode4 (D.run n v as h) ≡ latticeRun v as (H.encode4 h)
+runReopens n v [] h = refl
+runReopens n v (a ∷ as) h =
+  trans (runReopens n v as (D.step n v a h))
+    (cong (latticeRun v as) (stepReopens n v a h))
+
+endpointDepth : ∀ {n} m (s : Source n) →
+  endpoint (atDepth m s) ≡ H.decode4 m (H.encode4 (endpoint s))
+endpointDepth {n} m (source h v c b w) =
+  trans (sym (H.decodeEncode4 (D.run m v w (H.decode4 m (H.encode4 h)))))
+    (cong (H.decode4 m)
+      (trans (runReopens m v w (H.decode4 m (H.encode4 h)))
+        (trans (cong (latticeRun v w) (H.encodeDecode4 m (H.encode4 h)))
+          (sym (runReopens n v w h)))))
+
+-- Literal incidence-port sheaf, same original four-cube facet/vertex
+-- site as the selected receiver. Distinct vertices are not identified.
+Port : Set
+Port = S.Facet × S.Vertex
+
+fabric : Nat → Fabric.TypedHyperfabric S.Vertex Port
+fabric n = record
+  { vertexStalk = λ _ → Source n
+  ; edgeStalk = λ _ → Source n
+  ; incidence = λ { v (f , w) → (v ≡ w) × S.OnFacet f w }
+  ; restrict = λ _ s → s
+  ; edgeProvenance = λ _ → "original Base369 facet and retained four-block E8 source" ∷ []
+  ; edgeSalience = λ _ → 1
+  ; fabricLabel = "Pleccative four-block indexed incidence ports"
+  }
+
+section : ∀ {n} → (S.Vertex → Source n) → Fabric.GlobalSection (fabric n)
+section x = record
+  { vertexValue = x
+  ; edgeValue = λ { (f , v) → x v }
+  ; compatible = λ { (refl , p) → refl }
+  ; sectionReceipt = "same vertex, same complete source"
+  }
+
+-- Actual overlap matching is retained, not inferred from endpoint
+-- equality. The earlier pointwise glue theorem supplies each port.
+gluedSection : ∀ {n} → S.LocalFamily (Source n) → Fabric.GlobalSection (fabric n)
+gluedSection l = section (S.glue l)
+
+gluedSectionRestricts : ∀ {n} (l : S.LocalFamily (Source n)) →
+  S.Matching l → ∀ f v (p : S.OnFacet f v) →
+  Fabric.edgeValue (gluedSection l) (f , v) ≡ l f v p
+gluedSectionRestricts l match f v p = S.glueRestricts l match f v p
