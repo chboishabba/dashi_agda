@@ -202,3 +202,7 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeBishopQuadraticGuardReadExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCertificateExact
 
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopWindowCheckExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArchitectureExact
+import DASHI.Cognition.Teleodynamics.VerifiedArtifactTransitionExact
+import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
+import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression
