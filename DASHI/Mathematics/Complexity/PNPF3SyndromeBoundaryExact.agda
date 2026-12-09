@@ -212,3 +212,32 @@ module TripleRegion where
   noOneSeam : ∀ b → F.triAdd tri-mid (bit b) ≡ tri-low → ⊥
   noOneSeam false ()
   noOneSeam true ()
+
+
+-- §141: the Boolean lift guard is strictly stronger than ternary
+-- compatibility. A same-phase degree-two closing edge yields x+x=1,
+-- hence x=2. The original row-exhaustion owner supplies the Boolean
+-- alternatives; no new proof receipt authority is required.
+module ForcedNonBoolean where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+
+  doubleOne : ∀ x → F.triAdd x x ≡ tri-mid → x ≡ tri-high
+  doubleOne tri-low ()
+  doubleOne tri-mid ()
+  doubleOne tri-high refl = refl
+
+  closingEdge : ∀ x y → x ≡ y →
+    F.triAdd x y ≡ tri-mid → x ≡ tri-high
+  closingEdge x .x refl eq = doubleOne x eq
+
+  noBooleanTwo : ∀ b → TripleRegion.bit b ≡ tri-high → ⊥
+  noBooleanTwo false ()
+  noBooleanTwo true ()
+
+  samePhaseImpossible : ∀ (b c : Bool) →
+    TripleRegion.bit b ≡ TripleRegion.bit c →
+    F.triAdd (TripleRegion.bit b) (TripleRegion.bit c) ≡ tri-mid → ⊥
+  samePhaseImpossible b c same edge =
+    noBooleanTwo b (closingEdge (TripleRegion.bit b)
+      (TripleRegion.bit c) same edge)
