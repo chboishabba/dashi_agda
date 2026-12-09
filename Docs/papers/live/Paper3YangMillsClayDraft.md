@@ -4,9 +4,17 @@ Author: Johl Brown
 Originally initiated: 2026-09-17  
 Version: draft 7 — updated 2026-12-09, same-actor P.408 physical gap frontier  
 Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
-Source snapshot: #1557 at 504e54f85070ab38a2a8a27055dcc0f41db5fc13 (completion audit entry; includes latest P.412 reference-fibre refinement); cross-programme donor #1573 at 7e70c681ba9db8644434d207fd3cecf0cd8da858 (admitted-domain reflection audit, earlier trajectory data at fb6e971c); master audit 57e509d29202b85cbea10964911bd100fa818d81.
+Source snapshot: #1557 at 26cea4266ad78ed5c0cdd215a5936700fb0c2329 (collective boundary response proof entry); cross-programme donor #1573 at 7e70c681ba9db8644434d207fd3cecf0cd8da858 (admitted-domain reflection audit, earlier trajectory data at fb6e971c); master audit 57e509d29202b85cbea10964911bd100fa818d81.
 
 
+
+### 9 December 2026 — collective boundary response: actual versus reference scope
+
+[Specialist P.98 sep.trial.7](https://github.com/chboishabba/dashi_agda/blob/26cea4266ad78ed5c0cdd215a5936700fb0c2329/Docs/physics/YMClayTerminalReferenceSkeletonDecimation20261208.md). On the original gauge-invariant compact retained law, the direct and connected boundary response vector fields are adjoint-covariant at the original positive link tail. Their annealed deterministic-direction Gram is block diagonal by tail, with entries E<V_l,V_m>/dim G and at most four outgoing links per block. Local incidence and the existing O(beta^-1) normalized trial-residual jets give the actual direct collective bound ||E[D_k U|S]||_p<=C_(G,p) beta^-1 ||w||_infty ||k||_2, and corresponding fixed higher direct derivatives with the product of direction norms. The actual connected block entries still involve the entire interior cost; no uniform interacting connected estimate or adaptive horizontal bound is inferred.
+
+The actual local scaled trial cost has leading g²(P_4+P_2), the quartic minimizing-gauge mismatch square plus the quadratic saddle-amplitude coefficient. Both are even. On the complete assembled flat reference, the conditional Gaussian covariance of that leading cost with the raw boundary score is exactly the directional derivative in the removed projected direction P h, while direct minus connected uses (I-P)h. Odd centered derivatives, Gaussian Poincare and bounded local incidence yield both directional reference bounds O(beta^-1 ||w||_infty ||k||_2) and reference variance O(beta^-2 ||w||_2²), independently of inventory or cell size. This is a Maxwell reference calculation only: it is compatible with the known nonzero algebraic physical decrement. No uniform actual-to-reference comparison, collective interacting infrared suppression or common positive physical exponent follows. Finite C3 spatial-rotation invariant word combinations are not translation-invariant or exactly zero-momentum states. Preserve the complete compact interaction, short rough components and original physical clock. Sole B remains P.408 on the dense fixed-smear family.
+
+Exact local 438 assertions PASS (5931596f, blob 7563278f); inspected visualization 57fcf820; existing Agda scalar reference-moment extension b4039149 source-written pending kernel, not full Gaussian/compact analytic formalization. No continuous Wilson integration, independent analytical acceptance, CI, master mutation or merge. Both Clay flags false.
 
 ### 9 December 2026 — actual cell-local nonlinear forcing and mixed exceptional suppression
 
