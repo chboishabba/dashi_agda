@@ -990,7 +990,8 @@ module ConditionedCoverAuthority145
   (chosen : Var → Bool) where
 
   module Fibre = CoverBoundaryFibre Row Var Inc
-  open Fibre using (Key; remaining; available; ExactlyOne)
+  open Fibre using (Key; ExactlyOne)
+  open Fibre.Key using (remaining; available)
 
   Original : (Var → Bool) → Set
   Original x = ∀ j → ExactlyOne x j
@@ -1001,10 +1002,12 @@ module ConditionedCoverAuthority145
   module Core = SelectedCore Var (Var → Bool) Original
     (λ x v → x v ≡ true)
 
+  dropBit : Bool → Bool → Bool
+  dropBit false x = x
+  dropBit true x = false
+
   drop : (Var → Bool) → Var → Bool
-  drop x v with chosen v
-  ... | false = x v
-  ... | true = false
+  drop x v = dropBit (chosen v) (x v)
 
   falseNotTrue : false ≡ true → ⊥
   falseNotTrue ()
@@ -1014,8 +1017,8 @@ module ConditionedCoverAuthority145
 
   dropSelected : ∀ x v → drop x v ≡ true →
     (x v ≡ true) × (chosen v ≡ false)
-  dropSelected x v hit with chosen v in eq
-  ... | false = hit , eq
+  dropSelected x v hit with chosen v
+  ... | false = hit , refl
   ... | true = ⊥-elim (falseNotTrue hit)
 
   module Residual (k : Key)
@@ -1031,7 +1034,7 @@ module ConditionedCoverAuthority145
     inside : ∀ x → Original x → Core.Contains Chosen x →
       ∀ v → drop x v ≡ true → available k v ≡ true
     inside x ok contains v hit with available k v in av
-    ... | true = av
+    ... | true = refl
     ... | false with excluded v (proj₂ (dropSelected x v hit)) av
     ...   | j , u , selected , iu , iv , distinct with ok j
     ...     | t , it , xt , unique =
