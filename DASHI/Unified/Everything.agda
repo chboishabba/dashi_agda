@@ -7430,3 +7430,8 @@ unifiedFleetDispatchRequiresNamedManifest =
 unifiedFleetCountDoesNotIdentifyGapObjects =
   FleetGapTOE.externalGapCountIdentifiesIndividualGapsIsFalse
 import DASHI.Unified.AustralianProvenanceTOENonPromotionExact
+-- Existing exact source-role and causal non-promotion owners.
+-- The unified object table remains unchanged. No new physics is asserted.
+import DASHI.Wikimedia.IbrahimSnowballInvestigativeClaimSourceLineageBidiExact as SourceGenealogy
+import DASHI.Cognition.HardtIbrahimSourceRootMaxCutExact as SourceAuditCase
+import DASHI.Cognition.HardtBrainInterventionNonidentifiabilityExact as PassiveCausalCut
