@@ -730,6 +730,29 @@ module ProofReceiptCell (Source Mask Var Assignment : Set)
     Repair.refinementRepairSeparatesWitness
       (sourceCollision a b same different)
 
+  -- §139: composition of already checked child receipts at the
+  -- original source boundary. The parent does not need a second
+  -- traversal of the proof term carried by each child.
+  module AtSource (s : Source) where
+    module Core = SelectedCore Var Assignment (Valid s) Selected
+
+    composeRow : ∀ {m : Mask} {Row : Var → Set} →
+      (∀ x → Valid s x → Σ Var (λ t → Row t × Selected x t)) →
+      (∀ t → Row t → Σ Mask (λ k → Receipt s k ×
+        (∀ v → Member k v → Core.Extend (Member m) t v))) →
+      Receipt s m
+    composeRow choose children =
+      Core.rowExhaust choose
+        (λ t inRow → Core.transportDead
+          (proj₁ (proj₂ (children t inRow)))
+          (proj₂ (proj₂ (children t inRow))))
+
+    composeBlocked : ∀ {m : Mask} (u t : Var) →
+      Member m u →
+      (∀ x → Valid s x → Selected x u → Selected x t → ⊥) →
+      Core.Dead (Core.Extend (Member m) t)
+    composeBlocked = Core.blockedAlternative
+
   -- Retiring a query root does not remove the already retained dependent
   -- proof term. Only an exact source/mask receipt permits original replay.
   retainedSound : (c : Cell) (x : Assignment) →
@@ -772,3 +795,68 @@ module ReceiptCollisionControl where
     Query.FactorsThrough Demo.questions Demo.maskOf Demo.sourceQuery → ⊥
   supportDoesNotRecoverSource =
     Demo.sourceDoesNotDescend leftCell rightCell sameSupport falseTrue
+
+
+-- §139: bounded width is a publication query, not an identity of the
+-- dependent proof cell. Stop when the bound has already been exceeded.
+-- The list is the duplicate-free selected-support enumeration supplied
+-- by the original coordinate codec.
+module PublicationWidth where
+  open import Data.List.Base using (length)
+
+  fits : ∀ {A : Set} → Nat → List A → Bool
+  fits k [] = true
+  fits zero (_ ∷ _) = false
+  fits (suc k) (_ ∷ xs) = fits k xs
+
+  sound : ∀ {A : Set} k (xs : List A) →
+    fits k xs ≡ true → length xs ≤ k
+  sound k [] h = z≤n
+  sound zero (_ ∷ _) ()
+  sound (suc k) (_ ∷ xs) h = s≤s (sound k xs h)
+
+  complete : ∀ {A : Set} k (xs : List A) →
+    length xs ≤ k → fits k xs ≡ true
+  complete k [] h = refl
+  complete zero (_ ∷ _) ()
+  complete (suc k) (_ ∷ xs) (s≤s h) = complete k xs h
+
+-- Actual disjoint incidence sections glue without consulting the other
+-- component's internal assignment. Use the existing local acceptance
+-- respect law and global incidence Hyperfabric, not a new factor type.
+module DetachedIncidence (Scope Var : Set)
+  (Inc : Scope → Var → Set)
+  (Accept : (s : Scope) → ((v : Var) → Inc s v → Bool) → Set)
+  (respect : (s : Scope) →
+    (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) → Accept s a → Accept s b)
+  (rowSide : Scope → Bool) (varSide : Var → Bool)
+  (noCross : ∀ s v → Inc s v → varSide v ≡ rowSide s) where
+
+  module Fabric = Incidence Scope Var Inc Accept respect
+
+  sideValue : Bool → Bool → Bool → Bool
+  sideValue false l r = l
+  sideValue true l r = r
+
+  glue : (Var → Bool) → (Var → Bool) → Var → Bool
+  glue l r v = sideValue (varSide v) (l v) (r v)
+
+  glueFeasible : (l r : Var → Bool) →
+    (∀ s → rowSide s ≡ false → Accept s (λ v _ → l v)) →
+    (∀ s → rowSide s ≡ true → Accept s (λ v _ → r v)) →
+    Fabric.Feasible (glue l r)
+  glueFeasible l r left right s with rowSide s in eq
+  ... | false = respect s (λ v _ → l v) (λ v _ → glue l r v)
+    (λ v i → sym (cong (λ b → sideValue b (l v) (r v))
+      (trans (noCross s v i) eq))) (left s eq)
+  ... | true = respect s (λ v _ → r v) (λ v _ → glue l r v)
+    (λ v i → sym (cong (λ b → sideValue b (l v) (r v))
+      (trans (noCross s v i) eq))) (right s eq)
+
+  glueSection : (l r : Var → Bool) →
+    (∀ s → rowSide s ≡ false → Accept s (λ v _ → l v)) →
+    (∀ s → rowSide s ≡ true → Accept s (λ v _ → r v)) →
+    H.GlobalSection Fabric.fabric
+  glueSection l r left right =
+    Fabric.realize (glue l r) (glueFeasible l r left right)
