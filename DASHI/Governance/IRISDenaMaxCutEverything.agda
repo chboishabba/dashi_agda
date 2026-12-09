@@ -19,3 +19,4 @@ import DASHI.Governance.IRISDenaMaxCutSourceGuardExact
 import DASHI.Governance.OriginalThreadParetoMaxCut20261008Exact
 import DASHI.Governance.IRISDenaMaxCutCertificationRegression
 import DASHI.Governance.IRISDenaPublicAttributionSovereigntyExact
+import DASHI.Governance.IRISDenaInternationalPoliticalAttributionExact
