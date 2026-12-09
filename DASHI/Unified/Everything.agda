@@ -494,6 +494,9 @@ import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernance
 import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.FleetFormalGapTOERegression
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
+import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
+import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
+import DASHI.Unified.FleetFormalGapTOERegression
 import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
@@ -548,6 +551,9 @@ governedLegalWorkflowTOEBoundary =
 
 ------------------------------------------------------------------------
 -- Governed legal-workflow convergence.
+
+------------------------------------------------------------------------
+-- Governed legal-workflow and Fleet residual convergence.
 ------------------------------------------------------------------------
 
 governedLegalWorkflowTOEInvariantHandoff :
@@ -651,6 +657,28 @@ governedExactReuseDoesNotCreateSemanticAuthority :
   LegalGovernance.ExactReuseCreatesSemanticAuthority → ⊥
 governedExactReuseDoesNotCreateSemanticAuthority =
   LegalGovernance.toeExactReuseDoesNotCreateSemanticAuthority
+
+fleetFormalGapTOEReceipt :
+  FleetFormalGap.FleetFormalGapTOEReceipt
+fleetFormalGapTOEReceipt =
+  FleetFormalGap.canonicalFleetFormalGapReceipt
+
+fleetFormalGapMaxCut :
+  FleetFormalGap.FleetFormalGapMaxCut
+fleetFormalGapMaxCut =
+  FleetFormalGap.canonicalFleetFormalGapMaxCut
+
+fleetOnlyFormalResidualDispatches :
+  FleetFormalGap.dispatchAllowed FleetFormalGap.unformalisedFormalGap ≡ true
+fleetOnlyFormalResidualDispatches = refl
+
+fleetDischargedFibresDoNotRedispatch :
+  FleetFormalGap.dispatchAllowed FleetFormalGap.dischargedCoreKnowledge ≡ false
+fleetDischargedFibresDoNotRedispatch = refl
+
+fleetContradictionsRemainSeparate :
+  FleetFormalGap.dispatchAllowed FleetFormalGap.polarityContradictionGap ≡ false
+fleetContradictionsRemainSeparate = refl
 
 canonicalUnifiedObjects : List Spine.UnifiedObjectInvariant
 canonicalUnifiedObjects =

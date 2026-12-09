@@ -110,6 +110,15 @@ on:
       - 'DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda'
       - 'tests/test_governed_legal_workflow_toe_convergence.py'
       - 'Docs/architecture/GovernedLegalWorkflowTOEDirectFirewalls.puml'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda'
+      - 'DASHI/Unified/FleetFormalGapTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTOERegression.agda'
+      - 'tests/test_governed_legal_workflow_toe_convergence.py'
+      - 'tests/test_fleet_formal_gap_toe_convergence.py'
+      - 'scripts/check_fleet_formal_gap_toe.py'
+      - 'Docs/architecture/GovernedLegalWorkflowTOEDirectFirewalls.puml'
+      - 'Docs/architecture/FleetFormalGapTOE.puml'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
   push:
     paths:
@@ -257,6 +266,14 @@ on:
       - 'DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda'
       - 'tests/test_governed_legal_workflow_toe_convergence.py'
       - 'Docs/architecture/GovernedLegalWorkflowTOEDirectFirewalls.puml'
+      - 'DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda'
+      - 'DASHI/Unified/FleetFormalGapTOEExact.agda'
+      - 'DASHI/Unified/FleetFormalGapTOERegression.agda'
+      - 'tests/test_governed_legal_workflow_toe_convergence.py'
+      - 'tests/test_fleet_formal_gap_toe_convergence.py'
+      - 'scripts/check_fleet_formal_gap_toe.py'
+      - 'Docs/architecture/GovernedLegalWorkflowTOEDirectFirewalls.puml'
+      - 'Docs/architecture/FleetFormalGapTOE.puml'
       - 'DASHI/Physics/Closure/Everything.agda'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
 
@@ -568,6 +585,13 @@ jobs:
           dashi-repo related canonicalTOEZKPFrame --root . --limit 20
           dashi-repo discover 'R559 Ibrahim Fleet hyperfabric Pareto snowball non promotion' --root . --limit 40
           dashi-repo lineage --prefix DASHI.Unified.R559IbrahimFleetHyperfabricTOE --root .
+          dashi-repo diagnose DASHI/Unified/FleetFormalGapTOEExact.agda --root .
+          dashi-repo related canonicalFleetFormalGapReceipt --root . --limit 20
+          dashi-repo related canonicalPNFSpectralNumericABICoreReceipt --root . --limit 20
+          dashi-repo related bM2ToR568CompilerClosedIsTrue --root . --limit 20
+          dashi-repo related canonicalQuantumMereologyBoundary --root . --limit 20
+          dashi-repo discover 'Fleet formal gap PNF Hecke spectral Balaban Navier Stokes quantum mereology TOE' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Unified.FleetFormalGapTOE --root .
 
       - name: Reject ESD surface changes
         shell: bash
@@ -677,6 +701,13 @@ jobs:
       - name: Verify governed legal-workflow source surface
         run: python -m pytest -q tests/test_governed_legal_workflow_toe_convergence.py
 
+
+      - name: Verify legal governance and Fleet source surfaces
+        run: |
+          python -m pytest -q tests/test_governed_legal_workflow_toe_convergence.py
+          python -m pytest -q tests/test_fleet_formal_gap_toe_convergence.py
+          python scripts/check_fleet_formal_gap_toe.py
+
       - name: Install Agda and standard library
         uses: wenkokke/setup-agda@v2
         with:
@@ -742,6 +773,8 @@ jobs:
       - name: Preflight governed legal-workflow TOE path
 
       - name: Preflight legal and Fleet-Ibrahim TOE path
+
+      - name: Preflight legal governance and Fleet TOE path
         run: |
           dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
             --agda-extra-args='-i . -l standard-library' \
@@ -1097,6 +1130,8 @@ jobs:
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
             DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Unified/FleetFormalGapTOEExact.agda
+            DASHI/Unified/FleetFormalGapTOERegression.agda
             DASHI/Unified/Everything.agda
             DASHI/Unified/YMGoal1TOECompatibilityValidation.agda
           )

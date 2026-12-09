@@ -6316,6 +6316,10 @@ toe369SemanticAdmissionIsNotLegalAuthority =
 
 ------------------------------------------------------------------------
 -- Governed legal-workflow convergence.
+
+------------------------------------------------------------------------
+-- Governed legal-workflow and Fleet residual convergence.
+-- Original proof authority remains in the imported owner modules.
 ------------------------------------------------------------------------
 
 toeGovernedLegalWorkflowInvariantHandoff :
@@ -6489,6 +6493,11 @@ toeFleetFormalGapReceipt :
   FleetFormalGap.FleetFormalGapTOEReceipt
 toeFleetFormalGapReceipt =
   FleetFormalGap.canonicalFleetFormalGapReceipt
+
+toeFleetFormalGapMaxCut :
+  FleetFormalGap.FleetFormalGapMaxCut
+toeFleetFormalGapMaxCut =
+  FleetFormalGap.canonicalFleetFormalGapMaxCut
 
 toeFleetOnlyFormalResidualDispatches :
   FleetFormalGap.dispatchAllowed FleetFormalGap.unformalisedFormalGap ≡ true
