@@ -4,7 +4,7 @@ module DASHI.Physics.YangMills.BalabanHorizontalLikelihoodResponseExact where
 -- Finite rational identities used by the full compact conditional likelihood
 -- proof. No analytic or kernel acceptance receipt is inferred from the tests.
 open import Agda.Builtin.Equality using (_≡_)
-open import Data.Rational.Base using (ℚ; _+_; _-_; _*_; 1ℚ)
+open import Data.Rational.Base using (ℚ; _+_; _-_; _*_; 0ℚ; 1ℚ)
 import Data.Rational.Tactic.RingSolver as Ring
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel; conditional)
 
@@ -94,3 +94,23 @@ signedCovarianceResponse : ∀ cross0 cross1 meanF meanG0 meanG1 →
   (cross0 - meanF * meanG0) - (cross1 - meanF * meanG1)
   ≡ (cross0 - cross1) - meanF * (meanG0 - meanG1)
 signedCovarianceResponse = Ring.solve-∀
+
+
+-- P.98 cubic replica connected response. In the basis (1,zeta),
+-- multiplication by zeta takes (x,y) to (-y,x-y), by zeta^2
+-- to (y-x,-x). A whole connected component carrying one or two
+-- marks has a nontrivial phase. Its orbit cancels before norms.
+-- u,v are the coordinates of the product of remaining marks.
+cubicPhaseOrbitReal : ∀ x y u v →
+  (x * u - y * v)
+  + ((0ℚ - y) * u - (x - y) * v)
+  + ((y - x) * u - (0ℚ - x) * v)
+  ≡ 0ℚ
+cubicPhaseOrbitReal = Ring.solve-∀
+
+cubicPhaseOrbitImag : ∀ x y u v →
+  (x * v + y * u - y * v)
+  + ((0ℚ - y) * v + (x - y) * u - (x - y) * v)
+  + ((y - x) * v + (0ℚ - x) * u - (0ℚ - x) * v)
+  ≡ 0ℚ
+cubicPhaseOrbitImag = Ring.solve-∀
