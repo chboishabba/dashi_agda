@@ -139,3 +139,4 @@ canonicalCompositionalComplianceBoundary =
     false refl
     false refl
     false refl
+  compositionalComplianceBoundary true refl false refl false refl false refl

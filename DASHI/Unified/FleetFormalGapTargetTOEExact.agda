@@ -26,6 +26,16 @@ import DASHI.Quantum.QuantumMereologySourceAtlasExact as QMSources
 import DASHI.Core.RelationalTrialecticDisambiguationExact as Disambiguation
 import DASHI.Core.CompositionalComplianceExact as Compliance
 import DASHI.Governance.Fanning2022LiteralSituatedQualifiedUseBridgeExact as FanningLiteral
+import DASHI.Core.CompositionalComplianceExact as Compliance
+import DASHI.Core.InstitutionalNormProductionExact as InstitutionalNorm
+import DASHI.Law.SensibLawLegalReasonablenessNormativityBridgeExact as LegalNorm
+import DASHI.Governance.Fanning2022LiteralSituatedQualifiedUseBridgeExact as FanningLiteral
+import DASHI.Governance.SafeJustIndicatorSystemExact as ONeillIndicators
+import DASHI.Governance.ProvisioningGeometryExact as Provisioning
+import DASHI.Governance.ONeill2018MethodsBoundaryExact as ONeillMethods
+import DASHI.Governance.Fanning2022ProjectionBoundaryExact as FanningProjection
+import DASHI.Governance.Kallis2025ClaimByClaimEvidenceRealizationExact as KallisClaims
+import DASHI.Governance.Kallis2025GDP15000UpstreamStudyBridgeExact as KallisGDP
 
 ------------------------------------------------------------------------
 -- Fleet R4/R5 selection boundary.
@@ -586,6 +596,13 @@ FanningLiteralSituatedAuthorityBoundary =
 
 fleetFanningLiteralSituatedAuthorityBoundary :
   FanningLiteralSituatedAuthorityBoundary
+-- SAFE/JUST + LEGAL COMPLIANCE TOE HANDOFF
+------------------------------------------------------------------------
+
+FanningLiteralSituatedAuthorityBoundary : Set
+FanningLiteralSituatedAuthorityBoundary = FanningLiteral.LiteralSituatedAuthorityBoundary
+
+fleetFanningLiteralSituatedAuthorityBoundary : FanningLiteralSituatedAuthorityBoundary
 fleetFanningLiteralSituatedAuthorityBoundary =
   FanningLiteral.canonicalLiteralSituatedAuthorityBoundary
 
@@ -621,6 +638,10 @@ CompositionalComplianceBoundary =
 fleetCompositionalComplianceBoundary : CompositionalComplianceBoundary
 fleetCompositionalComplianceBoundary =
   Compliance.canonicalCompositionalComplianceBoundary
+CompositionalComplianceBoundary = Compliance.CompositionalComplianceBoundary
+
+fleetCompositionalComplianceBoundary : CompositionalComplianceBoundary
+fleetCompositionalComplianceBoundary = Compliance.canonicalCompositionalComplianceBoundary
 
 fleetComplianceRetainsIntermediateWitness :
   Compliance.CompositionalComplianceBoundary.downstreamReceiptRetainsIntermediateWitness
@@ -669,12 +690,14 @@ record SafeJustLegalGovernanceBoundary : Set where
     discharged584FibresRetargeted : Bool
     discharged584FibresRetargetedIsFalse :
       discharged584FibresRetargeted ≡ false
+    discharged584FibresRetargetedIsFalse : discharged584FibresRetargeted ≡ false
     only58UnformalisedFormalGapsRemainTargeted : Bool
     only58UnformalisedFormalGapsRemainTargetedIsTrue :
       only58UnformalisedFormalGapsRemainTargeted ≡ true
     esdSurfaceEditedByThisLane : Bool
     esdSurfaceEditedByThisLaneIsFalse :
       esdSurfaceEditedByThisLane ≡ false
+    esdSurfaceEditedByThisLaneIsFalse : esdSurfaceEditedByThisLane ≡ false
 
 canonicalSafeJustLegalGovernanceBoundary : SafeJustLegalGovernanceBoundary
 canonicalSafeJustLegalGovernanceBoundary =
@@ -687,12 +710,14 @@ canonicalSafeJustLegalGovernanceBoundary =
     false refl
     true refl
     false refl
+    true refl false refl false refl true refl false refl false refl true refl false refl
 
 SafeJustLegalGovernanceZKPFrame : Set
 SafeJustLegalGovernanceZKPFrame = ParetoSnowball.TOEZKPFrame
 
 canonicalSafeJustLegalGovernanceZKPFrame :
   SafeJustLegalGovernanceZKPFrame
+canonicalSafeJustLegalGovernanceZKPFrame : SafeJustLegalGovernanceZKPFrame
 canonicalSafeJustLegalGovernanceZKPFrame =
   ParetoSnowball.toe-zkp-frame
     "O: converge literal safe-and-just evidence, legal compliance handoffs, and semantic non-promotion into the existing DASHI TOE"
@@ -708,3 +733,268 @@ canonicalSafeJustLegalGovernanceZKPFrame =
     false
     false
     false
+    "P: canonical golden Agda owners exist; source attribution remains intact; ESD surfaces are read-only"
+    "G: ITIL, ISO 9000/42001/27001/27701/23894/9241, NIST AI RMF, Six Sigma, and C4/PlantUML are process lenses only; meta-introspector attribution remains separate"
+    "F: TOE root and Unifier expose the same literal-data, compliance, and operational-record non-promotion receipts"
+    "verification: related_symbols/discover/round_lineage locally; trust-escape scan; ESD diff scan; exact-head Agda kernel check"
+    false false false false
+
+
+------------------------------------------------------------------------
+-- INSTITUTIONAL NORM TRANSMISSION TOE HANDOFF
+------------------------------------------------------------------------
+
+SettlementTransmissionBoundary : Set
+SettlementTransmissionBoundary = InstitutionalNorm.SettlementTransmissionBoundary
+
+IndustryConventionCreatesFederalLaw : Set
+IndustryConventionCreatesFederalLaw =
+  InstitutionalNorm.IndustryConventionCreatesFederalLaw
+
+SettlementCreatesSupremeCourtHolding : Set
+SettlementCreatesSupremeCourtHolding =
+  InstitutionalNorm.SettlementCreatesSupremeCourtHolding
+
+SettlementCreatesConstitutionalPrecedent : Set
+SettlementCreatesConstitutionalPrecedent =
+  InstitutionalNorm.SettlementCreatesConstitutionalPrecedent
+
+SameVisiblePolicyImpliesSameAuthoritySource : Set
+SameVisiblePolicyImpliesSameAuthoritySource =
+  InstitutionalNorm.SameVisiblePolicyImpliesSameAuthoritySource
+
+fleetSettlementTransmissionBoundary : SettlementTransmissionBoundary
+fleetSettlementTransmissionBoundary =
+  InstitutionalNorm.canonicalSettlementTransmissionBoundary
+
+fleetIndustryConventionDoesNotCreateFederalLaw :
+  InstitutionalNorm.IndustryConventionCreatesFederalLaw → ⊥
+fleetIndustryConventionDoesNotCreateFederalLaw =
+  InstitutionalNorm.industryConventionDoesNotCreateFederalLaw
+
+fleetSettlementDoesNotCreateSupremeCourtHolding :
+  InstitutionalNorm.SettlementCreatesSupremeCourtHolding → ⊥
+fleetSettlementDoesNotCreateSupremeCourtHolding =
+  InstitutionalNorm.settlementDoesNotCreateSupremeCourtHolding
+
+fleetSettlementDoesNotCreateConstitutionalPrecedent :
+  InstitutionalNorm.SettlementCreatesConstitutionalPrecedent → ⊥
+fleetSettlementDoesNotCreateConstitutionalPrecedent =
+  InstitutionalNorm.settlementDoesNotCreateConstitutionalPrecedent
+
+fleetSameVisiblePolicyDoesNotImplySameAuthoritySource :
+  InstitutionalNorm.SameVisiblePolicyImpliesSameAuthoritySource → ⊥
+fleetSameVisiblePolicyDoesNotImplySameAuthoritySource =
+  InstitutionalNorm.sameVisiblePolicyDoesNotImplySameAuthoritySource
+
+SettlementNormTransmissionZKPFrame : Set
+SettlementNormTransmissionZKPFrame = ParetoSnowball.TOEZKPFrame
+
+canonicalSettlementNormTransmissionZKPFrame :
+  SettlementNormTransmissionZKPFrame
+canonicalSettlementNormTransmissionZKPFrame =
+  ParetoSnowball.toe-zkp-frame
+    "O: formalize settlement-mediated norm transmission without promoting convergence into generally binding law"
+    "R: reuse InstitutionalNormProductionExact, query-indexed adequacy, authority routing, and the existing TOE handoff"
+    "C: extend the canonical institutional-norm owner and expose aliases only; do not create a parallel settlement calculus"
+    "S: party obligation, platform policy, competitor adoption, industry convention, and generally binding law remain distinct"
+    "L: one disjoint governance lane; the 584 discharged fibres remain outside the 58-gap target"
+    "P: a settlement source, party scope, policy surface, and authority source must be typed before downstream claims"
+    "G: ITIL, ISO 9000/42001/27001/27701/23894/9241, NIST AI RMF, Six Sigma, and C4/PlantUML are process lenses only"
+    "F: TOE and Unifier export non-promotion receipts; same visible policy does not imply the same authority source"
+    "verification: reuse-first code search; trust-escape scan; ESD diff scan; exact-head Agda kernel check"
+    false false false false
+
+
+------------------------------------------------------------------------
+-- SAFE/JUST PAPER-CHAIN TOE NORMALIZATION
+--
+-- Golden source chain:
+--   O'Neill et al. 2018 -> Fanning et al. 2022 -> Kallis et al. 2025.
+--
+-- This facade does not own the domain mathematics.  It only makes the
+-- canonical non-promotion boundaries reachable from the Fleet/TOE surface.
+------------------------------------------------------------------------
+
+ONeillCountProjectionBoundary : Set
+ONeillCountProjectionBoundary = ONeillIndicators.CountProjectionBoundary
+
+fleetONeillCountProjectionBoundary : ONeillCountProjectionBoundary
+fleetONeillCountProjectionBoundary =
+  ONeillIndicators.canonicalCountProjectionBoundary
+
+fleetONeillSameBioCountDoesNotRecoverCO2 :
+  ONeillIndicators.co2Over ONeillIndicators.bioA ≡
+  ONeillIndicators.co2Over ONeillIndicators.bioB → ⊥
+fleetONeillSameBioCountDoesNotRecoverCO2 =
+  ONeillIndicators.sameBioCountDoesNotRecoverCO2
+
+ONeillUniversalImpossibilityPromotion : Set
+ONeillUniversalImpossibilityPromotion =
+  ONeillMethods.UniversalImpossibilityCertificate
+
+fleetONeillObservedResultDoesNotCreateUniversalImpossibility :
+  ONeillUniversalImpossibilityPromotion → ⊥
+fleetONeillObservedResultDoesNotCreateUniversalImpossibility =
+  ONeillMethods.paperDoesNotSupplyUniversalImpossibility
+
+ProvisioningBoundary : Set
+ProvisioningBoundary = Provisioning.ProvisioningBoundary
+
+fleetProvisioningBoundary : ProvisioningBoundary
+fleetProvisioningBoundary =
+  Provisioning.canonicalProvisioningBoundary
+
+ProvisioningTreatmentEffectPromotion : Set
+ProvisioningTreatmentEffectPromotion =
+  Provisioning.IdentifiedProvisioningTreatmentEffect
+
+fleetObservedProvisioningResidualDoesNotIdentifyTreatmentEffect :
+  ProvisioningTreatmentEffectPromotion → ⊥
+fleetObservedProvisioningResidualDoesNotIdentifyTreatmentEffect =
+  Provisioning.observedResidualDoesNotSupplyTreatmentIdentification
+
+FanningProjectionBoundary : Set
+FanningProjectionBoundary = FanningProjection.FanningProjectionBoundary
+
+fleetFanningProjectionBoundary : FanningProjectionBoundary
+fleetFanningProjectionBoundary =
+  FanningProjection.canonicalFanningProjectionBoundary
+
+fleetFanningExtentDoesNotRecoverIndicatorVector :
+  FanningProjection.FanningProjectionBoundary.extentViewRecoversIndicatorVector
+    FanningProjection.canonicalFanningProjectionBoundary ≡ false
+fleetFanningExtentDoesNotRecoverIndicatorVector = refl
+
+FanningBAUNotObservationReceipt : Set
+FanningBAUNotObservationReceipt =
+  FanningProjection.FanningProjectionBoundary.BAUProjectionIsObserved2050Outcome
+    FanningProjection.canonicalFanningProjectionBoundary ≡ false
+
+fleetFanningBAUProjectionIsNotObserved2050Outcome :
+  FanningBAUNotObservationReceipt
+fleetFanningBAUProjectionIsNotObserved2050Outcome = refl
+
+GDP15000UpstreamBoundary : Set
+GDP15000UpstreamBoundary = KallisGDP.GDP15000UpstreamBoundary
+
+fleetGDP15000UpstreamBoundary : GDP15000UpstreamBoundary
+fleetGDP15000UpstreamBoundary =
+  KallisGDP.canonicalGDP15000UpstreamBoundary
+
+GDP15000CausalConsumerPromotion : Set
+GDP15000CausalConsumerPromotion =
+  KallisClaims.AdequateFor
+    KallisClaims.gdp15000Realization
+    KallisClaims.causalMechanismConsumer
+
+fleetGDP15000DoesNotOpenCausalConsumer :
+  GDP15000CausalConsumerPromotion → ⊥
+fleetGDP15000DoesNotOpenCausalConsumer =
+  KallisGDP.upstreamStudyDoesNotOpenCausalConsumer
+
+record SafeJustPaperChainBoundary : Set where
+  constructor safe-just-paper-chain-boundary
+  field
+    agdaIsGoldenFormalAuthority : Bool
+    agdaIsGoldenFormalAuthorityIsTrue :
+      agdaIsGoldenFormalAuthority ≡ true
+    countProjectionRecoversIndicatorCoordinates : Bool
+    countProjectionRecoversIndicatorCoordinatesIsFalse :
+      countProjectionRecoversIndicatorCoordinates ≡ false
+    observedCountryResultCreatesUniversalImpossibility : Bool
+    observedCountryResultCreatesUniversalImpossibilityIsFalse :
+      observedCountryResultCreatesUniversalImpossibility ≡ false
+    resourceQuantityAloneDeterminesNeedOutcome : Bool
+    resourceQuantityAloneDeterminesNeedOutcomeIsFalse :
+      resourceQuantityAloneDeterminesNeedOutcome ≡ false
+    observedProvisioningGapIdentifiesCausalTreatmentEffect : Bool
+    observedProvisioningGapIdentifiesCausalTreatmentEffectIsFalse :
+      observedProvisioningGapIdentifiesCausalTreatmentEffect ≡ false
+    fanningAggregateExtentRecoversIndicatorVector : Bool
+    fanningAggregateExtentRecoversIndicatorVectorIsFalse :
+      fanningAggregateExtentRecoversIndicatorVector ≡ false
+    fanningBAUProjectionIsObservedFutureOutcome : Bool
+    fanningBAUProjectionIsObservedFutureOutcomeIsFalse :
+      fanningBAUProjectionIsObservedFutureOutcome ≡ false
+    gdp15000PatternIsUniversalCausalThreshold : Bool
+    gdp15000PatternIsUniversalCausalThresholdIsFalse :
+      gdp15000PatternIsUniversalCausalThreshold ≡ false
+    descriptiveEvidenceCreatesPolicyMandate : Bool
+    descriptiveEvidenceCreatesPolicyMandateIsFalse :
+      descriptiveEvidenceCreatesPolicyMandate ≡ false
+    leanMirrorCreatesAgdaAuthority : Bool
+    leanMirrorCreatesAgdaAuthorityIsFalse :
+      leanMirrorCreatesAgdaAuthority ≡ false
+    existingLiteralLegalGovernanceBoundaryPreserved : Bool
+    existingLiteralLegalGovernanceBoundaryPreservedIsTrue :
+      existingLiteralLegalGovernanceBoundaryPreserved ≡ true
+
+canonicalSafeJustPaperChainBoundary : SafeJustPaperChainBoundary
+canonicalSafeJustPaperChainBoundary =
+  safe-just-paper-chain-boundary
+    true refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    false refl
+    true refl
+
+SafeJustPaperChainZKPFrame : Set
+SafeJustPaperChainZKPFrame = ParetoSnowball.TOEZKPFrame
+
+canonicalSafeJustPaperChainZKPFrame : SafeJustPaperChainZKPFrame
+canonicalSafeJustPaperChainZKPFrame =
+  ParetoSnowball.toe-zkp-frame
+    "O: normalize the O'Neill 2018 -> Fanning 2022 -> Kallis 2025 safe-and-just evidence chain into the existing DASHI TOE"
+    "R: reuse canonical indicator, provisioning, methods, projection, claim-authority, literal-data, compliance, and Fleet owners"
+    "C: expose exact aliases and non-promotion receipts; do not create a second safe-and-just calculus"
+    "S: count summaries, aggregate extents, forecasts, descriptive GDP associations, operational records, and Lean mirrors do not self-promote"
+    "L: one governance normalization lane; the 584 discharged fibres remain discharged and the 44 contradiction gaps remain separate"
+    "P: the three source papers and canonical Agda owners exist; source attribution remains attached; ESD surfaces are read-only"
+    "G: ITIL, ISO 9000/42001/27001/27701/23894/9241, NIST AI RMF, Six Sigma, and C4/PlantUML are process lenses only"
+    "F: TOE, Unifier, and Unified.Everything expose the same paper-chain and legal-governance boundaries"
+    "verification: search/reuse first; local related/discover/lineage when available; trust-escape scan; ESD diff scan; exact-head Agda kernel receipt"
+    false false false false
+
+
+Meta2026SettlementNormCalibration : Set
+Meta2026SettlementNormCalibration =
+  LegalNorm.Meta2026SettlementNormCalibration
+
+fleetMeta2026SettlementNormCalibration :
+  Meta2026SettlementNormCalibration
+fleetMeta2026SettlementNormCalibration =
+  LegalNorm.canonicalMeta2026SettlementNormCalibration
+
+fleetMetaSettlementAloneLegallyBindsCompetitors : Bool
+fleetMetaSettlementAloneLegallyBindsCompetitors =
+  LegalNorm.settlementAloneLegallyBindsTikTokOrYouTube
+    LegalNorm.canonicalMeta2026SettlementNormCalibration
+
+fleetMetaSettlementDoesNotBindCompetitors :
+  fleetMetaSettlementAloneLegallyBindsCompetitors ≡ false
+fleetMetaSettlementDoesNotBindCompetitors = refl
+
+fleetMetaSettlementCreatesFederalStatute : Bool
+fleetMetaSettlementCreatesFederalStatute =
+  LegalNorm.settlementCreatesFederalStatute
+    LegalNorm.canonicalMeta2026SettlementNormCalibration
+
+fleetMetaSettlementDoesNotCreateFederalStatute :
+  fleetMetaSettlementCreatesFederalStatute ≡ false
+fleetMetaSettlementDoesNotCreateFederalStatute = refl
+
+fleetJMDPosterCreatesLegalAuthority : Bool
+fleetJMDPosterCreatesLegalAuthority =
+  LegalNorm.jmdPosterCreatesLegalAuthority
+    LegalNorm.canonicalMeta2026SettlementNormCalibration
+
+fleetJMDPosterDoesNotCreateLegalAuthority :
+  fleetJMDPosterCreatesLegalAuthority ≡ false
+fleetJMDPosterDoesNotCreateLegalAuthority = refl

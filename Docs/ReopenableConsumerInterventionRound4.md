@@ -166,6 +166,25 @@ Necula retains source attribution for the proof-carrying-code reference.
 The canonical source record is CMU-CS-98-154.
 
 No DOI is asserted for that thesis in this repository.
+The golden implementation reuses existing Agda owners.
+
+It reuses DASHI.Core.CompositionalComplianceExact.
+
+It reuses DASHI.Governance.Fanning2022LiteralSituatedQualifiedUseBridgeExact.
+
+It reuses DASHI.Unified.FleetFormalGapTargetTOEExact.
+
+DASHI.EverythingTOESymmetryResolved369 and DASHI.Unifier export the same receipts.
+
+Fanning et al. retain source ownership for The social shortfall and ecological overshoot of nations.
+
+The DOI is 10.1038/s41893-021-00799-z.
+
+Necula retains source attribution for Compiling with Proofs.
+
+The source record is CMU-CS-98-154.
+
+This repository does not assert a DOI for that thesis.
 
 Bitansky, Canetti, Chiesa, and Tromer retain source attribution for recursive proof-carrying-data composition.
 
@@ -186,6 +205,7 @@ A literal Fanning source row does not create causal authority.
 A literal Fanning source row does not create policy decision authority.
 
 A downstream compliance proof must retain the typed intermediate witness.
+A downstream compliance proof retains the typed intermediate witness.
 
 Endpoint equality alone does not replace that witness.
 
@@ -206,6 +226,19 @@ Add only aliases and exact boundary receipts.
 S is the safety invariant.
 
 Evidence, citation, operational records, and endpoint equality do not self-promote into legal or policy authority.
+The objective is TOE convergence for literal evidence and legal compliance handoffs.
+
+R is reuse.
+
+Reuse canonical Agda owners before extension.
+
+C is construction.
+
+Add aliases and exact boundary receipts only.
+
+S is the safety invariant.
+
+Evidence and operational records do not self-promote into legal, causal, or decision authority.
 
 L is the lane.
 
@@ -222,6 +255,17 @@ The canonical Agda owners must exist.
 The source identifiers must remain unchanged.
 
 ESD surfaces are read-only.
+The 584 discharged fibres stay discharged.
+
+Only the 58 unformalised formal gaps remain targeted.
+
+P is the precondition set.
+
+Golden Agda owners exist.
+
+Source identifiers remain stable.
+
+ESD surfaces remain read-only.
 
 G is governance.
 
@@ -244,6 +288,13 @@ NIST AI RMF 1.0 and NIST AI 600-1 are risk-management lenses.
 C4 and PlantUML are architecture documentation lenses.
 
 None of these statements claim certification.
+ISO 9241 standards are usability and human-centred-design lenses.
+
+NIST AI RMF is a risk-management lens.
+
+C4 and PlantUML are architecture documentation lenses.
+
+These statements do not claim certification.
 
 F is the postcondition set.
 
@@ -274,6 +325,15 @@ Run duplicate and related-symbol discovery before writing.
 Run the repository preflight referee when it is available locally.
 
 Scan the changed Agda files for trust escapes.
+The literal-data non-promotion proofs remain exact.
+
+The operational-record non-promotion proofs remain exact.
+
+The compositional-compliance invariant remains exact.
+
+### Verification
+
+Run related_symbols, discover, and round_lineage before new construction.
 
 Reject postulate.
 
@@ -286,3 +346,4 @@ Reject NO_POSITIVITY_CHECK.
 Check that no ESD path changed.
 
 Run the focused Agda kernel check on the exact head before claiming kernel success.
+Run the exact-head Agda kernel check before claiming kernel success.
