@@ -279,4 +279,18 @@ theorem signed_division_lower {w l L logH : ℝ}
     apply (div_le_div_iff₀ hl hlog).2
     exact mul_le_mul_of_nonpos_left hlo (le_of_not_ge hw)
 
+-- Normalize the original finite Icc sum to a range with an explicit
+-- two-index guard, for proof-producing concrete rational evaluation.
+theorem powerBudget_range (h : ℕ) (rl rh : ℕ → ℕ) :
+    powerBudget h rl rh =
+      ∑ j ∈ Finset.range (Nat.log 2 h+1),
+        if 2≤j then ((rh j-rl j : ℕ):ℝ)/(j:ℝ) else 0 := by
+  classical
+  unfold powerBudget
+  rw [← Finset.sum_filter]
+  congr 1
+  ext j
+  simp only [Finset.mem_Icc,Finset.mem_filter,Finset.mem_range]
+  omega
+
 end Dashi.GRHEPLocalPowerBudgetExact

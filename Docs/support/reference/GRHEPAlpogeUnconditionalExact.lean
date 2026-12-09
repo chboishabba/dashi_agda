@@ -228,4 +228,57 @@ theorem exhausted_frame_lower_consistency {q a lo cur hi k : ℕ} {bs : List Boo
 #print axioms Dashi.GRHJournalEuclideanExact.frameTrace_next
 #print axioms Dashi.GRHJournalEuclideanExact.frameTrace_exhausted
 
+-- Literal native EP3 numerical receiver. Each arithmetic premise is
+-- a finite rational enclosure or integer power comparison. No supplied
+-- analytic estimate, proper-power bound, or prime-count authority.
+open Dashi.GRHEPWeightedIntervalExact Dashi.GRHEPLocalPowerBudgetExact in
+theorem unconditional_weighted_enclosed_interval_count {q a lo hi k : ℕ} [NeZero q]
+    (hq : 3≤q) (hlo : 2≤lo) (hlh : lo≤hi) (ha : a.Coprime q)
+    (rl rh : ℕ → ℕ)
+    (hroots : ∀ j ∈ Finset.Icc 2 (Nat.log 2 hi),
+       RootBracket lo j (rl j) ∧ RootBracket hi j (rh j))
+    {phiL phiU Q V Xq l0 L0 X0 l1 L1 X1 : ℝ}
+    (hphi0 : 0<phiL) (hphiL : phiL≤(q.totient:ℝ))
+    (hphiU : (q.totient:ℝ)≤phiU)
+    (hqlog : 1≤Real.log (q:ℝ)) (hQ : Real.log (q:ℝ)≤Q)
+    (hV : Real.log Q≤V) (hXq : 0≤Xq) (hXqsq : (q:ℝ)≤Xq^2)
+    (hl0 : 0<l0) (hl0x : l0≤Real.log (lo:ℝ))
+    (hL0 : Real.log (lo:ℝ)≤L0) (hX0 : 0≤X0) (hX0sq : (lo:ℝ)≤X0^2)
+    (hl1 : 0<l1) (hl1x : l1≤Real.log (hi:ℝ))
+    (hL1 : Real.log (hi:ℝ)≤L1) (hX1 : 0≤X1) (hX1sq : (hi:ℝ)≤X1^2)
+    (hk : k=0 ∨
+      let R := weightedR1Upper q Q V Xq
+      let w := ((hi:ℝ)-(lo:ℝ))/phiU-
+        weightedErrorUpper phiL Q l0 L0 X0 R-
+        weightedErrorUpper phiL Q l1 L1 X1 R
+      (k:ℝ)-1≤w/(if 0≤w then L1 else l1)-powerBudget hi rl rh) :
+    k≤publicCount q a hi-publicCount q a lo := by
+  rcases hk with rfl | hk
+  · exact Nat.zero_le _
+  let R := weightedR1Upper q Q V Xq
+  let w := ((hi:ℝ)-(lo:ℝ))/phiU-
+        weightedErrorUpper phiL Q l0 L0 X0 R-
+        weightedErrorUpper phiL Q l1 L1 X1 R
+  change (k:ℝ)-1≤w/(if 0≤w then L1 else l1)-powerBudget hi rl rh at hk
+  have hR : epR1 q≤R := epR1_le_weightedR1Upper hq hqlog hQ hV hXq hXqsq
+  have hE0 := epError_le_weightedErrorUpper hq hlo hphi0 hphiL hQ
+    hl0 hl0x hL0 hX0 hX0sq hR
+  have hE1 := epError_le_weightedErrorUpper hq (hlo.trans hlh) hphi0 hphiL hQ
+    hl1 hl1x hL1 hX1 hX1sq hR
+  have hM := weighted_main_lower (q:=q) hq hlh hphiU
+  have hW : w≤(hi:ℝ)/(q.totient:ℝ)-(lo:ℝ)/(q.totient:ℝ)-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q lo-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q hi := by
+    dsimp [w]
+    linarith only [hM,hE0,hE1]
+  have hD := signed_division_lower (w:=w) hl1 hl1x hL1
+  exact unconditional_weighted_interval_count hq hlo hlh ha rl rh hroots hW
+    (Or.inr (by linarith only [hk,hD]))
+
+#print axioms unconditional_weighted_enclosed_interval_count
+#print axioms Dashi.GRHEPWeightedIntervalExact.epR1_le_weightedR1Upper
+#print axioms Dashi.GRHEPWeightedIntervalExact.epError_le_weightedErrorUpper
+#print axioms Dashi.GRHEPWeightedIntervalExact.weighted_main_lower
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.powerBudget_range
+
 end Dashi.GRHEPAlpogeUnconditionalExact
