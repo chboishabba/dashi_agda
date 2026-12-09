@@ -789,3 +789,19 @@ The finite recurrence is not an infinite-series convergence proof.
 Physical frame geometry, norm/tail semantics for interval arithmetic,
 strict contraction acquisition, general scattering and local kernel
 acceptance remain open. No CI or kernel execution.
+
+
+## Receiver-box producer and coarsening — 2026-12-09
+
+Native 040b10c6 extends the original bounded source grammar to uniform
+pointwise Q40 receiver boxes; 68d32bc1 retains multiple demand cuts with
+source-row inverse incidence and total row cap; 156b9c9e acquires a
+complete receiver partition, explicitly retains unresolved leaves and
+coarsens equal admitted child observations. Existing PointwiseCut
+source-add/receiver-select semantics remain unchanged.
+ReceiverObservationCoarsening in the original regional owner proves
+that a common pointwise observation on a covered pair of child domains
+is also valid on the parent; closedSplit establishes the finite
+integer axis cover. Native midpoint, signed coordinate correspondence,
+sound classifier production, persistent revision-local admission tree,
+physical geometry edit and kernel acceptance are separate gates.

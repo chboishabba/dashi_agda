@@ -536,3 +536,42 @@ module MaterialColumnResidual where
     rewrite *-distribˡ-+ cap (magnitude a) (magnitudes as) =
       +-mono-≤ (*-mono-≤ (weightBound a) ≤-refl)
                 (weightedBound cap as)
+
+
+-- Receiver children are alternative domains, not additive fields.
+-- A common admitted observation on a complete cover is sufficient
+-- for the parent even when its own numerical enclosure is too wide.
+module ReceiverObservationCoarsening where
+  open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+  import Data.Nat.Properties as N
+
+  coarsenCover : ∀ {X A : Set} (observe : X → A)
+    (Parent Left Right : X → Set) (code : A) →
+    (∀ x → Parent x → Left x ⊎ Right x) →
+    (∀ x → Left x → observe x ≡ code) →
+    (∀ x → Right x → observe x ≡ code) →
+    ∀ x → Parent x → observe x ≡ code
+  coarsenCover observe Parent Left Right code cover left right x p
+    with cover x p
+  ... | inj₁ l = left x l
+  ... | inj₂ r = right x r
+
+  Closed : Nat → Nat → Nat → Set
+  Closed lo hi x = (lo ≤ x) × (x ≤ hi)
+
+  closedSplit : ∀ lo mid hi x →
+    Closed lo hi x → Closed lo mid x ⊎ Closed mid hi x
+  closedSplit lo mid hi x (l , h) with N.≤-total x mid
+  ... | inj₁ xm = inj₁ (l , xm)
+  ... | inj₂ mx = inj₂ (mx , h)
+
+  -- Use one axis at a time, retaining the other coordinate through
+  -- the split. The signed Q40 receiver coordinate can be translated
+  -- into a nonnegative integer grid before this finite cover lemma.
+  closedCode : ∀ {A : Set} (observe : Nat → A) lo mid hi code →
+    (∀ x → Closed lo mid x → observe x ≡ code) →
+    (∀ x → Closed mid hi x → observe x ≡ code) →
+    ∀ x → Closed lo hi x → observe x ≡ code
+  closedCode observe lo mid hi code =
+    coarsenCover observe (Closed lo hi) (Closed lo mid)
+      (Closed mid hi) code (closedSplit lo mid hi)
