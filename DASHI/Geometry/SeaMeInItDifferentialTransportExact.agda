@@ -718,3 +718,45 @@ regionalSumReopen : (x : Nat × Nat) →
   (proj₁ (regionalSumWithSeparator x) ∸ proj₂ (regionalSumWithSeparator x))
   ≡ proj₁ x
 regionalSumReopen (a , s) = cancelNuisance a s
+
+
+-- A finite roster's true material identity must be retained by every
+-- necessary filter. A singleton only identifies the identity under
+-- this completeness premise. Fullbright is not injective in general.
+data MaterialCandidate (a : Nat) : List Nat → Set where
+  candidateHere : ∀ {as} → MaterialCandidate a (a ∷ as)
+  candidateThere : ∀ {b as} → MaterialCandidate a as →
+    MaterialCandidate a (b ∷ as)
+
+singletonMaterial : ∀ {a b} → MaterialCandidate a (b ∷ []) → a ≡ b
+singletonMaterial candidateHere = refl
+singletonMaterial (candidateThere ())
+
+module CanonicalCandidateFilter (keep : Nat → Bool) where
+  retain : List Nat → List Nat
+  retain [] = []
+  retain (a ∷ as) with keep a
+  ... | true = a ∷ retain as
+  ... | false = retain as
+
+  retainActual : ∀ {a as} → MaterialCandidate a as →
+    keep a ≡ true → MaterialCandidate a (retain as)
+  retainActual {a} candidateHere p rewrite p = candidateHere
+  retainActual (candidateThere {b} member) p with keep b
+  ... | true = candidateThere (retainActual member p)
+  ... | false = retainActual member p
+
+  identifyUnique : ∀ {a b as} → MaterialCandidate a as →
+    keep a ≡ true → retain as ≡ b ∷ [] → a ≡ b
+  identifyUnique {a} member p eq =
+    singletonMaterial (subst (MaterialCandidate a) eq (retainActual member p))
+
+-- Equal canonical appearance need not identify two distinct addresses.
+-- This is the finite analogue of a uniform-colour surface region.
+uniformMaterialAppearance : Nat → Nat
+uniformMaterialAppearance _ = 1
+
+uniformAppearanceCollision :
+  C.ConsumerNonDescentWitness uniformMaterialAppearance (λ a → a)
+uniformAppearanceCollision =
+  C.consumerNonDescentWitness 0 1 refl (λ ())
