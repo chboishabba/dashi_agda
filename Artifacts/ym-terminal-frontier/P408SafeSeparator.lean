@@ -57,4 +57,25 @@ theorem sumUnchangedOnSafeSupports {I X Y J : Type*}
   exact unchangedOnSafeSupport (support j) retained (F j)
     (depends j hj) (safe j hj) u v shift
 
+
+-- Integer multiples of the physical separator period preserve a fixed
+-- smooth mask. The actual smooth construction and mesh guard are analytic.
+theorem clockAlignedMask {A : Type*} (f : ℝ → A) (ell : ℝ)
+    (hp : ∀ x, f (x + ell) = f x) (n : ℕ) (x : ℝ) :
+    f (x + (n : ℝ) * ell) = f x := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.cast_succ, add_mul, one_mul, ← add_assoc, hp, ih]
+
+-- Synthesis in the reconstructed positive decrement seminorm: instantiate
+-- L with T^(n/2) (I-T)^(1/2) after the admitted ordered limits.
+theorem finitePhysicalSynthesis {J E H : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (s : Finset J) (v : J → E) (L : E →ₗ[ℂ] H) :
+    ‖L (∑ j ∈ s, v j)‖ ≤ ∑ j ∈ s, ‖L (v j)‖ := by
+  rw [map_sum]
+  exact norm_sum_le _ _
+
 end DASHI.YM.P408
