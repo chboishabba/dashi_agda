@@ -557,3 +557,57 @@ module MaterialVisibilityFilter {Face : Set} (keep : Face → Bool)
     allHits (RTX.refineN materialVisibilityRefinement n as) ≡ allHits as
   repeatedMaterialVisibilityExact =
     RTX.iteratedRefinementPreservesObservation materialVisibilityRefinement
+
+
+-- Photometric capture: current detector adequacy is not relighting
+-- adequacy. Exact finite witnesses, not a continuous skin BRDF theorem.
+-- Prior art: Robert J. Woodham, Photometric Method for Determining
+-- Surface Orientation from Multiple Images (1980),
+-- DOI 10.1117/12.7972479; Paul Debevec, Tim Hawkins, Chris Tchou,
+-- Haarm-Pieter Duiker, Westley Sarokin, Mark Sagar, Acquiring the
+-- Reflectance Field of a Human Face (2000), DOI 10.1145/344779.344855.
+-- RTX donor: PR #6 caea98a1 SpectralObserver / pull_detector / PullIndex;
+-- PR #1588 a805e8ae RTXTransportRepresentationExact relightDefect.
+-- Do not import the unmerged specialist.
+
+mixedDetector : Nat × Nat → Nat
+mixedDetector (x , y) = x + y
+
+canonicalSpectralTarget : Nat × Nat → Nat
+canonicalSpectralTarget = proj₁
+
+mixedDetectorCollision :
+  C.ConsumerNonDescentWitness mixedDetector canonicalSpectralTarget
+mixedDetectorCollision =
+  C.consumerNonDescentWitness (1 , 0) (0 , 1) refl (λ ())
+
+additionalSpectralRowSufficient :
+  C.ConsumerSufficient
+    (λ s → mixedDetector s , canonicalSpectralTarget s)
+    canonicalSpectralTarget
+additionalSpectralRowSufficient x y eq = cong proj₂ eq
+
+-- A product is a detector reading; neither factor is recoverable
+-- solely from the reading without a calibrated lighting premise.
+litReading : Nat × Nat → Nat
+litReading (reflectance , illumination) = reflectance * illumination
+
+lightingScaleCollision : C.ConsumerNonDescentWitness litReading proj₁
+lightingScaleCollision =
+  C.consumerNonDescentWitness (1 , 2) (2 , 1) refl (λ ())
+
+-- A target upper bound can be paid by the pulled observation budget
+-- and a retained residual. Nat abstraction of LP box support; signed
+-- dual/stationarity and real numerical lowering remain separate.
+photometricTargetBudget :
+  ∀ {target pulled residual observed cap : Nat} →
+  target ≤ pulled + residual → pulled ≤ observed → residual ≤ cap →
+  target ≤ observed + cap
+photometricTargetBudget p q r = ≤-trans p (+-mono-≤ q r)
+
+-- With a unit-box source, an omitted residual coefficient's absolute
+-- contribution is no larger than its mass. Reuse the existing sum owner.
+photometricResidualMass :
+  ∀ {rows : List (Nat × Nat)} → WeightedEnvelope 1 rows →
+  weightedTotal rows ≤ weightTotal rows * 1
+photometricResidualMass = weightedEnvelopeSound
