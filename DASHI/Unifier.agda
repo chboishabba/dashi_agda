@@ -758,6 +758,18 @@ balabanRGClayPromotionStillFalse :
 balabanRGClayPromotionStillFalse =
   BalabanRGTOE.balabanRGClayPromotionStillFalse
 
+unifierBalabanContinuumLimitReceipt : BalabanRGTOE.BalabanContinuumLimitReceipt
+unifierBalabanContinuumLimitReceipt = BalabanRGTOE.balabanContinuumLimitReceipt
+
+unifierBalabanContinuumLimitPromotionImpossible : BalabanRGTOE.BalabanContinuumLimitPromotion → ⊥
+unifierBalabanContinuumLimitPromotionImpossible = BalabanRGTOE.balabanContinuumLimitPromotionImpossible
+
+unifierDepthContinuumLimitReceipt : BalabanRGTOE.DepthContinuumLimitReceipt
+unifierDepthContinuumLimitReceipt = BalabanRGTOE.depthContinuumLimitReceipt
+
+unifierDepthContinuumLimitPromotionImpossible : BalabanRGTOE.DepthContinuumLimitPromotion → ⊥
+unifierDepthContinuumLimitPromotionImpossible = BalabanRGTOE.depthContinuumLimitPromotionImpossible
+
 
 unifierBalabanContinuumLimitReceipt :
   BalabanRGTOE.BalabanContinuumLimitReceipt

@@ -3,6 +3,7 @@ module DASHI.Unified.BalabanRGTOEMaxCutValidation where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Bool using (false; true)
+open import Agda.Builtin.Bool using (false)
 open import Data.Empty using (⊥)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel)
@@ -672,6 +673,13 @@ physicsBalabanContinuumLimitReceiptMatchesOwner :
   ≡ Balaban.balabanContinuumLimitReceipt
 physicsBalabanContinuumLimitReceiptMatchesOwner = refl
 
+  TOE.toeBalabanContinuumLimitReceipt ≡ Balaban.balabanContinuumLimitReceipt
+toeBalabanContinuumLimitReceiptMatchesOwner = refl
+
+unifierBalabanContinuumLimitReceiptMatchesOwner :
+  Unifier.unifierBalabanContinuumLimitReceipt ≡ Balaban.balabanContinuumLimitReceipt
+unifierBalabanContinuumLimitReceiptMatchesOwner = refl
+
 toeBalabanContinuumLimitPromotionImpossible :
   Balaban.BalabanContinuumLimitPromotion → ⊥
 toeBalabanContinuumLimitPromotionImpossible =
@@ -702,6 +710,14 @@ physicsDepthContinuumLimitReceiptMatchesOwner :
   ≡ Balaban.depthContinuumLimitReceipt
 physicsDepthContinuumLimitReceiptMatchesOwner = refl
 
+toeDepthContinuumLimitReceiptMatchesOwner :
+  TOE.toeDepthContinuumLimitReceipt ≡ Balaban.depthContinuumLimitReceipt
+toeDepthContinuumLimitReceiptMatchesOwner = refl
+
+unifierDepthContinuumLimitReceiptMatchesOwner :
+  Unifier.unifierDepthContinuumLimitReceipt ≡ Balaban.depthContinuumLimitReceipt
+unifierDepthContinuumLimitReceiptMatchesOwner = refl
+
 toeDepthContinuumLimitPromotionImpossible :
   Balaban.DepthContinuumLimitPromotion → ⊥
 toeDepthContinuumLimitPromotionImpossible =
@@ -711,6 +727,19 @@ unifierDepthContinuumLimitPromotionImpossible :
   Balaban.DepthContinuumLimitPromotion → ⊥
 unifierDepthContinuumLimitPromotionImpossible =
   Unifier.unifierDepthContinuumLimitPromotionImpossible
+
+physicsBalabanContinuumLimitReceiptMatchesOwner :
+  Physics.yangMillsBalabanContinuumLimitReceipt ≡ Balaban.balabanContinuumLimitReceipt
+physicsBalabanContinuumLimitReceiptMatchesOwner = refl
+
+physicsBalabanContinuumLimitPromotionImpossible :
+  Balaban.BalabanContinuumLimitPromotion → ⊥
+physicsBalabanContinuumLimitPromotionImpossible =
+  Physics.yangMillsBalabanContinuumLimitPromotionImpossible
+
+physicsDepthContinuumLimitReceiptMatchesOwner :
+  Physics.yangMillsDepthContinuumLimitReceipt ≡ Balaban.depthContinuumLimitReceipt
+physicsDepthContinuumLimitReceiptMatchesOwner = refl
 
 physicsDepthContinuumLimitPromotionImpossible :
   Balaban.DepthContinuumLimitPromotion → ⊥
