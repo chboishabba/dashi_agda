@@ -5398,6 +5398,7 @@ toeNavierStokesInstantaneousSnapshotClayPromotionStillFalse :
   toeNavierStokesInstantaneousSnapshotClayPromotion ≡ false
 toeNavierStokesInstantaneousSnapshotClayPromotionStillFalse =
   NSClayTOE.instantaneousSnapshotClayPromotionStillFalse
+------------------------------------------------------------------------
 -- CONTEXTUAL-SEMANTIC-FRACTRAN-TOE-MAXCUT
 ------------------------------------------------------------------------
 

@@ -5568,6 +5568,7 @@ unifierNavierStokesInstantaneousSnapshotClayPromotionStillFalse :
   unifierNavierStokesInstantaneousSnapshotClayPromotion ≡ false
 unifierNavierStokesInstantaneousSnapshotClayPromotionStillFalse =
   NSClayTOE.instantaneousSnapshotClayPromotionStillFalse
+------------------------------------------------------------------------
 -- CONTEXTUAL-SEMANTIC-FRACTRAN-TOE-MAXCUT
 ------------------------------------------------------------------------
 
