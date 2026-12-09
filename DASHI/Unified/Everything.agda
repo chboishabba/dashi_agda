@@ -498,6 +498,7 @@ import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.FleetFormalGapTOERegression
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
+import DASHI.Unified.GovernanceMaxCutParetoSnowballTOEConvergenceExact as GovernanceMaxCut
 import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
@@ -4171,3 +4172,27 @@ unifiedFleetPolarityContradictionGapsIs44 = refl
 unifiedFleetUnformalisedFormalGapsIs58 :
   FleetTOE.unformalisedFormalGaps unifiedFleetFormalGapTargetReceipt ≡ 58
 unifiedFleetUnformalisedFormalGapsIs58 = refl
+
+------------------------------------------------------------------------
+-- Governance + max-cut/Pareto/snowball convergence facade.
+------------------------------------------------------------------------
+
+unifiedGovernanceMaxCutParetoSnowballReceipt :
+  GovernanceMaxCut.GovernanceMaxCutParetoSnowballTOEReceipt
+unifiedGovernanceMaxCutParetoSnowballReceipt =
+  GovernanceMaxCut.canonicalGovernanceMaxCutParetoSnowballTOEReceipt
+
+unifiedGovernanceMaxCutParetoSnowballZKPFrame :
+  GovernanceMaxCut.GovernanceMaxCutParetoSnowballZKPFrame
+unifiedGovernanceMaxCutParetoSnowballZKPFrame =
+  GovernanceMaxCut.canonicalGovernanceMaxCutParetoSnowballZKPFrame
+
+unifiedGovernanceMaxCutBalabanScaleTransferImpossible :
+  GovernanceMaxCut.BalabanScaleTransferPromotion → ⊥
+unifiedGovernanceMaxCutBalabanScaleTransferImpossible =
+  GovernanceMaxCut.balabanScaleTransferPromotionImpossible
+
+unifiedGovernanceMaxCutIbrahimSearchPriorityNotProof :
+  GovernanceMaxCut.SearchPriorityCreatesProof → ⊥
+unifiedGovernanceMaxCutIbrahimSearchPriorityNotProof =
+  GovernanceMaxCut.ibrahimSearchPriorityDoesNotCreateProof

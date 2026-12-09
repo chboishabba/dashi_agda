@@ -729,6 +729,7 @@ toeKernelProofDoesNotEstablishSourceSemantics :
 toeKernelProofDoesNotEstablishSourceSemantics =
   Governance.kernelClosureIsNotSemanticExhaustiveness
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernance
+import DASHI.Unified.GovernanceMaxCutParetoSnowballTOEConvergenceExact as GovernanceMaxCut
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.FleetFormalGapTOERegression
@@ -7189,3 +7190,32 @@ toe369FleetExternalCountDoesNotCreateFormalDischarge =
 toe369FleetFormalGapZKPFrame : IbrahimTOE.TOEZKPFrame
 toe369FleetFormalGapZKPFrame =
   FleetTOE.canonicalFleetFormalGapZKPFrame
+
+------------------------------------------------------------------------
+-- Governance + max-cut/Pareto/snowball convergence receipt.
+------------------------------------------------------------------------
+
+toeGovernanceMaxCutParetoSnowballReceipt :
+  GovernanceMaxCut.GovernanceMaxCutParetoSnowballTOEReceipt
+toeGovernanceMaxCutParetoSnowballReceipt =
+  GovernanceMaxCut.canonicalGovernanceMaxCutParetoSnowballTOEReceipt
+
+toeGovernanceMaxCutParetoSnowballZKPFrame :
+  GovernanceMaxCut.GovernanceMaxCutParetoSnowballZKPFrame
+toeGovernanceMaxCutParetoSnowballZKPFrame =
+  GovernanceMaxCut.canonicalGovernanceMaxCutParetoSnowballZKPFrame
+
+toeGovernanceMaxCutLegalAuthorityClosed :
+  GovernanceMaxCut.SemanticPromotionAllAuthorityClosed
+toeGovernanceMaxCutLegalAuthorityClosed =
+  GovernanceMaxCut.legalSemanticAuthorityClosure
+
+toeGovernanceMaxCutBalabanScaleTransferImpossible :
+  GovernanceMaxCut.BalabanScaleTransferPromotion → ⊥
+toeGovernanceMaxCutBalabanScaleTransferImpossible =
+  GovernanceMaxCut.balabanScaleTransferPromotionImpossible
+
+toeGovernanceMaxCutIbrahimSearchPriorityNotProof :
+  GovernanceMaxCut.SearchPriorityCreatesProof → ⊥
+toeGovernanceMaxCutIbrahimSearchPriorityNotProof =
+  GovernanceMaxCut.ibrahimSearchPriorityDoesNotCreateProof
