@@ -532,3 +532,106 @@ Retain the original paper owners and their full learning obligations;
 do not promote finite inference proofs to full neural training.
 
 Owners: [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda), [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda), [native RTX #6](https://github.com/chboishabba/dashiRTX/pull/6).
+
+
+## Bounded Fourier, directional geometry and calibrated CIE observer — 2026-12-09
+
+This continues the original 369/Hyperfabric physical cut; no new
+renderer or Fourier stage topology. Previous round numerical source
+commits: CORE 34cca0c2 shares its selected predecessor traversal between
+floating and bounded carriers; 0cde55f9 adds checked outward Q40 complex
+rectangles, exact quadrant reduction and bounded Taylor roots with lazy
+plan-owned root reuse. Machin rational pi window
+[3454217652357,3454217652358]/2^40; degree-21 Taylor remainder on
+[0,pi/2] at most 2^22/22! < 2^-40. No libm accuracy premise.
+RTX 4d89bc34 consumes the bounded plan for integer optical delay ticks:
+retain exact carrier turns, quantize detuning delays, enclose the
+phase defect with 2*pi*|delta f|*sum L1(a)*|L-Lgrid|. Convert its
+complex rectangles to the existing spectral observer on Q80 energy
+units. No arbitrary real-delay or continuum quadrature claim.
+Independent 450758e2 model blob 9755f1e1cbd6d8a43468f027f8a9ade9aab7ae2e:
+2120 root, 719 selected mixed-radix, 540 optical-delay comparisons
+against 80-digit oracle; exact cancellation, inverse normalization
+and budget refusal. Widest tested root coordinate interval 19 Q40
+units. Exact rational Machin and Taylor constants independently checked.
+dd7ff329 adds CIE decimal parser, nonnegative row pullback and cell
+hulls; regrid rational energy without clipping, avoiding intermediate
+Q80 denominators in the XYZ conversion. 4e42d34e independent synthetic
+grid model blob 4b4d3bb0a0a92b4d0d1f45fe9491ee92eec9d0ae: 5000
+unclipped regrids, 9000 cell samples, 600 observer enclosures, incorrect
+checksum refusal. Both earlier models rerun locally.
+
+Current round CORE 6e6db0fe extends the same interval carrier with
+rational quotient, square, integer sqrt, upper norm and phase turns.
+An interval of turns wider than a full turn conservatively returns the
+unit coordinate square; otherwise reduce the lower endpoint exactly
+and widen by 2*pi*interval width. Checked overflow refuses. Root cache
+is immutable mathematical data; source/query memo is per execution.
+An unsuccessful query can still have generated reusable roots; no
+transactional budget or timing guarantee across calls.
+
+RTX dd44edc5 / 83f06ac0 exposes the bounded counterpart of existing
+DirectionalWave retained chirp in the existing CORE integration crate.
+Length units and cycles per length are explicit Q40 enclosures, not
+promoted floating estimates. Enclose R, normalized source/receiver
+coordinates, direction, curvature, carrier, scale and the original
+Rayleigh–Sommerfeld sufficient kernel error; refuse geometry outside
+a<1/2 or kernel tolerance. Preserve complete quadratic phase and three
+linear-amplitude moments. Aligned frequency differences of m/2 turns
+on centered texels reuse the original selected mixed-radix stages
+with shared centered-grid phase; a bounded frequency residual adds
+explicit phase error. Off-grid requests have a charged dense direct
+fold with separate term budget. Initial three dense moment arrays and
+source phase construction are paid. The bounded counterpart is not yet
+the sparse MomentSource grammar frontier or a GPU dispatcher.
+No implicit certification of f64 DirectionalWave results.
+18bb50e5 model blob 727ed509f68f832fc66fe3ed43fb1b2039a9ba77 matches
+locally executed source. 96 comparisons of enclosed directional output
+with 80-digit original scalar RS quadrature, at 400/550/700 nm and
+1/0.5 mm half-width, 10 m offset and 10 m gap. Q40 sufficient normalized
+kernel bounds respectively at 1 mm: .0009098809041461209,
+.0006617752360398299, .0005200005680308095; at .5 mm:
+.00020213956941006472, .00014702151202072855, .0001155254785771831.
+All six below .001. Model exercises center-aligned selected
+transform and direct off-grid fold; does not exercise every nonzero
+aligned bin in the new native adapter or native overflow guards.
+SVG 886b58e8 rendered and inspected; source blob
+bfc352be0b79a74aa1c958edb4c6c375ab3adf45 matches committed bytes.
+
+Formal 99716a84 extends RTXCoherentTransportExact, using the existing
+BishopMachinCrossEnvelopeBishopOrderExact original Machin real and
+all-stage 4/25^n bound, n=16, not another pi definition. Midpoint
+6908435304715/2^41 and radius 1/2^41: exact rational finite slack
+and absolute-value triangle give the native Q40 closed ball.
+Concrete scaled Taylor remainder integer comparison and centered
+character numerator identity added. Source-written; kernel replay,
+original trig-period semantic weld and ordered interval/analytic
+stage correctness still separate.
+
+Official CIE data acquisition closed at byte-identity scope.
+e5262117 vendors unchanged 471-row 360..830 nm 1 nm table via
+public colortool mirror, official SHA-256
+fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1;
+committed Git blob 9b4e3f73b4bb412a762a6d03cb8060bfea652a6e
+matches mirror. 4f003dc2/5b7b38f8 attribution CC BY-SA 4.0,
+original DOI and byte-preserving CRLF git attribute. 1baab3af
+exposes bundled CIE data and native regression source for original
+metadata sample 479 nm. 835c2cae independent exact BigInt model
+executed on committed table: 960 XYZ enclosures, 11520 cell sample
+checks, 960 signed RGB/display checks (493 channel admissions);
+same model function retained with local Node checksum wrapper.
+The data is nominal observer calibration, not monitor or full scene
+calibration. Physical source energy units, quadrature and D65 white
+normalization/adaptation are not inferred by the model.
+
+Remaining P0: original sparse regional frontier integration of
+bounded chirp, persistent colour admission summaries, local revision
+reopening and coarsening; bounded source/material/refraction/
+polarization/multiple scattering acquisition; exact spectral measure
+and white normalization; broader learned response fit with certified
+residual and original-paper obligations; native Rust/Agda/Lean
+compile and proof repair, resident Vulkan and matched PBRT/RTX
+quality/time/memory comparison. No native, kernel, CI or GPU
+execution; no claim of end-to-end renderer or work optimality.
+
+Formal owners: [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [original Machin rate](../../DASHI/Analysis/BishopMachinCrossEnvelopeBishopOrderExact.agda), [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda); native RTX [#6](https://github.com/chboishabba/dashiRTX/pull/6), CORE [#5](https://github.com/chboishabba/dashiCORE/pull/5).
