@@ -133,7 +133,7 @@ theorem classicalLi_truncation {x e : ℝ} (hx : 2≤x) (he : 0<e) (he1 : e<1) :
     norm_num
     ring
   have hsplit := intervalIntegral.integral_add_adjacent_intervals
-    (pairedLi_integrable (a:=0) (b:=e) he.le he.le he1.le)
+    (pairedLi_integrable (a:=0) (b:=e) le_rfl he.le he1.le)
     (pairedLi_integrable he.le he1.le le_rfl)
   have heq : (∫ t in 0..1-e,f t)+(∫ t in 1+e..x,f t)-classicalLi x=
       -(∫ u in 0..e,pairedLi u) := by
@@ -141,7 +141,7 @@ theorem classicalLi_truncation {x e : ℝ} (hx : 2≤x) (he : 0<e) (he1 : e<1) :
     change _-( (∫ u in 0..1,pairedLi u)+(∫ t in 2..x,f t))=_
     linarith only [hs,hpair,hsplit]
   rw [heq,abs_neg]
-  have hi := pairedLi_integrable (a:=0) (b:=e) he.le he.le he1.le
+  have hi := pairedLi_integrable (a:=0) (b:=e) le_rfl he.le he1.le
   have H0 := intervalIntegral.integral_mono_on_of_le_Ioo he.le
     (intervalIntegrable_const (c:=(0:ℝ))) hi
     (fun u hu => (pairedLi_bounds hu.1 (hu.2.trans he1)).1)
@@ -184,4 +184,204 @@ theorem classicalLi_normalization {φ : ℝ} (hφ : 2≤φ) :
 
 #print axioms classicalLi_is_original_PV
 #print axioms classicalLi_normalization
+
+-- Three logarithmic weights, with oriented primitives. The
+-- first split remains valid even when sqrt(x)<2.
+def logWeight (k : ℕ) (u : ℝ) : ℝ := 1/(u*(Real.log u)^k)
+def logPrimitive (k : ℕ) (u : ℝ) : ℝ :=
+  if k=1 then Real.log (Real.log u)
+  else if k=2 then -1/Real.log u else -1/(2*(Real.log u)^2)
+
+private theorem uIcc_gt_one {a b u : ℝ} (ha : 1<a) (hb : 1<b)
+    (hu : u∈uIcc a b) : 1<u :=
+  (lt_min ha hb).trans_le hu.1
+
+theorem logWeight_nonneg (k : ℕ) {u : ℝ} (hu : 1<u) :
+    0≤logWeight k u := by
+  have h := Real.log_pos hu
+  unfold logWeight
+  positivity
+
+theorem logWeight_integrable (k : ℕ) {a b : ℝ} (ha : 1<a) (hb : 1<b) :
+    IntervalIntegrable (logWeight k) volume a b := by
+  apply ContinuousOn.intervalIntegrable
+  unfold logWeight
+  apply continuousOn_const.div
+  · apply continuousOn_id.mul
+    apply ContinuousOn.pow
+    exact Real.continuousOn_log.mono (fun u hu => by
+      have H := uIcc_gt_one ha hb hu
+      simp; linarith)
+  · intro u hu
+    have H := uIcc_gt_one ha hb hu
+    have hl := Real.log_pos H
+    positivity
+
+theorem logPrimitive_deriv {k : ℕ} (hk : k=1 ∨ k=2 ∨ k=3)
+    {u : ℝ} (hu : 1<u) :
+    HasDerivAt (logPrimitive k) (logWeight k u) u := by
+  have h0 : 0<u := by linarith
+  have hl := Real.log_pos hu
+  have H := Real.hasDerivAt_log h0.ne'
+  rcases hk with rfl | rfl | rfl
+  · have hd := (Real.hasDerivAt_log hl.ne').comp u H
+    convert hd using 1
+    · funext z; simp [logPrimitive,Function.comp_def]
+    · simp [logWeight]
+      field_simp [h0.ne',hl.ne'] <;> ring
+  · have hd := H.inv hl.ne'
+    convert hd.neg using 1
+    · funext z; simp [logPrimitive,one_div]
+    · simp [logWeight]
+      field_simp [h0.ne',hl.ne'] <;> ring
+  · have hd := ((H.pow 2).const_mul (2:ℝ)).inv
+      (show (2:ℝ)*(Real.log u)^2≠0 by positivity)
+    convert hd.neg using 1
+    · funext z; simp [logPrimitive,one_div]
+    · simp [logWeight]
+      field_simp [h0.ne',hl.ne'] <;> ring
+
+theorem logWeight_integral {k : ℕ} (hk : k=1 ∨ k=2 ∨ k=3)
+    {a b : ℝ} (ha : 1<a) (hb : 1<b) :
+    (∫ u in a..b,logWeight k u)=logPrimitive k b-logPrimitive k a :=
+  intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun u hu => logPrimitive_deriv hk (uIcc_gt_one ha hb hu))
+    (logWeight_integrable k ha hb)
+
+private theorem rootWeight_integrable (k : ℕ) {a b : ℝ} (ha : 1<a) (hb : 1<b) :
+    IntervalIntegrable (fun u => Real.sqrt u*logWeight k u) volume a b := by
+  apply ContinuousOn.intervalIntegrable
+  apply Real.continuous_sqrt.continuousOn.mul
+  unfold logWeight
+  apply continuousOn_const.div
+  · apply continuousOn_id.mul
+    apply ContinuousOn.pow
+    exact Real.continuousOn_log.mono (fun u hu => by
+      have H := uIcc_gt_one ha hb hu
+      simp; linarith)
+  · intro u hu
+    have H := uIcc_gt_one ha hb hu
+    have hl := Real.log_pos H
+    positivity
+
+private theorem invRoot_integrable {a b : ℝ} (ha : 1<a) (hb : 1<b) :
+    IntervalIntegrable (fun u => 1/Real.sqrt u) volume a b := by
+  apply ContinuousOn.intervalIntegrable
+  exact continuousOn_const.div Real.continuous_sqrt.continuousOn
+    (fun u hu => (Real.sqrt_pos.2 (by linarith [uIcc_gt_one ha hb hu])).ne')
+
+theorem invRoot_integral {a b : ℝ} (ha : 1<a) (hb : 1<b) :
+    (∫ u in a..b,1/Real.sqrt u)=2*(Real.sqrt b-Real.sqrt a) := by
+  have H := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f:=fun u => 2*Real.sqrt u) (f':=fun u => 1/Real.sqrt u)
+    (fun u hu => by
+      have h0 : 0<u := by linarith [uIcc_gt_one ha hb hu]
+      have hs := Real.sqrt_pos.2 h0
+      convert (Real.hasDerivAt_sqrt h0.ne').const_mul (2:ℝ) using 1
+      field_simp [hs.ne'] <;> ring)
+    (invRoot_integrable ha hb)
+  linarith
+
+theorem split_log_integral {k : ℕ} (hk : k=1 ∨ k=2 ∨ k=3)
+    {x : ℝ} (hx : 3≤x) :
+    (∫ u in 2..x,Real.sqrt u*logWeight k u)≤
+      Real.sqrt (Real.sqrt x)*(logPrimitive k (Real.sqrt x)-logPrimitive k 2)+
+      (2/Real.log x)^k*2*(Real.sqrt x-Real.sqrt (Real.sqrt x)) := by
+  let X := Real.sqrt x
+  let Y := Real.sqrt X
+  let L := Real.log x
+  have hx0 : 0<x := by linarith
+  have hX0 : 0<X := Real.sqrt_pos.2 hx0
+  have hXsq : X^2=x := Real.sq_sqrt hx0.le
+  have hX : 1<X := by
+    by_contra! hn
+    nlinarith [mul_nonneg hX0.le (show 0≤1-X by linarith)]
+  have hXx : X≤x := by nlinarith [mul_nonneg hX0.le (show 0≤X-1 by linarith)]
+  have hL : 0<L := Real.log_pos (by linarith)
+  have hY : 0≤Y := Real.sqrt_nonneg _
+  have hi := logWeight_integrable k (by norm_num : (1:ℝ)<2) hX
+  have hroot := rootWeight_integrable k (by norm_num : (1:ℝ)<2) hX
+  have hfirst : (∫ u in 2..X,Real.sqrt u*logWeight k u)≤
+      Y*(∫ u in 2..X,logWeight k u) := by
+    by_cases h : 2≤X
+    · have H := intervalIntegral.integral_mono_on h hroot (hi.const_mul Y)
+        (fun u hu => mul_le_mul_of_nonneg_right
+          (Real.sqrt_le_sqrt hu.2) (logWeight_nonneg k (by linarith [hu.1])))
+      rwa [intervalIntegral.integral_const_mul] at H
+    · have h' : X≤2 := le_of_not_ge h
+      have H := intervalIntegral.integral_mono_on h' (hi.symm.const_mul Y) hroot.symm
+        (fun u hu => mul_le_mul_of_nonneg_right
+          (Real.sqrt_le_sqrt hu.1) (logWeight_nonneg k (hX.trans_le hu.1)))
+      rw [intervalIntegral.integral_const_mul] at H
+      rw [intervalIntegral.integral_symm (a:=2) (b:=X),
+        intervalIntegral.integral_symm (a:=2) (b:=X) (f:=logWeight k)]
+      linarith
+  have hlogX : Real.log X=L/2 := Real.log_sqrt hx0.le
+  let C := (2/L)^k
+  have hsecond : (∫ u in X..x,Real.sqrt u*logWeight k u)≤
+      C*(∫ u in X..x,1/Real.sqrt u) := by
+    have H := intervalIntegral.integral_mono_on hXx
+      (rootWeight_integrable k hX (by linarith))
+      ((invRoot_integrable hX (by linarith)).const_mul C) (fun u hu => by
+        have hu1 := hX.trans_le hu.1
+        have hu0 : 0<u := by linarith
+        have hs := Real.sqrt_pos.2 hu0
+        have hl := Real.log_pos hu1
+        have hlog := Real.log_le_log hX0 hu.1
+        rw [hlogX] at hlog
+        have hr : 1/Real.log u≤2/L := by
+          apply (div_le_div_iff₀ hl hL).2
+          linarith
+        have hp := pow_le_pow_left₀ (by positivity : 0≤1/Real.log u) hr k
+        have hh := mul_le_mul_of_nonneg_right hp (show 0≤1/Real.sqrt u by positivity)
+        have he : Real.sqrt u*logWeight k u=(1/Real.log u)^k*(1/Real.sqrt u) := by
+          unfold logWeight
+          rw [div_pow,one_pow]
+          field_simp [hu0.ne',hs.ne',hl.ne']
+          nlinarith [Real.sq_sqrt hu0.le]
+        rw [he]
+        exact hh)
+    rwa [intervalIntegral.integral_const_mul] at H
+  rw [logWeight_integral hk (by norm_num : (1:ℝ)<2) hX] at hfirst
+  rw [invRoot_integral hX (by linarith)] at hsecond
+  have hadd := intervalIntegral.integral_add_adjacent_intervals hroot
+    (rootWeight_integrable k hX (by linarith : 1<x))
+  change _≤Y*(logPrimitive k X-logPrimitive k 2)+C*2*(X-Y)
+  rw [← hadd]
+  dsimp [Y] at *
+  linarith
+
+-- Exact three displayed split estimates; no loss at 3<=x<4.
+theorem split_log_one {x : ℝ} (hx : 3≤x) :
+    (∫ u in 2..x,Real.sqrt u*logWeight 1 u)≤
+      Real.sqrt (Real.sqrt x)*(Real.log (Real.log x/2)-Real.log (Real.log 2))+
+      4*(Real.sqrt x-Real.sqrt (Real.sqrt x))/Real.log x := by
+  have H := split_log_integral (k:=1) (by decide) hx
+  simp only [logPrimitive,if_pos rfl,Real.log_sqrt (by linarith : 0≤x),pow_one] at H
+  convert H using 1 <;> ring
+
+theorem split_log_two {x : ℝ} (hx : 3≤x) :
+    (∫ u in 2..x,Real.sqrt u*logWeight 2 u)≤
+      Real.sqrt (Real.sqrt x)*(1/Real.log 2-2/Real.log x)+
+      8*(Real.sqrt x-Real.sqrt (Real.sqrt x))/(Real.log x)^2 := by
+  have H := split_log_integral (k:=2) (by decide) hx
+  simp only [logPrimitive,show (2:ℕ)≠1 by decide,if_false,if_pos rfl,
+    Real.log_sqrt (by linarith : 0≤x)] at H
+  have hL := Real.log_pos (show 1<x by linarith)
+  have hl := Real.log_pos (by norm_num : (1:ℝ)<2)
+  convert H using 1 <;> field_simp [hL.ne',hl.ne'] <;> ring
+
+theorem split_log_three {x : ℝ} (hx : 3≤x) :
+    (∫ u in 2..x,Real.sqrt u*logWeight 3 u)≤
+      Real.sqrt (Real.sqrt x)*(1/(2*(Real.log 2)^2)-2/(Real.log x)^2)+
+      16*(Real.sqrt x-Real.sqrt (Real.sqrt x))/(Real.log x)^3 := by
+  have H := split_log_integral (k:=3) (by decide) hx
+  simp only [logPrimitive,show (3:ℕ)≠1 by decide,show (3:ℕ)≠2 by decide,
+    if_false,Real.log_sqrt (by linarith : 0≤x)] at H
+  have hL := Real.log_pos (show 1<x by linarith)
+  have hl := Real.log_pos (by norm_num : (1:ℝ)<2)
+  convert H using 1 <;> field_simp [hL.ne',hl.ne'] <;> ring
+
+#print axioms split_log_integral
+
 end Dashi.GRHEPPublicEP1Exact
