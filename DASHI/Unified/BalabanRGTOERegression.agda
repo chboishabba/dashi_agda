@@ -341,6 +341,8 @@ balabanGoal1CLiteralSourceInstantiationLevel =
 -- Historical round numbers remain provenance only.
 -- Canonical five-package C max-cut.
 -- Historical round labels remain provenance only.
+-- The five physical packages are the authoritative C research cut.
+-- Round labels remain provenance only.
 ------------------------------------------------------------------------
 
 balabanCPhysicalPackageMaxCutCompilerLevel : ProofLevel

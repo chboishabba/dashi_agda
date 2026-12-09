@@ -674,6 +674,25 @@ unifierBalabanScaleTransferPromotionImpossible =
   Unifier.unifierBalabanScaleTransferPromotionImpossible
 
 ------------------------------------------------------------------------
+-- Direct scale-transfer non-promotion reachability.
+------------------------------------------------------------------------
+
+validationBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+validationBalabanScaleTransferPromotionImpossible =
+  Balaban.balabanScaleTransferPromotionImpossible
+
+toeBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+toeBalabanScaleTransferPromotionImpossible =
+  TOE.toeBalabanScaleTransferPromotionImpossible
+
+unifierBalabanScaleTransferPromotionImpossible :
+  Balaban.BalabanScaleTransferPromotion → ⊥
+unifierBalabanScaleTransferPromotionImpossible =
+  Unifier.unifierBalabanScaleTransferPromotionImpossible
+
+------------------------------------------------------------------------
 -- Typed continuum and depth-limit non-promotion reachability.
 -- Typed continuum/RG non-promotion reachability.
 ------------------------------------------------------------------------
