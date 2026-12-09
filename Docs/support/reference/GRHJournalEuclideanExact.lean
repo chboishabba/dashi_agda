@@ -128,4 +128,91 @@ theorem exhausted_step {q a lo cur hi c : ℕ}
     publicCount q a hi-publicCount q a lo=c :=
   exhausted_exact h hl (subgap (by omega) (next_gap hr))
 
+-- Ordered frame trace at the original first candidate. Each Boolean is
+-- admitted only with the actual prime/nonprime decision of that candidate.
+-- The external DPR1/DPJ1 decoder must still establish this premise.
+def hits : List Bool → ℕ
+  | [] => 0
+  | b :: bs => (if b then 1 else 0)+hits bs
+
+theorem hits_snoc (bs : List Bool) (b : Bool) :
+    hits (bs++[b])=hits bs+(if b then 1 else 0) := by
+  induction bs with
+  | nil => simp [hits]
+  | cons a as ih => simp [hits,ih,Nat.add_assoc]
+
+inductive FrameTrace (q a lo : ℕ) : List Bool → ℕ → Prop
+  | empty : FrameTrace q a lo [] lo
+  | first (b : Bool) :
+      (b=true ↔ (first q a lo).Prime) →
+      FrameTrace q a lo [b] (first q a lo)
+  | step {bs : List Bool} {cur : ℕ} (b : Bool) :
+      bs ≠ [] → FrameTrace q a lo bs cur →
+      (b=true ↔ (cur+q).Prime) →
+      FrameTrace q a lo (bs++[b]) (cur+q)
+
+theorem frameTrace_residue {q a lo cur : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur) (hne : bs≠[]) :
+    cur%q=a%q := by
+  induction h with
+  | empty => exact False.elim (hne rfl)
+  | first b hb => exact first_residue hq
+  | step b hn _ hb ih => exact next_residue (ih hn)
+
+theorem frameTrace_prefix {q a lo cur : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur) :
+    Prefix q a lo cur (hits bs) := by
+  classical
+  induction h with
+  | empty => exact Prefix.empty
+  | first b hb =>
+    have H := first_prefix (a:=a) (lo:=lo) hq
+    cases b <;> simp_all [hits]
+  | step b hn htr hb ih =>
+    have hr := frameTrace_residue hq htr hn
+    have H := step_prefix hq ih hr
+    rw [hits_snoc]
+    cases b <;> simp_all
+
+-- The cursor is derived from the number of verified frames; it is not
+-- an independent receipt field. For a nonempty trace it is cur+q.
+def nextAddress (q a lo : ℕ) (bs : List Bool) : ℕ :=
+  first q a lo+bs.length*q
+
+theorem frameTrace_next {q a lo cur : ℕ} {bs : List Bool}
+    (h : FrameTrace q a lo bs cur) (hne : bs≠[]) :
+    cur+q=nextAddress q a lo bs := by
+  induction h with
+  | empty => exact False.elim (hne rfl)
+  | first b hb => simp [nextAddress]
+  | step b hn _ hb ih =>
+    have H := ih hn
+    simp only [nextAddress] at H ⊢
+    simp only [List.length_append,List.length_cons,List.length_nil,zero_add,Nat.add_mul,one_mul]
+    omega
+
+theorem frameTrace_exact {q a lo cur : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur) :
+    lo≤cur ∧ publicCount q a cur-publicCount q a lo=hits bs :=
+  prefix_exact (frameTrace_prefix hq h)
+
+-- Same terminal predicate for an empty trace and an exhausted nonempty
+-- trace. No supplied NoHit assumption and no inferred analytic count.
+theorem frameTrace_exhausted {q a lo cur hi : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur)
+    (hcur : cur≤hi) (hend : hi<nextAddress q a lo bs) :
+    publicCount q a hi-publicCount q a lo=hits bs := by
+  cases h with
+  | empty =>
+    exact exhausted_empty hq hcur (by simpa [nextAddress] using hend)
+  | first b hb =>
+    have H := frameTrace_prefix hq (FrameTrace.first b hb)
+    exact exhausted_step H (first_residue hq) hcur (by simpa [nextAddress] using hend)
+  | step b hn htr hb =>
+    have tr := FrameTrace.step b hn htr hb
+    have hr := frameTrace_residue hq tr (by simp)
+    have H := frameTrace_prefix hq tr
+    have hc := frameTrace_next tr (by simp)
+    exact exhausted_step H hr hcur (by rwa [hc])
+
 end Dashi.GRHJournalEuclideanExact

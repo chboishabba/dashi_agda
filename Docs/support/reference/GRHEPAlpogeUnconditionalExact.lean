@@ -2,6 +2,8 @@ import Main
 import SchoenfeldRH.Main
 import GRHEPPublicEP1Exact
 import GRHEPIntervalAcquisitionExact
+import GRHEPLocalPowerBudgetExact
+import GRHJournalEuclideanExact
 
 /-! DASHI same-toolchain terminal composition. Source pins:
 Alpöge/Claude, Sernau et al. compact rewrite, lsernau/grh-lean
@@ -180,5 +182,50 @@ theorem unconditional_enclosed_interval_count {q a lo hi k : ℕ}
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.endpoint_seam_zero
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.rectangleChain_eq
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.publicCount_interval_compose
+
+-- Actual EP3 endpoint theorem directly pays the weighted interval receiver
+-- with the literal local power budget. The root and rational enclosures
+-- are still the arithmetic certificate's responsibility.
+theorem unconditional_weighted_interval_count {q a lo hi k : ℕ} [NeZero q]
+    (hq : 3≤q) (hlo : 2≤lo) (hlh : lo≤hi) (ha : a.Coprime q)
+    (rl rh : ℕ → ℕ)
+    (hroots : ∀ j ∈ Finset.Icc 2 (Nat.log 2 hi),
+       Dashi.GRHEPLocalPowerBudgetExact.RootBracket lo j (rl j) ∧
+       Dashi.GRHEPLocalPowerBudgetExact.RootBracket hi j (rh j))
+    {w : ℝ}
+    (hw : w ≤ (hi:ℝ)/(q.totient:ℝ)-(lo:ℝ)/(q.totient:ℝ)-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q lo-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q hi)
+    (hk : k=0 ∨ (k:ℝ)-1≤w/Real.log hi-
+      Dashi.GRHEPLocalPowerBudgetExact.powerBudget hi rl rh) :
+    k≤publicCount q a hi-publicCount q a lo := by
+  rcases hk with rfl | hk
+  · exact Nat.zero_le _
+  have hu : IsUnit (a:ZMod q) := (ZMod.isUnit_iff_coprime a q).2 ha
+  exact Dashi.GRHEPLocalPowerBudgetExact.weighted_count_of_root_brackets
+    hlh (hlo.trans hlh) rl rh hroots
+    (actual_integer_ep3_original actual_principal_source hq (a:ZMod q) hu
+      (actual_level_zero_line q) hlo)
+    (actual_integer_ep3_original actual_principal_source hq (a:ZMod q) hu
+      (actual_level_zero_line q) (hlo.trans hlh)) hw hk
+
+-- An accepted exhausted trace and accepted analytical lower bound
+-- compare on the identical public-count carrier.
+theorem exhausted_frame_lower_consistency {q a lo cur hi k : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : Dashi.GRHJournalEuclideanExact.FrameTrace q a lo bs cur)
+    (hcur : cur≤hi) (hend : hi<Dashi.GRHJournalEuclideanExact.nextAddress q a lo bs)
+    (hk : k≤publicCount q a hi-publicCount q a lo) :
+    k≤Dashi.GRHJournalEuclideanExact.hits bs := by
+  rw [Dashi.GRHJournalEuclideanExact.frameTrace_exhausted hq h hcur hend] at hk
+  exact hk
+
+#print axioms unconditional_weighted_interval_count
+#print axioms exhausted_frame_lower_consistency
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.powerBudget_potential
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.powerBudget_glue
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.signed_division_lower
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_exact
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_next
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_exhausted
 
 end Dashi.GRHEPAlpogeUnconditionalExact

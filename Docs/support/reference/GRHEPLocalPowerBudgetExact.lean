@@ -177,4 +177,106 @@ theorem weighted_count_of_root_brackets {q a l h k : ℕ} [NeZero q]
   weighted_interval_count hl hhi hel heh hw
     (residual_interval_le_powerBudget (a:ZMod q) hl hhi rl rh hroots) hk
 
+-- Padded common root carrier: beyond the endpoint's binary log the
+-- integer floor root is one, hence its (root-1)/k contribution is zero.
+theorem rootBracket_one_above {x k r : ℕ} (hx : 1 ≤ x)
+    (hk : Nat.log 2 x < k) (hr : RootBracket x k r) : r=1 := by
+  have hlt : x < 2^k := Nat.lt_pow_of_log_lt (by decide : 1<2) hk
+  have hkn : k ≠ 0 := by omega
+  have hr0 : r ≠ 0 := by
+    intro he
+    subst r
+    simp [RootBracket] at hr
+    omega
+  have hr2 : ¬ 2 ≤ r := by
+    intro H
+    exact (not_lt_of_ge ((Nat.pow_le_pow_left H k).trans hr.1)) hlt
+  omega
+
+def rootPotential (x : ℕ) (roots : ℕ → ℕ) : ℝ :=
+  ∑ k ∈ Finset.Icc 2 (Nat.log 2 x), ((roots k-1 : ℕ):ℝ)/(k:ℝ)
+
+theorem rootBracket_mono {l h k r s : ℕ} (hlh : l≤h)
+    (hl : RootBracket l k r) (hh : RootBracket h k s) : r≤s := by
+  by_contra! H
+  have hp := Nat.pow_le_pow_left (show s+1≤r by omega) k
+  exact (not_lt_of_ge (hp.trans (hl.1.trans hlh))) hh.2
+
+theorem rootPotential_pad {x H : ℕ} (hx : 1≤x) (hxh : x≤H)
+    (r : ℕ → ℕ) (hr : ∀ k ∈ Finset.Icc 2 (Nat.log 2 H), RootBracket x k (r k)) :
+    rootPotential x r =
+      ∑ k ∈ Finset.Icc 2 (Nat.log 2 H), ((r k-1 : ℕ):ℝ)/(k:ℝ) := by
+  classical
+  unfold rootPotential
+  apply Finset.sum_subset
+  · intro k hk
+    have h := Finset.mem_Icc.mp hk
+    exact Finset.mem_Icc.mpr ⟨h.1,h.2.trans (Nat.log_mono_right hxh)⟩
+  · intro k hk hn
+    have h := Finset.mem_Icc.mp hk
+    have hlt : Nat.log 2 x < k := by
+      by_contra! H
+      exact hn (Finset.mem_Icc.mpr ⟨h.1,H⟩)
+    rw [rootBracket_one_above hx hlt (hr k hk)]
+    simp
+
+-- Exact source-specific telescope, not a claimed new prime bound.
+theorem powerBudget_potential {l h : ℕ} (hl : 1≤l) (hlh : l≤h)
+    (rl rh : ℕ → ℕ)
+    (hroots : ∀ k ∈ Finset.Icc 2 (Nat.log 2 h),
+       RootBracket l k (rl k) ∧ RootBracket h k (rh k)) :
+    powerBudget h rl rh = rootPotential h rh-rootPotential l rl := by
+  classical
+  rw [rootPotential_pad hl hlh rl (fun k hk => (hroots k hk).1)]
+  unfold powerBudget rootPotential
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hm := rootBracket_mono hlh (hroots k hk).1 (hroots k hk).2
+  have hn : 1≤rl k := by
+    have H := (hroots k hk).1.2
+    by_contra! he
+    have hz : rl k=0 := by omega
+    rw [hz] at H
+    simp at H
+    omega
+  have hs : (rh k-1 : ℕ) = (rh k-rl k)+(rl k-1) := by omega
+  rw [hs,Nat.cast_add,add_div]
+  ring
+
+-- Every internal endpoint potential cancels, even when binary-log
+-- cutoffs differ across child intervals.
+theorem powerBudget_glue {l m h : ℕ} (hl : 1≤l) (hlm : l≤m) (hmh : m≤h)
+    (rl rm rh : ℕ → ℕ)
+    (hroots : ∀ k ∈ Finset.Icc 2 (Nat.log 2 h),
+       RootBracket l k (rl k) ∧ RootBracket m k (rm k) ∧ RootBracket h k (rh k)) :
+    powerBudget h rl rh = powerBudget m rl rm + powerBudget h rm rh := by
+  have hm : 1≤m := hl.trans hlm
+  have hLM : ∀ k ∈ Finset.Icc 2 (Nat.log 2 m),
+      RootBracket l k (rl k) ∧ RootBracket m k (rm k) := by
+    intro k hk
+    have H := Finset.mem_Icc.mp hk
+    have hk' := Finset.mem_Icc.mpr ⟨H.1,H.2.trans (Nat.log_mono_right hmh)⟩
+    exact ⟨(hroots k hk').1,(hroots k hk').2.1⟩
+  rw [powerBudget_potential hl (hlm.trans hmh) rl rh
+    (fun k hk => ⟨(hroots k hk).1,(hroots k hk).2.2⟩),
+    powerBudget_potential hl hlm rl rm hLM,
+    powerBudget_potential hm hmh rm rh (fun k hk => (hroots k hk).2)]
+  ring
+
+-- Numeric readout uses the correct sign-dependent denominator. A
+-- negative lower numerator divided by a lower log stays a lower bound.
+theorem signed_division_lower {w l L logH : ℝ}
+    (hl : 0<l) (hlo : l≤logH) (hhi : logH≤L) :
+    w/(if 0≤w then L else l) ≤ w/logH := by
+  have hlog : 0<logH := hl.trans_le hlo
+  have hL : 0<L := hlog.trans_le hhi
+  by_cases hw : 0≤w
+  · rw [if_pos hw]
+    apply (div_le_div_iff₀ hL hlog).2
+    exact mul_le_mul_of_nonneg_left hhi hw
+  · rw [if_neg hw]
+    apply (div_le_div_iff₀ hl hlog).2
+    exact mul_le_mul_of_nonpos_left hlo (le_of_not_ge hw)
+
 end Dashi.GRHEPLocalPowerBudgetExact
