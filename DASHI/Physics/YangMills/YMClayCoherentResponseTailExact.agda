@@ -314,3 +314,51 @@ activationBudgetNN t tNN dNN =
 holonomyChargeRatioDifference : ∀ d0 dc z0 zc →
   (d0 + dc) * z0 - d0 * (z0 + zc) ≡ dc * z0 - d0 * zc
 holonomyChargeRatioDifference d0 dc z0 zc = Ring.solve-∀ d0 dc z0 zc
+
+
+------------------------------------------------------------------------
+-- P.408: actual transverse sheet weak-coupling response.
+-- A temporal mode of the Dirichlet precision obeys (1-r)^2 = lam*r.
+-- A nonzero slow mode of the signed gradient covariance cannot be
+-- erased by faster nonnegative magnitude contributions on that sheet.
+-- Rational transport only; no assertion of a continuum physical gap.
+------------------------------------------------------------------------
+
+sheetRootDefectSqBound : ∀ lam r →
+  0ℚ ≤ lam → r ≤ 1ℚ →
+  (1ℚ - r) * (1ℚ - r) ≡ lam * r →
+  (1ℚ - r) * (1ℚ - r) ≤ lam
+sheetRootDefectSqBound lam r lamNN rOne root =
+  C.transport-≤ (sym root) (QP.*-identityʳ lam)
+    (C.scaleˡ-nonNeg lamNN rOne)
+
+sheetSlowModeSurvives : ∀ a b c r →
+  0ℚ ≤ a → 0ℚ ≤ b → 0ℚ ≤ c →
+  r ≤ 1ℚ → c ≤ b →
+  (1ℚ - r * r) * (a * a) ≤
+    (a + b) * (a + b) - (r * a + c) * (r * a + c)
+sheetSlowModeSurvives a b c r aNN bNN cNN rOne cb =
+  let
+    rcBelow : r * c ≤ b
+    rcBelow = QP.≤-trans
+      (C.transport-≤ refl (Ring.solve-∀ c)
+        (C.scaleʳ-nonNeg cNN rOne)) cb
+
+    squares : c * c ≤ b * b
+    squares = QP.≤-trans (C.scaleˡ-nonNeg cNN cb)
+      (C.scaleʳ-nonNeg bNN cb)
+
+    mixed : (twoQ * a) * (r * c) ≤ (twoQ * a) * b
+    mixed = C.scaleˡ-nonNeg (C.mul-nonNeg twoNN aNN) rcBelow
+
+    summed : ((a * a) + (twoQ * a) * (r * c)) + c * c
+           ≤ ((a * a) + (twoQ * a) * b) + b * b
+    summed = QP.+-mono-≤ (QP.+-mono-≤ QP.≤-refl mixed) squares
+
+    shift = 0ℚ - (r * a + c) * (r * a + c)
+
+    shifted :
+      (((a * a) + (twoQ * a) * (r * c)) + c * c) + shift
+      ≤ (((a * a) + (twoQ * a) * b) + b * b) + shift
+    shifted = QP.+-mono-≤ summed QP.≤-refl
+  in C.transport-≤ (Ring.solve-∀ a c r) (Ring.solve-∀ a b c r) shifted
