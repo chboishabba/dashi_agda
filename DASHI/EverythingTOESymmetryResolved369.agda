@@ -17,6 +17,8 @@ import DASHI.Unified.PVPrimaryTOESpliceExact as PVPrimaryTOE
 -- BOM 2026 additive governance export: reuse original proof owner.
 import DASHI.Governance.BOMVersionedSameObjectCorrectionExact as BOMVersioned
 import DASHI.Core.IntersectionalNonFactorability as BOMNonFactor
+-- KeyShoe / CLARA R13 source-typed downstream research; no Monster or physical promotion.
+import DASHI.Wikimedia.KeyShoeCLARACrossProgrammeEverything
 
 import DASHI.Unified.AdelicSpectralPaperTOEExact as AdelicSpectralTOE
 
