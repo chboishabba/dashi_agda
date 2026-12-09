@@ -1174,6 +1174,7 @@ unifiedFleetCountDoesNotCreateNamedManifest =
 -- Direct Pareto / snowball / Ibrahim and ternary-27 non-promotion surface.
 -- Canonical owners retain theorem authority.
 -- Pareto / snowball / Ibrahim and ternary-27 non-promotion.
+-- Direct Pareto / snowball / Ibrahim non-promotion exports.
 ------------------------------------------------------------------------
 
 unifiedBalabanScaleTransferPromotionImpossible :
