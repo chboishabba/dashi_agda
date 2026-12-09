@@ -370,6 +370,10 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    if(!(a&l)||(vr[v]&~r))return null;r&=~vr[v];a&=~conf[v]}
   return {r,a}
  }
+ function conditionedZeroReplay(proof,W){
+  const res=globalResidual(proof.selected,W);
+  return res&&globalZeroReplay(proof.tree,W,res.r,res.a)?proof.selected:null
+ }
  function verifyCore(proof){
   B.pay(w);if(verified.has(proof))return verified.get(proof);
   if(proof.kind==="global-cover"){
@@ -377,8 +381,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    verified.set(proof,0n);stats.coverProofNodes++;stats.coverGlobalZeroReplay=(stats.coverGlobalZeroReplay??0)+1;return 0n
   }
   if(proof.kind==="conditioned-global"){
-   const res=globalResidual(proof.selected,B);
-   if(!res||!globalZeroReplay(proof.tree,B,res.r,res.a))return null;
+   if(conditionedZeroReplay(proof,B)===null)return null;
    verified.set(proof,proof.selected);stats.coverProofNodes++;stats.coverConditionedZeroReplay=(stats.coverConditionedZeroReplay??0)+1;return proof.selected
   }
   if(proof.kind==="hall"){
@@ -878,23 +881,53 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   Object.assign(stats,{coverSuffixQueries:0,coverSuffixPositive:0,coverSuffixNegative:0,coverSuffixRebound:0,coverSuffixRefused:0,coverSuffixRebindNodes:0,coverSuffixPeak:0,coverSuffixEvictions:0})
  }
  const conditionedCap=opts.coverF3Conditioned??0,conditionedSlice=opts.coverF3ConditionedSlice??100000,conditionedPeriod=opts.coverF3ConditionedPeriod??1;
- let conditionedLeft=conditionedCap;
+ let conditionedLeft=conditionedCap,sharedDeletion=null;
+ const conditionedAttempts=opts.coverF3ConditionedAttempts??64;
+ if(opts.coverLongSupportRow&&(!packedAdj||!rowList))throw Error("long support row admission");
+ if(opts.coverF3ConditionedReuse&&(!conditionedCap||!opts.coverLongSupportRow))throw Error("shared deletion admission");
  if(conditionedCap){
-  if(!opts.coverF3Global||!ci||!packedAdj||!cellCompose||!opts.coverReplay||!Number.isSafeInteger(conditionedCap)||conditionedCap<1||!Number.isSafeInteger(conditionedSlice)||conditionedSlice<1||conditionedSlice>10000000||!Number.isSafeInteger(conditionedPeriod)||conditionedPeriod<1)throw Error("conditioned global admission");
-  stats.coverF3Conditioned={attempts:0,positive:0,negative:0,empty:0,refused:0,work:0,maxDepth:0,components:0,discovered:0,tamper:0};
+  if(!opts.coverF3Global||!ci||!packedAdj||!cellCompose||!opts.coverReplay||!Number.isSafeInteger(conditionedCap)||conditionedCap<1||!Number.isSafeInteger(conditionedSlice)||conditionedSlice<1||conditionedSlice>10000000||!Number.isSafeInteger(conditionedPeriod)||conditionedPeriod<1||!Number.isSafeInteger(conditionedAttempts)||conditionedAttempts<1)throw Error("conditioned global admission");
+  stats.coverF3Conditioned={attempts:0,positive:0,negative:0,empty:0,refused:0,work:0,maxDepth:0,components:0,discovered:0,tamper:0,sharedWork:0,sharedUses:0,sharedPrepared:false,sharedRefused:false};
  }
  function conditionedGlobal(r,a,chosen,depth){
   if(!conditionedLeft||!a||depth===0||depth%conditionedPeriod)return null;
   const S=stats.coverF3Conditioned,limit=Math.min(conditionedLeft,conditionedSlice,Math.floor(B.left/2));
-  if(limit<=0)return null;
+  if(limit<Math.min(conditionedSlice,Math.max(1,w*4))||S.attempts>=conditionedAttempts)return null;
   const old=B.left,report={};S.attempts++;S.maxDepth=Math.max(S.maxDepth,depth);
-  const z=algebraicBoundary(r,a,{cap:limit,report,chosen});
+  const z=algebraicBoundary(r,a,{cap:limit,report,chosen,shared:sharedDeletion&&!(a&~sharedDeletion.mask)?sharedDeletion:null});
   const used=old-B.left;conditionedLeft-=used;S.work+=used;
   if(report.matroidDiscovery?.status==="TREE"){S.discovered++;S.components=Math.max(S.components,report.matroidDiscovery.components??0)}
+  if(report.sharedTree){S.sharedUses++;S.components=Math.max(S.components,sharedDeletion.components??0)}
   if(z?.count){S.positive++;return z}
   if(z?.proof){S.negative++;return z}
   if(report.globalCompleted&&report.globalEmpty)S.empty++;else S.refused++;
   return null;
+ }
+ // One complete original exact-one row exhausts all of its columns:
+ // every branch after selecting one row alternative is a restriction of
+ // V minus that row. Discover this common deletion carrier ONCE.
+ function prepareSharedDeletion(){
+  if(!opts.coverF3ConditionedReuse||!A||!R)return false;
+  const S=stats.coverF3Conditioned,cap=Math.min(conditionedLeft,conditionedSlice,Math.floor(B.left/2)),stop={};let used=0;
+  if(cap<=0)return false;
+  function pay(n=1){if(n>cap-used)throw stop;B.pay(n);used+=n}
+  try{
+   let row=-1,max=0,min=Infinity;
+   for(let j=0;j<m;j++){
+    pay(w);if(C[j].length<2)return false;let large=0,small=0;
+    for(let v of C[j]){pay();if(rowList[v].length>4)large++;else small++}
+    if(large>max||large===max&&large>0&&small<min){row=j;max=large;min=small}
+   }
+   if(row<0)return false;
+   const mask=A&~rv[row],ids=[];
+   for(let t=mask;t;){pay(w);let l=t&-t;t^=l;ids.push(vId.get(l))}
+   if(!ids.length)return false;
+   const z=require('./check_pnp_matroid_discovery_20261209.js').discover(ids,rowList,opts.coverF3AlgebraicWidth??3,pay);
+   if(z.status!=="TREE"){S.sharedRefused=true;return false}
+   sharedDeletion={mask,tree:z.tree,row,components:z.components};
+   S.sharedPrepared=true;S.sharedComponents=z.components;return true
+  }catch(e){if(e!==stop&&!(e instanceof RangeError))throw e;S.sharedRefused=true;return false}
+  finally{conditionedLeft-=used;S.work+=used;S.sharedWork+=used}
  }
  function coreVisit(r,a,chosen,depth,deg,bag,prior=null,added=0n,pending=null){
   if(!suffixCap||!r||pending||depth%suffixPeriod!==0)return coreVisitRaw(r,a,chosen,depth,deg,bag,prior,added,pending);
@@ -966,7 +999,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     for(let v of scoreChoices(j,a,bag)){B.pay();if(rowList[v].length>4)large++;else small++}
     if(large>max||large===max&&small<min){max=large;min=small;chosenRow=j}
    }
-   if(max>0){row=chosenRow;degree=deg[row];best=rv[row]&a;stats.coverLongSupportRow={row,large:max,small:min}}
+   if(max>0){row=chosenRow;degree=deg[row];best=rv[row]&a;stats.coverLongSupportRow={row,large:max,small:min};if(sharedDeletion&&row!==sharedDeletion.row)throw Error("shared deletion row") }
   }
   if(!pending&&islandCap&&degree>1&&depth%4===0){
    let island=smallIsland(row,r,a,bag);
@@ -1438,16 +1471,22 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    }
    const supplied=conditioned?undefined:opts.coverF3GlobalTree;
    let orders=[];
+   if(conditioned?.shared){
+    function prune(t){pay(w);if(Number.isSafeInteger(t))return A&vb[t]?t:null;
+     const l=prune(t[0]),q=prune(t[1]);return l===null?q:q===null?l:[l,q]}
+    const t=prune(conditioned.shared.tree);
+    if(t!==null){orders.push(t);S.sharedTree=true}
+   }
    if(supplied===undefined){
     // Qualified deterministic fallback, NOT the Choi-Korhonen-Oum
     // fixed-parameter discovery algorithm. Supplied trees use same check.
     let sorted=V.slice();pay(V.length);sorted.sort((u,v)=>{pay();return rowList[u][0]-rowList[v][0]||u-v});
-    orders=[build(sorted),build(V)];
+    orders.push(build(sorted),build(V));
     // Opt-in, independently budgeted §144 producer. A miss/refusal is
     // not an original-source obstruction and cannot authorize a core.
     const discoveryCap=opts.coverF3MatroidDiscovery??0;
     if(!Number.isSafeInteger(discoveryCap)||discoveryCap<0)throw Error("matroid discovery budget");
-    if(discoveryCap){
+    if(discoveryCap&&!S.sharedTree){
      const limit=Math.min(discoveryCap,Math.floor(P.left/2)),stop={};let used=0;
      const spend=(n=1)=>{if(n>limit-used)throw stop;pay(n);used+=n};
      try{
@@ -1462,15 +1501,18 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
      if(!opts.coverF3ConditionedNegative)return null;
      const res=globalResidual(conditioned.chosen,P);
      if(!res||res.r!==R||res.a!==A)return null;
-     if(!globalZeroReplay(tree,P,R,A))return null;
      const proof={kind:"conditioned-global",selected:conditioned.chosen,tree:copyGlobalTree(tree,P)};
+     if(conditionedZeroReplay(proof,P)!==conditioned.chosen)return null;
      // The checker independently derives the residual from selected.
      // Producer replay is charged within the local budget; publication
      // retains only original mask and tree, not producer tables.
      verified.set(proof,conditioned.chosen);stats.coverProofNodes++;
      stats.coverConditionedZeroReplay=(stats.coverConditionedZeroReplay??0)+1;
-     if(opts.coverAudit&&globalZeroReplay([V[0],V[0]],P,R,A))throw Error("conditioned duplicate leaf accepted");
-     if(opts.coverAudit)stats.coverF3Conditioned.tamper++;
+     if(opts.coverAudit){
+      if(conditionedZeroReplay({...proof,tree:[V[0],V[0]]},P)!==null)throw Error("conditioned duplicate leaf accepted");
+      if(conditionedZeroReplay({...proof,selected:-1n},P)!==null)throw Error("conditioned invalid selected mask accepted");
+      stats.coverF3Conditioned.tamper+=2
+     }
      return {count:0n,core:conditioned.chosen,proof}
     }
     if(!opts.coverF3GlobalNegative)return null;
@@ -1562,7 +1604,8 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   }catch(e){if(!(e instanceof K.Refusal)&&!(e instanceof RangeError))throw e;S.refused=true;return null}
   finally{S.work=start-P.left;B.pay(S.work);if(conditioned)Object.assign(conditioned.report,S)}
  }
- const fold=algebraicBoundary(R,A),z=fold??(ci?coreVisit(R,A,0n,0,degrees,initialBag):visit(R,A,0));
+ const sharedReady=prepareSharedDeletion();
+ const fold=sharedReady?null:algebraicBoundary(R,A),z=fold??(ci?coreVisit(R,A,0n,0,degrees,initialBag):visit(R,A,0));
  if(opts.coverReplay&&ci&&!z.count){if(verifyCore(z.proof)!==0n)throw Error("independent root exhaustion replay");stats.coverProofRoots++}
  if(opts.coverSnapshot){
   if(!opts.coverReplay||!ci)throw Error('snapshot requires original replay');
@@ -2432,9 +2475,11 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    const a=liftRows(n,R),count=(1n<<BigInt(k))+3n;
    if(k<=3)ck(BigInt(truth(a))===count,"switch truth");
    check(a,count,"conditioned-switch-"+k,{coverLongSupportRow:true},adaptive,false);
+   check(a,count,"conditioned-shared-"+k,{coverLongSupportRow:true},{...adaptive,coverF3ConditionedReuse:true},true);
    if(k<=16)check(a,count,"conditioned-original-order-"+k,{},adaptive,false);
   }
   check(liftRows(6,R0),0n,"conditioned-budget-refusal",{coverF3Algebraic:0},{coverF3Conditioned:1,coverF3ConditionedSlice:1});
+  check(liftRows(4,[[1,2],[2,3],[3,4],[4,1]]),2n,"conditioned-budget-active",{coverF3Algebraic:0},{coverF3Conditioned:1,coverF3ConditionedSlice:1});
 
  }else if(search==='f3-global-discovery'){
   const cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Algebraic:2000000,coverF3AlgebraicWidth:3,coverF3Global:true,coverF3GlobalNegative:true,coverSnapshot:true};
