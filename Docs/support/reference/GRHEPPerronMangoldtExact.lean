@@ -4292,5 +4292,9 @@ theorem actual_primitive_ep3_raw {q : ℕ} [NeZero q]
 
 #print axioms actual_primitive_ep3_raw
 
+theorem ep3_exp_one_bounds : (2.7:ℝ)≤Real.exp 1 ∧ Real.exp 1≤2.72 :=
+  ⟨(by norm_num : (2.7:ℝ)≤2.7182818284).trans ep_round_exp_one.1,
+    ep_round_exp_one.2.trans (by norm_num)⟩
+
 #print axioms actual_half_error_le
 end Dashi.GRHEPPerronMangoldtExact
