@@ -153,3 +153,41 @@ calibratedSufficient :
 calibratedSufficient x y eq =
   trans (sym (calibratedShapeReadback x))
     (trans (cong calibratedShape eq) (calibratedShapeReadback y))
+
+
+-- Finite exact control for a truncated weak nuisance column.
+-- The scale is the number of nuisance units that can cancel one shape unit.
+-- The retained camera coordinate may be identical while the shape changes.
+weakObservation : Nat → Nat × Nat → Nat
+weakObservation d (shape , nuisance) = d * shape + nuisance
+
+weakNuisanceCollision : (d : Nat) →
+  C.ConsumerNonDescentWitness (weakObservation d) proj₁
+weakNuisanceCollision d =
+  C.consumerNonDescentWitness (1 , 0) (0 , d)
+    (trans (cong (λ x → x + 0) (*-identityʳ d))
+      (trans (+-identityʳ d) (sym (cong (λ x → x + d) (*-zeroʳ d)))))
+    (λ ())
+
+truncationDoesNotIdentifyShape : (d : Nat) →
+  C.ConsumerSufficient (weakObservation d) proj₁ → ⊥
+truncationDoesNotIdentifyShape d =
+  C.nonDescentWitnessBlocksSufficiency (weakNuisanceCollision d)
+
+-- Exact monotone budget accounting in nonnegative integer norm units.
+-- Projected observation discrepancy, omitted-nuisance response and
+-- difference-linearization remainder must be charged together.
+-- This lemma does not construct a real SVD or certify floating point bounds.
+profileBudget : Nat → Nat → Nat → Nat
+profileBudget obs omitted remainder = (obs + omitted) + remainder
+
+profileBudgetMonotone :
+  ∀ {a b c A B C′ : Nat} →
+  a ≤ A → b ≤ B → c ≤ C′ →
+  profileBudget a b c ≤ profileBudget A B C′
+profileBudgetMonotone pa pb pc = +-mono-≤ (+-mono-≤ pa pb) pc
+
+-- An exact zero observation does not pay a positive omitted response.
+zeroObservationWithOmitted :
+  (omitted : Nat) → profileBudget 0 omitted 0 ≡ omitted
+zeroObservationWithOmitted omitted = +-identityʳ omitted
