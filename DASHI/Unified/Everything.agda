@@ -497,6 +497,7 @@ import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.FleetFormalGapTOERegression
+import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
@@ -554,6 +555,9 @@ governedLegalWorkflowTOEBoundary =
 
 ------------------------------------------------------------------------
 -- Governed legal-workflow and Fleet residual convergence.
+
+------------------------------------------------------------------------
+-- Governed legal-workflow convergence.
 ------------------------------------------------------------------------
 
 governedLegalWorkflowTOEInvariantHandoff :

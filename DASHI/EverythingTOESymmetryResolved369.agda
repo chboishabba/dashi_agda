@@ -6343,6 +6343,9 @@ toe369SemanticAdmissionIsNotLegalAuthority =
 -- Original proof authority remains in the imported owner modules.
 -- Governed legal-workflow and Fleet residual convergence.
 ------------------------------------------------------------------------
+-- Governed legal-workflow convergence.
+-- Proof authority remains in the imported owners.
+------------------------------------------------------------------------
 
 toeGovernedLegalWorkflowInvariantHandoff :
   LegalGovernance.GovernedLegalWorkflowTOEInvariantHandoff

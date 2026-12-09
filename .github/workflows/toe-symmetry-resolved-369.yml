@@ -776,6 +776,8 @@ jobs:
       - name: Preflight legal and Fleet-Ibrahim TOE path
 
       - name: Preflight legal governance and Fleet TOE path
+
+      - name: Preflight legal and Fleet-Ibrahim TOE path
         run: |
           dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
             --agda-extra-args='-i . -l standard-library' \
