@@ -844,3 +844,25 @@ reachability checks, 1,280 exact cold equalities over 80 initial
 networks and 1,200 edits, 1,746 vs 7,200 component solves, 2,000
 RS magnitude and 500 revision checks. Not native or kernel execution.
 Remaining physical and acceptance gates recorded in native roadmap.
+
+
+## Virtualized pointwise surface response — 2026-12-09
+
+Native f1397d9b uses the original Region pointwise integral bounds
+to enclose nonuniform diffuse surface density by positive lower/upper
+comparison systems on a complete two-plane leaf partition. Positive
+interval Schur substitution admits up to 64 states with strict upper
+row contraction and checked pivots. Refinement intersects same-scene
+parent enclosures, material edits preserve geometry only, blocker
+edits invalidate old/new footprints. 46fdafea adds local point equation
+probes and actual CIE spectral admission before section splits.
+Regional SurfaceComparison extends Enclosed with positive product,
+probe, same-value meet and finite pointwise comparison induction.
+Coherent PositiveSchurExact supplies cleared denominator identity.
+The full real integral comparison, convergence, outward fixed point
+correspondence, general geometry, physical calibration and kernel
+execution remain unpaid. Independent finite rational/Q40 model
+aa02671d reports 120 physical quadrature fixtures including 58
+nonuniform, 960 coarse and 1,920 fine inclusions, 1,440 parent meets,
+960 point probes and 1,353 Schur-coordinate inclusions. It is not
+native i128 execution or a continuum experiment.

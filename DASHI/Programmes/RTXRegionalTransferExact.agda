@@ -617,3 +617,57 @@ module SourceLocalReuse where
     ∀ x → P (field old x) → P (field current x)
   retainedPredicate field P eq x proof =
     subst P (retainedField field eq x) proof
+
+
+-- Positive pointwise surface comparison at the exact finite numerator
+-- seam. Both the regional kernel mass and source field are enclosed.
+-- The continuum integral, norm contraction and passage to the fixed
+-- point are separate obligations; no uniform-field assumption here.
+module SurfaceComparison where
+  productEnclosed : Enclosed → Enclosed → Enclosed
+  productEnclosed a b = enclosed
+    (low a * low b) (value a * value b) (high a * high b)
+    (*-mono-≤ (lower a) (lower b)) (*-mono-≤ (upper a) (upper b))
+
+  terms : List (Enclosed × Enclosed) → List Enclosed
+  terms [] = []
+  terms ((k , x) ∷ xs) = productEnclosed k x ∷ terms xs
+
+  probe : Enclosed → List (Enclosed × Enclosed) → Enclosed
+  probe emission xs = plus emission (sumEnclosed (terms xs))
+
+  -- The probe is an additional constraint on the same physical
+  -- observation. Its exact witness must agree with the old section.
+  retainedProbe : (old emission : Enclosed) →
+    (xs : List (Enclosed × Enclosed)) →
+    value old ≡ value (probe emission xs) → Enclosed
+  retainedProbe old emission xs eq = meetSame old (probe emission xs) eq
+
+  -- General finite monotone comparison iteration. Lower, physical and
+  -- upper maps act on the same pointwise indexed state space. Their
+  -- one-step ordering is supplied by the positive integral/row bounds.
+  -- No limit or convergence theorem is hidden in this finite induction.
+  module Iterates {X : Set} where
+    State : Set
+    State = X → Nat
+
+    _≤s_ : State → State → Set
+    f ≤s g = ∀ x → f x ≤ g x
+
+    iterate : (State → State) → Nat → State → State
+    iterate f zero x = x
+    iterate f (suc n) x = f (iterate f n x)
+
+    sandwich : (L F U : State → State) →
+      (∀ {x y} → x ≤s y → L x ≤s L y) →
+      (∀ {x y} → x ≤s y → U x ≤s U y) →
+      (∀ x → L x ≤s F x) → (∀ x → F x ≤s U x) →
+      ∀ n l x u → l ≤s x → x ≤s u →
+      (iterate L n l ≤s iterate F n x) ×
+      (iterate F n x ≤s iterate U n u)
+    sandwich L F U ml mu lf fu zero l x u lx xu = lx , xu
+    sandwich L F U ml mu lf fu (suc n) l x u lx xu
+      with sandwich L F U ml mu lf fu n l x u lx xu
+    ... | a , b =
+      (λ i → ≤-trans (ml a i) (lf (iterate F n x) i)) ,
+      (λ i → ≤-trans (fu (iterate F n x) i) (mu b i))

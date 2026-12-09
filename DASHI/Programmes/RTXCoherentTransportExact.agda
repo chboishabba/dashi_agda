@@ -971,3 +971,20 @@ module RepeatedFibreExact where
     iterate f (m +n n) x ≡ iterate f m (iterate f n x)
   concatenate f zero n x = refl
   concatenate f (suc m) n x = cong (run f) (concatenate f m n x)
+
+
+-- Cleared-denominator positive Schur substitution. Eliminate a
+-- component x satisfying p*x = b + a*y. The remaining row
+-- y = c + d*x + e*y then has exactly the numerator below.
+-- Pivot positivity and directed rounding are separate.
+module PositiveSchurExact where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  substituteNumerator : ∀ (p b a c d e x y : ℚ) →
+    p *q (y - (c +q d *q x +q e *q y)) +q
+      d *q (p *q x - (b +q a *q y)) ≡
+    (p - (p *q e +q d *q a)) *q y -
+      (p *q c +q d *q b)
+  substituteNumerator p b a c d e x y = solve-∀
