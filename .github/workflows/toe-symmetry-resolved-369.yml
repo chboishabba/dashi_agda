@@ -1150,6 +1150,10 @@ jobs:
             DASHI/Unified/GovernanceBalabanIbrahim58GapTOEValidation.agda
             DASHI/Unified/BalabanFleetDual58TOEExact.agda
             DASHI/Unified/BalabanFleetDual58TOEValidation.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEExact.agda
+            DASHI/Unified/R559IbrahimFleetHyperfabricTOEValidation.agda
+            DASHI/Unified/GovernedFleetResidualTOEHandoffExact.agda
+            DASHI/Unified/GovernedFleetResidualTOEHandoffValidation.agda
             DASHI/Unifier.agda
             DASHI/Governance/PromotionSpineTests.agda
             DASHI/Interop/SensibLawSemanticPromotionPolicy.agda

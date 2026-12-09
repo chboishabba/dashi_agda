@@ -6647,6 +6647,11 @@ import DASHI.Unified.BalabanFleetDual58TOEExact as Dual58
 -- Canonical PNF source boundary.
 import DASHI.Unified.GovernedFleetResidualTOEHandoffExact as GovernedFleet
 
+import DASHI.Unified.GovernedFleetResidualTOEHandoffExact as GovernedFleet
+
+
+------------------------------------------------------------------------
+-- Governed legal / PNF / SCALE / Fleet residual convergence.
 ------------------------------------------------------------------------
 
 toePNFSourceBoundaryReceipt :
@@ -6723,6 +6728,10 @@ toePNFDistilledBoundaryIsCanonical =
 -- Governed legal-workflow TOE receipt.
 
 ------------------------------------------------------------------------
+toe369SCALEEvidenceReviewTOEReceipt :
+  SCALEReview.SCALEEvidenceReviewTOEReceipt
+toe369SCALEEvidenceReviewTOEReceipt =
+  SCALEReview.canonicalSCALEEvidenceReviewTOEReceipt
 
 toeGovernedLegalWorkflowInvariantHandoff :
   LegalGovernance.GovernedLegalWorkflowTOEInvariantHandoff
@@ -7288,6 +7297,26 @@ toeGovernanceMaxCutIbrahimSearchPriorityNotProof =
   GovernanceMaxCut.ibrahimSearchPriorityDoesNotCreateProof
 -- Governed Fleet residual handoff.
 ------------------------------------------------------------------------
+
+toeGovernedLegalCandidateDoesNotCreateAuthority :
+  LegalGovernance.CandidateSourceIsAuthoritative → ⊥
+toeGovernedLegalCandidateDoesNotCreateAuthority =
+  LegalGovernance.toeCandidateSourceDoesNotCloseAuthority
+
+toeGovernedCurrentValidityDoesNotCreateApplicability :
+  LegalGovernance.CurrentValidityAutomaticallyMeansApplicability → ⊥
+toeGovernedCurrentValidityDoesNotCreateApplicability =
+  LegalGovernance.toeCurrentValidityDoesNotAutomaticallyEstablishApplicability
+
+toeGovernedSemanticAdmissionDoesNotCreateLegalAuthority :
+  LegalGovernance.SemanticAdmissionAuthorityIsLegalSourceAuthority → ⊥
+toeGovernedSemanticAdmissionDoesNotCreateLegalAuthority =
+  LegalGovernance.toeSemanticAdmissionDoesNotBecomeLegalSourceAuthority
+
+toeGovernedDocumentRoleDoesNotCreateLegalAuthority :
+  LegalGovernance.DocumentRoleSuppliesLegalSourceAuthority → ⊥
+toeGovernedDocumentRoleDoesNotCreateLegalAuthority =
+  LegalGovernance.toeDocumentRoleDoesNotSupplyLegalSourceAuthority
 
 toeGovernedFleetResidualTOEHandoff :
   GovernedFleet.GovernedFleetResidualTOEHandoff

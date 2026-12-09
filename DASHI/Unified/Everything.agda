@@ -3797,6 +3797,7 @@ import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
 import DASHI.Unified.SCALEEvidenceReviewTOEConvergenceExact as SCALEReview
 import DASHI.Unified.GovernanceBalabanIbrahim58GapTOEExact as GBI58
 import DASHI.Unified.BalabanFleetDual58TOEExact as Dual58
+
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernance
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
@@ -3813,6 +3814,17 @@ unifiedGovernedFleetResidualTOEHandoff :
   GovernedFleet.GovernedFleetResidualTOEHandoff
 unifiedGovernedFleetResidualTOEHandoff =
   GovernedFleet.canonicalGovernedFleetResidualTOEHandoff
+
+unifiedFleetNamedManifestStillMissing :
+  FleetManifest.named58ManifestAcquired ≡ false
+unifiedFleetNamedManifestStillMissing =
+  GovernedFleet.namedManifestStillMissing
+
+unifiedFleetPerGapDispatchStillDisabled :
+  FleetManifest.perGapDispatchEnabled ≡ false
+unifiedFleetPerGapDispatchStillDisabled =
+  GovernedFleet.perGapDispatchStillDisabled
+
 
 governedLegalWorkflowTOEBoundary :
   LegalGovernance.GovernedLegalWorkflowTOEBoundary
@@ -4430,3 +4442,4 @@ open import DASHI.Unified.Fleet58ManifestAcquisitionExact public using
   ; count58DoesNotCreateNamedRows
   ; attributionBoundary
   )
+------------------------------------------------------------------------
