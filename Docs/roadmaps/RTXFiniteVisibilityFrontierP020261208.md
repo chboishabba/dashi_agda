@@ -320,3 +320,140 @@ Model 95445c62: 4 initial symbolic identities, 1500 integer material comparisons
 Status sourceBacked/conditional. Next P0: native chirp producer consumes existing Fourier selected plan, full physical spectral-coherent-diffuse composition with visibility and material changes, fit an actual reusable decoder to measured/procedural reference (held-out illumination, material, geometry), certify its residual, Vulkan acceptance and matched PBRT spectral / optimized RTX comparison. No new renderer owner, no SLR, CI, GPU or standards certification.
 
 Owners: [RTXCoherentTransportExact.agda](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda), [LightTransportFibreClosure](../../DASHI/Physics/Closure/LightTransportFibreClosure.agda); native companion [#6](https://github.com/chboishabba/dashiRTX/pull/6). Chirp is model-only at this cut.
+
+
+## 369 spectral observer and selected chirp integration — 2026-12-09
+
+Retain original Hyperfabric query semantics and physical owner. Reopened master
+NSCross369OrientationBridgeExact (literal complex-vector cyclic orientation),
+NSTriadKN369HighHighGramBridgeReceipt (signed modal energy/helicity and
+non-promotion of the separate Gram eigenvalue obligation), ns_transfer_capture_and_shell_schur_audit
+(gross vs signed transfer and weighted Schur candidate), NS PR #1279. Reuse the
+mathematical principle: retain signed amplitudes before quadratic observation,
+use actual operator and residual norm, not a sign-profile surrogate. No NS
+analytic/Clay result imported or claimed. Complex3 is not cyclic C3; tensor
+characters are not automatically cyclic characters. Original Waleffe and
+classical Fourier attribution retained.
+
+Native chirp source 5b3d65bf / abc2d317 integrates a third chart into existing
+DirectionalFrontier after rank-one and six-moment refusal. Retains full
+quadratic phase with linear amplitude, uses three selected source moments.
+At each child the exact affine phase transports f and Q; key includes
+grammar identity, remaining depth, f and Q (all bits; singleton phase zero).
+Where sum of absolute local quadratic coefficients fits allocated phase
+allowance, use existing quadratic_character fold, dropping only local chirp
+within allowance. Reserve half geometric slack for this approximation.
+Endpoint queries may still be dense, or refuse their shared summary budget.
+Geometry admission does not guarantee cheap acquisition. Retain current
+source generation, update mass conservatively, reacquire deferred chirp
+queries after edits. No persistent endpoint-query cache or GPU claim.
+The independent fold model used 92–820 summaries on 27² physical fixtures;
+model memoization and three-coordinate arithmetic differ from native
+six-coordinate pure-character fallback; not a speed or native receipt.
+
+Original dashiCORE #5 gains Selected64 in 44d56064: recursively evaluate
+actual gather/stage predecessors, memo by stage and output index, preserve
+inverse normalization, finite input and explicit state budget. Dense input
+validation, plan roots/gather construction and map costs are charged. The
+new local sibling integration crate (3a1d24ed, 3018670d, e5386117) consumes
+this original stage plan for aligned optical delay and 2D chirp batches.
+Main standalone RTX crate stays dependency-free. Delay carrier retained at
+exact physical L, detuning grid has nonperiodic support guard, reverse FFT
+index for positive optical phase, signed frequency and error envelope.
+AlignedChirpPlane prephases 3 dense source moment arrays once; selected
+x frequencies reused over rows, then selected y frequencies per x.
+It uses the exact physical ChirpQuery of DirectionalWave, centered texel
+phase correction, and refuses off-grid frequency defects exceeding model
+tolerance. Dense prephase and source acquisition explicitly charged.
+No arbitrary nonuniform FFT or transparent device dispatch; selection is CPU
+reference. Native core and RTX compile gates remain open, no silent fallback.
+
+SpectralObserver 93a088ea pulls nonnegative detector rows backward through
+existing admitted D+UV^T+R energy-bin materials in reverse order. Numerator
+exact with checked denominator products; no intermediate spectrum necessary.
+For arbitrary finite frozen linear queries W, exact quotient x~y iff
+W(x-y)=0; choose a basis of row span for rank(W) sufficient linear coordinates.
+Any linear representation that factors every row must have rank at least
+rank(W). This is representational minimality, not end-to-end work optimality.
+Terminal nonlinear quantization only after physical integration. Uniform
+floor code admission clips to [0,1] and tests monotone endpoints; use actual
+display-transfer threshold preimages for calibrated sRGB/HDR. RGB8 alphabet
+2^24, fixed-length ternary 16 trits (3^15<2^24<=3^16), Shannon 1948
+source entropy depends on declared distribution and decoder side info; no
+universal 24-bit physical-spectrum claim, no proof of optimum renderer.
+Existing QueryIndexedProjectionAdequacyExact and ColourProjectionDiagnosticsExact
+are reused in 62b94dbd, proving monotone same-code admission on Enclosed and
+a concrete four-bin three-channel query collision separated by a filter.
+CIE 1931 2-degree matching data source added, calibration not executed.
+Real display gamut and nonlinear tone map must be specified.
+
+459dde02 composes coherent contributions within identical (bin, mode), then
+squares once, weights independent modes and adds diffuse energy before
+pulled detector rows. 16402227 connects original RegionalObservation fields
+and amplitude error to analytical power bounds:
+(max(0,|Ehat|-eps))² <= |E|² <= (|Ehat|+eps)².
+Sum amplitude errors within mode before power; sum independent mode/diffuse
+energy envelopes after power. Floating result is not machine-certified
+and cannot directly authorize exact integer code admission. Physical
+mode identity, spectral/spatial quadrature, units, visibility, material
+uncertainty remain explicit. No path-pair enumeration in runtime receiver.
+
+Material fitting c0c27a7e uses meaningful convex coordinates of two admitted
+physical response anchors, not arbitrary averages of neural codes. With
+d=B-A, y=reference-A over training entries, D=sum d², C=sum dy,
+choose t on integer weight grid [0,W] minimizing sum(t*d-W*y)²:
+nearest integer to W*C/D, clipped, ties lower; D=0 chooses zero. Exact
+checked arithmetic, sample cost including sparse correction scan, training
+loss not a held-out bound. Convex response mixture retains positivity and
+passivity and joins same reverse detector chain; geometric mixing semantics
+must be admitted separately. Fit weight may be reused, its loss cannot be
+transferred to different anchors. Actual procedural affine fit model tested
+on held-out response/illumination; nonlinear family is a negative control.
+Not a reproduction of GMS, NPRT, NeRFactor or either neural material paper.
+
+Formal b982ac07: arbitrary finite rectangular rational matrix pullback
+and same fixed-bin reverse chain, fixed solved GP posterior normal
+equation, convex response dot linearity, exact least-squares square identity,
+finite NCV probability*correction=residual expectation by induction,
+compiled coherent path power via original compiledEqualsExpanded.
+62b94dbd uses original Enclosed and QueryIndexedProjectionAdequacyExact.
+Formal kernel acceptance outstanding; external network/GP covariance
+optimization, GPLVM, measured BRDF latent training, neural importance
+sampling and full analytic inequalities not reproduced or verified.
+Sources registry 0915bf52 credits Shannon and CIE, prior neural sources
+retained. No arbitrary latent average premise used as architecture.
+
+Independent Python/NumPy/SymPy controls: 272632ec model blob
+14ade33643143ee721d5c6996538837cd2921e8a matches local executed bytes:
+1200 reverse detector channels, 10000 quantizer interval controls,
+300 held-out affine material observations (maximum coefficient error
+3.885780586188048e-16), 72 visible chirp observations incl source edits,
+1 targeted small-curvature fallback, budget refusal, 100 Gram comparisons,
+1500 exact grid minima versus exhaustive grid, 1500 convex/mixed detector
+comparisons, 1500 regional coherent/diffuse detector enclosures; metamer
+and nonlinear held-out negative controls passed. Some intervals cross
+codes and are correctly not admitted. Model checks, not native execution.
+14b8ca8a core model blob 7faf5a25e3677b9762377a84ba92dbfa5ed26e5e:
+2048 selected stage outputs, 1700 delay bounds, 2160 aligned chirp
+coordinates, budget refusal. Visualization 055581f2 blob
+494d77dbbd037ddff3c6ea3e56051b6ae55fd31a generated and inspected.
+Both model blobs and visual generator match committed bytes.
+
+Remaining terminal P0: native/Agda/Lean compilation and source repair,
+calibrated CIE and actual display code thresholds plus outward arithmetic;
+full optical word/visibility and material boundary acquisition (including
+refraction, polarization, multiple scattering); compose actual wave
+coherence mode and spectral/diffuse source producers, not just receivers;
+learn broader measured/procedural material response with certified residual
+and original-paper training interfaces; cache/reopen/coarsen across
+geometry/material revisions; original resident Vulkan and matched PBRT/RTX/
+VkFFT quality, total runtime and memory benchmarks. SourceBacked/conditional,
+not leafClosed. No CI, GPU, SLR changes, subagents, or standards certification.
+
+Formal owners: [coherent](../../DASHI/Programmes/RTXCoherentTransportExact.agda),
+[regional](../../DASHI/Programmes/RTXRegionalTransferExact.agda),
+[query adequacy](../../DASHI/Core/QueryIndexedProjectionAdequacyExact.agda),
+[NS orientation](../../DASHI/Physics/Closure/NSCross369OrientationBridgeExact.agda),
+[NS Gram](../../DASHI/Physics/Closure/NSTriadKN369HighHighGramBridgeReceipt.agda),
+[source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda).
+Native [RTX #6](https://github.com/chboishabba/dashiRTX/pull/6) and [CORE #5](https://github.com/chboishabba/dashiCORE/pull/5).
