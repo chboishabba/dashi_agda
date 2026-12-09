@@ -3504,3 +3504,11 @@ missingDeceasedDualRouteCreatesAuthorityFalse :
   MissingDeceasedIbrahimDewey.dualRouteAgreementCreatesAuthority ≡ false
 missingDeceasedDualRouteCreatesAuthorityFalse =
   MissingDeceasedIbrahimDewey.dualRouteAgreementCreatesAuthorityIsFalse
+-- Exact antigravity fail-closed convergence.
+-- The imported receipt is theorem-owned outside DASHI.Unifier.
+import DASHI.Unified.AntigravityTOENonPromotionBridgeExact as AntigravityTOE
+
+antigravityTOEConvergenceReceipt :
+  AntigravityTOE.AntigravityTOEConvergenceReceipt
+antigravityTOEConvergenceReceipt =
+  AntigravityTOE.canonicalAntigravityTOEConvergenceReceipt

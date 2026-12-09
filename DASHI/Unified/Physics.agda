@@ -50,6 +50,7 @@ open YMTOE public using
   ; classificationGroupUniversalCoefficientAtLeastElevenTwelfths
   ; uniformRemainderBelowEveryCompactSimpleCoefficient
   )
+import DASHI.Unified.AntigravityTOENonPromotionBridgeExact as AntigravityTOE
 
 navierStokesObject : Spine.UnifiedObjectInvariant
 navierStokesObject =
@@ -1064,3 +1065,10 @@ yangMillsBalabanRouteSP2R445NoSecondMoment =
 yangMillsBalabanRouteSP2R445CompilerLevel : ProofLevel
 yangMillsBalabanRouteSP2R445CompilerLevel =
   BalabanRGTOE.balabanRouteSP2R445NativeCompilerLevel
+-- Antigravity TOE convergence remains fail-closed.
+------------------------------------------------------------------------
+
+antigravityTOEConvergenceReceipt :
+  AntigravityTOE.AntigravityTOEConvergenceReceipt
+antigravityTOEConvergenceReceipt =
+  AntigravityTOE.canonicalAntigravityTOEConvergenceReceipt
