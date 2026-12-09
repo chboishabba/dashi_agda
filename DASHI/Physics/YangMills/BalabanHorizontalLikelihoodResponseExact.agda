@@ -144,3 +144,28 @@ separatorIndependentVariance : ∀ a b aa bb →
   aa + (1ℚ + 1ℚ) * a * b + bb - (a + b) * (a + b)
   ≡ (aa - a * a) + (bb - b * b)
 separatorIndependentVariance = Ring.solve-∀
+
+
+-- Conditional third moment: keep all three conditional covariance
+-- terms and the full conditional cumulant before taking the exterior law.
+-- This is the scalar recombination, not a proof of Gibbs locality.
+conditionalThirdMomentRecombine :
+  ∀ a b c ab ac bc abc →
+  (abc - ab * c - ac * b - bc * a + (1ℚ + 1ℚ) * a * b * c)
+    + (ab - a * b) * c
+    + (ac - a * c) * b
+    + (bc - b * c) * a
+    + a * b * c
+  ≡ abc
+conditionalThirdMomentRecombine = Ring.solve-∀
+
+-- Positive no-defect event, with normalized conditional means a,b.
+-- Analytic positivity and the conditional probability disintegration
+-- belong to the actual original P.98 factor.
+noDefectConditionalMeanVariance :
+  ∀ z a b →
+  z * (a - (z * a + (1ℚ - z) * b)) * (a - (z * a + (1ℚ - z) * b))
+    + (1ℚ - z) * (b - (z * a + (1ℚ - z) * b))
+                 * (b - (z * a + (1ℚ - z) * b))
+  ≡ z * (1ℚ - z) * (a - b) * (a - b)
+noDefectConditionalMeanVariance = Ring.solve-∀
