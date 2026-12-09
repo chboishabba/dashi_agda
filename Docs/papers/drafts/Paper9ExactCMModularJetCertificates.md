@@ -1650,3 +1650,8 @@ Do not conflate CM p41 RSS improvement or source SWAR
 8^8 acceptance with a π performance gain. Do not claim
 RH actual selected W, Monster group action, formal Bishop pi
 same-real, Agda/Lean kernel or GPU acceptance in this packet.
+## 2026-12-04 — Separate signed-coordinate transport (cross-programme supplement)
+
+The new [trialectic parity carry transport](../../../DASHI/Reasoning/TrialecticDashifineParityCarryExact.agda) is an exact local example of how an apparent equality of finite representatives differs from equality in the rational lift: 2s+3c recovers the original sum or difference. The [pointed J chart](../../../DASHI/Interop/NonaryJProjective13ChartExact.agda) uses J as a selected finite marked object, not the analytic modular function j. Neither construction changes the modular-polynomial slice, CM derivative certificate, cyclic norm computation, or complexity claims of Paper 9. A signed modular analytic same-object weld remains a separate proof.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.

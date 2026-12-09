@@ -494,3 +494,10 @@ geometry/GR staging map: constructed pro-object semantics, typed B0 bridge
 obligations, finite Lorentzian valuation-metric tensor staging, Wald authority
 boundary, and a blocker map precise enough for Paper 3 to execute without
 silent promotion.
+
+
+## 2026-12-04 — Finite curvature and internal geometry (cross-programme supplement)
+
+For a closed equilateral triangulation, r_v=6-degree(v), and sum r_v=6 chi. Thus sum r_v² >= 6|chi|, with equality on a sphere exactly for twelve degree-five vertices and all other vertices degree six, if such a triangulation is available. The [golden cut-project module](../../../DASHI/Foundations/GoldenIcosahedralCutProjectActionExact.agda) supplies orthogonal conjugate three-dimensional row spaces of a six-dimensional lattice representation and common signed generator lifts. Internal cut-project space is not automatically a compact physical direction. The Lorentz cone and YM engineering-dimension argument remains conditional, not a continuum Einstein or causal-metric selection proof.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.

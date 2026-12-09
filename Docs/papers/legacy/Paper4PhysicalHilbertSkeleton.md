@@ -409,3 +409,10 @@ invertible physical traversal unitary group, physical strong continuity,
 traversal-derived Stone bundle, self-adjoint physical colimit generator,
 GNS Hilbert-space construction, cross-gate Hamiltonian identification, and
 Born-rule/measurement adapter.
+
+
+## 2026-12-04 — Finite spin and optical preparation (cross-programme supplement)
+
+The [NV action moments](../../../DASHI/Physics/QuantumSensors/NVOpticalActionMomentTransportExact.agda) derive Tr H and Tr H² on the actual three-state Hamiltonian. The [transverse preparation](../../../DASHI/Physics/QuantumSensors/NVTransversePreparationExact.agda) uses the selected normalized first-order ray (I-i tau H)|m=0>, whose squared norm is 1+2 tau²(u²+v²), and consumes the original affine optical detector. This is a finite rational preparation model, not exact Stone evolution, a Born-rule derivation or the physical Hilbert colimit.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.

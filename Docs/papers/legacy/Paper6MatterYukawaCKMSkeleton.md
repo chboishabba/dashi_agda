@@ -610,3 +610,10 @@ Not acceptable:
 
 The final manuscript should keep this distinction visible in the abstract,
 the theorem statements, the alpha diagnostic section, and the blocker map.
+
+
+## 2026-12-04 — Golden observer and magnetic charge (cross-programme supplement)
+
+The six quadratic golden lines attain isotropy with t^4-3t²+1=0, hence positive t=phi or phi^-1. The [original NV action](../../../DASHI/Physics/QuantumSensors/NVGoldenQuadraticActionExact.agda) pays the rational energy-split algebra; [golden axis matrices](../../../DASHI/Foundations/GoldenIcosahedralAxisActionExact.agda) pay exact generator and Gram identities in Z[phi]. The atomic C3 charge transport is an actual mod-three sector action, not a spatial rotation. No coefficient in the selected Yukawa matrix, Cabibbo angle or CKM fit is inferred from the golden observer condition.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.

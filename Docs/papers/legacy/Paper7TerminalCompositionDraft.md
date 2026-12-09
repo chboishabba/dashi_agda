@@ -346,3 +346,10 @@ specification for DASHI.  It identifies the product of obligations required
 for any future terminal claim, separates finite and conditional evidence from
 promoted theorems, and records why the terminal receipt is not currently inhabitable.
 This is a proof-governance result, not a completed physical unification.
+
+
+## 2026-12-04 — Cross-consumer composition (cross-programme supplement)
+
+The [aggregate trialectic implementation](../../../DASHI/Interop/TrialecticGoldenGeometryEverything.agda) now collects constructive finite reflection charts, history-language transports, signed graph witnesses, material and optical consumers. A source-written construction is not an accepted terminal receipt. In particular common reflection eigenspaces do not identify fitted coefficients with physical interaction semantics; finite Gibbs frustration and a selected optical ray do not pay the physical global measure or the same OS Hamiltonian.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
