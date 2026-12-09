@@ -1,6 +1,47 @@
 # 23 November — Formal-first P0 theorem programme (CURRENT; supersedes execution-first priorities)
 
 **Decision:** Deprioritise additional learner GPU microbenchmarks and fixed-horizon grokking reruns. Existing Leech PR #5 physical host acceptance: four-arm R4 FP64 20/20 matched training, differential VJP at most 4.68e-16 gradient difference, step-20 parameter difference 2.07e-11 at tolerance 1e-10; routing peak allocation -20.5%, routing backward -15.5%. These are scoped physical evidence, NOT kernel proofs or learned geometry. Original nine-point modular learner remains 3/8 training-fit after 200 updates and cannot be described as pre-grokking memorisation. Leech PR #5 currently 5a09681c. Original checkpoint/SLR fitted assets and F5 remain unopened.
+# 24 November — F2 sparse labelled quotient theorem (CURRENT)
+
+[Source-legal sparse R4 proof](X369R4SparseLabelledObservableQuotient20261124.md), [SymPy regression](../../scripts/check_x369_sparse_labelled_quotient_sympy.py). Cross-pollination from Clay P0 #1548/#119 complete separator and cost separation, ramified Langlands/GCT #1549/#120 labelled residual reconstruction and masking. No Clay or arithmetic Langlands promotion.
+
+Actual coherent R4, E=4, d=6, top_k=2, fixed tag triad and independent payload triad per expert, three labelled probes select (0,j) with strict logits (2,1,0,0) up to permutation. Source-legal paired GELU implements exact linear payload; orientation +1. All present outputs are a*p0+b*pj. Identity selected transitions: exact quotient 9 coordinates, kernel (b*v,-a*v,-a*v,-a*v), forward descent and reverse labelled reconstruction. Anchor payload erasure: four-input word (u1,u1,u2,u3) recovers all 12 payload coordinates, determinant a*b^3. Thus same present observer has different recurrent quotient under actual legal transition choices. Continuous lower dimension and finite alphabet bit lower bounds scoped to tagged domain. Local exact SymPy passed strict probe, ranks, inverse and 16 binary scalar cases; no original Torch or kernel run.
+
+F2a/b/c paid for this restricted ideal-real family only. Next generalized source-valid labelled probe and transition-invariant kernel characterization, then nonlinear chart/actual fitted reachable domain. F3–F6 remain open at original general scope. Preserve source fingerprint and original attribution.
+
+---
+
+# 24 November — master-based formal endpoint continuation (CURRENT)
+
+Merged #1526 ended at 274faf58; master base c36aa4a4. Recovered the exact F1 module from 44cd25ec and formal-first header from d9f95478 (historical wording corrected below). This continuation is not a claim of kernel acceptance. Native source owner: [Leech #5](https://github.com/chboishabba/LeechTransformer/pull/5), audited HistoryOrbitMoE at 6beb8556.
+
+## F2–F5 combined endpoint cut: fixed-model behavioural state
+
+For fixed parameters and a deterministic tie convention, let S be the complete all-expert history, U admissible activations/interventions, O=(result, ordered ids, signs, weights), and T the next all-expert history. Do not include raw next history in O unless the declared consumer requires it (which would change the quotient). Fixed-model inference is distinct from learner equivalence: the latter also needs parameters, optimizer state, training inputs and gradient semantics including straight-through orientation.
+
+Define R0=S×S and R(n+1)={(a,b): for every u, O_u(a)=O_u(b) and (T_u(a),T_u(b))∈R(n)}. By induction Rn is equality of traces of length at most n. Their intersection is exactly full trace equivalence and the greatest output-compatible transition-stable relation. On a finite reachable state space of N elements, the descending partitions stabilize after at most N−1 strict refinements. This is a finite-state characterization, not an efficient real-state codec.
+
+Source-specific sufficient contract: equality of ordered selected IDs; equality of selected relative logits (softmax is injective modulo a common additive constant on the selected slots); equal selected orientation and weighted aggregate output; successor codec equality for every selected update and retained inactive history. These conditions give forward descent. Per-expert output equality is stronger than aggregate equality and must not be called necessary for the aggregate observer. Reverse solve via separating words, not intersection of arbitrary internal observations. A finite witness refutes a proposed codec but not all codecs of equal byte count.
+
+| Phase / lemma | Exact deliverable | Existing producer → consumer | Status |
+|---|---|---|---|
+| F1 | All-word trace descent and greatest stable equivalence | recovered X369InputIndexedFutureConsumerExact → F2 | source recovered; kernel open |
+| F2a | Source observation/transition interpretation including zero, ties, cap, inactive histories | HistoryOrbitMoE.step/select_source_experts/execute_selected → trace | open |
+| F2b | Sound concrete codec or explicit source-valid collision | history rank, signed FFN and same-clock witnesses → futureSeparationRefutesCodec | open |
+| F2c | Reverse separation/minimality on specified reachable domain | finite refinement theorem → source quotient | open for actual R4 |
+| F3a | strict selected membership/order, relative softmax bound | X369QuantizedRouterDecisionMarginExact → native route | partial |
+| F3b | guarded signed GELU and capped transition error recursion | LeechLayerErrorTransportExact → full trace bound | open |
+| F4 | distinguish gauge conjugacy from genuine function-class restriction | fixed-mask gauge and dynamic q null → matched source learner | partial |
+| F5 | independent task action intertwiner, invariant-label no-go, exact C3 task construction | ModularFourierGrokkingC3Exact → typed prediction consumer | open for trained model |
+| F6 | Agda 2.9 transitive acceptance, original fitted source and native validation | F1–F5 → TOE and Leech | open |
+
+The original source uses bias-free odd orientation with first-nonzero fallback, signed FFN, selected-only affine/low-rank transition with optional radial cap, and identity on inactive histories. The remote selected-only consumer is a one-step contract, not a recurrent encoder. Preserve source fingerprint and Anatolii Kornienko attribution. No CI substitution or repeated L2/L4 campaign. Historical R1–R5 original corpus releases remain independent and open.
+
+---
+
+# 23 November — Formal-first P0 theorem programme (CURRENT; supersedes execution-first priorities)
+
+**Decision:** Deprioritise additional learner GPU microbenchmarks and fixed-horizon grokking reruns. Existing Leech PR #5 physical host acceptance: four-arm R4 FP64 20/20 matched training, differential VJP at most 4.68e-16 gradient difference, step-20 parameter difference 2.07e-11 at tolerance 1e-10; routing peak allocation -20.5%, routing backward -15.5%. These are scoped physical evidence, NOT kernel proofs or learned geometry. Original nine-point modular learner remains 3/8 training-fit after 200 updates and cannot be described as pre-grokking memorisation. Leech PR #5 audited head 6beb8556. Original fitted assets not admitted; reserved F5 had historical raw preparation exposure but no official scoring in available evidence.
 
 ## P0-F1 — new universal future-trace characterization (formal source written)
 
@@ -39,6 +80,11 @@ Preserve distinct propositions: full-channel gauge rotation does not add capacit
 Kernel-check the new module with current original Agda 2.9 import graph, original finite G0/C0/N0/F0 donors, TOE imports; no unverified postulates and no CI substitution. Then recover *original* fitted R4 assets through the existing source-bound producer; never fabricate missing checkpoints, run F5, modify original fingerprint owners or relabel synthetic mathematical examples as fitted.
 
 **Execution priority:** F1 kernel check → F2 source-specific positive/no-go proof → F3 guarded consumer error theorem → F4 learning-law explanation; use GPU only as a later independent witness. Original Leech-LILA attribution: Anatolii Kornienko.
+## P0-F6 — transitive Agda acceptance and owned fitted model (OPEN)
+
+Kernel-check the new module with current original Agda 2.9 import graph, original finite G0/C0/N0/F0 donors, TOE imports; no unverified postulates and no CI substitution. Then recover *original* fitted R4 assets through the existing source-bound producer; never fabricate missing checkpoints, run F5, modify original fingerprint owners or relabel synthetic mathematical examples as fitted.
+
+**Execution priority:** F2–F5 endpoint mathematics first, F1/F6 kernel acceptance downstream; GPU only as independent witness. Original Leech-LILA attribution: Anatolii Kornienko.
 
 ---
 
