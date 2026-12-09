@@ -757,3 +757,20 @@ bounded receiver-region producer/admission and coarsening, revision
 local geometry/envelope preservation, calibrated material/refraction/
 polarization/visibility/multiple scattering, native + pinned kernel
 acceptance, resident Vulkan and matched PBRT/RTX comparison.
+
+
+### Restricted coherent dielectric interface
+
+Native d2f6084b adds Q40 Snell/Fresnel s/p interface coefficients,
+power-normalized propagation, signed reflection and complex TIR
+phase. No branch is selected from unresolved critical-angle input.
+DielectricFluxIdentities supplies the exact rational numerator
+identities for flux conservation and unit TIR power in the existing
+coherent owner, with Maxwell boundary, basis and normalization
+premises explicitly separate. Independent local model e8d3183a
+(blob f9cc21081bca7611b4475366bf9fdfcc5eed26ec) exercised 2,000
+index/cosine fixtures (1,280 propagating, 717 TIR, 3 critical refusals),
+19,970 scalar bounds against 75-digit Decimal and a wide critical
+refusal. No native or kernel execution. Actual global geometry and
+basis rotation, wavelength-dependent calibrated index acquisition,
+absorption/roughness and multiple interactions remain P0.

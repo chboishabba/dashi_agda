@@ -826,3 +826,28 @@ module RetainedSignedEndpoints where
   replaceSigned : ∀ (rest old new : ℤ) →
     ((rest + old) + (- old)) + new ≡ rest + new
   replaceSigned rest old new = cong (_+ new) (removeSigned rest old)
+
+
+-- Classical dielectric coefficient numerator identities. These consume
+-- the existing coherent carrier; the physical Maxwell boundary condition,
+-- strictly positive denominator and flux/basis normalization are separate.
+module DielectricFluxIdentities where
+  open import Data.Rational.Base using (ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  square : ℚ → ℚ
+  square x = x *q x
+
+  -- Propagating Fresnel R and flux T share denominator (a+b)^2.
+  propagatingNumerators : ∀ (a b : ℚ) →
+    square (a - b) +q (a *q b +q a *q b +q a *q b +q a *q b) ≡
+      square (a +q b)
+  propagatingNumerators a b = solve-∀
+
+  -- TIR has unit power but nontrivial coherent phase. The real
+  -- numerator is a²-b², imaginary numerator -2ab.
+  totalInternalNumerators : ∀ (a b : ℚ) →
+    square (square a - square b) +q square (a *q b +q a *q b) ≡
+      square (square a +q square b)
+  totalInternalNumerators a b = solve-∀
