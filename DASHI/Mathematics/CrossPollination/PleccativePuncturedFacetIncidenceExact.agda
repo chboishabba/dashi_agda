@@ -8,6 +8,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Data.Product using (_×_; _,_)
 open import Data.Empty using (⊥)
+open import Relation.Binary.PropositionalEquality using (cong; trans)
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as C
 import DASHI.Foundations.Base369Ternary27CornerEightExact as K
 import DASHI.Foundations.Base369FaceSheetPunctureIncidenceIdentityExact as A
@@ -363,3 +364,44 @@ incidenceRotation (P.positiveOppositeDiagonal , S.sspNegOne) = refl
 incidenceRotation (P.negativeOppositeDiagonal , S.sspZero) = refl
 incidenceRotation (P.negativeOppositeDiagonal , S.sspPosOne) = refl
 incidenceRotation (P.negativeOppositeDiagonal , S.sspNegOne) = refl
+
+
+-- Original three coordinate references (marked incident axes).
+-- Changing charts reopens the same raw point; no arbitrary phase gauge.
+rhoCube : ∀ x → G.rotateRaw (G.rotateRaw (G.rotateRaw x)) ≡ x
+rhoCube (C.ternary27Point p n t) = refl
+
+anchorEncode : C.Axis3 → C.Ternary27Point → FullChart
+anchorEncode C.xAxis x = project (G.rotateRaw (G.rotateRaw x))
+anchorEncode C.yAxis x = project (G.rotateRaw x)
+anchorEncode C.zAxis x = project x
+
+anchorDecode : C.Axis3 → FullChart → C.Ternary27Point
+anchorDecode C.xAxis x = G.rotateRaw (reopen x)
+anchorDecode C.yAxis x = G.rotateRaw (G.rotateRaw (reopen x))
+anchorDecode C.zAxis x = reopen x
+
+anchorLeft : ∀ i x → anchorDecode i (anchorEncode i x) ≡ x
+anchorLeft C.xAxis x =
+  trans (cong G.rotateRaw (projectReopens (G.rotateRaw (G.rotateRaw x)))) (rhoCube x)
+anchorLeft C.yAxis x =
+  trans (cong (λ v → G.rotateRaw (G.rotateRaw v)) (projectReopens (G.rotateRaw x))) (rhoCube x)
+anchorLeft C.zAxis x = projectReopens x
+
+anchorRight : ∀ i s → anchorEncode i (anchorDecode i s) ≡ s
+anchorRight C.xAxis s = trans (cong project (rhoCube (reopen s))) (reopenProjects s)
+anchorRight C.yAxis s = trans (cong project (rhoCube (reopen s))) (reopenProjects s)
+anchorRight C.zAxis s = reopenProjects s
+
+transition : C.Axis3 → C.Axis3 → FullChart → FullChart
+transition i j s = anchorEncode j (anchorDecode i s)
+
+transitionIdentity : ∀ i s → transition i i s ≡ s
+transitionIdentity = anchorRight
+
+transitionComposition : ∀ i j k s → transition j k (transition i j s) ≡ transition i k s
+transitionComposition i j k s =
+  cong (anchorEncode k) (anchorLeft j (anchorDecode i s))
+
+transitionReopens : ∀ i j s → anchorDecode j (transition i j s) ≡ anchorDecode i s
+transitionReopens i j s = anchorLeft j (anchorDecode i s)
