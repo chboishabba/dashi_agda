@@ -635,3 +635,88 @@ quality/time/memory comparison. No native, kernel, CI or GPU
 execution; no claim of end-to-end renderer or work optimality.
 
 Formal owners: [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [original Machin rate](../../DASHI/Analysis/BishopMachinCrossEnvelopeBishopOrderExact.agda), [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda); native RTX [#6](https://github.com/chboishabba/dashiRTX/pull/6), CORE [#5](https://github.com/chboishabba/dashiCORE/pull/5).
+
+
+## Bounded sparse source reuse and Paper 9 donor audit — 2026-12-09
+
+Reopened the current Paper 9 manuscript and original PR #1546
+(research/pi-p0-consolidated-gmp-master-20261123), not only the older
+Machin roadmap. Its December 3 entry identifies the intended source
+terminal CM163BishopHecke41OriginalGlobalAcceptanceExact with original
+period, sameReal and allRaw/allExpanded; kernel acceptance remains open.
+Paper9StablePrefixTreeExact (blob 0f345684), Paper9IndependentReplayReuseExact
+(66befdcb), and Paper9FiniteEndpointAdmissionExact (a9be9559) expose
+same-leaf reassociation, same decoded key/checked plan uniqueness, and
+strict endpoint bucket checks. Reuse the principle of fixed literal
+source identity and sufficient terminal observation. These are donor
+patterns, not imported claims that interval arithmetic is associative or
+that the π byte parser certifies RTX. The Q40 Machin enclosure remains
+adequate; no arbitrary-precision π runtime dependency added. Chudnovsky
+same-real and NTT/CRT backend acceptance are independent Paper 9 gates.
+The historical binary-split and power-two/C3 negative controls remain:
+no external fastest-π claim and no automatic ternary speedup.
+
+06be11ee exposes read-only immutable node identity and source cover
+from existing MomentSource and DirectionalFrontier. 6971e35c adds
+BoundedSparseFrontier to the existing CORE integration owner, not a new
+source tree. The original floating partition proposes a complete source
+cover; bounded chart re-evaluation at the original physical world
+endpoint uses exact-binary64 input semantics, Q40 boxes and refuses
+rather than trusting floating moments or floating error. Source leaf
+values enclose the actual represented binary64 numbers; external
+physical calibration errors remain separate. Geometry fixed for this
+wrapper. Source edits use original copy-on-write; old node indices
+remain immutable and cache private to one owner. Memo key contains node,
+height, both linear and all three quadratic interval endpoints; h=0
+canonicalizes all phases. Retention has a capacity cap; missed or
+unretained summaries count against explicit acquisition budget. Small
+quadratic phase in turns is removed only with an explicit error
+2*pi*sum(abs(q))*source L1 mass on all three normalized moments. Exact
+affine translation restricts linear frequency and quadratic phase to
+each 1/3 child; no fine source materialization in the bounded fold.
+Construction of the existing floating cut still costs work, and
+bounded chart failure has no adaptive bounded split fallback yet.
+
+93b1e0d4 avoids rounding wavelength before reciprocal. For positive
+normal binary64 wavelength m*2^e, enclose the exact reciprocal directly
+on Q40 using integer numerator/denominator. For represented 400 nm,
+prior reciprocal interval width 6250004294827 Q40 units (~5.684 cycles/m),
+new width one Q40 unit (~9.09e-13 cycles/m). This is a representation
+improvement, not a claim about physical wavelength uncertainty.
+
+9f69aeb4 independent executed model blob
+2672389cc6d35336562ede4178468abffad544db matches local Git blob:
+84 sparse moment comparisons with 65-digit reference, 45 nonzero
+aligned/negative/aliased Fourier moment checks, five exact reciprocal
+checks, repeated-query zero new summaries, budget refusal and identical
+cold rebuild bounds. In 81x81 repeated grammar fixture, cold build
+1550 summaries; three separate placed edits each six new summaries
+and 32 cache hits, fresh rebuild 1551/1552/1553. Counts exclude chart
+setup, support traversal, source edit, memory and lookup cost; no
+speedup claim. This tests the sparse moment fold and centered transform
+model, not a full native bounded frontier replay. SVG 21c1092a rendered
+and inspected, source blob 7007ecc279626bb59a043d014da4e738e647e024
+matches committed bytes.
+
+fd26f24b retains a complete colour admission stamp in the existing
+JointResident (source revision, geometry revision, white normalization).
+A matching stamp returns already admitted with zero receiver snapshot
+traversal and zero new pair tests; any committed split invalidates it.
+Changed physical revision or display normalization cannot match.
+Native regression source covers repeat and changed normalization and
+geometry. Full patch publication remains proportional to output
+patches, partial-region incremental admission and cross-edit envelope
+transport remain open. c35fd8b4 extends original Agda coherent owner
+with arbitrary-scale affine phase polynomial identity and first-moment
+translation via rational ring solver. No kernel run, no interval
+reassociation asserted.
+
+Next P0: bounded producer construction and adaptive splitting without
+pre-acquiring float charts; persistent endpoint/region admission
+incremental update, revision-local receiver envelope transport and
+coarsening; physical source normalization, material uncertainty,
+refraction, polarization and multiple scattering, certified learned
+residuals; native compilation, pinned kernel, resident Vulkan and
+matched PBRT/RTX quality/runtime/memory. No CI, GPU, SLR or subagents.
+
+Formal owner: [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda). Paper 9 [#1546](https://github.com/chboishabba/dashi_agda/pull/1546), native RTX [#6](https://github.com/chboishabba/dashiRTX/pull/6).
