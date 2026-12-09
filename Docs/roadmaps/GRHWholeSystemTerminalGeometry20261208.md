@@ -1571,3 +1571,10 @@ Remaining: real pinned import closure and actual Lean elaboration
 kernel replay; source-backed Rust consumer integration with unchanged
 native actual-prime and coverage authority. No second native solver,
 no additional Python production path, no CI or merge.
+
+### 9 December — terminal audit wiring correction
+
+The new two arithmetic lemma names must be printed by the actual terminal
+module, not merely expected by the Python parser. Added both #print axioms
+commands and synchronized the synthetic audit cardinality (20). This
+closes the source-level audit wiring, not kernel acceptance.
