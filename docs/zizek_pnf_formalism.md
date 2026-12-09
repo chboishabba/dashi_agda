@@ -97,3 +97,8 @@ nix develop --command bash scripts/check_zizek_pnf_formalism.sh
 ```
 
 The script rejects explicit holes/postulates in the tranche, audits the key non-promotion boundaries and citations, then checks `DASHI/EverythingZizekPNFExtension.agda` with Agda 2.9.
+
+
+## Comparative dialectic, Jain conditional predication and operational remainder (2026-12-04)
+
+See [the cross-pollination ledger](../Docs/PhilosophyCompletionGluingCrossPollination20261204.md). Reuse HegelDialecticPrimarySourceBoundaryExact (Science of Logic, Contradiction §§955–959), ZizekPNFSourceAtlas and the original JMD/SOLFUNMEME attribution. Hegel's determinate negation is not a three-word recipe; Žižek's parallax and surrogate closure comparisons motivate retaining the failure of a proposed normalisation rather than erasing it. Akalaṅka's qualified whole/partial description, as analysed by Shree Nahata (DOI 10.1007/s10781-024-09575-7), is a distinct historical account, not an identity with Hegel, Žižek, PNF, Lacanian categories or Base369. The new native proof reuses actual TrialecticProductiveJoinDescentExact same-edge/different-face states: a face question cannot factor through the three productive joins; retaining the face repairs that question, not its acquisition cost. A synthesis may be productive without forcing final unity. The exact semantic, scope, provenance and operational remainder remain distinct. The prior no-promotion boundaries and authorship remain unchanged.

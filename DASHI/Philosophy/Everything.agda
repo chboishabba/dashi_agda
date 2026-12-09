@@ -68,3 +68,5 @@ import DASHI.Philosophy.Applications
 import DASHI.Philosophy.CompletionRegression
 import DASHI.Philosophy.HardClosureRegression
 import DASHI.Philosophy.StableCore
+
+import DASHI.Philosophy.ConditionalPredicationTrialecticAcquisitionExact
