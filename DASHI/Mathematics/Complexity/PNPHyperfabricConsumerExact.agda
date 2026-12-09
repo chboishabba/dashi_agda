@@ -980,3 +980,88 @@ module RootFoldAuthority (Var Assignment Label : Set)
   -- No historical blockers are needed only because this is the
   -- ORIGINAL root carrier. It says nothing about a conditioned
   -- selected history without a separate transport receipt.
+
+-- §145: original selected-mask authority. The consumer restricts each
+-- original exact-one model containing the selected columns to the
+-- actual residual. Excluded nonselected columns carry a concrete
+-- original row conflict witness; no arbitrary local island is a core.
+module ConditionedCoverAuthority145
+  (Row Var : Set) (Inc : Row → Var → Set)
+  (chosen : Var → Bool) where
+
+  module Fibre = CoverBoundaryFibre Row Var Inc
+  open Fibre using (Key; remaining; available; ExactlyOne)
+
+  Original : (Var → Bool) → Set
+  Original x = ∀ j → ExactlyOne x j
+
+  Chosen : Var → Set
+  Chosen v = chosen v ≡ true
+
+  module Core = SelectedCore Var (Var → Bool) Original
+    (λ x v → x v ≡ true)
+
+  drop : (Var → Bool) → Var → Bool
+  drop x v with chosen v
+  ... | false = x v
+  ... | true = false
+
+  falseNotTrue : false ≡ true → ⊥
+  falseNotTrue ()
+
+  dropWhenFalse : ∀ x v → chosen v ≡ false → drop x v ≡ x v
+  dropWhenFalse x v h rewrite h = refl
+
+  dropSelected : ∀ x v → drop x v ≡ true →
+    (x v ≡ true) × (chosen v ≡ false)
+  dropSelected x v hit with chosen v in eq
+  ... | false = hit , eq
+  ... | true = ⊥-elim (falseNotTrue hit)
+
+  module Residual (k : Key)
+    (clearRow : ∀ j v → remaining k j ≡ true → Inc j v →
+      chosen v ≡ false)
+    (excluded : ∀ v → chosen v ≡ false → available k v ≡ false →
+      Σ Row (λ j → Σ Var (λ u →
+        Chosen u × (Inc j u × (Inc j v × (u ≡ v → ⊥)))))) where
+
+    -- A residual-selected column cannot be an excluded original
+    -- alternative, because original row uniqueness forbids its
+    -- simultaneous selection with the actual blocking column.
+    inside : ∀ x → Original x → Core.Contains Chosen x →
+      ∀ v → drop x v ≡ true → available k v ≡ true
+    inside x ok contains v hit with available k v in av
+    ... | true = av
+    ... | false with excluded v (proj₂ (dropSelected x v hit)) av
+    ...   | j , u , selected , iu , iv , distinct with ok j
+    ...     | t , it , xt , unique =
+      ⊥-elim (distinct (trans (unique u iu (contains u selected))
+        (sym (unique v iv (proj₁ (dropSelected x v hit))))))
+
+    cover : ∀ x → Original x → ∀ j →
+      remaining k j ≡ true → ExactlyOne (drop x) j
+    cover x ok j live with ok j
+    ... | v , iv , hit , unique =
+      v , iv , trans (dropWhenFalse x v (clearRow j v live iv)) hit ,
+      (λ u iu selected → unique u iu (proj₁ (dropSelected x u selected)))
+
+    restrict : ∀ x → Original x → Core.Contains Chosen x →
+      Fibre.Fibre k
+    restrict x ok contains =
+      drop x , inside x ok contains , cover x ok
+
+    conditionedObstruction : (Fibre.Fibre k → ⊥) → Core.Dead Chosen
+    conditionedObstruction empty x ok contains =
+      empty (restrict x ok contains)
+
+  -- Selecting any original row alternative excludes every other
+  -- alternative, including the chosen one from the continuation.
+  rowDeleted : ∀ x → Original x → Core.Contains Chosen x →
+    ∀ j t → Inc j t → Chosen t →
+    ∀ v → Inc j v → drop x v ≡ true → ⊥
+  rowDeleted x ok contains j t it ct v iv hit with ok j
+  ... | u , iu , xu , unique =
+    falseNotTrue (trans (sym (proj₂ (dropSelected x v hit)))
+      (trans (cong chosen (trans
+        (unique v iv (proj₁ (dropSelected x v hit)))
+        (sym (unique t it (contains t ct))))) ct))
