@@ -151,3 +151,60 @@ waveTracing2026 = Sources.sourceReference
   2026
   "https://research.nvidia.com/labs/rtr/publication/steinberg2026pathintegral/"
   "bilinear interference and region-to-region elliptical cone acquisition; direct comparator, not reproduced"
+
+
+-- Learned material and relighting source lineage, not proofs of trained models.
+
+gaussianMaterials2018 : Sources.SourceReference
+gaussianMaterials2018 = Sources.sourceReference
+  "Károly Zsolnai-Fehér; Peter Wonka; Michael Wimmer"
+  "Gaussian Material Synthesis"
+  "ACM TOG / SIGGRAPH"
+  2018
+  "10.1145/3197517.3201307"
+  "Gaussian process preference regression, CNN preview prediction, local 2D GPLVM material exploration; not arbitrary scene transport"
+
+nerfactor2021 : Sources.SourceReference
+nerfactor2021 = Sources.sourceReference
+  "Xiuming Zhang; Pratul P. Srinivasan; Boyang Deng; Paul Debevec; William T. Freeman; Jonathan T. Barron"
+  "NeRFactor: Neural Factorization of Shape and Reflectance Under an Unknown Illumination"
+  "ACM TOG"
+  2021
+  "10.1145/3478513.3480496"
+  "Neural normals, visibility, albedo and BRDF factorization for relighting; inverse identifiability not guaranteed"
+
+neuralPRT2022 : Sources.SourceReference
+neuralPRT2022 = Sources.sourceReference
+  "Gilles Rainer; Adrien Bousseau; Tobias Ritschel; George Drettakis"
+  "Neural Precomputed Radiance Transfer"
+  "Computer Graphics Forum"
+  2022
+  "10.1111/cgf.14480"
+  "Small learned shaders conditioned on G-buffer and environment lighting for fixed scenes; not arbitrary geometry edits"
+
+neuralAppearance2023 : Sources.SourceReference
+neuralAppearance2023 = Sources.sourceReference
+  "Tizian Zeltner; Fabrice Rousselle; Andrea Weidlich; Petrik Clarberg; Jan Novak; Benedikt Bitterli; Alex Evans; Tomas Davidovic; Simon Kallweit; Aaron Lefohn"
+  "Real-Time Neural Appearance Models"
+  "ACM TOG / SIGGRAPH"
+  2023
+  "https://arxiv.org/abs/2305.02678"
+  "Hierarchical latent textures, reflectance decoder and learned importance sampling; not certified spectral passivity"
+
+richerMaterials2026 : Sources.SourceReference
+richerMaterials2026 = Sources.sourceReference
+  "Yunchen Yu; Jacob Munkberg; Jon Hasselgren; Chris Cummings; Steve Marschner; Andrea Weidlich"
+  "Toward Richer Material Generation via Procedural Data Enhancement"
+  "SIGGRAPH 2026"
+  2026
+  "https://arxiv.org/abs/2606.14988"
+  "Procedural enhancement and shared six-dimensional non-diffuse latent; not the six physical directional moments"
+
+neuralCV2020 : Sources.SourceReference
+neuralCV2020 = Sources.sourceReference
+  "Thomas Müller; Fabrice Rousselle; Alexander Keller; Jan Novák"
+  "Neural Control Variates"
+  "ACM TOG / SIGGRAPH Asia"
+  2020
+  "10.1145/3414685.3417804"
+  "Unbiased residual sampling under the original measure; cheap control integral and correct proposal support required"
