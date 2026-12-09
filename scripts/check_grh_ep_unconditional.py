@@ -117,17 +117,17 @@ def graph(roots, endpoint, external):
     return order
 
 
-def audit(log):
+def audit(log, expected=EXPECTED):
     found = {}
     for match in re.finditer(r"(?:^|\n)[^\n]*?'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log):
         name, deps = match.groups()
-        if name not in EXPECTED:
+        if name not in expected:
             continue
         require(name not in found, 'duplicate axiom receipt: '+name)
         values = set(x.strip() for x in (deps or '').split(',') if x.strip())
         require(values <= AXIOMS, 'unexpected axioms: '+name+' '+str(values-AXIOMS))
         found[name] = sorted(values)
-    require(set(found) == EXPECTED, 'missing terminal axiom receipts')
+    require(set(found) == expected, 'missing terminal axiom receipts')
     return found
 
 
@@ -136,6 +136,12 @@ def self_test():
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
     assert len(audit(good)) == 18
+    leaf = "'Dashi.EPReceipt.receipt_count' depends on axioms: [Classical.choice]"
+    assert audit(leaf, {'Dashi.EPReceipt.receipt_count'}) == {
+        'Dashi.EPReceipt.receipt_count':['Classical.choice']}
+    try: audit(leaf.replace('Classical.choice','sorryAx'), {'Dashi.EPReceipt.receipt_count'})
+    except ValueError: pass
+    else: raise AssertionError('accepted bad generated receipt')
     for bad in (good.replace('propext', 'sorryAx', 1), good.split('\n',1)[1], good+'\n'+good):
         try: audit(bad)
         except ValueError: pass
@@ -167,6 +173,10 @@ def main():
     for k in ('compact','schoenfeld','pnt','zeta','ep','output'):
         p.add_argument('--'+k,type=Path)
     p.add_argument('--ep-revision')
+    p.add_argument('--receipt',type=Path,help='optional scheduler JSON receipt')
+    for field in ('q','a','lo','hi'):
+        p.add_argument('--receipt-'+field,type=int)
+
     p.add_argument('--timeout',type=int,default=90)
     p.add_argument('--build',action='store_true')
     p.add_argument('--self-test',action='store_true')
@@ -175,6 +185,11 @@ def main():
         self_test(); return
     require(all(getattr(args,k) is not None for k in ('compact','schoenfeld','pnt','zeta','ep','output','ep_revision')), 'all checkout paths, output and EP revision required')
     require(args.timeout>0, 'positive timeout required')
+    query = [getattr(args,'receipt_'+field) for field in ('q','a','lo','hi')]
+    require((args.receipt is None and all(v is None for v in query)) or
+            (args.receipt is not None and all(v is not None for v in query)),
+            'receipt and all four expected query fields must be supplied together')
+
     if args.build:
         require(shutil.which('lake') and shutil.which('lean'), 'local Lean/Lake unavailable; no kernel receipt')
     paths = {k:getattr(args,k).resolve() for k in PINS}
@@ -202,6 +217,29 @@ def main():
     out.mkdir(parents=True)
     (out/'graph.json').write_text(json.dumps([(n,str(f),h) for n,f,h in order],indent=2)+'\n')
     print('source graph:',len(order),'modules; plan only' if not args.build else 'build requested')
+    receipt_record = None
+    receipt_source = None
+    if args.receipt is not None:
+        # Use the checked-in emitter and scheduler, not caller-supplied Lean code.
+        reference = ep/'scripts/reference'
+        for name in ('grh_ep_receipt_lean.py','grh_ep_interval.py'):
+            src = reference/name
+            rel = str(src.relative_to(ep))
+            require(git(ep,'rev-parse','HEAD:'+rel)==git(ep,'hash-object','--no-filters',str(src)),
+                    'receipt generator source mismatch: '+name)
+        snapshot = out/'receipt.json'
+        snapshot.write_bytes(args.receipt.read_bytes())
+        receipt_source = out/'EPReceipt.lean'
+        cmd = [sys.executable,'-E','-s','-B',str(reference/'grh_ep_receipt_lean.py'),
+               str(snapshot),str(receipt_source)]
+        for field,value in zip(('q','a','lo','hi'),query):
+            cmd += ['--'+field,str(value)]
+        with (out/'receipt-generation.log').open('w') as log:
+            subprocess.run(cmd,cwd=ep,stdout=log,stderr=subprocess.STDOUT,
+                           check=True,timeout=args.timeout)
+        receipt_record = {'query':query,'input_sha256':hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                          'source_sha256':hashlib.sha256(receipt_source.read_bytes()).hexdigest()}
+        (out/'receipt-source.json').write_text(json.dumps(receipt_record,indent=2)+'\n')
     if not args.build: return
     # One toolchain environment. Build original Main from pinned source,
     # not imported from a differently versioned workspace.
@@ -228,11 +266,28 @@ def main():
     receipts=audit((out/(TERMINAL+'.log')).read_text())
     run(local+['leanchecker','--fresh','--verbose',TERMINAL],'fresh-replay')
     require('replaying '+TERMINAL+' with --fresh' in (out/'fresh-replay.log').read_text(),'missing fresh replay marker')
+    if receipt_source is not None:
+        require(hashlib.sha256(receipt_source.read_bytes()).hexdigest()==receipt_record['source_sha256'],
+                'generated receipt source changed')
+        run(local+['lean','--root='+str(out),'-o',str(build/'EPReceipt.olean'),str(receipt_source)],
+            'receipt-kernel')
+        receipt_record['axioms'] = audit((out/'receipt-kernel.log').read_text(),
+                                         {'Dashi.EPReceipt.receipt_count'})
+        run(local+['leanchecker','--fresh','--verbose','EPReceipt'],'receipt-fresh-replay')
+        require('replaying EPReceipt with --fresh' in (out/'receipt-fresh-replay.log').read_text(),
+                'missing receipt fresh replay marker')
+        require(hashlib.sha256(receipt_source.read_bytes()).hexdigest()==receipt_record['source_sha256'],
+                'generated receipt source changed')
+        require(hashlib.sha256((out/'receipt.json').read_bytes()).hexdigest()==receipt_record['input_sha256'],
+                'receipt input changed')
     for k,root in paths.items(): verify_checkout(root,PINS[k])
     verify_checkout(ep,args.ep_revision)
     for pkg in manifests[0]['packages']:
         verify_checkout(compact/manifests[0].get('packagesDir','.lake/packages')/pkg['name'],pkg['rev'])
     verify_graph_sources()
+    if receipt_record is not None:
+        (out/'receipt-accepted.json').write_text(json.dumps(
+            {**receipt_record,'ep_revision':args.ep_revision,'pins':PINS},indent=2)+'\n')
     (out/'accepted.json').write_text(json.dumps({'ep_revision':args.ep_revision,'pins':PINS,'axioms':receipts},indent=2)+'\n')
     print('LOCAL KERNEL RECEIPT:',out/'accepted.json')
 
