@@ -39,8 +39,7 @@ class DynamicGraph {
  std::vector<uint64_t> hist;const std::vector<uint64_t> initialHist;Roots spectrum;
  struct Delta {std::vector<uint64_t> hist;std::unique_ptr<demand::CT> plan;};
  std::vector<Delta> deltas;
- struct ModeState {std::size_t generation,root;};
- std::map<unsigned,ModeState> cumulative;
+ demand::ResidentModes cumulative;
  static constexpr std::size_t maxDeltas=32;
  std::unique_ptr<demand::ConvolutionRows> convolutionRows;
  std::size_t raderKernels=0,blueKernels=0;
@@ -84,6 +83,7 @@ public:
  static DynamicGraph fromTranscript(unsigned q,uint64_t B,Context c,const Bytes& bytes,uint64_t lo,uint64_t hi,Limits l={}){
   require(q&&q<=CRT_MAX,"histogram modulus");std::vector<uint64_t> counts(q);require(dashi_graph_histogram(bytes.data(),bytes.size(),lo,hi,q,counts.data(),counts.size()),"complete proof transcript");return DynamicGraph(q,B,c,std::move(counts),l);
  }
+ // The vector borrow is invalidated by append; copied root IDs stay valid.
  const Roots& forwardRoots(){if(spectrum.empty()){Roots all;for(unsigned k=0;k<fine.n;++k)all.push_back(mode(k));spectrum=std::move(all);}return spectrum;}
  std::size_t compiledCells() const{return b.p.tags.size();}
  Roots selectModes(const std::vector<unsigned>& ks){for(auto k:ks)require(k<fine.n,"mode scope");Roots out;for(auto k:ks)out.push_back(mode(k));return out;}
@@ -126,21 +126,12 @@ private:
  }
  std::size_t mode(unsigned k){
   require(k<fine.n,"mode scope");
-  auto it=cumulative.find(k);
-  if(it==cumulative.end()){
-   auto root=coefficient(*forwardPlan,k,[&](unsigned i){return constant(initialHist[fine.residue[i]]);});
-   it=cumulative.emplace(k,ModeState{0,root}).first;
-  }
-  auto& m=it->second;
   // A previously paid mode reopens only its missing delta plans and
   // exact addition edges. An unqueried mode traverses all its sections.
-  while(m.generation<deltas.size()){
-   auto& d=deltas[m.generation];
-   auto r=coefficient(*d.plan,k,[&](unsigned i){return constant(d.hist[fine.residue[i]]);});
-   auto joined=sharedFork(Op::plus,m.root,r);
-   m.root=joined;++m.generation;
-  }
-  return m.root;
+  return cumulative.get(k,deltas.size(),
+   [&](unsigned mode){return coefficient(*forwardPlan,mode,[&](unsigned i){return constant(initialHist[fine.residue[i]]);});},
+   [&](std::size_t i,unsigned mode){auto& d=deltas[i];return coefficient(*d.plan,mode,[&](unsigned j){return constant(d.hist[fine.residue[j]]);});},
+   [&](std::size_t a,std::size_t b){return sharedFork(Op::plus,a,b);});
  }
  std::size_t directMode(unsigned k){
   require(k<fine.n,"mode scope");Roots terms;
