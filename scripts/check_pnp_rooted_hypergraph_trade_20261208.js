@@ -280,6 +280,20 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  const verified=new WeakMap();
  function verifyCore(proof){
   B.pay(w);if(verified.has(proof))return verified.get(proof);
+  if(proof.kind==="modular"){
+   const p=proof.p;if(p!==2&&p!==3||!Array.isArray(proof.weights)||!Array.isArray(proof.blockers))return null;
+   let rows=0n,rhs=0;const coef=new Uint8Array(n+1);B.pay(n+1);
+   for(let [j,c] of proof.weights){B.pay(w);if(!Number.isInteger(j)||j<0||j>=m||!Number.isInteger(c)||c<1||c>=p||(rows&rb[j]))return null;
+    rows|=rb[j];rhs=(rhs+c)%p;for(let v of C[j]){B.pay();coef[v]=(coef[v]+c)%p}}
+   if(!rhs)return null;
+   let need=0n,out=0n,seen=0n;
+   for(let v=1;v<=n;v++){B.pay(w);if(coef[v])need|=vb[v]}
+   for(let {v,blocker:u} of proof.blockers){B.pay(w);
+    if(!Number.isInteger(v)||v<1||v>n||!coef[v]||(seen&vb[v])||typeof u!=="bigint"||u<=0n||(u&(u-1n))||u===vb[v]||!(u&conf[v]))return null;
+    seen|=vb[v];out|=u
+   }
+   if(seen!==need)return null;verified.set(proof,out);stats.coverProofNodes++;return out
+  }
   const row=proof.row;if(!Number.isInteger(row)||row<0||row>=m)return null;
   let seen=0n,out=0n;
   for(let c of proof.children){B.pay(w);if(!Number.isInteger(c.v)||c.v<1||c.v>n)return null;let l=vb[c.v];if(!(rv[row]&l)||(seen&l))return null;seen|=l;
@@ -288,12 +302,12 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   }
   if(seen!==rv[row])return null;verified.set(proof,out);stats.coverProofNodes++;return out
  }
- if(opts.coverReplay){stats.coverProofNodes=0;stats.coverProofRoots=0;stats.coverProofTamper=0}
+ if(opts.coverReplay||opts.coverLocalMod){stats.coverProofNodes=0;stats.coverProofRoots=0;stats.coverProofTamper=0}
  function learn(core,proof,branching){
   let size=0;for(let u=core;u;u&=u-1n){B.pay(w);size++}
   stats.coverCoreMaxSize=Math.max(stats.coverCoreMaxSize,size);
   if(learned.length<limit&&size<=(opts.coverCoreWidth??12)&&branching){
-   B.pay(w);if(opts.coverReplay){if(verifyCore(proof)!==core)throw Error('independent core replay');stats.coverProofRoots++;if(opts.coverAudit&&!stats.coverProofTamper){const bad={row:proof.row,children:proof.children.slice(1)};if(verifyCore(bad)!==null)throw Error('tampered core accepted');stats.coverProofTamper++}}
+   B.pay(w);if(opts.coverReplay){if(verifyCore(proof)!==core)throw Error('independent core replay');stats.coverProofRoots++;if(opts.coverAudit&&!stats.coverProofTamper){const bad=proof.kind==='modular'?{...proof,weights:[...proof.weights,proof.weights[0]]}:{row:proof.row,children:proof.children.slice(1)};if(verifyCore(bad)!==null)throw Error('tampered core accepted');stats.coverProofTamper++}}
    learned.push(core);proofs.push(proof);ci.insert(learned.length-1);stats.coverCorePublications++;if(opts.coverPublish)opts.coverPublish(core,B)
   }
   return {core,proof}
@@ -328,6 +342,47 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   stats.coverTrailUndos++;
  }
  if(opts.coverTrail)Object.assign(stats,{coverTrailTouches:0,coverTrailUndos:0});
+ // On-demand low-degree obstruction on the actual cover cut. Recover
+ // signed modular row combinations, then replay against the *full*
+ // original rows and selected blockers of all uncancelled coordinates.
+ if(opts.coverLocalMod)Object.assign(stats,{coverLocalCalls:0,coverLocalTests:0,coverLocalRows:0,coverLocalHits:0,coverLocalF2:0,coverLocalF3:0,coverLocalFirst:null});
+ function localMod(a,chosen,bag,degree){
+  stats.coverLocalCalls++;
+  const mod=(x,p)=>((x%p)+p)%p,support=a=>a[0]|a[1],swap=a=>[a[1],a[0]];
+  const add=(a,b,p)=>p===2?[a[0]^b[0],0n]:[(a[0]&~support(b))|(~support(a)&b[0])|(a[1]&b[1]),(a[1]&~support(b))|(~support(a)&b[1])|(a[0]&b[0])];
+  const scale=(a,k,p)=>k===0?[0n,0n]:p===3&&k===2?swap(a):a;
+  for(let p of opts.coverLocalMod===2?[2]:opts.coverLocalMod===3?[3]:[2,3]){
+   // Binary parity cycles and narrow ternary row combinations.
+   B.pay(w);let todo=p===2?(bag[2]??0n):(bag[2]??0n)|(bag[3]??0n);
+   if(!todo||!(todo&(todo-1n))||!((todo&(todo-1n))&((todo&(todo-1n))-1n)))continue;
+   const basis=new Map();stats.coverLocalTests++;let inspected=0;
+   while(todo&&inspected++<32){
+    B.pay(w);let e=todo&-todo;todo^=e;let j=rId.get(e),z=[rv[j]&a,0n],proof=[e,0n],rhs=1;
+    stats.coverLocalRows++;
+    while(support(z)){
+     B.pay(w);let k=1n<<BigInt(support(z).toString(2).length-1),c=z[0]&k?1:2,old=basis.get(k);
+     if(!old){if(c===2){z=swap(z);proof=swap(proof);rhs=mod(2*rhs,p)}basis.set(k,{z,proof,rhs});break}
+     let t=mod(-c,p);z=add(z,scale(old.z,t,p),p);proof=add(proof,scale(old.proof,t,p),p);rhs=mod(rhs+t*old.rhs,p)
+    }
+    if(support(z)||!rhs)continue;
+    // Recover actual raw source support, including rejected alternatives.
+    let full=[0n,0n],weights=[];
+    for(let t=support(proof);t;){B.pay(w);let e=t&-t;t^=e;let j=rId.get(e),c=proof[0]&e?1:2;
+     weights.push([j,c]);full=add(full,scale([rv[j],0n],c,p),p)}
+    if(support(full)&a)throw Error("local modular cancellation");
+    let core=0n,blockers=[];
+    for(let t=support(full);t;){B.pay(w);let e=t&-t;t^=e;let v=vId.get(e),bad=chosen&conf[v];
+     if(!bad||chosen&e)throw Error("local modular unavailable option");let u=bad&core||bad,blocker=u&-u;
+     core|=blocker;blockers.push({v,blocker})}
+    let receipt={kind:"modular",p,weights,blockers};
+    if(verifyCore(receipt)!==core||core&~chosen)throw Error("local modular independent replay");
+    stats.coverLocalHits++;stats[p===2?"coverLocalF2":"coverLocalF3"]++;
+    if(!stats.coverLocalFirst)stats.coverLocalFirst={p,weights,blockers:blockers.map(({v,blocker})=>[v,vId.get(blocker)]),core:[...blockers.reduce((s,b)=>s.add(vId.get(b.blocker)),new Set())]};
+    return learn(core,receipt,true)
+   }
+  }
+  return null
+ }
  function coreVisit(r,a,chosen,depth,deg,bag){
   B.pay(w);stats.coverNodes++;stats.coverDepth=Math.max(stats.coverDepth,depth);
   if(!r)return {count:1n,x:0n};
@@ -335,6 +390,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   if(hit!==null){stats.coverCoreHits++;return {count:0n,x:0n,core:learned[hit],proof:proofs[hit]}}
   let degree=0;while(!bag[degree]){B.pay();degree++;if(degree>n)throw Error("cover bucket")}
   let z=bag[degree]&-bag[degree],row=rId.get(z),best=rv[row]&a;
+  if(opts.coverLocalMod&&degree>1&&degree<=3){const proof=localMod(a,chosen,bag,degree);if(proof){stats.coverDead++;return {count:0n,x:0n,...proof}}}
   if(opts.coverTie&&degree>1){
    // Most constraining tied row: larger total overlap with current
    // choices in the other rows of its candidate triples.
@@ -1074,7 +1130,7 @@ function cutModularCampaign(K,dense=true,search=false){
   // Mixed-sign controls have no required one-defect base: use original
   // source unchanged, never the productive relaxation of multiple defects.
   const r=hyperTrade(K,a.n,originalOnly?{F:a.F}:Q,B.left,{...opts,...extra});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original endpoint");
-  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos}
+  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst}
  }
  function liftRows(n,C){
   const F=[[1]];for(let R of C){let c=[-1,...R.map(l=>l>0?l+1:l-1)];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
@@ -1092,7 +1148,18 @@ function cutModularCampaign(K,dense=true,search=false){
   if(name==="F2-odd")ck(f2.prunes>0,"F2 control");
   controls.push({name,count,base,f2,f3,both});
  }
- if(search){
+ if(search==='local'){
+  const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]];
+  const cases=Array.from({length:64},(_,mask)=>[String(mask),liftRows(4,R.filter((_,j)=>mask>>j&1))]);
+  cases.push(['F3-closed',liftRows(4,[[1,2,3],[1,2,4],[1,3,4],[2,3,4]])]);
+  cases.push(['F2-closed',liftRows(3,[[1,2],[2,3],[3,1]])]);
+  for(let [name,a] of cases){const count=truth(a),cfg={cover:true,coverCore:true,coverMinCore:true,coverReplay:true,coverAudit:true};
+   const base=run(a,cfg,true),f2=run(a,{...cfg,coverLocalMod:2},true),both=run(a,{...cfg,coverLocalMod:true},true);
+   for(let z of [base,f2,both]){ck((z.status==='WITNESS')===(count>0),'local truth '+name);if(count)ck(Number(z.count)===count,'local count '+name)}
+   if(name==='F3-closed')ck(both.localF3>0&&f2.localF2===0,'local F3');if(name==='F2-closed')ck(f2.localF2>0,'local F2');
+   controls.push({name,count,base,f2,both})
+  }
+ }else if(search){
   // Count and proof-replay controls: positive exact-one rows with
   // overlaps, infeasible cases, and unused coordinates.
   const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]];
@@ -1113,8 +1180,9 @@ function cutModularCampaign(K,dense=true,search=false){
    let a=liftRows(T.length,C),x=1n;for(let i=0;i<T.length;i++)if(plant.includes(T[i].join(",")))x|=1n<<BigInt(i+1);ck(K.valid(a.F,x),"heldout plant");
    if(search){
     const cfg={cover:true,coverCore:true,coverMinCore:true,coverFirst:true,coverTie:true,coverMemo:2048,coverCoreWidth:8};
-    const base=run(a,cfg),trail=run(a,{...cfg,coverTrail:true}),least=run(a,{...cfg,coverTrail:true,coverValue:"least"});
-    rows.push({k,t,n:a.n,base,trail,least})
+    if(search==='local'){
+     const base=run(a,cfg),f2=run(a,{...cfg,coverLocalMod:2}),both=run(a,{...cfg,coverLocalMod:true});rows.push({k,t,n:a.n,base,f2,both})
+    }else{const base=run(a,cfg),trail=run(a,{...cfg,coverTrail:true}),least=run(a,{...cfg,coverTrail:true,coverValue:"least"});rows.push({k,t,n:a.n,base,trail,least})}
    }else{
     let base=run(a),both=run(a,{cutModular:true});if(base.status==="WITNESS"&&both.status==="WITNESS")ck(base.count===both.count,"heldout count");
     rows.push({k,t,n:a.n,base,both})
@@ -1125,4 +1193,4 @@ function cutModularCampaign(K,dense=true,search=false){
 }
 
 module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
