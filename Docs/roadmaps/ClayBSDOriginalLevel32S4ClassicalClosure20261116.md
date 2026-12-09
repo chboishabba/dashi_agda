@@ -1,3 +1,56 @@
+
+## 23 November 2026 — original E32 2-isogeny native gate isolated from S4 analytic
+
+[Six-lane exact remaining-lemma index](ClaySixLaneAlphaOriginalEndsExactMissingLemmas20261123.md) and [new byte-identically checked E32 dual-isogeny script](../../scripts/check_bsd_e32_original_2isogeny_bidi_20261123.py), SHA d43aa30773b572551b749b5ac1b153be4c798ce5. Exact generic rational functions verify BOTH compositions phi_hat∘phi=[2] and phi∘phi_hat=[2] on their respective original curve function fields, with non-generic O/2-torsion separately checked in the finite-group controls (11,616 pair cases, 11 odd primes). For selected E32, classical Tate prime-support/squareclass descent also now independently supplies MW arithmetic rank 0 via alpha(E)={±1}, alpha(E')={1,2}, 2^(r+2)=4. The original S2 all-place Kummer LES is already classically closed; do not reconstruct it from this finite program.
+
+**P0 S4 STILL the original ANALYTIC same-curve realization**: actual elliptic L(E32,s), literal infinite eta(4z)^2 eta(8z)^2, normalized level-32 f_E32 and source-matched all-n coefficients, original Fricke/Mellin positive integral. Classical L(E32,1)>0 remains known; all remaining native Agda eta/Mellin/L-function and original Sha/leading coefficient interfaces remain OPEN. A rational 2-isogeny is neither modularity nor Rubin's full BSD theorem. Universal S6 OPEN. Preserve existing true original owners EllipticCMLevel32FrickeMellinExact and MellinSplitFunctionalEquationExact; no new generic split.
+
+
+## 22 November 2026 — zero-aware 2-isogeny versus spatial C3/OS non-identity
+
+Cross-lane recovery: the finite C3 Wilson Gram and three-character sector detection on [YM master-based PR #1536](https://github.com/chboishabba/dashi_agda/pull/1536), [source note](https://github.com/chboishabba/dashi_agda/blob/agent/ym-p0-cmp119-r445-master-weld-20261121/Docs/physics/YMClayOriginalWilsonC3SourceGramToOSSpectralFaithfulness20261122.md), do **not** transport elliptic isogeny kernel points to Yang–Mills zero-energy eigenvectors. The original BSD owner curve is E32: y²=x³−x (CM by Z[i]), with E[2]={O,(0,0),(1,0),(-1,0)}; the Eisenstein j=0 E36 curve y²=x³+1 (CM by Z[omega]) is not the same model, has different bad primes and different character data. A separate selected 2-isogeny and its dual satisfy phi_hat o phi=[2] only with the exceptional torsion/kernel branches and actual point at infinity included, **not** merely the rational affine chart. The genuine Kummer/Selmer square requires global/local cohomology, the real and 2-adic conditions, and kernel-accepted same-object maps; no finite C3 Fourier correspondence supplies those inputs.
+
+BSD P0 remains the existing classical selected E32 K1–K5 versus native formal S4 analytic eta/Mellin/model correspondence, including true global coefficients and L(E,1), with original Kummer/dual integration; selected classical known cases do not prove universal S6. The 22-Nov YM C3 toy adds a formal Gram-null and distinct vacuum solely as a *negative control*; do not confuse either with E32 torsion or Sha[2]. Preserve original source ownership, scalar zero vs phase exponent zero, local exceptional points and Frobenius indices; Lean E36 C3 donors cannot be relabelled as E32.
+
+
+## 21 November 2026 — Mellin source correction / weld-forward (latest)
+
+The **original Mellin compiler is ALREADY PRESENT** in
+`DASHI/Mathematics/Automorphic/MellinSplitFunctionalEquationExact.agda`:
+`MellinSplitData`, `completedTransform`, and the proved
+`mellinSplitFunctionalEquation`. The selected E32 owner
+`EllipticCMLevel32FrickeMellinExact` ALREADY imports it directly
+and proves `mellinCentralLowerEqualsUpper` and
+`mellinCentralValueIsTwiceTail` under the actual corresponding
+substitution and fixed-point premises. **Do not invent another Mellin
+split, eta transform skeleton, or anonymous analytic value.**
+
+The exact remaining P0 gap is to instantiate this existing source
+with the **actual original E:y²=x³−x analytic elliptic L(E,s)**
+and genuine infinite `eta(4z)^2 eta(8z)^2` form, with
+actual normalized modularity and change-of-variable proofs.
+The existing real positive-tail estimate is mathematically available
+conditional on the classical analytic identity; it does not supply
+the original function identity by itself. On the current Agda branch,
+`constantUnitNormalizedReceipt` demonstrates that an arbitrary
+`NormalizedOneDimensionalQSeries` is NOT a proof that the actual
+original E32 Fourier coefficients have been selected.
+
+**GRH also remains P0**, not postponed as a consequence of this
+selected-curve BSD work: original Lean #113 all-Dirichlet
+`UpperTheory.EveryCharacter` and independent full-source formal
+verification, then v4.33.1→root/Agda same-function admission.
+The active Agda #1533
+`Docs/roadmaps/GRHP0OriginalEveryCharacterMellinForwardWeld20261121.md`
+controls that separate P0. Existing G2 Gamma/Mellin/Weil
+proof-relevant transport is a reusable theorem owner, not new
+analytic Dirichlet GRH by name matching.
+
+All R445/F19, K4/S4 and iteration numbers are method names, not
+main proof endpoints. No Agda kernel or analytic endpoint is promoted.
+
+---
+
 # BSD S4 original E:y²=x³−x — same-source 2-isogeny, level-32 newform, Mellin and central positivity
 
 **16 November 2026. Exact gate S4: CLOSED in the user-authorized CLASSICAL MATHEMATICAL protocol, using previously established external modularity/eta theorems and new explicit same-selected-curve reduction; NOT Agda or Lean native kernel acceptance.** This is the rank-zero analytic L-value for the SINGLE selected conductor-32 curve. It is not the universal Birch–Swinnerton-Dyer conjecture, not the odd-primary Sha theorem, not selected MW rank=0, and does not close S3/S5/S6 or any of the six original Clay endpoints.

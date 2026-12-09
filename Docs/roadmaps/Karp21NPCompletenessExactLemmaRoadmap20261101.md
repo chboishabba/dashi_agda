@@ -1,5 +1,39 @@
 # Karp 21 NP-completeness: full exact-lemma roadmap (2026-11-01)
 
+## 23 November 2026 — alpha full physical compiler P0 and six-lane cross-check
+
+[Source-original six-lane exact lemma ledger](ClaySixLaneAlphaOriginalEndsExactMissingLemmas20261123.md) and [existing detailed R568/N21 physical compiler boundary](ClayNSR568KarpE1PhysicalSourceCompletionMaxCut20261123.md). Source-read confirms actual Karp21NativeGammaAllLengthFiniteTablePhysicalExact + Karp21NativeGammaAllLengthCompositePhysicalExact ALREADY own the arbitrary-length POSITIVE gamma literal transition table: 2k+2 physical steps on length 2k+1. Do NOT duplicate prefix/payload. The original signed word has **3m≤remaining suffix** early guard, not binomial(n,2) and not 3m+1. Original source physical three-tape Python reference on #1543 passed **9,942/9,942** decision cases (up to 16 edges; max observed 10,752 local head/cell operations, 1,139 tape cells), but leaves host controller, loop/address dispatch, and polynomial worst-case **uncompiled**.
+
+**Exact unpaid:** F1 complete parser and malformed terminal branch, signed threshold/two-lane ledger/history fully local finite physical TableProgram; F3 source raw↔binary-tape original word/threshold/priority/stuttering BIDI; F2.2 all actual persistent and temporary work/head/stack/copy/heap bit resources; F4 a single polynomial in TOTAL original input/certificate bit length, physical machineRun clock, plus G2/G3/G4 pinned Agda 2.9 kernel. Classical original E2 NP membership is already independently settled; E1 completion is NOT a proof of the universal SATNotInP lower bound. No GitHub CI executed by this task.
+
+
+
+## 23 November 2026 — full original N21 local-head interpreter, reverse certificate and exact prior gamma table
+
+[Complete large original-source physical boundary and executable receipt](ClayNSR568KarpE1PhysicalSourceCompletionMaxCut20261123.md); \`scripts/check_karp21_physical_multitape_trace_20261123.py\` blob **\`e3dd076f6b97c26003dbc70ee6d740828fa94069\`** equals locally executed file. **9,942/9,942** independently parsed original N21 graph-word/certificate decisions PASS (894 accepts); observed maximum of 10,752 individually instrumented physical tape cell read/write/head moves, 1,139 live tape cells, 3,006 uncompiled host-control descriptor bits. Actual bidirectional reconstruction of every gamma token source coordinate and the chronological original 2m-bit certificate is asserted at each completed parse; sparse huge-n original words and malformed prefixes also tested. The model charges visits to physically serialized original u/v/weight registers, history, two signed ripple ledgers and terminal W; no hidden n-wide assignment vector.
+
+**Reuse stronger real prior art:** \`Karp21NativeGammaAllLengthFiniteTablePhysicalExact\` and \`Karp21NativeGammaAllLengthCompositePhysicalExact\` ALREADY supply one literal Agda finite-table gamma full-token micro-run (positive k≥1 in 2k+2 instructions, k=0 one step). \`Karp21NativeBitTapePhysicalMachineExact\` ALREADY supplies finite local tape substrate and single-instruction width. The new Python source-oracle/three-tape interpreter is for the *whole original word→history/ledger/terminal* and physical-cost visibility; it is NOT another gamma table or a formal \`F3\` proof. Python still provides dynamic host dispatch, list of register addresses and branch loops; F1 whole TableProgram, F2 full original memory, F3 bounded-stuttering and F4 local physical clock, G2/G3/G4 Agda kernel **OPEN**. Correct original early guard is exactly \`3m<=remaining\`, not a computed n-binomial and not the stronger 3m+1. Universal SATNotInP independent and OPEN.
+
+
+
+## 23 November 2026 — exact original 3m guard final replay reconciliation
+
+`Karp21FinFreeRawSparseWordVerifierExact.readRawGraphWord` uses the original **exact** early source guard `3*m≤length(afterM)`; it does not compute `m≤n(n−1)/2`, nor does it demand `3*m+1≤length(afterM)` **at that parsing stage** (the missing positive W token is rejected later by its own reader). The two original/native models in `scripts/check_karp21_original_priority_end_to_end_20261123.py` have now both been corrected to the precise `3*m` early test. Full 132,281-case local differential replay still PASS, 7,012 accepted, 5,062 malformed; the updated Git blob has not separately been executed byte-for-byte. The earlier 2m(m−1) endpoint comparison correction remains valid and source-owned.
+
+**BIDI physical-cost quantifiers remain unpaid:** original first-enabled source rule count ≤m+1 is not a tape-head physical clock; original gamma-native bit width, complete live history, signed ledger and canonical word boundedness are only prerequisites for the exact finite TableProgram, bounded-stuttering physical simulation, heap/pointer/copy costs and polynomial-time physical receipt. Classical same-language NP membership (E2) does not solve the independent universal `SATNotInP` target.
+
+
+
+## 23 November 2026 — original parser constructor source guard repair
+
+[Original-source/audited maximum-cut](ClayLargeBitePhysicalNSLeraySpectatorBidiKarpRealGuard20261123.md). Direct reading of `Karp21FinFreeRawSparseWordVerifierExact.readRawGraphWord` and `Karp21NativeWholeBinaryGraphRuntimeExact` proves **the executable source parser uses a 3m≤suffix-length guard, NOT the additional test m≤n(n−1)/2**. The prior end-to-end reference had inserted the latter and charged a non-original n-squared numeric operation. On #1543 the phantom branch has been removed in both independent original and binary-side Python models, leaving all genuine gamma/zigzag/positive-threshold and history/first-enabled behavior intact. The **local corrected** 132,281-case differential still PASS, accepted 7,012, malformed 5,062.
+
+For a VALID parsed graph, strict canonical u<v<n increasing distinct edges imply m≤binom(n,2) by injection, but this is a *post-parse mathematical consequence*, not the runtime guard or a primitive instruction. The literal 3m guard establishes m≤|source word|/3 independent of gamma value n (which can be exponential in source-bit length). Native endpoint words have ≤|word| bits, stored chronological endpoints ≤2m, all original full-history equality comparisons ≤2m(m−1), positive/negative ledger widths bounded by source bits plus log(m+1), and the priority source run ≤m+1 rules. These do not count literal tape head moves, functional list allocations or temporary copies.
+
+**Original author/owner precedence:** retain `Karp21FinFreePairwiseQuadraticCountExact` (2m(m−1)), `Karp21NativeWholeBinaryPriorityMachineExact`, `Karp21NativeBinaryToOriginalRawMachineStepExact`, `Karp21NativeWholeBinaryFiniteRunExact`; no replacement parser/Agda theorem invented. Focus the unpaid E1 compiler as a **single F1/F2/F3/F4 physical TableProgram + bounded stuttering + all-heap polynomial**. Mathematical E2 original NP membership already known; universal `SATNotInP` remains mathematically independent, and is NOT approached by sparse certificate counts.
+
+
+
 ## 23 November 2026 — original Karp E1 end-to-end priority source maximum-cut
 
 **Larger source-level integration, not another NP-membership proof:** [Full original first-enabled and NS source ledger](ClayNonYMRHLargeBiteOriginalSourceReverseSolve20261123.md), [executable reference](../../scripts/check_karp21_original_priority_end_to_end_20261123.py). Reuses Karp21NativeWholeBinaryPriorityMachineExact, Karp21NativeBinaryToOriginalRawMachineStepExact, Karp21NativeWholeBinaryStepPotentialExact, Karp21NativeWholeBinaryFiniteRunExact and Karp21FinFreePairwiseQuadraticCountExact, not a new guessed source. The actual Elias gamma(n+1), gamma(m+1), m ordered signed zigzag triples, positive gamma W, no-suffix parser is replayed with all malformed/prefix/extra-certificate routes, positive/negative signed ripple ledgers and actual ordered priority advance/finish/reject.
