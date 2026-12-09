@@ -166,3 +166,29 @@ module SquareRootSchurExact where
   retainedInteriorRHS : ∀ (q b b′ a s : ℚ) →
     q *q (b′ - a *q s) - q *q (b - a *q s) ≡ q *q (b′ - b)
   retainedInteriorRHS q b b′ a s = solve-∀
+
+
+  -- The correction pays the ORIGINAL residual as well as coefficient
+  -- and RHS edits. Scalar ring seam; matrices and norm bounds remain
+  -- separate analytic obligations.
+  editedEquationResidual : ∀ (h h′ x dx b b′ : ℚ) →
+    h′ *q (x +q dx) - b′ ≡
+    (h *q x - b) +q (h′ - h) *q x - (b′ - b) +q h′ *q dx
+  editedEquationResidual h h′ x dx b b′ = solve-∀
+
+  -- Project the new equation at the retained separator, not just the
+  -- RHS difference. The unchanged coefficient case is included.
+  projectedCorrectionResidual : ∀ (p a s ds b : ℚ) →
+    p *q (b - a *q (s +q ds)) ≡
+    p *q (b - a *q s) - (p *q a) *q ds
+  projectedCorrectionResidual p a s ds b = solve-∀
+
+-- Reuse an interior factor only on equality of the actual operator
+-- readback, independent of changes to other separator coefficients.
+-- This is an equality transport law, not a numerical QR theorem.
+module FixedInteriorReuse {Block Factor : Set}
+  (valid : Block → Factor → Set) where
+  reuseOnEqualBlock : ∀ {old new : Block} {factor : Factor} →
+    old ≡ new → valid old factor → valid new factor
+  reuseOnEqualBlock {factor = factor} eq proof =
+    subst (λ block → valid block factor) eq proof
