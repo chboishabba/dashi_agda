@@ -1245,7 +1245,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
    }
    // All global cuts are projections of ONE original affine fibre.
    // The pivot provenance is packed in original column coordinates.
-   function kernelChart(){
+   function kernelChart(early){
     const piv=new Map(),post=new Map(),orig=new Map();
     for(let v of V){pay();post.set(v,new Map())}
     let k=0;
@@ -1259,9 +1259,24 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     for(let v of V){
      pay(w);let z=insert(piv,[vr[v],0n],[vb[v],0n]);
      if(!z.independent){
-      let id=k++,check=zero();
-      distribute(z.s,(u,s)=>{pay(w);post.get(u).set(id,s);check=add(check,s)});
-      if(support(check))throw Error("global kernel relation")
+      let id=k++,check=zero(),projected=early.map(()=>zero());pay(early.length);
+      distribute(z.s,(u,s)=>{
+       pay(w);post.get(u).set(id,s);check=add(check,s);
+       for(let i=0;i<early.length;i++){pay(w);if(!early[i].blocked&&(early[i].mask&vb[u]))projected[i]=add(projected[i],s)}
+      });
+      if(support(check))throw Error("global kernel relation");
+      for(let i=0;i<early.length;i++){
+       pay();let cut=early[i];if(cut.blocked)continue;
+       insert(cut.piv,projected[i]);
+       if(cut.piv.size>width){cut.blocked=true;S.globalEarlyCutRanks[i]=cut.piv.size;S.globalEarlyRelations=id+1}
+      }
+      // A partial collection of independently projected global kernel
+      // relations already certifies these candidate cuts too wide.
+      // This is NOT a branch-width lower bound over other trees.
+      if(early.length&&early.every(c=>c.blocked)){
+       S.globalReason="candidate root cuts";S.rankRefusals+=early.length;
+       return {refused:true}
+      }
      }
     }
     S.globalKernelRank=piv.size;S.globalKernelNullity=k;
@@ -1388,9 +1403,18 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     }
     return {count:0n,core:0n,proof}
    }
-   const Kc=rankMode?null:kernelChart();
+   // Optional early rejection only for locally constructed valid trees.
+   // Supplied donor trees continue through the full source validator.
+   function treeMask(t){pay(w);return Number.isSafeInteger(t)?vb[t]:treeMask(t[0])|treeMask(t[1])}
+   const early=opts.coverF3GlobalEarlyCut&&!rankMode&&supplied===undefined&&V.length>1?
+     orders.map(t=>({mask:treeMask(t[0]),piv:new Map(),blocked:false})):[];
+   if(early.length)S.globalEarlyCutRanks=early.map(()=>0);
+   const Kc=rankMode?null:kernelChart(early);
+   if(Kc?.refused)return null;
    if(!rankMode&&!Kc){S.globalCompleted=true;S.globalEmpty=true;return negative(orders[0])}
-   for(let tree of orders){
+   for(let i=0;i<orders.length;i++){
+    let tree=orders[i];
+    if(early[i]?.blocked){S.rankRefusals++;continue}
     S.globalAttempts++;
     let node;try{node=prepare(tree)}catch(e){if(e instanceof K.Refusal||e instanceof RangeError)throw e;S.globalReason=e.message;return null}
     if(rankMode){if(!admit(node,[])){S.rankRefusals++;continue}}
@@ -2709,7 +2733,7 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
     }else if(search==='f3-global'){
      if(k===64&&t===0){
       const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true,coverRecycle:true,coverMemo:64,coverCoreWidth:3,coverCellCompose:true,coverWidthGate:true};
-      const base=run(a,old),opt=run(a,{...old,coverF3Algebraic:1000000,coverF3AlgebraicWidth:3,coverF3Global:true});rows.push({k,t,base,opt})
+      const base=run(a,old),opt=run(a,{...old,coverF3Algebraic:1000000,coverF3AlgebraicWidth:3,coverF3Global:true}),early=run(a,{...old,coverF3Algebraic:1000000,coverF3AlgebraicWidth:3,coverF3Global:true,coverF3GlobalEarlyCut:true});rows.push({k,t,base,opt,early})
      }
     }else if(search==='f3-recursive'){
      if(k===64&&t===0){
