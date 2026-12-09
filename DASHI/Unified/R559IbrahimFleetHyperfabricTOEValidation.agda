@@ -205,6 +205,8 @@ unifierFleet58DoesNotIdentifyYMGate4 =
 
 ------------------------------------------------------------------------
 -- Live frontier, target split, and typed continuum no-go validation.
+
+------------------------------------------------------------------------
 -- Live frontier, target split, and canonical continuum no-go validation.
 ------------------------------------------------------------------------
 
