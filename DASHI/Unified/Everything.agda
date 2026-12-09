@@ -337,6 +337,7 @@ import DASHI.ComputerScience.TekumDASHIRoundingBoundaryExact as TekumRoundingTOE
 import DASHI.ComputerScience.TekumProposition5FiniteNearestNoGoExact as TekumP5
 import DASHI.ComputerScience.TekumRawNearestCorrectionExact as TekumRaw
 import DASHI.ComputerScience.TekumNearestNoDoubleRoundingExact as TekumNoDouble
+import DASHI.Unified.CollatzSyracuseTOEMaxCutExact as CollatzTOE
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -1816,3 +1817,12 @@ unifiedTekumNearestExistenceStillOpen :
   TekumRoundingTOE.nearestExistencePaid
     TekumRoundingTOE.canonicalTekumDASHIRoundingBoundary ≡ false
 unifiedTekumNearestExistenceStillOpen = refl
+
+------------------------------------------------------------------------
+-- Literal Collatz/Syracuse TOE max-cut receipt.
+------------------------------------------------------------------------
+
+unifiedCollatzSyracuseMaxCutReceipt :
+  CollatzTOE.CollatzSyracuseTOEMaxCutReceipt
+unifiedCollatzSyracuseMaxCutReceipt =
+  CollatzTOE.canonicalCollatzSyracuseTOEMaxCutReceipt
