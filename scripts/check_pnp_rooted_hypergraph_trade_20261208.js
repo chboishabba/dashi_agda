@@ -1323,10 +1323,10 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
  }else if(search==='cell'){
   const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]],cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:3};
   for(let mask=0;mask<64;mask++){
-   const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),base=run(a,cfg,true),opt=run(a,{...cfg,coverCellCompose:true,coverProofSnapshot:true},true);
+   const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),base=run(a,cfg,true),opt=run(a,{...cfg,coverCellCompose:true,coverSnapshot:true,coverSnapshotAudit:true},true);
    ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,"cell trace "+mask);
    for(let z of [base,opt]){ck((z.status==="WITNESS")===(count>0),"cell truth "+mask);if(count)ck(Number(z.count)===count,"cell count "+mask)}
-   controls.push({name:"cell-"+mask,count,base,opt})
+   ck(opt.snapshot&&opt.snapshot.tamper>=1,"cell snapshot replay");controls.push({name:"cell-"+mask,count,base,opt})
   }
  }else if(search==='adjacency'){
   const R=[[1,2],[1,3],[2,3],[1,2,3],[2,4],[3,4]],cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true};
@@ -1512,9 +1512,10 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
      rows.push({k,t,n:a.n,base,opt})
     }else if(search==='cell'){
      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true,coverRecycle:true,coverMemo:64,coverCoreWidth:3};
-     const base=run(a,old),opt=run(a,{...old,coverCellCompose:true});
+     const base=run(a,old),opt=run(a,{...old,coverCellCompose:true}),reopen=k===40?run(a,{...old,coverCellCompose:true,coverSnapshot:true,coverSnapshotAudit:true}):null;
+     if(reopen)ck(reopen.status==="WITNESS"&&reopen.snapshot?.tamper>=2,"dense cell snapshot");
      if(base.status==='WITNESS'&&opt.status==='WITNESS')ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,"same cell trace");
-     rows.push({k,t,base,opt})
+     rows.push({k,t,base,opt,reopen})
     }else if(search==='frontier'||search==='diagnostic'){
      if(k===64&&t===0){
       const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true};
