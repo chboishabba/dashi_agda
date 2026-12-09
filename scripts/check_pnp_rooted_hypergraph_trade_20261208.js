@@ -175,11 +175,33 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   const groups=new Map();for(let v of order){let p=root(v);if(!groups.has(p))groups.set(p,[]);groups.get(p).push(v)}
   order.splice(0,order.length,...[...groups.values()].flat());stats.quotientComponents=groups.size
  }
+ if(opts.quotientOrder){
+  // Greedy frontier order from original signed factor incidence only.
+  const occ=Array.from({length:n+1},()=>[]),left=C.map(c=>c.length),opened=C.map(()=>false),live=new Set(order),next=[];
+  B.pay(1+n+C.length);
+  for(let j=0;j<C.length;j++)for(let l of C[j]){B.pay();occ[Math.abs(l)].push(j)}
+  while(live.size){
+   let best=0,score=Infinity;
+   for(let v of live){let delta=0,tight=0;B.pay();for(let j of occ[v]){B.pay();if(left[j]===1)delta-=Number(opened[j]);else if(!opened[j])delta++;tight+=left[j]}
+    // Prefer minimum active frontier increase; then small residual rows.
+    let z=delta*(1+n*C.length)+tight;
+    if(z<score||z===score&&v<best){best=v;score=z}
+   }
+   next.push(best);live.delete(best);for(let j of occ[best]){B.pay();opened[j]=true;left[j]--}
+  }
+  order.splice(0,order.length,...next);stats.quotientSourceOrder=next.slice()
+ }
  const atoms=[null],intern=new Map(),rank=new Int32Array(n+1),starts=new Int32Array(q),ends=new Int32Array(q);
  B.pay(1+n+3*q);for(let i=0;i<q;i++)rank[order[i]]=i;
  function atom(rule,L){
   B.pay(1+L.length*(1+Math.ceil(Math.log2(n+2)/32)));
   if(!L.length)return rule===0?0:-1;
+  if(opts.quotientNormalize){
+   // All unit predicates share one representation; complementing both
+   // literals of exact-one on two occurrences preserves the relation.
+   if(L.length===1){if(rule===0)L=[-L[0]];rule=1}
+   else if(rule===1&&L.length===2&&L[0]<0){B.pay(2);L=L.map(l=>-l)}
+  }
   const key=rule+":"+L.join(",");let id=intern.get(key);
   if(id===undefined){id=atoms.length;intern.set(key,id);atoms.push({rule,L,next:[null,null]})}
   return id
@@ -211,6 +233,57 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
    ids=canonical(rest)
   }
  }
+ // Occurrence-indexed local propagation. Every updated factor is a
+ // cofactor of its original slot, so its variables only disappear.
+ // Reuse the parent postings for both children, never miss an incidence.
+ function index(ids){
+  const posting=new Map(),units=new Map();
+  B.pay(1+ids.length);
+  for(let j=0;j<ids.length;j++){let a=atoms[ids[j]];
+   if(a.L.length===1){let l=a.L[0];units.set(Math.abs(l),{j,b:Number(l>0)^(a.rule===0?1:0)})}
+   for(let l of a.L){B.pay();let v=Math.abs(l);if(!posting.has(v))posting.set(v,[]);posting.get(v).push(j)}
+  }
+  return {posting,units}
+ }
+ function indexedClose(ids,idx,v,b,initial=false){
+  const {posting,units}=idx,forced=new Map(),queue=[],slots=ids.slice();
+  B.pay(1+ids.length);
+  function pin(v,b,retain){B.pay();let old=forced.get(v);if(old!==undefined)return old.b===b;forced.set(v,{b,retain});queue.push(v);return true}
+  function infer(id){if(id<=0)return id===0;let a=atoms[id];
+   if(a.rule===0){for(let l of a.L)if(!pin(Math.abs(l),Number(l<0),true))return false}
+   else if(a.L.length===1&&!pin(Math.abs(a.L[0]),Number(a.L[0]>0),true))return false;
+   return true
+  }
+  if(initial){for(let id of ids){B.pay();if(!infer(id))return null}}
+  else {
+   let u=units.get(v);
+   if(u){B.pay();if(u.b!==b)return null;
+    // Normalized parent has exactly one canonical unit for v and no
+    // other remaining factor mentions v. Reopen only that coordinate.
+    if(posting.get(v).length===1){slots[u.j]=0;stats.quotientUnitFast++;return canonical(slots)}
+   }
+   if(!pin(v,b,false))return null
+  }
+  for(let i=0;i<queue.length;i++){
+   let w=queue[i],value=forced.get(w).b;
+   stats.quotientPropagations++;
+   for(let j of posting.get(w)??[]){
+    B.pay();stats.quotientIncidenceVisits++;let id=slots[j];if(!id)continue;
+    const a=atoms[id];let p=-1;
+    for(let t=0;t<a.L.length;t++){B.pay();if(Math.abs(a.L[t])===w){p=t;break}}
+    if(p<0)continue;
+    let hit=Number(a.L[p]>0)===value,z;
+    if(a.rule===0&&hit)return null;
+    if(a.rule===2&&hit)z=0;
+    else{B.pay(a.L.length);let L=a.L.slice();L.splice(p,1);z=atom(a.rule===1&&hit?0:a.rule,L)}
+    if(z<0)return null;slots[j]=z;
+    if(z&&!infer(z))return null
+   }
+  }
+  for(let [w,p] of forced){B.pay();if(p.retain)slots.push(atom(1,[p.b?w:-w]))}
+  return canonical(slots)
+ }
+ if(opts.quotientIndexed){stats.quotientUnitFast=0;stats.quotientPropagations=0;stats.quotientIncidenceVisits=0}
  let roots=[];
  for(let j=0;j<C.length;j++){
   let L=C[j].slice().sort((a,b)=>{B.pay();return rank[Math.abs(a)]-rank[Math.abs(b)]});B.pay(1+L.length);
@@ -219,7 +292,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   starts[rank[Math.abs(L[0])]]++;ends[rank[Math.abs(L[L.length-1])]]++;
   roots.push(atom(j<scopes.length?1:2,L))
  }
- roots=close(roots);if(!roots)return {reason:"quotient closed obstruction"};
+ roots=opts.quotientIndexed?indexedClose(roots,index(roots),0,0,true):close(roots);if(!roots)return {reason:"quotient closed obstruction"};
  function step(id,v,b){
   B.pay();const a=atoms[id],l=a.L[0];if(Math.abs(l)!==v){if(rank[Math.abs(l)]<rank[v])throw Error("late atom");return id}
   let t=a.next[b];if(t!==null)return t;
@@ -234,12 +307,13 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
   B.pay();live+=starts[i]-ends[i];stats.quotientWidth=Math.max(stats.quotientWidth,live);
   const next=[],keys=new Map();let prefixes=0n;
   for(let a of layer){
-   a.edges=[-1,-1];
+   a.edges=[-1,-1];const idx=opts.quotientIndexed?index(a.ids):null;
    for(let b=0;b<2;b++){
     B.pay(1+countBits);stats.quotientTransitions++;let ids=[],bad=false;
-    for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
-    if(bad)continue;
-    ids=close(ids);if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
+    if(idx)ids=indexedClose(a.ids,idx,order[i],b);
+    else{for(let id of a.ids){let z=step(id,order[i],b);if(z<0){bad=true;break}if(z)ids.push(z)}
+     if(bad)continue;ids=close(ids)}
+    if(!ids)continue;B.pay(1+ids.length);const key=ids.join(",");let j=keys.get(key);
     if(j===undefined){if(next.length>=limit)return {reason:"quotient state cap"};j=next.length;keys.set(key,j);next.push({ids,count:0n});stats.quotientTotalStates++}
     next[j].count+=a.count;prefixes+=a.count;a.edges[b]=j;
    }
@@ -280,7 +354,7 @@ function quotientFabric(n,scopes,cross,fixed,B,stats,opts){
  return {y}
 }
 
-function quotientCampaign(K){
+function quotientCampaign(K,advanced=false){
  const cap=80000000,rows=[],controls=[],small=[];let points=0,seed=133369;
  const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},ck=(b,m)=>{if(!b)throw Error(m)};
  function lift(u,T){let n=T.length+1,F=[[1]],C=Array.from({length:u},()=>[]);for(let j=0;j<T.length;j++)for(let v of T[j])C[v].push(j+2);
@@ -329,7 +403,12 @@ function quotientCampaign(K){
   ck(K.valid(a.F,x),"dense exact cover plant");
   let result=run(a,{quotientStates:2048});
   let closure=run(a,{quotientStates:2048,quotientClose:true});
-  rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result,closure})
+  let extra={};if(advanced){
+   extra.indexed=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true});
+   extra.ordered=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true});
+   for(let z of [extra.indexed,extra.ordered])if(z.status==="WITNESS"&&closure.status==="WITNESS")ck(z.stats.quotientLayers.at(-1).prefixes===closure.stats.quotientLayers.at(-1).prefixes,"dense exact count");
+  }
+  rows.push({kind:"dense-3d-matching",k,t,n:a.n,u:a.u,planted:true,result,closure,...extra})
  }
  function originalLift(n,F){let B=new K.Work(cap),Q=K.oneDefectLift(n,F,B);return {n:Q.N,F:Q.G,liftWork:cap-B.left}}
  for(let n=3;n<=6;n++)for(let t=0;t<10;t++){
@@ -337,7 +416,9 @@ function quotientCampaign(K){
   for(let x=0n;x<1n<<BigInt(n);x++){points++;if(K.valid(F,x))count++}
   ck((r.status==="WITNESS")===(count>0),"original width-three one defect");if(r.status==="WITNESS")ck(K.valid(F,BigInt(r.witness)&((1n<<BigInt(n))-1n)),"original lift pullback");
   let closure=run(a,{quotientClose:true});ck((closure.status==="WITNESS")===(count>0),"closed original lift truth");if(count)ck(BigInt(closure.stats.quotientLayers.at(-1)?.prefixes??1)===BigInt(r.stats.quotientLayers.at(-1)?.prefixes??1),"closure model count");
-  small.push({kind:"one-defect",n,t,count,result:r,closure})
+  let extra={};if(advanced){extra.indexed=run(a,{quotientIndexed:true,quotientNormalize:true});extra.ordered=run(a,{quotientIndexed:true,quotientNormalize:true,quotientOrder:true});
+   for(let z of [extra.indexed,extra.ordered]){ck((z.status==="WITNESS")===(count>0),"indexed original truth");if(count)ck((z.stats.quotientLayers.at(-1)?.prefixes??"1")===(r.stats.quotientLayers.at(-1)?.prefixes??"1"),"indexed exact count")}}
+  small.push({kind:"one-defect",n,t,count,result:r,closure,...extra})
  }
  // Source-order wide separator with 2^k viable prefixes, but only two
  // residual functions (true, r). Deduplicate before constructing codes.
@@ -551,4 +632,4 @@ function binaryFabricOverlapCampaign(K,hybrid=false){
 }
 
 module.exports={hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
