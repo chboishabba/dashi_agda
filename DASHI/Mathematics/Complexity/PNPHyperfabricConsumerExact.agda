@@ -743,6 +743,32 @@ module PublicationIdentity (Slot Generation : Set) where
   Id : Set
   Id = Slot × Generation
 
-  distinctPublication : ∀ {slot g h} →
+  distinctPublication : ∀ {slot : Slot} {g h : Generation} →
     (g ≡ h → ⊥) → ((slot , g) ≡ (slot , h) → ⊥)
   distinctPublication different same = different (cong proj₂ same)
+
+
+-- Concrete inhabited sources with the same impossible two-value support.
+-- Both receipt cells are valid, but source identity does not descend.
+module ReceiptCollisionControl where
+  module Demo = ProofReceiptCell Bool Bool Bool Bool
+    (λ s x → x ≡ s) (λ x v → x ≡ v) (λ m _ → m ≡ true)
+
+  falseTrue : false ≡ true → ⊥
+  falseTrue ()
+
+  bothDead : ∀ s → Demo.Receipt s true
+  bothDead s x ok both =
+    falseTrue (trans (sym (both false refl)) (both true refl))
+
+  leftCell rightCell : Demo.Cell
+  leftCell = false , (true , bothDead false)
+  rightCell = true , (true , bothDead true)
+
+  sameSupport : Demo.maskOf leftCell ≡ Demo.maskOf rightCell
+  sameSupport = refl
+
+  supportDoesNotRecoverSource :
+    Query.FactorsThrough Demo.questions Demo.maskOf Demo.sourceQuery → ⊥
+  supportDoesNotRecoverSource =
+    Demo.sourceDoesNotDescend leftCell rightCell sameSupport falseTrue
