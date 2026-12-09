@@ -22,7 +22,6 @@ import DASHI.Physics.YangMills.BalabanClayT4GeneratedBrillouinGridExact as Grid
 import DASHI.Physics.YangMills.BalabanCMP109SpatialC3ActionExact as CMP109C3
 import DASHI.Physics.Foundations.BalabanNativeSectorRecoveryTransportExact as NativeTransport
 import DASHI.Physics.Foundations.BalabanR144SpatialC3StressRestrictionExact as R144C3
-import DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact as R140
 
 ------------------------------------------------------------------------
 -- 1. Optional generic ambient-recovery socket.

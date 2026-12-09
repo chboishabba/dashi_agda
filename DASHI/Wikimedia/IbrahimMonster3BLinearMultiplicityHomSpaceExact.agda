@@ -188,6 +188,11 @@ record ActualLinearWeightHomSpace : Set₁ where
     literalLinearZeta : Zeta.LiteralLinearPhaseRestriction literalSource Inertia.phaseZeta
     weightFrame : Frame.ActualLinearWeightFrame
     frameIsLiteralZeta : Frame.sector weightFrame ≡ Zeta.phaseLinearCarrier literalLinearZeta
+record ActualLinearWeightHomSpace : Set₁ where
+  field
+    literalLinearZeta : Zeta.LinearSingleActionProducer
+    weightFrame : Frame.ActualLinearWeightFrame
+    frameIsLiteralZeta : Frame.sector weightFrame ≡ Zeta.zetaLinearCarrier literalLinearZeta
     multiplicityRepresentation : WrongType.LinearMultiplicityRepresentation
     vacuumIsMultiplicityCarrier :
       Frame.vacuum weightFrame ≡ WrongType.linearCarrier multiplicityRepresentation
@@ -227,6 +232,18 @@ record ActualLinearWeightHomSpace : Set₁ where
   field
     -- Lean MonsterVacuumHomEquivalence derives this constructor and its
     -- inverse from separating Weyl laws. Agda still needs actual inhabitants.
+    HeisenbergVector : Set
+    EquivariantHom : Set
+    HeisenbergBasis : H.X6 → HeisenbergVector
+    vacuumPosition : H.X6
+    E : Set
+    actHeisenberg : E → HeisenbergVector → HeisenbergVector
+    actSector : E → Linear.Vector (Frame.sector weightFrame) →
+      Linear.Vector (Frame.sector weightFrame)
+    evalHom : EquivariantHom → HeisenbergVector → Linear.Vector (Frame.sector weightFrame)
+    evalHomEquivariant : ∀ f g h →
+      actSector g (evalHom f h) ≡ evalHom f (actHeisenberg g h)
+    homToVacuum : EquivariantHom → Linear.Vector (Frame.vacuum weightFrame)
     vacuumToHom : Linear.Vector (Frame.vacuum weightFrame) → EquivariantHom
     vacuumAfterHom : ∀ f → vacuumToHom (homToVacuum f) ≡ f
     homAfterVacuum : ∀ u → homToVacuum (vacuumToHom u) ≡ u
@@ -235,6 +252,10 @@ record ActualLinearWeightHomSpace : Set₁ where
 
     -- Equality of functions alone is not trace authentication. The source
     -- compiler must prove that this trace is the trace of the actual action.
+    -- Explicit witness of equality of source and actual character functions.
+    -- The trace functional itself must be attached to the actual linear
+    -- action by the representation-layer source (Lean #47), not guessed
+    -- from the dimension of this record.
     traceOfMultiplicityAction :
       Linear.Group (WrongType.linearAction multiplicityRepresentation) →
       Linear.Scalar (WrongType.linearCarrier multiplicityRepresentation)

@@ -51,8 +51,6 @@ import DASHI.Physics.YangMills.BalabanP0TransverseTensorNotAutomaticallyScalarPr
 import DASHI.Physics.YangMills.YangMillsStressWardCommonCoreGeneratorExact
 import DASHI.Physics.YangMills.YangMillsStressOSSourceFirstSemigroupCoreToClosureExact
 
-import DASHI.Physics.YangMills.YMClayR445OneLocalTVThreeMomentsSourceWeldExact
-import DASHI.Physics.YangMills.YMClayR445LocalizedTVInferenceNoGoExact
 
 -- External OpenAI 2026 Lean YM claim/review: source receipt ONLY; no Agda proof import.
 import DASHI.Research.OpenAIMath.OpenAIYangMills2026SourceIntakeExact

@@ -36,7 +36,7 @@ import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact as Signed
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicCoordinateClosureExact as Closure
 import DASHI.Physics.YangMills.BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact as Plaquette
-import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
+import DASHI.Physics.YangMills.BalabanCMP119Equation218FactorizedFunctionalDensityExact as Sums
 import DASHI.Physics.YangMills.YMClayNativeRationalSU2Side4C3CarrierWeldExact as Weld
 import DASHI.Physics.YangMills.YMClaySUNMatrixNativeSignedWilsonExact as Native
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace

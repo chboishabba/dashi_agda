@@ -184,3 +184,12 @@ No CI is required for this research workflow; executable Python checks
 do not establish Lean or Agda kernel acceptance. Preserve the existing
 attribution and operational policies above, including ESD import-only
 and original Ibrahim Monster 3B proof ownership.
+## Default proof search: historical iteration noise
+
+Use `rg -g '*.agda' PATTERN DASHI` for active proof sources. Retained
+Round/R-numbered proofs must stay visible; only generated receipts and
+recoverable quarantine are excluded by default. Use `rg --hidden --no-ignore`
+on the archive explicitly for historical recovery. Refresh both ignore files
+with `python scripts/round_migration_driver.py --tidy-search`.
+Run `python scripts/round_cleanup_acceptance.py` for final mechanical
+acceptance. Do not solve open theorems during routine tidying.

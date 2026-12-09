@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Physics.Closure.NSIntegerFourierLattice where
 
 open import Agda.Builtin.Equality using (_≡_)

@@ -1,3 +1,35 @@
+# 2026-11-29 YM historical-R migration automation
+
+- The checkpointed migration lifecycle now performs static context analysis,
+  exact terminal mapping promotion, hash-bound safe import removal, bounded LSP
+  preflight, rewrite planning, source-orphan discovery, and recoverable
+  deletion gating.
+- Current generated state: 654 historical import edges; 653 declaration rows
+  still require recipient/semantic mapping; one unused import remains blocked
+  by an exported-instance dependency; 342 current-source orphan candidates are
+  reported separately; no deletion is authorized.
+- Focused migration regression suite passes 52/52. The default `--auto` run
+  does not wait on broad LSP preflight; preflight is explicit and timeout-bound.
+- Symbol-owner discovery now indexes the remaining declaration uses:
+  217 unique same-name candidates, 606 ambiguous candidates, and 992 with no
+  same-name owner. Generated/cache shadow trees are excluded. These are
+  candidate evidence only; no mapping is promoted from name similarity. Two
+  unique candidates also have identical normalized declaration blocks and are
+  recorded as `text-exact-unique` candidates.
+- Twelve complete unique-owner module substitutions were applied and passed
+  post-rewrite LSP checks; no current consensus candidates remain.
+- The fresh 227-target LSP sweep found 164 queued diagnostics, but all 164
+  failed source-location validation and were automatically discarded as stale;
+  actionable repair count is zero.
+- Worker-2 Agda receipts for the two exact context probes are recorded: one
+  parse error and one unsafe-import boundary; neither is a removal pass.
+- Lifecycle classification now marks both as external proof-cone failures,
+  leaving no migration-context repair rows outstanding.
+- Reconciliation now reports zero mechanical-repair rows and seven
+  proof-cone-external receipt rows; failed Agda probes remain fail-closed.
+- The shared-bundle owner scan finds no current non-Round owner for all four
+  unresolved structural declarations; no recipient is invented.
+
 # 2026-07-25 C2 Balaban RG implementation planning
 
 # 2026-11-23 Semantic naming migration

@@ -1,0 +1,21 @@
+{
+  "agda_invoked": false,
+  "applied_generated_repairs": [],
+  "applied_rewrites": [],
+  "completed_at": "2026-11-29T06:45:49.834429+00:00",
+  "deletion_authorized": false,
+  "mapping_count": 3,
+  "preflight": {
+    "fixed_count": 0,
+    "target_count": 246
+  },
+  "purpose": "checkpointed mechanical YM historical-R migration lifecycle receipt",
+  "schema_version": 1,
+  "stages": [
+    "exact-terminal-mapping-promotion",
+    "structural-preflight",
+    "machine-safe-repair-application",
+    "canonical-rewrite-application",
+    "derived-report-refresh"
+  ]
+}

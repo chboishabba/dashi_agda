@@ -60,7 +60,6 @@ module DASHI.Physics.YangMills.BalabanCMP109DirectBetaSourceCutsetExact where
 open import Agda.Builtin.Nat using (Nat)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanCMP109SourceTranscriptionExact
-import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound82FiveAnalyticLeafExact
 
 ------------------------------------------------------------------------
 -- 1. DIRECT GAUSSIAN COEFFICIENT PRODUCER

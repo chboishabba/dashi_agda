@@ -1,5 +1,34 @@
 # Dashboard Plan
 
+## YM historical-R migration automation (active 2026-11-29)
+
+The migration lifecycle is automated through static dependency/context
+analysis, hash-bound repairs and rewrites, bounded LSP preflight, current-source
+orphan discovery, and a fail-closed quarantine gate. The next incomplete
+milestone is semantic recipient assignment for the remaining declaration rows;
+these are not to be treated as blind import-removal or proof-search work.
+
+Current authoritative surfaces:
+
+- `scripts/round_migration_driver.py --auto`
+- `.dashi/round-stranded/ym-migration-plan.json`
+- `.dashi/round-stranded/ym-migration-reconciliation.json`
+- `Docs/physics/YMClayHistoricalRoundMigrationRoadmap20261128.md`
+
+The symbol-owner index is generated at
+`.dashi/round-stranded/ym-migration-symbol-index.json`; its stat-based cache
+is `.dashi/round-stranded/ym-symbol-owner-cache.json`. Same-name candidates
+remain non-authoritative until exact body/signature or reviewed bundle evidence
+exists.
+Complete unique-owner imports are additionally processed by
+`scripts/round_migration_consensus.py`: it performs a hash-checked,
+one-import-at-a-time rewrite, reruns the virtual-environment LSP, and restores
+the checkpoint on any new diagnostic. Kernel Agda and deletion remain separate
+gates.
+Unresolved shared structural bundles are scanned by
+`scripts/round_migration_bundle_owner_scan.py`; a no-owner result is recorded
+as evidence and never converted into an invented canonical recipient.
+
 ## Semantic naming migration (active 2026-11-23)
 
 The Wilson Yang–Mills pilot is being migrated from historical `RoundNNN` names

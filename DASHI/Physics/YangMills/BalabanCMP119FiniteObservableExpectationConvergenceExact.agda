@@ -36,7 +36,7 @@ import DASHI.Physics.YangMills.BalabanCMP119FactorizedDensityApproximationExact 
 import DASHI.Physics.YangMills.BalabanCMP119FactorizedDensityConvergenceExact as Conv
 import DASHI.Physics.YangMills.BalabanCompactHaarFiniteQuadratureErrorExact as SumError
 import DASHI.Physics.YangMills.BalabanDifferentiatedMarkedFactorProductExact as Product
-import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
+import DASHI.Physics.YangMills.BalabanCMP119Equation218FactorizedFunctionalDensityExact as Sums
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
 import DASHI.Physics.YangMills.BalabanRealVanishingFiniteAlgebraExact as Vanishing
 

@@ -8044,3 +8044,11 @@ reported as just an unproved equality. Full NS/Clay objective remains active.
   `cfg` projection tag and preserve `cfg.json`; malformed CFGs refuse, while
   legacy DAG graph/refusal records remain unchanged. No Rust hook emits this
   tag yet.
+
+## YM Round migration reconciliation — 2026-11-28
+
+- Existing migration JSON is now joined by `scripts/round_migration_reconcile.py`.
+- All 1,059 current historical import edges enter the scripted probe queue;
+  six source bundles and six metadata/status actions remain separately tracked.
+- Probe application is source-hash checked, checkpointed, explicitly invoked,
+  and never authorizes historical-file deletion by itself.

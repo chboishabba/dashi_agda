@@ -8,7 +8,6 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound87FourAnalyticLemmaExact as R87
 import DASHI.Physics.YangMills.BalabanOPECoefficientRGRecurrenceUniquenessExact as OPECoeff
 import DASHI.Physics.YangMills.YangMillsSharedMarkedCompositeOPERemainderExact as OPERemainder
-import DASHI.Physics.YangMills.BalabanSectorQFTRecoveryExportRound129Exact as R129
 import DASHI.Physics.YangMills.YMClayLevel2SameFamilyStressRecoveryExact as Recovery
 import DASHI.Physics.YangMills.YMClayLevel2WardRGReuseExact as Reuse
 import DASHI.Physics.YangMills.YMClayLevel2CompositeTailWeldExact as D1

@@ -32,6 +32,44 @@
 - Added malformed-CFG refusal coverage while retaining existing graph and
   explicit-refusal behavior.
 - This does not claim that the Rust Blaze hook emits CFG projections yet.
+## 2026-11-29 — YM migration automation gates
+
+- Added static detection of implicit import/context dependencies, including
+  opened namespaces, public re-exports, operators, instances, aliases, nested
+  modules, and transitive module surfaces.
+- Added a checkpointed migration driver that separates exact mappings,
+  mechanical repairs, context probes, canonical rewrites, and external proof
+  cones instead of treating every Agda failure as a migration task.
+- Added a fail-closed deletion verification manifest and recoverable quarantine
+  gate; ledger orphan status alone no longer authorizes historical-file removal.
+- Added a separate current-source orphan queue so stale package evidence cannot
+  hide historical files that are unreachable from every live consumer.
+- Bounded the virtual-environment LSP preflight per target and kept it explicit;
+  the default `--auto` migration run no longer waits on a broad editor pass.
+- Regenerated the migration roadmap and JSON receipts after the automation
+  audit. No historical file is deleted by this change.
+- Excluded generated/cache Agda shadow trees from the symbol-owner index;
+  owner evidence now comes only from repository source modules.
+- Added checkpointed complete-owner module substitutions with fresh LSP
+  baseline/post-rewrite checks; twelve substitutions were applied, preserving
+  three unchanged external diagnostics, with no current candidate left.
+- Added stale-index filtering to the repair lifecycle; diagnostics whose
+  reported symbol or line no longer matches source remain evidence but do not
+  count as actionable repair work.
+- Fixed timeout-output decoding for Python 3.13 in the context probe and added
+  fail-closed merging of external worker receipts. The two remaining probes
+  now have recorded parse-error and unsafe-import-boundary outcomes.
+- Classified those recorded failures as external proof-cone states in the
+  lifecycle report; they remain fail-closed but no longer inflate migration
+  repair work.
+
+## 2026-11-28 — YM historical Round migration reconciliation
+
+- Documented the generated reconciliation layer that consumes the existing
+  migration, candidate, bundle, context-audit, and probe JSON reports.
+- Separated semantic declaration mapping from import-context repair batches;
+  batch application remains explicit, source-hash checked, and fail-closed on
+  deletion.
 
 ## 2026-09-11 — Yang–Mills Path-13 elaboration profiling and RingSolver analysis
 
