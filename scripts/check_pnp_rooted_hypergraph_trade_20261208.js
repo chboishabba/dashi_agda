@@ -14,7 +14,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
  stats.rows=scopes.length;if(!scopes.length&&!opts.quotient)return done("UNKNOWN",{reason:"no scopes"});for(let a of inc){B.pay();stats.maxDegree=Math.max(stats.maxDegree,a.length)}
  let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
  for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
- if(opts.cover){const z=coverObstruction(n,H,scopes,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"cover original witness");return done("WITNESS",{witness:String(x)})}
+ if(opts.cover){const z=coverObstruction(K,n,H,scopes,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"cover original witness");return done("WITNESS",{witness:String(x)})}
  if(opts.quotient){const z=quotientFabric(n,scopes,cross,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length*(n+1),0));ck(K.valid(F,x),"quotient original witness");return done("WITNESS",{witness:String(x)})}
  if(opts.chart){const z=binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"chart original witness");return done("WITNESS",{witness:String(x)})}
  let state=130369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
@@ -162,7 +162,7 @@ function binaryFabricChart(K,n,H,scopes,fixed,inc,B,stats,opts,occ){
  return {y};
 }
 
-function coverObstruction(n,H,scopes,fixed,B,stats,opts){
+function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  const C=scopes.filter(c=>c.every(l=>l>0)),key=c=>c.slice().sort((a,b)=>a-b).join(","),cert=new Set();
  for(let c of C){B.pay(1+c.length*c.length);cert.add(key(c));for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)cert.add(key([-c[i],-c[j]]))}
  for(let c of H){B.pay(1+c.length*c.length);if(!cert.has(key(c)))return {reason:"cover obstruction ingress"}}
@@ -256,7 +256,62 @@ function coverObstruction(n,H,scopes,fixed,B,stats,opts){
   if(!count)publish(r,a);
   return {count,x}
  }
- const z=visit(R,A,0);stats.coverCount=opts.coverFirst?null:String(z.count);
+ // Monotone selected-triple nogoods, replayed by original row exhaustion.
+ const learned=[],proofs=[];
+ const ci=opts.coverCore?K.supportCoreIndex(n,learned,B,true):null;
+ if(ci)Object.assign(stats,{coverCoreHits:0,coverCoreBackjumps:0,coverCorePublications:0,coverCoreMaxSize:0,coverCoreChecks:0,coverCoreIndex:ci.stats});
+ function learn(core,proof,branching){
+  let size=0;for(let u=core;u;u&=u-1n){B.pay(w);size++}
+  stats.coverCoreMaxSize=Math.max(stats.coverCoreMaxSize,size);
+  if(learned.length<limit&&size<=(opts.coverCoreWidth??12)&&branching){
+   B.pay(w);learned.push(core);proofs.push(proof);ci.insert(learned.length-1);stats.coverCorePublications++
+  }
+  return {core,proof}
+ }
+ // Incremental degree buckets for original row-cover geometry.
+ const degrees=new Int32Array(m),buckets=Array(n+1).fill(0n);
+ if(ci)for(let j=0;j<m;j++){B.pay(w);degrees[j]=C[j].length;buckets[degrees[j]]|=rb[j]}
+ function update(r,a,v,deg,bag){
+  B.pay(m+bag.length+w);let d=deg.slice(),b=bag.slice(),rr=r&~vr[v],aa=a&~conf[v];
+  for(let t=vr[v];t;){B.pay(w);let z=t&-t;t^=z;let j=rId.get(z);b[d[j]]&=~z}
+  for(let t=a&conf[v];t;){B.pay(w);let z=t&-t;t^=z;let u=vId.get(z);
+   for(let p=vr[u]&rr;p;){B.pay(w);let e=p&-p;p^=e;let j=rId.get(e);b[d[j]]&=~e;if(--d[j]<0)throw Error("row degree");b[d[j]]|=e}
+  }
+  return [rr,aa,d,b]
+ }
+ function coreVisit(r,a,chosen,depth,deg,bag){
+  B.pay(w);stats.coverNodes++;stats.coverDepth=Math.max(stats.coverDepth,depth);
+  if(!r)return {count:1n,x:0n};
+  let hit=ci.find(chosen);
+  if(hit!==null){stats.coverCoreHits++;return {count:0n,x:0n,core:learned[hit],proof:proofs[hit]}}
+  let degree=0;while(!bag[degree]){B.pay();degree++;if(degree>n)throw Error("cover bucket")}
+  let z=bag[degree]&-bag[degree],row=rId.get(z),best=rv[row]&a;
+  if(opts.coverTie&&degree>1){
+   // Most constraining tied row: larger total overlap with current
+   // choices in the other rows of its candidate triples.
+   let score=-1;for(let t=bag[degree];t;){B.pay(w);let e=t&-t;t^=e;let j=rId.get(e),value=0;
+    for(let u=rv[j]&a;u;){B.pay(w);let l=u&-u;u^=l;let v=vId.get(l);for(let p=vr[v]&~e;p;){B.pay(w);let z=p&-p;p^=z;value+=deg[rId.get(z)]}}
+    if(value>score){score=value;row=j;best=rv[j]&a}
+   }
+  }
+  let count=0n,x=0n,core=0n,children=[];
+  for(let t=rv[row]&~best;t;){B.pay(w);let l=t&-t;t^=l;let v=vId.get(l),bad=chosen&conf[v];if(!bad)throw Error("cover blocker");let blocker=bad&-bad;core|=blocker;children.push({v,blocker})}
+  for(let c=best;c;){B.pay(w);let l=c&-c;c^=l;let v=vId.get(l);stats.coverBranches++;
+   let [rr,aa,d,b]=update(r,a,v,deg,bag),z=coreVisit(rr,aa,chosen|l,depth+1,d,b);
+   if(z.count){if(!count)x=z.x|l;count+=z.count;if(opts.coverFirst)return {count,x};continue}
+   if((z.core&~(chosen|l))!==0n)throw Error("child core outside branch");
+   if(!(z.core&l)){if(count)throw Error("inconsistent core");stats.coverCoreBackjumps++;return z}
+   core|=z.core&~l;children.push({v,child:z});
+  }
+  if(count)return {count,x};
+  let covered=0n,replay=0n;for(let c of children){B.pay(w);stats.coverCoreChecks++;let l=vb[c.v];if(!(rv[row]&l)||(covered&l))throw Error("cover proof alternative");covered|=l;
+   if(c.blocker){let u=c.blocker;if(!(u&conf[c.v])||(u&(u-1n))||!(chosen&u))throw Error("cover proof blocker");replay|=u}
+   else{if(c.child.count||!(c.child.core&l))throw Error("cover proof child");replay|=c.child.core&~l}
+  }
+  if(covered!==rv[row]||replay!==core||(core&~chosen))throw Error("cover proof replay");
+  const result=learn(core,{row,children},degree!==1);stats.coverDead++;return {count:0n,x:0n,...result}
+ }
+ const z=ci?coreVisit(R,A,0n,0,degrees,buckets):visit(R,A,0);stats.coverCount=opts.coverFirst?null:String(z.count);
  if(!z.count)return {reason:"cover obstruction exhausted"};
  const y=new Int8Array(n+1);B.pay(n+1);for(let v=1;v<=n;v++){B.pay(w);y[v]=fixed[v]>=0?fixed[v]:Number(Boolean(z.x&vb[v]))}
  return {y}
@@ -602,7 +657,7 @@ function quotientCampaign(K,advanced=false,extended=false,obstruction=false){
    const lazy=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true});
    const pairs=run(a,{quotientStates:2048,quotientIndexed:true,quotientNormalize:true,quotientOrder:true,quotientLazy:true,quotientPairs:true,quotientDiscriminator:true});
    if(lazy.status==="WITNESS"&&pairs.status==="WITNESS")ck(lazy.stats.quotientLayers.at(-1).prefixes===pairs.stats.quotientLayers.at(-1).prefixes,"heldout exact count");
-   if(obstruction){let cover=run(a,{cover:true,coverMemo:2048}),hall=run(a,{cover:true,coverMemo:2048,coverHall:true});rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
+   if(obstruction){let cover=run(a,{cover:true,coverMemo:2048}),hall=run(a,{cover:true,coverMemo:2048,coverHall:true});let core=run(a,{cover:true,coverMemo:2048,coverCore:true,coverCoreWidth:12});rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs,cover,hall,core})}else rows.push({kind:"heldout-dense",k,t,n:a.n,u:a.u,planted:true,lazy,pairs})
   }
  }
  let z=run(hub(4),{},0);ck(z.status==="UNKNOWN","zero cap");controls.push({kind:"budget",result:z});
