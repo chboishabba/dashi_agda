@@ -1067,7 +1067,13 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     let x=0n,count=1n;for(let g of groups.values()){pay(w+1+Math.ceil((count.toString(2).length+Math.ceil(Math.log2(g.n+1)))/32));x|=vb[g.v];if(!opts.coverFirst)count*=BigInt(g.n)}
     S.directLeaves++;result={count,x}
    }else if(depth<recursive&&eligible.length>=6){
-    let part=partition(eligible,key);
+    // Open a retained chart on the parent carrier before conditionally
+    // refining to eligible columns. Equal eligible sets with a feasible
+    // label already determine that label; only the parent carrier can
+    // actually share a chart across different feasible targets.
+    const parentKey=opts.coverF3ParentChart?carrier(V):key;
+    let part=partition(opts.coverF3ParentChart?V:eligible,parentKey);
+    if(!part&&parentKey!==key){S.conditionalRefinements=(S.conditionalRefinements??0)+1;part=partition(eligible,key)}
     if(part){
      let ch=openChart(part.H,label);S.charts++;
      if(ch.empty)result={count:0n,x:0n};
@@ -1946,12 +1952,24 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    let a=liftRows(2*k,R),base=run(a,cfg,true),opt=run(a,rec,true);
    ck(base.status==="WITNESS"&&opt.status==="WITNESS"&&base.count==="2"&&opt.count==="2","recursive bipartite count");controls.push({name:"recursive-bipartite-"+k,count:2,base,opt})
   }
+  // Genuine nested connected sections, not just disjoint-support leaves.
+  // Each four-cycle has two original Boolean lifts; a single common
+  // bridge column is forced zero by the duplicated constraint plus bridge.
+  for(let k of [3,4,6,8,16])for(let gauge=0;gauge<2;gauge++){
+   let R=[];for(let i=0;i<k;i++){let a=4*i+1,b=a+1,c=a+2,d=a+3;R.push([a,b],[b,c],[c,d],[d,a],[a,b,4*k+1])}
+   if(gauge)R=R.reverse().map(r=>r.map(v=>4*k+2-v));
+   let a=liftRows(4*k+1,R),expected=1n<<BigInt(k),base=k<=6?run(a,cfg,true):null,opt=run(a,rec,true),parent=run(a,{...rec,coverF3ParentChart:true},true);
+   for(let z of [opt,parent])ck(z.status==="WITNESS"&&BigInt(z.count)===expected,"nested original count "+k);
+   if(base)ck(base.status==="WITNESS"&&base.count===opt.count,"nested baseline");
+   if(k===3)ck(truth(a)===2**k,"nested exhaustive");
+   controls.push({name:"recursive-nested-"+k+"-"+gauge,count:String(expected),base,opt,parent})
+  }
   const rows0=[[1,2],[1,3],[2,3],[3,4],[4,5],[5,6],[1,2,6]];
   for(let mask=0;mask<128;mask++){
-   const a=liftRows(6,rows0.filter((_,j)=>mask>>j&1)),count=truth(a),opt=run(a,rec,true),first=run(a,{...rec,coverFirst:true},true);
-   for(let z of [opt,first])ck((z.status==="WITNESS")===(count>0),"recursive small status "+mask);
-   if(count)ck(Number(opt.count)===count,"recursive small count "+mask);
-   controls.push({name:"recursive-small-"+mask,count,opt,first})
+   const a=liftRows(6,rows0.filter((_,j)=>mask>>j&1)),count=truth(a),opt=run(a,rec,true),first=run(a,{...rec,coverFirst:true},true),parent=run(a,{...rec,coverF3ParentChart:true},true);
+   for(let z of [opt,first,parent])ck((z.status==="WITNESS")===(count>0),"recursive small status "+mask);
+   if(count)ck(Number(opt.count)===count&&Number(parent.count)===count,"recursive small count "+mask);
+   controls.push({name:"recursive-small-"+mask,count,opt,first,parent})
   }
  }else if(search==='f3-algebraic'){
   const cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3};
