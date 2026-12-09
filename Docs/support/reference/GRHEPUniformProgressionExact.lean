@@ -229,7 +229,7 @@ theorem missing_round {q x : ℕ} [NeZero q] (hq : 3≤q) (hx : 2≤x)
 theorem actual_all_character_raw (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (χ : DirichletCharacter ℂ q)
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {x : ℕ} (hx : 2≤x) :
     let L := Real.log (x:ℝ)
     let Q := Real.log (q:ℝ)
@@ -273,7 +273,7 @@ theorem actual_all_character_raw (hs : PrincipalSource)
   · rw [if_neg hχ,add_zero,principalTerm,if_neg hχ,sub_zero]
     have hd := primitive_conductor_ge_three χ hχ
     have H := actual_primitive_ep3_raw χ.primitiveCharacter hd χ.primitiveCharacter_isPrimitive
-      (hGRH _ _ χ.primitiveCharacter_isPrimitive) hx
+      (hGRH _ _ χ.conductor_dvd_level χ.primitiveCharacter_isPrimitive) hx
     have hD3 : (3:ℝ)≤χ.conductor := by exact_mod_cast hd
     have hD : 1≤Real.log (χ.conductor:ℝ) := by
       have H := Real.log_le_log (by norm_num : (0:ℝ)<3) hD3
@@ -291,7 +291,7 @@ theorem actual_all_character_raw (hs : PrincipalSource)
 theorem actual_integer_ep3_uniform (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {x : ℕ} (hx : 2≤x) :
     let L := Real.log (x:ℝ)
     let Q := Real.log (q:ℝ)
@@ -435,7 +435,7 @@ theorem ep3RealMain_mono {q : ℕ} (hq : 3≤q) {u v : ℝ} (hu : 8≤u) (huv : 
 theorem actual_real_ep3_uniform (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {t : ℝ} (ht : 2≤t) :
     |psiReal a t-t/(q.totient:ℝ)|≤ep3RealMain q t+uniformR (Real.log q) := by
   let n := ⌊t⌋₊
@@ -530,7 +530,7 @@ theorem raw_room_for_powers {q : ℕ} (hq : 3≤q) {t : ℝ} (ht : 2≤t) :
 theorem actual_real_ep3_published (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {t : ℝ} (ht : 2≤t) :
     |psiReal a t-t/(q.totient:ℝ)|≤ep3PublishedMain q t+uniformR (Real.log q) := by
   have H := actual_real_ep3_uniform hs hq a ha hGRH ht
@@ -582,7 +582,7 @@ def thetaReal {q : ℕ} [NeZero q] (a : ZMod q) (t : ℝ) : ℝ :=
 theorem actual_real_theta_ep1_input (hs : PrincipalSource)
     {q : ℕ} [NeZero q] (hq : 3≤q) (a : ZMod q) (ha : IsUnit a)
     (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
-      η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
+      d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2)
     {t : ℝ} (ht : 2≤t) :
     |thetaReal a t-t/(q.totient:ℝ)|≤ep3PublishedMain q t+uniformR (Real.log q) := by
   let n := ⌊t⌋₊
