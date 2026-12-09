@@ -61,7 +61,7 @@ for rep in range(220):
         ck(c==conv(a,b)); ck(a==tiltseries(w,F,[r[0][x[0]] for x in xs],3))
         ck(b==tiltseries(w,D,[r[1][x[1]] for x in xs],3))
         # One-sided no-defect conditioning: mu = z mu_good + (1-z) mu_bad.
-        W=[tilt[0][x[0]] for x in xs];z=E(w,W);good=norm(prod(w,W));bad=norm(prod(w,[1-v for v in W]))
+        W=[tilt[0][x[0]] for x in xs];z=E(w,W);good=norm(prod(w,W));bad=norm(prod(w,[1-v for v in W]));
         ck(all(z*u+(1-z)*v==p for p,u,v in zip(w,good,bad)))
         ck(sum(abs(p-u) for p,u in zip(w,good))/2<=1-z)
         ck(z*(E(good,F)-mF)**2<=(1-z)*cov(w,F,F))
