@@ -15,7 +15,7 @@ module DASHI.Physics.YangMills.YangMillsFinitePhysicalMeasureLimitExact where
 
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Relation.Binary.PropositionalEquality using (subst)
+open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _≤ℝ_)
@@ -56,68 +56,182 @@ record FinitePhysicalNormalizedFamily
 
 open FinitePhysicalNormalizedFamily public
 
+-- Finite normalization uses only the original measure, integration laws,
+-- and finite division. No limit of any sequence is needed here.
+singlePhysicalFiniteExpectation :
+  ∀ {Configuration Converges}
+    (quotient : Quotient.RealQuotientConvergenceAuthority Converges) →
+  Physical.PhysicalFiniteYMMeasure Configuration ℝ →
+  (Configuration → ℝ) → ℝ
+singlePhysicalFiniteExpectation quotient measure observable =
+  Quotient.divide quotient
+    (Finite.unnormalizedNumerator measure observable)
+    (Physical.partitionFunction measure)
+
+singlePhysicalFiniteExpectationZero :
+  ∀ {Configuration algebra quotient}
+    (division : Division.RealDivisionAlgebra algebra quotient)
+    (measure : Physical.PhysicalFiniteYMMeasure Configuration ℝ)
+    (laws : Finite.PhysicalFiniteMeasureIntegrationLaws measure)
+    (nonzero : Quotient.Nonzero quotient (Physical.partitionFunction measure)) →
+  singlePhysicalFiniteExpectation quotient measure Finite.zeroObservable ≡ 0ℝ
+singlePhysicalFiniteExpectationZero {quotient = quotient}
+    division measure laws nonzero =
+  subst
+    (λ numerator →
+      Quotient.divide quotient numerator
+        (Physical.partitionFunction
+          measure)
+      ≡ 0ℝ)
+    (sym (Finite.numeratorZero laws))
+    (Division.divideZero division
+      (Physical.partitionFunction
+        measure)
+      nonzero)
+
+singlePhysicalFiniteExpectationOne :
+  ∀ {Configuration algebra quotient}
+    (division : Division.RealDivisionAlgebra algebra quotient)
+    (measure : Physical.PhysicalFiniteYMMeasure Configuration ℝ)
+    (laws : Finite.PhysicalFiniteMeasureIntegrationLaws measure)
+    (nonzero : Quotient.Nonzero quotient (Physical.partitionFunction measure)) →
+  singlePhysicalFiniteExpectation quotient measure Finite.oneObservable ≡ 1ℝ
+singlePhysicalFiniteExpectationOne {quotient = quotient}
+    division measure laws nonzero =
+  subst
+    (λ numerator →
+      Quotient.divide quotient numerator
+        (Physical.partitionFunction
+          measure)
+      ≡ 1ℝ)
+    (sym (Finite.numeratorOneIsPartitionFunction
+      laws))
+    (Division.divideSelf division
+      (Physical.partitionFunction
+        measure)
+      nonzero)
+
+singlePhysicalFiniteExpectationAdd :
+  ∀ {Configuration algebra quotient}
+    (division : Division.RealDivisionAlgebra algebra quotient)
+    (measure : Physical.PhysicalFiniteYMMeasure Configuration ℝ)
+    (laws : Finite.PhysicalFiniteMeasureIntegrationLaws measure)
+    (nonzero : Quotient.Nonzero quotient (Physical.partitionFunction measure)) →
+    ∀ left right →
+  singlePhysicalFiniteExpectation quotient measure (Finite.addObservable left right)
+  ≡ singlePhysicalFiniteExpectation quotient measure left
+    +ℝ singlePhysicalFiniteExpectation quotient measure right
+singlePhysicalFiniteExpectationAdd {quotient = quotient}
+    division measure laws nonzero left right =
+  subst
+    (λ numerator →
+      Quotient.divide quotient numerator
+        (Physical.partitionFunction
+          measure)
+      ≡
+      singlePhysicalFiniteExpectation quotient measure left
+        +ℝ singlePhysicalFiniteExpectation quotient measure right)
+    (sym (Finite.numeratorAdd
+      laws left right))
+    (Division.divideAddNumerator division
+      (Finite.unnormalizedNumerator
+        measure left)
+      (Finite.unnormalizedNumerator
+        measure right)
+      (Physical.partitionFunction
+        measure)
+      nonzero)
+
+singlePhysicalFiniteExpectationScale :
+  ∀ {Configuration algebra quotient}
+    (division : Division.RealDivisionAlgebra algebra quotient)
+    (measure : Physical.PhysicalFiniteYMMeasure Configuration ℝ)
+    (laws : Finite.PhysicalFiniteMeasureIntegrationLaws measure)
+    (nonzero : Quotient.Nonzero quotient (Physical.partitionFunction measure)) →
+    ∀ scalar observable →
+  singlePhysicalFiniteExpectation quotient measure (Finite.scaleObservable scalar observable)
+  ≡ scalar *ℝ singlePhysicalFiniteExpectation quotient measure observable
+singlePhysicalFiniteExpectationScale {quotient = quotient}
+    division measure laws nonzero scalar observable =
+  subst
+    (λ numerator →
+      Quotient.divide quotient numerator
+        (Physical.partitionFunction
+          measure)
+      ≡
+      scalar *ℝ singlePhysicalFiniteExpectation quotient measure observable)
+    (sym (Finite.numeratorScale
+      laws scalar observable))
+    (Division.divideScaleNumerator division
+      scalar
+      (Finite.unnormalizedNumerator
+        measure observable)
+      (Physical.partitionFunction
+        measure)
+      nonzero)
+
+singlePhysicalFiniteExpectationPositive :
+  ∀ {Configuration algebra quotient}
+    (division : Division.RealDivisionAlgebra algebra quotient)
+    (measure : Physical.PhysicalFiniteYMMeasure Configuration ℝ)
+    (laws : Finite.PhysicalFiniteMeasureIntegrationLaws measure)
+    (nonzero : Quotient.Nonzero quotient (Physical.partitionFunction measure)) →
+    ∀ observable → Finite.PointwiseNonnegative observable →
+  0ℝ ≤ℝ singlePhysicalFiniteExpectation quotient measure observable
+singlePhysicalFiniteExpectationPositive {quotient = quotient}
+    division measure laws nonzero observable nonnegative =
+  Division.dividePreservesNonnegative division
+    (Finite.unnormalizedNumerator
+      measure observable)
+    (Physical.partitionFunction
+      measure)
+    (Finite.numeratorPositive
+      laws
+      observable nonnegative)
+    nonzero
+
 finiteExpectation :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
-    Configuration limitLaws quotient division →
+    Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division →
   Nat → (Configuration → ℝ) → ℝ
 finiteExpectation {quotient = quotient} family cutoff observable =
-  Quotient.divide quotient
-    (Finite.unnormalizedNumerator
-      (finiteMeasure family cutoff) observable)
-    (Physical.partitionFunction
-      (finiteMeasure family cutoff))
+  singlePhysicalFiniteExpectation quotient (finiteMeasure family cutoff) observable
+
 
 finiteExpectationZero :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff →
   finiteExpectation family cutoff Finite.zeroObservable ≡ 0ℝ
 finiteExpectationZero
     {quotient = quotient} {division = division}
     family cutoff =
-  subst
-    (λ numerator →
-      Quotient.divide quotient numerator
-        (Physical.partitionFunction
-          (finiteMeasure family cutoff))
-      ≡ 0ℝ)
-    (Finite.numeratorZero (integrationLaws family cutoff))
-    (Division.divideZero division
-      (Physical.partitionFunction
-        (finiteMeasure family cutoff))
-      (partitionNonzero family cutoff))
+  singlePhysicalFiniteExpectationZero division
+    (finiteMeasure family cutoff) (integrationLaws family cutoff)
+    (partitionNonzero family cutoff)
 
 finiteExpectationOne :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff →
   finiteExpectation family cutoff Finite.oneObservable ≡ 1ℝ
 finiteExpectationOne
     {quotient = quotient} {division = division}
     family cutoff =
-  subst
-    (λ numerator →
-      Quotient.divide quotient numerator
-        (Physical.partitionFunction
-          (finiteMeasure family cutoff))
-      ≡ 1ℝ)
-    (Finite.numeratorOneIsPartitionFunction
-      (integrationLaws family cutoff))
-    (Division.divideSelf division
-      (Physical.partitionFunction
-        (finiteMeasure family cutoff))
-      (partitionNonzero family cutoff))
+  singlePhysicalFiniteExpectationOne division
+    (finiteMeasure family cutoff) (integrationLaws family cutoff)
+    (partitionNonzero family cutoff)
 
 finiteExpectationAdd :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff left right →
   finiteExpectation family cutoff
     (Finite.addObservable left right)
@@ -127,30 +241,15 @@ finiteExpectationAdd :
 finiteExpectationAdd
     {quotient = quotient} {division = division}
     family cutoff left right =
-  subst
-    (λ numerator →
-      Quotient.divide quotient numerator
-        (Physical.partitionFunction
-          (finiteMeasure family cutoff))
-      ≡
-      finiteExpectation family cutoff left
-        +ℝ finiteExpectation family cutoff right)
-    (Finite.numeratorAdd
-      (integrationLaws family cutoff) left right)
-    (Division.divideAddNumerator division
-      (Finite.unnormalizedNumerator
-        (finiteMeasure family cutoff) left)
-      (Finite.unnormalizedNumerator
-        (finiteMeasure family cutoff) right)
-      (Physical.partitionFunction
-        (finiteMeasure family cutoff))
-      (partitionNonzero family cutoff))
+  singlePhysicalFiniteExpectationAdd division
+    (finiteMeasure family cutoff) (integrationLaws family cutoff)
+    (partitionNonzero family cutoff) left right
 
 finiteExpectationScale :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff scalar observable →
   finiteExpectation family cutoff
     (Finite.scaleObservable scalar observable)
@@ -159,47 +258,28 @@ finiteExpectationScale :
 finiteExpectationScale
     {quotient = quotient} {division = division}
     family cutoff scalar observable =
-  subst
-    (λ numerator →
-      Quotient.divide quotient numerator
-        (Physical.partitionFunction
-          (finiteMeasure family cutoff))
-      ≡
-      scalar *ℝ finiteExpectation family cutoff observable)
-    (Finite.numeratorScale
-      (integrationLaws family cutoff) scalar observable)
-    (Division.divideScaleNumerator division
-      scalar
-      (Finite.unnormalizedNumerator
-        (finiteMeasure family cutoff) observable)
-      (Physical.partitionFunction
-        (finiteMeasure family cutoff))
-      (partitionNonzero family cutoff))
+  singlePhysicalFiniteExpectationScale division
+    (finiteMeasure family cutoff) (integrationLaws family cutoff)
+    (partitionNonzero family cutoff) scalar observable
 
 finiteExpectationPositive :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff observable →
   Finite.PointwiseNonnegative observable →
   0ℝ ≤ℝ finiteExpectation family cutoff observable
 finiteExpectationPositive
     {division = division} family cutoff observable nonnegative =
-  Division.dividePreservesNonnegative division
-    (Finite.unnormalizedNumerator
-      (finiteMeasure family cutoff) observable)
-    (Physical.partitionFunction
-      (finiteMeasure family cutoff))
-    (Finite.numeratorPositive
-      (integrationLaws family cutoff)
-      observable nonnegative)
-    (partitionNonzero family cutoff)
+  singlePhysicalFiniteExpectationPositive division
+    (finiteMeasure family cutoff) (integrationLaws family cutoff)
+    (partitionNonzero family cutoff) observable nonnegative
 
 limitExpectation :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
-    Configuration limitLaws quotient division →
+    Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division →
   (Configuration → ℝ) → ℝ
 limitExpectation
     {sequenceLimit = sequenceLimit} family observable =
@@ -210,7 +290,7 @@ asCylinderLimitData :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division) →
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division) →
   Cylinder.ScalarCylinderExpectationLimitData
     (Configuration → ℝ) ℝ
     (RealLimit.canonicalCylinderAlgebra limitLaws)
@@ -248,7 +328,7 @@ asCylinderLimitData
 continuumMeasure :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
-    Configuration limitLaws quotient division →
+    Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division →
   Physical.PhysicalContinuumYMMeasure (Configuration → ℝ) ℝ
 continuumMeasure family =
   Physical.physicalContinuumMeasure
@@ -258,7 +338,7 @@ continuumMeasureNormalized :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division) →
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division) →
   Physical.expectation
     (continuumMeasure family)
     Finite.oneObservable
@@ -270,7 +350,7 @@ continuumMeasurePositive :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     observable →
   Finite.PointwiseNonnegative observable →
   0ℝ ≤ℝ

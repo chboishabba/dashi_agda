@@ -28,12 +28,15 @@ open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _-ℝ_; *-comm)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicBlockPolymerCarrierExact as Blocks
 import DASHI.Physics.YangMills.BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact as Plaquette
 import DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact as Family
+import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as CoreExp
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNDependentCylinderExact as E1
 import DASHI.Physics.YangMills.YMClayOriginalWilsonFiniteTwoSourceJetExact as Original
 import DASHI.Physics.YangMills.NormalizedTwoSourceConnectedCumulantExact as Cumulant
@@ -44,27 +47,34 @@ import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bila
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupCovariance
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (oneLink : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
     (divide : ℝ → ℝ → ℝ)
   where
 
+  coreExponential : CoreExp.StrictPositiveRealExponential
+  coreExponential = record
+    { expReal = Exp.expReal exponential
+    ; expPositive = Exp.expPositive exponential
+    }
+
   Links : Nat → Set
-  Links n = Family.linksAt
-    theory traceData exponential beta oneLink bilateral divide n
+  Links n = Family.GroupFamily.linksAt
+    groupHere value classValue coreExponential beta oneLink bilateral divide n
 
   Test : Nat → Set
   Test n = Links n → ℝ
 
   measure : (n : Nat) → Physical.PhysicalFiniteYMMeasure (Links n) ℝ
-  measure = Family.physicalFiniteCutoffMeasure
-    theory traceData exponential beta oneLink bilateral divide
+  measure = Family.GroupFamily.physicalFiniteCutoffMeasure
+    groupHere value classValue coreExponential beta oneLink bilateral divide
 
   expectation : (n : Nat) → Test n → ℝ
   expectation n = Physical.normalizedExpectation (measure n)
@@ -127,8 +137,8 @@ module _
   actualE1CylinderExpectation :
     (n : Nat) → OriginalCylinderSection → ℝ
   actualE1CylinderExpectation n cylinder =
-    E1.actualOriginalWilsonCylinderExpectation
-      theory traceData exponential beta oneLink bilateral divide
+    E1.GroupCylinder.actualOriginalWilsonCylinderExpectation
+      groupHere value classValue exponential beta oneLink bilateral divide
       n cylinder
 
   actualE1D1SameWilsonConnectedCovariance :
@@ -144,13 +154,13 @@ module _
   actualE1D1SameWilsonConnectedCovariance n left right = refl
 
   originalGauge : (n : Nat) → Set
-  originalGauge n = Family.gaugeAt
-    theory traceData exponential beta oneLink bilateral divide n
+  originalGauge n = Family.GroupFamily.gaugeAt
+    groupHere value classValue coreExponential beta oneLink bilateral divide n
 
   gaugeShift :
     (n : Nat) → originalGauge n → Test n → Test n
   gaugeShift n gamma test links =
-    test (Variable.periodicSUNGaugeTransform theory n links gamma)
+    test (Variable.periodicGroupGaugeTransform groupHere n links gamma)
 
   originalGaugeInvariant : (n : Nat) → Test n → Set
   originalGaugeInvariant n test =
@@ -218,7 +228,7 @@ module _
   -- Original ONE FIXED positive plaquette at the canonical origin:
   -- a genuinely support-local original SU(N) Wilson trace test on
   -- each varying periodic four-torus (NOT the extensive six-plane
-  -- action sum). The same original theory and trace are used.
+  -- action sum). The same original groupHere and trace are used.
   originalOriginPositivePlaquetteAt :
     (n : Nat) → Plaquette.PeriodicPlaquette n
   originalOriginPositivePlaquetteAt n =
@@ -226,15 +236,15 @@ module _
 
   originalLocalPlaquetteTraceSection : OriginalCylinderSection
   originalLocalPlaquetteTraceSection n links =
-    Trace.matrixWilsonValue traceData
-      (Variable.periodicSUNPositivePlaquette theory n links
+    value
+      (Variable.periodicGroupPositivePlaquette groupHere n links
         (originalOriginPositivePlaquetteAt n))
 
   originalLocalPlaquetteTraceIsGaugeInvariantSection :
     OriginalGaugeInvariantSection originalLocalPlaquetteTraceSection
   originalLocalPlaquetteTraceIsGaugeInvariantSection n gamma links =
-    Variable.periodicSUNPositivePlaquetteGaugeTrace
-      theory traceData n links gamma
+    Variable.periodicGroupPositivePlaquetteGaugeTrace
+      groupHere value classValue n links gamma
       (originalOriginPositivePlaquetteAt n)
 
   originalLocalPlaquetteProductIsGaugeInvariantSection :
@@ -277,15 +287,15 @@ module _
   originalLocalPlaquetteTraceAt :
     (n : Nat) → Plaquette.PeriodicPlaquette n → Test n
   originalLocalPlaquetteTraceAt n p links =
-    Trace.matrixWilsonValue traceData
-      (Variable.periodicSUNPositivePlaquette theory n links p)
+    value
+      (Variable.periodicGroupPositivePlaquette groupHere n links p)
 
   originalLocalPlaquetteTraceAtGaugeInvariant :
     (n : Nat) (p : Plaquette.PeriodicPlaquette n) →
     originalGaugeInvariant n (originalLocalPlaquetteTraceAt n p)
   originalLocalPlaquetteTraceAtGaugeInvariant n p gamma links =
-    Variable.periodicSUNPositivePlaquetteGaugeTrace
-      theory traceData n links gamma p
+    Variable.periodicGroupPositivePlaquetteGaugeTrace
+      groupHere value classValue n links gamma p
 
   originalLocalPairProductGaugeInvariant :
     (n : Nat) (p q : Plaquette.PeriodicPlaquette n) →
@@ -306,8 +316,8 @@ module _
   originalTwoLocalWilsonMixedLogIsOriginalD1Covariance :
     (n : Nat) (p q : Plaquette.PeriodicPlaquette n) →
     Cumulant.literalMixedSecondLogDerivative
-      (Original.originalWilsonLiteralJetDirections
-        theory traceData exponential beta oneLink bilateral divide n)
+      (Original.GroupJet.originalWilsonLiteralJetDirections
+        groupHere value classValue exponential beta oneLink bilateral divide n)
       (originalLocalPlaquetteTraceAt n p)
       (originalLocalPlaquetteTraceAt n q)
     ≡
@@ -315,8 +325,8 @@ module _
       (originalLocalPlaquetteTraceAt n p)
       (originalLocalPlaquetteTraceAt n q)
   originalTwoLocalWilsonMixedLogIsOriginalD1Covariance n p q =
-    Original.originalWilsonMixedJetIsSameFiniteCovariance
-      theory traceData exponential beta oneLink bilateral divide n
+    Original.GroupJet.originalWilsonMixedJetIsSameFiniteCovariance
+      groupHere value classValue exponential beta oneLink bilateral divide n
       (originalLocalPlaquetteTraceAt n p)
       (originalLocalPlaquetteTraceAt n q)
 
@@ -325,13 +335,13 @@ module _
   -- lattice size. No second arbitrary gauge test is introduced.
   originalSixPlaquetteDeficitSection : OriginalCylinderSection
   originalSixPlaquetteDeficitSection n links =
-    Variable.periodicSUNSixDeficit theory traceData n links
+    Variable.periodicGroupSixDeficit groupHere value classValue n links
 
   originalSixPlaquetteDeficitIsGaugeInvariantSection :
     OriginalGaugeInvariantSection originalSixPlaquetteDeficitSection
   originalSixPlaquetteDeficitIsGaugeInvariantSection n gamma links =
-    Variable.periodicSUNSixDeficitGaugeInvariant
-      theory traceData n links gamma
+    Variable.periodicGroupSixDeficitGaugeInvariant
+      groupHere value classValue n links gamma
 
   originalSixPlaquetteDeficitSquareIsGaugeInvariantSection :
     OriginalGaugeInvariantSection
@@ -398,3 +408,21 @@ module _
 -- concrete original varying-cutoff covariance; the older R320/T5
 -- consumer uses a rational scalar and requires a separate faithful
 -- same-source real/rational transport, not just matching symbols.
+
+
+-- Original matrix API specialized to the common actual-group source.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  open GroupCovariance (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    divide public

@@ -43,7 +43,7 @@ module DASHI.Physics.YangMills.BalabanCMP122Equation171TOperationSemanticsExact 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat)
 
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
 record CMP122Equation171TOperationSemantics
@@ -80,6 +80,39 @@ sourceTOperationMassIsEquation171Integral :
     (equation171ExponentialDensity source cutoff slow)
 sourceTOperationMassIsEquation171Integral =
   equation171DefinesTOperationMass
+
+
+------------------------------------------------------------------------
+-- Functional evaluation on ONE fixed Eq.(1.71) density and constraint.
+-- Keep the inserted marks INSIDE the localized integration, before any
+-- spectator marginal.  The unit mass alone does not determine these
+-- evaluations.  These definitions do not assert that a candidate carrier
+-- is the literal published source.
+------------------------------------------------------------------------
+
+sourceTOperationMarkedMass :
+  ∀ {Fine SlowField : Set} →
+  CMP122Equation171TOperationSemantics Fine SlowField →
+  Nat → SlowField → (Fine → ℝ) → ℝ
+sourceTOperationMarkedMass source cutoff slow observable =
+  equation171ConstrainedIntegral source cutoff slow
+    (λ fine →
+      equation171ExponentialDensity source cutoff slow fine *ℝ
+      observable fine)
+
+sourceTOperationTwoMarkedMass :
+  ∀ {Fine SlowField : Set} →
+  CMP122Equation171TOperationSemantics Fine SlowField →
+  Nat → SlowField → (Fine → ℝ) → (Fine → ℝ) → ℝ
+sourceTOperationTwoMarkedMass source cutoff slow left right =
+  equation171ConstrainedIntegral source cutoff slow
+    (λ fine →
+      (equation171ExponentialDensity source cutoff slow fine *ℝ
+        left fine) *ℝ right fine)
+
+-- The same measure and all source-domain/FP factors must be identified
+-- for arbitrary admissible inserted functionals, not merely at one.
+-- The left-associated mixed product matches the original F19 source.
 
 cmp122Equation171TOperationSemanticsCompilerLevel : ProofLevel
 cmp122Equation171TOperationSemanticsCompilerLevel = machineChecked

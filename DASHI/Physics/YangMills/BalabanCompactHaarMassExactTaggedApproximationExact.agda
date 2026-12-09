@@ -21,7 +21,7 @@ open import Agda.Builtin.List using (List; []; _∷_)
 open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
-  (ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_;
+  (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_;
    ≤ℝ-refl; ≤ℝ-trans; +-mono-≤; absAddSubadditive;
    subAddCancelMiddle; *-distribˡ-+; *-comm; mulOneʳ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -126,6 +126,29 @@ cellTotalApproximationBound dataSet cell =
       (+-mono-≤
         (cellOscillationBound dataSet cell)
         (cellValueApproximationBound dataSet cell)))
+
+-- Reuse the existing weighted Gate4 tagged partition consumer.
+-- Its modulus bounds the total error relative to the executable sample,
+-- not merely the variation of the literal density inside the cell.
+asExecutableTaggedPartition :
+  ∀ {Cell} →
+  (dataSet : MassExactTaggedApproximation Cell) →
+  (∀ cell → 0ℝ ≤ℝ cellMass dataSet cell) →
+  0ℝ ≤ℝ combinedModulus dataSet →
+  Exact.MassExactTaggedPartition Cell
+asExecutableTaggedPartition dataSet massNN modulusNN = record
+  { Exact.MassExactTaggedPartition.cells = cells dataSet
+  ; Exact.MassExactTaggedPartition.sourceCellIntegral =
+      sourceCellIntegral dataSet
+  ; Exact.MassExactTaggedPartition.cellMass = cellMass dataSet
+  ; Exact.MassExactTaggedPartition.cellMassNonnegative = massNN
+  ; Exact.MassExactTaggedPartition.sampleValue = executableSample dataSet
+  ; Exact.MassExactTaggedPartition.modulus = combinedModulus dataSet
+  ; Exact.MassExactTaggedPartition.modulusNonnegative = modulusNN
+  ; Exact.MassExactTaggedPartition.cellOscillationBound =
+      cellTotalApproximationBound dataSet
+  ; Exact.MassExactTaggedPartition.massesSumOne = massesSumOne dataSet
+  }
 
 sumMassTimesCombinedModulus :
   ∀ {Cell}

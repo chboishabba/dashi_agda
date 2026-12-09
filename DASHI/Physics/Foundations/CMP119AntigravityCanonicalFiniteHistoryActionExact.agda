@@ -42,7 +42,7 @@ module _
       Density Background Fluctuation
   physicalHistorySectors = record
     { Sector.CMP119NormalizedSectorSource.terminalScale =
-        Sector.terminalScale sectors
+        History.terminalScale history
     ; Sector.CMP119NormalizedSectorSource.couplingAt =
         History.couplingAt history
     ; Sector.CMP119NormalizedSectorSource.densityAt =
@@ -69,6 +69,13 @@ module _
   physicalHistoryAction =
     Sector.canonicalRawState trajectory physicalHistorySectors
 
+  samePhysicalTerminal :
+    Raw.terminalScale physicalHistoryAction ≡ History.terminalScale history
+  samePhysicalTerminal = refl
+
+  -- This is a history rebinding constructor. Claiming identity with an
+  -- older literal sector family also requires its terminal and active
+  -- coupling data to agree with this history.
   samePhysicalCoupling : ∀ k →
     Raw.runningCoupling physicalHistoryAction k
     ≡ History.couplingAt history k

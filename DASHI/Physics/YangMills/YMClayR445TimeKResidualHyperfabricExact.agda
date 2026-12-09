@@ -39,6 +39,8 @@ open import Relation.Binary.PropositionalEquality using (trans; sym)
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.YMClayR445SelectedTimeReflectionForwardExact as Geo
 import DASHI.Core.MultiscaleMDL as MDL
+import DASHI.Core.CoarseFineRelativeFibreExact as Fabric
+import DASHI.Core.ConsumerRelativeReductionKernelExact as Reduction
 import DASHI.Physics.YangMills.YMClayR445OriginalAxialBondParityInjectiveExact as OriginalCodec
 import DASHI.Physics.YangMills.YMClayR445OriginalNativeParityPairWeldExact as OriginalNativeOrigin
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as OriginalBond
@@ -286,3 +288,53 @@ timeKScaleResidualRoundTrip tower codec t k sourceAtStage =
 -- k-aware phase/wave map and proven controlled/vanishing residual.
 -- The existing Balaban T5 E1 Gram and R278 continuum compilers are
 -- the physical endpoint; generic finite wave symbols alone are not.
+
+
+------------------------------------------------------------------------
+-- Use the NATIVE all-k codec as the complete physical-source chart, not a
+-- replacement state.  A source-supplied step/mark is preserved on every
+-- finite action history by the already existing consumer-reduction induction.
+-- No actual Wilson transfer is invented by this deterministic chart theorem.
+------------------------------------------------------------------------
+
+timeKNativeReopening :
+  (tower : MDL.MultiscaleCarrier)
+  (codec : MDL.ResidualCodec tower)
+  (k : Nat) →
+  Fabric.CoarseFineReopening (MDL.Carrier tower (suc k))
+timeKNativeReopening tower codec k =
+  Fabric.coarseFineReopening
+    (MDL.Carrier tower k)
+    (MDL.Residual codec k)
+    (MDL.project tower)
+    (MDL.residual codec)
+    (MDL.reconstruct codec)
+    (MDL.reconstruct-project-residual codec)
+
+timeKCompleteFibreDynamics :
+  {Action Observation : Set} →
+  (tower : MDL.MultiscaleCarrier)
+  (codec : MDL.ResidualCodec tower)
+  (k : Nat) →
+  (Action → MDL.Carrier tower (suc k) → MDL.Carrier tower (suc k)) →
+  (MDL.Carrier tower (suc k) → Observation) →
+  Reduction.ConsumerRelativeReduction
+    (MDL.Carrier tower (suc k)) Action Observation
+timeKCompleteFibreDynamics tower codec k =
+  Fabric.completeFibreDynamics (timeKNativeReopening tower codec k)
+
+-- The original literal C4 time shift is a concrete source instance; the
+-- old coarse-only obstruction remains intact.  The complete pair includes
+-- the original C2 parity branch, not a symbolic wave phase.
+originalTimeNativeReopening : Fabric.CoarseFineReopening C4
+originalTimeNativeReopening =
+  Fabric.coarseFineReopening C2 C2
+    OriginalCodec.coarse OriginalCodec.phase
+    OriginalCodec.coord
+    joinSplitNativeTime
+
+originalTimeCompleteDynamics :
+  Reduction.ConsumerRelativeReduction C4 C2 C4
+originalTimeCompleteDynamics =
+  Fabric.completeFibreDynamics originalTimeNativeReopening
+    (λ _ → shiftFineTimeByOne) (λ x → x)

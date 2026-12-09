@@ -3,7 +3,7 @@ module DASHI.Physics.Foundations.CMP119ClassicalCurvatureTenMetricVariationExact
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Integer.Base using (+_)
-open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; _+_; _-_; _*_; -_; _/_)
+open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; -_; _/_)
 import Data.Rational.Tactic.RingSolver as ℚRing
 
 import DASHI.Physics.Foundations.KernelGeometryEmergenceObligations as K
@@ -161,3 +161,92 @@ tenActionVariationIsCurvatureFormula family configuration K.component13 = refl
 tenActionVariationIsCurvatureFormula family configuration K.component22 = refl
 tenActionVariationIsCurvatureFormula family configuration K.component23 = refl
 tenActionVariationIsCurvatureFormula family configuration K.component33 = refl
+
+
+------------------------------------------------------------------------
+-- Actual finite rational SU(2) plaquette source.
+-- Four loops are all based at the SAME root, in the signed order
+-- (+,+), (+,-), (-,+), (-,-). The caller uses the original oriented
+-- bond decoder. Off-diagonal metric marks now use actual loop
+-- polarization, but the diagonal uses the original Wilson deficits,
+-- not the norm square of the averaged clover (which changes the action).
+------------------------------------------------------------------------
+
+record RootedPlanePlaquettes : Set where
+  constructor rooted-plane
+  field
+    pp pm mp mm : Curl.RationalQuaternion
+
+open RootedPlanePlaquettes public
+
+quarter : ℚ
+quarter = + 1 / 4
+
+signedCloverComponent : (Curl.RationalQuaternion → ℚ) →
+  RootedPlanePlaquettes → ℚ
+signedCloverComponent coordinate p =
+  quarter * (coordinate (pp p) - coordinate (pm p)
+    - coordinate (mp p) + coordinate (mm p))
+
+cloverVector : RootedPlanePlaquettes → Curl.RationalVector3
+cloverVector p =
+  Curl.vec3 (signedCloverComponent Curl.q1 p)
+    (signedCloverComponent Curl.q2 p) (signedCloverComponent Curl.q3 p)
+
+wilsonPlaneEnergy : RootedPlanePlaquettes → ℚ
+wilsonPlaneEnergy p =
+  quarter * ((1ℚ - Curl.q0 (pp p)) + (1ℚ - Curl.q0 (pm p))
+    + (1ℚ - Curl.q0 (mp p)) + (1ℚ - Curl.q0 (mm p)))
+
+data Plane : Set where
+  p01 p02 p03 p12 p13 p23 : Plane
+
+cloverCurvature : (Plane → RootedPlanePlaquettes) → CurvatureSix
+cloverCurvature planes = curvature-six
+  (cloverVector (planes p01)) (cloverVector (planes p02))
+  (cloverVector (planes p03)) (cloverVector (planes p12))
+  (cloverVector (planes p13)) (cloverVector (planes p23))
+
+originalPlaquetteEnergies :
+  (Plane → RootedPlanePlaquettes) → Diag.SixPlaquetteOrientationEnergies
+originalPlaquetteEnergies planes = record
+  { Diag.e01 = wilsonPlaneEnergy (planes p01)
+  ; Diag.e02 = wilsonPlaneEnergy (planes p02)
+  ; Diag.e03 = wilsonPlaneEnergy (planes p03)
+  ; Diag.e12 = wilsonPlaneEnergy (planes p12)
+  ; Diag.e13 = wilsonPlaneEnergy (planes p13)
+  ; Diag.e23 = wilsonPlaneEnergy (planes p23)
+  }
+
+-- Independent symmetric perturbation h_ab=h_ba=1. The factor
+-- two from metric symmetry cancels the half in the Gram entries.
+originalPlaquetteTenVariation :
+  ∀ {Configuration} →
+  (Configuration → Plane → RootedPlanePlaquettes) →
+  Ten.ClassicalWilsonTenMetricVariation Configuration
+originalPlaquetteTenVariation rooted = record
+  { Ten.diagonalEnergies = record
+      { Diag.orientationEnergies = λ u → originalPlaquetteEnergies (rooted u) }
+  ; Ten.mixed01 = λ u → mixedDS01 (cloverCurvature (rooted u))
+  ; Ten.mixed02 = λ u → mixedDS02 (cloverCurvature (rooted u))
+  ; Ten.mixed03 = λ u → mixedDS03 (cloverCurvature (rooted u))
+  ; Ten.mixed12 = λ u → mixedDS12 (cloverCurvature (rooted u))
+  ; Ten.mixed13 = λ u → mixedDS13 (cloverCurvature (rooted u))
+  ; Ten.mixed23 = λ u → mixedDS23 (cloverCurvature (rooted u))
+  }
+
+originalPlaquetteMetricTraceZero :
+  ∀ {Configuration} (rooted : Configuration → Plane → RootedPlanePlaquettes) u →
+  Ten.actionVariationAt (originalPlaquetteTenVariation rooted) K.component00 u
+  + Ten.actionVariationAt (originalPlaquetteTenVariation rooted) K.component11 u
+  + Ten.actionVariationAt (originalPlaquetteTenVariation rooted) K.component22 u
+  + Ten.actionVariationAt (originalPlaquetteTenVariation rooted) K.component33 u
+  ≡ 0ℚ
+originalPlaquetteMetricTraceZero rooted =
+  Ten.diagonalActionVariationTraceZero (originalPlaquetteTenVariation rooted)
+
+-- This is the finite rational source constructor, not the quantum
+-- trace Ward identity, a renormalized stress tensor, or a proof of
+-- continuum convergence. The original rooted loop decoder, actual
+-- representation-valued real scalar extension and physical marks
+-- are distinct source welds.

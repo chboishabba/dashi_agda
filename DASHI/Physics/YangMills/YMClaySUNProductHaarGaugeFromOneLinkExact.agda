@@ -26,6 +26,7 @@ open import Relation.Binary.PropositionalEquality using (trans)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 
 record OneLinkSUNBilateralHaar
     {Matrix Complex : Set} {N : Nat}
@@ -45,23 +46,51 @@ record OneLinkSUNBilateralHaar
 
 open OneLinkSUNBilateralHaar public
 
-module _
-    {Matrix Complex : Set} {N : Nat}
+-- The original Haar induction is independent of the matrix realization.
+-- Physical continuous Haar still requires its actual admitted integrand class.
+record OneLinkGroupBilateralHaar
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (source : Product.OneLinkProductHaar Carrier) : Set₁ where
+  field
+    groupLeftInvariant : ∀ left observable →
+      Product.integrateOne source
+        (λ U → observable (Core.multiply groupHere left U))
+      ≡ Product.integrateOne source observable
+    groupRightInvariant : ∀ right observable →
+      Product.integrateOne source
+        (λ U → observable (Core.multiply groupHere U right))
+      ≡ Product.integrateOne source observable
+
+open OneLinkGroupBilateralHaar public
+
+sunAsGroupBilateral :
+  ∀ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (source : Product.OneLinkProductHaar
-      (SUN.SUNMatrixElement theory))
-    (laws : OneLinkSUNBilateralHaar theory source)
+    (source : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory)) →
+    OneLinkSUNBilateralHaar theory source →
+    OneLinkGroupBilateralHaar (SUN.sunMatrixGroup theory) source
+sunAsGroupBilateral theory source laws = record
+  { groupLeftInvariant = oneLeftInvariant laws
+  ; groupRightInvariant = oneRightInvariant laws
+  }
+
+module GroupBilateral
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (source : Product.OneLinkProductHaar Carrier)
+    (laws : OneLinkGroupBilateralHaar groupHere source)
   where
 
   Link : Set
-  Link = SUN.SUNMatrixElement theory
+  Link = Carrier
 
   -- rightFactor is the native gamma(target)^(-1) parameter. We preserve
   -- the exact orientation as in the original Wilson gauge transformation.
   gaugeOneLink :
     Link → Link → Link → Link
   gaugeOneLink left right U =
-    SUN.sunMultiply theory left (SUN.sunMultiply theory U right)
+    Core.multiply groupHere left (Core.multiply groupHere U right)
 
   gaugeOneLinkHaarInvariant :
     ∀ left right observable →
@@ -70,9 +99,9 @@ module _
     ≡ Product.integrateOne source observable
   gaugeOneLinkHaarInvariant left right observable =
     trans
-      (oneRightInvariant laws right
-        (λ U → observable (SUN.sunMultiply theory left U)))
-      (oneLeftInvariant laws left observable)
+      (groupRightInvariant laws right
+        (λ U → observable (Core.multiply groupHere left U)))
+      (groupLeftInvariant laws left observable)
 
   gaugeBondVector :
     ∀ {n} → Vec Link n → Vec Link n →
@@ -100,3 +129,16 @@ module _
         (λ U →
           Product.productIntegral source
             (λ tail → observable (U ∷ tail))))
+
+
+-- Historical SU(N) API, sharing the exact group-parametric induction.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (source : Product.OneLinkProductHaar
+      (SUN.SUNMatrixElement theory))
+    (laws : OneLinkSUNBilateralHaar theory source)
+  where
+
+  open GroupBilateral (SUN.sunMatrixGroup theory) source
+    (sunAsGroupBilateral theory source laws) public

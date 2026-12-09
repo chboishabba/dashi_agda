@@ -246,3 +246,25 @@ exactComponentsGiveExactProduct left right leftCochain rightCochain
     (rightPrimitive , rightEquation) =
   (leftPrimitive , rightPrimitive) ,
   pairEquality leftEquation rightEquation
+
+
+------------------------------------------------------------------------
+-- P.30: zero residual after a contraction gives an exact primitive.
+-- Apply in the degree-shifted C^1 -> C^2 -> C^3 complex.
+-- The cubical axis-prefix construction producing the homotopy is in
+-- Docs/physics/YMClayTerminalCentralFluxResidual20261207.md and the
+-- executable finite cochain regression. No topology axiom added.
+------------------------------------------------------------------------
+
+zeroCohomologyGivesExact :
+  ∀ (complex : AdditiveOneCochainComplex) cochain →
+  OneCohomologous complex cochain (zero1 complex) →
+  Exact1 (underlying complex) cochain
+zeroCohomologyGivesExact complex cochain (primitive , equation) =
+  primitive ,
+  symmetry
+    (transitivity equation
+      (transitivity
+        (add1Commutative complex (zero1 complex)
+          (d0 (underlying complex) primitive))
+        (add1IdentityRight complex (d0 (underlying complex) primitive))))

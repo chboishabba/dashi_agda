@@ -18,7 +18,7 @@ open import Relation.Binary.PropositionalEquality using (cong; subst; sym; trans
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_;
    ≤ℝ-refl; ≤ℝ-trans; +-mono-≤; absZero; subSelf;
-   +-identityˡ; *-comm; *-distribʳ-+; mulOneʳ)
+   +-identityˡ; +-identityʳ; *-comm; *-distribʳ-+; mulOneʳ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
 import DASHI.Physics.YangMills.BalabanCompactHaarFiniteQuadratureErrorExact as Error

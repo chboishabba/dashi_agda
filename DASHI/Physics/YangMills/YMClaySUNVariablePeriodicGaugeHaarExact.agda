@@ -26,6 +26,8 @@ open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; tra
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicBondPointwiseExact as Pointwise
@@ -37,32 +39,33 @@ import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as E
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
 import DASHI.Physics.YangMills.YangMillsPhysicalFiniteMeasureCylinderAlgebraExact as Finite
 
-module _
-    {Matrix Complex : Set} {N linkCount : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupGaugeHaar
+    {Carrier : Set} {linkCount : Nat}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (n : Nat) (beta : ℝ)
-    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (oneLink : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
     (decode :
-      Vec (SUN.SUNMatrixElement theory) linkCount →
-      Variable.SUNPeriodicLinks theory n)
+      Vec Carrier linkCount →
+      Variable.GroupPeriodicLinks groupHere n)
     (divide : ℝ → ℝ → ℝ)
   where
 
   Link : Set
-  Link = SUN.SUNMatrixElement theory
+  Link = Carrier
 
   Gamma : Set
-  Gamma = Variable.SUNPeriodicGauge theory n
+  Gamma = Variable.GroupPeriodicGauge groupHere n
 
   selectedMeasure :
     Physical.PhysicalFiniteYMMeasure
-      (Variable.SUNPeriodicLinks theory n) ℝ
+      (Variable.GroupPeriodicLinks groupHere n) ℝ
   selectedMeasure =
-    VariableHaar.periodicProductFiniteMeasure
-      theory traceData exponential n beta oneLink decode divide
+    VariableHaar.GroupProduct.periodicProductFiniteMeasure
+      groupHere value classValue exponential n beta oneLink decode divide
 
   record OriginalPeriodicGaugeVectorNaturality : Set₁ where
     field
@@ -71,70 +74,70 @@ module _
       -- Original positive-bond function equals its vector representation
       -- bond by bond, NOT by unrestricted whole-function equality.
       gaugeDecodeAt : ∀ gamma vector bond →
-        Variable.periodicSUNGaugeTransform theory n
+        Variable.periodicGroupGaugeTransform groupHere n
           (decode vector) gamma bond
         ≡
         decode
-          (Bilateral.gaugeBondVector theory oneLink bilateral
+          (Bilateral.GroupBilateral.gaugeBondVector groupHere oneLink bilateral
             (leftFactors gamma) (rightFactors gamma) vector)
           bond
 
   open OriginalPeriodicGaugeVectorNaturality public
 
   record PeriodicPointwiseObservable
-      (observable : Variable.SUNPeriodicLinks theory n → ℝ) : Set where
+      (observable : Variable.GroupPeriodicLinks groupHere n → ℝ) : Set where
     field
       congruentAt : ∀ left right →
-        Pointwise.VariableBondPointwise theory n left right →
+        Pointwise.groupVariableBondPointwise groupHere n left right →
         observable left ≡ observable right
 
   open PeriodicPointwiseObservable public
 
   periodicProductGaugeHaarInvariant :
     (weld : OriginalPeriodicGaugeVectorNaturality)
-    (observable : Variable.SUNPeriodicLinks theory n → ℝ)
+    (observable : Variable.GroupPeriodicLinks groupHere n → ℝ)
     (extensional : PeriodicPointwiseObservable observable)
     (gamma : Gamma) →
     Physical.haarIntegral selectedMeasure
       (λ links →
-        observable (Variable.periodicSUNGaugeTransform
-          theory n links gamma))
+        observable (Variable.periodicGroupGaugeTransform
+          groupHere n links gamma))
     ≡ Physical.haarIntegral selectedMeasure observable
   periodicProductGaugeHaarInvariant weld observable extensional gamma =
     trans
       (Congruence.productIntegralCongruent oneLink _ _
         (λ vector →
           congruentAt extensional
-            (Variable.periodicSUNGaugeTransform theory n
+            (Variable.periodicGroupGaugeTransform groupHere n
               (decode vector) gamma)
             (decode
-              (Bilateral.gaugeBondVector theory oneLink bilateral
+              (Bilateral.GroupBilateral.gaugeBondVector groupHere oneLink bilateral
                 (leftFactors weld gamma) (rightFactors weld gamma)
                 vector))
             (gaugeDecodeAt weld gamma vector)))
-      (Bilateral.productHaarNativeGaugeInvariant
-        theory oneLink bilateral
+      (Bilateral.GroupBilateral.productHaarNativeGaugeInvariant
+        groupHere oneLink bilateral
         (leftFactors weld gamma) (rightFactors weld gamma)
         (λ vector → observable (decode vector)))
 
   periodicGibbsPointwise :
     PeriodicPointwiseObservable
-      (Variable.periodicSUNGibbsDensity
-        theory traceData exponential n beta)
+      (Variable.periodicGroupGibbsDensity
+        groupHere value classValue exponential n beta)
   periodicGibbsPointwise =
     record
       { congruentAt =
-          Pointwise.variableGibbsDensityPointwise
-            theory traceData exponential n beta
+          Pointwise.groupVariableGibbsDensityPointwise
+            groupHere value classValue exponential n beta
       }
 
   periodicWeightedPointwise :
-    (observable : Variable.SUNPeriodicLinks theory n → ℝ)
+    (observable : Variable.GroupPeriodicLinks groupHere n → ℝ)
     (extensional : PeriodicPointwiseObservable observable) →
     PeriodicPointwiseObservable
       (λ links →
-        Variable.periodicSUNGibbsDensity
-          theory traceData exponential n beta links
+        Variable.periodicGroupGibbsDensity
+          groupHere value classValue exponential n beta links
         *ℝ observable links)
   periodicWeightedPointwise observable extensional =
     record
@@ -149,13 +152,13 @@ module _
   -- EXISTING full native Wilson gauge theorem, then translates vectors.
   periodicGaugeNumeratorInvariant :
     (weld : OriginalPeriodicGaugeVectorNaturality)
-    (observable : Variable.SUNPeriodicLinks theory n → ℝ)
+    (observable : Variable.GroupPeriodicLinks groupHere n → ℝ)
     (extensional : PeriodicPointwiseObservable observable)
     (gamma : Gamma) →
     Finite.unnormalizedNumerator selectedMeasure
       (λ links →
-        observable (Variable.periodicSUNGaugeTransform
-          theory n links gamma))
+        observable (Variable.periodicGroupGaugeTransform
+          groupHere n links gamma))
     ≡ Finite.unnormalizedNumerator selectedMeasure observable
   periodicGaugeNumeratorInvariant weld observable extensional gamma =
     trans
@@ -164,32 +167,53 @@ module _
           cong
             (λ densityValue →
               densityValue *ℝ
-                observable (Variable.periodicSUNGaugeTransform
-                  theory n (decode vector) gamma))
+                observable (Variable.periodicGroupGaugeTransform
+                  groupHere n (decode vector) gamma))
             (sym
-              (Variable.periodicSUNGibbsDensityGaugeInvariant
-                theory traceData exponential n beta
+              (Variable.periodicGroupGibbsDensityGaugeInvariant
+                groupHere value classValue exponential n beta
                 (decode vector) gamma))))
       (periodicProductGaugeHaarInvariant weld
         (λ links →
-          Variable.periodicSUNGibbsDensity
-            theory traceData exponential n beta links
+          Variable.periodicGroupGibbsDensity
+            groupHere value classValue exponential n beta links
           *ℝ observable links)
         (periodicWeightedPointwise observable extensional)
         gamma)
 
   periodicGaugeNormalizedExpectationInvariant :
     (weld : OriginalPeriodicGaugeVectorNaturality)
-    (observable : Variable.SUNPeriodicLinks theory n → ℝ)
+    (observable : Variable.GroupPeriodicLinks groupHere n → ℝ)
     (extensional : PeriodicPointwiseObservable observable)
     (gamma : Gamma) →
     Physical.normalizedExpectation selectedMeasure
       (λ links →
-        observable (Variable.periodicSUNGaugeTransform
-          theory n links gamma))
+        observable (Variable.periodicGroupGaugeTransform
+          groupHere n links gamma))
     ≡ Physical.normalizedExpectation selectedMeasure observable
   periodicGaugeNormalizedExpectationInvariant weld observable extensional gamma =
     cong
       (λ numerator →
         divide numerator (Physical.partitionFunction selectedMeasure))
       (periodicGaugeNumeratorInvariant weld observable extensional gamma)
+
+
+-- Original SU(N) API via group-parametric source proof.
+module _
+    {Matrix Complex : Set} {N linkCount : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (n : Nat) (beta : ℝ)
+    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (decode :
+      Vec (SUN.SUNMatrixElement theory) linkCount →
+      Variable.SUNPeriodicLinks theory n)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  open GroupGaugeHaar (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential n beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    decode divide public

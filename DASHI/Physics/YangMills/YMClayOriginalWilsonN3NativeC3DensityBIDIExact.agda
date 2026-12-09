@@ -43,6 +43,9 @@ import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
+import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicProductHaarExact as Admitted
+import DASHI.Physics.YangMills.YMClayNativeClosedThreeEqualitiesCandidateExact as Closed
 
 ------------------------------------------------------------------------
 -- Actual flat original list to actual nested native 4^4 site-sum.
@@ -171,14 +174,12 @@ realSumActualOriginalSiteIsNative f =
 -- Same original SU(N) signed plaquette and entire original density.
 ------------------------------------------------------------------------
 
-module _
+module PureOriginalDensity
     {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
     (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
     (exponential : Exp.StrictPositiveRealExponential)
     (betaFine : ℝ)
-    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (divide : ℝ → ℝ → ℝ)
   where
 
   Link : Set
@@ -206,8 +207,8 @@ module _
 
   originalN3DensityIsNative :
     (values : OriginalVec) →
-    WilsonC3.actualOriginalFineWilsonDensity
-      theory traceData exponential betaFine oneLink divide values
+    Variable.periodicSUNGibbsDensity theory traceData exponential 3 betaFine
+      (Codec.decodeOriginalBonds Torus.four values)
     ≡ Gibbs.nativeSUNWilsonGibbsDensity
         theory traceData exponential betaFine
         (Codec.decodeOriginalBonds Torus.four values)
@@ -223,8 +224,11 @@ module _
   -- any function-extensionality principle for arbitrary link fields.
   originalActualGibbsC3FromNativeInverseTrace :
     Inverse.SUNRealTraceInverseOnNative theory traceData →
-    WilsonC3.ActualOriginalC3GibbsActionInvariant
-      theory traceData exponential betaFine oneLink divide
+    (∀ values →
+      Variable.periodicSUNGibbsDensity theory traceData exponential 3 betaFine
+        (Codec.decodeOriginalBonds Torus.four (C3.forwardVector values))
+      ≡ Variable.periodicSUNGibbsDensity theory traceData exponential 3 betaFine
+        (Codec.decodeOriginalBonds Torus.four values))
   originalActualGibbsC3FromNativeInverseTrace inverseLaw values =
     trans
       (originalN3DensityIsNative (C3.forwardVector values))
@@ -241,6 +245,46 @@ module _
             theory traceData inverseLaw exponential betaFine
             (Codec.decodeOriginalBonds Torus.four values))
           (sym (originalN3DensityIsNative values))))
+
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (betaFine : ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  Link : Set
+  Link = SUN.SUNMatrixElement theory
+
+  OriginalVec : Set
+  OriginalVec = Vec.Vec Link Single.Count
+
+  originalN3SixDeficitIsNative :
+    (links : Variable.SUNPeriodicLinks theory 3) →
+    Variable.periodicSUNSixDeficit theory traceData 3 links
+    ≡ Gibbs.nativeSUNSixWilsonDeficit theory traceData links
+  originalN3SixDeficitIsNative =
+    PureOriginalDensity.originalN3SixDeficitIsNative theory traceData exponential betaFine
+
+  originalN3DensityIsNative :
+    (values : OriginalVec) →
+    WilsonC3.actualOriginalFineWilsonDensity
+      theory traceData exponential betaFine oneLink divide values
+    ≡ Gibbs.nativeSUNWilsonGibbsDensity
+        theory traceData exponential betaFine
+        (Codec.decodeOriginalBonds Torus.four values)
+  originalN3DensityIsNative =
+    PureOriginalDensity.originalN3DensityIsNative theory traceData exponential betaFine
+
+  originalActualGibbsC3FromNativeInverseTrace :
+    Inverse.SUNRealTraceInverseOnNative theory traceData →
+    WilsonC3.ActualOriginalC3GibbsActionInvariant
+      theory traceData exponential betaFine oneLink divide
+  originalActualGibbsC3FromNativeInverseTrace =
+    PureOriginalDensity.originalActualGibbsC3FromNativeInverseTrace theory traceData exponential betaFine
 
   -- Original weighted-Haar theorem now needs the ORIGINAL inverse-trace
   -- donor + closed canonical permutation witness, rather than a separately
@@ -292,3 +336,48 @@ module _
 -- Agda proof, genuine SU(N) Borel Haar, complex OS RP/E1, T(t), D1/D2.
 -- Extra CMP119 E/R/B/V terms, if selected, need separate C3 covariance.
 ------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------
+-- The actual original C3 density proof has NO Haar parameters. Consume
+-- it on the original admitted source, not the legacy total-function
+-- integral. The only integration inputs are admitted finite Fubini and
+-- continuous/measurable integrand evidence in the existing Haar owner.
+------------------------------------------------------------------------
+module AdmittedOriginalC3
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (betaFine : ℝ)
+    (haar : Analytic.NormalizedHaarTheory (SUN.sunMatrixGroup theory))
+  where
+
+  private
+    module H = Haar.AdmittedHaarProduct haar
+    module W = Admitted.AdmittedGroupWilson
+      (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData)
+      (Trace.sunTraceClass traceData) exponential 3 betaFine haar
+
+  admittedOriginalC3FromAdjointTrace :
+    H.OneExtensional → H.OneSwap →
+    (denominator : H.ProductAdmitted W.linkCount W.weight) →
+    Inverse.SUNMatrixAdjointRealTraceLaw theory traceData →
+    (F : Vec.Vec (SUN.SUNMatrixElement theory) W.linkCount → ℝ) →
+    (pf : H.ProductAdmitted W.linkCount (W.vectorWeightedMark F)) →
+    (pr : H.ProductAdmitted W.linkCount
+      (W.vectorWeightedMark (λ v → F (C3.forwardVector v)))) →
+    (pp : H.ProductAdmitted W.linkCount
+      (λ v → W.vectorWeightedMark F (Haar.permuteLinks Sort.constructedNativeC3Program v))) →
+    H.PermutationAdmission Sort.constructedNativeC3Program (W.vectorWeightedMark F) pf
+      (λ v → W.vectorWeightedMark F (Haar.permuteLinks Sort.constructedNativeC3Program v)) pp →
+    W.vectorExpectation denominator (λ v → F (C3.forwardVector v)) pr
+    ≡ W.vectorExpectation denominator F pf
+  admittedOriginalC3FromAdjointTrace ext swap denominator law F pf pr pp perm =
+    W.admittedVectorExpectationReindex ext swap denominator
+      Sort.constructedNativeC3Program C3.forwardVector
+      (Sort.constructedNativeC3AllVectors Closed.originalC3CanonicalLabelsClosed)
+      (PureOriginalDensity.originalActualGibbsC3FromNativeInverseTrace
+        theory traceData exponential betaFine
+        (Inverse.matrixAdjointGivesSUNTraceInverse theory traceData law))
+      F pf pr pp perm

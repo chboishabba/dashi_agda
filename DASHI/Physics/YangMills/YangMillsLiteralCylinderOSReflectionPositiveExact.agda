@@ -270,13 +270,7 @@ asOSGramLimitData
           (expectationOperations observableAlgebra)
           measure family
   ; OS.OSGramLimitData.scalarLimit = record
-      { Limit.SequentialLimit.limit =
-          Seq.limit sequenceLimit
-      ; Limit.SequentialLimit.Converges =
-          RealLimit.Converges sequenceLimit
-      ; Limit.SequentialLimit.sequenceConvergesToLimit =
-          λ sequence → Agda.Builtin.Equality.refl
-      }
+      { Converges = RealLimit.Converges sequenceLimit }
   ; OS.OSGramLimitData.Nonnegative =
       λ scalar → 0ℝ ≤ℝ scalar
   ; OS.OSGramLimitData.gramQuadraticFormConverges =

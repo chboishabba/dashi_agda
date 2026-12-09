@@ -1,0 +1,171 @@
+{-# OPTIONS --safe #-}
+module DASHI.Physics.YangMills.BalabanHorizontalLikelihoodResponseExact where
+
+-- Finite rational identities used by the full compact conditional likelihood
+-- proof. No analytic or kernel acceptance receipt is inferred from the tests.
+open import Agda.Builtin.Equality using (_≡_)
+open import Data.Rational.Base using (ℚ; _+_; _-_; _*_; 0ℚ; 1ℚ)
+import Data.Rational.Tactic.RingSolver as Ring
+open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel; conditional)
+
+-- Subtracting a base conditional mean leaves the same response whenever
+-- both laws are normalized. Here massDifference is the total signed mass.
+centeredResponse :
+  ∀ old new mean massDifference →
+  (new - old) - mean * massDifference
+  ≡ new - (old + mean * massDifference)
+centeredResponse = Ring.solve-∀
+
+-- Pointwise two-state weighted Cauchy–Schwarz residual; arbitrary rational
+-- weights, with nonnegativity supplied separately by the probability law.
+weightedTwoStateResidual :
+  ∀ p q x y u v →
+  (p * x * x + q * y * y) * (p * u * u + q * v * v)
+    - (p * x * u + q * y * v) * (p * x * u + q * y * v)
+  ≡ p * q * (x * v - y * u) * (x * v - y * u)
+weightedTwoStateResidual = Ring.solve-∀
+
+-- Exact covariance drift from base-centered marks. Base means are zero;
+-- the shifted means need not vanish. The drift product must be retained.
+covarianceResponse :
+  ∀ baseCross crossDrift meanDriftF meanDriftG →
+  (baseCross + crossDrift - meanDriftF * meanDriftG) - baseCross
+  ≡ crossDrift - meanDriftF * meanDriftG
+covarianceResponse = Ring.solve-∀
+
+-- Conditional fourth central moment reconstructed from fourth cumulant
+-- and the three pair partitions (written separately for attribution).
+fourthCentralMoment :
+  ∀ fourth second →
+  fourth + second * second + second * second + second * second
+  ≡ fourth + (1ℚ + 1ℚ + 1ℚ) * second * second
+fourthCentralMoment = Ring.solve-∀
+
+horizontalLikelihoodResponseLevel : ProofLevel
+horizontalLikelihoodResponseLevel = conditional
+
+-- Annealed normalization: the two-state weighted connected numerator is
+-- exactly the signed product of differences, without a likelihood ratio.
+-- Weights and normalization are supplied by the original conditional law.
+annealedTwoStateConnected : ∀ p q f g x y →
+  (p + q) * (p * f * x + q * g * y)
+    - (p * f + q * g) * (p * x + q * y)
+  ≡ p * q * (f - g) * (x - y)
+annealedTwoStateConnected = Ring.solve-∀
+
+-- Three original copies: the connected C3 phase sum is the three pair
+-- differences after clearing denominators. No positivity or gap inference.
+threeCopyConnectedNumerator : ∀ f g h x y z →
+  (1ℚ + 1ℚ + 1ℚ) * (f * x + g * y + h * z)
+    - (f + g + h) * (x + y + z)
+  ≡ (f - g) * (x - y) + (f - h) * (x - z) + (g - h) * (y - z)
+threeCopyConnectedNumerator = Ring.solve-∀
+
+
+-- P.408 / P.97: normalized positive reference-fibre reweighting.
+-- Clear the positive normalizer before applying the event estimate.
+referenceTiltEventNumerator : ∀ p a b →
+  p * a - p * (p * a + (1ℚ - p) * b)
+  ≡ p * (1ℚ - p) * (a - b)
+referenceTiltEventNumerator = Ring.solve-∀
+
+-- Sharp TV bound after the conditional density is enclosed between x²
+-- and y²: the remaining scalar inequality is precisely a square.
+-- Order, square-root choice and division by positive masses are analytic.
+referenceTiltSharpSquare : ∀ x y m →
+  m * (y - x) * (y - x)
+    - (y * y - m) * (m - x * x)
+  ≡ (m - x * y) * (m - x * y)
+referenceTiltSharpSquare = Ring.solve-∀
+
+
+-- P.98 normalized retained tilt: subtracting the exact mean is the
+-- L2 projection. With second = E[R^2], mass = E[R], this is the
+-- variance plus squared mean drift decomposition of E[(R-1)^2].
+-- Positivity, integration and the actual Wilson all-set bound are analytic.
+normalizedTiltVarianceSplit : ∀ second mass →
+  (second - mass * mass) + (mass - 1ℚ) * (mass - 1ℚ)
+  ≡ second - (mass + mass) + 1ℚ
+normalizedTiltVarianceSplit = Ring.solve-∀
+
+-- Form the actual signed temporal difference before estimating the
+-- covariance response. The generated mean drifts must also be differenced.
+signedCovarianceResponse : ∀ cross0 cross1 meanF meanG0 meanG1 →
+  (cross0 - meanF * meanG0) - (cross1 - meanF * meanG1)
+  ≡ (cross0 - cross1) - meanF * (meanG0 - meanG1)
+signedCovarianceResponse = Ring.solve-∀
+
+
+-- P.98 cubic replica connected response. In the basis (1,zeta),
+-- multiplication by zeta takes (x,y) to (-y,x-y), by zeta^2
+-- to (y-x,-x). A whole connected component carrying one or two
+-- marks has a nontrivial phase. Its orbit cancels before norms.
+-- u,v are the coordinates of the product of remaining marks.
+cubicPhaseOrbitReal : ∀ x y u v →
+  (x * u - y * v)
+  + ((0ℚ - y) * u - (x - y) * v)
+  + ((y - x) * u - (0ℚ - x) * v)
+  ≡ 0ℚ
+cubicPhaseOrbitReal = Ring.solve-∀
+
+cubicPhaseOrbitImag : ∀ x y u v →
+  (x * v + y * u - y * v)
+  + ((0ℚ - y) * v + (x - y) * u - (x - y) * v)
+  + ((y - x) * v + (0ℚ - x) * u - (0ℚ - x) * v)
+  ≡ 0ℚ
+cubicPhaseOrbitImag = Ring.solve-∀
+
+
+-- P.98 separator trial: denominator-cleared pair monotonicity.
+-- For 0 <= v <= u and decreasing weights wu <= wv, the right side
+-- is nonpositive; ordering and positive probability integration are
+-- analytic, not claims supplied by this rational identity.
+trialSecondMomentPair : ∀ u v wu wv →
+  (u * u - v * v) * (wu - wv)
+  ≡ (u - v) * (u + v) * (wu - wv)
+trialSecondMomentPair = Ring.solve-∀
+
+-- Brillinger third cumulance: conditional raw moments a,b,c,p,q,r,s,
+-- with p=E[FD|S], q=E[FU|S], r=E[DU|S], s=E[FDU|S].
+-- Global means A,B,C. Integrating the right side gives the full
+-- five-term total cumulance; no conditional covariance term is erased.
+separatorThirdCumulance : ∀ a b c p q r s A B C →
+  s - A * r - B * q - C * p + A * B * c + A * C * b + B * C * a - A * B * C
+  ≡ (s - a * r - b * q - c * p + (1ℚ + 1ℚ) * a * b * c)
+    + (a - A) * (r - b * c)
+    + (b - B) * (q - a * c)
+    + (c - C) * (p - a * b)
+    + (a - A) * (b - B) * (c - C)
+separatorThirdCumulance = Ring.solve-∀
+
+-- Under conditional independence of complete block costs, the cross
+-- moment equals the product of their means. Exact variance addition.
+separatorIndependentVariance : ∀ a b aa bb →
+  aa + (1ℚ + 1ℚ) * a * b + bb - (a + b) * (a + b)
+  ≡ (aa - a * a) + (bb - b * b)
+separatorIndependentVariance = Ring.solve-∀
+
+
+-- Conditional third moment: keep all three conditional covariance
+-- terms and the full conditional cumulant before taking the exterior law.
+-- This is the scalar recombination, not a proof of Gibbs locality.
+conditionalThirdMomentRecombine :
+  ∀ a b c ab ac bc abc →
+  (abc - ab * c - ac * b - bc * a + (1ℚ + 1ℚ) * a * b * c)
+    + (ab - a * b) * c
+    + (ac - a * c) * b
+    + (bc - b * c) * a
+    + a * b * c
+  ≡ abc
+conditionalThirdMomentRecombine = Ring.solve-∀
+
+-- Positive no-defect event, with normalized conditional means a,b.
+-- Analytic positivity and the conditional probability disintegration
+-- belong to the actual original P.98 factor.
+noDefectConditionalMeanVariance :
+  ∀ z a b →
+  z * (a - (z * a + (1ℚ - z) * b)) * (a - (z * a + (1ℚ - z) * b))
+    + (1ℚ - z) * (b - (z * a + (1ℚ - z) * b))
+                 * (b - (z * a + (1ℚ - z) * b))
+  ≡ z * (1ℚ - z) * (a - b) * (a - b)
+noDefectConditionalMeanVariance = Ring.solve-∀

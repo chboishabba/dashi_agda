@@ -19,6 +19,7 @@ open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.YMClayNativeClosedThreeEqualitiesCandidateExact as Closed
 import DASHI.Physics.YangMills.YMClayNativeC3AdjacentSortProgramExact as Sort
 import DASHI.Physics.YangMills.YMClayNativeC3SingleVectorPermutationCertificateExact as Single
@@ -50,15 +51,15 @@ actualNativeC3FiniteProductHaarInvariant oneLink observable =
   Haar.productHaarPermutationInvariant
     oneLink Sort.constructedNativeC3Program observable
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+module GroupReindex
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
   where
 
   actualPairProgram : Haar.LinkPermutation Single.Count
   actualPairProgram =
-    PairSort.constructedOriginalPairSpectatorProgram
-      theory (Closed.originalPairSpectatorLengthClosed theory)
+    PairSort.GroupSort.constructedOriginalPairSpectatorProgram
+      groupHere (Closed.GroupClosed.originalPairSpectatorLengthClosed groupHere)
 
   -- This is the exact native 128 selected labels followed by the
   -- 896 ORIGINAL spectator labels, transported to arbitrary link values.
@@ -70,14 +71,14 @@ module _
     Vec.map
       (Codec.decodeOriginalBonds
         4 values)
-      (PairSort.originalPairSpectatorTargetVector
-        theory (Closed.originalPairSpectatorLengthClosed theory))
+      (PairSort.GroupSort.originalPairSpectatorTargetVector
+        groupHere (Closed.GroupClosed.originalPairSpectatorLengthClosed groupHere))
   actualPairSpectatorReindexEveryOriginalVector values =
     let
       read = Codec.decodeOriginalBonds
         4 values
-      target = PairSort.originalPairSpectatorTargetVector
-        theory (Closed.originalPairSpectatorLengthClosed theory)
+      target = PairSort.GroupSort.originalPairSpectatorTargetVector
+        groupHere (Closed.GroupClosed.originalPairSpectatorLengthClosed groupHere)
     in
     trans
       (cong (Haar.permuteLinks actualPairProgram)
@@ -86,7 +87,7 @@ module _
         (sym (Single.permuteLinksMap
           read actualPairProgram Single.canonicalLabelVector))
         (cong (Vec.map read)
-          (Closed.originalPairSpectatorCanonicalLabelsClosed theory)))
+          (Closed.GroupClosed.originalPairSpectatorCanonicalLabelsClosed groupHere)))
 
   -- Exact finite product-Haar invariance under the physical pair/spectator
   -- sort, using the ORIGINAL adjacent-swap program. This is an integration
@@ -101,3 +102,12 @@ module _
   actualPairSpectatorFiniteProductHaarInvariant oneLink observable =
     Haar.productHaarPermutationInvariant
       oneLink actualPairProgram observable
+
+
+-- Original geometry is identical for the historical matrix carrier.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+  where
+
+  open GroupReindex (SUN.sunMatrixGroup theory) public

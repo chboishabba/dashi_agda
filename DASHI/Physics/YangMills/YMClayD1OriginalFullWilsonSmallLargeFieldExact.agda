@@ -19,9 +19,9 @@ module DASHI.Physics.YangMills.YMClayD1OriginalFullWilsonSmallLargeFieldExact wh
 
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import DASHI.Foundations.RealAnalysisAxioms using
-  (ℝ; 0ℝ; 1ℝ; absℝ; _+ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_; ≤ℝ-trans;
-   +-mono-≤; *-distribʳ-+)
-open import Relation.Binary.PropositionalEquality using (sym; subst)
+  (ℝ; 0ℝ; 1ℝ; absℝ; _+ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_; ≤ℝ-refl; ≤ℝ-trans;
+   +-mono-≤; +-identityʳ; *-distribʳ-+; mulZeroˡ)
+open import Relation.Binary.PropositionalEquality using (refl; sym; subst; cong)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -30,6 +30,7 @@ import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bila
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.YMClayOriginalVariableWilsonCovarianceSourceExact as Wilson
 import DASHI.Physics.YangMills.BalabanCMP116DifferentiatedLocalizationSourceExact as CMP116
+import DASHI.Physics.YangMills.YMClayD1OriginalRealCMP116VariableCutoffExact as RealCMP116
 
 module _
     {Matrix Complex : Set} {N : Nat}
@@ -129,6 +130,83 @@ module _
 
   open OriginalSmallLargePhysicalSource public
 
+  realCMP116SelectionProvidesOriginalSmallLargeSource :
+    ∀ {PhysicalTest Scale Volume SourceDirection}
+      {source : CMP116.PublishedCMP116DifferentiatedLocalization
+        Scale Volume SourceDirection SourceDirection ℝ}
+      (selected : RealCMP116.OriginalRealCMP116PhysicalSelection
+        PhysicalTest Scale Volume SourceDirection SourceDirection source) →
+      OriginalSmallLargePhysicalSource
+        PhysicalTest Scale Volume SourceDirection SourceDirection source
+  realCMP116SelectionProvidesOriginalSmallLargeSource
+      {source = source} selected =
+    let
+      powMatches : ∀ q n → pow q n ≡ RealCMP116.realGeometricPower q n
+      powMatches q zero = refl
+      powMatches q (suc n) =
+        cong (λ x → q *ℝ x) (powMatches q n)
+    in
+    record
+      { physicalTest = RealCMP116.originalTest selected
+      ; gaugeInvariant = RealCMP116.originalGaugeInvariant selected
+      ; scaleAt = RealCMP116.scaleAt selected
+      ; volumeAt = RealCMP116.volumeAt selected
+      ; jOf = RealCMP116.direction selected
+      ; admissible = RealCMP116.pairAdmissible selected
+      ; cmp116OrderIsReal = RealCMP116.sourceOrderIsRealOrder selected
+      ; largeFieldError = λ _ _ _ → 0ℝ
+      ; originalFullCovarianceBelowSmallPlusLarge = λ n left right →
+          let
+            magnitude =
+              CMP116.differentiatedMagnitude source
+                (RealCMP116.scaleAt selected n)
+                (RealCMP116.volumeAt selected n)
+                (RealCMP116.direction selected left)
+                (RealCMP116.direction selected right)
+            magnitudeLe : magnitude ≤ℝ magnitude +ℝ 0ℝ
+            magnitudeLe =
+              subst (λ x → magnitude ≤ℝ x)
+                (sym (+-identityʳ magnitude))
+                (≤ℝ-refl {a = magnitude})
+          in
+          subst
+            (λ x → x ≤ℝ magnitude +ℝ 0ℝ)
+            (RealCMP116.sourceMagnitudeIsOriginalRealCovariance
+              selected n left right)
+            magnitudeLe
+      ; smallFieldUpper = RealCMP116.physicalUpper selected
+      ; largeFieldUpper = λ _ _ → 0ℝ
+      ; smallFieldEnvelopeCalibration =
+          RealCMP116.uniformSourceEnvelope selected
+      ; largeFieldErrorCalibration = λ _ _ _ → ≤ℝ-refl {a = 0ℝ}
+      ; cubeLength = RealCMP116.physicalCubeLength selected
+      ; cubeLengthPositive = RealCMP116.physicalCubeLengthPositive selected
+      ; physicalBlockDistance =
+          RealCMP116.physicalBlockDistance selected
+      ; commonQ = RealCMP116.commonContraction selected
+      ; commonQNonnegative =
+          RealCMP116.commonContractionNonnegative selected
+      ; commonQStrict =
+          RealCMP116.commonContractionStrict selected
+      ; smallAmplitude = RealCMP116.amplitude selected
+      ; largeAmplitude = 0ℝ
+      ; smallAmplitudeNonnegative =
+          RealCMP116.amplitudeNonnegative selected
+      ; largeAmplitudeNonnegative = ≤ℝ-refl {a = 0ℝ}
+      ; smallFieldGeometricRate = λ left right →
+          subst
+            (λ p → RealCMP116.physicalUpper selected left right
+              ≤ℝ RealCMP116.amplitude selected *ℝ p)
+            (sym (powMatches (RealCMP116.commonContraction selected)
+              (RealCMP116.physicalBlockDistance selected left right)))
+            (RealCMP116.upperHasUniformGeometricRate selected left right)
+      ; largeFieldGeometricRate = λ left right →
+          subst (λ x → 0ℝ ≤ℝ x)
+            (sym (mulZeroˡ (pow (RealCMP116.commonContraction selected)
+              (RealCMP116.physicalBlockDistance selected left right))))
+            (≤ℝ-refl {a = 0ℝ})
+      }
+
   originalFullRealCovarianceBelowSmallLargeEnvelopes :
     ∀ {Test Scale Volume Root J}
       {source : CMP116.PublishedCMP116DifferentiatedLocalization
@@ -206,3 +284,43 @@ module _
         (largeAmplitude physical)
         rate))
       combined
+
+  realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering :
+    ∀ {PhysicalTest Scale Volume SourceDirection}
+      {source : CMP116.PublishedCMP116DifferentiatedLocalization
+        Scale Volume SourceDirection SourceDirection ℝ}
+      (selected : RealCMP116.OriginalRealCMP116PhysicalSelection
+        PhysicalTest Scale Volume SourceDirection SourceDirection source) →
+    ∀ n left right →
+    absℝ
+      (Wilson.originalWilsonConnectedCovariance
+        theory traceData exponential beta oneLink bilateral divide
+        n (RealCMP116.originalTest selected n left)
+          (RealCMP116.originalTest selected n right))
+    ≤ℝ
+    RealCMP116.amplitude selected *ℝ
+      pow (RealCMP116.commonContraction selected)
+        (RealCMP116.physicalBlockDistance selected left right)
+  realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering
+      selected n left right =
+    let
+      physical =
+        realCMP116SelectionProvidesOriginalSmallLargeSource selected
+      rate =
+        pow (RealCMP116.commonContraction selected)
+          (RealCMP116.physicalBlockDistance selected left right)
+      bound =
+        originalFullWilsonUniformGeometricClustering
+          physical n left right
+    in
+    subst
+      (λ upper →
+        absℝ
+          (Wilson.originalWilsonConnectedCovariance
+            theory traceData exponential beta oneLink bilateral divide
+            n (RealCMP116.originalTest selected n left)
+              (RealCMP116.originalTest selected n right))
+        ≤ℝ upper)
+      (cong (λ a → a *ℝ rate)
+        (+-identityʳ (RealCMP116.amplitude selected)))
+      bound

@@ -49,13 +49,16 @@ joinedSplitOriginalExactly :
     (values : Vec.Vec A (Original.twice n + m)) →
   Original.appendVec
     (Original.flattenPairs
-      (Torus.first (splitOriginalPairsSpectators values)))
-    (Torus.second (splitOriginalPairsSpectators values))
+      (Torus.first
+        (splitOriginalPairsSpectators {A = A} {n = n} {m = m} values)))
+    (Torus.second
+      (splitOriginalPairsSpectators {A = A} {n = n} {m = m} values))
   ≡ values
-joinedSplitOriginalExactly {n = zero} values = refl
-joinedSplitOriginalExactly {n = suc n}
-    (first Vec.∷ second Vec.∷ rest)
-    rewrite joinedSplitOriginalExactly {n = n} rest = refl
+joinedSplitOriginalExactly {A = A} {n = zero} values = refl
+joinedSplitOriginalExactly {A = A} {n = suc n} {m = m}
+    (first Vec.∷ second Vec.∷ rest) =
+    cong (λ xs → first Vec.∷ second Vec.∷ xs)
+      (joinedSplitOriginalExactly {A = A} {n = n} {m = m} rest)
 
 -- This codec can be specialized to exactly 64 pairs and 896
 -- original spectators without assuming that the Wilson Gibbs

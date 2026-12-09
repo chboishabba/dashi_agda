@@ -32,37 +32,42 @@ module DASHI.Physics.YangMills.YMClaySUNWeightedDisjointPairFibreReparamExact wh
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
+open import Agda.Builtin.Sigma using (fst; snd)
 open import Data.Vec.Base using (Vec; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _*ℝ_; _<ℝ_; *-comm)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _*ℝ_; _+ℝ_; _-ℝ_; _≤ℝ_; _<ℝ_; *-comm; addSubCancel; subAddCancel; subSelf; mulNonnegative)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
+import DASHI.Physics.YangMills.YMClaySUNConcreteUnitaryTraceRangeExact as Concrete
 import DASHI.Physics.YangMills.CompactLieGroupDerived as Derived
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ordered
 import DASHI.Physics.YangMills.YMClaySUNMatrixProductHaarC3Exact as IntegralCongruence
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (source : Product.OneLinkProductHaar
-      (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory source)
+-- Arbitrary actual compact group, same full fine-weight and spectator
+-- disintegration, including arbitrary-length axial paths. No use of
+-- matrix coordinates in any of these algebraic proof bodies.
+module GroupFibre
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (source : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere source)
   where
 
   Link : Set
-  Link = SUN.SUNMatrixElement theory
+  Link = Carrier
 
   Pair : Set
   Pair = Torus.Product Link Link
 
   group : Core.Group Link
-  group = SUN.sunMatrixGroup theory
+  group = groupHere
 
   inverseOfProduct : ∀ x y →
     Core.inverse group (Core.multiply group x y)
@@ -101,10 +106,10 @@ module _
     }
 
   multiply : Link → Link → Link
-  multiply = SUN.sunMultiply theory
+  multiply = Core.multiply groupHere
 
   inverse : Link → Link
-  inverse = SUN.sunInverse theory
+  inverse = Core.inverse groupHere
 
   actualPairBlock : Pair → Link
   actualPairBlock pair =
@@ -202,7 +207,7 @@ module _
       (trans
         (Product.integrateCongruent source _ _
           (λ fibre →
-            sym (Bilateral.oneRightInvariant
+            sym (Bilateral.groupRightInvariant
               bilateral (inverse fibre)
               (λ first → integrand first fibre))))
         (sym (Product.integrateTwoSwap source
@@ -302,6 +307,88 @@ module _
         (λ head →
           oneLinkAcrossProductFubini {n = n}
             (λ first tail → integrand first (head ∷ tail))))
+
+  ----------------------------------------------------------------------
+  -- Extend the SAME F18/F19 change of variables from length two to
+  -- arbitrary positive axial path length (in particular CMP98 side 13).
+  -- This is exact for arbitrary coupled integrands, including fine marks
+  -- and the original spectators. It is not an equality of the straight
+  -- holonomy with the nonlinear printed average.
+  ----------------------------------------------------------------------
+
+  tailHolonomy : ∀ {n} → Vec Link n → Link
+  tailHolonomy [] = Core.identity group
+  tailHolonomy (x ∷ xs) = multiply x (tailHolonomy xs)
+
+  axialPathFromBlockAndTail : ∀ {n} → Link → Vec Link n → Vec Link (suc n)
+  axialPathFromBlockAndTail block tail =
+    multiply block (inverse (tailHolonomy tail)) ∷ tail
+
+  axialPathReopensBlock : ∀ {n} (block : Link) (tail : Vec Link n) →
+    tailHolonomy (axialPathFromBlockAndTail block tail) ≡ block
+  axialPathReopensBlock block tail =
+    selectedBlockAfterPairReparam block (tailHolonomy tail)
+
+  originalOnePathGeneralWeightedChange :
+    ∀ {n} (integrand : Vec Link (suc n) → ℝ) →
+    Product.productIntegral source integrand
+    ≡ Product.integrateOne source
+        (λ block → Product.productIntegral source
+          (λ tail → integrand (axialPathFromBlockAndTail block tail)))
+  originalOnePathGeneralWeightedChange {n} integrand =
+    trans
+      (oneLinkAcrossProductFubini {n = n}
+        (λ first tail → integrand (first ∷ tail)))
+      (trans
+        (IntegralCongruence.productIntegralCongruent source _ _
+          (λ tail →
+            sym (Bilateral.groupRightInvariant bilateral
+              (inverse (tailHolonomy tail))
+              (λ first → integrand (first ∷ tail)))))
+        (sym (oneLinkAcrossProductFubini {n = n}
+          (λ block tail → integrand (axialPathFromBlockAndTail block tail)))))
+
+  fineAxialPathsIntegral :
+    ∀ {n count} → (Vec (Vec Link (suc n)) count → ℝ) → ℝ
+  fineAxialPathsIntegral {count = zero} integrand = integrand []
+  fineAxialPathsIntegral {count = suc count} integrand =
+    Product.productIntegral source
+      (λ path → fineAxialPathsIntegral {count = count}
+        (λ remaining → integrand (path ∷ remaining)))
+
+  reopenedAxialPathsIntegral :
+    ∀ {n count} → (Vec (Vec Link (suc n)) count → ℝ) → ℝ
+  reopenedAxialPathsIntegral {count = zero} integrand = integrand []
+  reopenedAxialPathsIntegral {count = suc count} integrand =
+    Product.integrateOne source
+      (λ block → Product.productIntegral source
+        (λ tail → reopenedAxialPathsIntegral {count = count}
+          (λ remaining →
+            integrand (axialPathFromBlockAndTail block tail ∷ remaining))))
+
+  originalAllAxialPathsWeightedChange :
+    ∀ {n count} (integrand : Vec (Vec Link (suc n)) count → ℝ) →
+    fineAxialPathsIntegral integrand ≡ reopenedAxialPathsIntegral integrand
+  originalAllAxialPathsWeightedChange {count = zero} integrand = refl
+  originalAllAxialPathsWeightedChange {count = suc count} integrand =
+    trans
+      (IntegralCongruence.productIntegralCongruent source _ _
+        (λ path → originalAllAxialPathsWeightedChange {count = count}
+          (λ remaining → integrand (path ∷ remaining))))
+      (originalOnePathGeneralWeightedChange
+        (λ path → reopenedAxialPathsIntegral {count = count}
+          (λ remaining → integrand (path ∷ remaining))))
+
+  originalAllAxialPathsWithSpectators :
+    ∀ {n count spectators}
+      (integrand : Vec (Vec Link (suc n)) count → Vec Link spectators → ℝ) →
+    fineAxialPathsIntegral
+      (λ paths → Product.productIntegral source (integrand paths))
+    ≡ reopenedAxialPathsIntegral
+      (λ paths → Product.productIntegral source (integrand paths))
+  originalAllAxialPathsWithSpectators integrand =
+    originalAllAxialPathsWeightedChange
+      (λ paths → Product.productIntegral source (integrand paths))
 
   -- The true fibre V_j at each coarse group value W_j is integrated
   -- conditionally at fixed W_j; ALL other fibre variables are retained.
@@ -590,3 +677,478 @@ module _
           Product.productIntegral source
             (λ spectators → fineWeight pairs spectators))
         observable
+
+
+-- Preserve the original SU(N) API as a specialization.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (source : Product.OneLinkProductHaar
+      (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory source)
+  where
+
+  open GroupFibre (SUN.sunMatrixGroup theory) source
+    (Bilateral.sunAsGroupBilateral theory source bilateral) public
+
+
+------------------------------------------------------------------------
+-- Domain-correct version of the original F18/F19 weighted axial change.
+-- Every intermediate integrand is admitted to the SAME normalized Haar.
+-- Continuous functions on finite compact products supply these witnesses.
+-- No total positive functional or total limit enters this construction.
+------------------------------------------------------------------------
+module AdmittedFibre
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (haar : Analytic.NormalizedHaarTheory groupHere)
+  where
+
+  private
+    module H = Product.AdmittedHaarProduct haar
+
+  tailHolonomy : ∀ {n} → Vec Carrier n → Carrier
+  tailHolonomy [] = Core.identity groupHere
+  tailHolonomy (x ∷ xs) = Core.multiply groupHere x (tailHolonomy xs)
+
+  reopen : ∀ {n} → Vec Carrier (suc n) → Vec Carrier (suc n)
+  reopen (w ∷ tail) =
+    Core.multiply groupHere w (Core.inverse groupHere (tailHolonomy tail)) ∷ tail
+
+  reopenedBlock : ∀ {n} (w : Carrier) (tail : Vec Carrier n) →
+    tailHolonomy (reopen (w ∷ tail)) ≡ w
+  reopenedBlock w tail =
+    trans (Core.multiplyAssociative groupHere w
+      (Core.inverse groupHere (tailHolonomy tail)) (tailHolonomy tail))
+      (trans (cong (Core.multiply groupHere w)
+        (Core.inverseLeft groupHere (tailHolonomy tail)))
+        (Core.identityRight groupHere w))
+
+  admittedAxialChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ n (f rotated translated g : Vec Carrier (suc n) → ℝ)
+      (pf : H.ProductAdmitted (suc n) f)
+      (pr : H.ProductAdmitted (suc n) rotated)
+      (pt : H.ProductAdmitted (suc n) translated)
+      (pg : H.ProductAdmitted (suc n) g) →
+    H.PermutationAdmission (H.moveLastFirst n) f pf rotated pr →
+    (∀ v → translated v ≡ rotated
+      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (tailHolonomy tail)) v)) →
+    H.PermutationAdmission (H.moveFirstLast n) translated pt g pg →
+    H.admittedIntegral (suc n) g pg ≡ H.admittedIntegral (suc n) f pf
+  admittedAxialChange ext swap bilateral n f rotated translated g pf pr pt pg
+      first middle last =
+    trans (H.admittedPermutationInvariant ext swap last)
+      (trans (H.admittedFinalRightInvariant ext bilateral n
+        (λ tail → Core.inverse groupHere (tailHolonomy tail))
+        rotated translated pr pt middle)
+        (H.admittedPermutationInvariant ext swap first))
+
+  admittedAxialChangeIsOriginal :
+    ∀ n (f rotated translated g : Vec Carrier (suc n) → ℝ)
+      (pf : H.ProductAdmitted (suc n) f)
+      (pr : H.ProductAdmitted (suc n) rotated)
+      (pt : H.ProductAdmitted (suc n) translated)
+      (pg : H.ProductAdmitted (suc n) g) →
+    H.PermutationAdmission (H.moveLastFirst n) f pf rotated pr →
+    (∀ v → translated v ≡ rotated
+      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (tailHolonomy tail)) v)) →
+    H.PermutationAdmission (H.moveFirstLast n) translated pt g pg →
+    ∀ v → g v ≡ f (reopen v)
+  admittedAxialChangeIsOriginal n f rotated translated g pf pr pt pg
+      first middle last (w ∷ tail) =
+    let r = λ t → Core.inverse groupHere (tailHolonomy t)
+        moved = H.snoc tail w
+        shifted = H.snoc tail (Core.multiply groupHere w (r tail))
+    in trans (H.admittedPermutationPointwise last (w ∷ tail))
+      (trans (cong translated (H.moveFirstLastSnoc n w tail))
+        (trans (middle moved)
+          (trans (cong rotated (H.finalRightTranslateSnoc n r tail w))
+            (trans (H.admittedPermutationPointwise first shifted)
+              (cong f (H.moveLastFirstSnoc n tail
+                (Core.multiply groupHere w (r tail))))))))
+
+  -- Literal disjoint-pair reparametrization with an arbitrary interacting
+  -- suffix (including the entire 896 spectators). For fixed v, translation
+  -- of u changes only the first coordinate; the full suffix integral
+  -- stays inside the function being translated.
+  reopenHeadPair : ∀ {n} → Vec Carrier (suc (suc n)) → Vec Carrier (suc (suc n))
+  reopenHeadPair (w ∷ v ∷ xs) =
+    Core.multiply groupHere w (Core.inverse groupHere v) ∷ v ∷ xs
+
+  admittedHeadPairChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ n (f g rotated shifted : Vec Carrier (suc (suc n)) → ℝ)
+      (pf : H.ProductAdmitted (suc (suc n)) f)
+      (pg : H.ProductAdmitted (suc (suc n)) g)
+      (pr : H.ProductAdmitted (suc (suc n)) rotated)
+      (ps : H.ProductAdmitted (suc (suc n)) shifted) →
+    (∀ u v xs → rotated (v ∷ u ∷ xs) ≡ f (u ∷ v ∷ xs)) →
+    (∀ w v xs → shifted (v ∷ w ∷ xs) ≡
+      rotated (v ∷ Core.multiply groupHere w (Core.inverse groupHere v) ∷ xs)) →
+    (∀ w v xs → g (w ∷ v ∷ xs) ≡ shifted (v ∷ w ∷ xs)) →
+    H.admittedIntegral (suc (suc n)) g pg ≡
+      H.admittedIntegral (suc (suc n)) f pf
+  admittedHeadPairChange ext swap bilateral n f g rotated shifted
+      pf pg pr ps first middle last =
+    trans (H.admittedSwapHead ext swap n g shifted pg ps last)
+      (trans
+        (ext _ _ (snd ps) (snd pr) (λ v →
+          H.admittedGaugeVectorInvariant bilateral (suc n)
+            (Core.identity groupHere ∷ identityVector n)
+            (Core.inverse groupHere v ∷ identityVector n)
+            (λ xs → rotated (v ∷ xs)) (λ xs → shifted (v ∷ xs))
+            (fst pr v) (fst ps v)
+            (λ { (w ∷ xs) → trans (middle w v xs)
+              (cong (λ ys → rotated (v ∷ ys))
+                (sym (cong₂ _∷_
+                  (cong (λ u → Core.multiply groupHere u (Core.inverse groupHere v))
+                    (Core.identityLeft groupHere w))
+                  (identityVectorActs n xs))))) })))
+        (H.admittedSwapHead ext swap n rotated f pr pf
+          (λ v u xs → first u v xs)))
+    where
+      identityVector : (k : Nat) → Vec Carrier k
+      identityVector zero = []
+      identityVector (suc k) = Core.identity groupHere ∷ identityVector k
+
+      identityVectorActs : ∀ k (xs : Vec Carrier k) →
+        H.translateVector (identityVector k) (identityVector k) xs ≡ xs
+      identityVectorActs zero [] = refl
+      identityVectorActs (suc k) (x ∷ xs) =
+        cong₂ _∷_
+          (trans (cong (λ y → Core.multiply groupHere y (Core.identity groupHere))
+            (Core.identityLeft groupHere x)) (Core.identityRight groupHere x))
+          (identityVectorActs k xs)
+
+
+  pairSpectatorCount : Nat → Nat → Nat
+  pairSpectatorCount zero spectators = spectators
+  pairSpectatorCount (suc count) spectators = suc (suc (pairSpectatorCount count spectators))
+
+  reopenAllPairs :
+    ∀ count spectators → Vec Carrier (pairSpectatorCount count spectators) →
+    Vec Carrier (pairSpectatorCount count spectators)
+  reopenAllPairs zero spectators xs = xs
+  reopenAllPairs (suc count) spectators (w ∷ v ∷ xs) =
+    Core.multiply groupHere w (Core.inverse groupHere v) ∷ v ∷
+      reopenAllPairs count spectators xs
+
+  -- Witnesses of the finite change of variables, NOT an integral-equality
+  -- premise. At a pair step the intermediate functions are the actual
+  -- continuous pullbacks under two swaps and right translation.
+  data PairAdmission (spectators : Nat) :
+    ∀ count (f : Vec Carrier (pairSpectatorCount count spectators) → ℝ)
+      (pf : H.ProductAdmitted (pairSpectatorCount count spectators) f)
+      (g : Vec Carrier (pairSpectatorCount count spectators) → ℝ)
+      (pg : H.ProductAdmitted (pairSpectatorCount count spectators) g) → Set where
+    noPairs : ∀ {f g pf pg} → (∀ xs → g xs ≡ f xs) →
+      PairAdmission spectators zero f pf g pg
+    oneMorePair :
+      ∀ {count} {f g h rotated shifted :
+        Vec Carrier (pairSpectatorCount (suc count) spectators) → ℝ}
+      {pf : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) f}
+      {pg : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) g}
+      {ph : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) h}
+      {pr : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) rotated}
+      {ps : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) shifted} →
+      (∀ u v xs → rotated (v ∷ u ∷ xs) ≡ f (u ∷ v ∷ xs)) →
+      (∀ w v xs → shifted (v ∷ w ∷ xs) ≡
+        rotated (v ∷ Core.multiply groupHere w (Core.inverse groupHere v) ∷ xs)) →
+      (∀ w v xs → h (w ∷ v ∷ xs) ≡ shifted (v ∷ w ∷ xs)) →
+      (∀ w v → PairAdmission spectators count
+        (λ xs → h (w ∷ v ∷ xs)) (fst (fst ph w) v)
+        (λ xs → g (w ∷ v ∷ xs)) (fst (fst pg w) v)) →
+      PairAdmission spectators (suc count) f pf g pg
+
+  allPairsPointwise :
+    ∀ {spectators count f pf g pg} →
+    PairAdmission spectators count f pf g pg →
+    ∀ xs → g xs ≡ f (reopenAllPairs count spectators xs)
+  allPairsPointwise (noPairs eq) xs = eq xs
+  allPairsPointwise (oneMorePair first middle last rest) (w ∷ v ∷ xs) =
+    trans (allPairsPointwise (rest w v) xs)
+      (trans (last w v _)
+        (trans (middle w v _) (first (Core.multiply groupHere w (Core.inverse groupHere v)) v _)))
+
+  admittedAllPairsChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ {spectators count f pf g pg} →
+    PairAdmission spectators count f pf g pg →
+    H.admittedIntegral (pairSpectatorCount count spectators) g pg ≡
+      H.admittedIntegral (pairSpectatorCount count spectators) f pf
+  admittedAllPairsChange ext swap bilateral (noPairs eq) =
+    H.admittedCongruent ext _ _ _ _ _ eq
+  admittedAllPairsChange ext swap bilateral
+      (oneMorePair {count = count} {f = f} {g = g} {h = h}
+        {rotated = rotated} {shifted = shifted} {pf = pf} {pg = pg}
+        {ph = ph} {pr = pr} {ps = ps} first middle last rest) =
+    trans
+      (ext _ _ (snd pg) (snd ph) (λ w →
+        ext _ _ (snd (fst pg w)) (snd (fst ph w)) (λ v →
+          admittedAllPairsChange ext swap bilateral (rest w v))))
+      (admittedHeadPairChange ext swap bilateral _ f h rotated shifted
+        pf ph pr ps first middle last)
+
+  -- Concrete F19 arity: 64 original ordered products, 64 fibre links,
+  -- 896 ORIGINAL spectators. The tail coordinates are not averaged away.
+  admitted64Pair896SpectatorChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ {f pf g pg} → PairAdmission 896 64 f pf g pg →
+    H.admittedIntegral 1024 g pg ≡ H.admittedIntegral 1024 f pf
+  admitted64Pair896SpectatorChange = admittedAllPairsChange
+
+
+  -- Coarse-first order expressed on the original flattened pair vector.
+  -- A prefix move is the same adjacent-swap induction as moveFirstLast,
+  -- but retains an untouched suffix, including all spectators.
+  moveHeadAcross : ∀ prefix suffix → Product.LinkPermutation (suc (prefix + suffix))
+  moveHeadAcross zero suffix = Product.identity
+  moveHeadAcross (suc prefix) suffix =
+    Product.compose (Product.fixHead (moveHeadAcross prefix suffix)) Product.swapHead
+
+  prefixMove :
+    ∀ {prefix suffix} (before : Vec Carrier prefix) (x : Carrier)
+      (after : Vec Carrier suffix) → Vec Carrier (suc (prefix + suffix))
+  prefixMove [] x after = x ∷ after
+  prefixMove (y ∷ ys) x after = y ∷ prefixMove ys x after
+
+  appendVector : ∀ {m n} → Vec Carrier m → Vec Carrier n → Vec Carrier (m + n)
+  appendVector [] ys = ys
+  appendVector (x ∷ xs) ys = x ∷ appendVector xs ys
+
+  moveHeadAcrossCorrect :
+    ∀ {prefix suffix} (before : Vec Carrier prefix) x (after : Vec Carrier suffix) →
+    Product.permuteLinks (moveHeadAcross prefix suffix)
+      (x ∷ appendVector before after) ≡ prefixMove before x after
+  moveHeadAcrossCorrect [] x after = refl
+  moveHeadAcrossCorrect (y ∷ ys) x after =
+    cong (y ∷_) (moveHeadAcrossCorrect ys x after)
+
+  -- Adjacent transposition at a specified prefix; suffix untouched.
+  swapAt : ∀ i rest → Product.LinkPermutation (i + suc (suc rest))
+  swapAt zero rest = Product.swapHead
+  swapAt (suc i) rest = Product.fixHead (swapAt i rest)
+
+
+  boundedSwapAt : ∀ size index → Product.LinkPermutation size
+  boundedSwapAt zero index = Product.identity
+  boundedSwapAt (suc zero) index = Product.identity
+  boundedSwapAt (suc (suc rest)) zero = Product.swapHead
+  boundedSwapAt (suc (suc rest)) (suc index) =
+    Product.fixHead (boundedSwapAt (suc rest) index)
+
+  bubbleLeft : ∀ size position steps → Product.LinkPermutation size
+  bubbleLeft size zero steps = Product.identity
+  bubbleLeft size (suc position) zero = Product.identity
+  bubbleLeft size (suc position) (suc steps) =
+    Product.compose (bubbleLeft size position steps) (boundedSwapAt size position)
+
+  -- Process the next coarse coordinate at slot 2i, moving it left i
+  -- times; all earlier coarse slots and all spectators remain fixed.
+  coarseFirstLoop : ∀ size remaining next → Product.LinkPermutation size
+  coarseFirstLoop size zero next = Product.identity
+  coarseFirstLoop size (suc remaining) next =
+    Product.compose (coarseFirstLoop size remaining (suc next))
+      (bubbleLeft size (next + next) next)
+
+  coarseFirst64 : Product.LinkPermutation 1024
+  coarseFirst64 = coarseFirstLoop 1024 63 1
+
+  -- Witnessed iterated marginal, using exactly the original admitted
+  -- product integral and its slices. Admission of the resulting
+  -- marginal is explicit, e.g. by compact continuous parameterization.
+  prefixMarginal :
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ) →
+    H.ProductAdmitted (prefix + suffix) f → Vec Carrier prefix → ℝ
+  prefixMarginal zero suffix f pf [] = H.admittedIntegral suffix f pf
+  prefixMarginal (suc prefix) suffix f pf (x ∷ xs) =
+    prefixMarginal prefix suffix (λ v → f (x ∷ v)) (fst pf x) xs
+
+  admittedPrefixMarginalIntegral :
+    H.OneExtensional →
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ)
+      (pf : H.ProductAdmitted (prefix + suffix) f)
+      (marginal : Vec Carrier prefix → ℝ)
+      (pm : H.ProductAdmitted prefix marginal) →
+    (∀ prefixValues → marginal prefixValues ≡ prefixMarginal prefix suffix f pf prefixValues) →
+    H.admittedIntegral prefix marginal pm ≡ H.admittedIntegral (prefix + suffix) f pf
+  admittedPrefixMarginalIntegral ext zero suffix f pf marginal pm eq = eq []
+  admittedPrefixMarginalIntegral ext (suc prefix) suffix f pf marginal pm eq =
+    ext _ _ (snd pm) (snd pf) (λ x →
+      admittedPrefixMarginalIntegral ext prefix suffix
+        (λ v → f (x ∷ v)) (fst pf x)
+        (λ xs → marginal (x ∷ xs)) (fst pm x) (λ xs → eq (x ∷ xs)))
+
+
+  sliceAdmission :
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ)
+      (pf : H.ProductAdmitted (prefix + suffix) f)
+      (xs : Vec Carrier prefix) →
+    H.ProductAdmitted suffix (λ ys → f (appendVector xs ys))
+  sliceAdmission zero suffix f pf [] = pf
+  sliceAdmission (suc prefix) suffix f pf (x ∷ xs) =
+    sliceAdmission prefix suffix (λ v → f (x ∷ v)) (fst pf x) xs
+
+  prefixMarginalIsSlice :
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ)
+      (pf : H.ProductAdmitted (prefix + suffix) f) xs →
+    prefixMarginal prefix suffix f pf xs ≡
+      H.admittedIntegral suffix (λ ys → f (appendVector xs ys))
+        (sliceAdmission prefix suffix f pf xs)
+  prefixMarginalIsSlice zero suffix f pf [] = refl
+  prefixMarginalIsSlice (suc prefix) suffix f pf (x ∷ xs) =
+    prefixMarginalIsSlice prefix suffix (λ v → f (x ∷ v)) (fst pf x) xs
+
+  -- Separation ONLY after the actual boundary/half factorization.
+  -- This is the elementary admitted Fubini square used in site RP;
+  -- it is not an assumption of independence for a full interacting law.
+  admittedSeparatedProduct :
+    H.OneExtensional → H.OneScale →
+    ∀ prefix suffix (left : Vec Carrier prefix → ℝ)
+      (right : Vec Carrier suffix → ℝ)
+      (joined : Vec Carrier (prefix + suffix) → ℝ)
+      (pl : H.ProductAdmitted prefix left)
+      (pr : H.ProductAdmitted suffix right)
+      (pj : H.ProductAdmitted (prefix + suffix) joined)
+      (outer : H.ProductAdmitted prefix (λ xs → left xs *ℝ H.admittedIntegral suffix right pr)) →
+    (∀ xs ys → joined (appendVector xs ys) ≡ left xs *ℝ right ys) →
+    H.admittedIntegral (prefix + suffix) joined pj ≡
+      H.admittedIntegral prefix left pl *ℝ H.admittedIntegral suffix right pr
+  admittedSeparatedProduct ext scale prefix suffix left right joined pl pr pj outer eq =
+    trans
+      (sym (admittedPrefixMarginalIntegral ext prefix suffix joined pj
+        (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) outer
+        (λ xs → sym (trans (prefixMarginalIsSlice prefix suffix joined pj xs)
+          (H.admittedScale scale suffix (left xs) right
+            (λ ys → joined (appendVector xs ys)) pr
+            (sliceAdmission prefix suffix joined pj xs) (eq xs))))))
+      commuteProduct
+    where
+      commuteProduct :
+        H.admittedIntegral prefix (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) outer
+        ≡ H.admittedIntegral prefix left pl *ℝ H.admittedIntegral suffix right pr
+      commuteProduct =
+        trans
+          (H.admittedScale scale prefix (H.admittedIntegral suffix right pr) left
+            (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) pl outer
+            (λ xs → *-comm (left xs) (H.admittedIntegral suffix right pr)))
+          (*-comm (H.admittedIntegral suffix right pr) (H.admittedIntegral prefix left pl))
+
+
+  takePrefix : ∀ prefix {suffix} → Vec Carrier (prefix + suffix) → Vec Carrier prefix
+  takePrefix zero v = []
+  takePrefix (suc prefix) (x ∷ xs) = x ∷ takePrefix prefix xs
+
+  dropPrefix : ∀ prefix {suffix} → Vec Carrier (prefix + suffix) → Vec Carrier suffix
+  dropPrefix zero v = v
+  dropPrefix (suc prefix) (x ∷ xs) = dropPrefix prefix xs
+
+  takeAppend : ∀ {prefix suffix} (xs : Vec Carrier prefix) (ys : Vec Carrier suffix) →
+    takePrefix prefix (appendVector xs ys) ≡ xs
+  takeAppend [] ys = refl
+  takeAppend (x ∷ xs) ys = cong (x ∷_) (takeAppend xs ys)
+
+  dropAppend : ∀ {prefix suffix} (xs : Vec Carrier prefix) (ys : Vec Carrier suffix) →
+    dropPrefix prefix (appendVector xs ys) ≡ ys
+  dropAppend [] ys = refl
+  dropAppend (x ∷ xs) ys = dropAppend xs ys
+
+  halfProduct : ∀ m → (Vec Carrier m → ℝ) → (Vec Carrier m → ℝ) →
+    Vec Carrier (m + m) → ℝ
+  halfProduct m p q v = p (takePrefix m v) *ℝ q (dropPrefix m v)
+
+  halfProductIntegral :
+    H.OneExtensional → H.OneScale →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (joined : H.ProductAdmitted (m + m) (halfProduct m p q))
+      (outer : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m q pq)) →
+    H.admittedIntegral (m + m) (halfProduct m p q) joined ≡
+      H.admittedIntegral m p pp *ℝ H.admittedIntegral m q pq
+  halfProductIntegral ext scale m p q pp pq joined outer =
+    admittedSeparatedProduct ext scale m m p q (halfProduct m p q)
+      pp pq joined outer (λ x y →
+        cong₂ _*ℝ_ (cong p (takeAppend x y)) (cong q (dropAppend x y)))
+
+  -- Real and imaginary components of the literal conjugated product
+  -- of the weighted half-amplitudes p+i q, at fixed boundary links.
+  -- Every component is admitted, rather than extending Haar to all tests.
+  complexHalfReal : ∀ m → (Vec Carrier m → ℝ) → (Vec Carrier m → ℝ) →
+    Vec Carrier (m + m) → ℝ
+  complexHalfReal m p q v = halfProduct m p p v +ℝ halfProduct m q q v
+
+  complexHalfImag : ∀ m → (Vec Carrier m → ℝ) → (Vec Carrier m → ℝ) →
+    Vec Carrier (m + m) → ℝ
+  complexHalfImag m p q v = halfProduct m p q v -ℝ halfProduct m q p v
+
+  admittedComplexHalfRealValue :
+    H.OneExtensional → H.OneScale → H.OneAdd →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (p2 : H.ProductAdmitted (m + m) (halfProduct m p p))
+      (q2 : H.ProductAdmitted (m + m) (halfProduct m q q))
+      (pr : H.ProductAdmitted (m + m) (complexHalfReal m p q))
+      (outerP : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m p pp))
+      (outerQ : H.ProductAdmitted m (λ x → q x *ℝ H.admittedIntegral m q pq)) →
+    H.admittedIntegral (m + m) (complexHalfReal m p q) pr ≡
+      Concrete.C.normSqC (Concrete.C.complex
+        (H.admittedIntegral m p pp) (H.admittedIntegral m q pq))
+  admittedComplexHalfRealValue ext scale add m p q pp pq p2 q2 pr outerP outerQ =
+    trans (H.admittedAdd add (m + m) _ _ _ p2 q2 pr (λ _ → refl))
+      (cong₂ _+ℝ_
+        (halfProductIntegral ext scale m p p pp pp p2 outerP)
+        (halfProductIntegral ext scale m q q pq pq q2 outerQ))
+
+  admittedComplexHalfRealPositive :
+    H.OneExtensional → H.OneScale → H.OneAdd →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (p2 : H.ProductAdmitted (m + m) (halfProduct m p p))
+      (q2 : H.ProductAdmitted (m + m) (halfProduct m q q))
+      (pr : H.ProductAdmitted (m + m) (complexHalfReal m p q))
+      (outerP : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m p pp))
+      (outerQ : H.ProductAdmitted m (λ x → q x *ℝ H.admittedIntegral m q pq)) →
+    0ℝ ≤ℝ H.admittedIntegral (m + m) (complexHalfReal m p q) pr
+  admittedComplexHalfRealPositive ext scale add m p q pp pq p2 q2 pr outerP outerQ =
+    subst (λ a → 0ℝ ≤ℝ a)
+      (sym (admittedComplexHalfRealValue ext scale add m p q pp pq p2 q2 pr outerP outerQ))
+      (Concrete.normSqNonnegative (Concrete.C.complex
+        (H.admittedIntegral m p pp) (H.admittedIntegral m q pq)))
+
+  admittedComplexHalfImagZero :
+    H.OneExtensional → H.OneScale → H.OneAdd →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (crossPQ : H.ProductAdmitted (m + m) (halfProduct m p q))
+      (crossQP : H.ProductAdmitted (m + m) (halfProduct m q p))
+      (pi : H.ProductAdmitted (m + m) (complexHalfImag m p q))
+      (outerPQ : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m q pq))
+      (outerQP : H.ProductAdmitted m (λ x → q x *ℝ H.admittedIntegral m p pp)) →
+    H.admittedIntegral (m + m) (complexHalfImag m p q) pi ≡ 0ℝ
+  admittedComplexHalfImagZero ext scale add m p q pp pq crossPQ crossQP pi outerPQ outerQP =
+    let a = H.admittedIntegral (m + m) (complexHalfImag m p q) pi
+        b = H.admittedIntegral (m + m) (halfProduct m q p) crossQP
+        c = H.admittedIntegral (m + m) (halfProduct m p q) crossPQ
+        sumEq = sym (H.admittedAdd add (m + m) _ _ _ pi crossQP crossPQ
+          (λ v → sym (subAddCancel (halfProduct m p q v) (halfProduct m q p v))))
+        cb = trans (halfProductIntegral ext scale m p q pp pq crossPQ outerPQ)
+          (trans (*-comm (H.admittedIntegral m p pp) (H.admittedIntegral m q pq))
+            (sym (halfProductIntegral ext scale m q p pq pp crossQP outerQP)))
+    in trans (sym (addSubCancel a b))
+      (trans (cong (λ v → v -ℝ b) (trans sumEq cb)) (subSelf b))
+
+  -- The actual site-plane outer boundary weight is nonnegative.
+  -- Given the already evaluated half integrals, this is the literal
+  -- nonnegative boundary integral, prior to division by the partition.
+  admittedBoundaryNormSqPositive :
+    H.OneNonnegative →
+    ∀ count (boundaryWeight realAmplitude imagAmplitude : Vec Carrier count → ℝ)
+      (proof : H.ProductAdmitted count (λ v → boundaryWeight v *ℝ
+        Concrete.C.normSqC (Concrete.C.complex (realAmplitude v) (imagAmplitude v)))) →
+    (∀ v → 0ℝ ≤ℝ boundaryWeight v) →
+    0ℝ ≤ℝ H.admittedIntegral count _ proof
+  admittedBoundaryNormSqPositive positive count boundaryWeight realAmplitude imagAmplitude proof nn =
+    H.admittedNonnegative positive count _ proof (λ v →
+      mulNonnegative (nn v)
+        (Concrete.normSqNonnegative (Concrete.C.complex (realAmplitude v) (imagAmplitude v))))

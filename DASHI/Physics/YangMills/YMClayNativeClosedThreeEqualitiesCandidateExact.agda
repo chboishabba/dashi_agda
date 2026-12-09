@@ -18,6 +18,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.YMClayNativeC3AdjacentSortProgramExact as C3Sort
 import DASHI.Physics.YangMills.YMClayNativeOriginalSortDeciderExact as Decide
 import DASHI.Physics.YangMills.YMClayNativeSideFourPairSpectatorSortProgramExact as PairSort
@@ -36,31 +37,40 @@ originalC3CanonicalLabelsClosed :
 originalC3CanonicalLabelsClosed =
   Decide.originalC3CanonicalFromBoolean originalC3SelectabilityClosed
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+module GroupClosed
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
   where
 
   -- Original R445 64 coarse pairs = 128 selected and 896 spectator
   -- labels. No abstract length witness supplied by the caller.
   originalPairSpectatorLengthClosed :
-    PairSort.originalPairSpectatorLengthGoal theory
+    PairSort.GroupSort.originalPairSpectatorLengthGoal groupHere
   originalPairSpectatorLengthClosed = refl
 
   -- Exact original pair/spectator target in actual 1024-link bond
   -- codec, not a generic arbitrary target.
   originalPairSpectatorSelectabilityClosed :
-    Decide.originalPairSelectableBooleanGoal
-      theory (originalPairSpectatorLengthClosed)
+    Decide.GroupDecide.originalPairSelectableBooleanGoal
+      groupHere (originalPairSpectatorLengthClosed)
   originalPairSpectatorSelectabilityClosed = refl
 
   originalPairSpectatorCanonicalLabelsClosed :
-    PairSort.originalPairSpectatorCanonicalLabelGoal
-      theory (originalPairSpectatorLengthClosed)
+    PairSort.GroupSort.originalPairSpectatorCanonicalLabelGoal
+      groupHere (originalPairSpectatorLengthClosed)
   originalPairSpectatorCanonicalLabelsClosed =
-    Decide.originalPairCanonicalFromBoolean
-      theory originalPairSpectatorLengthClosed
+    Decide.GroupDecide.originalPairCanonicalFromBoolean
+      groupHere originalPairSpectatorLengthClosed
       originalPairSpectatorSelectabilityClosed
 
 -- Acceptance requires exact pinned Agda and transitive imports;
 -- not just text/shape checking or Python agreement.
+
+
+-- Original geometry is identical for the historical matrix carrier.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+  where
+
+  open GroupClosed (SUN.sunMatrixGroup theory) public
