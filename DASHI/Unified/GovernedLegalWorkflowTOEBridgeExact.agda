@@ -1532,6 +1532,10 @@ LegalSourceAuthorityBoundary : Set
 LegalSourceAuthorityBoundary =
   LegalAuthority.LegalSourceAuthorityBoundary
 
+------------------------------------------------------------------------
+-- Legal-source authority type aliases required by normalized handoffs.
+------------------------------------------------------------------------
+
 SameLegalSystemAutomaticallyMeansAuthority : Set
 SameLegalSystemAutomaticallyMeansAuthority =
   LegalAuthority.SameLegalSystemAutomaticallyMeansAuthority

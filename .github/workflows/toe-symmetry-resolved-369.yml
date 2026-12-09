@@ -161,6 +161,8 @@ on:
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
       - 'tests/test_governance_balaban_ibrahim_58gap_toe.py'
       - 'Docs/diagrams/governance_balaban_ibrahim_58gap_toe.puml'
+      - 'tests/test_governed_legal_workflow_source_genealogy_toe.py'
+      - 'tests/test_governed_legal_workflow_source_semantic_toe.py'
       - '.github/workflows/toe-symmetry-resolved-369.yml'
   push:
     paths:
@@ -322,6 +324,12 @@ on:
       - 'DASHI/Unified/SCALEEvidenceReviewTOEConvergenceExact.agda'
       - 'DASHI/Unified/SCALEEvidenceReviewTOEConvergenceValidation.agda'
       - 'tests/test_scale_evidence_review_toe_convergence.py'
+      - 'DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOEExact.agda'
+      - 'DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOERegression.agda'
+      - 'DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOEExact.agda'
+      - 'DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOERegression.agda'
+      - 'tests/test_governed_legal_workflow_source_genealogy_toe.py'
+      - 'tests/test_governed_legal_workflow_source_semantic_toe.py'
       - 'DASHI/Physics/Closure/Everything.agda'
       - 'Docs/bridges/GovernedLegalWorkflowTOEHandoff20261027.md'
       - 'Docs/diagrams/governed_legal_source_authority_toe.puml'
@@ -812,6 +820,14 @@ jobs:
           dashi-repo related canonicalPNFSourceBoundaryTOEReceipt --root . --limit 20
           dashi-repo discover 'PNF source boundary diagnostic proxy fungal species evidence Kluver form constant web identifier' --root . --limit 40
           dashi-repo lineage --prefix DASHI.Unified.PNFSourceBoundaryTOE --root .
+          dashi-repo diagnose DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOEExact.agda --root .
+          dashi-repo related canonicalGovernedLegalWorkflowSourceGenealogyHandoff --root . --limit 20
+          dashi-repo discover 'governed legal workflow source genealogy provenance independence repetition applicability authority TOE' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Unified.GovernedLegalWorkflowSourceGenealogyTOE --root .
+          dashi-repo diagnose DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOEExact.agda --root .
+          dashi-repo related canonicalGovernedLegalWorkflowSourceSemanticHandoff --root . --limit 20
+          dashi-repo discover 'governed legal workflow source genealogy distilled semantic non promotion authority TOE' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Unified.GovernedLegalWorkflowSourceSemanticTOE --root .
           dashi-repo diagnose DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda --root .
           dashi-repo related canonicalPNFDistilledNonPromotionBoundary --root . --limit 20
           dashi-repo related canonicalPNFDistilledReuseZKPReceipt --root . --limit 20
@@ -857,6 +873,11 @@ jobs:
 
       - name: Verify governance Balaban Ibrahim 58-gap convergence
         run: python -m pytest -q tests/test_governance_balaban_ibrahim_58gap_toe.py
+      - name: Verify governed legal-workflow source-genealogy convergence
+        run: python -m pytest -q tests/test_governed_legal_workflow_source_genealogy_toe.py
+
+      - name: Verify governed legal-workflow source-semantic convergence
+        run: python -m pytest -q tests/test_governed_legal_workflow_source_semantic_toe.py
 
       - name: Install Agda and standard library
         uses: wenkokke/setup-agda@v2
@@ -973,6 +994,16 @@ jobs:
           dashi-agda-preflight --root . --agda-auto-refine=typecheck \
             --agda-extra-args='-i . -l standard-library' \
             DASHI/Unified/GovernanceBalabanIbrahim58GapTOEValidation.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOEExact.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOERegression.agda
+          dashi-agda-preflight --root . --closure --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOEExact.agda
+          dashi-agda-preflight --root . --agda-auto-refine=typecheck \
+            --agda-extra-args='-i . -l standard-library' \
+            DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOERegression.agda
 
       - name: Reject ESD surface changes
         shell: bash
@@ -1145,6 +1176,10 @@ jobs:
             DASHI/Unified/FleetFormalGapTOERegression.agda
             DASHI/Unified/PNFSourceBoundaryTOEExact.agda
             DASHI/Unified/PNFSourceBoundaryTOEValidation.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOERegression.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOERegression.agda
             DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda
             DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda
             DASHI/Unified/GovernedLegalWorkflowTOEBridgeExact.agda
@@ -1367,6 +1402,10 @@ jobs:
             DASHI/Unified/GovernedLegalWorkflowTOEBridgeRegression.agda
             DASHI/Unified/FleetFormalGapTOEExact.agda
             DASHI/Unified/FleetFormalGapTOERegression.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceGenealogyTOERegression.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOEExact.agda
+            DASHI/Unified/GovernedLegalWorkflowSourceSemanticTOERegression.agda
             DASHI/Unified/PNFDistilledNonPromotionTOEExact.agda
             DASHI/Unified/PNFDistilledNonPromotionTOEValidation.agda
             DASHI/Unified/SCALEEvidenceReviewTOEConvergenceExact.agda
