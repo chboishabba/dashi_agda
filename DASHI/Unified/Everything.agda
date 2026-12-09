@@ -503,6 +503,8 @@ import DASHI.Unified.PNFHyperfabric as PNFHyperfabric
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
 import DASHI.Unified.PNFDistilledNonPromotionTOEValidation
+import DASHI.Unified.SCALEEvidenceReviewTOEConvergenceExact as SCALEReview
+import DASHI.Unified.SCALEEvidenceReviewTOEConvergenceValidation
 import DASHI.Unified.Physics as Physics
 import DASHI.Unified.NavierStokesBM2TOEConvergenceExact as NSBM2TOE
 import DASHI.Unified.NavierStokesBM2TOEConvergenceValidation
@@ -684,6 +686,21 @@ fleetDischargedFibresDoNotRedispatch = refl
 fleetContradictionsRemainSeparate :
   FleetFormalGap.dispatchAllowed FleetFormalGap.polarityContradictionGap ≡ false
 fleetContradictionsRemainSeparate = refl
+
+scaleEvidenceReviewTOEReceipt :
+  SCALEReview.SCALEEvidenceReviewTOEReceipt
+scaleEvidenceReviewTOEReceipt =
+  SCALEReview.canonicalSCALEEvidenceReviewTOEReceipt
+
+scaleEvidenceReviewDoesNotPromoteSemanticTruth :
+  SCALEReview.ReplayEconomyReceiptPromotesSemanticTruth → ⊥
+scaleEvidenceReviewDoesNotPromoteSemanticTruth =
+  SCALEReview.scaleReplayDoesNotPromoteSemanticTruth
+
+scaleEvidenceReviewDoesNotAuthorizeFromFrontier :
+  SCALEReview.FrontierRouteMeansAuthorized → ⊥
+scaleEvidenceReviewDoesNotAuthorizeFromFrontier =
+  SCALEReview.frontierRouteDoesNotGrantAuthorization
 
 canonicalUnifiedObjects : List Spine.UnifiedObjectInvariant
 canonicalUnifiedObjects =
@@ -4026,6 +4043,9 @@ scaleEvidenceReviewRepetitionDoesNotCreateIndependentEvidence =
 ------------------------------------------------------------------------
 -- SCALE physical-economy non-promotion firewalls.
 
+
+------------------------------------------------------------------------
+-- SCALE physical-economy non-promotion firewalls.
 ------------------------------------------------------------------------
 
 scaleEvidenceReviewReviewProjectionReuseDoesNotCreateClaimTruth :
@@ -4046,6 +4066,9 @@ scaleEvidenceReviewFewCommitBarriersDoNotProveSemanticIndependence =
 ------------------------------------------------------------------------
 -- SCALE Evidence Review ZKP frame.
 
+
+------------------------------------------------------------------------
+-- SCALE Evidence Review ZKP frame.
 ------------------------------------------------------------------------
 
 scaleEvidenceReviewTOEZKPFrame :
@@ -4053,6 +4076,9 @@ scaleEvidenceReviewTOEZKPFrame :
 scaleEvidenceReviewTOEZKPFrame =
   SCALEReview.canonicalSCALEEvidenceReviewTOEZKPFrame
 
+
+------------------------------------------------------------------------
+-- Governance + exact 58-gap + Balaban/Ibrahim TOE convergence.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.GovernanceBalabanIbrahim58GapTOEExact as GBI58

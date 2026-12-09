@@ -552,6 +552,7 @@ import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.GovernanceMaxCutParetoSnowballTOEConvergenceExact as GovernanceMaxCut
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
+import DASHI.Unified.SCALEEvidenceReviewTOEConvergenceExact as SCALEReview
 
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as GovernanceTOE
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as GovernanceTOE
@@ -6834,6 +6835,9 @@ unifierSCALEUICannotGeneratePresentSource =
 ------------------------------------------------------------------------
 -- SCALE evidence genealogy firewalls.
 
+
+------------------------------------------------------------------------
+-- SCALE evidence genealogy firewalls.
 ------------------------------------------------------------------------
 
 unifierSCALEPerceivedIndependenceDoesNotCreateProvenanceIndependence :
@@ -6849,6 +6853,9 @@ unifierSCALERepetitionDoesNotCreateIndependentEvidence =
 ------------------------------------------------------------------------
 -- SCALE physical-economy non-promotion firewalls.
 
+
+------------------------------------------------------------------------
+-- SCALE physical-economy non-promotion firewalls.
 ------------------------------------------------------------------------
 
 unifierSCALEReviewProjectionReuseDoesNotCreateClaimTruth :
@@ -6869,6 +6876,9 @@ unifierSCALEFewCommitBarriersDoNotProveSemanticIndependence =
 ------------------------------------------------------------------------
 -- SCALE Evidence Review ZKP frame.
 
+
+------------------------------------------------------------------------
+-- SCALE Evidence Review ZKP frame.
 ------------------------------------------------------------------------
 
 unifierSCALEEvidenceReviewTOEZKPFrame :
@@ -6876,6 +6886,9 @@ unifierSCALEEvidenceReviewTOEZKPFrame :
 unifierSCALEEvidenceReviewTOEZKPFrame =
   SCALEReview.canonicalSCALEEvidenceReviewTOEZKPFrame
 
+
+------------------------------------------------------------------------
+-- Governance + exact 58-gap + Balaban/Ibrahim normalized facade.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.GovernanceBalabanIbrahim58GapTOEExact as GBI58

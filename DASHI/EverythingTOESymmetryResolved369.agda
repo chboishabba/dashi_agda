@@ -730,12 +730,16 @@ toeKernelProofDoesNotEstablishSourceSemantics =
   Governance.kernelClosureIsNotSemanticExhaustiveness
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeExact as LegalGovernance
 import DASHI.Unified.GovernanceMaxCutParetoSnowballTOEConvergenceExact as GovernanceMaxCut
+import DASHI.Unifier as UnifierLegalFacade
+import DASHI.Unified.Everything as UnifiedLegalFacade
 import DASHI.Unified.GovernedLegalWorkflowTOEBridgeRegression
 import DASHI.Unified.FleetFormalGapTOEExact as FleetFormalGap
 import DASHI.Unified.FleetFormalGapTOERegression
 import DASHI.Unified.PNFSourceBoundaryTOEExact as PNFSource
 import DASHI.Unified.PNFDistilledNonPromotionTOEExact as PNFDistilled
 import DASHI.Unified.PNFDistilledNonPromotionTOEValidation
+import DASHI.Unified.SCALEEvidenceReviewTOEConvergenceExact as SCALEReview
+import DASHI.Unified.SCALEEvidenceReviewTOEConvergenceValidation
 
 
 ------------------------------------------------------------------------
@@ -6895,6 +6899,29 @@ toeProducerIdentityDoesNotIdentifyResidual =
 ------------------------------------------------------------------------
 -- SCALE Evidence Review convergence.
 
+
+toe369GovernedLegalWorkflowAuthorityInvariantHandoff :
+  LegalGovernance.GovernedLegalWorkflowAuthorityInvariantHandoff
+toe369GovernedLegalWorkflowAuthorityInvariantHandoff =
+  LegalGovernance.canonicalGovernedLegalWorkflowAuthorityInvariantHandoff
+
+toe369CanonicalLegalSourceAuthorityBoundary :
+  LegalGovernance.LegalSourceAuthorityBoundary
+toe369CanonicalLegalSourceAuthorityBoundary =
+  LegalGovernance.toeCanonicalLegalSourceAuthorityBoundary
+
+toe369SameSystemIsNotLegalAuthority :
+  LegalGovernance.SameLegalSystemAutomaticallyMeansAuthority → ⊥
+toe369SameSystemIsNotLegalAuthority =
+  LegalGovernance.toeSameSystemDoesNotAutomaticallyCloseAuthority
+
+toe369DocumentRoleIsNotLegalAuthority :
+  LegalGovernance.DocumentRoleSuppliesLegalSourceAuthority → ⊥
+toe369DocumentRoleIsNotLegalAuthority =
+  LegalGovernance.toeDocumentRoleDoesNotSupplyLegalSourceAuthority
+
+------------------------------------------------------------------------
+-- SCALE Evidence Review convergence.
 ------------------------------------------------------------------------
 
 toe369SCALEEvidenceReviewTOEReceipt :
@@ -6950,6 +6977,9 @@ toe369SCALEPotentialReopeningDoesNotBecomeActual =
 ------------------------------------------------------------------------
 -- SCALE evidence genealogy firewalls.
 
+
+------------------------------------------------------------------------
+-- SCALE evidence genealogy firewalls.
 ------------------------------------------------------------------------
 
 toe369SCALEPerceivedIndependenceDoesNotCreateProvenanceIndependence :
@@ -6965,6 +6995,9 @@ toe369SCALERepetitionDoesNotCreateIndependentEvidence =
 ------------------------------------------------------------------------
 -- SCALE physical-economy non-promotion firewalls.
 
+
+------------------------------------------------------------------------
+-- SCALE physical-economy non-promotion firewalls.
 ------------------------------------------------------------------------
 
 toe369SCALEReviewProjectionReuseDoesNotCreateClaimTruth :
@@ -6985,6 +7018,9 @@ toe369SCALEFewCommitBarriersDoNotProveSemanticIndependence =
 ------------------------------------------------------------------------
 -- SCALE Evidence Review ZKP frame.
 
+
+------------------------------------------------------------------------
+-- SCALE Evidence Review ZKP frame.
 ------------------------------------------------------------------------
 
 toe369SCALEEvidenceReviewTOEZKPFrame :
@@ -6992,6 +7028,36 @@ toe369SCALEEvidenceReviewTOEZKPFrame :
 toe369SCALEEvidenceReviewTOEZKPFrame =
   SCALEReview.canonicalSCALEEvidenceReviewTOEZKPFrame
 
+------------------------------------------------------------------------
+-- EXACT THREE-FACADE GOVERNANCE SAME-OBJECT CONSISTENCY.
+--
+-- The Unifier, 369 root and Unified Everything reuse the same canonical
+-- legal authority handoff. This is definitional equality, not a new
+-- legislative or Actionstep vendor fact.
+-- ESD surfaces are unchanged. Original proof ownership stays in the
+-- existing SensibLaw legal-source authority module.
+------------------------------------------------------------------------
+
+toe369LegalGovernanceUnifierSameObject :
+  toe369GovernedLegalWorkflowAuthorityInvariantHandoff
+  ≡ UnifierLegalFacade.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+toe369LegalGovernanceUnifierSameObject = refl
+
+toe369LegalGovernanceUnifiedSameObject :
+  toe369GovernedLegalWorkflowAuthorityInvariantHandoff
+  ≡ UnifiedLegalFacade.unifiedGovernedLegalWorkflowAuthorityInvariantHandoff
+toe369LegalGovernanceUnifiedSameObject = refl
+
+toe369LegalGovernanceAllThreeSameCanonical :
+  UnifierLegalFacade.unifierGovernedLegalWorkflowAuthorityInvariantHandoff
+  ≡ UnifiedLegalFacade.unifiedGovernedLegalWorkflowAuthorityInvariantHandoff
+toe369LegalGovernanceAllThreeSameCanonical = refl
+
+
+
+------------------------------------------------------------------------
+-- Governance + exact 58-gap + Balaban/Ibrahim convergence.
+-- The canonical theorem owners remain in their source modules.
 ------------------------------------------------------------------------
 
 import DASHI.Unified.GovernanceBalabanIbrahim58GapTOEExact as GBI58
