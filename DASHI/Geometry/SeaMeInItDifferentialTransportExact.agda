@@ -191,3 +191,51 @@ profileBudgetMonotone pa pb pc = +-mono-≤ (+-mono-≤ pa pb) pc
 zeroObservationWithOmitted :
   (omitted : Nat) → profileBudget 0 omitted 0 ≡ omitted
 zeroObservationWithOmitted omitted = +-identityʳ omitted
+
+
+-- Finite-domain skeletal observation: exact scalar camera-scale cross-term.
+-- Nonnegative integer model of the bilinear expansion; not an assertion
+-- that the floating SO(3) implementation is kernel-verified.
+scaleShapeExpansion : (s ds d dd : Nat) →
+  (s + ds) * (d + dd) ≡ ((s * d + ds * d) + s * dd) + ds * dd
+scaleShapeExpansion s ds d dd =
+  trans (*-distribˡ-+ (s + ds) d dd)
+    (trans
+      (cong₂ _+_ (*-distribʳ-+ d s ds) (*-distribʳ-+ dd s ds))
+      (sym (+-assoc (s * d + ds * d) (s * dd) (ds * dd))))
+
+-- The cross-term survives even with zero base scale and displacement.
+-- Omitting it cannot reproduce the observation on the whole finite domain.
+scaleShapeCrossWitness : (0 + 1) * (0 + 1) ≡ 1
+scaleShapeCrossWitness = refl
+
+scaleShapeLinearWitness : (0 * 0 + 1 * 0) + 0 * 1 ≡ 0
+scaleShapeLinearWitness = refl
+
+scaleShapeCrossNotLinear :
+  (0 + 1) * (0 + 1) ≡ (0 * 0 + 1 * 0) + 0 * 1 → ⊥
+scaleShapeCrossNotLinear ()
+
+-- The parent-chain envelope must charge all edge contributions.
+-- Each constructor carries an actual local majorization.
+data EdgeEnvelope : List Nat → List Nat → Set where
+  emptyEdges : EdgeEnvelope [] []
+  addEdge : ∀ {e b es bs} → e ≤ b → EdgeEnvelope es bs →
+    EdgeEnvelope (e ∷ es) (b ∷ bs)
+
+pathTotal : List Nat → Nat
+pathTotal [] = 0
+pathTotal (x ∷ xs) = x + pathTotal xs
+
+pathEnvelope : ∀ {es bs} → EdgeEnvelope es bs →
+  pathTotal es ≤ pathTotal bs
+pathEnvelope emptyEdges = z≤n
+pathEnvelope (addEdge eb tail) = +-mono-≤ eb (pathEnvelope tail)
+
+-- Two candidates are compared at one base. The triangle-bound premise
+-- is charged by both endpoint bounds, not just a single endpoint.
+pairwiseRemainderBudget : ∀ {actual e₁ e₂ bound : Nat} →
+  actual ≤ e₁ + e₂ → e₁ ≤ bound → e₂ ≤ bound →
+  actual ≤ bound + bound
+pairwiseRemainderBudget tri left right =
+  ≤-trans tri (+-mono-≤ left right)
