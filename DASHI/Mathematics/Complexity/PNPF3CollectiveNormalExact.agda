@@ -1707,3 +1707,61 @@ module ReopenAcrossTargets {n : Nat}
   reopenRecover s =
     trans (cong (addV base′) (Old.recoverDirection (minusV s base′)))
       (New.reopenLabel s)
+
+-- §143: projected global kernel = the entire cut intersection.
+-- Both directions retain original field preimages; no rank/cardinality
+-- postulate or Boolean-lift assertion. Compose the existing affine
+-- boundary equivalence with this projection of the split source kernel.
+module ProjectedKernelCut {n : Nat} {A B : L.F3Space}
+  (f : L.F3LinearMap A (syndromeSpace n))
+  (g : L.F3LinearMap B (syndromeSpace n)) where
+
+  open import Data.Product using (Σ; _×_; _,_)
+
+  U = L.imageSubspace f
+  W = L.imageSubspace g
+
+  Projection : V n → Set
+  Projection d = Σ (L.Carrier A) (λ x →
+    Σ (L.Carrier B) (λ y →
+      (addV (L.apply f x) (L.apply g y) ≡ S.zeroV n) ×
+      (L.apply f x ≡ d)))
+
+  Intersection : V n → Set
+  Intersection d = L.Member U d × L.Member W d
+
+  toIntersection : ∀ d → Projection d → Intersection d
+  toIntersection d (x , y , eq , lx) =
+    L.imageMember x lx ,
+    transport (S.GlobalComplement.doubleMinusZero d)
+      (differenceMember W (L.zeroMember W) (L.imageMember y ry))
+    where
+      ry : L.apply g y ≡ minusV (S.zeroV n) d
+      ry = trans (S.uniqueRight eq) (cong (minusV (S.zeroV n)) lx)
+
+      transport : ∀ {u v} → u ≡ v → L.Member W u → L.Member W v
+      transport refl h = h
+
+  fromIntersection : ∀ d → Intersection d → Projection d
+  fromIntersection d (L.imageMember x lx , hw)
+    with differenceMember W (L.zeroMember W) hw
+  ... | L.imageMember y ry =
+    x , y , trans (cong₂ addV lx ry) (restoreV d (S.zeroV n)) , lx
+
+  module AtTarget (t base : V n) (baseOK : S.Boundary U W t base) where
+    module Chart = AffineBoundary U W t base baseOK
+
+    ProjectedLabel : V n → Set
+    ProjectedLabel s = Projection (minusV s base)
+
+    project : ∀ s → S.Boundary U W t s → ProjectedLabel s
+    project s h = fromIntersection (minusV s base) (Chart.offset s h)
+
+    reopen : ∀ s → ProjectedLabel s → S.Boundary U W t s
+    reopen s h = transport (Chart.reopenLabel s)
+      (Chart.shift (minusV s base) (toIntersection (minusV s base) h))
+      where
+        transport : ∀ {u v} → u ≡ v →
+          S.Boundary U W t u → S.Boundary U W t v
+        transport refl p = p
+
