@@ -364,3 +364,99 @@ module DirectionalQuadratic where
     (a +q c *q x) *q (b +q c *q y) ≡
     ((a *q b +q b *q c *q x) +q a *q c *q y) +q c *q c *q x *q y
   affineMixed a b c x y = solve-∀
+
+
+-- Spectral material response and optical-delay consumer of the existing
+-- coherent and regional owners. Sources: DashiRTXTransportRepresentationSourcesExact
+-- (GMS, NeRFactor, NPRT, neural appearance, richer materials, NCV).
+-- This is the exact finite algebra under a declared bin measure, not
+-- training, continuum colourimetry or a proof of the external papers.
+module SpectralResponse where
+  open import Data.Rational.Base using (ℚ; 0ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  record BinContribution : Set where
+    constructor bin
+    field
+      weight prediction residual : ℚ
+  open BinContribution
+
+  physical predicted defect : List BinContribution → ℚ
+  physical [] = 0ℚ
+  physical (bin w p d ∷ xs) = w *q (p +q d) +q physical xs
+  predicted [] = 0ℚ
+  predicted (bin w p d ∷ xs) = w *q p +q predicted xs
+  defect [] = 0ℚ
+  defect (bin w p d ∷ xs) = w *q d +q defect xs
+
+  zeroSplit : 0ℚ ≡ 0ℚ +q 0ℚ
+  zeroSplit = solve-∀
+
+  splitStep : ∀ (w p d a b : ℚ) →
+    w *q (p +q d) +q (a +q b) ≡
+    (w *q p +q a) +q (w *q d +q b)
+  splitStep w p d a b = solve-∀
+
+  -- Finite control variate: same source/detector measure, signed residual.
+  -- Weights can include illumination, quadrature and detector sensitivity.
+  -- No neural confidence or held-out error is substituted for the residual.
+  spectralControlExact : ∀ xs → physical xs ≡ predicted xs +q defect xs
+  spectralControlExact [] = zeroSplit
+  spectralControlExact (bin w p d ∷ xs)
+    rewrite spectralControlExact xs = splitStep w p d (predicted xs) (defect xs)
+
+  -- One diagonal plus one separable excitation/emission operator term.
+  -- Summing the inner excitation coordinate is independent of output bin.
+  rankOneTwoInputs : ∀ (a b u v x y : ℚ) →
+    a *q u *q x +q a *q v *q y +q b ≡
+    a *q (u *q x +q v *q y) +q b
+  rankOneTwoInputs a b u v x y = solve-∀
+
+  -- Two-layer signed reopening; includes the mixed edit term.
+  composedDefect : ∀ (a b da db x : ℚ) →
+    (b +q db) *q (a +q da) *q x ≡
+    b *q a *q x +q (db *q a *q x +q (b +q db) *q da *q x)
+  composedDefect a b da db x = solve-∀
+
+  -- Same wavelength coherent contributions must be added before power.
+  interferenceCross : ∀ (a b c d : ℚ) →
+    (a +q c) *q (a +q c) +q (b +q d) *q (b +q d) ≡
+    ((a *q a +q b *q b) +q (c *q c +q d *q d)) +q
+      ((a *q c +q b *q d) +q (a *q c +q b *q d))
+  interferenceCross a b c d = solve-∀
+
+  -- Optical path pair phase at uniform wavenumber k=k0+j*dk:
+  -- k*(Lp-Lq)=k0*(Lp-Lq)+j*dk*(Lp-Lq).
+  delayPhase : ∀ (k0 j dk p q : ℚ) →
+    (k0 +q j *q dk) *q (p - q) ≡
+    k0 *q (p - q) +q j *q dk *q (p - q)
+  delayPhase k0 j dk p q = solve-∀
+
+  -- Radix decimation of a delay index n=3*m+r; the physical
+  -- character multiplication law is supplied by the Fourier owner.
+  radixDelayPhase : ∀ (k three m r : ℚ) →
+    k *q (three *q m +q r) ≡ (three *q k) *q m +q k *q r
+  radixDelayPhase k three m r = solve-∀
+
+  -- Bluestein's classical chirp identity, not an implementation of FFT.
+  chirpNumerator : ∀ (x y : ℚ) →
+    x *q y +q x *q y ≡ (x *q x +q y *q y) - (x - y) *q (x - y)
+  chirpNumerator x y = solve-∀
+
+-- Exact collision at an early one-channel detector. A subsequent material
+-- distinguishes spectra that the detector alone merged. This finite
+-- witness extends referenceSeparates (coherence); no CIE calibration.
+module EarlySpectralProjection where
+  detector : ℤ → ℤ → ℤ
+  detector a b = a + b
+
+  sameBeforeMaterial : detector (+ 1) (+ 0) ≡ detector (+ 0) (+ 1)
+  sameBeforeMaterial = refl
+
+  redFilter : ℤ → ℤ → ℤ
+  redFilter a b = a
+
+  differentAfterMaterial :
+    redFilter (+ 1) (+ 0) ≡ redFilter (+ 0) (+ 1) → ⊥
+  differentAfterMaterial ()
