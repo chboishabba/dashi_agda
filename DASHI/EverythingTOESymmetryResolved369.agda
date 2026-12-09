@@ -368,6 +368,7 @@ import DASHI.Reasoning.TrialecticWeightedDirectedGraph369Exact as WeightedGraph3
 import DASHI.Unified.QwenputerBinaryTernaryTOEExact as QwenputerTOE
 import DASHI.Promotion.CrossDomainClaimPromotionBoundary as TechnicalSafety
 import DASHI.Interop.SLRSemanticWorldClosureExact as LegalSemanticClosure
+import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHFrontier
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowballTOE
 import DASHI.Security.AgentAuthorityTrajectoryExact as AgentAuthority
 import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncident
@@ -2814,3 +2815,52 @@ toeCurrentFiniteRGStillDoesNotPromoteContinuum :
   CurrentMaxCut.finiteRGCreatesContinuumPromotion ≡ false
 toeCurrentFiniteRGStillDoesNotPromoteContinuum =
   CurrentMaxCut.finiteRGCreatesContinuumPromotionIsFalse
+-- Riemann G21: direct canonical non-promotion proof terms.
+-- Source owner: RiemannG21StrictTP2TrancheReceipt.
+-- Source receipt is not a proof of the missing analytic estimates.
+------------------------------------------------------------------------
+
+toeRHStrictTP2Receipt : RHFrontier.StrictTP2TrancheReceipt
+toeRHStrictTP2Receipt = RHFrontier.canonicalStrictTP2TrancheReceipt
+
+toeRHActualSinhTP2StillOpen :
+  RHFrontier.StrictTP2TrancheReceipt.actualSinhTP2Derived
+    toeRHStrictTP2Receipt ≡ false
+toeRHActualSinhTP2StillOpen =
+  RHFrontier.StrictTP2TrancheReceipt.actualSinhTP2DerivedIsFalse
+    toeRHStrictTP2Receipt
+
+toeRHContinuumMomentSignStillOpen :
+  RHFrontier.StrictTP2TrancheReceipt.actualOddContinuumSignDerived
+    toeRHStrictTP2Receipt ≡ false
+toeRHContinuumMomentSignStillOpen =
+  RHFrontier.StrictTP2TrancheReceipt.actualOddContinuumSignDerivedIsFalse
+    toeRHStrictTP2Receipt
+
+toeRHDeterminantRemainderStillOpen :
+  RHFrontier.StrictTP2TrancheReceipt.actualStructuredRemainderBoundDerived
+    toeRHStrictTP2Receipt ≡ false
+toeRHDeterminantRemainderStillOpen =
+  RHFrontier.StrictTP2TrancheReceipt.actualStructuredRemainderBoundDerivedIsFalse
+    toeRHStrictTP2Receipt
+
+toeRHFiniteRadiusStillOpen :
+  RHFrontier.StrictTP2TrancheReceipt.actualFiniteRadiusSignDerived
+    toeRHStrictTP2Receipt ≡ false
+toeRHFiniteRadiusStillOpen =
+  RHFrontier.StrictTP2TrancheReceipt.actualFiniteRadiusSignDerivedIsFalse
+    toeRHStrictTP2Receipt
+
+toeRHPrimeIdentityStillOpen :
+  RHFrontier.StrictTP2TrancheReceipt.g22LiteralPrimeIdentityDerived
+    toeRHStrictTP2Receipt ≡ false
+toeRHPrimeIdentityStillOpen =
+  RHFrontier.StrictTP2TrancheReceipt.g22LiteralPrimeIdentityDerivedIsFalse
+    toeRHStrictTP2Receipt
+
+toeRHClayNotPromoted :
+  RHFrontier.StrictTP2TrancheReceipt.riemannHypothesisDerived
+    toeRHStrictTP2Receipt ≡ false
+toeRHClayNotPromoted =
+  RHFrontier.StrictTP2TrancheReceipt.riemannHypothesisDerivedIsFalse
+    toeRHStrictTP2Receipt
