@@ -435,3 +435,63 @@ The correct inventory size on the actual thin skeleton at fixed physical spacing
 These are exact collective normalized comparisons on the original interacting source or its explicitly conditioned good law; they do not pay the missing signed coherent covariance. In particular none yields cancellation of the algebraic reference decrement of §9, and no positive physical exponent follows from an exp(o(m)) cost when the leading interaction itself has no negative exponent established. Preserve all previous paid contact, exceptional, action and jet scopes. The sole P0 is the complete signed separated cylinder or its direct fixed-smear common-rate decrement. Master BalabanLiteralTwoWilsonCMP116ConnectingTailExact at 78b77e93 still has chargeSumBelowPhysicalRootedShell at line 257 as an input, and source levels at lines 548/551 conditional; CMP119122MarkedPhysicalConstructorUseAudit at #1536 lines 13–22 likewise leaves actual normalized marked identification and shell charge as fields. Do not force this stronger absolute route as a second independent terminal. Both Clay flags false.
 
 Independent local OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_collective_remainder_tilt.py: 29072 exact rational assertions PASS; executed blob 1ec28d3eda124199f71310d057f01358f5a1df52. Correlated finite product controls, exact normalized two-way likelihood/Cauchy–Schwarz, TV and signed covariance comparison, min-envelope arithmetic and thin-skeleton inventory count. These do not check continuous Wilson integrals, inherited joint analytic moments, or the physical exponent. No independent analytic acceptance, Agda/Lean kernel, CI, master change or merge.
+
+
+## 11. Fundamental SU2 actual twisted-wire resummation and globally signed quantum deficit
+
+9 December 2026. Johl Brown/DASHI, ChatGPT-assisted; actual source #1557 entry 55c87882. Reuse literal singleton and root-star graph synchronization of §§1,6,8–10, the compact parametric Laplace proof in §9 and original normalized P.408 clock-aligned physical marks. Classical spherical moments/random-wire expansion (Brydges–Fröhlich–Spencer; Benassi–Ueltschi, Loop Correlations in Random Wire Models, doi:10.1007/s00220-019-03474-9; Lees–Taggi, doi:10.1007/s00440-021-01053-5), Jensen/relative entropy, gauge changes and incidence geometry are prior mathematics. Wilson/Bałaban, donor/reviewer, JMD/meta-introspector attribution retained. New payment is an exact all-beta sign and relative energy sandwich for the literal generated SU2 factors, including the root star, not a physical mass estimate. Do not reopen the already paid P.408 reduction.
+
+### 11.1 All orders of the actual compact integral
+
+Use fundamental SU2, with unit quaternions q_i and literal retained transports V_e. Work on either actual finite multigraph of §8 (six parallel edges on two vertices; K_(2,2,2,2) on eight vertices, 24 edges). Keeping the redundant root Haar coordinate gives the same normalized integral by common left invariance. Define E_V=sum_e(1-Re(q_i V_e q_j^-1)), M(V)=min E_V, F(V)=-log int exp(-beta E_V). Write I for the flat connection with all V_e=1. Orient each edge i->j and use q_j dot (q_i V_e), a real orthogonal right multiplication.
+
+Expand exp(beta sum_e q_j dot (q_i V_e)) by nonnegative multiplicities n_e. At a vertex of even degree 2k (counting copies) normalized S^3 Haar coordinate moments are the sum over pairings of Kronecker contractions divided by 4*6*...*(2k+2); odd degrees vanish. Each pairing at every vertex produces closed wires, following edge copies and paired half-edges, and each wire contributes the real matrix trace of its ordered orthogonal transport, equal to 4 Re(W_l) for the corresponding literal ordered unit-quaternion holonomy W_l (inverse when traversed backwards). This follows by contracting the coordinate indices along that wire; do not commute products. Hence the flat positive normalized wire probability has weights proportional to
+
+    prod_e beta^n_e/n_e! * prod_vertices (4*6*...*(degree+2))^-1 * 4^#wires,
+
+and exactly
+
+    exp[-(F(V)-F(I))] = E_wire_flat prod_l Re(W_l(V)).        (98.13)
+
+Absolute summability follows because each normalized trace has absolute value <=1 and the flat positive sum equals the finite untwisted integral. The exp(-beta |edges|) factor cancels; (98.13) retains the full normalizer and all repetitions. In particular 0<exp[-(F(V)-F(I))]<=1. If a connection is nonflat on some graph cycle, the configuration consisting of that simple cycle has strictly positive flat weight for beta>0 and its normalized trace is strictly <1. A nonflat fundamental cycle is simple in the graph including length-two parallel-edge cycles. Thus F(V)-F(I)>0 iff M(V)>0. This includes rough exteriors; no pointwise positivity of the individual twisted wire weights is asserted. More quantitatively, for any distinct simple fundamental cycles l of lengths d_l, their single-cycle configurations give
+
+    F(V)-F(I) >= exp(-beta |edges|) sum_l beta^d_l 4^(1-d_l) (1-Re W_l).
+
+Indeed their contributions to 1-E_wire_flat prod traces are nonnegative, and the untwisted unshifted partition <=exp(beta |edges|). This is only a finite-factor lower bound, deteriorating at large beta.
+
+### 11.2 Exact global sign after the classical minimum
+
+Let mu_I be the true untwisted compact graph probability; set c_e=E_I Re(q_i q_j^-1). The positive power series above at I with separate nonnegative edge couplings shows c_e>=0 by differentiation; a doubled edge term gives strict positivity for beta>0. Strict c_e<1 follows from the positive Haar density and nonconstant edge dot product. Both literal graphs are edge-transitive (unoriented), so c_e=c_beta.
+
+Choose a minimizer q^* of E_V, transform V_e to V'_e=q_i^* V_e (q_j^*)^-1 and absorb the endpoint gauge in the actual Haar variables. Then sum_e s(V'_e)=M(V). The flat spin law is invariant under common right quaternion multiplication, so averaging conjugates of V'_e replaces it by its real scalar part. Therefore E_I(E_(V')-E_I)=c_beta M(V). The actual relative entropy gives the exact identity
+
+    F(V)-F(I) = beta c_beta M(V) - D(mu_I || mu_(V')).       (98.14)
+
+Here the entropy is between the two specified finite compact spin laws with their true normalizers, not between physical continuum actors. Combine with (98.13):
+
+    0 <= F(V)-F(I) <= beta c_beta M(V) <= beta M(V).
+    Q(V):=F(V)-F(I)-beta M(V)
+         = -beta(1-c_beta) M(V) - D(mu_I||mu_(V')) <= 0.     (98.15)
+
+This is the globally signed quantum correction after the actual nonlinear classical minimum, not the whole R_C relative to the compact chord comparator A_C. The latter still equals beta(M-A_C)+Q; the classical difference has not been discarded or assigned this sign.
+
+A uniform relative lower bound for large beta follows using the existing §9 differentiable parametric saddle in a fixed small cycle chart z. Q(0)=0, D_z Q(0)=0 by simultaneous conjugation invariance (no invariant linear functional on su2), and ||D_z² Q||<=C uniformly by §9.1. Thus |Q|<=C|z|²<=C' M on that chart by §8. Outside it M>=c>0 by the cycle chord/minimum comparison and compactness. Since F(V)>=beta M(V) by normalized Haar, Q>=-F(I); §9.1 at flat gives F(I)=O(log(2+beta)). Combining the two regions yields, for beta sufficiently large, on ALL exterior configurations,
+
+    (1-C log(2+beta)/beta) beta M(V)
+          <= F(V)-F(I) <= c_beta beta M(V).                 (98.16)
+
+The constants depend only on the fixed graph, not the exterior or lattice volume. This uses the established regular saddle in its actual scope, not a rough saddle derivative. On the flat graph the same Gaussian rescaling in §9 gives E_I E_I(q) = d/(2 beta)+O(beta^-2), with d=3(|vertices|-1) (first odd terms vanish by symmetric integration; use the same compact Morse control with the energy insertion). Since |edges|(1-c_beta)=E_I E_I(q), the coefficient is c_beta=1-d/(2|edges| beta)+O(beta^-2): 1-1/(4 beta)+O(beta^-2) for the singleton, 1-7/(16 beta)+O(beta^-2) for the star. These asymptotics concern the finite graph, not the interacting lattice.
+
+### 11.3 Exact signed cycle stiffness at flat and collective energy comparison
+
+At the flat connection vary V_e(t)=exp(beta^-1/2 t v_e) with v_e imaginary quaternions. For each closed wire, Re W_l(0)=1, first derivative zero, second derivative -beta^-1 |sum_(traversals e) sign(e) v_e|². The scalar part of an imaginary-quaternion commutator vanishes; the full ordered second-order product gives precisely this squared first-order sum. Derivatives can be summed in (98.13) at fixed beta since the total number of traversals is controlled by the convergent flat series at a larger coupling. Consequently the exact full generated normalized Hessian at flat is
+
+    K_beta[v,v] = beta^-1 E_wire_flat sum_l |sum_(e traversed) sign(e) v_e|². (98.17)
+
+Every loop kills incidence gradients. Every simple fundamental cycle has positive weight, so K_beta is strictly positive on the finite graph cycle quotient and has precisely the incidence-gradient kernel. Taking the quadratic limit of (98.14)–(98.15), and using M(exp(beta^-1/2 t v))=t² ||P v||²/(2 beta)+O(t³) from §8, gives K_beta<=c_beta P as quadratic forms, where P is the actual graph cycle projection. Thus the exact finite-beta quantum stiffness change from the flat classical Schur is NONPOSITIVE; no additive norm estimate is needed for this sign. This holds only at flat (or its gauge orbit), not an arbitrary exterior Hessian; (98.16) is a value comparison, not global Hessian positivity.
+
+Assemble the untouched original plaquettes and generated factors in §1. Subtract constants F_C(I) exactly; let A_min be beta times the sum of untouched deficits and all actual component minima M_C. The exact retained action difference is the sum of the signed Q_C from (98.15). Uniformly over the actual retained carrier it is between (1-C log(2+beta)/beta) A_min and A_min. At a common flat configuration the complete exact Hessian is bounded above by the classical collective K_ret of §9, and more sharply loses at least sum_C(1-c_beta,C) times each local graph Schur pulled back along its actual retained transport Jacobian. This is a genuine globally signed action comparison and exact flat Hessian sign at arbitrary finite beta; it neither identifies the full interacting correlation with a classical minimizer nor gives a bound on the physical transfer spectrum. In particular the soft Maxwell reference survives in this flat comparison. A small RELATIVE action correction can still accumulate extensively in the normalized interacting law. No inequality for signed connected covariances follows from (98.16) alone. The §57 nonlinear mixed connected forcing, including the untouched interaction and field-dependent Hessians, and the actual common physical exponent remain unpaid. Only fundamental SU2 here; extension to all compact simple groups is not asserted. Do not promote this finite-graph result to a gap or reopen fixed smooth diagonal transport.
+
+### 11.4 Verification
+
+[Exact checker](../../scripts/check_ym_p98_twisted_wire.py) 0f3af23b: local OPENBLAS_NUM_THREADS=1 timeout 90s Python, 10193 exact assertions PASS, local Git blob a81f663415fe5d237591ad0d71b86bbf84f030d0 matches committed readback. Direct independent S3 coordinate moments versus wire pairings on repeated/parallel edge inventories, literal 24-edge root-star cycles, signed noncommuting quaternion unit holonomies, gauge covariance, second-order holonomy jets and gradient annihilation. Tests check finite coefficients, not the all-order analytic argument or continuum Yang–Mills. [Reproducible visualization](../../scripts/plot_ym_p98_twisted_wire.py) 6838db55, blob af8f5abc13a9744e330292d474f15ad9eb2aab39 verified local/remote; rendered and inspected. Singleton Bessel curve is a numerical diagnostic of the exact one-link formula, not root-star quadrature or Wilson physical data. [Lean scalar proof source](../../Artifacts/ym-terminal-frontier/P98TwistedWire.lean) 1caeacaa, finite product bound and entropy sign algebra, source-written pending kernel, no analytic Haar theorem formalized there. No independent analytical acceptance, full continuous Wilson integration, CI, master mutation or merge. Both Clay flags false.
