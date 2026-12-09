@@ -29,3 +29,5 @@ Reuse existing F3 cut elimination with original row combinations, now optionally
 Dense heldout: single seam final source 0 cuts, five witnesses remain valid at slightly higher work; k64t0 UNKNOWN at80M,107621 vs107797 nodes. Two-row hard source 0 cuts,106984 nodes. Connected rank cap96:73 eligible states,56 replayed modular obstructions;105729 nodes vs107797, degree ordered105915; caps24/48 no eligible cuts. No benefit on the unresolved dense case; all these are opt-in. A useful next step is actual wider boundary/rank-aware discovery and the cost of discovering compatible nonlinear lifts, not claiming low rank from F3 consistency alone. The old width-gate policy remains the strongest tested acquisition-capacity comparator.
 
 P0: C1 uniform affordable original witness acquisition open; C2 portable proof cells, native fixed-code lowering and common ordinary-machine clock open; H1 universal calibrated original-machine failure open; H2 native conditional composition open, D=1440 max(1,p)^2; S1 universal successful-bound existence open.
+
+Continuation: [§141 connected affine F3 boundary and original Boolean lift guard](PNPF3AffineBoundary20261209.md).
