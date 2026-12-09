@@ -1,0 +1,601 @@
+{
+  "status": "PUBLISHED_ENERGY_SCALE_AND_BOUNDARY_IDENTIFIABILITY_REAUDITED",
+  "head_before": "0bd1b090a8f8f2c4a09e4ca8d45493c32d5e37ec",
+  "source": {
+    "doi": "10.1029/2024JA032633",
+    "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JA032633",
+    "duration_s": 8100,
+    "local_cube_J": 7700000000,
+    "regional_joule_J": 12400000000000,
+    "regional_friction_J": 7300000000000,
+    "regional_ionization_J": 8700000000000,
+    "local_mean_W": 950617.2839506173,
+    "regional_joule_mean_W": 1530864197.5308642,
+    "regional_friction_mean_W": 901234567.9012346,
+    "extrapolation_ratio": 1610.3896103896104,
+    "scope": "published modeled/reconstructed heating, not terminal work; EM proxies alternatives; kinetic deposition not independently additive at a wider upstream boundary"
+  },
+  "retrieval_attempts": [
+    {
+      "archive": "NASA monthly HRO 1min",
+      "url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201712.asc",
+      "result": "web fetch rejected size 13392000 bytes; direct download failed"
+    },
+    {
+      "archive": "NASA HAPI info and 5min subset",
+      "result": "web inaccessible"
+    },
+    {
+      "archive": "OMNIWeb CGI subset",
+      "result": "web inaccessible"
+    },
+    {
+      "archive": "IMAGE",
+      "result": "web inaccessible"
+    }
+  ],
+  "bound": {
+    "exterior_upper_J": null,
+    "other_input_upper_J": null,
+    "storage_release_upper_J": null,
+    "mandatory_loss_lower_J": 0,
+    "useful_lower_J": 0,
+    "useful_upper_J": null,
+    "status": "UNIDENTIFIED_UPPER",
+    "interpretation": "0 is a trivial nonnegative useful-work bound, not a measured zero. No finite upper identified from current observations; not physically infinite energy."
+  },
+  "simulated_boundary": {
+    "receipt": "solar_lower_boundary_receipt_20261126.json",
+    "blob": "0ad3aebca08e36ff2155835b59cebe7594c7acac",
+    "reported_200s_net_upstream_GW": 13.721687047053322,
+    "conditional_nonnegative_lower_exit_interval_GW": [
+      0,
+      13.721687047053322
+    ],
+    "scope": "prior Lin diagnostic, only if same restored boundary with no other input and nonnegative remaining net exits/loss; not fixed-source upper across changed loading, not EISCAT observation"
+  },
+  "independent_passive_evidence": {
+    "url": "https://space.fmi.fi/gic/man_ascii/",
+    "scope": "public annual measured GIC archive includes 2017; exact event samples not retrieved, missing/quality cautions from provider, current alone not terminal work; separate location and boundary; no infrastructure design or operation inferred"
+  },
+  "physical_admission": false,
+  "execution": "publication and archive access checked; arithmetic on rounded source values; no new raw replay or local solver/kernel/CI; existing fixture family extended only; Hartinger and Simpson/Bahr publications and catalogue inspected in later cut, no new raw bytes",
+  "independent_passive_field_observations": {
+    "status": "PUBLISHED_SIMULTANEOUS_PASSIVE_FIELD_OBSERVATIONS",
+    "source": {
+      "authors": "Hartinger, Shih, Lucas, Murphy, Kelbert, Baker, Rigler, Bedrosian (2020)",
+      "doi": "10.1029/2020GL089441",
+      "url": "https://pubs.usgs.gov/publication/70215191",
+      "sections": "2 and 3, Figures 3 and 4",
+      "scope": "Reported direct measured ULF perturbation amplitudes, not reprocessed original arrays or statistical confidence bounds"
+    },
+    "cases": [
+      {
+        "date": "2011-10-24",
+        "reported_period_s_approx": 120,
+        "electric_amplitude_V_per_km": [
+          0.3,
+          0.4
+        ],
+        "electric_component": "north-south",
+        "magnetic_amplitude_nT": [
+          10,
+          15
+        ]
+      },
+      {
+        "date": "2012-07-15",
+        "reported_period_s_approx": 300,
+        "electric_amplitude_V_per_km": [
+          0.5,
+          1
+        ],
+        "magnetic_amplitude_nT_approx": 100
+      }
+    ],
+    "coordinated_case": {
+      "date": "2014-09-25",
+      "wave": "plasmaspheric virtual resonance",
+      "observations": "satellite, radar and ground; ten EMScope stations with direct simultaneous horizontal E and B; 1 s cadence; measured/modelled E kept separate",
+      "scope": "independent observational transport evidence, not December 2017 or loaded test"
+    },
+    "independent_data": {
+      "authors": "Simpson and Bahr",
+      "paper_doi": "10.1029/2019SW002432",
+      "dataset_doi": "10.5285/59d3c54d-8179-4904-8ee7-1a81564ed893",
+      "event": "2017-09-08",
+      "channels": [
+        "Hx",
+        "Hy",
+        "Hz",
+        "Ex",
+        "Ey"
+      ],
+      "site_count": 7,
+      "archive_status": "catalogue verified; DOI target inaccessible via web; catalogue Data link resolves to search interface, not bytes; no raw retrieval"
+    },
+    "followup": {
+      "doi": "10.1029/2024SW004046",
+      "scope": "Independent 2011-10-25 coordinated natural event, simultaneous multi-scale E/B perturbations; not the 2011-10-24 Hartinger event"
+    },
+    "measurement_limit": "Perturbation amplitudes alone do not identify signed normal E cross H, time-average work, background terms, aperture integral or terminal power. No physical source upper inferred. Existing joint gate unchanged; no operation, site selection or hardware prescription.",
+    "raw_replay": false,
+    "physical_admission": false
+  },
+  "historical_direct_load_comparator": {
+    "status": "PUBLISHED_LOADED_CURRENT_AND_RECHARGE_NOT_CERTIFIED_SUSTAINED_NET",
+    "authors": "Holzworth, Dazey, Schnauss and Youngbluth",
+    "publication": "Geophysical Research Letters 8(7), 783–786, July 1981",
+    "doi": "10.1029/GL008i007p00783",
+    "catalogue": "https://ntrs.nasa.gov/citations/19810057006",
+    "event": "1980-10-23",
+    "source_family": "atmospheric global electric circuit plus unresolved local convective/corona contribution; not ULF or independently solar-wind funded",
+    "source_locations": "Observations and Figures 2–3 pp. 784–785; discussion p. 786; screenshot checked",
+    "published_observations": {
+      "typical_steady_loaded_current_order_uA": "10",
+      "nominal_gross_resistive_dissipation_W": "0.1",
+      "separate_figure3_nominal_plateau_gross_dissipation_W": "0.4",
+      "initial_storage_J_approx": "52",
+      "impedance_scale_ohm": "10^10",
+      "recharge_time_constant_s": "25.5"
+    },
+    "scope": "Arithmetic gross estimates at historical measured conditions only; not an uncertainty interval, not a measured sustained useful electrical export, not a full source I–V identification. Open-circuit and loaded corona conditions differ. Calibration, support equipment, weather/convection, complete costs, exact synchronous load duration and restored complete storage unavailable. No reconstruction, parameter selection, extrapolation or physical operating prescription.",
+    "gate": {
+      "clock_seconds": null,
+      "useful_work_J": null,
+      "external_paid_J": null,
+      "storage_change_J": null,
+      "other_natural_upper_J": null,
+      "restored": false,
+      "selected_natural_signed_lower_J": null,
+      "observed_cycle_mean_W": [
+        null,
+        null
+      ],
+      "sustained_net_W": null
+    },
+    "raw_trace_replayed": false,
+    "physical_admission": false
+  },
+  "independent_path_measurement_geometry": {
+    "authors": "Yusuke Ebihara",
+    "doi": "10.1186/s40623-026-02536-2",
+    "published": "2026-09-29",
+    "sections": "5, Eq. 38, conclusion 4–5",
+    "scope": "High-impedance ideal voltmeter reading includes both electrostatic ground potential difference and induced lead-path integral. If total surface field already includes both contributions, do not double count an extra ground-potential term. Contact and instrument effects excluded by paper idealization. No new ground terminal impedance measurement.",
+    "dataset_doi": "10.5281/zenodo.20953498",
+    "dataset_role": "FDTD simulation archive; not raw measured load"
+  },
+  "secondary_capture_comparator": {
+    "authors": "Daniel S. Helman",
+    "doi": "10.1002/gch2.202000029",
+    "publication_year": 2020,
+    "section": "2.3",
+    "reported_event_capture_J_approx": 30,
+    "scope": "Secondary report of Ariza González storm-event capacitor capture; equipment failure reported. No full work clock, restored-cycle cost or independent source attribution. Not added to fair-weather or ULF budget."
+  },
+  "loaded_observation_followup": {
+    "status": "DIRECT_TERMINAL_HISTORY_STILL_UNIDENTIFIED",
+    "geoelectric_history": {
+      "authors": "Lyon, Richardson and Baillie",
+      "doi": "10.5194/gi-14-295-2025",
+      "publication_date": "2025-11-07",
+      "years": [
+        2012,
+        2024
+      ],
+      "scope": "Long-term direct field monitoring, externally powered high-impedance electronics; tidal signatures and space-weather variations both present. Reported survey cross-axis coupling ~21% and component attenuation ~2% for one installation, not universal calibration bounds. No independently measured loaded source work or fixed source attribution.",
+      "archive": "https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=efield&iaga_codes=ler",
+      "raw_replay": false
+    },
+    "rotation_comparator": {
+      "source_family": "disputed Earth rotational kinetic energy hypothesis, not solar/ULF or GEC",
+      "authors": "Christopher F. Chyba, Kevin P. Hand, Thomas H. Chyba",
+      "doi": "10.1103/PhysRevResearch.7.013285",
+      "publication_date": "2025-03-19",
+      "correction_date": "2025-05-28",
+      "sections": "VI B–D, Fig. 3/5, Appendix B; PDF pp. 8,9,11 inspected",
+      "reported_emf_microV": [
+        "17.3",
+        "1.5"
+      ],
+      "reported_current_nA": [
+        "25.4",
+        "1.5"
+      ],
+      "uncertainty_scope": "reported fit plus/minus values; not certified simultaneous bounds",
+      "reported_inferred_resistance_ohm": [
+        "683",
+        "74"
+      ],
+      "nominal_separate_reading_product_W": "43942/100000000000000000",
+      "scope": "Voltage and current measured in distinct multimeter modes, not synchronous terminal work. Product is arithmetic signal scale only, no useful-power lower. Same authors' second-location voltage comparison not independent replication. Inferred resistance is not independent same-load resistor evidence. No operating prescription.",
+      "rival_evidence": [
+        {
+          "doi": "10.1103/PhysRevApplied.10.054023",
+          "year": 2018,
+          "scope": "Independent different apparatus test reports voltage more than three orders below prediction; 2025 authors dispute applicability."
+        },
+        {
+          "doi": "10.1103/6qlw-cjr2",
+          "date": "2026-06-02",
+          "scope": "Wijngaarden theoretical objection"
+        },
+        {
+          "doi": "10.1103/fwtw-h9xd",
+          "date": "2026-06-02",
+          "scope": "Authors' response disputes rigid field-translation premise in diffusive case."
+        }
+      ],
+      "dataset": {
+        "doi": "10.5281/zenodo.14676436",
+        "version": "v4",
+        "file_hashes_md5": {
+          "dataset_Fig3.xlsx": "c08d3bfc1a554c3dcb365af089af4359",
+          "dataset_Fig5.xlsx": "2697f0c77462bf443ddc90a800f111e8"
+        },
+        "scope": "Catalogue inspected; Fig5 binary retrieval web decoder failed; no raw bytes/replay."
+      },
+      "physical_admission": false
+    },
+    "terminal_work_bounds_J": [
+      null,
+      null
+    ],
+    "sustained_net_W": null,
+    "physical_admission": false
+  },
+  "terminal_evidence_disposition_20261202": {
+    "status": "NO_ADMITTED_SAME_BOUNDARY_ULF_TERMINAL_WORK_RECEIPT",
+    "sources": [
+      {
+        "doi": "10.1002/2017SW001635",
+        "authors": "Mac Manus et al.",
+        "year": 2017,
+        "role": "historical current observations and separation of nonnatural earth-return currents",
+        "scope": "Near-continuous current archive 2001–2015. Corrected currents and geomagnetic correlation demonstrate coupling but do not identify signed natural source effort, complete terminal power or storage/cost. No asset-level data or configurations copied."
+      },
+      {
+        "doi": "10.1029/2026SW004966",
+        "authors": "Feng et al.",
+        "published": "2026-06-17",
+        "role": "distinguish reactive power response from useful real work",
+        "scope": "Five-year retrospective study, eight events with detected saturation-associated reactive response. Operational background removal required. Reactive power is not mean active power or energy supplied by space weather; externally energized apparatus. No asset-level data copied."
+      },
+      {
+        "doi": "10.1029/2025JA034968",
+        "year": 2026,
+        "role": "independent ionospheric dissipation reconstruction",
+        "scope": "Article notes separately inferred current and field may produce nonphysical apparent negative Joule heat. Published database is reconstructed heating, not terminal work.",
+        "archive": "https://doi.org/10.5281/zenodo.19084965"
+      }
+    ],
+    "admission_requirements": {
+      "same_loaded_terminal": "unpaid",
+      "complete_synchronous_real_power_or_independent_resistor": "unpaid",
+      "natural_source_partition": "unpaid",
+      "external_paid_work": "unpaid",
+      "storage_change_and_return": "unpaid",
+      "availability_and_repeatability": "unpaid"
+    },
+    "physical_ulf_terminal_work_J": [
+      null,
+      null
+    ],
+    "sustained_net_W": null,
+    "physical_admission": false,
+    "raw_replay": false,
+    "scope": "Public retrospective scientific evidence review, not grid modeling, operating guidance, or receiver design. No class-wide upper inferred. Historical loaded atmospheric DC comparator retained separately."
+  },
+  "event_acquisition_acceptance_20261202": {
+    "status": "SOURCE_WRITTEN_LOCAL_ACCEPTANCE_READY_RAW_BLOCKED_HERE",
+    "event": "2017-12-18T03:15:00Z/2017-12-18T05:30:00Z",
+    "duration_s": 8100,
+    "primary_publication": "10.1029/2024JA032633",
+    "omni_product": "OMNI_HRO_1MIN",
+    "omni_doi": "10.48322/45bb-8792",
+    "product_metadata": "https://spase-metadata.org/NASA/NumericalData/OMNI/HighResolutionObservations/Version1/PT1M",
+    "format_documentation": "https://omniweb.gsfc.nasa.gov/html/HROdocum.html",
+    "alternative_catalogues": [
+      "https://api.heliocloud.org/cloudcatalog?id=OMNI_HRO_1MIN",
+      "https://amda.irap.omp.eu/service/hapi"
+    ],
+    "retrieval_this_cut": "CDAWeb HAPI metadata and subset, AMDA HAPI metadata, HelioCloud catalogue and SPDF directory inaccessible through web. NASA documentation and product catalogues accessible. No bytes acquired.",
+    "expected_minutes": 135,
+    "expected_ground_timestamps_per_station": 810,
+    "source_owner": "scripts/solar_earth_event_observation_join.py",
+    "acceptance_runner": "scripts/run_solar_maxcut_local.sh",
+    "acceptance_state": "PARTIAL_LOCAL_EXECUTION_15_FIXTURE_GROUPS_PASS_FULL_RUNNER_NOT_EXECUTED",
+    "event_equivalent_target_work_J": {
+      "1": "8100",
+      "1000": "8100000",
+      "1000000": "8100000000",
+      "1/1000": "81/10"
+    },
+    "target_scope": "Arithmetic work equivalents for the event duration only; not sustained targets or demonstrated harvestable energy. Bow-shock time-shifted single-point averages are not a surface integral or a pointwise physical envelope; nonlinear work cannot be recovered from products of means without joint residual bounds.",
+    "actual_physical_useful_upper_J": null,
+    "actual_physical_net_lower_J": null,
+    "physical_admission": false
+  },
+  "local_p0_execution_20261202": {
+    "status": "PARTIAL_LOCAL_EXECUTION_PASS",
+    "tested_head": "cbe9a1db17eb426a957bceebb3f33943318a904a",
+    "environment": {
+      "python": "3.13.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0",
+      "agda_available": false,
+      "ci": false,
+      "timeout_per_stage_s": 90
+    },
+    "transport": "GitHub connector returned source text; direct raw GitHub network failed DNS in container. Five complete source files manually transferred and Git blob hashes verified. Observation and source-history runs used only verbatim arithmetic dependency definitions from original owners; full dependency import tree not loaded. Gate and receiver focused slices transferred from original sources; per-definition FNV-1a 32-bit and character length checked against connector text. No full runner execution claimed.",
+    "complete_file_default_entry_points": [
+      {
+        "path": "scripts/solar_earth_mhd_boundary_work.py",
+        "blob": "a94cdc4615b7e2c14d2257ae4766bd7bd62eabf9",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [
+          "PASS signed total MHD face work, disjoint matter and EM terms"
+        ],
+        "scope": "complete file, original imports"
+      },
+      {
+        "path": "scripts/solar_earth_event_observation_join.py",
+        "blob": "8bdf50288d96d00bf35616b2eacf6cbaee8055d9",
+        "args": [
+          "--fixture"
+        ],
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [
+          "PASS archive format, signed fill, event support and overlap controls"
+        ],
+        "scope": "complete file, original imports; no real radar input"
+      },
+      {
+        "path": "scripts/solar_earth_frozen_receiver_accuracy.py",
+        "blob": "3266f6ce1d2a8568d580c5a5d0a76b41e376a95b",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [],
+        "scope": "default fixture only; no --work or original historical frozen-model replay"
+      },
+      {
+        "path": "scripts/solar_earth_observation_certificate.py",
+        "blob": "2711cc30c56a950872300ee41bf15706a50f967b",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 5,
+        "stdout": [
+          "PASS signed partial covariance certificate, trace and hidden residual controls",
+          "PASS signed flux objective, missing phase, scale residual and direct observation controls",
+          "PASS signed wind exchange, mixed-scale cancellation and missing-moment controls",
+          "PASS signed terminal moments, missing cross moment and current-only dissipation controls",
+          "PASS signed source effort partition, identical terminal observation and unpaid attribution controls"
+        ],
+        "scope": "complete exact owner with verbatim clean, psd, covariance_work, zero dependency slices; not full dependency tree"
+      },
+      {
+        "path": "scripts/solar_earth_source_history_budget.py",
+        "blob": "2a94d3bd35339964602f291b618b8c0f722549d6",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 2,
+        "stdout": [
+          "PASS exact covariance and net history arithmetic controls",
+          "PASS indexed source/material work, paired covariance and missing-clock controls"
+        ],
+        "scope": "complete exact owner with exact observation owner and original arithmetic slices"
+      }
+    ],
+    "focused_dependency_slice_runs": [
+      {
+        "path": "scripts/solar_earth_joint_feasibility_gate.py",
+        "blob": "1423a191a6feefc245993a933384c04f3e1c9dbd",
+        "exit": 0,
+        "fixture_groups": 4,
+        "stdout": [
+          "PASS correlated history gate, paired cancellation, class funding and return controls",
+          "PASS direct observed work, storage debit and incomplete clock controls",
+          "PASS natural contrast, missing confounder and reversed association controls",
+          "PASS direct signed terminal history, missing bin and actual clock controls"
+        ],
+        "scope": "original selected definitions and fixture functions only; legacy fixture, standalone joint_uncertainty_fixture and partition_fixture not executed"
+      },
+      {
+        "path": "scripts/solar_earth_joint_receiver_fibre.py",
+        "blob": "46aa25c6723a03a448f68ae37259f42b8c41e228",
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [
+          "PASS joint action, trace-negative control and exact outer-certificate fixtures"
+        ],
+        "scope": "joint_target_fixture and verbatim upstream feedback/passivity arithmetic; original material and passive-history fixtures not executed"
+      }
+    ],
+    "source_slice_checks": {
+      "method": "FNV-1a 32-bit over function source characters and exact character length, excluding trailing whitespace; not a cryptographic file verification",
+      "all_matched": true,
+      "original_common_source_blob": "88e1b9866454cd0e58453a49455ac691302d8c1f",
+      "common_source": {
+        "clean": [
+          "49b5ec4d",
+          48
+        ],
+        "psd": [
+          "7b721da7",
+          83
+        ],
+        "covariance_work": [
+          "0173b3b4",
+          174
+        ]
+      },
+      "original_upstream_blob": "c5c10b7c15df8c012d5d0d14b07e37dc201b45f9",
+      "upstream": {
+        "h": [
+          "ad92c22f",
+          25
+        ],
+        "zero": [
+          "9bdd2d08",
+          103
+        ],
+        "passive": [
+          "e98a8d73",
+          61
+        ],
+        "split": [
+          "e988ce51",
+          240
+        ],
+        "target_sheet_fibre": [
+          "9c94c8fd",
+          979
+        ]
+      },
+      "original_state_fibre_blob": "997e3deee1b767b5cf4ec4601b777ba510333815",
+      "state_fibre": {
+        "q": [
+          "99ed9328",
+          102
+        ]
+      },
+      "gate": {
+        "q": [
+          "ebb33236",
+          102
+        ],
+        "interval": [
+          "e2081496",
+          204
+        ],
+        "net_row": [
+          "b9551f61",
+          761
+        ],
+        "maximum_bound": [
+          "cb4ca7ac",
+          469
+        ],
+        "compare": [
+          "4cfaf20b",
+          1891
+        ],
+        "joint_uncertainty": [
+          "2886fdfe",
+          4738
+        ],
+        "absolute_target": [
+          "c0987d0d",
+          861
+        ],
+        "exact_work": [
+          "a83b1f03",
+          153
+        ],
+        "certified_candidate": [
+          "68a8e0df",
+          1590
+        ],
+        "whole_class_funding_outer": [
+          "189c62f3",
+          1348
+        ],
+        "correlated_history_gate": [
+          "41976db5",
+          5597
+        ],
+        "correlated_gate_fixture": [
+          "6401fd49",
+          2346
+        ],
+        "observed_load_work": [
+          "03ca5f0f",
+          2665
+        ],
+        "observed_load_fixture": [
+          "7d3e09a9",
+          886
+        ],
+        "natural_state_contrast": [
+          "83823979",
+          1236
+        ],
+        "natural_state_contrast_fixture": [
+          "07acd6b6",
+          794
+        ],
+        "observed_terminal_history": [
+          "aeb24650",
+          2668
+        ],
+        "observed_terminal_history_fixture": [
+          "33117cd1",
+          1374
+        ]
+      },
+      "receiver": {
+        "effective_source": [
+          "d389718f",
+          679
+        ],
+        "outer_target": [
+          "1b5342b3",
+          1096
+        ],
+        "passive_action_certificate": [
+          "62e7dbac",
+          2017
+        ],
+        "target_action_audit": [
+          "1a126b83",
+          999
+        ],
+        "quadratic_outer_certificate": [
+          "0bc8e7f7",
+          1290
+        ],
+        "joint_target_fixture": [
+          "fee9d0a8",
+          1991
+        ]
+      }
+    },
+    "totals": {
+      "fixture_groups_passed": 15,
+      "fixture_groups_failed": 0,
+      "complete_source_file_entrypoints_executed": 5,
+      "full_original_import_tree_entrypoints": 3,
+      "dependency_slice_entrypoints": 2,
+      "focused_partial_owners": 2,
+      "unexecuted_owner": "scripts/solar_earth_planetary_history_bounds.py"
+    },
+    "archive_attempts": [
+      {
+        "product": "omni",
+        "exit": 1,
+        "attempts": 2,
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      {
+        "product": "image",
+        "exit": 1,
+        "attempts": 1,
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      }
+    ],
+    "raw_archive_replay": false,
+    "full_runner_pass": false,
+    "kernel_acceptance": false,
+    "physical_admission": false,
+    "physical_net_lower_J": null,
+    "physical_useful_upper_J": null
+  }
+}

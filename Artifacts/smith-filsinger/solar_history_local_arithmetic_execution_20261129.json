@@ -1,0 +1,55 @@
+{
+  "baseline": "ccdd3d8916427852f6bea9e50522ea92f8a4b93e",
+  "environment": {
+    "sympy": "1.14.0",
+    "execution": "local container",
+    "timeout_seconds": 90
+  },
+  "modules": [
+    {
+      "path": "scripts/solar_steelman_history_clock.py",
+      "blob": "695591916bc8675c6b2282e2f5ee49ba0cfee4b0",
+      "checks": 4,
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/solar_steelman_history_defect_replay.py",
+      "blob": "269f25635dcbcc52f5bec9f7318d787a8b8692b8",
+      "checks": 2,
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/solar_steelman_history_harmonic_enclosure.py",
+      "blob": "34ba06c4f9e163c87a5a4449ae4609fcc35451b8",
+      "checks": 3,
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/solar_steelman_history_polynomial_defect.py",
+      "blob": "053df1b13f02e684c3c84b9ea4517d51e95ea774",
+      "checks": 4,
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/solar_steelman_history_residual.py",
+      "blob": "e3558c646f18c5089f2e5e9dcc33042b70f0021a",
+      "checks": 3,
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/solar_steelman_history_local_growth.py",
+      "blob": "1d40064fb0aed00ef68e2ca442ed15a4a57614e2",
+      "checks": 2,
+      "exit_code": 0
+    }
+  ],
+  "additional": {
+    "seed": 369,
+    "degree": 8,
+    "rounding_controls": 100,
+    "float_rejection": 1,
+    "exit_code": 0
+  },
+  "total": 119,
+  "limitations": "Original arithmetic fixtures and independent rounding controls only; no distributed assembly, tangent parity, kernel or physical acceptance."
+}

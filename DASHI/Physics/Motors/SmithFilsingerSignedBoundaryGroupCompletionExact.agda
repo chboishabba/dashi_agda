@@ -175,18 +175,18 @@ sameSignedAddCongruenceRight :
   sameSignedWork (combinedPorts a c) (combinedPorts b c)
 sameSignedAddCongruenceRight a b c ab =
   Cycle.trans
-    (solve 4
-      (λ ai ao bi bo →
+    (solve 6
+      (λ ai ao bi bo ci co →
         ((ai :+ ci) :+ (bo :+ co))
           := ((ai :+ bo) :+ (ci :+ co)))
-      refl ai ao bi bo)
+      refl ai ao bi bo ci co)
     (Cycle.trans
       (Cycle.cong (λ z → z + (ci + co)) ab)
-      (solve 4
-        (λ ai ao bi bo →
+      (solve 6
+        (λ ai ao bi bo ci co →
           ((bi :+ ao) :+ (ci :+ co))
             := ((bi :+ ci) :+ (ao :+ co)))
-        refl ai ao bi bo))
+        refl ai ao bi bo ci co))
   where
     ai : Nat
     ai = DirectedSignedWork.incoming a
