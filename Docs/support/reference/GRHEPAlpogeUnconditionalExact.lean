@@ -346,4 +346,10 @@ theorem exhausted_character_glue {q lo mid hi : ℕ} {R : Type*} [Semiring R]
 #print axioms Dashi.GRHJournalEuclideanExact.resident_bin_lt
 #print axioms Dashi.GRHJournalEuclideanExact.resident_lift_unique
 
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_add
+#print axioms Dashi.GRHJournalEuclideanExact.unit_nonunit_partition
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_sideband
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_reopen
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_lt
+
 end Dashi.GRHEPAlpogeUnconditionalExact

@@ -49,7 +49,8 @@ EXPECTED = ({PREFIX+n for n in NAMES} | {ARITH_PREFIX+n for n in ARITH_NAMES} |
     {'Dashi.GRHJournalEuclideanExact.'+n for n in
      ('frameTrace_exact','frameTrace_next','frameTrace_exhausted',
       'frameTrace_histogram_exact','frameTrace_character_readout',
-      'histFold_append','fixedMode_add','fixedMode_reopen','fixedMode_reopen_assoc','histMass_add','resident_bin_lt','resident_lift_unique')})
+      'histFold_append','fixedMode_add','fixedMode_reopen','fixedMode_reopen_assoc','histMass_add','resident_bin_lt','resident_lift_unique',
+      'coarseBin_add','unit_nonunit_partition','coarseBin_sideband','coarseBin_reopen','coarseBin_lt')})
 
 
 def git(root, *args):
@@ -150,7 +151,7 @@ def self_test():
     import tempfile
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
-    assert len(EXPECTED) == 55 and len(audit(good)) == len(EXPECTED)
+    assert len(EXPECTED) == 60 and len(audit(good)) == len(EXPECTED)
     leaf = "'Dashi.EPReceipt.receipt_count' depends on axioms: [Classical.choice]"
     assert audit(leaf, {'Dashi.EPReceipt.receipt_count'}) == {
         'Dashi.EPReceipt.receipt_count':['Classical.choice']}
@@ -180,7 +181,7 @@ def self_test():
     except ValueError: pass
     else: raise AssertionError('accepted mismatched package pin')
     print('PASS: shared package pins and mismatch refusal')
-    print('PASS: comment/import parsing, fifty-five axiom receipts, three receipt refusals, graph order and three graph refusals')
+    print('PASS: comment/import parsing, sixty axiom receipts, three receipt refusals, graph order and three graph refusals')
 
 
 def main():

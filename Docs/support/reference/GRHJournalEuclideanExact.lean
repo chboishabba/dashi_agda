@@ -311,4 +311,51 @@ theorem resident_lift_unique {n m B p : ℕ}
     (hn : n≤B) (hm : m≤B) (hp : B<p) (he : n%p=m%p) : n=m := by
   simpa only [Nat.mod_eq_of_lt (hn.trans_lt hp),Nat.mod_eq_of_lt (hm.trans_lt hp)] using he
 
+-- Original residue fold, including residue zero and nonunits.
+-- The predicate uses actual Nat.Coprime, not an arbitrary lost channel.
+def coarseBin {Q q : ℕ} (H : Fin Q → ℕ) (a : Fin q) : ℕ :=
+  ∑ i : Fin Q, if i.val % q=a.val then H i else 0
+
+def unitBins {Q : ℕ} (H : Fin Q → ℕ) : Fin Q → ℕ :=
+  fun i => if i.val.Coprime Q then H i else 0
+
+def nonunitBins {Q : ℕ} (H : Fin Q → ℕ) : Fin Q → ℕ :=
+  fun i => if i.val.Coprime Q then 0 else H i
+
+theorem coarseBin_add {Q q : ℕ} (A B : Fin Q → ℕ) (a : Fin q) :
+    coarseBin (histAdd A B) a=coarseBin A a+coarseBin B a := by
+  classical
+  unfold coarseBin histAdd
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : i.val % q=a.val <;> simp [h]
+
+theorem unit_nonunit_partition {Q : ℕ} (H : Fin Q → ℕ) :
+    histAdd (unitBins H) (nonunitBins H)=H := by
+  funext i
+  by_cases h : i.val.Coprime Q <;> simp [histAdd,unitBins,nonunitBins,h]
+
+-- A fine nonunit may become a coarse unit: both sides are folded to
+-- the same coarse address before addition, not filtered at the output.
+theorem coarseBin_sideband {Q q : ℕ} (H : Fin Q → ℕ) (a : Fin q) :
+    coarseBin H a=coarseBin (unitBins H) a+coarseBin (nonunitBins H) a := by
+  rw [← coarseBin_add,unit_nonunit_partition]
+
+theorem coarseBin_reopen {Q q : ℕ} (old suffix : List (Fin Q → ℕ))
+    (a : Fin q) (paid : ℕ) (hpaid : paid=coarseBin (histFold old) a) :
+    coarseBin (histFold (old++suffix)) a=
+      paid+coarseBin (histFold suffix) a := by
+  rw [histFold_append,coarseBin_add,hpaid]
+
+theorem coarseBin_lt {Q q p B : ℕ} (H : Fin Q → ℕ) (a : Fin q)
+    (hm : histMass H≤B) (hp : B<p) :
+    coarseBin H a<p := by
+  have h : coarseBin H a≤histMass H := by
+    unfold coarseBin histMass
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases he : i.val % q=a.val <;> simp [he]
+  exact (h.trans hm).trans_lt hp
+
 end Dashi.GRHJournalEuclideanExact
