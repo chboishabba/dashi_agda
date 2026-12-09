@@ -12,7 +12,31 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Pass 30 — source reconciliation (8 December 2026)
+
+**GR F8 W102.** Localized outer harmonic hierarchy gives trace margins 55/512 and 23/128; the original two vector sectors admit a k-independent variable-time energy estimate with complete inner derivative flux cancellation, given stated forcing and homogeneous mixed data. Frozen non-turning high-frequency charts give a reduced forced normal amplitude inverse. The restricted scalar/longitudinal local positive flux ansatz is obstructed by diag(8K,-6w), not physical instability. Intermediate clock detuning, turning/glancing, finite-frequency complement, scalar constrained symmetrizer, joint Gauss/harmonic/skew compatibility, nonlinear coupled source and actual native replay remain. Eight source-reported grouped SymPy controls, not full coupled run. [W102 original ledger](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/roadmaps/EngineeredGravityTerminalClosureW85_20261204.md).
+
+
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+The new constructive polygon lift is a comparison of chart-transition geometry, not a source-preserving Einstein–Israel completion. For a continuous nonzero complex path with witnessed lower norm m, Lipschitz modulus L and rational samples of error eps<=m/8, choose n>=max(1,4L/m). The polygon is within 3m/8 of the true path; straight homotopy avoids zero, and adjacent segment ratios have positive real part. Closed paths with common endpoint sample have the true winding; open lifted argument has endpoint error <=2eps/(m-eps). A branch-cut integer of the polygon need not be a stable true endpoint coordinate. Actual rotating Loewner transition exp(-iaTt) uses a certified rate box and rational Taylor remainder; no inference of Berry holonomy/Chern number or full PDE. Source reports 25 atlas bases, 14 closed lifts and six rotation lifts; Bishop real/path topology and native replay remain. [Attributed Loewner/Hopf proof and receipts](https://github.com/chboishabba/dashi_agda/blob/eb54965ac4ba7f2fcad6e64df461cfe7d43ff57a/Docs/roadmaps/LoewnerPleccativeResidualWeld20261207.md). A future seam application must retain the actual metric, action, junction source, constrained current and norm lower bound. No new gravity-specific source was inspected; the existing physical background, turning/glancing, joint-range and variable-time stability obligations are not discharged by this result.
+
+
 ### Separate original boundary and static source problems
+
+Exact 81-child reference rank and stable reopening concern a finite normalized conductor carrier, not accessible constrained scalar/longitudinal physical Hessian. Preserve original same-clock GR receiver and separate source obligations. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
+
+Original conductor real-coordinate Hilbert completion uses normalized finite orthogonal projections and explicit tail data; it is not the constrained Einstein–Israel physical Hessian or scalar/longitudinal coercivity producer. The same-clock GR adjoint and accessible constrained sector remain separate. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/ca1a58bbe462e1c6e00bde50de0405a716d3336e/Docs/proofs/PortfolioConductorTailCompletion20261207.md).
+
+Latest P47 diagonal mixed Ward probe concerns original Wilson signed relative-staple frame, not the constrained gravitational Hessian. Original accessible scalar/longitudinal coercivity remains, weighted adjoint and same-clock receiver retained. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).
+
+The recovered original covariant Wilson star weighted-window estimate concerns actual gauge curvature, not constrained gravitational longitudinal/scalar coercivity. Original GR weighted adjoint and same-clock receiver retained. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
+A relative-approximation spectral receiver is now written on the original Wilson transfer. It does not identify the accessible constrained Einstein–Israel Hessian, physical source currents or same-clock scalar/longitudinal operator; GR exact native owner remains #1547 4733536e. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
+
+The newer P.41 deterministic-coordinate retained Fisher floor and full regular-cycle lower response concern the original Wilson actor, not the constrained gravitational Hessian. No new GR native head since weighted adjoint and same-clock correction; actual scalar/longitudinal constrained response remains. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
+
+The current #1547 head 4733536e records the true weighted-order4 forward/adjoint source correction and same-clock t=12 receiver capture; old lookahead arrays cannot stand in for the original terminal state. The [signed conditional mark incidence theorem](https://github.com/chboishabba/dashi_agda/blob/cfa7821b4329e01b0c4146073a41353e82ac2d60/Docs/proofs/PortfolioShiftSignedIncidence20261207.md) is a probability-law comparison, not an accessible constrained Einstein–Israel Hessian. Original full same-clock A0/A1/C0/C1 capture, scalar/turning response and nonspherical Hamiltonian remain separate.
 
 The static matched Einstein–scalar–Vlasov W71 energy/momentum result and the dynamic F8 W101–W102 normal system are separate sources. [W101](https://github.com/chboishabba/dashi_agda/blob/ff4c514fa7418be332ca0cd376458b7827050c1a/Docs/proofs/EngineeredGravityF8JointAiryResonancesTensorEnergyW10120261206.md) uses e=k^(-1/3), x=n/e², z=ik/t+sigma/e and actual trace pair F=f(0)I+e g(0)R1+O(e²), G=f'(0)I+e g'(0)R1+O(e²). At a Dirichlet or Neumann zero use the nonvanishing opposite trace; leading allowed growth values at compact clock poles are negative, not a root existence assertion. The tensor equation rho f_tt=(b f_n)_n-k² c_s f-D f_t+rho S with D>0 yields uniform tensor energy. Strict subluminal large-k inverse is available for Re z>=Gamma.
 
@@ -25,6 +49,18 @@ The residual-cube donor in [actual six-lane shell proof §1](https://github.com/
 The variable-cutoff argument in [proof §16](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) only chooses a bound on an unchanged total NS energy derivative. It cannot be transplanted into W102 as a time-dependent F8 symmetrizer without controlling its derivative and original boundary terms. Likewise the exact kinetic block projector identities in §18 require a positive matched metric, not the full nonselfadjoint constrained scalar/longitudinal operator. The actual W102 joint-range, turning and scalar source obligations remain; no new physical estimate is claimed.
 
 For the distinct static W71 source, recover [actual momentum-source admission](https://github.com/chboishabba/dashi_agda/commit/059627f771def2fcb5cd382f49ed859336e867dd): weighted W55 kinetic norm K=int |d|²/C and bounded occupied current coefficient A_* give L² momentum control by A_*K; W59/W62 supply grad q in L³, so pi grad q lies in L^(6/5). Actual all-angular momentum inverse including l=2 is bounded on this finite-energy source. This does not close nonspherical Hamiltonian constraint, accessible Hessian or nonlinear stability. Keep dynamic W102 scalar/turning and compatible range separate. The shared analytic bounds elsewhere are not gravity symmetrizers.
+
+The [future-observation and field theorem §22](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) separates injective point charts from full linear field observability. On actual gravity joint constrained charts the dynamic residual must be tested on its own matched source and domains; finite observation rank cannot establish a forced range or a scalar symmetrizer. W71 momentum admission and W102 dynamic scalar/turning geometry remain distinct original targets.
+
+The actual NS resonance obstruction and P31 regularized upper Schur approximation (§§24–25 of [shared proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) distinguish chart removal from retained resonant dynamics, and upper variational control from invertible compatible range. Neither is an F8 scalar/turning inverse. Retain actual harmonic/Gauss/Israel chart and W71 Hamiltonian/Hessian independently.
+
+The [actual P32 upper metric](https://github.com/chboishabba/dashi_agda/blob/49349bb0e898fb22edc18d9c78ab92ce2c117a63/Docs/physics/YMClayTerminalLocalizedAdaptiveSchur20261207.md) shows how a positive diagnostic envelope can have a localized unregularized inverse without providing any physical lower Hessian. This is a useful negative control for the original F8 joint forced range and W71 accessible Hessian. Neither P32 nor the original NS large-gap chart supplies gravity coercivity; retain the distinct source constraints.
+
+Actual finite conductor coarse-product residual (§34 of [proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) bounds a quadratic projected source only under an actual conditional projection and certified L² tails. It does not apply automatically to F8 differential constraints, gradient products or boundary trace geometry. Keep original scalar/longitudinal joint compatible range and W71 accessible Hessian as independent payments.
+
+The actual separated-mark Gram comparison (§36 of [shared proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) is annealed on Wilson eliminated-link coordinates; it must not substitute for the gravity constrained physical Hessian. No new specialist GR endpoint recovered; original F8 scalar/turning joint range and W71 accessible Hamiltonian/Hessian remain.
+
+The latest actual P35 folded-boundary spectrum and dense SU(2) conditional variance (§39 of [proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) do not supply a physical GR constrained Hessian or joint compatible range. Original F8 scalar/turning and W71 accessible Hamiltonian/Hessian remain; no new independent gravity endpoint at inspected head.
 
 ### Scope of inherited mathematical tools — 6 December
 
@@ -976,3 +1012,31 @@ The original [centre](https://github.com/chboishabba/dashi_agda/blob/90f57229754
 ### W71 finite-energy all-angular momentum admission (4 December 2026)
 
 [Original W55/W70 weld](https://github.com/chboishabba/dashi_agda/blob/059627f771def2fcb5cd382f49ed859336e867dd/Docs/proofs/EngineeredGravityCenteredRadialCertificate20261204.md) now bounds the orthonormal-frame particle current j_k=int p d dp using the existing occupied kinetic norm K=int d²/C dp dSigma, pointwise weight A_*=ess sup int C e² dp and finite matter volume V_*. Thus ||j_k||_(6/5)<=V_*^(1/3) sqrt(A_* K). Scalar current j_s=±pi grad_h q has norm <=||pi||₂||grad_h q||₃ by actual regular center and decaying exterior. Isotropic coordinate conversion costs at most (1.002)^(3/2); W70 gives bounded all-angular minimum-norm weak momentum solution for these current variations and fixed constraint normalization constants. Additional terms in actual canonical variables, nonspherical Hamiltonian and accessible dynamics remain; no complete stability or new numerical/kernel execution.
+
+## 8 December 2026 — portfolio pass 21
+
+The conductor identity is a compatible quadratic-form identity, not the accessible constrained physical Einstein Hessian. The latter remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Returning-memory Schur complement is exact for a specified contraction, not an identified physical Einstein Hessian or constrained inverse. The physical Hessian producer remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+Two-input energy budget and positive-operator jet enclosure are finite/constructive mathematics. The accessible constrained physical Einstein Hessian is not thereby supplied. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+The weighted nested Gram determinant quotient has an exact Schur minimum and rank-sized bound. It is not an identified constrained Einstein Hessian; accessible original physical Hessian remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Source-visible character elimination is an exact finite binary contraction, not an identified constrained physical Einstein Hessian. Preserve the original constrained producer and calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+The block-root gauge and relative seam ribbon are original compact gauge constructions, not a constrained Einstein Hessian or GR physical-source correspondence. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Exact finite-field quadratic Gauss elimination is not a constrained real physical Einstein Hessian; original accessible Hessian remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).

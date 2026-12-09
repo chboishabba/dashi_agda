@@ -16,7 +16,33 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Pass 30 — source reconciliation (8 December 2026)
+
+**Future-observation finite source binding.** Six-state Agnotology generated certificate consumes original native transitions: one four-pair positive closure, ten separating words, five classes; all 36 ordered pairs class sound/complete and six exact reopenings are source-written. Three admitted one-step probes all necessary by explicit pair witnesses and sufficient by decoder (cost three), only that catalogue. Source reports exact serialized regeneration and 4096 quotient models, 65536 portfolio configurations; kernel unrun. This supplies a concrete finite observation consumer, not physical net, DHR localization, matter calibration or arbitrary external authority. [Original native certificate ledger](https://github.com/chboishabba/dashi_agda/blob/154c416390b729e106b944c87c70c86241ba8943/Docs/roadmaps/AgnotologyConsumerRelativeCoarseGraining20261208.md).
+
+Finite future quotient is not a localized transportable DHR sector or faithful physical fibre functor; original sector and naturality obligations remain.
+
+
+### Current source reconciliation — portfolio pass 28 (8 December 2026)
+
+On the actual E8 ramified lattice, spatial and dual digit sections give the character recursion F_n(p+81l)=F_(n-1)(tau_(n,p)Y_p)(l); the twiddle cannot be deleted. Actual quotient exponent is 3^ceil(n/2), not an independent C3^(4n) tensor. Dense output still costs 81^n entries; selected sparse coefficients can accumulate modular digit exponents without dense allocation. The latest checker explicitly covers depths 1–10, full-range sparse indices and dense depth <=2; inspection here is not a fresh execution or native Rust/GPU receipt. [Original character derivation](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/Docs/proofs/E8GlobalRamifiedFourier20261207.md); [Higher-root checker](https://github.com/chboishabba/dashi_agda/blob/dabf6f6f2bcb213256bc5c79db28a7cc96214345/scripts/check_e8_higher_root_pleccative.py). The signed finite character decomposition is not a DHR superselection classification: the localized endomorphisms, transportability, tensor duality, faithful fibre functor and global compact gauge form must refer to the same actual physical net. [P.98](https://github.com/chboishabba/dashi_agda/blob/5b16484ba3dc8fa378b8ed2913b53dc44fa932d1/Docs/physics/YMClayTerminalReferenceSkeletonDecimation20261208.md) supplies a conditional gauge-factor estimate, not that net or a sector equivalence. No new DHR-specific proof was inspected; existing source and classification boundaries retained.
+
+
 ### Same-product algebra and actual sector reconstruction
+
+P51 positive relative-energy detector includes separated nonselfadjoint words and high-high pairs on the original doubled transfer. Dense calibrated selected-word attachment and actual localized sector construction not supplied by elementary halo comparison. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/72fa5686e444f1ee7b8c254683969f42b9e637ef/Docs/physics/YMClayTerminalPeriodicTimeDifference20261207.md).
+
+Latest original Dickson branch-open regular inverse and finite free etale rank14^5 recovered; no proper cycle on original surface product after forgetting base. Odd algebraic relative determinant producer and localized physical DHR sectors remain distinct. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/e11b8377907cda460a38e8c36d1b62164c0efd25/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
+
+Latest six-lane odd relative tensor contraction under algebraic F/projector/metric inverse gives a sufficient generator on determinant motive scope; no actual odd algebraic tensor or Chow lift supplied. Generic Hodge lift and authentic DHR localized sectors distinct. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
+
+Conditional bounded-degree relative Chow spread would propagate a nonzero projected effective cycle under actual flat/projector hypotheses; dense CM points alone insufficient. Generic algebraic lift and actual localized sectors remain distinct. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
+
+Original P.42 rooted forest and gauge-redundant auxiliary sector now have a uniform margin, leaving invariant physical cycle sector; this is not an authentic localized DHR category or the generic nonzero algebraic determinant lift. Conditional refresh does not supply a sector intertwiner. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
+
+The original special CM Pfaffian orientation is already recovered. Algebraicity is sign-invariant; the missing generic producer is a nonzero algebraic lift rather than choosing its conventional sign. Conditional triple/pair contraction requires those actual algebraic tensors. Finite anchored sign cubes and original E8 source windows do not produce localized physical sectors. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
+
+The [six-lane relative determinant square](https://github.com/chboishabba/dashi_agda/blob/4a13daf23b6cb3f75e3f8f20a0239d99d3ef3868/Docs/roadmaps/ClaySixAngularHankel119DenseVariance20261207.md) recovers omega(x,y)omega(x',y') by det(A^T q B)/det q on the actual F-relative middle exterior carrier. Orientation sign is lost, so the square and an abstract Chevalley chart do not provide the orientation-sensitive algebraic correspondence or authentic localized DHR sector. Latest E8 #1579 99659349 and #1580 07cda3bb are separate finite source donors.
 
 The [first-Tits source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) recovers trace and nondegenerate bilinear form from the cubic norm at the unit, then adjoint/square from its differential. A unit-fixing norm isometry preserves the Jordan product; conversely product automorphisms preserve trace and Newton norm. Classical cubic Jordan provenance retained. This is same-carrier algebra in characteristic zero, not a DHR gauge equivalence.
 
@@ -27,6 +53,18 @@ Conditional likelihood comparison in [proof §14](../../proofs/PortfolioRelative
 In the positive actual Hilbert metric, full spectral-block overlaps are invariant under a common isometric rechart and changes of orthonormal basis inside each block ([proof §18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)). This provides a basis-independent diagnostic on admitted sectors, not the tensor/conjugate relations or a faithful DHR functor. In particular multiplicity or trace agreement alone cannot identify inequivalent actions.
 
 The actual spectator loss proof (§19 of the [shared source](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) supplies a negative control for bare retained fields as sector labels. A faithful sector realization cannot infer all-word recovery from an observation that loses actual spectator variance. This is not a theorem about the full localized sector category or arbitrary quantum channels. Preserve the actual original local algebra, conjugates, faithful functor and same group.
+
+The original moving Weyl E8 root field audit ([proof](https://github.com/chboishabba/dashi_agda/blob/468a11a71c736413a1bf2668beb91f58a8a94afd/Docs/proofs/E8FutureFieldGram20261207.md)) has all root pairs separating but eight-dimensional unsigned amplitude kernel. Faithfulness on individual labels is not faithfulness on linear morphism/field combinations. The signed lifted projector must be conjugated in the actual gauge. This does not identify a DHR category or authentic localized intertwiners.
+
+Phase-marked E8 reopening preserves actual signed gauge coefficients via the original C3 inverse, not just labels; the finite frame is not a tensor functor on a physical localized category. Six-lane Hodge cyclic trace rejection of orientation-blind excursions, tr(J[A,B])=tr([J,A]B), is a separate algebraic candidate filter, not a realized physical morphism. [Source linkage §§26–27](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
+P32 actual free-tail adjoint Haar cancellation uses invariant-vector projection zero for the compact simple Lie algebra, a source-specific selection rule. It does not construct a localized tensor category or identify its faithful functor. [§29](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) retains Hessian cluster correlations after Ward reduction; no independence of physical sectors. Actual E8 ambient tensor chart and Hodge complementary intertwiner are distinct finite algebra donors.
+
+On actual conductor L² coefficients, bounded bilinear finite Lie brackets admit coarse L¹ residual product tolerance (§34); not L² closure or proof that the C3 principal phase interpolation is a Lie automorphism. The actual localized tensor category and faithful physical sector action remain independent of this coefficient consumer.
+
+Actual middle Hodge determinant-minus reflection anti-commutes with J, filtering metric/permutation/F-scalar Brauer expressions, not all cycles. Actual P34 off-tail cancellation under annealed gauge action is a separate source selection rule, not a DHR tensor equivalence. Keep authentic localized sectors and faithful physical functor.
+
+Actual Hodge normalized determinant pairing equivalence to J under algebraic relative projector, metric/inverse and scalar actions narrows orientation producer to actual determinant line. It does not produce a cycle or authentic localized DHR tensor functor. Latest finite phase and conductor receivers are distinct source carriers.
 
 ### Scope of inherited mathematical tools — 6 December
 
@@ -613,3 +651,31 @@ Source-level additions from PR #1573; new native kernel acceptance has not been 
 ### Additional same-carrier cubic diagnostic (4 December 2026)
 
 [Original cubic all-rank Hessian proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) retains same literal carrier and shows rank strata on the one-block slice and its critical rank<=1 locus, rather than an unrelated quadratic comparison. This does not pay global E6/F4 classification, native acceptance or physical DHR category.
+
+## 8 December 2026 — portfolio pass 21
+
+Selected spatial half-torus conditional estimates do not supply general DHR sector transport. Remote joint exterior and localization remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
+
+## 8 December 2026 — portfolio pass 22
+
+Exact polynomial consumer descent and returning-memory quotient are linear operator statements, not general localized DHR transport; retain original physical locality and representation gates. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/98a076b2517dec4c4e876ad32ac878ad6f9df1b7/Docs/proofs/PortfolioResidualReturnMemory20261208.md).
+
+## 8 December 2026 — portfolio pass 23
+
+The source-specific marked Taylor response and conductor-budget closure do not establish general local DHR transport; the retained direct forcing and localized sector representation remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/b29f5979178d19eb332db301779ef80580cd51ae/Docs/proofs/PortfolioTwoInputBudgetHornJet20261208.md).
+
+## 8 December 2026 — portfolio pass 24
+
+Observation-preserving successor matching now has an actual synchronized face-trace receiver in #1586; this is a query-relative sufficient condition, not DHR localization or full joint coverage on arbitrary systems. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/3d23ee3560c82beb7b300348e154d4b779dbe025/Docs/proofs/PortfolioStabilizerProofOrientationPotential20261208.md).
+
+## 8 December 2026 — portfolio pass 25
+
+Source-visible signed contraction acts on actual finite binary replica carriers, not automatically on local DHR sectors. The original localization and representation obligations remain. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/f58fba31b9a12e88b3d28275ecfe28e26cf501d1/Docs/proofs/PortfolioSignedCharacterAffineResidual20261208.md).
+
+## 8 December 2026 — portfolio pass 26
+
+Exact finite future-language quotient from #1586 is consumer-relative, not automatically a local DHR transport or representation theorem. Preserve original localization and physical source gates. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/d0b0e50d6c5dbdd1e20f9e1af5b0681822b3c9f0/Docs/proofs/PortfolioSeamRibbonIsotropicExtension20261208.md).
+
+## 8 December 2026 — portfolio pass 27
+
+Concrete serialized future-language quotient to native certificate in #1586 154c4163 has proof bodies written; neither native acceptance nor DHR sector localization follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
