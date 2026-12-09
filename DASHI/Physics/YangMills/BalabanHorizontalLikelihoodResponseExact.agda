@@ -60,3 +60,20 @@ threeCopyConnectedNumerator : ∀ f g h x y z →
     - (f + g + h) * (x + y + z)
   ≡ (f - g) * (x - y) + (f - h) * (x - z) + (g - h) * (y - z)
 threeCopyConnectedNumerator = Ring.solve-∀
+
+
+-- P.408 / P.97: normalized positive reference-fibre reweighting.
+-- Clear the positive normalizer before applying the event estimate.
+referenceTiltEventNumerator : ∀ p a b →
+  p * a - p * (p * a + (1ℚ - p) * b)
+  ≡ p * (1ℚ - p) * (a - b)
+referenceTiltEventNumerator = Ring.solve-∀
+
+-- Sharp TV bound after the conditional density is enclosed between x²
+-- and y²: the remaining scalar inequality is precisely a square.
+-- Order, square-root choice and division by positive masses are analytic.
+referenceTiltSharpSquare : ∀ x y m →
+  m * (y - x) * (y - x)
+    - (y * y - m) * (m - x * x)
+  ≡ (m - x * y) * (m - x * y)
+referenceTiltSharpSquare = Ring.solve-∀
