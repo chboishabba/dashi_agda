@@ -54,6 +54,52 @@ def modrank(m,p=3):
         r+=1
     return r
 
+def moving_chart_certificate():
+    from scripts.check_pleccative_mixed_glue_cube import act
+    gens=generator_columns()
+    def rows(f):
+        cols=[signature(f(x)) for x in gens]
+        return [sum(((v>>j)&1)<<i for i,v in enumerate(cols)) for j in range(24)]
+    def extend(piv,rs):
+        n=0
+        for v in rs:
+            while v:
+                i=v.bit_length()-1
+                if i in piv:v^=piv[i]
+                else:
+                    piv[i]=v;n+=1;break
+        return n
+    identity=lambda x:x
+    piv={}; ranks=[]
+    for f in (identity,rotate,lambda x:rotate(rotate(x))):
+        extend(piv,rows(f));ranks.append(len(piv))
+    assert ranks==[12,16,16]
+    # The row space contains the original quotient dual and is closed
+    # under precomposition when all basis-generating rows are expanded.
+    # Rank 24 saturates the actual dual of B/2B, so stop there.
+    actors=(('P',lambda x:act(x,P)),('Q',lambda x:act(x,Q)),('W',rotate))
+    piv={};queue=[('',identity)];updates=[]
+    for word,f in queue:
+        if extend(piv,rows(f)):
+            updates.append((word,len(piv)))
+            for name,g in actors:
+                queue.append((word+name,lambda x,f=f,g=g:f(g(x))))
+        if len(piv)==24:break
+    assert len(piv)==24
+    # Actual odd-prime ideals modulo 3 in the ambient chart. It is valid
+    # because the original B has dyadic ambient index.
+    m=numerator();d=2*eye(24)-m
+    p=Matrix(24,24,lambda i,j:int(i==P[j]))
+    q=Matrix(24,24,lambda i,j:int(i==Q[j]))
+    mats=[p**i*q**j*d for j in range(2) for i in range(3)]
+    assert all(modrank(a)==12 for a in mats)
+    inter=[[24-modrank(a.row_join(b)) for b in mats] for a in mats]
+    assert inter==[[12,0,0,0,4,4],[0,12,0,4,0,4],[0,0,12,4,4,0],
+                   [0,4,4,12,0,0],[4,0,4,0,12,0],[4,4,0,0,0,12]]
+    return dict(intrinsic_glue_core_ranks=ranks, full_invariant_core_rank=len(piv),
+                full_core_is_2B=True, core_rank_witnesses=updates,
+                odd_charts=6, odd_chart_intersection_dimensions=inter)
+
 def certify(shell=False):
     code=golay()
     assert sorted(i for b in BLOCKS for i in b)==list(range(24))
@@ -103,6 +149,7 @@ def certify(shell=False):
         out.update(minimum_shell_counts=dict(families),occupied_residues=len(counts),
                    minimum_vectors_per_occupied_residue=3,
                    unoccupied_nonzero_residues=3**12-1-len(counts))
+    out.update(moving_chart_certificate())
     return out
 
 if __name__=='__main__':
