@@ -252,6 +252,15 @@ a2CompensationIsStillOpen :
   ThreeTapCurrentLeanFrontier.a2CompensationPaid
     currentThreeTapCurrentLeanFrontier ≡ false
 a2CompensationIsStillOpen = refl
+a1UniformCurvatureIsStillOpen :
+  ThreeTapCurrentLeanFrontier.a1UniformCurvaturePaid
+    currentThreeTapCurrentLeanFrontier ≡ false
+a1UniformCurvatureIsStillOpen = refl
+
+a1CompensationIsStillOpen :
+  ThreeTapCurrentLeanFrontier.a1CompensationPaid
+    currentThreeTapCurrentLeanFrontier ≡ false
+a1CompensationIsStillOpen = refl
 
 a2ScalarIsStillOpen :
   ThreeTapCurrentLeanFrontier.a2StrictScalarPaid
@@ -272,6 +281,11 @@ routeBOuterConvergenceIsStillOpen :
   ThreeTapCurrentLeanFrontier.routeBOuterConvergencePaid
     currentThreeTapCurrentLeanFrontier ≡ false
 routeBOuterConvergenceIsStillOpen = refl
+
+exactHeadLeanKernelReceiptIsStillOpen :
+  ThreeTapCurrentLeanFrontier.exactHeadLeanKernelReceipt
+    currentThreeTapCurrentLeanFrontier ≡ false
+exactHeadLeanKernelReceiptIsStillOpen = refl
 
 rhNotClaimedByAgdaStatusMirror :
   ThreeTapCurrentLeanFrontier.rhDerivedHere

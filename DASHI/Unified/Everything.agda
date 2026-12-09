@@ -352,6 +352,9 @@ import DASHI.Security.OpenAIAustraliaAgentIncidentAttributionExact as AgentIncid
 import DASHI.Analysis.RiemannG2AdaptiveCutoffCrossingCompatibilityLeanDonorExact as RHAdaptiveCutoff
 import DASHI.Physics.Closure.NSABCDConcentratedCompletionCutExact as NSCut
 import DASHI.Unified.FleetFormalGapTargetTOEExact as FleetGapTOE
+import DASHI.Analysis.RiemannG21StrictTP2TrancheReceipt as RHG21
+import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact as RHPrimeAudit
+import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact as RiemannFrontier
 import DASHI.Unified.TOE369MaxCutKernelBidiTernaryExact as MaxCut369
 import DASHI.Moonshine.Base369Monster3BSeventyEightExceptionalE6BidiExact as E6F3Five
 import DASHI.Moonshine.MonsterThreeLocalE8LeechBridgeExact as E8E6A2
@@ -361,6 +364,59 @@ import DASHI.Unified.RiemannRHMaxCutTOEExact as RiemannRHTOE
 import DASHI.Unified.LegalGovernanceNonPromotionTOEExact
 
 import DASHI.Promotion.CrossDomainClaimPromotionBoundary as CrossDomainBoundary
+
+------------------------------------------------------------------------
+-- Current Lean RH max-cut status mirror.
+-- Keep the analytic theorem owner in dashi_lean4.
+------------------------------------------------------------------------
+
+unifiedRiemannThreeTapCurrentLeanFrontier :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier
+unifiedRiemannThreeTapCurrentLeanFrontier =
+  RiemannFrontier.currentThreeTapCurrentLeanFrontier
+
+unifiedRiemannA1CarrierSummationStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.a1CarrierSummationPaid
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannA1CarrierSummationStillOpen =
+  RiemannFrontier.a1CarrierIsStillOpen
+
+unifiedRiemannA1UniformCurvatureStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.a1UniformCurvaturePaid
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannA1UniformCurvatureStillOpen =
+  RiemannFrontier.a1UniformCurvatureIsStillOpen
+
+unifiedRiemannA1CompensationStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.a1CompensationPaid
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannA1CompensationStillOpen =
+  RiemannFrontier.a1CompensationIsStillOpen
+
+unifiedRiemannA2ScalarStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.a2StrictScalarPaid
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannA2ScalarStillOpen =
+  RiemannFrontier.a2ScalarIsStillOpen
+
+unifiedRiemannRouteBStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.routeBEventualGapPaid
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannRouteBStillOpen =
+  RiemannFrontier.routeBIsStillOpen
+
+unifiedRiemannExactHeadLeanKernelReceiptStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.exactHeadLeanKernelReceipt
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannExactHeadLeanKernelReceiptStillOpen =
+  RiemannFrontier.exactHeadLeanKernelReceiptIsStillOpen
+
+unifiedRiemannRHStillOpen :
+  RiemannFrontier.ThreeTapCurrentLeanFrontier.rhDerivedHere
+    unifiedRiemannThreeTapCurrentLeanFrontier ≡ false
+unifiedRiemannRHStillOpen =
+  RiemannFrontier.rhNotClaimedByAgdaStatusMirror
+
 open import Agda.Primitive using (Setω)
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
@@ -510,6 +566,39 @@ yangMillsFormalProjectionsRemainNonPromoting :
 yangMillsFormalProjectionsRemainNonPromoting =
   Spine.canonicalInvariantObjectsDoNotPromoteFormalProjections
     Physics.yangMillsObject
+
+------------------------------------------------------------------------
+-- Canonical Balaban RG / localization / stress / non-promotion surface.
+------------------------------------------------------------------------
+
+unifiedBalabanScaleDensityFiniteMeasureWeldLevel : ProofLevel
+unifiedBalabanScaleDensityFiniteMeasureWeldLevel =
+  BalabanRGTOE.balabanScaleDensityFiniteMeasureWeldLevel
+
+unifiedBalabanRegularELocalizationCarrierLevel : ProofLevel
+unifiedBalabanRegularELocalizationCarrierLevel =
+  BalabanRGTOE.balabanRegularELocalizationCarrierLevel
+
+unifiedBalabanCasimirLowerBoundTransportLevel : ProofLevel
+unifiedBalabanCasimirLowerBoundTransportLevel =
+  BalabanRGTOE.balabanCasimirLowerBoundTransportLevel
+
+unifiedBalabanDensityAnchoredStressLaneCompilerLevel : ProofLevel
+unifiedBalabanDensityAnchoredStressLaneCompilerLevel =
+  BalabanRGTOE.balabanDensityAnchoredStressLaneCompilerLevel
+
+unifiedBalabanSameFamilyRecoveryCompilerLevel : ProofLevel
+unifiedBalabanSameFamilyRecoveryCompilerLevel =
+  BalabanRGTOE.balabanSameFamilyRecoveryCompilerLevel
+
+unifiedBalabanGoal1CSourceCutCompilerLevel : ProofLevel
+unifiedBalabanGoal1CSourceCutCompilerLevel =
+  BalabanRGTOE.balabanGoal1CSourceCutCompilerLevel
+
+unifiedBalabanScaleTransferPromotionImpossible :
+  BalabanRGTOE.BalabanScaleTransferPromotion → ⊥
+unifiedBalabanScaleTransferPromotionImpossible =
+  BalabanRGTOE.balabanScaleTransferPromotionImpossible
 
 ------------------------------------------------------------------------
 -- Joint Yang-Mills Balaban/R559 TOE receipt.
@@ -670,6 +759,62 @@ unifiedFleetTargetsOnlyUnformalisedFormalGaps :
   ≡ true
 unifiedFleetTargetsOnlyUnformalisedFormalGaps =
   FleetGapTOE.fleetTargetsOnlyUnformalisedFormalGaps
+
+
+
+------------------------------------------------------------------------
+-- Fleet R5 exact target and receipt-level non-promotion projection.
+------------------------------------------------------------------------
+
+unifiedFleetR5OrdinalCutReceipt :
+  FleetGapTOE.FleetR5OrdinalCutReceipt
+unifiedFleetR5OrdinalCutReceipt =
+  FleetGapTOE.canonicalFleetR5OrdinalCutReceipt
+
+unifiedFleetFormalGapOrdinalCountIs58 :
+  FleetGapTOE.fleetFormalGapOrdinalCount ≡ 58
+unifiedFleetFormalGapOrdinalCountIs58 =
+  FleetGapTOE.fleetFormalGapOrdinalCountIs58
+
+unifiedFleetOrdinalRowIdentityStillUnattached :
+  FleetGapTOE.fleetOrdinalCarriesPersistedRowIdentity ≡ false
+unifiedFleetOrdinalRowIdentityStillUnattached =
+  FleetGapTOE.fleetOrdinalCarriesPersistedRowIdentityIsFalse
+
+unifiedFleetSharedCardinalityDoesNotCreateIdentity :
+  FleetGapTOE.FleetSharedCardinalityCreatesIdentity → ⊥
+unifiedFleetSharedCardinalityDoesNotCreateIdentity =
+  FleetGapTOE.fleetSharedCardinalityDoesNotCreateIdentity
+
+unifiedFleetEigenPriorityDoesNotCreateProof :
+  FleetGapTOE.eigenvalueMagnitudeCreatesProofAuthority
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ false
+unifiedFleetEigenPriorityDoesNotCreateProof =
+  FleetGapTOE.fleetEigenPriorityDoesNotCreateProof
+
+unifiedFleetExternalCountDoesNotCreateFormalDischarge :
+  FleetGapTOE.externalCountCreatesFormalProof
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ false
+unifiedFleetExternalCountDoesNotCreateFormalDischarge =
+  FleetGapTOE.fleetExternalCountDoesNotCreateFormalDischarge
+
+unifiedFleetDischargedFibresRemainOutOfTarget :
+  FleetGapTOE.dischargedFibresRemainDischarged
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ true
+unifiedFleetDischargedFibresRemainOutOfTarget =
+  FleetGapTOE.fleetDischargedFibresRemainOutOfTarget
+
+unifiedFleetContradictionGapsRemainSeparate :
+  FleetGapTOE.contradictionGapsRemainSeparate
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ true
+unifiedFleetContradictionGapsRemainSeparate =
+  FleetGapTOE.fleetContradictionGapsRemainSeparate
+
+unifiedFleetPlanningTextDoesNotCreateFormalResidual :
+  FleetGapTOE.externalPlanningTextCreatesFormalResidual
+    FleetGapTOE.canonicalFleetFormalGapTargetReceipt ≡ false
+unifiedFleetPlanningTextDoesNotCreateFormalResidual =
+  FleetGapTOE.fleetExternalPlanningTextDoesNotCreateFormalResidual
 
 
 ------------------------------------------------------------------------
@@ -1666,6 +1811,8 @@ unifiedCurrentFiniteRGStillDoesNotPromoteContinuum =
 ------------------------------------------------------------------------
 -- RH transformed-prime and current Route-A/Route-B unified reachability.
 -- Analysis modules remain the theorem and provenance owners.
+-- RH marked-trace exact non-promotion surface.
+-- The Analysis owner retains theorem and provenance authority.
 ------------------------------------------------------------------------
 
 unifiedRHCompletedTraceCrossPollinationBoundary :
@@ -1675,6 +1822,7 @@ unifiedRHCompletedTraceCrossPollinationBoundary =
 
 unifiedRHPrimeActivationRequiresFirstPrimeSupport :
   RHPrimeAudit.nonzeroPrimeRequiresFirstPrimeSupportSourceWritten
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary.nonzeroPrimeRequiresFirstPrimeSupportSourceWritten
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ true
 unifiedRHPrimeActivationRequiresFirstPrimeSupport =
   RHPrimeAudit.firstPrimeSupportNecessary
@@ -1688,12 +1836,15 @@ unifiedRHHeisenbergTraceTransportStillBlocked =
 
 unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
   RHPrimeAudit.selectedUnmarkedTerminalEqualsMarkedArithmetic
+unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic :
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary.selectedUnmarkedTerminalEqualsMarkedArithmetic
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic =
   RHPrimeAudit.selectedUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic
 
 unifiedRHIndependentArithmeticDiagonalProducerStillAbsent :
   RHPrimeAudit.independentArithmeticDiagonalProducer
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary.independentArithmeticDiagonalProducer
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHIndependentArithmeticDiagonalProducerStillAbsent =
   RHPrimeAudit.independentArithmeticDiagonalProducerStillAbsent
@@ -1705,12 +1856,22 @@ unifiedRHTerminalStrictSignedEstimateStillOpen =
   RHPrimeAudit.terminalStrictSignedEstimateStillOpen
 unifiedRHHeisenbergTraceTransportStillBlocked :
   RHPrimeAudit.actualHeisenbergTraceEqualsSelectedZetaFunctional
+unifiedRHHeisenbergTraceTransportStillBlocked :
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary.actualHeisenbergTraceEqualsSelectedZetaFunctional
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHHeisenbergTraceTransportStillBlocked =
   RHPrimeAudit.noUnjustifiedAnalyticTransport
 
 unifiedRHPrimeAuditDoesNotPromoteRH :
   RHPrimeAudit.rhDerived
+unifiedRHTerminalStrictSignedEstimateStillOpen :
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary.terminalStrictSignedEstimatePaid
+    RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
+unifiedRHTerminalStrictSignedEstimateStillOpen =
+  RHPrimeAudit.terminalStrictSignedEstimateStillOpen
+
+unifiedRHPrimeAuditDoesNotPromoteRH :
+  RHPrimeAudit.CompletedTraceCrossPollinationBoundary.rhDerived
     RHPrimeAudit.canonicalCompletedTraceCrossPollinationBoundary ≡ false
 unifiedRHPrimeAuditDoesNotPromoteRH =
   RHPrimeAudit.noUnjustifiedRH
@@ -2181,3 +2342,53 @@ unifiedPNFAnaphorCandidateResolutionPromotionImpossible :
   PNFHyperfabric.PNFAnaphorCandidateResolutionPromotion → ⊥
 unifiedPNFAnaphorCandidateResolutionPromotionImpossible =
   PNFHyperfabric.pnfAnaphorCandidateResolutionPromotionImpossible
+
+------------------------------------------------------------------------
+-- Riemann G21 direct non-promotion proof terms.
+-- The source receipt remains the theorem owner.
+------------------------------------------------------------------------
+
+unifiedRHG21StrictTP2Receipt : RHG21.StrictTP2TrancheReceipt
+unifiedRHG21StrictTP2Receipt = RHG21.canonicalStrictTP2TrancheReceipt
+
+unifiedRHG21ActualSinhTP2StillOpen :
+  RHG21.StrictTP2TrancheReceipt.actualSinhTP2Derived
+    unifiedRHG21StrictTP2Receipt ≡ false
+unifiedRHG21ActualSinhTP2StillOpen =
+  RHG21.StrictTP2TrancheReceipt.actualSinhTP2DerivedIsFalse
+    unifiedRHG21StrictTP2Receipt
+
+unifiedRHG21ContinuumMomentSignStillOpen :
+  RHG21.StrictTP2TrancheReceipt.actualOddContinuumSignDerived
+    unifiedRHG21StrictTP2Receipt ≡ false
+unifiedRHG21ContinuumMomentSignStillOpen =
+  RHG21.StrictTP2TrancheReceipt.actualOddContinuumSignDerivedIsFalse
+    unifiedRHG21StrictTP2Receipt
+
+unifiedRHG21DeterminantRemainderStillOpen :
+  RHG21.StrictTP2TrancheReceipt.actualStructuredRemainderBoundDerived
+    unifiedRHG21StrictTP2Receipt ≡ false
+unifiedRHG21DeterminantRemainderStillOpen =
+  RHG21.StrictTP2TrancheReceipt.actualStructuredRemainderBoundDerivedIsFalse
+    unifiedRHG21StrictTP2Receipt
+
+unifiedRHG21FiniteRadiusStillOpen :
+  RHG21.StrictTP2TrancheReceipt.actualFiniteRadiusSignDerived
+    unifiedRHG21StrictTP2Receipt ≡ false
+unifiedRHG21FiniteRadiusStillOpen =
+  RHG21.StrictTP2TrancheReceipt.actualFiniteRadiusSignDerivedIsFalse
+    unifiedRHG21StrictTP2Receipt
+
+unifiedRHG21PrimeIdentityStillOpen :
+  RHG21.StrictTP2TrancheReceipt.g22LiteralPrimeIdentityDerived
+    unifiedRHG21StrictTP2Receipt ≡ false
+unifiedRHG21PrimeIdentityStillOpen =
+  RHG21.StrictTP2TrancheReceipt.g22LiteralPrimeIdentityDerivedIsFalse
+    unifiedRHG21StrictTP2Receipt
+
+unifiedRHG21RHNotPromoted :
+  RHG21.StrictTP2TrancheReceipt.riemannHypothesisDerived
+    unifiedRHG21StrictTP2Receipt ≡ false
+unifiedRHG21RHNotPromoted =
+  RHG21.StrictTP2TrancheReceipt.riemannHypothesisDerivedIsFalse
+    unifiedRHG21StrictTP2Receipt

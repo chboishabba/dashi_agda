@@ -27,6 +27,12 @@ on:
       - 'Docs/diagrams/ym_toe_r559_current_master_convergence.puml'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
+      - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
+      - 'DASHI/Analysis/Everything.agda'
+      - 'DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda'
+      - 'DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda'
+      - 'DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda'
+      - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
       - 'DASHI/Unified/**'
       - 'DASHI/Unified/FleetFormalGapTargetTOEExact.agda'
       - 'DASHI/Unified/FleetFormalGapTargetTOEValidation.agda'
@@ -52,6 +58,12 @@ on:
       - 'DASHI/Unifier.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
+      - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
+      - 'DASHI/Analysis/Everything.agda'
+      - 'DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda'
+      - 'DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda'
+      - 'DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda'
+      - 'DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda'
       - 'DASHI/Unified/BalabanRGTOERegression.agda'
       - 'DASHI/Physics/YangMills/BalabanCMP116CanonicalSelectedBSourceRound435Exact.agda'
       - 'DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda'
@@ -157,6 +169,22 @@ jobs:
           dashi-repo related fleetSharedCardinalityDoesNotCreateIdentity --root . --limit 20
           dashi-repo discover 'Fleet 58 formal gap target ordinal non-promotion spectral identity firewall' --root . --limit 40
           dashi-repo lineage --prefix DASHI.Unified.Fleet --root .
+          dashi-repo diagnose DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda --root .
+          dashi-repo related a1UniformCurvatureIsStillOpen --root . --limit 20
+          dashi-repo related a1CompensationIsStillOpen --root . --limit 20
+          dashi-repo related exactHeadLeanKernelReceiptIsStillOpen --root . --limit 20
+          dashi-repo discover 'Riemann three tap current Lean frontier inverse-square curvature compensation signed fifth non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Analysis.RiemannThreeTap --root .
+          dashi-repo diagnose DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda --root .
+          dashi-repo related selectedUnmarkedTerminalStillNotIdentifiedWithMarkedArithmetic --root . --limit 20
+          dashi-repo related independentArithmeticDiagonalProducerStillAbsent --root . --limit 20
+          dashi-repo diagnose DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda --root .
+          dashi-repo related canonicalStrictTP2TrancheReceipt --root . --limit 20
+          dashi-repo diagnose DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda --root .
+          dashi-repo related searchPriorityDoesNotCreateProof --root . --limit 20
+          dashi-repo related degree729DoesNotCreateMonsterHZetaRecognition --root . --limit 20
+          dashi-repo discover 'Ibrahim Pareto snowball Monster 3B historical discriminator non-promotion' --root . --limit 40
+          dashi-repo lineage --prefix DASHI.Wikimedia.IbrahimMonster3B --root .
           dashi-repo related BalabanRGTOEReceipt --root .
           dashi-repo related BalabanScaleTransferPromotion --root . --limit 20
           dashi-repo related balabanScaleTransferPromotionImpossible --root . --limit 20
@@ -271,6 +299,17 @@ jobs:
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
+      - name: Fast Agda preflight on converged max-cut graph
+        run: |
+          files=(
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Analysis/Everything.agda
+            DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda
+            DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
+            DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
+            DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Unifier.agda
             DASHI/Unified/Everything.agda
@@ -372,6 +411,14 @@ jobs:
             DASHI/Core/SnowballAttributionProvenanceInvariantExact.agda
             DASHI/Interop/SensibLawSnowballAttributionLineageAdapterExact.agda
             DASHI/Law/SensibLawParetoProofDirectedCorpusSearchEverything.agda
+            DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
+            DASHI/Analysis/Everything.agda
+            DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda
+            DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
+            DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEExact.agda
+            DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
             DASHI/Unified/SensibLawGovernanceTOEExact.agda
@@ -424,6 +471,7 @@ jobs:
           )
           for source in "${sources[@]}"; do
             if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|NON_TERMINATING|TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
+            if grep -nE '(^|[[:space:]])postulate([[:space:]]|$)|allow-unsolved-metas|TERMINATING|NON_TERMINATING|NO_POSITIVITY_CHECK' "$source"; then
               echo "forbidden trust escape in $source" >&2
               exit 1
             fi
@@ -443,6 +491,12 @@ jobs:
             DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
+            DASHI/Analysis/RiemannThreeTapCurrentLeanFrontierExact.agda
+            DASHI/Analysis/Everything.agda
+            DASHI/Analysis/RiemannMarkedCompletedTraceArithmeticAuditExact.agda
+            DASHI/Analysis/RiemannThreeTapTerminalCompletionLeanDonorExact.agda
+            DASHI/Analysis/RiemannG21StrictTP2TrancheReceipt.agda
+            DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda
             DASHI/Unified/FleetFormalGapTargetTOEExact.agda
             DASHI/Unified/FleetFormalGapTargetTOEValidation.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
