@@ -911,3 +911,32 @@ Reopened actual RTX formal PR #1588 head a805e8ae2f1bf50a4ffeb2633017f8e5985083b
 SMII now transports mismatched UV stencils with exact reference offset d0 and sharp deformation remainder D||b-a||_1, retaining d0 in the depth-cleared perspective RHS. The actual original per-view addresses and pixel/depth constraints remain mandatory after existing sparse inverse. Optional swept visibility uses RTX-style candidate exclusion across the same D-domain and a target-plane volume bound plus image containment; no other candidate + strict non-grazing and in-frame margins suffice for conditional real-arithmetic visibility of that supplied opaque mesh. Numerical slack is not directed rounding. No full visibility promotion from unresolved candidates, external occluder or real camera error claims. The two new options retain the previous exact default and charge the additional full-face sweep. No new renderer dependency or SLR change.
 
 39 isolated tests passed (19 RGB/depth and 20 prior acquisition), 200 exact sharp stencil residual attainments, 200 noisy transported ellipsoids, 9300 independent ray comparisons with no hits in that random cohort plus 101 deliberate positive occlusion cases, 100 sampled admitted non-grazing geometries. Synthetic jittered four-camera recovery max vertex error .00302223mm, prior fourth vertex fixed. See SMII PR #77 material_fibre_realisation_20261206.md for exact hashes, numerical evidence, derivation and PlantUML. Remaining: real capture/cross-carrier correspondence, calibrated error and displacement envelopes, independent morphology, actual ROM and manufacture, interval-certified numerical proof and complete installed/kernel acceptance. Future performance must use genuine old/new support and hierarchy laws, not discard unresolved candidates or claim a runtime acceleration from a broad-phase candidate count.
+
+
+## 2026-12-09 — RTX RGB observer pullback and photometric capture
+
+Actual native donor dashiRTX #6 caea98a15453846c001cebe06c3b01a2791e7177:
+SpectralObserver/pull_detector, CIE and sRGB admission, PullIndex/PulledRow.
+Formal donor #1588 a805e8ae RTXTransportRepresentationExact relightDefect.
+The existing SMII differential owner adds finite detector-versus-canonical
+target collision, calibrated additional row sufficiency, illumination-scale
+collision and residual budget composition using weightedEnvelopeSound.
+No unmerged import or new generic renderer owner.
+
+SMII photometric_capture.py solves finite calibrated material-reflectance
+fibre [0,1]^n with linear detector bounds and target-specific LP dual
+box-support enclosures. For G rho<=h and lambda>=0, t^T rho<=lambda^T h
++sum max(0,t-G^T lambda); retains imperfect stationarity residual. Ideal
+sRGB preimages reject endpoint codes; material addresses reuse existing
+atlas/visibility and refuse unmatched stencils. Calibrated unshadowed
+Lambertian photometric stereo provides an SVD angular normal envelope
+separate from fullbright. 44 isolated tests passed (5 new); 185 synthetic
+fullbright samples, 137 unshadowed normal samples, max radius .844077
+degrees. No real camera/skin or morphology acceptance. Prior art:
+Woodham 1980 DOI 10.1117/12.7972479; Debevec, Hawkins, Tchou, Duiker,
+Sarokin, Sagar, Acquiring the Reflectance Field of a Human Face (2000),
+DOI 10.1145/344779.344855. See SMII roadmap for exact hashes and scope.
+Remaining: direct original-stencil conic geometry inverse, normal fusion,
+actual spectral/calibration and correspondence error, real capture,
+independent morphology, personal ROM/manufacture, interval and kernel
+acceptance. No native RTX invocation, SLR or CI.
