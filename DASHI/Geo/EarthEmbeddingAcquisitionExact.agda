@@ -198,6 +198,7 @@ canonicalEarthEmbeddingTOEZKPFrame =
     "reuse existing EarthEmbedding, source-atlas, LES/Woogaroo, Pareto/Snowball process, and attribution owners before extending them"
     "normalize one terminal Earth-embedding receipt and expose exact non-promotion eliminators through the TOE aggregates"
     "learned coordinates, gradients, co-location, recoverable geographic location, prefix performance, and model outputs do not create physical identity, causal effect, independent field measurement, legal authority, or continuum physics"
+    "learned coordinates, gradients, co-location, prefix performance, and model outputs do not create physical identity, causal effect, independent field measurement, legal authority, or continuum physics"
     "one Earth-observation interpretation and evidence lane; Fleet-58 identities remain fail-closed"
     "verified model and preprocessing identity, exact acquisition provenance, independent labels, spatial/temporal holdout, and existing theorem owners are required; ESD surfaces are read-only"
     "original AlphaEarth, TESSERA, Rahman, Ou/Zheng, Woogaroo, Ibrahim, Balaban, and meta-introspector attribution remains separate; standards are process lenses only"
