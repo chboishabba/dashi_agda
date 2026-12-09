@@ -1009,3 +1009,36 @@ derivations, PlantUML and verification boundary. Remaining: actual
 hierarchical regional/whole-body qualification, image/atlas/camera/light
 acquisition and real independent morphology/ROM/manufacture, numerical
 and kernel acceptance. No SLR or CI.
+
+
+## 2026-12-09 — square-root coarse/fine regional inverse
+
+Inspected RTX native aa02671df1a7879f8a3fb5cacc4a50531d30bc81
+and formal f75d5ec184f33a0aff64a317cab5111f1b169745 roadmaps,
+including existing PositiveSchurExact. The proposed recursive
+optical refinement solve is not assumed available. Existing
+SeaMeInItSeparatorGlueExact adds SquareRootSchurExact rational
+orthogonal squared mass, cleared separator residual and fixed
+operator signed RHS correction using existing rational ring solver.
+Attribution: Demmel, Sommer, Cremers, Usenko, Square Root Bundle
+Adjustment for Large-Scale Reconstruction (CVPR 2021), DOI
+10.1109/CVPR46437.2021.01155. No kernel check, full matrix QR
+or numerical forward-error proof.
+
+SMII regional_schur.py implements fixed column-scaled augmented
+least-squares independent interior QR, disjoint actual row support
+check, matrix-free P A_s / A_s^T P separator LSQR, fixed-operator
+reusable factors and selective local readback; original full
+stationarity and candidate gates mandatory for fit_direct_capture.
+Opt-in regional_schur=True, explicit QR budgets. Active cones
+retain original sparse nonlinear solver (initialization only).
+No recursive separator, KKT condensation, persistent across-fit
+cache or operator-edit law claimed. Prior measurement bounds
+unchanged. 67 isolated tests pass, 150 dense RHS comparisons;
+144 vertices 432->189 global DOFs and iterations 542->287;
+324 vertices 972->465 and 741->412. Cold timings slightly slower,
+no speedup claim. See SMII roadmap for exact blobs, derivation,
+PlantUML and full numerical limitations. Remaining real whole-body
+and hierarchical qualification, raw-image/calibration evidence,
+independent morphology/ROM/manufacture and kernel acceptance.
+No CI or SLR.
