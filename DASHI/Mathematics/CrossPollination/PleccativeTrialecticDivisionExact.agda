@@ -188,3 +188,107 @@ jointContractionsUndoExpansion : ∀ d u v →
   contractSecond d (contractFirst d ((u + d) , (v + d))) ≡ (u , v)
 jointContractionsUndoExpansion d u v =
   cong₂ _,_ (undoExpansionFirst d u) (undoExpansionFirst d v)
+
+
+-- Imaginary direction recovered from the two original conjugate phases.
+-- K is the integral unnormalised complex structure; K/sqrt(3) requires
+-- scalar extension and is not asserted to preserve the integral lattice.
+imaginaryDifference : E.Eisenstein
+imaginaryDifference = D.sub E.omega E.omegaSquared
+
+negativeFromPair : E.add E.omega E.omegaSquared ≡
+  E.eisenstein (0ℚ - 1ℚ) 0ℚ
+negativeFromPair = refl
+
+imaginaryDifferenceSquare : E.multiply imaginaryDifference imaginaryDifference ≡
+  E.eisenstein (0ℚ - E.qThree) 0ℚ
+imaginaryDifferenceSquare = refl
+
+skew : ℚ × ℚ → ℚ × ℚ
+skew (u , v) = (u - E.qTwo * v) , (E.qTwo * u - v)
+
+skewSourceFirst : ∀ (a b : ℚ) →
+  E.realCoordinate (E.multiply imaginaryDifference (E.eisenstein a b)) -
+  E.omegaCoordinate (E.multiply imaginaryDifference (E.eisenstein a b))
+  ≡ (a - b) - E.qTwo * a
+skewSourceFirst = Q.solve-∀
+
+skewSourceSecond : ∀ (a b : ℚ) →
+  E.realCoordinate (E.multiply imaginaryDifference (E.eisenstein a b))
+  ≡ E.qTwo * (a - b) - a
+skewSourceSecond = Q.solve-∀
+
+skewSameSource : ∀ x → chart (E.multiply imaginaryDifference x) ≡ skew (chart x)
+skewSameSource (E.eisenstein a b) =
+  cong₂ _,_ (skewSourceFirst a b) (skewSourceSecond a b)
+
+pairSub : ℚ × ℚ → ℚ × ℚ → ℚ × ℚ
+pairSub (u , v) (w , z) = (u - w) , (v - z)
+
+skewDifferenceFirst : ∀ (u v : ℚ) →
+  (0ℚ - v) - (0ℚ - (u - v)) ≡ u - E.qTwo * v
+skewDifferenceFirst = Q.solve-∀
+
+skewDifferenceSecond : ∀ (u v : ℚ) →
+  (u - v) - ((0ℚ - v) - (u - v)) ≡ E.qTwo * u - v
+skewDifferenceSecond = Q.solve-∀
+
+skewFromRotation : ∀ p → pairSub (rotate p) (rotate (rotate p)) ≡ skew p
+skewFromRotation (u , v) =
+  cong₂ _,_ (skewDifferenceFirst u v) (skewDifferenceSecond u v)
+
+refinement : ℚ × ℚ → ℚ × ℚ
+refinement p = pairSub p (rotate p)
+
+skewRefineFirst : ∀ (u v : ℚ) →
+  0ℚ - (v - (u - v)) ≡ u - E.qTwo * v
+skewRefineFirst = Q.solve-∀
+
+skewRefineSecond : ∀ (u v : ℚ) →
+  (u - (0ℚ - v)) - (v - (u - v)) ≡ E.qTwo * u - v
+skewRefineSecond = Q.solve-∀
+
+skewIsRotatedRefinement : ∀ p → rotate (refinement p) ≡ skew p
+skewIsRotatedRefinement (u , v) =
+  cong₂ _,_ (skewRefineFirst u v) (skewRefineSecond u v)
+
+skewSquareFirst : ∀ (u v : ℚ) →
+  (u - E.qTwo * v) - E.qTwo * (E.qTwo * u - v) ≡ (0ℚ - E.qThree) * u
+skewSquareFirst = Q.solve-∀
+
+skewSquareSecond : ∀ (u v : ℚ) →
+  E.qTwo * (u - E.qTwo * v) - (E.qTwo * u - v) ≡ (0ℚ - E.qThree) * v
+skewSquareSecond = Q.solve-∀
+
+skewSquare : ∀ u v → skew (skew (u , v)) ≡
+  ((0ℚ - E.qThree) * u , (0ℚ - E.qThree) * v)
+skewSquare u v = cong₂ _,_ (skewSquareFirst u v) (skewSquareSecond u v)
+
+skewReflectFirst : ∀ (u v : ℚ) →
+  E.qTwo * u - v ≡ 0ℚ - (v - E.qTwo * u)
+skewReflectFirst = Q.solve-∀
+
+skewReflectSecond : ∀ (u v : ℚ) →
+  u - E.qTwo * v ≡ 0ℚ - (E.qTwo * v - u)
+skewReflectSecond = Q.solve-∀
+
+skewReflection : ∀ p → swap (skew p) ≡ pairSub (0ℚ , 0ℚ) (skew (swap p))
+skewReflection (u , v) =
+  cong₂ _,_ (skewReflectFirst u v) (skewReflectSecond u v)
+
+pairNorm : ℚ × ℚ → ℚ
+pairNorm (u , v) = u * u - u * v + v * v
+
+pairNormSource : ∀ (a b : ℚ) →
+  (a - b) * (a - b) - (a - b) * a + a * a ≡ a * a - a * b + b * b
+pairNormSource = Q.solve-∀
+
+normSameSource : ∀ x → pairNorm (chart x) ≡ E.norm x
+normSameSource (E.eisenstein a b) = pairNormSource a b
+
+skewNormCoeff : ∀ (u v : ℚ) →
+  pairNorm (skew (u , v)) ≡ E.qThree * pairNorm (u , v)
+skewNormCoeff = Q.solve-∀
+
+skewNorm : ∀ p → pairNorm (skew p) ≡ E.qThree * pairNorm p
+skewNorm (u , v) = skewNormCoeff u v
