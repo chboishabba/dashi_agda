@@ -420,12 +420,46 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  // signed modular row combinations, then replay against the *full*
  // original rows and selected blockers of all uncancelled coordinates.
  if(opts.coverLocalMod||opts.coverF3Rank)Object.assign(stats,{coverLocalCalls:0,coverLocalTests:0,coverLocalRows:0,coverLocalHits:0,coverLocalF2:0,coverLocalF3:0,coverLocalFirst:null});
- if(opts.coverF3Rank)Object.assign(stats,{coverF3RankChecks:0,coverF3RankEligible:0,coverF3RankRows:0,coverF3RankHits:0,coverF3RankOrdered:0});
+ if(opts.coverF3Rank)Object.assign(stats,{coverF3RankChecks:0,coverF3RankEligible:0,coverF3RankRows:0,coverF3RankHits:0,coverF3RankOrdered:0,coverF3TritChecks:0,coverF3TritHits:0,coverF3TritChildren:0});
  function localMod(a,chosen,bag,degree,fullRows=null){
   stats.coverLocalCalls++;
   const mod=(x,p)=>((x%p)+p)%p,support=a=>a[0]|a[1],swap=a=>[a[1],a[0]];
   const add=(a,b,p)=>p===2?[a[0]^b[0],0n]:[(a[0]&~support(b))|(~support(a)&b[0])|(a[1]&b[1]),(a[1]&~support(b))|(~support(a)&b[1])|(a[0]&b[0])];
   const scale=(a,k,p)=>k===0?[0n,0n]:p===3&&k===2?swap(a):a;
+  // A normalized original row combination x_v=2 is consistent
+  // over F3 but impossible on the Boolean carrier. Close an original
+  // row containing v using the existing modular and row proof nodes.
+  function tritObstruction(v,weight){
+   let j=-1;
+   for(let h of rowList[v]){B.pay(w);if(fullRows&rb[h]){j=h;break}}
+   if(j<0)throw Error("F3 trit row");
+   let core=0n,children=[];
+   for(let u of C[j]){
+    B.pay(w);let l=vb[u],Cnew=chosen|l;
+    if(!(a&l)){
+     let bad=chosen&conf[u];if(!bad||chosen&l)throw Error("F3 trit blocked alternative");let b=bad&core||bad,blocker=b&-b;core|=blocker;children.push({v:u,blocker});continue
+    }
+    // u=v: subtract the original one-hot row, cancelling v;
+    // u!=v: v itself is blocked by the selected original alternative.
+    let proof=u===v?add(weight,[0n,rb[j]],3):weight;
+    let weights=[],full=[0n,0n];
+    for(let t=support(proof);t;){B.pay(w);let e=t&-t;t^=e;let h=rId.get(e),q=proof[0]&e?1:2;
+     weights.push([h,q]);full=add(full,scale([rv[h],0n],q,3),3)}
+    let childCore=0n,blockers=[];
+    for(let t=support(full);t;){B.pay(w);let e=t&-t;t^=e;let h=vId.get(e),bad=Cnew&conf[h];
+     if(!bad||(Cnew&e))throw Error("F3 trit coefficient not blocked");
+     let b=bad&childCore||bad,blocker=b&-b;childCore|=blocker;blockers.push({v:h,blocker})
+    }
+    const p={kind:"modular",p:3,weights,blockers};
+    if(verifyCore(p)!==childCore||(childCore&~Cnew))throw Error("F3 trit modular replay");
+    stats.coverF3TritChildren++;
+    if(!(childCore&l)){stats.coverF3TritHits++;return learn(childCore,p,true)}
+    core|=childCore&~l;children.push({v:u,child:{count:0n,x:0n,core:childCore,proof:p}})
+   }
+   const p={row:j,children};
+   if(verifyCore(p)!==core||(core&~chosen))throw Error("F3 trit row replay");
+   stats.coverF3TritHits++;return learn(core,p,true)
+  }
   for(let p of fullRows!==null?[3]:opts.coverLocalMod===2?[2]:opts.coverLocalMod===3?[3]:[2,3]){
    // Binary parity cycles and narrow ternary row combinations.
    B.pay(w);let todo=fullRows!==null?fullRows:p===2?(bag[2]??0n):(bag[2]??0n)|(bag[3]??0n);
@@ -444,6 +478,11 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
      B.pay(w);let k=1n<<BigInt(support(z).toString(2).length-1),c=z[0]&k?1:2,old=basis.get(k);
      if(!old){if(c===2){z=swap(z);proof=swap(proof);rhs=mod(2*rhs,p)}basis.set(k,{z,proof,rhs});break}
      let t=mod(-c,p);z=add(z,scale(old.z,t,p),p);proof=add(proof,scale(old.proof,t,p),p);rhs=mod(rhs+t*old.rhs,p)
+    }
+    if(fullRows!==null&&opts.coverF3Trit&&support(z)&&!(support(z)&(support(z)-1n))){
+     B.pay(w);stats.coverF3TritChecks++;let q=support(z);
+     // The just-inserted pivot is normalized; use its actual proof.
+     const e=basis.get(q);if(e&&e.z[0]===q&&e.z[1]===0n&&e.rhs===2)return tritObstruction(vId.get(q),e.proof)
     }
     if(support(z)||!rhs)continue;
     // Recover actual raw source support, including rejected alternatives.
@@ -1623,7 +1662,7 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
   // Mixed-sign controls have no required one-defect base: use original
   // source unchanged, never the productive relaxation of multiple defects.
   const r=hyperTrade(K,a.n,originalOnly?{F:a.F}:Q,B.left,{...opts,...extra});if(r.status==="WITNESS")ck(K.valid(a.F,BigInt(r.witness)),"original endpoint");
-  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst,scalarScores:s.coverScalarScores,scalarHits:s.coverScalarHits,owned:s.coverOwnedForces,delta:s.coverCoreIndex?.coreDeltaLookups,fallback:s.coverCoreIndex?.coreDeltaFallbacks,deltaTests:s.coverCoreIndex?.coreDeltaTests,pubQueries:s.coverCoreIndex?.corePublicationQueries,pubTests:s.coverCoreIndex?.corePublicationTests,pubRetired:s.coverCoreIndex?.corePublicationRetired,pubOverflow:s.coverCoreIndex?.corePublicationOverflow,sparseQueries:s.coverCoreIndex?.coreSparseQueries,sparseWords:s.coverCoreIndex?.coreSparseWords,packedMoves:s.coverPackedMoves,packedCopies:s.coverPackedCopies,groupQueries:s.coverCoreIndex?.coreGroupQueries,groupVisits:s.coverCoreIndex?.coreGroupVisits,groupTests:s.coverCoreIndex?.coreGroupTests,attempts:s.coverCorePublications,skipped:s.coverCoreSkipped,activePeak:s.coverCoreIndex?.maxCoreFrontier,insertions:s.coverCoreIndex?.coreInsertions,subsumed:s.coverCoreIndex?.coreSubsumed,retired:s.coverCoreIndex?.coreRetired,evictions:s.coverCoreIndex?.coreEvictions,slotPeak:s.coverSlotPeak,slotReuse:s.coverSlotReuse,slotReleases:s.coverSlotReleases,proofNodes:s.coverProofNodes,proofRoots:s.coverProofRoots,adjChecks:s.coverAdjChecks,adjRemovals:s.coverAdjRemovals,adjScores:s.coverAdjScores,snapshot:s.coverSnapshot,cellNodes:s.coverCellNodes,cellEdges:s.coverCellEdges,islandScans:s.coverIslandScans,islandSplits:s.coverIslandSplits,islandRows:s.coverIslandRows,widthChecks:s.coverWidthChecks,widthSkipped:s.coverWidthSkipped,widthRejected:s.coverWidthRejected,widthMaxObserved:s.coverWidthMaxObserved,f3Admitted:s.coverF3BoundaryAdmitted,f3Scans:s.coverF3BoundaryScans,f3Cuts:s.coverF3BoundaryCuts,f3Rejects:s.coverF3BoundaryRejects,f3Joins:s.coverF3BoundaryJoins,f3ProofRows:s.coverF3BoundaryProofRows,f3DoubleCuts:s.coverF3DoubleCuts,f3PendingRows:s.coverF3PendingRows,f3RankChecks:s.coverF3RankChecks,f3RankEligible:s.coverF3RankEligible,f3RankRows:s.coverF3RankRows,f3RankHits:s.coverF3RankHits,f3RankOrdered:s.coverF3RankOrdered,f3FibreQueries:s.coverF3FibreQueries,f3FibrePositive:s.coverF3FibrePositive,f3FibreNegative:s.coverF3FibreNegative,f3FibreRebound:s.coverF3FibreRebound,f3FibreRefused:s.coverF3FibreRefused,f3FibrePeak:s.coverF3FibrePeak,f3FibreRebindNodes:s.coverF3FibreRebindNodes,f3Algebraic:s.coverF3Algebraic}
+  const s=r.stats;return {status:r.status,reason:r.reason,work:cap-B.left+r.work,states:s.quotientTotalStates,peak:s.quotientMaxStates,count:r.status==="WITNESS"?(extra.cover?s.coverCount:s.quotientLayers?.at(-1)?.prefixes??"1"):null,build:s.cutModularBuild,checks:s.cutModularChecks,queries:s.cutModularQueries,prunes:s.cutModularPrunes,replay:s.cutModularReplay,audit:s.cutModularAudit,first:s.cutModularFirst,nodes:s.coverNodes,branches:s.coverBranches,coreHits:s.coverCoreHits,backjumps:s.coverCoreBackjumps,touches:s.coverTrailTouches,undos:s.coverTrailUndos,localCalls:s.coverLocalCalls,localTests:s.coverLocalTests,localRows:s.coverLocalRows,localHits:s.coverLocalHits,localF2:s.coverLocalF2,localF3:s.coverLocalF3,localFirst:s.coverLocalFirst,scalarScores:s.coverScalarScores,scalarHits:s.coverScalarHits,owned:s.coverOwnedForces,delta:s.coverCoreIndex?.coreDeltaLookups,fallback:s.coverCoreIndex?.coreDeltaFallbacks,deltaTests:s.coverCoreIndex?.coreDeltaTests,pubQueries:s.coverCoreIndex?.corePublicationQueries,pubTests:s.coverCoreIndex?.corePublicationTests,pubRetired:s.coverCoreIndex?.corePublicationRetired,pubOverflow:s.coverCoreIndex?.corePublicationOverflow,sparseQueries:s.coverCoreIndex?.coreSparseQueries,sparseWords:s.coverCoreIndex?.coreSparseWords,packedMoves:s.coverPackedMoves,packedCopies:s.coverPackedCopies,groupQueries:s.coverCoreIndex?.coreGroupQueries,groupVisits:s.coverCoreIndex?.coreGroupVisits,groupTests:s.coverCoreIndex?.coreGroupTests,attempts:s.coverCorePublications,skipped:s.coverCoreSkipped,activePeak:s.coverCoreIndex?.maxCoreFrontier,insertions:s.coverCoreIndex?.coreInsertions,subsumed:s.coverCoreIndex?.coreSubsumed,retired:s.coverCoreIndex?.coreRetired,evictions:s.coverCoreIndex?.coreEvictions,slotPeak:s.coverSlotPeak,slotReuse:s.coverSlotReuse,slotReleases:s.coverSlotReleases,proofNodes:s.coverProofNodes,proofRoots:s.coverProofRoots,adjChecks:s.coverAdjChecks,adjRemovals:s.coverAdjRemovals,adjScores:s.coverAdjScores,snapshot:s.coverSnapshot,cellNodes:s.coverCellNodes,cellEdges:s.coverCellEdges,islandScans:s.coverIslandScans,islandSplits:s.coverIslandSplits,islandRows:s.coverIslandRows,widthChecks:s.coverWidthChecks,widthSkipped:s.coverWidthSkipped,widthRejected:s.coverWidthRejected,widthMaxObserved:s.coverWidthMaxObserved,f3Admitted:s.coverF3BoundaryAdmitted,f3Scans:s.coverF3BoundaryScans,f3Cuts:s.coverF3BoundaryCuts,f3Rejects:s.coverF3BoundaryRejects,f3Joins:s.coverF3BoundaryJoins,f3ProofRows:s.coverF3BoundaryProofRows,f3DoubleCuts:s.coverF3DoubleCuts,f3PendingRows:s.coverF3PendingRows,f3RankChecks:s.coverF3RankChecks,f3RankEligible:s.coverF3RankEligible,f3RankRows:s.coverF3RankRows,f3RankHits:s.coverF3RankHits,f3RankOrdered:s.coverF3RankOrdered,f3FibreQueries:s.coverF3FibreQueries,f3FibrePositive:s.coverF3FibrePositive,f3FibreNegative:s.coverF3FibreNegative,f3FibreRebound:s.coverF3FibreRebound,f3FibreRefused:s.coverF3FibreRefused,f3FibrePeak:s.coverF3FibrePeak,f3FibreRebindNodes:s.coverF3FibreRebindNodes,f3Algebraic:s.coverF3Algebraic,f3TritChecks:s.coverF3TritChecks,f3TritHits:s.coverF3TritHits,f3TritChildren:s.coverF3TritChildren}
  }
  function liftRows(n,C){
   const F=[[1]];for(let R of C){let c=[-1,...R.map(l=>l>0?l+1:l-1)];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
@@ -1647,6 +1686,22 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    const a=liftRows(4,R.filter((_,j)=>mask>>j&1)),count=truth(a),opt=run(a,cfg,true);
    ck((opt.status==="WITNESS")===(count>0),"snapshot truth "+mask);if(count)ck(Number(opt.count)===count,"snapshot count "+mask);
    if(opt.snapshot)ck(opt.snapshot.tamper>=1,"snapshot audit");controls.push({name:"snapshot-"+mask,count,opt})
+  }
+ }else if(search==='f3-trit'){
+  const cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Rank:96,coverSnapshot:true,coverSnapshotAudit:true};
+  for(let t=0;t<12;t++){
+   // K4 is a connected 3-uniform incidence system with consistent
+   // F3 equations and unique ternary solution all 2, no Boolean lift.
+   // K3,3 is the inhabited comparison.
+   let R=[],n=t<6?4:6;
+   if(t<6)for(let i=1;i<=4;i++)for(let j=i+1;j<=4;j++)R.push([i,j]);
+   else for(let i=1;i<=3;i++)for(let j=4;j<=6;j++)R.push([i,j]);
+   R=R.map(row=>row.map(v=>1+(v-1+t)%n));R=R.slice(t%R.length).concat(R.slice(0,t%R.length));
+   const a=liftRows(n,R),count=truth(a),base=run(a,cfg,true),opt=run(a,{...cfg,coverF3Trit:true},true);
+   for(let z of [base,opt]){ck((z.status==="WITNESS")===(count>0),"trit truth");if(count)ck(Number(z.count)===count,"trit count");ck(z.snapshot,"trit snapshot")}
+   if(t<6)ck(opt.f3TritHits===1&&opt.nodes===1&&opt.f3RankHits===0,"F3 consistent Boolean obstruction");
+   else ck(opt.f3TritHits===0&&count===2,"F3 inhabited trit");
+   controls.push({name:"F3-trit-"+t,count,base,opt})
   }
  }else if(search==='f3-algebraic'){
   const cfg={cover:true,coverCore:true,coverMinCore:true,coverTie:true,coverReplay:true,coverAudit:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3};
@@ -1951,6 +2006,11 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
      const base=run(a,old),opt=run(a,{...old,coverPackedAdjacency:true});
      if(base.status==='WITNESS'&&opt.status==='WITNESS')ck(base.nodes===opt.nodes&&base.branches===opt.branches&&base.coreHits===opt.coreHits&&base.backjumps===opt.backjumps,'same adjacency trace');
      rows.push({k,t,n:a.n,base,opt})
+    }else if(search==='f3-trit'){
+     if(k===64&&t===0){
+      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true,coverRecycle:true,coverMemo:64,coverCoreWidth:3,coverCellCompose:true,coverWidthGate:true,coverF3Rank:96,coverF3RankOrder:true};
+      const base=run(a,old),opt=run(a,{...old,coverF3Trit:true});rows.push({k,t,base,opt})
+     }
     }else if(search==='f3-algebraic'){
      const old={...cfg,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverReplay:true,coverRecycle:true,coverMemo:64,coverCoreWidth:3,coverCellCompose:true,coverWidthGate:true};
      const base=run(a,old),opt=run(a,{...old,coverF3Algebraic:1000000,coverF3AlgebraicWidth:3});rows.push({k,t,base,opt})
@@ -2037,4 +2097,4 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
 }
 
 module.exports={cutModularCampaign,hyperTrade,fixture,campaign,jointCampaign,intervalCampaign,binaryFabricCampaign,binaryFabricOverlapCampaign,separatorCampaign,quotientCampaign};
-if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-f3-algebraic')?cutModularCampaign(K,true,'f3-algebraic'):process.argv.includes('--cover-f3-fibre')?cutModularCampaign(K,false,'f3-fibre'):process.argv.includes('--cover-f3-rank')?cutModularCampaign(K,true,'f3-rank'):process.argv.includes('--cover-f3-double')?cutModularCampaign(K,true,'f3-double'):process.argv.includes('--cover-f3-boundary')?cutModularCampaign(K,true,'f3-boundary'):process.argv.includes('--cover-width-gate')?cutModularCampaign(K,true,'width-gate'):process.argv.includes('--cover-island')?cutModularCampaign(K,true,'island'):process.argv.includes('--cover-cell-order')?cutModularCampaign(K,true,'cell-order'):process.argv.includes('--cover-cell-compose')?cutModularCampaign(K,true,'cell'):process.argv.includes('--cover-frontier-diagnostic')?cutModularCampaign(K,true,'diagnostic',160000000):process.argv.includes('--cover-frontier')?cutModularCampaign(K,true,'frontier'):process.argv.includes('--cover-proof-snapshot')?cutModularCampaign(K,true,'snapshot'):process.argv.includes('--cover-packed-adjacency')?cutModularCampaign(K,true,'adjacency'):process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv.includes('--cover-f3-trit')?cutModularCampaign(K,true,'f3-trit'):process.argv.includes('--cover-f3-algebraic')?cutModularCampaign(K,true,'f3-algebraic'):process.argv.includes('--cover-f3-fibre')?cutModularCampaign(K,false,'f3-fibre'):process.argv.includes('--cover-f3-rank')?cutModularCampaign(K,true,'f3-rank'):process.argv.includes('--cover-f3-double')?cutModularCampaign(K,true,'f3-double'):process.argv.includes('--cover-f3-boundary')?cutModularCampaign(K,true,'f3-boundary'):process.argv.includes('--cover-width-gate')?cutModularCampaign(K,true,'width-gate'):process.argv.includes('--cover-island')?cutModularCampaign(K,true,'island'):process.argv.includes('--cover-cell-order')?cutModularCampaign(K,true,'cell-order'):process.argv.includes('--cover-cell-compose')?cutModularCampaign(K,true,'cell'):process.argv.includes('--cover-frontier-diagnostic')?cutModularCampaign(K,true,'diagnostic',160000000):process.argv.includes('--cover-frontier')?cutModularCampaign(K,true,'frontier'):process.argv.includes('--cover-proof-snapshot')?cutModularCampaign(K,true,'snapshot'):process.argv.includes('--cover-packed-adjacency')?cutModularCampaign(K,true,'adjacency'):process.argv.includes('--cover-recycle')?cutModularCampaign(K,true,'recycle'):process.argv.includes('--cover-grouped-core')?cutModularCampaign(K,true,'grouped'):process.argv.includes('--cover-packed-degrees')?cutModularCampaign(K,true,'packed'):process.argv.includes('--cover-sparse-core')?cutModularCampaign(K,true,'sparse'):process.argv.includes('--cover-publication')?cutModularCampaign(K,true,'publication'):process.argv.includes('--cover-delta-core')?cutModularCampaign(K,true,'delta'):process.argv.includes('--cover-scalar-score')?cutModularCampaign(K,true,'scalar'):process.argv.includes('--cover-local-mod')?cutModularCampaign(K,true,'local'):process.argv.includes('--cover-trail')?cutModularCampaign(K,true,true):process.argv.includes('--cut-modular')?cutModularCampaign(K):process.argv.includes('--cover-obstruction')?quotientCampaign(K,true,true,true):process.argv.includes('--quotient-parity')?quotientCampaign(K,true,true):process.argv.includes('--quotient-incremental')?quotientCampaign(K,true):process.argv.includes('--quotient-fabric')?quotientCampaign(K):process.argv.includes('--separator-lift')?separatorCampaign(K,true):process.argv.includes('--separator-fabric')?separatorCampaign(K):process.argv.includes('--binary-fabric-hybrid')?binaryFabricOverlapCampaign(K,true):process.argv.includes('--binary-fabric-overlap')?binaryFabricOverlapCampaign(K):process.argv.includes('--binary-fabric')?binaryFabricCampaign(K):process.argv.includes('--interval')?intervalCampaign(K):process.argv.includes('--joint')||process.argv.includes('--indexed')?jointCampaign(K,process.argv.includes('--indexed')):campaign(K,require('./check_pnp_conservation_fibre_walk_20261208.js'),require('./check_pnp_signed_one_conservation_20261208.js'),require('./check_pnp_overlapping_matching_exchange_20261208.js')),null,2))}
