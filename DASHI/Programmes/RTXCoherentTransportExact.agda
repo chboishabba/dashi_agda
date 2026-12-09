@@ -534,3 +534,159 @@ module ChirpRadix where
        t *q (g +q B *q a +q C *q b +q C *q b) *q y)) +q
       t *q t *q ((A *q x *q x +q B *q x *q y) +q C *q y *q y)
   childChirp f g A B C a b t x y = solve-∀
+
+
+-- Exact finite observer pullback through the original material chain.
+-- A detector row is a linear functional of integrated energy bins.
+-- Matrix entries may be signed algebraically; passivity is an independent
+-- physical admission gate. No gamut transfer or quantization in this proof.
+module SpectralObserver where
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+  open import Data.Rational.Base using (ℚ; 0ℚ; _-_)
+    renaming (_+_ to _+q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+  import Data.Vec.Base as V
+
+  Matrix : Nat → Nat → Set
+  Matrix m n = V.Vec (V.Vec ℚ n) m
+
+  zeros : (n : Nat) → V.Vec ℚ n
+  zeros zero = V.[]
+  zeros (suc n) = 0ℚ V.∷ zeros n
+
+  plusV : ∀ {n} → V.Vec ℚ n → V.Vec ℚ n → V.Vec ℚ n
+  plusV V.[] V.[] = V.[]
+  plusV (a V.∷ as) (b V.∷ bs) = (a +q b) V.∷ plusV as bs
+
+  scaleV : ∀ {n} → ℚ → V.Vec ℚ n → V.Vec ℚ n
+  scaleV a V.[] = V.[]
+  scaleV a (x V.∷ xs) = (a *q x) V.∷ scaleV a xs
+
+  dot : ∀ {n} → V.Vec ℚ n → V.Vec ℚ n → ℚ
+  dot V.[] V.[] = 0ℚ
+  dot (a V.∷ as) (b V.∷ bs) = a *q b +q dot as bs
+
+  zeroStep : ∀ (x : ℚ) → 0ℚ *q x +q 0ℚ ≡ 0ℚ
+  zeroStep x = solve-∀
+
+  zeroDot : ∀ {n} (x : V.Vec ℚ n) → dot (zeros n) x ≡ 0ℚ
+  zeroDot V.[] = refl
+  zeroDot (x V.∷ xs) rewrite zeroDot xs = zeroStep x
+
+  addBase : 0ℚ ≡ 0ℚ +q 0ℚ
+  addBase = solve-∀
+
+  addStep : ∀ (a b x u v : ℚ) →
+    (a +q b) *q x +q (u +q v) ≡ (a *q x +q u) +q (b *q x +q v)
+  addStep a b x u v = solve-∀
+
+  dotAdd : ∀ {n} (a b x : V.Vec ℚ n) →
+    dot (plusV a b) x ≡ dot a x +q dot b x
+  dotAdd V.[] V.[] V.[] = addBase
+  dotAdd (a V.∷ as) (b V.∷ bs) (x V.∷ xs)
+    rewrite dotAdd as bs xs = addStep a b x (dot as xs) (dot bs xs)
+
+  scaleBase : ∀ (a : ℚ) → 0ℚ ≡ a *q 0ℚ
+  scaleBase a = solve-∀
+
+  scaleStep : ∀ (a b x u : ℚ) →
+    (a *q b) *q x +q a *q u ≡ a *q (b *q x +q u)
+  scaleStep a b x u = solve-∀
+
+  dotScale : ∀ {n} (a : ℚ) (b x : V.Vec ℚ n) →
+    dot (scaleV a b) x ≡ a *q dot b x
+  dotScale a V.[] V.[] = scaleBase a
+  dotScale a (b V.∷ bs) (x V.∷ xs)
+    rewrite dotScale a bs xs = scaleStep a b x (dot bs xs)
+
+  apply : ∀ {m n} → Matrix m n → V.Vec ℚ n → V.Vec ℚ m
+  apply V.[] x = V.[]
+  apply (row V.∷ rows) x = dot row x V.∷ apply rows x
+
+  pull : ∀ {m n} → Matrix m n → V.Vec ℚ m → V.Vec ℚ n
+  pull {n = n} V.[] V.[] = zeros n
+  pull (row V.∷ rows) (w V.∷ ws) =
+    plusV (scaleV w row) (pull rows ws)
+
+  -- Arbitrary rectangular finite matrix, not just a scalar example.
+  pullAdjoint : ∀ {m n} (M : Matrix m n) (w : V.Vec ℚ m) (x : V.Vec ℚ n) →
+    dot (pull M w) x ≡ dot w (apply M x)
+  pullAdjoint V.[] V.[] x = zeroDot x
+  pullAdjoint (row V.∷ rows) (w V.∷ ws) x
+    rewrite dotAdd (scaleV w row) (pull rows ws) x
+          | dotScale w row x | pullAdjoint rows ws x = refl
+
+  forwardChain : ∀ {n} → List (Matrix n n) → V.Vec ℚ n → V.Vec ℚ n
+  forwardChain [] x = x
+  forwardChain (M ∷ ms) x = forwardChain ms (apply M x)
+
+  pullChain : ∀ {n} → List (Matrix n n) → V.Vec ℚ n → V.Vec ℚ n
+  pullChain [] w = w
+  pullChain (M ∷ ms) w = pull M (pullChain ms w)
+
+  chainAdjoint : ∀ {n} (ms : List (Matrix n n)) (w x : V.Vec ℚ n) →
+    dot (pullChain ms w) x ≡ dot w (forwardChain ms x)
+  chainAdjoint [] w x = refl
+  chainAdjoint (M ∷ ms) w x =
+    trans (pullAdjoint M (pullChain ms w) x) (chainAdjoint ms w (apply M x))
+
+  -- Gaussian Material Synthesis: solved finite GP weights, with the
+  -- original normal equation exposed. Covariance construction, positive
+  -- definiteness, optimization of hyperparameters and GPLVM/CNN training
+  -- are not discharged by the existence of this witness.
+  record SolvedPosterior (n : Nat) : Set where
+    field
+      covarianceWithNoise : Matrix n n
+      centeredObservations weights : V.Vec ℚ n
+      solved : apply covarianceWithNoise weights ≡ centeredObservations
+
+  posteriorMean : ∀ {n} → ℚ → SolvedPosterior n → V.Vec ℚ n → ℚ
+  posteriorMean prior p kernelRow = prior +q dot kernelRow (SolvedPosterior.weights p)
+
+  -- Physically convex material response coordinates commute with the
+  -- terminal linear observer. Positivity and weights summing to one are
+  -- checked by the finite native mixture, not claimed for arbitrary codes.
+  mixtureObservation : ∀ {n} (a b : ℚ) (r s x : V.Vec ℚ n) →
+    dot (plusV (scaleV a r) (scaleV b s)) x ≡
+      a *q dot r x +q b *q dot s x
+  mixtureObservation a b r s x
+    rewrite dotAdd (scaleV a r) (scaleV b s) x
+          | dotScale a r x | dotScale b s x = refl
+
+  -- Exact loss comparison for the fitted passive two-anchor coordinate.
+  -- D is sum d_i², C is sum d_i*(y_i-a_i), W is the weight denominator.
+  -- Complete the square after multiplying by D; D>0 and nearest-grid
+  -- selection are separate ordered arithmetic obligations.
+  gridLossSquare : ∀ (D C W t : ℚ) →
+    D *q ((D *q t *q t) - ((C *q W +q C *q W) *q t)) +q
+      C *q W *q C *q W ≡ (D *q t - C *q W) *q (D *q t - C *q W)
+  gridLossSquare D C W t = solve-∀
+
+  -- Neural Control Variates: same-measure finite importance correction.
+  -- Each sampled correction satisfies probability * value = residual.
+  -- Zero-probability support with nonzero residual cannot satisfy it.
+  record CorrectedAtom : Set where
+    constructor corrected
+    field
+      probability value residual : ℚ
+      supportLaw : probability *q value ≡ residual
+  open CorrectedAtom
+
+  expectedCorrection : List CorrectedAtom → ℚ
+  expectedCorrection [] = 0ℚ
+  expectedCorrection (a ∷ as) = probability a *q value a +q expectedCorrection as
+
+  residualSum : List CorrectedAtom → ℚ
+  residualSum [] = 0ℚ
+  residualSum (a ∷ as) = residual a +q residualSum as
+
+  expectationExact : ∀ as → expectedCorrection as ≡ residualSum as
+  expectationExact [] = refl
+  expectationExact (a ∷ as)
+    rewrite supportLaw a | expectationExact as = refl
+
+-- The existing exact coherent graph compiler also preserves the detector
+-- power, by applying the detector after the exact same amplitude sum.
+compiledPowerEqualsExpanded : ∀ es →
+  power (compiled es) ≡ power (sumWave (expanded es))
+compiledPowerEqualsExpanded es = cong power (compiledEqualsExpanded es)
