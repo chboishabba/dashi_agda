@@ -448,6 +448,7 @@ on:
       - 'DASHI/Interop/SensibLawSemanticPromotionPolicy.agda'
       - 'DASHI/Unified/TOELegalGovernanceHandoffExact.agda'
       - 'DASHI/Unified/TOE369InvariantRegressionExact.agda'
+      - 'scripts/toe_369_import_graph_guard.py'
       - 'DASHI/Physics/Closure/Everything.agda'
       - 'Docs/bridges/GovernedLegalWorkflowTOEHandoff20261027.md'
       - 'Docs/diagrams/governed_legal_source_authority_toe.puml'
@@ -1487,6 +1488,8 @@ jobs:
               "$module"
           done
 
+      - name: Deterministic TOE import graph and ESD scope check
+        run: python3 scripts/toe_369_import_graph_guard.py
 
       - name: Reject trust escapes
         run: |
