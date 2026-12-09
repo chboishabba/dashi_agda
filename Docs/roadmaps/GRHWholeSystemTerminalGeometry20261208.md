@@ -1416,3 +1416,92 @@ to arithmetic theorem instantiation (including dyadic rounding
 and partition evidence) and Rust consumer qualification.
 Do not request new independent RH proof, new interval architecture
 or confuse the numerical checker with proof acceptance.
+
+
+### 9 December — exact scheduler receipt to closed Lean source
+
+Entry a93f5b22. Retain actual compact Alpöge/Schoenfeld route,
+existing EP1, exact arithmetic enclosure lemmas, and original
+public residue count. No new prime search or mathematical donor.
+
+05f4b263 scripts/reference/grh_ep_receipt_lean.py consumes the
+existing IntervalBound, calls the original scheduler verify, and
+binds the external requested q,a,lo,hi (equivalent residue
+representatives canonicalize to a mod q). JSON has exactly
+source,q,a,lo,hi,pieces,lower,count. lower is a two-integer
+canonical numerator/positive-denominator pair, not a float;
+integer fields refuse booleans. Rebuild the same partition and
+rational margin. For k=0 emit literal Nat.zero_le. For k>0 emit
+a closed theorem Dashi.EPReceipt.receipt_count on the original
+publicCount q a hi-publicCount q a lo. For each distinct
+rational logarithm argument reconstruct dyadic shift and
+normalized y and instantiate dyadic_log_enclosure with 32 terms;
+norm_num expands finite sum and checks outward bounds. Include
+actual log-log endpoints, root upper power checks, exact small
+totient equality (decide) or existing coarse caps, explicit
+finite partition clamped at final endpoint, monotonicity and
+log enclosures, and the exact rational inequality k-1<=margin
+in unconditional_enclosed_interval_count. All source candidates,
+no native_decide, new axioms, or trusted emitted proof token.
+A large norm_num computation may need Lean tactic or resource
+repair; generation speed is not kernel speed. One receipt per
+fresh module/output. Python is offline proof-source generation
+beside existing reference scheduler, not a new native Rust
+search engine.
+
+Usage from pinned EP checkout:
+ python scripts/reference/grh_ep_receipt_lean.py receipt.json EPReceipt.lean --q 3 --a 1 --lo 3 --hi 6291459
+ Create JSON from the original scheduler's dataclass via asdict
+ and replace lower with list(receipt.lower.as_integer_ratio()).
+ Existing source label retained: EP:arXiv:2003.01925v4:Theorem1.
+ No source-generation output is an accepted theorem.
+
+9b0220b6 scripts/check_grh_ep_receipt_lean.py exercises exact
+scheduler serialization, deterministic generation, expected
+query scope, zero clamp, exact/coarse totient and large inputs.
+0780b971 updated local acceptance runner:
+ optional --receipt plus all --receipt-q, --receipt-a,
+ --receipt-lo, --receipt-hi; snapshot input, verify checked-in
+ generator and scheduler blob bytes, emit from pinned sources,
+ record SHA256 of input and generated source. Plan-only writes
+ receipt-source.json, never acceptance. Build mode requests
+ base terminal graph audit/fresh replay, separate EPReceipt
+ elaboration and one exact theorem axiom receipt, separate
+ fresh replay, recheck input/source hashes and pins, then
+ receipt-accepted.json. No caller-provided arbitrary Lean
+ source accepted in this path. Existing runner is not a
+ security sandbox; actual compiled import resolution and
+ checker invocation still require local qualification.
+
+Actual local executions this turn, 90s bound for checkers:
+ original scheduler blob 8785d4fade6c7038c3af224a4783b88edb41a78a
+ PASS 8 log,18 endpoint,5 positive schedules,25 mutation refusals,
+ 4 domain refusals,1 exhaustion. New emitter blob
+ c61330020e5e59495ca058ca2b696c3c0b873f8d and regression blob
+ d8860c156c1083ef15ecf69339a836ec2bedf60b match committed bytes.
+ PASS 5 generated source candidates (4 positive and 1 zero),
+ 65 mutation/scope/schema refusals. 4096-bit endpoint candidate
+ 18101 bytes; exact/coarse phi, negative representative, 32-piece
+ zero-clamp included. CLI actual fresh generation, overwrite
+ refusal and mismatched query refusal PASS. Example existing
+ search q=3,a=1,(3,6291459],4 pieces proposes lower count 52782;
+ emitted 6999 bytes, SHA256
+ 5e7c66febd208550ecf3cc1a15f3c4fe562c9617e41a92630b306494f6a8803f.
+ This number is a scheduler output, not a newly accepted proof.
+ Replayed existing enclosure checker PASS 206 controls.
+ Updated runner blob 022a1040ad58b2569e1be4234be56cc688eab551
+ matches executed bytes; 18 synthetic terminal receipts,
+ generated theorem standard-axiom positive/negative fixtures,
+ existing graph/package controls PASS. Partial expected query
+ and missing Lean/Lake refused. Actual git clone DNS unavailable;
+ no real closure or Lean compilation, no accepted.json.
+ No CI, merge, production performance or security claim.
+
+Remaining P0: actual pinned import materialization, local
+elaboration/repair of base graph and generated arithmetic
+certificate, fresh kernel and axiom audit, then Rust search
+coverage/prime-certificate integration and qualification.
+The reference compiler now writes the requested concrete
+proof terms as tactic source; no further generic analytic
+enclosure architecture needed. Need actual kernel results
+before saying the native receipt compiler produces proofs.
