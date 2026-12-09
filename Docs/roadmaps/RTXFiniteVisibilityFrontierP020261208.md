@@ -236,3 +236,65 @@ Independent Python model native/tests/model_receiver_envelopes.py ee26e4af2bbc42
 Next P0: local coarsening and bounded cost selection, retain/correct useful constraints across localized revisions without stale evidence; directional Helmholtz and selected Fourier integration into resident frontier, physical refraction, same-measure residual-only ReSTIR, Vulkan execution and matched-fidelity NVIDIA comparison. Do not endlessly optimize restricted diffuse model at expense of cross-carrier/native gates. Standards remain traceable design/quality objectives, not certification.
 
 Formal owner: [RTXRegionalTransferExact.agda](../../DASHI/Programmes/RTXRegionalTransferExact.agda). Native companion [PR #6](https://github.com/chboishabba/dashiRTX/pull/6).
+
+
+## Directional curvature admission — 2026-12-09
+
+The directional source/receiver product cut in angular_spectrum.rs previously
+used a rank-one constant remainder after extracting the exact selected phase.
+Keep that owner and fallback partition; first try rank one, then six
+phase-weighted moments (1,x,y,x²,xy,y²), then subdivide if neither error
+allowance fits. No alternate physical kernel, dense FFT or source expansion
+is required for the shared radix grammar. Native commits f1aa4923 and
+a53e278f; formal sibling 69479b67 in RTXCoherentTransportExact.agda.
+
+Let R be centre distance, q=kR, u the transverse unit-direction components,
+d=(receiver offset-source offset)/R, l=u.d, t=actual distance/R,
+a a bound on |d| with a<1/2, b=1-a and H=|d|²-l².
+The exact remaining distance e=t-1-l=H/(t+1+l). Since t≥b and
+1+l≥b, e≤a²/(2b), and |e-H/2|≤a³/(2b).
+The normalized kernel after carrier extraction is
+A(t) exp(i q e), A(t)=1/(q t³)-i/t².
+Use A(1)+A'(1)l+i A(1) q H/2. Its six-coordinate separated
+representation follows by expanding H in source and receiver offsets.
+Let M2=a(2-a)/b², M3=a(3-3a+a²)/b³,
+M=M2+M3/q, phi=q a²/(2b). The bound is
+3a²/b⁴+a²/b+(6a²/b⁵+1.5a²/b)/q
++M min(2,phi)+|A(1)|(phi²/2+q a³/(2b)).
+This follows from Taylor remainders for t^-2,t^-3 and exp(i theta),
+and the product defect; exact-real analysis, not outward-rounded f64.
+The retained moments fold through the existing affine child map, with
+the directional character evaluated at child frequency /3 and multiplied
+by the placement phase. Signed source edits update the six coordinates
+through existing ancestor incidence. Source L1 bound remains conservative.
+Cache identity includes coordinate family. Existing query budget counts
+summaries, not arithmetic; logical moment, summary-coordinate and
+edge-coordinate counts are separately charged. Fixed six-slot row storage
+is not a sixfold compression guarantee for rank-one-only scenes.
+
+Independent model b857de0e, blob f566ac2ffcf5730afe376313a2e44d621c37b178:
+48,600 kernel checks, 600 separated moment checks, 3,600 signed edit
+coordinate checks, 600 child-fold coordinates, 60 complete observations
+against dense quadrature with exact source coverage, and budget refusal.
+All executed locally in Python/SymPy; the committed model blob matches
+the executed local file. At half-widths 0.5,1,2,4,8 mm, wavelength 1 mm,
+gap 10 m, offset (10,0) m and tolerance 0.001, rank-one pair counts are
+1,43,259,4147,227059; adaptive pair counts 1,1,1,1,43.
+At 8 mm logical retained moment coordinates 216 versus 186624 rank-one
+rows. Model counts, not native timing, storage or GPU speed claims.
+The first-admissible rank selector is not a calibrated optimal-cost selector.
+Visual generator acb7c65c was executed and the output inspected.
+
+Status: SourceBacked/conditional, not leafClosed. Four exact rational
+polynomial identities written in the existing Agda owner; analytic
+inequalities, machine roundoff, physical detector/visibility composition,
+and native/kernel acceptance remain open. No CI, subagents, SLR changes,
+or standards certification. Do not extend rank indefinitely before
+measuring acquisition/reconstruction cost. Next integration: compose the
+existing finite mirror-word/visibility and material operators with the
+coherent and diffuse frontiers; retain coherence until detector power,
+explicitly bound residuals and refuse unresolved coverage. Then integrate
+edit-local coarsening and resident Vulkan with matched quality comparison.
+
+Formal owner: [RTXCoherentTransportExact.agda](../../DASHI/Programmes/RTXCoherentTransportExact.agda).
+Native companion: [dashiRTX PR #6](https://github.com/chboishabba/dashiRTX/pull/6).
