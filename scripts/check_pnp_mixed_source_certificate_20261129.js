@@ -1360,21 +1360,39 @@ function supportCoreCampaign(){
 
 // Source-local lookup antichain; proof node IDs and old DAGs never deleted.
 // Reuse subsumeSource's first-literal indexing on relative support masks.
-function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0){
+function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0,sparse=false){
  const active=new Set(),pivot=new Map(),inc=new Map(),bits=new Map();
  const stats={coreLookups:0,coreTests:0,coreInsertions:0,coreSubsumed:0,coreRetired:0,maxCoreFrontier:0};
  const unit=packed?1+Math.ceil(n/32):n+1,pay=()=>B.pay(unit);
  let stamped=false,generation=0;const cleanTokens=new WeakMap();
  ck(Number.isSafeInteger(publicationWindow)&&publicationWindow>=0&&publicationWindow<=2048,"publication window");
- const journal=[],published=new Map();
+ const journal=[],published=new Map(),chunks=new Map();
+ if(sparse)Object.assign(stats,{coreSparseQueries:0,coreSparseWords:0});
  if(publicationWindow){B.pay(1+publicationWindow);Object.assign(stats,{corePublicationQueries:0,corePublicationTests:0,corePublicationRetired:0,corePublicationOverflow:0})}
  function members(k){let a=[];while(k){pay();let b=k&-k;a.push(b);k^=b}return a}
  function add(M,b,i){pay();if(!M.has(b))M.set(b,new Set());M.get(b).add(i)}
  function remove(M,b,i){pay();let z=M.get(b);ck(z&&z.delete(i),"core posting");if(!z.size)M.delete(b)}
+ // A fixed-width packed mask is decoded once per query. Core rows retain
+ // only nonzero words. Inclusion tests stop at the first missing word.
+ // Meter conversion, words examined and per-candidate dispatch.
+ function words(k){
+  B.pay(unit);let hex=k.toString(16),a=[];
+  for(let end=hex.length;end>0;end-=8){B.pay();a.push(parseInt(hex.slice(Math.max(0,end-8),end),16)>>>0)}
+  return a
+ }
+ function queryContains(k){
+  if(!sparse)return i=>{pay();return (cores[i]&k)===cores[i]};
+  let a=null;
+  return i=>{B.pay();if(a===null){a=words(k);stats.coreSparseQueries++}
+   let z=chunks.get(i);ck(z!==undefined,"sparse core");
+   for(let [j,b] of z){B.pay();stats.coreSparseWords++;if(((a[j]??0)&b)>>>0!==b)return false}
+   return true
+  }
+ }
  function find(k){
   stats.coreLookups++;pay();
   const z=pivot.get(0n);if(z&&z.size){stats.coreTests++;return z.values().next().value}
-  for(let b of members(k))for(let i of pivot.get(b)??[]){pay();stats.coreTests++;if((cores[i]&k)===cores[i])return i}
+  const contains=queryContains(k);for(let b of members(k))for(let i of pivot.get(b)??[]){stats.coreTests++;if(contains(i))return i}
   return null
  }
  // Exact extension query: a clean parent at the same publication
@@ -1386,9 +1404,9 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0){
   const extendsOne=p&&typeof added==="bigint"&&added>0n&&!(added&(added-1n))&&!(p.mask&added)&&(p.mask|added)===k;
   const age=p?generation-p.generation:Infinity;
   if(extendsOne&&(age===0||publicationWindow&&age<=publicationWindow)){
-   stats.coreLookups++;stats.coreDeltaLookups++;
-   for(let i of inc.get(added)??[]){pay();stats.coreTests++;stats.coreDeltaTests++;
-    if((cores[i]&k)!==cores[i])continue;let b=bits.get(i)[0]??0n;
+   stats.coreLookups++;stats.coreDeltaLookups++;const contains=queryContains(k);
+   for(let i of inc.get(added)??[]){stats.coreTests++;stats.coreDeltaTests++;
+    if(!contains(i))continue;let b=bits.get(i)[0]??0n;
     // Both posting sets preserve insertion order on shared IDs.
     if(hit===null||b<best){hit=i;best=b}
    }
@@ -1403,7 +1421,7 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0){
      if(!active.has(i)||published.get(i)!==g){stats.corePublicationRetired++;continue}
      if(cores[i]&added)continue; // already checked in incidence posting
      stats.corePublicationTests++;stats.coreTests++;
-     if((cores[i]&k)!==cores[i])continue;
+     if(!contains(i))continue;
      let b=bits.get(i)[0]??0n;
      if(hit===null||b<best||b===best&&g<(published.get(hit)??0)){hit=i;best=b}
     }
@@ -1428,10 +1446,12 @@ function supportCoreIndex(n,cores,B,packed=false,publicationWindow=0){
    for(let j of ids){pay();stats.coreTests++;if((cores[j]&k)===k)drop.push(j)}
    // Precharge all exact retirement and publication operations.
    for(let j of drop){let bs=bits.get(j);ck(active.has(j)&&pivot.get(bs[0]??0n)?.has(j)&&bs.every(b=>inc.get(b)?.has(j)),"retire guard");B.pay(unit*(2*bs.length+3))}
+   let sparseRow=null;
+   if(sparse){sparseRow=[];let z=words(k);for(let j=0;j<z.length;j++){B.pay();if(z[j]){B.pay(2);sparseRow.push([j,z[j]])}}B.pay(1+drop.length)}
    B.pay(unit*(2*a.length+3)+(stamped?1:0)+(publicationWindow&&stamped?2+drop.length:0));
    // No meter calls below this point: one synchronous publication.
-   for(let j of drop){retire(j);if(publicationWindow)published.delete(j)}
-   active.add(i);bits.set(i,a);
+   for(let j of drop){retire(j);if(publicationWindow)published.delete(j);if(sparse)chunks.delete(j)}
+   active.add(i);bits.set(i,a);if(sparse)chunks.set(i,sparseRow);
    const put=(M,b)=>{if(!M.has(b))M.set(b,new Set());M.get(b).add(i)};
    put(pivot,a[0]??0n);for(let b of a)put(inc,b);
    stats.coreInsertions++;stats.maxCoreFrontier=Math.max(stats.maxCoreFrontier,active.size);if(stamped){generation++;if(publicationWindow){published.set(i,generation);journal[(generation-1)%publicationWindow]={g:generation,i}}}
