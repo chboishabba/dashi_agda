@@ -47,6 +47,7 @@ on:
       - 'DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda'
       - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
       - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
+      - 'DASHI/Law/SensibLawITIRParityEverything.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
@@ -184,6 +185,7 @@ on:
       - 'DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda'
       - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda'
       - 'DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda'
+      - 'DASHI/Law/SensibLawITIRParityEverything.agda'
       - 'DASHI/EverythingTOESymmetryResolved369.agda'
       - 'DASHI/Geo/EarthEmbedding*.agda'
       - 'DASHI/Unified/BalabanIbrahimParetoSnowballTOEExact.agda'
@@ -400,6 +402,11 @@ jobs:
           dashi-repo related canonicalEqualLocalMassDifferentOptionCone --root . --limit 30
           dashi-repo discover 'coarse fine finite refinement typed branching reachability trajectory residue history future option cone stage barrier' --root . --limit 50
           dashi-repo lineage --prefix DASHI.Core.SituatedFibre --root .
+          dashi-repo diagnose DASHI/Law/SensibLawITIRParityEverything.agda --root .
+          dashi-repo related semantic-promotion-all-authority-closed --root . --limit 20
+          dashi-repo related candidateExampleQuarantines --root . --limit 20
+          dashi-repo related fleetRecordedUnformalisedGapCountIs58 --root . --limit 20
+          dashi-repo discover 'SensibLaw governance semantic promotion legal citation compositional compliance fleet formal gaps' --root . --limit 40
           dashi-repo diagnose DASHI/EverythingTOESymmetryResolved369.agda --root .
           dashi-repo diagnose DASHI/Unifier.agda --root .
           dashi-repo diagnose DASHI/Unified/FleetFormalGapTargetTOEExact.agda --root .
@@ -1144,6 +1151,11 @@ jobs:
             DASHI/Unified/BalabanFleetDual58TOEExact.agda
             DASHI/Unified/BalabanFleetDual58TOEValidation.agda
             DASHI/Unifier.agda
+            DASHI/Governance/PromotionSpineTests.agda
+            DASHI/Interop/SensibLawSemanticPromotionPolicy.agda
+            DASHI/Core/CompositionalComplianceExact.agda
+            DASHI/Law/LegalAuthorityCitationExact.agda
+            DASHI/Law/SensibLawITIRParityEverything.agda
             DASHI/EverythingTOESymmetryResolved369.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Exact.agda
             DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda
@@ -1224,6 +1236,11 @@ jobs:
             DASHI/ComputerScience/TriadicFin27Byte256ABIExact.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryValidation.agda
+            DASHI/Governance/PromotionSpineTests.agda
+            DASHI/Interop/SensibLawSemanticPromotionPolicy.agda
+            DASHI/Core/CompositionalComplianceExact.agda
+            DASHI/Law/LegalAuthorityCitationExact.agda
+            DASHI/Law/SensibLawITIRParityEverything.agda
             DASHI/Unified/BalabanRGTOERegression.agda
             DASHI/Unified/BalabanRGTOEMaxCutValidation.agda
             DASHI/Unified/TOE369MaxCutKernelBidiTernaryExact.agda
