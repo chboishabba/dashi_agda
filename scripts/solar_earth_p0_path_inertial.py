@@ -226,7 +226,7 @@ def advance_directional(base,K,L,G,C,x,N,P,U,mass,charge,formation,
         complete_local_directional_step=True)
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False,polarization=None):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
     No physical equation of state, reactions, or external actuation.
@@ -290,6 +290,7 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
     # Force is a generalized physical force on species momenta, not
     # a free reset of field, charge or particle inventories.
     if frozen_only:
+        if polarization is not None:raise ValueError('nonlinear polarization requires actual midpoint')
         if entropy is not None: raise ValueError('nonlinear entropy needs actual tangent, not frozen pressure')
         # Return the exact matrices that would enter the midpoint solve.
         # A already includes matched source damping and receiver loss.
@@ -298,8 +299,19 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
                     source=Pw,receiver=Rw,environment=Denv,material_drag=Hv,
                     velocity_trace=W, coupling=B, material_storage=Mv, material_exchange=Jv,
                     physical_admission=False)
+    polar_result=None
+    if polarization is not None and entropy is None:
+        raise ValueError("polarization needs same nonlinear EOS")
+    if polarization is not None and retain_pencil:
+        raise ValueError("material-only pencil does not include polarization")
     if entropy is not None:
-        y,Eadv,entropy_data=entropy_midpoint(M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt,external_force=external_force,retain_force=retain_pencil)
+        if polarization is None:
+            y,Eadv,entropy_data=entropy_midpoint(M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt,external_force=external_force,retain_force=retain_pencil)
+        else:
+            from solar_earth_p0_entropy import midpoint_polarized
+            y,Eadv,entropy_data,polar_result=midpoint_polarized(
+                M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt,
+                external_force,polarization)
         mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
     else:
         scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
@@ -310,7 +322,12 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
     Pmid=N[:,:,None]*mass[None,:,None]*y[n:n+nvel].reshape(nv,k,3)
     tr=step(N,Pmid,U+heat if entropy is None else U,mass,charge,formation,elements,G,F,np.zeros((k,0)),np.zeros((nv,0)),np.zeros_like(P),np.zeros(nv),stable_mix=entropy is not None)
     if np.any(tr['N']<=0): raise ValueError('reopen depleted species')
-    other1=other+dt*(K.T@(source_force-D@xm));gauss=K.T@(S@(y[:n]-x))-C@((tr['N']-N)@charge)-(other1-other)
+    bound_charge=np.zeros_like(other)
+    if polar_result is not None:
+        T=csr_matrix(polarization["trace"])
+        bound_charge=np.asarray(K.T@(T@(polar_result["state"]-np.asarray(polarization["state"],float)))).reshape(-1)
+    other1=other+dt*(K.T@(source_force-D@xm))-bound_charge
+    gauss=K.T@(S@(y[:n]-x))-C@((tr['N']-N)@charge)-(other1-other)
     field=.5*(y[:n]@(S@y[:n])-x@(S@x));kin=float(np.sum(kinetic(tr['N'],tr['P'],mass)-kinetic(N,P,mass)));thermal=float(np.sum(tr['U']-U));chemical=float(np.sum((tr['N']-N)@formation));loss=dt*(xm@(Denv@xm))
     work=float(dt*(xm@current));force_work=float(dt*(v@(B.T@xm)))
     frozen_kin=.5*(y[n:n+nvel]@(Mv@y[n:n+nvel])-x0[n:n+nvel]@(Mv@x0[n:n+nvel]))
@@ -343,4 +360,8 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         receiver=float(dt*(xm@(Rw@xm)));useful=eta*receiver
     if retain_pencil and entropy is None:raise ValueError('feedback trace requires entropy chart')
     pencil=dict(M=M,A=A,inventory=N.copy(),pre=x0.copy(),post=y.copy(),pressure_force=entropy_data['pressure_force'],external_force=external_force.copy(),endpoint=np.r_[y[:n],(tr['P']/(tr['N'][:,:,None]*mass[None,:,None])).ravel()]) if retain_pencil else None
-    return dict(signed_material_work_J=control,material_work_by_species_J=control_by_species,midpoint_velocity=v.reshape(nv,k,3),external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-heat_external-control),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work-control),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False,**({'pencil':pencil} if retain_pencil else {}))
+    return dict(signed_material_work_J=control,material_work_by_species_J=control_by_species,midpoint_velocity=v.reshape(nv,k,3),external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-heat_external-control
+          + (0. if polar_result is None else polar_result["storage_change_J"]+
+             polar_result["relaxation_J"]-polar_result["modulation_work_J"])),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work-control),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False,polarization_bound_charge=bound_charge,
+        **({'polarization':polar_result} if polar_result is not None else {}),
+        **({'pencil':pencil} if retain_pencil else {}))
