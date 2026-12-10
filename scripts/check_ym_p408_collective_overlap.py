@@ -58,7 +58,7 @@ def local():
         R=2.
         for j in range(64):
             # Valid arbitrary endpoint pair with midpoint M=1, d tangent to M.
-            r=1-rng.uniform(0,R/(8*beta));v=np.array([0,2*beta*sqrt(1-r*r),0,0])
+            r=1-rng.uniform(0,R/(8*beta));v=np.array([0,2*beta*sqrt(1-r*r),0,0]);
             tilt=rng.normal(size=3);tilt/=np.linalg.norm(tilt);angle=rng.uniform(0,sqrt(R/(8*beta)))
             B=rng.uniform(2,6)*beta*np.r_[np.cos(angle),np.sin(angle)*tilt];k=np.linalg.norm(B)
             dloc=2*beta*(1-r*mean(k)*B[0]/k)
@@ -107,7 +107,6 @@ def interacting():
             assert np.dot(P,(L-np.dot(P,L))**2)>=vv/len(colors)-1e-9;n+=1
             maxgap=max(maxgap,gap)
     return n,maxgap
-
 
 if __name__=='__main__':
     print('PASS geometric colour checks',incidence())
