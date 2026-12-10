@@ -226,7 +226,7 @@ def advance_directional(base,K,L,G,C,x,N,P,U,mass,charge,formation,
         complete_local_directional_step=True)
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False,polarization=None):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False,polarization=None,controller=None):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
     No physical equation of state, reactions, or external actuation.
@@ -253,6 +253,20 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
             raise ValueError('receiver factor')
         D=Denv+Rw+Pw@Pw.T
         source_force=2*(Pw@incident)
+    controller_port=None
+    controller_incident=None
+    if controller is not None:
+        controller_port=csr_matrix(controller["P"])
+        controller_incident=np.asarray(controller["incident"],float)
+        if (controller_port.shape[0]!=n or controller_port.shape[1]==0 or
+            controller_incident.shape!=(controller_port.shape[1],) or
+            not np.isfinite(controller_incident).all() or
+            not np.isfinite(controller_port.data).all()):
+            raise ValueError("independent controller source port support")
+        # The controller scattering port remains connected even at zero drive.
+        # It is never silently attributed to the natural incident channel.
+        D=D+controller_port@controller_port.T
+        source_force=source_force+2*(controller_port@controller_incident)
     weak_check(K,L,G,C)
     if np.linalg.norm((J@K).data)>1e-10: raise ValueError('not Maxwell gradient')
     W=velocity_trace(N,volumes,G,tails,heads,area)
@@ -358,9 +372,18 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         # Signed wave work without subtracting two large squared norms.
         natural=float(dt*(port@(2*incident-port)))
         receiver=float(dt*(xm@(Rw@xm)));useful=eta*receiver
+    controller_J=0.
+    controller_outgoing=None
+    if controller_port is not None:
+        controller_trace=controller_port.T@xm
+        controller_outgoing=controller_incident-controller_trace
+        controller_J=float(dt*(controller_trace@(2*controller_incident-controller_trace)))
+    if retain_pencil and controller is not None:
+        raise ValueError("material-only pencil omits controller source port")
     if retain_pencil and entropy is None:raise ValueError('feedback trace requires entropy chart')
     pencil=dict(M=M,A=A,inventory=N.copy(),pre=x0.copy(),post=y.copy(),pressure_force=entropy_data['pressure_force'],external_force=external_force.copy(),endpoint=np.r_[y[:n],(tr['P']/(tr['N'][:,:,None]*mass[None,:,None])).ravel()]) if retain_pencil else None
-    return dict(signed_material_work_J=control,material_work_by_species_J=control_by_species,midpoint_velocity=v.reshape(nv,k,3),external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-heat_external-control
+    return dict(signed_material_work_J=control,material_work_by_species_J=control_by_species,midpoint_velocity=v.reshape(nv,k,3),external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,controller_J=controller_J,controller_outgoing=controller_outgoing,
+        receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-controller_J-heat_external-control
           + (0. if polar_result is None else polar_result["storage_change_J"]+
              polar_result["relaxation_J"]-polar_result["modulation_work_J"])),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work-control),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False,polarization_bound_charge=bound_charge,
         **({'polarization':polar_result} if polar_result is not None else {}),
