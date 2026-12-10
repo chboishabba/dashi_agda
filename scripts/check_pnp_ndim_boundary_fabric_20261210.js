@@ -84,6 +84,47 @@ function parity(n,p,mark=0,duplicates=1){
  for(let i=0;i<mark;i++)for(let j=0;j<duplicates;j++)cols.push(tag(i));
  return {rows:2*n-1+mark,cols,J}
 }
+// F3 charge / circulation-style compatibility, realized as original
+// integer one-cover rows, not modular relaxation. For edge i there are
+// THREE rows: departure owns {v}, arrival owns complement of {u}.
+// They partition the edge precisely when u=v. Each stage owns one
+// original gate row; x is the independent trit, v=(u+x) mod 3.
+function ternary(n,p,mark=0,duplicates=1){
+ const cols=[],J=Array.from({length:n},(_,i)=>i),base=n+3*(n-1);
+ const edge=(i,c)=>bit(n+3*i+c),tag=i=>bit(base+i);
+ for(let i=0;i<n;i++)for(let u=0;u<3;u++)for(let x=0;x<3;x++){
+  const v=(u+x)%3;if(i===0&&u!==0||i===n-1&&v!==p)continue;
+  let mask=bit(i);
+  if(i>0)for(let c=0;c<3;c++)if(c!==u)mask|=edge(i-1,c);
+  if(i<n-1)mask|=edge(i,v);
+  if(i<mark&&x!==0)mask|=tag(i);
+  cols.push(mask)
+ }
+ for(let i=0;i<mark;i++)for(let j=0;j<duplicates;j++)cols.push(tag(i));
+ return {rows:base+mark,cols,J}
+}
+function ternaryCampaign(){
+ let rows=[],weighted=[],brutes=0,marginals=0;
+ for(let n of [1,2,3,6,9,27,81,243])for(let p=0;p<3;p++){
+  for(let d of [1,2]){
+   const a=ternary(n,p,n,d),z=fold(a.rows,a.cols,a.J,20000000);
+   const expected=d===1?3n**BigInt(n-1):(4n**BigInt(n)+(p===0?2n:-1n))/3n;
+   ck(z.status==="WITNESS"&&BigInt(z.count)===expected,"F3 original count");
+   ck(z.peak<=3,"F3 frontier width");
+   if(n<=3){ck(brute(a.rows,a.cols)===expected,"F3 independent original subsets");brutes++}
+   (d===1?rows:weighted).push({n,p,...z})
+  }
+ }
+ for(let n=1;n<=6;n++)for(let mask=0;mask<(1<<n)-1;mask++){
+  let P=[new Map(),new Map(),new Map()];
+  for(let a=0;a<3**n;a++){
+   let x=a,k=0,p=0;for(let j=0;j<n;j++){let t=x%3;x=Math.floor(x/3);p=(p+t)%3;if(mask>>j&1)k+=t*3**j}
+   let M=P[p];M.set(k,(M.get(k)||0)+1)
+  }
+  ck(P.every(M=>M.size===P[0].size&&[...M].every(([k,v])=>P[0].get(k)===v)),"F3 proper marginal");marginals++
+ }
+ return {rows,weighted,brutes,marginals}
+}
 function campaign(){
  let seed=150,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
  let checks=0,positive=0,empty=0,refused=0;
@@ -122,5 +163,5 @@ function campaign(){
  }
  return {checks,positive,empty,refused,marginals,rows,weighted}
 }
-module.exports={fold,parity,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+module.exports={fold,parity,ternary,campaign,ternaryCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign()},null,2));
