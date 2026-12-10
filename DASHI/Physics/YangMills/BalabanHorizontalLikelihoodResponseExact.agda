@@ -380,3 +380,13 @@ traceGeometrySmoothedNormResidual : ∀ z g u v →
   ≡ z * g * (u - v) * (u - v)
     + (1ℚ + z) * (1ℚ - g) * v * v
 traceGeometrySmoothedNormResidual = Ring.solve-∀
+
+
+-- TG9: scalar determinant factorization behind rational amplification
+-- and Schur shorting. The Hilbert-space infimum proof is separate.
+-- No inverse or positivity is asserted by the rational ring identity.
+traceAmplificationDeterminant : ∀ a d l t →
+  (a + t * (a * d - l * l)) * (d + t * (a * d - l * l)) - l * l
+  ≡ (a * d - l * l)
+    * (1ℚ + t * (a + d) + t * t * (a * d - l * l))
+traceAmplificationDeterminant = Ring.solve-∀
