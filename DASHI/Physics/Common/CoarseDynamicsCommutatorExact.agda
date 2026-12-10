@@ -1,5 +1,7 @@
 module DASHI.Physics.Common.CoarseDynamicsCommutatorExact where
 
+import DASHI.Core.AttributedSourceCore as Source
+
 ------------------------------------------------------------------------
 -- PRIMARY SOURCES / CONTEXT
 --
@@ -298,3 +300,27 @@ module TemporalFluxComposition where
   -- across a partition with the same local distributive step.
   splitWeight : ∀ (m w v : ℚ) → m * w + m * v ≡ m * (w + v)
   splitWeight m w v = solve-∀
+
+cirrusSource : Source.AttributedSource
+cirrusSource = Source.mkDOISource
+  "Mengdi Wang; Fan Feng; Junlin Li; Bo Zhu"
+  "Cirrus: Adaptive Hybrid Particle-Grid Flow Maps on GPU"
+  "ACM Transactions on Graphics" "2025" "10.1145/3731190"
+  "https://doi.org/10.1145/3731190" Source.academicArticleSource
+  "Coarse grid and fine particle trajectories/gradients; affine and flux algebra is not the Cirrus solver." Source.publicAttribution
+
+phaseFieldFLIPSource : Source.AttributedSource
+phaseFieldFLIPSource = Source.mkDOISource
+  "Bernhard Braun; Jan Bender; Nils Thuerey"
+  "Adaptive Phase-Field-FLIP for Very Large Scale Two-Phase Fluid Simulation"
+  "ACM Transactions on Graphics" "2025" "10.1145/3730854"
+  "https://doi.org/10.1145/3730854" Source.academicArticleSource
+  "Consistent mass and momentum transfer and adaptive pressure; finite shared-measure deposition only." Source.publicAttribution
+
+adaptiveVPMSource : Source.AttributedSource
+adaptiveVPMSource = Source.mkDOISource
+  "Pierre Balty; Matthieu Duponcheel; Philippe Chatelain"
+  "An adaptive multiresolution Vortex Particle-Mesh method for the simulation of unbounded incompressible flows"
+  "Computer Methods in Applied Mechanics and Engineering" "2026" "10.1016/j.cma.2025.118638"
+  "https://doi.org/10.1016/j.cma.2025.118638" Source.academicArticleSource
+  "Wavelet AMR and particle refinement/coarsening; classical finite conservation seams only." Source.publicAttribution
