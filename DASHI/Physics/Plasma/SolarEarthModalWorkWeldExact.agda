@@ -837,3 +837,36 @@ midpointFeedbackDefect m a dm da h x y b c f g =
 feedbackEndpointRemap : (y c u v : ℚ) →
   (y - c) + ((u - y) - (v - c)) ≡ u - v
 feedbackEndpointRemap y c u v = R.solve-∀ y c u v
+
+
+-- The donor split is an equality on the original oriented edge.
+-- d must be supplied as the absolute magnitude of f by the consumer;
+-- no false smooth derivative is inferred at f = 0.
+donorSplitScaled : (f d a b : ℚ) →
+  (f + d) * a + (f - d) * b
+  ≡ f * (a + b) + d * (a - b)
+donorSplitScaled f d a b = R.solve-∀ f d a b
+
+-- Exact first-order product plus the paid quadratic remainder for a
+-- fixed donor branch. With f = 0 the directional donor is selected
+-- by the sign of the increment, not by differentiating |f| as smooth.
+donorProductResidual : (f df a da : ℚ) →
+  (f + df) * (a + da) - f * a
+  ≡ df * a + f * da + df * da
+donorProductResidual f df a da = R.solve-∀ f df a da
+
+-- Shared mean/difference reopens the two directed payloads before
+-- any unsigned observation; distinct donors can have the same net flux.
+donorMeanDifferenceScaled : (f d a b : ℚ) →
+  (f * (a + b) + d * (a - b)) + (f * (a + b) - d * (a - b))
+  ≡ (f + f) * (a + b)
+donorMeanDifferenceScaled f d a b = R.solve-∀ f d a b
+
+-- Exact derivative polynomial of the EOS energy scalar at the
+-- reference point after clearing the positive inventory denominator:
+-- u changes with inventory and entropy on their original common cell.
+-- The actual exponential EOS and positive domain are separate owners.
+eosLogEnergyNumerator : (c n e dn de : ℚ) →
+  ((c + 1ℚ) * n - e) * dn + n * de
+  ≡ (c + 1ℚ) * n * dn - e * dn + n * de
+eosLogEnergyNumerator c n e dn de = R.solve-∀ c n e dn de
