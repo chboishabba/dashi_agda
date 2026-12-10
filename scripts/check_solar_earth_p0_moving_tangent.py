@@ -9,7 +9,7 @@ from scipy.sparse import csr_matrix
 from check_path_inertial import graph, fixture
 from solar_earth_p0_path_current import chart, weak_check
 from solar_earth_p0_conservative_transport import step, remap_directional
-from solar_earth_p0_same_state import moving_directional_probe, trajectory_directional
+from solar_earth_p0_same_state import moving_directional_probe, trajectory_directional, paired_history, matched_pumping_history
 from solar_earth_p0_path_inertial import advance, advance_directional, material_pencil_directional
 from solar_earth_p0_entropy import energy, energy_directional, local_intensives_directional
 
@@ -190,6 +190,38 @@ def moving_controls():
     assert max(errors["0.005"].values())<1e-4,errors
     assert tangent_step["implicit_residual"]<1e-12
     assert not tangent_step["physical_admission"]
+    # Original nonlinear switched dielectric donor, now welded into the SAME
+    # moving Maxwell-multifluid and nonlinear entropy solve. No fitted wave.
+    ttrace=csr_matrix(source*1000.)
+    polar=dict(trace=ttrace,state=np.array([.003]),a0=np.array([1.5]),
+               eta=np.array([1.]),beta=np.array([.2]))
+    common_polar=dict(common,polarization=polar)
+    noforce=np.zeros_like(force)
+    base_arm=dict(arm,material_force_schedule=noforce,
+                  polarization_schedule=np.full((5,1),1.5))
+    mod_arm=dict(base_arm,
+        polarization_schedule=np.array([[1.5],[1.6],[1.45],[1.55],[1.5]]))
+    pol=paired_history(common_polar,[base_arm,mod_arm],
+        np.full((4,1),.01),np.full(4,1e-5),retain_history=True)
+    cp=pol["candidate"];bp=pol["baseline"]
+    assert abs(bp["modulation_work_J"])<1e-20
+    assert cp["polarization_relaxation_J"]>=0
+    assert cp["max_polarization_identity_error_J"]<1e-14
+    assert abs(cp["energy_balance_J"])<1e-12
+    assert abs(bp["energy_balance_J"])<1e-12
+    assert cp["modulation_actuator_charge_J"]>0
+    assert cp["unrecovered_modulation_work_J"]>=0
+    assert cp["restoration_residuals"]["constitutive_parameter"]==0.
+    assert cp["restoration_residuals"]["polarization_state"]>0.
+    assert abs(cp["leakage_identity_error_J"])<1e-12
+    five=matched_pumping_history(common_polar,mod_arm,
+        np.full((4,1),.01),np.full(4,1e-5),2,mod_arm["cost_J"])
+    assert len(five["arms"])==5
+    assert any(abs(z["modulation_work_J"])>0 for z in
+               five["arms"]["both"]["history"][1:])
+    assert five["arms"]["pump_off"]["history"][-1][
+               "constitutive_parameter"]==[1.45]
+    assert not five["physical_admission"] and not five["restoration_certified"]
     out=moving_directional_probe(common,arm,np.full((4,1),.01),
                                  np.full(4,1e-5),direction,1e-6)
     analytic=trajectory_directional(
@@ -214,7 +246,12 @@ def moving_controls():
     assert min(norms)>0
     assert rec[0]["nonlinear_field"]["even_metric"]>0
     assert not out["tangent_certified"] and not out["restored_work_certified"]
-    return dict(full_step_relative_errors=errors,analytic_trajectory_natural_tangent_J=analytic['total_natural_tangent_J'],tangent_norms=norms,right_left_gaps=gaps,
+    return dict(polarization=dict(modulation_J=cp["modulation_work_J"],
+        relaxation_J=cp["polarization_relaxation_J"],
+        energy_error_J=cp["energy_balance_J"],
+        work_contrast_J=cp["natural_J"]-bp["natural_J"],
+        five_arms=list(five["arms"]),restoration=False),
+        full_step_relative_errors=errors,analytic_trajectory_natural_tangent_J=analytic['total_natural_tangent_J'],tangent_norms=norms,right_left_gaps=gaps,
                 natural_work_tangent=[x["source_tangent_J"] for x in rec],
                 field_remainder=[x["nonlinear_field"]["even_metric"] for x in rec],
                 branch_crossings=[x["branch_crossings"] for x in rec])
