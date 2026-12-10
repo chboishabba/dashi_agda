@@ -408,5 +408,30 @@ function checkNumericGraphFixture(){
  }
  return {stageCases,wholeCases,guardCases,events,identityCases,scope:"source-inspected numeric graph fixture; not compiled C++ or kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture()}));
+function checkGraphCompletion(){
+ const need=(b,m)=>{if(!b)throw Error(m)};
+ const rows=[];let next=6;
+ const pair=(q,t,c=[],p=[])=>{let i=next++;rows.push({q,t:i,c,p},{q:i,t,c:[],p:[]})};
+ const drain=(q,l,p)=>{pair(q,q,[[l,1]],p);pair(q,q+1)};
+ drain(0,0,[[6,1],[2,1]]);drain(1,6,[[0,1]]);drain(2,1,[[6,1],[2,1]]);drain(3,6,[[1,1]]);pair(4,5,[[2,256]],[[5,1]]);pair(4,5);
+ const fibres=Array.from({length:16},(_,q)=>rows.flatMap((r,i)=>r.q===q?[i]:[]));
+ const scan=(s,ids)=>{for(const i of ids){const r=rows[i];if(r.q!==s.q)continue;let v=s.v.slice();if(r.c.some(([l,k])=>v[l]<k))continue;for(const [l,k] of r.c)v[l]-=k;for(const [l,k] of r.p)v[l]+=k;return {i,s:{q:r.t,v}}}return null};
+ let cases=0,events=0,revisitedAdmission=0,high=0,low=0,refusals=0;
+ for(const a of [0,1,2,7,127,128,248,249,254,255])for(const b of [0,1,2,7,127,128,248,249,254,255])for(const [p,q] of [[0,0],[17,91]]){
+  let s={q:0,v:[a,b,0,p,q,0,0]},word=[];
+  const expected=[];for(const [i,n] of [[0,a],[4,a],[8,b],[12,b]]){for(let j=0;j<n;j++)expected.push(i,i+1);expected.push(i+2,i+3)}
+  expected.push(...(a+b>=256?[16,17]:[18,19]));
+  while(s.q!==5){
+   const e=scan(s,fibres[s.q]);need(e&&e.i===expected[word.length],"original word");
+   word.push(e.i);s=e.s;events++;
+   if(s.q===0){revisitedAdmission++;need(s.v[6]>0,"not a completed source event")}
+   if(word.length<expected.length)need(s.q!==5,"early completion");
+  }
+  need(word.length===expected.length&&word.length===4*(a+b)+10,"exact clock");
+  need(s.v.every((v,i)=>v===[a,b,(a+b)%256,p,q,Number(a+b>=256),0][i]),"full source state");
+  need(!scan(s,fibres[s.q]),"terminal");refusals++;cases++;if(a+b>=256)high++;else low++;
+ }
+ return {cases,events,revisitedAdmission,high,low,refusals,scope:"independent numeric graph model, not kernel/native"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion()}));

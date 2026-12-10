@@ -8,7 +8,7 @@ open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
 import DASHI.ComputerScience.HyperfabricIndexedPriorityExact as I
 open import Data.List.Base using (_++_; length)
-open import Data.Vec.Base using (Vec)
+open import Data.Vec.Base using (Vec) renaming ([] to v[]; _∷_ to _v∷_)
 import Data.Fin.Base as F
 import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
 import DASHI.ComputerScience.HyperfabricGuardedAddressExact as Guard
@@ -745,7 +745,9 @@ module GraphRestoreFixture (background : Vec Nat 7) where
     plain 14 5 ∷ plain 4 15 ∷ plain 15 5 ∷ []
 
   boundary : N.State → Bool
-  boundary (zero , xs) = true
+  -- Completion gate for this one source event, not an admission test.
+  -- Control 0 is revisited by the first drain, including with scratch
+  -- nonzero; stopping there would publish an incomplete source event.
   boundary (5 , xs) = true
   boundary _ = false
 
@@ -848,3 +850,164 @@ module GraphRestoreFixture (background : Vec Nat 7) where
     S.E.Tail (guardState 4 r w z) 2 (18 ∷ 19 ∷ [])
       (guardState 5 r w z)
   lowTail r w z small = S.E.finishInterior (lowGuard r w z small) refl
+
+
+-- Compose all stages of the source-inspected one-add graph fixture.
+-- The start control is also a productive loop port: use the completion
+-- Tail, not LocalMacro.enter's distinct source-admission premise.
+-- No change to the original 20-row table or original rule clock.
+module WholeGraphAdd (p q : Nat) where
+  lanes : Nat → Nat → Nat → Nat → Nat → Vec Nat 7
+  lanes a b c w z = a v∷ b v∷ c v∷ p v∷ q v∷ w v∷ z v∷ v[]
+
+  module Fxt = GraphRestoreFixture (lanes zero zero zero zero zero)
+  module E = Fxt.S.E
+  module N = Fxt.N
+
+  st : Nat → Nat → Nat → Nat → Nat → Nat → N.State
+  st pc a b c w z = pc , lanes a b c w z
+
+  ords : Nat → Nat → List Nat
+  ords i zero = suc (suc i) ∷ suc (suc (suc i)) ∷ []
+  ords i (suc n) = i ∷ suc i ∷ ords i n
+
+  -- Direct literal selected-event equations for the actual table.
+  -- Natural-valued operands and accumulators remain arbitrary.
+
+  captureA : (n b c w z : Nat) →
+    E.Interior (st 0 n b c w z)
+      (A.double (suc n)) (ords 0 n) (st 1 zero b (n + c) w (n + z))
+  captureA zero b c w z =
+    E.tick refl refl (E.tick refl refl (E.end _))
+  captureA (suc n) b c w z =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 0 n b (suc c) w (suc z))
+        (A.double (suc n)) (ords 0 n) t)
+        (cong₂ (λ x y → (st 1 zero b x w y)) (+-suc n c) (+-suc n z)) (captureA n b (suc c) w (suc z))))
+
+  restoreA : (n a b c w : Nat) →
+    E.Interior (st 1 a b c w n)
+      (A.double (suc n)) (ords 4 n) (st 2 (n + a) b c w zero)
+  restoreA zero a b c w =
+    E.tick refl refl (E.tick refl refl (E.end _))
+  restoreA (suc n) a b c w =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 1 (suc a) b c w n)
+        (A.double (suc n)) (ords 4 n) t)
+        (cong (λ x → (st 2 x b c w zero)) (+-suc n a)) (restoreA n (suc a) b c w)))
+
+  captureB : (n a c w z : Nat) →
+    E.Interior (st 2 a n c w z)
+      (A.double (suc n)) (ords 8 n) (st 3 a zero (n + c) w (n + z))
+  captureB zero a c w z =
+    E.tick refl refl (E.tick refl refl (E.end _))
+  captureB (suc n) a c w z =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 2 a n (suc c) w (suc z))
+        (A.double (suc n)) (ords 8 n) t)
+        (cong₂ (λ x y → (st 3 a zero x w y)) (+-suc n c) (+-suc n z)) (captureB n a (suc c) w (suc z))))
+
+  restoreB : (n a b c w : Nat) →
+    E.Interior (st 3 a b c w n)
+      (A.double (suc n)) (ords 12 n) (st 4 a (n + b) c w zero)
+  restoreB zero a b c w =
+    E.tick refl refl (E.tick refl refl (E.end _))
+  restoreB (suc n) a b c w =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 3 a (suc b) c w n)
+        (A.double (suc n)) (ords 12 n) t)
+        (cong (λ x → (st 4 a x c w zero)) (+-suc n b)) (restoreB n a (suc b) c w)))
+
+  -- Compose the actual first four drains, preserving both operands,
+  -- unrelated lanes p/q, and the full sum until the final guard.
+  preGuardClock : Nat → Nat → Nat
+  preGuardClock a b =
+    A.double (suc a) + (A.double (suc a) +
+      (A.double (suc b) + A.double (suc b)))
+
+  preGuardWord : Nat → Nat → List Nat
+  preGuardWord a b = ords 0 a ++ (ords 4 a ++ (ords 8 b ++ ords 12 b))
+
+  preGuard : (a b : Nat) →
+    E.Interior (st 0 a b zero zero zero) (preGuardClock a b)
+      (preGuardWord a b) (st 4 a b (b + a) zero zero)
+  preGuard a b =
+    E.joinInterior
+      (subst (λ t → E.Interior (st 0 a b zero zero zero)
+        (A.double (suc a)) (ords 0 a) t)
+        (cong₂ (λ c z → st 1 zero b c zero z)
+          (+-identityʳ a) (+-identityʳ a))
+        (captureA a b zero zero zero))
+      (E.joinInterior
+        (subst (λ t → E.Interior (st 1 zero b a zero a)
+          (A.double (suc a)) (ords 4 a) t)
+          (cong (λ x → st 2 x b a zero zero) (+-identityʳ a))
+          (restoreA a zero b a zero))
+        (E.joinInterior
+          (subst (λ t → E.Interior (st 2 a b a zero zero)
+            (A.double (suc b)) (ords 8 b) t)
+            (cong (λ z → st 3 a zero (b + a) zero z) (+-identityʳ b))
+            (captureB b a a zero zero))
+          (subst (λ t → E.Interior (st 3 a zero (b + a) zero b)
+            (A.double (suc b)) (ords 12 b) t)
+            (cong (λ y → st 4 a y (b + a) zero zero) (+-identityʳ b))
+            (restoreB b a zero (b + a) zero))))
+
+  -- Use the prior exact guard on a chart with the two preserved operands.
+  module Operands (a b : Nat) where
+    module G = GraphRestoreFixture (lanes a b zero zero zero)
+
+    low : b + a < 256 →
+      E.Tail (st 0 a b zero zero zero) (preGuardClock a b + 2)
+        (preGuardWord a b ++ (18 ∷ 19 ∷ []))
+        (st 5 a b (b + a) zero zero)
+    low small = E.finishInterior
+      (E.joinInterior (preGuard a b) (G.lowGuard (b + a) zero zero small)) refl
+
+    high : (r : Nat) → b + a ≡ 256 + r →
+      E.Tail (st 0 a b zero zero zero) (preGuardClock a b + 2)
+        (preGuardWord a b ++ (16 ∷ 17 ∷ []))
+        (st 5 a b r 1 zero)
+    high r eq = E.finishInterior
+      (E.joinInterior (preGuard a b)
+        (subst (λ x → E.Interior (st 4 a b x zero zero) 2
+          (16 ∷ 17 ∷ []) (st 5 a b r 1 zero))
+          (sym eq) (G.highGuard r zero zero))) refl
+
+    -- Source-level relation on the full one-add graph chart. Source
+    -- state retains both operands and exact result and wrap. The two
+    -- unrelated lanes p/q are part of the enclosing relation.
+    data Source : Set where
+      pending : Source
+      complete : Nat → Nat → Source
+
+    status : Source → Status
+    status pending = live
+    status (complete c w) = halted
+
+    step : Source → Source
+    step pending with 256 ≤? b + a
+    ... | yes _ = complete ((b + a) ∸ 256) 1
+    ... | no _ = complete (b + a) zero
+    step (complete c w) = complete c w
+
+    Rel : Source → N.State → Set
+    Rel pending v = v ≡ st 0 a b zero zero zero
+    Rel (complete c w) v = v ≡ st 5 a b c w zero
+
+    module C = Compose Source N.State step E.scan status Rel
+
+    -- Result source relation paid by the actual composed execution.
+    -- This is the one-add graph source model, not the full typed CFG.
+    pay : (s : Source) (v : N.State) →
+      status s ≡ live → Rel s v → C.Macro s v
+    pay (complete c w) v () related
+    pay pending .(st 0 a b zero zero zero) gate refl with 256 ≤? b + a
+    ... | no small = C.macro (preGuardClock a b + 2)
+      (st 5 a b (b + a) zero zero) (E.runTail (low (≰⇒> small))) refl
+    ... | yes bound = C.macro (preGuardClock a b + 2)
+      (st 5 a b ((b + a) ∸ 256) 1 zero)
+      (E.runTail (high ((b + a) ∸ 256)
+        (sym (trans (+-comm 256 ((b + a) ∸ 256)) (m∸n+n≡m bound))))) refl
+
+    module History = C.WithLocal pay
