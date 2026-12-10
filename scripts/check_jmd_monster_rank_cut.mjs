@@ -147,7 +147,7 @@ function localizedSupport(U,r,cap=40000){
   D=N;peak=Math.max(peak,D.size);if(D.size+out.size>cap)return {r,n,complete:false,peak,out:out.size,checks}
  }
  const raw=[...out].map(s=>[s,popcount(s)]).sort((a,b)=>b[1]-a[1]),max=[];
- for(let [s,k] of raw)if(!max.some(t=>(s&t)===s))max.push(s);
+ const inv=Array.from({length:n},()=>[]);for(let [s,k] of raw){let ids=[];for(let i=0;i<n;i++)if(s&B[i])ids.push(i);let p=ids.reduce((a,b)=>inv[a].length<=inv[b].length?a:b);if(!inv[p].some(t=>(s&t)===s)){max.push(s);for(let i of ids)inv[i].push(s)}}
  return {r,n,forced:F.length,complete:true,peak,raw:raw.length,max:max.length,checks,masks:max,full}
 }
 /* Exhaustive bounded set cover on a complete support family.
@@ -248,3 +248,77 @@ function weightedControls(){
 }
 
 const weighted=weightedRun(V,localized),weightedCount=weightedControls();if(weighted.lower!==992||weightedCount!==94)throw Error("weight regression");console.log(JSON.stringify({weightedLower:weighted.lower,weightedControls:weightedCount}));if(process.argv.includes("--weighted-certificate"))console.log(JSON.stringify(weighted.certs));
+
+
+/* Complete anchored fibre, with a fail-closed enumeration budget. */
+function residualDemands(U,r){const F=U.filter(v=>rank(v)===r);return U.filter(v=>rank(v)>r&&!F.some(f=>le(f,v)))}
+function supportMask(A,v){return A.reduce((s,u,i)=>le(v,u)?s|(1n<<BigInt(i)):s,0n)}
+function reopenFibre(A,mask,r,anchor,cap=10000){
+ if(!A.length||!mask||mask<0n||mask>>BigInt(A.length)||rank(anchor)>r)return {complete:true,points:[],visits:0};
+ const M=A.filter((_,i)=>mask&(1n<<BigInt(i))).reduce(meet);
+ if(!le(anchor,M)||rank(M)<r)return {complete:true,points:[],visits:0};
+ let d=M.length,points=[],v=anchor.slice(),suffix=Array(d+1).fill(0),visits=0,complete=true;
+ for(let j=d-1;j>=0;j--)suffix[j]=suffix[j+1]+M[j]-anchor[j];
+ function dfs(j,left){if(!complete)return;if(++visits>cap){complete=false;return}if(j===d){if(!left&&supportMask(A,v)===mask)points.push(v.slice());return}
+  for(let k=Math.max(0,left-suffix[j+1]);k<=Math.min(left,M[j]-anchor[j]);k++){v[j]=anchor[j]+k;dfs(j+1,left-k);if(!complete)return}}
+ dfs(0,r-rank(anchor));return {complete,points,visits}
+}
+function maximalWitness(A,mask,r,anchor){
+ if(!mask||mask<0n||mask>>BigInt(A.length)||rank(anchor)>r)return null;
+ const M=A.filter((_,i)=>mask&(1n<<BigInt(i))).reduce(meet);if(!le(anchor,M)||rank(M)<r)return null;
+ let v=anchor.slice(),left=r-rank(v);for(let j=0;j<v.length;j++){let k=Math.min(left,M[j]-v[j]);v[j]+=k;left-=k}
+ if(left||supportMask(A,v)!==mask)throw Error("not maximal feasible support");return v
+}
+/* Exact positive clipped hierarchy forest. A below-window branch has
+   zero reward, so only subsets with meet rank >= lo need enumeration. */
+function sparseRegion(U,lo,hi,cap=200000,budget=150000){
+ const n=U.length,B=U.map((_,i)=>1n<<BigInt(i)),all=(1n<<BigInt(n))-1n,clip=r=>Math.max(0,Math.min(hi,r)-lo+1),F=new Map,opts=U.map(()=>[]),adj=U.map(()=>0n);let subsets=0,splits=0,visits=0,aborted=false;
+ function enumerate(start,mask,m,ids){for(let i=start;i<n;i++){let q=m?meet(m,U[i]):U[i];if(rank(q)<lo)continue;let s=mask|B[i],k=ids.concat(i);if(++subsets>cap){aborted=true;return}F.set(s,{v:q,ids:k,score:0});enumerate(i+1,s,q,k);if(aborted)return}}
+ enumerate(0,0n,null,[]);if(aborted)return {complete:false,subsets,splits,visits};
+ for(let [s,q] of [...F].sort((a,b)=>a[1].ids.length-b[1].ids.length)){if(q.ids.length>1){let bit=s&-s,best=0;for(let a=(s-1n)&s;a;a=(a-1n)&s){if(!(a&bit))continue;splits++;best=Math.max(best,F.get(a).score+F.get(s^a).score)}q.score=best+clip(rank(q.v));for(let i of q.ids){opts[i].push(s);adj[i]|=s}}}
+ for(let a of opts)a.sort((s,t)=>F.get(t).score-F.get(s).score);
+ const memo=new Map,bitIndex=new Map(B.map((b,i)=>[b,i]));
+ function solve(s){if(!s||aborted)return 0;if(memo.has(s))return memo.get(s);if(++visits>budget){aborted=true;return 0}
+  let seed=s&-s,c=seed,front=seed;while(front){let x=front&-front;front^=x;let i=bitIndex.get(x),more=adj[i]&s&~c;c|=more;front|=more}
+  if(c!==s){let v=solve(c)+solve(s^c);if(!aborted)memo.set(s,v);return v}
+  let i=-1,choices=null;for(let t=s;t;t&=t-1n){let j=bitIndex.get(t&-t),a=opts[j].filter(t=>(t&s)===t);if(i<0||a.length<choices.length){i=j;choices=a;if(!a.length)break}}
+  let best=solve(s^B[i]);for(let t of choices){best=Math.max(best,F.get(t).score+solve(s^t));if(aborted)return 0}if(!aborted)memo.set(s,best);return best
+ }
+ let saving=solve(all);return {complete:!aborted,cost:aborted?null:U.reduce((a,v)=>a+clip(rank(v)),0)-saving,subsets,splits,visits}
+}
+function sparseWindow(rows,lo,hi){let U=uniq(rows),C=separatedComponents(U,lo),result=C.map(c=>sparseRegion(c.map(i=>U[i]),lo,hi));return {lo,hi,complete:result.every(x=>x.complete),cost:result.every(x=>x.complete)?result.reduce((s,x)=>s+x.cost,0):null,subsets:result.reduce((s,x)=>s+x.subsets,0),splits:result.reduce((s,x)=>s+x.splits,0),visits:result.reduce((s,x)=>s+x.visits,0),components:C.length,largest:Math.max(0,...C.map(c=>c.length)),refused:result.filter(x=>!x.complete).length}}
+function verifyPrefix(rows,hi,points){
+ let d=rows[0].length,z=Array(d).fill(0),P=new Map([[key(z),z]]);for(let p of points){if(p.length!==d||p.some(x=>!Number.isSafeInteger(x)||x<0)||rank(p)<1||rank(p)>hi||P.has(key(p)))throw Error("bad prefix point");P.set(key(p),p)}
+ for(let p of points){if(!p.some((x,j)=>{if(!x)return false;let q=p.slice();q[j]--;return P.has(key(q))}))throw Error("missing predecessor")}
+ for(let t of rows){if(rank(t)<=hi){if(!P.has(key(t)))throw Error("missing terminal")}else if(!points.some(p=>rank(p)===hi&&le(p,t)))throw Error("missing upper crossing")}
+ return points.length
+}
+function networkCount(rows,words){let seen=new Set;for(let i=0;i<rows.length;i++){let v=Array(rows[i].length).fill(0);for(let j of words[i]){v[j]++;seen.add(key(v))}if(key(v)!==key(rows[i]))throw Error("replay")}return seen.size}
+function splicePrefix(rows,words,hi,cap=14){
+ const d=rows[0].length,targets=rows.map((v,i)=>{let a=Array(d).fill(0);for(let j of words[i].slice(0,hi))a[j]++;return a}),U=uniq(targets);if(U.length>cap)return {complete:false,terminals:U.length};
+ const ex=exactHierarchy(U),w=expand(targets,ex.root),next=words.map((x,i)=>w.words[i].concat(x.slice(hi)));
+ const before=networkCount(rows,words),after=networkCount(rows,next);if(after>before)throw Error("prefix increase");return {complete:true,terminals:U.length,before,after,transitions:ex.transitions,words:next}
+}
+function sparseControls(){
+ let windows=0,fibres=0,anchors=0;
+ const cases=Array.from({length:255},(_,m)=>Array.from({length:8},(_,i)=>i).filter(i=>(m+1)>>i&1).map(i=>[i&1,i>>1&1,i>>2&1])).concat([[[2,1],[1,2],[0,2]],[[3,0],[2,1],[0,2]],[[1,1],[2,0],[0,2]]]);
+ for(let rows of cases){let U=uniq(rows),d=U[0].length,z=Array(d).fill(0);
+  for(let lo=1;lo<=3;lo++){for(let hi=lo;hi<=3;hi++){let q=sparseWindow(U,lo,hi);if(!q.complete||q.cost!==windowOracle(U,lo,hi))throw Error("sparse oracle");windows++}
+   let A=residualDemands(U,lo),s=localizedSupport(U,lo);for(let m of s.masks){let v=maximalWitness(A,m,lo,z),f=reopenFibre(A,m,lo,z);if(!v||!f.complete||!f.points.some(p=>key(p)===key(v)))throw Error("fibre");
+    for(let p of f.points)for(let j=0;j<d;j++)if(p[j]){let a=p.slice();a[j]--;let q=reopenFibre(A,m,lo,a);if(!q.complete||!q.points.some(v=>key(v)===key(p)))throw Error("anchor");anchors++}fibres++}
+  }
+ }
+ if(reopenFibre([[2,2]],1n,2,[0,0],0).complete||sparseRegion([[1,1],[1,0]],1,2,0).complete)throw Error("refusal");return {windows,fibres,anchors}
+}
+function reopenedRun(rows){
+ const U=uniq(rows),ranks=[8,9,10,11,13],extra=[];
+ for(let r of ranks){let s=localizedSupport(U,r,180000);if(!s.complete)throw Error("support refused");let A=residualDemands(U,r),z=Array(U[0].length).fill(0),samples=0;
+  for(let i=0;i<s.masks.length;i+=Math.max(1,Math.floor(s.masks.length/100))){if(!maximalWitness(A,s.masks[i],r,z))throw Error("witness");samples++}
+  let w=weightedBound(s,400);extra.push({r,masks:s.max,peak:s.peak,raw:s.raw,checks:s.checks,samples,lower:w.lower,w:w.w})}
+ const window=sparseWindow(rows,28,56);if(!window.complete)throw Error("window refused");
+ const words=[[14],[5],[3],[13,14],[5,5],[4,14],[3,3],[12,13,14],[10,13,14],[5,5,12],[5,5,9],[4,11,14],[3,3,3]];
+ const points=words.map(w=>{let p=Array(U[0].length).fill(0);for(let i of w)p[i]++;return p});
+ const prefix=verifyPrefix(rows,3,points);return {extra,window,prefix,points}
+}
+
+const reopened=reopenedRun(V),reopenedChecks=sparseControls();const combined=weighted.lower+reopened.extra.reduce((z,c)=>z+Math.max(0,c.lower-localized.stats[c.r-1].lower),0)+reopened.window.cost-(localized.window.cost+localized.stats.slice(27,31).reduce((z,c)=>z+c.lower,0));if(combined!==997||reopened.prefix!==13||reopened.window.cost!==360||reopenedChecks.windows!==1548)throw Error("sparse regression");console.log(JSON.stringify({combined,reopenedChecks,window:reopened.window,extra:reopened.extra.map(({w,...c})=>c),prefix:reopened.prefix}));if(process.argv.includes("--reopened-certificate"))console.log(JSON.stringify(reopened));
