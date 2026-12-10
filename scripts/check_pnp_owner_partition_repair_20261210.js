@@ -161,6 +161,21 @@ function differential(L){
   ck(sparseReopen(P,0).status==="UNKNOWN","zero cap");o.refused++;o.nodes+=z.nodes;o.cases++
  }return o
 }
+function coreCampaign(){
+ let seed=1602,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let o={cases:0,positive:0,negative:0,assignments:0,coreNodes:0,cacheNodes:0,checks:0,cacheHits:0,capPairs:0};
+ for(let t=0;t<350;t++){
+  let R=1+rnd(7),V=1+rnd(10),cols=Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1))),rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));if(rows.some(r=>!r.length))continue;
+  let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
+  for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x&(1n<<BigInt(v))){if(s&cols[v]){ok=false;break}s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
+  for(const mode of [1,2,3]){
+   let z=sparseReopen(P,20000000,1590369,true,mode);ck((z.status==="WITNESS")===want&&(want||z.reason==="exhausted without published proof"),"original exhaustive truth");
+   if(want){ck(sparseReopen(P,z.work-1,1590369,true,mode).status==="UNKNOWN","short cap");ck(sparseReopen(P,z.work,1590369,true,mode).witness===z.witness,"exact cap");o.capPairs++}
+   if(mode===2)o.coreNodes+=z.nodes;if(mode===3){o.cacheNodes+=z.nodes;o.cacheHits+=z.hits}o.checks++
+  }
+  o.cases++;o[want?"positive":"negative"]++
+ }return o
+}
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
  // original cutModularCampaign dense generator. No planted mask retained.
@@ -190,5 +205,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,differential,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,differential,coreCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
