@@ -255,3 +255,18 @@ wrongLoweringNotSource ()
 replayAloneCannotPaySource :
   ((expected actual replayed : Nat) → actual ≡ replayed → actual ≡ expected) → ⊥
 replayAloneCannotPaySource pay = wrongLoweringNotSource (pay 42 0 0 replayZero)
+
+
+-- The wide compiler allocates trap controls beyond the original source
+-- interval (literal_continuation_cfg.hpp Builder::trap/fresh). Its observer
+-- maps that generated control back to the original source instruction.
+-- Thus the two PCs must NOT be equated at a trapped boundary.
+module TrapControl where
+  belowSelf : (n : Nat) → suc n ≤ n → ⊥
+  belowSelf zero ()
+  belowSelf (suc n) (s≤s p) = belowSelf n p
+
+  trapPortDistinct : (source size generated : Nat) →
+    suc source ≤ size → size ≤ generated → source ≡ generated → ⊥
+  trapPortDistinct source size .source inside outside refl =
+    belowSelf source (≤-trans inside outside)
