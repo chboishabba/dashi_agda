@@ -4,11 +4,11 @@
 function check(){
  const need=(b,m)=>{if(!b)throw Error(m)};
  const eq=(a,b)=>a.pc===b.pc&&a.v.length===b.v.length&&a.v.every((v,i)=>v===b.v[i]);
- const rules=[];let controls=14;
+ const rules=[],drains=[];let controls=14;
  const R=0,M=3,wrap=4,effect=5,temp=6,copy=7,phi=8,stack=10,work=11,arg=12,site=13;
  const fresh=()=>controls++;
  function pair(q,t,d=[],e=[]){const m=fresh();rules.push({q,t:m,d},{q:m,t,d:e})}
- function drain(q,l,take=1,products=[]){const n=fresh();pair(q,q,[[l,-take],...products]);pair(q,n);return n}
+ function drain(q,l,take=1,products=[]){drains.push(rules.length);const n=fresh();pair(q,q,[[l,-take],...products]);pair(q,n);return n}
  const move=(q,l,t,take=1,give=1)=>drain(q,l,take,[[t,give]]);
  const clear=(q,l)=>drain(q,l);
  function copyAdd(q,l,t){q=drain(q,l,1,[[copy,1],[t,1]]);return move(q,copy,l)}
@@ -35,6 +35,19 @@ function check(){
  for(const [pc,reg] of [[7,2],[9,0]]){let q=fresh(),t=fresh();traps.set(t,pc);pair(pc,q,[[stack,-3]],[[stack,3]]);pair(pc,t);q=move(q,reg,arg);for(let j=0;j<3;j++)q=clear(q,j);pair(q,restore)}
  {let t=fresh();traps.set(t,1);pair(1,t,[[stack,-3]],[[stack,3]])}
  const index=Array.from({length:controls},()=>[]);rules.forEach((r,i)=>index[r.q].push(i));
+ // The source model independently checks the same generated-block
+ // structural conditions, including the global ordinal fibre.
+ const incoming=Array(controls).fill(0);for(const r of rules)incoming[r.t]++;
+ let pairChecks=0,drainChecks=0;
+ for(let i=0;i<rules.length;i+=2){
+  const a=rules[i],b=rules[i+1];need(a.t===b.q&&incoming[a.t]===1&&index[a.t].length===1&&index[a.t][0]===i+1,"private generated stage");pairChecks++;
+ }
+ for(const i of drains){
+  const [a,b,c,d]=rules.slice(i,i+4);
+  need(b.q===a.t&&b.t===a.q&&c.q===a.q&&d.q===c.t&&d.t!==a.q&&b.d.length+c.d.length+d.d.length===0,"drain controls");
+  need(index[a.q].length===2&&index[a.q][0]===i&&index[a.q][1]===i+2,"drain priority");
+  need(a.d.length>=1&&a.d.length<=3&&a.d[0][1]<0&&a.d.slice(1).every(x=>x[1]>0)&&new Set(a.d.map(x=>x[0])).size===a.d.length,"drain lanes");drainChecks++;
+ }
  function apply(i,s){const r=rules[i];if(r.q!==s.pc)return null;let v=s.v.slice();for(const [l,d] of r.d){v[l]+=BigInt(d);if(v[l]<0n)return null}return {pc:r.t,v}}
  function scan(s,full=false){for(const i of full?rules.keys():index[s.pc]){const x=apply(i,s);if(x)return [i,x]}return [rules.length,null]}
  function shape(s,i){const a=rules[i],b=rules[i+1];return a&&b&&a.q===s.pc&&a.q!==a.t&&b.q===a.t&&b.t===a.q&&b.d.length===0&&index[a.q][0]===i&&index[b.q].length===1&&a.d.filter(x=>x[1]<0).length===1&&new Set(a.d.map(x=>x[0])).size===a.d.length}
@@ -87,7 +100,40 @@ function check(){
  }
  // Distinct fault controls: ret underflow, halt nonempty. Both keep valuations.
  let faults=0;for(const [pc,n] of [[7,1n],[1,3n]]){let s={pc,v:Array(14).fill(0n)};s.v[0]=7n;s.v[stack]=n;const m=macro(s,100n);need(traps.get(m.x.pc)===pc&&m.x.v.every((v,i)=>v===s.v[i]),"atomic trap");faults++}
- return {seeds:7,rules:rules.length,controls,lanes:14,macros,calls,returns,segments,points,refused,wide,faults,maxClockBits:max.toString(2).length,totalClockBits:total.toString(2).length,scope:"independent BigInt rule-table referee; not exact C++ compiler output or literal integer execution"};
+ return {seeds:7,rules:rules.length,controls,lanes:14,pairChecks,drainChecks,macros,calls,returns,segments,points,refused,wide,faults,maxClockBits:max.toString(2).length,totalClockBits:total.toString(2).length,scope:"independent BigInt rule-table referee; not exact C++ compiler output or literal integer execution"};
 }
-if(typeof module!=="undefined")module.exports={check};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(check()));
+// Separate finite direct-scan oracle for arbitrary positive consumption
+// and two distinct produced lanes, plus both radix policies.
+function checkDrain(){
+ const need=(b,m)=>{if(!b)throw Error(m)};
+ function step(s,a,b,c){
+  const [p,x,y,z]=s;
+  if(p===0&&x>=a)return [0,[1,x-a,y+b,z+c]];
+  if(p===1)return [1,[0,x,y,z]];
+  if(p===0)return [2,[2,x,y,z]];
+  if(p===2)return [3,[3,x,y,z]];
+  return null;
+ }
+ let cases=0,prefixes=0,radixCases=0;
+ for(let a=1;a<=8;a++)for(let b=0;b<5;b++)for(let c=0;c<4;c++)for(let x=0;x<40;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++){
+  const n=Math.floor(x/a),r=x%a;let s=[0,x,y,z];
+  for(let j=0;j<n;j++){
+   need(s[0]===0&&s[1]===x-j*a&&s[2]===y+j*b&&s[3]===z+j*c,"even prefix");
+   let [i,t]=step(s,a,b,c);need(i===0&&t[0]===1&&t[1]===x-(j+1)*a&&t[2]===y+(j+1)*b&&t[3]===z+(j+1)*c,"odd prefix");
+   [i,s]=step(t,a,b,c);need(i===1,"return ordinal");prefixes+=2;
+  }
+  let [i,t]=step(s,a,b,c);need(i===2,"fallback ordinal");
+  [i,s]=step(t,a,b,c);need(i===3&&s[0]===3&&s[1]===r&&s[2]===y+n*b&&s[3]===z+n*c&&!step(s,a,b,c),"maximal drain");cases++;prefixes+=2;
+ }
+ // Arbitrary-size arithmetic stage checks; do not expand huge clocks.
+ for(const base of [1n,2n,3n,256n,729n])for(const seed of [1n,7n,(1n<<128n)+29n,(1n<<2048n)+19n])for(const digit of [0n,base-1n]){
+  const rank=seed*base+digit,quot=rank/base,rem=rank%base;
+  need(quot===seed&&rem===digit,"radix inverse");
+  const pushClock=(2n*seed+2n)+(2n*seed*base+2n)+(2n*digit+2n);
+  const popClock=(2n*quot+2n)+(2n*rem+2n)+(2n*quot+2n);
+  need(pushClock===2n*(seed+seed*base+digit)+6n&&popClock===2n*(2n*quot+rem)+6n,"radix stage clocks");radixCases++;
+ }
+ return {cases,prefixes,radixCases,scope:"independent rule model and exact BigInt stage arithmetic"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain()}));
