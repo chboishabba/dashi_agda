@@ -135,5 +135,116 @@ function checkDrain(){
  }
  return {cases,prefixes,radixCases,scope:"independent rule model and exact BigInt stage arithmetic"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain()}));
+// Independent composed rule model: actual ordered guard convention,
+// separated lane roles, simultaneous phi, site-dependent frame extent,
+// and monotonically issued activation identities. Not C++ extraction.
+function checkComposition(){
+ const need=(b,m)=>{if(!b)throw Error(m)};
+ const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ let indexed=0,checked=0,phi=0,frames=0,epochs=0,refusals=0,integerEvents=0;
+ function table(arms){
+  const rows=[],ordinals=[];let fresh=2+arms.length;
+  for(let i=0;i<arms.length;i++){
+   const [k,restore]=arms[i],mid=fresh++,target=2+i;
+   ordinals.push(rows.length);
+   rows.push({q:0,t:mid,d:k?[[0,-k]]:[]},{q:mid,t:target,d:k&&restore?[[0,k]]:[]});
+   // The actual indexed emitter interleaves selected action bodies.
+   const stage=fresh++;rows.push({q:target,t:stage,d:[]},{q:stage,t:1,d:[]});
+  }
+  return {rows,ordinals,controls:fresh};
+ }
+ function apply(r,s){
+  if(r.q!==s.pc)return null;
+  const v=s.v.slice();for(const [i,d] of r.d){v[i]+=d;if(v[i]<0)return null}
+  return {pc:r.t,v};
+ }
+ function scan(rows,s,indices=rows.keys()){
+  for(const i of indices){const t=apply(rows[i],s);if(t)return [i,t]}
+  return [rows.length,null];
+ }
+ for(let extent=0;extent<=256;extent++){
+  const arms=[];
+  if(extent<256)arms.push([extent,true]); // zero-extent unconditional fault
+  for(let i=extent;i-->0;)arms.push([i,true]);
+  const {rows,ordinals}=table(arms);
+  for(let x=0;x<256;x++){
+   const initial={pc:0,v:[x,17,91]},[ord,mid]=scan(rows,initial);
+   const [idx,sparse]=scan(rows,initial,ordinals);
+   const arm=ordinals.indexOf(ord),want=x>=extent?0:(extent<256?1:0)+extent-1-x;
+   need(ord===idx&&same(mid.v,sparse.v)&&arm===want,"ambient indexed guard");
+   const [back,end]=scan(rows,mid);
+   need(back===ord+1&&end.pc===2+want&&same(end.v,initial.v),"restored index");
+   indexed++;
+  }
+ }
+ // Checked sum tests the private sum lane before the destination write.
+ const {rows,ordinals}=table([[256,false],[0,false]]);
+ for(let a=0;a<256;a++)for(let b=0;b<256;b++){
+  const n=a+b,old=[n,a,b,77,91],initial={pc:0,v:old};
+  const [ord,mid]=scan(rows,initial),[back,end]=scan(rows,mid);
+  need(back===ord+1&&ord===ordinals[n>=256?0:1],"checked addition ordinal");
+  need(same(end.v.slice(1),old.slice(1)),"guard touched public lanes");
+  const out=n>=256?77:end.v[0];
+  need(out===(a+b>255?77:a+b),"atomic checked output");checked++;
+ }
+ // Full snapshots matter when destinations overlap other sources.
+ const vals=[0,1,255],orders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+ for(const a of vals)for(const b of vals)for(const c of vals)
+ for(const order of orders)for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++){
+  const old=[a,b,c],src=[x,y,z],scratch=src.map(i=>old[i]),actual=old.slice(),reference=old.slice();
+  order.forEach((dst,i)=>{actual[dst]=scratch[i];scratch[i]=0;reference[dst]=old[src[i]]});
+  need(same(actual,reference)&&scratch.every(v=>v===0),"phi capture/install");phi++;
+ }
+ // Native packed frame order: owned prefix, registers, then site.
+ // Decode site first; its original descriptor selects the frame width.
+ for(const base of [256n,729n])for(const widths of [[0],[0,2],[2,0,3]]){
+  const sites=BigInt(widths.length);
+  let rank=1n,history=[];
+  for(let i=0;i<64;i++){
+   const site=i%widths.length,owned=Array.from({length:widths[site]},(_,j)=>(i*19+j*71)%256),regs=[i,255-i,i%3];
+   const before=rank;for(const d of [...owned,...regs])rank=rank*base+BigInt(d);
+   rank=rank*sites+BigInt(site);history.push({site,owned,regs,before});
+  }
+  while(history.length){
+   const f=history.pop(),site=Number(rank%sites);rank/=sites;
+   const words=[];for(let i=0;i<3+widths[site];i++){words.unshift(Number(rank%base));rank/=base}
+   need(site===f.site&&rank===f.before&&same(words,[...f.owned,...f.regs]),"mixed frame rank");frames++;
+  }
+  need(rank===1n,"sentinel");
+ }
+ // Same source/epoch boundary; sibling generations never recycle.
+ let current=0,next=1,suspended=[],retired=new Set();
+ const invariant=()=>current>=0&&next>current&&suspended.every((g,i)=>g>=0&&g<current&&(!i||suspended[i-1]<g));
+ for(let i=0;i<128;i++){
+  suspended.push(current);current=next++;need(invariant(),"issued epoch");
+  suspended.push(current);current=next++;need(invariant(),"nested epoch");
+  retired.add(current);current=suspended.pop();need(invariant(),"returned epoch");
+  retired.add(current);current=suspended.pop();need(invariant(),"root epoch");
+  need(!suspended.some(g=>retired.has(g))&&!retired.has(current),"stale live identity");epochs+=4;
+ }
+ // An actual permission key binds address, holder and owner; identity
+ // alone must never authorize a write. Model only, not source admission.
+ const live=[{g:0,words:[9,10]},{g:7,words:[11,12]}],key={owner:7,holder:8,offset:1};
+ function write(k,current,must,conflict,value){
+  const i=live.findIndex(f=>f.g===k.owner);
+  if(k.holder!==current||!must||conflict||i<0||k.offset>=live[i].words.length)return null;
+  const copy=live.map(f=>({g:f.g,words:f.words.slice()}));copy[i].words[k.offset]=value;return copy;
+ }
+ need(write(key,8,true,false,42)[1].words[1]===42&&live[1].words[1]===12,"authorized located model");
+ for(const r of [write(key,9,true,false,42),write(key,8,false,false,42),write(key,8,true,true,42),write({...key,owner:6},8,true,false,42),write({...key,offset:2},8,true,false,42)]){need(r===null,"permission refusal");refusals++}
+ // Literal integer division against the same small ambient rule table.
+ // All control primes are distinct from the lane prime.
+ const small=table([[2,true],[1,true],[0,true]]),primes=[];
+ for(let i=2;primes.length<small.controls+1;i++)if(primes.every(p=>i%p!==0))primes.push(i);
+ const encode=s=>BigInt(primes[s.pc])*BigInt(primes[small.controls])**BigInt(s.v[0]);
+ const fractions=small.rows.map(r=>{let a=BigInt(primes[r.t]),b=BigInt(primes[r.q]);for(const [,d] of r.d){const v=BigInt(primes[small.controls])**BigInt(Math.abs(d));if(d<0)b*=v;else a*=v}return [a,b]});
+ for(let q=0;q<small.controls;q++)for(let x=0;x<5;x++){
+  const s={pc:q,v:[x]},[i,t]=scan(small.rows,s),n=encode(s);
+  const j=fractions.findIndex(([a,b])=>(n*a)%b===0n);
+  need(j===(t?i:-1),"literal ordinal");
+  if(t){const [a,b]=fractions[j];need(n*a/b===encode(t),"literal endpoint")}integerEvents++;
+ }
+ return {indexed,checked,phi,frames,epochs,refusals,integerEvents,scope:"independent composed model; no native or kernel qualification"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition()}));
