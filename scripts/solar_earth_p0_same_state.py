@@ -407,6 +407,88 @@ def material_feedback_decomposition(common, arms, incident, dt):
 
 
 
+def trajectory_directional(common,arm,incident,dt,material_force_direction,
+                           incident_direction=None,heat_direction=None):
+    """One analytic same-state directional trajectory, not repeated FD probes.
+
+    Every step consumes the original nonlinear Maxwell/multifluid, entropy,
+    remap and source/receiver operators. No independent wave re-fit or
+    suppressed material feedback. Fixed physical/reference geometry and
+    source/receiver trace; no claimed RF actuator or periodic restoration.
+    """
+    from solar_earth_p0_path_inertial import advance_directional
+    a=np.asarray(incident,float);hs=np.asarray(dt,float)
+    force=np.asarray(arm["material_force_schedule"],float)
+    dforce=np.asarray(material_force_direction,float)
+    qheat=np.asarray(arm["heat_schedule"],float)
+    da=np.zeros_like(a) if incident_direction is None else np.asarray(incident_direction,float)
+    dq=np.zeros_like(qheat) if heat_direction is None else np.asarray(heat_direction,float)
+    if (a.ndim!=2 or hs.shape!=(len(a),) or force.shape!=dforce.shape or
+        force.shape[0]!=len(a) or qheat.shape!=dq.shape or
+        qheat.shape[0]!=len(a) or da.shape!=a.shape or
+        not np.all(np.isfinite(hs)) or np.any(hs<=0)):
+        raise ValueError("common directional trajectory support")
+    if not all(np.isfinite(z).all() for z in (a,force,dforce,qheat,da,dq)):
+        raise ValueError("finite directional history")
+    base,K,L,G,C=[common[k] for k in ("base","K","L","G","C")]
+    keys=("x","N","momentum","U","other","entropy")
+    x,N,P,U,o,E=[np.asarray(common[k],float).copy() for k in keys]
+    dx=np.zeros_like(x);dN=np.zeros_like(N);dP=np.zeros_like(P)
+    do=np.zeros_like(o);dE=np.zeros_like(E)
+    Pw=csr_matrix(common["source_ports"])
+    V=csr_matrix(arm["receiver_factor"])
+    R=V@V.T
+    props={k:common[k] for k in ("mass","charge","formation","elements",
+                                  "volumes","tails","heads","area","fields","nu")}
+    eos=common["eos"]
+    rows=[];sum_natural=0.;sum_receiver=0.;sum_material=0.;sum_ledger=0.
+    clock=0.
+    for j,h in enumerate(hs):
+        wave=dict(P=Pw,R=R,receiver_factor=V,eta=arm["eta"],
+                  incident=a[j])
+        z=advance_directional(
+            base,K,L,G,C,x,N,P,U,props["mass"],props["charge"],
+            props["formation"],props["elements"],props["volumes"],
+            props["tails"],props["heads"],props["area"],props["fields"],
+            props["nu"],h,o,(E,*eos),wave,force[j],qheat[j],
+            dx,dN,dP,do,dE,dforce[j],dq[j],da[j])
+        clock+=h
+        x,N,P,o,E=(z[k] for k in ("state","N","P","other","entropy"))
+        dx,dN,dP,do,dE=(z[k] for k in ("dstate","dN","dP","dother","dentropy"))
+        U=np.zeros_like(U)
+        sum_natural+=z["signed_natural_work_tangent_J"]
+        sum_receiver+=z["receiver_work_tangent_J"]
+        sum_material+=z["signed_material_work_tangent_J"]
+        sum_ledger+=z["whole_ledger_tangent_J"]
+        S=csr_matrix(base[0])
+        gauss=csr_matrix(K).T@(S@dx)-np.asarray(C)@(dN@props["charge"])-do
+        rows.append(dict(step=j,time_s=float(clock),field=x.tolist(),
+            dfield=dx.tolist(),dinventory=dN.tolist(),
+            dmomentum=dP.tolist(),dentropy=dE.tolist(),
+            dboundary_charge=do.tolist(),
+            natural_tangent_J=z["signed_natural_work_tangent_J"],
+            useful_tangent_J=z["useful_work_tangent_J"],
+            material_tangent_J=z["signed_material_work_tangent_J"],
+            ledger_tangent_J=z["whole_ledger_tangent_J"],
+            implicit_residual=z["implicit_residual"],
+            tangent_gauss_residual=float(np.linalg.norm(gauss)),
+            zero_flux_count=z["zero_flux_count"]))
+    return dict(scope="ANALYTIC_DIRECTIONAL_SAME_STATE_REFERENCE_NOT_PHYSICAL_ADMISSION",
+        rows=rows,total_natural_tangent_J=sum_natural,
+        total_receiver_tangent_J=sum_receiver,
+        total_useful_tangent_J=float(arm["eta"]*sum_receiver),
+        total_signed_material_tangent_J=sum_material,
+        total_ledger_tangent_J=sum_ledger,
+        endpoint=dict(field=dx.tolist(),inventory=dN.tolist(),
+                      momentum=dP.tolist(),boundary_charge=do.tolist(),
+                      entropy=dE.tolist()),
+        state_frame_receipt=common["state_frame_receipt"],
+        source_frame_receipt=common["source_frame_receipt"],
+        physical_admission=False,
+        analytically_directional_on_selected_donor_branches=True,
+        restoration_certified=False,decision="UNKNOWN")
+
+
 def moving_directional_probe(common, arm, incident, dt, force_direction,
                              amplitude, scales=(1., .5, .25)):
     """Right/left numerical directional tangents of THE nonlinear trajectory.
