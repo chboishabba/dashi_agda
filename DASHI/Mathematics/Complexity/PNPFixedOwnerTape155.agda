@@ -11,9 +11,9 @@ import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as TM
 import DASHI.Mathematics.Complexity.CodedFiniteStandardMachineExact as Code
 
 State : Set
-State = Fin.Fin 76
+State = Fin.Fin 80
 Symbol : Set
-Symbol = Fin.Fin 50
+Symbol = Fin.Fin 56
 
 -- All generated numerals are in range; this total conversion saturates.
 clip : ∀ {k} → Nat → Fin.Fin (suc k)
@@ -29,165 +29,191 @@ record Entry : Set where
 
 row : Nat → List Entry
 row 0 = -- boot
-  entry 75 0 Local.stayPut ∷ entry 0 1 Local.moveRight ∷ entry 0 2 Local.moveRight ∷ entry 73 3 Local.stayPut ∷ entry 1 5 Local.moveRight ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 0 10 Local.moveRight ∷ entry 0 11 Local.moveRight ∷ entry 0 12 Local.moveRight ∷ entry 0 13 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+  entry 79 0 Local.stayPut ∷ entry 0 1 Local.moveRight ∷ entry 0 2 Local.moveRight ∷ entry 77 3 Local.stayPut ∷ entry 1 5 Local.moveRight ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 0 12 Local.moveRight ∷ entry 0 13 Local.moveRight ∷ entry 0 14 Local.moveRight ∷
+  entry 0 15 Local.moveRight ∷ entry 0 16 Local.moveRight ∷ entry 0 17 Local.moveRight ∷ entry 0 18 Local.moveRight ∷ entry 0 19 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
 row 1 = -- enter
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 2 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 1 10 Local.moveRight ∷ entry 1 11 Local.moveRight ∷ entry 1 12 Local.moveRight ∷ entry 1 13 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 2 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 3 10 Local.moveRight ∷ entry 4 11 Local.moveRight ∷ entry 1 12 Local.moveRight ∷ entry 1 13 Local.moveRight ∷ entry 1 14 Local.moveRight ∷
+  entry 1 15 Local.moveRight ∷ entry 1 16 Local.moveRight ∷ entry 1 17 Local.moveRight ∷ entry 1 18 Local.moveRight ∷ entry 1 19 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
 row 2 = -- find
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 3 3 Local.moveLeft ∷ entry 3 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 4 8 Local.moveLeft ∷ entry 75 8 Local.stayPut ∷ entry 2 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 2 14 Local.moveRight ∷
-  entry 2 15 Local.moveRight ∷ entry 2 16 Local.moveRight ∷ entry 2 17 Local.moveRight ∷ entry 2 18 Local.moveRight ∷ entry 2 19 Local.moveRight ∷
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 5 3 Local.moveLeft ∷ entry 5 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 6 8 Local.moveLeft ∷ entry 79 8 Local.stayPut ∷ entry 2 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 2 20 Local.moveRight ∷ entry 2 21 Local.moveRight ∷ entry 2 22 Local.moveRight ∷ entry 2 23 Local.moveRight ∷ entry 2 24 Local.moveRight ∷
   entry 2 25 Local.moveRight ∷ entry 2 26 Local.moveRight ∷ entry 2 27 Local.moveRight ∷ entry 2 28 Local.moveRight ∷ entry 2 29 Local.moveRight ∷
   entry 2 30 Local.moveRight ∷ entry 2 31 Local.moveRight ∷ entry 2 32 Local.moveRight ∷ entry 2 33 Local.moveRight ∷ entry 2 34 Local.moveRight ∷
   entry 2 35 Local.moveRight ∷ entry 2 36 Local.moveRight ∷ entry 2 37 Local.moveRight ∷ entry 2 38 Local.moveRight ∷ entry 2 39 Local.moveRight ∷
   entry 2 40 Local.moveRight ∷ entry 2 41 Local.moveRight ∷ entry 2 42 Local.moveRight ∷ entry 2 43 Local.moveRight ∷ entry 2 44 Local.moveRight ∷
   entry 2 45 Local.moveRight ∷ entry 2 46 Local.moveRight ∷ entry 2 47 Local.moveRight ∷ entry 2 48 Local.moveRight ∷ entry 2 49 Local.moveRight ∷
+  entry 2 50 Local.moveRight ∷ entry 2 51 Local.moveRight ∷ entry 2 52 Local.moveRight ∷ entry 2 53 Local.moveRight ∷ entry 2 54 Local.moveRight ∷
+  entry 2 55 Local.moveRight ∷
   []
-row 3 = -- exhaust
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 3 2 Local.moveLeft ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 5 4 Local.moveLeft ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 3 7 Local.moveLeft ∷
-  entry 3 10 Local.moveLeft ∷ entry 3 11 Local.moveLeft ∷ entry 3 12 Local.moveLeft ∷ entry 3 13 Local.moveLeft ∷ entry 3 14 Local.moveLeft ∷
-  entry 3 15 Local.moveLeft ∷ entry 3 16 Local.moveLeft ∷ entry 3 17 Local.moveLeft ∷ entry 3 18 Local.moveLeft ∷ entry 3 19 Local.moveLeft ∷
-  entry 3 20 Local.moveLeft ∷ entry 3 21 Local.moveLeft ∷ entry 3 22 Local.moveLeft ∷ entry 3 23 Local.moveLeft ∷ entry 3 24 Local.moveLeft ∷
-  entry 3 25 Local.moveLeft ∷ entry 3 26 Local.moveLeft ∷ entry 3 27 Local.moveLeft ∷ entry 3 28 Local.moveLeft ∷ entry 3 29 Local.moveLeft ∷
-  entry 3 30 Local.moveLeft ∷ entry 3 31 Local.moveLeft ∷ entry 3 32 Local.moveLeft ∷ entry 3 33 Local.moveLeft ∷ entry 3 34 Local.moveLeft ∷
-  entry 3 35 Local.moveLeft ∷ entry 3 36 Local.moveLeft ∷ entry 3 37 Local.moveLeft ∷ entry 3 38 Local.moveLeft ∷ entry 3 39 Local.moveLeft ∷
-  entry 3 40 Local.moveLeft ∷ entry 3 41 Local.moveLeft ∷ entry 3 42 Local.moveLeft ∷ entry 3 43 Local.moveLeft ∷ entry 3 44 Local.moveLeft ∷
-  entry 3 45 Local.moveLeft ∷ entry 3 46 Local.moveLeft ∷ entry 3 47 Local.moveLeft ∷ entry 3 48 Local.moveLeft ∷ entry 3 49 Local.moveLeft ∷
+row 3 = -- memoCheck/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 2 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 3 12 Local.moveRight ∷ entry 3 13 Local.moveRight ∷ entry 3 14 Local.moveRight ∷
+  entry 3 15 Local.moveRight ∷ entry 3 16 Local.moveRight ∷ entry 3 17 Local.moveRight ∷ entry 3 18 Local.moveRight ∷ entry 3 19 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 4 = -- home/G/0
-  entry 75 0 Local.stayPut ∷ entry 4 1 Local.moveLeft ∷ entry 4 2 Local.moveLeft ∷ entry 4 3 Local.moveLeft ∷ entry 4 4 Local.moveLeft ∷
-  entry 6 5 Local.moveRight ∷ entry 4 6 Local.moveLeft ∷ entry 4 7 Local.moveLeft ∷ entry 4 8 Local.moveLeft ∷ entry 4 9 Local.moveLeft ∷
-  entry 4 10 Local.moveLeft ∷ entry 4 11 Local.moveLeft ∷ entry 4 12 Local.moveLeft ∷ entry 4 13 Local.moveLeft ∷ entry 4 14 Local.moveLeft ∷
-  entry 4 15 Local.moveLeft ∷ entry 4 16 Local.moveLeft ∷ entry 4 17 Local.moveLeft ∷ entry 4 18 Local.moveLeft ∷ entry 4 19 Local.moveLeft ∷
-  entry 4 20 Local.moveLeft ∷ entry 4 21 Local.moveLeft ∷ entry 4 22 Local.moveLeft ∷ entry 4 23 Local.moveLeft ∷ entry 4 24 Local.moveLeft ∷
-  entry 4 25 Local.moveLeft ∷ entry 4 26 Local.moveLeft ∷ entry 4 27 Local.moveLeft ∷ entry 4 28 Local.moveLeft ∷ entry 4 29 Local.moveLeft ∷
-  entry 4 30 Local.moveLeft ∷ entry 4 31 Local.moveLeft ∷ entry 4 32 Local.moveLeft ∷ entry 4 33 Local.moveLeft ∷ entry 4 34 Local.moveLeft ∷
-  entry 4 35 Local.moveLeft ∷ entry 4 36 Local.moveLeft ∷ entry 4 37 Local.moveLeft ∷ entry 4 38 Local.moveLeft ∷ entry 4 39 Local.moveLeft ∷
-  entry 4 40 Local.moveLeft ∷ entry 4 41 Local.moveLeft ∷ entry 4 42 Local.moveLeft ∷ entry 4 43 Local.moveLeft ∷ entry 4 44 Local.moveLeft ∷
-  entry 4 45 Local.moveLeft ∷ entry 4 46 Local.moveLeft ∷ entry 4 47 Local.moveLeft ∷ entry 4 48 Local.moveLeft ∷ entry 4 49 Local.moveLeft ∷
+row 4 = -- memoCheck/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 7 2 Local.moveLeft ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 4 12 Local.moveRight ∷ entry 3 13 Local.moveRight ∷ entry 4 14 Local.moveRight ∷
+  entry 3 15 Local.moveRight ∷ entry 3 16 Local.moveRight ∷ entry 4 17 Local.moveRight ∷ entry 3 18 Local.moveRight ∷ entry 4 19 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 5 = -- parent
-  entry 75 0 Local.stayPut ∷ entry 74 1 Local.stayPut ∷ entry 5 2 Local.moveLeft ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 7 5 Local.moveRight ∷ entry 5 7 Local.moveLeft ∷ entry 5 8 Local.moveLeft ∷ entry 5 9 Local.moveLeft ∷
-  entry 5 10 Local.moveLeft ∷ entry 5 11 Local.moveLeft ∷ entry 5 12 Local.moveLeft ∷ entry 5 13 Local.moveLeft ∷ entry 5 14 Local.moveLeft ∷
-  entry 5 15 Local.moveLeft ∷ entry 5 16 Local.moveLeft ∷ entry 5 17 Local.moveLeft ∷ entry 5 18 Local.moveLeft ∷ entry 5 19 Local.moveLeft ∷
+row 5 = -- exhaust
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 5 2 Local.moveLeft ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 8 4 Local.moveLeft ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 5 7 Local.moveLeft ∷
+  entry 5 11 Local.moveLeft ∷ entry 5 11 Local.moveLeft ∷ entry 5 12 Local.moveLeft ∷ entry 5 12 Local.moveLeft ∷ entry 5 12 Local.moveLeft ∷
+  entry 5 12 Local.moveLeft ∷ entry 5 17 Local.moveLeft ∷ entry 5 17 Local.moveLeft ∷ entry 5 17 Local.moveLeft ∷ entry 5 17 Local.moveLeft ∷
   entry 5 20 Local.moveLeft ∷ entry 5 21 Local.moveLeft ∷ entry 5 22 Local.moveLeft ∷ entry 5 23 Local.moveLeft ∷ entry 5 24 Local.moveLeft ∷
   entry 5 25 Local.moveLeft ∷ entry 5 26 Local.moveLeft ∷ entry 5 27 Local.moveLeft ∷ entry 5 28 Local.moveLeft ∷ entry 5 29 Local.moveLeft ∷
   entry 5 30 Local.moveLeft ∷ entry 5 31 Local.moveLeft ∷ entry 5 32 Local.moveLeft ∷ entry 5 33 Local.moveLeft ∷ entry 5 34 Local.moveLeft ∷
   entry 5 35 Local.moveLeft ∷ entry 5 36 Local.moveLeft ∷ entry 5 37 Local.moveLeft ∷ entry 5 38 Local.moveLeft ∷ entry 5 39 Local.moveLeft ∷
   entry 5 40 Local.moveLeft ∷ entry 5 41 Local.moveLeft ∷ entry 5 42 Local.moveLeft ∷ entry 5 43 Local.moveLeft ∷ entry 5 44 Local.moveLeft ∷
   entry 5 45 Local.moveLeft ∷ entry 5 46 Local.moveLeft ∷ entry 5 47 Local.moveLeft ∷ entry 5 48 Local.moveLeft ∷ entry 5 49 Local.moveLeft ∷
+  entry 5 50 Local.moveLeft ∷ entry 5 51 Local.moveLeft ∷ entry 5 52 Local.moveLeft ∷ entry 5 53 Local.moveLeft ∷ entry 5 54 Local.moveLeft ∷
+  entry 5 55 Local.moveLeft ∷
   []
-row 6 = -- bank/G/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 8 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 9 11 Local.moveRight ∷ entry 75 11 Local.stayPut ∷ entry 10 13 Local.moveRight ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 6 = -- home/G/0
+  entry 79 0 Local.stayPut ∷ entry 6 1 Local.moveLeft ∷ entry 6 2 Local.moveLeft ∷ entry 6 3 Local.moveLeft ∷ entry 6 4 Local.moveLeft ∷
+  entry 9 5 Local.moveRight ∷ entry 6 6 Local.moveLeft ∷ entry 6 7 Local.moveLeft ∷ entry 6 8 Local.moveLeft ∷ entry 6 9 Local.moveLeft ∷
+  entry 6 10 Local.moveLeft ∷ entry 6 11 Local.moveLeft ∷ entry 6 12 Local.moveLeft ∷ entry 6 13 Local.moveLeft ∷ entry 6 14 Local.moveLeft ∷
+  entry 6 15 Local.moveLeft ∷ entry 6 16 Local.moveLeft ∷ entry 6 17 Local.moveLeft ∷ entry 6 18 Local.moveLeft ∷ entry 6 19 Local.moveLeft ∷
+  entry 6 20 Local.moveLeft ∷ entry 6 21 Local.moveLeft ∷ entry 6 22 Local.moveLeft ∷ entry 6 23 Local.moveLeft ∷ entry 6 24 Local.moveLeft ∷
+  entry 6 25 Local.moveLeft ∷ entry 6 26 Local.moveLeft ∷ entry 6 27 Local.moveLeft ∷ entry 6 28 Local.moveLeft ∷ entry 6 29 Local.moveLeft ∷
+  entry 6 30 Local.moveLeft ∷ entry 6 31 Local.moveLeft ∷ entry 6 32 Local.moveLeft ∷ entry 6 33 Local.moveLeft ∷ entry 6 34 Local.moveLeft ∷
+  entry 6 35 Local.moveLeft ∷ entry 6 36 Local.moveLeft ∷ entry 6 37 Local.moveLeft ∷ entry 6 38 Local.moveLeft ∷ entry 6 39 Local.moveLeft ∷
+  entry 6 40 Local.moveLeft ∷ entry 6 41 Local.moveLeft ∷ entry 6 42 Local.moveLeft ∷ entry 6 43 Local.moveLeft ∷ entry 6 44 Local.moveLeft ∷
+  entry 6 45 Local.moveLeft ∷ entry 6 46 Local.moveLeft ∷ entry 6 47 Local.moveLeft ∷ entry 6 48 Local.moveLeft ∷ entry 6 49 Local.moveLeft ∷
+  entry 6 50 Local.moveLeft ∷ entry 6 51 Local.moveLeft ∷ entry 6 52 Local.moveLeft ∷ entry 6 53 Local.moveLeft ∷ entry 6 54 Local.moveLeft ∷
+  entry 6 55 Local.moveLeft ∷
   []
-row 7 = -- parentBank
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 11 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 7 10 Local.moveRight ∷ entry 7 11 Local.moveRight ∷ entry 7 12 Local.moveRight ∷ entry 7 13 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 7 = -- memoHit
+  entry 5 0 Local.stayPut ∷ entry 5 1 Local.stayPut ∷ entry 5 2 Local.stayPut ∷ entry 5 3 Local.stayPut ∷ entry 5 4 Local.stayPut ∷
+  entry 5 5 Local.stayPut ∷ entry 5 6 Local.stayPut ∷ entry 5 7 Local.stayPut ∷ entry 5 8 Local.stayPut ∷ entry 5 9 Local.stayPut ∷
+  entry 5 10 Local.stayPut ∷ entry 5 11 Local.stayPut ∷ entry 5 12 Local.stayPut ∷ entry 5 13 Local.stayPut ∷ entry 5 14 Local.stayPut ∷
+  entry 5 15 Local.stayPut ∷ entry 5 16 Local.stayPut ∷ entry 5 17 Local.stayPut ∷ entry 5 18 Local.stayPut ∷ entry 5 19 Local.stayPut ∷
+  entry 5 20 Local.stayPut ∷ entry 5 21 Local.stayPut ∷ entry 5 22 Local.stayPut ∷ entry 5 23 Local.stayPut ∷ entry 5 24 Local.stayPut ∷
+  entry 5 25 Local.stayPut ∷ entry 5 26 Local.stayPut ∷ entry 5 27 Local.stayPut ∷ entry 5 28 Local.stayPut ∷ entry 5 29 Local.stayPut ∷
+  entry 5 30 Local.stayPut ∷ entry 5 31 Local.stayPut ∷ entry 5 32 Local.stayPut ∷ entry 5 33 Local.stayPut ∷ entry 5 34 Local.stayPut ∷
+  entry 5 35 Local.stayPut ∷ entry 5 36 Local.stayPut ∷ entry 5 37 Local.stayPut ∷ entry 5 38 Local.stayPut ∷ entry 5 39 Local.stayPut ∷
+  entry 5 40 Local.stayPut ∷ entry 5 41 Local.stayPut ∷ entry 5 42 Local.stayPut ∷ entry 5 43 Local.stayPut ∷ entry 5 44 Local.stayPut ∷
+  entry 5 45 Local.stayPut ∷ entry 5 46 Local.stayPut ∷ entry 5 47 Local.stayPut ∷ entry 5 48 Local.stayPut ∷ entry 5 49 Local.stayPut ∷
+  entry 5 50 Local.stayPut ∷ entry 5 51 Local.stayPut ∷ entry 5 52 Local.stayPut ∷ entry 5 53 Local.stayPut ∷ entry 5 54 Local.stayPut ∷
+  entry 5 55 Local.stayPut ∷
   []
-row 8 = -- resetAlt/G/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 8 7 Local.moveRight ∷ entry 12 8 Local.moveRight ∷ entry 8 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 8 14 Local.moveRight ∷
-  entry 8 15 Local.moveRight ∷ entry 8 16 Local.moveRight ∷ entry 8 17 Local.moveRight ∷ entry 8 18 Local.moveRight ∷ entry 8 19 Local.moveRight ∷
-  entry 8 20 Local.moveRight ∷ entry 8 21 Local.moveRight ∷ entry 8 22 Local.moveRight ∷ entry 8 23 Local.moveRight ∷ entry 8 24 Local.moveRight ∷
-  entry 8 25 Local.moveRight ∷ entry 8 26 Local.moveRight ∷ entry 8 27 Local.moveRight ∷ entry 8 28 Local.moveRight ∷ entry 8 29 Local.moveRight ∷
-  entry 8 30 Local.moveRight ∷ entry 8 31 Local.moveRight ∷ entry 8 32 Local.moveRight ∷ entry 8 33 Local.moveRight ∷ entry 8 34 Local.moveRight ∷
-  entry 8 35 Local.moveRight ∷ entry 8 36 Local.moveRight ∷ entry 8 37 Local.moveRight ∷ entry 8 38 Local.moveRight ∷ entry 8 39 Local.moveRight ∷
-  entry 8 40 Local.moveRight ∷ entry 8 41 Local.moveRight ∷ entry 8 42 Local.moveRight ∷ entry 8 43 Local.moveRight ∷ entry 8 44 Local.moveRight ∷
-  entry 8 45 Local.moveRight ∷ entry 8 46 Local.moveRight ∷ entry 8 47 Local.moveRight ∷ entry 8 48 Local.moveRight ∷ entry 8 49 Local.moveRight ∷
+row 8 = -- parent
+  entry 79 0 Local.stayPut ∷ entry 78 1 Local.stayPut ∷ entry 8 2 Local.moveLeft ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 10 5 Local.moveRight ∷ entry 8 7 Local.moveLeft ∷ entry 8 8 Local.moveLeft ∷ entry 8 9 Local.moveLeft ∷
+  entry 8 10 Local.moveLeft ∷ entry 8 11 Local.moveLeft ∷ entry 8 12 Local.moveLeft ∷ entry 8 13 Local.moveLeft ∷ entry 8 14 Local.moveLeft ∷
+  entry 8 15 Local.moveLeft ∷ entry 8 16 Local.moveLeft ∷ entry 8 17 Local.moveLeft ∷ entry 8 18 Local.moveLeft ∷ entry 8 19 Local.moveLeft ∷
+  entry 8 20 Local.moveLeft ∷ entry 8 21 Local.moveLeft ∷ entry 8 22 Local.moveLeft ∷ entry 8 23 Local.moveLeft ∷ entry 8 24 Local.moveLeft ∷
+  entry 8 25 Local.moveLeft ∷ entry 8 26 Local.moveLeft ∷ entry 8 27 Local.moveLeft ∷ entry 8 28 Local.moveLeft ∷ entry 8 29 Local.moveLeft ∷
+  entry 8 30 Local.moveLeft ∷ entry 8 31 Local.moveLeft ∷ entry 8 32 Local.moveLeft ∷ entry 8 33 Local.moveLeft ∷ entry 8 34 Local.moveLeft ∷
+  entry 8 35 Local.moveLeft ∷ entry 8 36 Local.moveLeft ∷ entry 8 37 Local.moveLeft ∷ entry 8 38 Local.moveLeft ∷ entry 8 39 Local.moveLeft ∷
+  entry 8 40 Local.moveLeft ∷ entry 8 41 Local.moveLeft ∷ entry 8 42 Local.moveLeft ∷ entry 8 43 Local.moveLeft ∷ entry 8 44 Local.moveLeft ∷
+  entry 8 45 Local.moveLeft ∷ entry 8 46 Local.moveLeft ∷ entry 8 47 Local.moveLeft ∷ entry 8 48 Local.moveLeft ∷ entry 8 49 Local.moveLeft ∷
+  entry 8 50 Local.moveLeft ∷ entry 8 51 Local.moveLeft ∷ entry 8 52 Local.moveLeft ∷ entry 8 53 Local.moveLeft ∷ entry 8 54 Local.moveLeft ∷
+  entry 8 55 Local.moveLeft ∷
   []
-row 9 = -- toGroup/G/0/0
-  entry 75 0 Local.stayPut ∷ entry 9 1 Local.moveRight ∷ entry 13 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 9 4 Local.moveRight ∷
-  entry 9 5 Local.moveRight ∷ entry 9 6 Local.moveRight ∷ entry 9 7 Local.moveRight ∷ entry 9 8 Local.moveRight ∷ entry 9 9 Local.moveRight ∷
-  entry 9 10 Local.moveRight ∷ entry 9 11 Local.moveRight ∷ entry 9 12 Local.moveRight ∷ entry 9 13 Local.moveRight ∷ entry 9 14 Local.moveRight ∷
-  entry 9 15 Local.moveRight ∷ entry 9 16 Local.moveRight ∷ entry 9 17 Local.moveRight ∷ entry 9 18 Local.moveRight ∷ entry 9 19 Local.moveRight ∷
-  entry 9 20 Local.moveRight ∷ entry 9 21 Local.moveRight ∷ entry 9 22 Local.moveRight ∷ entry 9 23 Local.moveRight ∷ entry 9 24 Local.moveRight ∷
-  entry 9 25 Local.moveRight ∷ entry 9 26 Local.moveRight ∷ entry 9 27 Local.moveRight ∷ entry 9 28 Local.moveRight ∷ entry 9 29 Local.moveRight ∷
-  entry 9 30 Local.moveRight ∷ entry 9 31 Local.moveRight ∷ entry 9 32 Local.moveRight ∷ entry 9 33 Local.moveRight ∷ entry 9 34 Local.moveRight ∷
-  entry 9 35 Local.moveRight ∷ entry 9 36 Local.moveRight ∷ entry 9 37 Local.moveRight ∷ entry 9 38 Local.moveRight ∷ entry 9 39 Local.moveRight ∷
-  entry 9 40 Local.moveRight ∷ entry 9 41 Local.moveRight ∷ entry 9 42 Local.moveRight ∷ entry 9 43 Local.moveRight ∷ entry 9 44 Local.moveRight ∷
-  entry 9 45 Local.moveRight ∷ entry 9 46 Local.moveRight ∷ entry 9 47 Local.moveRight ∷ entry 9 48 Local.moveRight ∷ entry 9 49 Local.moveRight ∷
+row 9 = -- bank/G/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 11 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 9 10 Local.moveRight ∷ entry 9 11 Local.moveRight ∷ entry 12 14 Local.moveRight ∷ entry 12 15 Local.moveRight ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 13 18 Local.moveRight ∷ entry 13 19 Local.moveRight ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 10 = -- toGroup/G/0/1
-  entry 75 0 Local.stayPut ∷ entry 10 1 Local.moveRight ∷ entry 14 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 10 4 Local.moveRight ∷
-  entry 10 5 Local.moveRight ∷ entry 10 6 Local.moveRight ∷ entry 10 7 Local.moveRight ∷ entry 10 8 Local.moveRight ∷ entry 10 9 Local.moveRight ∷
+row 10 = -- parentBank
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 14 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
   entry 10 10 Local.moveRight ∷ entry 10 11 Local.moveRight ∷ entry 10 12 Local.moveRight ∷ entry 10 13 Local.moveRight ∷ entry 10 14 Local.moveRight ∷
   entry 10 15 Local.moveRight ∷ entry 10 16 Local.moveRight ∷ entry 10 17 Local.moveRight ∷ entry 10 18 Local.moveRight ∷ entry 10 19 Local.moveRight ∷
-  entry 10 20 Local.moveRight ∷ entry 10 21 Local.moveRight ∷ entry 10 22 Local.moveRight ∷ entry 10 23 Local.moveRight ∷ entry 10 24 Local.moveRight ∷
-  entry 10 25 Local.moveRight ∷ entry 10 26 Local.moveRight ∷ entry 10 27 Local.moveRight ∷ entry 10 28 Local.moveRight ∷ entry 10 29 Local.moveRight ∷
-  entry 10 30 Local.moveRight ∷ entry 10 31 Local.moveRight ∷ entry 10 32 Local.moveRight ∷ entry 10 33 Local.moveRight ∷ entry 10 34 Local.moveRight ∷
-  entry 10 35 Local.moveRight ∷ entry 10 36 Local.moveRight ∷ entry 10 37 Local.moveRight ∷ entry 10 38 Local.moveRight ∷ entry 10 39 Local.moveRight ∷
-  entry 10 40 Local.moveRight ∷ entry 10 41 Local.moveRight ∷ entry 10 42 Local.moveRight ∷ entry 10 43 Local.moveRight ∷ entry 10 44 Local.moveRight ∷
-  entry 10 45 Local.moveRight ∷ entry 10 46 Local.moveRight ∷ entry 10 47 Local.moveRight ∷ entry 10 48 Local.moveRight ∷ entry 10 49 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 11 = -- parentFind
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 11 7 Local.moveRight ∷ entry 15 8 Local.moveLeft ∷ entry 11 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 11 14 Local.moveRight ∷
-  entry 11 15 Local.moveRight ∷ entry 11 16 Local.moveRight ∷ entry 11 17 Local.moveRight ∷ entry 11 18 Local.moveRight ∷ entry 11 19 Local.moveRight ∷
+row 11 = -- resetAlt/G/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 11 7 Local.moveRight ∷ entry 15 8 Local.moveRight ∷ entry 11 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 11 20 Local.moveRight ∷ entry 11 21 Local.moveRight ∷ entry 11 22 Local.moveRight ∷ entry 11 23 Local.moveRight ∷ entry 11 24 Local.moveRight ∷
   entry 11 25 Local.moveRight ∷ entry 11 26 Local.moveRight ∷ entry 11 27 Local.moveRight ∷ entry 11 28 Local.moveRight ∷ entry 11 29 Local.moveRight ∷
   entry 11 30 Local.moveRight ∷ entry 11 31 Local.moveRight ∷ entry 11 32 Local.moveRight ∷ entry 11 33 Local.moveRight ∷ entry 11 34 Local.moveRight ∷
   entry 11 35 Local.moveRight ∷ entry 11 36 Local.moveRight ∷ entry 11 37 Local.moveRight ∷ entry 11 38 Local.moveRight ∷ entry 11 39 Local.moveRight ∷
   entry 11 40 Local.moveRight ∷ entry 11 41 Local.moveRight ∷ entry 11 42 Local.moveRight ∷ entry 11 43 Local.moveRight ∷ entry 11 44 Local.moveRight ∷
   entry 11 45 Local.moveRight ∷ entry 11 46 Local.moveRight ∷ entry 11 47 Local.moveRight ∷ entry 11 48 Local.moveRight ∷ entry 11 49 Local.moveRight ∷
+  entry 11 50 Local.moveRight ∷ entry 11 51 Local.moveRight ∷ entry 11 52 Local.moveRight ∷ entry 11 53 Local.moveRight ∷ entry 11 54 Local.moveRight ∷
+  entry 11 55 Local.moveRight ∷
   []
-row 12 = -- resetData/G/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 16 3 Local.moveLeft ∷ entry 16 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 16 7 Local.moveLeft ∷ entry 75 8 Local.stayPut ∷ entry 16 9 Local.moveLeft ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 12 14 Local.moveRight ∷ entry 75 16 Local.stayPut ∷ entry 12 16 Local.moveRight ∷ entry 75 18 Local.stayPut ∷ entry 12 18 Local.moveRight ∷
-  entry 75 20 Local.stayPut ∷ entry 12 20 Local.moveRight ∷ entry 75 22 Local.stayPut ∷ entry 12 22 Local.moveRight ∷ entry 75 24 Local.stayPut ∷
-  entry 12 24 Local.moveRight ∷ entry 75 26 Local.stayPut ∷ entry 12 26 Local.moveRight ∷ entry 75 28 Local.stayPut ∷ entry 12 28 Local.moveRight ∷
-  entry 75 30 Local.stayPut ∷ entry 12 30 Local.moveRight ∷ entry 75 32 Local.stayPut ∷ entry 12 32 Local.moveRight ∷ entry 75 34 Local.stayPut ∷
-  entry 12 34 Local.moveRight ∷ entry 75 36 Local.stayPut ∷ entry 12 36 Local.moveRight ∷ entry 75 38 Local.stayPut ∷ entry 12 38 Local.moveRight ∷
-  entry 75 40 Local.stayPut ∷ entry 12 40 Local.moveRight ∷ entry 75 42 Local.stayPut ∷ entry 12 42 Local.moveRight ∷ entry 75 44 Local.stayPut ∷
-  entry 12 44 Local.moveRight ∷ entry 75 46 Local.stayPut ∷ entry 12 46 Local.moveRight ∷ entry 75 48 Local.stayPut ∷ entry 12 48 Local.moveRight ∷
+row 12 = -- toGroup/G/0/0
+  entry 79 0 Local.stayPut ∷ entry 12 1 Local.moveRight ∷ entry 16 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 12 4 Local.moveRight ∷
+  entry 12 5 Local.moveRight ∷ entry 12 6 Local.moveRight ∷ entry 12 7 Local.moveRight ∷ entry 12 8 Local.moveRight ∷ entry 12 9 Local.moveRight ∷
+  entry 12 10 Local.moveRight ∷ entry 12 11 Local.moveRight ∷ entry 12 12 Local.moveRight ∷ entry 12 13 Local.moveRight ∷ entry 12 14 Local.moveRight ∷
+  entry 12 15 Local.moveRight ∷ entry 12 16 Local.moveRight ∷ entry 12 17 Local.moveRight ∷ entry 12 18 Local.moveRight ∷ entry 12 19 Local.moveRight ∷
+  entry 12 20 Local.moveRight ∷ entry 12 21 Local.moveRight ∷ entry 12 22 Local.moveRight ∷ entry 12 23 Local.moveRight ∷ entry 12 24 Local.moveRight ∷
+  entry 12 25 Local.moveRight ∷ entry 12 26 Local.moveRight ∷ entry 12 27 Local.moveRight ∷ entry 12 28 Local.moveRight ∷ entry 12 29 Local.moveRight ∷
+  entry 12 30 Local.moveRight ∷ entry 12 31 Local.moveRight ∷ entry 12 32 Local.moveRight ∷ entry 12 33 Local.moveRight ∷ entry 12 34 Local.moveRight ∷
+  entry 12 35 Local.moveRight ∷ entry 12 36 Local.moveRight ∷ entry 12 37 Local.moveRight ∷ entry 12 38 Local.moveRight ∷ entry 12 39 Local.moveRight ∷
+  entry 12 40 Local.moveRight ∷ entry 12 41 Local.moveRight ∷ entry 12 42 Local.moveRight ∷ entry 12 43 Local.moveRight ∷ entry 12 44 Local.moveRight ∷
+  entry 12 45 Local.moveRight ∷ entry 12 46 Local.moveRight ∷ entry 12 47 Local.moveRight ∷ entry 12 48 Local.moveRight ∷ entry 12 49 Local.moveRight ∷
+  entry 12 50 Local.moveRight ∷ entry 12 51 Local.moveRight ∷ entry 12 52 Local.moveRight ∷ entry 12 53 Local.moveRight ∷ entry 12 54 Local.moveRight ∷
+  entry 12 55 Local.moveRight ∷
   []
-row 13 = -- toAlt/G/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 13 7 Local.moveRight ∷ entry 17 8 Local.moveRight ∷ entry 13 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 13 14 Local.moveRight ∷
+row 13 = -- toGroup/G/0/1
+  entry 79 0 Local.stayPut ∷ entry 13 1 Local.moveRight ∷ entry 17 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 13 4 Local.moveRight ∷
+  entry 13 5 Local.moveRight ∷ entry 13 6 Local.moveRight ∷ entry 13 7 Local.moveRight ∷ entry 13 8 Local.moveRight ∷ entry 13 9 Local.moveRight ∷
+  entry 13 10 Local.moveRight ∷ entry 13 11 Local.moveRight ∷ entry 13 12 Local.moveRight ∷ entry 13 13 Local.moveRight ∷ entry 13 14 Local.moveRight ∷
   entry 13 15 Local.moveRight ∷ entry 13 16 Local.moveRight ∷ entry 13 17 Local.moveRight ∷ entry 13 18 Local.moveRight ∷ entry 13 19 Local.moveRight ∷
   entry 13 20 Local.moveRight ∷ entry 13 21 Local.moveRight ∷ entry 13 22 Local.moveRight ∷ entry 13 23 Local.moveRight ∷ entry 13 24 Local.moveRight ∷
   entry 13 25 Local.moveRight ∷ entry 13 26 Local.moveRight ∷ entry 13 27 Local.moveRight ∷ entry 13 28 Local.moveRight ∷ entry 13 29 Local.moveRight ∷
@@ -195,119 +221,139 @@ row 13 = -- toAlt/G/0/0
   entry 13 35 Local.moveRight ∷ entry 13 36 Local.moveRight ∷ entry 13 37 Local.moveRight ∷ entry 13 38 Local.moveRight ∷ entry 13 39 Local.moveRight ∷
   entry 13 40 Local.moveRight ∷ entry 13 41 Local.moveRight ∷ entry 13 42 Local.moveRight ∷ entry 13 43 Local.moveRight ∷ entry 13 44 Local.moveRight ∷
   entry 13 45 Local.moveRight ∷ entry 13 46 Local.moveRight ∷ entry 13 47 Local.moveRight ∷ entry 13 48 Local.moveRight ∷ entry 13 49 Local.moveRight ∷
+  entry 13 50 Local.moveRight ∷ entry 13 51 Local.moveRight ∷ entry 13 52 Local.moveRight ∷ entry 13 53 Local.moveRight ∷ entry 13 54 Local.moveRight ∷
+  entry 13 55 Local.moveRight ∷
   []
-row 14 = -- toAlt/G/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 14 7 Local.moveRight ∷ entry 18 8 Local.moveRight ∷ entry 14 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 14 14 Local.moveRight ∷
-  entry 14 15 Local.moveRight ∷ entry 14 16 Local.moveRight ∷ entry 14 17 Local.moveRight ∷ entry 14 18 Local.moveRight ∷ entry 14 19 Local.moveRight ∷
+row 14 = -- parentFind
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 14 7 Local.moveRight ∷ entry 18 8 Local.moveLeft ∷ entry 14 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 14 20 Local.moveRight ∷ entry 14 21 Local.moveRight ∷ entry 14 22 Local.moveRight ∷ entry 14 23 Local.moveRight ∷ entry 14 24 Local.moveRight ∷
   entry 14 25 Local.moveRight ∷ entry 14 26 Local.moveRight ∷ entry 14 27 Local.moveRight ∷ entry 14 28 Local.moveRight ∷ entry 14 29 Local.moveRight ∷
   entry 14 30 Local.moveRight ∷ entry 14 31 Local.moveRight ∷ entry 14 32 Local.moveRight ∷ entry 14 33 Local.moveRight ∷ entry 14 34 Local.moveRight ∷
   entry 14 35 Local.moveRight ∷ entry 14 36 Local.moveRight ∷ entry 14 37 Local.moveRight ∷ entry 14 38 Local.moveRight ∷ entry 14 39 Local.moveRight ∷
   entry 14 40 Local.moveRight ∷ entry 14 41 Local.moveRight ∷ entry 14 42 Local.moveRight ∷ entry 14 43 Local.moveRight ∷ entry 14 44 Local.moveRight ∷
   entry 14 45 Local.moveRight ∷ entry 14 46 Local.moveRight ∷ entry 14 47 Local.moveRight ∷ entry 14 48 Local.moveRight ∷ entry 14 49 Local.moveRight ∷
+  entry 14 50 Local.moveRight ∷ entry 14 51 Local.moveRight ∷ entry 14 52 Local.moveRight ∷ entry 14 53 Local.moveRight ∷ entry 14 54 Local.moveRight ∷
+  entry 14 55 Local.moveRight ∷
   []
-row 15 = -- home/R/0
-  entry 75 0 Local.stayPut ∷ entry 15 1 Local.moveLeft ∷ entry 15 2 Local.moveLeft ∷ entry 15 3 Local.moveLeft ∷ entry 15 4 Local.moveLeft ∷
-  entry 19 5 Local.moveRight ∷ entry 15 6 Local.moveLeft ∷ entry 15 7 Local.moveLeft ∷ entry 15 8 Local.moveLeft ∷ entry 15 9 Local.moveLeft ∷
-  entry 15 10 Local.moveLeft ∷ entry 15 11 Local.moveLeft ∷ entry 15 12 Local.moveLeft ∷ entry 15 13 Local.moveLeft ∷ entry 15 14 Local.moveLeft ∷
-  entry 15 15 Local.moveLeft ∷ entry 15 16 Local.moveLeft ∷ entry 15 17 Local.moveLeft ∷ entry 15 18 Local.moveLeft ∷ entry 15 19 Local.moveLeft ∷
-  entry 15 20 Local.moveLeft ∷ entry 15 21 Local.moveLeft ∷ entry 15 22 Local.moveLeft ∷ entry 15 23 Local.moveLeft ∷ entry 15 24 Local.moveLeft ∷
-  entry 15 25 Local.moveLeft ∷ entry 15 26 Local.moveLeft ∷ entry 15 27 Local.moveLeft ∷ entry 15 28 Local.moveLeft ∷ entry 15 29 Local.moveLeft ∷
-  entry 15 30 Local.moveLeft ∷ entry 15 31 Local.moveLeft ∷ entry 15 32 Local.moveLeft ∷ entry 15 33 Local.moveLeft ∷ entry 15 34 Local.moveLeft ∷
-  entry 15 35 Local.moveLeft ∷ entry 15 36 Local.moveLeft ∷ entry 15 37 Local.moveLeft ∷ entry 15 38 Local.moveLeft ∷ entry 15 39 Local.moveLeft ∷
-  entry 15 40 Local.moveLeft ∷ entry 15 41 Local.moveLeft ∷ entry 15 42 Local.moveLeft ∷ entry 15 43 Local.moveLeft ∷ entry 15 44 Local.moveLeft ∷
-  entry 15 45 Local.moveLeft ∷ entry 15 46 Local.moveLeft ∷ entry 15 47 Local.moveLeft ∷ entry 15 48 Local.moveLeft ∷ entry 15 49 Local.moveLeft ∷
+row 15 = -- resetData/G/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 19 3 Local.moveLeft ∷ entry 19 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 19 7 Local.moveLeft ∷ entry 79 8 Local.stayPut ∷ entry 19 9 Local.moveLeft ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 15 20 Local.moveRight ∷ entry 79 22 Local.stayPut ∷ entry 15 22 Local.moveRight ∷ entry 79 24 Local.stayPut ∷
+  entry 15 24 Local.moveRight ∷ entry 79 26 Local.stayPut ∷ entry 15 26 Local.moveRight ∷ entry 79 28 Local.stayPut ∷ entry 15 28 Local.moveRight ∷
+  entry 79 30 Local.stayPut ∷ entry 15 30 Local.moveRight ∷ entry 79 32 Local.stayPut ∷ entry 15 32 Local.moveRight ∷ entry 79 34 Local.stayPut ∷
+  entry 15 34 Local.moveRight ∷ entry 79 36 Local.stayPut ∷ entry 15 36 Local.moveRight ∷ entry 79 38 Local.stayPut ∷ entry 15 38 Local.moveRight ∷
+  entry 79 40 Local.stayPut ∷ entry 15 40 Local.moveRight ∷ entry 79 42 Local.stayPut ∷ entry 15 42 Local.moveRight ∷ entry 79 44 Local.stayPut ∷
+  entry 15 44 Local.moveRight ∷ entry 79 46 Local.stayPut ∷ entry 15 46 Local.moveRight ∷ entry 79 48 Local.stayPut ∷ entry 15 48 Local.moveRight ∷
+  entry 79 50 Local.stayPut ∷ entry 15 50 Local.moveRight ∷ entry 79 52 Local.stayPut ∷ entry 15 52 Local.moveRight ∷ entry 79 54 Local.stayPut ∷
+  entry 15 54 Local.moveRight ∷
   []
-row 16 = -- endAlt/G/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 20 8 Local.moveLeft ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 16 14 Local.moveLeft ∷
-  entry 16 15 Local.moveLeft ∷ entry 16 16 Local.moveLeft ∷ entry 16 17 Local.moveLeft ∷ entry 16 18 Local.moveLeft ∷ entry 16 19 Local.moveLeft ∷
-  entry 16 20 Local.moveLeft ∷ entry 16 21 Local.moveLeft ∷ entry 16 22 Local.moveLeft ∷ entry 16 23 Local.moveLeft ∷ entry 16 24 Local.moveLeft ∷
-  entry 16 25 Local.moveLeft ∷ entry 16 26 Local.moveLeft ∷ entry 16 27 Local.moveLeft ∷ entry 16 28 Local.moveLeft ∷ entry 16 29 Local.moveLeft ∷
-  entry 16 30 Local.moveLeft ∷ entry 16 31 Local.moveLeft ∷ entry 16 32 Local.moveLeft ∷ entry 16 33 Local.moveLeft ∷ entry 16 34 Local.moveLeft ∷
-  entry 16 35 Local.moveLeft ∷ entry 16 36 Local.moveLeft ∷ entry 16 37 Local.moveLeft ∷ entry 16 38 Local.moveLeft ∷ entry 16 39 Local.moveLeft ∷
-  entry 16 40 Local.moveLeft ∷ entry 16 41 Local.moveLeft ∷ entry 16 42 Local.moveLeft ∷ entry 16 43 Local.moveLeft ∷ entry 16 44 Local.moveLeft ∷
-  entry 16 45 Local.moveLeft ∷ entry 16 46 Local.moveLeft ∷ entry 16 47 Local.moveLeft ∷ entry 16 48 Local.moveLeft ∷ entry 16 49 Local.moveLeft ∷
+row 16 = -- toAlt/G/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 16 7 Local.moveRight ∷ entry 20 8 Local.moveRight ∷ entry 16 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 16 20 Local.moveRight ∷ entry 16 21 Local.moveRight ∷ entry 16 22 Local.moveRight ∷ entry 16 23 Local.moveRight ∷ entry 16 24 Local.moveRight ∷
+  entry 16 25 Local.moveRight ∷ entry 16 26 Local.moveRight ∷ entry 16 27 Local.moveRight ∷ entry 16 28 Local.moveRight ∷ entry 16 29 Local.moveRight ∷
+  entry 16 30 Local.moveRight ∷ entry 16 31 Local.moveRight ∷ entry 16 32 Local.moveRight ∷ entry 16 33 Local.moveRight ∷ entry 16 34 Local.moveRight ∷
+  entry 16 35 Local.moveRight ∷ entry 16 36 Local.moveRight ∷ entry 16 37 Local.moveRight ∷ entry 16 38 Local.moveRight ∷ entry 16 39 Local.moveRight ∷
+  entry 16 40 Local.moveRight ∷ entry 16 41 Local.moveRight ∷ entry 16 42 Local.moveRight ∷ entry 16 43 Local.moveRight ∷ entry 16 44 Local.moveRight ∷
+  entry 16 45 Local.moveRight ∷ entry 16 46 Local.moveRight ∷ entry 16 47 Local.moveRight ∷ entry 16 48 Local.moveRight ∷ entry 16 49 Local.moveRight ∷
+  entry 16 50 Local.moveRight ∷ entry 16 51 Local.moveRight ∷ entry 16 52 Local.moveRight ∷ entry 16 53 Local.moveRight ∷ entry 16 54 Local.moveRight ∷
+  entry 16 55 Local.moveRight ∷
   []
-row 17 = -- data/G/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 21 14 Local.moveLeft ∷
-  entry 17 15 Local.moveRight ∷ entry 21 16 Local.moveLeft ∷ entry 17 17 Local.moveRight ∷ entry 22 19 Local.moveLeft ∷ entry 17 19 Local.moveRight ∷
-  entry 22 21 Local.moveLeft ∷ entry 17 21 Local.moveRight ∷ entry 22 23 Local.moveLeft ∷ entry 17 23 Local.moveRight ∷ entry 22 25 Local.moveLeft ∷
-  entry 17 25 Local.moveRight ∷ entry 21 26 Local.moveLeft ∷ entry 17 27 Local.moveRight ∷ entry 21 28 Local.moveLeft ∷ entry 17 29 Local.moveRight ∷
-  entry 22 31 Local.moveLeft ∷ entry 17 31 Local.moveRight ∷ entry 22 33 Local.moveLeft ∷ entry 17 33 Local.moveRight ∷ entry 22 35 Local.moveLeft ∷
-  entry 17 35 Local.moveRight ∷ entry 22 37 Local.moveLeft ∷ entry 17 37 Local.moveRight ∷ entry 21 38 Local.moveLeft ∷ entry 17 39 Local.moveRight ∷
-  entry 21 40 Local.moveLeft ∷ entry 17 41 Local.moveRight ∷ entry 22 43 Local.moveLeft ∷ entry 17 43 Local.moveRight ∷ entry 22 45 Local.moveLeft ∷
-  entry 17 45 Local.moveRight ∷ entry 22 47 Local.moveLeft ∷ entry 17 47 Local.moveRight ∷ entry 22 49 Local.moveLeft ∷ entry 17 49 Local.moveRight ∷
+row 17 = -- toAlt/G/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 17 7 Local.moveRight ∷ entry 21 8 Local.moveRight ∷ entry 17 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 17 20 Local.moveRight ∷ entry 17 21 Local.moveRight ∷ entry 17 22 Local.moveRight ∷ entry 17 23 Local.moveRight ∷ entry 17 24 Local.moveRight ∷
+  entry 17 25 Local.moveRight ∷ entry 17 26 Local.moveRight ∷ entry 17 27 Local.moveRight ∷ entry 17 28 Local.moveRight ∷ entry 17 29 Local.moveRight ∷
+  entry 17 30 Local.moveRight ∷ entry 17 31 Local.moveRight ∷ entry 17 32 Local.moveRight ∷ entry 17 33 Local.moveRight ∷ entry 17 34 Local.moveRight ∷
+  entry 17 35 Local.moveRight ∷ entry 17 36 Local.moveRight ∷ entry 17 37 Local.moveRight ∷ entry 17 38 Local.moveRight ∷ entry 17 39 Local.moveRight ∷
+  entry 17 40 Local.moveRight ∷ entry 17 41 Local.moveRight ∷ entry 17 42 Local.moveRight ∷ entry 17 43 Local.moveRight ∷ entry 17 44 Local.moveRight ∷
+  entry 17 45 Local.moveRight ∷ entry 17 46 Local.moveRight ∷ entry 17 47 Local.moveRight ∷ entry 17 48 Local.moveRight ∷ entry 17 49 Local.moveRight ∷
+  entry 17 50 Local.moveRight ∷ entry 17 51 Local.moveRight ∷ entry 17 52 Local.moveRight ∷ entry 17 53 Local.moveRight ∷ entry 17 54 Local.moveRight ∷
+  entry 17 55 Local.moveRight ∷
   []
-row 18 = -- data/G/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 21 14 Local.moveLeft ∷
-  entry 18 15 Local.moveRight ∷ entry 21 16 Local.moveLeft ∷ entry 18 17 Local.moveRight ∷ entry 21 18 Local.moveLeft ∷ entry 18 19 Local.moveRight ∷
-  entry 21 20 Local.moveLeft ∷ entry 18 21 Local.moveRight ∷ entry 21 22 Local.moveLeft ∷ entry 18 23 Local.moveRight ∷ entry 21 24 Local.moveLeft ∷
-  entry 18 25 Local.moveRight ∷ entry 23 27 Local.moveLeft ∷ entry 18 27 Local.moveRight ∷ entry 23 29 Local.moveLeft ∷ entry 18 29 Local.moveRight ∷
-  entry 23 31 Local.moveLeft ∷ entry 18 31 Local.moveRight ∷ entry 23 33 Local.moveLeft ∷ entry 18 33 Local.moveRight ∷ entry 23 35 Local.moveLeft ∷
-  entry 18 35 Local.moveRight ∷ entry 23 37 Local.moveLeft ∷ entry 18 37 Local.moveRight ∷ entry 23 39 Local.moveLeft ∷ entry 18 39 Local.moveRight ∷
-  entry 23 41 Local.moveLeft ∷ entry 18 41 Local.moveRight ∷ entry 23 43 Local.moveLeft ∷ entry 18 43 Local.moveRight ∷ entry 23 45 Local.moveLeft ∷
-  entry 18 45 Local.moveRight ∷ entry 23 47 Local.moveLeft ∷ entry 18 47 Local.moveRight ∷ entry 23 49 Local.moveLeft ∷ entry 18 49 Local.moveRight ∷
+row 18 = -- home/R/0
+  entry 79 0 Local.stayPut ∷ entry 18 1 Local.moveLeft ∷ entry 18 2 Local.moveLeft ∷ entry 18 3 Local.moveLeft ∷ entry 18 4 Local.moveLeft ∷
+  entry 22 5 Local.moveRight ∷ entry 18 6 Local.moveLeft ∷ entry 18 7 Local.moveLeft ∷ entry 18 8 Local.moveLeft ∷ entry 18 9 Local.moveLeft ∷
+  entry 18 10 Local.moveLeft ∷ entry 18 11 Local.moveLeft ∷ entry 18 12 Local.moveLeft ∷ entry 18 13 Local.moveLeft ∷ entry 18 14 Local.moveLeft ∷
+  entry 18 15 Local.moveLeft ∷ entry 18 16 Local.moveLeft ∷ entry 18 17 Local.moveLeft ∷ entry 18 18 Local.moveLeft ∷ entry 18 19 Local.moveLeft ∷
+  entry 18 20 Local.moveLeft ∷ entry 18 21 Local.moveLeft ∷ entry 18 22 Local.moveLeft ∷ entry 18 23 Local.moveLeft ∷ entry 18 24 Local.moveLeft ∷
+  entry 18 25 Local.moveLeft ∷ entry 18 26 Local.moveLeft ∷ entry 18 27 Local.moveLeft ∷ entry 18 28 Local.moveLeft ∷ entry 18 29 Local.moveLeft ∷
+  entry 18 30 Local.moveLeft ∷ entry 18 31 Local.moveLeft ∷ entry 18 32 Local.moveLeft ∷ entry 18 33 Local.moveLeft ∷ entry 18 34 Local.moveLeft ∷
+  entry 18 35 Local.moveLeft ∷ entry 18 36 Local.moveLeft ∷ entry 18 37 Local.moveLeft ∷ entry 18 38 Local.moveLeft ∷ entry 18 39 Local.moveLeft ∷
+  entry 18 40 Local.moveLeft ∷ entry 18 41 Local.moveLeft ∷ entry 18 42 Local.moveLeft ∷ entry 18 43 Local.moveLeft ∷ entry 18 44 Local.moveLeft ∷
+  entry 18 45 Local.moveLeft ∷ entry 18 46 Local.moveLeft ∷ entry 18 47 Local.moveLeft ∷ entry 18 48 Local.moveLeft ∷ entry 18 49 Local.moveLeft ∷
+  entry 18 50 Local.moveLeft ∷ entry 18 51 Local.moveLeft ∷ entry 18 52 Local.moveLeft ∷ entry 18 53 Local.moveLeft ∷ entry 18 54 Local.moveLeft ∷
+  entry 18 55 Local.moveLeft ∷
   []
-row 19 = -- bank/R/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 24 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 25 11 Local.moveRight ∷ entry 75 11 Local.stayPut ∷ entry 26 13 Local.moveRight ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 19 = -- endAlt/G/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 23 8 Local.moveLeft ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 19 20 Local.moveLeft ∷ entry 19 21 Local.moveLeft ∷ entry 19 22 Local.moveLeft ∷ entry 19 23 Local.moveLeft ∷ entry 19 24 Local.moveLeft ∷
+  entry 19 25 Local.moveLeft ∷ entry 19 26 Local.moveLeft ∷ entry 19 27 Local.moveLeft ∷ entry 19 28 Local.moveLeft ∷ entry 19 29 Local.moveLeft ∷
+  entry 19 30 Local.moveLeft ∷ entry 19 31 Local.moveLeft ∷ entry 19 32 Local.moveLeft ∷ entry 19 33 Local.moveLeft ∷ entry 19 34 Local.moveLeft ∷
+  entry 19 35 Local.moveLeft ∷ entry 19 36 Local.moveLeft ∷ entry 19 37 Local.moveLeft ∷ entry 19 38 Local.moveLeft ∷ entry 19 39 Local.moveLeft ∷
+  entry 19 40 Local.moveLeft ∷ entry 19 41 Local.moveLeft ∷ entry 19 42 Local.moveLeft ∷ entry 19 43 Local.moveLeft ∷ entry 19 44 Local.moveLeft ∷
+  entry 19 45 Local.moveLeft ∷ entry 19 46 Local.moveLeft ∷ entry 19 47 Local.moveLeft ∷ entry 19 48 Local.moveLeft ∷ entry 19 49 Local.moveLeft ∷
+  entry 19 50 Local.moveLeft ∷ entry 19 51 Local.moveLeft ∷ entry 19 52 Local.moveLeft ∷ entry 19 53 Local.moveLeft ∷ entry 19 54 Local.moveLeft ∷
+  entry 19 55 Local.moveLeft ∷
   []
-row 20 = -- home/T/0
-  entry 75 0 Local.stayPut ∷ entry 20 1 Local.moveLeft ∷ entry 20 2 Local.moveLeft ∷ entry 20 3 Local.moveLeft ∷ entry 20 4 Local.moveLeft ∷
-  entry 27 5 Local.moveRight ∷ entry 20 6 Local.moveLeft ∷ entry 20 7 Local.moveLeft ∷ entry 20 8 Local.moveLeft ∷ entry 20 9 Local.moveLeft ∷
-  entry 20 10 Local.moveLeft ∷ entry 20 11 Local.moveLeft ∷ entry 20 12 Local.moveLeft ∷ entry 20 13 Local.moveLeft ∷ entry 20 14 Local.moveLeft ∷
-  entry 20 15 Local.moveLeft ∷ entry 20 16 Local.moveLeft ∷ entry 20 17 Local.moveLeft ∷ entry 20 18 Local.moveLeft ∷ entry 20 19 Local.moveLeft ∷
-  entry 20 20 Local.moveLeft ∷ entry 20 21 Local.moveLeft ∷ entry 20 22 Local.moveLeft ∷ entry 20 23 Local.moveLeft ∷ entry 20 24 Local.moveLeft ∷
-  entry 20 25 Local.moveLeft ∷ entry 20 26 Local.moveLeft ∷ entry 20 27 Local.moveLeft ∷ entry 20 28 Local.moveLeft ∷ entry 20 29 Local.moveLeft ∷
-  entry 20 30 Local.moveLeft ∷ entry 20 31 Local.moveLeft ∷ entry 20 32 Local.moveLeft ∷ entry 20 33 Local.moveLeft ∷ entry 20 34 Local.moveLeft ∷
-  entry 20 35 Local.moveLeft ∷ entry 20 36 Local.moveLeft ∷ entry 20 37 Local.moveLeft ∷ entry 20 38 Local.moveLeft ∷ entry 20 39 Local.moveLeft ∷
-  entry 20 40 Local.moveLeft ∷ entry 20 41 Local.moveLeft ∷ entry 20 42 Local.moveLeft ∷ entry 20 43 Local.moveLeft ∷ entry 20 44 Local.moveLeft ∷
-  entry 20 45 Local.moveLeft ∷ entry 20 46 Local.moveLeft ∷ entry 20 47 Local.moveLeft ∷ entry 20 48 Local.moveLeft ∷ entry 20 49 Local.moveLeft ∷
+row 20 = -- data/G/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 24 20 Local.moveLeft ∷ entry 20 21 Local.moveRight ∷ entry 24 22 Local.moveLeft ∷ entry 20 23 Local.moveRight ∷ entry 25 25 Local.moveLeft ∷
+  entry 20 25 Local.moveRight ∷ entry 25 27 Local.moveLeft ∷ entry 20 27 Local.moveRight ∷ entry 25 29 Local.moveLeft ∷ entry 20 29 Local.moveRight ∷
+  entry 25 31 Local.moveLeft ∷ entry 20 31 Local.moveRight ∷ entry 24 32 Local.moveLeft ∷ entry 20 33 Local.moveRight ∷ entry 24 34 Local.moveLeft ∷
+  entry 20 35 Local.moveRight ∷ entry 25 37 Local.moveLeft ∷ entry 20 37 Local.moveRight ∷ entry 25 39 Local.moveLeft ∷ entry 20 39 Local.moveRight ∷
+  entry 25 41 Local.moveLeft ∷ entry 20 41 Local.moveRight ∷ entry 25 43 Local.moveLeft ∷ entry 20 43 Local.moveRight ∷ entry 24 44 Local.moveLeft ∷
+  entry 20 45 Local.moveRight ∷ entry 24 46 Local.moveLeft ∷ entry 20 47 Local.moveRight ∷ entry 25 49 Local.moveLeft ∷ entry 20 49 Local.moveRight ∷
+  entry 25 51 Local.moveLeft ∷ entry 20 51 Local.moveRight ∷ entry 25 53 Local.moveLeft ∷ entry 20 53 Local.moveRight ∷ entry 25 55 Local.moveLeft ∷
+  entry 20 55 Local.moveRight ∷
   []
-row 21 = -- guardFailBack
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 21 2 Local.moveLeft ∷ entry 21 3 Local.moveLeft ∷ entry 21 4 Local.moveLeft ∷
-  entry 21 5 Local.moveLeft ∷ entry 21 6 Local.moveLeft ∷ entry 21 7 Local.moveLeft ∷ entry 21 8 Local.moveLeft ∷ entry 21 9 Local.moveLeft ∷
-  entry 21 10 Local.moveLeft ∷ entry 28 10 Local.moveRight ∷ entry 21 12 Local.moveLeft ∷ entry 28 12 Local.moveRight ∷ entry 21 14 Local.moveLeft ∷
-  entry 21 15 Local.moveLeft ∷ entry 21 16 Local.moveLeft ∷ entry 21 17 Local.moveLeft ∷ entry 21 18 Local.moveLeft ∷ entry 21 19 Local.moveLeft ∷
-  entry 21 20 Local.moveLeft ∷ entry 21 21 Local.moveLeft ∷ entry 21 22 Local.moveLeft ∷ entry 21 23 Local.moveLeft ∷ entry 21 24 Local.moveLeft ∷
-  entry 21 25 Local.moveLeft ∷ entry 21 26 Local.moveLeft ∷ entry 21 27 Local.moveLeft ∷ entry 21 28 Local.moveLeft ∷ entry 21 29 Local.moveLeft ∷
-  entry 21 30 Local.moveLeft ∷ entry 21 31 Local.moveLeft ∷ entry 21 32 Local.moveLeft ∷ entry 21 33 Local.moveLeft ∷ entry 21 34 Local.moveLeft ∷
-  entry 21 35 Local.moveLeft ∷ entry 21 36 Local.moveLeft ∷ entry 21 37 Local.moveLeft ∷ entry 21 38 Local.moveLeft ∷ entry 21 39 Local.moveLeft ∷
-  entry 21 40 Local.moveLeft ∷ entry 21 41 Local.moveLeft ∷ entry 21 42 Local.moveLeft ∷ entry 21 43 Local.moveLeft ∷ entry 21 44 Local.moveLeft ∷
-  entry 21 45 Local.moveLeft ∷ entry 21 46 Local.moveLeft ∷ entry 21 47 Local.moveLeft ∷ entry 21 48 Local.moveLeft ∷ entry 21 49 Local.moveLeft ∷
+row 21 = -- data/G/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 24 20 Local.moveLeft ∷ entry 21 21 Local.moveRight ∷ entry 24 22 Local.moveLeft ∷ entry 21 23 Local.moveRight ∷ entry 24 24 Local.moveLeft ∷
+  entry 21 25 Local.moveRight ∷ entry 24 26 Local.moveLeft ∷ entry 21 27 Local.moveRight ∷ entry 24 28 Local.moveLeft ∷ entry 21 29 Local.moveRight ∷
+  entry 24 30 Local.moveLeft ∷ entry 21 31 Local.moveRight ∷ entry 26 33 Local.moveLeft ∷ entry 21 33 Local.moveRight ∷ entry 26 35 Local.moveLeft ∷
+  entry 21 35 Local.moveRight ∷ entry 26 37 Local.moveLeft ∷ entry 21 37 Local.moveRight ∷ entry 26 39 Local.moveLeft ∷ entry 21 39 Local.moveRight ∷
+  entry 26 41 Local.moveLeft ∷ entry 21 41 Local.moveRight ∷ entry 26 43 Local.moveLeft ∷ entry 21 43 Local.moveRight ∷ entry 26 45 Local.moveLeft ∷
+  entry 21 45 Local.moveRight ∷ entry 26 47 Local.moveLeft ∷ entry 21 47 Local.moveRight ∷ entry 26 49 Local.moveLeft ∷ entry 21 49 Local.moveRight ∷
+  entry 26 51 Local.moveLeft ∷ entry 21 51 Local.moveRight ∷ entry 26 53 Local.moveLeft ∷ entry 21 53 Local.moveRight ∷ entry 26 55 Local.moveLeft ∷
+  entry 21 55 Local.moveRight ∷
   []
-row 22 = -- back/G/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 22 2 Local.moveLeft ∷ entry 22 3 Local.moveLeft ∷ entry 22 4 Local.moveLeft ∷
-  entry 22 5 Local.moveLeft ∷ entry 22 6 Local.moveLeft ∷ entry 22 7 Local.moveLeft ∷ entry 22 8 Local.moveLeft ∷ entry 22 9 Local.moveLeft ∷
-  entry 22 10 Local.moveLeft ∷ entry 6 10 Local.moveRight ∷ entry 22 12 Local.moveLeft ∷ entry 6 10 Local.moveRight ∷ entry 22 14 Local.moveLeft ∷
-  entry 22 15 Local.moveLeft ∷ entry 22 16 Local.moveLeft ∷ entry 22 17 Local.moveLeft ∷ entry 22 18 Local.moveLeft ∷ entry 22 19 Local.moveLeft ∷
-  entry 22 20 Local.moveLeft ∷ entry 22 21 Local.moveLeft ∷ entry 22 22 Local.moveLeft ∷ entry 22 23 Local.moveLeft ∷ entry 22 24 Local.moveLeft ∷
-  entry 22 25 Local.moveLeft ∷ entry 22 26 Local.moveLeft ∷ entry 22 27 Local.moveLeft ∷ entry 22 28 Local.moveLeft ∷ entry 22 29 Local.moveLeft ∷
-  entry 22 30 Local.moveLeft ∷ entry 22 31 Local.moveLeft ∷ entry 22 32 Local.moveLeft ∷ entry 22 33 Local.moveLeft ∷ entry 22 34 Local.moveLeft ∷
-  entry 22 35 Local.moveLeft ∷ entry 22 36 Local.moveLeft ∷ entry 22 37 Local.moveLeft ∷ entry 22 38 Local.moveLeft ∷ entry 22 39 Local.moveLeft ∷
-  entry 22 40 Local.moveLeft ∷ entry 22 41 Local.moveLeft ∷ entry 22 42 Local.moveLeft ∷ entry 22 43 Local.moveLeft ∷ entry 22 44 Local.moveLeft ∷
-  entry 22 45 Local.moveLeft ∷ entry 22 46 Local.moveLeft ∷ entry 22 47 Local.moveLeft ∷ entry 22 48 Local.moveLeft ∷ entry 22 49 Local.moveLeft ∷
+row 22 = -- bank/R/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 27 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 22 10 Local.moveRight ∷ entry 22 11 Local.moveRight ∷ entry 28 14 Local.moveRight ∷ entry 28 15 Local.moveRight ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 29 18 Local.moveRight ∷ entry 29 19 Local.moveRight ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 23 = -- back/G/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 23 2 Local.moveLeft ∷ entry 23 3 Local.moveLeft ∷ entry 23 4 Local.moveLeft ∷
-  entry 23 5 Local.moveLeft ∷ entry 23 6 Local.moveLeft ∷ entry 23 7 Local.moveLeft ∷ entry 23 8 Local.moveLeft ∷ entry 23 9 Local.moveLeft ∷
-  entry 23 10 Local.moveLeft ∷ entry 6 12 Local.moveRight ∷ entry 23 12 Local.moveLeft ∷ entry 6 12 Local.moveRight ∷ entry 23 14 Local.moveLeft ∷
+row 23 = -- home/T/0
+  entry 79 0 Local.stayPut ∷ entry 23 1 Local.moveLeft ∷ entry 23 2 Local.moveLeft ∷ entry 23 3 Local.moveLeft ∷ entry 23 4 Local.moveLeft ∷
+  entry 30 5 Local.moveRight ∷ entry 23 6 Local.moveLeft ∷ entry 23 7 Local.moveLeft ∷ entry 23 8 Local.moveLeft ∷ entry 23 9 Local.moveLeft ∷
+  entry 23 10 Local.moveLeft ∷ entry 23 11 Local.moveLeft ∷ entry 23 12 Local.moveLeft ∷ entry 23 13 Local.moveLeft ∷ entry 23 14 Local.moveLeft ∷
   entry 23 15 Local.moveLeft ∷ entry 23 16 Local.moveLeft ∷ entry 23 17 Local.moveLeft ∷ entry 23 18 Local.moveLeft ∷ entry 23 19 Local.moveLeft ∷
   entry 23 20 Local.moveLeft ∷ entry 23 21 Local.moveLeft ∷ entry 23 22 Local.moveLeft ∷ entry 23 23 Local.moveLeft ∷ entry 23 24 Local.moveLeft ∷
   entry 23 25 Local.moveLeft ∷ entry 23 26 Local.moveLeft ∷ entry 23 27 Local.moveLeft ∷ entry 23 28 Local.moveLeft ∷ entry 23 29 Local.moveLeft ∷
@@ -315,441 +361,515 @@ row 23 = -- back/G/0/1
   entry 23 35 Local.moveLeft ∷ entry 23 36 Local.moveLeft ∷ entry 23 37 Local.moveLeft ∷ entry 23 38 Local.moveLeft ∷ entry 23 39 Local.moveLeft ∷
   entry 23 40 Local.moveLeft ∷ entry 23 41 Local.moveLeft ∷ entry 23 42 Local.moveLeft ∷ entry 23 43 Local.moveLeft ∷ entry 23 44 Local.moveLeft ∷
   entry 23 45 Local.moveLeft ∷ entry 23 46 Local.moveLeft ∷ entry 23 47 Local.moveLeft ∷ entry 23 48 Local.moveLeft ∷ entry 23 49 Local.moveLeft ∷
+  entry 23 50 Local.moveLeft ∷ entry 23 51 Local.moveLeft ∷ entry 23 52 Local.moveLeft ∷ entry 23 53 Local.moveLeft ∷ entry 23 54 Local.moveLeft ∷
+  entry 23 55 Local.moveLeft ∷
   []
-row 24 = -- resetAlt/R/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 24 7 Local.moveRight ∷ entry 29 8 Local.moveRight ∷ entry 24 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 24 14 Local.moveRight ∷
-  entry 24 15 Local.moveRight ∷ entry 24 16 Local.moveRight ∷ entry 24 17 Local.moveRight ∷ entry 24 18 Local.moveRight ∷ entry 24 19 Local.moveRight ∷
-  entry 24 20 Local.moveRight ∷ entry 24 21 Local.moveRight ∷ entry 24 22 Local.moveRight ∷ entry 24 23 Local.moveRight ∷ entry 24 24 Local.moveRight ∷
-  entry 24 25 Local.moveRight ∷ entry 24 26 Local.moveRight ∷ entry 24 27 Local.moveRight ∷ entry 24 28 Local.moveRight ∷ entry 24 29 Local.moveRight ∷
-  entry 24 30 Local.moveRight ∷ entry 24 31 Local.moveRight ∷ entry 24 32 Local.moveRight ∷ entry 24 33 Local.moveRight ∷ entry 24 34 Local.moveRight ∷
-  entry 24 35 Local.moveRight ∷ entry 24 36 Local.moveRight ∷ entry 24 37 Local.moveRight ∷ entry 24 38 Local.moveRight ∷ entry 24 39 Local.moveRight ∷
-  entry 24 40 Local.moveRight ∷ entry 24 41 Local.moveRight ∷ entry 24 42 Local.moveRight ∷ entry 24 43 Local.moveRight ∷ entry 24 44 Local.moveRight ∷
-  entry 24 45 Local.moveRight ∷ entry 24 46 Local.moveRight ∷ entry 24 47 Local.moveRight ∷ entry 24 48 Local.moveRight ∷ entry 24 49 Local.moveRight ∷
+row 24 = -- guardFailBack
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 24 2 Local.moveLeft ∷ entry 24 3 Local.moveLeft ∷ entry 24 4 Local.moveLeft ∷
+  entry 24 5 Local.moveLeft ∷ entry 24 6 Local.moveLeft ∷ entry 24 7 Local.moveLeft ∷ entry 24 8 Local.moveLeft ∷ entry 24 9 Local.moveLeft ∷
+  entry 24 10 Local.moveLeft ∷ entry 24 11 Local.moveLeft ∷ entry 24 12 Local.moveLeft ∷ entry 24 13 Local.moveLeft ∷ entry 31 12 Local.moveRight ∷
+  entry 31 13 Local.moveRight ∷ entry 24 16 Local.moveLeft ∷ entry 24 17 Local.moveLeft ∷ entry 31 16 Local.moveRight ∷ entry 31 17 Local.moveRight ∷
+  entry 24 20 Local.moveLeft ∷ entry 24 21 Local.moveLeft ∷ entry 24 22 Local.moveLeft ∷ entry 24 23 Local.moveLeft ∷ entry 24 24 Local.moveLeft ∷
+  entry 24 25 Local.moveLeft ∷ entry 24 26 Local.moveLeft ∷ entry 24 27 Local.moveLeft ∷ entry 24 28 Local.moveLeft ∷ entry 24 29 Local.moveLeft ∷
+  entry 24 30 Local.moveLeft ∷ entry 24 31 Local.moveLeft ∷ entry 24 32 Local.moveLeft ∷ entry 24 33 Local.moveLeft ∷ entry 24 34 Local.moveLeft ∷
+  entry 24 35 Local.moveLeft ∷ entry 24 36 Local.moveLeft ∷ entry 24 37 Local.moveLeft ∷ entry 24 38 Local.moveLeft ∷ entry 24 39 Local.moveLeft ∷
+  entry 24 40 Local.moveLeft ∷ entry 24 41 Local.moveLeft ∷ entry 24 42 Local.moveLeft ∷ entry 24 43 Local.moveLeft ∷ entry 24 44 Local.moveLeft ∷
+  entry 24 45 Local.moveLeft ∷ entry 24 46 Local.moveLeft ∷ entry 24 47 Local.moveLeft ∷ entry 24 48 Local.moveLeft ∷ entry 24 49 Local.moveLeft ∷
+  entry 24 50 Local.moveLeft ∷ entry 24 51 Local.moveLeft ∷ entry 24 52 Local.moveLeft ∷ entry 24 53 Local.moveLeft ∷ entry 24 54 Local.moveLeft ∷
+  entry 24 55 Local.moveLeft ∷
   []
-row 25 = -- toGroup/R/0/0
-  entry 75 0 Local.stayPut ∷ entry 25 1 Local.moveRight ∷ entry 30 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 25 4 Local.moveRight ∷
-  entry 25 5 Local.moveRight ∷ entry 25 6 Local.moveRight ∷ entry 25 7 Local.moveRight ∷ entry 25 8 Local.moveRight ∷ entry 25 9 Local.moveRight ∷
-  entry 25 10 Local.moveRight ∷ entry 25 11 Local.moveRight ∷ entry 25 12 Local.moveRight ∷ entry 25 13 Local.moveRight ∷ entry 25 14 Local.moveRight ∷
-  entry 25 15 Local.moveRight ∷ entry 25 16 Local.moveRight ∷ entry 25 17 Local.moveRight ∷ entry 25 18 Local.moveRight ∷ entry 25 19 Local.moveRight ∷
-  entry 25 20 Local.moveRight ∷ entry 25 21 Local.moveRight ∷ entry 25 22 Local.moveRight ∷ entry 25 23 Local.moveRight ∷ entry 25 24 Local.moveRight ∷
-  entry 25 25 Local.moveRight ∷ entry 25 26 Local.moveRight ∷ entry 25 27 Local.moveRight ∷ entry 25 28 Local.moveRight ∷ entry 25 29 Local.moveRight ∷
-  entry 25 30 Local.moveRight ∷ entry 25 31 Local.moveRight ∷ entry 25 32 Local.moveRight ∷ entry 25 33 Local.moveRight ∷ entry 25 34 Local.moveRight ∷
-  entry 25 35 Local.moveRight ∷ entry 25 36 Local.moveRight ∷ entry 25 37 Local.moveRight ∷ entry 25 38 Local.moveRight ∷ entry 25 39 Local.moveRight ∷
-  entry 25 40 Local.moveRight ∷ entry 25 41 Local.moveRight ∷ entry 25 42 Local.moveRight ∷ entry 25 43 Local.moveRight ∷ entry 25 44 Local.moveRight ∷
-  entry 25 45 Local.moveRight ∷ entry 25 46 Local.moveRight ∷ entry 25 47 Local.moveRight ∷ entry 25 48 Local.moveRight ∷ entry 25 49 Local.moveRight ∷
+row 25 = -- back/G/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 25 2 Local.moveLeft ∷ entry 25 3 Local.moveLeft ∷ entry 25 4 Local.moveLeft ∷
+  entry 25 5 Local.moveLeft ∷ entry 25 6 Local.moveLeft ∷ entry 25 7 Local.moveLeft ∷ entry 25 8 Local.moveLeft ∷ entry 25 9 Local.moveLeft ∷
+  entry 25 10 Local.moveLeft ∷ entry 25 11 Local.moveLeft ∷ entry 25 12 Local.moveLeft ∷ entry 25 13 Local.moveLeft ∷ entry 9 12 Local.moveRight ∷
+  entry 9 13 Local.moveRight ∷ entry 25 16 Local.moveLeft ∷ entry 25 17 Local.moveLeft ∷ entry 9 12 Local.moveRight ∷ entry 9 13 Local.moveRight ∷
+  entry 25 20 Local.moveLeft ∷ entry 25 21 Local.moveLeft ∷ entry 25 22 Local.moveLeft ∷ entry 25 23 Local.moveLeft ∷ entry 25 24 Local.moveLeft ∷
+  entry 25 25 Local.moveLeft ∷ entry 25 26 Local.moveLeft ∷ entry 25 27 Local.moveLeft ∷ entry 25 28 Local.moveLeft ∷ entry 25 29 Local.moveLeft ∷
+  entry 25 30 Local.moveLeft ∷ entry 25 31 Local.moveLeft ∷ entry 25 32 Local.moveLeft ∷ entry 25 33 Local.moveLeft ∷ entry 25 34 Local.moveLeft ∷
+  entry 25 35 Local.moveLeft ∷ entry 25 36 Local.moveLeft ∷ entry 25 37 Local.moveLeft ∷ entry 25 38 Local.moveLeft ∷ entry 25 39 Local.moveLeft ∷
+  entry 25 40 Local.moveLeft ∷ entry 25 41 Local.moveLeft ∷ entry 25 42 Local.moveLeft ∷ entry 25 43 Local.moveLeft ∷ entry 25 44 Local.moveLeft ∷
+  entry 25 45 Local.moveLeft ∷ entry 25 46 Local.moveLeft ∷ entry 25 47 Local.moveLeft ∷ entry 25 48 Local.moveLeft ∷ entry 25 49 Local.moveLeft ∷
+  entry 25 50 Local.moveLeft ∷ entry 25 51 Local.moveLeft ∷ entry 25 52 Local.moveLeft ∷ entry 25 53 Local.moveLeft ∷ entry 25 54 Local.moveLeft ∷
+  entry 25 55 Local.moveLeft ∷
   []
-row 26 = -- toGroup/R/0/1
-  entry 75 0 Local.stayPut ∷ entry 26 1 Local.moveRight ∷ entry 31 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 26 4 Local.moveRight ∷
-  entry 26 5 Local.moveRight ∷ entry 26 6 Local.moveRight ∷ entry 26 7 Local.moveRight ∷ entry 26 8 Local.moveRight ∷ entry 26 9 Local.moveRight ∷
-  entry 26 10 Local.moveRight ∷ entry 26 11 Local.moveRight ∷ entry 26 12 Local.moveRight ∷ entry 26 13 Local.moveRight ∷ entry 26 14 Local.moveRight ∷
-  entry 26 15 Local.moveRight ∷ entry 26 16 Local.moveRight ∷ entry 26 17 Local.moveRight ∷ entry 26 18 Local.moveRight ∷ entry 26 19 Local.moveRight ∷
-  entry 26 20 Local.moveRight ∷ entry 26 21 Local.moveRight ∷ entry 26 22 Local.moveRight ∷ entry 26 23 Local.moveRight ∷ entry 26 24 Local.moveRight ∷
-  entry 26 25 Local.moveRight ∷ entry 26 26 Local.moveRight ∷ entry 26 27 Local.moveRight ∷ entry 26 28 Local.moveRight ∷ entry 26 29 Local.moveRight ∷
-  entry 26 30 Local.moveRight ∷ entry 26 31 Local.moveRight ∷ entry 26 32 Local.moveRight ∷ entry 26 33 Local.moveRight ∷ entry 26 34 Local.moveRight ∷
-  entry 26 35 Local.moveRight ∷ entry 26 36 Local.moveRight ∷ entry 26 37 Local.moveRight ∷ entry 26 38 Local.moveRight ∷ entry 26 39 Local.moveRight ∷
-  entry 26 40 Local.moveRight ∷ entry 26 41 Local.moveRight ∷ entry 26 42 Local.moveRight ∷ entry 26 43 Local.moveRight ∷ entry 26 44 Local.moveRight ∷
-  entry 26 45 Local.moveRight ∷ entry 26 46 Local.moveRight ∷ entry 26 47 Local.moveRight ∷ entry 26 48 Local.moveRight ∷ entry 26 49 Local.moveRight ∷
+row 26 = -- back/G/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 26 2 Local.moveLeft ∷ entry 26 3 Local.moveLeft ∷ entry 26 4 Local.moveLeft ∷
+  entry 26 5 Local.moveLeft ∷ entry 26 6 Local.moveLeft ∷ entry 26 7 Local.moveLeft ∷ entry 26 8 Local.moveLeft ∷ entry 26 9 Local.moveLeft ∷
+  entry 26 10 Local.moveLeft ∷ entry 26 11 Local.moveLeft ∷ entry 26 12 Local.moveLeft ∷ entry 26 13 Local.moveLeft ∷ entry 9 16 Local.moveRight ∷
+  entry 9 17 Local.moveRight ∷ entry 26 16 Local.moveLeft ∷ entry 26 17 Local.moveLeft ∷ entry 9 16 Local.moveRight ∷ entry 9 17 Local.moveRight ∷
+  entry 26 20 Local.moveLeft ∷ entry 26 21 Local.moveLeft ∷ entry 26 22 Local.moveLeft ∷ entry 26 23 Local.moveLeft ∷ entry 26 24 Local.moveLeft ∷
+  entry 26 25 Local.moveLeft ∷ entry 26 26 Local.moveLeft ∷ entry 26 27 Local.moveLeft ∷ entry 26 28 Local.moveLeft ∷ entry 26 29 Local.moveLeft ∷
+  entry 26 30 Local.moveLeft ∷ entry 26 31 Local.moveLeft ∷ entry 26 32 Local.moveLeft ∷ entry 26 33 Local.moveLeft ∷ entry 26 34 Local.moveLeft ∷
+  entry 26 35 Local.moveLeft ∷ entry 26 36 Local.moveLeft ∷ entry 26 37 Local.moveLeft ∷ entry 26 38 Local.moveLeft ∷ entry 26 39 Local.moveLeft ∷
+  entry 26 40 Local.moveLeft ∷ entry 26 41 Local.moveLeft ∷ entry 26 42 Local.moveLeft ∷ entry 26 43 Local.moveLeft ∷ entry 26 44 Local.moveLeft ∷
+  entry 26 45 Local.moveLeft ∷ entry 26 46 Local.moveLeft ∷ entry 26 47 Local.moveLeft ∷ entry 26 48 Local.moveLeft ∷ entry 26 49 Local.moveLeft ∷
+  entry 26 50 Local.moveLeft ∷ entry 26 51 Local.moveLeft ∷ entry 26 52 Local.moveLeft ∷ entry 26 53 Local.moveLeft ∷ entry 26 54 Local.moveLeft ∷
+  entry 26 55 Local.moveLeft ∷
   []
-row 27 = -- bank/T/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 32 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 33 11 Local.moveRight ∷ entry 75 11 Local.stayPut ∷ entry 34 13 Local.moveRight ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 27 = -- resetAlt/R/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 27 7 Local.moveRight ∷ entry 32 8 Local.moveRight ∷ entry 27 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 27 20 Local.moveRight ∷ entry 27 21 Local.moveRight ∷ entry 27 22 Local.moveRight ∷ entry 27 23 Local.moveRight ∷ entry 27 24 Local.moveRight ∷
+  entry 27 25 Local.moveRight ∷ entry 27 26 Local.moveRight ∷ entry 27 27 Local.moveRight ∷ entry 27 28 Local.moveRight ∷ entry 27 29 Local.moveRight ∷
+  entry 27 30 Local.moveRight ∷ entry 27 31 Local.moveRight ∷ entry 27 32 Local.moveRight ∷ entry 27 33 Local.moveRight ∷ entry 27 34 Local.moveRight ∷
+  entry 27 35 Local.moveRight ∷ entry 27 36 Local.moveRight ∷ entry 27 37 Local.moveRight ∷ entry 27 38 Local.moveRight ∷ entry 27 39 Local.moveRight ∷
+  entry 27 40 Local.moveRight ∷ entry 27 41 Local.moveRight ∷ entry 27 42 Local.moveRight ∷ entry 27 43 Local.moveRight ∷ entry 27 44 Local.moveRight ∷
+  entry 27 45 Local.moveRight ∷ entry 27 46 Local.moveRight ∷ entry 27 47 Local.moveRight ∷ entry 27 48 Local.moveRight ∷ entry 27 49 Local.moveRight ∷
+  entry 27 50 Local.moveRight ∷ entry 27 51 Local.moveRight ∷ entry 27 52 Local.moveRight ∷ entry 27 53 Local.moveRight ∷ entry 27 54 Local.moveRight ∷
+  entry 27 55 Local.moveRight ∷
   []
-row 28 = -- guardFailToI
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 35 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 28 10 Local.moveRight ∷ entry 28 11 Local.moveRight ∷ entry 28 12 Local.moveRight ∷ entry 28 13 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 28 = -- toGroup/R/0/0
+  entry 79 0 Local.stayPut ∷ entry 28 1 Local.moveRight ∷ entry 33 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 28 4 Local.moveRight ∷
+  entry 28 5 Local.moveRight ∷ entry 28 6 Local.moveRight ∷ entry 28 7 Local.moveRight ∷ entry 28 8 Local.moveRight ∷ entry 28 9 Local.moveRight ∷
+  entry 28 10 Local.moveRight ∷ entry 28 11 Local.moveRight ∷ entry 28 12 Local.moveRight ∷ entry 28 13 Local.moveRight ∷ entry 28 14 Local.moveRight ∷
+  entry 28 15 Local.moveRight ∷ entry 28 16 Local.moveRight ∷ entry 28 17 Local.moveRight ∷ entry 28 18 Local.moveRight ∷ entry 28 19 Local.moveRight ∷
+  entry 28 20 Local.moveRight ∷ entry 28 21 Local.moveRight ∷ entry 28 22 Local.moveRight ∷ entry 28 23 Local.moveRight ∷ entry 28 24 Local.moveRight ∷
+  entry 28 25 Local.moveRight ∷ entry 28 26 Local.moveRight ∷ entry 28 27 Local.moveRight ∷ entry 28 28 Local.moveRight ∷ entry 28 29 Local.moveRight ∷
+  entry 28 30 Local.moveRight ∷ entry 28 31 Local.moveRight ∷ entry 28 32 Local.moveRight ∷ entry 28 33 Local.moveRight ∷ entry 28 34 Local.moveRight ∷
+  entry 28 35 Local.moveRight ∷ entry 28 36 Local.moveRight ∷ entry 28 37 Local.moveRight ∷ entry 28 38 Local.moveRight ∷ entry 28 39 Local.moveRight ∷
+  entry 28 40 Local.moveRight ∷ entry 28 41 Local.moveRight ∷ entry 28 42 Local.moveRight ∷ entry 28 43 Local.moveRight ∷ entry 28 44 Local.moveRight ∷
+  entry 28 45 Local.moveRight ∷ entry 28 46 Local.moveRight ∷ entry 28 47 Local.moveRight ∷ entry 28 48 Local.moveRight ∷ entry 28 49 Local.moveRight ∷
+  entry 28 50 Local.moveRight ∷ entry 28 51 Local.moveRight ∷ entry 28 52 Local.moveRight ∷ entry 28 53 Local.moveRight ∷ entry 28 54 Local.moveRight ∷
+  entry 28 55 Local.moveRight ∷
   []
-row 29 = -- resetData/R/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 36 3 Local.moveLeft ∷ entry 36 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 36 7 Local.moveLeft ∷ entry 75 8 Local.stayPut ∷ entry 36 9 Local.moveLeft ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 29 14 Local.moveRight ∷ entry 75 16 Local.stayPut ∷ entry 29 16 Local.moveRight ∷ entry 75 18 Local.stayPut ∷ entry 29 18 Local.moveRight ∷
-  entry 75 20 Local.stayPut ∷ entry 29 20 Local.moveRight ∷ entry 75 22 Local.stayPut ∷ entry 29 22 Local.moveRight ∷ entry 75 24 Local.stayPut ∷
-  entry 29 24 Local.moveRight ∷ entry 75 26 Local.stayPut ∷ entry 29 26 Local.moveRight ∷ entry 75 28 Local.stayPut ∷ entry 29 28 Local.moveRight ∷
-  entry 75 30 Local.stayPut ∷ entry 29 30 Local.moveRight ∷ entry 75 32 Local.stayPut ∷ entry 29 32 Local.moveRight ∷ entry 75 34 Local.stayPut ∷
-  entry 29 34 Local.moveRight ∷ entry 75 36 Local.stayPut ∷ entry 29 36 Local.moveRight ∷ entry 75 38 Local.stayPut ∷ entry 29 38 Local.moveRight ∷
-  entry 75 40 Local.stayPut ∷ entry 29 40 Local.moveRight ∷ entry 75 42 Local.stayPut ∷ entry 29 42 Local.moveRight ∷ entry 75 44 Local.stayPut ∷
-  entry 29 44 Local.moveRight ∷ entry 75 46 Local.stayPut ∷ entry 29 46 Local.moveRight ∷ entry 75 48 Local.stayPut ∷ entry 29 48 Local.moveRight ∷
+row 29 = -- toGroup/R/0/1
+  entry 79 0 Local.stayPut ∷ entry 29 1 Local.moveRight ∷ entry 34 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 29 4 Local.moveRight ∷
+  entry 29 5 Local.moveRight ∷ entry 29 6 Local.moveRight ∷ entry 29 7 Local.moveRight ∷ entry 29 8 Local.moveRight ∷ entry 29 9 Local.moveRight ∷
+  entry 29 10 Local.moveRight ∷ entry 29 11 Local.moveRight ∷ entry 29 12 Local.moveRight ∷ entry 29 13 Local.moveRight ∷ entry 29 14 Local.moveRight ∷
+  entry 29 15 Local.moveRight ∷ entry 29 16 Local.moveRight ∷ entry 29 17 Local.moveRight ∷ entry 29 18 Local.moveRight ∷ entry 29 19 Local.moveRight ∷
+  entry 29 20 Local.moveRight ∷ entry 29 21 Local.moveRight ∷ entry 29 22 Local.moveRight ∷ entry 29 23 Local.moveRight ∷ entry 29 24 Local.moveRight ∷
+  entry 29 25 Local.moveRight ∷ entry 29 26 Local.moveRight ∷ entry 29 27 Local.moveRight ∷ entry 29 28 Local.moveRight ∷ entry 29 29 Local.moveRight ∷
+  entry 29 30 Local.moveRight ∷ entry 29 31 Local.moveRight ∷ entry 29 32 Local.moveRight ∷ entry 29 33 Local.moveRight ∷ entry 29 34 Local.moveRight ∷
+  entry 29 35 Local.moveRight ∷ entry 29 36 Local.moveRight ∷ entry 29 37 Local.moveRight ∷ entry 29 38 Local.moveRight ∷ entry 29 39 Local.moveRight ∷
+  entry 29 40 Local.moveRight ∷ entry 29 41 Local.moveRight ∷ entry 29 42 Local.moveRight ∷ entry 29 43 Local.moveRight ∷ entry 29 44 Local.moveRight ∷
+  entry 29 45 Local.moveRight ∷ entry 29 46 Local.moveRight ∷ entry 29 47 Local.moveRight ∷ entry 29 48 Local.moveRight ∷ entry 29 49 Local.moveRight ∷
+  entry 29 50 Local.moveRight ∷ entry 29 51 Local.moveRight ∷ entry 29 52 Local.moveRight ∷ entry 29 53 Local.moveRight ∷ entry 29 54 Local.moveRight ∷
+  entry 29 55 Local.moveRight ∷
   []
-row 30 = -- toAlt/R/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 30 7 Local.moveRight ∷ entry 37 8 Local.moveRight ∷ entry 30 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 30 14 Local.moveRight ∷
-  entry 30 15 Local.moveRight ∷ entry 30 16 Local.moveRight ∷ entry 30 17 Local.moveRight ∷ entry 30 18 Local.moveRight ∷ entry 30 19 Local.moveRight ∷
-  entry 30 20 Local.moveRight ∷ entry 30 21 Local.moveRight ∷ entry 30 22 Local.moveRight ∷ entry 30 23 Local.moveRight ∷ entry 30 24 Local.moveRight ∷
-  entry 30 25 Local.moveRight ∷ entry 30 26 Local.moveRight ∷ entry 30 27 Local.moveRight ∷ entry 30 28 Local.moveRight ∷ entry 30 29 Local.moveRight ∷
-  entry 30 30 Local.moveRight ∷ entry 30 31 Local.moveRight ∷ entry 30 32 Local.moveRight ∷ entry 30 33 Local.moveRight ∷ entry 30 34 Local.moveRight ∷
-  entry 30 35 Local.moveRight ∷ entry 30 36 Local.moveRight ∷ entry 30 37 Local.moveRight ∷ entry 30 38 Local.moveRight ∷ entry 30 39 Local.moveRight ∷
-  entry 30 40 Local.moveRight ∷ entry 30 41 Local.moveRight ∷ entry 30 42 Local.moveRight ∷ entry 30 43 Local.moveRight ∷ entry 30 44 Local.moveRight ∷
-  entry 30 45 Local.moveRight ∷ entry 30 46 Local.moveRight ∷ entry 30 47 Local.moveRight ∷ entry 30 48 Local.moveRight ∷ entry 30 49 Local.moveRight ∷
+row 30 = -- bank/T/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 35 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 30 10 Local.moveRight ∷ entry 30 11 Local.moveRight ∷ entry 36 14 Local.moveRight ∷ entry 36 15 Local.moveRight ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 37 18 Local.moveRight ∷ entry 37 19 Local.moveRight ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 31 = -- toAlt/R/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 31 7 Local.moveRight ∷ entry 38 8 Local.moveRight ∷ entry 31 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 31 14 Local.moveRight ∷
+row 31 = -- guardFailToI
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 38 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 31 12 Local.moveRight ∷ entry 31 13 Local.moveRight ∷ entry 31 14 Local.moveRight ∷
   entry 31 15 Local.moveRight ∷ entry 31 16 Local.moveRight ∷ entry 31 17 Local.moveRight ∷ entry 31 18 Local.moveRight ∷ entry 31 19 Local.moveRight ∷
-  entry 31 20 Local.moveRight ∷ entry 31 21 Local.moveRight ∷ entry 31 22 Local.moveRight ∷ entry 31 23 Local.moveRight ∷ entry 31 24 Local.moveRight ∷
-  entry 31 25 Local.moveRight ∷ entry 31 26 Local.moveRight ∷ entry 31 27 Local.moveRight ∷ entry 31 28 Local.moveRight ∷ entry 31 29 Local.moveRight ∷
-  entry 31 30 Local.moveRight ∷ entry 31 31 Local.moveRight ∷ entry 31 32 Local.moveRight ∷ entry 31 33 Local.moveRight ∷ entry 31 34 Local.moveRight ∷
-  entry 31 35 Local.moveRight ∷ entry 31 36 Local.moveRight ∷ entry 31 37 Local.moveRight ∷ entry 31 38 Local.moveRight ∷ entry 31 39 Local.moveRight ∷
-  entry 31 40 Local.moveRight ∷ entry 31 41 Local.moveRight ∷ entry 31 42 Local.moveRight ∷ entry 31 43 Local.moveRight ∷ entry 31 44 Local.moveRight ∷
-  entry 31 45 Local.moveRight ∷ entry 31 46 Local.moveRight ∷ entry 31 47 Local.moveRight ∷ entry 31 48 Local.moveRight ∷ entry 31 49 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 32 = -- resetAlt/T/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 32 7 Local.moveRight ∷ entry 39 8 Local.moveRight ∷ entry 32 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 32 14 Local.moveRight ∷
-  entry 32 15 Local.moveRight ∷ entry 32 16 Local.moveRight ∷ entry 32 17 Local.moveRight ∷ entry 32 18 Local.moveRight ∷ entry 32 19 Local.moveRight ∷
-  entry 32 20 Local.moveRight ∷ entry 32 21 Local.moveRight ∷ entry 32 22 Local.moveRight ∷ entry 32 23 Local.moveRight ∷ entry 32 24 Local.moveRight ∷
-  entry 32 25 Local.moveRight ∷ entry 32 26 Local.moveRight ∷ entry 32 27 Local.moveRight ∷ entry 32 28 Local.moveRight ∷ entry 32 29 Local.moveRight ∷
-  entry 32 30 Local.moveRight ∷ entry 32 31 Local.moveRight ∷ entry 32 32 Local.moveRight ∷ entry 32 33 Local.moveRight ∷ entry 32 34 Local.moveRight ∷
-  entry 32 35 Local.moveRight ∷ entry 32 36 Local.moveRight ∷ entry 32 37 Local.moveRight ∷ entry 32 38 Local.moveRight ∷ entry 32 39 Local.moveRight ∷
-  entry 32 40 Local.moveRight ∷ entry 32 41 Local.moveRight ∷ entry 32 42 Local.moveRight ∷ entry 32 43 Local.moveRight ∷ entry 32 44 Local.moveRight ∷
-  entry 32 45 Local.moveRight ∷ entry 32 46 Local.moveRight ∷ entry 32 47 Local.moveRight ∷ entry 32 48 Local.moveRight ∷ entry 32 49 Local.moveRight ∷
+row 32 = -- resetData/R/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 39 3 Local.moveLeft ∷ entry 39 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 39 7 Local.moveLeft ∷ entry 79 8 Local.stayPut ∷ entry 39 9 Local.moveLeft ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 32 20 Local.moveRight ∷ entry 79 22 Local.stayPut ∷ entry 32 22 Local.moveRight ∷ entry 79 24 Local.stayPut ∷
+  entry 32 24 Local.moveRight ∷ entry 79 26 Local.stayPut ∷ entry 32 26 Local.moveRight ∷ entry 79 28 Local.stayPut ∷ entry 32 28 Local.moveRight ∷
+  entry 79 30 Local.stayPut ∷ entry 32 30 Local.moveRight ∷ entry 79 32 Local.stayPut ∷ entry 32 32 Local.moveRight ∷ entry 79 34 Local.stayPut ∷
+  entry 32 34 Local.moveRight ∷ entry 79 36 Local.stayPut ∷ entry 32 36 Local.moveRight ∷ entry 79 38 Local.stayPut ∷ entry 32 38 Local.moveRight ∷
+  entry 79 40 Local.stayPut ∷ entry 32 40 Local.moveRight ∷ entry 79 42 Local.stayPut ∷ entry 32 42 Local.moveRight ∷ entry 79 44 Local.stayPut ∷
+  entry 32 44 Local.moveRight ∷ entry 79 46 Local.stayPut ∷ entry 32 46 Local.moveRight ∷ entry 79 48 Local.stayPut ∷ entry 32 48 Local.moveRight ∷
+  entry 79 50 Local.stayPut ∷ entry 32 50 Local.moveRight ∷ entry 79 52 Local.stayPut ∷ entry 32 52 Local.moveRight ∷ entry 79 54 Local.stayPut ∷
+  entry 32 54 Local.moveRight ∷
   []
-row 33 = -- toGroup/T/0/0
-  entry 75 0 Local.stayPut ∷ entry 33 1 Local.moveRight ∷ entry 40 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 33 4 Local.moveRight ∷
-  entry 33 5 Local.moveRight ∷ entry 33 6 Local.moveRight ∷ entry 33 7 Local.moveRight ∷ entry 33 8 Local.moveRight ∷ entry 33 9 Local.moveRight ∷
-  entry 33 10 Local.moveRight ∷ entry 33 11 Local.moveRight ∷ entry 33 12 Local.moveRight ∷ entry 33 13 Local.moveRight ∷ entry 33 14 Local.moveRight ∷
-  entry 33 15 Local.moveRight ∷ entry 33 16 Local.moveRight ∷ entry 33 17 Local.moveRight ∷ entry 33 18 Local.moveRight ∷ entry 33 19 Local.moveRight ∷
+row 33 = -- toAlt/R/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 33 7 Local.moveRight ∷ entry 40 8 Local.moveRight ∷ entry 33 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 33 20 Local.moveRight ∷ entry 33 21 Local.moveRight ∷ entry 33 22 Local.moveRight ∷ entry 33 23 Local.moveRight ∷ entry 33 24 Local.moveRight ∷
   entry 33 25 Local.moveRight ∷ entry 33 26 Local.moveRight ∷ entry 33 27 Local.moveRight ∷ entry 33 28 Local.moveRight ∷ entry 33 29 Local.moveRight ∷
   entry 33 30 Local.moveRight ∷ entry 33 31 Local.moveRight ∷ entry 33 32 Local.moveRight ∷ entry 33 33 Local.moveRight ∷ entry 33 34 Local.moveRight ∷
   entry 33 35 Local.moveRight ∷ entry 33 36 Local.moveRight ∷ entry 33 37 Local.moveRight ∷ entry 33 38 Local.moveRight ∷ entry 33 39 Local.moveRight ∷
   entry 33 40 Local.moveRight ∷ entry 33 41 Local.moveRight ∷ entry 33 42 Local.moveRight ∷ entry 33 43 Local.moveRight ∷ entry 33 44 Local.moveRight ∷
   entry 33 45 Local.moveRight ∷ entry 33 46 Local.moveRight ∷ entry 33 47 Local.moveRight ∷ entry 33 48 Local.moveRight ∷ entry 33 49 Local.moveRight ∷
+  entry 33 50 Local.moveRight ∷ entry 33 51 Local.moveRight ∷ entry 33 52 Local.moveRight ∷ entry 33 53 Local.moveRight ∷ entry 33 54 Local.moveRight ∷
+  entry 33 55 Local.moveRight ∷
   []
-row 34 = -- toGroup/T/0/1
-  entry 75 0 Local.stayPut ∷ entry 34 1 Local.moveRight ∷ entry 41 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 34 4 Local.moveRight ∷
-  entry 34 5 Local.moveRight ∷ entry 34 6 Local.moveRight ∷ entry 34 7 Local.moveRight ∷ entry 34 8 Local.moveRight ∷ entry 34 9 Local.moveRight ∷
-  entry 34 10 Local.moveRight ∷ entry 34 11 Local.moveRight ∷ entry 34 12 Local.moveRight ∷ entry 34 13 Local.moveRight ∷ entry 34 14 Local.moveRight ∷
-  entry 34 15 Local.moveRight ∷ entry 34 16 Local.moveRight ∷ entry 34 17 Local.moveRight ∷ entry 34 18 Local.moveRight ∷ entry 34 19 Local.moveRight ∷
+row 34 = -- toAlt/R/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 34 7 Local.moveRight ∷ entry 41 8 Local.moveRight ∷ entry 34 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 34 20 Local.moveRight ∷ entry 34 21 Local.moveRight ∷ entry 34 22 Local.moveRight ∷ entry 34 23 Local.moveRight ∷ entry 34 24 Local.moveRight ∷
   entry 34 25 Local.moveRight ∷ entry 34 26 Local.moveRight ∷ entry 34 27 Local.moveRight ∷ entry 34 28 Local.moveRight ∷ entry 34 29 Local.moveRight ∷
   entry 34 30 Local.moveRight ∷ entry 34 31 Local.moveRight ∷ entry 34 32 Local.moveRight ∷ entry 34 33 Local.moveRight ∷ entry 34 34 Local.moveRight ∷
   entry 34 35 Local.moveRight ∷ entry 34 36 Local.moveRight ∷ entry 34 37 Local.moveRight ∷ entry 34 38 Local.moveRight ∷ entry 34 39 Local.moveRight ∷
   entry 34 40 Local.moveRight ∷ entry 34 41 Local.moveRight ∷ entry 34 42 Local.moveRight ∷ entry 34 43 Local.moveRight ∷ entry 34 44 Local.moveRight ∷
   entry 34 45 Local.moveRight ∷ entry 34 46 Local.moveRight ∷ entry 34 47 Local.moveRight ∷ entry 34 48 Local.moveRight ∷ entry 34 49 Local.moveRight ∷
+  entry 34 50 Local.moveRight ∷ entry 34 51 Local.moveRight ∷ entry 34 52 Local.moveRight ∷ entry 34 53 Local.moveRight ∷ entry 34 54 Local.moveRight ∷
+  entry 34 55 Local.moveRight ∷
   []
-row 35 = -- guardFailAlt
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 35 7 Local.moveRight ∷ entry 42 8 Local.moveRight ∷ entry 35 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 35 14 Local.moveRight ∷
-  entry 35 15 Local.moveRight ∷ entry 35 16 Local.moveRight ∷ entry 35 17 Local.moveRight ∷ entry 35 18 Local.moveRight ∷ entry 35 19 Local.moveRight ∷
+row 35 = -- resetAlt/T/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 35 7 Local.moveRight ∷ entry 42 8 Local.moveRight ∷ entry 35 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 35 20 Local.moveRight ∷ entry 35 21 Local.moveRight ∷ entry 35 22 Local.moveRight ∷ entry 35 23 Local.moveRight ∷ entry 35 24 Local.moveRight ∷
   entry 35 25 Local.moveRight ∷ entry 35 26 Local.moveRight ∷ entry 35 27 Local.moveRight ∷ entry 35 28 Local.moveRight ∷ entry 35 29 Local.moveRight ∷
   entry 35 30 Local.moveRight ∷ entry 35 31 Local.moveRight ∷ entry 35 32 Local.moveRight ∷ entry 35 33 Local.moveRight ∷ entry 35 34 Local.moveRight ∷
   entry 35 35 Local.moveRight ∷ entry 35 36 Local.moveRight ∷ entry 35 37 Local.moveRight ∷ entry 35 38 Local.moveRight ∷ entry 35 39 Local.moveRight ∷
   entry 35 40 Local.moveRight ∷ entry 35 41 Local.moveRight ∷ entry 35 42 Local.moveRight ∷ entry 35 43 Local.moveRight ∷ entry 35 44 Local.moveRight ∷
   entry 35 45 Local.moveRight ∷ entry 35 46 Local.moveRight ∷ entry 35 47 Local.moveRight ∷ entry 35 48 Local.moveRight ∷ entry 35 49 Local.moveRight ∷
+  entry 35 50 Local.moveRight ∷ entry 35 51 Local.moveRight ∷ entry 35 52 Local.moveRight ∷ entry 35 53 Local.moveRight ∷ entry 35 54 Local.moveRight ∷
+  entry 35 55 Local.moveRight ∷
   []
-row 36 = -- endAlt/R/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 2 9 Local.moveRight ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 36 14 Local.moveLeft ∷
-  entry 36 15 Local.moveLeft ∷ entry 36 16 Local.moveLeft ∷ entry 36 17 Local.moveLeft ∷ entry 36 18 Local.moveLeft ∷ entry 36 19 Local.moveLeft ∷
-  entry 36 20 Local.moveLeft ∷ entry 36 21 Local.moveLeft ∷ entry 36 22 Local.moveLeft ∷ entry 36 23 Local.moveLeft ∷ entry 36 24 Local.moveLeft ∷
-  entry 36 25 Local.moveLeft ∷ entry 36 26 Local.moveLeft ∷ entry 36 27 Local.moveLeft ∷ entry 36 28 Local.moveLeft ∷ entry 36 29 Local.moveLeft ∷
-  entry 36 30 Local.moveLeft ∷ entry 36 31 Local.moveLeft ∷ entry 36 32 Local.moveLeft ∷ entry 36 33 Local.moveLeft ∷ entry 36 34 Local.moveLeft ∷
-  entry 36 35 Local.moveLeft ∷ entry 36 36 Local.moveLeft ∷ entry 36 37 Local.moveLeft ∷ entry 36 38 Local.moveLeft ∷ entry 36 39 Local.moveLeft ∷
-  entry 36 40 Local.moveLeft ∷ entry 36 41 Local.moveLeft ∷ entry 36 42 Local.moveLeft ∷ entry 36 43 Local.moveLeft ∷ entry 36 44 Local.moveLeft ∷
-  entry 36 45 Local.moveLeft ∷ entry 36 46 Local.moveLeft ∷ entry 36 47 Local.moveLeft ∷ entry 36 48 Local.moveLeft ∷ entry 36 49 Local.moveLeft ∷
+row 36 = -- toGroup/T/0/0
+  entry 79 0 Local.stayPut ∷ entry 36 1 Local.moveRight ∷ entry 43 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 36 4 Local.moveRight ∷
+  entry 36 5 Local.moveRight ∷ entry 36 6 Local.moveRight ∷ entry 36 7 Local.moveRight ∷ entry 36 8 Local.moveRight ∷ entry 36 9 Local.moveRight ∷
+  entry 36 10 Local.moveRight ∷ entry 36 11 Local.moveRight ∷ entry 36 12 Local.moveRight ∷ entry 36 13 Local.moveRight ∷ entry 36 14 Local.moveRight ∷
+  entry 36 15 Local.moveRight ∷ entry 36 16 Local.moveRight ∷ entry 36 17 Local.moveRight ∷ entry 36 18 Local.moveRight ∷ entry 36 19 Local.moveRight ∷
+  entry 36 20 Local.moveRight ∷ entry 36 21 Local.moveRight ∷ entry 36 22 Local.moveRight ∷ entry 36 23 Local.moveRight ∷ entry 36 24 Local.moveRight ∷
+  entry 36 25 Local.moveRight ∷ entry 36 26 Local.moveRight ∷ entry 36 27 Local.moveRight ∷ entry 36 28 Local.moveRight ∷ entry 36 29 Local.moveRight ∷
+  entry 36 30 Local.moveRight ∷ entry 36 31 Local.moveRight ∷ entry 36 32 Local.moveRight ∷ entry 36 33 Local.moveRight ∷ entry 36 34 Local.moveRight ∷
+  entry 36 35 Local.moveRight ∷ entry 36 36 Local.moveRight ∷ entry 36 37 Local.moveRight ∷ entry 36 38 Local.moveRight ∷ entry 36 39 Local.moveRight ∷
+  entry 36 40 Local.moveRight ∷ entry 36 41 Local.moveRight ∷ entry 36 42 Local.moveRight ∷ entry 36 43 Local.moveRight ∷ entry 36 44 Local.moveRight ∷
+  entry 36 45 Local.moveRight ∷ entry 36 46 Local.moveRight ∷ entry 36 47 Local.moveRight ∷ entry 36 48 Local.moveRight ∷ entry 36 49 Local.moveRight ∷
+  entry 36 50 Local.moveRight ∷ entry 36 51 Local.moveRight ∷ entry 36 52 Local.moveRight ∷ entry 36 53 Local.moveRight ∷ entry 36 54 Local.moveRight ∷
+  entry 36 55 Local.moveRight ∷
   []
-row 37 = -- data/R/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 43 15 Local.moveLeft ∷
-  entry 37 15 Local.moveRight ∷ entry 44 15 Local.moveLeft ∷ entry 37 17 Local.moveRight ∷ entry 43 19 Local.moveLeft ∷ entry 37 19 Local.moveRight ∷
-  entry 44 19 Local.moveLeft ∷ entry 37 21 Local.moveRight ∷ entry 43 23 Local.moveLeft ∷ entry 37 23 Local.moveRight ∷ entry 44 23 Local.moveLeft ∷
-  entry 37 25 Local.moveRight ∷ entry 43 27 Local.moveLeft ∷ entry 37 27 Local.moveRight ∷ entry 44 27 Local.moveLeft ∷ entry 37 29 Local.moveRight ∷
-  entry 43 31 Local.moveLeft ∷ entry 37 31 Local.moveRight ∷ entry 44 31 Local.moveLeft ∷ entry 37 33 Local.moveRight ∷ entry 43 35 Local.moveLeft ∷
-  entry 37 35 Local.moveRight ∷ entry 44 35 Local.moveLeft ∷ entry 37 37 Local.moveRight ∷ entry 43 39 Local.moveLeft ∷ entry 37 39 Local.moveRight ∷
-  entry 44 39 Local.moveLeft ∷ entry 37 41 Local.moveRight ∷ entry 43 43 Local.moveLeft ∷ entry 37 43 Local.moveRight ∷ entry 44 43 Local.moveLeft ∷
-  entry 37 45 Local.moveRight ∷ entry 43 47 Local.moveLeft ∷ entry 37 47 Local.moveRight ∷ entry 44 47 Local.moveLeft ∷ entry 37 49 Local.moveRight ∷
+row 37 = -- toGroup/T/0/1
+  entry 79 0 Local.stayPut ∷ entry 37 1 Local.moveRight ∷ entry 44 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 37 4 Local.moveRight ∷
+  entry 37 5 Local.moveRight ∷ entry 37 6 Local.moveRight ∷ entry 37 7 Local.moveRight ∷ entry 37 8 Local.moveRight ∷ entry 37 9 Local.moveRight ∷
+  entry 37 10 Local.moveRight ∷ entry 37 11 Local.moveRight ∷ entry 37 12 Local.moveRight ∷ entry 37 13 Local.moveRight ∷ entry 37 14 Local.moveRight ∷
+  entry 37 15 Local.moveRight ∷ entry 37 16 Local.moveRight ∷ entry 37 17 Local.moveRight ∷ entry 37 18 Local.moveRight ∷ entry 37 19 Local.moveRight ∷
+  entry 37 20 Local.moveRight ∷ entry 37 21 Local.moveRight ∷ entry 37 22 Local.moveRight ∷ entry 37 23 Local.moveRight ∷ entry 37 24 Local.moveRight ∷
+  entry 37 25 Local.moveRight ∷ entry 37 26 Local.moveRight ∷ entry 37 27 Local.moveRight ∷ entry 37 28 Local.moveRight ∷ entry 37 29 Local.moveRight ∷
+  entry 37 30 Local.moveRight ∷ entry 37 31 Local.moveRight ∷ entry 37 32 Local.moveRight ∷ entry 37 33 Local.moveRight ∷ entry 37 34 Local.moveRight ∷
+  entry 37 35 Local.moveRight ∷ entry 37 36 Local.moveRight ∷ entry 37 37 Local.moveRight ∷ entry 37 38 Local.moveRight ∷ entry 37 39 Local.moveRight ∷
+  entry 37 40 Local.moveRight ∷ entry 37 41 Local.moveRight ∷ entry 37 42 Local.moveRight ∷ entry 37 43 Local.moveRight ∷ entry 37 44 Local.moveRight ∷
+  entry 37 45 Local.moveRight ∷ entry 37 46 Local.moveRight ∷ entry 37 47 Local.moveRight ∷ entry 37 48 Local.moveRight ∷ entry 37 49 Local.moveRight ∷
+  entry 37 50 Local.moveRight ∷ entry 37 51 Local.moveRight ∷ entry 37 52 Local.moveRight ∷ entry 37 53 Local.moveRight ∷ entry 37 54 Local.moveRight ∷
+  entry 37 55 Local.moveRight ∷
   []
-row 38 = -- data/R/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 43 15 Local.moveLeft ∷
-  entry 38 15 Local.moveRight ∷ entry 44 15 Local.moveLeft ∷ entry 38 17 Local.moveRight ∷ entry 43 19 Local.moveLeft ∷ entry 38 19 Local.moveRight ∷
-  entry 44 19 Local.moveLeft ∷ entry 38 21 Local.moveRight ∷ entry 43 23 Local.moveLeft ∷ entry 38 23 Local.moveRight ∷ entry 44 23 Local.moveLeft ∷
-  entry 38 25 Local.moveRight ∷ entry 43 27 Local.moveLeft ∷ entry 38 27 Local.moveRight ∷ entry 44 27 Local.moveLeft ∷ entry 38 29 Local.moveRight ∷
-  entry 43 31 Local.moveLeft ∷ entry 38 31 Local.moveRight ∷ entry 44 31 Local.moveLeft ∷ entry 38 33 Local.moveRight ∷ entry 43 35 Local.moveLeft ∷
-  entry 38 35 Local.moveRight ∷ entry 44 35 Local.moveLeft ∷ entry 38 37 Local.moveRight ∷ entry 43 39 Local.moveLeft ∷ entry 38 39 Local.moveRight ∷
-  entry 44 39 Local.moveLeft ∷ entry 38 41 Local.moveRight ∷ entry 43 43 Local.moveLeft ∷ entry 38 43 Local.moveRight ∷ entry 44 43 Local.moveLeft ∷
-  entry 38 45 Local.moveRight ∷ entry 43 47 Local.moveLeft ∷ entry 38 47 Local.moveRight ∷ entry 44 47 Local.moveLeft ∷ entry 38 49 Local.moveRight ∷
+row 38 = -- guardFailAlt
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 38 7 Local.moveRight ∷ entry 45 8 Local.moveRight ∷ entry 38 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 38 20 Local.moveRight ∷ entry 38 21 Local.moveRight ∷ entry 38 22 Local.moveRight ∷ entry 38 23 Local.moveRight ∷ entry 38 24 Local.moveRight ∷
+  entry 38 25 Local.moveRight ∷ entry 38 26 Local.moveRight ∷ entry 38 27 Local.moveRight ∷ entry 38 28 Local.moveRight ∷ entry 38 29 Local.moveRight ∷
+  entry 38 30 Local.moveRight ∷ entry 38 31 Local.moveRight ∷ entry 38 32 Local.moveRight ∷ entry 38 33 Local.moveRight ∷ entry 38 34 Local.moveRight ∷
+  entry 38 35 Local.moveRight ∷ entry 38 36 Local.moveRight ∷ entry 38 37 Local.moveRight ∷ entry 38 38 Local.moveRight ∷ entry 38 39 Local.moveRight ∷
+  entry 38 40 Local.moveRight ∷ entry 38 41 Local.moveRight ∷ entry 38 42 Local.moveRight ∷ entry 38 43 Local.moveRight ∷ entry 38 44 Local.moveRight ∷
+  entry 38 45 Local.moveRight ∷ entry 38 46 Local.moveRight ∷ entry 38 47 Local.moveRight ∷ entry 38 48 Local.moveRight ∷ entry 38 49 Local.moveRight ∷
+  entry 38 50 Local.moveRight ∷ entry 38 51 Local.moveRight ∷ entry 38 52 Local.moveRight ∷ entry 38 53 Local.moveRight ∷ entry 38 54 Local.moveRight ∷
+  entry 38 55 Local.moveRight ∷
   []
-row 39 = -- resetData/T/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 45 3 Local.moveLeft ∷ entry 45 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 45 7 Local.moveLeft ∷ entry 75 8 Local.stayPut ∷ entry 45 9 Local.moveLeft ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 39 14 Local.moveRight ∷ entry 75 16 Local.stayPut ∷ entry 39 16 Local.moveRight ∷ entry 75 18 Local.stayPut ∷ entry 39 18 Local.moveRight ∷
-  entry 75 20 Local.stayPut ∷ entry 39 20 Local.moveRight ∷ entry 75 22 Local.stayPut ∷ entry 39 22 Local.moveRight ∷ entry 75 24 Local.stayPut ∷
-  entry 39 24 Local.moveRight ∷ entry 75 26 Local.stayPut ∷ entry 39 26 Local.moveRight ∷ entry 75 28 Local.stayPut ∷ entry 39 28 Local.moveRight ∷
-  entry 75 30 Local.stayPut ∷ entry 39 30 Local.moveRight ∷ entry 75 32 Local.stayPut ∷ entry 39 32 Local.moveRight ∷ entry 75 34 Local.stayPut ∷
-  entry 39 34 Local.moveRight ∷ entry 75 36 Local.stayPut ∷ entry 39 36 Local.moveRight ∷ entry 75 38 Local.stayPut ∷ entry 39 38 Local.moveRight ∷
-  entry 75 40 Local.stayPut ∷ entry 39 40 Local.moveRight ∷ entry 75 42 Local.stayPut ∷ entry 39 42 Local.moveRight ∷ entry 75 44 Local.stayPut ∷
-  entry 39 44 Local.moveRight ∷ entry 75 46 Local.stayPut ∷ entry 39 46 Local.moveRight ∷ entry 75 48 Local.stayPut ∷ entry 39 48 Local.moveRight ∷
+row 39 = -- endAlt/R/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 2 9 Local.moveRight ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 39 20 Local.moveLeft ∷ entry 39 21 Local.moveLeft ∷ entry 39 22 Local.moveLeft ∷ entry 39 23 Local.moveLeft ∷ entry 39 24 Local.moveLeft ∷
+  entry 39 25 Local.moveLeft ∷ entry 39 26 Local.moveLeft ∷ entry 39 27 Local.moveLeft ∷ entry 39 28 Local.moveLeft ∷ entry 39 29 Local.moveLeft ∷
+  entry 39 30 Local.moveLeft ∷ entry 39 31 Local.moveLeft ∷ entry 39 32 Local.moveLeft ∷ entry 39 33 Local.moveLeft ∷ entry 39 34 Local.moveLeft ∷
+  entry 39 35 Local.moveLeft ∷ entry 39 36 Local.moveLeft ∷ entry 39 37 Local.moveLeft ∷ entry 39 38 Local.moveLeft ∷ entry 39 39 Local.moveLeft ∷
+  entry 39 40 Local.moveLeft ∷ entry 39 41 Local.moveLeft ∷ entry 39 42 Local.moveLeft ∷ entry 39 43 Local.moveLeft ∷ entry 39 44 Local.moveLeft ∷
+  entry 39 45 Local.moveLeft ∷ entry 39 46 Local.moveLeft ∷ entry 39 47 Local.moveLeft ∷ entry 39 48 Local.moveLeft ∷ entry 39 49 Local.moveLeft ∷
+  entry 39 50 Local.moveLeft ∷ entry 39 51 Local.moveLeft ∷ entry 39 52 Local.moveLeft ∷ entry 39 53 Local.moveLeft ∷ entry 39 54 Local.moveLeft ∷
+  entry 39 55 Local.moveLeft ∷
   []
-row 40 = -- toAlt/T/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 40 7 Local.moveRight ∷ entry 46 8 Local.moveRight ∷ entry 40 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 40 14 Local.moveRight ∷
-  entry 40 15 Local.moveRight ∷ entry 40 16 Local.moveRight ∷ entry 40 17 Local.moveRight ∷ entry 40 18 Local.moveRight ∷ entry 40 19 Local.moveRight ∷
-  entry 40 20 Local.moveRight ∷ entry 40 21 Local.moveRight ∷ entry 40 22 Local.moveRight ∷ entry 40 23 Local.moveRight ∷ entry 40 24 Local.moveRight ∷
-  entry 40 25 Local.moveRight ∷ entry 40 26 Local.moveRight ∷ entry 40 27 Local.moveRight ∷ entry 40 28 Local.moveRight ∷ entry 40 29 Local.moveRight ∷
-  entry 40 30 Local.moveRight ∷ entry 40 31 Local.moveRight ∷ entry 40 32 Local.moveRight ∷ entry 40 33 Local.moveRight ∷ entry 40 34 Local.moveRight ∷
-  entry 40 35 Local.moveRight ∷ entry 40 36 Local.moveRight ∷ entry 40 37 Local.moveRight ∷ entry 40 38 Local.moveRight ∷ entry 40 39 Local.moveRight ∷
-  entry 40 40 Local.moveRight ∷ entry 40 41 Local.moveRight ∷ entry 40 42 Local.moveRight ∷ entry 40 43 Local.moveRight ∷ entry 40 44 Local.moveRight ∷
-  entry 40 45 Local.moveRight ∷ entry 40 46 Local.moveRight ∷ entry 40 47 Local.moveRight ∷ entry 40 48 Local.moveRight ∷ entry 40 49 Local.moveRight ∷
+row 40 = -- data/R/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 46 21 Local.moveLeft ∷ entry 40 21 Local.moveRight ∷ entry 47 21 Local.moveLeft ∷ entry 40 23 Local.moveRight ∷ entry 46 25 Local.moveLeft ∷
+  entry 40 25 Local.moveRight ∷ entry 47 25 Local.moveLeft ∷ entry 40 27 Local.moveRight ∷ entry 46 29 Local.moveLeft ∷ entry 40 29 Local.moveRight ∷
+  entry 47 29 Local.moveLeft ∷ entry 40 31 Local.moveRight ∷ entry 46 33 Local.moveLeft ∷ entry 40 33 Local.moveRight ∷ entry 47 33 Local.moveLeft ∷
+  entry 40 35 Local.moveRight ∷ entry 46 37 Local.moveLeft ∷ entry 40 37 Local.moveRight ∷ entry 47 37 Local.moveLeft ∷ entry 40 39 Local.moveRight ∷
+  entry 46 41 Local.moveLeft ∷ entry 40 41 Local.moveRight ∷ entry 47 41 Local.moveLeft ∷ entry 40 43 Local.moveRight ∷ entry 46 45 Local.moveLeft ∷
+  entry 40 45 Local.moveRight ∷ entry 47 45 Local.moveLeft ∷ entry 40 47 Local.moveRight ∷ entry 46 49 Local.moveLeft ∷ entry 40 49 Local.moveRight ∷
+  entry 47 49 Local.moveLeft ∷ entry 40 51 Local.moveRight ∷ entry 46 53 Local.moveLeft ∷ entry 40 53 Local.moveRight ∷ entry 47 53 Local.moveLeft ∷
+  entry 40 55 Local.moveRight ∷
   []
-row 41 = -- toAlt/T/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 41 7 Local.moveRight ∷ entry 47 8 Local.moveRight ∷ entry 41 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 41 14 Local.moveRight ∷
-  entry 41 15 Local.moveRight ∷ entry 41 16 Local.moveRight ∷ entry 41 17 Local.moveRight ∷ entry 41 18 Local.moveRight ∷ entry 41 19 Local.moveRight ∷
-  entry 41 20 Local.moveRight ∷ entry 41 21 Local.moveRight ∷ entry 41 22 Local.moveRight ∷ entry 41 23 Local.moveRight ∷ entry 41 24 Local.moveRight ∷
-  entry 41 25 Local.moveRight ∷ entry 41 26 Local.moveRight ∷ entry 41 27 Local.moveRight ∷ entry 41 28 Local.moveRight ∷ entry 41 29 Local.moveRight ∷
-  entry 41 30 Local.moveRight ∷ entry 41 31 Local.moveRight ∷ entry 41 32 Local.moveRight ∷ entry 41 33 Local.moveRight ∷ entry 41 34 Local.moveRight ∷
-  entry 41 35 Local.moveRight ∷ entry 41 36 Local.moveRight ∷ entry 41 37 Local.moveRight ∷ entry 41 38 Local.moveRight ∷ entry 41 39 Local.moveRight ∷
-  entry 41 40 Local.moveRight ∷ entry 41 41 Local.moveRight ∷ entry 41 42 Local.moveRight ∷ entry 41 43 Local.moveRight ∷ entry 41 44 Local.moveRight ∷
-  entry 41 45 Local.moveRight ∷ entry 41 46 Local.moveRight ∷ entry 41 47 Local.moveRight ∷ entry 41 48 Local.moveRight ∷ entry 41 49 Local.moveRight ∷
+row 41 = -- data/R/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 46 21 Local.moveLeft ∷ entry 41 21 Local.moveRight ∷ entry 47 21 Local.moveLeft ∷ entry 41 23 Local.moveRight ∷ entry 46 25 Local.moveLeft ∷
+  entry 41 25 Local.moveRight ∷ entry 47 25 Local.moveLeft ∷ entry 41 27 Local.moveRight ∷ entry 46 29 Local.moveLeft ∷ entry 41 29 Local.moveRight ∷
+  entry 47 29 Local.moveLeft ∷ entry 41 31 Local.moveRight ∷ entry 46 33 Local.moveLeft ∷ entry 41 33 Local.moveRight ∷ entry 47 33 Local.moveLeft ∷
+  entry 41 35 Local.moveRight ∷ entry 46 37 Local.moveLeft ∷ entry 41 37 Local.moveRight ∷ entry 47 37 Local.moveLeft ∷ entry 41 39 Local.moveRight ∷
+  entry 46 41 Local.moveLeft ∷ entry 41 41 Local.moveRight ∷ entry 47 41 Local.moveLeft ∷ entry 41 43 Local.moveRight ∷ entry 46 45 Local.moveLeft ∷
+  entry 41 45 Local.moveRight ∷ entry 47 45 Local.moveLeft ∷ entry 41 47 Local.moveRight ∷ entry 46 49 Local.moveLeft ∷ entry 41 49 Local.moveRight ∷
+  entry 47 49 Local.moveLeft ∷ entry 41 51 Local.moveRight ∷ entry 46 53 Local.moveLeft ∷ entry 41 53 Local.moveRight ∷ entry 47 53 Local.moveLeft ∷
+  entry 41 55 Local.moveRight ∷
   []
-row 42 = -- guardFailReset
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 36 3 Local.moveLeft ∷ entry 36 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 36 7 Local.moveLeft ∷ entry 75 8 Local.stayPut ∷ entry 36 9 Local.moveLeft ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 42 14 Local.moveRight ∷
-  entry 42 14 Local.moveRight ∷ entry 42 16 Local.moveRight ∷ entry 42 16 Local.moveRight ∷ entry 42 18 Local.moveRight ∷ entry 42 18 Local.moveRight ∷
-  entry 42 20 Local.moveRight ∷ entry 42 20 Local.moveRight ∷ entry 42 22 Local.moveRight ∷ entry 42 22 Local.moveRight ∷ entry 42 24 Local.moveRight ∷
-  entry 42 24 Local.moveRight ∷ entry 42 26 Local.moveRight ∷ entry 42 26 Local.moveRight ∷ entry 42 28 Local.moveRight ∷ entry 42 28 Local.moveRight ∷
-  entry 42 30 Local.moveRight ∷ entry 42 30 Local.moveRight ∷ entry 42 32 Local.moveRight ∷ entry 42 32 Local.moveRight ∷ entry 42 34 Local.moveRight ∷
-  entry 42 34 Local.moveRight ∷ entry 42 36 Local.moveRight ∷ entry 42 36 Local.moveRight ∷ entry 42 38 Local.moveRight ∷ entry 42 38 Local.moveRight ∷
-  entry 42 40 Local.moveRight ∷ entry 42 40 Local.moveRight ∷ entry 42 42 Local.moveRight ∷ entry 42 42 Local.moveRight ∷ entry 42 44 Local.moveRight ∷
-  entry 42 44 Local.moveRight ∷ entry 42 46 Local.moveRight ∷ entry 42 46 Local.moveRight ∷ entry 42 48 Local.moveRight ∷ entry 42 48 Local.moveRight ∷
+row 42 = -- resetData/T/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 48 3 Local.moveLeft ∷ entry 48 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 48 7 Local.moveLeft ∷ entry 79 8 Local.stayPut ∷ entry 48 9 Local.moveLeft ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 42 20 Local.moveRight ∷ entry 79 22 Local.stayPut ∷ entry 42 22 Local.moveRight ∷ entry 79 24 Local.stayPut ∷
+  entry 42 24 Local.moveRight ∷ entry 79 26 Local.stayPut ∷ entry 42 26 Local.moveRight ∷ entry 79 28 Local.stayPut ∷ entry 42 28 Local.moveRight ∷
+  entry 79 30 Local.stayPut ∷ entry 42 30 Local.moveRight ∷ entry 79 32 Local.stayPut ∷ entry 42 32 Local.moveRight ∷ entry 79 34 Local.stayPut ∷
+  entry 42 34 Local.moveRight ∷ entry 79 36 Local.stayPut ∷ entry 42 36 Local.moveRight ∷ entry 79 38 Local.stayPut ∷ entry 42 38 Local.moveRight ∷
+  entry 79 40 Local.stayPut ∷ entry 42 40 Local.moveRight ∷ entry 79 42 Local.stayPut ∷ entry 42 42 Local.moveRight ∷ entry 79 44 Local.stayPut ∷
+  entry 42 44 Local.moveRight ∷ entry 79 46 Local.stayPut ∷ entry 42 46 Local.moveRight ∷ entry 79 48 Local.stayPut ∷ entry 42 48 Local.moveRight ∷
+  entry 79 50 Local.stayPut ∷ entry 42 50 Local.moveRight ∷ entry 79 52 Local.stayPut ∷ entry 42 52 Local.moveRight ∷ entry 79 54 Local.stayPut ∷
+  entry 42 54 Local.moveRight ∷
   []
-row 43 = -- back/R/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 43 2 Local.moveLeft ∷ entry 43 3 Local.moveLeft ∷ entry 43 4 Local.moveLeft ∷
-  entry 43 5 Local.moveLeft ∷ entry 43 6 Local.moveLeft ∷ entry 43 7 Local.moveLeft ∷ entry 43 8 Local.moveLeft ∷ entry 43 9 Local.moveLeft ∷
-  entry 43 10 Local.moveLeft ∷ entry 19 10 Local.moveRight ∷ entry 43 12 Local.moveLeft ∷ entry 19 10 Local.moveRight ∷ entry 43 14 Local.moveLeft ∷
-  entry 43 15 Local.moveLeft ∷ entry 43 16 Local.moveLeft ∷ entry 43 17 Local.moveLeft ∷ entry 43 18 Local.moveLeft ∷ entry 43 19 Local.moveLeft ∷
-  entry 43 20 Local.moveLeft ∷ entry 43 21 Local.moveLeft ∷ entry 43 22 Local.moveLeft ∷ entry 43 23 Local.moveLeft ∷ entry 43 24 Local.moveLeft ∷
-  entry 43 25 Local.moveLeft ∷ entry 43 26 Local.moveLeft ∷ entry 43 27 Local.moveLeft ∷ entry 43 28 Local.moveLeft ∷ entry 43 29 Local.moveLeft ∷
-  entry 43 30 Local.moveLeft ∷ entry 43 31 Local.moveLeft ∷ entry 43 32 Local.moveLeft ∷ entry 43 33 Local.moveLeft ∷ entry 43 34 Local.moveLeft ∷
-  entry 43 35 Local.moveLeft ∷ entry 43 36 Local.moveLeft ∷ entry 43 37 Local.moveLeft ∷ entry 43 38 Local.moveLeft ∷ entry 43 39 Local.moveLeft ∷
-  entry 43 40 Local.moveLeft ∷ entry 43 41 Local.moveLeft ∷ entry 43 42 Local.moveLeft ∷ entry 43 43 Local.moveLeft ∷ entry 43 44 Local.moveLeft ∷
-  entry 43 45 Local.moveLeft ∷ entry 43 46 Local.moveLeft ∷ entry 43 47 Local.moveLeft ∷ entry 43 48 Local.moveLeft ∷ entry 43 49 Local.moveLeft ∷
+row 43 = -- toAlt/T/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 43 7 Local.moveRight ∷ entry 49 8 Local.moveRight ∷ entry 43 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 43 20 Local.moveRight ∷ entry 43 21 Local.moveRight ∷ entry 43 22 Local.moveRight ∷ entry 43 23 Local.moveRight ∷ entry 43 24 Local.moveRight ∷
+  entry 43 25 Local.moveRight ∷ entry 43 26 Local.moveRight ∷ entry 43 27 Local.moveRight ∷ entry 43 28 Local.moveRight ∷ entry 43 29 Local.moveRight ∷
+  entry 43 30 Local.moveRight ∷ entry 43 31 Local.moveRight ∷ entry 43 32 Local.moveRight ∷ entry 43 33 Local.moveRight ∷ entry 43 34 Local.moveRight ∷
+  entry 43 35 Local.moveRight ∷ entry 43 36 Local.moveRight ∷ entry 43 37 Local.moveRight ∷ entry 43 38 Local.moveRight ∷ entry 43 39 Local.moveRight ∷
+  entry 43 40 Local.moveRight ∷ entry 43 41 Local.moveRight ∷ entry 43 42 Local.moveRight ∷ entry 43 43 Local.moveRight ∷ entry 43 44 Local.moveRight ∷
+  entry 43 45 Local.moveRight ∷ entry 43 46 Local.moveRight ∷ entry 43 47 Local.moveRight ∷ entry 43 48 Local.moveRight ∷ entry 43 49 Local.moveRight ∷
+  entry 43 50 Local.moveRight ∷ entry 43 51 Local.moveRight ∷ entry 43 52 Local.moveRight ∷ entry 43 53 Local.moveRight ∷ entry 43 54 Local.moveRight ∷
+  entry 43 55 Local.moveRight ∷
   []
-row 44 = -- back/R/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 44 2 Local.moveLeft ∷ entry 44 3 Local.moveLeft ∷ entry 44 4 Local.moveLeft ∷
-  entry 44 5 Local.moveLeft ∷ entry 44 6 Local.moveLeft ∷ entry 44 7 Local.moveLeft ∷ entry 44 8 Local.moveLeft ∷ entry 44 9 Local.moveLeft ∷
-  entry 44 10 Local.moveLeft ∷ entry 19 12 Local.moveRight ∷ entry 44 12 Local.moveLeft ∷ entry 19 12 Local.moveRight ∷ entry 44 14 Local.moveLeft ∷
-  entry 44 15 Local.moveLeft ∷ entry 44 16 Local.moveLeft ∷ entry 44 17 Local.moveLeft ∷ entry 44 18 Local.moveLeft ∷ entry 44 19 Local.moveLeft ∷
-  entry 44 20 Local.moveLeft ∷ entry 44 21 Local.moveLeft ∷ entry 44 22 Local.moveLeft ∷ entry 44 23 Local.moveLeft ∷ entry 44 24 Local.moveLeft ∷
-  entry 44 25 Local.moveLeft ∷ entry 44 26 Local.moveLeft ∷ entry 44 27 Local.moveLeft ∷ entry 44 28 Local.moveLeft ∷ entry 44 29 Local.moveLeft ∷
-  entry 44 30 Local.moveLeft ∷ entry 44 31 Local.moveLeft ∷ entry 44 32 Local.moveLeft ∷ entry 44 33 Local.moveLeft ∷ entry 44 34 Local.moveLeft ∷
-  entry 44 35 Local.moveLeft ∷ entry 44 36 Local.moveLeft ∷ entry 44 37 Local.moveLeft ∷ entry 44 38 Local.moveLeft ∷ entry 44 39 Local.moveLeft ∷
-  entry 44 40 Local.moveLeft ∷ entry 44 41 Local.moveLeft ∷ entry 44 42 Local.moveLeft ∷ entry 44 43 Local.moveLeft ∷ entry 44 44 Local.moveLeft ∷
-  entry 44 45 Local.moveLeft ∷ entry 44 46 Local.moveLeft ∷ entry 44 47 Local.moveLeft ∷ entry 44 48 Local.moveLeft ∷ entry 44 49 Local.moveLeft ∷
+row 44 = -- toAlt/T/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 44 7 Local.moveRight ∷ entry 50 8 Local.moveRight ∷ entry 44 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 44 20 Local.moveRight ∷ entry 44 21 Local.moveRight ∷ entry 44 22 Local.moveRight ∷ entry 44 23 Local.moveRight ∷ entry 44 24 Local.moveRight ∷
+  entry 44 25 Local.moveRight ∷ entry 44 26 Local.moveRight ∷ entry 44 27 Local.moveRight ∷ entry 44 28 Local.moveRight ∷ entry 44 29 Local.moveRight ∷
+  entry 44 30 Local.moveRight ∷ entry 44 31 Local.moveRight ∷ entry 44 32 Local.moveRight ∷ entry 44 33 Local.moveRight ∷ entry 44 34 Local.moveRight ∷
+  entry 44 35 Local.moveRight ∷ entry 44 36 Local.moveRight ∷ entry 44 37 Local.moveRight ∷ entry 44 38 Local.moveRight ∷ entry 44 39 Local.moveRight ∷
+  entry 44 40 Local.moveRight ∷ entry 44 41 Local.moveRight ∷ entry 44 42 Local.moveRight ∷ entry 44 43 Local.moveRight ∷ entry 44 44 Local.moveRight ∷
+  entry 44 45 Local.moveRight ∷ entry 44 46 Local.moveRight ∷ entry 44 47 Local.moveRight ∷ entry 44 48 Local.moveRight ∷ entry 44 49 Local.moveRight ∷
+  entry 44 50 Local.moveRight ∷ entry 44 51 Local.moveRight ∷ entry 44 52 Local.moveRight ∷ entry 44 53 Local.moveRight ∷ entry 44 54 Local.moveRight ∷
+  entry 44 55 Local.moveRight ∷
   []
-row 45 = -- endAlt/T/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 48 8 Local.moveRight ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 45 14 Local.moveLeft ∷
-  entry 45 15 Local.moveLeft ∷ entry 45 16 Local.moveLeft ∷ entry 45 17 Local.moveLeft ∷ entry 45 18 Local.moveLeft ∷ entry 45 19 Local.moveLeft ∷
-  entry 45 20 Local.moveLeft ∷ entry 45 21 Local.moveLeft ∷ entry 45 22 Local.moveLeft ∷ entry 45 23 Local.moveLeft ∷ entry 45 24 Local.moveLeft ∷
-  entry 45 25 Local.moveLeft ∷ entry 45 26 Local.moveLeft ∷ entry 45 27 Local.moveLeft ∷ entry 45 28 Local.moveLeft ∷ entry 45 29 Local.moveLeft ∷
-  entry 45 30 Local.moveLeft ∷ entry 45 31 Local.moveLeft ∷ entry 45 32 Local.moveLeft ∷ entry 45 33 Local.moveLeft ∷ entry 45 34 Local.moveLeft ∷
-  entry 45 35 Local.moveLeft ∷ entry 45 36 Local.moveLeft ∷ entry 45 37 Local.moveLeft ∷ entry 45 38 Local.moveLeft ∷ entry 45 39 Local.moveLeft ∷
-  entry 45 40 Local.moveLeft ∷ entry 45 41 Local.moveLeft ∷ entry 45 42 Local.moveLeft ∷ entry 45 43 Local.moveLeft ∷ entry 45 44 Local.moveLeft ∷
-  entry 45 45 Local.moveLeft ∷ entry 45 46 Local.moveLeft ∷ entry 45 47 Local.moveLeft ∷ entry 45 48 Local.moveLeft ∷ entry 45 49 Local.moveLeft ∷
+row 45 = -- guardFailReset
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 39 3 Local.moveLeft ∷ entry 39 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 39 7 Local.moveLeft ∷ entry 79 8 Local.stayPut ∷ entry 39 9 Local.moveLeft ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 45 20 Local.moveRight ∷ entry 45 20 Local.moveRight ∷ entry 45 22 Local.moveRight ∷ entry 45 22 Local.moveRight ∷ entry 45 24 Local.moveRight ∷
+  entry 45 24 Local.moveRight ∷ entry 45 26 Local.moveRight ∷ entry 45 26 Local.moveRight ∷ entry 45 28 Local.moveRight ∷ entry 45 28 Local.moveRight ∷
+  entry 45 30 Local.moveRight ∷ entry 45 30 Local.moveRight ∷ entry 45 32 Local.moveRight ∷ entry 45 32 Local.moveRight ∷ entry 45 34 Local.moveRight ∷
+  entry 45 34 Local.moveRight ∷ entry 45 36 Local.moveRight ∷ entry 45 36 Local.moveRight ∷ entry 45 38 Local.moveRight ∷ entry 45 38 Local.moveRight ∷
+  entry 45 40 Local.moveRight ∷ entry 45 40 Local.moveRight ∷ entry 45 42 Local.moveRight ∷ entry 45 42 Local.moveRight ∷ entry 45 44 Local.moveRight ∷
+  entry 45 44 Local.moveRight ∷ entry 45 46 Local.moveRight ∷ entry 45 46 Local.moveRight ∷ entry 45 48 Local.moveRight ∷ entry 45 48 Local.moveRight ∷
+  entry 45 50 Local.moveRight ∷ entry 45 50 Local.moveRight ∷ entry 45 52 Local.moveRight ∷ entry 45 52 Local.moveRight ∷ entry 45 54 Local.moveRight ∷
+  entry 45 54 Local.moveRight ∷
   []
-row 46 = -- data/T/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 49 15 Local.moveLeft ∷
-  entry 46 15 Local.moveRight ∷ entry 49 15 Local.moveLeft ∷ entry 46 17 Local.moveRight ∷ entry 50 19 Local.moveLeft ∷ entry 46 19 Local.moveRight ∷
-  entry 50 19 Local.moveLeft ∷ entry 46 21 Local.moveRight ∷ entry 51 23 Local.moveLeft ∷ entry 46 23 Local.moveRight ∷ entry 51 23 Local.moveLeft ∷
-  entry 46 25 Local.moveRight ∷ entry 49 27 Local.moveLeft ∷ entry 46 27 Local.moveRight ∷ entry 49 27 Local.moveLeft ∷ entry 46 29 Local.moveRight ∷
-  entry 50 31 Local.moveLeft ∷ entry 46 31 Local.moveRight ∷ entry 50 31 Local.moveLeft ∷ entry 46 33 Local.moveRight ∷ entry 51 35 Local.moveLeft ∷
-  entry 46 35 Local.moveRight ∷ entry 51 35 Local.moveLeft ∷ entry 46 37 Local.moveRight ∷ entry 49 39 Local.moveLeft ∷ entry 46 39 Local.moveRight ∷
-  entry 49 39 Local.moveLeft ∷ entry 46 41 Local.moveRight ∷ entry 50 43 Local.moveLeft ∷ entry 46 43 Local.moveRight ∷ entry 50 43 Local.moveLeft ∷
-  entry 46 45 Local.moveRight ∷ entry 51 47 Local.moveLeft ∷ entry 46 47 Local.moveRight ∷ entry 51 47 Local.moveLeft ∷ entry 46 49 Local.moveRight ∷
+row 46 = -- back/R/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 46 2 Local.moveLeft ∷ entry 46 3 Local.moveLeft ∷ entry 46 4 Local.moveLeft ∷
+  entry 46 5 Local.moveLeft ∷ entry 46 6 Local.moveLeft ∷ entry 46 7 Local.moveLeft ∷ entry 46 8 Local.moveLeft ∷ entry 46 9 Local.moveLeft ∷
+  entry 46 10 Local.moveLeft ∷ entry 46 11 Local.moveLeft ∷ entry 46 12 Local.moveLeft ∷ entry 46 13 Local.moveLeft ∷ entry 22 12 Local.moveRight ∷
+  entry 22 13 Local.moveRight ∷ entry 46 16 Local.moveLeft ∷ entry 46 17 Local.moveLeft ∷ entry 22 12 Local.moveRight ∷ entry 22 13 Local.moveRight ∷
+  entry 46 20 Local.moveLeft ∷ entry 46 21 Local.moveLeft ∷ entry 46 22 Local.moveLeft ∷ entry 46 23 Local.moveLeft ∷ entry 46 24 Local.moveLeft ∷
+  entry 46 25 Local.moveLeft ∷ entry 46 26 Local.moveLeft ∷ entry 46 27 Local.moveLeft ∷ entry 46 28 Local.moveLeft ∷ entry 46 29 Local.moveLeft ∷
+  entry 46 30 Local.moveLeft ∷ entry 46 31 Local.moveLeft ∷ entry 46 32 Local.moveLeft ∷ entry 46 33 Local.moveLeft ∷ entry 46 34 Local.moveLeft ∷
+  entry 46 35 Local.moveLeft ∷ entry 46 36 Local.moveLeft ∷ entry 46 37 Local.moveLeft ∷ entry 46 38 Local.moveLeft ∷ entry 46 39 Local.moveLeft ∷
+  entry 46 40 Local.moveLeft ∷ entry 46 41 Local.moveLeft ∷ entry 46 42 Local.moveLeft ∷ entry 46 43 Local.moveLeft ∷ entry 46 44 Local.moveLeft ∷
+  entry 46 45 Local.moveLeft ∷ entry 46 46 Local.moveLeft ∷ entry 46 47 Local.moveLeft ∷ entry 46 48 Local.moveLeft ∷ entry 46 49 Local.moveLeft ∷
+  entry 46 50 Local.moveLeft ∷ entry 46 51 Local.moveLeft ∷ entry 46 52 Local.moveLeft ∷ entry 46 53 Local.moveLeft ∷ entry 46 54 Local.moveLeft ∷
+  entry 46 55 Local.moveLeft ∷
   []
-row 47 = -- data/T/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 52 17 Local.moveLeft ∷
-  entry 47 15 Local.moveRight ∷ entry 52 17 Local.moveLeft ∷ entry 47 17 Local.moveRight ∷ entry 52 21 Local.moveLeft ∷ entry 47 19 Local.moveRight ∷
-  entry 52 21 Local.moveLeft ∷ entry 47 21 Local.moveRight ∷ entry 52 25 Local.moveLeft ∷ entry 47 23 Local.moveRight ∷ entry 52 25 Local.moveLeft ∷
-  entry 47 25 Local.moveRight ∷ entry 50 29 Local.moveLeft ∷ entry 47 27 Local.moveRight ∷ entry 50 29 Local.moveLeft ∷ entry 47 29 Local.moveRight ∷
-  entry 50 33 Local.moveLeft ∷ entry 47 31 Local.moveRight ∷ entry 50 33 Local.moveLeft ∷ entry 47 33 Local.moveRight ∷ entry 50 37 Local.moveLeft ∷
-  entry 47 35 Local.moveRight ∷ entry 50 37 Local.moveLeft ∷ entry 47 37 Local.moveRight ∷ entry 51 41 Local.moveLeft ∷ entry 47 39 Local.moveRight ∷
-  entry 51 41 Local.moveLeft ∷ entry 47 41 Local.moveRight ∷ entry 51 45 Local.moveLeft ∷ entry 47 43 Local.moveRight ∷ entry 51 45 Local.moveLeft ∷
-  entry 47 45 Local.moveRight ∷ entry 51 49 Local.moveLeft ∷ entry 47 47 Local.moveRight ∷ entry 51 49 Local.moveLeft ∷ entry 47 49 Local.moveRight ∷
+row 47 = -- back/R/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 47 2 Local.moveLeft ∷ entry 47 3 Local.moveLeft ∷ entry 47 4 Local.moveLeft ∷
+  entry 47 5 Local.moveLeft ∷ entry 47 6 Local.moveLeft ∷ entry 47 7 Local.moveLeft ∷ entry 47 8 Local.moveLeft ∷ entry 47 9 Local.moveLeft ∷
+  entry 47 10 Local.moveLeft ∷ entry 47 11 Local.moveLeft ∷ entry 47 12 Local.moveLeft ∷ entry 47 13 Local.moveLeft ∷ entry 22 16 Local.moveRight ∷
+  entry 22 17 Local.moveRight ∷ entry 47 16 Local.moveLeft ∷ entry 47 17 Local.moveLeft ∷ entry 22 16 Local.moveRight ∷ entry 22 17 Local.moveRight ∷
+  entry 47 20 Local.moveLeft ∷ entry 47 21 Local.moveLeft ∷ entry 47 22 Local.moveLeft ∷ entry 47 23 Local.moveLeft ∷ entry 47 24 Local.moveLeft ∷
+  entry 47 25 Local.moveLeft ∷ entry 47 26 Local.moveLeft ∷ entry 47 27 Local.moveLeft ∷ entry 47 28 Local.moveLeft ∷ entry 47 29 Local.moveLeft ∷
+  entry 47 30 Local.moveLeft ∷ entry 47 31 Local.moveLeft ∷ entry 47 32 Local.moveLeft ∷ entry 47 33 Local.moveLeft ∷ entry 47 34 Local.moveLeft ∷
+  entry 47 35 Local.moveLeft ∷ entry 47 36 Local.moveLeft ∷ entry 47 37 Local.moveLeft ∷ entry 47 38 Local.moveLeft ∷ entry 47 39 Local.moveLeft ∷
+  entry 47 40 Local.moveLeft ∷ entry 47 41 Local.moveLeft ∷ entry 47 42 Local.moveLeft ∷ entry 47 43 Local.moveLeft ∷ entry 47 44 Local.moveLeft ∷
+  entry 47 45 Local.moveLeft ∷ entry 47 46 Local.moveLeft ∷ entry 47 47 Local.moveLeft ∷ entry 47 48 Local.moveLeft ∷ entry 47 49 Local.moveLeft ∷
+  entry 47 50 Local.moveLeft ∷ entry 47 51 Local.moveLeft ∷ entry 47 52 Local.moveLeft ∷ entry 47 53 Local.moveLeft ∷ entry 47 54 Local.moveLeft ∷
+  entry 47 55 Local.moveLeft ∷
   []
-row 48 = -- lookNext
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 73 3 Local.stayPut ∷ entry 53 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 48 7 Local.moveRight ∷ entry 75 8 Local.stayPut ∷ entry 48 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 48 14 Local.moveRight ∷
-  entry 48 15 Local.moveRight ∷ entry 48 16 Local.moveRight ∷ entry 48 17 Local.moveRight ∷ entry 48 18 Local.moveRight ∷ entry 48 19 Local.moveRight ∷
-  entry 48 20 Local.moveRight ∷ entry 48 21 Local.moveRight ∷ entry 48 22 Local.moveRight ∷ entry 48 23 Local.moveRight ∷ entry 48 24 Local.moveRight ∷
-  entry 48 25 Local.moveRight ∷ entry 48 26 Local.moveRight ∷ entry 48 27 Local.moveRight ∷ entry 48 28 Local.moveRight ∷ entry 48 29 Local.moveRight ∷
-  entry 48 30 Local.moveRight ∷ entry 48 31 Local.moveRight ∷ entry 48 32 Local.moveRight ∷ entry 48 33 Local.moveRight ∷ entry 48 34 Local.moveRight ∷
-  entry 48 35 Local.moveRight ∷ entry 48 36 Local.moveRight ∷ entry 48 37 Local.moveRight ∷ entry 48 38 Local.moveRight ∷ entry 48 39 Local.moveRight ∷
-  entry 48 40 Local.moveRight ∷ entry 48 41 Local.moveRight ∷ entry 48 42 Local.moveRight ∷ entry 48 43 Local.moveRight ∷ entry 48 44 Local.moveRight ∷
-  entry 48 45 Local.moveRight ∷ entry 48 46 Local.moveRight ∷ entry 48 47 Local.moveRight ∷ entry 48 48 Local.moveRight ∷ entry 48 49 Local.moveRight ∷
+row 48 = -- endAlt/T/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 51 8 Local.moveRight ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 48 20 Local.moveLeft ∷ entry 48 21 Local.moveLeft ∷ entry 48 22 Local.moveLeft ∷ entry 48 23 Local.moveLeft ∷ entry 48 24 Local.moveLeft ∷
+  entry 48 25 Local.moveLeft ∷ entry 48 26 Local.moveLeft ∷ entry 48 27 Local.moveLeft ∷ entry 48 28 Local.moveLeft ∷ entry 48 29 Local.moveLeft ∷
+  entry 48 30 Local.moveLeft ∷ entry 48 31 Local.moveLeft ∷ entry 48 32 Local.moveLeft ∷ entry 48 33 Local.moveLeft ∷ entry 48 34 Local.moveLeft ∷
+  entry 48 35 Local.moveLeft ∷ entry 48 36 Local.moveLeft ∷ entry 48 37 Local.moveLeft ∷ entry 48 38 Local.moveLeft ∷ entry 48 39 Local.moveLeft ∷
+  entry 48 40 Local.moveLeft ∷ entry 48 41 Local.moveLeft ∷ entry 48 42 Local.moveLeft ∷ entry 48 43 Local.moveLeft ∷ entry 48 44 Local.moveLeft ∷
+  entry 48 45 Local.moveLeft ∷ entry 48 46 Local.moveLeft ∷ entry 48 47 Local.moveLeft ∷ entry 48 48 Local.moveLeft ∷ entry 48 49 Local.moveLeft ∷
+  entry 48 50 Local.moveLeft ∷ entry 48 51 Local.moveLeft ∷ entry 48 52 Local.moveLeft ∷ entry 48 53 Local.moveLeft ∷ entry 48 54 Local.moveLeft ∷
+  entry 48 55 Local.moveLeft ∷
   []
-row 49 = -- back/T/1/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 49 2 Local.moveLeft ∷ entry 49 3 Local.moveLeft ∷ entry 49 4 Local.moveLeft ∷
-  entry 49 5 Local.moveLeft ∷ entry 49 6 Local.moveLeft ∷ entry 49 7 Local.moveLeft ∷ entry 49 8 Local.moveLeft ∷ entry 49 9 Local.moveLeft ∷
-  entry 49 10 Local.moveLeft ∷ entry 54 10 Local.moveRight ∷ entry 49 12 Local.moveLeft ∷ entry 54 10 Local.moveRight ∷ entry 49 14 Local.moveLeft ∷
-  entry 49 15 Local.moveLeft ∷ entry 49 16 Local.moveLeft ∷ entry 49 17 Local.moveLeft ∷ entry 49 18 Local.moveLeft ∷ entry 49 19 Local.moveLeft ∷
-  entry 49 20 Local.moveLeft ∷ entry 49 21 Local.moveLeft ∷ entry 49 22 Local.moveLeft ∷ entry 49 23 Local.moveLeft ∷ entry 49 24 Local.moveLeft ∷
-  entry 49 25 Local.moveLeft ∷ entry 49 26 Local.moveLeft ∷ entry 49 27 Local.moveLeft ∷ entry 49 28 Local.moveLeft ∷ entry 49 29 Local.moveLeft ∷
-  entry 49 30 Local.moveLeft ∷ entry 49 31 Local.moveLeft ∷ entry 49 32 Local.moveLeft ∷ entry 49 33 Local.moveLeft ∷ entry 49 34 Local.moveLeft ∷
-  entry 49 35 Local.moveLeft ∷ entry 49 36 Local.moveLeft ∷ entry 49 37 Local.moveLeft ∷ entry 49 38 Local.moveLeft ∷ entry 49 39 Local.moveLeft ∷
-  entry 49 40 Local.moveLeft ∷ entry 49 41 Local.moveLeft ∷ entry 49 42 Local.moveLeft ∷ entry 49 43 Local.moveLeft ∷ entry 49 44 Local.moveLeft ∷
-  entry 49 45 Local.moveLeft ∷ entry 49 46 Local.moveLeft ∷ entry 49 47 Local.moveLeft ∷ entry 49 48 Local.moveLeft ∷ entry 49 49 Local.moveLeft ∷
+row 49 = -- data/T/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 52 21 Local.moveLeft ∷ entry 49 21 Local.moveRight ∷ entry 52 21 Local.moveLeft ∷ entry 49 23 Local.moveRight ∷ entry 53 25 Local.moveLeft ∷
+  entry 49 25 Local.moveRight ∷ entry 53 25 Local.moveLeft ∷ entry 49 27 Local.moveRight ∷ entry 54 29 Local.moveLeft ∷ entry 49 29 Local.moveRight ∷
+  entry 54 29 Local.moveLeft ∷ entry 49 31 Local.moveRight ∷ entry 52 33 Local.moveLeft ∷ entry 49 33 Local.moveRight ∷ entry 52 33 Local.moveLeft ∷
+  entry 49 35 Local.moveRight ∷ entry 53 37 Local.moveLeft ∷ entry 49 37 Local.moveRight ∷ entry 53 37 Local.moveLeft ∷ entry 49 39 Local.moveRight ∷
+  entry 54 41 Local.moveLeft ∷ entry 49 41 Local.moveRight ∷ entry 54 41 Local.moveLeft ∷ entry 49 43 Local.moveRight ∷ entry 52 45 Local.moveLeft ∷
+  entry 49 45 Local.moveRight ∷ entry 52 45 Local.moveLeft ∷ entry 49 47 Local.moveRight ∷ entry 53 49 Local.moveLeft ∷ entry 49 49 Local.moveRight ∷
+  entry 53 49 Local.moveLeft ∷ entry 49 51 Local.moveRight ∷ entry 54 53 Local.moveLeft ∷ entry 49 53 Local.moveRight ∷ entry 54 53 Local.moveLeft ∷
+  entry 49 55 Local.moveRight ∷
   []
-row 50 = -- back/T/0/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 50 2 Local.moveLeft ∷ entry 50 3 Local.moveLeft ∷ entry 50 4 Local.moveLeft ∷
-  entry 50 5 Local.moveLeft ∷ entry 50 6 Local.moveLeft ∷ entry 50 7 Local.moveLeft ∷ entry 50 8 Local.moveLeft ∷ entry 50 9 Local.moveLeft ∷
-  entry 50 10 Local.moveLeft ∷ entry 27 10 Local.moveRight ∷ entry 50 12 Local.moveLeft ∷ entry 27 10 Local.moveRight ∷ entry 50 14 Local.moveLeft ∷
-  entry 50 15 Local.moveLeft ∷ entry 50 16 Local.moveLeft ∷ entry 50 17 Local.moveLeft ∷ entry 50 18 Local.moveLeft ∷ entry 50 19 Local.moveLeft ∷
-  entry 50 20 Local.moveLeft ∷ entry 50 21 Local.moveLeft ∷ entry 50 22 Local.moveLeft ∷ entry 50 23 Local.moveLeft ∷ entry 50 24 Local.moveLeft ∷
-  entry 50 25 Local.moveLeft ∷ entry 50 26 Local.moveLeft ∷ entry 50 27 Local.moveLeft ∷ entry 50 28 Local.moveLeft ∷ entry 50 29 Local.moveLeft ∷
-  entry 50 30 Local.moveLeft ∷ entry 50 31 Local.moveLeft ∷ entry 50 32 Local.moveLeft ∷ entry 50 33 Local.moveLeft ∷ entry 50 34 Local.moveLeft ∷
-  entry 50 35 Local.moveLeft ∷ entry 50 36 Local.moveLeft ∷ entry 50 37 Local.moveLeft ∷ entry 50 38 Local.moveLeft ∷ entry 50 39 Local.moveLeft ∷
-  entry 50 40 Local.moveLeft ∷ entry 50 41 Local.moveLeft ∷ entry 50 42 Local.moveLeft ∷ entry 50 43 Local.moveLeft ∷ entry 50 44 Local.moveLeft ∷
-  entry 50 45 Local.moveLeft ∷ entry 50 46 Local.moveLeft ∷ entry 50 47 Local.moveLeft ∷ entry 50 48 Local.moveLeft ∷ entry 50 49 Local.moveLeft ∷
+row 50 = -- data/T/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 55 23 Local.moveLeft ∷ entry 50 21 Local.moveRight ∷ entry 55 23 Local.moveLeft ∷ entry 50 23 Local.moveRight ∷ entry 55 27 Local.moveLeft ∷
+  entry 50 25 Local.moveRight ∷ entry 55 27 Local.moveLeft ∷ entry 50 27 Local.moveRight ∷ entry 55 31 Local.moveLeft ∷ entry 50 29 Local.moveRight ∷
+  entry 55 31 Local.moveLeft ∷ entry 50 31 Local.moveRight ∷ entry 53 35 Local.moveLeft ∷ entry 50 33 Local.moveRight ∷ entry 53 35 Local.moveLeft ∷
+  entry 50 35 Local.moveRight ∷ entry 53 39 Local.moveLeft ∷ entry 50 37 Local.moveRight ∷ entry 53 39 Local.moveLeft ∷ entry 50 39 Local.moveRight ∷
+  entry 53 43 Local.moveLeft ∷ entry 50 41 Local.moveRight ∷ entry 53 43 Local.moveLeft ∷ entry 50 43 Local.moveRight ∷ entry 54 47 Local.moveLeft ∷
+  entry 50 45 Local.moveRight ∷ entry 54 47 Local.moveLeft ∷ entry 50 47 Local.moveRight ∷ entry 54 51 Local.moveLeft ∷ entry 50 49 Local.moveRight ∷
+  entry 54 51 Local.moveLeft ∷ entry 50 51 Local.moveRight ∷ entry 54 55 Local.moveLeft ∷ entry 50 53 Local.moveRight ∷ entry 54 55 Local.moveLeft ∷
+  entry 50 55 Local.moveRight ∷
   []
-row 51 = -- back/T/0/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 51 2 Local.moveLeft ∷ entry 51 3 Local.moveLeft ∷ entry 51 4 Local.moveLeft ∷
-  entry 51 5 Local.moveLeft ∷ entry 51 6 Local.moveLeft ∷ entry 51 7 Local.moveLeft ∷ entry 51 8 Local.moveLeft ∷ entry 51 9 Local.moveLeft ∷
-  entry 51 10 Local.moveLeft ∷ entry 27 12 Local.moveRight ∷ entry 51 12 Local.moveLeft ∷ entry 27 12 Local.moveRight ∷ entry 51 14 Local.moveLeft ∷
-  entry 51 15 Local.moveLeft ∷ entry 51 16 Local.moveLeft ∷ entry 51 17 Local.moveLeft ∷ entry 51 18 Local.moveLeft ∷ entry 51 19 Local.moveLeft ∷
-  entry 51 20 Local.moveLeft ∷ entry 51 21 Local.moveLeft ∷ entry 51 22 Local.moveLeft ∷ entry 51 23 Local.moveLeft ∷ entry 51 24 Local.moveLeft ∷
-  entry 51 25 Local.moveLeft ∷ entry 51 26 Local.moveLeft ∷ entry 51 27 Local.moveLeft ∷ entry 51 28 Local.moveLeft ∷ entry 51 29 Local.moveLeft ∷
-  entry 51 30 Local.moveLeft ∷ entry 51 31 Local.moveLeft ∷ entry 51 32 Local.moveLeft ∷ entry 51 33 Local.moveLeft ∷ entry 51 34 Local.moveLeft ∷
-  entry 51 35 Local.moveLeft ∷ entry 51 36 Local.moveLeft ∷ entry 51 37 Local.moveLeft ∷ entry 51 38 Local.moveLeft ∷ entry 51 39 Local.moveLeft ∷
-  entry 51 40 Local.moveLeft ∷ entry 51 41 Local.moveLeft ∷ entry 51 42 Local.moveLeft ∷ entry 51 43 Local.moveLeft ∷ entry 51 44 Local.moveLeft ∷
-  entry 51 45 Local.moveLeft ∷ entry 51 46 Local.moveLeft ∷ entry 51 47 Local.moveLeft ∷ entry 51 48 Local.moveLeft ∷ entry 51 49 Local.moveLeft ∷
+row 51 = -- lookNext
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 77 3 Local.stayPut ∷ entry 56 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 51 7 Local.moveRight ∷ entry 79 8 Local.stayPut ∷ entry 51 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 51 20 Local.moveRight ∷ entry 51 21 Local.moveRight ∷ entry 51 22 Local.moveRight ∷ entry 51 23 Local.moveRight ∷ entry 51 24 Local.moveRight ∷
+  entry 51 25 Local.moveRight ∷ entry 51 26 Local.moveRight ∷ entry 51 27 Local.moveRight ∷ entry 51 28 Local.moveRight ∷ entry 51 29 Local.moveRight ∷
+  entry 51 30 Local.moveRight ∷ entry 51 31 Local.moveRight ∷ entry 51 32 Local.moveRight ∷ entry 51 33 Local.moveRight ∷ entry 51 34 Local.moveRight ∷
+  entry 51 35 Local.moveRight ∷ entry 51 36 Local.moveRight ∷ entry 51 37 Local.moveRight ∷ entry 51 38 Local.moveRight ∷ entry 51 39 Local.moveRight ∷
+  entry 51 40 Local.moveRight ∷ entry 51 41 Local.moveRight ∷ entry 51 42 Local.moveRight ∷ entry 51 43 Local.moveRight ∷ entry 51 44 Local.moveRight ∷
+  entry 51 45 Local.moveRight ∷ entry 51 46 Local.moveRight ∷ entry 51 47 Local.moveRight ∷ entry 51 48 Local.moveRight ∷ entry 51 49 Local.moveRight ∷
+  entry 51 50 Local.moveRight ∷ entry 51 51 Local.moveRight ∷ entry 51 52 Local.moveRight ∷ entry 51 53 Local.moveRight ∷ entry 51 54 Local.moveRight ∷
+  entry 51 55 Local.moveRight ∷
   []
-row 52 = -- back/T/1/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 52 2 Local.moveLeft ∷ entry 52 3 Local.moveLeft ∷ entry 52 4 Local.moveLeft ∷
+row 52 = -- back/T/1/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 52 2 Local.moveLeft ∷ entry 52 3 Local.moveLeft ∷ entry 52 4 Local.moveLeft ∷
   entry 52 5 Local.moveLeft ∷ entry 52 6 Local.moveLeft ∷ entry 52 7 Local.moveLeft ∷ entry 52 8 Local.moveLeft ∷ entry 52 9 Local.moveLeft ∷
-  entry 52 10 Local.moveLeft ∷ entry 54 12 Local.moveRight ∷ entry 52 12 Local.moveLeft ∷ entry 54 12 Local.moveRight ∷ entry 52 14 Local.moveLeft ∷
-  entry 52 15 Local.moveLeft ∷ entry 52 16 Local.moveLeft ∷ entry 52 17 Local.moveLeft ∷ entry 52 18 Local.moveLeft ∷ entry 52 19 Local.moveLeft ∷
+  entry 52 10 Local.moveLeft ∷ entry 52 11 Local.moveLeft ∷ entry 52 12 Local.moveLeft ∷ entry 52 13 Local.moveLeft ∷ entry 57 12 Local.moveRight ∷
+  entry 57 13 Local.moveRight ∷ entry 52 16 Local.moveLeft ∷ entry 52 17 Local.moveLeft ∷ entry 57 12 Local.moveRight ∷ entry 57 13 Local.moveRight ∷
   entry 52 20 Local.moveLeft ∷ entry 52 21 Local.moveLeft ∷ entry 52 22 Local.moveLeft ∷ entry 52 23 Local.moveLeft ∷ entry 52 24 Local.moveLeft ∷
   entry 52 25 Local.moveLeft ∷ entry 52 26 Local.moveLeft ∷ entry 52 27 Local.moveLeft ∷ entry 52 28 Local.moveLeft ∷ entry 52 29 Local.moveLeft ∷
   entry 52 30 Local.moveLeft ∷ entry 52 31 Local.moveLeft ∷ entry 52 32 Local.moveLeft ∷ entry 52 33 Local.moveLeft ∷ entry 52 34 Local.moveLeft ∷
   entry 52 35 Local.moveLeft ∷ entry 52 36 Local.moveLeft ∷ entry 52 37 Local.moveLeft ∷ entry 52 38 Local.moveLeft ∷ entry 52 39 Local.moveLeft ∷
   entry 52 40 Local.moveLeft ∷ entry 52 41 Local.moveLeft ∷ entry 52 42 Local.moveLeft ∷ entry 52 43 Local.moveLeft ∷ entry 52 44 Local.moveLeft ∷
   entry 52 45 Local.moveLeft ∷ entry 52 46 Local.moveLeft ∷ entry 52 47 Local.moveLeft ∷ entry 52 48 Local.moveLeft ∷ entry 52 49 Local.moveLeft ∷
+  entry 52 50 Local.moveLeft ∷ entry 52 51 Local.moveLeft ∷ entry 52 52 Local.moveLeft ∷ entry 52 53 Local.moveLeft ∷ entry 52 54 Local.moveLeft ∷
+  entry 52 55 Local.moveLeft ∷
   []
-row 53 = -- copyHome
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 53 2 Local.moveLeft ∷ entry 53 3 Local.moveLeft ∷ entry 53 4 Local.moveLeft ∷
-  entry 55 6 Local.moveRight ∷ entry 53 6 Local.moveLeft ∷ entry 53 7 Local.moveLeft ∷ entry 53 8 Local.moveLeft ∷ entry 53 9 Local.moveLeft ∷
-  entry 53 10 Local.moveLeft ∷ entry 53 11 Local.moveLeft ∷ entry 53 12 Local.moveLeft ∷ entry 53 13 Local.moveLeft ∷ entry 53 14 Local.moveLeft ∷
-  entry 53 15 Local.moveLeft ∷ entry 53 16 Local.moveLeft ∷ entry 53 17 Local.moveLeft ∷ entry 53 18 Local.moveLeft ∷ entry 53 19 Local.moveLeft ∷
+row 53 = -- back/T/0/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 53 2 Local.moveLeft ∷ entry 53 3 Local.moveLeft ∷ entry 53 4 Local.moveLeft ∷
+  entry 53 5 Local.moveLeft ∷ entry 53 6 Local.moveLeft ∷ entry 53 7 Local.moveLeft ∷ entry 53 8 Local.moveLeft ∷ entry 53 9 Local.moveLeft ∷
+  entry 53 10 Local.moveLeft ∷ entry 53 11 Local.moveLeft ∷ entry 53 12 Local.moveLeft ∷ entry 53 13 Local.moveLeft ∷ entry 30 12 Local.moveRight ∷
+  entry 30 13 Local.moveRight ∷ entry 53 16 Local.moveLeft ∷ entry 53 17 Local.moveLeft ∷ entry 30 12 Local.moveRight ∷ entry 30 13 Local.moveRight ∷
   entry 53 20 Local.moveLeft ∷ entry 53 21 Local.moveLeft ∷ entry 53 22 Local.moveLeft ∷ entry 53 23 Local.moveLeft ∷ entry 53 24 Local.moveLeft ∷
   entry 53 25 Local.moveLeft ∷ entry 53 26 Local.moveLeft ∷ entry 53 27 Local.moveLeft ∷ entry 53 28 Local.moveLeft ∷ entry 53 29 Local.moveLeft ∷
   entry 53 30 Local.moveLeft ∷ entry 53 31 Local.moveLeft ∷ entry 53 32 Local.moveLeft ∷ entry 53 33 Local.moveLeft ∷ entry 53 34 Local.moveLeft ∷
   entry 53 35 Local.moveLeft ∷ entry 53 36 Local.moveLeft ∷ entry 53 37 Local.moveLeft ∷ entry 53 38 Local.moveLeft ∷ entry 53 39 Local.moveLeft ∷
   entry 53 40 Local.moveLeft ∷ entry 53 41 Local.moveLeft ∷ entry 53 42 Local.moveLeft ∷ entry 53 43 Local.moveLeft ∷ entry 53 44 Local.moveLeft ∷
   entry 53 45 Local.moveLeft ∷ entry 53 46 Local.moveLeft ∷ entry 53 47 Local.moveLeft ∷ entry 53 48 Local.moveLeft ∷ entry 53 49 Local.moveLeft ∷
+  entry 53 50 Local.moveLeft ∷ entry 53 51 Local.moveLeft ∷ entry 53 52 Local.moveLeft ∷ entry 53 53 Local.moveLeft ∷ entry 53 54 Local.moveLeft ∷
+  entry 53 55 Local.moveLeft ∷
   []
-row 54 = -- bank/T/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 56 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 57 11 Local.moveRight ∷ entry 75 11 Local.stayPut ∷ entry 58 13 Local.moveRight ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 54 = -- back/T/0/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 54 2 Local.moveLeft ∷ entry 54 3 Local.moveLeft ∷ entry 54 4 Local.moveLeft ∷
+  entry 54 5 Local.moveLeft ∷ entry 54 6 Local.moveLeft ∷ entry 54 7 Local.moveLeft ∷ entry 54 8 Local.moveLeft ∷ entry 54 9 Local.moveLeft ∷
+  entry 54 10 Local.moveLeft ∷ entry 54 11 Local.moveLeft ∷ entry 54 12 Local.moveLeft ∷ entry 54 13 Local.moveLeft ∷ entry 30 16 Local.moveRight ∷
+  entry 30 17 Local.moveRight ∷ entry 54 16 Local.moveLeft ∷ entry 54 17 Local.moveLeft ∷ entry 30 16 Local.moveRight ∷ entry 30 17 Local.moveRight ∷
+  entry 54 20 Local.moveLeft ∷ entry 54 21 Local.moveLeft ∷ entry 54 22 Local.moveLeft ∷ entry 54 23 Local.moveLeft ∷ entry 54 24 Local.moveLeft ∷
+  entry 54 25 Local.moveLeft ∷ entry 54 26 Local.moveLeft ∷ entry 54 27 Local.moveLeft ∷ entry 54 28 Local.moveLeft ∷ entry 54 29 Local.moveLeft ∷
+  entry 54 30 Local.moveLeft ∷ entry 54 31 Local.moveLeft ∷ entry 54 32 Local.moveLeft ∷ entry 54 33 Local.moveLeft ∷ entry 54 34 Local.moveLeft ∷
+  entry 54 35 Local.moveLeft ∷ entry 54 36 Local.moveLeft ∷ entry 54 37 Local.moveLeft ∷ entry 54 38 Local.moveLeft ∷ entry 54 39 Local.moveLeft ∷
+  entry 54 40 Local.moveLeft ∷ entry 54 41 Local.moveLeft ∷ entry 54 42 Local.moveLeft ∷ entry 54 43 Local.moveLeft ∷ entry 54 44 Local.moveLeft ∷
+  entry 54 45 Local.moveLeft ∷ entry 54 46 Local.moveLeft ∷ entry 54 47 Local.moveLeft ∷ entry 54 48 Local.moveLeft ∷ entry 54 49 Local.moveLeft ∷
+  entry 54 50 Local.moveLeft ∷ entry 54 51 Local.moveLeft ∷ entry 54 52 Local.moveLeft ∷ entry 54 53 Local.moveLeft ∷ entry 54 54 Local.moveLeft ∷
+  entry 54 55 Local.moveLeft ∷
   []
-row 55 = -- copyBank
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 59 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 60 11 Local.moveRight ∷ entry 75 11 Local.stayPut ∷ entry 61 13 Local.moveRight ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 55 = -- back/T/1/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 55 2 Local.moveLeft ∷ entry 55 3 Local.moveLeft ∷ entry 55 4 Local.moveLeft ∷
+  entry 55 5 Local.moveLeft ∷ entry 55 6 Local.moveLeft ∷ entry 55 7 Local.moveLeft ∷ entry 55 8 Local.moveLeft ∷ entry 55 9 Local.moveLeft ∷
+  entry 55 10 Local.moveLeft ∷ entry 55 11 Local.moveLeft ∷ entry 55 12 Local.moveLeft ∷ entry 55 13 Local.moveLeft ∷ entry 57 16 Local.moveRight ∷
+  entry 57 17 Local.moveRight ∷ entry 55 16 Local.moveLeft ∷ entry 55 17 Local.moveLeft ∷ entry 57 16 Local.moveRight ∷ entry 57 17 Local.moveRight ∷
+  entry 55 20 Local.moveLeft ∷ entry 55 21 Local.moveLeft ∷ entry 55 22 Local.moveLeft ∷ entry 55 23 Local.moveLeft ∷ entry 55 24 Local.moveLeft ∷
+  entry 55 25 Local.moveLeft ∷ entry 55 26 Local.moveLeft ∷ entry 55 27 Local.moveLeft ∷ entry 55 28 Local.moveLeft ∷ entry 55 29 Local.moveLeft ∷
+  entry 55 30 Local.moveLeft ∷ entry 55 31 Local.moveLeft ∷ entry 55 32 Local.moveLeft ∷ entry 55 33 Local.moveLeft ∷ entry 55 34 Local.moveLeft ∷
+  entry 55 35 Local.moveLeft ∷ entry 55 36 Local.moveLeft ∷ entry 55 37 Local.moveLeft ∷ entry 55 38 Local.moveLeft ∷ entry 55 39 Local.moveLeft ∷
+  entry 55 40 Local.moveLeft ∷ entry 55 41 Local.moveLeft ∷ entry 55 42 Local.moveLeft ∷ entry 55 43 Local.moveLeft ∷ entry 55 44 Local.moveLeft ∷
+  entry 55 45 Local.moveLeft ∷ entry 55 46 Local.moveLeft ∷ entry 55 47 Local.moveLeft ∷ entry 55 48 Local.moveLeft ∷ entry 55 49 Local.moveLeft ∷
+  entry 55 50 Local.moveLeft ∷ entry 55 51 Local.moveLeft ∷ entry 55 52 Local.moveLeft ∷ entry 55 53 Local.moveLeft ∷ entry 55 54 Local.moveLeft ∷
+  entry 55 55 Local.moveLeft ∷
   []
-row 56 = -- resetAlt/T/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 56 7 Local.moveRight ∷ entry 62 8 Local.moveRight ∷ entry 56 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 56 14 Local.moveRight ∷
-  entry 56 15 Local.moveRight ∷ entry 56 16 Local.moveRight ∷ entry 56 17 Local.moveRight ∷ entry 56 18 Local.moveRight ∷ entry 56 19 Local.moveRight ∷
-  entry 56 20 Local.moveRight ∷ entry 56 21 Local.moveRight ∷ entry 56 22 Local.moveRight ∷ entry 56 23 Local.moveRight ∷ entry 56 24 Local.moveRight ∷
-  entry 56 25 Local.moveRight ∷ entry 56 26 Local.moveRight ∷ entry 56 27 Local.moveRight ∷ entry 56 28 Local.moveRight ∷ entry 56 29 Local.moveRight ∷
-  entry 56 30 Local.moveRight ∷ entry 56 31 Local.moveRight ∷ entry 56 32 Local.moveRight ∷ entry 56 33 Local.moveRight ∷ entry 56 34 Local.moveRight ∷
-  entry 56 35 Local.moveRight ∷ entry 56 36 Local.moveRight ∷ entry 56 37 Local.moveRight ∷ entry 56 38 Local.moveRight ∷ entry 56 39 Local.moveRight ∷
-  entry 56 40 Local.moveRight ∷ entry 56 41 Local.moveRight ∷ entry 56 42 Local.moveRight ∷ entry 56 43 Local.moveRight ∷ entry 56 44 Local.moveRight ∷
-  entry 56 45 Local.moveRight ∷ entry 56 46 Local.moveRight ∷ entry 56 47 Local.moveRight ∷ entry 56 48 Local.moveRight ∷ entry 56 49 Local.moveRight ∷
+row 56 = -- copyHome
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 56 2 Local.moveLeft ∷ entry 56 3 Local.moveLeft ∷ entry 56 4 Local.moveLeft ∷
+  entry 58 6 Local.moveRight ∷ entry 56 6 Local.moveLeft ∷ entry 56 7 Local.moveLeft ∷ entry 56 8 Local.moveLeft ∷ entry 56 9 Local.moveLeft ∷
+  entry 56 10 Local.moveLeft ∷ entry 56 11 Local.moveLeft ∷ entry 56 12 Local.moveLeft ∷ entry 56 13 Local.moveLeft ∷ entry 56 14 Local.moveLeft ∷
+  entry 56 15 Local.moveLeft ∷ entry 56 16 Local.moveLeft ∷ entry 56 17 Local.moveLeft ∷ entry 56 18 Local.moveLeft ∷ entry 56 19 Local.moveLeft ∷
+  entry 56 20 Local.moveLeft ∷ entry 56 21 Local.moveLeft ∷ entry 56 22 Local.moveLeft ∷ entry 56 23 Local.moveLeft ∷ entry 56 24 Local.moveLeft ∷
+  entry 56 25 Local.moveLeft ∷ entry 56 26 Local.moveLeft ∷ entry 56 27 Local.moveLeft ∷ entry 56 28 Local.moveLeft ∷ entry 56 29 Local.moveLeft ∷
+  entry 56 30 Local.moveLeft ∷ entry 56 31 Local.moveLeft ∷ entry 56 32 Local.moveLeft ∷ entry 56 33 Local.moveLeft ∷ entry 56 34 Local.moveLeft ∷
+  entry 56 35 Local.moveLeft ∷ entry 56 36 Local.moveLeft ∷ entry 56 37 Local.moveLeft ∷ entry 56 38 Local.moveLeft ∷ entry 56 39 Local.moveLeft ∷
+  entry 56 40 Local.moveLeft ∷ entry 56 41 Local.moveLeft ∷ entry 56 42 Local.moveLeft ∷ entry 56 43 Local.moveLeft ∷ entry 56 44 Local.moveLeft ∷
+  entry 56 45 Local.moveLeft ∷ entry 56 46 Local.moveLeft ∷ entry 56 47 Local.moveLeft ∷ entry 56 48 Local.moveLeft ∷ entry 56 49 Local.moveLeft ∷
+  entry 56 50 Local.moveLeft ∷ entry 56 51 Local.moveLeft ∷ entry 56 52 Local.moveLeft ∷ entry 56 53 Local.moveLeft ∷ entry 56 54 Local.moveLeft ∷
+  entry 56 55 Local.moveLeft ∷
   []
-row 57 = -- toGroup/T/1/0
-  entry 75 0 Local.stayPut ∷ entry 57 1 Local.moveRight ∷ entry 63 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 57 4 Local.moveRight ∷
-  entry 57 5 Local.moveRight ∷ entry 57 6 Local.moveRight ∷ entry 57 7 Local.moveRight ∷ entry 57 8 Local.moveRight ∷ entry 57 9 Local.moveRight ∷
-  entry 57 10 Local.moveRight ∷ entry 57 11 Local.moveRight ∷ entry 57 12 Local.moveRight ∷ entry 57 13 Local.moveRight ∷ entry 57 14 Local.moveRight ∷
-  entry 57 15 Local.moveRight ∷ entry 57 16 Local.moveRight ∷ entry 57 17 Local.moveRight ∷ entry 57 18 Local.moveRight ∷ entry 57 19 Local.moveRight ∷
-  entry 57 20 Local.moveRight ∷ entry 57 21 Local.moveRight ∷ entry 57 22 Local.moveRight ∷ entry 57 23 Local.moveRight ∷ entry 57 24 Local.moveRight ∷
-  entry 57 25 Local.moveRight ∷ entry 57 26 Local.moveRight ∷ entry 57 27 Local.moveRight ∷ entry 57 28 Local.moveRight ∷ entry 57 29 Local.moveRight ∷
-  entry 57 30 Local.moveRight ∷ entry 57 31 Local.moveRight ∷ entry 57 32 Local.moveRight ∷ entry 57 33 Local.moveRight ∷ entry 57 34 Local.moveRight ∷
-  entry 57 35 Local.moveRight ∷ entry 57 36 Local.moveRight ∷ entry 57 37 Local.moveRight ∷ entry 57 38 Local.moveRight ∷ entry 57 39 Local.moveRight ∷
-  entry 57 40 Local.moveRight ∷ entry 57 41 Local.moveRight ∷ entry 57 42 Local.moveRight ∷ entry 57 43 Local.moveRight ∷ entry 57 44 Local.moveRight ∷
-  entry 57 45 Local.moveRight ∷ entry 57 46 Local.moveRight ∷ entry 57 47 Local.moveRight ∷ entry 57 48 Local.moveRight ∷ entry 57 49 Local.moveRight ∷
+row 57 = -- bank/T/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 59 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 57 10 Local.moveRight ∷ entry 57 11 Local.moveRight ∷ entry 60 14 Local.moveRight ∷ entry 60 15 Local.moveRight ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 61 18 Local.moveRight ∷ entry 61 19 Local.moveRight ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 58 = -- toGroup/T/1/1
-  entry 75 0 Local.stayPut ∷ entry 58 1 Local.moveRight ∷ entry 64 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 58 4 Local.moveRight ∷
-  entry 58 5 Local.moveRight ∷ entry 58 6 Local.moveRight ∷ entry 58 7 Local.moveRight ∷ entry 58 8 Local.moveRight ∷ entry 58 9 Local.moveRight ∷
-  entry 58 10 Local.moveRight ∷ entry 58 11 Local.moveRight ∷ entry 58 12 Local.moveRight ∷ entry 58 13 Local.moveRight ∷ entry 58 14 Local.moveRight ∷
-  entry 58 15 Local.moveRight ∷ entry 58 16 Local.moveRight ∷ entry 58 17 Local.moveRight ∷ entry 58 18 Local.moveRight ∷ entry 58 19 Local.moveRight ∷
-  entry 58 20 Local.moveRight ∷ entry 58 21 Local.moveRight ∷ entry 58 22 Local.moveRight ∷ entry 58 23 Local.moveRight ∷ entry 58 24 Local.moveRight ∷
-  entry 58 25 Local.moveRight ∷ entry 58 26 Local.moveRight ∷ entry 58 27 Local.moveRight ∷ entry 58 28 Local.moveRight ∷ entry 58 29 Local.moveRight ∷
-  entry 58 30 Local.moveRight ∷ entry 58 31 Local.moveRight ∷ entry 58 32 Local.moveRight ∷ entry 58 33 Local.moveRight ∷ entry 58 34 Local.moveRight ∷
-  entry 58 35 Local.moveRight ∷ entry 58 36 Local.moveRight ∷ entry 58 37 Local.moveRight ∷ entry 58 38 Local.moveRight ∷ entry 58 39 Local.moveRight ∷
-  entry 58 40 Local.moveRight ∷ entry 58 41 Local.moveRight ∷ entry 58 42 Local.moveRight ∷ entry 58 43 Local.moveRight ∷ entry 58 44 Local.moveRight ∷
-  entry 58 45 Local.moveRight ∷ entry 58 46 Local.moveRight ∷ entry 58 47 Local.moveRight ∷ entry 58 48 Local.moveRight ∷ entry 58 49 Local.moveRight ∷
+row 58 = -- copyBank
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 62 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 58 10 Local.moveRight ∷ entry 58 11 Local.moveRight ∷ entry 63 14 Local.moveRight ∷ entry 63 15 Local.moveRight ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 64 18 Local.moveRight ∷ entry 64 19 Local.moveRight ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 59 = -- copyFinish
-  entry 75 0 Local.stayPut ∷ entry 59 1 Local.moveRight ∷ entry 59 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 65 5 Local.moveRight ∷
-  entry 59 5 Local.moveRight ∷ entry 59 6 Local.moveRight ∷ entry 59 7 Local.moveRight ∷ entry 59 8 Local.moveRight ∷ entry 59 9 Local.moveRight ∷
-  entry 59 10 Local.moveRight ∷ entry 59 11 Local.moveRight ∷ entry 59 12 Local.moveRight ∷ entry 59 13 Local.moveRight ∷ entry 59 14 Local.moveRight ∷
-  entry 59 15 Local.moveRight ∷ entry 59 16 Local.moveRight ∷ entry 59 17 Local.moveRight ∷ entry 59 18 Local.moveRight ∷ entry 59 19 Local.moveRight ∷
+row 59 = -- resetAlt/T/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 59 7 Local.moveRight ∷ entry 65 8 Local.moveRight ∷ entry 59 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
   entry 59 20 Local.moveRight ∷ entry 59 21 Local.moveRight ∷ entry 59 22 Local.moveRight ∷ entry 59 23 Local.moveRight ∷ entry 59 24 Local.moveRight ∷
   entry 59 25 Local.moveRight ∷ entry 59 26 Local.moveRight ∷ entry 59 27 Local.moveRight ∷ entry 59 28 Local.moveRight ∷ entry 59 29 Local.moveRight ∷
   entry 59 30 Local.moveRight ∷ entry 59 31 Local.moveRight ∷ entry 59 32 Local.moveRight ∷ entry 59 33 Local.moveRight ∷ entry 59 34 Local.moveRight ∷
   entry 59 35 Local.moveRight ∷ entry 59 36 Local.moveRight ∷ entry 59 37 Local.moveRight ∷ entry 59 38 Local.moveRight ∷ entry 59 39 Local.moveRight ∷
   entry 59 40 Local.moveRight ∷ entry 59 41 Local.moveRight ∷ entry 59 42 Local.moveRight ∷ entry 59 43 Local.moveRight ∷ entry 59 44 Local.moveRight ∷
   entry 59 45 Local.moveRight ∷ entry 59 46 Local.moveRight ∷ entry 59 47 Local.moveRight ∷ entry 59 48 Local.moveRight ∷ entry 59 49 Local.moveRight ∷
+  entry 59 50 Local.moveRight ∷ entry 59 51 Local.moveRight ∷ entry 59 52 Local.moveRight ∷ entry 59 53 Local.moveRight ∷ entry 59 54 Local.moveRight ∷
+  entry 59 55 Local.moveRight ∷
   []
-row 60 = -- copyToChild/0
-  entry 75 0 Local.stayPut ∷ entry 60 1 Local.moveRight ∷ entry 60 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 66 4 Local.moveRight ∷
+row 60 = -- toGroup/T/1/0
+  entry 79 0 Local.stayPut ∷ entry 60 1 Local.moveRight ∷ entry 66 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 60 4 Local.moveRight ∷
   entry 60 5 Local.moveRight ∷ entry 60 6 Local.moveRight ∷ entry 60 7 Local.moveRight ∷ entry 60 8 Local.moveRight ∷ entry 60 9 Local.moveRight ∷
   entry 60 10 Local.moveRight ∷ entry 60 11 Local.moveRight ∷ entry 60 12 Local.moveRight ∷ entry 60 13 Local.moveRight ∷ entry 60 14 Local.moveRight ∷
   entry 60 15 Local.moveRight ∷ entry 60 16 Local.moveRight ∷ entry 60 17 Local.moveRight ∷ entry 60 18 Local.moveRight ∷ entry 60 19 Local.moveRight ∷
@@ -759,9 +879,11 @@ row 60 = -- copyToChild/0
   entry 60 35 Local.moveRight ∷ entry 60 36 Local.moveRight ∷ entry 60 37 Local.moveRight ∷ entry 60 38 Local.moveRight ∷ entry 60 39 Local.moveRight ∷
   entry 60 40 Local.moveRight ∷ entry 60 41 Local.moveRight ∷ entry 60 42 Local.moveRight ∷ entry 60 43 Local.moveRight ∷ entry 60 44 Local.moveRight ∷
   entry 60 45 Local.moveRight ∷ entry 60 46 Local.moveRight ∷ entry 60 47 Local.moveRight ∷ entry 60 48 Local.moveRight ∷ entry 60 49 Local.moveRight ∷
+  entry 60 50 Local.moveRight ∷ entry 60 51 Local.moveRight ∷ entry 60 52 Local.moveRight ∷ entry 60 53 Local.moveRight ∷ entry 60 54 Local.moveRight ∷
+  entry 60 55 Local.moveRight ∷
   []
-row 61 = -- copyToChild/1
-  entry 75 0 Local.stayPut ∷ entry 61 1 Local.moveRight ∷ entry 61 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 67 4 Local.moveRight ∷
+row 61 = -- toGroup/T/1/1
+  entry 79 0 Local.stayPut ∷ entry 61 1 Local.moveRight ∷ entry 67 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 61 4 Local.moveRight ∷
   entry 61 5 Local.moveRight ∷ entry 61 6 Local.moveRight ∷ entry 61 7 Local.moveRight ∷ entry 61 8 Local.moveRight ∷ entry 61 9 Local.moveRight ∷
   entry 61 10 Local.moveRight ∷ entry 61 11 Local.moveRight ∷ entry 61 12 Local.moveRight ∷ entry 61 13 Local.moveRight ∷ entry 61 14 Local.moveRight ∷
   entry 61 15 Local.moveRight ∷ entry 61 16 Local.moveRight ∷ entry 61 17 Local.moveRight ∷ entry 61 18 Local.moveRight ∷ entry 61 19 Local.moveRight ∷
@@ -771,23 +893,27 @@ row 61 = -- copyToChild/1
   entry 61 35 Local.moveRight ∷ entry 61 36 Local.moveRight ∷ entry 61 37 Local.moveRight ∷ entry 61 38 Local.moveRight ∷ entry 61 39 Local.moveRight ∷
   entry 61 40 Local.moveRight ∷ entry 61 41 Local.moveRight ∷ entry 61 42 Local.moveRight ∷ entry 61 43 Local.moveRight ∷ entry 61 44 Local.moveRight ∷
   entry 61 45 Local.moveRight ∷ entry 61 46 Local.moveRight ∷ entry 61 47 Local.moveRight ∷ entry 61 48 Local.moveRight ∷ entry 61 49 Local.moveRight ∷
+  entry 61 50 Local.moveRight ∷ entry 61 51 Local.moveRight ∷ entry 61 52 Local.moveRight ∷ entry 61 53 Local.moveRight ∷ entry 61 54 Local.moveRight ∷
+  entry 61 55 Local.moveRight ∷
   []
-row 62 = -- resetData/T/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 68 3 Local.moveLeft ∷ entry 68 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 68 7 Local.moveLeft ∷ entry 75 8 Local.stayPut ∷ entry 68 9 Local.moveLeft ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 75 14 Local.stayPut ∷
-  entry 62 14 Local.moveRight ∷ entry 75 16 Local.stayPut ∷ entry 62 16 Local.moveRight ∷ entry 75 18 Local.stayPut ∷ entry 62 18 Local.moveRight ∷
-  entry 75 20 Local.stayPut ∷ entry 62 20 Local.moveRight ∷ entry 75 22 Local.stayPut ∷ entry 62 22 Local.moveRight ∷ entry 75 24 Local.stayPut ∷
-  entry 62 24 Local.moveRight ∷ entry 75 26 Local.stayPut ∷ entry 62 26 Local.moveRight ∷ entry 75 28 Local.stayPut ∷ entry 62 28 Local.moveRight ∷
-  entry 75 30 Local.stayPut ∷ entry 62 30 Local.moveRight ∷ entry 75 32 Local.stayPut ∷ entry 62 32 Local.moveRight ∷ entry 75 34 Local.stayPut ∷
-  entry 62 34 Local.moveRight ∷ entry 75 36 Local.stayPut ∷ entry 62 36 Local.moveRight ∷ entry 75 38 Local.stayPut ∷ entry 62 38 Local.moveRight ∷
-  entry 75 40 Local.stayPut ∷ entry 62 40 Local.moveRight ∷ entry 75 42 Local.stayPut ∷ entry 62 42 Local.moveRight ∷ entry 75 44 Local.stayPut ∷
-  entry 62 44 Local.moveRight ∷ entry 75 46 Local.stayPut ∷ entry 62 46 Local.moveRight ∷ entry 75 48 Local.stayPut ∷ entry 62 48 Local.moveRight ∷
+row 62 = -- copyFinish
+  entry 79 0 Local.stayPut ∷ entry 62 1 Local.moveRight ∷ entry 62 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 68 5 Local.moveRight ∷
+  entry 62 5 Local.moveRight ∷ entry 62 6 Local.moveRight ∷ entry 62 7 Local.moveRight ∷ entry 62 8 Local.moveRight ∷ entry 62 9 Local.moveRight ∷
+  entry 62 10 Local.moveRight ∷ entry 62 11 Local.moveRight ∷ entry 62 12 Local.moveRight ∷ entry 62 13 Local.moveRight ∷ entry 62 14 Local.moveRight ∷
+  entry 62 15 Local.moveRight ∷ entry 62 16 Local.moveRight ∷ entry 62 17 Local.moveRight ∷ entry 62 18 Local.moveRight ∷ entry 62 19 Local.moveRight ∷
+  entry 62 20 Local.moveRight ∷ entry 62 21 Local.moveRight ∷ entry 62 22 Local.moveRight ∷ entry 62 23 Local.moveRight ∷ entry 62 24 Local.moveRight ∷
+  entry 62 25 Local.moveRight ∷ entry 62 26 Local.moveRight ∷ entry 62 27 Local.moveRight ∷ entry 62 28 Local.moveRight ∷ entry 62 29 Local.moveRight ∷
+  entry 62 30 Local.moveRight ∷ entry 62 31 Local.moveRight ∷ entry 62 32 Local.moveRight ∷ entry 62 33 Local.moveRight ∷ entry 62 34 Local.moveRight ∷
+  entry 62 35 Local.moveRight ∷ entry 62 36 Local.moveRight ∷ entry 62 37 Local.moveRight ∷ entry 62 38 Local.moveRight ∷ entry 62 39 Local.moveRight ∷
+  entry 62 40 Local.moveRight ∷ entry 62 41 Local.moveRight ∷ entry 62 42 Local.moveRight ∷ entry 62 43 Local.moveRight ∷ entry 62 44 Local.moveRight ∷
+  entry 62 45 Local.moveRight ∷ entry 62 46 Local.moveRight ∷ entry 62 47 Local.moveRight ∷ entry 62 48 Local.moveRight ∷ entry 62 49 Local.moveRight ∷
+  entry 62 50 Local.moveRight ∷ entry 62 51 Local.moveRight ∷ entry 62 52 Local.moveRight ∷ entry 62 53 Local.moveRight ∷ entry 62 54 Local.moveRight ∷
+  entry 62 55 Local.moveRight ∷
   []
-row 63 = -- toAlt/T/1/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 63 7 Local.moveRight ∷ entry 69 8 Local.moveRight ∷ entry 63 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 63 14 Local.moveRight ∷
+row 63 = -- copyToChild/0
+  entry 79 0 Local.stayPut ∷ entry 63 1 Local.moveRight ∷ entry 63 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 69 4 Local.moveRight ∷
+  entry 63 5 Local.moveRight ∷ entry 63 6 Local.moveRight ∷ entry 63 7 Local.moveRight ∷ entry 63 8 Local.moveRight ∷ entry 63 9 Local.moveRight ∷
+  entry 63 10 Local.moveRight ∷ entry 63 11 Local.moveRight ∷ entry 63 12 Local.moveRight ∷ entry 63 13 Local.moveRight ∷ entry 63 14 Local.moveRight ∷
   entry 63 15 Local.moveRight ∷ entry 63 16 Local.moveRight ∷ entry 63 17 Local.moveRight ∷ entry 63 18 Local.moveRight ∷ entry 63 19 Local.moveRight ∷
   entry 63 20 Local.moveRight ∷ entry 63 21 Local.moveRight ∷ entry 63 22 Local.moveRight ∷ entry 63 23 Local.moveRight ∷ entry 63 24 Local.moveRight ∷
   entry 63 25 Local.moveRight ∷ entry 63 26 Local.moveRight ∷ entry 63 27 Local.moveRight ∷ entry 63 28 Local.moveRight ∷ entry 63 29 Local.moveRight ∷
@@ -795,11 +921,13 @@ row 63 = -- toAlt/T/1/0
   entry 63 35 Local.moveRight ∷ entry 63 36 Local.moveRight ∷ entry 63 37 Local.moveRight ∷ entry 63 38 Local.moveRight ∷ entry 63 39 Local.moveRight ∷
   entry 63 40 Local.moveRight ∷ entry 63 41 Local.moveRight ∷ entry 63 42 Local.moveRight ∷ entry 63 43 Local.moveRight ∷ entry 63 44 Local.moveRight ∷
   entry 63 45 Local.moveRight ∷ entry 63 46 Local.moveRight ∷ entry 63 47 Local.moveRight ∷ entry 63 48 Local.moveRight ∷ entry 63 49 Local.moveRight ∷
+  entry 63 50 Local.moveRight ∷ entry 63 51 Local.moveRight ∷ entry 63 52 Local.moveRight ∷ entry 63 53 Local.moveRight ∷ entry 63 54 Local.moveRight ∷
+  entry 63 55 Local.moveRight ∷
   []
-row 64 = -- toAlt/T/1/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 64 7 Local.moveRight ∷ entry 70 8 Local.moveRight ∷ entry 64 9 Local.moveRight ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 64 14 Local.moveRight ∷
+row 64 = -- copyToChild/1
+  entry 79 0 Local.stayPut ∷ entry 64 1 Local.moveRight ∷ entry 64 2 Local.moveRight ∷ entry 79 3 Local.stayPut ∷ entry 70 4 Local.moveRight ∷
+  entry 64 5 Local.moveRight ∷ entry 64 6 Local.moveRight ∷ entry 64 7 Local.moveRight ∷ entry 64 8 Local.moveRight ∷ entry 64 9 Local.moveRight ∷
+  entry 64 10 Local.moveRight ∷ entry 64 11 Local.moveRight ∷ entry 64 12 Local.moveRight ∷ entry 64 13 Local.moveRight ∷ entry 64 14 Local.moveRight ∷
   entry 64 15 Local.moveRight ∷ entry 64 16 Local.moveRight ∷ entry 64 17 Local.moveRight ∷ entry 64 18 Local.moveRight ∷ entry 64 19 Local.moveRight ∷
   entry 64 20 Local.moveRight ∷ entry 64 21 Local.moveRight ∷ entry 64 22 Local.moveRight ∷ entry 64 23 Local.moveRight ∷ entry 64 24 Local.moveRight ∷
   entry 64 25 Local.moveRight ∷ entry 64 26 Local.moveRight ∷ entry 64 27 Local.moveRight ∷ entry 64 28 Local.moveRight ∷ entry 64 29 Local.moveRight ∷
@@ -807,102 +935,176 @@ row 64 = -- toAlt/T/1/1
   entry 64 35 Local.moveRight ∷ entry 64 36 Local.moveRight ∷ entry 64 37 Local.moveRight ∷ entry 64 38 Local.moveRight ∷ entry 64 39 Local.moveRight ∷
   entry 64 40 Local.moveRight ∷ entry 64 41 Local.moveRight ∷ entry 64 42 Local.moveRight ∷ entry 64 43 Local.moveRight ∷ entry 64 44 Local.moveRight ∷
   entry 64 45 Local.moveRight ∷ entry 64 46 Local.moveRight ∷ entry 64 47 Local.moveRight ∷ entry 64 48 Local.moveRight ∷ entry 64 49 Local.moveRight ∷
+  entry 64 50 Local.moveRight ∷ entry 64 51 Local.moveRight ∷ entry 64 52 Local.moveRight ∷ entry 64 53 Local.moveRight ∷ entry 64 54 Local.moveRight ∷
+  entry 64 55 Local.moveRight ∷
   []
-row 65 = -- copyClear
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 2 2 Local.moveRight ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 65 10 Local.moveRight ∷ entry 75 12 Local.stayPut ∷ entry 65 12 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 65 = -- resetData/T/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 71 3 Local.moveLeft ∷ entry 71 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 71 7 Local.moveLeft ∷ entry 79 8 Local.stayPut ∷ entry 71 9 Local.moveLeft ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 79 20 Local.stayPut ∷ entry 65 20 Local.moveRight ∷ entry 79 22 Local.stayPut ∷ entry 65 22 Local.moveRight ∷ entry 79 24 Local.stayPut ∷
+  entry 65 24 Local.moveRight ∷ entry 79 26 Local.stayPut ∷ entry 65 26 Local.moveRight ∷ entry 79 28 Local.stayPut ∷ entry 65 28 Local.moveRight ∷
+  entry 79 30 Local.stayPut ∷ entry 65 30 Local.moveRight ∷ entry 79 32 Local.stayPut ∷ entry 65 32 Local.moveRight ∷ entry 79 34 Local.stayPut ∷
+  entry 65 34 Local.moveRight ∷ entry 79 36 Local.stayPut ∷ entry 65 36 Local.moveRight ∷ entry 79 38 Local.stayPut ∷ entry 65 38 Local.moveRight ∷
+  entry 79 40 Local.stayPut ∷ entry 65 40 Local.moveRight ∷ entry 79 42 Local.stayPut ∷ entry 65 42 Local.moveRight ∷ entry 79 44 Local.stayPut ∷
+  entry 65 44 Local.moveRight ∷ entry 79 46 Local.stayPut ∷ entry 65 46 Local.moveRight ∷ entry 79 48 Local.stayPut ∷ entry 65 48 Local.moveRight ∷
+  entry 79 50 Local.stayPut ∷ entry 65 50 Local.moveRight ∷ entry 79 52 Local.stayPut ∷ entry 65 52 Local.moveRight ∷ entry 79 54 Local.stayPut ∷
+  entry 65 54 Local.moveRight ∷
   []
-row 66 = -- copyChild/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 71 11 Local.moveLeft ∷ entry 66 11 Local.moveRight ∷ entry 71 11 Local.moveLeft ∷ entry 66 13 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 66 = -- toAlt/T/1/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 66 7 Local.moveRight ∷ entry 72 8 Local.moveRight ∷ entry 66 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 66 20 Local.moveRight ∷ entry 66 21 Local.moveRight ∷ entry 66 22 Local.moveRight ∷ entry 66 23 Local.moveRight ∷ entry 66 24 Local.moveRight ∷
+  entry 66 25 Local.moveRight ∷ entry 66 26 Local.moveRight ∷ entry 66 27 Local.moveRight ∷ entry 66 28 Local.moveRight ∷ entry 66 29 Local.moveRight ∷
+  entry 66 30 Local.moveRight ∷ entry 66 31 Local.moveRight ∷ entry 66 32 Local.moveRight ∷ entry 66 33 Local.moveRight ∷ entry 66 34 Local.moveRight ∷
+  entry 66 35 Local.moveRight ∷ entry 66 36 Local.moveRight ∷ entry 66 37 Local.moveRight ∷ entry 66 38 Local.moveRight ∷ entry 66 39 Local.moveRight ∷
+  entry 66 40 Local.moveRight ∷ entry 66 41 Local.moveRight ∷ entry 66 42 Local.moveRight ∷ entry 66 43 Local.moveRight ∷ entry 66 44 Local.moveRight ∷
+  entry 66 45 Local.moveRight ∷ entry 66 46 Local.moveRight ∷ entry 66 47 Local.moveRight ∷ entry 66 48 Local.moveRight ∷ entry 66 49 Local.moveRight ∷
+  entry 66 50 Local.moveRight ∷ entry 66 51 Local.moveRight ∷ entry 66 52 Local.moveRight ∷ entry 66 53 Local.moveRight ∷ entry 66 54 Local.moveRight ∷
+  entry 66 55 Local.moveRight ∷
   []
-row 67 = -- copyChild/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 71 13 Local.moveLeft ∷ entry 67 11 Local.moveRight ∷ entry 71 13 Local.moveLeft ∷ entry 67 13 Local.moveRight ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 67 = -- toAlt/T/1/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 67 7 Local.moveRight ∷ entry 73 8 Local.moveRight ∷ entry 67 9 Local.moveRight ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 67 20 Local.moveRight ∷ entry 67 21 Local.moveRight ∷ entry 67 22 Local.moveRight ∷ entry 67 23 Local.moveRight ∷ entry 67 24 Local.moveRight ∷
+  entry 67 25 Local.moveRight ∷ entry 67 26 Local.moveRight ∷ entry 67 27 Local.moveRight ∷ entry 67 28 Local.moveRight ∷ entry 67 29 Local.moveRight ∷
+  entry 67 30 Local.moveRight ∷ entry 67 31 Local.moveRight ∷ entry 67 32 Local.moveRight ∷ entry 67 33 Local.moveRight ∷ entry 67 34 Local.moveRight ∷
+  entry 67 35 Local.moveRight ∷ entry 67 36 Local.moveRight ∷ entry 67 37 Local.moveRight ∷ entry 67 38 Local.moveRight ∷ entry 67 39 Local.moveRight ∷
+  entry 67 40 Local.moveRight ∷ entry 67 41 Local.moveRight ∷ entry 67 42 Local.moveRight ∷ entry 67 43 Local.moveRight ∷ entry 67 44 Local.moveRight ∷
+  entry 67 45 Local.moveRight ∷ entry 67 46 Local.moveRight ∷ entry 67 47 Local.moveRight ∷ entry 67 48 Local.moveRight ∷ entry 67 49 Local.moveRight ∷
+  entry 67 50 Local.moveRight ∷ entry 67 51 Local.moveRight ∷ entry 67 52 Local.moveRight ∷ entry 67 53 Local.moveRight ∷ entry 67 54 Local.moveRight ∷
+  entry 67 55 Local.moveRight ∷
   []
-row 68 = -- endAlt/T/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 15 8 Local.moveLeft ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 68 14 Local.moveLeft ∷
-  entry 68 15 Local.moveLeft ∷ entry 68 16 Local.moveLeft ∷ entry 68 17 Local.moveLeft ∷ entry 68 18 Local.moveLeft ∷ entry 68 19 Local.moveLeft ∷
-  entry 68 20 Local.moveLeft ∷ entry 68 21 Local.moveLeft ∷ entry 68 22 Local.moveLeft ∷ entry 68 23 Local.moveLeft ∷ entry 68 24 Local.moveLeft ∷
-  entry 68 25 Local.moveLeft ∷ entry 68 26 Local.moveLeft ∷ entry 68 27 Local.moveLeft ∷ entry 68 28 Local.moveLeft ∷ entry 68 29 Local.moveLeft ∷
-  entry 68 30 Local.moveLeft ∷ entry 68 31 Local.moveLeft ∷ entry 68 32 Local.moveLeft ∷ entry 68 33 Local.moveLeft ∷ entry 68 34 Local.moveLeft ∷
-  entry 68 35 Local.moveLeft ∷ entry 68 36 Local.moveLeft ∷ entry 68 37 Local.moveLeft ∷ entry 68 38 Local.moveLeft ∷ entry 68 39 Local.moveLeft ∷
-  entry 68 40 Local.moveLeft ∷ entry 68 41 Local.moveLeft ∷ entry 68 42 Local.moveLeft ∷ entry 68 43 Local.moveLeft ∷ entry 68 44 Local.moveLeft ∷
-  entry 68 45 Local.moveLeft ∷ entry 68 46 Local.moveLeft ∷ entry 68 47 Local.moveLeft ∷ entry 68 48 Local.moveLeft ∷ entry 68 49 Local.moveLeft ∷
+row 68 = -- copyClear
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 74 2 Local.moveLeft ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 68 10 Local.moveRight ∷ entry 68 11 Local.moveRight ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 68 12 Local.moveRight ∷
+  entry 68 13 Local.moveRight ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 68 16 Local.moveRight ∷ entry 68 17 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 69 = -- data/T/1/0
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 49 15 Local.moveLeft ∷
-  entry 69 15 Local.moveRight ∷ entry 49 15 Local.moveLeft ∷ entry 69 17 Local.moveRight ∷ entry 49 19 Local.moveLeft ∷ entry 69 19 Local.moveRight ∷
-  entry 49 19 Local.moveLeft ∷ entry 69 21 Local.moveRight ∷ entry 52 23 Local.moveLeft ∷ entry 69 23 Local.moveRight ∷ entry 52 23 Local.moveLeft ∷
-  entry 69 25 Local.moveRight ∷ entry 49 27 Local.moveLeft ∷ entry 69 27 Local.moveRight ∷ entry 49 27 Local.moveLeft ∷ entry 69 29 Local.moveRight ∷
-  entry 49 31 Local.moveLeft ∷ entry 69 31 Local.moveRight ∷ entry 49 31 Local.moveLeft ∷ entry 69 33 Local.moveRight ∷ entry 52 35 Local.moveLeft ∷
-  entry 69 35 Local.moveRight ∷ entry 52 35 Local.moveLeft ∷ entry 69 37 Local.moveRight ∷ entry 49 39 Local.moveLeft ∷ entry 69 39 Local.moveRight ∷
-  entry 49 39 Local.moveLeft ∷ entry 69 41 Local.moveRight ∷ entry 49 43 Local.moveLeft ∷ entry 69 43 Local.moveRight ∷ entry 49 43 Local.moveLeft ∷
-  entry 69 45 Local.moveRight ∷ entry 52 47 Local.moveLeft ∷ entry 69 47 Local.moveRight ∷ entry 52 47 Local.moveLeft ∷ entry 69 49 Local.moveRight ∷
+row 69 = -- copyChild/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 69 10 Local.moveRight ∷ entry 69 11 Local.moveRight ∷ entry 75 14 Local.moveLeft ∷ entry 75 15 Local.moveLeft ∷ entry 69 14 Local.moveRight ∷
+  entry 69 15 Local.moveRight ∷ entry 75 14 Local.moveLeft ∷ entry 75 15 Local.moveLeft ∷ entry 69 18 Local.moveRight ∷ entry 69 19 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 70 = -- data/T/1/1
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 75 4 Local.stayPut ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 75 10 Local.stayPut ∷ entry 75 11 Local.stayPut ∷ entry 75 12 Local.stayPut ∷ entry 75 13 Local.stayPut ∷ entry 52 17 Local.moveLeft ∷
-  entry 70 15 Local.moveRight ∷ entry 52 17 Local.moveLeft ∷ entry 70 17 Local.moveRight ∷ entry 52 21 Local.moveLeft ∷ entry 70 19 Local.moveRight ∷
-  entry 52 21 Local.moveLeft ∷ entry 70 21 Local.moveRight ∷ entry 52 25 Local.moveLeft ∷ entry 70 23 Local.moveRight ∷ entry 52 25 Local.moveLeft ∷
-  entry 70 25 Local.moveRight ∷ entry 49 29 Local.moveLeft ∷ entry 70 27 Local.moveRight ∷ entry 49 29 Local.moveLeft ∷ entry 70 29 Local.moveRight ∷
-  entry 49 33 Local.moveLeft ∷ entry 70 31 Local.moveRight ∷ entry 49 33 Local.moveLeft ∷ entry 70 33 Local.moveRight ∷ entry 49 37 Local.moveLeft ∷
-  entry 70 35 Local.moveRight ∷ entry 49 37 Local.moveLeft ∷ entry 70 37 Local.moveRight ∷ entry 52 41 Local.moveLeft ∷ entry 70 39 Local.moveRight ∷
-  entry 52 41 Local.moveLeft ∷ entry 70 41 Local.moveRight ∷ entry 52 45 Local.moveLeft ∷ entry 70 43 Local.moveRight ∷ entry 52 45 Local.moveLeft ∷
-  entry 70 45 Local.moveRight ∷ entry 52 49 Local.moveLeft ∷ entry 70 47 Local.moveRight ∷ entry 52 49 Local.moveLeft ∷ entry 70 49 Local.moveRight ∷
+row 70 = -- copyChild/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 70 10 Local.moveRight ∷ entry 70 11 Local.moveRight ∷ entry 75 18 Local.moveLeft ∷ entry 75 19 Local.moveLeft ∷ entry 70 14 Local.moveRight ∷
+  entry 70 15 Local.moveRight ∷ entry 75 18 Local.moveLeft ∷ entry 75 19 Local.moveLeft ∷ entry 70 18 Local.moveRight ∷ entry 70 19 Local.moveRight ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
   []
-row 71 = -- copyBackToParent
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 75 2 Local.stayPut ∷ entry 75 3 Local.stayPut ∷ entry 72 4 Local.moveLeft ∷
-  entry 75 5 Local.stayPut ∷ entry 75 6 Local.stayPut ∷ entry 75 7 Local.stayPut ∷ entry 75 8 Local.stayPut ∷ entry 75 9 Local.stayPut ∷
-  entry 71 10 Local.moveLeft ∷ entry 71 11 Local.moveLeft ∷ entry 71 12 Local.moveLeft ∷ entry 71 13 Local.moveLeft ∷ entry 75 14 Local.stayPut ∷
-  entry 75 15 Local.stayPut ∷ entry 75 16 Local.stayPut ∷ entry 75 17 Local.stayPut ∷ entry 75 18 Local.stayPut ∷ entry 75 19 Local.stayPut ∷
-  entry 75 20 Local.stayPut ∷ entry 75 21 Local.stayPut ∷ entry 75 22 Local.stayPut ∷ entry 75 23 Local.stayPut ∷ entry 75 24 Local.stayPut ∷
-  entry 75 25 Local.stayPut ∷ entry 75 26 Local.stayPut ∷ entry 75 27 Local.stayPut ∷ entry 75 28 Local.stayPut ∷ entry 75 29 Local.stayPut ∷
-  entry 75 30 Local.stayPut ∷ entry 75 31 Local.stayPut ∷ entry 75 32 Local.stayPut ∷ entry 75 33 Local.stayPut ∷ entry 75 34 Local.stayPut ∷
-  entry 75 35 Local.stayPut ∷ entry 75 36 Local.stayPut ∷ entry 75 37 Local.stayPut ∷ entry 75 38 Local.stayPut ∷ entry 75 39 Local.stayPut ∷
-  entry 75 40 Local.stayPut ∷ entry 75 41 Local.stayPut ∷ entry 75 42 Local.stayPut ∷ entry 75 43 Local.stayPut ∷ entry 75 44 Local.stayPut ∷
-  entry 75 45 Local.stayPut ∷ entry 75 46 Local.stayPut ∷ entry 75 47 Local.stayPut ∷ entry 75 48 Local.stayPut ∷ entry 75 49 Local.stayPut ∷
+row 71 = -- endAlt/T/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 18 8 Local.moveLeft ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 71 20 Local.moveLeft ∷ entry 71 21 Local.moveLeft ∷ entry 71 22 Local.moveLeft ∷ entry 71 23 Local.moveLeft ∷ entry 71 24 Local.moveLeft ∷
+  entry 71 25 Local.moveLeft ∷ entry 71 26 Local.moveLeft ∷ entry 71 27 Local.moveLeft ∷ entry 71 28 Local.moveLeft ∷ entry 71 29 Local.moveLeft ∷
+  entry 71 30 Local.moveLeft ∷ entry 71 31 Local.moveLeft ∷ entry 71 32 Local.moveLeft ∷ entry 71 33 Local.moveLeft ∷ entry 71 34 Local.moveLeft ∷
+  entry 71 35 Local.moveLeft ∷ entry 71 36 Local.moveLeft ∷ entry 71 37 Local.moveLeft ∷ entry 71 38 Local.moveLeft ∷ entry 71 39 Local.moveLeft ∷
+  entry 71 40 Local.moveLeft ∷ entry 71 41 Local.moveLeft ∷ entry 71 42 Local.moveLeft ∷ entry 71 43 Local.moveLeft ∷ entry 71 44 Local.moveLeft ∷
+  entry 71 45 Local.moveLeft ∷ entry 71 46 Local.moveLeft ∷ entry 71 47 Local.moveLeft ∷ entry 71 48 Local.moveLeft ∷ entry 71 49 Local.moveLeft ∷
+  entry 71 50 Local.moveLeft ∷ entry 71 51 Local.moveLeft ∷ entry 71 52 Local.moveLeft ∷ entry 71 53 Local.moveLeft ∷ entry 71 54 Local.moveLeft ∷
+  entry 71 55 Local.moveLeft ∷
   []
-row 72 = -- copyBack
-  entry 75 0 Local.stayPut ∷ entry 75 1 Local.stayPut ∷ entry 72 2 Local.moveLeft ∷ entry 72 3 Local.moveLeft ∷ entry 72 4 Local.moveLeft ∷
-  entry 72 5 Local.moveLeft ∷ entry 72 6 Local.moveLeft ∷ entry 72 7 Local.moveLeft ∷ entry 72 8 Local.moveLeft ∷ entry 72 9 Local.moveLeft ∷
-  entry 72 10 Local.moveLeft ∷ entry 55 10 Local.moveRight ∷ entry 72 12 Local.moveLeft ∷ entry 55 12 Local.moveRight ∷ entry 72 14 Local.moveLeft ∷
-  entry 72 15 Local.moveLeft ∷ entry 72 16 Local.moveLeft ∷ entry 72 17 Local.moveLeft ∷ entry 72 18 Local.moveLeft ∷ entry 72 19 Local.moveLeft ∷
-  entry 72 20 Local.moveLeft ∷ entry 72 21 Local.moveLeft ∷ entry 72 22 Local.moveLeft ∷ entry 72 23 Local.moveLeft ∷ entry 72 24 Local.moveLeft ∷
-  entry 72 25 Local.moveLeft ∷ entry 72 26 Local.moveLeft ∷ entry 72 27 Local.moveLeft ∷ entry 72 28 Local.moveLeft ∷ entry 72 29 Local.moveLeft ∷
-  entry 72 30 Local.moveLeft ∷ entry 72 31 Local.moveLeft ∷ entry 72 32 Local.moveLeft ∷ entry 72 33 Local.moveLeft ∷ entry 72 34 Local.moveLeft ∷
-  entry 72 35 Local.moveLeft ∷ entry 72 36 Local.moveLeft ∷ entry 72 37 Local.moveLeft ∷ entry 72 38 Local.moveLeft ∷ entry 72 39 Local.moveLeft ∷
-  entry 72 40 Local.moveLeft ∷ entry 72 41 Local.moveLeft ∷ entry 72 42 Local.moveLeft ∷ entry 72 43 Local.moveLeft ∷ entry 72 44 Local.moveLeft ∷
-  entry 72 45 Local.moveLeft ∷ entry 72 46 Local.moveLeft ∷ entry 72 47 Local.moveLeft ∷ entry 72 48 Local.moveLeft ∷ entry 72 49 Local.moveLeft ∷
+row 72 = -- data/T/1/0
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 52 21 Local.moveLeft ∷ entry 72 21 Local.moveRight ∷ entry 52 21 Local.moveLeft ∷ entry 72 23 Local.moveRight ∷ entry 52 25 Local.moveLeft ∷
+  entry 72 25 Local.moveRight ∷ entry 52 25 Local.moveLeft ∷ entry 72 27 Local.moveRight ∷ entry 55 29 Local.moveLeft ∷ entry 72 29 Local.moveRight ∷
+  entry 55 29 Local.moveLeft ∷ entry 72 31 Local.moveRight ∷ entry 52 33 Local.moveLeft ∷ entry 72 33 Local.moveRight ∷ entry 52 33 Local.moveLeft ∷
+  entry 72 35 Local.moveRight ∷ entry 52 37 Local.moveLeft ∷ entry 72 37 Local.moveRight ∷ entry 52 37 Local.moveLeft ∷ entry 72 39 Local.moveRight ∷
+  entry 55 41 Local.moveLeft ∷ entry 72 41 Local.moveRight ∷ entry 55 41 Local.moveLeft ∷ entry 72 43 Local.moveRight ∷ entry 52 45 Local.moveLeft ∷
+  entry 72 45 Local.moveRight ∷ entry 52 45 Local.moveLeft ∷ entry 72 47 Local.moveRight ∷ entry 52 49 Local.moveLeft ∷ entry 72 49 Local.moveRight ∷
+  entry 52 49 Local.moveLeft ∷ entry 72 51 Local.moveRight ∷ entry 55 53 Local.moveLeft ∷ entry 72 53 Local.moveRight ∷ entry 55 53 Local.moveLeft ∷
+  entry 72 55 Local.moveRight ∷
+  []
+row 73 = -- data/T/1/1
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 79 10 Local.stayPut ∷ entry 79 11 Local.stayPut ∷ entry 79 12 Local.stayPut ∷ entry 79 13 Local.stayPut ∷ entry 79 14 Local.stayPut ∷
+  entry 79 15 Local.stayPut ∷ entry 79 16 Local.stayPut ∷ entry 79 17 Local.stayPut ∷ entry 79 18 Local.stayPut ∷ entry 79 19 Local.stayPut ∷
+  entry 55 23 Local.moveLeft ∷ entry 73 21 Local.moveRight ∷ entry 55 23 Local.moveLeft ∷ entry 73 23 Local.moveRight ∷ entry 55 27 Local.moveLeft ∷
+  entry 73 25 Local.moveRight ∷ entry 55 27 Local.moveLeft ∷ entry 73 27 Local.moveRight ∷ entry 55 31 Local.moveLeft ∷ entry 73 29 Local.moveRight ∷
+  entry 55 31 Local.moveLeft ∷ entry 73 31 Local.moveRight ∷ entry 52 35 Local.moveLeft ∷ entry 73 33 Local.moveRight ∷ entry 52 35 Local.moveLeft ∷
+  entry 73 35 Local.moveRight ∷ entry 52 39 Local.moveLeft ∷ entry 73 37 Local.moveRight ∷ entry 52 39 Local.moveLeft ∷ entry 73 39 Local.moveRight ∷
+  entry 52 43 Local.moveLeft ∷ entry 73 41 Local.moveRight ∷ entry 52 43 Local.moveLeft ∷ entry 73 43 Local.moveRight ∷ entry 55 47 Local.moveLeft ∷
+  entry 73 45 Local.moveRight ∷ entry 55 47 Local.moveLeft ∷ entry 73 47 Local.moveRight ∷ entry 55 51 Local.moveLeft ∷ entry 73 49 Local.moveRight ∷
+  entry 55 51 Local.moveLeft ∷ entry 73 51 Local.moveRight ∷ entry 55 55 Local.moveLeft ∷ entry 73 53 Local.moveRight ∷ entry 55 55 Local.moveLeft ∷
+  entry 73 55 Local.moveRight ∷
+  []
+row 74 = -- checkHome
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 79 4 Local.stayPut ∷
+  entry 1 5 Local.moveRight ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 74 10 Local.moveLeft ∷ entry 74 11 Local.moveLeft ∷ entry 74 12 Local.moveLeft ∷ entry 74 13 Local.moveLeft ∷ entry 74 14 Local.moveLeft ∷
+  entry 74 15 Local.moveLeft ∷ entry 74 16 Local.moveLeft ∷ entry 74 17 Local.moveLeft ∷ entry 74 18 Local.moveLeft ∷ entry 74 19 Local.moveLeft ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
+  []
+row 75 = -- copyBackToParent
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 79 2 Local.stayPut ∷ entry 79 3 Local.stayPut ∷ entry 76 4 Local.moveLeft ∷
+  entry 79 5 Local.stayPut ∷ entry 79 6 Local.stayPut ∷ entry 79 7 Local.stayPut ∷ entry 79 8 Local.stayPut ∷ entry 79 9 Local.stayPut ∷
+  entry 75 10 Local.moveLeft ∷ entry 75 11 Local.moveLeft ∷ entry 75 12 Local.moveLeft ∷ entry 75 13 Local.moveLeft ∷ entry 75 14 Local.moveLeft ∷
+  entry 75 15 Local.moveLeft ∷ entry 75 16 Local.moveLeft ∷ entry 75 17 Local.moveLeft ∷ entry 75 18 Local.moveLeft ∷ entry 75 19 Local.moveLeft ∷
+  entry 79 20 Local.stayPut ∷ entry 79 21 Local.stayPut ∷ entry 79 22 Local.stayPut ∷ entry 79 23 Local.stayPut ∷ entry 79 24 Local.stayPut ∷
+  entry 79 25 Local.stayPut ∷ entry 79 26 Local.stayPut ∷ entry 79 27 Local.stayPut ∷ entry 79 28 Local.stayPut ∷ entry 79 29 Local.stayPut ∷
+  entry 79 30 Local.stayPut ∷ entry 79 31 Local.stayPut ∷ entry 79 32 Local.stayPut ∷ entry 79 33 Local.stayPut ∷ entry 79 34 Local.stayPut ∷
+  entry 79 35 Local.stayPut ∷ entry 79 36 Local.stayPut ∷ entry 79 37 Local.stayPut ∷ entry 79 38 Local.stayPut ∷ entry 79 39 Local.stayPut ∷
+  entry 79 40 Local.stayPut ∷ entry 79 41 Local.stayPut ∷ entry 79 42 Local.stayPut ∷ entry 79 43 Local.stayPut ∷ entry 79 44 Local.stayPut ∷
+  entry 79 45 Local.stayPut ∷ entry 79 46 Local.stayPut ∷ entry 79 47 Local.stayPut ∷ entry 79 48 Local.stayPut ∷ entry 79 49 Local.stayPut ∷
+  entry 79 50 Local.stayPut ∷ entry 79 51 Local.stayPut ∷ entry 79 52 Local.stayPut ∷ entry 79 53 Local.stayPut ∷ entry 79 54 Local.stayPut ∷
+  entry 79 55 Local.stayPut ∷
+  []
+row 76 = -- copyBack
+  entry 79 0 Local.stayPut ∷ entry 79 1 Local.stayPut ∷ entry 76 2 Local.moveLeft ∷ entry 76 3 Local.moveLeft ∷ entry 76 4 Local.moveLeft ∷
+  entry 76 5 Local.moveLeft ∷ entry 76 6 Local.moveLeft ∷ entry 76 7 Local.moveLeft ∷ entry 76 8 Local.moveLeft ∷ entry 76 9 Local.moveLeft ∷
+  entry 76 10 Local.moveLeft ∷ entry 76 11 Local.moveLeft ∷ entry 76 12 Local.moveLeft ∷ entry 76 13 Local.moveLeft ∷ entry 58 12 Local.moveRight ∷
+  entry 58 13 Local.moveRight ∷ entry 76 16 Local.moveLeft ∷ entry 76 17 Local.moveLeft ∷ entry 58 16 Local.moveRight ∷ entry 58 17 Local.moveRight ∷
+  entry 76 20 Local.moveLeft ∷ entry 76 21 Local.moveLeft ∷ entry 76 22 Local.moveLeft ∷ entry 76 23 Local.moveLeft ∷ entry 76 24 Local.moveLeft ∷
+  entry 76 25 Local.moveLeft ∷ entry 76 26 Local.moveLeft ∷ entry 76 27 Local.moveLeft ∷ entry 76 28 Local.moveLeft ∷ entry 76 29 Local.moveLeft ∷
+  entry 76 30 Local.moveLeft ∷ entry 76 31 Local.moveLeft ∷ entry 76 32 Local.moveLeft ∷ entry 76 33 Local.moveLeft ∷ entry 76 34 Local.moveLeft ∷
+  entry 76 35 Local.moveLeft ∷ entry 76 36 Local.moveLeft ∷ entry 76 37 Local.moveLeft ∷ entry 76 38 Local.moveLeft ∷ entry 76 39 Local.moveLeft ∷
+  entry 76 40 Local.moveLeft ∷ entry 76 41 Local.moveLeft ∷ entry 76 42 Local.moveLeft ∷ entry 76 43 Local.moveLeft ∷ entry 76 44 Local.moveLeft ∷
+  entry 76 45 Local.moveLeft ∷ entry 76 46 Local.moveLeft ∷ entry 76 47 Local.moveLeft ∷ entry 76 48 Local.moveLeft ∷ entry 76 49 Local.moveLeft ∷
+  entry 76 50 Local.moveLeft ∷ entry 76 51 Local.moveLeft ∷ entry 76 52 Local.moveLeft ∷ entry 76 53 Local.moveLeft ∷ entry 76 54 Local.moveLeft ∷
+  entry 76 55 Local.moveLeft ∷
   []
 row _ = []
 
@@ -920,7 +1122,7 @@ machine : TM.StandardSingleTapeMachine State Symbol
 machine = record
   { TM.blank = clip 0
   ; TM.initialState = clip 0
-  ; TM.acceptingState = clip 73
+  ; TM.acceptingState = clip 77
   ; TM.transition = transition
   }
 
