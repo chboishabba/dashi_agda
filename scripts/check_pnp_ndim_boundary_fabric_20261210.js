@@ -220,7 +220,28 @@ function liveFold(rows,cols,cap=1000000,options={}){
    future=best.f;touched|=best.add;
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
   }
-  discovery=work;let D=new Map([[0n,{count:1n,w:0n,id:0}]]);
+  discovery=work;
+  // Endpoint-directed existence: pull one continuation only when the
+  // consumer asks for one witness. Full history/count mode never takes
+  // this route. Memoize only completely explored empty suffix keys.
+  if(options.demand&&options.first&&!options.history){
+   const dead=groups.map(()=>new Set());let remembered=0;
+   function frame(i,mask,w){pay(W);states++;peak=Math.max(peak,i+1);
+    const g=groups[i];return {i,mask,w,at:0,vs:g?(mask&bit(g.j)?[-1]:g.vs):[]}}
+   const stack=[frame(0,0n,0n)];
+   while(stack.length){pay(W);const f=stack[stack.length-1];
+    if(f.i===groups.length){let seen=0n;for(let v=0;v<cols.length;v++){pay(W);if(f.w&bit(v)){ck(!(seen&cols[v]),"demand overlap");seen|=cols[v]}}
+     ck(seen===all,"demand original coverage");return result("WITNESS",{count:"1",witness:String(f.w),eagerGroups,demand:true,remembered})}
+    const g=groups[f.i];
+    if(f.at===f.vs.length){pay(W);if(!dead[f.i].has(f.mask)){if(remembered>=limit)throw "states";dead[f.i].add(f.mask);remembered++}stack.pop();continue}
+    const v=f.vs[f.at++],u=v<0?0n:cols[v];pay(W);
+    if(f.mask&u)continue;const c=f.mask|u;if(g.ret&~c)continue;
+    const key=c&g.keep;if(f.i+1<groups.length&&dead[f.i+1].has(key)){merges++;continue}
+    edges++;stack.push(frame(f.i+1,key,f.w|(v<0?0n:bit(v))))
+   }
+   return result("EMPTY",{count:"0",demand:true,remembered})
+  }
+  let D=new Map([[0n,{count:1n,w:0n,id:0}]]);
   const history=options.history?{version:1,rows,columns:cols.length,groups:[],layers:[],count:null}:null;
   if(history)pay(W);
   for(const g of groups){
@@ -646,5 +667,14 @@ function pullCampaign(){
  ck(pullExactOne(4,[[1,2],[3,4],[-1,-2],[-3,-4],[-1,-3]],1000).status==="REFUSED","extra pair");
  return {checks,positive,empty,semantic,refusals,malformed:801}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign};
+function demandCampaign(){
+ let seed=1542,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},checks=0,refusals=0;
+ for(let t=0;t<500;t++){
+  const rows=1+rnd(8),cols=Array.from({length:1+rnd(11)},()=>BigInt(1+rnd((1<<rows)-1))),e=brute(rows,cols);
+  const z=liveFold(rows,cols,1000000,{first:true,demand:true,order:"retire"});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===!!e,"demand truth");checks++;
+  const tiny=liveFold(rows,cols,rnd(30),{first:true,demand:true,order:"retire"});if(tiny.status==="UNKNOWN")refusals++;else ck((tiny.status==="WITNESS")===!!e,"tiny truth")
+ }
+ return {checks,refusals}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign,demandCampaign};
 if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign(),checkpoints:checkpointCampaign(),pull:pullCampaign()},null,2));
