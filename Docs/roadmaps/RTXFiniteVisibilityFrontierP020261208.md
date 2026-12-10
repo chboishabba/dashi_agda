@@ -1403,3 +1403,34 @@ immediate; D2/D3 general visibility/continuous pupil/radiometry,
 authenticated local Bishop/CORE phase/curvature, same-source
 adaptive mesh and admission-driven refinement; D6 NS369 actual
 nonlinear closure, D4 Vulkan. No CI, GPU, SLR or master changes.
+
+
+## Shared camera source/demand and selective arithmetic
+
+RTX batch ab74dbb2/51af2da2 complete pair-cut with per-demand
+lazy source upper, median demand hierarchy, resumable heap,
+regular translated lattice acquisition. 26209f6a local finer
+projection from retained nodal geometry; camera 0be433f9/
+37582f7e complete lattice dispatch, progressive Frame, explicit
+positive/uncertain/dark metrics and same-revision precision
+meet overlay. Restore before source/lens/camera/smooth change.
+Agda bf136982 original TrajectoryProjectionCausticExact.
+SharedPairCutAlgebra parent upper, demand ancestry, Nat monotonic
+endpoints, weighted replacement and lattice scale identities.
+No new postulates or kernel acceptance. Classical dual-tree
+Curtin et al ICML2013 PMLR28(3),1435–1443,
+https://proceedings.mlr.press/v28/curtin13.html, original
+attribution preserved. 27,444 counted batch checks including
+repeated snapshots;8,784 lattice/precision checks (4,532 exact
+lattice comparisons,196 interval meets,4,056 status controls).
+Focused415 vs10,500 region visits, separate748 rows,1405 keys,
+676 index links, same98,330 integration steps, not runtime.
+Confirmed illuminated reference384/400,544/560,493/500;
+focused precision256 selected16 demands,120/648 facets,
+392/400; further1024 plateau. Viewed visual09a9bfce exact blob
+328d30587df66f6bc09916d8495f8f2e3836424f. Demo9c1a0205
+unrun. D0/D1 native room and progressive camera immediate,
+D2/D3 native lit support and matched actual work/time/memory,
+authenticated physical phase/curvature and adaptive mesh,
+general optics, NS369 and Vulkan outstanding. Native roadmap
+owns exact accounting and prior-art scope. No CI/GPU/SLR/master.
