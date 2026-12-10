@@ -32,7 +32,7 @@ function standard(ids,rowList,pay=()=>{}){
   if(!z.size){other.push(j);deps.push(p)}
  }
  const D=basis.map(j=>deps.map(p=>{pay();return p.get(j)??0}));
- return {ids:ids.slice(),basis,other,D}
+ return {ids:ids.slice(),basis,other,D,piv}
 }
 
 function components(s,pay=()=>{}){
@@ -69,7 +69,7 @@ function projectEntryTree(s,g,tree,pay=()=>{}){
  const z=walk(tree);if(seen.size!==g.vertices.length)throw Error("entry tree incomplete");return z
 }
 
-function discover(ids,rowList,k,pay=()=>{},maxExact=12){
+function discover(ids,rowList,k,pay=()=>{},maxExact=12,retain=false){
  if(!ids.length)return {status:"UNKNOWN"};
  const s=standard(ids,rowList,pay),parts=components(s,pay);
  let cuts=0,states=0,exactUsed=false;
@@ -97,7 +97,31 @@ function discover(ids,rowList,k,pay=()=>{},maxExact=12){
  }
  const trees=[];for(const part of parts){pay();const z=solve(part);if(z.status!=="TREE")return {...z,cuts,states,components:parts.length};trees.push(z.tree)}
  function combine(l,r){pay();if(r-l===1)return trees[l];const m=(l+r)>>1;return [combine(l,m),combine(m,r)]}
- return {status:"TREE",tree:combine(0,trees.length),method:(parts.length>1?"components+":"")+(exactUsed?"subset recurrence":"coalescence"),cuts,states,components:parts.length}
+ return {status:"TREE",tree:combine(0,trees.length),method:(parts.length>1?"components+":"")+(exactUsed?"subset recurrence":"coalescence"),cuts,states,components:parts.length,...(retain?{projection:{s,parts}}:{})}
+}
+
+// §146: target projection through the same standardization, not a new
+// independent component solve. Return null for non-Boolean/disjoint labels.
+function projectComponents(plan,rows,rowList,pay=()=>{}){
+ const {s,parts}=plan,z=new Map(),coeff=new Map(),owner=new Map();
+ function add(dst,src,f){for(const [i,v] of src){pay();let t=((dst.get(i)??0)+f*v)%3;if(t)dst.set(i,t);else dst.delete(i)}}
+ for(const r of rows){pay();z.set(r,1)}
+ while(z.size){
+  let i=Infinity;for(const j of z.keys()){pay();if(j<i)i=j}
+  const old=s.piv.get(i);if(!old)return null;
+  const f=z.get(i);add(z,old.z,3-f);add(coeff,old.p,f)
+ }
+ const labels=parts.map(()=>new Map());
+ for(let i=0;i<parts.length;i++)for(const v of parts[i].ids){pay();owner.set(v,i)}
+ for(const [j,f] of coeff){pay();const v=s.ids[j],i=owner.get(v);if(i===undefined)throw Error("projection owner");
+  for(const r of rowList[v]){pay();const a=labels[i],t=((a.get(r)??0)+f)%3;if(t)a.set(r,t);else a.delete(r)}
+ }
+ const target=new Set(rows),seen=new Set(),out=[];
+ for(let i=0;i<parts.length;i++){
+  let rr=[];for(const [r,f] of labels[i]){pay();if(f!==1||!target.has(r)||seen.has(r))return null;seen.add(r);rr.push(r)}
+  out.push({ids:parts[i].ids,rows:rr})
+ }
+ return seen.size===target.size?out:null
 }
 
 function selfTest(){
@@ -124,5 +148,5 @@ function selfTest(){
  }
  return {cutEqualities:nChecks,entryBounds:graphs,minorChecks:minor,verifiedTrees:trees,verifiedWidthRefusals:neg,entryProjections:100}
 }
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,selfTest};
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,selfTest};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
