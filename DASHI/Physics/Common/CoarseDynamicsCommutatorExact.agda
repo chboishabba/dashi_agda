@@ -352,3 +352,17 @@ module LinearSurfaceConservation where
   characteristicEnergy : ∀ (r l : ℚ) →
     energy r l ≡ (1ℚ + 1ℚ) * (r * r + l * l)
   characteristicEnergy r l = solve-∀
+
+
+-- Linear inviscid finite-depth gravity-capillary mode evolution:
+-- omega²=(g k + sigma/rho k³) tanh(k H). Classical dispersion;
+-- no theorem about nonlinear mode interactions or rounded sin/cos.
+module ModalEnergyAlgebra where
+  open import Data.Rational.Base using (ℚ) renaming (_+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  rotationNorm : ∀ (a b c s : ℚ) →
+    (c *q a -q s *q b) *q (c *q a -q s *q b)
+      +q (s *q a +q c *q b) *q (s *q a +q c *q b)
+    ≡ (c *q c +q s *q s) *q (a *q a +q b *q b)
+  rotationNorm a b c s = solve-∀
