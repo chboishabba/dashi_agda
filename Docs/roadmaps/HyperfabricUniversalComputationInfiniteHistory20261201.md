@@ -1071,3 +1071,6 @@ WideAliasedCheckedAdd instantiates the source-inspected dense/epoch-off Builder 
 
 
 Native exact table parity: checkWideAliasedTable compares all 58 original numeric rows, including ordered deltas, 50 controls, 10 lanes, both trap PCs, then runs every byte operand through actual ordered direct scan and source interpreter with the exact closed clocks (14n+22 success, 12n−496 overflow), including successful zero-clock halt. This is the acceptance bridge for the formal fixture, source-written/unexecuted. No native or kernel promotion.
+
+
+Generation natural coverage and ambient composition: GenerationWord.increment/normalizePositive/normalizeExact construct canonical positive binary for every natural, with naturalPush/naturalRoundtrip covering all generations including zero. The proof normalization is not the native runtime algorithm. GenerationAmbient.Pop/Push recursively compose actual original Interior stage witnesses along the exact digit traces, accumulating original clocks and ordered ordinal words, including zero/delimiter branches. Remaining premises are actual emitted bitStage, delimiterStage, zeroStage plus surrounding admission/issuance/clear stages and full source relation. This does not claim those native table premises are discharged. Source candidates, kernel unrun.

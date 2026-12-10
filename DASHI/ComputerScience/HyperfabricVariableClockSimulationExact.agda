@@ -1403,3 +1403,63 @@ module WideAliasedCheckedAdd (wrap effect : Nat) where
   pay (finished n) v () related
 
   module History = C.WithLocal pay
+
+
+-- Lift the actual generation digit traces into the same original
+-- ambient Interior owner as drains and guards. Each supplied stage
+-- must already be a complete original ordered event path, including
+-- its scratch effects; neither selected ordinal nor scalar endpoint
+-- alone suffices. Concrete emitter stage discharge remains separate.
+module GenerationAmbient (V R : Set) (apply : R → V → Maybe V)
+  (sameControl : V → R → Bool)
+  (miss : (v : V) (r : R) → sameControl v r ≡ false → apply r v ≡ nothing)
+  (rules : List R) (boundary : V → Bool) where
+
+  module E = Emitted V R apply sameControl miss rules boundary
+  module G = A.GenerationWord
+
+  Path : V → V → Set
+  Path v w = Σ Nat (λ n → Σ (List Nat) (λ os → E.Interior v n os w))
+
+  emptyPath : (v : V) → Path v v
+  emptyPath v = zero , ([] , E.end v)
+
+  joinPath : ∀ {v w t} → Path v w → Path w t → Path v t
+  joinPath (n , (os , p)) (m , (ps , q)) =
+    (n + m) , ((os ++ ps) , E.joinInterior p q)
+
+  module Pop (loop : Nat → Nat → V) (exit : Nat → Nat → V)
+    (bitStage : (rank acc rest : Nat) (b : G.Bit) →
+      G.T.pop rank ≡ (rest , G.trit b) →
+      Path (loop rank acc) (loop rest (G.B.push acc (G.bit b))))
+    (delimiterStage : (rank acc rest : Nat) →
+      G.T.pop rank ≡ (rest , zero) →
+      Path (loop rank acc) (exit rest acc)) where
+
+    liftTrace : ∀ {rank acc rest value} →
+      G.PopTrace rank acc rest value → Path (loop rank acc) (exit rest value)
+    liftTrace (G.delimiter {rank} {acc} {rest} eq) =
+      delimiterStage rank acc rest eq
+    liftTrace (G.digit {rank} {rest} {acc} b eq tail) =
+      joinPath (bitStage rank acc rest b eq) (liftTrace tail)
+
+    exactNatural : (rank g : Nat) →
+      Path (loop (G.packNatural rank g) zero) (exit rank g)
+    exactNatural rank g = liftTrace (G.naturalRoundtrip rank g)
+
+  module Push (loop : Nat → Nat → V) (exit : Nat → V)
+    (bitStage : (rank g rest : Nat) (b : G.Bit) →
+      (Σ Nat (λ n → g ≡ suc n)) →
+      G.B.pop g ≡ (rest , G.bit b) →
+      Path (loop rank g) (loop (G.T.push rank (G.trit b)) rest))
+    (zeroStage : (rank : Nat) → Path (loop rank zero) (exit rank)) where
+
+    liftTrace : ∀ {rank g result} →
+      G.PushTrace rank g result → Path (loop rank g) (exit result)
+    liftTrace (G.stopped {rank}) = zeroStage rank
+    liftTrace (G.pushed {rank} {g} {rest} b positive eq tail) =
+      joinPath (bitStage rank g rest b positive eq) (liftTrace tail)
+
+    exactNatural : (rank g : Nat) →
+      Path (loop (G.T.push rank zero) g) (exit (G.packNatural rank g))
+    exactNatural rank g = liftTrace (G.naturalPush rank g)

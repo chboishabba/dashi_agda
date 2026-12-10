@@ -687,3 +687,62 @@ module GenerationWord where
 
   zeroRoundtrip : (rank : Nat) → PopTrace (T.push rank zero) zero rank zero
   zeroRoundtrip rank = delimiter (T.popPush rank zero (s≤s z≤n))
+
+
+  -- Total canonical normalization: structural increment, then induction
+  -- on the original natural. This is a proof constructor, not the
+  -- native algorithm or a bound on its physical running time.
+  increment : Positive → Positive
+  increment one = low bit0 one
+  increment (low bit0 p) = low bit1 p
+  increment (low bit1 p) = low bit0 (increment p)
+
+  incrementExact : (p : Positive) → natural (increment p) ≡ suc (natural p)
+  incrementExact one = refl
+  incrementExact (low bit0 p) = refl
+  incrementExact (low bit1 p) rewrite incrementExact p = refl
+
+  normalizePositive : Nat → Positive
+  normalizePositive zero = one
+  normalizePositive (suc n) = increment (normalizePositive n)
+
+  normalizeExact : (n : Nat) → natural (normalizePositive n) ≡ suc n
+  normalizeExact zero = refl
+  normalizeExact (suc n) rewrite incrementExact (normalizePositive n)
+    | normalizeExact n = refl
+
+  packNatural : Nat → Nat → Nat
+  packNatural rank zero = T.push rank zero
+  packNatural rank (suc n) =
+    appendPositive (T.push rank zero) (normalizePositive n)
+
+  naturalRoundtrip : (rank g : Nat) →
+    PopTrace (packNatural rank g) zero rank g
+  naturalRoundtrip rank zero = zeroRoundtrip rank
+  naturalRoundtrip rank (suc n) =
+    subst (PopTrace (packNatural rank (suc n)) zero rank)
+      (normalizeExact n) (positiveRoundtrip rank (normalizePositive n))
+
+  -- Independent trace of the actual binary push loop, including
+  -- positive guard admission and the quotient/remainder equation.
+  data PushTrace : Nat → Nat → Nat → Set where
+    stopped : ∀ {rank} → PushTrace rank zero rank
+    pushed : ∀ {rank g rest result} (b : Bit) →
+      (Σ Nat (λ n → g ≡ suc n)) →
+      B.pop g ≡ (rest , bit b) →
+      PushTrace (T.push rank (trit b)) rest result →
+      PushTrace rank g result
+
+  positivePush : (rank : Nat) (p : Positive) →
+    PushTrace rank (natural p) (appendPositive rank p)
+  positivePush rank one = pushed bit1 (zero , refl) oneBinaryPop stopped
+  positivePush rank (low b p) =
+    pushed b (positive (low b p)) (lowBinaryPop b p)
+      (positivePush (T.push rank (trit b)) p)
+
+  naturalPush : (rank g : Nat) →
+    PushTrace (T.push rank zero) g (packNatural rank g)
+  naturalPush rank zero = stopped
+  naturalPush rank (suc n) =
+    subst (λ g → PushTrace (T.push rank zero) g (packNatural rank (suc n)))
+      (normalizeExact n) (positivePush (T.push rank zero) (normalizePositive n))
