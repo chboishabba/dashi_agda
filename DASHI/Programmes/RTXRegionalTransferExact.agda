@@ -928,3 +928,82 @@ module WeightedSceneComparison where
     (high (transportedMeet old correction prior eq) ≤ high prior)
   transportedRetainsPrior old correction prior eq =
     meetRetainsRight (plus old correction) prior eq
+
+
+-- Exclusive angular ownership on a COMPLETE finite cover. Each atom
+-- has exactly one label; unresolved support is charged once against
+-- the common cap, not duplicated as independently certain sources.
+-- Cube-face chart coverage up to null seams, cosine Jacobian,
+-- first-hit existence and continuum integration are external premises.
+module FirstHitAngularCover where
+  import Data.Nat.Properties as N
+
+  data Label : Set where
+    hit : Nat → Label
+    absorbed escape unresolved : Label
+
+  record Cell : Set where
+    constructor cell
+    field
+      label : Label
+      mass : Nat
+  open Cell
+
+  eligible : Cell → Nat
+  eligible (cell (hit _) m) = m
+  eligible (cell absorbed m) = 0
+  eligible (cell escape m) = 0
+  eligible (cell unresolved m) = m
+
+  eligibleBound : ∀ c → eligible c ≤ mass c
+  eligibleBound (cell (hit _) m) = ≤-refl
+  eligibleBound (cell absorbed m) = z≤n
+  eligibleBound (cell escape m) = z≤n
+  eligibleBound (cell unresolved m) = ≤-refl
+
+  total : List Cell → Nat
+  total [] = 0
+  total (c ∷ cs) = mass c + total cs
+
+  eligibleTotal : List Cell → Nat
+  eligibleTotal [] = 0
+  eligibleTotal (c ∷ cs) = eligible c + eligibleTotal cs
+
+  completeBudget : ∀ cs → eligibleTotal cs ≤ total cs
+  completeBudget [] = ≤-refl
+  completeBudget (c ∷ cs) =
+    +-mono-≤ (eligibleBound c) (completeBudget cs)
+
+  -- Positive field majorant on both resolved and unresolved support.
+  -- The measured normalized hemisphere mass is supplied as a premise,
+  -- not inferred from independent per-surface form factors.
+  record FieldCell (cap : Nat) : Set where
+    constructor fieldCell
+    field
+      geometry : Cell
+      outgoing : Nat
+      bounded : outgoing ≤ cap
+  open FieldCell
+
+  response : ∀ {cap} → List (FieldCell cap) → Nat
+  response [] = 0
+  response (c ∷ cs) = eligible (geometry c) * outgoing c + response cs
+
+  support : ∀ {cap} → List (FieldCell cap) → List Cell
+  support [] = []
+  support (c ∷ cs) = geometry c ∷ support cs
+
+  responseBound : ∀ cap (cs : List (FieldCell cap)) →
+    response cs ≤ eligibleTotal (support cs) * cap
+  responseBound cap [] = ≤-refl
+  responseBound cap (c ∷ cs)
+    rewrite R.mergeCoefficients (eligible (geometry c))
+      (eligibleTotal (support cs)) cap =
+    +-mono-≤ (R.scaleBound (eligible (geometry c)) (bounded c))
+      (responseBound cap cs)
+
+  jointCap : ∀ cap (cs : List (FieldCell cap)) budget →
+    total (support cs) ≤ budget → response cs ≤ budget * cap
+  jointCap cap cs budget p =
+    ≤-trans (responseBound cap cs)
+      (*-mono-≤ (≤-trans (completeBudget (support cs)) p) ≤-refl)
