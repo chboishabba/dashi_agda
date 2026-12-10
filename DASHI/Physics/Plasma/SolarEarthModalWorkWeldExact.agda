@@ -783,3 +783,38 @@ innovationEnergyCross : (g p q x y : ℚ) →
   g * (p + x) * (q + y) - g * p * q
   ≡ g * p * y + g * x * q + g * x * y
 innovationEnergyCross g p q x y = R.solve-∀ g p q x y
+
+
+-- Opposed control histories: b is the identical reference port, e the
+-- even field residual, o the odd field residual. Twice the even work
+-- contrast avoids division. Quadratic observation is NOT nonlinear flow.
+sourceParityEvenTwice : (a b e o h : ℚ) →
+  h * ((b + e + o) * (a + a - (b + e + o))
+     + (b + e - o) * (a + a - (b + e - o))
+     - (b * (a + a - b) + b * (a + a - b)))
+  ≡ (h + h) * ((a - b + (a - b)) * e - e * e - o * o)
+sourceParityEvenTwice a b e o h = R.solve-∀ a b e o h
+
+sourceParityOddTwice : (a b e o h : ℚ) →
+  h * ((b + e + o) * (a + a - (b + e + o))
+     - (b + e - o) * (a + a - (b + e - o)))
+  ≡ (h + h + h + h) * (a - b - e) * o
+sourceParityOddTwice a b e o h = R.solve-∀ a b e o h
+
+receiverParityEvenTwice : (b e o h : ℚ) →
+  h * ((b + e + o) * (b + e + o) + (b + e - o) * (b + e - o)
+       - (b * b + b * b))
+  ≡ (h + h) * ((b + b) * e + e * e + o * o)
+receiverParityEvenTwice b e o h = R.solve-∀ b e o h
+
+receiverParityOddTwice : (b e o h : ℚ) →
+  h * ((b + e + o) * (b + e + o) - (b + e - o) * (b + e - o))
+  ≡ (h + h + h + h) * (b + e) * o
+receiverParityOddTwice b e o h = R.solve-∀ b e o h
+
+-- Even work can be nonzero for a purely odd field perturbation.
+-- This identity isolates the observation-only contribution.
+receiverLinearObservationEvenTwice : (b o h : ℚ) →
+  h * ((b + o) * (b + o) + (b - o) * (b - o) - (b * b + b * b))
+  ≡ (h + h) * o * o
+receiverLinearObservationEvenTwice b o h = R.solve-∀ b o h
