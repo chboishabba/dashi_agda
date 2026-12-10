@@ -404,6 +404,20 @@ function dirtyCampaign(){
  for(let n=3;n<=10;n++)test(n,Array.from({length:n},(_,v)=>(1n<<BigInt(v))|(1n<<BigInt((v+n-1)%n))));
  test(6,[25n,3n,22n,12n,48n,32n]);return o
 }
+function signedTrailCampaign(){
+ let seed=1642,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},o={cases:0,positive:0,negative:0,assignments:0,caps:0,checks:0,eagerAdds:0,deferredAdds:0,eagerUndo:0,deferredUndo:0};
+ function test(R,cols){let V=cols.length,rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));if(rows.some(r=>!r.length))return;
+ let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
+ for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x>>BigInt(v)&1n){if(s&cols[v]){ok=false;break}s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
+ for(let mode of [7,8,9]){let z=sparseReopen(P,30000000,1590369,true,mode);ck((z.status==="WITNESS")===want&&(want||z.reason==="exhausted without published proof"),"signed trail original truth");
+ if(want){ck(sparseReopen(P,z.work-1,1590369,true,mode).status==="UNKNOWN","short");ck(sparseReopen(P,z.work,1590369,true,mode).witness===z.witness,"exact");o.caps++}
+ if(mode===8){o.eagerAdds+=z.edgeAdds;o.eagerUndo+=z.edgeUndo}if(mode===9){o.deferredAdds+=z.edgeAdds;o.deferredUndo+=z.edgeUndo}o.checks++}
+ o.cases++;o[want?"positive":"negative"]++;
+ }
+ for(let t=0;t<400;t++){let R=1+rnd(9),V=1+rnd(11);test(R,Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1))))}
+ for(let n=3;n<=10;n++)test(n,Array.from({length:n},(_,v)=>(1n<<BigInt(v))|(1n<<BigInt((v+n-1)%n))));
+ test(6,[25n,3n,22n,12n,48n,32n]);return o
+}
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
  // original cutModularCampaign dense generator. No planted mask retained.
@@ -433,5 +447,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
