@@ -790,3 +790,8 @@ See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): original th
 ### 2026-12-10 — signed atomic shell and fifth-cap wave jet
 
 See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): exact signed shell-wave adjoint with clipped cutoff, fourth-order two-width correction, original fifth-cap Taylor-jet collapse. Interior and scalar cap candidates source-written in Lean #116, exact synthetic regression 18c44e25 passed. Whole actual signed finite pairing and kernel acceptance pending; independent strict FarExact/mu margin unchanged. No SLR changes.
+
+
+### 2026-12-10 — whole signed RH jet and original Gamma expansion
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md): whole actual fifth-jet pairing finite interchange source-written, upper signed Abel correction and exact mathematical cutoff cancellation; original fullMuVariation expands through r^-6 with explicit r^-7 bound in actual physical profile moments (support condition retained). Reference scripts passed, exact committed blobs match. Fourier/Stirling/Cauchy formal weld, actual selected-W norm qualification and independent discrete signed FarExact margin remain open. External theorem adoption unchanged; no SLR, CI or merge.
