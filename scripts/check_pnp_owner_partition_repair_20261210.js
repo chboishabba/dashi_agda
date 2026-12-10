@@ -2,10 +2,10 @@
 // §159: bounded positive-only min-conflicts on a certified row partition.
 // Classical stochastic local search; fixed deterministic seed, no negative authority.
 const ck=(b,m)=>{if(!b)throw Error(m)};
-function repair(P,cap,seed=1590369){
- let work=0,moves=0,restarts=0,best=Infinity,probes=0;
+function repair(P,cap,seed=1590369,options={}){
+ let work=0,moves=0,restarts=0,best=Infinity,probes=0,reopens=0,reopenWork=0;
  const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n},rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- const stop=(status,x={})=>({status,work,moves,restarts,best:Number.isFinite(best)?best:null,probes,...x});
+ const stop=(status,x={})=>({status,work,moves,restarts,best:Number.isFinite(best)?best:null,probes,reopens,reopenWork,...x});
  try{
   ck(P.status==="ADMITTED","source");const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
   for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
@@ -13,7 +13,36 @@ function repair(P,cap,seed=1590369){
   for(let r=0;r<R;r++){pay(1+post[r].length);if(post[r].length&&post[r].every(v=>owner[v]<0)){let i=owners.length;owners.push(post[r]);for(const v of post[r]){pay();owner[v]=i}}}
   if(owner.some(i=>i<0))return stop("REFUSED",{reason:"no certified owner partition"});
   for(let v=0;v<V;v++){pay((1+sup[v].length)*(1+Math.ceil(R/32)));ck(sup[v].reduce((a,r)=>a|(1n<<BigInt(r)),0n)===P.cols[v],"original mask")}
-  const n=owners.length;
+  const n=owners.length,all=(1n<<BigInt(R))-1n,W=1+Math.ceil((R+V)/32);
+  // Freeze only mutually compatible selected columns. Release owners
+  // around defects, then reopen the exact original residual, no relaxed
+  // acceptance. Local exhaustion has no global negative authority.
+  function reopen(chosen,count,depth,allowance){
+   let local=0;const spend=(x=1)=>{if(local+x>allowance)throw "local";pay(x);local+=x};
+   try{
+    let release=new Set();
+    for(let r=0;r<R;r++){spend();if(count[r]>1)for(const v of post[r]){spend();if(chosen[owner[v]]===v)release.add(owner[v])}
+     if(count[r]===0)for(const v of post[r]){spend();release.add(owner[v])}}
+    for(let d=0;d<depth;d++){let extra=new Set(release);
+     for(const i of release)for(const v of owners[i])for(const r of sup[v]){spend();for(const u of post[r]){spend();if(chosen[owner[u]]===u)extra.add(owner[u])}}
+     release=extra
+    }
+    let fixed=0n,selected=0n;
+    for(let i=0;i<n;i++){spend(W);if(!release.has(i)){let v=chosen[i];ck(!(fixed&P.cols[v]),"frozen overlap");fixed|=P.cols[v];selected|=1n<<BigInt(v)}}
+    let left=all^fixed,eligible=post.map(a=>{spend(1+a.length*W);return a.filter(v=>release.has(owner[v])&&!(P.cols[v]&fixed))});
+    function dfs(mask,x){
+     if(!mask)return x;let best=null;
+     for(let r=0;r<R;r++){spend(W);if(!(mask&(1n<<BigInt(r))))continue;
+      let vs=[];for(const v of eligible[r]){spend(W);if((P.cols[v]&mask)===P.cols[v])vs.push(v)}
+      if(!vs.length)return null;if(best===null||vs.length<best.length)best=vs;if(best.length===1)break
+     }
+     // First try already selected columns, then original ordinal.
+     best.sort((u,v)=>{spend();return Number(chosen[owner[v]]===v)-Number(chosen[owner[u]]===u)||u-v});
+     for(const v of best){spend(W);let z=dfs(mask^P.cols[v],x|(1n<<BigInt(v)));if(z!==null)return z}return null
+    }
+    return dfs(left,selected)
+   }catch(e){if(e==="local")return null;throw e}finally{reopenWork+=local}
+  }
   for(;;){
    restarts++;const chosen=owners.map(a=>a[rnd(a.length)]),count=new Int32Array(R);pay(R+n);
    for(const v of chosen)for(const r of sup[v]){pay();count[r]++}
@@ -23,6 +52,10 @@ function repair(P,cap,seed=1590369){
     if(energy===0){
      let mask=0n,seen=0n;for(const v of chosen){pay(1+Math.ceil((R+V)/32));ck(!(seen&P.cols[v]),"overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}
      ck(seen===(1n<<BigInt(R))-1n,"original cover");return stop("WITNESS",{witness:String(mask),owners:n})
+    }
+    if(options.reopen&&energy<=8&&t%64===0){
+     reopens++;const z=reopen(chosen,count,Number(reopens%4===0),Math.min(150000,Math.floor((cap-work)/4)));
+     if(z!==null){let seen=0n;for(let v=0;v<V;v++){pay(W);if(z>>BigInt(v)&1n){ck(!(seen&P.cols[v]),"reopened overlap");seen|=P.cols[v]}}ck(seen===all,"reopened complete");return stop("WITNESS",{witness:String(z),owners:n,reopened:true})}
     }
     const bad=[];for(let r=0;r<R;r++){pay();if(count[r]!==1)bad.push(r)}
     const r=bad[rnd(bad.length)],candidates=[];
@@ -65,13 +98,13 @@ function normalize(n,F){
   H=H.flatMap(c=>{work+=1+c.length;if(c.some(l=>fixed.has(Math.abs(l))&&fixed.get(Math.abs(l))===(l>0)))return [];let a=c.filter(l=>!fixed.has(Math.abs(l)));ck(a.length,"unit contradiction");return [a]})
  }
 }
-function campaign(K,L){
+function campaign(K,L,options={}){
  const out=[];for(const a of fixtureSources()){
   const {H,fixed,work}=normalize(a.n,a.F),P=L.pullExactOne(a.n,H,10000000);
   if(P.status!=="ADMITTED"){out.push({k:a.k,t:a.t,status:P.status,reason:P.reason});continue}
-  const r=repair(P,30000000);if(r.status==="WITNESS"){let x=0n;for(const [v,b] of fixed)if(b)x|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(r.witness)>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1);ck(K.valid(a.F,x),"full original CNF")}
+  const r=repair(P,30000000,1590369,options);if(r.status==="WITNESS"){let x=0n;for(const [v,b] of fixed)if(b)x|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(r.witness)>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1);ck(K.valid(a.F,x),"full original CNF")}
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
 module.exports={repair,fixtureSources,normalize,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js")),null,2));
+if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen')}),null,2));
