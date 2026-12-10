@@ -629,6 +629,7 @@ def selftest():
     assert all(r["field_error"]==0 and not any(r["field_norms"].values()) for r in feedback["rows"])
     feedback=material_feedback_decomposition(common,[zero,active],[[.01],[.02]],[1e-5,1e-5])
     assert feedback["rows"][-1]["field_norms"]["direct"]>0
+    assert all(r["material_pencil_affine_discrepancy"]<1e-12 for r in feedback["rows"])
     assert all(r["field_error"]<=1e-8*max(r["field_norms"].values())+1e-21 for r in feedback["rows"])
     print("same-state frozen/Schur/entropy receiving, five-arm and feedback controls PASS (manufactured)")
 
