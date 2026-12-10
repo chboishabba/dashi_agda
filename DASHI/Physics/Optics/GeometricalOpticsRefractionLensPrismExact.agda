@@ -184,3 +184,39 @@ data ImageMagnificationChangesIntrinsicSampleAppearance : Set where
 imageMagnificationDoesNotChangeIntrinsicSampleAppearance :
   ImageMagnificationChangesIntrinsicSampleAppearance → ⊥
 imageMagnificationDoesNotChangeIntrinsicSampleAppearance ()
+
+
+-- Classical planar Snell law, vertical incidence, n_i/n_t=a/b.
+-- The native water facet uses X=dh(R-a*dx), Z=dx*R+a*dh²,
+-- where R²=b²dx²+(b²-a²)dh² and direction is (X,-Z).
+-- These exact rational polynomial identities are the numerator seam,
+-- not a proof of the real sqrt interval implementation or global ray path.
+module VerticalIncidentFacet where
+  open import Data.Rational.Base using (ℚ) renaming (0ℚ to 0q; _+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  tangential : ∀ (d h a r : ℚ) →
+    d *q (h *q (r -q a *q d)) -q h *q (d *q r +q a *q h *q h)
+      ≡ (d *q d +q h *q h) *q (0q -q a *q h)
+  tangential d h a r = solve-∀
+
+  normal : ∀ (d h a r : ℚ) →
+    h *q (h *q (r -q a *q d)) +q d *q (d *q r +q a *q h *q h)
+      ≡ (d *q d +q h *q h) *q r
+  normal d h a r = solve-∀
+
+  -- Cross-multiplied difference of the outgoing slope at two root
+  -- brackets. Sign follows from d,a>0, h sign and root ordering.
+  rootMonotoneNumerator : ∀ (d h a r s : ℚ) →
+    h *q (s -q a *q d) *q (d *q r +q a *q h *q h)
+      -q h *q (r -q a *q d) *q (d *q s +q a *q h *q h)
+      ≡ a *q h *q (d *q d +q h *q h) *q (s -q r)
+  rootMonotoneNumerator d h a r s = solve-∀
+
+  -- Linear interpolation transports both endpoint errors with the same
+  -- weights. Positivity and normalization of t in [0,1] are separate.
+  affineEndpointDefect : ∀ (a b da db t one : ℚ) →
+    ((one -q t) *q (a +q da) +q t *q (b +q db))
+      -q ((one -q t) *q a +q t *q b)
+      ≡ (one -q t) *q da +q t *q db
+  affineEndpointDefect a b da db t one = solve-∀
