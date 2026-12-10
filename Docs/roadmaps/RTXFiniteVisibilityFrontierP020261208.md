@@ -981,3 +981,41 @@ visibility and geometric path/frame closure, rough/angular scattering,
 coupled coherent/diffuse transport, measured radiometry, native and
 Agda kernel acceptance, resident Vulkan. See native roadmap for caps
 and exact execution evidence. No CI or GPU execution.
+
+
+## Weighted scene comparison and signed physical revisions
+
+Native 5d857855 retains a positive diagonal weighting certificate
+for the complete upper interaction matrix, checks A w <= q w,
+q<1 in Q40 and produces per-surface priors. w=1 is the fast path;
+bounded positive Neumann candidates are explicitly checked.
+RTXRegionalTransferExact.WeightedSceneComparison (dea687f9)
+proves the finite weighted row bound and the same-new-witness
+transported meet. RetainedSchurExact.physicalRevision already
+supplies the signed algebra. The native revision uses the old
+field to bound d = delta E + delta T X, then the new certificate
+to enclose the signed resolvent response. Blocker insertion/removal
+sign uses positive transport and monotone opaque visibility;
+replacement retains both signs. No unproved real convergence,
+signed translation or machine correspondence is inferred from
+the finite natural-number induction.
+
+Native 340d4fff, d9e00fef, 6f89dd3a, 53b4a37c route bounded
+four-hop normalized upstream influence into the existing mixed
+point observer, sharing the existing term and split budgets.
+The checked weighted contraction and complete source cut remain
+the certificates, not the ordering heuristic. Independent exact
+Q40/Fraction reference 954c4e72: 100 finite nonnormal scenes,
+1200 revisions, 32832 inclusions; 100 weighted initial admissions,
+300 positive, 300 negative and 300 zero-revision sign controls,
+300 finite visibility coefficient changes. No native i128,
+scheduler performance, geometric or continuum qualification.
+
+Open analytic and engineering obligations: stronger joint first-hit
+or weighted spatial certificate; scalable inverse incidence and
+quantified scheduling progress; general visibility/path/frame
+closure; rough/angular and coupled coherent/diffuse scene equations;
+calibration, native/Agda kernel and resident Vulkan acceptance.
+Source-written proofs remain unexecuted. Classical positive
+matrix scaling, Neumann series and perturbation theory attribution
+retained in native PRIOR_ART.md. No CI or GPU execution.
