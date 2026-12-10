@@ -407,3 +407,17 @@ midpointPairMinusAlignmentLossNN : ∀ r b →
 midpointPairMinusAlignmentLossNN r b rNN rCap bCap bFloor =
   subst (λ x → 0ℚ ≤ x) (sym (midpointPairMinusAlignmentLoss r b))
     (addNN (C.mul-nonNeg rNN bCap) (C.mul-nonNeg rCap bFloor))
+
+
+------------------------------------------------------------------------
+-- BA27–29: the exterior Gram area is preserved along a relative
+-- boundary-source interpolation B + t v. This is the denominator-free
+-- geometry behind the transverse one-link curvature estimate; it is not
+-- the analytical SU(2) conditional variance estimate or an L5 proof.
+------------------------------------------------------------------------
+
+relativeSourceGramArea : ∀ b d v t →
+  (b + (twoQ * t) * d + (t * t) * v) * v -
+    (d + t * v) * (d + t * v)
+  ≡ b * v - d * d
+relativeSourceGramArea b d v t = Ring.solve-∀ b d v t
