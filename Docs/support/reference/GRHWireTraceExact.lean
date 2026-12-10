@@ -1098,8 +1098,7 @@ theorem integral_root_depth_two (M : ℤ) (r t : Fin 8 → ℤ) :
   have he : (fun j => 3*(r j+jApply rootD2 t j)) =
       (fun j => 3*r j+9*(-jApply originalPhase t j)) := by
     funext j
-    simp [jApply,rootD2_phase,Finset.mul_sum,Finset.sum_mul]
-    ring
+    simp only [jApply,rootD2_phase,Fin.sum_univ_succ] <;> ring
   rw [he]
   exact scaled_compatible_shift M (fun j => 3*r j)
     (fun j => -jApply originalPhase t j)
@@ -1110,8 +1109,7 @@ theorem scaled_root_depth_four (M : ℤ) (z t : Fin 8 → ℤ) :
   have he : (fun j => z j+jApply rootD4 t j) =
       (fun j => z j+9*jApply (jMatMul originalPhase originalPhase) t j) := by
     funext j
-    simp [jApply,rootD4_phase,Finset.mul_sum,Finset.sum_mul]
-    ring
+    simp only [jApply,rootD4_phase,Fin.sum_univ_succ] <;> ring
   rw [he]
   exact scaled_compatible_shift M z
     (jApply (jMatMul originalPhase originalPhase) t)
@@ -1120,12 +1118,62 @@ theorem scaled_root_depth_four (M : ℤ) (z t : Fin 8 → ℤ) :
 -- in the same quotient. The other point is the origin (compatible).
 theorem integral_root_depth_one_not_enough :
     scaledCompatible 0 (fun _ => 0) ∧
-      ¬ scaledCompatible 0 (fun j => 3*rootD j 0) := by decide
+      ¬ scaledCompatible 0 (fun j => 3*rootD j 0) := by
+  unfold scaledCompatible
+  decide
 
 theorem scaled_root_depth_three_not_enough :
     scaledCompatible 0 (fun _ => 0) ∧
-      ¬ scaledCompatible 0 (fun j => rootD3 j 0) := by decide
+      ¬ scaledCompatible 0 (fun j => rootD3 j 0) := by
+  unfold scaledCompatible
+  decide
 
+
+
+-- Single actor on the admitted source: all six numerator matrices
+-- (including the inverse transposes) are entrywise 1 modulo 3.
+def jointActorNum (a : Fin 3) (inv : Bool) : Fin 9 → Fin 9 → ℤ :=
+  if inv then jTranspose (jointNormalizerNum a) else jointNormalizerNum a
+
+theorem joint_actor_num_mod_three : ∀ (a : Fin 3) (inv : Bool) i j,
+    (jointActorNum a inv i j)%3=1 := by decide
+
+theorem scaled_actor_numerator_matrix : ∀ a i j,
+    1+jMatMul (jMatMul scaledB (originalActor a)) scaledA i j =
+      jointNormalizerNum a i j := by decide
+
+theorem joint_actor_source_mass_congruence (a : Fin 3) (inv : Bool)
+    (h : Fin 9 → ℤ) (i : Fin 9) :
+    3 ∣ jApply (jointActorNum a inv) h i-(∑ j,h j) := by
+  fin_cases a <;> cases inv <;> fin_cases i <;>
+    simp [jointActorNum,jApply,jointNormalizerNum,jTranspose,Fin.sum_univ_succ] <;> omega
+
+theorem joint_actor_source_integrality_necessity (a : Fin 3) (inv : Bool)
+    (h : Fin 9 → ℤ) (i : Fin 9)
+    (hn : 9 ∣ jApply (jointActorNum a inv) h i) : 3 ∣ ∑ j,h j := by
+  obtain ⟨k,hk⟩ := hn
+  obtain ⟨l,hl⟩ := joint_actor_source_mass_congruence a inv h i
+  exact ⟨3*k-l,by omega⟩
+
+-- Both source fixtures are nonnegative, have mass nine and integral
+-- metric roots. They are NOT asserted to be actual prime intervals.
+def sameMassSource0 : Fin 9 → ℤ := ![1,1,1,1,1,1,1,1,1]
+def sameMassSource1 : Fin 9 → ℤ := ![1,0,2,0,2,1,2,1,0]
+def sameMassTail : Fin 8 → ℤ := ![-1,-1,-1,-1,-1,-1,0,-1]
+
+theorem same_mass_source_depth_one_collision :
+    (∀ i,0≤sameMassSource0 i ∧ 0≤sameMassSource1 i) ∧
+    (∑ i,sameMassSource0 i)=9 ∧ (∑ i,sameMassSource1 i)=9 ∧
+    (∀ i,jApply scaledA sameMassSource0 i=0) ∧
+    (∀ i,jApply scaledA sameMassSource1 i=3*jApply rootD sameMassTail i) ∧
+    (∀ i,9 ∣ jApply (jointActorNum 0 false) sameMassSource0 i) ∧
+    (¬ 9 ∣ jApply (jointActorNum 0 false) sameMassSource1 0) := by decide
+
+#print axioms joint_actor_num_mod_three
+#print axioms scaled_actor_numerator_matrix
+#print axioms joint_actor_source_mass_congruence
+#print axioms joint_actor_source_integrality_necessity
+#print axioms same_mass_source_depth_one_collision
 #print axioms scaled_from_original_metric
 #print axioms scaled_inverse_BA
 #print axioms scaled_inverse_AB
