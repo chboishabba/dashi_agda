@@ -74,13 +74,16 @@ function sourceObservation(s,requireWide=false){
  need(s&&Number.isSafeInteger(s.pc)&&s.pc>=0&&Number.isSafeInteger(s.source_steps)&&s.source_steps>=0,"source observation coordinate");
  need(["live_prefix","halted","trapped"].includes(s.status),"source observation status");
  for(const k of ["registers","memory","effects","wraps"])need(Array.isArray(s[k]),"missing source observation "+k);
- if(requireWide)need(Object.hasOwn(s,"fault")&&Object.hasOwn(s,"stack"),"missing wide source observation");
+ if(requireWide)need(Number.isSafeInteger(s.fault)&&Array.isArray(s.stack),"missing wide source observation");
+ if(Object.hasOwn(s,"fault"))nat(s.fault,8);
+ if(Object.hasOwn(s,"stack"))need(Array.isArray(s.stack),"source stack");
  const fault=s.fault??0,stack=s.stack??[];
  nat(fault,8);need(Array.isArray(stack),"source stack");
  need((s.status==="trapped")===(fault!==0),"source status/fault");
  const frames=stack.map(f=>{
   const resume=f.resume??{target:f.target,phi:f.phi};
   need(resume&&Number.isSafeInteger(resume.target)&&Array.isArray(resume.phi)&&Number.isSafeInteger(f.dst)&&Array.isArray(f.saved),"source frame");
+  if(Object.hasOwn(f,"saved_memory"))need(Array.isArray(f.saved_memory),"saved memory words");
   return {resume:{target:resume.target,phi:resume.phi},dst:f.dst,saved:f.saved,
    ...(Object.hasOwn(f,"saved_memory")?{saved_memory:f.saved_memory}:{})};
  });
