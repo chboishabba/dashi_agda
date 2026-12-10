@@ -684,3 +684,106 @@ module NumericDrain (n k b c u v : Nat)
             (A.double (suc m)) (B.ordinals m)
             (embed (D.state D.done r (m * b + y) (m * c + z)))
         exactStage = W.drain
+
+
+-- Exact numeric table for G::compile([input 0, constant 7, add 0 1],1)
+-- used by native/check_literal_table.cpp. The four source rows of the
+-- restore drain are at original ordinals 4..7; the other 16 rows
+-- surround it. This is a source-inspected instance, not extraction.
+module GraphRestoreFixture (background : Vec Nat 7) where
+  lane0 lane1 lane2 lane5 lane6 : F.Fin 7
+  lane0 = F.zero
+  lane1 = F.suc F.zero
+  lane2 = F.suc (F.suc F.zero)
+  lane5 = F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))
+  lane6 = F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))
+
+  module X = NumericDrain 7 0 1 0 0 0 lane6 lane0 lane2
+    (λ ()) (λ ()) (λ ()) background
+  module D = X.D
+  module N = X.N
+
+  tag : D.Control → Nat
+  tag D.loop = 1
+  tag D.taken = 8
+  tag D.leaving = 9
+  tag D.done = 2
+
+  tagInjective : (q t : D.Control) → tag q ≡ tag t → q ≡ t
+  tagInjective D.loop D.loop eq = refl
+  tagInjective D.loop D.taken ()
+  tagInjective D.loop D.leaving ()
+  tagInjective D.loop D.done ()
+  tagInjective D.taken D.loop ()
+  tagInjective D.taken D.taken eq = refl
+  tagInjective D.taken D.leaving ()
+  tagInjective D.taken D.done ()
+  tagInjective D.leaving D.loop ()
+  tagInjective D.leaving D.taken ()
+  tagInjective D.leaving D.leaving eq = refl
+  tagInjective D.leaving D.done ()
+  tagInjective D.done D.loop ()
+  tagInjective D.done D.taken ()
+  tagInjective D.done D.leaving ()
+  tagInjective D.done D.done eq = refl
+
+  module R = X.Ports tag tagInjective
+
+  plain : Nat → Nat → N.Rule
+  plain q t = N.row q t [] []
+
+  pre : List N.Rule
+  pre = N.row 0 6 ((lane0 , 1) ∷ []) ((lane6 , 1) ∷ (lane2 , 1) ∷ []) ∷
+    plain 6 0 ∷ plain 0 7 ∷ plain 7 1 ∷ []
+
+  post : List N.Rule
+  post = N.row 2 10 ((lane1 , 1) ∷ []) ((lane6 , 1) ∷ (lane2 , 1) ∷ []) ∷
+    plain 10 2 ∷ plain 2 11 ∷ plain 11 3 ∷
+    N.row 3 12 ((lane6 , 1) ∷ []) ((lane1 , 1) ∷ []) ∷
+    plain 12 3 ∷ plain 3 13 ∷ plain 13 4 ∷
+    N.row 4 14 ((lane2 , 256) ∷ []) ((lane5 , 1) ∷ []) ∷
+    plain 14 5 ∷ plain 4 15 ∷ plain 15 5 ∷ []
+
+  boundary : N.State → Bool
+  boundary (zero , xs) = true
+  boundary (5 , xs) = true
+  boundary _ = false
+
+  module S = R.Splice pre post boundary
+
+  before : (s t : D.State) (i : Nat) → D.eventAt 4 s ≡ just (i , t) →
+    N.P.fibre (R.embed s) (N.P.enumerate zero pre) ≡ []
+  before (D.state D.loop x y z) t i chosen = refl
+  before (D.state D.taken x y z) t i chosen = refl
+  before (D.state D.leaving x y z) t i chosen = refl
+  before (D.state D.done x y z) t i ()
+
+  after : (s t : D.State) (i : Nat) → D.eventAt 4 s ≡ just (i , t) →
+    N.P.fibre (R.embed s) (N.P.enumerate 8 post) ≡ []
+  after (D.state D.loop x y z) t i chosen = refl
+  after (D.state D.taken x y z) t i chosen = refl
+  after (D.state D.leaving x y z) t i chosen = refl
+  after (D.state D.done x y z) t i ()
+
+  module Actual = S.Active before after
+    (λ x y z → refl) (λ x y z → refl) (λ x y z → refl)
+
+  -- The entire nonzero-offset restoration stage is now inhabited
+  -- without assumed selection or fibre equality. The output port
+  -- is numeric 2, a PRIVATE port of the encompassing graph add.
+  restoreStage : (m y z : Nat) →
+    S.E.Interior (R.embed (D.state D.loop m y z))
+      (A.double (suc m)) (S.B.ordinals m)
+      (R.embed (D.state D.done zero (m + y) z))
+  restoreStage m y z =
+    subst (λ x → S.E.Interior (R.embed (D.state D.loop m y z))
+      (A.double (suc m)) (S.B.ordinals m) x)
+      (cong (λ p → R.embed (D.state D.done zero (proj₁ p) (proj₂ p)))
+        (cong₂ _,_
+          (cong (_+ y) (*-identityʳ m))
+          (trans (cong (_+ z) (*-zeroʳ m)) refl)))
+      (subst (λ x → S.E.Interior (R.embed (D.state D.loop x y z))
+        (A.double (suc m)) (S.B.ordinals m)
+        (R.embed (D.state D.done zero (m * 1 + y) (m * 0 + z))))
+        (trans (+-identityʳ (m * 1)) (*-identityʳ m))
+        (Actual.exactStage m zero y z (s≤s z≤n)))

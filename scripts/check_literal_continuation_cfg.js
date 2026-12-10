@@ -367,5 +367,46 @@ function checkAmbientWiring(){
  }
  return {drainCases,guardCases,events,refusals,frameQueries,scope:"independent sparse ordered-table model, not native C++ or kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring()}));
+function checkNumericGraphFixture(){
+ const need=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const row=(q,t,c=[],p=[])=>({q,t,c,p});
+ // Independently construct the exact existing one-add graph layout.
+ const rows=[];let controls=6;
+ function pair(q,t,c=[],p=[]){let mid=controls++;rows.push(row(q,mid,c,p),row(mid,t))}
+ function drain(q,l,p){pair(q,q,[[l,1]],p);pair(q,q+1)}
+ drain(0,0,[[6,1],[2,1]]);drain(1,6,[[0,1]]);drain(2,1,[[6,1],[2,1]]);drain(3,6,[[1,1]]);pair(4,5,[[2,256]],[[5,1]]);pair(4,5);
+ const fixture=[row(0,6,[[0,1]],[[6,1],[2,1]]),row(6,0),row(0,7),row(7,1),
+  row(1,8,[[6,1]],[[0,1]]),row(8,1),row(1,9),row(9,2),
+  row(2,10,[[1,1]],[[6,1],[2,1]]),row(10,2),row(2,11),row(11,3),
+  row(3,12,[[6,1]],[[1,1]]),row(12,3),row(3,13),row(13,4),
+  row(4,14,[[2,256]],[[5,1]]),row(14,5),row(4,15),row(15,5)];
+ need(eq(rows,fixture),"source inspected layout");
+ const fibre=q=>rows.flatMap((r,i)=>r.q===q?[i]:[]);
+ const apply=(r,s)=>{if(r.q!==s.q)return null;let v=s.v.slice();for(const [l,k] of r.c){if(v[l]<k)return null;v[l]-=k}for(const [l,k] of r.p)v[l]+=k;return {q:r.t,v}};
+ const scan=(s,ids=rows.map((_,i)=>i))=>{for(const i of ids){const t=apply(rows[i],s);if(t)return [i,t]}return null};
+ let stageCases=0,wholeCases=0,events=0,guardCases=0,identityCases=0;
+ for(let x=0;x<32;x++)for(let y=0;y<4;y++){
+  let s={q:1,v:[y,7,9,2,3,0,x]},orig=s.v.slice(),word=[];
+  need(eq(fibre(1),[4,6])&&eq(fibre(8),[5])&&eq(fibre(9),[7]),"exact fibres");
+  while(s.q!==2){let e=scan(s);need(eq(e,scan(s,[4,5,6,7])),"ordinal splice");word.push(e[0]);s=e[1];events++}
+  orig[0]+=x;orig[6]=0;need(eq(s.v,orig)&&word.length===2*x+2&&scan(s),"actual restore stage");
+  stageCases++;
+ }
+ for(const x of [0,1,7,127,248,249,255])for(const y of [0,1,7,128,255]){
+  let s={q:0,v:[x,y,0,0,0,0,0]},word=[];
+  while(s.q!==5){const e=scan(s);need(e&&eq(e,scan(s,fibre(s.q))),"full/indexed");word.push(e[0]);s=e[1];events++;need(word.length<10000,"bounded graph")}
+  need(eq(s.v,[x,y,(x+y)%256,0,0,Number(x+y>=256),0]),"whole add source state");
+  need(word.length===4*(x+y)+10&&word.at(-2)===(x+y>=256?16:18)&&!scan(s),"whole graph clock and guard");
+  wholeCases++;guardCases++;
+ }
+ // Cross-pollination from PNP interval lifetimes: same physical slot
+ // after retirement is not a proof of same original coordinate.
+ for(let first=0;first<8;first++)for(let second=first+1;second<9;second++){
+  const old={slot:0,owner:first,epoch:first},next={slot:0,owner:second,epoch:second};
+  const matches=(key,live)=>key.slot===live.slot&&key.owner===live.owner&&key.epoch===live.epoch;
+  need(matches(old,old)&&matches(next,next)&&!matches(old,next),"stale slot identity");identityCases++;
+ }
+ return {stageCases,wholeCases,guardCases,events,identityCases,scope:"source-inspected numeric graph fixture; not compiled C++ or kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture()}));
