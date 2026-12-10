@@ -1,0 +1,77 @@
+"use strict";
+// §159: bounded positive-only min-conflicts on a certified row partition.
+// Classical stochastic local search; fixed deterministic seed, no negative authority.
+const ck=(b,m)=>{if(!b)throw Error(m)};
+function repair(P,cap,seed=1590369){
+ let work=0,moves=0,restarts=0,best=Infinity,probes=0;
+ const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n},rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const stop=(status,x={})=>({status,work,moves,restarts,best:Number.isFinite(best)?best:null,probes,...x});
+ try{
+  ck(P.status==="ADMITTED","source");const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
+  for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
+  const owners=[],owner=Array(V).fill(-1);
+  for(let r=0;r<R;r++){pay(1+post[r].length);if(post[r].length&&post[r].every(v=>owner[v]<0)){let i=owners.length;owners.push(post[r]);for(const v of post[r]){pay();owner[v]=i}}}
+  if(owner.some(i=>i<0))return stop("REFUSED",{reason:"no certified owner partition"});
+  for(let v=0;v<V;v++){pay((1+sup[v].length)*(1+Math.ceil(R/32)));ck(sup[v].reduce((a,r)=>a|(1n<<BigInt(r)),0n)===P.cols[v],"original mask")}
+  const n=owners.length;
+  for(;;){
+   restarts++;const chosen=owners.map(a=>a[rnd(a.length)]),count=new Int32Array(R);pay(R+n);
+   for(const v of chosen)for(const r of sup[v]){pay();count[r]++}
+   let energy=0;for(const c of count){pay();energy+=(c-1)**2}
+   for(let t=0;t<Math.max(256,64*n);t++){
+    best=Math.min(best,energy);
+    if(energy===0){
+     let mask=0n,seen=0n;for(const v of chosen){pay(1+Math.ceil((R+V)/32));ck(!(seen&P.cols[v]),"overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}
+     ck(seen===(1n<<BigInt(R))-1n,"original cover");return stop("WITNESS",{witness:String(mask),owners:n})
+    }
+    const bad=[];for(let r=0;r<R;r++){pay();if(count[r]!==1)bad.push(r)}
+    const r=bad[rnd(bad.length)],candidates=[];
+    if(count[r]===0){for(const v of post[r]){pay();candidates.push(v)}}
+    else for(const old of post[r]){pay();if(chosen[owner[old]]===old)for(const v of owners[owner[old]]){pay(1+sup[v].length);if(v!==old&&!sup[v].includes(r))candidates.push(v)}}
+    if(!candidates.length)break;
+    let v=-1,delta=Infinity,ties=0;
+    if(rnd(100)<18)v=candidates[rnd(candidates.length)];
+    else for(const x of candidates){
+     const old=chosen[owner[x]];let d=0;probes++;
+     for(const j of sup[old]){pay(1+sup[x].length);if(!sup[x].includes(j))d+=3-2*count[j]}
+     for(const j of sup[x]){pay(1+sup[old].length);if(!sup[old].includes(j))d+=2*count[j]-1}
+     if(d<delta){v=x;delta=d;ties=1}else if(d===delta&&rnd(++ties)===0)v=x
+    }
+    const old=chosen[owner[v]];for(const j of sup[old]){pay();energy+=3-2*count[j];count[j]--}
+    for(const j of sup[v]){pay();energy+=2*count[j]-1;count[j]++}
+    chosen[owner[v]]=v;moves++;
+   }
+  }
+ }catch(e){if(e==="budget")return stop("UNKNOWN");throw e}
+}
+function fixtureSources(){
+ // Same algorithm/seed and all six ordered source fixtures as the
+ // original cutModularCampaign dense generator. No planted mask retained.
+ let seed=1342026;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const cases=[];for(let k of [40,48,64])for(let t=0;t<2;t++){
+  let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};
+  for(let i=0;i<k;i++)add([i,k+i,2*k+i]);while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);
+  for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+  const C=Array.from({length:3*k},()=>[]);for(let j=0;j<T.length;j++)for(let v of T[j])C[v].push(j+1);
+  let F=[[1]];for(let R of C){let c=[-1,...R.map(l=>l+1)];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
+  cases.push({k,t,n:T.length+1,F})
+ }return cases
+}
+function normalize(n,F){
+ let H=F.map(c=>c.slice()),fixed=new Map(),work=0;
+ for(;;){let units=H.filter(c=>{work+=1+c.length;return c.length===1});
+  if(!units.length)return {H,fixed,work};
+  for(const [l] of units){let v=Math.abs(l),b=l>0;ck(!fixed.has(v)||fixed.get(v)===b,"conflict");fixed.set(v,b)}
+  H=H.flatMap(c=>{work+=1+c.length;if(c.some(l=>fixed.has(Math.abs(l))&&fixed.get(Math.abs(l))===(l>0)))return [];let a=c.filter(l=>!fixed.has(Math.abs(l)));ck(a.length,"unit contradiction");return [a]})
+ }
+}
+function campaign(K,L){
+ const out=[];for(const a of fixtureSources()){
+  const {H,fixed,work}=normalize(a.n,a.F),P=L.pullExactOne(a.n,H,10000000);
+  if(P.status!=="ADMITTED"){out.push({k:a.k,t:a.t,status:P.status,reason:P.reason});continue}
+  const r=repair(P,30000000);if(r.status==="WITNESS"){let x=0n;for(const [v,b] of fixed)if(b)x|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(r.witness)>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1);ck(K.valid(a.F,x),"full original CNF")}
+  out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
+ }return out
+}
+module.exports={repair,fixtureSources,normalize,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js")),null,2));
