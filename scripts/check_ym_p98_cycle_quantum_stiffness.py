@@ -94,7 +94,6 @@ def test(n,edges,B,P,C,words):
     print('numerical assertions',count,'maximum normalized determinant second-derivative discrepancy',worst,flush=True)
     return count
 
-
 if __name__=='__main__':
     E=[(0,1)]*6
     B,G,P,C=exact(2,E,{s.Rational(1,4):5,s.Integer(0):1}); k=test(2,E,B,P,C,[])
