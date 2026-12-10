@@ -61,6 +61,33 @@ def cell(Me,Je,P,B,sp,rho_neutral,volume):
     return M,H,J
 
 
+
+def density_pencil_directional(B,N,dN,mass,charge,nu):
+    """Exact density directional matrices of the original local cell's
+    velocity block (M,H,J), with fixed B, collision rates and volume.
+    N are particle counts per finite material cell; dN may be signed.
+    Charged species precede the final neutral species. No EOS derivative.
+    """
+    B,N,dN,mass,charge,nu=map(lambda x:np.asarray(x,float),
+                               (B,N,dN,mass,charge,nu))
+    k=len(N)
+    if B.shape!=(3,) or dN.shape!=N.shape or mass.shape!=N.shape or charge.shape!=N.shape or nu.shape!=(k-1,) or k<2 or charge[-1]!=0 or np.any(charge[:-1]==0) or np.any(mass<=0) or np.any(N<=0) or np.any(nu<=0):
+        raise ValueError("material density tangent support")
+    if not all(np.isfinite(x).all() for x in (B,N,dN,mass,charge,nu)):
+        raise ValueError("nonfinite tangent")
+    dim=3*k;M=np.zeros((dim,dim));H=M.copy();J=M.copy()
+    neutral=slice(dim-3,dim)
+    M[neutral,neutral]=dN[-1]*mass[-1]*np.eye(3)
+    for species in range(k-1):
+        sl=slice(3*species,3*species+3)
+        dm=dN[species]*mass[species]
+        M[sl,sl]=dm*np.eye(3)
+        J[sl,sl]=-dN[species]*charge[species]*cross(B)
+        drag=dm*nu[species]*np.eye(3)
+        H[sl,sl]+=drag;H[neutral,neutral]+=drag
+        H[sl,neutral]-=drag;H[neutral,sl]-=drag
+    return M,H,J
+
 def midpoint(M,H,J,x,force,dt):
     A=J-H
     y=np.linalg.solve(M-dt*A/2,(M+dt*A/2)@x+dt*force)
