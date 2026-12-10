@@ -78,6 +78,155 @@ def material_pencil_directional(N,dN,mass,charge,volumes,G,L,tails,heads,area,fi
                 donor_tangent_included=False)
 
 
+def advance_directional(base,K,L,G,C,x,N,P,U,mass,charge,formation,
+                        elements,volumes,tails,heads,area,fields,nu,dt,other,
+                        entropy,wave,material_force,external_heat,
+                        dx,dN,dP,dother,dE,dmaterial_force,dexternal_heat,
+                        dincident=None):
+    """Complete one-step directional differential of the existing
+    nonlinear entropy + Maxwell/multifluid + conservative remap evolution.
+
+    Fixed mesh, material species, background B, collisions, source/receiver
+    trace, eta and dt. Input is the FULL initial state direction, not a
+    separately fitted response operator. Flux donor choice is directional
+    and requires strict remaining donor inventory. The nonlinear RF pump
+    and the subsequent trajectory-level restoring policy are separate.
+    """
+    from solar_earth_p0_entropy import (
+        midpoint_directional,deposit_heat_directional,
+        exchange_heat_directional,energy_directional,deposit_heat)
+    from solar_earth_p0_conservative_transport import remap_directional,kinetic
+    x,N,P,U,other,E=map(lambda z:np.asarray(z,float),
+                        (x,N,P,U,other,entropy[0]))
+    dx,dN,dP,dother,dE=map(lambda z:np.asarray(z,float),
+                            (dx,dN,dP,dother,dE))
+    mass=np.asarray(mass,float)
+    if (not np.all(U==0) or dx.shape!=x.shape or dN.shape!=N.shape or
+        dP.shape!=P.shape or dother.shape!=other.shape or dE.shape!=E.shape):
+        raise ValueError("same entropy-state direction")
+    if any(not np.isfinite(a).all() for a in (dx,dN,dP,dother,dE)):
+        raise ValueError("finite material direction")
+    c,theta,ref=entropy[1:]
+    Pw=csr_matrix(wave["P"])
+    V=csr_matrix(wave["receiver_factor"])
+    R=V@V.T
+    incident=np.asarray(wave["incident"],float)
+    dinc=np.zeros_like(incident) if dincident is None else np.asarray(dincident,float)
+    if dinc.shape!=incident.shape or Pw.shape!=(len(x),len(incident)):
+        raise ValueError("fixed source frame")
+    fm=np.asarray(material_force,float)
+    dfm=np.asarray(dmaterial_force,float)
+    qheat=np.asarray(external_heat,float)
+    dqheat=np.asarray(dexternal_heat,float)
+    if fm.shape!=P.shape or dfm.shape!=P.shape or qheat.shape!=E.shape or dqheat.shape!=E.shape:
+        raise ValueError("actuator direction support")
+    result=advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,
+                   elements,volumes,tails,heads,area,fields,nu,dt,other,
+                   entropy=entropy,wave=wave,external_heat=qheat,
+                   material_force=fm,retain_pencil=True)
+    pr=result["pencil"]
+    n=len(x);nv,k=N.shape;ne=len(G)
+    z=material_pencil_directional(N,dN,mass,charge,volumes,G,L,
+                                   tails,heads,area,fields,nu,n)
+    dW=z["dW"]
+    W=velocity_trace(N,volumes,G,tails,heads,area)
+    vel=P/(N[:,:,None]*mass[None,:,None])
+    dvel=(dP-vel*mass[None,:,None]*dN[:,:,None])/(
+        N[:,:,None]*mass[None,:,None])
+    dx0=np.r_[dx,dvel.ravel()]
+    dexternal=np.r_[2*(Pw@dinc),dfm.ravel()]
+    implicit=midpoint_directional(
+        pr["M"],pr["A"],pr["pre"],n,W,np.asarray(G,float),
+        N,E,volumes,c,theta,ref,dt,pr["external_force"],
+        z["dM"],z["dA"],dx0,dW,dN,dE,dexternal)
+    if np.linalg.norm(implicit["primal"]-pr["post"])>1e-9*max(
+            np.linalg.norm(pr["post"]),1e-20):
+        raise ValueError("different primal entropy midpoint")
+    y=pr["post"]
+    dy=implicit["derivative"]
+    vm=(pr["pre"][n:]+y[n:])/2
+    dvm=(dx0[n:]+dy[n:])/2
+    F=dt*(W@vm).reshape(ne,k)
+    dF=dt*(dW@vm+W@dvm).reshape(ne,k)
+    vmend=y[n:].reshape(nv,k,3)
+    dvmend=dy[n:].reshape(nv,k,3)
+    Pmid=N[:,:,None]*mass[None,:,None]*vmend
+    dPmid=mass[None,:,None]*(dN[:,:,None]*vmend+N[:,:,None]*dvmend)
+    remap=remap_directional(N,Pmid,mass,np.asarray(G,float),F,
+                            dN,dPmid,dF,np.zeros(nv),np.zeros(nv))
+    if (np.linalg.norm(remap["N"]-result["N"])>1e-9 or
+        np.linalg.norm(remap["P"]-result["P"])>1e-9):
+        raise ValueError("material remap mismatch")
+    Av=pr["A"][n:,n:]
+    dAv=z["dA"][n:,n:]
+    Hv=-(Av+Av.T)/2
+    dHv=-(dAv+dAv.T)/2
+    heat=dt*np.asarray(vm@Hv.multiply(0) if False else np.zeros(nv))
+    # The same local velocity/drag quadratic form, partitioned by cell.
+    heat=np.empty(nv);dheat=np.empty(nv)
+    for i in range(nv):
+        sl=slice(3*k*i,3*k*(i+1))
+        vloc=vm[sl];dvloc=dvm[sl]
+        Hloc=Hv[sl,sl];dHloc=dHv[sl,sl]
+        heat[i]=dt*(vloc@(Hloc@vloc))
+        dheat[i]=dt*(2*dvloc@(Hloc@vloc)+vloc@(dHloc@vloc))
+    if np.min(heat)<-1e-12*max(1.,np.max(np.abs(heat))):
+        raise ValueError("negative physical drag heat")
+    Eadv=implicit["entropy"]
+    dEadv=implicit["entropy_endpoint_tangent"]
+    Eheat,dEheat=deposit_heat_directional(
+        remap["N"],Eadv,volumes,c,theta,ref,
+        heat+remap["mixing_heat"],
+        remap["dN"],dEadv,dheat+remap["dmixing_heat"])
+    Eend,dEend=exchange_heat_directional(
+        remap["N"],Eheat,volumes,c,theta,ref,qheat,
+        remap["dN"],dEheat,dqheat)
+    if np.linalg.norm(Eend-result["entropy_data"]["entropy"])>1e-9*max(
+            1.,np.linalg.norm(Eend)):
+        raise ValueError("entropy heat composition mismatch")
+    xm=(x+y[:n])/2
+    dxm=(dx+dy[:n])/2
+    Denv=csr_matrix(base[1])
+    D=Denv+R+Pw@Pw.T
+    src=2*(Pw@incident)
+    dsrc=2*(Pw@dinc)
+    do=dother+dt*(csr_matrix(K).T@(dsrc-D@dxm))
+    port=Pw.T@xm
+    dport=Pw.T@dxm
+    natural=dt*(2*dport@(incident-port)+2*port@dinc)
+    receiver=2*dt*(V.T@xm)@(V.T@dxm)
+    loss=2*dt*xm@(Denv@dxm)
+    material=dt*(dvm@fm.ravel()+vm@dfm.ravel())
+    def kdir(N0,P0,dN0,dP0):
+        v0=P0/(N0[:,:,None]*mass[None,:,None])
+        return float(np.sum(v0*dP0-.5*mass[None,:]*
+                            np.sum(v0*v0,axis=2)*dN0))
+    start=float(x@(csr_matrix(base[0])@dx)
+        +kdir(N,P,dN,dP)+energy_directional(
+            N,E,volumes,c,theta,ref,dN,dE).sum())
+    finish=float(y[:n]@(csr_matrix(base[0])@dy[:n])
+        +kdir(remap["N"],remap["P"],remap["dN"],remap["dP"])
+        +energy_directional(remap["N"],Eend,volumes,c,theta,ref,
+                            remap["dN"],dEend).sum())
+    return dict(state=result["state"],N=result["N"],P=result["P"],
+        other=result["other"],entropy=result["entropy_data"]["entropy"],
+        dstate=dy[:n],dN=remap["dN"],dP=remap["dP"],
+        dother=do,dentropy=dEend,
+        signed_natural_work_tangent_J=float(natural),
+        receiver_work_tangent_J=float(receiver),
+        useful_work_tangent_J=float(wave["eta"]*receiver),
+        environment_loss_tangent_J=float(loss),
+        signed_material_work_tangent_J=float(material),
+        storage_change_tangent_J=finish-start,
+        whole_ledger_tangent_J=float(
+            finish-start+receiver+loss-natural-dqheat.sum()-material),
+        implicit_residual=implicit["linear_residual"],
+        implicit_iterations=implicit["iterations"],
+        zero_flux_count=int(remap["zero_flux_count"]),
+        physical_admission=False,restoration_certified=False,
+        complete_local_directional_step=True)
+
+
 def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
