@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w106_subsidiary_source.py",
     "check_engineered_gravity_w105_source_contact.py",
     "check_engineered_gravity_w104_conformal.py",
     "check_engineered_gravity_w103_signed_cone_energy.py",
@@ -208,6 +209,7 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w106_subsidiary_source.py",
     "check_engineered_gravity_w105_source_contact.py",
     "check_engineered_gravity_w104_conformal.py",
     "check_engineered_gravity_w103_signed_cone_energy.py",
