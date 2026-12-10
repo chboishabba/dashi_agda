@@ -15,6 +15,7 @@ import Data.Nat.ListAction as Prod
 import Data.List.Relation.Unary.All as All
 import DASHI.ComputerScience.HyperfabricPrimeMultiplicityExact as V
 import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
+import DASHI.ComputerScience.HyperfabricFreshPrimeAtlasExact as Atlas
 
 swapAdd : (a b c : Nat) → a + (b + c) ≡ b + (a + c)
 swapAdd a b c = trans (sym (+-assoc a b c))
@@ -289,3 +290,61 @@ module CoordinateAtlas (primeAt : Nat → Nat)
     literalTry (emittedRule ds ns apart) (raw s) ≡
     mapRaw (nativeTry (emittedRule ds ns apart) s)
   emittedExact ds ns apart = tryExact (emittedRule ds ns apart)
+
+
+-- Exactly the native graph_fractran_literal.hpp coordinate layout:
+-- control q uses coordinate q; lane l uses controls + l.
+-- A distinct target and disjoint lane polarities are sufficient to
+-- prevent all cross-control, cross-lane and same-lane cancellation.
+module ControlAndLanes (controls : Nat) where
+  laneCoordinates : List Nat → List Nat
+  laneCoordinates [] = []
+  laneCoordinates (l ∷ ls) = (controls + l) ∷ laneCoordinates ls
+
+  lanePreimage : (ls : List Nat) {p : Nat} → Member p (laneCoordinates ls) →
+    Σ Nat (λ l → Member l ls × (controls + l ≡ p))
+  lanePreimage [] ()
+  lanePreimage (l ∷ ls) here = l , (here , refl)
+  lanePreimage (l ∷ ls) (there ix) with lanePreimage ls ix
+  ... | j , (member , eq) = j , (there member , eq)
+
+  controlNotLane : (q : Nat) → q < controls →
+    (ls : List Nat) → Member q (laneCoordinates ls) → ⊥
+  controlNotLane q below ls member with lanePreimage ls member
+  ... | l , (ix , eq) =
+    <⇒≱ below (subst (controls ≤_) eq (m≤m+n controls l))
+
+  splitMember : ∀ {p q : Nat} {ls : List Nat} →
+    Member p (q ∷ ls) → (p ≡ q) ⊎ Member p ls
+  splitMember here = inj₁ refl
+  splitMember (there ix) = inj₂ ix
+
+  cancelOffset : (n : Nat) {i j : Nat} → n + i ≡ n + j → i ≡ j
+  cancelOffset zero eq = eq
+  cancelOffset (suc n) eq = cancelOffset n (suc-injective eq)
+
+  separate : (q t : Nat) → q < controls → t < controls →
+    (q ≡ t → ⊥) → (ds ns : List Nat) →
+    ((l : Nat) → Member l ds → Member l ns → ⊥) →
+    (p : Nat) → Member p (q ∷ laneCoordinates ds) →
+    Member p (t ∷ laneCoordinates ns) → ⊥
+  separate q t qBound tBound distinct ds ns apart p denMem numMem
+    with splitMember denMem | splitMember numMem
+  ... | inj₁ refl | inj₁ eq = distinct eq
+  ... | inj₁ refl | inj₂ ix = controlNotLane q qBound ns ix
+  ... | inj₂ ix | inj₁ refl = controlNotLane t tBound ds ix
+  ... | inj₂ di | inj₂ ni with lanePreimage ds di | lanePreimage ns ni
+  ...   | i , (im , ie) | j , (jm , je) =
+    apart i im (subst (λ l → Member l ns)
+      (sym (cancelOffset controls (trans ie (sym je)))) jm)
+
+  -- Constructively available certified atlas; the production trial
+  -- division atlas may use other prime values with the same proof.
+  module Canonical = CoordinateAtlas Atlas.primeAt Atlas.primeAtPrime Atlas.primeAtInjective
+
+  emit : (q t : Nat) → q < controls → t < controls →
+    (q ≡ t → ⊥) → (ds ns : List Nat) →
+    ((l : Nat) → Member l ds → Member l ns → ⊥) → Rule
+  emit q t qb tb distinct ds ns apart =
+    Canonical.emittedRule (q ∷ laneCoordinates ds) (t ∷ laneCoordinates ns)
+      (separate q t qb tb distinct ds ns apart)

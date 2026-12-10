@@ -7,6 +7,10 @@ module DASHI.ComputerScience.HyperfabricGraphCopyWrapExact where
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 import DASHI.ComputerScience.HyperfabricBalancedCounterExact as B
+import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
+import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
+open import Data.Vec.Base using (Vec)
+open import Data.Fin.Base using (Fin)
 
 -- Iteration count is a boundary witness; value updates use native trits.
 grow : Nat → B.Counter → B.Counter
@@ -126,3 +130,77 @@ wrapShort n k rewrite takeShort n k = refl
 -- For two u8 inputs their sum is at most 510, so at most one wrap is needed.
 -- The full typed-domain/rule compiler proof and general word bound remain
 -- separate from these local equations.
+
+
+-- Actual emitted copyAdd: drain the source into two distinct outputs,
+-- then drain the saved source back. The unrelated destination survives
+-- the second drain. The literal clock includes both fallback pairs.
+module EmittedCopy (n d : Nat) where
+  module Capture = A.UnitDrain 1 1 zero d
+  module Restore = A.UnitDrain 1 zero zero (n + d)
+
+  captureExact : A.run (A.double (suc n)) Capture.D.scan
+    (Capture.D.state Capture.D.loop n zero d) ≡
+    just (Capture.D.state Capture.D.done zero n (n + d))
+  captureExact = trans (Capture.exact n)
+    (cong₂ (λ x y → just (Capture.D.state Capture.D.done zero x y))
+      (trans (+-identityʳ (n * 1)) (*-identityʳ n))
+      (cong (_+ d) (*-identityʳ n)))
+
+  restoreExactStage : A.run (A.double (suc n)) Restore.D.scan
+    (Restore.D.state Restore.D.loop n zero (n + d)) ≡
+    just (Restore.D.state Restore.D.done zero n (n + d))
+  restoreExactStage = trans (Restore.exact n)
+    (cong₂ (λ x y → just (Restore.D.state Restore.D.done zero x y))
+      (trans (+-identityʳ (n * 1)) (*-identityʳ n))
+      (cong (_+ (n + d)) (*-zeroʳ n)))
+
+  -- Source semantics uses the same n twice when an add aliases its
+  -- operands. The copy preserves n before the second use.
+  aliasSum : n + (n + d) ≡ (n + n) + d
+  aliasSum = sym (+-assoc n n d)
+
+-- Typed CFG edge() takes every RHS from the original register snapshot.
+-- The generated edge() first captures the entire ordered RHS list into
+-- private scratch, then writes destinations. This is precisely the
+-- source parallel-copy semantics, including cycles and self-copies.
+module ParallelPhi (W : Set) (n : Nat) where
+  module L = Address.Lens W
+  Registers : Set
+  Registers = Vec W n
+  Copy : Set
+  Copy = Fin n × Fin n
+  Saved : Set
+  Saved = Fin n × W
+
+  capture : Registers → List Copy → List Saved
+  capture old [] = []
+  capture old ((dst , src) ∷ cs) = (dst , L.get src old) ∷ capture old cs
+
+  install : List Saved → Registers → Registers
+  install [] current = current
+  install ((dst , value) ∷ cs) current =
+    install cs (L.put dst value current)
+
+  sourceWrite : Registers → List Copy → Registers → Registers
+  sourceWrite old [] current = current
+  sourceWrite old ((dst , src) ∷ cs) current =
+    sourceWrite old cs (L.put dst (L.get src old) current)
+
+  parallelExact : (old current : Registers) (cs : List Copy) →
+    install (capture old cs) current ≡ sourceWrite old cs current
+  parallelExact old current [] = refl
+  parallelExact old current ((dst , src) ∷ cs) =
+    parallelExact old (L.put dst (L.get src old) current) cs
+
+  data Untouched (i : Fin n) : List Copy → Set where
+    empty : Untouched i []
+    keep : ∀ {dst src cs} → (dst ≡ i → ⊥) → Untouched i cs →
+      Untouched i ((dst , src) ∷ cs)
+
+  untouched : (old current : Registers) (i : Fin n) (cs : List Copy) →
+    Untouched i cs → L.get i (install (capture old cs) current) ≡ L.get i current
+  untouched old current i [] empty = refl
+  untouched old current i ((dst , src) ∷ cs) (keep apart rest) =
+    trans (untouched old (L.put dst (L.get src old) current) i cs rest)
+      (L.getOther dst i apart (L.get src old) current)
