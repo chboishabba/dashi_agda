@@ -1,0 +1,32 @@
+# Alpöge December 2026 arithmetic cross-pollination (10 December)
+ 
+## Provenance and boundary
+Levent Alpöge and unnamed collaborator, with Claude, announced the new results on 7 December 2026: https://x.com/__alpoge__/status/2130080183470411888 . The public source link https://alpo.ge/statements_only.tar.gz is identified but the archive download failed in this runtime. Source for the statement descriptions is Michael O. Rubinstein's hosted 41-file translation (Claude/Codex/Gemini), https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/ . It reports 41 Mathlib-importing files, 7424 lines, each terminal theorem sorry; archive 69913 bytes and SHA256 prefix 8320c39d8c43ba74, not locally verified. Do not vendor without permission or treat statements as proof. The key definition and candidate absolute shtuka are not in this archive. Prior RH/GRH source authority remains independently owned: #1533 (closed), Docs/roadmaps/AlpogeGRHGeometricTransport20261121.md. No promotion of new claims or changes to that authority.
+ 
+## Existing owners on master e9b7d991cb10a5a8672d4b201d11e2ba2609236d
+- DASHI/ArithmeticGeometry/ChainAntichainHeight.agda: structural height, separate validation against arithmetic backend, finite-fibre condition. Its Nat proxy is not a real logarithmic or canonical height.
+- DASHI/ArithmeticGeometry/LocalGlobalObstruction.agda and DupontDASHIBridge.agda: local/global witnesses and obstruction interfaces, not established Hasse principles or effective Mordell.
+- DASHI/Biology/SignedSSPFRACTRANWeaveExact.agda: typed fifteen SSP/Ogg lanes, signed multiplicity, orientation. Integer valuation semantics require canonical zero and an explicit decoder, not identification of geometric and numerical fibres.
+- docs/c3-ssp-fractran-dashiq-integration-maxcut.md: spectral conjugation is distinct from C3 translation; do not identify either with arithmetic Frobenius.
+- Docs/roadmaps/AlpogeRHOriginalSourceBidiMonster369P0P1MaxCut20261121.md: existing Stepanov, Fourier, theta, determinant donor analysis. No new RH receiver required.
+ 
+## Exact arithmetic transport
+For positive primitive a+b=c, at each prime p write A=v_p(a), B=v_p(b), C=v_p(c), x=v_p(a/c), y=v_p(b/c). Since min(A,B,C)=0, m=min(0,x,y)=-C and (A,B,C)=(x-m,y-m,-m). Thus the joint signed vector recovers the primitive integer triple on complete support. On SSP-supported triples only, the fifteen lanes suffice; outside that domain a residual-prime witness is required. rad(abc)=product of p with x or y nonzero. For E: Y^2=X(X-a)(X+b), the displayed Weierstrass discriminant is 16(abc)^2, so its valuations are 2(A+B+C)+4[p=2]. This is the classical Frey model identity, not minimal discriminant/conductor equality. Classical product formula, valuations, Masser–Oesterle abc, Frey/Szpiro and standard height theory are prior art. DASHI contribution is the explicit signed-carrier crosswalk and local diagnostic, not priority over these identities.
+ 
+The finite radical-only observer has a concrete collision: (1,2,3), (1,3,4), (1,8,9) all rad=6 but heights log 3, log 4, log 9. No radical-only reconstruction or uniform abc bound follows. Actual remaining payment is uniform height <= (1+epsilon) log radical + C_epsilon, with number-field discriminant/degree normalization and all-place cost separately checked. Projective local weights and Archimedean norms cannot be replaced by chain/antichain counts.
+ 
+## Recurrence exact joint obstruction
+For u_n=2^n+1, the modular zero indices are n=1 mod 2 at p=3 and n=2 mod 4 at p=5. Each is inhabited separately but the intersection is empty (mod 15 cycle period 4). This is a global no-zero certificate for this recurrence, using classical finite modular orbits and CRT on index congruences. Generalize only to fixed integer linear recurrences: state vectors are eventually periodic modulo m; a joint zero-free tail plus checked prefix certifies no zero, while a nonempty modular candidate set is not a zero witness. This does not give a complete algorithm for arbitrary recurrences or FRACTRAN/Blaze halting. Skolem–Mahler–Lech and effective subspace theorem claims remain separate; arbitrary piecewise computation is not a fixed integer recurrence.
+ 
+## Cross-pollination work register
+1. abc/Szpiro/Vojta: actual height/valuation/admissible discriminant and boundary counts; P1 on P^1 minus 0,1,infinity, then number fields. Effective all-place inequality missing.
+2. Roth/Ridout/subspace: projective height and actual independent local linear forms; signed residual/fibre retrieval useful for candidate generation only. Effective height cutoff and exception classifier missing.
+3. Mordell/Shafarevich/Faltings: consume proven height bounds only after semantics validation; explicit finite enumeration and genuine local/global obstruction. Genus, canonical height and exceptional set identity missing.
+4. Mixed Zilber–Pink: actual Shimura datum and special closure defect; compare CM/j/Hecke and native fibre posets, no identification by dimension. Actual special closure and effectivity missing.
+5. Absolute shtuka: conceptual antecedents Drinfeld, Fargues–Fontaine, Scholze and collaborators; native finite Frobenius/369 cube is not a global shtuka. Compare local semilinear action, descent, base-change and all-place metric. No upstream definition yet.
+6. ERH/Artin/Dedekind: preserve actual field extension, Artin representation and Euler factors including ramified primes; do not infer all-Artin GRH from Dirichlet GRH. Separate analytic continuation and nontrivial zero control.
+7. Skolem/positivity: use finite-state modular obstruction; source-index-preserving recurrence extraction and uniform complete cutoff needed, not arbitrary-machine decidability.
+8. Sum-product/pairing: native antipodal-five/factors-through and additive vs multiplicative observers are diagnostics, not sharp sum-product or universal polynomial pairing.
+ 
+## Exact execution
+Local SymPy 1.14.0 ran scripts/check_alpoge_arithmetic_weld_20261210.py: 9047 SSP-smooth integers <=100000, 150638 positive primitive triples (a<=b), 12598 distinct radicals, all joint valuation and displayed discriminant identities passed; symbolic cubic discriminant identity and modular cycles (3:2,[1]; 5:4,[2]; 15:4,[]) passed. No local Agda/Lean executable, no CI, no theorem promotion. Script is a bounded diagnostic and closed-form algebraic witness. Dedicated branch from master because #1533 is closed; no PR opened.
