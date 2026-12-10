@@ -223,8 +223,14 @@ function phaseCampaign(){
  }
  for(let t=0;t<450;t++){let R=1+rnd(8),V=1+rnd(11),cols=Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1)));test(R,cols)}
  for(let n=3;n<=10;n++){let cols=Array.from({length:n},(_,v)=>(1n<<BigInt(v))|(1n<<BigInt((v+n-1)%n)));test(n,cols);let P={status:"ADMITTED",rows:cols.map((_,r)=>[r+1,(r+1)%n+1]),cols,ids:cols.map((_,v)=>v+1)};let a=sparseReopen(P,1000000),z=sparseReopen(P,1000000,1590369,false,4);o.cycles.push({n,base:a.nodes,phase:z.nodes,status:z.status})}
- // a 4-cycle plus a crossing row contains both same-phase vertices.
- test(5,[19n,3n,28n,12n].map((_,i)=>[25n,3n,22n,12n][i]));
+ // Four-cycle plus a crossing degree-two row gives an odd obstruction.
+ test(5,[25n,3n,22n,12n]);
+ // The degree-three crossing row is NOT a signed graph edge.
+ // Its same-phase double incidence eliminates the a,c orientation.
+ const cross=[25n,3n,22n,12n,48n,32n];test(6,cross);
+ const cp={status:"ADMITTED",cols:cross,ids:[1,2,3,4,5,6],rows:[[1,2],[2,3],[3,4],[1,4],[1,3,5],[5,6]]};
+ let hits=0;for(let seed of [1,2,3,4,5,6,7,8,9,10,1590369]){let z=sparseReopen(cp,1000000,seed,true,4);ck(z.status==="WITNESS"&&BigInt(z.witness)===26n,"crossing orientation lift");hits+=z.phaseOverlap}
+ ck(hits>0,"explicit crossing orientation rejection");o.crossingOverlap=hits;
  return o
 }
 function fixtureSources(){
