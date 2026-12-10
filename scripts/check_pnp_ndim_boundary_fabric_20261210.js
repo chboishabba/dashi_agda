@@ -210,25 +210,31 @@ function liveFold(rows,cols,cap=1000000,options={}){
    future=best.f;touched|=best.add;
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
   }
-  discovery=work;let D=new Map([[0n,{count:1n,w:0n}]]);
+  discovery=work;let D=new Map([[0n,{count:1n,w:0n,id:0}]]);
+  const history=options.history?{version:1,rows,columns:cols.length,groups:[],layers:[],count:null}:null;
+  if(history)pay(W);
   for(const g of groups){
-   const next=new Map(),p=bit(g.j);
+   const next=new Map(),p=bit(g.j),arcs=history?[]:null;
+   if(history){pay(W+g.vs.length);history.groups.push({j:g.j,vs:g.vs.slice(),ret:String(g.ret),keep:String(g.keep)})}
    for(const [mask,z] of D){pay(W);states++;
     for(const v of (mask&p?[-1]:g.vs)){
      pay(W);let u=v<0?0n:cols[v];if(mask&u)continue;
      let covered=mask|u;if(g.ret&~covered)continue;
      edges++;let key=covered&g.keep,old=next.get(key);
-     if(old){pay(W+Math.ceil((old.count.toString(2).length+z.count.toString(2).length)/32));if(!options.first)old.count+=z.count;merges++}
-     else {if(next.size>=limit)throw "states";pay(W);next.set(key,{count:z.count,w:z.w|(v<0?0n:bit(v))})}
+     if(old){pay(W+Math.ceil((old.count.toString(2).length+z.count.toString(2).length)/32));if(!options.first||history)old.count+=z.count;merges++}
+     else {if(next.size>=limit)throw "states";pay(W);next.set(key,{count:z.count,w:z.w|(v<0?0n:bit(v)),id:next.size})}
+     if(history){pay(W+3);arcs.push([z.id,v,next.get(key).id])}
     }
    }
    for(let t=g.ret;t;){pay(W);t&=t-1n;retired++}
+   if(history){pay(W*(D.size+next.size+1));history.layers.push({from:[...D.keys()].map(String),to:[...next.keys()].map(String),arcs})}
    D=next;peak=Math.max(peak,D.size);if(!D.size)return result("EMPTY",{count:"0"})
   }
   const z=D.get(0n);ck(D.size===1&&z&&retired===rows,"terminal frontier");
   let seen=0n;for(let v=0;v<cols.length;v++){pay(W);if(z.w&bit(v)){ck(!(seen&cols[v]),"original overlap");seen|=cols[v]}}
   ck(seen===all,"original coverage");
-  return result("WITNESS",{count:String(z.count),witness:String(z.w)})
+  if(history){history.count=String(z.count);const audit=auditHistory(rows,cols,history,pay);ck(audit.count===z.count,"history count");}
+  return result("WITNESS",{count:String(z.count),witness:String(z.w),...(history?{history}: {})})
  }catch(e){if(e==="budget"||e==="states")return result("UNKNOWN",{reason:e});throw e}
 }
 // A ladder of d interacting channels. Each stage has d gate rows.
@@ -306,5 +312,89 @@ function continuationCampaign(){
  for(let i=0;i<rows.length;i++)ck(rows[i].reachable===expected[i]&&rows[i].classes===expected[i],"exact continuation partition");
  return rows
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign};
-if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign()},null,2));
+
+// Replay independently from the original incidence and declared owner order.
+function auditHistory(rows,cols,H,pay=()=>{}){
+ const W=1+Math.ceil((rows+cols.length)/32),all=(1n<<BigInt(rows))-1n;
+ ck(H.version===1&&H.rows===rows&&H.columns===cols.length&&H.groups.length===H.layers.length,"history scope");
+ const remaining=new Set(cols.map((_,i)=>i)),post=Array.from({length:rows},()=>[]),degree=Array(rows).fill(0),rs=[];
+ for(let v=0;v<cols.length;v++){const u=cols[v];pay(W);ck(u>0n&&!(u&~all),"history support");let rr=[];for(let b=u;b;){pay(W);let l=b&-b;b^=l;let j=l.toString(2).length-1;rr.push(j);degree[j]++;post[j].push(v)}rs.push(rr)}
+ ck(degree.every(x=>x>0),"history uncovered");
+ let future=all,keys=[0n],adj=[];
+ for(let i=0;i<H.groups.length;i++){
+  const g=H.groups[i],L=H.layers[i];ck(Number.isInteger(g.j)&&g.j>=0&&g.j<rows,"owner row");
+  const j=bit(g.j),expected=post[g.j].filter(v=>{pay();return remaining.has(v)});
+  ck(expected.length>0&&expected.length===g.vs.length&&expected.every((v,k)=>v===g.vs[k]),"owner completeness");
+  let before=future;
+  for(const v of expected){pay();remaining.delete(v);for(const r of rs[v]){pay(W);if(--degree[r]===0)future&=~bit(r)}}
+  const ret=before&~future;
+  ck(String(ret)===g.ret&&String(future)===g.keep,"retirement");
+  ck(L.from.length===keys.length&&keys.every((v,k)=>String(v)===L.from[k]),"layer source");
+  let next=[],ids=new Map(),arcs=[],out=keys.map(()=>[]);
+  for(let a=0;a<keys.length;a++)for(const v of (keys[a]&j?[-1]:expected)){
+   pay(W);const u=v<0?0n:cols[v],c=keys[a]|u;if(keys[a]&u||ret&~c)continue;
+   const k=c&future;if(!ids.has(k)){ids.set(k,next.length);next.push(k)}
+   const b=ids.get(k);arcs.push([a,v,b]);out[a].push([v,b])
+  }
+  pay(W*(arcs.length+next.length+1));
+  ck(next.length===L.to.length&&next.every((v,k)=>String(v)===L.to[k]),"layer target");
+  ck(arcs.length===L.arcs.length&&arcs.every((e,k)=>e.every((v,j)=>v===L.arcs[k][j])),"arc completeness");
+  adj.push(out);keys=next
+ }
+ ck(!remaining.size&&future===0n&&keys.length===1&&keys[0]===0n,"terminal scope");
+ const suffix=Array(adj.length+1);suffix[adj.length]=[1n];
+ for(let i=adj.length-1;i>=0;i--)suffix[i]=adj[i].map(out=>{let n=0n;for(const [,b] of out){const c=suffix[i+1][b];pay(W+Math.ceil((n.toString(2).length+c.toString(2).length)/32));n+=c}return n});
+ ck(String(suffix[0][0])===H.count,"history total");
+ return {adj,suffix,count:suffix[0][0]}
+}
+function reopenHistory(rows,cols,H,index,pay=()=>{},checked=null){
+ const A=checked??auditHistory(rows,cols,H,pay),W=1+Math.ceil((rows+cols.length)/32);
+ let k=BigInt(index),a=0,w=0n,covered=0n,events=[];
+ ck(k>=0n&&k<A.count,"history rank");
+ for(let i=0;i<A.adj.length;i++){
+  let chosen=null;
+  for(const [v,b] of A.adj[i][a]){pay(W+Math.ceil(k.toString(2).length/32));let n=A.suffix[i+1][b];if(k<n){chosen=[v,b];break}k-=n}
+  ck(chosen,"history unrank");const [v,b]=chosen,g=H.groups[i],u=v<0?0n:cols[v];
+  ck(!(covered&u),"history overlap");covered|=u;if(v>=0)w|=bit(v);
+  pay(5*W);events.push({stage:i,owner:g.j,column:v<0?null:v,added:String(u),retired:g.ret,liveCovered:H.layers[i].to[b],remaining:String(BigInt(g.keep)&~covered)});
+  a=b
+ }
+ ck(k===0n&&covered===(1n<<BigInt(rows))-1n,"history original replay");
+ return {witness:String(w),events}
+}
+function rankHistory(rows,cols,H,witness,pay=()=>{},checked=null){
+ const A=checked??auditHistory(rows,cols,H,pay);let w=BigInt(witness),a=0,k=0n,seen=0n;
+ for(let i=0;i<A.adj.length;i++){
+  let v=-1;for(const j of H.groups[i].vs){pay();if(w&bit(j)){ck(v===-1,"multiple owner choices");v=j}}
+  let found=false;for(const [j,b] of A.adj[i][a]){pay();if(j===v){ck(A.suffix[i+1][b]>0n,"dead history");a=b;found=true;break}k+=A.suffix[i+1][b]}
+  ck(found,"missing history");if(v>=0)seen|=bit(v)
+ }
+ ck(seen===w&&k<A.count,"history rank carrier");return k
+}
+function historyCampaign(){
+ let seed=152,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},checks=0,paths=0,tamper=0,refusals=0;
+ for(let t=0;t<240;t++){
+  const rows=1+rnd(7),cols=Array.from({length:1+rnd(10)},()=>BigInt(1+rnd((1<<rows)-1)));
+  const z=liveFold(rows,cols,2000000,{history:true,order:t%2?"greedy":"natural"});
+  const e=brute(rows,cols);ck(z.status!=="UNKNOWN"&&BigInt(z.count)===e,"history truth");checks++;
+  const tiny=liveFold(rows,cols,rnd(50),{history:true});if(tiny.status==="UNKNOWN"){ck(!tiny.history,"partial archive");refusals++}
+  if(!e)continue;const H=z.history,A=auditHistory(rows,cols,H),seen=new Set();
+  for(let i=0n;i<e;i++){const p=reopenHistory(rows,cols,H,i,()=>{},A);ck(!seen.has(p.witness)&&rankHistory(rows,cols,H,p.witness,()=>{},A)===i,"history roundtrip");seen.add(p.witness);paths++}
+  for(let w=0n;w<1n<<BigInt(cols.length);w++){let c=0n,ok=true;for(let v=0;v<cols.length;v++)if(w&bit(v)){if(c&cols[v])ok=false;c|=cols[v]}ck(seen.has(String(w))===(ok&&c===(1n<<BigInt(rows))-1n),"history exact language")}
+  for(const edit of [h=>h.count=String(e+1n),h=>h.layers[0].arcs.pop(),h=>h.groups[0].ret="999999",h=>h.groups[0].vs.pop()]){
+   const h=JSON.parse(JSON.stringify(H));edit(h);let bad=false;try{auditHistory(rows,cols,h)}catch{bad=true}ck(bad,"tamper accepted");tamper++
+  }
+ }
+ let scales=[];
+ for(let n of [9,27,81,243]){
+  const a=ternary(n,0,0,1),z=liveFold(a.rows,a.cols,30000000,{history:true}),base=liveFold(a.rows,a.cols,30000000);
+  ck(z.status==="WITNESS"&&BigInt(z.count)===3n**BigInt(n-1),"large history "+n+" "+JSON.stringify({status:z.status,work:z.work,reason:z.reason}));
+  const A=auditHistory(a.rows,a.cols,z.history),ranks=[0n,A.count/2n,A.count-1n];
+  for(const k of ranks){let p=reopenHistory(a.rows,a.cols,z.history,k,()=>{},A);ck(rankHistory(a.rows,a.cols,z.history,p.witness,()=>{},A)===k,"large reopen")}
+  scales.push({n,count:z.count,work:z.work,base:base.work,nodes:z.history.layers.reduce((n,L)=>n+L.from.length,1),arcs:z.history.layers.reduce((n,L)=>n+L.arcs.length,0),bytes:JSON.stringify(z.history).length})
+ }
+ const tag=ternary(27,0,27,1),blocked=liveFold(tag.rows,tag.cols,3000000,{history:true,maxStates:4096});ck(blocked.status==="UNKNOWN"&&!blocked.history,"tag order refusal");
+ return {checks,paths,tamper,refusals,scales,tagRefusal:{status:blocked.status,reason:blocked.reason,work:blocked.work}}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign()},null,2));
