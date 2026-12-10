@@ -55,20 +55,28 @@ function prepareSparse(rows,supports){
 function audit(Q,D){
  ck(Q.status==="ADMITTED"&&D.status==="ADMITTED"&&Q.rows===D.rows&&Q.cols.every((x,i)=>x===D.cols[i]),"source");
  ck(Q.groups.length===D.groups.length&&Q.slots.length===D.slots.length,"groups");
- let compared=0;
+ let compared=0,at=0;const read=x=>ck(Q.tape[at++]===x,"wire layout");
+ const first=Array(Q.rows).fill(Infinity),last=Array(Q.rows).fill(-1);
+ for(let g=0;g<D.groups.length;g++)for(const v of D.groups[g].vs)for(let r=0;r<Q.rows;r++)if(D.cols[v]&bit(r)){first[r]=Math.min(first[r],g);last[r]=g}
+ ck(first.every((x,i)=>x===Q.first[i]&&last[i]===Q.last[i]),"source lifetimes");
+ ck(Q.width===Math.max(...Q.fibres.map(f=>f.length)),"width");
+ read("H");
  for(let g=0;g<Q.groups.length;g++){
   const q=Q.groups[g],d=D.groups[g],f=new Map(Q.fibres[g]);
   ck(q.j===d.j&&q.vs.join()===d.vs.join(),"original owners");
+  ck(Q.fibres[g].length===f.size&&[...f.keys()].every(k=>Number.isInteger(k)&&k>=0&&k<Q.width),"slot range");
+  read("G0");read("M0");for(let k=0;k<Q.width;k++)read("B/0/0/0");read("I");
+  ck(Q.slots[g].length===D.slots[g].length,"choice count");
   for(let r=0;r<Q.rows;r++){
    let active=Q.first[r]<=g&&g<=Q.last[r];
    ck(active===(f.get(Q.slot[r])===r),"lifetime fibre");
    if(active&&g<Q.last[r]&&g+1<Q.groups.length)ck(new Map(Q.fibres[g+1]).get(Q.slot[r])===r,"persistent slot");
   }
   for(let a=0;a<Q.slots[g].length;a++){
-   let x=Q.slots[g][a],y=D.slots[g][a];ck(x.v===y.v&&Q.tape[x.at]==="A0","choice");
+   let x=Q.slots[g][a],y=D.slots[g][a];ck(x.v===y.v&&x.at===at,"choice");read("A0");
    for(let k=0;k<Q.width;k++){
     let r=f.get(k),want=r===undefined?"D/1/0/0":D.tape[y.at+1+r];
-    ck(Q.tape[x.at+1+k]===want,"guard cell");compared++;
+    read(want);compared++;
    }
    // An omitted row has zero entry, no selected incidence and no retirement.
    for(let r=0;r<Q.rows;r++)if(f.get(Q.slot[r])!==r){
@@ -77,6 +85,7 @@ function audit(Q,D){
    }
   }
  }
+ read("E");ck(at===Q.tape.length,"wire end");
  return compared;
 }
 function brute(rows,cols){
@@ -88,7 +97,7 @@ function brute(rows,cols){
 }
 function campaign(D,scale=false){
  const P=M.compile(true,true);let seed=156,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let out={cases:0,unsupported:0,assignments:0,guardCells:0,exactCaps:0,steps:0,denseSteps:0,cells:0,denseCells:0,shrunk:0,memoHits:0,scale:[]};
+ let out={cases:0,unsupported:0,assignments:0,guardCells:0,exactCaps:0,steps:0,denseSteps:0,cells:0,denseCells:0,shrunk:0,memoHits:0,tamper:0,scale:[]};
  for(let t=0;t<350;t++){
   let rows=1+rnd(9),cols=Array.from({length:1+rnd(10)},()=>BigInt(1+rnd((1<<rows)-1)));
   // Also exercise genuinely disjoint live intervals, duplicates and skip.
@@ -96,6 +105,7 @@ function campaign(D,scale=false){
   const b=brute(rows,cols),Q=prepareSparse(rows,supportsFromMasks(rows,cols));out.assignments+=b.checks;
   if(Q.status!=="ADMITTED"){ck(!b.found,"uncovered");out.unsupported++;continue}
   const W=M.prepare(rows,cols,10000000,true,true);out.guardCells+=audit(Q,W);
+  for(const pos of [0,Q.slots[0][0].at,Q.slots[0][0].at+1,Q.tape.length-1]){const T={...Q,tape:Q.tape.slice()};T.tape[pos]="_";let bad=false;try{audit(T,W)}catch{bad=true}ck(bad,"wire tamper");out.tamper++}
   const z=M.run(P,Q,20000000),w=M.run(P,W,20000000);
   ck(z.status===w.status&&z.status!=="UNKNOWN"&&z.witness===w.witness&&(z.status==="WITNESS")===b.found,"original witness");
   ck(M.run(P,Q,z.steps-1).status==="UNKNOWN"&&M.run(P,Q,z.steps).status===z.status,"literal cap");
