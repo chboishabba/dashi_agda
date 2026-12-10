@@ -494,7 +494,13 @@ def selftest():
         assert abs(a["energy_balance_J"])<1e-10
     assert z["arms"]["both"]["history"]==z["arms"]["pump_off"]["history"]
     assert not z["physical_admission"] and not z["restoration_certified"]
-    print("same-state frozen/Schur/entropy receiving and five-arm controls PASS (manufactured)")
+    zero=dict(arm,material_force_schedule=np.zeros_like(force))
+    feedback=material_feedback_decomposition(common,[zero,zero],[[.01],[.02]],[1e-5,1e-5])
+    assert all(r["field_error"]==0 and not any(r["field_norms"].values()) for r in feedback["rows"])
+    feedback=material_feedback_decomposition(common,[zero,active],[[.01],[.02]],[1e-5,1e-5])
+    assert feedback["rows"][-1]["field_norms"]["direct"]>0
+    assert all(r["field_error"]<=1e-8*max(r["field_norms"].values())+1e-21 for r in feedback["rows"])
+    print("same-state frozen/Schur/entropy receiving, five-arm and feedback controls PASS (manufactured)")
 
 
 if __name__=="__main__":
