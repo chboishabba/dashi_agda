@@ -1897,6 +1897,27 @@ module UniformNumericGuard (n : Nat) (lane : F.Fin n) (dispatch : Nat)
     done : Earlier x []
     skip : ∀ {a as} → x < threshold a → Earlier x as → Earlier x (a ∷ as)
 
+  -- Constructive first applicable arm, with original prefix, suffix,
+  -- exact residual and proof of all prior exclusions. No search over
+  -- numerical valuations or assumed selected event is needed.
+  data Selection (x : Nat) : List Arm → Set where
+    refused : ∀ {as} → Earlier x as → Selection x as
+    chosen : (pre : List Arm) (a : Arm) (post : List Arm) (r : Nat) →
+      Earlier x pre → x ≡ threshold a + r →
+      Selection x (pre ++ (a ∷ post))
+
+  select : (x : Nat) (as : List Arm) → Selection x as
+  select x [] = refused done
+  select x (a ∷ as) with threshold a ≤? x
+  ... | yes enough =
+    chosen [] a as (x ∸ threshold a) done
+      (sym (trans (+-comm (threshold a) (x ∸ threshold a))
+        (m∸n+n≡m enough)))
+  ... | no short with select x as
+  ...   | refused earlier = refused (skip (≰⇒> short) earlier)
+  ...   | chosen pre b post r earlier eq =
+    chosen (a ∷ pre) b post r (skip (≰⇒> short) earlier) eq
+
   selectedLocal : (pre : List Arm) (a : Arm) (post : List Arm)
     (r : Nat) (xs : Vec Nat n) → Earlier (threshold a + r) pre →
     N.P.scan (entries pre ++ entries (a ∷ post))

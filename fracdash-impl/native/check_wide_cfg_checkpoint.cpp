@@ -266,6 +266,18 @@ void checkGenerationEmitterTable(){
         H::G::DrainSpec d{i,expected[i].source,expected[i+3].target,expected[i].delta};
         H::G::validatePrivateDrain(t,d,l.base.source.size());
     }
+    const auto inventory=H::G::extractPrivateDrains(t,l.base.source.size());
+    assert(inventory.size()==31);
+    for(const auto& d:inventory){
+        auto wrong=t;wrong.rules[d.ordinal].delta.front().count++;
+        bool rejected=false;try{H::G::validateDrainInventory(wrong,inventory,l.base.source.size());}
+        catch(const std::invalid_argument&){rejected=true;}
+        assert(rejected);
+        wrong=t;wrong.rules[d.ordinal+3].delta.push_back({0,1,false});
+        rejected=false;try{H::G::validateDrainInventory(wrong,inventory,l.base.source.size());}
+        catch(const std::invalid_argument&){rejected=true;}
+        assert(rejected);
+    }
     assert(l.trapPc[1]==96&&l.trapPc[2]==99);
     for(unsigned x=0;x<256;++x){
         N::typed_cfg::Input input;input.program=p;input.seed.regs={T::Word(x)};
@@ -358,6 +370,18 @@ void checkWideAliasedTable(){
     for(std::size_t i : {4u,8u,12u,20u,24u,28u,32u,40u,46u,50u}){
         H::G::DrainSpec d{i,expected[i].source,expected[i+3].target,expected[i].delta};
         H::G::validatePrivateDrain(t,d,l.base.source.size());
+    }
+    const auto inventory=H::G::extractPrivateDrains(t,l.base.source.size());
+    assert(inventory.size()==10);
+    for(const auto& d:inventory){
+        auto wrong=t;wrong.rules[d.ordinal].delta.front().count++;
+        bool rejected=false;try{H::G::validateDrainInventory(wrong,inventory,l.base.source.size());}
+        catch(const std::invalid_argument&){rejected=true;}
+        assert(rejected);
+        wrong=t;wrong.rules[d.ordinal+3].delta.push_back({0,1,false});
+        rejected=false;try{H::G::validateDrainInventory(wrong,inventory,l.base.source.size());}
+        catch(const std::invalid_argument&){rejected=true;}
+        assert(rejected);
     }
     assert(l.trapPc[0]==34&&l.trapPc[1]==48);
     std::size_t transitions=0;

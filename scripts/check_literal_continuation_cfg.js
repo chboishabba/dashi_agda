@@ -911,5 +911,62 @@ function checkOrdinarySourceClock(){
  }
  return {cases,events,wraps,zeroBranches,positiveBranches,phiWrites,fullScans,byOp,scope:"independent ordinary emitter stage model; no native or kernel execution"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock()}));
+function checkExtractedCertificates(){
+ const need=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const fibre=(rows,q)=>rows.flatMap((r,i)=>r.q===q?[[i,r]]:[]);
+ function inventory(rows,reserved){
+  need(rows.length%2===0,"pair extent");
+  const incoming=new Map();
+  for(const r of rows)incoming.set(r.t,(incoming.get(r.t)??0)+1);
+  const out=[];
+  for(let i=0;i<rows.length;i+=2){
+   const a=rows[i],b=rows[i+1];
+   need(a.q!==a.t&&b.q!==b.t&&a.t===b.q&&a.t>=reserved&&incoming.get(a.t)===1&&eq(fibre(rows,a.t).map(e=>e[0]),[i+1]),"private pair");
+   if(b.t!==a.q||!a.d.length||a.d[0][1]>=0)continue;
+   need(i+3<rows.length,"drain extent");const c=rows[i+2],d=rows[i+3];
+   need(a.q>=reserved&&c.t>=reserved&&!b.d.length&&!c.d.length&&!d.d.length&&c.q===a.q&&d.q===c.t&&d.t!==a.q,"drain structure");
+   need(a.d.slice(1).every(x=>x[1]>0)&&new Set(a.d.map(x=>x[0])).size===a.d.length,"drain effects");
+   need(eq(fibre(rows,a.q).map(e=>e[0]),[i,i+2])&&eq(fibre(rows,b.q).map(e=>e[0]),[i+1])&&eq(fibre(rows,d.q).map(e=>e[0]),[i+3]),"complete fibres");
+   out.push({i,q:a.q,t:d.t,d:a.d});
+  }
+  return out;
+ }
+ let drains=0,mutations=0,shapeRejects=0,inventoryRejects=0,guardCases=0,guardScans=0,refused=0;
+ for(const [f,reserved] of [[wideAliasedFixture(),3],[generationEmitterFixture(),5]]){
+  const expected=inventory(f.rows,reserved);drains+=expected.length;
+  const reject=rows=>{mutations++;try{const got=inventory(rows,reserved);need(!eq(got,expected),"mutation undetected");inventoryRejects++}catch(e){if(e.message==="mutation undetected")throw e;shapeRejects++}};
+  for(const d of expected){
+   let x=copy(f.rows);x[d.i].d[0][1]--;reject(x);
+   x=copy(f.rows);x[d.i+2].q=x[d.i+2].q+10000;reject(x);
+   x=copy(f.rows);x[d.i+3].d.push([0,1]);reject(x);
+   x=copy(f.rows);x[d.i+1].t=x[d.i+3].t;reject(x);
+   x=copy(f.rows);x.push({q:d.q,t:10000,d:[]},{q:10000,t:10001,d:[]});reject(x);
+  }
+ }
+ // Nonconsecutive guard ordinals, real selected arm effects and
+ // private restoration. All possible byte inputs across boundaries.
+ for(const upper of [0,1,2,4,16,255,256])for(const restore of [false,true]){
+  const rows=[],arms=[];let fresh=10;
+  const pair=(q,t,d=[],e=[])=>{const m=fresh++;rows.push({q,t:m,d},{q:m,t,d:e})};
+  for(let k=upper;k>=0;k--){
+   const i=rows.length,t=fresh++,mid=fresh;
+   const extra=k===upper?[[1,3]]:[];
+   pair(0,t,[...(k?[[0,-k]]:[]),...extra],restore&&k?[[0,k]]:[]);
+   arms.push({i,k,mid,t,extra});pair(t,fresh++); // separates original ordinals
+  }
+  function scan(s){for(let i=0;i<rows.length;i++){const r=rows[i];if(r.q!==s.q||r.d.some(([l,d])=>s.v[l]+d<0))continue;const v=s.v.slice();for(const [l,d] of r.d)v[l]+=d;guardScans++;return [i,{q:r.t,v}]}return null}
+  const certificate=(rs,a)=>eq(fibre(rs,0),arms.map(b=>[b.i,rows[b.i]]))&&eq(fibre(rs,a.mid),[[a.i+1,rows[a.i+1]]]);
+  for(let x=0;x<=255;x++){
+   const a=arms.find(a=>a.k<=x);need(a&&a.k===Math.min(upper,x)&&certificate(rows,a),"guard selection certificate");
+   need(arms.slice(0,arms.indexOf(a)).every(b=>b.k>x),"earlier thresholds");
+   const first=scan({q:0,v:[x,7,31]});need(first&&first[0]===a.i,"first original ordinal");
+   const second=scan(first[1]);need(second&&second[0]===a.i+1&&second[1].q===a.t&&eq(second[1].v,[restore?x:x-a.k,7+(a.k===upper?3:0),31]),"complete guarded pair");
+   guardCases++;
+  }
+  for(const a of arms){const x=copy(rows);x[a.i+1].d.push([2,1]);need(!certificate(x,a),"wrong restoring effect");refused++}
+ }
+ return {drains,mutations,shapeRejects,inventoryRejects,guardCases,guardScans,guardCertificateRefusals:refused,scope:"independent original numeric table and structural extraction model; not C++/kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates()}));
