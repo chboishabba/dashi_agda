@@ -11,7 +11,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
  // §154: positive-only compact exact-one ingress. Preserve original
  // signed source and fixed/free fibres; refuse to existing solver on
  // any unowned clause, missing support, or budget/state exhaustion.
- if(opts.cover&&opts.coverCompactIngress){
+ if(opts.cover&&opts.coverCompactIngress&&!opts.coverSnapshot&&!opts.coverAudit&&!opts.coverSnapshotAudit){
   const cap=opts.coverCompactIngress;if(!Number.isSafeInteger(cap)||cap<1)throw Error("compact ingress cap");
   const L=require('./check_pnp_ndim_boundary_fabric_20261210.js'),start=B.left;
   const P=L.pullExactOne(n,H,Math.min(cap,Math.floor(B.left/4)));B.pay(P.work);
