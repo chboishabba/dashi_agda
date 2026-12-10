@@ -157,10 +157,12 @@ function projectionTest(){
   }
  }
  // A direct-sum of two singleton columns that share an original row:
- // t=(0,1,1) has field components (2,2,0) and (1,0,1)? In general
- // the direct-sum field target need not be an integer cover.
+ // t=(0,1,1) is outside their span. Three independent columns
+ // sharing a row can instead cancel that row in F3 despite integer overlap.
  const ids=[1,2],rowList={1:[0,1],2:[0,2]},s=standard(ids,rowList),parts=components(s);
  if(projectComponents({s,parts},[1,2],rowList)!==null)throw Error("overlapping components false acceptance");
+ const id3=[1,2,3],r3={1:[0,1],2:[0,2],3:[0,3]},s3=standard(id3,r3),p3=components(s3);
+ if(p3.length!==3||projectComponents({s:s3,parts:p3},[1,2,3],r3)!==null)throw Error("F3 triple overlap false acceptance");
  return {tests,positive,negative,rejected,sharedRows,cacheCases}
 }
 
