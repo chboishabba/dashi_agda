@@ -736,3 +736,14 @@ weld. Source candidates and exact independent arithmetic controls
 advance the analytic programme; strict source cancellation remains
 open. No change in conditional prime-error acceptance, public
 arithmetic provenance, or crypto security claim. DASHI only.
+
+
+### 10 December — original RH frozen source via discrete-to-wave
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md)
+for the positive 17-stage cubic phase stencil, exact original frozen
+weight cancellation, full local unattenuated four-port gate at
+t>=19440, derivative-chain contraction and complex near/far port
+estimates. Explicit base/record kernel acceptance and actual signed
+FarExact/E3 remain open. Public arithmetic and conditional EP scope
+unchanged; no SLR work or crypto security claim.
