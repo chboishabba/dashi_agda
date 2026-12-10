@@ -148,3 +148,55 @@ inventoryCanPayWithoutBuying = refl
 
 emptyInventoryNeedsTen : acquisition freshProcurement ≡ 10
 emptyInventoryNeedsTen = refl
+
+-- Schedule reuse in CC units only. Receipts cannot be counted before due.
+minimumScheduledInventory : List M.FloorWindow → Nat → Nat
+minimumScheduledInventory = M.minimumFloorOpening
+
+scheduledInventoryOptimal : ∀ {opening ws floor} →
+  M.FloorTrace opening ws floor →
+  Σ Nat (λ extra → opening ≡ minimumScheduledInventory ws floor + extra)
+scheduledInventoryOptimal = M.floorTraceOptimal
+
+earlyBurn lateBurn : List M.FloorWindow
+earlyBurn = M.floor-window 0 10 0 ∷ M.floor-window 10 0 0 ∷ []
+lateBurn = M.floor-window 10 0 0 ∷ M.floor-window 0 10 0 ∷ []
+
+sameTotalsDifferentOpening :
+  (minimumScheduledInventory earlyBurn 0 ≡ 10) ×
+  (minimumScheduledInventory lateBurn 0 ≡ 0)
+sameTotalsDifferentOpening = refl , refl
+
+-- Fixed-horizon, comparable-risk cost scenarios, all in fiat minimal units.
+-- These are incremental costs relative to the same service, including
+-- procurement, carry, shortfall, liquidity risk and compliance. Benefits
+-- are admitted fee savings/rewards, not mark-to-market hypothetical gains.
+record CommitmentComparison : Set where
+  constructor commitment
+  field
+    feeSavings realisedRewardBenefit
+    carryingCost shortfallCost riskAndComplianceCost : Nat
+
+benefit : CommitmentComparison → Nat
+benefit c = CommitmentComparison.feeSavings c +
+  CommitmentComparison.realisedRewardBenefit c
+
+cost : CommitmentComparison → Nat
+cost c = CommitmentComparison.carryingCost c +
+  (CommitmentComparison.shortfallCost c + CommitmentComparison.riskAndComplianceCost c)
+
+-- A surplus and a deficit are distinct, unsigned residuals of one cut.
+uncoveredCost : CommitmentComparison → Nat
+uncoveredCost c = M.gap (benefit c) (cost c)
+
+surplusBenefit : CommitmentComparison → Nat
+surplusBenefit c = M.gap (cost c) (benefit c)
+
+positiveCase negativeCase : CommitmentComparison
+positiveCase = commitment 8 1 3 1 2
+negativeCase = commitment 8 1 3 6 2
+
+sameSavingsOppositeDecision :
+  (surplusBenefit positiveCase ≡ 3) ×
+  (uncoveredCost negativeCase ≡ 2)
+sameSavingsOppositeDecision = refl , refl
