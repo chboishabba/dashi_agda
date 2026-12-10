@@ -67,6 +67,58 @@ def step(N,P,U,m,charge,formation,elements,G,transfer,S,extent,impulse,external,
                 energy_residual=E2-E0-external.sum(),physical_admission=False)
 
 
+
+def donor_directional(F,dF,a,b,da,db):
+    """Right directional derivative of signed donor flux; zero uses direction.
+    a,b are per-particle payloads on the original oriented edge.
+    """
+    F,dF=map(float,(F,dF))
+    if F>0:return dF*a+F*da
+    if F<0:return dF*b+F*db
+    return max(dF,0.)*a+min(dF,0.)*b
+
+
+def remap_directional(N,P,m,G,F,dN,dP,dF):
+    """Actual no-reaction positive-inventory momentum remap derivative.
+    Strict donor slack required; no derivative through depletion boundary.
+    Includes stable mixing heat via derivative of advected kinetic energy
+    minus endpoint kinetic energy (algebraically same as stable_mix).
+    """
+    N,P,m,G,F,dN,dP,dF=map(lambda a:np.asarray(a,float),(N,P,m,G,F,dN,dP,dF))
+    nv,k=N.shape
+    if P.shape!=(nv,k,3) or dP.shape!=P.shape or dN.shape!=N.shape or m.shape!=(k,) or G.ndim!=2 or G.shape[1]!=nv or F.shape!=(len(G),k) or dF.shape!=F.shape:
+        raise ValueError("directional remap support")
+    if not all(np.isfinite(x).all() for x in (N,P,m,G,F,dN,dP,dF)) or np.any(N<=0) or np.any(m<=0):
+        raise ValueError("positive finite inventory")
+    if not np.array_equal(G,np.sign(G)) or np.any((G==1).sum(1)!=1) or np.any((G==-1).sum(1)!=1):
+        raise ValueError("oriented incidence")
+    p=P/N[:,:,None];dp=(dP-p*dN[:,:,None])/N[:,:,None]
+    K=kinetic(N,P,m);dk=np.sum(p*dp,axis=2)/m[None,:]
+    k0=K/N
+    N1=N+G.T@F;dN1=dN+G.T@dF
+    P1=P.copy();dP1=dP.copy();K1=K.copy()
+    dK1=k0*dN+N*dk
+    outgoing=np.zeros_like(N)
+    for e,g in enumerate(G):
+        a,b=int(np.argmin(g)),int(np.argmax(g))
+        for j,f in enumerate(F[e]):
+            donor=a if f>=0 else b
+            outgoing[donor,j]+=abs(f)
+            pp=f*p[donor,j];kk=f*k0[donor,j]
+            dpp=donor_directional(f,dF[e,j],p[a,j],p[b,j],dp[a,j],dp[b,j])
+            dkk=donor_directional(f,dF[e,j],k0[a,j],k0[b,j],dk[a,j],dk[b,j])
+            P1[a,j]-=pp;P1[b,j]+=pp;dP1[a,j]-=dpp;dP1[b,j]+=dpp
+            K1[a,j]-=kk;K1[b,j]+=kk;dK1[a,j]-=dkk;dK1[b,j]+=dkk
+    if np.any(outgoing>=N) or np.any(N1<=0):raise ValueError("strict donor slack required")
+    v1=P1/(N1[:,:,None]*m[None,:,None])
+    dkin=np.sum(v1*dP1,axis=2)-.5*m[None,:]*np.sum(v1*v1,axis=2)*dN1
+    return dict(N=N1,P=P1,dN=dN1,dP=dP1,
+                velocity=v1,dvelocity=(dP1-v1*m[None,:,None]*dN1[:,:,None])/(N1[:,:,None]*m[None,:,None]),
+                dmixing_heat=(dK1-dkin).sum(axis=1),
+                zero_flux_count=int(np.count_nonzero(F==0)),
+                physical_admission=False)
+
+
 def selftest():
     rng=np.random.default_rng(369); count=0
     G=np.array([[-1,1,0],[0,-1,1],[1,0,-1]])
