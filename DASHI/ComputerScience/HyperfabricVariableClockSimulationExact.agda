@@ -578,6 +578,14 @@ module NumericTable (n : Nat) where
   ...   | no apart = no (λ e → apart (cong proj₂ e))
   ...   | yes refl = yes refl
 
+  accepted : ∀ {X : Set} → Dec X → Bool
+  accepted (yes _) = true
+  accepted (no _) = false
+
+  recover : ∀ {X : Set} → (d : Dec X) → accepted d ≡ true → X
+  recover (yes x) ok = x
+  recover (no absent) ()
+
   falseEq : (b : Bool) → Dec (b ≡ false)
   falseEq false = yes refl
   falseEq true = no (λ ())
@@ -1753,69 +1761,217 @@ module CheckedAddUniformStages where
   module B4 = D4.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (N.more (λ ()) N.none) 6 8 9 7 4
     Base.rules privatePort anchor
   certificate4 : B4.Certificate
-  certificate4 = B4.certificate refl refl refl refl refl refl
+  certificate4 = N.recover B4.decide refl
   module Stage4 = B4.Checked certificate4
 
   module D8 = UniformNumericDrain 10 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))
   module B8 = D8.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 7 11 12 10 8
     Base.rules privatePort anchor
   certificate8 : B8.Certificate
-  certificate8 = B8.certificate refl refl refl refl refl refl
+  certificate8 = N.recover B8.decide refl
   module Stage8 = B8.Checked certificate8
 
   module D12 = UniformNumericDrain 10 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
   module B12 = D12.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) (N.more (λ ()) N.none) 10 14 15 13 12
     Base.rules privatePort anchor
   certificate12 : B12.Certificate
-  certificate12 = B12.certificate refl refl refl refl refl refl
+  certificate12 = N.recover B12.decide refl
   module Stage12 = B12.Checked certificate12
 
   module D20 = UniformNumericDrain 10 0 F.zero
   module B20 = D20.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) (N.more (λ ()) (N.more (λ ()) N.none)) 18 21 22 20 20
     Base.rules privatePort anchor
   certificate20 : B20.Certificate
-  certificate20 = B20.certificate refl refl refl refl refl refl
+  certificate20 = N.recover B20.decide refl
   module Stage20 = B20.Checked certificate20
 
   module D24 = UniformNumericDrain 10 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
   module B24 = D24.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 20 24 25 23 24
     Base.rules privatePort anchor
   certificate24 : B24.Certificate
-  certificate24 = B24.certificate refl refl refl refl refl refl
+  certificate24 = N.recover B24.decide refl
   module Stage24 = B24.Checked certificate24
 
   module D28 = UniformNumericDrain 10 0 F.zero
   module B28 = D28.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) (N.more (λ ()) (N.more (λ ()) N.none)) 23 27 28 26 28
     Base.rules privatePort anchor
   certificate28 : B28.Certificate
-  certificate28 = B28.certificate refl refl refl refl refl refl
+  certificate28 = N.recover B28.decide refl
   module Stage28 = B28.Checked certificate28
 
   module D32 = UniformNumericDrain 10 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
   module B32 = D32.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 26 30 31 29 32
     Base.rules privatePort anchor
   certificate32 : B32.Certificate
-  certificate32 = B32.certificate refl refl refl refl refl refl
+  certificate32 = N.recover B32.decide refl
   module Stage32 = B32.Checked certificate32
 
   module D40 = UniformNumericDrain 10 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))
   module B40 = D40.Block ([]) N.none 32 38 39 37 40
     Base.rules privatePort anchor
   certificate40 : B40.Certificate
-  certificate40 = B40.certificate refl refl refl refl refl refl
+  certificate40 = N.recover B40.decide refl
   module Stage40 = B40.Checked certificate40
 
   module D46 = UniformNumericDrain 10 0 F.zero
   module B46 = D46.Block ([]) N.none 33 42 43 41 46
     Base.rules privatePort anchor
   certificate46 : B46.Certificate
-  certificate46 = B46.certificate refl refl refl refl refl refl
+  certificate46 = N.recover B46.decide refl
   module Stage46 = B46.Checked certificate46
 
   module D50 = UniformNumericDrain 10 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))
   module B50 = D50.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 41 45 46 44 50
     Base.rules privatePort anchor
   certificate50 : B50.Certificate
-  certificate50 = B50.certificate refl refl refl refl refl refl
+  certificate50 = N.recover B50.decide refl
   module Stage50 = B50.Checked certificate50
 
+
+
+-- Actual ordered guard arm effects, with a complete numeric dispatch
+-- fibre and a singleton intermediate. Handles restoring indexed guards,
+-- consuming checked-add/site/generation arms and default threshold 0.
+-- Thresholds may be separated by arbitrarily many original action rows.
+module UniformNumericGuard (n : Nat) (lane : F.Fin n) (dispatch : Nat)
+  (rules : List (NumericTable.Rule n)) (anchor : Vec Nat n)
+  (isBoundary : Nat → Bool) where
+  module N = NumericTable n
+  module L = N.L
+  module E = Emitted N.State N.Rule N.apply N.sameControl N.miss
+    rules (λ s → isBoundary (proj₁ s))
+
+  record Arm : Set where
+    constructor arm
+    field
+      ordinal threshold middle target : Nat
+      extra : List N.Change
+      restore : Bool
+  open Arm public
+
+  first : Arm → N.Rule
+  first a = N.row dispatch (middle a) (N.gain lane (threshold a)) (extra a)
+
+  restoration : Arm → List N.Change
+  restoration a with restore a
+  ... | false = []
+  ... | true = N.gain lane (threshold a)
+
+  second : Arm → N.Rule
+  second a = N.row (middle a) (target a) [] (restoration a)
+
+  entries : List Arm → List N.P.Entry
+  entries [] = []
+  entries (a ∷ as) = (ordinal a , first a) ∷ entries as
+
+  midValue : Arm → Nat → Vec Nat n → Vec Nat n
+  midValue a r xs = N.produceAll (extra a) (L.put lane r xs)
+
+  resultValue : Arm → Nat → Vec Nat n → Vec Nat n
+  resultValue a r xs = N.produceAll (restoration a) (midValue a r xs)
+
+  firstExact : (a : Arm) (r : Nat) (xs : Vec Nat n) →
+    N.apply (first a) (dispatch , L.put lane (threshold a + r) xs) ≡
+      just (middle a , midValue a r xs)
+  firstExact (arm i zero m t ds restore) r xs
+    rewrite N.sameSelf dispatch = refl
+  firstExact (arm i (suc k) m t ds restore) r xs
+    rewrite N.sameSelf dispatch | L.getPut lane (suc k + r) xs
+          | N.K.consumePlus (suc k) r | L.putPut lane (suc k + r) r xs = refl
+
+  firstRefuse : (a : Arm) (x : Nat) (xs : Vec Nat n) → x < threshold a →
+    N.apply (first a) (dispatch , L.put lane x xs) ≡ nothing
+  firstRefuse (arm i zero m t ds restore) x xs ()
+  firstRefuse (arm i (suc k) m t ds restore) x xs small
+    rewrite N.sameSelf dispatch | L.getPut lane x xs
+          | N.K.consumeBelow (suc k) x small = refl
+
+  secondExact : (a : Arm) (r : Nat) (xs : Vec Nat n) →
+    N.apply (second a) (middle a , midValue a r xs) ≡
+      just (target a , resultValue a r xs)
+  secondExact a r xs rewrite N.sameSelf (middle a) = refl
+
+  -- Earlier-arm exclusions are arithmetic inequalities, not assumed
+  -- selected events. Nonconsecutive original ordinals remain intact.
+  data Earlier (x : Nat) : List Arm → Set where
+    done : Earlier x []
+    skip : ∀ {a as} → x < threshold a → Earlier x as → Earlier x (a ∷ as)
+
+  selectedLocal : (pre : List Arm) (a : Arm) (post : List Arm)
+    (r : Nat) (xs : Vec Nat n) → Earlier (threshold a + r) pre →
+    N.P.scan (entries pre ++ entries (a ∷ post))
+      (dispatch , L.put lane (threshold a + r) xs) ≡
+      just (ordinal a , (middle a , midValue a r xs))
+  selectedLocal [] a post r xs done rewrite firstExact a r xs = refl
+  selectedLocal (b ∷ bs) a post r xs (skip small rest)
+    rewrite firstRefuse b (threshold a + r) xs small =
+    selectedLocal bs a post r xs rest
+
+  module Selected (pre : List Arm) (a : Arm) (post : List Arm) where
+    dispatchEntries : List N.P.Entry
+    dispatchEntries = entries pre ++ entries (a ∷ post)
+
+    middleEntries : List N.P.Entry
+    middleEntries = (suc (ordinal a) , second a) ∷ []
+
+    record Certificate : Set where
+      constructor certificate
+      field
+        complete : N.P.fibre (dispatch , anchor) (N.P.enumerate zero rules) ≡ dispatchEntries
+        singleton : N.P.fibre (middle a , anchor) (N.P.enumerate zero rules) ≡ middleEntries
+        middlePrivate : isBoundary (middle a) ≡ false
+    open Certificate public
+
+    decide : Dec Certificate
+    decide with N.listEq N.entryEq
+      (N.P.fibre (dispatch , anchor) (N.P.enumerate zero rules)) dispatchEntries
+    ... | no absent = no (λ c → absent (complete c))
+    ... | yes d with N.listEq N.entryEq
+      (N.P.fibre (middle a , anchor) (N.P.enumerate zero rules)) middleEntries
+    ...   | no absent = no (λ c → absent (singleton c))
+    ...   | yes m with N.falseEq (isBoundary (middle a))
+    ...     | no absent = no (λ c → absent (middlePrivate c))
+    ...     | yes p = yes (certificate d m p)
+
+    module Checked (cert : Certificate) where
+      firstEvent : (r : Nat) (xs : Vec Nat n) → Earlier (threshold a + r) pre →
+        N.P.global rules (dispatch , L.put lane (threshold a + r) xs) ≡
+          just (ordinal a , (middle a , midValue a r xs))
+      firstEvent r xs earlier =
+        trans (sym (N.P.materializedExact rules
+          (dispatch , L.put lane (threshold a + r) xs) dispatchEntries
+          (sym (trans (N.fibreAt dispatch (L.put lane (threshold a + r) xs)
+            anchor (N.P.enumerate zero rules)) (complete cert)))))
+          (selectedLocal pre a post r xs earlier)
+
+      secondEvent : (r : Nat) (xs : Vec Nat n) →
+        N.P.global rules (middle a , midValue a r xs) ≡
+          just (suc (ordinal a) , (target a , resultValue a r xs))
+      secondEvent r xs =
+        trans (sym (N.P.materializedExact rules (middle a , midValue a r xs)
+          middleEntries (sym (trans (N.fibreAt (middle a) (midValue a r xs)
+            anchor (N.P.enumerate zero rules)) (singleton cert))))) local
+        where
+        local : N.P.scan middleEntries (middle a , midValue a r xs) ≡
+          just (suc (ordinal a) , (target a , resultValue a r xs))
+        local rewrite secondExact a r xs = refl
+
+      exact : (r : Nat) (xs : Vec Nat n) → Earlier (threshold a + r) pre →
+        isBoundary dispatch ≡ false →
+        E.Interior (dispatch , L.put lane (threshold a + r) xs)
+          2 (ordinal a ∷ suc (ordinal a) ∷ [])
+          (target a , resultValue a r xs)
+      exact r xs earlier privateDispatch =
+        E.tick privateDispatch (firstEvent r xs earlier)
+          (E.tick (middlePrivate cert) (secondEvent r xs) (E.end _))
+
+      -- A source admission guard is also valid at an original boundary;
+      -- only its second microstate must be private.
+      sourcePair : (r : Nat) (xs : Vec Nat n) → Earlier (threshold a + r) pre →
+        isBoundary dispatch ≡ true → isBoundary (target a) ≡ true →
+        E.LocalMacro (dispatch , L.put lane (threshold a + r) xs)
+          2 (ordinal a ∷ suc (ordinal a) ∷ [])
+          (target a , resultValue a r xs)
+      sourcePair r xs earlier entry exit =
+        E.enterInterior entry (firstEvent r xs earlier)
+          (E.tick (middlePrivate cert) (secondEvent r xs) (E.end _)) exit
