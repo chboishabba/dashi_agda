@@ -135,14 +135,20 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
    // Each component has two phases; isolated columns are two-state groups.
    // A row contribution is a nonnegative integer, not a field marginal.
    if((mode===5||mode===6&&remain<=jointLimit)&&d===2){
-    jointCalls++;const owner=new Int32Array(V).fill(-1),colour=new Uint8Array(V),groups=[];
+    jointCalls++;
+    const models=[];
+    if(audit){ck(V<=12,"joint audit scale");let target=0n;for(let j=0;j<R;j++){pay(W);if(live[j])target|=1n<<BigInt(j)}
+     for(let x=0n;x<1n<<BigInt(V);x++){pay(W);let mask=0n,ok=true;for(let v=0;v<V;v++)if(x>>BigInt(v)&1n){pay(W);if(!active[v]||(mask&P.cols[v])){ok=false;break}mask|=P.cols[v]}if(ok&&mask===target)models.push(x)}
+    }
+    function jointFail(){if(audit)ck(!models.length,"joint contradiction excludes all completions");jointDead++;return fail()}
+    const owner=new Int32Array(V).fill(-1),colour=new Uint8Array(V),groups=[];
     pay(V+R);
     for(let v=0;v<V;v++){pay();if(!active[v]||owner[v]>=0)continue;
      let g=groups.length,parts=[[],[]],queue=[v];owner[v]=g;
      for(let i=0;i<queue.length;i++){let u=queue[i],c=colour[u];parts[c].push(u);pay();
       for(const j of sup[u]){pay();if(!live[j]||deg[j]!==2)continue;
        for(const t of post[j]){pay();if(!active[t]||t===u)continue;
-        if(owner[t]>=0){ck(owner[t]===g,"component");if(colour[t]===c){jointDead++;return fail()}}
+        if(owner[t]>=0){ck(owner[t]===g,"component");if(colour[t]===c){return jointFail()}}
         else{owner[t]=g;colour[t]=1-c;queue.push(t)}
        }
       }
@@ -162,21 +168,22 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
      for(let j=0;j<R;j++){pay();if(!live[j])continue;
       let lo=0,hi=0;
       for(const [g,a,b] of terms[j]){pay();let before=dom[g],d0=before&1&&a<=1,d1=before&2&&b<=1,after=(d0?1:0)|(d1?2:0);
-       if(!after){jointDead++;return fail()}
+       if(!after){return jointFail()}
        if(after!==before){dom[g]=after;change=true;jointDrops++}
        lo+=after===1?a:after===2?b:Math.min(a,b);hi+=after===1?a:after===2?b:Math.max(a,b)
       }
-      if(lo>1||hi<1){jointDead++;return fail()}
+      if(lo>1||hi<1){return jointFail()}
       for(const [g,a,b] of terms[j]){pay();let before=dom[g];if(before!==3)continue;
        let l=lo-Math.min(a,b),h=hi-Math.max(a,b);
        let after=(l+a<=1&&h+a>=1?1:0)|(l+b<=1&&h+b>=1?2:0);
-       if(!after){jointDead++;return fail()}
+       if(!after){return jointFail()}
        if(after!==before){dom[g]=after;change=true;jointDrops++}
        // lo/hi may be stale after narrowing earlier groups: they remain
        // outer bounds and hence safe; next sweep pays the sharper test.
       }
      }
     }
+    if(audit)for(const x of models)for(let g=0;g<groups.length;g++){let good=false;for(let c=0;c<2;c++){pay(W);if(!(dom[g]&(1<<c)))continue;let ok=true;for(let p=0;p<2;p++)for(const v of groups[g][p]){pay(W);if(!!(x>>BigInt(v)&1n)!==(p===c))ok=false}if(ok)good=true}ck(good,"joint propagation preserves complete model")}
     const forced=[];for(let g=0;g<groups.length;g++){pay();if(dom[g]!==3)forced.push(...groups[g][dom[g]===1?0:1])}
     if(forced.length){
      jointForced+=forced.length;pay();branches++;const removed=[],paid=[];
@@ -291,6 +298,22 @@ function phaseCampaign(){
  ck(hits>0,"explicit crossing orientation rejection");o.crossingOverlap=hits;
  return o
 }
+function jointCampaign(){
+ let seed=1622,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},o={cases:0,positive:0,negative:0,assignments:0,caps:0,probes:0,drops:0,forced:0,dead:0,rounds:0};
+ function test(R,cols){let V=cols.length,rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));if(rows.some(r=>!r.length))return;
+ let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
+ for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x>>BigInt(v)&1n){if(s&cols[v]){ok=false;break}s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
+ let z=sparseReopen(P,30000000,1590369,true,5);ck((z.status==="WITNESS")===want&& (want||z.reason==="exhausted without published proof"),"joint original truth");
+ if(want){ck(sparseReopen(P,z.work-1,1590369,true,5).status==="UNKNOWN","short");ck(sparseReopen(P,z.work,1590369,true,5).witness===z.witness,"exact");o.caps++}
+ o.cases++;o[want?"positive":"negative"]++;o.probes+=z.jointCalls;o.drops+=z.jointDrops;o.forced+=z.jointForced;o.dead+=z.jointDead;o.rounds+=z.jointRounds;
+ return P}
+ for(let t=0;t<300;t++){let R=1+rnd(8),V=1+rnd(11);test(R,Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1))))}
+ function fromRows(rows,V){let cols=Array(V).fill(0n);rows.forEach((a,r)=>a.forEach(v=>cols[v]|=1n<<BigInt(r)));return test(rows.length,cols)}
+ let P=fromRows([[0,1],[1,2],[2,3],[3,0],[4,5],[6,7],[8,9],[0,2,4],[4,6,8]],10);
+ let a=sparseReopen(P,1000000,1590369,false,4),b=sparseReopen(P,1000000,1590369,false,5);
+ ck(a.status==="WITNESS"&&b.status==="WITNESS"&&BigInt(b.witness)===666n,"joint cascade");
+ o.cascade={base:a,joint:b};return o
+}
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
  // original cutModularCampaign dense generator. No planted mask retained.
@@ -320,5 +343,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,jointCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
