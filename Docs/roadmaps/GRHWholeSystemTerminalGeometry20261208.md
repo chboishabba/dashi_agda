@@ -2130,3 +2130,74 @@ character parity, real kernel replay on original and generated
 wire histogram/analytic sources, universal native refinement,
 durable crash recovery and measured resource/performance evidence.
 Independent geometric RH remains open. No CI or merge.
+
+
+### 10 December — source-preserving field renewal and divisor rechart
+
+Entry bb2338e0. Latest related PRs inspected: #1590 at 50fbcea2
+(PleccativeTrialecticDivisionExact, reopenChart/chartReopen and
+traceNonDescent; PleccativeInvariantCharacterTransportExact separates
+endpoint phase from ordered area); #1588 at afd46c09
+(RTXFiniteVisibilityFrontierExact, retained winner and old-miss
+reopening); #1589 at 61675a0f (signed response on original carrier,
+common physical margin still open). #1560 and #1408 metadata also
+reviewed. Transfer is the source-preserving rechart and
+non-descent discipline, NOT an identification of Eisenstein phase,
+finite unit characters, YM or analytic zeta.
+
+SLR #91 at 5a1317fc29d9cafb0f8a9330d46e2bfac2110a66:
+Histogram::coarsen exact checked integer fold at divisor d|Q,
+same interval scope, all bins including nonunits. Refuses finer
+or unrelated modulus. Resident::reopen and reopen_with stage new
+backend from retained admitted histogram, optionally composing
+an independently exhausted adjacent section at the original
+modulus first. Caller explicitly chooses new bound, divisor and
+TARGET chart mode indices; new signed replay, independent literal
+character qualification and projection(1) mass comparison required
+before return. Original handle is borrowed immutably, no mutation
+on success or failure. New graph local generation zero (not a
+globally monotone epoch); old paid graph belongs to old handle.
+Field selection may return the same prime, but the new graph
+admission and evaluations are charged. No cross-field scalar,
+old paid root or proof-byte reconstruction. Old append limit
+unchanged; renewal can recover after mass or 32-delta refusal.
+Native test source includes failed mass/mode/divisor controls,
+original paid root preservation, exact divisor and nested fold,
+fresh whole comparison, and 32-epoch cap with literal exhausted
+empty intervals. No new ABI change, source pin or Cargo dependency.
+Old fine histogram must remain available if the consumer may later
+request finer or unrelated moduli; a coarse histogram is not
+sufficient to recover it.
+
+Lean original wire owner GRHWireTraceExact adds cellHistogram,
+wireBin_cons, coarse_cellHistogram, wireBin_divisor_rechart,
+wireBin_divisor_nested, byte_divisor_rechart,
+field_rechart_nonDescent. These specialize the existing
+coarseBin_add / sideband laws to the literal decoded trace.
+For d|Q, (n mod Q) mod d=n mod d; no per-residue prime search.
+Original byte-bound public counts are therefore the intended
+integer coarsen contract. Same mass collision on 3 cyclic
+coordinates A=(0,3,0), B=(2,0,1), old root 2 in F7,
+new root 3 in F13: old selected value 6 for both, new 9 vs 11.
+Both fields strictly exceed mass 3; even a unique lift of every
+bin under that mass bound does NOT lift an arbitrary weighted
+coefficient. Counterexample on abstract nonnegative census
+vectors, not claimed realizations on the same prime interval.
+New field must re-observe the source, not re-use projected
+coefficient. Static wire audit 24/24 matched; analytic 60
+unchanged. Proof bodies written, no Lean replay.
+
+Exact local Python reference check under timeout90, committed
+SLR blob b3878fb3ef0fca0675ac2a16cc71fbf30a52ae25:
+moduli 1..128 and independent trial prime census 2..101,
+645 divisor folds, 5160 seam squares, 2045 nested squares,
+13535 nonunit/sideband coordinates, 512 invalid divisor refusals,
+3 equal-mass old-scalar/new-scalar collisions. Actual source hash
+readback matches local executed blob. Bounded reference test,
+not Rust/V3/Lean acceptance. Rust/Cargo/Lean/Lake/Agda still
+not installed in local editing container. Full original V3/GMP
+and Rust integration remain uncompiled; no new runtime or speed
+claim. New source-level extension does not replace priority of
+actual locked build and kernel replay. Universal byte refinement,
+durable crash recovery, graph resource/performance qualification
+and independent RH remain outstanding. No CI or merge.
