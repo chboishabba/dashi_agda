@@ -285,3 +285,100 @@ module IncidenceColumn163 where
   pairedComplete : ∀ p → pairedPaid p p
   pairedComplete false = refl , refl
   pairedComplete true = refl , refl
+
+
+-- §164: dense global coverage bank for the actual exclusive gate owners.
+-- All original row bits survive until the final owner, when each row must
+-- be paid exactly once. The four transition flags are the existing
+-- §155 ternary digit encoding: 0=reject, 1=write zero, 2=write one.
+module DenseBank164 where
+  open import Data.Maybe.Base using (Maybe; nothing; just)
+  open import Data.Product using (proj₁)
+  open import Data.List.Base using (List; []; _∷_)
+  import Data.Nat.Properties as NatP
+
+  step : Bool → Bool → Bool → Maybe Bool
+  step false false false = just false
+  step false false true = just true
+  step false true false = just true
+  step false true true = nothing
+  step true false false = nothing
+  step true false true = just false
+  step true true false = just false
+  step true true true = nothing
+
+  digit : Maybe Bool → Nat
+  digit nothing = zero
+  digit (just false) = one
+  digit (just true) = suc one
+
+  triple : Nat → Nat
+  triple n = n + (n + n)
+
+  flag : Bool → Bool → Nat
+  flag final bit = digit (step final false bit) +
+    triple (digit (step final true bit))
+
+  nonfinalZero : flag false false ≡ 7
+  nonfinalZero = refl
+  nonfinalOne : flag false true ≡ 2
+  nonfinalOne = refl
+  finalZero : flag true false ≡ 3
+  finalZero = refl
+  finalOne : flag true true ≡ 1
+  finalOne = refl
+
+  carrySound : ∀ old bit out → step false old bit ≡ just out →
+    atOne old + atOne bit ≡ atOne out
+  carrySound false false false h = refl
+  carrySound false false true ()
+  carrySound false true false ()
+  carrySound false true true h = refl
+  carrySound true false false ()
+  carrySound true false true h = refl
+  carrySound true true false ()
+  carrySound true true true ()
+
+  finalSound : ∀ old bit out → step true old bit ≡ just out →
+    (atOne old + atOne bit ≡ one) × (out ≡ false)
+  finalSound false false false ()
+  finalSound false false true ()
+  finalSound false true false h = refl , refl
+  finalSound false true true ()
+  finalSound true false false h = refl , refl
+  finalSound true false true ()
+  finalSound true true false ()
+  finalSound true true true ()
+
+  count : List Bool → Nat
+  count [] = zero
+  count (b ∷ bs) = atOne b + count bs
+
+  carry : Bool → List Bool → Maybe Bool
+  carry old [] = just old
+  carry old (b ∷ bs) with step false old b
+  ... | nothing = nothing
+  ... | just next = carry next bs
+
+  carryCount : ∀ old bs out → carry old bs ≡ just out →
+    atOne old + count bs ≡ atOne out
+  carryCount false [] false h = refl
+  carryCount false [] true ()
+  carryCount true [] false ()
+  carryCount true [] true h = refl
+  carryCount old (b ∷ bs) out h with step false old b in eq
+  ... | nothing with h
+  ...   | ()
+  carryCount old (b ∷ bs) out h | just next =
+    trans (sym (NatP.+-assoc (atOne old) (atOne b) (count bs)))
+      (trans (cong (λ k → k + count bs) (carrySound old b next eq))
+        (carryCount next bs out h))
+
+  -- Exact per-row terminal payment for an arbitrary chosen owner prefix,
+  -- not merely for a finite test. The machine-run refinement is separate.
+  rowPaid : ∀ bs old lastBit out →
+    carry false bs ≡ just old → step true old lastBit ≡ just out →
+    count bs + atOne lastBit ≡ one
+  rowPaid bs old lastBit out h k =
+    trans (cong (λ n → n + atOne lastBit) (carryCount false bs old h))
+      (proj₁ (finalSound old lastBit out k))
