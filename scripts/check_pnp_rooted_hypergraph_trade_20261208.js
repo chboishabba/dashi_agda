@@ -14,7 +14,7 @@ function hyperTrade(K,n,Q,cap,opts={}){
  stats.rows=scopes.length;if(!scopes.length&&!opts.quotient)return done("UNKNOWN",{reason:"no scopes"});for(let a of inc){B.pay();stats.maxDegree=Math.max(stats.maxDegree,a.length)}
  let cross=H.filter(c=>{B.pay(1+c.length*c.length);return !cert.has(key(c))}),occ=Array.from({length:n+1},()=>[]);
  for(let j=0;j<cross.length;j++)for(let l of cross[j]){B.pay();occ[Math.abs(l)].push([j,Math.sign(l)])}
- if(opts.cover){const z=coverObstruction(K,n,H,scopes,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"cover original witness");return done("WITNESS",{witness:String(x)})}
+ if(opts.cover){const z=coverObstruction(K,n,H,scopes,fixed,B,stats,opts);if(!z.y)return done("UNKNOWN",{reason:z.reason});let x=0n;for(let v=1;v<=n;v++){B.pay(n+1);if(z.y[v])x|=1n<<BigInt(v-1)}B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"cover original witness");if(stats.coverLiveHistoryScope){B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));stats.coverLiveHistoryScope.originalClauses=F.map(c=>c.slice())}return done("WITNESS",{witness:String(x)})}
  if((opts.coverWeld||opts.coverMonitor)&&opts.quotient){
   const clauses=[],masks=[],seen=new Set(),cap=Math.min(10000000,Math.floor(B.left/8)),P=new K.Work(cap),st={};
   let stop=null;
