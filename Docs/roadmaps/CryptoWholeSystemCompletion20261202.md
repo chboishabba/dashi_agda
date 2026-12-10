@@ -770,3 +770,8 @@ unanchored actual outer Abel interface retains all signed lower
 endpoint jets. Actual unconditional donor and strict FarExact/fullMu
 margin remain open, no kernel execution or public-arithmetic endpoint
 promotion. DASHI only; no SLR work.
+
+
+### 2026-12-10 — RH paired primitive dependency
+
+See [GRH whole-system terminal geometry](GRHWholeSystemTerminalGeometry20261208.md), 2026-12-10 paired primitive / Fujii normalization entry. Lean #116 head 0dc75583 source-writes the actual RvM-based two-ended primitive ladder, exact finite signed endpoint/IBP identity, two-jet normalization correction, and unconditional global logarithmic-growth envelope. Rational synthetic recurrence/gauge/IBP regression passed (9e0bb2c5); no Lean or Agda kernel execution. Fixed-W infinite boundary convergence follows mathematically; formal limit body and quantitative strict signed fifth-interior + endpoint / horizontal payment remain open. Canonical small S4 is RH-equivalent by the Fujii criterion cited by Carneiro–Chirre–Milinovich; do not import as unconditional or treat the fixed-base primitives as canonically normalized. No crypto security promotion, no SLR changes, no new receiver.
