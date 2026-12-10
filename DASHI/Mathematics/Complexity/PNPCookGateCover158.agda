@@ -228,3 +228,60 @@ module GateSchedule162 where
   syntaxTablesLength (Cook.disjunction l r) =
     cong suc (trans (ListP.length-++ (syntaxTables l))
       (cong₂ _+_ (syntaxTablesLength l) (syntaxTablesLength r)))
+
+
+-- §163 emitted dense columns: one owner bit, followed by one two-bit
+-- contribution per original outgoing-ordered edge. Endpoint matching
+-- and actual finite-table refinement remain separate proof obligations.
+module IncidenceColumn163 where
+  open import Data.List.Base using (List; []; _∷_; _++_; length)
+  import Data.List.Properties as ListP
+
+  data Role : Set where
+    absent : Role
+    parent child : Bool → Role
+
+  pair : Role → List Bool
+  pair absent = false ∷ false ∷ []
+  pair (parent p) = p ∷ Cook.notBool p ∷ []
+  pair (child c) = Cook.notBool c ∷ c ∷ []
+
+  pairLength : ∀ r → length (pair r) ≡ suc one
+  pairLength absent = refl
+  pairLength (parent p) = refl
+  pairLength (child c) = refl
+
+  edgeBits : List Role → List Bool
+  edgeBits [] = []
+  edgeBits (r ∷ rs) = pair r ++ edgeBits rs
+
+  edgeBitsLength : ∀ rs →
+    length (edgeBits rs) ≡ GateSchedule162.twice (length rs)
+  edgeBitsLength [] = refl
+  edgeBitsLength (r ∷ rs) =
+    trans (ListP.length-++ (pair r))
+      (cong₂ _+_ (pairLength r) (edgeBitsLength rs))
+
+  column : List Bool → List Role → List Bool
+  column own rs = own ++ edgeBits rs
+
+  columnLength : ∀ own rs →
+    length (column own rs) ≡ length own + GateSchedule162.twice (length rs)
+  columnLength own rs = trans (ListP.length-++ own)
+    (cong (λ k → length own + k) (edgeBitsLength rs))
+
+  -- Connect actual bit pairs to the existing original exact-one edge.
+  pairedPaid : Bool → Bool → Set
+  pairedPaid p c =
+    (atOne p + atZero c ≡ one) ×
+    (atZero p + atOne c ≡ one)
+
+  pairedAgrees : ∀ p c → pairedPaid p c → p ≡ c
+  pairedAgrees false false h = refl
+  pairedAgrees false true (() , _)
+  pairedAgrees true false (() , _)
+  pairedAgrees true true h = refl
+
+  pairedComplete : ∀ p → pairedPaid p p
+  pairedComplete false = refl , refl
+  pairedComplete true = refl , refl
