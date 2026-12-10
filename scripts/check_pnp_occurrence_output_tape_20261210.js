@@ -51,6 +51,19 @@ function auditOutput(Q,T,ids,occ){
   ck(found,"source occurrence");for(let j=0;j<n;j++)read("U");read("J")}
  read("Z");ck(at===T.tape.length&&T.outputAt===Q.tape.length+1,"wire boundary");return true;
 }
+// Exact publication clock from original prepared address layout. For
+// each unary step i at marker q, the full round trip costs 2q+2i,
+// independent of the chosen alternative's physical position.
+// Restoring and publishing costs 2q+2r+2. The outer sweeps telescope.
+function publicationClock(Q){
+ const e=Q.outputAt-2,z=Q.tape.length-1;let n=2*(z-e);
+ for(let q=Q.outputAt;q<z;q++)if(Q.tape[q]==="Q"){
+  let r=0;while(Q.tape[q+1+r]==="U")r++;
+  ck(Q.tape[q+1+r]==="J"&&r>0,"query clock layout");
+  n+=(r+1)*(2*q+r+2);
+ }
+ return n;
+}
 function run(P,Q,cap){
  let tape=Q.tape.slice(),q=P.entry,h=0,steps=0,acquisition=null;
  while(!["DONE","EMPTY","FAULT"].includes(q)&&steps<cap){
@@ -62,6 +75,7 @@ function run(P,Q,cap){
  // Same terminal head-to-first-blank ABI; no source-dependent host decoder.
  let out="";for(let j=h;tape[j]!=="_";j++){ck(tape[j]==="0"||tape[j]==="1","output ABI");out+=tape[j]}
  ck(h===Q.outputAt,"output head");
+ ck(steps-acquisition===publicationClock(Q),"exact publication clock");
  return {status:"WITNESS",out,steps,acquisition,publication:steps-acquisition,cells:tape.length};
 }
 function campaign(){
@@ -117,5 +131,5 @@ function rigidityCampaign(){
  }return {pairs,inhabited,counts};
 }
 function agdaText(){return M.agdaText(compile()).replaceAll("PNPFixedOwnerTape155","PNPOccurrenceOutputTape157").replace("check_pnp_fixed_owner_tape_20261210.js","check_pnp_occurrence_output_tape_20261210.js").replace("Source-independent prepared-wire machine; NOT terminal SearchCode.","Prepared acquisition + literal occurrence output; NOT canonical input SearchCode.")}
-module.exports={compile,prepareOutput,auditOutput,run,campaign,originalCampaign,rigidityCampaign,agdaText};
+module.exports={compile,prepareOutput,auditOutput,publicationClock,run,campaign,originalCampaign,rigidityCampaign,agdaText};
 if(require.main===module){if(process.argv.includes("--emit-agda"))process.stdout.write(agdaText());else console.log(JSON.stringify({output:campaign(),rigidity:rigidityCampaign(),original:originalCampaign(require('./check_pnp_ndim_boundary_fabric_20261210.js'))},null,2))}
