@@ -1210,3 +1210,39 @@ module LiveFrontierRetirement151 (Row Var : Set) (Inc : Row → Var → Set)
   sameContinuationLanguage same ra rb x =
     F.transportLocal (sameContinuation same ra rb) ,
     F.transportLocal (F.sameKeySym (sameContinuation same ra rb))
+
+
+  -- §152: share the suffix computation without quotienting the path.
+  -- History may carry the actual typed path, signed labels, zero mask,
+  -- original provenance and residuals from the existing indexed codec.
+  retainHistory : ∀ {History : Set} {a b ea eb} →
+    AgreeLive a b → Reflects a ea → Reflects b eb →
+    (History × F.Fibre (key a ea)) →
+    (History × F.Fibre (key b eb))
+  retainHistory same ra rb (h , w) =
+    h , reopenContinuation same ra rb w
+
+  retainHistoryPath : ∀ {History : Set} {a b ea eb}
+    (same : AgreeLive a b) (ra : Reflects a ea) (rb : Reflects b eb)
+    (p : History × F.Fibre (key a ea)) →
+    proj₁ (retainHistory same ra rb p) ≡ proj₁ p
+  retainHistoryPath same ra rb (h , w) = refl
+
+  retainHistorySuffix : ∀ {History : Set} {a b ea eb}
+    (same : AgreeLive a b) (ra : Reflects a ea) (rb : Reflects b eb)
+    (p : History × F.Fibre (key a ea)) →
+    proj₁ (proj₂ (retainHistory same ra rb p)) ≡ proj₁ (proj₂ p)
+  retainHistorySuffix same ra rb (h , w) =
+    F.reopenPreservesAssignment (sameContinuation same ra rb) w
+
+  -- If the history observer separates two prefixes, a common suffix
+  -- cannot justify identifying their retained history coordinates.
+  retainHistorySeparates : ∀ {History O : Set} {a b ea eb}
+    (same : AgreeLive a b) (ra : Reflects a ea) (rb : Reflects b eb)
+    (observe : History → O) (h₀ h₁ : History)
+    (w : F.Fibre (key a ea)) →
+    (observe h₀ ≡ observe h₁ → ⊥) →
+    retainHistory same ra rb (h₀ , w) ≡
+      retainHistory same ra rb (h₁ , w) → ⊥
+  retainHistorySeparates same ra rb observe h₀ h₁ w different eq =
+    different (cong (λ p → observe (proj₁ p)) eq)
