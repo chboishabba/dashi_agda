@@ -85,29 +85,37 @@ public:
         while(count--&&!stopped())if(!advance(cap))return false;
         return true;
     }
-    std::optional<T::State> sourcePoint(std::size_t k)const{
+    struct SourceBoundary {
+        T::State source;
+        std::optional<L::EpochHistory> epochs;
+    };
+    // Reopen source state and identity on ONE checked prefix. Neither
+    // is accepted independently of the actual generated valuation.
+    std::optional<SourceBoundary> sourceBoundary(std::size_t k)const{
         if(k>records_.size())return std::nullopt;
-        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;
+        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;
+        if(layout_.epochs)require(L::epochMatches(layout_,s,e),"epoch seed");
         for(std::size_t i=0;i<k;++i){
+            require(t.status==T::Status::live,"source prefix after terminal");
             auto m=replay(s,records_[i]);auto next=L::observe(layout_,m,t);
             require(next==T::step(input_.program,t),"source prefix mismatch");
+            if(layout_.epochs){
+                e=L::epochStep(std::move(e),input_.program.at(t.pc).op,next.status);
+                require(e.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,e),"epoch prefix");
+            }
             s=std::move(m.endpoint);t=std::move(next);
         }
-        return t;
+        return SourceBoundary{std::move(t),layout_.epochs?std::optional<L::EpochHistory>(std::move(e)):std::nullopt};
     }
-    // Derive generation identity from the same checked prefix, never
-    // from a serialized host-side permission or relative frame position.
+    std::optional<T::State> sourcePoint(std::size_t k)const{
+        auto p=sourceBoundary(k);
+        if(!p)return std::nullopt;
+        return std::move(p->source);
+    }
     std::optional<L::EpochHistory> epochPoint(std::size_t k)const{
-        if(!layout_.epochs||k>records_.size())return std::nullopt;
-        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;
-        for(std::size_t i=0;i<k;++i){
-            auto m=replay(s,records_[i]);auto next=L::observe(layout_,m,t);
-            require(next==T::step(input_.program,t),"epoch source prefix");
-            e=L::epochStep(std::move(e),input_.program.at(t.pc).op,next.status);
-            require(e.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,e),"epoch prefix");
-            s=std::move(m.endpoint);t=std::move(next);
-        }
-        return e;
+        if(!layout_.epochs)return std::nullopt;
+        auto p=sourceBoundary(k);
+        return p?std::move(p->epochs):std::nullopt;
     }
     // Valuation point at original successful fraction clock. A zero-step
     // source halt shares the same valuation point; sourcePoint keeps status.

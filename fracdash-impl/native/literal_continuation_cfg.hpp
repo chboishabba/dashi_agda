@@ -496,7 +496,19 @@ struct EpochHistory {
     std::vector<Nat> suspended;
     bool operator==(const EpochHistory&)const=default;
 };
+// Every live generation is distinct, strictly increasing along the
+// suspended path, and below the monotonically issued next generation.
+inline bool epochInvariant(const EpochHistory& e){
+    if(e.current<0||e.next<=e.current)return false;
+    Nat last=-1;
+    for(const auto& g:e.suspended){
+        if(g<=last||g>=e.current)return false;
+        last=g;
+    }
+    return true;
+}
 inline EpochHistory epochStep(EpochHistory e,T::Op op,T::Status result){
+    need(epochInvariant(e),"invalid epoch history");
     if(result==T::Status::trapped)return e;
     if(op==T::Op::call||op==T::Op::callLocal){
         e.suspended.push_back(e.current);e.current=e.next;++e.next;
@@ -514,12 +526,13 @@ inline Nat packEpochs(const std::vector<Nat>& generations){
     return rank;
 }
 inline bool epochMatches(const Layout& l,const G::State& s,const EpochHistory& e){
-    return l.epochs&&s.lanes.size()==l.base.rules.scratch+1&&
+    return l.epochs&&epochInvariant(e)&&s.lanes.size()==l.base.rules.scratch+1&&
         wide::value(s.lanes[l.currentGeneration])==e.current&&
         wide::value(s.lanes[l.nextGeneration])==e.next&&
         wide::value(s.lanes[l.generationRank])==packEpochs(e.suspended);
 }
 inline std::optional<std::size_t> ownerDepth(const EpochHistory& e,const Nat& generation){
+    if(!epochInvariant(e))return std::nullopt;
     for(std::size_t d=0;d<e.suspended.size();++d)
         if(e.suspended[e.suspended.size()-1-d]==generation)return d;
     return std::nullopt;

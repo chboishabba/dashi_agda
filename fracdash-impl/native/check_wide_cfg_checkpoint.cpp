@@ -113,6 +113,9 @@ int main(int argc,char** argv){try{
         assert(resumed.encode()==mid&&resumed.epochs()==h.epochs());
         assert(resumed.epochPoint(0)==H::L::EpochHistory{});
         assert(resumed.epochPoint(h.records().size())==h.epochs());
+        const auto p=resumed.sourceBoundary(h.records().size());
+        assert(p&&p->source==h.observed()&&p->epochs==h.epochs());
+        assert(!resumed.sourceBoundary(h.records().size()+1));
         assert(resumed.observe(1000,cap)&&resumed.stopped());
         assert(h.observe(1000,cap)&&h.encode()==resumed.encode());
         assert(h.epochs().current==0&&h.epochs().next==11&&h.epochs().suspended.empty());
@@ -134,6 +137,14 @@ int main(int argc,char** argv){try{
         assert(h.advance(cap)&&h.epochs().current==0&&h.epochs().next==2);
         assert(h.advance(cap)&&h.epochs().current==2&&h.epochs().next==3);
         assert(!H::L::ownerDepth(h.epochs(),1)&&H::L::ownerDepth(h.epochs(),0)==0);
+        const auto retired=h.sourceBoundary(2),live=h.sourceBoundary(3);
+        assert(retired&&live&&retired->epochs&&live->epochs);
+        assert(retired->epochs->current==0&&live->epochs->current==2);
+        assert(retired->source.stack.empty()&&live->source.stack.size()==1);
+        auto duplicate=*live->epochs;duplicate.suspended.push_back(duplicate.current);
+        assert(!H::L::epochInvariant(duplicate)&&!H::L::ownerDepth(duplicate,0));
+        auto future=*live->epochs;future.next=future.current;
+        assert(!H::L::epochInvariant(future));
         assert(h.observe(2,cap)&&h.stopped()&&h.epochs().next==3);++histories;
     }
     // Zero-clock halt differs from live seed; a source stack fault remains

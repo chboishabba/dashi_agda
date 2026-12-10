@@ -259,6 +259,54 @@ module Address (W : Set) (z : W) (r n : Nat) where
     pathNoConflict = L.absent
 
 
+    -- The permission key itself supplies owner, holder and typed cell
+    -- identity. Do not let a caller choose an unrelated address after
+    -- checking a permission. The source loan relation must still
+    -- establish these projections and the complete conflict aggregate.
+    module LocatedPermission (ownerOf holderOf : K → Nat) (offsetOf : K → F.Fin n) where
+      checkedLocatedWrite : ∀ {d} → L.Envelope → K → K → Nat → W →
+        Vec Activation d → Maybe (Vec Activation d)
+      checkedLocatedWrite e permit conflict current v xs
+        with holderOf permit ≟ current
+      ... | no _ = nothing
+      ... | yes _ with locate (ownerOf permit) xs
+      ...   | no _ = nothing
+      ...   | yes a = checkedWrite e permit conflict (locatedRef a (offsetOf permit)) v xs
+
+      wrongHolder : ∀ {d} (e : L.Envelope) (permit conflict : K)
+        (current : Nat) (v : W) (xs : Vec Activation d) →
+        (holderOf permit ≡ current → ⊥) →
+        checkedLocatedWrite e permit conflict current v xs ≡ nothing
+      wrongHolder e permit conflict current v xs apart with holderOf permit ≟ current
+      ... | yes eq = ⊥-elim (apart eq)
+      ... | no _ = refl
+
+      retiredOwner : ∀ {d} (e : L.Envelope) (permit conflict : K)
+        (current : Nat) (v : W) (xs : Vec Activation d) →
+        (Located (ownerOf permit) xs → ⊥) →
+        checkedLocatedWrite e permit conflict current v xs ≡ nothing
+      retiredOwner e permit conflict current v xs absent with holderOf permit ≟ current
+      ... | no _ = refl
+      ... | yes _ with locate (ownerOf permit) xs
+      ...   | yes a = ⊥-elim (absent a)
+      ...   | no _ = refl
+
+      liveWrite : ∀ {d} (e : L.Envelope) (permit conflict : K)
+        (current : Nat) (v : W) (xs : Vec Activation d)
+        (a : Located (ownerOf permit) xs) →
+        holderOf permit ≡ current → locate (ownerOf permit) xs ≡ yes a →
+        L.must e permit ≡ true → L.may e conflict ≡ false →
+        checkedLocatedWrite e permit conflict current v xs ≡
+          just (replace (locatedRef a (offsetOf permit)) v xs)
+      liveWrite e permit conflict current v xs a holder found allowed clear
+        with holderOf permit ≟ current
+      ... | no apart = ⊥-elim (apart holder)
+      ... | yes _ rewrite found | permittedExact e permit conflict
+        (locatedRef a (offsetOf permit)) v xs allowed clear
+        with ownerOf permit ≟ generation (owner (locatedRef a (offsetOf permit)) xs)
+      ...   | yes _ = refl
+      ...   | no apart = ⊥-elim (apart (locatedOwner a (offsetOf permit)))
+
     -- Retire every key involving the retiring activation, whether as
     -- object owner or loan holder. The actual typed key constructors
     -- must supply both projections; unrelated keys are not guessed.
