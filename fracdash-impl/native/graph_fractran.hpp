@@ -26,6 +26,36 @@ struct Compiled {
     std::vector<std::size_t> addNodes;
     std::vector<std::vector<std::size_t>> index;
 };
+// Literal FRACTRAN cancellation must not erase a native control or lane
+// guard. The index is the stable original ordinal projection, not a sort.
+// Applies to arbitrary finite lane count, not merely the CM2 carrier.
+inline void validateLiteralTable(const Compiled& c){
+    if(!c.controls||c.scratch==std::numeric_limits<std::size_t>::max()||
+       c.controls>std::numeric_limits<std::size_t>::max()-c.scratch-1||
+       c.index.size()!=c.controls)
+        throw std::invalid_argument("literal table shape");
+    std::vector<std::size_t> cursor(c.controls);
+    for(std::size_t i=0;i<c.rules.size();++i){
+        const auto& r=c.rules[i];
+        if(r.source>=c.controls||r.target>=c.controls||r.source==r.target)
+            throw std::invalid_argument("literal control cancellation");
+        std::map<std::size_t,bool> polarity;
+        for(auto d:r.delta){
+            if(d.lane>c.scratch||!d.count)
+                throw std::invalid_argument("literal lane shape");
+            const auto [it,inserted]=polarity.emplace(d.lane,d.consume);
+            if(!inserted&&it->second!=d.consume)
+                throw std::invalid_argument("literal lane cancellation");
+        }
+        auto& k=cursor[r.source];
+        const auto& fibre=c.index[r.source];
+        if(k>=fibre.size()||fibre[k++]!=i)
+            throw std::invalid_argument("literal ordinal projection");
+    }
+    for(std::size_t q=0;q<c.controls;++q)
+        if(cursor[q]!=c.index[q].size())
+            throw std::invalid_argument("literal extra ordinal");
+}
 inline Counter word(unsigned n) {Counter c;while(n--)c.increment();return c;}
 inline Compiled compile(const Graph& g,std::size_t inputs) {
     if(g.empty()||g.size()>(std::numeric_limits<std::size_t>::max()-1)/24)
@@ -69,6 +99,7 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
     }
     c.index.resize(c.controls);
     for(std::size_t i=0;i<c.rules.size();++i)c.index[c.rules[i].source].push_back(i);
+    validateLiteralTable(c);
     return c;
 }
 inline State seed(const Compiled& c,const std::vector<unsigned>& input) {

@@ -170,68 +170,61 @@ import DASHI.ComputerScience.HyperfabricGraphCopyWrapExact as GraphCopyWrap
 module PNFGraphCopyWrap where
   open GraphCopyWrap public
 
-------------------------------------------------------------------------
--- SensibLaw delta-fed PNF execution surface.
---
--- The unified layer is a consumer.  The theorem owners remain in
--- DASHI.Cognition.PNF.
-------------------------------------------------------------------------
 
-PNFAnaphorSurfaceIdentityPromotion : Set
-PNFAnaphorSurfaceIdentityPromotion =
-  Anaphor.SurfaceSpellingIsWitnessIdentity
+import DASHI.ComputerScience.HyperfabricCryptidsMachineWeldExact as Cryptids
 
-PNFAnaphorCandidateResolutionPromotion : Set
-PNFAnaphorCandidateResolutionPromotion =
-  Anaphor.CandidateEvidenceResolvesProjectedAnaphor
+module PNFGoldbach21 = Cryptids.Goldbach
+module PNFRiemann95 = Cryptids.Riemann
 
-PNFAnaphorRecursiveSelfUpdate : Set
-PNFAnaphorRecursiveSelfUpdate =
-  Anaphor.SetwiseProjectionRequiresRecursiveDemandUpdate
+import DASHI.ComputerScience.HyperfabricCryptidsArithmeticExact as CryptidsArithmetic
 
-PNFAnaphorProceduralProjectionClaim : Set
-PNFAnaphorProceduralProjectionClaim =
-  Anaphor.ProceduralPerOccurrenceProjectionIsSetBased
+module PNFCryptidsArithmetic where
+  open CryptidsArithmetic public
 
-pnfAnaphorSurfaceIdentityPromotionImpossible :
-  PNFAnaphorSurfaceIdentityPromotion → ⊥
-pnfAnaphorSurfaceIdentityPromotionImpossible =
-  Anaphor.surfaceSpellingIsNotWitnessIdentity
+import DASHI.ComputerScience.HyperfabricCryptidsRangeCertificateExact as CryptidsRange
 
-pnfAnaphorCandidateResolutionPromotionImpossible :
-  PNFAnaphorCandidateResolutionPromotion → ⊥
-pnfAnaphorCandidateResolutionPromotionImpossible =
-  Anaphor.candidateEvidenceCannotResolveProjection
+module PNFCryptidsRange where
+  open CryptidsRange public
 
-pnfAnaphorRecursiveSelfUpdateImpossible :
-  PNFAnaphorRecursiveSelfUpdate → ⊥
-pnfAnaphorRecursiveSelfUpdateImpossible =
-  Anaphor.setwiseProjectionNeedsNoRecursiveDemandRewrite
+import DASHI.ComputerScience.HyperfabricCryptidsAggregateAuthorityExact as CryptidsAggregate
 
-pnfAnaphorProceduralProjectionCannotClaimSetBased :
-  PNFAnaphorProceduralProjectionClaim → ⊥
-pnfAnaphorProceduralProjectionCannotClaimSetBased =
-  Anaphor.perOccurrenceProceduralProjectionIsNotSetBased
+module PNFCryptidsAggregate where
+  open CryptidsAggregate public
 
-------------------------------------------------------------------------
--- SensibLaw relation-delta authority routing.
---
--- The unified surface consumes the golden PNF reconciliation theorem. It does
--- not become an independent candidate mutation authority.
-------------------------------------------------------------------------
+import DASHI.Arithmetic.GoldbachSignedCRTMomentDebtExact as GoldbachMomentDebt
 
-unifiedCandidateRelationOwnerRouting :
-  RelationDeltaExact.RelationDeltaOwnerRouting
-unifiedCandidateRelationOwnerRouting =
-  RelationDelta.singleCandidateRelationOwner
+module PNFGoldbachMomentDebt where
+  open GoldbachMomentDebt public
 
+import DASHI.Arithmetic.GoldbachAdaptiveSignedDebtExact as GoldbachAdaptiveDebt
 
-unifiedCandidateRelationExecutionBoundary :
-  RelationDeltaExact.RelationDeltaAuthorityBoundary
-unifiedCandidateRelationExecutionBoundary =
-  RelationDelta.candidateRelationExecutionBoundary
+module PNFGoldbachAdaptiveDebt where
+  open GoldbachAdaptiveDebt public
 
+-- Bounded branching reachability uses the existing relational path owner;
+-- no ordinary linear-space claim or external theorem admission.
+import DASHI.ComputerScience.HyperfabricBoundedMidpointReachabilityExact as BoundedMidpoint
+module PNFBoundedMidpointReachability = BoundedMidpoint
 
-unifiedCandidateRelationZKPFrame : Introspective.ZKPFrame
-unifiedCandidateRelationZKPFrame =
-  RelationDelta.candidateRelationZKPFrame
+import DASHI.Arithmetic.GoldbachPrimeSupportCapacityExact as GoldbachCapacity
+
+module PNFGoldbachCapacity where
+  open GoldbachCapacity public
+
+import DASHI.ComputerScience.HyperfabricContinuationDecisionExact as ContinuationDecision
+module PNFContinuationDecision = ContinuationDecision
+
+import DASHI.ComputerScience.HyperfabricRepeatingMacroCertificateExact as RepeatingMacro
+module PNFRepeatingMacroCertificate = RepeatingMacro
+
+import DASHI.ComputerScience.HyperfabricObservationPeelingExact as ObservationPeeling
+module PNFObservationPeeling = ObservationPeeling
+
+import DASHI.ComputerScience.HyperfabricFinitePeelingExact as FinitePeeling
+module PNFFinitePeeling = FinitePeeling
+
+import DASHI.ComputerScience.HyperfabricPeelingStallExact as PeelingStall
+module PNFPeelingStall = PeelingStall
+
+import DASHI.ComputerScience.HyperfabricMacroPeelingExact as MacroPeeling
+module PNFMacroPeeling = MacroPeeling

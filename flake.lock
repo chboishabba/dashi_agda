@@ -8,7 +8,7 @@
       },
       "locked": {
         "lastModified": 1780852782,
-        "narHash": "sha256-QeXu3+hu9AHBSSSPl2n2Pw8Ured9MVbz8U9eQR9Pr/U=",
+        "narHash": "sha256-GAgoi7kmnDOqpFiBX1muxfl3xV1jBpLvCcxQ6XCzmBg=",
         "owner": "chboishabba",
         "repo": "agda",
         "rev": "86a1179c1f886da773dc53be920bcca5d876884e",

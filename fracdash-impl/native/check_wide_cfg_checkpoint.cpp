@@ -1,0 +1,153 @@
+#include "wide_cfg_cli.hpp"
+#include <cassert>
+#include <cstdlib>
+namespace H=dashi::native::wide_cfg;
+namespace T=H::T;
+namespace N=dashi::native;
+using H::Nat;
+T::Row row(T::Op op,std::size_t d=0,std::size_t a=0,std::size_t b=0,
+           unsigned literal=0,T::Edge yes={},T::Edge no={}){
+    return {op,d,a,b,literal,std::move(yes),std::move(no)};
+}
+N::typed_cfg::Input fixture(unsigned depth){
+    using enum T::Op;
+    N::typed_cfg::Input x;
+    x.program={
+        row(call,2,0,0,0,{2,{}},{1,{{1,2},{2,1}}}),
+        row(halt),
+        row(branchZero,0,0,0,0,{8,{}},{3,{}}),
+        row(constant,1,0,0,255,{4,{}}),
+        row(add,0,0,1,0,{5,{}}),
+        row(call,2,0,0,0,{2,{}},{6,{}}),
+        row(emit,0,2,0,0,{7,{}}),
+        row(ret,0,2),
+        row(constant,0,0,0,42,{9,{}}),
+        row(ret,0,0)
+    };
+    x.seed.regs={T::Word(depth),T::Word(17),T::Word(9)};x.seed.memory={T::Word(91)};return x;
+}
+int main(int argc,char** argv){try{
+    if(argc==3&&std::string_view(argv[1])=="fixture"){
+        auto b=N::typed_cfg::encode(fixture(16));std::ofstream o(argv[2],std::ios::binary);
+        o.write(reinterpret_cast<const char*>(b.data()),static_cast<std::streamsize>(b.size()));
+        assert(o);return 0;
+    }
+    if(argc>1)return H::cli::run(argc,argv);
+    const Nat cap=Nat(1)<<4096;
+    std::size_t histories=0,sourcePoints=0,microPoints=0,refused=0,bytesDense=0,bytesPadded=0,disk=0;
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
+        auto x=fixture(32);auto wire=N::typed_cfg::encode(x);H::Session h(wire,packing);
+        const auto initial=h.encode();assert(!h.advance(0)&&h.encode()==initial);++refused;
+        assert(h.observe(80,cap)&&!h.stopped()&&!h.observed().stack.empty());
+        auto mid=h.encode();auto reopened=H::Session::decode(mid);
+        assert(reopened.encode()==mid&&reopened.observed()==h.observed()&&reopened.clock()==h.clock());
+        assert(h.clock()>std::numeric_limits<std::size_t>::max());
+        const Nat k=h.clock()/2;
+        auto a=reopened.point(k),b=reopened.point(k+1);assert(a&&b);
+        assert(H::G::scan(h.layout().base.rules,*a).second==b);++microPoints;
+        assert(reopened.point(h.clock())==h.state());++microPoints;
+        assert(!reopened.point(h.clock()+1));++refused;
+        assert(reopened.observe(1000,cap)&&reopened.stopped());
+        assert(h.observe(1000,cap)&&h.encode()==reopened.encode());
+        auto end=h.encode();auto verified=H::Session::decode(end);
+        assert(verified.encode()==end&&verified.observed()==h.observed());
+        auto t=x.seed;
+        for(std::size_t i=0;i<=h.records().size();++i){
+            if(i==0||i==80||i+1>=h.records().size()){assert(verified.sourcePoint(i)==t);++sourcePoints;}
+            if(i<h.records().size())t=T::step(x.program,t);
+        }
+        assert(verified.sourcePoint(h.records().size()-1)->status==T::Status::live);
+        assert(verified.sourcePoint(h.records().size())->status==T::Status::halted);
+        assert(verified.point(verified.clock())==verified.state());++microPoints;
+        assert(t.regs[1]==T::Word(42)&&t.regs[2]==T::Word(17)&&t.effects.size()==32);
+        // Malformed outer schema/packing, truncated and trailing frames.
+        auto reject=[&](auto bad){
+            try{(void)H::Session::decode(bad);}catch(const std::exception&){++refused;return;}
+            throw std::logic_error("corruption accepted");
+        };
+        auto bad=end;bad[4]=2;reject(bad);
+        bad=end;bad[5]^=1;reject(bad);
+        bad=end;bad.pop_back();reject(bad);
+        bad=end;bad.push_back(0);reject(bad);
+        std::size_t len=0;for(std::size_t j=6;j<10;++j)len=(len<<8)|end[j];
+        auto lim=H::limits();auto w=H::W::unpack(H::W::Bytes(end.begin()+10+len,end.end()),lim);
+        H::W::Cursor c{w,lim};c.p=3;
+        auto field=[&](){auto start=c.p;(void)c.nat();return std::pair{start,c.p};};
+        auto mutate=[&](std::pair<std::size_t,std::size_t> span,const Nat& replacement){
+            auto z=w;H::W::Word replacementWord;H::W::putNat(replacementWord,replacement,lim);
+            z.erase(z.begin()+span.first,z.begin()+span.second);
+            z.insert(z.begin()+span.first,replacementWord.begin(),replacementWord.end());
+            H::W::Bytes out(end.begin(),end.begin()+10+len);auto p=H::W::pack(z,lim);
+            out.insert(out.end(),p.begin(),p.end());reject(out);
+        };
+        auto controls=field();mutate(controls,0);(void)field();(void)field();
+        for(const auto& rule:h.layout().base.rules.rules){
+            auto q=field();if(&rule==&h.layout().base.rules.rules.back())mutate(q,rule.source+1);
+            (void)field();(void)field();
+            for(std::size_t j=0;j<rule.delta.size();++j){(void)field();(void)field();(void)field();}
+        }
+        (void)field();++c.p;(void)field();auto ord=field();mutate(ord,h.layout().base.rules.rules.size());
+        (void)field();auto rep=field();mutate(rep,0);
+        auto pattern=(std::filesystem::temp_directory_path()/"hf-wide-check.XXXXXX").string();
+        auto* p=::mkdtemp(pattern.data());assert(p);std::filesystem::path root(p);
+        try{
+            auto target=root/"state",tmp=root/"tmp";
+            h.publish(target,tmp);auto d=H::Session::read(target);
+            assert(d.encode()==end&&!std::filesystem::exists(tmp));++disk;
+        }catch(...){std::filesystem::remove_all(root);throw;}
+        std::filesystem::remove_all(root);
+        if(packing==H::L::Packing::dense)bytesDense=end.size();else bytesPadded=end.size();
+        ++histories;
+    }
+    // Epoch mode is a distinct wire version, same original source program,
+    // and independently reconstructed generation history. Resume must be
+    // byte-identical to direct execution, including the original rule clock.
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
+        auto x=fixture(9);const auto wire=N::typed_cfg::encode(x);
+        H::Session h(wire,packing,true);
+        assert(h.epochs().current==0&&h.epochs().next==1);
+        const auto initial=h.encode();assert(initial[4]==2);
+        assert(!h.advance(0)&&h.encode()==initial);
+        assert(h.observe(15,cap)&&!h.stopped()&&!h.epochs().suspended.empty());
+        auto mid=h.encode();auto resumed=H::Session::decode(mid);
+        assert(resumed.encode()==mid&&resumed.epochs()==h.epochs());
+        assert(resumed.epochPoint(0)==H::L::EpochHistory{});
+        assert(resumed.epochPoint(h.records().size())==h.epochs());
+        assert(resumed.observe(1000,cap)&&resumed.stopped());
+        assert(h.observe(1000,cap)&&h.encode()==resumed.encode());
+        assert(h.epochs().current==0&&h.epochs().next==11&&h.epochs().suspended.empty());
+        auto bad=h.encode();bad[4]=1;
+        bool rejected=false;try{(void)H::Session::decode(bad);}catch(const std::exception&){rejected=true;}
+        assert(rejected);++refused;
+        assert(H::Session::decode(h.encode()).epochs()==h.epochs());++histories;
+    }
+    // Repeated siblings at the same relative depth must receive distinct
+    // generations; a retired sibling cannot be mistaken for its replacement.
+    {
+        using enum T::Op;
+        N::typed_cfg::Input x;
+        x.program={row(call,0,0,0,0,{3,{}},{1,{}}),
+                   row(call,0,0,0,0,{3,{}},{2,{}}),row(halt),row(ret)};
+        x.seed.regs={T::Word(7)};
+        H::Session h(N::typed_cfg::encode(x),H::L::Packing::dense,true);
+        assert(h.advance(cap)&&h.epochs().current==1);
+        assert(h.advance(cap)&&h.epochs().current==0&&h.epochs().next==2);
+        assert(h.advance(cap)&&h.epochs().current==2&&h.epochs().next==3);
+        assert(!H::L::ownerDepth(h.epochs(),1)&&H::L::ownerDepth(h.epochs(),0)==0);
+        assert(h.observe(2,cap)&&h.stopped()&&h.epochs().next==3);++histories;
+    }
+    // Zero-clock halt differs from live seed; a source stack fault remains
+    // a trap, not a halt. Both must survive the persisted readout.
+    for(auto op:{T::Op::halt,T::Op::ret}){
+        N::typed_cfg::Input x;x.program={row(op)};x.seed.regs={T::Word(7)};
+        H::Session h(N::typed_cfg::encode(x));assert(h.observe(1,cap));
+        auto d=H::Session::decode(h.encode());assert(d.observed()==T::step(x.program,x.seed));
+        assert(d.sourcePoint(0)==x.seed&&d.sourcePoint(1)==d.observed());sourcePoints+=2;
+        if(op==T::Op::halt)assert(d.clock()==0&&d.observed().status==T::Status::halted);
+        else assert(d.observed().status==T::Status::trapped);
+        ++histories;
+    }
+    std::cout<<"histories="<<histories<<" source_points="<<sourcePoints<<" micro_points="<<microPoints
+      <<" refused="<<refused<<" disk="<<disk<<" dense_bytes="<<bytesDense<<" padded_bytes="<<bytesPadded<<"\n";
+    return 0;
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

@@ -249,6 +249,47 @@
         out.push('}');Ok(out)
     }
 
+    // Retain direct verified table coordinates alongside the printable
+    // diagnostic. Do not infer generic resolution or lifetime permission.
+    fn hf_table_coordinates(kept: &blaze_body::Kept<'_, Alloc<'static>>) -> std::string::String {
+        use blaze_body::{Block, Callee, CalleeId, Loan, Place, Proj, Stmt, StmtKind};
+        let b=kept.verified().body();
+        let mut out=std::string::String::new();
+        writeln!(out,"H\t{}\t{}\t{}\t{}\t{}\t{}\t{}",b.locals(),b.places(),b.loans(),b.origins(),b.callees(),b.blocks(),b.stmts()).unwrap();
+        for i in 0..b.places(){
+            let p=b.place(Place(i)).expect("verified place");
+            let parent=p.parent.map(|x|i64::from(x.0)).unwrap_or(-1);
+            let (tag,x,y)=match p.proj{
+                None=>("base",0,0),
+                Some(Proj::Deref)=>("deref",0,0),
+                Some(Proj::Index(l))=>("index",l.0,0),
+                Some(Proj::Field{index,ty})=>("field",index,ty.0),
+                Some(_)=>("other",0,0),
+            };
+            writeln!(out,"P\t{i}\t{}\t{parent}\t{}\t{}\t{tag}\t{x}\t{y}",p.local.0,p.depth,u8::from(p.of_drop_type)).unwrap();
+        }
+        for i in 0..b.loans(){
+            let l=b.loan(Loan(i)).expect("verified loan");
+            writeln!(out,"L\t{i}\t{}\t{}\t{}\t{}",l.place.0,l.kind.name(),l.origin.0,l.at.0).unwrap();
+        }
+        for i in 0..b.callees(){
+            let c=b.callee(CalleeId(i)).expect("verified callee");
+            match c{
+                Callee::FnItem{key,args}=>writeln!(out,"C\t{i}\tfn\t{:x}\t{}\t{}",key.0,args.start,args.len).unwrap(),
+                _=>writeln!(out,"C\t{i}\tother\t0\t0\t0").unwrap(),
+            }
+        }
+        for i in 0..b.blocks(){
+            let x=b.block(Block(i)).expect("verified block");
+            writeln!(out,"B\t{i}\t{}\t{}\t{:?}",x.stmts.start,x.stmts.end,x.kind).unwrap();
+        }
+        for i in 0..b.stmts(){
+            let x=b.stmt(Stmt(i)).expect("verified statement");
+            if let StmtKind::Call{callee,..}=x.kind{writeln!(out,"D\t{i}\t{}",callee.0).unwrap();}
+        }
+        out
+    }
+
     #[test]
     fn hf_dashi_export_kept_v1() {
         let heap=blaze_own::testing::heap();
@@ -304,9 +345,13 @@
                             Err(graph_e)=>("refused",std::format!("array:{array_e}; graph:{graph_e}")),
                         },
                     };
+                    std::println!("HF_KEY_V1\t{}\t{}\t{:x}", name, hf_hex(function.path.as_bytes()), function.key.0);
                     std::println!("HF_KEEP_V1\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
                       name,hf_hex(function.path.as_bytes()),hf_hex(&bytes),hf_hex(printed.as_bytes()),
                       hf_hex(types.as_bytes()),tag,hf_hex(projection.as_bytes()));
+                    let coordinates=hf_table_coordinates(&kept);
+                    assert!(coordinates.len()<=1048576,"coordinate table bound");
+                    std::println!("HF_TABLE_V1\t{}\t{}\t{}",name,hf_hex(function.path.as_bytes()),hf_hex(coordinates.as_bytes()));
                     count+=1;
                 }
             });

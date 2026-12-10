@@ -142,6 +142,7 @@ public:
         c_.rules.index.resize(c_.rules.controls);
         for(std::size_t i=0;i<c_.rules.rules.size();++i)
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
+        G::validateLiteralTable(c_.rules);
     }
     CompiledCFG finish(){return std::move(c_);}
 };

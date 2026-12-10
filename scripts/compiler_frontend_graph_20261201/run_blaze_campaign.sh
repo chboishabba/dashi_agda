@@ -20,11 +20,10 @@ node "$here/check_host_test_selection.js" | tee "$attempt/host-selection.log"
 node "$here/check_blaze_kept_capture.js" | tee "$attempt/transport.log"
 node "$here/check_kept_cfg.js" | tee "$attempt/lowering.log"
 timeout --kill-after=5s 90s g++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/fracdash-impl/native/hf_run.cpp" -o "$attempt/hf_run" 2>&1 | tee "$attempt/build.log"
-timeout --kill-after=5s 90s g++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/fracdash-impl/native/typed_cfg_run.cpp" -o "$attempt/typed_cfg_run" 2>&1 | tee "$attempt/typed-build.log"
 node "$here/check_native_cfg_cli.js" "$attempt/hf_run" "$attempt/native" | tee "$attempt/native.log"
 HF_BLAZE_FIXTURE_PROFILE=control bash "$here/capture_blaze_kept.sh" "$1" "$out/capture-control" | tee "$attempt/capture.log"
 capture=$(cat "$out/capture-control/latest-success")
 case "$capture/" in "$out/capture-control/attempts/"*) ;; *) echo "unexpected capture path"; exit 2;; esac
-node "$here/check_blaze_integration.js" "$attempt/typed_cfg_run" "$attempt/hf_run" "$capture/records" "$attempt/integration" | tee "$attempt/integration.log"
+node "$here/check_blaze_integration.js" "$attempt/hf_run" "$capture/records" "$attempt/integration" | tee "$attempt/integration.log"
 printf 'PASS\n' > "$attempt/status"
 printf 'Acceptance receipt: %s/integration/receipt.json\n' "$attempt"

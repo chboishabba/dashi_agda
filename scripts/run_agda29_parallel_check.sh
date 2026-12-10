@@ -89,7 +89,10 @@ fi
 REPO_ROOT="${DASHI_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 STDLIB_SRC="${AGDA_STDLIB_SRC_29:-${AGDA_STDLIB_SRC:-}}"
 STDLIB_REPO="${AGDA_STDLIB_REPO:-https://github.com/agda/agda-stdlib.git}"
-STDLIB_REF="${AGDA_STDLIB_REF:-experimental}"
+# Pin the Agda-2.9 development stdlib used by the repository's source-native
+# acceptance track.  A floating experimental branch can change its syntax
+# underneath the pinned compiler and vendor/Bishop sources.
+STDLIB_REF="${AGDA_STDLIB_REF:-008f12c2908479567a3ae3c873f9cf0b8fe5987e}"
 DASHI_CACHE_HOME="${DASHI_AGDA29_CACHE_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/dashi-agda29}"
 DASHI_EPHEMERAL="${DASHI_AGDA29_EPHEMERAL:-0}"
 DASHI_CLEAN="${DASHI_AGDA29_CLEAN:-0}"
@@ -314,11 +317,12 @@ if [ -n "$STD_LIB_RESOLVED_SRC" ]; then
 else
   if [ ! -d "$STDLIB_WORK/.git" ]; then
     rm -rf "$STDLIB_WORK"
-    git clone --depth=1 --branch "$STDLIB_REF" "$STDLIB_REPO" "$STDLIB_WORK"
-  elif [ "$STDLIB_UPDATE" = "1" ]; then
+    git clone --depth=1 "$STDLIB_REPO" "$STDLIB_WORK"
+  fi
+  if [ "$STDLIB_UPDATE" = "1" ] || \
+     [ "$(git -C "$STDLIB_WORK" rev-parse HEAD 2>/dev/null || true)" != "$STDLIB_REF" ]; then
     git -C "$STDLIB_WORK" fetch --depth=1 origin "$STDLIB_REF"
-    git -C "$STDLIB_WORK" checkout -q "$STDLIB_REF"
-    git -C "$STDLIB_WORK" reset --hard -q "origin/$STDLIB_REF"
+    git -C "$STDLIB_WORK" checkout -q --detach "$STDLIB_REF"
   fi
   STDLIB_INCLUDE="$STDLIB_WORK/src"
 fi

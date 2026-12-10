@@ -1,0 +1,29 @@
+{
+  "status": "finite_JS_mirror",
+  "kernelAccepted": false,
+  "universalConjectureProved": false,
+  "identity": 3069,
+  "monotone": 27537,
+  "partition": 3069,
+  "marginal": 27537,
+  "point": 325,
+  "samples": 121,
+  "smallBypass": 987,
+  "modes": {
+    "gain": {
+      "witness": 121,
+      "unresolved": 0,
+      "visits": 234517,
+      "steps": 68,
+      "axisTests": 90734
+    },
+    "ascending": {
+      "witness": 121,
+      "unresolved": 0,
+      "visits": 231664,
+      "steps": 68,
+      "axisTests": 90089
+    }
+  },
+  "capControl": "unresolved"
+}
