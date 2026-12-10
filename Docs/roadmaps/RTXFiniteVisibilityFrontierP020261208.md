@@ -1075,3 +1075,26 @@ No native timing or asymptotic sublinear theorem. Persistent
 inverse incidence, shared spectral geometry, regional retention
 and matched-fidelity Vulkan remain P0. Formal/continuum and native
 qualification still open; no CI.
+
+
+## Reverse incidence and retained camera cover
+
+Native d1c46bb9/fb3adc41/3fff3047 maintain reverse source-to-active-
+receiver links, stage parent/child replacement, notify changed
+source/ancestor hulls and skip stable same-generation rows.
+Reuse RetainedActiveSourceCut and same-witness meet; reverse
+completeness, native scheduler and machine correspondence remain
+unaccepted. Changed rows still clone/scan; revisions globally
+seed retained rows. Native df25dc62/314febce/223e888a retain a
+binary camera cover, reuse same-witness admitted codes and exclude
+subtrees with both old/new blocker misses. Actual geometric
+negative-certificate soundness and complete camera cover lowering
+remain analytic/native obligations. Colour invalidates by physical
+generation; no general receipt-owner proof or sparse presentation.
+Independent integer incidence/1D support model 527a8033 executed
+2056100 assertions; 2048000 flat row checks vs 126500 notifications,
+409600 flat leaf tests vs 17528 hierarchy guard visits. Not native
+or continuum evidence. No new Agda theorem claimed. D0-D2 local
+native and kernel acceptance remain open, followed by physical
+inverse blocker/field-to-tile incidence, patch presentation and
+matched-quality resident Vulkan. No CI or GPU execution.
