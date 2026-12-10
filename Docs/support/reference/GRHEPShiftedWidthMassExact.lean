@@ -163,6 +163,120 @@ theorem stripKernel_reciprocal_pair (r : ℂ) (w t : ℝ) :
   rw [Complex.sub_re,one_div,one_div,Complex.inv_re,Complex.inv_re,hr,hl,hnr,hnl]
   simp [stripKernel]
 
+
+
+-- Actual negative tail: decay is quartic, not the quadratic decay of
+-- either original positive Poisson mass. Keep the horizontal a².
+theorem stripDefect_far_bounds {w a y : ℝ} (hw : 0<w)
+    (ha : |a|<w) (hy : w≤|y|) :
+    0≤widthKernel w y-stripKernel w a y ∧
+      widthKernel w y-stripKernel w a y≤6*w*a^2/y^4 := by
+  have hy0 : 0<|y| := hw.trans_le hy
+  have hy2 : 0<y^2 := by
+    have hn : y≠0 := by intro h; simp [h] at hy0
+    positivity
+  have hwy : w^2≤y^2 := by
+    have hh := mul_nonneg (sub_nonneg.mpr hy) (show 0≤|y|+w by positivity)
+    rw [show (|y|-w)*(|y|+w)=y^2-w^2 by rw [← sq_abs y]; ring] at hh
+    linarith
+  have hd : 0<(w^2+y^2)*stripDen w a y :=
+    mul_pos (by positivity) (stripDen_pos ha)
+  have hnum : 0≤2*w*a^2*(3*y^2+a^2-w^2) := by
+    exact mul_nonneg (by positivity) (by nlinarith)
+  have hnum' : 2*w*a^2*(3*y^2+a^2-w^2)≤6*w*a^2*y^2 := by
+    have ha2 : a^2≤w^2 := by
+      have h := mul_nonneg (sub_nonneg.mpr ha.le) (show 0≤w+|a| by positivity)
+      rw [show (w-|a|)*(w+|a|)=w^2-a^2 by rw [← sq_abs a]; ring] at h
+      linarith
+    calc
+      _ ≤ 2*w*a^2*(3*y^2) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      _ = _ := by ring
+  have hdlo : y^6≤(w^2+y^2)*stripDen w a y := by
+    unfold stripDen
+    have h1 : y^2≤(w-a)^2+y^2 := by nlinarith
+    have h2 : y^2≤(w+a)^2+y^2 := by nlinarith
+    have h3 : y^2≤w^2+y^2 := by nlinarith
+    have H := mul_le_mul h3 (mul_le_mul h1 h2 hy2.le (by positivity))
+      (by positivity) (by positivity)
+    nlinarith only [H,show y^6=y^2*(y^2*y^2) by ring]
+  have he : widthKernel w y-stripKernel w a y =
+      2*w*a^2*(3*y^2+a^2-w^2)/((w^2+y^2)*stripDen w a y) := by
+    rw [← neg_sub,stripKernel_defect ha]
+    ring
+  rw [he]
+  refine ⟨div_nonneg hnum hd.le,?_⟩
+  calc
+    _ ≤ (6*w*a^2*y^2)/((w^2+y^2)*stripDen w a y) :=
+      div_le_div_of_nonneg_right hnum' hd.le
+    _ ≤ (6*w*a^2*y^2)/y^6 :=
+      div_le_div_of_nonneg_left (by positivity) (by positivity) hdlo
+    _ = _ := by field_simp [ne_of_gt hy2] <;> ring
+
+-- Stronger than the old separate half-width minimum: retain the sum
+-- of the two numerators, exactly 2R, before bounding denominators.
+theorem stripKernel_far_majorant {R a y : ℝ} (hR : 1≤R)
+    (ha : |a|≤1/2) (hy : R≤|y|) :
+    R/(2*y^2)≤stripKernel R a y := by
+  have h := abs_le.mp ha
+  have hy0 : 0<|y| := by linarith
+  have hy2 : 0<y^2 := by
+    have hn : y≠0 := by intro h'; simp [h'] at hy0
+    positivity
+  have hm : 0<R-a := by linarith
+  have hp : 0<R+a := by linarith
+  have h1 : 0≤2*|y|-(R-a) := by linarith
+  have h2 : 0≤2*|y|-(R+a) := by linarith
+  have h3 : (R-a)^2+y^2≤4*y^2 := by
+    have H := mul_nonneg (show 0≤(3/2:ℝ)*|y|-(R-a) by linarith)
+      (show 0≤(3/2:ℝ)*|y|+(R-a) by positivity)
+    rw [show ((3/2:ℝ)*|y|-(R-a))*((3/2:ℝ)*|y|+(R-a))=
+      (9/4:ℝ)*y^2-(R-a)^2 by rw [← sq_abs y]; ring] at H
+    linarith
+  have h4 : (R+a)^2+y^2≤4*y^2 := by
+    have H := mul_nonneg (show 0≤(3/2:ℝ)*|y|-(R+a) by linarith)
+      (show 0≤(3/2:ℝ)*|y|+(R+a) by positivity)
+    rw [show ((3/2:ℝ)*|y|-(R+a))*((3/2:ℝ)*|y|+(R+a))=
+      (9/4:ℝ)*y^2-(R+a)^2 by rw [← sq_abs y]; ring] at H
+    linarith
+  unfold stripKernel
+  calc
+    _ = (R-a)/(4*y^2)+(R+a)/(4*y^2) := by ring
+    _ ≤ _ := add_le_add
+      (div_le_div_of_nonneg_left hm.le (by positivity) h3)
+      (div_le_div_of_nonneg_left hp.le (by positivity) h4)
+
+theorem stripDefect_far_absorb {w R a y : ℝ} (hw : 1≤w)
+    (hR : w≤R) (ha : |a|≤1/2) (hy : R≤|y|) :
+    0≤widthKernel w y-stripKernel w a y ∧
+      widthKernel w y-stripKernel w a y≤
+        (3*w/R^3)*stripKernel R a y := by
+  have hw0 : 0<w := by linarith
+  have hR0 : 0<R := by linarith
+  have hy0 : 0<|y| := by linarith
+  have hy2 : 0<y^2 := by
+    have hn : y≠0 := by intro h; simp [h] at hy0
+    positivity
+  have ha2 : a^2≤1/4 := by
+    have h := mul_nonneg (sub_nonneg.mpr ha) (show 0≤1/2+|a| by positivity)
+    rw [show (1/2-|a|)*(1/2+|a|)=1/4-a^2 by rw [← sq_abs a]; ring] at h
+    linarith
+  have hRy : R^2≤y^2 := by
+    have h := mul_nonneg (sub_nonneg.mpr hy) (show 0≤|y|+R by positivity)
+    rw [show (|y|-R)*(|y|+R)=y^2-R^2 by rw [← sq_abs y]; ring] at h
+    linarith
+  have hb := stripDefect_far_bounds hw0 (show |a|<w by linarith) (hR.trans hy)
+  refine ⟨hb.1,hb.2.trans ?_⟩
+  calc
+    _ ≤ (3*w/2)/y^4 := by
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      nlinarith [mul_le_mul_of_nonneg_left ha2 hw0.le]
+    _ ≤ (3*w/2)/(R^2*y^2) := by
+      apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+      nlinarith [mul_le_mul_of_nonneg_right hRy hy2.le]
+    _ = (3*w/R^3)*(R/(2*y^2)) := by field_simp [hR0.ne',ne_of_gt hy2] <;> ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (stripKernel_far_majorant (by linarith) ha hy) (by positivity)
+
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hq : 1<q) (hp : χ.IsPrimitive)
 
@@ -1142,5 +1256,66 @@ theorem finite_actualStrip_le_cap {w : ℝ} (hw : 1/2<w) (t : ℝ)
 #print axioms actualStripMass_cap
 #print axioms finite_actualStrip_count
 #print axioms finite_actualStrip_le_cap
+
+
+
+-- On the same actual source, the far negative residual is absolutely
+-- summable and paid by a WIDE positive mass. No independent zero census,
+-- no GRH hypothesis and no estimate on the middle signed band assumed.
+def actualFarDeficit (w R t : ℝ) (r : Carrier χ hq hp) : ℝ :=
+  if R≤|(r:ℂ).im-t| then
+    shiftedTerm χ hq hp w t r-actualStripTerm χ hq hp w t r
+  else 0
+
+theorem actualFarDeficit_bounds {w R : ℝ} (hw : 1≤w) (hR : w≤R)
+    (t : ℝ) (r : Carrier χ hq hp) :
+    0≤actualFarDeficit χ hq hp w R t r ∧
+      actualFarDeficit χ hq hp w R t r≤
+        (3*w/R^3)*actualStripTerm χ hq hp R t r := by
+  classical
+  unfold actualFarDeficit
+  split_ifs with hr
+  · have ha : |(r:ℂ).re-1/2|≤1/2 := abs_le.mpr
+      ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+    have h := stripDefect_far_absorb hw hR ha hr
+    unfold shiftedTerm actualStripTerm
+    rw [← mul_sub]
+    refine ⟨mul_nonneg (Nat.cast_nonneg _) h.1,?_⟩
+    calc
+      _ ≤ (zeroMultL χ r:ℝ)*((3*w/R^3)*stripKernel R ((r:ℂ).re-1/2) ((r:ℂ).im-t)) :=
+        mul_le_mul_of_nonneg_left h.2 (Nat.cast_nonneg _)
+      _ = _ := by ring
+  · exact ⟨le_rfl,mul_nonneg (by positivity)
+      (actualStripTerm_nonneg χ hq hp (by linarith) t r)⟩
+
+theorem actualFarDeficit_summable {w R : ℝ} (hw : 1≤w) (hR : w≤R) (t : ℝ) :
+    Summable (actualFarDeficit χ hq hp w R t) :=
+  Summable.of_nonneg_of_le
+    (fun r => (actualFarDeficit_bounds χ hq hp hw hR t r).1)
+    (fun r => (actualFarDeficit_bounds χ hq hp hw hR t r).2)
+    ((actualStripTerm_summable χ hq hp R t).mul_left (3*w/R^3))
+
+theorem actualFarDeficit_cap {w R : ℝ} (hw : 1≤w) (hR : w≤R) (t : ℝ) :
+    (∑' r : Carrier χ hq hp, actualFarDeficit χ hq hp w R t r) ≤
+      (3*w/R^3)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
+        (1/2)*Real.log ((R+1.5)^2+t^2)+2/(R-1/2)+2/(R+1/2)) := by
+  calc
+    _ ≤ ∑' r : Carrier χ hq hp, (3*w/R^3)*actualStripTerm χ hq hp R t r :=
+      Summable.tsum_le_tsum
+        (fun r => (actualFarDeficit_bounds χ hq hp hw hR t r).2)
+        (actualFarDeficit_summable χ hq hp hw hR t)
+        ((actualStripTerm_summable χ hq hp R t).mul_left (3*w/R^3))
+    _ = (3*w/R^3)*actualStripMass χ hq hp R t := by
+      unfold actualStripMass
+      rw [tsum_mul_left]
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (actualStripMass_cap χ hq hp (by linarith) t) (by positivity)
+
+#print axioms stripDefect_far_bounds
+#print axioms stripKernel_far_majorant
+#print axioms stripDefect_far_absorb
+#print axioms actualFarDeficit_bounds
+#print axioms actualFarDeficit_summable
+#print axioms actualFarDeficit_cap
 
 end Dashi.GRHEPShiftedWidthMassExact
