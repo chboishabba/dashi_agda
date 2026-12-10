@@ -12,6 +12,10 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 47 (10 December 2026)
+
+**Original E8 metric and population non-descent.** Raw decodeZ is an integral module chart only. Actual root pairs give P^T Q P=G (four A2 blocks), W0 P=P W, C=P(I-W)^(-1), C^T Q C=G/3; tetracode lift and inverse basis checks establish two-sided lattice chart, 240 distinct roots. Six original actors induce signed rational orthogonal census maps U fixing ones, with 9U integral, not permutations: mass-three impulse can give -2/3. Algebraic observations, not prime populations or Monster intertwiners. Original owners retained; kernel/native pending. [Pinned proof crosswalk](https://github.com/chboishabba/dashi_agda/blob/6f0f7e4d4f94ca38f9ec4857f95f058a70038a7d/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md).
+
 ### Pass 34 — specialist source reconciliation (8 December 2026)
 
 **E8 sparse character receiver correction.** The original actual phase-period and Horner carry proofs remain source-written. Specialist reports dashiCORE #5 ef87b681 introduces Ring.add_monomial with at most two checked coefficient writes and atomic overflow refusal, consumed by both selected_sparse and selected_sparse_depth. For s known support cells at depth n, after O(81n) precomputation, O(ns+s+phi(order)) operations/output-encoding scope, rather than the previous per-cell degree-sized shift; fixed matrix dimension suppressed. No unknown-support acquisition, dense depth-ten transform or measured native speed. Rational checker reports 358 nontrivial-root separations, five tower controls, 1092 carry enclosures, 364 monomial comparisons/485 writes and atomic refusal. No compiled Rust or Agda acceptance; general finite character orthogonality/inversion and continuous/global transport still distinct. [original AG ledger](https://github.com/chboishabba/dashi_agda/blob/2c5ff812a42551c40062d004f04c6f2a951261a2/Docs/roadmaps/MayaE8JPlusOneJointAction20261207.md).
