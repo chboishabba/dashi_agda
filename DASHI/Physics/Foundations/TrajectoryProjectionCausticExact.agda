@@ -192,3 +192,30 @@ module DetectorFluxPartition where
 
   bothBranchesRetained : leftMass twoBranches ≡ 2
   bothBranchesRetained = refl
+
+
+  -- Pointwise map-error guard on a nonnegative coordinate chart.
+  -- With a common measure, these two inclusions give the eroded and
+  -- dilated bin mass bounds. No nonsingular inverse is needed.
+  open import Data.Nat.Base using (suc; _≤_; _<_; s≤s)
+  addStrict : ∀ e {a b} → a < b → e +n a < e +n b
+  addStrict zero p = p
+  addStrict (suc e) p = s≤s (addStrict e p)
+
+  cancelOrder : ∀ e {a b} → e +n a ≤ e +n b → a ≤ b
+  cancelOrder zero p = p
+  cancelOrder (suc e) (s≤s p) = cancelOrder e p
+
+  outerGuard : ∀ {l h f g} e →
+    f ≤ e +n g → g ≤ e +n f →
+    l ≤ g → g < h →
+    (l ≤ e +n f) × (f < e +n h)
+  outerGuard e p q low high =
+    N.≤-trans low q , N.≤-trans (s≤s p) (addStrict e high)
+
+  innerGuard : ∀ {l h f g} e →
+    f ≤ e +n g → g ≤ e +n f →
+    e +n l ≤ f → e +n f < h →
+    (l ≤ g) × (g < h)
+  innerGuard e p q low high =
+    cancelOrder e (N.≤-trans low p) , N.≤-trans (s≤s q) high
