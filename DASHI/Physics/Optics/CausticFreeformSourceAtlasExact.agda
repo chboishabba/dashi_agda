@@ -47,3 +47,12 @@ record CausticFreeformSourceBoundary : Set where
 canonicalCausticFreeformSourceBoundary : CausticFreeformSourceBoundary
 canonicalCausticFreeformSourceBoundary =
   caustic-freeform-source-boundary true refl true refl false refl
+
+sunDengZhang2026 : Sources.SourceReference
+sunDengZhang2026 = Sources.sourceReference
+  "Yuou Sun; Bailin Deng; Juyong Zhang"
+  "Double-Freeform Lens Design for Angular-Spatial Control of Light Fields"
+  "arXiv:2604.00831v1; accepted to Optics Express"
+  2026
+  "10.48550/arXiv.2604.00831"
+  "paired OT ray targets on two detector planes, Snell-consistent integrability, incident mass and geometry barrier; finite paired-measure algebra is a separate DASHI extension"
