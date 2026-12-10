@@ -199,9 +199,11 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
           (embed (D.state D.done r (n * b + y) (n * c + z)))
       drain zero r y z small =
         tick (loopPrivate r y z)
-          (selected _ _ _ (D.fallbackAt offset r y z small))
+          (selected (D.state D.loop r y z) (D.state D.leaving r y z)
+            (suc (suc offset)) (D.fallbackAt offset r y z small))
           (tick (leavingPrivate r y z)
-            (selected _ _ _ (D.leaveAt offset r y z))
+            (selected (D.state D.leaving r y z) (D.state D.done r y z)
+              (suc (suc (suc offset))) (D.leaveAt offset r y z))
             (end _))
       drain (suc n) r y z small
         rewrite +-assoc D.amount (n * D.amount) r
@@ -210,9 +212,13 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
           | +-assoc c (n * c) z | +-comm c (n * c)
           | +-assoc (n * c) c z =
         tick (loopPrivate (D.amount + (n * D.amount + r)) y z)
-          (selected _ _ _ (D.takeAt offset (n * D.amount + r) y z))
+          (selected (D.state D.loop (D.amount + (n * D.amount + r)) y z)
+            (D.state D.taken (n * D.amount + r) (b + y) (c + z))
+            offset (D.takeAt offset (n * D.amount + r) y z))
           (tick (takenPrivate (n * D.amount + r) (b + y) (c + z))
-            (selected _ _ _ (D.returnAt offset (n * D.amount + r) (b + y) (c + z)))
+            (selected (D.state D.taken (n * D.amount + r) (b + y) (c + z))
+              (D.state D.loop (n * D.amount + r) (b + y) (c + z))
+              (suc offset) (D.returnAt offset (n * D.amount + r) (b + y) (c + z)))
             (drain n r (b + y) (c + z) small))
 
   -- The actual source decoder/authority must supply the entire successor
@@ -226,3 +232,39 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
       LocalMacro v n ordinals t → Rel (step s) t → C.Macro s v
     asMacro s {n = n} {t = t} witness related =
       C.macro n t (runMacro witness) related
+
+
+-- Fully instantiate the isolated concrete emitted drain table. Unlike
+-- Wired, this witness has no ambient transport or private-port premise:
+-- all are definitional for the actual four ordered rules. Its done
+-- port is a BLOCK boundary, not necessarily an original CFG boundary.
+module ConcreteDrain (k b c u v : Nat) where
+  module D = A.GeneratedDrain k b c u v
+
+  isDone : D.State → Bool
+  isDone (D.state D.done x y z) = true
+  isDone _ = false
+
+  module E = Emitted D.State D.Rule D.apply D.sameControl D.miss D.rows isDone
+  module B = E.Drain k b c u v zero
+
+  selectExact : (s t : D.State) (i : Nat) →
+    D.eventAt zero s ≡ just (i , t) →
+    E.P.global D.rows s ≡ just (i , t)
+  selectExact s t i eq = eq
+
+  module W = B.Wired (λ x → x) selectExact
+    (λ x y z → refl) (λ x y z → refl) (λ x y z → refl)
+
+  exactTail : (n r y z : Nat) → r < D.amount →
+    E.Tail (D.state D.loop (n * D.amount + r) y z)
+      (A.double (suc n)) (B.ordinals n)
+      (D.state D.done r (n * b + y) (n * c + z))
+  exactTail n r y z small =
+    E.finishInterior (W.drain n r y z small) refl
+
+  exactRun : (n r y z : Nat) → r < D.amount →
+    A.run (A.double (suc n)) E.scan
+      (D.state D.loop (n * D.amount + r) y z) ≡
+    just (D.state D.done r (n * b + y) (n * c + z))
+  exactRun n r y z small = E.runTail (exactTail n r y z small)
