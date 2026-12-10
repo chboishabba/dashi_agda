@@ -1,0 +1,79 @@
+{
+  "checker": "5f6dbf99fb24d0f2aa74ba86ad51623a3a8e611f",
+  "receiver": "c5f8411f388b509b76a39b11fe09d3af9203f105",
+  "dc": {
+    "checks": 500,
+    "refusals": 490
+  },
+  "tests": [
+    {
+      "n": 9,
+      "fullFrontier": {
+        "status": "WITNESS",
+        "work": 1474122,
+        "states": 729
+      },
+      "demand": {
+        "status": "WITNESS",
+        "work": 1059395,
+        "states": 32,
+        "remembered": 4
+      }
+    },
+    {
+      "n": 12,
+      "fullFrontier": {
+        "status": "WITNESS",
+        "work": 2470299,
+        "states": 1107
+      },
+      "demand": {
+        "status": "WITNESS",
+        "work": 1603345,
+        "states": 41,
+        "remembered": 4
+      }
+    },
+    {
+      "n": 15,
+      "fullFrontier": {
+        "status": "UNKNOWN",
+        "work": 3999999,
+        "states": 1478,
+        "reason": "budget"
+      },
+      "demand": {
+        "status": "WITNESS",
+        "work": 2204055,
+        "states": 50,
+        "remembered": 4
+      }
+    },
+    {
+      "n": 18,
+      "fullFrontier": {
+        "status": "UNKNOWN",
+        "work": 3999998,
+        "states": 838,
+        "reason": "budget"
+      },
+      "demand": {
+        "status": "WITNESS",
+        "work": 2870816,
+        "states": 59,
+        "remembered": 4
+      }
+    },
+    {
+      "n": 27,
+      "fullFrontier": {
+        "status": "UNKNOWN",
+        "work": 4000000
+      },
+      "demand": {
+        "status": "UNKNOWN",
+        "work": 4000000
+      }
+    }
+  ]
+}
