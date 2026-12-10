@@ -1068,3 +1068,68 @@ module ConditionedCoverAuthority145
       (trans (cong chosen (trans
         (unique v iv (proj₁ (dropSelected x v hit)))
         (sym (unique t it (contains t ct))))) ct))
+
+
+-- §146: the immutable original component and its exact local target
+-- and eligible columns are the consumer surface. Reuse the existing
+-- CoverBoundaryFibre transport, not a new equality of coarse counts.
+module ComponentTargetKey146 (Row Var : Set) (Inc : Row → Var → Set)
+  (component : Var → Bool) where
+
+  module F = CoverBoundaryFibre Row Var Inc
+  open F using (Key; Accept; SameKey)
+  open F.Key using (remaining; available)
+
+  both : Bool → Bool → Bool
+  both false b = false
+  both true b = b
+
+  localKey : (Row → Bool) → (Var → Bool) → Key
+  localKey target eligible = record
+    { remaining = target
+    ; available = λ v → both (component v) (eligible v)
+    }
+
+  sameLocalKey : ∀ {t u a b} →
+    (∀ j → t j ≡ u j) → (∀ v → a v ≡ b v) →
+    SameKey (localKey t a) (localKey u b)
+  sameLocalKey rows cols =
+    rows , (λ v → cong (both (component v)) (cols v))
+
+  sameLanguage : ∀ {t u a b} →
+    (∀ j → t j ≡ u j) → (∀ v → a v ≡ b v) →
+    ∀ x → (Accept (localKey t a) x → Accept (localKey u b) x) ×
+          (Accept (localKey u b) x → Accept (localKey t a) x)
+  sameLanguage rows cols x =
+    F.transportLocal (sameLocalKey rows cols) ,
+    F.transportLocal (F.sameKeySym (sameLocalKey rows cols))
+
+  reopen : ∀ {t u a b} →
+    (∀ j → t j ≡ u j) → (∀ v → a v ≡ b v) →
+    F.Fibre (localKey t a) → F.Fibre (localKey u b)
+  reopen rows cols = F.reopenLocal (sameLocalKey rows cols)
+
+  reopenOriginal : ∀ {t u a b}
+    (rows : ∀ j → t j ≡ u j) (cols : ∀ v → a v ≡ b v)
+    (w : F.Fibre (localKey t a)) →
+    proj₁ (reopen rows cols w) ≡ proj₁ w
+  reopenOriginal rows cols w =
+    F.reopenPreservesAssignment (sameLocalKey rows cols) w
+
+-- Original support equality transports actual conflict witnesses.
+-- Distinct equal-support alternatives may share a continuation, but
+-- their original selected bits are not identified.
+module ParallelSupport146 (Row Var : Set) (Inc : Row → Var → Set)
+  (v w : Var)
+  (forward : ∀ j → Inc j v → Inc j w)
+  (backward : ∀ j → Inc j w → Inc j v) where
+
+  Conflict : Var → Var → Set
+  Conflict a b = Σ Row (λ j → Inc j a × Inc j b)
+
+  sameConflict : ∀ u →
+    (Conflict v u → Conflict w u) ×
+    (Conflict w u → Conflict v u)
+  sameConflict u =
+    (λ { (j , iv , iu) → j , forward j iv , iu }) ,
+    (λ { (j , iw , iu) → j , backward j iw , iu })
