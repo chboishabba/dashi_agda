@@ -2271,3 +2271,92 @@ Agda absent here; no full V3, native Rust or kernel acceptance.
 No new CI or merge. Formal/native run gates, durable proof-bearing
 persistence, arbitrary-character semantic refinement, resource
 qualification and independent RH remain outstanding.
+
+
+### 10 December — joint nine-fibre cubic carrier, four Eisenstein blocks and E8 glue
+
+Entry 68f7d95a. Original pleccative #1590 50fbcea2, actual
+T5E8DirectionalLatticeExact (b998f387d48bdd3c5ce85b5765e380ceafe8fab3),
+T5E8RamifiedHistoryExact (88b4128f7ed6409788b5cffa6730749c8fa7abf9),
+PleccativeFourBlockReceiverExact and IndexedFacetSheaf inspected.
+Use literal encodeZ/decodeZ and the four oriented coefficient pairs,
+not a new E8 coordinate convention. Those original owners are not
+materialized on the specialist branch. The cross-kernel coordinate
+equations are copied with exact source pin and compared; no donor
+Agda kernel claim, no identification of ordered central word trace.
+
+Two independent exact-order-three characters give all nine joint
+phase labels (surjectivity checked on actual unit residues, not on
+positive census bins). Four projective lines L=(1,0),(0,1),(1,1),(1,2)
+represent the four conjugate character pairs. For each line take
+the three fibre populations B_l(j), unit mass M, u_l=B_l(0)-B_l(1),
+v_l=B_l(0)-B_l(2). Each line reopens via (M+u+v)/3 and the earlier
+cubic inverse. Every distinct pair of points has exactly one common
+line phase, so sum_l B_l(l.x)=M+3 H(x). This gives 9=1+4*2 and exact
+joint reconstruction, including the two mixed modes lost by separate
+marginal consumers. Full nine-mode readout at any admitted target
+order-three root, exact same literal joint partition required.
+Nonunit mass separate. All other characters, full residue labels of
+the individual prime witnesses and ordered history still need the
+original source. Composition checks adjacency, partition and bounded
+integer arithmetic; no cross-field paid roots transported.
+
+Integral transform F=(M,u1,v1,...,u4,v4) has |det|=3^7 and Smith
+diagonal 1,1,1,3,3,3,3,3,9, exact SymPy execution. Thus arbitrary
+eight residuals plus mass do NOT necessarily reopen an integer
+census. The native inverse checks joint integrality/nonnegativity.
+For each line its complex coefficient is F_l=v_l+(v_l-u_l)w.
+The literal original E8 module decodeZ acts on these four pairs;
+this coordinate bridge is not automatically an isometry.
+Exact Parseval: 2 sum_l |F_l|^2=9 sum_x H(x)^2-M^2.
+
+Stronger classical E8 glue connection, separate from raw census:
+let x in Z^9 with M=sum x divisible by 3; y=x-(M/9)1.
+The y lattice is A8 plus its index-three glue (M mod 9 is 0,3,6).
+Each F_l is divisible by lambda=1-w, since a+b=2v-u=M-3B_l(2).
+Write G_l=F_l/lambda=c_l+d_l*w where
+c_l=B_l(0)-M/3 and d_l=M/3-B_l(2).
+Then c_l+d_l=v_l mod 3; on M=0 mod3 this is minus the linear
+phase moment. Therefore G mod lambda is the tetracode
+(s,t,s+t,s+2t). Image is exactly that code preimage: the Fourier
+image restricted to M divisible by3 has index 3^7 inside
+3Z x Z^8; projection away from M has kernel 9Z (index3 in 3Z),
+hence residual image index3^6. Dividing four blocks by lambda
+reduces index by3^4, leaving index9, exactly the tetracode
+preimage index. Induced metric ||y||^2=(2/3) sum_l |G_l|^2.
+The code has weights 0 and 3, hence this lattice is even, and
+its Gram determinant is (1/3)^4 * 9^2=1. This is the classical
+positive even unimodular E8 lattice, not a new classification
+theorem. Its 240 roots are the 72 A8 roots plus 84 in each glue
+coset. The specific metric isometry to the original repository
+E8 basis/normalizer remains to be proved; no automatic root or
+Weyl action correspondence inferred from coordinate equality.
+No requirement that every actual nonnegative prime histogram
+has M divisible by 3; ramified API refuses outside that fibre.
+
+SLR #91 ade749083fe426e6101ba8922aa653a27bbb22a5:
+JointLedger, JointCubicSection, joint_cubic_section,
+evaluate_joint_cubic, e8_coordinates and ramified_blocks
+guarded by M=0 mod3 and code constraints. Native unit tests
+for dependent refusal, all nine readouts, original chart
+roundtrip, seams and ramification; source-written, not Rust
+compiled. No new ABI/pin/dependency. Existing original-wire
+and full graph qualification pending. Reference exact local
+blob 87f353da35628af1c46e3d417dedfa534099e9de executed under
+timeout90, 19683 joint population round trips, 36 field readouts,
+32 seam squares, all 9 tetracode words, 240 distinct norm-two
+images, det2187 and Smith diagonal. Actual U(63)=C6xC6 chart
+and independent prime census through101; finite abstract census
+and signed glue root fixtures distinct. Same-marginal/different
+joint population negative control. No new full V3 run.
+Lean original wire owner adds nine theorem candidates:
+joint_line_incidence, joint_line_reconstruction, joint_line_mass,
+joint_four_blocks_injective, joint_tetracode,
+jointE8_chart_roundtrip/reverse, joint_parseval_integer,
+joint_ramified_block. 42 wire/60 analytic names statically
+matched. General metric/index argument above mathematical
+derivation with finite exact reference, not fully formalized
+E8 lattice equality. No Lean/Agda kernel run or Rust compiler,
+no CI, merge or measured speedup. Actual locked native build,
+proof-byte and chart refinement, durable persistence, physical
+original E8 isometry and independent RH remain outstanding.
