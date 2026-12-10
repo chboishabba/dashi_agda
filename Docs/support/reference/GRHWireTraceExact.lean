@@ -987,6 +987,165 @@ theorem joint_normalizer_mass : ∀ a j, (∑ i : Fin 9,jointNormalizerNum a i j
 theorem joint_normalizer_not_census : ∀ a : Fin 3,
     jointNormalizerNum a 0 0<0 ∧ (3*jointNormalizerNum a 0 0)%9≠0 := by decide
 
+
+
+-- All-augmentation scaled metric crosswalk. z=3*original metric root.
+-- Retaining M is essential. This is not prime source admission.
+def scaledA : Fin 8 → Fin 9 → ℤ := ![![-2,-2,-2,4,1,1,1,-2,1],
+  ![-5,-5,-2,7,1,4,1,-2,1],
+  ![-5,-8,-2,10,1,7,1,-5,1],
+  ![-4,-7,-1,8,2,5,-1,-4,2],
+  ![-4,-4,-1,5,2,5,-1,-4,2],
+  ![-2,-2,-2,4,1,4,-2,-2,1],
+  ![-1,-1,-1,2,2,2,-1,-1,-1],
+  ![-3,-3,0,6,0,3,0,-3,0]]
+def scaledB : Fin 9 → Fin 8 → ℤ := ![![1,-3,2,1,-2,1,0,-1],
+  ![1,0,-1,-2,1,1,0,2],
+  ![-2,0,-1,1,1,-2,0,2],
+  ![1,0,-1,1,-2,1,0,2],
+  ![1,0,-1,1,1,-2,3,-1],
+  ![-2,0,2,-2,1,1,0,-1],
+  ![1,0,2,-2,1,-2,0,-1],
+  ![-2,3,-1,1,-2,1,0,-1],
+  ![1,0,-1,1,1,1,-3,-1]]
+def jApply {m n : Nat} (A : Fin m → Fin n → ℤ) (v : Fin n → ℤ)
+    (i : Fin m) : ℤ := ∑ j : Fin n,A i j*v j
+def scaledNumerator (M : ℤ) (z : Fin 8 → ℤ) (i : Fin 9) : ℤ :=
+  M+jApply scaledB z i
+def scaledCompatible (M : ℤ) (z : Fin 8 → ℤ) : Prop :=
+  ∀ i, 9 ∣ scaledNumerator M z i
+
+theorem scaled_from_original_metric : ∀ i j,
+    scaledA i j=jMatMul metricK jointCoeffMatrix i j := by decide
+
+theorem scaled_inverse_BA : ∀ i j,
+    jMatMul scaledB scaledA i j=(if i=j then 8 else -1) := by decide
+
+theorem scaled_inverse_AB : ∀ i j,
+    jMatMul scaledA scaledB i j=(if i=j then 9 else 0) := by decide
+
+theorem scaled_center_rows : ∀ i, (∑ j : Fin 9,scaledA i j)=0 := by decide
+
+theorem scaled_center_cols : ∀ j, (∑ i : Fin 9,scaledB i j)=0 := by decide
+
+theorem scaled_reopen_source (h : Fin 9 → ℤ) (i : Fin 9) :
+    scaledNumerator (∑ j,h j) (jApply scaledA h) i=9*h i := by
+  fin_cases i <;> simp [scaledNumerator,jApply,scaledA,scaledB,Fin.sum_univ_succ] <;> ring
+
+theorem scaled_reopen_reverse (M : ℤ) (z : Fin 8 → ℤ) (i : Fin 8) :
+    jApply scaledA (scaledNumerator M z) i=9*z i := by
+  fin_cases i <;> simp [scaledNumerator,jApply,scaledA,scaledB,Fin.sum_univ_succ] <;> ring
+
+theorem scaled_numerator_mass (M : ℤ) (z : Fin 8 → ℤ) :
+    (∑ i,scaledNumerator M z i)=9*M := by
+  simp [scaledNumerator,jApply,scaledB,Fin.sum_univ_succ] <;> ring
+
+-- On a source vector, integral metric root iff M divisible by 3.
+-- All columns of A share a nonzero mod-3 vector.
+theorem scaled_column_congruence : ∀ i j,
+    (scaledA i j-scaledA i 0)%3=0 := by decide
+
+theorem scaled_mass_necessity (h : Fin 9 → ℤ)
+    (hz : ∀ i,3 ∣ jApply scaledA h i) : 3 ∣ ∑ j,h j := by
+  obtain ⟨k,hk⟩ := hz 0
+  simp [jApply,scaledA,Fin.sum_univ_succ] at hk ⊢
+  exact ⟨k+h 0+h 1+h 2-h 3+h 7,by omega⟩
+
+theorem scaled_mass_sufficiency (h : Fin 9 → ℤ)
+    (hm : 3 ∣ ∑ j,h j) : ∀ i,3 ∣ jApply scaledA h i := by
+  obtain ⟨k,hk⟩ := hm
+  simp [Fin.sum_univ_succ] at hk
+  intro i
+  fin_cases i <;> simp [jApply,scaledA,Fin.sum_univ_succ] <;> omega
+
+-- A common mod-3 row determines the integral-root augmentation charge.
+theorem scaled_common_charge : ∀ i j,
+    (scaledB i j-scaledB 0 j)%3=0 := by decide
+
+def rootD (i j : Fin 8) : ℤ := (if i=j then 1 else 0)-originalPhase i j
+def rootD2 := jMatMul rootD rootD
+def rootD3 := jMatMul rootD2 rootD
+def rootD4 := jMatMul rootD2 rootD2
+
+theorem rootD2_phase : ∀ i j, rootD2 i j= -3*originalPhase i j := by decide
+
+theorem rootD4_phase : ∀ i j,
+    rootD4 i j=9*jMatMul originalPhase originalPhase i j := by decide
+
+-- General integral congruence, no finite-state lookup or positivity premise.
+theorem scaled_numerator_shift (M : ℤ) (z t : Fin 8 → ℤ) (i : Fin 9) :
+    scaledNumerator M (fun j => z j+9*t j) i =
+      scaledNumerator M z i+9*jApply scaledB t i := by
+  fin_cases i <;> simp [scaledNumerator,jApply,scaledB,Fin.sum_univ_succ] <;> ring
+
+theorem scaled_compatible_shift (M : ℤ) (z t : Fin 8 → ℤ) :
+    scaledCompatible M (fun j => z j+9*t j) ↔ scaledCompatible M z := by
+  constructor
+  · intro h i
+    obtain ⟨k,hk⟩ := h i
+    rw [scaled_numerator_shift] at hk
+    exact ⟨k-jApply scaledB t i,by omega⟩
+  · intro h i
+    obtain ⟨k,hk⟩ := h i
+    rw [scaled_numerator_shift]
+    exact ⟨k+jApply scaledB t i,by omega⟩
+
+-- Actual D^2 lattice differences suffice for INTEGRAL root coordinates,
+-- and actual D^4 differences suffice for the all-mass scaled carrier.
+theorem integral_root_depth_two (M : ℤ) (r t : Fin 8 → ℤ) :
+    scaledCompatible M (fun j => 3*(r j+jApply rootD2 t j)) ↔
+      scaledCompatible M (fun j => 3*r j) := by
+  have he : (fun j => 3*(r j+jApply rootD2 t j)) =
+      (fun j => 3*r j+9*(-jApply originalPhase t j)) := by
+    funext j
+    simp [jApply,rootD2_phase,Finset.mul_sum,Finset.sum_mul]
+    ring
+  rw [he]
+  exact scaled_compatible_shift M (fun j => 3*r j)
+    (fun j => -jApply originalPhase t j)
+
+theorem scaled_root_depth_four (M : ℤ) (z t : Fin 8 → ℤ) :
+    scaledCompatible M (fun j => z j+jApply rootD4 t j) ↔
+      scaledCompatible M z := by
+  have he : (fun j => z j+jApply rootD4 t j) =
+      (fun j => z j+9*jApply (jMatMul originalPhase originalPhase) t j) := by
+    funext j
+    simp [jApply,rootD4_phase,Finset.mul_sum,Finset.sum_mul]
+    ring
+  rw [he]
+  exact scaled_compatible_shift M z
+    (jApply (jMatMul originalPhase originalPhase) t)
+
+-- Sharp failures at the preceding depths, with zero mass and two points
+-- in the same quotient. The other point is the origin (compatible).
+theorem integral_root_depth_one_not_enough :
+    scaledCompatible 0 (fun _ => 0) ∧
+      ¬ scaledCompatible 0 (fun j => 3*rootD j 0) := by decide
+
+theorem scaled_root_depth_three_not_enough :
+    scaledCompatible 0 (fun _ => 0) ∧
+      ¬ scaledCompatible 0 (fun j => rootD3 j 0) := by decide
+
+#print axioms scaled_from_original_metric
+#print axioms scaled_inverse_BA
+#print axioms scaled_inverse_AB
+#print axioms scaled_center_rows
+#print axioms scaled_center_cols
+#print axioms scaled_reopen_source
+#print axioms scaled_reopen_reverse
+#print axioms scaled_numerator_mass
+#print axioms scaled_column_congruence
+#print axioms scaled_mass_necessity
+#print axioms scaled_mass_sufficiency
+#print axioms scaled_common_charge
+#print axioms rootD2_phase
+#print axioms rootD4_phase
+#print axioms scaled_numerator_shift
+#print axioms scaled_compatible_shift
+#print axioms integral_root_depth_two
+#print axioms scaled_root_depth_four
+#print axioms integral_root_depth_one_not_enough
+#print axioms scaled_root_depth_three_not_enough
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
