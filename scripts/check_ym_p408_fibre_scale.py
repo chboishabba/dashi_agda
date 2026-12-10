@@ -51,7 +51,7 @@ def exact():
             assert mean([x*x for x in v])==mean([x*x for x in pull])+mean([(x-y)**2 for x,y in zip(v,pull)]);count+=1
     # Exact denominator-cleared two-replica determinant, signed raw marks.
     for i in range(1,21):
-        a=[(F(i-3),F(2),F(-3)),(F(4),F(1-i),F(i)),(F(-2),F(3),F(1))];w=(F(1,6),F(2,6),F(3,6))
+        a=[(F(i-3),F(2),F(-3)),(F(4),F(1-i),F(i)),(F(-2),F(3),F(1))];w=(F(1,6),F(2,6),F(3,6));
         D=sum(p*z[0] for p,z in zip(w,a));E=sum(p*z[1] for p,z in zip(w,a));R=sum(p*z[2] for p,z in zip(w,a))
         det=D*sum(p*(z[1]-E)*(z[2]-R) for p,z in zip(w,a))-E*sum(p*(z[0]-D)*(z[2]-R) for p,z in zip(w,a))
         assert det==sum(p*t*(x[0]*y[1]-x[1]*y[0])*(y[2]-x[2])/2 for p,x in zip(w,a) for t,y in zip(w,a));count+=1
