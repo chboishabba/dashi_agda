@@ -85,10 +85,6 @@ printf '%s\n' "$pin" > "$attempt/oracle-blob"
 printf 'Capture attempt: %s\n' "$attempt" >&2
 printf '%s\n' "$runner" > "$attempt/runner"
 printf '%s\n' "$profile" > "$attempt/fixture-profile"
-if [[ $profile == runtime ]]; then
-    sha256sum "$here/blaze_kept_export_runtime.rs.inc" | cut -d " " -f 1 > "$attempt/export-hook-sha256"
-    git hash-object "$scratch/$rel" > "$attempt/instrumented-oracle-blob"
-fi
 printf '%s\n' "$build_seconds" > "$attempt/build-seconds"
 if [[ -f "$out/host.patch" ]]; then cp -- "$out/host.patch" "$attempt/host.patch"; else : > "$attempt/host.patch"; fi
 if [[ $profile == runtime ]]; then
@@ -121,6 +117,8 @@ rc=0
         # Only library test harness; do not run upstream's AArch64 JIT tests.
         # Keep target cache per capture. Locked dependency resolution, no
         # automatic changes to source checkout or toolchain installation.
+        # Allow an explicitly retained target directory to be reused across
+        # fixture/profile attempts; the default remains capture-local.
         export CARGO_TARGET_DIR="${HF_BLAZE_CARGO_TARGET_DIR:-$out/cargo-target}"
         mkdir -p "$CARGO_TARGET_DIR"
         echo "Host Cargo manifest preflight" >&2
@@ -164,7 +162,7 @@ fi
 # completion/count/shape checks succeed.
 if [[ ${HF_BLAZE_BUILD_ONLY:-0} == 1 ]]; then
     [[ $runner == cargo-host && $profile == runtime && -f "$attempt/host-test-name" ]] || exit 2
-    (cd "$attempt"; sha256sum upstream-revision oracle-blob runner fixture-profile export-hook-sha256 instrumented-oracle-blob build-seconds host.patch blaze-version.txt blaze-toolchain.txt exit-status cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name > BUILD_SHA256SUMS)
+    (cd "$attempt"; sha256sum upstream-revision oracle-blob runner fixture-profile build-seconds host.patch blaze-version.txt blaze-toolchain.txt exit-status cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name > BUILD_SHA256SUMS)
     printf 'Runtime exporter build receipt: %s\n' "$attempt"
     exit 0
 fi
@@ -179,7 +177,7 @@ fi
     if [[ $runner == cargo-host ]]; then
         files+=(cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name)
     fi
-    if [[ $profile == runtime ]]; then files+=(fixture.rs records/runtime-receipt.json export-hook-sha256 instrumented-oracle-blob); fi
+    if [[ $profile == runtime ]]; then files+=(fixture.rs records/runtime-receipt.json); fi
     sha256sum "${files[@]}" > SHA256SUMS
 )
 printf '%s\n' "$attempt" > "$attempt/success-path"

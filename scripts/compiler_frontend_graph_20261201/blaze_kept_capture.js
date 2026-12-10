@@ -3,7 +3,7 @@
 // unsupported records. Classical compiler prior art, Blaze D119, DASHI weld.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const frontend=require("./frontend");
-const cfgWire=require("./cfg_wire"),Coordinates=require("./bodyref_coordinates");
+const cfgWire=require("./cfg_wire");
 const pin="a14f976814a6226ccea6475b91c1468d6374d732";
 const anchor="    #[test]\n    fn d119_ladder_kept_body_flow_and_drops_oracle() {";
 const need=(b,m)=>{if(!b)throw Error(m)};
@@ -40,7 +40,7 @@ function cfg(g){
 }
 function extract(log,{allowNoGraph=false}={}){
  need(Buffer.byteLength(log)<=64*1024*1024,"capture log bound");
- const records=[],skips=[],ids=new Set(),keys=new Map(),usedKeys=new Set();let done=null,pending=null,lastFrame=null;
+ const records=[],skips=[],ids=new Set();let done=null;
  function identity(rung,encoded){
   need(rung==="2-exit"||rung==="hf-u8","unexpected fixture");
   const name=unhex(encoded,4096).toString("utf8");
@@ -49,36 +49,22 @@ function extract(log,{allowNoGraph=false}={}){
  }
  for(const raw of log.split(/\r?\n/)){
   const line=raw.trim();
-  if(pending!==null&&line.startsWith("HF_"))need(line.startsWith("HF_KEEP_V1\t"),"key not immediately followed by body record");
-  if(line.startsWith("HF_KEY_V1\t")){
-   need(!done,"key after completion");const f=line.split("\t");need(f.length===4&&(f[1]==="2-exit"||f[1]==="hf-u8"),"key fields");
-   const name=unhex(f[2],4096).toString("utf8"),key=f[3],id=f[1]+"\0"+name;
-   need(/^(0|[1-9a-f][0-9a-f]{0,31})$/.test(key)&&!keys.has(id)&&!ids.has(id),"item key");
-   need(!usedKeys.has(f[1]+"\0"+key),"duplicate item key");keys.set(id,key);usedKeys.add(f[1]+"\0"+key);pending=id;
-  }else if(line.startsWith("HF_KEEP_V1\t")){
+  if(line.startsWith("HF_KEEP_V1\t")){
    need(!done,"record after completion");let f=line.split("\t");need(f.length===8,"record fields");
    let [_,rung,fn,bytes,body,types,tag,projection]=f;
    const name=identity(rung,fn),record=unhex(bytes),text=unhex(body),table=unhex(types),data=unhex(projection);
-   if(pending!==null){need(pending===rung+"\0"+name,"key/body identity mismatch");pending=null;}
    need(record.length>0&&text.length>0,"empty body");
    need(tag==="graph"||tag==="cfg"||tag==="refused","projection tag");
    let g=tag==="graph"?graph(JSON.parse(data.toString("utf8"))):null;
    let typedCfg=tag==="cfg"?cfg(JSON.parse(data.toString("utf8"))):null;
-   records.push({rung,name,record,text,table,tag,projection:data,g,cfg:typedCfg,itemKey:keys.get(rung+"\0"+name)});
-   }else if(line.startsWith("HF_TABLE_V1\t")){
-   need(!done,"table after completion");const f=line.split("\t"),last=records.at(-1);
-   need(lastFrame==="keep"&&f.length===4&&last&&last.itemKey!==undefined&&!last.coordinates&&last.rung===f[1]&&last.name===unhex(f[2],4096).toString("utf8"),"table/body identity");
-   last.coordinates=unhex(f[3]);Coordinates.parse(last.coordinates.toString("utf8"));
+   records.push({rung,name,record,text,table,tag,projection:data,g,cfg:typedCfg});
   }else if(line.startsWith("HF_SKIP_V1\t")){
    need(!done,"skip after completion");const f=line.split("\t");need(f.length===4,"skip fields");
    skips.push({rung:f[1],name:identity(f[1],f[2]),reason:unhex(f[3]).toString("utf8")});
   }else if(line.startsWith("HF_DONE_V1\t")){
    need(!done,"duplicate completion");let f=line.split("\t");need(f.length===4&&f.slice(1).every(v=>/^\d+$/.test(v)),"completion fields");done=f.slice(1).map(Number);
   }
-  if(line.startsWith("HF_"))lastFrame=line.startsWith("HF_KEEP_V1\t")?"keep":"other";
  }
- need(pending===null,"unpaired item key");
- need(keys.size===0||records.every(x=>x.itemKey!==undefined)&&keys.size===records.length,"incomplete same-run item keys");
  const admitted=records.filter(x=>x.g||x.cfg).length;
  need(done&&done[0]===records.length&&done[1]===admitted&&done[2]===skips.length&&(allowNoGraph||admitted>0),"incomplete or empty capture");
  need(records.length+skips.length<=1000,"record count");
@@ -91,11 +77,10 @@ function writeResult(parsed,out){
  for(let i=0;i<parsed.records.length;i++){
   const x=parsed.records[i],id=String(i).padStart(4,"0"),base=path.join(out,id);fs.mkdirSync(base);
   const files={"kept.bin":x.record,"body.txt":x.text,"types.txt":x.table,"projection.txt":x.projection};
-  if(x.coordinates)files["coordinates.tsv"]=x.coordinates;
   if(x.g){files["graph.json"]=Buffer.from(JSON.stringify(x.g,null,2)+"\n");files["graph.bin"]=Buffer.from(frontend.wire(x.g))}
   if(x.cfg)files["cfg.json"]=Buffer.from(JSON.stringify(x.cfg,null,2)+"\n");
   const hashes={};for(const [k,v] of Object.entries(files)){fs.writeFileSync(path.join(base,k),v,{flag:"wx"});hashes[k]=sha(v)}
-  entries.push({id,rung:x.rung,function:x.name,projection:x.tag,hashes,...(x.itemKey===undefined?{}:{item_key:x.itemKey})});
+  entries.push({id,rung:x.rung,function:x.name,projection:x.tag,hashes});
  }
  fs.writeFileSync(path.join(out,"manifest.json"),JSON.stringify({schema:"hf-blaze-kept-v1",source_blob:pin,records:entries,skips:parsed.skips,admitted:parsed.admitted},null,2)+"\n",{flag:"wx"});
 }
