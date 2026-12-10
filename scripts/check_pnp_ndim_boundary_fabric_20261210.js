@@ -242,7 +242,7 @@ function liveFold(rows,cols,cap=1000000,options={}){
 // the next channel's update depends on both and on its own old charge.
 // All interfaces are THREE original integer incidence rows.
 function coupled(n,d,target,weight=1){
- const gate=n*d,cols=[],J=Array.from({length:gate},(_,i)=>i);let rows=gate;
+ const gate=n*d,cols=[],labels=[],J=Array.from({length:gate},(_,i)=>i);let rows=gate;
  const links=new Map();
  function link(i,j,type){const key=i+":"+j+":"+type;if(!links.has(key)){links.set(key,rows);rows+=3}return links.get(key)}
  // Stable original ordering: allocate all interface IDs before columns.
@@ -260,9 +260,9 @@ function coupled(n,d,target,weight=1){
   if(i<n-1)mask=send(mask,i,j,"time",v);
   if(j>0){mask=recv(mask,i,j-1,"x",x);mask=recv(mask,i,j-1,"charge",y)}
   if(j<d-1){mask=send(mask,i,j,"x",x);mask=send(mask,i,j,"charge",v)}
-  for(let k=0;k<(j===0&&x===0?weight:1);k++)cols.push(mask)
+  for(let k=0;k<(j===0&&x===0?weight:1);k++){cols.push(mask);labels.push({stage:i,channel:j,incoming:u,input:x,previous:y,outgoing:v,copy:k})}
  }
- return {rows,cols,J}
+ return {rows,cols,J,labels}
 }
 function coupledOracle(n,d,weight=1){
  let D=new Map([[Array(d).fill(0).join(""),1n]]);
@@ -396,5 +396,44 @@ function historyCampaign(){
  const tag=ternary(27,0,27,1),blocked=liveFold(tag.rows,tag.cols,3000000,{history:true,maxStates:4096});ck(blocked.status==="UNKNOWN"&&!blocked.history,"tag order refusal");
  return {checks,paths,tamper,refusals,scales,tagRefusal:{status:blocked.status,reason:blocked.reason,work:blocked.work}}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign};
-if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign()},null,2));
+
+// Optional path-sensitive consumer: actual first-channel source label
+// x=0 is neutral, x=1 positive, x=2 negative in balanced F3. A skipped
+// group is not a zero. A sign is not inferred from arbitrary CNF IDs.
+function signedHistory(rows,cols,H,labels,pay=()=>{}){
+ const A=auditHistory(rows,cols,H,pay),W=1+Math.ceil((rows+cols.length)/32);
+ ck(labels.length===cols.length,"label scope");
+ // Keep entire histogram (number of zeros, parity of negative trits).
+ let hist=[new Map([["0:0",1n]])];
+ for(let i=0;i<A.adj.length;i++){
+  let next=H.layers[i].to.map(()=>new Map());
+  for(let a=0;a<A.adj[i].length;a++)for(const [v,b] of A.adj[i][a]){
+   const l=v<0?null:labels[v],trit=l&&l.channel===0?l.input:null;
+   for(const [key,count] of hist[a]){
+    let [z,p]=key.split(":").map(Number);if(trit===0)z++;if(trit===2)p^=1;
+    let k=z+":"+p,old=next[b].get(k)??0n;pay(W+Math.ceil((old.toString(2).length+count.toString(2).length)/32));next[b].set(k,old+count)
+   }
+  }hist=next
+ }
+ ck(hist[0]&&[...hist[0].values()].reduce((a,b)=>a+b,0n)===A.count,"signed population");
+ return hist[0]
+}
+function signedCampaign(){
+ let checks=0,roundtrips=0,collision=null,rows=[];
+ for(let d of [1,2,3])for(let n of [3,4,6,9]){
+  const O=coupledOracle(n,d,2),p=[...O.keys()].sort()[0].split("").map(Number),a=coupled(n,d,p,2);
+  const z=liveFold(a.rows,a.cols,30000000,{history:true,maxStates:8192});ck(z.status==="WITNESS","coupled archive");
+  const H=z.history,A=auditHistory(a.rows,a.cols,H),hist=signedHistory(a.rows,a.cols,H,a.labels),expected=new Map();
+  for(let q=0;q<3**n;q++){
+   let t=q,u=Array(d).fill(0),w=1n,zeros=0,neg=0;
+   for(let i=0;i<n;i++){let x=t%3;t=Math.floor(t/3);if(x===0){zeros++;w*=2n}if(x===2)neg^=1;let v=[];for(let j=0;j<d;j++)v.push(j?(u[j]+x*v[j-1]+Number(u[j]===x))%3:(u[j]+x)%3);u=v}
+   if(u.join("")!==p.join(""))continue;let key=zeros+":"+neg;expected.set(key,(expected.get(key)??0n)+w)
+  }
+  ck(hist.size===expected.size&&[...hist].every(([k,v])=>expected.get(k)===v),"signed histogram");checks++;
+  for(let i of [0n,A.count/2n,A.count-1n]){let w=reopenHistory(a.rows,a.cols,H,i,()=>{},A);ck(rankHistory(a.rows,a.cols,H,w.witness,()=>{},A)===i,"coupled rank");roundtrips++}
+  if(!collision&&d===2&&n===3){let seen=new Map();for(let i=0n;i<A.count;i++){let w=reopenHistory(a.rows,a.cols,H,i,()=>{},A);let inputs=w.events.filter(e=>e.column!==null&&a.labels[e.column].channel===0).map(e=>a.labels[e.column].input);let z=inputs.filter(x=>x===0).length,sign=inputs.filter(x=>x===2).length%2;let key=z+":"+sign;seen.set(key,{rank:String(i),inputs,sign,zeros:z})}if(seen.size>1)collision=[...seen.values()]}
+  rows.push({d,n,count:z.count,work:z.work,arcs:H.layers.reduce((s,l)=>s+l.arcs.length,0),hist:Object.fromEntries([...hist].map(([k,v])=>[k,String(v)]))})
+ }return {checks,roundtrips,collision,rows}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign()},null,2));
