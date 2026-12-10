@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from check_engineered_gravity_w106_retarded_w97 import Evolution,pack,unpack,free
 from check_engineered_gravity_w106_subsidiary_source import blob,geo,maxabs
-E=np.diag([-1.,1.,1.,1.,1.]);E4=E[:4,:4];D=.125
+E=np.diag([-1.,1.,1.,1.]);E4=E[:4,:4];D=.125
 A=np.array([[.7,.2,-.3,.4,.15],[.2,.5,.1,.25,-.2],[-.3,.1,-.1,.35,.3],[.4,.25,.35,.6,-.4],[.15,-.2,.3,-.4,.8]],complex)
 A[0,3]+=.2j;A[3,0]=A[0,3];A[1,4]+=.1j;A[4,1]=A[1,4]
 M=np.array([.4,-.5,.3,.7j],complex)
