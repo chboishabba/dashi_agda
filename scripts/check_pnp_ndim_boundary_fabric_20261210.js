@@ -433,7 +433,15 @@ function signedCampaign(){
   for(let i of [0n,A.count/2n,A.count-1n]){let w=reopenHistory(a.rows,a.cols,H,i,()=>{},A);ck(rankHistory(a.rows,a.cols,H,w.witness,()=>{},A)===i,"coupled rank");roundtrips++}
   if(!collision&&d===2&&n===3){let seen=new Map();for(let i=0n;i<A.count;i++){let w=reopenHistory(a.rows,a.cols,H,i,()=>{},A);let inputs=w.events.filter(e=>e.column!==null&&a.labels[e.column].channel===0).map(e=>a.labels[e.column].input);let z=inputs.filter(x=>x===0).length,sign=inputs.filter(x=>x===2).length%2;let key=z+":"+sign;seen.set(key,{rank:String(i),inputs,sign,zeros:z})}if(seen.size>1)collision=[...seen.values()]}
   rows.push({d,n,count:z.count,work:z.work,arcs:H.layers.reduce((s,l)=>s+l.arcs.length,0),hist:Object.fromEntries([...hist].map(([k,v])=>[k,String(v)]))})
- }return {checks,roundtrips,collision,rows}
+ }
+ // Literal same-endpoint paths with different sign AND zero count.
+ const a=coupled(2,2,[0,1]),z=liveFold(a.rows,a.cols,1000000,{history:true});
+ ck(z.status==="WITNESS","diamond archive");const H=z.history,A=auditHistory(a.rows,a.cols,H),diamond=[];
+ for(let i=0n;i<A.count;i++){let p=reopenHistory(a.rows,a.cols,H,i,()=>{},A),word=p.events.filter(e=>e.column!==null&&a.labels[e.column].channel===0).map(e=>a.labels[e.column].input);
+  if(word.join("")==="00"||word.join("")==="12")diamond.push({rank:String(i),word,zero:word.filter(x=>x===0).length,negative:word.filter(x=>x===2).length%2,witness:p.witness})
+ }
+ ck(diamond.length===2&&diamond[0].zero!==diamond[1].zero&&diamond[0].negative!==diamond[1].negative,"joint history non-descent");
+ return {checks,roundtrips,collision,diamond,rows}
 }
 module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign};
 if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign()},null,2));
