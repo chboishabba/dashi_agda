@@ -262,3 +262,39 @@ module FiniteFluxSeam where
     (trans (sym (law empty medium full))
       (trans (cong₂ g samePermutedMass samePermutedQuadratic)
         (law full medium empty)))
+
+
+-- Classical temporal finite-volume flux composition / reflux.
+-- Adaptive trajectory/grid contexts: Wang, Feng, Li, Zhu (Cirrus,
+-- 10.1145/3731190); Braun, Bender, Thuerey (PF-FLIP,
+-- 10.1145/3730854); Balty, Duponcheel, Chatelain (VPM,
+-- 10.1016/j.cma.2025.118638). These equalities do not implement their
+-- full solvers. Common integrated mass/flux units are essential.
+module TemporalFluxComposition where
+  open import Data.Rational.Base using (_-_; _*_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  twoSteps : ∀ (m l r l′ r′ : ℚ) →
+    ((m + l - r) + l′ - r′) ≡ m + (l + l′) - (r + r′)
+  twoSteps m l r l′ r′ = solve-∀
+
+  refluxExact : ∀ (m l r l′ r′ : ℚ) →
+    (m + l - r) + (l′ - l) - (r′ - r) ≡ m + l′ - r′
+  refluxExact m l r l′ r′ = solve-∀
+
+  -- Classical affine flow-map composition and signed innovation.
+  -- This is the finite algebraic seam; Cirrus's actual map
+  -- advection, gradients, impulse and pressure are not inferred.
+  affineCompose : ∀ (a b c d x : ℚ) →
+    c * (a * x + b) + d ≡ (c * a) * x + (c * b + d)
+  affineCompose a b c d x = solve-∀
+
+  affineDelta : ∀ (a b x da db dx : ℚ) →
+    (a + da) * (x + dx) + (b + db) - (a * x + b) ≡
+    (a + da) * dx + da * x + db
+  affineDelta a b x da db dx = solve-∀
+
+  -- Common-denominator conservative two-child deposition. Induct
+  -- across a partition with the same local distributive step.
+  splitWeight : ∀ (m w v : ℚ) → m * w + m * v ≡ m * (w + v)
+  splitWeight m w v = solve-∀
