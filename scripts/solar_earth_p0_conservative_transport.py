@@ -78,7 +78,7 @@ def donor_directional(F,dF,a,b,da,db):
     return max(dF,0.)*a+min(dF,0.)*b
 
 
-def remap_directional(N,P,m,G,F,dN,dP,dF):
+def remap_directional(N,P,m,G,F,dN,dP,dF,U=None,dU=None):
     """Actual no-reaction positive-inventory momentum remap derivative.
     Strict donor slack required; no derivative through depletion boundary.
     Includes stable mixing heat via derivative of advected kinetic energy
@@ -98,6 +98,13 @@ def remap_directional(N,P,m,G,F,dN,dP,dF):
     N1=N+G.T@F;dN1=dN+G.T@dF
     P1=P.copy();dP1=dP.copy();K1=K.copy()
     dK1=k0*dN+N*dk
+    if (U is None)!=(dU is None):raise ValueError("both thermal pool and tangent required")
+    if U is not None:
+        U=np.asarray(U,float);dU=np.asarray(dU,float)
+        if U.shape!=(nv,) or dU.shape!=U.shape or not np.isfinite(U).all() or not np.isfinite(dU).all():
+            raise ValueError("thermal tangent support")
+        U1=U.copy();dU1=dU.copy()
+        pay=U/N.sum(axis=1);dpay=(dU-pay*dN.sum(axis=1))/N.sum(axis=1)
     outgoing=np.zeros_like(N)
     for e,g in enumerate(G):
         a,b=int(np.argmin(g)),int(np.argmax(g))
@@ -109,12 +116,18 @@ def remap_directional(N,P,m,G,F,dN,dP,dF):
             dkk=donor_directional(f,dF[e,j],k0[a,j],k0[b,j],dk[a,j],dk[b,j])
             P1[a,j]-=pp;P1[b,j]+=pp;dP1[a,j]-=dpp;dP1[b,j]+=dpp
             K1[a,j]-=kk;K1[b,j]+=kk;dK1[a,j]-=dkk;dK1[b,j]+=dkk
+            if U is not None:
+                th=f*pay[donor];dth=donor_directional(f,dF[e,j],pay[a],pay[b],dpay[a],dpay[b])
+                U1[a]-=th;U1[b]+=th;dU1[a]-=dth;dU1[b]+=dth
     if np.any(outgoing>=N) or np.any(N1<=0):raise ValueError("strict donor slack required")
     v1=P1/(N1[:,:,None]*m[None,:,None])
     dkin=np.sum(v1*dP1,axis=2)-.5*m[None,:]*np.sum(v1*v1,axis=2)*dN1
+    mix=(K1-kinetic(N1,P1,m)).sum(axis=1)
+    dmix=(dK1-dkin).sum(axis=1)
     return dict(N=N1,P=P1,dN=dN1,dP=dP1,
                 velocity=v1,dvelocity=(dP1-v1*m[None,:,None]*dN1[:,:,None])/(N1[:,:,None]*m[None,:,None]),
-                dmixing_heat=(dK1-dkin).sum(axis=1),
+                mixing_heat=mix,dmixing_heat=dmix,
+                **({"U":U1+mix,"dU":dU1+dmix} if U is not None else {}),
                 zero_flux_count=int(np.count_nonzero(F==0)),
                 physical_admission=False)
 
