@@ -2632,3 +2632,67 @@ Original Agda donor and new Lean candidates not kernel executed.
 Formal universal lattice/metric theorem and original byte/chart
 refinement remain, actual locked native run and durable recovery
 remain, independent geometric RH remains open. No CI/merge/speedup.
+
+
+### 10 December — source identity and anchored restart vertical cut
+
+A count floor and a proof-byte anchor are not interchangeable.
+The actual original DPJ1 journal for (6,11], q=2,a=1, has valid
+decisions 7 prime, 9 composite, 11 prime. Substitution of divisor
+3 for strong rejection by 2 on candidate 9 leaves the decision
+mask and arithmetic count unchanged. Both original wire histories
+are independently valid, but the 190-byte anchor distinguishes
+them. The 90-byte single-candidate variant is modeled literally
+in GRHWireTraceExact. The full original proof is not recoverable
+from histogram, E8, or a decision count.
+
+Existing formal owner [GRHWireTraceExact](../support/reference/GRHWireTraceExact.lean)
+5790df0f and 64197602 adds eight proof candidates: takeExact/u32/
+frameParser extension, actual journalTail append with remaining
+fuel and address, outer original header weld, additive wireBin,
+literal decoder example and bit non-descent. Existing audit
+03b6f992/63e82bb3 now expects 85 wire declarations; 60 analytic
+unchanged. These prove intended parser-level statements, not
+the external Rust parser refinement or filesystem crash theorem;
+all Lean bodies unelaborated.
+
+SLR #91 at 36f86a44: original [native journal store and README](https://github.com/chboishabba/slr/tree/36f86a44651eed9bd1780d961a0db656a330e9cb/tools/ep-interval-native).
+42ef0611/0a9819ce adds AnchoredJournal with exact independent
+anchor, scope/floor replay, same-image stale check, regular file
+cap and complete unrestricted histogram. 0d88f7f6/0a00f57b adds
+native publication and unrestricted restart regression. 9e3cc700/
+40df2056 batches original frames into one verified atomic
+publication, with invalid-suffix and sequential equality tests.
+No new wire, cached arithmetic authority, external dependencies
+or V3 ABI changes. Atomic local publication: same-directory
+create-new pending file, write, sync file, rename, sync directory.
+Pre-existing pending file refuses; post-rename sync error
+PublicationUncertain requires independent reattachment. Trusted
+local directory, external writer serialization and independently
+retained anchor are explicit preconditions. No power-loss or
+hostile-directory guarantee. DPR1 compact export never replaces
+anchored DPJ1. Caller owns anchor advancement/durability.
+
+Independent executed Python/SymPy reference cfe34e69, blob
+6aa9e8aa6ce0e8f08f6e0135ac0b291022116280, timeout90:
+1164 anchor/truncation checks, exact same-count substitution,
+six actual child-process stops on real temporary filesystem,
+frame boundaries 40/140/190/290 bytes. Before rename old
+image visible, after rename new image visible. This is actual
+process interruption, NOT storage power loss or Rust execution.
+Native tests cover batch equality, stale handles, invalid
+suffix, final-frame tears, pending refusal and separate compact
+export. Unrestricted (1,5] restart recomputes exact histogram,
+then optional V3 fresh chart/all modes/48 joint pairs and all
+six signed E8 actors for Q63/Q91. Source-written only.
+
+Cost: full verified image replay and O(image bytes) I/O once
+per batch; repeated singleton writes may be quadratic in
+cumulative bytes. No persisted paid graph cells or measured
+speedup. Next P0-E/F work: actual locked native/V3 run; prove
+general parser/field/chart refinement; externally durable anchor
+advancement and explicit pending recovery protocol; segmented
+or append-safe publication with measured replay/byte costs and
+power-loss qualification where feasible. Preserve original
+independent analytic curvature frontier and local pinned
+EP1/EP3 import/axiom gate. No CI or merge.
