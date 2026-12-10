@@ -1,0 +1,19 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+component "Archived cloud current\n(previous LES carrier)" as Cloud
+component "Compatible Maxwell\nfixed-Hodge midpoint" as Maxwell
+component "Local charged-species\ntransport and reactions" as Plasma
+component "Signed thermal and\nchemical ledger" as Energy
+component "Source-owned sparse\nGreen support block" as Green
+database "Hyperfabric trace\npath, trace, residual, zero, sign" as Trace
+Cloud --> Maxwell : original source impulse
+Green --> Maxwell : local correction
+Maxwell --> Plasma : displacement / field
+Plasma --> Maxwell : current and revised Hodge
+Plasma --> Energy : drift heat, revision, chemistry
+Maxwell --> Trace : field and source
+Plasma --> Trace : ordered admitted events
+Energy --> Trace : energy exchanges
+@enduml
