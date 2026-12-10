@@ -759,3 +759,14 @@ SameOrd and multiplicities. Complete signed incremental log removed
 mathematically, not independent strict unperturbed FarExact/E3.
 Source and exact local controls retained, kernel pending. Public
 arithmetic endpoint status unchanged; no SLR modifications.
+
+
+### 10 December — original RH post-sixth and signed outer Abel cut
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md):
+original tenth-order mixed Taylor scalar mathematically paid at
+the existing exact constant, best-local source compiler extended,
+unanchored actual outer Abel interface retains all signed lower
+endpoint jets. Actual unconditional donor and strict FarExact/fullMu
+margin remain open, no kernel execution or public-arithmetic endpoint
+promotion. DASHI only; no SLR work.
