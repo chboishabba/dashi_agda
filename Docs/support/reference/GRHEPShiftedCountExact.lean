@@ -126,6 +126,84 @@ theorem actual_closed_count_le
   exact finite_window_count_le χ hq hp hGRH hT hd hw
     (closedCarrier χ hq hp T) (fun r hr => (mem_closedCarrier χ hq hp).mp hr) hF hcap
 
+
+
+-- Each off-line atom consists of two positive half-width kernels.
+-- Use the exact original arctangent primitive for BOTH widths; no
+-- pointwise GRH approximation and no infinite integral interchange.
+theorem stripKernel_width_split (w a y : ℝ) :
+    stripKernel w a y=(widthKernel (w-a) y+widthKernel (w+a) y)/2 := by
+  unfold stripKernel widthKernel
+  ring
+
+theorem strip_window_kernel_lower {T d w a y : ℝ}
+    (hT : 0≤T) (hd : 0<d) (hw : 1/2<w) (ha : |a|≤1/2)
+    (hy : |y|≤T) :
+    4*Real.arctan (d/(w+1/2)) ≤
+      ∫ t in Icc (-(T+d)) (T+d), stripKernel w a (y-t) := by
+  have hh := abs_le.mp ha
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have hW : 0<w+1/2 := by linarith
+  let J := Icc (-(T+d)) (T+d)
+  have hi₁ : IntegrableOn (fun t => widthKernel (w-a) (y-t)) J :=
+    (shifted_continuous hm y).continuousOn.integrableOn_compact isCompact_Icc
+  have hi₂ : IntegrableOn (fun t => widthKernel (w+a) (y-t)) J :=
+    (shifted_continuous hp y).continuousOn.integrableOn_compact isCompact_Icc
+  have h₁ := window_kernel_lower hT hd hm hy
+  have h₂ := window_kernel_lower hT hd hp hy
+  have h₃ := Real.strictMono_arctan.monotone
+    (div_le_div_of_nonneg_left hd.le hm (show w-a≤w+1/2 by linarith))
+  have h₄ := Real.strictMono_arctan.monotone
+    (div_le_div_of_nonneg_left hd.le hp (show w+a≤w+1/2 by linarith))
+  simp only [stripKernel_width_split,div_eq_mul_inv]
+  rw [integral_mul_const,integral_add hi₁ hi₂]
+  linarith
+
+theorem actual_strip_closed_count_le
+    {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
+    {F : ℝ→ℝ} (hF : IntegrableOn F (Icc (-(T+d)) (T+d)))
+    (hcap : ∀ t∈Icc (-(T+d)) (T+d), actualStripMass χ hq hp w t≤F t) :
+    (4*Real.arctan (d/(w+1/2)))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+      ∫ t in Icc (-(T+d)) (T+d), F t := by
+  classical
+  let S := closedCarrier χ hq hp T
+  let J := Icc (-(T+d)) (T+d)
+  have ha (r : Carrier χ hq hp) : |(r:ℂ).re-1/2|≤1/2 :=
+    abs_le.mpr ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+  have hi : ∀ r∈S, IntegrableOn (fun t => actualStripTerm χ hq hp w t r) J := by
+    intro r hr
+    have h := abs_le.mp (ha r)
+    have hm : 0<w-((r:ℂ).re-1/2) := by linarith
+    have hp' : 0<w+((r:ℂ).re-1/2) := by linarith
+    unfold actualStripTerm
+    simp only [stripKernel_width_split]
+    exact (continuous_const.mul (((shifted_continuous hm (r:ℂ).im).add
+      (shifted_continuous hp' (r:ℂ).im)).div_const 2)).continuousOn.integrableOn_compact isCompact_Icc
+  have hsum : IntegrableOn (fun t => ∑ r∈S,actualStripTerm χ hq hp w t r) J :=
+    integrable_finset_sum S hi
+  rw [← closedCarrier_count χ hq hp T]
+  change (4*Real.arctan (d/(w+1/2)))*(∑ r∈S,(zeroMultL χ r:ℝ))≤_
+  calc
+    _ = ∑ r∈S,(zeroMultL χ r:ℝ)*(4*Real.arctan (d/(w+1/2))) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intros
+      ring
+    _ ≤ ∑ r∈S, ∫ t in J, actualStripTerm χ hq hp w t r := by
+      apply Finset.sum_le_sum
+      intro r hr
+      unfold actualStripTerm
+      rw [integral_const_mul]
+      exact mul_le_mul_of_nonneg_left
+        (strip_window_kernel_lower hT hd hw (ha r)
+          ((mem_closedCarrier χ hq hp).mp hr)) (Nat.cast_nonneg _)
+    _ = ∫ t in J, ∑ r∈S,actualStripTerm χ hq hp w t r :=
+      (integral_finset_sum S hi).symm
+    _ ≤ _ := setIntegral_mono_on hsum hF measurableSet_Icc (fun t ht =>
+      ((actualStripTerm_summable χ hq hp w t).sum_le_tsum S
+        (fun r _ => actualStripTerm_nonneg χ hq hp hw t r)).trans (hcap t ht))
+
 -- The scalar count loss is O(T^(-1/3) log(qT)) after dividing by T.
 -- This rational inequality is independent of the analytic cap.
 theorem normalized_count_budget {R x p : ℝ} (hR : 0≤R)
@@ -272,6 +350,54 @@ theorem actual_count_shifted_upper
   linarith
 
 
+-- Same integrated explicit cap with the enlarged half-width only.
+-- This zero count is independent of GRH, not the EP prime estimate.
+theorem actual_strip_count_upper
+    {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
+    (hCH : w+1.5≤T+d) :
+    closedCount (LZeros (LSeam_of hq hp)) T ≤
+      ((T+d)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
+        Real.log (T+d)-1+2/(w-1/2)+2/(w+1/2))+
+        Real.pi*(w+1.5)/2)/(2*Real.arctan (d/(w+1/2))) := by
+  let H := T+d
+  let C := w+1.5
+  let K := Real.log (q:ℝ)-Real.log (2*Real.pi)+2/(w-1/2)+2/(w+1/2)
+  let F := fun t : ℝ => K+(1/2)*Real.log (C^2+t^2)
+  have hH : 0<H := by dsimp [H]; linarith
+  have hC : 0<C := by dsimp [C]; linarith
+  have hcont : Continuous (fun t : ℝ => (1/2)*Real.log (C^2+t^2)) := by
+    apply continuous_const.mul
+    exact (continuous_const.add (continuous_id.pow 2)).log
+      (fun t => ne_of_gt (by positivity))
+  have hF : IntegrableOn F (Icc (-H) H) :=
+    (continuous_const.add hcont).continuousOn.integrableOn_compact isCompact_Icc
+  have hcap : ∀ t∈Icc (-H) H, actualStripMass χ hq hp w t≤F t := by
+    intro t ht
+    have hc := actualStripMass_cap χ hq hp hw t
+    dsimp [F,K,C]
+    linarith
+  have hcount := actual_strip_closed_count_le χ hq hp hT hd hw hF hcap
+  have hlog := shifted_log_integral_upper hC hCH
+  have hsum : (∫ t in Icc (-H) H, F t) =
+      2*H*K+∫ t in Icc (-H) H,(1/2)*Real.log (C^2+t^2) := by
+    unfold F
+    rw [integral_Icc_eq_integral_Ioc,
+      ← intervalIntegral.integral_of_le (by linarith : -H≤H),
+      intervalIntegral.integral_add intervalIntegrable_const (hcont.intervalIntegrable _ _),
+      intervalIntegral.integral_const,smul_eq_mul,
+      intervalIntegral.integral_of_le (by linarith : -H≤H),
+      ← integral_Icc_eq_integral_Ioc]
+    ring
+  change (4*Real.arctan (d/(w+1/2)))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+    ∫ t in Icc (-H) H,F t at hcount
+  rw [hsum] at hcount
+  have hatan : 0<Real.arctan (d/(w+1/2)) :=
+    Real.arctan_pos.mpr (div_pos hd (by linarith))
+  apply (le_div_iff₀ (by positivity : 0<2*Real.arctan (d/(w+1/2)))).2
+  dsimp [H,C,K] at hcount hlog
+  linarith
+
+
 -- The cubic address retains the exact same T, not a sampled height.
 -- x=T^(-1/3) and T*x^3=1 is its exact geometric relation.
 theorem actual_normalized_shifted_count
@@ -411,5 +537,10 @@ theorem actual_normalized_shifted_count_rpow
         (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
   obtain ⟨hx,hxe,hTx⟩ := shifted_height_cubic_address hT
   exact actual_normalized_shifted_count χ hq hp hGRH hT hx hxe hTx
+
+#print axioms stripKernel_width_split
+#print axioms strip_window_kernel_lower
+#print axioms actual_strip_closed_count_le
+#print axioms actual_strip_count_upper
 
 end Dashi.GRHEPShiftedCountExact
