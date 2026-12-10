@@ -171,6 +171,8 @@ def paired_history(common, arms, incident, dt, retain_history=False):
             outgoing_energy+=float(h*(z["outgoing"]@z["outgoing"]))
             t=z["entropy_data"];prod+=t["entropy_production"]
             max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
+            if retain_history:
+                xm=(x+z["state"])/2
             x,N,P,U,o=[z[k] for k in ("state","N","P","U","other")];E=t["entropy"]
             elapsed+=h
             if retain_history:
@@ -179,6 +181,15 @@ def paired_history(common, arms, incident, dt, retain_history=False):
                     natural_J=float(z["natural_J"]),receiver_J=float(z["receiver_J"]),
                     loss_J=float(z["loss"]),material_work_J=float(z["signed_material_work_J"]),
                     external_heat_J=float(z["external_heat_J"]))
+                port=Pwave.T@xm; receiver_trace=V.T@xm
+                path_voltage=np.asarray(L.T@xm);edge_charge=z["transfer"]@q
+                edge_work=path_voltage*edge_charge
+                frame.update(source_trace=port.tolist(),receiver_trace=receiver_trace.tolist(),
+                    edge_voltage_midpoint=path_voltage.tolist(),edge_charge=edge_charge.tolist(),
+                    edge_work=edge_work.tolist(),transfer=z["transfer"].tolist(),
+                    field_to_material_J=float(z["work"]),
+                    path_work_error_J=float(edge_work.sum()-z["work"]),
+                    material_work_by_species_J=w.tolist())
                 history.append(frame)
             max_inventory_excursion=max(max_inventory_excursion,float(np.linalg.norm(N-N0)))
             max_momentum_excursion=max(max_momentum_excursion,float(np.linalg.norm(P-P0)))
@@ -268,12 +279,29 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
         residuals.append(dict(time_s=frames[0]["time_s"],**{
             k:(np.asarray(frames[3][k])-np.asarray(frames[1][k])
                -np.asarray(frames[2][k])+np.asarray(frames[0][k])).tolist() for k in names}))
+    # Factor differences at the same incident and receiver chart before reduction.
+    # The C/A contrast has zero incident but retains the connected source port.
+    def difference(p,q,h):
+        a,b=np.asarray(p["source_trace"]),np.asarray(q["source_trace"])
+        u,v=np.asarray(p["receiver_trace"]),np.asarray(q["receiver_trace"])
+        if p["incident"]!=q["incident"]:raise ValueError("unequal incident frame")
+        i=np.asarray(p["incident"])
+        return np.array([h*((a-b)@(2*i-a-b)),float(arm["eta"])*h*((u-v)@(u+v))])
+    db=np.array([difference(d,b,h) for d,b,h in zip(D["history"][1:],B["history"][1:],dt)])
+    ca=np.array([difference(c,a,h) for c,a,h in zip(C["history"][1:],A["history"][1:],dt)])
+    for j,frames in enumerate(zip(*(x["history"] for x in (A,B,C,D)))):
+        if j:
+            for k in ("edge_voltage_midpoint","edge_charge","edge_work","transfer"):
+                residuals[j][k]=(np.asarray(frames[3][k])-np.asarray(frames[1][k])-np.asarray(frames[2][k])+np.asarray(frames[0][k])).tolist()
     keys=("natural_J","receiver_J","useful_J","loss","signed_material_work_J",
           "external_heat_J","storage_change_J")
     return dict(scope="MATCHED_NONLINEAR_REFERENCE_HISTORY_NOT_PHYSICAL_ADMISSION",
         source_frame_receipt=common["source_frame_receipt"],state_frame_receipt=common["state_frame_receipt"],
         pump_off_step=pump_off_step,arms=arms,interaction_history=residuals,
         interaction_work={k:D[k]-B[k]-C[k]+A[k] for k in keys},
+        factored_contrasts=dict(natural_increment_J=float(db[:,0].sum()),
+            useful_increment_J=float(db[:,1].sum()),natural_interaction_J=float((db-ca)[:,0].sum()),
+            useful_interaction_J=float((db-ca)[:,1].sum())),
         natural_increment_J=D["natural_J"]-B["natural_J"],
         useful_increment_J=D["useful_J"]-B["useful_J"],
         net_increment_interval_J=cd["incremental_J"],
@@ -282,7 +310,7 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
 
 
 
-def export_reference_pumping(path):
+def export_reference_pumping(path, force_sign=1):
     """Existing radial subcomplex reference; not full planet or RF pump."""
     import json
     from pathlib import Path
@@ -304,17 +332,21 @@ def export_reference_pumping(path):
         state_frame_receipt="check_path_current.fixture(1):graph")
     dt=np.full(8,1e-5);force=np.zeros((len(dt),*P.shape))
     # Manufactured regression pulse only, not physical actuator parameters.
-    force[:4,0,0,0]=1e-10
+    if force_sign not in (-1,1):raise ValueError("reference orientation")
+    force[:4,0,0,0]=force_sign*1e-10
     costs={k:[0.,0.] for k in ("pump","maintenance","heat_handling","other")}
     arm=dict(receiver_factor=csr_matrix(v*.5),eta=.8,heat_schedule=np.zeros((len(dt),nv,3)),
         material_force_schedule=force,cost_J=costs)
     out=matched_pumping_history(common,arm,np.full((len(dt),1),.01),dt,2,costs)
+    out["force_sign"]=force_sign
     out["geometry"]=dict(vertices=[dict(radial_fraction=float(t),direction=np.asarray(x).tolist())
         for t,x in vertices],edges=[list(e) for e in edges],altitude_mid_m=float(rows[0][0]),
         radial_width_m=float(rows[0][1]),trace="L.T @ field",spatial_scope="RADIAL_SUBCOMPLEX_REFERENCE")
     for h in [a["history"] for a in out["arms"].values()]+[out["interaction_history"]]:
         for frame in h:
             frame["edge_voltage"]=(L.T@np.asarray(frame["field"])).tolist()
+    if any(np.any(np.asarray(f["field"])) or np.any(np.asarray(f["momentum"])) for f in out["arms"]["neither"]["history"]):
+        raise ValueError("zero-source uniform null failed")
     for a in out["arms"].values():
         if abs(a["energy_balance_J"])>1e-10 or abs(a["entropy_balance"])>1e-9 or abs(a["leakage_identity_error_J"])>1e-10:
             raise ValueError("reference ledger acceptance")
@@ -385,7 +417,8 @@ if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument("--export-reference")
+    p.add_argument("--force-sign",type=int,choices=(-1,1),default=1)
     a=p.parse_args()
     if a.export_reference:
-        export_reference_pumping(a.export_reference)
+        export_reference_pumping(a.export_reference,a.force_sign)
     else:selftest()
