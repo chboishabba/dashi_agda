@@ -472,6 +472,31 @@ def moving_directional_probe(common, arm, incident, dt, force_direction,
             useful_tangent_J=float(sum(t["useful_right_J"]+t["useful_left_J"] for t in rhs)/2),
             work_tangent=summary,zero_flux_edges=zero_flux,branch_crossings=flow_changes,
             perturbed_restoration=(c["restoration_residuals"],d["restoration_residuals"])))
+    # The finest central slope is only a numerical tangent candidate.
+    # The remainder is evaluated in the original EM energy metric, BEFORE
+    # observing receiver power. Use identical baseline and state frame.
+    S=csr_matrix(common["base"][0])
+    if (S-S.T).nnz and np.max(np.abs((S-S.T).data))>1e-12:
+        raise ValueError("non-symmetric storage metric")
+    slope=np.asarray(records[-1]["endpoint_tangent"]["field"])
+    xref=np.asarray(reference["history"][-1]["field"])
+    metric=lambda x:float(np.sqrt(max(0.,x@(S@x))))
+    for record in records:
+        eps=record["amplitude"]
+        # recover signed end fields from the stored right and left tangents
+        last=record["steps"][-1]
+        right=np.asarray(last["right"]["field"])
+        left=np.asarray(last["left"]["field"])
+        xp=xref+eps*right;xm=xref-eps*left
+        even=(xp+xm)/2-xref
+        odd=(xp-xm)/2
+        record["nonlinear_field"]=dict(
+            even_metric=metric(even),
+            even_over_amplitude_squared=metric(even)/(eps*eps),
+            odd_minus_tangent_metric=metric(odd-eps*slope),
+            plus_remainder_metric=metric(xp-xref-eps*slope),
+            minus_remainder_metric=metric(xm-xref+eps*slope),
+            tangent_metric=metric(slope))
     def discrepancy(key, i, j):
         return float(np.linalg.norm(
             np.asarray(records[i]["endpoint_tangent"][key])-
