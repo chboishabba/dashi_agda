@@ -1298,3 +1298,32 @@ module SourcePoint153 (Var Valuation : Set) where
   noValuationOnlyReopen decode p left right =
     skipDistinct p (trans (sym left) (trans
       (cong decode (sym (skipValuation p))) right))
+
+
+------------------------------------------------------------------------
+-- §154: observer demand selects a suffix, not all history observations.
+-- The original path and its suffix remain separately typed.
+------------------------------------------------------------------------
+module EndpointDemand154 (P S : Set) (Compatible : P → S → Set) where
+  Section : Set
+  Section = Σ P (λ p → Σ S (Compatible p))
+
+  Demand : P → Set
+  Demand p = Σ S (Compatible p)
+
+  pull : (p : P) → Demand p → Section
+  pull p (s , witness) = p , (s , witness)
+
+  push : (z : Section) → Demand (proj₁ z)
+  push (p , (s , witness)) = s , witness
+
+  pushPull : ∀ p (d : Demand p) → push (pull p d) ≡ d
+  pushPull p (s , witness) = refl
+
+  pullPush : ∀ z → pull (proj₁ z) (push z) ≡ z
+  pullPush (p , (s , witness)) = refl
+
+  -- A witness-only demand can be satisfied by one section; this gives
+  -- no authority to report a population count or erase other paths.
+  demandWitness : (p : P) → Demand p → Section
+  demandWitness = pull
