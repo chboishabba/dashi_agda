@@ -4,8 +4,8 @@
 // Reuse §155 finite table, original occurrence ABI and §156 slot wire.
 const M=require("./check_pnp_fixed_owner_tape_20261210.js"),S=require("./check_pnp_interval_owner_tape_20261210.js");
 const ck=(x,m)=>{if(!x)throw Error(m)},bit=i=>1n<<BigInt(i);
-function compile(){
- const P=M.compile(true,true),symbols=P.symbols.concat(["O","P","0","1","Q","QX","QD","U","V","J","Z","X0","X1","X2"]);
+function compile(local=true){
+ const P=M.compile(local,local),symbols=P.symbols.concat(["O","P","0","1","Q","QX","QD","U","V","J","Z","X0","X1","X2"]);
  const terminal=new Set(["DONE","EMPTY","FAULT"]);
  const old=new Set(P.states),as=new Set(["A0","A1","A2"]);
  function delta(q,s){
