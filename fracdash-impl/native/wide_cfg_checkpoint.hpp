@@ -48,6 +48,8 @@ class Session{
         require(next==T::step(input_.program,observed_),"wide source correspondence");
         if(auto expected=L::arithmeticSourceClock(layout_,observed_))
             require(m.clock==*expected,"wide independent arithmetic clock");
+        if(auto expected=L::continuationSourceClock(layout_,observed_,sites_,epochs_))
+            require(m.clock==*expected,"wide independent continuation clock");
         auto nextSites=L::siteStep(layout_,sites_,observed_,next);
         require(L::sourceMatches(layout_,m.endpoint,next,nextSites),"wide full source valuation correspondence");
         auto nextEpoch=epochs_;
@@ -116,6 +118,8 @@ public:
             require(next==T::step(input_.program,t),"source prefix mismatch");
             if(auto expected=L::arithmeticSourceClock(layout_,t))
                 require(m.clock==*expected,"source prefix arithmetic clock");
+            if(auto expected=L::continuationSourceClock(layout_,t,sites,e))
+                require(m.clock==*expected,"source prefix continuation clock");
             sites=L::siteStep(layout_,std::move(sites),t,next);
             require(L::sourceMatches(layout_,m.endpoint,next,sites),"source prefix full valuation");
             if(layout_.epochs){

@@ -625,6 +625,76 @@ inline std::optional<Nat> packSourceFrames(const Layout& l,const T::State& sourc
     }
     return rank;
 }
+// Independent continuation clock, computed from original source words,
+// original site history and issuance history, never from graph segments.
+// Arithmetic on ranks is arbitrary precision. This is an oracle, not
+// an alternate execution engine or a physical running-time estimate.
+inline std::optional<Nat> continuationSourceClock(const Layout& l,const T::State& t,
+        const SiteHistory& sites,const EpochHistory& e){
+    const auto& row=l.source.at(t.pc);const auto op=row.op;
+    if(op!=T::Op::call&&op!=T::Op::callLocal&&op!=T::Op::ret&&op!=T::Op::halt)return std::nullopt;
+    auto packed=packSourceFrames(l,t,sites);need(bool(packed),"clock frame chart");
+    if(l.epochs)need(epochInvariant(e)&&e.suspended.size()==t.stack.size(),"clock epoch chart");
+    if(op==T::Op::halt)return Nat(t.stack.empty()?0:2);
+    if(op==T::Op::ret&&t.stack.empty())return Nat(2);
+    Nat rank=*packed,cost=2;
+    auto val=[](const T::Word& w)->Nat{return wide::value(w.digits());};
+    auto scale=[&](Nat& x,unsigned radix){cost+=2*(x+x*radix)+4;x*=radix;};
+    auto push=[&](Nat& x,unsigned radix,const Nat& d){scale(x,radix);cost+=2*d+2;x+=d;};
+    auto pop=[&](Nat& x,unsigned radix)->Nat{
+        Nat q=x/radix,d=x%radix;cost+=2*(2*q+d)+6;x=q;return d;
+    };
+    auto phi=[&](const std::vector<T::Word>& snapshot,const T::Edge& edge){
+        cost+=4; // auxiliary admission and final edge pair
+        for(const auto& p:edge.phi)cost+=6*val(snapshot.at(p.src))+2*val(snapshot.at(p.dst))+8;
+    };
+    if(op==T::Op::call||op==T::Op::callLocal){
+        const Nat argument=val(t.regs.at(row.a));cost+=4*argument+4;
+        if(l.epochs){
+            Nat generation=e.current,grank=packEpochs(e.suspended);
+            scale(grank,3);cost+=2;
+            while(generation!=0){
+                cost+=2;const Nat bit=pop(generation,2);
+                scale(grank,3);cost+=2;++grank;
+                cost+=2*bit+2;grank+=bit;cost+=2;
+            }
+            cost+=2+4*e.next+4+2;
+        }
+        if(op==T::Op::callLocal)
+            for(std::size_t j=0;j<row.b;++j)push(rank,l.wordRadix,val(t.memory.at(j)));
+        for(const auto& w:t.regs)push(rank,l.wordRadix,val(w));
+        if(l.siteRadix>1)scale(rank,l.siteRadix);
+        cost+=2+2*argument+2+2;
+        auto snapshot=t.regs;for(auto& w:snapshot)w=T::Word(0);
+        snapshot.at(0)=t.regs.at(row.a);phi(snapshot,row.yes);
+        return cost;
+    }
+    const Nat result=val(t.regs.at(row.a));cost+=2*result+2;
+    if(l.epochs){
+        Nat grank=packEpochs(e.suspended),acc=0;
+        cost+=2*e.current+2+2;
+        for(;;){
+            const Nat trit=pop(grank,3);cost+=2;
+            if(trit==0)break;
+            scale(acc,2);cost+=2;acc+=trit-1;
+        }
+        need(acc==e.suspended.back(),"clock generation inverse");
+    }
+    for(std::size_t j=0;j<t.regs.size();++j)cost+=2*(j==row.a?Nat(0):val(t.regs[j]))+2;
+    cost+=2;
+    const auto site=sites.back();
+    if(l.siteRadix>1)need(pop(rank,l.siteRadix)==site,"clock site inverse");
+    const auto& frame=t.stack.back();
+    for(std::size_t j=frame.saved.size();j-->0;)need(pop(rank,l.wordRadix)==val(frame.saved[j]),"clock register inverse");
+    cost+=2; // selected site guard
+    for(std::size_t j=frame.savedMemory.size();j-->0;){
+        cost+=2*val(t.memory.at(j))+2;
+        need(pop(rank,l.wordRadix)==val(frame.savedMemory[j]),"clock owned inverse");
+    }
+    cost+=2*val(frame.saved.at(frame.dst))+2+2*result+2+2;
+    auto snapshot=frame.saved;snapshot.at(frame.dst)=t.regs.at(row.a);
+    phi(snapshot,frame.resume);return cost;
+}
 // Exact complete valuation relation at an independently interpreted
 // source boundary. The occurrence/status is not recovered from the
 // valuation alone. Last effect/wrap lanes are projections of the
