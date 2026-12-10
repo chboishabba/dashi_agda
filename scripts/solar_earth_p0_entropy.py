@@ -139,6 +139,93 @@ def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None,retain_force=
     raise ValueError('nonlinear entropy midpoint did not converge')
 
 
+def midpoint_directional(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+                         external_force,dM,dA,dx0,dW,dN,dE,dexternal_force):
+    """Implicit directional tangent of the SAME nonlinear entropy midpoint.
+
+    The local material pencil and its derivative come from the original
+    Maxwell/multifluid owner; W and dW use the original oriented edges.
+    Includes d(E/N), density/entropy transport, AVF+secant pressure and
+    cross-coupled midpoint response. This is a single-step pre-remap
+    derivative; donor remapping, irreversible heat and external heat follow
+    in the existing material transport owners. Require positive inventory,
+    fixed face incidence, and convergence of BOTH implicit solves.
+    """
+    M,A,dM,dA=map(csr_matrix,(M,A,dM,dA))
+    W,dW=map(csr_matrix,(W,dW))
+    G=np.asarray(G,float)
+    x0,dx0=map(lambda z:np.asarray(z,float),(x0,dx0))
+    N,E,dN,dE=map(lambda z:np.asarray(z,float),(N,E,dN,dE))
+    external_force,dexternal_force=map(lambda z:np.asarray(z,float),
+                                      (external_force,dexternal_force))
+    nv,k=N.shape; ne=len(G);nv3=nv*k*3
+    if (dx0.shape!=x0.shape or external_force.shape!=x0.shape or
+        dexternal_force.shape!=x0.shape or dN.shape!=N.shape or
+        dE.shape!=E.shape or W.shape!=(ne*k,nv3) or
+        dW.shape!=W.shape or G.shape!=(ne,nv) or
+        M.shape!=(len(x0),len(x0)) or A.shape!=M.shape or
+        dM.shape!=M.shape or dA.shape!=M.shape or
+        n+nv3!=len(x0)):
+        raise ValueError("implicit entropy tangent support")
+    y,E1,primal=midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+                         external_force=external_force,retain_force=True)
+    s=E/N
+    ds=(dE-s*dN)/N
+    tails=np.argmin(G,axis=1);heads=np.argmax(G,axis=1)
+    sedge=(s[tails]+s[heads])/2
+    dsedge=(ds[tails]+ds[heads])/2
+    incidence=kron(csr_matrix(G.T),csr_matrix(np.eye(k)),format="csr")
+    Z=incidence@W
+    dZ=incidence@dW
+    Zs=incidence@diags(sedge.ravel())@W
+    dZs=incidence@(diags(dsedge.ravel())@W+diags(sedge.ravel())@dW)
+    vmid=(x0[n:]+y[n:])/2
+    dn=dt*(Z@vmid).reshape(nv,k)
+    de=dt*(Zs@vmid).reshape(nv,k)
+    mu,t,_=gradient(N,E,V,c,theta,ref,dn,de)
+    face=G@mu+sedge*(G@t)
+    scale=diags(1/np.sqrt(M.diagonal()))
+    Q=M-dt*A/2
+    B=M+dt*A/2
+    fac=splu((scale@Q@scale).tocsc())
+    common=B@dx0+dt*dexternal_force+dM@(x0-y)+(dt/2)*dA@(x0+y)
+
+    def pressure_tangent(dy):
+        dv=(dx0[n:]+dy[n:])/2
+        ddn=dt*(dZ@vmid+Z@dv).reshape(nv,k)
+        dde=dt*(dZs@vmid+Zs@dv).reshape(nv,k)
+        dmu,dtforce=gradient_directional(
+            N,E,V,c,theta,ref,dn,de,dN,dE,ddn,dde)
+        dface=G@dmu+dsedge*(G@t)+sedge*(G@dtforce)
+        pressure=np.r_[np.zeros(n),
+                      -dW.T@face.ravel()-W.T@dface.ravel()]
+        return pressure,ddn,dde
+    dy=np.zeros_like(x0)
+    for iteration in range(80):
+        pressure,ddn,dde=pressure_tangent(dy)
+        nxt=scale@fac.solve(scale@(common+dt*pressure))
+        if not np.isfinite(nxt).all():
+            raise ValueError("nonfinite implicit tangent")
+        err=np.linalg.norm(nxt-dy)
+        dy=nxt
+        if err<=1e-10*max(np.linalg.norm(dy),1e-22):
+            break
+    else:
+        raise ValueError("implicit entropy tangent did not converge")
+    pressure,ddn,dde=pressure_tangent(dy)
+    residual=np.linalg.norm(Q@dy-common-dt*pressure)
+    return dict(primal=y,entropy=E1,derivative=dy,
+                density_increment_tangent=ddn,
+                entropy_increment_tangent=dde,
+                entropy_endpoint_tangent=dE+dde,
+                pressure_tangent=pressure,
+                iterations=iteration+1,linear_residual=float(residual),
+                secant_active_count=int(np.count_nonzero(
+                    dn*dn+de*de>64*np.finfo(float).eps*(N*N+E*E))),
+                physical_admission=False,remap_included=False,
+                analytical_tangent_on_selected_branch=True)
+
+
 def deposit_heat(N,E,V,c,theta,ref,heat):
     """Distribute cell heat by positive species heat-capacity weights."""
     if not np.isfinite(heat).all() or np.any(heat<0): raise ValueError('nonnegative irreversible heat')
