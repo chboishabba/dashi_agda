@@ -8,6 +8,9 @@ open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
 import DASHI.ComputerScience.HyperfabricIndexedPriorityExact as I
 open import Data.List.Base using (_++_)
+open import Data.Vec.Base using (Vec)
+import Data.Fin.Base as F
+import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
 
 data Status : Set where
   live halted trapped : Status
@@ -293,3 +296,84 @@ module ConcreteDrain (k b c u v : Nat) where
       (D.state D.loop (n * D.amount + r) y z) ≡
     just (D.state D.done r (n * b + y) (n * c + z))
   exactRun n r y z small = E.runTail (exactTail n r y z small)
+
+
+-- Actual drain delta shape on the finite valuation-lane chart.
+-- The consumed and two product coordinates can occur anywhere in the
+-- ambient vector. The control tags here are the four named local ports;
+-- transporting them to actual numeric global controls is a separate
+-- table construction obligation. Zero gains are no-op updates and may
+-- be omitted by the native emitter. No full native extraction claim.
+module FiniteDrainLanes (n k b c u v : Nat)
+  (src outA outB : F.Fin n)
+  (sa : src ≡ outA → ⊥) (sb : src ≡ outB → ⊥)
+  (ab : outA ≡ outB → ⊥) (background : Vec Nat n) where
+
+  module D = A.GeneratedDrain k b c u v
+  module L = Address.Lens Nat
+  module C = L.Three src outA outB sa sb ab
+
+  State : Set
+  State = D.Control × Vec Nat n
+
+  embed : D.State → State
+  embed (D.state q x y z) = q , C.embed background x y z
+
+  sameControl : State → D.Rule → Bool
+  sameControl (q , xs) r = D.controlsEqual q (D.from r)
+
+  delta : D.Rule → State → Maybe State
+  delta D.take (q , xs) with D.consume D.amount (L.get src xs)
+  ... | nothing = nothing
+  ... | just x = just (D.taken ,
+    L.put outB (c + L.get outB xs)
+      (L.put outA (b + L.get outA xs) (L.put src x xs)))
+  delta D.returnEdge (q , xs) = just (D.loop , xs)
+  delta D.fallback (q , xs) = just (D.leaving , xs)
+  delta D.leave (q , xs) = just (D.done , xs)
+
+  apply : D.Rule → State → Maybe State
+  apply r s with sameControl s r
+  ... | false = nothing
+  ... | true = delta r s
+
+  miss : (s : State) (r : D.Rule) → sameControl s r ≡ false →
+    apply r s ≡ nothing
+  miss s r eq rewrite eq = refl
+
+  module M = I.Mapped D.State D.Rule State D.Rule
+    D.apply D.sameControl D.miss apply sameControl miss embed (λ r → r)
+
+  deltaExact : (r : D.Rule) (s : D.State) →
+    delta r (embed s) ≡ M.mapState (D.effect r s)
+  deltaExact D.take (D.state q x y z)
+    rewrite C.sourceExact background x y z
+          | C.firstExact background x y z
+          | C.secondExact background x y z
+    with D.consume D.amount x
+  ... | nothing = refl
+  ... | just t = cong (λ xs → just (D.taken , xs))
+    (C.updateAll background x y z t (b + y) (c + z))
+  deltaExact D.returnEdge (D.state q x y z) = refl
+  deltaExact D.fallback (D.state q x y z) = refl
+  deltaExact D.leave (D.state q x y z) = refl
+
+  effectExact : (r : D.Rule) (s : D.State) →
+    apply r (embed s) ≡ M.mapState (D.apply r s)
+  effectExact r (D.state q x y z) with D.controlsEqual q (D.from r)
+  ... | false = refl
+  ... | true = deltaExact r (D.state q x y z)
+
+  module Proof = M.Effects effectExact
+
+  -- Concrete nontrivial finite-lane selection with arbitrary global
+  -- ordinal offset. The remaining full-table fibre premise excludes
+  -- every competing row at the active ports.
+  selectAt : (rules : List D.Rule) (offset : Nat) (s t : D.State) (i : Nat) →
+    M.G.fibre (embed s) (M.G.enumerate zero rules) ≡
+      M.G.fibre (embed s) (M.entries (D.Ordered.enumerate offset D.rows)) →
+    D.eventAt offset s ≡ just (i , t) →
+    M.G.global rules (embed s) ≡ just (i , embed t)
+  selectAt rules offset s t i fibre chosen =
+    Proof.ambientSelected rules (D.Ordered.enumerate offset D.rows)
+      s t i fibre chosen
