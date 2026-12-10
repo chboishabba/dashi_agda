@@ -25,7 +25,7 @@ def gradient(N,E,V,c,theta,ref,dN,dE):
     return mu+corr*dN,t+corr*dE,delta
 
 
-def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None):
+def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None,retain_force=False):
     """Frozen centered specific entropy trace; exact work to nonlinear tolerance.
     Not an entropy-stable continuum discretization. Reject failed iteration.
     """
@@ -50,7 +50,7 @@ def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None):
         dn1=dt*(Z@v).reshape(nv,k);de1=dt*(Zs@v).reshape(nv,k)
         err=max(np.linalg.norm(dn1-dn),np.linalg.norm(de1-de));size=max(np.linalg.norm(dn1),np.linalg.norm(de1),1e-30)
         if err<=1e-11*size:
-            return y,E+de1,dict(iterations=iteration+1,relative_fixed_point=float(err/size),work=float(dt*(v@force[n:])),entropy_increment=de1,density_increment=dn1,internal_increment=float(delta.sum()))
+            return y,E+de1,dict(iterations=iteration+1,relative_fixed_point=float(err/size),work=float(dt*(v@force[n:])),entropy_increment=de1,density_increment=dn1,internal_increment=float(delta.sum()),**({'pressure_force':force.copy()} if retain_force else {}))
         dn,de=dn1,de1
     raise ValueError('nonlinear entropy midpoint did not converge')
 
