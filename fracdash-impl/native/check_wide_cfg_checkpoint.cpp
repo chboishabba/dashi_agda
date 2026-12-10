@@ -80,17 +80,33 @@ std::size_t checkOriginalMacros(){
             while(source.status==T::Status::live)
                 checkOriginalMacro(l,g,source,epochs,transitions);
         }
-        // Original threshold selection, restoration of tested register,
-        // and both in-range and out-of-range source observations.
-        for(auto op:{loadIndexed,storeIndexed})for(auto index:{0u,1u,2u,255u}){
-            T::Program p={op==loadIndexed?row(op,0,1,0,2,{1,{}}):
-                                           row(op,0,0,1,2,{1,{}}),row(halt)};
-            T::State source;source.regs={T::Word(9),T::Word(index)};
-            source.memory={T::Word(23),T::Word(31)};
-            auto l=H::L::compile(p,2,2,packing,true);auto g=H::L::seed(l,source);
-            H::L::EpochHistory epochs;
-            while(source.status==T::Status::live)
+        // Exact wide indexed clock in the actual compiler, including
+        // zero/full extent and aliases of the index with dst/value.
+        for(auto op:{loadIndexed,storeIndexed})for(unsigned extent:{0u,1u,2u,4u,256u})
+          for(unsigned alias:{0u,1u}){
+            std::vector<unsigned> indices{0,1,extent?extent-1:0,std::min(255u,extent),255};
+            std::sort(indices.begin(),indices.end());
+            indices.erase(std::unique(indices.begin(),indices.end()),indices.end());
+            for(auto index:indices){
+                const bool load=op==loadIndexed;
+                T::Program p={load?row(op,alias,1,0,extent,{1,{}}):
+                                     row(op,0,alias,1,extent,{1,{}}),row(halt)};
+                T::State source;source.regs={T::Word(9),T::Word(index)};
+                for(unsigned j=0;j<extent;++j)source.memory.emplace_back((j*19+23)%256);
+                auto l=H::L::compile(p,2,extent,packing,true);auto g=H::L::seed(l,source);
+                H::L::EpochHistory epochs;
+                std::size_t expected=4;
+                if(index<extent){
+                    const unsigned word=(index*19+23)%256;
+                    const unsigned reg=alias?index:9;
+                    expected=load?2*reg+4*word+16:2*word+4*reg+16;
+                }
+                const auto before=transitions;
                 checkOriginalMacro(l,g,source,epochs,transitions);
+                assert(transitions-before==expected);
+                if(source.status==T::Status::live)
+                    checkOriginalMacro(l,g,source,epochs,transitions);
+            }
         }
         // Tiny real call/return path, in both stack charts, with live
         // generation issuance/restoration and the final zero-clock halt.

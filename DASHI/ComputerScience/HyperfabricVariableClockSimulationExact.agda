@@ -1081,10 +1081,10 @@ module NumericRestoringGuard (n : Nat) (lane : F.Fin n)
         N.P.fibre (mid , L.put lane r xs) ((suc i , second k) ∷ []) →
       E.Interior (source , L.put lane (k + r) xs) 2 (i ∷ suc i ∷ [])
         (target , L.put lane (k + r) xs)
-    restoredPair i k r xs inside private selected fibre =
+    restoredPair i k r xs inside midInside selected fibre =
       E.interiorPair (source , L.put lane (k + r) xs)
         (mid , L.put lane r xs) (target , L.put lane (k + r) xs)
-        i (suc i) inside private selected
+        i (suc i) inside midInside selected
         (E.originalEvent (mid , L.put lane r xs)
           (target , L.put lane (k + r) xs) ((suc i , second k) ∷ [])
           (suc i) fibre chosen)
