@@ -88,12 +88,17 @@ public:
     struct SourceBoundary {
         T::State source;
         std::optional<L::EpochHistory> epochs;
+        // Source occurrence and literal clock are different coordinates.
+        // A zero-clock halt changes the former without changing the latter.
+        std::size_t occurrence;
+        Nat literalClock;
+        G::State valuation;
     };
     // Reopen source state and identity on ONE checked prefix. Neither
     // is accepted independently of the actual generated valuation.
     std::optional<SourceBoundary> sourceBoundary(std::size_t k)const{
         if(k>records_.size())return std::nullopt;
-        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;
+        auto s=L::seed(layout_,input_.seed);auto t=input_.seed;L::EpochHistory e;Nat elapsed=0;
         if(layout_.epochs)require(L::epochMatches(layout_,s,e),"epoch seed");
         for(std::size_t i=0;i<k;++i){
             require(t.status==T::Status::live,"source prefix after terminal");
@@ -103,9 +108,11 @@ public:
                 e=L::epochStep(std::move(e),input_.program.at(t.pc).op,next.status);
                 require(e.suspended.size()==next.stack.size()&&L::epochMatches(layout_,m.endpoint,e),"epoch prefix");
             }
+            elapsed+=m.clock;
             s=std::move(m.endpoint);t=std::move(next);
         }
-        return SourceBoundary{std::move(t),layout_.epochs?std::optional<L::EpochHistory>(std::move(e)):std::nullopt};
+        return SourceBoundary{std::move(t),layout_.epochs?std::optional<L::EpochHistory>(std::move(e)):std::nullopt,
+                              k,std::move(elapsed),std::move(s)};
     }
     std::optional<T::State> sourcePoint(std::size_t k)const{
         auto p=sourceBoundary(k);

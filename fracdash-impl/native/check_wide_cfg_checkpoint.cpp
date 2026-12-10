@@ -136,6 +136,13 @@ int main(int argc,char** argv){try{
         }
         assert(verified.sourcePoint(h.records().size()-1)->status==T::Status::live);
         assert(verified.sourcePoint(h.records().size())->status==T::Status::halted);
+        const auto beforeHalt=verified.sourceBoundary(h.records().size()-1);
+        const auto afterHalt=verified.sourceBoundary(h.records().size());
+        assert(beforeHalt&&afterHalt);
+        assert(beforeHalt->occurrence+1==afterHalt->occurrence);
+        assert(beforeHalt->literalClock==afterHalt->literalClock);
+        assert(beforeHalt->valuation==afterHalt->valuation);
+        assert(beforeHalt->source.status==T::Status::live&&afterHalt->source.status==T::Status::halted);
         assert(verified.point(verified.clock())==verified.state());++microPoints;
         assert(t.regs[1]==T::Word(42)&&t.regs[2]==T::Word(17)&&t.effects.size()==32);
         // Malformed outer schema/packing, truncated and trailing frames.
@@ -193,6 +200,8 @@ int main(int argc,char** argv){try{
         assert(resumed.epochPoint(h.records().size())==h.epochs());
         const auto p=resumed.sourceBoundary(h.records().size());
         assert(p&&p->source==h.observed()&&p->epochs==h.epochs());
+        assert(p->occurrence==h.records().size()&&p->literalClock==h.clock());
+        assert(p->valuation==h.state()&&resumed.point(p->literalClock)==p->valuation);
         assert(!resumed.sourceBoundary(h.records().size()+1));
         assert(resumed.observe(1000,cap)&&resumed.stopped());
         assert(h.observe(1000,cap)&&h.encode()==resumed.encode());
@@ -219,6 +228,10 @@ int main(int argc,char** argv){try{
         assert(retired&&live&&retired->epochs&&live->epochs);
         assert(retired->epochs->current==0&&live->epochs->current==2);
         assert(retired->source.stack.empty()&&live->source.stack.size()==1);
+        assert(retired->occurrence==2&&live->occurrence==3);
+        assert(retired->literalClock<live->literalClock);
+        assert(h.point(retired->literalClock)==retired->valuation);
+        assert(h.point(live->literalClock)==live->valuation);
         auto duplicate=*live->epochs;duplicate.suspended.push_back(duplicate.current);
         assert(!H::L::epochInvariant(duplicate)&&!H::L::ownerDepth(duplicate,0));
         auto future=*live->epochs;future.next=future.current;

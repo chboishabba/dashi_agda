@@ -116,6 +116,22 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
     interior fibre chosen rest)
     rewrite originalEvent v w local ordinal fibre chosen = runTail rest
 
+  -- Every literal ordinal in a completed tail is counted once, and
+  -- every strictly earlier reachable prefix is not a completion port.
+  tailLength : ∀ {v n os t} → Tail v n os t → length os ≡ n
+  tailLength (finish gate) = refl
+  tailLength (advance inside fibre chosen rest) = cong suc (tailLength rest)
+
+  prefixNotComplete : ∀ {v t n os} → Tail v n os t →
+    (k : Nat) → k < n → Σ V (λ w → A.run k scan v ≡ just w × boundary w ≡ false)
+  prefixNotComplete (finish gate) k ()
+  prefixNotComplete (advance {v = v} inside fibre chosen rest) zero small =
+    v , (refl , inside)
+  prefixNotComplete (advance {v = v} {w = w} {ordinal = i} {local = local}
+    inside fibre chosen rest) (suc k) (s≤s small)
+    rewrite originalEvent v w local i fibre chosen =
+      prefixNotComplete rest k small
+
   data LocalMacro : V → Nat → List Nat → V → Set where
     zeroBoundary : ∀ {v} → boundary v ≡ true →
       P.global rules v ≡ nothing → LocalMacro v zero [] v
@@ -954,7 +970,7 @@ module WholeGraphAdd (p q : Nat) where
             (restoreB b a zero (b + a) zero))))
 
   -- Use the prior exact guard on a chart with the two preserved operands.
-  module Operands (a b : Nat) where
+  module Operands (a b : Nat) (aByte : a < 256) (bByte : b < 256) where
     module G = GraphRestoreFixture (lanes a b zero zero zero)
 
     low : b + a < 256 →
