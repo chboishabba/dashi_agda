@@ -1434,3 +1434,19 @@ D2/D3 native lit support and matched actual work/time/memory,
 authenticated physical phase/curvature and adaptive mesh,
 general optics, NS369 and Vulkan outstanding. Native roadmap
 owns exact accounting and prior-art scope. No CI/GPU/SLR/master.
+
+
+## Native D0–D3 execution priority
+
+RTX 3eed0559 independent scalar footprint/colour audit;
+b765f35d camera admission and full replay controls;
+2c2800cc room nonvacuous matched-coverage controls;
+a3a16627 local offline Python qualification driver. Driver
+self-tests executed (4 methods); existing batch 27,444 and
+lattice/precision 8,784 counted reference checks rerun.
+No Rust compiler/toolchain in execution environment; actual
+driver preflight blocked D0 and left D1–D3 not_run. No native
+or Agda/Lean acceptance, no new theorem claimed. RTX roadmap
+owns detailed gate criteria and native run instructions.
+D0–D3 take precedence over adaptive physical expansion,
+persistent finer overlays across edits and Vulkan D4.
