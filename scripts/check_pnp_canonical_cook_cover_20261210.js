@@ -62,17 +62,27 @@ function lift(Q,x){
 function campaign(){
  const P=B.compile();let seed=1583,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
  function gen(d){let t=d?2+rnd(6):2+rnd(3);return t===2?[2,rnd(4)]:t<=4?[t]:t===5?[5,gen(d-1)]:[t,gen(d-1),gen(d-1)]}
- let o={cases:0,positive:0,empty:0,uncovered:0,unknown:0,assignments:0,malformed:0,steps:0,acquisition:0,publication:0,exactCaps:0,controls:[]};
+ let o={cases:0,positive:0,empty:0,uncovered:0,unknown:0,assignments:0,malformed:0,steps:0,acquisition:0,publication:0,exactCaps:0,coverBranches:0,coverBijections:0,controls:[]};
  const fixtures=[[3],[4],[2,0],[5,[2,0]],[6,[2,1],[5,[2,1]]],[7,[2,2],[5,[2,2]]],[6,[7,[2,1],[2,2]],[5,[2,1]]]];
  for(let i=0;i<120;i++)fixtures.push(gen(3));
+ for(let i=0;i<24;i++){let a=[2,i%4],b=[2,(i+1)%4],c=[2,(i+2)%4];fixtures.push([i%2?6:7,[7,a,[5,b]],[6,c,[7,b,[5,a]]]])}
  for(let i=0;i<fixtures.length;i++){
-  const w=encode(fixtures[i]),Q=lower(w);ck(Q.status!=="MALFORMED","roundtrip");const labels=[...new Set(Q.p.occ)];let sat=false;
-  for(let a=0;a<2**labels.length;a++){let x=new Map(labels.map((l,j)=>[l,(a>>j)&1]));if(lift(Q,x)!==null)sat=true;o.assignments++}
+  const w=encode(fixtures[i]),Q=lower(w);ck(Q.status!=="MALFORMED","roundtrip");const labels=[...new Set(Q.p.occ)];let sat=false,expected=new Set();
+  for(let a=0;a<2**labels.length;a++){let x=new Map(labels.map((l,j)=>[l,(a>>j)&1]));let l=lift(Q,x);if(l!==null){sat=true;expected.add(String(l))}o.assignments++}
+  // Independent complete owner enumeration on small instances:
+  // branch on exactly one local table row, reject overlap immediately.
+  if(Q.N.length<=13){
+   let owner=Q.N.map(n=>Q.meta.map((m,v)=>m.node===n.id?v:-1).filter(v=>v>=0)),actual=new Set(),all=(1n<<BigInt(Q.rows))-1n;
+   function go(i,seen,chosen){o.coverBranches++;if(i===owner.length){if(seen===all)actual.add(String(chosen));return}for(const v of owner[i])if(!(seen&Q.cols[v]))go(i+1,seen|Q.cols[v],chosen|bit(v))}
+   go(0,0n,0n);ck(actual.size===expected.size&&[...actual].every(v=>expected.has(v)),"cover bijection");o.coverBijections++;
+  }
   if(Q.status==="UNCOVERED"){ck(!sat,"uncovered source");o.uncovered++;continue}
   const R=C.prepare(Q.rows,Q.cols);C.audit(Q.rows,Q.cols,R);const T=B.prepare(R,Q.ids,Q.occurrenceColumns);B.audit(R,T,Q.ids,Q.occurrenceColumns);
+  const n=Q.p.nodes.length;
+  ck(Q.rows<=7*n&&Q.cols.length<=7*n&&T.A<=10*n&&T.tape.length<=128*n*n,"source size envelope");
   const z=B.run(P,T,2000000);if(z.status==="UNKNOWN"){o.unknown++;continue}
   ck((z.status==="WITNESS")===sat,"original formula decision");
-  if(sat){ck(originalVerify(Q.p,z.out),"original occurrence verifier");o.positive++;o.acquisition+=z.acquisition;o.publication+=z.publication}else o.empty++;
+  if(sat){ck(z.publication<=7680*n*n*n,"source publication envelope");ck(originalVerify(Q.p,z.out),"original occurrence verifier");o.positive++;o.acquisition+=z.acquisition;o.publication+=z.publication}else o.empty++;
   ck(B.run(P,T,z.steps-1).status==="UNKNOWN"&&B.run(P,T,z.steps).status===z.status,"exact cap");o.exactCaps++;o.cases++;o.steps+=z.steps;
   if(i<7)o.controls.push({w,rows:Q.rows,cols:Q.cols.length,...z});
   for(const bad of [w+"0",w+"01",w+"011"]){ck(parse(bad)===null,"strict tail");o.malformed++}
