@@ -1,0 +1,71 @@
+{
+  "source": "d58a5179db286dfbd5e76b6327e202e081e9fa38",
+  "execution": "isolated V8; literal finite partial table and original prefix verifier mirror",
+  "cases": 336,
+  "reopens": 10272,
+  "cutChecks": 5136,
+  "traceChecks": 4348,
+  "wordChecks": 69888,
+  "straddles": 788,
+  "uniformCases": 32,
+  "arith": 30,
+  "states": 20,
+  "rows": [
+    {
+      "m": 1,
+      "grade": 123,
+      "states": 20,
+      "min": 1158,
+      "max": 1170
+    },
+    {
+      "m": 2,
+      "grade": 165,
+      "states": 20,
+      "min": 1894,
+      "max": 1906
+    },
+    {
+      "m": 4,
+      "grade": 249,
+      "states": 20,
+      "min": 3888,
+      "max": 3912
+    },
+    {
+      "m": 8,
+      "grade": 417,
+      "states": 20,
+      "min": 10000,
+      "max": 10036
+    },
+    {
+      "m": 16,
+      "grade": 753,
+      "states": 20,
+      "min": 30678,
+      "max": 30702
+    },
+    {
+      "m": 32,
+      "grade": 1425,
+      "states": 20,
+      "min": 105796,
+      "max": 105838
+    },
+    {
+      "m": 64,
+      "grade": 2769,
+      "states": 20,
+      "min": 391224,
+      "max": 391296
+    },
+    {
+      "m": 128,
+      "grade": 5457,
+      "states": 20,
+      "min": 1502770,
+      "max": 1502836
+    }
+  ]
+}
