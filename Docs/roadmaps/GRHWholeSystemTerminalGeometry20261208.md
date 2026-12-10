@@ -10,6 +10,96 @@ deployment or production security claim. No CI or merge.
 
 ## 0. Controlling phase and deliverable ledger — 10 December 2026
 
+### Current controlling correction — all-mass inverse, sharp refinement, literal-wire vertical cut
+
+Actual specialist entry 86152814, original teleodynamics #1590
+50fbcea2, and RH admission #1533 add4ded6 / Lean #121 8d026b2e
+rechecked. The later 9 December source-terminal entries supersede
+old A–D source-writing gaps: actual original Perron/contour and
+Lemma28/29/30, proper-power interval budget, Euclidean NoHit
+coverage, all-character progression, real EP1/EP3 and literal
+principal-value normalization all have bodies. The actual adopted
+terminal GRHEPAlpogeUnconditionalExact (blob 31b5d51e) imports
+Main and SchoenfeldRH.Main and composes the existing endpoints.
+Do not call those items unpaid *source constructions* or invent
+a new analytical route. Local imported graph and axiom acceptance
+remain open. Independent geometric RH is separately open: on the
+actual centered zero windows, original positive horizontal curvature
+C must be forced to zero (or obtain an arbitrarily small source-bound
+on C, equivalently an actual aperture residual o(u^2) on the
+unweighted covering windows). The 369 carrier alone does not supply
+that analytic bound. See the original controlling RH route on
+[PR #1533](https://github.com/chboishabba/dashi_agda/pull/1533).
+
+New exact arithmetic: A=3J F_coeff, B=3 F_full^-1[:,1:] J^-1,
+z=A h, M=sum h. AB=9I8, BA=9I9-11^T, A1=0 and 1^TB=0.
+Thus signed h=(M*1+B*z)/9 and arbitrary signed z has an integral
+inverse exactly when all nine numerators are divisible by9.
+Both directions retain M. All columns of A have identical
+nonzero residue mod3, proving z in 3Z^8 iff M=0 mod3 for actual
+integer source h. The original integral metric root is z/3;
+all other masses now retain signed scaled history, not fake E8
+admission. Nonunit total, literal phase partition and interval
+remain on original section; preserve full original wire for
+arbitrary consumers.
+
+Original D=I-W0 gives D^2=-3W0, D^4=9W0^2. Integer compatibility
+on integral-root r (use z=3r) descends to depth2, not depth1;
+on unrestricted scaled z it descends to depth4, not depth3.
+Explicit zero-mass difference witnesses D e0 and D^3 e0 give
+nonintegral numerator at the insufficient depth. Positivity
+is not a finite-prefix invariant on unrestricted signed lifts.
+All six one-step original 9U matrices have entries 1 mod3, so
+mass not divisible by3 rules out integer compatibility of any
+one original actor applied to the source. Compatible mass uses
+depth2 of integral-root history. This shortcut is invalid after
+arbitrary actor words; retain exact signed carrier and orientation.
+Same-mass nonnegative abstract h0=(1,1,1,1,1,1,1,1,1),
+h1=(1,0,2,0,2,1,2,1,0) have equal depth-one original root prefix
+since A h0=0 and A h1=3 D(-1,-1,-1,-1,-1,-1,0,-1).
+Actor A numerators are (9,...,9) versus (12,3,12,12,12,3,12,21,-6).
+Not asserted to be actual prime intervals. This is exact
+non-descent within same-mass source-compatible abstract censuses.
+
+Formal owner [GRHWireTraceExact](../support/reference/GRHWireTraceExact.lean)
+cf3de06b and 60d40a4f: 25 new proof candidates covering actual
+matrix weld, both inverses, augmentation necessity/sufficiency,
+root powers, congruence shift, sharp depth bounds, actual single
+actor congruence and concrete source collision. Existing local
+[axiom audit](../../scripts/check_grh_ep_unconditional.py)
+3a663786/6a246177 extended to 77 wire declarations, 60 analytic
+unchanged. Source-written, no Lean/Agda kernel admission.
+
+Native SLR #91 at 1b246c15: 83ac0556/9544aa6e all-mass signed
+history and exact reopen; bd6e97df/92a2a8a2 single actor source
+compatibility; e2a8ba9a actual exhausted wire regression Q63
+and Q91 from same primes 2,3,5, with both unit-mass cases,
+source preservation, all six actors and field renewal. Existing
+original metric guard, chart and receipt types retained.
+23bc3bf8 exact independent reference script blob
+1728f24a9ae18bbfa28de2f29d3bdaca133f5c80 matches local executed
+file: timeout90 PASS 19683 all-mass inverses, 118098 one-actor
+congruences, 96 literal-source CRT basis pairs, 864 finite field
+readouts and exact insufficient-depth witnesses. Original
+Smith-history algorithm independently replayed 1536 signed
+carry/reconstruction/inverse/prefix cases and 486 depth-one
+images; native literal matrices separately checked against
+original root actors and old 9U paths (486 entries).
+No native or kernel execution inferred. [Native README and
+component boundary](https://github.com/chboishabba/slr/blob/1b246c15453acb8c87aa89510696bafeca56ddb0/tools/ep-interval-native/README.md).
+
+Priority order now: (1) literal native V3 vertical cut source
+is present; actual locked local execution, source-bound parser
+and CRT chart refinement; (2) proof-bearing durable publication,
+rollback floor, same-source restart and exact retained receipt;
+(3) cost accounting of source acquisition, prefix reuse and
+end-to-end fresh/incremental performance; (4) actual pinned
+analytic import/axiom graph, repair concrete elaboration failures.
+Independent geometric RH stays separate, and the remaining
+positive curvature/source aperture bound is not paid by this work.
+No CI or merge; no production security or ISO certification claim.
+
+
 This is the current execution order, superseding historical "remaining"
 labels below where a later dated receipt closes the source-writing item.
 Keep the historical evidence and exact donor attribution; never promote
@@ -20,10 +110,10 @@ merge, deployment, production-security or unconditional RH/GRH claim.
 | Phase | Deliverable | Current evidence | Exit gate |
 |---|---|---|---|
 | P0-A | Original complete prime interval and CRT chart | bounded original C/GMP and reference receipts; wire/field/chart source | literal DPR1/DPJ1 exhaustion, certified field and ordered chart, independent comparison |
-| P0-B | EP conditional analytical acquisition and exact interval composition | 60 analytic declaration inventory and Rust section source; conditional hypotheses retained | actual Lean elaboration, no new axioms, literal interval bound and separate certificate replay |
+| P0-B | Original EP1/EP3 endpoints and interval composition | terminal conditional and adopted Main/Schoenfeld composition source; 60 analytic audit declarations | actual pinned Lean import and axiom acceptance, literal interval bound and separate certificate replay |
 | P0-C | Nine joint modes, ramified tetracode, original metric E8 | exact original 240-root crosswalk and 6 actor reference; native source | native exact roundtrip, actual wire scope, metric and glue guards; no signed-to-census promotion |
-| P0-D | All-depth original Smith history | source implemented in SLR #91; independent local matrix/carry checks | compile, compare previous signed population path, all actors, prefix/tail and refusal tests |
-| P0-E | Integrated original V3 Rust resident | adapters, source pins, histogram and renewal source; full build pending | locked build with actual original V3/GMP, fresh vs incremental parity on literal mixed wire, all nine modes plus arbitrary requested modes |
+| P0-D | All-depth Smith history, all masses and sharp prefix compatibility | native source, independent exact inverse and non-descent tests; 25 new Lean candidates | actual native compilation, original wire Q63/Q91, all actor and prefix/tail refusal tests; kernel acceptance |
+| P0-E | Integrated original V3 Rust resident | adapters, source pins, histogram, renewal and literal Q63/Q91 vertical regression source; full build pending | locked build with actual original V3/GMP, fresh vs incremental parity on literal mixed wire, all nine modes plus arbitrary requested modes |
 | P0-F | Proof-bearing persistence and universal native refinement | partial byte and journal proofs, reference replay | native parser/field/chart refinement to exact wire, crash/rollback/compaction tests with independent anchor |
 | P0-G | Measured resource qualification | narrow reference operation counts only | bounded real runs, cost ledger, measured break-even against direct and original FFT, retained memory and restart cost |
 | P1 | Independent RH/GRH and full published EP1 | open independent mathematics / formal acceptance | original all-character analytic theorem with no assumed RH/GRH for independent claim; separately original EP1 Abel/li route |
