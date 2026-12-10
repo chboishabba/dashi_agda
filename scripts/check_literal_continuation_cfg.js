@@ -590,5 +590,46 @@ function checkWideOwnedEpochStages(){
  }
  return {histories,macros,calls,returns,segments,sampled,direct,short,identityRefusals,logical:logical.toString(),largest:largest.toString(),scope:"independent inspected emitter stage model; logical clock includes compressed repetitions, sampled counts include budget reruns; not native or kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages()}));
+function wideAliasedFixture(){
+ const rows=[],stages={};let ctr=3;
+ const fresh=()=>ctr++;
+ const pair=(q,t,d=[],e=[])=>{const mid=fresh(),i=rows.length;rows.push({q,t:mid,d},{q:mid,t,d:e});return {q,t,mid,i}};
+ const drain=(name,q,l,k=1,ps=[])=>{const t=fresh(),i=rows.length;pair(q,q,[[l,-k],...ps]);pair(q,t);if(name)stages[name]={q,t,i,l,ps};return t};
+ const move=(name,q,l,d,k=1,g=1)=>drain(name,q,l,k,[[d,g]]);
+ // C::compile([halt, halt, jump 1],1,0)
+ let q=fresh();const sk1=pair(2,q),sk2=pair(q,1);
+ // wide builder shared return body even with no sites
+ const restore=fresh();q=move(null,restore,6,7,256);q=move(null,q,6,0);q=move(null,q,7,6);
+ const invalid=fresh();pair(q,invalid);
+ // checkedAdd(0,0,0) then halt
+ q=fresh();const entry=pair(0,q);
+ q=drain("capture1",q,0,1,[[7,1],[8,1]]);q=move("restore1",q,7,0);
+ q=drain("capture2",q,0,1,[[7,1],[8,1]]);q=move("restore2",q,7,0);
+ const bad=fresh(),ok=fresh(),trap=fresh(),dispatch=q;
+ const hi=pair(q,bad,[[8,-256]]),lo=pair(q,ok);
+ q=drain("badClear",bad,8);const fail=pair(q,trap);
+ q=drain("okClear",ok,0);q=move("install",q,8,0);const success=pair(q,2);
+ const haltTrap=fresh();pair(1,haltTrap,[[6,-3]],[[6,3]]);
+ return {rows,stages,sk1,sk2,entry,hi,lo,fail,success,trap,dispatch,haltTrap,controls:ctr};
+}
+function checkWideAliasedExact(){
+ const f=wideAliasedFixture(),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),need=(x,m)=>{if(!x)throw Error(m)};
+ const scan=(s)=>{for(let i=0;i<f.rows.length;i++){const r=f.rows[i];if(r.q!==s.q)continue;let v=s.v.slice();if(r.d.some(([l,d])=>d<0&&v[l]<-d))continue;for(const [l,d] of r.d)v[l]+=d;return [i,{q:r.t,v}]}return null};
+ let cases=0,events=0,halts=0,overflow=0,refusals=0;
+ for(let n=0;n<256;n++)for(const [wrap,effect] of [[0,0],[1,255]]){
+  let s={q:0,v:[n,wrap,effect,0,0,0,1,0,0,0]},word=[];
+  const high=n+n>=256,expect=[high?n:n+n,wrap,effect,0,0,0,1,0,0,0];
+  const D=(i,k)=>[...Array.from({length:k},()=>[i,i+1]).flat(),i+2,i+3];
+  const pre=[f.entry.i,f.entry.i+1,...D(f.stages.capture1.i,n),...D(f.stages.restore1.i,n),...D(f.stages.capture2.i,n),...D(f.stages.restore2.i,n)];
+  const tail=high?[f.hi.i,f.hi.i+1,...D(f.stages.badClear.i,2*n-256),f.fail.i,f.fail.i+1]:
+   [f.lo.i,f.lo.i+1,...D(f.stages.okClear.i,n),...D(f.stages.install.i,2*n),f.success.i,f.success.i+1,f.sk1.i,f.sk1.i+1,f.sk2.i,f.sk2.i+1];
+  const expected=pre.concat(tail);
+  while(s.q!==1&&s.q!==f.trap){const e=scan(s);need(e&&e[0]===expected[word.length],"original ordinal");word.push(e[0]);s=e[1];events++;need(word.length<=expected.length,"bounded");if(word.length<expected.length)need(s.q!==1&&s.q!==f.trap,"early boundary")}
+  need(eq(word,expected)&&eq(s.v,expect),"whole literal state");
+  need(word.length===(high?12*n-496:14*n+22),"clock "+n+" got "+word.length);
+  need(!scan(s),"terminal no rule");if(high)overflow++;else halts++;refusals++;cases++;
+ }
+ return {cases,events,halts,overflow,refusals,rows:f.rows.length,controls:f.controls,scope:"exact source-inspected restricted numeric emitter layout; not extracted C++ or Agda"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact()}));

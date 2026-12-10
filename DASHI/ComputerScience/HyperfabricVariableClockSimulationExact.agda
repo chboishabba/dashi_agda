@@ -1092,3 +1092,314 @@ module NumericRestoringGuard (n : Nat) (lane : F.Fin n)
       chosen : N.P.scan ((suc i , second k) ∷ []) (mid , L.put lane r xs) ≡
         just (suc i , (target , L.put lane (k + r) xs))
       chosen rewrite secondExact k r xs = refl
+
+
+-- Exact source-inspected wide Builder fixture: one register, no memory,
+-- checkedAdd r0,r0 -> r0, edge to halt, no phi, dense and epochs off.
+-- Include the actual unused shared return rows and skeleton auxiliary
+-- jump; ordinals are not renumbered to the local checked-add block.
+module WideAliasedCheckedAdd (wrap effect : Nat) where
+  module N = NumericTable 10
+
+  rules : List N.Rule
+  rules =
+    N.row 2 4 ([]) ([]) ∷
+    N.row 4 3 ([]) ([]) ∷
+    N.row 3 5 ([]) ([]) ∷
+    N.row 5 1 ([]) ([]) ∷
+    N.row 6 8 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 256) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ∷
+    N.row 8 6 ([]) ([]) ∷
+    N.row 6 9 ([]) ([]) ∷
+    N.row 9 7 ([]) ([]) ∷
+    N.row 7 11 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 11 7 ([]) ([]) ∷
+    N.row 7 12 ([]) ([]) ∷
+    N.row 12 10 ([]) ([]) ∷
+    N.row 10 14 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) ∷
+    N.row 14 10 ([]) ([]) ∷
+    N.row 10 15 ([]) ([]) ∷
+    N.row 15 13 ([]) ([]) ∷
+    N.row 13 17 ([]) ([]) ∷
+    N.row 17 16 ([]) ([]) ∷
+    N.row 0 19 ([]) ([]) ∷
+    N.row 19 18 ([]) ([]) ∷
+    N.row 18 21 ((F.zero , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ∷
+    N.row 21 18 ([]) ([]) ∷
+    N.row 18 22 ([]) ([]) ∷
+    N.row 22 20 ([]) ([]) ∷
+    N.row 20 24 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 24 20 ([]) ([]) ∷
+    N.row 20 25 ([]) ([]) ∷
+    N.row 25 23 ([]) ([]) ∷
+    N.row 23 27 ((F.zero , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ∷
+    N.row 27 23 ([]) ([]) ∷
+    N.row 23 28 ([]) ([]) ∷
+    N.row 28 26 ([]) ([]) ∷
+    N.row 26 30 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 30 26 ([]) ([]) ∷
+    N.row 26 31 ([]) ([]) ∷
+    N.row 31 29 ([]) ([]) ∷
+    N.row 29 35 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 256) ∷ []) ([]) ∷
+    N.row 35 32 ([]) ([]) ∷
+    N.row 29 36 ([]) ([]) ∷
+    N.row 36 33 ([]) ([]) ∷
+    N.row 32 38 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ([]) ∷
+    N.row 38 32 ([]) ([]) ∷
+    N.row 32 39 ([]) ([]) ∷
+    N.row 39 37 ([]) ([]) ∷
+    N.row 37 40 ([]) ([]) ∷
+    N.row 40 34 ([]) ([]) ∷
+    N.row 33 42 ((F.zero , 1) ∷ []) ([]) ∷
+    N.row 42 33 ([]) ([]) ∷
+    N.row 33 43 ([]) ([]) ∷
+    N.row 43 41 ([]) ([]) ∷
+    N.row 41 45 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 45 41 ([]) ([]) ∷
+    N.row 41 46 ([]) ([]) ∷
+    N.row 46 44 ([]) ([]) ∷
+    N.row 44 47 ([]) ([]) ∷
+    N.row 47 2 ([]) ([]) ∷
+    N.row 1 49 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 3) ∷ []) ([]) ∷
+    N.row 49 48 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 3) ∷ []) ∷
+    []
+
+  boundary : N.State → Bool
+  boundary (0 , xs) = true
+  boundary (1 , xs) = true
+  boundary (34 , xs) = true
+  boundary (48 , xs) = true
+  boundary _ = false
+
+  module E = Emitted N.State N.Rule N.apply N.sameControl N.miss rules boundary
+
+  st : Nat → Nat → Nat → Nat → N.State
+  st pc x w a = pc , (x v∷ wrap v∷ effect v∷ zero v∷ zero v∷ zero v∷
+    1 v∷ w v∷ a v∷ zero v∷ v[])
+
+  ords : Nat → Nat → List Nat
+  ords i zero = suc (suc i) ∷ suc (suc (suc i)) ∷ []
+  ords i (suc n) = i ∷ suc i ∷ ords i n
+
+  capture1 : (n w a : Nat) →
+    E.Interior (st 18 n w a)
+      (A.double (suc n)) (ords 20 n) (st 20 zero (n + w) (n + a))
+  capture1 zero w a = E.tick refl refl (E.tick refl refl (E.end _))
+  capture1 (suc n) w a =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 18 n (suc w) (suc a))
+        (A.double (suc n)) (ords 20 n) t)
+        (cong₂ (λ u v → (st 20 zero u v)) (+-suc n w) (+-suc n a))
+        (capture1 n (suc w) (suc a))))
+
+  restore1 : (n x a : Nat) →
+    E.Interior (st 20 x n a)
+      (A.double (suc n)) (ords 24 n) (st 23 (n + x) zero a)
+  restore1 zero x a = E.tick refl refl (E.tick refl refl (E.end _))
+  restore1 (suc n) x a =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 20 (suc x) n a)
+        (A.double (suc n)) (ords 24 n) t)
+        (cong (λ u → (st 23 u zero a)) (+-suc n x))
+        (restore1 n (suc x) a)))
+
+  capture2 : (n w a : Nat) →
+    E.Interior (st 23 n w a)
+      (A.double (suc n)) (ords 28 n) (st 26 zero (n + w) (n + a))
+  capture2 zero w a = E.tick refl refl (E.tick refl refl (E.end _))
+  capture2 (suc n) w a =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 23 n (suc w) (suc a))
+        (A.double (suc n)) (ords 28 n) t)
+        (cong₂ (λ u v → (st 26 zero u v)) (+-suc n w) (+-suc n a))
+        (capture2 n (suc w) (suc a))))
+
+  restore2 : (n x a : Nat) →
+    E.Interior (st 26 x n a)
+      (A.double (suc n)) (ords 32 n) (st 29 (n + x) zero a)
+  restore2 zero x a = E.tick refl refl (E.tick refl refl (E.end _))
+  restore2 (suc n) x a =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 26 (suc x) n a)
+        (A.double (suc n)) (ords 32 n) t)
+        (cong (λ u → (st 29 u zero a)) (+-suc n x))
+        (restore2 n (suc x) a)))
+
+  badClear : (n x w : Nat) →
+    E.Interior (st 32 x w n)
+      (A.double (suc n)) (ords 40 n) (st 37 x w zero)
+  badClear zero x w = E.tick refl refl (E.tick refl refl (E.end _))
+  badClear (suc n) x w =
+    E.tick refl refl (E.tick refl refl
+      (badClear n x w))
+
+  okClear : (n w a : Nat) →
+    E.Interior (st 33 n w a)
+      (A.double (suc n)) (ords 46 n) (st 41 zero w a)
+  okClear zero w a = E.tick refl refl (E.tick refl refl (E.end _))
+  okClear (suc n) w a =
+    E.tick refl refl (E.tick refl refl
+      (okClear n w a))
+
+  install : (n x w : Nat) →
+    E.Interior (st 41 x w n)
+      (A.double (suc n)) (ords 50 n) (st 44 (n + x) w zero)
+  install zero x w = E.tick refl refl (E.tick refl refl (E.end _))
+  install (suc n) x w =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (st 41 (suc x) w n)
+        (A.double (suc n)) (ords 50 n) t)
+        (cong (λ u → (st 44 u w zero)) (+-suc n x))
+        (install n (suc x) w)))
+
+  preClock : Nat → Nat
+  preClock n = A.double (suc n) + (A.double (suc n) +
+    (A.double (suc n) + A.double (suc n)))
+
+  preWord : Nat → List Nat
+  preWord n = ords 20 n ++ (ords 24 n ++
+    (ords 28 n ++ ords 32 n))
+
+  preGuard : (n : Nat) →
+    E.Interior (st 18 n zero zero) (preClock n) (preWord n)
+      (st 29 n zero (n + n))
+  preGuard n =
+    E.joinInterior
+      (subst (λ t → E.Interior (st 18 n zero zero)
+        (A.double (suc n)) (ords 20 n) t)
+        (cong₂ (λ w a → st 20 zero w a)
+          (+-identityʳ n) (+-identityʳ n)) (capture1 n zero zero))
+      (E.joinInterior
+        (subst (λ t → E.Interior (st 20 zero n n)
+          (A.double (suc n)) (ords 24 n) t)
+          (cong (λ x → st 23 x zero n) (+-identityʳ n))
+          (restore1 n zero n))
+        (E.joinInterior
+          (subst (λ t → E.Interior (st 23 n zero n)
+            (A.double (suc n)) (ords 28 n) t)
+            (cong (λ w → st 26 zero w (n + n)) (+-identityʳ n))
+            (capture2 n zero n))
+          (subst (λ t → E.Interior (st 26 zero n (n + n))
+            (A.double (suc n)) (ords 32 n) t)
+            (cong (λ x → st 29 x zero (n + n)) (+-identityʳ n))
+            (restore2 n zero (n + n)))))
+
+  lowGuard : (n : Nat) → n + n < 256 →
+    E.Interior (st 29 n zero (n + n)) 2
+      (38 ∷ 39 ∷ []) (st 33 n zero (n + n))
+  lowGuard n small = E.tick refl first (E.tick refl refl (E.end _))
+    where
+    first : N.P.global rules (st 29 n zero (n + n)) ≡
+      just (38 , st 36 n zero (n + n))
+    first rewrite N.K.consumeBelow 256 (n + n) small = refl
+
+  highGuard : (n r : Nat) →
+    E.Interior (st 29 n zero (256 + r)) 2
+      (36 ∷ 37 ∷ []) (st 32 n zero r)
+  highGuard n r = E.tick refl first (E.tick refl refl (E.end _))
+    where
+    first : N.P.global rules (st 29 n zero (256 + r)) ≡
+      just (36 , st 35 n zero r)
+    first rewrite N.K.consumePlus 256 r = refl
+
+  successExit : (n : Nat) → E.Interior (st 44 n zero zero) 6
+    (54 ∷ 55 ∷ 0 ∷ 1 ∷ 2 ∷ 3 ∷ [])
+    (st 1 n zero zero)
+  successExit n =
+    E.tick refl refl (E.tick refl refl (E.tick refl refl
+      (E.tick refl refl (E.tick refl refl (E.tick refl refl (E.end _))))))
+
+  faultExit : (n : Nat) → E.Interior (st 37 n zero zero) 2
+    (44 ∷ 45 ∷ []) (st 34 n zero zero)
+  faultExit n = E.tick refl refl (E.tick refl refl (E.end _))
+
+  lowClock : Nat → Nat
+  lowClock n = suc (suc (preClock n +
+    (2 + (A.double (suc n) + (A.double (suc (n + n)) + 6)))))
+
+  lowWord : Nat → List Nat
+  lowWord n = 18 ∷ 19 ∷ (preWord n ++
+    ((38 ∷ 39 ∷ []) ++ (ords 46 n ++
+      (ords 50 (n + n) ++
+        (54 ∷ 55 ∷ 0 ∷ 1 ∷ 2 ∷ 3 ∷ [])))))
+
+  low : (n : Nat) → n + n < 256 →
+    E.LocalMacro (st 0 n zero zero) (lowClock n) (lowWord n)
+      (st 1 (n + n) zero zero)
+  low n small = E.enterInterior refl refl
+    (E.tick refl refl
+      (E.joinInterior (preGuard n)
+        (E.joinInterior (lowGuard n small)
+          (E.joinInterior (okClear n zero (n + n))
+            (E.joinInterior
+              (subst (λ t → E.Interior (st 41 zero zero (n + n))
+                (A.double (suc (n + n))) (ords 50 (n + n)) t)
+                (cong (λ x → st 44 x zero zero) (+-identityʳ (n + n)))
+                (install (n + n) zero zero))
+              (successExit (n + n))))))) refl
+
+  highClock : Nat → Nat → Nat
+  highClock n r = suc (suc (preClock n + (2 + (A.double (suc r) + 2))))
+
+  highWord : Nat → Nat → List Nat
+  highWord n r = 18 ∷ 19 ∷ (preWord n ++
+    ((36 ∷ 37 ∷ []) ++ (ords 40 r ++ (44 ∷ 45 ∷ []))))
+
+  high : (n r : Nat) → n + n ≡ 256 + r →
+    E.LocalMacro (st 0 n zero zero) (highClock n r) (highWord n r)
+      (st 34 n zero zero)
+  high n r eq = E.enterInterior refl refl
+    (E.tick refl refl
+      (E.joinInterior (preGuard n)
+        (E.joinInterior
+          (subst (λ x → E.Interior (st 29 n zero x) 2
+            (36 ∷ 37 ∷ []) (st 32 n zero r))
+            (sym eq) (highGuard n r))
+          (E.joinInterior (badClear r n zero) (faultExit n))))) refl
+
+  haltExact : (n : Nat) → E.LocalMacro (st 1 n zero zero) zero []
+    (st 1 n zero zero)
+  haltExact n = E.zeroBoundary refl refl
+
+  -- Full restricted checked-add/halt source model. The public wrap and
+  -- effect lanes are retained, including in the atomic overflow case.
+  data Source : Set where
+    pending : Nat → Source
+    atHalt : Nat → Source
+    overflowed : Nat → Source
+    finished : Nat → Source
+
+  status : Source → Status
+  status (pending n) = live
+  status (atHalt n) = live
+  status (overflowed n) = trapped
+  status (finished n) = halted
+
+  step : Source → Source
+  step (pending n) with 256 ≤? n + n
+  ... | yes _ = overflowed n
+  ... | no _ = atHalt (n + n)
+  step (atHalt n) = finished n
+  step (overflowed n) = overflowed n
+  step (finished n) = finished n
+
+  Rel : Source → N.State → Set
+  Rel (pending n) v = (n < 256) × (v ≡ st 0 n zero zero)
+  Rel (atHalt n) v = (n < 256) × (v ≡ st 1 n zero zero)
+  Rel (overflowed n) v = (n < 256) × (v ≡ st 34 n zero zero)
+  Rel (finished n) v = (n < 256) × (v ≡ st 1 n zero zero)
+
+  module C = Compose Source N.State step E.scan status Rel
+
+  pay : (s : Source) (v : N.State) → status s ≡ live → Rel s v → C.Macro s v
+  pay (pending n) .(st 0 n zero zero) gate (byte , refl) with 256 ≤? n + n
+  ... | no small = C.macro (lowClock n) (st 1 (n + n) zero zero)
+    (E.runMacro (low n (≰⇒> small))) (≰⇒> small , refl)
+  ... | yes bound = C.macro (highClock n ((n + n) ∸ 256)) (st 34 n zero zero)
+    (E.runMacro (high n ((n + n) ∸ 256)
+      (sym (trans (+-comm 256 ((n + n) ∸ 256)) (m∸n+n≡m bound))))) (byte , refl)
+  pay (atHalt n) .(st 1 n zero zero) gate (byte , refl) =
+    C.macro zero (st 1 n zero zero) (E.runMacro (haltExact n)) (byte , refl)
+  pay (overflowed n) v () related
+  pay (finished n) v () related
+
+  module History = C.WithLocal pay

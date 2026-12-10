@@ -1063,3 +1063,8 @@ Actual native nested fixture added to check_wide_cfg_checkpoint.cpp: two local c
 
 
 Generation canonical structural refinement: GenerationWord.Positive retains the unique leading 1 and low-bit constructors in native push order. natural/positive, lowBinaryPop/oneBinaryPop, appendPositive, positiveDigits, positiveRoundtrip and zeroRoundtrip construct the actual structural base-2 to base-3 delimiter inverse, with nonzero trit trace composition and a distinct final delimiter. No claim of total natural-to-canonical-bits normalization or ambient generated-loop proof yet. Proof bodies source-written, kernel unrun.
+
+
+### 2026-12-10 — actual-layout restricted wide checked-add
+
+WideAliasedCheckedAdd instantiates the source-inspected dense/epoch-off Builder table for checkedAdd r0,r0 -> r0, then halt, including the unused shared return network, auxiliary skeleton jump, and original numeric tags/ordinals. Seven concrete drain paths, high/low guards, source admission, success/fault exit, and zero-clock halt compose to restricted LocalMacro and Compose.WithLocal.pay candidates. Arbitrary public wrap/effect lanes retained; initial scratch zero and byte relation explicit. Independent exact-layout model {"cases":512,"events":694528,"halts":256,"overflow":256,"refusals":512,"rows":58,"controls":50,"scope":"exact source-inspected restricted numeric emitter layout; not extracted C++ or Agda"}. Native fixture equality and kernel acceptance still required; no claim for arbitrary operands, phi, arbitrary CFG, epochs or loans. No CI/master write.
