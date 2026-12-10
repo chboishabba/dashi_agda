@@ -1,0 +1,112 @@
+{
+  "source": "a9b21d4054ae050dee936da916f76e42f6425350",
+  "execution": "isolated V8 exact finite transition-table mirror; not native Agda",
+  "cases": 252,
+  "reopens": 22680,
+  "cutChecks": 11340,
+  "traceChecks": 10428,
+  "wordChecks": 4368,
+  "shortClockMisses": 252,
+  "bounds": 30,
+  "rows": [
+    {
+      "m": 1,
+      "place": "left",
+      "grade": 87,
+      "cuts": 5,
+      "states": 606,
+      "inputs": 4,
+      "maxSteps": 188,
+      "linearClockMisses": 4,
+      "straddles": 0
+    },
+    {
+      "m": 1,
+      "place": "middle",
+      "grade": 87,
+      "cuts": 5,
+      "states": 430,
+      "inputs": 4,
+      "maxSteps": 144,
+      "linearClockMisses": 4,
+      "straddles": 16
+    },
+    {
+      "m": 1,
+      "place": "right",
+      "grade": 87,
+      "cuts": 5,
+      "states": 242,
+      "inputs": 4,
+      "maxSteps": 97,
+      "linearClockMisses": 4,
+      "straddles": 0
+    },
+    {
+      "m": 2,
+      "place": "left",
+      "grade": 201,
+      "cuts": 23,
+      "states": 4848,
+      "inputs": 16,
+      "maxSteps": 428,
+      "linearClockMisses": 16,
+      "straddles": 0
+    },
+    {
+      "m": 2,
+      "place": "middle",
+      "grade": 201,
+      "cuts": 23,
+      "states": 3456,
+      "inputs": 16,
+      "maxSteps": 341,
+      "linearClockMisses": 16,
+      "straddles": 128
+    },
+    {
+      "m": 2,
+      "place": "right",
+      "grade": 201,
+      "cuts": 23,
+      "states": 1504,
+      "inputs": 16,
+      "maxSteps": 219,
+      "linearClockMisses": 16,
+      "straddles": 0
+    },
+    {
+      "m": 3,
+      "place": "left",
+      "grade": 351,
+      "cuts": 53,
+      "states": 31020,
+      "inputs": 64,
+      "maxSteps": 740,
+      "linearClockMisses": 64,
+      "straddles": 0
+    },
+    {
+      "m": 3,
+      "place": "middle",
+      "grade": 351,
+      "cuts": 53,
+      "states": 22316,
+      "inputs": 64,
+      "maxSteps": 604,
+      "linearClockMisses": 64,
+      "straddles": 768
+    },
+    {
+      "m": 3,
+      "place": "right",
+      "grade": 351,
+      "cuts": 53,
+      "states": 7788,
+      "inputs": 64,
+      "maxSteps": 377,
+      "linearClockMisses": 64,
+      "straddles": 0
+    }
+  ]
+}
