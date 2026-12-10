@@ -1044,3 +1044,8 @@ Wide indexed-stage transfer: NumericRestoringGuard proves the concrete sparse fi
 
 
 Native test supplement: the actual wide compiler regression now covers the same indexed clock formulas across zero/one/two/four/full byte extents, both load/store index aliases, dense/padded charts and epoch mode. Direct original scan and independent typed interpreter remain the acceptance gates. This C++ source extension remains unrun; no native acceptance claim. Correct a reserved identifier in the new restoring-guard proof candidate. Current local tool check: g++ and node present, Agda absent; git ls-remote fails DNS. No CI.
+
+
+### 2026-12-10 — full wide boundary relation / original site path
+
+Actual C++ Layout now owns SiteHistory/siteStep, packSourceFrames, sourceMatches: preserve original call-site codes reconstructed from independent source occurrences, not from decoded Frame equality. Compare exact packed stack rank, public register/memory lanes, last effect/wrap observations, source/trap control and complete scratch boundary. Session accept and sourceBoundary replay check this relation before publication, retain site history in memory/reopened occurrence, and leave the wire unchanged; epochs remain independently checked. Added same-frame/different-site regression for both radix charts, including wrong rank and checkpoint replay. C++ source-written, uncompiled/unrun; no source loan admission or universal macro theorem. Next formal nonfactorability and checked macro composition.

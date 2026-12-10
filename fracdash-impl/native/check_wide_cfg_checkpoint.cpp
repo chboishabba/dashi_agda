@@ -254,6 +254,28 @@ int main(int argc,char** argv){try{
         assert(!H::L::epochInvariant(future));
         assert(h.observe(2,cap)&&h.stopped()&&h.epochs().next==3);++histories;
     }
+    // Different original call sites can project to the exact same Frame.
+    // The ranked source relation must refuse substituting one site code
+    // for the other even when every decoded public source field agrees.
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
+        using enum T::Op;
+        N::typed_cfg::Input x;
+        x.program={row(call,0,0,0,0,{3,{}},{2,{}}),
+                   row(call,0,0,0,0,{3,{}},{2,{}}),row(halt),row(ret)};
+        x.seed.regs={T::Word(7)};
+        H::Session a(N::typed_cfg::encode(x),packing,true);
+        x.seed.pc=1;H::Session b(N::typed_cfg::encode(x),packing,true);
+        assert(a.advance(cap)&&b.advance(cap));
+        assert(a.observed()==b.observed()&&a.epochs()==b.epochs());
+        assert(a.sites()==H::L::SiteHistory{0}&&b.sites()==H::L::SiteHistory{1});
+        assert(H::L::sourceMatches(a.layout(),a.state(),a.observed(),a.sites()));
+        assert(!H::L::sourceMatches(a.layout(),a.state(),a.observed(),b.sites()));
+        auto wrong=a.state();wrong.lanes[a.layout().stack]=b.state().lanes[b.layout().stack];
+        assert(!H::L::sourceMatches(a.layout(),wrong,a.observed(),a.sites()));
+        auto restored=H::Session::decode(a.encode());
+        assert(restored.sites()==a.sites()&&restored.sourceBoundary(1)->sites==a.sites());
+        assert(restored.advance(cap)&&restored.sites().empty());
+    }
     // Zero-clock halt differs from live seed; a source stack fault remains
     // a trap, not a halt. Both must survive the persisted readout.
     for(auto op:{T::Op::halt,T::Op::ret}){

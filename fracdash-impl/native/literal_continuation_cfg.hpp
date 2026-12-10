@@ -559,6 +559,61 @@ inline std::optional<std::size_t> ownerDepth(const EpochHistory& e,const Nat& ge
         if(e.suspended[e.suspended.size()-1-d]==generation)return d;
     return std::nullopt;
 }
+// Original call-site codes are historical identities. Two different
+// sites can decode to equal source Frame values (same resume and dst).
+// Reconstruct the code path from actual source occurrences, not by
+// inverting the projected Frame or guessing from its saved words.
+using SiteHistory=std::vector<std::size_t>;
+inline SiteHistory siteStep(const Layout& l,SiteHistory sites,const T::State& before,const T::State& after){
+    if(after.status==T::Status::trapped)return sites;
+    const auto op=l.source.at(before.pc).op;
+    if(op==T::Op::call||op==T::Op::callLocal){
+        const auto it=std::find(l.sites.begin(),l.sites.end(),before.pc);
+        need(it!=l.sites.end(),"missing original call site");
+        sites.push_back(static_cast<std::size_t>(it-l.sites.begin()));
+    }else if(op==T::Op::ret){
+        need(!sites.empty(),"site history return");sites.pop_back();
+    }
+    return sites;
+}
+inline std::optional<Nat> packSourceFrames(const Layout& l,const T::State& source,const SiteHistory& sites){
+    if(sites.size()!=source.stack.size()||l.wordRadix<256||!l.siteRadix)return std::nullopt;
+    Nat rank=1;
+    for(std::size_t j=0;j<sites.size();++j){
+        const auto site=sites[j];if(site>=l.sites.size()||site>=l.siteRadix)return std::nullopt;
+        const auto& row=l.source.at(l.sites[site]);const auto& frame=source.stack[j];
+        if(row.op!=T::Op::call&&row.op!=T::Op::callLocal)return std::nullopt;
+        const auto owned=row.op==T::Op::callLocal?row.b:0;
+        if(frame.dst!=row.dst||frame.resume!=row.no||frame.saved.size()!=l.base.registers||
+           frame.savedMemory.size()!=owned)return std::nullopt;
+        for(const auto& w:frame.savedMemory)rank=rank*l.wordRadix+wide::value(w.digits());
+        for(const auto& w:frame.saved)rank=rank*l.wordRadix+wide::value(w.digits());
+        rank=rank*l.siteRadix+site;
+    }
+    return rank;
+}
+// Exact complete valuation relation at an independently interpreted
+// source boundary. The occurrence/status is not recovered from the
+// valuation alone. Last effect/wrap lanes are projections of the
+// retained source logs; history itself remains in source replay.
+inline bool sourceMatches(const Layout& l,const G::State& s,const T::State& t,const SiteHistory& sites){
+    if(!boundary(l,s)||t.pc>=l.source.size()||t.regs.size()!=l.base.registers||t.memory.size()!=l.base.memory)return false;
+    const auto trap=trapSource(l,s.pc);
+    if(t.status==T::Status::trapped){
+        if(!trap||*trap!=t.pc||l.trapFault[t.pc]!=t.fault)return false;
+    }else{
+        if(trap||s.pc!=t.pc||t.fault!=T::Fault::none)return false;
+        if(t.status==T::Status::halted&&(l.source[t.pc].op!=T::Op::halt||!t.stack.empty()||G::scan(l.base.rules,s).second))return false;
+    }
+    for(std::size_t i=0;i<t.regs.size();++i)if(s.lanes[i]!=t.regs[i].digits())return false;
+    for(std::size_t i=0;i<t.memory.size();++i)if(s.lanes[t.regs.size()+i]!=t.memory[i].digits())return false;
+    const Nat wrap=!t.wraps.empty()&&t.wraps.back()?1:0;
+    if(wide::value(s.lanes[l.base.wrap])!=wrap)return false;
+    const Nat effect=t.effects.empty()?Nat(0):wide::value(t.effects.back().digits());
+    if(wide::value(s.lanes[l.base.effect])!=effect)return false;
+    auto rank=packSourceFrames(l,t,sites);
+    return rank&&wide::value(s.lanes[l.stack])==*rank;
+}
 // The original finite mixed-radix carrier has site-dependent frame
 // width. Reopen an ancestor without materialising unrelated frame words.
 // PNPStandardStackCandidateRunExact retains the analogous extent on the
