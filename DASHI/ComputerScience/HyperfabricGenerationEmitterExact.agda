@@ -678,3 +678,161 @@ module Fixture (reg wrap effect stack arg nextGen : Nat) where
       (joinPath
         (2 , (130 ∷ 131 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
         (popLoop rank generation))
+
+
+  -- Push digit: retain the entire current generation during the
+  -- positive guard, then divide by two through the actual three drains.
+  binarySplit : (g q t : Nat) → G.B.pop g ≡ (q , t) → g ≡ q * 2 + t
+  binarySplit g q t eq =
+    trans (sym (G.B.pushPop g))
+      (trans (cong (λ x → G.B.push (proj₁ x) (proj₂ x)) eq) (+-comm t (q * 2)))
+
+  pushGuard : (rank g : Nat) → (Σ Nat (λ n → g ≡ suc n)) →
+    Path (st 46 g rank zero zero) (st 47 g rank zero zero)
+  pushGuard rank .(suc n) (n , refl) =
+    2 , (54 ∷ 55 ∷ [], E.tick refl refl (E.tick refl refl (E.end _)))
+
+  binaryQuotient : (q t rank : Nat) → t < 2 →
+    Path (st 47 (q * 2 + t) rank zero zero) (st 52 t rank zero q)
+  binaryQuotient q t rank small = A.double (suc q) , (ords 58 q ,
+    subst (λ v → E.Interior (st 47 (q * 2 + t) rank zero zero)
+      (A.double (suc q)) (ords 58 q) v)
+      (cong (λ x → st 52 t rank zero x)
+        (trans (+-identityʳ (q * 1)) (*-identityʳ q)))
+      (pushDigitQuotRaw q t rank zero zero small))
+
+  binaryDivision : (g q t rank : Nat) → t < 2 →
+    G.B.pop g ≡ (q , t) →
+    Path (st 47 g rank zero zero) (st 58 q rank t zero)
+  binaryDivision g q t rank small eq =
+    subst (λ x → Path (st 47 x rank zero zero) (st 58 q rank t zero))
+      (sym (binarySplit g q t eq))
+      (joinPath (binaryQuotient q t rank small)
+        (joinPath
+          (subst (λ x → Path (st 52 t rank zero q) (st 55 zero rank x q))
+            (+-identityʳ t) (pushDigitRem t rank zero q))
+          (subst (λ x → Path (st 55 zero rank t q) (st 58 x rank t zero))
+            (+-identityʳ q) (pushDigitBack q zero rank t))))
+
+  -- Scale rank by three, append one, then move the actual remainder
+  -- bit. The final pair returns to a clean semantic iteration head.
+  appendDigit : (rank q t : Nat) →
+    Path (st 58 q rank t zero) (st 46 q (G.T.push rank (suc t)) zero zero)
+  appendDigit rank q t =
+    joinPath
+      (subst (λ x → Path (st 58 q rank t zero) (st 61 q zero t x))
+        (+-identityʳ (rank * 3)) (pushScaleOut rank q t zero))
+      (joinPath
+        (subst (λ x → Path (st 61 q zero t (rank * 3)) (st 64 q x t zero))
+          (+-identityʳ (rank * 3)) (pushScaleBack (rank * 3) q zero t))
+        (joinPath
+          (2 , (78 ∷ 79 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+          (joinPath
+            (subst (λ x → Path (st 67 q (suc (rank * 3)) t zero) (st 69 q x zero zero))
+              (+-suc t (rank * 3)) (pushMove t q (suc (rank * 3)) zero))
+            (2 , (84 ∷ 85 ∷ [], E.tick refl refl (E.tick refl refl (E.end _)))))))
+
+  pushLoopState : Nat → Nat → N.State
+  pushLoopState rank g = st 46 g rank zero zero
+
+  pushExitState : Nat → N.State
+  pushExitState rank = st 48 zero rank zero zero
+
+  pushBitStage : (rank g rest : Nat) (b : G.Bit) →
+    (Σ Nat (λ n → g ≡ suc n)) →
+    G.B.pop g ≡ (rest , G.bit b) →
+    Path (pushLoopState rank g) (pushLoopState (G.T.push rank (G.trit b)) rest)
+  pushBitStage rank g rest b positive eq =
+    joinPath (pushGuard rank g positive)
+      (joinPath (binaryDivision g rest (G.bit b) rank (G.bitBound b) eq)
+        (appendDigit rank rest (G.bit b)))
+
+  pushZeroStage : (rank : Nat) →
+    Path (pushLoopState rank zero) (pushExitState rank)
+  pushZeroStage rank =
+    2 , (56 ∷ 57 ∷ [], E.tick refl refl (E.tick refl refl (E.end _)))
+
+  module ActualPush = Ambient.Push pushLoopState pushExitState pushBitStage pushZeroStage
+
+  pushLoop : (rank generation : Nat) →
+    Path (pushLoopState (G.T.push rank zero) generation)
+      (pushExitState (G.packNatural rank generation))
+  pushLoop = ActualPush.exactNatural
+
+  pushDelimiter : (rank generation : Nat) →
+    Path (st 37 generation rank zero zero)
+      (pushLoopState (G.T.push rank zero) generation)
+  pushDelimiter rank generation =
+    joinPath
+      (subst (λ x → Path (st 37 generation rank zero zero) (st 40 generation zero zero x))
+        (+-identityʳ (rank * 3)) (pushDelimiterOut rank generation zero zero))
+      (joinPath
+        (subst (λ x → Path (st 40 generation zero zero (rank * 3)) (st 43 generation x zero zero))
+          (+-identityʳ (rank * 3)) (pushDelimiterBack (rank * 3) generation zero zero))
+        (2 , (52 ∷ 53 ∷ [], E.tick refl refl (E.tick refl refl (E.end _)))))
+
+  -- Fresh issuance uses the actual copyAdd and monotone increment.
+  -- Its next-generation lane is explicitly varying, unlike the
+  -- preceding digit loops, which preserve it definitionally.
+  issueState : Nat → Nat → Nat → Nat → Nat → N.State
+  issueState pc c r w n = pc , (reg v∷ wrap v∷ effect v∷ zero v∷ zero v∷ zero v∷
+    stack v∷ w v∷ arg v∷ zero v∷ c v∷ n v∷ r v∷ zero v∷ v[])
+
+  issueCapture : (n c r w : Nat) →
+    E.Interior (issueState 48 c r w n) (A.double (suc n)) (ords 86 n)
+      (issueState 73 (n + c) r (n + w) zero)
+  issueCapture zero c r w = E.tick refl refl (E.tick refl refl (E.end _))
+  issueCapture (suc n) c r w =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (issueState 48 (suc c) r (suc w) n)
+        (A.double (suc n)) (ords 86 n) t)
+        (cong₂ (λ x y → issueState 73 x r y zero) (+-suc n c) (+-suc n w))
+        (issueCapture n (suc c) r (suc w))))
+
+  issueRestore : (w c r n : Nat) →
+    E.Interior (issueState 73 c r w n) (A.double (suc w)) (ords 90 w)
+      (issueState 76 c r zero (w + n))
+  issueRestore zero c r n = E.tick refl refl (E.tick refl refl (E.end _))
+  issueRestore (suc w) c r n =
+    E.tick refl refl (E.tick refl refl
+      (subst (λ t → E.Interior (issueState 73 c r w (suc n))
+        (A.double (suc w)) (ords 90 w) t)
+        (cong (λ x → issueState 76 c r zero x) (+-suc w n))
+        (issueRestore w c r (suc n))))
+
+  issueFresh : (rank : Nat) →
+    Path (pushExitState rank) (issueState 79 nextGen rank zero (suc nextGen))
+  issueFresh rank =
+    joinPath
+      (A.double (suc nextGen) , (ords 86 nextGen ,
+        subst (λ t → E.Interior (issueState 48 zero rank zero nextGen)
+          (A.double (suc nextGen)) (ords 86 nextGen) t)
+          (cong₂ (λ c w → issueState 73 c rank w zero)
+            (+-identityʳ nextGen) (+-identityʳ nextGen))
+          (issueCapture nextGen zero rank zero)))
+      (joinPath
+        (A.double (suc nextGen) , (ords 90 nextGen ,
+          subst (λ t → E.Interior (issueState 73 nextGen rank nextGen zero)
+            (A.double (suc nextGen)) (ords 90 nextGen) t)
+            (cong (λ n → issueState 76 nextGen rank zero n) (+-identityʳ nextGen))
+            (issueRestore nextGen nextGen rank zero)))
+        (2 , (94 ∷ 95 ∷ [], E.tick refl refl (E.tick refl refl (E.end _)))))
+
+  -- Complete actual pushGeneration submacro, including delimiter and
+  -- issuance. The ordinary frame rank and all public lanes are carried.
+  pushGeneration : (rank generation : Nat) →
+    Path (st 37 generation rank zero zero)
+      (issueState 79 nextGen (G.packNatural rank generation) zero (suc nextGen))
+  pushGeneration rank generation =
+    joinPath (pushDelimiter rank generation)
+      (joinPath (pushLoop rank generation) (issueFresh (G.packNatural rank generation)))
+
+  -- Direct original-clock witness and ordinal word are retained by
+  -- Path, with no separate assumed loop endpoint.
+  pathRun : ∀ {v t} → Path v t →
+    Σ Nat (λ n → A.run n E.scan v ≡ just t)
+  pathRun (n , (os , p)) = n , interiorRun p
+    where
+    interiorRun : ∀ {v t n os} → E.Interior v n os t → A.run n E.scan v ≡ just t
+    interiorRun (E.end v) = refl
+    interiorRun (E.tick {v = v} inside chosen rest) rewrite chosen = interiorRun rest
