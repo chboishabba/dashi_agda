@@ -266,3 +266,156 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
     result rewrite L.getOther dst src (λ e → sd (sym e)) zero xs
       | L.getPut dst zero xs | +-identityʳ (L.get src xs) =
       L.putPut dst zero (L.get src xs) xs
+
+
+  -- Scale the actual rank through the work lane, then restore it.
+  scale : (rank work : F.Fin n) → (rank ≡ work → ⊥) →
+    (b q m t : Nat) → Drain zero rank ((work , b) ∷ []) q m →
+    Drain zero work ((rank , 1) ∷ []) m t →
+    (xs : Vector) → L.get work xs ≡ zero →
+    Path (q , xs) (t , L.put rank (L.get rank xs * b) xs)
+  scale rank work apart b q m t out back xs clean =
+    subst (λ v → Path (q , xs) (t , v)) result
+      (joinPath (move rank work b q m out xs)
+        (move work rank 1 m t back mid))
+    where
+    v = L.get rank xs * b
+    mid = moveEnd rank work b xs
+    wr : L.get work mid ≡ v
+    wr = trans (L.getOther rank work apart zero _)
+      (trans (L.getPut work (v + L.get work xs) xs)
+        (trans (cong (v +_) clean) (+-identityʳ v)))
+    rr : L.get rank mid ≡ zero
+    rr = L.getPut rank zero _
+    installed : L.get work mid * 1 + L.get rank mid ≡ v
+    installed rewrite wr | rr | *-identityʳ v = +-identityʳ v
+    result : moveEnd work rank 1 mid ≡ L.put rank v xs
+    result = vectorEq _ _ point
+      where
+      point : (i : F.Fin n) → L.get i (moveEnd work rank 1 mid) ≡ L.get i (L.put rank v xs)
+      point i with work FP.≟ i | rank FP.≟ i
+      ... | yes refl | yes eq = ⊥-elim (apart eq)
+      ... | yes refl | no neq =
+        trans (L.getPut work zero _) (sym (trans (L.getOther rank work neq v xs) clean))
+      ... | no neq | yes refl =
+        trans (L.getOther work rank neq zero _)
+          (trans (L.getPut rank _ mid) (trans installed (sym (L.getPut rank v xs))))
+      ... | no nw | no nr =
+        trans (L.getOther work i nw zero _)
+          (trans (L.getOther rank i nr _ mid)
+            (trans (L.getOther rank i nr zero _)
+              (trans (L.getOther work i nw _ xs)
+                (sym (L.getOther rank i nr v xs)))))
+
+  -- Push uses the existing scale path and the actual digit move.
+  push : (rank work digit : F.Fin n) →
+    (rank ≡ work → ⊥) → (rank ≡ digit → ⊥) →
+    (b q m p t : Nat) →
+    Drain zero rank ((work , b) ∷ []) q m →
+    Drain zero work ((rank , 1) ∷ []) m p →
+    Drain zero digit ((rank , 1) ∷ []) p t →
+    (xs : Vector) → L.get work xs ≡ zero →
+    Path (q , xs) (t , L.put digit zero
+      (L.put rank (L.get digit xs + L.get rank xs * b) xs))
+  push rank work digit rw rd b q m p t out back install xs clean =
+    subst (λ v → Path (q , xs) (t , v)) result
+      (joinPath (scale rank work rw b q m p out back xs clean)
+        (move digit rank 1 p t install scaled))
+    where
+    scaled = L.put rank (L.get rank xs * b) xs
+    result : moveEnd digit rank 1 scaled ≡
+      L.put digit zero (L.put rank (L.get digit xs + L.get rank xs * b) xs)
+    result rewrite L.getOther rank digit rd (L.get rank xs * b) xs
+      | L.getPut rank (L.get rank xs * b) xs | *-identityʳ (L.get digit xs) =
+      cong (L.put digit zero)
+        (L.putPut rank (L.get rank xs * b) (L.get digit xs + L.get rank xs * b) xs)
+
+  -- The quotient drain is non-unit: it leaves exactly the remainder
+  -- in rank and deposits the quotient in work. Use the existing radix
+  -- arithmetic owner to obtain the decomposition for every rank.
+  quotient : (rank work : F.Fin n) (k q t : Nat) →
+    Drain k rank ((work , 1) ∷ []) q t →
+    (xs : Vector) →
+    Path (q , xs) (t , L.put rank (proj₂ (A.Radix.pop k (L.get rank xs)))
+      (L.put work (proj₁ (A.Radix.pop k (L.get rank xs)) + L.get work xs) xs))
+  quotient rank work k q t d xs =
+    subst (λ v → Path (q , xs) (t , v))
+      (cong (L.put rank r)
+        (trans (singleGain work m 1 xs)
+          (cong (λ x → L.put work (x + L.get work xs) xs) (*-identityʳ m))))
+      (transfer k rank ((work , 1) ∷ []) q t d m r xs
+        (R.popDigitBound (L.get rank xs))
+        (trans (sym (R.pushPop (L.get rank xs))) (+-comm r (m * suc k))))
+    where
+    module R = A.Radix k
+    m = proj₁ (R.pop (L.get rank xs))
+    r = proj₂ (R.pop (L.get rank xs))
+
+  -- The two remaining drains of Builder::pop. No assumed endpoint.
+  pop : (rank work digit : F.Fin n) →
+    (rank ≡ work → ⊥) → (rank ≡ digit → ⊥) → (work ≡ digit → ⊥) →
+    (k q m p t : Nat) →
+    Drain k rank ((work , 1) ∷ []) q m →
+    Drain zero rank ((digit , 1) ∷ []) m p →
+    Drain zero work ((rank , 1) ∷ []) p t →
+    (xs : Vector) → L.get work xs ≡ zero → L.get digit xs ≡ zero →
+    Path (q , xs) (t , L.put digit (proj₂ (A.Radix.pop k (L.get rank xs)))
+      (L.put rank (proj₁ (A.Radix.pop k (L.get rank xs))) xs))
+  pop rank work digit rw rd wd k q m p t div rem back xs wc dc =
+    subst (λ v → Path (q , xs) (t , v)) result
+      (joinPath (quotient rank work k q m div xs)
+        (joinPath (move rank digit 1 m p rem mid)
+          (move work rank 1 p t back mid2)))
+    where
+    module R = A.Radix k
+    u = proj₁ (R.pop (L.get rank xs))
+    v = proj₂ (R.pop (L.get rank xs))
+    mid = L.put rank v (L.put work (u + L.get work xs) xs)
+    mid2 = moveEnd rank digit 1 mid
+    dr : L.get digit mid ≡ zero
+    dr = trans (L.getOther rank digit rd v _)
+      (trans (L.getOther work digit wd _ xs) dc)
+    rr : L.get rank mid ≡ v
+    rr = L.getPut rank v _
+    wr : L.get work mid ≡ u
+    wr = trans (L.getOther rank work rw v _)
+      (trans (L.getPut work (u + L.get work xs) xs)
+        (trans (cong (u +_) wc) (+-identityʳ u)))
+    digitVal : L.get rank mid * 1 + L.get digit mid ≡ v
+    digitVal rewrite rr | dr | *-identityʳ v = +-identityʳ v
+    workVal : L.get work mid2 ≡ u
+    workVal = trans (L.getOther rank work rw zero _)
+      (trans (L.getOther digit work (λ e → wd (sym e)) _ mid) wr)
+    rankVal : L.get work mid2 * 1 + L.get rank mid2 ≡ u
+    rankVal rewrite workVal | L.getPut rank zero _ | *-identityʳ u = +-identityʳ u
+    result : moveEnd work rank 1 mid2 ≡ L.put digit v (L.put rank u xs)
+    result = vectorEq _ _ point
+      where
+      point : (i : F.Fin n) → L.get i (moveEnd work rank 1 mid2) ≡
+        L.get i (L.put digit v (L.put rank u xs))
+      point i with work FP.≟ i | rank FP.≟ i | digit FP.≟ i
+      ... | yes refl | yes eq | _ = ⊥-elim (rw eq)
+      ... | yes refl | no _ | yes eq = ⊥-elim (wd (sym eq))
+      ... | yes refl | no nr | no nd =
+        trans (L.getPut work zero _)
+          (sym (trans (L.getOther digit work nd v _)
+            (trans (L.getOther rank work nr u xs) wc)))
+      ... | no _ | yes refl | yes eq = ⊥-elim (rd (sym eq))
+      ... | no nw | yes refl | no nd =
+        trans (L.getOther work rank nw zero _)
+          (trans (L.getPut rank _ mid2)
+            (trans rankVal (sym (trans (L.getOther digit rank nd v _)
+              (L.getPut rank u xs)))))
+      ... | no nw | no nr | yes refl =
+        trans (L.getOther work digit nw zero _)
+          (trans (L.getOther rank digit nr _ mid2)
+            (trans (L.getOther rank digit nr zero _)
+              (trans (L.getPut digit _ mid) (trans digitVal (sym (L.getPut digit v _))))))
+      ... | no nw | no nr | no nd =
+        trans (L.getOther work i nw zero _)
+          (trans (L.getOther rank i nr _ mid2)
+            (trans (L.getOther rank i nr zero _)
+              (trans (L.getOther digit i nd _ mid)
+                (trans (L.getOther rank i nr v _)
+                  (trans (L.getOther work i nw _ xs)
+                    (sym (trans (L.getOther digit i nd v _) (L.getOther rank i nr u xs))))))))
