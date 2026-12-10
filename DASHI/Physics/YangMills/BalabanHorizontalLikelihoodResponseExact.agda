@@ -334,3 +334,19 @@ annealedRadialContactResidual : ∀ r R →
     - (R + R) * (R + R) * (r - R) * (r - R)
   ≡ (r - R) * (r - R) * (r - R) * (r + R + R + R)
 annealedRadialContactResidual = Ring.solve-∀
+
+-- Full spatial transfer perturbation. Clear the intermediate spectral
+-- denominator before combining the direct and reduced-resolvent terms.
+-- This is algebra only: the finite SU2 spectral-band calculation and
+-- all analytic/physical endpoint estimates are distinct.
+spatialBandCurvatureCleared : ∀ l m →
+  (l + m) * (l - m) + (l + m) * (l + m)
+  ≡ (l + l) * (l + m)
+spatialBandCurvatureCleared = Ring.solve-∀
+
+-- Vacuum subtraction cancels an arbitrary disconnected spectator
+-- count, leaving the shared-neighbour response, without a volume factor.
+spatialBandSpectatorCancellation : ∀ n k r a →
+  a - r + (n - k - 1ℚ) * r + k * a - n * r
+  ≡ a - (r + r) + k * (a - r)
+spatialBandSpectatorCancellation = Ring.solve-∀
