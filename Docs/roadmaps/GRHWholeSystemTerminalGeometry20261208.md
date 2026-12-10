@@ -2873,3 +2873,147 @@ high residual bound. The new remote Dirichlet tail is controlled,
 not the full original signed Weil far-minus-mu channel; the
 latter's strict estimate remains open. Existing imported RH/GRH
 and EP terminal acceptance separate. No SLR development.
+
+
+### 10 December — 369 discrete-to-wave/FFT frozen prime aperture (preferred E0 construction)
+
+Actual donor audit: original WaveAlgorithmLift PR #176 4bd0b695
+(discrete phase, cancellation, retained residual); geometric Fourier
+product/packed-algebra owners on master e9b7d991, blobs 5c295691
+and d951788b; [Fourier roadmap](GeometricFourierWholeSystemP020261205.md).
+The ordinary real translation convolution below is classical harmonic
+analysis, not an assertion of a new E8/Monster action or a GPU speedup.
+Use the original FrozenApertureExact owner on Lean #116, original
+selected W, r=t/16 and pole/prime channels. The prior order-52
+annihilator and normalized punctured-27 derivative polynomial remain
+comparison donors, not required to construct the same nullspace.
+
+**E0 mathematical construction.** Let mu_(h,b) be the three-atom
+probability on s=-h,0,h with weights exp(-b*s)/Z, Z=sum exp(-b*s).
+T_(h,b)g(u)=sum_s mu(s) g(u-s); dual wave transfer is
+M_(h,b)(z)=sum_s mu(s)exp(z*s).
+At z=b±i*xi and xi*h=2*pi*k/3, 3 does not divide k,
+the numerator is 1+omega+omega²=0. The tilt cancels BEFORE taking
+the cubic character. This is the discrete-to-continuous wave weld.
+For moment j, translate u^j exp(z*u), binomial-expand (u+s)^j.
+Output moment has diagonal M(z) and exactly lower moments.
+One vanishing M removes one degree; every other stage preserves
+all previously vanishing lower moments. No derivative of g needed.
+
+Use NINE copies of mu_(2*pi/(3r),0) (kill degrees 0..8 at
+z=±ir,±2ir). For each k=14,15,17,18, use TWO copies with
+h=2*pi/(3*k*r), b=±1/2. These kill z=±1/2±ikr at degree zero.
+Total 17 positive three-tap factors. Opposite tilts are reflected
+partners, so the product probability is even. Real translation
+convolution is commutative; no circular wrap. The 2 online response
+weights and the four even moments use the vanished cos(r u),
+cos(2r u) jets; the actual pole weight is a linear combination
+of cosh(u/2) cos(tu) cos(c r u), c=1,2, and is killed by the
+four original pole frequencies and both real tilts. This is
+exactly the same weight set from the prior order-52 source proof,
+not a new approximate aperture.
+
+For the original even box-convolution flat-top b_p, p=2,3,
+support radius 1/32, plateau radius 1/64, mass 3/32, and original
+derivative bounds (see original #1533 proof
+RHP0GeomFlag32768EqualSplit208AdaptivePrimeE2Source20261123.md),
+define h_p=mu*b_p. It is smooth compact and even; probability
+convolution preserves plateau where all shifts fit. The exact
+shift radius R=(2*pi/(3r))*(50899/5355). For r>=1280,
+R<1/64. For the FULL existing target floor r>=1215 (t>=19440),
+dilate the original base bump around EACH of ±log p by lambda=17/16:
+B((u-log p)/lambda)+B((u+log p)/lambda). The new plateau is
+17/1024, support radius 17/512, mass 51/512. Exact rational
+bound at r=1215 using pi<22/7:
+R<=2239556/136632825<17/1024.
+Thus own prime point is 1, other prime and all n>=4 are zero.
+log 3 <7/6 from the first four positive exp terms, and
+7/6+17/512+17/1024<5/4. All shifted support stays inside the
+EXISTING |u|<=5/4 estimate; log gaps >=1/4 suffice to isolate ports.
+The original b_p construction is mathematical C-infinity,
+not yet a kernel theorem. Using a standard smooth bump instead
+is possible for existence but does not automatically reproduce
+the exact derivative constants. With g_half/g_two the original
+detectors, add independent eps_2 h_2+eps_3 h_3 to EACH. The
+original two responses stay fixed by linearity; once frozen, the
+projective moment and pole differences are linear in the
+perturbation. Hence all original moment/pole fields hold and
+the four prime point controls are independent. This is a
+mathematical inhabitation of the existing frozen carrier, not
+a claim that its Lean record has been elaborated.
+
+**E2 local quantitative improvement.** Nonnegative probability
+convolution preserves mass and is an L1 contraction on every
+derivative because translation commutes with differentiation:
+||h_p^(j)||1 <= ||b_p,lambda^(j)||1
+ <= 4*(17/16)^(1-j)*256^(j-1)*((j-1)!)², j>=1.
+No derivative above the requested order is consumed, no
+H(r) polynomial or 52nd derivative in the port construction.
+For r>=1280 the undilated base gives mass exactly 3/32;
+uniform widened choice for r>=1215 gives mass exactly 51/512.
+The actual original selected-W local port cap C_i<=K||h_i||1/r,
+K=6484375/7134511104, uses only frozen responses, original
+pole coefficients, |u|<=5/4, cosh bound and mass. Reuse it
+unchanged: for all four |eps_i|<=r^-5,
+sum |eps_i|C_i <=4K*(51/512)/r^6
+=110234375/(304405807104*r^6) < (64/100)/r^6 <64m_W.
+Therefore the entire UNATTENUATED original four-port cube
+passes the original local target-positivity gate for every
+t>=19440, not the former t>=88544 or 429936 sufficient
+majorant thresholds. No new prime-phase nonresonance assumption.
+This is the old local physical target gate, not strict signed E3.
+
+**Wave variation and far control on the actual constructed port.**
+For F(z)=integral h_p(u) exp(z u)du, finite translation gives
+F(z)=B(z)*product M_j(z) with the widened base transform B.
+Every probability factor satisfies |M_j(z)|<=exp(|Re z|h_j).
+At z0=±ir,±2ir, the online M_h(z0)=0 and
+|M_h(z0+delta)| <= (2/3)h|delta| exp(h|Re delta|)
+by the integral of the exponential along the segment. Therefore
+|F(z0+delta)| <= (51/512) exp((5/4)|Re delta|)
+ min(1,[(4*pi/(9*r))*|delta|]^9).
+This is an explicit ninth-order complex near-mode bound.
+Ordinary compact-source integration by parts also gives, for
+z!=0 and any j>=1,
+|F(z)| <= exp((5/4)|Re z|)
+ min(51/512,4*(17/16)^(1-j)*256^(j-1)*((j-1)!)²/|z|^j).
+These are source-level variation and derivative estimates; no
+uniform sum against actual zeros/Gamma or post-sixth strict sign
+is inferred just from them. Need propagate actual shifted complex
+arguments, original multiplicities, zero density and signed
+Gamma/prime phase through existing FarExact receiver.
+
+**Implementation and validation.** Existing Lean
+[RiemannSelectedPrimeSensitiveFrozenApertureExact](https://github.com/chboishabba/dashi_lean4/blob/d804ace32d44bbd9ad022f260b74d47914d02578/Synthesis/RiemannSelectedPrimeSensitiveFrozenApertureExact.lean):
+621519d4/3be4101d/fd71e026/ab958581/3720bfe1/d804ace3 add
+actual normalized smooth translation, exact dual Lebesgue pairing,
+complex moment jet recursion, cubic actual phase/online/pole
+addresses, compactness, plateau, even port, derivative chain/L1
+contraction, schedule radius and original rational gate, and
+multiplicative transform. All source candidates, unelaborated;
+direct original response/moment/pole record assembly and exact
+base bump formal construction still required. Prior formal
+order-52 source retained, not claimed paid. Mathlib integration
+translation and complex exponential source attribution retained.
+
+[Executed reference](../../scripts/check_rh_frozen_trit_aperture.py)
+96ccbd78 blob c309c465b2fbac428a67555b8a90d56827649c01:
+timeout90 PASS 34 exact cyclotomic jets/tilt identities and
+rational radius, mass and original unattenuated gate; 172
+floating stage/linear-FFT/mode checks over r=1215,1280,2048,10000.
+Original support grid L=lcm(14,15,17,18)=10710: stride L for
+online and L/k for pole. Sparse three-tap accumulation compared
+against scipy linear FFT convolution, no native/GPU speed claim
+and no rounding used to establish exact zeros. Keep factored
+17 stages; never expand 3^17 terms or use circular FFT alias.
+No new SLR, CI, merge, Lean or Agda run.
+
+**Remaining controlling P0:** E0 kernel weld of explicit base
+and actual frozen record; E2 propagate quantitative port bounds
+into actual zero/Gamma/FarExact and post-sixth budget (local
+positivity and derivative blowup now resolved mathematically);
+E3 obtain strict signed completed zero/Gamma/prime estimate
+uniformly through near double prime phase resonance and
+arbitrarily small horizontal displacement. A fixed nonzero
+prime-channel sign or a mere O(r^-6 log t) absolute estimate
+does not prove E3. No RH/GRH theorem claimed.
