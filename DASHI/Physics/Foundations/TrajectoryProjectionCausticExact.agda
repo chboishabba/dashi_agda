@@ -143,31 +143,28 @@ canonicalProjectionCausticBoundary =
 -- The partition is determined by the projected half-open detector bins.
 -- Its geometric correctness is the numerical producer's obligation.
 module DetectorFluxPartition where
-  open import Data.Nat.Base using (ℕ; zero) renaming (_+_ to _+n_)
-  open import Data.List.Base using (List; []; _∷_)
-  open import Data.Product using (_×_; _,_)
+  open import Data.Nat.Base using () renaming (_+_ to _+n_)
   import Data.Nat.Properties as N
-  open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
 
   data Side : Set where
     left right outside : Side
 
   Atom : Set
-  Atom = Side × ℕ
+  Atom = Side × Nat
 
-  parent : List Atom → ℕ
+  parent : List Atom → Nat
   parent [] = zero
   parent ((left , m) ∷ xs) = m +n parent xs
   parent ((right , m) ∷ xs) = m +n parent xs
   parent ((outside , m) ∷ xs) = parent xs
 
-  leftMass : List Atom → ℕ
+  leftMass : List Atom → Nat
   leftMass [] = zero
   leftMass ((left , m) ∷ xs) = m +n leftMass xs
   leftMass ((right , m) ∷ xs) = leftMass xs
   leftMass ((outside , m) ∷ xs) = leftMass xs
 
-  rightMass : List Atom → ℕ
+  rightMass : List Atom → Nat
   rightMass [] = zero
   rightMass ((left , m) ∷ xs) = rightMass xs
   rightMass ((right , m) ∷ xs) = m +n rightMass xs
@@ -197,7 +194,6 @@ module DetectorFluxPartition where
   -- Pointwise map-error guard on a nonnegative coordinate chart.
   -- With a common measure, these two inclusions give the eroded and
   -- dilated bin mass bounds. No nonsingular inverse is needed.
-  open import Data.Nat.Base using (suc; _≤_; _<_; s≤s)
   addStrict : ∀ e {a b} → a < b → e +n a < e +n b
   addStrict zero p = p
   addStrict (suc e) p = s≤s (addStrict e p)
