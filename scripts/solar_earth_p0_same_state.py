@@ -310,6 +310,50 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
 
 
 
+
+def opposed_port_response(plus, minus, dt, eta):
+    """Same reference and source chart, before quadratic observation.
+    Opposed control schedules must be established by the caller.
+    No finite-difference error enclosure or physical gain claim.
+    """
+    if not np.isfinite(eta) or not 0 <= eta <= 1:
+        raise ValueError("receiver efficiency")
+    for key in ("source_frame_receipt","state_frame_receipt"):
+        if plus[key]!=minus[key]:raise ValueError("mismatched frame")
+    p=plus["arms"]["both"]["history"];m=minus["arms"]["both"]["history"]
+    b=plus["arms"]["natural_only"]["history"]
+    if b!=minus["arms"]["natural_only"]["history"]:
+        raise ValueError("different natural reference")
+    dt=np.asarray(dt,float)
+    if dt.ndim!=1 or len(p)!=len(m) or len(m)!=len(b) or len(b)!=len(dt)+1 or not np.isfinite(dt).all() or np.any(dt<=0):
+        raise ValueError("time support")
+    rows=[]
+    for h,pp,mm,bb in zip(dt,p[1:],m[1:],b[1:]):
+        if pp["time_s"]!=bb["time_s"] or mm["time_s"]!=bb["time_s"] or pp["incident"]!=bb["incident"] or mm["incident"]!=bb["incident"]:
+            raise ValueError("different incident or clock")
+        a=np.asarray(bb["incident"],float)
+        row=dict(time_s=bb["time_s"])
+        for key in ("source_trace","receiver_trace"):
+            x,y,z=[np.asarray(f[key],float) for f in (pp,mm,bb)]
+            if x.ndim!=1 or x.shape!=y.shape or x.shape!=z.shape or not all(np.isfinite(t).all() for t in (x,y,z)):
+                raise ValueError("port support")
+            d=x-z;f=y-z;e=(d+f)/2;o=(d-f)/2
+            if key=="source_trace":
+                terms=[2*h*((a-z)@e),-h*(e@e),-h*(o@o)]
+                odd=2*h*((a-z-e)@o)
+            else:
+                terms=[2*h*eta*(z@e),h*eta*(e@e),h*eta*(o@o)]
+                odd=2*h*eta*((z+e)@o)
+            row[key]=dict(even_field=e.tolist(),odd_field=o.tolist(),
+                even_field_baseline_J=float(terms[0]),even_field_squared_J=float(terms[1]),
+                observation_only_J=float(terms[2]),even_work_J=float(sum(terms)),odd_work_J=float(odd))
+        rows.append(row)
+    names=("even_field_baseline_J","even_field_squared_J","observation_only_J","even_work_J","odd_work_J")
+    return dict(rows=rows,totals={k:{n:sum(r[k][n] for r in rows) for n in names}
+        for k in ("source_trace","receiver_trace")},physical_admission=False,
+        nonlinear_gain_certified=False,decision="UNKNOWN")
+
+
 def export_reference_pumping(path, force_sign=1):
     """Existing radial subcomplex reference; not full planet or RF pump."""
     import json
