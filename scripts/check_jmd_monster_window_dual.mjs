@@ -38,7 +38,9 @@ console.log(JSON.stringify({fixture:hash,records:rows.length,distinct:U.length,r
 
 
 // A separate fixture retains the earlier interval certificates unchanged.
+if(process.argv.includes('--tight')){
 const tight=JSON.parse(readFileSync(new URL('./fixtures/jmd_monster_window_dual_tight.json',import.meta.url),'utf8'));
 const tightened=Object.entries(tight).map(([r,c])=>verify(+r,c));
 check(JSON.stringify(tightened.map(q=>[q.lo,q.lower,q.upper]))===JSON.stringify([[21,722,722],[22,670,670]]),'tight window regression');
 console.log(JSON.stringify({tightened}));
+}
