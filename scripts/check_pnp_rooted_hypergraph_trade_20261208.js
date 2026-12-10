@@ -888,7 +888,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  if(opts.coverF3ComponentTargets&&!opts.coverF3ConditionedReuse)throw Error("component targets admission");
  if(conditionedCap){
   if(!opts.coverF3Global||!ci||!packedAdj||!cellCompose||!opts.coverReplay||!Number.isSafeInteger(conditionedCap)||conditionedCap<1||!Number.isSafeInteger(conditionedSlice)||conditionedSlice<1||conditionedSlice>10000000||!Number.isSafeInteger(conditionedPeriod)||conditionedPeriod<1||!Number.isSafeInteger(conditionedAttempts)||conditionedAttempts<1)throw Error("conditioned global admission");
-  stats.coverF3Conditioned={attempts:0,positive:0,negative:0,empty:0,refused:0,work:0,maxDepth:0,components:0,discovered:0,tamper:0,sharedWork:0,sharedUses:0,sharedPrepared:false,sharedRefused:false,componentProbes:0,componentCompleted:0,componentRefused:0,componentHits:0,componentAcquisitions:0,componentEntries:0};
+  stats.coverF3Conditioned={attempts:0,positive:0,negative:0,empty:0,refused:0,work:0,maxDepth:0,components:0,discovered:0,tamper:0,sharedWork:0,sharedUses:0,sharedPrepared:false,sharedRefused:false,componentProbes:0,componentCompleted:0,componentRefused:0,componentHits:0,componentAcquisitions:0,componentEntries:0,componentDirect:0};
  }
  function conditionedGlobal(r,a,chosen,depth){
   if(!conditionedLeft||!a||depth===0||depth%conditionedPeriod)return null;
@@ -1559,7 +1559,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     // projections on the retained direct sum. Only checked positive
     // sections are memoized, with original eligible IDs and target.
     if(conditioned?.shared?.projection){
-     const state=stats.coverF3Conditioned,shared=conditioned.shared;state.componentProbes++;
+     const state=stats.coverF3Conditioned,shared=conditioned.shared;state.componentProbes++;state.components=Math.max(state.components,shared.components??0);
      let rows=[];for(let t=R;t;){pay(w);let b=t&-t;t^=b;rows.push(rId.get(b))}
      const labels=require('./check_pnp_matroid_discovery_20261209.js').projectComponents(shared.projection,rows,rowList,pay);
      let x=0n,count=1n,ok=!!labels;
@@ -1573,7 +1573,17 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
       let z=shared.memo.get(id);
       if(z){state.componentHits++}
       else{
-       state.componentAcquisitions++;z=local(eligible,label);
+       state.componentAcquisitions++;
+       // Same original support-class product as §142 section(), without
+       // re-entering the source parser for already disjoint classes.
+       let classes=new Map(),union=0n,disjoint=true;
+       for(const v of eligible){pay(w);const u=vr[v],old=classes.get(u);
+        if(old){pay();old.n++}else{if(union&u)disjoint=false;union|=u;classes.set(u,{v,n:1})}}
+       if(union!==label){ok=false;break}
+       if(disjoint){let c=1n,bits=0n;for(const g of classes.values()){
+        pay(w+1+Math.ceil((c.toString(2).length+Math.ceil(Math.log2(g.n+1)))/32));bits|=vb[g.v];if(!opts.coverFirst)c*=BigInt(g.n)}
+        z={count:c,x:bits};state.componentDirect++
+       }else z=local(eligible,label);
        if(!z?.count){ok=false;break}
        // All original nonempty columns in one part, same label, same
        // eligible set. No dependence on the selected history.
