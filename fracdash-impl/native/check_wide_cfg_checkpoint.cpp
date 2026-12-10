@@ -254,6 +254,40 @@ int main(int argc,char** argv){try{
         assert(!H::L::epochInvariant(future));
         assert(h.observe(2,cap)&&h.stopped()&&h.epochs().next==3);++histories;
     }
+    // Nested owned-prefix extents with a shared-suffix write and two
+    // different original site codes. No direct expansion of enormous
+    // literal frame ranks; checked Session replay and bounded points.
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
+        using enum T::Op;
+        for(unsigned value:{0u,1u,7u,255u}){
+            N::typed_cfg::Input x;
+            x.program={row(callLocal,0,0,1,0,{1,{}},{5,{}}),
+                       row(callLocal,0,0,2,0,{2,{}},{4,{}}),
+                       row(store,2,0,0,0,{3,{}}),
+                       row(ret,0,0),row(ret,0,0),row(halt)};
+            x.seed.regs={T::Word(value)};
+            x.seed.memory={T::Word(11),T::Word(23),T::Word(91)};
+            H::Session s(N::typed_cfg::encode(x),packing,true);
+            const std::vector<H::L::SiteHistory> expectedSites{{0},{0,1},{0,1},{0},{},{}};
+            for(std::size_t k=0;k<expectedSites.size();++k){
+                const auto before=s.clock();
+                assert(s.advance(cap));
+                assert(s.sites()==expectedSites[k]);
+                auto p=s.sourceBoundary(k+1);
+                assert(p&&p->occurrence==k+1&&p->literalClock==s.clock());
+                assert(p->valuation==s.state()&&p->sites==s.sites());
+                assert(p->epochs==s.epochs()&&p->source==s.observed());
+                assert(H::L::sourceMatches(s.layout(),s.state(),s.observed(),s.sites()));
+                if(k==5)assert(s.clock()==before);
+                else assert(s.clock()>before);
+                const auto mid=H::Session::decode(s.encode());
+                assert(mid.sites()==s.sites()&&mid.epochs()==s.epochs()&&mid.state()==s.state());
+            }
+            assert(s.stopped()&&s.observed().status==T::Status::halted);
+            assert(s.observed().memory==std::vector<T::Word>({T::Word(11),T::Word(23),T::Word(value)}));
+            assert(s.epochs().current==0&&s.epochs().next==3&&s.epochs().suspended.empty());
+        }
+    }
     // Different original call sites can project to the exact same Frame.
     // The ranked source relation must refuse substituting one site code
     // for the other even when every decoded public source field agrees.
