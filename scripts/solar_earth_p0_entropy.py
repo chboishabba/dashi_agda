@@ -50,8 +50,63 @@ def gradient(N,E,V,c,theta,ref,dN,dE):
         mu+=w*h/n*(1+1/c-e/(c*n));t+=w*h/(c*n)
     if np.any(N+dN<=0): raise ValueError('positive EOS endpoint')
     delta=u*np.expm1((1+1/c)*np.log1p(dN/N)+(dE-E*dN/N)/(c*(N+dN)))
-    norm=dN*dN+dE*dE;corr=np.divide(delta-mu*dN-t*dE,norm,out=np.zeros_like(norm),where=norm>0)
+    norm=dN*dN+dE*dE
+    # The exact AVF integral already has the discrete-gradient identity.
+    # Its finite eight-node quadrature needs a secant correction only when
+    # that correction is numerically resolvable. At vanishing increments
+    # subtracting nearly identical tiny quantities corrupts the force.
+    active=norm>64*np.finfo(float).eps*(N*N+E*E)
+    corr=np.divide(delta-mu*dN-t*dE,norm,out=np.zeros_like(norm),where=active)
     return mu+corr*dN,t+corr*dE,delta
+
+
+def gradient_directional(N,E,V,c,theta,ref,dn,de,dN,dE,ddn,dde):
+    """Analytic directional derivative of the ACTUAL AVF-plus-secant gradient.
+
+    All six direction arrays use the same material frame. The existing
+    eight-node quadrature is differentiated node by node. The secant
+    correction is differentiated on its resolved branch; on the small-step
+    branch the forward algorithm sets it to zero too. No smoothness claim
+    is made on the cutoff boundary or through depleted inventories.
+    """
+    N,E,dn,de,dN,dE,ddn,dde=map(lambda x:np.asarray(x,float),
+                                (N,E,dn,de,dN,dE,ddn,dde))
+    if not all(z.shape==N.shape for z in (E,dn,de,dN,dE,ddn,dde)):
+        raise ValueError("AVF direction shape")
+    if np.any(N<=0) or np.any(N+dn<=0):
+        raise ValueError("positive AVF segment")
+    u=energy(N,E,V,c,theta,ref)
+    du=energy_directional(N,E,V,c,theta,ref,dN,dE)
+    mu=np.zeros_like(N);t=mu.copy();dmu=mu.copy();dt=mu.copy()
+    nodes,weights=leggauss(8)
+    c=np.asarray(c,float)
+    for a,w in zip((nodes+1)/2,weights/2):
+        ni=N+a*dn;ei=E+a*de
+        dni=dN+a*ddn;dei=dE+a*dde
+        ui=energy(ni,ei,V,c,theta,ref)
+        dui=ui*((1+1/c-ei/(c*ni))*dni/ni+dei/(c*ni))
+        ratio=ui/ni;dratio=dui/ni-ui*dni/(ni*ni)
+        factor=1+1/c-ei/(c*ni)
+        dfactor=-dei/(c*ni)+ei*dni/(c*ni*ni)
+        mu+=w*ratio*factor
+        t+=w*ratio/c
+        dmu+=w*(dratio*factor+ratio*dfactor)
+        dt+=w*dratio/c
+    lr=(1+1/c)*np.log1p(dn/N)+(de-E*dn/N)/(c*(N+dn))
+    dlr=(1+1/c)*((dN+ddn)/(N+dn)-dN/N)+(
+        (dE+dde)/(N+dn)-(E+de)*(dN+ddn)/(N+dn)**2
+        -dE/N+E*dN/N**2)/c
+    delta=u*np.expm1(lr)
+    ddelta=du*np.expm1(lr)+(u+delta)*dlr
+    norm=dn*dn+de*de
+    active=norm>64*np.finfo(float).eps*(N*N+E*E)
+    residual=delta-mu*dn-t*de
+    dresidual=ddelta-dmu*dn-mu*ddn-dt*de-t*dde
+    dnorm=2*(dn*ddn+de*dde)
+    corr=np.divide(residual,norm,out=np.zeros_like(norm),where=active)
+    dcorr=np.divide(dresidual-corr*dnorm,norm,
+                    out=np.zeros_like(norm),where=active)
+    return dmu+dcorr*dn+corr*ddn,dt+dcorr*de+corr*dde
 
 
 def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None,retain_force=False):
