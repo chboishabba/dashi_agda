@@ -27,7 +27,7 @@ WIRE_EXPECTED = {'Dashi.GRHWireTraceExact.'+n for n in
 MATHLIB = '56a005855ea17e0b0958f73ec801ae140b0a1679'
 VERSION = 'leanprover/lean4:v4.35.0'
 TERMINAL = 'GRHEPAlpogeUnconditionalExact'
-NAMES = ('actual_zero_line', 'actual_principal_source', 'unconditional_ep1',
+NAMES = ('actual_zero_line', 'actual_zeta_zero_line', 'actual_principal_source', 'unconditional_ep1',
          'unconditional_ep3', 'unconditional_least_prime_margin',
          'actual_interval_source', 'actual_li_increment',
          'unconditional_interval_count', 'unconditional_interval_witness',
@@ -155,7 +155,7 @@ def self_test():
     import tempfile
     assert imports('/- import Fake\n /- x -/ -/\nimport A B -- C\npublic import D\n') == ['A','B','D']
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
-    assert len(EXPECTED) == 60 and len(audit(good)) == len(EXPECTED)
+    assert len(EXPECTED) == 61 and len(audit(good)) == len(EXPECTED)
     wire_good='\n'.join(f"'{n}' does not depend on any axioms" for n in sorted(WIRE_EXPECTED))
     assert len(WIRE_EXPECTED)==52 and len(audit(wire_good,WIRE_EXPECTED))==52
     try: audit(wire_good.replace('does not depend on any axioms','depends on axioms: [sorryAx]',1),WIRE_EXPECTED)
