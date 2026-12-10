@@ -8,7 +8,7 @@ import sympy as sp
 
 # Exact interior quadrature on each polynomial segment, degree <= 10.
 x=sp.symbols('x'); nodes=[F(j,12) for j in range(1,12)]
-weights=[F(sp.integrate(sp.expand(sp.prod((x-sp.Rational(b))/(sp.Rational(a)-sp.Rational(b)) for j,b in enumerate(nodes) if i!=j)),(x,0,1))) for i,a in enumerate(nodes)]
+weights=[F(sp.integrate(sp.expand(sp.prod((x-sp.Rational(b))/(sp.Rational(a)-sp.Rational(b)) for j,b in enumerate(nodes) if j!=i)),(x,0,1))) for i,a in enumerate(nodes)]
 assert all(sum(w*v**k for w,v in zip(weights,nodes))==F(1,k+1) for k in range(11))
 def integ(f,a,b,cuts=()):
     if b<a:return -integ(f,b,a,cuts)
