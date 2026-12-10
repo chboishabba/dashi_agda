@@ -42,6 +42,29 @@ def incidence():
             assert np.max(abs(w.plaq(U,i,j)-w.plaq(V,i,j)))<2e-14;n+=np.prod(L)
     return n
 
+def coarse_moments():
+    n=0;L=(4,4,4,6)
+    for _ in range(8):
+        U=w.rand((4,)+L);g=w.rand(L)
+        g[:,:,:,::2]=[1,0,0,0];g[:,:,:,1::2]=U[3][:,:,:,::2]
+        V=np.stack([w.mul(w.mul(g,U[i]),w.cj(w.sh(g,i))) for i in range(4)])
+        H=V[3][:,:,:,1::2];left=V[:3,:,:,:,::2];M=[];loss=[]
+        for i in range(3):
+            u=left[i];v=w.mul(w.mul(H,w.sh(u,3)),w.cj(w.sh(H,i)));r=np.linalg.norm(u+v,axis=-1)/2
+            m=u.copy();mask=r>1e-14;m[mask]=(u+v)[mask]/(2*r[mask,None]);r[~mask]=0
+            fine=2-w.plaq(U,i,3)[:,:,:,::2]-w.plaq(U,i,3)[:,:,:,1::2]
+            assert np.all((1-(u*v).sum(axis=-1))/2<=fine+1e-14);n+=fine.size
+            assert np.all(2*(1-r)<=fine+1e-14);n+=fine.size
+            assert np.all(1-(m*u).sum(axis=-1)<=fine/2+1e-14);n+=fine.size
+            M.append(m);loss.append(fine)
+        M=np.array(M)
+        for i,j in ((0,1),(0,2),(1,2)):
+            fine=loss[i]+w.sh(loss[j],i)+w.sh(loss[i],j)+loss[j]
+            assert np.all(1-w.plaq(M,i,j)<=5*(1-w.plaq(left,i,j)+fine/2)+1e-14);n+=fine.size
+    return n
+
+
+
 def quadrature():
     # Two adjacent spatial squares sharing edge 1. Finite product nodes, not certified Haar.
     N=7;idx=np.array(list(product(range(4),repeat=N)));nodes=w.rand((N,4))
@@ -72,4 +95,5 @@ def quadrature():
 if __name__=='__main__':
     print('PASS exact rational midpoint inequalities:',scalar())
     print('PASS original quaternion gauge/incidence comparisons:',incidence())
+    print('PASS coarse kinetic and midpoint plaquette comparisons:',coarse_moments())
     n,e=quadrature();print('PASS finite interacting two-square quadrature assertions:',n);print('maximum absolute kinetic discrepancy (not an error bound):',e)
