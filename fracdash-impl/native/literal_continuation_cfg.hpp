@@ -251,7 +251,7 @@ public:
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateLiteralTable(p());
+        G::validateGeneratedPairs(p());
     }
     // Append a finite original-rule macro for a fixed coordinate and
     // runtime ancestor depth. Its reverse stack uses the same radix chart,
@@ -342,7 +342,7 @@ public:
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateLiteralTable(p());
+        G::validateGeneratedPairs(p());
         return {entry,success,failure,depth,value,suffix};
     }
     // Resolve stable owner identity to the actual current relative depth
@@ -390,7 +390,7 @@ public:
         pair(drain(clean,edit.depth,1),edit.failure);
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateLiteralTable(p());
+        G::validateGeneratedPairs(p());
         return {edit,entry,owner,holder};
     }
     Layout finish(){return std::move(l_);}

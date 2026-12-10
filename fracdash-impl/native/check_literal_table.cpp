@@ -44,6 +44,24 @@ int main(){
     reject([](auto& x){x.index[2].push_back(0);});
     reject([](auto& x){x.index.pop_back();});
     reject([](auto& x){x.scratch=std::numeric_limits<std::size_t>::max();});
+    // Same structural gate as the actual graph, typed and wide emitters.
+    const auto generated=G::compile({{G::Kind::input,0,0},{G::Kind::constant,7,0},{G::Kind::add,0,1}},1);
+    G::validateGeneratedPairs(generated);
+    std::size_t pairRefused=0;
+    auto rejectPair=[&](auto change){
+        auto bad=generated;change(bad);
+        bad.index.assign(bad.controls,{});
+        for(std::size_t i=0;i<bad.rules.size();++i)bad.index.at(bad.rules[i].source).push_back(i);
+        G::validateLiteralTable(bad); // these are valid literal tables
+        try{G::validateGeneratedPairs(bad);}
+        catch(const std::invalid_argument&){++pairRefused;return;}
+        throw std::logic_error("admitted nonprivate generated stage");
+    };
+    rejectPair([](auto& x){x.rules.pop_back();});
+    rejectPair([](auto& x){std::swap(x.rules[1],x.rules[3]);});
+    rejectPair([](auto& x){x.rules[3].target=x.rules[0].target;});
+    rejectPair([](auto& x){x.rules[2].source=x.rules[0].target;});
+    need(pairRefused==4);
     need(cases==75&&refused==11);
-    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<"\n";
+    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<"\n";
 }

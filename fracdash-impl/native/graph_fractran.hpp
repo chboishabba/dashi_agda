@@ -56,6 +56,23 @@ inline void validateLiteralTable(const Compiled& c){
         if(cursor[q]!=c.index[q].size())
             throw std::invalid_argument("literal extra ordinal");
 }
+// Every emitter pair has a private intermediate control: exactly one
+// incoming edge (the preceding ordinal) and one outgoing edge (the
+// following ordinal). This is stronger than generic literal validity.
+// Do not apply it to arbitrary FRACTRAN tables supplied by callers.
+inline void validateGeneratedPairs(const Compiled& c){
+    validateLiteralTable(c);
+    if(c.rules.size()%2)throw std::invalid_argument("generated pair count");
+    std::vector<std::size_t> incoming(c.controls);
+    for(const auto& r:c.rules)++incoming[r.target];
+    for(std::size_t i=0;i<c.rules.size();i+=2){
+        const auto& first=c.rules[i];const auto& second=c.rules[i+1];
+        const auto mid=first.target;
+        if(second.source!=mid||incoming[mid]!=1||
+           c.index[mid].size()!=1||c.index[mid][0]!=i+1)
+            throw std::invalid_argument("generated private intermediate");
+    }
+}
 inline Counter word(unsigned n) {Counter c;while(n--)c.increment();return c;}
 inline Compiled compile(const Graph& g,std::size_t inputs) {
     if(g.empty()||g.size()>(std::numeric_limits<std::size_t>::max()-1)/24)
@@ -99,7 +116,7 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
     }
     c.index.resize(c.controls);
     for(std::size_t i=0;i<c.rules.size();++i)c.index[c.rules[i].source].push_back(i);
-    validateLiteralTable(c);
+    validateGeneratedPairs(c);
     return c;
 }
 inline State seed(const Compiled& c,const std::vector<unsigned>& input) {
