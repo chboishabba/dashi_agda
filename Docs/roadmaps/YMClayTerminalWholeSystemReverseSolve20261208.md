@@ -1,6 +1,26 @@
 # Terminal whole-system reverse-solve / max-cut — 8 December 2026
 
-## CURRENT controlling completion cut — 10 December 2026: full-weight paired square and exact exit lemmas
+
+## Current controlling phase and exact-lemma reconciliation — 10 December 2026 (LRB1–5)
+
+Read with [Paper 3 integrated result/evidence](../papers/live/Paper3YangMillsClayDraft.md) and [P.408 proof](../physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md). Entry #1589 9c92da81. This table supersedes older priority statements, not source proofs. CS1–3, six-path collective.two.exterior, RLD1–4, RLA1–4 and LRB1–5 are the successive actual reductions. Pairing is exact without Wilson-law symmetry, but favourable local joint pairing is refuted. RLD integrates an extensive original link family; RLA localizes large connected rough components under P.355 and bounds the annealed normalized-coordinate Hessian difference, not H_G. LRB identifies the actual long-range joint observable; fixed-period ratio monotonicity cannot transfer short-distance signs to growing periods. Reported finite continuous Wilson diagnostic inconclusive. Replayed committed periodic ratio source: 9000 assertions PASS, matching blob 8abe42cffaf2567d4cfa8f3487b9a98e27a82b3c. Historical other checks not replayed here.
+
+| Exact obligation | Reconciled payment / exit |
+| --- | --- |
+| A0.1 | Reviewed donor applicability to original selected Wilson family still open. |
+| A0.2 / C1 | Actual nontrivial continuum fields, reconstruction axioms, compatible ordered limits and same witness open. |
+| G1 | Compact-group pairing/disintegration and conditional minimum-defect estimates available; actual all-group moment, construction and physical bounds remain open. |
+| B1.1 | Exact raw-link and parity marked covariance transport available; literal complete physical H/H*, both arcs and common source/partition evaluation remain open. |
+| B1.2 | Extensive rough localization conditional on P.355; actual physical clock, norm/mark calibration, dense family and compatible volume/width calendar remain open. |
+| B2.1 | Exact induced mixed action, connected rough estimates, annealed Hessian and LRB paired physical forms available at their stated scopes. Missing actual regular neutral backbone signed marked response including cross-cubic, odd mark and surviving rough terms. |
+| B2.2 / L5 | **Open:** prove common eta_G>0 for mesh-first limsup [(1-q)^2 D_j-q E_j]_+ <= exp(-eta_G p+o_H(p)), or existing sufficient direct route, through prescribed period/volume/width limits. |
+| B3.1 | Existing spectral receiver conditional; actual same H_G, fixed moments, dense synthesis and full vacuum correspondence required. |
+| V1 / V2 | Analytic and formal acceptance, independent review and publication remain open; finite tests are not kernel receipts. |
+
+Priority: lanes 1–3 jointly bound actual D/E on the same reflected separator and increasing physical separation. Use the original full normalized action/marks, not a sum of local contraction claims. On the numerical lane use exact conditional replicas or certified mixing and joint errors; no finite short-chain sign is an exit criterion. Advance original source and all-group/density/clock audits in parallel when existing owners permit. B2.1 and L5 are one research cut; no new compulsory local-sign or spectral receiver. Both Clay flags false.
+
+
+## Earlier controlling completion cut — 10 December 2026: full-weight paired square and exact exit lemmas
 
 Entry specialist #1589 0e740298b552039043ac8532d2645982cb0ff6ef. Reopened current P.408/CE1–2, PR5/EE1–4, existing phase registry and #1536 (closed, head 884f78d4) / #1444 (open, head cc6c91f9) source descriptions. The latter explicitly retain original continuum, physical and all-group obligations; they are not independent acceptance of A/C. Johl Brown/DASHI, ChatGPT-assisted. Wilson/Balaban, OS, ordinary Haar inversion, parity projection and spectral calculus, distinct reviewed donor/JMD/meta-introspector provenance retained. Official mathematical scope: [Jaffe–Witten / CMI](https://www.claymath.org/millennium/yang-mills-the-maths-gap/), nontrivial QYM on R4 for every compact simple G with positive gap. [Prize rules](https://www.claymath.org/millennium-problems/rules/) are distinct from mathematical closure. No percentage is assigned by counting lemmas.
 

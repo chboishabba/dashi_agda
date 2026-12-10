@@ -1,5 +1,55 @@
 # Paper 3: Four-dimensional quantum Yang–Mills existence, mass gap and local fields from the literal Wilson family
 
+
+## Current controlling result — 10 December 2026: from local pairing to joint long-range physical transfer
+
+This section supersedes older priority statements, not the historical analytical results below. Reconciled all five supplied development reports with specialist PR #1589 at entry head 9c92da81ac82cae0e2dbe834be1c3514466afd16. Full proofs and precise admissions: [P.408 analytical source](../../physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md); [canonical phases, exact remaining lemmas and acceptance cuts](../../roadmaps/YMClayTerminalWholeSystemReverseSolve20261208.md). Johl Brown/DASHI, ChatGPT-assisted; original Wilson/Balaban, reviewed donor/JMD/meta-introspector provenance and classical Haar, heat bath, conditional covariance, spectral calculus and monotone-likelihood-ratio attribution retained.
+
+### Established results and their boundaries
+
+1. **Full-weight pairing (CS1–3).** On the original product-Haar carrier, pair a literal reference-measure-preserving involution with its opposite. Compose even/odd weights by (e,o)(c,d)=(ec+od,ed+oc); integrate the full marked numerator and common denominator, including odd weight times odd mark. No symmetry of the Wilson probability law or OS reflection follows. The cross-cubic residual is precisely the difference between joint and independent pairing.
+2. **Interacting exterior obstruction (CE1–2 and collective.two.exterior).** The selected four-path SU2 root-star admits a favourable nonlinear correction and the five-path symmetric reference family a favourable paired increment. On the six-path chart, with exterior amplitudes h,k, the complete signed coefficient divided by 1-x tends as x->1 to -6671(h²+k²)/512+36545 hk/256. The coherent direction (1,1) gives +14937/128; the opposed direction (1,-1) gives -2701/16. A rational calibration x=99/100 also certifies the coherent positive sign. In the admitted symmetric phase-independent small-amplitude reference family, the strict favourable sign requires E[hk]/E[h²+k²]<6671/73090 when the denominator is nonzero. This is a selected-chart limit, not an actual Wilson exterior estimate. Neither independent loss nor joint parity alone provides a universal favourable response.
+3. **Extensive original Wilson reduction (RLD1–4).** On an even periodic lattice select direction mu and links with transverse checkerboard parity zero; each mu plaquette contains exactly one selected link and the inventory has |Lambda|/2 links. Conditional on the retained links Y the selected integrations factorize exactly. For SU2, Z(b)=2 I_1(|b|)/|b| (Z(0)=1) and E_eff=E_rest-sum_e log Z(b_e). Retain both within-fibre and outer covariance in the complete normalized marked observation. At a cancelled staple configuration, opposite neighbours on sides >=6 give raw mixed curvature -beta² sigma_+ sigma_-/4, of either sign. This refutes pointwise favourable curvature and uniform raw O(beta^-1), not an annealed estimate or a Yang–Mills mass gap. General compact-group conditional integration is exact, but the explicit SU2 estimates do not alone extend to every group.
+4. **Annealed regularity and rough localization (RLA1–4).** Under the actual P.355 all-set moment admission, the disjoint incident plaquette inventories imply P(D_e>=delta for all e in A)<=exp[-(theta beta delta-6J_*)|A|]. The shared-staple graph degree <=90 gives rooted rough-component tail exp(-gamma_beta m), gamma_beta=theta beta delta-6J_*-2 log 90>0. At fixed physical volume and beta(a)->infinity, choose m>=max(1,(4+K)log(1/a)/gamma_beta) to obtain O(a^K) failure and vanishing physical diameter. The normalized-coordinate SU2 estimate ||E(H_eff-H_ref)||_op<=C/beta is for the regularized classical action Hessian on the actual retained marginal. It is not a comparison of physical Hamiltonians, and not an all-group moment proof. Local Gaussian gradient energy moments can coexist with a gapless spectrum. No deletion of the remaining regular/rough action or long-range clustering follows.
+5. **Joint long-range backsolve (LRB1–5).** The actual required observation is the complete reflected second/fourth difference on the same original separator and physical clock, including literal H/H* and both periodic arcs:
+       D_j=C_j-2C_(j+1)+C_(j+2),
+       E_j=D_(j-1)-2D_j+D_(j+1),
+       Q_j=(1-q)^2 D_j-q E_j.
+   On the admitted positive reflected carrier D_j=||P U||², E_j=||P V||² (with literal sum over marked orientations). At fixed period and mark the folded positive spectral mixture implies E/D decreases toward the midpoint of the second difference wherever D>0; no monotonicity across periods follows. Thus short-period favourable sign cannot certify long-range decay. An absolute bound on D may suffice without a ratio bound. Use the actual quarter-period calendar and ordered limits, not a new mandatory midpoint condition.
+
+### Verification: distinguish analytical identities, finite regressions and exploratory physical evidence
+
+| Evidence | Reported result | Scope |
+| --- | --- | --- |
+| CS1–3 parity regression | 3,001 exact assertions | Finite algebra |
+| Six-path exterior regression | 631 exact assertions | Selected bounded chart |
+| RLD regression | 62,993 exact assertions | Finite incidence, moments and covariance |
+| RLA regression | 134,620 exact assertions | Finite algebra/geometry, not verification of the P.355 admission or physical decay |
+| LRB periodic ratio regression | 9,000 exact assertions, independently rerun during this manuscript reconciliation | Rational folded mixtures; [checker](../../../scripts/check_ym_p408_periodic_ratio.py), executed source matches Git blob 8abe42cffaf2567d4cfa8f3487b9a98e27a82b3c |
+| Exploratory continuous SU2 finite Wilson diagnostic | 192 observations, three short chains | Local auxiliary code/results not committed; no mixing certificate or continuum calibration; not independently replayed here |
+
+The earlier four regression counts are historical reports, not newly replayed in this manuscript reconciliation. The LRB gapless image-sum control (t^-8, not the specific JF4 Maxwell geometry) passes the short-period sign through p=128 and fails at p>=256 among the tested periods; the one-energy gapped control remains negative. The reported finite Wilson quarter-period values are:
+
+| Spatial extent / T | beta | Q estimate | Eight-block batch standard error |
+| --- | ---: | ---: | ---: |
+| 4^3 / 16 | 2.3 | +1.88114e-4 | 1.92931e-4 |
+| 4^3 / 32 | 2.3 | +2.17243e-5 | 9.50297e-5 |
+| 4^3 / 32 | 2.6 | -5.62192e-5 | 1.05586e-4 |
+
+The sign is unresolved at this precision; some estimated positive forms were negative due to sampling noise. These are exploratory scatter estimates, not certified confidence bounds. For actual exact independent conditional half-path draws with a common separator, use cross products (or off-diagonal U-statistics) to estimate both D and E without the bias of squared finite sample means. Nested Markov chains require actual mixing/error control. With certified simultaneous errors delta_D,delta_E, the signed upper envelope is (1-q)^2(D_hat+delta_D)-q(E_hat-delta_E).
+
+### Exact outstanding theorem and completion cut
+
+The sole selected B2 terminal L5 is still OPEN. For each compact simple G prove a common eta_G>0 such that for each admitted dense physical word H on the literal original family,
+
+    limsup_(a->0) [ (1-q)^2 D_(j(p))-q E_(j(p)) ]_+
+        <= exp[-eta_G p+o_H(p)],
+
+with the prescribed fixed-p mesh limit, growing period and compatible volume/width removal. Here q in (0,1) is the filter threshold; the resulting physical transfer threshold q_G may be chosen by the existing receiver and need not equal q. Equivalently use an existing sufficient direct D2/soft-forward/late.loss estimate or an actual physical block margin. In the PR5 route the endpoint and complete signed outer restoration are one observation; include full induced regular backbone, rough terms, shared cross-cubic contributions and moving odd marks. Local O(beta^-1) loss at a bounded inventory and annealed Hessian control do not pay the long-range estimate. No separate universal local-sign theorem, CMP116, stationary, Feshbach or UV route is compulsory.
+
+A0.1 donor applicability, A0.2/C1 nontrivial continuum reconstruction, G1 all compact simple groups, B1 actual calibrated dense marks and physical calendar, B3 same-Hamiltonian density/vacuum correspondence, V1 analytic/kernel/independent acceptance remain distinct. On the actual H_G the existing P.84–85/SY3 receiver consumes a common bound d_w(n)<=A_w q_G^n, q_G<1, and yields exclusion of (q_G,1) for T_G=exp(-2h H_G); identification of the full vacuum gives Delta_G>=-log(q_G)/(2h)>0. No new spectral theorem required. Both Clay flags remain false. No new continuous Wilson simulation, Agda/Lean kernel, CI, master mutation, merge or independent acceptance in this manuscript reconciliation.
+
+
 ## 10 December 2026 — controlling whole-system completion cut
 
 [Canonical exact remaining lemmas and acceptance phases](../../roadmaps/YMClayTerminalWholeSystemReverseSolve20261208.md). CS1–3 exact full-weight shared parity on original Haar carrier, no symmetry of original Wilson law assumed: retain even/odd weight and marked products before normalization. Cross-cubic residual is the second-order failure of independent projection. 3001 exact rational tests passed, source-written Agda ring bodies; L5 remains sole selected nonperturbative B producer. Same-source A/C, G1 all compact simple groups, physical volume/clock/dense-word admission and formal/independent acceptance remain separate and open as specified in canonical table. Both Clay flags false. No new continuous Wilson estimate, kernel replay or master change.
