@@ -1,0 +1,51 @@
+# W109 — Explicit subsidiary calibration and represented Ricci residual budget (10 Dec 2026)
+
+Continue [W108](EngineeredGravityF8SubsidiaryBudgetW10820261210.md), [W106](EngineeredGravityF8SubsidiarySourceW10620261210.md), [W97](EngineeredGravityF8OuterSubsidiaryStressJet20261205.md) and [W104](EngineeredGravityF8ConformalWallEnergyW10420261210.md). Entry roadmap blob 6e1538e9c99d77a859ec783d8db90776696dd42b; W108 proof blob 95477c7c705729a84316f1b2bd35ff04cd97d7c1. Master search for subsidiary Gronwall/Robin reopened W97 and W95; no explicit calibrated original covector bound located. Standard covariant wave expansion, integration by parts, Cauchy-Schwarz/Young, Gronwall and interval arithmetic are prior art. New work is their quantitative attachment to the actual F8 connection and signed source receiver, not a new field or continuum model.
+
+## 1. Explicit original covector coefficients
+
+Use W106's normal-parallel orthonormal frame, background Ric=-4g. Set h=1/a, k0=-a/c, kn=-c/a, M_j=-C_j^T where C_j is the original frame connection (M4=0). On Fourier axis 3 the exact wave is
+    (Box+Ric)u=-N^-2 u_tt+u_nn-k²/a² u
+        +(Nt/N³-3h/N)u_t-2M0 u_t/N+(k0+3kn)u_n
+        +2ik M3 u/a+Z u,
+    Z=-(M0)_t/N-M0²+sum_{j=1..3} Mj²-3h M0-4I.
+The connection trace in the wave is 3h e0-(k0+3kn)e4; the covector connection action is included, not a scalar surrogate. Direct expansion compared against independent W106 gauge_jet derivative oracle.
+
+On 1<=t<=1.05 and 0<=n<=1/8 use t<=17/16 (also covers the rounded binary64 endpoint), B=sqrt(1+t²)<=3/2, cosh(n)<=65/64 (series bound 1+1/126), sinh(n)<=1/7 (series bound 8/63), a=t cosh n-B sinh n, c=B cosh n-t sinh n, N=c/B. Then 3/4<=a<=11/10, 1<=c<=3/2, 4/5<=N<=1: c=cosh(asinh(t)-n), c_n=-a; a positive by preceding bounds; N>=1-sinh n>=6/7 and N_n<0. a_t=N>0, M0 norm <=1, M0_t norm=1/(B c²)<=1, Mj norm=sqrt(h²+kn²)<=5/2 for j=1..3 (one row/column coupling to the two orthogonal directions). |k0+3kn|<=7, ||Z||<=5/4+1+3(25/4)+4+4=29. Inner B_wall=diag(-1/beta,-beta,-beta,-beta), beta=sqrt(1+t^-2); ||B_wall||<=2, ||B_wall,t||<=1. All bounds Euclidean component norms in the stated frame, no positivity assertion for Lorentz norms. Rational inequalities checked exactly.
+
+## 2. Calibrated energy estimate
+
+Use W108 E0 with shift 64 and its signed Robin correction, total normal component zero at inner and all total constraint components zero at outer. For sufficiently regular actual reduced solution, write (Box+Ric)u=F (opposite sign in normalized time equation, immaterial for absolute forcing bounds). Coercivity
+    E0 >= (1/2)||N^-1 u_t||²+(1/4)||u_n||²
+          +(1/2)||k u/a||²+16||u||²,
+    |u_parallel(0)|²<=E0.
+Upon differentiation the Nt term cancels derivative of N^-2; the remaining time coefficient -(3h I+2M0)/N is nonpositive in the real energy work since 3h>2||M0||. Derivative of k²/a² contributes nonpositive energy because a_t>0. Original boundary flux -Re<u_t,B_wall u+g> cancels derivative of the homogeneous Robin energy except B_wall,t. Normal drift work <=7 sqrt(2) E0<10 E0, Fourier connection work <=5 E0, Z plus shift 64 work <=93/sqrt(32) E0<17 E0, wall coefficient derivative <=E0/2, bulk forcing <=E0+||F||²/2. Each product bound uses the displayed weighted sum coercivity, not separate duplicated energy; e.g. 0.5||u_t||²+16||u||²<=E0 gives ||u_t||||u||<=E0/sqrt(32). Hence
+    E0' <=34 E0+||F||²/2-Re<u_t(0),g>.
+Set E*=E0+Re<u_parallel(0),g>+|g|². Exact completion
+    E*-3E0/4=(E0-|u_parallel(0)|²)/4+|g+u_parallel(0)/2|²>=0,
+    4 E*-|u_parallel(0)+2g|²=4E0-|u_parallel(0)|²>=0.
+The remaining boundary term Re<u+2g,g_t> <= E*+|g_t|². Therefore E*' <= (34*4/3+1)E*+||F||²/2+|g_t|² <=47 E*+||F||²/2+|g_t|². This constant is a sufficient upper bound, not the actual physical growth exponent. No extra g_tt/k²g loss. Initial E* upper is W108's shifted bulk energy plus 3/2(|u_parallel(0)|²+|g(1)|²).
+
+For A(u)=sym covariant gradient, Frobenius ||A(u)||²<=||nabla u||²<=2||u_t/N||²+||u_n||²+2||ku/a||²+2(1+3*25/4)||u||²<=4E0<=16 E*/3. The independent W106 physical source gap D=G+J_Q=A(V)+Qred-Qraw remains separate. Represented Ricci residual is A(u)-D; Minkowski gives ||R||_L²(t,n)<=sqrt((16/3) integral E* dt)+||D||_L²(t,n). This concerns background linear response plus stored raw source, not actual continuum quadratic curvature, nonlinear or SI response.
+
+## 3. Whole-time-band enclosure
+
+W108 cell budget is cell area times squared uniform component hull; dividing its summed spatial-cell contribution by the exact time-band width h gives a pointwise-in-time upper density (not an arbitrary average of an integral). Sum the independent wall derivative slice once. For each time band define q=(forcing_l2_sq/2+robin_t_l2_sq)/h, positive upper bound. From the initial upper E_i, for 0<=s<=h,
+    E*(t_i+s)<=exp(47s) E_i + (exp(47s)-1) q/47.
+With phi=(exp(47h)-1)/47, end E_(i+1)=exp(47h)E_i+phi q, integral upper=phi E_i+q(phi-h)/47. Use outward interval arithmetic for exp/sqrt and rational binary64 sample widths; sums remain nonnegative. Initial energy counted only once. The bound is nondecreasing, so final upper bounds the slab supremum. Retain per-band integral and source gap; take minimum of two valid squared Minkowski upper bounds: global and sum over separate bands. This preserves independent physical gap without asserting cancellation of unrelated norm upper bounds. No arbitrary acceptance threshold.
+
+## 4. Original zero-state corner conditions
+
+At initial t=1 with p,p_t,m,m_t all zero throughout the collar, p_n and p_nt also zero for smooth data. Original mixed normal Dirichlet demands Qred_an(1,0)=0 for p_tt. Original wall normal demand is dn=E4 C+C^T E4, with nn demand tr(E4 dn)-2V_n (V_n here normal COMPONENT). Time derivative of original material stress at zero state is Tdot_00=-R0, Tdot_ii=R0, Tdot_0i=-Ri,Tdot_i0=Ri, from acceleration R0/K,Ri/w. Hence dn_t=2E4(-3Tdot+tr Tdot I)+E4 Ct+Ct^T E4, nn derivative tr(E4 dn_t)-2(V_n)_t. No metric/position derivative contribution at zero state. Outer initial harmonic demands V(d)=0, time derivative V_t(d)+2N(d)TR(Qred)_0(d)=0, and ten free derivative rows require the free null entries of trace-reversed Qred(d) zero (nonzero common factor -2N). Inner initial total normal time derivative Vt_n+2Qred_0n=0. The exact represented point/time derivatives are taken from the actual sampled packet and exact W99 rational not-a-knot spline. A signed interval excluding zero proves incompatibility for this smooth zero-state class; all exact zero gives only those necessary corner conditions, overlapping intervals undecided. No other corner, Ward, Israel, Gauss or continuum criterion discharged. Conditional energy bound must not be used as existence claim when corners refuse.
+
+## 5. Implementation, tests and visual proof
+
+[Checker](../../scripts/check_engineered_gravity_w109_calibrated_budget.py), 0ae9322e, exact executed blob 00e22ea05952e8f110e80ee29d4d1196985db857. Reuses W108 runner.collect, requires complete matching ledger/source identity and original owner pins, validates original W108/W99 blobs and row coverage, recomputes aggregate and compares canonical ledger. Groups time bands per mode, exact rational widths, directed exp and sqrt, reports calibrated energy and physical residual bound and independent zero-state corner tests. Input sources not changed. No physical/source admission flags. Existing W108 pointwise cell hull inputs trusted conditional on their actual arithmetic and implementation; this is not an independent replay of every cell. Actual source packet and actual W108 ledger absent; full CLI consume path not executed.
+
+Local OPENBLAS_NUM_THREADS=1 timeout 90 with W108 exact local checker/runner, transcribed W99 core and exact pinned W106 plus extracted original material/boundary slice SHA256 a9247815595e7de537d573db171934d8b16dbf0e44816c9f8962921ca6f6e16b: six grouped rational coefficient checks, 27 independent complex covector-wave comparisons (max absolute discrepancy 1.0536712127723509e-8 at high k, relative tolerance 2e-12), five deliberately independent nonzero corner refusal conditions, complete four-cell two-time-band assembly and incomplete coverage refusal, nine original-wall derivative corner comparisons (max absolute 1.407340910475341e-10, fourth-order finite derivative). Initial interval scalar-left multiplication with numpy array refused; corrected before final run. Positive manufactured forcing bands h=.025, density 2 and 4, initial E=1, gap squared .002+.003: endpoint upper 10.9844511148793, integral .20924364074211277, gradient squared upper 1.1159660839579348, combined Ricci squared upper 1.267896441810151. Artificial fixture units, not measured source or physical response. [Visualization generator](../../scripts/visualize_engineered_gravity_w109.py) 37048145, local SVG/PNG generated and inspected from executed JSON, not a proof by pixels. Both Python files compile, checker blob verified. No separate receipt commit.
+
+[Agda exact algebra](../../DASHI/Physics/Gravity/EngineeredGravityF8CalibratedBudgetExact.agda) 08249d71 and [Lean real inequality mirror](https://github.com/chboishabba/dashi_lean4/blob/b4a75afb9e9a57efa0f2a8b64b2ae37c5718f7d2/AgdaMirror/F8CalibratedBudget.lean) b4a75afb source-written square completion, work, rate and gradient reserve; no analytic wave theorem kernel-verified, no CI. No new publication, master mutation or ISO certification.
+
+## 6. Controlling next phase
+
+W108 explicit coefficient constant now paid at written analytic level. W109 calibration closes the source-budget-to-represented-residual map conditional on smooth reduced evolution and corner conditions. No actual source capture available (local checkout/DNS and previous connector/Library search blocker retained). Next pay original W96 capture, W97 actual stress/W105 contact coverage, W108/W109 actual represented time/space cell budget and source/native/continuum discrepancy, W106 W97 actual finite comparison and constrained W104 graph, actual full Ward/Israel/Gauss/skew/corner conditions. Existing D1 weak ADM, D2/D3 nonlinear continuation, G3/G4 native histories, W69 archive and physical preparation/response remain. No additional redundant normal spectral route mandatory. Status partialPaid/sourceBacked, not leafClosed.
