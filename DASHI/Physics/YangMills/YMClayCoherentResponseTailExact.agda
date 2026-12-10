@@ -421,3 +421,15 @@ relativeSourceGramArea : ∀ b d v t →
     (d + t * v) * (d + t * v)
   ≡ b * v - d * d
 relativeSourceGramArea b d v t = Ring.solve-∀ b d v t
+
+
+------------------------------------------------------------------------
+-- BA33–35: scalar square identity underlying the joint spatial-relative
+-- and odd-slice coercivity estimate. The compact filling, chart Hessian,
+-- and covariance localization remain ordinary analytic source results.
+------------------------------------------------------------------------
+
+jointRelativeTemporalSquare : ∀ w u →
+  twoQ * ((w - u) * (w - u)) + twoQ * (u * u) - w * w
+  ≡ (w - twoQ * u) * (w - twoQ * u)
+jointRelativeTemporalSquare w u = Ring.solve-∀ w u
