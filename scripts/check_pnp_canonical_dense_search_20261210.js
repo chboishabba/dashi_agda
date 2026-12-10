@@ -1,0 +1,100 @@
+"use strict";
+// §164 literal canonical dense wire and terminal recovery. Global bank,
+// one real alternative per original exclusive owner row, no skip.
+const M=require("./check_pnp_fixed_owner_tape_20261210.js"),I=require("./check_pnp_canonical_incidence_tape_20261210.js"),C=require("./check_pnp_canonical_cook_cover_20261210.js"),O=require("./check_pnp_occurrence_output_tape_20261210.js");
+const ck=(b,m)=>{if(!b)throw Error(m)};
+function compile(){
+ const old=I.compile(),out=O.compile(false),os=new Set(old.states),term=new Set(["DONE","FAULT","EMPTY"]);
+ const alts=old.symbols.filter(s=>/^GA[01]+$/.test(s)),extra=["WH","WR","WG","WX","WI","WD","W0","W1","Wq","Wused","WU","WT","Wtarget","Wsep",...alts.flatMap(s=>["wa/"+s,"wd/"+s,"wc/"+s])];
+ const symbols=[...new Set([...old.symbols,...out.symbols,...extra])];
+ function delta(q,s){
+  if(os.has(q)){let r=old.rules.get(q+"|"+s);return !r?["FAULT",s,0]:r[0]==="DONE"?["w164/start",r[1],r[2]]:r}
+  if(q.startsWith("solve/")){let r=out.rules.get(q.slice(6)+"|"+s);return !r?["FAULT",s,0]:[term.has(r[0])?r[0]:"solve/"+r[0],r[1],r[2]]}
+  const [k,a,b]=q.slice(5).split("/"),g=(p,d=0,w=s)=>[term.has(p)||p.startsWith("solve/")?p:"w164/"+p,w,d],next=d=>[q,s,d],bad=()=>g("FAULT");
+  switch(k){
+   case "start":return s==="_"?g("bankHome",-1,"WH"):next(1);
+   case "bankHome":return s==="H"?g("bankScan",1):next(-1);
+   case "bankScan":return s==="GB"||s==="GZ"?g("bankAppend/"+s,1,"WR"):s==="WH"?g("bankEnd",1):next(1);
+   case "bankAppend":return s==="_"?g("bankReturn/"+a,-1,"B/0/0"):next(1);
+   case "bankReturn":return s==="WR"?g("bankScan",1,a):next(-1);
+   case "bankEnd":return s==="_"?g("groupHome",-1,"I"):next(1);
+   case "groupHome":return s==="H"?g("groupScan",1):next(-1);
+   case "groupScan":return s==="GH"?g("groupType",1,"WG"):s==="WH"?g("appendEnd",1):next(1);
+   case "groupType":return /^GT[2-9]$/.test(s)?g("groupAppend/"+Number(s==="GT9"),1):bad();
+   case "groupAppend":return s==="_"?g("groupReturn/"+a,-1,"G0"):next(1);
+   case "groupReturn":return s==="WG"?g("alt/"+a,1):next(-1);
+   case "alt":return alts.includes(s)?g("altAppend/"+a,1,"wa/"+s):s==="GJ"?g("groupClose",-1):next(1);
+   case "groupClose":return s==="WG"?g("groupScan",1,"WX"):next(-1);
+   case "altAppend":return s==="_"?g("columnHome/"+a,-1,"A0"):next(1);
+   case "columnHome":return s==="H"?g("columnScan/"+a,1):next(-1);
+   case "columnScan":return s==="IH"?g("columnBits/"+a,1,"WI"):s==="WH"?bad():next(1);
+   case "columnBits":return s==="I0"||s==="I1"?g("dataAppend/"+a+"/"+s[1],1,"W"+s[1]):s==="IE"?g("columnRestore/"+a,-1):next(1);
+   case "dataAppend":{let f=a==="1"?(b==="1"?1:3):(b==="1"?2:7);return s==="_"?g("dataReturn/"+a,-1,"D/"+f+"/0/0"):next(1)}
+   case "dataReturn":return s==="WI"?g("columnBits/"+a,1):next(-1);
+   case "columnRestore":return s==="W0"||s==="W1"?g(q.slice(5),-1,"I"+s[1]):s==="WI"?g("altReturn/"+a,-1,"WD"):next(-1);
+   case "altReturn":return s.startsWith("wa/")?g("alt/"+a,1,"wd/"+s.slice(3)):next(-1);
+   case "appendEnd":return s==="_"?g("appendO",1,"E"):next(1);
+   case "appendO":return s==="_"?g("restoreSource",-1,"O"):bad();
+   case "restoreSource":return s==="H"?g("placeholderScan",1):s==="WX"?g(q.slice(5),-1,"GH"):s==="WD"?g(q.slice(5),-1,"IH"):s.startsWith("wd/")?g(q.slice(5),-1,s.slice(3)):next(-1);
+   case "placeholderScan":return s==="Q"?g("placeholderAppend",1,"Wq"):s==="ER"?g("sepAppend",1):next(1);
+   case "placeholderAppend":return s==="_"?g("placeholderReturn",-1,"P"):next(1);
+   case "placeholderReturn":return s==="Wq"?g("placeholderScan",1,"Q"):next(-1);
+   case "sepAppend":return s==="_"?g("queryHome",-1,"Wsep"):next(1);
+   case "queryHome":return s==="H"?g("queryFind",1):next(-1);
+   case "queryFind":return s==="Q"?g("queryAppend",1,"Wq"):s==="ER"?g("finishAppend",1):next(1);
+   case "queryAppend":return s==="_"?g("rankHome",-1,"Q"):next(1);
+   case "rankHome":return s==="Wq"?g("rank",1):next(-1);
+   case "rank":return s==="WU"?next(1):s==="U"?g("nextShared",1,"WU"):s==="J"?g("lastShared",1):bad();
+   case "nextShared":return s==="GT8"?g("rankHome",-1,"WT"):s==="GT9"?bad():next(1);
+   case "lastShared":return s==="GT9"?g("targetHome",-1):next(1);
+   case "targetHome":return s==="WT"?g("targetAlt",1):next(-1);
+   case "targetAlt":return s==="GA1"?g("countHome",-1,"Wtarget"):next(1);
+   case "countHome":return s==="H"?g("countAlt",1):next(-1);
+   case "countAlt":return alts.includes(s)?g("countAppend",1,"wc/"+s):s==="Wtarget"?g("countLast",1):next(1);
+   case "countAppend":return s==="_"?g("countHome",-1,"U"):next(1);
+   case "countLast":return s==="_"?g("queryEnd",1,"U"):next(1);
+   case "queryEnd":return s==="_"?g("queryRestore",-1,"J"):bad();
+   case "queryRestore":return s==="H"?g("queryFind",1):s==="Wtarget"?g(q.slice(5),-1,"GA1"):s==="WT"?g(q.slice(5),-1,"GT8"):s==="WU"?g(q.slice(5),-1,"U"):s==="Wq"?g(q.slice(5),-1,"Wused"):s.startsWith("wc/")?g(q.slice(5),-1,s.slice(3)):next(-1);
+   case "finishAppend":return s==="_"?g("finishRestore",-1,"Z"):next(1);
+   case "finishRestore":return s==="Wsep"?g(q.slice(5),-1,"_"):s==="Wused"?g(q.slice(5),-1,"Q"):s==="H"?g("seekWire",1):next(-1);
+   case "seekWire":return s==="WH"?g("solve/boot",0,"H"):next(1);
+   default:return bad()
+  }
+ }
+ const states=["boot"],seen=new Set(states),rules=new Map();
+ for(let i=0;i<states.length;i++)for(const s of symbols){let t=delta(states[i],s);ck(symbols.includes(t[1])&&[-1,0,1].includes(t[2]),"rule");rules.set(states[i]+"|"+s,t);if(!term.has(t[0])&&!seen.has(t[0])){seen.add(t[0]);states.push(t[0])}}
+ return {states,symbols,rules,entry:"boot"}
+}
+function reference(Q){
+ let tape=["H",...Array(Q.rows).fill("B/0/0"),"I"],rank=0,ordinal=new Map();
+ for(let n of Q.N){tape.push("G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+(last?(b?1:3):(b?2:7))+"/0/0")}}}
+ tape.push("E","O",...Array(Q.p.occ.length).fill("P"),"_");for(let v of Q.occurrenceColumns)tape.push("Q",...Array(ordinal.get(v)).fill("U"),"J");tape.push("Z");return tape
+}
+function run(T,w,cap=100000000,audit=true){
+ ck(/^[01]*$/.test(w),"bits");let tape=new Map([...w].map((s,i)=>[i,s])),q=T.entry,h=0,steps=0,ingress=null,prepared=null,wireAt=null,publication=null,high=Math.max(0,w.length-1),fault=null;
+ while(!["DONE","FAULT","EMPTY"].includes(q)&&steps<cap){let s=tape.get(h)??"_",t=T.rules.get(q+"|"+s);ck(t,"rule");if(t[0]==="FAULT")fault=[q,s,h];if(t[1]==="_")tape.delete(h);else tape.set(h,t[1]);q=t[0];h+=t[2];steps++;high=Math.max(high,h);if(q==="w164/start"&&ingress===null)ingress=steps;
+  if(q==="solve/boot"&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w)),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join())}}
+  if(q==="solve/outStart")publication=steps
+ }
+ let out=null;if(q==="DONE"){out="";for(let j=h;tape.has(j);j++){let s=tape.get(j);ck(s==="0"||s==="1","output ABI");out+=s}if(audit)ck(C.originalVerify(C.parse(w),out),"original witness")}
+ return {status:q==="DONE"?"WITNESS":q==="EMPTY"?"EMPTY":q==="FAULT"?(ingress===null?"MALFORMED":"FAULT"):"UNKNOWN",steps,ingress,prepared,wireAt,publication,out,extent:high+2,fault}
+}
+function campaign(){
+ const T=compile(),o={states:T.states.length,symbols:T.symbols.length,rules:T.rules.size,cases:0,positive:0,empty:0,malformed:0,unknown:0,assignments:0,steps:0,wireSteps:0,acquisition:0,publication:0,caps:0,controls:[]};
+ function test(w,cap=true){let Q=C.lower(w),z=run(T,w);if(Q.status==="MALFORMED"){ck(z.status==="MALFORMED","malformed");o.malformed++}else{
+  let labels=[...new Set(Q.p.occ)],sat=false;for(let a=0;a<2**labels.length;a++){let x=Q.p.occ.map(l=>String((a>>labels.indexOf(l))&1)).join("");if(C.originalVerify(Q.p,x))sat=true;o.assignments++}
+  ck(z.status==="WITNESS"&&sat||z.status==="EMPTY"&&!sat||z.status==="UNKNOWN","whole source "+w+" "+JSON.stringify(z));
+  if(z.status==="WITNESS"){o.positive++;o.acquisition+=z.publication-z.prepared;o.publication+=z.steps-z.publication}else if(z.status==="EMPTY"){o.empty++;o.acquisition+=z.steps-z.prepared}else o.unknown++;
+  if(z.prepared!==null)o.wireSteps+=z.prepared-z.ingress;
+ }
+ if(cap&&z.status!=="UNKNOWN"){ck(run(T,w,z.steps-1).status==="UNKNOWN"&&run(T,w,z.steps).status===z.status,"cap");o.caps++}o.cases++;o.steps+=z.steps;return z}
+ for(let n=0;n<=6;n++)for(let a=0;a<2**n;a++)test(n?a.toString(2).padStart(n,"0"):"");
+ for(let f of [[3],[4],[2,0],[5,[2,0]],[6,[2,1],[5,[2,1]]],[7,[2,2],[5,[2,2]]],[6,[2,0],[2,1]],[7,[2,0],[3]]]){let w=C.encode(f);o.controls.push({w,...test(w)})}
+ let seed=164,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ function gen(d){let t=d?2+rnd(6):2+rnd(3);return t===2?[2,rnd(3)]:t<=4?[t]:t===5?[5,gen(d-1)]:[t,gen(d-1),gen(d-1)]}
+ for(let i=0;i<25;i++){let w=C.encode(gen(2));test(w);test(w+"011")}
+ return o
+}
+function agdaText(){return M.agdaText(compile()).replaceAll("PNPFixedOwnerTape155","PNPCanonicalDenseSearch164").replace("check_pnp_fixed_owner_tape_20261210.js","check_pnp_canonical_dense_search_20261210.js").replace("Source-independent prepared-wire machine; NOT terminal SearchCode.","Raw canonical Cook bits to literal original dense acquisition and occurrence publication; SearchCode refinement pending.")}
+module.exports={compile,run,reference,campaign,agdaText};
+if(require.main===module)console.log(process.argv.includes("--emit-agda")?agdaText():JSON.stringify(campaign(),null,2));
