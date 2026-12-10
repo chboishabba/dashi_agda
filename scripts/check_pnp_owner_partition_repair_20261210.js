@@ -81,7 +81,7 @@ function repair(P,cap,seed=1590369,options={}){
 // checked positive original witness is returned; bounded exhaustion is
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
-function sparseReopen(P,cap,seed=1590369){
+function sparseReopen(P,cap,seed=1590369,audit=false){
  let work=0,nodes=0,branches=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,...x});
  try{
@@ -94,7 +94,14 @@ function sparseReopen(P,cap,seed=1590369){
   const order=Array.from({length:V},rand),rowOrder=Array.from({length:R},rand);
   let remain=R;
   function visit(){
-   pay();nodes++;if(!remain)return true;
+   pay();nodes++;
+   if(audit){
+    let mask=0n;for(const v of chosen){pay(W);ck(!(mask&P.cols[v]),"audit disjoint");mask|=P.cols[v]}
+    let c=0;for(let r=0;r<R;r++){pay(W);ck(!!live[r]===!(mask&(1n<<BigInt(r))),"audit live");c+=live[r];let d=0;for(const v of post[r]){pay();d+=active[v]}ck(d===deg[r],"audit degree")}
+    ck(c===remain,"audit remaining");
+    for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"audit eligibility")}
+   }
+   if(!remain)return true;
    let r=-1,d=Infinity;
    for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d)return false}}
    ck(r>=0,"live");const choices=[];for(const v of post[r]){pay();if(active[v])choices.push(v)}
@@ -112,6 +119,19 @@ function sparseReopen(P,cap,seed=1590369){
   let mask=0n,seen=0n;for(const v of chosen){pay(W);ck(!(seen&P.cols[v]),"original overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}ck(seen===(1n<<BigInt(R))-1n,"original cover");
   return stop("WITNESS",{witness:String(mask)})
  }catch(e){if(e==="budget")return stop("UNKNOWN");throw e}
+}
+function differential(L){
+ let seed=1592,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let o={cases:0,positive:0,negative:0,assignments:0,nodes:0,caps:0,refused:0};
+ for(let t=0;t<350;t++){
+  let R=1+rnd(7),V=1+rnd(10),cols=Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1))),rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));
+  if(rows.some(r=>!r.length))continue;
+  let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
+  for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x&(1n<<BigInt(v))){if(s&cols[v])ok=false;s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
+  let z=sparseReopen(P,1000000,1590369,true);ck((z.status==="WITNESS")===want,"exhaustive source truth");
+  if(want){ck(sparseReopen(P,z.work-1,1590369,true).status==="UNKNOWN","short cap");ck(sparseReopen(P,z.work,1590369,true).witness===z.witness,"exact cap");o.caps++;o.positive++}else{ck(z.reason==="exhausted without published proof","complete diagnostic only");o.negative++}
+  ck(sparseReopen(P,0).status==="UNKNOWN","zero cap");o.refused++;o.nodes+=z.nodes;o.cases++
+ }return o
 }
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
@@ -142,5 +162,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,differential,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
