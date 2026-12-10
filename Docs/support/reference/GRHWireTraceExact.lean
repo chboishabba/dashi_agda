@@ -1194,6 +1194,145 @@ theorem same_mass_source_depth_one_collision :
 #print axioms scaled_root_depth_four
 #print axioms integral_root_depth_one_not_enough
 #print axioms scaled_root_depth_three_not_enough
+
+
+-- Exact original DPJ1 framing is prefix-stable: a complete parsed
+-- frame cannot consume bytes from a later append. The proof applies to
+-- the actual takeExact/u32/frameParser definitions, not a new format.
+theorem takeExact_append_source {n : Nat} {raw head rest : Bytes}
+    (h : takeExact n raw=some (head,rest)) (suffix : Bytes) :
+    takeExact n (raw++suffix)=some (head,rest++suffix) := by
+  by_cases hn : n≤raw.length
+  · have hlen : n≤(raw++suffix).length := by
+      simp only [List.length_append]
+      omega
+    simp only [takeExact,if_pos hn,Option.some.injEq,Prod.mk.injEq] at h
+    simp only [takeExact,if_pos hlen,List.take_append,List.drop_append,
+      Nat.sub_eq_zero_of_le hn,List.take_zero,List.drop_zero,List.append_nil]
+    rw [h.1,h.2]
+  · simp [takeExact,hn] at h
+
+theorem u32_append_source {raw rest : Bytes} {n : Nat}
+    (h : u32 raw=some (n,rest)) (suffix : Bytes) :
+    u32 (raw++suffix)=some (n,rest++suffix) := by
+  cases he : takeExact 4 raw with
+  | none => simp [u32,he] at h
+  | some p =>
+    rcases p with ⟨head,tail⟩
+    have hh := takeExact_append_source he suffix
+    have hp : (be head,tail)=(n,rest) := by simpa [u32,he] using h
+    have h₁ := congrArg Prod.fst hp
+    have h₂ := congrArg Prod.snd hp
+    simp [u32,hh,h₁,h₂]
+
+theorem frameParser_append_source {raw head rest : Bytes}
+    (h : frameParser raw=some (head,rest)) (suffix : Bytes) :
+    frameParser (raw++suffix)=some (head,rest++suffix) := by
+  cases hu : u32 raw with
+  | none => simp [frameParser,hu] at h
+  | some p =>
+    rcases p with ⟨n,tail⟩
+    by_cases hn : n=0 ∨ n>4194304
+    · simp [frameParser,hu,hn] at h
+    · have ht : takeExact n tail=some (head,rest) := by
+        simpa [frameParser,hu,hn] using h
+      simp [frameParser,u32_append_source hu suffix,hn,
+        takeExact_append_source ht suffix]
+
+-- The actual journal decoder composes at a complete frame boundary.
+-- The remaining fuel and address are derived from the accepted cells.
+-- No caller-supplied count can replace the original parser equality.
+theorem journalTail_append_source (sc : Scope) (fuel next : Nat)
+    (raw suffix : Bytes) (cells more : List Cell)
+    (hp : journalTail sc fuel next raw=some cells)
+    (hs : journalTail sc (fuel-cells.length)
+      (next+cells.length*sc.q) suffix=some more) :
+    journalTail sc fuel next (raw++suffix)=some (cells++more) := by
+  induction fuel generalizing next raw cells with
+  | zero =>
+    cases raw with
+    | nil =>
+      have he : cells=[] := by simpa [journalTail] using hp.symm
+      subst cells
+      simpa using hs
+    | cons b bs => simp [journalTail] at hp
+  | succ fuel ih =>
+    cases raw with
+    | nil =>
+      have he : cells=[] := by simpa [journalTail] using hp.symm
+      subst cells
+      simpa using hs
+    | cons b bs =>
+      by_cases hn : next>sc.hi
+      · simp [journalTail,hn] at hp
+      · cases hf : frameParser (b::bs) with
+        | none => simp [journalTail,hn,hf] at hp
+        | some p =>
+          rcases p with ⟨head,rest⟩
+          cases hd : decodeSnapshot ⟨sc.q,sc.a,next-1,next⟩ head with
+          | none => simp [journalTail,hn,hf,hd] at hp
+          | some snap =>
+            cases hds : snap.decisions with
+            | nil => simp [journalTail,hn,hf,hd,hds] at hp
+            | cons d ds =>
+              cases ds with
+              | cons d' ds' => simp [journalTail,hn,hf,hd,hds] at hp
+              | nil =>
+                by_cases hc : d.candidate=next
+                · cases ht : journalTail sc fuel (next+sc.q) rest with
+                  | none => simp [journalTail,hn,hf,hd,hds,hc,ht] at hp
+                  | some tail =>
+                    have he : cells=⟨snap.nodes,d⟩::tail := by
+                      simpa [journalTail,hn,hf,hd,hds,hc,ht] using hp.symm
+                    subst cells
+                    have hs' : journalTail sc (fuel-tail.length)
+                        (next+sc.q+tail.length*sc.q) suffix=some more := by
+                      simpa [List.length_cons,Nat.add_mul,Nat.add_assoc,
+                        Nat.add_comm,Nat.add_left_comm] using hs
+                    have ha := ih (next+sc.q) rest tail ht hs'
+                    have hf' := frameParser_append_source hf suffix
+                    change journalTail sc (fuel+1) next ((b::bs)++suffix)=
+                      some ((⟨snap.nodes,d⟩::tail)++more)
+                    simp [journalTail,hn,hf',hd,hds,hc,ha]
+                · simp [journalTail,hn,hf,hd,hds,hc] at hp
+
+-- Outer header weld, with the literal header parse and the actual
+-- remaining byte cap. These hypotheses are produced by decodeJournal
+-- on the anchor; the theorem makes no filesystem or native claim.
+theorem decodeJournal_append_source (sc : Scope) (raw suffix rest header body : Bytes)
+    (snap : Snapshot) (cells more : List Cell)
+    (hm : takeExact 4 raw=some ([68,80,74,49],rest))
+    (hf : frameParser rest=some (header,body))
+    (hd : decodeSnapshot sc header=some snap)
+    (hn : snap.nodes=[]) (hs : snap.decisions=[])
+    (ht : journalTail sc 8192 (first sc.q sc.a sc.lo) body=some cells)
+    (he : journalTail sc (8192-cells.length)
+      (first sc.q sc.a sc.lo+cells.length*sc.q) suffix=some more)
+    (cap : (raw++suffix).length≤67108864) :
+    decodeJournal sc (raw++suffix)=some (cells++more) := by
+  have hmagic := takeExact_append_source hm suffix
+  have hframe := frameParser_append_source hf suffix
+  have htail := journalTail_append_source sc 8192 _ body suffix cells more ht he
+  have hcap : ¬ (raw++suffix).length>67108864 := by omega
+  simp [decodeJournal,hcap,hmagic,hframe,hd,hn,hs,htail]
+
+-- The old arithmetic observer is additive under literal cell append,
+-- regardless of differing valid certificate encodings for a decision.
+theorem wireBin_append_source (q a : Nat) (cs ds : List Cell) :
+    wireBin q a (cs++ds)=wireBin q a cs+wireBin q a ds := by
+  have hh : ∀ (xs ys : List Bool), hits (xs++ys)=hits xs+hits ys := by
+    intro xs ys
+    induction xs with
+    | nil => simp [hits]
+    | cons x xs ih => simp [hits,ih,Nat.add_assoc]
+  simp [wireBin,List.map_append,hh]
+
+#print axioms takeExact_append_source
+#print axioms u32_append_source
+#print axioms frameParser_append_source
+#print axioms journalTail_append_source
+#print axioms decodeJournal_append_source
+#print axioms wireBin_append_source
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
