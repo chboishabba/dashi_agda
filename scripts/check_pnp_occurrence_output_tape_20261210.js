@@ -81,6 +81,29 @@ function campaign(){
   z.cases++;z.steps+=b.steps;
  }return z;
 }
+function originalCampaign(D){
+ const P=compile(),B=M.compile(true,true);let out=[];
+ for(const [rows,cols] of [[2,[1n,2n,3n]],[3,[3n,5n,6n]],[3,[1n,2n,4n,7n]],[4,[1n,1n,6n,10n,12n]],[4,[1n,2n,4n,8n,3n,12n]]]){
+  const F=[],rr=Array.from({length:rows},()=>[]);
+  for(let v=0;v<cols.length;v++)for(let r=0;r<rows;r++)if(cols[v]&bit(r))rr[r].push(v+1);
+  for(const c of rr){F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
+  const I=D.pullExactOne(cols.length,F,1000000);ck(I.status==="ADMITTED","original ingress");
+  const Q=S.prepareSparse(I.rows.length,S.supportsFromMasks(I.rows.length,I.cols));
+  const dense=M.prepare(I.rows.length,I.cols,1000000,true,true);S.audit(Q,dense);
+  // CNF tree uses original clause and literal order, including negative
+  // occurrences, whose output is the VARIABLE value (not literal truth).
+  const occ=F.flat().map(Math.abs),T=prepareOutput(Q,I.ids,occ);auditOutput(Q,T,I.ids,occ);
+  const a=M.run(B,Q,10000000),b=run(P,T,90000000);ck(a.status===b.status,"original status");
+  if(b.status==="WITNESS"){
+   const values=new Map();for(let i=0;i<occ.length;i++){const x=b.out[i]==="1";ck(!values.has(occ[i])||values.get(occ[i])===x,"repeat occurrence");values.set(occ[i],x)}
+   ck(F.every(c=>c.some(l=>values.get(Math.abs(l))===(l>0))),"original signed CNF");
+   ck(a.steps===b.acquisition,"acquisition unchanged");
+  }
+  ck(run(P,T,b.steps-1).status==="UNKNOWN"&&run(P,T,b.steps).status===b.status,"original cap");
+  out.push({rows,columns:cols.length,clauses:F.length,occurrences:occ.length,...b})
+ }
+ return out;
+}
 function rigidityCampaign(){
  let pairs=0,inhabited=0,counts=[];
  // k independent prefix choices, suffix singletons. Each live coverage
@@ -94,5 +117,5 @@ function rigidityCampaign(){
  }return {pairs,inhabited,counts};
 }
 function agdaText(){return M.agdaText(compile()).replaceAll("PNPFixedOwnerTape155","PNPOccurrenceOutputTape157").replace("check_pnp_fixed_owner_tape_20261210.js","check_pnp_occurrence_output_tape_20261210.js").replace("Source-independent prepared-wire machine; NOT terminal SearchCode.","Prepared acquisition + literal occurrence output; NOT canonical input SearchCode.")}
-module.exports={compile,prepareOutput,auditOutput,run,campaign,rigidityCampaign,agdaText};
-if(require.main===module){if(process.argv.includes("--emit-agda"))process.stdout.write(agdaText());else console.log(JSON.stringify({output:campaign(),rigidity:rigidityCampaign()},null,2))}
+module.exports={compile,prepareOutput,auditOutput,run,campaign,originalCampaign,rigidityCampaign,agdaText};
+if(require.main===module){if(process.argv.includes("--emit-agda"))process.stdout.write(agdaText());else console.log(JSON.stringify({output:campaign(),rigidity:rigidityCampaign(),original:originalCampaign(require('./check_pnp_ndim_boundary_fabric_20261210.js'))},null,2))}
