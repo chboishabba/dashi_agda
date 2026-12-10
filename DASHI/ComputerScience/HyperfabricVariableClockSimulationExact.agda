@@ -778,12 +778,73 @@ module GraphRestoreFixture (background : Vec Nat 7) where
   restoreStage m y z =
     subst (λ x → S.E.Interior (R.embed (D.state D.loop m y z))
       (A.double (suc m)) (S.B.ordinals m) x)
-      (cong (λ p → R.embed (D.state D.done zero (proj₁ p) (proj₂ p)))
-        (cong₂ _,_
-          (cong (_+ y) (*-identityʳ m))
-          (trans (cong (_+ z) (*-zeroʳ m)) refl)))
+      (cong₂ (λ p q → R.embed (D.state D.done zero p q))
+        (cong (_+ y) (*-identityʳ m))
+        (cong (_+ z) (*-zeroʳ m)))
       (subst (λ x → S.E.Interior (R.embed (D.state D.loop x y z))
         (A.double (suc m)) (S.B.ordinals m)
         (R.embed (D.state D.done zero (m * 1 + y) (m * 0 + z))))
         (trans (+-identityʳ (m * 1)) (*-identityʳ m))
         (Actual.exactStage m zero y z (s≤s z≤n)))
+
+
+  -- The same actual table has the non-restoring wrap guard at original
+  -- ordinals 16/18 and their distinct intermediate return rules.
+  -- Retain the entire chart (including unrelated lane6), not just sum.
+  module G = N.L.Three lane2 lane5 lane6 (λ ()) (λ ()) (λ ())
+
+  guardState : Nat → Nat → Nat → Nat → N.State
+  guardState q x y z = q , G.embed background x y z
+
+  highFirst : (r w z : Nat) →
+    N.P.global S.rules (guardState 4 (256 + r) w z) ≡
+    just (16 , guardState 14 r (1 + w) z)
+  highFirst r w z
+    rewrite G.sourceExact background (256 + r) w z
+          | N.K.consumePlus 256 r
+          | G.updateSource background (256 + r) w z r
+          | G.firstExact background r w z
+          | G.updateFirst background r w z (1 + w) = refl
+
+  highSecond : (r w z : Nat) →
+    N.P.global S.rules (guardState 14 r w z) ≡
+    just (17 , guardState 5 r w z)
+  highSecond r w z = refl
+
+  lowFirst : (r w z : Nat) → r < 256 →
+    N.P.global S.rules (guardState 4 r w z) ≡
+    just (18 , guardState 15 r w z)
+  lowFirst r w z small
+    rewrite G.sourceExact background r w z
+          | N.K.consumeBelow 256 r small = refl
+
+  lowSecond : (r w z : Nat) →
+    N.P.global S.rules (guardState 15 r w z) ≡
+    just (19 , guardState 5 r w z)
+  lowSecond r w z = refl
+
+  highGuard : (r w z : Nat) →
+    S.E.Interior (guardState 4 (256 + r) w z) 2 (16 ∷ 17 ∷ [])
+      (guardState 5 r (1 + w) z)
+  highGuard r w z =
+    S.E.interiorPair (guardState 4 (256 + r) w z)
+      (guardState 14 r (1 + w) z) (guardState 5 r (1 + w) z)
+      16 17 refl refl (highFirst r w z) (highSecond r (1 + w) z)
+
+  lowGuard : (r w z : Nat) → r < 256 →
+    S.E.Interior (guardState 4 r w z) 2 (18 ∷ 19 ∷ [])
+      (guardState 5 r w z)
+  lowGuard r w z small =
+    S.E.interiorPair (guardState 4 r w z) (guardState 15 r w z)
+      (guardState 5 r w z) 18 19 refl refl
+      (lowFirst r w z small) (lowSecond r w z)
+
+  highTail : (r w z : Nat) →
+    S.E.Tail (guardState 4 (256 + r) w z) 2 (16 ∷ 17 ∷ [])
+      (guardState 5 r (1 + w) z)
+  highTail r w z = S.E.finishInterior (highGuard r w z) refl
+
+  lowTail : (r w z : Nat) → r < 256 →
+    S.E.Tail (guardState 4 r w z) 2 (18 ∷ 19 ∷ [])
+      (guardState 5 r w z)
+  lowTail r w z small = S.E.finishInterior (lowGuard r w z small) refl
