@@ -1290,3 +1290,31 @@ actual CIE/radiance and Frame/ResidentView coupling, adaptive
 369/Galerkin solver and full paper producer obligations.
 D0/D1 first native room and D4 Vulkan remain open. No CI,
 SLR, Lean edits or master merge.
+
+
+## D6c dispersive 2D surface and source triangle integration
+
+Native eb9f0587 DispersiveSurface classical gravity-capillary mode
+proposal, 6bea96cd/acbda9b2 bounded planar Snell/Fresnel source
+triangle pullback, 471f1bfc retained facet-bin old endpoint rows,
+df15c92c diagnostic native demo. No native run. Source measure
+one per equal-area triangle, dyadic complete 4-way source partition,
+barycentric map error, lower/upper unresolved area; no divide by
+determinant, no exact native rational polygon clipping yet.
+GeometricalOpticsRefractionLensPrismExact.PlanarFacetJacobian
+6ab93962 determinant of I+c pp^T = 1+c||p||², root cross-product
+and barycentric defect. CoarseDynamicsCommutatorExact.ModalEnergyAlgebra
+ad595b5b rotation norm. No new postulates, not kernel checked.
+Planar facet has no internal fold; smooth stationary-point Jacobian
+I+(H+h)(1-a/b) Hessian(h) yields opposite determinant signs for
+the selected two sinusoidal modes, rational sign controls, critical
+point by continuity; fold classification, derivative/normal mesh
+error and smooth-to-wave correspondence unpaid. Reference d6baec7c
+2611 counted checks incl 500 exact polygon, 2100 high-precision
+optics, five integer warm/cold and six symbolic/rational checks.
+Warm cached 55069 vs cold 70813 subdivision visits (incl static
+cold), 1689 retained reads, 500 final terms; not runtime. Viewed
+visual d33828f3 with generator, exact blobs match. D0/D1 first
+room unchanged. Reuse original Fourier/Bishop, 369 NS Galerkin,
+phase/optical residual and eight-paper donor attribution. No SLR,
+CI, GPU or Lean edits; no continuum or full-paper acceptance.
