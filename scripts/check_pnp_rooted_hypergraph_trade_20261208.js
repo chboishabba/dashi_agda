@@ -8,6 +8,30 @@ function hyperTrade(K,n,Q,cap,opts={}){
  if(opts.interval){let {x,A,S}=opts.interval,all=(1n<<BigInt(n))-1n;ck([x,A,S].every(v=>typeof v==="bigint"&&v>=0n&&v<=all)&&(A&S)===A,"interval");for(let v=1;v<=n;v++){B.pay(n+1);let b=1n<<BigInt(v-1);if((A&b)||!(S&b))F.push([(x^A)&b?v:-v])}}
  let H=[];for(let c of F){B.pay(1+c.length*c.length);ck(c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n),"literal");let a=[...new Set(c)];if(!a.some(l=>a.includes(-l)))H.push(a)}
  for(;;){let changed=false,G=[];for(let c of H){B.pay(1+c.length);let a=[],pass=false;for(let l of c){let f=fixed[Math.abs(l)];if(f<0)a.push(l);else if(f===Number(l>0))pass=true}if(pass)continue;if(!a.length)return done("UNKNOWN",{reason:"unit conflict"});if(a.length===1){let l=a[0],v=Math.abs(l);if(fixed[v]<0){fixed[v]=Number(l>0);changed=true}else if(fixed[v]!==Number(l>0))return done("UNKNOWN",{reason:"unit conflict"})}G.push(a)}H=G;if(!changed)break}
+ // §154: positive-only compact exact-one ingress. Preserve original
+ // signed source and fixed/free fibres; refuse to existing solver on
+ // any unowned clause, missing support, or budget/state exhaustion.
+ if(opts.cover&&opts.coverCompactIngress){
+  const cap=opts.coverCompactIngress;if(!Number.isSafeInteger(cap)||cap<1)throw Error("compact ingress cap");
+  const L=require('./check_pnp_ndim_boundary_fabric_20261210.js'),start=B.left;
+  const P=L.pullExactOne(n,H,Math.min(cap,Math.floor(B.left/4)));B.pay(P.work);
+  stats.coverCompactIngress={status:P.status,work:P.work,pairs:P.pairs,reason:P.reason};
+  if(P.status==="ADMITTED"){
+   const allowance=Math.min(opts.coverLiveFrontier??cap,Math.floor(B.left*3/4));
+   const z=L.liveFold(P.rows.length,P.cols,allowance,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",history:!!opts.coverLiveHistory,first:!!opts.coverFirst,maxStates:opts.coverLiveStates??4096});
+   B.pay(z.work);stats.coverLiveFrontier=z;
+   if(z.status==="WITNESS"){
+    const W=1+Math.ceil(n/32),selected=BigInt(z.witness),active=new Set(P.ids);let x=0n,free=[],fixedBits=[];
+    for(let i=0;i<P.ids.length;i++){B.pay(W);if(selected>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1)}
+    for(let v=1;v<=n;v++){B.pay(W);if(fixed[v]>=0){fixedBits.push([v,fixed[v]]);if(fixed[v])x|=1n<<BigInt(v-1)}else if(!active.has(v))free.push(v)}
+    B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"compact original witness");
+    B.pay(W+free.length);stats.coverCount=String(BigInt(z.count)*(opts.coverFirst&&!opts.coverLiveHistory?1n:1n<<BigInt(free.length)));
+    stats.coverCompactIngress.total=start-B.left;
+    if(z.history){B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));stats.coverLiveHistoryScope={version:1,originalVariables:n,columns:P.ids,rows:P.rows,fixed:fixedBits,free,originalClauses:F.map(c=>c.slice())}}
+    return done("WITNESS",{witness:String(x)})
+   }
+  }
+ }
  const key=c=>c.slice().sort((a,b)=>a-b).join(","),D=new Map();for(let c of H){B.pay(1+c.length*c.length);D.set(key(c),c)}
  let scopes=[],cert=new Set(),inc=Array.from({length:n+1},()=>[]),phase=new Int8Array(n+1).fill(-1);
  for(let [k,c] of D){B.pay(1+c.length*c.length);if(c.length<2||(!opts.quotient&&c.length>8))continue;let yes=true,keys=[k];for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){B.pay();let p=key([-c[i],-c[j]]);if(!D.has(p))yes=false;keys.push(p)}if(!yes)continue;let j=scopes.length;scopes.push(c);for(let p of keys){B.pay();cert.add(p)}for(let l of c){B.pay();let v=Math.abs(l);inc[v].push([j,Math.sign(l)]);if(phase[v]<0)phase[v]=Number(l>0)}}
