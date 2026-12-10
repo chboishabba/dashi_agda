@@ -1133,3 +1133,80 @@ module ParallelSupport146 (Row Var : Set) (Inc : Row → Var → Set)
   sameConflict u =
     (λ { (j , iv , iu) → j , forward j iv , iu }) ,
     (λ { (j , iw , iu) → j , backward j iw , iu })
+
+
+------------------------------------------------------------------------
+-- §151: source-owned frontier retirement. All future incidence is
+-- contained in the live row set. Covered bits outside it cannot affect
+-- future eligibility or remaining row demand. Reuse the original
+-- CoverBoundaryFibre rather than equating original prefix identities.
+------------------------------------------------------------------------
+module LiveFrontierRetirement151 (Row Var : Set) (Inc : Row → Var → Set)
+  (live : Row → Bool) (future : Var → Bool)
+  (scope : ∀ j v → future v ≡ true → Inc j v → live j ≡ true) where
+
+  module F = CoverBoundaryFibre Row Var Inc
+  open F using (Key; Accept; SameKey)
+  open F.Key using (remaining; available)
+
+  demand : Bool → Bool → Bool
+  demand false b = false
+  demand true false = true
+  demand true true = false
+
+  Compatible : (Row → Bool) → Var → Set
+  Compatible covered v = (future v ≡ true) ×
+    (∀ j → Inc j v → covered j ≡ false)
+
+  key : (Row → Bool) → (Var → Bool) → Key
+  key covered eligible = record
+    { remaining = λ j → demand (live j) (covered j)
+    ; available = eligible
+    }
+
+  -- The executable computes the eligible posting set by intersection.
+  -- Its exact reflection is stated explicitly, not inferred from a count.
+  Reflects : (Row → Bool) → (Var → Bool) → Set
+  Reflects covered eligible =
+    (∀ v → eligible v ≡ true → Compatible covered v) ×
+    (∀ v → Compatible covered v → eligible v ≡ true)
+
+  AgreeLive : (Row → Bool) → (Row → Bool) → Set
+  AgreeLive a b = ∀ j → live j ≡ true → a j ≡ b j
+
+  compatibleForward : ∀ {a b} → AgreeLive a b →
+    ∀ v → Compatible a v → Compatible b v
+  compatibleForward same v (f , clear) =
+    f , (λ j inc → trans (sym (same j (scope j v f inc))) (clear j inc))
+
+  demandSame : ∀ {a b} → AgreeLive a b → ∀ j →
+    demand (live j) (a j) ≡ demand (live j) (b j)
+  demandSame {a} {b} same j with live j in eq
+  ... | false = refl
+  ... | true = cong (demand true) (same j eq)
+
+  eligibleSame : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → ∀ v → ea v ≡ eb v
+  eligibleSame {ea = ea} {eb = eb} same ra rb v =
+    F.sameBool (ea v) (eb v)
+      (λ hit → proj₂ rb v (compatibleForward same v (proj₁ ra v hit)))
+      (λ hit → proj₂ ra v
+        (compatibleForward (λ j h → sym (same j h)) v (proj₁ rb v hit)))
+
+  sameContinuation : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → SameKey (key a ea) (key b eb)
+  sameContinuation same ra rb = demandSame same , eligibleSame same ra rb
+
+  -- No proof irrelevance, equality of complete prefixes or marginal
+  -- approximation needed. Exactly the SAME suffix assignment reopens.
+  reopenContinuation : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → F.Fibre (key a ea) → F.Fibre (key b eb)
+  reopenContinuation same ra rb = F.reopenLocal (sameContinuation same ra rb)
+
+  sameContinuationLanguage : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → ∀ x →
+    (Accept (key a ea) x → Accept (key b eb) x) ×
+    (Accept (key b eb) x → Accept (key a ea) x)
+  sameContinuationLanguage same ra rb x =
+    F.transportLocal (sameContinuation same ra rb) ,
+    F.transportLocal (F.sameKeySym (sameContinuation same ra rb))
