@@ -615,3 +615,75 @@ module GenerationWord where
   tritNotDelimiter : (b : Bit) → trit b ≡ zero → ⊥
   tritNotDelimiter bit0 ()
   tritNotDelimiter bit1 ()
+
+
+  -- A canonical positive binary word has exactly one leading 1.
+  -- Its outer constructors are low bits, the native push order.
+  data Positive : Set where
+    one : Positive
+    low : Bit → Positive → Positive
+
+  natural : Positive → Nat
+  natural one = 1
+  natural (low b p) = B.push (natural p) (bit b)
+
+  bitBound : (b : Bit) → bit b < B.base
+  bitBound bit0 = s≤s z≤n
+  bitBound bit1 = s≤s (s≤s z≤n)
+
+  positive : (p : Positive) → Σ Nat (λ n → natural p ≡ suc n)
+  positive one = zero , refl
+  positive (low b p) with positive p
+  ... | n , eq rewrite eq with b
+  ...   | bit0 = suc (n * 2) , refl
+  ...   | bit1 = suc (suc (n * 2)) , refl
+
+  -- Structural push order: pop the low binary digit, append its
+  -- nonzero trit, and recurse on the exact remaining positive word.
+  appendPositive : Nat → Positive → Nat
+  appendPositive rank one = T.push rank 2
+  appendPositive rank (low b p) =
+    appendPositive (T.push rank (trit b)) p
+
+  lowBinaryPop : (b : Bit) (p : Positive) →
+    B.pop (natural (low b p)) ≡ (natural p , bit b)
+  lowBinaryPop b p = B.popPush (natural p) (bit b) (bitBound b)
+
+  oneBinaryPop : B.pop (natural one) ≡ (zero , 1)
+  oneBinaryPop = B.popPush zero 1 (s≤s (s≤s z≤n))
+
+  -- Invert only the nonzero trits. The final delimiter is handled
+  -- independently, so a zero bit never acts as the delimiter.
+  data DigitsTrace : Nat → Nat → Nat → Nat → Set where
+    done : ∀ {rank acc} → DigitsTrace rank acc rank acc
+    more : ∀ {rank rest acc prefix value} (b : Bit) →
+      T.pop rank ≡ (rest , trit b) →
+      DigitsTrace rest (B.push acc (bit b)) prefix value →
+      DigitsTrace rank acc prefix value
+
+  joinDigits : ∀ {r a s b t c} →
+    DigitsTrace r a s b → DigitsTrace s b t c → DigitsTrace r a t c
+  joinDigits done rest = rest
+  joinDigits (more b pop tail) rest = more b pop (joinDigits tail rest)
+
+  positiveDigits : (rank : Nat) (p : Positive) →
+    DigitsTrace (appendPositive rank p) zero rank (natural p)
+  positiveDigits rank one =
+    more bit1 (T.popPush rank 2 (tritBound bit1)) done
+  positiveDigits rank (low b p) =
+    joinDigits (positiveDigits (T.push rank (trit b)) p)
+      (more b (T.popPush rank (trit b) (tritBound b)) done)
+
+  finishDelimiter : ∀ {r a s b t c} →
+    DigitsTrace r a s b → PopTrace s b t c → PopTrace r a t c
+  finishDelimiter done rest = rest
+  finishDelimiter (more b pop tail) rest = digit b pop (finishDelimiter tail rest)
+
+  positiveRoundtrip : (rank : Nat) (p : Positive) →
+    PopTrace (appendPositive (T.push rank zero) p) zero rank (natural p)
+  positiveRoundtrip rank p =
+    finishDelimiter (positiveDigits (T.push rank zero) p)
+      (delimiter (T.popPush rank zero (s≤s z≤n)))
+
+  zeroRoundtrip : (rank : Nat) → PopTrace (T.push rank zero) zero rank zero
+  zeroRoundtrip rank = delimiter (T.popPush rank zero (s≤s z≤n))

@@ -1060,3 +1060,6 @@ Nested owned/epoch execution: independent source-inspected numeric stage model c
 
 
 Actual native nested fixture added to check_wide_cfg_checkpoint.cpp: two local calls with different owned extents, a shared suffix store, two returns and zero-clock halt, both radix charts and four argument values. Reopen every prefix with site history, arbitrary-precision clock, valuation and generation checks; re-decode each checkpoint; final ownership and epoch retirement checks. Source-written and unexecuted. Native qualification remains outstanding.
+
+
+Generation canonical structural refinement: GenerationWord.Positive retains the unique leading 1 and low-bit constructors in native push order. natural/positive, lowBinaryPop/oneBinaryPop, appendPositive, positiveDigits, positiveRoundtrip and zeroRoundtrip construct the actual structural base-2 to base-3 delimiter inverse, with nonzero trit trace composition and a distinct final delimiter. No claim of total natural-to-canonical-bits normalization or ambient generated-loop proof yet. Proof bodies source-written, kernel unrun.
