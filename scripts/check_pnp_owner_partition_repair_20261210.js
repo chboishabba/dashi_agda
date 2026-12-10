@@ -208,6 +208,25 @@ function coreCampaign(){
   o.cases++;o[want?"positive":"negative"]++
  }return o
 }
+function phaseCampaign(){
+ let seed=1612,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let o={cases:0,positive:0,negative:0,assignments:0,caps:0,phaseCalls:0,phaseOdd:0,phaseOverlap:0,phaseForced:0,cycles:[]};
+ function test(R,cols){
+  let V=cols.length,rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));if(rows.some(r=>!r.length))return;
+  let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
+  for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x&(1n<<BigInt(v))){if(s&cols[v]){ok=false;break}s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
+  let a=sparseReopen(P,20000000,1590369,true,0),z=sparseReopen(P,20000000,1590369,true,4);
+  ck((a.status==="WITNESS")===want&&(z.status==="WITNESS")===want,"original phase truth");
+  if(!want)ck(a.reason==="exhausted without published proof"&&z.reason===a.reason,"no incomplete negative");
+  if(want){ck(sparseReopen(P,z.work-1,1590369,true,4).status==="UNKNOWN","short cap");ck(sparseReopen(P,z.work,1590369,true,4).witness===z.witness,"exact cap");o.caps++}
+  o.cases++;o[want?"positive":"negative"]++;for(const k of ["phaseCalls","phaseOdd","phaseOverlap","phaseForced"])o[k]+=z[k]
+ }
+ for(let t=0;t<450;t++){let R=1+rnd(8),V=1+rnd(11),cols=Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1)));test(R,cols)}
+ for(let n=3;n<=10;n++){let cols=Array.from({length:n},(_,v)=>(1n<<BigInt(v))|(1n<<BigInt((v+n-1)%n)));test(n,cols);let P={status:"ADMITTED",rows:cols.map((_,r)=>[r+1,(r+1)%n+1]),cols,ids:cols.map((_,v)=>v+1)};let a=sparseReopen(P,1000000),z=sparseReopen(P,1000000,1590369,false,4);o.cycles.push({n,base:a.nodes,phase:z.nodes,status:z.status})}
+ // a 4-cycle plus a crossing row contains both same-phase vertices.
+ test(5,[19n,3n,28n,12n].map((_,i)=>[25n,3n,22n,12n][i]));
+ return o
+}
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
  // original cutModularCampaign dense generator. No planted mask retained.
@@ -237,5 +256,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,differential,coreCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
