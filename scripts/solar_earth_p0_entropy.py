@@ -43,7 +43,9 @@ def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None):
     dn=np.zeros_like(N);de=dn.copy()
     for iteration in range(50):
         mu,t,delta=gradient(N,E,V,c,theta,ref,dn,de)
-        force=np.r_[np.zeros(n),-Z.T@mu.ravel()-Zs.T@t.ravel()]
+        # Difference before trace transpose: algebraically identical to
+        # -Z.T@mu - Zs.T@t; constant cell potentials cancel exactly.
+        force=np.r_[np.zeros(n),-W.T@(G@mu+sedge*(G@t)).ravel()]
         y=scale@fac.solve(rhs+dt*(scale@force));v=(y[n:]+x0[n:])/2
         dn1=dt*(Z@v).reshape(nv,k);de1=dt*(Zs@v).reshape(nv,k)
         err=max(np.linalg.norm(dn1-dn),np.linalg.norm(de1-de));size=max(np.linalg.norm(dn1),np.linalg.norm(de1),1e-30)
