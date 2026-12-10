@@ -142,6 +142,21 @@ if(Array.isArray(fixed)){
 
 if(fixed!==null&&!Array.isArray(fixed)&&fixed.slice)return cyclicInfinite(fixed.slice,fixed.depth??4);
 let dv=new DataView(new ArrayBuffer(8));function units(v){dv.setFloat64(0,v,false);let x=dv.getBigUint64(0,false),e=Number((x>>52n)&2047n),f=x&((1n<<52n)-1n);if(e===2047)throw Error("nonfinite");let n=e===0?f:((1n<<52n)|f)<<BigInt(e-1);return (x>>63n)?-n:n}
+if(fixed!==null&&!Array.isArray(fixed)){
+ const lo=fixed.lo??0,hi=fixed.hi??M**3,depth=fixed.depth??4;
+ if(!Number.isInteger(lo)||!Number.isInteger(hi)||lo<0||hi>M**3||hi<lo||!Number.isInteger(depth)||depth<1)throw Error("bad shard");
+ let sum=0n,rad=0n,covered=0,count=0,maxRadius=0,maxTail=0;
+ function receipt(next){
+  return {M,depth,lo,hi,next,representatives:count,covered,sum_units:sum.toString(),radius_units:rad.toString(),maxRadius,maxTail,unit:"2^-1074"};
+ }
+ for(let n=lo;n<hi;n++){
+  const k=[Math.floor(n/M**2),Math.floor(n/M)%M,n%M],rev=k.reduce((s,x)=>s*M+(M-x)%M,0);
+  if(n<=rev){const w=n===rev?1:2,c=cyclicInfinite(k,depth);sum+=BigInt(w)*units(c.center);rad+=BigInt(w)*units(c.radius);covered+=w;count++;maxRadius=Math.max(maxRadius,c.radius);maxTail=Math.max(maxTail,c.tailRadius);}
+  if(fixed.progress&&(n<=rev||n+1===hi))fixed.progress(receipt(n+1));
+ }
+ return receipt(hi);
+}
+
 let sum=0n,err=0n,count=0,covered=0,maxerr=0;const total=M**4;for(let n=0;n<total;n++){let k=[Math.floor(n/M**3),Math.floor(n/M**2)%M,Math.floor(n/M)%M,n%M],rev=k.reduce((s,x)=>s*M+(M-x)%M,0);if(n>rev)continue;let w=n===rev?1:2,[v,e]=loop(...ps.map(p=>evalp(p,k)));sum+=BigInt(w)*units(v);err+=BigInt(w)*units(e);covered+=w;count++;maxerr=Math.max(maxerr,e)}
 if(covered!==total)throw Error("coverage");
 function decimal(n){return Number(n>>1024n)*2**-50/total}
