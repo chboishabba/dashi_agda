@@ -26,7 +26,7 @@ def velocity_trace(N,volumes,G,tails,heads,area):
     return coo_matrix((w,(i,j)),shape=(ne*k,nv*k*3)).tocsr()
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
     No physical equation of state, reactions, or external actuation.
@@ -99,7 +99,7 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
                     velocity_trace=W, coupling=B, material_storage=Mv, material_exchange=Jv,
                     physical_admission=False)
     if entropy is not None:
-        y,Eadv,entropy_data=entropy_midpoint(M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt,external_force=external_force)
+        y,Eadv,entropy_data=entropy_midpoint(M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt,external_force=external_force,retain_force=retain_pencil)
         mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
     else:
         scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
@@ -141,4 +141,6 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         # Signed wave work without subtracting two large squared norms.
         natural=float(dt*(port@(2*incident-port)))
         receiver=float(dt*(xm@(Rw@xm)));useful=eta*receiver
-    return dict(signed_material_work_J=control,material_work_by_species_J=control_by_species,midpoint_velocity=v.reshape(nv,k,3),external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-heat_external-control),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work-control),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
+    if retain_pencil and entropy is None:raise ValueError('feedback trace requires entropy chart')
+    pencil=dict(M=M,A=A,pre=x0.copy(),post=y.copy(),pressure_force=entropy_data['pressure_force'],external_force=external_force.copy(),endpoint=np.r_[y[:n],(tr['P']/(tr['N'][:,:,None]*mass[None,:,None])).ravel()]) if retain_pencil else None
+    return dict(signed_material_work_J=control,material_work_by_species_J=control_by_species,midpoint_velocity=v.reshape(nv,k,3),external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-heat_external-control),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work-control),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False,**({'pencil':pencil} if retain_pencil else {}))
