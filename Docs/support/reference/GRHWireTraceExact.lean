@@ -1327,6 +1327,35 @@ theorem wireBin_append_source (q a : Nat) (cs ds : List Cell) :
     | cons x xs ih => simp [hits,ih,Nat.add_assoc]
   simp [wireBin,List.map_append,hh]
 
+
+
+-- Original 90-byte DPJ1 journals for the single candidate 9.
+-- Both use actual canonical framing. The independent reference checks
+-- both certificates; these lemmas concern literal decoding and loss of
+-- proof identity under the bit observation.
+def anchorExampleScope : Scope := ⟨2,1,8,9⟩
+def anchorExampleHeader : Bytes :=
+  [68,80,74,49,0,0,0,32,68,80,82,49,0,0,0,1,2,0,0,0,1,1,
+   0,0,0,1,8,0,0,0,1,9,0,0,0,0,0,0,0,0]
+def anchorExampleFrame (kind payload : Nat) : Bytes :=
+  [0,0,0,46,68,80,82,49,0,0,0,1,2,0,0,0,1,1,0,0,0,1,8,
+   0,0,0,1,9,0,0,0,0,0,0,0,1,0,0,0,kind,0,0,0,1,9,
+   0,0,0,1,payload]
+def anchorExampleA := anchorExampleHeader++anchorExampleFrame 3 2
+def anchorExampleB := anchorExampleHeader++anchorExampleFrame 2 3
+
+theorem anchor_example_literal_decode :
+    decodeJournal anchorExampleScope anchorExampleA=some [⟨[],⟨3,9,2⟩⟩] ∧
+    decodeJournal anchorExampleScope anchorExampleB=some [⟨[],⟨2,9,3⟩⟩] := by decide
+
+theorem anchor_example_bit_nonDescent :
+    anchorExampleA≠anchorExampleB ∧
+    (decodeJournal anchorExampleScope anchorExampleA).map bits=some [false] ∧
+    (decodeJournal anchorExampleScope anchorExampleB).map bits=some [false] ∧
+    anchorExampleA.length=anchorExampleB.length := by decide
+
+#print axioms anchor_example_literal_decode
+#print axioms anchor_example_bit_nonDescent
 #print axioms takeExact_append_source
 #print axioms u32_append_source
 #print axioms frameParser_append_source
