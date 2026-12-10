@@ -591,6 +591,105 @@ theorem field_rechart_nonDescent :
   have hn : fixedMode newWeight collisionA≠fixedMode newWeight collisionB := by decide
   exact hn (ha.symm.trans ((congrArg f he).trans hb))
 
+-- Selected order-three character. Reuse the pleccative chart
+-- T(p+n*w+t*w^2)=(p-n,p-t), PR #1590 at 50fbcea2:
+-- PleccativeTrialecticDivisionExact.synthesisChart/conjugateSwaps.
+-- Classical Eisenstein arithmetic, not a new field or analytic zeta.
+def cubicU (p n : ℤ) : ℤ := p-n
+def cubicV (p t : ℤ) : ℤ := p-t
+
+theorem cubic_recover_three (p n t : ℤ) :
+    (p+n+t)+cubicU p n+cubicV p t=3*p ∧
+    (p+n+t)+cubicV p t-2*cubicU p n=3*n ∧
+    (p+n+t)+cubicU p n-2*cubicV p t=3*t := by
+  unfold cubicU cubicV
+  constructor
+  · ring
+  constructor <;> ring
+
+theorem cubic_mass_coordinates_injective (p n t P N T : ℤ)
+    (hm : p+n+t=P+N+T)
+    (hu : cubicU p n=cubicU P N)
+    (hv : cubicV p t=cubicV P T) :
+    p=P ∧ n=N ∧ t=T := by
+  unfold cubicU at hu
+  unfold cubicV at hv
+  omega
+
+theorem cubic_coordinate_add (p n t P N T : ℤ) :
+    cubicU (p+P) (n+N)=cubicU p n+cubicU P N ∧
+    cubicV (p+P) (t+T)=cubicV p t+cubicV P T := by
+  unfold cubicU cubicV
+  constructor <;> ring
+
+theorem cubic_conjugate_coordinates (p n t : ℤ) :
+    (cubicU p t,cubicV p n)=(cubicV p t,cubicU p n) := rfl
+
+-- Difference coordinates alone forget the diagonal augmentation.
+theorem cubic_diagonal_nonDescent :
+    ¬ ∃ f : ℤ → ℤ → ℤ, ∀ p n t : ℤ,
+      f (cubicU p n) (cubicV p t)=p+n+t := by
+  rintro ⟨f,h⟩
+  have h0 := h 0 0 0
+  have h1 := h 1 1 1
+  norm_num [cubicU,cubicV] at h0 h1
+  omega
+
+-- Field-independent signed coordinates evaluated at the target root.
+-- The root relation must come from the target chart's certificate.
+theorem cubic_eisenstein_readout {R : Type*} [CommRing R]
+    (p n t z : R) (hz : 1+z+z*z=0) :
+    p+n*z+t*(z*z)=(p-t)+((p-t)-(p-n))*z := by
+  linear_combination t * hz
+
+-- Literal residue partition; 3 is the nonunit sideband. The actual CRT
+-- exponent-to-label validation remains the native chart obligation.
+def cubicBucket {Q : Nat} (label : Fin Q → Fin 4)
+    (H : Fin Q → Nat) (j : Fin 4) : Nat :=
+  ∑ i : Fin Q, if label i=j then H i else 0
+
+def cubicWeight {R : Type*} [Semiring R] (z : R) (j : Fin 4) : R :=
+  if j=0 then 1 else if j=1 then z else if j=2 then z*z else 0
+
+theorem cubicBucket_add {Q : Nat} (label : Fin Q → Fin 4)
+    (A B : Fin Q → Nat) (j : Fin 4) :
+    cubicBucket label (histAdd A B) j=cubicBucket label A j+cubicBucket label B j := by
+  unfold cubicBucket histAdd
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : label i=j <;> simp [h]
+
+theorem cubic_partition_readout {Q : Nat} {R : Type*} [Semiring R]
+    (label : Fin Q → Fin 4) (H : Fin Q → Nat) (z : R) :
+    fixedMode (fun i => cubicWeight z (label i)) H =
+      (cubicBucket label H 0 : R)+(cubicBucket label H 1 : R)*z+
+        (cubicBucket label H 2 : R)*(z*z) := by
+  unfold fixedMode cubicBucket
+  push_cast
+  rw [Finset.sum_mul,Finset.sum_mul,← Finset.sum_add_distrib,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  generalize he : label i = j
+  fin_cases j <;> simp [cubicWeight]
+
+-- Bind the four-fibre readout to the original literal wire census.
+-- No separate per-phase primality search; no generic chart correctness
+-- inferred just from this finite partition lemma.
+theorem byte_cubic_readout (sc : Scope) (raw : Bytes) (packet : Packet)
+    (cur Q : Nat) {R : Type*} [Semiring R] (label : Fin Q → Fin 4) (z : R)
+    (hd : decodeWire sc raw=some packet) (hq : sc.q=1)
+    (hg : GraphProof [] packet.rootGraph) (ht : WireTrace sc packet.cells cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits packet.cells)) :
+    fixedMode (fun i => cubicWeight z (label i))
+        (fun i => publicCount Q i.val sc.hi-publicCount Q i.val sc.lo) =
+      (cubicBucket label (fun i => wireBin Q i.val packet.cells) 0 : R)+
+      (cubicBucket label (fun i => wireBin Q i.val packet.cells) 1 : R)*z+
+      (cubicBucket label (fun i => wireBin Q i.val packet.cells) 2 : R)*(z*z) := by
+  rw [byte_histogram_character sc raw packet cur Q
+    (fun i => cubicWeight z (label i)) hd hq hg ht hc he]
+  exact cubic_partition_readout label (fun i => wireBin Q i.val packet.cells) z
+
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
@@ -615,5 +714,14 @@ theorem field_rechart_nonDescent :
 #print axioms wireBin_divisor_nested
 #print axioms byte_divisor_rechart
 #print axioms field_rechart_nonDescent
+#print axioms cubic_recover_three
+#print axioms cubic_mass_coordinates_injective
+#print axioms cubic_coordinate_add
+#print axioms cubic_conjugate_coordinates
+#print axioms cubic_diagonal_nonDescent
+#print axioms cubic_eisenstein_readout
+#print axioms cubicBucket_add
+#print axioms cubic_partition_readout
+#print axioms byte_cubic_readout
 
 end Dashi.GRHWireTraceExact
