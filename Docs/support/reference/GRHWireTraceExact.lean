@@ -690,6 +690,102 @@ theorem byte_cubic_readout (sc : Scope) (raw : Bytes) (packet : Packet)
     (fun i => cubicWeight z (label i)) hd hq hg ht hc he]
   exact cubic_partition_readout label (fun i => wireBin Q i.val packet.cells) z
 
+-- Joint C3 x C3: four projective directions of the dual.
+-- Point i has row-major coordinates (i/3,i%3). This is the
+-- nine-fibre census, not an identification with the ordered word.
+def jointPhase (l : Fin 4) (i : Fin 9) : Fin 3 :=
+  ⟨(if l.val=0 then i.val/3 else if l.val=1 then i.val%3
+    else if l.val=2 then i.val/3+i.val%3 else i.val/3+2*(i.val%3))%3,
+    Nat.mod_lt _ (by decide)⟩
+
+def jointLine {R : Type*} [AddCommMonoid R]
+    (H : Fin 9 → R) (l : Fin 4) (j : Fin 3) : R :=
+  ∑ i : Fin 9, if jointPhase l i=j then H i else 0
+
+def jointU {R : Type*} [AddCommGroup R] (H : Fin 9 → R) (l : Fin 4) : R :=
+  jointLine H l 0-jointLine H l 1
+
+def jointV {R : Type*} [AddCommGroup R] (H : Fin 9 → R) (l : Fin 4) : R :=
+  jointLine H l 0-jointLine H l 2
+
+-- Every distinct pair of points belongs to exactly one of the
+-- four equal-phase relations. Each point belongs to all four.
+theorem joint_line_incidence (x y : Fin 9) :
+    (∑ l : Fin 4, if jointPhase l x=jointPhase l y then (1:ℕ) else 0)
+      = if x=y then 4 else 1 := by
+  fin_cases x <;> fin_cases y <;> decide
+
+theorem joint_line_reconstruction (H : Fin 9 → ℤ) (x : Fin 9) :
+    (∑ l : Fin 4, jointLine H l (jointPhase l x)) =
+      3*H x+(∑ i : Fin 9,H i) := by
+  fin_cases x <;>
+    simp [jointLine,jointPhase,Fin.sum_univ_succ] <;> ring
+
+theorem joint_line_mass (H : Fin 9 → ℤ) (l : Fin 4) :
+    jointLine H l 0+jointLine H l 1+jointLine H l 2=∑ i : Fin 9,H i := by
+  fin_cases l <;> simp [jointLine,jointPhase,Fin.sum_univ_succ] <;> ring
+
+theorem joint_four_blocks_injective (H K : Fin 9 → ℤ)
+    (hm : (∑ i,H i)=(∑ i,K i))
+    (hu : ∀ l, jointU H l=jointU K l)
+    (hv : ∀ l, jointV H l=jointV K l) : H=K := by
+  have hl : ∀ l : Fin 4, ∀ j : Fin 3, jointLine H l j=jointLine K l j := by
+    intro l j
+    have hmass : jointLine H l 0+jointLine H l 1+jointLine H l 2 =
+        jointLine K l 0+jointLine K l 1+jointLine K l 2 :=
+      (joint_line_mass H l).trans (hm.trans (joint_line_mass K l).symm)
+    have hh := cubic_mass_coordinates_injective
+      (jointLine H l 0) (jointLine H l 1) (jointLine H l 2)
+      (jointLine K l 0) (jointLine K l 1) (jointLine K l 2)
+      hmass (hu l) (hv l)
+    fin_cases j
+    · exact hh.1
+    · exact hh.2.1
+    · exact hh.2.2
+  funext x
+  have hs : (∑ l : Fin 4,jointLine H l (jointPhase l x)) =
+      (∑ l : Fin 4,jointLine K l (jointPhase l x)) :=
+    Finset.sum_congr rfl (fun l _ => hl l (jointPhase l x))
+  rw [joint_line_reconstruction,joint_line_reconstruction,hm] at hs
+  omega
+
+-- For a mass-zero mod 3 source, the four coefficient residues
+-- satisfy the tetracode equations. If F=a+b*w is divisible by
+-- lambda=1-w, F/lambda=c+d*w, then c+d=a. Here a=jointV.
+theorem joint_tetracode (H : Fin 9 → ZMod 3)
+    (hm : (∑ i,H i)=0) :
+    jointV H 2=jointV H 0+jointV H 1 ∧
+    jointV H 3=jointV H 0+2*jointV H 1 := by
+  simp [Fin.sum_univ_succ] at hm
+  constructor
+  · simp [jointV,jointLine,jointPhase,Fin.sum_univ_succ]
+    linear_combination -hm
+  · simp [jointV,jointLine,jointPhase,Fin.sum_univ_succ]
+    linear_combination -2*hm
+
+-- Literal coefficient-chart matrices from original
+-- T5E8DirectionalLatticeExact (50fbcea2, blob b998f387).
+-- The donor is not on the specialist branch; these equations
+-- are the cross-kernel coordinate comparison, not a metric proof.
+def jointE8Decode (x : Fin 8 → ℤ) : Fin 8 → ℤ :=
+  ![x 0-x 1-x 3,-x 1+x 2-2*x 3-x 5+x 7,
+    -2*x 1-2*x 3+x 4-2*x 5+x 7,-x 1-2*x 3-x 5+x 6,
+    -x 1-x 3-x 5,-x 1-x 3,-x 3,-x 1-x 3-x 5+x 7]
+
+def jointE8Encode (x : Fin 8 → ℤ) : Fin 8 → ℤ :=
+  ![x 0-x 5,-x 5+x 6,x 1-x 6-x 7,-x 6,x 2-x 4-x 7,
+    -x 4+x 5,x 3-x 4-x 6,-x 4+x 7]
+
+theorem jointE8_chart_roundtrip (x : Fin 8 → ℤ) :
+    jointE8Encode (jointE8Decode x)=x := by
+  funext i
+  fin_cases i <;> simp [jointE8Encode,jointE8Decode] <;> ring
+
+theorem jointE8_chart_reverse (x : Fin 8 → ℤ) :
+    jointE8Decode (jointE8Encode x)=x := by
+  funext i
+  fin_cases i <;> simp [jointE8Encode,jointE8Decode] <;> ring
+
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
@@ -723,5 +819,12 @@ theorem byte_cubic_readout (sc : Scope) (raw : Bytes) (packet : Packet)
 #print axioms cubicBucket_add
 #print axioms cubic_partition_readout
 #print axioms byte_cubic_readout
+#print axioms joint_line_incidence
+#print axioms joint_line_reconstruction
+#print axioms joint_line_mass
+#print axioms joint_four_blocks_injective
+#print axioms joint_tetracode
+#print axioms jointE8_chart_roundtrip
+#print axioms jointE8_chart_reverse
 
 end Dashi.GRHWireTraceExact

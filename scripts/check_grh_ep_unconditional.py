@@ -23,7 +23,7 @@ PINS = {
 PRIMECERT = '916ee9c35a57af128d5089a69172415051e700ca'
 WIRE_TERMINAL = 'GRHWireTraceExact'
 WIRE_EXPECTED = {'Dashi.GRHWireTraceExact.'+n for n in
-    ('factorPrimitive','factorProduct_primitive','multiPocklington','squareChain','strongReject','nodePrime','graphPrime','cellSound','wireTrace_frame','byte_exhausted_count','wireBin_snoc','binBit_sound','binPrefix_cell','wireTrace_bin_prefix','wireTrace_empty_cursor','wireTrace_bin_exact','byte_exhausted_histogram','byte_histogram_character','wireBin_cons','coarse_cellHistogram','wireBin_divisor_rechart','wireBin_divisor_nested','byte_divisor_rechart','field_rechart_nonDescent','cubic_recover_three','cubic_mass_coordinates_injective','cubic_coordinate_add','cubic_conjugate_coordinates','cubic_diagonal_nonDescent','cubic_eisenstein_readout','cubicBucket_add','cubic_partition_readout','byte_cubic_readout')}
+    ('factorPrimitive','factorProduct_primitive','multiPocklington','squareChain','strongReject','nodePrime','graphPrime','cellSound','wireTrace_frame','byte_exhausted_count','wireBin_snoc','binBit_sound','binPrefix_cell','wireTrace_bin_prefix','wireTrace_empty_cursor','wireTrace_bin_exact','byte_exhausted_histogram','byte_histogram_character','wireBin_cons','coarse_cellHistogram','wireBin_divisor_rechart','wireBin_divisor_nested','byte_divisor_rechart','field_rechart_nonDescent','cubic_recover_three','cubic_mass_coordinates_injective','cubic_coordinate_add','cubic_conjugate_coordinates','cubic_diagonal_nonDescent','cubic_eisenstein_readout','cubicBucket_add','cubic_partition_readout','byte_cubic_readout','joint_line_incidence','joint_line_reconstruction','joint_line_mass','joint_four_blocks_injective','joint_tetracode','jointE8_chart_roundtrip','jointE8_chart_reverse')}
 MATHLIB = '56a005855ea17e0b0958f73ec801ae140b0a1679'
 VERSION = 'leanprover/lean4:v4.35.0'
 TERMINAL = 'GRHEPAlpogeUnconditionalExact'
@@ -157,7 +157,7 @@ def self_test():
     good = '\n'.join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in sorted(EXPECTED))
     assert len(EXPECTED) == 60 and len(audit(good)) == len(EXPECTED)
     wire_good='\n'.join(f"'{n}' does not depend on any axioms" for n in sorted(WIRE_EXPECTED))
-    assert len(WIRE_EXPECTED)==33 and len(audit(wire_good,WIRE_EXPECTED))==33
+    assert len(WIRE_EXPECTED)==40 and len(audit(wire_good,WIRE_EXPECTED))==40
     try: audit(wire_good.replace('does not depend on any axioms','depends on axioms: [sorryAx]',1),WIRE_EXPECTED)
     except ValueError: pass
     else: raise AssertionError('accepted bad wire audit')
