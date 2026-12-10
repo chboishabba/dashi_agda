@@ -92,10 +92,24 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
   const active=new Uint8Array(V).fill(1),live=new Uint8Array(R).fill(1),deg=Int32Array.from(post,a=>a.length),chosen=[];
   const rand=()=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>8};
   const order=Array.from({length:V},rand),rowOrder=Array.from({length:R},rand);
-  let remain=R,covered=0n;
-  const memo=new Set(),limit=32768,occupied=new Int32Array(R).fill(-1),depth=new Int32Array(V).fill(-1);
+  let remain=R,covered=0n,selected=0n;
+  const all=(1n<<BigInt(R))-1n,memo=new Set(),limit=32768,archive=new Map(),byVar=Array.from({length:V},()=>new Set()),occupied=new Int32Array(R).fill(-1),depth=new Int32Array(V).fill(-1);
   // Exact residual memo and source-owned conflict cores are separate arms.
-  function fail(core=0n){dead++;if(mode===1){pay(W);if(!memo.has(covered)){if(memo.size===limit){memo.delete(memo.values().next().value);pay(W)}memo.add(covered);stored++;peak=Math.max(peak,memo.size)}}return core}
+  function fail(core=0n){dead++;
+   if(mode>=2&&audit){
+    ck((core&selected)===core,"core belongs to prefix");ck(V<=12,"core audit scale");
+    for(let x=core;x<(1n<<BigInt(V));x=(x+1n)|core){
+     pay(W);let c=0n,ok=true;
+     for(let v=0;v<V;v++)if(x>>BigInt(v)&1n){pay(W);if(c&P.cols[v]){ok=false;break}c|=P.cols[v]}
+     ck(!ok||c!==all,"core excludes original complete cover");
+    }
+   }
+   if(mode===3&&core&&!archive.has(core)){
+    let vs=[];for(let t=core;t;){pay(W);let b=t&-t;t^=b;vs.push(b.toString(2).length-1);if(vs.length>8)break}
+    if(vs.length<=8){if(archive.size===512){const key=archive.keys().next().value;for(const v of archive.get(key)){pay();byVar[v].delete(key)}archive.delete(key)}
+      archive.set(core,vs);for(const v of vs){pay();byVar[v].add(core)}stored++;peak=Math.max(peak,archive.size)}
+   }
+  if(mode===1){pay(W);if(!memo.has(covered)){if(memo.size===limit){memo.delete(memo.values().next().value);pay(W)}memo.add(covered);stored++;peak=Math.max(peak,memo.size)}}return core}
   // For every inactive original alternative incident to this live row,
   // retain a selected conflicting column. Prefer the earliest owner.
   function blockers(r){let core=0n;for(const u of post[r]){pay();if(active[u])continue;let b=-1;for(const j of sup[u]){pay();let v=occupied[j];if(v>=0&&(b<0||depth[v]<depth[b]))b=v}ck(b>=0,"inactive blocker");pay(W);core|=1n<<BigInt(b)}return core}
@@ -108,25 +122,26 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
     for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"audit eligibility")}
    }
    if(!remain)return null;
+   if(mode===3&&chosen.length){for(const c of byVar[chosen.at(-1)]){pay(W);if((c&selected)===c){hits++;return c}}}
    if(mode===1){pay(W);if(memo.has(covered)){hits++;return 0n}}
    let r=-1,d=Infinity;
-   for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d){zero++;return fail(mode===2?blockers(j):0n)}}}
+   for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d){zero++;return fail(mode>=2?blockers(j):0n)}}}
    ck(r>=0,"live");const choices=[];for(const v of post[r]){pay();if(active[v])choices.push(v)}
    ck(choices.length===d,"degree");choices.sort((a,b)=>{pay();return order[a]-order[b]});
    let core=0n,attempted=0;
    for(const v of choices){
     attempted++;pay();branches++;let removed=[];
-    for(const j of sup[v]){pay();ck(live[j],"cover live");live[j]=0;remain--;if(mode===2){pay();occupied[j]=v}}
+    for(const j of sup[v]){pay();ck(live[j],"cover live");live[j]=0;remain--;if(mode>=2){pay();occupied[j]=v}}
     for(const j of sup[v])for(const u of post[j]){pay();if(active[u]){active[u]=0;removed.push(u);for(const k of sup[u]){pay();deg[k]--}}}
     if(mode===1){pay(W);covered|=P.cols[v]}
-    if(mode===2){pay();depth[v]=chosen.length}
+    if(mode>=2){pay();depth[v]=chosen.length;if(mode===3||audit){pay(W);selected|=1n<<BigInt(v)}}
     chosen.push(v);let result=visit();if(result===null)return null;chosen.pop();
     if(mode===1){pay(W);covered^=P.cols[v]}
-    if(mode===2){pay();depth[v]=-1}
+    if(mode>=2){pay();depth[v]=-1;if(mode===3||audit){pay(W);selected^=1n<<BigInt(v)}}
     for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
-    for(const j of sup[v]){pay();live[j]=1;remain++;if(mode===2){pay();occupied[j]=-1}}
-    if(mode===2){pay(W);let b=1n<<BigInt(v);if(!(result&b)){backjumps++;skipped+=choices.length-attempted;return fail(result)}core|=result^b}
-   }return fail(mode===2?core|blockers(r):0n)
+    for(const j of sup[v]){pay();live[j]=1;remain++;if(mode>=2){pay();occupied[j]=-1}}
+    if(mode>=2){pay(W);let b=1n<<BigInt(v);if(!(result&b)){backjumps++;skipped+=choices.length-attempted;return fail(result)}core|=result^b}
+   }return fail(mode>=2?core|blockers(r):0n)
   }
   if(visit()!==null)return stop("UNKNOWN",{reason:"exhausted without published proof"});
   let mask=0n,seen=0n;for(const v of chosen){pay(W);ck(!(seen&P.cols[v]),"original overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}ck(seen===(1n<<BigInt(R))-1n,"original cover");
