@@ -26,6 +26,58 @@ def velocity_trace(N,volumes,G,tails,heads,area):
     return coo_matrix((w,(i,j)),shape=(ne*k,nv*k*3)).tocsr()
 
 
+
+def material_pencil_directional(N,dN,mass,charge,volumes,G,L,tails,heads,area,fields,nu,nfield):
+    """Exact-in-algebra M,A derivatives of this owner's frozen material
+    Maxwell-midpoint pencil, keeping the original source/load frame fixed.
+    Input dN is an arbitrary signed material direction with positive base N.
+    This does NOT include the entropy-pressure Jacobian, donor remap or
+    modulation of the external incident/source ports.
+    """
+    from solar_earth_p0_multifluid import density_pencil_directional
+    N=np.asarray(N,float);dN=np.asarray(dN,float)
+    G=np.asarray(G,float);L=csr_matrix(L)
+    nv,k=N.shape;ne=len(G)
+    mass=np.asarray(mass,float);charge=np.asarray(charge,float)
+    volumes=np.asarray(volumes,float);nu=np.asarray(nu,float)
+    fields=np.asarray(fields,float)
+    if dN.shape!=N.shape or fields.shape!=(nv,3) or nu.shape!=(nv,k-1) or volumes.shape!=(nv,) or np.any(volumes<=0) or np.any(N<=0) or L.shape!=(nfield,ne):
+        raise ValueError("material pencil tangent support")
+    if not all(np.isfinite(x).all() for x in (N,dN,mass,charge,volumes,nu,fields)):
+        raise ValueError("finite material tangent")
+    # W depends linearly on cell number density. Reuse the original
+    # oriented face quadrature; never force dN to be positive.
+    ta=np.asarray(tails,float);tb=np.asarray(heads,float);area=np.asarray(area,float)
+    if ta.shape!=(ne,3) or tb.shape!=(ne,3) or area.shape!=(ne,) or np.any(area<=0):
+        raise ValueError("trace geometry")
+    ii=[];jj=[];ww=[]
+    for edge,g in enumerate(G):
+        if np.sum(g==-1)!=1 or np.sum(g==1)!=1 or np.any((g!=0)&(g!=1)&(g!=-1)):
+            raise ValueError("oriented incidence")
+        for a,t in ((int(np.argmin(g)),ta[edge]),(int(np.argmax(g)),tb[edge])):
+            for species in range(k):
+                ii.extend([edge*k+species]*3)
+                jj.extend(range(3*(a*k+species),3*(a*k+species)+3))
+                ww.extend(.5*area[edge]*dN[a,species]/volumes[a]*t)
+    dW=coo_matrix((ww,(ii,jj)),shape=(ne*k,nv*k*3)).tocsr()
+    Q=coo_matrix((np.tile(charge,ne),
+                  (np.repeat(np.arange(ne),k),np.arange(ne*k))),
+                 shape=(ne,ne*k)).tocsr()
+    dB=L@Q@dW
+    blocks=[[],[],[]]
+    for i in range(nv):
+        derivatives=density_pencil_directional(fields[i],N[i],dN[i],
+                                                mass,charge,nu[i])
+        for dest,z in zip(blocks,derivatives):dest.append(csr_matrix(z))
+    dMv,dHv,dJv=[block_diag(rows,format="csr") for rows in blocks]
+    zero=csr_matrix((nfield,nfield))
+    dM=block_diag((zero,dMv),format="csr")
+    dA=bmat([[zero,-dB],[dB.T,dJv-dHv]],format="csr")
+    return dict(dM=dM,dA=dA,dW=dW,dB=dB,
+                physical_admission=False,entropy_jacobian_included=False,
+                donor_tangent_included=False)
+
+
 def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None,material_force=None,retain_pencil=False):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
