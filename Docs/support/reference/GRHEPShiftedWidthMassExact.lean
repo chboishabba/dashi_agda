@@ -146,15 +146,22 @@ theorem stripKernel_uniform_lower {w a y : ℝ} (hw : 1/2<w) (ha : |a|≤1/2) :
 theorem stripKernel_reciprocal_pair (r : ℂ) (w t : ℝ) :
     (1/(right w t-r)-1/(left w t-r)).re =
       stripKernel w (r.re-1/2) (r.im-t) := by
-  unfold right left stripKernel
-  simp only [Complex.sub_re,Complex.sub_im,one_div,Complex.inv_re,
-    Complex.normSq_apply,Complex.add_re,Complex.add_im,Complex.mul_re,
-    Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,
-    Complex.I_im,mul_zero,mul_one,zero_mul,zero_sub,sub_zero,zero_add,add_zero]
-  rw [show 1/2+w-r.re=w-(r.re-1/2) by ring,
-      show 1/2-w-r.re= -(w+(r.re-1/2)) by ring]
-  simp only [neg_sq,neg_div,sub_neg_eq_add]
-  rw [show (t-r.im)^2=(r.im-t)^2 by ring]
+  have hr : (right w t-r).re=w-(r.re-1/2) := by
+    simp [right]
+    ring
+  have hl : (left w t-r).re= -(w+(r.re-1/2)) := by
+    simp [left]
+    ring
+  have hri : (right w t-r).im=t-r.im := by simp [right]
+  have hli : (left w t-r).im=t-r.im := by simp [left]
+  have hnr : Complex.normSq (right w t-r)=(w-(r.re-1/2))^2+(r.im-t)^2 := by
+    rw [Complex.normSq_apply,hr,hri]
+    ring
+  have hnl : Complex.normSq (left w t-r)=(w+(r.re-1/2))^2+(r.im-t)^2 := by
+    rw [Complex.normSq_apply,hl,hli]
+    ring
+  rw [Complex.sub_re,one_div,one_div,Complex.inv_re,Complex.inv_re,hr,hl,hnr,hnl]
+  simp [stripKernel]
 
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hq : 1<q) (hp : χ.IsPrimitive)
