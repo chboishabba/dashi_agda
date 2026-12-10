@@ -324,3 +324,31 @@ adaptiveVPMSource = Source.mkDOISource
   "Computer Methods in Applied Mechanics and Engineering" "2026" "10.1016/j.cma.2025.118638"
   "https://doi.org/10.1016/j.cma.2025.118638" Source.academicArticleSource
   "Wavelet AMR and particle refinement/coarsening; classical finite conservation seams only." Source.publicAttribution
+
+
+-- Classical linear shallow-water characteristics at Courant number 1:
+-- eta=r+l and discharge/c=r-l. Independent cyclic rotations preserve
+-- each characteristic sum and sum of squares; no nonlinear NS claim.
+module LinearSurfaceConservation where
+  open import Data.List.Base using (List; []; _∷_; _++_)
+  open import Data.Rational.Base using (_-_; _*_; 1ℚ)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+  open import Relation.Binary.PropositionalEquality using (sym)
+
+  total : List ℚ → ℚ
+  total [] = 0ℚ
+  total (x ∷ xs) = x + total xs
+
+  sumAppend : ∀ xs ys → total (xs ++ ys) ≡ total xs + total ys
+  sumAppend [] ys = solve-∀
+  sumAppend (x ∷ xs) ys rewrite sumAppend xs ys = solve-∀
+
+  rotateSum : ∀ (x : ℚ) xs → total (xs ++ (x ∷ [])) ≡ total (x ∷ xs)
+  rotateSum x xs rewrite sumAppend xs (x ∷ []) = solve-∀
+
+  energy : ℚ → ℚ → ℚ
+  energy r l = (r + l) * (r + l) + (r - l) * (r - l)
+
+  characteristicEnergy : ∀ (r l : ℚ) →
+    energy r l ≡ (1ℚ + 1ℚ) * (r * r + l * l)
+  characteristicEnergy r l = solve-∀
