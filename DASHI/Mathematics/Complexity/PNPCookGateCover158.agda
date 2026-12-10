@@ -1,0 +1,89 @@
+{-# OPTIONS --safe #-}
+
+module DASHI.Mathematics.Complexity.PNPCookGateCover158 where
+
+-- Original Cook syntax and actual complementary two-row gate ports from
+-- check_pnp_canonical_cook_cover_20261210.js. Source-level correspondence;
+-- numeric row allocation, finite-wire refinement and machine clock remain
+-- separate. Classical truth-table CSP encoding, no priority claim.
+
+open import Agda.Builtin.Bool using (Bool; true; false)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Data.Product using (_×_; _,_)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
+import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
+
+one : Nat
+one = suc zero
+
+atZero : Bool → Nat
+atZero false = one
+atZero true = zero
+
+atOne : Bool → Nat
+atOne false = zero
+atOne true = one
+
+-- Parent requests input p and contributes row (1-p); child contributes c.
+EdgePaid : Bool → Bool → Set
+EdgePaid p c =
+  (atZero (Cook.notBool p) + atZero c ≡ one) ×
+  (atOne (Cook.notBool p) + atOne c ≡ one)
+
+edgeAgrees : ∀ p c → EdgePaid p c → p ≡ c
+edgeAgrees false false h = refl
+edgeAgrees false true (() , _)
+edgeAgrees true false (() , _)
+edgeAgrees true true h = refl
+
+edgeComplete : ∀ p → EdgePaid p p
+edgeComplete false = refl , refl
+edgeComplete true = refl , refl
+
+-- One chosen local table row per original syntax owner. Each occurrence
+-- of a variable is connected to the SAME source assignment owner.
+data Choice (x : Cook.Assignment) : Cook.BooleanFormula → Bool → Set where
+  variable : ∀ i p → EdgePaid p (x i) →
+    Choice x (Cook.formulaVar i) p
+  constant : ∀ b → Choice x (Cook.constant b) b
+  negate : ∀ {f c} p → Choice x f c → EdgePaid p c →
+    Choice x (Cook.negate f) (Cook.notBool p)
+  conjunction : ∀ {f g a b} p q →
+    Choice x f a → Choice x g b → EdgePaid p a → EdgePaid q b →
+    Choice x (Cook.conjunction f g) (Cook.andBool p q)
+  disjunction : ∀ {f g a b} p q →
+    Choice x f a → Choice x g b → EdgePaid p a → EdgePaid q b →
+    Choice x (Cook.disjunction f g) (Cook.orBool p q)
+
+choiceSound : ∀ {x f b} → Choice x f b → Cook.evaluate f x ≡ b
+choiceSound (variable i p h) = sym (edgeAgrees p _ h)
+choiceSound (constant b) = refl
+choiceSound (negate p c h) =
+  cong Cook.notBool (trans (choiceSound c) (sym (edgeAgrees p _ h)))
+choiceSound (conjunction p q a b hp hq) =
+  cong₂ Cook.andBool
+    (trans (choiceSound a) (sym (edgeAgrees p _ hp)))
+    (trans (choiceSound b) (sym (edgeAgrees q _ hq)))
+choiceSound (disjunction p q a b hp hq) =
+  cong₂ Cook.orBool
+    (trans (choiceSound a) (sym (edgeAgrees p _ hp)))
+    (trans (choiceSound b) (sym (edgeAgrees q _ hq)))
+
+choiceComplete : ∀ x f → Choice x f (Cook.evaluate f x)
+choiceComplete x (Cook.formulaVar i) = variable i (x i) (edgeComplete (x i))
+choiceComplete x (Cook.constant b) = constant b
+choiceComplete x (Cook.negate f) =
+  negate (Cook.evaluate f x) (choiceComplete x f) (edgeComplete (Cook.evaluate f x))
+choiceComplete x (Cook.conjunction f g) =
+  conjunction (Cook.evaluate f x) (Cook.evaluate g x)
+    (choiceComplete x f) (choiceComplete x g)
+    (edgeComplete (Cook.evaluate f x)) (edgeComplete (Cook.evaluate g x))
+choiceComplete x (Cook.disjunction f g) =
+  disjunction (Cook.evaluate f x) (Cook.evaluate g x)
+    (choiceComplete x f) (choiceComplete x g)
+    (edgeComplete (Cook.evaluate f x)) (edgeComplete (Cook.evaluate g x))
+
+rootSound : ∀ {x f b} → Choice x f b → EdgePaid true b → Cook.Satisfiable f
+rootSound {x} c pin = Cook.satisfyingAssignment x
+  (trans (choiceSound c) (sym (edgeAgrees true _ pin)))
