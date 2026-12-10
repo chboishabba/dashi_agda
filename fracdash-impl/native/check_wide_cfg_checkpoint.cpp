@@ -261,6 +261,11 @@ void checkGenerationEmitterTable(){
         for(std::size_t j=0;j<a.delta.size();++j)
             assert(a.delta[j].lane==b.delta[j].lane&&a.delta[j].count==b.delta[j].count&&a.delta[j].consume==b.delta[j].consume);
     }
+    // Full original-entry fibre certificate used by the uniform proof.
+    for(std::size_t i : {8u,12u,16u,24u,28u,36u,40u,44u,48u,58u,62u,66u,70u,74u,80u,86u,90u,96u,100u,104u,110u,122u,126u,132u,136u,140u,150u,154u,160u,164u,170u}){
+        H::G::DrainSpec d{i,expected[i].source,expected[i+3].target,expected[i].delta};
+        H::G::validatePrivateDrain(t,d,l.base.source.size());
+    }
     assert(l.trapPc[1]==96&&l.trapPc[2]==99);
     for(unsigned x=0;x<256;++x){
         N::typed_cfg::Input input;input.program=p;input.seed.regs={T::Word(x)};
@@ -348,6 +353,11 @@ void checkWideAliasedTable(){
         assert(a.source==b.source&&a.target==b.target&&a.delta.size()==b.delta.size());
         for(std::size_t j=0;j<a.delta.size();++j)
             assert(a.delta[j].lane==b.delta[j].lane&&a.delta[j].count==b.delta[j].count&&a.delta[j].consume==b.delta[j].consume);
+    }
+    // Full original-entry fibre certificate used by the uniform proof.
+    for(std::size_t i : {4u,8u,12u,20u,24u,28u,32u,40u,46u,50u}){
+        H::G::DrainSpec d{i,expected[i].source,expected[i+3].target,expected[i].delta};
+        H::G::validatePrivateDrain(t,d,l.base.source.size());
     }
     assert(l.trapPc[0]==34&&l.trapPc[1]==48);
     std::size_t transitions=0;

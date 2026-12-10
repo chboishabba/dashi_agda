@@ -1361,3 +1361,231 @@ module Whole (wrap effect : Nat) where
   pay (completed x) v () related
 
   module History = C.WithLocal pay
+
+-- Every actual drain block in the inspected Generation table has an
+-- inhabited uniform certificate. No per-valuation selection premise.
+module GenerationUniformStages where
+  module Base = Fixture zero zero zero zero zero zero
+  module N = Base.N
+  anchor : Vec Nat 14
+  anchor = proj₂ (Base.st zero zero zero zero zero)
+  privatePort : Nat → Bool
+  privatePort q = Base.boundary (q , anchor)
+
+  module D8 = V.UniformNumericDrain 14 255 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))
+  module B8 = D8.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (N.more (λ ()) N.none) 11 13 14 12 8
+    Base.rules privatePort anchor
+  certificate8 : B8.Certificate
+  certificate8 = B8.certificate refl refl refl refl refl refl
+  module Stage8 = B8.Checked certificate8
+
+  module D12 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))
+  module B12 = D12.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 12 16 17 15 12
+    Base.rules privatePort anchor
+  certificate12 : B12.Certificate
+  certificate12 = B12.certificate refl refl refl refl refl refl
+  module Stage12 = B12.Checked certificate12
+
+  module D16 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B16 = D16.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) (N.more (λ ()) N.none) 15 19 20 18 16
+    Base.rules privatePort anchor
+  certificate16 : B16.Certificate
+  certificate16 = B16.certificate refl refl refl refl refl refl
+  module Stage16 = B16.Checked certificate16
+
+  module D24 = V.UniformNumericDrain 14 0 F.zero
+  module B24 = D24.Block ([]) N.none 23 26 27 25 24
+    Base.rules privatePort anchor
+  certificate24 : B24.Certificate
+  certificate24 = B24.certificate refl refl refl refl refl refl
+  module Stage24 = B24.Checked certificate24
+
+  module D28 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))
+  module B28 = D28.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 25 29 30 28 28
+    Base.rules privatePort anchor
+  certificate28 : B28.Certificate
+  certificate28 = B28.certificate refl refl refl refl refl refl
+  module Stage28 = B28.Checked certificate28
+
+  module D36 = V.UniformNumericDrain 14 0 F.zero
+  module B36 = D36.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) (N.more (λ ()) (N.more (λ ()) N.none)) 32 35 36 34 36
+    Base.rules privatePort anchor
+  certificate36 : B36.Certificate
+  certificate36 = B36.certificate refl refl refl refl refl refl
+  module Stage36 = B36.Checked certificate36
+
+  module D40 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B40 = D40.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 34 38 39 37 40
+    Base.rules privatePort anchor
+  certificate40 : B40.Certificate
+  certificate40 = B40.certificate refl refl refl refl refl refl
+  module Stage40 = B40.Checked certificate40
+
+  module D44 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))
+  module B44 = D44.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 3) ∷ []) (N.more (λ ()) N.none) 37 41 42 40 44
+    Base.rules privatePort anchor
+  certificate44 : B44.Certificate
+  certificate44 = B44.certificate refl refl refl refl refl refl
+  module Stage44 = B44.Checked certificate44
+
+  module D48 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B48 = D48.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 40 44 45 43 48
+    Base.rules privatePort anchor
+  certificate48 : B48.Certificate
+  certificate48 = B48.certificate refl refl refl refl refl refl
+  module Stage48 = B48.Checked certificate48
+
+  module D58 = V.UniformNumericDrain 14 1 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))
+  module B58 = D58.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (N.more (λ ()) N.none) 47 53 54 52 58
+    Base.rules privatePort anchor
+  certificate58 : B58.Certificate
+  certificate58 = B58.certificate refl refl refl refl refl refl
+  module Stage58 = B58.Checked certificate58
+
+  module D62 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))
+  module B62 = D62.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 52 56 57 55 62
+    Base.rules privatePort anchor
+  certificate62 : B62.Certificate
+  certificate62 = B62.certificate refl refl refl refl refl refl
+  module Stage62 = B62.Checked certificate62
+
+  module D66 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B66 = D66.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 55 59 60 58 66
+    Base.rules privatePort anchor
+  certificate66 : B66.Certificate
+  certificate66 = B66.certificate refl refl refl refl refl refl
+  module Stage66 = B66.Checked certificate66
+
+  module D70 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))
+  module B70 = D70.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 3) ∷ []) (N.more (λ ()) N.none) 58 62 63 61 70
+    Base.rules privatePort anchor
+  certificate70 : B70.Certificate
+  certificate70 = B70.certificate refl refl refl refl refl refl
+  module Stage70 = B70.Checked certificate70
+
+  module D74 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B74 = D74.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 61 65 66 64 74
+    Base.rules privatePort anchor
+  certificate74 : B74.Certificate
+  certificate74 = B74.certificate refl refl refl refl refl refl
+  module Stage74 = B74.Checked certificate74
+
+  module D80 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))))
+  module B80 = D80.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 67 70 71 69 80
+    Base.rules privatePort anchor
+  certificate80 : B80.Certificate
+  certificate80 = B80.certificate refl refl refl refl refl refl
+  module Stage80 = B80.Checked certificate80
+
+  module D86 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))
+  module B86 = D86.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (N.more (λ ()) (N.more (λ ()) N.none)) 48 74 75 73 86
+    Base.rules privatePort anchor
+  certificate86 : B86.Certificate
+  certificate86 = B86.certificate refl refl refl refl refl refl
+  module Stage86 = B86.Checked certificate86
+
+  module D90 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B90 = D90.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 73 77 78 76 90
+    Base.rules privatePort anchor
+  certificate90 : B90.Certificate
+  certificate90 = B90.certificate refl refl refl refl refl refl
+  module Stage90 = B90.Checked certificate90
+
+  module D96 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))
+  module B96 = D96.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 256) ∷ []) (N.more (λ ()) N.none) 79 82 83 81 96
+    Base.rules privatePort anchor
+  certificate96 : B96.Certificate
+  certificate96 = B96.certificate refl refl refl refl refl refl
+  module Stage96 = B96.Checked certificate96
+
+  module D100 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B100 = D100.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) (N.more (λ ()) N.none) 81 85 86 84 100
+    Base.rules privatePort anchor
+  certificate100 : B100.Certificate
+  certificate100 = B100.certificate refl refl refl refl refl refl
+  module Stage100 = B100.Checked certificate100
+
+  module D104 = V.UniformNumericDrain 14 0 F.zero
+  module B104 = D104.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) (N.more (λ ()) N.none) 84 88 89 87 104
+    Base.rules privatePort anchor
+  certificate104 : B104.Certificate
+  certificate104 = B104.certificate refl refl refl refl refl refl
+  module Stage104 = B104.Checked certificate104
+
+  module D110 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))
+  module B110 = D110.Block ((F.zero , 1) ∷ []) (N.more (λ ()) N.none) 90 93 94 92 110
+    Base.rules privatePort anchor
+  certificate110 : B110.Certificate
+  certificate110 = B110.certificate refl refl refl refl refl refl
+  module Stage110 = B110.Checked certificate110
+
+  module D122 = V.UniformNumericDrain 14 0 F.zero
+  module B122 = D122.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) (N.more (λ ()) N.none) 98 103 104 102 122
+    Base.rules privatePort anchor
+  certificate122 : B122.Certificate
+  certificate122 = B122.certificate refl refl refl refl refl refl
+  module Stage122 = B122.Checked certificate122
+
+  module D126 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))
+  module B126 = D126.Block ([]) N.none 102 106 107 105 126
+    Base.rules privatePort anchor
+  certificate126 : B126.Certificate
+  certificate126 = B126.certificate refl refl refl refl refl refl
+  module Stage126 = B126.Checked certificate126
+
+  module D132 = V.UniformNumericDrain 14 2 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))
+  module B132 = D132.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (N.more (λ ()) N.none) 108 114 115 113 132
+    Base.rules privatePort anchor
+  certificate132 : B132.Certificate
+  certificate132 = B132.certificate refl refl refl refl refl refl
+  module Stage132 = B132.Checked certificate132
+
+  module D136 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))
+  module B136 = D136.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 113 117 118 116 136
+    Base.rules privatePort anchor
+  certificate136 : B136.Certificate
+  certificate136 = B136.certificate refl refl refl refl refl refl
+  module Stage136 = B136.Checked certificate136
+
+  module D140 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B140 = D140.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 116 120 121 119 140
+    Base.rules privatePort anchor
+  certificate140 : B140.Certificate
+  certificate140 = B140.certificate refl refl refl refl refl refl
+  module Stage140 = B140.Checked certificate140
+
+  module D150 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))
+  module B150 = D150.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 2) ∷ []) (N.more (λ ()) N.none) 110 126 127 125 150
+    Base.rules privatePort anchor
+  certificate150 : B150.Certificate
+  certificate150 = B150.certificate refl refl refl refl refl refl
+  module Stage150 = B150.Checked certificate150
+
+  module D154 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B154 = D154.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 125 129 130 128 154
+    Base.rules privatePort anchor
+  certificate154 : B154.Certificate
+  certificate154 = B154.certificate refl refl refl refl refl refl
+  module Stage154 = B154.Checked certificate154
+
+  module D160 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))
+  module B160 = D160.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 2) ∷ []) (N.more (λ ()) N.none) 111 133 134 132 160
+    Base.rules privatePort anchor
+  certificate160 : B160.Certificate
+  certificate160 = B160.certificate refl refl refl refl refl refl
+  module Stage160 = B160.Checked certificate160
+
+  module D164 = V.UniformNumericDrain 14 0 (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))
+  module B164 = D164.Block (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (N.more (λ ()) N.none) 132 136 137 135 164
+    Base.rules privatePort anchor
+  certificate164 : B164.Certificate
+  certificate164 = B164.certificate refl refl refl refl refl refl
+  module Stage164 = B164.Checked certificate164
+
+  module D170 = V.UniformNumericDrain 14 0 F.zero
+  module B170 = D170.Block ([]) N.none 109 140 141 139 170
+    Base.rules privatePort anchor
+  certificate170 : B170.Certificate
+  certificate170 = B170.certificate refl refl refl refl refl refl
+  module Stage170 = B170.Checked certificate170
+
