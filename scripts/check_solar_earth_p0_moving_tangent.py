@@ -9,7 +9,7 @@ from scipy.sparse import csr_matrix
 from check_path_inertial import graph, fixture
 from solar_earth_p0_path_current import chart, weak_check
 from solar_earth_p0_conservative_transport import step, remap_directional
-from solar_earth_p0_same_state import moving_directional_probe
+from solar_earth_p0_same_state import moving_directional_probe, trajectory_directional
 from solar_earth_p0_path_inertial import advance, advance_directional, material_pencil_directional
 from solar_earth_p0_entropy import energy, energy_directional, local_intensives_directional
 
@@ -192,6 +192,18 @@ def moving_controls():
     assert not tangent_step["physical_admission"]
     out=moving_directional_probe(common,arm,np.full((4,1),.01),
                                  np.full(4,1e-5),direction,1e-6)
+    analytic=trajectory_directional(
+        common,arm,np.full((4,1),.01),np.full(4,1e-5),direction)
+    for observed,expected in (("field","field"),("inventory","inventory"),
+                              ("momentum","momentum"),("entropy","entropy"),
+                              ("boundary_charge","boundary_charge")):
+        target=np.asarray(out["records"][-1]["endpoint_tangent"][observed])
+        actual=np.asarray(analytic["endpoint"][expected])
+        err=float(np.linalg.norm(actual-target)/
+                  max(np.linalg.norm(actual),1e-20))
+        assert err<3e-4,(observed,err)
+    assert max(row["implicit_residual"] for row in analytic["rows"])<1e-11
+    assert max(row["tangent_gauss_residual"] for row in analytic["rows"])<1e-8
     rec=out["records"]
     assert len(rec)==3
     assert all(x["branch_crossings"]==0 for x in rec)
@@ -202,7 +214,7 @@ def moving_controls():
     assert min(norms)>0
     assert rec[0]["nonlinear_field"]["even_metric"]>0
     assert not out["tangent_certified"] and not out["restored_work_certified"]
-    return dict(full_step_relative_errors=errors,tangent_norms=norms,right_left_gaps=gaps,
+    return dict(full_step_relative_errors=errors,analytic_trajectory_natural_tangent_J=analytic['total_natural_tangent_J'],tangent_norms=norms,right_left_gaps=gaps,
                 natural_work_tangent=[x["source_tangent_J"] for x in rec],
                 field_remainder=[x["nonlinear_field"]["even_metric"] for x in rec],
                 branch_crossings=[x["branch_crossings"] for x in rec])
