@@ -194,18 +194,28 @@ function liveFold(rows,cols,cap=1000000,options={}){
    let cross=(touched|add)&f,z=0;for(let p=cross;p;){pay(W);p&=p-1n;z++}
    return {j,vs,changes,add,f,z}
   }
+  // A row whose remaining columns are all singleton supports can be
+  // retired immediately. Retain each original alternative and skip arc.
+  // Discover from actual incidence, never from synthetic tag labels.
+  const eager=options.order==="retire",multi=Array(rows).fill(0),ready=[];
+  let head=0,eagerGroups=0;
+  if(eager){for(const rs of rsets){pay();if(rs.length>1)for(const j of rs){pay();multi[j]++}}
+   for(let j=0;j<rows;j++){pay();if(degree[j]&&!multi[j])ready.push(j)}}
   let cursor=0;
   while(left){
    let best=null;
-   if(options.order==="greedy"){
+   if(eager){while(head<ready.length){pay();let j=ready[head++];if(degree[j]&&!multi[j]){best=assess(j,candidates(j));eagerGroups++;break}}}
+   if(!best&&options.order==="greedy"){
     for(let j=0;j<rows;j++){pay();if(!degree[j])continue;const t=assess(j,candidates(j));
      if(!best||t.z<best.z||t.z===best.z&&t.vs.length>best.vs.length)best=t}
-   }else{
+   }else if(!best){
     while(cursor<rows&&!degree[cursor]){pay();cursor++}
     ck(cursor<rows,"ownership");best=assess(cursor,candidates(cursor));cursor++;
    }
    ck(best?.vs.length,"owner group");const before=future;
-   for(const v of best.vs){pay();ck(!owned[v],"duplicate ownership");owned[v]=1;left--}
+   for(const v of best.vs){pay();ck(!owned[v],"duplicate ownership");owned[v]=1;left--;
+    if(eager&&rsets[v].length>1)for(const j of rsets[v]){pay();if(--multi[j]===0)ready.push(j)}}
+
    for(const [j,d] of best.changes){pay();degree[j]-=d}
    future=best.f;touched|=best.add;
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
@@ -234,7 +244,7 @@ function liveFold(rows,cols,cap=1000000,options={}){
   let seen=0n;for(let v=0;v<cols.length;v++){pay(W);if(z.w&bit(v)){ck(!(seen&cols[v]),"original overlap");seen|=cols[v]}}
   ck(seen===all,"original coverage");
   if(history){history.count=String(z.count);const audit=auditHistory(rows,cols,history,pay);ck(audit.count===z.count,"history count");}
-  return result("WITNESS",{count:String(z.count),witness:String(z.w),...(history?{history}: {})})
+  return result("WITNESS",{count:String(z.count),witness:String(z.w),eagerGroups,...(history?{history}: {})})
  }catch(e){if(e==="budget"||e==="states")return result("UNKNOWN",{reason:e});throw e}
 }
 // A ladder of d interacting channels. Each stage has d gate rows.
@@ -443,5 +453,75 @@ function signedCampaign(){
  ck(diamond.length===2&&diamond[0].zero!==diamond[1].zero&&diamond[0].negative!==diamond[1].negative,"joint history non-descent");
  return {checks,roundtrips,collision,diamond,rows}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign};
-if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign()},null,2));
+
+
+// Blaze source-point analogue. Coordinate is (complete path rank,
+// completed owner events), NOT the coverage valuation or a microclock.
+// Refuse points outside the admitted history. Prefix rank interval
+// names exactly the complete histories sharing these ordered events.
+function historyPoint(rows,cols,H,index,steps,pay=()=>{},checked=null){
+ const A=checked??auditHistory(rows,cols,H,pay),W=1+Math.ceil((rows+cols.length)/32);
+ ck(Number.isSafeInteger(steps)&&steps>=0&&steps<=A.adj.length,"source point extent");
+ let k=BigInt(index),base=0n,a=0,w=0n,covered=0n,choices=[];
+ ck(k>=0n&&k<A.count,"source point rank");
+ for(let i=0;i<steps;i++){
+  let found=false;
+  for(const [v,b] of A.adj[i][a]){
+   const n=A.suffix[i+1][b];pay(W+Math.ceil((k.toString(2).length+n.toString(2).length)/32));
+   if(k>=n){k-=n;base+=n;continue}
+   const u=v<0?0n:cols[v];ck(!(covered&u),"point overlap");covered|=u;if(v>=0)w|=bit(v);
+   choices.push(v);a=b;found=true;break
+  }
+  ck(found,"point path");
+ }
+ const keep=steps?BigInt(H.groups[steps-1].keep):(1n<<BigInt(rows))-1n;
+ const live=steps?BigInt(H.layers[steps-1].to[a]):0n;
+ ck((covered&keep)===live,"point valuation");
+ return {event:steps,status:steps===A.adj.length?"complete":"prefix",choices,selected:String(w),covered:String(covered),liveCovered:String(live),remaining:String(keep&~covered),rankLo:String(base),rankHi:String(base+A.suffix[steps][a])}
+}
+// Independently reopen by the actual prefix labels instead of rank.
+function replayHistoryPrefix(rows,cols,H,choices,pay=()=>{},checked=null){
+ const A=checked??auditHistory(rows,cols,H,pay),W=1+Math.ceil((rows+cols.length)/32);
+ ck(Array.isArray(choices)&&choices.length<=A.adj.length,"prefix extent");
+ let a=0,lo=0n,w=0n,c=0n;
+ for(let i=0;i<choices.length;i++){
+  let found=false;for(const [v,b] of A.adj[i][a]){
+   pay(W);if(v!==choices[i]){lo+=A.suffix[i+1][b];continue}
+   ck(A.suffix[i+1][b]>0n,"dead prefix");if(v>=0){ck(!(c&cols[v]),"prefix overlap");c|=cols[v];w|=bit(v)}a=b;found=true;break
+  }ck(found,"prefix choice")
+ }
+ const i=choices.length,keep=i?BigInt(H.groups[i-1].keep):(1n<<BigInt(rows))-1n;
+ return {event:i,status:i===A.adj.length?"complete":"prefix",choices:choices.slice(),selected:String(w),covered:String(c),liveCovered:String(c&keep),remaining:String(keep&~c),rankLo:String(lo),rankHi:String(lo+A.suffix[i][a])}
+}
+function sourcePointCampaign(){
+ let seed=153,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},random=0,points=0,refused=0,scales=[];
+ for(let t=0;t<400;t++){
+  const rows=1+rnd(7),cols=Array.from({length:1+rnd(10)},()=>BigInt(1+rnd((1<<rows)-1))),e=brute(rows,cols);
+  const z=liveFold(rows,cols,2000000,{history:true,order:"retire"});ck(z.status!=="UNKNOWN"&&BigInt(z.count)===e,"retire truth");random++;
+  if(!e)continue;const H=z.history,A=auditHistory(rows,cols,H);
+  for(let k=0n;k<e;k++){let p=reopenHistory(rows,cols,H,k,()=>{},A);
+   for(let i=0;i<=H.groups.length;i++){
+    const q=historyPoint(rows,cols,H,k,i,()=>{},A),r=replayHistoryPrefix(rows,cols,H,q.choices,()=>{},A);
+    ck(JSON.stringify(q)===JSON.stringify(r)&&k>=BigInt(q.rankLo)&&k<BigInt(q.rankHi),"point replay");
+    ck(q.choices.every((v,j)=>v===(p.events[j].column??-1)),"point original path");points++;
+   }
+  }
+  for(const f of [()=>historyPoint(rows,cols,H,e,0,()=>{},A),()=>historyPoint(rows,cols,H,0,H.groups.length+1,()=>{},A),()=>replayHistoryPrefix(rows,cols,H,[cols.length],()=>{},A)]){
+   let bad=false;try{f()}catch{bad=true}ck(bad,"point refusal");refused++
+  }
+ }
+ for(let n of [9,27,81,243])for(let weight of [1,2]){
+  const a=ternary(n,0,n,weight),z=liveFold(a.rows,a.cols,30000000,{history:true,order:"retire"});
+  let expected=weight===1?3n**BigInt(n-1):(4n**BigInt(n)+2n)/3n;
+  ck(z.status==="WITNESS"&&BigInt(z.count)===expected,"tagged retire "+n+" "+weight+" "+z.status+" "+z.reason);
+  const A=auditHistory(a.rows,a.cols,z.history);
+  for(let rank of [0n,A.count/2n,A.count-1n])for(let i of [0,Math.floor(z.groups/2),z.groups]){
+   const q=historyPoint(a.rows,a.cols,z.history,rank,i,()=>{},A),r=replayHistoryPrefix(a.rows,a.cols,z.history,q.choices,()=>{},A);
+   ck(JSON.stringify(q)===JSON.stringify(r),"large point");points++
+  }
+  scales.push({n,weight,count:z.count,work:z.work,peak:z.peak,groups:z.groups,eager:z.eagerGroups,arcs:z.history.layers.reduce((n,L)=>n+L.arcs.length,0),bytes:JSON.stringify(z.history).length})
+ }
+ return {random,points,refused,scales}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign()},null,2));
