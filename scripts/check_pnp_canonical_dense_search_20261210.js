@@ -71,12 +71,12 @@ function reference(Q){
  tape.push("E","O",...Array(Q.p.occ.length).fill("P"),"_");for(let v of Q.occurrenceColumns)tape.push("Q",...Array(ordinal.get(v)).fill("U"),"J");tape.push("Z");return tape
 }
 function run(T,w,cap=100000000,audit=true){
- ck(/^[01]*$/.test(w),"bits");let tape=new Map([...w].map((s,i)=>[i,s])),q=T.entry,h=0,steps=0,ingress=null,prepared=null,wireAt=null,publication=null,high=Math.max(0,w.length-1),fault=null;
- while(!["DONE","FAULT","EMPTY"].includes(q)&&steps<cap){let s=tape.get(h)??"_",t=T.rules.get(q+"|"+s);ck(t,"rule");if(t[0]==="FAULT")fault=[q,s,h];if(t[1]==="_")tape.delete(h);else tape.set(h,t[1]);q=t[0];h+=t[2];steps++;high=Math.max(high,h);if(q==="w164/start"&&ingress===null)ingress=steps;
-  if(q==="solve/boot"&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w)),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join())}}
+ ck(/^[01]*$/.test(w),"bits");let tape=new Map([...w].map((s,i)=>[i,s])),q=T.entry,h=0,steps=0,ingress=null,prepared=null,wireAt=null,publication=null,high=Math.max(0,w.length-1),fault=null,source=null,pubClock=null;
+ while(!["DONE","FAULT","EMPTY"].includes(q)&&steps<cap){let s=tape.get(h)??"_",t=T.rules.get(q+"|"+s);ck(t,"rule");if(t[0]==="FAULT")fault=[q,s,h];if(t[1]==="_")tape.delete(h);else tape.set(h,t[1]);q=t[0];h+=t[2];steps++;high=Math.max(high,h);if(q==="w164/start"&&ingress===null){ingress=steps;if(audit)source=new Map(tape)}
+  if(q==="solve/boot"&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w)),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join());ck([...source].every(([i,s])=>i<h&&tape.get(i)===s)&&[...tape.keys()].filter(i=>i<h).length===source.size,"exact source restoration");pubClock=O.publicationClock({tape:ref,outputAt:ref.indexOf("O")+1})}}
   if(q==="solve/outStart")publication=steps
  }
- let out=null;if(q==="DONE"){out="";for(let j=h;tape.has(j);j++){let s=tape.get(j);ck(s==="0"||s==="1","output ABI");out+=s}if(audit)ck(C.originalVerify(C.parse(w),out),"original witness")}
+ let out=null;if(q==="DONE"){out="";for(let j=h;tape.has(j);j++){let s=tape.get(j);ck(s==="0"||s==="1","output ABI");out+=s}if(audit){ck(C.originalVerify(C.parse(w),out),"original witness");ck(steps-publication===pubClock,"exact relative publication clock")}}
  return {status:q==="DONE"?"WITNESS":q==="EMPTY"?"EMPTY":q==="FAULT"?(ingress===null?"MALFORMED":"FAULT"):"UNKNOWN",steps,ingress,prepared,wireAt,publication,out,extent:high+2,fault}
 }
 function campaign(){
@@ -87,6 +87,7 @@ function campaign(){
   if(z.status==="WITNESS"){o.positive++;o.acquisition+=z.publication-z.prepared;o.publication+=z.steps-z.publication}else if(z.status==="EMPTY"){o.empty++;o.acquisition+=z.steps-z.prepared}else o.unknown++;
   if(z.prepared!==null)o.wireSteps+=z.prepared-z.ingress;
  }
+ if(Q.status!=="MALFORMED"&&cap){let passive=run(T,w,z.steps,false);ck(passive.status===z.status&&passive.out===z.out&&passive.steps===z.steps,"passive audit equivalence")}
  if(cap&&z.status!=="UNKNOWN"){ck(run(T,w,z.steps-1).status==="UNKNOWN"&&run(T,w,z.steps).status===z.status,"cap");o.caps++}o.cases++;o.steps+=z.steps;return z}
  for(let n=0;n<=6;n++)for(let a=0;a<2**n;a++)test(n?a.toString(2).padStart(n,"0"):"");
  for(let f of [[3],[4],[2,0],[5,[2,0]],[6,[2,1],[5,[2,1]]],[7,[2,2],[5,[2,2]]],[6,[2,0],[2,1]],[7,[2,0],[3]]]){let w=C.encode(f);o.controls.push({w,...test(w)})}
@@ -95,6 +96,22 @@ function campaign(){
  for(let i=0;i<25;i++){let w=C.encode(gen(2));test(w);test(w+"011")}
  return o
 }
-function agdaText(){return M.agdaText(compile()).replaceAll("PNPFixedOwnerTape155","PNPCanonicalDenseSearch164").replace("check_pnp_fixed_owner_tape_20261210.js","check_pnp_canonical_dense_search_20261210.js").replace("Source-independent prepared-wire machine; NOT terminal SearchCode.","Raw canonical Cook bits to literal original dense acquisition and occurrence publication; SearchCode refinement pending.")}
-module.exports={compile,run,reference,campaign,agdaText};
+// Run-length encoding of contiguous table entries. Write code zero
+// means preserve the scanned symbol; positive code is symbol index +1.
+// Expansion is audited for every actual state/symbol before generation.
+function packed(T){
+ const qs=[...T.states,"DONE","EMPTY","FAULT"],as=T.symbols,qi=new Map(qs.map((v,i)=>[v,i])),ai=new Map(as.map((v,i)=>[v,i]));
+ const rows=T.states.map(q=>{const runs=[];for(const a of as){let [p,b,d]=T.rules.get(q+"|"+a),x=[qi.get(p),a===b?0:ai.get(b)+1,d],last=runs.at(-1);
+  if(last&&last.slice(1).join()===x.join())last[0]++;else runs.push([1,...x])}return runs});
+ let checks=0;for(let k=0;k<rows.length;k++){let i=0;for(let [n,q,b,d] of rows[k])for(let j=0;j<n;j++){let a=as[i++],want=T.rules.get(qs[k]+"|"+a);ck(want.join()===[qs[q],b===0?a:as[b-1],d].join(),"packed rule");checks++}ck(i===as.length,"row extent")}
+ return {qs,as,rows,checks,runs:rows.reduce((n,r)=>n+r.length,0)};
+}
+function agdaText(){
+ const T=compile(),{qs,as,rows}=packed(T),qDone=qs.indexOf("DONE");
+ const lines=["module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where","","-- Generated by check_pnp_canonical_dense_search_20261210.js.","-- Raw Cook to literal dense acquisition and occurrence publication.","-- Run-length compression preserves every transition; SearchCode refinement pending.","open import Agda.Builtin.Nat using (Nat; zero; suc)","open import Agda.Builtin.Equality using (_≡_)","open import Agda.Builtin.List using (List; []; _∷_)","open import Data.Maybe.Base using (Maybe; nothing; just)","import Data.Fin.Base as Fin","import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local","import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as TM","import DASHI.Mathematics.Complexity.CodedFiniteStandardMachineExact as Code","import DASHI.Mathematics.Complexity.StandardFiniteTapePresentationExact as Presented","","State : Set","State = Fin.Fin "+qs.length,"Symbol : Set","Symbol = Fin.Fin "+as.length,"","clip : ∀ {k} → Nat → Fin.Fin (suc k)","clip {zero} n = Fin.zero","clip {suc k} zero = Fin.zero","clip {suc k} (suc n) = Fin.suc (clip {k} n)","","record Run : Set where","  constructor span","  field","    count target write : Nat","    direction : Local.Direction","","row : Nat → List Run"];
+ for(let i=0;i<rows.length;i++){lines.push("row "+i+" = -- "+qs[i]);let a=rows[i].map(([n,q,b,d])=>"span "+n+" "+q+" "+b+" Local."+({[-1]:"moveLeft",0:"stayPut",1:"moveRight"}[d])+" ∷");for(let j=0;j<a.length;j+=5)lines.push("  "+a.slice(j,j+5).join(" "));lines.push("  []")}
+ lines.push("row _ = []","","-- nothing means the index lies inside the current span.","offset : Nat → Nat → Maybe Nat","offset n zero = just n","offset zero (suc k) = nothing","offset (suc n) (suc k) = offset n k","","lookup : Nat → List Run → Maybe Run","lookup n [] = nothing","lookup n (r ∷ rs) with offset n (Run.count r)","... | nothing = just r","... | just k = lookup k rs","","writeSymbol : Symbol → Nat → Symbol","writeSymbol a zero = a","writeSymbol a (suc b) = clip b","","transition : State → Symbol → Maybe (TM.StandardTransition State Symbol)","transition q a with lookup (Fin.toℕ a) (row (Fin.toℕ q))","... | nothing = nothing","... | just (span n q′ b d) = just (TM.standard-transition (clip q′) (writeSymbol a b) d)","","machine : TM.StandardSingleTapeMachine State Symbol","machine = record","  { TM.blank = clip "+as.indexOf("_"),"  ; TM.initialState = clip 0","  ; TM.acceptingState = clip "+qDone,"  ; TM.transition = transition","  }","","code : Code.CodedFiniteStandardTM","code = Code.compileFiniteStandard machine","","transitionPreserved : ∀ q a →","  TM.transition (Presented.finitePresentedStandardMachine","    (Code.decodeCodedStandardTM code)) q a ≡ transition q a","transitionPreserved = Code.compiledTransitionExact machine","");
+ return lines.join("\n")
+}
+module.exports={compile,run,reference,campaign,packed,agdaText};
 if(require.main===module)console.log(process.argv.includes("--emit-agda")?agdaText():JSON.stringify(campaign(),null,2));
