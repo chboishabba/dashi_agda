@@ -394,6 +394,99 @@ def material_feedback_decomposition(common, arms, incident, dt):
         physical_admission=False,error_enclosed=False,decision="UNKNOWN")
 
 
+
+def moving_directional_probe(common, arm, incident, dt, force_direction,
+                             amplitude, scales=(1., .5, .25)):
+    """Right/left numerical directional tangents of THE nonlinear trajectory.
+
+    Uses the original coupled advance, EOS pressure, material matrices,
+    donor-positive remap and source/receiver ports. This is a convergence
+    probe, not an analytically differentiated operator or error certificate.
+    Baseline can have nonzero momentum and nonzero path transport. No implicit
+    inventory/entropy reset; identical initial state and natural source.
+    """
+    inc=np.asarray(incident,float); h=np.asarray(dt,float)
+    direction=np.asarray(force_direction,float)
+    force=np.asarray(arm["material_force_schedule"],float)
+    if direction.shape!=force.shape or not np.isfinite(direction).all() or not np.any(direction):
+        raise ValueError("nonzero controlled force tangent on actual schedule")
+    if not np.isfinite(amplitude) or amplitude<=0 or not np.isfinite(force).all():
+        raise ValueError("positive perturbation amplitude")
+    ss=np.asarray(scales,float)
+    if ss.shape!=(3,) or not np.all(np.isfinite(ss)) or not np.all(ss>0) or not np.all(np.diff(ss)<0):
+        raise ValueError("three strictly decreasing positive scales")
+    names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    metrics=("natural_J","receiver_J","useful_J","loss","signed_material_work_J","storage_change_J")
+    records=[]; reference=None; source_frame=common["source_frame_receipt"]
+    state_frame=common["state_frame_receipt"]
+    for s in ss:
+        eps=float(amplitude*s)
+        plus=dict(arm,material_force_schedule=force+eps*direction)
+        minus=dict(arm,material_force_schedule=force-eps*direction)
+        p=paired_history(common,[arm,plus],inc,h,retain_history=True)
+        m=paired_history(common,[arm,minus],inc,h,retain_history=True)
+        b=p["baseline"]; c=p["candidate"]; d=m["candidate"]
+        if b["history"]!=m["baseline"]["history"]:
+            raise ValueError("common baseline changed between perturbed runs")
+        if reference is None:reference=b
+        elif reference["history"]!=b["history"]:
+            raise ValueError("reference changed across scales")
+        f0,f1,f2=[z["history"] for z in (b,c,d)]
+        rhs=[];flow_changes=0;zero_flux=0
+        for j,(z0,zp,zm) in enumerate(zip(f0[1:],f1[1:],f2[1:])):
+            for z in (zp,zm):
+                if z["incident"]!=z0["incident"] or z["time_s"]!=z0["time_s"]:
+                    raise ValueError("source/clock mismatch")
+            base_f=np.asarray(z0["transfer"])
+            plus_f=np.asarray(zp["transfer"]);minus_f=np.asarray(zm["transfer"])
+            zero_flux+=int(np.count_nonzero(base_f==0.))
+            flow_changes+=int(np.count_nonzero((base_f>0)&((plus_f<=0)|(minus_f<=0)) |
+                                                (base_f<0)&((plus_f>=0)|(minus_f>=0))))
+            right={};left={};central={}
+            for k in names:
+                x,y,z=[np.asarray(row[k],float) for row in (z0,zp,zm)]
+                right[k]=((y-x)/eps).tolist()
+                left[k]=((x-z)/eps).tolist()
+                central[k]=((y-z)/(2*eps)).tolist()
+            # The matched natural work is factored at the SAME incident.
+            a=np.asarray(z0["incident"]);p0,pplus,pminus=[
+                np.asarray(z["source_trace"]) for z in (z0,zp,zm)]
+            v0,vplus,vminus=[
+                np.asarray(z["receiver_trace"]) for z in (z0,zp,zm)]
+            natural_right=float(h[j]*((pplus-p0)@(2*a-pplus-p0))/eps)
+            natural_left=float(h[j]*((p0-pminus)@(2*a-p0-pminus))/eps)
+            useful_right=float(arm["eta"]*h[j]*((vplus-v0)@(vplus+v0))/eps)
+            useful_left=float(arm["eta"]*h[j]*((v0-vminus)@(v0+vminus))/eps)
+            rhs.append(dict(time_s=z0["time_s"],right=right,left=left,central=central,
+                natural_right_J=natural_right,natural_left_J=natural_left,
+                useful_right_J=useful_right,useful_left_J=useful_left))
+        end=rhs[-1]
+        right_gap={k:float(np.linalg.norm(np.asarray(end["right"][k])-np.asarray(end["left"][k])))
+                   for k in names}
+        # Every step comes from the actual coupled trajectory, including work
+        # and nonrestored storage. Do not infer derivative of independent cost.
+        summary={k:float((c[k]-d[k])/(2*eps)) for k in metrics}
+        records.append(dict(scale=float(s),amplitude=float(eps),steps=rhs,
+            endpoint_tangent=end["central"],endpoint_right_left_gap=right_gap,
+            source_tangent_J=float(sum(t["natural_right_J"]+t["natural_left_J"] for t in rhs)/2),
+            useful_tangent_J=float(sum(t["useful_right_J"]+t["useful_left_J"] for t in rhs)/2),
+            work_tangent=summary,zero_flux_edges=zero_flux,branch_crossings=flow_changes,
+            perturbed_restoration=(c["restoration_residuals"],d["restoration_residuals"])))
+    def discrepancy(key, i, j):
+        return float(np.linalg.norm(
+            np.asarray(records[i]["endpoint_tangent"][key])-
+            np.asarray(records[j]["endpoint_tangent"][key])))
+    convergence={k:dict(coarse_to_medium=discrepancy(k,0,1),
+                       medium_to_fine=discrepancy(k,1,2))
+                 for k in names}
+    return dict(scope="NUMERICAL_MOVING_STATE_DIRECTIONAL_TANGENT_NOT_ANALYTIC_CERTIFICATE",
+        source_frame_receipt=source_frame,state_frame_receipt=state_frame,
+        records=records,convergence=convergence,
+        common_initial_state=True,common_natural_source=True,
+        physical_admission=False,tangent_certified=False,
+        restored_work_certified=False,decision="UNKNOWN")
+
+
 def export_reference_pumping(path, force_sign=1):
     """Existing radial subcomplex reference; not full planet or RF pump."""
     import json
