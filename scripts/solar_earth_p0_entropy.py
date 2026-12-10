@@ -12,6 +12,35 @@ def energy(N,E,V,c,theta,ref):
     return u
 
 
+
+def energy_directional(N,E,V,c,theta,ref,dN,dE):
+    """Exact pointwise EOS energy directional derivative at positive N.
+    Does not differentiate the nonlinear AVF midpoint/secant correction.
+    """
+    N,E,dN,dE=map(lambda a:np.asarray(a,float),(N,E,dN,dE))
+    if dN.shape!=N.shape or dE.shape!=E.shape or E.shape!=N.shape:
+        raise ValueError("EOS tangent support")
+    U=energy(N,E,V,c,theta,ref)
+    c=np.asarray(c,float)
+    return U*((1.+1./c-E/(c*N))*dN/N+dE/(c*N))
+
+
+def local_intensives_directional(N,E,V,c,theta,ref,dN,dE):
+    """Chemical and thermal effort plus their analytic local derivatives.
+    For the actual midpoint AVF gradient use gradient(), which includes
+    a separate secant correction; this is not its complete derivative.
+    """
+    N,E,dN,dE=map(lambda a:np.asarray(a,float),(N,E,dN,dE))
+    U=energy(N,E,V,c,theta,ref);dU=energy_directional(N,E,V,c,theta,ref,dN,dE)
+    c=np.asarray(c,float)
+    A=1.+1./c-E/(c*N);B=U/N
+    dB=dU/N-U*dN/(N*N)
+    dA=-dE/(c*N)+E*dN/(c*N*N)
+    return dict(chemical=B*A,temperature=B/c,
+                dchemical=dB*A+B*dA,dtemperature=dB/c,
+                energy=U,denergy=dU)
+
+
 def gradient(N,E,V,c,theta,ref,dN,dE):
     """AVF plus per-cell secant correction; use increment log ratio for stability."""
     u=energy(N,E,V,c,theta,ref);mu=np.zeros_like(N);t=mu.copy()
