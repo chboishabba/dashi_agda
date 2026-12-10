@@ -3017,3 +3017,152 @@ uniformly through near double prime phase resonance and
 arbitrarily small horizontal displacement. A fixed nonzero
 prime-channel sign or a mere O(r^-6 log t) absolute estimate
 does not prove E3. No RH/GRH theorem claimed.
+
+
+### 10 December — signed frozen-port increment: Gamma logarithm and relative SameOrd cost
+
+DASHI RH/crypto only. Original source audit:
+Lean #116 d804ace3 frozen port, original
+RiemannCompactCosineFourierMassInversion c6d74b8c,
+RiemannProjectiveQuarticFourWindowSignedPoleFourthOrderQuotient
+6b30db45 (signedGammaProjectiveDefect_eq_neg_half_mu,
+completedSignedResidual_eq_jointPairSource), existing Cutset
+combinedCluster_eq_tsum and combinedCluster_eq_offGamma.
+Reopened #1533 original proof RHP0NormalizedPrimeApertureE2UniformSobolevScale20261123
+and RHP0GeomFlag32768EqualSplit208AdaptivePrimeE2Source20261123.
+Original 4 sidebands, original m_W target and actual Zeta23.mu retained.
+No replacement zero list, no SLR or new RH claim.
+
+**E2 Gamma payment, mathematical.** Let h be either constructed
+positive even smooth port with widened mass m=51/512, lambda=17/16,
+D_0=m, D_j=4 lambda^(1-j) 256^(j-1)((j-1)!)², j>=1.
+Original support lies in 2/5<|u|<5/4 since
+1/2-17/512-17/1024>2/5. H(v)=integral h(u)cos(vu)du,
+integral H=2*pi*h(0)=0 by actual existing Fourier inversion.
+So the constant-density component vanishes exactly, not O(logt).
+For actual zeta mu(tau)=(Re psi(1/4+i*tau/2)-log pi)/(2*pi),
+define J(y)=integral H(tau-y) mu(tau) d tau. DLMF 5.9.16
+https://dlmf.nist.gov/5.9.E16 (classical digamma integral);
+ordinary Guinand-Weil normalization also
+https://doi.org/10.1007/s00209-021-02820-9 .
+Use psi(z)+EulerGamma=int_0^infty (exp(-v)-exp(-zv))/(1-exp(-v))dv.
+Subtract the constant cos=1 inside the numerator before Fubini.
+Since integral H=0, only the exp(-v/4)cos(tau*v/2) term remains.
+Justification: H Schwartz, |cos(tau*v/2)-1|<=min(2,tau²v²/8),
+denominator ~v at zero and exponential decay at infinity.
+Cosine inversion gives integral H(tau-y)cos(tau*v/2)d tau
+=2*pi*h(v/2)cos(y*v/2); with v=2|u| obtain the actual identity
+ J(y)=-integral_R h(u) G(|u|)cos(yu)du,
+ G(x)=exp(-x/2)/(1-exp(-2x)).
+No singularity on port support; not a statement about the
+original unperturbed profile at u=0.
+
+For x>=2/5, exp(-2x)<1/2 by rational lower series for exp(4/5).
+G(x)=sum_(n>=0) exp(-(2n+1/2)x).
+Using (n+1)^j<=j! binom(n+j,j), absolute derivative bounds
+ |G^(j)(x)|<=2^(2j+1)j!.
+Uniform all-order envelope for hG by Leibniz:
+ C_j=sum_(l=0..j) binom(j,l) D_l 2^(2(j-l)+1)(j-l)!.
+Compact-source IBP gives |J(y)|<=C_j/|y|^j for y!=0.
+C_2=271715/136, C_4=19939122803272/4913.
+Original profile increment per port is
+ 4 P_pole eps h(u)[A1 cos(2ru)-A2 cos(ru)],
+ with |P_pole|<=32, |A_c|<=83/(30r), |eps|<=r^-5.
+Original four cosine sidebands centers t+-r,t+-2r >=14r.
+With the original gamma=-1/2 times ordinate-mu pairing normalization,
+total four-port |deltaGamma|<=512*(83/30)*C_j/(14^j*r^(6+j)).
+Thus the *incremental* smooth Gamma channel has no log and is
+O_j(r^(-6-j)) for each fixed j. This is a mathematical bound
+for the extended port under the original generic source normalization.
+The explicit original base Gamma identity is retained; final generic
+extended-profile digamma/Fubini/IBP kernel weld is still required.
+Does NOT pay unperturbed W Gamma or actual original FarExact.
+
+**E2 relative SameOrd payment, mathematical.** For F(z)=integral h(u)exp(zu)du,
+at z0=+-ir,+-2ir original positive stencil has nine zeros.
+On |delta|=1, |F(z0+delta)|<=m exp(5/4)(4*pi/(9r))^9
+<4m*(2/r)^9. Cauchy coefficient bound on that circle, followed
+by EVEN horizontal projection (F(z0+a)+F(z0-a))/2, removes
+degree nine exactly. For |a|<=1/2 the even response is bounded by
+4m*(2/r)^9*|a|^10/(1-a²) <=(16/3)m*(2/r)^9*|a|^10.
+This uses the actual physical h port and entire transform; no
+large-height interchange with infinite zero sums.
+Since old d_W=-1/4 integral P_W(cosh(a u)-1), frozen A1,A2
+and original P_pole bounds imply for ALL four independently
+admitted amplitudes, 
+ |delta d_W(a)| <= K*|a|^10/r^15,
+ K=4*32*(2*83/30)*m*4*2^9*(4/3)=2889728/15.
+For selected W at r>=1215 with actual old floor d_W(a)>=a^4/(100r^6)
+(including a=0), |delta d_W(a)|<=eta(r)d_W(a),
+ eta(r)=100*K/(64*r^9)<1e-18 (at 1215 ~5.2167405e-23).
+Apply to ORIGINAL zeroHeightDefect with actual multiplicities and
+SameOrd carrier, no replacement density or count bound:
+ |deltaCluster|<=eta(r)*W.combinedCluster.
+If using unit-height RvM multiplicity bound, also
+deltaCluster=O(r^-15 log t). Relative form stronger near arbitrarily
+small displacement and incurs NO new count factor.
+
+**E3 exact signed increment, not independent terminal payment.**
+Original base W has cluster=off+Gamma; extended frozen A has
+cluster=off+prime+Gamma (same poles cancel).
+Subtract original source:
+ deltaOff + Prime_A + deltaGamma = deltaCluster.
+Consequently |deltaOff+Prime_A|<=eta W.combinedCluster+GammaCap.
+The log is removed from the COMPLETE SIGNED INCREMENT (and
+deltaOff=-Prime_A+small, with sameOrd count O(logt)).
+This is the precise correlated cancellation forced by the explicit
+formula, not an independent strict estimate. At a prime-phase
+resonance the prime term can be arbitrarily small; even away from
+resonance its apparent gain is compensated by deltaOff. Port tuning
+alone cannot independently alter the completed source at its leading
+quartic scale. The original unperturbed W signed far-minus-mu/slack
+estimate remains the controlling E3 gap. No inference of RH/GRH,
+nor of all-chi prime-error endpoint from this calculation.
+
+**Remote increment bands:** using the earlier uniform fixed-order
+Schwartz port bound |H_a(v)|<=D/(1+|v|)^j (j>2, |a|<=1/2)
+and actual RvM unit-width count N([x,x+1])<=C log(|x|+3)
+with appropriately enlarged C for negative and bounded ordinates,
+the shell bound at center y for integer B>=2 is
+  sum_{|gamma-y|>=B} m |H_a(gamma-y)|
+  <= 2 C' D [log(|y|+3) B^(1-j)/(j-1)
+                 + B^(2-j)/(j-2)].
+Use log(|y|+n+4)<=log(|y|+3)+log(n+2) and log(n+2)<=n+1,
+then integral tests. C' absorbs endpoint shifts, not exact counts.
+At the original four centers and eps*A=O(r^-6), taking
+B=ceil((log(t+3))^(1/(j-1)))+2 pays remote incremental tails
+at O(r^-6); larger B gives smaller bound. Near packet bands still
+need actual correlated signed discrete source; do not equate this
+with the original unperturbed FarExact. A count-only estimate cannot
+resolve signs in a unit-height band.
+
+**Source and execution.** Lean #116 existing frozen owner commits
+85626efd,34925268,b9ef8a57: original baseChannel/increment and
+signed_increment_exact; exact affine physical profile, cosine mass
+at zero and physical sidebands; actual support gap, SameOrd extended
+cluster sum, summability and relative comparison with original
+zeroHeightDefect; explicit scalar r^-9 relative cap and same-carrier
+consumer with the original analytic floor/port estimate as inputs.
+The complex Cauchy and digamma/Fubini/IBP proof bodies remain to be
+formalized, as do original base bump and frozen record construction.
+No Lean/Agda/Lake executable available; no kernel claim.
+
+Independent [reference](../../scripts/check_rh_signed_port_gamma.py)
+63fad4ea blob 41de2ab3b4b343f82d8d8461f75ad6d4497ad966,
+local timeout90 PASS 1152 exact binomial majorant checks, exact
+support/derivative/relative rational gates, 144 70-digit complex
+mode/even-jet checks, 5 numerical Gamma Fourier pairings of a
+compact synthetic smooth box spline. Max observed absolute discrepancy
+<8e-15 in the 5 numerical comparisons, not a directed quadrature
+certificate. Synthetic diagnostic profiles are not claimed actual
+zeta zeros or source-selected W. Original 17-factor transfer used
+in complex mode diagnostics; Gamma quadrature used a simpler
+reflected tilt-pair synthetic source. Local source Git blob matches
+committed file. No CI/merge/SLR.
+
+Next priority: actual unperturbed W strict signed estimate with
+original post-sixth local slack, complete source Fourier/Abel
+geometry and density; port increment now explicit and tiny
+in cluster but cannot be used as independent source gain.
+Complete native E0/E1/E2 formal weld and pinned independent
+admission separately. Existing RH/GRH proof status remains open.
