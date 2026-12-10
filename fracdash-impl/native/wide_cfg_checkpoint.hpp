@@ -46,10 +46,7 @@ class Session{
         for(const auto& v:m.endpoint.lanes)require(v.digits().size()<=maxDigits,"wide valuation limit");
         auto next=L::observe(layout_,m,observed_);
         require(next==T::step(input_.program,observed_),"wide source correspondence");
-        if(auto expected=L::arithmeticSourceClock(layout_,observed_))
-            require(m.clock==*expected,"wide independent arithmetic clock");
-        if(auto expected=L::continuationSourceClock(layout_,observed_,sites_,epochs_))
-            require(m.clock==*expected,"wide independent continuation clock");
+        require(m.clock==L::sourceClock(layout_,observed_,sites_,epochs_),"wide independent source clock");
         auto nextSites=L::siteStep(layout_,sites_,observed_,next);
         require(L::sourceMatches(layout_,m.endpoint,next,nextSites),"wide full source valuation correspondence");
         auto nextEpoch=epochs_;
@@ -116,10 +113,7 @@ public:
             require(t.status==T::Status::live,"source prefix after terminal");
             auto m=replay(s,records_[i]);auto next=L::observe(layout_,m,t);
             require(next==T::step(input_.program,t),"source prefix mismatch");
-            if(auto expected=L::arithmeticSourceClock(layout_,t))
-                require(m.clock==*expected,"source prefix arithmetic clock");
-            if(auto expected=L::continuationSourceClock(layout_,t,sites,e))
-                require(m.clock==*expected,"source prefix continuation clock");
+            require(m.clock==L::sourceClock(layout_,t,sites,e),"source prefix independent clock");
             sites=L::siteStep(layout_,std::move(sites),t,next);
             require(L::sourceMatches(layout_,m.endpoint,next,sites),"source prefix full valuation");
             if(layout_.epochs){

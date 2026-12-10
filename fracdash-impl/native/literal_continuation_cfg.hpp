@@ -259,7 +259,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p(),l_.base.source.size());
-        for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
+        for(const auto& d:drains_)G::validatePrivateDrain(p(),d,l_.base.source.size());
         G::validateGeneratedGuards(p(),guards_);
         // Only original source instructions and their dedicated terminal
         // traps may end a source macro. Auxiliary skeleton jumps and
@@ -370,7 +370,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p(),l_.base.source.size());
-        for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
+        for(const auto& d:drains_)G::validatePrivateDrain(p(),d,l_.base.source.size());
         G::validateGeneratedGuards(p(),guards_);
         return {entry,success,failure,depth,value,suffix};
     }
@@ -420,7 +420,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p(),l_.base.source.size());
-        for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
+        for(const auto& d:drains_)G::validatePrivateDrain(p(),d,l_.base.source.size());
         G::validateGeneratedGuards(p(),guards_);
         return {edit,entry,owner,holder};
     }
@@ -559,36 +559,55 @@ inline std::optional<std::size_t> ownerDepth(const EpochHistory& e,const Nat& ge
         if(e.suspended[e.suspended.size()-1-d]==generation)return d;
     return std::nullopt;
 }
-// Independent original clock for statically admitted checkedAdd and
-// indexed memory, including arbitrary parallel phi (distinct dst).
-// Do not derive this cost from compressed execution or replay. The
-// snapshot is AFTER the instruction, BEFORE any parallel phi write.
-// Formula accounts for admission, guard, drains, auxiliary admission
-// and final pair; each phi contributes capture, clear, move costs.
+// Independent literal clock for every non-continuation source opcode.
+// Count actual ordinary or wide auxiliary entry/exit, ordered guard,
+// copy, clear and move stages; never consult compressed replay receipts.
+// Phi values come from the AFTER-op, BEFORE-phi register snapshot.
 inline std::optional<Nat> arithmeticSourceClock(const Layout& l,const T::State& source){
     const auto& row=l.source.at(source.pc);
     const auto op=row.op;
-    if(op!=T::Op::checkedAdd&&op!=T::Op::loadIndexed&&op!=T::Op::storeIndexed)return std::nullopt;
     auto regs=source.regs;
-    auto val=[](const T::Word& w){return wide::value(w.digits());};
+    auto val=[](const T::Word& w)->Nat{return wide::value(w.digits());};
+    const T::Edge* edge=&row.yes;
     Nat cost=0;
-    if(op==T::Op::checkedAdd){
+    switch(op){
+    case T::Op::constant:
+        cost=2*val(regs.at(row.dst))+8;regs.at(row.dst)=T::Word(row.literal);break;
+    case T::Op::add:{
+        const Nat sum=val(regs.at(row.a))+val(regs.at(row.b));
+        const Nat residual=sum%256;
+        const Nat wrap=!source.wraps.empty()&&source.wraps.back()?1:0;
+        cost=4*sum+2*wrap+2*val(regs.at(row.dst))+2*residual+20;
+        regs.at(row.dst)=T::Word(residual.convert_to<unsigned>());break;}
+    case T::Op::checkedAdd:{
         const Nat sum=val(regs.at(row.a))+val(regs.at(row.b));
         if(sum>=256)return Nat(6*sum-496);
         cost=6*sum+2*val(regs.at(row.dst))+22;
-        regs.at(row.dst)=T::Word(sum.convert_to<unsigned>());
-    }else{
+        regs.at(row.dst)=T::Word(sum.convert_to<unsigned>());break;}
+    case T::Op::load:{
+        const auto& word=source.memory.at(row.a);
+        cost=2*val(regs.at(row.dst))+4*val(word)+10;regs.at(row.dst)=word;break;}
+    case T::Op::store:
+        cost=2*val(source.memory.at(row.dst))+4*val(regs.at(row.a))+10;break;
+    case T::Op::loadIndexed:case T::Op::storeIndexed:{
         const bool load=op==T::Op::loadIndexed;
         const Nat index=val(regs.at(load?row.a:row.b));
         if(index>=row.literal)return Nat(4);
         const auto addr=(load?row.b:row.dst)+index.convert_to<std::size_t>();
-        const auto word=source.memory.at(addr);
+        const auto& word=source.memory.at(addr);
         if(load){
-            cost=2*val(regs.at(row.dst))+4*val(word)+16;
-            regs.at(row.dst)=word;
+            cost=2*val(regs.at(row.dst))+4*val(word)+16;regs.at(row.dst)=word;
         }else cost=2*val(word)+4*val(regs.at(row.a))+16;
+        break;}
+    case T::Op::jump:cost=4;break;
+    case T::Op::branchZero:
+        cost=6;edge=regs.at(row.a).zero()?&row.yes:&row.no;break;
+    case T::Op::emit:{
+        const Nat previous=source.effects.empty()?Nat(0):val(source.effects.back());
+        cost=2*previous+4*val(regs.at(row.a))+10;break;}
+    default:return std::nullopt;
     }
-    for(const auto& p:row.yes.phi)
+    for(const auto& p:edge->phi)
         cost+=6*val(regs.at(p.src))+2*val(regs.at(p.dst))+8;
     return cost;
 }
@@ -694,6 +713,14 @@ inline std::optional<Nat> continuationSourceClock(const Layout& l,const T::State
     cost+=2*val(frame.saved.at(frame.dst))+2+2*result+2+2;
     auto snapshot=frame.saved;snapshot.at(frame.dst)=t.regs.at(row.a);
     phi(snapshot,frame.resume);return cost;
+}
+// Exhaustive admitted-source clock gate. Unsupported operations must
+// not silently skip the independent check when the compiler grows.
+inline Nat sourceClock(const Layout& l,const T::State& t,
+        const SiteHistory& sites,const EpochHistory& epochs){
+    if(auto cost=arithmeticSourceClock(l,t))return *cost;
+    if(auto cost=continuationSourceClock(l,t,sites,epochs))return *cost;
+    throw std::logic_error("no independent source clock for opcode");
 }
 // Exact complete valuation relation at an independently interpreted
 // source boundary. The occurrence/status is not recovered from the

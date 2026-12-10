@@ -86,7 +86,9 @@ inline void validateGeneratedDrain(const Compiled& c,std::size_t i){
        leave.source!=fallback.target||leave.target==q||
        !back.delta.empty()||!fallback.delta.empty()||!leave.delta.empty()||
        c.index.at(q)!=std::vector<std::size_t>{i,i+2}||
-       take.delta.empty()||take.delta.size()>3||!take.delta.front().consume)
+       c.index.at(back.source)!=std::vector<std::size_t>{i+1}||
+       c.index.at(leave.source)!=std::vector<std::size_t>{i+3}||
+       take.delta.empty()||take.delta.size()>3||!take.delta.front().count||!take.delta.front().consume)
         throw std::invalid_argument("generated drain priority or shape");
     for(std::size_t j=1;j<take.delta.size();++j){
         if(take.delta[j].consume)throw std::invalid_argument("generated drain multiple consumed lanes");
@@ -106,6 +108,15 @@ inline void validateGeneratedDrain(const Compiled& c,const DrainSpec& d){
        c.rules[d.ordinal+3].target!=d.target||
        c.rules[d.ordinal].delta!=d.effects)
         throw std::invalid_argument("generated drain lane or target correspondence");
+}
+// Same three complete fibres and private control conditions as the
+// uniform numeric drain theorem. Done may be an original boundary.
+inline void validatePrivateDrain(const Compiled& c,const DrainSpec& d,std::size_t reserved){
+    validateGeneratedDrain(c,d);
+    const auto& take=c.rules[d.ordinal];
+    const auto& fallback=c.rules[d.ordinal+2];
+    if(take.source<reserved||take.target<reserved||fallback.target<reserved)
+        throw std::invalid_argument("generated drain crosses original boundary");
 }
 // A transient emitter contract, not an additional serialized rule table.
 // Guard arms retain original ordinal, tested lane, threshold, successor,
