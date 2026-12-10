@@ -220,3 +220,72 @@ runExact rs zero s = refl
 runExact rs (suc n) s rewrite stepExact rs s with nativeStep rs s
 ... | nothing = refl
 ... | just t = runExact rs n t
+
+
+-- The emitted coordinate table uses a disjoint control/lane atlas.
+-- Repeated coordinates stand for repeated positive multiplicities.
+-- Convert its checked support separation into the existing Rule.apart
+-- premise, rather than treating prime non-cancellation as an oracle.
+data Member (p : Nat) : List Nat → Set where
+  here : ∀ {xs} → Member p (p ∷ xs)
+  there : ∀ {q xs} → Member p xs → Member p (q ∷ xs)
+
+positiveMember : (p : Nat) (xs : List Nat) →
+  0 < V.count p xs → Member p xs
+positiveMember p [] ()
+positiveMember p (q ∷ qs) h with p ≟ q
+... | yes refl = here
+... | no apart rewrite V.markApart p q apart = there (positiveMember p qs h)
+
+absentCount : (p : Nat) (xs : List Nat) →
+  (Member p xs → ⊥) → V.count p xs ≡ zero
+absentCount p [] absent = refl
+absentCount p (q ∷ qs) absent with p ≟ q
+... | yes refl = ⊥-elim (absent here)
+... | no apart rewrite V.markApart p q apart
+  | absentCount p qs (λ ix → absent (there ix)) = refl
+
+module CoordinateAtlas (primeAt : Nat → Nat)
+  (isPrime : (i : Nat) → P.Prime (primeAt i))
+  (injective : (i j : Nat) → primeAt i ≡ primeAt j → i ≡ j) where
+
+  factorsAt : List Nat → List Nat
+  factorsAt [] = []
+  factorsAt (i ∷ is) = primeAt i ∷ factorsAt is
+
+  factorsPrime : (is : List Nat) → All.All P.Prime (factorsAt is)
+  factorsPrime [] = All.[]
+  factorsPrime (i ∷ is) = All._∷_ (isPrime i) (factorsPrime is)
+
+  preimage : (is : List Nat) {p : Nat} → Member p (factorsAt is) →
+    Σ Nat (λ i → Member i is × (primeAt i ≡ p))
+  preimage [] ()
+  preimage (i ∷ is) here = i , (here , refl)
+  preimage (i ∷ is) (there ix) with preimage is ix
+  ... | j , (member , eq) = j , (there member , eq)
+
+  separated : (ds ns : List Nat) →
+    ((i : Nat) → Member i ds → Member i ns → ⊥) →
+    (p : Nat) → 0 < V.count p (factorsAt ds) →
+    V.count p (factorsAt ns) ≡ zero
+  separated ds ns apart p positive = absentCount p (factorsAt ns) impossible
+    where
+    impossible : Member p (factorsAt ns) → ⊥
+    impossible member with preimage ds (positiveMember p (factorsAt ds) positive)
+                           | preimage ns member
+    ... | i , (di , pi) | j , (nj , pj) =
+      apart i di (subst (λ k → Member k ns)
+        (sym (injective i j (trans pi (sym pj)))) nj)
+
+  emittedRule : (ds ns : List Nat) →
+    ((i : Nat) → Member i ds → Member i ns → ⊥) → Rule
+  emittedRule ds ns apart = rule (factorsAt ds) (factorsAt ns)
+    (factorsPrime ds) (factorsPrime ns) (separated ds ns apart)
+
+  -- Instantiates the arbitrary finite prime theorem on the actual
+  -- denominator/numerator coordinate supports, including controls.
+  emittedExact : (ds ns : List Nat)
+    (apart : (i : Nat) → Member i ds → Member i ns → ⊥) (s : State) →
+    literalTry (emittedRule ds ns apart) (raw s) ≡
+    mapRaw (nativeTry (emittedRule ds ns apart) s)
+  emittedExact ds ns apart = tryExact (emittedRule ds ns apart)

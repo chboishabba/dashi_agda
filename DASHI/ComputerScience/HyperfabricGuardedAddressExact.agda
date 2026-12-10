@@ -85,3 +85,61 @@ module Atomic (S F : Set) where
     indexed extent index reason s update ≡ fault reason s
   indexedFault extent index reason s update bound
     rewrite outOfBounds extent index bound = refl
+
+
+-- The emitter's guard fibre retains original (possibly nonconsecutive)
+-- ordinals. Body rules between arms do not affect the source fibre.
+-- The native GuardArm validator checks the exact sequence and effects.
+module EmittedThresholds where
+  Arm : Set
+  Arm = Nat × Nat -- original ordinal, consumed threshold
+
+  thresholds : List Arm → List Nat
+  thresholds [] = []
+  thresholds ((ordinal , n) ∷ rest) = n ∷ thresholds rest
+
+  choose : List Arm → Nat → Maybe Arm
+  choose [] i = nothing
+  choose ((ordinal , n) ∷ rest) i with n ≤? i
+  ... | yes _ = just (ordinal , n)
+  ... | no _ = choose rest i
+
+  descending : Nat → List Nat
+  descending zero = zero ∷ []
+  descending (suc n) = suc n ∷ descending n
+
+  selectedThreshold : Maybe Arm → Maybe Nat
+  selectedThreshold nothing = nothing
+  selectedThreshold (just (ordinal , n)) = just n
+
+  headEq : ∀ {a b : Nat} {xs ys : List Nat} →
+    a ∷ xs ≡ b ∷ ys → a ≡ b
+  headEq refl = refl
+
+  tailEq : ∀ {a b : Nat} {xs ys : List Nat} →
+    a ∷ xs ≡ b ∷ ys → xs ≡ ys
+  tailEq refl = refl
+
+  chooseExact : (n i : Nat) (arms : List Arm) →
+    thresholds arms ≡ descending n →
+    selectedThreshold (choose arms i) ≡ just (select n i)
+  chooseExact n i [] ()
+  chooseExact zero i ((ordinal , t) ∷ rest) eq
+    rewrite headEq eq = refl
+  chooseExact (suc n) i ((ordinal , t) ∷ rest) eq
+    rewrite headEq eq with suc n ≤? i
+  ... | yes _ = refl
+  ... | no _ = chooseExact n i rest (tailEq eq)
+
+  indexedExact : (n i : Nat) (arms : List Arm) →
+    thresholds arms ≡ descending n → i ≤ n →
+    selectedThreshold (choose arms i) ≡ just i
+  indexedExact n i arms eq bound =
+    trans (chooseExact n i arms eq) (cong just (selectExact n i bound))
+
+  -- First fraction consumes n; the distinct intermediate rule restores
+  -- it before any selected source action sees the index.
+  restored : (n residual : Nat) →
+    ((n + residual) ∸ n) + n ≡ n + residual
+  restored n residual =
+    m∸n+n≡m (m≤m+n n residual)

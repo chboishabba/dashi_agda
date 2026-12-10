@@ -67,3 +67,40 @@ module Indexed (S R : Set) (apply : R → S → Maybe S)
   reopen : (rs : List R) (s : S) (ev : Maybe Event) →
     indexed rs s ≡ ev → global rs s ≡ ev
   reopen rs s ev eq = trans (sym (priorityExact rs s)) eq
+
+
+  -- Ambient gluing is an equality of the complete control fibre, not
+  -- of one selected endpoint. The local entries carry GLOBAL ordinals.
+  -- For a generated drain the native gate checks [i,i+2], [i+1], [i+3];
+  -- for a threshold block it checks every arm's exact ordinal/effects.
+  -- The done port is not included in the local block's active fibres.
+  localInAmbient : (rs : List R) (local : List Entry) (s : S) →
+    fibre s (enumerate zero rs) ≡ fibre s local →
+    global rs s ≡ scan local s
+  localInAmbient rs local s eq =
+    trans (sym (priorityExact rs s))
+      (trans (cong (λ es → scan es s) eq) (scanFibre s local))
+
+  -- Once two finite blocks meet at the same actual boundary, their
+  -- literal runs concatenate. This preserves the entire Maybe state,
+  -- including failure; a budget/refusal is not a successful step.
+  step : List R → S → Maybe S
+  step rs s with global rs s
+  ... | nothing = nothing
+  ... | just (i , t) = just t
+
+  run : List R → Nat → S → Maybe S
+  run rs zero s = just s
+  run rs (suc n) s with step rs s
+  ... | nothing = nothing
+  ... | just t = run rs n t
+
+  joinRun : (rs : List R) (n m : Nat) (s t : S) →
+    run rs n s ≡ just t → run rs (n + m) s ≡ run rs m t
+  joinRun rs zero m s .s refl = refl
+  joinRun rs (suc n) m s t eq with step rs s
+  ... | nothing = ⊥-elim (notJust eq)
+    where
+    notJust : nothing ≡ just t → ⊥
+    notJust ()
+  ... | just u = joinRun rs n m u t eq

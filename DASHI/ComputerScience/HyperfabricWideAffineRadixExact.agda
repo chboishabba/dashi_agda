@@ -471,3 +471,58 @@ module EmittedPop (k q r : Nat) where
     (cong₂ (λ x y → just (Restore.D.state Restore.D.done zero x y))
       (trans (+-identityʳ (q * 1)) (*-identityʳ q))
       (trans (+-identityʳ (q * zero)) (*-zeroʳ q)))
+
+
+-- Exact site-dependent frame extent. The word list is in POP order
+-- (last saved register first, then the owned prefix backwards).
+-- The native emitter pushes these words in reverse, and appends the
+-- call-site digit last. Site radix one is included (site digit zero).
+module RankedWords (k : Nat) where
+  module B = Radix k
+  Digit : Set
+  Digit = Σ Nat (λ d → d < B.base)
+  Digits : Set
+  Digits = List Digit
+
+  count : Digits → Nat
+  count [] = zero
+  count (_ ∷ ds) = suc (count ds)
+
+  values : Digits → List Nat
+  values [] = []
+  values ((d , bound) ∷ ds) = d ∷ values ds
+
+  pack : Nat → Digits → Nat
+  pack s [] = s
+  pack s ((d , bound) ∷ ds) = B.push (pack s ds) d
+
+  unpack : Nat → Nat → Nat × List Nat
+  unpack zero rank = rank , []
+  unpack (suc n) rank with B.pop rank
+  ... | rest , d with unpack n rest
+  ...   | prefix , ds = prefix , (d ∷ ds)
+
+  unpackPack : (s : Nat) (ds : Digits) →
+    unpack (count ds) (pack s ds) ≡ (s , values ds)
+  unpackPack s [] = refl
+  unpackPack s ((d , bound) ∷ ds)
+    rewrite B.popPush (pack s ds) d bound | unpackPack s ds = refl
+
+  module Site (j : Nat) where
+    module S = Radix j
+
+    packFrame : Nat → Digits → Nat → Nat
+    packFrame s ds site = S.push (pack s ds) site
+
+    -- The site is selected first; its immutable source descriptor
+    -- supplies the exact number of saved register + owned words.
+    unpackFrame : Nat → Nat → Nat × (Nat × List Nat)
+    unpackFrame n rank with S.pop rank
+    ... | rest , site with unpack n rest
+    ...   | prefix , ds = site , (prefix , ds)
+
+    frameExact : (s : Nat) (ds : Digits) (site : Nat) → site < S.base →
+      unpackFrame (count ds) (packFrame s ds site) ≡
+        (site , (s , values ds))
+    frameExact s ds site bound
+      rewrite S.popPush (pack s ds) site bound | unpackPack s ds = refl
