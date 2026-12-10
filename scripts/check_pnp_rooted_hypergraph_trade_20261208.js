@@ -2524,6 +2524,21 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    check(a,count,"conditioned-components-"+k,{coverLongSupportRow:true},{...adaptive,coverF3ConditionedReuse:true,coverF3ComponentTargets:true},true);
    if(k<=16)check(a,count,"conditioned-original-order-"+k,{},adaptive,false);
   }
+  // Many original alternatives with recurring local projected targets.
+  // Selectors retain distinct original IDs even when support coincides.
+  for(const [k,s] of [[8,8],[8,16],[16,16],[16,32]]){
+   const g=4*k+1,n=g+s,R=[Array.from({length:s+1},(_,h)=>g+h)];
+   for(let j=0;j<4;j++)for(let i=0;i<k;i++){
+    const v=[i+1,k+i+1,2*k+i+1,3*k+i+1],row=[v[j],v[(j+1)%4]];
+    for(let h=0;h<s;h++){const q=((i>>(h%3))+h)%4;if(q===j||q===(j+1)%4)row.push(g+h+1)}
+    R.push(row)
+   }
+   const a=liftRows(n,R),count=(1n<<BigInt(k))+BigInt(s);
+   const base=run(a,{...cfg,...adaptive,coverLongSupportRow:true,coverF3ConditionedReuse:true},true);
+   const opt=run(a,{...cfg,...adaptive,coverLongSupportRow:true,coverF3ConditionedReuse:true,coverF3ComponentTargets:true},true);
+   for(const z of [base,opt])if(z.status==="WITNESS")ck(BigInt(z.count)===count,"many selector multiplicity");
+   controls.push({name:"component-many-"+k+"-"+s,count:String(count),base,opt})
+  }
   check(liftRows(6,R0),0n,"conditioned-budget-refusal",{coverF3Algebraic:0},{coverF3Conditioned:1,coverF3ConditionedSlice:1});
   check(liftRows(4,[[1,2],[2,3],[3,4],[4,1]]),2n,"conditioned-budget-active",{coverF3Algebraic:0},{coverF3Conditioned:1,coverF3ConditionedSlice:1});
 
