@@ -42,6 +42,8 @@ function capability(g){
  return {common:g.entry===0&&extended.length===0,extended,entry:g.entry};
 }
 function sourceProjection(native,js){
+ if(Object.hasOwn(native,"fault")&&!Object.hasOwn(js,"fault"))assert.equal(native.fault,0);
+ if(Object.hasOwn(native,"stack")&&!Object.hasOwn(js,"stack"))assert.deepEqual(native.stack,[]);
  for(const k of Object.keys(js)){
   // Wide native serializes a suspended resume edge as target/phi rather
   // than the JS reference's nested resume object. Keep every field.
@@ -139,8 +141,8 @@ for(const entry of m.records){
 receipt.missing=Object.keys(fixtures).filter(n=>!receipt.rows.some(r=>r.name===n&&r.status==="passed"));
 receipt.common_checks=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.checks).filter(c=>c.direct_typed_checked).length;
 receipt.wide_only_checks=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.checks).filter(c=>!c.direct_typed_checked).length;
-receipt.extended_opcode_coverage=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.capability.extended).filter((op,i,a)=>a.indexOf(op)===i).sort();
-receipt.all_extended_opcodes_qualified=false;
+receipt.extended_opcodes_present_in_passed_programs=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.capability.extended).filter((op,i,a)=>a.indexOf(op)===i).sort();
+receipt.extended_profile_acceptance_scope="separate linked and guarded P0 campaign";
 receipt.accepted=receipt.missing.length===0&&receipt.rows.every(r=>r.status==="passed")&&receipt.common_checks>0;
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
 if(!receipt.accepted)process.exitCode=1;
