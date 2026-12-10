@@ -10,6 +10,7 @@ from check_path_inertial import graph, fixture
 from solar_earth_p0_path_current import chart, weak_check
 from solar_earth_p0_conservative_transport import step, remap_directional
 from solar_earth_p0_same_state import moving_directional_probe
+from solar_earth_p0_path_inertial import advance, material_pencil_directional
 
 
 def donor_controls():
@@ -65,6 +66,31 @@ def moving_controls():
     source*=1e-5/max(np.linalg.norm(source),1e-300)
     force=np.zeros((4,nv,3,3));force[:,0,0,0]=1e-10
     direction=np.zeros_like(force);direction[:,0,0,0]=1.
+    # Same frozen original cell/pencil: analytical material derivative against
+    # literal assembled finite difference, with nonuniform signed inventory.
+    rng=np.random.default_rng(369)
+    dN=rng.normal(size=N.shape)*.1
+    other=np.zeros(K.shape[1]);e0=np.zeros(n);thermal=np.zeros(nv)
+    common_args=((S,np.zeros_like(S),J),K,L,G,C,e0,N,momentum,thermal,
+                 mass,q,np.zeros(3),np.array([[1,0,1],[0,1,1]]),
+                 np.ones(nv),ta,tb,np.ones(len(edges)),
+                 np.tile([0.,0.,1e-5],(nv,1)),np.full((nv,2),1e4),
+                 1e-5,other)
+    wave=dict(P=csr_matrix(source),R=csr_matrix(source*.5)@csr_matrix(source*.5).T,
+              receiver_factor=csr_matrix(source*.5),incident=np.array([.01]),eta=.8)
+    z0=advance(*common_args,wave=wave,frozen_only=True)
+    eps=.125
+    pert=list(common_args);pert[6]=N+eps*dN
+    zp=advance(*pert,wave=wave,frozen_only=True)
+    tangent=material_pencil_directional(N,dN,mass,q,np.ones(nv),G,L,
+                                       ta,tb,np.ones(len(edges)),
+                                       np.tile([0.,0.,1e-5],(nv,1)),
+                                       np.full((nv,2),1e4),n)
+    for key in ("M","A"):
+        diff=zp[key]-z0[key]-eps*tangent["d"+key]
+        error=np.linalg.norm(diff.data)
+        expected=np.linalg.norm((eps*tangent["d"+key]).data)
+        assert error < 2e-11*expected+1e-22,(key,error,expected)
     common=dict(base=(S,np.zeros_like(S),J),K=K,L=L,G=G,C=C,
         x=np.zeros(n),N=N,momentum=momentum,U=np.zeros(nv),
         other=np.zeros(K.shape[1]),entropy=N*.01,
