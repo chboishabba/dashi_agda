@@ -56,6 +56,8 @@ void checkOriginalMacro(const H::L::Layout& l,H::G::State& g,T::State& source,
         assert(!m->halted&&(direct.pc<l.source.size()||H::L::trapSource(l,direct.pc)));
         assert(!H::L::step(l,g,count-1));
     }
+    if(auto expectedClock=H::L::arithmeticSourceClock(l,source))
+        assert(m->clock==*expectedClock);
     const auto op=l.source[source.pc].op;
     auto expected=T::step(l.source,source);
     assert(H::L::observe(l,*m,source)==expected);
