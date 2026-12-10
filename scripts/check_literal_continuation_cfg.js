@@ -968,5 +968,100 @@ function checkExtractedCertificates(){
  }
  return {drains,mutations,shapeRejects,inventoryRejects,guardCases,guardScans,guardCertificateRefusals:refused,scope:"independent original numeric table and structural extraction model; not C++/kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates()}));
+function checkInstructionPathWeld(){
+ const need=(x,m)=>{if(!x)throw Error(m)},same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ let cases=0,events=0,scans=0,overflow=0,indexFaults=0,phiWrites=0,frameCases=0,frameSegments=0,frameScans=0,frameClock=0n;
+ const W=6,S=7,P=8,R=11,C=12,N=13;
+ const layouts=Array.from({length:6},(_,j)=>Array.from({length:N},(_,i)=>(i*([1,2,3,5,7,11][j])+j)%N));
+ function builder(layout){
+  const rows=[];let fresh=3;
+  const pair=(q,t,d=[],e=[])=>{const m=fresh++;rows.push({q,t:m,d:d.map(([l,k])=>[layout[l],BigInt(k)])},{q:m,t,d:e.map(([l,k])=>[layout[l],BigInt(k)])})};
+  const drain=(q,l,k=1,g=[])=>{const t=fresh++;pair(q,q,[[l,-k],...g]);pair(q,t);return t};
+  const move=(q,l,t,k=1,g=1)=>drain(q,l,k,[[t,g]]);
+  const copy=(q,l,t)=>move(drain(q,l,1,[[W,1],[t,1]]),W,l);
+  const assign=(q,l,t)=>copy(drain(q,t),l,t);
+  const scale=(q,l,b)=>move(move(q,l,W,1,b),W,l);
+  const push=(q,l,b)=>move(scale(q,R,b),l,R);
+  const pop=(q,l,b)=>move(move(move(q,R,W,b),R,l),W,R);
+  const guard=(q,t,l,k,restore)=>pair(q,t,k?[[l,-k]]:[],k&&restore?[[l,k]]:[]);
+  const edge=(q,ps,t)=>{ps.forEach(([d,s],i)=>q=copy(q,s,P+i));ps.forEach(([d,s],i)=>q=move(drain(q,d),P+i,d));pair(q,t)};
+  const port=()=>fresh++;
+  return {rows,pair,drain,move,copy,assign,push,pop,guard,edge,port};
+ }
+ function run(b,layout,seed,target,expected,clock,compress=false){
+  const rows=b.rows,fibres=[];rows.forEach((r,i)=>(fibres[r.q]??=[]).push(i));
+  const phys=xs=>{const v=Array(N).fill(0n);xs.forEach((x,i)=>v[layout[i]]=BigInt(x));return v};
+  const equalState=(x,y)=>x.q===y.q&&same(x.v,y.v);
+  const apply=(s,i)=>{const r=rows[i];if(r.q!==s.q||r.d.some(([l,d])=>s.v[l]+d<0n))return null;const v=s.v.slice();for(const [l,d] of r.d)v[l]+=d;return {q:r.t,v}};
+  const scan=(s,full)=>{for(const i of full?rows.keys():(fibres[s.q]??[])){const t=apply(s,i);if(t)return [i,t]}return null};
+  let s={q:0,v:phys(seed)},elapsed=0n,segments=0;
+  while(s.q!==target){
+   need(s.q!==1&&s.q!==2,"premature source or trap boundary");
+   const ev=scan(s,false);need(ev,"internal dead end");const i=ev[0],a=rows[i],c=rows[i+1];
+   if(!compress){
+    if(elapsed%127n===0n){const x=scan(s,true);need(x&&x[0]===i&&equalState(x[1],ev[1]),"full ordered selection");scans++}
+    s=ev[1];elapsed++;events++;
+   }else{
+    need(i%2===0&&c.q===a.t,"pair shape");
+    let n=1n;const consume=a.d.filter(x=>x[1]<0n);
+    if(c.t===a.q&&!c.d.length&&consume.length===1&&fibres[a.q][0]===i&&fibres[c.q].length===1){
+     const [l,k]=consume[0];n=s.v[l]/(-k);need(n>0n,"positive drain");
+    }
+    const shift=(x,j)=>{const v=x.v.slice();for(const [l,d] of a.d)v[l]+=d*j;return {q:x.q,v}};
+    const pairScan=x=>{const first=scan(x,true);need(first&&first[0]===i,"compressed first original");const second=scan(first[1],true);need(second&&second[0]===i+1,"compressed second original");frameScans+=2;return second[1]};
+    if(n===1n)s=pairScan(s);
+    else{
+     for(const j of new Set([0n,n/2n,n-1n]))need(equalState(pairScan(shift(s,j)),shift(s,j+1n)),"affine segment");
+     s=shift(s,n);
+    }
+    elapsed+=2n*n;segments++;need(segments<1000,"compressed stage bound");
+   }
+   need(elapsed<=clock,"original clock upper bound");
+  }
+  need(elapsed===clock&&same(s.v,phys(expected)),"whole vector and independent exact clock");
+  if(compress){frameSegments+=segments;frameClock+=elapsed}
+ }
+ const seeds=[[0,1,7,11,23,91],[127,129,255,5,6,93],[255,255,0,8,9,95],[2,0,9,7,8,97]];
+ const phiSets=[[],[[0,0]],[[0,1],[1,0]],[[0,1],[1,2],[2,0]]];
+ for(const layout of layouts)for(const op of ["checked","load","store"])for(const publicSeed of seeds)
+ for(let dst=0;dst<3;dst++)for(const ps of phiSets){
+  const seed=publicSeed.concat(Array(N-publicSeed.length).fill(0));seed[C]=123;
+  const b=builder(layout),q=b.port(),aux=b.port();b.pair(0,q);let expected=seed.slice(),snap=seed.slice(),clock=0,trap=false;
+  if(op==="checked"){
+   // Alias choices vary with destination and seed, including a=b=dst.
+   const a=dst,breg=publicSeed[0]%2?dst:(dst+1)%3;
+   let d=b.copy(b.copy(q,a,S),breg,S);const hi=b.port(),lo=b.port();b.guard(d,hi,S,256,false);b.guard(d,lo,S,0,false);
+   b.pair(b.drain(hi,S),2);b.pair(b.move(b.drain(lo,dst),S,dst),aux);
+   const sum=seed[a]+seed[breg];trap=sum>=256;
+   if(trap){clock=6*sum-496;overflow++}else{clock=6*sum+2*seed[dst]+22;snap[dst]=sum}
+  }else{
+   const index=dst,extent=2;const value=(dst+1)%3;b.guard(q,2,index,extent,true);
+   for(let k=extent;k-->0;){const act=b.port();b.guard(q,act,index,k,true);const from=op==="load"?3+k:value,to=op==="load"?dst:3+k;b.pair(b.assign(act,from,to),aux)}
+   const ix=seed[index];trap=ix>=extent;
+   if(trap){clock=4;indexFaults++}else{const from=op==="load"?3+ix:value,to=op==="load"?dst:3+ix;clock=4*seed[from]+2*seed[to]+16;snap[to]=seed[from]}
+  }
+  const entry=b.port();b.pair(aux,entry);b.edge(entry,ps,1);
+  if(!trap){expected=snap.slice();for(const [d,s] of ps){clock+=6*snap[s]+2*snap[d]+8;expected[d]=snap[s];phiWrites++}}
+  run(b,layout,seed,trap?2:1,expected,BigInt(clock));cases++;
+ }
+ // Compose arbitrary-length push and reverse restore for both actual
+ // word radices; memory is dirty on return, registers already cleared.
+ for(const layout of layouts)for(const radix of [256,729])for(const digits of [[],[3],[3,0],[3,0,1],[4,3,0,1]])for(const sample of [0,1,7]){
+  const seed=Array(N).fill(0);seed[R]=1;seed[C]=123;seed[5]=91;
+  for(let j=0;j<digits.length;j++)seed[digits[j]]=sample+j;
+  const b=builder(layout);let q=b.port();b.pair(0,q);let rank=1n,clock=2n;
+  for(const l of digits){q=b.push(q,l,radix);const d=BigInt(seed[l]);clock+=2n*(rank+rank*BigInt(radix)+d)+6n;rank=rank*BigInt(radix)+d}
+  // Dirty each owned word (logical memory lanes 3 and 4). Source
+  // register lanes remain zero on return, as actual Builder requires.
+  for(const l of digits.filter(l=>l>=3)){const next=b.port();b.pair(q,next,[[l,5]]);q=next;clock+=2n}
+  for(const l of digits.slice().reverse()){
+   if(l>=3){q=b.drain(q,l);clock+=12n}
+   q=b.pop(q,l,radix);const quotient=rank/BigInt(radix),rem=rank%BigInt(radix);
+   clock+=2n*(2n*quotient+rem)+6n;rank=quotient;
+  }
+  b.pair(q,1);clock+=2n;need(rank===1n,"rank root");run(b,layout,seed,1,seed,clock,true);frameCases++;
+ }
+ return {cases,events,scans,overflow,indexFaults,phiWrites,frameCases,frameSegments,frameScans,frameClock:frameClock.toString(),layouts:layouts.length,scope:"independent composed original-rule stage model with lane permutations; compressed frame clock, no native/kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates,checkInstructionPathWeld};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates(),instructionPathWeld:checkInstructionPathWeld()}));

@@ -1,0 +1,29 @@
+@startuml
+title Instruction-level original path composition
+skinparam monochrome true
+skinparam shadowing false
+state "Original source boundary" as Source
+state "Certified admission pair" as Admission
+state "Operation body\ncopy / checked guard / indexed action" as Body
+state "Atomic trap\noriginal valuation restored" as Trap
+state "Auxiliary transfer and admission" as Aux
+state "Capture all RHS into unique slots" as Capture
+state "Clear destinations and consume slots" as Install
+state "Final original edge pair" as Publish
+state "Next original source boundary" as Next
+Source --> Admission
+Admission --> Body
+Body --> Trap : fault
+Body --> Aux : success
+Aux --> Capture
+Capture --> Install
+Install --> Publish
+Publish --> Next
+note right of Capture
+  One snapshot; cycles and self-copies allowed.
+end note
+note right of Install
+  Work and capture slots empty at exit.
+  Unrelated coordinates retained.
+end note
+@enduml
