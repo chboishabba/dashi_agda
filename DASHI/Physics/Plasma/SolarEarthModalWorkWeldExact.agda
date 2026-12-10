@@ -818,3 +818,22 @@ receiverLinearObservationEvenTwice : (b o h : ℚ) →
   h * ((b + o) * (b + o) + (b - o) * (b - o) - (b * b + b * b))
   ≡ (h + h) * o * o
 receiverLinearObservationEvenTwice b o h = R.solve-∀ b o h
+
+
+-- Matched midpoint defect on the SAME baseline pencil.
+-- h is half the step; f,g are already duration-weighted forces.
+-- This scalar entry identity lifts by finite matrix-row summation.
+-- No stability, inverse norm, physical admission or nonlinear gain claim.
+midpointFeedbackDefect : (m a dm da h x y b c f g : ℚ) →
+  (m - h * a) * (y - c) - (m + h * a) * (x - b)
+    - (f - g + h * da * (x + y) - dm * (y - x))
+  ≡ ((m + dm) * (y - x) - h * (a + da) * (x + y) - f)
+    - (m * (c - b) - h * a * (b + c) - g)
+midpointFeedbackDefect m a dm da h x y b c f g =
+  R.solve-∀ m a dm da h x y b c f g
+
+-- The post-remap endpoint difference must not be substituted for the
+-- midpoint equation's pre-remap velocity.
+feedbackEndpointRemap : (y c u v : ℚ) →
+  (y - c) + ((u - y) - (v - c)) ≡ u - v
+feedbackEndpointRemap y c u v = R.solve-∀ y c u v
