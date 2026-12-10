@@ -124,6 +124,46 @@ function projectComponents(plan,rows,rowList,pay=()=>{}){
  return seen.size===target.size?out:null
 }
 
+function projectionTest(){
+ let seed=146,tests=0,positive=0,negative=0,rejected=0,sharedRows=0,cacheCases=0;
+ const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ function count(cols,mask,t){
+  let n=0;for(let x=mask;;x=(x-1)&mask){let seen=0,ok=true;for(let i=0;i<cols.length;i++)if(x&(1<<i)){
+   if(seen&cols[i]){ok=false;break}seen|=cols[i]}
+   if(ok&&seen===t)n++;if(!x)break
+  }return n
+ }
+ for(let trial=0;trial<180;trial++){
+  const m=2+rnd(6),n=2+rnd(7),ids=Array.from({length:n},(_,i)=>i+1),cols=ids.map(()=>1+rnd((1<<m)-1)),rowList={};
+  for(let i=0;i<n;i++)rowList[ids[i]]=Array.from({length:m},(_,j)=>j).filter(j=>cols[i]&(1<<j));
+  const s=standard(ids,rowList),parts=components(s),plan={s,parts},memo=new Map();
+  for(let q=0;q<40;q++){
+   const mask=rnd(1<<n),target=rnd(1<<m),rows=Array.from({length:m},(_,j)=>j).filter(j=>target&(1<<j));
+   const result=projectComponents(plan,rows,rowList),expected=count(cols,mask,target);
+   let observed=0;
+   if(result){observed=1;for(const p of result){
+    const t=p.rows.reduce((a,j)=>a|(1<<j),0),a=p.ids.reduce((a,v)=>a|(1<<(v-1)),0)&mask;
+    const eligible=cols.reduce((acc,c,i)=>acc|((a&(1<<i))&&!(c&~t)?1<<i:0),0);
+    const key=eligible+":"+t,v=count(cols,eligible,t);
+    if(memo.has(key)){if(memo.get(key)!==v)throw Error("projection cache");cacheCases++}else memo.set(key,v);
+    observed*=v
+   }}else rejected++;
+   if(observed!==expected)throw Error("component exact factor count "+JSON.stringify({cols,mask,target,observed,expected}));
+   if(expected)positive++;else negative++;tests++;
+  }
+  for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
+   const a=parts[i].ids.reduce((a,v)=>a|cols[v-1],0),b=parts[j].ids.reduce((a,v)=>a|cols[v-1],0);
+   if(a&b)sharedRows++;
+  }
+ }
+ // A direct-sum of two singleton columns that share an original row:
+ // t=(0,1,1) has field components (2,2,0) and (1,0,1)? In general
+ // the direct-sum field target need not be an integer cover.
+ const ids=[1,2],rowList={1:[0,1],2:[0,2]},s=standard(ids,rowList),parts=components(s);
+ if(projectComponents({s,parts},[1,2],rowList)!==null)throw Error("overlapping components false acceptance");
+ return {tests,positive,negative,rejected,sharedRows,cacheCases}
+}
+
 function selfTest(){
  let seed=143,nChecks=0,graphs=0,trees=0,neg=0,minor=0;const ck=(b,m)=>{if(!b)throw Error(m)};
  const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};
@@ -148,5 +188,5 @@ function selfTest(){
  }
  return {cutEqualities:nChecks,entryBounds:graphs,minorChecks:minor,verifiedTrees:trees,verifiedWidthRefusals:neg,entryProjections:100}
 }
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,selfTest};
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
