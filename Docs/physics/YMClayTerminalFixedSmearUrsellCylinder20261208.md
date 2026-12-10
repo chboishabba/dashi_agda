@@ -1,5 +1,10 @@
 # P.96 — fixed-smear physical decrement and localized temporal Ursell transport
 
+## Current continuation — TG9–11 (10 December 2026)
+
+[Exact retained bridge amplification and relative geometric threshold](YMClayP408RetainedBridgeAmplification20261210.md) continues TG1–8 below. Variational shorting commutes exactly with the rational physical-time amplifier, so the actual six-colour retained bridge needs a spectral floor of order a or, sufficiently by Cheeger, a relative cut-overlap floor of order sqrt(a). The actual isotropic estimate remains open; direct signed P.408 remains independent. Both Clay flags false.
+
+
 
 ## Current controlling status — 10 December 2026: joint long-range L5 cut (LRB1–5)
 
