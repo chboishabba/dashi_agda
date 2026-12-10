@@ -1669,7 +1669,8 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  function liveFrontier(){
   const cap=opts.coverLiveFrontier??0;if(!cap)return null;
   if(!Number.isSafeInteger(cap)||cap<1)throw Error("live frontier cap");
-  const limit=Math.min(cap,Math.floor(B.left/2)),V=[],cols=[];
+  const share=opts.coverLiveShare??2;if(share!==2&&share!==3)throw Error("frontier share");
+  const limit=Math.min(cap,Math.floor(B.left*share/4)),V=[],cols=[];
   if(limit<=0)return null;
   for(let t=A;t;){B.pay(w);let b=t&-t;t^=b;let v=vId.get(b);V.push(v);cols.push(vr[v])}
   const got=require('./check_pnp_ndim_boundary_fabric_20261210.js').liveFold(m,cols,limit,{order:opts.coverLiveGreedy?"greedy":"natural",first:!!opts.coverFirst,maxStates:opts.coverLiveStates??4096});
