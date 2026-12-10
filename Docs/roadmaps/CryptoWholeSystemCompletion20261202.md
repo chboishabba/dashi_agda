@@ -747,3 +747,15 @@ t>=19440, derivative-chain contraction and complex near/far port
 estimates. Explicit base/record kernel acceptance and actual signed
 FarExact/E3 remain open. Public arithmetic and conditional EP scope
 unchanged; no SLR work or crypto security claim.
+
+
+### 10 December — correlated signed RH aperture increment
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md):
+support-separated Gamma Fourier identity and fixed-order decay,
+tenth-order same-ordinate port perturbation with explicit r^-9 relative
+cap, original signed off+prime+Gamma increment identity on actual
+SameOrd and multiplicities. Complete signed incremental log removed
+mathematically, not independent strict unperturbed FarExact/E3.
+Source and exact local controls retained, kernel pending. Public
+arithmetic endpoint status unchanged; no SLR modifications.
