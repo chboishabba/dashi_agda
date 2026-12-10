@@ -350,3 +350,22 @@ spatialBandSpectatorCancellation : ∀ n k r a c →
   a - r + (n - k - 1ℚ) * r + k * c - n * r
   ≡ a - (r + r) + k * (c - r)
 spatialBandSpectatorCancellation = Ring.solve-∀
+
+-- Scalar denominator-cleared Dirichlet completion for the bad-region
+-- trace geometry. The operator Schur identity and positive inverse
+-- estimates are separate written analysis, not supplied by this ring body.
+traceGeometryEnergyCompletion :
+  ∀ a j l x y →
+  j * (a * x * x - (l + l) * x * y + j * y * y)
+  ≡ (j * a - l * l) * x * x
+    + (j * y - l * x) * (j * y - l * x)
+traceGeometryEnergyCompletion = Ring.solve-∀
+
+-- Scalar weighted norm gluing residual, with no positivity claim on
+-- arbitrary rational parameters (the analytic application uses norms).
+traceGeometryNormGluing :
+  ∀ u v x y →
+  (u * u + v * v) * (x * x + y * y)
+    - (u * x + v * y) * (u * x + v * y)
+  ≡ (u * y - v * x) * (u * y - v * x)
+traceGeometryNormGluing = Ring.solve-∀
