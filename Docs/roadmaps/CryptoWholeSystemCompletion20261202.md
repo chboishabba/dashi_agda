@@ -780,3 +780,8 @@ See [GRH whole-system terminal geometry](GRHWholeSystemTerminalGeometry20261208.
 ### 2026-12-10 — verified Alpöge adoption and independent RH calibration
 
 External RH/Dirichlet GRH verified (MIT original and compact checks, https://math.mit.edu/~drew/shortgrh/ at 72fead10). Existing pinned adoption is valid external theorem source; local integration and kernel admission still pending. Principal zeta line projection added to GRHEPAlpogeUnconditionalExact (bf71c6be) and existing axiom checker expected 61 (eca5af06), not a fresh local proof. See [RH/GRH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): original actual fifth-interior signed limit, exact on-line FarExact-I_mu=-localExact, gauge-free antipodal five and compact weighted cap mathematical Fubini weld. Independent DASHI off-line signed estimate and local proof acceptance remain separate open research/implementation obligations. Exact rational reference c3b9149b passed; actual Fubini kernel and same-toolchain subtype projection pending. No SLR, CI or merge.
+
+
+### 2026-12-10 — actual RH cap weld
+
+See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): original three-piece half-open Abel cap and common-window five-box pairing source-written, exact smooth-density quadratic shell correction, independent rational tests plus non-certified actual zeta numerical reference. No change to external donor acceptance or independent strict signed estimate. Kernel replay pending; no SLR work.
