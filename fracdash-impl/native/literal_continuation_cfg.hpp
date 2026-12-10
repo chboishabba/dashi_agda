@@ -559,6 +559,39 @@ inline std::optional<std::size_t> ownerDepth(const EpochHistory& e,const Nat& ge
         if(e.suspended[e.suspended.size()-1-d]==generation)return d;
     return std::nullopt;
 }
+// Independent original clock for statically admitted checkedAdd and
+// indexed memory, including arbitrary parallel phi (distinct dst).
+// Do not derive this cost from compressed execution or replay. The
+// snapshot is AFTER the instruction, BEFORE any parallel phi write.
+// Formula accounts for admission, guard, drains, auxiliary admission
+// and final pair; each phi contributes capture, clear, move costs.
+inline std::optional<Nat> arithmeticSourceClock(const Layout& l,const T::State& source){
+    const auto& row=l.source.at(source.pc);
+    const auto op=row.op;
+    if(op!=T::Op::checkedAdd&&op!=T::Op::loadIndexed&&op!=T::Op::storeIndexed)return std::nullopt;
+    auto regs=source.regs;
+    auto val=[](const T::Word& w){return wide::value(w.digits());};
+    Nat cost=0;
+    if(op==T::Op::checkedAdd){
+        const Nat sum=val(regs.at(row.a))+val(regs.at(row.b));
+        if(sum>=256)return Nat(6*sum-496);
+        cost=6*sum+2*val(regs.at(row.dst))+22;
+        regs.at(row.dst)=T::Word(sum.convert_to<unsigned>());
+    }else{
+        const bool load=op==T::Op::loadIndexed;
+        const Nat index=val(regs.at(load?row.a:row.b));
+        if(index>=row.literal)return Nat(4);
+        const auto addr=(load?row.b:row.dst)+index.convert_to<std::size_t>();
+        const auto word=source.memory.at(addr);
+        if(load){
+            cost=2*val(regs.at(row.dst))+4*val(word)+16;
+            regs.at(row.dst)=word;
+        }else cost=2*val(word)+4*val(regs.at(row.a))+16;
+    }
+    for(const auto& p:row.yes.phi)
+        cost+=6*val(regs.at(p.src))+2*val(regs.at(p.dst))+8;
+    return cost;
+}
 // Original call-site codes are historical identities. Two different
 // sites can decode to equal source Frame values (same resume and dst).
 // Reconstruct the code path from actual source occurrences, not by

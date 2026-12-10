@@ -204,3 +204,41 @@ module ParallelPhi (W : Set) (n : Nat) where
   untouched old current i ((dst , src) ∷ cs) (keep apart rest) =
     trans (untouched old (L.put dst (L.get src old) current) i cs rest)
       (L.getOther dst i apart (L.get src old) current)
+
+
+  -- The native edge captures all RHS words before clearing a single
+  -- destination. Clock model is independent of the generated replay.
+  -- value measures the exact natural valuation of an admitted word.
+  module Clock (value : W → Nat) where
+    contribution : Registers → Copy → Nat
+    contribution old (dst , src) =
+      6 * value (L.get src old) + (2 * value (L.get dst old) + 8)
+
+    phiCost : Registers → List Copy → Nat
+    phiCost old [] = zero
+    phiCost old (p ∷ ps) = contribution old p + phiCost old ps
+
+    -- Cost of the actual capture/clear/move stages, without the final
+    -- edge pair. Each RHS is read from the original pre-phi snapshot.
+    captures : Registers → List Copy → Nat
+    captures old [] = zero
+    captures old ((dst , src) ∷ ps) =
+      (4 * value (L.get src old) + 4) + captures old ps
+
+    installs : Registers → List Copy → Nat
+    installs old [] = zero
+    installs old ((dst , src) ∷ ps) =
+      (2 * value (L.get dst old) + 2 +
+        (2 * value (L.get src old) + 2)) + installs old ps
+
+    -- Distinct destinations imply that the pre-write value of each
+    -- next destination is still its snapshot value. Reuse Untouched
+    -- rather than assume that arbitrary repeated destinations commute.
+    snapshotDestination : (old : Registers) (prefix : List Copy)
+      (dst : Fin n) → Untouched dst prefix →
+      L.get dst (install (capture old prefix) old) ≡ L.get dst old
+    snapshotDestination old prefix dst apart = untouched old old dst prefix apart
+
+    -- The stage clock is a sum, not a physical elapsed-time estimate.
+    stageClock : Registers → List Copy → Nat
+    stageClock old ps = captures old ps + (installs old ps + 2)

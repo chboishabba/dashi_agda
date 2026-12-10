@@ -722,5 +722,50 @@ function checkGenerationEmitter(){
  }
  return {cases,pushes,pops,rows:f.rows.length,controls:f.controls,segments,samples,expanded,delimiters,revisits,logical:logical.toString(),scope:"full source-inspected numeric table; compressed original-pair checks, not C++ extraction/kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter()}));
+function checkWidePhiClock(){
+ const need=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>a.every((v,i)=>v===b[i]);
+ let cases=0,events=0,faults=0,aliases=0,phiWrites=0;
+ // All distinct destination subsets, all RHS choices, including cycles
+ // and self-copies. Three registers and two memory cells.
+ function choices(i=0,ps=[]){
+  if(i===3)return [ps];
+  return choices(i+1,ps).concat(...[0,1,2].map(s=>choices(i+1,ps.concat([[i,s]]))));
+ }
+ for(const op of ["checked","load","store"])for(const seed of [[0,1,2,3,4],[127,128,255,5,6],[2,0,9,7,8]])for(const dst of [0,1,2])for(const ps of choices()){
+  let rows=[],fresh=10;const pair=(q,t,d=[],e=[])=>{let m=fresh++;rows.push({q,t:m,d},{q:m,t,d:e})};
+  const drain=(q,l,ps=[])=>{let t=fresh++;pair(q,q,[[l,-1],...ps]);pair(q,t);return t};
+  const move=(q,l,t)=>drain(q,l,[[t,1]]);
+  const copy=(q,l,t)=>move(drain(q,l,[[5,1],[t,1]]),5,l);
+  const guard=(q,t,l,k,restore)=>pair(q,t,k?[[l,-k]]:[],k&&restore?[[l,k]]:[]);
+  let q=fresh++;pair(0,q);const trap=fresh++,aux=fresh++;
+  const snapshot=seed.slice();let expected,base;
+  if(op==="checked"){
+   q=copy(q,0,6);q=copy(q,1,6);const bad=fresh++,ok=fresh++;guard(q,bad,6,256,false);guard(q,ok,6,0,false);
+   pair(drain(bad,6),trap);pair(move(drain(ok,dst),6,dst),aux);
+   const n=seed[0]+seed[1];
+   if(n>=256){expected=seed.slice();base=6*n-496;}
+   else{snapshot[dst]=n;base=6*n+2*seed[dst]+22;}
+  }else{
+   guard(q,trap,1,2,true);
+   for(let k=2;k-->0;){const action=fresh++;guard(q,action,1,k,true);
+    const from=op==="load"?3+k:dst,to=op==="load"?dst:3+k;pair(copy(drain(action,to),from,to),aux);
+   }
+   const ix=seed[1];
+   if(ix>=2){expected=seed.slice();base=4;}
+   else{const from=op==="load"?3+ix:dst,to=op==="load"?dst:3+ix;base=2*seed[to]+4*seed[from]+16;snapshot[to]=seed[from];}
+  }
+  q=fresh++;pair(aux,q);
+  ps.forEach(([d,s],i)=>{q=copy(q,s,7+i)});
+  ps.forEach(([d,s],i)=>{q=move(drain(q,d),7+i,d)});
+  pair(q,1);
+  if(expected)faults++;
+  else{expected=snapshot.slice();for(const [d,s] of ps){base+=6*snapshot[s]+2*snapshot[d]+8;expected[d]=snapshot[s];phiWrites++;if(d===s)aliases++;}}
+  const fibres=[];rows.forEach((r,i)=>(fibres[r.q]??=[]).push(i));
+  let s={q:0,v:seed.concat([0,0,0,0,0])},clock=0;
+  while(s.q!==1&&s.q!==trap){let selected=false;for(const i of fibres[s.q]??[]){const r=rows[i];const v=s.v.slice();if(r.d.some(([l,d])=>d<0&&v[l]<-d))continue;for(const [l,d] of r.d)v[l]+=d;s={q:r.t,v};selected=true;break}need(selected,"dead end");need(++clock<10000,"bound")}
+  need(clock===base&&eq(s.v,expected.concat([0,0,0,0,0])),"arithmetic + arbitrary phi clock/state");events+=clock;cases++;
+ }
+ return {cases,events,faults,aliases,phiWrites,scope:"independent inspected stage shape, not actual C++ or kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock()}));
