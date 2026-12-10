@@ -836,3 +836,528 @@ module Fixture (reg wrap effect stack arg nextGen : Nat) where
     interiorRun : ∀ {v t n os} → E.Interior v n os t → A.run n E.scan v ≡ just t
     interiorRun (E.end v) = refl
     interiorRun (E.tick {v = v} inside chosen rest) rewrite chosen = interiorRun rest
+
+
+-- Whole source admission / frame / epoch / return path on the SAME
+-- 176-row numeric table. The variable chart carries every lane;
+-- only the two public observation lanes are module parameters.
+module Whole (wrap effect : Nat) where
+  module Base = Fixture zero wrap effect zero zero zero
+  module N = Base.N
+  module E = Base.E
+  module APath = Base.Ambient
+  module G = A.GenerationWord
+  module R = A.Radix 255
+  open APath using (Path; joinPath)
+  open Base using (ords; swapAccum)
+
+  st : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → N.State
+  st pc x s w a c n r = pc , (x v∷ wrap v∷ effect v∷ zero v∷ zero v∷ zero v∷
+    s v∷ w v∷ a v∷ zero v∷ c v∷ n v∷ r v∷ zero v∷ v[])
+
+  captureArgTake : (j s w a c n r : Nat) →
+    N.P.global Base.rules (st 32 (1 + j) s w a c n r) ≡ just (36 , (st 35 j s (1 + w) (1 + a) c n r))
+  captureArgTake j s w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  captureArgLeave : (rem s w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 32 rem s w a c n r) ≡ just (38 , (st 36 rem s w a c n r))
+  captureArgLeave rem s w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  captureArgRaw : (m rem s w a c n r : Nat) → rem < 1 →
+    E.Interior (st 32 (m * 1 + rem) s w a c n r)
+      (A.double (suc m)) (ords 36 m) (st 34 rem s (m * 1 + w) (m * 1 + a) c n r)
+  captureArgRaw zero rem s w a c n r small =
+    E.tick refl (captureArgLeave rem s w a c n r small) (E.tick refl refl (E.end _))
+  captureArgRaw (suc m) rem s w a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) w | swapAccum 1 (m * 1) a =
+    E.tick refl (captureArgTake (m * 1 + rem) s w a c n r)
+      (E.tick refl refl (captureArgRaw m rem s (1 + w) (1 + a) c n r small))
+
+  captureArg : (m s w a c n r : Nat) → Path (st 32 m s w a c n r) (st 34 zero s (m + w) (m + a) c n r)
+  captureArg m s w a c n r = A.double (suc m) , (ords 36 m ,
+    (subst (λ t → E.Interior (st 32 m s w a c n r) (A.double (suc m)) (ords 36 m) t)
+        (cong₂ (λ u v → (st 34 zero s (u + w) (v + a) c n r)) (*-identityʳ m) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 36 m) (st 34 zero s (m * 1 + w) (m * 1 + a) c n r))
+        (cong (λ j → (st 32 j s w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (captureArgRaw m zero s w a c n r (s≤s z≤n)))))
+
+  restoreArgTake : (j x s a c n r : Nat) →
+    N.P.global Base.rules (st 34 x s (1 + j) a c n r) ≡ just (40 , (st 38 (1 + x) s j a c n r))
+  restoreArgTake j x s a c n r rewrite N.K.consumePlus 1 j = refl
+
+  restoreArgLeave : (rem x s a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 34 x s rem a c n r) ≡ just (42 , (st 39 x s rem a c n r))
+  restoreArgLeave rem x s a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  restoreArgRaw : (m rem x s a c n r : Nat) → rem < 1 →
+    E.Interior (st 34 x s (m * 1 + rem) a c n r)
+      (A.double (suc m)) (ords 40 m) (st 37 (m * 1 + x) s rem a c n r)
+  restoreArgRaw zero rem x s a c n r small =
+    E.tick refl (restoreArgLeave rem x s a c n r small) (E.tick refl refl (E.end _))
+  restoreArgRaw (suc m) rem x s a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) x =
+    E.tick refl (restoreArgTake (m * 1 + rem) x s a c n r)
+      (E.tick refl refl (restoreArgRaw m rem (1 + x) s a c n r small))
+
+  restoreArg : (m x s a c n r : Nat) → Path (st 34 x s m a c n r) (st 37 (m + x) s zero a c n r)
+  restoreArg m x s a c n r = A.double (suc m) , (ords 40 m ,
+    (subst (λ t → E.Interior (st 34 x s m a c n r) (A.double (suc m)) (ords 40 m) t)
+        (cong (λ u → (st 37 (u + x) s zero a c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 40 m) (st 37 (m * 1 + x) s zero a c n r))
+        (cong (λ j → (st 34 x s j a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (restoreArgRaw m zero x s a c n r (s≤s z≤n)))))
+
+  scaleFrameOutTake : (j x w a c n r : Nat) →
+    N.P.global Base.rules (st 79 x (1 + j) w a c n r) ≡ just (96 , (st 82 x j (256 + w) a c n r))
+  scaleFrameOutTake j x w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  scaleFrameOutLeave : (rem x w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 79 x rem w a c n r) ≡ just (98 , (st 83 x rem w a c n r))
+  scaleFrameOutLeave rem x w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  scaleFrameOutRaw : (m rem x w a c n r : Nat) → rem < 1 →
+    E.Interior (st 79 x (m * 1 + rem) w a c n r)
+      (A.double (suc m)) (ords 96 m) (st 81 x rem (m * 256 + w) a c n r)
+  scaleFrameOutRaw zero rem x w a c n r small =
+    E.tick refl (scaleFrameOutLeave rem x w a c n r small) (E.tick refl refl (E.end _))
+  scaleFrameOutRaw (suc m) rem x w a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 256 (m * 256) w =
+    E.tick refl (scaleFrameOutTake (m * 1 + rem) x w a c n r)
+      (E.tick refl refl (scaleFrameOutRaw m rem x (256 + w) a c n r small))
+
+  scaleFrameOut : (m x w a c n r : Nat) → Path (st 79 x m w a c n r) (st 81 x zero (m * 256 + w) a c n r)
+  scaleFrameOut m x w a c n r = A.double (suc m) , (ords 96 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 96 m) (st 81 x zero (m * 256 + w) a c n r))
+        (cong (λ j → (st 79 x j w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (scaleFrameOutRaw m zero x w a c n r (s≤s z≤n))))
+
+  scaleFrameBackTake : (j x s a c n r : Nat) →
+    N.P.global Base.rules (st 81 x s (1 + j) a c n r) ≡ just (100 , (st 85 x (1 + s) j a c n r))
+  scaleFrameBackTake j x s a c n r rewrite N.K.consumePlus 1 j = refl
+
+  scaleFrameBackLeave : (rem x s a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 81 x s rem a c n r) ≡ just (102 , (st 86 x s rem a c n r))
+  scaleFrameBackLeave rem x s a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  scaleFrameBackRaw : (m rem x s a c n r : Nat) → rem < 1 →
+    E.Interior (st 81 x s (m * 1 + rem) a c n r)
+      (A.double (suc m)) (ords 100 m) (st 84 x (m * 1 + s) rem a c n r)
+  scaleFrameBackRaw zero rem x s a c n r small =
+    E.tick refl (scaleFrameBackLeave rem x s a c n r small) (E.tick refl refl (E.end _))
+  scaleFrameBackRaw (suc m) rem x s a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) s =
+    E.tick refl (scaleFrameBackTake (m * 1 + rem) x s a c n r)
+      (E.tick refl refl (scaleFrameBackRaw m rem x (1 + s) a c n r small))
+
+  scaleFrameBack : (m x s a c n r : Nat) → Path (st 81 x s m a c n r) (st 84 x (m + s) zero a c n r)
+  scaleFrameBack m x s a c n r = A.double (suc m) , (ords 100 m ,
+    (subst (λ t → E.Interior (st 81 x s m a c n r) (A.double (suc m)) (ords 100 m) t)
+        (cong (λ u → (st 84 x (u + s) zero a c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 100 m) (st 84 x (m * 1 + s) zero a c n r))
+        (cong (λ j → (st 81 x s j a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (scaleFrameBackRaw m zero x s a c n r (s≤s z≤n)))))
+
+  saveRegisterTake : (j s w a c n r : Nat) →
+    N.P.global Base.rules (st 84 (1 + j) s w a c n r) ≡ just (104 , (st 88 j (1 + s) w a c n r))
+  saveRegisterTake j s w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  saveRegisterLeave : (rem s w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 84 rem s w a c n r) ≡ just (106 , (st 89 rem s w a c n r))
+  saveRegisterLeave rem s w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  saveRegisterRaw : (m rem s w a c n r : Nat) → rem < 1 →
+    E.Interior (st 84 (m * 1 + rem) s w a c n r)
+      (A.double (suc m)) (ords 104 m) (st 87 rem (m * 1 + s) w a c n r)
+  saveRegisterRaw zero rem s w a c n r small =
+    E.tick refl (saveRegisterLeave rem s w a c n r small) (E.tick refl refl (E.end _))
+  saveRegisterRaw (suc m) rem s w a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) s =
+    E.tick refl (saveRegisterTake (m * 1 + rem) s w a c n r)
+      (E.tick refl refl (saveRegisterRaw m rem (1 + s) w a c n r small))
+
+  saveRegister : (m s w a c n r : Nat) → Path (st 84 m s w a c n r) (st 87 zero (m + s) w a c n r)
+  saveRegister m s w a c n r = A.double (suc m) , (ords 104 m ,
+    (subst (λ t → E.Interior (st 84 m s w a c n r) (A.double (suc m)) (ords 104 m) t)
+        (cong (λ u → (st 87 zero (u + s) w a c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 104 m) (st 87 zero (m * 1 + s) w a c n r))
+        (cong (λ j → (st 84 j s w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (saveRegisterRaw m zero s w a c n r (s≤s z≤n)))))
+
+  installArgTake : (j x s w c n r : Nat) →
+    N.P.global Base.rules (st 90 x s w (1 + j) c n r) ≡ just (110 , (st 93 (1 + x) s w j c n r))
+  installArgTake j x s w c n r rewrite N.K.consumePlus 1 j = refl
+
+  installArgLeave : (rem x s w c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 90 x s w rem c n r) ≡ just (112 , (st 94 x s w rem c n r))
+  installArgLeave rem x s w c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  installArgRaw : (m rem x s w c n r : Nat) → rem < 1 →
+    E.Interior (st 90 x s w (m * 1 + rem) c n r)
+      (A.double (suc m)) (ords 110 m) (st 92 (m * 1 + x) s w rem c n r)
+  installArgRaw zero rem x s w c n r small =
+    E.tick refl (installArgLeave rem x s w c n r small) (E.tick refl refl (E.end _))
+  installArgRaw (suc m) rem x s w c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) x =
+    E.tick refl (installArgTake (m * 1 + rem) x s w c n r)
+      (E.tick refl refl (installArgRaw m rem (1 + x) s w c n r small))
+
+  installArg : (m x s w c n r : Nat) → Path (st 90 x s w m c n r) (st 92 (m + x) s w zero c n r)
+  installArg m x s w c n r = A.double (suc m) , (ords 110 m ,
+    (subst (λ t → E.Interior (st 90 x s w m c n r) (A.double (suc m)) (ords 110 m) t)
+        (cong (λ u → (st 92 (u + x) s w zero c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 110 m) (st 92 (m * 1 + x) s w zero c n r))
+        (cong (λ j → (st 90 x s w j c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (installArgRaw m zero x s w c n r (s≤s z≤n)))))
+
+  captureResultTake : (j s w a c n r : Nat) →
+    N.P.global Base.rules (st 98 (1 + j) s w a c n r) ≡ just (122 , (st 103 j s w (1 + a) c n r))
+  captureResultTake j s w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  captureResultLeave : (rem s w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 98 rem s w a c n r) ≡ just (124 , (st 104 rem s w a c n r))
+  captureResultLeave rem s w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  captureResultRaw : (m rem s w a c n r : Nat) → rem < 1 →
+    E.Interior (st 98 (m * 1 + rem) s w a c n r)
+      (A.double (suc m)) (ords 122 m) (st 102 rem s w (m * 1 + a) c n r)
+  captureResultRaw zero rem s w a c n r small =
+    E.tick refl (captureResultLeave rem s w a c n r small) (E.tick refl refl (E.end _))
+  captureResultRaw (suc m) rem s w a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) a =
+    E.tick refl (captureResultTake (m * 1 + rem) s w a c n r)
+      (E.tick refl refl (captureResultRaw m rem s w (1 + a) c n r small))
+
+  captureResult : (m s w a c n r : Nat) → Path (st 98 m s w a c n r) (st 102 zero s w (m + a) c n r)
+  captureResult m s w a c n r = A.double (suc m) , (ords 122 m ,
+    (subst (λ t → E.Interior (st 98 m s w a c n r) (A.double (suc m)) (ords 122 m) t)
+        (cong (λ u → (st 102 zero s w (u + a) c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 122 m) (st 102 zero s w (m * 1 + a) c n r))
+        (cong (λ j → (st 98 j s w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (captureResultRaw m zero s w a c n r (s≤s z≤n)))))
+
+  clearCalleeTake : (j s w a c n r : Nat) →
+    N.P.global Base.rules (st 109 (1 + j) s w a c n r) ≡ just (170 , (st 140 j s w a c n r))
+  clearCalleeTake j s w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  clearCalleeLeave : (rem s w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 109 rem s w a c n r) ≡ just (172 , (st 141 rem s w a c n r))
+  clearCalleeLeave rem s w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  clearCalleeRaw : (m rem s w a c n r : Nat) → rem < 1 →
+    E.Interior (st 109 (m * 1 + rem) s w a c n r)
+      (A.double (suc m)) (ords 170 m) (st 139 rem s w a c n r)
+  clearCalleeRaw zero rem s w a c n r small =
+    E.tick refl (clearCalleeLeave rem s w a c n r small) (E.tick refl refl (E.end _))
+  clearCalleeRaw (suc m) rem s w a c n r small
+    rewrite +-assoc 1 (m * 1) rem =
+    E.tick refl (clearCalleeTake (m * 1 + rem) s w a c n r)
+      (E.tick refl refl (clearCalleeRaw m rem s w a c n r small))
+
+  clearCallee : (m s w a c n r : Nat) → Path (st 109 m s w a c n r) (st 139 zero s w a c n r)
+  clearCallee m s w a c n r = A.double (suc m) , (ords 170 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 170 m) (st 139 zero s w a c n r))
+        (cong (λ j → (st 109 j s w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (clearCalleeRaw m zero s w a c n r (s≤s z≤n))))
+
+  frameQuotientTake : (j x w a c n r : Nat) →
+    N.P.global Base.rules (st 11 x (256 + j) w a c n r) ≡ just (8 , (st 13 x j (1 + w) a c n r))
+  frameQuotientTake j x w a c n r rewrite N.K.consumePlus 256 j = refl
+
+  frameQuotientLeave : (rem x w a c n r : Nat) → rem < 256 →
+    N.P.global Base.rules (st 11 x rem w a c n r) ≡ just (10 , (st 14 x rem w a c n r))
+  frameQuotientLeave rem x w a c n r small rewrite N.K.consumeBelow 256 rem small = refl
+
+  frameQuotientRaw : (m rem x w a c n r : Nat) → rem < 256 →
+    E.Interior (st 11 x (m * 256 + rem) w a c n r)
+      (A.double (suc m)) (ords 8 m) (st 12 x rem (m * 1 + w) a c n r)
+  frameQuotientRaw zero rem x w a c n r small =
+    E.tick refl (frameQuotientLeave rem x w a c n r small) (E.tick refl refl (E.end _))
+  frameQuotientRaw (suc m) rem x w a c n r small
+    rewrite +-assoc 256 (m * 256) rem | swapAccum 1 (m * 1) w =
+    E.tick refl (frameQuotientTake (m * 256 + rem) x w a c n r)
+      (E.tick refl refl (frameQuotientRaw m rem x (1 + w) a c n r small))
+
+  frameRemainderTake : (j x w a c n r : Nat) →
+    N.P.global Base.rules (st 12 x (1 + j) w a c n r) ≡ just (12 , (st 16 (1 + x) j w a c n r))
+  frameRemainderTake j x w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  frameRemainderLeave : (rem x w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 12 x rem w a c n r) ≡ just (14 , (st 17 x rem w a c n r))
+  frameRemainderLeave rem x w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  frameRemainderRaw : (m rem x w a c n r : Nat) → rem < 1 →
+    E.Interior (st 12 x (m * 1 + rem) w a c n r)
+      (A.double (suc m)) (ords 12 m) (st 15 (m * 1 + x) rem w a c n r)
+  frameRemainderRaw zero rem x w a c n r small =
+    E.tick refl (frameRemainderLeave rem x w a c n r small) (E.tick refl refl (E.end _))
+  frameRemainderRaw (suc m) rem x w a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) x =
+    E.tick refl (frameRemainderTake (m * 1 + rem) x w a c n r)
+      (E.tick refl refl (frameRemainderRaw m rem (1 + x) w a c n r small))
+
+  frameRemainder : (m x w a c n r : Nat) → Path (st 12 x m w a c n r) (st 15 (m + x) zero w a c n r)
+  frameRemainder m x w a c n r = A.double (suc m) , (ords 12 m ,
+    (subst (λ t → E.Interior (st 12 x m w a c n r) (A.double (suc m)) (ords 12 m) t)
+        (cong (λ u → (st 15 (u + x) zero w a c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 12 m) (st 15 (m * 1 + x) zero w a c n r))
+        (cong (λ j → (st 12 x j w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (frameRemainderRaw m zero x w a c n r (s≤s z≤n)))))
+
+  frameRestoreTake : (j x s a c n r : Nat) →
+    N.P.global Base.rules (st 15 x s (1 + j) a c n r) ≡ just (16 , (st 19 x (1 + s) j a c n r))
+  frameRestoreTake j x s a c n r rewrite N.K.consumePlus 1 j = refl
+
+  frameRestoreLeave : (rem x s a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 15 x s rem a c n r) ≡ just (18 , (st 20 x s rem a c n r))
+  frameRestoreLeave rem x s a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  frameRestoreRaw : (m rem x s a c n r : Nat) → rem < 1 →
+    E.Interior (st 15 x s (m * 1 + rem) a c n r)
+      (A.double (suc m)) (ords 16 m) (st 18 x (m * 1 + s) rem a c n r)
+  frameRestoreRaw zero rem x s a c n r small =
+    E.tick refl (frameRestoreLeave rem x s a c n r small) (E.tick refl refl (E.end _))
+  frameRestoreRaw (suc m) rem x s a c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) s =
+    E.tick refl (frameRestoreTake (m * 1 + rem) x s a c n r)
+      (E.tick refl refl (frameRestoreRaw m rem x (1 + s) a c n r small))
+
+  frameRestore : (m x s a c n r : Nat) → Path (st 15 x s m a c n r) (st 18 x (m + s) zero a c n r)
+  frameRestore m x s a c n r = A.double (suc m) , (ords 16 m ,
+    (subst (λ t → E.Interior (st 15 x s m a c n r) (A.double (suc m)) (ords 16 m) t)
+        (cong (λ u → (st 18 x (u + s) zero a c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 16 m) (st 18 x (m * 1 + s) zero a c n r))
+        (cong (λ j → (st 15 x s j a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (frameRestoreRaw m zero x s a c n r (s≤s z≤n)))))
+
+  clearCallerDstTake : (j s w a c n r : Nat) →
+    N.P.global Base.rules (st 23 (1 + j) s w a c n r) ≡ just (24 , (st 26 j s w a c n r))
+  clearCallerDstTake j s w a c n r rewrite N.K.consumePlus 1 j = refl
+
+  clearCallerDstLeave : (rem s w a c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 23 rem s w a c n r) ≡ just (26 , (st 27 rem s w a c n r))
+  clearCallerDstLeave rem s w a c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  clearCallerDstRaw : (m rem s w a c n r : Nat) → rem < 1 →
+    E.Interior (st 23 (m * 1 + rem) s w a c n r)
+      (A.double (suc m)) (ords 24 m) (st 25 rem s w a c n r)
+  clearCallerDstRaw zero rem s w a c n r small =
+    E.tick refl (clearCallerDstLeave rem s w a c n r small) (E.tick refl refl (E.end _))
+  clearCallerDstRaw (suc m) rem s w a c n r small
+    rewrite +-assoc 1 (m * 1) rem =
+    E.tick refl (clearCallerDstTake (m * 1 + rem) s w a c n r)
+      (E.tick refl refl (clearCallerDstRaw m rem s w a c n r small))
+
+  clearCallerDst : (m s w a c n r : Nat) → Path (st 23 m s w a c n r) (st 25 zero s w a c n r)
+  clearCallerDst m s w a c n r = A.double (suc m) , (ords 24 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 24 m) (st 25 zero s w a c n r))
+        (cong (λ j → (st 23 j s w a c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (clearCallerDstRaw m zero s w a c n r (s≤s z≤n))))
+
+  installResultTake : (j x s w c n r : Nat) →
+    N.P.global Base.rules (st 25 x s w (1 + j) c n r) ≡ just (28 , (st 29 (1 + x) s w j c n r))
+  installResultTake j x s w c n r rewrite N.K.consumePlus 1 j = refl
+
+  installResultLeave : (rem x s w c n r : Nat) → rem < 1 →
+    N.P.global Base.rules (st 25 x s w rem c n r) ≡ just (30 , (st 30 x s w rem c n r))
+  installResultLeave rem x s w c n r small rewrite N.K.consumeBelow 1 rem small = refl
+
+  installResultRaw : (m rem x s w c n r : Nat) → rem < 1 →
+    E.Interior (st 25 x s w (m * 1 + rem) c n r)
+      (A.double (suc m)) (ords 28 m) (st 28 (m * 1 + x) s w rem c n r)
+  installResultRaw zero rem x s w c n r small =
+    E.tick refl (installResultLeave rem x s w c n r small) (E.tick refl refl (E.end _))
+  installResultRaw (suc m) rem x s w c n r small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) x =
+    E.tick refl (installResultTake (m * 1 + rem) x s w c n r)
+      (E.tick refl refl (installResultRaw m rem (1 + x) s w c n r small))
+
+  installResult : (m x s w c n r : Nat) → Path (st 25 x s w m c n r) (st 28 (m + x) s w zero c n r)
+  installResult m x s w c n r = A.double (suc m) , (ords 28 m ,
+    (subst (λ t → E.Interior (st 25 x s w m c n r) (A.double (suc m)) (ords 28 m) t)
+        (cong (λ u → (st 28 (u + x) s w zero c n r)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 28 m) (st 28 (m * 1 + x) s w zero c n r))
+        (cong (λ j → (st 25 x s w j c n r)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (installResultRaw m zero x s w c n r (s≤s z≤n)))))
+
+  -- Argument capture precedes activation generation issuance.
+  callArgument : (x s c n r : Nat) →
+    Path (st 32 x s zero zero c n r) (st 37 x s zero x c n r)
+  callArgument x s c n r =
+    joinPath
+      (subst (λ p → Path (st 32 x s zero zero c n r) (st 34 zero s p p c n r))
+        (+-identityʳ x) (captureArg x s zero zero c n r))
+      (subst (λ p → Path (st 34 zero s x x c n r) (st 37 p s zero x c n r))
+        (+-identityʳ x) (restoreArg x zero s x c n r))
+
+  callFrame : (x s c n r : Nat) →
+    Path (st 79 x s zero x c n r) (st 87 zero (R.push s x) zero x c n r)
+  callFrame x s c n r =
+    joinPath
+      (subst (λ p → Path (st 79 x s zero x c n r) (st 81 x zero p x c n r))
+        (+-identityʳ (s * 256)) (scaleFrameOut s x zero x c n r))
+      (joinPath
+        (subst (λ p → Path (st 81 x zero (s * 256) x c n r) (st 84 x p zero x c n r))
+          (+-identityʳ (s * 256)) (scaleFrameBack (s * 256) x zero x c n r))
+        (saveRegister x (s * 256) zero x c n r))
+
+  callExit : (x s c n r : Nat) →
+    Path (st 87 zero s zero x c n r) (st 2 x s zero zero c n r)
+  callExit x s c n r =
+    joinPath (2 , (108 ∷ 109 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+      (joinPath
+        (subst (λ p → Path (st 90 zero s zero x c n r) (st 92 p s zero zero c n r))
+          (+-identityʳ x) (installArg x zero s zero c n r))
+        (6 , (114 ∷ 115 ∷ 0 ∷ 1 ∷ 2 ∷ 3 ∷ [],
+          E.tick refl refl (E.tick refl refl (E.tick refl refl
+            (E.tick refl refl (E.tick refl refl (E.tick refl refl (E.end _)))))))))
+
+  -- Generation witness is reused definitionally on the same rows.
+  callBody : (x s c n r : Nat) →
+    Path (st 32 x s zero zero c n r)
+      (st 2 x (R.push s x) zero zero n (suc n) (G.packNatural r c))
+  callBody x s c n r =
+    joinPath (callArgument x s c n r)
+      (joinPath (F.pushGeneration r c)
+        (joinPath (callFrame x s n (suc n) (G.packNatural r c))
+          (callExit x (R.push s x) n (suc n) (G.packNatural r c))))
+    where
+    module F = Fixture x wrap effect s x n
+
+  callMacro : (x s c n r : Nat) →
+    Σ Nat (λ k → Σ (List Nat) (λ os →
+      E.LocalMacro (st 0 x s zero zero c n r) k os
+        (st 2 x (R.push s x) zero zero n (suc n) (G.packNatural r c))))
+  callMacro x s c n r with callBody x s c n r
+  ... | k , (os , p) = suc (suc k) , (34 ∷ 35 ∷ os ,
+    E.enterInterior refl refl (E.tick refl refl p) refl)
+
+  -- Return guard requires a genuinely nonempty rank. The old caller
+  -- word is restored by division, then the callee result replaces it.
+  returnCapture : (x s c n r : Nat) →
+    Path (st 98 x s zero zero c n r) (st 102 zero s zero x c n r)
+  returnCapture x s c n r =
+    subst (λ p → Path (st 98 x s zero zero c n r) (st 102 zero s zero p c n r))
+      (+-identityʳ x) (captureResult x s zero zero c n r)
+
+  returnFrame : (saved s result c n r : Nat) → saved < 256 →
+    Path (st 11 zero (R.push s saved) zero result c n r)
+      (st 18 saved s zero result c n r)
+  returnFrame saved s result c n r small =
+    subst (λ q → Path (st 11 zero q zero result c n r) (st 18 saved s zero result c n r))
+      (+-comm (s * 256) saved)
+      (joinPath
+        (A.double (suc s) , (ords 8 s ,
+          subst (λ t → E.Interior (st 11 zero (s * 256 + saved) zero result c n r)
+            (A.double (suc s)) (ords 8 s) t)
+            (cong (λ p → st 12 zero saved p result c n r)
+              (trans (+-identityʳ (s * 1)) (*-identityʳ s)))
+            (frameQuotientRaw s saved zero zero result c n r small)))
+        (joinPath
+          (subst (λ p → Path (st 12 zero saved s result c n r) (st 15 p zero s result c n r))
+            (+-identityʳ saved) (frameRemainder saved zero s result c n r))
+          (subst (λ p → Path (st 15 saved zero s result c n r) (st 18 saved p zero result c n r))
+            (+-identityʳ s) (frameRestore s saved zero result c n r))))
+
+  returnExit : (saved s result c n r : Nat) →
+    Path (st 18 saved s zero result c n r) (st 1 result s zero zero c n r)
+  returnExit saved s result c n r =
+    joinPath (2 , (22 ∷ 23 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+      (joinPath (clearCallerDst saved s zero result c n r)
+        (joinPath
+          (subst (λ p → Path (st 25 zero s zero result c n r) (st 28 p s zero zero c n r))
+            (+-identityʳ result) (installResult result zero s zero c n r))
+          (6 , (32 ∷ 33 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ [],
+            E.tick refl refl (E.tick refl refl (E.tick refl refl
+              (E.tick refl refl (E.tick refl refl (E.tick refl refl (E.end _))))))))))
+
+  returnBody : (result saved s current next rank caller : Nat) → saved < 256 →
+    Path (st 98 result (R.push s saved) zero zero current next (G.packNatural rank caller))
+      (st 1 result s zero zero caller next rank)
+  returnBody result saved s current next rank caller small =
+    joinPath (returnCapture result (R.push s saved) current next (G.packNatural rank caller))
+      (joinPath (F.popGeneration current rank caller)
+        (joinPath (clearCallee zero (R.push s saved) zero result caller next rank)
+          (joinPath (2 , (174 ∷ 175 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+            (joinPath (returnFrame saved s result caller next rank small)
+              (returnExit saved s result caller next rank)))))
+    where
+    module F = Fixture zero wrap effect (R.push s saved) result next
+
+  -- Explicit nonempty stack guard decomposition. The relation below
+  -- uses the root sentinel, so every saved byte yields rank >= 256.
+  returnMacro : (result saved s current next rank caller extra : Nat) →
+    saved < 256 → R.push s saved ≡ 3 + extra →
+    Σ Nat (λ k → Σ (List Nat) (λ os →
+      E.LocalMacro (st 2 result (R.push s saved) zero zero current next (G.packNatural rank caller)) k os
+        (st 1 result s zero zero caller next rank)))
+  returnMacro result saved s current next rank caller extra small eq
+    with returnBody result saved s current next rank caller small
+  ... | k , (os , p) = suc (suc k) , (118 ∷ 119 ∷ os ,
+    E.enterInterior refl first (E.tick refl second p) refl)
+    where
+    first : N.P.global Base.rules
+      (st 2 result (R.push s saved) zero zero current next (G.packNatural rank caller)) ≡
+      just (118 , st 100 result extra zero zero current next (G.packNatural rank caller))
+    first rewrite eq | N.K.consumePlus 3 extra = refl
+    second : N.P.global Base.rules
+      (st 100 result extra zero zero current next (G.packNatural rank caller)) ≡
+      just (119 , st 98 result (R.push s saved) zero zero current next (G.packNatural rank caller))
+    second rewrite eq = refl
+
+  haltMacro : (x c n r : Nat) →
+    E.LocalMacro (st 1 x 1 zero zero c n r) zero [] (st 1 x 1 zero zero c n r)
+  haltMacro x c n r = E.zeroBoundary refl refl
+
+  -- The actual three-source-instruction fixture, rooted at sentinel 1.
+  -- The complete source state distinguishes live halt from completed
+  -- halt, carries the caller byte and generation across return, and
+  -- retains the monotone issued counter in the final observation.
+  data Source : Set where
+    beforeCall : Nat → Source
+    insideCall : Nat → Source
+    beforeHalt : Nat → Source
+    completed : Nat → Source
+
+  status : Source → V.Status
+  status (beforeCall x) = V.live
+  status (insideCall x) = V.live
+  status (beforeHalt x) = V.live
+  status (completed x) = V.halted
+
+  step : Source → Source
+  step (beforeCall x) = insideCall x
+  step (insideCall x) = beforeHalt x
+  step (beforeHalt x) = completed x
+  step (completed x) = completed x
+
+  chart : Source → N.State
+  chart (beforeCall x) = st 0 x 1 zero zero zero 1 1
+  chart (insideCall x) = st 2 x (R.push 1 x) zero zero 1 2 (G.packNatural 1 zero)
+  chart (beforeHalt x) = st 1 x 1 zero zero zero 2 1
+  chart (completed x) = st 1 x 1 zero zero zero 2 1
+
+  byte : Source → Nat
+  byte (beforeCall x) = x
+  byte (insideCall x) = x
+  byte (beforeHalt x) = x
+  byte (completed x) = x
+
+  Rel : Source → N.State → Set
+  Rel s v = (byte s < 256) × (v ≡ chart s)
+
+  module C = V.Compose Source N.State step E.scan status Rel
+
+  rootRank : (x : Nat) → R.push 1 x ≡ 3 + (253 + x)
+  rootRank x = trans (+-comm x 256) (+-assoc 3 253 x)
+
+  pay : (s : Source) (v : N.State) → status s ≡ V.live → Rel s v → C.Macro s v
+  pay (beforeCall x) .(chart (beforeCall x)) gate (small , refl) with callMacro x 1 zero 1 1
+  ... | k , (os , path) = C.macro k (chart (insideCall x)) (E.runMacro path) (small , refl)
+  pay (insideCall x) .(chart (insideCall x)) gate (small , refl)
+    with returnMacro x x 1 1 2 1 zero (253 + x) small (rootRank x)
+  ... | k , (os , path) = C.macro k (chart (beforeHalt x)) (E.runMacro path) (small , refl)
+  pay (beforeHalt x) .(chart (beforeHalt x)) gate (small , refl) =
+    C.macro zero (chart (completed x)) (E.runMacro (haltMacro x zero 2 1)) (small , refl)
+  pay (completed x) v () related
+
+  module History = C.WithLocal pay
