@@ -1090,3 +1090,108 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       where
       module J = Jump work q a b i
       module K = Jump work b c d j
+
+
+  -- Complete arbitrary checked-add source macro. These are the actual
+  -- source/auxiliary/guard ports and the ordered phi descriptor; no
+  -- premise states the desired source transition or its literal clock.
+  module WholeCheckedAdd
+    (a b dst work sum : F.Fin n)
+    (aw : a ≡ work → ⊥) (asum : a ≡ sum → ⊥)
+    (bw : b ≡ work → ⊥) (bsum : b ≡ sum → ⊥)
+    (dsum : dst ≡ sum → ⊥) (ws : work ≡ sum → ⊥)
+    (Public : F.Fin n → Set) (workPrivate : Public work → ⊥)
+    (dstPublic : Public dst)
+    (pc entryMiddle start admissionOrd : Nat)
+    (c1 c2 c3 dispatch : Nat)
+    (highMiddle highPort lowMiddle lowPort hi lo : Nat)
+    (erasePort goodPort badPort trapMiddle trapControl trapOrd : Nat)
+    (auxMiddle auxPort auxEntryMiddle phiStart phiMiddle phiEnd finalMiddle
+      target successOrd auxOrd finalOrd : Nat) where
+
+    module Body = CheckedAdd a b dst work sum aw asum bw bsum dsum ws
+    module D = Body.Dispatch dispatch highMiddle highPort lowMiddle lowPort hi lo
+    module Entry = Jump work pc entryMiddle start admissionOrd
+    module FaultExit = Jump work badPort trapMiddle trapControl trapOrd
+    module P = Publish work Public workPrivate
+    module Phi = P.Phi
+    module SuccessPair = Jump work goodPort auxMiddle auxPort successOrd
+    module AuxiliaryEntry = Jump work auxPort auxEntryMiddle phiStart auxOrd
+    module Finish = Jump work phiEnd finalMiddle target finalOrd
+
+    record Plan (ps : List Phi.Copy) : Set where
+      constructor plan
+      field
+        admission : Entry.B.Certificate
+        captureFirst : Drain zero a ((work , 1) ∷ (sum , 1) ∷ []) start c1
+        restoreFirst : Drain zero work ((a , 1) ∷ []) c1 c2
+        captureSecond : Drain zero b ((work , 1) ∷ (sum , 1) ∷ []) c2 c3
+        restoreSecond : Drain zero work ((b , 1) ∷ []) c3 dispatch
+        highCert : D.H.Certificate
+        lowCert : D.B.Certificate
+        clearDestination : Drain zero dst [] lowPort erasePort
+        installSum : Drain zero sum ((dst , 1) ∷ []) erasePort goodPort
+        clearOverflow : Drain zero sum [] highPort badPort
+        faultExit : FaultExit.B.Certificate
+        successPair : SuccessPair.B.Certificate
+        auxiliaryEntry : AuxiliaryEntry.B.Certificate
+        phiCapture : Phi.CapturePlan ps phiStart phiMiddle
+        phiInstall : Phi.InstallPlan ps phiMiddle phiEnd
+        uniqueSlots : Phi.UniqueSlots ps
+        finish : Finish.B.Certificate
+        sourceBoundary : boundary pc ≡ true
+        dispatchPrivate : boundary dispatch ≡ false
+        goodPrivate : boundary goodPort ≡ false
+        badPrivate : boundary badPort ≡ false
+        auxPrivate : boundary auxPort ≡ false
+        phiEndPrivate : boundary phiEnd ≡ false
+        successBoundary : boundary target ≡ true
+        faultBoundary : boundary trapControl ≡ true
+    open Plan public
+
+    postWord : Vector → Vector
+    postWord xs = L.put dst (Body.total xs) xs
+
+    successor : List Phi.Copy → Vector → N.State
+    successor ps xs with 256 ≤? Body.total xs
+    ... | yes _ = trapControl , xs
+    ... | no _ = target , Phi.sourceWrite (postWord xs) ps (postWord xs)
+
+    run : (ps : List Phi.Copy) (p : Plan ps) (xs : Vector) →
+      L.get work xs ≡ zero → L.get sum xs ≡ zero →
+      Phi.SlotValues (λ p → zero) xs ps →
+      Σ Nat (λ k → Σ (List Nat) (λ os →
+        E.LocalMacro (pc , xs) k os (successor ps xs)))
+    run ps p xs clean sumZero slots with 256 ≤? Body.total xs
+    ... | yes enough =
+      Entry.enter (admission p) xs (sourceBoundary p)
+        (joinPath captured
+          (joinPath (D.overflow (highCert p) badPort (clearOverflow p)
+            xs (Body.total xs ∸ 256) sumZero split (dispatchPrivate p))
+            (FaultExit.exact (faultExit p) xs (badPrivate p))))
+        (faultBoundary p)
+      where
+      captured = Body.captures start c1 c2 c3 dispatch
+        (captureFirst p) (restoreFirst p) (captureSecond p) (restoreSecond p) xs clean sumZero
+      split : Body.total xs ≡ 256 + (Body.total xs ∸ 256)
+      split = sym (trans (+-comm 256 (Body.total xs ∸ 256)) (m∸n+n≡m enough))
+    ... | no short =
+      Entry.enter (admission p) xs (sourceBoundary p)
+        (joinPath captured
+          (joinPath (D.successful (lowCert p) erasePort goodPort
+            (clearDestination p) (installSum p) xs sumZero (≰⇒> short) (dispatchPrivate p))
+            (P.auxiliary (postWord xs) ps goodPort auxMiddle auxPort auxEntryMiddle
+              phiStart phiMiddle phiEnd target successOrd auxOrd finalOrd
+              (successPair p) (auxiliaryEntry p) (phiCapture p) (phiInstall p)
+              (uniqueSlots p) cleanAfter slotsAfter finalMiddle (finish p)
+              (goodPrivate p) (auxPrivate p) (phiEndPrivate p))))
+        (successBoundary p)
+      where
+      captured = Body.captures start c1 c2 c3 dispatch
+        (captureFirst p) (restoreFirst p) (captureSecond p) (restoreSecond p) xs clean sumZero
+      cleanAfter : L.get work (postWord xs) ≡ zero
+      cleanAfter = trans (L.getOther dst work
+        (λ eq → workPrivate (subst Public eq dstPublic)) (Body.total xs) xs) clean
+      slotsAfter : Phi.SlotValues (λ p → zero) (postWord xs) ps
+      slotsAfter = Phi.slotPutAway (λ p → zero) xs dst (Body.total xs) ps
+        (Phi.publicAway dst dstPublic ps) slots
