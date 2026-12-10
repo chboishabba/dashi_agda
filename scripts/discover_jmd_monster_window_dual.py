@@ -12,6 +12,8 @@ def bits(g):
         b=g&-g;yield b.bit_length()-1;g^=b
 
 def discover(T,lo,limit=8_000_000,seconds=15,batch=512,rounds=30,seed=(),emit_cuts=False,prior=None,quiet=False,checkpoint=None):
+    # `prior` is a mathematical premise of this API; CLI verifies it independently.
+    # Seed cuts only constrain proposals; the complete separator controls admission.
     if not T or lo<1 or any(len(v)!=len(T[0]) or sum(v)<lo or any(not isinstance(x,int) or x<0 for x in v) for v in T):raise ValueError('terminal domain')
     if prior is not None and (len(prior)!=len(T) or any(not isinstance(x,int) or x<0 for x in prior)):raise ValueError('prior domain')
     n=len(T); B=[1<<i for i in range(n)]; allmask=(1<<n)-1; start=time.monotonic(); work=0
@@ -165,7 +167,7 @@ def discover(T,lo,limit=8_000_000,seconds=15,batch=512,rounds=30,seed=(),emit_cu
             for g,w in found.items():cuts[g]=max(cuts.get(g,0),w)
             if checkpoint is not None:checkpoint(dict(status='UNKNOWN',lo=lo,work=work,stats=stats,history=history,cuts=[[str(g),w] for g,w in cuts.items()]))
     except Refused:pass
-    return dict(status='UNKNOWN',lo=lo,work=work,stats=stats,history=history,columns=len(cuts),cached_rewards=reward.cache_info().currsize)
+    return dict(status='UNKNOWN',lo=lo,work=work,stats=stats,history=history,columns=len(cuts),cached_rewards=reward.cache_info().currsize,**({"cuts":[[str(g),w] for g,w in cuts.items()]} if emit_cuts else {}))
 
 def main():
     P=Path(__file__).parent;F=P/"fixtures"/"jmd_monster_prime_exponents.txt"
@@ -175,7 +177,8 @@ def main():
     s=b.decode().strip();U=list(dict.fromkeys(tuple(int(s[i+j:i+j+2]) for j in range(0,30,2)) for i in range(0,len(s),30)));lo=int(sys.argv[1]);ids=[i for i,v in enumerate(U) if sum(v)>=lo];seed=[]
     prior=None
     if len(sys.argv)>4:
-        donor=json.loads(Path(sys.argv[4]).read_text());idx={i:j for j,i in enumerate(ids)};shift=donor['lo']-lo;assert shift>=0
+        donor=json.loads(Path(sys.argv[4]).read_text());idx={i:j for j,i in enumerate(ids)};shift=donor['lo']-lo
+        if shift<0:raise ValueError('donor cutoff')
         if len(sys.argv)>5 and sys.argv[5]=='--prior':
             if donor['status']!='VERIFIED' or donor['scale']!=1_000_000 or shift!=1:raise ValueError('prior domain')
             from check_jmd_monster_implicit_dual import verify_dual
