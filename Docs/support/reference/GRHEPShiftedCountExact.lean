@@ -602,4 +602,126 @@ theorem actual_normalized_shifted_count_rpow
 #print axioms actual_normalized_strip_count
 #print axioms actual_normalized_strip_count_rpow
 
+
+
+-- The actual centered open window is constructed from the already
+-- available closed carrier, not supplied as a separate list of zeros.
+def centeredStripCarrier (t R : ℝ) : Finset (Carrier χ hq hp) := by
+  classical
+  exact (closedCarrier χ hq hp (|t|+R)).filter (fun r => |(r:ℂ).im-t|<R)
+
+theorem mem_centeredStripCarrier {t R : ℝ} {r : Carrier χ hq hp} :
+    r∈centeredStripCarrier χ hq hp t R ↔ |(r:ℂ).im-t|<R := by
+  classical
+  unfold centeredStripCarrier
+  rw [Finset.mem_filter,mem_closedCarrier]
+  constructor
+  · exact And.right
+  · intro hr
+    refine ⟨?_,hr⟩
+    have H := abs_add ((r:ℂ).im-t) t
+    rw [sub_add_cancel] at H
+    linarith
+
+def actualNearCurvature (w R t : ℝ) : ℝ := by
+  classical
+  exact ∑ r∈centeredStripCarrier χ hq hp t R,
+    if |(r:ℂ).im-t|≤w/4 then
+      (zeroMultL χ r:ℝ)*((r:ℂ).re-1/2)^2
+    else 0
+
+def actualNearDefect (w R t : ℝ) : ℝ := by
+  classical
+  exact ∑ r∈centeredStripCarrier χ hq hp t R,
+    if |(r:ℂ).im-t|≤w/4 then actualStripDefect χ hq hp w t r else 0
+
+def actualMiddleDefect (w R t : ℝ) : ℝ := by
+  classical
+  exact ∑ r∈centeredStripCarrier χ hq hp t R,
+    if |(r:ℂ).im-t|≤w/4 then 0 else actualStripDefect χ hq hp w t r
+
+theorem actualNearCurvature_nonneg (w R t : ℝ) :
+    0≤actualNearCurvature χ hq hp w R t := by
+  classical
+  unfold actualNearCurvature
+  exact Finset.sum_nonneg fun r _ => by split_ifs <;> positivity
+
+theorem actualNearCurvature_le_near {w : ℝ} (hw : 1≤w) (R t : ℝ) :
+    actualNearCurvature χ hq hp w R t/(2*w^3)≤
+      actualNearDefect χ hq hp w R t := by
+  classical
+  unfold actualNearCurvature actualNearDefect
+  rw [Finset.sum_div]
+  apply Finset.sum_le_sum
+  intro r hr
+  split_ifs with h
+  · exact actualStripDefect_near_lower χ hq hp hw t r h
+  · simp
+
+-- The finite window and the complementary infinite tail reopen the
+-- exact same signed residual. The boundary |y|=R belongs to the tail.
+theorem actualStripDefect_cut {w R : ℝ} (hw : 1≤w) (hR : w≤R) (t : ℝ) :
+    actualStripMass χ hq hp w t-shiftedMass χ hq hp w t =
+      actualNearDefect χ hq hp w R t+actualMiddleDefect χ hq hp w R t-
+        ∑' r : Carrier χ hq hp, actualFarDeficit χ hq hp w R t r := by
+  classical
+  let S := centeredStripCarrier χ hq hp t R
+  let D := actualStripDefect χ hq hp w t
+  let F := actualFarDeficit χ hq hp w R t
+  have hD : Summable D := actualStripDefect_summable χ hq hp hw t
+  have hF : Summable F := actualFarDeficit_summable χ hq hp hw hR t
+  have hlocal : (∑' r : Carrier χ hq hp, D r+F r)=∑ r∈S,D r := by
+    calc
+      _ = ∑ r∈S,(D r+F r) := by
+        apply tsum_eq_sum
+        intro r hr
+        have hnr : ¬ |(r:ℂ).im-t|<R := by
+          intro h
+          exact hr ((mem_centeredStripCarrier χ hq hp).mpr h)
+        dsimp [D,F]
+        unfold actualFarDeficit actualStripDefect
+        rw [if_pos (le_of_not_gt hnr)]
+        ring
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro r hr
+        have hlt := (mem_centeredStripCarrier χ hq hp).mp hr
+        dsimp [F]
+        unfold actualFarDeficit
+        rw [if_neg (not_le.mpr hlt),add_zero]
+  have hsum : (∑' r : Carrier χ hq hp,D r+F r)=
+      actualNearDefect χ hq hp w R t+actualMiddleDefect χ hq hp w R t := by
+    rw [hlocal]
+    unfold actualNearDefect actualMiddleDefect
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro r hr
+    split_ifs <;> simp [D]
+  rw [hD.tsum_add hF,actualStripDefect_sum χ hq hp hw t] at hsum
+  change actualStripMass χ hq hp w t-shiftedMass χ hq hp w t+
+    (∑' r : Carrier χ hq hp, actualFarDeficit χ hq hp w R t r)=_ at hsum
+  linarith
+
+-- The entire remote signed deficit is now paid explicitly. The middle
+-- band remains literal signed data, not an assumed nonnegative mass.
+theorem actualNearCurvature_le_completed_budget {w R : ℝ} (hw : 1≤w)
+    (hR : w≤R) (t : ℝ) :
+    actualNearCurvature χ hq hp w R t/(2*w^3)≤
+      (logDeriv (completedLSym χ) (right w t)).re+
+      (logDeriv (completedLSym χ⁻¹) (right w (-t))).re-
+      shiftedMass χ hq hp w t-actualMiddleDefect χ hq hp w R t+
+      (3*w/R^3)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
+        (1/2)*Real.log ((R+1.5)^2+t^2)+2/(R-1/2)+2/(R+1/2)) := by
+  have hn := actualNearCurvature_le_near χ hq hp hw R t
+  have hc := actualStripDefect_cut χ hq hp hw hR t
+  have hf := actualFarDeficit_cap χ hq hp hw hR t
+  rw [actualStripMass_eq_completed χ hq hp (by linarith) t] at hc
+  linarith
+
+#print axioms mem_centeredStripCarrier
+#print axioms actualNearCurvature_nonneg
+#print axioms actualNearCurvature_le_near
+#print axioms actualStripDefect_cut
+#print axioms actualNearCurvature_le_completed_budget
+
 end Dashi.GRHEPShiftedCountExact
