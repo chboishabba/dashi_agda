@@ -131,3 +131,83 @@ function transferControls(){let n=0,gaps=0,witness=null;
 }
 
 const transfer=transferControls();if(transfer.controls!==255||!transfer.witness)throw Error("transfer regression");console.log(JSON.stringify({transfer}));
+
+
+/* Rank-local complete support quotient. A resource refusal is never exact. */
+function popcount(x){let n=0;while(x){x&=x-1n;n++}return n}
+function localizedSupport(U,r,cap=40000){
+ const R=U.map(rank),F=U.map((_,i)=>i).filter(i=>R[i]===r),A=U.filter((v,i)=>R[i]>r&&!F.some(j=>le(U[j],v))),n=A.length,d=U[0].length;
+ const full=(1n<<BigInt(n))-1n,B=A.map((_,i)=>1n<<BigInt(i));
+ if(!n)return {r,n,forced:F.length,complete:true,masks:[],full,checks:0,peak:0};
+ const thresholds=Array.from({length:d},(_,j)=>Array.from({length:Math.min(r,Math.max(0,...A.map(v=>v[j])))+1},(_,k)=>A.reduce((s,v,i)=>v[j]>=k?s|B[i]:s,0n)));
+ let D=new Map([[full,0]]),out=new Set,checks=0,peak=1;
+ const order=Array.from({length:d},(_,i)=>i).sort((i,j)=>thresholds[j].length-thresholds[i].length);
+ for(let pos=0;pos<d;pos++){let j=order[pos],suffix=A.map(v=>order.slice(pos+1).reduce((s,k)=>s+v[k],0)),viable=Array.from({length:r+1},(_,need)=>suffix.reduce((s,v,i)=>v>=need?s|B[i]:s,0n));let N=new Map;
+  for(let [s,z] of D)for(let k=0;k<thresholds[j].length;k++){checks++;let t=s&thresholds[j][k];if(!t)break;let v=z+k;if(v>=r){out.add(t);continue}t&=viable[r-v];if(t&&(N.get(t)??-1)<v)N.set(t,v)}
+  D=N;peak=Math.max(peak,D.size);if(D.size+out.size>cap)return {r,n,complete:false,peak,out:out.size,checks}
+ }
+ const raw=[...out].map(s=>[s,popcount(s)]).sort((a,b)=>b[1]-a[1]),max=[];
+ for(let [s,k] of raw)if(!max.some(t=>(s&t)===s))max.push(s);
+ return {r,n,forced:F.length,complete:true,peak,raw:raw.length,max:max.length,checks,masks:max,full}
+}
+/* Exhaustive bounded set cover on a complete support family.
+   Only a fully exhausted negative decision raises the lower bound. */
+function coverSupport(s,lower,budget=15000){
+ if(!s.complete)return {lower,complete:false,visits:0};
+ let {masks,full,n,forced}=s;if(!n){if(lower>forced)throw Error("invalid prior lower");return {lower:forced,upper:forced,complete:true,visits:0}}
+ const B=Array.from({length:n},(_,i)=>1n<<BigInt(i)),opts=B.map(b=>masks.filter(m=>m&b)),order=B.map((_,i)=>i).sort((i,j)=>opts[i].length-opts[j].length);
+ const compatible=opts.map(a=>a.reduce((s,m)=>s|m,0n));
+ let rem=full,upper=0;while(rem){let win=0n,k=0;for(let m of masks){let c=popcount(m&rem);if(c>k){k=c;win=m}}if(!win)throw Error("uncovered");rem&=~win;upper++}
+ let visits=0,aborted=false,cert=Math.max(0,lower-forced),initial=upper+forced;
+ if(cert>upper)throw Error("invalid prior lower");
+ function decision(k){
+  let memo=new Map;
+  function dfs(rem,left){if(++visits>budget){aborted=true;return false}if(!rem)return true;if(!left)return false;
+   if((memo.get(rem)??-1)>=left)return false;
+   let pack=0,A=rem;for(let i of order)if(A&B[i]){pack++;A&=~compatible[i];if(pack>left){memo.set(rem,left);return false}}
+   let i=order.find(i=>rem&B[i]),a=[...new Set(opts[i].map(m=>m&rem))].sort((a,b)=>popcount(b)-popcount(a)),max=[];
+   for(let m of a){if(max.some(x=>(x&m)===m))continue;max.push(m);if(dfs(rem&~m,left-1))return true;if(aborted)return false}
+   memo.set(rem,left);return false
+  }
+  return dfs(full,k)
+ }
+ while(cert<upper){if(decision(cert)){upper=cert;break}if(aborted)break;cert++}
+ return {lower:cert+forced,upper:upper+forced,complete:cert===upper,visits,initial}
+}
+/* Rank-window cost via the existing subset hierarchy recurrence with
+   clipped ranks. Components cannot share any vertex inside the window. */
+function clippedHierarchy(rows,lo,hi){
+ const n=rows.length;if(!n)return {cost:0,transitions:0};if(n>14)throw Error("regional cap");
+ const N=1<<n,clip=r=>Math.max(0,Math.min(hi,r)-lo+1),M=new Array(N),F=new Int32Array(N);let transitions=0;
+ for(let s=1;s<N;s++){let bit=s&-s,i=31-Math.clz32(bit),rest=s^bit;M[s]=rest?meet(M[rest],rows[i]):rows[i];if(!rest)continue;let best=-1;for(let a=(s-1)&s;a;a=(a-1)&s){if(!(a&bit)||a===s)continue;transitions++;best=Math.max(best,F[a]+F[s^a])}F[s]=best+clip(rank(M[s]))}
+ return {cost:rows.reduce((s,v)=>s+clip(rank(v)),0)-F[N-1],transitions}
+}
+function separatedComponents(U,lo){let S=new Set(U.map((_,i)=>i).filter(i=>rank(U[i])>=lo)),C=[];while(S.size){let q=[S.values().next().value];S.delete(q[0]);for(let i of q)for(let j of S)if(rank(meet(U[i],U[j]))>=lo){S.delete(j);q.push(j)}C.push(q)}return C}
+function clippedWindow(rows,lo,hi){let U=uniq(rows),C=separatedComponents(U,lo),cost=0,transitions=0;if(C.some(c=>c.length>14))return {complete:false};for(let c of C){let q=clippedHierarchy(c.map(i=>U[i]),lo,hi);cost+=q.cost;transitions+=q.transitions}return {complete:true,lo,hi,cost,transitions,components:C.length,max:Math.max(0,...C.map(c=>c.length))}}
+function localRun(rows){
+ const U=uniq(rows),g=groupCuts(rows),base=g.layers.map(x=>x.groups.reduce((s,g)=>s+(g.length===3?2:1),0)),stats=[];
+ for(let r=1;r<=31;r++){let s=localizedSupport(U,r),c=coverSupport(s,base[r-1]);stats.push({r,old:base[r-1],supportComplete:s.complete,peak:s.peak,masks:s.max??null,checks:s.checks,...c})}
+ const w=clippedWindow(rows,32,56),oldWindow=base.slice(31).reduce((a,b)=>a+b,0);
+ if(!w.complete)throw Error("window incomplete");
+ return {base:g.bound,lower:stats.reduce((s,x)=>s+x.lower,0)+w.cost,window:w,oldWindow,stats}
+}
+/* Independent bounded lattice oracle, including nonbinary coordinates.
+   Enumerate every selected vertex set, not hierarchies or support states. */
+function windowOracle(rows,lo,hi){
+ const d=rows[0].length,lim=Array.from({length:d},(_,i)=>Math.max(...rows.map(v=>v[i]))),U=[Array(d).fill(0)];
+ for(let j=0;j<d;j++){const old=U.slice();for(let k=1;k<=lim[j];k++)for(let v of old){let w=v.slice();w[j]=k;U.push(w)}}
+ if(U.length>16)throw Error("oracle cap");
+ const idx=new Map(U.map((v,i)=>[key(v),i])),parents=U.map(v=>v.flatMap((x,j)=>{if(!x)return [];let w=v.slice();w[j]--;return [idx.get(key(w))]}));
+ let required=1;for(let v of rows)required|=1<<idx.get(key(v));
+ let best=Infinity;for(let m=1;m<(1<<U.length);m+=2){if((m&required)!==required)continue;let ok=true,c=0;for(let i=1;i<U.length;i++)if(m>>i&1){if(!parents[i].some(p=>m>>p&1)){ok=false;break}let r=rank(U[i]);if(r>=lo&&r<=hi)c++}if(ok)best=Math.min(best,c)}return best
+}
+function localControls(){
+ let cases=0,windows=0,supports=0;
+ for(let m=1;m<256;m++){let rows=Array.from({length:8},(_,i)=>i).filter(i=>m>>i&1).map(i=>[i&1,i>>1&1,i>>2&1]);for(let lo=1;lo<=3;lo++){let s=localizedSupport(rows,lo),q=coverSupport(s,0);if(!q.complete||q.lower!==windowOracle(rows,lo,lo))throw Error("support oracle");supports++;for(let hi=lo;hi<=3;hi++){if(clippedWindow(rows,lo,hi).cost!==windowOracle(rows,lo,hi))throw Error("window oracle");windows++}}cases++}
+ for(let rows of [[[2,1],[1,2],[0,2]],[[3,0],[2,1],[0,2]],[[1,1],[2,0],[0,2]]]){for(let lo=1;lo<=3;lo++){let s=localizedSupport(rows,lo),q=coverSupport(s,0);if(!q.complete||q.lower!==windowOracle(rows,lo,lo))throw Error("nonbinary support oracle");supports++;for(let hi=lo;hi<=3;hi++){if(clippedWindow(rows,lo,hi).cost!==windowOracle(rows,lo,hi))throw Error("nonbinary window oracle");windows++}}cases++}
+ let refused=localizedSupport([[1,1],[2,0],[0,2]],1,0);if(refused.complete||coverSupport(refused,1).lower!==1)throw Error("refusal");
+ let stopped=coverSupport(localizedSupport([[1,1],[2,0],[0,2]],1),0,0);if(stopped.complete||stopped.lower!==0)throw Error("budget refusal");
+ return {cases,windows,supports}
+}
+
+const localized=localRun(V),localizedControls=localControls();if(localized.lower!==975||localized.window.cost!==201||localizedControls.cases!==258||localizedControls.windows!==1548||localizedControls.supports!==774)throw Error("localized regression");console.log(JSON.stringify({localized,localizedControls}));
