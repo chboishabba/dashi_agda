@@ -211,3 +211,40 @@ function localControls(){
 }
 
 const localized=localRun(V),localizedControls=localControls();if(localized.lower!==975||localized.window.cost!==201||localizedControls.cases!==258||localizedControls.windows!==1548||localizedControls.supports!==774)throw Error("localized regression");console.log(JSON.stringify({localized,localizedControls}));
+
+
+/* Weighted cover dual. Numerical proposals never certify themselves.
+   Recompute all support sums with exact nonnegative safe integers. */
+function verifyWeights(s,w){
+ if(!s.complete||w.length!==s.n||w.some(x=>!Number.isSafeInteger(x)||x<0))throw Error("weight domain");
+ let total=w.reduce((z,x)=>z+x,0),cap=0;
+ if(!Number.isSafeInteger(total)||total<=0)throw Error("weight total");
+ const B=w.map((_,i)=>1n<<BigInt(i));
+ for(let m of s.masks){let z=0;for(let i=0;i<w.length;i++)if(m&B[i])z+=w[i];cap=Math.max(cap,z)}
+ if(!cap)throw Error("zero capacity");
+ return {lower:Number((BigInt(total)+BigInt(cap)-1n)/BigInt(cap))+s.forced,total,cap}
+}
+function weightedBound(s,iterations=800){
+ if(!s.complete||!s.n)return null;
+ const B=Array.from({length:s.n},(_,i)=>1n<<BigInt(i)),idx=s.masks.map(m=>B.flatMap((b,i)=>m&b?[i]:[]));
+ let p=new Float64Array(s.n).fill(1/s.n),avg=new Float64Array(s.n),best={lower:0};
+ for(let t=1;t<=iterations;t++){
+  let m=-1,z=-1;for(let k=0;k<idx.length;k++){let q=0;for(let i of idx[k])q+=p[i];if(q>z){z=q;m=k}}
+  for(let i=0;i<p.length;i++)avg[i]+=p[i];
+  if(t%50===0||t===iterations){let w=Array.from(avg,x=>Math.round(x/t*1e7)),q=verifyWeights(s,w);if(q.lower>best.lower||q.lower===best.lower&&q.total/q.cap>best.total/best.cap)best={...q,w}}
+  for(let i of idx[m])p[i]*=0.68;let sum=p.reduce((s,x)=>s+x,0);for(let i=0;i<p.length;i++)p[i]/=sum
+ }
+ return best
+}
+function weightedRun(rows,prior){
+ const U=uniq(rows),ranks=[4,5,6,7,12,14,15,16,17,18,19,20,21,22,23,24,25],certs=[];
+ for(let r of ranks){let s=localizedSupport(U,r),q=weightedBound(s);if(q){let v=verifyWeights(s,q.w);if(v.lower!==q.lower)throw Error("weight verification");certs.push({r,...q})}}
+ const lower=prior.lower+certs.reduce((z,c)=>z+Math.max(0,c.lower-prior.stats[c.r-1].lower),0);
+ return {lower,certs}
+}
+function weightedControls(){
+ let n=0;for(let m=1;m<256;m++){let rows=Array.from({length:8},(_,i)=>i).filter(i=>m>>i&1).map(i=>[i&1,i>>1&1,i>>2&1]);for(let r=1;r<=3;r++){let s=localizedSupport(rows,r);if(!s.n)continue;let q=weightedBound(s,50);if(q.lower>windowOracle(rows,r,r))throw Error("weight oracle");n++}}
+ return n
+}
+
+const weighted=weightedRun(V,localized),weightedCount=weightedControls();if(weighted.lower!==992||weightedCount!==94)throw Error("weight regression");console.log(JSON.stringify({weightedLower:weighted.lower,weightedControls:weightedCount}));if(process.argv.includes("--weighted-certificate"))console.log(JSON.stringify(weighted.certs));
