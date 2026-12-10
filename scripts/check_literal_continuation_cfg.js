@@ -246,5 +246,70 @@ function checkComposition(){
  }
  return {indexed,checked,phi,frames,epochs,refusals,integerEvents,scope:"independent composed model; no native or kernel qualification"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition()}));
+function checkFirstBoundaryStages(){
+ const need=(b,m)=>{if(!b)throw Error(m)};
+ const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ let checked=0,overflow=0,frames=0,transitions=0,refused=0;
+ function builder(lanes){
+  let next=2;const rules=[];
+  const fresh=()=>next++;
+  const pair=(q,t,d=[],e=[])=>{const mid=fresh();rules.push({q,t:mid,d},{q:mid,t,d:e});};
+  const drain=(q,src,take=1,gains=[])=>{const t=fresh();pair(q,q,[[src,-take],...gains]);pair(q,t);return t;};
+  const move=(q,src,dst,take=1,give=1)=>drain(q,src,take,[[dst,give]]);
+  const copy=(q,src,dst,work)=>move(drain(q,src,1,[[work,1],[dst,1]]),work,src);
+  const guard=(q,t,lane,k,restore=false)=>pair(q,t,k?[[lane,-k]]:[],k&&restore?[[lane,k]]:[]);
+  function scan(s){
+   for(let i=0;i<rules.length;i++){const r=rules[i];if(r.q!==s.pc)continue;
+    const v=s.v.slice();let ok=true;
+    for(const [l,d] of r.d){v[l]+=d;if(v[l]<0){ok=false;break;}}
+    if(ok)return [i,{pc:r.t,v}];
+   }return null;
+  }
+  function run(pc,v,ends,cap=100000){
+   let s={pc,v:v.slice()},ord=[];
+   while(ord.length<cap){const ev=scan(s);need(ev,"internal dead end");ord.push(ev[0]);s=ev[1];
+    if(ends.includes(s.pc))return {s,ord};
+   }return null;
+  }
+  return {fresh,pair,drain,move,copy,guard,run,rules,scan,lanes};
+ }
+ // Exactly the inspected checkedAdd + skeleton jump + parallel-phi
+ // shape; symbolic lane numbers differ, not rule ordering or clock.
+ for(const dst of [0,1,2])for(const a of [0,1,127,255])for(const b of [0,1,128,255]){
+  const g=builder(7),arg=3,work=4,phi0=5,phi1=6,trap=g.fresh(),success=g.fresh();
+  let q=g.fresh();g.pair(0,q);q=g.copy(q,0,arg,work);q=g.copy(q,1,arg,work);
+  const bad=g.fresh(),ok=g.fresh();g.guard(q,bad,arg,256);g.guard(q,ok,arg,0);
+  g.pair(g.drain(bad,arg),trap);g.pair(g.move(g.drain(ok,dst),arg,dst),success);
+  q=g.fresh();g.pair(success,q);q=g.copy(q,1,phi0,work);q=g.copy(q,0,phi1,work);
+  q=g.move(g.drain(q,0),phi0,0);q=g.move(g.drain(q,1),phi1,1);g.pair(q,1);
+  const original=[a,b,17,0,0,0,0],n=a+b,post=original.slice();
+  let want,clock;
+  if(n>=256){want=original;clock=6*n-496;overflow++;}
+  else {post[dst]=n;clock=6*n+2*original[dst]+8*(post[0]+post[1])+38;
+   [post[0],post[1]]=[post[1],post[0]];want=post;}
+  const out=g.run(0,original,[1,trap]);
+  need(out&&out.s.pc===(n>=256?trap:1)&&same(out.s.v,want),"checked source/atomic/phi");
+  need(out.ord.length===clock,"checked literal clock "+JSON.stringify({a,b,dst,got:out.ord.length,clock}));
+  need(!g.run(0,original,[1,trap],clock-1),"early boundary");
+  transitions+=clock;checked++;refused++;
+ }
+ // Actual three-drain rank push and pop, plus two distinct outer
+ // admission/exit pairs. Digit is moved out on push and restored on pop.
+ for(const base of [2,3,256,729])for(const seed of [1,3])for(const digit of [0,1]){
+  const g=builder(3),stack=0,work=1,d=2;let q=g.fresh();g.pair(0,q);
+  q=g.move(q,stack,work,1,base);q=g.move(q,work,stack);q=g.move(q,d,stack);
+  const packed=g.fresh();g.pair(q,packed);
+  q=g.move(packed,stack,work,base,1);q=g.move(q,stack,d);q=g.move(q,work,stack);g.pair(q,1);
+  const initial=[seed,0,digit],pushClock=2*(seed+seed*base+digit)+10;
+  const popClock=2*(2*seed+digit)+8;
+  const push=g.run(0,initial,[packed,1]);
+  need(push&&push.s.pc===packed&&same(push.s.v,[seed*base+digit,0,0])&&push.ord.length===pushClock,"push boundary/clock");
+  const pop=g.run(packed,push.s.v,[1]);
+  need(pop&&same(pop.s.v,initial)&&pop.ord.length===popClock,"pop boundary/clock");
+  need(!g.run(0,initial,[packed,1],pushClock-1)&&!g.run(packed,push.s.v,[1],popClock-1),"rank first boundary");
+  transitions+=pushClock+popClock;frames++;refused+=2;
+ }
+ return {checked,overflow,frames,transitions,refused,scope:"independent inspected emitted-stage model, not compiled C++ or Agda"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages()}));

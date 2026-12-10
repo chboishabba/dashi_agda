@@ -7,6 +7,7 @@ open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
 import DASHI.ComputerScience.HyperfabricIndexedPriorityExact as I
+open import Data.List.Base using (_++_)
 
 data Status : Set where
   live halted trapped : Status
@@ -126,6 +127,93 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
   runMacro (enter {v = v} {w = w} {ordinal = ordinal} {local = local}
     gate fibre chosen rest)
     rewrite originalEvent v w local ordinal fibre chosen = runTail rest
+
+  -- A generated block has private interior controls but its exit may
+  -- be another private stage. Unlike Tail, this path may be concatenated
+  -- before the final boundary is known. Each transition is already an
+  -- original ambient event, not an unverified local endpoint.
+  data Interior : V → Nat → List Nat → V → Set where
+    end : (v : V) → Interior v zero [] v
+    tick : ∀ {v w t n ordinal ordinals} →
+      boundary v ≡ false →
+      P.global rules v ≡ just (ordinal , w) →
+      Interior w n ordinals t →
+      Interior v (suc n) (ordinal ∷ ordinals) t
+
+  joinInterior : ∀ {v w t n m os ps} →
+    Interior v n os w → Interior w m ps t →
+    Interior v (n + m) (os ++ ps) t
+  joinInterior (end v) rest = rest
+  joinInterior (tick inside chosen path) rest =
+    tick inside chosen (joinInterior path rest)
+
+  finishInterior : ∀ {v t n os} → Interior v n os t →
+    boundary t ≡ true → Tail v n os t
+  finishInterior (end v) gate = finish gate
+  finishInterior (tick inside chosen path) gate =
+    advance {local = P.enumerate zero rules} inside refl chosen
+      (finishInterior path gate)
+
+  enterInterior : ∀ {v w t n ordinal os} →
+    boundary v ≡ true → P.global rules v ≡ just (ordinal , w) →
+    Interior w n os t → boundary t ≡ true →
+    LocalMacro v (suc n) (ordinal ∷ os) t
+  enterInterior gate chosen path last =
+    enter {local = P.enumerate zero rules} gate refl chosen
+      (finishInterior path last)
+
+  -- A concrete two-fraction guard/pair becomes a composable stage.
+  -- The caller supplies the two actual ambient choices, including the
+  -- restoring effect, and proves the source/mid ports are private.
+  interiorPair : (v w t : V) (i j : Nat) →
+    boundary v ≡ false → boundary w ≡ false →
+    P.global rules v ≡ just (i , w) →
+    P.global rules w ≡ just (j , t) →
+    Interior v 2 (i ∷ j ∷ []) t
+  interiorPair v w t i j a b first second =
+    tick a first (tick b second (end t))
+
+  -- Instantiate the actual four-rule GeneratedDrain ordinal proofs at
+  -- an arbitrary global offset. The local-to-ambient embedding must
+  -- retain untouched lanes and supply the actual table fibre transport;
+  -- the proof below derives all repetitions and the residue fallback.
+  module Drain (k b c u v offset : Nat) where
+    module D = A.GeneratedDrain k b c u v
+
+    ordinals : Nat → List Nat
+    ordinals zero = suc (suc offset) ∷ suc (suc (suc offset)) ∷ []
+    ordinals (suc n) = offset ∷ suc offset ∷ ordinals n
+
+    module Wired (embed : D.State → V)
+      (selected : (s t : D.State) (i : Nat) →
+        D.eventAt offset s ≡ just (i , t) →
+        P.global rules (embed s) ≡ just (i , embed t))
+      (loopPrivate : (x y z : Nat) → boundary (embed (D.state D.loop x y z)) ≡ false)
+      (takenPrivate : (x y z : Nat) → boundary (embed (D.state D.taken x y z)) ≡ false)
+      (leavingPrivate : (x y z : Nat) → boundary (embed (D.state D.leaving x y z)) ≡ false) where
+
+      -- General starting accumulators preserve all carried lane values.
+      drain : (n r y z : Nat) → r < D.amount →
+        Interior (embed (D.state D.loop (n * D.amount + r) y z))
+          (A.double (suc n)) (ordinals n)
+          (embed (D.state D.done r (n * b + y) (n * c + z)))
+      drain zero r y z small =
+        tick (loopPrivate r y z)
+          (selected _ _ _ (D.fallbackAt offset r y z small))
+          (tick (leavingPrivate r y z)
+            (selected _ _ _ (D.leaveAt offset r y z))
+            (end _))
+      drain (suc n) r y z small
+        rewrite +-assoc D.amount (n * D.amount) r
+          | +-assoc b (n * b) y | +-comm b (n * b)
+          | +-assoc (n * b) b y
+          | +-assoc c (n * c) z | +-comm c (n * c)
+          | +-assoc (n * c) c z =
+        tick (loopPrivate (D.amount + (n * D.amount + r)) y z)
+          (selected _ _ _ (D.takeAt offset (n * D.amount + r) y z))
+          (tick (takenPrivate (n * D.amount + r) (b + y) (c + z))
+            (selected _ _ _ (D.returnAt offset (n * D.amount + r) (b + y) (c + z)))
+            (drain n r (b + y) (c + z) small))
 
   -- The actual source decoder/authority must supply the entire successor
   -- relation, including status, effects, owned frames and generation.
