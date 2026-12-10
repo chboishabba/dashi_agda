@@ -1220,3 +1220,38 @@ Snell/observer delta weld, D6d world integration. No camera-only
 physical state pruning. Reuse Bishop pi enclosure and selected
 CORE FFT under actual phase/normalization and boundary error.
 No CI, SLR, GPU or new Clay proof claim.
+
+
+## Attributed eight-paper cross-pollination — 2026-12-10
+
+RTX roadmap 87931298 records original authors, DOI/version,
+actual donor scope, finite implementation and unpaid physical
+welds. No imported third-party code or independent credit claim.
+Existing source registry entries in CausticFreeformSourceAtlasExact
+3c320831 (Sun/Deng/Zhang, with original Zhou et al.), RTXReSTIRLodExact
+c16b82af (Kern et al., Hong et al.), ShiftDiscreteWaveStep e52ea9e9
+(Steinberg/Pharr), CoarseDynamicsCommutatorExact 9abd70d3
+(Wang/Feng/Li/Zhu, Braun/Bender/Thuerey, Balty/Duponcheel/Chatelain).
+Actual finite theorem bodies (not kernel checked):
+AsphericCausticManipulationExact.PairedDetectorFlux 2f550049,
+joint-to-marginal partition and two equal-marginal distinct-joint
+counterexample; RTXReSTIRLodExact.guidedExpectation 12f07420,
+reuse original finite conditional estimator equality under equal
+corrected complete sums; ShiftDiscreteWaveStep.RegionalMomentAlgebra
+4df85657, classical rational shear determinant/composition and
+signed coherent power; CoarseDynamicsCommutatorExact.TemporalFluxComposition
+6e83e22e, temporal shared flux, reflux, affine map composition/delta
+and partition weight distributivity. No new postulates.
+
+Native weighted and paired caustic observations 640a9b76,
+resident detector ec26d7a5/4de4fb6a/f505a56f, bounded old/new
+support ranges and sparse generation patch; wave d3300f76;
+guided reservoir 38ebce30; time register 960cad1f and conservative
+mass/momentum deposition c9f0976e. Independent Python/SymPy model
+09dc16d3 executed 11803 checks, exact blob verified. Native
+regressions and Agda kernel not executed. Paper algorithms not
+fully formalized: actual OT and Snell residual, extended source
+fit, SMS/photon path and sampling law, weak-local wave
+correspondence, fluid map/pressure/advection and adaptive
+vortex/phase-field producer remain. D0/D1 and native performance
+acceptance unchanged. No Lean, SLR, CI or GPU changes.
