@@ -390,3 +390,19 @@ traceAmplificationDeterminant : ∀ a d l t →
   ≡ (a * d - l * l)
     * (1ℚ + t * (a + d) + t * t * (a * d - l * l))
 traceAmplificationDeterminant = Ring.solve-∀
+
+
+-- TG13–14: complete signed square and vector conditional mean residual,
+-- coordinatewise on the original complementary-colour staple sum.
+-- Actual conditional independence, Haar integration and covariance order
+-- are established in the separate analytical source, not by this ring.
+sharedStapleSignedSquare : ∀ a b x y →
+  (a * x + b * y) * (a * x + b * y)
+    - a * a * x * x - b * b * y * y
+  ≡ (1ℚ + 1ℚ) * a * b * x * y
+sharedStapleSignedSquare = Ring.solve-∀
+
+sharedStapleConditionalMeanSplit : ∀ m x y →
+  (m + x + y) * (m + x + y) - m * m
+  ≡ x * x + y * y + (1ℚ + 1ℚ) * (m * x + m * y + x * y)
+sharedStapleConditionalMeanSplit = Ring.solve-∀
