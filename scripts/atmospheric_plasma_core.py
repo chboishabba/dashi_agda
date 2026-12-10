@@ -44,6 +44,8 @@ class ReactiveColumn:
     def field(self): return (np.sum(self.D*self.D/self.m)+self.B@self.B)/2
     def total(self): return self.field()+self.heat.sum()+self.chem().sum()
     def charge(self): return self.pop[:,1]-self.pop[:,2]-self.pop[:,3]
+    def transport_edges(self): return iter(self.active)
+    def reaction_nodes(self): return iter(self.nodes)
     def step(self,I,t,react=True,drift=True):
         old=self.total(); self.solver.mass=self.m.copy(); E=self.D/self.m
         en,bn,r=self.solver.midpoint(E,self.B,I,np.zeros(self.ne)); Dn=self.m*en
@@ -52,7 +54,7 @@ class ReactiveColumn:
         self.D,self.B=Dn,bn;self.external+=self.G.T@I
         source_work=-r['mid']@I
         drift_heat=0.; transfers=[]; reactions=[]; revision=0.; chemical=0.
-        for i in self.active:
+        for i in self.transport_edges():
             a,b=self.ends[i]
             for sp,z,mu in ((1,1,.04),(2,-1,.35),(3,-1,.02)):
                 d=self.D[i]; s=1 if z*d>=0 else -1; donor,recv=(a,b) if s==1 else (b,a)
@@ -76,7 +78,7 @@ class ReactiveColumn:
         # Local conservative reactions: ionization, attachment, electron recombination,
         # ion-ion recombination. Rates are synthetic, not atmospheric coefficients.
         stoich=np.array([[-1,1,1,0],[-1,0,-1,1],[1,-1,-1,0],[2,-1,0,-1]],float)
-        for v in self.nodes:
+        for v in self.reaction_nodes():
             edges=self.incident[v]; field=float(np.mean(abs(self.D[edges]/self.m[edges])))
             for k,delta in enumerate(stoich):
                 n,p,e,a=self.pop[v]; rates=[.03*n*e*field**2/(1+field**2),.08*n*e,.12*p*e,.06*p*a]
