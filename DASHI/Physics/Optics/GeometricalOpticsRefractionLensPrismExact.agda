@@ -267,3 +267,51 @@ module SmoothProjectionResidual where
     (D +q h′) *q s′ -q (D +q h) *q s
     ≡ (h′ -q h) *q s +q (D +q h′) *q (s′ -q s)
   projectionDifference D h h′ s s′ = solve-∀
+
+
+-- Classical ideal thin-lens construction; see Pharr, Jakob and
+-- Humphreys, Physically Based Rendering, 4th ed., 5.2.3.
+-- Cross-multiplied straight-line interpolation in one transverse
+-- coordinate. F is the positive focus distance, Z the receiver
+-- distance, u the pinhole slope and a the pupil displacement.
+-- The rational identity does not assert a continuous pupil law,
+-- visibility, radiometry, or a physical thick-lens approximation.
+module CameraFootprintAlgebra where
+  open import Data.Rational.Base using (ℚ) renaming
+    (_+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  thinLensNumerator : ∀ (o a F Z u : ℚ) →
+    F *q (o +q a) +q Z *q ((o +q F *q u) -q (o +q a))
+    ≡ F *q (o +q Z *q u) +q a *q (F -q Z)
+  thinLensNumerator o a F Z u = solve-∀
+
+  focusCollapse : ∀ (o a F u : ℚ) →
+    F *q (o +q a) +q F *q ((o +q F *q u) -q (o +q a))
+    ≡ F *q (o +q F *q u)
+  focusCollapse o a F u = solve-∀
+
+  -- Group identical footprint demands without altering their weight.
+  sharedFootprint : ∀ (w v x : ℚ) →
+    w *q x +q v *q x ≡ (w +q v) *q x
+  sharedFootprint w v x = solve-∀
+
+  -- Exact principal-point transport keeps the entire footprint
+  -- affine coordinate, not just its centre.
+  principalShift : ∀ (o p x c d t : ℚ) →
+    o +q p *q ((x +q d) -q (c +q d)) +q t
+    ≡ o +q p *q (x -q c) +q t
+  principalShift o p x c d t = solve-∀
+
+  -- Achromatic positive energy factor can be moved through the
+  -- spectral/pupil sum before the nonlinear display transform.
+  spectralFactor : ∀ (x y w v a : ℚ) →
+    a *q (w *q x +q v *q y) ≡ w *q (a *q x) +q v *q (a *q y)
+  spectralFactor x y w v a = solve-∀
+
+  -- Optical delta in a retained pupil average: keep both contributions
+  -- and their original weights; colour quantization is not linear.
+  pupilRevision : ∀ (x y x′ y′ w v : ℚ) →
+    (w *q x +q v *q y) +q (w *q (x′ -q x) +q v *q (y′ -q y))
+    ≡ w *q x′ +q v *q y′
+  pupilRevision x y x′ y′ w v = solve-∀
