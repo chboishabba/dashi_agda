@@ -105,7 +105,6 @@ def fixture(owner):
         results[case]=dict(metric_errors=errors,outer_metric=outer)
     return results
 
-
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path);p.add_argument('--output',type=Path);p.add_argument('--selftest',action='store_true');p.add_argument('--mode',type=int,default=0);p.add_argument('--dt',type=float,default=.001);a=p.parse_args()
     if a.selftest:
