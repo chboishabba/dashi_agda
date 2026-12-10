@@ -161,7 +161,6 @@ def advance_directional(base,K,L,G,C,x,N,P,U,mass,charge,formation,
     dAv=z["dA"][n:,n:]
     Hv=-(Av+Av.T)/2
     dHv=-(dAv+dAv.T)/2
-    heat=dt*np.asarray(vm@Hv.multiply(0) if False else np.zeros(nv))
     # The same local velocity/drag quadratic form, partitioned by cell.
     heat=np.empty(nv);dheat=np.empty(nv)
     for i in range(nv):
