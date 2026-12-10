@@ -325,3 +325,12 @@ rawLinkDecimationTwoFibreCovariance :
   ≡ (p + q) * (p * (h - a * c) + q * (i - b * d))
     + p * q * (a - b) * (c - d)
 rawLinkDecimationTwoFibreCovariance = Ring.solve-∀
+
+-- RLD annealed comparison: the radial C2 extension has a cubic
+-- contact residual at its cutoff radius. Pure rational identity;
+-- derivative, probability and continuum estimates are not encoded here.
+annealedRadialContactResidual : ∀ r R →
+  (r * r - R * R) * (r * r - R * R)
+    - (R + R) * (R + R) * (r - R) * (r - R)
+  ≡ (r - R) * (r - R) * (r - R) * (r + R + R + R)
+annealedRadialContactResidual = Ring.solve-∀
