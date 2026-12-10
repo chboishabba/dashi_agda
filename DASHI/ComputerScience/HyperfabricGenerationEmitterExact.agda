@@ -1,0 +1,680 @@
+module DASHI.ComputerScience.HyperfabricGenerationEmitterExact where
+
+-- Full source-inspected wide call/halt/ret table, dense, one register,
+-- no memory, epochs on. Original ordinals include all surrounding rows.
+-- Exact C++ parity must be run before claiming native extraction.
+open import DASHI.Core.Prelude
+open import Data.List.Base using (_++_)
+open import Data.Vec.Base using (Vec) renaming ([] to v[]; _∷_ to _v∷_)
+import Data.Fin.Base as F
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
+import DASHI.ComputerScience.HyperfabricVariableClockSimulationExact as V
+
+module Fixture (reg wrap effect stack arg nextGen : Nat) where
+  module N = V.NumericTable 14
+  rules : List N.Rule
+  rules =
+    N.row 3 6 ([]) ([]) ∷
+    N.row 6 5 ([]) ([]) ∷
+    N.row 5 7 ([]) ([]) ∷
+    N.row 7 2 ([]) ([]) ∷
+    N.row 4 9 ([]) ([]) ∷
+    N.row 9 8 ([]) ([]) ∷
+    N.row 8 10 ([]) ([]) ∷
+    N.row 10 1 ([]) ([]) ∷
+    N.row 11 13 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 256) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ∷
+    N.row 13 11 ([]) ([]) ∷
+    N.row 11 14 ([]) ([]) ∷
+    N.row 14 12 ([]) ([]) ∷
+    N.row 12 16 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 16 12 ([]) ([]) ∷
+    N.row 12 17 ([]) ([]) ∷
+    N.row 17 15 ([]) ([]) ∷
+    N.row 15 19 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) ∷
+    N.row 19 15 ([]) ([]) ∷
+    N.row 15 20 ([]) ([]) ∷
+    N.row 20 18 ([]) ([]) ∷
+    N.row 18 22 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))) , 1) ∷ []) ([]) ∷
+    N.row 22 21 ([]) ([]) ∷
+    N.row 18 24 ([]) ([]) ∷
+    N.row 24 23 ([]) ([]) ∷
+    N.row 23 26 ((F.zero , 1) ∷ []) ([]) ∷
+    N.row 26 23 ([]) ([]) ∷
+    N.row 23 27 ([]) ([]) ∷
+    N.row 27 25 ([]) ([]) ∷
+    N.row 25 29 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 29 25 ([]) ([]) ∷
+    N.row 25 30 ([]) ([]) ∷
+    N.row 30 28 ([]) ([]) ∷
+    N.row 28 31 ([]) ([]) ∷
+    N.row 31 4 ([]) ([]) ∷
+    N.row 0 33 ([]) ([]) ∷
+    N.row 33 32 ([]) ([]) ∷
+    N.row 32 35 ((F.zero , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ∷
+    N.row 35 32 ([]) ([]) ∷
+    N.row 32 36 ([]) ([]) ∷
+    N.row 36 34 ([]) ([]) ∷
+    N.row 34 38 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 38 34 ([]) ([]) ∷
+    N.row 34 39 ([]) ([]) ∷
+    N.row 39 37 ([]) ([]) ∷
+    N.row 37 41 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 3) ∷ []) ∷
+    N.row 41 37 ([]) ([]) ∷
+    N.row 37 42 ([]) ([]) ∷
+    N.row 42 40 ([]) ([]) ∷
+    N.row 40 44 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) ∷
+    N.row 44 40 ([]) ([]) ∷
+    N.row 40 45 ([]) ([]) ∷
+    N.row 45 43 ([]) ([]) ∷
+    N.row 43 49 ([]) ([]) ∷
+    N.row 49 46 ([]) ([]) ∷
+    N.row 46 50 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ([]) ∷
+    N.row 50 47 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ∷
+    N.row 46 51 ([]) ([]) ∷
+    N.row 51 48 ([]) ([]) ∷
+    N.row 47 53 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 2) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ∷
+    N.row 53 47 ([]) ([]) ∷
+    N.row 47 54 ([]) ([]) ∷
+    N.row 54 52 ([]) ([]) ∷
+    N.row 52 56 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 1) ∷ []) ∷
+    N.row 56 52 ([]) ([]) ∷
+    N.row 52 57 ([]) ([]) ∷
+    N.row 57 55 ([]) ([]) ∷
+    N.row 55 59 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ∷
+    N.row 59 55 ([]) ([]) ∷
+    N.row 55 60 ([]) ([]) ∷
+    N.row 60 58 ([]) ([]) ∷
+    N.row 58 62 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 3) ∷ []) ∷
+    N.row 62 58 ([]) ([]) ∷
+    N.row 58 63 ([]) ([]) ∷
+    N.row 63 61 ([]) ([]) ∷
+    N.row 61 65 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) ∷
+    N.row 65 61 ([]) ([]) ∷
+    N.row 61 66 ([]) ([]) ∷
+    N.row 66 64 ([]) ([]) ∷
+    N.row 64 68 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) ∷
+    N.row 68 67 ([]) ([]) ∷
+    N.row 67 70 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) ∷
+    N.row 70 67 ([]) ([]) ∷
+    N.row 67 71 ([]) ([]) ∷
+    N.row 71 69 ([]) ([]) ∷
+    N.row 69 72 ([]) ([]) ∷
+    N.row 72 46 ([]) ([]) ∷
+    N.row 48 74 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ ((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ∷
+    N.row 74 48 ([]) ([]) ∷
+    N.row 48 75 ([]) ([]) ∷
+    N.row 75 73 ([]) ([]) ∷
+    N.row 73 77 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))) , 1) ∷ []) ∷
+    N.row 77 73 ([]) ([]) ∷
+    N.row 73 78 ([]) ([]) ∷
+    N.row 78 76 ([]) ([]) ∷
+    N.row 76 80 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))) , 1) ∷ []) ∷
+    N.row 80 79 ([]) ([]) ∷
+    N.row 79 82 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 256) ∷ []) ∷
+    N.row 82 79 ([]) ([]) ∷
+    N.row 79 83 ([]) ([]) ∷
+    N.row 83 81 ([]) ([]) ∷
+    N.row 81 85 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) ∷
+    N.row 85 81 ([]) ([]) ∷
+    N.row 81 86 ([]) ([]) ∷
+    N.row 86 84 ([]) ([]) ∷
+    N.row 84 88 ((F.zero , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 1) ∷ []) ∷
+    N.row 88 84 ([]) ([]) ∷
+    N.row 84 89 ([]) ([]) ∷
+    N.row 89 87 ([]) ([]) ∷
+    N.row 87 91 ([]) ([]) ∷
+    N.row 91 90 ([]) ([]) ∷
+    N.row 90 93 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ((F.zero , 1) ∷ []) ∷
+    N.row 93 90 ([]) ([]) ∷
+    N.row 90 94 ([]) ([]) ∷
+    N.row 94 92 ([]) ([]) ∷
+    N.row 92 95 ([]) ([]) ∷
+    N.row 95 3 ([]) ([]) ∷
+    N.row 1 97 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 3) ∷ []) ([]) ∷
+    N.row 97 96 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 3) ∷ []) ∷
+    N.row 2 100 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 3) ∷ []) ([]) ∷
+    N.row 100 98 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))) , 3) ∷ []) ∷
+    N.row 2 101 ([]) ([]) ∷
+    N.row 101 99 ([]) ([]) ∷
+    N.row 98 103 ((F.zero , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))) , 1) ∷ []) ∷
+    N.row 103 98 ([]) ([]) ∷
+    N.row 98 104 ([]) ([]) ∷
+    N.row 104 102 ([]) ([]) ∷
+    N.row 102 106 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ([]) ∷
+    N.row 106 102 ([]) ([]) ∷
+    N.row 102 107 ([]) ([]) ∷
+    N.row 107 105 ([]) ([]) ∷
+    N.row 105 112 ([]) ([]) ∷
+    N.row 112 108 ([]) ([]) ∷
+    N.row 108 114 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 3) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) ∷
+    N.row 114 108 ([]) ([]) ∷
+    N.row 108 115 ([]) ([]) ∷
+    N.row 115 113 ([]) ([]) ∷
+    N.row 113 117 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 1) ∷ []) ∷
+    N.row 117 113 ([]) ([]) ∷
+    N.row 113 118 ([]) ([]) ∷
+    N.row 118 116 ([]) ([]) ∷
+    N.row 116 120 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))))) , 1) ∷ []) ∷
+    N.row 120 116 ([]) ([]) ∷
+    N.row 116 121 ([]) ([]) ∷
+    N.row 121 119 ([]) ([]) ∷
+    N.row 119 122 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 2) ∷ []) ([]) ∷
+    N.row 122 110 ([]) ([]) ∷
+    N.row 119 123 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))))))))) , 1) ∷ []) ([]) ∷
+    N.row 123 111 ([]) ([]) ∷
+    N.row 119 124 ([]) ([]) ∷
+    N.row 124 109 ([]) ([]) ∷
+    N.row 110 126 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 2) ∷ []) ∷
+    N.row 126 110 ([]) ([]) ∷
+    N.row 110 127 ([]) ([]) ∷
+    N.row 127 125 ([]) ([]) ∷
+    N.row 125 129 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ∷
+    N.row 129 125 ([]) ([]) ∷
+    N.row 125 130 ([]) ([]) ∷
+    N.row 130 128 ([]) ([]) ∷
+    N.row 128 131 ([]) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ∷
+    N.row 131 108 ([]) ([]) ∷
+    N.row 111 133 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 2) ∷ []) ∷
+    N.row 133 111 ([]) ([]) ∷
+    N.row 111 134 ([]) ([]) ∷
+    N.row 134 132 ([]) ([]) ∷
+    N.row 132 136 (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero))))))) , 1) ∷ []) (((F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.suc F.zero)))))))))) , 1) ∷ []) ∷
+    N.row 136 132 ([]) ([]) ∷
+    N.row 132 137 ([]) ([]) ∷
+    N.row 137 135 ([]) ([]) ∷
+    N.row 135 138 ([]) ([]) ∷
+    N.row 138 108 ([]) ([]) ∷
+    N.row 109 140 ((F.zero , 1) ∷ []) ([]) ∷
+    N.row 140 109 ([]) ([]) ∷
+    N.row 109 141 ([]) ([]) ∷
+    N.row 141 139 ([]) ([]) ∷
+    N.row 139 142 ([]) ([]) ∷
+    N.row 142 11 ([]) ([]) ∷
+    []
+
+  boundary : N.State → Bool
+  boundary (0 , xs) = true
+  boundary (1 , xs) = true
+  boundary (2 , xs) = true
+  boundary (96 , xs) = true
+  boundary (99 , xs) = true
+  boundary _ = false
+
+  module G = A.GenerationWord
+  module Ambient = V.GenerationAmbient N.State N.Rule N.apply N.sameControl N.miss rules boundary
+  module E = Ambient.E
+  open Ambient using (Path; joinPath; emptyPath)
+
+  st : Nat → Nat → Nat → Nat → Nat → N.State
+  st pc c r d w = pc , (reg v∷ wrap v∷ effect v∷ zero v∷ zero v∷ zero v∷
+    stack v∷ w v∷ arg v∷ zero v∷ c v∷ nextGen v∷ r v∷ d v∷ v[])
+
+  ords : Nat → Nat → List Nat
+  ords i zero = suc (suc i) ∷ suc (suc (suc i)) ∷ []
+  ords i (suc n) = i ∷ suc i ∷ ords i n
+
+  swapAccum : (a b c : Nat) → (a + b) + c ≡ b + (a + c)
+  swapAccum a b c = trans (cong (_+ c) (+-comm a b)) (+-assoc b a c)
+
+  pushDelimiterOutTake : (x c d w : Nat) →
+    N.P.global rules (st 37 c (1 + x) d w) ≡ just (44 , (st 41 c x d (3 + w)))
+  pushDelimiterOutTake x c d w rewrite N.K.consumePlus 1 x = refl
+
+  pushDelimiterOutFallback : (rem c d w : Nat) → rem < 1 →
+    N.P.global rules (st 37 c rem d w) ≡ just (46 , (st 42 c rem d w))
+  pushDelimiterOutFallback rem c d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushDelimiterOutRaw : (m rem c d w : Nat) → rem < 1 →
+    E.Interior (st 37 c (m * 1 + rem) d w) (A.double (suc m)) (ords 44 m) (st 40 c rem d (m * 3 + w))
+  pushDelimiterOutRaw zero rem c d w small =
+    E.tick refl (pushDelimiterOutFallback rem c d w small) (E.tick refl refl (E.end _))
+  pushDelimiterOutRaw (suc m) rem c d w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 3 (m * 3) w =
+    E.tick refl (pushDelimiterOutTake (m * 1 + rem) c d w)
+      (E.tick refl refl (pushDelimiterOutRaw m rem c d (3 + w) small))
+
+  pushDelimiterOut : (m c d w : Nat) → Path (st 37 c m d w) (st 40 c zero d (m * 3 + w))
+  pushDelimiterOut m c d w = A.double (suc m) , (ords 44 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 44 m) (st 40 c zero d (m * 3 + w)))
+        (cong (λ x → (st 37 c x d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushDelimiterOutRaw m zero c d w (s≤s z≤n))))
+
+  pushDelimiterBackTake : (x c r d : Nat) →
+    N.P.global rules (st 40 c r d (1 + x)) ≡ just (48 , (st 44 c (1 + r) d x))
+  pushDelimiterBackTake x c r d rewrite N.K.consumePlus 1 x = refl
+
+  pushDelimiterBackFallback : (rem c r d : Nat) → rem < 1 →
+    N.P.global rules (st 40 c r d rem) ≡ just (50 , (st 45 c r d rem))
+  pushDelimiterBackFallback rem c r d small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushDelimiterBackRaw : (m rem c r d : Nat) → rem < 1 →
+    E.Interior (st 40 c r d (m * 1 + rem)) (A.double (suc m)) (ords 48 m) (st 43 c (m * 1 + r) d rem)
+  pushDelimiterBackRaw zero rem c r d small =
+    E.tick refl (pushDelimiterBackFallback rem c r d small) (E.tick refl refl (E.end _))
+  pushDelimiterBackRaw (suc m) rem c r d small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) r =
+    E.tick refl (pushDelimiterBackTake (m * 1 + rem) c r d)
+      (E.tick refl refl (pushDelimiterBackRaw m rem c (1 + r) d small))
+
+  pushDelimiterBack : (m c r d : Nat) → Path (st 40 c r d m) (st 43 c (m + r) d zero)
+  pushDelimiterBack m c r d = A.double (suc m) , (ords 48 m ,
+    (subst (λ t → E.Interior (st 40 c r d m) (A.double (suc m)) (ords 48 m) t)
+        (cong (λ x → (st 43 c (x + r) d zero)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 48 m) (st 43 c (m * 1 + r) d zero))
+        (cong (λ x → (st 40 c r d x)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushDelimiterBackRaw m zero c r d (s≤s z≤n)))))
+
+  pushDigitQuotTake : (x r d w : Nat) →
+    N.P.global rules (st 47 (2 + x) r d w) ≡ just (58 , (st 53 x r d (1 + w)))
+  pushDigitQuotTake x r d w rewrite N.K.consumePlus 2 x = refl
+
+  pushDigitQuotFallback : (rem r d w : Nat) → rem < 2 →
+    N.P.global rules (st 47 rem r d w) ≡ just (60 , (st 54 rem r d w))
+  pushDigitQuotFallback rem r d w small rewrite N.K.consumeBelow 2 rem small = refl
+
+  pushDigitQuotRaw : (m rem r d w : Nat) → rem < 2 →
+    E.Interior (st 47 (m * 2 + rem) r d w) (A.double (suc m)) (ords 58 m) (st 52 rem r d (m * 1 + w))
+  pushDigitQuotRaw zero rem r d w small =
+    E.tick refl (pushDigitQuotFallback rem r d w small) (E.tick refl refl (E.end _))
+  pushDigitQuotRaw (suc m) rem r d w small
+    rewrite +-assoc 2 (m * 2) rem | swapAccum 1 (m * 1) w =
+    E.tick refl (pushDigitQuotTake (m * 2 + rem) r d w)
+      (E.tick refl refl (pushDigitQuotRaw m rem r d (1 + w) small))
+
+  pushDigitRemTake : (x r d w : Nat) →
+    N.P.global rules (st 52 (1 + x) r d w) ≡ just (62 , (st 56 x r (1 + d) w))
+  pushDigitRemTake x r d w rewrite N.K.consumePlus 1 x = refl
+
+  pushDigitRemFallback : (rem r d w : Nat) → rem < 1 →
+    N.P.global rules (st 52 rem r d w) ≡ just (64 , (st 57 rem r d w))
+  pushDigitRemFallback rem r d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushDigitRemRaw : (m rem r d w : Nat) → rem < 1 →
+    E.Interior (st 52 (m * 1 + rem) r d w) (A.double (suc m)) (ords 62 m) (st 55 rem r (m * 1 + d) w)
+  pushDigitRemRaw zero rem r d w small =
+    E.tick refl (pushDigitRemFallback rem r d w small) (E.tick refl refl (E.end _))
+  pushDigitRemRaw (suc m) rem r d w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) d =
+    E.tick refl (pushDigitRemTake (m * 1 + rem) r d w)
+      (E.tick refl refl (pushDigitRemRaw m rem r (1 + d) w small))
+
+  pushDigitRem : (m r d w : Nat) → Path (st 52 m r d w) (st 55 zero r (m + d) w)
+  pushDigitRem m r d w = A.double (suc m) , (ords 62 m ,
+    (subst (λ t → E.Interior (st 52 m r d w) (A.double (suc m)) (ords 62 m) t)
+        (cong (λ x → (st 55 zero r (x + d) w)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 62 m) (st 55 zero r (m * 1 + d) w))
+        (cong (λ x → (st 52 x r d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushDigitRemRaw m zero r d w (s≤s z≤n)))))
+
+  pushDigitBackTake : (x c r d : Nat) →
+    N.P.global rules (st 55 c r d (1 + x)) ≡ just (66 , (st 59 (1 + c) r d x))
+  pushDigitBackTake x c r d rewrite N.K.consumePlus 1 x = refl
+
+  pushDigitBackFallback : (rem c r d : Nat) → rem < 1 →
+    N.P.global rules (st 55 c r d rem) ≡ just (68 , (st 60 c r d rem))
+  pushDigitBackFallback rem c r d small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushDigitBackRaw : (m rem c r d : Nat) → rem < 1 →
+    E.Interior (st 55 c r d (m * 1 + rem)) (A.double (suc m)) (ords 66 m) (st 58 (m * 1 + c) r d rem)
+  pushDigitBackRaw zero rem c r d small =
+    E.tick refl (pushDigitBackFallback rem c r d small) (E.tick refl refl (E.end _))
+  pushDigitBackRaw (suc m) rem c r d small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) c =
+    E.tick refl (pushDigitBackTake (m * 1 + rem) c r d)
+      (E.tick refl refl (pushDigitBackRaw m rem (1 + c) r d small))
+
+  pushDigitBack : (m c r d : Nat) → Path (st 55 c r d m) (st 58 (m + c) r d zero)
+  pushDigitBack m c r d = A.double (suc m) , (ords 66 m ,
+    (subst (λ t → E.Interior (st 55 c r d m) (A.double (suc m)) (ords 66 m) t)
+        (cong (λ x → (st 58 (x + c) r d zero)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 66 m) (st 58 (m * 1 + c) r d zero))
+        (cong (λ x → (st 55 c r d x)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushDigitBackRaw m zero c r d (s≤s z≤n)))))
+
+  pushScaleOutTake : (x c d w : Nat) →
+    N.P.global rules (st 58 c (1 + x) d w) ≡ just (70 , (st 62 c x d (3 + w)))
+  pushScaleOutTake x c d w rewrite N.K.consumePlus 1 x = refl
+
+  pushScaleOutFallback : (rem c d w : Nat) → rem < 1 →
+    N.P.global rules (st 58 c rem d w) ≡ just (72 , (st 63 c rem d w))
+  pushScaleOutFallback rem c d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushScaleOutRaw : (m rem c d w : Nat) → rem < 1 →
+    E.Interior (st 58 c (m * 1 + rem) d w) (A.double (suc m)) (ords 70 m) (st 61 c rem d (m * 3 + w))
+  pushScaleOutRaw zero rem c d w small =
+    E.tick refl (pushScaleOutFallback rem c d w small) (E.tick refl refl (E.end _))
+  pushScaleOutRaw (suc m) rem c d w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 3 (m * 3) w =
+    E.tick refl (pushScaleOutTake (m * 1 + rem) c d w)
+      (E.tick refl refl (pushScaleOutRaw m rem c d (3 + w) small))
+
+  pushScaleOut : (m c d w : Nat) → Path (st 58 c m d w) (st 61 c zero d (m * 3 + w))
+  pushScaleOut m c d w = A.double (suc m) , (ords 70 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 70 m) (st 61 c zero d (m * 3 + w)))
+        (cong (λ x → (st 58 c x d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushScaleOutRaw m zero c d w (s≤s z≤n))))
+
+  pushScaleBackTake : (x c r d : Nat) →
+    N.P.global rules (st 61 c r d (1 + x)) ≡ just (74 , (st 65 c (1 + r) d x))
+  pushScaleBackTake x c r d rewrite N.K.consumePlus 1 x = refl
+
+  pushScaleBackFallback : (rem c r d : Nat) → rem < 1 →
+    N.P.global rules (st 61 c r d rem) ≡ just (76 , (st 66 c r d rem))
+  pushScaleBackFallback rem c r d small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushScaleBackRaw : (m rem c r d : Nat) → rem < 1 →
+    E.Interior (st 61 c r d (m * 1 + rem)) (A.double (suc m)) (ords 74 m) (st 64 c (m * 1 + r) d rem)
+  pushScaleBackRaw zero rem c r d small =
+    E.tick refl (pushScaleBackFallback rem c r d small) (E.tick refl refl (E.end _))
+  pushScaleBackRaw (suc m) rem c r d small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) r =
+    E.tick refl (pushScaleBackTake (m * 1 + rem) c r d)
+      (E.tick refl refl (pushScaleBackRaw m rem c (1 + r) d small))
+
+  pushScaleBack : (m c r d : Nat) → Path (st 61 c r d m) (st 64 c (m + r) d zero)
+  pushScaleBack m c r d = A.double (suc m) , (ords 74 m ,
+    (subst (λ t → E.Interior (st 61 c r d m) (A.double (suc m)) (ords 74 m) t)
+        (cong (λ x → (st 64 c (x + r) d zero)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 74 m) (st 64 c (m * 1 + r) d zero))
+        (cong (λ x → (st 61 c r d x)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushScaleBackRaw m zero c r d (s≤s z≤n)))))
+
+  pushMoveTake : (x c r w : Nat) →
+    N.P.global rules (st 67 c r (1 + x) w) ≡ just (80 , (st 70 c (1 + r) x w))
+  pushMoveTake x c r w rewrite N.K.consumePlus 1 x = refl
+
+  pushMoveFallback : (rem c r w : Nat) → rem < 1 →
+    N.P.global rules (st 67 c r rem w) ≡ just (82 , (st 71 c r rem w))
+  pushMoveFallback rem c r w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  pushMoveRaw : (m rem c r w : Nat) → rem < 1 →
+    E.Interior (st 67 c r (m * 1 + rem) w) (A.double (suc m)) (ords 80 m) (st 69 c (m * 1 + r) rem w)
+  pushMoveRaw zero rem c r w small =
+    E.tick refl (pushMoveFallback rem c r w small) (E.tick refl refl (E.end _))
+  pushMoveRaw (suc m) rem c r w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) r =
+    E.tick refl (pushMoveTake (m * 1 + rem) c r w)
+      (E.tick refl refl (pushMoveRaw m rem c (1 + r) w small))
+
+  pushMove : (m c r w : Nat) → Path (st 67 c r m w) (st 69 c (m + r) zero w)
+  pushMove m c r w = A.double (suc m) , (ords 80 m ,
+    (subst (λ t → E.Interior (st 67 c r m w) (A.double (suc m)) (ords 80 m) t)
+        (cong (λ x → (st 69 c (x + r) zero w)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 80 m) (st 69 c (m * 1 + r) zero w))
+        (cong (λ x → (st 67 c r x w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (pushMoveRaw m zero c r w (s≤s z≤n)))))
+
+  clearCurrentTake : (x r d w : Nat) →
+    N.P.global rules (st 102 (1 + x) r d w) ≡ just (126 , (st 106 x r d w))
+  clearCurrentTake x r d w rewrite N.K.consumePlus 1 x = refl
+
+  clearCurrentFallback : (rem r d w : Nat) → rem < 1 →
+    N.P.global rules (st 102 rem r d w) ≡ just (128 , (st 107 rem r d w))
+  clearCurrentFallback rem r d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  clearCurrentRaw : (m rem r d w : Nat) → rem < 1 →
+    E.Interior (st 102 (m * 1 + rem) r d w) (A.double (suc m)) (ords 126 m) (st 105 rem r d w)
+  clearCurrentRaw zero rem r d w small =
+    E.tick refl (clearCurrentFallback rem r d w small) (E.tick refl refl (E.end _))
+  clearCurrentRaw (suc m) rem r d w small
+    rewrite +-assoc 1 (m * 1) rem =
+    E.tick refl (clearCurrentTake (m * 1 + rem) r d w)
+      (E.tick refl refl (clearCurrentRaw m rem r d w small))
+
+  clearCurrent : (m r d w : Nat) → Path (st 102 m r d w) (st 105 zero r d w)
+  clearCurrent m r d w = A.double (suc m) , (ords 126 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 126 m) (st 105 zero r d w))
+        (cong (λ x → (st 102 x r d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (clearCurrentRaw m zero r d w (s≤s z≤n))))
+
+  popQuotTake : (x c d w : Nat) →
+    N.P.global rules (st 108 c (3 + x) d w) ≡ just (132 , (st 114 c x d (1 + w)))
+  popQuotTake x c d w rewrite N.K.consumePlus 3 x = refl
+
+  popQuotFallback : (rem c d w : Nat) → rem < 3 →
+    N.P.global rules (st 108 c rem d w) ≡ just (134 , (st 115 c rem d w))
+  popQuotFallback rem c d w small rewrite N.K.consumeBelow 3 rem small = refl
+
+  popQuotRaw : (m rem c d w : Nat) → rem < 3 →
+    E.Interior (st 108 c (m * 3 + rem) d w) (A.double (suc m)) (ords 132 m) (st 113 c rem d (m * 1 + w))
+  popQuotRaw zero rem c d w small =
+    E.tick refl (popQuotFallback rem c d w small) (E.tick refl refl (E.end _))
+  popQuotRaw (suc m) rem c d w small
+    rewrite +-assoc 3 (m * 3) rem | swapAccum 1 (m * 1) w =
+    E.tick refl (popQuotTake (m * 3 + rem) c d w)
+      (E.tick refl refl (popQuotRaw m rem c d (1 + w) small))
+
+  popRemTake : (x c d w : Nat) →
+    N.P.global rules (st 113 c (1 + x) d w) ≡ just (136 , (st 117 c x (1 + d) w))
+  popRemTake x c d w rewrite N.K.consumePlus 1 x = refl
+
+  popRemFallback : (rem c d w : Nat) → rem < 1 →
+    N.P.global rules (st 113 c rem d w) ≡ just (138 , (st 118 c rem d w))
+  popRemFallback rem c d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  popRemRaw : (m rem c d w : Nat) → rem < 1 →
+    E.Interior (st 113 c (m * 1 + rem) d w) (A.double (suc m)) (ords 136 m) (st 116 c rem (m * 1 + d) w)
+  popRemRaw zero rem c d w small =
+    E.tick refl (popRemFallback rem c d w small) (E.tick refl refl (E.end _))
+  popRemRaw (suc m) rem c d w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) d =
+    E.tick refl (popRemTake (m * 1 + rem) c d w)
+      (E.tick refl refl (popRemRaw m rem c (1 + d) w small))
+
+  popRem : (m c d w : Nat) → Path (st 113 c m d w) (st 116 c zero (m + d) w)
+  popRem m c d w = A.double (suc m) , (ords 136 m ,
+    (subst (λ t → E.Interior (st 113 c m d w) (A.double (suc m)) (ords 136 m) t)
+        (cong (λ x → (st 116 c zero (x + d) w)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 136 m) (st 116 c zero (m * 1 + d) w))
+        (cong (λ x → (st 113 c x d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (popRemRaw m zero c d w (s≤s z≤n)))))
+
+  popBackTake : (x c r d : Nat) →
+    N.P.global rules (st 116 c r d (1 + x)) ≡ just (140 , (st 120 c (1 + r) d x))
+  popBackTake x c r d rewrite N.K.consumePlus 1 x = refl
+
+  popBackFallback : (rem c r d : Nat) → rem < 1 →
+    N.P.global rules (st 116 c r d rem) ≡ just (142 , (st 121 c r d rem))
+  popBackFallback rem c r d small rewrite N.K.consumeBelow 1 rem small = refl
+
+  popBackRaw : (m rem c r d : Nat) → rem < 1 →
+    E.Interior (st 116 c r d (m * 1 + rem)) (A.double (suc m)) (ords 140 m) (st 119 c (m * 1 + r) d rem)
+  popBackRaw zero rem c r d small =
+    E.tick refl (popBackFallback rem c r d small) (E.tick refl refl (E.end _))
+  popBackRaw (suc m) rem c r d small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) r =
+    E.tick refl (popBackTake (m * 1 + rem) c r d)
+      (E.tick refl refl (popBackRaw m rem c (1 + r) d small))
+
+  popBack : (m c r d : Nat) → Path (st 116 c r d m) (st 119 c (m + r) d zero)
+  popBack m c r d = A.double (suc m) , (ords 140 m ,
+    (subst (λ t → E.Interior (st 116 c r d m) (A.double (suc m)) (ords 140 m) t)
+        (cong (λ x → (st 119 c (x + r) d zero)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 140 m) (st 119 c (m * 1 + r) d zero))
+        (cong (λ x → (st 116 c r d x)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (popBackRaw m zero c r d (s≤s z≤n)))))
+
+  oneScaleOutTake : (x r d w : Nat) →
+    N.P.global rules (st 110 (1 + x) r d w) ≡ just (150 , (st 126 x r d (2 + w)))
+  oneScaleOutTake x r d w rewrite N.K.consumePlus 1 x = refl
+
+  oneScaleOutFallback : (rem r d w : Nat) → rem < 1 →
+    N.P.global rules (st 110 rem r d w) ≡ just (152 , (st 127 rem r d w))
+  oneScaleOutFallback rem r d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  oneScaleOutRaw : (m rem r d w : Nat) → rem < 1 →
+    E.Interior (st 110 (m * 1 + rem) r d w) (A.double (suc m)) (ords 150 m) (st 125 rem r d (m * 2 + w))
+  oneScaleOutRaw zero rem r d w small =
+    E.tick refl (oneScaleOutFallback rem r d w small) (E.tick refl refl (E.end _))
+  oneScaleOutRaw (suc m) rem r d w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 2 (m * 2) w =
+    E.tick refl (oneScaleOutTake (m * 1 + rem) r d w)
+      (E.tick refl refl (oneScaleOutRaw m rem r d (2 + w) small))
+
+  oneScaleOut : (m r d w : Nat) → Path (st 110 m r d w) (st 125 zero r d (m * 2 + w))
+  oneScaleOut m r d w = A.double (suc m) , (ords 150 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 150 m) (st 125 zero r d (m * 2 + w)))
+        (cong (λ x → (st 110 x r d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (oneScaleOutRaw m zero r d w (s≤s z≤n))))
+
+  oneScaleBackTake : (x c r d : Nat) →
+    N.P.global rules (st 125 c r d (1 + x)) ≡ just (154 , (st 129 (1 + c) r d x))
+  oneScaleBackTake x c r d rewrite N.K.consumePlus 1 x = refl
+
+  oneScaleBackFallback : (rem c r d : Nat) → rem < 1 →
+    N.P.global rules (st 125 c r d rem) ≡ just (156 , (st 130 c r d rem))
+  oneScaleBackFallback rem c r d small rewrite N.K.consumeBelow 1 rem small = refl
+
+  oneScaleBackRaw : (m rem c r d : Nat) → rem < 1 →
+    E.Interior (st 125 c r d (m * 1 + rem)) (A.double (suc m)) (ords 154 m) (st 128 (m * 1 + c) r d rem)
+  oneScaleBackRaw zero rem c r d small =
+    E.tick refl (oneScaleBackFallback rem c r d small) (E.tick refl refl (E.end _))
+  oneScaleBackRaw (suc m) rem c r d small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) c =
+    E.tick refl (oneScaleBackTake (m * 1 + rem) c r d)
+      (E.tick refl refl (oneScaleBackRaw m rem (1 + c) r d small))
+
+  oneScaleBack : (m c r d : Nat) → Path (st 125 c r d m) (st 128 (m + c) r d zero)
+  oneScaleBack m c r d = A.double (suc m) , (ords 154 m ,
+    (subst (λ t → E.Interior (st 125 c r d m) (A.double (suc m)) (ords 154 m) t)
+        (cong (λ x → (st 128 (x + c) r d zero)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 154 m) (st 128 (m * 1 + c) r d zero))
+        (cong (λ x → (st 125 c r d x)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (oneScaleBackRaw m zero c r d (s≤s z≤n)))))
+
+  zeroScaleOutTake : (x r d w : Nat) →
+    N.P.global rules (st 111 (1 + x) r d w) ≡ just (160 , (st 133 x r d (2 + w)))
+  zeroScaleOutTake x r d w rewrite N.K.consumePlus 1 x = refl
+
+  zeroScaleOutFallback : (rem r d w : Nat) → rem < 1 →
+    N.P.global rules (st 111 rem r d w) ≡ just (162 , (st 134 rem r d w))
+  zeroScaleOutFallback rem r d w small rewrite N.K.consumeBelow 1 rem small = refl
+
+  zeroScaleOutRaw : (m rem r d w : Nat) → rem < 1 →
+    E.Interior (st 111 (m * 1 + rem) r d w) (A.double (suc m)) (ords 160 m) (st 132 rem r d (m * 2 + w))
+  zeroScaleOutRaw zero rem r d w small =
+    E.tick refl (zeroScaleOutFallback rem r d w small) (E.tick refl refl (E.end _))
+  zeroScaleOutRaw (suc m) rem r d w small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 2 (m * 2) w =
+    E.tick refl (zeroScaleOutTake (m * 1 + rem) r d w)
+      (E.tick refl refl (zeroScaleOutRaw m rem r d (2 + w) small))
+
+  zeroScaleOut : (m r d w : Nat) → Path (st 111 m r d w) (st 132 zero r d (m * 2 + w))
+  zeroScaleOut m r d w = A.double (suc m) , (ords 160 m ,
+    (subst (λ v → E.Interior v (A.double (suc m)) (ords 160 m) (st 132 zero r d (m * 2 + w)))
+        (cong (λ x → (st 111 x r d w)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (zeroScaleOutRaw m zero r d w (s≤s z≤n))))
+
+  zeroScaleBackTake : (x c r d : Nat) →
+    N.P.global rules (st 132 c r d (1 + x)) ≡ just (164 , (st 136 (1 + c) r d x))
+  zeroScaleBackTake x c r d rewrite N.K.consumePlus 1 x = refl
+
+  zeroScaleBackFallback : (rem c r d : Nat) → rem < 1 →
+    N.P.global rules (st 132 c r d rem) ≡ just (166 , (st 137 c r d rem))
+  zeroScaleBackFallback rem c r d small rewrite N.K.consumeBelow 1 rem small = refl
+
+  zeroScaleBackRaw : (m rem c r d : Nat) → rem < 1 →
+    E.Interior (st 132 c r d (m * 1 + rem)) (A.double (suc m)) (ords 164 m) (st 135 (m * 1 + c) r d rem)
+  zeroScaleBackRaw zero rem c r d small =
+    E.tick refl (zeroScaleBackFallback rem c r d small) (E.tick refl refl (E.end _))
+  zeroScaleBackRaw (suc m) rem c r d small
+    rewrite +-assoc 1 (m * 1) rem | swapAccum 1 (m * 1) c =
+    E.tick refl (zeroScaleBackTake (m * 1 + rem) c r d)
+      (E.tick refl refl (zeroScaleBackRaw m rem (1 + c) r d small))
+
+  zeroScaleBack : (m c r d : Nat) → Path (st 132 c r d m) (st 135 (m + c) r d zero)
+  zeroScaleBack m c r d = A.double (suc m) , (ords 164 m ,
+    (subst (λ t → E.Interior (st 132 c r d m) (A.double (suc m)) (ords 164 m) t)
+        (cong (λ x → (st 135 (x + c) r d zero)) (*-identityʳ m))
+        (subst (λ v → E.Interior v (A.double (suc m)) (ords 164 m) (st 135 (m * 1 + c) r d zero))
+        (cong (λ x → (st 132 c r d x)) (trans (+-identityʳ (m * 1)) (*-identityʳ m)))
+        (zeroScaleBackRaw m zero c r d (s≤s z≤n)))))
+
+  -- The loop control is revisited during the quotient drain. Only
+  -- the full state with work/digit zero is a semantic iteration head.
+  rankSplit : (rank q t : Nat) → G.T.pop rank ≡ (q , t) → rank ≡ q * 3 + t
+  rankSplit rank q t eq =
+    trans (sym (G.T.pushPop rank))
+      (trans (cong (λ x → G.T.push (proj₁ x) (proj₂ x)) eq) (+-comm t (q * 3)))
+
+  quotient : (q t c : Nat) → t < 3 →
+    Path (st 108 c (q * 3 + t) zero zero) (st 113 c t zero q)
+  quotient q t c small = A.double (suc q) , (ords 132 q ,
+    subst (λ v → E.Interior (st 108 c (q * 3 + t) zero zero)
+      (A.double (suc q)) (ords 132 q) v)
+      (cong (λ x → st 113 c t zero x)
+        (trans (+-identityʳ (q * 1)) (*-identityʳ q)))
+      (popQuotRaw q t c zero zero small))
+
+  division : (rank q t c : Nat) → t < 3 →
+    G.T.pop rank ≡ (q , t) →
+    Path (st 108 c rank zero zero) (st 119 c q t zero)
+  division rank q t c small eq =
+    subst (λ x → Path (st 108 c x zero zero) (st 119 c q t zero))
+      (sym (rankSplit rank q t eq))
+      (joinPath (quotient q t c small)
+        (joinPath
+          (subst (λ x → Path (st 113 c t zero q) (st 116 c zero x q))
+            (+-identityʳ t) (popRem t c zero q))
+          (subst (λ x → Path (st 116 c zero t q) (st 119 c x t zero))
+            (+-identityʳ q) (popBack q c zero t))))
+
+  oneBranch : (q c : Nat) →
+    Path (st 119 c q 2 zero) (st 108 (G.B.push c 1) q zero zero)
+  oneBranch q c =
+    joinPath (2 , (144 ∷ 145 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+      (joinPath
+        (subst (λ x → Path (st 110 c q zero zero) (st 125 zero q zero x))
+          (+-identityʳ (c * 2)) (oneScaleOut c q zero zero))
+        (joinPath
+          (subst (λ x → Path (st 125 zero q zero (c * 2)) (st 128 x q zero zero))
+            (+-identityʳ (c * 2)) (oneScaleBack (c * 2) zero q zero))
+          (2 , (158 ∷ 159 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))))
+
+  zeroBranch : (q c : Nat) →
+    Path (st 119 c q 1 zero) (st 108 (G.B.push c 0) q zero zero)
+  zeroBranch q c =
+    joinPath (2 , (146 ∷ 147 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+      (joinPath
+        (subst (λ x → Path (st 111 c q zero zero) (st 132 zero q zero x))
+          (+-identityʳ (c * 2)) (zeroScaleOut c q zero zero))
+        (joinPath
+          (subst (λ x → Path (st 132 zero q zero (c * 2)) (st 135 x q zero zero))
+            (+-identityʳ (c * 2)) (zeroScaleBack (c * 2) zero q zero))
+          (2 , (168 ∷ 169 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))))
+
+  loopState : Nat → Nat → N.State
+  loopState rank acc = st 108 acc rank zero zero
+
+  exitState : Nat → Nat → N.State
+  exitState rank acc = st 109 acc rank zero zero
+
+  bitStage : (rank acc rest : Nat) (b : G.Bit) →
+    G.T.pop rank ≡ (rest , G.trit b) →
+    Path (loopState rank acc) (loopState rest (G.B.push acc (G.bit b)))
+  bitStage rank acc rest G.bit0 eq =
+    joinPath (division rank rest 1 acc (G.tritBound G.bit0) eq) (zeroBranch rest acc)
+  bitStage rank acc rest G.bit1 eq =
+    joinPath (division rank rest 2 acc (G.tritBound G.bit1) eq) (oneBranch rest acc)
+
+  delimiterStage : (rank acc rest : Nat) → G.T.pop rank ≡ (rest , zero) →
+    Path (loopState rank acc) (exitState rest acc)
+  delimiterStage rank acc rest eq =
+    joinPath (division rank rest zero acc (s≤s z≤n) eq)
+      (2 , (148 ∷ 149 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+
+  module Actual = Ambient.Pop loopState exitState bitStage delimiterStage
+
+  popLoop : (rank generation : Nat) →
+    Path (loopState (G.packNatural rank generation) zero) (exitState rank generation)
+  popLoop = Actual.exactNatural
+
+  popGeneration : (current rank generation : Nat) →
+    Path (st 102 current (G.packNatural rank generation) zero zero)
+      (exitState rank generation)
+  popGeneration current rank generation =
+    joinPath (clearCurrent current (G.packNatural rank generation) zero zero)
+      (joinPath
+        (2 , (130 ∷ 131 ∷ [], E.tick refl refl (E.tick refl refl (E.end _))))
+        (popLoop rank generation))

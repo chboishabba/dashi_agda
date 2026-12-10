@@ -649,5 +649,78 @@ function checkGenerationCanonical(){
  for(const g of [(1n<<64n)-1n,1n<<64n,(1n<<256n)+17n,(1n<<2048n)-1n]){const bits=g.toString(2).split("").reverse().map(Number);check(g,bits,(1n<<256n)+1n);large++}
  return {cases,pushDigits,popDigits,delimiters,large,scope:"independent canonical normalization and radix arithmetic, not ambient native execution or kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical()}));
+function generationEmitterFixture(){
+ const rows=[],drains={},pairs={};let controls=5;
+ const fresh=()=>controls++;
+ const pair=(q,t,d=[],e=[],name)=>{const mid=fresh(),i=rows.length;rows.push({q,t:mid,d},{q:mid,t,d:e});if(name)pairs[name]={q,t,mid,i,d,e};return t};
+ const drain=(q,l,k=1,ps=[],name)=>{const t=fresh(),i=rows.length;pair(q,q,[[l,-k],...ps]);pair(q,t);if(name)drains[name]={q,t,i,l,k,ps};return t};
+ const move=(q,l,t,k=1,g=1,name)=>drain(q,l,k,[[t,g]],name);
+ const scale=(q,l,b,name)=>move(move(q,l,7,1,b,name?name+"Out":undefined),7,l,1,1,name?name+"Back":undefined);
+ const pop=(q,l,d,b,name)=>move(move(move(q,l,7,b,1,name?name+"Quot":undefined),l,d,1,1,name?name+"Rem":undefined),7,l,1,1,name?name+"Back":undefined);
+ const copy=(q,l,d)=>move(drain(q,l,1,[[7,1],[d,1]]),7,l);
+ const guard=(q,t,l,k,restore=false,name)=>pair(q,t,k?[[l,-k]]:[],k&&restore?[[l,k]]:[],name);
+ for(const [s,t] of [[3,2],[4,1]]){const q=fresh();pair(s,q);pair(q,t)}
+ const restore=fresh();let q=pop(restore,6,0,256);
+ const invalid=fresh();guard(q,invalid,9,1);const action=fresh();guard(q,action,9,0);
+ q=drain(action,0);q=move(q,8,0);pair(q,4);
+ q=fresh();pair(0,q);q=copy(q,0,8);
+ const pushStart=q;q=scale(q,12,3,"pushDelimiter");let pushLoop=fresh(),pushBit=fresh(),pushEnd=fresh();pair(q,pushLoop,[],[],"pushEnter");
+ guard(pushLoop,pushBit,10,1,true,"pushGuard");guard(pushLoop,pushEnd,10,0,false,"pushZero");
+ pushBit=pop(pushBit,10,13,2,"pushDigit");pushBit=scale(pushBit,12,3,"pushScale");
+ const add=fresh();pair(pushBit,add,[[12,1]],[],"pushAdd");pair(move(add,13,12,1,1,"pushMove"),pushLoop,[],[],"pushReturn");
+ pushEnd=copy(pushEnd,11,10);const pushDone=fresh();pair(pushEnd,pushDone,[[11,1]]);
+ q=scale(pushDone,6,256);q=move(q,0,6);const afterSite=fresh();pair(q,afterSite);q=move(afterSite,8,0);pair(q,3);
+ const haltTrap=fresh();guard(1,haltTrap,6,3,true);
+ q=fresh();const retTrap=fresh();guard(2,q,6,3,true);guard(2,retTrap,6,0);
+ q=move(q,0,8);
+ const popStart=q;q=drain(q,10,1,[],"clearCurrent");
+ const loop=fresh(),done=fresh(),one=fresh(),zero=fresh();pair(q,loop,[],[],"popEnter");
+ const dispatch=pop(loop,12,13,3,"pop");
+ guard(dispatch,one,13,2,false,"oneGuard");guard(dispatch,zero,13,1,false,"zeroGuard");guard(dispatch,done,13,0,false,"delimiter");
+ q=scale(one,10,2,"oneScale");pair(q,loop,[[10,1]],[],"oneReturn");
+ q=scale(zero,10,2,"zeroScale");pair(q,loop,[],[],"zeroReturn");
+ q=drain(done,0);pair(q,restore);
+ return {rows,drains,pairs,controls,loop,done,dispatch,popStart,haltTrap,retTrap,pushStart,pushLoop,pushDone};
+}
+function checkGenerationEmitter(){
+ const f=generationEmitterFixture(),need=(x,m)=>{if(!x)throw Error(m)},fibres=[];
+ f.rows.forEach((r,i)=>(fibres[r.q]??=[]).push(i));
+ function apply(s,i){const r=f.rows[i];if(r.q!==s.q)return null;const v=s.v.slice();for(const [l,d] of r.d){v[l]+=BigInt(d);if(v[l]<0n)return null}return {q:r.t,v}}
+ function scan(s,full=false){for(const i of full?f.rows.keys():(fibres[s.q]??[])){const t=apply(s,i);if(t)return [i,t]}return null}
+ const eq=(a,b)=>a.q===b.q&&a.v.every((x,i)=>x===b.v[i]);
+ let cases=0,segments=0,samples=0,expanded=0,logical=0n,delimiters=0,revisits=0,pushes=0,pops=0;
+ function run(initial,entry,exit,loop,headPairs,expectedHeads){
+  let s={q:entry,v:initial.slice()},clock=0n,heads=0;
+  const shift=(s,i,n)=>{const v=s.v.slice();for(const [l,d] of f.rows[i].d)v[l]+=BigInt(d)*n;return {q:s.q,v}};
+  const fire=(s,i)=>{const a=scan(s,true);need(a&&a[0]===i,"first ordinal");const b=scan(a[1],true);need(b&&b[0]===i+1,"private return ordinal");samples+=2;return b[1]};
+  let count=0;
+  while(s.q!==exit){
+   const e=scan(s);need(e,"no internal dead end");const i=e[0],a=f.rows[i],b=f.rows[i+1];let n=1n;
+   if(b.q===a.t&&b.t===a.q&&b.d.length===0&&a.d.filter(x=>x[1]<0).length===1&&fibres[a.q][0]===i&&fibres[a.t].length===1){
+    const [l,d]=a.d.find(x=>x[1]<0);n=s.v[l]/BigInt(-d);need(n>0n,"positive drain");
+   }
+   if(n===1n){s=fire(s,i);expanded+=2}
+   else{const t=shift(s,i,n);for(const j of new Set([0n,n/2n,n-1n]))need(eq(fire(shift(s,i,j),i),shift(s,i,j+1n)),"affine original step");if(n<=16n){let x=s;for(let j=0n;j<n;j++)x=fire(x,i);need(eq(x,t),"expanded segment");expanded+=Number(2n*n)}s=t}
+   if(s.q===loop){
+    if(headPairs.includes(i)){need(s.v[7]===0n&&s.v[13]===0n,"semantic loop head scratch");heads++;}
+    else{need(i===f.drains.popQuot.i&&s.v[7]>0n,"internal quotient revisit");revisits++;}
+   }
+   if(i===f.pairs.delimiter.i)delimiters++;clock+=2n*n;segments++;need(++count<10000,"bounded");
+  }
+  need(heads===expectedHeads,"digit iteration count");logical+=clock;return s;
+ }
+ for(const g of [0n,1n,2n,3n,7n,13n,31n,255n,256n,1024n,(1n<<64n)+13n])for(const prefix of [1n,17n,(1n<<80n)+7n]){
+  let packed=prefix*3n;for(let k=g;k;k/=2n)packed=packed*3n+k%2n+1n;
+  const len=g===0n?0:g.toString(2).length;
+  const initial=[19n,1n,23n,0n,0n,0n,99n,0n,7n,0n,g,g+9n,prefix,0n];
+  const p=run(initial,f.pushStart,f.pushDone,f.pushLoop,[f.pairs.pushEnter.i,f.pairs.pushReturn.i],len+1);
+  const expectPush=initial.slice();expectPush[10]=g+9n;expectPush[11]=g+10n;expectPush[12]=packed;
+  need(eq(p,{q:f.pushDone,v:expectPush}),"push and fresh issuance");pushes++;
+  const out=run(p.v,f.popStart,f.done,f.loop,[f.pairs.popEnter.i,f.pairs.oneReturn.i,f.pairs.zeroReturn.i],len+1);
+  const expected=p.v.slice();expected[10]=g;expected[12]=prefix;
+  need(eq(out,{q:f.done,v:expected}),"full pop source/identity");pops++;cases++;
+ }
+ return {cases,pushes,pops,rows:f.rows.length,controls:f.controls,segments,samples,expanded,delimiters,revisits,logical:logical.toString(),scope:"full source-inspected numeric table; compressed original-pair checks, not C++ extraction/kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter()}));
