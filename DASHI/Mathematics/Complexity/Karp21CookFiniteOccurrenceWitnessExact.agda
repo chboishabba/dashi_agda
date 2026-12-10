@@ -447,3 +447,82 @@ compactCookWitnessAtMostCanonicalFormulaWord formula witness
     (compactCookCertificateAtMostTokenCount formula witness)
     (cookTokenCountWithinTripleCode
       (Prefix.cookFormulaTokenCount formula))
+
+
+------------------------------------------------------------------------
+-- §160. First-occurrence registry underlying the literal owner tape.
+-- One-based ranks are emitted; these internal positions are zero-based.
+-- Labels are the original Nat values, not variable truth values.
+------------------------------------------------------------------------
+module FirstOwner160 where
+  open import Agda.Builtin.Nat using (zero)
+  open import Agda.Builtin.Maybe using (Maybe; nothing; just)
+
+  bump : Maybe Nat → Maybe Nat
+  bump nothing = nothing
+  bump (just n) = just (suc n)
+
+  rank : Nat → List Nat → Maybe Nat
+  rank i [] = nothing
+  rank i (j ∷ js) with NatP._≟_ i j
+  ... | yes _ = just zero
+  ... | no _ = bump (rank i js)
+
+  at : Nat → List Nat → Maybe Nat
+  at k [] = nothing
+  at zero (j ∷ js) = just j
+  at (suc k) (j ∷ js) = at k js
+
+  justInjective : ∀ {i j : Nat} → just i ≡ just j → i ≡ j
+  justInjective refl = refl
+
+  rankSound : ∀ i js k → rank i js ≡ just k → at k js ≡ just i
+  rankSound i [] k ()
+  rankSound i (j ∷ js) k h with NatP._≟_ i j
+  ... | yes refl with h
+  ...   | refl = refl
+  rankSound i (j ∷ js) k h | no ne with rank i js in eq
+  ... | nothing with h
+  ...   | ()
+  rankSound i (j ∷ js) k h | no ne | just n with h
+  ... | refl = rankSound i js n eq
+
+  sameRankSameLabel : ∀ i j js k →
+    rank i js ≡ just k → rank j js ≡ just k → i ≡ j
+  sameRankSameLabel i j js k hi hj =
+    justInjective (trans (sym (rankSound i js k hi)) (rankSound j js k hj))
+
+  knownRankStable : ∀ i js tail k →
+    rank i js ≡ just k → rank i (js ++ tail) ≡ just k
+  knownRankStable i [] tail k ()
+  knownRankStable i (j ∷ js) tail k h with NatP._≟_ i j
+  ... | yes _ = h
+  ... | no _ with rank i js in eq
+  ...   | nothing with h
+  ...     | ()
+  knownRankStable i (j ∷ js) tail k h | no ne | just n with h
+  ... | refl = cong bump (knownRankStable i js tail n eq)
+
+  freshRank : ∀ i js → rank i js ≡ nothing →
+    rank i (js ++ (i ∷ [])) ≡ just (length js)
+  freshRank i [] h with NatP._≟_ i i
+  ... | yes _ = refl
+  ... | no ne = ⊥-elim (ne refl)
+  freshRank i (j ∷ js) h with NatP._≟_ i j
+  ... | yes _ with h
+  ...   | ()
+  freshRank i (j ∷ js) h | no ne with rank i js in eq
+  ... | nothing = cong bump (freshRank i js eq)
+  ... | just n with h
+  ...   | ()
+
+  allocate : List Nat → List Nat → List Nat × List Nat
+  allocate registry [] = registry , []
+  allocate registry (i ∷ is) with rank i registry
+  ... | just k with allocate registry is
+  ...   | final , out = final , (suc k ∷ out)
+  allocate registry (i ∷ is) | nothing with allocate (registry ++ (i ∷ [])) is
+  ... | final , out = final , (suc (length registry) ∷ out)
+
+  originalOwnerRanks : Cook.BooleanFormula → List Nat
+  originalOwnerRanks f = proj₂ (allocate [] (formulaVariables f))
