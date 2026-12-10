@@ -82,8 +82,8 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
- let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
- const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,...x});
+ let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
+ const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,...x});
  try{
   const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
   for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
@@ -131,7 +131,65 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
    // §161: exact signed degree-two component. Each edge is an
    // original live row with exactly two eligible original columns.
    // A full cover must choose exactly one of the two whole phases.
-   if(mode===4&&d===2){
+   // §162: complete signed chart plus exact integer row-domain filtering.
+   // Each component has two phases; isolated columns are two-state groups.
+   // A row contribution is a nonnegative integer, not a field marginal.
+   if(mode===5&&d===2){
+    jointCalls++;const owner=new Int32Array(V).fill(-1),colour=new Uint8Array(V),groups=[];
+    pay(V+R);
+    for(let v=0;v<V;v++){pay();if(!active[v]||owner[v]>=0)continue;
+     let g=groups.length,parts=[[],[]],queue=[v];owner[v]=g;
+     for(let i=0;i<queue.length;i++){let u=queue[i],c=colour[u];parts[c].push(u);pay();
+      for(const j of sup[u]){pay();if(!live[j]||deg[j]!==2)continue;
+       for(const t of post[j]){pay();if(!active[t]||t===u)continue;
+        if(owner[t]>=0){ck(owner[t]===g,"component");if(colour[t]===c){jointDead++;return fail()}}
+        else{owner[t]=g;colour[t]=1-c;queue.push(t)}
+       }
+      }
+     }groups.push(parts)
+    }
+    let dom=new Uint8Array(groups.length).fill(3),terms=Array.from({length:R},()=>[]);
+    // Store BOTH contributions of each group, including zero and 2+.
+    for(let j=0;j<R;j++){pay();if(!live[j])continue;let t=new Map();
+     for(const v of post[j]){pay();if(!active[v])continue;let g=owner[v];ck(g>=0,"group");if(!t.has(g))t.set(g,[0,0]);t.get(g)[colour[v]]++}
+     terms[j]=[...t].map(([g,c])=>[g,c[0],c[1]])
+    }
+    // Each row is an exact nonnegative sum =1. Its min and max suffice
+    // for 1 when every surviving single contribution is 0 or 1; reject
+    // contribution >1 first. Repeat monotone domain filtering.
+    let change=true;
+    while(change){change=false;jointRounds++;
+     for(let j=0;j<R;j++){pay();if(!live[j])continue;
+      let lo=0,hi=0;
+      for(const [g,a,b] of terms[j]){pay();let before=dom[g],d0=before&1&&a<=1,d1=before&2&&b<=1,after=(d0?1:0)|(d1?2:0);
+       if(!after){jointDead++;return fail()}
+       if(after!==before){dom[g]=after;change=true;jointDrops++}
+       lo+=after===1?a:after===2?b:Math.min(a,b);hi+=after===1?a:after===2?b:Math.max(a,b)
+      }
+      if(lo>1||hi<1){jointDead++;return fail()}
+      for(const [g,a,b] of terms[j]){pay();let before=dom[g];if(before!==3)continue;
+       let l=lo-Math.min(a,b),h=hi-Math.max(a,b);
+       let after=(l+a<=1&&h+a>=1?1:0)|(l+b<=1&&h+b>=1?2:0);
+       if(!after){jointDead++;return fail()}
+       if(after!==before){dom[g]=after;change=true;jointDrops++}
+       // lo/hi may be stale after narrowing earlier groups: they remain
+       // outer bounds and hence safe; next sweep pays the sharper test.
+      }
+     }
+    }
+    const forced=[];for(let g=0;g<groups.length;g++){pay();if(dom[g]!==3)forced.push(...groups[g][dom[g]===1?0:1])}
+    if(forced.length){
+     jointForced+=forced.length;pay();branches++;const removed=[],paid=[];
+     for(const v of forced){ck(active[v],"joint forced compatibility");for(const j of sup[v]){pay();ck(live[j],"joint live");live[j]=0;remain--;paid.push(j)}
+      for(const j of sup[v])for(const u of post[j]){pay();if(active[u]){active[u]=0;removed.push(u);for(const k of sup[u]){pay();deg[k]--}}}chosen.push(v)}
+     if(visit()===null)return null;
+     for(const v of forced)chosen.pop();
+     for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
+     for(const j of paid){pay();live[j]=1;remain++}
+     return fail()
+    }
+   }
+   if((mode===4||mode===5)&&d===2){
     phaseCalls++;const colour=new Map([[choices[0],0]]),queue=[choices[0]],parts=[[],[]];
     for(let i=0;i<queue.length;i++){let v=queue[i],c=colour.get(v);parts[c].push(v);pay();
      for(const j of sup[v]){pay();if(!live[j]||deg[j]!==2)continue;
