@@ -11,6 +11,7 @@ from solar_earth_p0_path_current import chart, weak_check
 from solar_earth_p0_conservative_transport import step, remap_directional
 from solar_earth_p0_same_state import moving_directional_probe
 from solar_earth_p0_path_inertial import advance, material_pencil_directional
+from solar_earth_p0_entropy import energy, energy_directional, local_intensives_directional
 
 
 def donor_controls():
@@ -54,6 +55,22 @@ def moving_controls():
     L,G,C0,C1=chart(rows,1,vertices,edges,n)
     C=np.r_[C0,C1];assert weak_check(K,L,G,C)<1e-11
     nv=len(vertices);N=np.full((nv,3),10.)
+    # Genuine local EOS derivative at a nonuniform positive state.
+    rng_eos=np.random.default_rng(369)
+    Ne=N+rng_eos.uniform(-1.,1.,N.shape)
+    Ee=.01*Ne+rng_eos.uniform(-.001,.001,Ne.shape)
+    dNe=rng_eos.normal(size=Ne.shape)*.3
+    dEe=rng_eos.normal(size=Ne.shape)*.003
+    cc=np.full(3,1.5);theta=np.full(3,1e-8);ref=np.full(3,10.)
+    eps_eos=.001
+    base_energy=energy(Ne,Ee,np.ones(nv),cc,theta,ref)
+    numerical=(energy(Ne+eps_eos*dNe,Ee+eps_eos*dEe,
+                      np.ones(nv),cc,theta,ref)-base_energy)/eps_eos
+    exact=energy_directional(Ne,Ee,np.ones(nv),cc,theta,ref,dNe,dEe)
+    assert np.linalg.norm(numerical-exact)<3e-5*np.linalg.norm(exact)
+    intensives=local_intensives_directional(Ne,Ee,np.ones(nv),cc,theta,ref,dNe,dEe)
+    assert np.array_equal(exact,intensives["denergy"])
+
     mass=np.array([1.,2.,3.])*1e-8
     q=np.array([-1.,1.,0.])*1e-4
     momentum=np.zeros((nv,3,3))
