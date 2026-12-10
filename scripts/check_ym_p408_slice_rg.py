@@ -64,7 +64,6 @@ def coarse_moments():
     return n
 
 
-
 def quadrature():
     # Two adjacent spatial squares sharing edge 1. Finite product nodes, not certified Haar.
     N=7;idx=np.array(list(product(range(4),repeat=N)));nodes=w.rand((N,4))
