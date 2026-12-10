@@ -136,3 +136,59 @@ canonicalProjectionCausticBoundary =
     false refl
     false refl
     false refl
+
+
+-- Finite detector pullback, including multiple histories that project
+-- into a critical observation. Classify each source atom ONCE.
+-- The partition is determined by the projected half-open detector bins.
+-- Its geometric correctness is the numerical producer's obligation.
+module DetectorFluxPartition where
+  open import Data.Nat.Base using (ℕ; zero) renaming (_+_ to _+n_)
+  open import Data.List.Base using (List; []; _∷_)
+  open import Data.Product using (_×_; _,_)
+  import Data.Nat.Properties as N
+  open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
+
+  data Side : Set where
+    left right outside : Side
+
+  Atom : Set
+  Atom = Side × ℕ
+
+  parent : List Atom → ℕ
+  parent [] = zero
+  parent ((left , m) ∷ xs) = m +n parent xs
+  parent ((right , m) ∷ xs) = m +n parent xs
+  parent ((outside , m) ∷ xs) = parent xs
+
+  leftMass : List Atom → ℕ
+  leftMass [] = zero
+  leftMass ((left , m) ∷ xs) = m +n leftMass xs
+  leftMass ((right , m) ∷ xs) = leftMass xs
+  leftMass ((outside , m) ∷ xs) = leftMass xs
+
+  rightMass : List Atom → ℕ
+  rightMass [] = zero
+  rightMass ((left , m) ∷ xs) = rightMass xs
+  rightMass ((right , m) ∷ xs) = m +n rightMass xs
+  rightMass ((outside , m) ∷ xs) = rightMass xs
+
+  splitConserves : ∀ xs → parent xs ≡ leftMass xs +n rightMass xs
+  splitConserves [] = refl
+  splitConserves ((left , m) ∷ xs) =
+    trans (cong (λ x → m +n x) (splitConserves xs))
+      (sym (N.+-assoc m (leftMass xs) (rightMass xs)))
+  splitConserves ((right , m) ∷ xs) =
+    trans (cong (λ x → m +n x) (splitConserves xs))
+      (trans (sym (N.+-assoc m (leftMass xs) (rightMass xs)))
+        (trans (cong (λ x → x +n rightMass xs) (N.+-comm m (leftMass xs)))
+          (N.+-assoc (leftMass xs) m (rightMass xs))))
+  splitConserves ((outside , m) ∷ xs) = splitConserves xs
+
+  -- Distinct +/- source points enter the same detector, not one
+  -- representative counted twice by a normalization mistake.
+  twoBranches : List Atom
+  twoBranches = (left , 1) ∷ (left , 1) ∷ (right , 1) ∷ []
+
+  bothBranchesRetained : leftMass twoBranches ≡ 2
+  bothBranchesRetained = refl
