@@ -590,5 +590,61 @@ function checkpointCampaign(){
  }
  return {checks,refused,tamper,restarts,rows}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign};
-if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign(),checkpoints:checkpointCampaign()},null,2));
+
+// §154: exact endpoint demand pull from the normalized original CNF.
+// Every positive row requires one chosen column; every pair exclusion
+// must be present AND justified by a row. No relaxation or planted labels.
+// The caller retains original clauses and fixed/free coordinates.
+function pullExactOne(n,H,cap){
+ let work=0,pairs=0;const W=1+Math.ceil(n/32),pay=(x=1)=>{if(x>cap-work)throw "budget";work+=x};
+ const stop=(status,extra={})=>({status,work,pairs,...extra});
+ try{
+  const rows=[],seen=new Set(),neg=new Map(),unowned=new Set(),stride=n+1;
+  // String pair IDs avoid unsafe products at large source grades.
+  const pair=(u,v)=>u<v?u+":"+v:v+":"+u;
+  pay(n+1);
+  for(const c of H){
+   pay(1+c.length);ck(c.length&&c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n),"pull literal");
+   if(c.every(l=>l>0)){
+    if(c.length<2||new Set(c).size!==c.length)return stop("REFUSED",{reason:"positive shape"});
+    const v=c.slice().sort((x,y)=>{pay();return x-y}),key=v.join(",");
+    if(!seen.has(key)){seen.add(key);rows.push(v)}
+   }else if(c.length===2&&c[0]<0&&c[1]<0&&c[0]!==c[1]){
+    const id=pair(-c[0],-c[1]);if(!neg.has(id)){neg.set(id,true);unowned.add(id)}
+   }else return stop("REFUSED",{reason:"mixed source"})
+  }
+  // Bidirectional containment: every required exclusion is present,
+  // and every actual exclusion has a positive row owner.
+  for(const c of rows)for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){
+   pay();pairs++;let id=pair(c[i],c[j]);if(!neg.has(id))return stop("REFUSED",{reason:"missing exclusion"});unowned.delete(id)
+  }
+  if(unowned.size)return stop("REFUSED",{reason:"extra exclusion"});
+  if(!rows.length)return stop("REFUSED",{reason:"empty demand"});
+  const incidence=new Map(),RW=1+Math.ceil(rows.length/32);
+  for(let j=0;j<rows.length;j++){pay(RW);let bit=1n<<BigInt(j);for(const v of rows[j]){pay(RW);incidence.set(v,(incidence.get(v)??0n)|bit)}}
+  let ids=[...incidence.keys()].sort((u,v)=>{pay();return u-v}),cols=ids.map(v=>incidence.get(v));
+  pay(W+ids.length);
+  return stop("ADMITTED",{rows,ids,cols})
+ }catch(e){if(e==="budget")return stop("UNKNOWN",{reason:"budget"});throw e}
+}
+function pullCampaign(){
+ let seed=154,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},checks=0,refusals=0,semantic=0,positive=0,empty=0;
+ function clauses(rows){let H=[];for(let c of rows){H.push(c.slice());for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)H.push([-c[i],-c[j]])}return H}
+ for(let t=0;t<400;t++){
+  const n=2+rnd(8),rows=Array.from({length:1+rnd(8)},()=>{let a=[];for(let v=1;v<=n;v++)if(rnd(2))a.push(v);return a.length>=2?a:[1,2]});
+  let H=clauses(rows),P=pullExactOne(n,H,100000);ck(P.status==="ADMITTED","pull admitted");
+  const z=liveFold(P.rows.length,P.cols,1000000,{history:true,order:"retire"}),e=brute(P.rows.length,P.cols);
+  ck(z.status!=="UNKNOWN"&&BigInt(z.count)===e,"pull fold count");checks++;if(e)positive++;else empty++;
+  for(let x=0;x<1<<n;x++){let ok=H.every(c=>c.some(l=>!!(x>>(Math.abs(l)-1)&1)===(l>0))),cover=P.rows.every(c=>c.reduce((a,v)=>a+(x>>(v-1)&1),0)===1);ck(ok===cover,"source equivalence");semantic++}
+  const tiny=pullExactOne(n,H,rnd(20));if(tiny.status==="UNKNOWN")refusals++;
+  // Remove every occurrence of one required exclusion, not just a duplicate.
+  const edge=H.find(c=>c[0]<0),bad=H.filter(c=>!(c.length===2&&c.includes(edge[0])&&c.includes(edge[1])));
+  ck(pullExactOne(n,bad,100000).status==="REFUSED","missing pair");
+  ck(pullExactOne(n,H.concat([[1,-2]]),100000).status==="REFUSED","mixed pair");
+ }
+ // Explicit extra pair linking independent original positive rows.
+ ck(pullExactOne(4,[[1,2],[3,4],[-1,-2],[-3,-4],[-1,-3]],1000).status==="REFUSED","extra pair");
+ return {checks,positive,empty,semantic,refusals,malformed:801}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign(),checkpoints:checkpointCampaign(),pull:pullCampaign()},null,2));
