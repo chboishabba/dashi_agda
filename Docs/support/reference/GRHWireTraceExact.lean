@@ -526,7 +526,8 @@ theorem coarse_cellHistogram {Q q : Nat} (hQ : 0<Q) (hd : q∣Q)
   have hmod : i0.val%q=c.decision.candidate%q := Nat.mod_mod_of_dvd _ hd
   unfold coarseBin
   rw [Finset.sum_eq_single i0]
-  · simp [cellHistogram,binBit,i0,hmod,Nat.mod_mod_of_dvd _ hd,Nat.mod_eq_of_lt a.isLt]
+  · cases hb : bit c <;> by_cases hr : c.decision.candidate%q=a.val <;>
+      simp [cellHistogram,binBit,i0,Nat.mod_mod_of_dvd _ hd,Nat.mod_eq_of_lt a.isLt,hb,hr]
   · intro i _ hi
     have hn : c.decision.candidate%Q≠i.val := by
       intro h
@@ -542,8 +543,18 @@ theorem wireBin_divisor_rechart {Q q : Nat} (hQ : 0<Q) (hd : q∣Q)
   induction cs with
   | nil => simp [coarseBin,wireBin,hits]
   | cons c cs ih =>
-    rw [wireBin_cons,coarseBin_add,coarse_cellHistogram hQ hd,ih]
-    rfl
+    rw [wireBin_cons,coarseBin_add,coarse_cellHistogram hQ hd,ih] <;> rfl
+
+-- Nested divisor charts retain the identical source trace. This is
+-- not an inverse to the many-to-one histogram projection.
+theorem wireBin_divisor_nested {Q d q : Nat} (hQ : 0<Q)
+    (hd0 : 0<d) (hd : d∣Q) (hq : q∣d) (cs : List Cell) (a : Fin q) :
+    coarseBin (fun j : Fin d => coarseBin (fun i : Fin Q => wireBin Q i.val cs) j) a =
+      coarseBin (fun i : Fin Q => wireBin Q i.val cs) a := by
+  have H : (fun j : Fin d => coarseBin (fun i : Fin Q => wireBin Q i.val cs) j) =
+      (fun j : Fin d => wireBin d j.val cs) :=
+    funext (wireBin_divisor_rechart hQ hd cs)
+  rw [H,wireBin_divisor_rechart hd0 hq,wireBin_divisor_rechart hQ (dvd_trans hq hd)]
 
 -- Native coarsening is correct for the SAME decoded/exhausted trace,
 -- including primes which move from a fine nonunit to a coarse unit.
@@ -601,6 +612,7 @@ theorem field_rechart_nonDescent :
 #print axioms wireBin_cons
 #print axioms coarse_cellHistogram
 #print axioms wireBin_divisor_rechart
+#print axioms wireBin_divisor_nested
 #print axioms byte_divisor_rechart
 #print axioms field_rechart_nonDescent
 
