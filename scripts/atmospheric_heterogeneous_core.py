@@ -7,7 +7,7 @@ from scipy.fft import dstn,idstn
 from atmospheric_coarse_operator_core import curl_transpose
 
 class LocalMaxwell:
-    def __init__(self,nx,nz,dt,mass,support):
+    def __init__(self,nx,nz,dt,mass,support,green=None):
         self.nx,self.nz,self.dt=nx,nz,dt; self.h=dt/2
         self.ne=nx*(nz+1)+nz*(nx+1); self.nf=nx*nz
         self.mass=np.array(mass,float); self.support=np.asarray(support,int)
@@ -18,10 +18,15 @@ class LocalMaxwell:
         k=np.arange(1,nx+1); l=np.arange(1,nz+1)
         self.den=1+self.h**2*(4*np.sin(np.pi*k/(2*(nx+1)))**2+4*np.sin(np.pi*l[:,None]/(2*(nz+1)))**2)
         self.transforms=0; self.local_solves=0; self.local_dimensions=0; self.cubic_proxy=0
+        self.approx_green=green is not None
         # Acquire only the support-to-support Green block, not a global inverse.
-        self.green=np.empty((len(self.support),len(self.support)))
-        for i,s in enumerate(self.support):
-            q=np.zeros(self.ne);q[s]=1;self.green[:,i]=self.base(q)[self.support]
+        if green is None:
+            self.green=np.empty((len(self.support),len(self.support)))
+            for i,s in enumerate(self.support):
+                q=np.zeros(self.ne);q[s]=1;self.green[:,i]=self.base(q)[self.support]
+        else:
+            self.green=np.asarray(green,float).copy()
+            if self.green.shape!=(len(self.support),len(self.support)) or not np.all(np.isfinite(self.green)): raise ValueError("invalid supplied Green block")
     def curl(self,e):
         ex=e[:self.nx*(self.nz+1)].reshape(self.nz+1,self.nx)
         ez=e[self.nx*(self.nz+1):].reshape(self.nz,self.nx+1)
@@ -62,4 +67,12 @@ class LocalMaxwell:
         admitted=np.zeros(self.ne);admitted[s[mask]]=sigma[s[mask]]
         En=2*em-E;Bn=B-self.dt*self.curl(em).ravel()
         impulse=self.dt*admitted*em
-        return En,Bn,dict(mid=em,conduction=impulse,mask=mask.copy(),bound=bound,omitted=sigma-admitted,heat=float(em@impulse))
+        algebra_bound=0.
+        if self.approx_green:
+            # The polynomial Green block is not exact. Independently check the
+            # admitted midpoint equation, using the original sparse curl stencil.
+            defect=m*(En-E)-self.dt*curl_transpose(((B+Bn)/2).reshape(self.nz,self.nx))+I+impulse
+            algebra_bound=float(np.linalg.norm(defect/np.sqrt(m)))
+            if not np.isfinite(algebra_bound) or algebra_bound>1e-11*(1+np.linalg.norm(np.sqrt(m)*E)+np.linalg.norm(B)+np.linalg.norm(I/np.sqrt(m))):
+                raise ValueError('approximate Green block midpoint defect exceeds numerical tolerance')
+        return En,Bn,dict(mid=em,conduction=impulse,mask=mask.copy(),bound=bound,algebra_bound=algebra_bound,omitted=sigma-admitted,heat=float(em@impulse))
