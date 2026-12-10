@@ -82,8 +82,8 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
- let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
- const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,...x});
+ let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
+ const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...x});
  try{
   const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
   for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
@@ -96,12 +96,12 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
   // Persistent conditional degree-two relations. A relation remains
   // valid for all descendants, even when its row is subsequently covered.
   // For active-component traversal, filter by actual live row/degree.
-  const links=mode>=8?Array.from({length:V},()=>[]):null,edgeTrail=[];
+  const links=mode>=8?Array.from({length:V},()=>[]):null,edgeTrail=[],initialUnits=[];
   function installEdge(j){
    let vs=[];for(const v of post[j]){pay();if(active[v])vs.push(v)}
    ck(vs.length===2,"signed edge posting");const [v,u]=vs;pay(3);links[v].push([j,u]);links[u].push([j,v]);edgeTrail.push([j,v,u]);edgeAdds++;
   }
-  if(mode>=8){pay(V+R);for(let j=0;j<R;j++)if(deg[j]===2)installEdge(j)}
+  if(mode>=8){pay(V+R);for(let j=0;j<R;j++){if(deg[j]===2)installEdge(j);if(mode===10&&deg[j]<=1){pay();initialUnits.push(j)}}}
   function undoEdges(mark){while(edgeTrail.length>mark){let [j,v,u]=edgeTrail.pop();pay(3);let a=links[v].pop(),b=links[u].pop();ck(a[0]===j&&a[1]===u&&b[0]===j&&b[1]===v,"signed trail LIFO");edgeUndo++}}
   const all=(1n<<BigInt(R))-1n,memo=new Set(),limit=32768,archive=new Map(),byVar=Array.from({length:V},()=>new Set()),occupied=new Int32Array(R).fill(-1),depth=new Int32Array(V).fill(-1);
   // Exact residual memo and source-owned conflict cores are separate arms.
@@ -135,7 +135,16 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
    if(mode===3&&chosen.length){for(const c of byVar[chosen.at(-1)]){pay(W);if((c&selected)===c){hits++;return c}}}
    if(mode===1){pay(W);if(memo.has(covered)){hits++;return 0n}}
    let r=-1,d=Infinity;
-   for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d){zero++;return fail((mode===2||mode===3)?blockers(j):0n)}}}
+   // At a stable child every newly unit/zero row was handled by the
+   // dirty queue; only initial units can remain. Live degree-two edges
+   // are complete in the trail. A degree>2 residual uses the old scan.
+   if(mode===10){
+    for(const j of initialUnits){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j]}}
+    if(d>1)for(const [j] of edgeTrail){pay();if(live[j]&&deg[j]===2&&(d>2||rowOrder[j]<rowOrder[r])){r=j;d=2}}
+    if(r>=0){indexedMin++;if(audit){for(let j=0;j<R;j++){pay();if(live[j])ck(deg[j]>d||deg[j]===d&&rowOrder[j]>=rowOrder[r],"indexed minimum exact")}}if(!d){zero++;return fail()}}
+    else indexFallback++;
+   }
+   if(r<0)for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d){zero++;return fail((mode===2||mode===3)?blockers(j):0n)}}}
    ck(r>=0,"live");const choices=[];for(const v of post[r]){pay();if(active[v])choices.push(v)}
    ck(choices.length===d,"degree");choices.sort((a,b)=>{pay();return order[a]-order[b]});
    // §163: transactional dirty-row propagation, no complete chart
@@ -193,7 +202,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
       let v=-1;for(const u of post[j]){pay();if(active[u]){v=u;break}}
       ck(v>=0,"dirty unit");unitForced++;ck(select(v),"unit select");
      }
-     if(mode===9&&!conflict)for(const j of signedDirty){pay();if(live[j]&&deg[j]===2)installEdge(j)}
+     if(mode>=9&&!conflict)for(const j of signedDirty){pay();if(live[j]&&deg[j]===2)installEdge(j)}
      if(audit){checkBatch();if(mode>=8&&!conflict){for(let j=0;j<R;j++){pay();if(live[j]&&deg[j]===2){let vs=post[j].filter(v=>active[v]);pay(post[j].length);ck(links[vs[0]].some(([r,u])=>r===j&&u===vs[1]),'signed active edge complete')}}}if(!conflict){for(let j=0;j<R;j++){pay();if(live[j]&&before.deg[j]>1)ck(deg[j]>1,"dirty queue closure")}}
       else ck([...live].some((b,j)=>b&&deg[j]===0),"batch failure zero row");
      }
@@ -405,13 +414,13 @@ function dirtyCampaign(){
  test(6,[25n,3n,22n,12n,48n,32n]);return o
 }
 function signedTrailCampaign(){
- let seed=1642,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},o={cases:0,positive:0,negative:0,assignments:0,caps:0,checks:0,eagerAdds:0,deferredAdds:0,eagerUndo:0,deferredUndo:0};
+ let seed=1642,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},o={cases:0,positive:0,negative:0,assignments:0,caps:0,checks:0,eagerAdds:0,deferredAdds:0,eagerUndo:0,deferredUndo:0,indexedMin:0,indexFallback:0};
  function test(R,cols){let V=cols.length,rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));if(rows.some(r=>!r.length))return;
  let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
  for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x>>BigInt(v)&1n){if(s&cols[v]){ok=false;break}s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
- for(let mode of [7,8,9]){let z=sparseReopen(P,30000000,1590369,true,mode);ck((z.status==="WITNESS")===want&&(want||z.reason==="exhausted without published proof"),"signed trail original truth");
+ for(let mode of [7,8,9,10]){let z=sparseReopen(P,30000000,1590369,true,mode);ck((z.status==="WITNESS")===want&&(want||z.reason==="exhausted without published proof"),"signed trail original truth");
  if(want){ck(sparseReopen(P,z.work-1,1590369,true,mode).status==="UNKNOWN","short");ck(sparseReopen(P,z.work,1590369,true,mode).witness===z.witness,"exact");o.caps++}
- if(mode===8){o.eagerAdds+=z.edgeAdds;o.eagerUndo+=z.edgeUndo}if(mode===9){o.deferredAdds+=z.edgeAdds;o.deferredUndo+=z.edgeUndo}o.checks++}
+ if(mode===8){o.eagerAdds+=z.edgeAdds;o.eagerUndo+=z.edgeUndo}if(mode===9){o.deferredAdds+=z.edgeAdds;o.deferredUndo+=z.edgeUndo}if(mode===10){o.indexedMin+=z.indexedMin;o.indexFallback+=z.indexFallback}o.checks++}
  o.cases++;o[want?"positive":"negative"]++;
  }
  for(let t=0;t<400;t++){let R=1+rnd(9),V=1+rnd(11);test(R,Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1))))}
