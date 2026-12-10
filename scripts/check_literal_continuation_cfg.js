@@ -487,5 +487,108 @@ function checkIndexedSourceMacro(){
  }
  return {cases,events,success,fault,alias,short,guardRestore,scope:"independent inspected wide indexed emitter stage shape, not native or Agda"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro()}));
+function checkWideOwnedEpochStages(){
+ const need=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>a.pc===b.pc&&a.v.every((x,i)=>x===b.v[i]);
+ let histories=0,macros=0,calls=0,returns=0,segments=0,sampled=0,direct=0,short=0,identityRefusals=0,logical=0n,largest=0n;
+ for(const [B,C] of [[256n,2n],[729n,3n]]){
+  // Source: two nested local calls of distinct extent, shared suffix
+  // store, inner and outer return, zero-clock halt. One register.
+  // Symbolic control renumbering relative to C++ skeleton allocator.
+  const stack=9,work=10,arg=11,site=12,cur=13,nextGen=14,rank=15,digit=16,copyScratch=7;
+  const rows=[],fibres=[];let ctrl=10;const fresh=()=>ctrl++;
+  function add(q,t,d=[]){const i=rows.length;rows.push({q,t,d});(fibres[q]??=[]).push(i)}
+  function pair(q,t,d=[],e=[]){let m=fresh();add(q,m,d);add(m,t,e)}
+  function drain(q,l,take=1n,products=[]){let t=fresh();pair(q,q,[[l,-take],...products]);pair(q,t);return t}
+  const move=(q,l,t,k=1n,g=1n)=>drain(q,l,k,[[t,g]]);
+  const scale=(q,l,b)=>move(move(q,l,work,1n,b),work,l);
+  const push=(q,l,b)=>move(scale(q,stack,b),l,stack);
+  const pop=(q,l,d,b)=>move(move(move(q,l,work,b),l,d),work,l);
+  const copy=(q,l,d,w=work)=>move(drain(q,l,1n,[[w,1n],[d,1n]]),w,l);
+  const guard=(q,t,l,k,restore=false)=>pair(q,t,k?[[l,-k]]:[],k&&restore?[[l,k]]:[]);
+  function pushEpoch(q){
+   q=scale(q,rank,3n);let loop=fresh(),bit=fresh(),end=fresh();pair(q,loop);guard(loop,bit,cur,1n,true);guard(loop,end,cur,0n);
+   bit=pop(bit,cur,digit,2n);bit=scale(bit,rank,3n);let a=fresh();pair(bit,a,[[rank,1n]]);pair(move(a,digit,rank),loop);
+   end=copy(end,nextGen,cur);let done=fresh();pair(end,done,[[nextGen,1n]]);return done;
+  }
+  function popEpoch(q){
+   q=drain(q,cur);let loop=fresh(),done=fresh(),one=fresh(),zero=fresh();pair(q,loop);
+   let a=pop(loop,rank,digit,3n);guard(a,one,digit,2n);guard(a,zero,digit,1n);guard(a,done,digit,0n);
+   pair(scale(one,cur,2n),loop,[[cur,1n]]);pair(scale(zero,cur,2n),loop);return done;
+  }
+  // Ordinary skeleton store and entry/resume jumps.
+  let q=fresh();pair(2,q);q=drain(q,3);q=copy(q,0,3,copyScratch);pair(q,3);
+  for(const [a,b] of [[6,1],[7,5],[8,2],[9,4]]){q=fresh();pair(a,q);pair(q,b)}
+  const restore=fresh();let dispatch=pop(restore,stack,site,C);dispatch=pop(dispatch,stack,0,B);
+  const invalid=fresh();guard(dispatch,invalid,site,2n);
+  for(const k of [1,0]){
+   q=fresh();guard(dispatch,q,site,BigInt(k));
+   for(let j=k+1;j>0;j--){q=drain(q,j);q=pop(q,stack,j,B)}
+   q=drain(q,0);q=move(q,arg,0);pair(q,k?9:7);
+  }
+  for(const k of [0,1]){
+   q=fresh();pair(k,q);q=copy(q,0,arg);q=pushEpoch(q);
+   for(let j=1;j<=k+1;j++)q=push(q,j,B);
+   q=push(q,0,B);q=scale(q,stack,C);const z=fresh();pair(q,z,k?[[stack,BigInt(k)]]:[]);
+   q=move(z,arg,0);pair(q,k?8:6);
+  }
+  const traps=new Set();
+  for(const p of [3,4]){
+   q=fresh();const trap=fresh();traps.add(trap);guard(p,q,stack,3n,true);guard(p,trap,stack,0n);
+   q=move(q,0,arg);q=popEpoch(q);q=drain(q,0);pair(q,restore);
+  }
+  const trap=fresh();traps.add(trap);guard(5,trap,stack,3n,true);
+  function apply(i,s){const r=rows[i];if(r.q!==s.pc)return null;const v=s.v.slice();for(const [l,d] of r.d){v[l]+=d;if(v[l]<0n)return null}return {pc:r.t,v}}
+  function scan(s,full=false){for(const i of full?rows.keys():(fibres[s.pc]??[])){const t=apply(i,s);if(t)return [i,t]}return null}
+  function fire(s,i){const a=scan(s,true);need(a&&a[0]===i,"first original ordinal");const b=scan(a[1],true);need(b&&b[0]===i+1,"second original ordinal");sampled+=2;return b[1]}
+  function shift(s,i,n){const v=s.v.slice();for(const [l,d] of rows[i].d){v[l]+=d*n;need(v[l]>=0n,"negative");}return {pc:s.pc,v}}
+  function macro(s,budget,record=true){
+   let t=s,clock=0n;const start=scan(t);if(!start){need(t.pc===5,"unexpected halt");return {t,clock,halt:true}}
+   let count=0;
+   do{
+    const e=scan(t);need(e,"dead end");const i=e[0],a=rows[i],b=rows[i+1],neg=a.d.filter(x=>x[1]<0n);
+    let n=1n;
+    if(b.t===a.q&&b.q===a.t&&b.d.length===0&&neg.length===1&&fibres[a.q][0]===i&&fibres[a.t].length===1&&new Set(a.d.map(x=>x[0])).size===a.d.length){
+     n=t.v[neg[0][0]]/(-neg[0][1]);need(n>0n,"positive repetition");
+    }
+    if(clock+2n*n>budget)return null;
+    if(n===1n)t=fire(t,i);
+    else{
+     const endpoint=shift(t,i,n);
+     for(const j of new Set([0n,n/2n,n-1n]))need(eq(fire(shift(t,i,j),i),shift(t,i,j+1n)),"sampled original pair");
+     if(n<=32n){let s=t;for(let j=0n;j<n;j++){s=fire(s,i);if(record)direct+=2;}need(eq(s,endpoint),"expanded bounded segment")}
+     t=endpoint;
+    }
+    clock+=2n*n;if(record)segments++;need(++count<10000,"stage cap");
+   }while(t.pc>=6&&!traps.has(t.pc));
+   return {t,clock,halt:false}
+  }
+  // Independent source representation: explicit saved prefix, register,
+  // original site and caller generation. No decode from emitted rank.
+  const frameRank=frames=>frames.reduce((r,f)=>{for(const v of f.mem)r=r*B+v;return (r*B+f.reg)*C+BigInt(f.site)},1n);
+  const epochRank=frames=>frames.reduce((r,f)=>{r*=3n;for(let g=f.g;g;g/=2n)r=r*3n+g%2n+1n;return r},1n);
+  for(const reg of [0n,1n,7n,255n]){
+   let s={pc:0,v:Array(17).fill(0n)};s.v[0]=reg;s.v[1]=11n;s.v[2]=23n;s.v[3]=91n;s.v[stack]=1n;s.v[nextGen]=1n;s.v[rank]=1n;
+   let t={pc:0,reg,mem:[11n,23n,91n],frames:[],g:0n,n:1n,halt:false};
+   while(!t.halt){
+    const m=macro(s,1n<<4096n);need(m,"macro");const p=t.pc;
+    if(p===0||p===1){t.frames.push({site:p,mem:t.mem.slice(0,p+1),reg:t.reg,g:t.g});for(let j=0;j<=p;j++)t.mem[j]=0n;t.g=t.n++;t.pc=p+1;calls++;}
+    else if(p===2){t.mem[2]=t.reg;t.pc=3;}
+    else if(p===3||p===4){const f=t.frames.pop();for(let j=0;j<f.mem.length;j++)t.mem[j]=f.mem[j];t.g=f.g;t.pc=f.site?4:5;returns++;}
+    else if(p===5)t.halt=true;
+    const v=m.t.v;
+    need(m.t.pc===t.pc&&m.halt===t.halt&&v[0]===t.reg&&t.mem.every((x,i)=>v[i+1]===x),"full public source");
+    need(v[stack]===frameRank(t.frames)&&v[rank]===epochRank(t.frames)&&v[cur]===t.g&&v[nextGen]===t.n,"site/rank/epoch source");
+    need(v.every((x,i)=>i<4||[stack,cur,nextGen,rank].includes(i)||x===0n),"complete scratch and public logs");
+    if(t.frames.length){const fs=t.frames.map(f=>({...f}));fs[fs.length-1].site=1-fs[fs.length-1].site;need(frameRank(fs)!==v[stack],"site substitution");identityRefusals++}
+    if(m.clock){need(!macro(s,m.clock-1n,false),"short budget");short++}
+    else need(eq(s,m.t),"zero halt");
+    logical+=m.clock;if(m.clock>largest)largest=m.clock;s=m.t;macros++;
+   }
+   need(t.mem[0]===11n&&t.mem[1]===23n&&t.mem[2]===reg&&t.g===0n&&t.n===3n&&s.v[stack]===1n&&s.v[rank]===1n,"owned/shared/retirement");
+   histories++;
+  }
+ }
+ return {histories,macros,calls,returns,segments,sampled,direct,short,identityRefusals,logical:logical.toString(),largest:largest.toString(),scope:"independent inspected emitter stage model; logical clock includes compressed repetitions, sampled counts include budget reruns; not native or kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages()}));
