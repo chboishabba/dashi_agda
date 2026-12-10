@@ -2360,3 +2360,76 @@ E8 lattice equality. No Lean/Agda kernel run or Rust compiler,
 no CI, merge or measured speedup. Actual locked native build,
 proof-byte and chart refinement, durable persistence, physical
 original E8 isometry and independent RH remain outstanding.
+
+
+### 10 December — actual E8 metric repair and original normalizer descent boundary
+
+Entry 6afb5096. Original pleccative #1590 at 50fbcea2:
+T5E8DirectionalLatticeExact b998f387 (literal encodeZ/decodeZ),
+T5E8NormalizerHistoryExact 2990316f (actual A/B/N and inverses),
+scripts/exceptional_e8_centralizer_transport.py 1d70c08b (actual
+simple-root Gram, edges 01,12,23,34,45,56,27), original
+T5Antipodal5E8NativePhaseCubeExact inspected. Raw four-block
+decodeZ is NOT the metric/glue crosswalk. All six original actors
+conjugated through it fail the induced block metric and integer
+population descent. This negative result is retained.
+
+Repair: original simple-reflection orbit enumerates 240 roots.
+Choose four mutually orthogonal pairs (r,W0 r) and order/sign
+align to the actual tetracode. Explicit P in committed reference
+and Lean metricFrame, P^T Q P=G (four A2 Gram blocks),
+W0 P=P W, |det P|=9. D=I-W, C=P D^-1,
+C^T Q C=G/3, |det C|=1/9. C sends the eight D basis
+columns and two tetracode lift generators into original Z^8;
+C^-1 sends each original basis vector into integral tetracode
+preimage. Thus exact two-sided lattice isometry, not merely
+a count or arbitrary coordinate bijection. Original 240-root
+orbit mapped into all distinct norm-two code vectors.
+K=3 P D^-2 integral; raw coefficients F of a mass-divisible-by-3
+census map to original root basis K F/3. Source signed mean-zero
+A8 glue population and original E8 metric now have explicit
+intertwiner. For arbitrary mass the rational map still exists
+but native integral metric receiver refuses. Old raw decodeZ
+remains only a module chart.
+
+For actual actor X set R=C^-1 X C on ramified blocks,
+J=P D^-2, T=J^-1 X J on raw Fourier blocks,
+U=Ffull^-1 diag(1,T) Ffull on rational population.
+Do not confuse Ffull matrix with the four coefficient vector.
+R preserves the code lattice and metric, commutes with W for
+A/B and their inverses, reverses W for N/inverseN. U orthogonal,
+U 1=1, 9U integral, inverse transpose. All six are not
+permutation matrices: even mass-three impulse maps to negative
+fractional bin (first coordinate -2/3 for forward actors).
+Consequently full original E8 action is a signed rational
+observation, not a transport of actual prime populations.
+Source retention remains necessary; no new exhausted certificate
+admitted from any algebraic observation, even if integer.
+GL2(F3) basis rechart of two actual independent characters,
+in contrast, permutes counts AND literal labels, preserves
+source interval and nonunit sideband. All 48 linear changes
+and 432 affine permutations verified in reference at point
+level; only GL2 implemented as character basis rechart
+(translations need additional phase factors).
+
+SLR #91 28cb5f1ee70e7bae425ddcf4250e7b254424ab48:
+normalizer_observation exact nine signed numerators denominator9
+from original actor matrices; inverse via transpose, no graph
+mutation. metric_e8_coordinates guarded original metric
+crosswalk, JointCubicSection::rechart actual labels and counts.
+Original-wire Q63 native regression: 48 independent pairs,
+all linear recharts, seam and selected parity, unit mass2 and
+nonunit prime3 sideband1; correctly refuses integral glue
+receiver. Separate mass3 synthetic fixture tests norm8 original
+metric point. New Rust tests source only; no ABI/pin/dependency
+change. Exact local script f4d545ab7fc324ff9b89e7166977425d294f96c8
+executed under timeout90: 240 actual original root images,
+6 actors with metric/phase/glue/full root orbit preservation,
+432 affine point permutations. SymPy integer/rational
+verification, original source matrix pins. No Rust native run.
+Lean original wire owner ten finite exact matrix theorem
+candidates, 52 wire/60 analytic audit names statically matched.
+Original Agda donor and new Lean candidates not kernel executed.
+Formal universal lattice/metric theorem and original byte/chart
+refinement remain, actual locked native run and durable recovery
+remain, independent geometric RH remains open. No CI/merge/speedup.
