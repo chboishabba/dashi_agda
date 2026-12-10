@@ -34,6 +34,16 @@ theorem actual_level_zero_line (q : ℕ) :
   intro d inst η hd hp ρ hρ
   exact actual_zero_line d η ρ hρ
 
+-- Original RH donor on the same Mathlib principal zeta function.
+-- MIT challenge comparison (25 Nov 2026):
+-- https://math.mit.edu/~drew/shortgrh/
+theorem actual_zeta_zero_line (rho : ℂ) (hz : riemannZeta rho=0)
+    (hn : ¬∃ n : ℕ,rho= -2*((n:ℂ)+1)) (hp : rho≠1) :
+    rho.re=1/2 :=
+  _root_.riemannZeta_eq_zero_re rho hz hn hp
+
+#print axioms actual_zeta_zero_line
+
 theorem actual_principal_source : PrincipalSource := by
   intro t ht
   have H := SchoenfeldRH.schoenfeldBoundStrict_of_riemannHypothesis
