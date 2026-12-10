@@ -42,6 +42,13 @@ struct GenerationEditPorts {
 };
 class Builder{
     Layout l_;
+    std::vector<G::DrainSpec> drains_;
+    G::GuardFibres guards_;
+    void guard(std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,bool restore=false,std::vector<G::Delta> extra={}){
+        G::GuardArm a{p().rules.size(),target,lane,threshold,restore,std::move(extra)};
+        pair(q,target,a.first(),a.second());guards_[q].push_back(std::move(a));
+    }
+
     G::Compiled& p(){return l_.base.rules;}
     std::size_t fresh(){
         need(p().controls<1000000,"control cap");return p().controls++;
@@ -52,7 +59,8 @@ class Builder{
     }
     std::size_t drain(std::size_t q,std::size_t from,unsigned take,std::vector<G::Delta> dst={}){
         auto next=fresh();std::vector<G::Delta> d{{from,take,true}};
-        d.insert(d.end(),dst.begin(),dst.end());pair(q,q,std::move(d));pair(q,next);return next;
+        d.insert(d.end(),dst.begin(),dst.end());drains_.push_back({p().rules.size(),q,next,d});
+        pair(q,q,std::move(d));pair(q,next);return next;
     }
     std::size_t move(std::size_t q,std::size_t from,std::size_t to,unsigned take=1,unsigned give=1){
         return drain(q,from,take,{{to,give,false}});
@@ -90,7 +98,7 @@ class Builder{
         const auto c=l_.currentGeneration,n=l_.nextGeneration,r=l_.generationRank,d=l_.generationDigit;
         q=scaleLane(q,r,3);
         auto loop=fresh(),digit=fresh(),end=fresh();
-        pair(q,loop);pair(loop,digit,{{c,1,true}},{{c,1,false}});pair(loop,end);
+        pair(q,loop);guard(loop,digit,c,1,true);guard(loop,end,c,0);
         digit=popLane(digit,c,d,2);
         digit=scaleLane(digit,r,3);
         auto add=fresh();pair(digit,add,{{r,1,false}});
@@ -105,9 +113,9 @@ class Builder{
         auto loop=fresh(),done=fresh(),one=fresh(),zero=fresh();
         pair(q,loop);auto a=popLane(loop,r,d,3);
         // trit 2 -> bit 1; trit 1 -> bit 0; trit 0 -> delimiter.
-        pair(a,one,{{d,2,true}});
-        pair(a,zero,{{d,1,true}});
-        pair(a,done);
+        guard(a,one,d,2);
+        guard(a,zero,d,1);
+        guard(a,done,d,0);
         auto b=scaleLane(one,c,2);pair(b,loop,{{c,1,false}});
         pair(scaleLane(zero,c,2),loop);
         return done;
@@ -162,6 +170,7 @@ public:
         if(packing==Packing::padded){while(l_.siteRadix<l_.sites.size())l_.siteRadix*=3;}
         else l_.siteRadix=static_cast<unsigned>(std::max(std::size_t(1),l_.sites.size()));
         l_.base=C::compile(std::move(skeleton),regs,mem);
+        drains_=G::extractPrivateDrains(p(),l_.base.source.size());
         l_.stack=p().scratch+1;l_.work=l_.stack+1;l_.arg=l_.stack+2;l_.siteLane=l_.stack+3;
         p().scratch=l_.siteLane;
         if(epochs){
@@ -176,12 +185,10 @@ public:
         // Descending exact remainder selection. Invalid site codes dead-end
         // in a distinguished nonboundary state; unreachable from valid seed.
         auto invalid=fresh();
-        if(!l_.sites.empty())pair(dispatch,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
-        else pair(dispatch,invalid);
+        guard(dispatch,invalid,l_.siteLane,static_cast<unsigned>(l_.sites.size()));
         for(std::size_t k=l_.sites.size();k-->0;){
             auto q=fresh();
-            if(k)pair(dispatch,q,{{l_.siteLane,static_cast<unsigned>(k),true}});
-            else pair(dispatch,q);
+            guard(dispatch,q,l_.siteLane,static_cast<unsigned>(k));
             const auto& site=l_.source[l_.sites[k]];
             if(site.op==T::Op::callLocal){
                 for(std::size_t j=site.b;j-->0;){
@@ -191,6 +198,7 @@ public:
             q=drain(q,site.dst,1);
             q=move(q,l_.arg,l_.source[l_.sites[k]].dst);pair(q,resumes[k]);
         }
+        G::validateDescendingGuard(guards_,dispatch,static_cast<unsigned>(l_.sites.size()));
         std::size_t k=0;
         for(std::size_t i=0;i<n;++i){
             const auto& row=l_.source[i];
@@ -209,7 +217,7 @@ public:
             }else if(row.op==T::Op::ret){
                 auto q=fresh(),failure=trap(i,T::Fault::stack);
                 // Sentinel 1 is the only empty value on admitted paths.
-                pair(i,q,{{l_.stack,3,true}},{{l_.stack,3,false}});pair(i,failure);
+                guard(i,q,l_.stack,3,true);guard(i,failure,l_.stack,0);
                 q=move(q,row.a,l_.arg);
                 if(epochs)q=popGeneration(q);
                 for(std::size_t j=0;j<regs;++j)q=drain(q,j,1);
@@ -218,7 +226,7 @@ public:
                 auto q=fresh();pair(i,q);
                 q=copyAdd(q,row.a,l_.arg);q=copyAdd(q,row.b,l_.arg);
                 auto overflow=fresh(),ok=fresh(),failure=trap(i,T::Fault::overflow);
-                pair(q,overflow,{{l_.arg,256,true}});pair(q,ok);
+                guard(q,overflow,l_.arg,256);guard(q,ok,l_.arg,0);
                 // On fault discard only private sum scratch, never dst,
                 // wrap witness, memory, effects or continuation.
                 pair(drain(overflow,l_.arg,1),failure);
@@ -230,28 +238,48 @@ public:
                 // Threshold guards in descending order, restoring the
                 // tested index in a fresh stage BEFORE the selected action.
                 // Zero extent faults unconditionally.
-                if(row.literal==0){pair(q,failure);}
+                if(row.literal==0){guard(q,failure,index,0);}
                 else{
-                    if(row.literal<256)pair(q,failure,{{index,row.literal,true}},{{index,row.literal,false}});
+                    if(row.literal<256)guard(q,failure,index,row.literal,true);
                     for(unsigned k=row.literal;k-->0;){
                         auto action=fresh();
-                        if(k)pair(q,action,{{index,k,true}},{{index,k,false}});
-                        else pair(q,action);
+                        guard(q,action,index,k,true);
                         const auto address=regs+base+k;
                         auto next=load?assign(action,address,row.dst):assign(action,row.a,address);
                         pair(next,success[i]);
                     }
                 }
+                G::validateDescendingGuard(guards_,q,row.literal==256?255:row.literal);
             }else if(row.op==T::Op::halt){
                 auto failure=trap(i,T::Fault::stack);
                 // Empty halt has no applicable fraction. Nonempty halt
                 // traps with no change to stack/register/memory lanes.
-                pair(i,failure,{{l_.stack,3,true}},{{l_.stack,3,false}});
+                guard(i,failure,l_.stack,3,true);
             }
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateLiteralTable(p());
+        G::validateGeneratedPairs(p(),l_.base.source.size());
+        G::validateDrainInventory(p(),drains_,l_.base.source.size());
+        G::validateGeneratedGuards(p(),guards_);
+        // Only original source instructions and their dedicated terminal
+        // traps may end a source macro. Auxiliary skeleton jumps and
+        // private intermediate controls are not source observations.
+        for(std::size_t i=0;i<n;++i){
+            const auto op=l_.source[i].op;
+            const auto& fibre=p().index[i];
+            need(fibre.size()==(op==T::Op::ret?2u:1u),"source entry fibre");
+            const auto expected=op==T::Op::ret||op==T::Op::halt?T::Fault::stack:
+                op==T::Op::checkedAdd?T::Fault::overflow:
+                op==T::Op::loadIndexed||op==T::Op::storeIndexed?T::Fault::memoryIndex:T::Fault::none;
+            need(l_.trapFault[i]==expected,"source trap class");
+            if(expected==T::Fault::none)
+                need(l_.trapPc[i]==std::numeric_limits<std::size_t>::max(),"unexpected trap port");
+            else need(l_.trapPc[i]>=l_.base.source.size()&&l_.trapPc[i]<p().controls&&
+                p().index[l_.trapPc[i]].empty(),"nonterminal generated trap");
+            if(op!=T::Op::ret&&op!=T::Op::halt)
+                need(p().rules[fibre.front()].delta.empty(),"source entry modifies lane");
+        }
     }
     // Append a finite original-rule macro for a fixed coordinate and
     // runtime ancestor depth. Its reverse stack uses the same radix chart,
@@ -282,9 +310,7 @@ public:
             return l_.siteRadix==1?q:pushOn(q,stack,l_.siteLane,l_.siteRadix);
         };
         auto dispatch=[&](std::size_t q,std::size_t k,std::size_t dest){
-            if(k)pair(q,dest,{{l_.siteLane,static_cast<unsigned>(k),true}},
-                            {{l_.siteLane,static_cast<unsigned>(k),false}});
-            else pair(q,dest);
+            guard(q,dest,l_.siteLane,static_cast<unsigned>(k),true);
         };
         auto owned=[&](std::size_t k){
             const auto& row=l_.source[l_.sites[k]];
@@ -292,17 +318,17 @@ public:
         };
         // Refuse a non-byte replacement before changing the rank.
         auto badValue=fresh();
-        pair(entry,badValue,{{value,256,true}},{{value,256,false}});
+        guard(entry,badValue,value,256,true);
         pair(drain(badValue,depth,1),failure);
-        pair(entry,loop,{{suffix,1,false}});
+        guard(entry,loop,value,0,false,{{suffix,1,false}});
         auto nonempty=fresh(),skip=fresh(),target=fresh();
-        pair(loop,nonempty,{{l_.stack,2,true}},{{l_.stack,2,false}});
-        pair(loop,badRestore);
-        pair(nonempty,skip,{{depth,1,true}});pair(nonempty,target);
+        guard(loop,nonempty,l_.stack,2,true);
+        guard(loop,badRestore,l_.stack,0);
+        guard(nonempty,skip,depth,1);guard(nonempty,target,depth,0);
         const auto regs=l_.base.registers;
         for(bool selected:{false,true}){
             auto q=sitePop(selected?target:skip,l_.stack);
-            pair(q,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+            guard(q,invalid,l_.siteLane,static_cast<unsigned>(l_.sites.size()));
             for(std::size_t k=l_.sites.size();k-->0;){
                 auto a=fresh();dispatch(q,k,a);
                 const auto n=owned(k);
@@ -317,6 +343,7 @@ public:
                 }
                 pair(sitePush(a,suffix),selected?goodRestore:loop);
             }
+            G::validateDescendingGuard(guards_,q,static_cast<unsigned>(l_.sites.size()));
         }
         // Reopen reverse frames in LIFO order. The site is popped first,
         // then the words in original push order, then the site is appended
@@ -325,10 +352,10 @@ public:
         for(bool ok:{false,true}){
             const auto restore=ok?goodRestore:badRestore;
             auto nonemptySuffix=fresh(),emptySuffix=fresh();
-            pair(restore,nonemptySuffix,{{suffix,2,true}},{{suffix,2,false}});
-            pair(restore,emptySuffix);
+            guard(restore,nonemptySuffix,suffix,2,true);
+            guard(restore,emptySuffix,suffix,0);
             auto q=sitePop(nonemptySuffix,suffix);
-            pair(q,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+            guard(q,invalid,l_.siteLane,static_cast<unsigned>(l_.sites.size()));
             for(std::size_t k=l_.sites.size();k-->0;){
                 auto a=fresh();dispatch(q,k,a);
                 for(std::size_t j=0;j<regs+owned(k);++j){
@@ -337,12 +364,15 @@ public:
                 }
                 pair(sitePush(a,l_.stack),restore);
             }
+            G::validateDescendingGuard(guards_,q,static_cast<unsigned>(l_.sites.size()));
             auto clear=drain(emptySuffix,suffix,1);
             pair(drain(clear,depth,1),ok?success:failure);
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateLiteralTable(p());
+        G::validateGeneratedPairs(p(),l_.base.source.size());
+        G::validateDrainInventory(p(),drains_,l_.base.source.size());
+        G::validateGeneratedGuards(p(),guards_);
         return {entry,success,failure,depth,value,suffix};
     }
     // Resolve stable owner identity to the actual current relative depth
@@ -373,13 +403,13 @@ public:
         equal(entry,holder,l_.currentGeneration,holderOK,refuse);
         pair(copyAdd(holderOK,l_.generationRank,rank),search);
         auto nonempty=fresh();
-        pair(search,nonempty,{{rank,2,true}},{{rank,2,false}});
-        pair(search,refuse);
+        guard(search,nonempty,rank,2,true);
+        guard(search,refuse,rank,0);
         // Reopen exactly one generation using the base-3 delimiter
         // and least-significant-first bit word used by call/return.
         auto loop=fresh(),one=fresh(),zero=fresh(),decoded=fresh();
         pair(nonempty,loop);auto q=popLane(loop,rank,digit,3);
-        pair(q,one,{{digit,2,true}});pair(q,zero,{{digit,1,true}});pair(q,decoded);
+        guard(q,one,digit,2);guard(q,zero,digit,1);guard(q,decoded,digit,0);
         pair(scaleLane(one,candidate,2),loop,{{candidate,1,false}});
         pair(scaleLane(zero,candidate,2),loop);
         auto miss=fresh();
@@ -390,7 +420,9 @@ public:
         pair(drain(clean,edit.depth,1),edit.failure);
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateLiteralTable(p());
+        G::validateGeneratedPairs(p(),l_.base.source.size());
+        G::validateDrainInventory(p(),drains_,l_.base.source.size());
+        G::validateGeneratedGuards(p(),guards_);
         return {edit,entry,owner,holder};
     }
     Layout finish(){return std::move(l_);}
@@ -487,7 +519,19 @@ struct EpochHistory {
     std::vector<Nat> suspended;
     bool operator==(const EpochHistory&)const=default;
 };
+// Every live generation is distinct, strictly increasing along the
+// suspended path, and below the monotonically issued next generation.
+inline bool epochInvariant(const EpochHistory& e){
+    if(e.current<0||e.next<=e.current)return false;
+    Nat last=-1;
+    for(const auto& g:e.suspended){
+        if(g<=last||g>=e.current)return false;
+        last=g;
+    }
+    return true;
+}
 inline EpochHistory epochStep(EpochHistory e,T::Op op,T::Status result){
+    need(epochInvariant(e),"invalid epoch history");
     if(result==T::Status::trapped)return e;
     if(op==T::Op::call||op==T::Op::callLocal){
         e.suspended.push_back(e.current);e.current=e.next;++e.next;
@@ -505,15 +549,201 @@ inline Nat packEpochs(const std::vector<Nat>& generations){
     return rank;
 }
 inline bool epochMatches(const Layout& l,const G::State& s,const EpochHistory& e){
-    return l.epochs&&s.lanes.size()==l.base.rules.scratch+1&&
+    return l.epochs&&epochInvariant(e)&&s.lanes.size()==l.base.rules.scratch+1&&
         wide::value(s.lanes[l.currentGeneration])==e.current&&
         wide::value(s.lanes[l.nextGeneration])==e.next&&
         wide::value(s.lanes[l.generationRank])==packEpochs(e.suspended);
 }
 inline std::optional<std::size_t> ownerDepth(const EpochHistory& e,const Nat& generation){
+    if(!epochInvariant(e))return std::nullopt;
     for(std::size_t d=0;d<e.suspended.size();++d)
         if(e.suspended[e.suspended.size()-1-d]==generation)return d;
     return std::nullopt;
+}
+// Independent literal clock for every non-continuation source opcode.
+// Count actual ordinary or wide auxiliary entry/exit, ordered guard,
+// copy, clear and move stages; never consult compressed replay receipts.
+// Phi values come from the AFTER-op, BEFORE-phi register snapshot.
+inline std::optional<Nat> arithmeticSourceClock(const Layout& l,const T::State& source){
+    const auto& row=l.source.at(source.pc);
+    const auto op=row.op;
+    auto regs=source.regs;
+    auto val=[](const T::Word& w)->Nat{return wide::value(w.digits());};
+    const T::Edge* edge=&row.yes;
+    Nat cost=0;
+    switch(op){
+    case T::Op::constant:
+        cost=2*val(regs.at(row.dst))+8;regs.at(row.dst)=T::Word(row.literal);break;
+    case T::Op::add:{
+        const Nat sum=val(regs.at(row.a))+val(regs.at(row.b));
+        const Nat residual=sum%256;
+        const Nat wrap=!source.wraps.empty()&&source.wraps.back()?1:0;
+        cost=4*sum+2*wrap+2*val(regs.at(row.dst))+2*residual+20;
+        regs.at(row.dst)=T::Word(residual.convert_to<unsigned>());break;}
+    case T::Op::checkedAdd:{
+        const Nat sum=val(regs.at(row.a))+val(regs.at(row.b));
+        if(sum>=256)return Nat(6*sum-496);
+        cost=6*sum+2*val(regs.at(row.dst))+22;
+        regs.at(row.dst)=T::Word(sum.convert_to<unsigned>());break;}
+    case T::Op::load:{
+        const auto& word=source.memory.at(row.a);
+        cost=2*val(regs.at(row.dst))+4*val(word)+10;regs.at(row.dst)=word;break;}
+    case T::Op::store:
+        cost=2*val(source.memory.at(row.dst))+4*val(regs.at(row.a))+10;break;
+    case T::Op::loadIndexed:case T::Op::storeIndexed:{
+        const bool load=op==T::Op::loadIndexed;
+        const Nat index=val(regs.at(load?row.a:row.b));
+        if(index>=row.literal)return Nat(4);
+        const auto addr=(load?row.b:row.dst)+index.convert_to<std::size_t>();
+        const auto& word=source.memory.at(addr);
+        if(load){
+            cost=2*val(regs.at(row.dst))+4*val(word)+16;regs.at(row.dst)=word;
+        }else cost=2*val(word)+4*val(regs.at(row.a))+16;
+        break;}
+    case T::Op::jump:cost=4;break;
+    case T::Op::branchZero:
+        cost=6;edge=regs.at(row.a).zero()?&row.yes:&row.no;break;
+    case T::Op::emit:{
+        const Nat previous=source.effects.empty()?Nat(0):val(source.effects.back());
+        cost=2*previous+4*val(regs.at(row.a))+10;break;}
+    default:return std::nullopt;
+    }
+    for(const auto& p:edge->phi)
+        cost+=6*val(regs.at(p.src))+2*val(regs.at(p.dst))+8;
+    return cost;
+}
+// Original call-site codes are historical identities. Two different
+// sites can decode to equal source Frame values (same resume and dst).
+// Reconstruct the code path from actual source occurrences, not by
+// inverting the projected Frame or guessing from its saved words.
+using SiteHistory=std::vector<std::size_t>;
+inline SiteHistory siteStep(const Layout& l,SiteHistory sites,const T::State& before,const T::State& after){
+    if(after.status==T::Status::trapped)return sites;
+    const auto op=l.source.at(before.pc).op;
+    if(op==T::Op::call||op==T::Op::callLocal){
+        const auto it=std::find(l.sites.begin(),l.sites.end(),before.pc);
+        need(it!=l.sites.end(),"missing original call site");
+        sites.push_back(static_cast<std::size_t>(it-l.sites.begin()));
+    }else if(op==T::Op::ret){
+        need(!sites.empty(),"site history return");sites.pop_back();
+    }
+    return sites;
+}
+inline std::optional<Nat> packSourceFrames(const Layout& l,const T::State& source,const SiteHistory& sites){
+    if(sites.size()!=source.stack.size()||l.wordRadix<256||!l.siteRadix)return std::nullopt;
+    Nat rank=1;
+    for(std::size_t j=0;j<sites.size();++j){
+        const auto site=sites[j];if(site>=l.sites.size()||site>=l.siteRadix)return std::nullopt;
+        const auto& row=l.source.at(l.sites[site]);const auto& frame=source.stack[j];
+        if(row.op!=T::Op::call&&row.op!=T::Op::callLocal)return std::nullopt;
+        const auto owned=row.op==T::Op::callLocal?row.b:0;
+        if(frame.dst!=row.dst||frame.resume!=row.no||frame.saved.size()!=l.base.registers||
+           frame.savedMemory.size()!=owned)return std::nullopt;
+        for(const auto& w:frame.savedMemory)rank=rank*l.wordRadix+wide::value(w.digits());
+        for(const auto& w:frame.saved)rank=rank*l.wordRadix+wide::value(w.digits());
+        rank=rank*l.siteRadix+site;
+    }
+    return rank;
+}
+// Independent continuation clock, computed from original source words,
+// original site history and issuance history, never from graph segments.
+// Arithmetic on ranks is arbitrary precision. This is an oracle, not
+// an alternate execution engine or a physical running-time estimate.
+inline std::optional<Nat> continuationSourceClock(const Layout& l,const T::State& t,
+        const SiteHistory& sites,const EpochHistory& e){
+    const auto& row=l.source.at(t.pc);const auto op=row.op;
+    if(op!=T::Op::call&&op!=T::Op::callLocal&&op!=T::Op::ret&&op!=T::Op::halt)return std::nullopt;
+    auto packed=packSourceFrames(l,t,sites);need(bool(packed),"clock frame chart");
+    if(l.epochs)need(epochInvariant(e)&&e.suspended.size()==t.stack.size(),"clock epoch chart");
+    if(op==T::Op::halt)return Nat(t.stack.empty()?0:2);
+    if(op==T::Op::ret&&t.stack.empty())return Nat(2);
+    Nat rank=*packed,cost=2;
+    auto val=[](const T::Word& w)->Nat{return wide::value(w.digits());};
+    auto scale=[&](Nat& x,unsigned radix){cost+=2*(x+x*radix)+4;x*=radix;};
+    auto push=[&](Nat& x,unsigned radix,const Nat& d){scale(x,radix);cost+=2*d+2;x+=d;};
+    auto pop=[&](Nat& x,unsigned radix)->Nat{
+        Nat q=x/radix,d=x%radix;cost+=2*(2*q+d)+6;x=q;return d;
+    };
+    auto phi=[&](const std::vector<T::Word>& snapshot,const T::Edge& edge){
+        cost+=4; // auxiliary admission and final edge pair
+        for(const auto& p:edge.phi)cost+=6*val(snapshot.at(p.src))+2*val(snapshot.at(p.dst))+8;
+    };
+    if(op==T::Op::call||op==T::Op::callLocal){
+        const Nat argument=val(t.regs.at(row.a));cost+=4*argument+4;
+        if(l.epochs){
+            Nat generation=e.current,grank=packEpochs(e.suspended);
+            scale(grank,3);cost+=2;
+            while(generation!=0){
+                cost+=2;const Nat bit=pop(generation,2);
+                scale(grank,3);cost+=2;++grank;
+                cost+=2*bit+2;grank+=bit;cost+=2;
+            }
+            cost+=2+4*e.next+4+2;
+        }
+        if(op==T::Op::callLocal)
+            for(std::size_t j=0;j<row.b;++j)push(rank,l.wordRadix,val(t.memory.at(j)));
+        for(const auto& w:t.regs)push(rank,l.wordRadix,val(w));
+        if(l.siteRadix>1)scale(rank,l.siteRadix);
+        cost+=2+2*argument+2+2;
+        auto snapshot=t.regs;for(auto& w:snapshot)w=T::Word(0);
+        snapshot.at(0)=t.regs.at(row.a);phi(snapshot,row.yes);
+        return cost;
+    }
+    const Nat result=val(t.regs.at(row.a));cost+=2*result+2;
+    if(l.epochs){
+        Nat grank=packEpochs(e.suspended),acc=0;
+        cost+=2*e.current+2+2;
+        for(;;){
+            const Nat trit=pop(grank,3);cost+=2;
+            if(trit==0)break;
+            scale(acc,2);cost+=2;acc+=trit-1;
+        }
+        need(acc==e.suspended.back(),"clock generation inverse");
+    }
+    for(std::size_t j=0;j<t.regs.size();++j)cost+=2*(j==row.a?Nat(0):val(t.regs[j]))+2;
+    cost+=2;
+    const auto site=sites.back();
+    if(l.siteRadix>1)need(pop(rank,l.siteRadix)==site,"clock site inverse");
+    const auto& frame=t.stack.back();
+    for(std::size_t j=frame.saved.size();j-->0;)need(pop(rank,l.wordRadix)==val(frame.saved[j]),"clock register inverse");
+    cost+=2; // selected site guard
+    for(std::size_t j=frame.savedMemory.size();j-->0;){
+        cost+=2*val(t.memory.at(j))+2;
+        need(pop(rank,l.wordRadix)==val(frame.savedMemory[j]),"clock owned inverse");
+    }
+    cost+=2*val(frame.saved.at(frame.dst))+2+2*result+2+2;
+    auto snapshot=frame.saved;snapshot.at(frame.dst)=t.regs.at(row.a);
+    phi(snapshot,frame.resume);return cost;
+}
+// Exhaustive admitted-source clock gate. Unsupported operations must
+// not silently skip the independent check when the compiler grows.
+inline Nat sourceClock(const Layout& l,const T::State& t,
+        const SiteHistory& sites,const EpochHistory& epochs){
+    if(auto cost=arithmeticSourceClock(l,t))return *cost;
+    if(auto cost=continuationSourceClock(l,t,sites,epochs))return *cost;
+    throw std::logic_error("no independent source clock for opcode");
+}
+// Exact complete valuation relation at an independently interpreted
+// source boundary. The occurrence/status is not recovered from the
+// valuation alone. Last effect/wrap lanes are projections of the
+// retained source logs; history itself remains in source replay.
+inline bool sourceMatches(const Layout& l,const G::State& s,const T::State& t,const SiteHistory& sites){
+    if(!boundary(l,s)||t.pc>=l.source.size()||t.regs.size()!=l.base.registers||t.memory.size()!=l.base.memory)return false;
+    const auto trap=trapSource(l,s.pc);
+    if(t.status==T::Status::trapped){
+        if(!trap||*trap!=t.pc||l.trapFault[t.pc]!=t.fault)return false;
+    }else{
+        if(trap||s.pc!=t.pc||t.fault!=T::Fault::none)return false;
+        if(t.status==T::Status::halted&&(l.source[t.pc].op!=T::Op::halt||!t.stack.empty()||G::scan(l.base.rules,s).second))return false;
+    }
+    for(std::size_t i=0;i<t.regs.size();++i)if(s.lanes[i]!=t.regs[i].digits())return false;
+    for(std::size_t i=0;i<t.memory.size();++i)if(s.lanes[t.regs.size()+i]!=t.memory[i].digits())return false;
+    const Nat wrap=!t.wraps.empty()&&t.wraps.back()?1:0;
+    if(wide::value(s.lanes[l.base.wrap])!=wrap)return false;
+    const Nat effect=t.effects.empty()?Nat(0):wide::value(t.effects.back().digits());
+    if(wide::value(s.lanes[l.base.effect])!=effect)return false;
+    auto rank=packSourceFrames(l,t,sites);
+    return rank&&wide::value(s.lanes[l.stack])==*rank;
 }
 // The original finite mixed-radix carrier has site-dependent frame
 // width. Reopen an ancestor without materialising unrelated frame words.

@@ -66,4 +66,39 @@ function evaluate(g,input,budget=1000){
  }
  return {pc,registers:regs,memory,effects,wraps,source_steps:steps,status:trapped?"trapped":halted?"halted":"live_prefix",...(g.rows.some(r=>["call","callLocal","ret","checkedAdd","loadIndexed","storeIndexed"].includes(r.op))?{fault,stack}: {})};
 }
-module.exports={validate,wire,evaluate,ops};
+// One source-observation chart for the original JS interpreter, direct
+// typed driver and both native checkpoint modes. Wide output must retain
+// explicit fault/stack; the restricted carrier has neither by construction.
+// Native suspended frames flatten resume.target/phi; no frame field is lost.
+function sourceObservation(s,requireWide=false){
+ need(s&&Number.isSafeInteger(s.pc)&&s.pc>=0&&Number.isSafeInteger(s.source_steps)&&s.source_steps>=0,"source observation coordinate");
+ need(["live_prefix","halted","trapped"].includes(s.status),"source observation status");
+ for(const k of ["registers","memory","effects","wraps"])need(Array.isArray(s[k]),"missing source observation "+k);
+ if(requireWide)need(Number.isSafeInteger(s.fault)&&Array.isArray(s.stack),"missing wide source observation");
+ if(Object.hasOwn(s,"fault"))nat(s.fault,8);
+ if(Object.hasOwn(s,"stack"))need(Array.isArray(s.stack),"source stack");
+ const fault=s.fault??0,stack=s.stack??[];
+ nat(fault,8);need(Array.isArray(stack),"source stack");
+ need((s.status==="trapped")===(fault!==0),"source status/fault");
+ const frames=stack.map(f=>{
+  const resume=f.resume??{target:f.target,phi:f.phi};
+  need(resume&&Number.isSafeInteger(resume.target)&&Array.isArray(resume.phi)&&Number.isSafeInteger(f.dst)&&Array.isArray(f.saved),"source frame");
+  if(Object.hasOwn(f,"saved_memory"))need(Array.isArray(f.saved_memory),"saved memory words");
+  return {resume:{target:resume.target,phi:resume.phi},dst:f.dst,saved:f.saved,
+   ...(Object.hasOwn(f,"saved_memory")?{saved_memory:f.saved_memory}:{})};
+ });
+ return {pc:s.pc,registers:s.registers,memory:s.memory,effects:s.effects,wraps:s.wraps,
+  source_steps:s.source_steps,status:s.status,fault,stack:frames};
+}
+// Raw valuation readout has its own PC, in particular at generated trap
+// ports. Decode just the original byte-valued register/memory prefix.
+function valuationWords(point,g){
+ const n=g.registers+g.memory;
+ need(point&&Array.isArray(point.lanes)&&point.lanes.length>=n,"valuation prefix");
+ const words=point.lanes.slice(0,n).map(ds=>{
+  need(Array.isArray(ds)&&ds.every(d=>d===-1||d===0||d===1),"valuation digits");
+  return nat(ds.reduceRight((a,d)=>3*a+d,0),255);
+ });
+ return {registers:words.slice(0,g.registers),memory:words.slice(g.registers)};
+}
+module.exports={validate,wire,evaluate,ops,sourceObservation,valuationWords};

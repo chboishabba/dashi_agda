@@ -87,9 +87,9 @@ inline int run(int argc,char** argv){
         std::cout<<"]}\n";return 0;
     }
     if(cmd=="source-point"){
-        auto k=parseSmall(argv[4]);auto s=h.sourcePoint(k);require(bool(s),"source point outside prefix");
-        std::cout<<"{\"source_steps\":"<<k<<',';source(*s);
-        if(h.layout().epochs){auto e=h.epochPoint(k);require(bool(e),"epoch point");std::cout<<',';epochFields(*e);}
+        auto k=parseSmall(argv[4]);auto s=h.sourceBoundary(k);require(bool(s),"source point outside prefix");
+        std::cout<<"{\"source_steps\":"<<k<<',';source(s->source);
+        if(s->epochs){std::cout<<',';epochFields(*s->epochs);}
         std::cout<<"}\n";return 0;
     }
     const auto old=h.records().size();bool complete=true;

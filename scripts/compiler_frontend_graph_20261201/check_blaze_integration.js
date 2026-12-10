@@ -11,7 +11,7 @@ const fixtures={
  hf_loop:{inputs:[[0],[1],[255]],want:()=>0},
  hf_memory_array:{inputs:[[0,0],[1,2],[42,7],[127,128]],want:([a,b])=>(a+b)&255}
 };
-const receipt={schema:"hf-blaze-integration-v1",upstream:m.source_blob,rows:[],missing:[]};
+const receipt={schema:"hf-blaze-integration-v1",upstream:m.source_blob,rows:[],missing:[],execution_scope:"capability-indexed control capture",common_checks:0,wide_only_checks:0};
 let serial=0;
 // Detect recurrence in the actual lowered CFG, not the fixture name.
 // Kahn elimination is independent of runtime execution and bounds.
@@ -33,6 +33,51 @@ function programWire(g){
  for(const r of g.rows)lines.push([r.op,r.dst,r.a,r.b,r.literal,edge(r.yes),edge(r.no)].join(" "));
  return lines.join("\n")+"\n";
 }
+// The direct text driver admits only this original entry-zero opcode set.
+// The aggregate cfg checkpoint uses the same literal rule compiler; widecfg
+// admits the extended stack/guard operations with its own checked history.
+const commonOps=new Set(["constant","add","load","store","jump","branchZero","emit","halt"]);
+function capability(g){
+ const extended=[...new Set(g.rows.map(r=>r.op).filter(op=>!commonOps.has(op)))].sort();
+ return {common:g.entry===0&&extended.length===0,extended,entry:g.entry};
+}
+function sourceProjection(native,js,wide=false){
+ assert.deepEqual(C.sourceObservation(native,wide),C.sourceObservation(js));
+}
+function checkpointRun(kind,g,input,stem,js){
+ const wire=stem+".bin",ck=stem+".ck";
+ fs.writeFileSync(wire,C.wire(g,input));
+ const wide=kind==="widecfg",init=call(hf,"init",kind,ck,wire);
+ sourceProjection(init,C.evaluate(g,input,0),wide);
+ const first=call(hf,"resume",kind,ck,"1");
+ sourceProjection(first,C.evaluate(g,input,1),wide);
+ const prefix=call(hf,"verify",kind,ck);
+ sourceProjection(prefix,C.evaluate(g,input,1),wide);
+ assert.equal(prefix.microclock,first.microclock);
+ const prefixPoint=call(hf,"point",kind,ck,String(first.microclock));
+ assert.equal(prefixPoint.pc,first.pc);
+ assert.equal(String(prefixPoint.microclock),String(first.microclock));
+ sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1),wide);
+ const end=call(hf,"resume",kind,ck,"1000");
+ sourceProjection(end,js,wide);
+ const final=call(hf,"verify",kind,ck);
+ sourceProjection(final,js,wide);
+ assert.equal(final.microclock,end.microclock);
+ const point=call(hf,"point",kind,ck,String(end.microclock));
+ assert.equal(point.pc,end.pc);
+ assert.equal(String(point.microclock),String(end.microclock));
+ assert.deepEqual(C.valuationWords(point,g),{registers:js.registers,memory:js.memory});
+ sourceProjection(call(hf,"source-point",kind,ck,String(end.source_steps)),js,wide);
+ // Retain a historical prefix coordinate, not only the final endpoint.
+ const reopened=call(hf,"point",kind,ck,String(first.microclock));
+ assert.deepEqual(reopened,prefixPoint);
+ sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1),wide);
+ const replay=call(hf,"resume",kind,ck,"1");
+ sourceProjection(replay,js,wide);
+ assert.equal(replay.microclock,end.microclock);
+ return {first,end,wire_sha256:crypto.createHash("sha256").update(fs.readFileSync(wire)).digest("hex"),
+  checkpoint_sha256:crypto.createHash("sha256").update(fs.readFileSync(ck)).digest("hex")};
+}
 for(const entry of m.records){
  assert(/^\d{4}$/.test(entry.id));
  const dir=path.join(records,entry.id);
@@ -49,25 +94,47 @@ for(const entry of m.records){
   if(name==="hf_branch")assert(g.rows.some(r=>r.op==="branchZero"),"actual branch absent");
   if(name==="hf_loop")assert(hasCycle(g),"actual recurrent CFG absent");
   fs.writeFileSync(path.join(out,entry.id+"-cfg.json"),JSON.stringify(g,null,2)+"\n");
-  const program=path.join(out,entry.id+"-cfg.program");fs.writeFileSync(program,programWire(g));
+  const cap=capability(g);row.capability=cap;row.capture_hashes=entry.hashes;
+  const program=path.join(out,entry.id+"-cfg.program");
+  if(cap.common)fs.writeFileSync(program,programWire(g));
   for(let i=0;i<spec.inputs.length;i++){
    const input=spec.inputs[i],stem=path.join(out,entry.id+"-"+i),want=spec.want(input),js=C.evaluate(g,input,1000);
    assert.equal(js.status,"halted");assert.equal(js.registers[0],want);
-   const end=call(typed,program,"1000",...input.map(String));assert(end.verified);assert.equal(end.status,"halted");assert.equal(end.registers[0],want);
-   for(const k of Object.keys(js))assert.deepEqual(end[k],js[k],k);
-   if(name==="hf_branch"||name==="hf_loop")assert(end.microclock>0,"no FRACTRAN transitions exercised");
+   const checkpoint=checkpointRun(cap.common?"cfg":"widecfg",g,input,stem,js),end=checkpoint.end;
+   assert.equal(end.status,"halted");assert.equal(end.registers[0],want);
+   let direct=null;
+   if(cap.common){
+    const first=call(typed,program,"1",...input.map(String));
+    assert(first.verified);sourceProjection(first,C.evaluate(g,input,1));
+    assert.equal(String(first.microclock),String(checkpoint.first.microclock));
+    direct=call(typed,program,"1000",...input.map(String));
+    assert(direct.verified);sourceProjection(direct,js);
+    assert.equal(String(direct.microclock),String(end.microclock));
+    assert.equal(direct.source_observation_verified,true);assert.equal(first.source_observation_verified,true);
+   }
+   // Segment counts are not equated: the direct driver counts source steps,
+   // while cfg checkpoint counts certified compressed rule segments.
+   if(name==="hf_branch"||name==="hf_loop")assert(BigInt(end.microclock)>0n,"no FRACTRAN transitions exercised");
   if(entry.projection==="graph"){
     const pure=JSON.parse(fs.readFileSync(path.join(dir,"graph.json"),"utf8"));assert.equal(F.evaluate(pure,input).value,want);
     call(hf,"init","graph",stem+".graph.ck",path.join(dir,"graph.bin"),...input.map(String));
     assert.equal(call(hf,"resume","graph",stem+".graph.ck","1000").output,want);
    }
-   row.checks.push({input,want,source_steps:end.source_steps,microclock:end.microclock,segments:end.segments});
+   row.checks.push({input,want,source_steps:end.source_steps,microclock:end.microclock,segments:end.segments,
+    checkpoint_kind:cap.common?"cfg":"widecfg",direct_typed_checked:cap.common,
+    direct_typed_microclock:direct?.microclock??null,direct_typed_segments:direct?.segments??null,
+    wire_sha256:checkpoint.wire_sha256,checkpoint_sha256:checkpoint.checkpoint_sha256,
+    prefix_checkpoint_verified:true,historical_point_reopened:true,terminal_replay_verified:true});
   }
   if(name==="hf_loop")assert(row.checks.slice(1).every(c=>c.source_steps>row.checks[0].source_steps),"nonzero inputs did not traverse additional loop steps");
   row.status="passed";
  }catch(e){row.status="refused_or_failed";row.reason=String(e)}
 }
 receipt.missing=Object.keys(fixtures).filter(n=>!receipt.rows.some(r=>r.name===n&&r.status==="passed"));
-receipt.accepted=receipt.missing.length===0&&receipt.rows.every(r=>r.status==="passed");
+receipt.common_checks=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.checks).filter(c=>c.direct_typed_checked).length;
+receipt.wide_only_checks=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.checks).filter(c=>!c.direct_typed_checked).length;
+receipt.extended_opcodes_present_in_passed_programs=receipt.rows.filter(r=>r.status==="passed").flatMap(r=>r.capability.extended).filter((op,i,a)=>a.indexOf(op)===i).sort();
+receipt.extended_profile_acceptance_scope="separate linked and guarded P0 campaign";
+receipt.accepted=receipt.missing.length===0&&receipt.rows.every(r=>r.status==="passed")&&receipt.common_checks>0;
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
 if(!receipt.accepted)process.exitCode=1;
