@@ -232,3 +232,33 @@ module FiniteFluxSeam where
   noMassOnlyStep g law = differentNext
     (trans (sym (law medium medium medium))
       (trans (cong g sameOldMass) (law empty medium full)))
+
+
+  -- Same mass AND every permutation-invariant moment, different
+  -- boundary order. A quadratic moment is not a complete flux state.
+  open import Data.Nat.Base using (_*_)
+  quadratic : Cell → Cell → Cell → ℕ
+  quadratic a b c =
+    amount a * amount a +n amount b * amount b +n amount c * amount c
+
+  samePermutedMass : block empty medium full ≡ block full medium empty
+  samePermutedMass = refl
+
+  samePermutedQuadratic :
+    quadratic empty medium full ≡ quadratic full medium empty
+  samePermutedQuadratic = refl
+
+  permutedNext : nextBlock medium full medium empty ≡ 13
+  permutedNext = refl
+
+  differentPermutedNext :
+    nextBlock medium empty medium full ≡ nextBlock medium full medium empty → ⊥
+  differentPermutedNext ()
+
+  noMassQuadraticOnlyStep : (g : ℕ → ℕ → ℕ) →
+    (∀ a b c → g (block a b c) (quadratic a b c) ≡ nextBlock medium a b c) →
+    ⊥
+  noMassQuadraticOnlyStep g law = differentPermutedNext
+    (trans (sym (law empty medium full))
+      (trans (cong₂ g samePermutedMass samePermutedQuadratic)
+        (law full medium empty)))
