@@ -220,3 +220,34 @@ module VerticalIncidentFacet where
       -q ((one -q t) *q a +q t *q b)
       ≡ (one -q t) *q da +q t *q db
   affineEndpointDefect a b da db t one = solve-∀
+
+
+-- Two-transverse-coordinate planar refraction continuation.
+-- For gradient g, the fixed-facet Jacobian is I + c g g^T,
+-- c>=0 for vertical incidence into higher index. Its determinant
+-- cannot vanish inside the facet; neighboring facets can overlap.
+-- Smooth-surface criticality involves derivatives of the normals.
+module PlanarFacetJacobian where
+  open import Data.Rational.Base using (ℚ) renaming (1ℚ to 1q; _+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  determinant : ∀ (x y c : ℚ) →
+    (1q +q c *q x *q x) *q (1q +q c *q y *q y)
+      -q (c *q x *q y) *q (c *q x *q y)
+    ≡ 1q +q c *q (x *q x +q y *q y)
+  determinant x y c = solve-∀
+
+  rootRatioNumerator : ∀ (d x y a r s : ℚ) →
+    x *q (s -q a *q d) *q (d *q r +q a *q (x *q x +q y *q y))
+      -q x *q (r -q a *q d) *q (d *q s +q a *q (x *q x +q y *q y))
+    ≡ a *q x *q (d *q d +q x *q x +q y *q y) *q (s -q r)
+  rootRatioNumerator d x y a r s = solve-∀
+
+  -- Barycentric interpolation carries the same source-coordinate
+  -- error through all three vertices, even at degenerate projection.
+  -- Nonnegative weights summing to one imply the common max bound.
+  barycentricDefect : ∀ (u v w a b c da db dc : ℚ) →
+    (u *q (a +q da) +q v *q (b +q db) +q w *q (c +q dc))
+      -q (u *q a +q v *q b +q w *q c)
+    ≡ u *q da +q v *q db +q w *q dc
+  barycentricDefect u v w a b c da db dc = solve-∀
