@@ -438,8 +438,7 @@ theorem actual_strip_count_upper
 
 -- The cubic address retains the exact same T, not a sampled height.
 -- x=T^(-1/3) and T*x^3=1 is its exact geometric relation.
-theorem actual_normalized_shifted_count
-    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+theorem actual_normalized_strip_count
     {T x : ℝ} (hT : 100000≤T) (hx : 0<x) (hxe : x≤0.022)
     (hTx : T*x^3=1) :
     closedCount (LZeros (LSeam_of hq hp)) T/T ≤
@@ -508,7 +507,7 @@ theorem actual_normalized_shifted_count
     dsimp [N]
     rw [← closedCarrier_count χ hq hp T]
     positivity
-  have hc := actual_count_shifted_upper χ hq hp hGRH hT0.le hd hw hC
+  have hc := actual_strip_count_upper χ hq hp hT0.le hd hw hC
   have hc' := (le_div_iff₀ hatan).1 hc
   have hcost : Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log (T+d)-1+
       2/(w-1/2)+2/(w+1/2)≤R+6*x := by
@@ -539,6 +538,16 @@ theorem actual_normalized_shifted_count
   exact hnormalized.trans (normalized_count_budget hR hx.le hxe hp hp')
 
 
+-- Compatibility wrapper: the old GRH premise is not used.
+theorem actual_normalized_shifted_count
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T x : ℝ} (hT : 100000≤T) (hx : 0<x) (hxe : x≤0.022)
+    (hTx : T*x^3=1) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      x*(0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) :=
+  actual_normalized_strip_count χ hq hp hT hx hxe hTx
+
 -- Exact address of the original height, also reused for the Abel endpoint.
 theorem shifted_height_cubic_address {T : ℝ} (hT : 100000≤T) :
     0<T^(-(1/3:ℝ)) ∧ T^(-(1/3:ℝ))≤0.022 ∧
@@ -566,15 +575,23 @@ theorem shifted_height_cubic_address {T : ℝ} (hT : 100000≤T) :
 
 -- Literal all-real-height interface; the cubic address is constructed,
 -- not supplied as an additional analytic hypothesis.
-theorem actual_normalized_shifted_count_rpow
-    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+theorem actual_normalized_strip_count_rpow
     {T : ℝ} (hT : 100000≤T) :
     closedCount (LZeros (LSeam_of hq hp)) T/T ≤
       (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
       T^(-(1/3:ℝ))*
         (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
   obtain ⟨hx,hxe,hTx⟩ := shifted_height_cubic_address hT
-  exact actual_normalized_shifted_count χ hq hp hGRH hT hx hxe hTx
+  exact actual_normalized_strip_count χ hq hp hT hx hxe hTx
+
+theorem actual_normalized_shifted_count_rpow
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T : ℝ} (hT : 100000≤T) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      T^(-(1/3:ℝ))*
+        (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) :=
+  actual_normalized_strip_count_rpow χ hq hp hT
 
 #print axioms stripKernel_width_split
 #print axioms arctan_nonneg_concave
@@ -582,5 +599,7 @@ theorem actual_normalized_shifted_count_rpow
 #print axioms strip_window_kernel_lower
 #print axioms actual_strip_closed_count_le
 #print axioms actual_strip_count_upper
+#print axioms actual_normalized_strip_count
+#print axioms actual_normalized_strip_count_rpow
 
 end Dashi.GRHEPShiftedCountExact
