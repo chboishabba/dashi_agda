@@ -138,3 +138,93 @@ module SyntaxEdges161 where
 
   originalEdgesLength : ∀ f → length (originalEdges f) ≡ nodes f
   originalEdgesLength f = recordsLength f one nothing
+
+
+-- §162 ordered allocation of the original owner rows and paired edge
+-- rows. Actual column-incidence transport is a separate literal stage.
+module GateSchedule162 where
+  open import Data.List.Base using (List; []; _∷_; _++_; length)
+  import Data.List.Properties as ListP
+  import Data.Nat.Properties as NatP
+
+  data RowKind : Set where
+    ownerRow edgeZero edgeOne : RowKind
+
+  owners : Nat → List RowKind
+  owners zero = []
+  owners (suc n) = ownerRow ∷ owners n
+
+  edgeRows : Nat → List RowKind
+  edgeRows zero = []
+  edgeRows (suc n) = edgeZero ∷ edgeOne ∷ edgeRows n
+
+  twice : Nat → Nat
+  twice zero = zero
+  twice (suc n) = suc (suc (twice n))
+
+  ownersLength : ∀ n → length (owners n) ≡ n
+  ownersLength zero = refl
+  ownersLength (suc n) = cong suc (ownersLength n)
+
+  edgeRowsLength : ∀ n → length (edgeRows n) ≡ twice n
+  edgeRowsLength zero = refl
+  edgeRowsLength (suc n) = cong (λ k → suc (suc k)) (edgeRowsLength n)
+
+  rowSchedule : Nat → Nat → List RowKind
+  rowSchedule g e = owners g ++ edgeRows e
+
+  rowScheduleLength : ∀ g e → length (rowSchedule g e) ≡ g + twice e
+  rowScheduleLength g e = trans (ListP.length-++ (owners g))
+    (cong₂ _+_ (ownersLength g) (edgeRowsLength e))
+
+  -- Each local truth-table alternative emits its actual value and
+  -- requested input values. The §158 complementary incidence lemma
+  -- edgeAgrees is unchanged; no extra SAT reduction is introduced.
+  record Alternative : Set where
+    constructor alt
+    field
+      out : Bool
+      inputs : List Bool
+
+  syntaxTable : Cook.BooleanFormula → List Alternative
+  syntaxTable (Cook.formulaVar i) =
+    alt false (false ∷ []) ∷ alt true (true ∷ []) ∷ []
+  syntaxTable (Cook.constant b) = alt b [] ∷ []
+  syntaxTable (Cook.negate f) =
+    alt true (false ∷ []) ∷ alt false (true ∷ []) ∷ []
+  syntaxTable (Cook.conjunction f g) =
+    alt false (false ∷ false ∷ []) ∷
+    alt false (false ∷ true ∷ []) ∷
+    alt false (true ∷ false ∷ []) ∷
+    alt true (true ∷ true ∷ []) ∷ []
+  syntaxTable (Cook.disjunction f g) =
+    alt false (false ∷ false ∷ []) ∷
+    alt true (false ∷ true ∷ []) ∷
+    alt true (true ∷ false ∷ []) ∷
+    alt true (true ∷ true ∷ []) ∷ []
+
+  sharedTable : List Alternative
+  sharedTable = alt false [] ∷ alt true [] ∷ []
+
+  pinTable : List Alternative
+  pinTable = alt true (true ∷ []) ∷ []
+
+  syntaxTables : Cook.BooleanFormula → List (List Alternative)
+  syntaxTables f@(Cook.formulaVar i) = syntaxTable f ∷ []
+  syntaxTables f@(Cook.constant b) = syntaxTable f ∷ []
+  syntaxTables f@(Cook.negate g) = syntaxTable f ∷ syntaxTables g
+  syntaxTables f@(Cook.conjunction l r) =
+    syntaxTable f ∷ (syntaxTables l ++ syntaxTables r)
+  syntaxTables f@(Cook.disjunction l r) =
+    syntaxTable f ∷ (syntaxTables l ++ syntaxTables r)
+
+  syntaxTablesLength : ∀ f → length (syntaxTables f) ≡ SyntaxEdges161.nodes f
+  syntaxTablesLength (Cook.formulaVar i) = refl
+  syntaxTablesLength (Cook.constant b) = refl
+  syntaxTablesLength (Cook.negate f) = cong suc (syntaxTablesLength f)
+  syntaxTablesLength (Cook.conjunction l r) =
+    cong suc (trans (ListP.length-++ (syntaxTables l))
+      (cong₂ _+_ (syntaxTablesLength l) (syntaxTablesLength r)))
+  syntaxTablesLength (Cook.disjunction l r) =
+    cong suc (trans (ListP.length-++ (syntaxTables l))
+      (cong₂ _+_ (syntaxTablesLength l) (syntaxTablesLength r)))
