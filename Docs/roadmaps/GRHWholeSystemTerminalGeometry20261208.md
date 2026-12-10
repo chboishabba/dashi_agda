@@ -2794,3 +2794,82 @@ Retain actual signed tail; use existing frozen-source Weil
 aperture and original multiplicities. P0 adopted proof/EP
 kernel graph qualification still distinct from independent
 critical-line proof. No SLR modifications this round.
+
+
+### 10 December — actual near/middle/far curvature cut and original zeta aperture inverse
+
+DASHI RH/crypto only. Reopened actual shifted-width and closed-count
+owners at fbe58881; independent original zeta Lean #116
+7f8f4b7c (FrozenApertureExact, FourierTerminal, LocalRemainderBounds).
+The existing frozen two-prime carrier still has explicit inhabitation
+and quantitative derivative-bound obligations; do not assume those
+from its structure. No new alternative RH proof claim.
+
+For w>0, |a|<=w/2, |y|<=w/4 the actual signed kernel residual
+Delta=K-K0 is >=a²/(2w³), improving the previous ordinary
+1/4 lower constant. Shared denominator D=(w²+y²)²+
+a²(a²+2y²-2w²) <= (w²+y²)² on this near region. Numerator
+>=w³a² and whole denominator <=2w^6. For w>=1, w<=R<=|y|,
+|a|<=1/2, 0<=-Delta<=6w a²/y^4. Keep the two wide
+numerators together: K(R,a,y)>=R/(2y²); consequently
+-Delta<=3w/R³ K(R,a,y). All scalar statements have candidate
+proof bodies in [shifted width owner](../support/reference/GRHEPShiftedWidthMassExact.lean)
+36cb76fc/ebfdb1ed, including projected K0<=3K and unconditional
+summability of projected and signed residuals. Actual wide
+positive mass gives absolute far deficit cap
+3w/R³ B_chi(R,t)=O(log R/R³) for fixed q,t,w. No separate
+zero census, and no GRH premise on the primitive nonprincipal
+completed divisor. This bound is not itself a zero-line theorem.
+
+Existing [closed-count owner](../support/reference/GRHEPShiftedCountExact.lean)
+da97006d constructs the actual open centered window from closedCarrier,
+including the exact boundary convention |y|=R in the tail.
+The finite near/middle split and complementary infinite tail give
+Dtotal=Dnear+Dmid-Dfar, Cnear/(2w³)<=Dnear, and thus
+Cnear/(2w³)<=Dtotal-Dmid+3w/R³ B_chi(R,t). Dtotal is
+the actual completed log derivative pair MINUS the projected
+ordinate mass. That projected mass is NOT independently known
+from the prime channel; do not claim source cancellation. The
+signed middle remains literal. Dirichlet q>1 primitive proof
+does not automatically specialize to the principal zeta actor.
+
+Original zeta curvature owner on [Lean #116](https://github.com/chboishabba/dashi_lean4/pull/116)
+2073bc7a/a08f26d5/e4562c06: on actual centeredZeroFinset
+including SameOrd and original multiplicities, define A(u)=sum
+m(cosh(a u)-1)cos(y u) and B=sum m(5a^4/96+a²y²/4).
+Using the existing certified cosh fourth-order bound and
+LiteralWeilProjectiveTaper.abs_cos_sub_one_le:
+|A(u)-u² C/2|<=u^4 B when |a u|<=1 on the finite cloud.
+Consequently C<=2|A(u)|/u²+2u² B, and C>2u² B implies
+A(u)>0 for u!=0. This is an explicit inverse on the ORIGINAL
+finite unweighted window, not the existing signed W profile.
+Do not exchange infinite exhaustion with u->0. For any
+finite window, 2 integral_0^infty exp(-w u) A(u) du equals
+sum m Delta_w if |a|<w. Actual Mathlib improper complex
+exponential integral and real projection reused; classical
+Laplace transform, no novelty claim. All Lean bodies
+unelaborated. Mathlib sources:
+https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.html
+and Bochner.ContinuousLinearMap. Original Zeta23Bridge
+and existing Taylor donor attribution retained.
+
+[Independent reference](../../scripts/check_rh_signed_curvature.py)
+c23ddc25, blob 42628fdb28dd46692436a540f1ca08bdaa2b1da3,
+executed local timeout90 PASS 4 symbolic identities, 63525
+projected comparisons, 4521 near inequalities, 138798 far
+absorptions, 36 exact finite signed cuts, 180 60-digit aperture
+diagnostics, 4 60-digit numerical Laplace quadratures.
+Rational controls exact; transcendental numerical diagnostics
+not directed certificates. Synthetic clouds not asserted
+actual off-line zeros. No Lean/Lake/Agda run; no CI or merge.
+
+Controlling next cut: source bound on ORIGINAL finite unweighted
+A(u)=o(u²) at each covering window (or direct arbitrary upper
+bound on C). The actual signed frozen Weil detector is not
+this aperture. Need same-source transport with its pole/prime/
+gamma/off-ordinate terms, actual frozen carrier construction,
+quantitative derivative and variation payment, and strict
+high residual bound. The new remote Dirichlet tail is controlled,
+not the full original signed Weil far-minus-mu channel; the
+latter's strict estimate remains open. Existing imported RH/GRH
+and EP terminal acceptance separate. No SLR development.
