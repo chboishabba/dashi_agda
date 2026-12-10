@@ -81,7 +81,7 @@ function repair(P,cap,seed=1590369,options={}){
 // checked positive original witness is returned; bounded exhaustion is
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
-function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
+function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,...x});
  try{
@@ -134,7 +134,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
    // §162: complete signed chart plus exact integer row-domain filtering.
    // Each component has two phases; isolated columns are two-state groups.
    // A row contribution is a nonnegative integer, not a field marginal.
-   if(mode===5&&d===2){
+   if((mode===5||mode===6&&remain<=jointLimit)&&d===2){
     jointCalls++;const owner=new Int32Array(V).fill(-1),colour=new Uint8Array(V),groups=[];
     pay(V+R);
     for(let v=0;v<V;v++){pay();if(!active[v]||owner[v]>=0)continue;
@@ -189,7 +189,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0){
      return fail()
     }
    }
-   if((mode===4||mode===5)&&d===2){
+   if((mode===4||mode===5||mode===6)&&d===2){
     phaseCalls++;const colour=new Map([[choices[0],0]]),queue=[choices[0]],parts=[[],[]];
     for(let i=0;i<queue.length;i++){let v=queue[i],c=colour.get(v);parts[c].push(v);pay();
      for(const j of sup[v]){pay();if(!live[j]||deg[j]!==2)continue;
