@@ -29,6 +29,112 @@ theorem shifted_kernel (r : ℂ) {w : ℝ} (hw : 0<w)
   rw [hi] at H
   convert H using 1 <;> unfold right left z <;> ring
 
+
+
+-- Before GRH: retain the actual horizontal displacement on the
+-- same completed divisor. Classical paired Poisson kernel.
+def stripKernel (w a y : ℝ) : ℝ :=
+  (w-a)/((w-a)^2+y^2)+(w+a)/((w+a)^2+y^2)
+
+def stripDen (w a y : ℝ) : ℝ :=
+  ((w-a)^2+y^2)*((w+a)^2+y^2)
+
+theorem stripDen_pos {w a y : ℝ} (ha : |a|<w) :
+    0<stripDen w a y := by
+  have h := abs_lt.mp ha
+  unfold stripDen
+  exact mul_pos (by nlinarith [sq_nonneg y] : 0<(w-a)^2+y^2)
+    (by nlinarith [sq_nonneg y] : 0<(w+a)^2+y^2)
+
+theorem stripKernel_nonneg {w a y : ℝ} (ha : |a|<w) :
+    0≤stripKernel w a y := by
+  have h := abs_lt.mp ha
+  unfold stripKernel
+  exact add_nonneg (div_nonneg (by linarith) (by positivity))
+    (div_nonneg (by linarith) (by positivity))
+
+theorem stripKernel_critical (w y : ℝ) :
+    stripKernel w 0 y=widthKernel w y := by
+  unfold stripKernel widthKernel
+  ring
+
+theorem stripKernel_even (w a y : ℝ) :
+    stripKernel w (-a) y=stripKernel w a y := by
+  unfold stripKernel
+  ring
+
+theorem stripKernel_defect {w a y : ℝ} (ha : |a|<w) :
+    stripKernel w a y-widthKernel w y =
+      2*w*a^2*(w^2-a^2-3*y^2)/((w^2+y^2)*stripDen w a y) := by
+  have h := abs_lt.mp ha
+  have hw : 0<w := (abs_nonneg a).trans_lt ha
+  have h1 : 0<(w-a)^2+y^2 := by nlinarith [sq_nonneg y]
+  have h2 : 0<(w+a)^2+y^2 := by nlinarith [sq_nonneg y]
+  have h3 : 0<w^2+y^2 := by positivity
+  unfold stripKernel widthKernel stripDen
+  field_simp [h1.ne',h2.ne',h3.ne'] <;> ring
+
+-- Exact sign cone; a nonzero horizontal displacement creates both
+-- local excess and far deficit. This prohibits dropping the signed tail.
+theorem stripKernel_excess_iff {w a y : ℝ} (ha : |a|<w) (hne : a≠0) :
+    widthKernel w y<stripKernel w a y ↔ 3*y^2<w^2-a^2 := by
+  have hw : 0<w := (abs_nonneg a).trans_lt ha
+  have hd : 0<(w^2+y^2)*stripDen w a y := mul_pos (by positivity) (stripDen_pos ha)
+  have hfac : 0<2*w*a^2 := by positivity
+  rw [← sub_pos,stripKernel_defect ha,div_pos_iff]
+  constructor
+  · rintro (⟨h,_⟩|⟨_,h⟩)
+    · have hp := pos_of_mul_pos_right h hfac.le
+      linarith
+    · linarith
+  · intro h
+    exact Or.inl ⟨mul_pos hfac (by linarith),hd⟩
+
+theorem stripKernel_deficit_iff {w a y : ℝ} (ha : |a|<w) (hne : a≠0) :
+    stripKernel w a y<widthKernel w y ↔ w^2-a^2<3*y^2 := by
+  have hw : 0<w := (abs_nonneg a).trans_lt ha
+  have hd : 0<(w^2+y^2)*stripDen w a y := mul_pos (by positivity) (stripDen_pos ha)
+  have hfac : 0<2*w*a^2 := by positivity
+  rw [← sub_neg,stripKernel_defect ha,div_neg_iff]
+  constructor
+  · rintro (⟨h,_⟩|⟨_,h⟩)
+    · linarith
+    · have hn := neg_of_mul_neg_right h hfac.le
+      linarith
+  · intro h
+    exact Or.inr ⟨hd,mul_neg_of_pos_of_neg hfac (by linarith)⟩
+
+-- Dimensionless exact numerator/denominator comparisons. b=a²/w²,
+-- z=y²/w². No root distribution or actual off-line zero assumed.
+theorem stripRatio_lower_poly (b z : ℝ) (hb : 0≤b) (hb1 : b≤1) (hz : 0≤z) :
+    0≤(1+z)*(1+z-b)-(1-b)*((1+z+b)^2-4*b) := by
+  have h : 0≤(1-b)*(2-b)+(2*b-1)*z+z^2 := by
+    by_cases h : b≤1/2
+    · nlinarith [sq_nonneg (z-1/2),sq_nonneg b,mul_nonneg hb hz]
+    · exact add_nonneg (add_nonneg (mul_nonneg (by linarith) (by linarith))
+        (mul_nonneg (by linarith) hz)) (sq_nonneg z)
+  calc
+    0≤b*((1-b)*(2-b)+(2*b-1)*z+z^2) := mul_nonneg hb h
+    _=_ := by ring
+
+theorem stripRatio_upper_poly (b z : ℝ) (hb : 0≤b) (hb1 : b≤1) (hz : 0≤z) :
+    0≤((1+z+b)^2-4*b)-(1-b)*(1+z)*(1+z-b) := by
+  calc
+    0≤b*z*(5-b+z) := mul_nonneg (mul_nonneg hb hz) (by linarith)
+    _=_ := by ring
+
+theorem stripKernel_reciprocal_pair (r : ℂ) (w t : ℝ) :
+    (1/(right w t-r)-1/(left w t-r)).re =
+      stripKernel w (r.re-1/2) (r.im-t) := by
+  unfold right left stripKernel
+  simp only [Complex.sub_re,Complex.sub_im,Complex.one_div,Complex.inv_re,
+    Complex.normSq_apply,Complex.add_re,Complex.add_im,Complex.mul_re,
+    Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,
+    Complex.I_im,mul_zero,mul_one,zero_mul,zero_sub,sub_zero,zero_add,add_zero]
+  rw [show 1/2+w-r.re=w-(r.re-1/2) by ring,
+      show 1/2-w-r.re= -(w+(r.re-1/2)) by ring]
+  ring
+
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hq : 1<q) (hp : χ.IsPrimitive)
 
@@ -870,5 +976,114 @@ theorem digamma_same_height_difference {u v : ℂ}
 
 #print axioms reciprocal_square_prefix
 #print axioms digamma_same_height_difference
+
+
+
+-- Unconditional real projection of the original absolutely summable
+-- completed divisor difference. Retain the same source multiplicities.
+def actualStripTerm (w t : ℝ) (r : Carrier χ hq hp) : ℝ :=
+  (zeroMultL χ r:ℝ)*stripKernel w ((r:ℂ).re-1/2) ((r:ℂ).im-t)
+
+def actualStripMass (w t : ℝ) : ℝ :=
+  ∑' r : Carrier χ hq hp, actualStripTerm χ hq hp w t r
+
+theorem actualStripTerm_nonneg {w : ℝ} (hw : 1/2<w) (t : ℝ)
+    (r : Carrier χ hq hp) : 0≤actualStripTerm χ hq hp w t r := by
+  have ha : |(r:ℂ).re-1/2|<w := abs_lt.mpr
+    ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+  exact mul_nonneg (Nat.cast_nonneg _) (stripKernel_nonneg ha)
+
+theorem actualStripTerm_summable (w t : ℝ) :
+    Summable (actualStripTerm χ hq hp w t) := by
+  have hs := (primitive_canonical_summable χ hq hp (right w t)).sub
+    (primitive_canonical_summable χ hq hp (left w t))
+  have hr := Complex.reCLM.summable hs
+  apply hr.congr
+  intro r
+  change (((zeroMultL χ r:ℂ)*canonicalKernel (right w t) r)-
+    (zeroMultL χ r:ℂ)*canonicalKernel (left w t) r).re = _
+  rw [← mul_sub,canonical_difference]
+  simp only [Complex.mul_re,Complex.natCast_re,Complex.natCast_im,zero_mul,sub_zero]
+  rw [← one_div,← one_div,stripKernel_reciprocal_pair]
+  rfl
+
+theorem actualStripMass_eq_completed {w : ℝ} (hw : 1/2<w) (t : ℝ) :
+    actualStripMass χ hq hp w t =
+      (logDeriv (completedLSym χ) (right w t)).re+
+      (logDeriv (completedLSym χ⁻¹) (right w (-t))).re := by
+  have hs : completedLSym χ (right w t) ≠ 0 :=
+    completed_ne_of_re_outside χ hq hp (Or.inr (by simp [right]; linarith))
+  have hv : completedLSym χ (left w t) ≠ 0 :=
+    completed_ne_of_re_outside χ hq hp (Or.inl (by simp [left]; linarith))
+  have ev : left w t=1-right w (-t) := by unfold left right; push_cast; ring
+  have hf := completed_logDeriv_reflect_inv χ hq hp (right w (-t))
+  rw [← ev] at hf
+  have H := completed_paired_actual χ hq hp
+    (completed_order_actual χ hq hp) hs hv
+  rw [hf,sub_neg_eq_add] at H
+  have hsum : Summable (fun r : Carrier χ hq hp =>
+      (zeroMultL χ r:ℂ)*(1/(right w t-(r:ℂ))-1/(left w t-(r:ℂ)))) := by
+    apply ((primitive_canonical_summable χ hq hp (right w t)).sub
+      (primitive_canonical_summable χ hq hp (left w t))).congr
+    intro r
+    rw [← mul_sub,canonical_difference,← one_div,← one_div]
+  have Hre := congrArg Complex.re H
+  rw [Complex.add_re,Complex.re_tsum hsum] at Hre
+  rw [Hre]
+  unfold actualStripMass
+  apply tsum_congr
+  intro r
+  simp only [Complex.mul_re,Complex.natCast_re,Complex.natCast_im,zero_mul,sub_zero]
+  rw [stripKernel_reciprocal_pair]
+  rfl
+
+theorem actualStripMass_on_line
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2) (w t : ℝ) :
+    actualStripMass χ hq hp w t=shiftedMass χ hq hp w t := by
+  unfold actualStripMass shiftedMass
+  apply tsum_congr
+  intro r
+  simp [actualStripTerm,shiftedTerm,hGRH r r.2,stripKernel_critical]
+
+theorem actualStripMass_cap {w : ℝ} (hw : 1/2<w) (t : ℝ) :
+    actualStripMass χ hq hp w t ≤
+      Real.log (q:ℝ)-Real.log (2*Real.pi)+
+      (1/2)*Real.log ((w+1.5)^2+t^2)+2/(w-1/2)+2/(w+1/2) := by
+  have hn := ne_one_of_primitive hq hp
+  have hi : χ⁻¹≠1 := by simpa using hn
+  rw [actualStripMass_eq_completed χ hq hp hw t]
+  have H1 := completed_right_re χ hq hn hw t
+  have H2 := completed_right_re χ⁻¹ hq hi hw (-t)
+  have H3 := arch_digamma_re χ hw t
+  have H4 := arch_digamma_re χ⁻¹ hw (-t)
+  rw [neg_sq] at H4
+  rw [Real.log_mul (by norm_num : (2:ℝ)≠0) Real.pi_ne_zero]
+  linarith
+
+theorem finite_actualStrip_le_cap {w : ℝ} (hw : 1/2<w) (t : ℝ)
+    (S : Finset (Carrier χ hq hp)) :
+    (∑ r ∈ S, actualStripTerm χ hq hp w t r) ≤
+      Real.log (q:ℝ)-Real.log (2*Real.pi)+
+      (1/2)*Real.log ((w+1.5)^2+t^2)+2/(w-1/2)+2/(w+1/2) :=
+  ((actualStripTerm_summable χ hq hp w t).sum_le_tsum S
+    (fun r _ => actualStripTerm_nonneg χ hq hp hw t r)).trans
+      (actualStripMass_cap χ hq hp hw t)
+
+#print axioms stripDen_pos
+#print axioms stripKernel_nonneg
+#print axioms stripKernel_critical
+#print axioms stripKernel_even
+#print axioms stripKernel_defect
+#print axioms stripKernel_excess_iff
+#print axioms stripKernel_deficit_iff
+#print axioms stripRatio_lower_poly
+#print axioms stripRatio_upper_poly
+#print axioms stripKernel_reciprocal_pair
+#print axioms actualStripTerm_nonneg
+#print axioms actualStripTerm_summable
+#print axioms actualStripMass_eq_completed
+#print axioms actualStripMass_on_line
+#print axioms actualStripMass_cap
+#print axioms finite_actualStrip_le_cap
 
 end Dashi.GRHEPShiftedWidthMassExact
