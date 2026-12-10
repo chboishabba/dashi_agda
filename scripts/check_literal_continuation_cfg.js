@@ -828,5 +828,88 @@ function checkWholeRootedContinuation(){
  }
  return {histories,macros,events,fullScans,short,zero,traps,scope:"full inspected original numeric table; all byte values, indexed scans with full scan sampling; not native/kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation};
+function checkUniformNumericDrain(){
+ const need=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ let cases=0,events=0,refusals=0,coordinates=0,certificates=0;
+ for(const n of [1,2,3,5])for(let src=0;src<n;src++)for(const k of [1,2,5]){
+  const others=Array.from({length:n},(_,i)=>i).filter(i=>i!==src);
+  const gainSets=[[],...others.map(i=>[[i,2]])];
+  for(let i=0;i<others.length;i++)for(let j=i+1;j<others.length;j++)gainSets.push([[others[i],1],[others[j],3]]);
+  for(const gains of gainSets){
+   const rows=[{q:80,t:81,d:[]},{q:81,t:82,d:[]},{q:10,t:11,d:[[src,-k],...gains]},{q:11,t:10,d:[]},{q:10,t:12,d:[]},{q:12,t:13,d:[]},{q:13,t:14,d:[]}];
+   const fibre=(rs,q)=>rs.flatMap((r,i)=>r.q===q?[[i,r]]:[]);
+   const certificate=[[10,[2,4]],[11,[3]],[12,[5]]];
+   const valid=(rs,boundary)=>certificate.every(([q,ids])=>!boundary.includes(q)&&eq(fibre(rs,q),ids.map(i=>[i,rows[i]])));
+   need(valid(rows,[13]),"uniform anchor certificate");certificates++;
+   for(const q of [10,11,12]){need(!valid(rows.concat({q,t:99,d:[]}),[13]),"competing fibre");refusals++;need(!valid(rows,[q,13]),"private port");refusals++}
+   const changed=rows.map((r,i)=>i===2?{...r,d:[[src,-k-1],...gains]}:r);
+   need(!valid(changed,[13]),"wrong effect");refusals++;
+   for(const m of [0,1,3,8])for(let rem=0;rem<k;rem++)for(const background of [Array(n).fill(0),Array.from({length:n},(_,i)=>11+7*i)]){
+    let v=background.slice();v[src]=m*k+rem;let q=10;let os=[];
+    const expect=background.slice();expect[src]=rem;for(const [l,d] of gains)expect[l]+=m*d;
+    while(q!==13){let found=false;for(let i=0;i<rows.length;i++){const r=rows[i];if(r.q!==q||r.d.some(([l,d])=>v[l]+d<0))continue;for(const [l,d] of r.d)v[l]+=d;q=r.t;os.push(i);events++;found=true;break}need(found&&os.length<=2*m+2,"drain termination")}
+    need(eq(v,expect)&&eq(os,[...Array.from({length:m},()=>[2,3]).flat(),4,5]),"exact vector and original word");
+    coordinates+=n;cases++;
+   }
+  }
+ }
+ return {certificates,cases,events,refusals,coordinates,scope:"independent arbitrary-lane full fibre/vector model"};
+}
+function checkVariableWidthStack(){
+ const need=(x,m)=>{if(!x)throw Error(m)};
+ let histories=0,frames=0,words=0,siteRefusals=0;
+ for(const [B,C] of [[256n,4n],[729n,9n],[256n,1n]]){
+  const widths=C===1n?[3]:[1,2,4,7];const pack=(stack)=>{let r=1n;for(const f of stack){for(const d of f.words)r=r*B+d;r=r*C+BigInt(f.site)}return r};
+  for(let depth=0;depth<=24;depth++)for(let seed=0;seed<24;seed++){
+   const s=Array.from({length:depth},(_,i)=>{const site=(seed+3*i)%widths.length;return {site,words:Array.from({length:widths[site]},(_,j)=>BigInt((seed*13+i*17+j*31)%256))}});
+   let rank=pack(s);const original=rank;
+   for(let i=s.length;i-->0;){const f=s[i],site=Number(rank%C);rank/=C;need(site===f.site,"original site");frames++;
+    for(let j=widths[site];j-->0;){need(rank%B===f.words[j],"original word");rank/=B;words++}
+   }
+   need(rank===1n,"root sentinel");histories++;
+   if(s.length&&C>1n){const t=s.map(f=>({...f}));const last=t.at(-1);last.site=(last.site+1)%widths.length;need(pack(t)!==original,"site substitution");siteRefusals++}
+  }
+ }
+ return {histories,frames,words,siteRefusals,scope:"independent mixed-radix stack model"};
+}
+function checkOrdinarySourceClock(){
+ const need=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ let cases=0,events=0,wraps=0,zeroBranches=0,positiveBranches=0,phiWrites=0,fullScans=0;
+ const byOp={};
+ for(const op of ["constant","add","load","store","jump","branchZero","emit"])
+ for(const seed of [[0,1,7,11,23,0,0],[127,129,255,5,6,1,211],[255,255,0,8,9,0,255],[0,0,255,1,0,1,7]])
+ for(const dst of [0,1,2])for(const ps of [[],[[0,1]],[[0,1],[1,0]],[[0,0],[1,2],[2,1]]]){
+  let rows=[],fresh=3;
+  const pair=(q,t,d=[],e=[])=>{let m=fresh++;rows.push({q,t:m,d},{q:m,t,d:e})};
+  const drain=(q,l,products=[])=>{let t=fresh++;pair(q,q,[[l,-1],...products]);pair(q,t);return t};
+  const move=(q,l,t)=>drain(q,l,[[t,1]]);
+  const copy=(q,l,t)=>move(drain(q,l,[[8,1],[t,1]]),8,l);
+  const assign=(q,l,t)=>copy(drain(q,t),l,t);
+  const guard=(q,t,l,k,restore=false,extra=[])=>pair(q,t,[...(k?[[l,-k]]:[]),...extra],k&&restore?[[l,k]]:[]);
+  const edge=(q,ps,t)=>{ps.forEach(([d,s],i)=>{q=copy(q,s,9+i)});ps.forEach(([d,s],i)=>{q=move(drain(q,d),9+i,d)});pair(q,t)};
+  let q=fresh++;pair(0,q);
+  let snap=seed.slice(),clock=0,selected=ps,target=1;
+  switch(op){
+   case "constant":q=drain(q,dst);{const t=fresh++;pair(q,t,[[dst,37]]);q=t}snap[dst]=37;clock=2*seed[dst]+8;break;
+   case "add":{q=copy(q,0,7);q=copy(q,1,7);q=drain(q,5);const t=fresh++;guard(q,t,7,256,false,[[5,1]]);guard(q,t,7,0);q=move(drain(t,dst),7,dst);
+    const sum=seed[0]+seed[1],res=sum%256;snap[dst]=res;snap[5]=Number(sum>=256);wraps+=snap[5];clock=4*sum+2*seed[5]+2*seed[dst]+2*res+20;break;}
+   case "load":q=assign(q,3,dst);snap[dst]=seed[3];clock=2*seed[dst]+4*seed[3]+10;break;
+   case "store":q=assign(q,dst,4);snap[4]=seed[dst];clock=2*seed[4]+4*seed[dst]+10;break;
+   case "jump":clock=4;break;
+   case "branchZero":{const yes=fresh++,no=fresh++;guard(q,no,dst,1,true);guard(q,yes,dst,0);edge(yes,ps,1);const alt=[[0,2],[2,0]];edge(no,alt,2);clock=6;q=-1;
+    if(seed[dst]===0)zeroBranches++;else{positiveBranches++;selected=alt;target=2}break;}
+   case "emit":q=assign(q,dst,6);snap[6]=seed[dst];clock=2*seed[6]+4*seed[dst]+10;break;
+  }
+  if(q!==-1)edge(q,ps,1);
+  const expected=snap.slice();for(const [d,s] of selected){clock+=6*snap[s]+2*snap[d]+8;expected[d]=snap[s];phiWrites++}
+  const fibres=[];rows.forEach((r,i)=>(fibres[r.q]??=[]).push(i));
+  const scan=(s,full=false)=>{for(const i of full?rows.keys():(fibres[s.q]??[])){const r=rows[i];if(r.q!==s.q||r.d.some(([l,d])=>s.v[l]+d<0))continue;const v=s.v.slice();for(const [l,d] of r.d)v[l]+=d;return [i,{q:r.t,v}]}return null};
+  let s={q:0,v:seed.concat([0,0,0,0,0])},actual=0;
+  while(s.q!==1&&s.q!==2){const e=scan(s);need(e,"ordinary dead end");if(actual%97===0){const a=scan(s,true);need(a&&a[0]===e[0]&&eq(a[1].v,e[1].v),"original priority");fullScans++}s=e[1];need(++actual<=clock,"ordinary clock excess")}
+  need(actual===clock&&s.q===target&&eq(s.v,expected.concat([0,0,0,0,0])),"ordinary "+op+" clock/full state");
+  cases++;events+=actual;byOp[op]=(byOp[op]??0)+1;
+ }
+ return {cases,events,wraps,zeroBranches,positiveBranches,phiWrites,fullScans,byOp,scope:"independent ordinary emitter stage model; no native or kernel execution"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock};
 if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation()}));

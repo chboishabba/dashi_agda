@@ -11,6 +11,8 @@ import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
 import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
 open import Data.Vec.Base using (Vec)
 open import Data.Fin.Base using (Fin)
+open import Data.Nat.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 
 -- Iteration count is a boundary witness; value updates use native trits.
 grow : Nat → B.Counter → B.Counter
@@ -242,3 +244,68 @@ module ParallelPhi (W : Set) (n : Nat) where
     -- The stage clock is a sum, not a physical elapsed-time estimate.
     stageClock : Registers → List Copy → Nat
     stageClock old ps = captures old ps + (installs old ps + 2)
+
+
+    -- Distinct destinations are an actual compiler admission gate.
+    -- The dynamic cost reads each destination when its clear executes.
+    data Distinct : List Copy → Set where
+      distinctEmpty : Distinct []
+      distinctNext : ∀ {dst src cs} → Untouched dst cs → Distinct cs →
+        Distinct ((dst , src) ∷ cs)
+
+    data Agree (old current : Registers) : List Copy → Set where
+      agreeEmpty : Agree old current []
+      agreeNext : ∀ {dst src cs} → L.get dst current ≡ L.get dst old →
+        Agree old current cs → Agree old current ((dst , src) ∷ cs)
+
+    agreeSelf : (old : Registers) (cs : List Copy) → Agree old old cs
+    agreeSelf old [] = agreeEmpty
+    agreeSelf old ((dst , src) ∷ ps) = agreeNext refl (agreeSelf old ps)
+
+    agreePut : (old current : Registers) (i : Fin n) (v : W) (cs : List Copy) →
+      Untouched i cs → Agree old current cs → Agree old (L.put i v current) cs
+    agreePut old current i v [] empty agreeEmpty = agreeEmpty
+    agreePut old current i v ((dst , src) ∷ cs) (keep apart untouched) (agreeNext eq agree) =
+      agreeNext (trans (L.getOther i dst (λ e → apart (sym e)) v current) eq)
+        (agreePut old current i v cs untouched agree)
+
+    installClock : List Saved → Registers → Nat
+    installClock [] current = zero
+    installClock ((dst , v) ∷ cs) current =
+      (2 * value (L.get dst current) + 2 + (2 * value v + 2)) +
+        installClock cs (L.put dst v current)
+
+    dynamicExact : (old current : Registers) (cs : List Copy) →
+      Distinct cs → Agree old current cs →
+      installClock (capture old cs) current ≡ installs old cs
+    dynamicExact old current [] distinctEmpty agreeEmpty = refl
+    dynamicExact old current ((dst , src) ∷ cs) (distinctNext untouched distinct) (agreeNext eq agree)
+      rewrite eq | dynamicExact old (L.put dst (L.get src old) current) cs distinct
+        (agreePut old current dst (L.get src old) cs untouched agree) = refl
+
+    -- Discharge the exact polynomial clock, not merely endpoint equality.
+    sumStep : (s d a b : Nat) →
+      ((4 * s + 4) + a) + ((2 * d + 2 + (2 * s + 2)) + b) ≡
+        (6 * s + (2 * d + 8)) + (a + b)
+    sumStep = solve 4 (λ s d a b →
+      ((con 4 :* s :+ con 4) :+ a) :+
+        (((con 2 :* d :+ con 2) :+ (con 2 :* s :+ con 2)) :+ b)
+      := (con 6 :* s :+ (con 2 :* d :+ con 8)) :+ (a :+ b)) refl
+
+    costExact : (old : Registers) (cs : List Copy) →
+      captures old cs + installs old cs ≡ phiCost old cs
+    costExact old [] = refl
+    costExact old ((dst , src) ∷ cs) =
+      trans (sumStep (value (L.get src old)) (value (L.get dst old))
+        (captures old cs) (installs old cs))
+        (cong (contribution old (dst , src) +_) (costExact old cs))
+
+    actualStageClock : (old : Registers) (cs : List Copy) → Nat
+    actualStageClock old cs = captures old cs + (installClock (capture old cs) old + 2)
+
+    actualClockExact : (old : Registers) (cs : List Copy) → Distinct cs →
+      actualStageClock old cs ≡ phiCost old cs + 2
+    actualClockExact old cs distinct
+      rewrite dynamicExact old old cs distinct (agreeSelf old cs) =
+      trans (sym (+-assoc (captures old cs) (installs old cs) 2))
+        (cong (_+ 2) (costExact old cs))
