@@ -43,16 +43,23 @@ for(const input of inputs){
  const stem=input.join("-"),w=path.join(out,stem+".wire"),ck=path.join(out,stem+".ck");
  fs.writeFileSync(w,C.wire(g,input));
  const expected=C.evaluate(g,input,1000);assert.equal(expected.status,"halted");assert.equal(expected.registers[0],profile.want(input));
- invoke(["init","widecfg",ck,w,...(profile.loan?["epochs"]:[])]);
- if(profile.loan)invoke(["resume","widecfg",ck,"12"]);
+ const eq=(actual,want)=>assert.deepEqual(C.sourceObservation(actual,true),C.sourceObservation(want));
+ eq(invoke(["init","widecfg",ck,w,...(profile.loan?["epochs"]:[])]),C.evaluate(g,input,0));
+ const prefixBudget=profile.loan?12:1,prefix=C.evaluate(g,input,prefixBudget);
+ const first=invoke(["resume","widecfg",ck,String(prefixBudget)]);eq(first,prefix);
+ const firstVerify=invoke(["verify","widecfg",ck]);eq(firstVerify,prefix);assert.equal(firstVerify.microclock,first.microclock);
  const result=invoke(["resume","widecfg",ck,"1000"]),verified=invoke(["verify","widecfg",ck]);
- for(const key of ["pc","registers","memory","effects","wraps","source_steps","status"])assert.deepEqual(result[key],expected[key]);
+ eq(result,expected);eq(verified,expected);
  assert.equal(result.fault,0);assert.deepEqual(result.stack,[]);assert(result.memory.slice(g.ownedMemory).every(x=>x===0),"ABI mailbox not cleared");
  if(profile.owned)assert.equal(result.memory[0],profile.loan?0:input[0],"caller region restored");assert.equal(result.microclock,verified.microclock);assert(BigInt(result.microclock)>0n);
  for(const key of ["pc","registers","memory","effects","wraps","source_steps","status","fault","stack"])assert.deepEqual(verified[key],result[key]);
- const point=invoke(["source-point","widecfg",ck,String(result.source_steps)]);assert.equal(point.status,"halted");assert.deepEqual(point.registers,result.registers);
+ eq(invoke(["source-point","widecfg",ck,String(first.source_steps)]),prefix);
+ eq(invoke(["source-point","widecfg",ck,String(result.source_steps)]),expected);
+ const point=invoke(["point","widecfg",ck,String(result.microclock)]);
+ assert.equal(point.pc,result.pc);assert.equal(point.microclock,result.microclock);
+ assert.deepEqual(C.valuationWords(point,g),{registers:expected.registers,memory:expected.memory});
  if(profile.loan){assert.equal(result.current_generation,"0");assert.deepEqual(result.suspended_generations,[]);assert.equal(verified.next_generation,result.next_generation);const direct=ck+".direct";invoke(["init","widecfg",direct,w,"epochs"]);invoke(["resume","widecfg",direct,"1000"]);assert(fs.readFileSync(direct).equals(fs.readFileSync(ck)),"epoch restart mismatch");}
- checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock,wire_sha256:sha(fs.readFileSync(w)),checkpoint_sha256:sha(fs.readFileSync(ck))});
+ checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock,verified_source_prefix:first.source_steps,wire_sha256:sha(fs.readFileSync(w)),checkpoint_sha256:sha(fs.readFileSync(ck))});
 }
 const receipt={schema:"hf-blaze-linked-calls-v1",profile:profile.name,checked_loans:!!profile.loan,fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,linked_sha256:sha(fs.readFileSync(path.join(out,"linked.json"))),body_records:g.functions.map(f=>{const raw=parsed.records.find(x=>x.itemKey===f.key&&x.rung==="hf-u8");return {key:f.key,kept_sha256:sha(raw.record),body_sha256:sha(raw.text),types_sha256:sha(raw.table),coordinates_sha256:sha(raw.coordinates)}}),checks,calls,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));

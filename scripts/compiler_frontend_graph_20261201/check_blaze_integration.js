@@ -41,48 +41,39 @@ function capability(g){
  const extended=[...new Set(g.rows.map(r=>r.op).filter(op=>!commonOps.has(op)))].sort();
  return {common:g.entry===0&&extended.length===0,extended,entry:g.entry};
 }
-function sourceProjection(native,js){
- if(Object.hasOwn(native,"fault")&&!Object.hasOwn(js,"fault"))assert.equal(native.fault,0);
- if(Object.hasOwn(native,"stack")&&!Object.hasOwn(js,"stack"))assert.deepEqual(native.stack,[]);
- for(const k of Object.keys(js)){
-  // Wide native serializes a suspended resume edge as target/phi rather
-  // than the JS reference's nested resume object. Keep every field.
-  const value=k==="stack"?native.stack.map(f=>({
-    resume:{target:f.target,phi:f.phi},dst:f.dst,saved:f.saved,
-    ...(Object.hasOwn(f,"saved_memory")?{saved_memory:f.saved_memory}:{})
-  })):native[k];
-  assert.deepEqual(value,js[k],k);
- }
+function sourceProjection(native,js,wide=false){
+ assert.deepEqual(C.sourceObservation(native,wide),C.sourceObservation(js));
 }
 function checkpointRun(kind,g,input,stem,js){
  const wire=stem+".bin",ck=stem+".ck";
  fs.writeFileSync(wire,C.wire(g,input));
- const init=call(hf,"init",kind,ck,wire);
- sourceProjection(init,C.evaluate(g,input,0));
+ const wide=kind==="widecfg",init=call(hf,"init",kind,ck,wire);
+ sourceProjection(init,C.evaluate(g,input,0),wide);
  const first=call(hf,"resume",kind,ck,"1");
- sourceProjection(first,C.evaluate(g,input,1));
+ sourceProjection(first,C.evaluate(g,input,1),wide);
  const prefix=call(hf,"verify",kind,ck);
- sourceProjection(prefix,C.evaluate(g,input,1));
+ sourceProjection(prefix,C.evaluate(g,input,1),wide);
  assert.equal(prefix.microclock,first.microclock);
  const prefixPoint=call(hf,"point",kind,ck,String(first.microclock));
  assert.equal(prefixPoint.pc,first.pc);
  assert.equal(String(prefixPoint.microclock),String(first.microclock));
- sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1));
+ sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1),wide);
  const end=call(hf,"resume",kind,ck,"1000");
- sourceProjection(end,js);
+ sourceProjection(end,js,wide);
  const final=call(hf,"verify",kind,ck);
- sourceProjection(final,js);
+ sourceProjection(final,js,wide);
  assert.equal(final.microclock,end.microclock);
  const point=call(hf,"point",kind,ck,String(end.microclock));
  assert.equal(point.pc,end.pc);
  assert.equal(String(point.microclock),String(end.microclock));
- sourceProjection(call(hf,"source-point",kind,ck,String(end.source_steps)),js);
+ assert.deepEqual(C.valuationWords(point,g),{registers:js.registers,memory:js.memory});
+ sourceProjection(call(hf,"source-point",kind,ck,String(end.source_steps)),js,wide);
  // Retain a historical prefix coordinate, not only the final endpoint.
  const reopened=call(hf,"point",kind,ck,String(first.microclock));
  assert.deepEqual(reopened,prefixPoint);
- sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1));
+ sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1),wide);
  const replay=call(hf,"resume",kind,ck,"1");
- sourceProjection(replay,js);
+ sourceProjection(replay,js,wide);
  assert.equal(replay.microclock,end.microclock);
  return {first,end,wire_sha256:crypto.createHash("sha256").update(fs.readFileSync(wire)).digest("hex"),
   checkpoint_sha256:crypto.createHash("sha256").update(fs.readFileSync(ck)).digest("hex")};
