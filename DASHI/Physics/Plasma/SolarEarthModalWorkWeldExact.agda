@@ -870,3 +870,30 @@ eosLogEnergyNumerator : (c n e dn de : ℚ) →
   ((c + 1ℚ) * n - e) * dn + n * de
   ≡ (c + 1ℚ) * n * dn - e * dn + n * de
 eosLogEnergyNumerator c n e dn de = R.solve-∀ c n e dn de
+
+
+-- Full midpoint directional expansion in one original scalar row.
+-- h is half the original step duration. The remainder is an actual
+-- product of the changes in M/A and in endpoint coordinates, not an
+-- invented quadratic field observation. Sum common indexed rows for
+-- the matrix version; the nonlinear pressure and donor branch remain
+-- the separately retained physical owners.
+midpointDirectionalProductRemainder :
+  (m a dm da h x y dx dy : ℚ) →
+  (((m + dm) * ((y + dy) - (x + dx))
+      - h * (a + da) * ((y + dy) + (x + dx)))
+     - (m * (y - x) - h * a * (y + x)))
+     - (m * (dy - dx) + dm * (y - x)
+        - h * (a * (dy + dx) + da * (y + x)))
+  ≡ dm * (dy - dx) - h * da * (dy + dx)
+midpointDirectionalProductRemainder m a dm da h x y dx dy =
+  R.solve-∀ m a dm da h x y dx dy
+
+-- Same original signed-work pair, including the mixed residual that
+-- survives when both source and field midpoint are varied.
+sourceWorkMixedRemainder : (p a dp da h : ℚ) →
+  h * ((p + dp) * ((a + da) + (a + da) - (p + dp))
+      - p * (a + a - p))
+    - h * ((dp * (a + a - (p + p))) + (p + p) * da)
+  ≡ h * ((dp + dp) * da - dp * dp)
+sourceWorkMixedRemainder p a dp da h = R.solve-∀ p a dp da h
