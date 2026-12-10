@@ -18,14 +18,14 @@ function hyperTrade(K,n,Q,cap,opts={}){
   stats.coverCompactIngress={status:P.status,work:P.work,pairs:P.pairs,reason:P.reason};
   if(P.status==="ADMITTED"){
    const allowance=Math.min(opts.coverLiveFrontier??cap,Math.floor(B.left*3/4));
-   const z=L.liveFold(P.rows.length,P.cols,allowance,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",history:!!opts.coverLiveHistory,first:!!opts.coverFirst,maxStates:opts.coverLiveStates??4096});
+   const z=L.liveFold(P.rows.length,P.cols,allowance,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",history:!!opts.coverLiveHistory,first:!!opts.coverFirst,demand:!!opts.coverLiveDemand,maxStates:opts.coverLiveStates??4096});
    B.pay(z.work);stats.coverLiveFrontier=z;
    if(z.status==="WITNESS"){
     const W=1+Math.ceil(n/32),selected=BigInt(z.witness),active=new Set(P.ids);let x=0n,free=[],fixedBits=[];
     for(let i=0;i<P.ids.length;i++){B.pay(W);if(selected>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1)}
     for(let v=1;v<=n;v++){B.pay(W);if(fixed[v]>=0){fixedBits.push([v,fixed[v]]);if(fixed[v])x|=1n<<BigInt(v-1)}else if(!active.has(v))free.push(v)}
     B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(K.valid(F,x),"compact original witness");
-    B.pay(W+free.length);stats.coverCount=String(BigInt(z.count)*(opts.coverFirst&&!opts.coverLiveHistory?1n:1n<<BigInt(free.length)));
+    B.pay(W+free.length);stats.coverCount=opts.coverFirst?null:String(BigInt(z.count)<<BigInt(free.length));
     stats.coverCompactIngress.total=start-B.left;
     if(z.history){B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));stats.coverLiveHistoryScope={version:1,originalVariables:n,columns:P.ids,rows:P.rows,fixed:fixedBits,free,originalClauses:F.map(c=>c.slice())}}
     return done("WITNESS",{witness:String(x)})
@@ -1697,7 +1697,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   const limit=Math.min(cap,Math.floor(B.left*share/4)),V=[],cols=[];
   if(limit<=0)return null;
   for(let t=A;t;){B.pay(w);let b=t&-t;t^=b;let v=vId.get(b);V.push(v);cols.push(vr[v])}
-  const got=require('./check_pnp_ndim_boundary_fabric_20261210.js').liveFold(m,cols,limit,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",first:!!opts.coverFirst,history:!!opts.coverLiveHistory,maxStates:opts.coverLiveStates??4096});
+  const got=require('./check_pnp_ndim_boundary_fabric_20261210.js').liveFold(m,cols,limit,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",first:!!opts.coverFirst,history:!!opts.coverLiveHistory,demand:!!opts.coverLiveDemand,maxStates:opts.coverLiveStates??4096});
   B.pay(got.work);stats.coverLiveFrontier=got;
   if(got.status!=="WITNESS")return null;
   let x=0n,seen=0n,bits=BigInt(got.witness);
