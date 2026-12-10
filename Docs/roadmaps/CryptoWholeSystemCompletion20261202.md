@@ -785,3 +785,8 @@ External RH/Dirichlet GRH verified (MIT original and compact checks, https://mat
 ### 2026-12-10 — actual RH cap weld
 
 See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): original three-piece half-open Abel cap and common-window five-box pairing source-written, exact smooth-density quadratic shell correction, independent rational tests plus non-certified actual zeta numerical reference. No change to external donor acceptance or independent strict signed estimate. Kernel replay pending; no SLR work.
+
+
+### 2026-12-10 — signed atomic shell and fifth-cap wave jet
+
+See [RH terminal ledger](GRHWholeSystemTerminalGeometry20261208.md): exact signed shell-wave adjoint with clipped cutoff, fourth-order two-width correction, original fifth-cap Taylor-jet collapse. Interior and scalar cap candidates source-written in Lean #116, exact synthetic regression 18c44e25 passed. Whole actual signed finite pairing and kernel acceptance pending; independent strict FarExact/mu margin unchanged. No SLR changes.
