@@ -6,6 +6,7 @@ module DASHI.ComputerScience.HyperfabricWideAffineRadixExact where
 -- not inferred from the native first/last experiments.
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+import DASHI.ComputerScience.HyperfabricIndexedPriorityExact as I
 import Data.Nat.DivMod as D
 open D using (_/_; _%_)
 
@@ -222,3 +223,138 @@ module RankedAncestor (frameRadixMinusOne suffixRadixMinusOne : Nat) where
   replacementExact prefix old new suffix oldBound newBound suffixBound =
     reopenClose prefix old suffix oldBound suffixBound ,
     reopenClose prefix new suffix newBound suffixBound
+
+
+-- Concrete four-rule block emitted by literal_continuation_cfg.hpp
+-- Builder::drain (also the unit-consumption typed/graph drain).
+-- The fresh stages are the two private intermediate controls validated
+-- by graph_fractran.hpp::validateGeneratedPairs. The list retains the
+-- actual relative ordinal order [take, return, fallback, leave].
+-- Up to two distinct produced lanes cover move, scale, copyAdd and
+-- copyArg. Zero gain denotes an omitted destination, not a zero delta.
+module GeneratedDrain (k b c u v : Nat) where
+  amount : Nat
+  amount = suc k
+
+  data Control : Set where
+    loop taken leaving done : Control
+
+  data Rule : Set where
+    take returnEdge fallback leave : Rule
+
+  record State : Set where
+    constructor state
+    field
+      control : Control
+      source outA outB : Nat
+  open State public
+
+  controlsEqual : Control → Control → Bool
+  controlsEqual loop loop = true
+  controlsEqual taken taken = true
+  controlsEqual leaving leaving = true
+  controlsEqual done done = true
+  controlsEqual _ _ = false
+
+  from : Rule → Control
+  from take = loop
+  from returnEdge = taken
+  from fallback = loop
+  from leave = leaving
+
+  sameControl : State → Rule → Bool
+  sameControl s r = controlsEqual (control s) (from r)
+
+  consume : Nat → Nat → Maybe Nat
+  consume zero x = just x
+  consume (suc n) zero = nothing
+  consume (suc n) (suc x) = consume n x
+
+  consumePlus : (n x : Nat) → consume n (n + x) ≡ just x
+  consumePlus zero x = refl
+  consumePlus (suc n) x = consumePlus n x
+
+  consumeBelow : (n x : Nat) → x < n → consume n x ≡ nothing
+  consumeBelow zero x ()
+  consumeBelow (suc n) zero h = refl
+  consumeBelow (suc n) (suc x) (s≤s h) = consumeBelow n x h
+
+  effect : Rule → State → Maybe State
+  effect take (state q x y z) with consume amount x
+  ... | nothing = nothing
+  ... | just r = just (state taken r (b + y) (c + z))
+  effect returnEdge (state q x y z) = just (state loop x y z)
+  effect fallback (state q x y z) = just (state leaving x y z)
+  effect leave (state q x y z) = just (state done x y z)
+
+  apply : Rule → State → Maybe State
+  apply r s with sameControl s r
+  ... | false = nothing
+  ... | true = effect r s
+
+  miss : (s : State) (r : Rule) → sameControl s r ≡ false → apply r s ≡ nothing
+  miss s r eq rewrite eq = refl
+
+  module Ordered = I.Indexed State Rule apply sameControl miss
+
+  rows : List Rule
+  rows = take ∷ returnEdge ∷ fallback ∷ leave ∷ []
+
+  event : State → Maybe (Nat × State)
+  event = Ordered.global rows
+
+  scan : State → Maybe State
+  scan s with event s
+  ... | nothing = nothing
+  ... | just (i , t) = just t
+
+  takeOrdinal : (r y z : Nat) →
+    event (state loop (amount + r) y z) ≡ just (0 , state taken r (b + y) (c + z))
+  takeOrdinal r y z rewrite consumePlus amount r = refl
+
+  returnOrdinal : (r y z : Nat) →
+    event (state taken r y z) ≡ just (1 , state loop r y z)
+  returnOrdinal r y z = refl
+
+  fallbackOrdinal : (r y z : Nat) → r < amount →
+    event (state loop r y z) ≡ just (2 , state leaving r y z)
+  fallbackOrdinal r y z small rewrite consumeBelow amount r small = refl
+
+  leaveOrdinal : (r y z : Nat) →
+    event (state leaving r y z) ≡ just (3 , state done r y z)
+  leaveOrdinal r y z = refl
+
+  doneNoRule : (r y z : Nat) → event (state done r y z) ≡ nothing
+  doneNoRule r y z = refl
+
+  -- The indexed view retains the same original relative ordinal.
+  indexedEvent : (s : State) → Ordered.indexed rows s ≡ event s
+  indexedEvent = Ordered.priorityExact rows
+
+  embed : Nat → Nat → State
+  embed r d = state loop r (d * b + u) (d * c + v)
+
+  -- Discharge the existing OriginalPair fire premise using the
+  -- concrete selected original rules, not endpoint experiments.
+  fire : (r d : Nat) → pair scan (embed (amount + r) d) ≡ just (embed r (1 + d))
+  fire r d rewrite consumePlus amount r
+    | +-assoc b (d * b) u | +-assoc c (d * c) v = refl
+
+  module Clock = OriginalPair State embed amount 1 scan fire
+
+  -- Every finite original prefix, including odd intermediate clocks,
+  -- is now inherited from Clock.originalPrefix / originalOddPrefix.
+  exit : (r d : Nat) → r < amount →
+    pair scan (embed r d) ≡ just (state done r (d * b + u) (d * c + v))
+  exit r d small rewrite consumeBelow amount r small = refl
+
+  -- Complete maximal drain, including the two fallback fractions.
+  -- The residue bound makes the fallback the first applicable rule.
+  maximalDrain : (n r d : Nat) → r < amount →
+    run (double (suc n)) scan (embed (n * amount + r) d) ≡
+    just (state done r ((n * 1 + d) * b + u) ((n * 1 + d) * c + v))
+  maximalDrain n r d small =
+    trans (pairRun (suc n) scan (embed (n * amount + r) d))
+      (trans (runNext n (pair scan) (embed (n * amount + r) d))
+        (trans (cong (next (pair scan)) (Clock.T.transfer n r d))
+          (exit r (n * 1 + d) small)))
