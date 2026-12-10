@@ -262,3 +262,26 @@ threeArcRealGram : ∀ a b c d e f →
   ≡ (1ℚ + 1ℚ) * (a * c + c * e + e * a + b * d + d * f + f * b)
       - (a * d + b * c + c * f + d * e + e * b + f * a)
 threeArcRealGram = Ring.solve-∀
+
+
+-- P.408 CE2: both exterior orientations enter before normalization.
+-- This is the doubled epsilon^2 coefficient of their two weights.
+-- The cubic square remains even when the first coefficient cancels.
+pairedExteriorCubicSquare : ∀ k l f →
+  (k + k + f * f) + (l + l + (0ℚ - f) * (0ℚ - f))
+  ≡ (1ℚ + 1ℚ) * (k + l + f * f)
+pairedExteriorCubicSquare = Ring.solve-∀
+
+-- P.408 CE2, unnormalized signed cubic numerator, times 9.
+-- Exact two-variable factorization of the actual 27-state exterior columns.
+-- Analytic positivity on r=x^6, s=x^7 is a separate Bernstein calculation.
+exteriorCubicNumerator : ∀ r s →
+  (0ℚ - (r * r * s * s * s * s - (1ℚ + 1ℚ) * r + s * s))
+    * ((1ℚ + 1ℚ) * (r * r + (1ℚ + 1ℚ + 1ℚ + 1ℚ) * r * s * s + (1ℚ + 1ℚ + 1ℚ + 1ℚ) * s))
+  - (r * r - (1ℚ + 1ℚ) * r * s * s + s)
+    * (r * r * s * s * s * s + (1ℚ + 1ℚ + 1ℚ + 1ℚ) * r + (1ℚ + 1ℚ + 1ℚ + 1ℚ) * s * s)
+  ≡ (0ℚ - (1ℚ + 1ℚ + 1ℚ)) * s * (r * s + (1ℚ + 1ℚ))
+    * (r * r * r * s * s + (1ℚ + 1ℚ) * r * r * s * s * s * s
+       - (1ℚ + 1ℚ) * r * r * s - r * s * s * s
+       - (1ℚ + 1ℚ) * r + (1ℚ + 1ℚ) * s * s)
+exteriorCubicNumerator = Ring.solve-∀
