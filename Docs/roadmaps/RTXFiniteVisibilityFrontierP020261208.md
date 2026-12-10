@@ -1165,3 +1165,58 @@ Formal acceptance requires analytic regime bounds, physical aperture
 partition, complete observer residual and native correspondence,
 not just new names. Native roadmap owns detailed visual and
 matched-fidelity complexity gates. No SLR, CI or new execution.
+
+
+## Caustic and multiscale world dynamics — 2026-12-10
+
+Native controlling roadmap dd17eeb4 with heightfield continuation.
+TrajectoryProjectionCausticExact.DetectorFluxPartition
+(3c19d803/38fb2186/8ba1aac4) proves finite disjoint detector
+support conservation and eroded/dilated pointwise guards on Nat
+chart. For |g-f|<=delta on common source measure, eroded preimage
+subset actual subset dilated; no inverse Jacobian at fold. Real/
+signed measure and physical map correspondence remain open.
+Existing AsphericCausticManipulationExact, InverseCausticNumerical-
+ProducerExact and CatastropheDiffractionNormalFormExact are
+receipt/design/normal-form owners; actual physical optical law,
+complete branch cover, source measure, derivative transversality,
+wave approximation and inverse-design residuals need producers.
+
+CoarseDynamicsCommutatorExact.FiniteFluxSeam
+(0e296520/bf0c3d94) proves shared-face balanced sum and explicit
+mean-only and mass+quadratic nonfactorability. Same old block
+mass 12 with incoming flux 1, uniform [4,4,4] -> 12,
+[0,4,8] -> 9, permuted [8,4,0] -> 13. Identical unordered
+moments do not recover ordered boundary flux. For n equal-volume
+vectors M=sum u, Q=sum uu^T, nQ-MM^T=sum pair differences outer
+products; local SymPy 3-vector/3-cell exact check, not general
+formal tensor proof. Reuse original NS 369 Galerkin, signed curl
+and triad donors, Lean #123, Agda #1279/#1543/#1291/#1551 and
+NS369SimilarityCertificateReplay20261127.md. Clay continuum
+obligations unchanged. No parallel theorem strategy or claimed
+Lean/kernel acceptance.
+
+Native caustic_chart 39b3472b/1e6e5831 and coarse_flow
+ea206a1b/b3842178 implement finite selected fold bins, outward
+sqrt/perturbation guards, scalar quantized flux and resident
+coarse boundary step. e5a43cc4/7b46c620 adds piecewise affine
+paraxial height-ray map, all branches and collapsed atoms,
+local slope stencil changes at most two nodes/four segments;
+one retained old/new endpoint receipt shared across bins.
+Not an exact Snell or Navier-Stokes simulation; physical chart
+registration, source normalization, owner/epoch and inverse
+detector support remain open. Executed exact reference checks
+34527+5802+22000=62329; no native/kernel execution. Visual
+normal-form and scalar flow witness rendered and inspected,
+committed in RTX native/tests/caustic_flow.svg. See native
+roadmap for citations, hashes, exact test scope and complexity.
+
+D0/D1 first native image unchanged. D2a-c bidirectional primary/
+transport/aperture, D3 optical delta, D4 Vulkan, D5a physical
+caustic and wave map producer with inverse design, D6a finite
+incompressible Galerkin physics, D6b conservative 369 face/time
+hierarchy and closure, D6c actual fluid-to-optics height/normal/
+Snell/observer delta weld, D6d world integration. No camera-only
+physical state pruning. Reuse Bishop pi enclosure and selected
+CORE FFT under actual phase/normalization and boundary error.
+No CI, SLR, GPU or new Clay proof claim.
