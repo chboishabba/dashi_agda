@@ -94,3 +94,40 @@ const g=groupCuts(V),b=branchMove(V),upper=expand(V,b.t),controls2=groupControls
 if(g.bound!==959||upper.edges!==1170||!b.complete||controls2!==256||b.history.length!==17)throw Error("coupled regression");
 console.log(JSON.stringify({lower:g.bound,upper:upper.edges,records:upper.words.length,triples:g.layers.reduce((s,x)=>s+x.groups.filter(g=>g.length===3).length,0),tests:g.tests,history:b.history,checks:b.checks,complete:b.complete,controls:controls2}));
 if(process.argv.includes("--group-certificate"))console.log(JSON.stringify({cut:g.layers,paths:upper.words}));
+
+
+/* Exact adjacent rank transfer for finite binary cubes.
+   A boundary mask retains the actual selected vertices, not just its size.
+   Every selected current vertex must have a selected immediate predecessor. */
+function rankTransfer(rows){
+ const d=rows[0].length;if(d>4)throw Error("binary transfer cap");
+ const N=1<<d,pc=x=>x.toString(2).replace(/0/g,"").length;
+ let T=rows.map(v=>v.reduce((s,x,i)=>s+(x<<i),0)),required=1;
+ for(let t of T)required|=1<<t;
+ let dp=new Map([[1,0]]),independent=0,transitions=0,states=0,layerMin=[];
+ for(let r=1;r<=d;r++){
+  const L=Array.from({length:N},(_,i)=>i).filter(i=>pc(i)===r),opts=[];
+  for(let m=0;m<(1<<L.length);m++){
+   let mask=0,c=0;for(let i=0;i<L.length;i++)if(m>>i&1){mask|=1<<L[i];c++}
+   if(L.some(i=>(required>>i&1)&&!(mask>>i&1)))continue;
+   if(T.some(t=>pc(t)>=r&&!L.some(i=>(mask>>i&1)&&(i&t)===i)))continue;
+   opts.push({mask,c})
+  }
+  let min=Math.min(...opts.map(x=>x.c));independent+=min;layerMin.push(min);
+  const next=new Map;
+  for(let {mask,c} of opts)for(let [p,old] of dp){transitions++;
+   if(L.some(i=>(mask>>i&1)&&!Array.from({length:d},(_,j)=>j).some(j=>(i>>j&1)&&(p>>(i^(1<<j))&1))))continue;
+   let val=old+c;if(!next.has(mask)||val<next.get(mask))next.set(mask,val);
+  }
+  states+=next.size;dp=next;
+ }
+ return {exact:Math.min(...dp.values()),independent,layerMin,transitions,states}
+}
+function transferControls(){let n=0,gaps=0,witness=null;
+ for(let m=1;m<256;m++){let rows=Array.from({length:8},(_,i)=>i).filter(i=>m>>i&1).map(i=>[i&1,i>>1&1,i>>2&1]);let q=rankTransfer(rows);if(q.exact!==oracle(rows)||q.independent>q.exact)throw Error("transfer oracle");if(q.exact>q.independent){gaps++;if(!witness)witness={rows,...q}}n++}
+ // Find a 4-cube counterexample to independent layer minima, if needed.
+ if(!witness){for(let m=1;m<65536;m++){let rows=Array.from({length:16},(_,i)=>i).filter(i=>m>>i&1).map(i=>[i&1,i>>1&1,i>>2&1,i>>3&1]);if(rows.length>5)continue;let q=rankTransfer(rows);if(q.exact>q.independent){if(q.exact!==oracle(rows))throw Error("4d oracle");witness={rows,...q};break}}}
+ return {controls:n,gaps,witness}
+}
+
+const transfer=transferControls();if(transfer.controls!==255||!transfer.witness)throw Error("transfer regression");console.log(JSON.stringify({transfer}));
