@@ -76,7 +76,7 @@ function jscale(a,z){return a.map(x=>x?x.map(v=>scalar(v,z)):null)}
 function jvalue(d,u,l,z){return jadd(jadd(d,jscale(u,z)),jscale(l,[z[0],-z[1]]))}
 function axisCoeffs(fixed){
  const k=[...fixed,0],v=[];
- for(let d=-1;d<=1;d++)v.push(ps.map(p=>evalp({...p,rows:p.rows.filter(([ds])=>{if(Math.abs(ds[3])>1)throw Error("axis range");return ds[3]===d})},k)));
+ for(let d=-1;d<=1;d++)v.push(ps.map(p=>{const rows=p.rows.filter(([ds])=>{if(Math.abs(ds[3])>1)throw Error("axis range");return ds[3]===d});const cap=rows.reduce((sum,[ds,a])=>up(sum+norm([a,new Float64Array(D),0])),0);return evalp({...p,rows,err:up(eta(rows.length)*(1+cap))},k)}));
  const K=[];for(let d=0;d<3;d++){const [h,h1,h2,b0,b1,b2,c2]=v[d],other=v[2-d];const a=Array(9).fill(null);a[0]=[h,h];a[1]=[null,h1];a[2]=[null,h2];a[8]=[c2,null];for(let j=0;j<3;j++)a[3+j]=[v[d][3+j],adj(other[3+j])];K.push(a)}return K;
 }
 // Variational inverse/Schur on the actual formal Hermitian ring.
@@ -100,8 +100,9 @@ function varstep(d,u,l,proposal){
  let d1=d;for(const t of [jmul(l,A),jmul(u,B),jmul(As,R),jmul(Bs,T)])d1=jadd(d1,t,-1);
  let u1=jadd(jadd(Array(9).fill(null),jmul(u,A),-1),jmul(Bs,R),-1);
  let l1=jadd(jadd(Array(9).fill(null),jmul(l,B),-1),jmul(As,T),-1);
- const r=capj(R).map((x,i)=>up(x+capj(T)[i])),delta=cp(cp(r,g),r);
- return [inflate(d1,delta),inflate(u1,delta),inflate(l1,delta)];
+ const r=capj(R),t=capj(T),a=cp(cp(r,g),r),b=cp(cp(t,g),t);
+ const dd=a.map((x,i)=>up(x+b[i])),du=cp(cp(t,g),r),dl=cp(cp(r,g),t);
+ return [inflate(d1,dd),inflate(u1,du),inflate(l1,dl)];
 }
 
 function cyclic(fixed){
@@ -114,12 +115,32 @@ function cyclic(fixed){
  for(let k=0;k<m;k++){const a=jvalue(d,u,l,roots[k*M/m]),g=varinv(a).G;const [v,e]=logcoef(a,g);accumulate(v,e,weight/m)}
  return {levels,terminal:m,center:center/2+33/64,radius:up((radius+eta(levels+m+8)*(1+scale))/2+eta(2)*(1+Math.abs(center))),levelRadii};
 }
-if(fixed!==null){
+// Infinite-axis logdet tail: the linear Laurent term has zero constant term.
+// Higher words bounded by the scalar positive series -log(1-b)-b.
+function infinityTail(g,u,l){
+ const uu=capj(u),ll=capj(l),b=cp(g,uu.map((x,i)=>up(x+ll[i]))),b0=b[0];
+ if(!(b0<1))throw Error("axis tail not contractive");
+ const t=b.slice();t[0]=0;
+ const v=up(1/(1-b0));let q=t,cap=up(b0*v*t[8]);
+ for(let j=2;j<=4;j++){q=cp(q,t);cap=up(cap+up(q[8]*v**j/j))}
+ return {b0,coefficient:up(90*cap),majorant:b};
+}
+function cyclicInfinite(fixed,depth=4){
+ let [l,d,u]=axisCoeffs(fixed),weight=1,center=0,radius=0,scale=0;
+ function accumulate(v,e,w){center+=w*v;radius+=w*e;scale+=w*Math.abs(v)}
+ for(let i=0;i<depth;i++){const proposal=varinv(d);const [v,e]=logcoef(d,proposal.G);accumulate(v,e,weight/2);[d,u,l]=varstep(d,u,l,proposal);weight/=2}
+ const proposal=varinv(d),[v,e]=logcoef(d,proposal.G);accumulate(v,e,weight);
+ const tail=infinityTail(proposal.g,u,l);radius+=weight*tail.coefficient;
+ return {depth,center:center/2+33/64,radius:up((radius+eta(depth+12)*(1+scale))/2+eta(2)*(1+Math.abs(center))),tailRadius:up(weight*tail.coefficient/2),b0:tail.b0};
+}
+
+if(Array.isArray(fixed)){
  if(fixed.length!==3||fixed.some(x=>!Number.isInteger(x)||x<0||x>=M))throw Error("bad slice");
  const c=cyclic(fixed);let sum=0,rad=0,as=0;for(let j=0;j<M;j++){const [v,e]=loop(...ps.map(p=>evalp(p,[...fixed,j])));sum+=v;rad+=e;as+=Math.abs(v)}
  const direct={center:sum/M,radius:up((rad+eta(M+4)*(1+as))/M)};return {M,fixed,cyclic:c,direct,discrepancy:Math.abs(c.center-direct.center),overlap:Math.abs(c.center-direct.center)<=c.radius+direct.radius};
 }
 
+if(fixed!==null&&!Array.isArray(fixed)&&fixed.slice)return cyclicInfinite(fixed.slice,fixed.depth??4);
 let dv=new DataView(new ArrayBuffer(8));function units(v){dv.setFloat64(0,v,false);let x=dv.getBigUint64(0,false),e=Number((x>>52n)&2047n),f=x&((1n<<52n)-1n);if(e===2047)throw Error("nonfinite");let n=e===0?f:((1n<<52n)|f)<<BigInt(e-1);return (x>>63n)?-n:n}
 let sum=0n,err=0n,count=0,covered=0,maxerr=0;const total=M**4;for(let n=0;n<total;n++){let k=[Math.floor(n/M**3),Math.floor(n/M**2)%M,Math.floor(n/M)%M,n%M],rev=k.reduce((s,x)=>s*M+(M-x)%M,0);if(n>rev)continue;let w=n===rev?1:2,[v,e]=loop(...ps.map(p=>evalp(p,k)));sum+=BigInt(w)*units(v);err+=BigInt(w)*units(e);covered+=w;count++;maxerr=Math.max(maxerr,e)}
 if(covered!==total)throw Error("coverage");
