@@ -82,8 +82,8 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
- let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
- const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,...x});
+ let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
+ const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,...x});
  try{
   const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
   for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
@@ -128,6 +128,55 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
    for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d){zero++;return fail((mode===2||mode===3)?blockers(j):0n)}}}
    ck(r>=0,"live");const choices=[];for(const v of post[r]){pay();if(active[v])choices.push(v)}
    ck(choices.length===d,"degree");choices.sort((a,b)=>{pay();return order[a]-order[b]});
+   // §163: transactional dirty-row propagation, no complete chart
+   // rebuild. Retire original postings once and visit only newly-unit
+   // rows. Degree-two bundles use the existing signed parity law.
+   if(mode===7){
+    function phase(start){
+     const colour=new Map([[start,0]]),queue=[start],parts=[[],[]];phaseCalls++;
+     for(let i=0;i<queue.length;i++){let v=queue[i],c=colour.get(v);parts[c].push(v);pay();
+      for(const j of sup[v]){pay();if(!live[j]||deg[j]!==2)continue;
+       for(const u of post[j]){pay();if(!active[u]||u===v)continue;
+        if(colour.has(u)){if(colour.get(u)===c){phaseOdd++;return []}}
+        else{colour.set(u,1-c);queue.push(u)}
+       }
+      }
+     }
+     phaseCols+=queue.length;phaseMax=Math.max(phaseMax,queue.length);
+     if(queue.length===2)return choices.map(v=>[v]);
+     const good=[];
+     for(const part of parts){let seen=0n,ok=true;for(const v of part){pay(W);if(seen&P.cols[v]){ok=false;break}seen|=P.cols[v]}if(ok)good.push(part);else phaseOverlap++}
+     if(good.length===1)phaseForced++;return good;
+    }
+    const alternatives=d===2?phase(choices[0]):choices.map(v=>[v]);
+    for(const part of alternatives){
+     pay();branches++;batchCommits++;const removed=[],paid=[],dirty=[];let added=0,conflict=false;
+     function select(v){
+      if(!active[v])return false;
+      for(const j of sup[v]){pay();ck(live[j],"dirty select live");live[j]=0;remain--;paid.push(j)}
+      for(const j of sup[v])for(const u of post[j]){pay();if(active[u]){
+       active[u]=0;removed.push(u);
+       for(const k of sup[u]){pay();deg[k]--;if(live[k]&&deg[k]<=1){pay();dirty.push(k)}}
+      }}
+      chosen.push(v);added++;return true
+     }
+     for(const v of part){if(!select(v)){conflict=true;break}}
+     // A newly zero/one row is queued at the actual decrement. No
+     // other row can have lost support. Stale covered rows are ignored.
+     for(let i=0;!conflict&&i<dirty.length;i++){
+      let j=dirty[i];pay();dirtyRows++;if(!live[j])continue;
+      if(deg[j]===0){unitDead++;conflict=true;break}
+      if(deg[j]!==1)continue;
+      let v=-1;for(const u of post[j]){pay();if(active[u]){v=u;break}}
+      ck(v>=0,"dirty unit");unitForced++;ck(select(v),"unit select");
+     }
+     if(!conflict&&visit()===null)return null;
+     while(added--)chosen.pop();
+     for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
+     for(const j of paid){pay();live[j]=1;remain++}
+    }
+    return fail()
+   }
    // §161: exact signed degree-two component. Each edge is an
    // original live row with exactly two eligible original columns.
    // A full cover must choose exactly one of the two whole phases.
