@@ -786,6 +786,27 @@ theorem jointE8_chart_reverse (x : Fin 8 → ℤ) :
   funext i
   fin_cases i <;> simp [jointE8Encode,jointE8Decode] <;> ring
 
+-- Exact Parseval on the four conjugate Eisenstein pairs. No
+-- arbitrary identification of this induced metric with the original
+-- E8 donor's coordinate metric.
+theorem joint_parseval_integer (H : Fin 9 → ℤ) :
+    2*(∑ l : Fin 4, (jointU H l)^2-jointU H l*jointV H l+(jointV H l)^2) =
+      9*(∑ i : Fin 9,(H i)^2)-(∑ i : Fin 9,H i)^2 := by
+  simp [jointU,jointV,jointLine,jointPhase,Fin.sum_univ_succ] <;> ring
+
+-- The two coordinates of F/(1-w) are b0-M/3 and M/3-b2
+-- when M=3*m. Both equations are integral, and their sum is v.
+theorem joint_ramified_block (H : Fin 9 → ℤ) (l : Fin 4) (m : ℤ)
+    (hm : (∑ i : Fin 9,H i)=3*m) :
+    jointV H l+jointU H l=3*(jointLine H l 0-m) ∧
+    2*jointV H l-jointU H l=3*(m-jointLine H l 2) ∧
+    (jointLine H l 0-m)+(m-jointLine H l 2)=jointV H l := by
+  have h := (joint_line_mass H l).trans hm
+  unfold jointV jointU
+  constructor
+  · omega
+  constructor <;> omega
+
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
@@ -826,5 +847,7 @@ theorem jointE8_chart_reverse (x : Fin 8 → ℤ) :
 #print axioms joint_tetracode
 #print axioms jointE8_chart_roundtrip
 #print axioms jointE8_chart_reverse
+#print axioms joint_parseval_integer
+#print axioms joint_ramified_block
 
 end Dashi.GRHWireTraceExact
