@@ -807,6 +807,186 @@ theorem joint_ramified_block (H : Fin 9 → ℤ) (l : Fin 4) (m : ℤ)
   · omega
   constructor <;> omega
 
+-- Original root-frame repair. P is selected from the original root
+-- orbit; C3=3P D^-1, K=3P D^-2. Exact integer certificates for
+-- the rational metric and phase crosswalk; not inferred from rank.
+-- Donor pins b998f387, 2990316f, 1d70c08b at 50fbcea2.
+def jMatMul {m n k : Nat} (A : Fin m → Fin n → ℤ) (B : Fin n → Fin k → ℤ)
+    (i : Fin m) (j : Fin k) : ℤ := ∑ t : Fin n,A i t*B t j
+
+def jTranspose {m n : Nat} (A : Fin m → Fin n → ℤ) (i : Fin n) (j : Fin m) := A j i
+
+def metricFrame : Fin 8 → Fin 8 → ℤ := ![![-2,0,1,0,-1,0,0,0],
+  ![-4,0,2,-1,-1,0,-1,0],
+  ![-6,1,4,-2,-1,0,-1,0],
+  ![-5,1,3,-2,-1,0,-1,1],
+  ![-4,1,2,-2,-1,0,0,0],
+  ![-3,1,1,-1,-1,1,0,0],
+  ![-2,1,0,0,0,0,0,0],
+  ![-3,1,2,-1,-1,0,-1,0]]
+
+def metricK : Fin 8 → Fin 8 → ℤ := ![![-2,2,1,-1,-1,1,0,0],
+  ![-4,4,1,-2,-1,1,-1,1],
+  ![-5,6,2,-4,-1,1,-1,1],
+  ![-4,5,1,-3,-1,1,0,1],
+  ![-3,4,0,-2,-1,1,0,0],
+  ![-2,3,0,-1,0,1,0,0],
+  ![-1,2,0,0,0,0,0,0],
+  ![-2,3,1,-2,-1,1,-1,1]]
+
+def metricC3 : Fin 8 → Fin 8 → ℤ := ![![-4,2,2,-1,-2,1,0,0],
+  ![-8,4,3,-3,-2,1,-2,1],
+  ![-11,7,6,-6,-2,1,-2,1],
+  ![-9,6,4,-5,-2,1,-1,2],
+  ![-7,5,2,-4,-2,1,0,0],
+  ![-5,4,1,-2,-1,2,0,0],
+  ![-3,3,0,0,0,0,0,0],
+  ![-5,4,3,-3,-2,1,-2,1]]
+
+def metricCinv : Fin 8 → Fin 8 → ℤ := ![![0,-1,0,0,0,0,0,1],
+  ![0,-1,0,0,0,0,1,1],
+  ![1,-1,1,0,-1,0,0,0],
+  ![1,0,0,0,-1,0,1,0],
+  ![-1,0,1,0,-1,1,0,-1],
+  ![0,0,0,0,-1,2,-1,0],
+  ![1,-1,0,1,0,0,0,-1],
+  ![0,0,-1,2,-1,0,0,0]]
+
+def originalPhase : Fin 8 → Fin 8 → ℤ := ![![-1,-1,0,0,0,1,0,1],
+  ![-1,-2,-1,1,0,1,1,2],
+  ![-2,-2,-2,1,1,1,1,3],
+  ![-1,-2,-1,0,1,1,1,2],
+  ![-1,-1,-1,0,0,1,1,2],
+  ![-1,-1,0,0,0,0,1,1],
+  ![0,-1,0,0,0,0,0,1],
+  ![-1,-1,-1,1,0,1,0,1]]
+
+def originalGram : Fin 8 → Fin 8 → ℤ := ![![2,-1,0,0,0,0,0,0],
+  ![-1,2,-1,0,0,0,0,0],
+  ![0,-1,2,-1,0,0,0,-1],
+  ![0,0,-1,2,-1,0,0,0],
+  ![0,0,0,-1,2,-1,0,0],
+  ![0,0,0,0,-1,2,-1,0],
+  ![0,0,0,0,0,-1,2,0],
+  ![0,0,-1,0,0,0,0,2]]
+
+def blockGram : Fin 8 → Fin 8 → ℤ := ![![2,-1,0,0,0,0,0,0],
+  ![-1,2,0,0,0,0,0,0],
+  ![0,0,2,-1,0,0,0,0],
+  ![0,0,-1,2,0,0,0,0],
+  ![0,0,0,0,2,-1,0,0],
+  ![0,0,0,0,-1,2,0,0],
+  ![0,0,0,0,0,0,2,-1],
+  ![0,0,0,0,0,0,-1,2]]
+
+def blockPhase : Fin 8 → Fin 8 → ℤ := ![![0,-1,0,0,0,0,0,0],
+  ![1,-1,0,0,0,0,0,0],
+  ![0,0,0,-1,0,0,0,0],
+  ![0,0,1,-1,0,0,0,0],
+  ![0,0,0,0,0,-1,0,0],
+  ![0,0,0,0,1,-1,0,0],
+  ![0,0,0,0,0,0,0,-1],
+  ![0,0,0,0,0,0,1,-1]]
+
+def originalA : Fin 8 → Fin 8 → ℤ := ![![1,0,0,0,0,0,0,0],
+  ![1,0,0,1,0,0,0,-1],
+  ![1,0,-1,2,0,0,0,0],
+  ![1,0,-1,1,1,0,0,0],
+  ![1,0,-1,1,0,1,0,0],
+  ![0,0,0,0,0,1,0,0],
+  ![0,0,0,0,0,0,1,0],
+  ![1,-1,0,1,0,0,0,0]]
+
+def originalB : Fin 8 → Fin 8 → ℤ := ![![-1,1,0,0,0,0,0,0],
+  ![-1,0,1,0,0,0,0,0],
+  ![-1,0,0,1,0,0,0,1],
+  ![-1,0,0,0,1,0,0,1],
+  ![-1,0,0,0,0,1,0,1],
+  ![-1,0,0,0,0,0,1,1],
+  ![-1,0,0,0,0,0,0,1],
+  ![-1,0,0,1,0,0,0,0]]
+
+def originalN : Fin 8 → Fin 8 → ℤ := ![![0,0,-1,1,0,0,0,1],
+  ![0,-1,0,1,0,0,0,1],
+  ![-1,0,0,1,0,0,0,1],
+  ![0,0,0,1,0,0,0,0],
+  ![0,0,0,1,0,0,-1,0],
+  ![0,0,0,1,0,-1,0,0],
+  ![0,0,0,1,-1,0,0,0],
+  ![0,0,0,0,0,0,0,1]]
+
+def originalActor (a : Fin 3) : Fin 8 → Fin 8 → ℤ :=
+  if a=0 then originalA else if a=1 then originalB else originalN
+
+def jointNormalizerNum : Fin 3 → Fin 9 → Fin 9 → ℤ :=
+  ![![![-2,4,7,1,-2,1,1,1,-2],
+  ![7,4,-2,1,-2,1,1,1,-2],
+  ![4,1,4,-2,4,-2,-2,-2,4],
+  ![1,-2,1,4,1,4,4,-5,1],
+  ![-2,4,-2,1,7,1,1,1,-2],
+  ![1,-2,1,4,1,4,-5,4,1],
+  ![1,-2,1,4,1,-5,4,4,1],
+  ![1,-2,1,-5,1,4,4,4,1],
+  ![-2,4,-2,1,-2,1,1,1,7]],
+![![-2,4,4,1,4,-5,1,1,1],
+  ![4,1,1,-2,1,1,-2,7,-2],
+  ![4,1,1,-2,1,1,-2,-2,7],
+  ![-2,-5,4,1,4,4,1,1,1],
+  ![-2,4,4,1,-5,4,1,1,1],
+  ![4,1,1,7,1,1,-2,-2,-2],
+  ![1,-2,-2,4,-2,-2,4,4,4],
+  ![4,1,1,-2,1,1,7,-2,-2],
+  ![-2,4,-5,1,4,4,1,1,1]],
+![![-2,1,1,-2,4,1,1,7,-2],
+  ![1,4,4,1,-2,-5,4,1,1],
+  ![1,4,-5,1,-2,4,4,1,1],
+  ![-2,1,1,7,4,1,1,-2,-2],
+  ![4,-2,-2,4,1,-2,-2,4,4],
+  ![1,-5,4,1,-2,4,4,1,1],
+  ![1,4,4,1,-2,4,-5,1,1],
+  ![7,1,1,-2,4,1,1,-2,-2],
+  ![-2,1,1,-2,4,1,1,-2,7]]]
+
+def jointCoeffMatrix (i : Fin 8) (j : Fin 9) : ℤ :=
+  (if (jointPhase ⟨i.val/2,by omega⟩ j).val=i.val%2 then 1 else 0) -
+  (if (jointPhase ⟨i.val/2,by omega⟩ j).val=2 then 1 else 0)
+
+theorem original_frame_gram : ∀ i j,
+    jMatMul (jMatMul (jTranspose metricFrame) originalGram) metricFrame i j=blockGram i j := by decide
+
+theorem original_frame_phase : ∀ i j,
+    jMatMul originalPhase metricFrame i j=jMatMul metricFrame blockPhase i j := by decide
+
+theorem original_metric_crosswalk : ∀ i j,
+    jMatMul (jMatMul (jTranspose metricC3) originalGram) metricC3 i j=3*blockGram i j := by decide
+
+theorem original_metric_inverse : ∀ i j,
+    jMatMul metricC3 metricCinv i j=(if i=j then 3 else 0) ∧
+    jMatMul metricCinv metricC3 i j=(if i=j then 3 else 0) := by decide
+
+theorem original_metric_K : ∀ i j,
+    jMatMul (jMatMul (jTranspose metricK) originalGram) metricK i j=blockGram i j := by decide
+
+theorem original_actor_metric : ∀ a i j,
+    jMatMul (jMatMul (jTranspose (originalActor a)) originalGram) (originalActor a) i j=originalGram i j := by decide
+
+-- Exact signed population transport, numerator denominator 9.
+-- K maps the residual to three times the actual lattice point.
+theorem joint_normalizer_intertwines : ∀ a i j,
+    jMatMul (jMatMul metricK jointCoeffMatrix) (jointNormalizerNum a) i j =
+    9*jMatMul (jMatMul (originalActor a) metricK) jointCoeffMatrix i j := by decide
+
+theorem joint_normalizer_orthogonal : ∀ a i j,
+    jMatMul (jTranspose (jointNormalizerNum a)) (jointNormalizerNum a) i j =
+      (if i=j then 81 else 0) := by decide
+
+theorem joint_normalizer_mass : ∀ a j, (∑ i : Fin 9,jointNormalizerNum a i j)=9 := by decide
+
+-- All three actual generators send the first mass-three impulse
+-- to a negative fractional population. This is NOT a census rechart.
+theorem joint_normalizer_not_census : ∀ a : Fin 3,
+    jointNormalizerNum a 0 0<0 ∧ (3*jointNormalizerNum a 0 0)%9≠0 := by decide
+
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
@@ -849,5 +1029,15 @@ theorem joint_ramified_block (H : Fin 9 → ℤ) (l : Fin 4) (m : ℤ)
 #print axioms jointE8_chart_reverse
 #print axioms joint_parseval_integer
 #print axioms joint_ramified_block
+#print axioms original_frame_gram
+#print axioms original_frame_phase
+#print axioms original_metric_crosswalk
+#print axioms original_metric_inverse
+#print axioms original_metric_K
+#print axioms original_actor_metric
+#print axioms joint_normalizer_intertwines
+#print axioms joint_normalizer_orthogonal
+#print axioms joint_normalizer_mass
+#print axioms joint_normalizer_not_census
 
 end Dashi.GRHWireTraceExact
