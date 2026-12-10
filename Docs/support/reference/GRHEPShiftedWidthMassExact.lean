@@ -43,8 +43,10 @@ theorem stripDen_pos {w a y : ℝ} (ha : |a|<w) :
     0<stripDen w a y := by
   have h := abs_lt.mp ha
   unfold stripDen
-  exact mul_pos (by nlinarith [sq_nonneg y] : 0<(w-a)^2+y^2)
-    (by nlinarith [sq_nonneg y] : 0<(w+a)^2+y^2)
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  exact mul_pos (by positivity : 0<(w-a)^2+y^2)
+    (by positivity : 0<(w+a)^2+y^2)
 
 theorem stripKernel_nonneg {w a y : ℝ} (ha : |a|<w) :
     0≤stripKernel w a y := by
@@ -68,8 +70,10 @@ theorem stripKernel_defect {w a y : ℝ} (ha : |a|<w) :
       2*w*a^2*(w^2-a^2-3*y^2)/((w^2+y^2)*stripDen w a y) := by
   have h := abs_lt.mp ha
   have hw : 0<w := (abs_nonneg a).trans_lt ha
-  have h1 : 0<(w-a)^2+y^2 := by nlinarith [sq_nonneg y]
-  have h2 : 0<(w+a)^2+y^2 := by nlinarith [sq_nonneg y]
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have h1 : 0<(w-a)^2+y^2 := by positivity
+  have h2 : 0<(w+a)^2+y^2 := by positivity
   have h3 : 0<w^2+y^2 := by positivity
   unfold stripKernel widthKernel stripDen
   field_simp [h1.ne',h2.ne',h3.ne'] <;> ring
@@ -81,28 +85,18 @@ theorem stripKernel_excess_iff {w a y : ℝ} (ha : |a|<w) (hne : a≠0) :
   have hw : 0<w := (abs_nonneg a).trans_lt ha
   have hd : 0<(w^2+y^2)*stripDen w a y := mul_pos (by positivity) (stripDen_pos ha)
   have hfac : 0<2*w*a^2 := by positivity
-  rw [← sub_pos,stripKernel_defect ha,div_pos_iff]
-  constructor
-  · rintro (⟨h,_⟩|⟨_,h⟩)
-    · have hp := pos_of_mul_pos_right h hfac.le
-      linarith
-    · linarith
-  · intro h
-    exact Or.inl ⟨mul_pos hfac (by linarith),hd⟩
+  rw [← sub_pos,stripKernel_defect ha,lt_div_iff₀ hd,zero_mul]
+  rw [mul_pos_iff_of_pos_left hfac]
+  constructor <;> intro h <;> linarith
 
 theorem stripKernel_deficit_iff {w a y : ℝ} (ha : |a|<w) (hne : a≠0) :
     stripKernel w a y<widthKernel w y ↔ w^2-a^2<3*y^2 := by
   have hw : 0<w := (abs_nonneg a).trans_lt ha
   have hd : 0<(w^2+y^2)*stripDen w a y := mul_pos (by positivity) (stripDen_pos ha)
   have hfac : 0<2*w*a^2 := by positivity
-  rw [← sub_neg,stripKernel_defect ha,div_neg_iff]
-  constructor
-  · rintro (⟨h,_⟩|⟨_,h⟩)
-    · linarith
-    · have hn := neg_of_mul_neg_right h hfac.le
-      linarith
-  · intro h
-    exact Or.inr ⟨hd,mul_neg_of_pos_of_neg hfac (by linarith)⟩
+  rw [← sub_neg,stripKernel_defect ha,div_lt_iff₀ hd,zero_mul]
+  rw [mul_neg_iff_of_pos_left hfac]
+  constructor <;> intro h <;> linarith
 
 -- Dimensionless exact numerator/denominator comparisons. b=a²/w²,
 -- z=y²/w². No root distribution or actual off-line zero assumed.
@@ -123,17 +117,44 @@ theorem stripRatio_upper_poly (b z : ℝ) (hb : 0≤b) (hb1 : b≤1) (hz : 0≤z
     0≤b*z*(5-b+z) := mul_nonneg (mul_nonneg hb hz) (by linarith)
     _=_ := by ring
 
+-- Coarse lower kernel for each actual zero, sufficient for a
+-- GRH-free local multiplicity count. Both half-widths stay positive.
+theorem stripKernel_uniform_lower {w a y : ℝ} (hw : 1/2<w) (ha : |a|≤1/2) :
+    2*(w-1/2)/((w+1/2)^2+y^2)≤stripKernel w a y := by
+  have h := abs_le.mp ha
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have hM : 0<w+1/2 := by linarith
+  have hD : 0<(w+1/2)^2+y^2 := by positivity
+  have h1 : (w-a)^2+y^2≤(w+1/2)^2+y^2 := by
+    nlinarith [mul_nonneg (show 0≤a+1/2 by linarith)
+      (show 0≤2*w+1/2-a by linarith)]
+  have h2 : (w+a)^2+y^2≤(w+1/2)^2+y^2 := by
+    nlinarith [mul_nonneg (show 0≤1/2-a by linarith)
+      (show 0≤2*w+1/2+a by linarith)]
+  have H1 : (w-1/2)/((w+1/2)^2+y^2)≤(w-a)/((w-a)^2+y^2) :=
+    (div_le_div_of_nonneg_right (by linarith : w-1/2≤w-a) hD.le).trans
+      (div_le_div_of_nonneg_left hm.le (by positivity) h1)
+  have H2 : (w-1/2)/((w+1/2)^2+y^2)≤(w+a)/((w+a)^2+y^2) :=
+    (div_le_div_of_nonneg_right (by linarith : w-1/2≤w+a) hD.le).trans
+      (div_le_div_of_nonneg_left hp.le (by positivity) h2)
+  unfold stripKernel
+  rw [show 2*(w-1/2)/((w+1/2)^2+y^2)=
+    (w-1/2)/((w+1/2)^2+y^2)+(w-1/2)/((w+1/2)^2+y^2) by ring]
+  exact add_le_add H1 H2
+
 theorem stripKernel_reciprocal_pair (r : ℂ) (w t : ℝ) :
     (1/(right w t-r)-1/(left w t-r)).re =
       stripKernel w (r.re-1/2) (r.im-t) := by
   unfold right left stripKernel
-  simp only [Complex.sub_re,Complex.sub_im,Complex.one_div,Complex.inv_re,
+  simp only [Complex.sub_re,Complex.sub_im,one_div,Complex.inv_re,
     Complex.normSq_apply,Complex.add_re,Complex.add_im,Complex.mul_re,
     Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,
     Complex.I_im,mul_zero,mul_one,zero_mul,zero_sub,sub_zero,zero_add,add_zero]
   rw [show 1/2+w-r.re=w-(r.re-1/2) by ring,
       show 1/2-w-r.re= -(w+(r.re-1/2)) by ring]
-  ring
+  simp only [neg_sq,neg_div,sub_neg_eq_add]
+  rw [show (t-r.im)^2=(r.im-t)^2 by ring]
 
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hq : 1<q) (hp : χ.IsPrimitive)
@@ -1060,6 +1081,33 @@ theorem actualStripMass_cap {w : ℝ} (hw : 1/2<w) (t : ℝ) :
   rw [Real.log_mul (by norm_num : (2:ℝ)≠0) Real.pi_ne_zero]
   linarith
 
+-- Local multiplicity is bounded on the same actual finite source
+-- without assuming GRH. This is a count estimate, not a zero-line proof.
+theorem finite_actualStrip_count {w B : ℝ} (hw : 1/2<w) (hB : 0≤B)
+    (t : ℝ) (S : Finset (Carrier χ hq hp))
+    (hS : ∀ r ∈ S, |(r:ℂ).im-t|≤B) :
+    (2*(w-1/2)/((w+1/2)^2+B^2))*
+      (∑ r ∈ S,(zeroMultL χ r:ℝ)) ≤ actualStripMass χ hq hp w t := by
+  rw [Finset.mul_sum]
+  apply le_trans (Finset.sum_le_sum (fun r hr => ?_))
+    ((actualStripTerm_summable χ hq hp w t).sum_le_tsum S
+      (fun r _ => actualStripTerm_nonneg χ hq hp hw t r))
+  have ha : |(r:ℂ).re-1/2|≤1/2 := abs_le.mpr
+    ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+  have hy := hS r hr
+  have hy2 : ((r:ℂ).im-t)^2≤B^2 := by
+    have hh := abs_le.mp hy
+    nlinarith [mul_nonneg (show 0≤B-((r:ℂ).im-t) by linarith)
+      (show 0≤B+((r:ℂ).im-t) by linarith)]
+  have hbound : 2*(w-1/2)/((w+1/2)^2+B^2) ≤
+      stripKernel w ((r:ℂ).re-1/2) ((r:ℂ).im-t) :=
+    (div_le_div_of_nonneg_left (by linarith : 0≤2*(w-1/2))
+      (by positivity) (by linarith : (w+1/2)^2+((r:ℂ).im-t)^2≤(w+1/2)^2+B^2)).trans
+      (stripKernel_uniform_lower hw ha)
+  unfold actualStripTerm
+  rw [mul_comm]
+  exact mul_le_mul_of_nonneg_left hbound (Nat.cast_nonneg _)
+
 theorem finite_actualStrip_le_cap {w : ℝ} (hw : 1/2<w) (t : ℝ)
     (S : Finset (Carrier χ hq hp)) :
     (∑ r ∈ S, actualStripTerm χ hq hp w t r) ≤
@@ -1078,12 +1126,14 @@ theorem finite_actualStrip_le_cap {w : ℝ} (hw : 1/2<w) (t : ℝ)
 #print axioms stripKernel_deficit_iff
 #print axioms stripRatio_lower_poly
 #print axioms stripRatio_upper_poly
+#print axioms stripKernel_uniform_lower
 #print axioms stripKernel_reciprocal_pair
 #print axioms actualStripTerm_nonneg
 #print axioms actualStripTerm_summable
 #print axioms actualStripMass_eq_completed
 #print axioms actualStripMass_on_line
 #print axioms actualStripMass_cap
+#print axioms finite_actualStrip_count
 #print axioms finite_actualStrip_le_cap
 
 end Dashi.GRHEPShiftedWidthMassExact
