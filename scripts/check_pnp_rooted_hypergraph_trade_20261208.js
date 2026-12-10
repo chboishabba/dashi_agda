@@ -18,8 +18,15 @@ function hyperTrade(K,n,Q,cap,opts={}){
   stats.coverCompactIngress={status:P.status,work:P.work,pairs:P.pairs,reason:P.reason};
   if(P.status==="ADMITTED"){
    const allowance=Math.min(opts.coverLiveFrontier??cap,Math.floor(B.left*3/4));
-   const z=L.liveFold(P.rows.length,P.cols,allowance,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",history:!!opts.coverLiveHistory,first:!!opts.coverFirst,demand:!!opts.coverLiveDemand,maxStates:opts.coverLiveStates??4096});
-   B.pay(z.work);stats.coverLiveFrontier=z;
+   let z=null;
+   if(opts.coverSparseReopen&&opts.coverFirst&&!opts.coverLiveHistory){
+    const cap=opts.coverSparseReopen;if(!Number.isSafeInteger(cap)||cap<1)throw Error("sparse reopen cap");
+    const R=require('./check_pnp_owner_partition_repair_20261210.js');
+    const q=R.sparseReopen(P,Math.min(cap,allowance));B.pay(q.work);stats.coverSparseReopen=q;
+    if(q.status==="WITNESS")z=q;
+   }
+   if(!z){z=L.liveFold(P.rows.length,P.cols,Math.min(allowance,Math.floor(B.left*3/4)),{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",history:!!opts.coverLiveHistory,first:!!opts.coverFirst,demand:!!opts.coverLiveDemand,maxStates:opts.coverLiveStates??4096});
+   B.pay(z.work);stats.coverLiveFrontier=z;}
    if(z.status==="WITNESS"){
     const W=1+Math.ceil(n/32),selected=BigInt(z.witness),active=new Set(P.ids);let x=0n,free=[],fixedBits=[];
     for(let i=0;i<P.ids.length;i++){B.pay(W);if(selected>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1)}
