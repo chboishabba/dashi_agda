@@ -215,3 +215,43 @@ module DetectorFluxPartition where
     (l ≤ g) × (g < h)
   innerGuard e p q low high =
     cancelOrder e (N.≤-trans low p) , N.≤-trans (s≤s q) high
+
+
+-- Classical convex halfspace clipping: I. E. Sutherland and
+-- G. W. Hodgman, Reentrant Polygon Clipping, CACM 17(1), 1974,
+-- DOI 10.1145/360767.360802. The following rational identities
+-- are the source-domain and retained-revision algebra, not a
+-- proof of polygon topology, finite arithmetic, or the original
+-- paper's entire implementation.
+module RegionalPullbackAlgebra where
+  open import Data.Rational.Base using (ℚ) renaming
+    (0ℚ to 0q; _+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  side : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
+  side a b c x y w = a *q x +q b *q y +q c *q w
+
+  homogeneousLine : ∀ (a b c x y w X Y W u v : ℚ) →
+    side a b c (u *q x +q v *q X) (u *q y +q v *q Y)
+      (u *q w +q v *q W)
+    ≡ u *q side a b c x y w +q v *q side a b c X Y W
+  homogeneousLine a b c x y w X Y W u v = solve-∀
+
+  opposedBoundary : ∀ (a b : ℚ) →
+    b *q a +q a *q (0q -q b) ≡ 0q
+  opposedBoundary a b = solve-∀
+
+  cross : ℚ → ℚ → ℚ → ℚ → ℚ
+  cross x y X Y = x *q Y -q y *q X
+
+  -- Inserting an affine point into an oriented polygon edge does
+  -- not change its shoelace contribution when u+v=1.
+  shoelaceSplit : ∀ (x y X Y u v : ℚ) →
+    cross x y (u *q x +q v *q X) (u *q y +q v *q Y)
+      +q cross (u *q x +q v *q X) (u *q y +q v *q Y) X Y
+    ≡ (u +q v) *q cross x y X Y
+  shoelaceSplit x y X Y u v = solve-∀
+
+  parentReplacement : ∀ (a b a′ b′ : ℚ) →
+    (a +q b) +q (a′ -q a) +q (b′ -q b) ≡ a′ +q b′
+  parentReplacement a b a′ b′ = solve-∀
