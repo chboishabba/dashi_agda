@@ -24,10 +24,22 @@ def check():
                 assert s.rem(p,cyclo,z)==0; exact+=1
     radius_factor=9+2*sum((F(1,k) for k in (14,15,17,18)),F(0))
     assert F(2,3)*F(22,7)*radius_factor/F(1280)<F(1,64)
+    # Original selected-W target floor starts at r=1215. A fixed 17/16
+    # dilation of the original box bump preserves its flat-top and exact mass.
+    Rmax=F(2,3)*F(22,7)*radius_factor/F(1215)
+    assert Rmax<F(17,1024)
+    # exp(7/6)>3 by the first four positive terms; log3<7/6.
+    assert sum(F(7,6)**j/F(s.factorial(j)) for j in range(4))>3
+    assert F(7,6)+F(17,512)+Rmax<F(5,4)
+    mass=F(17,16)*F(3,32); K=F(6484375,7134511104)
+    assert mass==F(51,512)<F(1,8)
+    assert 4*K*mass<F(64,100)
+    c=F(567,1600*24)-F(28125,4*1215**2)*(1+F(25,4*1215**2))
+    assert c>F(1,100)
     # All shifts on a common integer grid, not cyclic wrap-around.
     L=lcm(14,15,17,18); phase_step=2*np.pi/(3*L)
     numerical=0
-    for r in (1280.,2048.,10000.):
+    for r in (1215.,1280.,2048.,10000.):
         h=phase_step/r; taps=[(L,0.)]*9+[(L//k,sign*.5) for k in (14,15,17,18) for sign in (-1,1)]
         p=np.ones(1); radius=0
         for stride,tilt in taps:
@@ -42,7 +54,7 @@ def check():
             numerical+=1
         assert np.max(np.abs(p-p[::-1]))<2e-14
         xgrid=np.arange(-radius,radius+1)*h
-        assert max(abs(xgrid))<1/64
+        assert max(abs(xgrid))<(17/1024 if r==1215 else 1/64)
         for k in (1,2):
             for j in range(9):
                 v=np.sum(p*(r*xgrid)**j*np.exp(1j*k*r*xgrid))
@@ -52,5 +64,6 @@ def check():
             for sign in (-1,1):
                 v=np.sum(p*np.exp((sign*.5+1j*k*r)*xgrid))
                 assert abs(v)<2e-12; numerical+=1
+    print('PASS exact original target-floor/port radius/mass and unattenuated four-port gate')
     print(f'PASS {exact} exact cyclotomic jet/tilt checks; {numerical} numerical convolution/mode checks; radius factor {radius_factor}; grid lcm {L}')
 if __name__=='__main__': check()
