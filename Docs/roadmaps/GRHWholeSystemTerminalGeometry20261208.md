@@ -3166,3 +3166,109 @@ geometry and density; port increment now explicit and tiny
 in cluster but cannot be used as independent source gain.
 Complete native E0/E1/E2 formal weld and pinned independent
 admission separately. Existing RH/GRH proof status remains open.
+
+
+### 10 December — original W post-sixth scalar payment and unanchored outer Abel correction
+
+Returned to ORIGINAL unperturbed selected W, not a new aperture,
+SLR lane or prime-port tuning. Reopened Lean #116 b9ef8a57:
+EighthRemainder (5c12663d), PostSixthAbsorb (674d9e4e),
+FourierTerminal (6fedb4af), Abel (556190b9), and original
+RiemannQuarticFourPrimitiveIBP. The exact strict unperturbed
+FarExact/fullMu/slack margin remains the controlling RH gap.
+
+**Local scalar obligation now mathematically paid.** Existing
+QuarticSignedPoleTenthTaylorBound asks, for |a|,|b|<=1, for
+|cosh(a)cos(b)-mixedDegreeEightTaylor(a,b)| <=
+(66/(65*10!))*(a²+b²)^5. Set z=a+i b, x=|z|²=a²+b²<=2.
+Real part of cosh(z) is cosh(a)cos(b), and the first five even
+series coefficients are EXACTLY the existing mixed Taylor
+polynomial (retain fourth, sixth, eighth signed harmonics).
+For n>=5 the norm term is x^n/(2n)!, successive ratio
+x/[(2n+1)(2n+2)]<=2/(11*12)=1/66.
+Geometric summation yields x^5/(10!)*(66/65), exactly the
+original requested constant; no mixed-angle approximation.
+Sharper x-dependent factor 132/(132-x) also follows.
+Original Mathlib Complex.hasSum_cosh, Summable.sum_add_tsum_nat_add,
+norm_tsum_le_tsum_norm and geometric sum reused (public docs
+https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.html).
+Lean #116 commit 2af7d371 adds actual proof candidate
+quarticSignedPoleTenthTaylorBound_proof with full tail majorant.
+a1818aac consumes this in original canonicalBestLocalBudget,
+min(tight 375/448 eighth-debt route, signed eighth+tenth-debt).
+Nonnegative best-local slack follows. No caller-supplied new
+scalar hypothesis at this wrapper. Formal elaboration pending.
+
+**Outer primitive anchoring correction.** In the original
+FourierTerminal, the current outer source is
+A(q)=r^4*zetaMuCumulativeDiscrepancy(t-rq,t+rq),
+C(q)=W.normalizedOrdinateCosine(q), eta=canonical radius.
+The anchored fourth primitive integrates A four times with all
+four initial jets zero at eta. If an actual locally AC
+unanchored primitive ladder P1'=A, P2'=P1, P3'=P2, P4'=P3
+is obtained from a classical unconditional donor, the anchored
+P4 equals P4(q)-J4(q) where
+J4=P4(eta)+P3(eta)*(q-eta)+P2(eta)*(q-eta)^2/2+
+P1(eta)*(q-eta)^3/6.
+This follows by integration/AC fundamental theorem four times.
+Therefore a bounded unanchored donor does NOT automatically
+pay OuterFourthPrimitiveUniformBound, even if it is smooth.
+Exact synthetic counterexample A=sin(q), P4=sin(q), eta=0:
+anchored=sin(q)-q+q^3/6. At q=2pi*m,m>=1, the anchored
+value >30*m^3, while |P4|<=1. Not a claim about actual zeros.
+
+Retain the signed boundary:
+U(q)=C'(q)P1(q)-C''(q)P2(q)+C'''(q)P3(q)-C''''(q)P4(q).
+Original finite actual outer Abel integral =
+U(Q)-U(eta)+int_eta^Q C^(5)(q)P4(q)dq.
+The cubic correction's integral is EXACTLY minus its own
+fourfold boundary (zero discrepancy). The existing actual
+C1..C5 source and AC-a.e. IBP reused, not a substitute source.
+With |P4|<=B and original K5 global derivative L1 mass,
+outer <= U(Q)-U(eta)+B*K5. If U(Q)->0 (check polynomial
+growth and rapid decay), limiting upper <= -U(eta)+B*K5.
+The lower endpoint is signed, not a removable normalization.
+For an actual primitive E(x) of N-mu cumulative discrepancy,
+if U_j'=U_(j-1), U_0=E, a candidate two-ended unanchored
+ladder in q is
+P_k(q)=r^(4-k)[U_k(t+rq)-(-1)^k U_k(t-rq)] for k=1..4,
+so P4=U4(t+rq)-U4(t-rq) and actual lower jets are explicitly
+the paired values at t+-r*eta with signs. Need recover an
+UNCONDITIONAL actual donor with same endpoint conventions,
+both signed ordinates, quantitative height dependence and
+correct a.e. derivative; not yet supplied. The new finite
+unanchored consumer permits this without an artificial
+bounded-anchored hypothesis. No RH-conditional S_n estimates
+admitted and no strict outer bound inferred from this algebra.
+
+Lean #116 75d6d6f1 and 531df807: actual normalized outer
+unanchored AC-a.e. IBP, exact polynomial jet derivative ladder
+and boundary correction, bounded-donor synthetic counterexample,
+unanchored finite interior bound, and original best-local
+strict high cut iff far allowance. All source-written candidates.
+Actual original target inequality remains
+ FarExact < 4*targetDefect + fullMu - canonicalBestLocalBudget,
+including actual horizontal source and nonnegative slack.
+No assertion of strict signed estimate, no new zero theorem.
+
+**Testing:** [reference](../../scripts/check_rh_post_sixth_anchor.py)
+62317bdb blob 1748caa8a5d768cd91aca31351b2809d42c26639,
+local timeout90 PASS 5 mixed coefficients, 2080 exact tail
+ratios, 1089 exact rational full-tail certificates (finite
+complex real-part partial sum PLUS an infinite geometric
+majorant), 4 polynomial jet derivatives, 2 signed boundary
+identities, 5 sine anchoring identities and 64 cubic lower
+controls. Synthetic fixtures are not actual zeros; no
+formal kernel execution. Generated and inspected illustrative
+two-panel scalar/anchor visual. Lean/Lake/Agda unavailable.
+No SLR, CI or merge.
+
+**Next controlling cut:** actual unconditional source ladder
+for paired N-mu in original outer coordinates, evaluate the
+signed lower endpoint plus weighted fifth interior, then
+combine actual horizontal remainder and local correction
+with best-local margin. Avoid assuming an unanchored donor
+satisfies the old anchored uniform hypothesis, or asserting
+strict negativity from ordinary absolute RvM counts. Original
+FarExact/fullMu/post-sixth strict P0 remains OPEN. Separate
+pinned external RH/GRH acceptance unchanged.
