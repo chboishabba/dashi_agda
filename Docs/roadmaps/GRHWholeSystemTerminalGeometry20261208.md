@@ -2201,3 +2201,73 @@ claim. New source-level extension does not replace priority of
 actual locked build and kernel replay. Universal byte refinement,
 durable crash recovery, graph resource/performance qualification
 and independent RH remain outstanding. No CI or merge.
+
+
+### 10 December — selected cubic character, exact pleccative residual and augmentation
+
+Entry 5e7cc624. Reopened actual #1590 at 50fbcea2, paper
+PleccativeTrialecticDivisionWeld20261210 and the TrialecticDivision,
+DivisionWeilTrace, MinimalCentreReservoir and RawConvolutionDivision
+owners. The source transfer is specifically synthesisChart
+T(p+n*w+t*w^2)=(p-n,p-t), conjugateSwaps and traceNonDescent.
+Classical integral Eisenstein identity; not an identification of
+the Weil central cocycle, E8/Leech, F3 group-ring or GF27 with
+these auxiliary fields or analytic zeta. No ordered word trace
+inferred from endpoint phase counts.
+
+Actual mixed-radix CRT exponent is reused. For a mode whose
+image is exactly order 3, each literal residue receives phase
+0/1/2, or 3 for nonunit. Let counts b0,b1,b2,N. Retain
+M=b0+b1+b2,u=b0-b1,v=b0-b2,N, together with interval, modulus
+and the complete residue-indexed labels. BIDI:
+b0=(M+u+v)/3, b1=b0-u, b2=b0-v. Exact integrality and
+nonnegativity matter; retaining u,v alone forgets the diagonal
+augmentation (0,0,0) vs (1,1,1). Conjugation swaps u,v and
+labels 1,2; total unit and nonunit masses fixed. For an admitted
+target field with order-three root z, read v+(v-u)*z modulo p.
+This recovers both previous equal-mass collision witnesses in
+F7 and F13. No old modular coefficient transported.
+
+SLR #91 ebfc58d504b0dd50dc65a8fb817cffc35052a895:
+existing character_witness exponent helper reused for exact
+order-three classification and labels, private checked CubicLedger,
+public scoped CubicSection admitted only from exhausted Histogram,
+compose requires adjacency/same modulus/identical literal labels,
+conjugate swaps labels and coordinates, Resident::evaluate_cubic
+matches target scope and literal labels and evaluates the already
+admitted target root. New target handle still requires its own
+field admission; no signed graph receipt or migration of paid
+roots inferred from this result. Initial projection and current
+target label check scan the chart; only coefficient arithmetic
+constant-size. Not a full histogram replacement or general mode
+transport. Sideband is total nonunit mass, not its individual
+residue bins; preserve full histogram and original wire for
+other consumers. Native tests source-written, no ABI/pin/dependency
+change. Target chart indices may differ; caller must request a
+compatible target mode. Tests compare actual cubic modes in
+original wire fixture, fresh bound, conjugate and adjacent join.
+
+Formal owner GRHWireTraceExact adds cubic_recover_three,
+cubic_mass_coordinates_injective, cubic_coordinate_add,
+cubic_conjugate_coordinates, cubic_diagonal_nonDescent,
+cubic_eisenstein_readout, cubicBucket_add,
+cubic_partition_readout and byte_cubic_readout; last uses the
+actual original wire histogram equality and a supplied literal
+label partition. Actual native CRT label correctness and byte
+refinement not inferred from that generic partition theorem.
+Wire inventory 33/33 statically matched; analytic 60 unchanged.
+Lean source-written, not kernel checked.
+
+Exact executed local reference script e09df99189b09cb52f6ffee9ace42f56d33fc115
+under timeout90, committed blob verified: 6561 round trips,
+48 field observations, 384 seam squares, 16 conjugates,
+16 changed chart transports (reverse axes and inverse generators
+with contragredient mode coordinates), 56 noncubic refusals.
+Actual finite charts 7,9,13,21,63; independent trial primes through
+101; fields 37,73,109; old collision 7/13 and lost augmentation
+controls; prime 3 vs 7 modulo 21 nonunit mass collision on the
+same chart, not same interval. Reference only. Rust/Cargo, Lean,
+Agda absent here; no full V3, native Rust or kernel acceptance.
+No new CI or merge. Formal/native run gates, durable proof-bearing
+persistence, arbitrary-character semantic refinement, resource
+qualification and independent RH remain outstanding.
