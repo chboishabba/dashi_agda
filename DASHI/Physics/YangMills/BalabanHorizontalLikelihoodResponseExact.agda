@@ -303,3 +303,13 @@ pairedOrbitOddProduct = Ring.solve-∀
 pairedOrbitCrossCubic : ∀ f g →
   (f + g) * (f + g) ≡ f * f + g * g + (1ℚ + 1ℚ) * f * g
 pairedOrbitCrossCubic = Ring.solve-∀
+
+
+-- P.408 two-exterior chart: signed quadratic response on two joint
+-- amplitudes, denominator cleared. The numerical coefficients and their
+-- actual analytic applicability are supplied by the separate calculation.
+twoExteriorSignedQuadraticPolarization : ∀ a b h k →
+  (a + a + b) * (h + k) * (h + k)
+    + (a + a - b) * (h - k) * (h - k)
+  ≡ (1ℚ + 1ℚ + 1ℚ + 1ℚ) * (a * (h * h + k * k) + b * h * k)
+twoExteriorSignedQuadraticPolarization = Ring.solve-∀
