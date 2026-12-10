@@ -419,3 +419,242 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
                 (trans (L.getOther rank i nr v _)
                   (trans (L.getOther work i nw _ xs)
                     (sym (trans (L.getOther digit i nd v _) (L.getOther rank i nr u xs))))))))
+
+
+  -- Builder::edge emits all captures first, then all installations.
+  -- Public coordinates and private slots have disjoint authority.
+  module Parallel (work : F.Fin n) (Public : F.Fin n → Set)
+    (workPrivate : Public work → ⊥) where
+
+    record Copy : Set where
+      constructor phi
+      field
+        src dst slot : F.Fin n
+        srcPublic : Public src
+        dstPublic : Public dst
+        slotPrivate : Public slot → ⊥
+        slotWork : slot ≡ work → ⊥
+    open Copy public
+
+    srcWork : (p : Copy) → src p ≡ work → ⊥
+    srcWork p eq = workPrivate (subst Public eq (srcPublic p))
+
+    srcSlot : (p : Copy) → src p ≡ slot p → ⊥
+    srcSlot p eq = slotPrivate p (subst Public eq (srcPublic p))
+
+    dstSlot : (p : Copy) → dst p ≡ slot p → ⊥
+    dstSlot p eq = slotPrivate p (subst Public eq (dstPublic p))
+
+    slotPublicApart : (p : Copy) (i : F.Fin n) → Public i → slot p ≡ i → ⊥
+    slotPublicApart p i pi eq = slotPrivate p (subst Public (sym eq) pi)
+
+    data SlotAway (i : F.Fin n) : List Copy → Set where
+      none : SlotAway i []
+      more : ∀ {p ps} → (i ≡ slot p → ⊥) → SlotAway i ps → SlotAway i (p ∷ ps)
+
+    data UniqueSlots : List Copy → Set where
+      empty : UniqueSlots []
+      next : ∀ {p ps} → SlotAway (slot p) ps → UniqueSlots ps → UniqueSlots (p ∷ ps)
+
+    SlotValues : (Copy → Nat) → Vector → List Copy → Set
+    SlotValues value xs [] = ⊤
+    SlotValues value xs (p ∷ ps) = (L.get (slot p) xs ≡ value p) × SlotValues value xs ps
+
+    PublicEq : Vector → Vector → Set
+    PublicEq xs old = (i : F.Fin n) → Public i → L.get i xs ≡ L.get i old
+
+    slotPutAway : (value : Copy → Nat) (xs : Vector) (i : F.Fin n) (v : Nat)
+      (ps : List Copy) → SlotAway i ps → SlotValues value xs ps →
+      SlotValues value (L.put i v xs) ps
+    slotPutAway value xs i v [] none old = tt
+    slotPutAway value xs i v (p ∷ ps) (more apart rest) (eq , tail) =
+      trans (L.getOther i (slot p) apart v xs) eq ,
+        slotPutAway value xs i v ps rest tail
+
+    publicAway : (i : F.Fin n) → Public i → (ps : List Copy) → SlotAway i ps
+    publicAway i pi [] = none
+    publicAway i pi (p ∷ ps) =
+      more (λ eq → slotPrivate p (subst Public eq pi)) (publicAway i pi ps)
+
+    workAway : (ps : List Copy) → SlotAway work ps
+    workAway [] = none
+    workAway (p ∷ ps) = more (λ eq → slotWork p (sym eq)) (workAway ps)
+
+    valueAt : Vector → Copy → Nat
+    valueAt old p = L.get (src p) old
+
+    captured : Vector → List Copy → Vector → Vector
+    captured old [] xs = xs
+    captured old (p ∷ ps) xs =
+      captured old ps (L.put (slot p) (valueAt old p) xs)
+
+    captureAway : (old xs : Vector) (ps : List Copy) (i : F.Fin n) →
+      SlotAway i ps → L.get i (captured old ps xs) ≡ L.get i xs
+    captureAway old xs [] i none = refl
+    captureAway old xs (p ∷ ps) i (more apart rest) =
+      trans (captureAway old (L.put (slot p) (valueAt old p) xs) ps i rest)
+        (L.getOther (slot p) i (λ e → apart (sym e)) (valueAt old p) xs)
+
+    captureValues : (old xs : Vector) (ps : List Copy) → UniqueSlots ps →
+      SlotValues (valueAt old) (captured old ps xs) ps
+    captureValues old xs [] empty = tt
+    captureValues old xs (p ∷ ps) (next apart rest) =
+      trans (captureAway old (L.put (slot p) (valueAt old p) xs) ps (slot p) apart)
+        (L.getPut (slot p) (valueAt old p) xs) ,
+      captureValues old (L.put (slot p) (valueAt old p) xs) ps rest
+
+    -- Static emitter paths, indexed by consecutive controls and the
+    -- same ordered list of source phi requests. No semantic endpoints
+    -- occur as fields of these plans.
+    data CapturePlan : List Copy → Nat → Nat → Set where
+      captureDone : (q : Nat) → CapturePlan [] q q
+      captureMore : ∀ {p ps q m u t} →
+        Drain zero (src p) ((work , 1) ∷ (slot p , 1) ∷ []) q m →
+        Drain zero work ((src p , 1) ∷ []) m u →
+        CapturePlan ps u t → CapturePlan (p ∷ ps) q t
+
+    data InstallPlan : List Copy → Nat → Nat → Set where
+      installDone : (q : Nat) → InstallPlan [] q q
+      installMore : ∀ {p ps q m u t} →
+        Drain zero (dst p) [] q m →
+        Drain zero (slot p) ((dst p , 1) ∷ []) m u →
+        InstallPlan ps u t → InstallPlan (p ∷ ps) q t
+
+    capturePath : (old xs : Vector) (ps : List Copy) (q t : Nat) →
+      CapturePlan ps q t → UniqueSlots ps →
+      L.get work xs ≡ zero → PublicEq xs old →
+      SlotValues (λ p → zero) xs ps →
+      Path (q , xs) (t , captured old ps xs)
+    capturePath old xs [] q .q (captureDone .q) empty clean agrees slots =
+      emptyPath (q , xs)
+    capturePath old xs (p ∷ ps) q t
+      (captureMore {m = m} {u = u} cap back tail)
+      (next apart distinct) clean agrees (slotZero , slots) =
+      joinPath first (capturePath old after ps u t tail distinct
+        cleanAfter agreesAfter slotsAfter)
+      where
+      after = L.put (slot p) (valueAt old p) xs
+      writeEq : L.get (src p) xs + L.get (slot p) xs ≡ valueAt old p
+      writeEq rewrite agrees (src p) (srcPublic p) | slotZero =
+        +-identityʳ (valueAt old p)
+      first : Path (q , xs) (u , after)
+      first = subst (λ v → Path (q , xs) (u , v))
+        (cong (λ x → L.put (slot p) x xs) writeEq)
+        (copyAdd (src p) work (slot p) (srcWork p) (srcSlot p)
+          (λ eq → slotWork p (sym eq)) q m u cap back xs clean)
+      cleanAfter : L.get work after ≡ zero
+      cleanAfter = trans (L.getOther (slot p) work (slotWork p) (valueAt old p) xs) clean
+      agreesAfter : PublicEq after old
+      agreesAfter i pi =
+        trans (L.getOther (slot p) i (slotPublicApart p i pi) (valueAt old p) xs)
+          (agrees i pi)
+      slotsAfter : SlotValues (λ p → zero) after ps
+      slotsAfter = slotPutAway (λ p → zero) xs (slot p) (valueAt old p) ps apart slots
+
+    installed : Vector → List Copy → Vector → Vector
+    installed old [] xs = xs
+    installed old (p ∷ ps) xs =
+      installed old ps (L.put (slot p) zero (L.put (dst p) (valueAt old p) xs))
+
+    installPath : (old xs : Vector) (ps : List Copy) (q t : Nat) →
+      InstallPlan ps q t → UniqueSlots ps → SlotValues (valueAt old) xs ps →
+      Path (q , xs) (t , installed old ps xs)
+    installPath old xs [] q .q (installDone .q) empty values =
+      emptyPath (q , xs)
+    installPath old xs (p ∷ ps) q t (installMore {m = m} {u = u} erase moveSlot tail)
+      (next apart distinct) (slotValue , values) =
+      joinPath first (installPath old after ps u t tail distinct laterValues)
+      where
+      cleared = L.put (dst p) zero xs
+      written = L.put (dst p) (valueAt old p) xs
+      after = L.put (slot p) zero written
+      movedValue : L.get (slot p) cleared * 1 + L.get (dst p) cleared ≡ valueAt old p
+      movedValue rewrite L.getOther (dst p) (slot p) (dstSlot p) zero xs
+        | slotValue | L.getPut (dst p) zero xs
+        | *-identityʳ (valueAt old p) = +-identityʳ (valueAt old p)
+      endpoint : moveEnd (slot p) (dst p) 1 cleared ≡ after
+      endpoint rewrite movedValue =
+        cong (L.put (slot p) zero) (L.putPut (dst p) zero (valueAt old p) xs)
+      first : Path (q , xs) (u , after)
+      first = joinPath (clear (dst p) q m erase xs)
+        (subst (λ v → Path (m , cleared) (u , v)) endpoint
+          (move (slot p) (dst p) 1 m u moveSlot cleared))
+      laterValues : SlotValues (valueAt old) after ps
+      laterValues = slotPutAway (valueAt old) written (slot p) zero ps apart
+        (slotPutAway (valueAt old) xs (dst p) (valueAt old p) ps
+          (publicAway (dst p) (dstPublic p) ps) values)
+
+    -- Exact source parallel assignment with one fixed RHS snapshot.
+    sourceWrite : Vector → List Copy → Vector → Vector
+    sourceWrite old [] xs = xs
+    sourceWrite old (p ∷ ps) xs =
+      sourceWrite old ps (L.put (dst p) (valueAt old p) xs)
+
+    publicPut : (xs ys : Vector) (i : F.Fin n) (v : Nat) →
+      PublicEq xs ys → PublicEq (L.put i v xs) (L.put i v ys)
+    publicPut xs ys i v eq j pj with i FP.≟ j
+    ... | yes refl = trans (L.getPut i v xs) (sym (L.getPut i v ys))
+    ... | no apart = trans (L.getOther i j apart v xs)
+      (trans (eq j pj) (sym (L.getOther i j apart v ys)))
+
+    installPublic : (old xs ys : Vector) (ps : List Copy) →
+      PublicEq xs ys → PublicEq (installed old ps xs) (sourceWrite old ps ys)
+    installPublic old xs ys [] eq = eq
+    installPublic old xs ys (p ∷ ps) eq =
+      installPublic old (L.put (slot p) zero (L.put (dst p) (valueAt old p) xs))
+        (L.put (dst p) (valueAt old p) ys) ps nextEq
+      where
+      nextEq : PublicEq (L.put (slot p) zero (L.put (dst p) (valueAt old p) xs))
+        (L.put (dst p) (valueAt old p) ys)
+      nextEq i pi = trans (L.getOther (slot p) i (slotPublicApart p i pi) zero _)
+        (publicPut xs ys (dst p) (valueAt old p) eq i pi)
+
+    -- Installation leaves all earlier private slots untouched.
+    installAway : (old xs : Vector) (ps : List Copy) (i : F.Fin n) →
+      (Public i → ⊥) → SlotAway i ps →
+      L.get i (installed old ps xs) ≡ L.get i xs
+    installAway old xs [] i privateLane none = refl
+    installAway old xs (p ∷ ps) i privateLane (more apart rest) =
+      trans (installAway old
+        (L.put (slot p) zero (L.put (dst p) (valueAt old p) xs)) ps i privateLane rest)
+        (trans (L.getOther (slot p) i (λ eq → apart (sym eq)) zero _)
+          (L.getOther (dst p) i
+            (λ eq → privateLane (subst Public eq (dstPublic p))) (valueAt old p) xs))
+
+    installedClean : (old xs : Vector) (ps : List Copy) → UniqueSlots ps →
+      SlotValues (λ p → zero) (installed old ps xs) ps
+    installedClean old xs [] empty = tt
+    installedClean old xs (p ∷ ps) (next apart distinct) =
+      trans (installAway old after ps (slot p) (slotPrivate p) apart)
+        (L.getPut (slot p) zero _) ,
+      installedClean old after ps distinct
+      where
+      after = L.put (slot p) zero (L.put (dst p) (valueAt old p) xs)
+
+    -- Arbitrary complete two-pass phi body. The final control pair
+    -- is owned by the caller's edge descriptor.
+    record EdgeResult (old : Vector) (ps : List Copy) (q t : Nat) : Set where
+      constructor edgeResult
+      field
+        endpoint : Vector
+        path : Path (q , old) (t , endpoint)
+        publicExact : PublicEq endpoint (sourceWrite old ps old)
+        scratchClean : SlotValues (λ p → zero) endpoint ps
+        workClean : L.get work endpoint ≡ zero
+
+    edgeBody : (old : Vector) (ps : List Copy) (q m t : Nat) →
+      CapturePlan ps q m → InstallPlan ps m t → UniqueSlots ps →
+      L.get work old ≡ zero → SlotValues (λ p → zero) old ps →
+      EdgeResult old ps q t
+    edgeBody old ps q m t cap install distinct clean slots =
+      edgeResult final
+        (joinPath (capturePath old old ps q m cap distinct clean (λ i pi → refl) slots)
+          (installPath old saved ps m t install distinct (captureValues old old ps distinct)))
+        (installPublic old saved old ps
+          (λ i pi → captureAway old old ps i (publicAway i pi ps)))
+        (installedClean old saved ps distinct)
+        (trans (installAway old saved ps work workPrivate (workAway ps))
+          (trans (captureAway old old ps work (workAway ps)) clean))
+      where
+      saved = captured old ps old
+      final = installed old ps saved
