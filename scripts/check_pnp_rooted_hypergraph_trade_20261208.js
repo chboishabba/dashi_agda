@@ -1663,8 +1663,25 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   }catch(e){if(!(e instanceof K.Refusal)&&!(e instanceof RangeError))throw e;S.refused=true;return null}
   finally{S.work=start-P.left;B.pay(S.work);if(conditioned)Object.assign(conditioned.report,S)}
  }
- const sharedReady=prepareSharedDeletion();
- const fold=sharedReady?null:algebraicBoundary(R,A),z=fold??(ci?coreVisit(R,A,0n,0,degrees,initialBag):visit(R,A,0));
+ // §151: exact whole-source frontier, opt-in, positive only. All
+ // failed attempts remain charged. Existing independent negative
+ // receipt authority and fallback are unchanged.
+ function liveFrontier(){
+  const cap=opts.coverLiveFrontier??0;if(!cap)return null;
+  if(!Number.isSafeInteger(cap)||cap<1)throw Error("live frontier cap");
+  const limit=Math.min(cap,Math.floor(B.left/2)),V=[],cols=[];
+  if(limit<=0)return null;
+  for(let t=A;t;){B.pay(w);let b=t&-t;t^=b;let v=vId.get(b);V.push(v);cols.push(vr[v])}
+  const got=require('./check_pnp_ndim_boundary_fabric_20261210.js').liveFold(m,cols,limit,{order:opts.coverLiveGreedy?"greedy":"natural",first:!!opts.coverFirst,maxStates:opts.coverLiveStates??4096});
+  B.pay(got.work);stats.coverLiveFrontier=got;
+  if(got.status!=="WITNESS")return null;
+  let x=0n,seen=0n,bits=BigInt(got.witness);
+  for(let i=0;i<V.length;i++){B.pay(w);if(bits&(1n<<BigInt(i))){const v=V[i];if(seen&vr[v])throw Error("frontier original overlap");seen|=vr[v];x|=vb[v]}}
+  if(seen!==R)throw Error("frontier original cover");
+  return {count:BigInt(got.count),x}
+ }
+ const live=liveFrontier(),sharedReady=live?false:prepareSharedDeletion();
+ const fold=live??(sharedReady?null:algebraicBoundary(R,A)),z=fold??(ci?coreVisit(R,A,0n,0,degrees,initialBag):visit(R,A,0));
  if(opts.coverReplay&&ci&&!z.count){if(verifyCore(z.proof)!==0n)throw Error("independent root exhaustion replay");stats.coverProofRoots++}
  if(opts.coverSnapshot){
   if(!opts.coverReplay||!ci)throw Error('snapshot requires original replay');
