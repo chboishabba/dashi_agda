@@ -40,6 +40,81 @@ module Lens (W : Set) where
   getOther (F.suc i) (F.suc j) apart v (x ∷ xs) =
     getOther i j (λ eq → apart (cong F.suc eq)) v xs
 
+  -- Concrete finite lane chart, shared by arbitrary register/memory
+  -- positions and the generated drain's one source/two product lanes.
+  -- Updating a lane twice is a replacement; distinct lane updates commute.
+  putPut : ∀ {n} (i : F.Fin n) (a b : W) (xs : Vec W n) →
+    put i b (put i a xs) ≡ put i b xs
+  putPut F.zero a b (x ∷ xs) = refl
+  putPut (F.suc i) a b (x ∷ xs) = cong (x ∷_) (putPut i a b xs)
+
+  putCommute : ∀ {n} (i j : F.Fin n) → (i ≡ j → ⊥) →
+    (a b : W) (xs : Vec W n) →
+    put j b (put i a xs) ≡ put i a (put j b xs)
+  putCommute F.zero F.zero apart a b xs = ⊥-elim (apart refl)
+  putCommute F.zero (F.suc j) apart a b (x ∷ xs) = refl
+  putCommute (F.suc i) F.zero apart a b (x ∷ xs) = refl
+  putCommute (F.suc i) (F.suc j) apart a b (x ∷ xs) =
+    cong (x ∷_) (putCommute i j (λ eq → apart (cong F.suc eq)) a b xs)
+
+  module Three {n : Nat} (src outA outB : F.Fin n)
+    (sa : src ≡ outA → ⊥) (sb : src ≡ outB → ⊥)
+    (ab : outA ≡ outB → ⊥) where
+
+    embed : Vec W n → W → W → W → Vec W n
+    embed xs x y z = put outB z (put outA y (put src x xs))
+
+    sourceExact : (xs : Vec W n) (x y z : W) →
+      get src (embed xs x y z) ≡ x
+    sourceExact xs x y z =
+      trans (getOther outB src (λ eq → sb (sym eq)) z (put outA y (put src x xs)))
+        (trans (getOther outA src (λ eq → sa (sym eq)) y (put src x xs))
+          (getPut src x xs))
+
+    firstExact : (xs : Vec W n) (x y z : W) →
+      get outA (embed xs x y z) ≡ y
+    firstExact xs x y z =
+      trans (getOther outB outA (λ eq → ab (sym eq)) z (put outA y (put src x xs)))
+        (getPut outA y (put src x xs))
+
+    secondExact : (xs : Vec W n) (x y z : W) →
+      get outB (embed xs x y z) ≡ z
+    secondExact xs x y z = getPut outB z (put outA y (put src x xs))
+
+    untouched : (xs : Vec W n) (x y z : W) (i : F.Fin n) →
+      (src ≡ i → ⊥) → (outA ≡ i → ⊥) → (outB ≡ i → ⊥) →
+      get i (embed xs x y z) ≡ get i xs
+    untouched xs x y z i a b c =
+      trans (getOther outB i c z (put outA y (put src x xs)))
+        (trans (getOther outA i b y (put src x xs)) (getOther src i a x xs))
+
+    -- Sequential delta application uses the concrete lane lens. These
+    -- equalities allow a local chart to be rewritten after each update.
+    updateSource : (xs : Vec W n) (x y z x' : W) →
+      put src x' (embed xs x y z) ≡ embed xs x' y z
+    updateSource xs x y z x' =
+      trans (sym (putCommute src outB sb x' z (put outA y (put src x xs))))
+        (cong (put outB z)
+          (trans (sym (putCommute src outA sa x' y (put src x xs)))
+            (cong (put outA y) (putPut src x x' xs))))
+
+    updateFirst : (xs : Vec W n) (x y z y' : W) →
+      put outA y' (embed xs x y z) ≡ embed xs x y' z
+    updateFirst xs x y z y' =
+      trans (sym (putCommute outA outB ab y' z (put outA y (put src x xs))))
+        (cong (put outB z) (putPut outA y y' (put src x xs)))
+
+    updateSecond : (xs : Vec W n) (x y z z' : W) →
+      put outB z' (embed xs x y z) ≡ embed xs x y z'
+    updateSecond xs x y z z' = putPut outB z z' (put outA y (put src x xs))
+
+    updateAll : (xs : Vec W n) (x y z x' y' z' : W) →
+      put outB z' (put outA y' (put src x' (embed xs x y z))) ≡
+      embed xs x' y' z'
+    updateAll xs x y z x' y' z'
+      rewrite updateSource xs x y z x' | updateFirst xs x' y z y' =
+        updateSecond xs x' y' z z'
+
 module Address (W : Set) (z : W) (r n : Nat) where
   module Owned = O.Owned W z
   module Cells = Lens W
