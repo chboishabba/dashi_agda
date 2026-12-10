@@ -523,5 +523,60 @@ function sourcePointCampaign(){
  }
  return {random,points,refused,scales}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign};
-if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign()},null,2));
+
+function historySession(rows,cols,H,rank,cap){
+ let work=0;const W=1+Math.ceil((rows+cols.length)/32),pay=n=>{if(work+n>cap)throw "budget";work+=n};
+ let A,archive,source,current;
+ try{pay(W*(cols.length+1));A=auditHistory(rows,cols,H,pay);
+  pay(W*(H.layers.reduce((n,L)=>n+L.arcs.length+L.from.length+L.to.length,0)+cols.length+1));
+  archive=JSON.parse(JSON.stringify(H));source=cols.slice();
+  current=historyPoint(rows,source,archive,rank,0,pay,A)
+ }catch(e){if(e==="budget")return {status:"UNKNOWN",work};throw e}
+ const order=archive.groups.map(g=>g.j),copy=x=>JSON.parse(JSON.stringify(x));
+ function readPoint(i,budget){
+  let cost=0;const charge=n=>{if(cost+n>budget)throw "budget";cost+=n};
+  try{let p=historyPoint(rows,source,archive,rank,i,charge,A),q=replayHistoryPrefix(rows,source,archive,p.choices,charge,A);
+   ck(JSON.stringify(p)===JSON.stringify(q),"source point replay");return {status:"VERIFIED",point:p,work:cost}
+  }catch(e){if(e==="budget")return {status:"UNKNOWN",work:cost};throw e}
+ }
+ return {status:"VERIFIED",work,sourcePoint:readPoint,
+  resume(steps,budget){ck(Number.isSafeInteger(steps)&&steps>=0,"resume extent");let got=readPoint(Math.min(current.event+steps,A.adj.length),budget);if(got.status==="VERIFIED")current=copy(got.point);return got},
+  checkpoint(){return {version:1,rows,source:source.map(String),order:order.slice(),rank:String(rank),point:copy(current)}}
+ }
+}
+function verifyHistoryCheckpoint(rows,cols,H,C,cap){
+ let work=0,W=1+Math.ceil((rows+cols.length)/32);
+ const pay=n=>{if(work+n>cap)throw "budget";work+=n};
+ try{
+  ck(C.version===1&&C.rows===rows&&C.source.length===cols.length&&C.order.length===H.groups.length,"checkpoint source");
+  for(let i=0;i<cols.length;i++){pay(W);ck(C.source[i]===String(cols[i]),"checkpoint source identity")}
+  for(let i=0;i<C.order.length;i++){pay();ck(C.order[i]===H.groups[i].j,"checkpoint owner order")}
+  const A=auditHistory(rows,cols,H,pay);
+  const p=historyPoint(rows,cols,H,C.rank,C.point.event,pay,A),q=replayHistoryPrefix(rows,cols,H,C.point.choices,pay,A);
+  ck(JSON.stringify(p)===JSON.stringify(q)&&JSON.stringify(p)===JSON.stringify(C.point),"checkpoint observation");
+  return {status:"VERIFIED",work,point:p}
+ }catch(e){if(e==="budget")return {status:"UNKNOWN",work};throw e}
+}
+function checkpointCampaign(){
+ let checks=0,refused=0,tamper=0,rows=[];
+ for(let n of [3,9,27,81])for(let weight of [1,2]){
+  let a=ternary(n,0,n,weight),z=liveFold(a.rows,a.cols,30000000,{history:true,order:"retire"}),H=z.history;
+  for(let rank of [0n,BigInt(z.count)/2n,BigInt(z.count)-1n]){
+   let S=historySession(a.rows,a.cols,H,rank,30000000);ck(S.status==="VERIFIED","session open");
+   let before=S.checkpoint(),tiny=S.resume(1,0);ck(tiny.status==="UNKNOWN"&&JSON.stringify(S.checkpoint())===JSON.stringify(before),"atomic refusal");refused++;
+   let prefix=S.resume(1,10000000),saved=S.checkpoint();ck(prefix.status==="VERIFIED","prefix");
+   let end=S.resume(z.groups,10000000);ck(end.status==="VERIFIED"&&end.point.status==="complete","terminal");
+   let old=S.sourcePoint(1,10000000);ck(JSON.stringify(old.point)===JSON.stringify(prefix.point),"historical point");
+   let repeat=S.resume(1,10000000);ck(JSON.stringify(repeat.point)===JSON.stringify(end.point),"terminal replay");
+   repeat.point.remaining="999";ck(JSON.stringify(S.checkpoint().point)===JSON.stringify(end.point),"private state");
+   for(let C of [before,saved,S.checkpoint()]){let v=verifyHistoryCheckpoint(a.rows,a.cols,H,C,30000000);ck(v.status==="VERIFIED","checkpoint verify");checks++}
+   for(let edit of [c=>c.point.remaining="999",c=>c.source[0]="0",c=>c.point.choices[0]=a.cols.length,c=>c.point.event=z.groups+1,c=>c.order[0]=-1]){
+    let C=JSON.parse(JSON.stringify(saved));edit(C);let bad=false;try{verifyHistoryCheckpoint(a.rows,a.cols,H,C,30000000)}catch{bad=true}ck(bad,"checkpoint tamper");tamper++
+   }
+   rows.push({n,weight,rank:String(rank),open:S.work,prefix:prefix.work,terminal:end.work,old:old.work})
+  }
+ }
+ return {checks,refused,tamper,rows}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign(),checkpoints:checkpointCampaign()},null,2));
