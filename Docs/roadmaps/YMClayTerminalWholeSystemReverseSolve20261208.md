@@ -1,5 +1,21 @@
 # Terminal whole-system reverse-solve / max-cut — 8 December 2026
 
+## Current controlling physical cut — TG7–8 (10 December 2026)
+
+All three new supplied reports reconciled at specialist #1589 entry e5dd3da7. [Full P.408 analytical source](../physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md); [live Paper 3](../papers/live/Paper3YangMillsClayDraft.md). Preserve original JS1–3 joint separator and covariance, SB1–5 temporal anchor/full spatial neutral band, TG1–6 exceptional escape, exact return geometry and original six-colour overlap. The historical numerical artifacts (long-range, joint separator, variance checker and raw results) were subsequently committed at the earlier 85201cf0 artifact-preservation head; old notes about local-only status are historical. JS observed pooled scatter reductions are not mixing-certified confidence intervals, and no quarter-period sign or physical exponent follows. SB exact relative spectral derivative and SU2 initial curvature max(B)/beta->71/420 show spatial interaction initially consumes the temporal anchor; no uniform expansion to isotropy. The all-group temporal anchor is not an interacting endpoint. TG1–2 uses sqrt(int M |f|²)<=sqrt(p_R)||f||+sqrt(2 E_b(f)); the damaged plain-text formula in the supplied report is not the source inequality. TG1–6 retains every exceptional return; existing original bridge overlap is still conditional, not a global cut estimate.
+
+**New TG7–8:** apply TG2 to P^(n/2) h for n=ceil(tau/a), tau fixed, using positive spectral calculus. With m=max_(x in [0,1])x^n(1-x^b)=[b/(n+b)] [n/(n+b)]^(n/b), the original physical exceptional compression D=Q_B P^n Q_B satisfies ||D||<=d_a=min(1,(sqrt(p_R)+sqrt(2m))²/t). Since beta->infinity and ab->0 on the admitted calendar, d_a->0 uniformly in admitted spatial volume. Hence ||R_h||²<=d_a/(1-d_a), ||S-A||<=d_a, and omitted return tail <=d_a^(N+1). Exact norm comparison improves the trace/full gap relation to (1-sqrt(d_a)) gamma_reg<=kappa_T<=gamma_reg; the lower multiplicative factor tends to one even for vanishing gamma_reg. The original retained capacity and Cheeger yield kappa_T>=(1-sqrt(d_a)) Phi_reg²/2. Absolute return smallness does not control relative flow of arbitrarily rare cuts. No uniform positive Phi_reg, interacting SB2 integral, or direct L5 exponent proved. The actual complete regular neutral cut-flow / joint signed marked response remains decisive. Optional stronger finite-cutoff route, no separate compulsory receiver.
+
+Local checker 4739 exact assertions PASS, executed blob 38bd8ff35f6a895f6e3108101c1e781fc7e99188; Agda scalar residual source-written, not kernel replayed. Prior JS/SB/TG regression counts and continuous numerical measurements are historical, not rerun in this round. A0/C1 original donor applicability/nontrivial fields, G1 all-group interacting endpoint, B1 physical dense marks and calendar, B3 same-H/ordered limits/full vacuum, V1 independent/formal acceptance remain open at full scope. Both Clay flags false. No new continuous Wilson simulation, CI, master mutation or merge.
+
+
+| Phase / lemma | Current exact payment |
+| --- | --- |
+| B2.1 / exceptional geometry | TG7 physical-time exceptional compression vanishes under admitted P.20 and clock; TG8 trace/full gap asymptotically equivalent. |
+| B2.1 / regular geometry | Actual relative retained-cut flow at fixed physical time, including all joint latent bridge fields, remains unproved. |
+| B2.2 / L5 | Common positive physical rate on direct signed Q or optional retained-cut/SB2 route; neither is yet established. |
+| A0/C1, G1, B1, B3, V1 | Same-source continuum and group/clock/mark/spectral correspondence and acceptance remain distinct. |
+
 
 ### Current physical geometry backsolve — TG1–6 (10 December 2026)
 

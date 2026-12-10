@@ -369,3 +369,14 @@ traceGeometryNormGluing :
     - (u * x + v * y) * (u * x + v * y)
   ≡ (u * y - v * x) * (u * y - v * x)
 traceGeometryNormGluing = Ring.solve-∀
+
+
+-- TG8: exact nonnegative norm-comparison residual after clearing the
+-- physical-time exceptional compression denominator. Order and square
+-- roots are handled by the analytical proof, not this rational identity.
+traceGeometrySmoothedNormResidual : ∀ z g u v →
+  (1ℚ + z) * (g * u * u + v * v)
+    - g * (u * u + (z + z) * u * v + v * v)
+  ≡ z * g * (u - v) * (u - v)
+    + (1ℚ + z) * (1ℚ - g) * v * v
+traceGeometrySmoothedNormResidual = Ring.solve-∀
