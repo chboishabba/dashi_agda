@@ -1341,3 +1341,35 @@ zero mean and weighted spectral potential-energy diagnostic to
 declared numerical tolerance. Angular frequencies 35.42408275
 and 56.48232578 rad/s; quantization within half length unit.
 This is not a native FFT or nonlinear conservation certificate.
+
+
+## D6c exact source clipping and regional endpoint demand
+
+Native e61d236b/65455b4f checked homogeneous rational source
+polygon clipping with dyadic fallback; classical Sutherland and
+Hodgman 1974 DOI 10.1145/360767.360802. 80dd666d/a9e73bd3/0cc791b7
+retained 3x3 source tree with complete disjoint coverage,
+affected ancestor refresh, source-only constructor and selected
+rectangular query. 300504bf revision-bound conditional smooth
+error. Exact original Agda owners:
+TrajectoryProjectionCausticExact.RegionalPullbackAlgebra
+ad762504 (homogeneous line, crossing, shoelace split, parent
+replacement); GeometricalOpticsRefractionLensPrismExact.
+SmoothProjectionResidual ca5e2efe (same-source ray-map residual).
+No new postulates; kernel acceptance open. Conditional analytic
+height/gradient error Ld²+eps and 2Ld+3eps/d, Snell slope
+nonexpansive, displacement <= height error+(D+A) gradient
+error; Fresnel radius <=min(1,12 gradient error). Source
+evidence/real proof and adaptive geometry producer remain open.
+Native roadmap owns full derivation, scope and accounting.
+Reference aee5e07c 4387 exact assertions, 113 overflow
+fallbacks; moving-only depth 5 70531 clip/guard steps vs 237901
+dyadic visits, 17.13 width ratio, not runtime. At depth 3 more
+clip steps. 49bd5afe regional 214 exact checks and 4000 sampled
+quadratic controls, one symbolic; 144 selected rects 4869 region
+visits/1778 facet leaves vs 209952 flat tests. Synthetic local
+edits, not fluid performance. Visual 0af72d94 and generator
+e38ef8e3 inspected and hash verified. No native/kernel/GPU run.
+D0/D1 remain; next same-source adaptive geometry and actual
+camera/Frame integration, Bishop/CORE phase evidence and NS369
+physical closure. Attribution and prior paper scope unchanged.
