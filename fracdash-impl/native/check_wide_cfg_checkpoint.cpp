@@ -262,6 +262,20 @@ void checkGenerationEmitterTable(){
             assert(a.delta[j].lane==b.delta[j].lane&&a.delta[j].count==b.delta[j].count&&a.delta[j].consume==b.delta[j].consume);
     }
     assert(l.trapPc[1]==96&&l.trapPc[2]==99);
+    for(unsigned x=0;x<256;++x){
+        N::typed_cfg::Input input;input.program=p;input.seed.regs={T::Word(x)};
+        H::Session s(N::typed_cfg::encode(input),H::L::Packing::dense,true);
+        const Nat cap=100000;
+        assert(s.advance(cap)&&s.clock()==562+8*x);
+        assert(s.observed().pc==2&&s.sites()==H::L::SiteHistory{0});
+        assert(s.advance(cap)&&s.clock()==610+16*x);
+        assert(s.observed().pc==1&&s.sites().empty());
+        assert(s.advance(cap)&&s.clock()==610+16*x&&s.stopped());
+        assert(s.epochs().current==0&&s.epochs().next==2&&s.epochs().suspended.empty());
+        auto again=H::Session::decode(s.encode());
+        assert(again.clock()==s.clock()&&again.observed()==s.observed());
+    }
+
 }
 void checkWideAliasedTable(){
     using enum T::Op;

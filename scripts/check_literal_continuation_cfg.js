@@ -571,6 +571,7 @@ function checkWideOwnedEpochStages(){
    let t={pc:0,reg,mem:[11n,23n,91n],frames:[],g:0n,n:1n,halt:false};
    while(!t.halt){
     const m=macro(s,1n<<4096n);need(m,"macro");const p=t.pc;
+    const oracle=continuationClockModel(t,B,C);if(oracle!==null)need(m.clock===oracle,"independent nested continuation clock");
     if(p===0||p===1){t.frames.push({site:p,mem:t.mem.slice(0,p+1),reg:t.reg,g:t.g});for(let j=0;j<=p;j++)t.mem[j]=0n;t.g=t.n++;t.pc=p+1;calls++;}
     else if(p===2){t.mem[2]=t.reg;t.pc=3;}
     else if(p===3||p===4){const f=t.frames.pop();for(let j=0;j<f.mem.length;j++)t.mem[j]=f.mem[j];t.g=f.g;t.pc=f.site?4:5;returns++;}
@@ -767,5 +768,65 @@ function checkWidePhiClock(){
  }
  return {cases,events,faults,aliases,phiWrites,scope:"independent inspected stage shape, not actual C++ or kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock()}));
+function continuationClockModel(t,B,C,epoch=true){
+ // Independent source-derived clock, no use of emitted rows.
+ const frameRank=t.frames.reduce((r,f)=>{for(const x of f.mem)r=r*B+x;return (r*B+f.reg)*C+BigInt(f.site)},1n);
+ const epochRank=t.frames.reduce((r,f)=>{r*=3n;for(let g=f.g;g;g/=2n)r=r*3n+g%2n+1n;return r},1n);
+ let cost=2n,rank=frameRank,grank=epochRank;
+ const scale=(x,b)=>{cost+=2n*(x+x*b)+4n;return x*b};
+ const push=(x,b,d)=>{x=scale(x,b);cost+=2n*d+2n;return x+d};
+ const pop=(x,b)=>{const q=x/b,d=x%b;cost+=2n*(2n*q+d)+6n;return [q,d]};
+ if(t.pc===5)return t.frames.length?2n:0n;
+ if(t.pc===0||t.pc===1){
+  cost+=4n*t.reg+4n;
+  if(epoch){grank=scale(grank,3n);cost+=2n;for(let g=t.g;g;){let d;cost+=2n;[g,d]=pop(g,2n);grank=scale(grank,3n);cost+=2n;grank++;cost+=2n*d+2n;grank+=d;cost+=2n}cost+=2n+4n*t.n+4n+2n}
+  for(const x of t.mem.slice(0,t.pc+1))rank=push(rank,B,x);
+  rank=push(rank,B,t.reg);if(C>1n)rank=scale(rank,C);
+  return cost+2n+2n*t.reg+2n+2n+4n;
+ }
+ if(t.pc===3||t.pc===4){
+  if(!t.frames.length)return 2n;
+  cost+=2n*t.reg+2n;
+  if(epoch){cost+=2n*t.g+4n;let a=0n;for(;;){let d;[grank,d]=pop(grank,3n);cost+=2n;if(!d)break;a=scale(a,2n);cost+=2n;a+=d-1n}if(a!==t.frames.at(-1).g)throw Error("generation oracle")}
+  cost+=4n;
+  if(C>1n)[rank]=pop(rank,C);
+  const f=t.frames.at(-1);[rank]=pop(rank,B);cost+=2n;
+  for(let j=f.mem.length;j-->0;){cost+=2n*t.mem[j]+2n;[rank]=pop(rank,B)}
+  return cost+2n*f.reg+2n+2n*t.reg+2n+2n+4n;
+ }
+ return null;
+}
+function checkWholeRootedContinuation(){
+ const f=generationEmitterFixture(),need=(b,m)=>{if(!b)throw Error(m)},fibres=[];
+ f.rows.forEach((r,i)=>(fibres[r.q]??=[]).push(i));
+ const eq=(a,b)=>a.q===b.q&&a.v.every((x,i)=>x===b.v[i]);
+ function scan(s,full=false){for(const i of full?f.rows.keys():(fibres[s.q]??[])){const r=f.rows[i];if(r.q!==s.q)continue;const v=s.v.slice();if(r.d.some(([l,d])=>v[l]+d<0))continue;for(const [l,d] of r.d)v[l]+=d;return [i,{q:r.t,v}]}return null}
+ let histories=0,macros=0,events=0,fullScans=0,short=0,zero=0,traps=0;
+ function run(s,end,clock){
+  for(let k=0;k<clock;k++){
+   const e=scan(s);need(e,"dead end");
+   if(k===0||k===clock-1||k%31===0){const a=scan(s,true);need(a&&a[0]===e[0]&&eq(a[1],e[1]),"full original scan");fullScans++}
+   s=e[1];events++;
+   if(k+1<clock)need(s.q>=3&&s.q!==f.haltTrap&&s.q!==f.retTrap,"premature source boundary");
+  }
+  need(s.q===end,"exact source clock");short++;macros++;return s;
+ }
+ for(let x=0;x<256;x++)for(const [wrap,effect] of [[0,0],[1,255]]){
+  const seed=[x,wrap,effect,0,0,0,1,0,0,0,0,1,1,0];
+  const start={q:0,v:seed};
+  let s=run(start,2,562+8*x);
+  const callee=[x,wrap,effect,0,0,0,256+x,0,0,0,1,2,3,0];
+  need(eq(s,{q:2,v:callee}),"whole call state");
+  s=run(s,1,48+8*x);
+  const finish=seed.slice();finish[11]=2;
+  need(eq(s,{q:1,v:finish})&&!scan(s,true),"whole return and zero halt");
+  zero++;macros++;histories++;
+ }
+ for(const [pc,stack,trap] of [[2,1,f.retTrap],[1,256,f.haltTrap]]){
+  const s={q:pc,v:[7,1,19,0,0,0,stack,0,0,0,0,1,1,0]};
+  const end=run(s,trap,2);need(eq(end,{q:trap,v:s.v}),"stack trap atomic");traps++;
+ }
+ return {histories,macros,events,fullScans,short,zero,traps,scope:"full inspected original numeric table; all byte values, indexed scans with full scan sampling; not native/kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation()}));
