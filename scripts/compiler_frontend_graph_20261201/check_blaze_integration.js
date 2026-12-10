@@ -67,7 +67,7 @@ function checkpointRun(kind,g,input,stem,js){
  const prefixPoint=call(hf,"point",kind,ck,String(first.microclock));
  assert.equal(prefixPoint.pc,first.pc);
  assert.equal(String(prefixPoint.microclock),String(first.microclock));
- if(kind==="widecfg")sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1));
+ sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1));
  const end=call(hf,"resume",kind,ck,"1000");
  sourceProjection(end,js);
  const final=call(hf,"verify",kind,ck);
@@ -76,11 +76,11 @@ function checkpointRun(kind,g,input,stem,js){
  const point=call(hf,"point",kind,ck,String(end.microclock));
  assert.equal(point.pc,end.pc);
  assert.equal(String(point.microclock),String(end.microclock));
- if(kind==="widecfg")sourceProjection(call(hf,"source-point",kind,ck,String(end.source_steps)),js);
+ sourceProjection(call(hf,"source-point",kind,ck,String(end.source_steps)),js);
  // Retain a historical prefix coordinate, not only the final endpoint.
  const reopened=call(hf,"point",kind,ck,String(first.microclock));
  assert.deepEqual(reopened,prefixPoint);
- if(kind==="widecfg")sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1));
+ sourceProjection(call(hf,"source-point",kind,ck,String(first.source_steps)),C.evaluate(g,input,1));
  const replay=call(hf,"resume",kind,ck,"1");
  sourceProjection(replay,js);
  assert.equal(replay.microclock,end.microclock);
@@ -119,6 +119,7 @@ for(const entry of m.records){
     direct=call(typed,program,"1000",...input.map(String));
     assert(direct.verified);sourceProjection(direct,js);
     assert.equal(String(direct.microclock),String(end.microclock));
+    assert.equal(direct.source_observation_verified,true);assert.equal(first.source_observation_verified,true);
    }
    // Segment counts are not equated: the direct driver counts source steps,
    // while cfg checkpoint counts certified compressed rule segments.
