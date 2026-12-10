@@ -526,3 +526,17 @@ module RankedWords (k : Nat) where
         (site , (s , values ds))
     frameExact s ds site bound
       rewrite S.popPush (pack s ds) site bound | unpackPack s ds = refl
+
+
+    -- Site-dependent decoding takes the extent from the immutable site
+    -- descriptor, not from a caller-selected width or the numeric rank.
+    unpackBySite : (Nat → Nat) → Nat → Nat × (Nat × List Nat)
+    unpackBySite extent rank with S.pop rank
+    ... | rest , site with unpack (extent site) rest
+    ...   | prefix , ds = site , (prefix , ds)
+
+    frameBySiteExact : (extent : Nat → Nat) (s : Nat) (ds : Digits) (site : Nat) →
+      site < S.base → extent site ≡ count ds →
+      unpackBySite extent (packFrame s ds site) ≡ (site , (s , values ds))
+    frameBySiteExact extent s ds site bound width
+      rewrite S.popPush (pack s ds) site bound | width | unpackPack s ds = refl

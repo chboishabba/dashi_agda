@@ -197,6 +197,7 @@ public:
             q=drain(q,site.dst,1);
             q=move(q,l_.arg,l_.source[l_.sites[k]].dst);pair(q,resumes[k]);
         }
+        G::validateDescendingGuard(guards_,dispatch,static_cast<unsigned>(l_.sites.size()));
         std::size_t k=0;
         for(std::size_t i=0;i<n;++i){
             const auto& row=l_.source[i];
@@ -247,6 +248,7 @@ public:
                         pair(next,success[i]);
                     }
                 }
+                G::validateDescendingGuard(guards_,q,row.literal==256?255:row.literal);
             }else if(row.op==T::Op::halt){
                 auto failure=trap(i,T::Fault::stack);
                 // Empty halt has no applicable fraction. Nonempty halt
@@ -259,6 +261,24 @@ public:
         G::validateGeneratedPairs(p(),l_.base.source.size());
         for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
         G::validateGeneratedGuards(p(),guards_);
+        // Only original source instructions and their dedicated terminal
+        // traps may end a source macro. Auxiliary skeleton jumps and
+        // private intermediate controls are not source observations.
+        for(std::size_t i=0;i<n;++i){
+            const auto op=l_.source[i].op;
+            const auto& fibre=p().index[i];
+            need(fibre.size()==(op==T::Op::ret?2u:1u),"source entry fibre");
+            const auto expected=op==T::Op::ret||op==T::Op::halt?T::Fault::stack:
+                op==T::Op::checkedAdd?T::Fault::overflow:
+                op==T::Op::loadIndexed||op==T::Op::storeIndexed?T::Fault::memoryIndex:T::Fault::none;
+            need(l_.trapFault[i]==expected,"source trap class");
+            if(expected==T::Fault::none)
+                need(l_.trapPc[i]==std::numeric_limits<std::size_t>::max(),"unexpected trap port");
+            else need(l_.trapPc[i]>=l_.base.source.size()&&l_.trapPc[i]<p().controls&&
+                p().index[l_.trapPc[i]].empty(),"nonterminal generated trap");
+            if(op!=T::Op::ret&&op!=T::Op::halt)
+                need(p().rules[fibre.front()].delta.empty(),"source entry modifies lane");
+        }
     }
     // Append a finite original-rule macro for a fixed coordinate and
     // runtime ancestor depth. Its reverse stack uses the same radix chart,
@@ -322,6 +342,7 @@ public:
                 }
                 pair(sitePush(a,suffix),selected?goodRestore:loop);
             }
+            G::validateDescendingGuard(guards_,q,static_cast<unsigned>(l_.sites.size()));
         }
         // Reopen reverse frames in LIFO order. The site is popped first,
         // then the words in original push order, then the site is appended
@@ -342,6 +363,7 @@ public:
                 }
                 pair(sitePush(a,l_.stack),restore);
             }
+            G::validateDescendingGuard(guards_,q,static_cast<unsigned>(l_.sites.size()));
             auto clear=drain(emptySuffix,suffix,1);
             pair(drain(clear,depth,1),ok?success:failure);
         }

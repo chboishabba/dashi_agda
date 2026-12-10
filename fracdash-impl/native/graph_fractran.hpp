@@ -135,12 +135,25 @@ inline void validateGeneratedGuards(const Compiled& c,const GuardFibres& guards)
                c.rules.size()-a.ordinal<2||c.index[q][k]!=a.ordinal||
                (k&&(arms[k-1].lane!=a.lane||arms[k-1].threshold<=a.threshold)))
                 throw std::invalid_argument("generated guard priority");
+            for(const auto& d:a.extra)
+                if(d.consume)throw std::invalid_argument("generated threshold has additional guard");
             const auto& first=c.rules[a.ordinal];const auto& second=c.rules[a.ordinal+1];
             if(first.source!=q||first.target!=second.source||second.target!=a.target||
                first.delta!=a.first()||second.delta!=a.second())
                 throw std::invalid_argument("generated guard effect");
         }
     }
+}
+// A descending complete dispatch (memory address or static site code)
+// has every threshold from upper through zero, not merely a sorted
+// subset. The emitter supplies the bound from the original descriptor.
+inline void validateDescendingGuard(const GuardFibres& guards,std::size_t q,unsigned upper){
+    const auto it=guards.find(q);
+    if(it==guards.end()||it->second.size()!=static_cast<std::size_t>(upper)+1)
+        throw std::invalid_argument("generated descending guard coverage");
+    for(std::size_t i=0;i<it->second.size();++i)
+        if(it->second[i].threshold!=upper-i)
+            throw std::invalid_argument("generated descending guard gap");
 }
 inline Counter word(unsigned n) {Counter c;while(n--)c.increment();return c;}
 inline Compiled compile(const Graph& g,std::size_t inputs) {

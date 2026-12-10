@@ -110,6 +110,17 @@ int main(){
     try{G::validateGeneratedPairs(generated,generated.controls);}
     catch(const std::invalid_argument&){++bindingRefused;}
     need(bindingRefused==3);
+    G::GuardFibres complete{{4,{{16,5,2,1,false,{}},{18,5,2,0,false,{}}}}};
+    G::validateDescendingGuard(complete,4,1);
+    std::size_t coverageRefused=0;
+    try{G::validateDescendingGuard(complete,4,2);}
+    catch(const std::invalid_argument&){++coverageRefused;}
+    auto hidden=generated;hidden.rules[16].delta.push_back({1,1,true});
+    auto hiddenContract=guards;hiddenContract[4][0].extra.push_back({1,1,true});
+    G::validateGeneratedPairs(hidden);
+    try{G::validateGeneratedGuards(hidden,hiddenContract);}
+    catch(const std::invalid_argument&){++coverageRefused;}
+    need(coverageRefused==2);
     need(cases==75&&refused==11);
-    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<" guard_refused="<<guardRefused<<" binding_refused="<<bindingRefused<<"\n";
+    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<" guard_refused="<<guardRefused<<" binding_refused="<<bindingRefused<<" coverage_refused="<<coverageRefused<<"\n";
 }
