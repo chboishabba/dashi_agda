@@ -4,7 +4,7 @@ Synthetic donor-limited diffusion; no photoionization or discharge calibration.
 import heapq
 import numpy as np
 from scipy.sparse import csc_matrix
-from atmospheric_plasma_core import ReactiveColumn
+from atmospheric_plasma_core import ReactiveColumn, affordable_extent
 from atmospheric_heterogeneous_core import LocalMaxwell
 
 class IncrementalGreen:
@@ -23,18 +23,6 @@ class IncrementalGreen:
                 self.products+=int(np.dot(np.diff(self.H.indptr),np.bincount(T.indices,minlength=n)));T=self.H@T;K=K+T
             for j,i in enumerate(new):self.columns[i]=K[:,j].tocsc()
         return np.column_stack([self.columns[int(i)][s,0].toarray().ravel() for i in s]) if len(s) else np.empty((0,0))
-
-def affordable_extent(cap,budget,cost,iterations=52):
-    """Convex cost on [0,cap], cost(0)=0; return feasible lower endpoint."""
-    if cap<0 or budget<0:raise ValueError('negative cap/budget')
-    if cost(cap)<=budget:return cap
-    lo,hi=0.,cap
-    for _ in range(iterations):
-        mid=(lo+hi)/2
-        if mid==lo or mid==hi:break
-        if cost(mid)<=budget:lo=mid
-        else:hi=mid
-    return lo
 
 class AdaptiveReactive(ReactiveColumn):
     def __init__(self,nx,nz,G,C,seeds,dt,adaptive=True,diffusion=.15):
