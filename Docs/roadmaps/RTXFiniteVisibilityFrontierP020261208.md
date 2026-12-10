@@ -1051,3 +1051,27 @@ Independent actual NumPy visual target 08a35f77 / 25e43893 (720
 quadrature sites, 96x64, 2696 changed pixels) is a sampled floating
 reference, not native/continuum acceptance. No native frame output,
 CI or GPU qualification claimed.
+
+
+## Demo complexity acceptance (2026-12-10)
+
+Keep the original computational-optimality target at fixed observer
+fidelity, with explicit full output Omega(n), setup amortization,
+discovery/retained state and revision costs. Native 2d11f74c uses
+the existing RetainedActiveSourceCut endpoint replacement seam for
+angular contributions, under a frozen same-probe physical source
+witness; no new exactness theorem for geometry is inferred.
+Independent integer model b8844673: 81600 exact assertions, at 1024
+splits 10598500 vs 41060 term evaluations over 20 fixtures. Queue,
+domain, geometry, memory and runtime excluded from that ratio.
+Native 50683171/8f775b46/e47d7778 add named work receipts.
+93e436a8/f3eb1e7f/83cca24f add separate camera cache, regional
+bundle-to-common-CIE-code with complete binary pixel cover, and
+independent image/depth/angular budgets. Reuse original observer
+same-value meet and FirstHitAngularCover; a bundle's geometry and
+physical domain correspondence remain premises, not kernel accepted.
+Worst-case binary tile traversal 2n-1 nodes, dense output still n.
+No native timing or asymptotic sublinear theorem. Persistent
+inverse incidence, shared spectral geometry, regional retention
+and matched-fidelity Vulkan remain P0. Formal/continuum and native
+qualification still open; no CI.
