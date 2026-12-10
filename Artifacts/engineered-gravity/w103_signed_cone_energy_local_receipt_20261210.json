@@ -1,0 +1,14 @@
+{
+  "exact_column_controls": 9,
+  "positive_weight_fixtures": 24,
+  "signed_power_fixtures": 8,
+  "clock_pair": "8K r^2-6K",
+  "acoustic_pair": "4w-6w r^2",
+  "clock_margin": "4K/3",
+  "acoustic_margin": "3w/2",
+  "clock_work_margin": "27/16",
+  "acoustic_work_margin": "17/48",
+  "owner_replay": false,
+  "variable_time_scalar_admission": false,
+  "physical_admission": false
+}
