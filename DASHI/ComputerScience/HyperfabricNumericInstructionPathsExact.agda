@@ -1005,3 +1005,88 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
             (trans (cong (λ v → L.put sum v xs) (sym sumZero)) (L.putGet sum xs)))
           (joinPath (highGuard cert xs r eq privatePort)
             (clear sum highPort t erase (L.put sum r xs)))
+
+
+  -- Indexed load/store and site dispatch share a restoring threshold
+  -- arm, but the selected source action uses its original descriptor.
+  -- The index may alias a source or destination register.
+  module Indexed (index : F.Fin n) (dispatch : Nat) where
+    module G = V.UniformNumericGuard n index dispatch rules anchor boundary
+
+    module Arm (pre post : List G.Arm) (i k m t : Nat) where
+      arm : G.Arm
+      arm = G.arm i k m t [] true
+      module B = G.Selected pre arm post
+
+      restored : (k r : Nat) (xs : Vector) →
+        N.produceAll (N.gain index k) (L.put index r xs) ≡
+          L.put index (k + r) xs
+      restored zero r xs = refl
+      restored (suc k) r xs rewrite L.getPut index r xs =
+        L.putPut index r (suc k + r) xs
+
+      guard : B.Certificate → (r : Nat) (xs : Vector) →
+        G.Earlier (k + r) pre → L.get index xs ≡ k + r →
+        boundary dispatch ≡ false → Path (dispatch , xs) (t , xs)
+      guard cert r xs earlier eq privatePort =
+        subst (λ v → Path (dispatch , v) (t , v)) clean
+          (2 , (i ∷ suc i ∷ [],
+            subst (λ v → E.Interior (dispatch , L.put index (k + r) xs)
+              2 (i ∷ suc i ∷ []) (t , v))
+              (restored k r xs) (B.Checked.exact cert r xs earlier privatePort)))
+        where
+        clean : L.put index (k + r) xs ≡ xs
+        clean = trans (cong (λ x → L.put index x xs) (sym eq)) (L.putGet index xs)
+
+      -- The invalid arm is simply guard with a trap endpoint; it
+      -- changes no coordinate and never enters the associated action.
+      -- Valid arm: exact clear/copy/restore of the selected memory cell.
+      action : B.Certificate → (r : Nat) (xs : Vector) →
+        G.Earlier (k + r) pre → L.get index xs ≡ k + r →
+        boundary dispatch ≡ false →
+        (src work dst : F.Fin n) →
+        (src ≡ work → ⊥) → (src ≡ dst → ⊥) → (work ≡ dst → ⊥) →
+        (p u final : Nat) → Drain zero dst [] t p →
+        Drain zero src ((work , 1) ∷ (dst , 1) ∷ []) p u →
+        Drain zero work ((src , 1) ∷ []) u final →
+        L.get work xs ≡ zero →
+        Path (dispatch , xs) (final , L.put dst (L.get src xs) xs)
+      action cert r xs earlier eq privatePort src work dst sw sd wd p u final erase cap back clean =
+        joinPath (guard cert r xs earlier eq privatePort)
+          (assign src work dst sw sd wd t p u final erase cap back xs clean)
+
+  -- Actual complete edge: two-pass phi and unconditional final pair.
+  module Publish (work : F.Fin n) (Public : F.Fin n → Set)
+    (workPrivate : Public work → ⊥) where
+    module Phi = Parallel work Public workPrivate
+
+    edge : (old : Vector) (ps : List Phi.Copy) (q m p mid target i : Nat) →
+      Phi.CapturePlan ps q m → Phi.InstallPlan ps m p → Phi.UniqueSlots ps →
+      L.get work old ≡ zero → Phi.SlotValues (λ p → zero) old ps →
+      Jump.B.Certificate work p mid target i → boundary p ≡ false →
+      Path (q , old) (target , Phi.sourceWrite old ps old)
+    edge old ps q m p mid target i cap install distinct clean slots cert privatePort =
+      joinPath (Phi.exactBody old ps q m p cap install distinct clean slots)
+        (J.exact cert (Phi.sourceWrite old ps old) privatePort)
+      where
+      module J = Jump work p mid target i
+
+    -- Wide emitter's success/entry/resume auxiliary pair and its
+    -- skeleton admission are both interior. The final original
+    -- edge pair alone publishes the next source boundary.
+    auxiliary : (old : Vector) (ps : List Phi.Copy)
+      (q a b c d e mid target i j h : Nat) →
+      Jump.B.Certificate work q a b i →
+      Jump.B.Certificate work b c d j →
+      Phi.CapturePlan ps d e → Phi.InstallPlan ps e mid → Phi.UniqueSlots ps →
+      L.get work old ≡ zero → Phi.SlotValues (λ p → zero) old ps →
+      (lastMiddle : Nat) → Jump.B.Certificate work mid lastMiddle target h →
+      boundary q ≡ false → boundary b ≡ false → boundary mid ≡ false →
+      Path (q , old) (target , Phi.sourceWrite old ps old)
+    auxiliary old ps q a b c d e mid target i j h first second cap install distinct clean slots lastMiddle finish privateQ privateB privateMid =
+      joinPath (J.exact first old privateQ)
+        (joinPath (K.exact second old privateB)
+          (edge old ps d e mid lastMiddle target h cap install distinct clean slots finish privateMid))
+      where
+      module J = Jump work q a b i
+      module K = Jump work b c d j
