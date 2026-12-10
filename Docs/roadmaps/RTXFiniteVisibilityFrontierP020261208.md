@@ -1255,3 +1255,38 @@ fit, SMS/photon path and sampling law, weak-local wave
 correspondence, fluid map/pressure/advection and adaptive
 vortex/phase-field producer remain. D0/D1 and native performance
 acceptance unchanged. No Lean, SLR, CI or GPU changes.
+
+
+## Physical surface-to-detector weld — 2026-12-10
+
+Native dd1610b5 exact periodic linearized shallow-water
+characteristic control, ad5de1a0 actual bounded planar
+Snell/Fresnel facet and transactional old/new support,
+3bed6a7c owner/predecessor WaterView; source native demo 6bfc6aa6.
+Agda GeometricalOpticsRefractionLensPrismExact.VerticalIncidentFacet
+58e25d00 proves tangential/normal projection numerators,
+root-ratio monotonicity cross-product and affine endpoint
+error. CoarseDynamicsCommutatorExact.LinearSurfaceConservation
+ea9b3fd8 proves list-sum rotation and characteristic energy
+identity. Classical sources attributed in native prior-art
+ledger; original eight-paper attribution retained. No new
+postulates, kernel/native execution or continuum theorem.
+For vertical incidence on planar facet width d and height
+difference h, a/b=n_i/n_t<1, R²=b²d²+(b²-a²)h², slope
+h(R-ad)/(dR+ah²); separate facet branches, integer root
+enclosure and nonnegative transmission. Same source measure,
+half-open detector bin and eroded/dilated support reused.
+Finite physical model only; real Snell normalization,
+non-reentry/geometry and machine correspondence separate.
+Linear wave exact transport at Courant 1 is not nonlinear NS
+or long-wave validity for arbitrary initial data. Independent
+reference b67ad652 6721 assertions (6000 high-precision optical
+checks, 720 exact warm/cold and conservation, 1 symbolic);
+203939 vs 320956 incidence visits. SVG 6c11462f generated,
+viewed, corrected and re-viewed; no native rendering claim.
+D6c remaining: validated free surface dynamics, 2D facet
+pushforward and optical visibility, true caustic/wave regimes,
+actual CIE/radiance and Frame/ResidentView coupling, adaptive
+369/Galerkin solver and full paper producer obligations.
+D0/D1 first native room and D4 Vulkan remain open. No CI,
+SLR, Lean edits or master merge.
