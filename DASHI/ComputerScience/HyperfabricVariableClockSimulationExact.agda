@@ -11,6 +11,8 @@ open import Data.List.Base using (_++_)
 open import Data.Vec.Base using (Vec)
 import Data.Fin.Base as F
 import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
+import DASHI.ComputerScience.HyperfabricGuardedAddressExact as Guard
+open import Relation.Nullary using (yes; no)
 
 data Status : Set where
   live halted trapped : Status
@@ -175,6 +177,65 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
     Interior v 2 (i ∷ j ∷ []) t
   interiorPair v w t i j a b first second =
     tick a first (tick b second (end t))
+
+  -- The guard owner already selects a threshold while retaining its
+  -- original ordinal. Derive the ambient event from that selection,
+  -- even when intervening action bodies make the ordinals nonconsecutive.
+  module ThresholdFibre (read : V → Nat)
+    (lower : Guard.EmittedThresholds.Arm → R)
+    (after : Guard.EmittedThresholds.Arm → V → V) where
+
+    module T = Guard.EmittedThresholds
+
+    entries : List T.Arm → List P.Entry
+    entries [] = []
+    entries ((i , k) ∷ rest) = (i , lower (i , k)) ∷ entries rest
+
+    tryArm : T.Arm → V → Maybe V
+    tryArm a v with proj₂ a ≤? read v
+    ... | yes _ = just (after a v)
+    ... | no _ = nothing
+
+    event : Maybe T.Arm → V → Maybe P.Event
+    event nothing v = nothing
+    event (just a) v = just (proj₁ a , after a v)
+
+    module WithEffects
+      (effect : (a : T.Arm) (v : V) → apply (lower a) v ≡ tryArm a v) where
+
+      scanChoose : (arms : List T.Arm) (v : V) →
+        P.scan (entries arms) v ≡ event (T.choose arms (read v)) v
+      scanChoose [] v = refl
+      scanChoose ((i , k) ∷ rest) v rewrite effect (i , k) v
+        with k ≤? read v
+      ... | yes _ = refl
+      ... | no _ = scanChoose rest v
+
+      ambientChoose : (arms : List T.Arm) (v : V) →
+        P.fibre v (P.enumerate zero rules) ≡ P.fibre v (entries arms) →
+        P.global rules v ≡ event (T.choose arms (read v)) v
+      ambientChoose arms v fibre =
+        trans (P.localInAmbient rules (entries arms) v fibre) (scanChoose arms v)
+
+      ambientFirst : (arms : List T.Arm) (v : V) (a : T.Arm) →
+        P.fibre v (P.enumerate zero rules) ≡ P.fibre v (entries arms) →
+        T.choose arms (read v) ≡ just a →
+        P.global rules v ≡ just (proj₁ a , after a v)
+      ambientFirst arms v a fibre chosen =
+        trans (ambientChoose arms v fibre) (cong (λ z → event z v) chosen)
+
+      -- Restore/dispatch is the actual next original rule at the unique
+      -- private intermediate port. Its complete effect, not only the
+      -- restored tested scalar, is supplied by the emitter.
+      guardPair : (arms : List T.Arm) (v t : V) (a : T.Arm) →
+        boundary v ≡ false → boundary (after a v) ≡ false →
+        P.fibre v (P.enumerate zero rules) ≡ P.fibre v (entries arms) →
+        T.choose arms (read v) ≡ just a →
+        P.global rules (after a v) ≡ just (suc (proj₁ a) , t) →
+        Interior v 2 (proj₁ a ∷ suc (proj₁ a) ∷ []) t
+      guardPair arms v t a inside mid fibre chosen restore =
+        interiorPair v (after a v) t (proj₁ a) (suc (proj₁ a))
+          inside mid (ambientFirst arms v a fibre chosen) restore
 
   -- Instantiate the actual four-rule GeneratedDrain ordinal proofs at
   -- an arbitrary global offset. The local-to-ambient embedding must
