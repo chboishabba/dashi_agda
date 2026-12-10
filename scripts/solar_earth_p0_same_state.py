@@ -376,12 +376,23 @@ def material_feedback_decomposition(common, arms, incident, dt):
         return float(np.sqrt(max(0.,x@(S@x))))
     for i,(h,r,z) in enumerate(zip(dt,b,c)):
         M,A=r["M"],r["A"]
+        from solar_earth_p0_path_inertial import material_pencil_directional
+        dN=z["inventory"]-r["inventory"]
+        dz=material_pencil_directional(r["inventory"],dN,
+            common["mass"],common["charge"],common["volumes"],
+            common["G"],common["L"],common["tails"],common["heads"],
+            common["area"],common["fields"],common["nu"],n)
+        dM,dA=dz["dM"],dz["dA"]
+        # The existing frozen material pencil is affine in inventory
+        # at fixed field, collision and receiving geometry.
+        rawM=z["M"]-M;rawA=z["A"]-A
+        mismatch=max(np.linalg.norm((rawM-dM).data),np.linalg.norm((rawA-dA).data))
         scale=diags(1/np.sqrt(M.diagonal()))
         Q=M-h*A/2;B=M+h*A/2
         fac=splu((scale@Q@scale).tocsc())
         mid=(z["pre"]+z["post"])/2
         sources=(h*(z["external_force"]-r["external_force"]),
-            h*((z["A"]-A)@mid)-(z["M"]-M)@(z["post"]-z["pre"]),
+            h*(dA@mid)-dM@(z["post"]-z["pre"]),
             h*(z["pressure_force"]-r["pressure_force"]),np.zeros(len(mid)))
         parts=np.array([scale@fac.solve(scale@(B@p+f)) for p,f in zip(parts,sources)])
         parts[3]+=(z["endpoint"]-z["post"])-(r["endpoint"]-r["post"])
@@ -389,7 +400,8 @@ def material_feedback_decomposition(common, arms, incident, dt):
         rows.append(dict(step=i+1,field_components={k:p[:n].tolist() for k,p in zip(names,parts)},
             field_norms={k:metric(p[:n]) for k,p in zip(names,parts)},
             actual_field=actual[:n].tolist(),field_error=metric(error[:n]),
-            feedback_norm=metric(parts[1:,:n].sum(axis=0))))
+            feedback_norm=metric(parts[1:,:n].sum(axis=0)),
+            material_pencil_affine_discrepancy=float(mismatch)))
     return dict(rows=rows,baseline=out["baseline"],candidate=out["candidate"],
         physical_admission=False,error_enclosed=False,decision="UNKNOWN")
 
