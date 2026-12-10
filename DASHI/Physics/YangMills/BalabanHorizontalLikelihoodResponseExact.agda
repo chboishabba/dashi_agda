@@ -346,7 +346,7 @@ spatialBandCurvatureCleared = Ring.solve-∀
 
 -- Vacuum subtraction cancels an arbitrary disconnected spectator
 -- count, leaving the shared-neighbour response, without a volume factor.
-spatialBandSpectatorCancellation : ∀ n k r a →
-  a - r + (n - k - 1ℚ) * r + k * a - n * r
-  ≡ a - (r + r) + k * (a - r)
+spatialBandSpectatorCancellation : ∀ n k r a c →
+  a - r + (n - k - 1ℚ) * r + k * c - n * r
+  ≡ a - (r + r) + k * (c - r)
 spatialBandSpectatorCancellation = Ring.solve-∀
