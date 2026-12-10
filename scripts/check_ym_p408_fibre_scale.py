@@ -103,5 +103,4 @@ def actual():
         print('chain determinants',local,flush=True)
     print('PASS original Wilson numerical identities',count,flush=True)
 
-
 if __name__=='__main__':exact();actual()
