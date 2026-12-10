@@ -79,14 +79,39 @@ function axisCoeffs(fixed){
  for(let d=-1;d<=1;d++)v.push(ps.map(p=>evalp({...p,rows:p.rows.filter(([ds])=>{if(Math.abs(ds[3])>1)throw Error("axis range");return ds[3]===d})},k)));
  const K=[];for(let d=0;d<3;d++){const [h,h1,h2,b0,b1,b2,c2]=v[d],other=v[2-d];const a=Array(9).fill(null);a[0]=[h,h];a[1]=[null,h1];a[2]=[null,h2];a[8]=[c2,null];for(let j=0;j<3;j++)a[3+j]=[v[d][3+j],adj(other[3+j])];K.push(a)}return K;
 }
+// Variational inverse/Schur on the actual formal Hermitian ring.
+// Proposals are frozen numerical coefficients, not ball-valued inverses.
+function jc(a){return a.map(x=>x?x.map(v=>v?[v[0],v[1],0]:null):null)}
+function ja(a){return a.map((x,i)=>x?Array.from({length:2},(_,j)=>{const v=x[(j+Math.floor(i/3))%2];return v?adj(v):null}):null)}
+function capj(a){return a.map(x=>x?Math.max(...x.map(v=>v?up(norm(v)+v[2]):0)):0)}
+function cp(a,b){const c=Array(9).fill(0);for(let i=0;i<9;i++)for(let j=0;j<9;j++){const s=Math.floor(i/3)+Math.floor(j/3),p=i%3+j%3;if(s<=2&&p<=2)c[s*3+p]=up(c[s*3+p]+a[i]*b[j])}return c}
+function inflate(a,c){return a.map((x,i)=>{if(!x&&!c[i])return null;return Array.from({length:2},(_,j)=>{const v=x&&x[j]?x[j]:zero();return[v[0],v[1],up(v[2]+c[i])]})})}
+function identityJet(){const a=Array(9).fill(null);a[0]=[id(),id()];return a}
+function invMajorant(d,P,R){const r=capj(R),d0=capj(d);if(!(r[0]<1))throw Error("noncontractive inverse proposal");const g=Array(9).fill(0);g[0]=up(capj(P)[0]/(1-r[0]));for(const k of idx.slice(1)){const s=Math.floor(k/3),p=k%3;let a=0;for(let j=1;j<9;j++){const u=Math.floor(j/3),v=j%3;if(u<=s&&v<=p)a=up(a+d0[j]*g[3*(s-u)+p-v])}g[k]=up(g[0]*a)}return g}
+function varinv(d){
+ const P=jc(jinv(jc(d))),R=jadd(identityJet(),jmul(d,P),-1),g=invMajorant(d,P,R);
+ const r=capj(R),delta=cp(cp(r,g),r);
+ return {P,g,G:inflate(jadd(P,jmul(ja(P),R)),delta)};
+}
+function varstep(d,u,l,proposal){
+ const {P,g}=proposal,A=jc(jmul(P,u)),B=jc(jmul(P,l));
+ const R=jadd(u,jmul(d,A),-1),T=jadd(l,jmul(d,B),-1),As=ja(A),Bs=ja(B);
+ // E(z)=U+L z^-1. V=D-E* A-A*R; true Schur=V-R*G R.
+ let d1=d;for(const t of [jmul(l,A),jmul(u,B),jmul(As,R),jmul(Bs,T)])d1=jadd(d1,t,-1);
+ let u1=jadd(jadd(Array(9).fill(null),jmul(u,A),-1),jmul(Bs,R),-1);
+ let l1=jadd(jadd(Array(9).fill(null),jmul(l,B),-1),jmul(As,T),-1);
+ const r=capj(R).map((x,i)=>up(x+capj(T)[i])),delta=cp(cp(r,g),r);
+ return [inflate(d1,delta),inflate(u1,delta),inflate(l1,delta)];
+}
+
 function cyclic(fixed){
  let [l,d,u]=axisCoeffs(fixed),m=M,weight=1,center=0,radius=0,scale=0,levels=0;const levelRadii=[];
  function accumulate(v,e,w){center+=w*v;radius+=w*e;scale+=w*Math.abs(v)}
- while(m%2===0){const g=jinv(d);const [v,e]=logcoef(d,g);accumulate(v,e,weight/2);const ug=jmul(u,g),lg=jmul(l,g);
- d=jadd(jadd(d,jmul(ug,l),-1),jmul(lg,u),-1);u=jadd(Array(9).fill(null),jmul(ug,u),-1);l=jadd(Array(9).fill(null),jmul(lg,l),-1);
+ while(m%2===0){const proposal=varinv(d);const [v,e]=logcoef(d,proposal.G);accumulate(v,e,weight/2);
+ [d,u,l]=varstep(d,u,l,proposal);
  weight/=2;m/=2;levels++;levelRadii.push(Math.max(...d[0].map(a=>a[2])));
  }
- for(let k=0;k<m;k++){const a=jvalue(d,u,l,roots[k*M/m]),g=jinv(a);const [v,e]=logcoef(a,g);accumulate(v,e,weight/m)}
+ for(let k=0;k<m;k++){const a=jvalue(d,u,l,roots[k*M/m]),g=varinv(a).G;const [v,e]=logcoef(a,g);accumulate(v,e,weight/m)}
  return {levels,terminal:m,center:center/2+33/64,radius:up((radius+eta(levels+m+8)*(1+scale))/2+eta(2)*(1+Math.abs(center))),levelRadii};
 }
 if(fixed!==null){
