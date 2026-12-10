@@ -897,3 +897,42 @@ sourceWorkMixedRemainder : (p a dp da h : ℚ) →
     - h * ((dp * (a + a - (p + p))) + (p + p) * da)
   ≡ h * ((dp + dp) * da - dp * dp)
 sourceWorkMixedRemainder p a dp da h = R.solve-∀ p a dp da h
+
+
+-- The original switched nonlinear polarization uses the SAME physical
+-- Maxwell effort T^T x_mid and displacement current T (p1-p0).
+-- Four-times storage change is the discrete-gradient work plus the
+-- signed parameter-change port. No division, hidden actuator, or
+-- physical gain premise. Original dielectric donor:
+-- check_ternary_nonlinear_forward.py / SmithFilsinger dispersive work.
+nonlinearPolarizationSwitchScaled :
+  (a0 a1 p0 p1 beta : ℚ) →
+  ((a1 + a1) * p1 * p1 - (a0 + a0) * p0 * p0
+    + beta * (p1 * p1 * p1 * p1 - p0 * p0 * p0 * p0))
+  ≡ (p1 - p0) *
+       ((a0 + a1) * (p0 + p1)
+          + beta * (p0 + p1) * (p0 * p0 + p1 * p1))
+    + (a1 - a0) * (p0 * p0 + p1 * p1)
+nonlinearPolarizationSwitchScaled a0 a1 p0 p1 beta =
+  R.solve-∀ a0 a1 p0 p1 beta
+
+-- The same trace coefficient is paired on both sides of the shared
+-- source/material interface; the exchange is internal, not extra supply.
+nonlinearPolarizationTraceCancellation : (effort trace dp : ℚ) →
+  effort * (0ℚ - trace * dp) + (trace * effort) * dp ≡ 0ℚ
+nonlinearPolarizationTraceCancellation effort trace dp =
+  R.solve-∀ effort trace dp
+
+-- Signed parameter modulation must be retained in the complete energy
+-- ledger. Dissipation is not a gain from an already stored polarization.
+polarizationWholeWorkLedger :
+  (fieldStart fieldEnd materialStart materialEnd
+   source load loss relax modulation : ℚ) →
+  (fieldEnd - fieldStart + materialEnd - materialStart)
+    + load + loss + relax - source - modulation ≡
+  (fieldEnd + materialEnd) - (fieldStart + materialStart)
+    + load + loss + relax - source - modulation
+polarizationWholeWorkLedger fieldStart fieldEnd materialStart materialEnd
+                            source load loss relax modulation =
+  R.solve-∀ fieldStart fieldEnd materialStart materialEnd
+    source load loss relax modulation
