@@ -658,3 +658,238 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       where
       saved = captured old ps old
       final = installed old ps saved
+
+
+    -- Full finite-vector equality, including the nonpublic carried
+    -- lanes. A coordinate either names an actual capture slot or lies
+    -- outside all slots. Do not silently quotient unrelated scratch.
+    data IsSlot (i : F.Fin n) : List Copy → Set where
+      here : ∀ {p ps} → i ≡ slot p → IsSlot i (p ∷ ps)
+      there : ∀ {p ps} → IsSlot i ps → IsSlot i (p ∷ ps)
+
+    classify : (i : F.Fin n) (ps : List Copy) → IsSlot i ps ⊎ SlotAway i ps
+    classify i [] = inj₂ none
+    classify i (p ∷ ps) with i FP.≟ slot p
+    ... | yes eq = inj₁ (here eq)
+    ... | no neq with classify i ps
+    ...   | inj₁ found = inj₁ (there found)
+    ...   | inj₂ rest = inj₂ (more neq rest)
+
+    readSlot : (value : Copy → Nat) (xs : Vector) (ps : List Copy) →
+      SlotValues value xs ps → (i : F.Fin n) → IsSlot i ps →
+      Σ Copy (λ p → (i ≡ slot p) × (L.get i xs ≡ value p))
+    readSlot value xs (p ∷ ps) (eq , rest) .(slot p) (here refl) = p , (refl , eq)
+    readSlot value xs (p ∷ ps) (eq , rest) i (there found) =
+      readSlot value xs ps rest i found
+
+    sourcePrivate : (old xs : Vector) (ps : List Copy) (i : F.Fin n) →
+      (Public i → ⊥) → L.get i (sourceWrite old ps xs) ≡ L.get i xs
+    sourcePrivate old xs [] i privateLane = refl
+    sourcePrivate old xs (p ∷ ps) i privateLane =
+      trans (sourcePrivate old (L.put (dst p) (valueAt old p) xs) ps i privateLane)
+        (L.getOther (dst p) i (λ eq → privateLane (subst Public eq (dstPublic p)))
+          (valueAt old p) xs)
+
+    installOutside : (old xs ys : Vector) (ps : List Copy) (i : F.Fin n) →
+      SlotAway i ps → L.get i xs ≡ L.get i ys →
+      L.get i (installed old ps xs) ≡ L.get i (sourceWrite old ps ys)
+    installOutside old xs ys [] i none eq = eq
+    installOutside old xs ys (p ∷ ps) i (more apart rest) eq =
+      installOutside old (L.put (slot p) zero (L.put (dst p) (valueAt old p) xs))
+        (L.put (dst p) (valueAt old p) ys) ps i rest
+        (trans (L.getOther (slot p) i (λ e → apart (sym e)) zero _) sameWrite)
+      where
+      sameWrite : L.get i (L.put (dst p) (valueAt old p) xs) ≡
+        L.get i (L.put (dst p) (valueAt old p) ys)
+      sameWrite with dst p FP.≟ i
+      ... | yes refl = trans (L.getPut i (valueAt old p) xs)
+        (sym (L.getPut i (valueAt old p) ys))
+      ... | no neq = trans (L.getOther (dst p) i neq (valueAt old p) xs)
+        (trans eq (sym (L.getOther (dst p) i neq (valueAt old p) ys)))
+
+    fullEdgeExact : (old : Vector) (ps : List Copy) → UniqueSlots ps →
+      SlotValues (λ p → zero) old ps →
+      installed old ps (captured old ps old) ≡ sourceWrite old ps old
+    fullEdgeExact old ps distinct slots = vectorEq _ _ point
+      where
+      saved = captured old ps old
+      final = installed old ps saved
+      point : (i : F.Fin n) → L.get i final ≡ L.get i (sourceWrite old ps old)
+      point i with classify i ps
+      ... | inj₂ away = installOutside old saved old ps i away
+        (captureAway old old ps i away)
+      ... | inj₁ found with readSlot (λ p → zero) final ps
+        (installedClean old saved ps distinct) i found
+      ...   | p , (eq , zeroFinal) with readSlot (λ p → zero) old ps slots i found
+      ...     | other , (otherEq , zeroOld) =
+        trans zeroFinal (sym (trans (sourcePrivate old old ps i
+          (λ pi → slotPrivate p (subst Public eq pi))) zeroOld))
+
+    exactBody : (old : Vector) (ps : List Copy) (q m t : Nat) →
+      CapturePlan ps q m → InstallPlan ps m t → UniqueSlots ps →
+      L.get work old ≡ zero → SlotValues (λ p → zero) old ps →
+      Path (q , old) (t , sourceWrite old ps old)
+    exactBody old ps q m t cap install distinct clean slots =
+      subst (λ v → Path (q , old) (t , v)) (fullEdgeExact old ps distinct slots)
+        (joinPath (capturePath old old ps q m cap distinct clean (λ i pi → refl) slots)
+          (installPath old (captured old ps old) ps m t install distinct
+            (captureValues old old ps distinct)))
+
+  -- A complete edge consists of the above two-pass body and the
+  -- original unconditional control pair (threshold zero, no effects).
+  -- Reuse the existing guard certificate instead of assuming either
+  -- selected original event.
+  module Jump (lane : F.Fin n) (q m t i : Nat) where
+    module G = V.UniformNumericGuard n lane q rules anchor boundary
+    arm : G.Arm
+    arm = G.arm i zero m t [] false
+    module B = G.Selected [] arm []
+
+    exact : B.Certificate → (xs : Vector) → boundary q ≡ false →
+      Path (q , xs) (t , xs)
+    exact cert xs privatePort =
+      2 , (i ∷ suc i ∷ [],
+        subst (λ v → E.Interior (q , v) 2 (i ∷ suc i ∷ []) (t , v))
+          (L.putGet lane xs)
+          (B.Checked.exact cert (L.get lane xs) xs G.done privatePort))
+
+    sourceAdmission : B.Certificate → (xs : Vector) →
+      N.P.global rules (q , xs) ≡ just (i , (m , xs))
+    sourceAdmission cert xs =
+      subst (λ v → N.P.global rules (q , v) ≡ just (i , (m , v)))
+        (L.putGet lane xs) (B.Checked.firstEvent cert (L.get lane xs) xs G.done)
+
+  -- Actual push and pop plans over arbitrary ordered lane lists.
+  -- The compiler supplies the ports and admitted drain descriptors.
+  module Frames (rank work : F.Fin n) (rw : rank ≡ work → ⊥)
+    (k : Nat) where
+
+    record Digit : Set where
+      constructor digit
+      field
+        lane : F.Fin n
+        rankAway : rank ≡ lane → ⊥
+        workAway : work ≡ lane → ⊥
+    open Digit public
+
+    data PushPlan : List Digit → Nat → Nat → Set where
+      pushDone : (q : Nat) → PushPlan [] q q
+      pushMore : ∀ {d ds q m p u t} →
+        Drain zero rank ((work , suc k) ∷ []) q m →
+        Drain zero work ((rank , 1) ∷ []) m p →
+        Drain zero (lane d) ((rank , 1) ∷ []) p u →
+        PushPlan ds u t → PushPlan (d ∷ ds) q t
+
+    pushed : List Digit → Vector → Vector
+    pushed [] xs = xs
+    pushed (d ∷ ds) xs = pushed ds (L.put (lane d) zero
+      (L.put rank (L.get (lane d) xs + L.get rank xs * suc k) xs))
+
+    pushList : (ds : List Digit) (q t : Nat) → PushPlan ds q t →
+      (xs : Vector) → L.get work xs ≡ zero →
+      Path (q , xs) (t , pushed ds xs)
+    pushList [] q .q (pushDone .q) xs clean = emptyPath (q , xs)
+    pushList (d ∷ ds) q t (pushMore {m = m} {p = p} {u = u} out back add rest) xs clean =
+      joinPath (push rank work (lane d) rw (rankAway d) (suc k) q m p u out back add xs clean)
+        (pushList ds u t rest after cleanAfter)
+      where
+      after = L.put (lane d) zero (L.put rank (L.get (lane d) xs + L.get rank xs * suc k) xs)
+      cleanAfter : L.get work after ≡ zero
+      cleanAfter = trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) zero _)
+        (trans (L.getOther rank work rw _ xs) clean)
+
+    -- Return restores registers that have already been cleared. Owned
+    -- memory may be dirty; that path explicitly clears before pop.
+    data PopPlan : List Digit → Nat → Nat → Set where
+      popDone : (q : Nat) → PopPlan [] q q
+      popMore : ∀ {d ds q m p u t} →
+        Drain k rank ((work , 1) ∷ []) q m →
+        Drain zero rank ((lane d , 1) ∷ []) m p →
+        Drain zero work ((rank , 1) ∷ []) p u →
+        PopPlan ds u t → PopPlan (d ∷ ds) q t
+
+    data Away (i : F.Fin n) : List Digit → Set where
+      none : Away i []
+      more : ∀ {d ds} → (i ≡ lane d → ⊥) → Away i ds → Away i (d ∷ ds)
+
+    data Distinct : List Digit → Set where
+      empty : Distinct []
+      next : ∀ {d ds} → Away (lane d) ds → Distinct ds → Distinct (d ∷ ds)
+
+    Empty : List Digit → Vector → Set
+    Empty [] xs = ⊤
+    Empty (d ∷ ds) xs = (L.get (lane d) xs ≡ zero) × Empty ds xs
+
+    emptyPut : (i : F.Fin n) (v : Nat) (ds : List Digit) (xs : Vector) →
+      Away i ds → Empty ds xs → Empty ds (L.put i v xs)
+    emptyPut i v [] xs none clean = tt
+    emptyPut i v (d ∷ ds) xs (more apart rest) (zeroHere , zeros) =
+      trans (L.getOther i (lane d) apart v xs) zeroHere ,
+        emptyPut i v ds xs rest zeros
+
+    rankApart : (ds : List Digit) → Away rank ds
+    rankApart [] = none
+    rankApart (d ∷ ds) = more (rankAway d) (rankApart ds)
+
+    module R = A.Radix k
+
+    popped : List Digit → Vector → Vector
+    popped [] xs = xs
+    popped (d ∷ ds) xs = popped ds
+      (L.put (lane d) (proj₂ (R.pop (L.get rank xs)))
+        (L.put rank (proj₁ (R.pop (L.get rank xs))) xs))
+
+    popList : (ds : List Digit) (q t : Nat) → PopPlan ds q t → Distinct ds →
+      (xs : Vector) → L.get work xs ≡ zero → Empty ds xs →
+      Path (q , xs) (t , popped ds xs)
+    popList [] q .q (popDone .q) empty xs clean zeros = emptyPath (q , xs)
+    popList (d ∷ ds) q t (popMore {m = m} {p = p} {u = u} div rem back rest)
+      (next apart distinct) xs clean (digitZero , zeros) =
+      joinPath (pop rank work (lane d) rw (rankAway d) (workAway d) k q m p u div rem back xs clean digitZero)
+        (popList ds u t rest distinct after cleanAfter emptyAfter)
+      where
+      quotientValue = proj₁ (R.pop (L.get rank xs))
+      remainderValue = proj₂ (R.pop (L.get rank xs))
+      mid = L.put rank quotientValue xs
+      after = L.put (lane d) remainderValue mid
+      cleanAfter : L.get work after ≡ zero
+      cleanAfter = trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) remainderValue mid)
+        (trans (L.getOther rank work rw quotientValue xs) clean)
+      emptyAfter : Empty ds after
+      emptyAfter = emptyPut (lane d) remainderValue ds mid apart
+        (emptyPut rank quotientValue ds xs (rankApart ds) zeros)
+
+    data OwnedPlan : List Digit → Nat → Nat → Set where
+      ownedDone : (q : Nat) → OwnedPlan [] q q
+      ownedMore : ∀ {d ds q e m p u t} →
+        Drain zero (lane d) [] q e →
+        Drain k rank ((work , 1) ∷ []) e m →
+        Drain zero rank ((lane d , 1) ∷ []) m p →
+        Drain zero work ((rank , 1) ∷ []) p u →
+        OwnedPlan ds u t → OwnedPlan (d ∷ ds) q t
+
+    ownedRestore : (ds : List Digit) (q t : Nat) → OwnedPlan ds q t →
+      (xs : Vector) → L.get work xs ≡ zero →
+      Path (q , xs) (t , popped ds xs)
+    ownedRestore [] q .q (ownedDone .q) xs clean = emptyPath (q , xs)
+    ownedRestore (d ∷ ds) q t (ownedMore {e = e} {m = m} {p = p} {u = u} erase div rem back rest) xs clean =
+      joinPath (clear (lane d) q e erase xs)
+        (joinPath (subst (λ v → Path (e , cleared) (u , v)) endpoint
+          (pop rank work (lane d) rw (rankAway d) (workAway d) k e m p u div rem back cleared
+            (trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) zero xs) clean)
+            (L.getPut (lane d) zero xs)))
+          (ownedRestore ds u t rest after cleanAfter))
+      where
+      cleared = L.put (lane d) zero xs
+      quotientValue = proj₁ (R.pop (L.get rank xs))
+      remainderValue = proj₂ (R.pop (L.get rank xs))
+      after = L.put (lane d) remainderValue (L.put rank quotientValue xs)
+      endpoint : L.put (lane d) (proj₂ (R.pop (L.get rank cleared)))
+        (L.put rank (proj₁ (R.pop (L.get rank cleared))) cleared) ≡ after
+      endpoint rewrite L.getOther (lane d) rank (λ eq → rankAway d (sym eq)) zero xs =
+        trans (cong (L.put (lane d) remainderValue)
+          (L.putCommute (lane d) rank (λ eq → rankAway d (sym eq)) zero quotientValue xs))
+          (L.putPut (lane d) zero remainderValue (L.put rank quotientValue xs))
+      cleanAfter : L.get work after ≡ zero
+      cleanAfter = trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) remainderValue _)
+        (trans (L.getOther rank work rw quotientValue xs) clean)
