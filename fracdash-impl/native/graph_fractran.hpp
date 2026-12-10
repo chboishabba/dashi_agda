@@ -101,6 +101,7 @@ inline void validateGeneratedDrain(const Compiled& c,std::size_t i){
 struct DrainSpec {
     std::size_t ordinal,source,target;
     std::vector<Delta> effects;
+    bool operator==(const DrainSpec&)const=default;
 };
 inline void validateGeneratedDrain(const Compiled& c,const DrainSpec& d){
     validateGeneratedDrain(c,d.ordinal);
@@ -117,6 +118,29 @@ inline void validatePrivateDrain(const Compiled& c,const DrainSpec& d,std::size_
     const auto& fallback=c.rules[d.ordinal+2];
     if(take.source<reserved||take.target<reserved||fallback.target<reserved)
         throw std::invalid_argument("generated drain crosses original boundary");
+}
+// Recover the drain inventory from the actual ordered rows, not from
+// a second compiler. Only a productive pair returning to its loop
+// is classified; ordinary source self-jumps are outside this contract
+// (their admission pair goes to a private stage, not back to source).
+inline std::vector<DrainSpec> extractPrivateDrains(const Compiled& c,std::size_t reserved){
+    validateGeneratedPairs(c,reserved);
+    std::vector<DrainSpec> result;
+    for(std::size_t i=0;i<c.rules.size();i+=2){
+        const auto& a=c.rules[i];const auto& b=c.rules[i+1];
+        if(b.target!=a.source||a.delta.empty()||!a.delta.front().consume)continue;
+        if(a.source<reserved)throw std::invalid_argument("productive drain at source");
+        validateGeneratedDrain(c,i);
+        DrainSpec d{i,a.source,c.rules[i+3].target,a.delta};
+        validatePrivateDrain(c,d,reserved);
+        result.push_back(std::move(d));
+    }
+    return result;
+}
+inline void validateDrainInventory(const Compiled& c,const std::vector<DrainSpec>& expected,
+                                   std::size_t reserved){
+    if(extractPrivateDrains(c,reserved)!=expected)
+        throw std::invalid_argument("generated drain inventory mismatch");
 }
 // A transient emitter contract, not an additional serialized rule table.
 // Guard arms retain original ordinal, tested lane, threshold, successor,

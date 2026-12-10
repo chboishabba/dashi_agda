@@ -151,7 +151,7 @@ public:
         for(std::size_t i=0;i<c_.rules.rules.size();++i)
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
         G::validateGeneratedPairs(c_.rules,c_.source.size());
-        for(const auto& d:drains_)G::validatePrivateDrain(c_.rules,d,c_.source.size());
+        G::validateDrainInventory(c_.rules,drains_,c_.source.size());
         G::validateGeneratedGuards(c_.rules,guards_);
     }
     CompiledCFG finish(){return std::move(c_);}

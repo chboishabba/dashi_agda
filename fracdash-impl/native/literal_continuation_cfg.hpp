@@ -170,6 +170,7 @@ public:
         if(packing==Packing::padded){while(l_.siteRadix<l_.sites.size())l_.siteRadix*=3;}
         else l_.siteRadix=static_cast<unsigned>(std::max(std::size_t(1),l_.sites.size()));
         l_.base=C::compile(std::move(skeleton),regs,mem);
+        drains_=G::extractPrivateDrains(p(),l_.base.source.size());
         l_.stack=p().scratch+1;l_.work=l_.stack+1;l_.arg=l_.stack+2;l_.siteLane=l_.stack+3;
         p().scratch=l_.siteLane;
         if(epochs){
@@ -259,7 +260,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p(),l_.base.source.size());
-        for(const auto& d:drains_)G::validatePrivateDrain(p(),d,l_.base.source.size());
+        G::validateDrainInventory(p(),drains_,l_.base.source.size());
         G::validateGeneratedGuards(p(),guards_);
         // Only original source instructions and their dedicated terminal
         // traps may end a source macro. Auxiliary skeleton jumps and
@@ -370,7 +371,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p(),l_.base.source.size());
-        for(const auto& d:drains_)G::validatePrivateDrain(p(),d,l_.base.source.size());
+        G::validateDrainInventory(p(),drains_,l_.base.source.size());
         G::validateGeneratedGuards(p(),guards_);
         return {entry,success,failure,depth,value,suffix};
     }
@@ -420,7 +421,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p(),l_.base.source.size());
-        for(const auto& d:drains_)G::validatePrivateDrain(p(),d,l_.base.source.size());
+        G::validateDrainInventory(p(),drains_,l_.base.source.size());
         G::validateGeneratedGuards(p(),guards_);
         return {edit,entry,owner,holder};
     }

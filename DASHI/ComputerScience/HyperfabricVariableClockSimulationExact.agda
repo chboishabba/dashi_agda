@@ -13,7 +13,7 @@ import Data.Fin.Base as F
 import Data.Fin.Properties as FP
 import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
 import DASHI.ComputerScience.HyperfabricGuardedAddressExact as Guard
-open import Relation.Nullary using (yes; no)
+open import Relation.Nullary using (Dec; yes; no)
 
 data Status : Set where
   live halted trapped : Status
@@ -536,6 +536,52 @@ module NumericTable (n : Nat) where
 
   module P = I.Indexed State Rule apply sameControl miss
 
+  -- Decidable equality on the actual sparse row representation.
+  -- The list comparison preserves order, multiplicity and ordinal.
+  listEq : ∀ {X : Set} → ((x y : X) → Dec (x ≡ y)) →
+    (xs ys : List X) → Dec (xs ≡ ys)
+  listEq eq [] [] = yes refl
+  listEq eq [] (y ∷ ys) = no (λ ())
+  listEq eq (x ∷ xs) [] = no (λ ())
+  listEq eq (x ∷ xs) (y ∷ ys) with eq x y
+  ... | no apart = no (λ { refl → apart refl })
+  ... | yes refl with listEq eq xs ys
+  ...   | no apart = no (λ { refl → apart refl })
+  ...   | yes refl = yes refl
+
+  changeEq : (x y : Change) → Dec (x ≡ y)
+  changeEq (l , k) (j , m) = changePair l k j m
+    where
+    changePair : (l : F.Fin n) (k : Nat) (j : F.Fin n) (m : Nat) →
+      Dec ((l , k) ≡ (j , m))
+    changePair l k j m with l FP.≟ j
+    ... | no apart = no (λ e → apart (cong proj₁ e))
+    ... | yes refl with k ≟ m
+    ...   | no apart = no (λ e → apart (cong proj₂ e))
+    ...   | yes refl = yes refl
+
+  rowEq : (x y : Rule) → Dec (x ≡ y)
+  rowEq (row q t cs ps) (row q' t' cs' ps') with q ≟ q'
+  ... | no apart = no (λ e → apart (cong source e))
+  ... | yes refl with t ≟ t'
+  ...   | no apart = no (λ e → apart (cong target e))
+  ...   | yes refl with listEq changeEq cs cs'
+  ...     | no apart = no (λ e → apart (cong consumed e))
+  ...     | yes refl with listEq changeEq ps ps'
+  ...       | no apart = no (λ e → apart (cong produced e))
+  ...       | yes refl = yes refl
+
+  entryEq : (x y : P.Entry) → Dec (x ≡ y)
+  entryEq (i , r) (j , s) with i ≟ j
+  ... | no apart = no (λ e → apart (cong proj₁ e))
+  ... | yes refl with rowEq r s
+  ...   | no apart = no (λ e → apart (cong proj₂ e))
+  ...   | yes refl = yes refl
+
+  falseEq : (b : Bool) → Dec (b ≡ false)
+  falseEq false = yes refl
+  falseEq true = no (λ ())
+
   -- The complete original fibre is independent of the valuation.
   -- Validate it once per active control, not once per numerical state.
   fibreAt : (q : Nat) (xs ys : Vec Nat n) (es : List P.Entry) →
@@ -551,6 +597,14 @@ module NumericTable (n : Nat) where
     none : Away src []
     more : ∀ {dst k ds} → (src ≡ dst → ⊥) → Away src ds →
       Away src ((dst , k) ∷ ds)
+
+  away? : (src : F.Fin n) (ds : List Change) → Dec (Away src ds)
+  away? src [] = yes none
+  away? src ((dst , k) ∷ ds) with src FP.≟ dst
+  ... | yes eq = no (λ { (more apart rest) → apart eq })
+  ... | no apart with away? src ds
+  ...   | no absent = no (λ { (more disjoint rest) → absent rest })
+  ...   | yes rest = yes (more apart rest)
 
   producePut : (src : F.Fin n) (ds : List Change) → Away src ds →
     (x : Nat) (xs : Vec Nat n) →
@@ -1575,6 +1629,26 @@ module UniformNumericDrain (n k : Nat) (src : F.Fin n) where
         takenPrivate : isBoundary taken ≡ false
         leavingPrivate : isBoundary leaving ≡ false
     open Certificate public
+
+    -- A total decision procedure on arbitrary concrete table data.
+    -- A rejected field refutes the whole certificate, not just a sample.
+    decide : Dec Certificate
+    decide with N.listEq N.entryEq
+      (N.P.fibre (loop , anchor) (N.P.enumerate zero rules)) loopEntries
+    ... | no absent = no (λ cert → absent (loopFibre cert))
+    ... | yes l with N.listEq N.entryEq
+      (N.P.fibre (taken , anchor) (N.P.enumerate zero rules)) takenEntries
+    ...   | no absent = no (λ cert → absent (takenFibre cert))
+    ...   | yes t with N.listEq N.entryEq
+      (N.P.fibre (leaving , anchor) (N.P.enumerate zero rules)) leavingEntries
+    ...     | no absent = no (λ cert → absent (leavingFibre cert))
+    ...     | yes e with N.falseEq (isBoundary loop)
+    ...       | no absent = no (λ cert → absent (loopPrivate cert))
+    ...       | yes lp with N.falseEq (isBoundary taken)
+    ...         | no absent = no (λ cert → absent (takenPrivate cert))
+    ...         | yes tp with N.falseEq (isBoundary leaving)
+    ...           | no absent = no (λ cert → absent (leavingPrivate cert))
+    ...           | yes ep = yes (certificate l t e lp tp ep)
 
     module Checked (cert : Certificate) where
 
