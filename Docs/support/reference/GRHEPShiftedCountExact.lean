@@ -1,5 +1,6 @@
 import GRHEPShiftedWidthMassExact
 import GRHEPFiniteCutoffKernelExact
+import Mathlib.Analysis.Convex.Deriv
 
 /-! DASHI / Johl Brown. A positive shifted-resolvent count from the
 actual completed divisor, using finite arctangent integrals. This is
@@ -136,10 +137,47 @@ theorem stripKernel_width_split (w a y : ℝ) :
   unfold stripKernel widthKernel
   ring
 
+
+-- Midpoint concavity of atan on nonnegative reals, from its actual
+-- derivative. Invert the positive half-widths to obtain the exact
+-- convexity inequality in width, with no w+1/2 loss.
+theorem arctan_nonneg_concave : ConcaveOn ℝ (Ici 0) Real.arctan := by
+  apply AntitoneOn.concaveOn_of_deriv (convex_Ici 0)
+    Real.continuous_arctan.continuousOn
+  · exact Real.differentiable_arctan.differentiableOn
+  · rw [interior_Ici]
+    intro x hx y hy hxy
+    rw [(Real.hasDerivAt_arctan x).deriv,(Real.hasDerivAt_arctan y).deriv]
+    have hx0 : 0≤x := (show 0<x from hx).le
+    have hy0 : 0≤y := (show 0<y from hy).le
+    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hxy) (add_nonneg hx0 hy0)]
+
+theorem arctan_half_width_midpoint {d w a : ℝ}
+    (hd : 0<d) (ha : |a|<w) :
+    2*Real.arctan (d/w)≤
+      Real.arctan (d/(w-a))+Real.arctan (d/(w+a)) := by
+  have h := abs_lt.mp ha
+  have hw : 0<w := (abs_nonneg a).trans_lt ha
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have hc := arctan_nonneg_concave.2
+    (show (w-a)/d∈Ici 0 from div_nonneg hm.le hd.le)
+    (show (w+a)/d∈Ici 0 from div_nonneg hp.le hd.le)
+    (show (0:ℝ)≤1/2 by norm_num) (show (0:ℝ)≤1/2 by norm_num)
+    (show (1/2:ℝ)+1/2=1 by norm_num)
+  simp only [smul_eq_mul] at hc
+  rw [show (1/2:ℝ)*((w-a)/d)+(1/2)*((w+a)/d)=w/d by ring] at hc
+  have h₁ := Real.arctan_inv_of_pos (div_pos hm hd)
+  have h₂ := Real.arctan_inv_of_pos (div_pos hp hd)
+  have h₃ := Real.arctan_inv_of_pos (div_pos hw hd)
+  rw [inv_div] at h₁ h₂ h₃
+  linarith
+
 theorem strip_window_kernel_lower {T d w a y : ℝ}
     (hT : 0≤T) (hd : 0<d) (hw : 1/2<w) (ha : |a|≤1/2)
     (hy : |y|≤T) :
-    4*Real.arctan (d/(w+1/2)) ≤
+    4*Real.arctan (d/w) ≤
       ∫ t in Icc (-(T+d)) (T+d), stripKernel w a (y-t) := by
   have hh := abs_le.mp ha
   have hm : 0<w-a := by linarith
@@ -152,19 +190,19 @@ theorem strip_window_kernel_lower {T d w a y : ℝ}
     (shifted_continuous hp y).continuousOn.integrableOn_compact isCompact_Icc
   have h₁ := window_kernel_lower hT hd hm hy
   have h₂ := window_kernel_lower hT hd hp hy
-  have h₃ := Real.strictMono_arctan.monotone
-    (div_le_div_of_nonneg_left hd.le hm (show w-a≤w+1/2 by linarith))
-  have h₄ := Real.strictMono_arctan.monotone
-    (div_le_div_of_nonneg_left hd.le hp (show w+a≤w+1/2 by linarith))
-  simp only [stripKernel_width_split,div_eq_mul_inv]
-  rw [integral_mul_const,integral_add hi₁ hi₂]
-  linarith
+  have hj := arctan_half_width_midpoint hd (show |a|<w from ha.trans_lt hw)
+  calc
+    _ ≤ ((∫ t in J,widthKernel (w-a) (y-t))+
+          (∫ t in J,widthKernel (w+a) (y-t)))/2 := by linarith
+    _ = _ := by
+      simp only [stripKernel_width_split]
+      rw [integral_div,integral_add hi₁ hi₂]
 
 theorem actual_strip_closed_count_le
     {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
     {F : ℝ→ℝ} (hF : IntegrableOn F (Icc (-(T+d)) (T+d)))
     (hcap : ∀ t∈Icc (-(T+d)) (T+d), actualStripMass χ hq hp w t≤F t) :
-    (4*Real.arctan (d/(w+1/2)))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+    (4*Real.arctan (d/w))*closedCount (LZeros (LSeam_of hq hp)) T ≤
       ∫ t in Icc (-(T+d)) (T+d), F t := by
   classical
   let S := closedCarrier χ hq hp T
@@ -183,9 +221,9 @@ theorem actual_strip_closed_count_le
   have hsum : IntegrableOn (fun t => ∑ r∈S,actualStripTerm χ hq hp w t r) J :=
     integrable_finset_sum S hi
   rw [← closedCarrier_count χ hq hp T]
-  change (4*Real.arctan (d/(w+1/2)))*(∑ r∈S,(zeroMultL χ r:ℝ))≤_
+  change (4*Real.arctan (d/w))*(∑ r∈S,(zeroMultL χ r:ℝ))≤_
   calc
-    _ = ∑ r∈S,(zeroMultL χ r:ℝ)*(4*Real.arctan (d/(w+1/2))) := by
+    _ = ∑ r∈S,(zeroMultL χ r:ℝ)*(4*Real.arctan (d/w)) := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intros
@@ -350,7 +388,7 @@ theorem actual_count_shifted_upper
   linarith
 
 
--- Same integrated explicit cap with the enlarged half-width only.
+-- Same integrated explicit cap and original denominator, no GRH.
 -- This zero count is independent of GRH, not the EP prime estimate.
 theorem actual_strip_count_upper
     {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
@@ -358,7 +396,7 @@ theorem actual_strip_count_upper
     closedCount (LZeros (LSeam_of hq hp)) T ≤
       ((T+d)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
         Real.log (T+d)-1+2/(w-1/2)+2/(w+1/2))+
-        Real.pi*(w+1.5)/2)/(2*Real.arctan (d/(w+1/2))) := by
+        Real.pi*(w+1.5)/2)/(2*Real.arctan (d/w)) := by
   let H := T+d
   let C := w+1.5
   let K := Real.log (q:ℝ)-Real.log (2*Real.pi)+2/(w-1/2)+2/(w+1/2)
@@ -388,12 +426,12 @@ theorem actual_strip_count_upper
       intervalIntegral.integral_of_le (by linarith : -H≤H),
       ← integral_Icc_eq_integral_Ioc]
     ring
-  change (4*Real.arctan (d/(w+1/2)))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+  change (4*Real.arctan (d/w))*closedCount (LZeros (LSeam_of hq hp)) T ≤
     ∫ t in Icc (-H) H,F t at hcount
   rw [hsum] at hcount
-  have hatan : 0<Real.arctan (d/(w+1/2)) :=
+  have hatan : 0<Real.arctan (d/w) :=
     Real.arctan_pos.mpr (div_pos hd (by linarith))
-  apply (le_div_iff₀ (by positivity : 0<2*Real.arctan (d/(w+1/2)))).2
+  apply (le_div_iff₀ (by positivity : 0<2*Real.arctan (d/w))).2
   dsimp [H,C,K] at hcount hlog
   linarith
 
@@ -539,6 +577,8 @@ theorem actual_normalized_shifted_count_rpow
   exact actual_normalized_shifted_count χ hq hp hGRH hT hx hxe hTx
 
 #print axioms stripKernel_width_split
+#print axioms arctan_nonneg_concave
+#print axioms arctan_half_width_midpoint
 #print axioms strip_window_kernel_lower
 #print axioms actual_strip_closed_count_le
 #print axioms actual_strip_count_upper
