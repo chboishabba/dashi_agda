@@ -77,6 +77,42 @@ function repair(P,cap,seed=1590369,options={}){
   }
  }catch(e){if(e==="budget")return stop("UNKNOWN");throw e}
 }
+// Exact sparse residual reopen (Algorithm X). Only an independently
+// checked positive original witness is returned; bounded exhaustion is
+// not published as a portable negative receipt. Mutable degrees are
+// restored on every failed branch, original IDs are never renumbered.
+function sparseReopen(P,cap,seed=1590369){
+ let work=0,nodes=0,branches=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
+ const stop=(status,x={})=>({status,work,nodes,branches,...x});
+ try{
+  const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
+  for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
+  const W=1+Math.ceil((R+V)/32);
+  for(let v=0;v<V;v++){pay(W*(1+sup[v].length));ck(sup[v].reduce((a,r)=>a|(1n<<BigInt(r)),0n)===P.cols[v],"original mask")}
+  const active=new Uint8Array(V).fill(1),live=new Uint8Array(R).fill(1),deg=Int32Array.from(post,a=>a.length),chosen=[];
+  const rand=()=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>8};
+  const order=Array.from({length:V},rand),rowOrder=Array.from({length:R},rand);
+  let remain=R;
+  function visit(){
+   pay();nodes++;if(!remain)return true;
+   let r=-1,d=Infinity;
+   for(let j=0;j<R;j++){pay();if(live[j]&&(deg[j]<d||deg[j]===d&&rowOrder[j]<rowOrder[r])){r=j;d=deg[j];if(!d)return false}}
+   ck(r>=0,"live");const choices=[];for(const v of post[r]){pay();if(active[v])choices.push(v)}
+   ck(choices.length===d,"degree");choices.sort((a,b)=>{pay();return order[a]-order[b]});
+   for(const v of choices){
+    pay();branches++;let removed=[];
+    for(const j of sup[v]){pay();ck(live[j],"cover live");live[j]=0;remain--}
+    for(const j of sup[v])for(const u of post[j]){pay();if(active[u]){active[u]=0;removed.push(u);for(const k of sup[u]){pay();deg[k]--}}}
+    chosen.push(v);if(visit())return true;chosen.pop();
+    for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
+    for(const j of sup[v]){pay();live[j]=1;remain++}
+   }return false
+  }
+  if(!visit())return stop("UNKNOWN",{reason:"exhausted without published proof"});
+  let mask=0n,seen=0n;for(const v of chosen){pay(W);ck(!(seen&P.cols[v]),"original overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}ck(seen===(1n<<BigInt(R))-1n,"original cover");
+  return stop("WITNESS",{witness:String(mask)})
+ }catch(e){if(e==="budget")return stop("UNKNOWN");throw e}
+}
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
  // original cutModularCampaign dense generator. No planted mask retained.
@@ -102,9 +138,9 @@ function campaign(K,L,options={}){
  const out=[];for(const a of fixtureSources()){
   const {H,fixed,work}=normalize(a.n,a.F),P=L.pullExactOne(a.n,H,10000000);
   if(P.status!=="ADMITTED"){out.push({k:a.k,t:a.t,status:P.status,reason:P.reason});continue}
-  const r=repair(P,30000000,1590369,options);if(r.status==="WITNESS"){let x=0n;for(const [v,b] of fixed)if(b)x|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(r.witness)>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1);ck(K.valid(a.F,x),"full original CNF")}
+  const r=options.sparse?sparseReopen(P,80000000):repair(P,30000000,1590369,options);if(r.status==="WITNESS"){let x=0n;for(const [v,b] of fixed)if(b)x|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(r.witness)>>BigInt(i)&1n)x|=1n<<BigInt(P.ids[i]-1);ck(K.valid(a.F,x),"full original CNF")}
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,fixtureSources,normalize,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen')}),null,2));
+module.exports={repair,sparseReopen,fixtureSources,normalize,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
