@@ -3028,27 +3028,35 @@ sameOutputPinSuccessfulBound e j lower same =
 -- matrix; EVERY other matrix has an inhabited diagonal miss, even when
 -- its raw outputs are distinct. The identity alternative is necessary
 -- to expose the bypass (a cheap pin reader can always realize it).
+PinPairOriented : SearchCode → Nat → Nat → Set
+PinPairOriented e j lower =
+  (Leaves.verify (paddedPin lower false) (pinOutput e j lower false) ≡ true) ×
+  ((Leaves.verify (paddedPin lower true) (pinOutput e j lower true) ≡ true) ×
+   ((Leaves.verify (paddedPin lower false) (pinOutput e j lower true) ≡ false) ×
+    (Leaves.verify (paddedPin lower true) (pinOutput e j lower false) ≡ false)))
+
 pinPairBoundOrOriented : ∀ e j lower →
-  SuccessfulBound e j j lower ⊎
-  ((Leaves.verify (paddedPin lower false) (pinOutput e j lower false) ≡ true) ×
-   ((Leaves.verify (paddedPin lower true) (pinOutput e j lower true) ≡ true) ×
-    ((Leaves.verify (paddedPin lower false) (pinOutput e j lower true) ≡ false) ×
-     (Leaves.verify (paddedPin lower true) (pinOutput e j lower false) ≡ false))))
-pinPairBoundOrOriented e j lower
-  with Terminal.observed e j j (paddedPin lower false) in left
-     | Terminal.observed e j j (paddedPin lower true) in right
-... | false | _ =
-  inj₁ (miss-to-successful-bound e j j lower
-    (paddedPin lower false , paddedPinLarge lower false ,
-     paddedPinSat lower false , left))
-... | true | false =
-  inj₁ (miss-to-successful-bound e j j lower
-    (paddedPin lower true , paddedPinLarge lower true ,
-     paddedPinSat lower true , right))
-... | true | true =
-  inj₂ (left , right ,
-    rejectOppositeFromTrue lower (pinOutput e j lower true) right ,
-    rejectOppositeFromFalse lower (pinOutput e j lower false) left)
+  SuccessfulBound e j j lower ⊎ PinPairOriented e j lower
+pinPairBoundOrOriented e j lower =
+  classify (Terminal.observed e j j (paddedPin lower false))
+    (Terminal.observed e j j (paddedPin lower true)) refl refl
+  where
+    classify : (a b : Bool) →
+      Terminal.observed e j j (paddedPin lower false) ≡ a →
+      Terminal.observed e j j (paddedPin lower true) ≡ b →
+      SuccessfulBound e j j lower ⊎ PinPairOriented e j lower
+    classify false b left right =
+      inj₁ (miss-to-successful-bound e j j lower
+        (paddedPin lower false , paddedPinLarge lower false ,
+         paddedPinSat lower false , left))
+    classify true false left right =
+      inj₁ (miss-to-successful-bound e j j lower
+        (paddedPin lower true , paddedPinLarge lower true ,
+         paddedPinSat lower true , right))
+    classify true true left right =
+      inj₂ (left , right ,
+        rejectOppositeFromTrue lower (pinOutput e j lower true) right ,
+        rejectOppositeFromFalse lower (pinOutput e j lower false) left)
 
 -- The actual terminal condition is unchanged. This merely makes
 -- the already-proved diagonal equivalence available in finder form.
