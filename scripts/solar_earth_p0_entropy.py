@@ -291,6 +291,83 @@ def midpoint_polarized(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
         power_conjugate_trace=True,physical_admission=False)
 
 
+
+def midpoint_polarized_directional(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+                                   external_force,constitutive,
+                                   dM,dA,dx0,dW,dN,dE,dexternal_force,
+                                   dp0,da0,da1,deta=None,dbeta=None):
+    """Derivative of the shared nonlinear material root through the actual
+    implicit Maxwell/entropy midpoint, on the admitted positive branch."""
+    M,A,dM,dA=map(csr_matrix,(M,A,dM,dA))
+    W,dW=map(csr_matrix,(W,dW))
+    x0,dx0=map(lambda x:np.asarray(x,float),(x0,dx0))
+    N,E,dN,dE=map(lambda x:np.asarray(x,float),(N,E,dN,dE))
+    p0,a0,a1,eta,beta=map(lambda k:np.asarray(constitutive[k],float),
+                             ("state","a0","a1","eta","beta"))
+    dp0,da0,da1=map(lambda x:np.asarray(x,float),(dp0,da0,da1))
+    deta=np.zeros_like(p0) if deta is None else np.asarray(deta,float)
+    dbeta=np.zeros_like(p0) if dbeta is None else np.asarray(dbeta,float)
+    m=len(p0);T=csr_matrix(constitutive["trace"])
+    if T.shape!=(n,m) or any(z.shape!=(m,) for z in
+           (a0,a1,eta,beta,dp0,da0,da1,deta,dbeta)):
+        raise ValueError("same constitutive tangent frame")
+    y,Eadv,_,polar=midpoint_polarized(
+        M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+        external_force,constitutive)
+    p1=polar["state"];dp=p1-p0
+    eff=np.asarray(external_force,float)-np.r_[
+        np.asarray(T@dp)/dt,np.zeros(len(x0)-n)]
+    base=midpoint_directional(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+        eff,dM,dA,dx0,dW,dN,dE,dexternal_force)
+    if np.linalg.norm(base["primal"]-y)>1e-9*max(np.linalg.norm(y),1e-20):
+        raise ValueError("polarized tangent primal mismatch")
+    cols=[];ecols=[]
+    for j in range(m):
+        one=np.zeros(m);one[j]=1.
+        response=midpoint_directional(
+            M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+            eff,csr_matrix(M.shape),csr_matrix(A.shape),
+            np.zeros_like(x0),csr_matrix(W.shape),
+            np.zeros_like(N),np.zeros_like(E),
+            np.r_[-np.asarray(T@one)/dt,np.zeros(len(x0)-n)])
+        cols.append(response["derivative"])
+        ecols.append(response["entropy_endpoint_tangent"].ravel())
+    B=np.column_stack(cols);BE=np.column_stack(ecols)
+    g0=(a0+a1)/4+beta*(3*p0*p0+2*p0*p1+p1*p1)/4
+    g1=(a0+a1)/4+beta*(p0*p0+2*p0*p1+3*p1*p1)/4
+    coupling=np.asarray(T.T@B[:n,:])
+    jac=np.diag(eta/dt+g1)-coupling/2
+    rhs=(eta/dt-g0)*dp0-coupling@dp0/2
+    rhs-=(da0+da1)*(p0+p1)/4+deta*dp/dt
+    rhs-=dbeta*(p0+p1)*(p0*p0+p1*p1)/4
+    rhs+=np.asarray(T.T@(dx0[:n]+base["derivative"][:n]))/2
+    dp1=np.linalg.solve(jac,rhs)
+    dy=base["derivative"]+B@(dp1-dp0)
+    dEadv=base["entropy_endpoint_tangent"]+(
+        BE@(dp1-dp0)).reshape(E.shape)
+    mid=(x0[:n]+y[:n])/2
+    dmid=(dx0[:n]+dy[:n])/2
+    effort=np.asarray(T.T@mid)
+    deffort=np.asarray(T.T@dmid)
+    dmod=float(np.sum((da1-da0)*(p0*p0+p1*p1)/4+
+                       (a1-a0)*(p0*dp0+p1*dp1)/2))
+    drelax=float(np.sum(deta*dp*dp/dt+2*eta*dp*(dp1-dp0)/dt))
+    dstore=float(np.sum(.5*da1*p1*p1+a1*p1*dp1+beta*p1**3*dp1+
+        dbeta*p1**4/4-.5*da0*p0*p0-a0*p0*dp0-beta*p0**3*dp0-dbeta*p0**4/4))
+    dexchange=float(np.dot(deffort,dp)+np.dot(effort,dp1-dp0))
+    error=float(dstore-dexchange+drelax-dmod)
+    residual=float(np.linalg.norm(jac@dp1-rhs))
+    if not all(np.isfinite(z).all() for z in (dy,dp1)) or residual>1e-9*max(np.linalg.norm(rhs),1e-24):
+        raise ValueError("polarization tangent failed")
+    return dict(primal=y,entropy=Eadv,polarization=polar,
+        derivative=dy,entropy_endpoint_tangent=dEadv,dpolarization=dp1,
+        dmodulation_work_J=dmod,drelaxation_J=drelax,
+        dstorage_J=dstore,dfield_to_polarization_J=dexchange,
+        differentiated_energy_identity_error_J=error,
+        root_tangent_residual=residual,physical_admission=False,
+        root_branch_certified=False)
+
+
 def deposit_heat(N,E,V,c,theta,ref,heat):
     """Distribute cell heat by positive species heat-capacity weights."""
     if not np.isfinite(heat).all() or np.any(heat<0): raise ValueError('nonnegative irreversible heat')
