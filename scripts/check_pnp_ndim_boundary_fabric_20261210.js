@@ -163,5 +163,126 @@ function campaign(){
  }
  return {checks,positive,empty,refused,marginals,rows,weighted}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign};
+
+// §151: whole original carrier, discovered ownership, no planted J.
+// Retire at last future incidence. A positive result includes original
+// column IDs and exact multiplicity (or Boolean existence in first mode).
+function liveFold(rows,cols,cap=1000000,options={}){
+ const W=1+Math.ceil((rows+cols.length)/32),limit=options.maxStates??4096;
+ let work=0,peak=1,states=0,edges=0,merges=0,retired=0,groups=[],discovery=0;
+ const pay=(n=1)=>{if(work+n>cap)throw "budget";work+=n};
+ const result=(status,extra={})=>({status,work,peak,states,edges,merges,retired,groups:groups.length,discovery,...extra});
+ try{
+  ck(Number.isSafeInteger(rows)&&rows>=0&&Number.isSafeInteger(limit)&&limit>=1,"live admission");
+  pay(W*(rows+cols.length+1));
+  const all=(1n<<BigInt(rows))-1n,post=Array.from({length:rows},()=>[]),ids=new Map(),rsets=[];
+  for(let j=0;j<rows;j++)ids.set(bit(j),j);
+  let union=0n;
+  for(let v=0;v<cols.length;v++){
+   const u=cols[v];pay(W);ck(u>0n&&!(u&~all),"source support");
+   let rr=[];for(let t=u;t;){pay(W);let b=t&-t;t^=b;let j=ids.get(b);post[j].push(v);rr.push(j)}
+   rsets.push(rr);union|=u;
+  }
+  if(union!==all)return result("EMPTY",{count:"0"});
+  const owned=new Uint8Array(cols.length),degree=post.map(x=>x.length);
+  let future=all,touched=0n,left=cols.length;
+  const candidates=j=>{let vs=[];for(const v of post[j]){pay();if(!owned[v])vs.push(v)}return vs};
+  function assess(j,vs){
+   let changes=new Map(),add=0n;
+   for(const v of vs){pay(W);add|=cols[v];for(const r of rsets[v]){pay();changes.set(r,(changes.get(r)??0)+1)}}
+   let f=future;for(const [r,d] of changes){pay(W);if(degree[r]===d)f&=~bit(r)}
+   let cross=(touched|add)&f,z=0;for(let p=cross;p;){pay(W);p&=p-1n;z++}
+   return {j,vs,changes,add,f,z}
+  }
+  let cursor=0;
+  while(left){
+   let best=null;
+   if(options.order==="greedy"){
+    for(let j=0;j<rows;j++){pay();if(!degree[j])continue;const t=assess(j,candidates(j));
+     if(!best||t.z<best.z||t.z===best.z&&t.vs.length>best.vs.length)best=t}
+   }else{
+    while(cursor<rows&&!degree[cursor]){pay();cursor++}
+    ck(cursor<rows,"ownership");best=assess(cursor,candidates(cursor));cursor++;
+   }
+   ck(best?.vs.length,"owner group");const before=future;
+   for(const v of best.vs){pay();ck(!owned[v],"duplicate ownership");owned[v]=1;left--}
+   for(const [j,d] of best.changes){pay();degree[j]-=d}
+   future=best.f;touched|=best.add;
+   groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
+  }
+  discovery=work;let D=new Map([[0n,{count:1n,w:0n}]]);
+  for(const g of groups){
+   const next=new Map(),p=bit(g.j);
+   for(const [mask,z] of D){pay(W);states++;
+    for(const v of (mask&p?[-1]:g.vs)){
+     pay(W);let u=v<0?0n:cols[v];if(mask&u)continue;
+     let covered=mask|u;if(g.ret&~covered)continue;
+     edges++;let key=covered&g.keep,old=next.get(key);
+     if(old){pay(W+Math.ceil((old.count.toString(2).length+z.count.toString(2).length)/32));if(!options.first)old.count+=z.count;merges++}
+     else {if(next.size>=limit)throw "states";pay(W);next.set(key,{count:z.count,w:z.w|(v<0?0n:bit(v))})}
+    }
+   }
+   for(let t=g.ret;t;){pay(W);t&=t-1n;retired++}
+   D=next;peak=Math.max(peak,D.size);if(!D.size)return result("EMPTY",{count:"0"})
+  }
+  const z=D.get(0n);ck(D.size===1&&z&&retired===rows,"terminal frontier");
+  let seen=0n;for(let v=0;v<cols.length;v++){pay(W);if(z.w&bit(v)){ck(!(seen&cols[v]),"original overlap");seen|=cols[v]}}
+  ck(seen===all,"original coverage");
+  return result("WITNESS",{count:String(z.count),witness:String(z.w)})
+ }catch(e){if(e==="budget"||e==="states")return result("UNKNOWN",{reason:e});throw e}
+}
+// A ladder of d interacting channels. Each stage has d gate rows.
+// A gate passes its trit x and its outgoing charge to the next channel;
+// the next channel's update depends on both and on its own old charge.
+// All interfaces are THREE original integer incidence rows.
+function coupled(n,d,target,weight=1){
+ const gate=n*d,cols=[],J=Array.from({length:gate},(_,i)=>i);let rows=gate;
+ const links=new Map();
+ function link(i,j,type){const key=i+":"+j+":"+type;if(!links.has(key)){links.set(key,rows);rows+=3}return links.get(key)}
+ // Stable original ordering: allocate all interface IDs before columns.
+ for(let i=0;i<n;i++)for(let j=0;j<d;j++){
+  if(i<n-1)link(i,j,"time");
+  if(j<d-1){link(i,j,"x");link(i,j,"charge")}
+ }
+ function send(mask,i,j,t,v){return mask|bit(link(i,j,t)+v)}
+ function recv(mask,i,j,t,v){for(let c=0;c<3;c++)if(c!==v)mask|=bit(link(i,j,t)+c);return mask}
+ for(let i=0;i<n;i++)for(let j=0;j<d;j++)for(let u=0;u<3;u++)for(let x=0;x<3;x++)for(let y=0;y<(j?3:1);y++){
+  let v=j?(u+x*y+Number(u===x))%3:(u+x)%3;
+  if(i===0&&u!==0||i===n-1&&target[j]!==v)continue;
+  let mask=bit(i*d+j);
+  if(i>0)mask=recv(mask,i-1,j,"time",u);
+  if(i<n-1)mask=send(mask,i,j,"time",v);
+  if(j>0){mask=recv(mask,i,j-1,"x",x);mask=recv(mask,i,j-1,"charge",y)}
+  if(j<d-1){mask=send(mask,i,j,"x",x);mask=send(mask,i,j,"charge",v)}
+  for(let k=0;k<(j===0&&x===0?weight:1);k++)cols.push(mask)
+ }
+ return {rows,cols,J}
+}
+function coupledOracle(n,d,weight=1){
+ let D=new Map([[Array(d).fill(0).join(""),1n]]);
+ for(let i=0;i<n;i++){let E=new Map();for(const [key,count] of D)for(let x=0;x<3;x++){
+  const u=key.split("").map(Number),v=[];for(let j=0;j<d;j++)v[j]=j?(u[j]+x*v[j-1]+Number(u[j]===x))%3:(u[j]+x)%3;
+  let k=v.join("");E.set(k,(E.get(k)??0n)+count*BigInt(x===0?weight:1))
+ }D=E}return D
+}
+function liveCampaign(){
+ let seed=151,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},checks=0,refused=0;
+ for(let t=0;t<500;t++){
+  const rows=1+rnd(8),cols=Array.from({length:1+rnd(11)},()=>BigInt(1+rnd((1<<rows)-1))),e=brute(rows,cols);
+  for(const order of ["natural","greedy"]){let z=liveFold(rows,cols,1000000,{order});ck(z.status!=="UNKNOWN"&&BigInt(z.count)===e,"live count");checks++;
+   z=liveFold(rows,cols,rnd(30),{order});if(z.status==="UNKNOWN")refused++;else ck(BigInt(z.count)===e,"live budget")
+  }
+ }
+ let tests=[],coupledChecks=0;
+ for(let d of [1,2,3])for(let n of [3,6,9,27])for(let weight of [1,2]){
+  const D=coupledOracle(n,d,weight);let target=[...D.keys()].sort()[0].split("").map(Number);
+  const a=coupled(n,d,target,weight),z=liveFold(a.rows,a.cols,30000000,{order:"natural",maxStates:8192});
+  ck(z.status==="WITNESS"&&BigInt(z.count)===D.get(target.join("")),"coupled exact count");coupledChecks++;
+  let neg=null;for(let i=0;i<3**d;i++){let k=i.toString(3).padStart(d,"0");if(!D.has(k)){neg=k;break}}
+  if(neg){const a=coupled(n,d,neg.split("").map(Number),weight),z=liveFold(a.rows,a.cols,30000000);ck(z.status==="EMPTY","coupled empty");coupledChecks++}
+  tests.push({n,d,weight,target,rows:a.rows,columns:a.cols.length,...z})
+ }
+ return {checks,refused,coupledChecks,tests}
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign};
 if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign()},null,2));
