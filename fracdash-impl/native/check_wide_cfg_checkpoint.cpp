@@ -66,6 +66,93 @@ void checkOriginalMacro(const H::L::Layout& l,H::G::State& g,T::State& source,
     }
     source=std::move(expected);g=std::move(direct);
 }
+// Exact table parity with the Agda WideAliasedCheckedAdd fixture.
+// Compare every row including the unused return network and halt trap.
+void checkWideAliasedTable(){
+    using enum T::Op;
+    const T::Program p={row(checkedAdd,0,0,0,0,{1,{}}),row(halt)};
+    const auto l=H::L::compile(p,1,0,H::L::Packing::dense,false);
+    const auto& t=l.base.rules;
+    const std::vector<H::G::Rule> expected{
+        {2,4,{}},
+        {4,3,{}},
+        {3,5,{}},
+        {5,1,{}},
+        {6,8,{{6,256,true},{7,1,false}}},
+        {8,6,{}},
+        {6,9,{}},
+        {9,7,{}},
+        {7,11,{{6,1,true},{0,1,false}}},
+        {11,7,{}},
+        {7,12,{}},
+        {12,10,{}},
+        {10,14,{{7,1,true},{6,1,false}}},
+        {14,10,{}},
+        {10,15,{}},
+        {15,13,{}},
+        {13,17,{}},
+        {17,16,{}},
+        {0,19,{}},
+        {19,18,{}},
+        {18,21,{{0,1,true},{7,1,false},{8,1,false}}},
+        {21,18,{}},
+        {18,22,{}},
+        {22,20,{}},
+        {20,24,{{7,1,true},{0,1,false}}},
+        {24,20,{}},
+        {20,25,{}},
+        {25,23,{}},
+        {23,27,{{0,1,true},{7,1,false},{8,1,false}}},
+        {27,23,{}},
+        {23,28,{}},
+        {28,26,{}},
+        {26,30,{{7,1,true},{0,1,false}}},
+        {30,26,{}},
+        {26,31,{}},
+        {31,29,{}},
+        {29,35,{{8,256,true}}},
+        {35,32,{}},
+        {29,36,{}},
+        {36,33,{}},
+        {32,38,{{8,1,true}}},
+        {38,32,{}},
+        {32,39,{}},
+        {39,37,{}},
+        {37,40,{}},
+        {40,34,{}},
+        {33,42,{{0,1,true}}},
+        {42,33,{}},
+        {33,43,{}},
+        {43,41,{}},
+        {41,45,{{8,1,true},{0,1,false}}},
+        {45,41,{}},
+        {41,46,{}},
+        {46,44,{}},
+        {44,47,{}},
+        {47,2,{}},
+        {1,49,{{6,3,true}}},
+        {49,48,{{6,3,false}}},
+    };
+    assert(t.controls==50&&t.scratch+1==10&&t.rules.size()==expected.size());
+    for(std::size_t i=0;i<expected.size();++i){
+        const auto& a=t.rules[i];const auto& b=expected[i];
+        assert(a.source==b.source&&a.target==b.target&&a.delta.size()==b.delta.size());
+        for(std::size_t j=0;j<a.delta.size();++j)
+            assert(a.delta[j].lane==b.delta[j].lane&&a.delta[j].count==b.delta[j].count&&a.delta[j].consume==b.delta[j].consume);
+    }
+    assert(l.trapPc[0]==34&&l.trapPc[1]==48);
+    std::size_t transitions=0;
+    for(unsigned n=0;n<256;++n){
+        T::State s;s.regs={T::Word(n)};
+        auto g=H::L::seed(l,s);H::L::EpochHistory e;
+        const auto before=transitions;
+        checkOriginalMacro(l,g,s,e,transitions);
+        const auto expectedClock=n<128?14*n+22:12*n-496;
+        assert(transitions-before==expectedClock);
+        if(n<128){assert(s.status==T::Status::live);checkOriginalMacro(l,g,s,e,transitions);assert(s.status==T::Status::halted);}
+        else assert(s.status==T::Status::trapped&&s.fault==T::Fault::overflow);
+    }
+}
 std::size_t checkOriginalMacros(){
     using enum T::Op;
     std::size_t transitions=0;
@@ -127,6 +214,7 @@ int main(int argc,char** argv){try{
     }
     if(argc>1)return H::cli::run(argc,argv);
     const Nat cap=Nat(1)<<4096;
+    checkWideAliasedTable();
     const auto originalTransitions=checkOriginalMacros();
     std::size_t histories=0,sourcePoints=0,microPoints=0,refused=0,bytesDense=0,bytesPadded=0,disk=0;
     for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
