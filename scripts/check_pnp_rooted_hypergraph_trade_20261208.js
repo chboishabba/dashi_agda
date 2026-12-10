@@ -886,9 +886,10 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
  if(opts.coverLongSupportRow&&(!packedAdj||!rowList))throw Error("long support row admission");
  if(opts.coverF3ConditionedReuse&&(!conditionedCap||!opts.coverLongSupportRow))throw Error("shared deletion admission");
  if(opts.coverF3ComponentTargets&&!opts.coverF3ConditionedReuse)throw Error("component targets admission");
+ if(opts.coverF3ParallelPositive&&!opts.coverF3ComponentTargets)throw Error("parallel positive admission");
  if(conditionedCap){
   if(!opts.coverF3Global||!ci||!packedAdj||!cellCompose||!opts.coverReplay||!Number.isSafeInteger(conditionedCap)||conditionedCap<1||!Number.isSafeInteger(conditionedSlice)||conditionedSlice<1||conditionedSlice>10000000||!Number.isSafeInteger(conditionedPeriod)||conditionedPeriod<1||!Number.isSafeInteger(conditionedAttempts)||conditionedAttempts<1)throw Error("conditioned global admission");
-  stats.coverF3Conditioned={attempts:0,positive:0,negative:0,empty:0,refused:0,work:0,maxDepth:0,components:0,discovered:0,tamper:0,sharedWork:0,sharedUses:0,sharedPrepared:false,sharedRefused:false,componentProbes:0,componentCompleted:0,componentRefused:0,componentHits:0,componentAcquisitions:0,componentEntries:0,componentDirect:0};
+  stats.coverF3Conditioned={attempts:0,positive:0,negative:0,empty:0,refused:0,work:0,maxDepth:0,components:0,discovered:0,tamper:0,sharedWork:0,sharedUses:0,sharedPrepared:false,sharedRefused:false,componentProbes:0,componentCompleted:0,componentRefused:0,componentHits:0,componentAcquisitions:0,componentEntries:0,componentDirect:0,parallelHits:0,parallelEntries:0};
  }
  function conditionedGlobal(r,a,chosen,depth){
   if(!conditionedLeft||!a||depth===0||depth%conditionedPeriod)return null;
@@ -1057,12 +1058,25 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
     choices.push({l,cost})}
    choices.sort((u,v)=>{B.pay();return (opts.coverValue==="most"?v.cost-u.cost:u.cost-v.cost)||(u.l<v.l?-1:1)})
   }
+  const parallel=opts.coverF3ParallelPositive&&depth===0?new Map():null;
   for(let c=best,i=0;c;){B.pay(w);let l=choices?choices[i++].l:c&-c;c^=l;let v=vId.get(l);stats.coverBranches++;
+   // Identical original support implies identical conflict posting and
+   // complete continuation masks. Only positive results may be reused;
+   // original negative branches still need original blocker authority.
+   if(parallel){
+    B.pay(w);const z=parallel.get(vr[v]);
+    if(z){
+     if(z.x&l)throw Error("parallel witness overlap");
+     B.pay(w+1+Math.ceil((count.toString(2).length+z.count.toString(2).length)/32));
+     if(!count)x=z.x|l;count+=z.count;stats.coverF3Conditioned.parallelHits++;
+     if(opts.coverFirst)return {count,x};continue
+    }
+   }
    let owned=Boolean(opts.coverOwnedForces&&degree===1);
    let [rr,aa,d,b,T]=packedDegree?updatePacked(r,a,v,deg,bag,owned):opts.coverTrail?updateTrail(r,a,v,deg,bag):update(r,a,v,deg,bag,owned);
    const z=boundary?conditionedBoundary(boundary,rr,aa,chosen|l,depth+1,d,b,probe.token,l):coreVisit(rr,aa,chosen|l,depth+1,d,b,probe.token,l);
    if(T){if(T.packed)undoPacked(deg,bag,T.mark);else undoTrail(deg,bag,T)}
-   if(z.count){if(!count)x=z.x|l;count+=z.count;if(opts.coverFirst)return {count,x};continue}
+   if(z.count){if(parallel){B.pay(w);parallel.set(vr[v],z);stats.coverF3Conditioned.parallelEntries=parallel.size}if(!count)x=z.x|l;count+=z.count;if(opts.coverFirst)return {count,x};continue}
    if((z.core&~(chosen|l))!==0n)throw Error("child core outside branch");
    if(!(z.core&l)){if(count)throw Error("inconsistent core");stats.coverCoreBackjumps++;return z}
    core|=z.core&~l;children.push({v,child:z});
@@ -2536,8 +2550,10 @@ function cutModularCampaign(K,dense=true,search=false,cap=80000000){
    const a=liftRows(n,R),count=(1n<<BigInt(k))+BigInt(s);
    const base=run(a,{...cfg,...adaptive,coverLongSupportRow:true,coverF3ConditionedReuse:true},true);
    const opt=run(a,{...cfg,...adaptive,coverLongSupportRow:true,coverF3ConditionedReuse:true,coverF3ComponentTargets:true},true);
-   for(const z of [base,opt])if(z.status==="WITNESS")ck(BigInt(z.count)===count,"many selector multiplicity");
-   controls.push({name:"component-many-"+k+"-"+s,count:String(count),base,opt})
+   const parallel=run(a,{...cfg,...adaptive,coverLongSupportRow:true,coverF3ConditionedReuse:true,coverF3ComponentTargets:true,coverF3ParallelPositive:true},true);
+   for(const z of [base,opt,parallel])if(z.status==="WITNESS")ck(BigInt(z.count)===count,"many selector multiplicity");
+   ck(parallel.status==="WITNESS","parallel count completion");
+   controls.push({name:"component-many-"+k+"-"+s,count:String(count),base,opt,parallel})
   }
   check(liftRows(6,R0),0n,"conditioned-budget-refusal",{coverF3Algebraic:0},{coverF3Conditioned:1,coverF3ConditionedSlice:1});
   check(liftRows(4,[[1,2],[2,3],[3,4],[4,1]]),2n,"conditioned-budget-active",{coverF3Algebraic:0},{coverF3Conditioned:1,coverF3ConditionedSlice:1});
