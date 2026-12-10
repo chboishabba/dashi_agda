@@ -1098,3 +1098,70 @@ or continuum evidence. No new Agda theorem claimed. D0-D2 local
 native and kernel acceptance remain open, followed by physical
 inverse blocker/field-to-tile incidence, patch presentation and
 matched-quality resident Vulkan. No CI or GPU execution.
+
+
+## Controlling bidirectional optics and delta-rendering phase (2026-12-10)
+
+Crosswalk to native RTX roadmap 89ba0e95. User-origin camera/world
+bidirectional acquisition and bokeh demonstration, with original
+delta-rendering intent retained. No new theorem or kernel acceptance
+in this documentation update. Existing restricted D0 native build and
+D1 actual pinhole CPU frame stay immediate; D2a shared primary
+screen/world frontier and chart registration, D2b recursive
+observer-conditioned transport, D2c finite-aperture geometric bokeh,
+D3 resident optical delta patches, D4 actual Vulkan qualification,
+D5 expanded material/wave optics including pupil/straightedge
+diffraction. D2/D3 can overlap after D1.
+
+Reuse ObserverConditionedMultiscaleTransport, RecursiveRadixHypervoxel,
+CoarseFineRelativeFibreExact, CoarseDynamicsCommutatorExact,
+ConsumerRelativeReductionKernelExact, LocalFibreHyperfabricExact,
+IndexedCubeHyperfibreExact and LightTransportFibreClosure. Distinguish
+pullback of endpoint demand, forward physical contribution, overlap
+gluing, and residual reopening. A camera frustum culls primary
+candidates only, not offscreen illumination. Endpoint aperture/pixel/
+time/spectral measure, path order, chart and coherence must survive
+coarse/fine transport. A tile mean does not certify every pixel.
+
+Fixed positive physical X=E+TX, linear pre-CIE observation P, Z=P+ZT,
+r=E+T Xhat-Xhat imply endpoint error Zr; weighted contraction with
+Aw<=qw, q<1 for sound nonnegative upper matrix gives normalized
+Neumann tail <= (Pw)*q^(m+1)/(1-q)*max_i |r_i|/w_i for positive P.
+Native first-hit clipped joint row cap is not itself that entrywise
+matrix certificate. Prove/admit operator and measure correspondence
+before using this to replace heuristic influence. Preserve signed
+residuals and complex amplitude-before-power semantics. Coarse/fine
+defect Q_r T_f - T_c Q_s remains a witnessed error, not universal
+commutation. For common physical chart, revision identities
+(I-T_new) delta X = delta E + delta T X_old and
+delta Y = P_new delta X + delta P X_old separate camera/observer edits
+from scene dynamics. Bind owner, parent, sequence, chart and revision;
+old/new support and disocclusion remain explicit. Same-scene
+admission persists; different revisions need transported witnesses.
+
+Optical donor audit on master:
+GeometricalOpticsRefractionLensPrismExact (blob
+d6478e8a577070f77d9f535440ff9b146880154a) supplies algebra-parametric
+thin-lens/Snell/dispersion receipts, not a solver.
+CatastropheDiffractionNormalFormExact (be6b02656672759f1c5e093c940548a370f65236)
+classifies supplied fold/Airy and cusp/Pearcey under explicit regime
+receipt; no integral evaluator. MultiscaleApertureSynthesisKernelBridge
+(428caaf2739a0394983bb33447f20a452db8bab3) separates phase alignment,
+calibrated support, wavelength, noise and identifiability. Existing
+FresnelAngularSpectrumPropagationExact, OpticalPhenomenaKernelBridge,
+AsphericSagSurfaceNormalExact and wave/coherent owners remain the
+appropriate physical seams. Do not infer general solver from receipts.
+Thin-lens geometric circle of confusion c=a*f*|z-z_f|/[z*(z_f-f)]
+for z,z_f>f is a footprint proposal; complete pixel x pupil visibility,
+throughput and spectral enclosure required. Finite-aperture wave
+diffraction remains even at exact focus; wave pupil amplitude and
+mode power use correct normalization. Interface refraction, finite
+source penumbra, straightedge diffraction and caustic normal forms
+are distinct. Geometric shadow is not necessarily zero wavefield.
+NIST DLMF 7.SB1 straightedge comparator; ITU-R P.526-16 passive
+radio diffraction context only. Specific earlier radar edge-refractance
+owner not recovered; donor lookup remains open, not claimed merged.
+Formal acceptance requires analytic regime bounds, physical aperture
+partition, complete observer residual and native correspondence,
+not just new names. Native roadmap owns detailed visual and
+matched-fidelity complexity gates. No SLR, CI or new execution.
