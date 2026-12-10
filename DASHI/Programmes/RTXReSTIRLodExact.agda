@@ -110,3 +110,18 @@ areaAssoc old j f = solve-∀
 areaTransport : ∀ (old new j f : ℚ) →
   old * j ≡ new → old * (j * f) ≡ new * f
 areaTransport old new j f eq = trans (areaAssoc old j f) (cong (λ z → z * f) eq)
+
+
+-- Kern, Brüll, Kastning, Grosch, Guided ReSTIR FG+ (EGSR 2026,
+-- 10.2312/SR20261001); Hong, Duan, Wang, Yuksel, Zeltner, Lin
+-- Sample Space Partitioning and Spatiotemporal Resampling for
+-- Specular Manifold Sampling (SIGGRAPH Asia 2025). Retain proposals
+-- separately from current physical contribution factors.
+-- Neither source is claimed to prove this DASHI finite adapter.
+guidedExpectation :
+  ∀ (w w′ : ℚ) (old : List (ConditionalCandidate w))
+    (new : List (ConditionalCandidate w′)) →
+    complete old ≡ complete new → expected old ≡ expected new
+guidedExpectation w w′ old new sameComplete =
+  trans (conditionalExpectation old)
+    (trans sameComplete (sym (conditionalExpectation new)))
