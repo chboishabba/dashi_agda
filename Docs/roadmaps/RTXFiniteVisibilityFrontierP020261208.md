@@ -532,3 +532,8 @@ Retain the original paper owners and their full learning obligations;
 do not promote finite inference proofs to full neural training.
 
 Owners: [regional transfer](../../DASHI/Programmes/RTXRegionalTransferExact.agda), [coherent transport](../../DASHI/Programmes/RTXCoherentTransportExact.agda), [source atlas](../../DASHI/Physics/Optics/DashiRTXTransportRepresentationSourcesExact.agda), [native RTX #6](https://github.com/chboishabba/dashiRTX/pull/6).
+
+
+## Atmospheric physical-operator cross-pollination
+
+See [Atmospheric P0: directly acquired coarse Maxwell operators](AtmosphericCoarseOperatorsP020261210.md) for the direct separable transfer and compatible spatial Galerkin cut, including the distinction between observer accuracy and full-state dynamical error. This is an atmospheric consumer, not a change of renderer ownership.
