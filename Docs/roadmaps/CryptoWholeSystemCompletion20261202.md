@@ -725,3 +725,14 @@ Lean bodies and executed SymPy controls. This removes a zero-count
 dependency, not critical-line spectral weighting or EP analytic
 kernel acceptance. Public arithmetic receipt scope unchanged;
 no private-key, security or recovery performance claim.
+
+
+### 10 December — RH signed curvature source cut
+
+See [controlling RH/GRH ledger](GRHWholeSystemTerminalGeometry20261208.md)
+for the actual near/middle/far completed-divisor residual, explicit
+remote deficit cap, and original zeta finite aperture inverse/Laplace
+weld. Source candidates and exact independent arithmetic controls
+advance the analytic programme; strict source cancellation remains
+open. No change in conditional prime-error acceptance, public
+arithmetic provenance, or crypto security claim. DASHI only.
