@@ -631,5 +631,23 @@ function checkWideAliasedExact(){
  }
  return {cases,events,halts,overflow,refusals,rows:f.rows.length,controls:f.controls,scope:"exact source-inspected restricted numeric emitter layout; not extracted C++ or Agda"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact()}));
+function checkGenerationCanonical(){
+ const need=(x,m)=>{if(!x)throw Error(m)};
+ const inc=bits=>{if(bits.length===1)return [0,1];if(bits[0]===0)return [1,...bits.slice(1)];return [0,...inc(bits.slice(1))]};
+ const value=bits=>bits.reduceRight((x,b)=>2n*x+BigInt(b),0n);
+ let positive=[1],cases=0,pushDigits=0,popDigits=0,delimiters=0,large=0;
+ const check=(g,bits,rank)=>{
+  need(value(bits)===g&&(g===0n?bits.length===0:bits.at(-1)===1),"canonical representation");
+  let r=3n*rank,k=g;
+  for(const b of bits){need(k>0n&&k%2n===BigInt(b),"binary low-bit");k/=2n;r=3n*r+BigInt(b+1);pushDigits++}
+  need(k===0n,"push exit");
+  let a=0n;
+  for(let j=bits.length;j-->0;){const t=r%3n;r/=3n;need(t===BigInt(bits[j]+1),"nonzero trit");a=2n*a+t-1n;popDigits++}
+  need(r%3n===0n&&r/3n===rank&&a===g,"delimiter and rank inverse");delimiters++;cases++;
+ };
+ for(let n=0;n<=4096;n++){const bits=n===0?[]:positive;for(const rank of [1n,7n,(1n<<128n)+17n])check(BigInt(n),bits,rank);if(n>0)positive=inc(positive)}
+ for(const g of [(1n<<64n)-1n,1n<<64n,(1n<<256n)+17n,(1n<<2048n)-1n]){const bits=g.toString(2).split("").reverse().map(Number);check(g,bits,(1n<<256n)+1n);large++}
+ return {cases,pushDigits,popDigits,delimiters,large,scope:"independent canonical normalization and radix arithmetic, not ambient native execution or kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical()}));
