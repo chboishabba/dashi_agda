@@ -284,5 +284,27 @@ function liveCampaign(){
  }
  return {checks,refused,coupledChecks,tests}
 }
-module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign};
-if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign()},null,2));
+// Exact reachable-state partition by ALL future finite terminal tests.
+// Refinement never merges old classes, and stabilizes at the deterministic
+// continuation equivalence for this fixed stream model. No claim about
+// arbitrary SAT machines, which need not use this state representation.
+function continuationPartition(d){
+ const start="0".repeat(d),states=[start],index=new Map([[start,0]]),edges=[];
+ for(const key of states){let row=[];const u=key.split("").map(Number);
+  for(let x=0;x<3;x++){let v=[];for(let j=0;j<d;j++)v.push(j?(u[j]+x*v[j-1]+Number(u[j]===x))%3:(u[j]+x)%3);
+   let k=v.join("");if(!index.has(k)){index.set(k,states.length);states.push(k)}row.push(index.get(k))}
+  edges.push(row)
+ }
+ let cls=states.map((_,i)=>Number(i===0)),sizes=[new Set(cls).size];
+ for(;;){const keys=new Map(),next=edges.map((es,i)=>{let k=[cls[i],...es.map(j=>cls[j])].join(":");if(!keys.has(k))keys.set(k,keys.size);return keys.get(k)});
+  sizes.push(keys.size);if(keys.size===sizes.at(-2))break;cls=next
+ }
+ return {d,ambient:3**d,reachable:states.length,classes:sizes.at(-1),maxDistinguishingLength:sizes.length-2,sizes}
+}
+function continuationCampaign(){
+ const expected=[3,8,20,46,96,192,370,686,1267,7043,35238],dims=[1,2,3,4,5,6,7,8,9,12,15],rows=dims.map(continuationPartition);
+ for(let i=0;i<rows.length;i++)ck(rows[i].reachable===expected[i]&&rows[i].classes===expected[i],"exact continuation partition");
+ return rows
+}
+module.exports={fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign};
+if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign()},null,2));
