@@ -23,7 +23,7 @@ inline unsigned readWord(const Counter& c){
 }
 class Builder {
     CompiledCFG c_;
-    std::vector<std::size_t> drains_;
+    std::vector<G::DrainSpec> drains_;
     G::GuardFibres guards_;
     void guard(std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,bool restore=false,std::vector<G::Delta> extra={}){
         G::GuardArm a{c_.rules.rules.size(),target,lane,threshold,restore,std::move(extra)};
@@ -42,9 +42,9 @@ class Builder {
     // Positive alternative before the unconditional fallback. Decreasing
     // counter makes every loop finite on the admitted boundary domain.
     void drain(std::size_t q,std::size_t next,std::size_t src,std::vector<G::Delta> dst={}){
-        drains_.push_back(c_.rules.rules.size());
         std::vector<G::Delta> d{{src,1,true}};
         d.insert(d.end(),dst.begin(),dst.end());
+        drains_.push_back({c_.rules.rules.size(),q,next,d});
         pair(q,q,std::move(d));pair(q,next);
     }
     std::size_t clear(std::size_t q,std::size_t lane){
@@ -150,8 +150,8 @@ public:
         c_.rules.index.resize(c_.rules.controls);
         for(std::size_t i=0;i<c_.rules.rules.size();++i)
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
-        G::validateGeneratedPairs(c_.rules);
-        for(auto i:drains_)G::validateGeneratedDrain(c_.rules,i);
+        G::validateGeneratedPairs(c_.rules,c_.source.size());
+        for(const auto& d:drains_)G::validateGeneratedDrain(c_.rules,d);
         G::validateGeneratedGuards(c_.rules,guards_);
     }
     CompiledCFG finish(){return std::move(c_);}

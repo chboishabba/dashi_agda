@@ -60,15 +60,15 @@ inline void validateLiteralTable(const Compiled& c){
 // incoming edge (the preceding ordinal) and one outgoing edge (the
 // following ordinal). This is stronger than generic literal validity.
 // Do not apply it to arbitrary FRACTRAN tables supplied by callers.
-inline void validateGeneratedPairs(const Compiled& c){
+inline void validateGeneratedPairs(const Compiled& c,std::size_t reservedControls=0){
     validateLiteralTable(c);
-    if(c.rules.size()%2)throw std::invalid_argument("generated pair count");
+    if(reservedControls>c.controls||c.rules.size()%2)throw std::invalid_argument("generated pair count or reserved controls");
     std::vector<std::size_t> incoming(c.controls);
     for(const auto& r:c.rules)++incoming[r.target];
     for(std::size_t i=0;i<c.rules.size();i+=2){
         const auto& first=c.rules[i];const auto& second=c.rules[i+1];
         const auto mid=first.target;
-        if(second.source!=mid||incoming[mid]!=1||
+        if(mid<reservedControls||second.source!=mid||incoming[mid]!=1||
            c.index[mid].size()!=1||c.index[mid][0]!=i+1)
             throw std::invalid_argument("generated private intermediate");
     }
@@ -93,6 +93,19 @@ inline void validateGeneratedDrain(const Compiled& c,std::size_t i){
         for(std::size_t k=0;k<j;++k)if(take.delta[j].lane==take.delta[k].lane)
             throw std::invalid_argument("generated drain aliased lane");
     }
+}
+// Bind the drain's concrete lane renaming and target to its emitter
+// request, not merely to an arbitrary well-shaped four-rule block.
+struct DrainSpec {
+    std::size_t ordinal,source,target;
+    std::vector<Delta> effects;
+};
+inline void validateGeneratedDrain(const Compiled& c,const DrainSpec& d){
+    validateGeneratedDrain(c,d.ordinal);
+    if(c.rules[d.ordinal].source!=d.source||
+       c.rules[d.ordinal+3].target!=d.target||
+       c.rules[d.ordinal].delta!=d.effects)
+        throw std::invalid_argument("generated drain lane or target correspondence");
 }
 // A transient emitter contract, not an additional serialized rule table.
 // Guard arms retain original ordinal, tested lane, threshold, successor,
@@ -159,11 +172,11 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
         GuardArm a{c.rules.size(),target,lane,threshold,false,std::move(extra)};
         pair(q,target,a.first());guards[q].push_back(std::move(a));
     };
-    std::vector<std::size_t> drains;
+    std::vector<DrainSpec> drains;
     auto loop=[&](std::size_t q,std::size_t lane,std::vector<Delta> products){
-        drains.push_back(c.rules.size());
         std::vector<Delta> d{{lane,1,true}};
         d.insert(d.end(),products.begin(),products.end());
+        drains.push_back({c.rules.size(),q,q+1,d});
         pair(q,q,std::move(d)); // positive branch precedes fallback
         pair(q,q+1,{});
     };
@@ -179,8 +192,8 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
     }
     c.index.resize(c.controls);
     for(std::size_t i=0;i<c.rules.size();++i)c.index[c.rules[i].source].push_back(i);
-    validateGeneratedPairs(c);
-    for(auto i:drains)validateGeneratedDrain(c,i);
+    validateGeneratedPairs(c,c.halt+1);
+    for(const auto& d:drains)validateGeneratedDrain(c,d);
     validateGeneratedGuards(c,guards);
     return c;
 }

@@ -42,7 +42,7 @@ struct GenerationEditPorts {
 };
 class Builder{
     Layout l_;
-    std::vector<std::size_t> drains_;
+    std::vector<G::DrainSpec> drains_;
     G::GuardFibres guards_;
     void guard(std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,bool restore=false,std::vector<G::Delta> extra={}){
         G::GuardArm a{p().rules.size(),target,lane,threshold,restore,std::move(extra)};
@@ -58,9 +58,9 @@ class Builder{
         p().rules.push_back({mid,t,std::move(e)});
     }
     std::size_t drain(std::size_t q,std::size_t from,unsigned take,std::vector<G::Delta> dst={}){
-        drains_.push_back(p().rules.size());
         auto next=fresh();std::vector<G::Delta> d{{from,take,true}};
-        d.insert(d.end(),dst.begin(),dst.end());pair(q,q,std::move(d));pair(q,next);return next;
+        d.insert(d.end(),dst.begin(),dst.end());drains_.push_back({p().rules.size(),q,next,d});
+        pair(q,q,std::move(d));pair(q,next);return next;
     }
     std::size_t move(std::size_t q,std::size_t from,std::size_t to,unsigned take=1,unsigned give=1){
         return drain(q,from,take,{{to,give,false}});
@@ -256,8 +256,8 @@ public:
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateGeneratedPairs(p());
-        for(auto i:drains_)G::validateGeneratedDrain(p(),i);
+        G::validateGeneratedPairs(p(),l_.base.source.size());
+        for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
         G::validateGeneratedGuards(p(),guards_);
     }
     // Append a finite original-rule macro for a fixed coordinate and
@@ -347,8 +347,8 @@ public:
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateGeneratedPairs(p());
-        for(auto i:drains_)G::validateGeneratedDrain(p(),i);
+        G::validateGeneratedPairs(p(),l_.base.source.size());
+        for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
         G::validateGeneratedGuards(p(),guards_);
         return {entry,success,failure,depth,value,suffix};
     }
@@ -397,8 +397,8 @@ public:
         pair(drain(clean,edit.depth,1),edit.failure);
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
-        G::validateGeneratedPairs(p());
-        for(auto i:drains_)G::validateGeneratedDrain(p(),i);
+        G::validateGeneratedPairs(p(),l_.base.source.size());
+        for(const auto& d:drains_)G::validateGeneratedDrain(p(),d);
         G::validateGeneratedGuards(p(),guards_);
         return {edit,entry,owner,holder};
     }

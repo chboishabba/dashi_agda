@@ -96,6 +96,20 @@ int main(){
     rejectGuard([](auto& x){x.rules[17].delta.push_back({2,256,false});});
     rejectGuard([](auto& x){std::swap(x.rules[16],x.rules[18]);std::swap(x.rules[17],x.rules[19]);});
     need(guardRefused==4);
+    const G::DrainSpec firstDrain{0,0,1,{{0,1,true},{6,1,false},{2,1,false}}};
+    G::validateGeneratedDrain(generated,firstDrain);
+    std::size_t bindingRefused=0;
+    for(bool wrongTarget:{false,true}){
+        auto bad=generated;
+        if(wrongTarget)bad.rules[3].target=2;else bad.rules[0].delta[0].count=2;
+        G::validateGeneratedPairs(bad);
+        G::validateGeneratedDrain(bad,0); // still well-shaped
+        try{G::validateGeneratedDrain(bad,firstDrain);}
+        catch(const std::invalid_argument&){++bindingRefused;}
+    }
+    try{G::validateGeneratedPairs(generated,generated.controls);}
+    catch(const std::invalid_argument&){++bindingRefused;}
+    need(bindingRefused==3);
     need(cases==75&&refused==11);
-    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<" guard_refused="<<guardRefused<<"\n";
+    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<" guard_refused="<<guardRefused<<" binding_refused="<<bindingRefused<<"\n";
 }
