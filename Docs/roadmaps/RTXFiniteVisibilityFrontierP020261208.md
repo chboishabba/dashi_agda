@@ -1318,3 +1318,26 @@ visual d33828f3 with generator, exact blobs match. D0/D1 first
 room unchanged. Reuse original Fourier/Bishop, 369 NS Galerkin,
 phase/optical residual and eight-paper donor attribution. No SLR,
 CI, GPU or Lean edits; no continuum or full-paper acceptance.
+
+### Moving-only accounting and modal control reconciliation
+
+Independent plane_water_modal_reference.py (blob
+445b7bcd1cb9948d65c1bf10addef95eba618242) executed and pinned:
+cold initial 12,720 subdivision nodes; four moving transitions
+55,069 cold and exactly 55,069 warm NEW subdivision nodes;
+static comparison 15,744 cold and zero warm subdivision nodes.
+Thus the combined 70,813-to-55,069 count improvement is entirely
+static replay. Cached moving optical work equals cold subdivision
+work and additionally reads old terms; it is NOT a moving-scene
+speedup. Native static call still samples the dense surface and
+compares samples, not zero total work. Global traveling modes move
+essentially every facet. Localized wave packets/physical support,
+coarse source summaries and checked polygon clipping are next
+distinct optimization obligations. Report matched moving/static
+costs independently. Additional test: 49 exact rational rotation
+cases and symbolic norm identity; independent NumPy FFT of 41
+unrounded two-mode snapshots (different wavenumbers) preserves
+zero mean and weighted spectral potential-energy diagnostic to
+declared numerical tolerance. Angular frequencies 35.42408275
+and 56.48232578 rad/s; quantization within half length unit.
+This is not a native FFT or nonlinear conservation certificate.
