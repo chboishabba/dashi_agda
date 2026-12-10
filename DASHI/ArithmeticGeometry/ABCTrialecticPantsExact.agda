@@ -3,6 +3,7 @@ module DASHI.ArithmeticGeometry.ABCTrialecticPantsExact where
 -- DASHI original owners: RelationalBranchCobordismGeometry,
 -- Dialectic27ThreeColourPantsSeamExact, Dialectic27PantsNativeGridAdjacencyExact.
 -- Classical addition and cubic graph edge-colouring; not a proof of abc.
+open import Agda.Builtin.Bool using (true)
 open import Data.Nat using (ℕ; _+_)
 open import Data.Nat.Properties using (+-identityʳ)
 open import Data.List using ([]; _∷_)
