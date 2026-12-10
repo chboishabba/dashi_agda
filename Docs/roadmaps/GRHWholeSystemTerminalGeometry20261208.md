@@ -7,6 +7,115 @@ arithmetic certificates, original Fourier/hyperfabric consumers and their
 formal/native correspondence. No unconditional RH/GRH, RSA factoring,
 deployment or production security claim. No CI or merge.
 
+
+## 0. Controlling phase and deliverable ledger — 10 December 2026
+
+This is the current execution order, superseding historical "remaining"
+labels below where a later dated receipt closes the source-writing item.
+Keep the historical evidence and exact donor attribution; never promote
+reference execution to Rust or kernel acceptance. The product remains
+SLR Rust; DASHI owns mathematics and the independent reference. No CI,
+merge, deployment, production-security or unconditional RH/GRH claim.
+
+| Phase | Deliverable | Current evidence | Exit gate |
+|---|---|---|---|
+| P0-A | Original complete prime interval and CRT chart | bounded original C/GMP and reference receipts; wire/field/chart source | literal DPR1/DPJ1 exhaustion, certified field and ordered chart, independent comparison |
+| P0-B | EP conditional analytical acquisition and exact interval composition | 60 analytic declaration inventory and Rust section source; conditional hypotheses retained | actual Lean elaboration, no new axioms, literal interval bound and separate certificate replay |
+| P0-C | Nine joint modes, ramified tetracode, original metric E8 | exact original 240-root crosswalk and 6 actor reference; native source | native exact roundtrip, actual wire scope, metric and glue guards; no signed-to-census promotion |
+| P0-D | All-depth original Smith history | source implemented in SLR #91; independent local matrix/carry checks | compile, compare previous signed population path, all actors, prefix/tail and refusal tests |
+| P0-E | Integrated original V3 Rust resident | adapters, source pins, histogram and renewal source; full build pending | locked build with actual original V3/GMP, fresh vs incremental parity on literal mixed wire, all nine modes plus arbitrary requested modes |
+| P0-F | Proof-bearing persistence and universal native refinement | partial byte and journal proofs, reference replay | native parser/field/chart refinement to exact wire, crash/rollback/compaction tests with independent anchor |
+| P0-G | Measured resource qualification | narrow reference operation counts only | bounded real runs, cost ledger, measured break-even against direct and original FFT, retained memory and restart cost |
+| P1 | Independent RH/GRH and full published EP1 | open independent mathematics / formal acceptance | original all-character analytic theorem with no assumed RH/GRH for independent claim; separately original EP1 Abel/li route |
+
+Next cohesive delivery is P0-C/D/E acceptance as one vertical native
+cut, then P0-F/G. Do not add more disconnected finite charts as a
+substitute for compiling and consuming the original wire. P0-B
+kernel repair can advance in parallel; independent P1 is not required
+to certify individual primes or literal exhausted finite intervals.
+
+### Required qualification matrix
+
+* Locked Rust tests without V3: numerical interval, journal, histogram,
+  ramified module and original signed crosswalk. With V3: original
+  pinned C++/GMP backend, actual mixed-wire original residue chart,
+  finite-field and root admission, all 9 cubic modes on actual Q63,
+  fresh/append/reopen/divisor rechart parity, mass and epoch refusals.
+* Include an actual exhausted interval whose unit mass is divisible by
+  three and a nondivisible refusal; keep nonunit mass separate. Compare
+  original signed observation 9U with root/Smith actor path. Test
+  negative/fractional output without treating it as a census.
+* Reuse original donor proof owners for all-depth history; transport
+  corrected metric coordinates and prove literal wire/label admission
+  separately. Kernel replay and audit 52 wire / 60 analytic current
+  inventory, with old source pins and exact theorem scopes. No new
+  formal acceptance inferred from static counts.
+* Persistence: preserve actual original wire, chart identity, field/root
+  receipt and scope/augmentation/nonunit, history schema/version;
+  prove restart equivalence, torn write refusal, rollback floor and
+  atomic publication. Do not use history digits alone as prime evidence.
+* Cost: source acquisition and label match O(Q) plus chart/certificate
+  cost; joint readout O(1) fixed nine modes once admitted; fixed
+  eight-coordinate Smith split, reconstruction and actor carry O(n)
+  bounded-word operations and O(n) digit storage at depth n. Exact
+  bit-cost depends on coordinate bit length; i128 checked cap depth64.
+  The quotient has 81^n states, not an enumeration obligation.
+  Record wall time, peak RSS, durable bytes, charged acquisition,
+  refusal/restart costs and amortization; no speedup from cardinality.
+
+### 10 December — original Smith history weld and streaming carries
+
+Original donor #1590 50fbcea2: T5E8RamifiedHistoryExact 88b4128f,
+T5E8NormalizerHistoryExact 2990316f and
+GeometricFourierRamifiedDigitInductionExact cb1d0586. Use the
+corrected metric root-basis coordinates, not the old raw decodeZ.
+Let D=I-W0 on the original root basis; original unimodular S gives
+S D S^-1=L, four copies of [[0,1],[-3,3]]. Original digit lift
+(t,t), t=y mod3, tail=(x-t-floor(y/3),x-t). Both directions exact
+by direct integer substitution; at n depths digits and integer
+tail reconstruct the point. Index |det D^n|=81^n; the quotient is
+not the nine populations, and digits are not chronological primes.
+
+For the six original actors, central X L=L X and reversing
+X L=L T X with T=2I-L (the original twist -W0^2 in Smith
+coordinates); T^6=I. In reversing case X L^n=L^n T^n X since
+T commutes with L; central case T^n replaced by identity.
+With x=lift(d)+L x', a carried actor at depth i gives
+c_i+X_i lift(d)=lift(e)+L c_(i+1), X_i=T^i X (central X).
+Induction yields transformed history (e_0,...,e_(n-1),
+c_n+X_n tail). Thus prefix transport commutes with truncation
+and agrees with re-splitting the direct actor, and inverse
+reconstructs exactly. This is the native counterpart of the
+original all-depth donor theorem; not new kernel acceptance.
+Signed E8 histories are observations only. Source scope,
+augmentation, full literal labels and nonunit sideband remain
+on JointCubicSection and full wire remains needed for other modes.
+
+SLR #91: cd0bc7fb ramified.rs original S, inverse and five
+literal Smith-conjugated matrices (N inverse=N), six Actor
+variants, bounded checked i128 depth 0..64, reversible signed
+history, streaming carry and prefix-only API; b095bc06 exports
+module independent of V3; df8250e4 connects borrowed metric
+JointCubicSection; 4161d2b1 adds 54 mass-three impulse/actor
+cross-path Rust test source against old signed rational 9U.
+e381bbae documents scope and complexity. No new dependency/ABI
+or original V3 pins changed. Independent local SymPy/Python
+under timeout90 verified original matrix identities and 486
+depth-one actor images, 1536 bounded signed carry/roundtrip/
+inverse/prefix cases through depth64. This local reference is
+not the Rust executable, not a kernel run; native test source
+uncompiled (cargo/rustc/Lean/Agda absent). No measured speedup.
+
+Exact remaining new weld lemmas: corrected metric source to
+original Smith chart as literal matrices (reference verified);
+split/reopen and kernel-prefix equality on that source (donor
+proof bodies exist, accept in original kernels); actor/twist
+intertwining and prefix/tail carry induction (ordinary proof
+above, native source and local checks); signed numerator path
+commutation (new Rust regression source, native acceptance
+pending); original-byte/chart refinement and persistence of
+source identity (still open). Independent RH/GRH remains open.
+
 ## 1. Coarse terminal solve before fine elaboration
 
 Reverse from the actual requested outputs, not a new abstract inverse.
