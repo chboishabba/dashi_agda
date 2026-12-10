@@ -1373,3 +1373,33 @@ e38ef8e3 inspected and hash verified. No native/kernel/GPU run.
 D0/D1 remain; next same-source adaptive geometry and actual
 camera/Frame integration, Bishop/CORE phase evidence and NS369
 physical closure. Attribution and prior paper scope unchanged.
+
+
+## Camera-conditioned optical demand and resident frame integration
+
+RTX specialist branch: d99917b5 producer support receipt;
+8829def1/d252356c/f795e9fc/45602f44 actual camera/finite pupil,
+unique rectangle and inverse dependency cache, old/new support
+range union, original Frame/ResidentView/CIE and conditional
+smooth review. 0415df7b original shift primitive generalized.
+6ddc746c projection subunit grid with world-unit support and
+same physical source measure. Native example 8f636b6b unrun.
+Agda original GeometricalOpticsRefractionLensPrismExact.
+CameraFootprintAlgebra 663d34a2 rational thin-lens numerator,
+focus collapse, shared footprint, principal shift, spectral
+factor, weighted revision. No new postulates or kernel run.
+Original PBRT (Pharr/Jakob/Humphreys 4e) and CIE 018:2019 Table6
+attribution, DOI 10.25039/CIE.DS.xvudnb9b; native roadmap owns
+complete source/scope ledger. Independent camera 8582 exact
+reference checks; 2053 principal shift and 18000 high-precision
+optics/support checks, viewed visual exact blob
+3536082987fa48e91c52eb09ee4ba68046cd3918. Six synthetic visible
+edits 54 vs576 footprint queries, not runtime. Scale64 numerical
+reference single-code 660/676 focused/defocused and669/676
+moving, not native admission (includes background). Prior 2611
+default projection reference unchanged. Native and kernel
+acceptance outstanding. D0/D1 actual room and camera run
+immediate; D2/D3 general visibility/continuous pupil/radiometry,
+authenticated local Bishop/CORE phase/curvature, same-source
+adaptive mesh and admission-driven refinement; D6 NS369 actual
+nonlinear closure, D4 Vulkan. No CI, GPU, SLR or master changes.
