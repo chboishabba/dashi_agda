@@ -372,6 +372,41 @@ void checkWideAliasedTable(){
         else assert(s.status==T::Status::trapped&&s.fault==T::Fault::overflow);
     }
 }
+// Exercise the mandatory clock oracle on the remaining original opcodes.
+// A modular add and emit preamble give nontrivial previous wrap/effect
+// observations before the tested opcode. All phi sources are snapshots.
+std::size_t checkOrdinaryClockMacros(){
+    using enum T::Op;
+    std::size_t transitions=0;
+    const std::vector<T::Edge> edges{{3,{}},{3,{{0,1}}},{3,{{0,1},{1,0}}},{3,{{0,0},{1,2},{2,1}}}};
+    const std::vector<std::vector<unsigned>> seeds{{0,1,7},{127,129,255},{255,255,0},{0,0,255}};
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded})
+      for(auto op:{constant,add,load,store,jump,branchZero,emit})
+      for(const auto& vals:seeds)for(unsigned dst:{0u,1u,2u})for(const auto& edge:edges){
+        T::Row tested=row(op,dst,0,1,0,edge);
+        switch(op){
+        case constant:tested=row(op,dst,0,0,37,edge);break;
+        case load:tested=row(op,dst,0,0,0,edge);break;
+        case store:tested=row(op,1,dst,0,0,edge);break;
+        case branchZero:tested=row(op,0,dst,0,0,edge,{4,{{0,2},{2,0}}});break;
+        case emit:tested=row(op,0,dst,0,0,edge);break;
+        default:break;
+        }
+        T::Program p{row(add,2,0,1,0,{1,{}}),row(emit,0,2,0,0,{2,{}}),tested,row(halt),row(halt)};
+        T::State source;for(auto v:vals)source.regs.emplace_back(v);
+        source.memory={T::Word(11),T::Word(23)};
+        auto l=H::L::compile(p,3,2,packing,true);auto g=H::L::seed(l,source);
+        H::L::EpochHistory epochs;
+        while(source.status==T::Status::live){
+            const auto expected=H::L::sourceClock(l,source,{},epochs);
+            const auto before=transitions;
+            checkOriginalMacro(l,g,source,epochs,transitions);
+            assert(Nat(transitions-before)==expected);
+        }
+        assert(source.status==T::Status::halted);
+    }
+    return transitions;
+}
 std::size_t checkOriginalMacros(){
     using enum T::Op;
     std::size_t transitions=0;
@@ -435,7 +470,7 @@ int main(int argc,char** argv){try{
     const Nat cap=Nat(1)<<4096;
     checkGenerationEmitterTable();
     checkWideAliasedTable();
-    const auto originalTransitions=checkOriginalMacros();
+    const auto originalTransitions=checkOriginalMacros()+checkOrdinaryClockMacros();
     std::size_t histories=0,sourcePoints=0,microPoints=0,refused=0,bytesDense=0,bytesPadded=0,disk=0;
     for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
         auto x=fixture(32);auto wire=N::typed_cfg::encode(x);H::Session h(wire,packing);
