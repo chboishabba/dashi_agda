@@ -1049,3 +1049,8 @@ Native test supplement: the actual wide compiler regression now covers the same 
 ### 2026-12-10 — full wide boundary relation / original site path
 
 Actual C++ Layout now owns SiteHistory/siteStep, packSourceFrames, sourceMatches: preserve original call-site codes reconstructed from independent source occurrences, not from decoded Frame equality. Compare exact packed stack rank, public register/memory lanes, last effect/wrap observations, source/trap control and complete scratch boundary. Session accept and sourceBoundary replay check this relation before publication, retain site history in memory/reopened occurrence, and leave the wire unchanged; epochs remain independently checked. Added same-frame/different-site regression for both radix charts, including wrong rank and checkpoint replay. C++ source-written, uncompiled/unrun; no source loan admission or universal macro theorem. Next formal nonfactorability and checked macro composition.
+
+
+### 2026-12-10 — site identity and generation digit-word refinement
+
+Reuse WideAffineRadixExact.RankedWords.Site.siteInjective and siteAndPrefixExact: the original call-site digit and prior rank survive the immutable extent decoder. GenerationWord independently models the native delimiter-zero, bit-trit-one/two pop order with exact structural PopTrace from the existing radix inverse; this does not yet prove the canonical natural binary producer or full emitted-loop clock. TypedStateTransportExact.SiteIdentity supplies a no-frame-only-inverse counterexample. All proof bodies source-written, kernel unrun. Retain the actual native sourceMatches/epochMatches gates and previous checkpoint wire. No authority or whole-compiler promotion.

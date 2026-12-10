@@ -540,3 +540,78 @@ module RankedWords (k : Nat) where
       unpackBySite extent (packFrame s ds site) ≡ (site , (s , values ds))
     frameBySiteExact extent s ds site bound width
       rewrite S.popPush (pack s ds) site bound | width | unpackPack s ds = refl
+
+
+    -- Site identity is retained even when the decoded frame descriptor
+    -- and words happen to agree. No inverse of the public projection.
+    siteInjective : (s t : Nat) (ds es : Digits) (i j : Nat) →
+      i < S.base → j < S.base →
+      packFrame s ds i ≡ packFrame t es j → i ≡ j
+    siteInjective s t ds es i j ib jb eq =
+      trans (sym (S.remainderPush (pack s ds) i ib))
+        (trans (cong (λ x → x % S.base) eq)
+          (S.remainderPush (pack t es) j jb))
+
+    -- Dispatch the site, then decode the immutable site-dependent
+    -- extent. Retain the preceding rank rather than just saved words.
+    siteAndPrefixExact : (extent : Nat → Nat) (s : Nat) (ds : Digits)
+      (i : Nat) → i < S.base → extent i ≡ count ds →
+      proj₁ (unpackBySite extent (packFrame s ds i)) ≡ i ×
+      proj₁ (proj₂ (unpackBySite extent (packFrame s ds i))) ≡ s
+    siteAndPrefixExact extent s ds i bound width
+      rewrite frameBySiteExact extent s ds i bound width = refl , refl
+
+-- Generation rank uses the actual native base-3 delimiter 0 and
+-- bit trits 1/2. Bits below are in POP order (most significant first);
+-- the producer pushes them in reverse. Reuse Radix.popPush, rather
+-- than identifying the generation rank with the ordinary frame rank.
+-- This structural inverse pays the digit-word layer. Canonical natural
+-- to binary expansion and ambient emitted-loop refinement are separate.
+module GenerationWord where
+  module T = Radix 2
+  module B = Radix 1
+
+  data Bit : Set where
+    bit0 bit1 : Bit
+
+  bit : Bit → Nat
+  bit bit0 = 0
+  bit bit1 = 1
+
+  trit : Bit → Nat
+  trit b = suc (bit b)
+
+  tritBound : (b : Bit) → trit b < T.base
+  tritBound bit0 = s≤s (s≤s z≤n)
+  tritBound bit1 = s≤s (s≤s (s≤s z≤n))
+
+  pack : Nat → List Bit → Nat
+  pack rank [] = T.push rank zero
+  pack rank (b ∷ bs) = T.push (pack rank bs) (trit b)
+
+  restore : Nat → List Bit → Nat
+  restore acc [] = acc
+  restore acc (b ∷ bs) = restore (B.push acc (bit b)) bs
+
+  -- Trace of the actual pop order, including the final delimiter.
+  -- The accumulator update is precisely scale by 2 then add bit.
+  data PopTrace : Nat → Nat → Nat → Nat → Set where
+    delimiter : ∀ {rank acc rest} →
+      T.pop rank ≡ (rest , zero) →
+      PopTrace rank acc rest acc
+    digit : ∀ {rank rest acc prefix value} (b : Bit) →
+      T.pop rank ≡ (rest , trit b) →
+      PopTrace rest (B.push acc (bit b)) prefix value →
+      PopTrace rank acc prefix value
+
+  exact : (rank acc : Nat) (bs : List Bit) →
+    PopTrace (pack rank bs) acc rank (restore acc bs)
+  exact rank acc [] = delimiter (T.popPush rank zero (s≤s z≤n))
+  exact rank acc (b ∷ bs) =
+    digit b (T.popPush (pack rank bs) (trit b) (tritBound b))
+      (exact rank (B.push acc (bit b)) bs)
+
+  -- Equal scalar projections cannot identify a bit with a delimiter.
+  tritNotDelimiter : (b : Bit) → trit b ≡ zero → ⊥
+  tritNotDelimiter bit0 ()
+  tritNotDelimiter bit1 ()

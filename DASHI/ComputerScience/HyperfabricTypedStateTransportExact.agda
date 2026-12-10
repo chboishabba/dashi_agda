@@ -270,3 +270,31 @@ module TrapControl where
     suc source ≤ size → size ≤ generated → source ≡ generated → ⊥
   trapPortDistinct source size .source inside outside refl =
     belowSelf source (≤-trans inside outside)
+
+
+-- Source frame projection forgets the original site code. Keep the
+-- site path as an independent occurrence-indexed coordinate, as the
+-- native SiteHistory/packSourceFrames relation now does.
+module SiteIdentity (F : Set) where
+  record LocatedFrame : Set where
+    constructor locatedFrame
+    field
+      site : Nat
+      frameValue : F
+  open LocatedFrame public
+
+  sameProjection : (f : F) →
+    frameValue (locatedFrame zero f) ≡ frameValue (locatedFrame 1 f)
+  sameProjection f = refl
+
+  distinctSites : (f : F) →
+    locatedFrame zero f ≡ locatedFrame 1 f → ⊥
+  distinctSites f eq = impossible (cong site eq)
+    where
+    impossible : zero ≡ 1 → ⊥
+    impossible ()
+
+  noFrameOnlyInverse : (f : F) (decode : F → LocatedFrame) →
+    decode (frameValue (locatedFrame zero f)) ≡ locatedFrame zero f →
+    decode (frameValue (locatedFrame 1 f)) ≡ locatedFrame 1 f → ⊥
+  noFrameOnlyInverse f decode a b = distinctSites f (trans (sym a) b)
