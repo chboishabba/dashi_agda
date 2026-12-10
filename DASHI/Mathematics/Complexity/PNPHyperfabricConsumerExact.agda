@@ -1246,3 +1246,55 @@ module LiveFrontierRetirement151 (Row Var : Set) (Inc : Row → Var → Set)
       retainHistory same ra rb (h₁ , w) → ⊥
   retainHistorySeparates same ra rb observe h₀ h₁ w different eq =
     different (cong (λ p → observe (proj₁ p)) eq)
+
+
+------------------------------------------------------------------------
+-- §153: source-event analogue of Blaze HaltBoundary. This is an
+-- archive stage index, NOT a literal instruction or physical clock.
+-- A skipped owner adds a path event without selecting another column.
+------------------------------------------------------------------------
+module SourcePoint153 (Var Valuation : Set) where
+  data Choice : Set where
+    skip : Choice
+    select : Var → Choice
+
+  record Point : Set where
+    constructor point
+    field
+      valuation : Valuation
+      reversePath : List Choice
+  open Point public
+
+  eventCount : List Choice → Nat
+  eventCount [] = zero
+  eventCount (c ∷ cs) = suc (eventCount cs)
+
+  skipEvent : Point → Point
+  skipEvent (point v h) = point v (skip ∷ h)
+
+  skipValuation : ∀ p → valuation (skipEvent p) ≡ valuation p
+  skipValuation p = refl
+
+  skipIndex : ∀ p →
+    eventCount (reversePath (skipEvent p)) ≡ suc (eventCount (reversePath p))
+  skipIndex p = refl
+
+  predNat : Nat → Nat
+  predNat zero = zero
+  predNat (suc n) = n
+
+  noNextSelf : ∀ n → n ≡ suc n → ⊥
+  noNextSelf zero ()
+  noNextSelf (suc n) eq = noNextSelf n (cong predNat eq)
+
+  skipDistinct : ∀ p → p ≡ skipEvent p → ⊥
+  skipDistinct p eq =
+    noNextSelf (eventCount (reversePath p))
+      (cong (λ q → eventCount (reversePath q)) eq)
+
+  noValuationOnlyReopen : (decode : Valuation → Point) → ∀ p →
+    decode (valuation p) ≡ p →
+    decode (valuation (skipEvent p)) ≡ skipEvent p → ⊥
+  noValuationOnlyReopen decode p left right =
+    skipDistinct p (trans (sym left) (trans
+      (cong decode (sym (skipValuation p))) right))
