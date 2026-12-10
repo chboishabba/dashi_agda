@@ -38,3 +38,59 @@ function run(rows){const h=hierarchy(rows),base=expand(rows,h.root),l=cuts(rows)
 const result=run(V);if(result.base!==1206||result.lower!==942||result.scores!==28561||result.controls!==256||result.trials.map(t=>t.edges).join(",")!=="1205,1203,1203,1197")throw Error("regression");console.log(JSON.stringify(result));
 // Emit independently checkable witness indices and original-record paths on request.
 if(process.argv.includes("--certificate")){const h=hierarchy(V),t=refine(h.root,14,{subproblems:0,transitions:0});console.log(JSON.stringify({cut:cuts(V).layers,paths:expand(V,t).words}));}
+
+
+/* Retain each immutable contracted subtree when changing the boundary. */
+function branchMove(rows,maxPass=32){
+ let t=refine(hierarchy(rows).root,14,{subproblems:0,transitions:0}),checks=0,history=[],complete=false;
+ function join(a,b){return {v:meet(a.v,b.v),n:a.n+b.n,kids:[a,b]}}
+ const cache=new WeakMap;
+ function score(t){if(!cache.has(t))cache.set(t,t.kids.length?rank(t.v)+score(t.kids[0])+score(t.kids[1]):0);return cache.get(t)}
+ function nodes(t){return [t,...t.kids.flatMap(nodes)]}
+ function remove(t,x){if(!t.kids.length)return t;let [a,b]=t.kids;if(a===x)return b;if(b===x)return a;let u=remove(a,x),v=remove(b,x);return a===u&&b===v?t:join(u,v)}
+ function insert(t,x,y){if(t===y)return join(t,x);if(!t.kids.length)return t;let [a,b]=t.kids,u=insert(a,x,y),v=insert(b,x,y);return a===u&&b===v?t:join(u,v)}
+ for(let it=0;it<maxPass;it++){let base=score(t),best=base,win=null;
+  for(let x of nodes(t).slice(1)){let rem=remove(t,x);for(let y of nodes(rem)){checks++;let cand=insert(rem,x,y),s=score(cand);if(s>best){best=s;win=cand}}}
+  if(!win){complete=true;break}t=win;history.push({gain:best-base,score:best,edges:expand(rows,t).edges})
+ }return {t,history,checks,complete}
+}
+/* Certificate verifier: within each rank, separate groups cannot share a
+   crossing. A triple with insufficient collective meet needs two. */
+function verifyGroups(rows,layers){
+ const U=uniq(rows);let seen=new Set,total=0;
+ for(let {r,groups} of layers){if(!Number.isInteger(r)||r<=0||seen.has(r))throw Error("rank");seen.add(r);
+  const used=new Set;
+  for(let g of groups){if(g.length!==1&&g.length!==3)throw Error("group");let m;const local=new Set;
+   for(let i of g){if(!Number.isInteger(i)||!U[i]||used.has(i)||local.has(i)||rank(U[i])<r)throw Error("terminal");local.add(i);m=m?meet(m,U[i]):U[i]}
+   for(let i of g)for(let j of used)if(rank(meet(U[i],U[j]))>=r)throw Error("cross group");
+   if(g.length===3&&rank(m)>=r)throw Error("triple shares");
+   for(let i of g)used.add(i);total+=g.length===1?1:2;
+  }
+ }return total
+}
+function groupCuts(rows){
+ const U=uniq(rows),R=U.map(rank),M=U.map(a=>U.map(b=>rank(meet(a,b)))),base=cuts(rows).layers,layers=[];let tests=0;
+ for(let {r,w} of base){
+  const W=w.filter(i=>R[i]>r),forced=w.filter(i=>R[i]===r),A=U.map((_,i)=>i).filter(i=>R[i]>r&&!w.includes(i)&&!forced.some(j=>M[i][j]>=r)),opts=A.map(i=>W.filter(j=>M[i][j]>=r)),options=[];
+  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){tests++;if(opts[i].length===1&&opts[j].length===1&&opts[i][0]===opts[j][0]&&rank(meet(meet(U[A[i]],U[A[j]]),U[opts[i][0]]))<r)options.push([opts[i][0],A[i],A[j]])}
+  let best=[];
+  for(let start=-1;start<options.length;start++){
+   let chosen=start<0?[]:[options[start]];
+   for(let g of options)if(chosen.every(h=>g.every(i=>h.every(j=>i!==j&&M[i][j]<r))))chosen.push(g);
+   if(chosen.length>best.length)best=chosen
+  }
+  let replaced=new Set(best.map(g=>g[0]));layers.push({r,groups:[...w.filter(i=>!replaced.has(i)).map(i=>[i]),...best]});
+ }
+ return {bound:verifyGroups(rows,layers),layers,tests}
+}
+function groupControls(){let count=0;for(let m=1;m<256;m++){let rows=Array.from({length:8},(_,i)=>i).filter(i=>m>>i&1).map(i=>[i&1,i>>1&1,i>>2&1]);let x=groupCuts(rows);if(x.bound>oracle(rows))throw Error("cut oracle");count++}
+ const triple=[[1,1,0],[1,0,1],[0,1,1]];
+ if(verifyGroups(triple,[{r:1,groups:[[0,1,2]]}])!==2||oracle(triple)!==5)throw Error("triple");
+ for(const bad of [[{r:1,groups:[[0,0,1]]}],[{r:1,groups:[[0],[1]]}],[{r:1,groups:[[0]]},{r:1,groups:[[0]]}]]){
+  let refused=false;try{verifyGroups(triple,bad)}catch{refused=true}if(!refused)throw Error("invalid certificate accepted")
+ }return count+1
+}
+const g=groupCuts(V),b=branchMove(V),upper=expand(V,b.t),controls2=groupControls();
+if(g.bound!==959||upper.edges!==1170||!b.complete||controls2!==256||b.history.length!==17)throw Error("coupled regression");
+console.log(JSON.stringify({lower:g.bound,upper:upper.edges,records:upper.words.length,triples:g.layers.reduce((s,x)=>s+x.groups.filter(g=>g.length===3).length,0),tests:g.tests,history:b.history,checks:b.checks,complete:b.complete,controls:controls2}));
+if(process.argv.includes("--group-certificate"))console.log(JSON.stringify({cut:g.layers,paths:upper.words}));
