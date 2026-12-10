@@ -277,6 +277,76 @@ theorem stripDefect_far_absorb {w R a y : ℝ} (hw : 1≤w)
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (stripKernel_far_majorant (by linarith) ha hy) (by positivity)
 
+
+
+-- Local quantitative coercivity. This is stronger than the earlier
+-- 1/(4w³) reference constant; the exact shared product matters.
+theorem stripDefect_near_lower {w a y : ℝ} (hw : 0<w)
+    (ha : |a|≤w/2) (hy : |y|≤w/4) :
+    a^2/(2*w^3)≤stripKernel w a y-widthKernel w y := by
+  have ha2 : a^2≤w^2/4 := by
+    have h := mul_nonneg (sub_nonneg.mpr ha) (show 0≤w/2+|a| by positivity)
+    rw [show (w/2-|a|)*(w/2+|a|)=w^2/4-a^2 by rw [← sq_abs a]; ring] at h
+    linarith
+  have hy2 : y^2≤w^2/16 := by
+    have h := mul_nonneg (sub_nonneg.mpr hy) (show 0≤w/4+|y| by positivity)
+    rw [show (w/4-|y|)*(w/4+|y|)=w^2/16-y^2 by rw [← sq_abs y]; ring] at h
+    linarith
+  have ha' : |a|<w := by linarith
+  have hD : 0<(w^2+y^2)*stripDen w a y :=
+    mul_pos (by positivity) (stripDen_pos ha')
+  have hd : stripDen w a y≤(w^2+y^2)^2 := by
+    have h := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg a)
+      (show a^2+2*y^2-2*w^2≤0 by linarith)
+    unfold stripDen
+    nlinarith only [h]
+  have hD' : (w^2+y^2)*stripDen w a y≤2*w^6 := by
+    have h1 : w^2+y^2≤(17/16:ℝ)*w^2 := by linarith
+    have h2 := mul_le_mul_of_nonneg_left hd (show 0≤w^2+y^2 by positivity)
+    have h3 : (w^2+y^2)^3≤((17/16:ℝ)*w^2)^3 :=
+      pow_le_pow_left₀ (by positivity) h1 3
+    have h4 : ((17/16:ℝ)*w^2)^3≤2*w^6 := by
+      nlinarith only [show 0≤w^6 by positivity]
+    nlinarith only [h2,h3,h4]
+  have hn : w^3*a^2≤2*w*a^2*(w^2-a^2-3*y^2) := by
+    have h := mul_le_mul_of_nonneg_left
+      (show w^2/2≤w^2-a^2-3*y^2 by linarith)
+      (show 0≤2*w*a^2 by positivity)
+    nlinarith only [h]
+  rw [stripKernel_defect ha']
+  calc
+    _ = (w^3*a^2)/(2*w^6) := by field_simp [hw.ne'] <;> ring
+    _ ≤ (w^3*a^2)/((w^2+y^2)*stripDen w a y) :=
+      div_le_div_of_nonneg_left (by positivity) hD hD'
+    _ ≤ _ := div_le_div_of_nonneg_right hn hD.le
+
+-- The projected-ordinate kernel is summable without GRH too.
+-- Preserve both numerator widths, then use their common denominator cap.
+theorem stripKernel_projected_le_three {w a y : ℝ} (hw : 1≤w)
+    (ha : |a|≤1/2) :
+    widthKernel w y≤3*stripKernel w a y := by
+  have h := abs_le.mp ha
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have hB : 0<3*(w^2+y^2) := by positivity
+  have hd₁ : (w-a)^2+y^2≤3*(w^2+y^2) := by
+    have H := mul_nonneg (show 0≤(3/2:ℝ)*w-(w-a) by linarith)
+      (show 0≤(3/2:ℝ)*w+(w-a) by linarith)
+    nlinarith [sq_nonneg y]
+  have hd₂ : (w+a)^2+y^2≤3*(w^2+y^2) := by
+    have H := mul_nonneg (show 0≤(3/2:ℝ)*w-(w+a) by linarith)
+      (show 0≤(3/2:ℝ)*w+(w+a) by linarith)
+    nlinarith [sq_nonneg y]
+  have h₁ : (w-a)/(3*(w^2+y^2))≤(w-a)/((w-a)^2+y^2) :=
+    div_le_div_of_nonneg_left hm.le (by positivity) hd₁
+  have h₂ : (w+a)/(3*(w^2+y^2))≤(w+a)/((w+a)^2+y^2) :=
+    div_le_div_of_nonneg_left hp.le (by positivity) hd₂
+  unfold stripKernel widthKernel
+  have he : 2*w/(w^2+y^2)=
+    3*((w-a)/(3*(w^2+y^2))+(w+a)/(3*(w^2+y^2))) := by ring
+  rw [he]
+  linarith
+
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hq : 1<q) (hp : χ.IsPrimitive)
 
@@ -1317,5 +1387,56 @@ theorem actualFarDeficit_cap {w R : ℝ} (hw : 1≤w) (hR : w≤R) (t : ℝ) :
 #print axioms actualFarDeficit_bounds
 #print axioms actualFarDeficit_summable
 #print axioms actualFarDeficit_cap
+
+
+
+theorem shiftedTerm_summable_strip {w : ℝ} (hw : 1≤w) (t : ℝ) :
+    Summable (shiftedTerm χ hq hp w t) := by
+  apply Summable.of_nonneg_of_le
+    (fun r => shiftedTerm_nonneg χ hq hp (by linarith) t r)
+    _ ((actualStripTerm_summable χ hq hp w t).mul_left 3)
+  intro r
+  have ha : |(r:ℂ).re-1/2|≤1/2 := abs_le.mpr
+    ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+  unfold shiftedTerm actualStripTerm
+  calc
+    _ ≤ (zeroMultL χ r:ℝ)*(3*stripKernel w ((r:ℂ).re-1/2) ((r:ℂ).im-t)) :=
+      mul_le_mul_of_nonneg_left (stripKernel_projected_le_three hw ha) (Nat.cast_nonneg _)
+    _ = _ := by ring
+
+-- Literal signed residual on the actual same source.
+def actualStripDefect (w t : ℝ) (r : Carrier χ hq hp) : ℝ :=
+  actualStripTerm χ hq hp w t r-shiftedTerm χ hq hp w t r
+
+theorem actualStripDefect_summable {w : ℝ} (hw : 1≤w) (t : ℝ) :
+    Summable (actualStripDefect χ hq hp w t) :=
+  (actualStripTerm_summable χ hq hp w t).sub (shiftedTerm_summable_strip χ hq hp hw t)
+
+theorem actualStripDefect_sum {w : ℝ} (hw : 1≤w) (t : ℝ) :
+    (∑' r : Carrier χ hq hp, actualStripDefect χ hq hp w t r)=
+      actualStripMass χ hq hp w t-shiftedMass χ hq hp w t := by
+  unfold actualStripDefect actualStripMass shiftedMass
+  exact (actualStripTerm_summable χ hq hp w t).tsum_sub
+    (shiftedTerm_summable_strip χ hq hp hw t)
+
+theorem actualStripDefect_near_lower {w : ℝ} (hw : 1≤w) (t : ℝ)
+    (r : Carrier χ hq hp) (hr : |(r:ℂ).im-t|≤w/4) :
+    (zeroMultL χ r:ℝ)*((r:ℂ).re-1/2)^2/(2*w^3)≤
+      actualStripDefect χ hq hp w t r := by
+  have ha : |(r:ℂ).re-1/2|≤w/2 := abs_le.mpr
+    ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+  unfold actualStripDefect actualStripTerm shiftedTerm
+  rw [← mul_sub]
+  calc
+    _ = (zeroMultL χ r:ℝ)*(((r:ℂ).re-1/2)^2/(2*w^3)) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (stripDefect_near_lower (by linarith) ha hr) (Nat.cast_nonneg _)
+
+#print axioms stripDefect_near_lower
+#print axioms stripKernel_projected_le_three
+#print axioms shiftedTerm_summable_strip
+#print axioms actualStripDefect_summable
+#print axioms actualStripDefect_sum
+#print axioms actualStripDefect_near_lower
 
 end Dashi.GRHEPShiftedWidthMassExact
