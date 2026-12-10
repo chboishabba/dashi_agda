@@ -508,6 +508,78 @@ theorem byte_histogram_character (sc : Scope) (raw : Bytes) (packet : Packet)
   funext a
   exact (byte_exhausted_histogram sc raw packet cur Q hd hq hg ht hc he).2.2 a
 
+-- Divisor rechart on the retained INTEGER census, not on modular
+-- coefficients. The original binBit includes nonunits and zero.
+def cellHistogram (Q : Nat) (c : Cell) : Fin Q → Nat :=
+  fun i => if binBit Q i.val c then 1 else 0
+
+theorem wireBin_cons (Q : Nat) (c : Cell) (cs : List Cell) :
+    (fun i : Fin Q => wireBin Q i.val (c::cs)) =
+      histAdd (cellHistogram Q c) (fun i => wireBin Q i.val cs) := by
+  rfl
+
+theorem coarse_cellHistogram {Q q : Nat} (hQ : 0<Q) (hd : q∣Q)
+    (c : Cell) (a : Fin q) :
+    coarseBin (cellHistogram Q c) a=cellHistogram q c a := by
+  classical
+  let i0 : Fin Q := ⟨c.decision.candidate%Q,Nat.mod_lt _ hQ⟩
+  have hmod : i0.val%q=c.decision.candidate%q := Nat.mod_mod_of_dvd _ hd
+  unfold coarseBin
+  rw [Finset.sum_eq_single i0]
+  · simp [cellHistogram,binBit,i0,hmod,Nat.mod_mod_of_dvd _ hd,Nat.mod_eq_of_lt a.isLt]
+  · intro i _ hi
+    have hn : c.decision.candidate%Q≠i.val := by
+      intro h
+      apply hi
+      apply Fin.ext
+      exact h.symm
+    simp [cellHistogram,binBit,Nat.mod_eq_of_lt i.isLt,hn]
+  · simp
+
+theorem wireBin_divisor_rechart {Q q : Nat} (hQ : 0<Q) (hd : q∣Q)
+    (cs : List Cell) (a : Fin q) :
+    coarseBin (fun i : Fin Q => wireBin Q i.val cs) a=wireBin q a.val cs := by
+  induction cs with
+  | nil => simp [coarseBin,wireBin,hits]
+  | cons c cs ih =>
+    rw [wireBin_cons,coarseBin_add,coarse_cellHistogram hQ hd,ih]
+    rfl
+
+-- Native coarsening is correct for the SAME decoded/exhausted trace,
+-- including primes which move from a fine nonunit to a coarse unit.
+theorem byte_divisor_rechart (sc : Scope) (raw : Bytes) (packet : Packet)
+    (cur Q q : Nat) (hQ : 0<Q) (hd : q∣Q)
+    (hdecode : decodeWire sc raw=some packet) (hq : sc.q=1)
+    (hg : GraphProof [] packet.rootGraph) (ht : WireTrace sc packet.cells cur)
+    (hc : cur≤sc.hi) (he : sc.hi<nextAddress sc.q sc.a sc.lo (bits packet.cells)) :
+    ∀ a : Fin q,
+      coarseBin (fun i : Fin Q => publicCount Q i.val sc.hi-publicCount Q i.val sc.lo) a =
+        publicCount q a.val sc.hi-publicCount q a.val sc.lo := by
+  intro a
+  have H := byte_exhausted_histogram sc raw packet cur Q hdecode hq hg ht hc he
+  have hfun : (fun i : Fin Q => publicCount Q i.val sc.hi-publicCount Q i.val sc.lo) =
+      (fun i : Fin Q => wireBin Q i.val packet.cells) := funext H.2.2
+  rw [hfun,wireBin_divisor_rechart hQ hd]
+  exact (wireTrace_bin_exact hq ht hc he q a.val).symm
+
+-- A scalar in the old field does not descend to the new-field readout,
+-- even when integer mass is known and less than both field primes.
+-- Three coordinates of a cyclic order-three character, roots 2 and 3.
+def oldWeight (i : Fin 3) : ZMod 7 := 2^i.val
+def newWeight (i : Fin 3) : ZMod 13 := 3^i.val
+def collisionA : Fin 3 → Nat := ![0,3,0]
+def collisionB : Fin 3 → Nat := ![2,0,1]
+
+theorem field_rechart_nonDescent :
+    ¬ ∃ f : ZMod 7 → ZMod 13, ∀ H : Fin 3 → Nat, histMass H=3 →
+      f (fixedMode oldWeight H)=fixedMode newWeight H := by
+  rintro ⟨f,hf⟩
+  have ha := hf collisionA (by decide)
+  have hb := hf collisionB (by decide)
+  have he : fixedMode oldWeight collisionA=fixedMode oldWeight collisionB := by decide
+  have hn : fixedMode newWeight collisionA≠fixedMode newWeight collisionB := by decide
+  exact hn (ha.symm.trans ((congrArg f he).trans hb))
+
 #print axioms factorPrimitive
 #print axioms factorProduct_primitive
 #print axioms multiPocklington
@@ -526,5 +598,10 @@ theorem byte_histogram_character (sc : Scope) (raw : Bytes) (packet : Packet)
 #print axioms wireTrace_bin_exact
 #print axioms byte_exhausted_histogram
 #print axioms byte_histogram_character
+#print axioms wireBin_cons
+#print axioms coarse_cellHistogram
+#print axioms wireBin_divisor_rechart
+#print axioms byte_divisor_rechart
+#print axioms field_rechart_nonDescent
 
 end Dashi.GRHWireTraceExact
