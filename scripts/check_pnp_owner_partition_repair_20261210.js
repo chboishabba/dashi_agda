@@ -151,6 +151,14 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
     const alternatives=d===2?phase(choices[0]):choices.map(v=>[v]);
     for(const part of alternatives){
      pay();branches++;batchCommits++;const removed=[],paid=[],dirty=[];let added=0,conflict=false;
+     const before=audit?{live:[...live],active:[...active],deg:[...deg],chosen:chosen.slice(),remain}:null;
+     if(audit)pay(R*2+V+chosen.length);
+     // Independent residual audit (small controls only).
+     function checkBatch(){
+      let mask=0n;for(const v of chosen){pay(W);ck(!(mask&P.cols[v]),"batch disjoint");mask|=P.cols[v]}
+      let n=0;for(let j=0;j<R;j++){pay(W);ck(!!live[j]===!(mask&(1n<<BigInt(j))),"batch live");n+=live[j];let k=0;for(const u of post[j]){pay();k+=active[u]}ck(k===deg[j],"batch degree")}
+      for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"batch eligibility")}ck(n===remain,"batch remain")
+     }
      function select(v){
       if(!active[v])return false;
       for(const j of sup[v]){pay();ck(live[j],"dirty select live");live[j]=0;remain--;paid.push(j)}
@@ -170,10 +178,14 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
       let v=-1;for(const u of post[j]){pay();if(active[u]){v=u;break}}
       ck(v>=0,"dirty unit");unitForced++;ck(select(v),"unit select");
      }
+     if(audit){checkBatch();if(!conflict){for(let j=0;j<R;j++){pay();if(live[j]&&before.deg[j]>1)ck(deg[j]>1,"dirty queue closure")}}
+      else ck([...live].some((b,j)=>b&&deg[j]===0),"batch failure zero row");
+     }
      if(!conflict&&visit()===null)return null;
      while(added--)chosen.pop();
      for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
      for(const j of paid){pay();live[j]=1;remain++}
+     if(audit){checkBatch();ck(before.remain===remain&&before.chosen.join()===chosen.join()&&before.live.join()===live.join()&&before.active.join()===active.join()&&before.deg.join()===deg.join(),"exact transaction rollback");pay(R*2+V+chosen.length)}
     }
     return fail()
    }
@@ -363,6 +375,19 @@ function jointCampaign(){
  ck(a.status==="WITNESS"&&b.status==="WITNESS"&&BigInt(b.witness)===666n,"joint cascade");
  o.cascade={base:a,joint:b};return o
 }
+function dirtyCampaign(){
+ let seed=1632,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},o={cases:0,positive:0,negative:0,assignments:0,caps:0,nodes:0,batches:0,dirty:0,units:0,contradictions:0};
+ function test(R,cols){let V=cols.length,rows=Array.from({length:R},(_,r)=>Array.from({length:V},(_,v)=>v+1).filter(v=>cols[v-1]&(1n<<BigInt(r))));if(rows.some(r=>!r.length))return;
+ let P={status:"ADMITTED",rows,cols,ids:cols.map((_,v)=>v+1)},want=false,all=(1n<<BigInt(R))-1n;
+ for(let x=0n;x<1n<<BigInt(V);x++){let s=0n,ok=true;for(let v=0;v<V;v++)if(x>>BigInt(v)&1n){if(s&cols[v]){ok=false;break}s|=cols[v]}if(ok&&s===all)want=true;o.assignments++}
+ let a=sparseReopen(P,30000000,1590369,true,4),z=sparseReopen(P,30000000,1590369,true,7);ck((a.status==="WITNESS")===want&&(z.status==="WITNESS")===want&&(want||z.reason==="exhausted without published proof"),"dirty original truth");
+ if(want){ck(sparseReopen(P,z.work-1,1590369,true,7).status==="UNKNOWN","short");ck(sparseReopen(P,z.work,1590369,true,7).witness===z.witness,"exact");o.caps++}
+ o.cases++;o[want?"positive":"negative"]++;o.nodes+=z.nodes;o.batches+=z.batchCommits;o.dirty+=z.dirtyRows;o.units+=z.unitForced;o.contradictions+=z.unitDead
+ }
+ for(let t=0;t<500;t++){let R=1+rnd(9),V=1+rnd(11);test(R,Array.from({length:V},()=>BigInt(1+rnd((1<<R)-1))))}
+ for(let n=3;n<=10;n++)test(n,Array.from({length:n},(_,v)=>(1n<<BigInt(v))|(1n<<BigInt((v+n-1)%n))));
+ test(6,[25n,3n,22n,12n,48n,32n]);return o
+}
 function fixtureSources(){
  // Same algorithm/seed and all six ordered source fixtures as the
  // original cutModularCampaign dense generator. No planted mask retained.
@@ -392,5 +417,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,jointCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
