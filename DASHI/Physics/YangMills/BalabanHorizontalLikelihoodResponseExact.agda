@@ -285,3 +285,21 @@ exteriorCubicNumerator : ∀ r s →
        - (1ℚ + 1ℚ) * r * r * s - r * s * s * s
        - (1ℚ + 1ℚ) * r + (1ℚ + 1ℚ) * s * s)
 exteriorCubicNumerator = Ring.solve-∀
+
+
+-- P.408 paired.orbit: doubled raw even/odd product identities.
+-- Inputs a,b and c,d are values on the two shared orientations.
+-- No independence, measure-preservation or analytic sign inferred.
+pairedOrbitEvenProduct : ∀ a b c d →
+  (a + b) * (c + d) + (a - b) * (c - d)
+  ≡ (1ℚ + 1ℚ) * (a * c + b * d)
+pairedOrbitEvenProduct = Ring.solve-∀
+
+pairedOrbitOddProduct : ∀ a b c d →
+  (a + b) * (c - d) + (a - b) * (c + d)
+  ≡ (1ℚ + 1ℚ) * (a * c - b * d)
+pairedOrbitOddProduct = Ring.solve-∀
+
+pairedOrbitCrossCubic : ∀ f g →
+  (f + g) * (f + g) ≡ f * f + g * g + (1ℚ + 1ℚ) * f * g
+pairedOrbitCrossCubic = Ring.solve-∀

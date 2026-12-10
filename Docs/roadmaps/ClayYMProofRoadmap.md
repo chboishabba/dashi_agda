@@ -1,5 +1,9 @@
 ## 23 November 2026 — MASS GAP P0 SU(N) PHYSICAL ONE-T STEP: exact continuous Haar centre-charge/BARYON and 64-pair independence NO-GO
 
+## 10 December 2026 — controlling whole-system completion cut
+
+[Canonical exact remaining lemmas and acceptance phases](YMClayTerminalWholeSystemReverseSolve20261208.md). CS1–3 exact full-weight shared parity on original Haar carrier, no symmetry of original Wilson law assumed: retain even/odd weight and marked products before normalization. Cross-cubic residual is the second-order failure of independent projection. 3001 exact rational tests passed, source-written Agda ring bodies; L5 remains sole selected nonperturbative B producer. Same-source A/C, G1 all compact simple groups, physical volume/clock/dense-word admission and formal/independent acceptance remain separate and open as specified in canonical table. Both Clay flags false. No new continuous Wilson estimate, kernel replay or master change.
+
 
 ## 10 December 2026 — R2.2 paired exterior nonlinear producer (CE1–2)
 
