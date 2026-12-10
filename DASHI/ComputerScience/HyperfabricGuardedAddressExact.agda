@@ -123,7 +123,8 @@ module EmittedThresholds where
   chooseExact : (n i : Nat) (arms : List Arm) →
     thresholds arms ≡ descending n →
     selectedThreshold (choose arms i) ≡ just (select n i)
-  chooseExact n i [] ()
+  chooseExact zero i [] ()
+  chooseExact (suc n) i [] ()
   chooseExact zero i ((ordinal , t) ∷ rest) eq
     rewrite headEq eq = refl
   chooseExact (suc n) i ((ordinal , t) ∷ rest) eq
