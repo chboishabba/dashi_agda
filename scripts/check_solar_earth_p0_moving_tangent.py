@@ -10,7 +10,7 @@ from check_path_inertial import graph, fixture
 from solar_earth_p0_path_current import chart, weak_check
 from solar_earth_p0_conservative_transport import step, remap_directional
 from solar_earth_p0_same_state import moving_directional_probe
-from solar_earth_p0_path_inertial import advance, material_pencil_directional
+from solar_earth_p0_path_inertial import advance, advance_directional, material_pencil_directional
 from solar_earth_p0_entropy import energy, energy_directional, local_intensives_directional
 
 
@@ -123,6 +123,73 @@ def moving_controls():
         heat_schedule=np.zeros((4,nv,3)),
         material_force_schedule=force,
         cost_J={k:[0.,0.] for k in ("pump","maintenance","heat_handling","other")})
+    # Whole one-step tangent on this SAME moving nonlinear trajectory.
+    # Explicit signed initial and actuator perturbations; all physical
+    # coefficient and source/receiver charts are shared.
+    rng_full=np.random.default_rng(370)
+    deltaN=rng_full.normal(size=N.shape)*.02
+    deltaP=momentum*.1
+    deltaE=rng_full.normal(size=N.shape)*.0001
+    deltaX=np.zeros(n)
+    deltaOther=np.zeros(K.shape[1])
+    deltaForce=np.zeros_like(momentum);deltaForce[0,0,0]=1e-11
+    deltaIncident=np.array([.001])
+    initialE=N*.01
+    args=dict(base=common["base"],K=K,L=L,G=G,C=C,
+        x=common["x"],N=N,P=momentum,U=common["U"],
+        mass=mass,charge=q,formation=common["formation"],
+        elements=common["elements"],volumes=common["volumes"],
+        tails=ta,heads=tb,area=common["area"],
+        fields=common["fields"],nu=common["nu"],
+        dt=1e-5,other=common["other"])
+    wave=dict(P=common["source_ports"],
+        R=arm["receiver_factor"]@arm["receiver_factor"].T,
+        receiver_factor=arm["receiver_factor"],
+        incident=np.array([.01]),eta=.8)
+    tangent_step=advance_directional(
+        **args,entropy=(initialE,*common["eos"]),wave=wave,
+        material_force=force[0],external_heat=np.zeros_like(initialE),
+        dx=deltaX,dN=deltaN,dP=deltaP,dother=deltaOther,dE=deltaE,
+        dmaterial_force=deltaForce,
+        dexternal_heat=np.zeros_like(initialE),
+        dincident=deltaIncident)
+    errors={}
+    for eps_full in (.01,.005):
+        out_pm=[]
+        for sign in (1.,-1.):
+            args_pm=dict(args,x=args["x"]+sign*eps_full*deltaX,
+                N=N+sign*eps_full*deltaN,
+                P=momentum+sign*eps_full*deltaP,
+                other=args["other"]+sign*eps_full*deltaOther)
+            wave_pm=dict(wave,incident=wave["incident"]+
+                         sign*eps_full*deltaIncident)
+            out_pm.append(advance(**args_pm,
+                entropy=(initialE+sign*eps_full*deltaE,*common["eos"]),
+                wave=wave_pm,external_heat=np.zeros_like(initialE),
+                material_force=force[0]+sign*eps_full*deltaForce))
+        zplus,zminus=out_pm
+        scale_errors={}
+        for name,observed,derivative in (
+            ("field","state","dstate"),("inventory","N","dN"),
+            ("momentum","P","dP"),("charge","other","dother"),
+            ("entropy","entropy_data","dentropy")):
+            zp=zplus[observed]["entropy"] if observed=="entropy_data" else zplus[observed]
+            zm=zminus[observed]["entropy"] if observed=="entropy_data" else zminus[observed]
+            numerical=(np.asarray(zp)-np.asarray(zm))/(2*eps_full)
+            expected=np.asarray(tangent_step[derivative])
+            scale_errors[name]=float(np.linalg.norm(numerical-expected)/
+                        max(np.linalg.norm(expected),1e-20))
+        for name,actual,derivative in (
+            ("natural","natural_J","signed_natural_work_tangent_J"),
+            ("receiver","receiver_J","receiver_work_tangent_J")):
+            measured=(zplus[actual]-zminus[actual])/(2*eps_full)
+            predicted=tangent_step[derivative]
+            scale_errors[name]=float(abs(measured-predicted)/
+                                   max(abs(predicted),1e-25))
+        errors[str(eps_full)]=scale_errors
+    assert max(errors["0.005"].values())<1e-4,errors
+    assert tangent_step["implicit_residual"]<1e-12
+    assert not tangent_step["physical_admission"]
     out=moving_directional_probe(common,arm,np.full((4,1),.01),
                                  np.full(4,1e-5),direction,1e-6)
     rec=out["records"]
@@ -135,7 +202,7 @@ def moving_controls():
     assert min(norms)>0
     assert rec[0]["nonlinear_field"]["even_metric"]>0
     assert not out["tangent_certified"] and not out["restored_work_certified"]
-    return dict(tangent_norms=norms,right_left_gaps=gaps,
+    return dict(full_step_relative_errors=errors,tangent_norms=norms,right_left_gaps=gaps,
                 natural_work_tangent=[x["source_tangent_J"] for x in rec],
                 field_remainder=[x["nonlinear_field"]["even_metric"] for x in rec],
                 branch_crossings=[x["branch_crossings"] for x in rec])
