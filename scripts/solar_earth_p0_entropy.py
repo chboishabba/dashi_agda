@@ -226,6 +226,71 @@ def midpoint_directional(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
                 analytical_tangent_on_selected_branch=True)
 
 
+
+def midpoint_polarized(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+                       external_force,constitutive):
+    """Power-conjugate original nonlinear dispersive memory and entropy solve.
+
+    Uses the existing nonlinear midpoint at each constitutive iteration.
+    The shared signed trace T removes T*(p1-p0) from electromagnetic
+    displacement and uses T.T * midpoint_field as material effort.
+    Switching work is charged explicitly, never hidden as natural work.
+    """
+    from scipy.optimize import root
+    T=csr_matrix(constitutive["trace"])
+    p0=np.asarray(constitutive["state"],float)
+    a0=np.asarray(constitutive["a0"],float)
+    a1=np.asarray(constitutive["a1"],float)
+    eta=np.asarray(constitutive["eta"],float)
+    beta=np.asarray(constitutive["beta"],float)
+    m=len(p0)
+    if (T.shape!=(n,m) or any(z.shape!=(m,) for z in (a0,a1,eta,beta))
+        or np.any(a0<=0) or np.any(a1<=0) or np.any(eta<=0)
+        or np.any(beta<0) or not all(np.isfinite(z).all() for z in
+        (p0,a0,a1,eta,beta,T.data))):
+        raise ValueError("positive causal material support")
+    external_force=np.asarray(external_force,float)
+    if external_force.shape!=x0.shape or not np.isfinite(external_force).all():
+        raise ValueError("coupled force support")
+    def energy_p(p,a):
+        return float(np.sum(a*p*p/2+beta*p**4/4))
+    def solve_field(p):
+        backreaction=np.r_[np.asarray(T@(p-p0))/dt,
+                            np.zeros(len(x0)-n)]
+        return midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,
+                        external_force=external_force-backreaction)
+    def residual(p):
+        y,_,_=solve_field(p)
+        em=(x0[:n]+y[:n])/2
+        grad=(a0+a1)*(p0+p)/4+beta*(p0+p)*(p0*p0+p*p)/4
+        return eta*(p-p0)/dt+grad-T.T@em
+    sol=root(residual,p0,method="hybr",options={"xtol":1e-11})
+    if not np.isfinite(sol.x).all():
+        raise ValueError("nonfinite coupled polarization")
+    p1=sol.x
+    res=residual(p1)
+    y,Eadv,data=solve_field(p1)
+    dp=p1-p0
+    em=(x0[:n]+y[:n])/2
+    effort=np.asarray(T.T@em).reshape(-1)
+    switch=float(np.dot(a1-a0,(p0*p0+p1*p1)/4))
+    relaxation=float(np.dot(eta,dp*dp)/dt)
+    storage=energy_p(p1,a1)-energy_p(p0,a0)
+    exchange=float(np.dot(effort,dp))
+    balance=float(storage-exchange+relaxation-switch)
+    scale=max(np.linalg.norm(effort),np.linalg.norm(eta*dp/dt),
+              np.linalg.norm((a0+a1)*(p0+p1)/4),1e-30)
+    if np.linalg.norm(res)>1e-8*scale+1e-12 or abs(balance)>1e-9*max(
+            abs(storage),abs(exchange),abs(relaxation),abs(switch),1e-25):
+        raise ValueError("coupled nonlinear polarization not converged")
+    return y,Eadv,data,dict(state=p1,storage_change_J=storage,
+        modulation_work_J=switch,relaxation_J=relaxation,
+        field_to_polarization_J=exchange,
+        equation_residual=float(np.linalg.norm(res)),
+        energy_identity_error_J=balance,
+        power_conjugate_trace=True,physical_admission=False)
+
+
 def deposit_heat(N,E,V,c,theta,ref,heat):
     """Distribute cell heat by positive species heat-capacity weights."""
     if not np.isfinite(heat).all() or np.any(heat<0): raise ValueError('nonnegative irreversible heat')
