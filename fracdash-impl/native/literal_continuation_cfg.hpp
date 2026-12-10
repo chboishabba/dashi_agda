@@ -43,6 +43,12 @@ struct GenerationEditPorts {
 class Builder{
     Layout l_;
     std::vector<std::size_t> drains_;
+    G::GuardFibres guards_;
+    void guard(std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,bool restore=false,std::vector<G::Delta> extra={}){
+        G::GuardArm a{p().rules.size(),target,lane,threshold,restore,std::move(extra)};
+        pair(q,target,a.first(),a.second());guards_[q].push_back(std::move(a));
+    }
+
     G::Compiled& p(){return l_.base.rules;}
     std::size_t fresh(){
         need(p().controls<1000000,"control cap");return p().controls++;
@@ -92,7 +98,7 @@ class Builder{
         const auto c=l_.currentGeneration,n=l_.nextGeneration,r=l_.generationRank,d=l_.generationDigit;
         q=scaleLane(q,r,3);
         auto loop=fresh(),digit=fresh(),end=fresh();
-        pair(q,loop);pair(loop,digit,{{c,1,true}},{{c,1,false}});pair(loop,end);
+        pair(q,loop);guard(loop,digit,c,1,true);guard(loop,end,c,0);
         digit=popLane(digit,c,d,2);
         digit=scaleLane(digit,r,3);
         auto add=fresh();pair(digit,add,{{r,1,false}});
@@ -107,9 +113,9 @@ class Builder{
         auto loop=fresh(),done=fresh(),one=fresh(),zero=fresh();
         pair(q,loop);auto a=popLane(loop,r,d,3);
         // trit 2 -> bit 1; trit 1 -> bit 0; trit 0 -> delimiter.
-        pair(a,one,{{d,2,true}});
-        pair(a,zero,{{d,1,true}});
-        pair(a,done);
+        guard(a,one,d,2);
+        guard(a,zero,d,1);
+        guard(a,done,d,0);
         auto b=scaleLane(one,c,2);pair(b,loop,{{c,1,false}});
         pair(scaleLane(zero,c,2),loop);
         return done;
@@ -178,12 +184,10 @@ public:
         // Descending exact remainder selection. Invalid site codes dead-end
         // in a distinguished nonboundary state; unreachable from valid seed.
         auto invalid=fresh();
-        if(!l_.sites.empty())pair(dispatch,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
-        else pair(dispatch,invalid);
+        guard(dispatch,invalid,l_.siteLane,static_cast<unsigned>(l_.sites.size()));
         for(std::size_t k=l_.sites.size();k-->0;){
             auto q=fresh();
-            if(k)pair(dispatch,q,{{l_.siteLane,static_cast<unsigned>(k),true}});
-            else pair(dispatch,q);
+            guard(dispatch,q,l_.siteLane,static_cast<unsigned>(k));
             const auto& site=l_.source[l_.sites[k]];
             if(site.op==T::Op::callLocal){
                 for(std::size_t j=site.b;j-->0;){
@@ -211,7 +215,7 @@ public:
             }else if(row.op==T::Op::ret){
                 auto q=fresh(),failure=trap(i,T::Fault::stack);
                 // Sentinel 1 is the only empty value on admitted paths.
-                pair(i,q,{{l_.stack,3,true}},{{l_.stack,3,false}});pair(i,failure);
+                guard(i,q,l_.stack,3,true);guard(i,failure,l_.stack,0);
                 q=move(q,row.a,l_.arg);
                 if(epochs)q=popGeneration(q);
                 for(std::size_t j=0;j<regs;++j)q=drain(q,j,1);
@@ -220,7 +224,7 @@ public:
                 auto q=fresh();pair(i,q);
                 q=copyAdd(q,row.a,l_.arg);q=copyAdd(q,row.b,l_.arg);
                 auto overflow=fresh(),ok=fresh(),failure=trap(i,T::Fault::overflow);
-                pair(q,overflow,{{l_.arg,256,true}});pair(q,ok);
+                guard(q,overflow,l_.arg,256);guard(q,ok,l_.arg,0);
                 // On fault discard only private sum scratch, never dst,
                 // wrap witness, memory, effects or continuation.
                 pair(drain(overflow,l_.arg,1),failure);
@@ -232,13 +236,12 @@ public:
                 // Threshold guards in descending order, restoring the
                 // tested index in a fresh stage BEFORE the selected action.
                 // Zero extent faults unconditionally.
-                if(row.literal==0){pair(q,failure);}
+                if(row.literal==0){guard(q,failure,index,0);}
                 else{
-                    if(row.literal<256)pair(q,failure,{{index,row.literal,true}},{{index,row.literal,false}});
+                    if(row.literal<256)guard(q,failure,index,row.literal,true);
                     for(unsigned k=row.literal;k-->0;){
                         auto action=fresh();
-                        if(k)pair(q,action,{{index,k,true}},{{index,k,false}});
-                        else pair(q,action);
+                        guard(q,action,index,k,true);
                         const auto address=regs+base+k;
                         auto next=load?assign(action,address,row.dst):assign(action,row.a,address);
                         pair(next,success[i]);
@@ -248,13 +251,14 @@ public:
                 auto failure=trap(i,T::Fault::stack);
                 // Empty halt has no applicable fraction. Nonempty halt
                 // traps with no change to stack/register/memory lanes.
-                pair(i,failure,{{l_.stack,3,true}},{{l_.stack,3,false}});
+                guard(i,failure,l_.stack,3,true);
             }
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p());
         for(auto i:drains_)G::validateGeneratedDrain(p(),i);
+        G::validateGeneratedGuards(p(),guards_);
     }
     // Append a finite original-rule macro for a fixed coordinate and
     // runtime ancestor depth. Its reverse stack uses the same radix chart,
@@ -285,9 +289,7 @@ public:
             return l_.siteRadix==1?q:pushOn(q,stack,l_.siteLane,l_.siteRadix);
         };
         auto dispatch=[&](std::size_t q,std::size_t k,std::size_t dest){
-            if(k)pair(q,dest,{{l_.siteLane,static_cast<unsigned>(k),true}},
-                            {{l_.siteLane,static_cast<unsigned>(k),false}});
-            else pair(q,dest);
+            guard(q,dest,l_.siteLane,static_cast<unsigned>(k),true);
         };
         auto owned=[&](std::size_t k){
             const auto& row=l_.source[l_.sites[k]];
@@ -295,17 +297,17 @@ public:
         };
         // Refuse a non-byte replacement before changing the rank.
         auto badValue=fresh();
-        pair(entry,badValue,{{value,256,true}},{{value,256,false}});
+        guard(entry,badValue,value,256,true);
         pair(drain(badValue,depth,1),failure);
-        pair(entry,loop,{{suffix,1,false}});
+        guard(entry,loop,value,0,false,{{suffix,1,false}});
         auto nonempty=fresh(),skip=fresh(),target=fresh();
-        pair(loop,nonempty,{{l_.stack,2,true}},{{l_.stack,2,false}});
-        pair(loop,badRestore);
-        pair(nonempty,skip,{{depth,1,true}});pair(nonempty,target);
+        guard(loop,nonempty,l_.stack,2,true);
+        guard(loop,badRestore,l_.stack,0);
+        guard(nonempty,skip,depth,1);guard(nonempty,target,depth,0);
         const auto regs=l_.base.registers;
         for(bool selected:{false,true}){
             auto q=sitePop(selected?target:skip,l_.stack);
-            pair(q,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+            guard(q,invalid,l_.siteLane,static_cast<unsigned>(l_.sites.size()));
             for(std::size_t k=l_.sites.size();k-->0;){
                 auto a=fresh();dispatch(q,k,a);
                 const auto n=owned(k);
@@ -328,10 +330,10 @@ public:
         for(bool ok:{false,true}){
             const auto restore=ok?goodRestore:badRestore;
             auto nonemptySuffix=fresh(),emptySuffix=fresh();
-            pair(restore,nonemptySuffix,{{suffix,2,true}},{{suffix,2,false}});
-            pair(restore,emptySuffix);
+            guard(restore,nonemptySuffix,suffix,2,true);
+            guard(restore,emptySuffix,suffix,0);
             auto q=sitePop(nonemptySuffix,suffix);
-            pair(q,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+            guard(q,invalid,l_.siteLane,static_cast<unsigned>(l_.sites.size()));
             for(std::size_t k=l_.sites.size();k-->0;){
                 auto a=fresh();dispatch(q,k,a);
                 for(std::size_t j=0;j<regs+owned(k);++j){
@@ -347,6 +349,7 @@ public:
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p());
         for(auto i:drains_)G::validateGeneratedDrain(p(),i);
+        G::validateGeneratedGuards(p(),guards_);
         return {entry,success,failure,depth,value,suffix};
     }
     // Resolve stable owner identity to the actual current relative depth
@@ -377,13 +380,13 @@ public:
         equal(entry,holder,l_.currentGeneration,holderOK,refuse);
         pair(copyAdd(holderOK,l_.generationRank,rank),search);
         auto nonempty=fresh();
-        pair(search,nonempty,{{rank,2,true}},{{rank,2,false}});
-        pair(search,refuse);
+        guard(search,nonempty,rank,2,true);
+        guard(search,refuse,rank,0);
         // Reopen exactly one generation using the base-3 delimiter
         // and least-significant-first bit word used by call/return.
         auto loop=fresh(),one=fresh(),zero=fresh(),decoded=fresh();
         pair(nonempty,loop);auto q=popLane(loop,rank,digit,3);
-        pair(q,one,{{digit,2,true}});pair(q,zero,{{digit,1,true}});pair(q,decoded);
+        guard(q,one,digit,2);guard(q,zero,digit,1);guard(q,decoded,digit,0);
         pair(scaleLane(one,candidate,2),loop,{{candidate,1,false}});
         pair(scaleLane(zero,candidate,2),loop);
         auto miss=fresh();
@@ -396,6 +399,7 @@ public:
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p());
         for(auto i:drains_)G::validateGeneratedDrain(p(),i);
+        G::validateGeneratedGuards(p(),guards_);
         return {edit,entry,owner,holder};
     }
     Layout finish(){return std::move(l_);}

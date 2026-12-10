@@ -12,7 +12,7 @@ namespace dashi::fractran::graph {
 enum class Kind { input, constant, add };
 struct Cell { Kind kind; std::size_t a=0,b=0; };
 using Graph=std::vector<Cell>;
-struct Delta { std::size_t lane; unsigned count; bool consume; };
+struct Delta { std::size_t lane; unsigned count; bool consume; bool operator==(const Delta&)const=default; };
 struct Rule { std::size_t source,target; std::vector<Delta> delta; };
 struct State {
     std::size_t pc=0;
@@ -94,6 +94,41 @@ inline void validateGeneratedDrain(const Compiled& c,std::size_t i){
             throw std::invalid_argument("generated drain aliased lane");
     }
 }
+// A transient emitter contract, not an additional serialized rule table.
+// Guard arms retain original ordinal, tested lane, threshold, successor,
+// and exact first/second fraction effects. Zero is the default arm.
+struct GuardArm {
+    std::size_t ordinal,target,lane;
+    unsigned threshold;
+    bool restore;
+    std::vector<Delta> extra;
+    std::vector<Delta> first()const{
+        std::vector<Delta> d;
+        if(threshold)d.push_back({lane,threshold,true});
+        d.insert(d.end(),extra.begin(),extra.end());return d;
+    }
+    std::vector<Delta> second()const{
+        return restore&&threshold?std::vector<Delta>{{lane,threshold,false}}:std::vector<Delta>{};
+    }
+};
+using GuardFibres=std::map<std::size_t,std::vector<GuardArm>>;
+inline void validateGeneratedGuards(const Compiled& c,const GuardFibres& guards){
+    for(const auto& [q,arms]:guards){
+        if(arms.empty()||q>=c.controls||c.index[q].size()!=arms.size())
+            throw std::invalid_argument("generated guard fibre extent");
+        for(std::size_t k=0;k<arms.size();++k){
+            const auto& a=arms[k];
+            if(a.lane>c.scratch||a.ordinal%2||a.ordinal>=c.rules.size()||
+               c.rules.size()-a.ordinal<2||c.index[q][k]!=a.ordinal||
+               (k&&(arms[k-1].lane!=a.lane||arms[k-1].threshold<=a.threshold)))
+                throw std::invalid_argument("generated guard priority");
+            const auto& first=c.rules[a.ordinal];const auto& second=c.rules[a.ordinal+1];
+            if(first.source!=q||first.target!=second.source||second.target!=a.target||
+               first.delta!=a.first()||second.delta!=a.second())
+                throw std::invalid_argument("generated guard effect");
+        }
+    }
+}
 inline Counter word(unsigned n) {Counter c;while(n--)c.increment();return c;}
 inline Compiled compile(const Graph& g,std::size_t inputs) {
     if(g.empty()||g.size()>(std::numeric_limits<std::size_t>::max()-1)/24)
@@ -119,6 +154,11 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
         c.rules.push_back({q,stage,std::move(d)});
         c.rules.push_back({stage,target,{}});
     };
+    GuardFibres guards;
+    auto guard=[&](std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,std::vector<Delta> extra={}){
+        GuardArm a{c.rules.size(),target,lane,threshold,false,std::move(extra)};
+        pair(q,target,a.first());guards[q].push_back(std::move(a));
+    };
     std::vector<std::size_t> drains;
     auto loop=[&](std::size_t q,std::size_t lane,std::vector<Delta> products){
         drains.push_back(c.rules.size());
@@ -134,13 +174,14 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
         loop(q+2,x.b,{{c.scratch,1,false},{i,1,false}});
         loop(q+3,c.scratch,{{x.b,1,false}});
         // Exact exponent guard >=256, not a separate integer-mod operation.
-        pair(q+4,q+5,{{i,256,true},{g.size()+i,1,false}});
-        pair(q+4,q+5,{});
+        guard(q+4,q+5,i,256,{{g.size()+i,1,false}});
+        guard(q+4,q+5,i,0);
     }
     c.index.resize(c.controls);
     for(std::size_t i=0;i<c.rules.size();++i)c.index[c.rules[i].source].push_back(i);
     validateGeneratedPairs(c);
     for(auto i:drains)validateGeneratedDrain(c,i);
+    validateGeneratedGuards(c,guards);
     return c;
 }
 inline State seed(const Compiled& c,const std::vector<unsigned>& input) {

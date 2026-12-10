@@ -79,6 +79,23 @@ int main(){
     rejectDrain([](auto& x){std::swap(x.rules[0],x.rules[2]);std::swap(x.rules[1],x.rules[3]);});
     rejectDrain([](auto& x){x.rules[4].source=x.rules[0].source;});
     need(drainRefused==5);
+    const G::GuardFibres guards{{4,{{16,5,2,256,false,{{5,1,false}}},{18,5,2,0,false,{}}}}};
+    G::validateGeneratedGuards(generated,guards);
+    std::size_t guardRefused=0;
+    auto rejectGuard=[&](auto change){
+        auto bad=generated;change(bad);
+        bad.index.assign(bad.controls,{});
+        for(std::size_t i=0;i<bad.rules.size();++i)bad.index.at(bad.rules[i].source).push_back(i);
+        G::validateGeneratedPairs(bad);
+        try{G::validateGeneratedGuards(bad,guards);}
+        catch(const std::invalid_argument&){++guardRefused;return;}
+        throw std::logic_error("admitted malformed guard fibre");
+    };
+    rejectGuard([](auto& x){x.rules[16].delta[0].count=255;});
+    rejectGuard([](auto& x){x.rules[16].delta[1].lane=4;});
+    rejectGuard([](auto& x){x.rules[17].delta.push_back({2,256,false});});
+    rejectGuard([](auto& x){std::swap(x.rules[16],x.rules[18]);std::swap(x.rules[17],x.rules[19]);});
+    need(guardRefused==4);
     need(cases==75&&refused==11);
-    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<"\n";
+    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<" guard_refused="<<guardRefused<<"\n";
 }

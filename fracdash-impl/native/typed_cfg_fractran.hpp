@@ -24,6 +24,12 @@ inline unsigned readWord(const Counter& c){
 class Builder {
     CompiledCFG c_;
     std::vector<std::size_t> drains_;
+    G::GuardFibres guards_;
+    void guard(std::size_t q,std::size_t target,std::size_t lane,unsigned threshold,bool restore=false,std::vector<G::Delta> extra={}){
+        G::GuardArm a{c_.rules.rules.size(),target,lane,threshold,restore,std::move(extra)};
+        pair(q,target,a.first(),a.second());guards_[q].push_back(std::move(a));
+    }
+
     std::size_t fresh(){
         if(c_.rules.controls>=1000000)throw std::length_error("CFG control budget");
         return c_.rules.controls++;
@@ -102,8 +108,8 @@ class Builder {
             q=copyAdd(q,a,c_.temp);q=copyAdd(q,b,c_.temp);
             q=clear(q,c_.wrap);
             auto n=fresh();
-            pair(q,n,{{c_.temp,256,true},{c_.wrap,1,false}});
-            pair(q,n);
+            guard(q,n,c_.temp,256,false,{{c_.wrap,1,false}});
+            guard(q,n,c_.temp,0);
             q=clear(n,d);n=fresh();
             drain(q,n,c_.temp,{{d,1,false}});
             edge(n,r.yes);break;}
@@ -114,8 +120,8 @@ class Builder {
             auto a=reg(r.a),yes=fresh(),no=fresh();
             // Consume and restore one unit in separate fractions, so
             // reduction of a literal fraction cannot erase the test.
-            pair(q,no,{{a,1,true}},{{a,1,false}});
-            pair(q,yes);
+            guard(q,no,a,1,true);
+            guard(q,yes,a,0);
             edge(yes,r.yes);edge(no,r.no);break;}
         case T::Op::emit:edge(assign(q,reg(r.a),c_.effect),r.yes);break;
         case T::Op::halt:break; // no applicable fraction at this source PC
@@ -146,6 +152,7 @@ public:
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
         G::validateGeneratedPairs(c_.rules);
         for(auto i:drains_)G::validateGeneratedDrain(c_.rules,i);
+        G::validateGeneratedGuards(c_.rules,guards_);
     }
     CompiledCFG finish(){return std::move(c_);}
 };
