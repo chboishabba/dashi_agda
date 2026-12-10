@@ -324,6 +324,7 @@ module GeneratedDrain (k b c u v : Nat) where
     event (state leaving r y z) ≡ just (3 , state done r y z)
   leaveOrdinal r y z = refl
 
+  -- No local block rule at done. The ambient next block can execute.
   doneNoRule : (r y z : Nat) → event (state done r y z) ≡ nothing
   doneNoRule r y z = refl
 
@@ -358,3 +359,115 @@ module GeneratedDrain (k b c u v : Nat) where
       (trans (runNext n (pair scan) (embed (n * amount + r) d))
         (trans (cong (next (pair scan)) (Clock.T.transfer n r d))
           (exit r (n * 1 + d) small)))
+
+
+  -- Exact original ordinals when the block starts at any table offset.
+  -- The native drain gate checks the global control fibre [i , i+2]
+  -- and the unique private stages [i+1] and [i+3].
+  eventAt : Nat → State → Maybe (Nat × State)
+  eventAt i s = Ordered.scan (Ordered.enumerate i rows) s
+
+  takeAt : (i r y z : Nat) →
+    eventAt i (state loop (amount + r) y z) ≡ just (i , state taken r (b + y) (c + z))
+  takeAt i r y z rewrite consumePlus amount r = refl
+
+  returnAt : (i r y z : Nat) →
+    eventAt i (state taken r y z) ≡ just (suc i , state loop r y z)
+  returnAt i r y z = refl
+
+  fallbackAt : (i r y z : Nat) → r < amount →
+    eventAt i (state loop r y z) ≡ just (suc (suc i) , state leaving r y z)
+  fallbackAt i r y z small rewrite consumeBelow amount r small = refl
+
+  leaveAt : (i r y z : Nat) →
+    eventAt i (state leaving r y z) ≡ just (suc (suc (suc i)) , state done r y z)
+  leaveAt i r y z = refl
+
+  drainFromSeed : (n r : Nat) → r < amount →
+    run (double (suc n)) scan (state loop (n * amount + r) u v) ≡
+    just (state done r (n * b + u) (n * c + v))
+  drainFromSeed n r small = trans (maximalDrain n r zero small)
+    (cong (λ j → just (state done r (j * b + u) (j * c + v)))
+      (trans (+-identityʳ (n * 1)) (*-identityʳ n)))
+
+-- Unit drains are the actual clear, copy and move primitives. This
+-- specializes the concrete rule proof, not the abstract fire premise.
+module UnitDrain (b c u v : Nat) where
+  module D = GeneratedDrain 0 b c u v
+
+  exact : (n : Nat) →
+    run (double (suc n)) D.scan (D.state D.loop n u v) ≡
+    just (D.state D.done zero (n * b + u) (n * c + v))
+  exact n = trans
+    (cong (λ x → run (double (suc n)) D.scan (D.state D.loop x u v))
+      (sym (trans (+-identityʳ (n * 1)) (*-identityʳ n))))
+    (D.drainFromSeed n zero (s≤s z≤n))
+
+-- The actual wide Builder::push emits scale-out, scale-back, digit move.
+-- These are local stage witnesses; the native table provides the wiring
+-- and lane renaming. The existing Radix.popPush owns the arithmetic
+-- inverse. No assertion that all ambient source macros are yet proved.
+module EmittedPush (k s d : Nat) where
+  base : Nat
+  base = suc k
+  module Out = UnitDrain base zero zero zero
+  module Back = UnitDrain 1 zero zero zero
+  module Digit = UnitDrain 1 zero (s * base) zero
+
+  scaleOut : run (double (suc s)) Out.D.scan (Out.D.state Out.D.loop s zero zero) ≡
+    just (Out.D.state Out.D.done zero (s * base) zero)
+  scaleOut = trans (Out.exact s)
+    (cong₂ (λ x y → just (Out.D.state Out.D.done zero x y))
+      (+-identityʳ (s * base))
+      (trans (+-identityʳ (s * zero)) (*-zeroʳ s)))
+
+  scaleBack : run (double (suc (s * base))) Back.D.scan
+    (Back.D.state Back.D.loop (s * base) zero zero) ≡
+    just (Back.D.state Back.D.done zero (s * base) zero)
+  scaleBack = trans (Back.exact (s * base))
+    (cong₂ (λ x y → just (Back.D.state Back.D.done zero x y))
+      (trans (+-identityʳ ((s * base) * 1)) (*-identityʳ (s * base)))
+      (trans (+-identityʳ ((s * base) * zero)) (*-zeroʳ (s * base))))
+
+  module B = Radix k
+
+  digitMove : run (double (suc d)) Digit.D.scan
+    (Digit.D.state Digit.D.loop d (s * base) zero) ≡
+    just (Digit.D.state Digit.D.done zero (B.push s d) zero)
+  digitMove = trans (Digit.exact d)
+    (cong₂ (λ x y → just (Digit.D.state Digit.D.done zero x y))
+      (cong (_+ (s * base)) (*-identityʳ d))
+      (trans (+-identityʳ (d * zero)) (*-zeroʳ d)))
+
+-- Builder::pop emits quotient drain, remainder move and quotient move.
+-- Parameter q is the exact quotient, r the exact remainder. No
+-- physical execution cost bound is inferred from the literal clock.
+module EmittedPop (k q r : Nat) where
+  base : Nat
+  base = suc k
+  module Quot = GeneratedDrain k 1 zero zero zero
+  module Rem = UnitDrain 1 zero zero zero
+  module Restore = UnitDrain 1 zero zero zero
+
+  quotientDrain : r < base →
+    run (double (suc q)) Quot.scan (Quot.state Quot.loop (q * base + r) zero zero) ≡
+    just (Quot.state Quot.done r q zero)
+  quotientDrain small = trans (Quot.drainFromSeed q r small)
+    (cong₂ (λ x y → just (Quot.state Quot.done r x y))
+      (trans (+-identityʳ (q * 1)) (*-identityʳ q))
+      (trans (+-identityʳ (q * zero)) (*-zeroʳ q)))
+
+  remainderMove : run (double (suc r)) Rem.D.scan (Rem.D.state Rem.D.loop r zero zero) ≡
+    just (Rem.D.state Rem.D.done zero r zero)
+  remainderMove = trans (Rem.exact r)
+    (cong₂ (λ x y → just (Rem.D.state Rem.D.done zero x y))
+      (trans (+-identityʳ (r * 1)) (*-identityʳ r))
+      (trans (+-identityʳ (r * zero)) (*-zeroʳ r)))
+
+  quotientMove : run (double (suc q)) Restore.D.scan
+    (Restore.D.state Restore.D.loop q zero zero) ≡
+    just (Restore.D.state Restore.D.done zero q zero)
+  quotientMove = trans (Restore.exact q)
+    (cong₂ (λ x y → just (Restore.D.state Restore.D.done zero x y))
+      (trans (+-identityʳ (q * 1)) (*-identityʳ q))
+      (trans (+-identityʳ (q * zero)) (*-zeroʳ q)))
