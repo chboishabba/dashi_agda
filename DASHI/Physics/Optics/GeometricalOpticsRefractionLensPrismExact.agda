@@ -251,3 +251,19 @@ module PlanarFacetJacobian where
       -q (u *q a +q v *q b +q w *q c)
     ≡ u *q da +q v *q db +q w *q dc
   barycentricDefect u v w a b c da db dc = solve-∀
+
+
+-- Smooth-to-facet optical residual: ray map x+(D+h)s(grad h).
+-- The analytic nonexpansiveness of s, C² interpolation estimates,
+-- and Fresnel power bound are separate real-analysis obligations.
+-- This exact rational identity isolates the two residual channels
+-- to which those bounds must be applied, without inverse Jacobians.
+module SmoothProjectionResidual where
+  open import Data.Rational.Base using (ℚ) renaming
+    (_+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  projectionDifference : ∀ (D h h′ s s′ : ℚ) →
+    (D +q h′) *q s′ -q (D +q h) *q s
+    ≡ (h′ -q h) *q s +q (D +q h′) *q (s′ -q s)
+  projectionDifference D h h′ s s′ = solve-∀
