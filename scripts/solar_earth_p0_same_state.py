@@ -121,6 +121,8 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
     schedule, not a physically validated actuator. No implicit entropy sink.
     """
     if len(arms)!=2:raise ValueError("baseline and candidate")
+    if retain_pencils and common.get("polarization") is not None:
+        raise ValueError("material pencil alone omits dynamic polarization")
     a=np.asarray(incident,float);dt=np.asarray(dt,float)
     if dt.ndim!=1 or not len(dt) or a.ndim!=2 or len(a)!=len(dt) or np.any(dt<=0) or not np.isfinite(dt).all() or not np.isfinite(a).all():
         raise ValueError("common incident history")
@@ -131,6 +133,16 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
     if Pwave.shape!=(len(x0),a.shape[1]) or not common.get("source_frame_receipt") or not common.get("state_frame_receipt"):
         raise ValueError("common source/state frame")
     start=initial_store(base,x0,N0,P0,U0,E0,m,form,vol,eos)
+    polar0=common.get("polarization")
+    if polar0 is not None:
+        p0=np.asarray(polar0["state"],float)
+        aa=np.asarray(polar0["a0"],float)
+        beta=np.asarray(polar0["beta"],float)
+        trace=csr_matrix(polar0["trace"])
+        if trace.shape!=(len(x0),len(p0)) or aa.shape!=p0.shape or beta.shape!=p0.shape:
+            raise ValueError("shared polarization chart")
+        polar_start=float(np.sum(aa*p0*p0/2+beta*p0**4/4))
+        start+=polar_start
     results=[]
     for arm in arms:
         x,N,P,U,o,E=[v.copy() for v in (x0,N0,P0,U0,o0,E0)]
@@ -142,28 +154,64 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
         recovery=float(arm.get("material_recovery",0.))
         if not np.isfinite(recovery) or not 0<=recovery<=1:raise ValueError("material recovery")
         eta=float(arm["eta"])
+        pschedule=None
+        pstate=None
+        pinitial=None
+        plast=None
+        precovery=float(arm.get("polarization_recovery",0.))
+        if not np.isfinite(precovery) or not 0<=precovery<=1:
+            raise ValueError("polarization recovery")
+        if polar0 is not None:
+            pschedule=np.asarray(arm["polarization_schedule"],float)
+            if (pschedule.shape!=(len(dt)+1,len(p0)) or
+                not np.isfinite(pschedule).all() or np.any(pschedule<=0) or
+                not np.array_equal(pschedule[0],aa)):
+                raise ValueError("common initial constitutive parameter and full schedule")
+            pstate=p0.copy();pinitial=pstate.copy();plast=pschedule[0].copy()
+        elif "polarization_schedule" in arm:
+            raise ValueError("polarization schedule without common shared material chart")
         # Explicit independent cost lower/upper; includes pump,
         # maintenance, heat handling and all other external charges.
         costs=arm["cost_J"]
         if set(costs)!={"pump","maintenance","heat_handling","other"}:raise ValueError("cost partition")
         bounds=np.array(list(costs.values()),float)
         if bounds.shape!=(4,2) or np.any(bounds[:,0]<0) or np.any(bounds[:,0]>bounds[:,1]) or not np.isfinite(bounds).all():raise ValueError("cost interval")
-        sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
+        sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J","modulation_work_J","polarization_relaxation_J"),0.)
         prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.;outgoing_energy=0.;unrecovered=0.
+        modulation_charge=0.;unrecovered_modulation=0.;max_polarization_identity=0.
         max_inventory_excursion=0.;max_momentum_excursion=0.
         history=[];pencils=[]
         def snapshot(t):
             return dict(time_s=float(t),field=x.copy().tolist(),inventory=N.copy().tolist(),
                         momentum=P.copy().tolist(),thermal_pool=U.copy().tolist(),
-                        boundary_charge=o.copy().tolist(),entropy=E.copy().tolist())
+                        boundary_charge=o.copy().tolist(),entropy=E.copy().tolist(),
+                        **({"polarization_state":pstate.copy().tolist(),
+                            "constitutive_parameter":plast.copy().tolist()}
+                           if pstate is not None else {}))
         if retain_history:history.append(snapshot(0.))
         elapsed=0.
         for j,h in enumerate(dt):
             wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
+            polar_step=(dict(polar0,state=pstate,a0=pschedule[j],
+                             a1=pschedule[j+1]) if pstate is not None else None)
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
-                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j],retain_pencil=retain_pencils)
+                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j],
+                      material_force=force[j],retain_pencil=retain_pencils,
+                      polarization=polar_step)
             if retain_pencils:pencils.append(z['pencil'])
-            for k in sums:sums[k]+=z[k]
+            for k in sums:
+                sums[k]+=(z["polarization"]["modulation_work_J"] if k=="modulation_work_J" and polar_step is not None else
+                          z["polarization"]["relaxation_J"] if k=="polarization_relaxation_J" and polar_step is not None else
+                          0. if k in ("modulation_work_J","polarization_relaxation_J") else z[k])
+            if polar_step is not None:
+                pm=z["polarization"]
+                pstate=np.asarray(pm["state"],float)
+                plast=pschedule[j+1].copy()
+                signed=pm["modulation_work_J"]
+                modulation_charge+=max(0.,signed)-precovery*max(0.,-signed)
+                unrecovered_modulation+=(1-precovery)*max(0.,-signed)
+                max_polarization_identity=max(max_polarization_identity,
+                       abs(pm["energy_identity_error_J"]))
             w=z["material_work_by_species_J"]
             # No free cross-channel recovery through an unspecified bus.
             positive=float(np.maximum(w,0).sum());negative=float(np.maximum(-w,0).sum())
@@ -181,7 +229,11 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
                 frame.update(incident=a[j].tolist(),outgoing=np.asarray(z["outgoing"]).tolist(),
                     natural_J=float(z["natural_J"]),receiver_J=float(z["receiver_J"]),
                     loss_J=float(z["loss"]),material_work_J=float(z["signed_material_work_J"]),
-                    external_heat_J=float(z["external_heat_J"]))
+                    external_heat_J=float(z["external_heat_J"]),
+                    modulation_work_J=(float(z["polarization"]["modulation_work_J"])
+                        if polar_step is not None else 0.),
+                    polarization_relaxation_J=(float(z["polarization"]["relaxation_J"])
+                        if polar_step is not None else 0.))
                 port=Pwave.T@xm; receiver_trace=V.T@xm
                 path_voltage=np.asarray(L.T@xm);edge_charge=z["transfer"]@q
                 edge_work=path_voltage*edge_charge
@@ -197,24 +249,41 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
             rows.append(dict(step=j,energy_error=z["energy_error"],gauss_error=z["gauss_error"],
                              natural_J=z["natural_J"],useful_J=z["useful_J"],loss_J=z["loss"],
                              signed_material_work_J=z["signed_material_work_J"],external_heat_J=z["external_heat_J"],
-                             entropy_production=t["entropy_production"],external_entropy=t["external_entropy"]))
+                             entropy_production=t["entropy_production"],
+                             external_entropy=t["external_entropy"],
+                             modulation_work_J=(z["polarization"]["modulation_work_J"]
+                                 if polar_step is not None else 0.),
+                             polarization_relaxation_J=(z["polarization"]["relaxation_J"]
+                                 if polar_step is not None else 0.)))
         finish=initial_store(base,x,N,P,U,E,m,form,vol,eos)
+        if pstate is not None:
+            finish+=float(np.sum(plast*pstate*pstate/2+beta*pstate**4/4))
         # Each returned coordinate remains visible; not replace by a single
         # scalar store residual (equal energy does not imply restoration).
         residuals={k:float(np.linalg.norm(v-w)) for k,v,w in zip(
           ("field","inventory","momentum","thermal_pool","boundary_charge","entropy"),
           (x,N,P,U,o,E),(x0,N0,P0,U0,o0,E0))}
+        if pstate is not None:
+            residuals["polarization_state"]=float(np.linalg.norm(pstate-pinitial))
+            residuals["constitutive_parameter"]=float(np.linalg.norm(plast-aa))
         req=reverse_heat(N,E,E0,vol,*eos)
         supplied_energy=float(np.maximum(Qheat,0).sum())
         # Charge at least positive injected thermal energy; heat handling
         # interval must represent additional expenditure, no export credit.
-        c=bounds.sum(axis=0)+supplied_energy+actuator_charge
+        c=bounds.sum(axis=0)+supplied_energy+actuator_charge+modulation_charge
         net=(sums["useful_J"]-c[1],sums["useful_J"]-c[0])
         results.append(dict(**sums,net_diagnostic_J=net,external_cost_J=c.tolist(),
-                    material_actuator_charge_J=actuator_charge, outgoing_energy_J=outgoing_energy,
+                    material_actuator_charge_J=actuator_charge,
+                    modulation_actuator_charge_J=modulation_charge,
+                    unrecovered_modulation_work_J=unrecovered_modulation,
+                    max_polarization_identity_error_J=max_polarization_identity,
+                    outgoing_energy_J=outgoing_energy,
                     unrecovered_material_work_J=unrecovered, exported_heat_J=float(np.maximum(-Qheat,0).sum()),
                     independent_cost_J=bounds.sum(axis=0).tolist(),storage_change_J=finish-start,
-                    energy_balance_J=finish-start+sums["receiver_J"]+sums["loss"]-sums["natural_J"]-sums["external_heat_J"]-sums["signed_material_work_J"],
+                    energy_balance_J=finish-start+sums["receiver_J"]+sums["loss"]
+                       +sums["polarization_relaxation_J"]-sums["natural_J"]
+                       -sums["external_heat_J"]-sums["signed_material_work_J"]
+                       -sums["modulation_work_J"],
                     max_step_energy_error=max_energy,max_gauss_error=max_gauss,
                     entropy_balance=float(E.sum()-E0.sum()-prod-sums["external_entropy"]),
                     entropy_production=prod,restoration_residuals=residuals,
@@ -226,7 +295,9 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
     b,z=results
     incident_energy=float(np.sum(dt[:,None]*a*a))
     for result in results:
-        leak=result["outgoing_energy_J"]+result["loss"]+result["parasitic_J"]+result["exported_heat_J"]+result["unrecovered_material_work_J"]
+        leak=result["outgoing_energy_J"]+result["loss"]+result["parasitic_J"]
+        leak+=result["polarization_relaxation_J"]+result["exported_heat_J"]
+        leak+=result["unrecovered_material_work_J"]+result["unrecovered_modulation_work_J"]
         # Retain storage difference until actual restoration. Same incident
         # energy in both arms; difference of leakage is the restored contrast.
         ledger=[incident_energy-leak-result["storage_change_J"]-c for c in result["independent_cost_J"][::-1]]
@@ -235,7 +306,9 @@ def paired_history(common, arms, incident, dt, retain_history=False, retain_penc
     lo=z["net_diagnostic_J"][0]-b["net_diagnostic_J"][1]
     hi=z["net_diagnostic_J"][1]-b["net_diagnostic_J"][0]
     contrast={k:float(z[k]-b[k]) for k in ("natural_J","receiver_J","useful_J","loss",
-        "parasitic_J","exported_heat_J","unrecovered_material_work_J","storage_change_J")}
+        "parasitic_J","exported_heat_J","unrecovered_material_work_J",
+        "modulation_work_J","polarization_relaxation_J",
+        "unrecovered_modulation_work_J","storage_change_J")}
     return dict(baseline=b,candidate=z,absolute_J=z["net_diagnostic_J"],incremental_J=(lo,hi),
                 matched_work_contrast=contrast,
                 incident_reference_energy_J=float(np.sum(dt[:,None]*a*a)),
@@ -261,11 +334,21 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
     if force.shape!=(len(dt),*np.shape(common["momentum"])) or heat.shape!=(len(dt),*np.shape(common["entropy"])):
         raise ValueError("full control schedules")
     zero=dict(arm,material_force_schedule=np.zeros_like(force),heat_schedule=np.zeros_like(heat))
+    if common.get("polarization") is not None:
+        schedule=np.asarray(arm["polarization_schedule"],float)
+        if schedule.shape!=(len(dt)+1,len(common["polarization"]["state"])):
+            raise ValueError("polarization schedule support")
+        initial=np.asarray(common["polarization"]["a0"],float)
+        zero["polarization_schedule"]=np.tile(initial,(len(dt)+1,1))
     # Non-pump charges are not silently removed from control arms.
     # Pump cost alone is absent in zero-control arms.
     zero["cost_J"]=dict(arm["cost_J"],pump=[0.,0.])
     f=force.copy();q=heat.copy();f[pump_off_step:]=0.;q[pump_off_step:]=0.
     off=dict(arm,material_force_schedule=f,heat_schedule=q,cost_J=off_cost_J)
+    if common.get("polarization") is not None:
+        switched=schedule.copy()
+        switched[pump_off_step+1:]=switched[pump_off_step]
+        off["polarization_schedule"]=switched
     ab=paired_history(common,[zero,arm],np.zeros_like(a),dt,retain_history=True)
     cd=paired_history(common,[zero,arm],a,dt,retain_history=True)
     ef=paired_history(common,[zero,off],a,dt,retain_history=True)
@@ -275,6 +358,8 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
         raise ValueError("common baseline replay mismatch")
     A,B,C,D=(arms[k] for k in ("neither","natural_only","controller_only","both"))
     names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    if common.get("polarization") is not None:
+        names=names+("polarization_state","constitutive_parameter")
     residuals=[]
     for frames in zip(*(x["history"] for x in (A,B,C,D))):
         residuals.append(dict(time_s=frames[0]["time_s"],**{
@@ -295,6 +380,7 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
             for k in ("edge_voltage_midpoint","edge_charge","edge_work","transfer"):
                 residuals[j][k]=(np.asarray(frames[3][k])-np.asarray(frames[1][k])-np.asarray(frames[2][k])+np.asarray(frames[0][k])).tolist()
     keys=("natural_J","receiver_J","useful_J","loss","signed_material_work_J",
+          "modulation_work_J","polarization_relaxation_J",
           "external_heat_J","storage_change_J")
     return dict(scope="MATCHED_NONLINEAR_REFERENCE_HISTORY_NOT_PHYSICAL_ADMISSION",
         source_frame_receipt=common["source_frame_receipt"],state_frame_receipt=common["state_frame_receipt"],
@@ -417,6 +503,8 @@ def trajectory_directional(common,arm,incident,dt,material_force_direction,
     source/receiver trace; no claimed RF actuator or periodic restoration.
     """
     from solar_earth_p0_path_inertial import advance_directional
+    if common.get("polarization") is not None:
+        raise ValueError("trajectory tangent needs dynamic polarization Jacobian")
     a=np.asarray(incident,float);hs=np.asarray(dt,float)
     force=np.asarray(arm["material_force_schedule"],float)
     dforce=np.asarray(material_force_direction,float)
