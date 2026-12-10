@@ -148,3 +148,87 @@ zeroHiddenCoordinateCommutes visible =
     canonicalRationalDefectSquare
     (visible , 0ℚ)
     refl
+
+
+-- A concrete conservative finite-volume seam. The balanced equality
+-- retains signed transfer without using truncated Nat subtraction in
+-- the proof. The shared face must be the SAME integrated flux.
+module FiniteFluxSeam where
+  open import Data.Nat.Base using (ℕ; zero; suc; _∸_) renaming (_+_ to _+n_)
+  open import Data.Empty using (⊥)
+  import Data.Nat.Properties as N
+  open import Relation.Binary.PropositionalEquality using (sym; cong₂)
+
+  cancelLeft : ∀ f a b → f +n a ≡ f +n b → a ≡ b
+  cancelLeft zero a b p = p
+  cancelLeft (suc f) a b p = cancelLeft f a b (N.suc-injective p)
+
+  exchange : ∀ a b c → a +n (b +n c) ≡ b +n (a +n c)
+  exchange a b c =
+    trans (sym (N.+-assoc a b c))
+      (trans (cong (λ x → x +n c) (N.+-comm a b))
+        (N.+-assoc b a c))
+
+  reorder : ∀ a b c d → (a +n b) +n (c +n d) ≡ b +n ((a +n c) +n d)
+  reorder a b c d =
+    trans (N.+-assoc a b (c +n d))
+      (trans (exchange a b (c +n d))
+        (cong (λ x → b +n x) (sym (N.+-assoc a c d))))
+
+  mergeBalance : ∀ a b a′ b′ l f r →
+    a′ +n f ≡ a +n l →
+    b′ +n r ≡ b +n f →
+    (a′ +n b′) +n r ≡ (a +n b) +n l
+  mergeBalance a b a′ b′ l f r p q =
+    cancelLeft f ((a′ +n b′) +n r) ((a +n b) +n l)
+      (trans (sym (reorder a′ f b′ r))
+        (trans (cong₂ _+n_ p q)
+          (trans (N.+-comm (a +n l) (b +n f))
+            (trans (reorder b f a l)
+              (cong (λ x → f +n (x +n l)) (N.+-comm b a))))))
+
+  -- Concrete integer finite-volume counterexample. Incoming and
+  -- outgoing fluxes are exact on the three admitted cell values.
+  data Cell : Set where
+    empty medium full : Cell
+
+  amount : Cell → ℕ
+  amount empty = 0
+  amount medium = 4
+  amount full = 8
+
+  flux : Cell → ℕ
+  flux empty = 0
+  flux medium = 1
+  flux full = 4
+
+  step : Cell → Cell → ℕ
+  step prev u = (amount u +n flux prev) ∸ flux u
+
+  block : Cell → Cell → Cell → ℕ
+  block a b c = amount a +n amount b +n amount c
+
+  nextBlock : Cell → Cell → Cell → Cell → ℕ
+  nextBlock prev a b c = step prev a +n step a b +n step b c
+
+  sameOldMass : block medium medium medium ≡ block empty medium full
+  sameOldMass = refl
+
+  uniformNext : nextBlock medium medium medium medium ≡ 12
+  uniformNext = refl
+
+  variedNext : nextBlock medium empty medium full ≡ 9
+  variedNext = refl
+
+  differentNext :
+    nextBlock medium medium medium medium ≡ nextBlock medium empty medium full →
+    ⊥
+  differentNext ()
+
+  -- No deterministic mean-only step can produce both exact outcomes.
+  noMassOnlyStep : (g : ℕ → ℕ) →
+    (∀ a b c → g (block a b c) ≡ nextBlock medium a b c) →
+    ⊥
+  noMassOnlyStep g law = differentNext
+    (trans (sym (law medium medium medium))
+      (trans (cong g sameOldMass) (law empty medium full)))
