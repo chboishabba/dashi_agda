@@ -6,6 +6,7 @@ module DASHI.ComputerScience.HyperfabricVariableClockSimulationExact where
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
+import DASHI.ComputerScience.HyperfabricIndexedPriorityExact as I
 
 data Status : Set where
   live halted trapped : Status
@@ -61,3 +62,79 @@ module Compose (S V : Set) (step : S → S) (scan : V → Maybe V)
       in history (clock m + elapsed h) (target h)
          (runJoin (clock m) (elapsed h) v (endpoint m) (target h)
            (exact m) (replay h))
+
+
+-- Concrete emitted-table seam: each local step retains its original
+-- global ordinal and the complete control fibre. This instantiates the
+-- existing priority owner and A.run; no alternative execution semantics.
+-- Classical ordered counter-machine/FRACTRAN simulation is prior art.
+-- The finite ordinal list is a logical witness, not a demand to expand
+-- a compressed native segment. Producer/table instantiation remains open.
+module Emitted (V R : Set) (apply : R → V → Maybe V)
+  (sameControl : V → R → Bool)
+  (miss : (v : V) (r : R) → sameControl v r ≡ false → apply r v ≡ nothing)
+  (rules : List R) (boundary : V → Bool) where
+
+  module P = I.Indexed V R apply sameControl miss
+
+  eraseEvent : Maybe P.Event → Maybe V
+  eraseEvent nothing = nothing
+  eraseEvent (just (ordinal , v)) = just v
+
+  scan : V → Maybe V
+  scan v = eraseEvent (P.global rules v)
+
+  originalEvent : (v w : V) (local : List P.Entry) (ordinal : Nat) →
+    P.fibre v (P.enumerate zero rules) ≡ P.fibre v local →
+    P.scan local v ≡ just (ordinal , w) →
+    P.global rules v ≡ just (ordinal , w)
+  originalEvent v w local ordinal fibre chosen =
+    trans (P.localInAmbient rules local v fibre) chosen
+
+  -- The tail may stop ONLY at a declared boundary, and every interior
+  -- pre-state is non-boundary. Hence a positive macro cannot silently
+  -- cross an earlier original source/trap boundary.
+  data Tail : V → Nat → List Nat → V → Set where
+    finish : ∀ {v} → boundary v ≡ true → Tail v zero [] v
+    advance : ∀ {v w t n ordinal ordinals} {local : List P.Entry} →
+      boundary v ≡ false →
+      P.fibre v (P.enumerate zero rules) ≡ P.fibre v local →
+      P.scan local v ≡ just (ordinal , w) →
+      Tail w n ordinals t →
+      Tail v (suc n) (ordinal ∷ ordinals) t
+
+  runTail : ∀ {v n ordinals t} → Tail v n ordinals t →
+    A.run n scan v ≡ just t
+  runTail (finish gate) = refl
+  runTail (advance {v = v} {w = w} {ordinal = ordinal} {local = local}
+    interior fibre chosen rest)
+    rewrite originalEvent v w local ordinal fibre chosen = runTail rest
+
+  data LocalMacro : V → Nat → List Nat → V → Set where
+    zeroBoundary : ∀ {v} → boundary v ≡ true →
+      P.global rules v ≡ nothing → LocalMacro v zero [] v
+    enter : ∀ {v w t n ordinal ordinals} {local : List P.Entry} →
+      boundary v ≡ true →
+      P.fibre v (P.enumerate zero rules) ≡ P.fibre v local →
+      P.scan local v ≡ just (ordinal , w) →
+      Tail w n ordinals t →
+      LocalMacro v (suc n) (ordinal ∷ ordinals) t
+
+  runMacro : ∀ {v n ordinals t} → LocalMacro v n ordinals t →
+    A.run n scan v ≡ just t
+  runMacro (zeroBoundary gate stopped) = refl
+  runMacro (enter {v = v} {w = w} {ordinal = ordinal} {local = local}
+    gate fibre chosen rest)
+    rewrite originalEvent v w local ordinal fibre chosen = runTail rest
+
+  -- The actual source decoder/authority must supply the entire successor
+  -- relation, including status, effects, owned frames and generation.
+  -- In particular zeroBoundary alone does not establish source halt.
+  module Source (S : Set) (step : S → S) (status : S → Status)
+    (Rel : S → V → Set) where
+    module C = Compose S V step scan status Rel
+
+    asMacro : (s : S) → ∀ {v n ordinals t} →
+      LocalMacro v n ordinals t → Rel (step s) t → C.Macro s v
+    asMacro s {n = n} {t = t} witness related =
+      C.macro n t (runMacro witness) related

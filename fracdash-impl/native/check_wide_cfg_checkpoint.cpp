@@ -26,6 +26,83 @@ N::typed_cfg::Input fixture(unsigned depth){
     };
     x.seed.regs={T::Word(depth),T::Word(17),T::Word(9)};x.seed.memory={T::Word(91)};return x;
 }
+// Compare an accelerated macro to the actual emitted ordered table,
+// without asking the accelerator to certify its own expansion. The
+// source/trap boundary must be the FIRST one reached, not just an equal
+// later endpoint. Explicitly retain the zero-clock source halt.
+void checkOriginalMacro(const H::L::Layout& l,H::G::State& g,T::State& source,
+                        H::L::EpochHistory& epochs,std::size_t& transitions){
+    const Nat cap=100000;
+    const auto m=H::L::step(l,g,cap);assert(m);
+    auto direct=g;Nat count=0;
+    for(const auto& segment:m->segments){
+        assert(segment.repeats>0);
+        for(Nat j=0;j<segment.repeats;++j){
+            for(auto ordinal:segment.word){
+                auto event=H::G::scan(l.base.rules,direct);
+                assert(event.second&&event.first==ordinal);
+                direct=std::move(*event.second);++count;++transitions;
+                assert(count<=m->clock);
+                if(count<m->clock)
+                    assert(direct.pc>=l.source.size()&&!H::L::trapSource(l,direct.pc));
+            }
+        }
+    }
+    assert(count==m->clock&&direct==m->endpoint);
+    if(count==0){
+        assert(m->halted&&l.source[source.pc].op==T::Op::halt);
+        assert(!H::G::scan(l.base.rules,g).second);
+    }else{
+        assert(!m->halted&&(direct.pc<l.source.size()||H::L::trapSource(l,direct.pc)));
+        assert(!H::L::step(l,g,count-1));
+    }
+    const auto op=l.source[source.pc].op;
+    auto expected=T::step(l.source,source);
+    assert(H::L::observe(l,*m,source)==expected);
+    if(l.epochs){
+        epochs=H::L::epochStep(epochs,op,expected.status);
+        assert(epochs.suspended.size()==expected.stack.size());
+        assert(H::L::epochMatches(l,direct,epochs));
+    }
+    source=std::move(expected);g=std::move(direct);
+}
+std::size_t checkOriginalMacros(){
+    using enum T::Op;
+    std::size_t transitions=0;
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
+        // Checked success and overflow, including aliased destination,
+        // followed by the real skeleton's simultaneous phi swap.
+        for(auto dst:{0u,1u,2u})for(auto a:{0u,1u,127u,255u})for(auto b:{0u,1u,128u,255u}){
+            T::Program p={row(checkedAdd,dst,0,1,0,{1,{{0,1},{1,0}}}),row(halt)};
+            T::State source;source.regs={T::Word(a),T::Word(b),T::Word(17)};
+            auto l=H::L::compile(p,3,0,packing,true);auto g=H::L::seed(l,source);
+            H::L::EpochHistory epochs;
+            while(source.status==T::Status::live)
+                checkOriginalMacro(l,g,source,epochs,transitions);
+        }
+        // Original threshold selection, restoration of tested register,
+        // and both in-range and out-of-range source observations.
+        for(auto op:{loadIndexed,storeIndexed})for(auto index:{0u,1u,2u,255u}){
+            T::Program p={op==loadIndexed?row(op,0,1,0,2,{1,{}}):
+                                           row(op,0,0,1,2,{1,{}}),row(halt)};
+            T::State source;source.regs={T::Word(9),T::Word(index)};
+            source.memory={T::Word(23),T::Word(31)};
+            auto l=H::L::compile(p,2,2,packing,true);auto g=H::L::seed(l,source);
+            H::L::EpochHistory epochs;
+            while(source.status==T::Status::live)
+                checkOriginalMacro(l,g,source,epochs,transitions);
+        }
+        // Tiny real call/return path, in both stack charts, with live
+        // generation issuance/restoration and the final zero-clock halt.
+        T::Program p={row(call,0,0,0,0,{2,{}},{1,{}}),row(halt),row(ret)};
+        T::State source;source.regs={T::Word(7)};
+        auto l=H::L::compile(p,1,0,packing,true);auto g=H::L::seed(l,source);
+        H::L::EpochHistory epochs;
+        for(int i=0;i<3;++i)checkOriginalMacro(l,g,source,epochs,transitions);
+        assert(source.status==T::Status::halted&&epochs.current==0&&epochs.next==2);
+    }
+    return transitions;
+}
 int main(int argc,char** argv){try{
     if(argc==3&&std::string_view(argv[1])=="fixture"){
         auto b=N::typed_cfg::encode(fixture(16));std::ofstream o(argv[2],std::ios::binary);
@@ -34,6 +111,7 @@ int main(int argc,char** argv){try{
     }
     if(argc>1)return H::cli::run(argc,argv);
     const Nat cap=Nat(1)<<4096;
+    const auto originalTransitions=checkOriginalMacros();
     std::size_t histories=0,sourcePoints=0,microPoints=0,refused=0,bytesDense=0,bytesPadded=0,disk=0;
     for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){
         auto x=fixture(32);auto wire=N::typed_cfg::encode(x);H::Session h(wire,packing);
@@ -159,6 +237,6 @@ int main(int argc,char** argv){try{
         ++histories;
     }
     std::cout<<"histories="<<histories<<" source_points="<<sourcePoints<<" micro_points="<<microPoints
-      <<" refused="<<refused<<" disk="<<disk<<" dense_bytes="<<bytesDense<<" padded_bytes="<<bytesPadded<<"\n";
+      <<" original_transitions="<<originalTransitions<<" refused="<<refused<<" disk="<<disk<<" dense_bytes="<<bytesDense<<" padded_bytes="<<bytesPadded<<"\n";
     return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
