@@ -21,6 +21,18 @@ def green_block(C, support, dt, tol=1e-13):
         T=H@T; K+=T[s,:].toarray(); k+=1
     return K,dict(degree=k,bound=q**(k+1)/(1-q),sparse_products=work,block_entries=len(s)**2)
 
+def affordable_extent(cap,budget,cost,iterations=52):
+    """Convex cost on [0,cap], cost(0)=0; return feasible lower endpoint."""
+    if cap<0 or budget<0:raise ValueError('negative cap/budget')
+    if cost(cap)<=budget:return cap
+    lo,hi=0.,cap
+    for _ in range(iterations):
+        mid=(lo+hi)/2
+        if mid==lo or mid==hi:break
+        if cost(mid)<=budget:lo=mid
+        else:hi=mid
+    return lo
+
 class ReactiveColumn:
     # normalized carriers: neutral, positive, electron, negative; heavy nuclei and charge
     def __init__(self,nx,nz,G,C,nodes,dt,green=None):
@@ -63,16 +75,12 @@ class ReactiveColumn:
                 # Local heavy-ion displacement also changes the incident edge Hodge.
                 edges=self.active_incident[int(i)] if sp!=2 else np.array([i])
                 oldm=self.m[edges].copy()
-                for retry in range(64):
-                    impulse=z*s*amount; self.pop[donor,sp]=old_donor-amount;self.pop[recv,sp]=old_recv+amount;self.D[i]=d-impulse
-                    heat=(d*d-self.D[i]**2)/(2*self.m[i]);newm=self.local_mass(edges)
-                    rev=float(np.sum(self.D[edges]**2*(1/newm-1/oldm))/2)
-                    if rev<=self.heat[donor]+heat: break
-                    amount*=.5
-                else:
-                    # Zero transfer is always affordable in a valid input state.
-                    amount=impulse=heat=rev=0.;newm=oldm;self.D[i]=d
-                    self.pop[donor,sp]=old_donor;self.pop[recv,sp]=old_recv
+                def trial(x):
+                    impulse=z*s*x; self.pop[donor,sp]=old_donor-x;self.pop[recv,sp]=old_recv+x;self.D[i]=d-impulse
+                    heat=impulse*(2*d-impulse)/(2*self.m[i]);newm=self.local_mass(edges)
+                    rev=float(np.sum(self.D[edges]**2*(oldm-newm)/(newm*oldm))/2)
+                    return impulse,heat,newm,rev
+                amount=affordable_extent(amount,self.heat[donor],lambda x: (lambda r:r[3]-r[1])(trial(x)));impulse,heat,newm,rev=trial(amount)
                 self.m[edges]=newm;self.heat[donor]+=heat-rev;drift_heat+=heat;revision+=rev
                 transfers.append([int(i),int(sp),int(donor),int(recv),float(proposal),float(amount),float(proposal-amount),float(impulse),int(np.sign(impulse)),bool(impulse==0),float(heat),float(rev)])
         # Local conservative reactions: ionization, attachment, electron recombination,
@@ -85,13 +93,11 @@ class ReactiveColumn:
                 proposed=self.dt*rates[k] if react else 0.; neg=delta<0; limited=min(proposed,float(np.min(self.pop[v,neg]/(-delta[neg])))); extent=limited
                 oldpop=self.pop[v].copy(); oldchem=self.chem()[v]; oldm=self.m[edges].copy()
                 # At fixed D the only changed field energy is on incident edges.
-                for retry in range(64):
-                    self.pop[v]=oldpop+extent*delta; newm=self.local_mass(edges)
-                    rev=float(np.sum(self.D[edges]**2*(1/newm-1/oldm))/2); ch=float(self.chem()[v]-oldchem)
-                    if rev+ch<=self.heat[v]: break
-                    extent*=.5
-                else:
-                    extent=rev=ch=0.;newm=oldm;self.pop[v]=oldpop
+                def trial(x):
+                    self.pop[v]=oldpop+x*delta;newm=self.local_mass(edges)
+                    rev=float(np.sum(self.D[edges]**2*(oldm-newm)/(newm*oldm))/2);ch=float(x*(.8*delta[1]-.15*delta[3]))
+                    return newm,rev,ch
+                extent=affordable_extent(extent,self.heat[v],lambda x:sum(trial(x)[1:]));newm,rev,ch=trial(extent)
                 self.m[edges]=newm;self.heat[v]-=rev+ch;revision+=rev;chemical+=ch
                 reactions.append([int(v),k,float(proposed),float(extent),float(proposed-extent),bool(extent==0),float(rev),float(ch)])
         gauss=float(np.max(abs(-self.G.T@self.D-self.external-self.charge())))
