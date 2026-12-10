@@ -1,5 +1,10 @@
 # Clay selected-actor completion plan — 7 December 2026
 
+## 10 December 2026 — scalar spectral square and actual annealed affine remainder (L5 only)
+
+[Proof scalar.square.1–3 / SR1–5](https://github.com/chboishabba/dashi_agda/blob/61675a0f1ff26cb33e6d62daff205c4f569c17ca/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md), [Paper 3](https://github.com/chboishabba/dashi_agda/blob/833422be1158cd129c51f66b0c8bc04e664e7b92/Docs/papers/live/Paper3YangMillsClayDraft.md). Exact nonfactorability of the slow spectral observation under a monotone half-Lipschitz readout: equal coarse readouts can have different future nonlinear spectral responses. Actual SU2 singleton normalized energy mean has affine part c_beta+s_beta delta with 1-s_beta=O(beta^-2), and nonlinear remainder O(beta^-3) in every fixed original-law Lp under P.355/P.98, including deterministic disjoint singleton product bounds without exterior independence. Complete separated signed second-decrement comparison error <=C W² beta^-3 and generated same-source soft-band norm error <=C W beta^-3 on the stated bounded-coefficient-mass and actual reference-representative class. These are local signed approximation payments at the mesh limit, not physical propagation of the coherent deficit, arbitrary calibrated dense words, or an identification of eliminated and generated restricted spectra. Retain P.93/P.98 overlapping, collective/zero-grade and regular outer responses, and do not add a mandatory spectral commutation condition. Sole original L5/P.408 common physical exponent remains OPEN. 104 exact rational and 45 approximate radial diagnostics passed; committed checker blob 4bef39388a417c6d613f8682f204a18d45d62508 matches local execution. No kernel, independent acceptance, CI, master mutation or merge; both Clay flags false.
+
+
 
 ## 10 December 2026 — signed covariance square: exact conditional deletion, sole L5 unchanged
 
