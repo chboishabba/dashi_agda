@@ -869,3 +869,62 @@ module OrientedSceneForest where
       (high left + high right)) ≡
       (high rest + (high left + high right)))
   openSource = RetainedActiveSourceCut.replaceChildren
+
+
+-- Weighted positive comparison. Integer numerators at a common
+-- denominator; the real embedding and positive scale are external.
+module WeightedSceneComparison where
+  import Data.Nat.Properties as N
+
+  record Atom (radius : Nat) : Set where
+    constructor atom
+    field
+      coefficient weight magnitude : Nat
+      magnitudeBound : magnitude ≤ radius * weight
+  open Atom
+
+  weightedMass : ∀ {r} → List (Atom r) → Nat
+  weightedMass [] = 0
+  weightedMass (a ∷ as) = coefficient a * weight a + weightedMass as
+
+  response : ∀ {r} → List (Atom r) → Nat
+  response [] = 0
+  response (a ∷ as) = coefficient a * magnitude a + response as
+
+  reassociate : ∀ a r w → a * (r * w) ≡ r * (a * w)
+  reassociate a r w =
+    trans (sym (N.*-assoc a r w))
+      (trans (cong (λ x → x * w) (N.*-comm a r))
+        (N.*-assoc r a w))
+
+  weightedBound : ∀ r (as : List (Atom r)) →
+    response as ≤ r * weightedMass as
+  weightedBound r [] rewrite N.*-zeroʳ r = ≤-refl
+  weightedBound r (a ∷ as)
+    rewrite N.*-distribˡ-+ r (coefficient a * weight a) (weightedMass as) =
+      +-mono-≤
+        (≤-trans (R.scaleBound (coefficient a) (magnitudeBound a))
+          (≤-reflexive (reassociate (coefficient a) r (weight a))))
+        (weightedBound r as)
+
+  -- If the complete weighted row has a checked budget, the same
+  -- budget controls the response to every field with this majorant.
+  admittedRow : ∀ r (as : List (Atom r)) budget →
+    weightedMass as ≤ budget → response as ≤ r * budget
+  admittedRow r as budget p =
+    ≤-trans (weightedBound r as) (R.scaleBound r p)
+
+  -- An old field and an additive correction are not a same-revision
+  -- meet until the translated witness is identified with the new one.
+  -- For signed corrections, an explicit common translation precedes
+  -- this nonnegative numerator seam.
+  transportedMeet : (old correction prior : Enclosed) →
+    value (plus old correction) ≡ value prior → Enclosed
+  transportedMeet old correction prior eq =
+    meetSame (plus old correction) prior eq
+
+  transportedRetainsPrior : ∀ old correction prior eq →
+    (low prior ≤ low (transportedMeet old correction prior eq)) ×
+    (high (transportedMeet old correction prior eq) ≤ high prior)
+  transportedRetainsPrior old correction prior eq =
+    meetRetainsRight (plus old correction) prior eq
