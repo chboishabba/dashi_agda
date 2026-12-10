@@ -1019,3 +1019,35 @@ calibration, native/Agda kernel and resident Vulkan acceptance.
 Source-written proofs remain unexecuted. Classical positive
 matrix scaling, Neumann series and perturbation theory attribution
 retained in native PRIOR_ART.md. No CI or GPU execution.
+
+
+## Closed opaque first-hit angular ownership and visual demo
+
+Native f08ecfdc adds explicit closed opaque oriented scene mode:
+all other declared surfaces are two-sided occluders of open legs,
+back-facing surfaces absorb. Joint weighted mass <= max source
+weight, after reflectance, can intersect the complete pair row
+upper bound. eb45f76d and d4d0fac8 add retained five-face outward
+hemisphere cuts, cosine Jacobian z/(pi |d|^4), conservative nearest
+opaque-hit labels, unresolved common mass cap, camera query and
+domain field hull. FirstHitAngularCover (ecf6dc9a) proves finite
+exclusive labels, eligible support <= complete support and positive
+joint field cap, not analytic solid-angle integration, null seams,
+complete geometric first-hit or machine correctness. Material edits
+retain angular cells; blocker edits currently clear them while
+pair cuts still reopen selectively. Native and kernel unexecuted.
+Independent exact rational model 6ff7dfe7: 20 scenes, 6400 cells,
+7011 resolved exact ray checks, 19200 Jacobian checks, 20 unit mass
+enclosures; axis-aligned sampled control, not native or continuum.
+
+Demo-first gates in native roadmap: local build/Agda verification;
+first actual native CPU spectral image; nontrivial admitted surface
+coverage and explicit unresolved status; retained camera/tile
+presentation; resident Vulkan on target; then general path/frame
+closure, rough and coupled coherent/diffuse. Native integration
+oriented_visual_demo.rs (89884f15, 9802623d) is source-written with
+coarse/refined/moved-warm/moved-cold and actual CIE code comparisons.
+Independent actual NumPy visual target 08a35f77 / 25e43893 (720
+quadrature sites, 96x64, 2696 changed pixels) is a sampled floating
+reference, not native/continuum acceptance. No native frame output,
+CI or GPU qualification claimed.
