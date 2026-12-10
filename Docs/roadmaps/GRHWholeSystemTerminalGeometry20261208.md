@@ -10,6 +10,9 @@ deployment or production security claim. No CI or merge.
 
 ## 0. Controlling phase and deliverable ledger — 10 December 2026
 
+**Scope correction (latest):** RH/crypto research in DASHI only. Prior SLR product work is historical and not an active lane here. See the final actual strip-width zero-count entry below.
+
+
 ### Current controlling correction — all-mass inverse, sharp refinement, literal-wire vertical cut
 
 Actual specialist entry 86152814, original teleodynamics #1590
@@ -2696,3 +2699,98 @@ or append-safe publication with measured replay/byte costs and
 power-loss qualification where feasible. Preserve original
 independent analytic curvature frontier and local pinned
 EP1/EP3 import/axiom gate. No CI or merge.
+
+
+### 10 December — scope correction: DASHI RH/crypto only; actual strip-width zero count
+
+Do not continue SLR product persistence or V3 resident development
+on this research request. Preserve previous branches unchanged; P0
+research priority is the actual analytic RH/GRH source, public
+arithmetic proof obligations, and DASHI owners. Local formal acceptance
+remains separate; no CI or merge.
+
+Reopened existing actual completed-divisor and reflection owners:
+GRHEPActualHadamardExact fe8fef17, GRHEPActualReflectionExact
+b85b7e71, GRHEPCanonicalKernelExact, GRHEPShiftedWidthMassExact
+88c7a3cf and GRHEPShiftedCountExact. Independent RH #116
+7f8f4b7c centeredHorizontalCurvatureAt remains the original
+finite curvature observer; #1533 add4ded6 same-object bridge
+retained. Classical Hadamard/Poisson identity (not a novelty
+claim): https://openmaths.org/courses/NT-DIRL/NT-DIRL-07.html ;
+DLMF https://dlmf.nist.gov/25.10 . Existing PNT+, zeta23,
+Mathlib and EP attribution retained.
+
+For a=Re(rho)-1/2 and y=Im(rho)-t, w>1/2, actual real paired
+reciprocal kernel K=(w-a)/((w-a)^2+y^2)+(w+a)/((w+a)^2+y^2).
+Both widths positive on the actual open strip. K0=2w/(w^2+y^2).
+Exact residual
+ K-K0=2w a^2(w^2-a^2-3y^2)/
+       [(w^2+y^2)((w-a)^2+y^2)((w+a)^2+y^2)].
+For a != 0, sign reverses at 3y^2=w^2-a^2. Entire-line mass
+of either kernel is 2pi; scalar area is blind to horizontal
+displacement. Not a claim of actual off-line zeros. For
+b=a^2/w^2 in [0,1), z=y^2/w^2, ratio numerator
+N=(1+z)(1+z-b), denominator P=(1+z+b)^2-4b.
+N-(1-b)P=b[(1-b)(2-b)+(2b-1)z+z^2]>=0
+(split b<=1/2 versus >=1/2). P-(1-b)N=b z(5-b+z)>=0.
+Thus (1-b)K0<=K<=K0/(1-b); normalized polynomial proof
+bodies written, full ratio ordinary derivation. Local positive
+excess for |a|<=w/2, |y|<=w/4 dominates a^2/(4w^3):
+numerator >=9w^3 a^2/8; denominator <=
+(17/16)*(21/16)^2*w^6. This is an explicit curvature
+readout, not a global vanishing bound; outside the near window
+the residual can cancel. More generally finite centered window
+with |gamma|<H: its integral excess is strictly positive for
+a!=0 by strict convexity in each positive endpoint width.
+Full-divisor far contribution must be retained and paid.
+
+Existing [shifted width owner](../support/reference/GRHEPShiftedWidthMassExact.lean)
+eb7ad073/ab4119a1/53e316dd: actualStripTerm, actualStripMass,
+summability by real projection of the already unconditional
+canonical pair, same completed-function identity and same
+explicit right-line cap without GRH. Original critical
+specialization preserved. Local finite multiplicity bound and
+signed cone identities source-written. No external new
+analytic source axiom.
+
+Existing [closed count owner](../support/reference/GRHEPShiftedCountExact.lean)
+add2d06c/43e5b172/c29f98e4: K is half the sum of widthKernel
+at w-a and w+a. Exact original arctan primitive reused on
+each half; only finite sums integrated. For d>0,
+f(v)=atan(d/v) strictly convex on v>0 since
+f''(v)=2dv/(v^2+d^2)^2. At the midpoint:
+ atan(d/(w-a))+atan(d/(w+a)) >= 2 atan(d/w).
+Lean proof uses concavity of atan on Ici 0 and reciprocal
+identity. Thus each actual zero in [-T,T] contributes at
+least 4 atan(d/w) to the integral over [-T-d,T+d],
+EXACTLY the original lower constant, no enlarged width.
+Actual full-strip cap and original log integral yield
+actual_strip_count_upper with unchanged denominator.
+actual_normalized_strip_count and _rpow consume original
+cubic address and scalar polynomial; old GRH-signature
+theorems now delegate to these (unused GRH premise).
+For T>=100000, x=T^(-1/3), R=log(qT/(2pi))-1, original
+N(T)/T <= R/pi+x(.54 R+2.1) is source-written without GRH.
+This removes GRH from the actual closed zero-count step,
+NOT from spectral weighting x^rho or EP prime-error endpoints.
+No claim of independent RH, unconditional EP via this lemma,
+or kernel payment. No new proof owner or alternative contour.
+
+Executed [reference checker](../../scripts/check_grh_shifted_strip_defect.py)
+29a8a042, blob b08a1ce006ba9b28bae05e55ac1d0fc5d7d3757a:
+timeout90 PASS 4 rational symbolic identities, 62725 exact
+Fraction controls, 1 exact second derivative identity, 324
+40-digit mpmath finite-window diagnostics. The latter are
+numerical, not interval or universal proof. No Lean/Lake/Agda
+available. Exact same committed blob confirmed. The plot is
+an illustrative kernel, not real zero observations.
+
+Next actual independent analytic cut: use original
+centeredHorizontalCurvatureAt/actual zero coverage, bound
+the signed near/far aperture defect from the completed source
+without assuming critical-line projection. The right-line
+positive mass cap and total count do NOT force zero curvature.
+Retain actual signed tail; use existing frozen-source Weil
+aperture and original multiplicities. P0 adopted proof/EP
+kernel graph qualification still distinct from independent
+critical-line proof. No SLR modifications this round.
