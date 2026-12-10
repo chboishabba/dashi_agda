@@ -561,6 +561,52 @@ module RankedWords (k : Nat) where
     siteAndPrefixExact extent s ds i bound width
       rewrite frameBySiteExact extent s ds i bound width = refl , refl
 
+    -- Whole variable-width stack reconstruction, not just one frame.
+    -- Stack order is newest first; every frame carries the immutable
+    -- site-selected width and admitted bounded word digits.
+    module Stack (extent : Nat → Nat) where
+      record Frame : Set where
+        constructor frame
+        field
+          site : Nat
+          siteBound : site < S.base
+          words : Digits
+          width : extent site ≡ count words
+      open Frame public
+
+      encode : List Frame → Nat
+      encode [] = 1
+      encode (f ∷ fs) = packFrame (encode fs) (words f) (site f)
+
+      views : List Frame → List (Nat × List Nat)
+      views [] = []
+      views (f ∷ fs) = (site f , values (words f)) ∷ views fs
+
+      depth : List Frame → Nat
+      depth [] = zero
+      depth (_ ∷ fs) = suc (depth fs)
+
+      decode : Nat → Nat → Nat × List (Nat × List Nat)
+      decode zero rank = rank , []
+      decode (suc d) rank with unpackBySite extent rank
+      ... | j , (prefix , ws) with decode d prefix
+      ...   | root , rest = root , ((j , ws) ∷ rest)
+
+      decodeEncode : (fs : List Frame) →
+        decode (depth fs) (encode fs) ≡ (1 , views fs)
+      decodeEncode [] = refl
+      decodeEncode (f ∷ fs)
+        rewrite frameBySiteExact extent (encode fs) (words f) (site f)
+          (siteBound f) (width f) | decodeEncode fs = refl
+
+      -- Equal ranks at the same depth retain every original site and
+      -- saved word, not just the top frame or projected descriptor.
+      sameHistory : (fs gs : List Frame) → depth fs ≡ depth gs →
+        encode fs ≡ encode gs → views fs ≡ views gs
+      sameHistory fs gs de re =
+        cong proj₂ (trans (sym (decodeEncode fs))
+          (trans (cong₂ decode de re) (decodeEncode gs)))
+
 -- Generation rank uses the actual native base-3 delimiter 0 and
 -- bit trits 1/2. Bits below are in POP order (most significant first);
 -- the producer pushes them in reverse. Reuse Radix.popPush, rather

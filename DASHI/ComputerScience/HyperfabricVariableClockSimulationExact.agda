@@ -10,6 +10,7 @@ import DASHI.ComputerScience.HyperfabricIndexedPriorityExact as I
 open import Data.List.Base using (_++_; length)
 open import Data.Vec.Base using (Vec) renaming ([] to v[]; _∷_ to _v∷_)
 import Data.Fin.Base as F
+import Data.Fin.Properties as FP
 import DASHI.ComputerScience.HyperfabricActivationAddressExact as Address
 import DASHI.ComputerScience.HyperfabricGuardedAddressExact as Guard
 open import Relation.Nullary using (yes; no)
@@ -534,6 +535,71 @@ module NumericTable (n : Nat) where
   miss s r eq rewrite eq = refl
 
   module P = I.Indexed State Rule apply sameControl miss
+
+  -- The complete original fibre is independent of the valuation.
+  -- Validate it once per active control, not once per numerical state.
+  fibreAt : (q : Nat) (xs ys : Vec Nat n) (es : List P.Entry) →
+    P.fibre (q , xs) es ≡ P.fibre (q , ys) es
+  fibreAt q xs ys [] = refl
+  fibreAt q xs ys ((i , r) ∷ es) with same q (source r)
+  ... | false = fibreAt q xs ys es
+  ... | true = cong ((i , r) ∷_) (fibreAt q xs ys es)
+
+  -- Every product coordinate must be distinct from the consumed lane.
+  -- No fabricated second or third coordinate is needed for clear/move.
+  data Away (src : F.Fin n) : List Change → Set where
+    none : Away src []
+    more : ∀ {dst k ds} → (src ≡ dst → ⊥) → Away src ds →
+      Away src ((dst , k) ∷ ds)
+
+  producePut : (src : F.Fin n) (ds : List Change) → Away src ds →
+    (x : Nat) (xs : Vec Nat n) →
+    produceAll ds (L.put src x xs) ≡ L.put src x (produceAll ds xs)
+  producePut src [] none x xs = refl
+  producePut src ((dst , k) ∷ ds) (more apart rest) x xs
+    rewrite L.getOther src dst apart x xs
+          | L.putCommute src dst apart x (k + L.get dst xs) xs =
+    producePut src ds rest x (L.put dst (k + L.get dst xs) xs)
+
+  -- Componentwise exact affine gain. Repeated product coordinates
+  -- are supported here, although the native drain gate excludes them.
+  gainAt : F.Fin n → List Change → Nat
+  gainAt l [] = zero
+  gainAt l ((dst , k) ∷ ds) with dst FP.≟ l
+  ... | yes _ = k + gainAt l ds
+  ... | no _ = gainAt l ds
+
+  produceRead : (l : F.Fin n) (ds : List Change) (xs : Vec Nat n) →
+    L.get l (produceAll ds xs) ≡ gainAt l ds + L.get l xs
+  produceRead l [] xs = refl
+  produceRead l ((dst , k) ∷ ds) xs with dst FP.≟ l
+  ... | yes refl
+    rewrite produceRead l ds (L.put l (k + L.get l xs) xs)
+          | L.getPut l (k + L.get l xs) xs =
+    trans (sym (+-assoc (gainAt l ds) k (L.get l xs)))
+      (cong (_+ L.get l xs) (+-comm (gainAt l ds) k))
+  ... | no apart
+    rewrite produceRead l ds (L.put dst (k + L.get dst xs) xs)
+          | L.getOther dst l apart (k + L.get dst xs) xs = refl
+
+  iterateGain : List Change → Nat → Vec Nat n → Vec Nat n
+  iterateGain ds zero xs = xs
+  iterateGain ds (suc m) xs = iterateGain ds m (produceAll ds xs)
+
+  iterateRead : (l : F.Fin n) (ds : List Change) (m : Nat) (xs : Vec Nat n) →
+    L.get l (iterateGain ds m xs) ≡ m * gainAt l ds + L.get l xs
+  iterateRead l ds zero xs = refl
+  iterateRead l ds (suc m) xs
+    rewrite iterateRead l ds m (produceAll ds xs) | produceRead l ds xs =
+    trans (sym (+-assoc (m * gainAt l ds) (gainAt l ds) (L.get l xs)))
+      (cong (_+ L.get l xs) (+-comm (m * gainAt l ds) (gainAt l ds)))
+
+  awayZero : (src : F.Fin n) (ds : List Change) → Away src ds →
+    gainAt src ds ≡ zero
+  awayZero src [] none = refl
+  awayZero src ((dst , k) ∷ ds) (more apart rest) with dst FP.≟ src
+  ... | yes eq = ⊥-elim (apart (sym eq))
+  ... | no _ = awayZero src ds rest
 
 -- Specialization to the emitter's four-row drain, in the same numeric
 -- control/lane representation as all other generated rows.
@@ -1463,3 +1529,138 @@ module GenerationAmbient (V R : Set) (apply : R → V → Maybe V)
     exactNatural : (rank g : Nat) →
       Path (loop (G.T.push rank zero) g) (exit (G.packNatural rank g))
     exactNatural rank g = liftTrace (G.naturalPush rank g)
+
+
+-- The actual four-row emitter contract, over arbitrary finite valuation
+-- lanes and arbitrary ambient table. The three complete fibres are
+-- certified once at an anchor valuation; they transport to ALL vectors.
+-- Unlike the earlier Three chart this handles clear on a one-lane
+-- carrier, moves on two lanes, and capture on three or more lanes.
+module UniformNumericDrain (n k : Nat) (src : F.Fin n) where
+  module N = NumericTable n
+  module L = N.L
+
+  module Block (gains : List N.Change) (apart : N.Away src gains)
+    (loop taken leaving done offset : Nat)
+    (rules : List N.Rule) (isBoundary : Nat → Bool)
+    (anchor : Vec Nat n) where
+
+    amount : Nat
+    amount = suc k
+
+    take : N.Rule
+    take = N.row loop taken ((src , amount) ∷ []) gains
+    back : N.Rule
+    back = N.row taken loop [] []
+    fallback : N.Rule
+    fallback = N.row loop leaving [] []
+    leave : N.Rule
+    leave = N.row leaving done [] []
+
+    module E = Emitted N.State N.Rule N.apply N.sameControl N.miss
+      rules (λ s → isBoundary (proj₁ s))
+
+    loopEntries takenEntries leavingEntries : List N.P.Entry
+    loopEntries = (offset , take) ∷ (suc (suc offset) , fallback) ∷ []
+    takenEntries = (suc offset , back) ∷ []
+    leavingEntries = (suc (suc (suc offset)) , leave) ∷ []
+
+    record Certificate : Set where
+      constructor certificate
+      field
+        loopFibre : N.P.fibre (loop , anchor) (N.P.enumerate zero rules) ≡ loopEntries
+        takenFibre : N.P.fibre (taken , anchor) (N.P.enumerate zero rules) ≡ takenEntries
+        leavingFibre : N.P.fibre (leaving , anchor) (N.P.enumerate zero rules) ≡ leavingEntries
+        loopPrivate : isBoundary loop ≡ false
+        takenPrivate : isBoundary taken ≡ false
+        leavingPrivate : isBoundary leaving ≡ false
+    open Certificate public
+
+    module Checked (cert : Certificate) where
+
+      scanAt : (q : Nat) (xs : Vec Nat n) (entries : List N.P.Entry) →
+        N.P.fibre (q , anchor) (N.P.enumerate zero rules) ≡ entries →
+        N.P.global rules (q , xs) ≡ N.P.scan entries (q , xs)
+      scanAt q xs entries eq =
+        sym (N.P.materializedExact rules (q , xs) entries
+          (sym (trans (N.fibreAt q xs anchor (N.P.enumerate zero rules)) eq)))
+
+      takeLocal : (rest : Nat) (xs : Vec Nat n) →
+        N.P.scan loopEntries (loop , L.put src (amount + rest) xs) ≡
+          just (offset , (taken , L.put src rest (N.produceAll gains xs)))
+      takeLocal rest xs
+        rewrite N.sameSelf loop | L.getPut src (amount + rest) xs
+              | N.K.consumePlus amount rest
+              | L.putPut src (amount + rest) rest xs
+              | N.producePut src gains apart rest xs = refl
+
+      takeEvent : (rest : Nat) (xs : Vec Nat n) →
+        N.P.global rules (loop , L.put src (amount + rest) xs) ≡
+          just (offset , (taken , L.put src rest (N.produceAll gains xs)))
+      takeEvent rest xs =
+        trans (scanAt loop (L.put src (amount + rest) xs) loopEntries (loopFibre cert))
+          (takeLocal rest xs)
+
+      backEvent : (xs : Vec Nat n) →
+        N.P.global rules (taken , xs) ≡ just (suc offset , (loop , xs))
+      backEvent xs =
+        trans (scanAt taken xs takenEntries (takenFibre cert)) local
+        where
+        local : N.P.scan takenEntries (taken , xs) ≡ just (suc offset , (loop , xs))
+        local rewrite N.sameSelf taken = refl
+
+      fallbackLocal : (r : Nat) (xs : Vec Nat n) → r < amount →
+        N.P.scan loopEntries (loop , L.put src r xs) ≡
+          just (suc (suc offset) , (leaving , L.put src r xs))
+      fallbackLocal r xs small
+        rewrite N.sameSelf loop | L.getPut src r xs
+              | N.K.consumeBelow amount r small | N.sameSelf loop = refl
+
+      fallbackEvent : (r : Nat) (xs : Vec Nat n) → r < amount →
+        N.P.global rules (loop , L.put src r xs) ≡
+          just (suc (suc offset) , (leaving , L.put src r xs))
+      fallbackEvent r xs small =
+        trans (scanAt loop (L.put src r xs) loopEntries (loopFibre cert))
+          (fallbackLocal r xs small)
+
+      leaveEvent : (xs : Vec Nat n) →
+        N.P.global rules (leaving , xs) ≡ just (suc (suc (suc offset)) , (done , xs))
+      leaveEvent xs =
+        trans (scanAt leaving xs leavingEntries (leavingFibre cert)) local
+        where
+        local : N.P.scan leavingEntries (leaving , xs) ≡
+          just (suc (suc (suc offset)) , (done , xs))
+        local rewrite N.sameSelf leaving = refl
+
+      ordinals : Nat → List Nat
+      ordinals zero = suc (suc offset) ∷ suc (suc (suc offset)) ∷ []
+      ordinals (suc m) = offset ∷ suc offset ∷ ordinals m
+
+      -- The native maximal drain, with its original ordinal word and
+      -- exact clock, is now proved for every ambient valuation.
+      exact : (m r : Nat) (xs : Vec Nat n) → r < amount →
+        E.Interior (loop , L.put src (m * amount + r) xs)
+          (A.double (suc m)) (ordinals m)
+          (done , L.put src r (N.iterateGain gains m xs))
+      exact zero r xs small =
+        E.tick (loopPrivate cert) (fallbackEvent r xs small)
+          (E.tick (leavingPrivate cert) (leaveEvent (L.put src r xs)) (E.end _))
+      exact (suc m) r xs small rewrite +-assoc amount (m * amount) r =
+        E.tick (loopPrivate cert) (takeEvent (m * amount + r) xs)
+          (E.tick (takenPrivate cert)
+            (backEvent (L.put src (m * amount + r) (N.produceAll gains xs)))
+            (exact m r (N.produceAll gains xs) small))
+
+      -- A coordinate not consumed by the drain has the closed affine
+      -- endpoint, not just an equality of projected local states.
+      endpointRead : (l : F.Fin n) → (src ≡ l → ⊥) →
+        (m r : Nat) (xs : Vec Nat n) →
+        L.get l (L.put src r (N.iterateGain gains m xs)) ≡
+          m * N.gainAt l gains + L.get l xs
+      endpointRead l disjoint m r xs =
+        trans (L.getOther src l disjoint r (N.iterateGain gains m xs))
+          (N.iterateRead l gains m xs)
+
+      residualExact : (m r : Nat) (xs : Vec Nat n) →
+        L.get src (L.put src r (N.iterateGain gains m xs)) ≡ r
+      residualExact m r xs = L.getPut src r (N.iterateGain gains m xs)
