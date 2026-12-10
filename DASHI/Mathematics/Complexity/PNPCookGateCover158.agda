@@ -87,3 +87,54 @@ choiceComplete x (Cook.disjunction f g) =
 rootSound : ∀ {x f b} → Choice x f b → EdgePaid true b → Cook.Satisfiable f
 rootSound {x} c pin = Cook.satisfyingAssignment x
   (trans (choiceSound c) (sym (edgeAgrees true _ pin)))
+
+
+-- §161: numerical parent/port schedule for the same original syntax.
+-- Parent addresses are one-based; nothing is the root pin placeholder.
+-- This is the semantic target of the literal edge tape, not its run proof.
+module SyntaxEdges161 where
+  open import Agda.Builtin.Maybe using (Maybe; nothing; just)
+  open import Data.List.Base using (List; []; _∷_; _++_; length)
+  import Data.List.Properties as ListP
+
+  nodes : Cook.BooleanFormula → Nat
+  nodes (Cook.formulaVar i) = one
+  nodes (Cook.constant b) = one
+  nodes (Cook.negate f) = suc (nodes f)
+  nodes (Cook.conjunction f g) = suc (nodes f + nodes g)
+  nodes (Cook.disjunction f g) = suc (nodes f + nodes g)
+
+  Address : Set
+  Address = Maybe (Nat × Bool)
+
+  records : Cook.BooleanFormula → Nat → Address → List Address
+  records (Cook.formulaVar i) k parent = parent ∷ []
+  records (Cook.constant b) k parent = parent ∷ []
+  records (Cook.negate f) k parent =
+    parent ∷ records f (suc k) (just (k , false))
+  records (Cook.conjunction f g) k parent =
+    parent ∷ (records f (suc k) (just (k , false)) ++
+      records g (suc k + nodes f) (just (k , true)))
+  records (Cook.disjunction f g) k parent =
+    parent ∷ (records f (suc k) (just (k , false)) ++
+      records g (suc k + nodes f) (just (k , true)))
+
+  recordsLength : ∀ f k parent → length (records f k parent) ≡ nodes f
+  recordsLength (Cook.formulaVar i) k parent = refl
+  recordsLength (Cook.constant b) k parent = refl
+  recordsLength (Cook.negate f) k parent =
+    cong suc (recordsLength f (suc k) (just (k , false)))
+  recordsLength (Cook.conjunction f g) k parent =
+    cong suc (trans (ListP.length-++ (records f (suc k) (just (k , false))))
+      (cong₂ _+_ (recordsLength f (suc k) (just (k , false)))
+        (recordsLength g (suc k + nodes f) (just (k , true)))))
+  recordsLength (Cook.disjunction f g) k parent =
+    cong suc (trans (ListP.length-++ (records f (suc k) (just (k , false))))
+      (cong₂ _+_ (recordsLength f (suc k) (just (k , false)))
+        (recordsLength g (suc k + nodes f) (just (k , true)))))
+
+  originalEdges : Cook.BooleanFormula → List Address
+  originalEdges f = records f one nothing
+
+  originalEdgesLength : ∀ f → length (originalEdges f) ≡ nodes f
+  originalEdgesLength f = recordsLength f one nothing
