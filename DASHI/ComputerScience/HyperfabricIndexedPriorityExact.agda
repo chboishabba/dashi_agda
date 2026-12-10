@@ -83,3 +83,54 @@ module Indexed (S R : Set) (apply : R → S → Maybe S)
 
   -- Finite block clock concatenation remains owned by
   -- HyperfabricVariableClockSimulationExact.Compose.runJoin.
+
+
+-- Transport a local rule list into a different state/rule carrier while
+-- preserving original ordinals. The concrete emitter supplies the
+-- per-rule effect equation (including refusal and untouched lanes).
+-- Stable full-fibre equality is a separate, necessary premise.
+module Mapped (S R V Q : Set)
+  (localApply : R → S → Maybe S) (localControl : S → R → Bool)
+  (localMiss : (s : S) (r : R) → localControl s r ≡ false → localApply r s ≡ nothing)
+  (ambientApply : Q → V → Maybe V) (ambientControl : V → Q → Bool)
+  (ambientMiss : (v : V) (q : Q) → ambientControl v q ≡ false → ambientApply q v ≡ nothing)
+  (embed : S → V) (lower : R → Q) where
+
+  module L = Indexed S R localApply localControl localMiss
+  module G = Indexed V Q ambientApply ambientControl ambientMiss
+
+  mapState : Maybe S → Maybe V
+  mapState nothing = nothing
+  mapState (just s) = just (embed s)
+
+  mapEvent : Maybe L.Event → Maybe G.Event
+  mapEvent nothing = nothing
+  mapEvent (just (i , s)) = just (i , embed s)
+
+  entries : List L.Entry → List G.Entry
+  entries [] = []
+  entries ((i , r) ∷ rs) = (i , lower r) ∷ entries rs
+
+  module Effects
+    (effect : (r : R) (s : S) →
+      ambientApply (lower r) (embed s) ≡ mapState (localApply r s)) where
+
+    scanMapped : (rs : List L.Entry) (s : S) →
+      G.scan (entries rs) (embed s) ≡ mapEvent (L.scan rs s)
+    scanMapped [] s = refl
+    scanMapped ((i , r) ∷ rs) s rewrite effect r s with localApply r s
+    ... | nothing = scanMapped rs s
+    ... | just t = refl
+
+    ambientExact : (rules : List Q) (rs : List L.Entry) (s : S) →
+      G.fibre (embed s) (G.enumerate zero rules) ≡ G.fibre (embed s) (entries rs) →
+      G.global rules (embed s) ≡ mapEvent (L.scan rs s)
+    ambientExact rules rs s fibre =
+      trans (G.localInAmbient rules (entries rs) (embed s) fibre) (scanMapped rs s)
+
+    ambientSelected : (rules : List Q) (rs : List L.Entry) (s t : S) (i : Nat) →
+      G.fibre (embed s) (G.enumerate zero rules) ≡ G.fibre (embed s) (entries rs) →
+      L.scan rs s ≡ just (i , t) →
+      G.global rules (embed s) ≡ just (i , embed t)
+    ambientSelected rules rs s t i fibre chosen =
+      trans (ambientExact rules rs s fibre) (cong mapEvent chosen)

@@ -184,6 +184,31 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
     ordinals zero = suc (suc offset) ∷ suc (suc (suc offset)) ∷ []
     ordinals (suc n) = offset ∷ suc offset ∷ ordinals n
 
+    -- The selected-event premise is now derived, not independently
+    -- assumed, from local rule effects and the complete ambient fibre.
+    -- The fibre is required at productive states only: a done port can
+    -- have a successor stage in the actual global rule table.
+    module FromFibre (embed : D.State → V) (lower : D.Rule → R) where
+      module M = I.Mapped D.State D.Rule V R D.apply D.sameControl D.miss
+        apply sameControl miss embed lower
+
+      module WithEffects
+        (effect : (r : D.Rule) (s : D.State) →
+          apply (lower r) (embed s) ≡ M.mapState (D.apply r s))
+        (activeFibre : (s t : D.State) (i : Nat) →
+          D.eventAt offset s ≡ just (i , t) →
+          P.fibre (embed s) (P.enumerate zero rules) ≡
+            P.fibre (embed s) (M.entries (D.Ordered.enumerate offset D.rows))) where
+
+        module Proof = M.Effects effect
+
+        selected : (s t : D.State) (i : Nat) →
+          D.eventAt offset s ≡ just (i , t) →
+          P.global rules (embed s) ≡ just (i , embed t)
+        selected s t i chosen =
+          Proof.ambientSelected rules (D.Ordered.enumerate offset D.rows)
+            s t i (activeFibre s t i chosen) chosen
+
     module Wired (embed : D.State → V)
       (selected : (s t : D.State) (i : Nat) →
         D.eventAt offset s ≡ just (i , t) →
@@ -191,6 +216,9 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
       (loopPrivate : (x y z : Nat) → boundary (embed (D.state D.loop x y z)) ≡ false)
       (takenPrivate : (x y z : Nat) → boundary (embed (D.state D.taken x y z)) ≡ false)
       (leavingPrivate : (x y z : Nat) → boundary (embed (D.state D.leaving x y z)) ≡ false) where
+
+      swapAccum : (a b c : Nat) → (a + b) + c ≡ b + (a + c)
+      swapAccum a b c = trans (cong (_+ c) (+-comm a b)) (+-assoc b a c)
 
       -- General starting accumulators preserve all carried lane values.
       drain : (n r y z : Nat) → r < D.amount →
@@ -207,10 +235,7 @@ module Emitted (V R : Set) (apply : R → V → Maybe V)
             (end _))
       drain (suc n) r y z small
         rewrite +-assoc D.amount (n * D.amount) r
-          | +-assoc b (n * b) y | +-comm b (n * b)
-          | +-assoc (n * b) b y
-          | +-assoc c (n * c) z | +-comm c (n * c)
-          | +-assoc (n * c) c z =
+          | swapAccum b (n * b) y | swapAccum c (n * c) z =
         tick (loopPrivate (D.amount + (n * D.amount + r)) y z)
           (selected (D.state D.loop (D.amount + (n * D.amount + r)) y z)
             (D.state D.taken (n * D.amount + r) (b + y) (c + z))

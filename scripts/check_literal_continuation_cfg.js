@@ -311,5 +311,61 @@ function checkFirstBoundaryStages(){
  }
  return {checked,overflow,frames,transitions,refused,scope:"independent inspected emitted-stage model, not compiled C++ or Agda"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages()}));
+function checkAmbientWiring(){
+ const need=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ let drainCases=0,guardCases=0,events=0,refusals=0,frameQueries=0;
+ function scan(rows,s,ids=rows.map((_,i)=>i)){
+  for(const i of ids){const row=rows[i];if(row.q!==s.q)continue;const v=s.v.slice();
+   let ok=true;for(const [l,d] of row.d){if(d<0&&v[l]<-d){ok=false;break;}v[l]+=d}
+   if(ok)return [i,{q:row.t,v}];
+  }return null;
+ }
+ const fibre=(rows,q)=>rows.flatMap((r,i)=>r.q===q?[i]:[]);
+ const row=(q,t,d=[])=>({q,t,d});
+ for(const [src,a,b] of [[0,3,5],[5,0,2],[2,4,1]])for(const k of [1,2,5])for(const g of [0,1,3])for(const h of [0,2]){
+  // Irrelevant rules before and after a concrete drain, followed by an
+  // actual rule at the done port. The local done port is NOT a halt.
+  const rows=[row(0,1),row(1,2),row(2,3),row(3,4),
+   row(10,11,[[src,-k],...(g?[[a,g]]:[]),...(h?[[b,h]]:[])]),
+   row(11,10),row(10,12),row(12,13),row(13,14),row(14,15)];
+  const ids=[4,5,6,7],contract=[[10,[4,6]],[11,[5]],[12,[7]]];
+  const admitted=rs=>contract.every(([q,f])=>eq(fibre(rs,q),f))&&ids.every(i=>eq(rs[i],rows[i]));
+  need(admitted(rows),"original drain fibre");
+  for(const x of [0,1,2,5,11,17])for(const y of [0,3]){
+   const v=[9,8,7,6,5,4];v[src]=x;v[a]=y;v[b]=4;const initial=v.slice();
+   let s={q:10,v},os=[];
+   while(s.q!==13){
+    const e=scan(rows,s),l=scan(rows,s,ids);
+    need(e&&eq(e,l),"ambient mapped event");os.push(e[0]);s=e[1];events++;
+   }
+   const n=Math.floor(x/k),expect=initial.slice();expect[src]=x%k;expect[a]+=n*g;expect[b]+=n*h;
+   need(eq(s.v,expect)&&eq(os,[...Array.from({length:n},()=>[4,5]).flat(),6,7]),"maximal embedded drain");
+   need(scan(rows,s)[0]===8&&!scan(rows,s,ids),"done is a stage");
+   for(let i=0;i<6;i++)if(![src,a,b].includes(i)){need(s.v[i]===initial[i],"unrelated lane");frameQueries++}
+   drainCases++;
+  }
+  const extra=rows.concat(row(10,99));need(!admitted(extra),"foreign competitor");refusals++;
+  const changed=rows.map((r,i)=>i===4?row(10,11,[[src,-k],[a,g+1]]):r);
+  need(!admitted(changed),"wrong lane effect");refusals++;
+ }
+ for(const lane of [0,2,5])for(const upper of [0,1,3,7]){
+  const rows=[row(0,1),row(1,2)],arms=[],ports=[];
+  for(let k=upper;k>=0;k--){
+   const i=rows.length,mid=20+3*k,target=21+3*k,body=22+3*k;
+   arms.push(i);ports.push([k,i,mid,target]);
+   rows.push(row(10,mid,k?[[lane,-k]]:[]),row(mid,target,k?[[lane,k]]:[]),row(target,body),row(body,99));
+  }
+  need(eq(fibre(rows,10),arms),"guard exact fibre");
+  for(let x=0;x<=upper+2;x++){
+   const v=[7,6,5,4,3,2];v[lane]=x;const s={q:10,v},p=ports.find(p=>p[0]<=x);
+   const first=scan(rows,s),local=scan(rows,s,arms);
+   need(eq(first,local)&&first[0]===p[1]&&first[1].q===p[2],"guard original ordinal");
+   const second=scan(rows,first[1]);need(second[0]===p[1]+1&&second[1].q===p[3]&&eq(second[1].v,v),"guard restores all");
+   events+=2;guardCases++;
+  }
+  const bad=rows.concat(row(10,98));need(!eq(fibre(bad,10),arms),"hidden guard arm");refusals++;
+ }
+ return {drainCases,guardCases,events,refusals,frameQueries,scope:"independent sparse ordered-table model, not native C++ or kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring()}));

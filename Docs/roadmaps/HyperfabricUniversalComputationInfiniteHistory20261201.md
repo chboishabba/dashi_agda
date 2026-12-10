@@ -998,3 +998,12 @@ The existing independent BigInt/JS model now includes the inspected checkedAdd +
 Next P0: actual selected/port embedding from the generated table for drains and ordered guards, then reuse joinInterior across copy/phi, arithmetic, call/return, site dispatch and epoch stages; discharge the full source successor relation and Compose.WithLocal.pay. Keep D gated by actual source BodyRef loan authority.
 
 The isolated ConcreteDrain specialization additionally supplies the identity embedding, actual four-row selection and private-port equations definitionally. Its exactTail/exactRun are unconditional apart from the residue bound, for the block boundary only. The remaining ambient embedding into the full native emitter is not discharged by this isolated specialization. Kernel unrun.
+
+
+### 2026-12-10 — ambient mapped rule-selection weld
+
+At 11781586c270d69d45fc79a1b9dc73d5ec8e65fd, the existing IndexedPriorityExact now owns Mapped.Effects.scanMapped, ambientExact and ambientSelected: transport original ordinals through a rule/state embedding, including failed application, using the complete stable ambient control fibre. VariableClockSimulationExact.Emitted.Drain.FromFibre.WithEffects.selected derives the previous Wired.selected premise instead of assuming it. The per-rule effect relation (including untouched lanes) and active fibre equality are still concrete emitted-table obligations; do not mistake this for a general compiler theorem. The drain induction accumulator rewrite was simplified to an explicit associative/commutative equality. No kernel acceptance.
+
+The independent existing JS runner adds nonzero-offset drain/guard fixtures with permuted valuation lanes, unrelated ambient rules, active-fibre competitors, mutated effects, and an actual successor at the done port. Executed new model receipt: {"drainCases":648,"guardCases":69,"events":5610,"refusals":120,"frameQueries":1944,"scope":"independent sparse ordered-table model, not native C++ or kernel"}. Model checks, not C++ extraction or native receipt. Prior stage model remains integrated; no CI/master write. Native and Agda qualification remain open.
+
+Next: supply actual concrete finite lane/control embedding effect laws and stable fibre evidence for the native table; reuse Mapped for the guard pair and ordered threshold path; then compose copy/phi and frame/epoch macros with the original source relation. D still gated by source BodyRef loan issuance.
