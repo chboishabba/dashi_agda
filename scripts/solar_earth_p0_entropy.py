@@ -246,6 +246,40 @@ def exchange_heat(N,E,V,c,theta,ref,heat):
     return E+dE,dE
 
 
+def exchange_heat_directional(N,E,V,c,theta,ref,heat,dN,dE,dheat):
+    """Directional derivative of the original signed EOS heat exchange."""
+    N,E,heat,dN,dE,dheat=map(lambda z:np.asarray(z,float),
+                              (N,E,heat,dN,dE,dheat))
+    u=energy(N,E,V,c,theta,ref)
+    du=energy_directional(N,E,V,c,theta,ref,dN,dE)
+    if heat.shape!=u.shape or dheat.shape!=u.shape or np.any(u+heat<=0):
+        raise ValueError("heat tangent outside EOS")
+    cap=np.asarray(c,float)*N
+    dcap=np.asarray(c,float)*dN
+    log=np.log1p(heat/u)
+    delta=cap*log
+    ddelta=dcap*log+cap*(dheat-heat*du/u)/(u+heat)
+    return E+delta,dE+ddelta
+
+
+def deposit_heat_directional(N,E,V,c,theta,ref,heat,dN,dE,dheat):
+    """Directional derivative of positive heat-capacity mixing deposit."""
+    N,E,heat,dN,dE,dheat=map(lambda z:np.asarray(z,float),
+                              (N,E,heat,dN,dE,dheat))
+    if heat.shape!=(len(N),) or dheat.shape!=heat.shape or np.any(heat<0):
+        raise ValueError("nonnegative material heating")
+    cap=np.asarray(c,float)*N
+    dcap=np.asarray(c,float)*dN
+    C=cap.sum(axis=1)[:,None]
+    dC=dcap.sum(axis=1)[:,None]
+    weight=cap/C
+    dweight=(dcap-weight*dC)/C
+    share=heat[:,None]*weight
+    dshare=dheat[:,None]*weight+heat[:,None]*dweight
+    return exchange_heat_directional(N,E,V,c,theta,ref,share,
+                                     dN,dE,dshare)
+
+
 def reverse_heat(N,E,target,V,c,theta,ref):
     """Necessary and sufficient chart heat for fixed-N entropy target.
     Does not assert attainable heat transfer, duration, or energy cost.
