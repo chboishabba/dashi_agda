@@ -1016,3 +1016,8 @@ FiniteDrainLanes now specializes the mapped per-rule effect premise to arbitrary
 
 
 Ordered guard supplement: VariableClockSimulationExact.Emitted.ThresholdFibre.WithEffects now derives ambientChoose/ambientFirst from the existing EmittedThresholds.choose with retained, possibly nonconsecutive original ordinals, then guardPair supplies a composable two-rule Interior witness when the actual private restore/dispatch effect is provided. This is conditional on the concrete first-rule effect and complete stable fibre, and does not invent source authority or establish the numeric table embedding. The previously executed 69 independent guard cases exercise the same shape; no additional kernel or native execution. Next compose actual numeric control and lane mappings and source boundary witnesses, including frame/epoch effects and the full source relation.
+
+
+### 2026-12-10 — numeric table splice and dispatch admission
+
+At 5f8573e472cc5bd8aa8802dad036e14b61d711f1, reuse IndexedPriorityExact.enumerateAppend/fibreAppend/spliceFibre to derive a block's original-ordinal fibre from the surrounding table exclusion conditions. The prefix length determines the global offset, and the done port may have its own outgoing rule. Correct ThresholdFibre.WithEffects to require an explicit atDispatch witness: the former unrestricted per-arm effect equation could not hold for a concrete rule applied at the wrong numeric control. No new source permission is inferred. §156 interval owner tape (PNP PR #1548, report pin 7a4cecd7fd03) is a design donor: stable original identity is distinct from a recycled physical slot; no packing or acquisition-cost theorem imported. Source candidates, kernel unrun.

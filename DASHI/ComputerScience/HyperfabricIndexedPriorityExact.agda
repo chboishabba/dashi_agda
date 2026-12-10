@@ -6,6 +6,7 @@ module DASHI.ComputerScience.HyperfabricIndexedPriorityExact where
 
 open import DASHI.Core.Prelude
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+open import Data.List.Base using (_++_; length)
 
 module Indexed (S R : Set) (apply : R → S → Maybe S)
   (sameControl : S → R → Bool)
@@ -80,6 +81,45 @@ module Indexed (S R : Set) (apply : R → S → Maybe S)
   localInAmbient rs local s eq =
     trans (sym (priorityExact rs s))
       (trans (cong (λ es → scan es s) eq) (scanFibre s local))
+
+  -- Splice a concrete emitted block into the actual ordered table.
+  -- Enumeration uses original positions, not a local renumbering.
+  enumerateAppend : (i : Nat) (xs ys : List R) →
+    enumerate i (xs ++ ys) ≡ enumerate i xs ++ enumerate (length xs + i) ys
+  enumerateAppend i [] ys = refl
+  enumerateAppend i (x ∷ xs) ys
+    rewrite enumerateAppend (suc i) xs ys | +-suc (length xs) i = refl
+
+  fibreAppend : (s : S) (xs ys : List Entry) →
+    fibre s (xs ++ ys) ≡ fibre s xs ++ fibre s ys
+  fibreAppend s [] ys = refl
+  fibreAppend s ((i , r) ∷ xs) ys with sameControl s r
+  ... | false = fibreAppend s xs ys
+  ... | true = cong ((i , r) ∷_) (fibreAppend s xs ys)
+
+  -- It is enough to certify that the surrounding rows do not belong
+  -- to the active control fibre. The done port need not satisfy this.
+  spliceFibre : (s : S) (pre block post : List R) →
+    fibre s (enumerate zero pre) ≡ [] →
+    fibre s (enumerate (length block + (length pre + zero)) post) ≡ [] →
+    fibre s (enumerate zero (pre ++ (block ++ post))) ≡
+      fibre s (enumerate (length pre) block)
+  spliceFibre s pre block post before after
+    rewrite enumerateAppend zero pre (block ++ post)
+          | enumerateAppend (length pre + zero) block post
+          | fibreAppend s (enumerate zero pre)
+              (enumerate (length pre + zero) block ++
+                enumerate (length block + (length pre + zero)) post)
+          | before
+          | fibreAppend s (enumerate (length pre + zero) block)
+              (enumerate (length block + (length pre + zero)) post)
+          | after
+          | +-identityʳ (length pre) =
+    appendNil (fibre s (enumerate (length pre) block))
+    where
+    appendNil : (xs : List Entry) → xs ++ [] ≡ xs
+    appendNil [] = refl
+    appendNil (x ∷ xs) = cong (x ∷_) (appendNil xs)
 
   -- Finite block clock concatenation remains owned by
   -- HyperfabricVariableClockSimulationExact.Compose.runJoin.
