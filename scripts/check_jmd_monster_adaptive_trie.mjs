@@ -47,3 +47,55 @@ assert.equal(count(V.map(v=>word(v,primes.map((_,i)=>14-i)))),3287);
 assert.equal(f.cost,2468);assert.equal(count(V.map(v=>word(v,f.order))),f.cost);
 assert.equal(a.cost,1777);assert.equal(a.states,35918);assert.equal(a.transitions,321430);
 console.log(JSON.stringify({controls:checked,records:V.length,distinct:unique(V).length,fixed:f.cost,order:f.order.map(j=>primes[j]),adaptive:a.cost,states:a.states,transitions:a.transitions}));
+
+// Reverse acquisition: choose the deepest coordinatewise common predecessor.
+// This is a feasible network constructor, not an exact global optimizer.
+function reverseMeet(rows,seed=0){
+ const d=rows[0].length;let active=unique(rows).map(v=>({v,kids:[]})),sum=v=>v.reduce((a,b)=>a+b,0);
+ let meetings=0,rng=seed,comparisons=0;
+ function rand(){rng=(Math.imul(1664525,rng)+1013904223)>>>0;return rng/4294967296}
+ const independent=active.reduce((s,t)=>s+sum(t.v),0);
+ while(active.length>1){
+  let best=-1,ai,bi,ties=0;
+  for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+   comparisons++;let s=0;for(let k=0;k<d;k++)s+=Math.min(active[i].v[k],active[j].v[k]);
+   if(s>best){best=s;ai=i;bi=j;ties=1}
+   else if(s===best&&seed&&rand()<1/(++ties)){ai=i;bi=j}
+  }
+  let a=active[ai],b=active[bi],m=a.v.map((x,k)=>Math.min(x,b.v[k]));
+  active.splice(bi,1);active.splice(ai,1);active.push({v:m,kids:[a,b]});meetings+=best;
+ }
+ const root={v:Array(d).fill(0),kids:active},parents=new Map;
+ function emit(t){for(let ch of t.kids){
+  let v=t.v.slice(),prev=v.join(",");
+  for(let j=0;j<d;j++)while(v[j]<ch.v[j]){v[j]++;let next=v.join(",");if(!parents.has(next))parents.set(next,[prev,j]);prev=next}
+  emit(ch)
+ }}
+ emit(root);let selected=new Set,words=[];
+ for(const v of rows){let x=v.join(","),end=root.v.join(","),u=Array(d).fill(0),w=[];
+  while(x!==end){let [p,j]=parents.get(x);u[j]++;selected.add(x);w.push(j);x=p}
+  assert.deepEqual(u,v);words.push(w.reverse())
+ }
+ assert.equal(count(words),selected.size);
+ return {seed,raw:independent-meetings,edges:selected.size,comparisons,words};
+}
+// Exact small lattice oracle: a selected nonroot node must have at least one
+// selected immediate predecessor. Strict coordinate rank prevents cycles.
+function exactBinaryNetwork(targets,d){
+ const N=1<<d;let required=1;for(let x of targets)required|=1<<x;
+ let best=N;
+ for(let m=1;m<(1<<N);m+=2){
+  if((m&required)!==required)continue;
+  let ok=true,c=0;
+  for(let i=1;i<N;i++)if(m>>i&1){c++;let parent=false;for(let j=0;j<d;j++)if((i>>j&1)&&(m>>(i^(1<<j))&1))parent=true;if(!parent){ok=false;break}}
+  if(ok)best=Math.min(best,c)
+ }
+ return best;
+}
+const reverse=reverseMeet(V);
+assert.equal(reverse.edges,1206);assert.equal(reverse.comparisons,818805);
+const bad=[3,4,6,9],badRows=bad.map(i=>Array.from({length:4},(_,j)=>i>>j&1));
+assert.equal(exactBinaryNetwork(bad,4),5);
+const badGreedy=reverseMeet(badRows);
+assert.equal(badGreedy.edges,6);
+console.log(JSON.stringify({reverseEdges:reverse.edges,comparisons:reverse.comparisons,records:reverse.words.length,negativeControl:{greedy:badGreedy.edges,exact:5}}));
