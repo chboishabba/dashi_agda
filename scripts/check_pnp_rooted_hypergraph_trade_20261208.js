@@ -1673,7 +1673,7 @@ function coverObstruction(K,n,H,scopes,fixed,B,stats,opts){
   const limit=Math.min(cap,Math.floor(B.left*share/4)),V=[],cols=[];
   if(limit<=0)return null;
   for(let t=A;t;){B.pay(w);let b=t&-t;t^=b;let v=vId.get(b);V.push(v);cols.push(vr[v])}
-  const got=require('./check_pnp_ndim_boundary_fabric_20261210.js').liveFold(m,cols,limit,{order:opts.coverLiveGreedy?"greedy":"natural",first:!!opts.coverFirst,history:!!opts.coverLiveHistory,maxStates:opts.coverLiveStates??4096});
+  const got=require('./check_pnp_ndim_boundary_fabric_20261210.js').liveFold(m,cols,limit,{order:opts.coverLiveRetire?"retire":opts.coverLiveGreedy?"greedy":"natural",first:!!opts.coverFirst,history:!!opts.coverLiveHistory,maxStates:opts.coverLiveStates??4096});
   B.pay(got.work);stats.coverLiveFrontier=got;
   if(got.status!=="WITNESS")return null;
   let x=0n,seen=0n,bits=BigInt(got.witness);
