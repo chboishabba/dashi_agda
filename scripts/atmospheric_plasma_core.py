@@ -58,6 +58,7 @@ class ReactiveColumn:
     def charge(self): return self.pop[:,1]-self.pop[:,2]-self.pop[:,3]
     def transport_edges(self): return iter(self.active)
     def reaction_nodes(self): return iter(self.nodes)
+    def after_drift(self): pass
     def step(self,I,t,react=True,drift=True):
         old=self.total(); self.solver.mass=self.m.copy(); E=self.D/self.m
         en,bn,r=self.solver.midpoint(E,self.B,I,np.zeros(self.ne)); Dn=self.m*en
@@ -83,6 +84,7 @@ class ReactiveColumn:
                 amount=affordable_extent(amount,self.heat[donor],lambda x: (lambda r:r[3]-r[1])(trial(x)));impulse,heat,newm,rev=trial(amount)
                 self.m[edges]=newm;self.heat[donor]+=heat-rev;drift_heat+=heat;revision+=rev
                 transfers.append([int(i),int(sp),int(donor),int(recv),float(proposal),float(amount),float(proposal-amount),float(impulse),int(np.sign(impulse)),bool(impulse==0),float(heat),float(rev)])
+        self.after_drift()
         # Local conservative reactions: ionization, attachment, electron recombination,
         # ion-ion recombination. Rates are synthetic, not atmospheric coefficients.
         stoich=np.array([[-1,1,1,0],[-1,0,-1,1],[1,-1,-1,0],[2,-1,0,-1]],float)
