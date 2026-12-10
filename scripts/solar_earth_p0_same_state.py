@@ -115,7 +115,7 @@ def initial_store(base,x,N,P,U,E,mass,formation,volumes,eos):
                  energy(N,E,volumes,c,theta,ref).sum()+np.sum(N@formation))
 
 
-def paired_history(common, arms, incident, dt, retain_history=False):
+def paired_history(common, arms, incident, dt, retain_history=False, retain_pencils=False):
     """One fixed physical/reference chart and shared incident history.
     Loads fixed within each arm. Heat exchange is an explicit prescribed
     schedule, not a physically validated actuator. No implicit entropy sink.
@@ -151,7 +151,7 @@ def paired_history(common, arms, incident, dt, retain_history=False):
         sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
         prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.;outgoing_energy=0.;unrecovered=0.
         max_inventory_excursion=0.;max_momentum_excursion=0.
-        history=[]
+        history=[];pencils=[]
         def snapshot(t):
             return dict(time_s=float(t),field=x.copy().tolist(),inventory=N.copy().tolist(),
                         momentum=P.copy().tolist(),thermal_pool=U.copy().tolist(),
@@ -161,7 +161,8 @@ def paired_history(common, arms, incident, dt, retain_history=False):
         for j,h in enumerate(dt):
             wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
-                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j])
+                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j],retain_pencil=retain_pencils)
+            if retain_pencils:pencils.append(z['pencil'])
             for k in sums:sums[k]+=z[k]
             w=z["material_work_by_species_J"]
             # No free cross-channel recovery through an unspecified bus.
@@ -221,7 +222,7 @@ def paired_history(common, arms, incident, dt, retain_history=False):
                     reverse_heat_at_final_inventory_J=req.tolist(),
                     required_entropy_export_if_restored=prod,
                     numerical_closed_entropy_obstruction_indicator=bool(not np.any(Qheat) and prod>0),
-                    rows=rows,**({'history':history} if retain_history else {})))
+                    rows=rows,**({'history':history} if retain_history else {}),**({'pencils':pencils} if retain_pencils else {})))
     b,z=results
     incident_energy=float(np.sum(dt[:,None]*a*a))
     for result in results:
@@ -352,6 +353,45 @@ def opposed_port_response(plus, minus, dt, eta):
     return dict(rows=rows,totals={k:{n:sum(r[k][n] for r in rows) for n in names}
         for k in ("source_trace","receiver_trace")},physical_admission=False,
         nonlinear_gain_certified=False,decision="UNKNOWN")
+
+
+
+def material_feedback_decomposition(common, arms, incident, dt):
+    """Exact-in-algebra attribution on the natural baseline's time-dependent
+    pencil. Direct arm freezes the baseline matrices, pressure and remap
+    increments; remaining contributions use the actual controlled trajectory.
+    This is retrospective, not an independent nonlinear predictor or an
+    error enclosure. Sparse pencil histories remain in memory only.
+    """
+    v0,v1=[csr_matrix(a["receiver_factor"]) for a in arms]
+    if v0.shape!=v1.shape or (v0-v1).nnz or arms[0]["eta"]!=arms[1]["eta"]:
+        raise ValueError("same receiver required")
+    out=paired_history(common,arms,incident,dt,retain_pencils=True)
+    b,c=[out[k].pop("pencils") for k in ("baseline","candidate")]
+    n=len(common["x"]);S=csr_matrix(common["base"][0])
+    parts=np.zeros((4,len(b[0]["pre"])))
+    names=("direct","material_matrix","pressure","remap")
+    rows=[]
+    def metric(x):
+        return float(np.sqrt(max(0.,x@(S@x))))
+    for i,(h,r,z) in enumerate(zip(dt,b,c)):
+        M,A=r["M"],r["A"]
+        scale=diags(1/np.sqrt(M.diagonal()))
+        Q=M-h*A/2;B=M+h*A/2
+        fac=splu((scale@Q@scale).tocsc())
+        mid=(z["pre"]+z["post"])/2
+        sources=(h*(z["external_force"]-r["external_force"]),
+            h*((z["A"]-A)@mid)-(z["M"]-M)@(z["post"]-z["pre"]),
+            h*(z["pressure_force"]-r["pressure_force"]),np.zeros(len(mid)))
+        parts=np.array([scale@fac.solve(scale@(B@p+f)) for p,f in zip(parts,sources)])
+        parts[3]+=(z["endpoint"]-z["post"])-(r["endpoint"]-r["post"])
+        actual=z["endpoint"]-r["endpoint"];error=actual-parts.sum(axis=0)
+        rows.append(dict(step=i+1,field_components={k:p[:n].tolist() for k,p in zip(names,parts)},
+            field_norms={k:metric(p[:n]) for k,p in zip(names,parts)},
+            actual_field=actual[:n].tolist(),field_error=metric(error[:n]),
+            feedback_norm=metric(parts[1:,:n].sum(axis=0))))
+    return dict(rows=rows,baseline=out["baseline"],candidate=out["candidate"],
+        physical_admission=False,error_enclosed=False,decision="UNKNOWN")
 
 
 def export_reference_pumping(path, force_sign=1):
