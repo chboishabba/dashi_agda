@@ -759,6 +759,20 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       subst (λ v → N.P.global rules (q , v) ≡ just (i , (m , v)))
         (L.putGet lane xs) (B.Checked.firstEvent cert (L.get lane xs) xs G.done)
 
+    secondEvent : B.Certificate → (xs : Vector) →
+      N.P.global rules (m , xs) ≡ just (suc i , (t , xs))
+    secondEvent cert xs =
+      subst (λ v → N.P.global rules (m , v) ≡ just (suc i , (t , v)))
+        (L.putGet lane xs) (B.Checked.secondEvent cert (L.get lane xs) xs)
+
+    enter : B.Certificate → (xs : Vector) → boundary q ≡ true →
+      ∀ {final} → Path (t , xs) final → boundary (proj₁ final) ≡ true →
+      Σ Nat (λ clock → Σ (List Nat) (λ os → E.LocalMacro (q , xs) clock os final))
+    enter cert xs initial (clock , (os , path)) last =
+      suc (suc clock) , (i ∷ suc i ∷ os ,
+        E.enterInterior initial (sourceAdmission cert xs)
+          (E.tick (B.middlePrivate cert) (secondEvent cert xs) path) last)
+
   -- Actual push and pop plans over arbitrary ordered lane lists.
   -- The compiler supplies the ports and admitted drain descriptors.
   module Frames (rank work : F.Fin n) (rw : rank ≡ work → ⊥)
@@ -893,3 +907,101 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       cleanAfter : L.get work after ≡ zero
       cleanAfter = trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) remainderValue _)
         (trans (L.getOther rank work rw quotientValue xs) clean)
+
+
+  -- General checked-add: the two operands and destination may alias.
+  -- Only the private work/sum lanes must be disjoint from public words.
+  module CheckedAdd (a b dst work sum : F.Fin n)
+    (aw : a ≡ work → ⊥) (asum : a ≡ sum → ⊥)
+    (bw : b ≡ work → ⊥) (bsum : b ≡ sum → ⊥)
+    (dsum : dst ≡ sum → ⊥) (ws : work ≡ sum → ⊥) where
+
+    total : Vector → Nat
+    total xs = L.get a xs + L.get b xs
+
+    captures : (q m p u t : Nat) →
+      Drain zero a ((work , 1) ∷ (sum , 1) ∷ []) q m →
+      Drain zero work ((a , 1) ∷ []) m p →
+      Drain zero b ((work , 1) ∷ (sum , 1) ∷ []) p u →
+      Drain zero work ((b , 1) ∷ []) u t →
+      (xs : Vector) → L.get work xs ≡ zero → L.get sum xs ≡ zero →
+      Path (q , xs) (t , L.put sum (total xs) xs)
+    captures q m p u t first restoreFirst second restoreSecond xs clean sumZero =
+      subst (λ v → Path (q , xs) (t , v)) endpoint
+        (joinPath (copyAdd a work sum aw asum ws q m p first restoreFirst xs clean)
+          (copyAdd b work sum bw bsum ws p u t second restoreSecond mid workAfter))
+      where
+      firstValue = L.get a xs + L.get sum xs
+      mid = L.put sum firstValue xs
+      workAfter : L.get work mid ≡ zero
+      workAfter = trans (L.getOther sum work (λ eq → ws (sym eq)) firstValue xs) clean
+      added : L.get b mid + L.get sum mid ≡ total xs
+      added rewrite L.getOther sum b (λ eq → bsum (sym eq)) firstValue xs
+        | L.getPut sum firstValue xs | sumZero | +-identityʳ (L.get a xs) =
+        +-comm (L.get b xs) (L.get a xs)
+      endpoint : L.put sum (L.get b mid + L.get sum mid) mid ≡
+        L.put sum (total xs) xs
+      endpoint rewrite added = L.putPut sum firstValue (total xs) xs
+
+    module Dispatch (q highMid highPort lowMid lowPort hi lo : Nat) where
+      module G = V.UniformNumericGuard n sum q rules anchor boundary
+      high : G.Arm
+      high = G.arm hi 256 highMid highPort [] false
+      low : G.Arm
+      low = G.arm lo zero lowMid lowPort [] false
+      module H = G.Selected [] high (low ∷ [])
+      module B = G.Selected (high ∷ []) low []
+
+      lowGuard : B.Certificate → (xs : Vector) → total xs < 256 →
+        boundary q ≡ false →
+        Path (q , L.put sum (total xs) xs) (lowPort , L.put sum (total xs) xs)
+      lowGuard cert xs small privatePort =
+        2 , (lo ∷ suc lo ∷ [], B.Checked.exact cert (total xs) xs
+          (G.skip small G.done) privatePort)
+
+      highGuard : H.Certificate → (xs : Vector) (r : Nat) →
+        total xs ≡ 256 + r → boundary q ≡ false →
+        Path (q , L.put sum (total xs) xs) (highPort , L.put sum r xs)
+      highGuard cert xs r eq privatePort =
+        subst (λ v → Path (q , L.put sum v xs) (highPort , L.put sum r xs))
+          (sym eq) (2 , (hi ∷ suc hi ∷ [], H.Checked.exact cert r xs G.done privatePort))
+
+      -- The source sum scratch is empty at both completion outcomes.
+      successful : B.Certificate → (p t : Nat) →
+        Drain zero dst [] lowPort p →
+        Drain zero sum ((dst , 1) ∷ []) p t →
+        (xs : Vector) → L.get sum xs ≡ zero → total xs < 256 →
+        boundary q ≡ false →
+        Path (q , L.put sum (total xs) xs) (t , L.put dst (total xs) xs)
+      successful cert p t erase install xs sumZero small privatePort =
+        subst (λ v → Path (q , seeded) (t , v)) endpoint
+          (joinPath (lowGuard cert xs small privatePort)
+            (joinPath (clear dst lowPort p erase seeded)
+              (move sum dst 1 p t install cleared)))
+        where
+        z = total xs
+        seeded = L.put sum z xs
+        cleared = L.put dst zero seeded
+        computed : L.get sum cleared * 1 + L.get dst cleared ≡ z
+        computed rewrite L.getOther dst sum dsum zero seeded
+          | L.getPut sum z xs | L.getPut dst zero seeded | *-identityʳ z = +-identityʳ z
+        originalClean : L.put sum zero xs ≡ xs
+        originalClean = trans (cong (λ v → L.put sum v xs) (sym sumZero)) (L.putGet sum xs)
+        endpoint : moveEnd sum dst 1 cleared ≡ L.put dst z xs
+        endpoint rewrite computed =
+          trans (cong (L.put sum zero) (L.putPut dst zero z seeded))
+            (trans (cong (L.put sum zero) (L.putCommute sum dst (λ e → dsum (sym e)) z z xs))
+              (trans (L.putPut sum z zero (L.put dst z xs))
+                (trans (sym (L.putCommute sum dst (λ e → dsum (sym e)) zero z xs))
+                  (cong (L.put dst z) originalClean))))
+
+      overflow : H.Certificate → (t : Nat) → Drain zero sum [] highPort t →
+        (xs : Vector) (r : Nat) → L.get sum xs ≡ zero →
+        total xs ≡ 256 + r → boundary q ≡ false →
+        Path (q , L.put sum (total xs) xs) (t , xs)
+      overflow cert t erase xs r sumZero eq privatePort =
+        subst (λ v → Path (q , L.put sum (total xs) xs) (t , v))
+          (trans (L.putPut sum r zero xs)
+            (trans (cong (λ v → L.put sum v xs) (sym sumZero)) (L.putGet sum xs)))
+          (joinPath (highGuard cert xs r eq privatePort)
+            (clear sum highPort t erase (L.put sum r xs)))
