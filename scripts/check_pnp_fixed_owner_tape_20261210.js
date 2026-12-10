@@ -4,28 +4,32 @@
 // and serial marked-cell transport; reuse §123 binary sweep discipline.
 // All execution after wire construction is a lookup in one finite table.
 const ck=(b,m)=>{if(!b)throw Error(m)},bit=j=>1n<<BigInt(j);
-function compile(local=false){
+function compile(local=false,memo=false){
+ ck(!memo||local,"memo frame");
  const symbols=["_","H","I","E","G0","G1","G2","A0","A1","A2"];
- for(let b=0;b<2;b++)for(let m=0;m<2;m++)symbols.push("B/"+b+"/"+m);
+ if(memo)symbols.push("M0","M1");
+ for(let b=0;b<2;b++)for(let m=0;m<2;m++)if(memo){for(let d=0;d<2;d++)symbols.push("B/"+b+"/"+m+"/"+d)}else symbols.push("B/"+b+"/"+m);
  for(let f=0;f<9;f++)for(let b=0;b<2;b++)for(let m=0;m<2;m++)symbols.push("D/"+f+"/"+b+"/"+m);
  const terminal=new Set(["DONE","EMPTY","FAULT"]);
  function delta(q,s){
   const [k,m,e,v]=q.split("/"),[type,f,b,c]=s.split("/");
   const go=(p,d=0,z=s)=>[p,z,d],bad=()=>go("FAULT"),next=(p,d)=>go(p,d);
-  const D=(saved,mark)=>"D/"+f+"/"+saved+"/"+mark;
+  const D=(saved,mark)=>"D/"+f+"/"+saved+"/"+mark,B=(x,mark,saved=c)=>"B/"+x+"/"+mark+(memo?"/"+saved:"");
   switch(k){
    case "boot":if(s==="G0")return go(local?"enter":"find",1,"G1");if(s==="E")return go("DONE");return s==="H"||type==="B"||s==="I"?go(q,1):bad();
-   case "enter":return s==="I"?go("find",1):type==="B"?go(q,1):bad();
+   case "enter":if(memo&&(s==="M0"||s==="M1"))return go("memoCheck/"+Number(s==="M1"),1);return s==="I"?go("find",1):type==="B"?go(q,1):bad();
+   case "memoCheck":if(s==="I")return m==="1"?go("memoHit",-1):go("find",1);return type==="B"?go("memoCheck/"+Number(m==="1"&&f===c),1):bad();
+   case "memoHit":return go("exhaust");
    case "find":if(s==="A0")return go(local?"home/G/0":"home/T/0",-1,"A1");if(s==="A2"||type==="D")return go(q,1);
     return s==="G0"||s==="E"?go("exhaust",-1):bad();
-   case "exhaust":if(s==="G1")return go("parent",-1,"G0");if(s==="A2")return go(q,-1,"A0");return type==="D"||local&&(type==="B"||s==="I")?go(q,-1):bad();
-   case "parent":if(s==="G2")return go(local?"parentBank":"parentFind",1,"G1");if(!local&&s==="I")return go("emptyHome",-1);if(local&&s==="H")return go("EMPTY");return type==="D"||s==="A0"||s==="A1"||s==="A2"||local&&(type==="B"||s==="I")?go(q,-1):bad();
-   case "parentBank":return s==="I"?go("parentFind",1):type==="B"?go(q,1):bad();
+   case "exhaust":if(s==="G1")return go("parent",-1,"G0");if(s==="A2")return go(q,-1,"A0");if(memo&&type==="B")return go(q,-1,B(f,0,f));if(memo&&(s==="M0"||s==="M1"))return go(q,-1,"M1");return type==="D"||local&&(type==="B"||s==="I")?go(q,-1):bad();
+   case "parent":if(s==="G2")return go(local?"parentBank":"parentFind",1,"G1");if(!local&&s==="I")return go("emptyHome",-1);if(local&&s==="H")return go("EMPTY");return type==="D"||s==="A0"||s==="A1"||s==="A2"||local&&(type==="B"||s==="I")||memo&&(s==="M0"||s==="M1")?go(q,-1):bad();
+   case "parentBank":return s==="I"?go("parentFind",1):type==="B"||memo&&(s==="M0"||s==="M1")?go(q,1):bad();
    case "emptyHome":return s==="H"?go("EMPTY"):type==="B"?go(q,-1):bad();
    case "parentFind":if(s==="A1")return go("home/R/0",-1);return s==="A0"||s==="A2"||type==="D"?go(q,1):bad();
    case "home":return s===(local?"G1":"H")?go("bank/"+m+"/"+e,1):s==="_"?bad():go(q,-1);
-   case "bank":if(s==="I")return go((local?"resetAlt/":"resetGroup/")+m+"/"+e,1);if(type!=="B"||b!=="0")return bad();
-    return go("toGroup/"+m+"/"+e+"/"+f,1,"B/"+f+"/1");
+   case "bank":if(memo&&(s==="M0"||s==="M1"))return go(q,1);if(s==="I")return go((local?"resetAlt/":"resetGroup/")+m+"/"+e,1);if(type!=="B"||b!=="0")return bad();
+    return go("toGroup/"+m+"/"+e+"/"+f,1,B(f,1));
    case "toGroup":if(s===(local?"I":"G1"))return go("toAlt/"+m+"/"+e+"/"+v,1);return s==="E"||s==="_"?bad():go(q,1);
    case "toAlt":if(s==="A1")return go("data/"+m+"/"+e+"/"+v,1);return type==="D"||s==="A0"||s==="A2"?go(q,1):bad();
    case "data":{
@@ -34,11 +38,11 @@ function compile(local=false){
     let error=e==="1"||out<0?"1":"0";if(m==="G"){if(out<0)return go("guardFailBack",-1);return go("back/G/0/"+old,-1,D(Number(b),1))}if(out<0)out=old;
     return go("back/"+m+"/"+error+"/"+out,-1,D(m==="R"?0:old,1));
    }
-   case "guardFailBack":if(type==="B"&&b==="1")return go("guardFailToI",1,"B/"+f+"/0");return s==="H"||s==="_"?bad():go(q,-1);
+   case "guardFailBack":if(type==="B"&&b==="1")return go("guardFailToI",1,B(f,0));return s==="H"||s==="_"?bad():go(q,-1);
    case "guardFailToI":return s==="I"?go("guardFailAlt",1):type==="B"?go(q,1):bad();
    case "guardFailAlt":if(s==="A1")return go("guardFailReset",1);return type==="D"||s==="A0"||s==="A2"?go(q,1):bad();
    case "guardFailReset":if(type==="D")return go(q,1,D(b,0));return s==="A0"||s==="A2"||s==="G0"||s==="E"?go("endAlt/R/0",-1):bad();
-   case "back":if(type==="B"&&b==="1")return go("bank/"+m+"/"+e,1,"B/"+v+"/0");return s==="H"||s==="_"?bad():go(q,-1);
+   case "back":if(type==="B"&&b==="1")return go("bank/"+m+"/"+e,1,B(v,0));return s==="H"||s==="_"?bad():go(q,-1);
    case "resetGroup":if(s==="G1")return go("resetAlt/"+m+"/"+e,1);return s==="E"||s==="_"?bad():go(q,1);
    case "resetAlt":if(s==="A1")return go("resetData/"+m+"/"+e,1);return type==="D"||s==="A0"||s==="A2"?go(q,1):bad();
    case "resetData":if(type==="D")return c==="1"?go(q,1,D(b,0)):bad();
@@ -47,13 +51,14 @@ function compile(local=false){
     if(m==="R")return go("find",1,"A2");if(m==="G")return go("home/T/0",-1);if(e==="1")return go("home/R/0",-1);return go(local?"lookNext":"commit",local?1:-1);
    case "lookNext":if(s==="E")return go("DONE");if(s==="G0")return go("copyHome",-1);return type==="D"||s==="A0"||s==="A2"?go(q,1):bad();
    case "copyHome":if(s==="G1")return go("copyBank",1,"G2");return s==="_"||s==="H"?bad():go(q,-1);
-   case "copyBank":if(s==="I")return go("copyFinish",1);if(type!=="B"||b!=="0")return bad();return go("copyToChild/"+f,1,"B/"+f+"/1");
+   case "copyBank":if(memo&&(s==="M0"||s==="M1"))return go(q,1);if(s==="I")return go("copyFinish",1);if(type!=="B"||b!=="0")return bad();return go("copyToChild/"+f,1,B(f,1));
    case "copyToChild":if(s==="G0")return go("copyChild/"+m,1);return s==="E"||s==="_"?bad():go(q,1);
-   case "copyChild":if(type!=="B")return bad();if(b==="1")return go(q,1);return go("copyBackToParent",-1,"B/"+m+"/1");
-   case "copyBackToParent":if(s==="G0")return go("copyBack",-1);return type==="B"?go(q,-1):bad();
-   case "copyBack":if(type==="B"&&b==="1")return go("copyBank",1,"B/"+f+"/0");return s==="H"||s==="_"?bad():go(q,-1);
+   case "copyChild":if(memo&&(s==="M0"||s==="M1"))return go(q,1);if(type!=="B")return bad();if(b==="1")return go(q,1);return go("copyBackToParent",-1,B(m,1));
+   case "copyBackToParent":if(s==="G0")return go("copyBack",-1);return type==="B"||memo&&(s==="M0"||s==="M1")?go(q,-1):bad();
+   case "copyBack":if(type==="B"&&b==="1")return go("copyBank",1,B(f,0));return s==="H"||s==="_"?bad():go(q,-1);
    case "copyFinish":if(s==="G0")return go("copyClear",1,"G1");return s==="E"||s==="_"?bad():go(q,1);
-   case "copyClear":if(s==="I")return go("find",1);return type==="B"&&b==="1"?go(q,1,"B/"+f+"/0"):bad();
+   case "copyClear":if(memo&&(s==="M0"||s==="M1"))return go(q,1);if(s==="I")return go(memo?"checkHome":"find",memo?-1:1);return type==="B"&&b==="1"?go(q,1,B(f,0)):bad();
+   case "checkHome":if(s==="G1")return go("enter",1);return type==="B"||s==="M0"||s==="M1"?go(q,-1):bad();
    case "commit":if(s==="G1")return go("nextGroup",1,"G2");return type==="D"||s==="A0"||s==="A2"?go(q,-1):bad();
    case "nextGroup":if(s==="G0")return go("find",1,"G1");if(s==="E")return go("DONE");return type==="D"||s==="A0"||s==="A1"||s==="A2"?go(q,1):bad();
    default:return bad();
@@ -66,7 +71,7 @@ function compile(local=false){
 // Source-derived natural owner order. No answer or marked path supplied.
 // Retain old/new scope explicitly. Charge construction separately from
 // literal execution; no claim this host construction is already lowered.
-function prepare(rows,cols,cap=100000000,local=false){
+function prepare(rows,cols,cap=100000000,local=false,memo=false){
  let work=0,pay=(n=1)=>{if(work+n>cap)throw "budget";work+=n},W=1+Math.ceil(rows/32);
  try{
  ck(Number.isSafeInteger(rows)&&rows>=1,"rows");
@@ -82,7 +87,7 @@ function prepare(rows,cols,cap=100000000,local=false){
  ck(owned.size===cols.length&&future===0n,"complete owners");
  const tape=local?["H"]:["H",...Array(rows).fill("B/0/0"),"I"],slots=[];
  pay(tape.length);
- for(const g of groups){pay();tape.push("G0");if(local){pay(rows+1);tape.push(...Array(rows).fill("B/0/0"),"I")}let a=[];
+ for(const g of groups){pay();tape.push("G0");if(local){pay(rows+1+Number(memo));if(memo)tape.push("M0");tape.push(...Array(rows).fill(memo?"B/0/0/0":"B/0/0"),"I")}let a=[];
   for(const v of [-1,...g.vs]){pay();a.push({v,at:tape.length});tape.push("A0");let u=v<0?0n:cols[v];
    for(let j=0;j<rows;j++){pay(W);let b=bit(j),flag=0;
     for(let old=0;old<=1;old++){let ok=(!old||!!(g.before&b))&&!(old&&!!(u&b))&&(!(g.ret&b)||old||!!(u&b))&&(j!==g.j||old===Number(v<0));
@@ -137,7 +142,7 @@ function campaign(D){
 // Independent source authority. Reconstruct the complete wire from the
 // caller's original incidence, not from the compiler's cached groups.
 // A valid wire must contain every original alternative exactly once.
-function auditWire(rows,cols,Q,local=false,cap=100000000){
+function auditWire(rows,cols,Q,local=false,cap=100000000,memo=false){
  let work=0,W=1+Math.ceil(rows/32),pay=(n=1)=>{if(work+n>cap)throw "budget";work+=n};
  try{
  ck(Q.status==="ADMITTED"&&Q.rows===rows&&Q.cols.length===cols.length,"wire scope");
@@ -145,7 +150,7 @@ function auditWire(rows,cols,Q,local=false,cap=100000000){
  for(let i=0;i<cols.length;i++){pay(W);ck(cols[i]===Q.cols[i]&&cols[i]>0n&&!(cols[i]&~all),"wire source");union|=cols[i]}
  ck(union===all,"wire uncovered");
  let at=0,group=0;function read(s){pay();ck(Q.tape[at++]===s,"wire symbol")}
- const bank=()=>{for(let j=0;j<rows;j++)read("B/0/0");read("I")};
+ const bank=()=>{if(memo)read("M0");for(let j=0;j<rows;j++)read(memo?"B/0/0/0":"B/0/0");read("I")};
  read("H");if(!local)bank();
  for(let j=0;j<rows;j++){
   let vs=[],before=0n;for(let v of left){pay(W);before|=cols[v];if(cols[v]&bit(j))vs.push(v)}
@@ -204,5 +209,25 @@ function qualification(D,K){
  }
  return {cases,comparisons,steps,refusals,tamper,unsupported,integrated}
 }
-module.exports={compile,prepare,run,campaign,auditWire,agdaText,qualification};
+
+function memoCampaign(D){
+ let seed=1559,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},cases=0,checks=0,hits=0,beneficial=0,steps=0,baseSteps=0,example=null;
+ const P=compile(true,true),L=compile(true);
+ // Parallel original alternatives produce a common failed suffix.
+ // Retain both original choice identities, but reuse the checked failure.
+ const fixture=[1n,1n,6n,10n,12n];
+ for(let t=-1;t<400;t++){
+  let rows=t<0?4:1+rnd(7),cols=t<0?fixture:Array.from({length:1+rnd(10)},()=>BigInt(1+rnd((1<<rows)-1)));
+  let Q=prepare(rows,cols,10000000,true,true);if(Q.status!=="ADMITTED")continue;
+  ck(auditWire(rows,cols,Q,true,10000000,true).status==="VERIFIED","memo audit");
+  let a=run(P,Q,20000000),b=run(L,prepare(rows,cols,10000000,true),20000000);
+  ck(a.status===b.status&&a.witness===b.witness&&a.status!=="UNKNOWN","memo equivalence");
+  let hit=a.visits.memoHit??0;hits+=hit;if(a.steps<b.steps)beneficial++;
+  if(hit&&!example)example={rows,cols:cols.map(String),status:a.status,steps:a.steps,base:b.steps,hits:hit};
+  ck(run(P,Q,a.steps-1).status==="UNKNOWN","memo cap");checks++;cases++;steps+=a.steps;baseSteps+=b.steps
+ }
+ ck(hits>0,"memo never exercised");
+ return {states:P.states.length,symbols:P.symbols.length,rules:P.rules.size,cases,checks,hits,beneficial,steps,baseSteps,example}
+}
+module.exports={compile,prepare,run,campaign,auditWire,agdaText,qualification,memoCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_ndim_boundary_fabric_20261210.js")),null,2));
