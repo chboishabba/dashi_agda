@@ -1,5 +1,7 @@
 module DASHI.Physics.ShiftDiscreteWaveStep where
 
+import DASHI.Core.AttributedSourceCore as Source
+
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; _+_)
 open import Agda.Builtin.String using (String)
@@ -168,3 +170,11 @@ module RegionalMomentAlgebra where
     (a *q da +q b *q db) +q (a *q da +q b *q db) +q
       (da *q da +q db *q db)
   powerDelta a b da db = solve-∀
+
+waveTracingSource : Source.AttributedSource
+waveTracingSource = Source.mkDOISource
+  "Shlomi Steinberg; Matt Pharr"
+  "Wave Tracing: Generalizing The Path Integral To Wave Optics"
+  "Computer Graphics Forum" "2026" "10.1111/cgf.70322"
+  "https://doi.org/10.1111/cgf.70322" Source.academicArticleSource
+  "Bilinear wave path integral and weakly-local region transport; classical moment shear and signed power identities only." Source.publicAttribution
