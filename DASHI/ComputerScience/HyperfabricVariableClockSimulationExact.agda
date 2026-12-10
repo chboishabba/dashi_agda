@@ -438,3 +438,249 @@ module FiniteDrainLanes (n k b c u v : Nat)
   selectAt rules offset s t i fibre chosen =
     Proof.ambientSelected rules (D.Ordered.enumerate offset D.rows)
       s t i fibre chosen
+
+
+-- Numeric control carrier and sparse finite valuation deltas, matching
+-- graph_fractran.hpp: source/target plus consumed and produced lanes.
+-- Partitioning deltas into the two stable lists matches G::apply's two
+-- passes. No factor-list expansion and no machine-word clock narrowing.
+module NumericTable (n : Nat) where
+  module L = Address.Lens Nat
+  module K = A.GeneratedDrain zero zero zero zero zero
+
+  State : Set
+  State = Nat × Vec Nat n
+
+  Change : Set
+  Change = F.Fin n × Nat
+
+  record Rule : Set where
+    constructor row
+    field
+      source target : Nat
+      consumed produced : List Change
+  open Rule public
+
+  same : Nat → Nat → Bool
+  same q t with q ≟ t
+  ... | yes _ = true
+  ... | no _ = false
+
+  sameSelf : (q : Nat) → same q q ≡ true
+  sameSelf q with q ≟ q
+  ... | yes _ = refl
+  ... | no neq = ⊥-elim (neq refl)
+
+  sameApart : ∀ {q t} → (q ≡ t → ⊥) → same q t ≡ false
+  sameApart {q} {t} neq with q ≟ t
+  ... | yes eq = ⊥-elim (neq eq)
+  ... | no _ = refl
+
+  consumeAll : List Change → Vec Nat n → Maybe (Vec Nat n)
+  consumeAll [] xs = just xs
+  consumeAll ((l , k) ∷ ds) xs with K.consume k (L.get l xs)
+  ... | nothing = nothing
+  ... | just x = consumeAll ds (L.put l x xs)
+
+  produceAll : List Change → Vec Nat n → Vec Nat n
+  produceAll [] xs = xs
+  produceAll ((l , k) ∷ ds) xs =
+    produceAll ds (L.put l (k + L.get l xs) xs)
+
+  gain : F.Fin n → Nat → List Change
+  gain l zero = []
+  gain l (suc k) = (l , suc k) ∷ []
+
+  -- Native rows omit zero deltas; the effect equals the lens update.
+  produceGain : (l : F.Fin n) (k : Nat) (ds : List Change)
+    (xs : Vec Nat n) →
+    produceAll (gain l k ++ ds) xs ≡
+      produceAll ds (L.put l (k + L.get l xs) xs)
+  produceGain l zero ds xs =
+    sym (cong (produceAll ds) (L.putGet l xs))
+  produceGain l (suc k) ds xs = refl
+
+  sameControl : State → Rule → Bool
+  sameControl (q , xs) r = same q (source r)
+
+  delta : Rule → State → Maybe State
+  delta r (q , xs) with consumeAll (consumed r) xs
+  ... | nothing = nothing
+  ... | just ys = just (target r , produceAll (produced r) ys)
+
+  apply : Rule → State → Maybe State
+  apply r s with sameControl s r
+  ... | false = nothing
+  ... | true = delta r s
+
+  miss : (s : State) (r : Rule) → sameControl s r ≡ false →
+    apply r s ≡ nothing
+  miss s r eq rewrite eq = refl
+
+  module P = I.Indexed State Rule apply sameControl miss
+
+-- Specialization to the emitter's four-row drain, in the same numeric
+-- control/lane representation as all other generated rows.
+module NumericDrain (n k b c u v : Nat)
+  (src outA outB : F.Fin n)
+  (sa : src ≡ outA → ⊥) (sb : src ≡ outB → ⊥)
+  (ab : outA ≡ outB → ⊥) (background : Vec Nat n) where
+
+  module D = A.GeneratedDrain k b c u v
+  module N = NumericTable n
+  module C = N.L.Three src outA outB sa sb ab
+
+  module Ports (tag : D.Control → Nat)
+    (injective : (q t : D.Control) → tag q ≡ tag t → q ≡ t) where
+
+    apart-loop-taken : D.loop ≡ D.taken → ⊥
+    apart-loop-taken ()
+
+    apart-loop-leaving : D.loop ≡ D.leaving → ⊥
+    apart-loop-leaving ()
+
+    apart-loop-done : D.loop ≡ D.done → ⊥
+    apart-loop-done ()
+
+    apart-taken-loop : D.taken ≡ D.loop → ⊥
+    apart-taken-loop ()
+
+    apart-taken-leaving : D.taken ≡ D.leaving → ⊥
+    apart-taken-leaving ()
+
+    apart-taken-done : D.taken ≡ D.done → ⊥
+    apart-taken-done ()
+
+    apart-leaving-loop : D.leaving ≡ D.loop → ⊥
+    apart-leaving-loop ()
+
+    apart-leaving-taken : D.leaving ≡ D.taken → ⊥
+    apart-leaving-taken ()
+
+    apart-leaving-done : D.leaving ≡ D.done → ⊥
+    apart-leaving-done ()
+
+    apart-done-loop : D.done ≡ D.loop → ⊥
+    apart-done-loop ()
+
+    apart-done-taken : D.done ≡ D.taken → ⊥
+    apart-done-taken ()
+
+    apart-done-leaving : D.done ≡ D.leaving → ⊥
+    apart-done-leaving ()
+
+    tagExact : (q t : D.Control) →
+      N.same (tag q) (tag t) ≡ D.controlsEqual q t
+    tagExact D.loop D.loop = N.sameSelf (tag D.loop)
+    tagExact D.loop D.taken = N.sameApart (λ eq → apart-loop-taken (injective D.loop D.taken eq))
+    tagExact D.loop D.leaving = N.sameApart (λ eq → apart-loop-leaving (injective D.loop D.leaving eq))
+    tagExact D.loop D.done = N.sameApart (λ eq → apart-loop-done (injective D.loop D.done eq))
+    tagExact D.taken D.loop = N.sameApart (λ eq → apart-taken-loop (injective D.taken D.loop eq))
+    tagExact D.taken D.taken = N.sameSelf (tag D.taken)
+    tagExact D.taken D.leaving = N.sameApart (λ eq → apart-taken-leaving (injective D.taken D.leaving eq))
+    tagExact D.taken D.done = N.sameApart (λ eq → apart-taken-done (injective D.taken D.done eq))
+    tagExact D.leaving D.loop = N.sameApart (λ eq → apart-leaving-loop (injective D.leaving D.loop eq))
+    tagExact D.leaving D.taken = N.sameApart (λ eq → apart-leaving-taken (injective D.leaving D.taken eq))
+    tagExact D.leaving D.leaving = N.sameSelf (tag D.leaving)
+    tagExact D.leaving D.done = N.sameApart (λ eq → apart-leaving-done (injective D.leaving D.done eq))
+    tagExact D.done D.loop = N.sameApart (λ eq → apart-done-loop (injective D.done D.loop eq))
+    tagExact D.done D.taken = N.sameApart (λ eq → apart-done-taken (injective D.done D.taken eq))
+    tagExact D.done D.leaving = N.sameApart (λ eq → apart-done-leaving (injective D.done D.leaving eq))
+    tagExact D.done D.done = N.sameSelf (tag D.done)
+
+    embed : D.State → N.State
+    embed (D.state q x y z) = tag q , C.embed background x y z
+
+    lower : D.Rule → N.Rule
+    lower D.take = N.row (tag D.loop) (tag D.taken)
+      ((src , D.amount) ∷ []) (N.gain outA b ++ N.gain outB c)
+    lower D.returnEdge = N.row (tag D.taken) (tag D.loop) [] []
+    lower D.fallback = N.row (tag D.loop) (tag D.leaving) [] []
+    lower D.leave = N.row (tag D.leaving) (tag D.done) [] []
+
+    module M = I.Mapped D.State D.Rule N.State N.Rule
+      D.apply D.sameControl D.miss N.apply N.sameControl N.miss embed lower
+
+    controlExact : (r : D.Rule) (s : D.State) →
+      N.sameControl (embed s) (lower r) ≡ D.sameControl s r
+    controlExact D.take (D.state q x y z) = tagExact q D.loop
+    controlExact D.returnEdge (D.state q x y z) = tagExact q D.taken
+    controlExact D.fallback (D.state q x y z) = tagExact q D.loop
+    controlExact D.leave (D.state q x y z) = tagExact q D.leaving
+
+    productsExact : (x y z t : Nat) →
+      N.produceAll (N.gain outA b ++ N.gain outB c)
+        (N.L.put src t (C.embed background x y z)) ≡
+      C.embed background t (b + y) (c + z)
+    productsExact x y z t
+      rewrite C.updateSource background x y z t
+            | N.produceGain outA b (N.gain outB c) (C.embed background t y z)
+            | C.firstExact background t y z
+            | C.updateFirst background t y z (b + y)
+            | N.produceGain outB c [] (C.embed background t (b + y) z)
+            | C.secondExact background t (b + y) z =
+      C.updateSecond background t (b + y) z (c + z)
+
+    deltaExact : (r : D.Rule) (s : D.State) →
+      N.delta (lower r) (embed s) ≡ M.mapState (D.effect r s)
+    deltaExact D.take (D.state q x y z)
+      rewrite C.sourceExact background x y z with D.consume D.amount x
+    ... | nothing = refl
+    ... | just t = cong (λ xs → just (tag D.taken , xs)) (productsExact x y z t)
+    deltaExact D.returnEdge (D.state q x y z) = refl
+    deltaExact D.fallback (D.state q x y z) = refl
+    deltaExact D.leave (D.state q x y z) = refl
+
+    effectExact : (r : D.Rule) (s : D.State) →
+      N.apply (lower r) (embed s) ≡ M.mapState (D.apply r s)
+    effectExact r s rewrite controlExact r s with D.sameControl s r
+    ... | false = refl
+    ... | true = deltaExact r s
+
+    module Proof = M.Effects effectExact
+
+    block : List N.Rule
+    block = lower D.take ∷ lower D.returnEdge ∷ lower D.fallback ∷ lower D.leave ∷ []
+
+    entriesExact : (i : Nat) →
+      M.entries (D.Ordered.enumerate i D.rows) ≡ N.P.enumerate i block
+    entriesExact i = refl
+
+    -- Construct the actual table by splicing the four numeric rows at
+    -- their original offset. Only surrounding active-port exclusion and
+    -- source-boundary classification remain to be proved by the emitter.
+    module Splice (pre post : List N.Rule) (boundary : N.State → Bool) where
+      rules : List N.Rule
+      rules = pre ++ (block ++ post)
+
+      offset : Nat
+      offset = length pre
+
+      module E = Emitted N.State N.Rule N.apply N.sameControl N.miss rules boundary
+      module B = E.Drain k b c u v offset
+
+      module Active
+        (before : (s t : D.State) (i : Nat) → D.eventAt offset s ≡ just (i , t) →
+          N.P.fibre (embed s) (N.P.enumerate zero pre) ≡ [])
+        (after : (s t : D.State) (i : Nat) → D.eventAt offset s ≡ just (i , t) →
+          N.P.fibre (embed s) (N.P.enumerate (length block + (length pre + zero)) post) ≡ [])
+        (loopPrivate : (x y z : Nat) → boundary (embed (D.state D.loop x y z)) ≡ false)
+        (takenPrivate : (x y z : Nat) → boundary (embed (D.state D.taken x y z)) ≡ false)
+        (leavingPrivate : (x y z : Nat) → boundary (embed (D.state D.leaving x y z)) ≡ false) where
+
+        selected : (s t : D.State) (i : Nat) →
+          D.eventAt offset s ≡ just (i , t) →
+          N.P.global rules (embed s) ≡ just (i , embed t)
+        selected s t i chosen =
+          Proof.ambientSelected rules (D.Ordered.enumerate offset D.rows) s t i
+            (trans (N.P.spliceFibre (embed s) pre block post
+              (before s t i chosen) (after s t i chosen))
+              (cong (N.P.fibre (embed s)) (sym (entriesExact offset)))) chosen
+
+        module W = B.Wired embed selected loopPrivate takenPrivate leavingPrivate
+
+        exactStage : (m r y z : Nat) → r < D.amount →
+          E.Interior (embed (D.state D.loop (m * D.amount + r) y z))
+            (A.double (suc m)) (B.ordinals m)
+            (embed (D.state D.done r (m * b + y) (m * c + z)))
+        exactStage = W.drain
