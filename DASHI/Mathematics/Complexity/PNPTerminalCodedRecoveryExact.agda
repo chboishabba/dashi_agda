@@ -323,14 +323,19 @@ SuccessfulBound e c k lower =
       (λ m → Leaves.grade (proj₁ m) ≤ upper))
       (λ r → findMissWithin e c k lower upper ≡ yes r))
 
-S-to-successful-bound : S → ∀ e c k lower → SuccessfulBound e c k lower
-S-to-successful-bound separate e c k lower
-  with separate e c k lower
-... | f , large , sat , miss
+-- Pointwise form: a literal miss pays its own successful finite bound.
+-- No global inhabitant of S is required to use this receiver.
+miss-to-successful-bound : ∀ e c k lower →
+  Terminal.Miss e c k lower → SuccessfulBound e c k lower
+miss-to-successful-bound e c k lower (f , large , sat , miss)
   with findMissWithin e c k lower (Leaves.grade f) in eq
-...   | yes r = Leaves.grade f , r , eq
-...   | no exhausted = ⊥-elim
-    (exhausted ((f , large , sat , miss) , NP.≤-refl))
+... | yes r = Leaves.grade f , r , eq
+... | no exhausted = ⊥-elim
+  (exhausted ((f , large , sat , miss) , NP.≤-refl))
+
+S-to-successful-bound : S → ∀ e c k lower → SuccessfulBound e c k lower
+S-to-successful-bound separate e c k lower =
+  miss-to-successful-bound e c k lower (separate e c k lower)
 
 successful-bounds-to-S :
   (∀ e c k lower → SuccessfulBound e c k lower) → S
@@ -2980,3 +2985,74 @@ sameOutputPinMiss : ∀ e j lower →
   Terminal.Miss e j j lower
 sameOutputPinMiss e j lower eq =
   pinSharedOutputMiss e j lower _ refl (sym eq)
+
+
+------------------------------------------------------------------------
+-- §147: the YM shared-circulation/pleccative donor motivates retaining
+-- both orientations on the SAME original clock. No physical transfer
+-- theorem or new SAT endpoint. Use the existing padded pin pair,
+-- existing verifier, and actual successful-bound receiver.
+------------------------------------------------------------------------
+private
+  pinOutput : SearchCode → Nat → Nat → Bool → Maybe Leaves.Word
+  pinOutput e j m b =
+    execute e (Clock.formulaPolynomialBudget j j (paddedPin m b))
+      (paddedPin m b)
+
+  rejectOppositeFromFalse : ∀ m out →
+    Leaves.verify (paddedPin m false) out ≡ true →
+    Leaves.verify (paddedPin m true) out ≡ false
+  rejectOppositeFromFalse m nothing ()
+  rejectOppositeFromFalse m (just w) ok
+    with Leaves.verify (paddedPin m true) (just w) in cross
+  ... | false = refl
+  ... | true = ⊥-elim (verifiedPinCollision m w ok cross)
+
+  rejectOppositeFromTrue : ∀ m out →
+    Leaves.verify (paddedPin m true) out ≡ true →
+    Leaves.verify (paddedPin m false) out ≡ false
+  rejectOppositeFromTrue m nothing ()
+  rejectOppositeFromTrue m (just w) ok
+    with Leaves.verify (paddedPin m false) (just w) in cross
+  ... | false = refl
+  ... | true = ⊥-elim (verifiedPinCollision m w cross ok)
+
+-- A collision supplies an actual pointwise successful finite bound.
+sameOutputPinSuccessfulBound : ∀ e j lower →
+  pinOutput e j lower false ≡ pinOutput e j lower true →
+  SuccessfulBound e j j lower
+sameOutputPinSuccessfulBound e j lower same =
+  miss-to-successful-bound e j j lower (sameOutputPinMiss e j lower same)
+
+-- Four crossed verifier bits are retained. A correct pair is the identity
+-- matrix; EVERY other matrix has an inhabited diagonal miss, even when
+-- its raw outputs are distinct. The identity alternative is necessary
+-- to expose the bypass (a cheap pin reader can always realize it).
+pinPairBoundOrOriented : ∀ e j lower →
+  SuccessfulBound e j j lower ⊎
+  ((Leaves.verify (paddedPin lower false) (pinOutput e j lower false) ≡ true) ×
+   ((Leaves.verify (paddedPin lower true) (pinOutput e j lower true) ≡ true) ×
+    ((Leaves.verify (paddedPin lower false) (pinOutput e j lower true) ≡ false) ×
+     (Leaves.verify (paddedPin lower true) (pinOutput e j lower false) ≡ false))))
+pinPairBoundOrOriented e j lower
+  with Terminal.observed e j j (paddedPin lower false) in left
+     | Terminal.observed e j j (paddedPin lower true) in right
+... | false | _ =
+  inj₁ (miss-to-successful-bound e j j lower
+    (paddedPin lower false , paddedPinLarge lower false ,
+     paddedPinSat lower false , left))
+... | true | false =
+  inj₁ (miss-to-successful-bound e j j lower
+    (paddedPin lower true , paddedPinLarge lower true ,
+     paddedPinSat lower true , right))
+... | true | true =
+  inj₂ (left , right ,
+    rejectOppositeFromTrue lower (pinOutput e j lower true) right ,
+    rejectOppositeFromFalse lower (pinOutput e j lower false) left)
+
+-- The actual terminal condition is unchanged. This merely makes
+-- the already-proved diagonal equivalence available in finder form.
+diagonalSuccessfulBoundsToS :
+  (∀ e j lower → SuccessfulBound e j j lower) → S
+diagonalSuccessfulBoundsToS produce =
+  diagonalMissesToS (λ e j lower → proj₁ (proj₁ (proj₂ (produce e j lower))))
