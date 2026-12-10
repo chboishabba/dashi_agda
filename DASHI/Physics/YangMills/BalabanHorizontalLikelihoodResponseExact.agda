@@ -313,3 +313,15 @@ twoExteriorSignedQuadraticPolarization : ∀ a b h k →
     + (a + a - b) * (h - k) * (h - k)
   ≡ (1ℚ + 1ℚ + 1ℚ + 1ℚ) * (a * (h * h + k * k) + b * h * k)
 twoExteriorSignedQuadraticPolarization = Ring.solve-∀
+
+-- P.408 raw-link decimation: exact total covariance on two retained
+-- outer fibres, clearing the common normalizer. Here p,q are fibre
+-- masses; a,b and c,d are normalized conditional means, h,i are
+-- normalized conditional product moments. No Haar measure or decay
+-- estimate is asserted by this rational identity.
+rawLinkDecimationTwoFibreCovariance :
+  ∀ p q a b c d h i →
+  (p + q) * (p * h + q * i) - (p * a + q * b) * (p * c + q * d)
+  ≡ (p + q) * (p * (h - a * c) + q * (i - b * d))
+    + p * q * (a - b) * (c - d)
+rawLinkDecimationTwoFibreCovariance = Ring.solve-∀
