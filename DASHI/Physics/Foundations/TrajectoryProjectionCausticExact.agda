@@ -255,3 +255,50 @@ module RegionalPullbackAlgebra where
   parentReplacement : ∀ (a b a′ b′ : ℚ) →
     (a +q b) +q (a′ -q a) +q (b′ -q b) ≡ a′ +q b′
   parentReplacement a b a′ b′ = solve-∀
+
+
+-- Source/demand pair cut. A source split partitions measure for
+-- each individual demand; a demand split replicates the same source
+-- upper into separate observations, never sums siblings as flux.
+-- These are finite endpoint identities and order lemmas; the
+-- concrete tree coverage, geometric guards and machine queue
+-- correspondence remain separate proof obligations.
+module SharedPairCutAlgebra where
+  open import Data.Rational.Base using (ℚ) renaming (_+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+  open import Data.Nat using (ℕ; zero; suc; _≤_; z≤n; s≤s) renaming (_+_ to _+n_)
+
+  -- Unsettled parent upper equals the sum of child uppers.
+  sourceSplitUpper : ∀ (a u v : ℚ) →
+    (a +q (u +q v)) -q (u +q v) +q u +q v
+    ≡ a +q (u +q v)
+  sourceSplitUpper a u v = solve-∀
+
+  -- For any descendant, demand split moves the inherited upper
+  -- from its parent to exactly one child on its ancestry path.
+  demandSplitPath : ∀ (a b u : ℚ) →
+    (a +q u) +q b ≡ a +q (b +q u)
+  demandSplitPath a b u = solve-∀
+
+  lowerGrows : ∀ (a l : ℕ) → a ≤ a +n l
+  lowerGrows zero l = z≤n
+  lowerGrows (suc a) l = s≤s (lowerGrows a l)
+
+  upperShrinks : ∀ (a : ℕ) {h u} → h ≤ u → a +n h ≤ a +n u
+  upperShrinks zero p = p
+  upperShrinks (suc a) p = s≤s (upperShrinks a p)
+
+  -- A nonnegative weighted sum of replacement intervals retains
+  -- its original weights. No analogous assertion for sRGB codes.
+  weightedReplacement : ∀ (a x y x′ y′ w v : ℚ) →
+    (a +q w *q x +q v *q y)
+      +q w *q (x′ -q x) +q v *q (y′ -q y)
+    ≡ a +q w *q x′ +q v *q y′
+  weightedReplacement a x y x′ y′ w v = solve-∀
+
+  -- Scaling a detector coordinate and its pitch preserves its
+  -- residue/quotient decomposition. Euclidean division and
+  -- half-open interval order are the remaining lattice guards.
+  latticeScale : ∀ (s r p i : ℚ) →
+    s *q (r +q p *q i) ≡ s *q r +q (s *q p) *q i
+  latticeScale s r p i = solve-∀
