@@ -10,6 +10,8 @@ from scipy.sparse import csr_matrix
 from check_path_inertial import graph,fixture
 from solar_earth_p0_path_current import chart,weak_check
 from solar_earth_p0_same_state import paired_history,matched_pumping_history
+from solar_earth_p0_entropy import midpoint_polarized,midpoint_polarized_directional
+from solar_earth_p0_path_inertial import advance,velocity_trace
 
 def check():
     rows,S,J,K=fixture(1)
@@ -78,7 +80,45 @@ def check():
             out["arms"]["natural_only"]["history"])
     assert not out["physical_admission"] and not out["restoration_certified"]
     assert not out["best_passive_certified"]
-    return dict(scope="ORIGINAL_RADIAL_NONLINEAR_RF_MEMORY_NOT_PLANETARY_ADMISSION",
+    # Same implicit constitutive root: independent centered finite differences
+    # on a moving Maxwell/material chart, not the frozen oscillator alone.
+    wave=dict(P=natural,R=(natural*.5)@(natural*.5).T,
+              receiver_factor=natural*.5,incident=np.array([.01]),eta=.8)
+    p=advance(common["base"],K,L,G,C,common["x"],N,
+        common["momentum"],common["U"],mass,charge,
+        common["formation"],common["elements"],common["volumes"],
+        tails,heads,common["area"],common["fields"],common["nu"],
+        dt[0],common["other"],entropy=(common["entropy"],*common["eos"]),
+        wave=wave,material_force=arm["material_force_schedule"][0],
+        external_heat=arm["heat_schedule"][0],retain_pencil=True)["pencil"]
+    from scipy.sparse import csr_matrix as sparse
+    W=velocity_trace(N,np.ones(nv),G,tails,heads,np.ones(len(edges)))
+    f=p["external_force"]
+    c,theta,ref=common["eos"]
+    polar=dict(common["polarization"],a1=np.array([1.6]))
+    dpolar=np.array([.3]);da1=np.array([.5])
+    analytic=midpoint_polarized_directional(
+        p["M"],p["A"],p["pre"],n,W,G,N,common["entropy"],
+        np.ones(nv),c,theta,ref,dt[0],f,polar,
+        sparse(p["M"].shape),sparse(p["A"].shape),
+        np.zeros_like(p["pre"]),sparse(W.shape),
+        np.zeros_like(N),np.zeros_like(N),np.zeros_like(f),
+        dpolar,np.zeros_like(dpolar),da1)
+    errors=[]
+    for eps in (.01,.001):
+        def shifted(sign):
+            model=dict(polar,state=p0+sign*eps*dpolar,
+                       a1=np.array([1.6])+sign*eps*da1)
+            _,_,_,z=midpoint_polarized(
+                p["M"],p["A"],p["pre"],n,W,G,N,common["entropy"],
+                np.ones(nv),c,theta,ref,dt[0],f,model)
+            return z["state"]
+        fd=(shifted(1)-shifted(-1))/(2*eps)
+        err=float(np.linalg.norm(fd-analytic["dpolarization"]))
+        errors.append(err)
+    assert errors[1]<errors[0] and errors[1]<1e-7,errors
+    assert abs(analytic["differentiated_energy_identity_error_J"])<1e-12
+    return dict(polarization_root_derivative_errors=errors,scope="ORIGINAL_RADIAL_NONLINEAR_RF_MEMORY_NOT_PLANETARY_ADMISSION",
         arms={k:dict(natural_J=z["natural_J"],
              controller_J=z["controller_J"],
              modulation_work_J=z["modulation_work_J"],
