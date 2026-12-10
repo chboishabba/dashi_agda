@@ -23,6 +23,7 @@ inline unsigned readWord(const Counter& c){
 }
 class Builder {
     CompiledCFG c_;
+    std::vector<std::size_t> drains_;
     std::size_t fresh(){
         if(c_.rules.controls>=1000000)throw std::length_error("CFG control budget");
         return c_.rules.controls++;
@@ -35,6 +36,7 @@ class Builder {
     // Positive alternative before the unconditional fallback. Decreasing
     // counter makes every loop finite on the admitted boundary domain.
     void drain(std::size_t q,std::size_t next,std::size_t src,std::vector<G::Delta> dst={}){
+        drains_.push_back(c_.rules.rules.size());
         std::vector<G::Delta> d{{src,1,true}};
         d.insert(d.end(),dst.begin(),dst.end());
         pair(q,q,std::move(d));pair(q,next);
@@ -143,6 +145,7 @@ public:
         for(std::size_t i=0;i<c_.rules.rules.size();++i)
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
         G::validateGeneratedPairs(c_.rules);
+        for(auto i:drains_)G::validateGeneratedDrain(c_.rules,i);
     }
     CompiledCFG finish(){return std::move(c_);}
 };

@@ -73,6 +73,27 @@ inline void validateGeneratedPairs(const Compiled& c){
             throw std::invalid_argument("generated private intermediate");
     }
 }
+// Validate exactly the local theorem's four original ordinals after the
+// complete table/index is built. No other rule may compete at loop q.
+// The global private-stage gate above has already been checked.
+inline void validateGeneratedDrain(const Compiled& c,std::size_t i){
+    if(i%2||i>c.rules.size()||c.rules.size()-i<4)
+        throw std::invalid_argument("generated drain range");
+    const auto& take=c.rules[i];const auto& back=c.rules[i+1];
+    const auto& fallback=c.rules[i+2];const auto& leave=c.rules[i+3];
+    const auto q=take.source;
+    if(back.source!=take.target||back.target!=q||fallback.source!=q||
+       leave.source!=fallback.target||leave.target==q||
+       !back.delta.empty()||!fallback.delta.empty()||!leave.delta.empty()||
+       c.index.at(q)!=std::vector<std::size_t>{i,i+2}||
+       take.delta.empty()||take.delta.size()>3||!take.delta.front().consume)
+        throw std::invalid_argument("generated drain priority or shape");
+    for(std::size_t j=1;j<take.delta.size();++j){
+        if(take.delta[j].consume)throw std::invalid_argument("generated drain multiple consumed lanes");
+        for(std::size_t k=0;k<j;++k)if(take.delta[j].lane==take.delta[k].lane)
+            throw std::invalid_argument("generated drain aliased lane");
+    }
+}
 inline Counter word(unsigned n) {Counter c;while(n--)c.increment();return c;}
 inline Compiled compile(const Graph& g,std::size_t inputs) {
     if(g.empty()||g.size()>(std::numeric_limits<std::size_t>::max()-1)/24)
@@ -98,7 +119,9 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
         c.rules.push_back({q,stage,std::move(d)});
         c.rules.push_back({stage,target,{}});
     };
+    std::vector<std::size_t> drains;
     auto loop=[&](std::size_t q,std::size_t lane,std::vector<Delta> products){
+        drains.push_back(c.rules.size());
         std::vector<Delta> d{{lane,1,true}};
         d.insert(d.end(),products.begin(),products.end());
         pair(q,q,std::move(d)); // positive branch precedes fallback
@@ -117,6 +140,7 @@ inline Compiled compile(const Graph& g,std::size_t inputs) {
     c.index.resize(c.controls);
     for(std::size_t i=0;i<c.rules.size();++i)c.index[c.rules[i].source].push_back(i);
     validateGeneratedPairs(c);
+    for(auto i:drains)validateGeneratedDrain(c,i);
     return c;
 }
 inline State seed(const Compiled& c,const std::vector<unsigned>& input) {

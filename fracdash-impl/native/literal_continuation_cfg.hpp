@@ -42,6 +42,7 @@ struct GenerationEditPorts {
 };
 class Builder{
     Layout l_;
+    std::vector<std::size_t> drains_;
     G::Compiled& p(){return l_.base.rules;}
     std::size_t fresh(){
         need(p().controls<1000000,"control cap");return p().controls++;
@@ -51,6 +52,7 @@ class Builder{
         p().rules.push_back({mid,t,std::move(e)});
     }
     std::size_t drain(std::size_t q,std::size_t from,unsigned take,std::vector<G::Delta> dst={}){
+        drains_.push_back(p().rules.size());
         auto next=fresh();std::vector<G::Delta> d{{from,take,true}};
         d.insert(d.end(),dst.begin(),dst.end());pair(q,q,std::move(d));pair(q,next);return next;
     }
@@ -252,6 +254,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p());
+        for(auto i:drains_)G::validateGeneratedDrain(p(),i);
     }
     // Append a finite original-rule macro for a fixed coordinate and
     // runtime ancestor depth. Its reverse stack uses the same radix chart,
@@ -343,6 +346,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p());
+        for(auto i:drains_)G::validateGeneratedDrain(p(),i);
         return {entry,success,failure,depth,value,suffix};
     }
     // Resolve stable owner identity to the actual current relative depth
@@ -391,6 +395,7 @@ public:
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
         G::validateGeneratedPairs(p());
+        for(auto i:drains_)G::validateGeneratedDrain(p(),i);
         return {edit,entry,owner,holder};
     }
     Layout finish(){return std::move(l_);}

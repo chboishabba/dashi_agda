@@ -62,6 +62,23 @@ int main(){
     rejectPair([](auto& x){x.rules[3].target=x.rules[0].target;});
     rejectPair([](auto& x){x.rules[2].source=x.rules[0].target;});
     need(pairRefused==4);
+    G::validateGeneratedDrain(generated,0);
+    std::size_t drainRefused=0;
+    auto rejectDrain=[&](auto change){
+        auto bad=generated;change(bad);
+        bad.index.assign(bad.controls,{});
+        for(std::size_t i=0;i<bad.rules.size();++i)bad.index.at(bad.rules[i].source).push_back(i);
+        G::validateGeneratedPairs(bad); // private stages still valid
+        try{G::validateGeneratedDrain(bad,0);}
+        catch(const std::invalid_argument&){++drainRefused;return;}
+        throw std::logic_error("admitted malformed drain block");
+    };
+    rejectDrain([](auto& x){x.rules[1].delta.push_back({0,1,false});});
+    rejectDrain([](auto& x){x.rules[0].delta.push_back({0,1,true});});
+    rejectDrain([](auto& x){x.rules[0].delta.front().consume=false;});
+    rejectDrain([](auto& x){std::swap(x.rules[0],x.rules[2]);std::swap(x.rules[1],x.rules[3]);});
+    rejectDrain([](auto& x){x.rules[4].source=x.rules[0].source;});
+    need(drainRefused==5);
     need(cases==75&&refused==11);
-    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<"\n";
+    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" pair_refused="<<pairRefused<<" drain_refused="<<drainRefused<<"\n";
 }
