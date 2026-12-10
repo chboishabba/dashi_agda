@@ -1027,3 +1027,68 @@ module WholeGraphAdd (p q : Nat) where
         (sym (trans (+-comm 256 ((b + a) ∸ 256)) (m∸n+n≡m bound))))) refl
 
     module History = C.WithLocal pay
+
+
+-- The wide indexed-address and return-site dispatch use a restoring
+-- threshold pair. Specialize the actual sparse numeric delta semantics:
+-- consume the threshold at the source port, restore it at the private
+-- mid port. The selected first arm still requires the full ordered fibre.
+module NumericRestoringGuard (n : Nat) (lane : F.Fin n)
+  (source mid target : Nat) where
+  module N = NumericTable n
+  module L = N.L
+
+  first : Nat → N.Rule
+  first k = N.row source mid (N.gain lane k) []
+
+  second : Nat → N.Rule
+  second k = N.row mid target [] (N.gain lane k)
+
+  firstExact : (k r : Nat) (xs : Vec Nat n) →
+    N.apply (first k) (source , L.put lane (k + r) xs) ≡
+    just (mid , L.put lane r xs)
+  firstExact zero r xs rewrite N.sameSelf source = refl
+  firstExact (suc k) r xs
+    rewrite N.sameSelf source | L.getPut lane (suc k + r) xs
+          | N.K.consumePlus (suc k) r
+          | L.putPut lane (suc k + r) r xs = refl
+
+  firstRefuse : (k r : Nat) (xs : Vec Nat n) → r < k →
+    N.apply (first k) (source , L.put lane r xs) ≡ nothing
+  firstRefuse zero r xs ()
+  firstRefuse (suc k) r xs small
+    rewrite N.sameSelf source | L.getPut lane r xs
+          | N.K.consumeBelow (suc k) r small = refl
+
+  secondExact : (k r : Nat) (xs : Vec Nat n) →
+    N.apply (second k) (mid , L.put lane r xs) ≡
+    just (target , L.put lane (k + r) xs)
+  secondExact k r xs
+    rewrite N.sameSelf mid | N.produceGain lane k [] (L.put lane r xs)
+          | L.getPut lane r xs | L.putPut lane r (k + r) xs = refl
+
+  -- The private intermediate's singleton fibre discharges the second
+  -- ambient event without assuming an independently selected restore.
+  module Ambient (rules : List N.Rule) (boundary : N.State → Bool) where
+    module E = Emitted N.State N.Rule N.apply N.sameControl N.miss rules boundary
+
+    restoredPair : (i k r : Nat) (xs : Vec Nat n) →
+      boundary (source , L.put lane (k + r) xs) ≡ false →
+      boundary (mid , L.put lane r xs) ≡ false →
+      N.P.global rules (source , L.put lane (k + r) xs) ≡
+        just (i , (mid , L.put lane r xs)) →
+      N.P.fibre (mid , L.put lane r xs) (N.P.enumerate zero rules) ≡
+        N.P.fibre (mid , L.put lane r xs) ((suc i , second k) ∷ []) →
+      E.Interior (source , L.put lane (k + r) xs) 2 (i ∷ suc i ∷ [])
+        (target , L.put lane (k + r) xs)
+    restoredPair i k r xs inside private selected fibre =
+      E.interiorPair (source , L.put lane (k + r) xs)
+        (mid , L.put lane r xs) (target , L.put lane (k + r) xs)
+        i (suc i) inside private selected
+        (E.originalEvent (mid , L.put lane r xs)
+          (target , L.put lane (k + r) xs) ((suc i , second k) ∷ [])
+          (suc i) fibre chosen)
+      where
+      chosen : N.P.scan ((suc i , second k) ∷ []) (mid , L.put lane r xs) ≡
+        just (suc i , (target , L.put lane (k + r) xs))
+      chosen rewrite secondExact k r xs = refl

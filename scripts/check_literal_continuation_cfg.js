@@ -433,5 +433,59 @@ function checkGraphCompletion(){
  }
  return {cases,events,revisitedAdmission,high,low,refusals,scope:"independent numeric graph model, not kernel/native"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion()}));
+function checkIndexedSourceMacro(){
+ const need=(b,m)=>{if(!b)throw Error(m)},same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ let cases=0,events=0,success=0,fault=0,alias=0,short=0,guardRestore=0;
+ for(const extent of [0,1,2,4,256])for(const op of ["load","store"])for(const variant of [0,1]){
+  // Original lanes: two registers, extent memory words, private work.
+  // Load variant 1 aliases dst and index. Store variant 1 aliases
+  // value and index. The restored index precedes either action.
+  const lanes=2+extent+1,work=lanes-1,index=1,dst=variant?1:0,value=variant?1:0;
+  const rows=[],fibres=new Map();let next=2;
+  const fresh=()=>next++;
+  function add(q,t,d=[]){const i=rows.length;rows.push({q,t,d});if(!fibres.has(q))fibres.set(q,[]);fibres.get(q).push(i)}
+  function pair(q,t,d=[],e=[]){const mid=fresh();add(q,mid,d);add(mid,t,e);return mid}
+  function drain(q,src,out=[]){const t=fresh();pair(q,q,[[src,-1],...out]);pair(q,t);return t}
+  function copy(q,src,dest){q=drain(q,src,[[work,1],[dest,1]]);return drain(q,work,[[src,1]])}
+  const dispatch=fresh(),trap=fresh(),aux=fresh();pair(0,dispatch);
+  const arms=[];
+  function guard(k,target,restore){const i=rows.length;const mid=pair(dispatch,target,k?[[index,-k]]:[],k&&restore?[[index,k]]:[]);arms.push({k,i,mid,target})}
+  if(extent<256)guard(extent,trap,true);
+  for(let k=extent;k-->0;){const action=fresh();guard(k,action,true);
+   const src=op==="load"?2+k:value,dest=op==="load"?dst:2+k;
+   pair(copy(drain(action,dest),src,dest),aux);
+  }
+  const entry=fresh();pair(aux,entry);pair(entry,1);
+  const ids=[...new Set([0,1,Math.max(0,extent-1),Math.min(255,extent),255])];
+  function scan(s,full=false){const ords=full?rows.keys():(fibres.get(s.q)||[]);
+   for(const i of ords){const r=rows[i];if(r.q!==s.q)continue;const v=s.v.slice();let ok=true;
+    for(const [l,d] of r.d){v[l]+=d;if(v[l]<0){ok=false;break;}}if(ok)return {i,s:{q:r.t,v}};
+   }return null}
+  for(const ix of ids){
+   const v=Array(lanes).fill(0);v[0]=9;v[index]=ix;for(let j=0;j<extent;j++)v[2+j]=(j*19+23)%256;
+   const initial=v.slice(),arm=arms.find(a=>a.k<=ix);need(arm,"complete guard");
+   let s={q:0,v},clock=0,first=null;
+   while(s.q!==1&&s.q!==trap){
+    const e=scan(s);need(e,"no dead end");
+    // Independently compare full original scan at control selection and
+    // at the restoration stage, not just selected endpoint.
+    if(s.q===dispatch||s.q===arm.mid){const f=scan(s,true);need(f&&f.i===e.i&&same(f.s.v,e.s.v),"global guard scan")}
+    if(s.q===dispatch){need(e.i===arm.i,"original guard ordinal");first=e.i}
+    if(s.q===arm.mid){need(e.i===first+1&&same(e.s.v,initial),"restored public index");guardRestore++}
+    s=e.s;clock++;need(clock<10000,"finite macro");
+   }
+   const expected=initial.slice();let want;
+   if(ix>=extent){want=4;fault++;need(s.q===trap,"fault boundary")}
+   else {const src=op==="load"?2+ix:value,dest=op==="load"?dst:2+ix;
+    want=2*initial[dest]+4*initial[src]+16;
+    expected[dest]=initial[src];success++;if(variant)alias++;need(s.q===1,"source boundary")}
+   need(clock===want&&same(s.v,expected),"indexed whole source clock/state");
+   // Strict prefix is not a completed source event.
+   let t={q:0,v:initial};for(let j=0;j<clock-1;j++)t=scan(t).s;
+   need(t.q!==1&&t.q!==trap,"short-budget refusal");short++;events+=clock;cases++;
+  }
+ }
+ return {cases,events,success,fault,alias,short,guardRestore,scope:"independent inspected wide indexed emitter stage shape, not native or Agda"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro()}));
