@@ -1273,11 +1273,11 @@ module SourcePoint153 (Var Valuation : Set) where
   skipEvent (point v h) = point v (skip ∷ h)
 
   skipValuation : ∀ p → valuation (skipEvent p) ≡ valuation p
-  skipValuation p = refl
+  skipValuation (point v h) = refl
 
   skipIndex : ∀ p →
     eventCount (reversePath (skipEvent p)) ≡ suc (eventCount (reversePath p))
-  skipIndex p = refl
+  skipIndex (point v h) = refl
 
   predNat : Nat → Nat
   predNat zero = zero
@@ -1290,7 +1290,7 @@ module SourcePoint153 (Var Valuation : Set) where
   skipDistinct : ∀ p → p ≡ skipEvent p → ⊥
   skipDistinct p eq =
     noNextSelf (eventCount (reversePath p))
-      (cong (λ q → eventCount (reversePath q)) eq)
+      (trans (cong (λ q → eventCount (reversePath q)) eq) (skipIndex p))
 
   noValuationOnlyReopen : (decode : Valuation → Point) → ∀ p →
     decode (valuation p) ≡ p →
