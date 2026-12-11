@@ -44,6 +44,12 @@ def gaussian_controls():
             b=[s.Matrix([s.diff(R[k],vv).subs(dict.fromkeys(v,0)) for vv in v]) for k in (i,j)]
             M=[s.hessian(R[k],v) for k in (i,j)]
             assert s.expand(E(R[i]*R[j])-E(R[i])*E(R[j])-(b[0].T*G*b[1])[0]-s.trace(M[0]*G*M[1]*G)/2)==0;n+=1
+            # Full second-order Hessian: moving conditional mean + direct + covariance.
+            L=s.Matrix([s.diff(A,q[i],q[j],vv) for vv in v]); h=G*L
+            drift=sum(h[k]*E(s.diff(A,v[k])) for k in range(2))
+            cov=E(R[i]*R[j])-E(R[i])*E(R[j])
+            full=E(s.diff(B,q[i],q[j]))-drift-cov
+            assert s.expand(s.diff(actual,q[i],q[j])-full)==0;n+=1
     return n
 
 
