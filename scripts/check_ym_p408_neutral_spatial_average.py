@@ -66,6 +66,5 @@ def averaging():
                     assert d<=4*k*k/Q(r*r);n+=1
     return n
 
-
 if __name__=='__main__':
     a=fourier();b=averaging();print('Hodge and actual Wick block controls',a);print('averaging, projection and signed filter controls',b);print('PASS',a+b,'finite algebra/numerical controls; no Wilson-law test')
