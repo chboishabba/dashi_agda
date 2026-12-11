@@ -85,7 +85,7 @@ def collar_controls():
                     want=sum(h(*k)*w for k,w in defect.items())
                     got=Q(0)
                     for a,c,d in product(states,repeat=3):
-                        h00=h(a[0],a[1]);h10=h(c[0],a[1]);h20=h(d[0],a[1])
+                        h00=h(a[0],a[1]);h10=h(c[0],a[1]);h20=h(d[0],a[1]);
                         got+=p[a]*p[c]*p[d]*((h00-h10)*(A[a]-b)-(h10-h20)*A[c])
                     assert want==got;n+=1
     return n
