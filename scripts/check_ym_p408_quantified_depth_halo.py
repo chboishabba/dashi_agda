@@ -91,7 +91,6 @@ def retained_controls():
                 assert cum==dot(F,G)-dot(c,d);n+=1
     return n
 
-
 if __name__=='__main__':
     a,b,c,d=inverse_controls(),witness_controls(),radius_controls(),retained_controls()
     print('exact inverse/propagation',a)
