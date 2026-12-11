@@ -24,7 +24,7 @@ def fourier():
         a=(abs(z)**2).sum(axis=1);P=d@d.conj().transpose(0,2,1)/np.where(a>0,a,1)[:,None,None]
         assert np.max(abs(P@P-P))<1e-12;n+=1
         assert np.max(abs(P-P.conj().transpose(0,2,1)))<1e-12;n+=1
-        C=np.fft.ifftn(P.reshape(L,L,L,L,6,6),axes=(0,1,2,3))
+        C=np.fft.ifftn(P.reshape(L,L,L,L,6,6),axes=(0,1,2,3));
         assert np.max(abs(C.imag))<1e-12;n+=1
         for i,j in product(range(6),repeat=2):
             assert np.sum(abs(C[...,i,j])**2)<=1+1e-12;n+=1
