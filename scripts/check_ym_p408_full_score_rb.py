@@ -33,6 +33,7 @@ def filt(T):
     for a,b in [(j,1+q*q),(j-1,-q),(j+1,-q)]:
         for k,z in enumerate((1,-2,1)):c[(a+k)%T]+=b*z
     assert 0 not in c;return c
+
 def Q(f,c):return sum(b*np.mean(f*np.roll(f,-d)) for d,b in c.items())
 
 class Geo:
