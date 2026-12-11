@@ -68,7 +68,6 @@ def check(u,beta):
     print('RC1 complete conditional signed score',exact,'direct',direct/den,'error',abs(exact-direct/den),'checks',n,flush=True)
     return n
 
-
 if __name__=='__main__':
     rng=np.random.default_rng(1369);u=expq(rng.normal(size=(3,6,2,2,2,4,3))*.25/np.sqrt(20))
     print('PASS',check(u,20.),'actual complete nonlinear score comparisons')
