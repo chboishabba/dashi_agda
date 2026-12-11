@@ -38,6 +38,12 @@ def gaussian_controls():
             pair=sum((C(a,b).T*G*C(c,d))[0] for a,b,c,d in [(i,j,k,l),(i,k,j,l),(i,l,j,k)])
             assert s.diff(actual,q[i],q[j],q[k],q[l]).subs(dict.fromkeys(q,0))==direct-pair;n+=1
         assert s.diff(E(A),q[0],q[0],q[1])==s.diff(P3,q[0],q[0],q[1]);n+=1
+        # Centered score: linear/quadratic Gaussian covariance, mixed orientations.
+        R=[s.diff(P3,q[i])+s.diff(J1,q[i]) for i in range(2)]
+        for i,j in combinations_with_replacement(range(2),2):
+            b=[s.Matrix([s.diff(R[k],vv).subs(dict.fromkeys(v,0)) for vv in v]) for k in (i,j)]
+            M=[s.hessian(R[k],v) for k in (i,j)]
+            assert s.expand(E(R[i]*R[j])-E(R[i])*E(R[j])-(b[0].T*G*b[1])[0]-s.trace(M[0]*G*M[1]*G)/2)==0;n+=1
     return n
 
 
