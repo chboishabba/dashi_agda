@@ -1,0 +1,30 @@
+{
+  "source": "bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3",
+  "M": 12,
+  "weight_integers": [
+    16962,
+    32768,
+    46341,
+    56756,
+    63303,
+    65536,
+    63303,
+    56756,
+    46341,
+    32768,
+    16962
+  ],
+  "c": "6222946488/6442468271",
+  "count": 20736,
+  "inverse_cap": "27",
+  "relative_H1_cap": "3",
+  "relative_H2_cap": "8",
+  "min_verified_cholesky_margins": [
+    0.0000636943866949375,
+    0.003863656261495732,
+    0.0038636562615094994,
+    0.012652501198158589,
+    0.005459974020926773
+  ],
+  "arithmetic": "binary64 residual checks with exact rational roots and coefficient caps"
+}
