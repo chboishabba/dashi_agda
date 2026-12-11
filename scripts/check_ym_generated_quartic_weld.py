@@ -71,7 +71,7 @@ def graph(n,edges):
         c=[z3]*n
         for (i,j),w in zip(edges,a):
             c[i]=add(c[i],neg(cross(w,y[j])));c[j]=add(c[j],neg(cross(y[i],w)))
-        C=s.Matrix(c[1:]); zmat=-G*C; z=[z3]+[tuple(F(v) for v in zmat.row(i)) for i in range(n-1)]
+        C=s.Matrix(c[1:]);zmat=-G*C; z=[z3]+[tuple(F(v) for v in zmat.row(i)) for i in range(n-1)]
         debt=F(s.trace(C.T*G*C));assert debt>=0;count+=1;nonzero+=debt>0
         def energy(w):
             out=[F(0)]*5
