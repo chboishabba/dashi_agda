@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 10 December — portfolio pass 48 (current)
+## 12 December — portfolio pass 49 (current)
+
+Specialist #1589 advanced 220 commits; actual calibrated private response BA91–94, shared-neutral NC1–4, sole B2 signed relative restoration, scoped first-shell completion and optional mixed cubic transport integrated; [canonical Paper11 §165](https://github.com/chboishabba/dashi_agda/blob/0b72afec25e2156d576513b6429ec59d87e6c8c3/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) and Blaze WholeCheckedAdd first-boundary macro reflected in actual paper bodies and integrated TOE Markdown/TeX. Independent finite rational checker committed. Other inspected arithmetic, RTX, pleccative and material heads unchanged; no terminal promotion. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
+## 10 December — portfolio pass 48
 
 Original RC1–3 nonlinear quantum score, new explicit uniform scalar enclosure and local reference diagnostic; original Blaze arbitrary checked arithmetic, frames, phi and publication composition. Papers 0/3/4/7/8, integrated TOE Markdown/TeX and roadmap synchronized. No new terminal promotion or kernel claim.
 

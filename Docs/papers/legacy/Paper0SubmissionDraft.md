@@ -12,6 +12,10 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Current source reconciliation — portfolio pass 49 (12 December 2026)
+
+The current selected YM proof is the original marked relative restoration B2, not another separate programme. BA91–94 pays calibrated private-history response and the temporal-only anchor in the fixed-p mesh-first order conditional on pinned donor applicability. NC1–4 retains the original same-boundary singleton/contact norm split with harmonic overlap, not a bare nonfactorability gap. With R_s=(E_s+epsilon)/(M_s+epsilon), D_s=M_s-E_s/4, the signed complete half-score difference satisfies d log R_s/ds=2(B_d-B_m); a last adverse passage r0→r costs log(r0/r)/2. A uniform common exclusion would give delta=4r/(4-r) in E>=delta D under ordered limits, but no such physical bound is established. Supporting first-shell RC11–13 is closed at its scoped continuous integral; adjacent generated-shell/RG is optional. [Actual L5/B2](https://github.com/chboishabba/dashi_agda/blob/1a35083abbe237e3a939e2a01934bff4fff4d114/Docs/physics/YMClayTerminalFixedSmearUrsellCylinder20261208.md); [calibrated donor scope](https://github.com/chboishabba/dashi_agda/blob/1a35083abbe237e3a939e2a01934bff4fff4d114/Docs/physics/YMClayP408ContinuousBlockWeld20261211.md).
+
 ### Current source reconciliation — portfolio pass 48 (10 December 2026)
 
 On the original RC1 six-staple Haar score, m'=1-m²-3m/k and m'>=0 give an explicit uniform enclosure: 0<=R(r)-(3/2)log(r/6)<=(9/(8 beta))(1/r-1/6) for beta>0, 0<r<=6. On r>=3, |R(r)+(6-r)/4|<=(6-r)²/24+(6-r)/(16 beta). The differential comparison proof and local diagnostic are in Paper 3. This controls a scalar generated term, not its complete signed collective covariance; RC2 common-law restoration requires the signed covariance integral over the whole interpolation. RC3 short-chain diagnostics do not establish a sign or endpoint. [Original RC1–3](https://github.com/chboishabba/dashi_agda/blob/d56445dfab3ac25d385c104439c366c5b597414c/Docs/physics/YMClayTerminalReferenceSkeletonDecimation20261208.md).
