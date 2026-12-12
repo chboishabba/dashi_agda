@@ -45,5 +45,30 @@ int main(){
     for(const auto& s:seeds)need(eq(*c.step(s,100000),oldWide(c.compiled(),s)));
     using Clock=std::chrono::steady_clock;
     auto bench=[&](unsigned mode){std::array<long long,5> times{};for(auto& x:times){auto begin=Clock::now();for(const auto& s:seeds){if(mode==2)need(bool(c.step(s,100000)));else if(mode==3){auto r=c.step(s,100000);need(r&&c.verify(s,*r));}else need(oldWide(c.compiled(),s,mode==1).clock>0);}x=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-begin).count();}std::sort(times.begin(),times.end());return times[2];};
+    // Complete bounded mixed CFG campaign, including source compile,
+    // input construction, macro receipts and source boundary observation.
+    // Both modes preserve exact original clocks, segments and output states.
+    struct Whole {Nat clock=0;std::size_t segments=0;std::vector<T::State> outputs;bool operator==(const Whole&)const=default;};
+    auto whole=[&](unsigned mode){
+        std::optional<D::CompiledConsumer> cached;std::optional<C::CompiledCFG> old;
+        if(mode==2)cached.emplace(mix,3,1);else old.emplace(C::compile(mix,3,1));
+        const auto& cc=mode==2?cached->compiled():*old;Whole w;
+        for(unsigned i=0;i<256;++i){T::State t;t.regs={T::Word(i),T::Word(255-i),T::Word(9)};t.memory={T::Word(11)};auto s=C::seed(cc,t);
+            while(t.status==T::Status::live){
+                auto m=mode==2?*cached->step(s,100000):oldWide(cc,s,mode==1);
+                w.clock+=m.clock;w.segments+=m.segments.size();
+                if(mode==2)t=cached->observe(s,m,t);else{
+                    C::Receipt r;r.from=m.from;r.to=m.endpoint.pc;r.halted=m.halted;
+                    if(cc.source[m.from].op==T::Op::add)r.wrap=C::readWord(m.endpoint.lanes[cc.wrap])!=0;
+                    if(cc.source[m.from].op==T::Op::emit)r.effect=C::readWord(m.endpoint.lanes[cc.effect]);
+                    t=C::observe(cc,m.endpoint,t,r);
+                }
+                s=m.endpoint;
+            }w.outputs.push_back(std::move(t));
+        }return w;
+    };
+    const auto oracle=whole(0);need(whole(1)==oracle&&whole(2)==oracle);
+    auto wholeBench=[&](unsigned mode){std::array<long long,5> times{};for(auto& x:times){auto begin=Clock::now();auto w=whole(mode);x=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-begin).count();need(w==oracle);}std::sort(times.begin(),times.end());return times[2];};
+    std::cout<<"whole_seeds="<<oracle.outputs.size()<<" whole_clock="<<oracle.clock<<" whole_segments="<<oracle.segments<<" whole_full_ns="<<wholeBench(0)<<" whole_indexed_ns="<<wholeBench(1)<<" whole_cached_verified_ns="<<wholeBench(2)<<'\n';
     std::cout<<"runs="<<runs<<" macros="<<macros<<" literal="<<literal<<" segments="<<segments<<" refusals="<<refused<<" add_query_parity="<<seeds.size()<<" tampered="<<tampered<<" original_wide_ns="<<bench(0)<<" indexed_wide_ns="<<bench(1)<<" cached_ns="<<bench(2)<<" cached_verify_ns="<<bench(3)<<'\n';
 }
