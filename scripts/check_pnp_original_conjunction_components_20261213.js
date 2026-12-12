@@ -3,6 +3,7 @@
 // original unmodified cover replay global. No arbitrary distributivity.
 const ck=(b,m)=>{if(!b)throw Error(m)};
 function solve(Q,C,S,P,cap=8,donor=null){
+ if(donor&&(!Number.isSafeInteger(donor.cap)||donor.cap<0))throw RangeError('donor cap');
  const A=P.analyze(Q),N=Q.p.nodes,parts=[],x=new Map(A.pins);
  let visited=0,incidences=0,localBits=0,work=0,maxWidth=0;
  function reduce(i,labels){visited++;if(A.cuts.has(i))return [3+A.cuts.get(i)];let n=N[i];if(n.t===2){if(x.has(n.label))return [3+x.get(n.label)];labels.add(n.label);return [2,n.label]}return [n.t,...n.kids.map(j=>reduce(j,labels))]}
@@ -55,5 +56,11 @@ function coverFallback(Q,C,K,H,cap,width=3){
  return done("WITNESS",{x,affine});
  }catch(e){if(e instanceof K.Refusal)return done("UNKNOWN",{reason:"budget"});throw e}
 }
-module.exports={solve,campaign,coverFallback};
-if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"))));
+function affineCampaign(C,S,P,K,H,A){
+ let seed=369211,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},stats={cases:0,assignments:0,inhabited:0,baseUnknown:0,newWitness:0,newUnknown:0,extra:0,joins:0,calls:0,work:0};
+ for(let t=0;t<180;t++){let n=3+rnd(5),fs=[];for(let j=0;j<5+rnd(5);j++){let a=[2,rnd(n)],b=[2,rnd(n)];fs.push([7,rnd(2)?a:[5,a],rnd(2)?b:[5,b]])}let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),vs=[...new Set(Q.p.occ)],sat=false;for(let j=0;j<2**vs.length;j++){if(C.lift(Q,new Map(vs.map((v,i)=>[v,j>>i&1])))!==null)sat=true;stats.assignments++}let base=A.solve(Q,C,S,P,1),z=A.solve(Q,C,S,P,1,{K,H,cap:500000,width:3});if(z.status!=="UNKNOWN"&&(z.status==="WITNESS")!==sat)throw Error("source truth");if(z.status==="WITNESS"&&C.lift(Q,z.x)===null)throw Error("source replay");if(z.affineWork>500000)throw Error("shared donor cap");stats.cases++;stats.inhabited+=sat;stats.baseUnknown+=base.status==="UNKNOWN";stats.newWitness+=z.status==="WITNESS";stats.newUnknown+=z.status==="UNKNOWN";stats.extra+=base.status==="UNKNOWN"&&z.status==="WITNESS";stats.joins+=z.affineJoins;stats.calls+=z.affineCalls;stats.work+=z.affineWork}
+ return stats
+}
+module.exports={solve,campaign,coverFallback,affineCampaign};
+if(require.main===module&&process.argv.includes("--affine"))console.log(JSON.stringify(affineCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+else if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"))));
