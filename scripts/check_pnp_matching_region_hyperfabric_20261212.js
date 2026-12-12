@@ -77,5 +77,29 @@ function campaign(){
  ck(solve(3,[[0,1,2]],0).reason==="local width","width refusal");ck(solve(3,[[0,1,2]],10,0).reason==="cap","cap refusal");
  return {checks,positive,negative,assignments,dense,refusals:3};
 }
-if(require.main===module) console.log(JSON.stringify(campaign(),null,2));
-module.exports={solve,campaign};
+function frontierCampaign(solve){
+ const growth=[];
+ for(const blocks of [12,24,48,96,192]){
+  const k=8,W=2*k+1,cols=[];
+  for(let g=0;g<blocks;g++)for(let a=0;a<k;a++)for(let b=0;b<k+1;b++)cols.push([g*W+a,g*W+k+b]);
+  for(let g=0;g<blocks;g+=3)cols.push([g*W+k,(g+1)*W+k,(g+2)*W+k]);
+  for(let g=1;g<blocks-2;g+=3)cols.push([g*W+k+1,(g+1)*W+k+1,(g+2)*W+k+1]);
+  const z=solve(blocks*W,cols);if(z.status!=="WITNESS")throw Error(JSON.stringify(z));
+  growth.push({blocks,exceptions:cols.length-blocks*k*(k+1),rows:blocks*W,columns:cols.length,work:z.work,evals:z.evals,peak:z.peak});
+ }
+ // Exact raw incidence generator from cutModularCampaign, held-out six cases.
+ let seed=1342026;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};const original=[];
+ for(const k of [40,48,64])for(let t=0;t<2;t++){
+  let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};
+  for(let i=0;i<k;i++)add([i,k+i,2*k+i]);while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);
+  for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+  const C=Array.from({length:3*k},()=>[]);for(let j=0;j<T.length;j++)for(let v of T[j])C[v].push(j);
+  const z=solve(3*k,T);if(z.status!=="UNKNOWN")throw Error("expected admission boundary");
+  const a=Array.from({length:T.length},()=>new Set());for(const c of C)for(const u of c)for(const v of c)if(u!==v)a[u].add(v);
+  const live=new Set(T.map((_,i)=>i));let peak=0;
+  while(live.size){let b=-1;for(const v of live)if(b<0||a[v].size<a[b].size)b=v;const ns=[...a[b]];peak=Math.max(peak,ns.length+1);for(const u of ns){a[u].delete(b);for(const v of ns)if(u!==v)a[u].add(v)}live.delete(b)}
+  original.push({k,t,columns:T.length,rows:3*k,maxScope:Math.max(...C.map(c=>c.length)),greedyBag:peak,status:z.status,reason:z.reason,work:z.work});
+ }return {growth,original};
+}
+if(require.main===module) console.log(JSON.stringify({...campaign(),...frontierCampaign(solve)},null,2));
+module.exports={solve,campaign,frontierCampaign};
