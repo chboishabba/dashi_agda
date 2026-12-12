@@ -1,5 +1,7 @@
 module DASHI.Physics.ShiftDiscreteWaveStep where
 
+import DASHI.Core.AttributedSourceCore as Source
+
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; _+_)
 open import Agda.Builtin.String using (String)
@@ -131,3 +133,48 @@ shiftDiscreteWaveStep =
         ∷ "No unitarity, self-adjointness, Hilbert space, or continuum PDE claim is implied"
         ∷ []
     }
+
+
+-- Steinberg and Pharr, Wave Tracing: Generalizing The Path Integral
+-- To Wave Optics, CGF 2026, DOI 10.1111/cgf.70322. Their weakly-local
+-- wave path integral and elliptical-cone tracing retain authorship.
+-- The following rational identities are classical moment and
+-- coherent power algebra, not a proof of weak-local approximation.
+module RegionalMomentAlgebra where
+  open import Data.Rational.Base using (ℚ) renaming (_+_ to _+q_; _-_ to _-q_; _*_ to _*q_)
+  open import Data.Rational.Tactic.RingSolver using (solve-∀)
+
+  driftXX : ℚ → ℚ → ℚ → ℚ → ℚ
+  driftXX x c k t = x +q t *q c +q t *q (c +q t *q k)
+
+  driftXK : ℚ → ℚ → ℚ → ℚ
+  driftXK c k t = c +q t *q k
+
+  determinantPreserved : ∀ (x c k t : ℚ) →
+    driftXX x c k t *q k -q driftXK c k t *q driftXK c k t ≡
+    x *q k -q c *q c
+  determinantPreserved x c k t = solve-∀
+
+  driftComposesXX : ∀ (x c k s t : ℚ) →
+    driftXX (driftXX x c k s) (driftXK c k s) k t ≡
+    driftXX x c k (s +q t)
+  driftComposesXX x c k s t = solve-∀
+
+  driftComposesXK : ∀ (c k s t : ℚ) →
+    driftXK (driftXK c k s) k t ≡ driftXK c k (s +q t)
+  driftComposesXK c k s t = solve-∀
+
+  powerDelta : ∀ (a b da db : ℚ) →
+    (a +q da) *q (a +q da) +q (b +q db) *q (b +q db) -q
+      (a *q a +q b *q b) ≡
+    (a *q da +q b *q db) +q (a *q da +q b *q db) +q
+      (da *q da +q db *q db)
+  powerDelta a b da db = solve-∀
+
+waveTracingSource : Source.AttributedSource
+waveTracingSource = Source.mkDOISource
+  "Shlomi Steinberg; Matt Pharr"
+  "Wave Tracing: Generalizing The Path Integral To Wave Optics"
+  "Computer Graphics Forum" "2026" "10.1111/cgf.70322"
+  "https://doi.org/10.1111/cgf.70322" Source.academicArticleSource
+  "Bilinear wave path integral and weakly-local region transport; classical moment shear and signed power identities only." Source.publicAttribution
