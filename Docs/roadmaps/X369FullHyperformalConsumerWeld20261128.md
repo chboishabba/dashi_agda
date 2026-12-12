@@ -260,3 +260,8 @@ Executable source acceptance owner LeechTransformer PR #5 x369_hypervoxel_stage1
 The actual remaining P0 is ORIGINAL SOURCE OWNER, not missing geometry: an original checkpoint-compatible source_hypervoxel_stage13 interpreter and the real source semantic five-field pants reader, plus any original recurrent-source transition/consumer factorization. The original model may have no such mapping, in which case a genuine negative/retained fine byte residual is the right result. The full 369=3^9 finite geometry, 13-stage=3^13 original central completion, nine-plus-four chosen atlas, and self-indexed base-9 tetration are not automatically identical recursive operations. Original Leech lattice/physics/HIP and deferred Agda kernel are separate gates.
 
 Committed regression tests and original native acceptance are NOT executed here, kernel explicitly deferred.
+
+
+## 13 December — original neural ternary mask pullback
+
+See [LeechTransformer #5 source attachment](https://github.com/chboishabba/LeechTransformer/blob/de585cc19167b26da206658d9ae947d23896b867/docs/X369_TERNARY_SOURCE_ATTACHMENT_P0_20261213.md). The [new formal source pullback](../../DASHI/Cognition/PNF/X369TernarySourceMaskPullbackExact.agda) imports the original phase/trace/future square and proves the coherent C3 ordered score contraction and two-mask lane identities. The existing observed-zero and phase distinction is preserved. Source-written; kernel pending. Actual learned transition, source encoding, resident shader/SLR, fitted replay and native learning are open. Do not expand generic representation theory or alter stability admission.
