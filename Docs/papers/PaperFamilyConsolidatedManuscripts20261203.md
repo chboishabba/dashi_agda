@@ -276,3 +276,13 @@ Both specialist manuscript bodies were updated on their own branches, not copied
 - Targeted sibling discovery searched manuscript separately in dashi_lean4, dashiRTX, dashiCFD, dashiCORE, SL-reasoner, SensibLaw, ITIR-suite, monster, riemann-hypothesis-lean; no hits returned. This is NOT a full inventory or proof of absence. Collaborative ESD and historical YM source-intake stay unchanged. Latest inspected YM #1589 1dd71063 unchanged, sole signed physical response open.
 
 All pass57 changes preserve original owners. Portfolio remains nonmergeable; no master mutation or automatic merge. Scalar F8 full-band result is conditional on smooth original scalar short-slab admission, not a full physical moving receiver result. Native, formal, and LaTeX build acceptance unrun.
+
+
+### Pass 58 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/2363abacca6ed6adc289d3a58fa7e9487eed19b8/Docs/proofs/Portfolio58EnergyGapCubicJointReadout20261213.md): actual NS critical defect singularity at instantaneous energy-gap times; explicit F8 radial source tail; explicit first-Tits norm unipotent fixes invariant cubic line; robust diagonal kinetic CP-odd diagnostic; complementary cyclic trace GNS; joint imaginary support/natural quotient Fourier square.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/5be151e7f1b21a75c6f4dd850cb6ec954c9b6ad4/Docs/proofs/PNPCanonicalPinnedSyntaxSeam20261213.md): compose original signed pins and seam relation; 514 actual source fixtures, 189 shrink, 8 previous width refusals resolved; mixed interacting wide seam remains.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/5baea16e39b1c4dae32cc52dfeb0f0fe1d014007/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): TG59–63 actual joint score and full-interval positive density comparison; k_E<=2(1+beta²t)k_A. Signed geometric-mean potential, residual current and normalized physical clock still open.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/d744dbb567063f9c83f4ee64ba8b9e05485db065/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): joint imaginary support and natural quotient frequency exact four-cell split. No full E8 census or native kernel.
+
+No new physical/Clay promotion. Historical YM authority unchanged, collaborative ESD text untouched. Sibling inventory not exhaustive; no new sibling manuscript discovery in this pass. No native solver/kernel/CI/typeset acceptance.

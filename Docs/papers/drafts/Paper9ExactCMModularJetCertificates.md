@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual imaginary support and natural quotient-frequency projectors commute because L subset H. On the Fourier side support multiplication averages coefficient shifts by H^perp, preserving the L^perp conductor band. Four joint ranks d^(n-1)*(1,d-1,d-1,(d-1)^2), d=81. Exact joint invisible residual, not full source recovery, new CM/RH proof or dense native speed.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Actual imaginary injection K=WD gives normalized Fourier alias sum over each of 81 character lifts. Restriction R has RR*=81 I; min-norm extension is zero extension in spatial carrier, equal split in spectral carrier. Exact residual norm²=||f||²-||Rf||²/81. No canonical single character lift, dense transform speed or analytic/native acceptance.

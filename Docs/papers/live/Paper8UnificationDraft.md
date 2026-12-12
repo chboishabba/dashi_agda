@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+On actual fine ramified X_(n+1), imaginary support H=D Lambda/D^(n+1) and natural quotient kernel L=D^n Lambda/D^(n+1) satisfy L subset H. P_H=1_H and Q_L=conditional average over L commute. Four joint ranks d^(n-1)*(1,d-1,d-1,(d-1)^2), d=81, exact joint invisible residual. This is actual dual geometry, not arbitrary complete observation or physical closure.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 On original ramified imaginary injection i:X_n→X_(n+1), index81, restriction R has adjoint R* g=81 times zero extension and RR*=81 I. Fourier pullback sums all 81 lifts per character; exact Parseval defect is within-fibre squared residual, with unique minimum-norm lift equal coefficient distribution. Distinguish natural quotient pullback and arbitrary section. Original physical source correspondence remains.

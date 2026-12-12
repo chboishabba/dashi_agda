@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual ramified imaginary support and quotient-frequency projectors commute with exact four-cell dimension census. The doubly invisible space remains d^(n-1)(d-1)^2; this is not completeness of arbitrary finite phase observation or authentic marked Monster representation. Original A–C and signed source custody stay open.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Actual E8 imaginary injection Fourier pullback sums the 81 lift coefficients, with exact fibre residual and min-norm equal split. It is a source-specific arithmetic alias identity, not actual marked Monster representation recognition. Original A–C and signed similitude custody remain. Full trinification invariant cubic selection is a separate classical finite carrier, not a Monster contraction.

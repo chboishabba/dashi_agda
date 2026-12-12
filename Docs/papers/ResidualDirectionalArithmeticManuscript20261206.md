@@ -8,6 +8,12 @@ We identify a selected three-sign magnitude arithmetic as an observation of asso
 
 ## Mathematical results
 
+### Portfolio pass 58 — 13 December 2026
+
+On actual fine ramified carrier the imaginary support and natural quotient-frequency projectors commute; the two observations retain distinct joint cells and leave a doubly invisible subspace of dimension d^(n-1)(d-1)^2, d=81. This is an explicit residual preserving result, not a claim the two observations alone are complete.
+
+[Proof and scope](../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 On actual imaginary K injection, normalized Haar restriction R has RR*=81 I and Fourier alias sum over 81 lift characters. Unique minimum-norm lift equals zero extension on the image in spatial coordinates, equal split of coefficients in the dual fibre. Exact Parseval residual retains the missing signed within-fibre component. No original reel parity or physical phase inferred.

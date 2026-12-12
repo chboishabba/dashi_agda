@@ -38,6 +38,12 @@ development can close the Clay promotion gate.
 
 ## 1.  Introduction and Non-Promotion Statement
 
+### Portfolio pass 58 — 13 December 2026
+
+Historical source audit unchanged in classification. Current original Wilson specialist TG59–63 combines actual periodic electric/magnetic scores and sharpens positive jump density comparison; the signed physical L5 response remains unpaid. No historical authority upgrade.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Historical source-intake remains distinct from the live Paper 3 original Wilson proof. Current specialist #1589 TG55–58 derives actual electric bridge budget but leaves physical signed response unpaid; no change to historical imported/postulated P01–P33 authority or Clay promotion.

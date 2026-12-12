@@ -12,6 +12,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual plus/minus cyclic GNS jointly reconstructs trace carrier exactly (full word Gram and intertwining), but trace state is not an identified physical vacuum. Original PNP signed pins+seam now composes actual source acquisitions at 5be151e7; no universal clock or physical composition promoted.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Same-source GNS domination gives positive commutant density J*J, not just abstract representation equivalence. Actual F8 scalar short-slab modal hierarchy now has a frequency-uniform scaled energy and polynomial L²-time H7 wall tail. It does not establish full coupled Einstein or physical compatibility.
