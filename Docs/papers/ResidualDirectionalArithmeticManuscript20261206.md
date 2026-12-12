@@ -8,6 +8,12 @@ We identify a selected three-sign magnitude arithmetic as an observation of asso
 
 ## Mathematical results
 
+### Portfolio pass 60 — 13 December 2026
+
+Actual ramified L=(Z/3)^4 local Fourier coefficients A_s(alpha) invert by summing characters, change under representative shift s+l0 by alpha(l0), and obey normalized Parseval. Four radix-three layers per known 81-point fibre; acquisition/address and arithmetic/native costs still separate. No phase-free inverse.
+
+[Proof and scope](../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Complete actual imaginary coset and natural restricted-character resolution yields d² mutually orthogonal commuting cells, each rank d^(n-1), d=81. For a retained spatial cosets and b retained frequency restrictions, exact missing dimension is (d-a)(d-b)d^(n-1); squared lost norm is sum of omitted cells. This is an exact finite phase-aware readout, not a canonical phase-free inverse.

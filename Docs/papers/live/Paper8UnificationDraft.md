@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Actual fine ramified L≅(Z/3)^4 fibre transform has explicit inverse with representative phase covariance, normalized Parseval and four radix-three layers per 81-point fibre. Known-coordinate partial transform only; no physical quotient or full native Fourier completion.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Actual ramified E8 support cosets and restricted-character Fourier projections give 81² commuting orthogonal cells of rank 81^(n-1). Missing spatial/frequency rows and columns leave exact joint residual dimension (81-a)(81-b)81^(n-1), not completeness from commuting alone. Compact first-Tits norm actors supply a finite full matrix algebra, not a physical quotient.

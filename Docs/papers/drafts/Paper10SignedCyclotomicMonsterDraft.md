@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Original ordinary C13 wheel over K=Q(zeta3) has V12 centralizer K(zeta13), V78 centralizer M6(K)×M6(K(zeta13)). At actual marked split primes31/127 the cyclotomic nontrivial factor splits into three quartics/two sextics respectively; exact Frobenius cycle count. No arbitrary independent K-eigenphase adjustment, no actual MMV/A–C or literal q attachment. Existing cyclic seed projector remains primary.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Original C13 ordinary source: exterior-square of 12 augmentation has fixed multiplicity6 and nonzero exponent multiplicity5 (66D, distinct from actual dual Sym²78); commuting End(V12) dimension12 and End(V78) dimension468. Exact wheel agreement alone cannot select the actual marked intertwiner; retain D/E and signed C checks and original MMV custody. Complete ramified coset square is separate arithmetic donor.

@@ -38,6 +38,12 @@ development can close the Clay promotion gate.
 
 ## 1.  Introduction and Non-Promotion Statement
 
+### Portfolio pass 60 — 13 December 2026
+
+Historical source-intake classification unchanged. Current original Wilson TG65–67 identifies exact balanced relative loss and coherent signed midpoint defect, with sharp negative control on common loss. No historical authority or physical completion promotion.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Historical source-intake classification unchanged. Current literal Wilson specialist TG64 identifies the combined generator mismatch gradient on original smooth periodic stages, with signed first moment and fourth derivative remainder. Complete retained physical L5 response remains unpaid, no historical authority upgrade.

@@ -778,3 +778,13 @@ No new physical/Clay promotion. Historical YM authority unchanged, collaborative
 - [Pleccative](https://github.com/chboishabba/dashi_agda/blob/d27eb8d5248f7eeea5289416c20276321c675b59/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): complete actual d² joint coset/restricted-character resolution, exact missing residual count. No phase-free inverse or native acceptance.
 
 Historical YM source audit preserved; collaborative ESD text untouched; no exhaustive sibling inventory, no new sibling manuscript search in this tranche. No native/kernel/CI/typeset or master mutation. Existing source identities and adverse controls retained.
+
+
+### Pass 60 — original-source manuscript continuation
+
+[Proof and verification](https://github.com/chboishabba/dashi_agda/blob/3f034ec51ed2882919e1465e83157a4b2f9acd44/Docs/proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md): exact NS energy-square defect measure and atom cap; stronger original F8 Gevrey constant and explicit conditional hierarchy recipe; explicit compact 78-direction first-Tits norm basis; actual ramified local Fourier inverse with representative covariance; Singer marked-field centralizer; existing actual selected-W uniform RH moment donor attachment to Gamma remainder.
+- [Paper 11](https://github.com/chboishabba/dashi_agda/blob/e48d5345bacfb611b98399f2057fc8e6b38c1732/Docs/proofs/PNPOriginalConjunctionComponents20261213.md): original mixed conjunction incidence components; 414 fixtures/6654 assignments, 10 previous cap refusals resolved, 128 mixed pairs original width256 -> max component width2. Local bit lengths and global replay charged, no connected-core universal bound. Concurrent literal specialist edits preserved.
+- [YM](https://github.com/chboishabba/dashi_agda/blob/53ae539db62337c0f4a597f1c74ba579f38de761/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md): latest actual TG65–67 relative balanced loss and coherent midpoint defect, sharp closure negative control. TG63–64 retained; signed physical L5 remains unpaid. No new YM specialist commit in this tranche.
+- [Pleccative](https://github.com/chboishabba/dashi_agda/blob/dd008e6870e215dbfb2078653309a07ff654bc8b/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual fibre-local character inverse and representative phase, conditional partial-transform cost. No native speed or full E8 transform claim.
+
+Historical YM source-intake authority unchanged, collaborative ESD text unchanged, no new sibling inventory search. No native/kernel/CI/typeset, no master mutation or physical/Clay flag promotion. Existing adverse controls retained.
