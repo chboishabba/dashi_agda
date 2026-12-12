@@ -95,3 +95,72 @@ instrumentCollision = F.nonFactorabilityWitness preventionOnly responseOnly refl
 totalInsufficient :
   F.FactorsThrough totalEndorsements responseQuestion → ⊥
 totalInsufficient = F.witnessRulesOutEveryFlatFactorisation instrumentCollision
+
+
+-- Synthetic subgroup allocation of 100 positive labels, 42 recognised
+-- in both cases (the scale is chosen only to illustrate reported 42%).
+-- Group membership is not inferred from text or actual OEF data.
+data Allocation : Set where
+  groupMissed groupRecognised : Allocation
+
+record SubgroupAllocation : Set where
+  constructor allocation
+  field
+    groupTruePositive groupFalseNegative otherTruePositive otherFalseNegative : Nat
+
+open SubgroupAllocation public
+
+allocate : Allocation → SubgroupAllocation
+allocate groupMissed = allocation 0 20 42 38
+allocate groupRecognised = allocation 20 0 22 58
+
+record PositiveMarginal : Set where
+  constructor marginal
+  field
+    recognised missed : Nat
+
+positiveMarginal : Allocation → PositiveMarginal
+positiveMarginal x = marginal
+  (groupTruePositive (allocate x) + otherTruePositive (allocate x))
+  (groupFalseNegative (allocate x) + otherFalseNegative (allocate x))
+
+groupRecognition : Allocation → Nat
+groupRecognition x = groupTruePositive (allocate x)
+
+differentGroupRecognition : groupRecognition groupMissed ≡ groupRecognition groupRecognised → ⊥
+differentGroupRecognition ()
+
+marginalRecallCollision :
+  F.NonFactorabilityWitness positiveMarginal groupRecognition
+marginalRecallCollision =
+  F.nonFactorabilityWitness groupMissed groupRecognised refl differentGroupRecognition
+
+marginalRecallInsufficient :
+  F.FactorsThrough positiveMarginal groupRecognition → ⊥
+marginalRecallInsufficient =
+  F.witnessRulesOutEveryFlatFactorisation marginalRecallCollision
+
+-- MSPSS-inspired analytical control: retain source of perceived support.
+-- Not official scoring, psychometric evidence, or a claim that one
+-- source of support is inherently safer than another.
+data SupportAllocation : Set where
+  familyOnly friendsOnly : SupportAllocation
+
+supportTotal : SupportAllocation → Nat
+supportTotal _ = 3
+
+familyCoordinate : SupportAllocation → Nat
+familyCoordinate familyOnly = 3
+familyCoordinate friendsOnly = 0
+
+differentFamilySupport : familyCoordinate familyOnly ≡ familyCoordinate friendsOnly → ⊥
+differentFamilySupport ()
+
+supportSourceCollision : F.NonFactorabilityWitness supportTotal familyCoordinate
+supportSourceCollision =
+  F.nonFactorabilityWitness familyOnly friendsOnly refl differentFamilySupport
+
+supportTotalInsufficient :
+  F.FactorsThrough supportTotal familyCoordinate → ⊥
+supportTotalInsufficient =
+  F.witnessRulesOutEveryFlatFactorisation supportSourceCollision
