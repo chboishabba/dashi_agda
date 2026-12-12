@@ -13,9 +13,13 @@ def mul(a, b):
     w,x,y,z = a; v,i,j,k = b
     return (w*v-x*i-y*j-z*k, w*i+x*v+y*k-z*j,
             w*j-x*k+y*v+z*i, w*k+x*j-y*i+z*v)
+
 def inv(a): return (a[0], -a[1], -a[2], -a[3])
+
 def loop(u): return mul(mul(mul(u[0],u[1]),inv(u[2])),inv(u[3]))
+
 def gauge(u, h): return (mul(h,u[0]),u[1],u[2],mul(h,u[3]))
+
 def swap(u, v, bits, i, j):
     return tuple((v if bits[d] else u)[k] for k,d in enumerate((i,j,i,j)))
 
