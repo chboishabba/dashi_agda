@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Single local compiler acceptance entry point; no CI or uploads.
+# Local common-control compiler acceptance entry point; no CI or uploads.
+# Both typed and aggregate CFG execution must pass. Extended runtime captures
+# use run_blaze_guarded.sh and run_blaze_linked_calls.sh; this is not that gate.
 set -euo pipefail
 if [[ $# != 2 ]]; then echo "usage: bash $0 BLAZE_SOURCE_CHECKOUT CAPTURE_DIRECTORY" >&2; exit 2; fi
 here=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -25,6 +27,8 @@ node "$here/check_native_cfg_cli.js" "$attempt/hf_run" "$attempt/native" | tee "
 HF_BLAZE_FIXTURE_PROFILE=control bash "$here/capture_blaze_kept.sh" "$1" "$out/capture-control" | tee "$attempt/capture.log"
 capture=$(cat "$out/capture-control/latest-success")
 case "$capture/" in "$out/capture-control/attempts/"*) ;; *) echo "unexpected capture path"; exit 2;; esac
+(cd "$capture"; sha256sum --check --strict SHA256SUMS) | tee "$attempt/capture-hashes.log"
 node "$here/check_blaze_integration.js" "$attempt/typed_cfg_run" "$attempt/hf_run" "$capture/records" "$attempt/integration" | tee "$attempt/integration.log"
+(cd "$attempt"; sha256sum integration/receipt.json capture-hashes.log integration.log native.log > SHA256SUMS)
 printf 'PASS\n' > "$attempt/status"
 printf 'Acceptance receipt: %s/integration/receipt.json\n' "$attempt"
