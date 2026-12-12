@@ -439,3 +439,41 @@ module CommonAssessmentReplay where
 
   tieRetains : commitLoss 10 10 10 ≡ 10
   tieRetains = refl
+
+
+-- The registered source reliability policy retains its prior criterion in
+-- the interval between release and activation. This finite Nat instance
+-- models the decision boundary, not FP Brier computation or authority.
+module RegisteredAssessmentRechart where
+  rechart : Nat → Nat → Nat → Bool → Bool
+  rechart lower upper error prior with upper ≤? error | error ≤? lower
+  ... | yes _ | _ = true
+  ... | no _ | yes _ = false
+  ... | no _ | no _ = prior
+
+  retainBetween : (lower upper error : Nat) (prior : Bool) →
+    ¬ (upper ≤ error) → ¬ (error ≤ lower) →
+    rechart lower upper error prior ≡ prior
+  retainBetween lower upper error prior below above
+    with upper ≤? error | error ≤? lower
+  ... | yes p | _ = ⊥-elim (below p)
+  ... | no _ | yes p = ⊥-elim (above p)
+  ... | no _ | no _ = refl
+
+  sham : Nat → Bool
+  sham _ = false
+
+  activate : rechart 1 3 4 false ≡ true
+  activate = refl
+
+  retainAfterActivation : rechart 1 3 2 true ≡ true
+  retainAfterActivation = refl
+
+  retainBeforeActivation : rechart 1 3 2 false ≡ false
+  retainBeforeActivation = refl
+
+  release : rechart 1 3 0 true ≡ false
+  release = refl
+
+  shamDoesNotActivate : sham 4 ≡ false
+  shamDoesNotActivate = refl
