@@ -127,7 +127,10 @@ class StabilityReactive(RegionalTailReactive):
                 rd=diffusion_radius(before,self.radius,cert)
                 rm=maxwell_radius(self,rd,self.solver.record,postdiff[0])
                 rv,dr=drift_radius(self,rm,postdiff[0],self.solver.record[1],postdiff[1])
-                rr,re=reaction_radius(self,rv,*self.postdrift)
+                try:rr,re=reaction_radius(self,rv,*self.postdrift)
+                except Refused:
+                    from atmospheric_reaction_tube import reaction_tube
+                    rr,re=reaction_tube(self,rv,*self.postdrift,rec['reactions'])
                 self.radius=rr; self.stability.append(dict(tick=t,diffusion=asdict(rd),maxwell=asdict(rm),drift=asdict(rv),reaction=asdict(rr),drift_majorant=dr,reaction_majorant=re))
             except Refused as exc:
                 self.radius=None;self.stability.append(dict(tick=t,refusal=str(exc)))
