@@ -211,8 +211,8 @@ function splitPort(P,pay){
  parts.sort((a,b)=>{pay();return a.P.cols.length-b.P.cols.length||a.P.rows.length-b.P.rows.length});
  return parts
 }
-function separatorPort(P,cap,width,engine,normalize=false){
- let work=0,stats={separatorWidth:0,separatorRows:0,separatorPivots:0,normalizedRows:0,normalizedFree:0,normalizedPins:0,preflightWidth:0},q=0;
+function separatorPort(P,cap,width,engine,normalize=false,liftRows=false){
+ let work=0,stats={separatorWidth:0,separatorRows:0,separatorPivots:0,normalizedRows:0,normalizedFree:0,normalizedPins:0,preflightWidth:0,liftedRows:0,liftedAux:0},q=0;
  const pay=(n=1)=>{if(!Number.isSafeInteger(n)||n<0)throw Error("separator charge");if(n>cap-work)throw "local port cap";work+=n};
  const stop=(status,extra={})=>({status,work,q,stats,...extra});
  try{
@@ -244,6 +244,19 @@ function separatorPort(P,cap,width,engine,normalize=false){
     if(fixed!==0||!row.length)throw Error("normal source closure");rows.push(row)
    }
    stats.normalizedRows=rows.length;stats.normalizedFree=U.length;
+   // A wide row is a Boolean payment bank with exactly one final payment.
+   // b_(i-1)+literal_i=b_i, b_0=0, b_m=1.  Every accepted
+   // original assignment has a unique extension to all carry bits.
+   if(liftRows){
+    const out=[];for(const row of rows){pay(1+row.length);if(row.length<=3){out.push(row);continue}
+     stats.liftedRows++;let prev=0;
+     for(let i=0;i<row.length;i++){pay();let last=i===row.length-1;
+      if(last){out.push([prev,row[i]]);continue}
+      let next=U.length+1;U.push(next);F.push({a:[next],b:0});stats.liftedAux++;
+      out.push(prev?[prev,row[i],-next]:[row[i],-next]);prev=next;
+     }
+    }rows.length=0;rows.push(...out);pay(out.length)
+   }
    // Exact normalized scopes have one signed literal per free coordinate.
    // Discover a bounded order before constructing exponential tables.
    const adj=Array.from({length:U.length+1},()=>new Set()),alive=new Set(U);pay(U.length+1);
@@ -270,7 +283,7 @@ function separatorPort(P,cap,width,engine,normalize=false){
  }catch(e){if(e==="local port cap")return stop("UNKNOWN",{reason:e});throw e}
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0,portSepCalls:0,portSepWidth:0,portSepRows:0,portSepPivots:0,portSepRefused:0,portSepFree:0,portSepPins:0,portSepPreflight:0,portSepNormalFree:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0,portSepCalls:0,portSepWidth:0,portSepRows:0,portSepPivots:0,portSepRefused:0,portSepFree:0,portSepPins:0,portSepPreflight:0,portSepNormalFree:0,portSepLiftedRows:0,portSepLiftedAux:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -344,7 +357,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
      let q;
      if(chartOptions.port.separatorWidth!==undefined){
       const engine=require('./check_pnp_rooted_hypergraph_trade_20261208.js').separatorFabric;chart.portSepCalls++;
-      const a=separatorPort(z.P,allowance,chartOptions.port.separatorWidth,engine,!!chartOptions.port.normalize);ck(a.work<=allowance,'separator child cap');spend(a.work);chart.portSearchMax=Math.max(chart.portSearchMax,a.work);chart.portSepWidth=Math.max(chart.portSepWidth,a.stats.separatorWidth);chart.portSepRows+=a.stats.separatorRows;chart.portSepPivots+=a.stats.separatorPivots;chart.portSepFree+=a.q;chart.portSepPins+=a.stats.normalizedPins;chart.portSepNormalFree+=a.stats.normalizedFree;chart.portSepPreflight=Math.max(chart.portSepPreflight,a.stats.preflightWidth);
+      const a=separatorPort(z.P,allowance,chartOptions.port.separatorWidth,engine,!!chartOptions.port.normalize,!!chartOptions.port.liftRows);ck(a.work<=allowance,'separator child cap');spend(a.work);chart.portSearchMax=Math.max(chart.portSearchMax,a.work);chart.portSepWidth=Math.max(chart.portSepWidth,a.stats.separatorWidth);chart.portSepRows+=a.stats.separatorRows;chart.portSepPivots+=a.stats.separatorPivots;chart.portSepFree+=a.q;chart.portSepPins+=a.stats.normalizedPins;chart.portSepNormalFree+=a.stats.normalizedFree;chart.portSepPreflight=Math.max(chart.portSepPreflight,a.stats.preflightWidth);chart.portSepLiftedRows+=a.stats.liftedRows;chart.portSepLiftedAux+=a.stats.liftedAux;
       if(a.status==='EMPTY'){chart.portDead++;return fail()}if(a.status==='UNKNOWN')chart.portSepRefused++;q=a;
      }else if(chartOptions.port.split){
       let left=allowance,word=0n,ok=true;const subpay=(n=1)=>{ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(left),'port allowance integer');if(n>left)throw 'port local budget';spend(n);left-=n};
