@@ -321,6 +321,17 @@ singleEditWorsensB : collectiveLoss (false , (true , false)) ≡ 12
 singleEditWorsensB = refl
 singleEditWorsensC : collectiveLoss (false , (false , true)) ≡ 12
 singleEditWorsensC = refl
+-- Even the full set of one- and two-coordinate moves cannot pay this
+-- independent collective loss. The native signed extension measures
+-- all eight three-axis corners; these exact Boolean controls do not
+-- claim that continuous neural parameters have this loss.
+pairEditWorsensAB : collectiveLoss (true , (true , false)) ≡ 14
+pairEditWorsensAB = refl
+pairEditWorsensAC : collectiveLoss (true , (false , true)) ≡ 14
+pairEditWorsensAC = refl
+pairEditWorsensBC : collectiveLoss (false , (true , true)) ≡ 14
+pairEditWorsensBC = refl
+
 initialLoss : collectiveLoss allOff ≡ 10
 initialLoss = refl
 collectiveImproves : collectiveLoss allOn ≡ 6
