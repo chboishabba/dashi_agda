@@ -4,11 +4,11 @@
 const M=require("./check_pnp_fixed_owner_tape_20261210.js"),I=require("./check_pnp_canonical_incidence_tape_20261210.js"),C=require("./check_pnp_canonical_cook_cover_20261210.js"),O=require("./check_pnp_occurrence_output_tape_20261210.js");
 const {ownerTrace}=require('./check_pnp_dense_bank_macro_20261212.js');
 const ck=(b,m)=>{if(!b)throw Error(m)};
-function compile(rootGuard=false,forward=false){
- ck(!forward||rootGuard,'forward requires root guard');
+function compile(rootGuard=false,forward=false,reverse=false){
+ ck((!forward&&!reverse||rootGuard)&&!(forward&&reverse),'guarded policy');
  const old=I.compile(),out=O.compile(false),os=new Set(old.states),term=new Set(["DONE","FAULT","EMPTY"]);
  const alts=old.symbols.filter(s=>/^GA[01]+$/.test(s)),extra=["WH","WR","WG","WX","WI","WD","W0","W1","Wq","Wused","WU","WT","Wtarget","Wsep",...alts.flatMap(s=>["wa/"+s,"wd/"+s,"wc/"+s])];
- const symbols=[...new Set([...old.symbols,...out.symbols,...extra,...(forward?['GF','AF','AF2']:[])])];
+ const symbols=[...new Set([...old.symbols,...out.symbols,...extra,...(forward?['GF','AF','AF2']:[]),...(reverse?['GV0','GV1','GVA0','GVA1','SV0','SV1']:[])])];
  function delta(q,s){
   if(os.has(q)){let r=old.rules.get(q+"|"+s);return !r?["FAULT",s,0]:r[0]==="DONE"?["w164/start",r[1],r[2]]:r}
 
@@ -47,6 +47,53 @@ function compile(rootGuard=false,forward=false){
     default:return bad();
    }
   }
+
+  // Reverse functional acquisition: final pin and shared-variable owners
+  // precede syntax in execution order, never in the original wire order.
+  if(reverse&&q.startsWith("revT/")){
+   const p=q.indexOf("/",5),kind=q.slice(5,p),oldq=q.slice(p+1);
+   const [ty,a,b,c]=s.split("/");
+   if(oldq==="endAlt/T/0"&&s==="A1")return ["rev/commit/"+kind,s,-1];
+   if(oldq==="endAlt/R/0"&&s==="A1")return [kind==="s"?"rev/find/s":"rev/resetSeekEnd","A2",1];
+   let z=s;
+   if(/^GV[01]$/.test(s))z="G0";
+   else if(/^GVA[01]$/.test(s))z="G1";
+   else if(/^SV[01]$/.test(s))z="G2";
+   if(oldq.startsWith("resetData/")&&z==="G2")z="G0";
+   if(ty==="D"&&(a==="1"||a==="3"))z="D/"+(a==="1"?2:7)+"/"+b+"/"+c;
+   const r=out.rules.get(oldq+"|"+z);if(!r||r[0]==="FAULT")return ["FAULT",s,0];
+   let w=r[1]===z?s:r[1];
+   if(ty==="D"&&w.startsWith("D/")){const d=w.split("/");w="D/"+a+"/"+d[2]+"/"+d[3]}
+   return ["revT/"+kind+"/"+r[0],w,r[2]];
+  }
+  if(reverse&&q.startsWith("rev/")){
+   const [k,v]=q.slice(4).split("/"),[ty,a,b,c]=s.split("/"),go=(p,d=0,w=s)=>[p.startsWith("revT/")||p.startsWith("solve/")||term.has(p)?p:"rev/"+p,w,d],next=d=>[q,s,d],bad=()=>go("FAULT");
+   switch(k){
+    case "start":return s==="H"?go("seekEnd",1):bad();
+    case "seekEnd":return s==="E"?go("previous",-1):s==="_"?bad():next(1);
+    case "previous":return s==="G0"?go("find/s",1,"G1"):/^GV[01]$/.test(s)?go(s==="GV0"?"find/v0":"skipFirst",1,"GVA"+s[2]):s==="I"?go("validateHome",-1):s==="H"||s==="_"?bad():next(-1);
+    case "skipFirst":return s==="A0"?go("find/v1",1):ty==="D"?next(1):bad();
+    case "find":return s==="A0"?go("revT/"+v+"/home/T/0",-1,"A1"):ty==="D"||s==="A2"?next(1):s==="G2"||/^SV[01]$/.test(s)||s==="E"?go("resetSeekEnd",0):bad();
+    case "commit":return v==="s"&&s==="G1"?go("previous",-1,"G2"):v!=="s"&&s==="GVA"+v[1]?go("previous",-1,"SV"+v[1]):s==="H"||s==="_"?bad():next(-1);
+    case "validateHome":return s==="H"?go("validate",1):ty==="B"?next(-1):bad();
+    case "validate":return ty==="B"&&a==="1"&&b==="0"?go(q.slice(4),1,"B/0/0"):s==="I"?go("publish",1):bad();
+    case "publish":return s==="E"?go("solve/outStart",0):s==="_"?bad():next(1);
+    case "resetSeekEnd":return s==="E"?go("reset/1",-1):s==="_"?bad():next(1);
+    case "reset":{
+     if(s==="H")return v==="1"?go("EMPTY"):go("seekEnd",1);
+     if(/^(GV|GVA|SV)[01]$/.test(s)){
+      const x=Number(s.at(-1)),borrow=Number(v),y=x^borrow,carry=borrow&&x===0?1:0;
+      return go("reset/"+carry,-1,"GV"+y);
+     }
+     if(s==="G1"||s==="G2")return go(q.slice(4),-1,"G0");
+     if(s==="A1"||s==="A2")return go(q.slice(4),-1,"A0");
+     if(ty==="D"&&["0","1","2","3","4","5","6","7","8"].includes(a)&&["0","1"].includes(b)&&["0","1"].includes(c))return go(q.slice(4),-1,"D/"+a+"/0/0");
+     if(ty==="B"&&["0","1"].includes(a)&&["0","1"].includes(b))return go(q.slice(4),-1,"B/0/0");
+     return s==="G0"||s==="A0"||s==="I"?next(-1):bad();
+    }
+    default:return bad();
+   }
+  }
   if(q.startsWith("solve/")){let r=out.rules.get(q.slice(6)+"|"+s);return !r?["FAULT",s,0]:[term.has(r[0])?r[0]:"solve/"+r[0],r[1],r[2]]}
   const [k,a,b]=q.slice(5).split("/"),g=(p,d=0,w=s)=>[term.has(p)||p.startsWith("solve/")?p:"w164/"+p,w,d],next=d=>[q,s,d],bad=()=>g("FAULT");
   switch(k){
@@ -60,8 +107,8 @@ function compile(rootGuard=false,forward=false){
    case "groupScanRoot":return s==="GH"?g("groupTypeRoot",1,"WG"):s==="WH"?bad():next(1);
    case "groupTypeRoot":return /^GT[2-7]$/.test(s)?g("groupAppend/2",1):bad();
    case "groupScan":return s==="GH"?g("groupType",1,"WG"):s==="WH"?g("appendEnd",1):next(1);
-   case "groupType":return /^GT[2-9]$/.test(s)?g("groupAppend/"+Number(s==="GT9"),1):bad();
-   case "groupAppend":return s==="_"?g("groupReturn/"+a,-1,"G0"):next(1);
+   case "groupType":return /^GT[2-9]$/.test(s)?g("groupAppend/"+(reverse&&s==="GT8"?4:Number(s==="GT9")),1):bad();
+   case "groupAppend":return s==="_"?g("groupReturn/"+a,-1,reverse&&a==="4"?"GV1":"G0"):next(1);
    case "groupReturn":return s==="WG"?g("alt/"+a,1):next(-1);
    case "alt":return alts.includes(s)?g("altAppend/"+(a==="2"&&s[2]==="0"?"3":a),1,"wa/"+s):s==="GJ"?g("groupClose",-1):next(1);
    case "groupClose":return s==="WG"?g("groupScan",1,"WX"):next(-1);
@@ -97,33 +144,59 @@ function compile(rootGuard=false,forward=false){
    case "queryRestore":return s==="H"?g("queryFind",1):s==="Wtarget"?g(q.slice(5),-1,"GA1"):s==="WT"?g(q.slice(5),-1,"GT8"):s==="WU"?g(q.slice(5),-1,"U"):s==="Wq"?g(q.slice(5),-1,"Wused"):s.startsWith("wc/")?g(q.slice(5),-1,s.slice(3)):next(-1);
    case "finishAppend":return s==="_"?g("finishRestore",-1,"Z"):next(1);
    case "finishRestore":return s==="Wsep"?g(q.slice(5),-1,"_"):s==="Wused"?g(q.slice(5),-1,"Q"):s==="H"?g("seekWire",1):next(-1);
-   case "seekWire":return s==="WH"?g("solve/boot",0,"H"):next(1);
+   case "seekWire":return s==="WH"?(reverse?["rev/start","H",0]:g("solve/boot",0,"H")):next(1);
    default:return bad()
   }
  }
  const states=["boot"],seen=new Set(states),rules=new Map();
- for(let i=0;i<states.length;i++)for(const s of symbols){let t=delta(states[i],s);ck(symbols.includes(t[1])&&[-1,0,1].includes(t[2]),"rule");rules.set(states[i]+"|"+s,t);if(!term.has(t[0])&&!seen.has(t[0])){seen.add(t[0]);states.push(t[0])}}
- return {states,symbols,rules,entry:"boot",rootGuard,forward}
+ for(let i=0;i<states.length;i++)for(const s of symbols){let t=delta(states[i],s);ck(symbols.includes(t[1])&&[-1,0,1].includes(t[2]),"rule "+JSON.stringify([states[i],s,t]));rules.set(states[i]+"|"+s,t);if(!term.has(t[0])&&!seen.has(t[0])){seen.add(t[0]);states.push(t[0])}}
+ return {states,symbols,rules,entry:"boot",rootGuard,forward,reverse}
 }
-function reference(Q,rootGuard=false){
+function reference(Q,rootGuard=false,reverse=false){
  let tape=["H",...Array(Q.rows).fill("B/0/0"),"I"],rank=0,ordinal=new Map();
- for(let n of Q.N){tape.push("G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+(rootGuard&&n.id===0&&Q.meta[v].out===0?0:last?(b?1:3):(b?2:7))+"/0/0")}}}
+ for(let n of Q.N){tape.push(reverse&&n.t===8?"GV1":"G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+(rootGuard&&n.id===0&&Q.meta[v].out===0?0:last?(b?1:3):(b?2:7))+"/0/0")}}}
  tape.push("E","O",...Array(Q.p.occ.length).fill("P"),"_");for(let v of Q.occurrenceColumns)tape.push("Q",...Array(ordinal.get(v)).fill("U"),"J");tape.push("Z");return tape
 }
+
+function reverseTrace(Q,rootGuard=true){
+ const groups=Q.N.map(n=>Q.meta.map((m,v)=>m.node===n.id?v:-1).filter(v=>v>=0)),vars=Q.N.filter(n=>n.t===8),all=(1n<<BigInt(Q.rows))-1n;
+ const events=[];let tries=0,assignments=0,found=false;
+ for(let seed=(1n<<BigInt(vars.length))-1n;seed>=0n;seed--){
+  assignments++;let mask=0n,failed=false,chosen=0n;
+  const x=new Map(vars.map((n,j)=>[n.label,Number(seed>>BigInt(vars.length-1-j)&1n)]));
+  for(let g=groups.length-1;g>=0;g--){
+   const n=Q.N[g],ids=groups[g],js=n.t===8?[x.get(n.label)]:ids.map((_,j)=>j);let ok=false;
+   for(const j of js){
+    const v=ids[j],b=Q.cols[v],deny=rootGuard&&g===0&&Q.meta[v].out===0;
+    ok=!deny&&!(mask&b);
+    tries++;events.push({kind:"try",g,j,mask});
+    events.push({kind:"check",g,j,old:mask,mask:deny?mask:mask|b,ok});
+    if(ok){mask|=b;chosen|=1n<<BigInt(v);break}
+    events.push({kind:"restore",g,j,mask});
+   }
+   if(!ok){failed=true;break}
+  }
+  const lift=C.lift(Q,x);
+  ck((!failed)===(lift!==null),"reverse original evaluation");
+  if(!failed){ck(mask===all&&chosen===lift,"reverse functional cover");found=true;break}
+ }
+ return {events,tries,found,assignments};
+}
+
 function run(T,w,cap=100000000,audit=true){
  ck(/^[01]*$/.test(w),"bits");let tape=new Map([...w].map((s,i)=>[i,s])),q=T.entry,h=0,steps=0,ingress=null,prepared=null,wireAt=null,publication=null,high=Math.max(0,w.length-1),fault=null,source=null,pubClock=null,trace=null,traceIndex=0,traceClock=0,tryAt=-1,rollbackAt=-1,trialCount=0,rollbackCount=0,traceRows=0,traceOffsets=[],forwardClock=0,forwardAt=-1,forwardChecks=0,forwardRejects=0;
  const auditBoundary=kind=>{const e=trace.events[traceIndex++];ck(e&&e.kind===kind&&h-wireAt===traceOffsets[e.g][e.j],'canonical owner event');let mask=0n;for(let r=0;r<traceRows;r++){let b=tape.get(wireAt+1+r);ck(b==='B/0/0'||b==='B/1/0','canonical clean bank');if(b[2]==='1')mask|=1n<<BigInt(r)}ck(mask===e.mask,'canonical bank state');return e};
- while(!["DONE","FAULT","EMPTY"].includes(q)&&steps<cap){let s=tape.get(h)??"_";if(trace){if(q==="solve/find"&&s==="A0"){auditBoundary("try");tryAt=steps;trialCount++}if(q.startsWith("solve/endAlt/T/")&&s==="A1"){let e=auditBoundary("check"),dt=steps-tryAt;ck((q==="solve/endAlt/T/0")===e.ok&&dt===2*(traceRows+1)*(h-wireAt+1),"canonical trial macro");traceClock+=dt}if(q==="solve/endAlt/T/0"&&s==="A1"&&T.forward)forwardAt=steps;if(q==="fc/endProbe/0"&&s==="AF"||q==="fc/endProbe/1"&&s==="AF")forwardChecks++;if(q==="fc/failClear"&&s==="GF")forwardRejects++;if(q==="solve/home/R/0"&&rollbackAt<0)rollbackAt=steps;if(q==="solve/endAlt/R/0"&&s==="A1"){auditBoundary("restore");let dt=steps-rollbackAt;ck(dt===2*(traceRows+1)*(h-wireAt+1)-1,"canonical rollback macro");traceClock+=dt;rollbackAt=-1;rollbackCount++}}
+ while(!["DONE","FAULT","EMPTY"].includes(q)&&steps<cap){let s=tape.get(h)??"_";if(trace){if((q==="solve/find"||q.startsWith("rev/find/"))&&s==="A0"){auditBoundary("try");tryAt=steps;trialCount++}if((q.startsWith("solve/endAlt/T/")||q.startsWith("revT/")&&q.includes("/endAlt/T/"))&&s==="A1"){let e=auditBoundary("check"),dt=steps-tryAt;ck(q.endsWith("/endAlt/T/0")===e.ok&&dt===2*(traceRows+1)*(h-wireAt+1),"canonical trial macro");traceClock+=dt}if(q==="solve/endAlt/T/0"&&s==="A1"&&T.forward)forwardAt=steps;if(q==="fc/endProbe/0"&&s==="AF"||q==="fc/endProbe/1"&&s==="AF")forwardChecks++;if(q==="fc/failClear"&&s==="GF")forwardRejects++;if(q.endsWith("/home/R/0")&&rollbackAt<0)rollbackAt=steps;if(q.endsWith("/endAlt/R/0")&&s==="A1"){auditBoundary("restore");let dt=steps-rollbackAt;ck(dt===2*(traceRows+1)*(h-wireAt+1)-1,"canonical rollback macro");traceClock+=dt;rollbackAt=-1;rollbackCount++}}
  const t=T.rules.get(q+"|"+s);ck(t,"rule");if(t[0]==="FAULT")fault=[q,s,h];if(t[1]==="_")tape.delete(h);else tape.set(h,t[1]);q=t[0];h+=t[2];steps++;if(forwardAt>=0&&!q.startsWith("fc/")){forwardClock+=steps-forwardAt;forwardAt=-1}high=Math.max(high,h);if(q==="w164/start"&&ingress===null){ingress=steps;if(audit)source=new Map(tape)}
-  if(q==="solve/boot"&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w),T.rootGuard),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join());ck([...source].every(([i,s])=>i<h&&tape.get(i)===s)&&[...tape.keys()].filter(i=>i<h).length===source.size,"exact source restoration");pubClock=O.publicationClock({tape:ref,outputAt:ref.indexOf("O")+1});const Q=C.lower(w);traceRows=Q.rows;let groups=Q.N.map(n=>Q.cols.filter((_,v)=>Q.meta[v].node===n.id));trace=ownerTrace(Q.rows,groups,(g,j)=>!!T.rootGuard&&g===0&&Q.meta.filter(m=>m.node===0)[j].out===0,!!T.forward);let p=Q.rows+2;for(const g of groups){p++;traceOffsets.push(g.map(()=>{let a=p;p+=Q.rows+1;return a}))}}}
+  if((q==="solve/boot"||q==="rev/start")&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w),T.rootGuard,T.reverse),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join());ck([...source].every(([i,s])=>i<h&&tape.get(i)===s)&&[...tape.keys()].filter(i=>i<h).length===source.size,"exact source restoration");pubClock=O.publicationClock({tape:ref,outputAt:ref.indexOf("O")+1});const Q=C.lower(w);traceRows=Q.rows;let groups=Q.N.map(n=>Q.cols.filter((_,v)=>Q.meta[v].node===n.id));trace=T.reverse?reverseTrace(Q):ownerTrace(Q.rows,groups,(g,j)=>!!T.rootGuard&&g===0&&Q.meta.filter(m=>m.node===0)[j].out===0,!!T.forward);let p=Q.rows+2;for(const g of groups){p++;traceOffsets.push(g.map(()=>{let a=p;p+=Q.rows+1;return a}))}}}
   if(q==="solve/outStart")publication=steps
  }
  if(trace&&(q==="DONE"||q==="EMPTY")){ck(traceIndex===trace.events.length&&trace.found===(q==="DONE"),"canonical complete owner event trace");let end=q==="DONE"?publication:steps,nav=end-prepared-traceClock-forwardClock;ck(nav>=0&&nav<=8*(high-wireAt+1)*(trialCount+1),"canonical navigation envelope")}
  let out=null;if(q==="DONE"){out="";for(let j=h;tape.has(j);j++){let s=tape.get(j);ck(s==="0"||s==="1","output ABI");out+=s}if(audit){ck(C.originalVerify(C.parse(w),out),"original witness");ck(steps-publication===pubClock,"exact relative publication clock")}}
  return {status:q==="DONE"?"WITNESS":q==="EMPTY"?"EMPTY":q==="FAULT"?(ingress===null?"MALFORMED":"FAULT"):"UNKNOWN",steps,ingress,prepared,wireAt,publication,out,extent:high+2,fault,trialCount,rollbackCount,traceClock,forwardClock,forwardChecks,forwardRejects}
 }
-function campaign(rootGuard=false,forward=false){
- const T=compile(rootGuard,forward),o={states:T.states.length,symbols:T.symbols.length,rules:T.rules.size,cases:0,positive:0,empty:0,malformed:0,unknown:0,assignments:0,steps:0,wireSteps:0,acquisition:0,publication:0,caps:0,trialCount:0,rollbackCount:0,traceClock:0,forwardClock:0,forwardChecks:0,forwardRejects:0,controls:[]};
+function campaign(rootGuard=false,forward=false,reverse=false){
+ const T=compile(rootGuard,forward,reverse),o={states:T.states.length,symbols:T.symbols.length,rules:T.rules.size,cases:0,positive:0,empty:0,malformed:0,unknown:0,assignments:0,steps:0,wireSteps:0,acquisition:0,publication:0,caps:0,trialCount:0,rollbackCount:0,traceClock:0,forwardClock:0,forwardChecks:0,forwardRejects:0,controls:[]};
  function test(w,cap=true){let Q=C.lower(w),z=run(T,w);if(Q.status==="MALFORMED"){ck(z.status==="MALFORMED","malformed");o.malformed++}else{
   let labels=[...new Set(Q.p.occ)],sat=false;for(let a=0;a<2**labels.length;a++){let x=Q.p.occ.map(l=>String((a>>labels.indexOf(l))&1)).join("");if(C.originalVerify(Q.p,x))sat=true;o.assignments++}
   ck(z.status==="WITNESS"&&sat||z.status==="EMPTY"&&!sat||z.status==="UNKNOWN","whole source "+w+" "+JSON.stringify(z));
@@ -149,12 +222,12 @@ function packed(T){
  let checks=0;for(let k=0;k<rows.length;k++){let i=0;for(let [n,q,b,d] of rows[k])for(let j=0;j<n;j++){let a=as[i++],want=T.rules.get(qs[k]+"|"+a);ck(want.join()===[qs[q],b===0?a:as[b-1],d].join(),"packed rule");checks++}ck(i===as.length,"row extent")}
  return {qs,as,rows,checks,runs:rows.reduce((n,r)=>n+r.length,0)};
 }
-function agdaText(rootGuard=false,forward=false){
- const T=compile(rootGuard,forward),{qs,as,rows}=packed(T),qDone=qs.indexOf("DONE");
+function agdaText(rootGuard=false,forward=false,reverse=false){
+ const T=compile(rootGuard,forward,reverse),{qs,as,rows}=packed(T),qDone=qs.indexOf("DONE");
  const lines=["module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where","","-- Generated by check_pnp_canonical_dense_search_20261210.js.","-- Raw Cook to literal dense acquisition and occurrence publication.","-- Run-length compression preserves every transition; SearchCode refinement pending.","open import Agda.Builtin.Nat using (Nat; zero; suc)","open import Agda.Builtin.Equality using (_≡_)","open import Agda.Builtin.List using (List; []; _∷_)","open import Data.Maybe.Base using (Maybe; nothing; just)","import Data.Fin.Base as Fin","import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local","import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as TM","import DASHI.Mathematics.Complexity.CodedFiniteStandardMachineExact as Code","import DASHI.Mathematics.Complexity.StandardFiniteTapePresentationExact as Presented","","State : Set","State = Fin.Fin "+qs.length,"Symbol : Set","Symbol = Fin.Fin "+as.length,"","clip : ∀ {k} → Nat → Fin.Fin (suc k)","clip {zero} n = Fin.zero","clip {suc k} zero = Fin.zero","clip {suc k} (suc n) = Fin.suc (clip {k} n)","","record Run : Set where","  constructor span","  field","    count target write : Nat","    direction : Local.Direction","","row : Nat → List Run"];
  for(let i=0;i<rows.length;i++){lines.push("row "+i+" = -- "+qs[i]);let a=rows[i].map(([n,q,b,d])=>"span "+n+" "+q+" "+b+" Local."+({[-1]:"moveLeft",0:"stayPut",1:"moveRight"}[d])+" ∷");for(let j=0;j<a.length;j+=5)lines.push("  "+a.slice(j,j+5).join(" "));lines.push("  []")}
  lines.push("row _ = []","","-- nothing means the index lies inside the current span.","offset : Nat → Nat → Maybe Nat","offset n zero = just n","offset zero (suc k) = nothing","offset (suc n) (suc k) = offset n k","","lookup : Nat → List Run → Maybe Run","lookup n [] = nothing","lookup n (r ∷ rs) with offset n (Run.count r)","... | nothing = just r","... | just k = lookup k rs","","writeSymbol : Symbol → Nat → Symbol","writeSymbol a zero = a","writeSymbol a (suc b) = clip b","","transition : State → Symbol → Maybe (TM.StandardTransition State Symbol)","transition q a with lookup (Fin.toℕ a) (row (Fin.toℕ q))","... | nothing = nothing","... | just (span n q′ b d) = just (TM.standard-transition (clip q′) (writeSymbol a b) d)","","machine : TM.StandardSingleTapeMachine State Symbol","machine = record","  { TM.blank = clip "+as.indexOf("_"),"  ; TM.initialState = clip 0","  ; TM.acceptingState = clip "+qDone,"  ; TM.transition = transition","  }","","code : Code.CodedFiniteStandardTM","code = Code.compileFiniteStandard machine","","transitionPreserved : ∀ q a →","  TM.transition (Presented.finitePresentedStandardMachine","    (Code.decodeCodedStandardTM code)) q a ≡ transition q a","transitionPreserved = Code.compiledTransitionExact machine","");
- return lines.join("\n").replace("module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where",forward?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseForward164 where":rootGuard?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseRootGuard164 where":"module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where")
+ return lines.join("\n").replace("module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where",reverse?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseReverse164 where":forward?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseForward164 where":rootGuard?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseRootGuard164 where":"module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where")
 }
-module.exports={compile,run,reference,campaign,packed,agdaText};
-if(require.main===module)console.log(process.argv.includes("--emit-agda")?agdaText(process.argv.includes("--root-guard")||process.argv.includes("--forward"),process.argv.includes("--forward")):JSON.stringify(campaign(process.argv.includes("--root-guard")||process.argv.includes("--forward"),process.argv.includes("--forward")),null,2));
+module.exports={compile,run,reference,campaign,packed,agdaText,reverseTrace};
+if(require.main===module)console.log(process.argv.includes("--emit-agda")?agdaText(process.argv.includes("--root-guard")||process.argv.includes("--forward")||process.argv.includes("--reverse"),process.argv.includes("--forward"),process.argv.includes("--reverse")):JSON.stringify(campaign(process.argv.includes("--root-guard")||process.argv.includes("--forward"),process.argv.includes("--forward")),null,2));
