@@ -1,12 +1,6 @@
 'use strict';
 // Actual §155 global table on the §164 exclusive-owner wire.
-function denseBankAudit(M){
- const ck=(x,m)=>{if(!x)throw Error(m)},T=M.compile(false,false);
- // Exact §164 wire restriction: one real alternative per owner, all
- // rows retained until final owner. No skip, no supplied witness.
- function wire(R,groups){let tape=["H",...Array(R).fill("B/0/0"),"I"],at=[],owners=[];
-  for(let g=0;g<groups.length;g++){owners.push(tape.length);tape.push("G0");let A=[];for(let c of groups[g]){A.push(tape.length);tape.push("A0");for(let r=0;r<R;r++){let bit=Number(c>>BigInt(r)&1n),last=g===groups.length-1;tape.push("D/"+(last?(bit?1:3):(bit?2:7))+"/0/0")}}at.push(A)}tape.push("E");return {tape,at,owners}}
- function reference(R,groups){let events=[],all=(1n<<BigInt(R))-1n,tries=0,valid=0;
+function ownerTrace(R,groups){let events=[],all=(1n<<BigInt(R))-1n,tries=0,valid=0;
   function dfs(g,mask){for(let j=0;j<groups[g].length;j++){let b=groups[g][j],last=g===groups.length-1,ok=!(mask&b)&&(!last||(mask|b)===all),next=mask;
    // Actual speculative T pass retains old bit on a rejecting cell,
    // writes all other individually admitted row effects, then R restores.
@@ -15,7 +9,14 @@ function denseBankAudit(M){
   }return false}
   let found=dfs(0,0n);return {events,found,tries,valid}
  }
- function run(R,groups,cap=1e8,audit=true){let Q=wire(R,groups),t=Q.tape.slice(),E=reference(R,groups),h=0,q=T.entry,steps=0,ei=0,tryStart=-1,restoreStart=-1,tries=0,restores=0,checks=0,clock=0,navigation=0;
+function denseBankAudit(M){
+ const ck=(x,m)=>{if(!x)throw Error(m)},T=M.compile(false,false);
+ // Exact §164 wire restriction: one real alternative per owner, all
+ // rows retained until final owner. No skip, no supplied witness.
+ function wire(R,groups){let tape=["H",...Array(R).fill("B/0/0"),"I"],at=[],owners=[];
+  for(let g=0;g<groups.length;g++){owners.push(tape.length);tape.push("G0");let A=[];for(let c of groups[g]){A.push(tape.length);tape.push("A0");for(let r=0;r<R;r++){let bit=Number(c>>BigInt(r)&1n),last=g===groups.length-1;tape.push("D/"+(last?(bit?1:3):(bit?2:7))+"/0/0")}}at.push(A)}tape.push("E");return {tape,at,owners}}
+
+ function run(R,groups,cap=1e8,audit=true){let Q=wire(R,groups),t=Q.tape.slice(),E=ownerTrace(R,groups),h=0,q=T.entry,steps=0,ei=0,tryStart=-1,restoreStart=-1,tries=0,restores=0,checks=0,clock=0,navigation=0;
   const bank=()=>{let b=0n;for(let r=0;r<R;r++){ck(/^B\/[01]\/0$/.test(t[1+r]),"clean bank");if(t[1+r][2]==="1")b|=1n<<BigInt(r)}return b};
   const event=(kind)=>{const e=E.events[ei++];ck(e&&e.kind===kind&&Q.at[e.g][e.j]===h&&bank()===e.mask,"original DFS boundary "+JSON.stringify({kind,h,q,ei}));return e};
   while(!["DONE","EMPTY","FAULT"].includes(q)&&steps<cap){const s=t[h];if(q==="find"&&s==="A0"){tries++;if(audit){event("try");tryStart=steps}}
@@ -44,4 +45,4 @@ function denseBankAudit(M){
  return {stats,examples}
 }
 if(require.main===module)console.log(JSON.stringify(denseBankAudit(require('./check_pnp_fixed_owner_tape_20261210.js')),null,2));
-module.exports={denseBankAudit};
+module.exports={denseBankAudit,ownerTrace};
