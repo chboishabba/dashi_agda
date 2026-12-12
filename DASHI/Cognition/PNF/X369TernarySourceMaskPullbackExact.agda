@@ -165,3 +165,87 @@ carryStepInvariant : ∀ (R P c t r q : ℤ) → c + t ≡ r + (+ 2) * q →
 carryStepInvariant R P c t r q eq =
   trans (carryReassociate R P c t)
     (trans (cong (λ n → R + P * n) eq) (carrySplit R P r q))
+
+
+-- Path extension of the same source bank: all ordered cross-depth
+-- terms are retained. This is integer arithmetic, not carryless F3.
+radixCross : ∀ (a b c d p q : ℤ) →
+  (a + p * b) * (c + q * d)
+  ≡ a * c + q * (a * d) + p * (b * c) + (p * q) * (b * d)
+radixCross a b c d p q =
+  solve 6 (λ a b c d p q →
+    ((a :+ p :* b) :* (c :+ q :* d)) :=
+    (a :* c :+ q :* (a :* d) :+ p :* (b :* c) :+ (p :* q) :* (b :* d)))
+    refl a b c d p q
+
+radixSquare : ∀ (a b p : ℤ) →
+  (a + p * b) * (a + p * b)
+  ≡ a * a + (+ 2) * p * (a * b) + p * p * (b * b)
+radixSquare a b p =
+  solve 3 (λ a b p →
+    ((a :+ p :* b) :* (a :+ p :* b)) :=
+    (a :* a :+ con (+ 2) :* p :* (a :* b) :+ p :* p :* (b :* b)))
+    refl a b p
+
+-- The third finite difference of any quadratic vanishes.
+quadratic : ℤ → ℤ → ℤ → ℤ → ℤ
+quadratic c a b t = c + a * t + b * (t * t)
+
+quadraticThirdDifference : ∀ c a b →
+  quadratic c a b (+ 3) - (+ 3) * quadratic c a b (+ 2)
+  + (+ 3) * quadratic c a b (+ 1) - quadratic c a b (+ 0) ≡ (+ 0)
+quadraticThirdDifference c a b =
+  solve 3 (λ c a b →
+    ((c :+ a :* con (+ 3) :+ b :* (con (+ 3) :* con (+ 3)))
+     :- con (+ 3) :* (c :+ a :* con (+ 2) :+ b :* (con (+ 2) :* con (+ 2)))
+     :+ con (+ 3) :* (c :+ a :* con (+ 1) :+ b :* (con (+ 1) :* con (+ 1)))
+     :- (c :+ a :* con (+ 0) :+ b :* (con (+ 0) :* con (+ 0)))) := con (+ 0))
+    refl c a b
+
+import DASHI.Cognition.PNF.X369R4TopKSourceKinkWitnessExact as KinkSource
+import DASHI.Cognition.ResponseKink as Kink
+import Data.Nat.Base as N
+open import Data.Empty using (⊥)
+
+-- Literal original bucket sequence, not a fitted quadratic.
+fixtureThirdDifference :
+  (+ (KinkSource.r4FixtureNatResponse Kink.overloaded))
+  - (+ 3) * (+ (KinkSource.r4FixtureNatResponse Kink.selected))
+  + (+ 3) * (+ (KinkSource.r4FixtureNatResponse Kink.recruited))
+  - (+ (KinkSource.r4FixtureNatResponse Kink.insufficient))
+  ≡ (+ 0) - (+ 21)
+fixtureThirdDifference = refl
+
+fixtureNotQuadratic : ∀ c a b →
+  quadratic c a b (+ 0) ≡ (+ 0) →
+  quadratic c a b (+ 1) ≡ (+ 2) →
+  quadratic c a b (+ 2) ≡ (+ 9) →
+  quadratic c a b (+ 3) ≡ (+ 0) → ⊥
+fixtureNotQuadratic c a b h0 h1 h2 h3 with quadraticThirdDifference c a b
+... | eq rewrite h0 | h1 | h2 | h3 = impossible eq
+  where
+  impossible : (+ 0) - (+ 3) * (+ 9) + (+ 3) * (+ 2) - (+ 0) ≡ (+ 0) → ⊥
+  impossible ()
+
+-- A shape-only rational candidate, cleared of denominators.
+-- This instantiates the original owner; it is not an R4 fit.
+stageLoad : Kink.DriveStage → N.ℕ
+stageLoad Kink.insufficient = 0
+stageLoad Kink.recruited = 1
+stageLoad Kink.selected = 2
+stageLoad Kink.overloaded = 3
+
+pathShapeResponse : Kink.DriveStage → N.ℕ
+pathShapeResponse t = N._*_ (stageLoad t) (N._∸_ 4 (stageLoad t))
+
+pathShapeProfile : Kink.RecruitmentSuppressionProfile Kink.DriveStage
+pathShapeProfile = record
+  { lowInput = Kink.insufficient
+  ; prePeakInput = Kink.recruited
+  ; peakInput = Kink.selected
+  ; overloadInput = Kink.overloaded
+  ; response = pathShapeResponse
+  ; low-to-prePeak-rise = N.s≤s N.z≤n
+  ; prePeak-to-peak-rise = N.s≤s (N.s≤s (N.s≤s (N.s≤s N.z≤n)))
+  ; overload-below-peak = N.s≤s (N.s≤s (N.s≤s (N.s≤s N.z≤n)))
+  }
