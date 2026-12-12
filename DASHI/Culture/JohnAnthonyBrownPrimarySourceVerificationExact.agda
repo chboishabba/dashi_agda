@@ -209,6 +209,62 @@ h2QualitativeAutonomyBridge = source-to-hypothesis
   "the survivor study explicitly theorizes movement toward bodily autonomy/self-authorship after exit, but this is qualitative and selected-sample evidence rather than a population-average autonomy effect"
 
 ------------------------------------------------------------------------
+-- Independently recovered instrument / measurement provenance returns.
+-- Source roles remain bounded; no target validation or clinical diagnosis.
+------------------------------------------------------------------------
+
+pcl5Official : VerifiedSource
+pcl5Official = verified-source
+  "va-national-center-ptsd-pcl5"
+  "US Department of Veterans Affairs, National Center for PTSD"
+  "PTSD Checklist for DSM-5 (PCL-5)"
+  "current official instrument guidance, accessed 2026-12-13"
+  "National Center for PTSD"
+  "official instrument page; no DOI asserted"
+  "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp"
+  "20-item symptom measure; retain cluster profile, assessment interval and separate exposure/event criterion; not an instrument of childhood coercion or a definitive clinical diagnosis"
+  false false false
+
+zimetEtAl1990 : VerifiedSource
+zimetEtAl1990 = verified-source
+  "zimet-et-al-1990-mspss"
+  "Gregory D. Zimet; S. S. Powell; G. K. Farley; S. Werkman; K. A. Berkoff"
+  "Psychometric characteristics of the Multidimensional Scale of Perceived Social Support"
+  "1990"
+  "Journal of Personality Assessment 55(3-4):610-617"
+  "10.1080/00223891.1990.9674095"
+  "PubMed PMID 2280326"
+  "Three-source support structure (family, friends, significant other) examined in three samples; perceived support is distinct from actual access to care, non-coercive community and time-varying moderation"
+  false false false
+
+baldwinEtAl2019 : VerifiedSource
+baldwinEtAl2019 = verified-source
+  "baldwin-reuben-newbury-danese-2019-agreement"
+  "Jessie R. Baldwin; Aaron Reuben; Joanne B. Newbury; Andrea Danese"
+  "Agreement Between Prospective and Retrospective Measures of Childhood Maltreatment: A Systematic Review and Meta-analysis"
+  "2019"
+  "JAMA Psychiatry 76(6):584-593"
+  "10.1001/jamapsychiatry.2019.0097"
+  "PubMed PMID 30892562"
+  "16 studies, 25471 participants; agreement kappa 0.19 (95% CI 0.14-0.24). Different observation channels identify different people; neither is established as universal ground truth. Not a religious-coercion-specific calibration."
+  false false false
+
+h1PCL5Instrument : SourceToHypothesis
+h1PCL5Instrument = source-to-hypothesis
+  pcl5Official Manifest.H1 instrumentCoordinate true
+  "Candidate adult outcome measurement. Retain event anchoring and symptom/time profile; target population validation remains open."
+
+h4SupportInstrument : SourceToHypothesis
+h4SupportInstrument = source-to-hypothesis
+  zimetEtAl1990 Manifest.H4 instrumentCoordinate true
+  "Candidate multidimensional perceived support measure. Keep support source, timing, authority, refusal conditions, care availability and non-coercive community separate; H4 moderation not established."
+
+h5ExposureMeasurementComparator : SourceToHypothesis
+h5ExposureMeasurementComparator = source-to-hypothesis
+  baldwinEtAl2019 Manifest.H5 instrumentCoordinate true
+  "Adjacent measurement-provenance comparator, not validation of a religious-coercion or ACE instrument. Adjusted estimates remain dependent on measured exposure and covariate channels."
+
+------------------------------------------------------------------------
 -- Core BIDI non-promotions.
 ------------------------------------------------------------------------
 
