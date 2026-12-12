@@ -4,7 +4,7 @@ noncompletion remains UNKNOWN. Capped logical ledger, not physical bit time.
 """
 from fractions import Fraction as Q
 from math import ceil,floor
-from pnp_binary_joint_bounds import joint_child_bounds,conditional_child_bounds,safe_direction,BinaryAxisLedger
+from pnp_binary_joint_bounds import joint_child_bounds,conditional_child_bounds,safe_direction,BinaryAxisLedger,intersect_axes
 from check_p0_signed_contrast_20261125 import cell,refine,canon,accepts,ContinuationAllowance
 
 
@@ -50,7 +50,7 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
             if pos is not None and safe_direction(pos) is None and root is not None and (split_budget or exact_probe_budget):
                 def enough(a,b,cell_axes=None):
                     nonlocal axes
-                    if cellwise:axes=cell_axes
+                    if cellwise:axes=intersect_axes(axes,cell_axes)
                     z,p=read(a,b)
                     return p is None or safe_direction(p) is not None
                 lo,hi,_,splits=refine([root],-Q(1),split_budget,exact_probe_budget=exact_probe_budget,ledger=ledger,cell_options=opt,stop_when=enough,binary_axis=cellwise)
@@ -59,7 +59,7 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
                 receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=tuple(lo),contrast_hi=tuple(hi),axes=axes))
                 return 'EMPTY',None,receipts
             L,U,mlo,mhi=pos;d=safe_direction(pos)
-            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,contrast_lo=tuple(lo),contrast_hi=tuple(hi)))
+            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,contrast_lo=tuple(lo),contrast_hi=tuple(hi),axes=axes))
             if d is None:return 'UNKNOWN',None,receipts
             zero_possible=zero
         else:
