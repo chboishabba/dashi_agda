@@ -31,11 +31,11 @@ class PhotoReactive(StabilityReactive):
     Positive photon energy per ionizing pair =1, chemical cost=.8; remaining
     photon energy and released dielectric storage heat the receiver.
     """
-    def __init__(self,*args,photo=True,yield_energy=(.3,.2),**kwargs):
+    def __init__(self,*args,photo=True,yield_energy=(.3,.2),route_factory=PhotonRoutes,**kwargs):
         super().__init__(*args,**kwargs)
         if len(yield_energy)!=2 or not all(np.isfinite(x) and x>=0 for x in yield_energy):raise ValueError('invalid photon energy yields')
         self.photo=photo;self.yield_energy=np.array(yield_energy,float) if photo else np.zeros(2)
-        self.routes=PhotonRoutes(self.nx,self.nz,self.dt);self.queue={};self.escaped=0.;self.phototrace=[];self.photon_radius=0.;self.photo_bounds=[];self.arrival_radius={}
+        self.routes=route_factory(self.nx,self.nz,self.dt);self.queue={};self.escaped=0.;self.phototrace=[];self.photon_radius=0.;self.photo_bounds=[];self.arrival_radius={}
     def combined_total(self):return self.total()+self.escaped+sum(p[3] for packets in self.queue.values() for p in packets)
     def arrivals(self,t):
         packets=self.queue.pop(t,[]);arr=np.zeros((self.nv,2));escape=0.
