@@ -5,6 +5,16 @@ namespace F=dashi::fractran;namespace G=F::graph;namespace D=F::source_drain;nam
 using W::Nat;
 static void need(bool b){if(!b)throw std::runtime_error("macro plan mismatch");}
 static T::Row row(T::Op op,std::size_t d=0,std::size_t a=0,std::size_t b=0,unsigned k=0,T::Edge yes={},T::Edge no={}){return {op,d,a,b,k,std::move(yes),std::move(no)};}
+// Original literal continuation producer's exact count/certify policy,
+// specialized only to the ordinary CFG source boundary (no new scanner).
+static std::vector<W::Segment> originalSegments(const C::CompiledCFG& c,G::State s){
+ std::vector<W::Segment> result;auto e=G::scan(c.rules,s);if(!e.second)return result;
+ do{W::Segment w{{e.first,e.first+1},1};if(auto n=W::count(c.rules,s,w);n&&*n>0)w.repeats=*n;
+    auto end=W::certify(c.rules,s,w,G::scan);need(bool(end));result.push_back(w);s=*end;
+    if(s.pc<c.source.size())break;
+    e=G::scan(c.rules,s);need(bool(e.second));
+ }while(true);return result;
+}
 int main(){
  using enum T::Op;
  T::Program p{row(add,2,0,1,0,{1,{}}),row(store,0,2,0,0,{2,{}}),row(load,1,0,0,0,{3,{}}),row(jump,0,0,0,0,{4,{{0,1},{1,0}}}),row(branchZero,0,2,0,0,{6,{}},{5,{}}),row(emit,0,0,0,0,{6,{}}),row(halt)};
@@ -15,6 +25,7 @@ int main(){
   while(t.status==T::Status::live){
    auto m=plan.run(s,100000,p[s.pc].op==halt);need(bool(m));auto orig=C::step(c,s,100000,true);need(bool(orig));auto [end,r]=*orig;
    need(m->clock==r.ordinals.size()&&m->endpoint==end&&m->halted==r.halted);
+   need(m->segments==originalSegments(c,s));
    std::vector<size_t> path;for(auto& w:m->segments)for(Nat n=0;n<w.repeats;++n)path.insert(path.end(),w.word.begin(),w.word.end());need(path==r.ordinals);
    std::vector<G::State> hist{s};for(auto i:path){auto e=G::scan(c.rules,hist.back());need(e.second&&e.first==i);hist.push_back(*e.second);}
    // Check exact points at every segment boundary and its neighbouring tick.
