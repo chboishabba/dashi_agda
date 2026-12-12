@@ -360,3 +360,22 @@ theorem electricRatioBarrier (alpha invbeta c : ℝ)
   nlinarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Oriented electric jump split: the connected gradient does not account
+for the entire mixed insertion unless the skew is also retained. -/
+theorem electricBridgeOrientedSplit (fx fy gx gy : ℝ) :
+    fx*gx+fy*gy-2*fx*gy =
+      (fx-fy)*(gx-gy)+(fy*gx-fx*gy) := by ring
+
+/-- Single ordered edge of the electric conditional-intensity dissipation. -/
+theorem electricBridgeSquareDifference (fx fy : ℝ) :
+    (fx^2-fy^2)+2*fy*(fy-fx) = (fx-fy)^2 := by ring
+
+theorem electricBridgeSlowBudget (rho : ℝ) :
+    1-rho^2 ≤ 2*(1-rho) := by
+  nlinarith [sq_nonneg (1-rho)]
+
+end DASHI.YM.ScalarScoreTime

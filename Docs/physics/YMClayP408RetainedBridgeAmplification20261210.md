@@ -549,3 +549,80 @@ where epsilon=2 asinh(sigma/2), gamma=sigma sqrt(1+sigma²/4). This is the liter
 **TG54 — non-Abelian remainder and physical-scale obligation.** For spatially constant SU2 links U_i=cos theta_i+n_i sin theta_i, the literal plaquette commutator has 1-Re(U_i U_j U_i^{-1} U_j^{-1})=2 sin²(theta_i) sin²(theta_j) (1-(n_i dot n_j)²), from quaternion conjugation of n_j by U_i and the scalar part of its product with U_j^{-1}. At theta_i=|X_i|/sqrt(beta), this gives spatial loss tau beta times the plaquette defect = (2 tau/beta)|X_i cross X_j|²+O(beta^{-2}) for bounded X; multiply by spatial volume for the constant-link inventory. Commuting directions give exact zero, so this positive quartic term is not a uniform pointwise quadratic floor. Quantum fluctuations along the noncommuting directions and the full retained interaction cannot be replaced by its pointwise value. Nor is the quadratic massless comparator a counterexample to interacting Yang–Mills. The required new payment is a mesh-uniform physical attenuation from the complete compact interaction, including collective and flat-holonomy effects, after the prescribed source/clock/period transport; the sign of the quadratic response, even with fixed-local neutral sensitivity, does not supply it. In a stationary branch where the exact g'=-C identity applies, a starting g=o(a) needs net integrated gain of order a, not just C<=0. Do not install this as a separate mandatory stationary criterion; the P.408 direct periodic receiver remains primary. B2/L5 OPEN; both Clay flags false.
 
 Validation: [local checker](../../scripts/check_ym_collective_quadratic.py), OPENBLAS_NUM_THREADS=1 timeout 90s, PASS 37474 symbolic/momentum/Mehler checks and three finite-grid local covariance diagnostics (n=4,8,16; n^8 covariance 0.1441145,0.0734986,0.0639500; analytic target 6/pi^4). The numerical quadrature is not a certified tail enclosure. [Visualization](figures/YMCollectiveQuadratic20261212.svg) rendered and inspected twice, unsupported glyphs corrected. [Lean algebra](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean) source-written; kernel unavailable. No full Wilson approximation, kernel replay, CI, independent acceptance, or master mutation.
+
+
+## TG55–58 — exact positive electric subdivision and volume-free physical vacuum fluctuation budget (13 December 2026)
+
+Entry #1589 df14feea. Johl Brown/DASHI, ChatGPT-assisted. Reuse TG37–54, actual source gauge-singlet trace (d5a5bfc6), RH1 in [P.408](YMClayTerminalFixedSmearUrsellCylinder20261208.md), and [thermal E1–E5](YMClayTerminalPeriodicThermalMarkWeld20261207.md). The full magnetic interaction is retained on both ends of the ORIGINAL electric convolution, not compared with a separate reduced Hamiltonian. Classical von Mises–Fisher infinite divisibility on spheres is prior art: J. T. Kent, Proc. LMS 35 (1977), 359–384, https://doi.org/10.1112/plms/s3-35.2.359; complete Bernstein/Dirichlet-to-Neumann extension technique: M. Kwaśnicki and J. Mucha, J. Evol. Equ. (2018), https://doi.org/10.1007/s00028-018-0444-4. Standard symmetric jump forms, Feynman–Kac comparison and ground-state bridge martingales retain attribution. The particular direct all-electric-score comparison and its vacuum-relative budget below are the source-specific weld. Not a new mandatory stationary criterion and not a proof of the nonperturbative mass gap.
+
+### TG55 — the actual electric derivative is a positive single-link jump generator
+
+Fundamental SU2, with the normalization of the Laplacian D on S³=SU2 giving eigenvalue s=j(j+2), j=0,1,... . The electric convolution eigenvalue is c_j=I_(j+1)(beta)/I_1(beta). For real s>=0 put nu=sqrt(1+s),
+    y_s(x)=I_nu(beta exp(-x))/I_nu(beta), x>=0.
+It satisfies (-partial_x²+1+beta² exp(-2x)+s)y_s=0, y_s(0)=1, and decays at infinity. Let L_beta be the Dirichlet self-adjoint operator -partial_x²+1+beta² exp(-2x) on the half-line. Denote m_s=-y_s'(0). The Wronskian gives
+    e_beta(s)=m_s-m_0=s int_0^infinity y_s(x)y_0(x) dx
+              = beta partial_beta log[I_nu(beta)/I_1(beta)].
+Since y_s-y_0=-s(L_beta+s)^(-1)y_0, with spectral measure nu_beta of y_0 for L_beta,
+    e_beta(s)=int_[1,infinity) s lambda/(lambda+s) dnu_beta(lambda)
+             =int_0^infinity (1-exp(-ts)) k_beta(t) dt,
+    k_beta(t)=int lambda² exp(-lambda t) dnu_beta(lambda)>=0.
+All scalar integrals are convergent for fixed s. This is a complete Bernstein representation with zero constant and no separate drift term. Consequently E_beta=e_beta(D) is a symmetric Markov jump generator, a positive mixture of I-exp(-tD) on the actual SU2 link, with no signed character truncation. It preserves constant functions and commutes with both left and right group actions. On the whole spatial product sum this generator over the original links. It commutes with time-slice gauge action, so the identity restricts to the physical invariant subspace; no nontrivial charge retained as physical excitation.
+
+Integrating beta' from beta to infinity, using c_j(beta')->1 at fixed j, gives the original electric log generator
+    A_beta=-log C_beta=sum_links int_beta^infinity E_b db/b.
+The corresponding positive jump density is k_A(t)=int_beta^infinity k_b(t) db/b, by Tonelli. Thus C_beta^r, r>=0, is the actual positive Markov convolution semigroup (on the product before gauge projection), with C_beta^1 the original Wilson convolution. This reuses classical spherical infinite divisibility, not a new claim of that result. Only the actual original electric factor has been subdivided; the magnetic multiplication and physical time unit are unchanged.
+
+### TG56 — comparison of jump measures, not just of unweighted representation eigenvalues
+
+The boundary heat-kernel identity is k_beta(t)=lim_(x,y downarrow0) H_beta(t;x,y)/(xy), where H_beta is the Dirichlet heat kernel of L_beta. Indeed for u=e^(-t L_beta/2)f, integration by parts gives <y_0,L_beta u>=u'(0). Its Riesz representer is L_beta e^(-t L_beta/2)y_0; the squared norm equals the mixed boundary derivative of H_beta by the semigroup law. Smooth Dirichlet kernels vanish at either boundary, giving the stated limit. Feynman–Kac comparison of the positive killed heat kernels, with 0<=V_b-V_beta<=(b²-beta²) for b>=beta, gives
+    exp[-t(b²-beta²)] k_beta(t)<=k_b(t)<=k_beta(t).
+The free killed kernel multiplied by exp(-t) yields k_beta(t)<=exp(-t)/(sqrt(4 pi) t^(3/2)). This comparison is on the actual positive single-link jump measure and therefore remains valid with arbitrary nonnegative weights depending on all other original links, including vacuum weights. It is stronger for that purpose than the representation-wise E2 inequality alone.
+
+For beta>=1, U>=1 and 0<t<=U, integrate over beta<=b<=beta+1/(beta U): the exponential is >=exp(-3), and the logarithmic interval has length >=1/(2 beta² U). Hence
+    k_beta(t) 1_(t<=U) <= 2 exp(3) beta² U k_A(t).              (EB1)
+Let E^<=U be the corresponding generator with this Brownian-time cutoff, not a cutoff on the original Wilson time or physical modes. The omitted bounded operator on a single link has norm <=exp(-U)/(sqrt(4 pi) U^(3/2)), by the spectral norm of I-exp(-tD)<=1. On n_l original spatial links its norm costs at most n_l times this bound. The entire error in a difference of two normalized electric expectations costs at most twice that. On beta=O(log(1/a_mesh)), n_l polynomial in 1/a_mesh, U=log²(1/a_mesh) (enlarged to >=1), this is superpolynomially small. This separate positive jump-measure truncation is used only to bound the vacuum-weighted fluctuation form; it does not replace the original character law or reopen E3.
+
+### TG57 — exact volume-free electric bridge fluctuation on the actual physical neutral carrier
+
+At a fixed finite original spatial torus retain the entire Wilson magnetic multiplier M=exp(-beta B/2), K=M C M. Perron h>0, K h=Lambda h, ||h||=1; any real normalized physical eigenvector phi with K phi=lambda phi, 0<rho=lambda/Lambda<=1. The full unprojected positive kernel has unique Perron h, invariant under the gauge action by uniqueness; the nonvacuum phi is chosen in the actual physical subspace. Work on the original product Haar with invariant functions, not on a gauge-fixed approximate Hamiltonian. The smooth finite-volume eigenfunctions and magnetic weight make the following forms finite: h is bounded below at each fixed cutoff (no uniform lower bound inferred), C^r preserves smooth functions, and the electric multipliers grow at most polynomially in j at fixed beta. Write v=M h, w=M phi, and for 0<=r<=1,
+    a_r=C^r v, b_r=C^(1-r) v,
+    f_r=C^r w/a_r, g_r=C^(1-r) w/b_r=f_(1-r),
+    mu_r(dx)=a_r(x)b_r(x) dm(x)/Lambda,
+    W_r(dx,dy)=a_r(x)b_r(y) dm(x) J_A(x,dy)/Lambda,
+where J_A is the symmetric jump kernel measure of A, including all original spatial link summands. The normalization integral of mu_r is 1, and <f_r,g_r>_(mu_r)=rho exactly. The bridge law is equivalently obtained by conditioning a positive product convolution path with the two actual endpoint vacuum factors v. This is not the thermal periodic path measure of P.408; no interchange of these two measures.
+
+Let N(r)=int f_r² dmu_r. The eigenvalue equations give N(0)=1, N(1/2)=rho and N(1)=rho². Differentiation of a_r, b_r and a_r f_r by the SAME log generator A, then use of its symmetric jump representation, gives
+    N'(r) = (1/Lambda) <b_r, A(a_r f_r²)+f_r² A a_r-2 f_r A(a_r f_r)>
+           = -int (f_r(x)-f_r(y))² dW_r = -D_A(r).
+In particular
+    int_0^1 D_A(r) dr=1-rho².                                  (EB2)
+This exact full-volume budget is independent of the number of electric links, the magnetic interaction size, the vacuum sup norm, eigenvector sup norm or reduced constant-mode approximation. It measures the actual vacuum-relative conditional fluctuations across the original electric stage; there is no extra physical time evolution introduced. The analogous g_r form with the same oriented weight is D_A(1-r) by symmetry. Both use the full non-Abelian vacuum and physical eigenstate; no approximation by free colour oscillators or inference of positivity of the neutral gap. For the truncated E jump kernel use W^E_r in place of W_r. EB1 gives
+    int_0^1 D_E(r) dr <= 2 exp(3) beta² U (1-rho²)
+and the same for g_r. By Cauchy-Schwarz, the bilinear connected electric insertion
+    X_r=int W^E_r(dx,dy) (f_r(x)-f_r(y))(g_r(x)-g_r(y))
+satisfies
+    |int_0^1 X_r dr| <=2 exp(3) beta² U(1-rho²).                (EB3)
+This actually removes an extensive factor from this part of the isotropic response without any conditional spatial mixing. It is a time-averaged bound; no pointwise midpoint bound is inferred. In particular for g=-log rho=o(a_mesh), the right side tends to zero on the log calendar, but it is not necessarily o(a_mesh): the logarithmic factors are unabsorbed at the physical clock. This distinction prevents using EB3 alone as the L5 payment.
+
+### TG58 — exact combined isotropic vacuum-relative score and surviving signed current
+
+Use dot=beta partial_beta and g=-log(lambda/Lambda). The physical tangent from E1, or direct spectral differentiation of K, is
+    dot g=beta Delta B-Delta E_beta,
+    Delta B=int B(phi²-h²) dm,
+    Delta E_beta=<C^(1/2) w,E_beta C^(1/2) w>/lambda
+                 -<C^(1/2) v,E_beta C^(1/2) v>/Lambda.
+At differentiable eigenvalue branches, including an eigenbasis of the full tangent on a degenerate eigenspace, this has the correct vacuum subtraction; the polar state, not phi, appears in the electric term. Replace E_beta by E=E^<=U with the controlled additive error from TG56. For any r, commutation with C means the unnormalized electric insertion I=<a_r f_r,E(b_r g_r)>/Lambda is independent of r; its vacuum counterpart is I0=<a_r,E b_r>/Lambda. Put V_r=(E a_r/a_r+E b_r/b_r)/2, z_r=f_r g_r-rho. Then the exact symmetric jump algebra is
+    rho Delta E=int V_r z_r dmu_r + (X_r+S_r)/2,
+    S_r=int W^E_r(dx,dy) [f_r(y)g_r(x)-f_r(x)g_r(y)].
+The skew term can be symmetrized by replacing W^E_r by (W^E_r-(W^E_r)^transpose)/2; it is integrable for the actual smooth functions. At r=1/2 it is zero and X_r is nonnegative, but the averaged X_r is only controlled in absolute value by EB3. Reflection r->1-r does NOT cancel S_r in general: both the oriented weight and f,g interchange. The previously established RH1 full-law commutator floor does not bound either term by representation stiffness: a neutral metric contraction is invariant, and RH1's periodic exceptional estimate cannot be substituted for a stationary vacuum estimate. This is the reason not to repeat a standalone non-Abelian colour-floor proof.
+
+Consequently the complete actual combined score has the identity and error budget
+    rho dot g = rho beta Delta B
+                -int_0^1 int V_r z_r dmu_r dr
+                -(1/2)int_0^1 S_r dr
+                -C_fluc + err,
+    |C_fluc| <= exp(3) beta² U(1-rho²),
+    |err| <= 2 rho n_l exp(-U)/(sqrt(4 pi) U^(3/2)).          (EB4)
+All three terms in the surviving signed combination depend on the same original non-Abelian physical vacuum. The full transverse response is included, but its favourable sign is NOT established. The sign of the mixed fluctuation is not supplied by positivity of the jump law; an extensive bound on S_r or the separate magnetic term would not close L5. The surviving current and vacuum potential may cancel only in the complete signed response. In the stationary optional route even the bound on C_fluc needs physical-clock sharpening if used quantitatively after division by a_mesh. Direct P.408 remains primary: its actual marked two-arc conditional pairing (TG48 and E3), not this stationary expression, is the correct mesh-first periodic object. No assertion that this stationary budget already controls the direct periodic derivative or the integrated restoration crossing. No extra terminal, uniform full RG or zero-mode theorem introduced.
+
+Testing: [local checker](../../scripts/check_ym_electric_bridge.py), OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, PASS 320 exact rational jump-form controls (including the oriented skew and derivative), 25 numerical Bessel Wronskian integral comparisons, 33 finite SU2 class-function single-plaquette graph quadrature/bridge/tangent diagnostics (total 378). At beta 1,4,12 with 10,18,30 nodes respectively, physical eigenvalue ratios 0.002948024789394254, 0.03911686912205971, 0.0318657227946816; integrated fluctuation 0.9999913091498406, 0.9984698705500881, 0.9989845757118357; combined isotropic gap tangents -3.4544316424106376, +0.17646026771409118, +0.08852259010834107. Quadrature is not a certified continuum approximation; finite character projection need not preserve exact jump positivity. No full-lattice equilibrium measurement or numerical proof of the heat-kernel comparison. Executed checker blob e5854dee027c644529d72c994badb131c273516d. [Rendered and inspected diagram](figures/YMElectricBridge20261213.svg), blob 6c37b14a7ec6644c2d7f5a79a242a42d4ca0083e. Existing Lean arithmetic owner extended with source-written scalar identities only. No kernel/CI/master mutation or independent mathematical acceptance. B2/L5 OPEN; both Clay flags false.
