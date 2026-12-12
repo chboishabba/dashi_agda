@@ -48,3 +48,34 @@ theorem halfProductRule (r t f : ℝ) :
     f*t*f*r + f*r*f*t = 2*t*f*r*f := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The radial response of the marked amplitude cancels in the ratio. -/
+theorem lossCenteredMoment {ι : Type*} [Fintype ι]
+    (w f : ι → ℝ) (D E R : ℝ)
+    (hD : (∑ i, w i) = D) (hE : (∑ i, w i * f i) = E)
+    (hR : E = R * D) : (∑ i, w i * (f i - R)) = 0 := by
+  calc
+    _ = ∑ i, (w i * f i - w i * R) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    _ = 0 := by
+      rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hD, hE, hR]
+      ring
+
+/-- Variance suppression from a paid second-moment tail. -/
+theorem lossVarianceCap (m R c tail : ℝ) (h : m ≤ c * R + tail) :
+    m - R^2 ≤ R * (c - R) + tail := by
+  nlinarith
+
+/-- Bounded loss on the regularized witness, including its fixed atom. -/
+theorem regularizedLossVariance (m R : ℝ) (h : m ≤ 4 * R) :
+    m - R^2 ≤ R * (4 - R) := by nlinarith
+
+/-- Exact regrouping of the five-placement derivative into ratio drift. -/
+theorem lossRatioNumerator (D E R Dd Ed : ℝ) (h : E = R * D) :
+    Ed * D - E * Dd = D * (Ed - R * Dd) := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
