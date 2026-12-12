@@ -246,6 +246,42 @@ public:
     // A bounded prefix needs one initial projection, no global CRT
     // reconstruction and no intermediate re-projection of exact states.
     // Its original microclock is word.size(); prefix != termination.
+    // Precision summary for a repeated ORIGINAL word, without expanding
+    // its microclock or constructing giant prime powers. Per axis each
+    // reverse demand is max(g, h + v_p(b) - v_p(a)), since g >= v_p(b).
+    // A word composes to max(floor, h + shift); repeating k times gives
+    // max(floor + max(0,(k-1)*shift), h + k*shift).
+    // This plans precision only; it does not certify applicability.
+    Residues repeatedDemandExponents(const std::vector<std::size_t>& word,
+                                      const Integer& repeats)const{
+        if(repeats<0)throw std::invalid_argument("negative prefix repetitions");
+        for(auto i:word)if(i>=requirements.size())throw std::invalid_argument("prefix ordinal");
+        auto exponent=[](Integer n,std::size_t p){
+            Integer e=0;
+            while(n%p==0){n/=p;++e;}
+            return e;
+        };
+        Residues out;out.reserve(moduli.size());
+        for(std::size_t j=0;j<moduli.size();++j){
+            const auto p=literal.primes[j];
+            const Integer g=exponent(moduli[j],p);
+            if(word.empty()||repeats==0){out.push_back(g);continue;}
+            Integer shift=0,floor=g;
+            // Include the terminal guard h >= g: the initial identity
+            // restricted to that domain is max(g,h).
+            for(auto k=word.rbegin();k!=word.rend();++k){
+                const auto& [a,b]=literal.fractions[*k];
+                const Integer d=exponent(b,p)-exponent(a,p);
+                shift+=d;floor+=d;if(floor<g)floor=g;
+            }
+            Integer propagated=(repeats-1)*shift;
+            if(propagated<0)propagated=0;
+            const Integer lower=floor+propagated;
+            const Integer fromTerminal=g+repeats*shift;
+            out.push_back(lower>fromTerminal?lower:fromTerminal);
+        }
+        return out;
+    }
     Residues prefixModuli(const std::vector<std::size_t>& word)const{
         return planPrefix(word).front();
     }
