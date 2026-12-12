@@ -13,7 +13,63 @@ static G::Compiled fixture(){
     c.index={{0,1},{2},{}};
     return c;
 }
+namespace W=dashi::fractran::wide;
+namespace P=W::periodic;
+static void checkPeriodic(){
+    G::Compiled c;c.controls=4;c.scratch=3;
+    c.rules={{0,3,{{3,1,true}}},
+        {0,1,{{0,1,true},{0,1,true},{1,3,true},{2,1,true}}},
+        {0,2,{{0,2,true},{1,3,true}}},
+        {1,0,{{2,1,false}}},{2,0,{}},{3,0,{{3,1,false}}}};
+    c.index={{0,1,2},{3},{4},{5}};
+    G::validateLiteralTable(c);
+    const auto a=P::compile(c,0,4,{1,3}),b=P::compile(c,0,4,{2,4});
+    const auto split=P::factor(a.guard,b.guard);
+    need(a.delta==b.delta&&split.common.selected.size()==2&&split.common.blocked.size()==1);
+    std::size_t cases=0,points=0;
+    for(unsigned x=0;x<=16;++x)for(unsigned y=0;y<=16;++y)
+    for(unsigned z=0;z<3;++z)for(unsigned w=0;w<2;++w){
+        const std::vector<W::Nat> e{x,y,z,w};
+        const G::State seed{0,{G::word(x),G::word(y),G::word(z),G::word(w)}};
+        const auto both=P::sharedLimits(a,b,e);
+        need(both.first==P::limit(a.guard,e,a.delta)&&both.second==P::limit(b.guard,e,b.delta));
+        for(const auto* p:{&a,&b}){
+            auto cur=seed;std::size_t clock=0;
+            for(;;){
+                const auto event=G::scan(c,cur);
+                if(!event.second||event.first!=p->word[clock%p->word.size()])break;
+                ++clock;cur=*event.second;
+                auto reopened=P::reopen(c,seed,*p,W::Nat(clock));
+                need(reopened&&*reopened==cur);++points;
+            }
+            const auto n=P::limit(p->guard,e,p->delta);
+            need(n&&*n==clock/p->word.size());
+            need(!P::reopen(c,seed,*p,(*n)*p->word.size()+1));
+        }
+        ++cases;
+    }
+    const W::Nat n=W::Nat(1)<<4096;
+    using Counter=dashi::fractran::Counter;
+    const G::State huge{0,{W::counter<Counter>(2*n),W::counter<Counter>(3*n),G::word(1),G::word(0)}};
+    const auto both=P::sharedLimits(a,b,{2*n,3*n,1,0});
+    need(both.first&&*both.first==n&&both.second&&*both.second==0);
+    const auto end=P::reopen(c,huge,a,2*n);
+    need(end&&end->pc==0&&end->lanes==std::vector<Counter>({G::word(0),G::word(0),G::word(1),G::word(0)}));
+    need(!P::reopen(c,huge,a,2*n+1));
+    // Earlier rule becomes enabled only when both rising lanes pay it.
+    G::Compiled q;q.controls=3;q.scratch=1;
+    q.rules={{0,2,{{0,3,true},{1,3,true}}},{0,1,{{0,1,false},{1,1,false}}},{1,0,{}},{2,0,{}}};
+    q.index={{0,1},{2},{3}};
+    const auto h=P::compile(q,0,2,{1,2});
+    for(unsigned x=0;x<5;++x)for(unsigned y=0;y<5;++y){
+        const std::vector<W::Nat> e{x,y};
+        const auto count=P::limit(h.guard,e,h.delta);
+        need(count&&*count==std::max(3-std::min(3u,x),3-std::min(3u,y)));
+    }
+    std::cout<<"periodic shared cases="<<cases<<" original clock points="<<points<<"\n";
+}
 int main(){
+    checkPeriodic();
     const auto c=fixture();
     const G::literal::Realization literal(c);
     const G::literal::GuardChart chart(c);
