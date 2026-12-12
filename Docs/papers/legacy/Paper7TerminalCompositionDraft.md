@@ -12,6 +12,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 56 — 13 December 2026
+
+Same abstract M2 representation does not identify cyclic source labels: original plus ket and comparison minus ket have distinct null left ideals. Actual all-word Gram domination/equality is necessary for corresponding transport. Original PNP #1548 73b8e878 source now uses reverse partial mandatory-footprint meets, lazy all-ones prefix and repeated-variable priority; selected family checks do not pay universal acquisition or clock. Canonical Paper11 stays on specialist.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 ### Current source reconciliation — portfolio pass 54 (12 December 2026)
 
 **Pass 54 — original bank forward support and coverage.** The actual #1548 head adds a reversible future-owner overlap probe to the root-guarded dense bank. On acquired explicit remaining masks, a candidate must have a disjoint alternative in every other owner and their compatible-mask union together with the candidate must cover all unpaid original rows. Repeated deletion preserves each actual exact-cover completion by induction; empty owner certifies prefix refusal, nonempty fixed point is not a witness. Three owners choosing one of two singleton rows survive yet have no completion. Conditional polynomial sweep cost on explicit masks does not pay discovery, literal reversible clock or universal trial count. No native integration/default promotion; C1 open, C2 partial, H1/H2/S1 open. [Original machine](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/scripts/check_pnp_canonical_dense_search_20261210.js). [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md).

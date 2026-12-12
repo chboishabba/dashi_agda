@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 56 — 13 December 2026
+
+On actual E8 X_n=Lambda/D^n Lambda exactly 81^k-81^(k-1) characters have conductor k>=1. K=WD pulls each positive conductor down one at fixed depth because K D^j Lambda=D^(j+1)Lambda; cross-depth K* surjects with 81 lifts per character, not canonical lift choices. No dense/native, RH or CM acceptance.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 ### Whole-manuscript pass 55 — canonical native acceptance separation
 
 Merged #1546 a5fd020c restored byte-identical original GMP source from #1529 and reports a 10-million-digit independent equivalent local C++ one-floor run (11.88s, 265988 KiB, SHA ae9c137083802006c204e6683c28c6727a862103d703b5e0d79a22ddaa201999). This is reported equivalent implementation evidence, not an exact committed-source binary replay. Reuse check_pi_p0_consolidated_acceptance.py for the original-byte compilation and output checks; the original unparameterized Bishop period/sameReal proof and device/backend acceptance remain independent. #1559 d7ad1587 remains the signed RH geometry specialist, distinct from external adoption and EP kernel acceptance. [Actual #1546](https://github.com/chboishabba/dashi_agda/pull/1546).
