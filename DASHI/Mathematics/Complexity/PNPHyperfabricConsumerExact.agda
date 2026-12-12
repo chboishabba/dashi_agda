@@ -1327,3 +1327,41 @@ module EndpointDemand154 (P S : Set) (Compatible : P → S → Set) where
   -- no authority to report a population count or erase other paths.
   demandWitness : (p : P) → Demand p → Section
   demandWitness = pull
+
+
+-- Matching-region interface: shared exceptional assignment, private
+-- internal witness per source-owned region. The local matching decision
+-- must independently prove soundness/completeness on its restricted port.
+-- This pays only the constructive glue, NOT that oracle's native proof,
+-- discovery of regions, or its execution cost.
+module MatchingRegionPull (Region GlobalPort : Set)
+  (Port Local : Region → Set)
+  (restrictPort : (r : Region) → GlobalPort → Port r)
+  (accept : (r : Region) → Port r → Local r → Set)
+  (test : (r : Region) → Port r → Bool)
+  (sound : ∀ r p → test r p ≡ true →
+    Σ (Local r) (accept r p))
+  (complete : ∀ r p x → accept r p x → test r p ≡ true) where
+
+  Original : GlobalPort → Set
+  Original p = ∀ r → Σ (Local r) (accept r (restrictPort r p))
+
+  Projected : GlobalPort → Set
+  Projected p = ∀ r → test r (restrictPort r p) ≡ true
+
+  contract : ∀ p → Original p → Projected p
+  contract p section r =
+    complete r (restrictPort r p) (proj₁ (section r)) (proj₂ (section r))
+
+  reopen : ∀ p → Projected p → Original p
+  reopen p section r = sound r (restrictPort r p) (section r)
+
+  contractGlobal : Σ GlobalPort Original → Σ GlobalPort Projected
+  contractGlobal (p , section) = p , contract p section
+
+  reopenGlobal : Σ GlobalPort Projected → Σ GlobalPort Original
+  reopenGlobal (p , section) = p , reopen p section
+
+  preservesPort : (x : Σ GlobalPort Original) →
+    proj₁ (reopenGlobal (contractGlobal x)) ≡ proj₁ x
+  preservesPort (p , section) = refl
