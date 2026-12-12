@@ -1363,3 +1363,74 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
     ... | final , (selected , path) =
       final , (selected , Entry.enter admission xs source path
         (selectedBoundary rs (L.get index xs) xs final success trap selected))
+
+
+    -- Bind the numeric route order to the ORIGINAL source address map.
+    -- For load, cell i = (memory[base+i], dst); for store it is
+    -- (src, memory[base+i]). This map is not recovered from row shape.
+    module AddressMap (cell : Nat → F.Fin n × F.Fin n) where
+
+      cellAction : Nat → Action
+      cellAction i = access (proj₁ (cell i)) (proj₂ (cell i))
+
+      data Valid : Nat → List Route → Set where
+        bottom : ∀ {r} → threshold r ≡ zero →
+          action r ≡ cellAction zero → Valid zero (r ∷ [])
+        above : ∀ {k r rs} → threshold r ≡ suc k →
+          action r ≡ cellAction (suc k) → Valid k rs →
+          Valid (suc k) (r ∷ rs)
+
+      validSelect : (k x : Nat) (rs : List Route) → Valid k rs →
+        x ≤ k → (xs : Vector) →
+        selectSource x rs xs ≡ just (result (cellAction x) xs)
+      validSelect zero zero (r ∷ []) (bottom thresholdZero actionZero) z≤n xs
+        rewrite thresholdZero | actionZero = refl
+      validSelect (suc k) x (r ∷ rs) (above thresholdEq actionEq rest) bound xs
+        rewrite thresholdEq with suc k ≤? x
+      ... | yes enough rewrite actionEq | ≤-antisym enough bound = refl
+      ... | no short = validSelect k x rs rest (≤-pred (≰⇒> short)) xs
+
+      -- Source extent 256 deliberately lacks a fault arm. Its
+      -- correctness uses byte admission, not an invented guard.
+      data Extent : Nat → List Route → Set where
+        emptyExtent : ∀ {r} → threshold r ≡ zero →
+          action r ≡ fault → Extent zero (r ∷ [])
+        partialExtent : ∀ {k r rs} → suc k < 256 →
+          threshold r ≡ suc k → action r ≡ fault →
+          Valid k rs → Extent (suc k) (r ∷ rs)
+        byteExtent : ∀ {rs} → Valid 255 rs → Extent 256 rs
+
+      sourceIndexed : Nat → Vector → N.State
+      sourceIndexed extent xs with extent ≤? L.get index xs
+      ... | yes _ = result fault xs
+      ... | no _ = result (cellAction (L.get index xs)) xs
+
+      mappingExact : (extent : Nat) (rs : List Route) → Extent extent rs →
+        (xs : Vector) → L.get index xs < 256 →
+        selectSource (L.get index xs) rs xs ≡ just (sourceIndexed extent xs)
+      mappingExact zero (r ∷ []) (emptyExtent thresholdZero actionFault) xs byte
+        rewrite thresholdZero | actionFault = refl
+      mappingExact (suc k) (r ∷ rs) (partialExtent partial thresholdEq actionFault rest) xs byte
+        rewrite thresholdEq with suc k ≤? L.get index xs
+      ... | yes enough rewrite actionFault = refl
+      ... | no short = validSelect k (L.get index xs) rs rest (≤-pred (≰⇒> short)) xs
+      mappingExact 256 rs (byteExtent valid) xs byte with 256 ≤? L.get index xs
+      ... | yes enough = ⊥-elim (<⇒≱ byte enough)
+      ... | no short = validSelect 255 (L.get index xs) rs valid (≤-pred byte) xs
+
+      justInjective : ∀ {x y : N.State} → just x ≡ just y → x ≡ y
+      justInjective refl = refl
+
+      exactSource : (extent : Nat) (rs : List Route) → Extent extent rs →
+        DispatchPlan [] rs → Entry.B.Certificate →
+        (xs : Vector) → L.get index xs < 256 →
+        L.get work xs ≡ zero → Phi.SlotValues (λ p → zero) xs ps →
+        boundary pc ≡ true → boundary dispatch ≡ false →
+        boundary successTarget ≡ true → boundary trapTarget ≡ true →
+        Σ Nat (λ k → Σ (List Nat) (λ os →
+          E.LocalMacro (pc , xs) k os (sourceIndexed extent xs)))
+      exactSource extent rs extentMap plan admission xs byte clean slots source privatePort success trap
+        with run rs plan admission xs clean slots source privatePort success trap
+      ... | final , (selected , (k , (os , path))) =
+        k , (os , subst (E.LocalMacro (pc , xs) k os)
+          (justInjective (trans (sym selected) (mappingExact extent rs extentMap xs byte))) path)

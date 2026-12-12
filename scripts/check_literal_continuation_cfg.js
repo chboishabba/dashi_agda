@@ -1063,5 +1063,60 @@ function checkInstructionPathWeld(){
  }
  return {cases,events,scans,overflow,indexFaults,phiWrites,frameCases,frameSegments,frameScans,frameClock:frameClock.toString(),layouts:layouts.length,scope:"independent composed original-rule stage model with lane permutations; compressed frame clock, no native/kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates,checkInstructionPathWeld};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates(),instructionPathWeld:checkInstructionPathWeld()}));
+function checkWholeIndexedExtents(){
+ const need=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ let cases=0,successes=0,faults=0,events=0,orderedComparisons=0,fullByte=0,zeroExtent=0,phiWrites=0;
+ // Fixed source register 0 is also the tested index; load overwrites it.
+ // Store reads it as its value. Memory occupies 3..258.
+ for(const extent of [0,1,2,7,16,127,255,256])for(const load of [false,true]){
+  const base=3,W=259,P=260,C=262,N=263;
+  let fresh=3,rows=[];
+  const port=()=>fresh++;
+  const pair=(q,t,d=[],e=[])=>{const m=port();rows.push({q,t:m,d},{q:m,t,d:e})};
+  const drain=(q,l,g=[])=>{const t=port();pair(q,q,[[l,-1],...g]);pair(q,t);return t};
+  const move=(q,l,t)=>drain(q,l,[[t,1]]);
+  const copy=(q,l,t)=>move(drain(q,l,[[W,1],[t,1]]),W,l);
+  const guard=(q,t,k)=>pair(q,t,k?[[0,-k]]:[],k?[[0,k]]:[]);
+  const q=port(),aux=port(),entry=port();pair(0,q);
+  if(extent<256)guard(q,2,extent);
+  const routes=[];
+  for(let k=extent;k-->0;){
+   const t=port(),ordinal=rows.length;guard(q,t,k);routes.push({k,ordinal});
+   const src=load?base+k:0,dst=load?0:base+k;
+   pair(copy(drain(t,dst),src,dst),aux);
+  }
+  pair(aux,entry);
+  // Actual 2-cycle phi uses the AFTER-op snapshot.
+  let end=copy(copy(entry,1,P),0,P+1);
+  end=move(drain(end,0),P,0);end=move(drain(end,1),P+1,1);pair(end,1);
+  const fibres=[];rows.forEach((r,i)=>(fibres[r.q]??=[]).push(i));
+  const apply=(s,i)=>{const r=rows[i];if(r.q!==s.q||r.d.some(([l,d])=>s.v[l]+d<0))return null;const v=s.v.slice();for(const [l,d] of r.d)v[l]+=d;return {q:r.t,v}};
+  const scan=(s,full=false)=>{for(const i of full?rows.keys():(fibres[s.q]??[])){const t=apply(s,i);if(t)return [i,t]}return null};
+  for(let x=0;x<256;x++){
+   const seed=Array(N).fill(0);seed[0]=x;seed[1]=7;seed[2]=13;seed[C]=99;for(let k=0;k<256;k++)seed[base+k]=(k*17+3)%256;
+   const expected=seed.slice(),good=x<extent;
+   let clock=4;
+   if(good){
+    const src=load?base+x:0,dst=load?0:base+x;clock=4*seed[src]+2*seed[dst]+16;expected[dst]=seed[src];
+    clock+=8*(expected[0]+expected[1])+16;[expected[0],expected[1]]=[expected[1],expected[0]];successes++;phiWrites+=2;
+   }else faults++;
+   const start={q:0,v:seed};let s=start,ticks=0;
+   while(s.q!==1&&s.q!==2){
+    const next=scan(s);need(next,"dead end");
+    if(s.q===q){
+     const global=scan(s,true);
+     need(global&&global[0]===next[0]&&eq(global[1].v,next[1].v),"original dispatch");
+     if(good)need(next[0]===routes[extent-1-x].ordinal,"exact original address ordinal");
+     else need(next[0]===2,"fault guard ordinal");
+     orderedComparisons++;
+    }
+    s=next[1];need(++ticks<=clock,"clock upper bound");
+   }
+   need(s.q===(good?1:2)&&ticks===clock&&eq(s.v,expected),"full source endpoint/clock");
+   cases++;events+=ticks;if(extent===256)fullByte++;if(extent===0)zeroExtent++;
+  }
+ }
+ return {cases,successes,faults,events,orderedComparisons,fullByte,zeroExtent,phiWrites,scope:"independent actual-shape indexed emitter, every byte at eight extents, not C++/kernel"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates,checkInstructionPathWeld,checkWholeIndexedExtents};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates(),instructionPathWeld:checkInstructionPathWeld(),wholeIndexedExtents:checkWholeIndexedExtents()}));
