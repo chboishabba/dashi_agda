@@ -10,7 +10,7 @@ function partialPortCampaign(S,L){
  for(let t=0;t<600;t++){let R=1+rng(9),V=1+rng(11),T=Array.from({length:V},()=>{let x=1+rng((1<<R)-1);return Array.from({length:R},(_,i)=>i).filter(i=>x>>i&1)}),P=mk(R,T),orig=models(P),A=Array(V).fill(1),live=Array(R).fill(1),post=P.rows.map(a=>a.map(v=>v-1)),sup=T;
   small.assignments+=2**V;let q=S.phaseQuotient(P,A,live,post.map(a=>a.length),post,sup,()=>{});
   if(q.dead){ck(!orig.length,"false quotient dead");small.dead++}else if(q.skip)small.skip++;else{let out=[];for(let x of models(q.P)){let m=0n;for(let i=0;i<q.lift.length;i++)if(BigInt(x)>>BigInt(i)&1n)for(let v of q.lift[i])m|=1n<<BigInt(v);ck(valid(P,m),"bad lift");out.push(m.toString())}ck(out.sort().join()===orig.sort().join(),"not bijective");small.portModels+=out.length;small.portCases++}
-  for(let o of arms){let z=S.sparseReopen(P,8e7,1590369,true,10,24,null,o);ck((z.status==="WITNESS")===!!orig.length,"truth "+JSON.stringify({T,o,z}));if(z.status==="WITNESS"){ck(valid(P,BigInt(z.witness)),"original");let a=S.sparseReopen(P,z.work-1,1590369,true,10,24,null,o),b=S.sparseReopen(P,z.work,1590369,true,10,24,null,o);ck(a.status==="UNKNOWN"&&b.witness===z.witness,"cap");small.caps++}small.comparisons++;small.drops+=z.partialDrops;small.partialAudits+=z.partialAudit;small.refusals+=z.portRefused}
+  for(let o of arms){let z=S.sparseReopen(P,8e7,1590369,true,10,24,null,o);if(o.port)ck(z.portSearchMax<=o.port.cap,'local cap');ck((z.status==="WITNESS")===!!orig.length,"truth "+JSON.stringify({T,o,z}));if(z.status==="WITNESS"){ck(valid(P,BigInt(z.witness)),"original");let a=S.sparseReopen(P,z.work-1,1590369,true,10,24,null,o),b=S.sparseReopen(P,z.work,1590369,true,10,24,null,o);ck(a.status==="UNKNOWN"&&b.witness===z.witness,"cap");small.caps++}small.comparisons++;small.drops+=z.partialDrops;small.partialAudits+=z.partialAudit;small.refusals+=z.portRefused}
   small.cases++;small[orig.length?"positive":"negative"]++;
  }
  const structured=[];
@@ -27,9 +27,9 @@ function partialPortCampaign(S,L){
  const dense=[];for(let a of S.fixtureSources()){
   const {H,fixed}=S.normalize(a.n,a.F),P=L.pullExactOne(a.n,H,1e7),base=S.sparseReopen(P,8e7,1590369,false,10);
   let rows=[];for(let o of [{partial:true},{port:{maxRows:90,period:64,cap:100000,split:true}},{port:{maxRows:1000,period:100000000,cap:1000000,split:true}}]){
-   let z=S.sparseReopen(P,8e7,1590369,false,10,24,null,o);ck(z.status==="WITNESS","dense refusal");ck(valid(P,BigInt(z.witness)),"dense mask");
+   let z=S.sparseReopen(P,8e7,1590369,false,10,24,null,o);if(o.port)ck(z.portSearchMax<=o.port.cap,'dense local cap');ck(z.status==="WITNESS","dense refusal");ck(valid(P,BigInt(z.witness)),"dense mask");
    let bits=0n;for(const [v,b] of fixed)if(b)bits|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(z.witness)>>BigInt(i)&1n)bits|=1n<<BigInt(P.ids[i]-1);ck(a.F.every(c=>c.some(l=>!!(bits>>BigInt(Math.abs(l)-1)&1n)===(l>0))),"CNF replay");
-   rows.push({o,work:z.work,nodes:z.nodes,subNodes:z.portSubNodes,factors:z.portFactors,calls:z.portCalls,witness:z.portWitness,dead:z.portDead,drops:z.partialDrops,common:z.portCommon})
+   rows.push({o,work:z.work,nodes:z.nodes,subNodes:z.portSubNodes,factors:z.portFactors,calls:z.portCalls,witness:z.portWitness,dead:z.portDead,drops:z.partialDrops,common:z.portCommon,maxSearch:z.portSearchMax,refused:z.portRefused})
   }dense.push({k:a.k,t:a.t,base:base.work,rows})
  }
  return {small,structured,dense}
