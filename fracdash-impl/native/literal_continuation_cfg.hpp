@@ -479,6 +479,56 @@ inline std::optional<G::State> point(const Layout& l,const G::State& s,const Mac
     }
     return k==0?std::optional<G::State>(cur):std::nullopt;
 }
+// Bounded receiver execution using the same original pair carrier.
+// No source-level authority: callers may use this only with a detached
+// generated table and a separately admitted request. A refused budget
+// exposes no partial receiver endpoint. Legacy source macro/checkpoint
+// policy remains unchanged.
+struct ReceiverRun {
+    G::State endpoint;
+    std::vector<wide::Segment> segments;
+    Nat clock=0;
+    bool operator==(const ReceiverRun&)const=default;
+};
+inline std::optional<ReceiverRun> runReceiver(const Layout& l,const G::State& s,
+    std::size_t success,std::size_t failure,const Nat& budget,bool multi=true){
+    const auto& p=l.base.rules;
+    need(budget>=0&&s.pc<p.controls&&s.lanes.size()==p.scratch+1&&
+         success<p.controls&&failure<p.controls&&success!=failure,"receiver shape");
+    ReceiverRun out{s,{},0};
+    while(out.endpoint.pc!=success&&out.endpoint.pc!=failure){
+        if(out.segments.size()>=1000000)return std::nullopt;
+        const auto e=G::scan(p,out.endpoint);
+        need(e.second&&e.first+1<p.rules.size(),"receiver original pair");
+        wide::Segment w{{e.first,e.first+1},1};
+        if(auto n=wide::count(p,out.endpoint,w,multi);n&&*n>0)w.repeats=*n;
+        const Nat cost=2*w.repeats;
+        if(cost>budget-out.clock)return std::nullopt;
+        auto next=wide::certify(p,out.endpoint,w,G::scan,multi);
+        need(bool(next),"receiver original certificate");
+        out.clock+=cost;out.segments.push_back(std::move(w));out.endpoint=std::move(*next);
+    }
+    return out;
+}
+inline std::optional<G::State> receiverPoint(const Layout& l,const G::State& seed,
+    std::size_t success,std::size_t failure,const ReceiverRun& receipt,Nat k,bool multi=true){
+    if(k<0||k>receipt.clock)return std::nullopt;
+    // Do not trust a caller-supplied endpoint, count or rule word.
+    try{
+        const auto actual=runReceiver(l,seed,success,failure,receipt.clock,multi);
+        if(!actual||*actual!=receipt)return std::nullopt;
+        auto cur=seed;
+        for(const auto& w:receipt.segments){
+            if(k<=2*w.repeats)return wide::reopen(l.base.rules,cur,w,k,G::scan,multi);
+            k-=2*w.repeats;
+            auto next=wide::certify(l.base.rules,cur,w,G::scan,multi);
+            if(!next)return std::nullopt;
+            cur=std::move(*next);
+        }
+        if(k==0)return cur;
+    }catch(const std::exception&){}
+    return std::nullopt;
+}
 // Independent structural epoch oracle; generation identity never depends
 // on relative stack depth or current value rank. Compare to generated lanes
 // at every admitted source boundary, including checkpoint replay.
