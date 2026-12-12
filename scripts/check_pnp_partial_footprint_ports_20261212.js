@@ -34,5 +34,20 @@ function partialPortCampaign(S,L){
  }
  return {small,structured,dense}
 }
-if(require.main===module)console.log(JSON.stringify(partialPortCampaign(require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
-module.exports={partialPortCampaign};
+function gatedCampaign(S,L){
+ const opts={port:{maxRows:1000,period:100000000,cap:1000000,split:true,requireSplit:true}};
+ const out=[];let seed=369176;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+ for(const a of S.fixtureSources()){
+  let {H,fixed}=S.normalize(a.n,a.F),P=L.pullExactOne(a.n,H,1e7);
+  for(let g=0;g<3;g++){
+   let Q=P;
+   if(g){let perm=Array.from({length:P.rows.length},(_,i)=>i);for(let i=perm.length-1;i>0;i--){let j=rnd(i+1);[perm[i],perm[j]]=[perm[j],perm[i]]}let rows=perm.map(i=>P.rows[i]);Q={...P,rows,cols:P.ids.map(v=>rows.reduce((b,r,i)=>r.includes(v)?b|1n<<BigInt(i):b,0n))}}
+   let b=S.sparseReopen(Q,8e7,1590369,false,10),z=S.sparseReopen(Q,8e7,1590369,false,10,24,null,opts);
+   for(let x of [b,z]){if(x.status!=="WITNESS")throw Error("dense refusal");let bits=0n;for(const [v,c] of fixed)if(c)bits|=1n<<BigInt(v-1);for(let i=0;i<P.ids.length;i++)if(BigInt(x.witness)>>BigInt(i)&1n)bits|=1n<<BigInt(P.ids[i]-1);if(!a.F.every(c=>c.some(l=>!!(bits>>BigInt(Math.abs(l)-1)&1n)===(l>0))))throw Error("CNF")}
+   if(z.portSearchMax>opts.port.cap)throw Error("cap");out.push({k:a.k,t:a.t,g,base:b.work,work:z.work,nodes:z.nodes,baseNodes:b.nodes,gate:z.portGateSkips,factors:z.portFactors,subNodes:z.portSubNodes,witness:z.portWitness,portWork:z.portWork});
+  }
+ }
+ return out
+}
+if(require.main===module){const S=require('./check_pnp_owner_partition_repair_20261210.js'),L=require('./check_pnp_ndim_boundary_fabric_20261210.js');console.log(JSON.stringify({...partialPortCampaign(S,L),gated:gatedCampaign(S,L)},null,2))}
+module.exports={partialPortCampaign,gatedCampaign};
