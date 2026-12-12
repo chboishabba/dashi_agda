@@ -7,7 +7,8 @@ module DASHI.Education.IntersectionalIndexedConsumerResidualCubeExact where
 -- John Anthony Brown's proposal and retrospective provenance owner.
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
-open import Relation.Binary.PropositionalEquality using (cong)
+open import Relation.Binary.PropositionalEquality using (cong; trans)
+open import Agda.Builtin.List using (List; []; _∷_)
 open import DASHI.Core.Prelude using (_×_; _,_)
 import DASHI.Core.IntersectionalNonFactorability as F
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
@@ -15,6 +16,9 @@ import DASHI.Core.ConsumerIndexedResidualRefinementExact as R
 import DASHI.Core.ObserverFactorizedRefinementExact as FR
 import DASHI.Core.ObserverRefinementLatticeExact as O
 import DASHI.Core.QueryFactorisationSufficiency as Q
+import DASHI.Core.TopDownObservationCalculusExact as T
+import DASHI.Core.FactorsThroughCompletenessExact as Complete
+import DASHI.Core.ConsumerFibreRepairExact as Repair
 import DASHI.Core.GovernedDiagramCore as G
 import DASHI.Core.GovernedIndexedResidualCubeExact as C
 import DASHI.Education.IntersectionalGovernedGenerativeOperationsExact as A
@@ -261,7 +265,6 @@ profileReadsPath zyx s = refl
 questions : (k : Site) → Q.InquiryQuestionFamily (Run k) Order
 questions k = Q.inquiryQuestionFamily (λ _ → Endpoint) readPath
 
-open import Relation.Binary.PropositionalEquality using (trans)
 
 zyxStaticSufficient : (k : Site) → Q.StaticSufficient (questions k) (readPath zyx)
 zyxStaticSufficient k = Q.staticSufficient
@@ -291,3 +294,134 @@ currentNotSufficient k = D.nonDescentWitnessBlocksSufficiency (currentCollision 
 -- asserting the toy state actually occurred in either source.
 forumAudit = zyxStaticSufficient (education E.communityAndInteraction E.consequentialDecisionAuthority)
 recallAudit = zyxStaticSufficient (formation B.adultRecallOfChildhoodThreat)
+
+
+-- Exact single-path minimality in the fixed family. All other single
+-- path projections have an explicit non-descent witness.
+initiallyActed : (k : Site) → Run k
+initiallyActed k = run (A.stage A.refuses A.refuses A.acted) A.notActed
+
+historyProfileDiffers : (k : Site) → allPaths (initiallyActed k) ≡ allPaths (auditCollisionRight k) → ⊥
+historyProfileDiffers k ()
+
+xyzCollision : (k : Site) →
+  D.ConsumerNonDescentWitness (readPath {k} xyz) allPaths
+xyzCollision k = D.consumerNonDescentWitness (auditCollisionLeft k)
+  (auditCollisionRight k) refl (profileDiffers k)
+
+xzyNonDescent : (k : Site) → D.ConsumerNonDescentWitness (readPath {k} xzy) allPaths
+xzyNonDescent k = D.consumerNonDescentWitness (auditCollisionLeft k)
+  (auditCollisionRight k) refl (profileDiffers k)
+
+zxyNonDescent : (k : Site) → D.ConsumerNonDescentWitness (readPath {k} zxy) allPaths
+zxyNonDescent k = D.consumerNonDescentWitness (auditCollisionLeft k)
+  (auditCollisionRight k) refl (profileDiffers k)
+
+yxzNonDescent : (k : Site) → D.ConsumerNonDescentWitness (readPath {k} yxz) allPaths
+yxzNonDescent k = D.consumerNonDescentWitness (initiallyActed k)
+  (auditCollisionRight k) refl (historyProfileDiffers k)
+
+yzxNonDescent : (k : Site) → D.ConsumerNonDescentWitness (readPath {k} yzx) allPaths
+yzxNonDescent k = D.consumerNonDescentWitness (initiallyActed k)
+  (auditCollisionRight k) refl (historyProfileDiffers k)
+
+-- A sufficient repair of the administrative summary must distinguish
+-- the witnessed history, but mere separation is not globally sufficient.
+auditRepairNecessary :
+  (k : Site) → ∀ {Residual : Set} {extra : Run k → Residual} →
+  Repair.RefinementRepairs currentView extra allPaths →
+  extra (auditCollisionLeft k) ≡ extra (auditCollisionRight k) → ⊥
+auditRepairNecessary k = Repair.refinementRepairSeparatesWitness (currentCollision k)
+
+-- Stronger than a one-use path decoder: the quotient is closed under the
+-- same three hypothetical operations, with explicit descended operators.
+data Axis : Set where X Y Z : Axis
+
+step : ∀ {k} → Axis → Run k → Run k
+step X = refresh
+step Y = act
+step Z = snapshot
+
+surfaceStep : Axis → Endpoint → Endpoint
+surfaceStep X (endpoint c stale initial) = endpoint c (freshHistory c initial) initial
+surfaceStep Y (endpoint c stale initial) = endpoint c stale stale
+surfaceStep Z e = e
+
+stepLaw : ∀ {k} (axis : Axis) (s : Run k) →
+  readPath zyx (step axis s) ≡ surfaceStep axis (readPath zyx s)
+stepLaw X (run (A.stage A.permits A.permits A.acted) old) = refl
+stepLaw X (run (A.stage A.permits A.permits A.notActed) old) = refl
+stepLaw X (run (A.stage A.permits A.refuses A.acted) old) = refl
+stepLaw X (run (A.stage A.permits A.refuses A.notActed) old) = refl
+stepLaw X (run (A.stage A.refuses A.permits A.acted) old) = refl
+stepLaw X (run (A.stage A.refuses A.permits A.notActed) old) = refl
+stepLaw X (run (A.stage A.refuses A.refuses A.acted) old) = refl
+stepLaw X (run (A.stage A.refuses A.refuses A.notActed) old) = refl
+stepLaw Y (run (A.stage A.permits A.permits A.acted) old) = refl
+stepLaw Y (run (A.stage A.permits A.permits A.notActed) old) = refl
+stepLaw Y (run (A.stage A.permits A.refuses A.acted) old) = refl
+stepLaw Y (run (A.stage A.permits A.refuses A.notActed) old) = refl
+stepLaw Y (run (A.stage A.refuses A.permits A.acted) old) = refl
+stepLaw Y (run (A.stage A.refuses A.permits A.notActed) old) = refl
+stepLaw Y (run (A.stage A.refuses A.refuses A.acted) old) = refl
+stepLaw Y (run (A.stage A.refuses A.refuses A.notActed) old) = refl
+stepLaw Z (run (A.stage A.permits A.permits A.acted) old) = refl
+stepLaw Z (run (A.stage A.permits A.permits A.notActed) old) = refl
+stepLaw Z (run (A.stage A.permits A.refuses A.acted) old) = refl
+stepLaw Z (run (A.stage A.permits A.refuses A.notActed) old) = refl
+stepLaw Z (run (A.stage A.refuses A.permits A.acted) old) = refl
+stepLaw Z (run (A.stage A.refuses A.permits A.notActed) old) = refl
+stepLaw Z (run (A.stage A.refuses A.refuses A.acted) old) = refl
+stepLaw Z (run (A.stage A.refuses A.refuses A.notActed) old) = refl
+
+stepDescends : (k : Site) (axis : Axis) → T.OperationDescendsThrough (readPath {k} zyx) (step axis)
+stepDescends k axis = T.operationDescendsThrough (surfaceStep axis) (stepLaw axis)
+
+stepComplete : (k : Site) (axis : Axis) → Complete.PartitionComplete (readPath {k} zyx) (step axis)
+stepComplete k axis = Complete.kernelToComplete (readPath zyx) (step axis)
+  (T.operationDescentPreservesOneStepObservationEquality (stepDescends k axis))
+
+replay : ∀ {k} → List Axis → Run k → Run k
+replay [] s = s
+replay (axis ∷ rest) s = replay rest (step axis s)
+
+surfaceReplay : List Axis → Endpoint → Endpoint
+surfaceReplay [] e = e
+surfaceReplay (axis ∷ rest) e = surfaceReplay rest (surfaceStep axis e)
+
+replayLaw : ∀ {k} (axes : List Axis) (s : Run k) →
+  readPath zyx (replay axes s) ≡ surfaceReplay axes (readPath zyx s)
+replayLaw [] s = refl
+replayLaw (axis ∷ rest) s = trans (replayLaw rest (step axis s))
+  (cong (surfaceReplay rest) (stepLaw axis s))
+
+futureProfileLaw : ∀ {k} (axes : List Axis) (s : Run k) →
+  allPaths (replay axes s) ≡ decode (surfaceReplay axes (readPath zyx s))
+futureProfileLaw axes s = trans (zyxDecodesAll (replay axes s)) (cong decode (replayLaw axes s))
+
+futureProfileSufficient : (k : Site) (axes : List Axis) →
+  D.ConsumerSufficient (readPath {k} zyx) (λ s → allPaths (replay axes s))
+futureProfileSufficient k axes = D.fibreConstantIsConsumerSufficient
+  (D.factorsThroughImpliesFibreConstant
+    (FR.factorizedRefinement (λ e → decode (surfaceReplay axes e)) (futureProfileLaw axes)))
+
+-- Not a world reconstruction, nor sufficient for ALL questions.
+-- Once historical action is true, the stale recorded choice is erased
+-- by the audit quotient, although it differs before the hypothetical run.
+data CurrentRecordExample : Set where leftRecord rightRecord : CurrentRecordExample
+
+recordExample : (k : Site) → CurrentRecordExample → Run k
+recordExample k leftRecord = run (A.stage A.refuses A.refuses A.acted) A.notActed
+recordExample k rightRecord = run (A.stage A.refuses A.permits A.acted) A.notActed
+
+presentRecord : ∀ {k} → Run k → A.Choice
+presentRecord s = A.recordedChoice (stageValue s)
+
+presentRecordDiffers : (k : Site) →
+  presentRecord (recordExample k leftRecord) ≡ presentRecord (recordExample k rightRecord) → ⊥
+presentRecordDiffers k ()
+
+auditNotPresentRecord : (k : Site) →
+  D.ConsumerNonDescentWitness (readPath {k} zyx) presentRecord
+auditNotPresentRecord k = D.consumerNonDescentWitness
+  (recordExample k leftRecord) (recordExample k rightRecord) refl (presentRecordDiffers k)
