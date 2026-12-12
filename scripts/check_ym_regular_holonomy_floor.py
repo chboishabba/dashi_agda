@@ -94,6 +94,5 @@ def shifts():
                         assert np.linalg.norm(adj(zz,X)-X)>=h/4;n+=1
     return n
 
-
 if __name__=='__main__':
     a,b,c=geometry(),algebra(),shifts();print('PASS',a+b+c,'controls:',a,'lattice incidence,',b,'exact adjoint/singlet,',c,'paired shift numerical')
