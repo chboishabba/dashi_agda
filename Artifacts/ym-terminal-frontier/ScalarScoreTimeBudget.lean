@@ -499,3 +499,36 @@ theorem homogeneousDilation (s a : ℝ) (hs : s ≠ 0) :
     a*s^4/s^3=a*s := by field_simp [hs] <;> ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG70: determinant of the two-axis transverse restriction. -/
+theorem adjointTwoAxisDiscriminant (a b d : ℝ) :
+    (a+b)^2-((a-b)^2+4*a*b*d^2)=4*a*b*(1-d^2) := by ring
+
+/-- Numerator of the strict Riccati subsolution residual t/(t+4). -/
+theorem adjointRiccatiSubsolution (t : ℝ) :
+    (t+4)^2-3*(t+4)-t^2-4=5*t := by ring
+
+/-- Conditional adaptation cost, after Minkowski and before integration. -/
+theorem adjointAdaptiveYoung (x y : ℝ) :
+    (x+2*y)^2 ≤ 2*x^2+8*y^2 := by
+  nlinarith [sq_nonneg (x-2*y)]
+
+/-- Conditional-mean estimate plus orthogonal fluctuation. -/
+theorem adjointAdaptiveVariance (eta n m v d : ℝ)
+    (hn : n=m+v) (h : eta*m ≤ 2*d+8*v) :
+    eta*n ≤ 2*d+(8+eta)*v := by
+  rw [hn, mul_add]
+  linarith
+
+/-- Spatial loop assembly with the actual xy multiplicity. -/
+theorem adjointSpatialAssembly (eta n d g v : ℝ)
+    (hv : 0 ≤ v) (he : eta ≤ 2)
+    (h : eta*n ≤ 2*d+(8+eta)*v) (hd : d ≤ 8*g) :
+    eta*n ≤ 16*g+10*v := by
+  have hprod : eta*v ≤ 2*v := mul_le_mul_of_nonneg_right he hv
+  linarith [h,hd,hprod]
+
+end DASHI.YM.ScalarScoreTime
