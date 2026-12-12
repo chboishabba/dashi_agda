@@ -193,40 +193,122 @@ function selfTest(){
 
 function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false){
  if(!Number.isSafeInteger(cap)||cap<0)throw RangeError("cap");
- const stop=Symbol(),active=new Set(ids),target=new Set(),chosen=new Set(),steps=[],source=new Map();
- let left=cap;const pay=(k=1)=>{if(!Number.isSafeInteger(k)||k<0)throw Error("charge");if(k>left)throw stop;left-=k};
- const out=(status,more={})=>({status,work:cap-left,steps,chosen:[...chosen],active:[...active],remainingRows:[...target],...more});
+ const stop=Symbol(),active=new Set(ids),target=new Set(),chosen=new Set(),steps=[],source=new Map(),posting=new Map(),degree=new Map(),queue=[];
+ let left=cap,updates=0,degreeReads=0;
+ const pay=(k=1)=>{if(!Number.isSafeInteger(k)||k<0)throw Error("charge");if(k>left)throw stop;left-=k};
+ const out=(status,more={})=>({status,work:cap-left,steps,chosen:[...chosen],active:[...active],remainingRows:[...target],ledger:{updates,degreeReads},...more});
  if(active.size!==ids.length||ids.some(v=>!Number.isSafeInteger(v))||[...cut].some(v=>!active.has(v)))throw Error("columns");
  try{
   pay(1+ids.length);
-  for(const v of ids){let q=rowList[v];if(!Array.isArray(q)||q.some(j=>!Number.isSafeInteger(j)||j<0)||new Set(q).size!==q.length)throw Error("rows");source.set(v,new Set(q));for(const j of q){pay();target.add(j)}}
-  const width=()=>{let vs=[...active];if(vs.length<2)return 0;const rows={};for(const v of vs){rows[v]=[...source.get(v)].filter(j=>target.has(j));pay(1+source.get(v).size)}let S=standard(vs,rows,pay),I=vs.reduce((m,v,i)=>cut.has(v)?m|1n<<BigInt(i):m,0n);return cutWidth(S,I,pay)};
+  for(const v of ids){
+   let q=rowList[v];
+   if(!Array.isArray(q)||q.some(j=>!Number.isSafeInteger(j)||j<0)||new Set(q).size!==q.length)throw Error("rows");
+   source.set(v,q.slice().sort((a,b)=>a-b));pay(q.length);
+   for(const j of q){pay(2);target.add(j);if(!posting.has(j))posting.set(j,new Set());posting.get(j).add(v)}
+  }
+  for(const j of target){pay();let d=posting.get(j).size;degree.set(j,d);if(d<=1)queue.push(j)}
+  const width=()=>{let vs=[...active];if(vs.length<2)return 0;const rows={};for(const v of vs){rows[v]=source.get(v).filter(j=>target.has(j));pay(1+source.get(v).length)}let S=standard(vs,rows,pay),I=vs.reduce((m,v,i)=>cut.has(v)?m|1n<<BigInt(i):m,0n);return cutWidth(S,I,pay)};
   let rankBefore=null;
   const beforeStep=()=>{if(terminalOnly==="plain")return null;if(!terminalOnly)return width();if(rankBefore===null)rankBefore=width();return null};
   const afterStep=b=>{if(terminalOnly)return null;let a=width();if(a>b)throw Error("minor monotonicity");return a};
-  for(;;){
-   let forced=null;
-   for(const j of target){let v=null,n=0;for(const u of active){pay();if(source.get(u).has(j)){v=u;if(++n>1)break}}if(!n)return out("EMPTY",{reason:"uncovered row"});if(n===1){forced=v;break}}
-   if(forced!==null){let before=beforeStep(),support=source.get(forced);for(const j of support)if(!target.has(j))throw Error("overlap");
-    chosen.add(forced);for(const j of support)target.delete(j);
-    for(const u of [...active]){pay(1+source.get(u).size);if(u===forced||[...source.get(u)].some(j=>support.has(j)))active.delete(u)}
-    let after=afterStep(before);
-    steps.push({kind:"forced",column:forced,before,after,rankDrop:terminalOnly?null:before-after});continue;
+  // Each surviving original row has an exact current posting and degree.
+  // Decrement once per removed column incidence; retain reversible deltas.
+  function drop(v,deltas,removed){
+   if(!active.delete(v))return;
+   removed.push(v);pay();
+   for(const j of source.get(v)){
+    if(!target.has(j))continue;
+    pay(2);const p=posting.get(j);
+    if(!p.delete(v))throw Error("posting ledger");
+    const before=degree.get(j),after=before-1;
+    if(after!==p.size)throw Error("degree ledger");
+    degree.set(j,after);deltas.push([j,v,before,after]);updates++;
+    if(after<=1)queue.push(j);
    }
-   let dup=null,other=null,seen=new Map();
-   for(const v of active){pay(1+source.get(v).size);let a=[...source.get(v)].filter(j=>target.has(j)).sort((a,b)=>a-b),key=a.join(",");
-    if(!a.length){dup=v;break}
-    if(seen.has(key)){dup=v;other=seen.get(key);break}seen.set(key,v)}
-   if(dup===null)break;
-   let before=beforeStep();active.delete(dup);let after=afterStep(before);
-   steps.push({kind:other===null?"empty-column":"duplicate",column:dup,representative:other,before,after,rankDrop:terminalOnly?null:before-after});
   }
-  if(terminalOnly&&rankBefore!==null){let rankAfter=width();if(rankAfter>rankBefore)throw Error("minor monotonicity");return out(target.size?"RESIDUAL":"WITNESS",{rankBefore,rankAfter,totalRankDrop:rankBefore-rankAfter})}
+  function post(kind,v,representative,before,retired,removed,deltas){
+   let after=afterStep(before);
+   steps.push({kind,column:v,representative,before,after,rankDrop:terminalOnly?null:before-after,
+     retiredRows:retired,removedColumns:removed,degreeDeltas:deltas});
+  }
+  while(true){
+   // Queue entries may be stale; the authoritative degree and posting
+   // are checked before selecting a compulsory original column.
+   let forced=null;
+   while(queue.length){
+    const j=queue.pop();pay();if(!target.has(j))continue;
+    const d=degree.get(j);degreeReads++;
+    if(d===0)return out("EMPTY",{reason:"uncovered original row"});
+    if(d===1){forced=posting.get(j).values().next().value;break}
+   }
+   if(forced!==null){
+    const before=beforeStep(),retired=source.get(forced).slice(),removed=[],deltas=[];
+    for(const j of retired){pay();if(!target.delete(j))throw Error("forced overlap")}
+    // The union of postings of the retired rows is exactly the set
+    // of original columns incompatible with the forced selection.
+    const conflicts=new Set();
+    for(const j of retired)for(const u of posting.get(j)){pay();conflicts.add(u)}
+    for(const u of conflicts)drop(u,deltas,removed);
+    chosen.add(forced);
+    post("forced",forced,null,before,retired,removed,deltas);
+    continue
+   }
+   // No forced rows. In one charged sweep collapse all identical active
+   // supports; each representative remains in original insertion order.
+   const seen=new Map(),duplicates=[],empties=[];
+   for(const v of active){
+    const q=source.get(v);pay(1+q.length);
+    const key=q.filter(j=>target.has(j)).join(",");
+    if(!key)empties.push(v);
+    else if(seen.has(key))duplicates.push([v,seen.get(key)]);
+    else seen.set(key,v);
+   }
+   if(!duplicates.length&&!empties.length)break;
+   // Empty columns can never contribute to a positive exact cover.
+   for(const v of empties){
+    const before=beforeStep(),removed=[],deltas=[];
+    drop(v,deltas,removed);post("empty-column",v,null,before,[],removed,deltas);
+   }
+   for(const [v,u] of duplicates){
+    if(!active.has(v))continue;
+    const before=beforeStep(),removed=[],deltas=[];
+    drop(v,deltas,removed);post("duplicate",v,u,before,[],removed,deltas);
+   }
+  }
+  if(terminalOnly&&terminalOnly!=="plain"&&rankBefore!==null){
+   let rankAfter=width();if(rankAfter>rankBefore)throw Error("minor monotonicity");
+   return out(target.size?"RESIDUAL":"WITNESS",{rankBefore,rankAfter,totalRankDrop:rankBefore-rankAfter})
+  }
   return out(target.size?"RESIDUAL":"WITNESS");
  }catch(e){if(e===stop)return out("UNKNOWN",{reason:"budget"});throw e}
 }
 
-
+function reverseProductiveLedger(ids,rowList,result){
+ // Independent restoration check: inverse degree transitions and column
+ // removals reconstruct the initial unconditioned source postings.
+ if(result.status==="UNKNOWN")return {status:"UNKNOWN"};
+ const active=new Set(result.active),target=new Set(result.remainingRows),
+  postings=new Map(),degree=new Map();
+ const source=new Map(ids.map(v=>[v,new Set(rowList[v])]));
+ for(const j of new Set(ids.flatMap(v=>rowList[v])))postings.set(j,new Set());
+ for(const v of active)for(const j of source.get(v))if(target.has(j))postings.get(j).add(v);
+ for(const j of target)degree.set(j,postings.get(j).size);
+ let checks=0;
+ for(const step of result.steps.slice().reverse()){
+  for(const j of step.retiredRows){if(target.has(j))throw Error("retirement inverse");target.add(j)}
+  for(const v of step.removedColumns){if(active.has(v))throw Error("column inverse");active.add(v)}
+  for(const [j,v,before,after] of step.degreeDeltas.slice().reverse()){
+   if(degree.get(j)!==after)throw Error("degree inverse postcondition");
+   degree.set(j,before);postings.get(j).add(v);checks++;
+  }
+  // Rows retired during this event have been restored, but did not
+  // receive degree deltas. Rebuild their exact postings from active.
+  for(const j of step.retiredRows){const p=postings.get(j);p.clear();for(const v of active)if(source.get(v).has(j))p.add(v);degree.set(j,p.size)}
+ }
+ const want=new Set(ids.flatMap(v=>rowList[v]));
+ if(active.size!==ids.length||target.size!==want.size||[...want].some(j=>!target.has(j)||degree.get(j)!==postings.get(j).size))throw Error("original source inverse");
+ return {status:"PASS",reversed:result.steps.length,degreeDeltas:checks}
+}
 function productiveRankCampaign(){
  let seed=3691213;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
  let stats={cases:0,assignments:0,inhabited:0,forced:0,duplicate:0,strictDrops:0,completed:0,refusals:0,none:0};
@@ -253,5 +335,5 @@ function productiveRankCampaign(){
  return stats
 }
 
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,productiveRankCampaign};
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,reverseProductiveLedger,productiveRankCampaign};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
