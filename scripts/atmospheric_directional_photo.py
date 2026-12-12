@@ -48,7 +48,10 @@ class DirectionalPhoto(PhotoReactive):
             proposed=total_yield*x;admitted=min(proposed,self.heat[src]);self.heat[src]-=admitted
             parts=admitted*self.yield_energy/total_yield if total_yield else np.zeros(2)
             emissions[src]=parts;records.append([src,float(x),float(proposed),float(admitted),float(proposed-admitted),parts.tolist(),bool(admitted==0)])
-        if not np.any(emissions):return records
+        self.queue_emissions(t,emissions)
+        return records
+    def queue_emissions(self,t,emissions):
+        if not np.any(emissions):return
         arrival,escape=self.routes.transfer(emissions)
         for delay in sorted(set(arrival)|{self.routes.escape_delay}):
             a=arrival.get(delay,np.zeros_like(emissions));b=escape.copy() if delay==self.routes.escape_delay else np.zeros(2)
@@ -57,4 +60,3 @@ class DirectionalPhoto(PhotoReactive):
                 else:a[dst,k]+=e
             self.queue[t+delay]=[[-2,int(v),int(k),float(a[v,k])] for v,k in zip(*np.nonzero(a))]+[[-2,-1,k,float(e)] for k,e in enumerate(b) if e!=0]
         self.max_pending=max(self.max_pending,sum(map(len,self.queue.values())))
-        return records
