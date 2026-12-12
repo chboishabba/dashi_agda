@@ -301,3 +301,23 @@ theorem forwardShellPopulation (s L : ℝ) (hs : s ≠ 0) (hL : L ≠ 0) :
     (s/L)^4*(L/s)^4 = 1 := by field_simp [hs,hL] <;> ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Scalar instance of the same-saddle Schur determinant multiplication;
+the actual matrix/coarea identity is in WholeCut §67. -/
+theorem adjacentSchurScalar (a h e : ℝ) (ha : a ≠ 0) :
+    a*(h-e^2/a) = a*h-e^2 := by
+  field_simp [ha] <;> ring
+
+/-- The common fine Haar factor cancels in the logarithmic subtraction. -/
+theorem adjacentCommonDensity (d1 d2 jf jy jq : ℝ) :
+    (d2-jf+jq)-(d1-jf+jy) = d2-d1-jy+jq := by ring
+
+/-- The sign of the topology difference, not the separate signs, determines
+the conditional log-weight contribution. -/
+theorem adjacentWindingLogSign (s l : ℝ) (h : 2*s < l) :
+    0 < -(2*s-l) := by linarith
+
+end DASHI.YM.ScalarScoreTime
