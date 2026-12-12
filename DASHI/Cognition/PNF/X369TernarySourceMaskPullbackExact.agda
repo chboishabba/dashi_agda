@@ -1,0 +1,283 @@
+module DASHI.Cognition.PNF.X369TernarySourceMaskPullbackExact where
+
+-- Original Leech-LILA Anatolii Kornienko; DASHI source attachment.
+-- Actual coherent c2_c3_residual router in LeechTransformer #5,
+-- history_orbit_moe.py and trialectic_wave_prior.py, source commit
+-- de585cc19167b26da206658d9ae947d23896b867.
+-- Reuse the ORIGINAL phaseTraceSquare and support/sign fibre, not a
+-- new ternary type. Only the integer source pullback is introduced.
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; true; false)
+open import Data.Integer using (ℤ; _+_; _-_; _*_; +_)
+open import Data.Integer.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:-_; _:*_; con; _:=_)
+import Base369 as Base
+import DASHI.Foundations.Base369TriTruthField as F3
+open import Relation.Binary.PropositionalEquality using (cong; trans)
+import DASHI.Foundations.SSPTritCarrier as S
+import DASHI.Codec.BalancedTritBitFibre as B
+import DASHI.Cognition.PNF.X369TernarySupportOrientationConsumerExact as O
+
+bit : Bool → ℤ
+bit false = + 0
+bit true = + 1
+
+value : S.SSPTrit → ℤ
+value S.sspNegOne = (+ 0) - (+ 1)
+value S.sspZero = + 0
+value S.sspPosOne = + 1
+
+support : S.SSPTrit → ℤ
+support t = bit (O.support t)
+
+positive : S.SSPTrit → ℤ
+positive t with B.signBit (O.encode t)
+... | B.noSignBit = + 0
+... | B.someSignBit false = + 1
+... | B.someSignBit true = + 0
+
+signedFromMasks : ∀ t → (+ 2) * positive t - support t ≡ value t
+signedFromMasks S.sspNegOne = refl
+signedFromMasks S.sspZero = refl
+signedFromMasks S.sspPosOne = refl
+
+supportFromSquare : ∀ t → support t ≡ value t * value t
+supportFromSquare S.sspNegOne = refl
+supportFromSquare S.sspZero = refl
+supportFromSquare S.sspPosOne = refl
+
+-- Per-lane form of the native popcount identities. XOR on bits p,q
+-- is p+q-2pq. The sign on an inactive lane is never consulted.
+signedLane : S.SSPTrit → S.SSPTrit → ℤ
+signedLane x y =
+  support x * support y -
+  (+ 2) * ((positive x + positive y - (+ 2) * positive x * positive y)
+           * (support x * support y))
+
+signedLaneCorrect : ∀ x y → signedLane x y ≡ value x * value y
+signedLaneCorrect S.sspNegOne S.sspNegOne = refl
+signedLaneCorrect S.sspNegOne S.sspZero = refl
+signedLaneCorrect S.sspNegOne S.sspPosOne = refl
+signedLaneCorrect S.sspZero S.sspNegOne = refl
+signedLaneCorrect S.sspZero S.sspZero = refl
+signedLaneCorrect S.sspZero S.sspPosOne = refl
+signedLaneCorrect S.sspPosOne S.sspNegOne = refl
+signedLaneCorrect S.sspPosOne S.sspZero = refl
+signedLaneCorrect S.sspPosOne S.sspPosOne = refl
+
+evenLane : S.SSPTrit → S.SSPTrit → ℤ
+evenLane x y = (+ 2) * (support x * positive y) - support x * support y
+
+evenLaneCorrect : ∀ x y → evenLane x y ≡ support x * value y
+evenLaneCorrect S.sspNegOne S.sspNegOne = refl
+evenLaneCorrect S.sspNegOne S.sspZero = refl
+evenLaneCorrect S.sspNegOne S.sspPosOne = refl
+evenLaneCorrect S.sspZero S.sspNegOne = refl
+evenLaneCorrect S.sspZero S.sspZero = refl
+evenLaneCorrect S.sspZero S.sspPosOne = refl
+evenLaneCorrect S.sspPosOne S.sspNegOne = refl
+evenLaneCorrect S.sspPosOne S.sspZero = refl
+evenLaneCorrect S.sspPosOne S.sspPosOne = refl
+
+-- The exact original ordered channels on rotate3(a,b,c)=(b,c,a).
+-- All nine variables are arbitrary integers (including a common
+-- dyadic numerator bank), not merely finite fixture coefficients.
+sourcePullback : ∀ (a b c A C₁ C₂ u v w : ℤ) →
+  u * (b * A + c * C₁ + a * C₂) +
+  v * (b * C₁ + c * C₂ + a * A) +
+  w * (b * C₂ + c * A + a * C₁)
+  ≡ (u * b + v * a + w * c) * A +
+    (u * c + v * b + w * a) * C₁ +
+    (u * a + v * c + w * b) * C₂
+sourcePullback a b c A C₁ C₂ u v w =
+  solve 9 (λ a b c A B C u v w →
+    ((u :* ((b :* A) :+ (c :* B) :+ (a :* C))) :+
+     (v :* ((b :* B) :+ (c :* C) :+ (a :* A))) :+
+     (w :* ((b :* C) :+ (c :* A) :+ (a :* B))))
+    :=
+    (((u :* b :+ v :* a :+ w :* c) :* A) :+
+     ((u :* c :+ v :* b :+ w :* a) :* B) :+
+     ((u :* a :+ v :* c :+ w :* b) :* C))) refl a b c A C₁ C₂ u v w
+
+commonScoreCancels : ∀ g x y → (g + x) - (g + y) ≡ x - y
+commonScoreCancels g x y =
+  solve 3 (λ g x y → ((g :+ x) :- (g :+ y)) := (x :- y)) refl g x y
+
+-- Actual source FFT unary score is common; this does not establish
+-- FP32 equality, learned FFN descent, mixture or arbitrary recurrence.
+
+-- Arithmetic residue chart, distinct from semantic TriTruth encoding.
+residue : S.SSPTrit → Base.TriTruth
+residue S.sspNegOne = Base.tri-high
+residue S.sspZero = Base.tri-low
+residue S.sspPosOne = Base.tri-mid
+
+unresidue : Base.TriTruth → S.SSPTrit
+unresidue Base.tri-low = S.sspZero
+unresidue Base.tri-mid = S.sspPosOne
+unresidue Base.tri-high = S.sspNegOne
+
+negative : S.SSPTrit → ℤ
+negative x = support x - positive x
+
+vacancy : S.SSPTrit → ℤ
+vacancy x = (+ 1) - support x
+
+addMaskValue : S.SSPTrit → S.SSPTrit → ℤ
+addMaskValue x y =
+  (positive x * vacancy y + vacancy x * positive y + negative x * negative y) -
+  (negative x * vacancy y + vacancy x * negative y + positive x * positive y)
+
+addMaskCorrect : ∀ x y → addMaskValue x y ≡ value (unresidue (F3.triAdd (residue x) (residue y)))
+addMaskCorrect S.sspNegOne S.sspNegOne = refl
+addMaskCorrect S.sspNegOne S.sspZero = refl
+addMaskCorrect S.sspNegOne S.sspPosOne = refl
+addMaskCorrect S.sspZero S.sspNegOne = refl
+addMaskCorrect S.sspZero S.sspZero = refl
+addMaskCorrect S.sspZero S.sspPosOne = refl
+addMaskCorrect S.sspPosOne S.sspNegOne = refl
+addMaskCorrect S.sspPosOne S.sspZero = refl
+addMaskCorrect S.sspPosOne S.sspPosOne = refl
+
+mulMaskCorrect : ∀ x y → signedLane x y ≡ value (unresidue (F3.triMul (residue x) (residue y)))
+mulMaskCorrect S.sspNegOne S.sspNegOne = refl
+mulMaskCorrect S.sspNegOne S.sspZero = refl
+mulMaskCorrect S.sspNegOne S.sspPosOne = refl
+mulMaskCorrect S.sspZero S.sspNegOne = refl
+mulMaskCorrect S.sspZero S.sspZero = refl
+mulMaskCorrect S.sspZero S.sspPosOne = refl
+mulMaskCorrect S.sspPosOne S.sspNegOne = refl
+mulMaskCorrect S.sspPosOne S.sspZero = refl
+mulMaskCorrect S.sspPosOne S.sspPosOne = refl
+
+-- One actual carry step. Euclidean division supplies c+t=r+2q.
+-- Lean mirror supplies the scan and remainder bounds.
+carryReassociate : ∀ (R P c t : ℤ) → (R + P * c) + P * t ≡ R + P * (c + t)
+carryReassociate R P c t =
+  solve 4 (λ R P c t → ((R :+ P :* c) :+ P :* t) := (R :+ P :* (c :+ t))) refl R P c t
+
+carrySplit : ∀ (R P r q : ℤ) → R + P * (r + (+ 2) * q) ≡ (R + P * r) + ((+ 2) * P) * q
+carrySplit R P r q =
+  solve 4 (λ R P r q → (R :+ P :* (r :+ con (+ 2) :* q)) := ((R :+ P :* r) :+ (con (+ 2) :* P) :* q)) refl R P r q
+
+carryStepInvariant : ∀ (R P c t r q : ℤ) → c + t ≡ r + (+ 2) * q →
+  (R + P * c) + P * t ≡ (R + P * r) + ((+ 2) * P) * q
+carryStepInvariant R P c t r q eq =
+  trans (carryReassociate R P c t)
+    (trans (cong (λ n → R + P * n) eq) (carrySplit R P r q))
+
+
+-- Path extension of the same source bank: all ordered cross-depth
+-- terms are retained. This is integer arithmetic, not carryless F3.
+radixCross : ∀ (a b c d p q : ℤ) →
+  (a + p * b) * (c + q * d)
+  ≡ a * c + q * (a * d) + p * (b * c) + (p * q) * (b * d)
+radixCross a b c d p q =
+  solve 6 (λ a b c d p q →
+    ((a :+ p :* b) :* (c :+ q :* d)) :=
+    (a :* c :+ q :* (a :* d) :+ p :* (b :* c) :+ (p :* q) :* (b :* d)))
+    refl a b c d p q
+
+radixSquare : ∀ (a b p : ℤ) →
+  (a + p * b) * (a + p * b)
+  ≡ a * a + (+ 2) * p * (a * b) + p * p * (b * b)
+radixSquare a b p =
+  solve 3 (λ a b p →
+    ((a :+ p :* b) :* (a :+ p :* b)) :=
+    (a :* a :+ con (+ 2) :* p :* (a :* b) :+ p :* p :* (b :* b)))
+    refl a b p
+
+-- The third finite difference of any quadratic vanishes.
+quadratic : ℤ → ℤ → ℤ → ℤ → ℤ
+quadratic c a b t = c + a * t + b * (t * t)
+
+quadraticThirdDifference : ∀ c a b →
+  quadratic c a b (+ 3) - (+ 3) * quadratic c a b (+ 2)
+  + (+ 3) * quadratic c a b (+ 1) - quadratic c a b (+ 0) ≡ (+ 0)
+quadraticThirdDifference c a b =
+  solve 3 (λ c a b →
+    ((c :+ a :* con (+ 3) :+ b :* (con (+ 3) :* con (+ 3)))
+     :- con (+ 3) :* (c :+ a :* con (+ 2) :+ b :* (con (+ 2) :* con (+ 2)))
+     :+ con (+ 3) :* (c :+ a :* con (+ 1) :+ b :* (con (+ 1) :* con (+ 1)))
+     :- (c :+ a :* con (+ 0) :+ b :* (con (+ 0) :* con (+ 0)))) := con (+ 0))
+    refl c a b
+
+import DASHI.Cognition.PNF.X369R4TopKSourceKinkWitnessExact as KinkSource
+import DASHI.Cognition.ResponseKink as Kink
+import Data.Nat.Base as N
+open import Data.Empty using (⊥)
+
+-- Literal original bucket sequence, not a fitted quadratic.
+fixtureThirdDifference :
+  (+ (KinkSource.r4FixtureNatResponse Kink.overloaded))
+  - (+ 3) * (+ (KinkSource.r4FixtureNatResponse Kink.selected))
+  + (+ 3) * (+ (KinkSource.r4FixtureNatResponse Kink.recruited))
+  - (+ (KinkSource.r4FixtureNatResponse Kink.insufficient))
+  ≡ (+ 0) - (+ 21)
+fixtureThirdDifference = refl
+
+fixtureNotQuadratic : ∀ c a b →
+  quadratic c a b (+ 0) ≡ (+ 0) →
+  quadratic c a b (+ 1) ≡ (+ 2) →
+  quadratic c a b (+ 2) ≡ (+ 9) →
+  quadratic c a b (+ 3) ≡ (+ 0) → ⊥
+fixtureNotQuadratic c a b h0 h1 h2 h3 with quadraticThirdDifference c a b
+... | eq rewrite h0 | h1 | h2 | h3 = impossible eq
+  where
+  impossible : (+ 0) - (+ 3) * (+ 9) + (+ 3) * (+ 2) - (+ 0) ≡ (+ 0) → ⊥
+  impossible ()
+
+-- A shape-only rational candidate, cleared of denominators.
+-- This instantiates the original owner; it is not an R4 fit.
+stageLoad : Kink.DriveStage → N.ℕ
+stageLoad Kink.insufficient = 0
+stageLoad Kink.recruited = 1
+stageLoad Kink.selected = 2
+stageLoad Kink.overloaded = 3
+
+pathShapeResponse : Kink.DriveStage → N.ℕ
+pathShapeResponse t = N._*_ (stageLoad t) (N._∸_ 4 (stageLoad t))
+
+pathShapeProfile : Kink.RecruitmentSuppressionProfile Kink.DriveStage
+pathShapeProfile = record
+  { lowInput = Kink.insufficient
+  ; prePeakInput = Kink.recruited
+  ; peakInput = Kink.selected
+  ; overloadInput = Kink.overloaded
+  ; response = pathShapeResponse
+  ; low-to-prePeak-rise = N.s≤s N.z≤n
+  ; prePeak-to-peak-rise = N.s≤s (N.s≤s (N.s≤s (N.s≤s N.z≤n)))
+  ; overload-below-peak = N.s≤s (N.s≤s (N.s≤s (N.s≤s N.z≤n)))
+  }
+
+
+-- Exact selected four-load bucket readout on the original two digit
+-- paths. The pair is (low, high); two is -1 + 3. Off-domain refuses.
+open import Data.Maybe.Base using (Maybe; just; nothing)
+
+fixtureBucket : S.SSPTrit → S.SSPTrit → Maybe N.ℕ
+fixtureBucket S.sspZero S.sspZero = just 0
+fixtureBucket S.sspPosOne S.sspZero = just 2
+fixtureBucket S.sspNegOne S.sspPosOne = just 9
+fixtureBucket S.sspZero S.sspPosOne = just 0
+fixtureBucket _ _ = nothing
+
+fixtureLow : Kink.DriveStage → S.SSPTrit
+fixtureLow Kink.insufficient = S.sspZero
+fixtureLow Kink.recruited = S.sspPosOne
+fixtureLow Kink.selected = S.sspNegOne
+fixtureLow Kink.overloaded = S.sspZero
+
+fixtureHigh : Kink.DriveStage → S.SSPTrit
+fixtureHigh Kink.insufficient = S.sspZero
+fixtureHigh Kink.recruited = S.sspZero
+fixtureHigh Kink.selected = S.sspPosOne
+fixtureHigh Kink.overloaded = S.sspPosOne
+
+fixturePathReopens : ∀ t →
+  fixtureBucket (fixtureLow t) (fixtureHigh t) ≡
+  just (KinkSource.r4FixtureNatResponse t)
+fixturePathReopens Kink.insufficient = refl
+fixturePathReopens Kink.recruited = refl
+fixturePathReopens Kink.selected = refl
+fixturePathReopens Kink.overloaded = refl
