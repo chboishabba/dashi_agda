@@ -98,3 +98,52 @@ fixedGuardNoGo : (next : Nat → Nat) →
 fixedGuardNoGo next first second =
   differentNextGuard
     (trans (sym first) (trans (cong next sameFixedGuard) second))
+
+
+-- Consumer-relative guard projection. Instantiate readL/readR with
+-- the actual valuation coordinates at the same repeat index k. Equal
+-- initial seed and equal drift on the clause support give SameSupport;
+-- equality of full valuation vectors or complete histories is unnecessary.
+data Thresholds (read : Nat → Nat) : List (Nat × Nat) → Set where
+  emptyThresholds : Thresholds read []
+  nextThreshold : ∀ {lane h rest} → h ≤ read lane →
+    Thresholds read rest → Thresholds read ((lane , h) ∷ rest)
+
+data SameSupport (readL readR : Nat → Nat) :
+  List (Nat × Nat) → Set where
+  emptySupport : SameSupport readL readR []
+  nextSupport : ∀ {lane h rest} → readL lane ≡ readR lane →
+    SameSupport readL readR rest →
+    SameSupport readL readR ((lane , h) ∷ rest)
+
+supportForward : ∀ {l r c} → SameSupport l r c →
+  Thresholds l c → Thresholds r c
+supportForward emptySupport emptyThresholds = emptyThresholds
+supportForward (nextSupport {h = h} eq es) (nextThreshold p ps) =
+  nextThreshold (subst (h ≤_) eq p) (supportForward es ps)
+
+supportBackward : ∀ {l r c} → SameSupport l r c →
+  Thresholds r c → Thresholds l c
+supportBackward emptySupport emptyThresholds = emptyThresholds
+supportBackward (nextSupport {h = h} eq es) (nextThreshold p ps) =
+  nextThreshold (subst (h ≤_) (sym eq) p) (supportBackward es ps)
+
+-- Preserve the entire negative conjunction, never freeze one
+-- currently unsatisfied lane as the blocking witness.
+blockedForward : ∀ {l r c} → SameSupport l r c →
+  (Thresholds l c → ⊥) → Thresholds r c → ⊥
+blockedForward support notL right = notL (supportBackward support right)
+
+blockedBackward : ∀ {l r c} → SameSupport l r c →
+  (Thresholds r c → ⊥) → Thresholds l c → ⊥
+blockedBackward support notR left = notR (supportForward support left)
+
+-- Exact sharing for two consumer predicates with a common obligation:
+-- not a quotient of output, path identities, or original clock.
+shareConsumers : ∀ {C L R : Set} →
+  (C × L) × (C × R) → C × (L × R)
+shareConsumers ((c , l) , (_ , r)) = c , (l , r)
+
+reopenConsumers : ∀ {C L R : Set} →
+  C × (L × R) → (C × L) × (C × R)
+reopenConsumers (c , (l , r)) = (c , l) , (c , r)
