@@ -59,6 +59,12 @@ class ReactiveColumn:
     def transport_edges(self): return iter(self.active)
     def reaction_nodes(self): return iter(self.nodes)
     def after_drift(self): pass
+    def transport_energy(self,sp,donor,recv,amount,old_donor,work,stage): pass
+    def reaction_rates(self,v,field):
+        n,p,e,a=self.pop[v]
+        return [.03*n*e*field**2/(1+field**2),.08*n*e,.12*p*e,.06*p*a]
+    def reaction_budget(self,v,k): return self.heat[v]
+    def reaction_energy(self,v,k,extent,oldpop,cost): self.heat[v]-=cost
     def step(self,I,t,react=True,drift=True):
         old=self.total(); self.solver.mass=self.m.copy(); E=self.D/self.m
         en,bn,r=self.solver.midpoint(E,self.B,I,np.zeros(self.ne)); Dn=self.m*en
@@ -83,6 +89,7 @@ class ReactiveColumn:
                     return impulse,heat,newm,rev
                 amount=affordable_extent(amount,self.heat[donor],lambda x: (lambda r:r[3]-r[1])(trial(x)));impulse,heat,newm,rev=trial(amount)
                 self.m[edges]=newm;self.heat[donor]+=heat-rev;drift_heat+=heat;revision+=rev
+                self.transport_energy(sp,donor,recv,amount,old_donor,heat-rev,"drift")
                 transfers.append([int(i),int(sp),int(donor),int(recv),float(proposal),float(amount),float(proposal-amount),float(impulse),int(np.sign(impulse)),bool(impulse==0),float(heat),float(rev)])
         self.after_drift()
         # Local conservative reactions: ionization, attachment, electron recombination,
@@ -91,7 +98,7 @@ class ReactiveColumn:
         for v in self.reaction_nodes():
             edges=self.incident[v]; field=float(np.mean(abs(self.D[edges]/self.m[edges])))
             for k,delta in enumerate(stoich):
-                n,p,e,a=self.pop[v]; rates=[.03*n*e*field**2/(1+field**2),.08*n*e,.12*p*e,.06*p*a]
+                rates=self.reaction_rates(v,field)
                 proposed=self.dt*rates[k] if react else 0.; neg=delta<0; limited=min(proposed,float(np.min(self.pop[v,neg]/(-delta[neg])))); extent=limited
                 oldpop=self.pop[v].copy(); oldchem=self.chem()[v]; oldm=self.m[edges].copy()
                 # At fixed D the only changed field energy is on incident edges.
@@ -99,8 +106,8 @@ class ReactiveColumn:
                     self.pop[v]=oldpop+x*delta;newm=self.local_mass(edges)
                     rev=float(np.sum(self.D[edges]**2*(oldm-newm)/(newm*oldm))/2);ch=float(x*(.8*delta[1]-.15*delta[3]))
                     return newm,rev,ch
-                extent=affordable_extent(extent,self.heat[v],lambda x:sum(trial(x)[1:]));newm,rev,ch=trial(extent)
-                self.m[edges]=newm;self.heat[v]-=rev+ch;revision+=rev;chemical+=ch
+                extent=affordable_extent(extent,self.reaction_budget(v,k),lambda x:sum(trial(x)[1:]));newm,rev,ch=trial(extent)
+                self.m[edges]=newm;self.reaction_energy(v,k,extent,oldpop,rev+ch);revision+=rev;chemical+=ch
                 reactions.append([int(v),k,float(proposed),float(extent),float(proposed-extent),bool(extent==0),float(rev),float(ch)])
         gauss=float(np.max(abs(-self.G.T@self.D-self.external-self.charge())))
         work=float(self.total()-old-source_work)
