@@ -150,16 +150,17 @@ function makeDual(sup,R,V,pay,options,weighted){
  }
  return {scopes,stats,inspect,allows,apply,undo,root}
 }
-function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null){
- let dual=null,globalWitness=null;
+function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
- const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...x});
+ const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
   const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
   for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
   const W=1+Math.ceil((R+V)/32);
   if(dualOptions){ck(mode===10,'dual requires mode10');dual=makeDual(sup,R,V,pay,dualOptions,require('./check_pnp_joint_matching_dual_20261212.js').weighted)}
   for(let v=0;v<V;v++){pay(W*(1+sup[v].length));ck(sup[v].reduce((a,r)=>a|(1n<<BigInt(r)),0n)===P.cols[v],"original mask")}
+  if(chartOptions)ck(mode===10,'chart requires mode10');
   const active=new Uint8Array(V).fill(1),live=new Uint8Array(R).fill(1),deg=Int32Array.from(post,a=>a.length),chosen=[];
   const rand=()=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>8};
   const order=Array.from({length:V},rand),rowOrder=Array.from({length:R},rand);
@@ -228,7 +229,26 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
    // rebuild. Retire original postings once and visit only newly-unit
    // rows. Degree-two bundles use the existing signed parity law.
    if(mode===7||mode>=8){
+    function cancel(v,add,forbid){
+     // Compare two actual live rows after cancelling their common
+     // original active alternatives. All discoveries are scoped to
+     // this visit; no label arithmetic or guessed source partition.
+     const spend=(n=1)=>{pay(n);chart.cancelWork+=n;chart.cancelReads+=n};
+     for(const a of sup[v]){spend();if(!live[a]||deg[a]<2||deg[a]>chartOptions.width)continue;
+      const A=new Set();for(const t of post[a]){spend();if(active[t]&&t!==v)A.add(t)}
+      ck(A.size===deg[a]-1,'cancellation degree');
+      // The rarest shared posting is an exact complete candidate list.
+      let anchor=-1;for(const t of A){spend();if(anchor<0||sup[t].length<sup[anchor].length)anchor=t}
+      for(const b of sup[anchor]){spend();if(b===a||!live[b]||deg[b]<A.size||deg[b]>A.size+1)continue;chart.cancelQueries++;
+       let common=0,extra=-1,bad=false;
+       for(const t of post[b]){spend();if(!active[t])continue;if(A.has(t))common++;else if(extra<0)extra=t;else{bad=true;break}}
+       if(bad||common!==A.size||extra===v)continue;
+       if(extra<0){chart.cancelZero++;forbid();}else{chart.cancelEqual++;add(extra);}
+      }
+     }
+    }
     function phase(start){
+     const forbidden=[false,false];let inconsistent=false;
      const colour=new Map([[start,0]]),queue=[start],parts=[[],[]];phaseCalls++;
      for(let i=0;i<queue.length;i++){let v=queue[i],c=colour.get(v);parts[c].push(v);pay();
       if(mode>=8){
@@ -242,11 +262,13 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
         else{colour.set(u,1-c);queue.push(u)}
        }
       }
+      if(chartOptions&&remain<=chartOptions.maxRows)cancel(v,u=>{if(colour.has(u)){if(colour.get(u)!==c)inconsistent=true}else{colour.set(u,c);queue.push(u)}},()=>{forbidden[c]=true});
+      if(inconsistent){chart.cancelConflict++;return []}
      }
      phaseCols+=queue.length;phaseMax=Math.max(phaseMax,queue.length);
-     if(queue.length===2)return choices.map(v=>[v]);
+     if(queue.length===2&&!forbidden.some(Boolean))return choices.map(v=>[v]);
      const good=[];
-     for(const part of parts){let seen=0n,ok=true;for(const v of part){pay(W);if(seen&P.cols[v]){ok=false;break}seen|=P.cols[v]}if(ok)good.push(part);else phaseOverlap++}
+     for(const [p,part] of parts.entries()){if(forbidden[p]){chart.cancelForced++;continue}let seen=0n,ok=true;for(const v of part){pay(W);if(seen&P.cols[v]){ok=false;break}seen|=P.cols[v]}if(ok)good.push(part);else phaseOverlap++}
      if(good.length===1)phaseForced++;return good;
     }
     const alternatives=d===2?phase(choices[0]):choices.map(v=>[v]);
