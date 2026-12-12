@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Actual G and G^T are cubic norm infinitesimals (literal sparse polynomial zero). S=G-G^T and T=i(G+G^T) skew Hermitian and norm-preserving flows; together with SU3³ compact closure gives irreducible 27 and scalar commutant. All 729 matrix units explicitly generated. This is finite compact model, not global compact E6 identification or physical localized DHR.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 The actual first-Tits invariant cubic line is selected from the four full trinification invariants by a constructed explicit non-diagonal G, G²=0, with D_G det X matching GY trace contribution and cyclic permutations. Three distinct nonzero multidegrees force a+d=b+d=c+d=0; I+tG preserves actual N. This is split algebraic norm group, not global compact E6/DHR locality.

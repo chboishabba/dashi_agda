@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Actual NS weighted critical defect obeys sharp harmonic common-helicity bound mu<=16K h p(1-p) xi, p=d xi_+/d xi, h instantaneous left energy gap. This refines the total dissipation envelope; no general physical strict margin.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Actual NS finite monotone energy and uniform fixed-mode convergence imply mu<=4K h xi, h=e_-(t)-||u(t)||², xi dissipation excess. The critical weighted defect is carried by instantaneous energy-gap times, singular w.r.t. Lebesgue; no vanishing h or general strict physical absorber.

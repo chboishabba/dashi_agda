@@ -165,6 +165,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Specialist TG64 at 429c09e8 combines both JS3 E-A mismatch terms into one actual smooth link test with value/gradient zero on diagonal and Laplacian z|grad ell|²/4-grad ell·(g grad f-f grad g)/2. Signed first-moment correction and explicit fourth-derivative remainder; no integrated witness-relative derivative bound or favourable complete response. P.408 sole L5, both flags false.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Specialist #1589 bf1635db TG59–62 now executes actual joint magnetic/electric cancellation on original periodic marked arcs: JS3 removes linear common-generator current and quadratic asymmetry, JS5 volume/stage-free loss, JS6–7 actual moment mismatch. Residual geometric-mean potential, true mismatch, higher asymmetry and endpoint/contact witness-relative sign remain. P.408 sole L5, no new terminal or flag.

@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Original F8 compact radial source has explicit Gevrey-2 bound |F^(p)|<=e(64/3)^p(p!)² by Cauchy disks of radius (1-u²)/8. Optimized original odd Fourier integration yields |c(k)|<=32pi e epsilon^6 |k|³ exp[-b sqrt(|k|)], b=(log4)sqrt(epsilon/(4*(64/3))). Conditional scalar short-slab only.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Actual radial coefficient c(k)=4pi epsilon^6 k³ int uF(u)sin(k epsilon u)du has explicit p-fold integration-by-parts bound 4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Original scalar F8 tail conditional, not continuum GR equivalence.

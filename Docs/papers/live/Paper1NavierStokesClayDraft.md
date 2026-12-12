@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Original high/high min(e_+D_-,e_-D_+)<=E_high D_+D_-/(D_++D_-), exact optimal given total high energy. Harmonic term equals inf_theta theta²D_+ +(1-theta)²D_-. Continuous theta test, pass58 upper envelope, and density approximation give mu<=16K h p(1-p) xi with p=d xi_+/d xi, xi=xi_++xi_-. Thus both helicity excess densities and positive instantaneous energy gap are necessary for this weighted defect. No proof of their exclusion, unweighted XD or Clay continuation.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 The actual finite Galerkin energy is nonincreasing; fixed modes are uniformly Lipschitz by the divergence convolution and energy cap. On same subsequence, moving-time limsup E_NR(t_N)<=e_-(t)-||P_R u(t)||². Using the bounded upper-semicontinuous envelope against weak D_N dt and sending R to infinity gives mu<=4K h xi, h=e_-(t)-||u(t)||²>=0. Since h=0 a.e., critical weighted defect is singular in time and carried by h>0. This uses actual energy monotonicity, not generic concentration. Does not prove h vanishes, unweighted XD or continuation.

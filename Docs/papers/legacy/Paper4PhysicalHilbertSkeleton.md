@@ -12,6 +12,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+The actual first-Tits finite compact actor algebra from SU3³ and S=G-G^T (G of pass58) contains every matrix unit by block/clock projectors, shifts and cross-block transport. This supplies a literal full M27 finite operator source and trace ensemble readout on that model, not physical vacuum, local algebra or OS/Stone.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 On actual M2(C), two complementary cyclic states psi± give joint exact trace GNS J[A]_tau=(A psi+,A psi-)/sqrt2, onto and intertwining, even though neither alone reconstructs source labels. Finite density rho yields exact lambda_min/max frame constants. No physical OS/Stone or actual local net inferred.

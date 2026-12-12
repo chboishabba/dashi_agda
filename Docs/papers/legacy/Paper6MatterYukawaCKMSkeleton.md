@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+On the constructed compact first-Tits actor group (SU3³ plus S,T), scalar 27 commutant implies F copies have common invariant positive family metric K⊗I27 rather than three independent block metrics. Nontrivial split unipotent cannot be unitary in any positive metric. Actual broken physical kinetic, family operator calibration and weak basis remain.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Actual first-Tits relative determinant/trace coefficients rigid under explicit unipotent norm action plus trinification; overall normalization and family tensors remain. Original triangular down/diagonal up CP-odd invariant remains nonzero under all positive diagonal left/right kinetic rescalings provided up squared eigenvalues distinct. General non-diagonal metric and physical calibrated mass/weak action remain.

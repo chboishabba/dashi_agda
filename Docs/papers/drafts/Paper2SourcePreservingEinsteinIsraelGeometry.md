@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Actual original radial source tail improves to stretched exponential using explicit Cauchy complex disk Gevrey-2 bound and p=floor sqrt(epsilon |k|/(4*(64/3))). Existing scalar H7 polynomial modal envelope then integrates to explicit incomplete-gamma polynomial times exp(-2b sqrt K). Actual hierarchy constant, smooth original IBVP and full coupled receiver still unpaid.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Actual original radial source admits explicit Fourier tail from odd smooth compact extension uF(u), with source_shape_bounds B_p: |c(k)|<=4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Pass57 scalar H7 wall L² modal bound gives 3D weighted tail O(K^(24+2s-2p)) for p>12+s, retaining explicit source constants and unknown hierarchy C. No coupled long-clock or pointwise H7 numerical acceptance.
