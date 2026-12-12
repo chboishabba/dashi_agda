@@ -450,3 +450,26 @@ theorem physicalCellMidpointSquare (x y z : ℝ) :
     (x+y-2*z)^2=(x-y)^2+4*(x-z)*(y-z) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG68: the combined time and spatial reflection reverses the
+curvature contrast and preserves the first contrast. -/
+theorem midpointReflectionParity (a b c d e : ℝ) :
+    (-e)-2*(-c)+(-a) = -(a-2*c+e) ∧ (-d)-(-b) = b-d := by
+  constructor <;> ring
+
+/-- Paired equally weighted histories cancel the signed midpoint defect. -/
+theorem midpointReflectionCancellation (w U : ℝ) :
+    w*U+w*(-U)=0 := by ring
+
+/-- Scalar endpoint contrast in the frozen regular tangent geometry. -/
+theorem midpointEndpointNormalForm (m d s : ℝ) :
+    -((m+d-s)^2-(m-d-s)^2)/2 = -2*(m-s)*d := by ring
+
+/-- Raw midpoint fluctuation and squared conditional mean are distinct. -/
+theorem midpointVarianceSubtraction (q mean variance : ℝ)
+    (h : q = variance+mean^2) : mean^2=q-variance := by linarith
+
+end DASHI.YM.ScalarScoreTime

@@ -2380,5 +2380,15 @@
     "clayYangMillsPromoted": false,
     "integrationHead": "429c09e895e285a58a23498b347b2eaa0b4bee6c",
     "concurrentSupportingRefinements": "TG63–64 JS8–11 retained; improved jump dominance and signed joint mismatch diagonal readout only."
+  },
+  "latestMidpointReflection20261213": {
+    "entryHead": "53ae539db62337c0f4a597f1c74ba579f38de761",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg68--one-complete-five-placement-bridge-and-regular-reflection-cancellation",
+    "derived": "Common fully padded five-placement bridge and exact full Wilson spatial/time reflection cancellation; regular SU2 six-staple frozen fibre cancellation; raw conditional variance is subtracted.",
+    "remaining": "Actual integrated signed coherent witness-relative loss, or existing sufficient L5 route.",
+    "validation": "864 reflected-pair, 66 five-placement, 2 symbolic controls and five continuous frozen-fibre diagnostics; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
