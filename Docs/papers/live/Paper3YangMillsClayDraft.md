@@ -4386,3 +4386,8 @@ Entry #1589 c8d7a43d. [Analytical owner](../../physics/YMClayP408RetainedBridgeA
 ### TG74 — conjugate C3 cut transport of the full retained score
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg74--conjugate-c3-phase-and-antipodal-action-square-collective-cubic-score-across-disjoint-retained-cuts). Distinguish spatial C3/antipodal source equivariance from replica cycle and amplitude zero from neutral phase. Original P.98 cubic score on three full copies, P.93–94 disjoint-factor cut lists: each local original score can straddle only one cut, every other cut has charge 1 or 2. Exact phases precede the sharp charged modulus bound and one-deletion product ZC1–3; conjugate quadratic offsets use same cuts at admitted support. Full-width coherent signed response and physical relative margin remain unpaid. 9411 exact controls PASS, Lean scalar source-written only; both flags false.
+
+
+### TG75 — physical cyclic endpoint phase and purity
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg75--cyclic-endpoint-phase-and-original-physical-thermal-purity-signed-response-comparison). On the original complete opposite-slice law, cyclic three-copy Hellinger affinity equals Tr A³, and the sharp probability-phase comparison EP1–2 is dimension-free equivalent to the existing two-copy purity defect. EP3–4 retain the neutral/charged score and quantify the difference of signed thermal flows. No raw cut or AP3 equivalence, uniform excited score, common physical attenuation or kernel acceptance. 11961 exact controls PASS, both Clay flags false.

@@ -670,3 +670,34 @@ theorem cyclicSharpCutNumerator (R t : ℝ)
   exact h3
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG75: sorted square-root orbit polynomial, before normalization. -/
+theorem cyclicEndpointLowerPolynomial (u v z : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hz : 0 ≤ z) :
+    0 ≤ u^4+5*u^3*v+6*u^3*z+5*u^2*v^2+14*u^2*v*z+
+      5*u^2*z^2+6*u*v^2*z+5*u*v*z^2+4*v^3*z+5*v^2*z^2 := by
+  positivity
+
+/-- Weighted Cauchy identity for the upper phase bound. -/
+theorem cyclicEndpointUpper (a c : ℝ) :
+    (2*a+c)^2 ≤ (9/2)*(a^2+2*c^2) := by
+  nlinarith [sq_nonneg (a-4*c)]
+
+/-- Convert the original two and three thermal moments into defects. -/
+theorem cyclicEndpointDefect (p q : ℝ)
+    (hlo : p^2 ≤ q) (hhi : q ≤ p) :
+    1-p ≤ 1-q ∧ 1-q ≤ 2*(1-p)-(1-p)^2 := by
+  constructor
+  · linarith
+  · nlinarith
+
+/-- Excited score coefficient bound in the exact signed comparison. -/
+theorem cyclicEndpointScoreCoefficient (e w c : ℝ)
+    (hw : 0 ≤ w) (hw' : w ≤ e) (hc : 0 ≤ c) (hc' : c ≤ e) :
+    |w-c| ≤ e := by
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+end DASHI.YM.ScalarScoreTime

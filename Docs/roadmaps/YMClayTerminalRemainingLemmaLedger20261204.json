@@ -2430,5 +2430,15 @@
     "validation": "9411 exact local controls, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestPhysicalCyclicEndpointTG75": {
+    "entryHead": "66127b23eaa4a85cd177d8c6741638feff4b0f22",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg75--cyclic-endpoint-phase-and-original-physical-thermal-purity-signed-response-comparison",
+    "derived": "Exact complete endpoint C3 affinity Tr A^3 and sharp square-root/probability phase comparison with two-copy purity; signed derivative and excited-score comparison EP1–4.",
+    "remaining": "Actual coherent neutral interaction and strict physical attenuation; neither endpoint purity nor marked midpoint margin paid.",
+    "validation": "11961 exact local checks; checker/SVG blob matches; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
