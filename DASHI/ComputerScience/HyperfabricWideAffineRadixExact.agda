@@ -1,0 +1,224 @@
+module DASHI.ComputerScience.HyperfabricWideAffineRadixExact where
+
+-- Local arithmetic and arbitrary-count original-step refinement.
+-- Conway ordered FRACTRAN, classical radix/affine loop laws; DASHI weld.
+-- The generic fire premise is paid by a concrete priority table proof,
+-- not inferred from the native first/last experiments.
+open import DASHI.Core.Prelude
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+import Data.Nat.DivMod as D
+open D using (_/_; _%_)
+
+module Radix (k : Nat) where
+  base : Nat
+  base = suc k
+
+  push : Nat → Nat → Nat
+  push s d = d + s * base
+
+  pop : Nat → Nat × Nat
+  pop x = x / base , x % base
+
+  remainderPush : (s d : Nat) → d < base → push s d % base ≡ d
+  remainderPush s d bound =
+    trans (D.[m+kn]%n≡m%n d s base) (D.m<n⇒m%n≡m bound)
+
+  quotientPush : (s d : Nat) → d < base → push s d / base ≡ s
+  quotientPush s d bound =
+    trans (D.+-distrib-/ d (s * base) {base} small)
+      (trans (cong₂ _+_ (D.m<n⇒m/n≡0 bound) (D.m*n/n≡m s base)) refl)
+    where
+    small : d % base + (s * base) % base < base
+    small = subst (λ x → x < base)
+      (sym (trans (cong₂ _+_ (D.m<n⇒m%n≡m bound)
+        (D.m*n%n≡0 s base)) (+-identityʳ d))) bound
+
+  popPush : (s d : Nat) → d < base → pop (push s d) ≡ (s , d)
+  popPush s d bound rewrite quotientPush s d bound | remainderPush s d bound = refl
+
+  pushPop : (x : Nat) → push (proj₁ (pop x)) (proj₂ (pop x)) ≡ x
+  pushPop x = sym (D.m≡m%n+[m/n]*n x base)
+
+  popDigitBound : (x : Nat) → proj₂ (pop x) < base
+  popDigitBound x = D.m%n<n x base
+
+-- A finite run of a partial original operation.
+run : ∀ {S : Set} → Nat → (S → Maybe S) → S → Maybe S
+run zero f s = just s
+run (suc n) f s with f s
+... | nothing = nothing
+... | just t = run n f t
+
+pair : ∀ {S : Set} → (S → Maybe S) → S → Maybe S
+pair f s with f s
+... | nothing = nothing
+... | just t = f t
+
+double : Nat → Nat
+double zero = zero
+double (suc n) = suc (suc (double n))
+
+pairRun : ∀ {S : Set} (n : Nat) (f : S → Maybe S) (s : S) →
+  run (double n) f s ≡ run n (pair f) s
+pairRun zero f s = refl
+pairRun (suc n) f s with f s
+... | nothing = refl
+... | just t with f t
+...   | nothing = refl
+...   | just u = pairRun n f u
+
+-- The embedding includes the actual control tag, unchanged lanes and
+-- the two varying valuations; intermediate microstates need not be pairs.
+module Transfer (S : Set) (embed : Nat → Nat → S)
+  (a b : Nat) (scanPair : S → Maybe S)
+  (fire : (s d : Nat) → scanPair (embed (a + s) d) ≡ just (embed s (b + d))) where
+
+  -- The whole repeated word is constructive; no machine-word bound.
+  transfer : (n r d : Nat) →
+    run n scanPair (embed (n * a + r) d) ≡ just (embed r (n * b + d))
+  transfer zero r d = refl
+  transfer (suc n) r d rewrite +-assoc a (n * a) r | fire (n * a + r) d
+    | transfer n r (b + d) | sym (+-assoc (n * b) b d)
+    | +-comm (n * b) b = refl
+
+  -- Exact reopening after any chosen prefix: the unexecuted repetition
+  -- count is retained rather than replaced by a rounded endpoint.
+  prefix : (n m r d : Nat) →
+    run n scanPair (embed ((n + m) * a + r) d) ≡
+    just (embed (m * a + r) (n * b + d))
+  prefix n m r d rewrite *-distribʳ-+ a n m
+    | +-assoc (n * a) (m * a) r = transfer n (m * a + r) d
+
+next : ∀ {S : Set} → (S → Maybe S) → Maybe S → Maybe S
+next f nothing = nothing
+next f (just s) = f s
+
+runNext : ∀ {S : Set} (n : Nat) (f : S → Maybe S) (s : S) →
+  run (suc n) f s ≡ next f (run n f s)
+runNext zero f s with f s
+... | nothing = refl
+... | just t = refl
+runNext (suc n) f s with f s
+... | nothing = refl
+... | just t = runNext n f t
+
+module OriginalPair (S : Set) (embed : Nat → Nat → S)
+  (a b : Nat) (scan : S → Maybe S)
+  (fire : (s d : Nat) → pair scan (embed (a + s) d) ≡ just (embed s (b + d))) where
+
+  module T = Transfer S embed a b (pair scan) fire
+
+  originalClock : (n r d : Nat) →
+    run (double n) scan (embed (n * a + r) d) ≡ just (embed r (n * b + d))
+  originalClock n r d = trans (pairRun n scan (embed (n * a + r) d))
+    (T.transfer n r d)
+
+  originalPrefix : (n m r d : Nat) →
+    run (double n) scan (embed ((n + m) * a + r) d) ≡
+    just (embed (m * a + r) (n * b + d))
+  originalPrefix n m r d =
+    trans (pairRun n scan (embed ((n + m) * a + r) d)) (T.prefix n m r d)
+
+  -- Odd original clocks reopen the actual intermediate control state,
+  -- not a fabricated pair-boundary interpolation.
+  originalOddPrefix : (n m r d : Nat) →
+    run (suc (double n)) scan (embed ((n + m) * a + r) d) ≡
+    scan (embed (m * a + r) (n * b + d))
+  originalOddPrefix n m r d =
+    trans (runNext (double n) scan (embed ((n + m) * a + r) d))
+      (cong (next scan) (originalPrefix n m r d))
+
+-- Shared binary multiplication macro: one iteration retains the product
+-- residual. The proof is natural arithmetic, so it also projects through
+-- any positive fixed-width residue chart. Classical shift/add identity.
+shiftAddResidual : (p a e q : Nat) →
+  p + a * (e + q * 2) ≡ (p + a * e) + (a * 2) * q
+shiftAddResidual p a e q =
+  trans (cong (p +_) (*-distribˡ-+ a e (q * 2)))
+    (trans (cong (λ x → p + (a * e + x))
+      (trans (cong (a *_) (*-comm q 2)) (sym (*-assoc a 2 q))))
+      (sym (+-assoc p (a * e) ((a * 2) * q))))
+
+-- Specialize the exact same equation to any positive-width radix.
+shiftAddResidue : (k p a e q : Nat) →
+  (p + a * (e + q * 2)) % suc k ≡ ((p + a * e) + (a * 2) * q) % suc k
+shiftAddResidue k p a e q = cong (λ x → x % suc k) (shiftAddResidual p a e q)
+
+
+-- Restoring division consumes one source digit at a time. The same
+-- quotient/remainder primitive already used by the ranked continuation
+-- gives the complete arithmetic residual, independently of word width.
+module QuotientResidual (k : Nat) where
+  module B = Radix k
+
+  trial : Nat → Nat → Nat
+  trial r e = 2 * r + e
+
+  nextQ : Nat → Nat → Nat → Nat
+  nextQ q r e = 2 * q + trial r e / suc k
+
+  nextR : Nat → Nat → Nat
+  nextR r e = trial r e % suc k
+
+  -- Append digit e to the already processed prefix q*b+r.
+  -- This equation is the restoring-division loop invariant.
+  appendExact : (q r e : Nat) →
+    2 * (q * suc k + r) + e ≡ nextQ q r e * suc k + nextR r e
+  appendExact q r e =
+    trans (cong (_+ e) (*-distribˡ-+ 2 (q * suc k) r))
+      (trans (+-assoc (2 * (q * suc k)) (2 * r) e)
+        (trans (cong₂ _+_ (sym (*-assoc 2 q (suc k)))
+          (D.m≡m%n+[m/n]*n (trial r e) (suc k)))
+          (trans (cong ((2 * q) * suc k +_)
+                    (+-comm (nextR r e) ((trial r e / suc k) * suc k)))
+            (trans (sym (+-assoc ((2 * q) * suc k)
+              ((trial r e / suc k) * suc k) (nextR r e)))
+              (cong (_+ nextR r e)
+                (sym (*-distribʳ-+ (suc k) (2 * q) (trial r e / suc k))))))))
+
+  nextBound : (r e : Nat) → nextR r e < suc k
+  nextBound r e = B.popDigitBound (trial r e)
+
+  -- Borrow arm: trial < b, so keep the residual and append zero.
+  keepExact : (t : Nat) → t < suc k → B.pop t ≡ (zero , t)
+  keepExact t small rewrite D.m<n⇒m/n≡0 small | D.m<n⇒m%n≡m small = refl
+
+  -- Successful subtraction arm: trial=b+u with u<b. The existing
+  -- radix inverse identifies its quotient digit as one and remainder u.
+  subtractExact : (u : Nat) → u < suc k →
+    B.pop (B.push 1 u) ≡ (1 , u)
+  subtractExact u small = B.popPush 1 u small
+
+
+-- Exact ancestor zipper: an arbitrary skipped suffix is one mixed-radix
+-- digit in the product of the skipped frame radices. Keep the extent,
+-- as in the PNP split-stack numeric transport; do not infer it from zero
+-- digits or the magnitude of the payload.
+module RankedAncestor (frameRadixMinusOne suffixRadixMinusOne : Nat) where
+  module F = Radix frameRadixMinusOne
+  module S = Radix suffixRadixMinusOne
+
+  close : Nat → Nat → Nat → Nat
+  close prefix frame suffix = S.push (F.push prefix frame) suffix
+
+  reopen : Nat → Nat × (Nat × Nat)
+  reopen rank with S.pop rank
+  ... | trunk , suffix with F.pop trunk
+  ...   | prefix , frame = prefix , (frame , suffix)
+
+  reopenClose : (prefix frame suffix : Nat) →
+    frame < F.base → suffix < S.base →
+    reopen (close prefix frame suffix) ≡ (prefix , (frame , suffix))
+  reopenClose prefix frame suffix frameBound suffixBound
+    rewrite S.popPush (F.push prefix frame) suffix suffixBound
+          | F.popPush prefix frame frameBound = refl
+
+  -- A replacement changes only the selected frame digit. Prefix and
+  -- skipped suffix are the exact original values, including zero padding.
+  replacementExact : (prefix old new suffix : Nat) →
+    old < F.base → new < F.base → suffix < S.base →
+    reopen (close prefix old suffix) ≡ (prefix , (old , suffix)) ×
+    reopen (close prefix new suffix) ≡ (prefix , (new , suffix))
+  replacementExact prefix old new suffix oldBound newBound suffixBound =
+    reopenClose prefix old suffix oldBound suffixBound ,
+    reopenClose prefix new suffix newBound suffixBound

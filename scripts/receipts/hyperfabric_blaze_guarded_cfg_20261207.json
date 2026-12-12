@@ -1,0 +1,174 @@
+{
+  "scope": "Native checked and indexed rule compiler, previously captured actual Blaze array lowered replay, synthetic checked scalar and dynamic index replay. Not a new upstream Blaze run.",
+  "native": {
+    "compiler": "g++ C++20 -O2 -Wall -Wextra -Werror",
+    "headers": {
+      "typed_state.hpp": "c23fe43d5881202b322c6596d689e6cfbcb5280e",
+      "typed_cfg_wire.hpp": "91faaf2a0965dabec3ad406d419ea036a3faf51b",
+      "literal_continuation_cfg.hpp": "38796150f817276b19b5f41506440e027477eb32",
+      "check_guarded_cfg.cpp": "ee481ee2be842424f45f54cfa140d236b086b7a1",
+      "hf_run.cpp": "eb896f4ab83cc543795d2fdf8be64a96b0662cfd"
+    },
+    "materialization": "Patched retained exact prior local source; verified new headers and test via git hash-object against GitHub blobs. All other native dependencies retained from previous aggregate receipt.",
+    "guarded_binary_sha256": "459287f09a21c0cabd9dd42d72f2c8a20677b505ac757b891590269e7988eb38",
+    "aggregate_binary_sha256": "5b35bd471f903e0207d73f82df3224882bb2727357cf33a48b1b9e329672323f",
+    "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror check_guarded_cfg.cpp -o check_guarded_cfg && timeout 90s ./check_guarded_cfg",
+    "exit": 0,
+    "output": "arithmetic=4608 indexed=2560 success=2865 faults=4303 budgets=7168 points=7168 checkpoints=2 literal=5 invalid=2",
+    "aggregate_build_exit": 0,
+    "bounded_regression": "seeds=84 macros=761 micros=201790 halts=35 live_prefixes=49 wraps=42 outputs=91 literal=178 tamper=726 budget=726 refused=7",
+    "wide_restart": {
+      "calls": 14,
+      "source_steps": 101,
+      "clock_bits": 428,
+      "bytes": 30557,
+      "byte_equal_direct_restart": true,
+      "negative_controls": 3
+    }
+  },
+  "frontend": {
+    "execution": "Fetched exact modules in V8 Buffer.alloc/writeUInt32BE shim; no actual new capture; full independent source referee checks",
+    "blobs": {
+      "cfg_wire.js": "b2732b4aab2b213225c41a9b7b3b4a1a4431d53f",
+      "lower_kept_cfg.js": "099c79b817290a39f14b4660d8754c39ff096e52",
+      "lower_kept_guarded_array.js": "e8cae00e20f5321deb247f6a0872b0c202a9e802",
+      "check_guarded_blaze.js": "7b4621355cdf75d8d8da76132e28b208738d4d9c"
+    },
+    "retained_source": {
+      "master": "93c2af06b69397a9791666b99d539d7b6485a124",
+      "directory": "blaze-memory-array-promoted-20261206-full/0006",
+      "body_blob": "cda060a699a1c889542175a6134831cc29fa5947",
+      "types_blob": "c7800b280addaed4e8858a78040ffc6142f9042a",
+      "rows": 41,
+      "success": 32896,
+      "overflow": 32640
+    },
+    "synthetic_scalar": 65536,
+    "synthetic_dynamic": {
+      "success": 768,
+      "bounds": 64768
+    },
+    "refused": 10,
+    "legacy_linked": {
+      "nested": 256,
+      "recursive": 256,
+      "refused": 9
+    },
+    "legacy_arity": {
+      "multi": 3072,
+      "zero": 256,
+      "recur": 768,
+      "refused": 4
+    }
+  },
+  "native_frontend": {
+    "execution": "Exact V8 emitted wire hex transcribed into temporary local files; actual aggregate init, bounded resume, finish, verify, source-point, 5 invocations per case. Retained array controls check result/status/fault/memory and clock; synthetic controls check full state and replay.",
+    "cases": [
+      [
+        "retained",
+        [
+          42,
+          7
+        ],
+        41,
+        0,
+        "2448"
+      ],
+      [
+        "retained",
+        [
+          127,
+          128
+        ],
+        41,
+        0,
+        "9262"
+      ],
+      [
+        "retained",
+        [
+          255,
+          1
+        ],
+        22,
+        8,
+        "4274"
+      ],
+      [
+        "dynamic",
+        [
+          0,
+          7
+        ],
+        11,
+        0,
+        "170"
+      ],
+      [
+        "dynamic",
+        [
+          2,
+          255
+        ],
+        11,
+        0,
+        "2166"
+      ],
+      [
+        "dynamic",
+        [
+          3,
+          42
+        ],
+        8,
+        3,
+        "88"
+      ],
+      [
+        "dynamic",
+        [
+          255,
+          1
+        ],
+        8,
+        3,
+        "1600"
+      ],
+      [
+        "scalar",
+        [
+          127,
+          128
+        ],
+        3,
+        0,
+        "3094"
+      ],
+      [
+        "scalar",
+        [
+          255,
+          1
+        ],
+        1,
+        8,
+        "1040"
+      ]
+    ],
+    "columns": [
+      "kind",
+      "input",
+      "source_steps",
+      "fault",
+      "clock"
+    ],
+    "cases_passed": 9,
+    "processes": 45,
+    "source_steps": 146
+  },
+  "limits": [
+    "Actual captured master readout replay only, not a new keyed capture; no Rust/Cargo/Blaze host build, no Agda kernel, no sanitizer rerun, no CI/GPU.",
+    "Array adapter is strict sequential path, one initialized local u8 array, bounded usize via literal/verified widening, no arbitrary joins/borrows/heap. Bounds assertion implemented as private scratch indexed read of initialized array; lowered extra state and clocks charged; no full original BodyRef state correspondence.",
+    "Legacy nonoverflow projections retained for old evidence, not admitted as new guard proof. New actual guarded runner source-written and unexecuted; complete shell preflight and Node process wrapper not run as a whole."
+  ]
+}

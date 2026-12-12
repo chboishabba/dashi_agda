@@ -1,0 +1,516 @@
+{
+  "scope": "Exact complete observer and original tape sources executed in connector runtime. No native runs; logical work not bit clock.",
+  "observer": "4980fea73c667243e80557d1ab8675020fc4c651",
+  "campaign": "bcd4e0040caa63400aab035d1bf7a514533c1fa7",
+  "tape": "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+  "status": "PASS",
+  "pointChecks": 1088,
+  "reopens": 28,
+  "addressChecks": 21872,
+  "traceChecks": 43828,
+  "rows": [
+    {
+      "N": 4,
+      "d": 2,
+      "offset": 0,
+      "work": 192,
+      "steps": 11,
+      "peak": 4,
+      "weight": 2,
+      "gates": 4,
+      "trace": 11,
+      "cancel": 0
+    },
+    {
+      "N": 4,
+      "d": 2,
+      "offset": 1,
+      "work": 194,
+      "steps": 11,
+      "peak": 4,
+      "weight": 0,
+      "gates": 0,
+      "trace": 11,
+      "cancel": 0
+    },
+    {
+      "N": 4,
+      "d": 3,
+      "offset": 0,
+      "work": 196,
+      "steps": 11,
+      "peak": 4,
+      "weight": 3,
+      "gates": 7,
+      "trace": 11,
+      "cancel": 0
+    },
+    {
+      "N": 4,
+      "d": 3,
+      "offset": 1,
+      "work": 198,
+      "steps": 11,
+      "peak": 4,
+      "weight": 0,
+      "gates": 0,
+      "trace": 11,
+      "cancel": 0
+    },
+    {
+      "N": 8,
+      "d": 2,
+      "offset": 0,
+      "work": 364,
+      "steps": 19,
+      "peak": 8,
+      "weight": 2,
+      "gates": 6,
+      "trace": 19,
+      "cancel": 0
+    },
+    {
+      "N": 8,
+      "d": 2,
+      "offset": 1,
+      "work": 366,
+      "steps": 19,
+      "peak": 8,
+      "weight": 0,
+      "gates": 0,
+      "trace": 19,
+      "cancel": 0
+    },
+    {
+      "N": 8,
+      "d": 3,
+      "offset": 0,
+      "work": 372,
+      "steps": 19,
+      "peak": 8,
+      "weight": 3,
+      "gates": 10,
+      "trace": 19,
+      "cancel": 0
+    },
+    {
+      "N": 8,
+      "d": 3,
+      "offset": 1,
+      "work": 374,
+      "steps": 19,
+      "peak": 8,
+      "weight": 0,
+      "gates": 0,
+      "trace": 19,
+      "cancel": 0
+    },
+    {
+      "N": 16,
+      "d": 2,
+      "offset": 0,
+      "work": 708,
+      "steps": 35,
+      "peak": 16,
+      "weight": 2,
+      "gates": 8,
+      "trace": 35,
+      "cancel": 0
+    },
+    {
+      "N": 16,
+      "d": 2,
+      "offset": 1,
+      "work": 710,
+      "steps": 35,
+      "peak": 16,
+      "weight": 0,
+      "gates": 0,
+      "trace": 35,
+      "cancel": 0
+    },
+    {
+      "N": 16,
+      "d": 3,
+      "offset": 0,
+      "work": 724,
+      "steps": 35,
+      "peak": 16,
+      "weight": 3,
+      "gates": 13,
+      "trace": 35,
+      "cancel": 0
+    },
+    {
+      "N": 16,
+      "d": 3,
+      "offset": 1,
+      "work": 726,
+      "steps": 35,
+      "peak": 16,
+      "weight": 0,
+      "gates": 0,
+      "trace": 35,
+      "cancel": 0
+    },
+    {
+      "N": 64,
+      "d": 2,
+      "offset": 0,
+      "work": 2772,
+      "steps": 131,
+      "peak": 64,
+      "weight": 2,
+      "gates": 12,
+      "trace": 131,
+      "cancel": 0
+    },
+    {
+      "N": 64,
+      "d": 2,
+      "offset": 1,
+      "work": 2774,
+      "steps": 131,
+      "peak": 64,
+      "weight": 0,
+      "gates": 0,
+      "trace": 131,
+      "cancel": 0
+    },
+    {
+      "N": 64,
+      "d": 3,
+      "offset": 0,
+      "work": 2836,
+      "steps": 131,
+      "peak": 64,
+      "weight": 3,
+      "gates": 19,
+      "trace": 131,
+      "cancel": 0
+    },
+    {
+      "N": 64,
+      "d": 3,
+      "offset": 1,
+      "work": 2838,
+      "steps": 131,
+      "peak": 64,
+      "weight": 0,
+      "gates": 0,
+      "trace": 131,
+      "cancel": 0
+    },
+    {
+      "N": 256,
+      "d": 2,
+      "offset": 0,
+      "work": 11028,
+      "steps": 515,
+      "peak": 256,
+      "weight": 2,
+      "gates": 16,
+      "trace": 515,
+      "cancel": 0
+    },
+    {
+      "N": 256,
+      "d": 2,
+      "offset": 1,
+      "work": 11030,
+      "steps": 515,
+      "peak": 256,
+      "weight": 0,
+      "gates": 0,
+      "trace": 515,
+      "cancel": 0
+    },
+    {
+      "N": 256,
+      "d": 3,
+      "offset": 0,
+      "work": 11284,
+      "steps": 515,
+      "peak": 256,
+      "weight": 3,
+      "gates": 25,
+      "trace": 515,
+      "cancel": 0
+    },
+    {
+      "N": 256,
+      "d": 3,
+      "offset": 1,
+      "work": 11286,
+      "steps": 515,
+      "peak": 256,
+      "weight": 0,
+      "gates": 0,
+      "trace": 515,
+      "cancel": 0
+    },
+    {
+      "N": 1024,
+      "d": 2,
+      "offset": 0,
+      "work": 44052,
+      "steps": 2051,
+      "peak": 1024,
+      "weight": 2,
+      "gates": 20,
+      "trace": 2051,
+      "cancel": 0
+    },
+    {
+      "N": 1024,
+      "d": 2,
+      "offset": 1,
+      "work": 44054,
+      "steps": 2051,
+      "peak": 1024,
+      "weight": 0,
+      "gates": 0,
+      "trace": 2051,
+      "cancel": 0
+    },
+    {
+      "N": 1024,
+      "d": 3,
+      "offset": 0,
+      "work": 45076,
+      "steps": 2051,
+      "peak": 1024,
+      "weight": 3,
+      "gates": 31,
+      "trace": 2051,
+      "cancel": 0
+    },
+    {
+      "N": 1024,
+      "d": 3,
+      "offset": 1,
+      "work": 45078,
+      "steps": 2051,
+      "peak": 1024,
+      "weight": 0,
+      "gates": 0,
+      "trace": 2051,
+      "cancel": 0
+    },
+    {
+      "N": 4096,
+      "d": 2,
+      "offset": 0,
+      "work": 176148,
+      "steps": 8195,
+      "peak": 4096,
+      "weight": 2,
+      "gates": 24,
+      "trace": 8195,
+      "cancel": 0
+    },
+    {
+      "N": 4096,
+      "d": 2,
+      "offset": 1,
+      "work": 176150,
+      "steps": 8195,
+      "peak": 4096,
+      "weight": 0,
+      "gates": 0,
+      "trace": 8195,
+      "cancel": 0
+    },
+    {
+      "N": 4096,
+      "d": 3,
+      "offset": 0,
+      "work": 180244,
+      "steps": 8195,
+      "peak": 4096,
+      "weight": 3,
+      "gates": 37,
+      "trace": 8195,
+      "cancel": 0
+    },
+    {
+      "N": 4096,
+      "d": 3,
+      "offset": 1,
+      "work": 180246,
+      "steps": 8195,
+      "peak": 4096,
+      "weight": 0,
+      "gates": 0,
+      "trace": 8195,
+      "cancel": 0
+    }
+  ],
+  "degreeRefusal": {
+    "time": 13,
+    "degree": 3,
+    "phase": 5,
+    "head": 5,
+    "position": 8,
+    "control": [
+      "224"
+    ],
+    "cell": [
+      "16"
+    ],
+    "input": null,
+    "nextPhase": 6,
+    "nextHead": 4,
+    "nextPosition": 8,
+    "nextControl": [
+      "240"
+    ],
+    "write": [
+      "16"
+    ],
+    "controlANF": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "writeANF": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "residual": [
+      "240"
+    ],
+    "cancel": 0
+  },
+  "zeroTrace": [
+    {
+      "time": 0,
+      "degree": 3,
+      "phase": 0,
+      "head": 0,
+      "position": 0,
+      "control": [],
+      "cell": null,
+      "input": null,
+      "nextPhase": 1,
+      "nextHead": 0,
+      "nextPosition": 0,
+      "nextControl": [],
+      "write": [],
+      "controlANF": [
+        0,
+        0
+      ],
+      "writeANF": [
+        0,
+        0
+      ],
+      "residual": [],
+      "cancel": 0
+    },
+    {
+      "time": 1,
+      "degree": 3,
+      "phase": 1,
+      "head": 0,
+      "position": 0,
+      "control": [],
+      "cell": [],
+      "input": null,
+      "nextPhase": -1,
+      "nextHead": 0,
+      "nextPosition": 0,
+      "nextControl": [],
+      "write": [],
+      "controlANF": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "writeANF": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual": [],
+      "cancel": 0
+    }
+  ],
+  "cancellationTrace": [
+    {
+      "time": 0,
+      "degree": 3,
+      "phase": 0,
+      "head": 0,
+      "position": 0,
+      "control": [],
+      "cell": null,
+      "input": [
+        "1"
+      ],
+      "nextPhase": 1,
+      "nextHead": 0,
+      "nextPosition": 1,
+      "nextControl": [
+        "1"
+      ],
+      "write": [
+        "1"
+      ],
+      "controlANF": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "writeANF": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "residual": [],
+      "cancel": 0
+    },
+    {
+      "time": 1,
+      "degree": 3,
+      "phase": 1,
+      "head": 0,
+      "position": 1,
+      "control": [
+        "1"
+      ],
+      "cell": [
+        "1"
+      ],
+      "input": null,
+      "nextPhase": -1,
+      "nextHead": 0,
+      "nextPosition": 1,
+      "nextControl": [],
+      "write": [
+        "1"
+      ],
+      "controlANF": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "writeANF": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "residual": [],
+      "cancel": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "f1ed665d031ec7dd2642711eeadeef561c7df49c",
+  "checks": [
+    {
+      "path": "scripts/check_f8_original_radial_graph_projection.py",
+      "git_blob_sha1": "cab227c05aa8987fc661a41cbfc441cd7f179db9",
+      "sha256": "5b50f95774fff36079fcd39098f1ee499da7b88aa6a758e02ea4128752cfb2d7",
+      "stdout_sha256": "810ccfb55b0612f4be83adcced45981c15b33bebea9a9e615511bc905c75ecf5",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "adapter": {
+    "path": "scripts/run_engineered_gravity_global_seed_evolution.py",
+    "git_blob_sha1": "87e92d4e30a80b200a9650427433744563b781ed",
+    "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+  },
+  "scope": "Exact F8 source polynomial and rational centre stencil checks; nine floating inverse-chain residual diagnostics, coarse comparison differences very large, no practical projection or receiver acceptance. G3/G4 adapters unexecuted. No native, continuum, formal kernel or physical acceptance.",
+  "physical_paid": false
+}

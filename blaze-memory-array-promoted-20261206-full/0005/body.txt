@@ -1,0 +1,12 @@
+local _0: t2 return mut
+local _1: t1 temp e3 value mut
+const c0 = scalar 0x1: t1
+const c1 = scalar 0x2: t1
+const c2 = scalar 0x0: t2
+bb0:
+  live _1 @59..80
+  call fn kc41ed2ee1fe267e142bfafc90dede82a<0,0>(const c0, const c1) -> _1 then bb1 unwind continue @59..80
+bb1:
+  dead _1 @59..80
+  _0 = const c2 @86..87
+  return @53..89

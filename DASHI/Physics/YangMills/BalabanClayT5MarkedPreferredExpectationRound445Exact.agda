@@ -29,9 +29,9 @@ import DASHI.Physics.YangMills.BalabanClayT5MarkedFernandezProcacciExact as FP
 import DASHI.Physics.YangMills.BalabanClayT5MarkedMomentProducerRound444Exact as R444
 
 record MarkedPreferredExpectationInputs
-    {Measure Observable Polymer : Set}
+    {Measure Observable Polymer Scalar : Set}
     (thermodynamic :
-      T5.PhysicalThermodynamicClusterData Measure Observable ℚ)
+      T5.PhysicalThermodynamicClusterData Measure Observable Scalar)
     (model : FP.AbstractPolymerModel Polymer)
     (marked : FP.MarkedActivityData Polymer Observable model)
     (closure : Physical.MarkedMomentClosure Polymer Observable model marked)
@@ -45,7 +45,7 @@ record MarkedPreferredExpectationInputs
 
     boundedObservableTail : ∀ observable →
       T5.BoundedObservable thermodynamic observable →
-      T5.TailControlledConvergence ℚ
+      T5.TailControlledConvergence Scalar
         (Gram.Converges (T5.scalarConvergence thermodynamic))
         (λ cutoff →
           Gram.expectation (T5.operations thermodynamic)
@@ -59,20 +59,20 @@ record MarkedPreferredExpectationInputs
 
     weakConvergencePlusUniformIntegrability :
       ∀ sequence →
-      T5.UniformIntegrabilityWitness Observable ℚ sequence → Set
+      T5.UniformIntegrabilityWitness Observable Scalar sequence → Set
 
 open MarkedPreferredExpectationInputs public
 
 asPreferredDiagonalExpectationInputs :
-  ∀ {Measure Observable Polymer}
+  ∀ {Measure Observable Polymer Scalar}
     {thermodynamic :
-      T5.PhysicalThermodynamicClusterData Measure Observable ℚ}
+      T5.PhysicalThermodynamicClusterData Measure Observable Scalar}
     {model : FP.AbstractPolymerModel Polymer}
     {marked : FP.MarkedActivityData Polymer Observable model}
     {closure : Physical.MarkedMomentClosure Polymer Observable model marked} →
   MarkedPreferredExpectationInputs thermodynamic model marked closure →
   Preferred.PreferredDiagonalExpectationProducerInputs
-    Measure Observable ℚ thermodynamic
+    Measure Observable Scalar thermodynamic
 asPreferredDiagonalExpectationInputs inputs = record
   { Preferred.PreferredDiagonalExpectationProducerInputs.moments =
       R444.compileExponentialMomentProducer
@@ -90,22 +90,22 @@ asPreferredDiagonalExpectationInputs inputs = record
   }
 
 compileMarkedPreferredExpectationProducer :
-  ∀ {Measure Observable Polymer}
+  ∀ {Measure Observable Polymer Scalar}
     {thermodynamic :
-      T5.PhysicalThermodynamicClusterData Measure Observable ℚ}
+      T5.PhysicalThermodynamicClusterData Measure Observable Scalar}
     {model : FP.AbstractPolymerModel Polymer}
     {marked : FP.MarkedActivityData Polymer Observable model}
     {closure : Physical.MarkedMomentClosure Polymer Observable model marked} →
   MarkedPreferredExpectationInputs thermodynamic model marked closure →
-  T5.PhysicalExpectationProducerData Measure Observable ℚ
+  T5.PhysicalExpectationProducerData Measure Observable Scalar
 compileMarkedPreferredExpectationProducer inputs =
   Preferred.compilePreferredDiagonalExpectationProducer
     (asPreferredDiagonalExpectationInputs inputs)
 
 selectedMomentsAreMarkedMoments :
-  ∀ {Measure Observable Polymer}
+  ∀ {Measure Observable Polymer Scalar}
     {thermodynamic :
-      T5.PhysicalThermodynamicClusterData Measure Observable ℚ}
+      T5.PhysicalThermodynamicClusterData Measure Observable Scalar}
     {model : FP.AbstractPolymerModel Polymer}
     {marked : FP.MarkedActivityData Polymer Observable model}
     {closure : Physical.MarkedMomentClosure Polymer Observable model marked}

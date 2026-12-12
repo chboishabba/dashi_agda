@@ -1,0 +1,79 @@
+{
+  "source": "c20e50df7b5d6ae0faa8b48c2d50b47ae82f0562",
+  "method": "local V8 exact original productive query and independent support DAG replay",
+  "cases": 480,
+  "points": 19100,
+  "witnesses": 334,
+  "empty": 146,
+  "forced": 185,
+  "branched": 50,
+  "tamper": 83,
+  "refusals": 2,
+  "alternative": {
+    "visited": 3,
+    "forced": 0,
+    "branched": 1,
+    "cacheHits": 0,
+    "maxActive": 2,
+    "roots": 1
+  },
+  "cohorts": [
+    {
+      "k": 4,
+      "n": 16,
+      "work": 33550,
+      "stats": {
+        "moves": 3,
+        "queries": 3,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 3,
+        "axes": 3,
+        "joins": 9,
+        "supportNodes": 12,
+        "supportForced": 9,
+        "supportBranches": 0,
+        "maxSupportActive": 4,
+        "supportFallbacks": 0
+      }
+    },
+    {
+      "k": 16,
+      "n": 64,
+      "work": 2312188,
+      "stats": {
+        "moves": 15,
+        "queries": 15,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 15,
+        "axes": 15,
+        "joins": 45,
+        "supportNodes": 60,
+        "supportForced": 45,
+        "supportBranches": 0,
+        "maxSupportActive": 4,
+        "supportFallbacks": 0
+      }
+    },
+    {
+      "k": 64,
+      "n": 256,
+      "work": 149892820,
+      "stats": {
+        "moves": 63,
+        "queries": 63,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 63,
+        "axes": 63,
+        "joins": 189,
+        "supportNodes": 252,
+        "supportForced": 189,
+        "supportBranches": 0,
+        "maxSupportActive": 4,
+        "supportFallbacks": 0
+      }
+    }
+  ]
+}

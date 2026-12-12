@@ -1,0 +1,32 @@
+{
+  "status": "exact_source_frontend_native_reference_pass",
+  "clang": "17.0.0 (10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "node": "22.16.0",
+  "source_blobs": {
+    "frontend.js": "c76a1d3d7e0e9a4148977e13a73595f910c8e784",
+    "fixture.c": "34def12b6e66371b57e8563bb9721b2adf4c956f",
+    "driver.c": "05ac06a1ce37b5d3f4f30e971a7881b64e582c0d"
+  },
+  "individual_native_output_comparisons": 131072,
+  "normalized_blaze_ast_comparisons": 65536,
+  "wire_bytes": [
+    0,
+    0,
+    0,
+    90,
+    170,
+    42,
+    142,
+    169,
+    246,
+    229,
+    211,
+    169,
+    83,
+    162,
+    83,
+    128
+  ],
+  "earlier_inline_refusal_checks": 4,
+  "scope": "Clang O1 actual LLVM i8 pure graph; no flags; shl by 1; exact byte output comparison. Blaze normalized synthetic AST, not actual upstream export. C++ graph checkpoint/CLI and full committed check.js not executed, no kernel acceptance, no self hosting."
+}

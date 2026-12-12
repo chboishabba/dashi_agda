@@ -1,0 +1,74 @@
+{
+  "schema": "paper9-trace-replay-bidi-v1",
+  "source_head": "26ec6cac099016276ba8f175192d17f171b24388",
+  "source_blobs": {
+    "scripts/check_paper9_gmp_certificate_receipt.py": "c0080c97e4c1ee999ac7f923c9192ce1188493b3",
+    "scripts/check_paper9_native_trace_replay.py": "0d28c03521614957dd9e7ef1a87d1d95b5f9fc22",
+    "scripts/paper9_gmp_trace_to_lean.py": "bd4e4156839e3625f7ebf824eea04c3ebdb1a17b",
+    "scripts/paper9_native_receipt_to_agda.py": "ed5b2d3d3464c1fb9f16458c1aad311290606fa4",
+    "Docs/support/reference/Paper9NativeBatch16.receipt": "6a34d216c058dc39a4ffa7fd9ab898c3642fcc74",
+    "scripts/check_pi_gmp_quotient_residual.cpp": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "scripts/paper9_gmp_native_certificate.cpp": "9f0d444f2b0a271df64de20ec324e357b888f9e2",
+    "scripts/pi_p0_certified_prefix_batch.hpp": "34163f4d3f0adc34aef1ae27bab808e24f23c609"
+  },
+  "compiler_flags": "g++ -O3 -std=c++17 -lgmpxx -lgmp -lcrypto",
+  "cases": [
+    {
+      "digits": 16,
+      "terms": 3,
+      "depths": 17,
+      "full_seconds": 0.00025149700002202735,
+      "trace_seconds": 0.0001297349999731523,
+      "trace_bytes": 557,
+      "source_agreement": true,
+      "trace_origin": "reference-generated against committed receipt"
+    },
+    {
+      "digits": 100,
+      "terms": 9,
+      "depths": 3,
+      "full_seconds": 0.0001373349999767015,
+      "trace_seconds": 0.0001908159999857162,
+      "trace_bytes": 2318,
+      "source_agreement": true,
+      "trace_origin": "actual GMP"
+    },
+    {
+      "digits": 1000,
+      "terms": 73,
+      "depths": 3,
+      "full_seconds": 0.0007638539999561544,
+      "trace_seconds": 0.0011804279999978462,
+      "trace_bytes": 33258,
+      "source_agreement": true,
+      "trace_origin": "actual GMP"
+    },
+    {
+      "digits": 10000,
+      "terms": 716,
+      "depths": 3,
+      "full_seconds": 0.021785170000043763,
+      "trace_seconds": 0.025682174999928975,
+      "trace_bytes": 511889,
+      "source_agreement": true,
+      "trace_origin": "actual GMP"
+    },
+    {
+      "digits": 100000,
+      "terms": 7144,
+      "depths": 3,
+      "full_seconds": 0.7002975010000227,
+      "trace_seconds": 0.8256466240000009,
+      "trace_bytes": 7214876,
+      "source_agreement": true,
+      "trace_origin": "actual GMP"
+    }
+  ],
+  "negative_controls": 42,
+  "native_binary_used": true,
+  "full_split_guard_passed": true,
+  "identical_generated_sources": true,
+  "kernel_checked": false,
+  "candidate_campaign_executed": false,
+  "timing_scope": "single measurements, receipt read text already resident; postorder includes trace read, no emission timings or statistical significance"
+}

@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "61f9c55ecc3e6b13350a7f5bf3ac0b8700f3c3ac",
+  "execution": "exact JS function bodies in tool runtime",
+  "status": "PASS",
+  "cases": [
+    {
+      "l": 1,
+      "h": 2,
+      "p": 3,
+      "n": 3,
+      "clauses": 6,
+      "definitions": 6,
+      "lines": 42,
+      "work": 1267,
+      "proofBytes": 2099
+    },
+    {
+      "l": 2,
+      "h": 4,
+      "p": 5,
+      "n": 10,
+      "clauses": 40,
+      "definitions": 20,
+      "lines": 308,
+      "work": 26951,
+      "proofBytes": 16750
+    },
+    {
+      "l": 3,
+      "h": 8,
+      "p": 9,
+      "n": 27,
+      "clauses": 288,
+      "definitions": 72,
+      "lines": 2568,
+      "work": 652588,
+      "proofBytes": 158682
+    },
+    {
+      "l": 4,
+      "h": 16,
+      "p": 17,
+      "n": 68,
+      "clauses": 2176,
+      "definitions": 272,
+      "lines": 22800,
+      "work": 17609704,
+      "proofBytes": 1753057
+    }
+  ],
+  "negative": 4,
+  "scope": "C56 restricted flat indicator definitions, explicit original collision resolution and actual CP pigeonhole derivation; no new rule"
+}

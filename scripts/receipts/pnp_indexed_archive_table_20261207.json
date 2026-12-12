@@ -1,0 +1,29 @@
+{
+  "source": "c0670041c209c04d443e29627047929a19eba1a6",
+  "status": "PASS",
+  "scope": "actual fixed numeric original product row encoding; bounded full reachable table and replay; not native kernel or full large-table materialization",
+  "checks": 62640,
+  "stateRoundtrips": 175,
+  "symbolRoundtrips": 400,
+  "runs": 828,
+  "rows": [
+    {
+      "localStates": 2,
+      "indexedStates": 47,
+      "reachableStates": 34,
+      "symbols": 60
+    },
+    {
+      "localStates": 2,
+      "indexedStates": 47,
+      "reachableStates": 34,
+      "symbols": 60
+    },
+    {
+      "localStates": 4,
+      "indexedStates": 81,
+      "reachableStates": 60,
+      "symbols": 280
+    }
+  ]
+}

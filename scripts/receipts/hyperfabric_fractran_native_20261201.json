@@ -1,0 +1,34 @@
+{
+  "status": "native_cpp20_differential_pass",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++20 -O2 -Wall -Wextra -Werror",
+  "timeout_seconds": 90,
+  "source_blobs": {
+    "signed_fractran_hpp": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+    "check_signed_fractran_cpp": "1c24cea81fafc1bfa82d559965c6f73cde6ba852"
+  },
+  "source_sha256": {
+    "signed_fractran_hpp": "0aee681d9cf40f38e1f7796ba385732998bdc6582f8688f4f2ba7c572d82e603",
+    "check_signed_fractran_cpp": "4a75e9c8dfd57e69a4beef82ffe8043120ee24062f74fbb0fa7d44c519ff885b"
+  },
+  "receipt": {
+    "counter_roundtrips": 65537,
+    "large_boundary_checks": 1024,
+    "programs": 1000,
+    "macro_checks": 126756,
+    "micro_checks": 226208,
+    "halt_checks": 27304,
+    "blocked_prefix_checks": 1127212,
+    "integer_outputs": 198904,
+    "resumed_receipts": 1024
+  },
+  "kernel_accepted": false,
+  "external_FRACDASH_runtime_integrated": false,
+  "gpu_executed": false,
+  "persistent_checkpoint": false,
+  "sanitizer": {
+    "flags": "-std=c++20 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "status": "pass",
+    "identical_counts": true
+  }
+}

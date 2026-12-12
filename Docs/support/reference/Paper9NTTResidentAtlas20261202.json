@@ -1,0 +1,85 @@
+{
+  "schema": "paper9-ntt-resident-atlas-v1",
+  "entry_head": "00d00cee27d3bd247e911b0b736c22799b44f421",
+  "tested_blobs": {
+    "scripts/pi_gpu/check_pi_gpu_integer_fibres.cpp": "fb800197225cc06059649c4f2a4be8288939b842",
+    "scripts/pi_gpu/pi_gpu_ntt_exact.hpp": "f58c7d04f2b14de5ed8c941cbd4d35eaf44900c9",
+    "scripts/pi_gpu/pi_gpu_ntt_batch.hpp": "97df18d3916cd8aa2f303adc4262f2e4be112c25",
+    "scripts/pi_gpu/check_pi_gpu_ntt_exact.cpp": "187b63ae0b55e8baede4bd7d4933f4fbbcb5ec46",
+    "scripts/pi_gpu/check_pi_gpu_ntt_atlas.cpp": "d9789ffd2d6c1b35fe59743efec90466797303fe",
+    "scripts/pi_gpu/check_pi_gpu_ntt_batch.cpp": "8e7a5afeec840ae335ac772eeb3f30af6f97e2f1"
+  },
+  "environment": {
+    "compiler": "GCC Debian 14.2.0-19",
+    "gmp": "6.3.0",
+    "flags": "-O3 -std=c++17 -lgmpxx -lgmp",
+    "source_transfer": "GitHub connector copied source, exact Git blob hashes verified locally"
+  },
+  "native_reference": {
+    "exit": 0,
+    "montgomery": 200000,
+    "products": 27,
+    "result_words": 181377,
+    "refusals": 1
+  },
+  "native_atlas": {
+    "exit": 0,
+    "twiddles": 524284,
+    "residue_words": 946176,
+    "products": 27,
+    "refusals": 6,
+    "capacity": 131072
+  },
+  "native_batch": {
+    "exit": 0,
+    "schedules": 5000,
+    "slots": 42229,
+    "refusals": 3,
+    "intervening_reference_campaign": {
+      "slots": 43520,
+      "chunks": 15783,
+      "refusals": 1
+    }
+  },
+  "cpu_timings": {
+    "scope": "Three alternating repetitions, median, complete word input/output multiplication; NTT reference not GPU. Both equal-size operands.",
+    "columns": [
+      "operand_words",
+      "ntt_ms",
+      "gmp_ms"
+    ],
+    "rows": [
+      [
+        256,
+        0.198929,
+        0.008633
+      ],
+      [
+        4096,
+        4.477497,
+        0.309035
+      ],
+      [
+        32768,
+        43.912572,
+        3.459065
+      ]
+    ]
+  },
+  "sanitizer": {
+    "flags": "-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "atlas_exit": 0,
+    "twiddles": 524284,
+    "residue_words": 946176,
+    "products": 27,
+    "refusals": 6
+  },
+  "source_only": {
+    "vulkan_host_compile": true,
+    "shader_validation": true,
+    "hardware_execution": true,
+    "kernel_check": true,
+    "gpu_bundle_replay": true
+  },
+  "notes": "No CI. No GPU performance result; resident atlas and packed device command chain only source-written. CPU reference slower than GMP. Compiler warning in unused renamed original main; not invoked. All timings local CPU."
+}

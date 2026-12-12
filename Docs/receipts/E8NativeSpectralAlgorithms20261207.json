@@ -1,0 +1,21 @@
+{
+  "nativeAlgorithmIndependentReplay": {
+    "scalarChecks": 130,
+    "inverseChecks": 364,
+    "chartStates": 538084,
+    "phaseChecks": 1028,
+    "axisChecks": 24,
+    "globalInverse": 6643
+  },
+  "gateIndependentReplay": {
+    "checked": 1200,
+    "accepted": 349,
+    "refused": 851,
+    "arithmeticRefusals": 0,
+    "subnormal": 88
+  },
+  "scope": "JavaScript BigInt/exact dyadic independent translation of new Rust algorithms; not Rust binary or Agda kernel acceptance",
+  "dashiCore": "8283598e23c15edc594bb68dd83b66a7fcf6d6bf",
+  "slr": "374d9186086f6e82fa3ff4fa7ce231f9047eebf4",
+  "lila": "15637f92c0dfca1e3bf812fefa9ec4c23d076127"
+}

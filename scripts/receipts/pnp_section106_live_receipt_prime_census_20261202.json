@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "scope": "committed JS source bodies in V8 module shim; not Node CLI or native kernel",
+  "source_commit": "81699ca4f52fe9e90536847ec5f2d212e0eec7b7",
+  "source_blob": "f970cb22ea5e7d38cac7dd0743a8b77ca29c293f",
+  "donor_blob": "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+  "comparatorChecks": 86870,
+  "tagChecks": 502,
+  "markerChecks": 16320,
+  "anchorChecks": 768,
+  "cohorts": 342,
+  "donors": 2896,
+  "products": 1936,
+  "expanded": 4051,
+  "strict": 19,
+  "liveExpanded": 5128,
+  "liveStrict": 31,
+  "liveGreater": 12,
+  "fullGreater": 0,
+  "copyControls": [
+    {
+      "N": 4,
+      "l": 1,
+      "full": 2,
+      "live": 16
+    },
+    {
+      "N": 4,
+      "l": 2,
+      "full": 4,
+      "live": 16
+    },
+    {
+      "N": 6,
+      "l": 1,
+      "full": 2,
+      "live": 64
+    },
+    {
+      "N": 6,
+      "l": 2,
+      "full": 4,
+      "live": 64
+    },
+    {
+      "N": 8,
+      "l": 1,
+      "full": 2,
+      "live": 256
+    },
+    {
+      "N": 8,
+      "l": 2,
+      "full": 4,
+      "live": 256
+    }
+  ]
+}

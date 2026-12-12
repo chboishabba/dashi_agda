@@ -1,0 +1,156 @@
+{
+  "id": "N02",
+  "source": {
+    "cultural_owner": "Cokwe Sona practitioners; individual teller unidentified in inspected account",
+    "publication": "Paulus Gerdes, Drawings from Angola: Living Mathematics (2007), p.11",
+    "isbn": "9781430323136",
+    "text_locator": "https://www.academia.edu/6922002/Drawnigs_From_Angola_Living_Mathematics",
+    "secondary_figure": "https://saraus.com.br/downloads/2016_AlanSantosOliveira.pdf#page=37",
+    "source_image_hash": null
+  },
+  "actors": [
+    {
+      "id": "H",
+      "name": "Tshipinda",
+      "role": "hunter",
+      "point": "centre isolated point"
+    },
+    {
+      "id": "D",
+      "name": "Kawa",
+      "role": "dog",
+      "point": "left isolated point"
+    },
+    {
+      "id": "O",
+      "name": "Calala",
+      "role": "owner",
+      "point": null
+    }
+  ],
+  "facts": [
+    {
+      "id": "f0",
+      "predicate": "owns",
+      "args": [
+        "O",
+        "D"
+      ],
+      "kind": "background"
+    },
+    {
+      "id": "f1",
+      "predicate": "hunts_with",
+      "args": [
+        "H",
+        "D"
+      ]
+    },
+    {
+      "id": "f2",
+      "predicate": "catches",
+      "args": [
+        "H",
+        "goat"
+      ]
+    },
+    {
+      "id": "f3",
+      "predicate": "shares_meat_with",
+      "args": [
+        "H",
+        "O"
+      ]
+    },
+    {
+      "id": "f4",
+      "predicate": "receives_bones",
+      "args": [
+        "D"
+      ]
+    },
+    {
+      "id": "f5",
+      "predicate": "requests_services",
+      "args": [
+        "H",
+        "D"
+      ]
+    },
+    {
+      "id": "f6",
+      "predicate": "refuses",
+      "args": [
+        "D",
+        "H"
+      ]
+    },
+    {
+      "id": "f7",
+      "predicate": "suggests_substitute",
+      "args": [
+        "D",
+        "H",
+        "O"
+      ]
+    }
+  ],
+  "precedes": [
+    [
+      "f1",
+      "f2"
+    ],
+    [
+      "f2",
+      "f3"
+    ],
+    [
+      "f2",
+      "f4"
+    ],
+    [
+      "f3",
+      "f5"
+    ],
+    [
+      "f4",
+      "f5"
+    ],
+    [
+      "f5",
+      "f6"
+    ],
+    [
+      "f5",
+      "f7"
+    ]
+  ],
+  "unknown": [
+    "O point alignment",
+    "O hunt participation",
+    "D acceptance under a different allocation",
+    "substitute hunt success",
+    "complete cultural interpretation"
+  ],
+  "counterfactuals": [
+    {
+      "id": "cf1",
+      "proposal": "change allocation",
+      "outcome": "unknown"
+    },
+    {
+      "id": "cf2",
+      "proposal": "take O instead",
+      "outcome": "unknown",
+      "proposal_attested": true
+    }
+  ],
+  "derived_by": "DASHI; human-directed cross-domain synthesis; no claim to original story or cultural authority",
+  "acceptance": {
+    "source_text": "inspected",
+    "secondary_figure": "visually inspected",
+    "geometry_trace": "not digitized",
+    "native_slr": "not executed",
+    "agda_kernel": "not executed"
+  }
+}

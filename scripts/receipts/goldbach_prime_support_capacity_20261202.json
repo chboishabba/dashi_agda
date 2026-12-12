@@ -1,0 +1,139 @@
+{
+  "status": "finite_JS_mirror",
+  "kernelAccepted": false,
+  "universalConjectureProved": false,
+  "momentChecks": 9207,
+  "gainChecks": 73464,
+  "exactChecks": 2934,
+  "partitionChecks": 9207,
+  "cohort": 121,
+  "modes": {
+    "prior-ascending": {
+      "witness": 121,
+      "unresolved": 0,
+      "c": {
+        "visits": 231664,
+        "pruned": 0,
+        "capacityChecks": 0,
+        "crtTrials": 0,
+        "axisTests": 90089,
+        "factorDivisions": 0,
+        "supportHits": 0,
+        "supportBuilds": 0,
+        "wheelTests": 0,
+        "selectionTests": 0,
+        "splits": 0
+      },
+      "steps": 68
+    },
+    "prior-gain": {
+      "witness": 121,
+      "unresolved": 0,
+      "c": {
+        "visits": 234517,
+        "pruned": 0,
+        "capacityChecks": 0,
+        "crtTrials": 0,
+        "axisTests": 90734,
+        "factorDivisions": 0,
+        "supportHits": 0,
+        "supportBuilds": 0,
+        "wheelTests": 0,
+        "selectionTests": 0,
+        "splits": 0
+      },
+      "steps": 68
+    },
+    "support-ascending": {
+      "witness": 121,
+      "unresolved": 0,
+      "c": {
+        "visits": 231063,
+        "pruned": 0,
+        "capacityChecks": 0,
+        "crtTrials": 3012133,
+        "axisTests": 0,
+        "factorDivisions": 55387,
+        "supportHits": 35305,
+        "supportBuilds": 11810,
+        "wheelTests": 100,
+        "selectionTests": 717,
+        "splits": 1072
+      },
+      "steps": 68
+    },
+    "support-gain": {
+      "witness": 121,
+      "unresolved": 0,
+      "c": {
+        "visits": 233902,
+        "pruned": 0,
+        "capacityChecks": 0,
+        "crtTrials": 3046556,
+        "axisTests": 0,
+        "factorDivisions": 55854,
+        "supportHits": 35690,
+        "supportBuilds": 11893,
+        "wheelTests": 99,
+        "selectionTests": 717,
+        "splits": 1074
+      },
+      "steps": 68
+    },
+    "support-cost": {
+      "witness": 121,
+      "unresolved": 0,
+      "c": {
+        "visits": 231063,
+        "pruned": 0,
+        "capacityChecks": 0,
+        "crtTrials": 3012133,
+        "axisTests": 0,
+        "factorDivisions": 55387,
+        "supportHits": 35305,
+        "supportBuilds": 11810,
+        "wheelTests": 100,
+        "selectionTests": 717,
+        "splits": 1072
+      },
+      "steps": 68
+    },
+    "capacity-cost": {
+      "witness": 121,
+      "unresolved": 0,
+      "c": {
+        "visits": 195052,
+        "pruned": 36011,
+        "capacityChecks": 348955,
+        "crtTrials": 2428933,
+        "axisTests": 0,
+        "factorDivisions": 55387,
+        "supportHits": 35305,
+        "supportBuilds": 11810,
+        "wheelTests": 100,
+        "selectionTests": 717,
+        "splits": 1072
+      },
+      "steps": 68
+    }
+  },
+  "larger": {
+    "witness": 25,
+    "unresolved": 0,
+    "c": {
+      "visits": 1174814,
+      "pruned": 271163,
+      "capacityChecks": 2169210,
+      "crtTrials": 40109081,
+      "axisTests": 0,
+      "factorDivisions": 125241,
+      "supportHits": 112457,
+      "supportBuilds": 24644,
+      "wheelTests": 99,
+      "selectionTests": 1089,
+      "splits": 309
+    }
+  },
+  "capControl": "unresolved",
+  "atlasSlots": 16383
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 2245,
+  "finite_mixtures": 64,
+  "scope": "Exact spectral plateau cancellation, support controls, and explicit gapless inverse-square spectral comparator; not a Wilson measure or physical gap proof.",
+  "script_commit": "841d9a9cccacc5da122064fdc6856a851a5bfe42",
+  "script_blob": "e7abb4a82a6a38b479eb08287a01129adb456025",
+  "proof_commit": "8566af417b8e45818649c366013bd78fce31139b",
+  "local_command": "OPENBLAS_NUM_THREADS=1 timeout 90s python check_ym_terminal_phase_increment.py",
+  "exit_code": 0
+}

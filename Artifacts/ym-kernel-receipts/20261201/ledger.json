@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-01",
+  "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
+  "branch_head_before_commit": "c3e11c4227669341d336163543f841bf02050a5f",
+  "scope": "E1 original SUN finite-cylinder real Cauchy construction and five scoped dependency repairs, reconciled onto the current PR head; broad regression is incomplete and is not claimed as passed",
+  "clay_flags": {
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "receipts": [
+    {
+      "id": "light98",
+      "path": "Artifacts/ym-kernel-receipts/20261201/light98-e1-real-cauchy-c3e11c.log",
+      "full_log": "Artifacts/ym-kernel-receipts/20261201/light98-e1-real-cauchy-c3e11c.full.log",
+      "target": "DASHI/Physics/YangMills/YMClayE1OriginalSUNFiniteCylinderLawsExact.agda",
+      "declarations": [
+        "constructActualNativeFiniteIntegration",
+        "realCutoffAdvance",
+        "realCutoffTail",
+        "realCutoffDifferenceBelowTail",
+        "physicalConstantConverges",
+        "physicalConvergenceCongruent",
+        "nativeSUNAsDependentE1Source",
+        "originalWilsonCylinderConverges"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL",
+      "exit_code": 0,
+      "warnings": [
+        "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
+      ],
+      "source_sha256": {
+        "DASHI/Physics/YangMills/YMClayE1OriginalSUNFiniteCylinderLawsExact.agda": "618cbd566300ef2cdcf9d8be31aeddae89c78d9a3c5b1a2d197559e3867230da",
+        "DASHI/Physics/YangMills/YMClayE1OriginalSUNDependentCylinderExact.agda": "3c12ac263e9ce2f6e938f318566ad191bdc7e13d23be9e6312df1e0b690c7055",
+        "DASHI/Physics/YangMills/YMClayOriginalVariableWilsonCovarianceSourceExact.agda": "fdfa6c57c8a0b55e5eae0e8ff165d183b0abc31f9fd81a407b6cc327b8e1f8bb",
+        "DASHI/Physics/YangMills/YMClayOriginalWilsonFiniteTwoSourceJetExact.agda": "1058f52d4a5e35499df1cd527103160b19f3c0ab361bbf0c440feb62737cb537",
+        "DASHI/Physics/YangMills/YangMillsFinitePhysicalMeasureLimitExact.agda": "ac80d1c44dcff3d596c2a037d0f15ff32152c2e9e0245c377aa0eb80421b8b73"
+      },
+      "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1OriginalSUNFiniteCylinderLawsExact.agda"
+    },
+    {
+      "id": "light99",
+      "path": "Artifacts/ym-kernel-receipts/20261201/light99-e1-normalized-refinement-cauchy-20261201.log",
+      "target": "DASHI/Physics/YangMills/YMClayE1OriginalNormalizedRefinementCauchyExact.agda",
+      "base_accepted_head": "c3e11c4227669341d336163543f841bf02050a5f",
+      "local_ledger_head_at_check": "4c1c5b4ff232322c1a783d27d86f4203f2dd59b1",
+      "declarations": [
+        "ActualNormalizedRefinementSource",
+        "actualSelectedCauchyFromSource",
+        "actualSelectedCauchyFromCanonicalIncrement",
+        "actualSelectedZeroSource",
+        "actualSelectedOneSource",
+        "actualSelectedZeroCauchy",
+        "actualSelectedOneCauchy",
+        "physicalCauchyFromConverges",
+        "actualSelectedCauchyFromConvergence",
+        "actualSelectedCauchyFromSelectedConvergence"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL",
+      "exit_code": 0,
+      "warnings": [
+        "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
+      ],
+      "source_sha256": {
+        "DASHI/Physics/YangMills/YMClayE1OriginalNormalizedRefinementCauchyExact.agda": "57f92a08077b3ec45a00d862f7048975983f7c34b41e6d8408b754d3441043be"
+      },
+      "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1OriginalNormalizedRefinementCauchyExact.agda"
+    }
+  ],
+  "remaining_assumptions": [
+    "CertifiedSUNMatrixTheory and SUNMatrixRealTrace authority",
+    "StrictPositiveRealExponential and OneLinkStrictlyPositiveIntegration authority",
+    "balabanAction and oneLinkHaar authority",
+    "the legacy DASHI.Foundations.RealAnalysisAxioms real carrier and order/division laws; this is not a constructive Archimedean completion",
+    "actual normalized marked-source adjacent increment estimates and uniform tail vanishing over physical refinement and volume",
+    "no physical continuum, spectral gap, OS positivity, or Clay promotion is established by light98"
+  ]
+}

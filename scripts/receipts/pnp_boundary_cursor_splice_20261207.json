@@ -1,0 +1,15 @@
+{
+  "source": "ab2506f7509549247bffa907f9e7f3254abde810",
+  "status": "PASS",
+  "scope": "finite JS differential model of Lean MCSP Machine, no native elaboration or lower-bound proof",
+  "machines": 12,
+  "runs": 3072,
+  "pairs": 1967344,
+  "compatible": 1727056,
+  "overlap": 332304,
+  "splices": 1727056,
+  "negative": 240288,
+  "cursorStay": 10673,
+  "charged": 3072,
+  "maxCross": 3
+}

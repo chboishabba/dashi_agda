@@ -1,0 +1,22 @@
+@startuml
+title PNP §108 — local syndrome overlap acquisition
+skinparam monochrome true
+start
+:Partition original column occurrences;
+:Build bounded local syndrome images and sign sections;
+:Build block–equation incidence graph;
+:Separate connected components;
+repeat
+  :Choose spanning tree and cut non-tree incidences;
+  :Enumerate ternary values only on this component's cut;
+  :Propagate exact block and conservation messages;
+  if (Consistent section?) then (yes)
+    :Reopen original signs in this component;
+  else (no)
+    :Return EMPTY only after all admitted cut values fail;
+    stop
+  endif
+repeat while (More components?) is (yes)
+:Verify every original source row;
+stop
+@enduml

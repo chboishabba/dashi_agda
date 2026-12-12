@@ -93,6 +93,17 @@ inverseCouplingFromElevenConvention : ∀ casimirAdjoint →
 inverseCouplingFromElevenConvention casimirAdjoint =
   solveElevenConvention casimirAdjoint
 
+-- Metric conversion: if the invariant inner product is divided by a
+-- positive factor m, the orthonormal-basis adjoint Casimir is multiplied
+-- by m.  E.g. standard SU(N) -2 Tr versus native -Tr/N has m = 2N.
+-- This algebra transports the rational coefficient only; a physical step
+-- also needs the selected log(blocking)/pi^2 and coupling orientation.
+inverseCouplingCoefficientMetricRescale :
+  ∀ metricFactor casimirAdjoint →
+  pureYMInverseCouplingCoefficient (metricFactor * casimirAdjoint)
+  ≡ metricFactor * pureYMInverseCouplingCoefficient casimirAdjoint
+inverseCouplingCoefficientMetricRescale = ℚRing.solve-∀
+
 record PureYMOneLoopConvention : Set where
   constructor pureYMConvention
   field
@@ -126,6 +137,10 @@ betaZeroOverEightEqualsElevenOverTwentyFourLevel = machineChecked
 pureYMWilsonConventionLedgerLevel : ProofLevel
 pureYMWilsonConventionLedgerLevel = machineChecked
 
+-- Historical alias: this returns only the rational coefficient of 1/pi²
+-- per unit log(mu), NOT an evaluated finite RG plaquette coefficient.
+-- To feed the CMP109 recurrence use the actual normalized step and its
+-- finite remainder, with u_k - u_(k+1) positive in the UV convention.
 localizedPlaquetteCoefficientOfExactRGStep : ℚ → ℚ
 localizedPlaquetteCoefficientOfExactRGStep casimirAdjoint =
   pureYMInverseCouplingCoefficient casimirAdjoint

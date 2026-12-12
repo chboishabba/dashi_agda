@@ -1,4 +1,8 @@
-{-# OPTIONS --safe #-}
+-- This original physical-source module imports RealAnalysisAxioms,
+-- which exposes an explicitly postulated Real carrier and ring/order laws.
+-- The declarations are conditional on that authority and MUST NOT claim
+-- Agda --safe or axiom-free acceptance. A separate Bishop-only safe
+-- source is checked independently.
 module DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact where
 
 open import Agda.Builtin.Equality using (_≡_)
@@ -24,14 +28,10 @@ import DASHI.Physics.YangMills.YangMillsCMP119WilsonGibbsHaarActionRound443Exact
 -- supplying the actual exponential density.
 ------------------------------------------------------------------------
 
-record StrictPositiveRealExponential : Set₁ where
-  field
-    expReal : ℝ → ℝ
-    expPositive :
-      ∀ value →
-      0ℝ <ℝ expReal value
-
-open StrictPositiveRealExponential public
+-- Re-export the single original exponential authority. The variable
+-- periodic Wilson source and this historical CMP attachment must not
+-- use distinct nominal records with identical fields.
+open import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact public
 
 record WilsonGibbsExponentialDensityAttachment
     {Configuration Action : Set}

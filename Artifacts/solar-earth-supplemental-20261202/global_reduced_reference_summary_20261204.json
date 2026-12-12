@@ -1,0 +1,269 @@
+{
+  "scope": "RECONSTRUCTED_DONOR_REFERENCE_NOT_PHYSICAL_ADMISSION",
+  "implementation": "3340eed21354fc8547d29f42e7575a2151b39047",
+  "input": {
+    "profile_git_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "profile_exact": true,
+    "coeff_original_blob": "e44c9f2822a8fa9034b1745c1cf2d0cc5166e018",
+    "coeff_count": 195,
+    "coefficient_fnv64_binary64_le": "c004d68a079ed60e",
+    "checksum_matched": true,
+    "full_mapping_json_not_replayed": true
+  },
+  "execution": {
+    "cpu": "local Python NumPy/SciPy/Numba, one BLAS thread; extracted/reconstructed functions, not exact complete module run",
+    "lmax": 3,
+    "boundary_coordinates": 90,
+    "source_channels": 60,
+    "frequency_count": 11,
+    "profiles": 3,
+    "resolutions": 3,
+    "loaded_and_unloaded_solved": 198,
+    "elapsed_s": [
+      3.7460259900001347,
+      10.899905531000059
+    ],
+    "timing_scope": "excludes initial coarse trace and Numba compilation; not benchmark against distributed solver"
+  },
+  "geometry": [
+    {
+      "labels": 36,
+      "segments": 24,
+      "step_m": 500,
+      "max_flux_error": 4.967492528429318e-8,
+      "flight_time_s": [
+        0.00990816944676418,
+        0.1380313500856381
+      ]
+    },
+    {
+      "labels": 144,
+      "segments": 48,
+      "step_m": 250,
+      "max_flux_error": 7.952986091908087e-8,
+      "flight_time_s": [
+        0.007571166079298734,
+        0.1734452460945493
+      ]
+    },
+    {
+      "labels": 576,
+      "segments": 96,
+      "step_m": 125,
+      "max_flux_error": 9.270898804203398e-8,
+      "flight_time_s": [
+        0.0069837888693784645,
+        0.1860088957342483
+      ]
+    }
+  ],
+  "convergence_max_relative_frobenius": [
+    {
+      "scattering": 0.6921815344677911,
+      "receiver": 0.6858391924519992,
+      "environment": 0.5258947468219584,
+      "admitted": 0.5258919506528266,
+      "X": 0.3312171528083759
+    },
+    {
+      "scattering": 0.48947806780194364,
+      "receiver": 0.4764801927393367,
+      "environment": 0.3486967587044796,
+      "admitted": 0.3486954054638286,
+      "X": 0.22627526714330032
+    }
+  ],
+  "max_ledger": 5.030283545855397e-15,
+  "max_residual": 7.157019120072311e-16,
+  "columns": [
+    "f_Hz",
+    "median_lower_receiver",
+    "median_lower_admitted",
+    "median_upper_receiver",
+    "median_upper_admitted",
+    "day_lower_receiver",
+    "day_lower_admitted",
+    "day_upper_receiver",
+    "day_upper_admitted",
+    "night_lower_receiver",
+    "night_lower_admitted",
+    "night_upper_receiver",
+    "night_upper_admitted"
+  ],
+  "fine_rows": [
+    [
+      0.01,
+      0.0615389319,
+      0.4470585926,
+      0.0001346492,
+      0.18006831,
+      2.62e-8,
+      0.0658876932,
+      4.61e-8,
+      0.1790411138,
+      0.0055677999,
+      0.3127517522,
+      0.0001345275,
+      0.1801723691
+    ],
+    [
+      0.1,
+      0.0644435234,
+      0.4634453803,
+      0.0085194113,
+      0.2438965769,
+      6e-10,
+      0.0714469713,
+      3.726e-7,
+      0.1883344003,
+      0.0083728123,
+      0.3311799843,
+      0.0081109246,
+      0.2473564007
+    ],
+    [
+      1,
+      0.0846261114,
+      0.5359492607,
+      0.0363909297,
+      0.343345367,
+      0,
+      0.1228461311,
+      0.0000016869,
+      0.2130459789,
+      0.0248988269,
+      0.4114281252,
+      0.0274975923,
+      0.3322134645
+    ],
+    [
+      3,
+      0.0772635509,
+      0.4795306319,
+      0.0247115652,
+      0.2785581575,
+      0,
+      0.1981411505,
+      0.0000024002,
+      0.197038781,
+      0.0278938264,
+      0.4397864777,
+      0.0176706176,
+      0.2682383166
+    ],
+    [
+      5,
+      0.05780665,
+      0.379301037,
+      0.0150056155,
+      0.2995172986,
+      0,
+      0.2295419743,
+      0.0000020175,
+      0.2533771137,
+      0.0248057456,
+      0.4429017375,
+      0.0105116096,
+      0.2926641807
+    ],
+    [
+      7.83,
+      0.0352447087,
+      0.2972320187,
+      0.0102129684,
+      0.4465742298,
+      0,
+      0.2546938827,
+      0.0000018567,
+      0.4196570907,
+      0.0197747175,
+      0.4376327481,
+      0.0070670322,
+      0.4420418985
+    ],
+    [
+      10,
+      0.0230954916,
+      0.2814329098,
+      0.0231955498,
+      0.50210568,
+      0,
+      0.2742378763,
+      0.0000076833,
+      0.431710671,
+      0.014756999,
+      0.4418461606,
+      0.0175813078,
+      0.4935776601
+    ],
+    [
+      14.3,
+      0.0134283359,
+      0.1895375984,
+      0.0073410182,
+      0.6312445875,
+      0,
+      0.2209833665,
+      0.0000021399,
+      0.615896847,
+      0.0109630461,
+      0.3018851974,
+      0.0053689503,
+      0.6287294317
+    ],
+    [
+      20,
+      0.0066742227,
+      0.1838141809,
+      0.0123595579,
+      0.677629295,
+      0,
+      0.2031791445,
+      0.0000052542,
+      0.6515268399,
+      0.0052871576,
+      0.1784054261,
+      0.0096611976,
+      0.6742190299
+    ],
+    [
+      26,
+      0.0034023402,
+      0.2630707137,
+      0.037891625,
+      0.7184318238,
+      0,
+      0.2530478463,
+      0.0000293278,
+      0.6158283733,
+      0.0021025938,
+      0.2051301758,
+      0.0323836824,
+      0.7106104766
+    ],
+    [
+      32,
+      0.0026372382,
+      0.0758610581,
+      0.0031401647,
+      0.7197976167,
+      0,
+      0.11775609,
+      0.0000016215,
+      0.7146021662,
+      0.0017008726,
+      0.0620763127,
+      0.0026796453,
+      0.7192665291
+    ]
+  ],
+  "rounding": "10 decimal places; zero entries can be below rounding precision, not mathematical zero",
+  "full_matrices_local_not_committed": true,
+  "full_exact_module": false,
+  "distributed_crosscheck_new": false,
+  "physical_admission": false,
+  "physical_net": "UNKNOWN",
+  "observed_source_covariance": null,
+  "physical_local_state": null,
+  "ci": false
+}

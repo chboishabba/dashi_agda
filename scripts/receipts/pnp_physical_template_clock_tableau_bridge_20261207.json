@@ -1,0 +1,12 @@
+{
+  "source": "5ce5af69b505d1a337948ac3f975b3310407c661",
+  "method": "local V8 exact source finite table controls",
+  "cases": 4,
+  "bitChecks": 423,
+  "clockMarkers": 35,
+  "fullTableaux": 3,
+  "comparisons": 6,
+  "maxSteps": 22616288,
+  "maxExtent": 5082,
+  "gateStageSteps": 530049
+}

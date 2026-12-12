@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Physics.Closure.NSTriadKNComplex3ExactCarrier where
 
 open import Agda.Primitive using (Level; lsuc)

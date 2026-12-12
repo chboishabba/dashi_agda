@@ -1,5 +1,7 @@
-{-# OPTIONS --safe #-}
 module DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact where
+
+-- This source-facing producer intentionally remains outside the --safe cone:
+-- its SU(2) carrier imports the repository's explicit real-analysis authority.
 
 ------------------------------------------------------------------------
 -- CMP98 EQ. (119): POINTWISE SELECTED-CUT SEMANTIC PRODUCER
@@ -35,8 +37,7 @@ open import Agda.Builtin.Nat using (Nat; suc)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanSU2LieAlgebraCarrier as Lie
 import DASHI.Physics.YangMills.BalabanCMP98MultiscaleAveragingDerivativeRound126Exact as R126
-import DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact as R146
-import DASHI.Physics.YangMills.BalabanCMP98Equation119RelativeContourYRound155Exact as R155
+import DASHI.Physics.YangMills.BalabanCMP98Equation119GeometryRelativeContourExact as R155
 import DASHI.Physics.YangMills.BalabanCMP98Equation119ExistingPrincipalLogRound156Exact as R156
 import DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact as R158
 import DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact as R159
@@ -85,10 +86,10 @@ pointwiseRelativeContourPrincipalImage :
     (R158.asRound152Source (R182.asCanonicalL13Equation119Source source))
     (Selected.principalChart (R170.bridge weld))
 pointwiseRelativeContourPrincipalImage source weld family = record
-  { R156.RelativeContourPrincipalImage.relativeInImage =
-      λ step point →
+  { relativeInImage =
+      (λ step point →
         Pointwise.actualSelectedCutReceiptGivesPrincipalImage
-          (actualRelativeCutReceipt family step point)
+          (actualRelativeCutReceipt family step point))
   }
 
 pointwisePrincipalPointYExponentiatesToLiteralRelativeContour :

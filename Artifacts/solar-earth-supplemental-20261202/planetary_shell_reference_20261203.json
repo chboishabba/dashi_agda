@@ -1,0 +1,59 @@
+{
+  "scope": "NORMALIZED_SHEET_REFERENCE_NOT_EARTH_CALIBRATION",
+  "vertices": 1026,
+  "edges": 3072,
+  "faces": 2048,
+  "conjugate_pairs": 481,
+  "area": 12.526479868698956,
+  "baseline": {
+    "source_work": 1.8182643858276575,
+    "source_loss": 1.6543180423250263,
+    "sheet_loss": 0.16394634350263113,
+    "conjugate_loss": 6.81926270173781e-33,
+    "ledger": 2.7755575615628907e-17,
+    "current_residual": 1.6661268386444243e-15
+  },
+  "variant": {
+    "source_work": 1.8030475190330135,
+    "source_loss": 1.6295261773014549,
+    "sheet_loss": 0.17348391493245657,
+    "conjugate_loss": 0.000037426799101954486,
+    "ledger": 1.1487799643841723e-16,
+    "current_residual": 1.5485087200056355e-15
+  },
+  "modal_fit": {
+    "lmax": 9,
+    "rank": 198,
+    "columns": 198,
+    "base_J": {
+      "relative_residual": 0.0881798876493358,
+      "poloidal": 0.7098447808347146,
+      "toroidal": 0.29015521916528525,
+      "exact_369": 0.0000026395978535406017,
+      "c3_invariant": 0.00014854994175165267,
+      "m1": 0.9996664802477501
+    },
+    "variant_J": {
+      "relative_residual": 0.08464779029472254,
+      "poloidal": 0.684967193540685,
+      "toroidal": 0.31503280645931464,
+      "exact_369": 0.0000026517799677071074,
+      "c3_invariant": 0.00018551568026194717,
+      "m1": 0.9996105382442565
+    },
+    "delta_J": {
+      "relative_residual": 0.19724671599534946,
+      "poloidal": 0.0440255639376169,
+      "toroidal": 0.9559744360623831,
+      "exact_369": 0.0000088789515905927,
+      "c3_invariant": 0.00046168530879123367,
+      "m1": 0.9993979278225552
+    }
+  },
+  "local_blobs": {
+    "solver": "13daf2bed085414df0ab890f69c0d13a471ca527",
+    "viewer": "60abb4aa0a38d695a01b5103420cc72c254eeae2",
+    "modes": "a3d7e49297488cb2b7e3a94e69d392cad43668e7"
+  },
+  "physical_admission": false
+}

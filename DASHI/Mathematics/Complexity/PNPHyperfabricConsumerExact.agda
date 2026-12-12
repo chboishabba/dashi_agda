@@ -1,0 +1,625 @@
+module DASHI.Mathematics.Complexity.PNPHyperfabricConsumerExact where
+
+open import DASHI.Core.Prelude
+open import Agda.Builtin.String using (String)
+import DASHI.Core.BidiResidualApproximationExact as Bidi
+import DASHI.Reasoning.HistoryTimeIndexedConsumerFibreExact as HT
+import DASHI.Core.GovernedIndexedResidualCubeExact as Q
+
+-- Specialization of the EXISTING history/time hyperfabric. No new residual
+-- carrier, resolution or independent abstract proof architecture.
+module Actual (X Time Key Decision Version : Set)
+  (key : Time → X → Key)
+  (consumer : Time → X → Decision)
+  (version : Time → Version) where
+
+  surface : HT.HistoryTimeConsumerFibreSurface
+  surface = HT.historyTimeConsumerFibreSurface
+    X Time X Decision Version
+    (λ x t y → key t y ≡ key t x)
+    (λ x t → consumer t)
+    (λ x t → version t)
+    "original same-key fibre" "actual consumer at epoch" "consumer version"
+
+  -- The anchor is the history coordinate, the epoch is the time coordinate.
+  preserves : (t : Time) → Set
+  preserves t = ∀ x y → key t x ≡ key t y → consumer t x ≡ consumer t y
+
+  closesAll : (t : Time) → Set
+  closesAll t = ∀ x → HT.ConsumerClosedAt surface x t
+
+  preservesToClosure : ∀ t → preserves t → closesAll t
+  preservesToClosure t h x y z hy hz = h y z (trans hy (sym hz))
+
+  closureToPreserves : ∀ t → closesAll t → preserves t
+  closureToPreserves t h x y eq = h x x y refl (sym eq)
+
+  obstruction : ∀ t x y → key t x ≡ key t y →
+    (consumer t x ≡ consumer t y → ⊥) →
+    HT.ConsumerClosedAt surface x t → ⊥
+  obstruction t x y eq ne closed = ne (closed x y refl (sym eq))
+
+  -- Same surface at each existing five-index cube coordinate. Cross-index
+  -- consumer revision or commuting faces still require their own receipts.
+  indexedClosure : ∀ {Depth Frob : Set} →
+    Q.Index X Time Depth Frob Version → Set
+  indexedClosure k = HT.ConsumerClosedAt surface (Q.Index.history k) (Q.Index.time k)
+
+  indexedVersionAligned : ∀ {Depth Frob : Set} →
+    Q.Index X Time Depth Frob Version → Set
+  indexedVersionAligned k = Q.Index.version k ≡ version (Q.Index.time k)
+
+
+-- §131: literal incidence specialization of the existing typed Hyperfabric.
+-- Scope vertices own local assignments; original variable edges own shared bits.
+-- No functional extensionality or proof irrelevance is assumed.
+import DASHI.Reasoning.TypedHyperfabricCore as H
+import DASHI.Reasoning.TypedHyperfabricConsumerReductionBridgeExact as SR
+
+module Incidence (Scope Var : Set)
+  (Inc : Scope → Var → Set)
+  (Accept : (s : Scope) → ((v : Var) → Inc s v → Bool) → Set)
+  (respect : (s : Scope) →
+    (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) → Accept s a → Accept s b) where
+
+  record Local (s : Scope) : Set where
+    field
+      localValue : (v : Var) → Inc s v → Bool
+      localOK : Accept s localValue
+  open Local
+
+  fabric : H.TypedHyperfabric Scope Var
+  fabric = record
+    { vertexStalk = Local
+    ; edgeStalk = λ _ → Bool
+    ; incidence = Inc
+    ; restrict = λ {vertex} {edge} i a → localValue a edge i
+    ; edgeProvenance = λ _ → "original Boolean incidence coordinate" ∷ []
+    ; edgeSalience = λ _ → 1
+    ; fabricLabel = "source signed conservation / crossing Hyperfabric"
+    }
+
+  Feasible : (Var → Bool) → Set
+  Feasible x = ∀ s → Accept s (λ v _ → x v)
+
+  realize : (x : Var → Bool) → Feasible x → H.GlobalSection fabric
+  realize x ok = record
+    { vertexValue = λ s → record
+        { localValue = λ v _ → x v
+        ; localOK = ok s
+        }
+    ; edgeValue = x
+    ; compatible = λ _ → refl
+    ; sectionReceipt = "original assignment; local acceptance and shared bits"
+    }
+
+  reopen : H.GlobalSection fabric → Var → Bool
+  reopen sec = H.edgeValue sec
+
+  reopenOK : (sec : H.GlobalSection fabric) → Feasible (reopen sec)
+  reopenOK sec s =
+    respect s (localValue (H.vertexValue sec s))
+      (λ v _ → reopen sec v)
+      (λ v i → H.compatible sec i)
+      (localOK (H.vertexValue sec s))
+
+  reopenRealize : (x : Var → Bool) (ok : Feasible x) (v : Var) →
+    reopen (realize x ok) v ≡ x v
+  reopenRealize x ok v = refl
+
+  realizeReopenLocal : (sec : H.GlobalSection fabric)
+    (s : Scope) (v : Var) (i : Inc s v) →
+    localValue (H.vertexValue (realize (reopen sec) (reopenOK sec)) s) v i
+    ≡ localValue (H.vertexValue sec s) v i
+  realizeReopenLocal sec s v i = sym (H.compatible sec i)
+
+  selected : SR.SelectedSectionCarrier fabric
+  selected = SR.selected-section-carrier
+    (Σ (Var → Bool) Feasible)
+    (λ code → realize (proj₁ code) (proj₂ code))
+    "Set-sized feasible original assignment"
+
+-- Concrete signed occurrence predicate. Repeated occurrences are retained.
+-- Normalization and exact-one recognition are separate source proofs.
+data ScopeRule : Set where
+  exactlyOne atLeastOne : ScopeRule
+
+signedTruthCount : Bool → Bool → Nat
+signedTruthCount true true = 1
+signedTruthCount true false = 0
+signedTruthCount false true = 0
+signedTruthCount false false = 1
+
+ruleOK : ScopeRule → Nat → Set
+ruleOK exactlyOne n = n ≡ 1
+ruleOK atLeastOne n = 1 ≤ n
+
+module SignedSource (Scope Var : Set) (Inc : Scope → Var → Set)
+  (rule : Scope → ScopeRule)
+  (occurrences : (s : Scope) → List ((Σ Var (Inc s)) × Bool)) where
+
+  count : ∀ {s} → ((v : Var) → Inc s v → Bool) →
+    List ((Σ Var (Inc s)) × Bool) → Nat
+  count a [] = 0
+  count a (((v , i) , sign) ∷ xs) =
+    signedTruthCount sign (a v i) + count a xs
+
+  countCong : ∀ {s} (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) →
+    (xs : List ((Σ Var (Inc s)) × Bool)) →
+    count a xs ≡ count b xs
+  countCong a b eq [] = refl
+  countCong a b eq (((v , i) , sign) ∷ xs) =
+    cong₂ _+_ (cong (signedTruthCount sign) (eq v i))
+      (countCong a b eq xs)
+
+  accept : (s : Scope) → ((v : Var) → Inc s v → Bool) → Set
+  accept s a = ruleOK (rule s) (count a (occurrences s))
+
+  respect : (s : Scope) (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) → accept s a → accept s b
+  respect s a b eq =
+    subst (ruleOK (rule s)) (countCong a b eq (occurrences s))
+
+  module Fabric = Incidence Scope Var Inc accept respect
+
+
+-- §132: exact cofactor join/reopen on the existing section consumer.
+-- The retained interface is shared by every active factor. The untouched
+-- factors are independent of the eliminated Bool, not of the interface.
+import DASHI.Crypto.ConstraintCouplingSearchExact as Coupling
+
+module Bucket (Port Rest : Set)
+  (Active : Bool → Port → Set)
+  (Untouched : Port → Rest → Set) where
+
+  Original : Port → Rest → Set
+  Original p r = Σ Bool (λ b → Active b p × Untouched p r)
+
+  Contracted : Port → Rest → Set
+  Contracted p r = (Active false p ⊎ Active true p) × Untouched p r
+
+  contract : ∀ {p r} → Original p r → Contracted p r
+  contract (false , (a , t)) = inj₁ a , t
+  contract (true , (a , t)) = inj₂ a , t
+
+  reopenBucket : ∀ {p r} → Contracted p r → Original p r
+  reopenBucket (inj₁ a , t) = false , (a , t)
+  reopenBucket (inj₂ a , t) = true , (a , t)
+
+  reopenContract : ∀ {p r} (x : Original p r) →
+    reopenBucket (contract x) ≡ x
+  reopenContract (false , (a , t)) = refl
+  reopenContract (true , (a , t)) = refl
+
+  contractReopen : ∀ {p r} (x : Contracted p r) →
+    contract (reopenBucket x) ≡ x
+  contractReopen (inj₁ a , t) = refl
+  contractReopen (inj₂ a , t) = refl
+
+-- Boolean table entry and selected existential witness. The choice is
+-- deterministic (false before true); it need not recover a previous
+-- arbitrary hidden choice if both cofactors hold.
+joinBit : Bool → Bool → Bool
+joinBit false b = b
+joinBit true b = true
+
+module BooleanBucket (Port : Set) (a : Bool → Port → Bool) where
+
+  contractedBit : Port → Bool
+  contractedBit p = joinBit (a false p) (a true p)
+
+  selectBit : (p : Port) → contractedBit p ≡ true →
+    Σ Bool (λ b → a b p ≡ true)
+  selectBit p h with a false p in eq
+  ... | false = true , h
+  ... | true = false , eq
+
+  soundBit : (p : Port) (b : Bool) → a b p ≡ true →
+    contractedBit p ≡ true
+  soundBit p false h rewrite h = refl
+  soundBit p true h rewrite h with a false p
+  ... | false = refl
+  ... | true = refl
+
+-- Preserve the actual existing bounded-width accounting owner. This
+-- identity does not assert that arbitrary source graphs have small bags.
+sectionBagWork : Coupling.BoundedWidthDPCertificate → Nat
+sectionBagWork = Coupling.boundedWidthDPBound
+
+sectionBagWorkExact : (c : Coupling.BoundedWidthDPCertificate) →
+  sectionBagWork c ≡
+    Coupling.bagCount c * Coupling.statesPerBag c *
+      (Coupling.transitionWorkPerState c + Coupling.reconciliationWorkPerState c)
+sectionBagWorkExact = Coupling.boundedWidthWorkIsBagStateProduct
+
+
+-- §133: fixed-cut suffix language is an actual declared consumer.
+-- At a cut, actions replace the complete remaining suffix. The prefix
+-- code must preserve every such observation, not just existential SAT.
+import DASHI.Core.ConsumerRelativeReductionKernelExact as CR
+import DASHI.Core.ConsumerRelativeReductionCanonicalBridgeExact as CB
+
+module SuffixConsumer (Prefix Suffix Code : Set)
+  (encodePrefix : Prefix → Code)
+  (accept : Prefix → Suffix → Bool)
+  (reducedAccept : Code → Suffix → Bool)
+  (factor : ∀ s r → accept s r ≡ reducedAccept (encodePrefix s) r) where
+
+  rom : CR.ConsumerRelativeReduction (Prefix × Suffix) Suffix Bool
+  rom = CR.consumerRelativeReduction
+    (Code × Suffix)
+    (λ x → encodePrefix (proj₁ x) , proj₂ x)
+    (λ r x → proj₁ x , r)
+    (λ r x → proj₁ x , r)
+    (λ x → accept (proj₁ x) (proj₂ x))
+    (λ x → reducedAccept (proj₁ x) (proj₂ x))
+    (λ r x → refl)
+    (λ x → factor (proj₁ x) (proj₂ x))
+
+  -- Arbitrary fine prefix identity is not recovered from the class alone.
+  -- This is exact reopening with the full prefix as retained residual,
+  -- distinct from selecting one acceptable new suffix.
+  exactPrefixReopening : CR.ExactResidualReopening rom
+  exactPrefixReopening = CR.exactResidualReopening
+    Prefix proj₁
+    (λ code s → s , proj₂ code)
+    (λ { (s , r) → refl })
+
+  sameLanguage : Prefix → Prefix → Set
+  sameLanguage s t = ∀ r → accept s r ≡ accept t r
+
+  codeSound : ∀ s t → encodePrefix s ≡ encodePrefix t → sameLanguage s t
+  codeSound s t eq r =
+    trans (factor s r)
+      (trans (cong (λ c → reducedAccept c r) eq) (sym (factor t r)))
+
+  codeExact :
+    (complete : ∀ s t → sameLanguage s t → encodePrefix s ≡ encodePrefix t) →
+    ∀ s t → (encodePrefix s ≡ encodePrefix t → sameLanguage s t) ×
+             (sameLanguage s t → encodePrefix s ≡ encodePrefix t)
+  codeExact complete s t = codeSound s t , complete s t
+
+-- Exact recursive language criterion: ordered cofactor pair, not
+-- unordered support or a single existential bit.
+module CofactorLanguage (R : Set) (f g : Bool → R → Bool) where
+
+  Whole : Set
+  Whole = ∀ b r → f b r ≡ g b r
+
+  Pair : Set
+  Pair = (∀ r → f false r ≡ g false r) ×
+         (∀ r → f true r ≡ g true r)
+
+  split : Whole → Pair
+  split h = h false , h true
+
+  join : Pair → Whole
+  join h false r = proj₁ h r
+  join h true r = proj₂ h r
+
+  joinSplitPointwise : (h : Whole) (b : Bool) (r : R) →
+    join (split h) b r ≡ h b r
+  joinSplitPointwise h false r = refl
+  joinSplitPointwise h true r = refl
+
+-- Unit conditioning is language-preserving only if the unit itself
+-- remains in the residual consumer. Do not erase the forced bit.
+module RetainedUnit (R : Set) (b : Bool) (F : Bool → R → Set) where
+
+  condition : ∀ {x r} → x ≡ b × F x r → x ≡ b × F b r
+  condition (eq , h) = eq , subst (λ v → F v _) eq h
+
+  reopenUnit : ∀ {x r} → x ≡ b × F b r → x ≡ b × F x r
+  reopenUnit (eq , h) = eq , subst (λ v → F v _) (sym eq) h
+
+
+-- §134: support shrink and exact discriminators on the actual suffix
+-- consumer. No assumption that arbitrary syntactic residuals merge.
+import DASHI.Core.ConsumerIndexedResidualRefinementExact as IR
+
+module PostingClosure (Var : Set)
+  (S : Var → Set)
+  (F : (Var → Bool) → Bool)
+  (depends : ∀ x y → (∀ v → S v → x v ≡ y v) → F x ≡ F y)
+  (write : (Var → Bool) → Var → Bool → Var → Bool)
+  (written : ∀ x v b → write x v b v ≡ b)
+  (untouched : ∀ x v b w → (w ≡ v → ⊥) → write x v b w ≡ x w) where
+
+  -- If a coordinate has no posting, it cannot affect this factor.
+  noPosting : ∀ x v b → (S v → ⊥) → F (write x v b) ≡ F x
+  noPosting x v b absent =
+    depends (write x v b) x
+      (λ w sw → untouched x v b w (λ eq → absent (subst S eq sw)))
+
+  -- Cofactor dependencies are contained in the original support.
+  -- The caller supplies decidable coordinate equality for the split.
+  cofactorShrink : ∀ v b x y →
+    (∀ w → S w → (w ≡ v → ⊥) → x w ≡ y w) →
+    (∀ w → (w ≡ v) ⊎ (w ≡ v → ⊥)) →
+    F (write x v b) ≡ F (write y v b)
+  cofactorShrink v b x y agree dec =
+    depends (write x v b) (write y v b) local
+    where
+    local : ∀ w → S w → write x v b w ≡ write y v b w
+    local w sw with dec w
+    ... | inj₁ refl = trans (written x v b) (sym (written y v b))
+    ... | inj₂ ne =
+      trans (untouched x v b w ne)
+        (trans (agree w sw ne) (sym (untouched y v b w ne)))
+
+-- A signed parity path is composition of Bool translations. The star
+-- representation is justified by this local transport, plus graph
+-- traversal and consistency checks in the executable receiver.
+parityShift : Bool → Bool → Bool
+parityShift false b = b
+parityShift true false = true
+parityShift true true = false
+
+parityCompose : ∀ p q b →
+  parityShift p (parityShift q b) ≡ parityShift (parityShift p q) b
+parityCompose false q b = refl
+parityCompose true false b = refl
+parityCompose true true false = refl
+parityCompose true true true = refl
+
+parityStarEdge : ∀ p q b →
+  parityShift (parityShift p q) (parityShift p b) ≡ parityShift q b
+parityStarEdge false q b = refl
+parityStarEdge true false false = refl
+parityStarEdge true false true = refl
+parityStarEdge true true b = refl
+
+module SuffixDiscriminator (Prefix Suffix Surface : Set)
+  (coarse : Prefix → Surface) (accept : Prefix → Suffix → Bool) where
+
+  actualCollision : ∀ s t r → coarse s ≡ coarse t →
+    (accept s r ≡ accept t r → ⊥) →
+    IR.ConsumerRelevantCollision coarse (λ x → accept x r)
+  actualCollision s t r eq ne =
+    IR.consumer-relevant-collision s t eq ne
+
+  cannotMerge : ∀ {Code : Set} (encode : Prefix → Code) →
+    (∀ s t → encode s ≡ encode t → ∀ r → accept s r ≡ accept t r) →
+    ∀ s t r → (accept s r ≡ accept t r → ⊥) →
+    encode s ≡ encode t → ⊥
+  cannotMerge encode sound s t r ne eq = ne (sound s t eq r)
+
+
+-- §135: retain the actual source obstruction rather than a dead cut ID.
+-- A selected core is impossible under the original valid assignment
+-- consumer, independently of any variable order or residual encoding.
+module SelectedCore (Var Assignment : Set)
+  (Valid : Assignment → Set)
+  (Selected : Assignment → Var → Set) where
+
+  Contains : (Var → Set) → Assignment → Set
+  Contains C x = ∀ v → C v → Selected x v
+
+  Dead : (Var → Set) → Set
+  Dead C = ∀ x → Valid x → Contains C x → ⊥
+
+  transportDead : ∀ {C P : Var → Set} →
+    Dead C → (∀ v → C v → P v) → Dead P
+  transportDead dead includes x ok p =
+    dead x ok (λ v c → p v (includes v c))
+
+  Extend : (Var → Set) → Var → Var → Set
+  Extend C t v = C v ⊎ (v ≡ t)
+
+  extendContains : ∀ {C : Var → Set} {x t} →
+    Contains C x → Selected x t → Contains (Extend C t) x
+  extendContains p hit v (inj₁ c) = p v c
+  extendContains p hit v (inj₂ refl) = hit
+
+  -- All original row alternatives, not only the surviving candidates,
+  -- must be represented. A source row supplies an actual selected t.
+  rowExhaust : ∀ {C Row : Var → Set} →
+    (∀ x → Valid x → Σ Var (λ t → Row t × Selected x t)) →
+    (∀ t → Row t → Dead (Extend C t)) →
+    Dead C
+  rowExhaust choose reject x ok p with choose x ok
+  ... | t , (member , hit) =
+    reject t member x ok (extendContains p hit)
+
+  blockedAlternative : ∀ {C : Var → Set} (u t : Var) →
+    C u →
+    (∀ x → Valid x → Selected x u → Selected x t → ⊥) →
+    Dead (Extend C t)
+  blockedAlternative u t inCore conflict x ok p =
+    conflict x ok (p u (inj₁ inCore)) (p t (inj₂ refl))
+
+  -- A child proof independent of the newly selected t can be returned
+  -- directly to the ancestor that already contains its core.
+  ancestorBackjump : ∀ {C P : Var → Set} →
+    Dead C → (∀ v → C v → P v) → Dead P
+  ancestorBackjump = transportDead
+
+  -- This is the suffix-consumer zero-language transport. Prefix
+  -- realization is required; merely sharing a coarse code is not enough.
+  module Residual (Prefix Suffix : Set)
+    (realize : Prefix → Suffix → Assignment)
+    (accept : Prefix → Suffix → Set)
+    (sound : ∀ s r → accept s r → Valid (realize s r)) where
+
+    zeroLanguage : ∀ {C : Var → Set} (s : Prefix) →
+      Dead C →
+      (∀ r → Contains C (realize s r)) →
+      ∀ r → accept s r → ⊥
+    zeroLanguage s dead retained r ok =
+      dead (realize s r) (sound s r ok) (retained r)
+
+    -- Add the globally entailed obstruction to the actual consumer
+    -- before quotienting, without relying on a representative prefix.
+    retainsClause : ∀ {C : Var → Set} s r →
+      Dead C → accept s r →
+      accept s r × (Contains C (realize s r) → ⊥)
+    retainsClause s r dead ok =
+      ok , dead (realize s r) (sound s r ok)
+
+    forgetClause : ∀ {C : Var → Set} s r →
+      accept s r × (Contains C (realize s r) → ⊥) →
+      accept s r
+    forgetClause s r = proj₁
+
+    -- The representative need not be an injective encoding of all
+    -- prefixes. Its language must be pointwise equal to the others.
+    deadRepresentative : ∀ s t →
+      (∀ r → accept t r → accept s r) →
+      (∀ r → accept s r → ⊥) →
+      ∀ r → accept t r → ⊥
+    deadRepresentative s t same dead r ok = dead r (same r ok)
+
+
+-- §136: signed original-coordinate obstructions and generation-bound
+-- extension lookup. These specialize the §135 owner, not a new quotient.
+module SignedCutObstruction (Var Assignment : Set)
+  (Valid : Assignment → Set) (value : Assignment → Var → Bool) where
+
+  Literal : Set
+  Literal = Var × Bool
+
+  Holds : Assignment → Literal → Set
+  Holds x l = value x (proj₁ l) ≡ proj₂ l
+
+  module Core = SelectedCore Literal Assignment Valid Holds
+
+  trueNotFalse : true ≡ false → ⊥
+  trueNotFalse ()
+
+  blockedRejected : ∀ {C : Literal → Set} t →
+    C (t , false) → Core.Dead (Core.Extend C (t , true))
+  blockedRejected t rejected x ok p =
+    trueNotFalse (trans (sym (p (t , true) (inj₂ refl)))
+      (p (t , false) (inj₁ rejected)))
+
+  module Residual (Prefix Suffix : Set)
+    (realize : Prefix → Suffix → Assignment)
+    (accept : Prefix → Suffix → Set)
+    (sound : ∀ s r → accept s r → Valid (realize s r)) where
+
+    -- Retained units need only hold on accepting continuations.
+    zeroWithUnits : ∀ {C : Literal → Set} s →
+      Core.Dead C →
+      (∀ r → accept s r → Core.Contains C (realize s r)) →
+      ∀ r → accept s r → ⊥
+    zeroWithUnits s dead retained r ok =
+      dead (realize s r) (sound s r ok) (retained r ok)
+
+module CoreGeneration (Generation Var Id : Set)
+  (Active : Generation → Id → Set) (Member : Id → Var → Set) where
+
+  Contained : (Var → Set) → Id → Set
+  Contained P i = ∀ v → Member i v → P v
+
+  Clean : Generation → (Var → Set) → Set
+  Clean g P = ∀ i → Active g i → Contained P i → ⊥
+
+  Extend : (Var → Set) → Var → Var → Set
+  Extend P t v = P v ⊎ (v ≡ t)
+
+  -- A hit at the same generation must lie in the added coordinate's
+  -- incidence posting. Negative membership at t is impossible.
+  newHit : ∀ {g P} i t →
+    Clean g P → Active g i → Contained (Extend P t) i →
+    (Member i t ⊎ (Member i t → ⊥)) → Member i t
+  newHit {g} {P} i t clean active hit (inj₁ yes) = yes
+  newHit {g} {P} i t clean active hit (inj₂ no) =
+    ⊥-elim (clean i active old)
+    where
+    old : Contained P i
+    old v mv with hit v mv
+    ... | inj₁ pv = pv
+    ... | inj₂ eq = ⊥-elim (no (subst (Member i) eq mv))
+
+  extensionClean : ∀ {g P} t →
+    Clean g P →
+    (∀ i → Member i t ⊎ (Member i t → ⊥)) →
+    (∀ i → Active g i → Member i t → Contained (Extend P t) i → ⊥) →
+    Clean g (Extend P t)
+  extensionClean t clean dec posting i active hit =
+    posting i active (newHit i t clean active hit (dec i)) hit
+
+import Base369 as T
+import DASHI.Foundations.Base369TriTruthField as F3
+import DASHI.Foundations.FiniteLinear.F3Subspace as L3
+
+module CutF3 where
+
+  -- Weighted row combinations use the existing Base369 field and
+  -- finite-linear distributivity. No assumption of Boolean completeness.
+  record Equation : Set where
+    constructor equation
+    field
+      row : List T.TriTruth
+      rhs : T.TriTruth
+
+  add : Equation → Equation → Equation
+  add (equation a b) (equation c d) =
+    equation (L3.zipAdd a c) (F3.triAdd b d)
+
+  scale : T.TriTruth → Equation → Equation
+  scale k (equation a b) =
+    equation (L3.scaleList k a) (F3.triMul k b)
+
+  Satisfies : List T.TriTruth → Equation → Set
+  Satisfies x (equation a b) = L3.dotList a x ≡ b
+
+  addSound : ∀ {x} a b → Satisfies x a → Satisfies x b →
+    Satisfies x (add a b)
+  addSound {x} (equation a b) (equation c d) h k =
+    trans (L3.dotAddLeft a c x) (cong₂ F3.triAdd h k)
+
+  scaleSound : ∀ {x} k a → Satisfies x a → Satisfies x (scale k a)
+  scaleSound {x} k (equation a b) h =
+    trans (L3.dotScaleLeft k a x) (cong (F3.triMul k) h)
+
+  -- Any independently reconstructed row consequence whose evaluation
+  -- is fixed by the retained literals is an exact rejecting witness.
+  module Obstruction (Var Assignment : Set)
+    (Valid : Assignment → Set) (value : Assignment → Var → Bool)
+    (embed : Assignment → List T.TriTruth) where
+    module Signed = SignedCutObstruction Var Assignment Valid value
+
+    reject : ∀ {C : Signed.Literal → Set} (a : Equation) k →
+      (∀ x → Valid x → Satisfies (embed x) a) →
+      (∀ x → Valid x → Signed.Core.Contains C x →
+        L3.dotList (Equation.row a) (embed x) ≡ k) →
+      (k ≡ Equation.rhs a → ⊥) → Signed.Core.Dead C
+    reject a k consequence fixed different x ok holds =
+      different (trans (sym (fixed x ok holds)) (consequence x ok))
+
+  -- Concrete four-row F3 separator: one coefficient survives.
+  row1 row2 row3 row4 : Equation
+  row1 = equation (T.tri-mid ∷ T.tri-low ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ []) T.tri-mid
+  row2 = equation (T.tri-mid ∷ T.tri-mid ∷ T.tri-low ∷ T.tri-mid ∷ T.tri-mid ∷ []) T.tri-mid
+  row3 = equation (T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-low ∷ T.tri-mid ∷ []) T.tri-mid
+  row4 = equation (T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-mid ∷ T.tri-low ∷ []) T.tri-mid
+
+  selector : Equation
+  selector = equation (T.tri-mid ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ []) T.tri-mid
+
+  selectorCombination : add (add row1 row2) (add row3 row4) ≡ selector
+  selectorCombination = refl
+
+  selectorSound : ∀ {x} →
+    Satisfies x row1 → Satisfies x row2 →
+    Satisfies x row3 → Satisfies x row4 → Satisfies x selector
+  selectorSound {x} h1 h2 h3 h4 =
+    subst (Satisfies x) selectorCombination
+      (addSound (add row1 row2) (add row3 row4)
+        (addSound row1 row2 h1 h2) (addSound row3 row4 h3 h4))
+
+  zeroRow : ∀ xs → L3.dotList
+    (T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ T.tri-low ∷ []) xs ≡ T.tri-low
+  zeroRow [] = refl
+  zeroRow (a ∷ []) = refl
+  zeroRow (a ∷ b ∷ []) = refl
+  zeroRow (a ∷ b ∷ c ∷ []) = refl
+  zeroRow (a ∷ b ∷ c ∷ d ∷ xs) = refl
+
+  selectorValue : ∀ a xs → Satisfies (a ∷ xs) selector → a ≡ T.tri-mid
+  selectorValue a xs h =
+    trans (sym (F3.triAdd-identityʳ a))
+      (trans (cong (F3.triAdd a) (sym (zeroRow xs))) h)

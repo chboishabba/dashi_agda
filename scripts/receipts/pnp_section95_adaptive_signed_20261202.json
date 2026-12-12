@@ -1,0 +1,95 @@
+{
+  "checks": 1800,
+  "counts": {
+    "0": {
+      "admit": 117,
+      "work": 59868,
+      "splits": 0,
+      "rankHits": 10,
+      "exact": 180
+    },
+    "1": {
+      "admit": 119,
+      "work": 63235,
+      "splits": 3,
+      "rankHits": 14,
+      "exact": 184
+    },
+    "4": {
+      "admit": 119,
+      "work": 66119,
+      "splits": 6,
+      "rankHits": 18,
+      "exact": 188
+    },
+    "16": {
+      "admit": 120,
+      "work": 69088,
+      "splits": 9,
+      "rankHits": 18,
+      "exact": 194
+    },
+    "128": {
+      "admit": 120,
+      "work": 69088,
+      "splits": 9,
+      "rankHits": 18,
+      "exact": 194
+    }
+  },
+  "small": {
+    "tested": 84,
+    "inhabited": 57,
+    "old": 56,
+    "new": 57,
+    "newUnknown": 0,
+    "oldWork": 12897765,
+    "newWork": 2935474
+  },
+  "large": [
+    {
+      "n": 12,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999806,
+      "newWork": 1999862,
+      "oldSteps": 13,
+      "newSteps": 81,
+      "oldTrials": 8,
+      "newTrials": 10
+    },
+    {
+      "n": 20,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999999,
+      "newWork": 1999997,
+      "oldSteps": 5,
+      "newSteps": 63,
+      "oldTrials": 5,
+      "newTrials": 13
+    },
+    {
+      "n": 32,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999605,
+      "newWork": 1999144,
+      "oldSteps": 3,
+      "newSteps": 37,
+      "oldTrials": 2,
+      "newTrials": 15
+    },
+    {
+      "n": 48,
+      "old": "UNKNOWN",
+      "new": "UNKNOWN",
+      "oldWork": 1999646,
+      "newWork": 1999998,
+      "oldSteps": 1,
+      "newSteps": 20,
+      "oldTrials": 1,
+      "newTrials": 17
+    }
+  ]
+}

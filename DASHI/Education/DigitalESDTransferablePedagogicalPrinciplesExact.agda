@@ -296,3 +296,40 @@ canonicalTransferablePrinciplesBoundary =
 transferablePrinciplesReading : String
 transferablePrinciplesReading =
   "The Alice Brown / colleague corpus supports a candidate seven-principle cross-paper synthesis: situated relational engagement; feedback as revisable signal; constitutive learner agency; adaptive support with local choice; plural situated observers; contextual custodianship; and iterative evidence return/recharting. Each principle preserves its source fibres and non-promotion boundaries. The principles are not attributed back to the source papers as empirical findings and do not yet create sustainability evidence; downstream digital-ESD cross-pollination must add independent sustainability constraints and evidence."
+
+
+-- Source-version expansion is separate from the historical derivation.
+-- The same original principle row is retained; no extra vote is added.
+principlePublicationIndex : TransferablePrincipleRow → List Sources.PaperReference
+principlePublicationIndex r = Sources.expandPublicationVersions (sourceSupports r)
+
+engagementHumourVersions : List Sources.PaperReference
+engagementHumourVersions = Sources.paperPublicationVersions Sources.humourFrameworkPaper
+
+-- Published humour connections beyond the two original support incidences
+-- are hypotheses for review, not silently promoted original support.
+data HumourPublicationConnection : Set where
+  originalSupportIncidence : HumourPublicationConnection
+  candidateNewConnection : HumourPublicationConnection
+
+humourPublicationConnection :
+  TransferablePedagogicalPrinciple → HumourPublicationConnection
+humourPublicationConnection situatedRelationalEngagement = originalSupportIncidence
+humourPublicationConnection feedbackAsRevisableSignal = candidateNewConnection
+humourPublicationConnection constitutiveLearnerAgency = originalSupportIncidence
+humourPublicationConnection adaptiveSupportWithLocalChoice = candidateNewConnection
+humourPublicationConnection pluralSituatedObservers = candidateNewConnection
+humourPublicationConnection contextualCustodianship = candidateNewConnection
+humourPublicationConnection iterativeEvidenceReturnAndRecharting = candidateNewConnection
+
+humourPublicationConnectionReading : TransferablePedagogicalPrinciple → String
+humourPublicationConnectionReading situatedRelationalEngagement = "Table 2 C1/C3 and pp. 15-16: situated relational context."
+humourPublicationConnectionReading feedbackAsRevisableSignal = "Table 2 C7: reception may prompt adaptation."
+humourPublicationConnectionReading constitutiveLearnerAgency = "p. 16: learner co-research proposed, not enacted or validated."
+humourPublicationConnectionReading adaptiveSupportWithLocalChoice = "Table 2 C3/C6: contextual selection; learner choice remains a DASHI extension."
+humourPublicationConnectionReading pluralSituatedObservers = "pp. 15-16: equity and neurodiverse accessibility questions."
+humourPublicationConnectionReading contextualCustodianship = "Figure 1 p. 7: contextual interpretation; custodianship is cross-paper synthesis."
+humourPublicationConnectionReading iterativeEvidenceReturnAndRecharting = "Figure 1 p. 7 and C7: iteration and revision; constituent authority not implied."
+
+principleSynthesisCredit : String
+principleSynthesisCredit = Sources.humourIndependentFormalisationCredit

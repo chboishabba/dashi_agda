@@ -1,0 +1,25 @@
+Non-kernel failure-boundary receipt: upstream arbitrary-depth tower dependency.
+
+Current target: DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingExact.agda
+Current source SHA-256: b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1
+Current core dependency: DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingCoreExact.agda
+Current core SHA-256: 414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000
+
+Previously accepted bytes at commit 027a593993:
+- core SHA-256: 9f9c623a6226a6988b49b50cffa4df3987bfc54a01bcd9c6521e073f09c34256
+- tower SHA-256: 6c7115b486390ff1a97601869fe608fa4f37e6f8da2e2c4cf63249484c793404
+
+Status: PREVIOUS_KERNEL_FAILURE_PENDING_REPAIR
+
+Known result: the current b2bc8f2b tower revision previously returned kernel failure 42 under the sanctioned worker-1 wrapper. No kernel acceptance is claimed for the current bytes. The light91/light92 receipts apply only to the 027a593993 hashes above and must not be transferred to the modified core/tower bytes.
+
+Dependency relation: the repaired downstream conditional covariance module in light95 imports the current tower revision. Therefore light95 remains CONSTRUCTED_PENDING_KERNEL independently of its own local line-377 repair; the upstream failure is not resolved by the downstream repair.
+
+Expected verification order when worker 1 is restored:
+1. current core 414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000
+2. current tower b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1
+3. repaired conditional covariance a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da
+
+No new postulate, hole, weakened statement, or Clay promotion.
+YangMillsClaySolved=false
+clayYangMillsPromoted=false

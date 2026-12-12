@@ -1,0 +1,3 @@
+t0 FnDef(ItemKey(260688734251786744262472986578224277546), List { start: 0, len: 0 })
+t1 Uint(U8)
+t2 Int(I32)

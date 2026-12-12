@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "status": "EXECUTED_EXACT_ALL_48_PERIODIC_STORE_FLOORS",
+  "model": "original normalized 48-cell autonomous mediator",
+  "source_sha256": "9eedfc278d0e5578d08803af2ba0104211453d6e1baa22bbe412dae0ee948e74",
+  "cells": 48,
+  "minimum_unperturbed_periodic_store": "1",
+  "witness": "For each cell c0 - 2 sum_{k=1}^4 (abs(Re(c_k))+abs(Im(c_k))) = 1 exactly; c[-k]=conj(c[k]); therefore S_i(theta)>=1 for every theta.",
+  "elapsed_seconds": 0.561,
+  "remaining_conditions": [
+    "Perturbed e_i positivity requires bounding full-norm coordinate conversion and tube radius.",
+    "Nonlinear remainder and full delay return q<1 remain unverified.",
+    "The positive offsets are part of the modeled material energy, not free physical power or an independently measured store."
+  ]
+}

@@ -1,0 +1,2 @@
+t0 Int(I32)
+t1 Bool

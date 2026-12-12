@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.5 full four-dimensional Einstein-residual Bianchi two-way equations, moving-worldtube and frozen-symbol bound",
+  "scope": "Standalone source-equivalent exact SymPy locally executed within 45s, not literal committed-source checkout execution",
+  "checks": [
+    {
+      "file": "scripts/check_tov_bianchi_bidirectional_propagation.py",
+      "status": "PASS_SOURCE_EQUIVALENT",
+      "commit": "986963050b1878089fcee463feb07b35e338a734",
+      "git_blob_sha1": "ff315fe194acd878f5fb1e8417243d9bd84d6417",
+      "verified": [
+        "exact full 4D temporal contracted Bianchi",
+        "exact full 4D radial contracted Bianchi",
+        "angular coordinate divergences",
+        "forward and reverse Hamiltonian/angle residual",
+        "initial-slice differentiated momentum controls",
+        "moving boundary C_t=-R_t C_r",
+        "explicit nonconserved-source current guards"
+      ]
+    },
+    {
+      "file": "scripts/check_tov_bianchi_principal_symbol_guard.py",
+      "status": "PASS_SOURCE_EQUIVALENT",
+      "commit": "1157a6f0aee6b60092107a71c6a5fb416b380c0a",
+      "git_blob_sha1": "998e4b9a108607f00d15e8a0f96b44e5afbffc62",
+      "verified": [
+        "rank-one nilpotent frozen symbol",
+        "nontrivial Jordan chain",
+        "Fourier growth squared 1+k^2 c^2 t^2",
+        "no equal-order frequency-uniform estimate from residual system alone",
+        "zero evolved momentum remains admissible"
+      ]
+    },
+    {
+      "file": "scripts/check_tov_original_stress_noether_4d.py",
+      "status": "PASS_SOURCE_EQUIVALENT",
+      "commit": "e5216d7323ef435f25cff0c1cddc1259783464ee",
+      "git_blob_sha1": "884068727ddf0edc2dacf3bfc10e7ed9d34d1729",
+      "verified": [
+        "exact original a,d,V radial covariant stress divergence equals -Y_r Euler",
+        "exact temporal stress divergence equals -Y_t Euler",
+        "removing tangential pressure or momentum source breaks conservation",
+        "source Noether antecedent not assumed"
+      ]
+    }
+  ],
+  "proof_scope": "Bianchi dependencies hold conditional on original matter Euler/Noether source conservation and smooth Einstein-matter fields. Frozen symbol alone not physical PDE illposedness or instability. The ORIGINAL radial sigma-model explicitly supplies both stress divergences as -Y_mu Euler, so its on-shell stress satisfies the Bianchi antecedent. Neither identity proves smooth evolution.",
+  "acceptance": {
+    "full_aggregate": false,
+    "literal_committed_source_replay": false,
+    "native_f8": false,
+    "finite_time_PDE": false,
+    "moving_wall_GHY": false,
+    "graph_domain": false,
+    "physical_source_to_receiver": false,
+    "CI": false
+  },
+  "declared_negative_controls": 34,
+  "physical_obligations_open": 36
+}

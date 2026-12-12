@@ -1,0 +1,25 @@
+{
+  "symbolicIdentities": 6,
+  "originalMatrixChecks": 4,
+  "modeChecks": 24,
+  "physical": [
+    1,
+    11,
+    19,
+    29
+  ],
+  "internal": [
+    7,
+    13,
+    17,
+    23
+  ],
+  "updateChecks": 6656,
+  "changedReplacements": 256,
+  "unchangedCarries": 256,
+  "fixtures": 128,
+  "scope": "Executed local SymPy and Fraction mathematical replay; no Agda/Lean/Rust/native IPC or SHA audit",
+  "analyticOwner": "17bfe9015ab8cff4d156c62071013666a3680165",
+  "slr": "4257638880a7530221838686abff6a0d6e7c566f",
+  "lila": "e1c8b3537c209150b6bacce7784c1a79d8d5e3ba"
+}

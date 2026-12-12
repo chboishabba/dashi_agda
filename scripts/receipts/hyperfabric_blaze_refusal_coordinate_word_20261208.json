@@ -1,0 +1,74 @@
+{
+  "schema": "hf-blaze-refusal-coordinate-word-v1",
+  "implementation": "f0e06341edaf374a1a2161d7a6e87a7d4bdb05b4",
+  "executor": "V8 CommonJS loader with assertion shim; actual committed JS source; no Node filesystem/native runner",
+  "newTests": {
+    "comparisons": 546,
+    "actualChecks": 25,
+    "copies": 768,
+    "refusals": 7
+  },
+  "regressions": {
+    "kept": {
+      "checks": 1024,
+      "refused": 7
+    },
+    "guardedArray": {
+      "joins": 2304,
+      "loops": 2304,
+      "faults": 3045,
+      "refused": 8
+    },
+    "guardedLoans": {
+      "cases": 4096,
+      "refused": 17
+    },
+    "linkedMemory": {
+      "cases": 2048,
+      "refused": 4,
+      "midFrames": 7
+    },
+    "linkedArity": {
+      "multi": 3072,
+      "zero": 256,
+      "recur": 768,
+      "refused": 4
+    },
+    "linkedCalls": {
+      "nested": 256,
+      "recursive": 256,
+      "refused": 9
+    },
+    "wide": {
+      "cases": 1960,
+      "traps": 265,
+      "extra": 9,
+      "refused": 9
+    }
+  },
+  "retainedCorpus": {
+    "commit": "22c85c2b02",
+    "wideAdmitted": [
+      "0001"
+    ],
+    "guardedAdmitted": [
+      "0006"
+    ],
+    "firstWideRefusal": {
+      "0000": "call",
+      "0002": "unresolved integer type (unit/Never present)",
+      "0003": "unresolved integer type (unit/Never present)",
+      "0004": "unresolved integer type (unit/Never present)",
+      "0005": "call"
+    }
+  },
+  "notExecuted": [
+    "structured sidecar standalone regression (loader lacked extract_runtime_blaze dependency)",
+    "native C++",
+    "fresh Blaze exporter/capture",
+    "Agda",
+    "GPU",
+    "CI"
+  ],
+  "latestWorkerArtifactsRecovered": false
+}

@@ -255,3 +255,12 @@ canonicalDialecticPluralismRepresentationBoundary =
     Fourfold.canonicalFourfoldRetreatCrossPollinationWeld
     Foucault.canonicalFoucaultFourfoldSourceBoundary
     true true true true true true true true
+
+------------------------------------------------------------------------
+-- Comparative extension (2026-12-04): source atlas now includes Greek,
+-- Vedic/Classical Indian, Jain, Islamic and resource epistemology sources.
+-- See Docs/PhilosophyCompletionGluingCrossPollination20261204.md and the
+-- sibling Philosophy.ConditionalPredicationTrialecticAcquisitionExact.
+-- Preserve the distinct authority of Hegel, Zizek, Jain authors, user
+-- genealogy, JMD and DASHI. No identification with fourfold retreat or
+-- Indigenous traditions; no new authority or empirical promotion.

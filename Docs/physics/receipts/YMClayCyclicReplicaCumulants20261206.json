@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 2088,
+  "script_commit": "923cdbdf21276ddc48822f96517c8fa73ff2ce29",
+  "script_blob": "6eb05483c09b636832ca21bb10d75e2699b606cb",
+  "proof_commit": "61dbff7d883d5e39f5b0c9bc18ad8b3a233b6d8d",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-poly/check_ym_cyclic_replica_cumulants.py",
+  "stdout": "2088 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Exact finite replica cumulants for r=2..6, composite cyclic affine character selection, and 81 actual noncommuting SU(2) unit quaternion plaquette orientation assignments, including nonzero cubic Fourier coefficient. No continuous Wilson measure evaluation, long-distance bound or formal kernel."
+}

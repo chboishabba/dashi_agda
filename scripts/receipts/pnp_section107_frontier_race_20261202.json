@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "exact committed JS bodies in V8 module shim; logical meter only, no native kernel",
+  "source_commit": "a0fdd613dfd66ebaae979a445c46a3f0b832d4f2",
+  "blobs": [
+    "0361c7df1ada0da4b5f7d9acd734bc91fc21d164",
+    "6721d516f869487a95cabbe2ed3083be165bf613",
+    "71ba8ea6b490983f57199a65f3e2949cd660bc3e",
+    "94a3632761435c2ea6d9cd7d013d256d8e7fb409",
+    "0983109462ff21bd0f5df43fcb37d78705c7b003"
+  ],
+  "fixtures": 180,
+  "inhabited": 57,
+  "witnesses": 57,
+  "noExit": 123,
+  "zero": 180,
+  "lowRefusal": 179,
+  "logical": 258836,
+  "splitNodes": 53,
+  "donorExits": {
+    "guess": 44,
+    "gauge": 13
+  },
+  "pureWork": 23683,
+  "hybridWork": 258836,
+  "raceWork": 71888,
+  "raceChecks": 180,
+  "maxRaceRatio": 4.810298761233908
+}

@@ -1,0 +1,34 @@
+{
+  "source_commit": "77f81fdb87a9933e1e52982ff8171e73d62ed964",
+  "execution": "V8 exact bounded integer controls; not native kernel",
+  "fourCases": 16384,
+  "coeffChecks": 9616,
+  "embeddingChecks": 4836,
+  "hilbertCases": 457,
+  "nonHilbertCases": 416,
+  "quadChecks": 4096,
+  "example": {
+    "distances": [
+      0,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      3
+    ],
+    "scaledWalsh": [
+      42,
+      -8,
+      -8,
+      -8,
+      -8,
+      -8,
+      -8,
+      6
+    ],
+    "minQuad": 0,
+    "minDistinctQuad": 4
+  }
+}

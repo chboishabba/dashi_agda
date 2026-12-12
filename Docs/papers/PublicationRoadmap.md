@@ -1,5 +1,51 @@
 # DASHI Publication Roadmap
 
+## Current TOE manuscript identity and source reconciliation — 3 December 2026
+
+The historical integrated manuscript is **DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures**, subtitle *Ultrametric Carrier Geometry, Projection-Defect Semantics, and Mechanized Closure Frontiers*, at [PaperDraftWorkingFolder/Paper1_Manuscript.md](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md). Its workspace README preserves the earlier working title *A Fail-Closed Constructive TOE Architecture With Typed Obstruction Semantics*. The historical Paper 1 name is NOT current numbered Paper 1 (Navier–Stokes). The original integrated Markdown, TeX, bibliography, source/claim ledgers and section drafts remain a distinct historical manuscript lineage, not a new numbered Paper 11 or an additional live submission by editorial fiat. Paper 7 is terminal composition; Paper 8 is the live narrower closure grammar/JvN unification manuscript. Track all three explicitly.
+
+The [actual unified TOE design](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/specs/2026-10-16-dashi-toe-universal-realization-design.md) and [execution ledger](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) are the current source-level synthesis (Agda #1217, Lean #80 and #122), not merely a governance proposal. Read the [updated actual-source register](PaperFamilyActualSourceQuantitative20261203.md) for the current conditional theorem bodies, native acceptance boundaries, same-object physical and empirical gaps. Historical manuscript claims retain their original evidence/authority; do not silently refresh old experimental values or promote a completed physical TOE. No new paper number, rendering, submission or merge is implied.
+
+
+[Current source-specific quantitative proofs](PaperFamilyActualSourceQuantitative20261203.md) records the new owner-branch mathematical work and explicit remaining hypotheses. Three source programmes advanced; no fresh native or full physical promotion.
+
+[Restored and growing source audit](PaperFamilyRestoredAndGrowingSourceAudit20261203.md) governs the latest statement-first recheck: actual gravity orbit/kinetic acceptance, restored Wilson transports, cyclic action, DHR authority, parity-projected Higgs donor, source-specific factor transport and original Monster source custody. No new kernel or physical promotion.
+
+The [statement-first proof frontier](PaperFamilyStatementFirstFourTargets20261203.md) supersedes iteration-number-based task descriptions. Historical module/round identifiers remain provenance only; the migration is structurally reconciled and its acceptance partial. Paper0 native source, actual marked expectation, original NS late-entry interval, and marked Monster acquisition govern the current cut.
+
+[Current manuscript-body recheck](PaperFamilyManuscriptBodyRecheck20261203.md): all twelve abstracts and main-results sections now reflect actual terminal signatures and selected continuum recovery; scope and historical record retained. This is not final typesetting or kernel acceptance.
+
+[Terminal-first remaining portfolio cut](PaperFamilyTerminalFirstRemainingCut20261203.md) governs the current source-frontier classification. W53/W54 executed diagnostics and accessibility restriction, YM C8 total-limit obstruction/selected convergence repair, and Monster actual signed endpoints are explicitly separated from acceptance. No native proof promotion.
+
+## Current Paper 9 analytic endpoint — original complete intended source, kernel pending
+
+The [actual original terminal](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/DASHI/Moonshine/CM163BishopHecke41OriginalGlobalAcceptanceExact.agda), blob 37deba0e, already declares unparameterized period, sameReal : R._≃_ Chud.chudnovskyReal Machin.bishopMachinPi, allRaw and allExpanded. Its actual concrete cutset, finite unit/diagonal/slice and 43-node/symmetry decisions, actual orbit cover/stride descent/quantitative rigidity, polynomial unisolvence and original ray closure with constructed Euler readbacks are all present in the proof cone. The earlier four CM analytic relations remain diagnostic interfaces, not additional unsupplied terminal premises. No new independent analytic theorem should be scheduled without a concrete source elaboration/normalization failure. No claim of completed kernel proof, successful finite decisions, decimal-floor totality or native production acceptance is made.
+
+The [updated proof-owner register and acceptance repair](https://github.com/chboishabba/dashi_agda/blob/b5c35d7043b6ad689f2f89865aa841b36c1c1d4a/Docs/proofs/Paper9OriginalGlobalTerminalAcceptance20261203.md) and [checkpointed driver](https://github.com/chboishabba/dashi_agda/blob/b5c35d7043b6ad689f2f89865aa841b36c1c1d4a/scripts/check_paper9_native_global_checkpointed.py) supersede the earlier open-analytic-input language. The driver now forces the actual requested target, blocks inherited sync-only/target/source overrides, binds the actual audit and wrapper cache and freezes stdlib updates; it defaults to one new stage per invocation within a 90-second external cap. Two scoped guard regressions passed with a byte-matched test file and reconstructed helper functions; the full runner and Agda cone were not executed. The remaining work is pinned local strict replay, repair any concrete elaboration or decision failure on its actual owner, independent authority audit, and the existing GMP/backend/device/production attachment. Original classical attribution retained. No CI or theorem promotion.
+
+
+## Further primitive owner contraction (3 December)
+
+[Actual source-body audit](PaperFamilyPrimitiveOwnerContraction20261203.md) recovers native Bishop elementary cutset/real/Euler streams, UCT.6→7 compiler and W53 matched-count source; explicitly distinguishes Gate3 status flags from analytic proofs. Retain actual residual premises only. No fresh kernel or execution.
+
+## Latest primitive proof recheck
+
+[Post-consolidation proof recheck](PaperFamilyPostConsolidationProofRecheck20261203.md): classical finite NS continuation and fixed-output integral, general-L marked Haar reparametrization and reciprocal RG budget, W52 finite-current fixed-background source, two-sector SVD, E36 original all-prime reciprocal terminal are existing producers. Actual universal/physical source attachments and kernel acceptance remain distinct.
+
+## Current consolidated manuscripts — 3 December 2026
+
+[Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
+
+
+## Controlling correction-first source audit (3 December 2026, second pass)
+
+[PaperFamilyCorrectionFirstSourceAudit20261203.md](PaperFamilyCorrectionFirstSourceAudit20261203.md) supersedes earlier generic missing labels. Reuse existing actual source owners, distinguish conditional compiler from physical inhabitant, and retain failed diagnostics and competing routes. New source heads #1557 `c817573f9c99`, #1547 `58708aad02d2`, #1548 `78848c7d1c61`. No promotion or new execution.
+
+## Current endpoint reconciliation — 3 December 2026
+
+Use [the current paper-family endpoint reconciliation](PaperFamilyEndpointReconciliation20261203.md) before historical priority or proof-state text below. Eleven numbered families (0–10); three live core manuscripts (1, 3, 8), independent revived Paper 2, Paper 9 and Paper 10, historical support 0 and 4–7. Current expanded owner manuscripts: [revived Paper 2 BR229 manuscript](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md); [Paper 9 #1546](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md); [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md); [rollup #1551 family audit](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md). No corpus promotion, proof-kernel acceptance or external publication implied. Preserve source-native parallel work rather than replacing it with master versions.
+
+
 Date: `2026-06-14`
 Declared surface level: `publication router`
 
@@ -37,111 +83,19 @@ The remaining old paper lanes are not deleted. They are source material,
 support examples, or later satellites unless a future router explicitly
 promotes them.
 
-## Priority 1: Paper 3, Yang-Mills
+## Priority 1: Paper 3 — original Wilson source
 
-Live manuscript:
+The 6 December P.19 audit of the advanced [Paper 3 draft 7 on #1557](https://github.com/chboishabba/dashi_agda/blob/9d676ba156d5c8baf9bd7d8669dca2fd2ae04962/Docs/papers/live/Paper3YangMillsClayDraft.md) supersedes the older global A/B/C ledger. The independent native construction remains conditional, but the reviewed October OpenAI donor provides existence on its own selected Wightman actor, registered local fields, translation Ward, positive leading trace and source OPE. Apply the existing review OPECheck.from_source to the actual Accepted.source hierarchy's Properties.ope without rechoosing the witness; [P.19 Lean source](https://github.com/chboishabba/dashi_agda/commit/ece8f7d029df2ed254f29536f1e1c42bd02367f7), not kernel-replayed. On that adopted witness the principal new Clay mathematical endpoint is B, a positive physical gap on its actual H; common-phase P.3/P.45 is sufficient, not mandatory. Native source interpretation, selected extended Gram and local field/domain/contact transport and stronger matching remain separate. Do not attribute the donor theorem to DASHI, equate independent actors, or claim a Clay solution. The original construction below remains a separate native route and historical proof record.
 
-- `Docs/papers/live/Paper3YangMillsClayDraft.md`
+Read [the consolidated live manuscript](live/Paper3YangMillsClayDraft.md). Reuse published RG/marked/OS compilers. Pay the actual original four-mark T/active history, normalized classical trajectory and adjoint marginal, common-regulator exceptional source and contraction, physical A/B and same-H continuum, nontriviality and compact-simple scope. Route S and F1/F3/F4 are distinct sufficient alternatives; do not demand both. Native acceptance and publication governance remain separate.
 
-Formal support:
+## Priority 2: Paper 1 — original A/B carrier
 
-- `DASHI/Papers/YangMills/TheoremInterface.agda`
-- `Docs/papers/generated/core_papers_theorem_var_manifest.md`
-- `Docs/support/live/SupportCompendium.md`
-
-Reason for first priority:
-
-- the narrative is the cleanest reviewer path: finite self-adjointness,
-  domination, spectral margin, continuum transfer, no spectral pollution,
-  reflection positivity, OS/Wightman reconstruction, and mass-gap assembly;
-- the central scrutiny point is well localized: continuum transfer strong
-  enough to preserve the vacuum-orthogonal gap;
-- the current paper already has conservative authority-backed, non-promoting
-  status language.
-
-Required update before submission:
-
-- make the finite lattice gap versus continuum physical mass gap distinction
-  explicit in the introduction and in the transfer section;
-- move the Mosco / norm-resolvent / no-spectral-pollution interface into a
-  theorem-level statement with exact hypotheses;
-- convert the `H3a` Balaban authority socket into an explicit intake chain:
-  block-spin RG, Balaban 1988 Lemma 3 / cluster-expansion activity bound,
-  polymer summability, Casimir suppression on the vacuum-orthogonal sector,
-  trace-norm transfer, and Seiler compatibility;
-- keep Option B, the DASHI-native polymer-bound rederivation, separated as a
-  companion-paper target rather than as a hidden premise of the current draft;
-- cite the generated theorem-variable manifest as a formal supplement, not as a
-  substitute for the prose proof;
-- keep the abstract, status box, formal-support appendix, and claim-boundary
-  table aligned on candidate preprint language;
-- keep terminal Clay promotion false until external governance changes.
-
-Submission target state:
-
-```text
-independently readable mathematical physics preprint with a formal supplement.
-```
-
-## Priority 2: Paper 1, Navier-Stokes
-
-Live manuscript:
-
-- `Docs/papers/live/Paper1NavierStokesClayDraft.md`
-
-Formal support:
-
-- `DASHI/Papers/NavierStokes/TheoremInterface.agda`
-- `DASHI/Papers/NavierStokes/TheoremInterfaceValidation.agda`
-- `Docs/papers/generated/core_papers_theorem_var_manifest.md`
-- `Docs/support/reference/NSAnalyticState.md`
-- `Docs/support/reference/AgdaValidationTargets.md`
-
-Reason for second priority:
-
-- it is mathematically highest-stakes and likely to receive the harshest
-  review;
-- it must be self-contained as a PDE paper and must not depend on the reader
-  accepting the unification architecture first;
-- its primary burden is now sharply localized: P3 must pay the same-output
-  between-partner residual on the literal compressed physical carrier, and the
-  modern direct route still requires the cutoff-uniform R568
-  `CommutatorOnlySpacetimeBudget568` producer;
-- the downstream R572/R503 compiler chain is already constructed and should be
-  presented as compiler infrastructure, not as evidence that R568 is solved.
-
-Required update before submission:
-
-- keep the main theorem conditional on R568 until a genuine source-written
-  producer closes it;
-- present `C_direct` / the integrated direct companion as constructed rather
-  than as a missing object;
-- expose the exact modern causal spine:
-  `R104/R406 -> C_direct -> R568 -> R572 -> R503 -> critical barrier`;
-- present the same-output Gram residual through R207/R209/R211 and state P3 as
-  the local physical anti-alignment/separation producer frontier;
-- retain R214 as a negative control showing constant shell width/localization
-  alone does not pay same-output covariance;
-- preserve the June `A1-A9` ESS/Abel-defect route and the Round62 Com/Schur
-  route as dated historical/alternative strategies, with explicit statements
-  of what they proved, what remained open, and why they were superseded as the
-  primary Paper-1 route;
-- keep `MathematicalStatus`, `StatementStatus`, and `CertificationStatus`
-  separate, including the distinction between validation-root existence,
-  workflow targeting, and an observed commit-specific Agda success receipt;
-- update the generated theorem-variable manifest only after the canonical
-  theorem interface stabilizes;
-- keep the formal status box conservative: conditional reduction manuscript,
-  not Clay resolution.
-
-Submission target state:
-
-```text
-independently readable PDE preprint with exact same-object dependencies,
-explicit open producer fields, historical provenance, and a formal supplement.
-```
+Read [the consolidated live manuscript](live/Paper1NavierStokesClayDraft.md). Universal W2 and four-helicity reserve are refuted; do not schedule their unrestricted proof. Existing literal-row/ED/Q4+E and continuum/BKM compilers are reusable. Pay actual uniform critical-time budget or other valid continuation, same-source pressure and finite trajectory, compactness/PDE and independent Lane A. C/D pinned admission is separate. Do not require every alternative route.
 
 ## Priority 3: Paper 8, Closure Grammar
+
+**6 December editorial revision.** The core sequencing is retained for the full conditional physics-facing manuscript, but the [self-contained mathematical note](ResidualDirectionalArithmeticManuscript20261206.md) and the new mathematical part of Paper 8 can be prepared for independent mathematical review without waiting on NS or YM. The explicit observation, antipodal reconstruction, contextual completeness, arbitrary-base charts, joint residual and phase history supply a standalone contribution candidate. No new paper number, venue commitment or external submission is authorized; independent novelty and native acceptance remain to be assessed. The earlier reason for sequencing the entire architecture after the physical papers is therefore not a mathematical dependency.
 
 Live manuscript:
 
@@ -319,7 +273,7 @@ self-contained:
 Paper 8 and the satellites may cite the core papers. The core papers should not
 ask reviewers to first accept Paper 8.
 
-## Immediate Work Queue
+## Historical Immediate Work Queue (superseded where inconsistent with 3 December reconciliation)
 
 1. Update Paper 3 to submission-standard prose.
 2. Finish Paper 1 modern proof-spine migration and certification receipt.
@@ -348,3 +302,67 @@ External promotion requires:
 - independent peer review;
 - journal or equivalent external acceptance where relevant;
 - the applicable Clay Mathematics Institute waiting and eligibility procedures.
+
+
+## 20 November 2026 addendum — independent Paper 9 candidate
+
+Paper 9, **Exact CM Derivative Certificates from Modular Polynomial Slices:
+A Constructive Derivation and Verification of Chudnovsky-Type Series**, is
+an independent computational mathematics working manuscript. Prepare now
+in parallel with core Papers 1, 3 and 8; it is not a fourth Clay-facing
+core paper and does not wait for physical or unification gates. Existing
+core sequencing and satellite dependencies remain unchanged.
+
+Working manuscript: `Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md`.
+Technical roadmap:
+`Docs/roadmaps/ConstructiveConstantsAndKleinJCMMaxCut20261118.md`.
+PR #1529, initial working manuscript commit 5ea80fe8729f8c421c7f369fc88b4b03582c7700.
+
+Candidate contribution: two-slice local cubic modular jet extraction,
+integer cyclic-norm recurrence, CM root isolation and reconstructive
+rational certificates, using Chudnovsky as a worked example. No claim of
+novelty of classical Chudnovsky, binary splitting, modular specialization
+or general CM theory. Independent reproduction and prior-art comparison
+are required before submission.
+
+Complexity section reuses the existing classical execution-fibre,
+recoverable-quotient and Karp-21 physical bit-cost infrastructure, with
+separate quantum cost vocabulary; no P=NP, SAT hardness, quantum speedup
+or physical-cost conclusion. Output coefficient slot count is not bit
+complexity or peak memory. Measure operand sizes, primitive operations,
+scratch, stack, peak payload/RSS, construction and verification costs.
+
+Submission prerequisites: reproduce the exact committed scripts, generalize
+the jet lemma and validate additional CM cases, prove bit-height and
+time/space bounds in numeric level and input bitlength, benchmark against
+established algorithms, and conduct external mathematics and novelty
+review. Initial computational paper can use local SymPy/integer certificates;
+native Bishop/Agda kernel supplement is optional for that paper but required
+for any formal-verification claim. Paper 8 may cite Paper 9 after stabilization.
+
+
+## 26 November 2026 addendum — revived Paper 2 and Paper 10 source supplement
+
+Paper 2 returns as an independent working manuscript within the existing GR/DCHoTT satellite lane: [Source-Preserving Dimensional Reduction and Einstein–Israel Geometry](https://github.com/chboishabba/dashi_agda/blob/db4e6fdad79e91043fb5449f77e326cdc6c16c1b/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md). Its historical finite-GR draft remains provenance and an independent formal bridge; no claim that the finite selected carrier is isomorphic to the continuum Hopf geometry. The new manuscript presents the periodic pure-tension AdS5 solution, direct Hopf seed, scalar coercivity and conditional nonlinear barriers, finite-box weak solve, normalizable AdS3 tensor tower and exact same-object discriminators. Source owner [#1554 P0AK–AO](https://github.com/chboishabba/dashi_agda/blob/7914ec131be930eb8baa237f3489930ec91c2d24/docs/c3-hopfion-abha-prior-art-maxcut-20261125.md). No terminal sourced GR, TOE, W4 or native kernel claim. Before submission: independent proof and literature review, full exhaustion/trace/error controls, reproducibility, and clear separation of initial constraints from full evolution.
+
+Paper 10 remains an independent working candidate on #1545, mathematical consolidation #1217. Its [binary Leech supplement](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) adds literal mod-two quadratic and central-extension BIDI geometry, selected lift correction and precise character obstructions; the original ternary ATLAS/Suzuki and actual Monster Hom frontier is unchanged. The binary chapter is not a proof of literal FLM modes or a physical Monster action.
+
+Paper 8 receives a bounded realization case study, not a new closure pipeline or a discharge of UCT.1–UCT.4. Paper 4 may consume the weighted TT Hilbert and finite Weyl examples at their selected scope; Paper 5 may consume cocycle and sector transport as structural donors only. Paper 9 stays independent. Papers 1 and 3 retain existing standalone proof priorities. No Paper 11 created; reserve a gravity–moonshine satellite for a genuinely substantive operator/action correspondence and novelty audit. No change to three-core PDF generator, live corpus, existing publication order or promotion flags. Cross-PR references are custody pointers, not merged dependencies.
+
+
+### Paper 2 AZ–BC update decision (26 November 2026)
+
+Updated [Paper 2](https://github.com/chboishabba/dashi_agda/blob/2ef136631e542417832134e0400dd8c914b052f7/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now: the selected symmetric-hyperbolic intrinsic wall reduction, conditional local analytic Einstein–Israel development, exact signed third-normal-jet identity and executed cubic normal residual table form a coherent, source-preserving advance worth recording in the working manuscript. [Paper 8](https://github.com/chboishabba/dashi_agda/blob/dc85139ffbf7acdad633deb9c7a7110734e6dcfe/Docs/papers/live/Paper8UnificationDraft.md) receives only a bounded cross-reference. No new paper, PDF regeneration, submission or promotion. Other papers deferred because BC does not pay their independent mathematical endpoints. Before submission-grade strengthening: independent reproduction and prior-art review, actual tangential mesh refinement of Gauss/Codazzi and bulk residuals, analytic overlap and normal remainder/radius control, global periodic closure and physical AdS boundary conditions for global claims, same-source matter/action and F8 only for the corresponding physical claims. Keep the local conditional analytic result distinct from sampled finite jets and from smooth sideways well-posedness. Existing publication order and core gates remain unchanged.
+## 28 November 2026 — controlling paper-family correction
+
+The [ten-family reconciliation](PaperFamilyReconciliation20261128.md) supersedes older proof-search priorities without deleting historical sequencing. Paper 1 R752/W2 universal positivity and R820–825 reserve are refuted; do not allocate further effort to proving those unrestricted inequalities. The repaired A/B frontier is actual trajectory, valid signed critical-time estimate and continuum continuation. C/D pinned original admission and unforced profile route are separate. Paper 3 retains source-native Route S and strong-route distinctions; the immediate source task is literal CMP102 nonflat H(s(Y0)) with enclosure, not finite pivot algebra or an asserted continuum gap. Paper 8 uses controlled same-object non-descent examples, not terminal promotion. Revived Paper 2 (#1554), Paper 9 and Paper 10 (#1546) are independent working manuscripts; preserve their owner branches and respective source gates. Historical Paper 4–7 status unchanged. Do not regenerate theorem manifests or claim kernel acceptance from documentation updates.
+The previous detailed Priority 1/2 roadmap is retained at [the pinned source](https://github.com/chboishabba/dashi_agda/blob/29a8e68ce6f6a7c015e02a685e76d1e090221042/Docs/papers/PublicationRoadmap.md).
+
+
+## 4 December 2026 addendum — independent Paper 11 candidate
+
+[Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/c90e0ab829cc0663544ef8504fc47e132239ec6c/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) is an independent cs.CC working manuscript, with cs.LO/cs.SC as proposed secondary classifications. Prepare in parallel with the existing numbered drafts without changing the live core 1/3/8 or earlier paper dispositions. The canonical manuscript is on proof-owner Agda #1548; Lean #119 owns corresponding native proof bodies. Do not require divergent proof-branch merges or duplicate the manuscript. Its controlling [C/H/S roadmap](https://github.com/chboishabba/dashi_agda/blob/78406a415e31c9ba8338d801e0f48c529a63fc51/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) distinguishes actual uniform recovery, universal complete-language clocked-machine failure and universal inhabited misses. C and S are competing outcomes; H is a sufficient route to S after calibrated transfer. No terminal inhabitant has been established. Paper 0 cumulative comparison, Paper 8 controlled consumers, Paper 9 actual cost/reopening, Paper 10 signed fibres and Karp21 actual-machine contracts are linked donors, not additional assumptions or separate endpoints. Reproduce committed finite controls, native kernel/axiom audit, standard-model and cost transport, and independent mathematical/novelty review before any stronger claim. No Clay solution, submission, rendering or priority change by this registration.
+
+## Standalone mathematical review edition and package gate
+
+[Directional LaTeX](ResidualDirectionalArithmeticManuscript20261206.tex) is now a five-page compiled review edition with numbered theorems and proofs, matching the committed source. [Build and manifest audit](generated/directional_manifest_revision_20261206.md) records the exact local build and pinned-source packaging helper. The historic integrated paper, complete real manifest replay, native acceptance and external novelty review remain separate gates. No submission or change of numbering.

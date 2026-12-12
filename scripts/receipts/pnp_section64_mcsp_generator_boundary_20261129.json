@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "scope": "finite B2 support-trie, exact signed multiset algebra and field root count; no asymptotic PRG or tape lower bound executed",
+  "familyChecks": 9,
+  "trieDecisions": 828,
+  "localSupportChecks": 242,
+  "arbitrarySupportChecks": 12140,
+  "signedWeldChecks": 1200,
+  "fieldChecks": 525,
+  "exponentChecks": 198,
+  "rows": [
+    {
+      "n": 1,
+      "N": 2,
+      "s": 0,
+      "functions": 3,
+      "trieWidth": 4,
+      "uniformAcceptanceNumerator": 3,
+      "uniformAcceptanceDenominator": 4,
+      "paths": 0
+    },
+    {
+      "n": 1,
+      "N": 2,
+      "s": 1,
+      "functions": 4,
+      "trieWidth": 5,
+      "uniformAcceptanceNumerator": 4,
+      "uniformAcceptanceDenominator": 4,
+      "paths": 144
+    },
+    {
+      "n": 1,
+      "N": 2,
+      "s": 2,
+      "functions": 4,
+      "trieWidth": 5,
+      "uniformAcceptanceNumerator": 4,
+      "uniformAcceptanceDenominator": 4,
+      "paths": 37008
+    },
+    {
+      "n": 2,
+      "N": 4,
+      "s": 0,
+      "functions": 4,
+      "trieWidth": 5,
+      "uniformAcceptanceNumerator": 4,
+      "uniformAcceptanceDenominator": 16,
+      "paths": 0
+    },
+    {
+      "n": 2,
+      "N": 4,
+      "s": 1,
+      "functions": 16,
+      "trieWidth": 17,
+      "uniformAcceptanceNumerator": 16,
+      "uniformAcceptanceDenominator": 16,
+      "paths": 256
+    },
+    {
+      "n": 2,
+      "N": 4,
+      "s": 2,
+      "functions": 16,
+      "trieWidth": 17,
+      "uniformAcceptanceNumerator": 16,
+      "uniformAcceptanceDenominator": 16,
+      "paths": 102656
+    },
+    {
+      "n": 3,
+      "N": 8,
+      "s": 0,
+      "functions": 5,
+      "trieWidth": 6,
+      "uniformAcceptanceNumerator": 5,
+      "uniformAcceptanceDenominator": 256,
+      "paths": 0
+    },
+    {
+      "n": 3,
+      "N": 8,
+      "s": 1,
+      "functions": 38,
+      "trieWidth": 39,
+      "uniformAcceptanceNumerator": 38,
+      "uniformAcceptanceDenominator": 256,
+      "paths": 400
+    },
+    {
+      "n": 3,
+      "N": 8,
+      "s": 2,
+      "functions": 152,
+      "trieWidth": 153,
+      "uniformAcceptanceNumerator": 152,
+      "uniformAcceptanceDenominator": 256,
+      "paths": 230800
+    }
+  ],
+  "paddingControl": "mu_L=0.996; mu_S=0.01..0.99; strict exponent comparison against 1.99"
+}

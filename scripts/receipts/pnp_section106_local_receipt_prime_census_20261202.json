@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "committed JS source bodies executed in connector V8 runtime with module shim; not Node CLI, kernel, or asymptotic proof",
+  "source_commit": "3d94b6d6ba6cf3506387f051861cd3e08a6dff0e",
+  "source_blob": "8934a074019d023131af0ef0b08146e54339cbf6",
+  "donor_blob": "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+  "comparatorChecks": 86870,
+  "tagChecks": 502,
+  "markerChecks": 16320,
+  "anchorChecks": 768,
+  "cohorts": 324,
+  "donors": 1986,
+  "products": 1029,
+  "expanded": 3135,
+  "strict": 18
+}

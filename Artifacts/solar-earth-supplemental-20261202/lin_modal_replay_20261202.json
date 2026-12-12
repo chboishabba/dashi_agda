@@ -1,0 +1,84 @@
+{
+  "status": "LIN_ORIGINAL_CONNECTOR_CDF1_DECODE_ONLY",
+  "source_commit": "57e509d29202b85cbea10964911bd100fa818d81",
+  "files": {
+    "PF_fig_JH": {
+      "git_blob": "2620e1cf45ef8ddc0cf853910d8007885613b805",
+      "bytes": 749668
+    },
+    "PF_fig_PF": {
+      "git_blob": "e3e80c4a15258d81a6dd799615bba7bd7c5919e4",
+      "bytes": 9756092
+    }
+  },
+  "hash_scope": "connector blob identity and decoded byte lengths; no independent whole-file SHA256 recomputation in this pass",
+  "period_s": [
+    50,
+    100,
+    200,
+    300,
+    500,
+    1000,
+    null
+  ],
+  "PF_Tpd_GW": [
+    1.0502156300211043,
+    4.0064187960791875,
+    5.614449936095215,
+    4.718154471011989,
+    2.5622712130267677,
+    1.489869849869266,
+    0.00044634069201534063
+  ],
+  "JH_Tpd_GW": [
+    7.001684991825153,
+    7.144325144208468,
+    8.107237110958106,
+    13.280516005748545,
+    8.64544100871631,
+    6.296220440957162,
+    6.189617591027246
+  ],
+  "conductance_S": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "PF_Ped_GW": [
+    6.561084810974287,
+    5.614449936095215,
+    4.671236904926804,
+    4.1320686022203414
+  ],
+  "JH_Ped_GW": [
+    8.043491419729088,
+    8.107237110958106,
+    7.826604996151381,
+    7.325664396673518
+  ],
+  "map": {
+    "frequency_mHz": [
+      4.5,
+      5.5
+    ],
+    "total_GW": 5.612407439193058,
+    "min_mW_m2": -0.01398023517928901,
+    "max_mW_m2": 1.4883406744623717,
+    "points": 6144
+  },
+  "keogram": {
+    "time_samples": 61,
+    "space_samples": 615,
+    "duration_s": 600,
+    "negative_mean_EB": 307,
+    "positive_mean_EB": 308,
+    "min_mean_EB_native": -100.75619668202562,
+    "max_mean_EB_native": 100.61709440726749,
+    "mid_mean_EB_native": 0.006476007874707424,
+    "unit": "(mV/m)*nT; divide SI product by mu0 for signed component; orientation/complete flux not admitted",
+    "largest_Cauchy_residual_native": -0.002519653145150116
+  },
+  "scope": "Original simulation outputs, not EISCAT observed event, no physical receiver admission; JH plotted negative in original stacked comparison; no additive energy claim",
+  "physical_admission": false
+}

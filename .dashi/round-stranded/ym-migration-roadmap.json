@@ -1,0 +1,399 @@
+{
+  "completed_or_attempted": [
+    {
+      "action": "Removed all nonhistorical Agda imports of R275; moved the Ursell compiler dependency into the canonical donor and rewired R282/R286 directly through Gap.",
+      "blocking_for_migration": true,
+      "id": "r275-ursell-compiler-extraction",
+      "next_action": "repair or adjudicate the pre-existing safe-import boundary, then rerun affected-cone checks before deleting R275",
+      "scope": "historical-round-migration",
+      "status": "rewired-verification-blocked",
+      "target": "BalabanClayCanonicalBUrsellDonorBidiExact, BalabanClayCanonicalBFrontierRound282Exact, BalabanDirectCanonicalBCompletionRound286Exact",
+      "verification": "sanctioned Agda check reached the dependency cone but was blocked by an existing unsafe import in the shared introspection/Ursell chain"
+    },
+    {
+      "action": "Moved the R330 order-closure compatibility adapter into the existing Route-S canonical file and inlined the zero-fresh-B status coordinate into the direct-source frontier; removed nonhistorical R330 imports.",
+      "blocking_for_migration": true,
+      "id": "r330-route-s-and-direct-source-rewire",
+      "next_action": "keep the real-analysis authority explicit; rerun the affected cone only after a separately reviewed replacement or adjudication of that authority boundary",
+      "scope": "historical-round-migration",
+      "status": "rewired-verification-blocked",
+      "target": "YMClayRouteSSelectedLimitClosureExact, BalabanCanonicalBOSIndexedCompletionRound333Exact, YMClayDirectSourceOSMassGapFrontierExact",
+      "verification": "walshSpectralIdentityRaw is constructive, the Boolean/trace/P2 safe boundary checks, and the Route-S target now reaches the intentional DASHI.Foundations.RealAnalysisAxioms postulate boundary"
+    },
+    {
+      "action": "Replace walshSpectralIdentityRaw with the finite 16-variable rational-ring certificate and mark the module safe.",
+      "blocking_for_migration": false,
+      "id": "walsh-spectral-identity",
+      "next_action": "retain the proof receipt and continue safe-boundary repair at BalabanClayP2LargeFieldStepVExact",
+      "scope": "proof-cone-external",
+      "status": "constructively-verified",
+      "target": "BalabanBoolean4BlockPoincareExact",
+      "verification": "sanctioned Colab Agda check passed for the module; the downstream safe cone now proceeds past it and stops at the pre-existing P2 unsafe import"
+    },
+    {
+      "action": "Mark the postulate-free geometric trace and finite P2 certificate surfaces safe without promoting their conditional physical producer fields.",
+      "blocking_for_migration": false,
+      "id": "trace-p2-safe-boundary",
+      "next_action": "retain the explicit conditional ProofLevel fields and continue at the real-analysis authority boundary",
+      "scope": "proof-cone-external",
+      "status": "constructively-verified",
+      "target": "BalabanTraceKoteckyPreissGeometricExact, BalabanClayP2LargeFieldStepVExact",
+      "verification": "sanctioned Colab Agda check passed through BalabanClayT2TraversalRootedShellExact"
+    },
+    {
+      "action": "Reproduced the Round77 same-H Gaussian/Ward compiler bundle in the canonical H6 recipient and removed H6's direct R77 import.",
+      "blocking_for_migration": true,
+      "id": "r77-h6-bundle-extraction",
+      "next_action": "keep the authority boundary explicit, then rewire the remaining historical R77 wrappers and verify the H6 cone after that boundary is separately reviewed",
+      "scope": "historical-round-migration",
+      "status": "rewired-verification-blocked",
+      "target": "YangMillsDirectSourceOSSameSystemH6Exact",
+      "verification": "Colab receipt /content/ym-r77-h6-repair-20261128.log: the moved bundle parses, then the sanctioned H6 check stops at the pre-existing unsafe YangMillsClayLiteralTopDownConstructionExact import in the safe cone"
+    },
+    {
+      "action": "Reproduced the Round78 top-down endpoint records and compiler in the canonical Route-S recipient and removed Route-S's direct R78 import.",
+      "blocking_for_migration": true,
+      "id": "r78-route-s-bundle-extraction",
+      "next_action": "rewire remaining historical R78 wrappers, then rerun the affected Route-S cone after the authority boundary is separately reviewed",
+      "scope": "historical-round-migration",
+      "status": "rewired-verification-blocked",
+      "target": "YMClayLiteralTopDownRouteSClosureExact",
+      "verification": "Colab receipt /content/ym-r78-pinned-route-repair-20261128-v2.log: the moved bundle parses, then the sanctioned Route-S cone reaches the pre-existing unsafe YangMillsClayProblemContractExact authority boundary"
+    },
+    {
+      "action": "Rewired the R270 mass-gap consumer to the canonical Route-S owner and removed the unused R77 import from the R87 analytic wrapper; no historical R77/R78 import remains in either file.",
+      "blocking_for_migration": true,
+      "id": "r270-r87-wrapper-rewire",
+      "next_action": "keep both authority/parser boundaries explicit, then continue with the next script-ranked historical wrappers",
+      "scope": "historical-round-migration",
+      "status": "rewired-verification-blocked",
+      "target": "BalabanClayCanonicalMassGapConsumerRound270Exact, BalabanClayHighestAlphaRound87FourAnalyticLemmaExact",
+      "verification": "current-source migration scan reports neither wrapper as a direct historical importer; R270 Colab receipt /content/ym-r270-wrapper-rewire-20261128-v2.log reaches the pre-existing unsafe IntrospectiveProofLoopExact boundary, while R87 reaches the pre-existing parser failure in BalabanTopDownSummableRGIncrementExact"
+    },
+    {
+      "action": "Rewired the remaining historical R468 and R439 bridge wrappers from the R77 source module to the canonical H6 recipient and exposed the preserved bridge-level status there.",
+      "blocking_for_migration": true,
+      "id": "r77-historical-wrapper-rewire",
+      "next_action": "repair or separately adjudicate those pre-existing boundaries before opening the R77 deletion gate",
+      "scope": "historical-round-migration",
+      "status": "rewired-verification-blocked",
+      "target": "YangMillsClayGoal1NontrivialityAttachmentRound468Exact, YangMillsClayGoal1SameHNontrivialityRound439Exact, YangMillsDirectSourceOSSameSystemH6Exact",
+      "verification": "bounded sanctioned local checks reached pre-existing boundaries: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-202856-DASHI__Physics__YangMills__YangMillsClayGoal1NontrivialityAttachmentRound468Exact.agda.log stops at BalabanOSMassGapClosure parser syntax, and /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-202915-DASHI__Physics__YangMills__YangMillsClayGoal1SameHNontrivialityRound439Exact.agda.log stops at the unsafe TopDownConstruction import"
+    },
+    {
+      "action": "Repaired the CMP98 pointwise source cone: record-field qualification, lambda parsing, explicit recursive parameters, unequal-term construction, and false safe-boundary declarations were corrected without changing theorem statements.",
+      "blocking_for_migration": false,
+      "id": "cmp98-pointwise-repair-cone-v20",
+      "next_action": "use this clean cone as the baseline for the next script-ranked historical consumer; do not reopen these repairs unless a downstream check identifies a new dependency failure",
+      "scope": "proof-cone-external",
+      "status": "constructively-verified",
+      "target": "BalabanCMP98Equation119ExistingPrincipalLogRound156Exact and its transitive CMP98 pointwise cone",
+      "verification": "sanctioned Colab Agda 2.9.0 check on worker dashi-agda-worker-2 passed; only the pre-existing PatternShadowsConstructor warning remains (receipt: .dashi/round-stranded/ym-repair-pointwise-worker2-v20-20261129.log)"
+    },
+    {
+      "action": "Repair the next transitive CMP98/P33 pointwise cone failures found by the worker-2 Agda probe: false safe declarations, record-field parsing, rational/list imports, recursive Nat addition transport, and total-remainder equality orientation.",
+      "blocking_for_migration": false,
+      "id": "cmp98-pointwise-repair-cone-v53",
+      "next_action": "let the existing worker-2 job finish, download its wrapper receipt, then classify the next failure or promote the cone only on a clean result",
+      "scope": "proof-cone-external",
+      "status": "in-progress-colab-check",
+      "target": "BalabanCMP98Equation119PointwiseSemanticSelectedCutExact and the R170/R168/R164/P33 dependencies it exposes",
+      "verification": "worker-2 receipt /content/ym-repair-pointwise-worker2-v53-20261129.log is actively checking after the latest repairs; no clean result recorded yet"
+    },
+    {
+      "action": "Validated the two generated CMP122 receiver repairs through the sanctioned worker-2 Agda wrapper using the provisioned Agda 2.9 binary.",
+      "blocking_for_migration": false,
+      "id": "cmp122-repair-sync-v2",
+      "next_action": "retain the generated repairs and resolve the pre-existing authority boundary separately before promoting the cone",
+      "scope": "proof-cone-external",
+      "status": "verification-blocked-external-boundary",
+      "target": "BalabanCMP122Equation171FiniteConstrainedRealizationExact",
+      "verification": "normalized worker-2 receipt `.dashi/round-stranded/ym-migration-repair-sync-v2-20261129.json` classifies the check as unsafe-import-boundary at the pre-existing BalabanA2RationalSensitivityToRealContractionRound104Exact \u2192 DASHI.Foundations.RealAnalysisAxioms boundary; no receiver-repair diagnostic remains"
+    },
+    {
+      "action": "Independently checked the paired CMP122 Gate4 receiver repair through the sanctioned worker-2 Agda wrapper.",
+      "blocking_for_migration": false,
+      "id": "cmp122-gate4-repair-sync-v2",
+      "next_action": "retain the generated repair and resolve the shared authority boundary separately; this is outside historical-R migration classification",
+      "scope": "proof-cone-external",
+      "status": "verification-blocked-external-boundary",
+      "target": "BalabanCMP122Equation171Gate4RefinementLimitExact",
+      "verification": "normalized worker-2 receipt `.dashi/round-stranded/ym-migration-repair-gate4-v2-20261129.json` classifies the check as unsafe-import-boundary at the pre-existing BalabanFederbushRationalMatrixRealImageRound208Exact \u2192 DASHI.Foundations.RealAnalysisAxioms boundary; no receiver-repair diagnostic remains"
+    }
+  ],
+  "current_snapshot": {
+    "bookkeeping_context_rows": 0,
+    "bulk_textual_removal_blocked_count": 1,
+    "candidate_live_declaration_uses": 12,
+    "candidate_metadata_live_declarations": 6,
+    "candidate_source_bearing_live_declarations": 6,
+    "closed_source_orphan_count": 0,
+    "consensus_rewrite_applied_count": 12,
+    "consensus_rewrite_candidate_count": 0,
+    "consensus_rewrite_rolled_back_count": 0,
+    "context_evidence_cache": ".dashi/round-stranded/ym-context-evidence-cache.json",
+    "context_evidence_cache_hit": true,
+    "context_hazard_reason_counts": {
+      "exported-instances": 17,
+      "module-alias-scope": 645,
+      "opened-namespace": 1
+    },
+    "current_source_plan_is_fresh": true,
+    "deletion_authorized": false,
+    "deletion_candidate_count": 0,
+    "deletion_quarantined_count": 0,
+    "direct_historical_import_edges": 654,
+    "discovered_bundle_kind_counts": {
+      "live-source-bundle": 23
+    },
+    "discovered_historical_bundles": 23,
+    "discovered_live_bundles": 23,
+    "discovered_recipient_status_counts": {
+      "ambiguous-terminal-route": 1,
+      "anchor-route-review-required": 20,
+      "single-terminal-route": 2
+    },
+    "discovered_source_bundles": 23,
+    "external_proof_cone_item_count": 6,
+    "historical_files_on_disk": 332,
+    "historical_modules_with_concrete_reverse_consumers_only": 128,
+    "historical_modules_with_direct_nonhistorical_importers": 204,
+    "historical_modules_with_live_consumers": 332,
+    "last_auto_run": {
+      "agda_invoked": false,
+      "applied_consensus_rewrites": [],
+      "applied_generated_repairs": [],
+      "applied_probe_receipts": [],
+      "applied_rewrites": [],
+      "applied_static_safe_removals": [],
+      "completed_at": "2026-12-01T05:42:42.125781+00:00",
+      "deletion_authorized": false,
+      "deletion_candidate_count": 0,
+      "mapping_count": 3,
+      "preflight": {
+        "fixed_count": 0,
+        "target_count": 227
+      },
+      "preflight_ran": false,
+      "purpose": "checkpointed mechanical YM historical-R migration lifecycle receipt",
+      "quarantined_deletions": [],
+      "schema_version": 1,
+      "stages": [
+        "deletion-gate-plan",
+        "exact-terminal-mapping-promotion",
+        "exact-context-probe-receipt-application",
+        "symbol-owner-index",
+        "static-context-safe-import-removal",
+        "canonical-rewrite-application",
+        "baseline-clean-consensus-rewrite-application",
+        "derived-report-refresh"
+      ]
+    },
+    "ledger_context_repair_rows": 1,
+    "ledger_mapping_incomplete_rows": 653,
+    "live_consumers": 227,
+    "live_declaration_uses": 12,
+    "live_module_context_cases": 773,
+    "mapping_incomplete_import_edges": 653,
+    "mapping_incomplete_unique_declarations": 971,
+    "migration_queue_counts": {
+      "mechanical-repair": 0,
+      "migration": 647,
+      "migration-ready": 0,
+      "proof-cone-external": 7
+    },
+    "no_live_consumer_cases": 0,
+    "open_source_orphan_count": 0,
+    "package_no_live_consumer_cases": 646,
+    "preflight_actionable_fix_count": 0,
+    "preflight_applied_fix_count": 0,
+    "preflight_queued_fix_count": 164,
+    "preflight_status_counts": {
+      "clean": 63,
+      "fix-queued": 164
+    },
+    "probe_failure_class_counts": {
+      "parse-error": 1,
+      "unknown": 4,
+      "unsafe-import-boundary": 1
+    },
+    "probe_failure_count": 6,
+    "probe_pass_count": 0,
+    "probe_plan_consumer_count": 227,
+    "probe_plan_import_edge_count": 654,
+    "probe_receipt_count": 6,
+    "probe_required_import_edges": 647,
+    "promoted_exact_terminal_mappings": 3,
+    "recipient_review_bundles": 3,
+    "reconciliation_action_counts": {
+      "confirmed-bundle-migration": 6,
+      "external-proof-cone": 7,
+      "metadata-status-use": 6,
+      "shared-bundle-migration": 154,
+      "source-bundle-migration": 456
+    },
+    "reconciliation_declaration_action_counts": {
+      "live-source-bundle": 1295,
+      "metadata-status-use": 100,
+      "shared-structural-bundle": 424
+    },
+    "reconciliation_unique_declaration_action_counts": {
+      "live-source-bundle": 737,
+      "metadata-status-use": 85,
+      "shared-structural-bundle": 149
+    },
+    "removal_guard_counts": {
+      "probe-required": 647,
+      "static-context-safe": 7
+    },
+    "repair_queue_exact_edit_count": 0,
+    "repair_queue_group_count": 10,
+    "repair_queue_semantic_review_count": 0,
+    "repair_queue_stale_index_diagnostic_count": 164,
+    "rewrite_candidate_count": 0,
+    "rewrite_deferred_row_count": 654,
+    "rewrite_deferred_status_counts": {
+      "mapping-incomplete": 653,
+      "unused-import-remove-or-recheck": 1
+    },
+    "rewrite_review_queue_count": 0,
+    "shared_bundle_owner_scan_evidence_counts": {
+      "no-current-owner": 4
+    },
+    "shared_structural_bundles": 3,
+    "shared_structural_declarations": 4,
+    "source_bearing_declarations": 6,
+    "source_bundles": 4,
+    "source_orphan_count": 0,
+    "static_context_reason_counts": {
+      "aggregation-or-validation-surface": 14,
+      "exported-instances": 17,
+      "module-alias-scope": 645,
+      "no-using-clause": 654,
+      "opened-namespace": 1,
+      "public-reexports": 2
+    },
+    "static_safe_removal_file_count": 0,
+    "static_safe_removal_import_count": 0,
+    "symbol_index_ambiguous_owner_candidate_count": 606,
+    "symbol_index_evidence_counts": {
+      "exact-ambiguous": 2,
+      "no-symbol-match": 992,
+      "same-name-ambiguous": 606,
+      "same-name-unique": 217,
+      "text-exact-unique": 2
+    },
+    "symbol_index_mechanical_action_counts": {
+      "mapping-required": 650,
+      "owner-consensus-review": 3
+    },
+    "symbol_index_mechanical_module_substitution_candidate_count": 0,
+    "symbol_index_text_exact_unique_candidate_count": 2,
+    "symbol_index_unique_owner_candidate_count": 219
+  },
+  "deletion_gate": {
+    "authorized": false,
+    "requirements": [
+      "all direct and reverse-cone consumers rewired",
+      "sanctioned Agda verification passes after rewrites",
+      "zero remaining importers of each candidate historical file",
+      "no unique declaration or required module context remains",
+      "checkpoint and rollback receipt recorded"
+    ]
+  },
+  "generated_from": {
+    "auto_receipt": ".dashi/round-stranded/ym-migration-auto-run.json",
+    "bundle_discovery": ".dashi/round-stranded/ym-historical-bundle-discovery.json",
+    "bundle_owner_scan": ".dashi/round-stranded/ym-shared-bundle-owner-scan.json",
+    "candidates": ".dashi/round-stranded/ym-migration-candidates.json",
+    "consensus_rewrites": ".dashi/round-stranded/ym-consensus-rewrites.json",
+    "deletion_plan": ".dashi/round-stranded/ym-migration-deletion-plan.json",
+    "deletion_receipt": ".dashi/round-stranded/ym-migration-deletion-receipt.json",
+    "ledger": ".dashi/round-stranded/ym-consolidation-ledger.json",
+    "live_bundle_plan": ".dashi/round-stranded/ym-live-bundle-plan.json",
+    "mapping": "config/ym-round-consolidation-mapping.json",
+    "migration_plan": ".dashi/round-stranded/ym-migration-plan.json",
+    "owner_ranking": ".dashi/round-stranded/ym-owner-ranking.json",
+    "preflight_repairs": ".dashi/round-stranded/ym-preflight-repairs.json",
+    "probe_plan": ".dashi/round-stranded/ym-context-probe-plan.json",
+    "probe_receipts": ".dashi/round-stranded/ym-context-probe.json",
+    "repair_queue": ".dashi/round-stranded/ym-migration-repair-queue.json",
+    "rewrite_plan": ".dashi/round-stranded/ym-migration-rewrite-plan.json",
+    "static_removal_receipt": ".dashi/round-stranded/ym-static-removal-receipt.json",
+    "symbol_index": ".dashi/round-stranded/ym-migration-symbol-index.json"
+  },
+  "interpretation": {
+    "historical_files_on_disk_are_not_outstanding_proofs": true,
+    "ledger_states_are_fail_closed_bookkeeping": true,
+    "semantic_queue_is_live_declarations_and_bundles": true
+  },
+  "purpose": "YM historical Round to canonical Clay migration roadmap",
+  "remaining_steps": [
+    {
+      "action": "retain receipts and resolve independently; do not count these as historical-R migration rows",
+      "id": "external-proof-cones",
+      "scope": "canonical YM/NS proof obligations encountered while checking migration consumers",
+      "status": "nonblocking"
+    },
+    {
+      "action": "finish consumer rewiring and close the verification/deletion gates for the extracted bundles",
+      "evidence": ".dashi/round-stranded/ym-live-bundle-plan.json",
+      "id": "extract-four-live-bundles",
+      "scope": "4 bundles / 6 source-bearing declarations; semantic actions complete, verification/deletion gates remain",
+      "status": "semantic-actions-complete-verification-blocked"
+    },
+    {
+      "action": "select an existing non-Round owner only after import-cycle and dependent-projection analysis; preserve status surfaces without theorem remapping",
+      "evidence": ".dashi/round-stranded/ym-live-bundle-plan.json",
+      "id": "resolve-shared-structural-bundles",
+      "scope": "3 shared structural bundles / 4 declarations; includes the three former semantic-mapping rows",
+      "status": "recipient-review-required"
+    },
+    {
+      "action": "replace historical references and imports while preserving local type/import closure",
+      "evidence": ".dashi/round-stranded/ym-migration-plan.json",
+      "id": "rewire-live-consumers",
+      "scope": "live consumers of historical declarations and imports",
+      "status": "semantic-actions-complete-verification-blocked"
+    },
+    {
+      "action": "run the sanctioned Agda entrypoint and retain receipts; classify unrelated canonical failures as external",
+      "command": "DASHI_NO_TMUX=1 scripts/run_agda29_parallel_check.sh <target>",
+      "id": "verify-affected-cones",
+      "scope": "each repaired historical consumer cone",
+      "status": "migration-gated-by-linked-cones"
+    },
+    {
+      "action": "rescan implicit, instance, module, and operator dependencies; remove only verified unused imports",
+      "evidence": ".dashi/round-stranded/ym-migration-plan.json plus .dashi/round-stranded/ym-preflight-repairs.json",
+      "id": "reclassify-context-cases",
+      "scope": "773 module-context cases",
+      "status": "complete"
+    },
+    {
+      "action": "consume the existing JSON reports and separate migration-ready, mechanical-repair, and external proof-cone queues",
+      "evidence": ".dashi/round-stranded/ym-migration-reconciliation.json",
+      "id": "reconcile-generated-actions",
+      "scope": "all migration-plan and context-audit rows",
+      "status": "complete"
+    },
+    {
+      "action": "confirm zero current source importers, zero reverse consumers, and verified replacement before deletion",
+      "evidence": ".dashi/round-stranded/ym-consolidation-ledger.json plus a fresh source scan; package classifications are audit evidence only",
+      "id": "open-deletion-gates",
+      "scope": "0 current source zero-consumer files (646 stale package classifications retained for audit)",
+      "status": "automatable-after-rewiring"
+    }
+  ],
+  "repository_cleanup_campaign": {
+    "agda_invoked": false,
+    "already_absent_from_pr_tree": 421,
+    "candidate_count": 1033,
+    "content_mismatches": 0,
+    "destination_collisions": 0,
+    "next_action": "rerun the fresh inventory after merge and process only any remaining closed candidates",
+    "quarantined_in_pr_tree": 612,
+    "status": "executed-exact-matches-only"
+  },
+  "schema_version": 1
+}

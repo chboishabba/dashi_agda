@@ -1,0 +1,91 @@
+{
+  "source": "82079339a4e32499d1b5093ba6ee475c39143583",
+  "method": "local V8 exact original mixed-source owner; exhaustive cube and overlap comparisons; actual productive policy integration",
+  "cases": 640,
+  "vertices": 5797,
+  "edges": 4809,
+  "obstructions": 365,
+  "coarsened": 301,
+  "productive": 89,
+  "coarsenedVertices": 1505,
+  "mixed": 2335,
+  "traps": [
+    {
+      "n": 4,
+      "axes": 1,
+      "joins": 3,
+      "work": 394
+    },
+    {
+      "n": 16,
+      "axes": 1,
+      "joins": 15,
+      "work": 5170
+    },
+    {
+      "n": 64,
+      "axes": 1,
+      "joins": 63,
+      "work": 76114
+    },
+    {
+      "n": 128,
+      "axes": 1,
+      "joins": 127,
+      "work": 299730
+    },
+    {
+      "n": 256,
+      "axes": 1,
+      "joins": 255,
+      "work": 1189330
+    }
+  ],
+  "policy": [
+    {
+      "n": 4,
+      "status": "WITNESS",
+      "witness": "15",
+      "work": 829,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 3
+      }
+    },
+    {
+      "n": 16,
+      "status": "WITNESS",
+      "witness": "65535",
+      "work": 9253,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 15
+      }
+    },
+    {
+      "n": 64,
+      "status": "WITNESS",
+      "witness": "18446744073709551615",
+      "work": 129349,
+      "stats": {
+        "moves": 1,
+        "queries": 1,
+        "remaining": 0,
+        "empty": false,
+        "cubes": 1,
+        "axes": 1,
+        "joins": 63
+      }
+    }
+  ]
+}

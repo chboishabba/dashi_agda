@@ -6,7 +6,7 @@ open import Agda.Builtin.Nat using (Nat)
 open import Relation.Binary.PropositionalEquality using (subst)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
-import DASHI.Physics.YangMills.BalabanClayT5LimitAndNontrivialityExact as Limit
+import DASHI.Physics.YangMills.BalabanClayT5SelectedSequentialConvergenceExact as Selected
 
 ------------------------------------------------------------------------
 -- Literature normalization.
@@ -43,13 +43,14 @@ record OSGramLimitData (Schwinger TestFamily Scalar : Set) : Set₁ where
     -- quadratic form, including all cross terms.
     reflectedGramQuadraticForm : Schwinger → TestFamily → Scalar
 
-    scalarLimit : Limit.SequentialLimit Scalar
+    -- Only the displayed Gram sequences need converge.
+    scalarLimit : Selected.SequentialConvergence Scalar
     Nonnegative : Scalar → Set
 
     -- This is the topology-strength requirement.  It is stronger than merely
     -- asserting pointwise convergence of the underlying correlators.
     gramQuadraticFormConverges : ∀ testFamily →
-      Limit.Converges scalarLimit
+      Selected.Converges scalarLimit
         (λ cutoff → reflectedGramQuadraticForm
           (finiteSchwinger cutoff) testFamily)
         (reflectedGramQuadraticForm continuumSchwinger testFamily)
@@ -59,7 +60,7 @@ record OSGramLimitData (Schwinger TestFamily Scalar : Set) : Set₁ where
         (reflectedGramQuadraticForm (finiteSchwinger cutoff) testFamily)
 
     nonnegativeConeClosed : ∀ sequence target →
-      Limit.Converges scalarLimit sequence target →
+      Selected.Converges scalarLimit sequence target →
       (∀ cutoff → Nonnegative (sequence cutoff)) →
       Nonnegative target
 

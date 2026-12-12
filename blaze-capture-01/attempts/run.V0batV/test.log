@@ -1,0 +1,34 @@
+t 5 s · Units 313/313 tasks · footprint 0.4 GB (most 0.4) · frames 0.1 GB · heap 0.0 GB
+t 10 s · Units 313/313 tasks · footprint 0.7 GB (most 0.7) · frames 0.1 GB · heap 0.0 GB
+t 15 s · Bodies 0/149888 tasks · footprint 1.2 GB (most 1.2) · frames 0.2 GB · heap 0.0 GB · kept past its phases: Outlines 0.0 GB
+t 20 s · Bodies 149888/149888 tasks · footprint 1.8 GB (most 1.8) · frames 0.4 GB · heap 0.1 GB · kept past its phases: Outlines 0.0 GB
+t 25 s · Lints 5172/5172 tasks · footprint 2.1 GB (most 2.1) · frames 0.5 GB · heap 0.1 GB · kept past its phases: Bodies 0.0 GB
+note: 134524 bodies not checked because this command resolved no crate's names, so no body is checked: `ADD_SPEC` (crates/bgit/src/cli.rs), `BENCH_SPEC` (crates/bgit/src/cli.rs), `BGIT_CLI` (crates/bgit/src/cli.rs), `BRANCH_SPEC` (crates/bgit/src/cli.rs), `CHECKOUT_SPEC` (crates/bgit/src/cli.rs), .. (and 134519 more)
+a6wjz  error[source-refused]  UnitGraph(f96ae36bdec2)  names not resolved: the crates' inputs: std's build-script cfg is not known for `x86_64-unknown-linux-gnu` (blaze-world toolchain.rs STD_SCRIPT_CFG: its build script is not run yet)
+g9zhr  note[target-skipped]  UnitGraph(f96ae36bdec2)  the example target `git_prompt` of package `blaze-std` is skipped: its required feature `git` is not enabled (the Cargo Book, "The `required-features` field": "If any of the required features are not enabled, the target will be skipped.")
+g9zhr  note[target-skipped]  UnitGraph(f96ae36bdec2)  the test target `equal_flows` of package `blaze-body-flow` is skipped: its required feature `oracle` is not enabled (the Cargo Book, "The `required-features` field": "If any of the required features are not enabled, the target will be skipped.")
+ph6tu  note[rustflags-not-applied]  UnitGraph(f96ae36bdec2)  the rustflags of the cargo config's `target.<triple>.rustflags` and matching `target.'cfg(..)'.rustflags` hold 2 flag(s) blaze does not apply: `-C` `force-frame-pointers=yes`; their 0 `--cfg`(s) are in every unit's cfg
+3db6s  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:182:30  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+rm8yx  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:246:34  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+ad2mr  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:254:38  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+rpyge  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:271:34  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+sx574  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:281:30  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+3xndc  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:302:34  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+hfepe  warning[sans-io-core]  crates/blaze-http/src/h3/config.rs:310:34  `lock` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+4ngdw  warning[sans-io-core]  crates/blaze-http/src/h3/endpoint.rs:1318:61  `recv` blocks the thread in a sans-IO core: return what is waited for as the machine's output and take its answer as an input
+pxmgf  warning[sans-io-core]  crates/blaze-http/src/tls.rs:12:10  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+6j7bh  warning[sans-io-core]  crates/blaze-http/src/tls.rs:34:13  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+m6xsg  warning[sans-io-core]  crates/blaze-http/src/tls.rs:54:16  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+kbb5c  warning[sans-io-core]  crates/blaze-http/src/tls.rs:55:25  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+e5y9c  warning[sans-io-core]  crates/blaze-http/src/tls.rs:77:25  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+mkaqk  warning[sans-io-core]  crates/blaze-http/src/tls.rs:78:47  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+qjp54  warning[sans-io-core]  crates/blaze-http/src/tls.rs:81:32  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+ujb6f  warning[sans-io-core]  crates/blaze-http/src/tls.rs:81:53  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+b48fm  warning[sans-io-core]  crates/blaze-http/src/tls.rs:85:33  `io` does IO in a sans-IO core (if it is std's or the system's): return it as the machine's output and let the driver (`#![blaze::driver]`) do it
+note: NOT checked: names: the answer holds no crate's names (the notes above say why)
+note: NOT checked: types: a body's types were not checked to the end (each such body is named in a note above)
+note: NOT checked: borrows: a body's move and borrow check did not run to the end (each such body is named in a note above)
+incomplete: NOT checked: names, types, borrows
+1 error, 17 warnings: blaze check
+note: the check is incomplete: blaze could not check 149888 items
+error: the `UnitGraph` record holds no crate list: the crates' world could not be made (its finding says why; blaze-cli run_names.rs)

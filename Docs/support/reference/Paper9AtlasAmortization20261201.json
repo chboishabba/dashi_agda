@@ -1,0 +1,221 @@
+{
+  "schema": "paper9-atlas-amortization-v1",
+  "entry_head": "3d38856be6f36e2591ef8a267b651e572e812fba",
+  "source_blobs": {
+    "midpoint": "85f5729fc43e40463fdc5c51646e8edc26019cf8",
+    "dag": "b86386e896a3f0dc52ab063e695d52cedc304503",
+    "committed_scaling_harness": "38e62872d9c0617aa5000a6882062d25326385e4",
+    "adapter": "73424040a67ff8f375cbf662e8b054dee28cc8c1"
+  },
+  "scope": "Local compiled C++ reconstructed reference helpers from prior campaign, exact two new core headers verified with git hash-object; benchmark body matches committed harness except default bases and bounded CLI selection. No exact full adapter compile or GPU/kernel run.",
+  "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp",
+  "atlas_checks": 333384,
+  "complete_samples": 22,
+  "completed_root_and_trace_checks": 66,
+  "timeout_seconds": 90,
+  "timeout_status": "largest campaign interrupted; 1 complete rotation and 1 extra mode-1 sample; no median for largest",
+  "tuple": [
+    "base",
+    "rotation",
+    "mode",
+    "producer_ms",
+    "atlas_ms"
+  ],
+  "modes": [
+    "fresh per cutoff",
+    "retained subtree, fresh atlas",
+    "retained subtree, incremental atlas"
+  ],
+  "schedule": "base,2*base,4*base; exact canonical midpoint coordinate and full trace parity against independent GCD reference per stage outside timer",
+  "rows": [
+    [
+      7144,
+      0,
+      0,
+      80.7772,
+      0.792724
+    ],
+    [
+      7144,
+      0,
+      1,
+      76.2354,
+      0.820816
+    ],
+    [
+      7144,
+      0,
+      2,
+      80.8116,
+      0.60502
+    ],
+    [
+      7144,
+      1,
+      1,
+      81.1921,
+      0.849228
+    ],
+    [
+      7144,
+      1,
+      2,
+      90.9719,
+      0.588916
+    ],
+    [
+      7144,
+      1,
+      0,
+      87.2787,
+      0.696559
+    ],
+    [
+      7144,
+      2,
+      2,
+      75.5737,
+      0.585421
+    ],
+    [
+      7144,
+      2,
+      0,
+      88.3853,
+      0.716949
+    ],
+    [
+      7144,
+      2,
+      1,
+      76.8245,
+      0.823669
+    ],
+    [
+      71430,
+      0,
+      0,
+      1384.31,
+      8.71368
+    ],
+    [
+      71430,
+      0,
+      1,
+      1441.92,
+      9.14401
+    ],
+    [
+      71430,
+      0,
+      2,
+      1387.52,
+      7.2134
+    ],
+    [
+      71430,
+      1,
+      1,
+      1291.71,
+      10.726
+    ],
+    [
+      71430,
+      1,
+      2,
+      1323.35,
+      6.9809
+    ],
+    [
+      71430,
+      1,
+      0,
+      1389.66,
+      8.88407
+    ],
+    [
+      71430,
+      2,
+      2,
+      1401.61,
+      16.2016
+    ],
+    [
+      71430,
+      2,
+      0,
+      1425.41,
+      8.2867
+    ],
+    [
+      71430,
+      2,
+      1,
+      1242.21,
+      8.572
+    ],
+    [
+      357144,
+      0,
+      0,
+      8401.06,
+      84.6011
+    ],
+    [
+      357144,
+      0,
+      1,
+      8212.61,
+      72.947
+    ],
+    [
+      357144,
+      0,
+      2,
+      8391.76,
+      119.334
+    ],
+    [
+      357144,
+      1,
+      1,
+      8183.03,
+      136.467
+    ]
+  ],
+  "counts": [
+    {
+      "base": 7144,
+      "scheduled": 50005,
+      "reused": 21430,
+      "cold_new_slots": 300048,
+      "incremental_new_slots": 171456,
+      "peak_retained_payload": 629471,
+      "atlas_capacity_bytes": 685832
+    },
+    {
+      "base": 71430,
+      "scheduled": 500007,
+      "reused": 214288,
+      "cold_new_slots": 3000060,
+      "incremental_new_slots": 1714320,
+      "peak_retained_payload": 6376847,
+      "atlas_capacity_bytes": 6857288
+    },
+    {
+      "base": 357144,
+      "scheduled": 2500005,
+      "reused": 1071430,
+      "cold_new_slots": 15000048,
+      "incremental_new_slots": 8571456,
+      "peak_retained_payload": 32358234,
+      "atlas_capacity_bytes": 34285832
+    }
+  ],
+  "atlas_capacity_note": "capacity measured 685832, 6857288, 34285832 bytes, includes separately retained atlas not DAG payload budget",
+  "all_completed_coordinate_trace_checks_equal": true,
+  "cache_speedup_generalized": false,
+  "gpu_executed": false,
+  "kernel_checked": false,
+  "ci_run": false
+}

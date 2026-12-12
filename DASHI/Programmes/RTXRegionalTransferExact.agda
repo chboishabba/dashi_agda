@@ -1,0 +1,508 @@
+module DASHI.Programmes.RTXRegionalTransferExact where
+
+-- Nonnegative translated endpoint coordinates: weighted segment footprint
+-- containment and finite sum enclosure. Geometric translation and actual
+-- radiometric integration/machine correspondence remain separate.
+open import DASHI.Core.Prelude
+import DASHI.Programmes.RTXTransportRepresentationExact as R
+
+mix : Nat → Nat → Nat → Nat → Nat
+mix p q x y = p * x + q * y
+
+mixMono : ∀ p q {x X y Y} → x ≤ X → y ≤ Y →
+  mix p q x y ≤ mix p q X Y
+mixMono p q a b = +-mono-≤ (R.scaleBound p a) (R.scaleBound q b)
+
+mixEnclosure : ∀ p q {a x A b y B} →
+  a ≤ x → x ≤ A → b ≤ y → y ≤ B →
+  (mix p q a b ≤ mix p q x y) × (mix p q x y ≤ mix p q A B)
+mixEnclosure p q ax xA by yB = mixMono p q ax by , mixMono p q xA yB
+
+-- If the footprint lies in a block interval, every projected endpoint
+-- pair does too. Apply once per transverse coordinate.
+blockContains : ∀ p q {lo hi a A b B x y} →
+  lo ≤ mix p q a b → mix p q A B ≤ hi →
+  a ≤ x → x ≤ A → b ≤ y → y ≤ B →
+  (lo ≤ mix p q x y) × (mix p q x y ≤ hi)
+blockContains p q l h ax xA by yB =
+  ≤-trans l (mixMono p q ax by) , ≤-trans (mixMono p q xA yB) h
+
+-- Actual finite leaf enclosure fold; does not assume continuum integral.
+record Enclosed : Set where
+  constructor enclosed
+  field
+    low value high : Nat
+    lower : low ≤ value
+    upper : value ≤ high
+open Enclosed
+
+plus : Enclosed → Enclosed → Enclosed
+plus (enclosed l x h a b) (enclosed m y k c d) =
+  enclosed (l + m) (x + y) (h + k) (+-mono-≤ a c) (+-mono-≤ b d)
+
+sumEnclosed : List Enclosed → Enclosed
+sumEnclosed [] = enclosed 0 0 0 ≤-refl ≤-refl
+sumEnclosed (a ∷ as) = plus a (sumEnclosed as)
+
+sumLower : ∀ as → low (sumEnclosed as) ≤ value (sumEnclosed as)
+sumLower as = lower (sumEnclosed as)
+
+sumUpper : ∀ as → value (sumEnclosed as) ≤ high (sumEnclosed as)
+sumUpper as = upper (sumEnclosed as)
+
+
+-- Nonnegative mass-weighted transfer. Existing geometric min/max bounds
+-- apply to each point, but the source need not be constant in the cell.
+-- The only source statistic needed for this enclosure is its total mass.
+-- Rational quadrature, outward division and continuum integration are
+-- separate from this exact numerator-level result.
+record MassPoint (lo hi : Nat) : Set where
+  constructor massPoint
+  field
+    mass weight : Nat
+    weightLower : lo ≤ weight
+    weightUpper : weight ≤ hi
+open MassPoint
+
+massTotal : ∀ {lo hi} → List (MassPoint lo hi) → Nat
+massTotal [] = 0
+massTotal (p ∷ ps) = mass p + massTotal ps
+
+weightedTotal : ∀ {lo hi} → List (MassPoint lo hi) → Nat
+weightedTotal [] = 0
+weightedTotal (p ∷ ps) = mass p * weight p + weightedTotal ps
+
+massLower : ∀ lo hi (ps : List (MassPoint lo hi)) →
+  massTotal ps * lo ≤ weightedTotal ps
+massLower lo hi [] = ≤-refl
+massLower lo hi (p ∷ ps)
+  rewrite R.mergeCoefficients (mass p) (massTotal ps) lo =
+    +-mono-≤ (R.scaleBound (mass p) (weightLower p))
+             (massLower lo hi ps)
+
+massUpper : ∀ lo hi (ps : List (MassPoint lo hi)) →
+  weightedTotal ps ≤ massTotal ps * hi
+massUpper lo hi [] = ≤-refl
+massUpper lo hi (p ∷ ps)
+  rewrite R.mergeCoefficients (mass p) (massTotal ps) hi =
+    +-mono-≤ (R.scaleBound (mass p) (weightUpper p))
+             (massUpper lo hi ps)
+
+massEnclosure : ∀ lo hi (ps : List (MassPoint lo hi)) → Enclosed
+massEnclosure lo hi ps =
+  enclosed (massTotal ps * lo) (weightedTotal ps) (massTotal ps * hi)
+    (massLower lo hi ps) (massUpper lo hi ps)
+
+
+
+-- Pointwise budget fold for a joint receiver/source frontier.
+-- Each receiver selects exactly one child at receiver splits and sums
+-- all source children at source splits. Actual geometric partition and
+-- outward division remain native/physical correspondence obligations.
+record Budgeted : Set where
+  constructor budgeted
+  field
+    interval : Enclosed
+    allowance : Nat
+    widthBound : high interval ≤ low interval + allowance
+open Budgeted
+
+shuffleAdd : ∀ a b c d →
+  (a + b) + (c + d) ≡ (a + c) + (b + d)
+shuffleAdd a b c d =
+  trans (+-assoc a b (c + d))
+    (trans (cong (a +_)
+      (trans (sym (+-assoc b c d))
+        (trans (cong (_+ d) (+-comm b c)) (+-assoc c b d))))
+      (sym (+-assoc a c (b + d))))
+
+addBudgeted : Budgeted → Budgeted → Budgeted
+addBudgeted a b =
+  budgeted (plus (interval a) (interval b)) (allowance a + allowance b)
+    (≤-trans (+-mono-≤ (widthBound a) (widthBound b))
+      (≤-reflexive (shuffleAdd (low (interval a)) (allowance a)
+                              (low (interval b)) (allowance b))))
+
+sumBudgeted : List Budgeted → Budgeted
+sumBudgeted [] = budgeted (enclosed 0 0 0 ≤-refl ≤-refl) 0 ≤-refl
+sumBudgeted (a ∷ as) = addBudgeted a (sumBudgeted as)
+
+-- The boolean is the supplied geometric selection for this receiver.
+-- Source splits add; receiver splits do not duplicate their contribution.
+data PointwiseCut : Set where
+  retained : Budgeted → PointwiseCut
+  sourceSplit : PointwiseCut → PointwiseCut → PointwiseCut
+  receiverSplit : Bool → PointwiseCut → PointwiseCut → PointwiseCut
+
+evaluateCut : PointwiseCut → Budgeted
+evaluateCut (retained a) = a
+evaluateCut (sourceSplit a b) = addBudgeted (evaluateCut a) (evaluateCut b)
+evaluateCut (receiverSplit true a b) = evaluateCut a
+evaluateCut (receiverSplit false a b) = evaluateCut b
+
+cutAdmitted : ∀ (c : PointwiseCut) (t : Nat) →
+  allowance (evaluateCut c) ≤ t →
+  high (interval (evaluateCut c)) ≤ low (interval (evaluateCut c)) + t
+cutAdmitted c t p = ≤-trans (widthBound (evaluateCut c)) (+-mono-≤ ≤-refl p)
+
+
+-- Geometric exclusion: reuse the original translated endpoint mixture.
+-- If either side of the enclosing projected interval misses a blocker,
+-- every enclosed endpoint pair misses it too. No sampling premise.
+missBelow : ∀ p q {x X y Y lo} →
+  x ≤ X → y ≤ Y → ¬ (lo ≤ mix p q X Y) →
+  ¬ (lo ≤ mix p q x y)
+missBelow p q xx yy absent hit = absent (≤-trans hit (mixMono p q xx yy))
+
+missAbove : ∀ p q {a x b y hi} →
+  a ≤ x → b ≤ y → ¬ (mix p q a b ≤ hi) →
+  ¬ (mix p q x y ≤ hi)
+missAbove p q ax by absent hit = absent (≤-trans (mixMono p q ax by) hit)
+
+-- A pair outside BOTH old and new support has unchanged visibility
+-- contribution from this blocker, even when another blocker occludes it.
+-- Pointwise geometric misses are produced by missBelow/missAbove.
+infixr 5 _orB_
+_orB_ : Bool → Bool → Bool
+true orB b = true
+false orB b = b
+
+outsideUnion : ∀ old new rest →
+  (old orB new) ≡ false →
+  (old orB rest) ≡ (new orB rest)
+outsideUnion false false rest refl = refl
+outsideUnion false true rest ()
+outsideUnion true new rest ()
+
+-- Hierarchical pruning: a parent miss excludes every child whose
+-- projected endpoints are enclosed by the parent. Apply independently
+-- to the two blocker positions and the separating transverse axes.
+-- Keeping zero-valued leaves is necessary for future source/geometry edits.
+
+-- The additive replacement identity for each retained interval endpoint.
+-- 'rest' denotes all other contributions, not an assumed subtraction.
+replaceBalance : ∀ rest old new →
+  (rest + old) + new ≡ (rest + new) + old
+replaceBalance rest old new =
+  trans (+-assoc rest old new)
+    (trans (cong (rest +_) (+-comm old new))
+      (sym (+-assoc rest new old)))
+
+-- A zero contribution may become positive after a source or visibility edit.
+zeroReopens : (rest new : Nat) → (rest + 0) + new ≡ rest + new
+zeroReopens rest new rewrite +-identityʳ rest = refl
+
+
+-- The native replacement uses subtraction only when the old term is
+-- known to be part of the total. No saturating-subtraction assumption.
+removeRetained : ∀ rest old → (rest + old) ∸ old ≡ rest
+removeRetained rest zero rewrite +-identityʳ rest = refl
+removeRetained rest (suc old) rewrite +-suc rest old = removeRetained rest old
+
+replaceExact : ∀ rest old new →
+  ((rest + old) ∸ old) + new ≡ rest + new
+replaceExact rest old new = cong (_+ new) (removeRetained rest old)
+
+
+-- Local replacement in the actual PointwiseCut owner. Receiver branches
+-- select; source branches add. A context carries the unchanged siblings.
+data CutContext : Set where
+  hole : CutContext
+  sourceLeft : CutContext → PointwiseCut → CutContext
+  sourceRight : PointwiseCut → CutContext → CutContext
+  receiverLeft : Bool → CutContext → PointwiseCut → CutContext
+  receiverRight : Bool → PointwiseCut → CutContext → CutContext
+
+plug : CutContext → PointwiseCut → PointwiseCut
+plug hole x = x
+plug (sourceLeft c y) x = sourceSplit (plug c x) y
+plug (sourceRight y c) x = sourceSplit y (plug c x)
+plug (receiverLeft b c y) x = receiverSplit b (plug c x) y
+plug (receiverRight b y c) x = receiverSplit b y (plug c x)
+
+cutAllowance : PointwiseCut → Nat
+cutAllowance c = allowance (evaluateCut c)
+
+cutValue : PointwiseCut → Nat
+cutValue c = value (interval (evaluateCut c))
+
+plugAllowanceMono : ∀ c old new →
+  cutAllowance new ≤ cutAllowance old →
+  cutAllowance (plug c new) ≤ cutAllowance (plug c old)
+plugAllowanceMono hole old new p = p
+plugAllowanceMono (sourceLeft c y) old new p =
+  +-mono-≤ (plugAllowanceMono c old new p) ≤-refl
+plugAllowanceMono (sourceRight y c) old new p =
+  +-mono-≤ ≤-refl (plugAllowanceMono c old new p)
+plugAllowanceMono (receiverLeft true c y) old new p = plugAllowanceMono c old new p
+plugAllowanceMono (receiverLeft false c y) old new p = ≤-refl
+plugAllowanceMono (receiverRight true y c) old new p = ≤-refl
+plugAllowanceMono (receiverRight false y c) old new p = plugAllowanceMono c old new p
+
+plugValueExact : ∀ c old new →
+  cutValue new ≡ cutValue old →
+  cutValue (plug c new) ≡ cutValue (plug c old)
+plugValueExact hole old new eq = eq
+plugValueExact (sourceLeft c y) old new eq =
+  cong (_+ cutValue y) (plugValueExact c old new eq)
+plugValueExact (sourceRight y c) old new eq =
+  cong (cutValue y +_) (plugValueExact c old new eq)
+plugValueExact (receiverLeft true c y) old new eq = plugValueExact c old new eq
+plugValueExact (receiverLeft false c y) old new eq = refl
+plugValueExact (receiverRight true y c) old new eq = refl
+plugValueExact (receiverRight false y c) old new eq = plugValueExact c old new eq
+
+localCutAdmitted : ∀ c old new t →
+  cutAllowance new ≤ cutAllowance old →
+  cutAllowance (plug c old) ≤ t →
+  high (interval (evaluateCut (plug c new))) ≤
+    low (interval (evaluateCut (plug c new))) + t
+localCutAdmitted c old new t local global =
+  cutAdmitted (plug c new) t (≤-trans (plugAllowanceMono c old new local) global)
+
+-- Floor budget conservation, without depending on a particular quotient
+-- implementation. A child receives a nonnegative integer share whose
+-- cross-multiplied amount does not exceed its exact geometric area share.
+record AreaShare (d t : Nat) : Set where
+  constructor areaShare
+  field
+    count quota : Nat
+    scaledQuota : d * quota ≤ t * count
+open AreaShare
+
+counts : ∀ {d t} → List (AreaShare d t) → Nat
+counts [] = 0
+counts (a ∷ as) = count a + counts as
+
+quotas : ∀ {d t} → List (AreaShare d t) → Nat
+quotas [] = 0
+quotas (a ∷ as) = quota a + quotas as
+
+sumScaledQuotas : ∀ d t (as : List (AreaShare d t)) →
+  d * quotas as ≤ t * counts as
+sumScaledQuotas d t [] rewrite *-zeroʳ d | *-zeroʳ t = ≤-refl
+sumScaledQuotas d t (a ∷ as)
+  rewrite *-distribˡ-+ d (quota a) (quotas as)
+        | *-distribˡ-+ t (count a) (counts as) =
+  +-mono-≤ (scaledQuota a) (sumScaledQuotas d t as)
+
+-- Exact parent quotient upper inequality, together with partition count,
+-- proves that the sum of rounded-down child budgets fits the parent.
+floorSharesFit : ∀ d t parentCount parentQuota (as : List (AreaShare d t)) →
+  counts as ≡ parentCount →
+  t * parentCount < d * suc parentQuota →
+  quotas as ≤ parentQuota
+floorSharesFit d t parentCount parentQuota as partition upper
+  with *-cancelˡ-< d (quotas as) (suc parentQuota)
+    (≤-<-trans (subst (λ n → d * quotas as ≤ t * n)
+      partition (sumScaledQuotas d t as)) upper)
+... | s≤s bound = bound
+
+-- Receiver selection preserves the same area budget, rather than adding
+-- duplicate source measure across different receiver positions.
+receiverQuotaLeft : ∀ a b → cutAllowance (receiverSplit true a b) ≡ cutAllowance a
+receiverQuotaLeft a b = refl
+
+receiverQuotaRight : ∀ a b → cutAllowance (receiverSplit false a b) ≡ cutAllowance b
+receiverQuotaRight a b = refl
+
+
+-- Same-observation intersection. A retained receiver envelope constrains
+-- the entire contribution, not an extra additive term in the transport.
+-- The positive common witness is what makes the intersection nonempty.
+belowMin : ∀ {v a b : Nat} → v ≤ a → v ≤ b → v ≤ (a ⊓ b)
+belowMin z≤n q = z≤n
+belowMin (s≤s p) (s≤s q) = s≤s (belowMin p q)
+
+minBelowLeft : ∀ (a b : Nat) → (a ⊓ b) ≤ a
+minBelowLeft zero b = z≤n
+minBelowLeft (suc a) zero = z≤n
+minBelowLeft (suc a) (suc b) = s≤s (minBelowLeft a b)
+
+minBelowRight : ∀ (a b : Nat) → (a ⊓ b) ≤ b
+minBelowRight zero b = z≤n
+minBelowRight (suc a) zero = z≤n
+minBelowRight (suc a) (suc b) = s≤s (minBelowRight a b)
+
+meetSame : (a b : Enclosed) → value a ≡ value b → Enclosed
+meetSame a b eq =
+  enclosed (low a ⊔ low b) (value a) (high a ⊓ high b)
+    (⊔-least (lower a) (subst (λ v → low b ≤ v) (sym eq) (lower b)))
+    (belowMin (upper a) (subst (λ v → v ≤ high b) (sym eq) (upper b)))
+
+meetRetainsLeft : ∀ a b eq →
+  (low a ≤ low (meetSame a b eq)) ×
+  (high (meetSame a b eq) ≤ high a)
+meetRetainsLeft a b eq =
+  m≤m⊔n (low a) (low b) , minBelowLeft (high a) (high b)
+
+meetRetainsRight : ∀ a b eq →
+  (low b ≤ low (meetSame a b eq)) ×
+  (high (meetSame a b eq) ≤ high b)
+meetRetainsRight a b eq =
+  m≤n⊔m (low b) (low a) , minBelowRight (high a) (high b)
+
+meetPreservesBudget : ∀ (a : Budgeted) b eq →
+  high (meetSame (interval a) b eq) ≤
+  low (meetSame (interval a) b eq) + allowance a
+meetPreservesBudget a b eq =
+  ≤-trans (minBelowLeft (high (interval a)) (high b))
+    (≤-trans (widthBound a)
+      (+-mono-≤ (m≤m⊔n (low (interval a)) (low b)) ≤-refl))
+
+-- Revision equality is meaningful only within the SAME owning physical
+-- observation function. It is not global source identity, nor evidence
+-- that unrelated observations with equal integer stamps are equal.
+Revision : Set
+Revision = Nat × Nat
+
+sameRevisionValue : (physical : Revision → Nat)
+  {old current : Revision} → old ≡ current →
+  physical old ≡ physical current
+sameRevisionValue physical eq = cong physical eq
+
+meetAtRevision : (physical : Revision → Nat)
+  {old current : Revision} (a b : Enclosed) →
+  value a ≡ physical old → value b ≡ physical current →
+  old ≡ current → Enclosed
+meetAtRevision physical a b av bv revisionEq =
+  meetSame a b (trans av (trans (sameRevisionValue physical revisionEq) (sym bv)))
+
+
+-- Observer code admission specializes the existing Enclosed owner.
+-- The actual display transfer must be monotone on the declared scalar
+-- channel (or have its nonlinear threshold preimages separately bounded).
+module ColourCode where
+  import Data.Nat.Properties as N
+  import Relation.Binary.PropositionalEquality as E
+  import DASHI.Core.QueryIndexedProjectionAdequacyExact as Query
+  import DASHI.Visualisation.ColourProjectionDiagnosticsExact as Colour
+
+  sameCode : (q : Nat → Nat) →
+    (∀ {x y} → x ≤ y → q x ≤ q y) →
+    (a : Enclosed) → q (low a) ≡ q (high a) →
+    q (value a) ≡ q (low a)
+  sameCode q mono a ends =
+    N.≤-antisym
+      (E.subst (λ t → q (value a) ≤ t) (sym ends) (mono (upper a)))
+      (mono (lower a))
+
+  -- Synthetic four-bin observer. All quantities are explicit; this is
+  -- a finite metamer witness, not the measured CIE matching functions.
+  record FourBins : Set where
+    constructor bins
+    field a b c d : Nat
+  open FourBins
+
+  project : FourBins → Colour.RGB3
+  project (bins a b c d) = Colour.rgb3 (a + d) (b + d) (c + d)
+
+  firstBinFilter : FourBins → FourBins
+  firstBinFilter (bins a b c d) = bins a 0 0 0
+
+  spectrumA spectrumB : FourBins
+  spectrumA = bins 1 1 1 0
+  spectrumB = bins 0 0 0 1
+
+  data ColourQuery : Set where
+    direct filtered : ColourQuery
+
+  answer : ColourQuery → FourBins → Colour.RGB3
+  answer direct x = project x
+  answer filtered x = project (firstBinFilter x)
+
+  semantics : Query.QuerySemantics FourBins ColourQuery Colour.RGB3
+  semantics = Query.querySemantics answer
+
+  directAdequate : Query.AdequateFor project semantics direct
+  directAdequate = Query.factorsForQuery
+    {project = project} {semantics = semantics} {query = direct}
+    (λ rgb → rgb) (λ x → refl)
+
+  filteredDefect : Query.QueryAdequacyDefect project semantics filtered
+  filteredDefect = Query.queryAdequacyDefect
+    {project = project} {semantics = semantics} {query = filtered}
+    spectrumA spectrumB refl (λ ())
+
+  filteredNotAdequate : Query.AdequateFor project semantics filtered → ⊥
+  filteredNotAdequate = Query.queryAdequacyDefectBlocksFactorisation
+    {project = project} {semantics = semantics} {query = filtered} filteredDefect
+
+  -- Finite cardinal arithmetic, not a source-coding achievability result.
+  rgb8Codes : 256 * 256 * 256 ≡ 16777216
+  rgb8Codes = refl
+
+
+  -- Count crossed thresholds instead of evaluating a transcendental
+  -- transfer at run time. Order of the cuts is unnecessary for this
+  -- monotonicity proof; the binary-search implementation additionally
+  -- requires sorted cuts. Native Q40 cut calibration is a separate gate.
+  open import Relation.Nullary using (yes; no)
+
+  countCuts : List Nat → Nat → Nat
+  countCuts [] x = 0
+  countCuts (c ∷ cs) x with c ≤? x
+  ... | yes _ = suc (countCuts cs x)
+  ... | no _ = countCuts cs x
+
+  countCutsMono : ∀ cs {x y} → x ≤ y → countCuts cs x ≤ countCuts cs y
+  countCutsMono [] xy = z≤n
+  countCutsMono (c ∷ cs) {x} {y} xy with c ≤? x | c ≤? y
+  ... | yes p | yes q = s≤s (countCutsMono cs xy)
+  ... | yes p | no q = ⊥-elim (q (≤-trans p xy))
+  ... | no p | yes q = N.≤-step (countCutsMono cs xy)
+  ... | no p | no q = countCutsMono cs xy
+
+  thresholdAdmission : ∀ cs a →
+    countCuts cs (low a) ≡ countCuts cs (high a) →
+    countCuts cs (value a) ≡ countCuts cs (low a)
+  thresholdAdmission cs = sameCode (countCuts cs) (countCutsMono cs)
+
+  -- Once a region's output is determined, any sound subinterval of it
+  -- retains the code. This does not require its width to reach zero.
+  subintervalCode : ∀ (q : Nat → Nat) →
+    (∀ {x y} → x ≤ y → q x ≤ q y) →
+    (a b : Enclosed) → low a ≤ low b → high b ≤ high a →
+    q (low a) ≡ q (high a) → q (low b) ≡ q (high b)
+  subintervalCode q mono a b l h ends =
+    N.≤-antisym
+      (mono (≤-trans (lower b) (upper b)))
+      (≤-trans (mono h)
+        (≤-trans (≤-reflexive (sym ends)) (mono l)))
+
+  meetPreservesCode : ∀ cs a b eq →
+    countCuts cs (low a) ≡ countCuts cs (high a) →
+    countCuts cs (low (meetSame a b eq)) ≡
+      countCuts cs (high (meetSame a b eq))
+  meetPreservesCode cs a b eq =
+    subintervalCode (countCuts cs) (countCutsMono cs) a
+      (meetSame a b eq)
+      (proj₁ (meetRetainsLeft a b eq))
+      (proj₂ (meetRetainsLeft a b eq))
+
+-- Exact nonnegative power intervals. For an integer complex rectangle
+-- the real/imaginary absolute-coordinate enclosures must be established
+-- before this step, including rectangles crossing zero.
+squareEnclosed : Enclosed → Enclosed
+squareEnclosed a = enclosed
+  (low a * low a) (value a * value a) (high a * high a)
+  (*-mono-≤ (lower a) (lower a)) (*-mono-≤ (upper a) (upper a))
+
+powerEnclosed : Enclosed → Enclosed → Enclosed
+powerEnclosed re im = plus (squareEnclosed re) (squareEnclosed im)
+
+scaleEnclosed : Nat → Enclosed → Enclosed
+scaleEnclosed w a =
+  enclosed (w * low a) (w * value a) (w * high a)
+    (R.scaleBound w (lower a)) (R.scaleBound w (upper a))
+
+-- Independent coherence modes add ENERGY, not complex amplitudes.
+-- This consumes the existing finite sum enclosure; the mode separation
+-- and common physical energy units are external physical premises.
+weightedModeEnclosures : List (Nat × (Enclosed × Enclosed)) → List Enclosed
+weightedModeEnclosures [] = []
+weightedModeEnclosures ((w , (re , im)) ∷ xs) =
+  scaleEnclosed w (powerEnclosed re im) ∷ weightedModeEnclosures xs
+
+detectorEnergy : Enclosed → List (Nat × (Enclosed × Enclosed)) → Enclosed
+detectorEnergy diffuse modes = plus diffuse (sumEnclosed (weightedModeEnclosures modes))

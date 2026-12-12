@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import defaultdict, deque
@@ -108,12 +109,29 @@ def parse_agda_file(path: Path, repo_root: Path) -> ModuleRecord:
     return ModuleRecord(path=path, module=module, imports=imports)
 
 
+INDEX_PRUNE_DIRS = {
+    ".git", ".dashi", ".cache", ".venv", "__pycache__", ".pytest_cache",
+    "_build", "build", "dist", "MAlonzo", "artifacts", "logs",
+    "temp-DOWNLOADED", "DCHoTT-Agda", "cubical", "monster", "Monster-LILA",
+}
+
+
 def iter_agda_files(repo_root: Path) -> list[Path]:
-    files = [
-        path
-        for path in repo_root.rglob("*.agda")
-        if path.is_file() and ".git" not in path.parts
-    ]
+    """Enumerate source files without descending into known generated trees.
+
+    This is both faster and more faithful to the repository's default search
+    surface than ``Path.rglob``: generated receipt/build trees cannot create
+    false Agda import edges, while tracked source-bearing directories remain
+    discoverable regardless of whether their names contain ``Round``.
+    """
+    files: list[Path] = []
+    for current, directories, names in os.walk(repo_root):
+        directories[:] = sorted(
+            name for name in directories if name not in INDEX_PRUNE_DIRS
+        )
+        for name in names:
+            if name.endswith(".agda"):
+                files.append(Path(current) / name)
     return sorted(files)
 
 

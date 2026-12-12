@@ -1,0 +1,113 @@
+{
+  "scope": "PUBLISHED_CONVERSION_COMPARATORS_NOT_PLANETARY_PHYSICAL_ADMISSION",
+  "source_head": "fe9d4cb979ad8e71b201b294980b363247c2f54b",
+  "existing_owners": [
+    "Docs/research/SmithFilsingerMaxwellValueAndSourceFirstCut20261117.md",
+    "Docs/research/RadioBioP0BHAARPSURAForwardInverse20261123.md",
+    "Docs/research/SmithFilsingerDugaHAARPHFSuperconductingGravitySourceWeld20261123.md",
+    "scripts/check_smith_filsinger_shunt_source_port.py"
+  ],
+  "fixed_biased_source": {
+    "url": "https://electrostatic.com/research/c11theatmos/c11atmo.html",
+    "equation": 4,
+    "rows": [
+      {
+        "id": "Crowley2011",
+        "V": 200000,
+        "Isc": 1000,
+        "scope": "published theoretical global fixed Thevenin equivalent, no actual connection",
+        "R_ohm": 200,
+        "matched_W": 50000000,
+        "required_Isc_A_for_99MW": 1980,
+        "required_Isc_A_for_100MW": 2000
+      },
+      {
+        "id": "nominal250kV1kA",
+        "V": 250000,
+        "Isc": 1000,
+        "scope": "nominal fixed Norton/Thevenin assumption, not an identified physical source curve",
+        "R_ohm": 250,
+        "matched_W": 62500000,
+        "required_Isc_A_for_99MW": 1584,
+        "required_Isc_A_for_100MW": 1600
+      },
+      {
+        "id": "nominal250kV2kA",
+        "V": 250000,
+        "Isc": 2000,
+        "scope": "sensitivity scenario, not established source curve",
+        "R_ohm": 125,
+        "matched_W": 125000000,
+        "required_Isc_A_for_99MW": 1584,
+        "required_Isc_A_for_100MW": 1600
+      }
+    ],
+    "scope": "fixed positive resistance and open voltage, arbitrary terminal current, restored receiver; no other input or source law change; natural atmospheric operating current not necessarily short-circuit current"
+  },
+  "controlled_response": {
+    "moore2007": {
+      "doi": "10.1029/2006JA012063",
+      "input_HF_nominal_W": 960000,
+      "inferred_radiated_W": [
+        4,
+        32
+      ],
+      "published_ratio": [
+        0.000004,
+        0.000032
+      ],
+      "scope": "calibrated field observation plus propagation model, estimated emitted wave power not measured useful terminal; ratio uses authors' input convention, not wall plug cycle energy, not universal cap"
+    },
+    "cohen2013": {
+      "doi": "10.1002/jgra.50558",
+      "median_inferred_waveguide_W": {
+        "day": 0.09,
+        "night": 0.056
+      },
+      "nominal_full_HF_radiated_W": 3600000,
+      "largest_daytime_estimate_W": 269,
+      "scope": "19-month campaign, single reference configuration, modeled field-to-power inversion, not maximum for all conditions, rating is not matched average work; no claim of net physical cycle"
+    },
+    "actual_natural_work": null,
+    "actual_useful_load": null,
+    "actual_restoration_cost": null
+  },
+  "source_attribution_controls": {
+    "tether": {
+      "url": "https://ntrs.nasa.gov/citations/19990084046",
+      "scope": "measured emf above 3500 V and current above 1 A, orbital mechanical energy reservoir, no simultaneous useful power inferred"
+    },
+    "gic": {
+      "doi": "10.1029/2012SW000849",
+      "observed_current_A": [
+        4,
+        5
+      ],
+      "observed_geoelectric_V_per_km": [
+        0.06,
+        0.07
+      ],
+      "scope": "different electrical coordinates; current times grid AC voltage or geoelectric field not real receiver power"
+    },
+    "tat8": {
+      "doi": "10.1029/2023SW003687",
+      "measured_PFE_voltage_excursion_magnitude_V": [
+        75,
+        300,
+        450,
+        700
+      ],
+      "model_voltage_variation_magnitude_V": [
+        67,
+        249,
+        406,
+        763
+      ],
+      "scope": "original historical magnitude table, signed synchronized current and full power-feed/energy attribution missing; no power computed"
+    }
+  },
+  "actual_L_R_C": null,
+  "physical_admission": false,
+  "bulk_download_required": false,
+  "method": "published values and master donor readback, arithmetic executed through connector; no raw replay"
+}

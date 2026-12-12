@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-29",
+  "cut": "W7 exact nonlinear flux chart, global constraints and coupled reconstruction defect propagation",
+  "reference_head": "334ef65a70ce9d1de22b117f73abe6b0de8e67c4",
+  "checks": [
+    {
+      "path": "scripts/check_tov_nonlinear_flux_chart.py",
+      "git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "source_sha256": "146f065f483faf3be3017a5c920bddd868585fc5f77efa8fbc93c34f9e4a3c48",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    },
+    {
+      "path": "scripts/check_tov_global_radial_constraints.py",
+      "git_blob_sha1": "14d2ba39c744247dda1b8bfbf24e7983f1e6e5da",
+      "source_sha256": "ae6fc5b0225b4fdb7d5c9917cbda6b5dd6f426cbeec5ed56d6a67c308d84b09e",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    },
+    {
+      "path": "scripts/check_tov_reconstructed_mass_propagation.py",
+      "git_blob_sha1": "c414fb9871ab616928cf9de7db2ca924fad9845f",
+      "source_sha256": "27cec6b9149db7024b0583c8ed93b3d968ac7c992d5fb5bc61404740455cbe31",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    },
+    {
+      "path": "scripts/check_tov_global_constraint_reconstruction_numeric.py",
+      "git_blob_sha1": "547549322ab25df1ed998e5e268fd15efc23e35e",
+      "source_sha256": "765abff1eb75241774bd27216d2e6b4f6209c0d603f02bc361fa921197ce5936",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    },
+    {
+      "path": "scripts/check_tov_patched_flux_constraint_defects.py",
+      "git_blob_sha1": "e68b388075530c82b7db4cc4c5710f6d7e99413f",
+      "source_sha256": "fb5ee1dceb00d36c8aa796b3466d28524cb31f38ec7d33c78378b016cb779e30",
+      "exit_code": 0,
+      "local_literal_source_matches": true
+    }
+  ],
+  "scope": "Five local literal source checks with OPENBLAS_NUM_THREADS=1 and timeout90; exact committed blob identities. Numerical imports exact W4 coefficient owner; no full checkout replay.",
+  "numerical": {
+    "lambda": 0.1,
+    "grids": [
+      128,
+      256,
+      512
+    ],
+    "static_mass_exact": 0.014,
+    "nonstatic_profiles": "r=y*(1+.005*(1-y²)); Z=±.02*y*(1+.3*(1-y²)); prescribed not fully wall compatible",
+    "bare": [
+      {
+        "n": 128,
+        "mass_error": 3.323817887590508e-10,
+        "lapse_error": 2.683172573014758e-10
+      },
+      {
+        "n": 256,
+        "mass_error": 2.0779289747197005e-11,
+        "lapse_error": 1.687761042035163e-11
+      },
+      {
+        "n": 512,
+        "mass": 0.014001413673525595,
+        "mass_error": 1.302034868810864e-12,
+        "lapse_error": 1.2251311076738602e-12
+      }
+    ],
+    "repaired": [
+      {
+        "n": 128,
+        "mass_error": 3.3261283484409265e-10,
+        "lapse_error": 2.692271960924586e-10
+      },
+      {
+        "n": 256,
+        "mass_error": 2.079378336183879e-11,
+        "lapse_error": 1.6934231794607513e-11
+      },
+      {
+        "n": 512,
+        "mass": 0.01400153023855387,
+        "mass_error": 1.3029490680827038e-12,
+        "lapse_error": 1.2289058659575858e-12
+      }
+    ],
+    "reverse_velocity": "mass invariant exactly in numerical fixtures",
+    "time_evolution": false
+  },
+  "written_proofs": [
+    "nonlinear flux chart and positive inverse",
+    "global ordinary uniform Lipschitz reconstruction with centre parity and positive metric margins",
+    "smooth reduced mass momentum-defect homogeneous ODE",
+    "smooth independent patched flux chart coupled radius and mass time-defect homogeneous ODE",
+    "conditional complete spherical Einstein and Israel implications using existing W3-W6"
+  ],
+  "limitations": [
+    "two transferred scripts initially had one extra blank line; literal committed bytes rerun and passed",
+    "not full nonlinear graph-Lipschitz reconstruction or uniform highest-order energy",
+    "not actual centre-wall time iteration or all-parity solution",
+    "no aggregate or kernel/native acceptance"
+  ],
+  "physical_paid": false,
+  "physical_obligations_open": 36,
+  "negative_controls_declared": 63
+}

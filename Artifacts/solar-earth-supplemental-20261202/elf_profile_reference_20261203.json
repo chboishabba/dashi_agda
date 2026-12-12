@@ -1,0 +1,180 @@
+{
+  "scope": "LITERATURE_PROFILE_PLANAR_TM_THIN_SPHERE_REFERENCE_NOT_EVENT_CALIBRATION",
+  "source": {
+    "authors": [
+      "Alexander P. Nickolaenko",
+      "Yuri P. Galuk",
+      "Masashi Hayakawa"
+    ],
+    "year": 2016,
+    "doi": "10.1186/s40064-016-1742-3",
+    "table": 1,
+    "license": "CC BY 4.0",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "rows": 97,
+    "columns": [
+      "km",
+      "log10 sigma median",
+      "log10 sigma day",
+      "log10 sigma night"
+    ],
+    "transcription": "Checked against published PDF page 4; re-expressed as CSV with equivalent decimal formatting."
+  },
+  "local_blobs": {
+    "solver": "c5b4e74f3766e04bb0814d138a25b5eaefd96e36",
+    "boundary": "df9abda6918e40abf43194418bbb6edec474574a",
+    "layer": "698661913863b6363f729415fc8725c62c606887"
+  },
+  "dispersion": {
+    "frequency_solves": 81,
+    "vertical_steps_m": [
+      1000,
+      500,
+      250
+    ],
+    "max_relative_power_balance": 2.1408104004831048e-14,
+    "max_500_to_250_relative_slowness_change": 0.0000254367984940991,
+    "median_max_5_to_40_Hz_relative_real_nu_error": 0.014860769253866257,
+    "median_max_5_to_40_Hz_relative_imag_nu_error": 0.042798728335680325,
+    "modes": {
+      "median": {
+        "f": [
+          7.948961948295736,
+          14.18248071090184,
+          20.365919691502555,
+          26.568162728285575,
+          32.80228036905004
+        ],
+        "local_Q": [
+          3.7858488848016565,
+          4.809131992349735,
+          5.4469573801326066,
+          5.866317822414649,
+          6.153954737371496
+        ]
+      },
+      "day": {
+        "f": [
+          8.580560857296081,
+          15.132585446620238,
+          21.635416420924255,
+          28.152145463239993,
+          34.692845300642624
+        ],
+        "local_Q": [
+          7.261508098355882,
+          8.2853321423682,
+          8.825355107250344,
+          9.16849571227486,
+          9.408819603785997
+        ]
+      },
+      "night": {
+        "f": [
+          8.712142997294146,
+          15.419610962979233,
+          22.06377866620527,
+          28.71432114003545,
+          35.38384626401208
+        ],
+        "local_Q": [
+          5.356578815499381,
+          6.684803418398003,
+          7.5361686102808605,
+          8.140851481636911,
+          8.59835952461888
+        ]
+      }
+    },
+    "peak_local_loss_altitude_km_at_7_83": {
+      "median": 54.375,
+      "day": 53.375,
+      "night": 64.625
+    }
+  },
+  "boundary": {
+    "solves": 108,
+    "max_relative_ledger": 1.555315588411206e-14,
+    "top_m": [
+      98000,
+      110000,
+      150000
+    ],
+    "ground_S_per_m": [
+      null,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "alpha_76_ranges": {
+      "median": [
+        1.1698278086353286,
+        1.2534969029029062
+      ],
+      "day": [
+        0.7687227420312217,
+        0.8623591463118587
+      ],
+      "night": [
+        0.7591688205681463,
+        0.8370686418818261
+      ]
+    },
+    "table2_comparison": [
+      [
+        "median",
+        76,
+        1.1698278086353286,
+        1.17
+      ],
+      [
+        "median",
+        82,
+        1.2524261975820228,
+        1.25
+      ],
+      [
+        "day",
+        76,
+        0.7687227420312217,
+        1.31
+      ],
+      [
+        "day",
+        82,
+        0.823877325126306,
+        1.38
+      ],
+      [
+        "night",
+        76,
+        0.7591688205681463,
+        1.02
+      ],
+      [
+        "night",
+        82,
+        0.8080021277457072,
+        1.08
+      ]
+    ],
+    "within_5_percent": 2,
+    "total": 6,
+    "verdict": "Median reference matches Table 2; day/night fail and do not reproduce published ELF attenuation ordering; closure sensitivity not sufficient. No calibration promotion."
+  },
+  "finite_layer": {
+    "low_km": 60,
+    "high_km": 98,
+    "real_horizontal_wavenumber": "sqrt(l(l+1))/R",
+    "cases": 72,
+    "independent_excitations_per_case": 3,
+    "max_relative_ledger": 1.0396163109567201e-10,
+    "mutual_admittance_ratio_l1_7_83Hz_250m": {
+      "median": 0.40199881155299627,
+      "day": 4.390068569906694e-21,
+      "night": 0.37532804109730605
+    },
+    "scope": "Isotropic planar TM Dirichlet-to-Neumann map, not a calibrated coupling efficiency or a 150 km boundary."
+  },
+  "physical_admission": false
+}

@@ -1,0 +1,11 @@
+{
+  "source_commit": "94197fabb27b5f4d4dda83c587260a7399c07e71",
+  "source_sha256": "f2e915401929c989f6bf5256abf8d39671a1edbeaa8c58eca1cc0dbcdc1c2e21",
+  "execution": "local sandbox Python 3, no GitHub CI; exact committed source SHA256 matched local file",
+  "tag_cases": 192,
+  "selector_terms": 17664,
+  "positive": 74,
+  "product_pairs": 430560,
+  "simplex_pairs": 5980,
+  "kernel_acceptance": false
+}

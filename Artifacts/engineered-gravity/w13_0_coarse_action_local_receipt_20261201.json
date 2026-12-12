@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "224bab185252c333221e60deb04f8cd472b99d88",
+  "checks": [
+    {
+      "path": "scripts/check_engineered_gravity_coarse_action.py",
+      "git_blob_sha1": "ae067612aef16871a2aebf4c5986e298f3bfed67",
+      "sha256": "85af643e5af6a1d5b5255849e40bb6df41aad37e2b98f88820bfea288a630d35",
+      "stdout_sha256": "ca6f8453ef964fff444e7df254fa8ba7f43ed49a719a5d4cda51f6d750ecaa5c",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Exact symbolic homogeneous identities and finite numerical forward/backward, 21 receiver inverse checks and opposite flux comparator; no interval, formal kernel, native original or physical acceptance.",
+  "physical_paid": false
+}

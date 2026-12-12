@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "109b04b8bbb6b5dc5af6d8f617482cdbd32be42f",
+  "execution": "exact JS function bodies in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "small": 4680,
+    "reachable": 3130,
+    "unreachable": 1550,
+    "sourceSteps": 41602,
+    "large": [
+      {
+        "n": 32,
+        "horizon": "4294967295",
+        "discoveryWork": 3546,
+        "euclidSteps": 2,
+        "admission": "OVER_BUDGET"
+      },
+      {
+        "n": 64,
+        "horizon": "18446744073709551615",
+        "discoveryWork": 7066,
+        "euclidSteps": 2,
+        "admission": "OVER_BUDGET"
+      },
+      {
+        "n": 80,
+        "horizon": "1208925819614629174706175",
+        "discoveryWork": 8826,
+        "euclidSteps": 2,
+        "admission": "OVER_BUDGET"
+      },
+      {
+        "n": 128,
+        "horizon": "340282366920938463463374607431768211455",
+        "discoveryWork": 14106,
+        "euclidSteps": 2,
+        "admission": "OVER_BUDGET"
+      },
+      {
+        "n": 256,
+        "horizon": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "discoveryWork": 28186,
+        "euclidSteps": 2,
+        "admission": "OVER_BUDGET"
+      }
+    ],
+    "tamper": 10,
+    "refusals": 5
+  },
+  "scope": "canonical ripple modular-addition and singleton target grammar; exact symbolic congruence, no orbit enumeration for large cases; no general circuit recognition"
+}

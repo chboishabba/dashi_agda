@@ -1348,3 +1348,8 @@ Promotion beyond `bridge/adapter` requires:
     and pre/post spacetime transition or obstruction witnesses are required
     before the repo can treat the slice system as spacetime, 3+1 evolution,
     a spacetime density matrix, or a singularity/topology-change theorem.
+
+
+## Comparative conditional predication and completion (2026-12-04)
+
+See [Completion, many-sidedness, determinate negation and paid acquisition](../../PhilosophyCompletionGluingCrossPollination20261204.md), especially §4 and §6–8, and the native ConditionalPredicationTrialecticAcquisitionExact. Existing Jain standpoint fixture now has a source-attributed comparative refinement: Shree Nahata's passage study of Akalaṅka, DOI 10.1007/s10781-024-09575-7. Preserve the distinction between many-sided object, qualified partial standpoint and conditional predication. A seven-mode incidence codec A/D/I is not a truth-functional algebra or an epistemic trit; inexpressible is not absent evidence, and sequential both is not a same-context contradiction. All assertions require scope and evidence, and no automatic meet/join or promotion follows. For a comparison consumer that does not descend through present projections, acquire the appropriate residual or complementary coordinate and verify the exact gluing; three edge agreements do not determine an attached face. The historical comparison neither assigns a runtime PNF level by inspection nor permits an unreceipted legal/theological decision.

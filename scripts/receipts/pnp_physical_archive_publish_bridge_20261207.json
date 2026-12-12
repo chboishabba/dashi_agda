@@ -1,0 +1,40 @@
+{
+  "source": "53f2a97f0ba6d5e0c81b4da6a0abb25c73123cdd",
+  "method": "local V8 full compact-input physical chain to decoded local incumbent and retirement",
+  "q": "DONE",
+  "h": 7,
+  "t": 1652863049,
+  "extent": 67224,
+  "dispatch": 1368785,
+  "lookups": 4948930,
+  "cacheHits": 45420905,
+  "scanSegments": 379188,
+  "scanCells": 1651873452,
+  "work": {
+    "cellReads": 20596863,
+    "cellWrites": 582712,
+    "indexUpdates": 1165424,
+    "blockTests": 13304779,
+    "symbolTests": 30867427,
+    "cacheHits": 0,
+    "blockSkips": 12834611,
+    "skippedCells": 1634178124
+  },
+  "joinClock": 102908474,
+  "decisionClock": 1652060094,
+  "decodeClock": 1652502383,
+  "decoderWord": [
+    "o",
+    "e"
+  ],
+  "templateEnd": 40081,
+  "fixture": {
+    "n": 1,
+    "s": 0,
+    "k": 0,
+    "b": 0,
+    "selectors": 0,
+    "innerClock": 1,
+    "outerClock": 1
+  }
+}

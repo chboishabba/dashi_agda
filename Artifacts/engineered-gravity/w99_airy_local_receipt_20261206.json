@@ -1,0 +1,10 @@
+{
+  "exact_checks": 6,
+  "normal_scale": "k^(-2/3)",
+  "frequency_detuning": "k^(1/3)",
+  "turning_slope": "2/(sqrt(1+t^2)*t^3)",
+  "leading_clock_growing_root_excluded": true,
+  "actual_curved_normal_convergence": false,
+  "uniform_coupled_admission": false,
+  "physical_admission": false
+}

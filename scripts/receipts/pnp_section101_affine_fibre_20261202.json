@@ -1,0 +1,105 @@
+{
+  "fixtures": 72,
+  "words": 1728,
+  "certs": 907,
+  "completions": 91515,
+  "mutants": 907,
+  "controls": [
+    {
+      "name": "live parity",
+      "N": 4,
+      "anchors": 8,
+      "rank": 1,
+      "patch": 1,
+      "rectanglePins": 4
+    },
+    {
+      "name": "discarded parity",
+      "N": 4,
+      "anchors": 16,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "and from zero",
+      "N": 4,
+      "anchors": 0,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "live parity",
+      "N": 8,
+      "anchors": 128,
+      "rank": 1,
+      "patch": 1,
+      "rectanglePins": 8
+    },
+    {
+      "name": "discarded parity",
+      "N": 8,
+      "anchors": 256,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "and from zero",
+      "N": 8,
+      "anchors": 0,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "live parity",
+      "N": 32,
+      "anchors": 1,
+      "rank": 1,
+      "patch": 1,
+      "rectanglePins": 32
+    },
+    {
+      "name": "discarded parity",
+      "N": 32,
+      "anchors": 2,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "and from zero",
+      "N": 32,
+      "anchors": 0,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "live parity",
+      "N": 128,
+      "anchors": 1,
+      "rank": 1,
+      "patch": 1,
+      "rectanglePins": 128
+    },
+    {
+      "name": "discarded parity",
+      "N": 128,
+      "anchors": 2,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    },
+    {
+      "name": "and from zero",
+      "N": 128,
+      "anchors": 0,
+      "rank": 0,
+      "patch": 0,
+      "rectanglePins": 0
+    }
+  ]
+}

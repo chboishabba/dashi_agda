@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "cut": "W9 prepared global radial weld",
+  "reference_head": "8dbfd83f7196e7c09061eb50ad413eb7570b617f",
+  "path": "scripts/check_tov_prepared_global_radial_weld.py",
+  "git_blob_sha1": "bb2dc8698ba6ef18f27a24ed3e555e6be432f658",
+  "sha256": "bfdc81ad8e2a83e0bbf03944608f6f0c0c7bf9d6748db56fb4d93efce5805fb6",
+  "stdout_sha256": "0fc772e8890c56ef0918e38c44c281e465760a727b4e0bf5caba140c28cf261b",
+  "status": "PASS",
+  "exit_code": 0,
+  "timeout_seconds": 90,
+  "local_replays": 1,
+  "source_custody": "Transferred local file independently matched the exact committed Git blob before execution; not full checkout run",
+  "diagnostics": [
+    "both actions exact material mass tangent, centre anchor, zero wall variation",
+    "exact annulus constraint-defect evolution and positive principal symmetrizer",
+    "compactness tail powers and regular-singular endpoint indicial roots"
+  ],
+  "scope": "Symbolic algebra and model integrals only. No independent analytic/PDE or formal kernel validation, no evolved nonlinear solution receipt, no full aggregate, negative-control campaign or native F8 replay. 36 physical obligations unpaid.",
+  "physical_paid": false
+}

@@ -14,7 +14,7 @@ open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanDifferentiatedMarkedFactorProductExact as Product
 import DASHI.Physics.YangMills.BalabanDecoupledActivityHessian as Hess
-import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
+import DASHI.Physics.YangMills.BalabanCMP119Equation218FactorizedFunctionalDensityExact as Sums
 import DASHI.Physics.YangMills.BalabanCMP119FactorizedDensityApproximationExact as Approx
 import DASHI.Physics.YangMills.BalabanCMP119FactorizedDensityConvergenceExact as Convergence
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq

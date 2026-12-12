@@ -112,7 +112,7 @@ equation171SourceMassIsGate4QuadratureLimit :
       embeddedGate4MassAt dataSet refinement cutoff slow)
 equation171SourceMassIsGate4QuadratureLimit dataSet cutoff slow =
   trans
-    (Eq171.equation171DefinesTOperationMass _ cutoff slow)
+    (Eq171.equation171DefinesTOperationMass source cutoff slow)
     (equation171IntegralIsEmbeddedGate4QuadratureLimit
       dataSet cutoff slow)
 

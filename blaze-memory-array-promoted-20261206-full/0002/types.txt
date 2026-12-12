@@ -1,0 +1,4 @@
+t0 Int(I32)
+t1 Bool
+t2 Tuple(List { start: 0, len: 0 })
+t3 Never

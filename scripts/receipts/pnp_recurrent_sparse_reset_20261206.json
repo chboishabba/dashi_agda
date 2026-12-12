@@ -1,0 +1,20 @@
+{
+  "source_commit": "0ac673bea1cc0784186e50402441e503b4490daf",
+  "donor_ref": "0de1bb5d88d617ed35800c4567be4ae158210601",
+  "execution": "V8 exact finite transition tables, original source modules fetched through GitHub; no CI or kernel",
+  "exact_reset_cost_checked": true,
+  "core_receipt_only": true,
+  "fixtures": 72,
+  "calls": 144,
+  "sourceBits": 6512,
+  "counts": {
+    "readyA": 12,
+    "readyN": 84,
+    "readyI": 48
+  },
+  "maxSteps": 339559,
+  "maxReset": 1261,
+  "maxExtent": 649,
+  "maxStates": 204,
+  "maxRules": 32031
+}

@@ -1,0 +1,49 @@
+{
+  "status": "native_cpp20_affine_history_pass",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++20 -O2 -Wall -Wextra -Werror",
+  "timeout_seconds": 90,
+  "sources": {
+    "signed_fractran_hpp": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+    "cfg_network_hpp": "b3f221a05f575a35c1503f825e3626eb55d1b034",
+    "tape_checkpoint_hpp": "62adc77ce367d3b90caba7c249cbc9b607a70abe",
+    "affine_history_hpp": "8f54c2d9aeded56114efe0b7767b37334f66ad10",
+    "affine_checkpoint_hpp": "8be3b5173daf212201cc1f41185e2b8306e96d09",
+    "check_affine_history_cpp": "59b143fb5adbd5fd3d7c5ab30e2a5f6428d6a51c"
+  },
+  "receipt": {
+    "programs": 1000,
+    "seeds": 8000,
+    "point_checks": 434007,
+    "ordinal_checks": 426007,
+    "observations": 426007,
+    "segments": 19404,
+    "halts": 4843,
+    "billion_clock_segments": 1,
+    "billion_checkpoint_bytes": 117,
+    "transfer_clock": 4000000003,
+    "transfer_segments": 3
+  },
+  "benchmark": {
+    "fixture": "1024 source rows, active row last; repeated incA self-loop, 2048 compiled fractions; 1M observations; three rotated trials per arm; medians, construction and path retention included; affine verifies segments, baselines execute every step without separate replay",
+    "clock": 1000000,
+    "flat_ordinals": 1000000,
+    "affine_ordinals": 2,
+    "global_ms": 711.963,
+    "indexed_ms": 54.4455,
+    "affine_ms": 0.21619
+  },
+  "sanitizer": {
+    "full_previous_campaign": "timeout; not accepted",
+    "quick_final_source": "pass",
+    "flags": "-std=c++20 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "programs": 64,
+    "point_checks": 8686,
+    "observations": 8174,
+    "transfer_segments": 3
+  },
+  "kernelAccepted": false,
+  "gpuExecuted": false,
+  "compressedFsyncIntegrated": false,
+  "benchmarkGeneralized": false
+}

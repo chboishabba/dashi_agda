@@ -1,0 +1,120 @@
+{
+  "machines": 58,
+  "words": 2080,
+  "rejects": 1470,
+  "certs": 4410,
+  "completions": 797038,
+  "mutants": 1788,
+  "controls": [
+    {
+      "name": "discarded parity and writes",
+      "N": 4,
+      "T": 5,
+      "rejects": 16,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 2
+    },
+    {
+      "name": "live parity",
+      "N": 4,
+      "T": 5,
+      "rejects": 8,
+      "minPins": 4,
+      "maxPins": 4,
+      "maxPatch": 1,
+      "pinSum": 32,
+      "maxPhysicalCut": 0
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 4,
+      "T": 8,
+      "rejects": 16,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 2
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 4,
+      "T": 12,
+      "rejects": 16,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 2
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 4,
+      "T": 16,
+      "rejects": 16,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 2
+    },
+    {
+      "name": "discarded parity and writes",
+      "N": 8,
+      "T": 9,
+      "rejects": 256,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 2
+    },
+    {
+      "name": "live parity",
+      "N": 8,
+      "T": 9,
+      "rejects": 128,
+      "minPins": 8,
+      "maxPins": 8,
+      "maxPatch": 3,
+      "pinSum": 1024,
+      "maxPhysicalCut": 0
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 8,
+      "T": 16,
+      "rejects": 256,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 2
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 8,
+      "T": 24,
+      "rejects": 256,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 3
+    },
+    {
+      "name": "reject-all sweep",
+      "N": 8,
+      "T": 32,
+      "rejects": 256,
+      "minPins": 0,
+      "maxPins": 0,
+      "maxPatch": 0,
+      "pinSum": 0,
+      "maxPhysicalCut": 4
+    }
+  ]
+}
