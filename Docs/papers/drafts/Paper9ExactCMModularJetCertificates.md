@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Complete actual ramified coset/character square gives 81² cells and exact missing-channel dimension (81-a)(81-b)81^(n-1). Independently actual RH Gamma E(x)=1/(2x)-exp(x/2)/(2sinh x) has unique positive sign crossing and is strictly negative on admitted x<=1/2, by convex log(sinh x/x)-x/2. Signed P_W cos(16u) pairing need not have definite sign. Actual selected-W norms/support, FarExact, Bishop/CM and GMP/native acceptance unchanged.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Actual imaginary support and natural quotient-frequency projectors commute because L subset H. On the Fourier side support multiplication averages coefficient shifts by H^perp, preserving the L^perp conductor band. Four joint ranks d^(n-1)*(1,d-1,d-1,(d-1)^2), d=81. Exact joint invisible residual, not full source recovery, new CM/RH proof or dense native speed.

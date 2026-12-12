@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Original C13 ordinary source: exterior-square of 12 augmentation has fixed multiplicity6 and nonzero exponent multiplicity5 (66D, distinct from actual dual Sym²78); commuting End(V12) dimension12 and End(V78) dimension468. Exact wheel agreement alone cannot select the actual marked intertwiner; retain D/E and signed C checks and original MMV custody. Complete ramified coset square is separate arithmetic donor.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 Actual ramified imaginary support and quotient-frequency projectors commute with exact four-cell dimension census. The doubly invisible space remains d^(n-1)(d-1)^2; this is not completeness of arbitrary finite phase observation or authentic marked Monster representation. Original A–C and signed source custody stay open.

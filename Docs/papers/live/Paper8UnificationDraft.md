@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 59 — 13 December 2026
+
+Actual ramified E8 support cosets and restricted-character Fourier projections give 81² commuting orthogonal cells of rank 81^(n-1). Missing spatial/frequency rows and columns leave exact joint residual dimension (81-a)(81-b)81^(n-1), not completeness from commuting alone. Compact first-Tits norm actors supply a finite full matrix algebra, not a physical quotient.
+
+[Proof and scope](../../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 On actual fine ramified X_(n+1), imaginary support H=D Lambda/D^(n+1) and natural quotient kernel L=D^n Lambda/D^(n+1) satisfy L subset H. P_H=1_H and Q_L=conditional average over L commute. Four joint ranks d^(n-1)*(1,d-1,d-1,(d-1)^2), d=81, exact joint invisible residual. This is actual dual geometry, not arbitrary complete observation or physical closure.

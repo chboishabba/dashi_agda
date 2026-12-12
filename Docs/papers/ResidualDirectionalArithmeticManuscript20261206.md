@@ -8,6 +8,12 @@ We identify a selected three-sign magnitude arithmetic as an observation of asso
 
 ## Mathematical results
 
+### Portfolio pass 59 — 13 December 2026
+
+Complete actual imaginary coset and natural restricted-character resolution yields d² mutually orthogonal commuting cells, each rank d^(n-1), d=81. For a retained spatial cosets and b retained frequency restrictions, exact missing dimension is (d-a)(d-b)d^(n-1); squared lost norm is sum of omitted cells. This is an exact finite phase-aware readout, not a canonical phase-free inverse.
+
+[Proof and scope](../proofs/Portfolio59HarmonicCompactCoset20261213.md).
+
 ### Portfolio pass 58 — 13 December 2026
 
 On actual fine ramified carrier the imaginary support and natural quotient-frequency projectors commute; the two observations retain distinct joint cells and leave a doubly invisible subspace of dimension d^(n-1)(d-1)^2, d=81. This is an explicit residual preserving result, not a claim the two observations alone are complete.
