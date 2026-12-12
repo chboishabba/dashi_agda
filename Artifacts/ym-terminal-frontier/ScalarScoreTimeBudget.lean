@@ -216,3 +216,35 @@ theorem collectiveCommutingQuartic (x y z k : ℝ) :
       (y*(k*z)-z*(k*y))^2 = 0 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Population bridge expectations have the same unnormalized overlap. -/
+theorem windingBridgeBalance (a b z0 z1 c : ℝ)
+    (ha : a*z0 = c) (hb : b*z1 = c) : a*z0 = b*z1 :=
+  ha.trans hb.symm
+
+/-- Denominator-cleared harmonic overlap chord remainder. -/
+theorem windingHarmonicChord (l r u : ℝ) :
+    r*(1+l)*(1+u)-(r+l*u)*(1+r) = (r-l)*(u-r) := by ring
+
+/-- The chord residual is nonnegative on the likelihood range. -/
+theorem windingHarmonicChordNonneg (l r u : ℝ)
+    (hl : l ≤ r) (hu : r ≤ u) :
+    0 ≤ r*(1+l)*(1+u)-(r+l*u)*(1+r) := by
+  rw [windingHarmonicChord]
+  exact mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hu)
+
+/-- Sharp symmetric range bound after writing x=sqrt(l*u). -/
+theorem windingHarmonicSharp (x k : ℝ) :
+    (1+x^2)*(2+k)-2*(1+x^2+x*k) = k*(x-1)^2 := by ring
+
+/-- Equal endpoint log normalizers have no post-marginal interpolation cost. -/
+theorem windingPostMarginalFlat (l s : ℝ) : (1-s)*l+s*l = l := by ring
+
+/-- Both even corners and both odd corners give the complete signed pressure. -/
+theorem windingFourCorner (a b c d : ℝ) (he : d = a) (ho : c = b) :
+    a+d-b-c = 2*(a-b) := by rw [he,ho]; ring
+
+end DASHI.YM.ScalarScoreTime

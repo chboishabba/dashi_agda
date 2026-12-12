@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect width="1000" height="650" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172b40">
+<text x="35" y="40" font-size="28" font-weight="bold" fill="#172b40" text-anchor="start">Remove the false seam-interpolation barrier</text>
+<text x="35" y="67" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">Original Wilson theory, two temporal topologies; integrate selected links before interpolating.</text>
+<text x="35" y="103" font-size="18" font-weight="bold" fill="#172b40" text-anchor="start">1  |  Exact flat-configuration proof</text>
+<text x="35" y="126" font-size="13" font-weight="normal" fill="#172b40" text-anchor="start">Both endpoint staple sums have length 6; directions are opposite.</text>
+<text x="535" y="103" font-size="18" font-weight="bold" fill="#172b40" text-anchor="start">2  |  Finite sampling diagnostic</text>
+<text x="535" y="126" font-size="13" font-weight="normal" fill="#172b40" text-anchor="start">Actual 6³ × 3 two-sheet lattice; beta = 2.3, 13 nodes.</text>
+<path d="M80 410.0L470 410.0" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="71" y="415.0" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">0</text>
+<path d="M80 350.9090909090909L470 350.9090909090909" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="71" y="355.9090909090909" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">500</text>
+<path d="M80 291.8181818181818L470 291.8181818181818" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="71" y="296.8181818181818" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">1000</text>
+<path d="M80 232.72727272727275L470 232.72727272727275" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="71" y="237.72727272727275" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">1500</text>
+<path d="M80 173.63636363636363L470 173.63636363636363" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="71" y="178.63636363636363" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">2000</text>
+<path d="M80 150L80 410" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<path d="M80 410L470 410" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<path d="M80 410L80 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="80" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0</text>
+<path d="M177.5 410L177.5 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="177.5" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0.25</text>
+<path d="M275.0 410L275.0 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="275.0" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0.5</text>
+<path d="M372.5 410L372.5 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="372.5" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0.75</text>
+<path d="M470 410L470 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="470" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">1</text>
+<polyline points="80.00,410.00 84.88,402.14 89.75,394.31 94.62,386.50 99.50,378.72 104.38,370.97 109.25,363.25 114.12,355.56 119.00,347.90 123.88,340.28 128.75,332.69 133.62,325.15 138.50,317.65 143.38,310.19 148.25,302.79 153.12,295.43 158.00,288.14 162.88,280.90 167.75,273.73 172.62,266.64 177.50,259.62 182.38,252.69 187.25,245.86 192.12,239.13 197.00,232.51 201.88,226.03 206.75,219.70 211.62,213.53 216.50,207.54 221.38,201.77 226.25,196.24 231.12,190.98 236.00,186.05 240.88,181.49 245.75,177.34 250.62,173.68 255.50,170.56 260.38,168.05 265.25,166.21 270.12,165.09 275.00,164.71 279.88,165.09 284.75,166.21 289.62,168.05 294.50,170.56 299.38,173.68 304.25,177.34 309.12,181.49 314.00,186.05 318.88,190.98 323.75,196.24 328.62,201.77 333.50,207.54 338.38,213.53 343.25,219.70 348.12,226.03 353.00,232.51 357.88,239.13 362.75,245.86 367.62,252.69 372.50,259.62 377.38,266.64 382.25,273.73 387.13,280.90 392.00,288.14 396.88,295.43 401.75,302.79 406.62,310.19 411.50,317.65 416.38,325.15 421.25,332.69 426.12,340.28 431.00,347.90 435.88,355.56 440.75,363.25 445.62,370.97 450.50,378.72 455.38,386.50 460.25,394.31 465.12,402.14 470.00,410.00" stroke="#b45b18" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,410.00 84.88,410.00 89.75,410.00 94.62,410.00 99.50,410.00 104.38,410.00 109.25,410.00 114.12,410.00 119.00,410.00 123.88,410.00 128.75,410.00 133.62,410.00 138.50,410.00 143.38,410.00 148.25,410.00 153.12,410.00 158.00,410.00 162.88,410.00 167.75,410.00 172.62,410.00 177.50,410.00 182.38,410.00 187.25,410.00 192.12,410.00 197.00,410.00 201.88,410.00 206.75,410.00 211.62,410.00 216.50,410.00 221.38,410.00 226.25,410.00 231.12,410.00 236.00,410.00 240.88,410.00 245.75,410.00 250.62,410.00 255.50,410.00 260.38,410.00 265.25,410.00 270.12,410.00 275.00,410.00 279.88,410.00 284.75,410.00 289.62,410.00 294.50,410.00 299.38,410.00 304.25,410.00 309.12,410.00 314.00,410.00 318.88,410.00 323.75,410.00 328.62,410.00 333.50,410.00 338.38,410.00 343.25,410.00 348.12,410.00 353.00,410.00 357.88,410.00 362.75,410.00 367.62,410.00 372.50,410.00 377.38,410.00 382.25,410.00 387.13,410.00 392.00,410.00 396.88,410.00 401.75,410.00 406.62,410.00 411.50,410.00 416.38,410.00 421.25,410.00 426.12,410.00 431.00,410.00 435.88,410.00 440.75,410.00 445.62,410.00 450.50,410.00 455.38,410.00 460.25,410.00 465.12,410.00 470.00,410.00" stroke="#166f9e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M580 394.7058823529412L965 394.7058823529412" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="571" y="399.7058823529412" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">0</text>
+<path d="M580 343.72549019607845L965 343.72549019607845" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="571" y="348.72549019607845" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">100</text>
+<path d="M580 292.7450980392157L965 292.7450980392157" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="571" y="297.7450980392157" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">200</text>
+<path d="M580 241.76470588235293L965 241.76470588235293" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="571" y="246.76470588235293" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">300</text>
+<path d="M580 190.7843137254902L965 190.7843137254902" stroke="#e3e9ee" stroke-width="1" fill="none"/>
+<text x="571" y="195.7843137254902" font-size="12" font-weight="normal" fill="#172b40" text-anchor="end">400</text>
+<path d="M580 150L580 410" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<path d="M580 410L965 410" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<path d="M580 410L580 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="580" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0</text>
+<path d="M676.25 410L676.25 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="676.25" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0.25</text>
+<path d="M772.5 410L772.5 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="772.5" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0.5</text>
+<path d="M868.75 410L868.75 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="868.75" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">0.75</text>
+<path d="M965 410L965 415" stroke="#9ba9b5" stroke-width="1" fill="none"/>
+<text x="965" y="430" font-size="12" font-weight="normal" fill="#172b40" text-anchor="middle">1</text>
+<polyline points="580.00,394.71 612.08,325.58 644.17,270.01 676.25,225.46 708.33,193.51 740.42,174.82 772.50,168.86 804.58,176.27 836.67,195.82 868.75,228.44 900.83,275.62 932.92,332.63 965.00,401.10" stroke="#b45b18" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="580.00,394.71 612.08,366.23 644.17,341.31 676.25,321.25 708.33,306.59 740.42,298.03 772.50,295.02 804.58,296.67 836.67,304.27 868.75,316.95 900.83,336.59 932.92,361.51 965.00,391.24" stroke="#166f9e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="275" y="450" font-size="13" font-weight="normal" fill="#172b40" text-anchor="middle">Interpolation parameter</text>
+<text x="773" y="450" font-size="13" font-weight="normal" fill="#172b40" text-anchor="middle">Interpolation parameter</text>
+<path d="M55 478L85 478" stroke="#b45b18" stroke-width="3" fill="none"/>
+<text x="94" y="483" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">Raw interpolation</text>
+<path d="M260 478L290 478" stroke="#166f9e" stroke-width="3" fill="none"/>
+<text x="299" y="483" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">Integrate first</text>
+<text x="35" y="515" font-size="16" font-weight="bold" fill="#172b40" text-anchor="start">Exact: midpoint penalty ≈ 2,076</text>
+<text x="35" y="537" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">for 216 selected links; corrected penalty = 0.</text>
+<text x="535" y="515" font-size="16" font-weight="bold" fill="#172b40" text-anchor="start">Observed: barrier shrinks, endpoint unstable</text>
+<text x="535" y="537" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">Raw endpoint −12.54; corrected +6.80.</text>
+<text x="35" y="572" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">The exact diagram concerns a fixed retained configuration. The sampled diagram concerns</text>
+<text x="35" y="593" font-size="14" font-weight="normal" fill="#172b40" text-anchor="start">whole partition functions, with only 8 draws per node. A negative endpoint is impossible</text>
+<text x="35" y="614" font-size="14" font-weight="bold" fill="#172b40" text-anchor="start">for the true physical purity. Neither sampled endpoint resolves the required ≈ 0.0039 bound.</text>
+</g></svg>
