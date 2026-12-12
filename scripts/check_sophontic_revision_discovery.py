@@ -32,8 +32,18 @@ def solve(tables, residual, old, permit):
     Count table acquisitions and residual queries separately. The returned
     optimum is over the licensed image; ties choose first in block order.
     """
-    local = tuple({p: table[mask(o, a, p)] for p in B3}
-                  for table, o, a in zip(tables, old, permit))
+    def local_table(table, o, a):
+        acquired = {}
+        result = {}
+        for p in B3:
+            q = mask(o, a, p)
+            if q not in acquired:
+                acquired[q] = table[q]
+            result[p] = acquired[q]
+        return result, len(acquired)
+    entries = tuple(local_table(table, o, a)
+                    for table, o, a in zip(tables, old, permit))
+    local = tuple(table for table, _ in entries)
     proposal = tuple(min(B3, key=table.__getitem__) for table in local)
     evaluated = {}
     def penalty(p):
@@ -43,15 +53,20 @@ def solve(tables, residual, old, permit):
             assert value >= 0
             evaluated[q] = value
         return evaluated[q]
-    def score(p):
-        return sum(table[q] for table, q in zip(local, p)) + penalty(p)
-    if penalty(proposal) != 0:
-        proposal = min(B9, key=score)
-        route = 'complete'
+    def base(p):
+        return sum(table[q] for table, q in zip(local, p))
+    initial_penalty = penalty(proposal)
+    if initial_penalty != 0:
+        upper = base(proposal) + initial_penalty
+        def clipped(p):
+            return upper if base(p) >= upper else base(p) + penalty(p)
+        best = min(B9, key=clipped)
+        if clipped(best) < upper:
+            proposal = best
+        route = 'screened'
     else:
         route = 'zero-residual'
-    return mask9(old, permit, proposal), route, sum(len(set(mask(o, a, p) for p in B3))
-        for o, a in zip(old, permit)), len(evaluated)
+    return mask9(old, permit, proposal), route, sum(count for _, count in entries), len(evaluated)
 
 
 def main():
@@ -70,7 +85,10 @@ def main():
     assert a == (ONE,) * 3 and (route, local, res) == ('zero-residual', 24, 1)
     cross = lambda q: 40 if q == (ONE,) * 3 else 0
     b, route, local, res = solve(tables, cross, old, permit)
-    assert b != a and (route, local, res) == ('complete', 24, 512)
+    assert b != a and (route, local, res) == ('screened', 24, 512)
+    steep = tuple({p: 100 * sum(p) for p in B3} for _ in range(3))
+    c, route, local, res = solve(steep, lambda q: 1, old, permit)
+    assert c == old and (route, local, res) == ('screened', 24, 1)
     rng = Random(369)
     cases = 256
     candidate_checks = locked_checks = audit_checks = shortcut = complete = 0
@@ -85,7 +103,7 @@ def main():
         local_queries += local
         residual_queries += res
         shortcut += route == 'zero-residual'
-        complete += route == 'complete'
+        complete += route == 'screened'
         def loss(q):
             return sum(table[p] for table, p in zip(tables, q)) + residual(q)
         for proposal in B9:
@@ -104,9 +122,9 @@ def main():
         audit_checks += 1
     print(f'{cases} objective instances, {candidate_checks} global competitor checks, '
           f'{locked_checks} locked-position checks, {audit_checks} audit reversals')
-    print(f'{shortcut} shortcut routes, {complete} complete routes, '
+    print(f'{shortcut} shortcut routes, {complete} screened routes, '
           f'{local_queries} distinct local table entries, {residual_queries} distinct residual queries')
-    print('collective trap, independent face, 24-entry shortcut and 512-entry fallback PASS')
+    print('collective trap, independent face, 24-entry shortcut and 512-entry worst case and nonzero-residual one-query screen PASS')
 
 
 if __name__ == '__main__':
