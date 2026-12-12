@@ -123,7 +123,7 @@ function rankContractCampaign(C,K,H,A){
 function postingLedgerCampaign(C,K,H,A){
  const rows=[];for(const n of [4,8,16,32]){
   let fs=[];for(let i=0;i<n;i++){let a=[2,i],b=[2,(i+1)%n];fs.push([7,[5,a],b],[7,a,[5,b]])}
-  let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b])),cases={n,columns:Q.cols.length,rows:Q.rows};
+  let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),cases={n,columns:Q.cols.length,rows:Q.rows};
   for(const [name,mode] of [["baseline",false],["posting","plain"],["endpoint","fast"]]){
    const z=A.coverFallback(Q,C,K,H,8000000,3,true,"early",mode);
    if(z.status!=="WITNESS"||C.lift(Q,z.x)===null||z.work>8000000)throw Error("posting original replay");
