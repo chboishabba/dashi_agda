@@ -69,6 +69,7 @@ class AdaptiveReactive(ReactiveColumn):
                     return impulse,newm,delta
                 amount=affordable_extent(amount,self.heat[donor],lambda x:trial(x)[2]);impulse,newm,delta=trial(amount)
                 self.m[edges]=newm;self.heat[donor]-=delta
+                self.transport_energy(sp,donor,recv,amount,p0,-delta,"diffusion")
                 records.append([int(i),sp,int(donor),int(recv),float(proposal),float(sign*amount),float(proposal-sign*amount),float(impulse),int(np.sign(impulse)),bool(impulse==0),delta])
         return records,self.total()-old
     def step(self,I,t,react=True,drift=True):
