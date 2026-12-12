@@ -267,3 +267,12 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 - [Pleccative canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/dd103b2cc0187c6c310dffcb89dd7fbce8e351f0/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): exact dual conductor fibres, every nontrivial conductor-k target lifts to 81 conductor-(k+1) characters; trivial target has one trivial and 80 conductor1 lifts. No canonical choice, kernel or original reel parity.
 
 Both specialist manuscript bodies were updated on their own branches, not copied into the portfolio. No merge or master mutation. Collaborative ESD remains read-only in this pass; other manuscript discovery is incomplete.
+
+
+### Pass 57 — canonical independent manuscript continuation
+
+- [Paper 11 actual canonical syntax seam](https://github.com/chboishabba/dashi_agda/blob/9b1da5c979e025315638002251890a67ae376c50/Docs/proofs/PNPCanonicalSyntaxSeam20261213.md): original syntax-tree boundary-variable relational join, original cover witness replay, 414 source fixtures/70826 table row checks, 128-label positive and negative controls at width2. Actual concurrent literal unate scheduling ca622c0f preserved; no universal polynomial acquisition or literal standard-machine acceptance.
+- [Pleccative manuscript](https://github.com/chboishabba/dashi_agda/blob/1cfabb48215c127255278d43fd869f83a9673a03/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual imaginary injection normalized Fourier alias, unique minimum-norm equal-split lift, exact Parseval residual. No native kernel or physical phase promotion.
+- Targeted sibling discovery searched manuscript separately in dashi_lean4, dashiRTX, dashiCFD, dashiCORE, SL-reasoner, SensibLaw, ITIR-suite, monster, riemann-hypothesis-lean; no hits returned. This is NOT a full inventory or proof of absence. Collaborative ESD and historical YM source-intake stay unchanged. Latest inspected YM #1589 1dd71063 unchanged, sole signed physical response open.
+
+All pass57 changes preserve original owners. Portfolio remains nonmergeable; no master mutation or automatic merge. Scalar F8 full-band result is conditional on smooth original scalar short-slab admission, not a full physical moving receiver result. Native, formal, and LaTeX build acceptance unrun.
