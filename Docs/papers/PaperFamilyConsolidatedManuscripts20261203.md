@@ -255,3 +255,11 @@ Actual Gamma multiplicities, canonical character Laurent constant, local BigO, f
 ## 9 December 2026 — exact concrete EP receipt source compiler
 
 #1559 [2ecd6943](https://github.com/chboishabba/dashi_agda/commit/2ecd6943e60e476f8bbc558f703d0e60c54e5f39) original scheduler to closed Lean source, exact arithmetic witnesses and query binding, optional pinned receipt audit runner. Five source cases and 65 refusals passed, previous numerical controls replayed; real kernel acceptance remains. Paper9 and roadmap updated; no other terminal claim changed.
+
+
+### Canonical standalone owner continuation — pass 56
+
+- [Paper 11 canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md): direct source-level repeat-first bound 2^r(4(m-r)+6) prefix visits plus complete assignments, where r is repeated-variable count. Actual host-function campaign 261 fixtures/193032 probes, no whole literal clock or C1 closure. [Proof](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/proofs/PNPRepeatFirstPrefixBound20261213.md).
+- [Pleccative canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/dd103b2cc0187c6c310dffcb89dd7fbce8e351f0/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): exact dual conductor fibres, every nontrivial conductor-k target lifts to 81 conductor-(k+1) characters; trivial target has one trivial and 80 conductor1 lifts. No canonical choice, kernel or original reel parity.
+
+Both specialist manuscript bodies were updated on their own branches, not copied into the portfolio. No merge or master mutation. Collaborative ESD remains read-only in this pass; other manuscript discovery is incomplete.

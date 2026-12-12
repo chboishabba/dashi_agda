@@ -161,3 +161,11 @@ remain separate.
 ## Independent working manuscript — Paper 11 (4 December 2026)
 
 - [Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/c90e0ab829cc0663544ef8504fc47e132239ec6c/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md), a geometric investigation of P versus NP, owned by Agda #1548 and Lean #119. Draft only; no terminal theorem or kernel promotion. See the publication roadmap and controlling C/H/S ledger. The owner branch holds the canonical manuscript; do not create a divergent duplicate. Existing three-core submission and rendering priorities unchanged.
+
+
+### Canonical standalone owner continuation — pass 56
+
+- [Paper 11 canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md): direct source-level repeat-first bound 2^r(4(m-r)+6) prefix visits plus complete assignments, where r is repeated-variable count. Actual host-function campaign 261 fixtures/193032 probes, no whole literal clock or C1 closure. [Proof](https://github.com/chboishabba/dashi_agda/blob/7b89e100343b81863ad4e7b537e5305eee0025e9/Docs/proofs/PNPRepeatFirstPrefixBound20261213.md).
+- [Pleccative canonical manuscript](https://github.com/chboishabba/dashi_agda/blob/dd103b2cc0187c6c310dffcb89dd7fbce8e351f0/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): exact dual conductor fibres, every nontrivial conductor-k target lifts to 81 conductor-(k+1) characters; trivial target has one trivial and 80 conductor1 lifts. No canonical choice, kernel or original reel parity.
+
+Both specialist manuscript bodies were updated on their own branches, not copied into the portfolio. No merge or master mutation. Collaborative ESD remains read-only in this pass; other manuscript discovery is incomplete.
