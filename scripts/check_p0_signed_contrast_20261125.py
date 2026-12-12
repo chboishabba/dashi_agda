@@ -204,11 +204,16 @@ def cell(F,cols,target,offset,remaining,w,conditioned=True,component_width=6,bou
 def sector(F,n,rows,target,obs,w,order=None,offset=0,ledger=None):
     cols=tuple(tuple(r[i]%3 for r in rows)+(obs[i]%3,) for i in range(n))
     return cell(canon(F),cols,tuple(target),offset,tuple(range(n)) if order is None else tuple(order),w,ledger=ledger)
-def refine(roots,eps,budget,focus=True,exact_probe_budget=0,ledger=None,cell_options=None,stop_when=None):
+def refine(roots,eps,budget,focus=True,exact_probe_budget=0,ledger=None,cell_options=None,stop_when=None,binary_axis=False):
     cell_options={} if cell_options is None else dict(cell_options)
     if 'ledger' in cell_options:raise ValueError('pass ledger explicitly')
     lo=[Q(0)]*3;hi=lo.copy();heap=[];serial=0;done=0
+    axes=None
+    if binary_axis:
+        from pnp_binary_joint_bounds import BinaryAxisLedger
+        axes=BinaryAxisLedger()
     def account(c,sign):
+        if axes is not None:axes.account(c,sign)
         for d in range(3):lo[d]+=sign*c[-2][d];hi[d]+=sign*c[-1][d]
     def push(c):
         nonlocal serial
@@ -225,7 +230,8 @@ def refine(roots,eps,budget,focus=True,exact_probe_budget=0,ledger=None,cell_opt
         bestlo=[max(a[d],-sum(b[j] for j in range(3) if j!=d)) for d in range(3)]
         besthi=[min(b[d],-sum(a[j] for j in range(3) if j!=d)) for d in range(3)]
         choices=[d for d in range(3) if bestlo[d]>=-eps]
-        if (stop_when is not None and stop_when(bestlo,besthi)) or choices or not heap:return bestlo,besthi,choices,done
+        stop=stop_when is not None and (stop_when(bestlo,besthi,axes.bounds()) if axes is not None else stop_when(bestlo,besthi))
+        if stop or choices or not heap:return bestlo,besthi,choices,done
         if done>=budget:
             # Retire expensive frontier cells by a bounded exact chart fold.
             # All local free dimensions sum to the ambient nullity, so
