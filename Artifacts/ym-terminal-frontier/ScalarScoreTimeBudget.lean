@@ -30,3 +30,21 @@ theorem foldCap (w z cap C : ℝ) (hw : 0 ≤ w) (hc : 0 ≤ cap)
   linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Pair of powers y^j and y^(m-j), retaining both half-cylinder ends. -/
+theorem halfPairPower (x y : ℝ) (hx : x ≤ 1) (hy : y ≤ 1) :
+    x + y ≤ 1 + x*y := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)]
+
+/-- Scalar half-cylinder budget after the paired geometric sum bound. -/
+theorem halfTangentBudget (m J z : ℝ) (hJ : 0 ≤ J)
+    (h : 2*J ≤ m*z) : 4*J^2 ≤ 2*m*J*z := by
+  nlinarith [mul_le_mul_of_nonneg_left h (show 0 ≤ 2*J by linarith)]
+
+/-- Common-normalized doubled response retains both differentiated halves. -/
+theorem halfProductRule (r t f : ℝ) :
+    f*t*f*r + f*r*f*t = 2*t*f*r*f := by ring
+
+end DASHI.YM.ScalarScoreTime
