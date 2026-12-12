@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 12 December — portfolio pass 52 (current)
+## 12 December — portfolio pass 53 (current)
+
+Specialist #1589 +3 commits: actual shared-half bulk divergence cancellation and WholeCut §§66–67 forward adjacent two-period coefficient. #1548 +7 commits returns to original binary joint contrast, cell-axis ledger and conditional productive receiver; companion Lean #119 +3 from last inspected head. New [portfolio proof](../proofs/PortfolioSharedHalfCountHull20261212.md) of exact signed thermal residual diagonal and capped binary hull extrema; 24208 local exact assertions, inspected visual and source-written Lean candidate. No kernel or terminal promotion. Canonical [Paper11](https://github.com/chboishabba/dashi_agda/blob/b232df8d8b550e5b23d2310c2ebd8174cf8db27f/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) owner unchanged; actual new receiver source linked. [Roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
+## 12 December — portfolio pass 52
 
 Specialist #1589 +20 commits through TG46–54, actual two-winding purity, post-marginal signed response and explicit unresolved sampling; #1444 +2 roadmap reconciliation. New stationary whole-packet dyadic bridge derivation and second-order correction, 1152 local exact controls and rendered/inspected SVG. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/2bc58097e7570d4b09a9ead62bee77773ccd45f0/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) +39 commits: original bank converse and literal trial clock, early root-guard repair, partial-footprint factorization and genuine carry seams, dense acquisition refusals preserved. No terminal promotion. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
 
