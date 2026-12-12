@@ -291,6 +291,32 @@ partAxisAssessment negativeAndOutlierResponses pedagogyAndLearning =
   World.sourceReportedPendingReview (sectionName negativeAndOutlierResponses)
     "Article reports sixth contrasting theme with N=15 outliers and N=26 challenges"
     "Check distinct statuses and author tables before reuse"
+-- Source-specific intersectional returns (published text, pp. 7-12).
+-- Reported contextual evidence is not an independently reviewed SLR span.
+partAxisAssessment eligiblePopulationAndSampling effectiveDisabilityAccess =
+  World.unmeasuredForQuestion
+    "Disability-stratified comparison of this cohort"
+    "Method: Participants, p. 7: specific cohort demographics not collected; no stratified disability dataset established (not a denial of individual access experiences)"
+partAxisAssessment autonomyAndFlexibility participantVoice =
+  World.sourceReportedPendingReview
+    "Results: Theme 1, pp. 10-11, PST284 and PST276"
+    "Situated accounts connect scheduling, caring/work commitments and pacing/revisiting materials"
+    "Original full-text revision, exact span and independent review pending"
+partAxisAssessment accessibleResources participantVoice =
+  World.sourceReportedPendingReview
+    "Results: Theme 2, pp. 11-12, PST460 and PST94"
+    "Participants describe offline printing and recorded tutorials as context-dependent forms of resource access"
+    "Do not infer disability status or universal accessibility; independent review pending"
+partAxisAssessment communityAndInteraction consequentialDecisionAuthority =
+  World.sourceReportedPendingReview
+    "Results: Theme 3, pp. 12-13; Discussion of praxis-based assessment"
+    "Some weekly forums were mandatory and respondents described useful interaction; authority over the requirement itself is not established"
+    "Review participation versus decision authority and seek evidence of alternatives and contestability"
+partAxisAssessment unobservedAndExcludedPositions participantVoice =
+  World.sourceReportedPendingReview
+    "Method: Data collection, pp. 7-8"
+    "885 invitations and 584 responses imply 301 invitation-minus-response units; no experiences imputed to nonrespondents"
+    "Verify denominator, unique-person status and scope of eligible population"
 partAxisAssessment p a =
   World.notYetAssessed
     "Per-part source/axis review not completed; no unmeasured or inapplicability claim is warranted"
