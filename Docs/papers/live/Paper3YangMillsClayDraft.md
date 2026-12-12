@@ -4391,3 +4391,8 @@ Entry #1589 c8d7a43d. [Analytical owner](../../physics/YMClayP408RetainedBridgeA
 ### TG75 — physical cyclic endpoint phase and purity
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg75--cyclic-endpoint-phase-and-original-physical-thermal-purity-signed-response-comparison). On the original complete opposite-slice law, cyclic three-copy Hellinger affinity equals Tr A³, and the sharp probability-phase comparison EP1–2 is dimension-free equivalent to the existing two-copy purity defect. EP3–4 retain the neutral/charged score and quantify the difference of signed thermal flows. No raw cut or AP3 equivalence, uniform excited score, common physical attenuation or kernel acceptance. 11961 exact controls PASS, both Clay flags false.
+
+
+### TG76 — actual anisotropic vacuum-relative score and weighted antipodal profile
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg76--actual-w8-anisotropic-spatial-score-weighted-antipodal-determinant-and-full-neighbouring-response). Existing full thermal anchor already has adverse initial excited-score sign; W8 is a spatial derivative at fixed temporal coupling, unlike TG72. AS1–2 retain the correct geometry-dependent determinant in the exact W8 conditional pairing. Literal weighted complete classical profile has increasing temporal and spatial deficits; actual regular chiral star determinant and all neighbouring singleton entropy corrections have competing signs, including a sign change of the full leading anisotropic entropy score at positive coupling ratios. No sign of the actual normalized collective vacuum-relative pairing follows. 13913 local controls PASS, Lean source-written only, L5 and both Clay flags remain open/false.

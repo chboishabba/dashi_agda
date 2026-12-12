@@ -701,3 +701,37 @@ theorem cyclicEndpointScoreCoefficient (e w c : ℝ)
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG76: weighted complete profile is exactly linear in the two bare
+couplings after the original constrained component minima. -/
+theorem weightedAntipodalProfile (b s c m : ℝ) :
+    b*(24*(1-c)+12*(1-c)+12*(1-m))+
+      s*(8*(1-c)*(4*c+5)+12*(1-c)+12*(1-m)) =
+    b*(36*(1-c)+12*(1-m))+s*((1-c)*(32*c+52)+12*(1-m)) := by ring
+
+/-- Complete odd-branch spatial slope, not the isolated root-star slope. -/
+theorem weightedAntipodalSpatialSlope (c t : ℝ)
+    (hc : 0 ≤ c) (ht : 0 < t) (hct : c ≤ t) :
+    0 < (64*c+20)*t-12*c := by
+  nlinarith [mul_nonneg hc (le_of_lt ht)]
+
+theorem weightedAntipodalTemporalSlope (c t : ℝ)
+    (ht : 0 < t) (hct : c ≤ t) :
+    0 < 36*t-12*c := by linarith
+
+/-- Numerator factor on the strict regular even branch. -/
+theorem anisotropicEntropyFactor (u y : ℝ)
+    (hu : 0 ≤ u) (hu' : u < 1) (hy : 0 ≤ y) (hy' : y ≤ 1/3) :
+    0 < 4*u^2*y-3*u*y-u+2 := by
+  have h1 : 0 ≤ u^2*y := mul_nonneg (sq_nonneg _) hy
+  have h2 : 0 ≤ u*(1-3*y) := mul_nonneg hu (by linarith)
+  nlinarith
+
+/-- Complete leading small-angle coefficient numerator is strictly negative. -/
+theorem anisotropicCompleteWeakAngle (x : ℝ) (hx : 0 ≤ x) :
+    2*(1-x)-(9/2)*(1+2*x) < 0 := by linarith
+
+end DASHI.YM.ScalarScoreTime

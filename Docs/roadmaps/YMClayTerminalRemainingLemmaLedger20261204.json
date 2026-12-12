@@ -2440,5 +2440,15 @@
     "validation": "11961 exact local checks; checker/SVG blob matches; visual inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestAnisotropicW8TG76": {
+    "entryHead": "0d7cfca6b3e6a677857daec42ad242e42e54d110",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg76--actual-w8-anisotropic-spatial-score-weighted-antipodal-determinant-and-full-neighbouring-response",
+    "derived": "Actual W8 conditional anisotropic score AS1–2; weighted complete classical profile AS3–4, exact even-branch Hessian determinant and competing full leading entropy signs. Existing anchor sign reconciled.",
+    "remaining": "Full signed coherent vacuum-relative interaction at physical scale (or direct marked physical margin); local entropy or classical profile signs do not establish it.",
+    "validation": "13913 exact local checks; checker/SVG byte matches; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
