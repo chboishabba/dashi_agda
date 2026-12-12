@@ -17,14 +17,15 @@ function campaign(K,A){
  // Selected orthants intersect by coordinatewise max; earlier orthants union.
  function compile(P,w,W){
   need(w.length>0);
-  let D=Array(15).fill(0n),L=D.slice(),boxes=[];
+  let D=Array(15).fill(0n),L=D.slice(),boxes=[],original=[];
   for(let id of w){
    let r=P.rules[id];need(r);
-   for(let j of r.den){L[j]=max(L[j],1n-D[j]);W.build++}
+   let selected=Array(15).fill(null);for(let j of r.den){L[j]=max(L[j],1n-D[j]);selected[j]=1n-D[j];W.build++}
+   original.push({selected:true,b:selected});
    for(let h=0;h<id;h++){
     let b=Array(15).fill(null);
     for(let j of P.rules[h].den){b[j]=1n-D[j];W.build++}
-    boxes.push(b);
+    boxes.push(b);original.push({selected:false,b:b.slice()});
    }
    for(let j of r.den)D[j]--;
    for(let j of r.num)D[j]++;
@@ -45,7 +46,7 @@ function campaign(K,A){
    for(let j=ant.length-1;j>=0;j--)if(dominates(b,ant[j]))ant.splice(j,1);
    ant.push(b);
   }
-  return {D,L,boxes:ant.map(x=>x.dense),raw,w:w.slice()};
+  return {D,L,boxes:ant.map(x=>x.dense),raw,w:w.slice(),original};
  }
  // Valid repeat-start region: x>=L, outside union of forbidden orthants.
  function interval(e,D,b,W){
@@ -68,6 +69,14 @@ function campaign(K,A){
   }
   return bound;
  }
+ function rawCount(C,s,W){
+  let e=s.map(K.value),bound=null;
+  for(let {selected,b} of C.original){let z=interval(e,C.D,b,W);
+   if(selected){if(!z||z.lo>0n)return 0n;bound=min(bound,z.hi===null?null:z.hi+1n)}
+   else if(z)bound=min(bound,z.lo);
+   if(bound===0n)return bound;
+  }return bound;
+ }
  function work(){return {build:0,dom:0,threshold:0,key:0}}
  const G=make([[17,91],[78,85],[19,51],[23,38],[29,33],[77,29],[95,23],[77,19],[1,17],[11,13],[13,11],[15,14],[15,2],[55,1]]);
  // Acquire real candidate words using the original literal scanner.
@@ -83,10 +92,10 @@ function campaign(K,A){
   }
   seen.set(i,word.length);word.push(i);s=z.state;
  }
- let W=work(),queries=0,raw=0,retained=0,oldWork=0,oldInterval=0,valid=0,huge=0,negative=0;
+ let W=work(),RW=work(),queries=0,raw=0,retained=0,oldWork=0,oldInterval=0,valid=0,huge=0,negative=0;
  const compare=(P,C,s)=>{
   let B=new K.Meter(200000000),E=A.envelope(P,s,C.w,B),n=count(C,s,W);
-  need(n===E.count,"maximal interval");oldWork+=B.work;oldInterval+=B.parts.interval??0;queries++;
+  need(n===E.count&&rawCount(C,s,RW)===n,"maximal interval");oldWork+=B.work;oldInterval+=B.parts.interval??0;queries++;
   if(n===0n){negative++;return}
   let z=A.verifyCycle(P,s,C.w,n,B);need(z.ok,"independent verifier");valid++;
   if(n!==null){
@@ -127,7 +136,7 @@ function campaign(K,A){
   let w=Array.from({length:1+rand(8)},()=>rand(G.rules.length)),C=compile(G,w,W);
   for(let i=0;i<8;i++)compare(G,C,Array.from({length:15},()=>K.encode(BigInt(rand(10)))));
  }
- return {status:"PASS",sourceTransitions:20000,sourceWords:groups.size,sourceQueries:[...groups.values()].reduce((a,g)=>a+g.states.length,0),rawBoxes:raw,retainedBoxes:retained,queries,valid,negative,huge,work:W,originalEnvelopeMeter:oldWork,originalIntervalMeter:oldInterval,sourceAcquisitionMeter:acq.work};
+ return {status:"PASS",sourceTransitions:20000,sourceWords:groups.size,sourceQueries:[...groups.values()].reduce((a,g)=>a+g.states.length,0),rawBoxes:raw,retainedBoxes:retained,queries,valid,negative,huge,work:W,rawThresholdChecks:RW.threshold,originalEnvelopeMeter:oldWork,originalIntervalMeter:oldInterval,sourceAcquisitionMeter:acq.work};
 }
 module.exports=campaign;
 if(require.main===module){const K=require("./check_pnp_native_clock_fractran_20261201.js")();console.log(JSON.stringify(campaign(K,require("./check_pnp_section85_periodic_clock_20261201.js")(K)),null,2))}
