@@ -2420,5 +2420,15 @@
     "validation": "3564 local checks, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCyclicCollectiveScoreTG74": {
+    "entryHead": "c1acdabdb01f9936303e24aad7d3bca76438ced4",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg74--conjugate-c3-phase-and-antipodal-action-square-collective-cubic-score-across-disjoint-retained-cuts",
+    "derived": "Actual C3/antipodal arm source equivariance; complete disjoint-cut cyclic phase transport with sharp modulus, cubic score at most one cut deleted, conjugate quadratic offsets, exact gauge cycle zero screen.",
+    "remaining": "Joint full-width coherent signed response relative to D on original retained law and positive physical-time midpoint margin; L5 open.",
+    "validation": "9411 exact local controls, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

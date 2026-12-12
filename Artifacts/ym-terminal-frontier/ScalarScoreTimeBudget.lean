@@ -635,3 +635,38 @@ theorem antipodalScoreReplacement (u a m r : ℝ) :
     u-a-r = u-m-(r+a-m) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG74: the two real coordinates of a cubic-root character retain
+the full norm; zero is not the unit neutral phase. -/
+theorem cyclicThreeWeightNorm (a b c : ℝ) :
+    (a-c)^2-(a-c)*(b-c)+(b-c)^2 =
+      ((a-b)^2+(a-c)^2+(b-c)^2)/2 := by ring
+
+/-- Multiplication of conjugate-character coordinates in R[zeta]. -/
+theorem cyclicEisensteinNormProduct (a b c d : ℝ) :
+    (a*c-b*d)^2-(a*c-b*d)*(a*d+b*c-b*d)+(a*d+b*c-b*d)^2 =
+      (a^2-a*b+b^2)*(c^2-c*d+d^2) := by ring
+
+/-- Sharp three-weight contraction after clearing the positive
+denominators. The original cut measure is handled in TG74/ZC1. -/
+theorem cyclicSharpCutNumerator (R t : ℝ)
+    (hR : 1 ≤ R) (ht : 1 ≤ t) (htR : t ≤ R) :
+    (R+2)^2*(R^2+1+t^2-R-t-R*t) ≤ (R-1)^2*(R+1+t)^2 := by
+  have h1 : 0 ≤ (R-1)^2*(R+1) :=
+    mul_nonneg (sq_nonneg _) (by linarith)
+  have h2 : 0 ≤ (2*R+1)*(R-t) :=
+    mul_nonneg (by linarith) (sub_nonneg.mpr htR)
+  have h3 : 0 ≤ 3*(t-1)*((R-1)^2*(R+1)+(2*R+1)*(R-t)) :=
+    mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr ht))
+      (add_nonneg h1 h2)
+  have he :
+      (R-1)^2*(R+1+t)^2-(R+2)^2*(R^2+1+t^2-R-t-R*t) =
+      3*(t-1)*((R-1)^2*(R+1)+(2*R+1)*(R-t)) := by ring
+  apply sub_nonneg.mp
+  rw [he]
+  exact h3
+
+end DASHI.YM.ScalarScoreTime

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600">
+<rect width="1040" height="600" fill="white"/><g font-family="DejaVu Sans,sans-serif" fill="#233646">
+<text x="30" y="39" font-size="25" font-weight="bold">Cyclic score transport: keep the phase and the amplitude</text>
+<text x="30" y="70" font-size="16">Three copies of the same retained Wilson law; all original local factors retained.</text>
+<rect x="30" y="96" width="980" height="256" rx="9" fill="#eff4f7"/>
+<text x="50" y="124" font-size="18" font-weight="bold">1. Nested cuts on both arcs of the original periodic history</text>
+<rect x="210" y="150" width="340" height="135" rx="65" fill="none" stroke="#7c94a4" stroke-width="2"/>
+<rect x="260" y="173" width="240" height="89" rx="44" fill="none" stroke="#187d82" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="310" y="188" width="140" height="59" rx="29" fill="none" stroke="#bc8040" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="380" cy="217" r="14" fill="#187d82"/><text x="380" y="222" text-anchor="middle" fill="white" font-size="15">F</text>
+<circle cx="620" cy="217" r="14" fill="#187d82"/><text x="620" y="222" text-anchor="middle" fill="white" font-size="15">G</text>
+<path d="M495 204 H520" stroke="#bc8040" stroke-width="9" stroke-linecap="round"/><text x="540" y="192" font-size="14">local score A</text>
+<text x="61" y="181" font-size="15">Each cut shifts</text><text x="61" y="204" font-size="15">F but not G.</text>
+<text x="667" y="171" font-size="15">If A lies entirely inside:</text><text x="667" y="196" font-size="19" font-weight="bold">charge 2</text>
+<text x="667" y="229" font-size="15">If A lies entirely outside:</text><text x="667" y="254" font-size="19" font-weight="bold">charge 1</text>
+<text x="50" y="314" font-size="15">A local score may straddle a cut: integrate that cut exactly, without claiming contraction there.</text>
+<text x="50" y="337" font-size="15">All other disjoint cut factors still contract by their actual normalized phase amplitude.</text>
+<rect x="30" y="369" width="980" height="199" rx="9" fill="#f2f5f6"/>
+<text x="50" y="397" font-size="18" font-weight="bold">2. A nonzero phase is not a nonzero observed amplitude</text>
+<g transform="translate(170 478)" stroke="#8397a7" stroke-width="1.5"><path d="M0 0 L62 0 M0 0 L-31 -53.69 M0 0 L-31 53.69"/><circle cx="0" cy="0" r="3" fill="#233646"/><circle cx="62" cy="0" r="5" fill="#187d82"/><circle cx="-31" cy="-53.69" r="5" fill="#187d82"/><circle cx="-31" cy="53.69" r="5" fill="#187d82"/></g>
+<g font-size="15"><text x="243" y="483">1</text><text x="115" y="421">ζ</text><text x="106" y="553">ζ²</text><text x="187" y="472">0</text><text x="313" y="445">Equal weights: (1 + ζ + ζ²)/3 = 0.</text><text x="313" y="477">Unequal weights: retain the complex sum, not only its magnitude.</text><text x="313" y="509">Conjugate charged sectors have the same magnitude; their product is neutral.</text><text x="313" y="543" font-weight="bold">Full-width coherent fields may still be large. No physical gap inferred.</text></g>
+</g></svg>

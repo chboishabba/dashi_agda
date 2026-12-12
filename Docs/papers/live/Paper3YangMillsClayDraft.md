@@ -4381,3 +4381,8 @@ Entry #1589 c8d7a43d. [Analytical owner](../../physics/YMClayP408RetainedBridgeA
 ### TG73 — antipodal nonlinear classical component and whole-profile restriction
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg73--antipodal-five-exact-nonlinear-classical-star-dual-and-complete-retained-profile-response). Exact quaternion diagonal dual certificate saturates on the original regular root-star branch. A chiral antipodal connection has classical branch switch 24(1-max(c,s)); literal neighbouring singleton and untouched faces reverse the isolated descending slope in the complete retained profile. AP3 retains the actual complete signed classical score and mark offsets. 3564 local controls PASS, Lean scalar source-written only; physical normalized collective response, L5 and both Clay flags remain open/false.
+
+
+### TG74 — conjugate C3 cut transport of the full retained score
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg74--conjugate-c3-phase-and-antipodal-action-square-collective-cubic-score-across-disjoint-retained-cuts). Distinguish spatial C3/antipodal source equivariance from replica cycle and amplitude zero from neutral phase. Original P.98 cubic score on three full copies, P.93–94 disjoint-factor cut lists: each local original score can straddle only one cut, every other cut has charge 1 or 2. Exact phases precede the sharp charged modulus bound and one-deletion product ZC1–3; conjugate quadratic offsets use same cuts at admitted support. Full-width coherent signed response and physical relative margin remain unpaid. 9411 exact controls PASS, Lean scalar source-written only; both flags false.
