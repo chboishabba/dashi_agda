@@ -382,3 +382,34 @@ module DenseBank164 where
   rowPaid bs old lastBit out h k =
     trans (cong (λ n → n + atOne lastBit) (carryCount false bs old h))
       (proj₁ (finalSound old lastBit out k))
+
+
+  -- Converse of rowPaid, for the SAME emitted four flags.  A bank
+  -- with a total payment zero or one has no rejecting prefix.
+  carryComplete : ∀ old bs out →
+    atOne old + count bs ≡ atOne out →
+    carry old bs ≡ just out
+  carryComplete false [] false h = refl
+  carryComplete false [] true ()
+  carryComplete true [] false ()
+  carryComplete true [] true h = refl
+  carryComplete false (false ∷ bs) out h =
+    carryComplete false bs out h
+  carryComplete false (true ∷ bs) out h =
+    carryComplete true bs out h
+  carryComplete true (false ∷ bs) out h =
+    carryComplete true bs out h
+  carryComplete true (true ∷ bs) false ()
+  carryComplete true (true ∷ bs) true ()
+
+  rowPaidComplete : ∀ bs lastBit →
+    count bs + atOne lastBit ≡ one →
+    (carry false bs ≡ just (Cook.notBool lastBit)) ×
+    (step true (Cook.notBool lastBit) lastBit ≡ just false)
+  rowPaidComplete bs false h =
+    carryComplete false bs true
+      (trans (sym (NatP.+-identityʳ (count bs))) h) , refl
+  rowPaidComplete bs true h with count bs in eq
+  ... | zero = carryComplete false bs false eq , refl
+  ... | suc n with h
+  ...   | ()
