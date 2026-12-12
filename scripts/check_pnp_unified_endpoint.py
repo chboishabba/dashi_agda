@@ -9,6 +9,8 @@ def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,scree
     if min(n,cap,owner_budget)<0:raise ValueError('budget/source')
     F=tuple(tuple(c) for c in F)
     if any(not 1<=abs(l)<=n for c in F for l in c):raise ValueError('literal')
+    opt={} if direct_options is None else dict(direct_options)
+    if opt.get('rows') or opt.get('target'):raise ValueError('CNF-only dispatcher; use typed binary receiver for affine rows')
     shares=(cap//2,cap//4,cap-cap//2-cap//4) if shares is None else tuple(shares)
     if len(shares)!=3 or min(shares)<0 or sum(shares)>cap:raise ValueError('shares')
     receipts=[];remaining=cap;original_F=F;original_n=n;prefix=()
@@ -26,7 +28,7 @@ def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,scree
         assert sum(r['allocated'] for r in receipts)+remaining==cap
         return status,x,dict(total=cap,left=remaining,attempts=receipts)
     d=reserve('binary',shares[0]);ledger=ContinuationAllowance(shares[0])
-    status,x,rec=direct(F,n,ledger,**(direct_options or {}))
+    status,x,rec=direct(F,n,ledger,**opt)
     d.update(status=status,actual_reserved=ledger.total-ledger.left,queries=rec,baseline_cells=ledger.baseline_cells,boundary_attempts=ledger.boundary_attempts)
     if status!='UNKNOWN':return finish(status,x)
     if resume_binary:
