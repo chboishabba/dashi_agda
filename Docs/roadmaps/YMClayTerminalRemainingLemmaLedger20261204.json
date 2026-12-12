@@ -2390,5 +2390,15 @@
     "validation": "864 reflected-pair, 66 five-placement, 2 symbolic controls and five continuous frozen-fibre diagnostics; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestNeutralSingletonScore20261213": {
+    "entryHead": "db47785a678aeec5e53f7dce166e6cdad7670a74",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg71--exact-neutral-singleton-elimination-and-second-order-isotropic-score-cancellation",
+    "derived": "Exact radial/angle covariance, strict Riccati sign, regular O(beta^-2) generated isotropic score, moving-mark tangent and complete NS1 paired ratio for literal singleton-admitted marks.",
+    "remaining": "Actual witness-relative collective signed neutral response, all-group/source scope and physical clock; no L5 promotion.",
+    "validation": "3675 local controls; Lean scalar source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

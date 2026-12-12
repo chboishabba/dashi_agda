@@ -933,3 +933,94 @@ At a noncentral plaquette let f_x=Im(P_x)/|Im(P_x)|; define arbitrarily on the H
 The next same-source payment is to isolate the actual noncontact, vacuum-relative part of the induced colour-field response of the evolved neutral mark, with the curvature/connection and refresh terms and their signs retained. Use existing TG59–68 electric/magnetic score and P.24 conditional-loss subtraction; neither the atomic Schur interface nor rooted-polymer summation manufactures a positive relative coefficient. No new mandatory criterion, no standalone colour-gluon mass claim, and no direct inference to any compact simple group beyond SU2. P.408/B2/L5 remain OPEN; both flags false.
 
 [Exact and numerical checker](../../scripts/check_ym_adjoint_refresh.py) locally executed with single-thread BLAS, 90s timeout: 3019 checks PASS (symbolic, exact integer incidence/transport and numerical Bessel/continuous S3 quadrature including adaptive axes). [Visual explanation](figures/YMAdjointRefresh20261213.svg) rendered and inspected. Lean scalar inequalities source-written; not kernel checked. No full Wilson ensemble numerical simulation, CI, master mutation or standards certification.
+
+
+## TG71 — exact neutral singleton elimination and second-order isotropic score cancellation
+
+13 December 2026. Johl Brown/DASHI, ChatGPT-assisted. Entry #1589 db47785a. Reuse TG40/44, TG59–70, P.24, the original [RC1–16 retained singleton/root-star action](YMClayTerminalReferenceSkeletonDecimation20261208.md), [atomic Schur bridge](../../DASHI/Physics/Chemistry/AtomicClosedShellSchurBridge.agda) and its original YM [finite operator kernel](../../DASHI/Analysis/FiniteOperatorReductionCore.agda). Standard SU2 one-link integration/multihit (Creutz, Phys Rev D 21 (1980), 2308; Parisi–Petronzio–Rapuano, Phys Lett B 128 (1983), 418–420), conditional angular integration, Schur/orthogonal projection, modified Bessel recurrences and large positive argument expansions ([DLMF 10.40](https://dlmf.nist.gov/10.40)) retain attribution. The atomic bridge is a conditional receiver, not an independent source of a YM mass. The actual local aligned reference below is not the physical Perron/OS vacuum; its subtraction is a configuration-independent constant and therefore cancels in the true normalized score. No extra terminal criterion.
+
+### Complete neutral covariance and angular elimination
+
+On an original interior SU2 link let w_1,...,w_6 be the six unit oriented staples in its common real quaternion frame; S=sum w_i, r=|S|, n=S/r, t=beta r, T=6 beta, m(t)=I_2(t)/I_1(t). At r=0 choose any unit n; m(0)=0, m'(0)=1/4. The original conditional density exp(t n dot q)/Z(t), Z(t)=2 I_1(t)/t, is unchanged on the complete TG68 reflected pair (use original open-interval temporal gauge/closure as in TG59). Write alpha_i=w_i dot n, b_i=w_i-alpha_i n, h_i=beta(1-w_i dot q), d_i=beta(1-alpha_i)>=0, B=sum d_i=T-t. Then sum alpha_i=r and sum b_i=0. For the conditional radial x=n dot q and uniform transverse direction omega on S², angular elimination gives
+
+    bar h_i=m(t)d_i+beta(1-m(t)),
+    Cov_q(h_i,h_j)=beta²[m'(t) alpha_i alpha_j+(m(t)/t) b_i dot b_j].
+
+The second term is exactly the conditional angular covariance (rank <=3), orthogonal to the radial conditional means; projection on the actual transverse coordinate span leaves the first rank-one covariance, also when the staple map is rank deficient. This is the concrete Schur/conditional projection on the singleton, not a shorting of the full physical Hamiltonian. Crucially the entire six-face isotropic score sum_i h_i is radial. Its covariance with any h_i has no angular term, since sum b_i=0. In contrast, a magnetic-only or electric-only subinventory need not have this cancellation. This is a joint isotropic score calculation, consistent with the original TG59–64 joint response, not a claim of a pointwise E=A identity.
+
+### Strict scalar sign and suppression of the leading Haar correction
+
+Put L(t)=t m(t), s(t)=L'(t)=m+t m'. The Riccati equation m'=1-m²-3m/t implies, with u=L+1,
+
+    s=t+(1-u²)/t,       s'=2-(2u+1)s/t.
+
+For t>0, s>0 by m>0 and m'>0 (radial variance); s starts at t/2+O(t³). At a putative first crossing s=1, u²=t²-t+1>(t-1/2)², hence s'=2-(2u+1)/t<0, impossible for a first upward crossing. Thus 0<s<1. At any zero of s', differentiation gives s''=2(1-s²)/t>0, impossible for the first zero of the initially positive s'. Therefore s is strictly increasing. These are global scalar statements for the actual compact fibre, including the continuous t=0 boundary.
+
+At fixed exterior, the exact generated local action relative to its aligned reference and its actual isotropic log-coupling derivative are respectively
+
+    F(B)=log Z(T)-log Z(T-B)=int_(T-B)^T m(v) dv,
+    A_c(B)=beta partial_beta F at fixed exterior
+          =T m(T)-(T-B)m(T-B)=int_(T-B)^T s(v) dv.
+
+In the derivative beta changes both T and B. The scalar B-derivatives at fixed T are F'=m(T-B), F''=-m'(T-B), A_c'=s(T-B), A_c''=-s'(T-B). Both actions are increasing, strictly concave on the interior, and 0<=F<=A_c<=B. The actual conditional expectation of the original six-face score is beta(6-r m(t))=A_c+T(1-m(T)). The last term is the aligned-reference constant, not the actual physical vacuum expectation. It cancels from every centered normalized score.
+
+Write Xi=B-A_c=[T(1-m(T))]-[t(1-m(t))]. Since (t(1-m))'=1-s>0 and its limit is 3/2, the exact all-exterior bound is
+
+    0<=Xi<=min(B,3/2).
+
+Moreover Xi is increasing and convex in B at fixed T. In the regular region r>=3, fixed-order large-argument Bessel expansions (DLMF 10.40, differentiated or via the Riccati recurrence to sufficient order) give
+
+    m=1-3/(2t)+3/(8t²)+3/(8t³)+O(t^-4),
+    s=1-3/(8t²)-3/(4t³)+O(t^-4),
+    s'=3/(4t³)+O(t^-4).
+
+Consequently, uniformly on this regular region at beta>=1 (constants can be enlarged on bounded beta),
+
+    0<=B-F<=C B/beta,
+    0<=Xi=B-A_c<=C B/beta²,
+    Xi=(3/8)(1/t-1/T)+O(B/t³).
+
+The leading entropy term in the action is proportional to log(6/r), independent of beta at fixed exterior; its log-coupling derivative cancels. This is a stronger actual regular isotropic score budget than the O(1/beta) relative effective-action correction. The rough factors are retained exactly with the global Xi bound; no rare-event or all-depth extension is asserted.
+
+The mixed scalar response has a definite sign: for B1,B2>=0, B1+B2<T, A_c(B1+B2)-A_c(B1)-A_c(B2)=-int_0^B1 int_0^B2 s'(T-x-y) dy dx. If the entire interval is regular this is of order -B1 B2/beta³ for sufficiently large beta, compared with order -B1 B2/beta² for F (using m'). This is a statement in the actual scalar total deficit coordinate, not a claim that the individual d_i are freely independent physical link coordinates or that the complete pullback Hessian has this sign. All retained staple overlaps and untouched interactions stay present.
+
+### Vacuum-reference mark and tangent correction, including signed temporal placements
+
+At fixed exterior write dot=beta partial_beta. The six aligned reference marks h0=beta(1-m(T)) are identical. Then exactly
+
+    bar h_i-h0 = d_i+Q_i,
+    Q_i=(m(t)-1)d_i+beta(m(T)-m(t)),
+    dot(bar h_i-h0) = d_i+eps_i,
+    eps_i=(s(t)-1)d_i+beta(s(T)-s(t)).
+
+For zero-sum coefficients across six marks the common term cancels: the exact conditional mark and its derivative have respective multipliers m(t), s(t) on the signed classical contrast. In the regular region, m'=O(t^-2), s'=O(t^-3) prove |Q_i|<=C(d_i+B)/beta and |eps_i|<=C(d_i+B)/beta² by the mean value bound. The derivative acts on the actual beta-rescaled mark and on the original conditional law. One cannot drop the O(1/beta) mark offset just because its own coupling tangent is one order smaller.
+
+### Weld the entire generated score to the actual TG68 paired ratio
+
+Use the literal complete periodic two-half history law (including original return arc/gauge closure), and a fixed set J of interior links in the two halves such that each original plaquette contains at most one selected link. The original RC1 singleton directional checkerboard can be restricted to this guard; for the literal five spatial placements use a common translated inventory, e.g. even placement spacing, and keep endpoint/contact factors outside the eliminated inventory. Conditional on the complete retained exterior, the selected links have independent original six-staple Haar laws. This is exact conditional independence, not independence of the retained exterior. For literal real beta-rescaled linear spatial plaquette marks with deterministic coefficients, each mark is affine in each selected link and every summand contains at most one. Assume identical translated weighted selected-mark inventory at the five placements so the aligned constants cancel in U=h0-2h2+h4 and V=h1-h3 (here h0 is a placement label, not the reference scalar above). Leave arbitrary admitted nonliteral words outside this specialized mark formula. The first and second complete histories use disjoint selected links, so their conditional products factor even with common retained endpoints. The two marked products after marginalization are exactly bar U1 bar U2 and bar V1 bar V2. No product of independently normalized half laws.
+
+The actual common retained law has unnormalized log density equal to the sum of untouched original Wilson log weights and -6 beta+log Z(t_e) over J. Its negative isotropic score, modulo an exterior-constant, is
+
+    A_eff=A_cl-Xi_tot,
+    A_cl=A_untouched+sum_(e in J) B_e,
+    Xi_tot=sum_(e in J) Xi_e.
+
+Any original temporal kernel normalizer cancels in the centered full score. Thus for fixed real delta, W=bar U1 bar U2-delta bar V1 bar V2,
+
+    dot E W=E dot W-Cov(W,A_cl)+Cov(W,Xi_tot).
+
+This is the full original isotropic derivative at the fixed lattice for this literal path representation, not an additional magnetic term to add to JS2. The two formulations describe the same total derivative; keep all untouched/contact terms and any extra mark derivatives if admitted. In particular no missing covariance of independent conditional normalizers.
+
+For the actual D=E bar V1 bar V2>0, E_j=E bar U1 bar U2, R=E_j/D, put Phi=bar U1 bar U2-R bar V1 bar V2, E Phi=0. In each conditional contrast write bar U_i=U_cl,i+Q_U,i, dot bar U_i=U_cl,i+eps_U,i, and likewise V. Untouched literal scaled marks have Q=eps=0. Let M_Q=Q_U,1 bar U2+bar U1 Q_U,2-R(Q_V,1 bar V2+bar V1 Q_V,2), and M_eps replace Q by eps. Differentiate the quotient with R held fixed inside the marked derivative. The common explicit scaling 2 Phi drops out exactly:
+
+    D dot R = -E M_Q + E M_eps - E[Phi A_cl] + E[Phi Xi_tot].     (NS1)
+
+This isolates the complete surviving signed neutral response after the local orientation elimination, with no division by a small conditional norm and no new terminal criterion. The remaining generated score also has an exact level-set readout on the same retained law:
+
+    E[Phi Xi_tot]=sum_e int_0^T (1-s(T-b)) E[Phi 1_(B_e>b)] db.
+
+The corresponding combined classical-plus-generated score uses -s(T-b) instead of 1-s(T-b) on those level sets, and retains -E[Phi A_untouched]. These signed integrals can consume the existing connected/retained source response machinery; the kernel coefficient is positive, and for b<=T/2 the correction is O(beta^-2). No absolute summation over a physical volume or favorable sign of E[Phi 1_(B_e>b)] follows. A nonnegative Xi_e need not have nonnegative covariance with a signed witness. No proof that Q terms, rough factors or normalized collective retained response are negligible relative to D on the actual physical clock. The full retained interaction, its noncontact signed influence and B2/L5 are still OPEN. The new suppression does not extend automatically to root stars/all-group integration, arbitrary words, or the continuum. Both Clay flags false.
+
+### Verification
+
+[Checker](../../scripts/check_ym_neutral_score_elimination.py) locally executed with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 and 90s timeout: 3675 counted controls PASS. Tests include symbolic Riccati crossing/series identities; numerical Bessel monotonicity, exact angular covariance cancellation and continuous S³ radial quadrature; mixed scalar response; actual periodic 3³ x24 plaquette inventory (3888 faces, ten disjoint original selected links across both halves, nine retained exterior fixtures) including all untouched action, original quaternion staple extraction, finite-difference derivative and quotient/correction reconstruction. The exterior fixtures are a finite diagnostic, not equilibrium sampling or the full continuous Wilson ensemble; no positivity of their diagnostic quotient is required. [Visual explanation](figures/YMNeutralScoreElimination20261213.svg) rendered and inspected, with local aligned-reference label corrected. Lean scalar arithmetic source-written only; no kernel, CI, independent acceptance, master mutation, standards certification or Clay promotion.

@@ -532,3 +532,42 @@ theorem adjointSpatialAssembly (eta n d g v : ℝ)
   linarith [h,hd,hprod]
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG71: at the putative Riccati crossing s=1, the squared
+root is strictly above (t-1/2)^2. Analytic first crossing in TG71. -/
+theorem neutralScoreCrossingSquare (t : ℝ) :
+    t^2-t+1-(t-1/2)^2=3/4 := by ring
+
+/-- At a critical point of s, the actual scalar curvature is positive
+under the established strict 0<s<1 bounds. -/
+theorem neutralScoreCriticalCurvature (s t : ℝ)
+    (hs0 : 0 ≤ s) (hs1 : s < 1) (ht : 0 < t) :
+    0 < 2*(1-s^2)/t := by
+  have h : 0 < (1-s)*(1+s) :=
+    mul_pos (sub_pos.mpr hs1) (by linarith)
+  have h' : 0 < 1-s^2 := by nlinarith [h]
+  exact div_pos (mul_pos (by norm_num) h') ht
+
+/-- Full local mark after subtracting the aligned reference. The
+same scalar identity applies to s=(t*m)' for the log-coupling tangent. -/
+theorem neutralAlignedMarkSplit (beta m M alpha : ℝ) :
+    beta*(1-m*alpha)-beta*(1-M) =
+      m*(beta*(1-alpha))+beta*(M-m) := by ring
+
+/-- The full generated isotropic score keeps the constant reference
+separate from the actual retained classical deficit and Xi correction. -/
+theorem neutralGeneratedScoreSplit (T t m M : ℝ) :
+    T-t*m=(T-t)-(T*(1-M)-t*(1-m))+T*(1-M) := by ring
+
+/-- Moving marks: common explicit scaling cancels in the ratio after
+the centered expectation. This is the local product-rule algebra of NS1. -/
+theorem neutralPairedMovingMark (a b c d qa qb qc qd ea eb ec ed R : ℝ) :
+    (a-qa+ea)*b+a*(b-qb+eb)-
+      R*((c-qc+ec)*d+c*(d-qd+ed)) =
+    2*(a*b-R*c*d)-(qa*b+a*qb-R*(qc*d+c*qd))+
+      (ea*b+a*eb-R*(ec*d+c*ed)) := by ring
+
+end DASHI.YM.ScalarScoreTime
