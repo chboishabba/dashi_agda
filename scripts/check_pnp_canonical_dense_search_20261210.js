@@ -77,7 +77,7 @@ function compile(rootGuard=false,forward=false,reverse=false){
     case "commit":return v==="s"&&s==="G1"?go("previous",-1,"G2"):v!=="s"&&s==="GVA"+v[1]?go("previous",-1,"SV"+v[1]):s==="H"||s==="_"?bad():next(-1);
     case "validateHome":return s==="H"?go("validate",1):ty==="B"?next(-1):bad();
     case "validate":return ty==="B"&&a==="1"&&b==="0"?go(q.slice(4),1,"B/0/0"):s==="I"?go("publish",1):bad();
-    case "publish":return s==="E"?go("solve/outStart",0):s==="_"?bad():next(1);
+    case "publish":return s==="E"?go("solve/outStart",0):/^SV[01]$/.test(s)?go(q.slice(4),1,"G2"):s==="_"?bad():next(1);
     case "resetSeekEnd":return s==="E"?go("reset/1",-1):s==="_"?bad():next(1);
     case "reset":{
      if(s==="H")return v==="1"?go("EMPTY"):go("seekEnd",1);
