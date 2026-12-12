@@ -123,7 +123,8 @@ zeroCouplingOptimal : (l m n : Bits3 → Nat) (r : Bits9 → Nat) →
   coupled l m n r (chosen (solveSeparable l m n)) ≤ coupled l m n r p
 zeroCouplingOptimal l m n r eq p
   rewrite eq | +-identityʳ (separable l m n (chosen (solveSeparable l m n))) =
-  +-mono-≤ (optimal (solveSeparable l m n) p) z≤n
+  ≤-trans (optimal (solveSeparable l m n) p)
+    (m≤m+n (separable l m n p) (r p))
 
 -- Independently admitted per-position permission mask. Locked positions
 -- remain unchanged even if the proposed optimum asks to edit them.
