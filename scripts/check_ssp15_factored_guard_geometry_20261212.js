@@ -60,7 +60,7 @@ function campaign(K,A){
   return hi!==null&&lo>hi?null:{lo,hi};
  }
  function count(C,s,W){
-  let e=s.map(K.value),I=interval(e,C.D,C.L,W);
+  let e=s.map(K.value),I=interval(e,C.D,C.L.map((x,j)=>x===0n&&C.D[j]>=0n?null:x),W);
   if(!I||I.lo>0n)return 0n;
   let bound=I.hi===null?null:I.hi+1n;
   for(let b of C.boxes){
