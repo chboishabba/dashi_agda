@@ -431,6 +431,28 @@ std::size_t checkOrdinaryClockMacros(){
     }
     return transitions;
 }
+// Exercise actual original-address descriptors (including no fault arm
+// at full byte extent), and reject a valid-shaped wrong cell request.
+void checkIndexedEmissionDescriptors(){
+    using enum T::Op;
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded})
+      for(auto op:{loadIndexed,storeIndexed})
+      for(unsigned extent:{0u,1u,2u,7u,16u,127u,255u,256u}){
+        const auto r=op==loadIndexed?row(op,0,0,0,extent,{1,{{0,1},{1,0}}})
+                                   :row(op,0,0,0,extent,{1,{{0,1},{1,0}}});
+        const auto l=H::L::compile({r,row(halt)},2,256,packing,true);
+        assert(l.indexed.size()==1&&l.indexed.front().cells.size()==extent);
+        const auto& e=l.indexed.front();
+        H::L::validateIndexedEmission(l,e);
+        assert(l.base.sourceRows.size()==l.base.source.size()&&l.wideSourceRows.size()==l.source.size());
+        assert(l.guardRequests.at(e.dispatch).size()==extent+(extent<256));
+        if(extent){
+            auto wrong=e;wrong.cells.front().src=wrong.cells.front().dst;
+            bool rejected=false;try{H::L::validateIndexedEmission(l,wrong);}
+            catch(const std::exception&){rejected=true;}assert(rejected);
+        }
+    }
+}
 std::size_t checkOriginalMacros(){
     using enum T::Op;
     std::size_t transitions=0;
@@ -494,6 +516,7 @@ int main(int argc,char** argv){try{
     const Nat cap=Nat(1)<<4096;
     checkGenerationEmitterTable();
     checkWideAliasedTable();
+    checkIndexedEmissionDescriptors();
     const auto originalTransitions=checkOriginalMacros()+checkOrdinaryClockMacros();
     std::size_t histories=0,sourcePoints=0,microPoints=0,refused=0,bytesDense=0,bytesPadded=0,disk=0;
     for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){

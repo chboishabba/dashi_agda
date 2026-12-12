@@ -8,9 +8,21 @@
 namespace dashi::fractran::cfg {
 namespace G=graph;
 namespace T=typed;
+// Retain the original emission requests and half-open ordinal ranges.
+// These are derived compiler metadata, not checkpoint wire fields.
+struct EmissionRange {std::size_t first=0,last=0;};
+struct EdgeEmission {
+    std::size_t start=0;
+    T::Edge edge;
+    EmissionRange rows;
+};
 struct CompiledCFG {
     T::Program source;
     G::Compiled rules;
+    std::vector<G::DrainSpec> drainRequests;
+    G::GuardFibres guardRequests;
+    std::vector<EmissionRange> sourceRows;
+    std::vector<EdgeEmission> edges;
     std::size_t registers=0,memory=0,wrap=0,effect=0,temp=0,copyScratch=0,phiBase=0;
 };
 inline unsigned readWord(const Counter& c){
@@ -74,6 +86,7 @@ class Builder {
     }
     void edge(std::size_t q,const T::Edge& e){
         if(e.target>=c_.source.size())throw std::invalid_argument("edge target");
+        const auto start=q,first=c_.rules.rules.size();
         std::vector<bool> seen(c_.registers);
         // Capture all RHS values before ANY destination assignment.
         for(std::size_t i=0;i<e.phi.size();++i){
@@ -89,6 +102,7 @@ class Builder {
             q=next;
         }
         pair(q,e.target);
+        c_.edges.push_back({start,e,{first,c_.rules.rules.size()}});
     }
     void lower(std::size_t pc,const T::Row& r){
         // Never return to a source boundary during a copy/clear cycle.
@@ -146,7 +160,10 @@ public:
         c_.rules.scratch=c_.phiBase+(phis?phis:1)-1; // last valuation lane, incl. scratch
         c_.rules.controls=c_.source.size();
         c_.rules.halt=c_.source.size(); // sentinel; actual halts are source PCs
-        for(std::size_t i=0;i<c_.source.size();++i)lower(i,c_.source[i]);
+        for(std::size_t i=0;i<c_.source.size();++i){
+            const auto first=c_.rules.rules.size();lower(i,c_.source[i]);
+            c_.sourceRows.push_back({first,c_.rules.rules.size()});
+        }
         c_.rules.index.resize(c_.rules.controls);
         for(std::size_t i=0;i<c_.rules.rules.size();++i)
             c_.rules.index[c_.rules.rules[i].source].push_back(i);
@@ -154,7 +171,7 @@ public:
         G::validateDrainInventory(c_.rules,drains_,c_.source.size());
         G::validateGeneratedGuards(c_.rules,guards_);
     }
-    CompiledCFG finish(){return std::move(c_);}
+    CompiledCFG finish(){c_.drainRequests=std::move(drains_);c_.guardRequests=std::move(guards_);return std::move(c_);}
 };
 inline CompiledCFG compile(T::Program p,std::size_t regs,std::size_t mems){
     return Builder(std::move(p),regs,mems).finish();

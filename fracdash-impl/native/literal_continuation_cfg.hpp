@@ -18,9 +18,25 @@ namespace T=typed;
 using wide::Nat;
 enum class Packing { dense, padded };
 inline void need(bool b,const char* m){if(!b)throw std::invalid_argument(m);}
+struct IndexedCellEmission {
+    unsigned index;
+    std::size_t ordinal,port,src,dst;
+    C::EmissionRange body;
+};
+struct IndexedEmission {
+    std::size_t pc,dispatch,auxiliary;
+    std::vector<IndexedCellEmission> cells;
+};
 struct Layout{
     T::Program source;
     C::CompiledCFG base;
+    std::vector<G::DrainSpec> drainRequests;
+    G::GuardFibres guardRequests;
+    std::vector<C::EmissionRange> wideSourceRows;
+    C::EmissionRange sharedReturnRows;
+    std::size_t returnEntry=0,returnDispatch=0;
+    std::vector<std::size_t> callEntries,callResumes,successAuxiliaries;
+    std::vector<IndexedEmission> indexed;
     std::vector<std::size_t> sites,trapPc;
     std::vector<T::Fault> trapFault;
     std::size_t stack=0,work=0,arg=0,siteLane=0;
@@ -29,6 +45,45 @@ struct Layout{
     bool epochs=false;
     std::size_t currentGeneration=0,nextGeneration=0,generationRank=0,generationDigit=0;
 };
+// Validate the indexed address map independently of its guard shape.
+// The source descriptor determines which actual memory lane is accessed;
+// the original table must have exactly the requested clear/capture/
+// restore/auxiliary transfer and the complete descending guard fibre.
+inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
+    const auto& row=l.source.at(e.pc);
+    const bool load=row.op==T::Op::loadIndexed;
+    need(load||row.op==T::Op::storeIndexed,"indexed emission opcode");
+    const auto& p=l.base.rules;
+    const auto index=load?row.a:row.b,base=load?row.b:row.dst;
+    const auto extent=row.literal;
+    need(e.auxiliary<l.base.source.size()&&e.auxiliary>=l.source.size(),"indexed auxiliary");
+    const auto& aux=l.base.source[e.auxiliary];
+    need(aux.op==T::Op::jump&&aux.yes==row.yes,"indexed auxiliary source edge");
+    G::validateDescendingGuard(l.guardRequests,e.dispatch,extent==256?255:extent);
+    const auto& guards=l.guardRequests.at(e.dispatch);
+    const std::size_t skip=extent<256?1:0;
+    need(e.cells.size()==extent,"indexed emission cell coverage");
+    if(skip){
+        const auto& a=guards.front();
+        need(a.lane==index&&a.target==l.trapPc.at(e.pc)&&a.threshold==extent&&
+             a.extra.empty()&&(extent==0||a.restore),"indexed fault arm");
+    }
+    for(std::size_t j=0;j<e.cells.size();++j){
+        const auto& cell=e.cells[j];const auto& a=guards[j+skip];
+        const std::size_t k=extent-1-j,address=l.base.registers+base+k;
+        const auto src=load?address:row.a,dst=load?row.dst:address;
+        need(cell.index==k&&cell.src==src&&cell.dst==dst&&cell.ordinal==a.ordinal&&
+             cell.port==a.target&&a.lane==index&&a.threshold==k&&a.restore&&a.extra.empty(),"indexed original cell mapping");
+        const auto i=cell.body.first;
+        need(i==a.ordinal+2&&cell.body.last>=i&&cell.body.last-i==14&&cell.body.last<=p.rules.size(),"indexed action range");
+        const auto next=p.rules[i+3].target,restore=p.rules[i+7].target,done=p.rules[i+11].target;
+        G::validatePrivateDrain(p,{i,cell.port,next,{{dst,1,true}}},l.base.source.size());
+        G::validatePrivateDrain(p,{i+4,next,restore,{{src,1,true},{l.work,1,false},{dst,1,false}}},l.base.source.size());
+        G::validatePrivateDrain(p,{i+8,restore,done,{{l.work,1,true},{src,1,false}}},l.base.source.size());
+        need(p.rules[i+12].source==done&&p.rules[i+12].delta.empty()&&
+             p.rules[i+13].source==p.rules[i+12].target&&p.rules[i+13].target==e.auxiliary&&p.rules[i+13].delta.empty(),"indexed action publication");
+    }
+}
 // Detached generated-rule receiver. The inputs are private ports; this
 // is NOT an admitted source reference instruction or a permission check.
 struct AncestorEditPorts {
@@ -170,7 +225,10 @@ public:
         if(packing==Packing::padded){while(l_.siteRadix<l_.sites.size())l_.siteRadix*=3;}
         else l_.siteRadix=static_cast<unsigned>(std::max(std::size_t(1),l_.sites.size()));
         l_.base=C::compile(std::move(skeleton),regs,mem);
-        drains_=G::extractPrivateDrains(p(),l_.base.source.size());
+        drains_=l_.base.drainRequests;
+        guards_=l_.base.guardRequests;
+        l_.callEntries=entries;l_.callResumes=resumes;l_.successAuxiliaries=success;
+        l_.sharedReturnRows.first=p().rules.size();
         l_.stack=p().scratch+1;l_.work=l_.stack+1;l_.arg=l_.stack+2;l_.siteLane=l_.stack+3;
         p().scratch=l_.siteLane;
         if(epochs){
@@ -179,7 +237,7 @@ public:
         }
         // Common return body. Every ret first saves its result, clears its
         // callee registers and enters this same finite control region.
-        auto restore=fresh(),dispatch=restore;
+        auto restore=fresh(),dispatch=restore;l_.returnEntry=restore;
         if(l_.siteRadix>1)dispatch=pop(dispatch,l_.siteLane,l_.siteRadix);
         for(std::size_t j=regs;j-->0;)dispatch=pop(dispatch,j,l_.wordRadix);
         // Descending exact remainder selection. Invalid site codes dead-end
@@ -199,8 +257,10 @@ public:
             q=move(q,l_.arg,l_.source[l_.sites[k]].dst);pair(q,resumes[k]);
         }
         G::validateDescendingGuard(guards_,dispatch,static_cast<unsigned>(l_.sites.size()));
+        l_.returnDispatch=dispatch;l_.sharedReturnRows.last=p().rules.size();
         std::size_t k=0;
         for(std::size_t i=0;i<n;++i){
+            const auto first=p().rules.size();
             const auto& row=l_.source[i];
             if(row.op==T::Op::call||row.op==T::Op::callLocal){
                 auto q=fresh();pair(i,q);
@@ -235,6 +295,7 @@ public:
                 const bool load=row.op==T::Op::loadIndexed;
                 const auto index=load?row.a:row.b,base=load?row.b:row.dst;
                 auto q=fresh(),failure=trap(i,T::Fault::memoryIndex);pair(i,q);
+                IndexedEmission emission{i,q,success[i],{}};
                 // Threshold guards in descending order, restoring the
                 // tested index in a fresh stage BEFORE the selected action.
                 // Zero extent faults unconditionally.
@@ -242,20 +303,23 @@ public:
                 else{
                     if(row.literal<256)guard(q,failure,index,row.literal,true);
                     for(unsigned k=row.literal;k-->0;){
-                        auto action=fresh();
+                        auto action=fresh();const auto ordinal=p().rules.size();
                         guard(q,action,index,k,true);
-                        const auto address=regs+base+k;
-                        auto next=load?assign(action,address,row.dst):assign(action,row.a,address);
-                        pair(next,success[i]);
+                        const auto address=regs+base+k,begin=p().rules.size();
+                        const auto src=load?address:row.a,dst=load?row.dst:address;
+                        auto next=assign(action,src,dst);pair(next,success[i]);
+                        emission.cells.push_back({k,ordinal,action,src,dst,{begin,p().rules.size()}});
                     }
                 }
                 G::validateDescendingGuard(guards_,q,row.literal==256?255:row.literal);
+                l_.indexed.push_back(std::move(emission));
             }else if(row.op==T::Op::halt){
                 auto failure=trap(i,T::Fault::stack);
                 // Empty halt has no applicable fraction. Nonempty halt
                 // traps with no change to stack/register/memory lanes.
                 guard(i,failure,l_.stack,3,true);
             }
+            l_.wideSourceRows.push_back({first,p().rules.size()});
         }
         p().index.assign(p().controls,{});
         for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
@@ -425,7 +489,11 @@ public:
         G::validateGeneratedGuards(p(),guards_);
         return {edit,entry,owner,holder};
     }
-    Layout finish(){return std::move(l_);}
+    Layout finish(){
+        l_.drainRequests=std::move(drains_);l_.guardRequests=std::move(guards_);
+        for(const auto& e:l_.indexed)validateIndexedEmission(l_,e);
+        return std::move(l_);
+    }
 };
 inline Layout compile(T::Program p,std::size_t regs,std::size_t mem,Packing packing=Packing::dense,bool epochs=false){
     return Builder(std::move(p),regs,mem,packing,epochs).finish();
