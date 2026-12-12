@@ -144,3 +144,27 @@ theorem twoBoundaryPredictorNormal (v c q : ℝ) (h : q = c) :
     v-4*c+2*q = v-2*c := by rw [h]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The connected midpoint multiplier is a second difference. -/
+theorem midpointConnectedNumerator (x : ℝ) :
+    (1+x^2)-2*x = (1-x)^2 := by ring
+
+/-- Coarsening transfers endpoint weight into the connected sector. -/
+theorem midpointDyadicNumerator (x : ℝ) :
+    2*x*(1+x^4)-2*x^2*(1+x^2) =
+      2*x*(1-x)*(1-x^3) := by ring
+
+theorem midpointDyadicNonneg (x : ℝ) (hx : 0 ≤ x) (h1 : x ≤ 1)
+    (h3 : x^3 ≤ 1) :
+    0 ≤ 2*x*(1+x^4)-2*x^2*(1+x^2) := by
+  rw [midpointDyadicNumerator]
+  exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hx)
+    (sub_nonneg.mpr h1)) (sub_nonneg.mpr h3)
+
+/-- Scalar telescoping does not require a positive signed test measure. -/
+theorem midpointScalePartition (a b c : ℝ) :
+    (1-a)+(a-b)+(b-c)+c = 1 := by ring
+
+end DASHI.YM.ScalarScoreTime
