@@ -413,3 +413,22 @@ module DenseBank164 where
   ... | zero = carryComplete false bs false eq , refl
   ... | suc n with h
   ...   | ()
+
+
+  -- The existing final root pin is an original constraint, not
+  -- advice. Rejecting false-root alternatives at their first trial
+  -- preserves every complete original owner sequence and its IDs.
+  rootMustTrue : ∀ b → EdgePaid true b → b ≡ true
+  rootMustTrue b h = sym (edgeAgrees true b h)
+
+  rootGuardStep : Bool → Bool → Bool → Bool → Maybe Bool
+  rootGuardStep false final old bit = nothing
+  rootGuardStep true final old bit = step final old bit
+
+  rootGuardPreserves : ∀ b final old bit → EdgePaid true b →
+    rootGuardStep b final old bit ≡ step final old bit
+  rootGuardPreserves b final old bit h rewrite rootMustTrue b h = refl
+
+  falseRootFlag : digit (rootGuardStep false false false false) +
+    triple (digit (rootGuardStep false false true false)) ≡ zero
+  falseRootFlag = refl
