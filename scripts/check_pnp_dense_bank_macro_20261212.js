@@ -1,11 +1,11 @@
 'use strict';
 // Actual §155 global table on the §164 exclusive-owner wire.
-function ownerTrace(R,groups,blocked=()=>false){let events=[],all=(1n<<BigInt(R))-1n,tries=0,valid=0;
+function ownerTrace(R,groups,blocked=()=>false,forward=false){let events=[],all=(1n<<BigInt(R))-1n,tries=0,valid=0;
   function dfs(g,mask){for(let j=0;j<groups[g].length;j++){let b=groups[g][j],last=g===groups.length-1,deny=blocked(g,j),ok=!deny&&!(mask&b)&&(!last||(mask|b)===all),next=mask;
    // Actual speculative T pass retains old bit on a rejecting cell,
    // writes all other individually admitted row effects, then R restores.
    for(let r=0;r<R;r++){let k=1n<<BigInt(r),old=!!(mask&k),bit=!!(b&k),good=!deny&&!(old&&bit)&&(!last||old||bit);if(good){if(last)next&=~k;else if(bit)next|=k}}
-   tries++;events.push({kind:"try",g,j,mask});events.push({kind:"check",g,j,mask:next,old:mask,ok});if(ok){valid++;if(last||dfs(g+1,mask|b))return true}events.push({kind:"restore",g,j,mask});
+   tries++;events.push({kind:"try",g,j,mask});events.push({kind:"check",g,j,mask:next,old:mask,ok});if(ok){valid++;if(last||(!forward||groups.slice(g+1).every((vs,k)=>vs.some((v,j)=>!blocked(g+1+k,j)&&!((mask|b)&v))))&&dfs(g+1,mask|b))return true}events.push({kind:"restore",g,j,mask});
   }return false}
   let found=dfs(0,0n);return {events,found,tries,valid}
  }
