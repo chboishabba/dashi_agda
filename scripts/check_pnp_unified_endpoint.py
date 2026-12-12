@@ -6,8 +6,8 @@ from check_pnp_binary_support_endpoint import direct,identity_isolation
 from check_pnp_constructive_descent import search
 from check_p0_signed_contrast_20261125 import accepts,ContinuationAllowance
 
-def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,screened=True,conditional=True,resume_binary=False):
-    if min(n,cap)<0:raise ValueError('budget/source')
+def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,screened=True,conditional=True,resume_binary=False,owner_budget=0,owner_delayed_root=False):
+    if min(n,cap,owner_budget)<0:raise ValueError('budget/source')
     F=tuple(tuple(c) for c in F)
     if any(not 1<=abs(l)<=n for c in F for l in c):raise ValueError('literal')
     shares=(cap//2,cap//4,cap-cap//2-cap//4) if shares is None else tuple(shares)
@@ -65,10 +65,17 @@ def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,scree
         from check_pnp_conditional_autarky import lift as conditional_lift
         from check_pnp_local_autarky import reopen
         return reopen(F,n,patch,conditional_lift(conditional_patches,x))
+    owner_cap=min(owner_budget,shares[1]-local_cap)
+    if owner_cap:
+        from check_pnp_mixed_source_adapter import owner_original
+        d=reserve('owner-original',owner_cap)
+        q=owner_original(G,n,owner_cap,delayed_root=owner_delayed_root)
+        d.update(status=q['status'],used=q['used'],producer=q.get('producer'),reason=q.get('reason'))
+        if q['status']=='WITNESS':return finish('WITNESS',lift(q['witness']))
     if legacy:
-        d=reserve('normal-quotient-portfolio',shares[1]-local_cap)
+        d=reserve('normal-quotient-portfolio',shares[1]-local_cap-owner_cap)
         from check_p0_correlated_marginal_20261126 import portfolio
-        try:y,done,route=portfolio(n,(),G,shares[1]-local_cap)
+        try:y,done,route=portfolio(n,(),G,shares[1]-local_cap-owner_cap)
         except RecursionError:y,done,route=None,False,'recursion-refusal'
         status='WITNESS' if y is not None else 'EMPTY' if done else 'UNKNOWN'
         d.update(status=status,inner_route=route)
