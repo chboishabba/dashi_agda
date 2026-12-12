@@ -1453,3 +1453,53 @@ module ScopedMatchingBudget where
   floorsSound : ∀ {ms ns} → Floors ms ns → total ms ≤ total ns
   floorsSound emptyFloors = z≤n
   floorsSound (nextFloor h hs) = +-mono-≤ h (floorsSound hs)
+
+
+-- Original live-row cancellation: integer counts, not an F3-only
+-- equality. The source compiler owes the actual shared posting split.
+module LiveRowCancellation where
+  open ScopedMatchingBudget using (cancelPaid)
+
+  commonCancels : ∀ common a b →
+    common + a ≡ 1 → common + b ≡ 1 → a ≡ b
+  commonCancels common a b ha hb =
+    cancelPaid common a b (trans ha (sym hb))
+
+  subsetForcesZero : ∀ common a →
+    common + a ≡ 1 → common ≡ 1 → a ≡ zero
+  subsetForcesZero common a ha hc =
+    commonCancels common a zero ha (trans (+-identityʳ common) hc)
+
+-- Witness-only consumer of a disjoint selected prefix. Prefix identity
+-- is retained elsewhere; a count or complete history observer cannot
+-- identify distinct prefixes by this footprint.
+module PhaseFootprint (Prefix Suffix Row : Set)
+  (paid : Prefix → Row → Bool)
+  (count : Suffix → Row → Nat) where
+
+  demand : Bool → Nat → Set
+  demand false n = n ≡ 1
+  demand true n = n ≡ zero
+
+  Residual : Prefix → Suffix → Set
+  Residual p s = ∀ r → demand (paid p r) (count s r)
+
+  SameFootprint : Prefix → Prefix → Set
+  SameFootprint p q = ∀ r → paid p r ≡ paid q r
+
+  transportSuffix : ∀ p q s → SameFootprint p q →
+    Residual p s → Residual q s
+  transportSuffix p q s h ok r =
+    subst (λ b → demand b (count s r)) (h r) (ok r)
+
+  sameConsumer : ∀ p q s → SameFootprint p q →
+    (Residual p s → Residual q s) × (Residual q s → Residual p s)
+  sameConsumer p q s h =
+    transportSuffix p q s h ,
+    transportSuffix q p s (λ r → sym (h r))
+
+  deadTransport : ∀ p q → SameFootprint p q →
+    (∀ s → Residual p s → ⊥) →
+    ∀ s → Residual q s → ⊥
+  deadTransport p q h dead s ok =
+    dead s (transportSuffix q p s (λ r → sym (h r)) ok)
