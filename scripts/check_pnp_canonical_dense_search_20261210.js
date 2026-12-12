@@ -4,7 +4,7 @@
 const M=require("./check_pnp_fixed_owner_tape_20261210.js"),I=require("./check_pnp_canonical_incidence_tape_20261210.js"),C=require("./check_pnp_canonical_cook_cover_20261210.js"),O=require("./check_pnp_occurrence_output_tape_20261210.js");
 const {ownerTrace}=require('./check_pnp_dense_bank_macro_20261212.js');
 const ck=(b,m)=>{if(!b)throw Error(m)};
-function compile(){
+function compile(rootGuard=false){
  const old=I.compile(),out=O.compile(false),os=new Set(old.states),term=new Set(["DONE","FAULT","EMPTY"]);
  const alts=old.symbols.filter(s=>/^GA[01]+$/.test(s)),extra=["WH","WR","WG","WX","WI","WD","W0","W1","Wq","Wused","WU","WT","Wtarget","Wsep",...alts.flatMap(s=>["wa/"+s,"wd/"+s,"wc/"+s])];
  const symbols=[...new Set([...old.symbols,...out.symbols,...extra])];
@@ -19,21 +19,23 @@ function compile(){
    case "bankAppend":return s==="_"?g("bankReturn/"+a,-1,"B/0/0"):next(1);
    case "bankReturn":return s==="WR"?g("bankScan",1,a):next(-1);
    case "bankEnd":return s==="_"?g("groupHome",-1,"I"):next(1);
-   case "groupHome":return s==="H"?g("groupScan",1):next(-1);
+   case "groupHome":return s==="H"?g(rootGuard?"groupScanRoot":"groupScan",1):next(-1);
+   case "groupScanRoot":return s==="GH"?g("groupTypeRoot",1,"WG"):s==="WH"?bad():next(1);
+   case "groupTypeRoot":return /^GT[2-7]$/.test(s)?g("groupAppend/2",1):bad();
    case "groupScan":return s==="GH"?g("groupType",1,"WG"):s==="WH"?g("appendEnd",1):next(1);
    case "groupType":return /^GT[2-9]$/.test(s)?g("groupAppend/"+Number(s==="GT9"),1):bad();
    case "groupAppend":return s==="_"?g("groupReturn/"+a,-1,"G0"):next(1);
    case "groupReturn":return s==="WG"?g("alt/"+a,1):next(-1);
-   case "alt":return alts.includes(s)?g("altAppend/"+a,1,"wa/"+s):s==="GJ"?g("groupClose",-1):next(1);
+   case "alt":return alts.includes(s)?g("altAppend/"+(a==="2"&&s[2]==="0"?"3":a),1,"wa/"+s):s==="GJ"?g("groupClose",-1):next(1);
    case "groupClose":return s==="WG"?g("groupScan",1,"WX"):next(-1);
    case "altAppend":return s==="_"?g("columnHome/"+a,-1,"A0"):next(1);
    case "columnHome":return s==="H"?g("columnScan/"+a,1):next(-1);
    case "columnScan":return s==="IH"?g("columnBits/"+a,1,"WI"):s==="WH"?bad():next(1);
    case "columnBits":return s==="I0"||s==="I1"?g("dataAppend/"+a+"/"+s[1],1,"W"+s[1]):s==="IE"?g("columnRestore/"+a,-1):next(1);
-   case "dataAppend":{let f=a==="1"?(b==="1"?1:3):(b==="1"?2:7);return s==="_"?g("dataReturn/"+a,-1,"D/"+f+"/0/0"):next(1)}
+   case "dataAppend":{let f=a==="3"?0:a==="1"?(b==="1"?1:3):(b==="1"?2:7);return s==="_"?g("dataReturn/"+a,-1,"D/"+f+"/0/0"):next(1)}
    case "dataReturn":return s==="WI"?g("columnBits/"+a,1):next(-1);
    case "columnRestore":return s==="W0"||s==="W1"?g(q.slice(5),-1,"I"+s[1]):s==="WI"?g("altReturn/"+a,-1,"WD"):next(-1);
-   case "altReturn":return s.startsWith("wa/")?g("alt/"+a,1,"wd/"+s.slice(3)):next(-1);
+   case "altReturn":return s.startsWith("wa/")?g("alt/"+(a==="3"?"2":a),1,"wd/"+s.slice(3)):next(-1);
    case "appendEnd":return s==="_"?g("appendO",1,"E"):next(1);
    case "appendO":return s==="_"?g("restoreSource",-1,"O"):bad();
    case "restoreSource":return s==="H"?g("placeholderScan",1):s==="WX"?g(q.slice(5),-1,"GH"):s==="WD"?g(q.slice(5),-1,"IH"):s.startsWith("wd/")?g(q.slice(5),-1,s.slice(3)):next(-1);
@@ -64,11 +66,11 @@ function compile(){
  }
  const states=["boot"],seen=new Set(states),rules=new Map();
  for(let i=0;i<states.length;i++)for(const s of symbols){let t=delta(states[i],s);ck(symbols.includes(t[1])&&[-1,0,1].includes(t[2]),"rule");rules.set(states[i]+"|"+s,t);if(!term.has(t[0])&&!seen.has(t[0])){seen.add(t[0]);states.push(t[0])}}
- return {states,symbols,rules,entry:"boot"}
+ return {states,symbols,rules,entry:"boot",rootGuard}
 }
-function reference(Q){
+function reference(Q,rootGuard=false){
  let tape=["H",...Array(Q.rows).fill("B/0/0"),"I"],rank=0,ordinal=new Map();
- for(let n of Q.N){tape.push("G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+(last?(b?1:3):(b?2:7))+"/0/0")}}}
+ for(let n of Q.N){tape.push("G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+(rootGuard&&n.id===0&&Q.meta[v].out===0?0:last?(b?1:3):(b?2:7))+"/0/0")}}}
  tape.push("E","O",...Array(Q.p.occ.length).fill("P"),"_");for(let v of Q.occurrenceColumns)tape.push("Q",...Array(ordinal.get(v)).fill("U"),"J");tape.push("Z");return tape
 }
 function run(T,w,cap=100000000,audit=true){
@@ -76,15 +78,15 @@ function run(T,w,cap=100000000,audit=true){
  const auditBoundary=kind=>{const e=trace.events[traceIndex++];ck(e&&e.kind===kind&&h-wireAt===traceOffsets[e.g][e.j],'canonical owner event');let mask=0n;for(let r=0;r<traceRows;r++){let b=tape.get(wireAt+1+r);ck(b==='B/0/0'||b==='B/1/0','canonical clean bank');if(b[2]==='1')mask|=1n<<BigInt(r)}ck(mask===e.mask,'canonical bank state');return e};
  while(!["DONE","FAULT","EMPTY"].includes(q)&&steps<cap){let s=tape.get(h)??"_";if(trace){if(q==="solve/find"&&s==="A0"){auditBoundary("try");tryAt=steps;trialCount++}if(q.startsWith("solve/endAlt/T/")&&s==="A1"){let e=auditBoundary("check"),dt=steps-tryAt;ck((q==="solve/endAlt/T/0")===e.ok&&dt===2*(traceRows+1)*(h-wireAt+1),"canonical trial macro");traceClock+=dt}if(q==="solve/home/R/0"&&rollbackAt<0)rollbackAt=steps;if(q==="solve/endAlt/R/0"&&s==="A1"){auditBoundary("restore");let dt=steps-rollbackAt;ck(dt===2*(traceRows+1)*(h-wireAt+1)-1,"canonical rollback macro");traceClock+=dt;rollbackAt=-1;rollbackCount++}}
  const t=T.rules.get(q+"|"+s);ck(t,"rule");if(t[0]==="FAULT")fault=[q,s,h];if(t[1]==="_")tape.delete(h);else tape.set(h,t[1]);q=t[0];h+=t[2];steps++;high=Math.max(high,h);if(q==="w164/start"&&ingress===null){ingress=steps;if(audit)source=new Map(tape)}
-  if(q==="solve/boot"&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w)),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join());ck([...source].every(([i,s])=>i<h&&tape.get(i)===s)&&[...tape.keys()].filter(i=>i<h).length===source.size,"exact source restoration");pubClock=O.publicationClock({tape:ref,outputAt:ref.indexOf("O")+1});const Q=C.lower(w);traceRows=Q.rows;let groups=Q.N.map(n=>Q.cols.filter((_,v)=>Q.meta[v].node===n.id));trace=ownerTrace(Q.rows,groups);let p=Q.rows+2;for(const g of groups){p++;traceOffsets.push(g.map(()=>{let a=p;p+=Q.rows+1;return a}))}}}
+  if(q==="solve/boot"&&prepared===null){prepared=steps;wireAt=h;if(audit){const ref=reference(C.lower(w),T.rootGuard),actual=Array.from({length:high-h+1},(_,i)=>tape.get(h+i)??"_");ck(ref.join()===actual.join(),"exact dense wire "+w+" actual "+actual.join()+" expected "+ref.join());ck([...source].every(([i,s])=>i<h&&tape.get(i)===s)&&[...tape.keys()].filter(i=>i<h).length===source.size,"exact source restoration");pubClock=O.publicationClock({tape:ref,outputAt:ref.indexOf("O")+1});const Q=C.lower(w);traceRows=Q.rows;let groups=Q.N.map(n=>Q.cols.filter((_,v)=>Q.meta[v].node===n.id));trace=ownerTrace(Q.rows,groups,(g,j)=>!!T.rootGuard&&g===0&&Q.meta.filter(m=>m.node===0)[j].out===0);let p=Q.rows+2;for(const g of groups){p++;traceOffsets.push(g.map(()=>{let a=p;p+=Q.rows+1;return a}))}}}
   if(q==="solve/outStart")publication=steps
  }
  if(trace&&(q==="DONE"||q==="EMPTY")){ck(traceIndex===trace.events.length&&trace.found===(q==="DONE"),"canonical complete owner event trace");let end=q==="DONE"?publication:steps,nav=end-prepared-traceClock;ck(nav>=0&&nav<=8*(high-wireAt+1)*(trialCount+1),"canonical navigation envelope")}
  let out=null;if(q==="DONE"){out="";for(let j=h;tape.has(j);j++){let s=tape.get(j);ck(s==="0"||s==="1","output ABI");out+=s}if(audit){ck(C.originalVerify(C.parse(w),out),"original witness");ck(steps-publication===pubClock,"exact relative publication clock")}}
  return {status:q==="DONE"?"WITNESS":q==="EMPTY"?"EMPTY":q==="FAULT"?(ingress===null?"MALFORMED":"FAULT"):"UNKNOWN",steps,ingress,prepared,wireAt,publication,out,extent:high+2,fault,trialCount,rollbackCount,traceClock}
 }
-function campaign(){
- const T=compile(),o={states:T.states.length,symbols:T.symbols.length,rules:T.rules.size,cases:0,positive:0,empty:0,malformed:0,unknown:0,assignments:0,steps:0,wireSteps:0,acquisition:0,publication:0,caps:0,trialCount:0,rollbackCount:0,traceClock:0,controls:[]};
+function campaign(rootGuard=false){
+ const T=compile(rootGuard),o={states:T.states.length,symbols:T.symbols.length,rules:T.rules.size,cases:0,positive:0,empty:0,malformed:0,unknown:0,assignments:0,steps:0,wireSteps:0,acquisition:0,publication:0,caps:0,trialCount:0,rollbackCount:0,traceClock:0,controls:[]};
  function test(w,cap=true){let Q=C.lower(w),z=run(T,w);if(Q.status==="MALFORMED"){ck(z.status==="MALFORMED","malformed");o.malformed++}else{
   let labels=[...new Set(Q.p.occ)],sat=false;for(let a=0;a<2**labels.length;a++){let x=Q.p.occ.map(l=>String((a>>labels.indexOf(l))&1)).join("");if(C.originalVerify(Q.p,x))sat=true;o.assignments++}
   ck(z.status==="WITNESS"&&sat||z.status==="EMPTY"&&!sat||z.status==="UNKNOWN","whole source "+w+" "+JSON.stringify(z));
