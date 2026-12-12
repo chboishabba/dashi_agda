@@ -1,0 +1,68 @@
+module DASHI.ComputerScience.HyperfabricPrimePrimaryGuardExact where
+
+-- Classical CRT / divisibility, Conway FRACTRAN. JMD Monster-CRT Codec
+-- inspired the representation comparison, not a new group-action theorem.
+-- Reuse the original CoprimeLayer product-divisibility owner. This module
+-- pays the finite denominator conjunction and the fixed-chart no-go.
+-- The concrete C++ prime atlas and residue extraction refinement are separate.
+open import DASHI.Core.Prelude
+open import Data.Nat.DivMod using (_%_)
+open import Data.Nat.Divisibility using (_∣_; divides; m∣n⇒n≡m*quotient)
+open import Data.Nat.Coprimality using (Coprime)
+import DASHI.Arithmetic.CoprimeLayer as CP
+
+guardProduct : List Nat → Nat
+guardProduct [] = suc zero
+guardProduct (p ∷ ps) = p * guardProduct ps
+
+data CoprimeAxes : List Nat → Set where
+  emptyAxes : CoprimeAxes []
+  extendAxes : ∀ {p ps} → Coprime p (guardProduct ps) →
+    CoprimeAxes ps → CoprimeAxes (p ∷ ps)
+
+data LocalGuards (n : Nat) : List Nat → Set where
+  emptyGuards : LocalGuards n []
+  extendGuards : ∀ {p ps} → p ∣ n →
+    LocalGuards n ps → LocalGuards n (p ∷ ps)
+
+localToProduct : ∀ {n ps} → CoprimeAxes ps → LocalGuards n ps →
+  guardProduct ps ∣ n
+localToProduct {n} emptyAxes emptyGuards = divides n (sym (*-identityʳ n))
+localToProduct {n} (extendAxes {p} {ps} c axes) (extendGuards d ds) =
+  CP.coprimeProductDivides p (guardProduct ps) n c d (localToProduct axes ds)
+
+factorLeft : ∀ {p q n} → p * q ∣ n → p ∣ n
+factorLeft {p} {q} d = divides (q * _∣_.quotient d)
+  (trans (m∣n⇒n≡m*quotient d)
+    (trans (*-assoc p q (_∣_.quotient d))
+      (*-comm p (q * _∣_.quotient d))))
+
+factorRight : ∀ {p q n} → p * q ∣ n → q ∣ n
+factorRight {p} {q} d = factorLeft {q} {p}
+  (subst (λ x → x ∣ _) (*-comm p q) d)
+
+productToLocal : ∀ {n ps} → guardProduct ps ∣ n → LocalGuards n ps
+productToLocal {ps = []} d = emptyGuards
+productToLocal {ps = p ∷ ps} d = extendGuards
+  (factorLeft {p} {guardProduct ps} d)
+  (productToLocal {ps = ps} (factorRight {p} {guardProduct ps} d))
+
+-- Literal fractions 3/10, 2/3. Denominator LCM is 30.
+-- Two actual canonical states at control prime 2, with data prime 5:
+-- 2*5 and 2*5^3. Both enable the first fraction. Their next states
+-- are 3 and 75. The fixed guard chart is not a step congruence.
+sameFixedGuard : 10 % 30 ≡ 250 % 30
+sameFixedGuard = refl
+
+differentNextGuard : 3 % 30 ≡ 75 % 30 → ⊥
+differentNextGuard ()
+
+-- Lift only the consumed primary factor: if N = q*(r + m*k),
+-- the local quotient is congruent to r modulo m. This identity
+-- isolates the multiplication/distribution part of the precision law;
+-- it is not a full modular inverse or native step proof.
+liftedQuotientExpansion : ∀ q m r k →
+  q * r + (q * m) * k ≡ q * (r + m * k)
+liftedQuotientExpansion q m r k =
+  trans (cong (q * r +_) (*-assoc q m k))
+    (sym (*-distribˡ-+ q r (m * k)))
