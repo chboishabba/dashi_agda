@@ -41,6 +41,20 @@ def main():
     assert read(2, released, 4) == 2 != read(0, on, 4)
     assert read(0, released, 1) == read(0, on, 1)
     assert read(1, released, 1) != read(1, on, 1)
+    # Mirror the existing finite Branch.marginalDecision and
+    # Regulation.regulatedDecision tables; not an appraisal oracle.
+    decisions = {"directRoute": True, "exploratoryRoute": True,
+                 "duplicateBlockedRoute": False, "attractiveDeadEnd": False}
+    histories = ("noDeformation", "branchHoarding", "prematureClosure")
+    regulated = 0
+    for gates, c, history, branch in product(product((False, True), repeat=9), CELLS, histories, decisions):
+        next_gates = edit(gates, c, decisions[branch])
+        assert next_gates[c] == decisions[branch]
+        assert all(next_gates[k] == gates[k] for k in CELLS if k != c)
+        regulated += 1
+    assert edit((False,) * 9, 1, decisions["exploratoryRoute"])[1]
+    assert not edit(on, 1, decisions["attractiveDeadEnd"])[1]
+    print(f"{regulated} governed finite branch updates; two-sided controls PASS")
     print(f'{len(signatures)} distinct future signatures; {edits} reversible edits; {frames} off-target frame checks; zero-weight control PASS')
 
 if __name__ == '__main__':
