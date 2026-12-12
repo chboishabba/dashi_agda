@@ -17,17 +17,25 @@ function campaign(K,A){
  const literal=(s)=>s.reduce((a,w,i)=>a*BigInt(P15[i])**K.value(w),1n);
  // The original micro scanner establishes every observed ordinal. A repeated
  // selected ordinal is merely a proposal. §85 certifies all earlier guards.
- function observe(P,s,T,B){
-  let clock=0n,seen=new Map(),word=[],trace=[],halt=false,cycles=0,skipped=0n,checks=0;
+ function observe(P,s,T,B,policy="eager"){
+  let clock=0n,seen=new Map(),word=[],trace=[],halt=false,cycles=0,skipped=0n,checks=0,proposals=0;
   while(T===null||clock<T){
    const z=K.micro(P,s,B);B.pay("candidate");
    if(!z.state){halt=true;break}
    if(seen.has(z.rule)){
-    const w=word.slice(seen.get(z.rule));B.pay("candidateWord",1+w.length);
+    const prior=seen.get(z.rule),w=word.slice(prior.last);B.pay("candidateWord",1+w.length);
+    if(policy!=="eager"&&(!prior.word||!eq(prior.word,w))){
+     // Require two matching observed recurrence words before acquiring the
+     // costly exact envelope. This is a scheduling preference, not admission.
+     B.pay("patternCompare",1+w.length+(prior.word?.length??0));
+     seen.set(z.rule,{last:word.length,word:w});
+     word.push(z.rule);B.pay("segment",1);trace.push({start:s,end:z.state,path:[z.rule],repeats:1n});s=z.state;clock++;continue;
+    }
+    proposals++;
     const E=A.envelope(P,s,w,B);
     let n=T===null?E.count:(T-clock)/BigInt(w.length);
     if(T!==null&&E.count!==null)n=min(n,E.count);
-    if(n===null){let v=A.verifyCycle(P,s,w,null,B);ck(v.ok);checks+=v.checks;return {clock,state:s,trace,halt:false,infinite:true,cycles,skipped,checks}}
+    if(n===null){let v=A.verifyCycle(P,s,w,null,B);ck(v.ok);checks+=v.checks;return {clock,state:s,trace,halt:false,infinite:true,cycles,skipped,checks,proposals}}
     if(n>0n&&n*BigInt(w.length)>1n){
      let v=A.verifyCycle(P,s,w,n,B);ck(v.ok);checks+=v.checks;
      const end=A.end(P,s,E,n,B),span=n*BigInt(w.length);
@@ -37,10 +45,10 @@ function campaign(K,A){
     // Bound the next discovery window; no assertion that all programs cycle.
     seen.clear();word=[];
    }
-   seen.set(z.rule,word.length);word.push(z.rule);
+   seen.set(z.rule,{last:word.length,word:null});word.push(z.rule);
    B.pay("segment",1);trace.push({start:s,end:z.state,path:[z.rule],repeats:1n});s=z.state;clock++;
   }
-  return {clock,state:s,trace,halt,infinite:false,cycles,skipped,checks};
+  return {clock,state:s,trace,halt,infinite:false,cycles,skipped,checks,proposals};
  }
  const G=[[17,91],[78,85],[19,51],[23,38],[29,33],[77,29],[95,23],[77,19],[1,17],[11,13],[13,11],[15,14],[15,2],[55,1]];
  const F=make(G),B=new K.Meter(200000000),r=observe(F,seed(2n),20000n,B);
@@ -55,6 +63,17 @@ function campaign(K,A){
   ck(eq(seg.end,s));
  }
  ck(t===20000&&eq(s,r.state)&&eq(emit,[[19,2],[69,3],[280,5],[707,7],[2363,11],[3876,13],[8068,17],[11319,19],[19201,23]]));
+ const filteredB=new K.Meter(200000000),filtered=observe(F,seed(2n),20000n,filteredB,"confirmed");
+ let fs=seed(2n),ft=0,fx=2n;
+ for(const seg of filtered.trace){
+  ck(eq(seg.start,fs));
+  for(let n=0n;n<seg.repeats;n++)for(const i of seg.path){
+   const j=G.findIndex(([a,b])=>fx%BigInt(b)===0n);ck(i===j,"filtered literal ordinal");
+   fx=fx/BigInt(G[j][1])*BigInt(G[j][0]);const e=K.micro(F,fs,new K.Meter(100000));ck(e.rule===j&&literal(e.state)===fx);fs=e.state;ft++;
+  }
+  ck(eq(seg.end,fs));
+ }
+ ck(ft===20000&&eq(fs,r.state)&&eq(filtered.state,r.state));
  // FRACDASH gold R3: 23 negative,17 zero,19 positive. No extrapolation
  // to R4, which explicitly uses 37 (outside SSP15) in that old realization.
  const Q=make([[17,23],[19,17]]),tag=observe(Q,seed(23n),null,new K.Meter(100000));
@@ -72,16 +91,14 @@ function campaign(K,A){
   const E=A.envelope(C,seg.start,seg.path,m),mid=seg.repeats/2n;
   const a=A.at(C,seg.start,seg.path,E,mid,0,m);
   ck(K.value(a[0])===n-1n-mid);
-  big.push({bits,clock:z.clock.toString(),segments:z.trace.length,checks:z.checks,work:m.work});
+  big.push({powerOfThree:bits,clock:z.clock.toString(),segments:z.trace.length,checks:z.checks,work:m.work});
  }
  // Existing §85 earlier-conjunction control: never trust a stale blocker.
- const R=make([[11,30],[7,5],[10,7]]),y=seed(5n),m=new K.Meter(100000);
- // This table is intentionally not used: its 10/7 rule has a different
- // source word than the canonical control. Use the original control below.
+ const m=new K.Meter(100000);
  const C={rules:[{den:[0,1,2],num:[4]},{den:[2],num:[0,3]},{den:[3],num:[1,2]}]};
  const u=Array.from({length:15},()=>[]);u[2]=[1];
  const E=A.envelope(C,u,[1,2],m);ck(E.count===1n&&A.verifyCycle(C,u,[1,2],1n,m).ok&&!A.verifyCycle(C,u,[1,2],2n,m).ok);
- return {status:"PASS",primegame:{points,emissions:emit,segments:r.trace.length,cycles:r.cycles,skipped:r.skipped.toString(),checks:r.checks,discoveryWork:B.work,literalWork:literalB.work,parts:B.parts},signedR3:"23 -> 17 -> 19",outsideRefused:outside,big};
+ return {status:"PASS",primegame:{points,emissions:emit,segments:r.trace.length,cycles:r.cycles,skipped:r.skipped.toString(),checks:r.checks,proposals:r.proposals,discoveryWork:B.work,literalWork:literalB.work,parts:B.parts,confirmed:{points:ft,segments:filtered.trace.length,cycles:filtered.cycles,skipped:filtered.skipped.toString(),checks:filtered.checks,proposals:filtered.proposals,work:filteredB.work,parts:filteredB.parts}},signedR3:"23 -> 17 -> 19",outsideRefused:outside,big};
 }
 module.exports=campaign;
 if(require.main===module){
