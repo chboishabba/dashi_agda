@@ -45,4 +45,16 @@ function denseBankAudit(M){
  return {stats,examples}
 }
 if(require.main===module)console.log(JSON.stringify(denseBankAudit(require('./check_pnp_fixed_owner_tape_20261210.js')),null,2));
-module.exports={denseBankAudit,ownerTrace};
+function rootGuardCampaign(D,C){
+ const ck=(x,m)=>{if(!x)throw Error(m)},old=D.compile(false),guard=D.compile(true),results=[];
+ for(let n=1;n<=10;n++){
+  let F=[2,n-1];for(let i=n-2;i>=0;i--)F=[6,[2,i],F];const w=C.encode(F),Q=C.lower(w),groups=Q.N.map(o=>Q.cols.filter((_,v)=>Q.meta[v].node===o.id)),root=Q.meta.filter(m=>m.node===0);
+  let a=ownerTrace(Q.rows,groups),b=ownerTrace(Q.rows,groups,(g,j)=>g===0&&root[j].out===0),af=a.events.filter(e=>e.kind==="try"&&e.g===groups.length-1).length,bf=b.events.filter(e=>e.kind==="try"&&e.g===groups.length-1).length;
+  ck(a.found&&b.found&&af===2**n&&bf===1&&b.tries===8*n-3&&2*w.length===3*n*n+15*n-6,"conjunction trace");
+  let row={n,bits:w.length,oldTrials:a.tries,newTrials:b.tries,oldFinal:af,newFinal:bf};
+  if(n<=4){let x=D.run(old,w,1e8),y=D.run(guard,w,1e8);ck(x.status==="WITNESS"&&y.status==="WITNESS"&&x.out==="1".repeat(n)&&x.out===y.out&&x.trialCount===a.tries&&y.trialCount===b.tries,"literal conjunction");row.oldSteps=x.steps;row.newSteps=y.steps;}
+  results.push(row)
+ }
+ return results
+}
+module.exports={denseBankAudit,ownerTrace,rootGuardCampaign};
