@@ -571,3 +571,36 @@ theorem neutralPairedMovingMark (a b c d qa qb qc qd ea eb ec ed R : ℝ) :
       (ea*b+a*eb-R*(ec*d+c*ed)) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG72: the Gaussian radial moment insertion cancels the leading
+amplitude and multiplies the degree 2k contribution by -k.
+The moment recurrence and compact integration are in the analytical owner. -/
+theorem componentGaussianInsertion (d k m next : ℝ)
+    (h : next = (d/2+k)*m) :
+    (d/2)*m-next = -k*m := by rw [h]; ring
+
+/-- The weighted component derivative partitions the score into the
+classical part and its signed remainder; the common center disappears. -/
+theorem componentCenteredScore (a b r s mu : ℝ)
+    (h : a = mu*b) :
+    a*r+b*s-mu*b*r = b*s := by rw [h]; ring
+
+/-- TG72 paired mark product: the common explicit scale cancels, but
+both geometry-dependent mark offsets survive. -/
+theorem componentMovingMark (u v q r e f : ℝ) :
+    (u-q+e)*v+u*(v-r+f)-2*u*v =
+      -(q*v+u*r)+(e*v+u*f) := by ring
+
+/-- Rough budget absorption at order two, after the analytic log estimate. -/
+theorem componentRoughScoreAbsorption (b l x : ℝ)
+    (hb : 0 < b) (hl : b ≤ l) (hx : 0 ≤ x) :
+    b^2*x ≤ l^2*x := by
+  have hl0 : 0 ≤ l := le_trans (le_of_lt hb) hl
+  have hsq : b^2 ≤ l^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hl) (add_nonneg hl0 (le_of_lt hb))]
+  exact mul_le_mul_of_nonneg_right hsq hx
+
+end DASHI.YM.ScalarScoreTime

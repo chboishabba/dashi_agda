@@ -2400,5 +2400,15 @@
     "validation": "3675 local controls; Lean scalar source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCompleteComponentNeutralScoreTG72": {
+    "entryHead": "477f2046af2c21393d0fe9ad7be7d0d8e1e95e65",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg72--complete-p98-component-score-and-marked-tangent-cancellation",
+    "derived": "Complete weighted singleton/root-star coupling score and marked tangent entropy cancellation; regular beta^-2 and global original distinct-factor moment envelopes CS1–4.",
+    "remaining": "Actual signed collective normalized neutral response relative to D on the physical clock; L5 open.",
+    "validation": "1188 local checks; SVG rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
