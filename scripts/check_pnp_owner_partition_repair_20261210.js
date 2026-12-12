@@ -82,15 +82,26 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function makeDual(sup,R,V,pay,options,weighted){
- const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0};
+ const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0};
  const spend=(n=1)=>{pay(n);stats.dualWork+=n};
- if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true};
- const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true};coords.push(a.map((r,i)=>r-i*k))}
+ if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{}};
+ const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{}};coords.push(a.map((r,i)=>r-i*k))}
  stats.dualAdmitted=true;
  function allows(chosen,part=[]){
-  for(const c of scopes){let used=0;spend();for(let i=c.start;i<chosen.length;i++){spend();stats.dualReads++;used+=c.slack.get(chosen[i])??0}
-   for(const v of part){spend();stats.dualReads++;used+=c.slack.get(v)??0}if(used>c.gap){stats.dualPrunes++;return false}}
+  for(const c of scopes){let used=0;spend();if(options.audit){let check=0;for(let i=c.start;i<chosen.length;i++){spend();check+=c.slack.get(chosen[i])??0}if(c.gap-check!==c.left)throw Error("slack ledger rollback")}
+   for(const v of part){spend();stats.dualReads++;used+=c.slack.get(v)??0}if(used>c.left){stats.dualPrunes++;return false}}
   return true;
+ }
+ function apply(v){for(const c of scopes){spend();c.left-=c.slack.get(v)??0;stats.dualUpdates++}}
+ function undo(v){for(const c of scopes){spend();c.left+=c.slack.get(v)??0;stats.dualUpdates++}}
+ function floor(active,live,deg){
+  for(const c of scopes){let bounds=[0,0,0];spend();
+   for(const [r,vs] of c.rows){spend();if(!live[r])continue;let n=0,m=Infinity;
+    for(const v of vs){spend();if(active[v]){n++;m=Math.min(m,c.slack.get(v))}}
+    if(n===deg[r]&&n>0)bounds[Math.floor(r/k)]+=m;
+   }
+   if(Math.max(...bounds)>c.left){stats.dualFloorPrunes++;return false}
+  }return true
  }
  function hall(k,T,p,q){
   const adj=Array.from({length:k},()=>[]);spend(k);
@@ -102,8 +113,8 @@ function makeDual(sup,R,V,pay,options,weighted){
    while(end>=0){spend();let a=prev.get(end),old=ml[a];mr[end]=a;ml[a]=end;end=old}
   }return false
  }
- function inspect(active,live,chosen,remain,nodes){
-  if(!allows(chosen))return {dead:true};
+ function inspect(active,live,chosen,remain,nodes,deg){
+  if(!allows(chosen)||options.floor&&!floor(active,live,deg))return {dead:true};
   if(remain>options.maxRows||remain<3||nodes%options.period!==1%options.period)return null;
   const maps=Array.from({length:3},()=>new Map());spend(R);
   for(let r=0;r<R;r++)if(live[r]){const p=Math.floor(r/k);maps[p].set(r%k,maps[p].size)}
@@ -124,12 +135,12 @@ function makeDual(sup,R,V,pay,options,weighted){
     let gap=target-z.value,slack=new Map();for(const [j,s] of z.slack){spend();if(s>0)slack.set(ids[j],s)}
     // Nonzero residual slack budgets retained even if not tight, with
     // a small explicit cap; dropping a valid certificate is safe.
-    if(options.retain&&slack.size&&scopes.length<options.retain){scopes.push({start:chosen.length,gap,slack});stats.dualRetained++}
+    if(options.retain&&slack.size&&scopes.length<options.retain){let rows=new Map();if(options.floor)for(const v of slack.keys())for(const r of sup[v]){spend();if(!rows.has(r))rows.set(r,[]);rows.get(r).push(v)}scopes.push({start:chosen.length,gap,left:gap,slack,rows});stats.dualRetained++}
     w=w.map((x,i)=>{spend();return x+z.counts[i]-1})
    }
   }return null
  }
- return {scopes,stats,inspect,allows}
+ return {scopes,stats,inspect,allows,apply,undo}
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null){
  let dual=null;
@@ -188,7 +199,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
     for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"audit eligibility")}
    }
    if(!remain){if(dual&&!dual.allows(chosen))throw Error('valid cover exceeds verified budget');return null}
-   if(dual){const z=dual.inspect(active,live,chosen,remain,nodes);if(z?.dead)return fail();if(z?.suffix){chosen.push(...z.suffix);return null}}
+   if(dual){const z=dual.inspect(active,live,chosen,remain,nodes,deg);if(z?.dead)return fail();if(z?.suffix){chosen.push(...z.suffix);return null}}
    if(mode===3&&chosen.length){for(const c of byVar[chosen.at(-1)]){pay(W);if((c&selected)===c){hits++;return c}}}
    if(mode===1){pay(W);if(memo.has(covered)){hits++;return 0n}}
    let r=-1,d=Infinity;
@@ -248,7 +259,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
        active[u]=0;removed.push(u);
        for(const k of sup[u]){pay();deg[k]--;if(live[k]&&deg[k]<=1){pay();dirty.push(k)}else if(mode>=8&&live[k]&&deg[k]===2){if(mode===8)installEdge(k);else{pay();signedDirty.push(k)}}}
       }}
-      chosen.push(v);added++;return true
+      chosen.push(v);if(dual)dual.apply(v);added++;return true
      }
      for(const v of part){if(!select(v)){conflict=true;break}}
      // A newly zero/one row is queued at the actual decrement. No
@@ -265,7 +276,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
       else ck([...live].some((b,j)=>b&&deg[j]===0),"batch failure zero row");
      }
      if(!conflict&&visit()===null)return null;
-     while(added--)chosen.pop();if(mode>=8)undoEdges(mark);
+     while(added--){const v=chosen.pop();if(dual)dual.undo(v)}if(mode>=8)undoEdges(mark);
      for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
      for(const j of paid){pay();live[j]=1;remain++}
      if(audit){checkBatch();ck(before.remain===remain&&before.chosen.join()===chosen.join()&&before.live.join()===live.join()&&before.active.join()===active.join()&&before.deg.join()===deg.join(),"exact transaction rollback");pay(R*2+V+chosen.length)}
