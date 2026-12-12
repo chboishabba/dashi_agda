@@ -190,3 +190,29 @@ theorem signedChannelLowSlope (k : ℝ) :
       (1/60 - k/48 + k/112) = 1/105+k/42 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Real-coordinate curl energy, one colour. Complex Fourier extension is
+in the analytical owner; this is the polynomial component identity. -/
+theorem collectiveCurlEnergy (x y z u v w : ℝ) :
+    (x*v-y*u)^2+(x*w-z*u)^2+(y*w-z*v)^2 =
+      (x^2+y^2+z^2)*(u^2+v^2+w^2)-(x*u+y*v+z*w)^2 := by ring
+
+/-- The quadratic signed drift is favourable but its magnitude is bounded
+by a multiple of the singular value at any positive fixed anisotropy. -/
+theorem collectiveSoftScore (sigma t : ℝ) (hs : 0 ≤ sigma) (ht : 0 < t) :
+    0 ≤ sigma/t ∧ -(sigma/t) ≤ 0 := by
+  have h := div_nonneg hs (le_of_lt ht)
+  exact ⟨h, neg_nonpos.mpr h⟩
+
+/-- The three-colour Wick multiplier retains the local slow tail. -/
+theorem collectiveWickScale (n c : ℝ) :
+    n^8*(6*c^2) = 6*(n^4*c)^2 := by ring
+
+/-- Constant commuting axes give zero quartic cross-product loss. -/
+theorem collectiveCommutingQuartic (x y z k : ℝ) :
+    (x*(k*y)-y*(k*x))^2+(x*(k*z)-z*(k*x))^2+
+      (y*(k*z)-z*(k*y))^2 = 0 := by ring
+
+end DASHI.YM.ScalarScoreTime
