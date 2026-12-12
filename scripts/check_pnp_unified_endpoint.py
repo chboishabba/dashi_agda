@@ -6,20 +6,23 @@ from check_pnp_binary_support_endpoint import direct,identity_isolation
 from check_pnp_constructive_descent import search
 from check_p0_signed_contrast_20261125 import accepts,ContinuationAllowance
 
-def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,screened=True,conditional=True):
+def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,screened=True,conditional=True,resume_binary=False):
     if min(n,cap)<0:raise ValueError('budget/source')
     F=tuple(tuple(c) for c in F)
     if any(not 1<=abs(l)<=n for c in F for l in c):raise ValueError('literal')
     shares=(cap//2,cap//4,cap-cap//2-cap//4) if shares is None else tuple(shares)
     if len(shares)!=3 or min(shares)<0 or sum(shares)>cap:raise ValueError('shares')
-    receipts=[];remaining=cap
+    receipts=[];remaining=cap;original_F=F;original_n=n;prefix=()
     def reserve(name,k):
         nonlocal remaining
         assert 0<=k<=remaining
         remaining-=k
         d=dict(route=name,allocated=k);receipts.append(d);return d
     def finish(status,x):
-        if status=='WITNESS':assert len(x)==n and all(v in (0,1) for v in x) and accepts(F,x)
+        if status=='WITNESS':
+            assert len(x)==n and all(v in (0,1) for v in x) and accepts(F,x)
+            x=prefix+tuple(x)
+            assert len(x)==original_n and accepts(original_F,x)
         else:assert x is None
         assert sum(r['allocated'] for r in receipts)+remaining==cap
         return status,x,dict(total=cap,left=remaining,attempts=receipts)
@@ -27,6 +30,20 @@ def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,scree
     status,x,rec=direct(F,n,ledger,**(direct_options or {}))
     d.update(status=status,actual_reserved=ledger.total-ledger.left,queries=rec,baseline_cells=ledger.baseline_cells,boundary_attempts=ledger.boundary_attempts)
     if status!='UNKNOWN':return finish(status,x)
+    if resume_binary:
+        # Every recorded choice of direct preserves original existence;
+        # UNKNOWN denotes only a missing next choice, not invalid history.
+        chosen=tuple(r['chosen'] for r in rec if r['chosen'] is not None)
+        assert all(r['i']==i and r['chosen']==b for i,(r,b) in enumerate(zip(rec,chosen)))
+        if chosen:
+            k=len(chosen);bill=1+n+sum(1+len(c) for c in F)
+            if ledger.reserve('binary_prefix_handoff',bill):
+                prefix=chosen
+                F=tuple(tuple((abs(l)-k)*(1 if l>0 else -1) for l in c if abs(l)>k)
+                        for c in F if not any(abs(l)<=k and prefix[abs(l)-1]==int(l>0) for l in c))
+                n-=k
+                d.update(prefix=prefix,residual_n=n,handoff=bill,actual_reserved=ledger.total-ledger.left)
+            else:d.update(handoff_refused=True)
     G=F;patch={};conditional_patches=[];local_cap=shares[1]//4 if local else 0
     if local_cap:
         from check_pnp_local_autarky import descend
