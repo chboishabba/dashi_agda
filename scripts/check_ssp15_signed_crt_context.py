@@ -47,9 +47,17 @@ def key(e,u,p,k,h):
     return ('live',e,u%p**(k-max(0,e-h)))
 
 
+def advance_key(a,p,k,h,d,multiplier):
+    assert h>0 and abs(d)<=1 and multiplier%p
+    if a[0]!='live':
+        return a
+    _,e,u=a
+    return key(e+d,u*multiplier,p,k,h-1)
+
+
 def main():
     rng=Random(369)
-    local_checks=updates=quotient_states=classes=0
+    local_checks=updates=quotient_states=classes=transitions=0
     for _ in range(512):
         v=[rng.randrange(-12,13) for _ in P]
         delta=[rng.randrange(-4,5) for _ in P]
@@ -74,6 +82,12 @@ def main():
                 assert forward.setdefault(a,b)==b
                 assert reverse.setdefault(b,a)==a
                 quotient_states+=1
+                if h:
+                    for d,m in product((-1,0,1),range(1,p**k)):
+                        if m%p:
+                            assert advance_key(a,p,k,h,d,m)==key(e+d,u*m,p,k,h-1)
+                            transitions+=1
+            assert len(forward)==1+(2*h+1)*(p**k-p**(k-1))+p**(k-1)
             classes+=len(forward)
     # Canonical virtual 53 is an additive presentation, not the prime product.
     v=[0]*15;v[P.index(59)]=1;v[P.index(7)]=-1
@@ -88,7 +102,7 @@ def main():
     for i,(p,k) in enumerate(zip(P,K)):
         e,u=local(v,i);q=p**k;phi=q-q//p
         assert e==v[i] and u==prod(pow(r,v[j]%phi,q) for j,r in enumerate(P) if j!=i)%q
-    print(f'local={local_checks} updates={updates} quotient_states={quotient_states} classes={classes} huge_lanes=15')
+    print(f'local={local_checks} updates={updates} quotient_states={quotient_states} classes={classes} transitions={transitions} huge_lanes=15')
 
 if __name__=='__main__':
     main()
