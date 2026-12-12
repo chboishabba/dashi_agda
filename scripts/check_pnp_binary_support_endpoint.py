@@ -82,7 +82,13 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
                 receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes,polarity=polarity))
                 return 'EMPTY',None,receipts
             L,U,mlo,mhi=pos;d=safe_direction(pos)
-            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,normalized_hat=None if d is None else ((1 if d==0 else -1)*polarity['ratio'][0],polarity['ratio'][1]) if polarity is not None and polarity['status']=='PRODUCTIVE' and polarity['bit']==d else (1 if d==0 else -1,mhi),contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes))
+            hat=None
+            if d is not None:
+                sign=1 if d==0 else -1
+                if polarity is not None and polarity['status']=='PRODUCTIVE' and polarity['bit']==d:
+                    p,q=polarity['ratio'];hat=(sign*p,q)
+                else:hat=(sign,mhi)
+            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,normalized_hat=hat,contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes,polarity=polarity))
             if d is None:return 'UNKNOWN',None,receipts
             zero_possible=zero
         else:
