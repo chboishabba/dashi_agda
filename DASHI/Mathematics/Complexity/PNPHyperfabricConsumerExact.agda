@@ -1503,3 +1503,57 @@ module PhaseFootprint (Prefix Suffix Row : Set)
     ∀ s → Residual q s → ⊥
   deadTransport p q h dead s ok =
     dead s (transportSuffix q p s (λ r → sym (h r)) ok)
+
+
+-- Partial-footprint retirement: a column blocked in every exhaustive
+-- phase is false throughout the current source scope. The caller owes
+-- phase exhaustiveness and actual original-row blocking.
+module CommonPhaseRetirement (Witness Phase Column : Set)
+  (phaseOf : Witness → Phase)
+  (selected : Witness → Column → Set)
+  (blocked : Phase → Column → Set)
+  (sound : ∀ w c → blocked (phaseOf w) c → selected w c → ⊥) where
+
+  retire : ∀ c → (∀ p → blocked p c) → ∀ w → selected w c → ⊥
+  retire c h w = sound w c (h (phaseOf w))
+
+-- A common row is paid exactly once by its owner. The other original
+-- payments must vanish. Replacing the common row by its private
+-- selector is exact provided the lifted phase pays that row once and
+-- all other retained ports contribute zero.
+module CommonRowSelector where
+
+  otherZero : ∀ n → suc n ≡ suc zero → n ≡ zero
+  otherZero n h = cong ScopedMatchingBudget.predLocal h
+
+  restore : ∀ n → n ≡ zero → suc n ≡ suc zero
+  restore n h = cong suc h
+
+  commonRowExact : ∀ n → (suc n ≡ suc zero → n ≡ zero) ×
+    (n ≡ zero → suc n ≡ suc zero)
+  commonRowExact n = otherZero n , restore n
+
+-- Factorized continuation: original port assignment and independent
+-- local sections, not a Cartesian enumeration of their histories.
+module IndependentPortProduct (Factor : Set)
+  (Local : Factor → Set)
+  (Accept : (f : Factor) → Local f → Set) where
+
+  Section : Set
+  Section = ∀ f → Σ (Local f) (Accept f)
+
+  reopen : (choose : (f : Factor) → Local f) →
+    (∀ f → Accept f (choose f)) → Section
+  reopen choose ok f = choose f , ok f
+
+  project : Section → (f : Factor) → Local f
+  project section f = proj₁ (section f)
+
+  projectReopen : ∀ choose ok f →
+    project (reopen choose ok) f ≡ choose f
+  projectReopen choose ok f = refl
+
+  emptyFactor : (f : Factor) →
+    (∀ x → Accept f x → ⊥) → Section → ⊥
+  emptyFactor f empty section =
+    empty (proj₁ (section f)) (proj₂ (section f))
