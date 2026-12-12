@@ -413,3 +413,11 @@ theorem jointElectricMomentCoefficient (b : ℝ) (hb : 0 < b) :
   exact div_le_div_of_nonneg_right (by norm_num) (le_of_lt hh)
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+theorem reciprocalTangentNumerator (x u : ℝ) :
+    (x+1)^2-(x+u)*(x+1)+(u-1)*(x+u)=(u-1)^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
