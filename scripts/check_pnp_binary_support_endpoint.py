@@ -20,6 +20,10 @@ def child_bounds(lo,hi,parent_lower=0,parent_upper=None):
     return L,U,mlo,mhi
 
 
+def rational_receipt(xs):
+    return tuple((Q(x).numerator,Q(x).denominator) for x in xs)
+
+
 def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False,cellwise=True):
     """Return (WITNESS/EMPTY/UNKNOWN, original bits or None, receipts).
     All prefixes are original unit clauses. One observer query per bit,
@@ -56,10 +60,10 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
                 lo,hi,_,splits=refine([root],-Q(1),split_budget,exact_probe_budget=exact_probe_budget,ledger=ledger,cell_options=opt,stop_when=enough,binary_axis=cellwise)
                 zero,pos=read(lo,hi)
             if pos is None:
-                receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=tuple(lo),contrast_hi=tuple(hi),axes=axes))
+                receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes))
                 return 'EMPTY',None,receipts
             L,U,mlo,mhi=pos;d=safe_direction(pos)
-            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,contrast_lo=tuple(lo),contrast_hi=tuple(hi),axes=axes))
+            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,normalized_hat=None if d is None else (1 if d==0 else -1,mhi),contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes))
             if d is None:return 'UNKNOWN',None,receipts
             zero_possible=zero
         else:
