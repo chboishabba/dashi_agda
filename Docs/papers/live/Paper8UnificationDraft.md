@@ -12,6 +12,14 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+
+### Source-specific finite recurrent attachment — 13 December 2026
+
+The original Leech-LILA (Anatolii Kornienko) R4 architectural fixture gives a bounded example of consumer-dependent completeness, not a trained-model result. Its four original load values t=0,1,2,3 and original selected transition give a retained expert mask M, initially 15. The source relative logits are b_e+t a_e [e in M], with a=(0,4,9,11), b=(8,3,-11,-16), and M' removes the two selected experts; inactive histories are unchanged. At each selected port the sign is +1 when its history is retained or t>0, and zero otherwise. Only expert 1 produces a nonzero canonical unit response; mixture weights come from the source relative logits. Exact rational exponential bounds fix the integer response buckets. The reachable masks are 15,12,3,8,0, with 20 closed transitions and strict minimum selected/cutoff margin 1. All ten state pairs are immediately distinguishable by (ordered ids, signs, bucket). The bucket-only all-future equivalence instead has three classes {15},{3},{12,8,0}. Thus five states are necessary/sufficient for the richer observer, but not for every observer. This is a concrete use of contextual completeness, not a universal neural compression theorem. The independent audit evaluates the source formula, not an actual fitted PyTorch checkpoint or GPU run.
+
+The primitive pointed ternary-to-cyclotomic chart uses (zeta^2,0,zeta), while the cyclic character chart uses (zeta^2,1,zeta); retain the distinct neutral meanings. The odd and even pieces transport by conjugation and trace; these identities do not assert a ring isomorphism or full learned GELU equivalence. Packed selected F/T operator programs and the existing stable future quotient/interval machinery are source-written donors; actual fitted path-valued acquisition, source revision/embedding provenance, future-compatible residuals, economical native execution and matched quality remain open. The historical R4 delta fingerprint must not be bypassed. Directly trained ternary operators are a distinct empirical programme, not required to reproduce every intermediate float. See [the implementation roadmap](https://github.com/chboishabba/LeechTransformer/blob/c00d19f251ebaad5852fe77d6c4c6858fc57ad44/docs/X369_TERNARY_SOURCE_ATTACHMENT_P0_20261213.md) and [formal roadmap](https://github.com/chboishabba/dashi_agda/blob/ad163a959d19d991490af068d2e2d14ce0c781ca/Docs/roadmaps/X369FullHyperformalConsumerWeld20261128.md). No fresh kernel, native, CI or physical claim.
+
+
 ### Portfolio pass 60 — 13 December 2026
 
 Actual fine ramified L≅(Z/3)^4 fibre transform has explicit inverse with representative phase covariance, normalized Parseval and four radix-three layers per 81-point fibre. Known-coordinate partial transform only; no physical quotient or full native Fourier completion.
