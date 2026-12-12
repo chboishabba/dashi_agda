@@ -8,7 +8,7 @@ function compile(rootGuard=false,forward=false,reverse=false,prefix=false,lazy=f
  ck((!forward&&!reverse||rootGuard)&&!(forward&&reverse),'guarded policy');ck(!prefix||reverse,'prefix policy');ck(!unate||priority&&lazy,'unate scheduling');ck((!lazy&&!priority)||prefix,'prefix scheduling');
  const old=I.compile(),out=O.compile(false),os=new Set(old.states),term=new Set(["DONE","FAULT","EMPTY"]);
  const alts=old.symbols.filter(s=>/^GA[01]+$/.test(s)),extra=["WH","WR","WG","WX","WI","WD","W0","W1","Wq","Wused","WU","WT","Wtarget","Wsep",...alts.flatMap(s=>["wa/"+s,"wd/"+s,"wc/"+s])];
- const symbols=[...new Set([...old.symbols,...out.symbols,...extra,...(forward?['GF','AF','AF2']:[]),...(reverse?['GV0','GV1','GVA0','GVA1','SV0','SV1']:[]),...(priority?['GC',...['GV','GVA','SV'].flatMap(t=>['0','1','u'].map(b=>t+'r'+b))]:[]),...(unate?['GVp','GVn','GVm','PQ','PU','Qdone',...['GV1','GVp','GVn','GVm'].map(x=>'pol/'+x),...['GV','GVA','SV'].flatMap(t=>['0','1'].map(b=>t+'f'+b)),...Array.from({length:6},(_,i)=>i+2).flatMap(t=>['0','1'].flatMap(b=>Array.from({length:3},(_,k)=>'PS/'+t+'/'+b+'/'+k))),...Array.from({length:6},(_,i)=>'PC/'+(i+2)), 'PV/0','PV/1']:[]),...(prefix?['GVu','GVAu','SVu',...Array.from({length:16},(_,i)=>'K/'+[3,2,1,0].map(j=>i>>j&1).join('/'))]:[])])];
+ const symbols=[...new Set([...old.symbols,...out.symbols,...extra,...(forward?['GF','AF','AF2']:[]),...(reverse?['GV0','GV1','GVA0','GVA1','SV0','SV1']:[]),...(priority?['GC',...['GV','GVA','SV'].flatMap(t=>['0','1','u'].map(b=>t+'r'+b))]:[]),...(unate?['GVp','GVn','GVm','PQ','PU','Qdone',...['GV1','GVp','GVn','GVm'].map(x=>'pol/'+x),...['GV','GVA','SV'].flatMap(t=>['0','1'].map(b=>t+'f'+b)),...Array.from({length:6},(_,i)=>i+2).flatMap(t=>['0','1'].flatMap(b=>Array.from({length:3},(_,k)=>'PS/'+t+'/'+b+'/'+k))),...Array.from({length:6},(_,i)=>'PC/'+(i+2)), 'PV/0','PV/1','PG0','PLU','PRU','PL/0','PL/1','PR/0','PR/1',...['6','7'].flatMap(t=>['0','1'].flatMap(b=>['PG/'+t+'/'+b,'PX/'+t+'/'+b])),...Array.from({length:6},(_,i)=>i+2).flatMap(t=>['0','1'].map(b=>'PM/'+t+'/'+b))]:[]),...(prefix?['GVu','GVAu','SVu',...Array.from({length:16},(_,i)=>'K/'+[3,2,1,0].map(j=>i>>j&1).join('/'))]:[])])];
  function delta(q,s){
   if(os.has(q)){let r=old.rules.get(q+"|"+s);return !r?["FAULT",s,0]:r[0]==="DONE"?["w164/start",r[1],r[2]]:r}
 
@@ -60,10 +60,44 @@ function compile(rootGuard=false,forward=false,reverse=false,prefix=false,lazy=f
    const ps=s.split("/"),gv=/^GV[1pnm]$/.test(s),marked=s.startsWith("pol/GV");
    switch(k){
     case "start":return s==="H"?go("scan",1):bad();
-    case "scan":return /^T[2-7]$/.test(s)?go("parent/"+s[1],-1,"PC/"+s[1]):s==="E"?go("occHome",-1):next(1);
+    case "scan":return /^T[2-7]$/.test(s)?go("parent/"+s[1],-1,"PC/"+s[1]):s==="E"?go("pairHome",-1):next(1);
     case "parent":if(ps[0]==="PS"&&Number(ps[3])>0)return go("child/"+a+"/"+(ps[1]==="5"?1-Number(ps[2]):ps[2]),1,"PS/"+ps[1]+"/"+ps[2]+"/"+(Number(ps[3])-1));
      return s==="H"?go("child/"+a+"/1",1):next(-1);
     case "child":return s==="PC/"+a?go("scan",1,"PS/"+a+"/"+b+"/"+(a==="5"?1:Number(a)>=6?2:0)):next(1);
+
+    // Exact complementary siblings on the actual source: (x, not x)
+    // or (not x, x). Match the original unary labels, then use the
+    // original preorder ordinal to retire only incompatible gate rows.
+    case "pairHome":return s==="H"?go("pairScan",1):next(-1);
+    case "pairScan":return ps[0]==="PS"&&["6","7"].includes(ps[1])?go("pairFirst",1,"PG/"+ps[1]+"/"+ps[2]):s==="E"?go("occHome",-1):next(1);
+    case "pairFirst":if(ps[0]==="PS")return ps[1]==="2"?go("pairAfterL/0",1,"PL/"+ps[2]):ps[1]==="5"?go("pairNeedL",1):go("pairAbort",-1);
+     return s==="E"?go("pairAbort",-1):next(1);
+    case "pairNeedL":return ps[0]==="PS"?ps[1]==="2"?go("pairAfterL/1",1,"PL/"+ps[2]):go("pairAbort",-1):s==="E"?go("pairAbort",-1):next(1);
+    case "pairAfterL":if(ps[0]==="PS")return a==="0"&&ps[1]==="5"?go("pairNeedR",1):a==="1"&&ps[1]==="2"?go("cmpHome",-1,"PR/"+ps[2]):go("pairAbort",-1);
+     return s==="E"?go("pairAbort",-1):next(1);
+    case "pairNeedR":return ps[0]==="PS"?ps[1]==="2"?go("cmpHome",-1,"PR/"+ps[2]):go("pairAbort",-1):s==="E"?go("pairAbort",-1):next(1);
+    case "pairAbort":return ps[0]==="PL"||ps[0]==="PR"?go(q.slice(4),-1,"PS/2/"+ps[1]+"/0"):ps[0]==="PG"?go("pairScan",1,"PS/"+ps[1]+"/"+ps[2]+"/0"):s==="H"?bad():next(-1);
+    case "cmpHome":return ps[0]==="PL"?go("cmpLeft",1):next(-1);
+    case "cmpLeft":return s==="T1"?go("cmpRightHome",1,"PLU"):s==="T0"?go("cmpEndHome",1):next(1);
+    case "cmpRightHome":return ps[0]==="PR"?go("cmpRight",1):next(1);
+    case "cmpRight":return s==="T1"?go("cmpHome",-1,"PRU"):s==="T0"?go("cmpRestore/0",-1):next(1);
+    case "cmpEndHome":return ps[0]==="PR"?go("cmpEnd",1):next(1);
+    case "cmpEnd":return s==="T0"?go("cmpRestore/1",-1):s==="T1"?go("cmpRestore/0",-1):next(1);
+    case "cmpRestore":
+     if(s==="PLU"||s==="PRU")return go(q.slice(4),-1,"T1");
+     if(ps[0]==="PL"||ps[0]==="PR")return go(q.slice(4),-1,"PS/2/"+ps[1]+"/0");
+     return ps[0]==="PG"?a==="1"?go("ordHome",-1):go("pairScan",1,"PS/"+ps[1]+"/"+ps[2]+"/0"):next(-1);
+    case "ordHome":return s==="H"?go("ordScan",1):next(-1);
+    case "ordScan":return ps[0]==="PS"?go("ordWire/0",1,"PM/"+ps[1]+"/"+ps[2]):ps[0]==="PG"?go("ordWire/1",1):s==="E"?bad():next(1);
+    case "ordWire":return s==="WH"?go("ordGroup/"+a,1):next(1);
+    case "ordGroup":return s==="G0"?a==="1"?go("gateAlt/0",1,"PG0"):go("ordHome",-1,"PG0"):s==="E"?bad():next(1);
+    case "gateAlt":return s==="A0"?go("gateData/"+a,1):bad();
+    case "gateData":if(/^D\/[01237]\/0\/0$/.test(s))return go(q.slice(4),1,a==="0"||a==="3"?"D/0/0/0":s);
+     if(s==="A0"&&Number(a)<3)return go("gateData/"+(Number(a)+1),1);
+     return a==="3"&&(s==="G0"||gv||s==="E")?go("gateRestore",-1):bad();
+    case "gateRestore":return s==="PG0"?go(q.slice(4),-1,"G0"):s==="WH"?go("ordRestore",-1):next(-1);
+    case "ordRestore":return ps[0]==="PG"?go(q.slice(4),-1,"PX/"+ps[1]+"/"+ps[2]):ps[0]==="PM"?go(q.slice(4),-1,"PS/"+ps[1]+"/"+ps[2]+"/0"):s==="H"?go("ordResume",1):next(-1);
+    case "ordResume":return ps[0]==="PX"?go("pairScan",1,"PS/"+ps[1]+"/"+ps[2]+"/0"):next(1);
     case "occHome":return s==="H"?go("occScan",1):next(-1);
     case "occScan":return ps[0]==="PS"&&ps[1]==="2"?go("rankFind/"+ps[2],1,"PV/"+ps[2]):s==="E"?go("sourceRestore",-1):next(1);
     case "rankFind":return s==="Q"?go("rank/"+a,1,"PQ"):s==="ER"?bad():next(1);
@@ -260,15 +294,16 @@ function compile(rootGuard=false,forward=false,reverse=false,prefix=false,lazy=f
  return {states,symbols,rules,entry:"boot",rootGuard,forward,reverse,prefix,lazy,priority,unate}
 }
 function unatePins(Q){const signs=new Map();function go(i,b){let n=Q.p.nodes[i];if(n.t===2)signs.set(n.label,(signs.get(n.label)??0)|(b?2:1));else for(const j of n.kids)go(j,n.t===5?1-b:b)}go(Q.p.root,1);return new Map([...signs].filter(([_,b])=>b!==3).map(([i,b])=>[i,b===2?1:0]))}
+function complementCuts(Q){const cuts=new Map();for(const n of Q.p.nodes){if(n.t!==6&&n.t!==7)continue;const [a,b]=n.kids.map(i=>Q.p.nodes[i]);const match=(a,b)=>a.t===2&&b.t===5&&Q.p.nodes[b.kids[0]].t===2&&a.label===Q.p.nodes[b.kids[0]].label;if(match(a,b)||match(b,a))cuts.set(n.id,n.t===7?1:0)}return cuts}
 function reference(Q,rootGuard=false,reverse=false,prefix=false,lazy=false,unate=false){
- let pins=unate?unatePins(Q):new Map();let tape=["H",...Array(Q.rows).fill("B/0/0"),"I"],rank=0,ordinal=new Map();
- for(let n of Q.N){tape.push(reverse&&n.t===8?(unate?(pins.has(n.label)?"GVf"+pins.get(n.label):"GVr1"):prefix&&!lazy?"GVu":"GV1"):"G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+(rootGuard&&n.id===0&&Q.meta[v].out===0?0:last?(b?1:3):(b?2:7))+"/0/0")}}}
+ let pins=unate?unatePins(Q):new Map(),cuts=unate?complementCuts(Q):new Map();let tape=["H",...Array(Q.rows).fill("B/0/0"),"I"],rank=0,ordinal=new Map();
+ for(let n of Q.N){tape.push(reverse&&n.t===8?(unate?(pins.has(n.label)?"GVf"+pins.get(n.label):"GVr1"):prefix&&!lazy?"GVu":"GV1"):"G0");for(let v=0;v<Q.cols.length;v++)if(Q.meta[v].node===n.id){ordinal.set(v,++rank);tape.push("A0");for(let j=0;j<Q.rows;j++){let b=!!(Q.cols[v]&(1n<<BigInt(j))),last=n.id===Q.N.length-1;tape.push("D/"+((rootGuard&&n.id===0&&Q.meta[v].out===0||cuts.has(n.id)&&Q.meta[v].args[0]===Q.meta[v].args[1])?0:last?(b?1:3):(b?2:7))+"/0/0")}}}
  tape.push("E","O",...Array(Q.p.occ.length).fill("P"),"_");for(let v of Q.occurrenceColumns)tape.push("Q",...Array(ordinal.get(v)).fill("U"),"J");tape.push("Z");return tape
 }
 
-function reverseTrace(Q,rootGuard=true,seeds=null){
+function reverseTrace(Q,rootGuard=true,seeds=null,unate=false){
  const groups=Q.N.map(n=>Q.meta.map((m,v)=>m.node===n.id?v:-1).filter(v=>v>=0)),vars=Q.N.filter(n=>n.t===8),all=(1n<<BigInt(Q.rows))-1n;
- const events=[];let tries=0,assignments=0,found=false;
+ const events=[],cuts=unate?complementCuts(Q):new Map();let tries=0,assignments=0,found=false;
  const every=function*(){for(let seed=(1n<<BigInt(vars.length))-1n;seed>=0n;seed--)yield seed};
  for(const seed of seeds??every()){
   assignments++;let mask=0n,failed=false,chosen=0n;
@@ -276,7 +311,7 @@ function reverseTrace(Q,rootGuard=true,seeds=null){
   for(let g=groups.length-1;g>=0;g--){
    const n=Q.N[g],ids=groups[g],js=n.t===8?[x.get(n.label)]:ids.map((_,j)=>j);let ok=false;
    for(const j of js){
-    const v=ids[j],b=Q.cols[v],deny=rootGuard&&g===0&&Q.meta[v].out===0;
+    const v=ids[j],b=Q.cols[v],deny=rootGuard&&g===0&&Q.meta[v].out===0||cuts.has(g)&&Q.meta[v].args[0]===Q.meta[v].args[1];
     ok=!deny&&!(mask&b);
     tries++;events.push({kind:"try",g,j,mask});
     events.push({kind:"check",g,j,old:mask,mask:deny?mask:mask|b,ok});
@@ -294,23 +329,23 @@ function reverseTrace(Q,rootGuard=true,seeds=null){
 
 
 function prefixTrace(Q,lazy=false,priority=false,unate=false){
- const groups=Q.N.map(n=>Q.meta.map((m,v)=>m.node===n.id?v:-1).filter(v=>v>=0)),vars=Q.N.filter(n=>n.t===8),counts=new Map();for(const v of Q.p.occ)counts.set(v,(counts.get(v)??0)+1);const pins=unate?unatePins(Q):new Map(),free=vars.filter(n=>!pins.has(n.label));const order=priority?free.slice().sort((a,b)=>Number(counts.get(b.label)>1)-Number(counts.get(a.label)>1)):free,ix=new Map(order.map((n,j)=>[n.label,j]));
+ const groups=Q.N.map(n=>Q.meta.map((m,v)=>m.node===n.id?v:-1).filter(v=>v>=0)),vars=Q.N.filter(n=>n.t===8),counts=new Map();for(const v of Q.p.occ)counts.set(v,(counts.get(v)??0)+1);const pins=unate?unatePins(Q):new Map(),cuts=unate?complementCuts(Q):new Map(),free=vars.filter(n=>!pins.has(n.label));const order=priority?free.slice().sort((a,b)=>Number(counts.get(b.label)>1)-Number(counts.get(a.label)>1)):free,ix=new Map(order.map((n,j)=>[n.label,j]));
  const partial=[],seeds=[],probes=[];let visits=0,pruned=0;
- function relaxed(i,x){const n=Q.p.nodes[i];if(n.t===2)return pins.has(n.label)?[pins.get(n.label)]:ix.get(n.label)<x.length?[x[ix.get(n.label)]]:[0,1];if(n.t===3)return [0];if(n.t===4)return [1];const a=relaxed(n.kids[0],x);if(n.t===5)return a.map(b=>1-b);const b=relaxed(n.kids[1],x);return [...new Set(a.flatMap(v=>b.map(w=>n.t===6?v&w:v|w)))];}
+ function relaxed(i,x){const n=Q.p.nodes[i];if(cuts.has(i))return [cuts.get(i)];if(n.t===2)return pins.has(n.label)?[pins.get(n.label)]:ix.get(n.label)<x.length?[x[ix.get(n.label)]]:[0,1];if(n.t===3)return [0];if(n.t===4)return [1];const a=relaxed(n.kids[0],x);if(n.t===5)return a.map(b=>1-b);const b=relaxed(n.kids[1],x);return [...new Set(a.flatMap(v=>b.map(w=>n.t===6?v&w:v|w)))];}
  function walk(x,seed){
   if(x.length===free.length){seeds.push(vars.reduce((a,n)=>2n*a+BigInt(pins.has(n.label)?pins.get(n.label):x[ix.get(n.label)]),0n));return relaxed(Q.p.root,x).includes(1)}
   if(lazy&&x.every(b=>b===1))return walk([...x,1],seed*2n+1n)||walk([...x,0],seed*2n);
   visits++;let mask=0n,ok=true;
   for(let g=groups.length-1;g>=0;g--){
    const n=Q.N[g],ids=groups[g],j=n.t===8?ix.get(n.label):null,js=n.t===8&&pins.has(n.label)?[pins.get(n.label)]:j!==null&&j<x.length?[x[j]]:ids.map((_,k)=>k);let meet=null;
-   for(const k of js){const id=ids[k],b=Q.cols[id],good=!(mask&b)&&!(g===0&&Q.meta[id].out===0);if(good)meet=meet===null?b:meet&b;probes.push({g,j:k,mask,meet:meet??((1n<<BigInt(Q.rows))-1n),ok:good})}
+   for(const k of js){const id=ids[k],b=Q.cols[id],good=!(mask&b)&&!(g===0&&Q.meta[id].out===0)&&!(cuts.has(g)&&Q.meta[id].args[0]===Q.meta[id].args[1]);if(good)meet=meet===null?b:meet&b;probes.push({g,j:k,mask,meet:meet??((1n<<BigInt(Q.rows))-1n),ok:good})}
    if(meet===null){ok=false;break}mask|=meet;
   }
   ck(ok===relaxed(Q.p.root,x).includes(1),"partial footprint equals relaxed truth");
   partial.push({depth:x.length,ok});if(!ok){pruned++;return false}
   return walk([...x,1],seed*2n+1n)||walk([...x,0],seed*2n);
  }
- const found=walk([],0n),r=reverseTrace(Q,true,seeds);ck(found===r.found,"partial and complete source semantics");
+ const found=walk([],0n),r=reverseTrace(Q,true,seeds,unate);ck(found===r.found,"partial and complete source semantics");
  return {...r,probes,visits,pruned,partial};
 }
 
@@ -363,7 +398,7 @@ function agdaText(rootGuard=false,forward=false,reverse=false,prefix=false,lazy=
  lines.push("row _ = []","","-- nothing means the index lies inside the current span.","offset : Nat → Nat → Maybe Nat","offset n zero = just n","offset zero (suc k) = nothing","offset (suc n) (suc k) = offset n k","","lookup : Nat → List Run → Maybe Run","lookup n [] = nothing","lookup n (r ∷ rs) with offset n (Run.count r)","... | nothing = just r","... | just k = lookup k rs","","writeSymbol : Symbol → Nat → Symbol","writeSymbol a zero = a","writeSymbol a (suc b) = clip b","","transition : State → Symbol → Maybe (TM.StandardTransition State Symbol)","transition q a with lookup (Fin.toℕ a) (row (Fin.toℕ q))","... | nothing = nothing","... | just (span n q′ b d) = just (TM.standard-transition (clip q′) (writeSymbol a b) d)","","machine : TM.StandardSingleTapeMachine State Symbol","machine = record","  { TM.blank = clip "+as.indexOf("_"),"  ; TM.initialState = clip 0","  ; TM.acceptingState = clip "+qDone,"  ; TM.transition = transition","  }","","code : Code.CodedFiniteStandardTM","code = Code.compileFiniteStandard machine","","transitionPreserved : ∀ q a →","  TM.transition (Presented.finitePresentedStandardMachine","    (Code.decodeCodedStandardTM code)) q a ≡ transition q a","transitionPreserved = Code.compiledTransitionExact machine","");
  return lines.join("\n").replace("module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where",unate?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseUnate164 where":priority?"module DASHI.Mathematics.Complexity.PNPCanonicalDensePriority164 where":prefix?"module DASHI.Mathematics.Complexity.PNPCanonicalDensePrefix164 where":reverse?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseReverse164 where":forward?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseForward164 where":rootGuard?"module DASHI.Mathematics.Complexity.PNPCanonicalDenseRootGuard164 where":"module DASHI.Mathematics.Complexity.PNPCanonicalDenseSearch164 where")
 }
-module.exports={unatePins,compile,run,reference,campaign,packed,agdaText,reverseTrace,prefixTrace};
+module.exports={complementCuts,unatePins,compile,run,reference,campaign,packed,agdaText,reverseTrace,prefixTrace};
 if(require.main===module){
  const has=x=>process.argv.includes(x),unate=has("--unate"),priority=has("--priority")||unate,prefix=has("--prefix")||priority,lazy=priority||has("--lazy"),reverse=has("--reverse")||prefix,forward=has("--forward"),guard=has("--root-guard")||forward||reverse;
  console.log(has("--emit-agda")?agdaText(guard,forward,reverse,prefix,lazy,priority,unate):JSON.stringify(campaign(guard,forward,reverse,prefix,lazy,priority,unate),null,2));
