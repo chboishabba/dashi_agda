@@ -62,7 +62,7 @@ function coverFallback(Q,C,K,H,cap,width=3,sparse=true,policy='recursive',rankCo
   for(let j=0;j<R;j++)for(let v of rows[j]){B.pay();original[v].push(j)}
   const M=require('./check_pnp_matroid_discovery_20261209.js');
   const cut=new Set(columns.filter((_,i)=>i%2===0));
-  const q=M.productiveRankReduction(columns,original,cut,Math.min(1000000,Math.floor(B.left/4)),rankContract==="plain"?"plain":rankContract==="fast");
+  const q=M.productiveRankReduction(columns,original,cut,Math.min(rankContract==="plain"?50000:1000000,Math.floor(B.left/(rankContract==="plain"?16:4))),rankContract==="plain"?"plain":rankContract==="fast");
   B.pay(q.work);rankReceipt={status:q.status,work:q.work,steps:q.steps,strictDrops:q.totalRankDrop??q.steps.filter(e=>e.rankDrop>0).length,rankBefore:q.rankBefore,rankAfter:q.rankAfter};
   if(q.status==="EMPTY")return done("UNKNOWN",{rankReceipt,reason:"source-covered row conflict"});
   if(q.status!=="UNKNOWN"){columns=q.active;required=q.remainingRows;selected=q.chosen}
