@@ -3,7 +3,6 @@ Full reservation of each attempted route; declared units, NOT physical time.
 Legacy exact EMPTY is distinct from witness-only completion.
 """
 from check_pnp_binary_support_endpoint import direct,identity_isolation
-from check_pnp_constructive_descent import search
 from check_p0_signed_contrast_20261125 import accepts,ContinuationAllowance
 
 def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,screened=True,conditional=True,resume_binary=False,owner_budget=0,owner_delayed_root=False):
@@ -86,7 +85,9 @@ def solve(F,n,cap,*,legacy=True,shares=None,direct_options=None,local=True,scree
         x,s,rec=screened_search(G,n,shares[2],screen_cap=min(4096,shares[2]//16))
         d.update(screen=s)
         per=s.get('per_scale',0)
-    else:x,rec=search(G,n,per)
+    else:
+        from check_pnp_constructive_descent import search
+        x,rec=search(G,n,per)
     assert sum(a['reserved'] for a in rec)<=shares[2]
     d.update(status='WITNESS' if x is not None else 'UNKNOWN',per_scale=per,scales=rec)
     return finish(d['status'],lift(x))
