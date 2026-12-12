@@ -2366,5 +2366,19 @@
     "validation": "24817 counted finite controls, including 768 exact rational edge identities and 2 exact initial Bessel enclosures, both arcs and magnetic contacts, even-increment finite SU2 five-placement ratio replay; diagram inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestBalancedPhysicalCell20261213": {
+    "entryHead": "bf1635dbe4f5742c4c3011d0fcc4f36e2a7a3776",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg6567--fixed-physical-cell-cancel-the-common-conditional-loss-before-testing-the-relative-midpoint-defect-13-december-2026",
+    "derived": "BC1–5 original two-arc physical cell conditional losses, exact E=2L0-L+-L-, closure covariance and sharp fixed-period slow countercontrol, literal endpoint contrast/conditional midpoint defect on actual full bridge with coherent padding.",
+    "remaining": "Strict common positive signed relative midpoint excess on hypothetical late slow neutral witness, or direct original L5/existing sufficient route. Do not impose an independent pair-channel gap or common loss criterion. Existing full-theorem group/source/donor and acceptance scope unchanged.",
+    "limitations": "Fixed-period slow control is not a Wilson counterexample; no lower bound on actual interacting midpoint defect after padding, no physical rate or kernel acceptance.",
+    "validation": "1132 exact rational and 12 finite SU2 loop controls PASS; inspected diagram; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false,
+    "integrationHead": "429c09e895e285a58a23498b347b2eaa0b4bee6c",
+    "concurrentSupportingRefinements": "TG63–64 JS8–11 retained; improved jump dominance and signed joint mismatch diagonal readout only."
   }
 }

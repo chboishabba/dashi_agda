@@ -430,3 +430,23 @@ theorem mismatchDiagonalGradient (z l f g df dg : ℝ) :
       z*l^2-2*l*(g*df-f*dg) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- BC3: the shared initial conditional intensity is absent from the
+signed relative loss. The conditional projection argument is in TG65. -/
+theorem balancedPhysicalCellLoss (n d p m : ℝ) :
+    2*(n-d)-(n-p)-(n-m)=p+m-2*d := by ring
+
+/-- Common and relative cell motion have different squared multipliers. -/
+theorem balancedPhysicalCellMultiplier (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
+    (x-y)^2/(x*y)=x/y+y/x-2 := by
+  field_simp [ne_of_gt hx, ne_of_gt hy] <;> ring
+
+/-- The midpoint defect includes both endpoint terms, not just a local
+middle fluctuation. This is the scalar polarized expansion. -/
+theorem physicalCellMidpointSquare (x y z : ℝ) :
+    (x+y-2*z)^2=(x-y)^2+4*(x-z)*(y-z) := by ring
+
+end DASHI.YM.ScalarScoreTime

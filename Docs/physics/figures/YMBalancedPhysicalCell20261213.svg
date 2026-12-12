@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="550" viewBox="0 0 900 550" role="img" aria-labelledby="title desc">
+<title id="title">The physical loss is an imbalance between two time arcs</title>
+<desc id="desc">In the original periodic marked law two blank cells each have duration tau. Move the two boundaries outward by lengths r and s. All such movements decrease conditional intensity, but only comparisons with r plus s equal tau preserve equal half-periods. The desired fourth-difference loss is the sum of the two one-sided endpoint intensities minus twice the balanced intensity. A two-state slow-mode control has positive conditional cell loss but vanishing relative spectral loss.</desc>
+<rect width="900" height="550" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#243447">
+<text x="28" y="35" font-size="22" font-weight="bold">A physical cell must resolve relative time, not just erase information</text>
+<text x="28" y="60" font-size="13">Same original periodic law, both marked halves and both blank cells, one partition function.</text>
+<rect x="28" y="86" width="220" height="62" rx="7" fill="#e5eef6" stroke="#527c9e"/>
+<rect x="260" y="86" width="160" height="62" rx="7" fill="#f5f0e4" stroke="#aa793b"/>
+<rect x="432" y="86" width="220" height="62" rx="7" fill="#e5eef6" stroke="#527c9e"/>
+<rect x="664" y="86" width="208" height="62" rx="7" fill="#f5f0e4" stroke="#aa793b"/>
+<g font-size="14" text-anchor="middle"><text x="138" y="111" font-weight="bold">Marked block H</text><text x="138" y="132">length m</text><text x="340" y="111" font-weight="bold">Blank cell</text><text x="340" y="132">duration τ</text><text x="542" y="111" font-weight="bold">Reflected block</text><text x="542" y="132">length m</text><text x="768" y="111" font-weight="bold">Closing blank cell</text><text x="768" y="132">duration τ</text></g>
+<path d="M872 117 Q890 171 450 171 Q10 171 28 117" fill="none" stroke="#627b90" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="450" y="186" font-size="12" text-anchor="middle">Literal periodic closure is retained.</text>
+<g transform="translate(30,210)">
+<text x="0" y="15" font-size="16" font-weight="bold">Allocate one cell across both arcs</text>
+<path d="M58 196V42H212" fill="none" stroke="#a0adb8" stroke-width="1.5"/>
+<rect x="58" y="42" width="154" height="154" fill="#edf3f8" fill-opacity=".65" stroke="#a0adb8"/>
+<path d="M58 42L212 196" stroke="#527c9e" stroke-width="3"/>
+<path d="M58 196L134 119" stroke="#aa793b" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="#527c9e"><circle cx="58" cy="42" r="5"/><circle cx="134" cy="119" r="5"/><circle cx="212" cy="196" r="5"/></g>
+<text x="65" y="34" font-size="12">One-sided L₋</text><text x="142" y="112" font-size="12">Balanced L₀</text><text x="220" y="200" font-size="12">One-sided L₊</text>
+<text x="140" y="222" font-size="12" text-anchor="middle">r — first arc</text><text transform="translate(21,120) rotate(-90)" font-size="12" text-anchor="middle">s — closing arc</text>
+<text x="0" y="248" font-size="12">Along the blue diagonal, r+s=τ: all three cuts have equal halves.</text>
+</g>
+<g transform="translate(400,218)">
+<text x="0" y="13" font-size="16" font-weight="bold">Exact signed loss</text>
+<text x="0" y="42" font-size="18" fill="#355f80">E = 2L₀ − L₊ − L₋</text>
+<text x="0" y="65" font-size="13">Common conditional loss cancels. Need a positive excess</text>
+<text x="0" y="84" font-size="13">relative to the actual surviving intensity D.</text>
+<text x="0" y="116" font-size="15" font-weight="bold">Gapless-limit control (finite two-state model)</text>
+<text x="0" y="140" font-size="12">As physical energy tends to zero, at fixed m and τ:</text>
+<rect x="0" y="151" width="250" height="21" rx="3" fill="#aa793b"/><text x="260" y="166" font-size="13">L₀/D → 2/3</text>
+<rect x="0" y="185" width="2" height="21" rx="1" fill="#527c9e"/><text x="12" y="200" font-size="13">E/D → 0</text>
+<text x="0" y="227" font-size="12">The positive cell loss is mainly the changed closing weight.</text>
+</g>
+<rect x="28" y="484" width="844" height="45" rx="6" fill="#f5f0e4" stroke="#aa793b"/>
+<text x="42" y="502" font-size="13" font-weight="bold">The physical test is relative cell imbalance, not a count of refreshed variables.</text>
+<text x="42" y="520" font-size="12">Finite countercontrol calibrates the argument; it is not a Wilson gap or a counterexample to Yang–Mills.</text>
+</g></svg>

@@ -767,3 +767,80 @@ Let delta_m=m_(1,E)-m_(1,A) from TG62 (signed, |delta_m|<=5/beta²). For each sm
 The original common law integrates this identity on each admitted smooth electric interior stage. If integrating over r up to endpoints, require the actual integrated remainder budget (or keep the original exact jump expression there); bounded padded marks alone do NOT automatically give a uniform fourth derivative cap. The geometric-mean potential int sigma (A+E)h/h, common cubic/quartic asymmetry, Bmix and both endpoints/contacts of JS2 remain unchanged. The mismatch in Bmix has not been silently included in JS11. This explicitly identifies the surviving signed leading mismatch as a density-gradient term plus an oriented conditional-mark current, rather than paying two unrelated absolute operator estimates. To use quantitatively at L5 requires same-witness control of these gradients, remainder and remaining symmetric potential, not a sum of per-link suprema multiplied by volume. No claim of physical sign or relative attenuation; P.408 still sole L5. Classical heat Taylor and product/chain calculus; original Wilson source attribution retained.
 
 Executed connector finite scalar controls: 30625. Algebraic check only, no native continuum/kernel/CI.
+
+
+## TG65–67 — fixed physical cell: cancel the common conditional loss before testing the relative midpoint defect (13 December 2026)
+
+Calculation entry #1589 bf1635db; integrated atop concurrent 429c09e8 (TG63–64). Johl Brown/DASHI, ChatGPT-assisted. Use the original P.24 closure-compatible refresh, [P.24 actual separator owner](YMClayTerminalSeparatorRefreshRelativeMoment20261207.md), SY2–3/JF1 and P.93 connected circulation in [P.408](YMClayTerminalFixedSmearUrsellCylinder20261208.md), TG9–11, TG28–30, TG34–39 and TG59–62. This is the actual two-arc fixed physical-cell calculation, not another auxiliary actor, generic receiver or mandatory route. Hyperfabric intuition: common and relative directions are distinguished by the actual conditional geometry, not by an independent numerical 369 assumption. Standard Markov bridge disintegration, conditional variance, trace polarization, positive spectral calculus and commutator algebra retain attribution; original Wilson/Balaban and distinct reviewed donor/JMD provenance unchanged.
+
+### TG65. Complete periodic cell conditional loss on the actual carrier
+
+At fixed finite cutoff take the original positive symmetric transfer kernel K on the physical quotient (equivalently the original gauge-integrated kernel with invariant path marks and Haar measure). All K powers here are integer microscopic powers; choose b even with a b -> tau>0 a fixed physical duration and the same admitted P.408 increment. Use one literal mark kernel H of microscopic width w, with its actual path representative, and the reflected adjoint on the opposite block. For u,v>=1 chosen on the original placement calendar, set
+    m=u+v+b+w, M=2(m+b), Z=Tr K^M,
+    p=K^u (H K^b-K^b H) K^v.
+Thus p is the actual difference of two placements in a block of duration m, not a free boundary field or an independent coarse mark. Unmarked block kernel is W=K^m. In the original period M, take two length-m blocks separated by two length-b cells. Let X=(x,y) be the two endpoints of the first block. For the actual signed raw mark difference F in that block,
+    f(X)=E[F|X]=p(x,y)/W(x,y),
+    pi_X(dx dy)=K^m(x,y) K^(m+2b)(x,y) dm_Haar(x) dm_Haar(y)/Z.
+This conditional formula includes the actual closing arc. For a complex mark use the modulus square and the actual conjugate/adjoint reflection; sum literal H,H* in a direct sum. Do not identify arbitrary nonlocal operator words with bounded path marks absent their existing admission. For 0<=r,s<=b integer, move the two ends of the first block outward through r and s of the two blank cells. Let S_(r,s) be these two slices. The joint original disintegration with X has kernel density
+    W(x,y) K^r(x',x) K^s(y,y') K^(m+2b-r-s)(y',x')/Z.
+At r=0 or s=0 use the literal identity kernel, not a Haar density. Define N(r,s)=||E[F|S_(r,s)]||² on the ORIGINAL law. Exact bridge integration gives
+    N(r,s)=1/Z int |(K^r p K^s)(x',y')|²
+                       K^(m+2b-r-s)(x',y')/K^(m+r+s)(x',y') dm_Haar².
+Markov separation of the original block gives E[F|S]=E[f(X)|S]. Consequently
+    L(r,s)=N(0,0)-N(r,s)=E Var(f(X)|S_(r,s))>=0.          (BC1)
+N is nonincreasing in each r,s by the same nested Markov separation and conditional Jensen. This is the actual conditional loss, with all fine and generated interactions, not a product of independent cell losses. The two endpoints of the moving interval need not be independent. No vacuum/thermal exchange or fractional powers of the full magnetic transfer.
+
+On the fixed-total line r+s=b both half lengths are m+b and the unmarked likelihood ratio in N cancels exactly. All three comparisons use equal half-lengths, same Z and the original two arc allocations. In the original trace convention C(t)=Tr(H* K^t H K^(M-2w-t))/Z, let t=2u+2b, so the opposite blank length is 2v+2b. Spectral expansion, or trace polarization in the actual fixed frame TG39, gives
+    D_j=N(b/2,b/2),
+    E_j=N(b,0)+N(0,b)-2N(b/2,b/2)
+       =||K^b p-p K^b||_HS²/Z.                           (BC2)
+Both original adjoint orientations are summed as in SY2. In fact the fixed-total N(r,b-r) is convex by positive spectral expansion, and its squared-norm expressions use only integer powers; no probabilistic meaning of intermediate fractional full K is needed. The t±2b guard holds by u,v>=1. Compatible u,v allow the existing quarter-period calendar (not restricted to an antipodal placement of the marks). For b even this uses the same physical increment as JF1/TG39, with no change to the ordered limits.
+
+Combining BC1–2,
+    E_j=2 L_0-L_+-L_-,
+    D_j=N(0,0)-L_0,                                     (BC3)
+where L_0=L(b/2,b/2), L_+=L(b,0), L_-=L(0,b). The common initial conditional norm cancels exactly from the fourth difference. Interchanging the arcs and taking the adjoint swaps the padding lengths u,v as well as r,s. In particular at unequal padding do not assume either the individual or summed one-sided intensities equal without the corresponding placement symmetry. A bound on L_0 alone, even relative to D_j, does NOT imply the selected physical loss. P.24 can be used on actual compatible interior refreshes in these conditional laws, but its paid fibre terms do not automatically compare the three losses after the subtraction. Interior updates preserving the separator still do not see its retained mark. The required relative excess at the hypothetical late slow witness is 2 L_0-L_+-L_- >= delta_G D_j-o(D_j), delta_G>0, exactly the existing 12 Dec witness-relative target. This is a direct source realization of it, not a new independent criterion.
+
+### TG66. Complete positive pair channel and sharp closure-weight negative control
+
+The physical conditional transition from the first block's two endpoints to the reflected block's two endpoints Y has positive symmetric joint law proportional to
+    W(X) W(Y) [K^b tensor K^b](X,Y),
+where the reflected order of endpoints makes the original two blank arcs the two tensor factors. Write d=K^(m+2b), T(X,dY)=[K^b tensor K^b](X,Y) W(Y) dm_Haar²(Y)/d(X).
+It is a reversible positive Markov operator on L²(pi_X), since its weighted form is congruent to the positive tensor kernel. This is an actual fixed-period conditional channel, not the physical Hamiltonian. Its Dirichlet form on f equals N(0,0)-D_j=L_0. The equality follows from <p,(K^b tensor K^b)p>/Z=||K^(b/2) p K^(b/2)||_HS²/Z. It measures common propagation (product of the two eigenvalues), whereas E_j/D_j tests their relative ratio.
+
+To isolate the actual closing-weight correction, normalize K by its finite-cutoff Perron eigenvalue (all actual period-normalized mark quantities unchanged after the corresponding scalar normalization of H). Define the reference endpoint law nu=K^m(x,y)^2 dm_Haar²/Z_(2m), c=Z_(2m)/Z_M, rho=c d/W, where Z_l=Tr K^l on this normalized transfer. This is the exact shared-endpoint likelihood between the shorter and original periods, not a new approximation:
+    chi=E_nu(rho-1)^2=Z_(2m) Z_(2m+4b)/Z_M²-1.
+Then
+    L_0=(||p||_HS²/Z_M-D_j)+(1-c) E_nu |f|²
+                         + Cov_nu(rho,|f|²).             (BC4)
+The first term is nonnegative absolute propagation loss on the normalized K tensor, not relative loss. The second and third together are the closure correction. Its signed covariance obeys |Cov|<=sqrt(chi Var_nu(|f|²)), not a witness-relative bound from chi alone. This sharp distinction is needed before reusing any small two-period pressure/likelihood estimate.
+
+Exact countercontrol on a reversible two-state transfer in the configuration basis with eigenvalues 1,lambda=1-eps, 0<eps<1, diagonal entries (1+lambda)/2 and off-diagonal (1-lambda)/2. The original mark H=diag(1,-1), u=v and w=0. Let P=lambda^u(1-lambda^b), m=2u+b, Z_M=1+lambda^M. The actual filtered p is antisymmetric with off-diagonal magnitude P, and
+    D_j=2 P² lambda^b/Z_M,
+    E_j/D_j=lambda^b+lambda^(-b)-2,
+    L_0/D_j=(1-lambda^(m+2b))/(lambda^b(1-lambda^m))-1.
+At fixed positive physical lengths m a,b a and a fixed physical eigenvalue lambda per unit duration, refine by the positive two-state K root; equivalently use powers with the stated physical exponents. Then as the physical energy -log(lambda) tends to zero,
+    E_j/D_j ->0, L_0/D_j ->2b/m, chi->0.
+The common absolute propagation contribution divided by D_j is lambda^(-b)-1->0. The closure covariance divided by D_j tends to 2b/m. Moreover f² is supported precisely on opposite endpoints; rho takes only two values on diagonal/off-diagonal endpoint pairs. Thus the Cauchy bound in BC4 is attained exactly at every eps: Cov²=chi Var_nu(f²). No inference from unweighted likelihood smallness to relative smallness. The original common-normalized D_j is nonzero for eps>0; at eps=0 it is zero and no ratio defined. Scaling the mark by a scalar changes neither ratio. This is a finite-state control with arbitrarily small positive energy and a fixed period, not a Wilson counterexample. In particular it does not refute a correctly composed uniform late-period margin; at fixed lambda and m->infinity the common loss ratio tends to lambda^(-b)-1, and the small-energy joint calendar with m eps->0 has leading closure dilution 2b/m. It refutes a positive single-cell conditional loss or a small chi alone as a producer of the selected uniform relative estimate. Do not demand a uniform full pair-channel gap as an additional route.
+
+### TG67. Actual physical midpoint interaction, with coherent padding retained
+
+The direct isotropic cell now has a concrete original midpoint expression. For a real bounded gauge-invariant slice multiplication H=h(X), put
+    J_b=H K^b-K^b H,
+    R_b=K^(2b) H+H K^(2b)-2 K^b H K^b.
+Their original kernels are exactly
+    J_b(x,y)=K^b(x,y)(h(x)-h(y)),
+    R_b(x,y)=K^(2b)(x,y)
+       [h(x)+h(y)-2 E_original(h(X_b)|X_0=x,X_(2b)=y)].
+The middle law is K^b(x,z) K^b(z,y)/K^(2b)(x,y) against the actual quotient Haar, because conditioning on the two endpoints cancels the rest of the original period. It retains every original magnetic and electric factor; at a single microscopic b=1 the middle weight is the actual two electric kernels and full magnetic M². At b a->tau it is the full interacting physical bridge. The commutator identity K^b p-p K^b=-K^u R_b K^v gives the exact coherent comparison
+    D_j=||K^(u+b/2) J_b K^(v+b/2)||_HS²/Z_M,
+    E_j=||K^u R_b K^v||_HS²/Z_M.                         (BC5)
+For general literal padded H keep the same operator formula J_b,R_b (H width w) and three actual mark placements. Do not replace it by a single multiplication h unless it is literally one. This is a joint signed midpoint defect, not the unconditional middle variance; local non-Abelian transverse fluctuations can average to a nearly harmonic neutral midpoint. The existing P.24 complete refresh and P.93 shared circulation can be consumed inside this bridge with both original endpoints fixed. The required new quantitative information is that the midpoint defect survives the actual coherent outer padding relative to the first contrast, for the actual hypothetical late slow witness. A pointwise or unpadded midpoint norm bound alone does not imply BC5 after smoothing.
+
+The complete TG59–62 isotropic electric–magnetic score may be applied to the three original equal-half norm terms of BC2, keeping both arcs, endpoints/contact and common normalization, not to three independently normalized losses. Under differentiation of the actual marked law the common N(0,0) tangent cancels in 2 L_0-L_+-L_-; the relative quotient derivative is [2 dot L_0-dot L_+-dot L_- -(E_j/D_j) dot D_j]/D_j wherever D_j>0. The common cancellation does not prove a sign of the surviving geometric-mean potential or current on the different arc allocations. The concurrent TG63–64 JS8–11 tighten the actual jump-measure domination and combine the two mismatch terms into a signed diagonal link readout; they can be consumed within the same three allocation derivatives, but supply no witness-relative midpoint estimate. No new local moment or determinant estimates inserted. At the hypothetical soft band SY2 already gives E_j/D_j<=f(v)+o(1) under the reference cap, f(v)=(1-v)^2/v. A strict positive common excess in BC3 or equivalently BC5 would contradict sufficiently slow witnesses and the existing receiver completes the selected rate. Neither the strict midpoint margin nor an alternative sufficient original L5 estimate is proved here. This identifies the specific collective physical-cell interaction still to be estimated without a false common loss producer, and removes any need to bound every individual cell loss or the pair-channel gap.
+
+### Testing and disposition
+
+[Checker](../../scripts/check_ym_balanced_cell.py) with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s Python: 1116 exact rational original periodic finite positive transfer controls (two arc conditional variance directly enumerated on 2,3,4-state noncommuting transfers; unequal paddings, monotonicity, reflected D/E, literal midpoint kernels and closure likelihood), 16 exact slow-model and sharp Cauchy controls, 12 finite SU2 one-loop diagnostics (total 1144 PASS). For eps=10^-4, u=v=b=2 the common loss/D=0.6666667111155561, E/D=4.000400050006001e-8, chi=4.000397529502988e-8, closure covariance/D=0.6666665711015684. The finite SU2 class-function loop of TG55–62 at beta 1,4,12 (10,18,30 nodes) reproduces BC1–3 and trace differences with both arcs; D at beta 4 is 1.1946681767863903e-7 and E/D=651.5515240043626, a finite diagnostic, not a full spatial lattice or a physical-scale margin. Character quadrature is not a certified continuum integration. Executed checker blob 8ad51bc8adff550d6f0306538cd3cc80d0565424. [Visual explanation](figures/YMBalancedPhysicalCell20261213.svg), rendered, heading overlap corrected, inspected final blob 622cc7d9425fc2074c577827344eb82736f2827a. Existing Lean arithmetic owner extended with source-written scalar loss and midpoint identities only, no kernel replay/CI/master mutation or independent acceptance.
+
+B2/L5 remains OPEN: the actual full interacting neutral midpoint/relative excess on the coherent physical cell remains unpaid. Earlier UV/conditional/representation tail payments at stated inherited scopes only; full group and selected donor/source correspondence and acceptance remain at their recorded status. No new compulsory inverse theorem, uniform RG trajectory, unconditional loss bound, or noncommutative analogy. Both Clay flags false.

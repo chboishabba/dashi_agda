@@ -1,3 +1,11 @@
+**13 December 2026 — concurrent TG63–64 retained.** The actual positive jump bound improves to k_E(t)<=2(1+beta² t)k_A(t) (JS8–9), and the two mismatch terms combine into a signed local diagonal readout with second-moment remainder (JS10–11). These do not supply an integrated witness-relative bound, uniform derivative budget or physical-clock margin. Reuse on the complete relative allocation contrast; no separate completion gate.
+
+
+### 13 December 2026 — fixed physical cell signed loss and remaining L5
+
+
+**13 December 2026 — fixed physical cell calculation; common loss does not pay relative loss.** [TG65–67](../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg6567--fixed-physical-cell-cancel-the-common-conditional-loss-before-testing-the-relative-midpoint-defect-13-december-2026) evaluates the actual two-arc conditional intensities N(r,s) on the same original period. D_j=N(b/2,b/2), E_j=2L_0-L_+-L_- (BC3), where L is actual conditional variance loss under balanced and one-sided allocations of the same total cell duration. The positive pair channel L_0 contains an exact closure defect (BC4); a two-state slow control has L_0/D->2b/m, E/D->0, chi->0, saturating closure covariance Cauchy. Hence do not seek an ordinary conditional cell loss alone. BC5 identifies the literal first endpoint contrast and signed conditional midpoint defect under the complete actual Wilson bridge with the same coherent outer padding. Attack that relative excess, including all retained interaction and both arcs, using P.24/P.93 and TG59–62. Exact remaining dynamic payment unchanged: common delta_G>0 at the hypothetical late slow witness (or direct L5-active/existing sufficient route); no uniform pair gap or unpadded norm criterion added. 1144 finite controls PASS, inspected visual, Lean source-written only. No strict physical margin proved. Both flags false.
+
 
 ### 13 December 2026 — joint original electric/magnetic cancellation and exact remaining L5 cut
 
