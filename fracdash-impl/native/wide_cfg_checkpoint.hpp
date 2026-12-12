@@ -6,6 +6,8 @@
 #include "typed_cfg_wire.hpp"
 #include "tape_checkpoint.hpp"
 #include <string>
+#include <memory>
+#include "source_owned_macro.hpp"
 namespace dashi::native::wide_cfg {
 namespace L=fractran::literal_continuation;
 namespace G=fractran::graph;
@@ -25,10 +27,13 @@ inline std::size_t small(W::Cursor& c,std::size_t bound){
 inline bool width(const Nat& n){
     return n>=0&&W::digits(n).size()<=maxDigits;
 }
+// Execution policy is derived runtime state, never a serialized wire field.
+enum class Execution { original, cached };
 class Session{
     W::Bytes source_;
     typed_cfg::Input input_;
     L::Layout layout_;
+    std::shared_ptr<const fractran::source_drain::MacroPlan> plan_;
     G::State state_;
     T::State observed_;
     L::EpochHistory epochs_;
@@ -59,18 +64,40 @@ class Session{
         state_=std::move(m.endpoint);observed_=std::move(next);
         clock_=std::move(nextClock);segments_+=count;epochs_=std::move(nextEpoch);sites_=std::move(nextSites);
     }
-    L::Macro replay(const G::State& s,const Record& r)const{
-        Nat cost=0;for(const auto& w:r.first)cost+=2*w.repeats;
-        auto m=L::step(layout_,s,cost);
+    static Nat recordClock(const Record& r){
+        Nat cost=0;for(const auto& w:r.first)cost+=2*w.repeats;return cost;
+    }
+    std::optional<L::Macro> produce(const G::State& s,const Nat& cap,
+                                    const std::optional<Nat>& query=std::nullopt,
+                                    std::optional<G::State>* point=nullptr)const{
+        if(!plan_){
+            auto m=L::step(layout_,s,cap);
+            if(m&&query&&point)*point=L::point(layout_,s,*m,*query);
+            return m;
+        }
+        L::need(L::boundary(layout_,s)&&s.pc<layout_.source.size()&&cap>=0,"literal source boundary");
+        auto m=plan_->run(s,cap,layout_.source[s.pc].op==T::Op::halt,query);
+        if(!m)return std::nullopt;
+        L::need(L::boundary(layout_,m->endpoint),"macro endpoint");
+        if(query&&point)*point=std::move(m->point);
+        return L::Macro{m->from,std::move(m->endpoint),std::move(m->segments),std::move(m->clock),m->halted};
+    }
+    L::Macro replay(const G::State& s,const Record& r,
+                    const std::optional<Nat>& query=std::nullopt,
+                    std::optional<G::State>* point=nullptr)const{
+        const Nat cost=recordClock(r);
+        auto m=produce(s,cost,query,point);
         require(m&&m->clock==cost&&m->segments==r.first&&m->halted==r.second,"wide canonical macro mismatch");
         return std::move(*m);
     }
 public:
-    explicit Session(W::Bytes source,L::Packing packing=L::Packing::dense,bool epochs=false)
+    explicit Session(W::Bytes source,L::Packing packing=L::Packing::dense,bool epochs=false,
+                     Execution execution=Execution::original)
       :source_(std::move(source)),input_(typed_cfg::decode(source_)),
        layout_(L::compile(input_.program,input_.seed.regs.size(),input_.seed.memory.size(),packing,epochs)),
        state_(L::seed(layout_,input_.seed)),observed_(input_.seed){
         require(L::sourceMatches(layout_,state_,observed_,sites_),"wide seed source relation");
+        if(execution==Execution::cached)plan_=std::make_shared<const fractran::source_drain::MacroPlan>(layout_);
     }
     const auto& state()const{return state_;}
     const auto& observed()const{return observed_;}
@@ -85,7 +112,7 @@ public:
         require(cap>=0&&width(cap),"wide macro budget");
         if(stopped())return false;
         require(records_.size()<maxMacros,"wide macro count");
-        auto m=L::step(layout_,state_,cap);if(!m)return false;
+        auto m=produce(state_,cap);if(!m)return false;
         accept(std::move(*m));return true;
     }
     bool observe(std::size_t count,const Nat& cap){
@@ -142,8 +169,13 @@ public:
         if(k<0||k>clock_)return std::nullopt;
         auto s=L::seed(layout_,input_.seed);
         for(const auto& r:records_){
+            const Nat cost=recordClock(r);
+            if(k<=cost){
+                std::optional<G::State> q;
+                (void)replay(s,r,k,&q);
+                require(bool(q),"wide point missing");return q;
+            }
             auto m=replay(s,r);
-            if(k<=m.clock)return L::point(layout_,s,m,k);
             k-=m.clock;s=std::move(m.endpoint);
         }
         return k==0?std::optional<G::State>(s):std::nullopt;
@@ -179,13 +211,13 @@ public:
         require(out.size()<=maxBytes,"wide checkpoint bytes");
         return out;
     }
-    static Session decode(const W::Bytes& bytes){
+    static Session decode(const W::Bytes& bytes,Execution execution=Execution::original){
         require(bytes.size()>=14&&bytes.size()<=maxBytes,"wide checkpoint size");
         require(bytes[0]=='H'&&bytes[1]=='F'&&bytes[2]=='L'&&bytes[3]=='C'&&(bytes[4]==1||bytes[4]==2)&&bytes[5]<=1,"wide checkpoint schema");
         std::size_t len=0;for(std::size_t i=6;i<10;++i)len=(len<<8)|bytes[i];
         require(len<=250004&&len<=bytes.size()-14,"source length");
         Session h(W::Bytes(bytes.begin()+10,bytes.begin()+10+len),
-                  bytes[5]?L::Packing::padded:L::Packing::dense,bytes[4]==2);
+                  bytes[5]?L::Packing::padded:L::Packing::dense,bytes[4]==2,execution);
         auto lim=limits();auto w=W::unpack(W::Bytes(bytes.begin()+10+len,bytes.end()),lim);
         W::Cursor c{w,lim};require(c.take()==0&&c.take()==1&&c.take()==-1,"wide trace schema");
         const auto& table=h.layout_.base.rules;
@@ -220,10 +252,10 @@ public:
     void publish(const std::filesystem::path& path,const std::filesystem::path& temp)const{
         const auto bytes=encode();publishBytes(path,temp,std::string(bytes.begin(),bytes.end()));
     }
-    static Session read(const std::filesystem::path& path){
+    static Session read(const std::filesystem::path& path,Execution execution=Execution::original){
         std::ifstream in(path,std::ios::binary);require(bool(in),"wide checkpoint open");
         W::Bytes bytes;char b;while(in.get(b)){require(bytes.size()<maxBytes,"wide checkpoint read bound");bytes.push_back(static_cast<std::uint8_t>(b));}
-        require(in.eof()&&!in.bad(),"wide checkpoint read");return decode(bytes);
+        require(in.eof()&&!in.bad(),"wide checkpoint read");return decode(bytes,execution);
     }
 };
 } // namespace dashi::native::wide_cfg
