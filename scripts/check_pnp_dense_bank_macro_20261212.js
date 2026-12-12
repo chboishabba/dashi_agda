@@ -57,4 +57,17 @@ function rootGuardCampaign(D,C){
  }
  return results
 }
-module.exports={denseBankAudit,ownerTrace,rootGuardCampaign};
+function sharedDelayCampaign(D,C,A={ownerTrace}){
+ const ck=(x,m)=>{if(!x)throw Error(m)},taut=i=>[7,[2,i],[5,[2,i]]],out=[];
+ for(let n=1;n<=7;n++){
+  let G=taut(n);for(let j=n-1;j>=1;j--)G=[6,taut(j),G];let w=C.encode([7,taut(0),G]),Q=C.lower(w),groups=Q.N.map(o=>Q.cols.filter((_,v)=>Q.meta[v].node===o.id)),root=Q.meta.filter(m=>m.node===0),shared=Q.N.findIndex(o=>o.t===8&&o.label===0);
+  ck(w.length===3*n*n+24*n+18&&shared>0,"original encoding");
+  let z=A.ownerTrace(Q.rows,groups,(g,j)=>g===0&&root[j].out===0),start=z.events.findIndex(e=>e.kind==="try"&&e.g===0&&e.j===1),end=z.events.findIndex((e,i)=>i>start&&e.kind==="try"&&e.g===0&&e.j===2);
+  ck(start>=0&&end>start&&z.found,"root order");let a=z.events.slice(start,end).filter(e=>e.kind==="check"&&e.g===shared);ck(a.length===2*3**n&&a.every(e=>!e.ok),"delayed shared owner");
+  let row={n,L:w.length,failedFirstShared:a.length,totalTrials:z.tries};
+  if(n===1){let p=D.run(D.compile(true),w,1e8);ck(p.status==="WITNESS"&&p.trialCount===z.tries,"literal shared delay");row.literalSteps=p.steps;row.literalTrials=p.trialCount}
+  out.push(row)
+ }
+ return out
+}
+module.exports={denseBankAudit,ownerTrace,rootGuardCampaign,sharedDelayCampaign};
