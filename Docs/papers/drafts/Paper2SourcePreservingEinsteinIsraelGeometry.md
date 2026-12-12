@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Actual bump Cauchy radius delta/2 gives Gevrey A=4 instead of 64/3. Original Fourier b=(log4)sqrt(eps/16). Explicit conditional weighted hierarchy Gamma,Ftot recipe reuses original K=1 coefficient cap recurrence, q_j=12 bump_bounds(7), diagonal cancellation and scaled strict lower blocks. No numeric cap-array replay or actual coupled solver.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Actual original radial source tail improves to stretched exponential using explicit Cauchy complex disk Gevrey-2 bound and p=floor sqrt(epsilon |k|/(4*(64/3))). Existing scalar H7 polynomial modal envelope then integrates to explicit incomplete-gamma polynomial times exp(-2b sqrt K). Actual hierarchy constant, smooth original IBVP and full coupled receiver still unpaid.

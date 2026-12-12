@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Actual E_N'=-2nu D_N, E_N²→e² in L1 imply E_N D_N dt→-d(e²)/(4nu)=bar e nu_D on interior tests, bar e=(e_l+e_r)/2. Fixed-mode uniform convergence gives E_NR D_N exact limit (bar e-||P_R u||²)nu_D. Thus mu<=4K h_bar xi. At jump J=e_l-e_r, h_bar=h_l-J/2, and if ||u||²=e_r then mu({t})<=K J²/nu. Combine by measure meet with pass59 harmonic bound, not multiplication. No arbitrary-data unweighted XD.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Original high/high min(e_+D_-,e_-D_+)<=E_high D_+D_-/(D_++D_-), exact optimal given total high energy. Harmonic term equals inf_theta theta²D_+ +(1-theta)²D_-. Continuous theta test, pass58 upper envelope, and density approximation give mu<=16K h p(1-p) xi with p=d xi_+/d xi, xi=xi_++xi_-. Thus both helicity excess densities and positive instantaneous energy gap are necessary for this weighted defect. No proof of their exclusion, unweighted XD or Clay continuation.

@@ -12,6 +12,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Actual compact first-Tits generators now supply explicit 78 independent skew-Hermitian norm infinitesimals: su3³ and 27 cyclic conjugates of G with transposed partners. Under existing rank651 receipt span is full cubic Lie algebra on literal 27. Finite operator model only; physical state/local net/OS/Stone unresolved.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 The actual first-Tits finite compact actor algebra from SU3³ and S=G-G^T (G of pass58) contains every matrix unit by block/clock projectors, shifts and cross-block transport. This supplies a literal full M27 finite operator source and trace ensemble readout on that model, not physical vacuum, local algebra or OS/Stone.

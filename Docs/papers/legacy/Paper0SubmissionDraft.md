@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Actual NS energy-square chain rule yields exact high-energy times dissipation measure, sharpening the previous left-envelope defect to mu<=4K h_bar xi, h_bar=(e_l+e_r)/2-||u||². No general strict absorber or physical closure.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Actual NS weighted critical defect obeys sharp harmonic common-helicity bound mu<=16K h p(1-p) xi, p=d xi_+/d xi, h instantaneous left energy gap. This refines the total dissipation envelope; no general physical strict margin.

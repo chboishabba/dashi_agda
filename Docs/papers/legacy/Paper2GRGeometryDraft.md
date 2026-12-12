@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Original radial bump Cauchy radius delta/2 and partial fractions yield |F^(p)|<=e 4^p(p!)², improves Fourier exponential coefficient by 4/sqrt3 over pass59. Original conditional scalar hierarchy, not continuum GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Original F8 compact radial source has explicit Gevrey-2 bound |F^(p)|<=e(64/3)^p(p!)² by Cauchy disks of radius (1-u²)/8. Optimized original odd Fourier integration yields |c(k)|<=32pi e epsilon^6 |k|³ exp[-b sqrt(|k|)], b=(log4)sqrt(epsilon/(4*(64/3))). Conditional scalar short-slab only.

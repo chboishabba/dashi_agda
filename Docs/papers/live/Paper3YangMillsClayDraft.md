@@ -165,6 +165,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Latest specialist #1589 53ae539d TG65–67 actual balanced physical cell: relative excess E=2L0-L+-L-, original coherent first contrast and signed midpoint defect BC5. Sharp slow two-state control shows L0/D positive and chi→0 but E/D→0. Common conditional loss cannot pay relative sign. TG63–64 retained, P.408 sole L5; no new physical margin.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Specialist TG64 at 429c09e8 combines both JS3 E-A mismatch terms into one actual smooth link test with value/gradient zero on diagonal and Laplacian z|grad ell|²/4-grad ell·(g grad f-f grad g)/2. Signed first-moment correction and explicit fourth-derivative remainder; no integrated witness-relative derivative bound or favourable complete response. P.408 sole L5, both flags false.

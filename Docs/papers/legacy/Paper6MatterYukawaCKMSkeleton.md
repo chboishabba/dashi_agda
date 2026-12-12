@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+Explicit compact first-Tits 78-direction basis consumes original 27 norm and cyclic action, under existing rank receipt spans full cubic Lie algebra. Same-model family metric restriction retained; physical gauge choice, broken kinetic normalization and CKM calibration unpaid.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 On the constructed compact first-Tits actor group (SU3³ plus S,T), scalar 27 commutant implies F copies have common invariant positive family metric K⊗I27 rather than three independent block metrics. Nontrivial split unipotent cannot be unitary in any positive metric. Actual broken physical kinetic, family operator calibration and weak basis remain.

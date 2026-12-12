@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 60 — 13 December 2026
+
+27 actual cyclic trinification conjugates of G and their transposes have distinct weights ±(A_a+B_b+C_c) and disjoint support. Together with sl3³ dimension24 they give explicit 78 complex norm directions; compact S,T pairs give 78 real skew-Hermitian directions. Existing local rank651 receipt supplies upper bound at its audited scope, not global group/DHR identification.
+
+[Proof and scope](../../proofs/Portfolio60EnergyJumpCompactRootsLocalInverse20261213.md).
+
 ### Portfolio pass 59 — 13 December 2026
 
 Actual G and G^T are cubic norm infinitesimals (literal sparse polynomial zero). S=G-G^T and T=i(G+G^T) skew Hermitian and norm-preserving flows; together with SU3³ compact closure gives irreducible 27 and scalar commutant. All 729 matrix units explicitly generated. This is finite compact model, not global compact E6 identification or physical localized DHR.
