@@ -197,3 +197,96 @@ historyCollision = F.nonFactorabilityWitness beforeAct afterAct
 canonicalAllyship = Ally.canonicalParentAllyshipMultiObserverBridge
 canonicalAuthority = Authority.canonicalFamilyAgencyAuthorityBoundary
 canonicalTime = Time.canonicalTemporalLineageOwner
+
+
+-- A stronger three-channel source interpretation, keeping primary voice,
+-- disclosure-mediated evidence and own allyship observation distinct.
+-- An unknown mediated report does not imply unknown primary experience.
+record PrimaryChannel : Set where
+  constructor primary
+  field primaryAnswer : Answer
+
+record VicariousChannel : Set where
+  constructor vicarious
+  field disclosedAnswer : Answer
+
+record AdjacentChannel : Set where
+  constructor adjacent
+  field ownAnswer : Answer
+
+record ThreeChannelSituation : Set where
+  constructor threeChannels
+  field
+    primaryChannel : PrimaryChannel
+    vicariousChannel : VicariousChannel
+    adjacentChannel : AdjacentChannel
+
+open ThreeChannelSituation public
+
+mediatedQuestion : ThreeChannelSituation → Answer
+mediatedQuestion x = VicariousChannel.disclosedAnswer (vicariousChannel x)
+
+adjacentQuestion : ThreeChannelSituation → Answer
+adjacentQuestion x = AdjacentChannel.ownAnswer (adjacentChannel x)
+
+threeChannelSquare : G.GovernedSquare
+threeChannelSquare = record
+  { A = ThreeChannelSituation
+  ; B = VicariousChannel ; C = AdjacentChannel ; D = Answer
+  ; top = vicariousChannel ; left = adjacentChannel
+  ; right = VicariousChannel.disclosedAnswer
+  ; bottom = AdjacentChannel.ownAnswer
+  ; Commutes = λ x → mediatedQuestion x ≡ adjacentQuestion x
+  ; Residual = λ _ → Comparison
+  ; comparisonNeverMeansTruth = true ; residualPromotesTruth = false
+  }
+
+threeChannelResidual : G.ResidualSquareWitness threeChannelSquare
+threeChannelResidual = G.residualSquareWitness
+  (λ x → compare (mediatedQuestion x) (adjacentQuestion x))
+
+hiddenPrimaryYes hiddenPrimaryNo : ThreeChannelSituation
+hiddenPrimaryYes = threeChannels (primary yes) (vicarious unknown) (adjacent yes)
+hiddenPrimaryNo = threeChannels (primary no) (vicarious unknown) (adjacent yes)
+
+record ParentalView : Set where
+  constructor parentalView
+  field mediated : VicariousChannel
+        own : AdjacentChannel
+
+parentalObserve : ThreeChannelSituation → ParentalView
+parentalObserve x = parentalView (vicariousChannel x) (adjacentChannel x)
+
+primaryQuestion : ThreeChannelSituation → Answer
+primaryQuestion x = PrimaryChannel.primaryAnswer (primaryChannel x)
+
+differentPrimary : primaryQuestion hiddenPrimaryYes ≡ primaryQuestion hiddenPrimaryNo → ⊥
+differentPrimary ()
+
+parentalViewCollision : F.NonFactorabilityWitness parentalObserve primaryQuestion
+parentalViewCollision = F.nonFactorabilityWitness hiddenPrimaryYes hiddenPrimaryNo refl differentPrimary
+
+parentalViewInsufficient : F.FactorsThrough parentalObserve primaryQuestion → ⊥
+parentalViewInsufficient = F.witnessRulesOutEveryFlatFactorisation parentalViewCollision
+
+-- For the whole synthetic authority carrier, the current-choice view
+-- commutes; the historical view need not.
+choiceSquare : G.GovernedSquare
+choiceSquare = record
+  { A = Stage ; B = Stage ; C = Stage ; D = Stage
+  ; top = refresh ; left = perform ; right = perform ; bottom = refresh
+  ; Commutes = λ x → perform (refresh x) ≡ refresh (perform x)
+  ; Residual = λ x → history (perform (refresh x)) ≡ history (refresh (perform x)) → ⊥
+  ; comparisonNeverMeansTruth = true ; residualPromotesTruth = false
+  }
+
+recordedChoiceCommutes : (x : Stage) →
+  recordedChoice (G.TopRight choiceSquare x) ≡ recordedChoice (G.LeftBottom choiceSquare x)
+recordedChoiceCommutes (stage permits permits h) = refl
+recordedChoiceCommutes (stage permits refuses h) = refl
+recordedChoiceCommutes (stage refuses permits h) = refl
+recordedChoiceCommutes (stage refuses refuses h) = refl
+
+choiceSquareNotGloballyCommuting : G.CommutingSquareWitness choiceSquare → ⊥
+choiceSquareNotGloballyCommuting w =
+  differentHistory (cong history (G.commutes w lateRefusal))
