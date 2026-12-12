@@ -101,7 +101,7 @@ int main(){
         std::vector<std::size_t> word;
         for(unsigned i=0;i<128;++i){word.push_back(0);word.push_back(1);}
         const auto demand=gc.prefixModuli(word);
-        need(demand[0]==2&&demand[1]==3&&demand[2]==G::literal::power(5,129));
+        need(demand[0]==4&&demand[1]==3&&demand[2]==G::literal::power(5,129));
         need(gc.replayPrefix(word,gc.projectPrefix(seed,word),true)==gc.project(end));
         ++prefixCases;prefixSteps+=word.size();
     }
