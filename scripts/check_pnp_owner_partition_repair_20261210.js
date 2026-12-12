@@ -211,8 +211,29 @@ function splitPort(P,pay){
  parts.sort((a,b)=>{pay();return a.P.cols.length-b.P.cols.length||a.P.rows.length-b.P.rows.length});
  return parts
 }
+function separatorPort(P,cap,width,engine){
+ let work=0,stats={separatorWidth:0,separatorRows:0,separatorPivots:0},q=0;
+ const pay=(n=1)=>{if(!Number.isSafeInteger(n)||n<0)throw Error("separator charge");if(n>cap-work)throw "local port cap";work+=n};
+ const stop=(status,extra={})=>({status,work,q,stats,...extra});
+ try{
+  const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i+1])),H=P.rows.map(row=>{pay(1+row.length);return row.map(v=>ix.get(v))}),adj=Array.from({length:V+1},()=>[]);pay(V+1);
+  for(const row of H){pay();if(row.length===0)return stop("EMPTY",{reason:"empty row"});if(row.length===2){const [a,b]=row;adj[a].push(b);adj[b].push(a);pay(2)}}
+  const forms=Array(V+1),free=[];pay(V+1);
+  for(let v=1;v<=V;v++){pay();if(forms[v])continue;const g=++q,Q=[v];free.push(g);forms[v]={a:[g],b:0};
+   for(let i=0;i<Q.length;i++){let u=Q[i];for(const t of adj[u]){pay();if(forms[t]){if(forms[t].a[0]!==g||forms[t].b===forms[u].b)return stop("EMPTY",{reason:"odd phase"})}else{forms[t]={a:[g],b:1-forms[u].b};Q.push(t)}}}
+  }
+  // Cheap exact-scope admission before allocating any truth table.
+  for(const row of H){let S=new Set();for(const v of row){pay();S.add(forms[v].a[0])}if(S.size>width+1)return stop("UNKNOWN",{reason:"separator input width"})}
+  const z=engine(null,V,H,forms,free,{pay},stats,width,false,true);
+  if(!z.y)return stop(["separator local obstruction","separator obstruction"].includes(z.reason)?"EMPTY":"UNKNOWN",{reason:z.reason});
+  let witness=0n,W=1+Math.ceil((R+V)/32);
+  for(let v=1;v<=V;v++){pay(W);if(z.y[v])witness|=1n<<BigInt(v-1)}
+  for(const row of H){let n=0;for(const v of row){pay();n+=z.y[v]}if(n!==1)throw Error("separator original projected row")}
+  return stop("WITNESS",{witness:String(witness)})
+ }catch(e){if(e==="local port cap")return stop("UNKNOWN",{reason:e});throw e}
+}
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0,portSepCalls:0,portSepWidth:0,portSepRows:0,portSepPivots:0,portSepRefused:0,portSepFree:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -284,7 +305,11 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
     if(!z.skip){chart.portComponents+=z.paired;chart.portCommon+=z.commonRows;chart.portRemoved+=z.removed;
      const allowance=Math.min(cap-work,chartOptions.port.cap);
      let q;
-     if(chartOptions.port.split){
+     if(chartOptions.port.separatorWidth!==undefined){
+      const engine=require('./check_pnp_rooted_hypergraph_trade_20261208.js').separatorFabric;chart.portSepCalls++;
+      const a=separatorPort(z.P,allowance,chartOptions.port.separatorWidth,engine);ck(a.work<=allowance,'separator child cap');spend(a.work);chart.portSearchMax=Math.max(chart.portSearchMax,a.work);chart.portSepWidth=Math.max(chart.portSepWidth,a.stats.separatorWidth);chart.portSepRows+=a.stats.separatorRows;chart.portSepPivots+=a.stats.separatorPivots;chart.portSepFree+=a.q;
+      if(a.status==='EMPTY'){chart.portDead++;return fail()}if(a.status==='UNKNOWN')chart.portSepRefused++;q=a;
+     }else if(chartOptions.port.split){
       let left=allowance,word=0n,ok=true;const subpay=(n=1)=>{ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(left),'port allowance integer');if(n>left)throw 'port local budget';spend(n);left-=n};
       try{const factors=splitPort(z.P,subpay);chart.portFactors+=factors.length;
       if(chartOptions.port.requireSplit&&factors.length<2){chart.portGateSkips++;ok=false}
@@ -702,5 +727,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,phaseQuotient,splitPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
