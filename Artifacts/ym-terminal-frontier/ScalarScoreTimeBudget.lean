@@ -604,3 +604,34 @@ theorem componentRoughScoreAbsorption (b l x : ℝ)
   exact mul_le_mul_of_nonneg_right hsq hx
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG73: the exact primal-dual scalar energy, once the block constraints
+and saturation have been established in the analytical owner. -/
+theorem antipodalStarDualSaturation (m s q : ℝ)
+    (h : q = s) : m-q/2 = m-s/2 := by rw [h]
+
+/-- Complete neighbouring classical profile, including every affected
+singleton and untouched plaquette. -/
+theorem antipodalCompleteProfile (c t : ℝ) :
+    32*(1-c)*(c+2)+24*(1-c)+24*(1-t) =
+      (1-c)*(32*c+88)+24*(1-t) := by ring
+
+/-- Even branch simplification. -/
+theorem antipodalEvenProfile (c : ℝ) :
+    (1-c)*(32*c+88)+24*(1-c) = (1-c)*(32*c+112) := by ring
+
+/-- Odd branch cannot lower the complete profile on the admitted curve. -/
+theorem antipodalOddSlope (c s : ℝ)
+    (hc : 0 ≤ c) (hs : 0 < s) (hcs : c ≤ s) :
+    0 < (64*c+56)*s-24*c := by
+  nlinarith [mul_nonneg hc (le_of_lt hs)]
+
+/-- Replacing a smooth classical trial by its true minimum moves the
+difference into the same signed residual, not a second score. -/
+theorem antipodalScoreReplacement (u a m r : ℝ) :
+    u-a-r = u-m-(r+a-m) := by ring
+
+end DASHI.YM.ScalarScoreTime

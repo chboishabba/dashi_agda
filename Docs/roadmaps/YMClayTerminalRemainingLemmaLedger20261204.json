@@ -2410,5 +2410,15 @@
     "validation": "1188 local checks; SVG rendered and inspected; Lean scalar source-written only; no kernel/CI.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestAntipodalClassicalTG73": {
+    "entryHead": "c88f5fda0fcc4c0b426c48f5fde8cae9d2d9d286",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg73--antipodal-five-exact-nonlinear-classical-star-dual-and-complete-retained-profile-response",
+    "derived": "Exact SU2 regular quaternion star dual, chiral antipodal branch minimum and literal complete retained one/two-root profile AP1–3; neighbouring terms reverse isolated descending slope.",
+    "remaining": "Actual signed normalized collective response E[Phi A_min], geometry-dependent mark offsets and physical midpoint margin; no gap or intrinsic scale proved.",
+    "validation": "3564 local checks, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

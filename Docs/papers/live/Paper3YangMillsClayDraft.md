@@ -4376,3 +4376,8 @@ Entry #1589 c8d7a43d. [Analytical owner](../../physics/YMClayP408RetainedBridgeA
 ### TG72 — complete component neutral score
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg72--complete-p98-component-score-and-marked-tangent-cancellation). The inherited P.98 singleton and interacting star Morse integral has leading entropy cancellation under the actual isotropic coupling derivative; weighted plaquette source derivatives inherit the cancellation in their tangent, not their value. CS1–4 retain the original normalized paired response and improve the local generated score to O(beta^-2) with the original joint moment, but the collective signed physical interaction and L5 remain open. 1188 checks PASS, Lean scalar source-written only; both Clay flags false.
+
+
+### TG73 — antipodal nonlinear classical component and whole-profile restriction
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg73--antipodal-five-exact-nonlinear-classical-star-dual-and-complete-retained-profile-response). Exact quaternion diagonal dual certificate saturates on the original regular root-star branch. A chiral antipodal connection has classical branch switch 24(1-max(c,s)); literal neighbouring singleton and untouched faces reverse the isolated descending slope in the complete retained profile. AP3 retains the actual complete signed classical score and mark offsets. 3564 local controls PASS, Lean scalar source-written only; physical normalized collective response, L5 and both Clay flags remain open/false.
