@@ -153,3 +153,128 @@ omittedMass h j p q
         | massAdd (H.conv p j) (H.conv p q)
         | massProduct h q | massProduct p j | massProduct p q =
   solve (mass h List.∷ mass j List.∷ mass p List.∷ mass q List.∷ List.[])
+
+
+-- §140: original three-incidence columns. The seam labels are Boolean
+-- contributions, not arbitrary elements of the field.
+module TripleRegion where
+  open import Agda.Builtin.Nat using (_+_)
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+
+  residue : Nat → TriTruth
+  residue zero = tri-low
+  residue (suc n) = F.triAdd tri-mid (residue n)
+
+  tripleCount : Nat → Nat
+  tripleCount zero = zero
+  tripleCount (suc n) = suc (suc (suc (tripleCount n)))
+
+  threeStep : ∀ t →
+    F.triAdd tri-mid (F.triAdd tri-mid (F.triAdd tri-mid t)) ≡ t
+  threeStep tri-low = refl
+  threeStep tri-mid = refl
+  threeStep tri-high = refl
+
+  residueAdd : ∀ m n → residue (m + n) ≡ F.triAdd (residue m) (residue n)
+  residueAdd zero n = sym (F.triAdd-identityˡ (residue n))
+  residueAdd (suc m) n =
+    trans (cong (F.triAdd tri-mid) (residueAdd m n))
+      (F.triAdd-assoc tri-mid (residue m) (residue n))
+
+  tripleZero : ∀ n → residue (tripleCount n) ≡ tri-low
+  tripleZero zero = refl
+  tripleZero (suc n) = trans (threeStep (residue (tripleCount n))) (tripleZero n)
+
+  -- Exact integer incidence counting must supply this premise. Field
+  -- consistency alone is not a Boolean exact-cover witness.
+  seamNormal : ∀ m k n → m + k ≡ tripleCount n →
+    F.triAdd (residue m) (residue k) ≡ tri-low
+  seamNormal m k n eq =
+    trans (sym (residueAdd m k)) (trans (cong residue eq) (tripleZero n))
+
+  closedMismatch : ∀ m n → (residue m ≡ tri-low → ⊥) →
+    m ≡ tripleCount n → ⊥
+  closedMismatch m n bad eq = bad (trans (cong residue eq) (tripleZero n))
+
+  bit : Bool → TriTruth
+  bit false = tri-low
+  bit true = tri-mid
+
+  oneSeam : ∀ t b → F.triAdd t (bit b) ≡ tri-low → bit b ≡ F.triNeg t
+  oneSeam tri-low false refl = refl
+  oneSeam tri-low true ()
+  oneSeam tri-mid false ()
+  oneSeam tri-mid true ()
+  oneSeam tri-high false ()
+  oneSeam tri-high true refl = refl
+
+  noOneSeam : ∀ b → F.triAdd tri-mid (bit b) ≡ tri-low → ⊥
+  noOneSeam false ()
+  noOneSeam true ()
+
+
+-- §141: the Boolean lift guard is strictly stronger than ternary
+-- compatibility. A same-phase degree-two closing edge yields x+x=1,
+-- hence x=2. The original row-exhaustion owner supplies the Boolean
+-- alternatives; no new proof receipt authority is required.
+module ForcedNonBoolean where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+
+  doubleOne : ∀ x → F.triAdd x x ≡ tri-mid → x ≡ tri-high
+  doubleOne tri-low ()
+  doubleOne tri-mid ()
+  doubleOne tri-high refl = refl
+
+  closingEdge : ∀ x y → x ≡ y →
+    F.triAdd x y ≡ tri-mid → x ≡ tri-high
+  closingEdge x .x refl eq = doubleOne x eq
+
+  noBooleanTwo : ∀ b → TripleRegion.bit b ≡ tri-high → ⊥
+  noBooleanTwo false ()
+  noBooleanTwo true ()
+
+  samePhaseImpossible : ∀ (b c : Bool) →
+    TripleRegion.bit b ≡ TripleRegion.bit c →
+    F.triAdd (TripleRegion.bit b) (TripleRegion.bit c) ≡ tri-mid → ⊥
+  samePhaseImpossible b c same edge =
+    noBooleanTwo b (closingEdge (TripleRegion.bit b)
+      (TripleRegion.bit c) same edge)
+
+-- §143: one fixed physical/original target at all decomposition nodes.
+-- Complement of a child includes its sibling AND the outside carrier.
+module GlobalComplement where
+  assocV : ∀ {n} (a b c : V n) →
+    addV (addV a b) c ≡ addV a (addV b c)
+  assocV [] [] [] = refl
+  assocV (a ∷ as) (b ∷ bs) (c ∷ cs) =
+    cong₂ _∷_ (sym (F.triAdd-assoc a b c)) (assocV as bs cs)
+
+  commV : ∀ {n} (a b : V n) → addV a b ≡ addV b a
+  commV [] [] = refl
+  commV (a ∷ as) (b ∷ bs) =
+    cong₂ _∷_ (F.triAdd-comm a b) (commV as bs)
+
+  leftOutside : ∀ {n} (a b c t : V n) →
+    addV (addV a b) c ≡ t → addV b c ≡ minusV t a
+  leftOutside a b c t eq =
+    uniqueRight (trans (sym (assocV a b c)) eq)
+
+  rightOutside : ∀ {n} (a b c t : V n) →
+    addV (addV a b) c ≡ t → addV a c ≡ minusV t b
+  rightOutside a b c t eq =
+    leftOutside b a c t
+      (trans (cong (λ s → addV s c) (commV b a)) eq)
+
+  doubleMinusZero : ∀ {n} (s : V n) →
+    minusV (zeroV n) (minusV (zeroV n) s) ≡ s
+  doubleMinusZero [] = refl
+  doubleMinusZero (tri-low ∷ xs) =
+    cong (tri-low ∷_) (doubleMinusZero xs)
+  doubleMinusZero (tri-mid ∷ xs) =
+    cong (tri-mid ∷_) (doubleMinusZero xs)
+  doubleMinusZero (tri-high ∷ xs) =
+    cong (tri-high ∷_) (doubleMinusZero xs)
+
+

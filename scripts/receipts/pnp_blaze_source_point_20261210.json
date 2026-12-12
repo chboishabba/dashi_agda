@@ -1,0 +1,384 @@
+{
+  "checker": "dc6e11c63b71b2c73cfa7ad7072dcbba344e805f",
+  "receiver": "5fd04558b11173b2f5d5e7fe4340ee5c5fb50fb9",
+  "cp": {
+    "checks": 72,
+    "refused": 24,
+    "tamper": 120,
+    "rows": [
+      {
+        "n": 3,
+        "weight": 1,
+        "rank": "0",
+        "open": null,
+        "prefix": 5,
+        "terminal": 30,
+        "old": 5
+      },
+      {
+        "n": 3,
+        "weight": 1,
+        "rank": "4",
+        "open": null,
+        "prefix": 10,
+        "terminal": 40,
+        "old": 10
+      },
+      {
+        "n": 3,
+        "weight": 1,
+        "rank": "8",
+        "open": null,
+        "prefix": 15,
+        "terminal": 50,
+        "old": 15
+      },
+      {
+        "n": 3,
+        "weight": 2,
+        "rank": "0",
+        "open": null,
+        "prefix": 7,
+        "terminal": 42,
+        "old": 7
+      },
+      {
+        "n": 3,
+        "weight": 2,
+        "rank": "11",
+        "open": null,
+        "prefix": 7,
+        "terminal": 63,
+        "old": 7
+      },
+      {
+        "n": 3,
+        "weight": 2,
+        "rank": "21",
+        "open": null,
+        "prefix": 21,
+        "terminal": 70,
+        "old": 21
+      },
+      {
+        "n": 9,
+        "weight": 1,
+        "rank": "0",
+        "open": null,
+        "prefix": 11,
+        "terminal": 198,
+        "old": 11
+      },
+      {
+        "n": 9,
+        "weight": 1,
+        "rank": "3280",
+        "open": null,
+        "prefix": 22,
+        "terminal": 286,
+        "old": 22
+      },
+      {
+        "n": 9,
+        "weight": 1,
+        "rank": "6560",
+        "open": null,
+        "prefix": 33,
+        "terminal": 374,
+        "old": 33
+      },
+      {
+        "n": 9,
+        "weight": 2,
+        "rank": "0",
+        "open": null,
+        "prefix": 13,
+        "terminal": 234,
+        "old": 13
+      },
+      {
+        "n": 9,
+        "weight": 2,
+        "rank": "43691",
+        "open": null,
+        "prefix": 13,
+        "terminal": 429,
+        "old": 13
+      },
+      {
+        "n": 9,
+        "weight": 2,
+        "rank": "87381",
+        "open": null,
+        "prefix": 40,
+        "terminal": 443,
+        "old": 40
+      },
+      {
+        "n": 27,
+        "weight": 1,
+        "rank": "0",
+        "open": null,
+        "prefix": 30,
+        "terminal": 1578,
+        "old": 30
+      },
+      {
+        "n": 27,
+        "weight": 1,
+        "rank": "1270932914164",
+        "open": null,
+        "prefix": 62,
+        "terminal": 2382,
+        "old": 62
+      },
+      {
+        "n": 27,
+        "weight": 1,
+        "rank": "2541865828328",
+        "open": null,
+        "prefix": 93,
+        "terminal": 3158,
+        "old": 93
+      },
+      {
+        "n": 27,
+        "weight": 2,
+        "rank": "0",
+        "open": null,
+        "prefix": 32,
+        "terminal": 1695,
+        "old": 32
+      },
+      {
+        "n": 27,
+        "weight": 2,
+        "rank": "3002399751580331",
+        "open": null,
+        "prefix": 34,
+        "terminal": 3375,
+        "old": 34
+      },
+      {
+        "n": 27,
+        "weight": 2,
+        "rank": "6004799503160661",
+        "open": null,
+        "prefix": 102,
+        "terminal": 3409,
+        "old": 102
+      },
+      {
+        "n": 81,
+        "weight": 1,
+        "rank": "0",
+        "open": null,
+        "prefix": 82,
+        "terminal": 13038,
+        "old": 82
+      },
+      {
+        "n": 81,
+        "weight": 1,
+        "rank": "73904414707172961658041605103191648800",
+        "open": null,
+        "prefix": 172,
+        "terminal": 19940,
+        "old": 172
+      },
+      {
+        "n": 81,
+        "weight": 1,
+        "rank": "147808829414345923316083210206383297600",
+        "open": null,
+        "prefix": 258,
+        "terminal": 26542,
+        "old": 258
+      },
+      {
+        "n": 81,
+        "weight": 2,
+        "rank": "0",
+        "open": null,
+        "prefix": 90,
+        "terminal": 14095,
+        "old": 90
+      },
+      {
+        "n": 81,
+        "weight": 2,
+        "rank": "974334424887268612135789888477522013103955028651",
+        "open": null,
+        "prefix": 94,
+        "terminal": 28725,
+        "old": 94
+      },
+      {
+        "n": 81,
+        "weight": 2,
+        "rank": "1948668849774537224271579776955044026207910057301",
+        "open": null,
+        "prefix": 283,
+        "terminal": 28820,
+        "old": 283
+      }
+    ]
+  },
+  "sp": {
+    "random": 400,
+    "points": 3718,
+    "refused": 750,
+    "scales": [
+      {
+        "n": 9,
+        "weight": 1,
+        "count": "6561",
+        "work": 16555,
+        "peak": 6,
+        "groups": 18,
+        "eager": 9,
+        "arcs": 116,
+        "bytes": 4446
+      },
+      {
+        "n": 9,
+        "weight": 2,
+        "count": "87382",
+        "work": 20869,
+        "peak": 6,
+        "groups": 18,
+        "eager": 9,
+        "arcs": 139,
+        "bytes": 4681
+      },
+      {
+        "n": 27,
+        "weight": 1,
+        "count": "2541865828329",
+        "work": 141832,
+        "peak": 6,
+        "groups": 54,
+        "eager": 27,
+        "arcs": 386,
+        "bytes": 24971
+      },
+      {
+        "n": 27,
+        "weight": 2,
+        "count": "6004799503160662",
+        "work": 162473,
+        "peak": 6,
+        "groups": 54,
+        "eager": 27,
+        "arcs": 463,
+        "bytes": 25852
+      },
+      {
+        "n": 81,
+        "weight": 1,
+        "count": "147808829414345923316083210206383297601",
+        "work": 1186492,
+        "peak": 6,
+        "groups": 162,
+        "eager": 81,
+        "arcs": 1196,
+        "bytes": 173328
+      },
+      {
+        "n": 81,
+        "weight": 2,
+        "count": "1948668849774537224271579776955044026207910057302",
+        "work": 1368378,
+        "peak": 6,
+        "groups": 162,
+        "eager": 81,
+        "arcs": 1435,
+        "bytes": 176052
+      },
+      {
+        "n": 243,
+        "weight": 1,
+        "count": "29063214161986986067637023528620257232321357468243916695175073145996989031241146647825183302277227705597018408555209",
+        "work": 10481847,
+        "peak": 6,
+        "groups": 486,
+        "eager": 243,
+        "arcs": 3626,
+        "bytes": 1401098
+      },
+      {
+        "n": 243,
+        "weight": 2,
+        "count": "66597302406741167602807407568920881189303427043519384551662015138674597094821666562566530198687828718076307863923341288436223481158150086534190422",
+        "work": 12016273,
+        "peak": 6,
+        "groups": 486,
+        "eager": 243,
+        "arcs": 4351,
+        "bytes": 1410318
+      }
+    ]
+  },
+  "tests": [
+    {
+      "n": 9,
+      "retire": false,
+      "status": "WITNESS",
+      "work": 408171,
+      "count": "87382",
+      "peak": 758,
+      "archive": "87382"
+    },
+    {
+      "n": 9,
+      "retire": true,
+      "status": "WITNESS",
+      "work": 108330,
+      "count": "87382",
+      "peak": 6,
+      "archive": "87382"
+    },
+    {
+      "n": 27,
+      "retire": false,
+      "status": "UNKNOWN",
+      "work": 5999999,
+      "peak": 3060,
+      "reason": "states"
+    },
+    {
+      "n": 27,
+      "retire": true,
+      "status": "WITNESS",
+      "work": 615946,
+      "count": "6004799503160662",
+      "peak": 6,
+      "archive": "6004799503160662"
+    },
+    {
+      "n": 81,
+      "retire": false,
+      "status": "UNKNOWN",
+      "work": 5999982,
+      "peak": 1525,
+      "reason": "budget"
+    },
+    {
+      "n": 81,
+      "retire": true,
+      "status": "WITNESS",
+      "work": 4162094,
+      "count": "1948668849774537224271579776955044026207910057302",
+      "peak": 6,
+      "archive": "1948668849774537224271579776955044026207910057302"
+    }
+  ],
+  "regress": {
+    "history": 240,
+    "signed": 12,
+    "live": 1000,
+    "f3-global-conditioned": 153,
+    "f3-global-discovery": 140,
+    "f3-global": 334
+  }
+}

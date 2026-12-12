@@ -84,3 +84,58 @@ exactCoverSubsetNoGo columns excess contains selected rows column cover disjoint
 -- The carrier of neighbour columns must be actually supplied from the
 -- source and checked. A repeated finite orbit by itself says nothing
 -- about full-code gain or SAT truth.
+
+
+-- §142: the original Hall receipt may omit an outside column only
+-- when a named selected blocker actually conflicts with that column.
+-- The two selected contexts need not be identical; the blockers must
+-- be re-established in the context using the receipt.
+blockedNeighbourNoGo : ∀ {Variable Column : Set} {r : Nat}
+  (columns : Carrier.CompleteFiniteCarrier Column) →
+  PHP.carrierSize (Carrier.allNodes columns) < r →
+  (selected : Variable → Bool) →
+  (row : Fin.Fin r → Variable → Bool) →
+  (right : Column → Variable → Set) →
+  (inCore : Variable → Set) →
+  (conflict : Variable → Variable → Set) →
+  (∀ u → inCore u → selected u ≡ true) →
+  (∀ u v → conflict u v → selected u ≡ true → selected v ≡ true → ⊥) →
+  (∀ i v → row i v ≡ true →
+    (Σ Column (λ c → right c v)) ⊎
+    (Σ Variable (λ u → inCore u × conflict u v))) →
+  (cover : ∀ i → Σ Variable (λ v → selected v ≡ true × row i v ≡ true)) →
+  (∀ i j v → row i v ≡ true → row j v ≡ true → i ≡ j) →
+  (∀ c u v → right c u → right c v →
+    selected u ≡ true → selected v ≡ true → u ≡ v) → ⊥
+blockedNeighbourNoGo {Variable} {Column} {r} columns excess selected row right
+  inCore conflict holds exclude alternative cover disjoint capacity =
+  noCarrierInjection columns excess
+    (λ i → proj₁ (chosenNeighbour i))
+    injective
+  where
+    neighbour : ∀ i v → selected v ≡ true → row i v ≡ true →
+      Σ Column (λ c → right c v)
+    neighbour i v sv rv with alternative i v rv
+    ... | inj₁ witness = witness
+    ... | inj₂ (u , cu , uv) =
+      ⊥-elim (exclude u v uv (holds u cu) sv)
+
+    chosenNeighbour : ∀ i → Σ Column (λ c → right c (proj₁ (cover i)))
+    chosenNeighbour i =
+      neighbour i (proj₁ (cover i)) (proj₁ (proj₂ (cover i)))
+        (proj₂ (proj₂ (cover i)))
+
+    injective : ∀ i j →
+      proj₁ (chosenNeighbour i) ≡ proj₁ (chosenNeighbour j) → i ≡ j
+    injective i j same =
+      disjoint i j (proj₁ (cover i)) (proj₂ (proj₂ (cover i)))
+        (trans (cong (row j) equalVariable) (proj₂ (proj₂ (cover j))))
+      where
+        equalVariable : proj₁ (cover i) ≡ proj₁ (cover j)
+        equalVariable = capacity (proj₁ (chosenNeighbour i))
+          (proj₁ (cover i)) (proj₁ (cover j))
+          (proj₂ (chosenNeighbour i))
+          (subst (λ c → right c (proj₁ (cover j))) (sym same)
+            (proj₂ (chosenNeighbour j)))
+          (proj₁ (proj₂ (cover i))) (proj₁ (proj₂ (cover j)))
+

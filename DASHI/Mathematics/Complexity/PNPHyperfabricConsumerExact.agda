@@ -541,6 +541,34 @@ module CoreGeneration (Generation Var Id : Set)
   extensionClean t clean dec posting i active hit =
     posting i active (newHit i t clean active hit (dec i)) hit
 
+  -- §137: a negative certificate survives retirement, and only newly
+  -- published active entries or the added coordinate can introduce a hit.
+  publicationCandidate : ∀ {g h P} (Published : Id → Set) i t →
+    Clean g P → Active h i → Contained (Extend P t) i →
+    (Active h i → Active g i ⊎ Published i) →
+    (Member i t ⊎ (Member i t → ⊥)) →
+    Member i t ⊎ Published i
+  publicationCandidate {g} {h} {P} Published i t clean active hit cover dec
+    with cover active
+  ... | inj₁ old = inj₁ (newHit i t clean old hit dec)
+  ... | inj₂ fresh = inj₂ fresh
+
+  publicationExtensionClean : ∀ {g h P} (Published : Id → Set) t →
+    Clean g P →
+    (∀ i → Active h i → Active g i ⊎ Published i) →
+    (∀ i → Member i t ⊎ (Member i t → ⊥)) →
+    (∀ i → Active h i → Member i t → Contained (Extend P t) i → ⊥) →
+    (∀ i → Active h i → Published i → Contained (Extend P t) i → ⊥) →
+    Clean h (Extend P t)
+  publicationExtensionClean Published t clean cover dec posting journal i active hit
+    with publicationCandidate Published i t clean active hit (cover i) (dec i)
+  ... | inj₁ member = posting i active member hit
+  ... | inj₂ fresh = journal i active fresh hit
+
+  retirementClean : ∀ {g h P} →
+    Clean g P → (∀ i → Active h i → Active g i) → Clean h P
+  retirementClean clean survives i active hit = clean i (survives i active) hit
+
 import Base369 as T
 import DASHI.Foundations.Base369TriTruthField as F3
 import DASHI.Foundations.FiniteLinear.F3Subspace as L3
@@ -623,3 +651,953 @@ module CutF3 where
   selectorValue a xs h =
     trans (sym (F3.triAdd-identityʳ a))
       (trans (cong (F3.triAdd a) (sym (zeroRow xs))) h)
+
+
+-- §138: specialize the existing factorisation spine to proof receipts.
+-- A source/version is part of the dependent cell. An active query slot
+-- is not a historical proof ID; reuse changes its publication coordinate.
+import DASHI.Core.QueryFactorisationSufficiency as Query
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
+import DASHI.Core.ConsumerFibreRepairExact as Repair
+import DASHI.Core.FactorisationSpineCrosswalkExact as Spine
+
+module ProofReceiptCell (Source Mask Var Assignment : Set)
+  (Valid : Source → Assignment → Set)
+  (Selected : Assignment → Var → Set)
+  (Member : Mask → Var → Set) where
+
+  Receipt : Source → Mask → Set
+  Receipt s m = SelectedCore.Dead Var Assignment (Valid s) Selected (Member m)
+
+  Cell : Set
+  Cell = Σ Source (λ s → Σ Mask (Receipt s))
+
+  sourceOf : Cell → Source
+  sourceOf = proj₁
+
+  maskOf : Cell → Mask
+  maskOf c = proj₁ (proj₂ c)
+
+  replay : (c : Cell) → Receipt (sourceOf c) (maskOf c)
+  replay c = proj₂ (proj₂ c)
+
+  data Question : Set where
+    supportQuery sourceQuery : Question
+
+  Answer : Question → Set
+  Answer supportQuery = Mask
+  Answer sourceQuery = Source
+
+  ask : (q : Question) → Cell → Answer q
+  ask supportQuery = maskOf
+  ask sourceQuery = sourceOf
+
+  questions : Query.InquiryQuestionFamily Cell Question
+  questions = Query.inquiryQuestionFamily Answer ask
+
+  supportFactors : Query.FactorsThrough questions maskOf supportQuery
+  supportFactors = Query.factorsThrough (λ m → m) (λ _ → refl)
+
+  supportAndSource : Cell → Mask × Source
+  supportAndSource c = maskOf c , sourceOf c
+
+  indexedSourceFactors :
+    Query.FactorsThrough questions supportAndSource sourceQuery
+  indexedSourceFactors = Query.factorsThrough proj₂ (λ _ → refl)
+
+  -- The source query need not descend through the support alone.
+  -- The canonical fibre repair requires every sufficient refinement
+  -- to distinguish an actual same-support/different-source collision.
+  sourceCollision : (a b : Cell) →
+    maskOf a ≡ maskOf b → (sourceOf a ≡ sourceOf b → ⊥) →
+    Descent.ConsumerNonDescentWitness maskOf sourceOf
+  sourceCollision a b same different =
+    Descent.consumerNonDescentWitness a b same different
+
+  sourceDoesNotDescend : (a b : Cell) →
+    maskOf a ≡ maskOf b → (sourceOf a ≡ sourceOf b → ⊥) →
+    Query.FactorsThrough questions maskOf sourceQuery → ⊥
+  sourceDoesNotDescend a b same different factor =
+    different (Descent.factorsThroughImpliesFibreConstant
+      (Spine.queryFactorsToFactorized factor) a b same)
+
+  sourceRepairSeparates : ∀ {Fine : Set} (refine : Cell → Fine)
+    (a b : Cell) → maskOf a ≡ maskOf b →
+    (sourceOf a ≡ sourceOf b → ⊥) →
+    Repair.RefinementRepairs maskOf refine sourceOf →
+    refine a ≡ refine b → ⊥
+  sourceRepairSeparates refine a b same different =
+    Repair.refinementRepairSeparatesWitness
+      (sourceCollision a b same different)
+
+  -- §139: composition of already checked child receipts at the
+  -- original source boundary. The parent does not need a second
+  -- traversal of the proof term carried by each child.
+  module AtSource (s : Source) where
+    module Core = SelectedCore Var Assignment (Valid s) Selected
+
+    composeRow : ∀ {m : Mask} {Row : Var → Set} →
+      (∀ x → Valid s x → Σ Var (λ t → Row t × Selected x t)) →
+      (∀ t → Row t → Σ Mask (λ k → Receipt s k ×
+        (∀ v → Member k v → Core.Extend (Member m) t v))) →
+      Receipt s m
+    composeRow {m} {Row} choose children =
+      Core.rowExhaust {C = Member m} {Row = Row} choose
+        (λ t inRow → Core.transportDead
+          (proj₁ (proj₂ (children t inRow)))
+          (proj₂ (proj₂ (children t inRow))))
+
+    composeBlocked : ∀ {m : Mask} (u t : Var) →
+      Member m u →
+      (∀ x → Valid s x → Selected x u → Selected x t → ⊥) →
+      Core.Dead (Core.Extend (Member m) t)
+    composeBlocked {m} u t inCore conflict =
+      Core.blockedAlternative {C = Member m} u t inCore conflict
+
+  -- Retiring a query root does not remove the already retained dependent
+  -- proof term. Only an exact source/mask receipt permits original replay.
+  retainedSound : (c : Cell) (x : Assignment) →
+    Valid (sourceOf c) x → (∀ v → Member (maskOf c) v → Selected x v) → ⊥
+  retainedSound c = replay c
+
+-- A recycled slot must never be used as the immutable Id parameter of
+-- CoreGeneration. Instantiate with (slot , publication), so Member is
+-- stable for the full identity, including if its slot is later recycled.
+module PublicationIdentity (Slot Generation : Set) where
+  Id : Set
+  Id = Slot × Generation
+
+  distinctPublication : ∀ {slot : Slot} {g h : Generation} →
+    (g ≡ h → ⊥) → ((slot , g) ≡ (slot , h) → ⊥)
+  distinctPublication different same = different (cong proj₂ same)
+
+
+-- Concrete inhabited sources with the same impossible two-value support.
+-- Both receipt cells are valid, but source identity does not descend.
+module ReceiptCollisionControl where
+  module Demo = ProofReceiptCell Bool Bool Bool Bool
+    (λ s x → x ≡ s) (λ x v → x ≡ v) (λ m _ → m ≡ true)
+
+  falseTrue : false ≡ true → ⊥
+  falseTrue ()
+
+  bothDead : ∀ s → Demo.Receipt s true
+  bothDead s x ok both =
+    falseTrue (trans (sym (both false refl)) (both true refl))
+
+  leftCell rightCell : Demo.Cell
+  leftCell = false , (true , bothDead false)
+  rightCell = true , (true , bothDead true)
+
+  sameSupport : Demo.maskOf leftCell ≡ Demo.maskOf rightCell
+  sameSupport = refl
+
+  supportDoesNotRecoverSource :
+    Query.FactorsThrough Demo.questions Demo.maskOf Demo.sourceQuery → ⊥
+  supportDoesNotRecoverSource =
+    Demo.sourceDoesNotDescend leftCell rightCell sameSupport falseTrue
+
+
+-- §139: bounded width is a publication query, not an identity of the
+-- dependent proof cell. Stop when the bound has already been exceeded.
+-- The list is the duplicate-free selected-support enumeration supplied
+-- by the original coordinate codec.
+module PublicationWidth where
+  open import Data.List.Base using (length)
+
+  fits : ∀ {A : Set} → Nat → List A → Bool
+  fits k [] = true
+  fits zero (_ ∷ _) = false
+  fits (suc k) (_ ∷ xs) = fits k xs
+
+  sound : ∀ {A : Set} k (xs : List A) →
+    fits k xs ≡ true → length xs ≤ k
+  sound k [] h = z≤n
+  sound zero (_ ∷ _) ()
+  sound (suc k) (_ ∷ xs) h = s≤s (sound k xs h)
+
+  complete : ∀ {A : Set} k (xs : List A) →
+    length xs ≤ k → fits k xs ≡ true
+  complete k [] h = refl
+  complete zero (_ ∷ _) ()
+  complete (suc k) (_ ∷ xs) (s≤s h) = complete k xs h
+
+-- Actual disjoint incidence sections glue without consulting the other
+-- component's internal assignment. Use the existing local acceptance
+-- respect law and global incidence Hyperfabric, not a new factor type.
+module DetachedIncidence (Scope Var : Set)
+  (Inc : Scope → Var → Set)
+  (Accept : (s : Scope) → ((v : Var) → Inc s v → Bool) → Set)
+  (respect : (s : Scope) →
+    (a b : (v : Var) → Inc s v → Bool) →
+    (∀ v i → a v i ≡ b v i) → Accept s a → Accept s b)
+  (rowSide : Scope → Bool) (varSide : Var → Bool)
+  (noCross : ∀ s v → Inc s v → varSide v ≡ rowSide s) where
+
+  module Fabric = Incidence Scope Var Inc Accept respect
+
+  sideValue : Bool → Bool → Bool → Bool
+  sideValue false l r = l
+  sideValue true l r = r
+
+  glue : (Var → Bool) → (Var → Bool) → Var → Bool
+  glue l r v = sideValue (varSide v) (l v) (r v)
+
+  glueFeasible : (l r : Var → Bool) →
+    (∀ s → rowSide s ≡ false → Accept s (λ v _ → l v)) →
+    (∀ s → rowSide s ≡ true → Accept s (λ v _ → r v)) →
+    Fabric.Feasible (glue l r)
+  glueFeasible l r left right s with rowSide s in eq
+  ... | false = respect s (λ v _ → l v) (λ v _ → glue l r v)
+    (λ v i → sym (cong (λ b → sideValue b (l v) (r v))
+      (trans (noCross s v i) eq))) (left s eq)
+  ... | true = respect s (λ v _ → r v) (λ v _ → glue l r v)
+    (λ v i → sym (cong (λ b → sideValue b (l v) (r v))
+      (trans (noCross s v i) eq))) (right s eq)
+
+  glueSection : (l r : Var → Bool) →
+    (∀ s → rowSide s ≡ false → Accept s (λ v _ → l v)) →
+    (∀ s → rowSide s ≡ true → Accept s (λ v _ → r v)) →
+    H.GlobalSection Fabric.fabric
+  glueSection l r left right =
+    Fabric.realize (glue l r) (glueFeasible l r left right)
+
+
+-- §140: instantiate the retained suffix fibre on the exact original
+-- uncovered-row and available-column masks. This does not identify
+-- selected prefix histories or grant authority to historical blockers.
+module CoverBoundaryFibre (Row Var : Set) (Inc : Row → Var → Set) where
+  record Key : Set where
+    field
+      remaining : Row → Bool
+      available : Var → Bool
+  open Key
+
+  ExactlyOne : (Var → Bool) → Row → Set
+  ExactlyOne x j = Σ Var (λ v → Inc j v ×
+    ((x v ≡ true) × (∀ u → Inc j u → x u ≡ true → u ≡ v)))
+
+  Accept : Key → (Var → Bool) → Set
+  Accept k x =
+    (∀ v → x v ≡ true → available k v ≡ true) ×
+    (∀ j → remaining k j ≡ true → ExactlyOne x j)
+
+  SameKey : Key → Key → Set
+  SameKey k l =
+    (∀ j → remaining k j ≡ remaining l j) ×
+    (∀ v → available k v ≡ available l v)
+
+  transportLocal : ∀ {k l x} → SameKey k l → Accept k x → Accept l x
+  transportLocal (rows , cols) (inside , cover) =
+    (λ v selected → trans (sym (cols v)) (inside v selected)) ,
+    (λ j live → cover j (trans (rows j) live))
+
+  sameKeySym : ∀ {k l} → SameKey k l → SameKey l k
+  sameKeySym (rows , cols) = (λ j → sym (rows j)) , (λ v → sym (cols v))
+
+  Fibre : Key → Set
+  Fibre k = Σ (Var → Bool) (Accept k)
+
+  reopenLocal : ∀ {k l} → SameKey k l → Fibre k → Fibre l
+  reopenLocal eq (x , ok) = x , transportLocal eq ok
+
+  reopenPreservesAssignment : ∀ {k l} (eq : SameKey k l) (w : Fibre k) →
+    proj₁ (reopenLocal eq w) ≡ proj₁ w
+  reopenPreservesAssignment eq (x , ok) = refl
+
+  localEmptyTransport : ∀ {k l} → SameKey k l → (Fibre k → ⊥) → Fibre l → ⊥
+  localEmptyTransport eq reject w = reject (reopenLocal (sameKeySym eq) w)
+
+
+  -- §142: an inhabited conditional cover with no available column
+  -- crossing its target has exactly the union of its available
+  -- column supports as its target. Thus a cache keyed *after*
+  -- conditioning cannot ordinarily share charts across distinct
+  -- inhabited targets. Keep the unfiltered parent carrier instead.
+  ClosedCarrier : Key → Set
+  ClosedCarrier k = ∀ j v → available k v ≡ true → Inc j v →
+    remaining k j ≡ true
+
+  SupportUnion : Key → Row → Set
+  SupportUnion k j = Σ Var (λ v → available k v ≡ true × Inc j v)
+
+  liveToUnion : ∀ {k} → Fibre k → ∀ j →
+    remaining k j ≡ true → SupportUnion k j
+  liveToUnion (x , inside , cover) j live with cover j live
+  ... | v , inc , selected , unique = v , inside v selected , inc
+
+  unionToLive : ∀ {k} → ClosedCarrier k → ∀ j →
+    SupportUnion k j → remaining k j ≡ true
+  unionToLive closed j (v , av , inc) = closed j v av inc
+
+  transportUnion : ∀ {k l} →
+    (∀ v → available k v ≡ available l v) → ∀ j →
+    SupportUnion k j → SupportUnion l j
+  transportUnion cols j (v , av , inc) =
+    v , trans (sym (cols v)) av , inc
+
+  sameBool : ∀ (a b : Bool) →
+    (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b
+  sameBool true b f g = sym (f refl)
+  sameBool false true f g = g refl
+  sameBool false false f g = refl
+
+  targetDetermined : ∀ {k l} → ClosedCarrier k → ClosedCarrier l →
+    Fibre k → Fibre l →
+    (∀ v → available k v ≡ available l v) → ∀ j →
+    remaining k j ≡ remaining l j
+  targetDetermined {k} {l} ck cl fk fl cols j =
+    sameBool (remaining k j) (remaining l j)
+      (λ live → unionToLive cl j
+        (transportUnion cols j (liveToUnion fk j live)))
+      (λ live → unionToLive ck j
+        (transportUnion (λ v → sym (cols v)) j (liveToUnion fl j live)))
+
+-- The existing SelectedCore.blockedAlternative and rowExhaust
+-- constructors authorize a freshly rebuilt original proof. A same-key
+-- local emptiness result is deliberately NOT an automatic Dead proof
+-- for a different selected prefix. The executable rebind supplies the
+-- new conflict witnesses and replays these same constructors.
+
+-- §143: a completely reopened root label table can authorize a
+-- source-scoped empty selected core. An unverified zero scalar or
+-- refused chart cannot supply the complete-table premise.
+module RootFoldAuthority (Var Assignment Label : Set)
+  (Valid : Assignment → Set)
+  (Selected : Assignment → Var → Set)
+  (labelOf : Assignment → Label)
+  (target : Label)
+  (Recorded : Label → Set)
+  (rootLabel : ∀ x → Valid x → labelOf x ≡ target)
+  (complete : ∀ x → Valid x → Recorded (labelOf x)) where
+
+  module Core = SelectedCore Var Assignment Valid Selected
+
+  rootObstruction : (Recorded target → ⊥) → Core.Dead (λ _ → ⊥)
+  rootObstruction empty x ok _ =
+    empty (subst Recorded (rootLabel x ok) (complete x ok))
+
+  -- No historical blockers are needed only because this is the
+  -- ORIGINAL root carrier. It says nothing about a conditioned
+  -- selected history without a separate transport receipt.
+
+-- §145: original selected-mask authority. The consumer restricts each
+-- original exact-one model containing the selected columns to the
+-- actual residual. Excluded nonselected columns carry a concrete
+-- original row conflict witness; no arbitrary local island is a core.
+module ConditionedCoverAuthority145
+  (Row Var : Set) (Inc : Row → Var → Set)
+  (chosen : Var → Bool) where
+
+  module Fibre = CoverBoundaryFibre Row Var Inc
+  open Fibre using (Key; ExactlyOne)
+  open Fibre.Key using (remaining; available)
+
+  Original : (Var → Bool) → Set
+  Original x = ∀ j → ExactlyOne x j
+
+  Chosen : Var → Set
+  Chosen v = chosen v ≡ true
+
+  module Core = SelectedCore Var (Var → Bool) Original
+    (λ x v → x v ≡ true)
+
+  dropBit : Bool → Bool → Bool
+  dropBit false x = x
+  dropBit true x = false
+
+  drop : (Var → Bool) → Var → Bool
+  drop x v = dropBit (chosen v) (x v)
+
+  falseNotTrue : false ≡ true → ⊥
+  falseNotTrue ()
+
+  dropWhenFalse : ∀ x v → chosen v ≡ false → drop x v ≡ x v
+  dropWhenFalse x v h rewrite h = refl
+
+  dropSelected : ∀ x v → drop x v ≡ true →
+    (x v ≡ true) × (chosen v ≡ false)
+  dropSelected x v hit with chosen v
+  ... | false = hit , refl
+  ... | true = ⊥-elim (falseNotTrue hit)
+
+  module Residual (k : Key)
+    (clearRow : ∀ j v → remaining k j ≡ true → Inc j v →
+      chosen v ≡ false)
+    (excluded : ∀ v → chosen v ≡ false → available k v ≡ false →
+      Σ Row (λ j → Σ Var (λ u →
+        Chosen u × (Inc j u × (Inc j v × (u ≡ v → ⊥)))))) where
+
+    -- A residual-selected column cannot be an excluded original
+    -- alternative, because original row uniqueness forbids its
+    -- simultaneous selection with the actual blocking column.
+    inside : ∀ x → Original x → Core.Contains Chosen x →
+      ∀ v → drop x v ≡ true → available k v ≡ true
+    inside x ok contains v hit with available k v in av
+    ... | true = refl
+    ... | false with excluded v (proj₂ (dropSelected x v hit)) av
+    ...   | j , u , selected , iu , iv , distinct with ok j
+    ...     | t , it , xt , unique =
+      ⊥-elim (distinct (trans (unique u iu (contains u selected))
+        (sym (unique v iv (proj₁ (dropSelected x v hit))))))
+
+    cover : ∀ x → Original x → ∀ j →
+      remaining k j ≡ true → ExactlyOne (drop x) j
+    cover x ok j live with ok j
+    ... | v , iv , hit , unique =
+      v , iv , trans (dropWhenFalse x v (clearRow j v live iv)) hit ,
+      (λ u iu selected → unique u iu (proj₁ (dropSelected x u selected)))
+
+    restrict : ∀ x → Original x → Core.Contains Chosen x →
+      Fibre.Fibre k
+    restrict x ok contains =
+      drop x , inside x ok contains , cover x ok
+
+    conditionedObstruction : (Fibre.Fibre k → ⊥) → Core.Dead Chosen
+    conditionedObstruction empty x ok contains =
+      empty (restrict x ok contains)
+
+  -- Selecting any original row alternative excludes every other
+  -- alternative, including the chosen one from the continuation.
+  rowDeleted : ∀ x → Original x → Core.Contains Chosen x →
+    ∀ j t → Inc j t → Chosen t →
+    ∀ v → Inc j v → drop x v ≡ true → ⊥
+  rowDeleted x ok contains j t it ct v iv hit with ok j
+  ... | u , iu , xu , unique =
+    falseNotTrue (trans (sym (proj₂ (dropSelected x v hit)))
+      (trans (cong chosen (trans
+        (unique v iv (proj₁ (dropSelected x v hit)))
+        (sym (unique t it (contains t ct))))) ct))
+
+
+-- §146: the immutable original component and its exact local target
+-- and eligible columns are the consumer surface. Reuse the existing
+-- CoverBoundaryFibre transport, not a new equality of coarse counts.
+module ComponentTargetKey146 (Row Var : Set) (Inc : Row → Var → Set)
+  (component : Var → Bool) where
+
+  module F = CoverBoundaryFibre Row Var Inc
+  open F using (Key; Accept; SameKey)
+  open F.Key using (remaining; available)
+
+  both : Bool → Bool → Bool
+  both false b = false
+  both true b = b
+
+  localKey : (Row → Bool) → (Var → Bool) → Key
+  localKey target eligible = record
+    { remaining = target
+    ; available = λ v → both (component v) (eligible v)
+    }
+
+  sameLocalKey : ∀ {t u a b} →
+    (∀ j → t j ≡ u j) → (∀ v → a v ≡ b v) →
+    SameKey (localKey t a) (localKey u b)
+  sameLocalKey rows cols =
+    rows , (λ v → cong (both (component v)) (cols v))
+
+  sameLanguage : ∀ {t u a b} →
+    (∀ j → t j ≡ u j) → (∀ v → a v ≡ b v) →
+    ∀ x → (Accept (localKey t a) x → Accept (localKey u b) x) ×
+          (Accept (localKey u b) x → Accept (localKey t a) x)
+  sameLanguage rows cols x =
+    F.transportLocal (sameLocalKey rows cols) ,
+    F.transportLocal (F.sameKeySym (sameLocalKey rows cols))
+
+  reopen : ∀ {t u a b} →
+    (∀ j → t j ≡ u j) → (∀ v → a v ≡ b v) →
+    F.Fibre (localKey t a) → F.Fibre (localKey u b)
+  reopen rows cols = F.reopenLocal (sameLocalKey rows cols)
+
+  reopenOriginal : ∀ {t u a b}
+    (rows : ∀ j → t j ≡ u j) (cols : ∀ v → a v ≡ b v)
+    (w : F.Fibre (localKey t a)) →
+    proj₁ (reopen rows cols w) ≡ proj₁ w
+  reopenOriginal rows cols w =
+    F.reopenPreservesAssignment (sameLocalKey rows cols) w
+
+-- Original support equality transports actual conflict witnesses.
+-- Distinct equal-support alternatives may share a continuation, but
+-- their original selected bits are not identified.
+module ParallelSupport146 (Row Var : Set) (Inc : Row → Var → Set)
+  (v w : Var)
+  (forward : ∀ j → Inc j v → Inc j w)
+  (backward : ∀ j → Inc j w → Inc j v) where
+
+  Conflict : Var → Var → Set
+  Conflict a b = Σ Row (λ j → Inc j a × Inc j b)
+
+  sameConflict : ∀ u →
+    (Conflict v u → Conflict w u) ×
+    (Conflict w u → Conflict v u)
+  sameConflict u =
+    (λ { (j , iv , iu) → j , forward j iv , iu }) ,
+    (λ { (j , iw , iu) → j , backward j iw , iu })
+
+
+------------------------------------------------------------------------
+-- §151: source-owned frontier retirement. All future incidence is
+-- contained in the live row set. Covered bits outside it cannot affect
+-- future eligibility or remaining row demand. Reuse the original
+-- CoverBoundaryFibre rather than equating original prefix identities.
+------------------------------------------------------------------------
+module LiveFrontierRetirement151 (Row Var : Set) (Inc : Row → Var → Set)
+  (live : Row → Bool) (future : Var → Bool)
+  (scope : ∀ j v → future v ≡ true → Inc j v → live j ≡ true) where
+
+  module F = CoverBoundaryFibre Row Var Inc
+  open F using (Key; Accept; SameKey)
+  open F.Key using (remaining; available)
+
+  demand : Bool → Bool → Bool
+  demand false b = false
+  demand true false = true
+  demand true true = false
+
+  Compatible : (Row → Bool) → Var → Set
+  Compatible covered v = (future v ≡ true) ×
+    (∀ j → Inc j v → covered j ≡ false)
+
+  key : (Row → Bool) → (Var → Bool) → Key
+  key covered eligible = record
+    { remaining = λ j → demand (live j) (covered j)
+    ; available = eligible
+    }
+
+  -- The executable computes the eligible posting set by intersection.
+  -- Its exact reflection is stated explicitly, not inferred from a count.
+  Reflects : (Row → Bool) → (Var → Bool) → Set
+  Reflects covered eligible =
+    (∀ v → eligible v ≡ true → Compatible covered v) ×
+    (∀ v → Compatible covered v → eligible v ≡ true)
+
+  AgreeLive : (Row → Bool) → (Row → Bool) → Set
+  AgreeLive a b = ∀ j → live j ≡ true → a j ≡ b j
+
+  compatibleForward : ∀ {a b} → AgreeLive a b →
+    ∀ v → Compatible a v → Compatible b v
+  compatibleForward same v (f , clear) =
+    f , (λ j inc → trans (sym (same j (scope j v f inc))) (clear j inc))
+
+  demandSame : ∀ {a b} → AgreeLive a b → ∀ j →
+    demand (live j) (a j) ≡ demand (live j) (b j)
+  demandSame {a} {b} same j with live j in eq
+  ... | false = refl
+  ... | true = cong (demand true) (same j eq)
+
+  eligibleSame : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → ∀ v → ea v ≡ eb v
+  eligibleSame {ea = ea} {eb = eb} same ra rb v =
+    F.sameBool (ea v) (eb v)
+      (λ hit → proj₂ rb v (compatibleForward same v (proj₁ ra v hit)))
+      (λ hit → proj₂ ra v
+        (compatibleForward (λ j h → sym (same j h)) v (proj₁ rb v hit)))
+
+  sameContinuation : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → SameKey (key a ea) (key b eb)
+  sameContinuation same ra rb = demandSame same , eligibleSame same ra rb
+
+  -- No proof irrelevance, equality of complete prefixes or marginal
+  -- approximation needed. Exactly the SAME suffix assignment reopens.
+  reopenContinuation : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → F.Fibre (key a ea) → F.Fibre (key b eb)
+  reopenContinuation same ra rb = F.reopenLocal (sameContinuation same ra rb)
+
+  sameContinuationLanguage : ∀ {a b ea eb} → AgreeLive a b →
+    Reflects a ea → Reflects b eb → ∀ x →
+    (Accept (key a ea) x → Accept (key b eb) x) ×
+    (Accept (key b eb) x → Accept (key a ea) x)
+  sameContinuationLanguage same ra rb x =
+    F.transportLocal (sameContinuation same ra rb) ,
+    F.transportLocal (F.sameKeySym (sameContinuation same ra rb))
+
+
+  -- §152: share the suffix computation without quotienting the path.
+  -- History may carry the actual typed path, signed labels, zero mask,
+  -- original provenance and residuals from the existing indexed codec.
+  retainHistory : ∀ {History : Set} {a b ea eb} →
+    AgreeLive a b → Reflects a ea → Reflects b eb →
+    (History × F.Fibre (key a ea)) →
+    (History × F.Fibre (key b eb))
+  retainHistory same ra rb (h , w) =
+    h , reopenContinuation same ra rb w
+
+  retainHistoryPath : ∀ {History : Set} {a b ea eb}
+    (same : AgreeLive a b) (ra : Reflects a ea) (rb : Reflects b eb)
+    (p : History × F.Fibre (key a ea)) →
+    proj₁ (retainHistory same ra rb p) ≡ proj₁ p
+  retainHistoryPath same ra rb (h , w) = refl
+
+  retainHistorySuffix : ∀ {History : Set} {a b ea eb}
+    (same : AgreeLive a b) (ra : Reflects a ea) (rb : Reflects b eb)
+    (p : History × F.Fibre (key a ea)) →
+    proj₁ (proj₂ (retainHistory same ra rb p)) ≡ proj₁ (proj₂ p)
+  retainHistorySuffix same ra rb (h , w) =
+    F.reopenPreservesAssignment (sameContinuation same ra rb) w
+
+  -- If the history observer separates two prefixes, a common suffix
+  -- cannot justify identifying their retained history coordinates.
+  retainHistorySeparates : ∀ {History O : Set} {a b ea eb}
+    (same : AgreeLive a b) (ra : Reflects a ea) (rb : Reflects b eb)
+    (observe : History → O) (h₀ h₁ : History)
+    (w : F.Fibre (key a ea)) →
+    (observe h₀ ≡ observe h₁ → ⊥) →
+    retainHistory same ra rb (h₀ , w) ≡
+      retainHistory same ra rb (h₁ , w) → ⊥
+  retainHistorySeparates same ra rb observe h₀ h₁ w different eq =
+    different (cong (λ p → observe (proj₁ p)) eq)
+
+
+------------------------------------------------------------------------
+-- §153: source-event analogue of Blaze HaltBoundary. This is an
+-- archive stage index, NOT a literal instruction or physical clock.
+-- A skipped owner adds a path event without selecting another column.
+------------------------------------------------------------------------
+module SourcePoint153 (Var Valuation : Set) where
+  data Choice : Set where
+    skip : Choice
+    select : Var → Choice
+
+  record Point : Set where
+    constructor point
+    field
+      valuation : Valuation
+      reversePath : List Choice
+  open Point public
+
+  eventCount : List Choice → Nat
+  eventCount [] = zero
+  eventCount (c ∷ cs) = suc (eventCount cs)
+
+  skipEvent : Point → Point
+  skipEvent (point v h) = point v (skip ∷ h)
+
+  skipValuation : ∀ p → valuation (skipEvent p) ≡ valuation p
+  skipValuation (point v h) = refl
+
+  skipIndex : ∀ p →
+    eventCount (reversePath (skipEvent p)) ≡ suc (eventCount (reversePath p))
+  skipIndex (point v h) = refl
+
+  predNat : Nat → Nat
+  predNat zero = zero
+  predNat (suc n) = n
+
+  noNextSelf : ∀ n → n ≡ suc n → ⊥
+  noNextSelf zero ()
+  noNextSelf (suc n) eq = noNextSelf n (cong predNat eq)
+
+  skipDistinct : ∀ p → p ≡ skipEvent p → ⊥
+  skipDistinct p eq =
+    noNextSelf (eventCount (reversePath p))
+      (trans (cong (λ q → eventCount (reversePath q)) eq) (skipIndex p))
+
+  noValuationOnlyReopen : (decode : Valuation → Point) → ∀ p →
+    decode (valuation p) ≡ p →
+    decode (valuation (skipEvent p)) ≡ skipEvent p → ⊥
+  noValuationOnlyReopen decode p left right =
+    skipDistinct p (trans (sym left) (trans
+      (cong decode (sym (skipValuation p))) right))
+
+
+------------------------------------------------------------------------
+-- §154: observer demand selects a suffix, not all history observations.
+-- The original path and its suffix remain separately typed.
+------------------------------------------------------------------------
+module EndpointDemand154 (P S : Set) (Compatible : P → S → Set) where
+  Section : Set
+  Section = Σ P (λ p → Σ S (Compatible p))
+
+  Demand : P → Set
+  Demand p = Σ S (Compatible p)
+
+  pull : (p : P) → Demand p → Section
+  pull p (s , witness) = p , (s , witness)
+
+  push : (z : Section) → Demand (proj₁ z)
+  push (p , (s , witness)) = s , witness
+
+  pushPull : ∀ p (d : Demand p) → push (pull p d) ≡ d
+  pushPull p (s , witness) = refl
+
+  pullPush : ∀ z → pull (proj₁ z) (push z) ≡ z
+  pullPush (p , (s , witness)) = refl
+
+  -- A witness-only demand can be satisfied by one section; this gives
+  -- no authority to report a population count or erase other paths.
+  demandWitness : (p : P) → Demand p → Section
+  demandWitness = pull
+
+
+-- Matching-region interface: shared exceptional assignment, private
+-- internal witness per source-owned region. The local matching decision
+-- must independently prove soundness/completeness on its restricted port.
+-- This pays only the constructive glue, NOT that oracle's native proof,
+-- discovery of regions, or its execution cost.
+module MatchingRegionPull (Region GlobalPort : Set)
+  (Port Local : Region → Set)
+  (restrictPort : (r : Region) → GlobalPort → Port r)
+  (accept : (r : Region) → Port r → Local r → Set)
+  (test : (r : Region) → Port r → Bool)
+  (sound : ∀ r p → test r p ≡ true →
+    Σ (Local r) (accept r p))
+  (complete : ∀ r p x → accept r p x → test r p ≡ true) where
+
+  Original : GlobalPort → Set
+  Original p = ∀ r → Σ (Local r) (accept r (restrictPort r p))
+
+  Projected : GlobalPort → Set
+  Projected p = ∀ r → test r (restrictPort r p) ≡ true
+
+  contract : ∀ p → Original p → Projected p
+  contract p section r =
+    complete r (restrictPort r p) (proj₁ (section r)) (proj₂ (section r))
+
+  reopen : ∀ p → Projected p → Original p
+  reopen p section r = sound r (restrictPort r p) (section r)
+
+  contractGlobal : Σ GlobalPort Original → Σ GlobalPort Projected
+  contractGlobal (p , section) = p , contract p section
+
+  reopenGlobal : Σ GlobalPort Projected → Σ GlobalPort Original
+  reopenGlobal (p , section) = p , reopen p section
+
+  preservesPort : (x : Σ GlobalPort Original) →
+    proj₁ (reopenGlobal (contractGlobal x)) ≡ proj₁ x
+  preservesPort (p , section) = refl
+
+
+-- Joint ternary matching dual: after exact original row-payment
+-- normalization, the selected reduced costs are nonnegative naturals.
+-- This proves the tight-face retirement step, not native Hungarian
+-- dual feasibility, original signed-sum transport, or its clock.
+module JointMatchingSlack where
+
+  total : List Nat → Nat
+  total [] = zero
+  total (n ∷ ns) = n + total ns
+
+  data AllZero : List Nat → Set where
+    empty : AllZero []
+    consZero : ∀ {ns} → AllZero ns → AllZero (zero ∷ ns)
+
+  zeroTotal : (ns : List Nat) → total ns ≡ zero → AllZero ns
+  zeroTotal [] h = empty
+  zeroTotal (zero ∷ ns) h = consZero (zeroTotal ns h)
+  zeroTotal (suc n ∷ ns) ()
+
+  data PositiveEntry : List Nat → Set where
+    here : ∀ {n ns} → PositiveEntry (suc n ∷ ns)
+    there : ∀ {n ns} → PositiveEntry ns → PositiveEntry (n ∷ ns)
+
+  excludesPositive : ∀ {ns} → AllZero ns → PositiveEntry ns → ⊥
+  excludesPositive empty ()
+  excludesPositive (consZero h) (there p) = excludesPositive h p
+
+  tightRetires : (ns : List Nat) → total ns ≡ zero →
+    PositiveEntry ns → ⊥
+  tightRetires ns h = excludesPositive (zeroTotal ns h)
+
+
+-- Scoped dual budget. Once source normalization proves the exact sum
+-- of nonnegative slacks, conditioning spends the selected prefix only.
+-- A descendant certificate is not an ancestor certificate.
+module ScopedMatchingBudget where
+  open JointMatchingSlack using (total)
+
+  append : List Nat → List Nat → List Nat
+  append [] ys = ys
+  append (x ∷ xs) ys = x ∷ append xs ys
+
+  totalAppend : ∀ xs ys →
+    total (append xs ys) ≡ total xs + total ys
+  totalAppend [] ys = refl
+  totalAppend (x ∷ xs) ys =
+    trans (cong (λ n → x + n) (totalAppend xs ys))
+      (sym (+-assoc x (total xs) (total ys)))
+
+  prefixBound : ∀ x y → x ≤ x + y
+  prefixBound zero y = z≤n
+  prefixBound (suc x) y = s≤s (prefixBound x y)
+
+  budgetSound : ∀ xs ys g →
+    total (append xs ys) ≡ g → total xs ≤ g
+  budgetSound xs ys g h =
+    subst (λ n → total xs ≤ n)
+      (trans (sym (totalAppend xs ys)) h)
+      (prefixBound (total xs) (total ys))
+
+  predLocal : Nat → Nat
+  predLocal zero = zero
+  predLocal (suc n) = n
+
+  cancelPaid : ∀ x y z → x + y ≡ x + z → y ≡ z
+  cancelPaid zero y z h = h
+  cancelPaid (suc x) y z h = cancelPaid x y z (cong predLocal h)
+
+  suffixBudget : ∀ xs ys left g →
+    total (append xs ys) ≡ g →
+    total xs + left ≡ g →
+    total ys ≡ left
+  suffixBudget xs ys left g source ledger =
+    cancelPaid (total xs) (total ys) left
+      (trans (sym (totalAppend xs ys)) (trans source (sym ledger)))
+
+  -- Per-row minimum floor on one original partition. Other partitions
+  -- bound the SAME suffix, so their bounds may be maximized, not added.
+  data Floors : List Nat → List Nat → Set where
+    emptyFloors : Floors [] []
+    nextFloor : ∀ {m n ms ns} → m ≤ n → Floors ms ns →
+      Floors (m ∷ ms) (n ∷ ns)
+
+  floorsSound : ∀ {ms ns} → Floors ms ns → total ms ≤ total ns
+  floorsSound emptyFloors = z≤n
+  floorsSound (nextFloor h hs) = +-mono-≤ h (floorsSound hs)
+
+
+-- Original live-row cancellation: integer counts, not an F3-only
+-- equality. The source compiler owes the actual shared posting split.
+module LiveRowCancellation where
+  open ScopedMatchingBudget using (cancelPaid)
+
+  commonCancels : ∀ common a b →
+    common + a ≡ 1 → common + b ≡ 1 → a ≡ b
+  commonCancels common a b ha hb =
+    cancelPaid common a b (trans ha (sym hb))
+
+  subsetForcesZero : ∀ common a →
+    common + a ≡ 1 → common ≡ 1 → a ≡ zero
+  subsetForcesZero common a ha hc =
+    commonCancels common a zero ha (trans (+-identityʳ common) hc)
+
+-- Witness-only consumer of a disjoint selected prefix. Prefix identity
+-- is retained elsewhere; a count or complete history observer cannot
+-- identify distinct prefixes by this footprint.
+module PhaseFootprint (Prefix Suffix Row : Set)
+  (paid : Prefix → Row → Bool)
+  (count : Suffix → Row → Nat) where
+
+  demand : Bool → Nat → Set
+  demand false n = n ≡ 1
+  demand true n = n ≡ zero
+
+  Residual : Prefix → Suffix → Set
+  Residual p s = ∀ r → demand (paid p r) (count s r)
+
+  SameFootprint : Prefix → Prefix → Set
+  SameFootprint p q = ∀ r → paid p r ≡ paid q r
+
+  transportSuffix : ∀ p q s → SameFootprint p q →
+    Residual p s → Residual q s
+  transportSuffix p q s h ok r =
+    subst (λ b → demand b (count s r)) (h r) (ok r)
+
+  sameConsumer : ∀ p q s → SameFootprint p q →
+    (Residual p s → Residual q s) × (Residual q s → Residual p s)
+  sameConsumer p q s h =
+    transportSuffix p q s h ,
+    transportSuffix q p s (λ r → sym (h r))
+
+  deadTransport : ∀ p q → SameFootprint p q →
+    (∀ s → Residual p s → ⊥) →
+    ∀ s → Residual q s → ⊥
+  deadTransport p q h dead s ok =
+    dead s (transportSuffix q p s (λ r → sym (h r)) ok)
+
+
+-- Partial-footprint retirement: a column blocked in every exhaustive
+-- phase is false throughout the current source scope. The caller owes
+-- phase exhaustiveness and actual original-row blocking.
+module CommonPhaseRetirement (Witness Phase Column : Set)
+  (phaseOf : Witness → Phase)
+  (selected : Witness → Column → Set)
+  (blocked : Phase → Column → Set)
+  (sound : ∀ w c → blocked (phaseOf w) c → selected w c → ⊥) where
+
+  retire : ∀ c → (∀ p → blocked p c) → ∀ w → selected w c → ⊥
+  retire c h w = sound w c (h (phaseOf w))
+
+-- A common row is paid exactly once by its owner. The other original
+-- payments must vanish. Replacing the common row by its private
+-- selector is exact provided the lifted phase pays that row once and
+-- all other retained ports contribute zero.
+module CommonRowSelector where
+
+  otherZero : ∀ n → suc n ≡ suc zero → n ≡ zero
+  otherZero n h = cong ScopedMatchingBudget.predLocal h
+
+  restore : ∀ n → n ≡ zero → suc n ≡ suc zero
+  restore n h = cong suc h
+
+  commonRowExact : ∀ n → (suc n ≡ suc zero → n ≡ zero) ×
+    (n ≡ zero → suc n ≡ suc zero)
+  commonRowExact n = otherZero n , restore n
+
+-- Factorized continuation: original port assignment and independent
+-- local sections, not a Cartesian enumeration of their histories.
+module IndependentPortProduct (Factor : Set)
+  (Local : Factor → Set)
+  (Accept : (f : Factor) → Local f → Set) where
+
+  Section : Set
+  Section = ∀ f → Σ (Local f) (Accept f)
+
+  reopen : (choose : (f : Factor) → Local f) →
+    (∀ f → Accept f (choose f)) → Section
+  reopen choose ok f = choose f , ok f
+
+  project : Section → (f : Factor) → Local f
+  project section f = proj₁ (section f)
+
+  projectReopen : ∀ choose ok f →
+    project (reopen choose ok) f ≡ choose f
+  projectReopen choose ok f = refl
+
+  emptyFactor : (f : Factor) →
+    (∀ x → Accept f x → ⊥) → Section → ⊥
+  emptyFactor f empty section =
+    empty (proj₁ (section f)) (proj₂ (section f))
+
+
+-- Wide exact-one seam: integer prefix payments, not a parity bank.
+-- A final payment of one bounds every intermediate payment by one.
+-- Each local carry is uniquely determined by its previous value and
+-- literal payment. The actual source/gate incidence weld is separate.
+module ExactOneCarrySeam where
+  open JointMatchingSlack using (total)
+  open ScopedMatchingBudget using (prefixBound)
+
+  data Carry : Nat → List Nat → Nat → Set where
+    done : ∀ {n} → Carry n [] n
+    step : ∀ {before x next xs end} →
+      before + x ≡ next → Carry next xs end →
+      Carry before (x ∷ xs) end
+
+  traceSum : ∀ {before xs end} → Carry before xs end →
+    before + total xs ≡ end
+  traceSum {before} done = +-identityʳ before
+  traceSum (step {before} {x} {next} {xs} eq rest) =
+    trans (sym (+-assoc before x (total xs)))
+      (trans (cong (λ n → n + total xs) eq) (traceSum rest))
+
+  traceBuild : ∀ before xs → Carry before xs (before + total xs)
+  traceBuild before [] =
+    subst (Carry before []) (sym (+-identityʳ before)) done
+  traceBuild before (x ∷ xs) =
+    subst (Carry before (x ∷ xs)) (+-assoc before x (total xs))
+      (step refl (traceBuild (before + x) xs))
+
+  boundedByFinal : ∀ {before xs end} → Carry before xs end → before ≤ end
+  boundedByFinal {before} {xs} t =
+    subst (λ n → before ≤ n) (traceSum t)
+      (prefixBound before (total xs))
+
+  exactOneFromCarry : ∀ {xs} → Carry zero xs 1 → total xs ≡ 1
+  exactOneFromCarry = traceSum
+
+  carryFromExactOne : ∀ xs → total xs ≡ 1 → Carry zero xs 1
+  carryFromExactOne xs h = subst (Carry zero xs) h (traceBuild zero xs)
+
+  nextUnique : ∀ before x a b →
+    before + x ≡ a → before + x ≡ b → a ≡ b
+  nextUnique before x a b ha hb = trans (sym ha) hb

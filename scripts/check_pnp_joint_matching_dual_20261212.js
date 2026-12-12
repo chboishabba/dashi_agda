@@ -1,0 +1,114 @@
+'use strict';
+// Classical assignment duality and reduced-cost filtering; Johl Brown/DASHI research direction, agent-assisted. Original positive tripartite incidence only.
+function weighted(k,T,A,p,q,w,pay){
+ const r=3-p-q,I=1e8,C=Array.from({length:k},()=>Array(k).fill(I)),id=Array.from({length:k},()=>Array(k).fill(-1));pay(2*k*k);
+ for(const j of A){pay();let t=T[j],a=t[p],b=t[q];if(w[t[r]]<C[a][b]){C[a][b]=w[t[r]];id[a][b]=j}}
+ let u=Array(k+1).fill(0),v=u.slice(),m=u.slice(),way=u.slice();pay(4*(k+1));
+ for(let i=1;i<=k;i++){m[0]=i;let j0=0,M=Array(k+1).fill(I),used=Array(k+1).fill(false);pay(2*(k+1));
+ do{used[j0]=true;let a=m[j0],d=I,j1=0;for(let j=1;j<=k;j++){pay();if(used[j])continue;if(C[a-1][j-1]<I){let c=C[a-1][j-1]-u[a]-v[j];if(c<M[j]){M[j]=c;way[j]=j0}}if(M[j]<d){d=M[j];j1=j}}if(!j1)return null;
+ for(let j=0;j<=k;j++){pay();if(used[j]){u[m[j]]+=d;v[j]-=d}else if(M[j]<I)M[j]-=d}j0=j1;
+ }while(m[j0]);do{pay();let j=way[j0];m[j0]=m[j];j0=j}while(j0)}
+ let chosen=[],counts=Array(k).fill(0),value=0,dual=0;for(let j=1;j<=k;j++){pay();let t=id[m[j]-1][j-1];if(t<0)throw Error("missing");chosen.push(t);counts[T[t][r]]++;value+=w[T[t][r]];dual+=u[j]+v[j]}if(value!==dual)throw Error("dual");
+ let slack=new Map();for(let j of A){pay();let t=T[j],s=w[t[r]]-u[t[p]+1]-v[t[q]+1];if(s<0)throw Error("dual infeasible");slack.set(j,s)}
+ return {chosen,counts,value,u:u.slice(1),v:v.slice(1),slack};
+}
+function solve(k,T,rounds=12,cap=8e7){
+ let work=0,calls=0,drops=0,certs=[],A=T.map((_,i)=>i);
+ const pay=(n=1)=>{if(work+n>cap)throw Error("cap");work+=n},out=(status,extra={})=>({status,work,calls,drops,active:A.length,certs,...extra});
+ try{if(!Number.isSafeInteger(k)||k<1||T.some(t=>t.length!==3||t.some(x=>!Number.isInteger(x)||x<0||x>=k)))throw Error("input");pay(1+4*T.length);
+ for(let pass=0;pass<rounds;pass++){let changed=false;for(const [p,q] of [[0,1],[0,2],[1,2]]){let w=Array(k).fill(0),seen=new Set();pay(k);
+ for(let it=0;it<Math.min(k+3,12);it++){let key=w.join(",");pay(k);if(seen.has(key))break;seen.add(key);calls++;let z=weighted(k,T,A,p,q,w,pay);if(!z)return out("UNKNOWN",{reason:"pair matching failure; no published receipt"});
+ let target=w.reduce((a,b)=>a+b,0);pay(k);if(z.value>target){certs.push({p,q,w:w.slice(),u:z.u,v:z.v,target,value:z.value,drop:[]});return out("EMPTY",{reason:"joint dual"})}
+ if(z.counts.every(c=>c===1)){let cnt=Array.from({length:3},()=>Array(k).fill(0));for(let j of z.chosen)for(let a=0;a<3;a++){pay();cnt[a][T[j][a]]++}if(cnt.some(a=>a.some(c=>c!==1)))throw Error("replay");return out("WITNESS",{witness:z.chosen})}
+ if(z.value===target){let drop=A.filter(j=>{pay();return z.slack.get(j)>0});if(drop.length){let bad=new Set(drop);certs.push({p,q,w:w.slice(),u:z.u,v:z.v,target,value:z.value,drop});A=A.filter(j=>{pay();return !bad.has(j)});drops+=drop.length;changed=true}}
+ w=w.map((x,i)=>{pay();return x+z.counts[i]-1});
+ }}if(!changed)break}return out("UNKNOWN");
+ }catch(e){if(["input","cap"].includes(e.message))return out("UNKNOWN",{reason:e.message});throw e}
+}
+function campaign(){
+ let seed=369167;const rng=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},ck=(x,m)=>{if(!x)throw Error(m)};
+ let probes=0,solutions=0,strict=0,empty=0,witness=0,unknown=0,control=null;
+ for(let t=0;t<1000;t++){let k=t<256?2:3+rng(2),T=[];for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rng(5)===0)T.push([a,b,c]);
+ let A=T.map((_,i)=>i),all=[];function rec(a,B,C,S){if(a===k){all.push(S.slice());return}for(let j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1)){S.push(j);rec(a+1,B|1<<y,C|1<<z,S);S.pop()}}}rec(0,0,0,[]);solutions+=all.length;
+ for(let p=0;p<2;p++)for(let q=p+1;q<3;q++){let r=3-p-q,w=Array.from({length:k},()=>rng(7)-3),min=Infinity;function f(a,B,v){if(a===k){min=Math.min(min,v);return}for(let x of T)if(x[p]===a&&!(B>>x[q]&1))f(a+1,B|1<<x[q],v+w[x[r]])}f(0,0,0);let z=weighted(k,T,A,p,q,w,()=>{});ck((z?z.value:Infinity)===min,"weighted differential");probes++}
+ let z=solve(k,T);ck(z.status!=="EMPTY"||!all.length,"false empty");ck(z.status!=="WITNESS"||all.length,"false witness");
+ let live=new Set(A);for(let c of z.certs){let r=3-c.p-c.q;ck(c.u.reduce((a,b)=>a+b,0)+c.v.reduce((a,b)=>a+b,0)===c.value,"dual");ck(c.w.reduce((a,b)=>a+b,0)===c.target,"target");for(let j of live)ck(c.w[T[j][r]]>=c.u[T[j][c.p]]+c.v[T[j][c.q]],"original dual");if(c.drop.length)ck(c.value===c.target,"tight");else ck(c.value>c.target,"contradiction");for(let j of c.drop){ck(live.has(j)&&c.w[T[j][r]]>c.u[T[j][c.p]]+c.v[T[j][c.q]],"drop");ck(all.every(a=>!a.includes(j)),"lost witness");live.delete(j)}}
+ if(z.drops)strict++;if(z.status==="EMPTY")empty++;else if(z.status==="WITNESS")witness++;else unknown++;
+ // Independent fixed-point of exact pair projection support on small source.
+ if(!control&&z.status==="EMPTY"){let live=A.slice(),change=true;while(change){let drop=new Set();for(let p=0;p<2;p++)for(let q=p+1;q<3;q++){let sup=new Set();function f(a,B,S){if(a===k){for(let j of S)sup.add(j);return}for(let j of live)if(T[j][p]===a&&!(B>>T[j][q]&1)){S.push(j);f(a+1,B|1<<T[j][q],S);S.pop()}}f(0,0,[]);for(let j of live)if(!sup.has(j))drop.add(j)}change=drop.size>0;live=live.filter(j=>!drop.has(j))}
+ if(live.length){let R=live.map(j=>T[j]),y=solve(k,R);if(y.status==="EMPTY")control={k,T:R,result:y}}
+ }
+ }
+ let dense=[];seed=1342026;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ for(let k of [40,48,64])for(let t=0;t<2;t++){let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};for(let i=0;i<k;i++)add([i,i,i]);while(T.length<6*k)add([rnd(k),rnd(k),rnd(k)]);for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}let z=solve(k,T);dense.push({k,t,status:z.status,work:z.work,calls:z.calls,drops:z.drops,active:z.active})}
+ return {small:1000,probes,solutions,strict,empty,witness,unknown,control,dense};
+}
+function denseAudit(weighted,solve){
+ let seed=1342026;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};const sources=[];
+ for(let k of [40,48,64])for(let t=0;t<2;t++){let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};for(let i=0;i<k;i++)add([i,k+i,2*k+i]);while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}sources.push({k,t,T})}
+ let gseed=36912026;const g=n=>{gseed=(Math.imul(gseed,1664525)+1013904223)>>>0;return Math.floor(gseed/4294967296*n)};
+ const results=[];let replays=0,baseWins=0,weightedWins=0,originalBase=0,originalJoint=0;
+ for(const {k,t,T} of sources){
+  const C=Array.from({length:3*k},()=>[]);for(let j=0;j<T.length;j++)for(let r of T[j])C[r].push(j+1);
+  // Same original positive exact-one CNF (selector forced true).
+  const F=[[1]];for(let row of C){F.push([-1,...row.map(v=>v+1)]);for(let i=0;i<row.length;i++)for(let j=i+1;j<row.length;j++)F.push([-1,-row[i]-1,-row[j]-1])}
+  function verify(w){const selected=new Set([1,...w.map(j=>j+2)]);if(w.length!==k||new Set(w).size!==k||!F.every(c=>c.some(l=>l>0?selected.has(l):!selected.has(-l))))throw Error("original CNF replay");replays++}
+  for(let gauge=0;gauge<=12;gauge++){
+   const perms=Array.from({length:3},()=>Array.from({length:k},(_,i)=>i));
+   if(gauge)for(let P of perms)for(let i=k-1;i>0;i--){let j=g(i+1);[P[i],P[j]]=[P[j],P[i]]}
+   const U=T.map(c=>c.map((r,i)=>perms[i][r-i*k]));
+   let bw=null,work=0;for(let [p,q] of [[0,1],[0,2],[1,2]]){let z=weighted(k,U,U.map((_,j)=>j),p,q,Array(k).fill(0),n=>{work+=n??1});if(z&&z.counts.every(x=>x===1)){bw=z.chosen;verify(bw);break}}
+   const z=solve(k,U);if(z.status==="WITNESS")verify(z.witness);if(bw&&z.status!=="WITNESS")throw Error("lost baseline");
+   if(gauge){baseWins+=Number(!!bw);weightedWins+=Number(z.status==="WITNESS")}else{originalBase+=Number(!!bw);originalJoint+=Number(z.status==="WITNESS")}
+   results.push({k,t,gauge,base:!!bw,baseWork:work,joint:z.status,jointWork:z.work,calls:z.calls,drops:z.drops,clauses:F.length});
+  }
+ }
+ return {results,baseWins,weightedWins,originalBase,originalJoint,replays};
+}
+function capacity(k,T,cap=8e7){
+ let work=0,calls=0,A=T.map((_,i)=>i),certs=[];
+ const pay=(n=1)=>{if(work+n>cap)throw Error("cap");work+=n},out=(status,extra={})=>({status,work,calls,certs,...extra});
+ try{
+  if(!Number.isSafeInteger(k)||k<1||T.some(t=>t.length!==3||t.some(x=>!Number.isInteger(x)||x<0||x>=k)))return out("UNKNOWN",{reason:"input"});
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   const r=3-p-q,post=Array.from({length:k},()=>new Set()),groups=new Map();
+   for(const j of A){pay();let t=T[j];post[t[r]].add(t[p]*k+t[q])}
+   for(let c=0;c<k;c++){let s=[...post[c]].sort((a,b)=>{pay();return a-b});pay(1+s.length);let key=s.join(",");if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c)}
+   for(const G of groups.values()){
+    // A repeated source posting signature, not a supplied special subset.
+    if(G.length<2||G.length===k)continue;
+    for(let sign of [-1,1]){const w=Array(k).fill(0);pay(k);for(let c of G)w[c]=sign;calls++;const z=weighted(k,T,A,p,q,w,pay);if(!z)return out("UNKNOWN",{reason:"pair matching; no receipt"});
+     const target=sign*G.length;
+     if(z.value>target){const c={p,q,w,u:z.u,v:z.v,target,value:z.value,drop:[]};certs.push(c);return out("EMPTY",{reason:"joint capacity",group:G})}
+     if(z.value===target){const drop=A.filter(j=>{pay();return z.slack.get(j)>0});if(drop.length){certs.push({p,q,w,u:z.u,v:z.v,target,value:z.value,drop});const bad=new Set(drop);A=A.filter(j=>{pay();return !bad.has(j)})}}
+    }
+   }
+  }
+  return out("RESIDUAL",{active:A});
+ }catch(e){if(e.message==="cap")return out("UNKNOWN",{reason:"cap"});throw e}
+}
+function capacityCampaign(weighted,capacity){
+ const results=[];let seed=369850;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+ for(let k of [5,8,12,16]){const s=Math.floor((k-1)/2);for(let gauge=0;gauge<4;gauge++){
+  const P=Array.from({length:3},()=>Array.from({length:k},(_,i)=>i));
+  if(gauge)for(let p of P)for(let i=k-1;i>0;i--){let j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}
+  const T=[];for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(Number(a<s)+Number(b<s)+Number(c<s)<=1)T.push([P[0][a],P[1][b],P[2][c]]);
+  // Independently force every distinct projected pair and find a matching.
+  let pairChecks=0;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   const E=new Map();for(let j=0;j<T.length;j++){let t=T[j];E.set(t[p]*k+t[q],j)}
+   for(const j of E.values()){
+    let t=T[j],r=3-p-q,remaining=T.filter(x=>x[p]!==t[p]&&x[q]!==t[q]).map(x=>x.map((v,i)=>i===p?v-Number(v>t[p]):i===q?v-Number(v>t[q]):Math.min(v,k-2)));
+    // Third coordinate irrelevant to zero-weight pair matching.
+    let z=weighted(k-1,remaining,remaining.map((_,i)=>i),p,q,Array(k-1).fill(0),()=>{});if(!z)throw Error("pair support");pairChecks++;
+   }
+  }
+  const z=capacity(k,T);if(z.status!=="EMPTY")throw Error("capacity "+JSON.stringify(z));
+  let live=T.map((_,i)=>i);
+  for(const c of z.certs){const r=3-c.p-c.q;if(c.u.reduce((a,b)=>a+b,0)+c.v.reduce((a,b)=>a+b,0)!==c.value||c.w.reduce((a,b)=>a+b,0)!==c.target)throw Error("dual sum");for(let j of live){let t=T[j];if(c.w[t[r]]<c.u[t[c.p]]+c.v[t[c.q]])throw Error("dual");}if(c.drop.length){if(c.value!==c.target)throw Error("tight");for(let j of c.drop){let t=T[j];if(c.w[t[r]]<=c.u[t[c.p]]+c.v[t[c.q]])throw Error("slack");}let D=new Set(c.drop);live=live.filter(j=>!D.has(j));}else if(c.value<=c.target)throw Error("not empty")}
+  results.push({k,s,gauge,columns:T.length,pairChecks,work:z.work,calls:z.calls,target:z.certs.at(-1).target,value:z.certs.at(-1).value});
+ }}
+ return results;
+}
+if(require.main===module)console.log(JSON.stringify({...campaign(),audit:denseAudit(weighted,solve),capacity:capacityCampaign(weighted,capacity)},null,2));
+module.exports={weighted,solve,campaign,denseAudit,capacity,capacityCampaign};

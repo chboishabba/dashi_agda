@@ -1,0 +1,416 @@
+{
+  "section": 143,
+  "scope": "Final fetched committed JavaScript source executed in connector V8; independent local Python oracle blob matched. No Agda/Lean kernel or native ordinary-machine clock, no CI or default promotion.",
+  "sourcePin": "356dfac33b6a226cbc3d889eb28895782f010488",
+  "sourceBlob": "67a87270bbb3594f1c174ed49b7950cd2b88fa73",
+  "dependencyBlob": "331521d56a84c24fe5fc4cbdfccf93ab48452326",
+  "commands": [
+    "node scripts/check_pnp_rooted_hypergraph_trade_20261208.js --cover-f3-global",
+    "node scripts/check_pnp_rooted_hypergraph_trade_20261208.js --cover-f3-recursive",
+    "python scripts/check_pnp_global_kernel_20261209.py"
+  ],
+  "campaign": {
+    "controls": 334,
+    "small": 128,
+    "random": 180,
+    "firstWitnessEarly": 308,
+    "negative": 83,
+    "rootProofs": 83,
+    "proofReplays": 249,
+    "chartAudits": 2683,
+    "structured": [
+      {
+        "name": "global-bridge-3-0",
+        "count": "8",
+        "work": 2732,
+        "ternary": 2765,
+        "labels": 20,
+        "ternaryLabels": 27,
+        "pairs": 10,
+        "ternaryPairs": 16,
+        "width": 1
+      },
+      {
+        "name": "global-bridge-3-1",
+        "count": "8",
+        "work": 2701,
+        "ternary": 2731,
+        "labels": 19,
+        "ternaryLabels": 25,
+        "pairs": 9,
+        "ternaryPairs": 15,
+        "width": 1
+      },
+      {
+        "name": "global-bridge-4-0",
+        "count": "16",
+        "work": 3944,
+        "ternary": 4018,
+        "labels": 32,
+        "ternaryLabels": 49,
+        "pairs": 20,
+        "ternaryPairs": 30,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-4-1",
+        "count": "16",
+        "work": 4014,
+        "ternary": 4110,
+        "labels": 35,
+        "ternaryLabels": 57,
+        "pairs": 24,
+        "ternaryPairs": 36,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-8-0",
+        "count": "256",
+        "work": 10775,
+        "ternary": 11135,
+        "labels": 76,
+        "ternaryLabels": 133,
+        "pairs": 76,
+        "ternaryPairs": 94,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-8-1",
+        "count": "256",
+        "work": 10865,
+        "ternary": 11259,
+        "labels": 79,
+        "ternaryLabels": 141,
+        "pairs": 80,
+        "ternaryPairs": 100,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-16-0",
+        "count": "65536",
+        "work": 31088,
+        "ternary": 32270,
+        "labels": 168,
+        "ternaryLabels": 313,
+        "pairs": 212,
+        "ternaryPairs": 238,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-16-1",
+        "count": "65536",
+        "work": 31201,
+        "ternary": 32429,
+        "labels": 171,
+        "ternaryLabels": 321,
+        "pairs": 216,
+        "ternaryPairs": 244,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-32-0",
+        "count": "4294967296",
+        "work": 99606,
+        "ternary": 103582,
+        "labels": 356,
+        "ternaryLabels": 685,
+        "pairs": 508,
+        "ternaryPairs": 542,
+        "width": 2
+      },
+      {
+        "name": "global-bridge-32-1",
+        "count": "4294967296",
+        "work": 99767,
+        "ternary": 103813,
+        "labels": 359,
+        "ternaryLabels": 693,
+        "pairs": 512,
+        "ternaryPairs": 548,
+        "width": 2
+      },
+      {
+        "name": "global-nested-3-0",
+        "count": "8",
+        "work": 6693,
+        "ternary": 6790,
+        "labels": 49,
+        "ternaryLabels": 75,
+        "pairs": 40,
+        "ternaryPairs": 48,
+        "width": 2
+      },
+      {
+        "name": "global-nested-3-1",
+        "count": "8",
+        "work": 6726,
+        "ternary": 6838,
+        "labels": 51,
+        "ternaryLabels": 81,
+        "pairs": 44,
+        "ternaryPairs": 52,
+        "width": 2
+      },
+      {
+        "name": "global-nested-4-0",
+        "count": "16",
+        "work": 10764,
+        "ternary": 11019,
+        "labels": 69,
+        "ternaryLabels": 111,
+        "pairs": 60,
+        "ternaryPairs": 72,
+        "width": 2
+      },
+      {
+        "name": "global-nested-4-1",
+        "count": "16",
+        "work": 10935,
+        "ternary": 11247,
+        "labels": 74,
+        "ternaryLabels": 125,
+        "pairs": 68,
+        "ternaryPairs": 82,
+        "width": 2
+      },
+      {
+        "name": "global-nested-8-0",
+        "count": "256",
+        "work": 31092,
+        "ternary": 32009,
+        "labels": 153,
+        "ternaryLabels": 267,
+        "pairs": 164,
+        "ternaryPairs": 184,
+        "width": 2
+      },
+      {
+        "name": "global-nested-8-1",
+        "count": "256",
+        "work": 31354,
+        "ternary": 32348,
+        "labels": 158,
+        "ternaryLabels": 281,
+        "pairs": 172,
+        "ternaryPairs": 194,
+        "width": 2
+      },
+      {
+        "name": "global-nested-16-0",
+        "count": "65536",
+        "work": 100011,
+        "ternary": 103210,
+        "labels": 325,
+        "ternaryLabels": 591,
+        "pairs": 396,
+        "ternaryPairs": 424,
+        "width": 2
+      },
+      {
+        "name": "global-nested-16-1",
+        "count": "65536",
+        "work": 100442,
+        "ternary": 103758,
+        "labels": 330,
+        "ternaryLabels": 605,
+        "pairs": 404,
+        "ternaryPairs": 434,
+        "width": 2
+      },
+      {
+        "name": "global-nested-32-0",
+        "count": "4294967296",
+        "work": 359278,
+        "ternary": 372055,
+        "labels": 673,
+        "ternaryLabels": 1251,
+        "pairs": 884,
+        "ternaryPairs": 920,
+        "width": 2
+      },
+      {
+        "name": "global-nested-32-1",
+        "count": "4294967296",
+        "work": 360095,
+        "ternary": 373089,
+        "labels": 678,
+        "ternaryLabels": 1265,
+        "pairs": 892,
+        "ternaryPairs": 930,
+        "width": 2
+      }
+    ],
+    "trees": [
+      {
+        "name": "global-tree-valid",
+        "completed": true
+      },
+      {
+        "name": "global-tree-duplicate",
+        "reason": "global decomposition leaf",
+        "completed": false
+      },
+      {
+        "name": "global-tree-missing",
+        "reason": "global decomposition missing leaf",
+        "completed": false
+      },
+      {
+        "name": "global-tree-foreign",
+        "reason": "global decomposition leaf",
+        "completed": false
+      }
+    ],
+    "refusals": [
+      {
+        "name": "global-refusal-work",
+        "status": "WITNESS",
+        "count": "2",
+        "stats": {
+          "work": 0,
+          "candidates": 0,
+          "rankRefusals": 0,
+          "charts": 0,
+          "labels": 0,
+          "booleanLabels": 0,
+          "localCalls": 0,
+          "localWitnesses": 0,
+          "localEmpty": 0,
+          "localUnknown": 0,
+          "joined": 0,
+          "maxShared": 0,
+          "best": null,
+          "refused": true
+        }
+      },
+      {
+        "name": "global-refusal-width",
+        "status": "WITNESS",
+        "count": "2",
+        "stats": {
+          "work": 152,
+          "candidates": 0,
+          "rankRefusals": 2,
+          "charts": 0,
+          "labels": 0,
+          "booleanLabels": 0,
+          "localCalls": 0,
+          "localWitnesses": 0,
+          "localEmpty": 0,
+          "localUnknown": 0,
+          "joined": 0,
+          "maxShared": 0,
+          "best": null,
+          "globalAttempts": 2,
+          "globalCharts": 2,
+          "globalWidth": 1,
+          "globalPairs": 0,
+          "globalEntries": 0,
+          "globalPeak": 0,
+          "globalCompleted": false,
+          "globalEmpty": false,
+          "globalKernelRank": 3,
+          "globalKernelNullity": 1,
+          "globalReason": "candidate width"
+        }
+      }
+    ],
+    "priorRecursiveControls": 154
+  },
+  "dense": [
+    {
+      "k": 64,
+      "t": 0,
+      "base": {
+        "status": "UNKNOWN",
+        "work": 80000000,
+        "nodes": 107797
+      },
+      "opt": {
+        "status": "UNKNOWN",
+        "work": 79999999,
+        "nodes": 106451,
+        "global": {
+          "work": 999990,
+          "candidates": 0,
+          "rankRefusals": 0,
+          "charts": 0,
+          "labels": 0,
+          "booleanLabels": 0,
+          "localCalls": 0,
+          "localWitnesses": 0,
+          "localEmpty": 0,
+          "localUnknown": 0,
+          "joined": 0,
+          "maxShared": 0,
+          "best": null,
+          "globalAttempts": 0,
+          "globalCharts": 0,
+          "globalWidth": 0,
+          "globalPairs": 0,
+          "globalEntries": 0,
+          "globalPeak": 0,
+          "globalCompleted": false,
+          "globalEmpty": false,
+          "globalKernelRank": 184,
+          "globalKernelNullity": 176,
+          "refused": true
+        }
+      },
+      "early": {
+        "status": "UNKNOWN",
+        "work": 79999985,
+        "nodes": 107587,
+        "global": {
+          "work": 160127,
+          "candidates": 0,
+          "rankRefusals": 2,
+          "charts": 0,
+          "labels": 0,
+          "booleanLabels": 0,
+          "localCalls": 0,
+          "localWitnesses": 0,
+          "localEmpty": 0,
+          "localUnknown": 0,
+          "joined": 0,
+          "maxShared": 0,
+          "best": null,
+          "globalAttempts": 0,
+          "globalCharts": 0,
+          "globalWidth": 0,
+          "globalPairs": 0,
+          "globalEntries": 0,
+          "globalPeak": 0,
+          "globalCompleted": false,
+          "globalEmpty": false,
+          "globalEarlyCutRanks": [
+            4,
+            4
+          ],
+          "globalEarlyRelations": 8,
+          "globalReason": "candidate root cuts"
+        }
+      }
+    }
+  ],
+  "independentLocalPython": {
+    "blob": "8c3d61faf7766135d64d8a1191e0eccf2091dc33",
+    "sources": 120,
+    "cuts": 2872,
+    "inhabited_cuts": 2304,
+    "pivot_checks": 2872,
+    "counts": 120,
+    "empty": 49
+  },
+  "directUnanchoredDevelopmentRuns": {
+    "bridge32RepeatedRank": 409932,
+    "bridge32SharedKernelBoolean": 42384,
+    "nested32SharedKernelBoolean": 133534,
+    "nested32RepeatedRank": "UNKNOWN at 8M"
+  },
+  "limits": [
+    "Donor tree adapter only; actual external FPT discovery not integrated",
+    "Checked empty root proof not arbitrary conditioned-prefix proof",
+    "No universal terminal endpoint"
+  ]
+}

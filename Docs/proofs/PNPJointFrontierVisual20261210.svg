@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780">
+<rect width="1120" height="780" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172b40">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#64748b"/></marker></defs>
+<text x="40" y="40" font-size="30" font-weight="700" fill="#172b40" text-anchor="start">When two histories must remain joint</text>
+<text x="40" y="67" font-size="15" font-weight="400" fill="#53677a" text-anchor="start">§151  •  Exact original compatibility, not a proof of P ≠ NP</text>
+<rect x="35" y="85" width="1050" height="305" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="55" y="114" font-size="20" font-weight="700" fill="#172b40" text-anchor="start">1  Same separate observations; different paired histories</text>
+<text x="55" y="140" font-size="15" font-weight="400" fill="#172b40" text-anchor="start">Both inputs contain each of 0 and 1 once in each channel. Keep their pairing before updating.</text>
+<text x="170" y="170" font-size="15" font-weight="700" fill="#246a9d" text-anchor="middle">A: paired</text>
+<text x="130" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">0</text>
+<text x="96" y="227" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">0</text>
+<rect x="105" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="105" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="105" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="170" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">1</text>
+<text x="96" y="267" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">1</text>
+<rect x="145" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="145" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="145" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="210" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">2</text>
+<text x="96" y="307" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">2</text>
+<rect x="185" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="185" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="185" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<circle cx="124.5" cy="221.5" r="11" fill="#246a9d"/>
+<circle cx="164.5" cy="261.5" r="11" fill="#246a9d"/>
+<text x="165" y="341" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">first charge u</text>
+<text x="95" y="177" font-size="11" font-weight="400" fill="#172b40" text-anchor="start">v ↓</text>
+<text x="350" y="170" font-size="15" font-weight="700" fill="#a65323" text-anchor="middle">B: crossed</text>
+<text x="310" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">0</text>
+<text x="276" y="227" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">0</text>
+<rect x="285" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="285" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="285" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="350" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">1</text>
+<text x="276" y="267" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">1</text>
+<rect x="325" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="325" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="325" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="390" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">2</text>
+<text x="276" y="307" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">2</text>
+<rect x="365" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="365" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="365" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<circle cx="304.5" cy="261.5" r="11" fill="#a65323"/>
+<circle cx="344.5" cy="221.5" r="11" fill="#a65323"/>
+<text x="345" y="341" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">first charge u</text>
+<text x="275" y="177" font-size="11" font-weight="400" fill="#172b40" text-anchor="start">v ↓</text>
+<path d="M430 262 L515 262" fill="none" stroke="#64748b" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="470" y="238" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">same x = 1</text>
+<text x="620" y="170" font-size="15" font-weight="700" fill="#246a9d" text-anchor="middle">A after update</text>
+<text x="580" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">0</text>
+<text x="546" y="227" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">0</text>
+<rect x="555" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="555" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="555" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="620" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">1</text>
+<text x="546" y="267" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">1</text>
+<rect x="595" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="595" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="595" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="660" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">2</text>
+<text x="546" y="307" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">2</text>
+<rect x="635" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="635" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="635" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<circle cx="614.5" cy="261.5" r="11" fill="#246a9d"/>
+<circle cx="654.5" cy="261.5" r="11" fill="#246a9d"/>
+<text x="615" y="341" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">first charge u</text>
+<text x="545" y="177" font-size="11" font-weight="400" fill="#172b40" text-anchor="start">v ↓</text>
+<text x="825" y="170" font-size="15" font-weight="700" fill="#a65323" text-anchor="middle">B after update</text>
+<text x="785" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">0</text>
+<text x="751" y="227" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">0</text>
+<rect x="760" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="760" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="760" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="825" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">1</text>
+<text x="751" y="267" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">1</text>
+<rect x="800" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="800" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="800" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<text x="865" y="194" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">2</text>
+<text x="751" y="307" font-size="12" font-weight="400" fill="#172b40" text-anchor="end">2</text>
+<rect x="840" y="202" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="840" y="242" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<rect x="840" y="282" width="39" height="39" rx="2" fill="#fff" stroke="#cbd5e1"/>
+<circle cx="819.5" cy="221.5" r="11" fill="#a65323"/>
+<circle cx="859.5" cy="301.5" r="11" fill="#a65323"/>
+<text x="820" y="341" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">first charge u</text>
+<text x="750" y="177" font-size="11" font-weight="400" fill="#172b40" text-anchor="start">v ↓</text>
+<text x="1003" y="226" font-size="13" font-weight="700" fill="#246a9d" text-anchor="middle">A: v = 1 twice</text>
+<text x="1003" y="252" font-size="13" font-weight="700" fill="#a65323" text-anchor="middle">B: v = 0, 2</text>
+<text x="55" y="370" font-size="14" font-weight="700" fill="#172b40" text-anchor="start">Rule: u′ = u+x mod 3; v′ = v+x·u′+[v=x] mod 3. Equal marginals do not determine the update.</text>
+<rect x="35" y="407" width="1050" height="152" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="55" y="437" font-size="20" font-weight="700" fill="#172b40" text-anchor="start">2  Physical history order is a separate index</text>
+<rect x="135" y="444" width="120" height="33" rx="8" fill="#f0f5fa" stroke="#cbd5e1"/>
+<text x="195" y="466" font-size="16" font-weight="700" fill="#246a9d" text-anchor="middle">(0,0)</text>
+<rect x="435" y="444" width="120" height="33" rx="8" fill="#f0f5fa" stroke="#cbd5e1"/>
+<text x="495" y="466" font-size="16" font-weight="700" fill="#246a9d" text-anchor="middle">(0,1)</text>
+<rect x="735" y="444" width="120" height="33" rx="8" fill="#f0f5fa" stroke="#cbd5e1"/>
+<text x="795" y="466" font-size="16" font-weight="700" fill="#246a9d" text-anchor="middle">(1,0)</text>
+<path d="M260 460 L425 460" fill="none" stroke="#64748b" stroke-width="2.3" marker-end="url(#a)"/>
+<path d="M560 460 L725 460" fill="none" stroke="#64748b" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="342" y="452" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">x=0</text>
+<text x="642" y="452" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">x=1</text>
+<rect x="135" y="491" width="120" height="33" rx="8" fill="#f0f5fa" stroke="#cbd5e1"/>
+<text x="195" y="513" font-size="16" font-weight="700" fill="#a65323" text-anchor="middle">(0,0)</text>
+<rect x="435" y="491" width="120" height="33" rx="8" fill="#f0f5fa" stroke="#cbd5e1"/>
+<text x="495" y="513" font-size="16" font-weight="700" fill="#a65323" text-anchor="middle">(1,1)</text>
+<rect x="735" y="491" width="120" height="33" rx="8" fill="#f0f5fa" stroke="#cbd5e1"/>
+<text x="795" y="513" font-size="16" font-weight="700" fill="#a65323" text-anchor="middle">(1,1)</text>
+<path d="M260 507 L425 507" fill="none" stroke="#64748b" stroke-width="2.3" marker-end="url(#a)"/>
+<path d="M560 507 L725 507" fill="none" stroke="#64748b" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="342" y="499" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">x=1</text>
+<text x="642" y="499" font-size="12" font-weight="400" fill="#172b40" text-anchor="middle">x=0</text>
+<text x="915" y="474" font-size="14" font-weight="700" fill="#172b40" text-anchor="start">Same total x</text>
+<text x="915" y="502" font-size="14" font-weight="700" fill="#172b40" text-anchor="start">Different final v</text>
+<rect x="35" y="576" width="1050" height="170" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="55" y="606" font-size="20" font-weight="700" fill="#172b40" text-anchor="start">3  Retire only rows that no later column can touch</text>
+<rect x="65" y="625" width="65" height="38" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+<text x="97" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">✓</text>
+<text x="97" y="683" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">retired</text>
+<rect x="140" y="625" width="65" height="38" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+<text x="172" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">✓</text>
+<text x="172" y="683" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">retired</text>
+<rect x="215" y="625" width="65" height="38" rx="5" fill="#cfe8f5" stroke="#64748b"/>
+<text x="247" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">✓</text>
+<text x="247" y="683" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">live</text>
+<rect x="290" y="625" width="65" height="38" rx="5" fill="#fff" stroke="#64748b"/>
+<text x="322" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">·</text>
+<text x="322" y="683" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">live</text>
+<rect x="365" y="625" width="65" height="38" rx="5" fill="#fff" stroke="#64748b"/>
+<text x="397" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">·</text>
+<text x="397" y="683" font-size="11" font-weight="400" fill="#172b40" text-anchor="middle">live</text>
+<path d="M450 643 L560 643" fill="none" stroke="#64748b" stroke-width="2.3" marker-end="url(#a)"/>
+<rect x="585" y="625" width="65" height="38" rx="5" fill="#cfe8f5" stroke="#64748b"/>
+<text x="617" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">✓</text>
+<rect x="660" y="625" width="65" height="38" rx="5" fill="#fff" stroke="#64748b"/>
+<text x="692" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">·</text>
+<rect x="735" y="625" width="65" height="38" rx="5" fill="#fff" stroke="#64748b"/>
+<text x="767" y="649" font-size="22" font-weight="700" fill="#172b40" text-anchor="middle">·</text>
+<text x="842" y="638" font-size="15" font-weight="700" fill="#172b40" text-anchor="start">Keep live mask</text>
+<text x="842" y="660" font-size="14" font-weight="400" fill="#172b40" text-anchor="start">Add prefix counts</text>
+<text x="842" y="682" font-size="14" font-weight="400" fill="#172b40" text-anchor="start">Retain witness ID</text>
+<text x="55" y="725" font-size="14" font-weight="700" fill="#172b40" text-anchor="start">✓ already covered   · still required. Merge only at equal live masks, in the same original source and stage.</text>
+</g></svg>

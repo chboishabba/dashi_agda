@@ -9,6 +9,9 @@ AGDA=[
     "DASHI/Mathematics/Complexity/PNPSection32GeometryAcceptance.agda",
     "DASHI/Mathematics/Complexity/PNPSection33BarrierAcceptance.agda",
     "DASHI/Mathematics/Complexity/PNPIndexedResidualMacroTraceExact.agda",
+    "DASHI/Mathematics/Complexity/PNPF3SyndromeBoundaryExact.agda",
+    "DASHI/Mathematics/Complexity/PNPF3CollectiveNormalExact.agda",
+    "DASHI/Mathematics/Complexity/PNPHyperfabricConsumerExact.agda",
 ]
 LEAN=[
     "Welds.PNPSection32GeometryAcceptanceExact",

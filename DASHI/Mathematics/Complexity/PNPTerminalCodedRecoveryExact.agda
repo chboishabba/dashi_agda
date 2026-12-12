@@ -323,14 +323,19 @@ SuccessfulBound e c k lower =
       (λ m → Leaves.grade (proj₁ m) ≤ upper))
       (λ r → findMissWithin e c k lower upper ≡ yes r))
 
-S-to-successful-bound : S → ∀ e c k lower → SuccessfulBound e c k lower
-S-to-successful-bound separate e c k lower
-  with separate e c k lower
-... | f , large , sat , miss
+-- Pointwise form: a literal miss pays its own successful finite bound.
+-- No global inhabitant of S is required to use this receiver.
+miss-to-successful-bound : ∀ e c k lower →
+  Terminal.Miss e c k lower → SuccessfulBound e c k lower
+miss-to-successful-bound e c k lower (f , large , sat , miss)
   with findMissWithin e c k lower (Leaves.grade f) in eq
-...   | yes r = Leaves.grade f , r , eq
-...   | no exhausted = ⊥-elim
-    (exhausted ((f , large , sat , miss) , NP.≤-refl))
+... | yes r = Leaves.grade f , r , eq
+... | no exhausted = ⊥-elim
+  (exhausted ((f , large , sat , miss) , NP.≤-refl))
+
+S-to-successful-bound : S → ∀ e c k lower → SuccessfulBound e c k lower
+S-to-successful-bound separate e c k lower =
+  miss-to-successful-bound e c k lower (separate e c k lower)
 
 successful-bounds-to-S :
   (∀ e c k lower → SuccessfulBound e c k lower) → S
@@ -2980,3 +2985,186 @@ sameOutputPinMiss : ∀ e j lower →
   Terminal.Miss e j j lower
 sameOutputPinMiss e j lower eq =
   pinSharedOutputMiss e j lower _ refl (sym eq)
+
+
+------------------------------------------------------------------------
+-- §147: the YM shared-circulation/pleccative donor motivates retaining
+-- both orientations on the SAME original clock. No physical transfer
+-- theorem or new SAT endpoint. Use the existing padded pin pair,
+-- existing verifier, and actual successful-bound receiver.
+------------------------------------------------------------------------
+private
+  pinOutput : SearchCode → Nat → Nat → Bool → Maybe Leaves.Word
+  pinOutput e j m b =
+    execute e (Clock.formulaPolynomialBudget j j (paddedPin m b))
+      (paddedPin m b)
+
+  rejectOppositeFromFalse : ∀ m out →
+    Leaves.verify (paddedPin m false) out ≡ true →
+    Leaves.verify (paddedPin m true) out ≡ false
+  rejectOppositeFromFalse m nothing ()
+  rejectOppositeFromFalse m (just w) ok
+    with Leaves.verify (paddedPin m true) (just w) in cross
+  ... | false = refl
+  ... | true = ⊥-elim (verifiedPinCollision m w ok cross)
+
+  rejectOppositeFromTrue : ∀ m out →
+    Leaves.verify (paddedPin m true) out ≡ true →
+    Leaves.verify (paddedPin m false) out ≡ false
+  rejectOppositeFromTrue m nothing ()
+  rejectOppositeFromTrue m (just w) ok
+    with Leaves.verify (paddedPin m false) (just w) in cross
+  ... | false = refl
+  ... | true = ⊥-elim (verifiedPinCollision m w cross ok)
+
+-- A collision supplies an actual pointwise successful finite bound.
+sameOutputPinSuccessfulBound : ∀ e j lower →
+  pinOutput e j lower false ≡ pinOutput e j lower true →
+  SuccessfulBound e j j lower
+sameOutputPinSuccessfulBound e j lower same =
+  miss-to-successful-bound e j j lower (sameOutputPinMiss e j lower same)
+
+-- Four crossed verifier bits are retained. A correct pair is the identity
+-- matrix; EVERY other matrix has an inhabited diagonal miss, even when
+-- its raw outputs are distinct. The identity alternative is necessary
+-- to expose the bypass (a cheap pin reader can always realize it).
+PinPairOriented : SearchCode → Nat → Nat → Set
+PinPairOriented e j lower =
+  (Leaves.verify (paddedPin lower false) (pinOutput e j lower false) ≡ true) ×
+  ((Leaves.verify (paddedPin lower true) (pinOutput e j lower true) ≡ true) ×
+   ((Leaves.verify (paddedPin lower false) (pinOutput e j lower true) ≡ false) ×
+    (Leaves.verify (paddedPin lower true) (pinOutput e j lower false) ≡ false)))
+
+pinPairBoundOrOriented : ∀ e j lower →
+  SuccessfulBound e j j lower ⊎ PinPairOriented e j lower
+pinPairBoundOrOriented e j lower =
+  classify (Terminal.observed e j j (paddedPin lower false))
+    (Terminal.observed e j j (paddedPin lower true)) refl refl
+  where
+    classify : (a b : Bool) →
+      Terminal.observed e j j (paddedPin lower false) ≡ a →
+      Terminal.observed e j j (paddedPin lower true) ≡ b →
+      SuccessfulBound e j j lower ⊎ PinPairOriented e j lower
+    classify false b left right =
+      inj₁ (miss-to-successful-bound e j j lower
+        (paddedPin lower false , paddedPinLarge lower false ,
+         paddedPinSat lower false , left))
+    classify true false left right =
+      inj₁ (miss-to-successful-bound e j j lower
+        (paddedPin lower true , paddedPinLarge lower true ,
+         paddedPinSat lower true , right))
+    classify true true left right =
+      inj₂ (left , right ,
+        rejectOppositeFromTrue lower (pinOutput e j lower true) right ,
+        rejectOppositeFromFalse lower (pinOutput e j lower false) left)
+
+-- The actual terminal condition is unchanged. This merely makes
+-- the already-proved diagonal equivalence available in finder form.
+diagonalSuccessfulBoundsToS :
+  (∀ e j lower → SuccessfulBound e j j lower) → S
+diagonalSuccessfulBoundsToS produce =
+  diagonalMissesToS (λ e j lower → proj₁ (proj₁ (proj₂ (produce e j lower))))
+
+
+------------------------------------------------------------------------
+-- §149: two fixed assignment labels, arbitrary original occurrence
+-- histories. Use the existing Cook AST and occurrence verifier; no
+-- new syntax or alternative certificate ABI.
+------------------------------------------------------------------------
+
+occurrenceFragment149 : Bool → Leaves.Source
+occurrenceFragment149 false =
+  Cook.disjunction (Cook.constant true) (Cook.negate (Cook.formulaVar zero))
+occurrenceFragment149 true =
+  Cook.disjunction (Cook.constant true) (Cook.formulaVar (suc zero))
+
+occurrenceBlock149 : Leaves.Word → Leaves.Source
+occurrenceBlock149 [] = Cook.constant true
+occurrenceBlock149 (b ∷ bs) =
+  Cook.conjunction (occurrenceFragment149 b) (occurrenceBlock149 bs)
+
+occurrencePad149 : Nat → Leaves.Source → Leaves.Source
+occurrencePad149 zero f = f
+occurrencePad149 (suc m) f =
+  Cook.conjunction (Cook.constant true) (occurrencePad149 m f)
+
+private
+  pinOne149 : Leaves.Source
+  pinOne149 =
+    Cook.conjunction
+      (Cook.disjunction (Cook.formulaVar (suc zero)) (Cook.constant false))
+      (Cook.disjunction (Cook.negate (Cook.formulaVar (suc zero)))
+        (Cook.constant true))
+
+  assignment149 : Cook.Assignment
+  assignment149 zero = false
+  assignment149 (suc n) = true
+
+  blockTrue149 : ∀ bs a → Cook.evaluate (occurrenceBlock149 bs) a ≡ true
+  blockTrue149 [] a = refl
+  blockTrue149 (false ∷ bs) a = blockTrue149 bs a
+  blockTrue149 (true ∷ bs) a = blockTrue149 bs a
+
+  padTrue149 : ∀ m f a →
+    Cook.evaluate (occurrencePad149 m f) a ≡ Cook.evaluate f a
+  padTrue149 zero f a = refl
+  padTrue149 (suc m) f a = padTrue149 m f a
+
+  padVariables149 : ∀ m f →
+    K.formulaVariables (occurrencePad149 m f) ≡ K.formulaVariables f
+  padVariables149 zero f = refl
+  padVariables149 (suc m) f = padVariables149 m f
+
+  projectAppend149 : ∀ xs ys a →
+    K.projectBits (xs L.++ ys) a ≡
+      (K.projectBits xs a L.++ K.projectBits ys a)
+  projectAppend149 [] ys a = refl
+  projectAppend149 (x ∷ xs) ys a =
+    cong (a x ∷_) (projectAppend149 xs ys a)
+
+  blockProject149 : ∀ bs →
+    K.projectBits (K.formulaVariables (occurrenceBlock149 bs)) assignment149 ≡ bs
+  blockProject149 [] = refl
+  blockProject149 (false ∷ bs) = cong (false ∷_) (blockProject149 bs)
+  blockProject149 (true ∷ bs) = cong (true ∷_) (blockProject149 bs)
+
+occurrenceSource149 : Nat → Leaves.Word → Leaves.Word → Leaves.Source
+occurrenceSource149 m a b =
+  Cook.conjunction (polarityPin false)
+    (Cook.conjunction pinOne149
+      (Cook.conjunction (occurrenceBlock149 a)
+        (occurrencePad149 m (occurrenceBlock149 b))))
+
+occurrenceSourceSat149 : ∀ m a b → Cook.Satisfiable (occurrenceSource149 m a b)
+occurrenceSourceSat149 m a b = Cook.satisfyingAssignment assignment149 proof
+  where
+    proof : Cook.evaluate (occurrenceSource149 m a b) assignment149 ≡ true
+    proof rewrite blockTrue149 a assignment149
+      | padTrue149 m (occurrenceBlock149 b) assignment149
+      | blockTrue149 b assignment149 = refl
+
+occurrenceHistory149 : Leaves.Word → Leaves.Word → Leaves.Word
+occurrenceHistory149 a b = false ∷ false ∷ true ∷ true ∷ (a L.++ b)
+
+occurrenceProjection149 : ∀ m a b →
+  K.projectBits (K.formulaVariables (occurrenceSource149 m a b))
+    assignment149 ≡ occurrenceHistory149 a b
+occurrenceProjection149 m a b
+  rewrite padVariables149 m (occurrenceBlock149 b)
+        | projectAppend149 (K.formulaVariables (occurrenceBlock149 a))
+            (K.formulaVariables (occurrenceBlock149 b)) assignment149
+        | blockProject149 a | blockProject149 b = refl
+
+-- The original verifier accepts the source-projected history. Uniqueness
+-- follows mathematically from both pins and consistency; native uniqueness
+-- and physical crossing counting are not proved by this source addition.
+occurrenceVerified149 : ∀ m a b →
+  Leaves.verify (occurrenceSource149 m a b) (just (occurrenceHistory149 a b))
+    ≡ true
+occurrenceVerified149 m a b =
+  trans
+    (cong (λ w → Leaves.verify f (just w)) (sym (occurrenceProjection149 m a b)))
+    (OriginalVerifier.verifyCompactCookBitsComplete f
+      (proj₂ (K.cookSatisfiableToCompact f (occurrenceSourceSat149 m a b))))
+  where
+    f = occurrenceSource149 m a b

@@ -54,3 +54,6 @@ H2: conditional composition remains open; D=1440 max(1,p)^2 unchanged.
 S1: universal successful-bound existence remains open.
 
 Quality gates: preserve original source identity and provenance; reject unverified certificates and stale tokens; retain UNKNOWN on cap; compare full charged work, not only selected metrics; keep human-readable trace and diagrams. These are engineering controls, not ISO/NIST certification or a Clay solution.
+
+
+Continuation: [§137 publication-local reuse and packed original-degree geometry](PNPPublicationPackedCore20261209.md). The generation-wide invalidation is now refined by a bounded exact journal, with original full-query fallback and unchanged first-hit policy.

@@ -1,0 +1,86 @@
+{
+  "moduleSource": "bc483f2db39108722984b3008bc55c2651d325bb",
+  "receiverSource": "5ba89c2b5d79a145194446d0c3245f7596038bf6",
+  "execution": "Fetched CommonJS source executed in isolated V8; 4M logical allowance per original source.",
+  "campaign": {
+    "controls": 140,
+    "discovery": {
+      "not invoked": 1,
+      "TREE": 138,
+      "UNKNOWN": 1
+    },
+    "globalCompleted": 139,
+    "globalNegative": 17,
+    "interleaved": [
+      {
+        "name": "matroid-interleaved-8",
+        "count": "256",
+        "base": {
+          "status": "WITNESS",
+          "work": 262441,
+          "global": false,
+          "reason": "candidate width"
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 31795,
+          "global": true,
+          "discovery": {
+            "status": "TREE",
+            "method": "components+coalescence",
+            "cuts": 65,
+            "states": 0,
+            "components": 9,
+            "work": 2235
+          }
+        }
+      },
+      {
+        "name": "matroid-interleaved-16",
+        "count": "65536",
+        "base": {
+          "status": "UNKNOWN",
+          "work": 4000000,
+          "global": false,
+          "reason": "candidate width"
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 99329,
+          "global": true,
+          "discovery": {
+            "status": "TREE",
+            "method": "components+coalescence",
+            "cuts": 129,
+            "states": 0,
+            "components": 17,
+            "work": 5227
+          }
+        }
+      },
+      {
+        "name": "matroid-interleaved-32",
+        "count": "4294967296",
+        "base": {
+          "status": "UNKNOWN",
+          "work": 4000000,
+          "global": false,
+          "reason": "candidate width"
+        },
+        "opt": {
+          "status": "WITNESS",
+          "work": 349003,
+          "global": true,
+          "discovery": {
+            "status": "TREE",
+            "method": "components+coalescence",
+            "cuts": 257,
+            "states": 0,
+            "components": 33,
+            "work": 13515
+          }
+        }
+      }
+    ]
+  }
+}
