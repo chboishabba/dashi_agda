@@ -98,7 +98,25 @@ struct GuardChart {
     }
     // Project directly from exact sparse valuations. This reference
     // path deliberately does not form the literal prime-product integer.
-    std::vector<Integer> project(const State& s)const{
+    std::vector<Integer> project(const State& s)const{return projectOn(s,moduli);}
+    // The precision debt of division is local to its prime-primary axis.
+    std::vector<Integer> liftModuli(std::size_t ordinal)const{
+        if(ordinal>=requirements.size())throw std::invalid_argument("guard ordinal");
+        auto lifted=moduli;
+        for(const auto& g:requirements[ordinal])lifted[g.axis]*=g.modulus;
+        return lifted;
+    }
+    std::vector<Integer> projectLifted(const State& s,std::size_t ordinal)const{
+        return projectOn(s,liftModuli(ordinal));
+    }
+    std::vector<Integer> projectLifted(const Integer& n,std::size_t ordinal)const{
+        if(n<=0)throw std::invalid_argument("nonpositive FRACTRAN state");
+        std::vector<Integer> out;
+        for(const auto& m:liftModuli(ordinal))out.emplace_back(n%m);
+        return out;
+    }
+private:
+    std::vector<Integer> projectOn(const State& s,const std::vector<Integer>& chart)const{
         if(s.pc>=literal.controls||s.lanes.size()!=literal.primes.size()-literal.controls)
             throw std::invalid_argument("guard state shape");
         std::vector<Integer> exponents;
@@ -107,8 +125,8 @@ struct GuardChart {
             if(e<0)throw std::invalid_argument("negative guard exponent");
             exponents.push_back(std::move(e));
         }
-        std::vector<Integer> r; r.reserve(moduli.size());
-        for(const auto& m:moduli){
+        std::vector<Integer> r; r.reserve(chart.size());
+        for(const auto& m:chart){
             if(m==1){r.emplace_back(0);continue;}
             Integer x=Integer(literal.primes[s.pc])%m;
             for(std::size_t j=0;j<exponents.size()&&x!=0;++j){
@@ -121,6 +139,7 @@ struct GuardChart {
         }
         return r;
     }
+public:
     std::size_t select(const std::vector<Integer>& r)const{
         if(r.size()!=moduli.size())throw std::invalid_argument("guard residue arity");
         for(std::size_t i=0;i<r.size();++i)
@@ -132,6 +151,35 @@ struct GuardChart {
             if(enabled)return i;
         }
         return requirements.size();
+    }
+    // Exact one-step residue transport with explicit p-adic precision.
+    // For each m=p^h, write b=q*u with q=p^v_p(b) and gcd(u,p)=1.
+    // Knowing r=N mod (m*q) suffices: N/b mod m = (r/q)*u^-1 mod m.
+    // A unit inverse uses the existing prime atlas and Euler's theorem.
+    // Inputs must be lifted residues of the SAME original integer.
+    // This checks guard order and canonical ranges, not authenticity.
+    std::vector<Integer> advance(std::size_t ordinal,const std::vector<Integer>& lifted)const{
+        const auto chart=liftModuli(ordinal);
+        if(lifted.size()!=chart.size())throw std::invalid_argument("lifted guard arity");
+        std::vector<Integer> low;
+        for(std::size_t i=0;i<chart.size();++i){
+            if(lifted[i]<0||lifted[i]>=chart[i])throw std::invalid_argument("lifted guard range");
+            low.emplace_back(lifted[i]%moduli[i]);
+        }
+        if(select(low)!=ordinal)throw std::invalid_argument("lifted guard priority");
+        const auto& [a,b]=literal.fractions[ordinal];
+        std::vector<Integer> out;out.reserve(chart.size());
+        for(std::size_t i=0;i<chart.size();++i){
+            const auto& m=moduli[i];
+            if(m==1){out.emplace_back(0);continue;}
+            const Integer q=chart[i]/m;
+            if(lifted[i]%q!=0)throw std::invalid_argument("lifted guard division");
+            const Integer unit=b/q;
+            const Integer phi=m-m/literal.primes[i];
+            const Integer inv=boost::multiprecision::powm(Integer(unit%m),Integer(phi-1),m);
+            out.emplace_back(((lifted[i]/q)*(a%m)*inv)%m);
+        }
+        return out;
     }
 };
 } // namespace dashi::fractran::graph::literal
