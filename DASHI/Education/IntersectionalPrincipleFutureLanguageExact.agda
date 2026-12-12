@@ -11,7 +11,7 @@ open import DASHI.Core.Prelude using
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
-open import Agda.Builtin.String using (primStringEquality)
+open import Agda.Builtin.String using (String; primStringEquality)
 import DASHI.Core.TypedDependencyCore as Dep
 import DASHI.Core.AdmissibleReachability as Reach
 import DASHI.Core.FutureObservationLanguageQuotientExact as Future
@@ -25,6 +25,9 @@ import DASHI.Education.DigitalESDPrincipleProjectionAuditExact as Audit
 import DASHI.Education.DigitalESDWorldSourceCoverageCensusExact as L
 import DASHI.Education.IntersectionalGovernedGenerativeOperationsExact as Ops
 import DASHI.Education.DigitalESDPrincipleSurvivalAuditExact as Survival
+import DASHI.Education.DigitalESDGetenetSourcePartCandidateExact as E
+import DASHI.Education.DigitalESDOpenAxisStudyPartWorldExact as W
+import DASHI.Education.IntersectionalIndexedConsumerResidualCubeExact as Cube
 
 -- Compare two named actions under ALL admissible suffixes, with both
 -- directions of trace-language inclusion. Unlike common-trace comparison,
@@ -314,3 +317,171 @@ sevenJoinIrreducible = refl
 
 -- Explicit reference to independent challenge ledger, no promotion.
 survivalLedger = Survival.canonicalSurvivalReceipts
+
+
+-- A concrete finite code for the canonical future-language quotient.
+-- No function extensionality or choice axiom needed.
+record ObligationCode : Set where
+  constructor obligationCode
+  field equity governance lifecycle cost openness durability future : Bool
+
+readCode : ObligationCode → Mask
+readCode x M.socialEquityAndInclusion = ObligationCode.equity x
+readCode x M.epistemicAgencyAndPublicGovernance = ObligationCode.governance x
+readCode x M.environmentalLifecycleAndCircularity = ObligationCode.lifecycle x
+readCode x M.economicTCOAndProcurement = ObligationCode.cost x
+readCode x M.infrastructureOpennessAndInteroperability = ObligationCode.openness x
+readCode x M.institutionalDurabilityAndMonitoring = ObligationCode.durability x
+readCode x M.intergenerationalOptionPreservation = ObligationCode.future x
+
+code : Plan → ObligationCode
+code s = obligationCode
+  (pending s M.socialEquityAndInclusion)
+  (pending s M.epistemicAgencyAndPublicGovernance)
+  (pending s M.environmentalLifecycleAndCircularity)
+  (pending s M.economicTCOAndProcurement)
+  (pending s M.infrastructureOpennessAndInteroperability)
+  (pending s M.institutionalDurabilityAndMonitoring)
+  (pending s M.intergenerationalOptionPreservation)
+
+codeReads : (s : Plan) (c : Constraint) → readCode (code s) c ≡ pending s c
+codeReads s M.socialEquityAndInclusion = refl
+codeReads s M.epistemicAgencyAndPublicGovernance = refl
+codeReads s M.environmentalLifecycleAndCircularity = refl
+codeReads s M.economicTCOAndProcurement = refl
+codeReads s M.infrastructureOpennessAndInteroperability = refl
+codeReads s M.institutionalDurabilityAndMonitoring = refl
+codeReads s M.intergenerationalOptionPreservation = refl
+
+codeImpliesPending : ∀ {x y} → code x ≡ code y → SamePending x y
+codeImpliesPending {x} {y} h c =
+  trans (sym (codeReads x c)) (trans (cong (λ k → readCode k c) h) (codeReads y c))
+
+pendingImpliesCode : ∀ {x y} → SamePending x y → code x ≡ code y
+pendingImpliesCode h
+  rewrite h M.socialEquityAndInclusion
+        | h M.epistemicAgencyAndPublicGovernance
+        | h M.environmentalLifecycleAndCircularity
+        | h M.economicTCOAndProcurement
+        | h M.infrastructureOpennessAndInteroperability
+        | h M.institutionalDurabilityAndMonitoring
+        | h M.intergenerationalOptionPreservation = refl
+
+presentation : Future.FutureEquivalencePresentation system present
+presentation = record
+  { QuotientCode = ObligationCode
+  ; classOf = code
+  ; classEqualitySound = λ h → pendingImpliesFuture (codeImpliesPending h)
+  ; classEqualityComplete = λ h → pendingImpliesCode (futureImpliesPending h)
+  }
+
+planningCodeSafe : Future.FutureLanguageSafeProjection system present code
+planningCodeSafe = Future.futureLanguageSafeProjection
+  (Future.classEqualitySound presentation)
+
+-- A finished request queue is not a finished evidence review. Distinct
+-- original principle obligations can have the same empty pending queue.
+supportQueueEmpty revisionQueueEmpty : Plan
+supportQueueEmpty = plan P.adaptiveSupportWithLocalChoice empty
+revisionQueueEmpty = plan P.iterativeEvidenceReturnAndRecharting empty
+
+sameEmptyQueue : code supportQueueEmpty ≡ code revisionQueueEmpty
+sameEmptyQueue = refl
+
+originalCost : Plan → Bool
+originalCost s = Audit.constraintConsumer costAxis (sourcePrinciple s)
+
+originalCostCollision : D.ConsumerNonDescentWitness code originalCost
+originalCostCollision = D.consumerNonDescentWitness
+  supportQueueEmpty revisionQueueEmpty refl (λ ())
+
+queueDoesNotRecoverOriginalDebt : D.ConsumerSufficient code originalCost → ⊥
+queueDoesNotRecoverOriginalDebt = D.nonDescentWitnessBlocksSufficiency originalCostCollision
+
+-- ACTUAL Getenet source addresses, explicitly candidate discriminators.
+-- A proposed mapping is a review question, not measured applicability.
+-- For costs and future options the current seven local axes do not supply
+-- the necessary specific outcome question; ask for open-axis refinement.
+data CandidateTarget : Set where
+  existingAddress : Cube.EducationAddress → CandidateTarget
+  additionalQuestion : String → CandidateTarget
+
+target : Constraint → CandidateTarget
+target M.socialEquityAndInclusion =
+  existingAddress (Cube.address E.eligiblePopulationAndSampling E.effectiveDisabilityAccess)
+target M.epistemicAgencyAndPublicGovernance =
+  existingAddress Cube.forumAuthority
+target M.environmentalLifecycleAndCircularity =
+  existingAddress (Cube.address E.accessibleResources E.materialEcologicalBurden)
+target M.economicTCOAndProcurement =
+  additionalQuestion "Same-object total cost, procurement and distribution of cost over time"
+target M.infrastructureOpennessAndInteroperability =
+  additionalQuestion "Actual portability, accessibility of alternatives, migration and practical exit"
+target M.institutionalDurabilityAndMonitoring =
+  existingAddress (Cube.address E.communityAndInteraction E.temporalInstitutionalDurability)
+target M.intergenerationalOptionPreservation =
+  additionalQuestion "Future options retained or lost across affected cohorts and ecological horizons"
+
+data Work : Set where
+  sourceWork : Cube.RouteKind → Work
+  refineQuestions : Work
+
+work : CandidateTarget → Work
+work (existingAddress a) = sourceWork (Cube.triage a)
+work (additionalQuestion _) = refineQuestions
+
+equityWork : work (target M.socialEquityAndInclusion) ≡ sourceWork Cube.acquireMissingEvidence
+equityWork = refl
+
+governanceWork : work (target M.epistemicAgencyAndPublicGovernance) ≡ sourceWork Cube.reviewExactSource
+governanceWork = refl
+
+lifecycleWork : work (target M.environmentalLifecycleAndCircularity) ≡ sourceWork Cube.assessQuestion
+lifecycleWork = refl
+
+durabilityWork : work (target M.institutionalDurabilityAndMonitoring) ≡ sourceWork Cube.assessQuestion
+durabilityWork = refl
+
+-- Do not create a broad world axis automatically; the additional question
+-- must be paid by a source/context-specific admissible scope extension.
+costWork : work (target costAxis) ≡ refineQuestions
+costWork = refl
+
+futureWork : work (target futureAxis) ≡ refineQuestions
+futureWork = refl
+
+record ScopedCandidateRequest (p : P.TransferablePedagogicalPrinciple) (c : Constraint) : Set where
+  constructor scopedCandidateRequest
+  field
+    obligationInOriginalRow : pending (initial p) c ≡ true
+    proposedTarget : CandidateTarget
+    targetIsExactProposal : proposedTarget ≡ target c
+
+supportCostRequest : ScopedCandidateRequest P.adaptiveSupportWithLocalChoice costAxis
+supportCostRequest = scopedCandidateRequest supportCostPresent (target costAxis) refl
+
+revisionFutureRequest : ScopedCandidateRequest P.iterativeEvidenceReturnAndRecharting futureAxis
+revisionFutureRequest = scopedCandidateRequest revisionFuturePresent (target futureAxis) refl
+
+record ScopedPlan : Set₂ where
+  constructor scopedPlan
+  field
+    queue : Plan
+    studyWorld : W.AccountedStudyWorld E.studyScope
+open ScopedPlan public
+
+registerScoped : (s : ScopedPlan) (c : Constraint) → pending (queue s) c ≡ true → ScopedPlan
+registerScoped s c proof = scopedPlan (request c (queue s)) (studyWorld s)
+
+requestLeavesEvidenceUnchanged : (s : ScopedPlan) (c : Constraint) (proof : pending (queue s) c ≡ true) →
+  studyWorld (registerScoped s c proof) ≡ studyWorld s
+requestLeavesEvidenceUnchanged s c proof = refl
+
+-- Important actual scope blocker: Getenet.studyScope currently sets
+-- EvidenceBearsOn = (λ _ _ _ _ → ⊥). Thus review cannot be admitted in
+-- this *candidate* scope even with external source artifacts. Upgrade the
+-- relevance relation by a genuine source-specific predicate, not true.
+candidateScopeCannotAdmit :
+  (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis) →
+  W.ReviewedPartAxisEvidence E.studyScope E.getenetStudy p a → ⊥
+candidateScopeCannotAdmit p a receipt = W.relevantToThisStudyPartAndAxis receipt
