@@ -74,6 +74,34 @@ function campaign(K,A){
   ck(eq(seg.end,fs));
  }
  ck(ft===20000&&eq(fs,r.state)&&eq(filtered.state,r.state));
+ // Source-certified static support projection. Every omitted coordinate
+ // is inert under ALL original rule guards and writes, not just the
+ // observed cycle. Preserve it as a retained independent residual.
+ function project(P,s,B){
+  const support=new Set();
+  for(const R of P.rules)for(const j of [...R.den,...R.num]){B.pay("supportDiscovery");support.add(j)}
+  B.pay("supportIndex",s.length);const active=[...support].sort((a,b)=>a-b),slot=new Map(active.map((j,i)=>[j,i]));
+  const rules=P.rules.map(R=>{B.pay("supportRemap",1+R.den.length+R.num.length);return {...R,den:R.den.map(j=>slot.get(j)),num:R.num.map(j=>slot.get(j))}});
+  B.pay("supportCopy",s.length);const residual=s.slice();
+  return {P:{...P,rules},s:active.map(j=>s[j]),active,reopen:(x,M)=>{M.pay("supportReopen",s.length+active.length);const t=residual.slice();active.forEach((j,i)=>t[j]=x[i]);return t}};
+ }
+ const PB=new K.Meter(200000000),proj=project(F,seed(2n),PB),pr=observe(proj.P,proj.s,20000n,PB);
+ ck(eq(proj.reopen(pr.state,PB),r.state));
+ const PL=new K.Meter(200000000),lp=project(F,seed(2n),PL);let ls=lp.s;
+ for(let i=0;i<20000;i++){let e=K.micro(lp.P,ls,PL);ck(e.state);ls=e.state}
+ ck(eq(lp.reopen(ls,PL),r.state));
+ // Replay every original ordinal using the source table, preserving the
+ // omitted 37-free SSP coordinates even when they have nonzero exponents.
+ const extra=seed(2n);for(let j=0;j<15;j++)if(!proj.active.includes(j))extra[j]=K.encode(BigInt(j+1));
+ const RB=new K.Meter(200000000),rp=project(F,extra,RB);let z=observe(rp.P,rp.s,20000n,RB),full=extra;
+ let replay=0;for(const seg of z.trace){
+  ck(eq(rp.reopen(seg.start,new K.Meter(1000)),full));
+  for(let n=0n;n<seg.repeats;n++)for(const i of seg.path){
+   const e=K.micro(F,full,new K.Meter(100000));ck(e.rule===i);full=e.state;replay++;
+  }
+  ck(eq(rp.reopen(seg.end,new K.Meter(1000)),full));
+ }
+ ck(replay===20000&&eq(rp.reopen(z.state,RB),full));
  // FRACDASH gold R3: 23 negative,17 zero,19 positive. No extrapolation
  // to R4, which explicitly uses 37 (outside SSP15) in that old realization.
  const Q=make([[17,23],[19,17]]),tag=observe(Q,seed(23n),null,new K.Meter(100000));
@@ -98,7 +126,7 @@ function campaign(K,A){
  const C={rules:[{den:[0,1,2],num:[4]},{den:[2],num:[0,3]},{den:[3],num:[1,2]}]};
  const u=Array.from({length:15},()=>[]);u[2]=[1];
  const E=A.envelope(C,u,[1,2],m);ck(E.count===1n&&A.verifyCycle(C,u,[1,2],1n,m).ok&&!A.verifyCycle(C,u,[1,2],2n,m).ok);
- return {status:"PASS",primegame:{points,emissions:emit,segments:r.trace.length,cycles:r.cycles,skipped:r.skipped.toString(),checks:r.checks,proposals:r.proposals,discoveryWork:B.work,literalWork:literalB.work,parts:B.parts,confirmed:{points:ft,segments:filtered.trace.length,cycles:filtered.cycles,skipped:filtered.skipped.toString(),checks:filtered.checks,proposals:filtered.proposals,work:filteredB.work,parts:filteredB.parts}},signedR3:"23 -> 17 -> 19",outsideRefused:outside,big};
+ return {status:"PASS",primegame:{points,emissions:emit,segments:r.trace.length,cycles:r.cycles,skipped:r.skipped.toString(),checks:r.checks,proposals:r.proposals,discoveryWork:B.work,literalWork:literalB.work,parts:B.parts,confirmed:{points:ft,segments:filtered.trace.length,cycles:filtered.cycles,skipped:filtered.skipped.toString(),checks:filtered.checks,proposals:filtered.proposals,work:filteredB.work,parts:filteredB.parts},projected:{active:proj.active.map(j=>P15[j]),segments:pr.trace.length,cycles:pr.cycles,skipped:pr.skipped.toString(),work:PB.work,literalWork:PL.work,passiveReplay:replay,passiveWork:RB.work}},signedR3:"23 -> 17 -> 19",outsideRefused:outside,big};
 }
 module.exports=campaign;
 if(require.main===module){
