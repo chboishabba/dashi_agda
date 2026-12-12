@@ -1397,3 +1397,59 @@ module JointMatchingSlack where
   tightRetires : (ns : List Nat) → total ns ≡ zero →
     PositiveEntry ns → ⊥
   tightRetires ns h = excludesPositive (zeroTotal ns h)
+
+
+-- Scoped dual budget. Once source normalization proves the exact sum
+-- of nonnegative slacks, conditioning spends the selected prefix only.
+-- A descendant certificate is not an ancestor certificate.
+module ScopedMatchingBudget where
+  open JointMatchingSlack using (total)
+
+  append : List Nat → List Nat → List Nat
+  append [] ys = ys
+  append (x ∷ xs) ys = x ∷ append xs ys
+
+  totalAppend : ∀ xs ys →
+    total (append xs ys) ≡ total xs + total ys
+  totalAppend [] ys = refl
+  totalAppend (x ∷ xs) ys =
+    trans (cong (λ n → x + n) (totalAppend xs ys))
+      (sym (+-assoc x (total xs) (total ys)))
+
+  prefixBound : ∀ x y → x ≤ x + y
+  prefixBound zero y = z≤n
+  prefixBound (suc x) y = s≤s (prefixBound x y)
+
+  budgetSound : ∀ xs ys g →
+    total (append xs ys) ≡ g → total xs ≤ g
+  budgetSound xs ys g h =
+    subst (λ n → total xs ≤ n)
+      (trans (sym (totalAppend xs ys)) h)
+      (prefixBound (total xs) (total ys))
+
+  predLocal : Nat → Nat
+  predLocal zero = zero
+  predLocal (suc n) = n
+
+  cancelPaid : ∀ x y z → x + y ≡ x + z → y ≡ z
+  cancelPaid zero y z h = h
+  cancelPaid (suc x) y z h = cancelPaid x y z (cong predLocal h)
+
+  suffixBudget : ∀ xs ys left g →
+    total (append xs ys) ≡ g →
+    total xs + left ≡ g →
+    total ys ≡ left
+  suffixBudget xs ys left g source ledger =
+    cancelPaid (total xs) (total ys) left
+      (trans (sym (totalAppend xs ys)) (trans source (sym ledger)))
+
+  -- Per-row minimum floor on one original partition. Other partitions
+  -- bound the SAME suffix, so their bounds may be maximized, not added.
+  data Floors : List Nat → List Nat → Set where
+    emptyFloors : Floors [] []
+    nextFloor : ∀ {m n ms ns} → m ≤ n → Floors ms ns →
+      Floors (m ∷ ms) (n ∷ ns)
+
+  floorsSound : ∀ {ms ns} → Floors ms ns → total ms ≤ total ns
+  floorsSound emptyFloors = z≤n
+  floorsSound (nextFloor h hs) = +-mono-≤ h (floorsSound hs)
