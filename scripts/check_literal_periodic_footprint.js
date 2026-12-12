@@ -39,6 +39,19 @@ function campaign(){
   for(const [k,v] of a.blocked)if(b.blocked.has(k)){c.blocked.set(k,v);l.blocked.delete(k);r.blocked.delete(k)}
   return [c,l,r]
  }
+ // Common consumers may share only the slopes they actually observe.
+ function projected(a,b){
+  const [c,l,r]=split(a,b);
+  for(const [j,h] of c.selected)if(a.d[j]!==b.d[j]){
+   c.selected.delete(j);
+   if(!l.selected.has(j)||l.selected.get(j)<h)l.selected.set(j,h);
+   if(!r.selected.has(j)||r.selected.get(j)<h)r.selected.set(j,h);
+  }
+  for(const [k,v] of c.blocked)if(v.some(([j])=>a.d[j]!==b.d[j])){
+   c.blocked.delete(k);l.blocked.set(k,v);r.blocked.set(k,v)
+  }
+  return [c,l,r]
+ }
  // Independent interval checker uses exact rational integer bounds.
  function interval(c,e,d){
   let lo=0n,hi=null;
@@ -95,6 +108,20 @@ function campaign(){
   need(min(c,limit(L,e,A.d))===limit(A,e,A.d)&&min(c,limit(R,e,B.d))===limit(B,e,B.d),"factor exact");shared++;
   compare(P,A,e);compare(P,B,e);
  }
+ // Different drifts outside the common guard support are harmless;
+ // different slopes within a shared blocker must retain that clause.
+ let projectedCases=0,projectedRetired=0;
+ for(const axis of [2,3,0]){
+  const U=P.map((r,i)=>i===4?row(r.s,r.t,[[axis,1]]):r);
+  const a=compile(U,0,4,[1,3]),b=compile(U,0,4,[2,4]),[c,l,r]=projected(a,b);
+  need(!same(a.d,b.d),"distinct displacement");
+  need(c.selected.size===(axis===0?1:2)&&c.blocked.size===(axis===3?0:1),"projected support split");
+  for(let x=0;x<=16;x++)for(let y=0;y<=16;y++)for(let z=0;z<3;z++)for(let w=0;w<2;w++){
+   const seed=[x,y,z,w].map(BigInt),n=limit(c,seed,a.d);
+   need(min(n,limit(l,seed,a.d))===limit(a,seed,a.d)&&min(n,limit(r,seed,b.d))===limit(b,seed,b.d),"projected sharing");
+   compare(U,b,seed);projectedCases++;projectedRetired+=c.selected.size+c.blocked.size;
+  }
+ }
  const big=1n<<4096n,e=[2n*big,3n*big,1n,0n];
  need(limit(A,e,A.d)===big&&limit(B,e,B.d)===0n,"huge joint drain");
  need(same(at(P,A,e,2n*big).e,[0n,0n,1n,0n]),"huge endpoint");
@@ -126,6 +153,6 @@ function campaign(){
    }
   }
  }
- return {shared,clockReopens:reopen,observedWords:words,finiteObstructions:finite,unboundedControls:unbounded,changedBlockers,hugeRepeatBits:4097,refused,commonSelected:C.selected.size,commonBlocked:C.blocked.size}
+ return {shared,projectedCases,projectedRetired,clockReopens:reopen,observedWords:words,finiteObstructions:finite,unboundedControls:unbounded,changedBlockers,hugeRepeatBits:4097,refused,commonSelected:C.selected.size,commonBlocked:C.blocked.size}
 }
 console.log(JSON.stringify(campaign()));
