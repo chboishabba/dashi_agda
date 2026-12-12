@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 12 December — portfolio pass 49 (current)
+## 12 December — portfolio pass 50 (current)
+
+Attached TG28–30 reconciled at #1589 e4a2d0f (32 new commits); raw global contact collapse, neutral-singlet boundary and witness-scaled B2 scope corrected. New exact frozen-vs-moving contact restoration formula and independent 960-control local reference. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/b616c1a13f8a883ce2ab6493c79290c5644377ee/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) reversible joint charts/matching regions and Blaze indexed/frame/continuation producer updates incorporated in actual papers and TOE Markdown/TeX. No new physical or universal endpoint. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
+## 12 December — portfolio pass 49
 
 **Concurrent master reconciliation (12 December).** Master advanced independently from e9b7d991 to [9f1bbba7](https://github.com/chboishabba/dashi_agda/commit/9f1bbba7f0c11f1bff65991bdb8cb3855984398b) after the Pass 49 snapshot. The change restores dual native Blaze common-control acceptance criteria (typed direct-CFG and aggregate checkpoint path must agree on source state and literal microclock), preserves source/wire/checkpoint hashes, historical reopening and incoming roadmap records. Specialized widecfg operations remain outside the restricted common gate. This is gate/source reconciliation, NOT an executed exact-head host campaign, a universal compiler proof, or Agda acceptance. No merge into portfolio and no master mutation by this pass. The separate #1593 arbitrary checked-add macro remains at static certificate scope.
 
