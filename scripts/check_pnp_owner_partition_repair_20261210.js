@@ -151,7 +151,7 @@ function makeDual(sup,R,V,pay,options,weighted){
  return {scopes,stats,inspect,allows,apply,undo,root}
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -279,6 +279,25 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
     }
     let alternatives=d===2?phase(choices[0]):choices.map(v=>[v]);
     if(chartOptions?.equalPhase&&alternatives.length>1){const keys=new Set();alternatives=alternatives.filter(part=>{let mask=0n;for(const v of part){qpay(W);mask|=P.cols[v]}qpay(W);if(keys.has(mask)){chart.equalPhase++;return false}keys.add(mask);return true})}
+    if(chartOptions?.pressure&&alternatives.length>1){
+     // Exact immediate support loss from the complete phase footprint.
+     // No new residual is committed by this lookahead.
+     const spend=(n=1)=>{pay(n);chart.pressureWork+=n};
+     const ranked=[];
+     for(const part of alternatives){
+      const paidRows=new Set(),removedCols=new Set(),lost=new Map();let bad=false;
+      for(const v of part)for(const j of sup[v]){spend();if(paidRows.has(j)){bad=true;break}paidRows.add(j)}
+      if(!bad){
+       for(const j of paidRows)for(const v of post[j]){spend();if(active[v])removedCols.add(v)}
+       for(const v of removedCols)for(const j of sup[v]){spend();if(live[j]&&!paidRows.has(j))lost.set(j,(lost.get(j)??0)+1)}
+      }
+      let pressure=0,units=0;for(const [j,n] of lost){spend();const d=deg[j]-n;if(d===0){bad=true;break}if(d===1)units++;pressure+=Math.floor(1024*n/(d*deg[j]))}
+      if(bad){chart.pressurePrunes++;continue}
+      const mode=chartOptions.pressure,score=mode==="min"?pressure:mode==="max"?-pressure:mode==="units"?-units:mode==="normalized"?Math.floor(1024*pressure/(1+paidRows.size)):mode==="size"?-paidRows.size:0;
+      ranked.push({part,score})
+     }
+     ranked.sort((a,b)=>{spend();return a.score-b.score});alternatives=ranked.map(x=>x.part);chart.pressureOrders++;
+    }
     for(const part of alternatives){
      if(dual&&!dual.allows(chosen,part)){dual.stats.dualSkipped++;continue}
      pay();branches++;batchCommits++;const removed=[],paid=[],dirty=[],signedDirty=[];let added=0,conflict=false,mark=edgeTrail.length;
