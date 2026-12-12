@@ -55,6 +55,34 @@ def mixed_original(F, n, cap, proposed=None, seconds=5, compact=False):
         return unknown("process or receipt failure")
 
 
+
+def owner_original(F,n,cap,seconds=5,delayed_root=False):
+    """Actual §164 mode10 witness-only bypass. Keep original CNF replay
+    outside the Node producer as well; no empty publication on exhaustion."""
+    if not isinstance(n,int) or n<0 or any(
+        not isinstance(l,int) or not 1<=abs(l)<=n for c in F for l in c
+    ):raise ValueError('original source')
+    if not isinstance(cap,int) or not 0<=cap<2**53 or seconds<=0:
+        raise ValueError('allowance')
+    def unknown(reason):
+        return dict(status='UNKNOWN',route='owner_original',reason=reason,used=cap)
+    bill=1+n+sum(1+len(c) for c in F)
+    if bill>=cap:return unknown('budget')
+    try:
+        p=subprocess.run(['node',str(Path(__file__).with_name('check_pnp_owner_partition_repair_20261210.js')),'--original-witness'],
+                         input=json.dumps(dict(n=n,F=F,cap=cap-bill,delayedRoot=bool(delayed_root))),
+                         text=True,capture_output=True,check=True,timeout=seconds)
+        q=json.loads(p.stdout);used=q.get('work')
+        if not isinstance(used,int) or not 0<=used<=cap-bill:return unknown('invalid producer accounting')
+        if q['status']!='WITNESS':return unknown(q.get('reason','producer refusal'))
+        x=tuple(q['witness'])
+        if len(x)!=n or any(type(b) is not int or b not in (0,1) for b in x) or not all(any(x[abs(l)-1]==int(l>0) for l in c) for c in F):
+            return unknown('original witness rejected')
+        return dict(status='WITNESS',route='owner_original',witness=x,used=used+bill,producer={k:v for k,v in q.items() if k!='witness'})
+    except (OSError,subprocess.SubprocessError,ValueError,KeyError,TypeError):
+        return unknown('process or receipt failure')
+
+
 def main():
     # Hidden parity pin: z+a+b=1, a+b=1 => z=0. A disjoint
     # capacity system is impossible only after the pin is consumed.
