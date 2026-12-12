@@ -60,3 +60,30 @@ def returned_action(case,schedule):
 assert any(returned_action(c,valid_orders[0])!=returned_action(c,valid_orders[1]) for c in CASES)
 assert [o for o in valid_orders if all(returned_action(c,o)==baseline[c][0] for c in CASES)]==[OPS]
 print('PASS: adding actual action to return consumer eliminates premature return')
+
+
+# Independently typed primary, mediated, adjacent channels.
+parental = {}
+for primary, mediated, adjacent in product(range(3), repeat=3):
+    parental.setdefault((mediated, adjacent), set()).add(primary)
+assert len(parental) == 9 and all(len(v) == 3 for v in parental.values())
+
+# Stale authority negative control, not an admitted real-world action.
+def refresh(s):
+    actual, recorded, history = s
+    return actual, actual, history
+
+def perform(s):
+    actual, recorded, history = s
+    return actual, recorded, bool(history or recorded)
+
+states = list(product(range(2), repeat=3))
+differences = 0
+for s in states:
+    a,b = perform(refresh(s)), refresh(perform(s))
+    assert a[1] == b[1]
+    differences += a[2] != b[2]
+assert differences == 2
+assert perform(refresh((0,1,0))) == (0,0,False)
+assert refresh(perform((0,1,0))) == (0,0,True)
+print('PASS: 27 channel states; 9 ambiguous parental profiles; 8 authority states, 2 history discrepancies')
