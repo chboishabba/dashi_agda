@@ -198,6 +198,7 @@ inline Split factor(const Footprint& a,const Footprint& b){
     for(const auto& x:b.selected)
         if(std::none_of(a.selected.begin(),a.selected.end(),
             [&](const Threshold& t){return t.first==x.first;}))s.right.selected.push_back(x);
+    std::sort(s.right.selected.begin(),s.right.selected.end());
     std::set_intersection(a.blocked.begin(),a.blocked.end(),b.blocked.begin(),b.blocked.end(),
         std::back_inserter(s.common.blocked));
     std::set_difference(a.blocked.begin(),a.blocked.end(),b.blocked.begin(),b.blocked.end(),
@@ -264,7 +265,8 @@ std::optional<S> reopen(const P& p,const S& seed,const Plan& proposed,
     std::vector<Nat> e;for(const auto& x:seed.lanes)e.push_back(value(x));
     const auto n=limit(plan.guard,e,plan.delta);
     const Nat width=plan.word.size(),k=clock/width;
-    const auto j=(clock%width).template convert_to<std::size_t>();
+    const Nat rem=clock%width;
+    const auto j=rem.convert_to<std::size_t>();
     if(n&&(k>*n||(k==*n&&j)))return std::nullopt;
     S out=seed;
     for(std::size_t i=0;i<e.size();++i)e[i]+=k*plan.delta[i];
