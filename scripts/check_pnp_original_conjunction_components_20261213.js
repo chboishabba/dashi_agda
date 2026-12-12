@@ -15,7 +15,7 @@ function solve(Q,C,S,P,cap=8,donor=null){
  for(let i=0;i<parts.length;i++)for(let v of parts[i].labels){incidences++;if(first.has(v))join(i,first.get(v));else first.set(v,i)}
  let groups=new Map();for(let i=0;i<parts.length;i++){let g=find(i),q=groups.get(g)||[];q.push(parts[i].f);groups.set(g,q)}
  let unknown=false,solved=0,affineWork=0,affineCalls=0,affineJoins=0;function tree(fs){if(fs.length===1)return fs[0];let m=fs.length>>1;return [6,tree(fs.slice(0,m)),tree(fs.slice(m))]}
- for(let fs of groups.values()){let w=C.encode(tree(fs));localBits+=w.length;let L=C.lower(w),z=S.solve(L,C,cap,P.policy);work+=z.work;if(z.status==="UNKNOWN"&&donor&&affineWork<donor.cap){let a=coverFallback(L,C,donor.K,donor.H,donor.cap-affineWork,donor.width??3);affineWork+=a.work;affineCalls++;affineJoins+=a.affine?.joined??0;if(a.status==="WITNESS")z={...z,...a};}maxWidth=Math.max(maxWidth,z.joinWidth,z.width);
+ for(let fs of groups.values()){let w=C.encode(tree(fs));localBits+=w.length;let L=C.lower(w),z=S.solve(L,C,cap,P.policy);work+=z.work;if(z.status==="UNKNOWN"&&donor&&affineWork<donor.cap){let a=coverFallback(L,C,donor.K,donor.H,donor.cap-affineWork,donor.width??3,true,donor.policy??'recursive');affineWork+=a.work;affineCalls++;affineJoins+=a.affine?.joined??0;if(a.status==="WITNESS")z={...z,...a};}maxWidth=Math.max(maxWidth,z.joinWidth,z.width);
  if(z.status==="EMPTY")return {status:"EMPTY",components:groups.size,solved,visited,incidences,localBits,work,affineWork,affineCalls,affineJoins,maxWidth};
  if(z.status==="UNKNOWN"){unknown=true;continue;}solved++;for(let [v,b] of z.x){ck(!x.has(v)||x.get(v)===b,"component consistency");x.set(v,b)}}
  if(unknown)return {status:"UNKNOWN",components:groups.size,solved,visited,incidences,localBits,work,affineWork,affineCalls,affineJoins,maxWidth};
@@ -41,7 +41,9 @@ function campaign(C,S,P){
  }
  return {cases,assignments,positive,empty,unknown,refused,controls};
 }
-function coverFallback(Q,C,K,H,cap,width=3,sparse=true){
+function coverFallback(Q,C,K,H,cap,width=3,sparse=true,policy='recursive'){
+ const policies={recursive:{},parent:{coverF3ParentChart:true},early:{coverF3Global:true,coverF3GlobalEarlyCut:true},matroid:{coverF3Global:true,coverF3GlobalEarlyCut:true,coverF3MatroidDiscovery:300000},conditioned:{coverF3Global:true,coverF3GlobalEarlyCut:true,coverF3MatroidDiscovery:300000,coverF3Conditioned:1000000,coverF3ConditionedSlice:100000,coverLongSupportRow:true,coverF3ConditionedReuse:true,coverF3ComponentTargets:true,coverF3ParallelPositive:true}};
+ if(!Object.hasOwn(policies,policy))throw RangeError('affine policy');
  const B=new K.Work(cap),done=(status,extra={})=>({status,work:cap-B.left,...extra});
  try{
  const n=Q.cols.length,R=Q.rows,rows=Array.from({length:R},()=>[]);B.pay(1+n+R);
@@ -56,8 +58,8 @@ function coverFallback(Q,C,K,H,cap,width=3,sparse=true){
  }else for(let v=0;v<n;v++){let m=Q.cols[v];for(let j=0;j<R;j++){B.pay();if(m>>BigInt(j)&1n)rows[j].push(v+1)}}
  const F=[];for(let a of rows){B.pay(1+a.length*a.length);if(!a.length)return done("UNKNOWN");F.push(a);for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)F.push([-a[i],-a[j]])}
  const replay=1+n+R+Q.p.nodes.length+Q.p.occ.length;B.pay(replay);
- const z=H.hyperTrade(K,n,{F},B.left,{quotient:true,cover:true,coverCore:true,coverFirst:true,coverMinCore:true,coverTie:true,coverReplay:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Algebraic:Math.min(2000000,B.left),coverF3AlgebraicWidth:width,coverF3Recursive:8});B.pay(z.work);
- const a=z.stats.coverF3Algebraic;let affine=a?{charts:a.charts,labels:a.labels,joined:a.joined,best:a.best,work:a.work}:null;
+ const z=H.hyperTrade(K,n,{F},B.left,{quotient:true,cover:true,coverCore:true,coverFirst:true,coverMinCore:true,coverTie:true,coverReplay:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Algebraic:Math.min(2000000,B.left),coverF3AlgebraicWidth:width,coverF3Recursive:8,...policies[policy]});B.pay(z.work);
+ const a=z.stats.coverF3Algebraic;let affine=a?{charts:a.charts,labels:a.labels,joined:a.joined,best:a.best,work:a.work,chartHits:a.chartHits,globalCompleted:a.globalCompleted,globalReason:a.globalReason,earlyRelations:a.globalEarlyRelations,discovery:a.matroidDiscovery,conditionedPositive:z.stats.coverF3Conditioned?.positive}:null;
  if(z.status!=="WITNESS")return done("UNKNOWN",{affine,reason:z.reason});
  let bits=BigInt(z.witness),paid=0n,x=new Map();for(let v=0;v<n;v++)if(bits>>BigInt(v)&1n){if(paid&Q.cols[v])throw Error("cover overlap");paid|=Q.cols[v];let m=Q.meta[v],o=Q.N[m.node];if(o.t===8)x.set(o.label,m.out)}
  if(paid!==((1n<<BigInt(R))-1n)||C.lift(Q,x)!==bits)throw Error("original cover replay");
@@ -70,7 +72,9 @@ function affineCampaign(C,S,P,K,H,A){
  return stats
 }
 function sparseCampaign(C,K,H,A){let out=[];for(let n of [4,8,16,32]){let fs=[];for(let i=0;i<n;i++){let a=[2,i],b=[2,(i+1)%n];fs.push([7,[5,a],b],[7,a,[5,b]])}let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b])));let old=A.coverFallback(Q,C,K,H,8000000,3,false),z=A.coverFallback(Q,C,K,H,8000000,3,true);if(old.status!=="WITNESS"||z.status!=="WITNESS"||C.lift(Q,z.x)===null||z.work>=old.work)throw Error("sparse regression");out.push({n,rows:Q.rows,columns:Q.cols.length,old:old.work,new:z.work,joins:z.affine?.joined})}return out}
-module.exports={solve,campaign,coverFallback,affineCampaign,sparseCampaign};
-if(require.main===module&&process.argv.includes("--sparse"))console.log(JSON.stringify(sparseCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+function policyCampaign(C,K,H,A){let out=[];for(let n of [4,8,16,32]){let fs=[];for(let i=0;i<n;i++){let a=[2,i],b=[2,(i+1)%n];fs.push([7,[5,a],b],[7,a,[5,b]])}let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),arms={};for(let p of ['recursive','parent','early','matroid','conditioned']){let z=A.coverFallback(Q,C,K,H,8000000,3,true,p);if(z.status!=="WITNESS"||C.lift(Q,z.x)===null||z.work>8000000)throw Error("policy replay");arms[p]={work:z.work,affine:z.affine}}if(arms.early.work>=arms.recursive.work)throw Error("early regression");out.push({n,arms})}return out}
+module.exports={solve,campaign,coverFallback,affineCampaign,sparseCampaign,policyCampaign};
+if(require.main===module&&process.argv.includes("--policies"))console.log(JSON.stringify(policyCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+else if(require.main===module&&process.argv.includes("--sparse"))console.log(JSON.stringify(sparseCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module&&process.argv.includes("--affine"))console.log(JSON.stringify(affineCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"))));
