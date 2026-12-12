@@ -233,3 +233,65 @@ regulationLocalFrame :
 regulationLocalFrame s i j history candidate neq
   rewrite overrideElsewhere (gate s) i j
     (decisionGate (Regulation.regulatedDecision history candidate)) neq = refl
+
+
+-- Historical appraisal coverage: a complete inventory does not imply
+-- a common revision/consumer. This finite coordinate mirror uses Nat
+-- labels for already validated identifiers, not a proof about hashing.
+-- Distinct observation slots remain distinct; observation equality is
+-- deliberately not part of this grouping. Slot completeness, evidence
+-- licensing and current authority remain independently checked.
+module HistoricalCoordinateCoverage where
+
+  open import Data.Nat using (_≟_)
+  open import Relation.Nullary using (yes; no)
+
+  Scope : Set
+  Scope = Nat × Nat
+
+  data AllAt (target : Scope) : List Scope → Set where
+    atEmpty : AllAt target []
+    atCons : {s : Scope} {ss : List Scope} →
+      s ≡ target → AllAt target ss → AllAt target (s ∷ ss)
+
+  allAt : Scope → List Scope → Bool
+  allAt target [] = true
+  allAt (r , c) ((r′ , c′) ∷ ss) with r′ ≟ r | c′ ≟ c
+  ... | yes _ | yes _ = allAt (r , c) ss
+  ... | yes _ | no _ = false
+  ... | no _ | yes _ = false
+  ... | no _ | no _ = false
+
+  falseTrue : false ≡ true → ⊥
+  falseTrue ()
+
+  allAtSound : (target : Scope) (ss : List Scope) →
+    allAt target ss ≡ true → AllAt target ss
+  allAtSound target [] eq = atEmpty
+  allAtSound (r , c) ((r′ , c′) ∷ ss) eq with r′ ≟ r | c′ ≟ c
+  ... | yes refl | yes refl = atCons refl (allAtSound (r , c) ss eq)
+  ... | yes _ | no _ = ⊥-elim (falseTrue eq)
+  ... | no _ | yes _ = ⊥-elim (falseTrue eq)
+  ... | no _ | no _ = ⊥-elim (falseTrue eq)
+
+  allAtComplete : (target : Scope) (ss : List Scope) →
+    AllAt target ss → allAt target ss ≡ true
+  allAtComplete target [] atEmpty = refl
+  allAtComplete (r , c) (.((r , c)) ∷ ss) (atCons refl tail)
+    with r ≟ r | c ≟ c
+  ... | yes _ | yes _ = allAtComplete (r , c) ss tail
+  ... | yes _ | no neq = ⊥-elim (neq refl)
+  ... | no neq | yes _ = ⊥-elim (neq refl)
+  ... | no neq | no _ = ⊥-elim (neq refl)
+
+  mixedRevisionRejected :
+    allAt (0 , 0) ((0 , 0) ∷ (1 , 0) ∷ []) ≡ false
+  mixedRevisionRejected = refl
+
+  mixedConsumerRejected :
+    allAt (0 , 0) ((0 , 0) ∷ (0 , 1) ∷ []) ≡ false
+  mixedConsumerRejected = refl
+
+  coherentCoordinates :
+    allAt (0 , 0) ((0 , 0) ∷ (0 , 0) ∷ []) ≡ true
+  coherentCoordinates = refl
