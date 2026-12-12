@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Actual high/high mixed-helicity source gives mu<=16K E0 xi_s separately for both signs, hence mu<=16K E0(xi_+ wedge xi_-). Mutually singular sign excesses suffice. Splitting on simultaneous high-tail energy gives mu(I)<=8K E0 C_mix<=8K E0 sqrt(C_+ C_-), so either sign's equiintegrable dissipation suffices. Actual sign concentration and unweighted continuation remain unpaid.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 On the same original Leray subsequence ||f_NR||²<=4K E_NR D_N by min<=geometric mean and AM–GM. Split E_NR<=eps from its complement whose time measure vanishes as R→infty by strong velocity L2. This gives mu(I)<=4K E0 C_D, C_D=lim_delta↓0 limsup_N sup_{|A|<=delta} int_A D_N, on admitted norm-measure interval. Equiintegrable dissipation removes weighted defect without needing strong dissipation convergence; actual concentration and unweighted XD/continuation remain unpaid.

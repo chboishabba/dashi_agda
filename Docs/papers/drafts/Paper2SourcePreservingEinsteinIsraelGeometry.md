@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Actual lift_hierarchy.py has B_mm=M+m(N_t/N)I, preserving the original k² symmetrizer cancellation. Offdiagonal weighted norm O(1+|k|); scale U_m by (1+|k|)^(-m) to obtain uniform-in-k joint energy, ||U_m||_G<=C(1+|k|)^(m+1)|c(k)|. A scalar characteristic multiplier gives original H7 wall L²_t bound and rapid full-band tail from literal smooth radial c(k), using q0..q7 only. Conditional smooth scalar short slab 1..6/5; actual pointwise receiver, explicit constants/discrete residual, long clock and full coupled physical evolution remain.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Original F8 X_j=1/2 int(A|v|²+B|v'|²), v=partial_t^j H_nn. FTC gives v(0)=L^-1 int v-int(1-x/L)v'. Actual collar A>=6/875,B>=3/625,L=1/2 imply |v(0)|²<=2[1/(aL)+L/(3b)]X_j=5875/9 X_j, 44% below prior worst constant 3500/3. Actual X_j and normal regularity remain unpaid; preserve adverse three-grid result.

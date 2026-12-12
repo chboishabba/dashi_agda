@@ -12,6 +12,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Pass56 bounded word map J yields positive J*J in original representation commutant (bounded left actions); converse normalized bounded positive commutant operator gives dominated source state. Actual normalized trace M2 carrier has plus/minus densities right multiplication by 2P_±, sum2I, rank deficient. Original rank-one cyclic representation commutant scalar, no distinct dominated normalized state. Physical local algebra/OS/Stone remain.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Actual M2 cyclic ket (1,1) and comparison (1,-1) have the SAME abstract M2 representation but [[1,-1],[0,0]] is null only in first source. Identity-on-word map extends boundedly iff eta(A*A)<=C omega(A*A) for every A, equivalently full Gram domination, not entrywise covariance. Two-sided domination gives invertible bounded intertwiner; state equality gives cyclic-vector-preserving unitary. Physical source and Stone/OS remain open.

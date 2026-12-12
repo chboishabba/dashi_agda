@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Original scalar F8 short-collar lifted time hierarchy has exact B_mm=M+m(N_t/N)I, retaining k-independent diagonal energy. Scale jet U_m by (1+|k|)^(-m) to bound the lower triangular coupling uniformly; polynomial original modal and wall L²-time H7 tail follows from compact source. No full coupled physical GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Original F8 normal graph collar trace improves to |v(0)|²<=5875/9 X_j from prior worst coefficient 3500/3, using actual A,B lower bounds and direct-sum weighted Cauchy. Conditional on existing graph energy, not physical GR equivalence.

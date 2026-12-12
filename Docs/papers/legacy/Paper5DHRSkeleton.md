@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+On actual SU3³ 27, full clock/shift left/right selection reduces central-only Hom243 to full commutant C³, or three M_F(C) on F trivial family copies. Actual invariant cubics four-dimensional det X, det Y, det Z, trace(XYZ) in cyclic order, by torus and signed permutation coefficients. This pays original full trinification contractions, not E6 classification or DHR locality.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Actual first-Tits 27 central weights (a-b,c-a,b-c) are distinct characters, each block dimension9. Reynolds averaging on Hom gives precisely 3 diagonal blocks, dimension243, excludes486 nonneutral coordinates. Central cubic selection permits all same or all distinct labels, 9 of 27 triples. This is centre commutant only, not full SU3³ or physical DHR.

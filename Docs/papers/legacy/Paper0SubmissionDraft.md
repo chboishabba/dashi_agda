@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Original mixed-helicity strict-margin defect now obeys mu<=16K E0(xi_+ wedge xi_-), and mu(I)<=8K E0 C_mix, with C_mix the concentration modulus of sqrt(D_+ D_-). Either sign's dissipation equiintegrability suffices for weighted defect removal. No actual uniform bound assumed.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Original NS mixed-helicity defect now obeys mu(I)<=4K E0 C_D with C_D limiting concentration of actual dissipation, derived via high-tail energy occupation. No equiintegrability or Clay endpoint inferred.
