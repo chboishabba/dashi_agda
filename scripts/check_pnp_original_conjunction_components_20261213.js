@@ -41,7 +41,7 @@ function campaign(C,S,P){
  }
  return {cases,assignments,positive,empty,unknown,refused,controls};
 }
-function coverFallback(Q,C,K,H,cap,width=3,sparse=true,policy='recursive'){
+function coverFallback(Q,C,K,H,cap,width=3,sparse=true,policy='recursive',rankContract=false){
  const policies={recursive:{},parent:{coverF3ParentChart:true},early:{coverF3Global:true,coverF3GlobalEarlyCut:true},matroid:{coverF3Global:true,coverF3GlobalEarlyCut:true,coverF3MatroidDiscovery:300000},conditioned:{coverF3Global:true,coverF3GlobalEarlyCut:true,coverF3MatroidDiscovery:300000,coverF3Conditioned:1000000,coverF3ConditionedSlice:100000,coverLongSupportRow:true,coverF3ConditionedReuse:true,coverF3ComponentTargets:true,coverF3ParallelPositive:true}};
  if(!Object.hasOwn(policies,policy))throw RangeError('affine policy');
  const B=new K.Work(cap),done=(status,extra={})=>({status,work:cap-B.left,...extra});
@@ -56,14 +56,34 @@ function coverFallback(Q,C,K,H,cap,width=3,sparse=true,policy='recursive'){
   if(mask!==Q.cols[v])throw Error("Cook sparse provenance");
  }
  }else for(let v=0;v<n;v++){let m=Q.cols[v];for(let j=0;j<R;j++){B.pay();if(m>>BigInt(j)&1n)rows[j].push(v+1)}}
- const F=[];for(let a of rows){B.pay(1+a.length*a.length);if(!a.length)return done("UNKNOWN");F.push(a);for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)F.push([-a[i],-a[j]])}
+ let columns=Array.from({length:n},(_,i)=>i+1),required=Array.from({length:R},(_,i)=>i),selected=[],rankReceipt=null;
+ if(rankContract){
+  const original={};for(let v=1;v<=n;v++)original[v]=[];
+  for(let j=0;j<R;j++)for(let v of rows[j]){B.pay();original[v].push(j)}
+  const M=require('./check_pnp_matroid_discovery_20261209.js');
+  const cut=new Set(columns.filter((_,i)=>i%2===0));
+  const q=M.productiveRankReduction(columns,original,cut,Math.min(1000000,Math.floor(B.left/4)));
+  B.pay(q.work);rankReceipt={status:q.status,work:q.work,steps:q.steps,strictDrops:q.steps.filter(e=>e.rankDrop>0).length};
+  if(q.status==="EMPTY")return done("UNKNOWN",{rankReceipt,reason:"source-covered row conflict"});
+  if(q.status!=="UNKNOWN"){columns=q.active;required=q.remainingRows;selected=q.chosen}
+ }
+ const F=[],local=new Map(columns.map((v,i)=>[v,i+1]));
+ for(const j of required){
+  const a=rows[j].filter(v=>local.has(v)).map(v=>local.get(v));
+  B.pay(1+a.length*a.length);if(!a.length)return done("UNKNOWN",{rankReceipt,reason:"uncovered residual row"});
+  F.push(a);for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)F.push([-a[i],-a[j]])
+ }
  const replay=1+n+R+Q.p.nodes.length+Q.p.occ.length;B.pay(replay);
- const z=H.hyperTrade(K,n,{F},B.left,{quotient:true,cover:true,coverCore:true,coverFirst:true,coverMinCore:true,coverTie:true,coverReplay:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Algebraic:Math.min(2000000,B.left),coverF3AlgebraicWidth:width,coverF3Recursive:8,...policies[policy]});B.pay(z.work);
+ let z;
+ if(!required.length)z={status:"WITNESS",witness:"0",work:0,stats:{}};
+ else{
+  z=H.hyperTrade(K,columns.length,{F},B.left,{quotient:true,cover:true,coverCore:true,coverFirst:true,coverMinCore:true,coverTie:true,coverReplay:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Algebraic:Math.min(2000000,B.left),coverF3AlgebraicWidth:width,coverF3Recursive:8,...policies[policy]});B.pay(z.work)
+ }
  const a=z.stats.coverF3Algebraic;let affine=a?{charts:a.charts,labels:a.labels,joined:a.joined,best:a.best,work:a.work,chartHits:a.chartHits,globalCompleted:a.globalCompleted,globalReason:a.globalReason,earlyRelations:a.globalEarlyRelations,discovery:a.matroidDiscovery,conditionedPositive:z.stats.coverF3Conditioned?.positive}:null;
  if(z.status!=="WITNESS")return done("UNKNOWN",{affine,reason:z.reason});
- let bits=BigInt(z.witness),paid=0n,x=new Map();for(let v=0;v<n;v++)if(bits>>BigInt(v)&1n){if(paid&Q.cols[v])throw Error("cover overlap");paid|=Q.cols[v];let m=Q.meta[v],o=Q.N[m.node];if(o.t===8)x.set(o.label,m.out)}
- if(paid!==((1n<<BigInt(R))-1n)||C.lift(Q,x)!==bits)throw Error("original cover replay");
- return done("WITNESS",{x,affine});
+ let bits=BigInt(z.witness),paid=0n,x=new Map(),full=0n;for(const v of selected)full|=1n<<BigInt(v-1);for(let v=0;v<columns.length;v++)if(bits>>BigInt(v)&1n)full|=1n<<BigInt(columns[v]-1);for(let v=0;v<n;v++)if(full>>BigInt(v)&1n){if(paid&Q.cols[v])throw Error("cover overlap");paid|=Q.cols[v];let m=Q.meta[v],o=Q.N[m.node];if(o.t===8)x.set(o.label,m.out)}
+ if(paid!==((1n<<BigInt(R))-1n)||C.lift(Q,x)!==full)throw Error("original cover replay");
+ return done("WITNESS",{x,affine,rankReceipt});
  }catch(e){if(e instanceof K.Refusal)return done("UNKNOWN",{reason:"budget"});throw e}
 }
 function affineCampaign(C,S,P,K,H,A){
