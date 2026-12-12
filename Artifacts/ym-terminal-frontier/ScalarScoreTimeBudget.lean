@@ -473,3 +473,29 @@ theorem midpointVarianceSubtraction (q mean variance : ℝ)
     (h : q = variance+mean^2) : mean^2=q-variance := by linarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG69: quartic angular energy is a sum of squared transverse areas. -/
+theorem homogeneousAngularEnergy (a b c d e f : ℝ) :
+    (a*e-b*d)^2+(a*f-c*d)^2+(b*f-c*e)^2 =
+    (a^2+b^2+c^2)*(d^2+e^2+f^2)-(a*d+b*e+c*f)^2 := by ring
+
+/-- The normalized radial trial off-diagonal vanishes at the variational scale.
+This is the denominator-free identity, not a spectral theorem. -/
+theorem homogeneousRadialOffDiagonal (z : ℝ) (hz : z^3 = 2) :
+    -3*z^3+6=0 := by rw [hz]; norm_num
+
+theorem homogeneousRadialUpper (z : ℝ) :
+    13*z/4+21*z/8=47*z/8 := by ring
+
+/-- Exact coherent transition multiplication (TG68 receiver). -/
+theorem homogeneousCoherentTransition (x y : ℝ) :
+    x*y*(x-y)^2*(x-y)^2=(x*y)*(x-y)^4 := by ring
+
+/-- Physical scaling of the quartic term in the reduced model. -/
+theorem homogeneousDilation (s a : ℝ) (hs : s ≠ 0) :
+    a*s^4/s^3=a*s := by field_simp [hs] <;> ring
+
+end DASHI.YM.ScalarScoreTime
