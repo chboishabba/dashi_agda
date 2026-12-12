@@ -211,8 +211,8 @@ function splitPort(P,pay){
  parts.sort((a,b)=>{pay();return a.P.cols.length-b.P.cols.length||a.P.rows.length-b.P.rows.length});
  return parts
 }
-function separatorPort(P,cap,width,engine){
- let work=0,stats={separatorWidth:0,separatorRows:0,separatorPivots:0},q=0;
+function separatorPort(P,cap,width,engine,normalize=false){
+ let work=0,stats={separatorWidth:0,separatorRows:0,separatorPivots:0,normalizedRows:0,normalizedFree:0,normalizedPins:0,preflightWidth:0},q=0;
  const pay=(n=1)=>{if(!Number.isSafeInteger(n)||n<0)throw Error("separator charge");if(n>cap-work)throw "local port cap";work+=n};
  const stop=(status,extra={})=>({status,work,q,stats,...extra});
  try{
@@ -222,10 +222,47 @@ function separatorPort(P,cap,width,engine){
   for(let v=1;v<=V;v++){pay();if(forms[v])continue;const g=++q,Q=[v];free.push(g);forms[v]={a:[g],b:0};
    for(let i=0;i<Q.length;i++){let u=Q[i];for(const t of adj[u]){pay();if(forms[t]){if(forms[t].a[0]!==g||forms[t].b===forms[u].b)return stop("EMPTY",{reason:"odd phase"})}else{forms[t]={a:[g],b:1-forms[u].b};Q.push(t)}}}
   }
-  // Cheap exact-scope admission before allocating any truth table.
-  for(const row of H){let S=new Set();for(const v of row){pay();S.add(forms[v].a[0])}if(S.size>width+1)return stop("UNKNOWN",{reason:"separator input width"})}
-  const z=engine(null,V,H,forms,free,{pay},stats,width,false,true);
-  if(!z.y)return stop(["separator local obstruction","separator obstruction"].includes(z.reason)?"EMPTY":"UNKNOWN",{reason:z.reason});
+  let z;
+  if(normalize){
+   // Reuse the fixed-chart exact integer row-domain law (§165).
+   // Each signed coordinate contributes its actual count in each phase.
+   const terms=[],rev=Array.from({length:q+1},()=>[]),dom=new Uint8Array(q+1).fill(3);pay(2*(q+1));
+   for(const row of H){const m=new Map();for(const v of row){pay();let f=forms[v],g=f.a[0];if(!m.has(g))m.set(g,[0,0]);m.get(g)[1-f.b]++}
+    let a=[];for(const [g,c] of m){pay();a.push([g,c[0],c[1]]);rev[g].push(terms.length)}terms.push(a)
+   }
+   const queue=terms.map((_,i)=>i),queued=new Uint8Array(terms.length).fill(1);pay(2*terms.length);
+   function narrow(g,d){if(!d)return false;if(d===dom[g])return true;dom[g]=d;stats.normalizedPins++;for(const r of rev[g]){pay();if(!queued[r]){queued[r]=1;queue.push(r)}}return true}
+   for(let i=0;i<queue.length;i++){const r=queue[i];pay();queued[r]=0;let lo=0,hi=0;
+    for(const [g,a,b] of terms[r]){pay();let d=dom[g]&((a<=1?1:0)|(b<=1?2:0));if(!narrow(g,d))return stop("EMPTY",{reason:"signed row phase"});lo+=d===1?a:d===2?b:Math.min(a,b);hi+=d===1?a:d===2?b:Math.max(a,b)}
+    if(lo>1||hi<1)return stop("EMPTY",{reason:"signed row bound"});
+    for(const [g,a,b] of terms[r]){pay();if(dom[g]!==3)continue;let l=lo-Math.min(a,b),h=hi-Math.max(a,b),d=(l+a<=1&&h+a>=1?1:0)|(l+b<=1&&h+b>=1?2:0);if(!narrow(g,d))return stop("EMPTY",{reason:"signed row support"})}
+   }
+   const ren=new Int32Array(q+1),F=[null],U=[],rows=[];pay(q+1);
+   for(let g=1;g<=q;g++){pay();if(dom[g]===3){let j=U.length+1;ren[g]=j;U.push(j);F.push({a:[j],b:0})}}
+   for(const t of terms){let fixed=0,row=[];for(const [g,a,b] of t){pay();let d=dom[g];if(d!==3){fixed+=d===1?a:b;continue}if(a===b)fixed+=a;else{if(a+b!==1)throw Error("normal phase counts");row.push(b?ren[g]:-ren[g])}}
+    if(fixed===1){if(row.length)throw Error("normal paid row not closed");continue}
+    if(fixed!==0||!row.length)throw Error("normal source closure");rows.push(row)
+   }
+   stats.normalizedRows=rows.length;stats.normalizedFree=U.length;
+   // Exact normalized scopes have one signed literal per free coordinate.
+   // Discover a bounded order before constructing exponential tables.
+   const adj=Array.from({length:U.length+1},()=>new Set()),alive=new Set(U);pay(U.length+1);
+   for(const row of rows){pay(1+row.length);if(row.length>width+1){stats.preflightWidth=row.length-1;return stop("UNKNOWN",{reason:"normalized input width"})}
+    for(let i=0;i<row.length;i++)for(let j=i+1;j<row.length;j++){pay();let u=Math.abs(row[i]),v=Math.abs(row[j]);adj[u].add(v);adj[v].add(u)}
+   }
+   while(alive.size){let v=0;for(const u of alive){pay();if(!v||adj[u].size<adj[v].size||adj[u].size===adj[v].size&&u<v)v=u}
+    const ns=[...adj[v]];pay(ns.length);stats.preflightWidth=Math.max(stats.preflightWidth,ns.length);if(ns.length>width)return stop("UNKNOWN",{reason:"normalized induced width"});
+    for(const u of ns){pay();adj[u].delete(v);for(const t of ns){pay();if(t!==u)adj[u].add(t)}}alive.delete(v)
+   }
+   const result=engine(null,U.length,rows,F,U,{pay},stats,width,false,true);
+   if(!result.y)return stop(["separator local obstruction","separator obstruction"].includes(result.reason)?"EMPTY":"UNKNOWN",{reason:result.reason});
+   let y=new Uint8Array(V+1);pay(V+1);for(let v=1;v<=V;v++){pay();let f=forms[v],g=f.a[0],b=dom[g]===3?result.y[ren[g]]:Number(dom[g]===2);y[v]=b^f.b}z={y};
+  }else{
+   // Cheap exact-scope admission before allocating any truth table.
+   for(const row of H){let S=new Set();for(const v of row){pay();S.add(forms[v].a[0])}if(S.size>width+1)return stop("UNKNOWN",{reason:"separator input width"})}
+   z=engine(null,V,H,forms,free,{pay},stats,width,false,true);
+   if(!z.y)return stop(["separator local obstruction","separator obstruction"].includes(z.reason)?"EMPTY":"UNKNOWN",{reason:z.reason});
+  }
   let witness=0n,W=1+Math.ceil((R+V)/32);
   for(let v=1;v<=V;v++){pay(W);if(z.y[v])witness|=1n<<BigInt(v-1)}
   for(const row of H){let n=0;for(const v of row){pay();n+=z.y[v]}if(n!==1)throw Error("separator original projected row")}
@@ -233,7 +270,7 @@ function separatorPort(P,cap,width,engine){
  }catch(e){if(e==="local port cap")return stop("UNKNOWN",{reason:e});throw e}
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0,portSepCalls:0,portSepWidth:0,portSepRows:0,portSepPivots:0,portSepRefused:0,portSepFree:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0,portSepCalls:0,portSepWidth:0,portSepRows:0,portSepPivots:0,portSepRefused:0,portSepFree:0,portSepPins:0,portSepPreflight:0,portSepNormalFree:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -307,7 +344,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
      let q;
      if(chartOptions.port.separatorWidth!==undefined){
       const engine=require('./check_pnp_rooted_hypergraph_trade_20261208.js').separatorFabric;chart.portSepCalls++;
-      const a=separatorPort(z.P,allowance,chartOptions.port.separatorWidth,engine);ck(a.work<=allowance,'separator child cap');spend(a.work);chart.portSearchMax=Math.max(chart.portSearchMax,a.work);chart.portSepWidth=Math.max(chart.portSepWidth,a.stats.separatorWidth);chart.portSepRows+=a.stats.separatorRows;chart.portSepPivots+=a.stats.separatorPivots;chart.portSepFree+=a.q;
+      const a=separatorPort(z.P,allowance,chartOptions.port.separatorWidth,engine,!!chartOptions.port.normalize);ck(a.work<=allowance,'separator child cap');spend(a.work);chart.portSearchMax=Math.max(chart.portSearchMax,a.work);chart.portSepWidth=Math.max(chart.portSepWidth,a.stats.separatorWidth);chart.portSepRows+=a.stats.separatorRows;chart.portSepPivots+=a.stats.separatorPivots;chart.portSepFree+=a.q;chart.portSepPins+=a.stats.normalizedPins;chart.portSepNormalFree+=a.stats.normalizedFree;chart.portSepPreflight=Math.max(chart.portSepPreflight,a.stats.preflightWidth);
       if(a.status==='EMPTY'){chart.portDead++;return fail()}if(a.status==='UNKNOWN')chart.portSepRefused++;q=a;
      }else if(chartOptions.port.split){
       let left=allowance,word=0n,ok=true;const subpay=(n=1)=>{ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(left),'port allowance integer');if(n>left)throw 'port local budget';spend(n);left-=n};
