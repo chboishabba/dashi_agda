@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 12 December — portfolio pass 51 (current)
+## 12 December — portfolio pass 52 (current)
+
+Specialist #1589 +20 commits through TG46–54, actual two-winding purity, post-marginal signed response and explicit unresolved sampling; #1444 +2 roadmap reconciliation. New stationary whole-packet dyadic bridge derivation and second-order correction, 1152 local exact controls and rendered/inspected SVG. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/2bc58097e7570d4b09a9ead62bee77773ccd45f0/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) +39 commits: original bank converse and literal trial clock, early root-guard repair, partial-footprint factorization and genuine carry seams, dense acquisition refusals preserved. No terminal promotion. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
+## 12 December — portfolio pass 51
 
 Specialist #1589 advanced 35 commits through TG31–45 actual pressure, unequal-arc, fixed-frame, signed fibre and two-sided intensity transport; new portfolio stationary whole-soft-packet bridge derivation and 672 exact controls. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/389cc066944556bef986065966ef67cce7cb03ad/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) joint matching capacity, scoped budgets, equal-footprint witness-only quotient and negative row-relabelled dense controls reflected in actual manuscript bodies and integrated TOE Markdown/TeX. No terminal promotion. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
 
