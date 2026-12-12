@@ -46,6 +46,7 @@ def conditional_child_bounds(lo, hi, positive_lower, positive_upper, zero_possib
     zero=zero_possible and all(a<=0<=b for a,b in zip(lo,hi))
     positive=joint_child_bounds(lo,hi,max(1,positive_lower),positive_upper,child_cap)
     if axes is not None:
+        axes=intersect_axes(axes,tuple(axis_interval(lo,hi,d) for d in (0,1)))
         zero=zero and all(a is not None and a[0]<=0<=a[1] for a in axes)
         if positive is not None:
             L,U,ml,mu=positive
@@ -87,3 +88,11 @@ class BinaryAxisLedger:
         self.updates+=1
     def bounds(self):
         return tuple(None if self.bad[d] else (self.lo[d],self.hi[d]) for d in range(2))
+
+
+def intersect_axes(a,b):
+    def meet(x,y):
+        if x is None or y is None:return None
+        l,u=max(x[0],y[0]),min(x[1],y[1])
+        return None if l>u else (l,u)
+    return tuple(meet(x,y) for x,y in zip(a,b))
