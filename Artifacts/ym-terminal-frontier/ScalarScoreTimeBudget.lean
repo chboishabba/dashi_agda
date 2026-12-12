@@ -79,3 +79,27 @@ theorem lossRatioNumerator (D E R Dd Ed : ℝ) (h : E = R * D) :
     Ed * D - E * Dd = D * (Ed - R * Dd) := by rw [h]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Quartic expansion behind the real eigenfunction intensity energy. -/
+theorem intensityFourthExpansion (x y : ℝ) :
+    (x-y)^4 = x^4+y^4-4*(x^3*y+x*y^3)+6*x^2*y^2 := by ring
+
+/-- The exact intensity energy after the eigenfunction moment identity. -/
+theorem intensityEnergy (m c q lam : ℝ)
+    (h : q = 2*(1-4*lam)*m+6*c) :
+    m-c = (4/3 : ℝ)*(1-lam)*m-q/6 := by linarith [h]
+
+/-- Reciprocal pressure metric bounds the intensity drift without a sup norm. -/
+theorem intensityDriftCap (drift p e m eps : ℝ)
+    (hp : 0 ≤ p) (h : drift^2 ≤ p*e)
+    (he : e ≤ (4/3 : ℝ)*eps*m) :
+    drift^2 ≤ p*((4/3 : ℝ)*eps*m) :=
+  h.trans (mul_le_mul_of_nonneg_left he hp)
+
+/-- The same radial response cancels from the combined fixed-frame quotient. -/
+theorem fixedFrameRadialCancel (D E R u v c : ℝ) (h : E = R*D) :
+    (u+c*E)-R*(v+c*D) = u-R*v := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
