@@ -1,5 +1,9 @@
 # Paper family geometry-forward closure and manuscript weld — 7 December 2026
 
+## Whole-manuscript scope — pass 55 (controlling scope)
+
+[Full manuscript inventory and source frontiers](../papers/WholeManuscriptScope20261212.md). All-papers covers every manuscript, numbered or independent, historical integrated/standalone and collaborative where authorised; Clay P0 priorities do not narrow the inventory. Check each owner and actual body, record stable sources explicitly, preserve publication disposition and external authority. No new paper numbering or theorem promotion.
+
 Scope: existing portfolio PR #1567; preserve specialist proof owners and all original ESD surfaces. Proof leads development leads execution. Recovery-first, BIDI/reverse from literal terminals, coarse solve of whole dependency graph before fine local weld. Source-written, executable diagnostic, native kernel and physical authority are distinct. No automatic theorem promotion.
 
 ## Current controlling YM directive — portfolio pass 44

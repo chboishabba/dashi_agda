@@ -1,0 +1,48 @@
+# Whole-manuscript scope and source reconciliation — pass 55
+
+12 December 2026. User scope correction: **all-papers means all our manuscripts**, not the current Clay P0 pair. A mathematical priority is not a publication inventory. Check each manuscript's own terminal, actual owner, new proofs/negative controls and manuscript text on every all-papers cycle. No fabricated changes for stable sources, no forced common theorem, no new paper number or publication promotion. All existing historical and external-authority boundaries remain.
+
+## Confirmed manuscript inventory in #1567
+
+| Identity | Manuscript | Own frontier |
+|---|---|---|
+| 0 | [Shared strict margin](legacy/Paper0SubmissionDraft.md) | Conditional scalar theorem; no physical absorber inferred. Prior pass 54 retained/conditional budget split is an instance, not a new endpoint. |
+| 1 | [Navier–Stokes](live/Paper1NavierStokesClayDraft.md) | Original mixed-helicity critical defect; derive exact tail localization below. A/B open; W2/reserve counterexamples retained; C/D separate. |
+| 2a | [Finite GR antecedent](legacy/Paper2GRGeometryDraft.md) | Finite DCHoTT construction, not continuum equivalence. Preserve distinction from revived Paper 2. |
+| 2b | [Einstein–Israel / KK](drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) | Original #1554 merged 65222a94; F8 #1547 merged 4733536e, actual normal higher-graph energy and independent signed boundary fluxes; actual Hessian enclosure and full scalar/longitudinal joint range open. |
+| 3 | [Yang–Mills](live/Paper3YangMillsClayDraft.md) | Pass 54 BA98 conditional volume paid on admitted prefix; common signed retained response and P.408 open. |
+| 4 | [Physical Hilbert](legacy/Paper4PhysicalHilbertSkeleton.md) | Retain same physical H and local algebra, strong time evolution, self-adjoint domains; conditional thermal split is not a GNS construction. |
+| 5 | [DHR](legacy/Paper5DHRSkeleton.md) | Original #1106 first-Tits split form and finite root/trinification diagnostics are algebraic only; local net, localized transportable sectors and faithful tensor reconstruction remain. |
+| 6 | [Matter / Yukawa / CKM](legacy/Paper6MatterYukawaCKMSkeleton.md) | Original finite failed mixing diagnostic retained; physical kinetic metric, common weak basis, complex calibrated operators remain. No new generic diagonalization. |
+| 7 | [Terminal composition](legacy/Paper7TerminalCompositionDraft.md) | Conditional products and exact source identity; no PhysicallyClosedTOE inhabitant. |
+| 8 | [Closure grammar](live/Paper8UnificationDraft.md) | Directional and pleccative rechart sources, relational face and physical quotient separately; no physical promotion. |
+| 9 | [CM / pi / arithmetic](drafts/Paper9ExactCMModularJetCertificates.md) | Merged #1546 a5fd020c, original GMP byte restoration and reported independent equivalent 10M baseline; exact committed-source build, analytic kernel, backend and device acceptance distinct. #1559 d7ad1587 independent RH geometry and EP source separate. |
+| 10 | [Monster](drafts/Paper10SignedCyclotomicMonsterDraft.md) | Merged #1545 0051531a original ATLAS similitude gate, not original marked Monster source attachment. A–C and native acceptance remain. |
+| TOE | [Integrated TOE (historical Paper 1)](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md) | Separate from numbered NS Paper 1, Papers 7 and 8. Retain Markdown/TeX/source/claim ledgers. |
+| Directional | [Standalone directional arithmetic](ResidualDirectionalArithmeticManuscript20261206.md) | Independent review draft, retain TeX. Reuse original pleccative and Loewner source; no claimed original reel parity. |
+| YM audit | [Eriksson–Balaban intake](drafts/YangMillsClayTrackAuditManuscript.md) | Separate historical source-intake audit and TeX. Historical 33 named surfaces not mathematical closure. |
+| 11 | [Global compatibility and resource bounds](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) | Canonical specialist #1548, not a forked manuscript; current specialist head was moving during audit. C1/C2/H1/H2/S1 retained. |
+| Pleccative | [Two contraction channels and 3-adic parity](https://github.com/chboishabba/dashi_agda/blob/50fbcea2af67a6822d044df00df1de82b9fabf6a/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md) | Independent research proposal #1590; original creator table unavailable; arithmetic and native acceptance separate. |
+
+Also preserve all working-folder section drafts, TeX counterparts and source ledgers; the named manuscript is the editorial unit, not each file an independent paper. The [publication router](PublicationRoadmap.md) and [consolidated index](PaperFamilyConsolidatedManuscripts20261203.md) remain entry points.
+
+## Other manuscript and specialist discovery
+
+- Collaborative education/ESD: [master source reconciliation](https://github.com/chboishabba/dashi_agda/blob/9f1bbba7f0c11f1bff65991bdb8cb3855984398b/docs/digital-esd-humour-publication-reconciliation-20261204.md); not present on this portfolio branch. Preserve published original scholarship and coauthor review/approval. Do not silently edit collaborative text or conflate conceptual framework and empirical validation.
+- [Loewner #1582](https://github.com/chboishabba/dashi_agda/pull/1582), [RTX #1588](https://github.com/chboishabba/dashi_agda/pull/1588), [material morphology #1578](https://github.com/chboishabba/dashi_agda/pull/1578), [economics #1592](https://github.com/chboishabba/dashi_agda/pull/1592): source/roadmap owners inspected at PR metadata scope; do not invent a standalone manuscript if one has not been located. Search their actual manuscript surfaces, including sibling repositories, on continuing cycles.
+- [Six endpoint rollup #1551](https://github.com/chboishabba/dashi_agda/pull/1551): RH/BSD/Hodge remain independent endpoints, not subsumed in YM or PNP; determine manuscript ownership before assigning a paper number.
+- [NS external paper intake](../../docs/ns-clay-contract/paper-corpus/README.md) is a corpus of other authors' claimed proofs, not automatically our manuscripts.
+- Repository discovery listed the accessible chboishabba repositories; targeted manuscript search across dashi_lean4, dashiRTX, dashiCFD, dashiCORE, ITIR-suite, SensibLaw and monster returned no matching results in this call. This does not establish absence or exhaustive account-wide coverage. Explicit future passes must retain discovery for non-numbered manuscripts and other repositories. No cross-repository writes in this pass.
+
+## New scoped NS analytical clarification: exact critical defect as an iterated high-shell tail
+
+On Paper 1's actual same Leray subsequence write f_N=|grad|^(-1/2) S_N and f=|grad|^(-1/2) S. Keep its existing uniform L2_t L2_x bound and fixed finite-output strong convergence. Along the subsequence with |f_N|_x² dt weak-* converging to |f|_x² dt+mu on a compact time interval, orthogonal Fourier projection P_R gives, for every continuous scalar time test phi,
+
+    lim_N int phi ||(I-P_R)f_N||² = int phi dmu + int phi ||(I-P_R)f||².
+    lim_R lim_N int phi ||(I-P_R)f_N||² = int phi dmu.
+
+Proof: subtract the convergent finite-mode squared norm from the full norm measure, using orthogonality at every time; strong L2 convergence of P_R f_N implies L1 convergence of its squared norm by Cauchy–Schwarz. The last limit uses the L2 norm tail of f and bounded phi. On the compact admitted interval phi=1 is allowed when the measure convergence includes that interval's endpoints; otherwise test interior compact support. Thus uniform asymptotic high-frequency L2 tightness on that subsequence is exactly no defect (on the tested interval), not merely a sufficient estimate. It cannot be inferred from subcritical convergence: f_N=e_N of norm 1 constant in time has vanishing subcritical norm for increasing Fourier frequency, every fixed projection tends to zero, but a nonzero defect. This is a functional analytic countermodel, not an NS solution. Existing actual heat-Gram bounds, mixed-helicity source and unweighted continuation remain distinct; do not promote defect removal to full Clay regularity. Classical orthogonal decomposition and weak measure convergence; no new kernel or actual Galerkin execution.
+
+## Source-specific corrections made to bodies
+
+Paper 1 receives the above identity; both Paper 2 lineages get the original F8 normal-graph source and nonmonotone Hessian negative-receipt boundary; Paper 5 records actual first-Tits algebraic donor scope; Paper 6 retains the negative physical prediction and same weak-basis requirement; Paper 9 distinguishes restored original byte sources and equivalent local GMP runs; Paper 10 records the ATLAS anti-symplectic gate; directional manuscript points to the new standalone pleccative proposal. Stable papers 0,3,4,7,8 and integrated TOE retain their pass 54 bodies; index/roadmap cover all. Separate historical YM intake is not recast as physical proof. Source checks are targeted, not a new full proof-body audit. No kernel, native, CI, typeset or publication acceptance.

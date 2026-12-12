@@ -12,6 +12,10 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Whole-manuscript pass 55 — canonical native acceptance separation
+
+Merged #1546 a5fd020c restored byte-identical original GMP source from #1529 and reports a 10-million-digit independent equivalent local C++ one-floor run (11.88s, 265988 KiB, SHA ae9c137083802006c204e6683c28c6727a862103d703b5e0d79a22ddaa201999). This is reported equivalent implementation evidence, not an exact committed-source binary replay. Reuse check_pi_p0_consolidated_acceptance.py for the original-byte compilation and output checks; the original unparameterized Bishop period/sameReal proof and device/backend acceptance remain independent. #1559 d7ad1587 remains the signed RH geometry specialist, distinct from external adoption and EP kernel acceptance. [Actual #1546](https://github.com/chboishabba/dashi_agda/pull/1546).
+
 ### Current source reconciliation — portfolio pass 47 (10 December 2026)
 
 **Independent RH signed jet and Gamma profile.** Actual fullMuVariation is V=L/r-T0/(4r^2)+(T1/48+p0/6144)/r^3+T2/(32r^4)+(-7T3/11520+7p0/62914560)/r^5-5T4/(1536r^6)+R7, |R7|<=(4M5+2*pi*|p0|/16^6)/r^7 for t>=1 and actual support b<=r/2. T_j signed absolute-frequency moments, M5 absolute fifth moment, p0=P(0). Whole signed fifth-jet finite interchange source-written. Selected-W norms/support, complex Fourier/Stirling/Cauchy formal weld and discrete FarExact strict margin remain open; reported checks use synthetic profiles. External adoption separate. [Original derivation](https://github.com/chboishabba/dashi_agda/blob/d7ad1587680859e9e90f3ab1d05bc1c13f4f0114/Docs/roadmaps/GRHWholeSystemTerminalGeometry20261208.md).

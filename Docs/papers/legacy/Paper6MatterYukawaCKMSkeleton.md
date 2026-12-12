@@ -12,6 +12,10 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Whole-manuscript pass 55 — prediction boundary retained
+
+The finite CKM mismatch remains a central negative result, not a parameter-selection task. #1106 split first-Tits/trinification algebra is a donor only; no calibrated common kinetic metric, weak-basis eigenspaces, independent mass or complex phase is furnished by algebraic rank alone. The existing actual finite operators remain the computational owner. No newly inspected specialist result resolves these physical inputs. [Whole manuscript scope](../WholeManuscriptScope20261212.md).
+
 ### Pass 34 — specialist source reconciliation (8 December 2026)
 
 **Constructive pivot validation and precise scope.** Actual admittedRoot/northAdmitted/southAdmitted source remains conditional only on original pivot admission. The rootSquare proof uses canonical vendor K and p=2Kn, u=1/(8p), a=rootApprox(d,p), b=seq(d,n); nonnegative d gives clipping error <=u² and actual |a²-b|<=1/n+2Ku+2u²<=2/n. No d<=1 upper bound needed. Specialist reports 22 oracle fixtures, 880 integer brackets, 35200 root-free directed comparisons, 35200 regularity bounds, 1520 canonical product-precision squares, 13 positive pivots; independent rational arithmetic, not kernel replay. Actual constructive cover, smooth atlas/Chern, wall/history and native acceptance remain. [original AG root proof and receipt](https://github.com/chboishabba/dashi_agda/blob/d2b33efdeaba8275c8f2c8a8577880b686b53e6d/Docs/roadmaps/LoewnerPleccativeResidualWeld20261207.md).

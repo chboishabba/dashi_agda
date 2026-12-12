@@ -12,6 +12,10 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Whole-manuscript pass 55 — original F8 normal-graph evidence
+
+Merged #1547 4733536e owns the original GN operator L=-partial_t(A partial_t)+partial_n(B partial_n)-C, actual off-shell characteristic defect identity and differentiated normal energies with separately signed boundary fluxes. Its H-derived wall Hnn/Htt three-grid diagnostic at k=10 is nonmonotone even as interior Hn-V falls; fourth-normal stencil bound and actual trace/residual enclosures cannot be inferred from these runs. Preserve actual higher graph, full scalar/longitudinal joint range, same-source nonlinear physical stability and native acceptance, not a new independent H7 postulate. [Actual roadmap](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).
+
 ### Pass 30 — source reconciliation (8 December 2026)
 
 **GR F8 W102.** Localized outer harmonic hierarchy gives trace margins 55/512 and 23/128; the original two vector sectors admit a k-independent variable-time energy estimate with complete inner derivative flux cancellation, given stated forcing and homogeneous mixed data. Frozen non-turning high-frequency charts give a reduced forced normal amplitude inverse. The restricted scalar/longitudinal local positive flux ansatz is obstructed by diag(8K,-6w), not physical instability. Intermediate clock detuning, turning/glancing, finite-frequency complement, scalar constrained symmetrizer, joint Gauss/harmonic/skew compatibility, nonlinear coupled source and actual native replay remain. Eight source-reported grouped SymPy controls, not full coupled run. [W102 original ledger](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/roadmaps/EngineeredGravityTerminalClosureW85_20261204.md).

@@ -12,6 +12,10 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Whole-manuscript pass 55 — literal ATLAS similitude boundary
+
+Merged #1545 0051531a reports exact GF3 C²=-I,D³=I, C^t J C=-J,D^t J D=J. The 144-variable/288-relation common intertwiner system has self-pair nullity one and swapped/identity-target nullity zero in its reported controls. This excludes strict-symplectic-only interfaces for C; preserve signed central similitude and original Heisenberg cocycle. Actual marked Monster g3b,h3b word transport, source A–C custody, literal action and kernel remain unpaid. No new GAP run or recognition. [Original specialist](https://github.com/chboishabba/dashi_agda/pull/1545).
+
 ### Current source reconciliation — portfolio pass 47 (10 December 2026)
 
 **Original E8 metric and population non-descent.** Raw decodeZ is an integral module chart only. Actual root pairs give P^T Q P=G (four A2 blocks), W0 P=P W, C=P(I-W)^(-1), C^T Q C=G/3; tetracode lift and inverse basis checks establish two-sided lattice chart, 240 distinct roots. Six original actors induce signed rational orthogonal census maps U fixing ones, with 9U integral, not permutations: mass-three impulse can give -2/3. Algebraic observations, not prime populations or Monster intertwiners. Original owners retained; kernel/native pending. [Pinned proof crosswalk](https://github.com/chboishabba/dashi_agda/blob/6f0f7e4d4f94ca38f9ec4857f95f058a70038a7d/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md).

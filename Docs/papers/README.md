@@ -1,5 +1,9 @@
 # Papers Index
 
+## Whole-manuscript scope — pass 55 (controlling scope)
+
+[Full manuscript inventory and source frontiers](WholeManuscriptScope20261212.md). All-papers covers every manuscript, numbered or independent, historical integrated/standalone and collaborative where authorised; Clay P0 priorities do not narrow the inventory. Check each owner and actual body, record stable sources explicitly, preserve publication disposition and external authority. No new paper numbering or theorem promotion.
+
 ## 6 December mathematical manuscript revision
 
 [Directional reconstruction and completeness note](ResidualDirectionalArithmeticManuscript20261206.md) is an unnumbered standalone review draft and the main mathematical case study of Paper 8. Paper 10 specializes its signed arithmetic; Paper 11's canonical owner carries the resource distinction. The full physical corpus sequence and historic integrated manuscript identity remain unchanged. No submission or promotion.

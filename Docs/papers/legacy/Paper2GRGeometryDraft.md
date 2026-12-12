@@ -12,6 +12,10 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Whole-manuscript pass 55 — continuum donor boundary
+
+The revived Paper 2 and merged F8 #1547 retain original Gaussian-normal characteristic-to-wave transport and independently signed normal differentiated boundary fluxes. Actual three-grid k=10 H-derived acceleration residual is nonmonotone; falling first-order H_n-V does not certify higher derivatives. Keep original normal trace and PDE residual enclosure, actual scalar/longitudinal joint range and physical continuum equivalence distinct. [F8 actual source](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).
+
 ### Pass 30 — source reconciliation (8 December 2026)
 
 **GR F8 W102.** Localized outer harmonic hierarchy gives trace margins 55/512 and 23/128; the original two vector sectors admit a k-independent variable-time energy estimate with complete inner derivative flux cancellation, given stated forcing and homogeneous mixed data. Frozen non-turning high-frequency charts give a reduced forced normal amplitude inverse. The restricted scalar/longitudinal local positive flux ansatz is obstructed by diag(8K,-6w), not physical instability. Intermediate clock detuning, turning/glancing, finite-frequency complement, scalar constrained symmetrizer, joint Gauss/harmonic/skew compatibility, nonlinear coupled source and actual native replay remain. Eight source-reported grouped SymPy controls, not full coupled run. [W102 original ledger](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/roadmaps/EngineeredGravityTerminalClosureW85_20261204.md).

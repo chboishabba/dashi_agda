@@ -12,6 +12,10 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Whole-manuscript pass 55 — exact critical defect tail
+
+On the original same subsequence f_N=|grad|^(-1/2) S_N with squared norm measures converging to ||f||² dt+mu, for each fixed Fourier projection P_R and continuous compactly supported time test phi, orthogonality and strong low-mode convergence give lim_N int phi ||(I-P_R) f_N||²=int phi dmu+int phi ||(I-P_R)f||². Sending R to infinity gives exactly int phi dmu. Thus asymptotic high-frequency L2 tightness is equivalent to absence of the defect on the tested interval; subcritical convergence alone cannot supply it (unit modes escaping to infinity are a functional analytic negative control, not a fluid counterexample). Actual uniform tail estimate, unweighted joint output and continuation remain unpaid. [Proof and full scope](../WholeManuscriptScope20261212.md).
+
 ### Pass 30 — source reconciliation (8 December 2026)
 
 **NS original joint-output cut.** On the same Leray subsequence S_N=4 P_C(N)(u_N+ cross u_N-), the original weighted output converges strongly in L²_t H^(-1/2-epsilon) for every epsilon>0 by fixed low-mode convergence and critical tail bound. At epsilon=0 only strong L^p_t, p<2, is obtained; the critical squared norm limit can carry a nonnegative measure defect mu. Original critical signed forcing is (partial_t Q_w+|| |grad|^-1/2 S||² dt+mu)/2. Uniform integrability would eliminate mu; neither that nor unweighted XD is paid. The separate whole-space free inverse retains a logarithmic critical high-frequency tail in its current majorant, not a solution obstruction. Positive A/B remain open; audit exact compensation on original same-object source, not another auxiliary reserve shortcut. [Joint Gram proof](https://github.com/chboishabba/dashi_agda/blob/be5c26ddc4dbe7e9aed85bf08f339141d4dc66cc/Docs/roadmaps/NSOriginalMixedHelicityJointOutputHeatGram20261203.md); [A/B source audit](https://github.com/chboishabba/dashi_agda/blob/05dc901da4b0964d98fd950d92794986bd541660/Docs/roadmaps/NSProofControl20260915.md).

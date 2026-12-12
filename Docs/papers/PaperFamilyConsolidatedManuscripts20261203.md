@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 12 December — portfolio pass 54 (current)
+## Whole-manuscript scope — pass 55 (controlling scope)
+
+[Full manuscript inventory and source frontiers](WholeManuscriptScope20261212.md). All-papers covers every manuscript, numbered or independent, historical integrated/standalone and collaborative where authorised; Clay P0 priorities do not narrow the inventory. Check each owner and actual body, record stable sources explicitly, preserve publication disposition and external authority. No new paper numbering or theorem promotion.
+
+## 12 December — portfolio pass 54
 
 **Pass 54 — actual retained projection (BA98).** The specialist pays the topology-specific conditional score remainder on its admitted growing weak-coupling prefix, including rough roots and the full physical volume. On the same short law, P=E[.|H], x=rho-1, y=F-EF: <x,y>=<Px,Py>+<(I-P)x,(I-P)y>, chi=||Px||²+|| (I-P)x ||². Because the original endpoint likelihood is measurable given H,B, the actual residual u=E[F|H,B]-PF pairs only with rho-E[rho|H]. Thus BA98 steel.3–4 sharpen to sqrt(2||F||_infty epsilon_F (chi-||Px||²)), preserving the admitted volume payment. The common retained signed score is still unpaid; no uniform sign, physical gap or extra criterion. [Actual BA98](https://github.com/chboishabba/dashi_agda/blob/2f38ea2ac07f37594cd5f323725d9ec2fc223974/Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md).
 
