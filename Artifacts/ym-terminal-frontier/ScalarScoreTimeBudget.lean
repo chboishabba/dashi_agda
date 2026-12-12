@@ -168,3 +168,25 @@ theorem midpointScalePartition (a b c : ℝ) :
     (1-a)+(a-b)+(b-c)+c = 1 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Disconnected anchor channel cancels with its moving vacuum coefficient. -/
+theorem signedChannelSpectator (rv overlap : ℝ) :
+    (rv-rv)*overlap/2 = 0 := by ring
+
+/-- Full collective signed channel slopes at large temporal coupling. -/
+theorem signedChannelCollective :
+    (31/105 : ℝ) + 1/60 - 1/4 + 3/28 = 71/420 := by norm_num
+
+/-- The adverse lowest-band slope exceeds the magnitude of the favourable
+shared-link singlet for the collective state. -/
+theorem signedChannelLowestExceedsSinglet :
+    (1/4 : ℝ) < 31/105 := by norm_num
+
+/-- The large-coupling lowest-band response resolves spatial adjacency. -/
+theorem signedChannelLowSlope (k : ℝ) :
+    (11/420 : ℝ) + k/84 -
+      (1/60 - k/48 + k/112) = 1/105+k/42 := by ring
+
+end DASHI.YM.ScalarScoreTime
