@@ -34,11 +34,12 @@ struct Segment {
     Nat repeats=1;
     bool operator==(const Segment&)const=default;
 };
-// No earlier same-control rule. Exactly one consumed lane, arbitrary
+// No earlier same-control rule. One consumed lane by default, or an
+// opt-in conjunction of distinct consumed lanes. Arbitrary
 // positive small multiplicity; distinct produced lanes. Unique empty
 // return edge. These restrictions make the selected guard monotone.
 template<class P,class S>
-bool cycleShape(const P& p,const S& s,const Segment& w){
+bool cycleShape(const P& p,const S& s,const Segment& w,bool allowMulti=false){
     if(w.word[0]>=p.rules.size()||w.word[1]>=p.rules.size())return false;
     const auto& a=p.rules[w.word[0]];const auto& b=p.rules[w.word[1]];
     if(a.source!=s.pc||a.target==a.source||b.source!=a.target||
@@ -48,7 +49,7 @@ bool cycleShape(const P& p,const S& s,const Segment& w){
         if(!d.count||d.lane>=seen.size()||seen[d.lane])return false;
         seen[d.lane]=true;if(d.consume)++consumes;
     }
-    if(consumes!=1)return false;
+    if(!consumes||(!allowMulti&&consumes!=1))return false;
     for(std::size_t i=0;i<p.rules.size();++i){
         if(i<w.word[0]&&p.rules[i].source==a.source)return false;
         if(i!=w.word[1]&&p.rules[i].source==b.source)return false;
@@ -56,8 +57,8 @@ bool cycleShape(const P& p,const S& s,const Segment& w){
     return true;
 }
 template<class P,class S>
-std::optional<S> translate(const P& p,const S& s,const Segment& w,const Nat& n){
-    if(n<0||!cycleShape(p,s,w))return std::nullopt;
+std::optional<S> translate(const P& p,const S& s,const Segment& w,const Nat& n,bool allowMulti=false){
+    if(n<0||!cycleShape(p,s,w,allowMulti))return std::nullopt;
     S out=s;
     for(auto d:p.rules[w.word[0]].delta){
         Nat x=value(s.lanes[d.lane]),amount=n*d.count;
@@ -79,31 +80,34 @@ std::optional<S> play(const P& p,S s,const Segment& w,std::size_t k,Scan scan){
     return s;
 }
 template<class P,class S,class Scan>
-std::optional<S> certify(const P& p,const S& s,const Segment& w,Scan scan){
+std::optional<S> certify(const P& p,const S& s,const Segment& w,Scan scan,bool allowMulti=false){
     if(w.repeats<=0)return std::nullopt;
     auto first=play(p,s,w,2,scan);if(!first)return std::nullopt;
     if(w.repeats==1)return first;
-    if(!cycleShape(p,s,w))return std::nullopt;
-    auto last=translate(p,s,w,w.repeats-1),end=translate(p,s,w,w.repeats);
+    if(!cycleShape(p,s,w,allowMulti))return std::nullopt;
+    auto last=translate(p,s,w,w.repeats-1,allowMulti),end=translate(p,s,w,w.repeats,allowMulti);
     if(!last||!end)return std::nullopt;
     auto observed=play(p,*last,w,2,scan);
     if(!observed||*observed!=*end)return std::nullopt;
     return end;
 }
 template<class P,class S,class Scan>
-std::optional<S> reopen(const P& p,const S& s,const Segment& w,const Nat& k,Scan scan){
-    if(k<0||k>2*w.repeats||!certify(p,s,w,scan))return std::nullopt;
+std::optional<S> reopen(const P& p,const S& s,const Segment& w,const Nat& k,Scan scan,bool allowMulti=false){
+    if(k<0||k>2*w.repeats||!certify(p,s,w,scan,allowMulti))return std::nullopt;
     if(w.repeats==1)return play(p,s,w,k.convert_to<std::size_t>(),scan);
-    auto base=translate(p,s,w,k/2);
+    auto base=translate(p,s,w,k/2,allowMulti);
     return base?play(p,*base,w,(k%2).convert_to<std::size_t>(),scan):std::nullopt;
 }
 // Maximal productive repetitions of an admitted two-rule transfer.
 template<class P,class S>
-std::optional<Nat> count(const P& p,const S& s,const Segment& w){
-    if(!cycleShape(p,s,w))return std::nullopt;
-    for(auto d:p.rules[w.word[0]].delta)
-        if(d.consume)return Nat(value(s.lanes[d.lane])/d.count);
-    return std::nullopt;
+std::optional<Nat> count(const P& p,const S& s,const Segment& w,bool allowMulti=false){
+    if(!cycleShape(p,s,w,allowMulti))return std::nullopt;
+    std::optional<Nat> bound;
+    for(auto d:p.rules[w.word[0]].delta)if(d.consume){
+        const Nat n=value(s.lanes[d.lane])/d.count;
+        if(!bound||n<*bound)bound=n;
+    }
+    return bound;
 }
 
  // PNP Section 85 original ordinal guard envelope, generalized from unit
