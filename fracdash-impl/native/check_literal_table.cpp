@@ -76,6 +76,35 @@ int main(){
         need(gc.advance(0,gc.projectLifted(y,0))==gc.project(*b.second));
         crtCases+=2;crtSteps+=2;
     }
+    // Verify the whole original prefix using one initial demand chart,
+    // not fresh exact-state projection at each step.
+    std::size_t prefixCases=0,prefixSteps=0;
+    for(unsigned n=1;n<=4096;++n){
+        G::literal::Integer x=n;
+        std::vector<std::size_t> word;
+        for(unsigned k=0;k<24;++k){
+            const auto e=literal.scan(x);if(!e.second)break;
+            word.push_back(e.first);x=*e.second;
+        }
+        const bool halt=!literal.scan(x).second;
+        need(chart.replayPrefix(word,chart.projectPrefix(G::literal::Integer(n),word),halt)==chart.project(x));
+        ++prefixCases;prefixSteps+=word.size();
+    }
+    {
+        // Every 3/10 consumes a factor 5; every 2/3 restores control 2.
+        // Start 2*5^128 and replay 256 original fractions without
+        // reconstructing the literal integer at any intermediate point.
+        G::Compiled loop;loop.controls=2;loop.scratch=0;
+        loop.rules={{0,1,{{0,1,true}}},{1,0,{}}};loop.index={{0},{1}};
+        const G::literal::GuardChart gc(loop);
+        const G::State seed{0,{G::word(128)}},end{0,{G::word(0)}};
+        std::vector<std::size_t> word;
+        for(unsigned i=0;i<128;++i){word.push_back(0);word.push_back(1);}
+        const auto demand=gc.prefixModuli(word);
+        need(demand[0]==2&&demand[1]==3&&demand[2]==G::literal::power(5,129));
+        need(gc.replayPrefix(word,gc.projectPrefix(seed,word),true)==gc.project(end));
+        ++prefixCases;prefixSteps+=word.size();
+    }
     auto rejectCRT=[&](auto test){
         try{test();}catch(const std::invalid_argument&){++crtRefused;return;}
         throw std::logic_error("admitted malformed CRT receipt");
@@ -84,6 +113,9 @@ int main(){
     rejectCRT([&]{auto r=chart.project(G::literal::Integer(1));r[0]=chart.moduli[0];(void)chart.select(r);});
     rejectCRT([&]{auto r=chart.projectLifted(G::literal::Integer(98),1);(void)chart.advance(1,r);});
     rejectCRT([&]{auto r=chart.projectLifted(G::literal::Integer(98),0);r[0]=-1;(void)chart.advance(0,r);});
+    rejectCRT([&]{const std::vector<std::size_t> word{1};(void)chart.replayPrefix(word,chart.projectPrefix(G::literal::Integer(98),word));});
+    rejectCRT([&]{const std::vector<std::size_t> word{};(void)chart.replayPrefix(word,chart.projectPrefix(G::literal::Integer(98),word),true);});
+    rejectCRT([&]{(void)chart.prefixModuli({chart.requirements.size()});});
     auto reject=[&](auto change){
         auto bad=c;change(bad);
         try{const G::literal::Realization badLiteral(bad);(void)badLiteral;}
@@ -102,6 +134,6 @@ int main(){
     reject([](auto& x){x.index.pop_back();});
     reject([](auto& x){x.scratch=std::numeric_limits<std::size_t>::max();});
     need(cases==75&&refused==11);
-    need(crtCases==4174&&crtRefused==4);
-    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" crt_cases="<<crtCases<<" crt_steps="<<crtSteps<<" crt_refused="<<crtRefused<<"\n";
+    need(crtCases==4174&&crtRefused==7&&prefixCases==4097);
+    std::cout<<"literal table cases="<<cases<<" refused="<<refused<<" crt_cases="<<crtCases<<" crt_steps="<<crtSteps<<" crt_refused="<<crtRefused<<" prefix_cases="<<prefixCases<<" prefix_steps="<<prefixSteps<<"\n";
 }
