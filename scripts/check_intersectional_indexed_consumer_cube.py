@@ -46,8 +46,8 @@ def surface_step(e, axis):
             'y': (c, stale, stale), 'z': e}[axis]
 
 def sufficient(observe, consume):
-    return all(observe(s) != observe(t) or consume(s) == consume(t)
-               for s in STATES for t in STATES)
+    return all([observe(s) != observe(t) or consume(s) == consume(t)
+                for s in STATES for t in STATES])
 
 assert len({profile(s) for s in STATES}) == 6
 for s in STATES:
