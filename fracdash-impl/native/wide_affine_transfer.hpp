@@ -250,13 +250,35 @@ inline std::optional<Nat> meetLimit(const std::optional<Nat>& a,const std::optio
     if(!b)return a;
     return *a<*b?a:b;
 }
-// Common guard work can be reused only for the same seed and drift.
-// Different endpoint displacement requires independent evaluation.
+// Projected drift sufficiency: a guard reads only its own lanes.
+// Keep each blocked conjunction whole. If one of its slopes differs,
+// move the whole conjunction back to both residual consumers.
+inline Split factorProjected(const Plan& a,const Plan& b){
+    auto s=factor(a.guard,b.guard);
+    if(a.delta.size()!=b.delta.size())throw std::invalid_argument("periodic drift shape");
+    auto same=[&](const Threshold& t){return a.delta.at(t.first)==b.delta.at(t.first);};
+    Clause keep;
+    for(const auto& x:s.common.selected){
+        if(same(x))keep.push_back(x);
+        else{addBound(s.left.selected,x.first,x.second);addBound(s.right.selected,x.first,x.second);}
+    }
+    s.common.selected=std::move(keep);
+    std::vector<Clause> shared;
+    for(const auto& c:s.common.blocked){
+        if(std::all_of(c.begin(),c.end(),same))shared.push_back(c);
+        else{s.left.blocked.push_back(c);s.right.blocked.push_back(c);}
+    }
+    s.common.blocked=std::move(shared);
+    canonical(s.left);canonical(s.right);
+    return s;
+}
+// Same seed and projected drift on shared clauses suffice. Different
+// endpoints, word lengths and original clocks are NEVER identified.
 inline std::pair<std::optional<Nat>,std::optional<Nat>> sharedLimits(
     const Plan& a,const Plan& b,const std::vector<Nat>& e){
-    if(a.start!=b.start||a.delta!=b.delta)
+    if(a.start!=b.start)
         return {limit(a.guard,e,a.delta),limit(b.guard,e,b.delta)};
-    const auto s=factor(a.guard,b.guard);
+    const auto s=factorProjected(a,b);
     const auto n=limit(s.common,e,a.delta);
     return {meetLimit(n,limit(s.left,e,a.delta)),meetLimit(n,limit(s.right,e,b.delta))};
 }
