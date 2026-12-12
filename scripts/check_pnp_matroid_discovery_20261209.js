@@ -202,7 +202,7 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
   for(const v of ids){let q=rowList[v];if(!Array.isArray(q)||q.some(j=>!Number.isSafeInteger(j)||j<0)||new Set(q).size!==q.length)throw Error("rows");source.set(v,new Set(q));for(const j of q){pay();target.add(j)}}
   const width=()=>{let vs=[...active];if(vs.length<2)return 0;const rows={};for(const v of vs){rows[v]=[...source.get(v)].filter(j=>target.has(j));pay(1+source.get(v).size)}let S=standard(vs,rows,pay),I=vs.reduce((m,v,i)=>cut.has(v)?m|1n<<BigInt(i):m,0n);return cutWidth(S,I,pay)};
   let rankBefore=null;
-  const beforeStep=()=>{if(!terminalOnly)return width();if(rankBefore===null)rankBefore=width();return null};
+  const beforeStep=()=>{if(terminalOnly==="plain")return null;if(!terminalOnly)return width();if(rankBefore===null)rankBefore=width();return null};
   const afterStep=b=>{if(terminalOnly)return null;let a=width();if(a>b)throw Error("minor monotonicity");return a};
   for(;;){
    let forced=null;
