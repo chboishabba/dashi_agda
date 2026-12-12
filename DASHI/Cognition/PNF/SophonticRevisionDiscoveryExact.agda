@@ -5,6 +5,8 @@ module DASHI.Cognition.PNF.SophonticRevisionDiscoveryExact where
 -- No semantic permission is inferred from an optimum or face label.
 open import DASHI.Core.Prelude
 open import Data.List.Base using (_++_)
+open import Data.Nat using (_≟_)
+open import Relation.Nullary using (yes; no)
 import DASHI.Cognition.PNF.SophonticSelectiveAuthorityExact as Authority
 import DASHI.Reasoning.TrialecticObserverMatrix369Exact as Matrix
 import DASHI.Reasoning.TrialecticBoundaryFaceNonfactorabilityExact as Face
@@ -126,12 +128,23 @@ zeroCouplingOptimal l m n r eq p
   ≤-trans (optimal (solveSeparable l m n) p)
     (m≤m+n (separable l m n p) (r p))
 
+-- Actual adaptive dispatcher: the shortcut carries a proof of global
+-- optimality; a nonzero residual forces complete finite search.
+solveCoupled : (l m n : Bits3 → Nat) → (r : Bits9 → Nat) →
+  Minimum (coupled l m n r)
+solveCoupled l m n r with r (chosen (solveSeparable l m n)) ≟ zero
+... | yes eq = minimum (chosen (solveSeparable l m n))
+    (zeroCouplingOptimal l m n r eq)
+... | no _ = solve9 (coupled l m n r)
+
 -- Independently admitted per-position permission mask. Locked positions
 -- remain unchanged even if the proposed optimum asks to edit them.
+pickAllowed : Bool → Bool → Bool → Bool
+pickAllowed old true new = new
+pickAllowed old false new = old
+
 licensedGate : Authority.Gate → Authority.Gate → Bits9 → Authority.Gate
-licensedGate old permit p i with permit i
-... | true = toGate p i
-... | false = old i
+licensedGate old permit p i = pickAllowed (old i) (permit i) (toGate p i)
 
 lockedUnchanged : (old permit : Authority.Gate) (p : Bits9)
   (i : ObserverCell) → permit i ≡ false →
@@ -140,6 +153,57 @@ lockedUnchanged old permit p i eq rewrite eq = refl
 
 licensedChart : Authority.Gate → Authority.Gate → Bits9 → Bits9
 licensedChart old permit p = fromGate (licensedGate old permit p)
+
+mask3 : Bits3 → Bits3 → Bits3 → Bits3
+mask3 (a , (b , c)) (d , (e , f)) (g , (h , i)) =
+  pickAllowed a d g , (pickAllowed b e h , pickAllowed c f i)
+
+mask9 : Bits9 → Bits9 → Bits9 → Bits9
+mask9 (a , (b , c)) (d , (e , f)) (g , (h , i)) =
+  mask3 a d g , (mask3 b e h , mask3 c f i)
+
+maskChartExact : (old permit : Authority.Gate) (p : Bits9) →
+  licensedChart old permit p ≡ mask9 (fromGate old) (fromGate permit) p
+maskChartExact old permit ((a , (b , c)) , ((d , (e , f)) , (g , (h , i)))) = refl
+
+module LicensedStructured
+  (old permit : Bits9)
+  (l m n : Bits3 → Nat) (r : Bits9 → Nat) where
+
+  leftLoss : Bits3 → Nat
+  leftLoss x = l (mask3 (proj₁ old) (proj₁ permit) x)
+
+  middleLoss : Bits3 → Nat
+  middleLoss x = m (mask3 (proj₁ (proj₂ old)) (proj₁ (proj₂ permit)) x)
+
+  rightLoss : Bits3 → Nat
+  rightLoss x = n (mask3 (proj₂ (proj₂ old)) (proj₂ (proj₂ permit)) x)
+
+  residual : Bits9 → Nat
+  residual p = r (mask9 old permit p)
+
+  lossExact : (p : Bits9) →
+    coupled leftLoss middleLoss rightLoss residual p ≡
+    coupled l m n r (mask9 old permit p)
+  lossExact p = exact old permit p
+    where
+      exact : (o a q : Bits9) →
+        coupled
+          (λ x → l (mask3 (proj₁ o) (proj₁ a) x))
+          (λ x → m (mask3 (proj₁ (proj₂ o)) (proj₁ (proj₂ a)) x))
+          (λ x → n (mask3 (proj₂ (proj₂ o)) (proj₂ (proj₂ a)) x))
+          (λ x → r (mask9 o a x)) q ≡ coupled l m n r (mask9 o a q)
+      exact (a , (b , c)) (d , (e , f)) (g , (h , i)) = refl
+
+  best : Minimum (λ p → coupled l m n r (mask9 old permit p))
+  best = minimum (chosen rawBest) proof
+    where
+      rawBest = solveCoupled leftLoss middleLoss rightLoss residual
+      proof : (p : Bits9) →
+        coupled l m n r (mask9 old permit (chosen rawBest)) ≤
+        coupled l m n r (mask9 old permit p)
+      proof p rewrite sym (lossExact (chosen rawBest)) | sym (lossExact p) =
+        optimal rawBest p
 
 -- Evaluate the actually allowed result, never the unattainable raw proposal.
 discover : (s : Authority.AuthorityState) → Authority.Gate →
@@ -223,3 +287,25 @@ collectiveImproves : collectiveLoss allOn ≡ 6
 collectiveImproves = refl
 searchFindsCollective : chosen (solve3 collectiveLoss) ≡ allOn
 searchFindsCollective = refl
+
+-- Install the optimized licensed proposal on the original versioned carrier.
+-- The caller supplies a source-certified decomposition, and an independent
+-- face if that face is used to generate any of these loss functions.
+structuredDiscovery : (s : Authority.AuthorityState) (permit : Authority.Gate) →
+  (Bits3 → Nat) → (Bits3 → Nat) → (Bits3 → Nat) → (Bits9 → Nat) →
+  Authority.AuthorityState
+structuredDiscovery s permit l m n r =
+  install s permit (chosen (LicensedStructured.best
+    (fromGate (Authority.gate s)) (fromGate permit) l m n r))
+
+structuredProposalOptimal : (s : Authority.AuthorityState) (permit : Authority.Gate)
+  (l m n : Bits3 → Nat) (r : Bits9 → Nat) (p : Bits9) →
+  coupled l m n r (fromGate (Authority.gate (structuredDiscovery s permit l m n r))) ≤
+  coupled l m n r (licensedChart (Authority.gate s) permit p)
+structuredProposalOptimal s permit l m n r p
+  rewrite maskChartExact (Authority.gate s) permit
+    (chosen (LicensedStructured.best (fromGate (Authority.gate s))
+      (fromGate permit) l m n r))
+  | maskChartExact (Authority.gate s) permit p =
+  optimal (LicensedStructured.best (fromGate (Authority.gate s))
+    (fromGate permit) l m n r) p
