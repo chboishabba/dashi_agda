@@ -151,7 +151,7 @@ function makeDual(sup,R,V,pay,options,weighted){
  return {scopes,stats,inspect,allows,apply,undo,root}
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -161,7 +161,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
   if(dualOptions){ck(mode===10,'dual requires mode10');dual=makeDual(sup,R,V,pay,dualOptions,require('./check_pnp_joint_matching_dual_20261212.js').weighted)}
   for(let v=0;v<V;v++){pay(W*(1+sup[v].length));ck(sup[v].reduce((a,r)=>a|(1n<<BigInt(r)),0n)===P.cols[v],"original mask")}
   if(chartOptions)ck(mode===10,'chart requires mode10');
-  const active=new Uint8Array(V).fill(1),live=new Uint8Array(R).fill(1),deg=Int32Array.from(post,a=>a.length),chosen=[];
+  const active=new Uint8Array(V).fill(1),live=new Uint8Array(R).fill(1),deg=Int32Array.from(post,a=>a.length),chosen=[],excluded=chartOptions?.partial?new Uint8Array(V):null;
   const rand=()=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>8};
   const order=Array.from({length:V},rand),rowOrder=Array.from({length:R},rand);
   let remain=R,covered=0n,selected=0n;
@@ -211,7 +211,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
     let mask=0n;for(const v of chosen){pay(W);ck(!(mask&P.cols[v]),"audit disjoint");mask|=P.cols[v]}
     let c=0;for(let r=0;r<R;r++){pay(W);ck(!!live[r]===!(mask&(1n<<BigInt(r))),"audit live");c+=live[r];let d=0;for(const v of post[r]){pay();d+=active[v]}ck(d===deg[r],"audit degree")}
     ck(c===remain,"audit remaining");if(chartOptions?.memo){qpay(W);ck(covered===mask,'quotient coverage')}
-    for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"audit eligibility")}
+    for(let v=0;v<V;v++){pay(W);ck(!!active[v]===(!(mask&P.cols[v])&&!(excluded&&excluded[v])),"audit eligibility")}
    }
    if(!remain){if(dual&&!dual.allows(chosen))throw Error('valid cover exceeds verified budget');return null}
    if(dual&&dualOptions.rootAfter){pay();if(nodes===dualOptions.rootAfter){const w=dual.root();if(w){globalWitness=w;return null}}}
@@ -298,6 +298,34 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
      }
      ranked.sort((a,b)=>{spend();return a.score-b.score});alternatives=ranked.map(x=>x.part);chart.pressureOrders++;
     }
+    let preDrops=[];
+    if(chartOptions?.partial&&alternatives.length>1&&d===2&&remain<=(chartOptions.partialMaxRows??Infinity)){
+     const spend=(n=1)=>{pay(n);chart.partialWork+=n};chart.partialCalls++;
+     let common=null,commonRows=null;
+     for(const part of alternatives){
+      const selected=new Set(part),rows=new Set(),blocked=new Set();spend(part.length);
+      for(const v of part)for(const r of sup[v]){spend();rows.add(r)}
+      for(const r of rows)for(const v of post[r]){spend();if(active[v]&&!selected.has(v))blocked.add(v)}
+      if(common===null){common=blocked;commonRows=rows}else{
+       for(const v of common){spend();if(!blocked.has(v))common.delete(v)}
+       for(const r of commonRows){spend();if(!rows.has(r))commonRows.delete(r)}
+      }
+     }
+     chart.partialCommonRows+=commonRows.size;
+     preDrops=[...common];spend(preDrops.length);
+     if(preDrops.length){
+      // Every full completion must extend one of the admitted phase
+      // bundles. A column blocked in every bundle is globally false
+      // at this scope, even if different rows cause its exclusions.
+      if(audit&&V<=12){
+       let target=0n;for(let r=0;r<R;r++){spend(W);if(live[r])target|=1n<<BigInt(r)}
+       for(let x=0;x<2**V;x++){let mask=0n,ok=true;spend();for(let v=0;v<V;v++)if(x>>v&1){spend(W);if(!active[v]||(mask&P.cols[v])){ok=false;break}mask|=P.cols[v]}
+        if(ok&&mask===target){for(const v of preDrops){spend();ck(!(x>>v&1),'partial removes valid completion')}chart.partialAudit++}
+       }
+      }
+      chart.partialRounds++;chart.partialDrops+=preDrops.length;alternatives=[[]];
+     }
+    }
     for(const part of alternatives){
      if(dual&&!dual.allows(chosen,part)){dual.stats.dualSkipped++;continue}
      pay();branches++;batchCommits++;const removed=[],paid=[],dirty=[],signedDirty=[];let added=0,conflict=false,mark=edgeTrail.length;
@@ -307,7 +335,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
      function checkBatch(){
       let mask=0n;for(const v of chosen){pay(W);ck(!(mask&P.cols[v]),"batch disjoint");mask|=P.cols[v]}
       let n=0;for(let j=0;j<R;j++){pay(W);ck(!!live[j]===!(mask&(1n<<BigInt(j))),"batch live");n+=live[j];let k=0;for(const u of post[j]){pay();k+=active[u]}ck(k===deg[j],"batch degree")}
-      for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"batch eligibility")}ck(n===remain,"batch remain")
+      for(let v=0;v<V;v++){pay(W);ck(!!active[v]===(!(mask&P.cols[v])&&!(excluded&&excluded[v])),"batch eligibility")}ck(n===remain,"batch remain")
      }
      function select(v){
       if(!active[v])return false;
@@ -317,6 +345,10 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
        for(const k of sup[u]){pay();deg[k]--;if(live[k]&&deg[k]<=1){pay();dirty.push(k)}else if(mode>=8&&live[k]&&deg[k]===2){if(mode===8)installEdge(k);else{pay();signedDirty.push(k)}}}
       }}
       chosen.push(v);if(chartOptions?.memo){qpay(W);covered|=P.cols[v]}if(dual)dual.apply(v);added++;return true
+     }
+     for(const u of preDrops){
+      pay();ck(active[u]&&!excluded[u],'partial active');excluded[u]=1;active[u]=0;removed.push(u);
+      for(const k of sup[u]){pay();deg[k]--;if(live[k]&&deg[k]<=1){pay();dirty.push(k)}else if(live[k]&&deg[k]===2){pay();signedDirty.push(k)}}
      }
      for(const v of part){if(!select(v)){conflict=true;break}}
      // A newly zero/one row is queued at the actual decrement. No
@@ -336,6 +368,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
      while(added--){const v=chosen.pop();if(chartOptions?.memo){qpay(W);covered^=P.cols[v]}if(dual)dual.undo(v)}if(mode>=8)undoEdges(mark);
      for(const u of removed){pay();active[u]=1;for(const k of sup[u]){pay();deg[k]++}}
      for(const j of paid){pay();live[j]=1;remain++}
+     for(const u of preDrops){pay();excluded[u]=0}
      if(audit){checkBatch();ck(before.remain===remain&&before.chosen.join()===chosen.join()&&before.live.join()===live.join()&&before.active.join()===active.join()&&before.deg.join()===deg.join(),"exact transaction rollback");pay(R*2+V+chosen.length)}
     }
     return fail()
