@@ -279,3 +279,25 @@ theorem sharedHalfBulkResidual (f x v es ed j : ℝ) :
       (j+(f^2-x^2-x*es+ed)/2) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Scalar coefficient of the fibre-graph Hessian at flat, where the
+cross block vanishes. Matrix trace and coarea are in WholeCut §66. -/
+theorem forwardConstraintGraphJet (a a2 b c k : ℝ) :
+    (a2-4*b*c+2*c^2*k-a^2)/2 =
+      (a2-a^2)/2-2*b*c+k*c^2 := by ring
+
+/-- The two-relative-leg third-order source vanishes when the linear
+relative direction has died and the commuting repeated jet is zero.
+This is the scalar coefficient identity, not the native map proof. -/
+theorem repeatedRelativeDeposit (a b c u w m n : ℝ)
+    (hw : w = 0) (hn : n = 0) :
+    a*u*w^2 + 2*b*w*m + c*u*n = 0 := by rw [hw, hn]; ring
+
+/-- Per-column fourth-power gain is exactly spent by shell multiplicity. -/
+theorem forwardShellPopulation (s L : ℝ) (hs : s ≠ 0) (hL : L ≠ 0) :
+    (s/L)^4*(L/s)^4 = 1 := by field_simp [hs,hL] <;> ring
+
+end DASHI.YM.ScalarScoreTime
