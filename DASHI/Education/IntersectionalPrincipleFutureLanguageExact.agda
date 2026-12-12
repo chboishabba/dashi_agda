@@ -7,7 +7,7 @@ module DASHI.Education.IntersectionalPrincipleFutureLanguageExact where
 -- Source scholarship remains attributed in the original Alice/ESD owners;
 -- Brown's formation/provenance and open-axis worlds remain separate.
 open import DASHI.Core.Prelude using
-  (_≡_; refl; sym; trans; subst; cong; Σ; _×_; _,_; ⊤; tt; ⊥)
+  (_≡_; refl; sym; trans; subst; cong; Σ; _×_; _,_; ⊤; tt; ⊥; ⊥-elim)
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
@@ -27,6 +27,7 @@ import DASHI.Education.IntersectionalGovernedGenerativeOperationsExact as Ops
 import DASHI.Education.DigitalESDPrincipleSurvivalAuditExact as Survival
 import DASHI.Education.DigitalESDGetenetSourcePartCandidateExact as E
 import DASHI.Education.DigitalESDOpenAxisStudyPartWorldExact as W
+import DASHI.Education.DigitalESDSLRSourceReviewBridgeExact as SLR
 import DASHI.Education.IntersectionalIndexedConsumerResidualCubeExact as Cube
 
 -- Compare two named actions under ALL admissible suffixes, with both
@@ -485,3 +486,73 @@ candidateScopeCannotAdmit :
   (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis) →
   W.ReviewedPartAxisEvidence E.studyScope E.getenetStudy p a → ⊥
 candidateScopeCannotAdmit p a receipt = W.relevantToThisStudyPartAndAxis receipt
+
+
+-- Upgrade seam, not an invented reviewed witness. All existing study,
+-- part, axis, source and enumeration fields survive verbatim. The caller
+-- owns the actual source-specific, question-relative relevance predicate.
+module EvidenceScopeUpgrade
+  (relevance : (s : E.OriginalStudy) → E.StudyPart s → E.CandidateAxis →
+    SLR.ReviewedSLRAuditObservation (W.studySource E.studyScope s) → Set) where
+
+  upgradedScope : W.StudyWorldScope
+  upgradedScope = record E.studyScope { EvidenceBearsOn = relevance }
+
+  migrateAccount :
+    (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis) →
+    W.PartAxisAccounting E.studyScope E.getenetStudy p a →
+    W.PartAxisAccounting upgradedScope E.getenetStudy p a
+  migrateAccount p a (W.directReviewed receipt) =
+    ⊥-elim (candidateScopeCannotAdmit p a receipt)
+  migrateAccount p a (W.sourceReportedPendingReview s o debt) =
+    W.sourceReportedPendingReview s o debt
+  migrateAccount p a (W.inferredUnderConditions s c limit) =
+    W.inferredUnderConditions s c limit
+  migrateAccount p a (W.contestedBySources x y d) =
+    W.contestedBySources x y d
+  migrateAccount p a (W.notYetAssessed workRef) =
+    W.notYetAssessed workRef
+  migrateAccount p a (W.unmeasuredForQuestion q e) =
+    W.unmeasuredForQuestion q e
+  migrateAccount p a (W.sourceInaccessible s c) =
+    W.sourceInaccessible s c
+  migrateAccount p a (W.justifiedInapplicability q j) =
+    W.justifiedInapplicability q j
+
+  migratePreservesStatus :
+    (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis)
+    (old : W.PartAxisAccounting E.studyScope E.getenetStudy p a) →
+    Cube.accountStatus (migrateAccount p a old) ≡ Cube.accountStatus old
+  migratePreservesStatus p a (W.directReviewed receipt) =
+    ⊥-elim (candidateScopeCannotAdmit p a receipt)
+  migratePreservesStatus p a (W.sourceReportedPendingReview _ _ _) = refl
+  migratePreservesStatus p a (W.inferredUnderConditions _ _ _) = refl
+  migratePreservesStatus p a (W.contestedBySources _ _ _) = refl
+  migratePreservesStatus p a (W.notYetAssessed _) = refl
+  migratePreservesStatus p a (W.unmeasuredForQuestion _ _) = refl
+  migratePreservesStatus p a (W.sourceInaccessible _ _) = refl
+  migratePreservesStatus p a (W.justifiedInapplicability _ _) = refl
+
+  migratedWorld : W.AccountedStudyWorld upgradedScope
+  migratedWorld = W.accounted-study-world
+    (λ { E.getenetStudy p a →
+      migrateAccount p a (W.accounting E.studyWorld E.getenetStudy p a) })
+
+  everyAddressStatusRetained :
+    (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis) →
+    Cube.accountStatus (W.accounting migratedWorld E.getenetStudy p a) ≡
+    Cube.accountStatus (W.accounting E.studyWorld E.getenetStudy p a)
+  everyAddressStatusRetained p a =
+    migratePreservesStatus p a (W.accounting E.studyWorld E.getenetStudy p a)
+
+  -- Admission is now expressible at the exact address, but still demands
+  -- all canonical SLR, source/revision/span/membership and relevance evidence.
+  admitAt : (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis) →
+    W.ReviewedPartAxisEvidence upgradedScope E.getenetStudy p a →
+    W.PartAxisAccounting upgradedScope E.getenetStudy p a
+  admitAt p a receipt = W.directReviewed receipt
+
+  admittedStatus : (p : E.StudyPart E.getenetStudy) (a : E.CandidateAxis)
+    (receipt : W.ReviewedPartAxisEvidence upgradedScope E.getenetStudy p a) →
+    Cube.accountStatus (admitAt p a receipt) ≡ Cube.reviewed
+  admittedStatus p a receipt = refl
