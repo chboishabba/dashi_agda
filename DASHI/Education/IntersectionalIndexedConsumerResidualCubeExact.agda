@@ -544,9 +544,9 @@ isReviewed _ = false
 
 countAxes : (AccountStatus → Bool) → E.StudyPart E.getenetStudy → List E.CandidateAxis → Nat
 countAxes pred p [] = zero
-countAxes pred p (a ∷ as) with pred (addressStatus (address p a))
-... | true = suc (countAxes pred p as)
-... | false = countAxes pred p as
+countAxes pred p (a ∷ axes) with pred (addressStatus (address p a))
+... | true = suc (countAxes pred p axes)
+... | false = countAxes pred p axes
 
 countParts : (AccountStatus → Bool) → List (E.StudyPart E.getenetStudy) → Nat
 countParts pred [] = zero
