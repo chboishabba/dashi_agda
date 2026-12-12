@@ -421,3 +421,12 @@ theorem reciprocalTangentNumerator (x u : ℝ) :
     (x+1)^2-(x+u)*(x+1)+(u-1)*(x+u)=(u-1)^2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+theorem mismatchDiagonalGradient (z l f g df dg : ℝ) :
+    z*l^2+(g*df-f*dg)*(-l)+(g*df-f*dg)*(-l) =
+      z*l^2-2*l*(g*df-f*dg) := by ring
+
+end DASHI.YM.ScalarScoreTime

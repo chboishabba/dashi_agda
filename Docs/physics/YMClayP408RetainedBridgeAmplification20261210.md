@@ -749,3 +749,21 @@ Direct scalar proof of Jensen, useful for formal receiver: for x>0,u>=0,
 Integration against exp(-u) du cancels the linear term. This does not assume k_E/k_A≈1 or interchange Brownian time with the physical clock. Finite rational tangent-identity checker below; not a new numerical SU2 integration or formal kernel proof.
 
 Executed connector scalar controls: 3240. No kernel/CI/master mutation.
+
+
+### TG64 — actual joint generator mismatch has a signed second-order link readout (13 December 2026)
+
+Continue JS3, JS6–7 and TG63, original SU2 periodic padded blank arcs with common global normalization and original contacts. D_link is the negative Laplace–Beltrami operator on the unit S³ with j(j+2) eigenvalues as in TG55. No new actor or uniform derivative budget assumed.
+
+For each oriented link jump x→y let h=hstar=sqrt(ab), ell=log(b/a), z=fg-c and d=ell(x)-ell(y), x0=d/2, as TG59–60. Fix x and all untouched links and closure. The TWO mismatch terms in P+J of JS3 combine into the single actual smooth link test
+    u_x(y)=h(y)/h(x) [z(x)(cosh(x0)-1)+(f(y)g(x)-f(x)g(y)) sinh(x0)/2].
+The mismatch is exactly int mu(dx) (E_link-A_link)u_x(x), summed over original links, with mu=h² dm/Z and the closure integration. Sign: u_x(x)=0, so the positive generator convention D u(x)=int J_D(x,dy)(u(x)-u(y)) gives E-A for J_A-J_E. Both u_x and its first y derivative vanish on the diagonal. Hence derivatives of h(y)/h(x) make no contribution to its second derivative there. Using normal coordinates for the original link metric, the exact Laplacian is
+    Delta_y u_x(x) = z(x)|grad ell(x)|²/4 - grad ell(x)·(g(x)grad f(x)-f(x)grad g(x))/2.  (JS10)
+Indeed Hessian cosh(x0)-1 has trace |grad ell|²/4, and the product term has only its two cross first derivatives at the diagonal. This is a signed local expression on the original complete amplitudes, not an estimate replacing the collective response by a contact scalar. In particular the z term need not be positive.
+
+Let delta_m=m_(1,E)-m_(1,A) from TG62 (signed, |delta_m|<=5/beta²). For each smooth link test, heat Taylor and the two actual second moments in JS6 give
+    (E-A)u_x(x) = -delta_m [z |grad ell|²/4 - grad ell·(g grad f-f grad g)/2] + R_x,
+    |R_x|<=14 beta^-3 sup_y |D_link² u_x(y)|.                 (JS11)
+The original common law integrates this identity on each admitted smooth electric interior stage. If integrating over r up to endpoints, require the actual integrated remainder budget (or keep the original exact jump expression there); bounded padded marks alone do NOT automatically give a uniform fourth derivative cap. The geometric-mean potential int sigma (A+E)h/h, common cubic/quartic asymmetry, Bmix and both endpoints/contacts of JS2 remain unchanged. The mismatch in Bmix has not been silently included in JS11. This explicitly identifies the surviving signed leading mismatch as a density-gradient term plus an oriented conditional-mark current, rather than paying two unrelated absolute operator estimates. To use quantitatively at L5 requires same-witness control of these gradients, remainder and remaining symmetric potential, not a sum of per-link suprema multiplied by volume. No claim of physical sign or relative attenuation; P.408 still sole L5. Classical heat Taylor and product/chain calculus; original Wilson source attribution retained.
+
+Executed connector finite scalar controls: 30625. Algebraic check only, no native continuum/kernel/CI.
