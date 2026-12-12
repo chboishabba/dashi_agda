@@ -54,6 +54,15 @@ def main():
             check(H*(a+b)<=8*a*b)
             check(H**2<=16*a*b)
             check((H*rect**2/32)**2 <= 64*B**4*a*b)
+        # Derivative of the harmonic weight and the actual contact square.
+        N=3
+        wp=[a*rng.randint(-16*N,16*N) for a in w]
+        Hp=H**2/4*sum(da/a**2 for a,da in zip(w,wp))
+        fp=[4*N*B*Q(rng.randint(-10,10),10) for _ in f]
+        rectp=sum((-1)**sum(b)*x for b,x in zip(BITS,fp))
+        Cp=(Hp*rect**2+2*H*rect*rectp)/32
+        check(abs(Hp)<=16*N*H)
+        check(abs(Cp)<=48*N*B**2*H)
         # Projection onto any ONE odd character on the raw orbit.
         p=[a/sum(w) for a in w]; f=[Q(rng.randint(-8,8),3) for _ in w]; B=max(map(abs,f))/2
         for chi in product((-1,1),repeat=4):
