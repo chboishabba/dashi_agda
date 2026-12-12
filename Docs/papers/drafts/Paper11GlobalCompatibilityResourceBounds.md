@@ -959,3 +959,8 @@ Controlling obligations unchanged: C1 leafOpen uniform productive-child selectio
 ### Structural complement normalization on the original pinned seam — 13 December 2026
 
 [Proof and campaign](../../proofs/PNPStructuralComplementSeam20261213.md). Exact signed interning, De Morgan, constant/idempotent/complement folding certifies original masked complementary subtree cuts; recomputed pins feed unchanged original seam and lift. 514 fixtures/6448 exhaustive assignments/27347 cut tests/3325 pin tests; 8 baseline refusals resolved, 83 widths reduced. Both masked wide families through128 collapse to width0. Host opt-in only, original raw table and its fixed-policy adverse control unchanged. C1 open C2 partial; no universal width or clock.
+
+
+### Original mixed-core conjunction incidence decomposition (13 December 2026)
+
+[Proof and campaign](../../proofs/PNPOriginalConjunctionComponents20261213.md). Exact global pins/cuts then root-conjunction incidence components; disjoint live labels permit independent existing canonical seam solves, original complete witness replay. 414 fixtures/6654 original assignments, 10 old cap refusals resolved; interleaved genuinely mixed equality components through128 pairs, local width<=2. Component preparation, local re-encoding and full original replay charged. No distributive expansion, no universal connected-core width or literal clock. C1 open, C2 partial.
