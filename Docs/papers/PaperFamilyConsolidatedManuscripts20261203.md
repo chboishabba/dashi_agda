@@ -1,6 +1,10 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 12 December — portfolio pass 50 (current)
+## 12 December — portfolio pass 51 (current)
+
+Specialist #1589 advanced 35 commits through TG31–45 actual pressure, unequal-arc, fixed-frame, signed fibre and two-sided intensity transport; new portfolio stationary whole-soft-packet bridge derivation and 672 exact controls. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/389cc066944556bef986065966ef67cce7cb03ad/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) joint matching capacity, scoped budgets, equal-footprint witness-only quotient and negative row-relabelled dense controls reflected in actual manuscript bodies and integrated TOE Markdown/TeX. No terminal promotion. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
+## 12 December — portfolio pass 50
 
 Attached TG28–30 reconciled at #1589 e4a2d0f (32 new commits); raw global contact collapse, neutral-singlet boundary and witness-scaled B2 scope corrected. New exact frozen-vs-moving contact restoration formula and independent 960-control local reference. [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/b616c1a13f8a883ce2ab6493c79290c5644377ee/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) reversible joint charts/matching regions and Blaze indexed/frame/continuation producer updates incorporated in actual papers and TOE Markdown/TeX. No new physical or universal endpoint. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
 
