@@ -4,7 +4,7 @@ noncompletion remains UNKNOWN. Capped logical ledger, not physical bit time.
 """
 from fractions import Fraction as Q
 from math import ceil,floor
-from pnp_binary_joint_bounds import joint_child_bounds,conditional_child_bounds,safe_direction
+from pnp_binary_joint_bounds import joint_child_bounds,conditional_child_bounds,safe_direction,BinaryAxisLedger
 from check_p0_signed_contrast_20261125 import cell,refine,canon,accepts,ContinuationAllowance
 
 
@@ -20,7 +20,7 @@ def child_bounds(lo,hi,parent_lower=0,parent_upper=None):
     return L,U,mlo,mhi
 
 
-def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False):
+def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False,cellwise=True):
     """Return (WITNESS/EMPTY/UNKNOWN, original bits or None, receipts).
     All prefixes are original unit clauses. One observer query per bit,
     with optional refinement only when the existing bounds cannot progress.
@@ -40,16 +40,23 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
         if joint:
             # Keep zero separate from the inherited positive slice. No
             # claim of root inhabitation is needed for a safe restriction.
-            read=lambda a,b:conditional_child_bounds(a,b,lower,upper,zero_possible,1<<(n-i-1))
+            axes=None
+            if cellwise:
+                axis_ledger=BinaryAxisLedger()
+                if root is not None:axis_ledger.account(root,1)
+                axes=axis_ledger.bounds()
+            read=lambda a,b:conditional_child_bounds(a,b,lower,upper,zero_possible,1<<(n-i-1),axes)
             zero,pos=read(lo,hi);splits=0
             if pos is not None and safe_direction(pos) is None and root is not None and (split_budget or exact_probe_budget):
-                def enough(a,b):
+                def enough(a,b,cell_axes=None):
+                    nonlocal axes
+                    if cellwise:axes=cell_axes
                     z,p=read(a,b)
                     return p is None or safe_direction(p) is not None
-                lo,hi,_,splits=refine([root],-Q(1),split_budget,exact_probe_budget=exact_probe_budget,ledger=ledger,cell_options=opt,stop_when=enough)
+                lo,hi,_,splits=refine([root],-Q(1),split_budget,exact_probe_budget=exact_probe_budget,ledger=ledger,cell_options=opt,stop_when=enough,binary_axis=cellwise)
                 zero,pos=read(lo,hi)
             if pos is None:
-                receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=tuple(lo),contrast_hi=tuple(hi)))
+                receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=tuple(lo),contrast_hi=tuple(hi),axes=axes))
                 return 'EMPTY',None,receipts
             L,U,mlo,mhi=pos;d=safe_direction(pos)
             receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,contrast_lo=tuple(lo),contrast_hi=tuple(hi)))
