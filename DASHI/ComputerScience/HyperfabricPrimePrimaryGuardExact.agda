@@ -8,7 +8,7 @@ module DASHI.ComputerScience.HyperfabricPrimePrimaryGuardExact where
 open import DASHI.Core.Prelude
 open import Data.Nat.DivMod using (_%_)
 open import Data.Nat.Divisibility using (_∣_; divides; m∣n⇒n≡m*quotient)
-open import Data.Nat.Coprimality using (Coprime)
+open import Data.Nat.Coprimality using (Coprime; coprime-divisor)
 import DASHI.Arithmetic.CoprimeLayer as CP
 
 guardProduct : List Nat → Nat
@@ -66,3 +66,35 @@ liftedQuotientExpansion : ∀ q m r k →
 liftedQuotientExpansion q m r k =
   trans (cong (q * r +_) (*-assoc q m k))
     (sym (*-distribˡ-+ q r (m * k)))
+
+
+-- Denominator units coprime to the selected primary modulus cannot
+-- conceal a missing divisibility witness in the quotient difference.
+unitCancellation : ∀ m u gap → Coprime m u →
+  m ∣ (u * gap) → m ∣ gap
+unitCancellation m u gap c d = coprime-divisor c d
+
+factorSwap : ∀ f a d k → (f * a) * (d * k) ≡ (f * d) * (a * k)
+factorSwap f a d k =
+  trans (*-assoc f a (d * k))
+    (trans (cong (f *_) (sym (*-assoc a d k)))
+      (trans (cong (λ x → f * (x * k)) (*-comm a d))
+        (trans (cong (f *_) (*-assoc d a k))
+          (sym (*-assoc f d (a * k))))))
+
+-- If the output modulus is f*d and the numerator contains f,
+-- a quotient known only modulo d suffices. No high digits are guessed.
+releasedNumeratorExpansion : ∀ f a r d k →
+  (f * a) * (r + d * k) ≡ (f * a) * r + (f * d) * (a * k)
+releasedNumeratorExpansion f a r d k =
+  trans (*-distribˡ-+ (f * a) r (d * k))
+    (cong ((f * a) * r +_) (factorSwap f a d k))
+
+-- No total function of the fixed modulus-30 observation can transport
+-- both original next observations in the concrete FRACTRAN example.
+fixedGuardNoGo : (next : Nat → Nat) →
+  next (10 % 30) ≡ 3 % 30 →
+  next (250 % 30) ≡ 75 % 30 → ⊥
+fixedGuardNoGo next first second =
+  differentNextGuard
+    (trans (sym first) (trans (cong next sameFixedGuard) second))
