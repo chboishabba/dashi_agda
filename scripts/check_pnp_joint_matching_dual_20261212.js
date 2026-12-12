@@ -43,5 +43,27 @@ function campaign(){
  for(let k of [40,48,64])for(let t=0;t<2;t++){let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};for(let i=0;i<k;i++)add([i,i,i]);while(T.length<6*k)add([rnd(k),rnd(k),rnd(k)]);for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}let z=solve(k,T);dense.push({k,t,status:z.status,work:z.work,calls:z.calls,drops:z.drops,active:z.active})}
  return {small:1000,probes,solutions,strict,empty,witness,unknown,control,dense};
 }
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
-module.exports={weighted,solve,campaign};
+function denseAudit(weighted,solve){
+ let seed=1342026;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};const sources=[];
+ for(let k of [40,48,64])for(let t=0;t<2;t++){let T=[],seen=new Set(),add=c=>{let key=c.join(",");if(!seen.has(key)){seen.add(key);T.push(c)}};for(let i=0;i<k;i++)add([i,k+i,2*k+i]);while(T.length<6*k)add([rnd(k),k+rnd(k),2*k+rnd(k)]);for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}sources.push({k,t,T})}
+ let gseed=36912026;const g=n=>{gseed=(Math.imul(gseed,1664525)+1013904223)>>>0;return Math.floor(gseed/4294967296*n)};
+ const results=[];let replays=0,baseWins=0,weightedWins=0,originalBase=0,originalJoint=0;
+ for(const {k,t,T} of sources){
+  const C=Array.from({length:3*k},()=>[]);for(let j=0;j<T.length;j++)for(let r of T[j])C[r].push(j+1);
+  // Same original positive exact-one CNF (selector forced true).
+  const F=[[1]];for(let row of C){F.push([-1,...row.map(v=>v+1)]);for(let i=0;i<row.length;i++)for(let j=i+1;j<row.length;j++)F.push([-1,-row[i]-1,-row[j]-1])}
+  function verify(w){const selected=new Set([1,...w.map(j=>j+2)]);if(w.length!==k||new Set(w).size!==k||!F.every(c=>c.some(l=>l>0?selected.has(l):!selected.has(-l))))throw Error("original CNF replay");replays++}
+  for(let gauge=0;gauge<=12;gauge++){
+   const perms=Array.from({length:3},()=>Array.from({length:k},(_,i)=>i));
+   if(gauge)for(let P of perms)for(let i=k-1;i>0;i--){let j=g(i+1);[P[i],P[j]]=[P[j],P[i]]}
+   const U=T.map(c=>c.map((r,i)=>perms[i][r-i*k]));
+   let bw=null,work=0;for(let [p,q] of [[0,1],[0,2],[1,2]]){let z=weighted(k,U,U.map((_,j)=>j),p,q,Array(k).fill(0),n=>{work+=n??1});if(z&&z.counts.every(x=>x===1)){bw=z.chosen;verify(bw);break}}
+   const z=solve(k,U);if(z.status==="WITNESS")verify(z.witness);if(bw&&z.status!=="WITNESS")throw Error("lost baseline");
+   if(gauge){baseWins+=Number(!!bw);weightedWins+=Number(z.status==="WITNESS")}else{originalBase+=Number(!!bw);originalJoint+=Number(z.status==="WITNESS")}
+   results.push({k,t,gauge,base:!!bw,baseWork:work,joint:z.status,jointWork:z.work,calls:z.calls,drops:z.drops,clauses:F.length});
+  }
+ }
+ return {results,baseWins,weightedWins,originalBase,originalJoint,replays};
+}
+if(require.main===module)console.log(JSON.stringify({...campaign(),audit:denseAudit(weighted,solve)},null,2));
+module.exports={weighted,solve,campaign,denseAudit};
