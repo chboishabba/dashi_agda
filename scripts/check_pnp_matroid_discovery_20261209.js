@@ -190,5 +190,37 @@ function selfTest(){
  }
  return {cutEqualities:nChecks,entryBounds:graphs,minorChecks:minor,verifiedTrees:trees,verifiedWidthRefusals:neg,entryProjections:100}
 }
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest};
+
+function productiveRankReduction(ids,rowList,cut,cap=1000000){
+ if(!Number.isSafeInteger(cap)||cap<0)throw RangeError("cap");
+ const stop=Symbol(),active=new Set(ids),target=new Set(),chosen=new Set(),steps=[],source=new Map();
+ let left=cap;const pay=(k=1)=>{if(!Number.isSafeInteger(k)||k<0)throw Error("charge");if(k>left)throw stop;left-=k};
+ const out=(status,more={})=>({status,work:cap-left,steps,chosen:[...chosen],active:[...active],remainingRows:[...target],...more});
+ if(active.size!==ids.length||ids.some(v=>!Number.isSafeInteger(v))||[...cut].some(v=>!active.has(v)))throw Error("columns");
+ try{
+  pay(1+ids.length);
+  for(const v of ids){let q=rowList[v];if(!Array.isArray(q)||q.some(j=>!Number.isSafeInteger(j)||j<0)||new Set(q).size!==q.length)throw Error("rows");source.set(v,new Set(q));for(const j of q){pay();target.add(j)}}
+  const width=()=>{let vs=[...active];if(vs.length<2)return 0;const rows={};for(const v of vs){rows[v]=[...source.get(v)].filter(j=>target.has(j));pay(1+source.get(v).size)}let S=standard(vs,rows,pay),I=vs.reduce((m,v,i)=>cut.has(v)?m|1n<<BigInt(i):m,0n);return cutWidth(S,I,pay)};
+  for(;;){
+   let forced=null;
+   for(const j of target){let v=null,n=0;for(const u of active){pay();if(source.get(u).has(j)){v=u;if(++n>1)break}}if(!n)return out("EMPTY",{reason:"uncovered row"});if(n===1){forced=v;break}}
+   if(forced!==null){let before=width(),support=source.get(forced);for(const j of support)if(!target.has(j))throw Error("overlap");
+    chosen.add(forced);for(const j of support)target.delete(j);
+    for(const u of [...active]){pay(1+source.get(u).size);if(u===forced||[...source.get(u)].some(j=>support.has(j)))active.delete(u)}
+    let after=width();if(after>before)throw Error("minor monotonicity");
+    steps.push({kind:"forced",column:forced,before,after,rankDrop:before-after});continue;
+   }
+   let dup=null,other=null,seen=new Map();
+   for(const v of active){pay(1+source.get(v).size);let a=[...source.get(v)].filter(j=>target.has(j)).sort((a,b)=>a-b),key=a.join(",");
+    if(!a.length){dup=v;break}
+    if(seen.has(key)){dup=v;other=seen.get(key);break}seen.set(key,v)}
+   if(dup===null)break;
+   let before=width();active.delete(dup);let after=width();if(after>before)throw Error("minor monotonicity");
+   steps.push({kind:other===null?"empty-column":"duplicate",column:dup,representative:other,before,after,rankDrop:before-after});
+  }
+  return out(target.size?"RESIDUAL":"WITNESS");
+ }catch(e){if(e===stop)return out("UNKNOWN",{reason:"budget"});throw e}
+}
+
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
