@@ -101,6 +101,24 @@ int main(){
         std::vector<std::size_t> word;
         for(unsigned i=0;i<128;++i){word.push_back(0);word.push_back(1);}
         const auto demand=gc.prefixModuli(word);
+        const auto exponents=gc.repeatedDemandExponents({0,1},128);
+        need(exponents==std::vector<G::literal::Integer>({2,1,129}));
+        const G::literal::Integer hugeRepeats=G::literal::Integer(1)<<4096;
+        const auto large=gc.repeatedDemandExponents({0,1},hugeRepeats);
+        need(large[0]==2&&large[1]==1&&large[2]==hugeRepeats+1);
+        // Compare expanded and summarized demand for arbitrary proposed
+        // words, including words that cannot actually be executed.
+        // The summary does NOT grant rule applicability.
+        for(const auto& w:std::vector<std::vector<std::size_t>>{{},{0},{1},{0,1},{1,0},{0,0,1}})
+            for(unsigned k=0;k<20;++k){
+                std::vector<std::size_t> expanded;
+                for(unsigned j=0;j<k;++j)expanded.insert(expanded.end(),w.begin(),w.end());
+                const auto exact=gc.prefixModuli(expanded);
+                const auto compact=gc.repeatedDemandExponents(w,k);
+                for(std::size_t j=0;j<exact.size();++j)
+                    need(exact[j]==G::literal::power(G::literal::Integer(gc.literal.primes[j]),compact[j].convert_to<unsigned>()));
+            }
+
         need(demand[0]==4&&demand[1]==3&&demand[2]==G::literal::power(5,129));
         need(gc.replayPrefix(word,gc.projectPrefix(seed,word),true)==gc.project(end));
         ++prefixCases;prefixSteps+=word.size();
