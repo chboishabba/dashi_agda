@@ -403,3 +403,39 @@ module MatchedObjectivePhases where
 
   distinctHistories : treatment ≡ control → ⊥
   distinctHistories ()
+
+
+-- The native meta-selection owner measures alternative update-generating
+-- objectives using one common assessment word. Reuse the existing exact
+-- finite minimum; this scalar replay guard is only a finite Nat model of
+-- its transaction, not a theorem about neural losses or FP equality.
+module CommonAssessmentReplay where
+  commitLoss : Nat → Nat → Nat → Nat
+  commitLoss old measured replay with suc measured ≤? old | measured ≟ replay
+  ... | yes _ | yes _ = measured
+  ... | yes _ | no _ = old
+  ... | no _ | _ = old
+
+  committedNonincrease : (old measured replay : Nat) →
+    commitLoss old measured replay ≤ old
+  committedNonincrease old measured replay
+    with suc measured ≤? old | measured ≟ replay
+  ... | yes le | yes _ = ≤-trans (≤-step ≤-refl) le
+  ... | yes _ | no _ = ≤-refl
+  ... | no _ | _ = ≤-refl
+
+  commonOuterLoss : Bool → Nat
+  commonOuterLoss false = 11
+  commonOuterLoss true = 7
+
+  commonOuterPrefersB : chosen (solveBool commonOuterLoss) ≡ true
+  commonOuterPrefersB = refl
+
+  exactReplayCommits : commitLoss 10 7 7 ≡ 7
+  exactReplayCommits = refl
+
+  changedReplayRetains : commitLoss 10 7 8 ≡ 10
+  changedReplayRetains = refl
+
+  tieRetains : commitLoss 10 10 10 ≡ 10
+  tieRetains = refl
