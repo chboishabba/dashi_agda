@@ -95,6 +95,144 @@ inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
     }
     need(range.last==(e.cells.empty()?entry+4:e.cells.back().body.last),"indexed source range end");
 }
+// Consume the original ordinal region against source-selected stage
+// descriptors. No numerical execution, inferred frame width or alternative
+// emitter. At each step the actual row supplies the fresh successor port.
+class ContinuationRegion {
+    const Layout& l;
+    const G::Compiled& p;
+    std::size_t i,end;
+public:
+    ContinuationRegion(const Layout& layout,C::EmissionRange range)
+      :l(layout),p(l.base.rules),i(range.first),end(range.last){
+        need(i<=end&&end<=p.rules.size()&&i%2==0&&end%2==0,"continuation region range");
+    }
+    std::size_t ordinal()const{return i;}
+    void finish()const{need(i==end,"unconsumed continuation rows");}
+    std::size_t pair(std::size_t q,std::vector<G::Delta> first={},std::vector<G::Delta> second={}){
+        need(end-i>=2,"continuation pair range");
+        const auto& a=p.rules[i];const auto& b=p.rules[i+1];
+        need(a.source==q&&a.target==b.source&&a.delta==first&&b.delta==second,"continuation pair correspondence");
+        i+=2;return b.target;
+    }
+    void to(std::size_t q,std::size_t t,std::vector<G::Delta> d={}){
+        need(pair(q,std::move(d))==t,"continuation pair target");
+    }
+    std::size_t guard(std::size_t q,std::size_t lane,unsigned k,bool restore=false){
+        const auto& arms=l.guardRequests.at(q);
+        const auto a=std::find_if(arms.begin(),arms.end(),[&](const auto& x){return x.ordinal==i;});
+        need(a!=arms.end()&&a->lane==lane&&a->threshold==k&&a->extra.empty()&&
+             (k==0||a->restore==restore),"continuation guard request");
+        const auto target=pair(q,a->first(),a->second());
+        need(target==a->target,"continuation guard target");return target;
+    }
+    std::size_t drain(std::size_t q,std::size_t src,unsigned k=1,std::vector<G::Delta> gain={}){
+        need(end-i>=4,"continuation drain range");
+        gain.insert(gain.begin(),{src,k,true});
+        const auto t=p.rules[i+3].target;
+        G::validatePrivateDrain(p,{i,q,t,std::move(gain)},l.base.source.size());
+        i+=4;return t;
+    }
+    std::size_t move(std::size_t q,std::size_t src,std::size_t dst,unsigned take=1,unsigned give=1){
+        return drain(q,src,take,{{dst,give,false}});
+    }
+    std::size_t copy(std::size_t q,std::size_t src,std::size_t dst){
+        return move(drain(q,src,1,{{l.work,1,false},{dst,1,false}}),l.work,src);
+    }
+    std::size_t scale(std::size_t q,std::size_t rank,unsigned radix){
+        return move(move(q,rank,l.work,1,radix),l.work,rank);
+    }
+    std::size_t push(std::size_t q,std::size_t rank,std::size_t digit,unsigned radix){
+        return move(scale(q,rank,radix),digit,rank);
+    }
+    std::size_t pop(std::size_t q,std::size_t rank,std::size_t digit,unsigned radix){
+        return move(move(move(q,rank,l.work,radix),rank,digit),l.work,rank);
+    }
+    std::size_t generationPush(std::size_t q){
+        const auto c=l.currentGeneration,n=l.nextGeneration,r=l.generationRank,d=l.generationDigit;
+        const auto loop=pair(scale(q,r,3));
+        auto bit=guard(loop,c,1,true);auto done=guard(loop,c,0);
+        need(l.guardRequests.at(loop).size()==2,"generation push dispatch extent");
+        bit=pop(bit,c,d,2);bit=scale(bit,r,3);
+        bit=pair(bit,{{r,1,false}});
+        to(move(bit,d,r),loop);
+        done=copy(done,n,c);return pair(done,{{n,1,false}});
+    }
+    std::size_t generationPop(std::size_t q){
+        const auto c=l.currentGeneration,r=l.generationRank,d=l.generationDigit;
+        const auto loop=pair(drain(q,c));
+        const auto dispatch=pop(loop,r,d,3);
+        const auto one=guard(dispatch,d,2),zero=guard(dispatch,d,1),done=guard(dispatch,d,0);
+        G::validateDescendingGuard(l.guardRequests,dispatch,2);
+        to(scale(one,c,2),loop,{{c,1,false}});
+        to(scale(zero,c,2),loop);return done;
+    }
+};
+inline void validateContinuationEmissions(const Layout& l){
+    const auto& p=l.base.rules;
+    const auto regs=l.base.registers;
+    need(l.callEntries.size()==l.sites.size()&&l.callResumes.size()==l.sites.size()&&
+         l.wideSourceRows.size()==l.source.size(),"continuation descriptor extent");
+    auto auxiliary=[&](std::size_t q,const T::Edge& edge){
+        need(q>=l.source.size()&&q<l.base.source.size(),"continuation auxiliary port");
+        const auto& r=l.base.source[q];need(r.op==T::Op::jump&&r.yes==edge,"continuation auxiliary source edge");
+    };
+    {
+        ContinuationRegion reader(l,l.sharedReturnRows);
+        auto q=l.returnEntry;
+        if(l.siteRadix>1)q=reader.pop(q,l.stack,l.siteLane,l.siteRadix);
+        for(std::size_t j=regs;j-->0;)q=reader.pop(q,l.stack,j,l.wordRadix);
+        need(q==l.returnDispatch,"return dispatch port");
+        G::validateDescendingGuard(l.guardRequests,q,static_cast<unsigned>(l.sites.size()));
+        const auto invalid=reader.guard(q,l.siteLane,static_cast<unsigned>(l.sites.size()));
+        need(invalid>=l.base.source.size()&&p.index.at(invalid).empty(),"invalid site terminal");
+        for(std::size_t k=l.sites.size();k-->0;){
+            const auto& site=l.source.at(l.sites[k]);
+            need(site.op==T::Op::call||site.op==T::Op::callLocal,"return original site");
+            auto body=reader.guard(q,l.siteLane,static_cast<unsigned>(k));
+            if(site.op==T::Op::callLocal)
+                for(std::size_t j=site.b;j-->0;){
+                    body=reader.drain(body,regs+j);body=reader.pop(body,l.stack,regs+j,l.wordRadix);
+                }
+            body=reader.drain(body,site.dst);
+            reader.to(reader.move(body,l.arg,site.dst),l.callResumes[k]);
+            auxiliary(l.callResumes[k],site.no);
+        }
+        reader.finish();
+    }
+    std::size_t k=0;
+    for(std::size_t pc=0;pc<l.source.size();++pc){
+        const auto& row=l.source[pc];
+        if(row.op!=T::Op::call&&row.op!=T::Op::callLocal&&row.op!=T::Op::ret&&row.op!=T::Op::halt)continue;
+        ContinuationRegion reader(l,l.wideSourceRows[pc]);
+        if(row.op==T::Op::call||row.op==T::Op::callLocal){
+            need(k<l.sites.size()&&l.sites[k]==pc,"call source site order");
+            need(p.index.at(pc)==std::vector<std::size_t>{reader.ordinal()},"call admission fibre");
+            auto q=reader.copy(reader.pair(pc),row.a,l.arg);
+            if(l.epochs)q=reader.generationPush(q);
+            if(row.op==T::Op::callLocal)
+                for(std::size_t j=0;j<row.b;++j)q=reader.push(q,l.stack,regs+j,l.wordRadix);
+            for(std::size_t j=0;j<regs;++j)q=reader.push(q,l.stack,j,l.wordRadix);
+            if(l.siteRadix>1)q=reader.scale(q,l.stack,l.siteRadix);
+            q=reader.pair(q,k?std::vector<G::Delta>{{l.stack,static_cast<unsigned>(k),false}}:std::vector<G::Delta>{});
+            reader.to(reader.move(q,l.arg,0),l.callEntries[k]);
+            auxiliary(l.callEntries[k],row.yes);++k;
+        }else if(row.op==T::Op::ret){
+            need(l.guardRequests.at(pc).size()==2,"return source guard extent");
+            auto q=reader.guard(pc,l.stack,3,true);
+            need(reader.guard(pc,l.stack,0)==l.trapPc[pc],"return stack trap");
+            q=reader.move(q,row.a,l.arg);
+            if(l.epochs)q=reader.generationPop(q);
+            for(std::size_t j=0;j<regs;++j)q=reader.drain(q,j);
+            reader.to(q,l.returnEntry);
+        }else{
+            need(l.guardRequests.at(pc).size()==1,"halt source guard extent");
+            need(reader.guard(pc,l.stack,3,true)==l.trapPc[pc],"halt stack trap");
+        }
+        reader.finish();
+    }
+    need(k==l.sites.size(),"unconsumed call sites");
+}
 // Detached generated-rule receiver. The inputs are private ports; this
 // is NOT an admitted source reference instruction or a permission check.
 struct AncestorEditPorts {
@@ -510,6 +648,7 @@ public:
             validateIndexedEmission(l_,l_.indexed[i++]);
         }
         need(i==l_.indexed.size(),"extraneous indexed descriptors");
+        validateContinuationEmissions(l_);
         return std::move(l_);
     }
 };
