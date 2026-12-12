@@ -5,6 +5,7 @@ module DASHI.ComputerScience.HyperfabricNumericInstructionPathsExact where
 -- Classical counter transfers / parallel copies / radix stacks are
 -- prior art; DASHI integration uses the existing numeric fibre owner.
 open import DASHI.Core.Prelude
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 open import Data.Vec.Base using (Vec) renaming ([] to v[]; _∷_ to _v∷_)
 open import Data.List.Base using (_++_)
 import Data.Fin.Base as F
@@ -1113,8 +1114,8 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
     module D = Body.Dispatch dispatch highMiddle highPort lowMiddle lowPort hi lo
     module Entry = Jump work pc entryMiddle start admissionOrd
     module FaultExit = Jump work badPort trapMiddle trapControl trapOrd
-    module P = Publish work Public workPrivate
-    module Phi = P.Phi
+    module Publication = Publish work Public workPrivate
+    module Phi = Publication.Phi
     module SuccessPair = Jump work goodPort auxMiddle auxPort successOrd
     module AuxiliaryEntry = Jump work auxPort auxEntryMiddle phiStart auxOrd
     module Finish = Jump work phiEnd finalMiddle target finalOrd
@@ -1180,7 +1181,7 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
         (joinPath captured
           (joinPath (D.successful (lowCert p) erasePort goodPort
             (clearDestination p) (installSum p) xs sumZero (≰⇒> short) (dispatchPrivate p))
-            (P.auxiliary (postWord xs) ps goodPort auxMiddle auxPort auxEntryMiddle
+            (Publication.auxiliary (postWord xs) ps goodPort auxMiddle auxPort auxEntryMiddle
               phiStart phiMiddle phiEnd target successOrd auxOrd finalOrd
               (successPair p) (auxiliaryEntry p) (phiCapture p) (phiInstall p)
               (uniqueSlots p) cleanAfter slotsAfter finalMiddle (finish p)
@@ -1195,3 +1196,170 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       slotsAfter : Phi.SlotValues (λ p → zero) (postWord xs) ps
       slotsAfter = Phi.slotPutAway (λ p → zero) xs dst (Body.total xs) ps
         (Phi.publicAway dst dstPublic ps) slots
+
+
+  -- The whole indexed source instruction, not a single selected arm.
+  -- The original descriptor retains the memory-cell coordinate;
+  -- numeric row shape alone does not recover source authority.
+  module WholeIndexed (index work : F.Fin n)
+    (Public : F.Fin n → Set) (workPrivate : Public work → ⊥)
+    (pc entryMiddle dispatch admissionOrd successTarget trapTarget : Nat)
+    (ps : List (Parallel.Copy work Public workPrivate)) where
+
+    module I = Indexed index dispatch
+    module G = I.G
+    module Publication = Publish work Public workPrivate
+    module Phi = Publication.Phi
+    module Entry = Jump work pc entryMiddle dispatch admissionOrd
+
+    data Action : Set where
+      fault : Action
+      access : (src dst : F.Fin n) → Action
+
+    record Route : Set where
+      constructor route
+      field
+        ordinal threshold middle port : Nat
+        action : Action
+    open Route public
+
+    armOf : Route → G.Arm
+    armOf r = G.arm (ordinal r) (threshold r) (middle r) (port r) [] true
+
+    arms : List Route → List G.Arm
+    arms [] = []
+    arms (r ∷ rs) = armOf r ∷ arms rs
+
+    result : Action → Vector → N.State
+    result fault xs = trapTarget , xs
+    result (access src dst) xs =
+      successTarget , Phi.sourceWrite updated ps updated
+      where
+      updated = L.put dst (L.get src xs) xs
+
+    -- Independently specified first applicable source action.
+    selectSource : Nat → List Route → Vector → Maybe N.State
+    selectSource x [] xs = nothing
+    selectSource x (r ∷ rs) xs with threshold r ≤? x
+    ... | yes _ = just (result (action r) xs)
+    ... | no _ = selectSource x rs xs
+
+    -- Each valid cell has its actual assignment and auxiliary edge
+    -- descriptor. Fault has no body: its guard is already terminal.
+    data ActionPlan : Action → Nat → Set where
+      faultPlan : ActionPlan fault trapTarget
+      accessPlan : ∀ {src dst q} →
+        (sw : src ≡ work → ⊥) → (sd : src ≡ dst → ⊥) →
+        (wd : work ≡ dst → ⊥) → Public dst →
+        (e c good auxMid aux auxEntry phiStart phiMiddle phiEnd finalMid i j h : Nat) →
+        Drain zero dst [] q e →
+        Drain zero src ((work , 1) ∷ (dst , 1) ∷ []) e c →
+        Drain zero work ((src , 1) ∷ []) c good →
+        Jump.B.Certificate work good auxMid aux i →
+        Jump.B.Certificate work aux auxEntry phiStart j →
+        Phi.CapturePlan ps phiStart phiMiddle →
+        Phi.InstallPlan ps phiMiddle phiEnd → Phi.UniqueSlots ps →
+        Jump.B.Certificate work phiEnd finalMid successTarget h →
+        boundary good ≡ false → boundary aux ≡ false → boundary phiEnd ≡ false →
+        ActionPlan (access src dst) q
+
+    executeAction : (a : Action) (q : Nat) → ActionPlan a q →
+      (xs : Vector) → L.get work xs ≡ zero →
+      Phi.SlotValues (λ p → zero) xs ps →
+      Path (q , xs) (result a xs)
+    executeAction fault .trapTarget faultPlan xs clean slots = emptyPath _
+    executeAction (access src dst) q
+      (accessPlan sw sd wd publicDst e c good auxMid aux auxEntry phiStart phiMiddle phiEnd finalMid i j h
+        erase cap back first second phiCap phiInstall unique finish gp ap fp) xs clean slots =
+      joinPath (assign src work dst sw sd wd q e c good erase cap back xs clean)
+        (Publication.auxiliary updated ps good auxMid aux auxEntry phiStart phiMiddle phiEnd
+          successTarget i j h first second phiCap phiInstall unique cleanAfter slotsAfter finalMid finish gp ap fp)
+      where
+      updated = L.put dst (L.get src xs) xs
+      cleanAfter : L.get work updated ≡ zero
+      cleanAfter = trans (L.getOther dst work (λ eq → wd (sym eq)) (L.get src xs) xs) clean
+      slotsAfter : Phi.SlotValues (λ p → zero) updated ps
+      slotsAfter = Phi.slotPutAway (λ p → zero) xs dst (L.get src xs) ps
+        (Phi.publicAway dst publicDst ps) slots
+
+    -- Certificates compare against the ENTIRE dispatch fibre. The
+    -- prefix grows structurally, preserving original ordinal order.
+    module At (pre : List G.Arm) (r : Route) (post : List Route) where
+      module B = I.Arm pre (arms post) (ordinal r) (threshold r) (middle r) (port r)
+      Certificate : Set
+      Certificate = B.B.Certificate
+
+      execute : Certificate → ActionPlan (action r) (port r) →
+        (x residual : Nat) (xs : Vector) → x ≡ threshold r + residual →
+        G.Earlier x pre → L.get index xs ≡ x → boundary dispatch ≡ false →
+        L.get work xs ≡ zero → Phi.SlotValues (λ p → zero) xs ps →
+        Path (dispatch , xs) (result (action r) xs)
+      execute cert actionPlan x residual xs eq earlier ix privatePort clean slots =
+        joinPath (B.guard cert residual xs
+          (subst (λ y → G.Earlier y pre) eq earlier) (trans ix eq) privatePort)
+          (executeAction (action r) (port r) actionPlan xs clean slots)
+
+    -- A nonempty descending dispatch has a final zero arm.
+    -- Extent 0 is one unconditional fault arm; extent 256 has no
+    -- invalid arm, but still has its last valid address zero.
+    data DispatchPlan : List G.Arm → List Route → Set where
+      last : ∀ {pre r} → threshold r ≡ zero →
+        At.Certificate pre r [] → ActionPlan (action r) (port r) →
+        DispatchPlan pre (r ∷ [])
+      more : ∀ {pre r rs} →
+        At.Certificate pre r rs → ActionPlan (action r) (port r) →
+        DispatchPlan (pre ++ (armOf r ∷ [])) rs →
+        DispatchPlan pre (r ∷ rs)
+
+    appendEarlier : (x : Nat) (pre : List G.Arm) (a : G.Arm) →
+      G.Earlier x pre → x < G.threshold a →
+      G.Earlier x (pre ++ (a ∷ []))
+    appendEarlier x [] a G.done small = G.skip small G.done
+    appendEarlier x (b ∷ bs) a (G.skip bound rest) small =
+      G.skip bound (appendEarlier x bs a rest small)
+
+    split : (x k : Nat) → k ≤ x → x ≡ k + (x ∸ k)
+    split x k enough = sym (trans (+-comm k (x ∸ k)) (m∸n+n≡m enough))
+
+    walk : (pre : List G.Arm) (rs : List Route) → DispatchPlan pre rs →
+      (x : Nat) (xs : Vector) → G.Earlier x pre → L.get index xs ≡ x →
+      boundary dispatch ≡ false → L.get work xs ≡ zero →
+      Phi.SlotValues (λ p → zero) xs ps →
+      Σ N.State (λ final → (selectSource x rs xs ≡ just final) × Path (dispatch , xs) final)
+    walk pre (r ∷ []) (last zeroThreshold cert plan) x xs earlier ix privatePort clean slots
+      with threshold r ≤? x
+    ... | yes enough = result (action r) xs , (refl ,
+      At.execute pre r [] cert plan x (x ∸ threshold r) xs
+        (split x (threshold r) enough) earlier ix privatePort clean slots)
+    ... | no absent = ⊥-elim (absent (subst (λ k → k ≤ x) (sym zeroThreshold) z≤n))
+    walk pre (r ∷ rs) (more cert plan rest) x xs earlier ix privatePort clean slots
+      with threshold r ≤? x
+    ... | yes enough = result (action r) xs , (refl ,
+      At.execute pre r rs cert plan x (x ∸ threshold r) xs
+        (split x (threshold r) enough) earlier ix privatePort clean slots)
+    ... | no absent = walk (pre ++ (armOf r ∷ [])) rs rest x xs
+      (appendEarlier x pre (armOf r) earlier (≰⇒> absent)) ix privatePort clean slots
+
+    selectedBoundary : (rs : List Route) (x : Nat) (xs : Vector) (final : N.State) →
+      boundary successTarget ≡ true → boundary trapTarget ≡ true →
+      selectSource x rs xs ≡ just final → boundary (proj₁ final) ≡ true
+    selectedBoundary [] x xs final success trap ()
+    selectedBoundary (r ∷ rs) x xs final success trap eq with threshold r ≤? x
+    ... | no _ = selectedBoundary rs x xs final success trap eq
+    ... | yes _ = finish (action r) eq
+      where
+      finish : (a : Action) → just (result a xs) ≡ just final → boundary (proj₁ final) ≡ true
+      finish fault refl = trap
+      finish (access src dst) refl = success
+
+    run : (rs : List Route) → DispatchPlan [] rs → Entry.B.Certificate →
+      (xs : Vector) → L.get work xs ≡ zero → Phi.SlotValues (λ p → zero) xs ps →
+      boundary pc ≡ true → boundary dispatch ≡ false →
+      boundary successTarget ≡ true → boundary trapTarget ≡ true →
+      Σ N.State (λ final → (selectSource (L.get index xs) rs xs ≡ just final) ×
+        Σ Nat (λ k → Σ (List Nat) (λ os → E.LocalMacro (pc , xs) k os final)))
+    run rs plan admission xs clean slots source privatePort success trap
+      with walk [] rs plan (L.get index xs) xs G.done refl privatePort clean slots
+    ... | final , (selected , path) =
+      final , (selected , Entry.enter admission xs source path
+        (selectedBoundary rs (L.get index xs) xs final success trap selected))
