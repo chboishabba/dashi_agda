@@ -181,5 +181,94 @@ public:
         }
         return out;
     }
+
+private:
+    using Residues=std::vector<Integer>;
+    using PrecisionPlan=std::vector<Residues>;
+    // All operands here are powers of the SAME atlas prime, except a.
+    // Cancel only numerator precision already supplied at this axis.
+    static Integer numeratorFactor(Integer a,Integer m,std::size_t p){
+        Integer factor=1;
+        while(m%p==0&&a%p==0){m/=p;a/=p;factor*=p;}
+        return factor;
+    }
+    Residues denominatorAxes(std::size_t ordinal)const{
+        if(ordinal>=requirements.size())throw std::invalid_argument("prefix ordinal");
+        Residues q(moduli.size(),Integer(1));
+        for(const auto& g:requirements[ordinal])q[g.axis]=g.modulus;
+        return q;
+    }
+    // For a prescribed original ordinal word, work BACKWARDS from
+    // the terminal guard chart. This is a demand calculation, not
+    // an oracle for discovering that word.
+    PrecisionPlan planPrefix(const std::vector<std::size_t>& word)const{
+        PrecisionPlan plan(word.size()+1);plan.back()=moduli;
+        for(std::size_t k=word.size();k>0;--k){
+            const auto i=word[k-1];const auto q=denominatorAxes(i);
+            const auto& a=literal.fractions[i].first;
+            auto& before=plan[k-1];const auto& after=plan[k];
+            before.reserve(moduli.size());
+            for(std::size_t j=0;j<moduli.size();++j){
+                const Integer factor=numeratorFactor(a,after[j],literal.primes[j]);
+                const Integer demand=q[j]*(after[j]/factor);
+                before.push_back(demand>moduli[j]?demand:moduli[j]);
+            }
+        }
+        return plan;
+    }
+    Residues stepDemand(std::size_t ordinal,const Residues& r,
+                       const Residues& before,const Residues& after)const{
+        if(r.size()!=moduli.size())throw std::invalid_argument("prefix residue arity");
+        Residues low;low.reserve(r.size());
+        for(std::size_t j=0;j<r.size();++j){
+            if(r[j]<0||r[j]>=before[j])throw std::invalid_argument("prefix residue range");
+            low.emplace_back(r[j]%moduli[j]);
+        }
+        if(select(low)!=ordinal)throw std::invalid_argument("prefix original ordinal");
+        const auto q=denominatorAxes(ordinal);
+        const auto& [a,b]=literal.fractions[ordinal];
+        Residues out;out.reserve(r.size());
+        for(std::size_t j=0;j<r.size();++j){
+            const Integer factor=numeratorFactor(a,after[j],literal.primes[j]);
+            const Integer reduced=after[j]/factor;
+            if(r[j]%q[j]!=0||before[j]%(q[j]*reduced)!=0)
+                throw std::invalid_argument("prefix division precision");
+            if(reduced==1){out.emplace_back(0);continue;}
+            const Integer unit=b/q[j];
+            const Integer phi=reduced-reduced/literal.primes[j];
+            const Integer inv=boost::multiprecision::powm(Integer(unit%reduced),Integer(phi-1),reduced);
+            const Integer y=((r[j]/q[j])*(a/factor)*inv)%reduced;
+            out.emplace_back(factor*y);
+        }
+        return out;
+    }
+public:
+    // A bounded prefix needs one initial projection, no global CRT
+    // reconstruction and no intermediate re-projection of exact states.
+    // Its original microclock is word.size(); prefix != termination.
+    Residues prefixModuli(const std::vector<std::size_t>& word)const{
+        return planPrefix(word).front();
+    }
+    Residues projectPrefix(const State& s,const std::vector<std::size_t>& word)const{
+        return projectOn(s,prefixModuli(word));
+    }
+    Residues projectPrefix(const Integer& n,const std::vector<std::size_t>& word)const{
+        if(n<=0)throw std::invalid_argument("nonpositive FRACTRAN state");
+        Residues out;
+        for(const auto& m:prefixModuli(word))out.emplace_back(n%m);
+        return out;
+    }
+    Residues replayPrefix(const std::vector<std::size_t>& word,Residues r,
+                          bool requireHalt=false)const{
+        const auto plan=planPrefix(word);
+        if(r.size()!=moduli.size())throw std::invalid_argument("prefix residue arity");
+        for(std::size_t j=0;j<r.size();++j)
+            if(r[j]<0||r[j]>=plan.front()[j])throw std::invalid_argument("prefix residue range");
+        for(std::size_t k=0;k<word.size();++k)
+            r=stepDemand(word[k],r,plan[k],plan[k+1]);
+        if(requireHalt&&select(r)!=requirements.size())
+            throw std::invalid_argument("prefix not halted");
+        return r;
+    }
 };
 } // namespace dashi::fractran::graph::literal
