@@ -41,10 +41,49 @@ def safe_direction(bounds):
     L,U,ml,mu=bounds
     return max(range(2),key=lambda j:(L[j],-j)) if max(L)>0 else None
 
-def conditional_child_bounds(lo, hi, positive_lower, positive_upper, zero_possible, child_cap):
+def conditional_child_bounds(lo, hi, positive_lower, positive_upper, zero_possible, child_cap, axes=None):
     """The count set is {0 if admitted} union the inherited positive slice."""
     zero=zero_possible and all(a<=0<=b for a,b in zip(lo,hi))
     positive=joint_child_bounds(lo,hi,max(1,positive_lower),positive_upper,child_cap)
+    if axes is not None:
+        zero=zero and all(a is not None and a[0]<=0<=a[1] for a in axes)
+        if positive is not None:
+            L,U,ml,mu=positive
+            # If child d is empty, all positive mass lies on that axis.
+            # Each cell supplies an exact interval of possible axis masses.
+            # Their sum and the aggregate positive slice must overlap.
+            L=tuple(max(L[d],int(axes[d] is None or
+                    max(ml,axes[d][0])>min(mu,child_cap,axes[d][1])))
+                    for d in range(2))
+            ml=max(ml,sum(L))
+            positive=None if ml>mu or any(a>b for a,b in zip(L,U)) else (L,U,ml,mu)
     if positive is None and not zero:
         raise AssertionError('inconsistent original mass certificate')
     return zero,positive
+
+
+def axis_interval(lo,hi,empty_child):
+    """Integer mass interval if the designated child has zero count."""
+    if empty_child not in (0,1):raise ValueError('child')
+    other=1-empty_child
+    L=max(0,ceil(-Q(hi[empty_child])),ceil(Q(lo[other])/2),ceil(-Q(hi[2])))
+    U=min(floor(-Q(lo[empty_child])),floor(Q(hi[other])/2),floor(-Q(lo[2])))
+    return None if L>U else (L,U)
+
+class BinaryAxisLedger:
+    """Add/remove disjoint unit-weight binary cells, including exact cells."""
+    def __init__(self):
+        self.bad=[0,0];self.lo=[0,0];self.hi=[0,0];self.updates=0
+    def account(self,c,sign):
+        _,cols,_,offset,R,w,lo,hi=c
+        if w!=1 or offset not in (0,1) or any(cols[i][-1] not in (0,1) for i in R) or offset+sum(cols[i][-1] for i in R)>1:
+            raise ValueError('not a unit-weight binary observation')
+        if sign not in (-1,1):raise ValueError('sign')
+        for d in range(2):
+            a=axis_interval(lo,hi,d)
+            if a is None:self.bad[d]+=sign
+            else:self.lo[d]+=sign*a[0];self.hi[d]+=sign*a[1]
+        assert min(self.bad+self.lo+self.hi)>=0
+        self.updates+=1
+    def bounds(self):
+        return tuple(None if self.bad[d] else (self.lo[d],self.hi[d]) for d in range(2))
