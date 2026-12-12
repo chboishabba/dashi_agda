@@ -65,5 +65,50 @@ function denseAudit(weighted,solve){
  }
  return {results,baseWins,weightedWins,originalBase,originalJoint,replays};
 }
-if(require.main===module)console.log(JSON.stringify({...campaign(),audit:denseAudit(weighted,solve)},null,2));
-module.exports={weighted,solve,campaign,denseAudit};
+function capacity(k,T,cap=8e7){
+ let work=0,calls=0,A=T.map((_,i)=>i),certs=[];
+ const pay=(n=1)=>{if(work+n>cap)throw Error("cap");work+=n},out=(status,extra={})=>({status,work,calls,certs,...extra});
+ try{
+  if(!Number.isSafeInteger(k)||k<1||T.some(t=>t.length!==3||t.some(x=>!Number.isInteger(x)||x<0||x>=k)))return out("UNKNOWN",{reason:"input"});
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   const r=3-p-q,post=Array.from({length:k},()=>new Set()),groups=new Map();
+   for(const j of A){pay();let t=T[j];post[t[r]].add(t[p]*k+t[q])}
+   for(let c=0;c<k;c++){let s=[...post[c]].sort((a,b)=>{pay();return a-b});pay(1+s.length);let key=s.join(",");if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c)}
+   for(const G of groups.values()){
+    // A repeated source posting signature, not a supplied special subset.
+    if(G.length<2||G.length===k)continue;
+    for(let sign of [-1,1]){const w=Array(k).fill(0);pay(k);for(let c of G)w[c]=sign;calls++;const z=weighted(k,T,A,p,q,w,pay);if(!z)return out("UNKNOWN",{reason:"pair matching; no receipt"});
+     const target=sign*G.length;
+     if(z.value>target){const c={p,q,w,u:z.u,v:z.v,target,value:z.value,drop:[]};certs.push(c);return out("EMPTY",{reason:"joint capacity",group:G})}
+     if(z.value===target){const drop=A.filter(j=>{pay();return z.slack.get(j)>0});if(drop.length){certs.push({p,q,w,u:z.u,v:z.v,target,value:z.value,drop});const bad=new Set(drop);A=A.filter(j=>{pay();return !bad.has(j)})}}
+    }
+   }
+  }
+  return out("RESIDUAL",{active:A});
+ }catch(e){if(e.message==="cap")return out("UNKNOWN",{reason:"cap"});throw e}
+}
+function capacityCampaign(weighted,capacity){
+ const results=[];let seed=369850;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+ for(let k of [5,8,12,16]){const s=Math.floor((k-1)/2);for(let gauge=0;gauge<4;gauge++){
+  const P=Array.from({length:3},()=>Array.from({length:k},(_,i)=>i));
+  if(gauge)for(let p of P)for(let i=k-1;i>0;i--){let j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}
+  const T=[];for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(Number(a<s)+Number(b<s)+Number(c<s)<=1)T.push([P[0][a],P[1][b],P[2][c]]);
+  // Independently force every distinct projected pair and find a matching.
+  let pairChecks=0;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   const E=new Map();for(let j=0;j<T.length;j++){let t=T[j];E.set(t[p]*k+t[q],j)}
+   for(const j of E.values()){
+    let t=T[j],r=3-p-q,remaining=T.filter(x=>x[p]!==t[p]&&x[q]!==t[q]).map(x=>x.map((v,i)=>i===p?v-Number(v>t[p]):i===q?v-Number(v>t[q]):Math.min(v,k-2)));
+    // Third coordinate irrelevant to zero-weight pair matching.
+    let z=weighted(k-1,remaining,remaining.map((_,i)=>i),p,q,Array(k-1).fill(0),()=>{});if(!z)throw Error("pair support");pairChecks++;
+   }
+  }
+  const z=capacity(k,T);if(z.status!=="EMPTY")throw Error("capacity "+JSON.stringify(z));
+  let live=T.map((_,i)=>i);
+  for(const c of z.certs){const r=3-c.p-c.q;if(c.u.reduce((a,b)=>a+b,0)+c.v.reduce((a,b)=>a+b,0)!==c.value||c.w.reduce((a,b)=>a+b,0)!==c.target)throw Error("dual sum");for(let j of live){let t=T[j];if(c.w[t[r]]<c.u[t[c.p]]+c.v[t[c.q]])throw Error("dual");}if(c.drop.length){if(c.value!==c.target)throw Error("tight");for(let j of c.drop){let t=T[j];if(c.w[t[r]]<=c.u[t[c.p]]+c.v[t[c.q]])throw Error("slack");}let D=new Set(c.drop);live=live.filter(j=>!D.has(j));}else if(c.value<=c.target)throw Error("not empty")}
+  results.push({k,s,gauge,columns:T.length,pairChecks,work:z.work,calls:z.calls,target:z.certs.at(-1).target,value:z.certs.at(-1).value});
+ }}
+ return results;
+}
+if(require.main===module)console.log(JSON.stringify({...campaign(),audit:denseAudit(weighted,solve),capacity:capacityCampaign(weighted,capacity)},null,2));
+module.exports={weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
