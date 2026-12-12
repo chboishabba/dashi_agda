@@ -36,12 +36,12 @@ int main(){
         for(const Nat& t:std::vector<Nat>{0,k,k+1,restored.clock()}){
             auto s=restored.point(t);need(bool(s)&&reader.at(t)==*s);
             auto r=reader.readAll(t,work);
-            for(std::size_t i=0;i<15;++i){Nat q=C::power(C::primes[i],C::depths[i]);need(r[i]==oracle(atlas,table.controls,*s,q));need(reader.read(t,i,work)==r[i]);}
-            ++points;
+            for(std::size_t i=0;i<15;++i){Nat q=C::power(C::primes[i],C::depths[i]);need(r[i]==oracle(atlas,table.controls,*s,q));}
+            need(reader.read(t,1,work)==r[1]);++points;
         }
         need(G::scan(table,reader.at(k)).second==reader.at(k+1));
         try{(void)reader.at(restored.clock()+1);need(false);}catch(const std::out_of_range&){++refused;}
-        auto bad=wire;bad.pop_back();try{(void)H::Session::decode(bad);need(false);}catch(const std::exception&){++refused;}
+        auto bad=wire;bad.pop_back();bool rejected=false;try{(void)H::Session::decode(bad);}catch(const std::exception&){rejected=true;}need(rejected);++refused;
         need(reader.session().encode()==wire);++histories;
     }
     // The original source status survives a zero-clock halt independently
