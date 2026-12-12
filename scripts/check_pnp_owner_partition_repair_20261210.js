@@ -761,13 +761,40 @@ function fixtureSources(){
   cases.push({k,t,n:T.length+1,F})
  }return cases
 }
-function normalize(n,F){
- let H=F.map(c=>c.slice()),fixed=new Map(),work=0;
- for(;;){let units=H.filter(c=>{work+=1+c.length;return c.length===1});
+function normalize(n,F,cap=Infinity){
+ let H=F.map(c=>c.slice()),fixed=new Map(),work=0;const pay=k=>{if(k>cap-work)throw 'budget';work+=k};
+ for(;;){let units=H.filter(c=>{pay(1+c.length);return c.length===1});
   if(!units.length)return {H,fixed,work};
   for(const [l] of units){let v=Math.abs(l),b=l>0;ck(!fixed.has(v)||fixed.get(v)===b,"conflict");fixed.set(v,b)}
-  H=H.flatMap(c=>{work+=1+c.length;if(c.some(l=>fixed.has(Math.abs(l))&&fixed.get(Math.abs(l))===(l>0)))return [];let a=c.filter(l=>!fixed.has(Math.abs(l)));ck(a.length,"unit contradiction");return [a]})
+  H=H.flatMap(c=>{pay(1+c.length);if(c.some(l=>fixed.has(Math.abs(l))&&fixed.get(Math.abs(l))===(l>0)))return [];let a=c.filter(l=>!fixed.has(Math.abs(l)));ck(a.length,"unit contradiction");return [a]})
  }
+}
+function originalWitness(n,F,cap,L,dualOptions=null){
+ if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(cap)||cap<0)throw Error("original bounds");
+ let work=0,stats={};
+ const pay=(k=1)=>{if(!Number.isSafeInteger(k)||k<0)throw Error("original charge");if(k>cap-work)throw "budget";work+=k};
+ const stop=(status,extra={})=>({status,work,...stats,...extra});
+ try{
+  pay(1+n);for(const c of F){if(!Array.isArray(c))throw Error("original clause");pay(1+c.length);if(c.some(l=>!Number.isSafeInteger(l)||!l||Math.abs(l)>n))throw Error("original literal")}
+  // Keep exact input/replay bills separate from original solver work.
+  const replay=1+n+F.reduce((a,c)=>a+1+c.length,0);
+  let norm;
+  try{norm=normalize(n,F,cap-work)}catch(e){if(e==="budget")throw e;if(e instanceof Error&&["conflict","unit contradiction"].includes(e.message)){work=cap;return stop("UNKNOWN",{reason:"unit contradiction not published"})}throw e}
+  pay(norm.work);stats.normalization=norm.work;
+  const x=Array(n).fill(0);for(const [i,b] of norm.fixed)x[i-1]=Number(b);
+  if(norm.H.length){
+   const P=L.pullExactOne(n,norm.H,cap-work);pay(P.work);stats.ingress=P.work;
+   if(P.status!=="ADMITTED")return stop("UNKNOWN",{reason:P.reason??"unsupported exact-one ingress"});
+   if(replay>cap-work)throw "budget";
+   const z=sparseReopen(P,cap-work-replay,1590369,false,10,24,dualOptions);pay(z.work);
+   stats.search=z.work;stats.nodes=z.nodes;stats.rootWitness=z.dualRootWitness??0;
+   if(z.status!=="WITNESS")return stop("UNKNOWN",{reason:z.reason??"no published original witness"});
+   const w=BigInt(z.witness);for(let i=0;i<P.ids.length;i++)x[P.ids[i]-1]=Number(w>>BigInt(i)&1n);
+  }
+  pay(replay);stats.replay=replay;
+  if(!F.every(c=>c.some(l=>x[Math.abs(l)-1]===Number(l>0))))throw Error("original replay failed");
+  return stop("WITNESS",{witness:x});
+ }catch(e){if(e==="budget"){work=cap;return stop("UNKNOWN",{reason:"budget"})}throw e}
 }
 function campaign(K,L,options={}){
  const out=[];for(const a of fixtureSources()){
@@ -777,5 +804,8 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
+module.exports={originalWitness,repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
+if(require.main===module&&process.argv.includes('--original-witness')){
+ const q=JSON.parse(require('fs').readFileSync(0,'utf8'));
+ console.log(JSON.stringify(originalWitness(q.n,q.F,q.cap,require('./check_pnp_ndim_boundary_fabric_20261210.js'),q.delayedRoot?{rootAfter:128,maxRows:0,period:1,probes:1,retain:0}:null)));
+}else if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
