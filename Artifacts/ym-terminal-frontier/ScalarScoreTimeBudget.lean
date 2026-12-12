@@ -123,3 +123,24 @@ theorem fibreMeanTerm (mu x : ℝ) :
     (mu+x)^2 = mu^2+2*mu*x+x^2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The two independent time directions transport the physical intensity. -/
+theorem temporalIntensityProduct (l f u v : ℝ)
+    (hu : u = l*f) (hv : v = l*f) : u*v = l^2*f^2 := by
+  rw [hu, hv]
+  ring
+
+/-- The optimized two-boundary predictor multiplier is bounded by 5/4
+times the one-step difference multiplier. -/
+theorem twoBoundaryPredictorCap (y : ℝ) (hy : y ≤ 1) :
+    4*(1-y^2) ≤ 5*(1-y)*(1+y^2) := by
+  have h : 0 ≤ 5*y^2-4*y+1 := by nlinarith [sq_nonneg (5*y-2)]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hy) h]
+
+/-- The additive predictor normal equation cancels its linear term. -/
+theorem twoBoundaryPredictorNormal (v c q : ℝ) (h : q = c) :
+    v-4*c+2*q = v-2*c := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
