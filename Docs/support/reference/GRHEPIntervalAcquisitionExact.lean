@@ -204,6 +204,79 @@ theorem right_rectangle_lower {a b L : ℝ}
 def rectangleSum (p logs : ℕ → ℝ) (n : ℕ) : ℝ :=
   ∑ j ∈ Finset.range n,(p (j+1)-p j)/logs (j+1)
 
+-- Contiguous sections of the same partition glue before integer projection.
+theorem rectangleSum_split (p logs : ℕ → ℝ) (m n : ℕ) :
+    rectangleSum p logs (m+n) =
+      rectangleSum p logs m +
+      rectangleSum (fun j => p (m+j)) (fun j => logs (m+j)) n := by
+  unfold rectangleSum
+  rw [Finset.sum_range_add]
+  <;> simp only [Nat.add_assoc]
+
+theorem rectangle_margin_glue (p logs : ℕ → ℝ) (m n : ℕ)
+    (phiU E0 E1 E2 : ℝ) :
+    rectangleSum p logs (m+n)/phiU-E0-E2 =
+      (rectangleSum p logs m/phiU-E0-E1) +
+      (rectangleSum (fun j => p (m+j)) (fun j => logs (m+j)) n/phiU-E1-E2) +
+      2*E1 := by
+  rw [rectangleSum_split, add_div]
+  ring
+
+-- Finite-chain actual rectangle identity, not only an arbitrary list of
+-- supplied main terms. The offsets address the same original partition.
+def rectangleChain (p logs : ℕ → ℝ) (start : ℕ) : List ℕ → ℝ
+  | [] => 0
+  | k :: ks =>
+      rectangleSum (fun j => p (start+j)) (fun j => logs (start+j)) k +
+        rectangleChain p logs (start+k) ks
+
+theorem rectangleChain_eq (p logs : ℕ → ℝ) (start : ℕ) (widths : List ℕ) :
+    rectangleChain p logs start widths =
+      rectangleSum (fun j => p (start+j)) (fun j => logs (start+j)) widths.sum := by
+  induction widths generalizing start with
+  | nil => simp [rectangleChain, rectangleSum]
+  | cons k ks ih =>
+    rw [rectangleChain, ih, List.sum_cons]
+    rw [rectangleSum_split (fun j => p (start+j)) (fun j => logs (start+j)) k ks.sum]
+    simp only [Nat.add_assoc]
+
+-- Literal public count is additive on the same strict interval base.
+theorem publicCount_interval_compose (q a lo mid hi : ℕ)
+    (hl : lo≤mid) (hr : mid≤hi) :
+    publicCount q a hi-publicCount q a lo =
+      (publicCount q a mid-publicCount q a lo) +
+      (publicCount q a hi-publicCount q a mid) := by
+  have h₁ := publicCount_mono q a hl
+  have h₂ := publicCount_mono q a hr
+  omega
+
+-- The oriented boundary readout is distinct from the unsigned EP loss.
+-- Each internal endpoint cancels once with its oppositely oriented copy.
+theorem oriented_endpoint_chain (E : ℕ → ℝ) (n : ℕ) :
+    (∑ j ∈ Finset.range n, (E (j+1)-E j)) = E n-E 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    linarith only [ih]
+
+-- Universal nonempty chain of compatible sections. M is their already
+-- enclosed main term; E is one shared cap at each indexed boundary.
+theorem endpoint_margin_chain (M E : ℕ → ℝ) (n : ℕ) :
+    (∑ j ∈ Finset.range (n+1), M j)-E 0-E (n+1) =
+      (∑ j ∈ Finset.range (n+1), (M j-E j-E (j+1))) +
+      2*(∑ j ∈ Finset.range n, E (j+1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [Nat.succ_eq_add_one, Finset.sum_range_succ] at ih ⊢
+    linarith only [ih]
+
+-- The opposite phase labels are not scalars identified with zero.
+-- This is the arithmetic seam comparison used by the EP specialization.
+theorem endpoint_seam_zero (rightCap leftCap : ℝ) (h : rightCap=leftCap) :
+    rightCap-leftCap=0 := sub_eq_zero.mpr h
+
 theorem rectangleSum_nonneg (p logs : ℕ → ℝ) (n : ℕ)
     (hp : Monotone p) (h0 : 3≤p 0)
     (hl : ∀ j, Real.log (p j)≤logs j) :

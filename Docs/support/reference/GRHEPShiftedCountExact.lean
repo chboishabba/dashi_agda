@@ -1,5 +1,6 @@
 import GRHEPShiftedWidthMassExact
 import GRHEPFiniteCutoffKernelExact
+import Mathlib.Analysis.Convex.Deriv
 
 /-! DASHI / Johl Brown. A positive shifted-resolvent count from the
 actual completed divisor, using finite arctangent integrals. This is
@@ -125,6 +126,121 @@ theorem actual_closed_count_le
   rw [← closedCarrier_count χ hq hp T]
   exact finite_window_count_le χ hq hp hGRH hT hd hw
     (closedCarrier χ hq hp T) (fun r hr => (mem_closedCarrier χ hq hp).mp hr) hF hcap
+
+
+
+-- Each off-line atom consists of two positive half-width kernels.
+-- Use the exact original arctangent primitive for BOTH widths; no
+-- pointwise GRH approximation and no infinite integral interchange.
+theorem stripKernel_width_split (w a y : ℝ) :
+    stripKernel w a y=(widthKernel (w-a) y+widthKernel (w+a) y)/2 := by
+  unfold stripKernel widthKernel
+  ring
+
+
+-- Midpoint concavity of atan on nonnegative reals, from its actual
+-- derivative. Invert the positive half-widths to obtain the exact
+-- convexity inequality in width, with no w+1/2 loss.
+theorem arctan_nonneg_concave : ConcaveOn ℝ (Ici 0) Real.arctan := by
+  apply AntitoneOn.concaveOn_of_deriv (convex_Ici 0)
+    Real.continuous_arctan.continuousOn
+  · exact Real.differentiable_arctan.differentiableOn
+  · rw [interior_Ici]
+    intro x hx y hy hxy
+    rw [(Real.hasDerivAt_arctan x).deriv,(Real.hasDerivAt_arctan y).deriv]
+    have hx0 : 0≤x := (show 0<x from hx).le
+    have hy0 : 0≤y := (show 0<y from hy).le
+    apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hxy) (add_nonneg hx0 hy0)]
+
+theorem arctan_half_width_midpoint {d w a : ℝ}
+    (hd : 0<d) (ha : |a|<w) :
+    2*Real.arctan (d/w)≤
+      Real.arctan (d/(w-a))+Real.arctan (d/(w+a)) := by
+  have h := abs_lt.mp ha
+  have hw : 0<w := (abs_nonneg a).trans_lt ha
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have hc := arctan_nonneg_concave.2
+    (show (w-a)/d∈Ici 0 from div_nonneg hm.le hd.le)
+    (show (w+a)/d∈Ici 0 from div_nonneg hp.le hd.le)
+    (show (0:ℝ)≤1/2 by norm_num) (show (0:ℝ)≤1/2 by norm_num)
+    (show (1/2:ℝ)+1/2=1 by norm_num)
+  simp only [smul_eq_mul] at hc
+  rw [show (1/2:ℝ)*((w-a)/d)+(1/2)*((w+a)/d)=w/d by ring] at hc
+  have h₁ := Real.arctan_inv_of_pos (div_pos hm hd)
+  have h₂ := Real.arctan_inv_of_pos (div_pos hp hd)
+  have h₃ := Real.arctan_inv_of_pos (div_pos hw hd)
+  rw [inv_div] at h₁ h₂ h₃
+  linarith
+
+theorem strip_window_kernel_lower {T d w a y : ℝ}
+    (hT : 0≤T) (hd : 0<d) (hw : 1/2<w) (ha : |a|≤1/2)
+    (hy : |y|≤T) :
+    4*Real.arctan (d/w) ≤
+      ∫ t in Icc (-(T+d)) (T+d), stripKernel w a (y-t) := by
+  have hh := abs_le.mp ha
+  have hm : 0<w-a := by linarith
+  have hp : 0<w+a := by linarith
+  have hW : 0<w+1/2 := by linarith
+  let J := Icc (-(T+d)) (T+d)
+  have hi₁ : IntegrableOn (fun t => widthKernel (w-a) (y-t)) J :=
+    (shifted_continuous hm y).continuousOn.integrableOn_compact isCompact_Icc
+  have hi₂ : IntegrableOn (fun t => widthKernel (w+a) (y-t)) J :=
+    (shifted_continuous hp y).continuousOn.integrableOn_compact isCompact_Icc
+  have h₁ := window_kernel_lower hT hd hm hy
+  have h₂ := window_kernel_lower hT hd hp hy
+  have hj := arctan_half_width_midpoint hd (show |a|<w from ha.trans_lt hw)
+  calc
+    _ ≤ ((∫ t in J,widthKernel (w-a) (y-t))+
+          (∫ t in J,widthKernel (w+a) (y-t)))/2 := by linarith
+    _ = _ := by
+      simp only [stripKernel_width_split]
+      rw [integral_div,integral_add hi₁ hi₂]
+
+theorem actual_strip_closed_count_le
+    {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
+    {F : ℝ→ℝ} (hF : IntegrableOn F (Icc (-(T+d)) (T+d)))
+    (hcap : ∀ t∈Icc (-(T+d)) (T+d), actualStripMass χ hq hp w t≤F t) :
+    (4*Real.arctan (d/w))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+      ∫ t in Icc (-(T+d)) (T+d), F t := by
+  classical
+  let S := closedCarrier χ hq hp T
+  let J := Icc (-(T+d)) (T+d)
+  have ha (r : Carrier χ hq hp) : |(r:ℂ).re-1/2|≤1/2 :=
+    abs_le.mpr ⟨by linarith [r.2.2.1],by linarith [r.2.2.2]⟩
+  have hi : ∀ r∈S, IntegrableOn (fun t => actualStripTerm χ hq hp w t r) J := by
+    intro r hr
+    have h := abs_le.mp (ha r)
+    have hm : 0<w-((r:ℂ).re-1/2) := by linarith
+    have hp' : 0<w+((r:ℂ).re-1/2) := by linarith
+    unfold actualStripTerm
+    simp only [stripKernel_width_split]
+    exact (continuous_const.mul (((shifted_continuous hm (r:ℂ).im).add
+      (shifted_continuous hp' (r:ℂ).im)).div_const 2)).continuousOn.integrableOn_compact isCompact_Icc
+  have hsum : IntegrableOn (fun t => ∑ r∈S,actualStripTerm χ hq hp w t r) J :=
+    integrable_finset_sum S hi
+  rw [← closedCarrier_count χ hq hp T]
+  change (4*Real.arctan (d/w))*(∑ r∈S,(zeroMultL χ r:ℝ))≤_
+  calc
+    _ = ∑ r∈S,(zeroMultL χ r:ℝ)*(4*Real.arctan (d/w)) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intros
+      ring
+    _ ≤ ∑ r∈S, ∫ t in J, actualStripTerm χ hq hp w t r := by
+      apply Finset.sum_le_sum
+      intro r hr
+      unfold actualStripTerm
+      rw [integral_const_mul]
+      exact mul_le_mul_of_nonneg_left
+        (strip_window_kernel_lower hT hd hw (ha r)
+          ((mem_closedCarrier χ hq hp).mp hr)) (Nat.cast_nonneg _)
+    _ = ∫ t in J, ∑ r∈S,actualStripTerm χ hq hp w t r :=
+      (integral_finset_sum S hi).symm
+    _ ≤ _ := setIntegral_mono_on hsum hF measurableSet_Icc (fun t ht =>
+      ((actualStripTerm_summable χ hq hp w t).sum_le_tsum S
+        (fun r _ => actualStripTerm_nonneg χ hq hp hw t r)).trans (hcap t ht))
 
 -- The scalar count loss is O(T^(-1/3) log(qT)) after dividing by T.
 -- This rational inequality is independent of the analytic cap.
@@ -272,10 +388,57 @@ theorem actual_count_shifted_upper
   linarith
 
 
+-- Same integrated explicit cap and original denominator, no GRH.
+-- This zero count is independent of GRH, not the EP prime estimate.
+theorem actual_strip_count_upper
+    {T d w : ℝ} (hT : 0≤T) (hd : 0<d) (hw : 1/2<w)
+    (hCH : w+1.5≤T+d) :
+    closedCount (LZeros (LSeam_of hq hp)) T ≤
+      ((T+d)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
+        Real.log (T+d)-1+2/(w-1/2)+2/(w+1/2))+
+        Real.pi*(w+1.5)/2)/(2*Real.arctan (d/w)) := by
+  let H := T+d
+  let C := w+1.5
+  let K := Real.log (q:ℝ)-Real.log (2*Real.pi)+2/(w-1/2)+2/(w+1/2)
+  let F := fun t : ℝ => K+(1/2)*Real.log (C^2+t^2)
+  have hH : 0<H := by dsimp [H]; linarith
+  have hC : 0<C := by dsimp [C]; linarith
+  have hcont : Continuous (fun t : ℝ => (1/2)*Real.log (C^2+t^2)) := by
+    apply continuous_const.mul
+    exact (continuous_const.add (continuous_id.pow 2)).log
+      (fun t => ne_of_gt (by positivity))
+  have hF : IntegrableOn F (Icc (-H) H) :=
+    (continuous_const.add hcont).continuousOn.integrableOn_compact isCompact_Icc
+  have hcap : ∀ t∈Icc (-H) H, actualStripMass χ hq hp w t≤F t := by
+    intro t ht
+    have hc := actualStripMass_cap χ hq hp hw t
+    dsimp [F,K,C]
+    linarith
+  have hcount := actual_strip_closed_count_le χ hq hp hT hd hw hF hcap
+  have hlog := shifted_log_integral_upper hC hCH
+  have hsum : (∫ t in Icc (-H) H, F t) =
+      2*H*K+∫ t in Icc (-H) H,(1/2)*Real.log (C^2+t^2) := by
+    unfold F
+    rw [integral_Icc_eq_integral_Ioc,
+      ← intervalIntegral.integral_of_le (by linarith : -H≤H),
+      intervalIntegral.integral_add intervalIntegrable_const (hcont.intervalIntegrable _ _),
+      intervalIntegral.integral_const,smul_eq_mul,
+      intervalIntegral.integral_of_le (by linarith : -H≤H),
+      ← integral_Icc_eq_integral_Ioc]
+    ring
+  change (4*Real.arctan (d/w))*closedCount (LZeros (LSeam_of hq hp)) T ≤
+    ∫ t in Icc (-H) H,F t at hcount
+  rw [hsum] at hcount
+  have hatan : 0<Real.arctan (d/w) :=
+    Real.arctan_pos.mpr (div_pos hd (by linarith))
+  apply (le_div_iff₀ (by positivity : 0<2*Real.arctan (d/w))).2
+  dsimp [H,C,K] at hcount hlog
+  linarith
+
+
 -- The cubic address retains the exact same T, not a sampled height.
 -- x=T^(-1/3) and T*x^3=1 is its exact geometric relation.
-theorem actual_normalized_shifted_count
-    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+theorem actual_normalized_strip_count
     {T x : ℝ} (hT : 100000≤T) (hx : 0<x) (hxe : x≤0.022)
     (hTx : T*x^3=1) :
     closedCount (LZeros (LSeam_of hq hp)) T/T ≤
@@ -344,7 +507,7 @@ theorem actual_normalized_shifted_count
     dsimp [N]
     rw [← closedCarrier_count χ hq hp T]
     positivity
-  have hc := actual_count_shifted_upper χ hq hp hGRH hT0.le hd hw hC
+  have hc := actual_strip_count_upper χ hq hp hT0.le hd hw hC
   have hc' := (le_div_iff₀ hatan).1 hc
   have hcost : Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log (T+d)-1+
       2/(w-1/2)+2/(w+1/2)≤R+6*x := by
@@ -375,6 +538,16 @@ theorem actual_normalized_shifted_count
   exact hnormalized.trans (normalized_count_budget hR hx.le hxe hp hp')
 
 
+-- Compatibility wrapper: the old GRH premise is not used.
+theorem actual_normalized_shifted_count
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T x : ℝ} (hT : 100000≤T) (hx : 0<x) (hxe : x≤0.022)
+    (hTx : T*x^3=1) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      x*(0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) :=
+  actual_normalized_strip_count χ hq hp hT hx hxe hTx
+
 -- Exact address of the original height, also reused for the Abel endpoint.
 theorem shifted_height_cubic_address {T : ℝ} (hT : 100000≤T) :
     0<T^(-(1/3:ℝ)) ∧ T^(-(1/3:ℝ))≤0.022 ∧
@@ -402,14 +575,153 @@ theorem shifted_height_cubic_address {T : ℝ} (hT : 100000≤T) :
 
 -- Literal all-real-height interface; the cubic address is constructed,
 -- not supplied as an additional analytic hypothesis.
-theorem actual_normalized_shifted_count_rpow
-    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+theorem actual_normalized_strip_count_rpow
     {T : ℝ} (hT : 100000≤T) :
     closedCount (LZeros (LSeam_of hq hp)) T/T ≤
       (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
       T^(-(1/3:ℝ))*
         (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) := by
   obtain ⟨hx,hxe,hTx⟩ := shifted_height_cubic_address hT
-  exact actual_normalized_shifted_count χ hq hp hGRH hT hx hxe hTx
+  exact actual_normalized_strip_count χ hq hp hT hx hxe hTx
+
+theorem actual_normalized_shifted_count_rpow
+    (hGRH : ∀ r, IsNontrivialZeroL χ r → r.re=1/2)
+    {T : ℝ} (hT : 100000≤T) :
+    closedCount (LZeros (LSeam_of hq hp)) T/T ≤
+      (Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)/Real.pi+
+      T^(-(1/3:ℝ))*
+        (0.54*(Real.log (q:ℝ)-Real.log (2*Real.pi)+Real.log T-1)+2.1) :=
+  actual_normalized_strip_count_rpow χ hq hp hT
+
+#print axioms stripKernel_width_split
+#print axioms arctan_nonneg_concave
+#print axioms arctan_half_width_midpoint
+#print axioms strip_window_kernel_lower
+#print axioms actual_strip_closed_count_le
+#print axioms actual_strip_count_upper
+#print axioms actual_normalized_strip_count
+#print axioms actual_normalized_strip_count_rpow
+
+
+
+-- The actual centered open window is constructed from the already
+-- available closed carrier, not supplied as a separate list of zeros.
+def centeredStripCarrier (t R : ℝ) : Finset (Carrier χ hq hp) := by
+  classical
+  exact (closedCarrier χ hq hp (|t|+R)).filter (fun r => |(r:ℂ).im-t|<R)
+
+theorem mem_centeredStripCarrier {t R : ℝ} {r : Carrier χ hq hp} :
+    r∈centeredStripCarrier χ hq hp t R ↔ |(r:ℂ).im-t|<R := by
+  classical
+  unfold centeredStripCarrier
+  rw [Finset.mem_filter,mem_closedCarrier]
+  constructor
+  · exact And.right
+  · intro hr
+    refine ⟨?_,hr⟩
+    have H := abs_add ((r:ℂ).im-t) t
+    rw [sub_add_cancel] at H
+    linarith
+
+def actualNearCurvature (w R t : ℝ) : ℝ := by
+  classical
+  exact ∑ r∈centeredStripCarrier χ hq hp t R,
+    if |(r:ℂ).im-t|≤w/4 then
+      (zeroMultL χ r:ℝ)*((r:ℂ).re-1/2)^2
+    else 0
+
+def actualNearDefect (w R t : ℝ) : ℝ := by
+  classical
+  exact ∑ r∈centeredStripCarrier χ hq hp t R,
+    if |(r:ℂ).im-t|≤w/4 then actualStripDefect χ hq hp w t r else 0
+
+def actualMiddleDefect (w R t : ℝ) : ℝ := by
+  classical
+  exact ∑ r∈centeredStripCarrier χ hq hp t R,
+    if |(r:ℂ).im-t|≤w/4 then 0 else actualStripDefect χ hq hp w t r
+
+theorem actualNearCurvature_nonneg (w R t : ℝ) :
+    0≤actualNearCurvature χ hq hp w R t := by
+  classical
+  unfold actualNearCurvature
+  exact Finset.sum_nonneg fun r _ => by split_ifs <;> positivity
+
+theorem actualNearCurvature_le_near {w : ℝ} (hw : 1≤w) (R t : ℝ) :
+    actualNearCurvature χ hq hp w R t/(2*w^3)≤
+      actualNearDefect χ hq hp w R t := by
+  classical
+  unfold actualNearCurvature actualNearDefect
+  rw [Finset.sum_div]
+  apply Finset.sum_le_sum
+  intro r hr
+  split_ifs with h
+  · exact actualStripDefect_near_lower χ hq hp hw t r h
+  · simp
+
+-- The finite window and the complementary infinite tail reopen the
+-- exact same signed residual. The boundary |y|=R belongs to the tail.
+theorem actualStripDefect_cut {w R : ℝ} (hw : 1≤w) (hR : w≤R) (t : ℝ) :
+    actualStripMass χ hq hp w t-shiftedMass χ hq hp w t =
+      actualNearDefect χ hq hp w R t+actualMiddleDefect χ hq hp w R t-
+        ∑' r : Carrier χ hq hp, actualFarDeficit χ hq hp w R t r := by
+  classical
+  let S := centeredStripCarrier χ hq hp t R
+  let D := actualStripDefect χ hq hp w t
+  let F := actualFarDeficit χ hq hp w R t
+  have hD : Summable D := actualStripDefect_summable χ hq hp hw t
+  have hF : Summable F := actualFarDeficit_summable χ hq hp hw hR t
+  have hlocal : (∑' r : Carrier χ hq hp, D r+F r)=∑ r∈S,D r := by
+    calc
+      _ = ∑ r∈S,(D r+F r) := by
+        apply tsum_eq_sum
+        intro r hr
+        have hnr : ¬ |(r:ℂ).im-t|<R := by
+          intro h
+          exact hr ((mem_centeredStripCarrier χ hq hp).mpr h)
+        dsimp [D,F]
+        unfold actualFarDeficit actualStripDefect
+        rw [if_pos (le_of_not_gt hnr)]
+        ring
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro r hr
+        have hlt := (mem_centeredStripCarrier χ hq hp).mp hr
+        dsimp [F]
+        unfold actualFarDeficit
+        rw [if_neg (not_le.mpr hlt),add_zero]
+  have hsum : (∑' r : Carrier χ hq hp,D r+F r)=
+      actualNearDefect χ hq hp w R t+actualMiddleDefect χ hq hp w R t := by
+    rw [hlocal]
+    unfold actualNearDefect actualMiddleDefect
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro r hr
+    split_ifs <;> simp [D]
+  rw [hD.tsum_add hF,actualStripDefect_sum χ hq hp hw t] at hsum
+  change actualStripMass χ hq hp w t-shiftedMass χ hq hp w t+
+    (∑' r : Carrier χ hq hp, actualFarDeficit χ hq hp w R t r)=_ at hsum
+  linarith
+
+-- The entire remote signed deficit is now paid explicitly. The middle
+-- band remains literal signed data, not an assumed nonnegative mass.
+theorem actualNearCurvature_le_completed_budget {w R : ℝ} (hw : 1≤w)
+    (hR : w≤R) (t : ℝ) :
+    actualNearCurvature χ hq hp w R t/(2*w^3)≤
+      (logDeriv (completedLSym χ) (right w t)).re+
+      (logDeriv (completedLSym χ⁻¹) (right w (-t))).re-
+      shiftedMass χ hq hp w t-actualMiddleDefect χ hq hp w R t+
+      (3*w/R^3)*(Real.log (q:ℝ)-Real.log (2*Real.pi)+
+        (1/2)*Real.log ((R+1.5)^2+t^2)+2/(R-1/2)+2/(R+1/2)) := by
+  have hn := actualNearCurvature_le_near χ hq hp hw R t
+  have hc := actualStripDefect_cut χ hq hp hw hR t
+  have hf := actualFarDeficit_cap χ hq hp hw hR t
+  rw [actualStripMass_eq_completed χ hq hp (by linarith) t] at hc
+  linarith
+
+#print axioms mem_centeredStripCarrier
+#print axioms actualNearCurvature_nonneg
+#print axioms actualNearCurvature_le_near
+#print axioms actualStripDefect_cut
+#print axioms actualNearCurvature_le_completed_budget
 
 end Dashi.GRHEPShiftedCountExact

@@ -2,6 +2,8 @@ import Main
 import SchoenfeldRH.Main
 import GRHEPPublicEP1Exact
 import GRHEPIntervalAcquisitionExact
+import GRHEPLocalPowerBudgetExact
+import GRHJournalEuclideanExact
 
 /-! DASHI same-toolchain terminal composition. Source pins:
 Alpöge/Claude, Sernau et al. compact rewrite, lsernau/grh-lean
@@ -31,6 +33,16 @@ theorem actual_level_zero_line (q : ℕ) :
       d ∣ q → η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re=1/2 := by
   intro d inst η hd hp ρ hρ
   exact actual_zero_line d η ρ hρ
+
+-- Original RH donor on the same Mathlib principal zeta function.
+-- MIT challenge comparison (25 Nov 2026):
+-- https://math.mit.edu/~drew/shortgrh/
+theorem actual_zeta_zero_line (rho : ℂ) (hz : riemannZeta rho=0)
+    (hn : ¬∃ n : ℕ,rho= -2*((n:ℂ)+1)) (hp : rho≠1) :
+    rho.re=1/2 :=
+  _root_.riemannZeta_eq_zero_re rho hz hn hp
+
+#print axioms actual_zeta_zero_line
 
 theorem actual_principal_source : PrincipalSource := by
   intro t ht
@@ -173,5 +185,181 @@ theorem unconditional_enclosed_interval_count {q a lo hi k : ℕ}
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.dyadic_log_enclosure
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.totient_coarse_caps
 #print axioms Dashi.GRHEPIntervalAcquisitionExact.totient_exact_census
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.rectangleSum_split
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.rectangle_margin_glue
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.oriented_endpoint_chain
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.endpoint_margin_chain
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.endpoint_seam_zero
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.rectangleChain_eq
+#print axioms Dashi.GRHEPIntervalAcquisitionExact.publicCount_interval_compose
+
+-- Actual EP3 endpoint theorem directly pays the weighted interval receiver
+-- with the literal local power budget. The root and rational enclosures
+-- are still the arithmetic certificate's responsibility.
+theorem unconditional_weighted_interval_count {q a lo hi k : ℕ} [NeZero q]
+    (hq : 3≤q) (hlo : 2≤lo) (hlh : lo≤hi) (ha : a.Coprime q)
+    (rl rh : ℕ → ℕ)
+    (hroots : ∀ j ∈ Finset.Icc 2 (Nat.log 2 hi),
+       Dashi.GRHEPLocalPowerBudgetExact.RootBracket lo j (rl j) ∧
+       Dashi.GRHEPLocalPowerBudgetExact.RootBracket hi j (rh j))
+    {w : ℝ}
+    (hw : w ≤ (hi:ℝ)/(q.totient:ℝ)-(lo:ℝ)/(q.totient:ℝ)-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q lo-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q hi)
+    (hk : k=0 ∨ (k:ℝ)-1≤w/Real.log hi-
+      Dashi.GRHEPLocalPowerBudgetExact.powerBudget hi rl rh) :
+    k≤publicCount q a hi-publicCount q a lo := by
+  rcases hk with rfl | hk
+  · exact Nat.zero_le _
+  have hu : IsUnit (a:ZMod q) := (ZMod.isUnit_iff_coprime a q).2 ha
+  exact Dashi.GRHEPLocalPowerBudgetExact.weighted_count_of_root_brackets
+    hlh (hlo.trans hlh) rl rh hroots
+    (actual_integer_ep3_original actual_principal_source hq (a:ZMod q) hu
+      (actual_level_zero_line q) hlo)
+    (actual_integer_ep3_original actual_principal_source hq (a:ZMod q) hu
+      (actual_level_zero_line q) (hlo.trans hlh)) hw hk
+
+-- An accepted exhausted trace and accepted analytical lower bound
+-- compare on the identical public-count carrier.
+theorem exhausted_frame_lower_consistency {q a lo cur hi k : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : Dashi.GRHJournalEuclideanExact.FrameTrace q a lo bs cur)
+    (hcur : cur≤hi) (hend : hi<Dashi.GRHJournalEuclideanExact.nextAddress q a lo bs)
+    (hk : k≤publicCount q a hi-publicCount q a lo) :
+    k≤Dashi.GRHJournalEuclideanExact.hits bs := by
+  rw [Dashi.GRHJournalEuclideanExact.frameTrace_exhausted hq h hcur hend] at hk
+  exact hk
+
+#print axioms unconditional_weighted_interval_count
+#print axioms exhausted_frame_lower_consistency
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.powerBudget_potential
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.powerBudget_glue
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.signed_division_lower
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_exact
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_next
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_exhausted
+
+-- Literal native EP3 numerical receiver. Each arithmetic premise is
+-- a finite rational enclosure or integer power comparison. No supplied
+-- analytic estimate, proper-power bound, or prime-count authority.
+open Dashi.GRHEPWeightedIntervalExact Dashi.GRHEPLocalPowerBudgetExact in
+theorem unconditional_weighted_enclosed_interval_count {q a lo hi k : ℕ} [NeZero q]
+    (hq : 3≤q) (hlo : 2≤lo) (hlh : lo≤hi) (ha : a.Coprime q)
+    (rl rh : ℕ → ℕ)
+    (hroots : ∀ j ∈ Finset.Icc 2 (Nat.log 2 hi),
+       RootBracket lo j (rl j) ∧ RootBracket hi j (rh j))
+    {phiL phiU Q V Xq l0 L0 X0 l1 L1 X1 : ℝ}
+    (hphi0 : 0<phiL) (hphiL : phiL≤(q.totient:ℝ))
+    (hphiU : (q.totient:ℝ)≤phiU)
+    (hqlog : 1≤Real.log (q:ℝ)) (hQ : Real.log (q:ℝ)≤Q)
+    (hV : Real.log Q≤V) (hXq : 0≤Xq) (hXqsq : (q:ℝ)≤Xq^2)
+    (hl0 : 0<l0) (hl0x : l0≤Real.log (lo:ℝ))
+    (hL0 : Real.log (lo:ℝ)≤L0) (hX0 : 0≤X0) (hX0sq : (lo:ℝ)≤X0^2)
+    (hl1 : 0<l1) (hl1x : l1≤Real.log (hi:ℝ))
+    (hL1 : Real.log (hi:ℝ)≤L1) (hX1 : 0≤X1) (hX1sq : (hi:ℝ)≤X1^2)
+    (hk : k=0 ∨
+      let R := weightedR1Upper q Q V Xq
+      let w := ((hi:ℝ)-(lo:ℝ))/phiU-
+        weightedErrorUpper phiL Q l0 L0 X0 R-
+        weightedErrorUpper phiL Q l1 L1 X1 R
+      (k:ℝ)-1≤w/(if 0≤w then L1 else l1)-powerBudget hi rl rh) :
+    k≤publicCount q a hi-publicCount q a lo := by
+  rcases hk with rfl | hk
+  · exact Nat.zero_le _
+  let R := weightedR1Upper q Q V Xq
+  let w := ((hi:ℝ)-(lo:ℝ))/phiU-
+        weightedErrorUpper phiL Q l0 L0 X0 R-
+        weightedErrorUpper phiL Q l1 L1 X1 R
+  change (k:ℝ)-1≤w/(if 0≤w then L1 else l1)-powerBudget hi rl rh at hk
+  have hR : epR1 q≤R := epR1_le_weightedR1Upper hq hqlog hQ hV hXq hXqsq
+  have hE0 := epError_le_weightedErrorUpper hq hlo hphi0 hphiL hQ
+    hl0 hl0x hL0 hX0 hX0sq hR
+  have hE1 := epError_le_weightedErrorUpper hq (hlo.trans hlh) hphi0 hphiL hQ
+    hl1 hl1x hL1 hX1 hX1sq hR
+  have hM := weighted_main_lower (q:=q) hq hlh hphiU
+  have hW : w≤(hi:ℝ)/(q.totient:ℝ)-(lo:ℝ)/(q.totient:ℝ)-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q lo-
+      Dashi.GRHDirichletWeightedPrimeExact.epError q hi := by
+    dsimp [w]
+    linarith only [hM,hE0,hE1]
+  have hD := signed_division_lower (w:=w) hl1 hl1x hL1
+  exact unconditional_weighted_interval_count hq hlo hlh ha rl rh hroots hW
+    (Or.inr (by linarith only [hk,hD]))
+
+#print axioms unconditional_weighted_enclosed_interval_count
+#print axioms Dashi.GRHEPWeightedIntervalExact.epR1_le_weightedR1Upper
+#print axioms Dashi.GRHEPWeightedIntervalExact.epError_le_weightedErrorUpper
+#print axioms Dashi.GRHEPWeightedIntervalExact.weighted_main_lower
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.powerBudget_range
+
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_histogram_exact
+#print axioms Dashi.GRHJournalEuclideanExact.frameTrace_character_readout
+
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.endpointLedger_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.intervalLedger_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.endpointLedger_consumer_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.ledger_recovers_main
+
+-- Exact count composition is a DIFFERENT commuting square from the
+-- analytical ledger: it has no endpoint-loss correction and no clamp.
+-- The two admitted traces cover all residues of adjacent intervals.
+open Dashi.GRHJournalEuclideanExact in
+theorem exhausted_histogram_glue {q lo mid hi : ℕ}
+    (hq : 0<q) (hl : lo≤mid) (hh : mid≤hi)
+    (bl br : Fin q → List Bool) (cl cr : Fin q → ℕ)
+    (tl : ∀ a, FrameTrace q a.val lo (bl a) (cl a))
+    (tr : ∀ a, FrameTrace q a.val mid (br a) (cr a))
+    (hcl : ∀ a, cl a≤mid) (hcr : ∀ a, cr a≤hi)
+    (hel : ∀ a, mid<nextAddress q a.val lo (bl a))
+    (her : ∀ a, hi<nextAddress q a.val mid (br a)) :
+    (fun a : Fin q => hits (bl a)+hits (br a)) =
+      (fun a : Fin q => publicCount q a.val hi-publicCount q a.val lo) := by
+  funext a
+  change hits (bl a)+hits (br a)=_
+  rw [← frameTrace_exhausted hq (tl a) (hcl a) (hel a),
+      ← frameTrace_exhausted hq (tr a) (hcr a) (her a)]
+  exact (Dashi.GRHEPIntervalAcquisitionExact.publicCount_interval_compose q a.val lo mid hi hl hh).symm
+
+-- Character projection and exact interval composition commute over any
+-- semiring, provided both histograms use the same weight / field chart.
+open Dashi.GRHJournalEuclideanExact in
+theorem exhausted_character_glue {q lo mid hi : ℕ} {R : Type*} [Semiring R]
+    (hq : 0<q) (hl : lo≤mid) (hh : mid≤hi)
+    (bl br : Fin q → List Bool) (cl cr : Fin q → ℕ)
+    (tl : ∀ a, FrameTrace q a.val lo (bl a) (cl a))
+    (tr : ∀ a, FrameTrace q a.val mid (br a) (cr a))
+    (hcl : ∀ a, cl a≤mid) (hcr : ∀ a, cr a≤hi)
+    (hel : ∀ a, mid<nextAddress q a.val lo (bl a))
+    (her : ∀ a, hi<nextAddress q a.val mid (br a))
+    (weight : Fin q → R) :
+    (∑ a : Fin q, (hits (bl a):R)*weight a) +
+      (∑ a : Fin q, (hits (br a):R)*weight a) =
+      ∑ a : Fin q, ((publicCount q a.val hi-publicCount q a.val lo:ℕ):R)*weight a := by
+  classical
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [← add_mul, ← Nat.cast_add]
+  exact congrArg (fun n : ℕ => (n:R)*weight a)
+    (congrFun (exhausted_histogram_glue hq hl hh bl br cl cr tl tr hcl hcr hel her) a)
+
+#print axioms exhausted_histogram_glue
+#print axioms exhausted_character_glue
+
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.intervalLedger_margin_square
+#print axioms Dashi.GRHEPLocalPowerBudgetExact.mergeLedger_assoc
+
+#print axioms Dashi.GRHJournalEuclideanExact.histFold_append
+#print axioms Dashi.GRHJournalEuclideanExact.fixedMode_add
+#print axioms Dashi.GRHJournalEuclideanExact.fixedMode_reopen
+#print axioms Dashi.GRHJournalEuclideanExact.fixedMode_reopen_assoc
+#print axioms Dashi.GRHJournalEuclideanExact.histMass_add
+#print axioms Dashi.GRHJournalEuclideanExact.resident_bin_lt
+#print axioms Dashi.GRHJournalEuclideanExact.resident_lift_unique
+
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_add
+#print axioms Dashi.GRHJournalEuclideanExact.unit_nonunit_partition
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_sideband
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_reopen
+#print axioms Dashi.GRHJournalEuclideanExact.coarseBin_lt
 
 end Dashi.GRHEPAlpogeUnconditionalExact

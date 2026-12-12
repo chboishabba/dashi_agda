@@ -128,4 +128,234 @@ theorem exhausted_step {q a lo cur hi c : ℕ}
     publicCount q a hi-publicCount q a lo=c :=
   exhausted_exact h hl (subgap (by omega) (next_gap hr))
 
+-- Ordered frame trace at the original first candidate. Each Boolean is
+-- admitted only with the actual prime/nonprime decision of that candidate.
+-- The external DPR1/DPJ1 decoder must still establish this premise.
+def hits : List Bool → ℕ
+  | [] => 0
+  | b :: bs => (if b then 1 else 0)+hits bs
+
+theorem hits_snoc (bs : List Bool) (b : Bool) :
+    hits (bs++[b])=hits bs+(if b then 1 else 0) := by
+  induction bs with
+  | nil => simp [hits]
+  | cons a as ih => simp [hits,ih,Nat.add_assoc]
+
+inductive FrameTrace (q a lo : ℕ) : List Bool → ℕ → Prop
+  | empty : FrameTrace q a lo [] lo
+  | first (b : Bool) :
+      (b=true ↔ (first q a lo).Prime) →
+      FrameTrace q a lo [b] (first q a lo)
+  | step {bs : List Bool} {cur : ℕ} (b : Bool) :
+      bs ≠ [] → FrameTrace q a lo bs cur →
+      (b=true ↔ (cur+q).Prime) →
+      FrameTrace q a lo (bs++[b]) (cur+q)
+
+theorem frameTrace_residue {q a lo cur : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur) (hne : bs≠[]) :
+    cur%q=a%q := by
+  induction h with
+  | empty => exact False.elim (hne rfl)
+  | first b hb => exact first_residue hq
+  | step b hn _ hb ih => exact next_residue (ih hn)
+
+theorem frameTrace_prefix {q a lo cur : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur) :
+    Prefix q a lo cur (hits bs) := by
+  classical
+  induction h with
+  | empty => exact Prefix.empty
+  | first b hb =>
+    have H := first_prefix (a:=a) (lo:=lo) hq
+    cases b <;> simp_all [hits]
+  | step b hn htr hb ih =>
+    have hr := frameTrace_residue hq htr hn
+    have H := step_prefix hq ih hr
+    rw [hits_snoc]
+    cases b <;> simp_all
+
+-- The cursor is derived from the number of verified frames; it is not
+-- an independent receipt field. For a nonempty trace it is cur+q.
+def nextAddress (q a lo : ℕ) (bs : List Bool) : ℕ :=
+  first q a lo+bs.length*q
+
+theorem frameTrace_next {q a lo cur : ℕ} {bs : List Bool}
+    (h : FrameTrace q a lo bs cur) (hne : bs≠[]) :
+    cur+q=nextAddress q a lo bs := by
+  induction h with
+  | empty => exact False.elim (hne rfl)
+  | first b hb => simp [nextAddress]
+  | step b hn _ hb ih =>
+    have H := ih hn
+    simp only [nextAddress] at H ⊢
+    simp only [List.length_append,List.length_cons,List.length_nil,zero_add,Nat.add_mul,one_mul]
+    omega
+
+theorem frameTrace_exact {q a lo cur : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur) :
+    lo≤cur ∧ publicCount q a cur-publicCount q a lo=hits bs :=
+  prefix_exact (frameTrace_prefix hq h)
+
+-- Same terminal predicate for an empty trace and an exhausted nonempty
+-- trace. No supplied NoHit assumption and no inferred analytic count.
+theorem frameTrace_exhausted {q a lo cur hi : ℕ} {bs : List Bool}
+    (hq : 0<q) (h : FrameTrace q a lo bs cur)
+    (hcur : cur≤hi) (hend : hi<nextAddress q a lo bs) :
+    publicCount q a hi-publicCount q a lo=hits bs := by
+  cases h with
+  | empty =>
+    exact exhausted_empty hq hcur (by simpa [nextAddress] using hend)
+  | first b hb =>
+    have H := frameTrace_prefix hq (FrameTrace.first b hb)
+    exact exhausted_step H (first_residue hq) hcur (by simpa [nextAddress] using hend)
+  | step b hn htr hb =>
+    have tr := FrameTrace.step b hn htr hb
+    have hr := frameTrace_residue hq tr (by simp)
+    have H := frameTrace_prefix hq tr
+    have hc := frameTrace_next tr (by simp)
+    exact exhausted_step H hr hcur (by rwa [hc])
+
+-- All residues are indexed by Fin q, so nonunits and residue zero are
+-- included. The histogram is a projection of exhausted original traces,
+-- not of analytical lower bounds or unverified supplied counts.
+theorem frameTrace_histogram_exact {q lo hi : ℕ} (hq : 0<q)
+    (bs : Fin q → List Bool) (cur : Fin q → ℕ)
+    (ht : ∀ a, FrameTrace q a.val lo (bs a) (cur a))
+    (hc : ∀ a, cur a≤hi)
+    (he : ∀ a, hi<nextAddress q a.val lo (bs a)) :
+    (fun a : Fin q => hits (bs a)) =
+      (fun a : Fin q => publicCount q a.val hi-publicCount q a.val lo) := by
+  funext a
+  exact (frameTrace_exhausted hq (ht a) (hc a) (he a)).symm
+
+-- Any character/linear readout of that vector has the same value on the
+-- literal prime census. Root/field admission and actual FFT equivalence
+-- remain distinct obligations of the original Fourier owner.
+theorem frameTrace_character_readout {q lo hi : ℕ} {R : Type*}
+    [Semiring R] (hq : 0<q) (bs : Fin q → List Bool) (cur : Fin q → ℕ)
+    (ht : ∀ a, FrameTrace q a.val lo (bs a) (cur a))
+    (hc : ∀ a, cur a≤hi)
+    (he : ∀ a, hi<nextAddress q a.val lo (bs a))
+    (weight : Fin q → R) :
+    (∑ a : Fin q, (hits (bs a) : R)*weight a) =
+      ∑ a : Fin q, ((publicCount q a.val hi-publicCount q a.val lo : ℕ) : R)*weight a := by
+  classical
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [← frameTrace_exhausted hq (ht a) (hc a) (he a)]
+
+-- The resident fold uses exact histograms with the SAME finite residue
+-- index. Every weight is fixed for the entire fold (one field/chart).
+-- This is the mathematical readout contract, not V3 byte extraction.
+def histAdd {q : ℕ} (A B : Fin q → ℕ) : Fin q → ℕ :=
+  fun a => A a+B a
+
+def histFold {q : ℕ} : List (Fin q → ℕ) → Fin q → ℕ
+  | [] => fun _ => 0
+  | A :: xs => histAdd A (histFold xs)
+
+def fixedMode {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (H : Fin q → ℕ) : R :=
+  ∑ a : Fin q, (H a : R)*weight a
+
+theorem histFold_append {q : ℕ} (xs ys : List (Fin q → ℕ)) :
+    histFold (xs++ys)=histAdd (histFold xs) (histFold ys) := by
+  induction xs with
+  | nil => funext a; simp [histFold,histAdd]
+  | cons A xs ih =>
+    simp only [List.cons_append,histFold,ih]
+    funext a
+    simp only [histAdd,Nat.add_assoc]
+
+theorem fixedMode_add {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (A B : Fin q → ℕ) :
+    fixedMode weight (histAdd A B)=fixedMode weight A+fixedMode weight B := by
+  unfold fixedMode histAdd
+  simp only [Nat.cast_add,add_mul,Finset.sum_add_distrib]
+
+-- A previously paid coordinate can be extended with ONLY the missing
+-- suffix. The old coordinate is the exact one for the old section list.
+theorem fixedMode_reopen {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (old suffix : List (Fin q → ℕ)) (paid : R)
+    (hpaid : paid=fixedMode weight (histFold old)) :
+    fixedMode weight (histFold (old++suffix)) =
+      paid+fixedMode weight (histFold suffix) := by
+  rw [histFold_append,fixedMode_add,hpaid]
+
+-- Reopening through two successive epochs agrees with one larger suffix.
+theorem fixedMode_reopen_assoc {q : ℕ} {R : Type*} [Semiring R]
+    (weight : Fin q → R) (old d₁ d₂ : List (Fin q → ℕ)) :
+    (fixedMode weight (histFold old)+fixedMode weight (histFold d₁))+
+      fixedMode weight (histFold d₂) =
+    fixedMode weight (histFold (old++(d₁++d₂))) := by
+  rw [histFold_append,fixedMode_add,histFold_append,fixedMode_add,add_assoc]
+
+def histMass {q : ℕ} (H : Fin q → ℕ) : ℕ := ∑ a : Fin q, H a
+
+theorem histMass_add {q : ℕ} (A B : Fin q → ℕ) :
+    histMass (histAdd A B)=histMass A+histMass B := by
+  unfold histMass histAdd
+  exact Finset.sum_add_distrib
+
+-- The *total* integer count mass, including nonunits, must remain
+-- below the immutable auxiliary prime. Individual child bounds do not
+-- imply the combined bound. These lemmas explain the native guard.
+theorem resident_bin_lt {q p B : ℕ} (H : Fin q → ℕ)
+    (hm : histMass H≤B) (hp : B<p) (a : Fin q) : H a<p := by
+  have h : H a≤histMass H := by
+    unfold histMass
+    exact Finset.single_le_sum (fun b _ => Nat.zero_le (H b)) (Finset.mem_univ a)
+  exact (h.trans hm).trans_lt hp
+
+theorem resident_lift_unique {n m B p : ℕ}
+    (hn : n≤B) (hm : m≤B) (hp : B<p) (he : n%p=m%p) : n=m := by
+  simpa only [Nat.mod_eq_of_lt (hn.trans_lt hp),Nat.mod_eq_of_lt (hm.trans_lt hp)] using he
+
+-- Original residue fold, including residue zero and nonunits.
+-- The predicate uses actual Nat.Coprime, not an arbitrary lost channel.
+def coarseBin {Q q : ℕ} (H : Fin Q → ℕ) (a : Fin q) : ℕ :=
+  ∑ i : Fin Q, if i.val % q=a.val then H i else 0
+
+def unitBins {Q : ℕ} (H : Fin Q → ℕ) : Fin Q → ℕ :=
+  fun i => if i.val.Coprime Q then H i else 0
+
+def nonunitBins {Q : ℕ} (H : Fin Q → ℕ) : Fin Q → ℕ :=
+  fun i => if i.val.Coprime Q then 0 else H i
+
+theorem coarseBin_add {Q q : ℕ} (A B : Fin Q → ℕ) (a : Fin q) :
+    coarseBin (histAdd A B) a=coarseBin A a+coarseBin B a := by
+  classical
+  unfold coarseBin histAdd
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : i.val % q=a.val <;> simp [h]
+
+theorem unit_nonunit_partition {Q : ℕ} (H : Fin Q → ℕ) :
+    histAdd (unitBins H) (nonunitBins H)=H := by
+  funext i
+  by_cases h : i.val.Coprime Q <;> simp [histAdd,unitBins,nonunitBins,h]
+
+-- A fine nonunit may become a coarse unit: both sides are folded to
+-- the same coarse address before addition, not filtered at the output.
+theorem coarseBin_sideband {Q q : ℕ} (H : Fin Q → ℕ) (a : Fin q) :
+    coarseBin H a=coarseBin (unitBins H) a+coarseBin (nonunitBins H) a := by
+  rw [← coarseBin_add,unit_nonunit_partition]
+
+theorem coarseBin_reopen {Q q : ℕ} (old suffix : List (Fin Q → ℕ))
+    (a : Fin q) (paid : ℕ) (hpaid : paid=coarseBin (histFold old) a) :
+    coarseBin (histFold (old++suffix)) a=
+      paid+coarseBin (histFold suffix) a := by
+  rw [histFold_append,coarseBin_add,hpaid]
+
+theorem coarseBin_lt {Q q p B : ℕ} (H : Fin Q → ℕ) (a : Fin q)
+    (hm : histMass H≤B) (hp : B<p) :
+    coarseBin H a<p := by
+  have h : coarseBin H a≤histMass H := by
+    unfold coarseBin histMass
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases he : i.val % q=a.val <;> simp [he]
+  exact (h.trans hm).trans_lt hp
+
 end Dashi.GRHJournalEuclideanExact
