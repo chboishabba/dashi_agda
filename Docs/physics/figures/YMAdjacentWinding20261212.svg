@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-labelledby="title desc">
+<title id="title">Subtract the same fine saddle before comparing periodic topologies</title>
+<desc id="desc">The same fine Hessian and fine Haar density cancel from the difference of two consecutive stationary corrections. The remaining outer bordered Schur matrix is evaluated on the actual two-step SU2 lattice. The tested transverse quadratic coefficients are negative on both period topologies, but their difference increases the even-to-odd conditional weight ratio. A pure gauge test cancels. This is a finite stationary diagnostic, not a physical pressure bound.</desc>
+<rect width="960" height="580" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#223047">
+<text x="32" y="37" font-size="22" font-weight="bold">Adjacent stationary correction: subtract before integrating</text>
+<text x="32" y="64" font-size="14">Actual rooted 16-path implicit SU(2) mean, with its original gauge and Haar density.</text>
+<g fill="#eaf2f8" stroke="#48728f"><rect x="32" y="89" width="258" height="74" rx="8"/><rect x="351" y="89" width="258" height="74" rx="8"/><rect x="670" y="89" width="258" height="74" rx="8"/></g>
+<g text-anchor="middle" font-size="14"><text x="161" y="112" font-weight="bold">Fine Wilson action</text><text x="161" y="137">x, same stationary saddle</text><text x="480" y="112" font-weight="bold">Intermediate field</text><text x="480" y="137">y, actual first constraint</text><text x="799" y="112" font-weight="bold">Final field</text><text x="799" y="137">q, actual second constraint</text></g>
+<path d="M291 126 H350 M610 126 H669" stroke="#48728f" stroke-width="2"/><path d="M343 121 L351 126 343 131 M662 121 L670 126 662 131" fill="none" stroke="#48728f" stroke-width="2"/>
+<rect x="32" y="182" width="896" height="73" rx="8" fill="#edf4ef" stroke="#63917b"/>
+<text x="50" y="205" font-size="15" font-weight="bold">Exact adjacent subtraction</text>
+<text x="50" y="228" font-size="14">Common fine determinant and fine Haar density cancel. Only the outer Schur determinant</text>
+<text x="50" y="247" font-size="14">and intermediate-to-final Haar density ratio remain; the constraint reaction is retained.</text>
+<line x1="32" y1="276" x2="928" y2="276" stroke="#cad4dc"/>
+<text x="32" y="304" font-size="18" font-weight="bold">Literal two-period result, same repeated transverse mode</text>
+<text x="32" y="328" font-size="13">Second derivative of the adjacent stationary free energy; bars show magnitude, signs are labelled.</text>
+<g font-size="14"><text x="32" y="369">Even: two 8³ × 4 tori</text><text x="32" y="411">Odd: one 8⁴ torus</text></g>
+<rect x="270" y="350" width="548.063" height="24" rx="4" fill="#48728f"/>
+<rect x="270" y="392" width="520.677" height="24" rx="4" fill="#658ba6"/>
+<text x="831" y="368" font-size="14" font-weight="bold">−109.613</text><text x="803" y="410" font-size="14" font-weight="bold">−104.135</text>
+<rect x="32" y="441" width="896" height="81" rx="8" fill="#fff4e4" stroke="#b17c3f"/>
+<text x="50" y="464" font-size="15" font-weight="bold">Even minus odd: −5.477165</text>
+<text x="50" y="486" font-size="14">The conditional log-weight curvature is therefore +5.477165: this part is adverse,</text>
+<text x="50" y="507" font-size="14">despite both individual coefficients being negative. The Haar contribution to this difference cancels.</text>
+<text x="32" y="552" font-size="13" font-weight="bold">Pure-gauge control: |curvature| &lt; 3 × 10⁻¹³.</text>
+<text x="32" y="572" font-size="12">Finite regular high-momentum diagnostic, not a bound on the full interacting pressure or its continuum limit.</text>
+</g></svg>

@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-11",
+  "entry": "1e41af38",
+  "checker": {
+    "path": "scripts/check_ym_p408_hyperfabric_annealed.py",
+    "commit": "82e9ca6acf0ecd4955e284e006535921f9a371a9",
+    "blob": "162cc1da171989f1987d6a4d00018e83b7d379bf",
+    "local_readback_match": true
+  },
+  "geometry": {
+    "T": 16,
+    "L": 4,
+    "beta": 2.3,
+    "selected_links": 512,
+    "colour_batches": 23,
+    "burn": 32,
+    "observations_per_chain": 40,
+    "chains_per_tilt": 3,
+    "seeds": [
+      [
+        369,
+        370,
+        371
+      ],
+      [
+        469,
+        470,
+        471
+      ],
+      [
+        569,
+        570,
+        571
+      ]
+    ],
+    "q": 0.8,
+    "k": 1
+  },
+  "validation": "8 direct raw phase/action/score comparisons, 3 complete 243-relative-phase orbit sums, 3 private 3^3 phase enumerations, all checked coloured batch energy and generated-score differences; floating point diagnostics, not directed arithmetic",
+  "columns": [
+    "Q",
+    "regular score covariance",
+    "low-staple score covariance"
+  ],
+  "results": [
+    {
+      "v": 0,
+      "acceptance": 1,
+      "regular_fraction": 0.9633138020833333,
+      "conditional_Q": 0.00001861426921083246,
+      "conditional_pooled_cov": [
+        0.0047012595130041124,
+        0.0007608830087316042
+      ],
+      "raw_replica": [
+        0.00010394527391096586,
+        0.0024984884770930848,
+        -0.0013568014314153042
+      ],
+      "slice_orbit": [
+        0.00010394527391110741,
+        0.0024984884770929577,
+        -0.0013568014314149707
+      ],
+      "spatial_orbit": [
+        0.000023932780673519208,
+        0.002617070188631581,
+        -0.0021959813670105292
+      ],
+      "raw_sd": [
+        0.004036694917323857,
+        0.027248736500918663,
+        0.03107407751730688
+      ],
+      "spatial_sd": [
+        0.0038012090682702105,
+        0.022261554003236483,
+        0.02762309985639027
+      ],
+      "private_phase_nonmodal_mass": 0.591443828943927,
+      "chain_conditional_Q": [
+        -0.0009779013104051603,
+        0.00015379639619290676,
+        0.000879947721844751
+      ]
+    },
+    {
+      "v": 0.5,
+      "acceptance": 0.975537109375,
+      "regular_fraction": 0.9837239583333334,
+      "conditional_Q": 0.00011545068495022921,
+      "conditional_pooled_cov": [
+        0.0004409380758621281,
+        0.0011423690927795927
+      ],
+      "raw_replica": [
+        0.00004701387645187257,
+        0.0030521766461057845,
+        -0.0003888567370683752
+      ],
+      "slice_orbit": [
+        0.00004701387645189292,
+        0.0030521766461058773,
+        -0.00038885673706850153
+      ],
+      "spatial_orbit": [
+        0.0001749419750592786,
+        0.0018518107231510598,
+        0.0004238077525413414
+      ],
+      "raw_sd": [
+        0.0036076498117315107,
+        0.02356663816390933,
+        0.009533905224557352
+      ],
+      "spatial_sd": [
+        0.00341838246306457,
+        0.01856544901811424,
+        0.008661717306757868
+      ],
+      "private_phase_nonmodal_mass": 0.5927284235497501,
+      "chain_conditional_Q": [
+        0.0006128420291339782,
+        0.00014164005475602315,
+        -0.00040813002903931363
+      ]
+    },
+    {
+      "v": 1,
+      "acceptance": 0.95389404296875,
+      "regular_fraction": 0.991650390625,
+      "conditional_Q": 0.000572238582456637,
+      "conditional_pooled_cov": [
+        -0.0005165159741819642,
+        0.000009799975214925762
+      ],
+      "raw_replica": [
+        0.0006083274874197043,
+        0.0012078083000118252,
+        0.00030125841741081305
+      ],
+      "slice_orbit": [
+        0.0006083274874196826,
+        0.001207808300011656,
+        0.00030125841741062743
+      ],
+      "spatial_orbit": [
+        0.000573175014904242,
+        0.0012558872366371363,
+        -0.00046189128883616026
+      ],
+      "raw_sd": [
+        0.0033244488911871005,
+        0.02678522686521359,
+        0.00922127164412609
+      ],
+      "spatial_sd": [
+        0.0030670753006500602,
+        0.023414355968604597,
+        0.007321220874107586
+      ],
+      "private_phase_nonmodal_mass": 0.5880468052546437,
+      "chain_conditional_Q": [
+        0.0006762212554913994,
+        0.000028964516844716404,
+        0.0010115299750337952
+      ]
+    }
+  ],
+  "endpoint_delta": 0.0005536243132458046,
+  "three_node_simpson_diagnostic": 0.0017195931120319388,
+  "scope": "360 single-copy observations grouped as 120 triples across nine independent-start short chains; no certified mixing, quadrature, continuum calibration, sign, full P98 score, or L5. Simpson diagnostic not an integral certificate; finite sample estimators disagree at current precision. Full-slice phases locked in sampled raw gauge. Private phase nonmodal mass is an average, not a physical transfer coefficient."
+}

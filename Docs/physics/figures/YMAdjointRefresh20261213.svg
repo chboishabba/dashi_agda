@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="1100" height="620" fill="white"/><g font-family="DejaVu Sans,sans-serif" fill="#172536">
+<text x="32" y="42" font-size="27" font-weight="bold">Wilson plaquettes lift colour directions — not yet neutral energies</text>
+<text x="32" y="72" font-size="16">An exact local conditional estimate on the original interacting paired-history measure.</text>
+<rect x="30" y="99" width="510" height="365" rx="12" fill="#eef3f8"/><rect x="560" y="99" width="510" height="365" rx="12" fill="#eef3f8"/>
+<text x="50" y="133" font-size="20" font-weight="bold">1. Transport around a spatial plaquette</text>
+<path d="M110 333 L110 202 L345 202 L345 333 Z" fill="none" stroke="#536a82" stroke-width="4"/>
+<path d="M110 202 H345" stroke="#c65f35" stroke-width="8"/>
+<circle cx="110" cy="333" r="7" fill="#197d79"/><circle cx="110" cy="202" r="5" fill="#536a82"/><circle cx="345" cy="202" r="5" fill="#536a82"/><circle cx="345" cy="333" r="5" fill="#536a82"/>
+<text x="68" y="355" font-size="15">root x</text><text x="126" y="184" font-size="15">refresh opposite link q</text>
+<path d="M118 326 l35 -40 m-35 40 l55 8" stroke="#197d79" stroke-width="3"/><text x="180" y="290" font-size="15">colour vector before</text><text x="180" y="315" font-size="15">and after loop transport</text>
+<text x="50" y="392" font-size="15">The four edge differences bound the loop defect.</text><text x="50" y="421" font-size="15" font-weight="bold">A single fluctuating link rotates the free axis.</text>
+<text x="580" y="133" font-size="20" font-weight="bold">2. Keep the adaptation cost</text>
+<rect x="590" y="166" width="215" height="120" rx="8" fill="#fff"/><rect x="825" y="166" width="215" height="120" rx="8" fill="#fff"/>
+<path d="M635 251 L655 188 M635 251 L695 220 M635 251 L600 210" stroke="#a5b4c2" stroke-width="3"/><path d="M635 251 L635 182" stroke="#197d79" stroke-width="4"/><text x="602" y="273" font-size="13">Fixed conditional mean</text>
+<path d="M875 251 L895 188 M875 251 L935 220 M875 251 L840 210" stroke="#c65f35" stroke-width="4"/><text x="837" y="273" font-size="13">Field follows rotating axis</text>
+<text x="580" y="322" font-size="15">Fixed vector: positive averaged loop defect.</text><text x="580" y="351" font-size="15">Adaptive vector: can avoid the loop defect.</text><text x="580" y="380" font-size="15">But adapting costs conditional variance.</text><text x="580" y="421" font-size="15" font-weight="bold">Neither cost may be dropped.</text>
+<text x="32" y="502" font-size="19" font-weight="bold">8/(6β+4) × field norm²  ≤  16 × spatial transport loss + 10 × refresh variance</text>
+<text x="32" y="534" font-size="16">The bound is independent of spatial volume and includes fields depending on both histories.</text>
+<text x="32" y="568" font-size="16" font-weight="bold">Boundary: a rotating unit colour vector can have constant neutral intensity.</text>
+<text x="32" y="595" font-size="15">The remaining P.408 task is the vacuum-relative, coherently propagated neutral loss, not colour rotation alone.</text>
+</g></svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
+<title id="title">Microscopic opposite-link loss and physical time evolution</title>
+<desc id="desc">The left panel removes conditionally centered Wilson scores that have exactly zero correlations with separated marks. The right panel uses a two-mode comparator to show that heat evolution removes the fast dual response and retains a slow neutral component. The comparator is not a Wilson mass-gap estimate.</desc>
+<rect width="1080" height="640" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#1e293b">
+<text x="30" y="40" font-size="24" font-weight="bold">A microscopic loss certificate is not automatically a physical gap</text>
+<text x="30" y="70" font-size="15">Actual Wilson conditional identity on the left; illustrative positive-transfer comparator on the right.</text>
+<rect x="28" y="91" width="506" height="465" rx="12" fill="white" stroke="#cbd5e1"/>
+<rect x="546" y="91" width="506" height="465" rx="12" fill="white" stroke="#cbd5e1"/>
+<text x="47" y="124" font-size="18" font-weight="bold">1 · Remove the local score</text>
+<text x="47" y="155" font-size="14">A dual score χ is centered in a selected spatial link.</text>
+<rect x="57" y="179" width="210" height="105" rx="8" fill="#e8f3f1" stroke="#0f766e"/>
+<text x="162" y="202" text-anchor="middle" font-size="14" font-weight="bold">Original mark f</text>
+<rect x="73" y="214" width="178" height="26" rx="4" fill="#64748b"/>
+<text x="162" y="232" text-anchor="middle" fill="white" font-size="12">Local score component</text>
+<rect x="73" y="247" width="178" height="26" rx="4" fill="#0f766e"/>
+<text x="162" y="265" text-anchor="middle" fill="white" font-size="12">Remaining mark</text>
+<path d="M270 230 H304" stroke="#64748b" stroke-width="2"/><path d="M304 230 l-8 -5 v10 z" fill="#64748b"/>
+<rect x="310" y="194" width="198" height="72" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="409" y="218" font-size="13" text-anchor="middle">Separated mark F</text>
+<text x="409" y="242" font-size="14" font-weight="bold" text-anchor="middle">E[χ F] = 0 exactly</text>
+<path d="M162 286 V319" stroke="#0f766e" stroke-width="2"/><path d="M162 319 l-5 -8 h10 z" fill="#0f766e"/>
+<rect x="57" y="324" width="210" height="65" rx="8" fill="#e8f3f1" stroke="#0f766e"/>
+<text x="162" y="348" text-anchor="middle" font-size="14" font-weight="bold">Subtract score projection</text>
+<text x="162" y="372" text-anchor="middle" font-size="14">f′ = f − projection of f</text>
+<path d="M270 357 H304" stroke="#0f766e" stroke-width="3"/><path d="M304 357 l-8 -5 v10 z" fill="#0f766e"/>
+<rect x="310" y="324" width="198" height="65" rx="8" fill="#e8f3f1" stroke="#0f766e"/>
+<text x="409" y="347" text-anchor="middle" font-size="14">Same separated signal</text>
+<text x="409" y="371" text-anchor="middle" font-size="14" font-weight="bold">E[f′ F] = E[f F]</text>
+<text x="47" y="427" font-size="14" font-weight="bold">The dual certificate disappears.</text>
+<text x="47" y="451" font-size="14">All opposite-link dual pairings of f′ are zero.</text>
+<text x="47" y="478" font-size="14">The reflected physical word is unchanged when</text>
+<text x="47" y="499" font-size="14">the subtracted score is wholly inside the half.</text>
+<text x="47" y="532" font-size="12" fill="#475569">This is an exact conditional identity, not a weak-coupling limit.</text>
+<text x="565" y="124" font-size="18" font-weight="bold">2 · Physical time selects slow modes</text>
+<text x="565" y="155" font-size="14">Two reversible modes: fast ratio 1/2, slow ratio 1 − a².</text>
+<!-- graph paths appended by generator -->
+<rect x="605" y="184" width="399" height="225" fill="none" stroke="#94a3b8"/>
+<g font-size="12" fill="#475569"><text x="593" y="189" text-anchor="end">1</text><text x="593" y="299" text-anchor="end">0.5</text><text x="593" y="413" text-anchor="end">0</text><text x="605" y="428">0</text><text x="805" y="428" text-anchor="middle">0.5</text><text x="1004" y="428" text-anchor="end">1</text><text x="805" y="448" text-anchor="middle">Physical time (a = 1/32)</text></g>
+<path d="M605 296.5 H1004" stroke="#e2e8f0"/>
+<path id="fast" d="M605.000,184.000 L617.469,352.750 L629.938,394.938 L642.406,405.484 L654.875,408.121 L667.344,408.780 L679.812,408.945 L692.281,408.986 L704.750,408.997 L717.219,408.999 L729.688,409.000 L742.156,409.000 L754.625,409.000 L767.094,409.000 L779.562,409.000 L792.031,409.000 L804.500,409.000 L816.969,409.000 L829.438,409.000 L841.906,409.000 L854.375,409.000 L866.844,409.000 L879.312,409.000 L891.781,409.000 L904.250,409.000 L916.719,409.000 L929.188,409.000 L941.656,409.000 L954.125,409.000 L966.594,409.000 L979.062,409.000 L991.531,409.000 L1004.000,409.000" fill="none" stroke="#64748b" stroke-width="3"/>
+<path id="slow" d="M605.000,184.000 L617.469,184.439 L629.938,184.878 L642.406,185.315 L654.875,185.752 L667.344,186.188 L679.812,186.623 L692.281,187.057 L704.750,187.490 L717.219,187.922 L729.688,188.354 L742.156,188.785 L754.625,189.215 L767.094,189.644 L779.562,190.072 L792.031,190.499 L804.500,190.926 L816.969,191.352 L829.438,191.776 L841.906,192.201 L854.375,192.624 L866.844,193.046 L879.312,193.468 L891.781,193.888 L904.250,194.308 L916.719,194.728 L929.188,195.146 L941.656,195.563 L954.125,195.980 L966.594,196.396 L979.062,196.811 L991.531,197.225 L1004.000,197.639" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M581 471 H610" stroke="#64748b" stroke-width="3"/><text x="619" y="476" font-size="13">Dual-visible fast squared amplitude</text>
+<path d="M581 497 H610" stroke="#0f766e" stroke-width="3"/><text x="619" y="502" font-size="13">Slow squared amplitude, unseen by the dual</text>
+<text x="565" y="532" font-size="12" fill="#475569">This is a countercontrol, not the actual Wilson spectrum.</text>
+<rect x="28" y="570" width="1024" height="50" rx="8" fill="#e8eef4"/>
+<text x="45" y="591" font-size="15" font-weight="bold">B2 still needs a positive loss of the surviving gauge-invariant physical relationship.</text>
+<text x="45" y="610" font-size="13">The exact contact cancellation and the evolved readout bound do not establish that loss.</text>
+</g></svg>

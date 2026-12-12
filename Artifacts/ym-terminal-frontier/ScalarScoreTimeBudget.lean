@@ -1,0 +1,768 @@
+import Mathlib
+
+/-! Algebraic steps in the complete Wilson scalar-score time budget.
+The original compact integration, trace expansion and pressure estimate
+are in the analytical P.408 owner. No physical gap is assumed or claimed.
+Johl Brown / DASHI. -/
+namespace DASHI.YM.ScalarScoreTime
+
+theorem foldedMonotone (y a b : ℝ) (hy : y ≤ 1) (hab : b ≤ a) :
+    a*y+b ≤ a+b*y := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hab) (sub_nonneg.mpr hy)]
+
+/-- The constant thermal plateau cancels in the two-sided difference. -/
+theorem foldedSecondDifference (y a b c : ℝ) :
+    (a+b*y^2+c)-2*(a*y+b*y+c)+(a*y^2+b+c) =
+      (1-y)^2*(a+b) := by ring
+
+theorem foldedFourthDifference (y a b c : ℝ) :
+    (a+b*y^4+c)-4*(a*y+b*y^3+c)+6*(a*y^2+b*y^2+c)-
+      4*(a*y^3+b*y+c)+(a*y^4+b+c) =
+      (1-y)^4*(a+b) := by ring
+
+/-- Both periodic arcs consume one susceptibility budget. -/
+theorem distanceCount (d : ℕ) : d ≤ 2*(d/2)+1 := by omega
+
+theorem foldCap (w z cap C : ℝ) (hw : 0 ≤ w) (hc : 0 ≤ cap)
+    (hz : 0 ≤ z) (h₁ : w ≤ cap) (h₂ : z ≤ C) :
+    2*w*z ≤ 2*cap*C := by
+  have h₃ := mul_le_mul h₁ h₂ hz hc
+  linarith
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Pair of powers y^j and y^(m-j), retaining both half-cylinder ends. -/
+theorem halfPairPower (x y : ℝ) (hx : x ≤ 1) (hy : y ≤ 1) :
+    x + y ≤ 1 + x*y := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx) (sub_nonneg.mpr hy)]
+
+/-- Scalar half-cylinder budget after the paired geometric sum bound. -/
+theorem halfTangentBudget (m J z : ℝ) (hJ : 0 ≤ J)
+    (h : 2*J ≤ m*z) : 4*J^2 ≤ 2*m*J*z := by
+  nlinarith [mul_le_mul_of_nonneg_left h (show 0 ≤ 2*J by linarith)]
+
+/-- Common-normalized doubled response retains both differentiated halves. -/
+theorem halfProductRule (r t f : ℝ) :
+    f*t*f*r + f*r*f*t = 2*t*f*r*f := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The radial response of the marked amplitude cancels in the ratio. -/
+theorem lossCenteredMoment {ι : Type*} [Fintype ι]
+    (w f : ι → ℝ) (D E R : ℝ)
+    (hD : (∑ i, w i) = D) (hE : (∑ i, w i * f i) = E)
+    (hR : E = R * D) : (∑ i, w i * (f i - R)) = 0 := by
+  calc
+    _ = ∑ i, (w i * f i - w i * R) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    _ = 0 := by
+      rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hD, hE, hR]
+      ring
+
+/-- Variance suppression from a paid second-moment tail. -/
+theorem lossVarianceCap (m R c tail : ℝ) (h : m ≤ c * R + tail) :
+    m - R^2 ≤ R * (c - R) + tail := by
+  nlinarith
+
+/-- Bounded loss on the regularized witness, including its fixed atom. -/
+theorem regularizedLossVariance (m R : ℝ) (h : m ≤ 4 * R) :
+    m - R^2 ≤ R * (4 - R) := by nlinarith
+
+/-- Exact regrouping of the five-placement derivative into ratio drift. -/
+theorem lossRatioNumerator (D E R Dd Ed : ℝ) (h : E = R * D) :
+    Ed * D - E * Dd = D * (Ed - R * Dd) := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Quartic expansion behind the real eigenfunction intensity energy. -/
+theorem intensityFourthExpansion (x y : ℝ) :
+    (x-y)^4 = x^4+y^4-4*(x^3*y+x*y^3)+6*x^2*y^2 := by ring
+
+/-- The exact intensity energy after the eigenfunction moment identity. -/
+theorem intensityEnergy (m c q lam : ℝ)
+    (h : q = 2*(1-4*lam)*m+6*c) :
+    m-c = (4/3 : ℝ)*(1-lam)*m-q/6 := by linarith [h]
+
+/-- Reciprocal pressure metric bounds the intensity drift without a sup norm. -/
+theorem intensityDriftCap (drift p e m eps : ℝ)
+    (hp : 0 ≤ p) (h : drift^2 ≤ p*e)
+    (he : e ≤ (4/3 : ℝ)*eps*m) :
+    drift^2 ≤ p*((4/3 : ℝ)*eps*m) :=
+  h.trans (mul_le_mul_of_nonneg_left he hp)
+
+/-- The same radial response cancels from the combined fixed-frame quotient. -/
+theorem fixedFrameRadialCancel (D E R u v c : ℝ) (h : E = R*D) :
+    (u+c*E)-R*(v+c*D) = u-R*v := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Weighted completion of the radial/transverse signed fibre square. -/
+theorem fibreSignedSquare (a b w z x y : ℝ) :
+    w * (-w*(a*x^2+b*y^2)-2*b*x*z*y) =
+      -b*(w*y+z*x)^2-(a*w^2-b*z^2)*x^2 := by ring
+
+/-- A regular but sufficiently misaligned fibre has an adverse affine direction. -/
+theorem fibreAdverseDirection (a b w z : ℝ)
+    (hw : 0 < w) (h : a*w^2 < b*z^2) :
+    0 < -w*(a*w^2+b*z^2)+2*b*w*z^2 := by
+  have hh := mul_pos hw (sub_pos.mpr h)
+  nlinarith only [hh]
+
+/-- Centering an affine mark retains the signed mean term. -/
+theorem fibreMeanTerm (mu x : ℝ) :
+    (mu+x)^2 = mu^2+2*mu*x+x^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The two independent time directions transport the physical intensity. -/
+theorem temporalIntensityProduct (l f u v : ℝ)
+    (hu : u = l*f) (hv : v = l*f) : u*v = l^2*f^2 := by
+  rw [hu, hv]
+  ring
+
+/-- The optimized two-boundary predictor multiplier is bounded by 5/4
+times the one-step difference multiplier. -/
+theorem twoBoundaryPredictorCap (y : ℝ) (hy : y ≤ 1) :
+    4*(1-y^2) ≤ 5*(1-y)*(1+y^2) := by
+  have h : 0 ≤ 5*y^2-4*y+1 := by nlinarith [sq_nonneg (5*y-2)]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hy) h]
+
+/-- The additive predictor normal equation cancels its linear term. -/
+theorem twoBoundaryPredictorNormal (v c q : ℝ) (h : q = c) :
+    v-4*c+2*q = v-2*c := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The connected midpoint multiplier is a second difference. -/
+theorem midpointConnectedNumerator (x : ℝ) :
+    (1+x^2)-2*x = (1-x)^2 := by ring
+
+/-- Coarsening transfers endpoint weight into the connected sector. -/
+theorem midpointDyadicNumerator (x : ℝ) :
+    2*x*(1+x^4)-2*x^2*(1+x^2) =
+      2*x*(1-x)*(1-x^3) := by ring
+
+theorem midpointDyadicNonneg (x : ℝ) (hx : 0 ≤ x) (h1 : x ≤ 1)
+    (h3 : x^3 ≤ 1) :
+    0 ≤ 2*x*(1+x^4)-2*x^2*(1+x^2) := by
+  rw [midpointDyadicNumerator]
+  exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hx)
+    (sub_nonneg.mpr h1)) (sub_nonneg.mpr h3)
+
+/-- Scalar telescoping does not require a positive signed test measure. -/
+theorem midpointScalePartition (a b c : ℝ) :
+    (1-a)+(a-b)+(b-c)+c = 1 := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Disconnected anchor channel cancels with its moving vacuum coefficient. -/
+theorem signedChannelSpectator (rv overlap : ℝ) :
+    (rv-rv)*overlap/2 = 0 := by ring
+
+/-- Full collective signed channel slopes at large temporal coupling. -/
+theorem signedChannelCollective :
+    (31/105 : ℝ) + 1/60 - 1/4 + 3/28 = 71/420 := by norm_num
+
+/-- The adverse lowest-band slope exceeds the magnitude of the favourable
+shared-link singlet for the collective state. -/
+theorem signedChannelLowestExceedsSinglet :
+    (1/4 : ℝ) < 31/105 := by norm_num
+
+/-- The large-coupling lowest-band response resolves spatial adjacency. -/
+theorem signedChannelLowSlope (k : ℝ) :
+    (11/420 : ℝ) + k/84 -
+      (1/60 - k/48 + k/112) = 1/105+k/42 := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Real-coordinate curl energy, one colour. Complex Fourier extension is
+in the analytical owner; this is the polynomial component identity. -/
+theorem collectiveCurlEnergy (x y z u v w : ℝ) :
+    (x*v-y*u)^2+(x*w-z*u)^2+(y*w-z*v)^2 =
+      (x^2+y^2+z^2)*(u^2+v^2+w^2)-(x*u+y*v+z*w)^2 := by ring
+
+/-- The quadratic signed drift is favourable but its magnitude is bounded
+by a multiple of the singular value at any positive fixed anisotropy. -/
+theorem collectiveSoftScore (sigma t : ℝ) (hs : 0 ≤ sigma) (ht : 0 < t) :
+    0 ≤ sigma/t ∧ -(sigma/t) ≤ 0 := by
+  have h := div_nonneg hs (le_of_lt ht)
+  exact ⟨h, neg_nonpos.mpr h⟩
+
+/-- The three-colour Wick multiplier retains the local slow tail. -/
+theorem collectiveWickScale (n c : ℝ) :
+    n^8*(6*c^2) = 6*(n^4*c)^2 := by ring
+
+/-- Constant commuting axes give zero quartic cross-product loss. -/
+theorem collectiveCommutingQuartic (x y z k : ℝ) :
+    (x*(k*y)-y*(k*x))^2+(x*(k*z)-z*(k*x))^2+
+      (y*(k*z)-z*(k*y))^2 = 0 := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Population bridge expectations have the same unnormalized overlap. -/
+theorem windingBridgeBalance (a b z0 z1 c : ℝ)
+    (ha : a*z0 = c) (hb : b*z1 = c) : a*z0 = b*z1 :=
+  ha.trans hb.symm
+
+/-- Denominator-cleared harmonic overlap chord remainder. -/
+theorem windingHarmonicChord (l r u : ℝ) :
+    r*(1+l)*(1+u)-(r+l*u)*(1+r) = (r-l)*(u-r) := by ring
+
+/-- The chord residual is nonnegative on the likelihood range. -/
+theorem windingHarmonicChordNonneg (l r u : ℝ)
+    (hl : l ≤ r) (hu : r ≤ u) :
+    0 ≤ r*(1+l)*(1+u)-(r+l*u)*(1+r) := by
+  rw [windingHarmonicChord]
+  exact mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hu)
+
+/-- Sharp symmetric range bound after writing x=sqrt(l*u). -/
+theorem windingHarmonicSharp (x k : ℝ) :
+    (1+x^2)*(2+k)-2*(1+x^2+x*k) = k*(x-1)^2 := by ring
+
+/-- Equal endpoint log normalizers have no post-marginal interpolation cost. -/
+theorem windingPostMarginalFlat (l s : ℝ) : (1-s)*l+s*l = l := by ring
+
+/-- Both even corners and both odd corners give the complete signed pressure. -/
+theorem windingFourCorner (a b c d : ℝ) (he : d = a) (ho : c = b) :
+    a+d-b-c = 2*(a-b) := by rw [he,ho]; ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The denominator-free sharp comparison used for the shared-half
+likelihood bound, with x the square root of the normalized purity. -/
+theorem sharedHalfPuritySquare (x : ℝ) :
+    2*x^3 ≤ x^2*(1+x^2) := by
+  nlinarith [mul_nonneg (sq_nonneg x) (sq_nonneg (1-x))]
+
+/-- Arithmetic of the actual shared-half chi-square bound. The trace
+identity and moment inequality are in the analytical owner. -/
+theorem sharedHalfLikelihoodBound (s2 s3 : ℝ) (hs : 0 < s2)
+    (h : 2*s3 ≤ s2*(1+s2)) :
+    s3/s2^2 - 1 ≤ (1-s2)/(2*s2) := by
+  have hd : 0 < 2*s2^2 := by positivity
+  apply (mul_le_mul_right hd).mp
+  calc
+    (s3/s2^2-1)*(2*s2^2) = 2*s3-2*s2^2 := by
+      field_simp [ne_of_gt hs] <;> ring
+    _ ≤ s2*(1-s2) := by nlinarith [h]
+    _ = ((1-s2)/(2*s2))*(2*s2^2) := by
+      field_simp [ne_of_gt hs] <;> ring
+
+/-- Complete pointwise score residual: neither nonlinear score error nor
+marked derivative error is discarded. One colour; sum in the analytical owner. -/
+theorem sharedHalfBulkResidual (f x v es ed j : ℝ) :
+    f^2/2+j = v/2+(x*(x+es)-(v+ed))/2+
+      (j+(f^2-x^2-x*es+ed)/2) := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Scalar coefficient of the fibre-graph Hessian at flat, where the
+cross block vanishes. Matrix trace and coarea are in WholeCut §66. -/
+theorem forwardConstraintGraphJet (a a2 b c k : ℝ) :
+    (a2-4*b*c+2*c^2*k-a^2)/2 =
+      (a2-a^2)/2-2*b*c+k*c^2 := by ring
+
+/-- The two-relative-leg third-order source vanishes when the linear
+relative direction has died and the commuting repeated jet is zero.
+This is the scalar coefficient identity, not the native map proof. -/
+theorem repeatedRelativeDeposit (a b c u w m n : ℝ)
+    (hw : w = 0) (hn : n = 0) :
+    a*u*w^2 + 2*b*w*m + c*u*n = 0 := by rw [hw, hn]; ring
+
+/-- Per-column fourth-power gain is exactly spent by shell multiplicity. -/
+theorem forwardShellPopulation (s L : ℝ) (hs : s ≠ 0) (hL : L ≠ 0) :
+    (s/L)^4*(L/s)^4 = 1 := by field_simp [hs,hL] <;> ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Scalar instance of the same-saddle Schur determinant multiplication;
+the actual matrix/coarea identity is in WholeCut §67. -/
+theorem adjacentSchurScalar (a h e : ℝ) (ha : a ≠ 0) :
+    a*(h-e^2/a) = a*h-e^2 := by
+  field_simp [ha] <;> ring
+
+/-- The common fine Haar factor cancels in the logarithmic subtraction. -/
+theorem adjacentCommonDensity (d1 d2 jf jy jq : ℝ) :
+    (d2-jf+jq)-(d1-jf+jy) = d2-d1-jy+jq := by ring
+
+/-- The sign of the topology difference, not the separate signs, determines
+the conditional log-weight contribution. -/
+theorem adjacentWindingLogSign (s l : ℝ) (h : 2*s < l) :
+    0 < -(2*s-l) := by linarith
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Bounded conditional difference: convert its L1 estimate to the
+L2 estimate used with the exact shared-half likelihood. -/
+theorem sharedRetainedSquareCap (x M : ℝ) (hx : |x| ≤ 2*M) :
+    x^2 ≤ 2*M*|x| := by
+  calc
+    x^2 = |x|^2 := by rw [sq_abs]
+    _ = |x|*|x| := by ring
+    _ ≤ 2*M*|x| := mul_le_mul_of_nonneg_right hx (abs_nonneg x)
+
+/-- Consume the actual L1-to-L2 estimate in a squared likelihood bound. -/
+theorem sharedRetainedLikelihoodCap (d chi e M eps : ℝ)
+    (hc : 0 ≤ chi) (hd : d^2 ≤ chi*e) (he : e ≤ 2*M*eps) :
+    d^2 ≤ chi*(2*M*eps) :=
+  hd.trans (mul_le_mul_of_nonneg_left he hc)
+
+/-- Cover difference is the odd-deck trace; equal low-order traces cancel. -/
+theorem sharedRetainedDeckCancel (p m : ℝ) (h : p = m) :
+    2*p-(p+m) = 0 := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Scalar first-crossing barrier in the Bessel ratio proof.
+The analytic Riccati argument is in thermal E2. -/
+theorem electricRatioBarrier (alpha invbeta c : ℝ)
+    (ha : 0 ≤ alpha) (ha2 : alpha ≤ 2)
+    (hb : invbeta ≤ 1/4) (hc : 1 ≤ c) :
+    -8*c + alpha^2 + 4*invbeta ≤ -3 := by
+  have hs : 0 ≤ (2-alpha)*(2+alpha) :=
+    mul_nonneg (by linarith) (by linarith)
+  nlinarith
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Oriented electric jump split: the connected gradient does not account
+for the entire mixed insertion unless the skew is also retained. -/
+theorem electricBridgeOrientedSplit (fx fy gx gy : ℝ) :
+    fx*gx+fy*gy-2*fx*gy =
+      (fx-fy)*(gx-gy)+(fy*gx-fx*gy) := by ring
+
+/-- Single ordered edge of the electric conditional-intensity dissipation. -/
+theorem electricBridgeSquareDifference (fx fy : ℝ) :
+    (fx^2-fy^2)+2*fy*(fy-fx) = (fx-fy)^2 := by ring
+
+theorem electricBridgeSlowBudget (rho : ℝ) :
+    1-rho^2 ≤ 2*(1-rho) := by
+  nlinarith [sq_nonneg (1-rho)]
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Combine the magnetic log-ratio current, electric skew and mixed
+gradient before bounding. The real log-ratio identity t=(v-w)/(v+w)
+is supplied by the analytic bridge; this is the denominator-free split. -/
+theorem jointElectricMagneticEdge
+    (w v fx fy gx gy c d ja je s t : ℝ)
+    (hs : s = w + v) (ht : s*t = v-w) :
+    ja*d*(v*(fy*gx-c)-w*(fx*gy-c))/4
+       + je*(w-v)*(fy*gx-fx*gy)/4
+       + je*s*(fx-fy)*(gx-gy)/4 =
+    ja*d*(v-w)*(fx*gx+fy*gy-2*c)/8
+       + (s*ja*d-2*je*(s*t))*(fy*gx-fx*gy)/8
+       + (s*je/4-ja*d*(s*t)/8)*(fx-fy)*(gx-gy) := by
+  rw [ht, hs]
+  ring
+
+/-- Two adjacent electric intensity losses consume the same intermediate
+value; the magnetic multiplier leaves that conditional intensity unchanged. -/
+theorem jointElectricArcTelescopes (a b c : ℝ) :
+    (a-b)+(b-c)=a-c := by ring
+
+/-- The combined second jump-moment constants yield the Taylor bound. -/
+theorem jointElectricMomentCoefficient (b : ℝ) (hb : 0 < b) :
+    (20/b^3+20/(3*b^3))/2 ≤ 14/b^3 := by
+  have hh : 0 < b^3 := by positivity
+  have h : (20/b^3+20/(3*b^3))/2 = (40/3 : ℝ)/b^3 := by
+    field_simp [ne_of_gt hb] <;> ring
+  rw [h]
+  exact div_le_div_of_nonneg_right (by norm_num) (le_of_lt hh)
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+theorem reciprocalTangentNumerator (x u : ℝ) :
+    (x+1)^2-(x+u)*(x+1)+(u-1)*(x+u)=(u-1)^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+theorem mismatchDiagonalGradient (z l f g df dg : ℝ) :
+    z*l^2+(g*df-f*dg)*(-l)+(g*df-f*dg)*(-l) =
+      z*l^2-2*l*(g*df-f*dg) := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- BC3: the shared initial conditional intensity is absent from the
+signed relative loss. The conditional projection argument is in TG65. -/
+theorem balancedPhysicalCellLoss (n d p m : ℝ) :
+    2*(n-d)-(n-p)-(n-m)=p+m-2*d := by ring
+
+/-- Common and relative cell motion have different squared multipliers. -/
+theorem balancedPhysicalCellMultiplier (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
+    (x-y)^2/(x*y)=x/y+y/x-2 := by
+  field_simp [ne_of_gt hx, ne_of_gt hy] <;> ring
+
+/-- The midpoint defect includes both endpoint terms, not just a local
+middle fluctuation. This is the scalar polarized expansion. -/
+theorem physicalCellMidpointSquare (x y z : ℝ) :
+    (x+y-2*z)^2=(x-y)^2+4*(x-z)*(y-z) := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG68: the combined time and spatial reflection reverses the
+curvature contrast and preserves the first contrast. -/
+theorem midpointReflectionParity (a b c d e : ℝ) :
+    (-e)-2*(-c)+(-a) = -(a-2*c+e) ∧ (-d)-(-b) = b-d := by
+  constructor <;> ring
+
+/-- Paired equally weighted histories cancel the signed midpoint defect. -/
+theorem midpointReflectionCancellation (w U : ℝ) :
+    w*U+w*(-U)=0 := by ring
+
+/-- Scalar endpoint contrast in the frozen regular tangent geometry. -/
+theorem midpointEndpointNormalForm (m d s : ℝ) :
+    -((m+d-s)^2-(m-d-s)^2)/2 = -2*(m-s)*d := by ring
+
+/-- Raw midpoint fluctuation and squared conditional mean are distinct. -/
+theorem midpointVarianceSubtraction (q mean variance : ℝ)
+    (h : q = variance+mean^2) : mean^2=q-variance := by linarith
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG69: quartic angular energy is a sum of squared transverse areas. -/
+theorem homogeneousAngularEnergy (a b c d e f : ℝ) :
+    (a*e-b*d)^2+(a*f-c*d)^2+(b*f-c*e)^2 =
+    (a^2+b^2+c^2)*(d^2+e^2+f^2)-(a*d+b*e+c*f)^2 := by ring
+
+/-- The normalized radial trial off-diagonal vanishes at the variational scale.
+This is the denominator-free identity, not a spectral theorem. -/
+theorem homogeneousRadialOffDiagonal (z : ℝ) (hz : z^3 = 2) :
+    -3*z^3+6=0 := by rw [hz]; norm_num
+
+theorem homogeneousRadialUpper (z : ℝ) :
+    13*z/4+21*z/8=47*z/8 := by ring
+
+/-- Exact coherent transition multiplication (TG68 receiver). -/
+theorem homogeneousCoherentTransition (x y : ℝ) :
+    x*y*(x-y)^2*(x-y)^2=(x*y)*(x-y)^4 := by ring
+
+/-- Physical scaling of the quartic term in the reduced model. -/
+theorem homogeneousDilation (s a : ℝ) (hs : s ≠ 0) :
+    a*s^4/s^3=a*s := by field_simp [hs] <;> ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG70: determinant of the two-axis transverse restriction. -/
+theorem adjointTwoAxisDiscriminant (a b d : ℝ) :
+    (a+b)^2-((a-b)^2+4*a*b*d^2)=4*a*b*(1-d^2) := by ring
+
+/-- Numerator of the strict Riccati subsolution residual t/(t+4). -/
+theorem adjointRiccatiSubsolution (t : ℝ) :
+    (t+4)^2-3*(t+4)-t^2-4=5*t := by ring
+
+/-- Conditional adaptation cost, after Minkowski and before integration. -/
+theorem adjointAdaptiveYoung (x y : ℝ) :
+    (x+2*y)^2 ≤ 2*x^2+8*y^2 := by
+  nlinarith [sq_nonneg (x-2*y)]
+
+/-- Conditional-mean estimate plus orthogonal fluctuation. -/
+theorem adjointAdaptiveVariance (eta n m v d : ℝ)
+    (hn : n=m+v) (h : eta*m ≤ 2*d+8*v) :
+    eta*n ≤ 2*d+(8+eta)*v := by
+  rw [hn, mul_add]
+  linarith
+
+/-- Spatial loop assembly with the actual xy multiplicity. -/
+theorem adjointSpatialAssembly (eta n d g v : ℝ)
+    (hv : 0 ≤ v) (he : eta ≤ 2)
+    (h : eta*n ≤ 2*d+(8+eta)*v) (hd : d ≤ 8*g) :
+    eta*n ≤ 16*g+10*v := by
+  have hprod : eta*v ≤ 2*v := mul_le_mul_of_nonneg_right he hv
+  linarith [h,hd,hprod]
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG71: at the putative Riccati crossing s=1, the squared
+root is strictly above (t-1/2)^2. Analytic first crossing in TG71. -/
+theorem neutralScoreCrossingSquare (t : ℝ) :
+    t^2-t+1-(t-1/2)^2=3/4 := by ring
+
+/-- At a critical point of s, the actual scalar curvature is positive
+under the established strict 0<s<1 bounds. -/
+theorem neutralScoreCriticalCurvature (s t : ℝ)
+    (hs0 : 0 ≤ s) (hs1 : s < 1) (ht : 0 < t) :
+    0 < 2*(1-s^2)/t := by
+  have h : 0 < (1-s)*(1+s) :=
+    mul_pos (sub_pos.mpr hs1) (by linarith)
+  have h' : 0 < 1-s^2 := by nlinarith [h]
+  exact div_pos (mul_pos (by norm_num) h') ht
+
+/-- Full local mark after subtracting the aligned reference. The
+same scalar identity applies to s=(t*m)' for the log-coupling tangent. -/
+theorem neutralAlignedMarkSplit (beta m M alpha : ℝ) :
+    beta*(1-m*alpha)-beta*(1-M) =
+      m*(beta*(1-alpha))+beta*(M-m) := by ring
+
+/-- The full generated isotropic score keeps the constant reference
+separate from the actual retained classical deficit and Xi correction. -/
+theorem neutralGeneratedScoreSplit (T t m M : ℝ) :
+    T-t*m=(T-t)-(T*(1-M)-t*(1-m))+T*(1-M) := by ring
+
+/-- Moving marks: common explicit scaling cancels in the ratio after
+the centered expectation. This is the local product-rule algebra of NS1. -/
+theorem neutralPairedMovingMark (a b c d qa qb qc qd ea eb ec ed R : ℝ) :
+    (a-qa+ea)*b+a*(b-qb+eb)-
+      R*((c-qc+ec)*d+c*(d-qd+ed)) =
+    2*(a*b-R*c*d)-(qa*b+a*qb-R*(qc*d+c*qd))+
+      (ea*b+a*eb-R*(ec*d+c*ed)) := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG72: the Gaussian radial moment insertion cancels the leading
+amplitude and multiplies the degree 2k contribution by -k.
+The moment recurrence and compact integration are in the analytical owner. -/
+theorem componentGaussianInsertion (d k m next : ℝ)
+    (h : next = (d/2+k)*m) :
+    (d/2)*m-next = -k*m := by rw [h]; ring
+
+/-- The weighted component derivative partitions the score into the
+classical part and its signed remainder; the common center disappears. -/
+theorem componentCenteredScore (a b r s mu : ℝ)
+    (h : a = mu*b) :
+    a*r+b*s-mu*b*r = b*s := by rw [h]; ring
+
+/-- TG72 paired mark product: the common explicit scale cancels, but
+both geometry-dependent mark offsets survive. -/
+theorem componentMovingMark (u v q r e f : ℝ) :
+    (u-q+e)*v+u*(v-r+f)-2*u*v =
+      -(q*v+u*r)+(e*v+u*f) := by ring
+
+/-- Rough budget absorption at order two, after the analytic log estimate. -/
+theorem componentRoughScoreAbsorption (b l x : ℝ)
+    (hb : 0 < b) (hl : b ≤ l) (hx : 0 ≤ x) :
+    b^2*x ≤ l^2*x := by
+  have hl0 : 0 ≤ l := le_trans (le_of_lt hb) hl
+  have hsq : b^2 ≤ l^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hl) (add_nonneg hl0 (le_of_lt hb))]
+  exact mul_le_mul_of_nonneg_right hsq hx
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG73: the exact primal-dual scalar energy, once the block constraints
+and saturation have been established in the analytical owner. -/
+theorem antipodalStarDualSaturation (m s q : ℝ)
+    (h : q = s) : m-q/2 = m-s/2 := by rw [h]
+
+/-- Complete neighbouring classical profile, including every affected
+singleton and untouched plaquette. -/
+theorem antipodalCompleteProfile (c t : ℝ) :
+    32*(1-c)*(c+2)+24*(1-c)+24*(1-t) =
+      (1-c)*(32*c+88)+24*(1-t) := by ring
+
+/-- Even branch simplification. -/
+theorem antipodalEvenProfile (c : ℝ) :
+    (1-c)*(32*c+88)+24*(1-c) = (1-c)*(32*c+112) := by ring
+
+/-- Odd branch cannot lower the complete profile on the admitted curve. -/
+theorem antipodalOddSlope (c s : ℝ)
+    (hc : 0 ≤ c) (hs : 0 < s) (hcs : c ≤ s) :
+    0 < (64*c+56)*s-24*c := by
+  nlinarith [mul_nonneg hc (le_of_lt hs)]
+
+/-- Replacing a smooth classical trial by its true minimum moves the
+difference into the same signed residual, not a second score. -/
+theorem antipodalScoreReplacement (u a m r : ℝ) :
+    u-a-r = u-m-(r+a-m) := by ring
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG74: the two real coordinates of a cubic-root character retain
+the full norm; zero is not the unit neutral phase. -/
+theorem cyclicThreeWeightNorm (a b c : ℝ) :
+    (a-c)^2-(a-c)*(b-c)+(b-c)^2 =
+      ((a-b)^2+(a-c)^2+(b-c)^2)/2 := by ring
+
+/-- Multiplication of conjugate-character coordinates in R[zeta]. -/
+theorem cyclicEisensteinNormProduct (a b c d : ℝ) :
+    (a*c-b*d)^2-(a*c-b*d)*(a*d+b*c-b*d)+(a*d+b*c-b*d)^2 =
+      (a^2-a*b+b^2)*(c^2-c*d+d^2) := by ring
+
+/-- Sharp three-weight contraction after clearing the positive
+denominators. The original cut measure is handled in TG74/ZC1. -/
+theorem cyclicSharpCutNumerator (R t : ℝ)
+    (hR : 1 ≤ R) (ht : 1 ≤ t) (htR : t ≤ R) :
+    (R+2)^2*(R^2+1+t^2-R-t-R*t) ≤ (R-1)^2*(R+1+t)^2 := by
+  have h1 : 0 ≤ (R-1)^2*(R+1) :=
+    mul_nonneg (sq_nonneg _) (by linarith)
+  have h2 : 0 ≤ (2*R+1)*(R-t) :=
+    mul_nonneg (by linarith) (sub_nonneg.mpr htR)
+  have h3 : 0 ≤ 3*(t-1)*((R-1)^2*(R+1)+(2*R+1)*(R-t)) :=
+    mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr ht))
+      (add_nonneg h1 h2)
+  have he :
+      (R-1)^2*(R+1+t)^2-(R+2)^2*(R^2+1+t^2-R-t-R*t) =
+      3*(t-1)*((R-1)^2*(R+1)+(2*R+1)*(R-t)) := by ring
+  apply sub_nonneg.mp
+  rw [he]
+  exact h3
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG75: sorted square-root orbit polynomial, before normalization. -/
+theorem cyclicEndpointLowerPolynomial (u v z : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hz : 0 ≤ z) :
+    0 ≤ u^4+5*u^3*v+6*u^3*z+5*u^2*v^2+14*u^2*v*z+
+      5*u^2*z^2+6*u*v^2*z+5*u*v*z^2+4*v^3*z+5*v^2*z^2 := by
+  positivity
+
+/-- Weighted Cauchy identity for the upper phase bound. -/
+theorem cyclicEndpointUpper (a c : ℝ) :
+    (2*a+c)^2 ≤ (9/2)*(a^2+2*c^2) := by
+  nlinarith [sq_nonneg (a-4*c)]
+
+/-- Convert the original two and three thermal moments into defects. -/
+theorem cyclicEndpointDefect (p q : ℝ)
+    (hlo : p^2 ≤ q) (hhi : q ≤ p) :
+    1-p ≤ 1-q ∧ 1-q ≤ 2*(1-p)-(1-p)^2 := by
+  constructor
+  · linarith
+  · nlinarith
+
+/-- Excited score coefficient bound in the exact signed comparison. -/
+theorem cyclicEndpointScoreCoefficient (e w c : ℝ)
+    (hw : 0 ≤ w) (hw' : w ≤ e) (hc : 0 ≤ c) (hc' : c ≤ e) :
+    |w-c| ≤ e := by
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG76: weighted complete profile is exactly linear in the two bare
+couplings after the original constrained component minima. -/
+theorem weightedAntipodalProfile (b s c m : ℝ) :
+    b*(24*(1-c)+12*(1-c)+12*(1-m))+
+      s*(8*(1-c)*(4*c+5)+12*(1-c)+12*(1-m)) =
+    b*(36*(1-c)+12*(1-m))+s*((1-c)*(32*c+52)+12*(1-m)) := by ring
+
+/-- Complete odd-branch spatial slope, not the isolated root-star slope. -/
+theorem weightedAntipodalSpatialSlope (c t : ℝ)
+    (hc : 0 ≤ c) (ht : 0 < t) (hct : c ≤ t) :
+    0 < (64*c+20)*t-12*c := by
+  nlinarith [mul_nonneg hc (le_of_lt ht)]
+
+theorem weightedAntipodalTemporalSlope (c t : ℝ)
+    (ht : 0 < t) (hct : c ≤ t) :
+    0 < 36*t-12*c := by linarith
+
+/-- Numerator factor on the strict regular even branch. -/
+theorem anisotropicEntropyFactor (u y : ℝ)
+    (hu : 0 ≤ u) (hu' : u < 1) (hy : 0 ≤ y) (hy' : y ≤ 1/3) :
+    0 < 4*u^2*y-3*u*y-u+2 := by
+  have h1 : 0 ≤ u^2*y := mul_nonneg (sq_nonneg _) hy
+  have h2 : 0 ≤ u*(1-3*y) := mul_nonneg hu (by linarith)
+  nlinarith
+
+/-- Complete leading small-angle coefficient numerator is strictly negative. -/
+theorem anisotropicCompleteWeakAngle (x : ℝ) (hx : 0 ≤ x) :
+    2*(1-x)-(9/2)*(1+2*x) < 0 := by linarith
+
+end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG77: polynomial upper envelope of the purity-weighted likelihood norm. -/
+theorem thermalPurityLikelihoodEnvelope (u : ℝ) (hu : 0 ≤ u) :
+    u^3*(1-u) ≤ 27/256 := by
+  have h : 0 ≤ (u-3/4)^2*(u^2+u/2+3/16) :=
+    mul_nonneg (sq_nonneg _) (by positivity)
+  calc
+    u^3*(1-u) = 27/256-(u-3/4)^2*(u^2+u/2+3/16) := by ring
+    _ ≤ 27/256 := by linarith
+
+/-- CE1: normalization correction is retained in the vacuum score evolution. -/
+theorem vacuumConnectedNormalization (t m e r : ℝ) :
+    t*(e-t*m^2-r)+(t*m)^2 = t*(e-r) := by ring
+
+/-- CE3: short/long normalization after conversion to the actual purity defect. -/
+theorem topologyConnectedNormalization (t q m e r : ℝ) :
+    q*(2*t*(e-t*m^2-r)-(2*t*m)^2) =
+      2*t*q*(e-r)-(3/2)*q*(2*t*m)^2 := by ring
+
+/-- Both longer-time and normalization terms are favorable in the upper curvature. -/
+theorem topologyCompensatingTails (t q r v : ℝ)
+    (ht : 0 ≤ t) (hq : 0 ≤ q) (hr : 0 ≤ r) :
+    -2*t*q*r-(3/2)*q*v^2 ≤ 0 := by
+  have h1 : 0 ≤ 2*t*q*r := by positivity
+  have h2 : 0 ≤ (3/2 : ℝ)*q*v^2 := by positivity
+  linarith
+
+end DASHI.YM.ScalarScoreTime

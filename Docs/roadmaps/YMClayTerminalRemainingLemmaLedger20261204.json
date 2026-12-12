@@ -2329,5 +2329,136 @@
     "verification": "local rational flat source replay; analytic and kernel acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "latestMarkedElectricTail20261213": {
+    "entryHead": "2f38ea2ac07f37594cd5f323725d9ec2fc223974",
+    "date": "2026-12-13",
+    "owner": "Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md#13-december-2026--all-representation-isotropic-electric-response-on-the-original-marked-law",
+    "status": "partialPaid",
+    "scope": "SU2 original finite Wilson path, admitted polynomial bounded calibrated marks and logarithmic beta calendar",
+    "derived": "All-representation Riccati score bound; pointwise electric score tail <=40 exp(2 beta)(N+1)^3 2^-N; full signed normalized marked tail superpolynomially small with N~log(1/a)^2.",
+    "remaining": "L5-active actual full retained electric/magnetic and moving-mark response at common positive physical rate (or existing sufficient route), same-source B1/B3, A/C applicability, all-group G1 and V1. No new mandatory reduced or RG gate.",
+    "reportedUnrecovered": "Complete newer shared-edge and nonconstant-mode proof bodies; no theorem or commit provenance assigned.",
+    "validation": "106 exact controls, 27151 numerical Bessel ratio checks; no kernel or continuous Wilson acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestElectricBridge20261213": {
+    "entryHead": "df14feea9da797f11733eab6b5043b152d9df7c3",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg5558--exact-positive-electric-subdivision-and-volume-free-physical-vacuum-fluctuation-budget-13-december-2026",
+    "derived": "Original SU2 electric positive jump generator and exact vacuum-normalized electric bridge; EB2 integral D_A=1-rho^2; EB3 volume-free averaged bilinear fluctuation, EB4 combined isotropic vacuum-relative response and superpolynomial operator tail.",
+    "remaining": "Complete actual signed retained magnetic/electric vacuum-potential/asymmetric current pairing; physical clock if optional stationary route used; direct original periodic P.408 L5 common rate or existing sufficient route; selected donor semantic applicability, all-group scope and acceptance. B1/B3 source adapters at existing audited scope.",
+    "limitations": "No periodic-to-stationary substitution, no physical rate or full-lattice equilibrium check; log prefactors not paid at physical clock.",
+    "validation": "320 exact +25 numerical Bessel +33 finite loop diagnostics; diagram inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestJointElectricMagnetic20261213": {
+    "entryHead": "1dd710637578a6996c95f6f37dac698d4443ed48",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg5962--joint-magneticelectric-log-amplitude-cancellation-on-the-original-periodic-marked-law-13-december-2026",
+    "derived": "JS1–4 exact magnetic log-ratio transport and joint original periodic score, common linear asymmetric current and quadratic potential asymmetry cancel; JS5 original blank-arc telescoped bilinear bound independent of volume and arc count; JS6–7 quantitative actual single-link jump-moment mismatch.",
+    "remaining": "Actual signed complete periodic L5 normalized retained response: symmetric geometric-mean potential, higher-order asymmetry and actual generator mismatch, endpoints/contact/moving marks and witness-relative/physical-clock control. These are parts of same signed response, not independent mandatory lemmas. B1/B3 adapters at prior audited scope; A/C applicability, G1 and V1 separate.",
+    "limitations": "No sign or common rate, no assumption E=A, no pointwise small jump-measure ratio, no bound of conditional intensity drops by JF1 D_j, no full lattice equilibrium or continuum acceptance.",
+    "validation": "24817 counted finite controls, including 768 exact rational edge identities and 2 exact initial Bessel enclosures, both arcs and magnetic contacts, even-increment finite SU2 five-placement ratio replay; diagram inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestBalancedPhysicalCell20261213": {
+    "entryHead": "bf1635dbe4f5742c4c3011d0fcc4f36e2a7a3776",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg6567--fixed-physical-cell-cancel-the-common-conditional-loss-before-testing-the-relative-midpoint-defect-13-december-2026",
+    "derived": "BC1–5 original two-arc physical cell conditional losses, exact E=2L0-L+-L-, closure covariance and sharp fixed-period slow countercontrol, literal endpoint contrast/conditional midpoint defect on actual full bridge with coherent padding.",
+    "remaining": "Strict common positive signed relative midpoint excess on hypothetical late slow neutral witness, or direct original L5/existing sufficient route. Do not impose an independent pair-channel gap or common loss criterion. Existing full-theorem group/source/donor and acceptance scope unchanged.",
+    "limitations": "Fixed-period slow control is not a Wilson counterexample; no lower bound on actual interacting midpoint defect after padding, no physical rate or kernel acceptance.",
+    "validation": "1132 exact rational and 12 finite SU2 loop controls PASS; inspected diagram; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false,
+    "integrationHead": "429c09e895e285a58a23498b347b2eaa0b4bee6c",
+    "concurrentSupportingRefinements": "TG63–64 JS8–11 retained; improved jump dominance and signed joint mismatch diagonal readout only."
+  },
+  "latestMidpointReflection20261213": {
+    "entryHead": "53ae539db62337c0f4a597f1c74ba579f38de761",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg68--one-complete-five-placement-bridge-and-regular-reflection-cancellation",
+    "derived": "Common fully padded five-placement bridge and exact full Wilson spatial/time reflection cancellation; regular SU2 six-staple frozen fibre cancellation; raw conditional variance is subtracted.",
+    "remaining": "Actual integrated signed coherent witness-relative loss, or existing sufficient L5 route.",
+    "validation": "864 reflected-pair, 66 five-placement, 2 symbolic controls and five continuous frozen-fibre diagnostics; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestNeutralSingletonScore20261213": {
+    "entryHead": "db47785a678aeec5e53f7dce166e6cdad7670a74",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg71--exact-neutral-singleton-elimination-and-second-order-isotropic-score-cancellation",
+    "derived": "Exact radial/angle covariance, strict Riccati sign, regular O(beta^-2) generated isotropic score, moving-mark tangent and complete NS1 paired ratio for literal singleton-admitted marks.",
+    "remaining": "Actual witness-relative collective signed neutral response, all-group/source scope and physical clock; no L5 promotion.",
+    "validation": "3675 local controls; Lean scalar source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCompleteComponentNeutralScoreTG72": {
+    "entryHead": "477f2046af2c21393d0fe9ad7be7d0d8e1e95e65",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg72--complete-p98-component-score-and-marked-tangent-cancellation",
+    "derived": "Complete weighted singleton/root-star coupling score and marked tangent entropy cancellation; regular beta^-2 and global original distinct-factor moment envelopes CS1–4.",
+    "remaining": "Actual signed collective normalized neutral response relative to D on the physical clock; L5 open.",
+    "validation": "1188 local checks; SVG rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAntipodalClassicalTG73": {
+    "entryHead": "c88f5fda0fcc4c0b426c48f5fde8cae9d2d9d286",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg73--antipodal-five-exact-nonlinear-classical-star-dual-and-complete-retained-profile-response",
+    "derived": "Exact SU2 regular quaternion star dual, chiral antipodal branch minimum and literal complete retained one/two-root profile AP1–3; neighbouring terms reverse isolated descending slope.",
+    "remaining": "Actual signed normalized collective response E[Phi A_min], geometry-dependent mark offsets and physical midpoint margin; no gap or intrinsic scale proved.",
+    "validation": "3564 local checks, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestCyclicCollectiveScoreTG74": {
+    "entryHead": "c1acdabdb01f9936303e24aad7d3bca76438ced4",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg74--conjugate-c3-phase-and-antipodal-action-square-collective-cubic-score-across-disjoint-retained-cuts",
+    "derived": "Actual C3/antipodal arm source equivariance; complete disjoint-cut cyclic phase transport with sharp modulus, cubic score at most one cut deleted, conjugate quadratic offsets, exact gauge cycle zero screen.",
+    "remaining": "Joint full-width coherent signed response relative to D on original retained law and positive physical-time midpoint margin; L5 open.",
+    "validation": "9411 exact local controls, exact script/SVG Git blobs, rendered and inspected; Lean scalar source-written only; no kernel/CI.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestPhysicalCyclicEndpointTG75": {
+    "entryHead": "66127b23eaa4a85cd177d8c6741638feff4b0f22",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg75--cyclic-endpoint-phase-and-original-physical-thermal-purity-signed-response-comparison",
+    "derived": "Exact complete endpoint C3 affinity Tr A^3 and sharp square-root/probability phase comparison with two-copy purity; signed derivative and excited-score comparison EP1–4.",
+    "remaining": "Actual coherent neutral interaction and strict physical attenuation; neither endpoint purity nor marked midpoint margin paid.",
+    "validation": "11961 exact local checks; checker/SVG blob matches; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAnisotropicW8TG76": {
+    "entryHead": "0d7cfca6b3e6a677857daec42ad242e42e54d110",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg76--actual-w8-anisotropic-spatial-score-weighted-antipodal-determinant-and-full-neighbouring-response",
+    "derived": "Actual W8 conditional anisotropic score AS1–2; weighted complete classical profile AS3–4, exact even-branch Hessian determinant and competing full leading entropy signs. Existing anchor sign reconciled.",
+    "remaining": "Full signed coherent vacuum-relative interaction at physical scale (or direct marked physical margin); local entropy or classical profile signs do not establish it.",
+    "validation": "13913 exact local checks; checker/SVG byte matches; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestConnectedThermalTG77": {
+    "entryHead": "796ebfbfc2539b31a2ccfac407acfd59772aa2a0",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg77--connected-vacuum-relative-and-topology-score-evolution-with-signed-compensating-tails",
+    "derived": "CE1–2 actual vacuum-relative connected response with negative vacuum mixing, original anchor extensive cancellation; CE3–5 exact short/long purity curvature and global inherited exceptional payment, retained endpoint and one-point score attachment.",
+    "remaining": "Actual coherent good-region signed integral including compensating tails or direct physical marked common rate; no uniform physical attenuation or continuum gap.",
+    "validation": "6291 exact local finite controls; checker/SVG blob identity, rendered and inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

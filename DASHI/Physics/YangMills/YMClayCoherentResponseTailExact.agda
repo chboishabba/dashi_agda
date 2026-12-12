@@ -362,3 +362,74 @@ sheetSlowModeSurvives a b c r aNN bNN cNN rOne cb =
       ≤ (((a * a) + (twoQ * a) * b) + b * b) + shift
     shifted = QP.+-mono-≤ summed QP.≤-refl
   in C.transport-≤ (Ring.solve-∀ a c r) (Ring.solve-∀ a b c r) shifted
+
+
+------------------------------------------------------------------------
+-- P.408 BA24–26: complete temporal slice RG, dimensionless midpoint
+-- kinetic geometry. The conditional integral and action-moment transfer
+-- are analytical source, not consequences of rational identities alone.
+-- Johl Brown / DASHI, ChatGPT-assisted. No isotropic gap or kernel receipt.
+------------------------------------------------------------------------
+
+midpointKinetic : ℚ → ℚ
+midpointKinetic r = twoQ * (1ℚ - r)
+
+midpointPairDeficit : ℚ → ℚ → ℚ
+midpointPairDeficit r b = twoQ * (1ℚ - r * b)
+
+midpointChordCost : ℚ → ℚ
+midpointChordCost r = 1ℚ - r * r
+
+midpointPairMinusKinetic : ∀ r b →
+  midpointPairDeficit r b - midpointKinetic r
+  ≡ (twoQ * r) * (1ℚ - b)
+midpointPairMinusKinetic r b = Ring.solve-∀ r b
+
+midpointPairMinusAlignmentLoss : ∀ r b →
+  midpointPairDeficit r b - (1ℚ - b)
+  ≡ r * (1ℚ - b) + (1ℚ - r) * (1ℚ + b)
+midpointPairMinusAlignmentLoss r b = Ring.solve-∀ r b
+
+midpointKineticMinusChord : ∀ r →
+  midpointKinetic r - midpointChordCost r ≡ (1ℚ - r) * (1ℚ - r)
+midpointKineticMinusChord r = Ring.solve-∀ r
+
+midpointPairMinusKineticNN : ∀ r b →
+  0ℚ ≤ r → 0ℚ ≤ 1ℚ - b →
+  0ℚ ≤ midpointPairDeficit r b - midpointKinetic r
+midpointPairMinusKineticNN r b rNN bNN =
+  subst (λ x → 0ℚ ≤ x) (sym (midpointPairMinusKinetic r b))
+    (C.mul-nonNeg (C.mul-nonNeg twoNN rNN) bNN)
+
+midpointPairMinusAlignmentLossNN : ∀ r b →
+  0ℚ ≤ r → 0ℚ ≤ 1ℚ - r → 0ℚ ≤ 1ℚ - b → 0ℚ ≤ 1ℚ + b →
+  0ℚ ≤ midpointPairDeficit r b - (1ℚ - b)
+midpointPairMinusAlignmentLossNN r b rNN rCap bCap bFloor =
+  subst (λ x → 0ℚ ≤ x) (sym (midpointPairMinusAlignmentLoss r b))
+    (addNN (C.mul-nonNeg rNN bCap) (C.mul-nonNeg rCap bFloor))
+
+
+------------------------------------------------------------------------
+-- BA27–29: the exterior Gram area is preserved along a relative
+-- boundary-source interpolation B + t v. This is the denominator-free
+-- geometry behind the transverse one-link curvature estimate; it is not
+-- the analytical SU(2) conditional variance estimate or an L5 proof.
+------------------------------------------------------------------------
+
+relativeSourceGramArea : ∀ b d v t →
+  (b + (twoQ * t) * d + (t * t) * v) * v -
+    (d + t * v) * (d + t * v)
+  ≡ b * v - d * d
+relativeSourceGramArea b d v t = Ring.solve-∀ b d v t
+
+
+------------------------------------------------------------------------
+-- BA33–35: scalar square identity underlying the joint spatial-relative
+-- and odd-slice coercivity estimate. The compact filling, chart Hessian,
+-- and covariance localization remain ordinary analytic source results.
+------------------------------------------------------------------------
+
+jointRelativeTemporalSquare : ∀ w u →
+  twoQ * ((w - u) * (w - u)) + twoQ * (u * u) - w * w
+  ≡ (w - twoQ * u) * (w - twoQ * u)
+jointRelativeTemporalSquare w u = Ring.solve-∀ w u

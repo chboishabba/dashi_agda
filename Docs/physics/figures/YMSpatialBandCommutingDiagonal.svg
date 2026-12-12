@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="t d">
+<title id="t">Exact commuting diagonal in the Wilson spatial-band curvature</title>
+<desc id="d">The coherent scalar branch and orientation doublet have positive log-ratio curvature near zero momentum, even though their three by three matrices commute along the equal-momentum line. Curvature is a derivative at the temporal anchor, not an isotropic mass gap.</desc>
+<rect width="880" height="440" fill="#fff"/><g font-family="DejaVu Sans,sans-serif" fill="#1e293b">
+<text x="30" y="39" font-size="22" font-weight="bold">Commuting geometry does not guarantee physical loss</text>
+<text x="30" y="64" font-size="14">Actual SB3 second derivative at s = 0, divided by beta in the large-beta limit.</text>
+<path d="M85 319.00H600" stroke="#cbd5e1"/><text x="75" y="323.00" text-anchor="end" font-size="12">-0.02</text>
+<path d="M85 297.67H600" stroke="#cbd5e1"/><text x="75" y="301.67" text-anchor="end" font-size="12">0.00</text>
+<path d="M85 244.33H600" stroke="#cbd5e1"/><text x="75" y="248.33" text-anchor="end" font-size="12">0.05</text>
+<path d="M85 191.00H600" stroke="#cbd5e1"/><text x="75" y="195.00" text-anchor="end" font-size="12">0.10</text>
+<path d="M85 137.67H600" stroke="#cbd5e1"/><text x="75" y="141.67" text-anchor="end" font-size="12">0.15</text>
+<rect x="85" y="95" width="515" height="240" fill="none" stroke="#64748b"/>
+<path d="M85.00,117.35 L90.15,117.40 L95.30,117.55 L100.45,117.80 L105.60,118.15 L110.75,118.60 L115.90,119.15 L121.05,119.80 L126.20,120.54 L131.35,121.38 L136.50,122.32 L141.65,123.35 L146.80,124.48 L151.95,125.70 L157.10,127.02 L162.25,128.42 L167.40,129.91 L172.55,131.50 L177.70,133.16 L182.85,134.92 L188.00,136.75 L193.15,138.67 L198.30,140.66 L203.45,142.73 L208.60,144.88 L213.75,147.10 L218.90,149.40 L224.05,151.76 L229.20,154.18 L234.35,156.67 L239.50,159.22 L244.65,161.84 L249.80,164.50 L254.95,167.22 L260.10,170.00 L265.25,172.82 L270.40,175.68 L275.55,178.59 L280.70,181.54 L285.85,184.53 L291.00,187.54 L296.15,190.59 L301.30,193.67 L306.45,196.78 L311.60,199.90 L316.75,203.04 L321.90,206.20 L327.05,209.38 L332.20,212.56 L337.35,215.75 L342.50,218.94 L347.65,222.13 L352.80,225.32 L357.95,228.50 L363.10,231.67 L368.25,234.83 L373.40,237.97 L378.55,241.10 L383.70,244.20 L388.85,247.28 L394.00,250.33 L399.15,253.35 L404.30,256.33 L409.45,259.28 L414.60,262.19 L419.75,265.06 L424.90,267.88 L430.05,270.65 L435.20,273.37 L440.35,276.04 L445.50,278.65 L450.65,281.20 L455.80,283.69 L460.95,286.12 L466.10,288.48 L471.25,290.77 L476.40,292.99 L481.55,295.14 L486.70,297.21 L491.85,299.21 L497.00,301.12 L502.15,302.96 L507.30,304.71 L512.45,306.38 L517.60,307.96 L522.75,309.45 L527.90,310.86 L533.05,312.17 L538.20,313.39 L543.35,314.52 L548.50,315.55 L553.65,316.49 L558.80,317.33 L563.95,318.08 L569.10,318.72 L574.25,319.27 L579.40,319.72 L584.55,320.07 L589.70,320.32 L594.85,320.47 L600.00,320.52" stroke="#0f766e" stroke-width="3" fill="none"/><path d="M85.00,269.73 L90.15,269.74 L95.30,269.78 L100.45,269.84 L105.60,269.93 L110.75,270.04 L115.90,270.18 L121.05,270.34 L126.20,270.53 L131.35,270.74 L136.50,270.97 L141.65,271.23 L146.80,271.51 L151.95,271.82 L157.10,272.15 L162.25,272.50 L167.40,272.87 L172.55,273.27 L177.70,273.68 L182.85,274.12 L188.00,274.58 L193.15,275.06 L198.30,275.56 L203.45,276.08 L208.60,276.61 L213.75,277.17 L218.90,277.74 L224.05,278.33 L229.20,278.94 L234.35,279.56 L239.50,280.20 L244.65,280.85 L249.80,281.52 L254.95,282.20 L260.10,282.89 L265.25,283.60 L270.40,284.31 L275.55,285.04 L280.70,285.78 L285.85,286.52 L291.00,287.28 L296.15,288.04 L301.30,288.81 L306.45,289.59 L311.60,290.37 L316.75,291.15 L321.90,291.94 L327.05,292.74 L332.20,293.53 L337.35,294.33 L342.50,295.13 L347.65,295.92 L352.80,296.72 L357.95,297.52 L363.10,298.31 L368.25,299.10 L373.40,299.89 L378.55,300.67 L383.70,301.44 L388.85,302.21 L394.00,302.98 L399.15,303.73 L404.30,304.48 L409.45,305.21 L414.60,305.94 L419.75,306.66 L424.90,307.36 L430.05,308.06 L435.20,308.74 L440.35,309.40 L445.50,310.05 L450.65,310.69 L455.80,311.32 L460.95,311.92 L466.10,312.51 L471.25,313.09 L476.40,313.64 L481.55,314.18 L486.70,314.70 L491.85,315.19 L497.00,315.67 L502.15,316.13 L507.30,316.57 L512.45,316.99 L517.60,317.38 L522.75,317.76 L527.90,318.11 L533.05,318.44 L538.20,318.74 L543.35,319.02 L548.50,319.28 L553.65,319.52 L558.80,319.73 L563.95,319.91 L569.10,320.07 L574.25,320.21 L579.40,320.32 L584.55,320.41 L589.70,320.47 L594.85,320.51 L600.00,320.52" stroke="#475569" stroke-width="3" stroke-dasharray="8 4" fill="none"/>
+<text x="85" y="355" font-size="13">0</text>
+<text x="600" y="355" text-anchor="end" font-size="13">π</text>
+<text x="342.5" y="375" text-anchor="middle" font-size="14">Equal lattice momenta (q, q, q)</text>
+<text x="93" y="109.35" font-size="13" fill="#0f766e">71/420</text>
+<text x="93" y="261.73" font-size="13">11/420</text>
+<text x="592" y="311.52" text-anchor="end" font-size="13">−3/140</text>
+<path d="M625 119h30" stroke="#0f766e" stroke-width="3"/><text x="662" y="123" font-size="13">Coherent scalar</text>
+<path d="M625 151h30" stroke="#475569" stroke-width="3" stroke-dasharray="8 4"/><text x="662" y="155" font-size="13">Orientation doublet</text>
+<text x="625" y="200" font-size="13" font-weight="bold">Positive curvature</text>
+<text x="625" y="222" font-size="13">increases the normalized</text>
+<text x="625" y="241" font-size="13">excited transfer ratio:</text>
+<text x="625" y="260" font-size="13">the anchor gap decreases.</text>
+<text x="625" y="298" font-size="13">Fixed physical momenta</text>
+<text x="625" y="317" font-size="13">approach q = 0.</text>
+<text x="30" y="411" font-size="14" font-weight="bold">The matrices commute on this line. The scalar interaction still consumes gap.</text>
+<text x="30" y="432" font-size="12">No bound on the full restoration integral to s = beta or on the isotropic continuum mass follows.</text>
+</g></svg>
