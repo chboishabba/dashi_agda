@@ -1,4 +1,12 @@
 
+### 13 December 2026 — current exact remaining L5 lemma (no additional terminal)
+
+
+**13 December 2026 — original marked electric representation-tail payment.** [Thermal E1–E5](../physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md#13-december-2026--all-representation-isotropic-electric-response-on-the-original-marked-law) recovers the supplied SU2 all-order Riccati bound, with complete electric/magnetic tangent on the same original transfer. For a literal bounded signed mark, the discarded electric insertion satisfies ||r_N||inf<=40 exp(2 beta)(N+1)^3 2^-N for N>=3beta; Cov(F,r_N) costs at most 2||F||inf times this bound, including both arcs. On the admitted log calendar with polynomial mark caps the full-volume error is superpolynomial at N~log(1/a)^2. No sign on the retained electric-minus-magnetic response. Reduced SU2 constant-mode oscillator confinement yields a singlet gap scaling as kappa^(1/3)~g^(2/3)/ell, not a uniform infinite-volume threshold; classical Lüscher/Simon attribution. Complete newer reported shared-edge/nonconstant-mode proof bodies not recovered; do not promote them. Exact dynamic remaining lemma: actual full normalized marked L5-active rate with retained interactions, or any existing sufficient route. No additional mandatory physical-depth/zero-mode criterion. 106 exact and 27151 numerical controls executed; no formal kernel/CI/master. Both flags false.
+
+B01/B03 remain the single dynamic endpoint, with B02's conditional UV and electric-tail payments at admitted scope only; B04/B05 same-source dense-mark and continuum correspondence, A/C, G1 and V1 are not discharged. Earlier broader rows remain dependencies or alternative methods, not new mandatory tasks.
+
+
 ## CURRENT CONTROLLING B FREEZE — 8 December 2026 (supersedes older work-package priorities)
 
 

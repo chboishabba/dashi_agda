@@ -2329,5 +2329,18 @@
     "verification": "local rational flat source replay; analytic and kernel acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "latestMarkedElectricTail20261213": {
+    "entryHead": "2f38ea2ac07f37594cd5f323725d9ec2fc223974",
+    "date": "2026-12-13",
+    "owner": "Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md#13-december-2026--all-representation-isotropic-electric-response-on-the-original-marked-law",
+    "status": "partialPaid",
+    "scope": "SU2 original finite Wilson path, admitted polynomial bounded calibrated marks and logarithmic beta calendar",
+    "derived": "All-representation Riccati score bound; pointwise electric score tail <=40 exp(2 beta)(N+1)^3 2^-N; full signed normalized marked tail superpolynomially small with N~log(1/a)^2.",
+    "remaining": "L5-active actual full retained electric/magnetic and moving-mark response at common positive physical rate (or existing sufficient route), same-source B1/B3, A/C applicability, all-group G1 and V1. No new mandatory reduced or RG gate.",
+    "reportedUnrecovered": "Complete newer shared-edge and nonconstant-mode proof bodies; no theorem or commit provenance assigned.",
+    "validation": "106 exact controls, 27151 numerical Bessel ratio checks; no kernel or continuous Wilson acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

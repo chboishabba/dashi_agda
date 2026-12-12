@@ -345,3 +345,18 @@ theorem sharedRetainedDeckCancel (p m : ℝ) (h : p = m) :
     2*p-(p+m) = 0 := by rw [h]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Scalar first-crossing barrier in the Bessel ratio proof.
+The analytic Riccati argument is in thermal E2. -/
+theorem electricRatioBarrier (alpha invbeta c : ℝ)
+    (ha : 0 ≤ alpha) (ha2 : alpha ≤ 2)
+    (hb : invbeta ≤ 1/4) (hc : 1 ≤ c) :
+    -8*c + alpha^2 + 4*invbeta ≤ -3 := by
+  have hs : 0 ≤ (2-alpha)*(2+alpha) :=
+    mul_nonneg (by linarith) (by linarith)
+  nlinarith
+
+end DASHI.YM.ScalarScoreTime
