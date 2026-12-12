@@ -409,10 +409,9 @@ module DenseBank164 where
   rowPaidComplete bs false h =
     carryComplete false bs true
       (trans (sym (NatP.+-identityʳ (count bs))) h) , refl
-  rowPaidComplete bs true h with count bs in eq
-  ... | zero = carryComplete false bs false eq , refl
-  ... | suc n with h
-  ...   | ()
+  rowPaidComplete bs true h =
+    carryComplete false bs false
+      (NatP.suc-injective (trans (NatP.+-comm one (count bs)) h)) , refl
 
 
   -- The existing final root pin is an original constraint, not
