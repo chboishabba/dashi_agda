@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 56 — 13 December 2026
+
+Literal centre selection excludes uncharged inter-block mass entries absent matching scalar/source charge. Original diagonal up and triangular down Y yield Im(H12 H23 H31)=-b d e f² Im c with H=YY*, and det[H_u,H_d]=2i(1-4)(4-9)(9-1) Im(H12 H23 H31). Actual phase numerator 10sqrt7-2>0 proves nonzero signed CP-odd comparator invariant. Common unitary weak basis preserves it; no physical CP prediction, kinetic calibration or repair of existing CKM mismatch.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 ### Whole-manuscript pass 55 — prediction boundary retained
 
 The finite CKM mismatch remains a central negative result, not a parameter-selection task. #1106 split first-Tits/trinification algebra is a donor only; no calibrated common kinetic metric, weak-basis eigenspaces, independent mass or complex phase is furnished by algebraic rank alone. The existing actual finite operators remain the computational owner. No newly inspected specialist result resolves these physical inputs. [Whole manuscript scope](../WholeManuscriptScope20261212.md).

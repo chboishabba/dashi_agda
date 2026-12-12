@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 56 — 13 December 2026
+
+Original F8 X_j=1/2 int(A|v|²+B|v'|²), v=partial_t^j H_nn. FTC gives v(0)=L^-1 int v-int(1-x/L)v'. Actual collar A>=6/875,B>=3/625,L=1/2 imply |v(0)|²<=2[1/(aL)+L/(3b)]X_j=5875/9 X_j, 44% below prior worst constant 3500/3. Actual X_j and normal regularity remain unpaid; preserve adverse three-grid result.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 ### Whole-manuscript pass 55 — original F8 normal-graph evidence
 
 Merged #1547 4733536e owns the original GN operator L=-partial_t(A partial_t)+partial_n(B partial_n)-C, actual off-shell characteristic defect identity and differentiated normal energies with separately signed boundary fluxes. Its H-derived wall Hnn/Htt three-grid diagnostic at k=10 is nonmonotone even as interior Hn-V falls; fourth-normal stencil bound and actual trace/residual enclosures cannot be inferred from these runs. Preserve actual higher graph, full scalar/longitudinal joint range, same-source nonlinear physical stability and native acceptance, not a new independent H7 postulate. [Actual roadmap](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).

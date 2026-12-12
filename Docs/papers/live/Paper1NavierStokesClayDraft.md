@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 56 — 13 December 2026
+
+On the same original Leray subsequence ||f_NR||²<=4K E_NR D_N by min<=geometric mean and AM–GM. Split E_NR<=eps from its complement whose time measure vanishes as R→infty by strong velocity L2. This gives mu(I)<=4K E0 C_D, C_D=lim_delta↓0 limsup_N sup_{|A|<=delta} int_A D_N, on admitted norm-measure interval. Equiintegrable dissipation removes weighted defect without needing strong dissipation convergence; actual concentration and unweighted XD/continuation remain unpaid.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 ### Whole-manuscript pass 55 — exact critical defect tail
 
 On the original same subsequence f_N=|grad|^(-1/2) S_N with squared norm measures converging to ||f||² dt+mu, for each fixed Fourier projection P_R and continuous compactly supported time test phi, orthogonality and strong low-mode convergence give lim_N int phi ||(I-P_R) f_N||²=int phi dmu+int phi ||(I-P_R)f||². Sending R to infinity gives exactly int phi dmu. Thus asymptotic high-frequency L2 tightness is equivalent to absence of the defect on the tested interval; subcritical convergence alone cannot supply it (unit modes escaping to infinity are a functional analytic negative control, not a fluid counterexample). Actual uniform tail estimate, unweighted joint output and continuation remain unpaid. [Proof and full scope](../WholeManuscriptScope20261212.md).

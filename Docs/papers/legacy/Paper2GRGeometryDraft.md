@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 56 — 13 December 2026
+
+Original F8 normal graph collar trace improves to |v(0)|²<=5875/9 X_j from prior worst coefficient 3500/3, using actual A,B lower bounds and direct-sum weighted Cauchy. Conditional on existing graph energy, not physical GR equivalence.
+
+[Detailed proof and scope](../../proofs/Portfolio56SourceTraceSectorPhase20261213.md).
+
 ### Whole-manuscript pass 55 — continuum donor boundary
 
 The revived Paper 2 and merged F8 #1547 retain original Gaussian-normal characteristic-to-wave transport and independently signed normal differentiated boundary fluxes. Actual three-grid k=10 H-derived acceleration residual is nonmonotone; falling first-order H_n-V does not certify higher derivatives. Keep original normal trace and PDE residual enclosure, actual scalar/longitudinal joint range and physical continuum equivalence distinct. [F8 actual source](https://github.com/chboishabba/dashi_agda/blob/4733536ef9b0c38ab797ac7dc13e02f9432deae6/Docs/physics/KSW668F8GeometryWeylRoadmapMaxCut20261117.md).
