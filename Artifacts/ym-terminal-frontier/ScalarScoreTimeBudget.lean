@@ -321,3 +321,27 @@ theorem adjacentWindingLogSign (s l : ℝ) (h : 2*s < l) :
     0 < -(2*s-l) := by linarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Bounded conditional difference: convert its L1 estimate to the
+L2 estimate used with the exact shared-half likelihood. -/
+theorem sharedRetainedSquareCap (x M : ℝ) (hx : |x| ≤ 2*M) :
+    x^2 ≤ 2*M*|x| := by
+  calc
+    x^2 = |x|^2 := by rw [sq_abs]
+    _ = |x|*|x| := by ring
+    _ ≤ 2*M*|x| := mul_le_mul_of_nonneg_right hx (abs_nonneg x)
+
+/-- Consume the actual L1-to-L2 estimate in a squared likelihood bound. -/
+theorem sharedRetainedLikelihoodCap (d chi e M eps : ℝ)
+    (hc : 0 ≤ chi) (hd : d^2 ≤ chi*e) (he : e ≤ 2*M*eps) :
+    d^2 ≤ chi*(2*M*eps) :=
+  hd.trans (mul_le_mul_of_nonneg_left he hc)
+
+/-- Cover difference is the odd-deck trace; equal low-order traces cancel. -/
+theorem sharedRetainedDeckCancel (p m : ℝ) (h : p = m) :
+    2*p-(p+m) = 0 := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
