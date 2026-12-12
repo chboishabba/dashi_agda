@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Actual imaginary injection K=WD gives normalized Fourier alias sum over each of 81 character lifts. Restriction R has RR*=81 I; min-norm extension is zero extension in spatial carrier, equal split in spectral carrier. Exact residual norm²=||f||²-||Rf||²/81. No canonical single character lift, dense transform speed or analytic/native acceptance.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 On actual E8 X_n=Lambda/D^n Lambda exactly 81^k-81^(k-1) characters have conductor k>=1. K=WD pulls each positive conductor down one at fixed depth because K D^j Lambda=D^(j+1)Lambda; cross-depth K* surjects with 81 lifts per character, not canonical lift choices. No dense/native, RH or CM acceptance.

@@ -8,6 +8,12 @@ We identify a selected three-sign magnitude arithmetic as an observation of asso
 
 ## Mathematical results
 
+### Portfolio pass 57 — 13 December 2026
+
+On actual imaginary K injection, normalized Haar restriction R has RR*=81 I and Fourier alias sum over 81 lift characters. Unique minimum-norm lift equals zero extension on the image in spatial coordinates, equal split of coefficients in the dual fibre. Exact Parseval residual retains the missing signed within-fibre component. No original reel parity or physical phase inferred.
+
+[Proof and scope](../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Actual pleccative companion K=WD gives exact conductor decrease under character pullback (one depth per positive conductor), with cross-depth dual 81 lifts on E8 and three per single Eisenstein block. Retain boundary lift ambiguity; no canonical representative or original reel parity inferred.

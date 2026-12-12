@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+On original ramified imaginary injection i:X_n→X_(n+1), index81, restriction R has adjoint R* g=81 times zero extension and RR*=81 I. Fourier pullback sums all 81 lifts per character; exact Parseval defect is within-fibre squared residual, with unique minimum-norm lift equal coefficient distribution. Distinguish natural quotient pullback and arbitrary section. Original physical source correspondence remains.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Ramified imaginary K=W(I-W) shifts actual E8 character conductor down exactly one under fixed-depth pullback, kills conductor1 and fixes trivial. Cross-depth K injection has surjective dual with 81-element kernel. Original central selection and GNS label obstruction distinguish exact algebraic transport from physical source correspondence.

@@ -12,6 +12,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Same-source GNS domination gives positive commutant density J*J, not just abstract representation equivalence. Actual F8 scalar short-slab modal hierarchy now has a frequency-uniform scaled energy and polynomial L²-time H7 wall tail. It does not establish full coupled Einstein or physical compatibility.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Same abstract M2 representation does not identify cyclic source labels: original plus ket and comparison minus ket have distinct null left ideals. Actual all-word Gram domination/equality is necessary for corresponding transport. Original PNP #1548 73b8e878 source now uses reverse partial mandatory-footprint meets, lazy all-ones prefix and repeated-variable priority; selected family checks do not pay universal acquisition or clock. Canonical Paper11 stays on specialist.

@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Actual E8 imaginary injection Fourier pullback sums the 81 lift coefficients, with exact fibre residual and min-norm equal split. It is a source-specific arithmetic alias identity, not actual marked Monster representation recognition. Original A–C and signed similitude custody remain. Full trinification invariant cubic selection is a separate classical finite carrier, not a Monster contraction.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Original E8 K=WD conductor pullback lowers each exact positive conductor by one; cross-depth dual kernel81. Arithmetic character duality is not actual marked Monster action. Original 27 central Reynolds selection is distinct from Heisenberg centre; preserve A–C and signed similitude source custody.

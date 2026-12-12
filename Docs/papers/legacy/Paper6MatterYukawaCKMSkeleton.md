@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 57 — 13 December 2026
+
+Full actual unbroken SU3³ commutant on 27 is C³, and on F copies it is three M_F(C). Positive invariant kinetic metrics therefore consist of three independent positive Hermitian family matrices tensor I9; this does not fix family mixing or CP phase. Full invariant cubic space is span(det X,det Y,det Z,tr(XYZ)) in cyclic block order. Original first-Tits relative coefficients are not selected by trinification alone. Preserve the actual CP-odd diagnostic, failed CKM fit and physical broken-source calibration requirement.
+
+[Proof and scope](../../proofs/Portfolio57FrequencyStableSourceSelection20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Literal centre selection excludes uncharged inter-block mass entries absent matching scalar/source charge. Original diagonal up and triangular down Y yield Im(H12 H23 H31)=-b d e f² Im c with H=YY*, and det[H_u,H_d]=2i(1-4)(4-9)(9-1) Im(H12 H23 H31). Actual phase numerator 10sqrt7-2>0 proves nonzero signed CP-odd comparator invariant. Common unitary weak basis preserves it; no physical CP prediction, kinetic calibration or repair of existing CKM mismatch.
