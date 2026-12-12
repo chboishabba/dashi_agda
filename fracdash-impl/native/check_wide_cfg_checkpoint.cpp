@@ -453,6 +453,29 @@ void checkIndexedEmissionDescriptors(){
         }
     }
 }
+void checkContinuationRegionDescriptors(){
+    using enum T::Op;
+    const T::Program program{
+        row(callLocal,1,0,1,0,{2,{}},{1,{{0,1},{1,0}}}),
+        row(halt),
+        row(callLocal,0,1,2,0,{4,{}},{3,{}}),
+        row(ret,0,0),row(ret,0,1)
+    };
+    for(auto packing:{H::L::Packing::dense,H::L::Packing::padded})
+      for(bool epochs:{false,true}){
+        const auto l=H::L::compile(program,2,2,packing,epochs);
+        H::L::validateContinuationEmissions(l);
+        auto wrong=l;wrong.callResumes[1]=wrong.callResumes[0];
+        bool rejected=false;try{H::L::validateContinuationEmissions(wrong);}
+        catch(const std::exception&){rejected=true;}assert(rejected);
+        wrong=l;wrong.source[2].b=1;
+        rejected=false;try{H::L::validateContinuationEmissions(wrong);}
+        catch(const std::exception&){rejected=true;}assert(rejected);
+        wrong=l;wrong.base.rules.rules[wrong.sharedReturnRows.first].delta.push_back({0,1,false});
+        rejected=false;try{H::L::validateContinuationEmissions(wrong);}
+        catch(const std::exception&){rejected=true;}assert(rejected);
+    }
+}
 std::size_t checkOriginalMacros(){
     using enum T::Op;
     std::size_t transitions=0;
@@ -517,6 +540,7 @@ int main(int argc,char** argv){try{
     checkGenerationEmitterTable();
     checkWideAliasedTable();
     checkIndexedEmissionDescriptors();
+    checkContinuationRegionDescriptors();
     const auto originalTransitions=checkOriginalMacros()+checkOrdinaryClockMacros();
     std::size_t histories=0,sourcePoints=0,microPoints=0,refused=0,bytesDense=0,bytesPadded=0,disk=0;
     for(auto packing:{H::L::Packing::dense,H::L::Packing::padded}){

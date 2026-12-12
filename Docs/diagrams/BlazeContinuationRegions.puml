@@ -1,0 +1,35 @@
+@startuml
+title Original continuation regions and source identity
+skinparam monochrome true
+state "Original call PC" as Call
+state "Capture argument" as Arg
+state "Push generation / issue fresh" as Epoch
+state "Save owned prefix then registers" as Save
+state "Append site code; install argument" as Site
+state "Callee entry phi" as Enter
+state "Original return PC" as Ret
+state "Capture result; restore generation; clear registers" as Prep
+state "Shared return: pop site and registers" as Shared
+state "Select original site" as Dispatch
+state "Clear and restore owned prefix; install result" as Restore
+state "Original resume phi" as Resume
+Call --> Arg
+Arg --> Epoch
+Epoch --> Save
+Save --> Site
+Site --> Enter
+Ret --> Prep
+Prep --> Shared
+Shared --> Dispatch
+Dispatch --> Restore
+Restore --> Resume
+note right of Dispatch
+  Site fixes original extent, result destination,
+  and continuation edge.
+  Shared suffix is not restored.
+end note
+note right of Epoch
+  Generation rank is a separate history.
+  Next issuance is never rolled back.
+end note
+@enduml

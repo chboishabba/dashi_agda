@@ -518,25 +518,31 @@ function checkWideOwnedEpochStages(){
   // Ordinary skeleton store and entry/resume jumps.
   let q=fresh();pair(2,q);q=drain(q,3);q=copy(q,0,3,copyScratch);pair(q,3);
   for(const [a,b] of [[6,1],[7,5],[8,2],[9,4]]){q=fresh();pair(a,q);pair(q,b)}
-  const restore=fresh();let dispatch=pop(restore,stack,site,C);dispatch=pop(dispatch,stack,0,B);
+  const sharedStart=rows.length,restore=fresh();let dispatch=pop(restore,stack,site,C);dispatch=pop(dispatch,stack,0,B);
   const invalid=fresh();guard(dispatch,invalid,site,2n);
   for(const k of [1,0]){
    q=fresh();guard(dispatch,q,site,BigInt(k));
    for(let j=k+1;j>0;j--){q=drain(q,j);q=pop(q,stack,j,B)}
    q=drain(q,0);q=move(q,arg,0);pair(q,k?9:7);
   }
+  const sharedEnd=rows.length,siteDescriptors=[],returnDescriptors=[];
   for(const k of [0,1]){
-   q=fresh();pair(k,q);q=copy(q,0,arg);q=pushEpoch(q);
+   const start=rows.length;q=fresh();pair(k,q);q=copy(q,0,arg);q=pushEpoch(q);
    for(let j=1;j<=k+1;j++)q=push(q,j,B);
    q=push(q,0,B);q=scale(q,stack,C);const z=fresh();pair(q,z,k?[[stack,BigInt(k)]]:[]);
-   q=move(z,arg,0);pair(q,k?8:6);
+   q=move(z,arg,0);pair(q,k?8:6);siteDescriptors.push({pc:k,arg:0,dst:0,owned:k+1,entry:k?8:6,resume:k?9:7,range:[start,rows.length]});
   }
   const traps=new Set();
   for(const p of [3,4]){
-   q=fresh();const trap=fresh();traps.add(trap);guard(p,q,stack,3n,true);guard(p,trap,stack,0n);
-   q=move(q,0,arg);q=popEpoch(q);q=drain(q,0);pair(q,restore);
+   const start=rows.length;q=fresh();const trap=fresh();traps.add(trap);guard(p,q,stack,3n,true);guard(p,trap,stack,0n);
+   q=move(q,0,arg);q=popEpoch(q);q=drain(q,0);pair(q,restore);returnDescriptors.push({pc:p,arg:0,trap,range:[start,rows.length]});
   }
-  const trap=fresh();traps.add(trap);guard(5,trap,stack,3n,true);
+  const haltStart=rows.length,trap=fresh();traps.add(trap);guard(5,trap,stack,3n,true);
+  const meta={stack,work,arg,site,cur,nextGen,rank,digit,B:Number(B),C:Number(C),regs:1,memBase:1,epochs:true,shared:[sharedStart,sharedEnd],restore,dispatch,sites:siteDescriptors,returns:returnDescriptors,halts:[{pc:5,trap,range:[haltStart,rows.length]}]};
+  verifyContinuationRegions(rows,meta);
+  for(const wrong of [{...meta,sites:siteDescriptors.map((s,i)=>i?{...s,owned:s.owned-1}:s)},{...meta,sites:siteDescriptors.map((s,i)=>i?{...s,resume:siteDescriptors[0].resume}:s)}]){
+   let refused=false;try{verifyContinuationRegions(rows,wrong)}catch(e){refused=true}need(refused,"nested descriptor mutation");identityRefusals++;
+  }
   function apply(i,s){const r=rows[i];if(r.q!==s.pc)return null;const v=s.v.slice();for(const [l,d] of r.d){v[l]+=d;if(v[l]<0n)return null}return {pc:r.t,v}}
   function scan(s,full=false){for(const i of full?rows.keys():(fibres[s.pc]??[])){const t=apply(i,s);if(t)return [i,t]}return null}
   function fire(s,i){const a=scan(s,true);need(a&&a[0]===i,"first original ordinal");const b=scan(a[1],true);need(b&&b[0]===i+1,"second original ordinal");sampled+=2;return b[1]}
@@ -1118,5 +1124,54 @@ function checkWholeIndexedExtents(){
  }
  return {cases,successes,faults,events,orderedComparisons,fullByte,zeroExtent,phiWrites,scope:"independent actual-shape indexed emitter, every byte at eight extents, not C++/kernel"};
 }
-if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates,checkInstructionPathWeld,checkWholeIndexedExtents};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates(),instructionPathWeld:checkInstructionPathWeld(),wholeIndexedExtents:checkWholeIndexedExtents()}));
+function verifyContinuationRegions(rows,m){
+ const need=(ok,msg)=>{if(!ok)throw Error(msg)},same=(a,b)=>JSON.stringify(a,(_,v)=>typeof v==="bigint"?Number(v):v)===JSON.stringify(b,(_,v)=>typeof v==="bigint"?Number(v):v);
+ const fibres=new Map();rows.forEach((r,i)=>{if(!fibres.has(r.q))fibres.set(r.q,[]);fibres.get(r.q).push(i)});
+ const {stack,work,arg,site,cur,nextGen,rank,digit,B,C,regs,memBase,epochs}=m;
+ let pairs=0,drains=0,guards=0,regions=0;
+ function reader([first,last]){
+  let i=first;need(first<=last&&last<=rows.length,"range");
+  const pair=(q,d=[],e=[])=>{need(i+2<=last,"pair range");const a=rows[i],b=rows[i+1];need(a.q===q&&a.t===b.q&&same(a.d,d)&&same(b.d,e)&&same(fibres.get(a.t),[i+1]),"pair correspondence");i+=2;pairs++;return b.t};
+  const to=(q,t,d=[])=>need(pair(q,d)===t,"target");
+  const guard=(q,l,k,restore=false)=>{guards++;return pair(q,k?[[l,-k]]:[],k&&restore?[[l,k]]:[])};
+  const drain=(q,l,k=1,g=[])=>{need(i+4<=last&&same(fibres.get(q),[i,i+2]),"drain fibre");to(q,q,[[l,-k],...g]);drains++;return pair(q)};
+  const move=(q,l,t,k=1,g=1)=>drain(q,l,k,[[t,g]]);
+  const copy=(q,l,t)=>move(drain(q,l,1,[[work,1],[t,1]]),work,l);
+  const scale=(q,l,b)=>move(move(q,l,work,1,b),work,l);
+  const push=(q,l,b)=>move(scale(q,stack,b),l,stack);
+  const pop=(q,l,d,b)=>move(move(move(q,l,work,b),l,d),work,l);
+  const generationPush=q=>{const loop=pair(scale(q,rank,3));let bit=guard(loop,cur,1,true),done=guard(loop,cur,0);need(fibres.get(loop).length===2,"push dispatch");bit=pop(bit,cur,digit,2);bit=scale(bit,rank,3);bit=pair(bit,[[rank,1]]);to(move(bit,digit,rank),loop);return pair(copy(done,nextGen,cur),[[nextGen,1]])};
+  const generationPop=q=>{const loop=pair(drain(q,cur)),dispatch=pop(loop,rank,digit,3),one=guard(dispatch,digit,2),zero=guard(dispatch,digit,1),done=guard(dispatch,digit,0);need(fibres.get(dispatch).length===3,"pop dispatch");to(scale(one,cur,2),loop,[[cur,1]]);to(scale(zero,cur,2),loop);return done};
+  return {pair,to,guard,drain,move,copy,scale,push,pop,generationPush,generationPop,finish:()=>{need(i===last,"region end");regions++}};
+ }
+ let z=reader(m.shared),q=m.restore;
+ if(C>1)q=z.pop(q,stack,site,C);
+ for(let j=regs;j-->0;)q=z.pop(q,stack,j,B);
+ need(q===m.dispatch&&fibres.get(q).length===m.sites.length+1,"site dispatch");
+ const invalid=z.guard(q,site,m.sites.length);need(!fibres.has(invalid),"invalid site terminal");
+ for(let k=m.sites.length;k-->0;){const s=m.sites[k];let b=z.guard(q,site,k);for(let j=s.owned;j-->0;){b=z.drain(b,memBase+j);b=z.pop(b,stack,memBase+j,B)}b=z.drain(b,s.dst);z.to(z.move(b,arg,s.dst),s.resume)}
+ z.finish();
+ for(let k=0;k<m.sites.length;k++){const s=m.sites[k];z=reader(s.range);q=z.copy(z.pair(s.pc),s.arg,arg);if(epochs)q=z.generationPush(q);for(let j=0;j<s.owned;j++)q=z.push(q,memBase+j,B);for(let j=0;j<regs;j++)q=z.push(q,j,B);if(C>1)q=z.scale(q,stack,C);q=z.pair(q,k?[[stack,k]]:[]);z.to(z.move(q,arg,0),s.entry);z.finish()}
+ for(const s of m.returns){z=reader(s.range);q=z.guard(s.pc,stack,3,true);need(z.guard(s.pc,stack,0)===s.trap,"return trap");q=z.move(q,s.arg,arg);if(epochs)q=z.generationPop(q);for(let j=0;j<regs;j++)q=z.drain(q,j);z.to(q,m.restore);z.finish()}
+ for(const s of m.halts){z=reader(s.range);need(z.guard(s.pc,stack,3,true)===s.trap,"halt trap");z.finish()}
+ return {pairs,drains,guards,regions};
+}
+function checkContinuationRegionMutations(){
+ const f=generationEmitterFixture(),rows=f.rows;
+ const m={stack:6,work:7,arg:8,site:9,cur:10,nextGen:11,rank:12,digit:13,B:256,C:1,regs:1,memBase:1,epochs:true,shared:[8,34],restore:rows[8].q,dispatch:rows[20].q,sites:[{pc:0,arg:0,dst:0,owned:0,entry:3,resume:4,range:[34,116]}],returns:[{pc:2,arg:0,trap:f.retTrap,range:[118,176]}],halts:[{pc:1,trap:f.haltTrap,range:[116,118]}]};
+ const accepted=verifyContinuationRegions(rows,m);
+ let rejected=0;
+ // Each original row in every continuation region is checked, not
+ // merely the rows exercised by one generation or one site.
+ for(let i=8;i<rows.length;i++){
+  const mutated=rows.map((r,j)=>j===i?{...r,d:[...r.d,[2,1]]}:r);
+  try{verifyContinuationRegions(mutated,m)}catch(e){rejected++;continue}
+  throw Error("undetected original row effect "+i);
+ }
+ for(const wrong of [{...m,sites:[{...m.sites[0],owned:1}]},{...m,sites:[{...m.sites[0],resume:3}]},{...m,epochs:false},{...m,dispatch:m.restore}]){
+  try{verifyContinuationRegions(rows,wrong)}catch(e){rejected++;continue}throw Error("undetected descriptor");
+ }
+ return {...accepted,rejected,scope:"rooted source-inspected table and complete region mutations; independent JS, not native"};
+}
+if(typeof module!=="undefined")module.exports={check,checkDrain,checkComposition,checkFirstBoundaryStages,checkAmbientWiring,checkNumericGraphFixture,checkGraphCompletion,checkIndexedSourceMacro,checkWideOwnedEpochStages,checkWideAliasedExact,checkGenerationCanonical,checkGenerationEmitter,checkWidePhiClock,checkWholeRootedContinuation,checkUniformNumericDrain,checkVariableWidthStack,checkOrdinarySourceClock,checkExtractedCertificates,checkInstructionPathWeld,checkWholeIndexedExtents,checkContinuationRegionMutations};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify({...check(),generatedDrain:checkDrain(),composition:checkComposition(),firstBoundary:checkFirstBoundaryStages(),ambientWiring:checkAmbientWiring(),numericGraph:checkNumericGraphFixture(),graphCompletion:checkGraphCompletion(),indexedSource:checkIndexedSourceMacro(),ownedEpoch:checkWideOwnedEpochStages(),wideAliased:checkWideAliasedExact(),generationCanonical:checkGenerationCanonical(),generationEmitter:checkGenerationEmitter(),widePhiClock:checkWidePhiClock(),wholeRooted:checkWholeRootedContinuation(),uniformDrain:checkUniformNumericDrain(),variableStack:checkVariableWidthStack(),ordinaryClock:checkOrdinarySourceClock(),extractedCertificates:checkExtractedCertificates(),instructionPathWeld:checkInstructionPathWeld(),wholeIndexedExtents:checkWholeIndexedExtents(),continuationRegions:checkContinuationRegionMutations()}));
