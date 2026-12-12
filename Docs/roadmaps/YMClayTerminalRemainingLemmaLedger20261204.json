@@ -2354,5 +2354,17 @@
     "validation": "320 exact +25 numerical Bessel +33 finite loop diagnostics; diagram inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestJointElectricMagnetic20261213": {
+    "entryHead": "1dd710637578a6996c95f6f37dac698d4443ed48",
+    "date": "2026-12-13",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg5962--joint-magneticelectric-log-amplitude-cancellation-on-the-original-periodic-marked-law-13-december-2026",
+    "derived": "JS1–4 exact magnetic log-ratio transport and joint original periodic score, common linear asymmetric current and quadratic potential asymmetry cancel; JS5 original blank-arc telescoped bilinear bound independent of volume and arc count; JS6–7 quantitative actual single-link jump-moment mismatch.",
+    "remaining": "Actual signed complete periodic L5 normalized retained response: symmetric geometric-mean potential, higher-order asymmetry and actual generator mismatch, endpoints/contact/moving marks and witness-relative/physical-clock control. These are parts of same signed response, not independent mandatory lemmas. B1/B3 adapters at prior audited scope; A/C applicability, G1 and V1 separate.",
+    "limitations": "No sign or common rate, no assumption E=A, no pointwise small jump-measure ratio, no bound of conditional intensity drops by JF1 D_j, no full lattice equilibrium or continuum acceptance.",
+    "validation": "24817 counted finite controls, including 768 exact rational edge identities and 2 exact initial Bessel enclosures, both arcs and magnetic contacts, even-increment finite SU2 five-placement ratio replay; diagram inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

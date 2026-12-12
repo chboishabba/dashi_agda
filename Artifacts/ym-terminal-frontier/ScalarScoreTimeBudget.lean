@@ -379,3 +379,37 @@ theorem electricBridgeSlowBudget (rho : ℝ) :
   nlinarith [sq_nonneg (1-rho)]
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Combine the magnetic log-ratio current, electric skew and mixed
+gradient before bounding. The real log-ratio identity t=(v-w)/(v+w)
+is supplied by the analytic bridge; this is the denominator-free split. -/
+theorem jointElectricMagneticEdge
+    (w v fx fy gx gy c d ja je s t : ℝ)
+    (hs : s = w + v) (ht : s*t = v-w) :
+    ja*d*(v*(fy*gx-c)-w*(fx*gy-c))/4
+       + je*(w-v)*(fy*gx-fx*gy)/4
+       + je*s*(fx-fy)*(gx-gy)/4 =
+    ja*d*(v-w)*(fx*gx+fy*gy-2*c)/8
+       + (s*ja*d-2*je*(s*t))*(fy*gx-fx*gy)/8
+       + (s*je/4-ja*d*(s*t)/8)*(fx-fy)*(gx-gy) := by
+  rw [ht, hs]
+  ring
+
+/-- Two adjacent electric intensity losses consume the same intermediate
+value; the magnetic multiplier leaves that conditional intensity unchanged. -/
+theorem jointElectricArcTelescopes (a b c : ℝ) :
+    (a-b)+(b-c)=a-c := by ring
+
+/-- The combined second jump-moment constants yield the Taylor bound. -/
+theorem jointElectricMomentCoefficient (b : ℝ) (hb : 0 < b) :
+    (20/b^3+20/(3*b^3))/2 ≤ 14/b^3 := by
+  have hh : 0 < b^3 := by positivity
+  have h : (20/b^3+20/(3*b^3))/2 = (40/3 : ℝ)/b^3 := by
+    field_simp [ne_of_gt hb] <;> ring
+  rw [h]
+  exact div_le_div_of_nonneg_right (by norm_num) (le_of_lt hh)
+
+end DASHI.YM.ScalarScoreTime

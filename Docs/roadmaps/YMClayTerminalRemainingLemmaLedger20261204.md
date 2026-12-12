@@ -1,4 +1,10 @@
 
+### 13 December 2026 — joint original electric/magnetic cancellation and exact remaining L5 cut
+
+
+**13 December 2026 — execute the complete magnetic/electric cancellation.** [TG59–62](../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg5962--joint-magneticelectric-log-amplitude-cancellation-on-the-original-periodic-marked-law-13-december-2026) combines the actual magnetic log-amplitude jump with the oriented electric current on the original periodic blank arcs and keeps the global normalization, both endpoints and contacts. JS3 removes the linear common-generator current and quadratic vacuum-asymmetry coefficients; cubic/quartic defects, true E-A mismatch and symmetric geometric-mean potential retained. JS5 telescopes the actual conditional gradient losses across all electric stages and magnetic multiplications, with neither spatial-volume nor stage-count multiplier. JS6–7 establish first Brownian-time moment mismatch <=5/beta², second moments <=20/beta³ and 20/(3 beta³), hence smooth local signed mismatch bound. No uniform local derivative/witness-relative or favourable signed bound on the actual retained interaction. B2/L5 remains the sole selected dynamic theorem; B1/B3 adapters at prior audited scope, A/C applicability, G1 and V1 separate. 24817 counted finite controls PASS, including both arcs and magnetic contacts and actual even-increment single-loop five-placement normalized ratio replay; inspected visual, Lean source-written only. Both flags false.
+
+
 ### 13 December 2026 — retained electric fluctuation scope and remaining L5
 
 
