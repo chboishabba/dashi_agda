@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+<title id="title">Selective unlearning and collective revision</title>
+<desc id="desc">One authority cell can be switched off without changing stored memory. Three coordinated changes can reduce loss even when single changes increase it. A lower bound excludes candidates that cannot improve a feasible incumbent.</desc>
+<rect width="1120" height="760" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#14243b">
+<text x="36" y="42" font-size="26" font-weight="bold">Intelligence as selective and collective revision</text>
+<text x="36" y="67" font-size="15">Finite mathematical specimen • not a biological model or a learned appraisal</text>
+<path d="M36 88 H1084 M36 288 H1084 M36 536 H1084" stroke="#bbc7d3"/>
+<text x="36" y="115" font-size="19" font-weight="bold">1. Release authority, retain memory</text>
+<text x="36" y="140" font-size="14">Each grid is a directed observer matrix. All associations share stored weight 2 before the edit.</text>
+<g transform="translate(42 158)">
+<text x="0" y="12" font-size="13" font-weight="bold">Before</text>
+<rect y="24" width="96" height="96" fill="#dceee9" stroke="#548b7a"/>
+<path d="M32 24 V120 M64 24 V120 M0 56 H96 M0 88 H96" stroke="#fff" stroke-width="2"/>
+<g font-size="17" text-anchor="middle"><text x="16" y="46">2</text><text x="48" y="46">2</text><text x="80" y="46">2</text><text x="16" y="78">2</text><text x="48" y="78">2</text><text x="80" y="78">2</text><text x="16" y="110">2</text><text x="48" y="110">2</text><text x="80" y="110">2</text></g>
+</g>
+<g transform="translate(215 158)">
+<text x="0" y="12" font-size="13" font-weight="bold">Selective release</text>
+<rect y="24" width="96" height="96" fill="#dceee9" stroke="#548b7a"/><rect x="32" y="24" width="32" height="32" fill="#f6dfd2" stroke="#a44b24"/>
+<path d="M32 24 V120 M64 24 V120 M0 56 H96 M0 88 H96" stroke="#fff" stroke-width="2"/>
+<g font-size="17" text-anchor="middle"><text x="16" y="46">2</text><text x="48" y="46">0</text><text x="80" y="46">2</text><text x="16" y="78">2</text><text x="48" y="78">2</text><text x="80" y="78">2</text><text x="16" y="110">2</text><text x="48" y="110">2</text><text x="80" y="110">2</text></g>
+</g>
+<g transform="translate(410 158)">
+<text x="0" y="12" font-size="13" font-weight="bold">Global reset</text>
+<rect y="24" width="96" height="96" fill="#f6dfd2" stroke="#a44b24"/>
+<path d="M32 24 V120 M64 24 V120 M0 56 H96 M0 88 H96" stroke="#fff" stroke-width="2"/>
+<g font-size="17" text-anchor="middle"><text x="16" y="46">0</text><text x="48" y="46">0</text><text x="80" y="46">0</text><text x="16" y="78">0</text><text x="48" y="78">0</text><text x="80" y="78">0</text><text x="16" y="110">0</text><text x="48" y="110">0</text><text x="80" y="110">0</text></g>
+</g>
+<text x="550" y="190" font-size="15">Both edits produce 0 at A→B.</text><text x="550" y="215" font-size="15">Only selective release preserves the other eight outputs.</text><text x="550" y="240" font-size="15">A future grant or reinforcement can expose latent differences.</text>
+<text x="36" y="316" font-size="19" font-weight="bold">2. Collective interaction defeats greedy single edits</text>
+<text x="36" y="342" font-size="14">Three related gates share an independently specified collective loss. Smaller is better.</text>
+<g transform="translate(60 361)">
+<path d="M0 142 V0 M0 142 H500" stroke="#677789" fill="none"/>
+<g fill="#677789" font-size="11"><text x="-8" y="146" text-anchor="end">0</text><text x="-8" y="76" text-anchor="end">8</text><text x="-8" y="5" text-anchor="end">16</text></g>
+<path d="M0 71 H500 M0 0 H500" stroke="#dce1e6" stroke-dasharray="4 4"/>
+<rect x="30" y="53.25" width="80" height="88.75" fill="#7b8ba0"/><rect x="150" y="35.5" width="80" height="106.5" fill="#cf8b65"/><rect x="270" y="17.75" width="80" height="124.25" fill="#cf8b65"/><rect x="390" y="88.75" width="80" height="53.25" fill="#548b7a"/>
+<g font-size="14" text-anchor="middle" font-weight="bold"><text x="70" y="45">10</text><text x="190" y="27">12</text><text x="310" y="10">14</text><text x="430" y="80">6</text></g>
+<g font-size="12" text-anchor="middle"><text x="70" y="161">0 on</text><text x="190" y="161">1 on</text><text x="310" y="161">2 on</text><text x="430" y="161">3 on</text></g>
+</g>
+<text x="610" y="390" font-size="15" font-weight="bold">Single-edit search stops at loss 10.</text><text x="610" y="415" font-size="15">All three single edits cost 12.</text><text x="610" y="440" font-size="15">The joint edit reaches loss 6.</text><text x="610" y="477" font-size="14">The collective term must be acquired independently;</text><text x="610" y="499" font-size="14">it cannot be inferred from the three pairwise edges.</text>
+<text x="36" y="565" font-size="19" font-weight="bold">3. Search only where an improvement remains possible</text>
+<text x="36" y="590" font-size="14">Total loss = three local losses + nonnegative coupling. The base sum is a certified lower bound.</text>
+<g font-size="14"><rect x="36" y="610" width="320" height="85" rx="8" fill="#e8f2ee" stroke="#548b7a"/><text x="52" y="633" font-weight="bold">Acquire 3 × 8 local entries</text><text x="52" y="655">Find the best base candidate.</text><text x="52" y="676">Its complete loss sets the incumbent.</text><rect x="394" y="610" width="330" height="85" rx="8" fill="#f2f5f8" stroke="#7b8ba0"/><text x="410" y="633" font-weight="bold">Compare each candidate’s base sum</text><text x="410" y="655">At or above incumbent: skip coupling.</text><text x="410" y="676">Below incumbent: acquire coupling.</text><rect x="762" y="610" width="322" height="85" rx="8" fill="#e8f2ee" stroke="#548b7a"/><text x="778" y="633" font-weight="bold">Return a globally least permitted loss</text><text x="778" y="655">Retain the incumbent on ties.</text><text x="778" y="676">Worst case: all 512 candidates.</text></g>
+<path d="M356 653 H394 M724 653 H762" stroke="#677789" stroke-width="2"/><text x="36" y="733" font-size="13">Scope: finite, declared loss functions and independently licensed edits. Evidence acquisition and source calibration are separate costs.</text>
+</g></svg>
