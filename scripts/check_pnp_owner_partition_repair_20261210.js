@@ -195,8 +195,24 @@ function phaseQuotient(P,active,live,deg,post,sup,pay){
  if(rows.some(r=>!r.length))return {dead:true};
  return {P:{status:"ADMITTED",ids,rows,cols},lift:virtual.map(c=>c.part),paired,commonRows,removed};
 }
+function splitPort(P,pay){
+ const R=P.rows.length,V=P.cols.length,byId=new Map(P.ids.map((v,i)=>[v,i])),sup=Array.from({length:V},()=>[]),seenR=new Uint8Array(R),seenV=new Uint8Array(V),parts=[];pay(2*R+3*V);
+ for(let r=0;r<R;r++)for(const id of P.rows[r]){pay();sup[byId.get(id)].push(r)}
+ for(let r=0;r<R;r++){pay();if(seenR[r])continue;
+  let Q=[r],vars=[];seenR[r]=1;
+  for(let i=0;i<Q.length;i++)for(const id of P.rows[Q[i]]){pay();let v=byId.get(id);if(seenV[v])continue;seenV[v]=1;vars.push(v);
+   for(const j of sup[v]){pay();if(!seenR[j]){seenR[j]=1;Q.push(j)}}
+  }
+  Q.sort((a,b)=>{pay();return a-b});vars.sort((a,b)=>{pay();return a-b});
+  const ix=new Map(Q.map((r,i)=>[r,i])),W=1+Math.ceil((Q.length+vars.length)/32);pay(Q.length+vars.length);
+  const cols=vars.map(v=>sup[v].reduce((b,r)=>{pay(W);return b|1n<<BigInt(ix.get(r))},0n));
+  parts.push({P:{status:"ADMITTED",rows:Q.map(r=>P.rows[r]),ids:vars.map(v=>P.ids[v]),cols},vars})
+ }
+ parts.sort((a,b)=>{pay();return a.P.cols.length-b.P.cols.length||a.P.rows.length-b.P.rows.length});
+ return parts
+}
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -266,7 +282,18 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
     const z=phaseQuotient(P,active,live,deg,post,sup,spend);
     if(z.dead){chart.portDead++;return fail()}
     if(!z.skip){chart.portComponents+=z.paired;chart.portCommon+=z.commonRows;chart.portRemoved+=z.removed;
-     const allowance=Math.min(cap-work,chartOptions.port.cap);const q=sparseReopen(z.P,allowance,seed,false,10,24,null,{equalPhase:true});spend(q.work);
+     const allowance=Math.min(cap-work,chartOptions.port.cap);
+     let q;
+     if(chartOptions.port.split){
+      let left=allowance,word=0n,ok=true;const subpay=n=>{spend(n);left-=n};const factors=splitPort(z.P,subpay);chart.portFactors+=factors.length;
+      for(const part of factors){
+       if(left<=0){ok=false;break}
+       chart.portFactorCalls++;let a=sparseReopen(part.P,left,seed,false,10,24,null,{equalPhase:true});subpay(a.work);
+       if(a.status!=='WITNESS'){q=a;ok=false;break}
+       for(let i=0;i<part.vars.length;i++){subpay(W);if(BigInt(a.witness)>>BigInt(i)&1n)word|=1n<<BigInt(part.vars[i])}
+      }
+      if(ok)q={status:'WITNESS',witness:String(word)};else if(!q)q={status:'UNKNOWN'}
+     }else{q=sparseReopen(z.P,allowance,seed,false,10,24,null,{equalPhase:true});spend(q.work)}
      if(q.status==='WITNESS'){let mask=0n,suffix=[];for(let i=0;i<z.lift.length;i++){spend(W);if(BigInt(q.witness)>>BigInt(i)&1n)for(const v of z.lift[i]){spend(W);ck(active[v]&&!(mask&P.cols[v]),'port lift');mask|=P.cols[v];suffix.push(v)}}
       let target=0n;for(let r=0;r<R;r++){spend(W);if(live[r])target|=1n<<BigInt(r)}ck(mask===target,'port original suffix');chosen.push(...suffix);chart.portWitness++;return null
      }
@@ -672,5 +699,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,phaseQuotient,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,phaseQuotient,splitPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
