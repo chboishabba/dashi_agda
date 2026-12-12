@@ -2,6 +2,8 @@
 
 ## 12 December — portfolio pass 49 (current)
 
+**Concurrent master reconciliation (12 December).** Master advanced independently from e9b7d991 to [9f1bbba7](https://github.com/chboishabba/dashi_agda/commit/9f1bbba7f0c11f1bff65991bdb8cb3855984398b) after the Pass 49 snapshot. The change restores dual native Blaze common-control acceptance criteria (typed direct-CFG and aggregate checkpoint path must agree on source state and literal microclock), preserves source/wire/checkpoint hashes, historical reopening and incoming roadmap records. Specialized widecfg operations remain outside the restricted common gate. This is gate/source reconciliation, NOT an executed exact-head host campaign, a universal compiler proof, or Agda acceptance. No merge into portfolio and no master mutation by this pass. The separate #1593 arbitrary checked-add macro remains at static certificate scope.
+
 Specialist #1589 advanced 220 commits; actual calibrated private response BA91–94, shared-neutral NC1–4, sole B2 signed relative restoration, scoped first-shell completion and optional mixed cubic transport integrated; [canonical Paper11 §165](https://github.com/chboishabba/dashi_agda/blob/0b72afec25e2156d576513b6429ec59d87e6c8c3/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) and Blaze WholeCheckedAdd first-boundary macro reflected in actual paper bodies and integrated TOE Markdown/TeX. Independent finite rational checker committed. Other inspected arithmetic, RTX, pleccative and material heads unchanged; no terminal promotion. [Controlling roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
 
 ## 10 December — portfolio pass 48
