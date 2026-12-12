@@ -93,8 +93,34 @@ function affineCampaign(C,S,P,K,H,A){
 }
 function sparseCampaign(C,K,H,A){let out=[];for(let n of [4,8,16,32]){let fs=[];for(let i=0;i<n;i++){let a=[2,i],b=[2,(i+1)%n];fs.push([7,[5,a],b],[7,a,[5,b]])}let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b])));let old=A.coverFallback(Q,C,K,H,8000000,3,false),z=A.coverFallback(Q,C,K,H,8000000,3,true);if(old.status!=="WITNESS"||z.status!=="WITNESS"||C.lift(Q,z.x)===null||z.work>=old.work)throw Error("sparse regression");out.push({n,rows:Q.rows,columns:Q.cols.length,old:old.work,new:z.work,joins:z.affine?.joined})}return out}
 function policyCampaign(C,K,H,A){let out=[];for(let n of [4,8,16,32]){let fs=[];for(let i=0;i<n;i++){let a=[2,i],b=[2,(i+1)%n];fs.push([7,[5,a],b],[7,a,[5,b]])}let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),arms={};for(let p of ['recursive','parent','early','matroid','conditioned']){let z=A.coverFallback(Q,C,K,H,8000000,3,true,p);if(z.status!=="WITNESS"||C.lift(Q,z.x)===null||z.work>8000000)throw Error("policy replay");arms[p]={work:z.work,affine:z.affine}}if(arms.early.work>=arms.recursive.work)throw Error("early regression");out.push({n,arms})}return out}
-module.exports={solve,campaign,coverFallback,affineCampaign,sparseCampaign,policyCampaign};
-if(require.main===module&&process.argv.includes("--policies"))console.log(JSON.stringify(policyCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+
+function rankContractCampaign(C,K,H,A){
+ let seed=318,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let stats={cases:0,inhabited:0,baselineWitnesses:0,contractWitnesses:0,rankSteps:0,strictDrops:0,baselineWork:0,contractWork:0,allowance:1500000,refusals:0};
+ for(let t=0;t<80;t++){
+  let n=2+rand(6),fs=[];for(let j=0;j<3+rand(7);j++){
+   let a=[2,rand(n)],b=[2,rand(n)];fs.push([7,rand(2)?a:[5,a],rand(2)?b:[5,b]])
+  }
+  let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),vs=[...new Set(Q.p.occ)],sat=false;
+  for(let i=0;i<2**vs.length;i++)if(C.lift(Q,new Map(vs.map((v,j)=>[v,i>>j&1])))!==null)sat=true;
+  const old=A.coverFallback(Q,C,K,H,1500000,3,true,"early",false),
+    next=A.coverFallback(Q,C,K,H,1500000,3,true,"early",true);
+  for(const z of [old,next]){
+   if(z.work>1500000)throw Error("cap");
+   if(z.status==="WITNESS"&&(C.lift(Q,z.x)===null||!sat))throw Error("original replay");
+  }
+  if(old.status==="WITNESS"&&next.status!=="WITNESS")throw Error("qualified witness regression");
+  stats.cases++;stats.inhabited+=sat;stats.baselineWitnesses+=old.status==="WITNESS";
+  stats.contractWitnesses+=next.status==="WITNESS";stats.rankSteps+=next.rankReceipt?.steps.length??0;
+  stats.strictDrops+=next.rankReceipt?.strictDrops??0;stats.baselineWork+=old.work;stats.contractWork+=next.work;
+ }
+ if(stats.strictDrops<1||stats.contractWork<=stats.baselineWork)throw Error("negative performance control");
+ return stats
+}
+
+module.exports={solve,campaign,coverFallback,affineCampaign,sparseCampaign,policyCampaign,rankContractCampaign};
+if(require.main===module&&process.argv.includes("--rank-contract"))console.log(JSON.stringify(rankContractCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+else if(require.main===module&&process.argv.includes("--policies"))console.log(JSON.stringify(policyCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module&&process.argv.includes("--sparse"))console.log(JSON.stringify(sparseCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module&&process.argv.includes("--affine"))console.log(JSON.stringify(affineCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_canonical_syntax_seam_20261213.js"),require("./check_pnp_structural_complement_seam_20261213.js"))));
