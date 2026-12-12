@@ -9,6 +9,8 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 open import Relation.Binary.PropositionalEquality using (cong; trans)
 open import Agda.Builtin.List using (List; []; _∷_)
+open import Agda.Builtin.Bool using (Bool; true; false)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import DASHI.Core.Prelude using (_×_; _,_)
 import DASHI.Core.IntersectionalNonFactorability as F
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
@@ -425,3 +427,163 @@ auditNotPresentRecord : (k : Site) →
   D.ConsumerNonDescentWitness (readPath {k} zyx) presentRecord
 auditNotPresentRecord k = D.consumerNonDescentWitness
   (recordExample k leftRecord) (recordExample k rightRecord) refl (presentRecordDiffers k)
+
+
+-- All faces commute after reading current recorded choice, but the
+-- recorded-choice observer itself is not an autonomous action carrier.
+coarseXY : ∀ {k} (s : Run k) → presentRecord (act (refresh s)) ≡ presentRecord (refresh (act s))
+coarseXY (run (A.stage A.permits A.permits h) old) = refl
+coarseXY (run (A.stage A.permits A.refuses h) old) = refl
+coarseXY (run (A.stage A.refuses A.permits h) old) = refl
+coarseXY (run (A.stage A.refuses A.refuses h) old) = refl
+
+coarseXZ : ∀ {k} (s : Run k) → presentRecord (snapshot (refresh s)) ≡ presentRecord (refresh (snapshot s))
+coarseXZ s = cong presentRecord (refreshSnapshotCommutes s)
+
+coarseYZ : ∀ {k} (s : Run k) → presentRecord (snapshot (act s)) ≡ presentRecord (act (snapshot s))
+coarseYZ (run (A.stage a A.permits h) old) = refl
+coarseYZ (run (A.stage a A.refuses h) old) = refl
+
+xyNotFlat : (k : Site) → G.CommutingSquareWitness (C.xy0 (cube k) (faces k)) → ⊥
+xyNotFlat k witness =
+  A.differentHistory (cong (λ s → A.history (stageValue s))
+    (G.commutes witness (run A.lateRefusal A.notActed)))
+
+differentReturned : A.acted ≡ A.notActed → ⊥
+differentReturned ()
+
+yzNotFlat : (k : Site) → G.CommutingSquareWitness (C.yz0 (cube k) (faces k)) → ⊥
+yzNotFlat k witness =
+  differentReturned (cong returnedHistory
+    (G.commutes witness (run (A.stage A.permits A.permits A.notActed) A.notActed)))
+
+noExactCube : (k : Site) → C.ExactFaces (cube k) (faces k) → ⊥
+noExactCube k exact = xyNotFlat k (C.pxy0 exact)
+
+data RefreshExample : Set where actualPermits actualRefuses : RefreshExample
+refreshExample : (k : Site) → RefreshExample → Run k
+refreshExample k actualPermits = run (A.stage A.permits A.permits A.notActed) A.notActed
+refreshExample k actualRefuses = run (A.stage A.refuses A.permits A.notActed) A.notActed
+
+refreshChoiceDiffers : A.permits ≡ A.refuses → ⊥
+refreshChoiceDiffers ()
+
+refreshNonDescent : (k : Site) → D.ConsumerNonDescentWitness
+  (presentRecord {k}) (λ s → presentRecord (refresh s))
+refreshNonDescent k = D.consumerNonDescentWitness
+  (refreshExample k actualPermits) (refreshExample k actualRefuses) refl refreshChoiceDiffers
+
+coarseRefreshDoesNotDescend : (k : Site) → T.OperationDescendsThrough (presentRecord {k}) refresh → ⊥
+coarseRefreshDoesNotDescend k descent = D.nonDescentWitnessBlocksSufficiency
+  (refreshNonDescent k) (T.operationDescentPreservesOneStepObservationEquality descent)
+
+-- Actual existing Getenet ledger: use its dependent part/axis address,
+-- not a synthetic participant. The status is sufficient for REVIEW ROUTE
+-- KIND only, not for identifying the evidence requiring that route.
+record EducationAddress : Set where
+  constructor address
+  field
+    studyPart : E.StudyPart E.getenetStudy
+    studyAxis : E.CandidateAxis
+open EducationAddress public
+
+addressStatus : EducationAddress → AccountStatus
+addressStatus (address p a) = accountStatus (W.accounting E.studyWorld E.getenetStudy p a)
+
+data RouteKind : Set where
+  retainReviewed reviewExactSource verifyInference reconcileDispute
+    assessQuestion acquireMissingEvidence resolveAccess checkInapplicability : RouteKind
+
+routeKind : AccountStatus → RouteKind
+routeKind reviewed = retainReviewed
+routeKind reported = reviewExactSource
+routeKind inferred = verifyInference
+routeKind contested = reconcileDispute
+routeKind notAssessed = assessQuestion
+routeKind unmeasured = acquireMissingEvidence
+routeKind inaccessible = resolveAccess
+routeKind inapplicable = checkInapplicability
+
+triage : EducationAddress → RouteKind
+triage x = routeKind (addressStatus x)
+
+triageFactors : D.FactorsThrough addressStatus triage
+triageFactors = FR.factorizedRefinement routeKind (λ _ → refl)
+
+triageSufficient : D.ConsumerSufficient addressStatus triage
+triageSufficient = D.fibreConstantIsConsumerSufficient (D.factorsThroughImpliesFibreConstant triageFactors)
+
+forumPedagogy forumAuthority : EducationAddress
+forumPedagogy = address E.communityAndInteraction E.pedagogyAndLearning
+forumAuthority = address E.communityAndInteraction E.consequentialDecisionAuthority
+
+differentForumAxes : studyAxis forumPedagogy ≡ studyAxis forumAuthority → ⊥
+differentForumAxes ()
+
+statusNotAxis : D.ConsumerNonDescentWitness addressStatus studyAxis
+statusNotAxis = D.consumerNonDescentWitness forumPedagogy forumAuthority refl differentForumAxes
+
+partNotAxis : D.ConsumerNonDescentWitness studyPart studyAxis
+partNotAxis = D.consumerNonDescentWitness forumPedagogy forumAuthority refl differentForumAxes
+
+-- The two actual ledger addresses share a route kind but not the
+-- question/axis. A scoped review task must keep both.
+forumStatusCollision : D.ConsumerSufficient addressStatus studyAxis → ⊥
+forumStatusCollision = D.nonDescentWitnessBlocksSufficiency statusNotAxis
+
+-- Author-reported ledger census, not evidence validation.
+isReported isUnmeasured isNotAssessed isReviewed : AccountStatus → Bool
+isReported reported = true
+isReported _ = false
+isUnmeasured unmeasured = true
+isUnmeasured _ = false
+isNotAssessed notAssessed = true
+isNotAssessed _ = false
+isReviewed reviewed = true
+isReviewed _ = false
+
+countAxes : (AccountStatus → Bool) → E.StudyPart E.getenetStudy → List E.CandidateAxis → Nat
+countAxes pred p [] = zero
+countAxes pred p (a ∷ as) with pred (addressStatus (address p a))
+... | true = suc (countAxes pred p as)
+... | false = countAxes pred p as
+
+countParts : (AccountStatus → Bool) → List (E.StudyPart E.getenetStudy) → Nat
+countParts pred [] = zero
+countParts pred (p ∷ ps) = countAxes pred p E.allCandidateAxes + countParts pred ps
+
+reportedCount : countParts isReported E.allStudyParts ≡ 15
+reportedCount = refl
+
+unmeasuredCount : countParts isUnmeasured E.allStudyParts ≡ 1
+unmeasuredCount = refl
+
+notAssessedCount : countParts isNotAssessed E.allStudyParts ≡ 89
+notAssessedCount = refl
+
+reviewedCount : countParts isReviewed E.allStudyParts ≡ 0
+reviewedCount = refl
+
+-- The canonical Brown source owner gives example observation channels,
+-- not a verified participant case. Both identify the research programme,
+-- but a topic-only observer loses the time/provenance distinction.
+data BrownChannel : Set where recallChannel diaryChannel : BrownChannel
+brownObservation : BrownChannel → B.ExposureObservation
+brownObservation recallChannel = B.adultRecallOfChildhoodThreat
+brownObservation diaryChannel = B.contemporaneousChildDiaryExample
+
+data Topic : Set where childhoodFormation : Topic
+brownTopic : BrownChannel → Topic
+brownTopic _ = childhoodFormation
+
+brownTime : BrownChannel → B.ObservationTime
+brownTime c = B.observedAt (brownObservation c)
+
+differentBrownTime : brownTime recallChannel ≡ brownTime diaryChannel → ⊥
+differentBrownTime ()
+
+brownTopicNonDescent : D.ConsumerNonDescentWitness brownTopic brownTime
+brownTopicNonDescent = D.consumerNonDescentWitness recallChannel diaryChannel refl differentBrownTime
+
+-- These two source coordinates are not matched observations of one
+-- event. Their shared topic is not an identity, causal or corroboration weld.
