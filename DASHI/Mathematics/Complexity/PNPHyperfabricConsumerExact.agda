@@ -1365,3 +1365,35 @@ module MatchingRegionPull (Region GlobalPort : Set)
   preservesPort : (x : Σ GlobalPort Original) →
     proj₁ (reopenGlobal (contractGlobal x)) ≡ proj₁ x
   preservesPort (p , section) = refl
+
+
+-- Joint ternary matching dual: after exact original row-payment
+-- normalization, the selected reduced costs are nonnegative naturals.
+-- This proves the tight-face retirement step, not native Hungarian
+-- dual feasibility, original signed-sum transport, or its clock.
+module JointMatchingSlack where
+
+  total : List Nat → Nat
+  total [] = zero
+  total (n ∷ ns) = n + total ns
+
+  data AllZero : List Nat → Set where
+    empty : AllZero []
+    consZero : ∀ {ns} → AllZero ns → AllZero (zero ∷ ns)
+
+  zeroTotal : (ns : List Nat) → total ns ≡ zero → AllZero ns
+  zeroTotal [] h = empty
+  zeroTotal (zero ∷ ns) h = consZero (zeroTotal ns h)
+  zeroTotal (suc n ∷ ns) ()
+
+  data PositiveEntry : List Nat → Set where
+    here : ∀ {n ns} → PositiveEntry (suc n ∷ ns)
+    there : ∀ {n ns} → PositiveEntry ns → PositiveEntry (n ∷ ns)
+
+  excludesPositive : ∀ {ns} → AllZero ns → PositiveEntry ns → ⊥
+  excludesPositive empty ()
+  excludesPositive (consZero h) (there p) = excludesPositive h p
+
+  tightRetires : (ns : List Nat) → total ns ≡ zero →
+    PositiveEntry ns → ⊥
+  tightRetires ns h = excludesPositive (zeroTotal ns h)
