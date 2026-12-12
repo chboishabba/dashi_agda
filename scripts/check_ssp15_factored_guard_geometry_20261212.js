@@ -32,18 +32,20 @@ function campaign(K,A){
   const raw=boxes.length;
   // Restrict to selected region first. Store only genuinely additional
   // thresholds. The empty box excludes the entire selected region.
-  const ant=[];
+  const ant=[],unique=new Set();
   const dominates=(a,b)=>{
-   for(let j=0;j<15;j++){W.dom++;if(a[j]!==null&&(b[j]===null||a[j]>b[j]))return false}
+   for(let [j,x] of a){W.dom++;if(b.dense[j]===null||x>b.dense[j])return false}
    return true;
   };
   for(let b of boxes){
-   b=b.map((x,j)=>{W.build++;return x===null||x<=L[j]?null:x});
+   let sparse=[];for(let j=0;j<15;j++)if(b[j]!==null){W.build++;if(b[j]>L[j])sparse.push([j,b[j]]);else b[j]=null;}
+   let key=sparse.map(([j,x])=>j+':'+x).join(',');W.key+=sparse.length+1;
+   if(unique.has(key))continue;unique.add(key);sparse.dense=b;b=sparse;
    if(ant.some(a=>dominates(a,b)))continue;
    for(let j=ant.length-1;j>=0;j--)if(dominates(b,ant[j]))ant.splice(j,1);
    ant.push(b);
   }
-  return {D,L,boxes:ant,raw,w:w.slice()};
+  return {D,L,boxes:ant.map(x=>x.dense),raw,w:w.slice()};
  }
  // Valid repeat-start region: x>=L, outside union of forbidden orthants.
  function interval(e,D,b,W){
@@ -66,7 +68,7 @@ function campaign(K,A){
   }
   return bound;
  }
- function work(){return {build:0,dom:0,threshold:0}}
+ function work(){return {build:0,dom:0,threshold:0,key:0}}
  const G=make([[17,91],[78,85],[19,51],[23,38],[29,33],[77,29],[95,23],[77,19],[1,17],[11,13],[13,11],[15,14],[15,2],[55,1]]);
  // Acquire real candidate words using the original literal scanner.
  let s=seed(1),seen=new Map(),word=[],groups=new Map(),acq=new K.Meter(200000000);
@@ -81,10 +83,10 @@ function campaign(K,A){
   }
   seen.set(i,word.length);word.push(i);s=z.state;
  }
- let W=work(),queries=0,raw=0,retained=0,oldWork=0,valid=0,huge=0,negative=0;
+ let W=work(),queries=0,raw=0,retained=0,oldWork=0,oldInterval=0,valid=0,huge=0,negative=0;
  const compare=(P,C,s)=>{
   let B=new K.Meter(200000000),E=A.envelope(P,s,C.w,B),n=count(C,s,W);
-  need(n===E.count,"maximal interval");oldWork+=B.work;queries++;
+  need(n===E.count,"maximal interval");oldWork+=B.work;oldInterval+=B.parts.interval??0;queries++;
   if(n===0n){negative++;return}
   let z=A.verifyCycle(P,s,C.w,n,B);need(z.ok,"independent verifier");valid++;
   if(n!==null){
@@ -99,10 +101,15 @@ function campaign(K,A){
   let C=compile(G,w,W);raw+=C.raw;retained+=C.boxes.length;
   for(let s of states)compare(G,C,s);
  }
- // Changing blockers: an earlier conjunction is enabled only at an interior
- // repeat. First/last-only checking is unsound for general conjunctions.
+ // Changing blockers: an earlier conjunction enables after the first repeat.
+ // First/last-only checking is unsound in general; test a separate interior case below.
  const R={rules:[{den:[0,1,2],num:[4]},{den:[2],num:[0,3]},{den:[3],num:[1,2]}]};
  let C=compile(R,[1,2],W),u=seed(0);u[2]=[1];compare(R,C,u);need(count(C,u,W)===1n);
+ // Earlier rule needs both increasing lane 0 and decreasing lane 1.
+ // Enabled at repeat 1 only: endpoints 0 and 2 both block it.
+ const V={rules:[{den:[0,1,2],num:[4]},{den:[1,2],num:[0,3]},{den:[3],num:[2]}]};
+ let v=seed(0);v[1]=K.encode(2n);v[2]=[1];let Cv=compile(V,[1,2],W);compare(V,Cv,v);need(count(Cv,v,W)===1n);
+ let bad=A.verifyCycle(V,v,[1,2],2n,new K.Meter(100000));need(!bad.ok);
  // A fixed two-rule countdown relation, shared across very different seeds.
  // Use the actual compiler table and actual first two selected ordinals.
  let B=new K.Meter(100000000),P=K.compileFractions([["d",0,0]],B);
@@ -120,7 +127,7 @@ function campaign(K,A){
   let w=Array.from({length:1+rand(8)},()=>rand(G.rules.length)),C=compile(G,w,W);
   for(let i=0;i<8;i++)compare(G,C,Array.from({length:15},()=>K.encode(BigInt(rand(10)))));
  }
- return {status:"PASS",sourceTransitions:20000,sourceWords:groups.size,sourceQueries:[...groups.values()].reduce((a,g)=>a+g.states.length,0),rawBoxes:raw,retainedBoxes:retained,queries,valid,negative,huge,work:W,originalEnvelopeMeter:oldWork,sourceAcquisitionMeter:acq.work};
+ return {status:"PASS",sourceTransitions:20000,sourceWords:groups.size,sourceQueries:[...groups.values()].reduce((a,g)=>a+g.states.length,0),rawBoxes:raw,retainedBoxes:retained,queries,valid,negative,huge,work:W,originalEnvelopeMeter:oldWork,originalIntervalMeter:oldInterval,sourceAcquisitionMeter:acq.work};
 }
 module.exports=campaign;
 if(require.main===module){const K=require("./check_pnp_native_clock_fractran_20261201.js")();console.log(JSON.stringify(campaign(K,require("./check_pnp_section85_periodic_clock_20261201.js")(K)),null,2))}
