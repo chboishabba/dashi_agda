@@ -212,7 +212,7 @@ function splitPort(P,pay){
  return parts
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -285,17 +285,17 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
      const allowance=Math.min(cap-work,chartOptions.port.cap);
      let q;
      if(chartOptions.port.split){
-      let left=allowance,word=0n,ok=true;const subpay=n=>{if(n>left)throw 'port local budget';spend(n);left-=n};
+      let left=allowance,word=0n,ok=true;const subpay=(n=1)=>{ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(left),'port allowance integer');if(n>left)throw 'port local budget';spend(n);left-=n};
       try{const factors=splitPort(z.P,subpay);chart.portFactors+=factors.length;
       for(const part of factors){
        if(left<=0){ok=false;break}
-       chart.portFactorCalls++;let a=sparseReopen(part.P,left,seed,false,10,24,null,{equalPhase:true});subpay(a.work);chart.portSubNodes+=a.nodes;chart.portSubBranches+=a.branches;
+       chart.portFactorCalls++;let a=sparseReopen(part.P,left,seed,false,10,24,null,{equalPhase:true});ck(a.work<=left,'port child cap');subpay(a.work);chart.portSubNodes+=a.nodes;chart.portSubBranches+=a.branches;
        if(a.status!=='WITNESS'){q=a;ok=false;break}
        for(let i=0;i<part.vars.length;i++){subpay(W);if(BigInt(a.witness)>>BigInt(i)&1n)word|=1n<<BigInt(part.vars[i])}
       }
       if(ok)q={status:'WITNESS',witness:String(word)};else if(!q)q={status:'UNKNOWN'}
-      }catch(e){if(e!=='port local budget')throw e;chart.portRefused++;q={status:'UNKNOWN'}}
-     }else{q=sparseReopen(z.P,allowance,seed,false,10,24,null,{equalPhase:true});spend(q.work);chart.portSubNodes+=q.nodes;chart.portSubBranches+=q.branches}
+      }catch(e){if(e!=='port local budget')throw e;chart.portRefused++;q={status:'UNKNOWN'}}finally{ck(Number.isSafeInteger(left)&&left>=0,'port remaining allowance');chart.portSearchMax=Math.max(chart.portSearchMax,allowance-left)}
+     }else{q=sparseReopen(z.P,allowance,seed,false,10,24,null,{equalPhase:true});ck(q.work<=allowance,'port child cap');spend(q.work);chart.portSearchMax=Math.max(chart.portSearchMax,q.work);chart.portSubNodes+=q.nodes;chart.portSubBranches+=q.branches}
      if(q.status==='WITNESS'){let mask=0n,suffix=[];for(let i=0;i<z.lift.length;i++){spend(W);if(BigInt(q.witness)>>BigInt(i)&1n)for(const v of z.lift[i]){spend(W);ck(active[v]&&!(mask&P.cols[v]),'port lift');mask|=P.cols[v];suffix.push(v)}}
       let target=0n;for(let r=0;r<R;r++){spend(W);if(live[r])target|=1n<<BigInt(r)}ck(mask===target,'port original suffix');chosen.push(...suffix);chart.portWitness++;return null
      }
