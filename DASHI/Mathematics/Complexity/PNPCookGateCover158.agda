@@ -515,6 +515,8 @@ module SignedPins164 where
       Compatible x y s (Cook.conjunction f g)
     or : ∀ {f g} → Compatible x y s f → Compatible x y s g →
       Compatible x y s (Cook.disjunction f g)
+    constantCut : ∀ {f} b → (∀ a → Cook.evaluate f a ≡ b) →
+      Compatible x y s f
     cancelAndL : ∀ i → Compatible x y s
       (Cook.conjunction (Cook.formulaVar i) (Cook.negate (Cook.formulaVar i)))
     cancelAndR : ∀ i → Compatible x y s
@@ -531,6 +533,8 @@ module SignedPins164 where
   monotone {s = s} (neg h) = signedNot s (monotone h)
   monotone {s = s} (and h k) = signedAnd s (monotone h) (monotone k)
   monotone {s = s} (or h k) = signedOr s (monotone h) (monotone k)
+  monotone {x = x} {y = y} {s = s} (constantCut b h)
+    rewrite h x | h y = signedRefl s b
   monotone {x = x} {y = y} {s = s} (cancelAndL i)
     rewrite andOpp (x i) | andOpp (y i) = signedRefl s false
   monotone {x = x} {y = y} {s = s} (cancelAndR i)
@@ -558,3 +562,43 @@ module SignedPins164 where
   pairInputsDiffer : ∀ b → b ≡ Cook.notBool b → LeB true false
   pairInputsDiffer false ()
   pairInputsDiffer true ()
+
+
+  -- Neutral-right wrappers preserve the original value (and therefore
+  -- the complementary pair's original edge payments), not just SAT.
+  neutralRight : Bool → Cook.BooleanFormula → Cook.BooleanFormula
+  neutralRight false f = Cook.conjunction f (Cook.constant true)
+  neutralRight true f = Cook.disjunction f (Cook.constant false)
+
+  neutralValue : ∀ k f a →
+    Cook.evaluate (neutralRight k f) a ≡ Cook.evaluate f a
+  neutralValue false f a with Cook.evaluate f a
+  ... | false = refl
+  ... | true = refl
+  neutralValue true f a with Cook.evaluate f a
+  ... | false = refl
+  ... | true = refl
+
+  maskedAndL : ∀ k i a → Cook.evaluate
+    (Cook.conjunction (Cook.formulaVar i)
+      (neutralRight k (Cook.negate (Cook.formulaVar i)))) a ≡ false
+  maskedAndL k i a rewrite neutralValue k (Cook.negate (Cook.formulaVar i)) a =
+    andOpp (a i)
+
+  maskedAndR : ∀ k i a → Cook.evaluate
+    (Cook.conjunction (Cook.negate (Cook.formulaVar i))
+      (neutralRight k (Cook.formulaVar i))) a ≡ false
+  maskedAndR k i a rewrite neutralValue k (Cook.formulaVar i) a =
+    oppAnd (a i)
+
+  maskedOrL : ∀ k i a → Cook.evaluate
+    (Cook.disjunction (Cook.formulaVar i)
+      (neutralRight k (Cook.negate (Cook.formulaVar i)))) a ≡ true
+  maskedOrL k i a rewrite neutralValue k (Cook.negate (Cook.formulaVar i)) a =
+    orOpp (a i)
+
+  maskedOrR : ∀ k i a → Cook.evaluate
+    (Cook.disjunction (Cook.negate (Cook.formulaVar i))
+      (neutralRight k (Cook.formulaVar i))) a ≡ true
+  maskedOrR k i a rewrite neutralValue k (Cook.formulaVar i) a =
+    oppOr (a i)
