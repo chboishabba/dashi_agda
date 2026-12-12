@@ -58,7 +58,7 @@ reffiPinciottiOrcutt2021 = verified-source
   "Journal of Interpersonal Violence 36(11-12):5659-5684"
   "10.1177/0886260518805771"
   "PubMed PMID 30328380 / SAGE DOI record"
-  "IBQ.2 construct-validity/factor-structure evidence in adult sexual-assault survivors; instrument candidate for institutional-betrayal measurement, not religious-childhood validation"
+  "IBQ.2 mixed construct-validity evidence in 426 adult sexual-assault survivors; prior single-factor model not replicated, two-factor candidate (pre-event promotion and response), distress associations not observed in this sample. Instrument candidate, not religious-childhood validation or proof of H3"
   false false false
 
 monteithEtAl2021 : VerifiedSource
@@ -186,7 +186,7 @@ h3InstitutionalBetrayalConstruct = source-to-hypothesis
 h3InstitutionalBetrayalInstrument : SourceToHypothesis
 h3InstitutionalBetrayalInstrument = source-to-hypothesis
   reffiPinciottiOrcutt2021 Manifest.H3 instrumentCoordinate true
-  "IBQ.2 has psychometric evidence in adult sexual-assault survivors; religious-childhood measurement invariance/validity remains open"
+  "IBQ.2 has mixed psychometric evidence in adult sexual-assault survivors; retain pre-event and response profiles, adverse distress null, and replication debt. Religious-childhood measurement invariance/validity remains open"
 
 h2AutonomyInstrument : SourceToHypothesis
 h2AutonomyInstrument = source-to-hypothesis
