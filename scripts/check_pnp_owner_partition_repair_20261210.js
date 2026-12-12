@@ -82,10 +82,10 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function makeDual(sup,R,V,pay,options,weighted){
- const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0};
+ const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0,dualRootCalls:0,dualRootWitness:0};
  const spend=(n=1)=>{pay(n);stats.dualWork+=n};
- if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{}};
- const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{}};coords.push(a.map((r,i)=>r-i*k))}
+ if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{},root:()=>null};
+ const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{},root:()=>null};coords.push(a.map((r,i)=>r-i*k))}
  stats.dualAdmitted=true;
  function allows(chosen,part=[]){
   for(const c of scopes){let used=0;spend();if(options.audit){let check=0;for(let i=c.start;i<chosen.length;i++){spend();check+=c.slack.get(chosen[i])??0}if(c.gap-check!==c.left)throw Error("slack ledger rollback")}
@@ -112,6 +112,14 @@ function makeDual(sup,R,V,pay,options,weighted){
    if(end<0){for(const a of L)for(const b of adj[a]){spend();if(!N.has(b))throw Error("Hall replay")}if(L.size<=N.size)throw Error("Hall deficiency");return true}
    while(end>=0){spend();let a=prev.get(end),old=ml[a];mr[end]=a;ml[a]=end;end=old}
   }return false
+ }
+ function root(){
+  const A=coords.map((_,i)=>i);spend(V);
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   let w=Array(k).fill(0);spend(k);stats.dualRootCalls++;
+   let z=weighted(k,coords,A,p,q,w,spend);
+   if(z&&z.counts.every(x=>x===1)){stats.dualRootWitness++;return z.chosen}
+  }return null
  }
  function inspect(active,live,chosen,remain,nodes,deg){
   if(!allows(chosen)||options.floor&&!floor(active,live,deg))return {dead:true};
@@ -140,10 +148,10 @@ function makeDual(sup,R,V,pay,options,weighted){
    }
   }return null
  }
- return {scopes,stats,inspect,allows,apply,undo}
+ return {scopes,stats,inspect,allows,apply,undo,root}
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null){
- let dual=null;
+ let dual=null,globalWitness=null;
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...x});
  try{
@@ -199,6 +207,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
     for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"audit eligibility")}
    }
    if(!remain){if(dual&&!dual.allows(chosen))throw Error('valid cover exceeds verified budget');return null}
+   if(dual&&dualOptions.rootAfter){pay();if(nodes===dualOptions.rootAfter){const w=dual.root();if(w){globalWitness=w;return null}}}
    if(dual){const z=dual.inspect(active,live,chosen,remain,nodes,deg);if(z?.dead)return fail();if(z?.suffix){chosen.push(...z.suffix);return null}}
    if(mode===3&&chosen.length){for(const c of byVar[chosen.at(-1)]){pay(W);if((c&selected)===c){hits++;return c}}}
    if(mode===1){pay(W);if(memo.has(covered)){hits++;return 0n}}
@@ -396,7 +405,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
    }return fail((mode===2||mode===3)?core|blockers(r):0n)
   }
   if(visit()!==null)return stop("UNKNOWN",{reason:"exhausted without published proof"});
-  let mask=0n,seen=0n;for(const v of chosen){pay(W);ck(!(seen&P.cols[v]),"original overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}ck(seen===(1n<<BigInt(R))-1n,"original cover");
+  let mask=0n,seen=0n;for(const v of globalWitness??chosen){pay(W);ck(!(seen&P.cols[v]),"original overlap");seen|=P.cols[v];mask|=1n<<BigInt(v)}ck(seen===(1n<<BigInt(R))-1n,"original cover");
   return stop("WITNESS",{witness:String(mask)})
  }catch(e){if(e==="budget")return stop("UNKNOWN");throw e}
 }
