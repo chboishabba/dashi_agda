@@ -1,6 +1,14 @@
 # Consolidated publication manuscripts — 3 December 2026
 
-## 12 December — portfolio pass 53 (current)
+## 12 December — portfolio pass 54 (current)
+
+**Pass 54 — actual retained projection (BA98).** The specialist pays the topology-specific conditional score remainder on its admitted growing weak-coupling prefix, including rough roots and the full physical volume. On the same short law, P=E[.|H], x=rho-1, y=F-EF: <x,y>=<Px,Py>+<(I-P)x,(I-P)y>, chi=||Px||²+|| (I-P)x ||². Because the original endpoint likelihood is measurable given H,B, the actual residual u=E[F|H,B]-PF pairs only with rho-E[rho|H]. Thus BA98 steel.3–4 sharpen to sqrt(2||F||_infty epsilon_F (chi-||Px||²)), preserving the admitted volume payment. The common retained signed score is still unpaid; no uniform sign, physical gap or extra criterion. [Actual BA98](https://github.com/chboishabba/dashi_agda/blob/2f38ea2ac07f37594cd5f323725d9ec2fc223974/Docs/physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md).
+
+**Pass 54 — original bank forward support and coverage.** The actual #1548 head adds a reversible future-owner overlap probe to the root-guarded dense bank. On acquired explicit remaining masks, a candidate must have a disjoint alternative in every other owner and their compatible-mask union together with the candidate must cover all unpaid original rows. Repeated deletion preserves each actual exact-cover completion by induction; empty owner certifies prefix refusal, nonempty fixed point is not a witness. Three owners choosing one of two singleton rows survive yet have no completion. Conditional polynomial sweep cost on explicit masks does not pay discovery, literal reversible clock or universal trial count. No native integration/default promotion; C1 open, C2 partial, H1/H2/S1 open. [Original machine](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/scripts/check_pnp_canonical_dense_search_20261210.js). [Canonical Paper11](https://github.com/chboishabba/dashi_agda/blob/69fa01b650cb1928e00e41e221c5520308a61fdc/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md).
+
+[Proof and independent finite comparator](../proofs/PortfolioRetainedCoverage20261212.md). No specialist mutation, kernel, CI or terminal promotion.
+
+## 12 December — portfolio pass 53
 
 Specialist #1589 +3 commits: actual shared-half bulk divergence cancellation and WholeCut §§66–67 forward adjacent two-period coefficient. #1548 +7 commits returns to original binary joint contrast, cell-axis ledger and conditional productive receiver; companion Lean #119 +3 from last inspected head. New [portfolio proof](../proofs/PortfolioSharedHalfCountHull20261212.md) of exact signed thermal residual diagonal and capped binary hull extrema; 24208 local exact assertions, inspected visual and source-written Lean candidate. No kernel or terminal promotion. Canonical [Paper11](https://github.com/chboishabba/dashi_agda/blob/b232df8d8b550e5b23d2310c2ebd8174cf8db27f/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) owner unchanged; actual new receiver source linked. [Roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
 
