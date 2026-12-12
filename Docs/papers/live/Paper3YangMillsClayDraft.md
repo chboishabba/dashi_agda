@@ -3,6 +3,10 @@
 
 ## 12 December 2026 — ACTIVE L5 ONLY: backsolve the slow marked sector, weld on the original periodic law
 
+**12 December 2026 — full isotropic bulk score cancellation.** [Thermal proof owner](../../physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md#12-december-2026--actual-shared-half-cylinder-cancellation-of-the-isotropic-bulk-pressure-response) compares the actual two periods on the same half-history, with endpoint likelihood rho and exact chi-square Z_T Z_3T/Z_2T²-1<=delta/[2(1-delta)]. Interior Haar divergences pair to zero with rho-1. On the inherited P.265 periodic UV hypotheses the six original plaquette orientation scores have Y_p=c_p+delta_mu V_p+E_p, ||E_p||₂<=C r^(-4/3), so the entire isotropic pressure derivative is beta d_beta psi=2VT sum_alpha E[(rho-1)E_palpha]. All compact and nonlinear residuals stay in that signed pairing. The bound is still volume-scaled and does not establish the physical datum. BBLRSS v4 is a conditional donor, not a proved weak-coupling estimate. Local exact finite controls executed; no continuum or formal acceptance. B2/L5 OPEN; both Clay flags false.
+
+
+
 
 **12 December 2026 — complete compact seam payment and actual remaining interaction.** [Thermal proof owner](../../physics/YMClayTerminalPeriodicThermalMarkWeld20261207.md#12-december-2026--integrate-complete-seam-plaquettes-before-interpolation). Exact Haar integration of temporal checkerboard links covers every switched plaquette and retains all original nonincident Wilson factors. The raw seam interpolation has a conditional affinity penalty even on a common flat retained field with opposite endpoint staples; post-marginal interpolation removes it exactly and keeps the same physical endpoint partition functions. Two-seam signed covariance uses the fixed actual compact log-normalizer differences. The finite-volume sampler and visual countercontrol were executed; the finite numerical precision is insufficient for the threshold, and no uniform physical estimate follows. B2/L5 OPEN; both Clay flags false. No added compulsory route.
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" role="img" aria-labelledby="title desc">
+  <title id="title">Compare the original periodic laws on the same half-cylinder</title>
+  <desc id="desc">The observed half-cylinder is identical in both measures. The return arc has length l in the shorter torus and 3l in the doubled torus. The ratio depends only on the two endpoints. A Haar divergence entirely inside the shared half pairs to zero against this ratio. The remaining nonlinear residual determines the signed bulk pressure response.</desc>
+  <rect width="840" height="500" rx="14" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#202a37">
+    <text x="32" y="37" font-size="21" font-weight="bold">Same interior, different periodic returns</text>
+    <text x="32" y="62" font-size="13">Both cylinders retain the full original Wilson action; no independent-sheet approximation.</text>
+    <g transform="translate(0 0)">
+      <text x="32" y="105" font-size="15" font-weight="bold">Short torus: T = 2l</text>
+      <path d="M153 155 C153 89 480 89 480 155" fill="none" stroke="#986414" stroke-width="3" stroke-dasharray="7 5"/>
+      <text x="317" y="134" text-anchor="middle" font-size="13" fill="#785017">return K^l</text>
+      <rect x="153" y="155" width="327" height="43" rx="6" fill="#d8e8f4" stroke="#28699c"/>
+      <text x="316" y="181" text-anchor="middle" font-size="14">shared half: K^l</text>
+      <circle cx="153" cy="176" r="7" fill="#28699c"/><circle cx="480" cy="176" r="7" fill="#28699c"/>
+      <text x="139" y="180" text-anchor="end" font-size="14">x</text><text x="493" y="180" font-size="14">z</text>
+      <text x="532" y="164" font-size="14">probability weight</text>
+      <text x="532" y="185" font-size="15" font-weight="bold">path × K^l / Z_T</text>
+    </g>
+    <g transform="translate(0 132)">
+      <text x="32" y="105" font-size="15" font-weight="bold">Doubled torus: 2T = 4l</text>
+      <path d="M153 155 C113 102 529 102 480 155" fill="none" stroke="#986414" stroke-width="3"/>
+      <text x="317" y="140" text-anchor="middle" font-size="13" fill="#785017">long return K^(3l)</text>
+      <rect x="153" y="155" width="327" height="43" rx="6" fill="#d8e8f4" stroke="#28699c"/>
+      <circle cx="153" cy="176" r="7" fill="#28699c"/><circle cx="480" cy="176" r="7" fill="#28699c"/>
+      <text x="139" y="180" text-anchor="end" font-size="14">x</text><text x="493" y="180" font-size="14">z</text>
+      <rect x="236" y="163" width="160" height="26" rx="4" fill="#fff" stroke="#28699c" stroke-dasharray="4 3"/>
+      <text x="316" y="180" text-anchor="middle" font-size="12">interior Haar derivative</text>
+      <text x="532" y="164" font-size="14">probability weight</text>
+      <text x="532" y="185" font-size="15" font-weight="bold">path × K^(3l) / Z_2T</text>
+    </g>
+    <path d="M316 331 V351" stroke="#28699c" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="32" y="356" width="776" height="114" rx="8" fill="#f5f7fa" stroke="#9ca9b9"/>
+    <text x="50" y="380" font-size="15" font-weight="bold">Exact cancellation in the signed bulk score</text>
+    <text x="50" y="402" font-size="14">Return likelihood ρ(x,z) changes only at the endpoints.</text>
+    <text x="50" y="424" font-size="14">A weighted Haar divergence supported inside the shared half has signed mean zero.</text>
+    <text x="50" y="446" font-size="14">The remaining nonlinear residual is still interacting and volume-scaled.</text>
+    <text x="50" y="464" font-size="12" fill="#785017">This is a cancellation of a bulk term, not a proof of the mass gap.</text>
+  </g>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#28699c"/></marker></defs>
+</svg>

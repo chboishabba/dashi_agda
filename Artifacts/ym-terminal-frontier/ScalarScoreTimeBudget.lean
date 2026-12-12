@@ -248,3 +248,34 @@ theorem windingFourCorner (a b c d : ℝ) (he : d = a) (ho : c = b) :
     a+d-b-c = 2*(a-b) := by rw [he,ho]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- The denominator-free sharp comparison used for the shared-half
+likelihood bound, with x the square root of the normalized purity. -/
+theorem sharedHalfPuritySquare (x : ℝ) :
+    2*x^3 ≤ x^2*(1+x^2) := by
+  nlinarith [mul_nonneg (sq_nonneg x) (sq_nonneg (1-x))]
+
+/-- Arithmetic of the actual shared-half chi-square bound. The trace
+identity and moment inequality are in the analytical owner. -/
+theorem sharedHalfLikelihoodBound (s2 s3 : ℝ) (hs : 0 < s2)
+    (h : 2*s3 ≤ s2*(1+s2)) :
+    s3/s2^2 - 1 ≤ (1-s2)/(2*s2) := by
+  have hd : 0 < 2*s2^2 := by positivity
+  apply (mul_le_mul_right hd).mp
+  calc
+    (s3/s2^2-1)*(2*s2^2) = 2*s3-2*s2^2 := by
+      field_simp [ne_of_gt hs] <;> ring
+    _ ≤ s2*(1-s2) := by nlinarith [h]
+    _ = ((1-s2)/(2*s2))*(2*s2^2) := by
+      field_simp [ne_of_gt hs] <;> ring
+
+/-- Complete pointwise score residual: neither nonlinear score error nor
+marked derivative error is discarded. One colour; sum in the analytical owner. -/
+theorem sharedHalfBulkResidual (f x v es ed j : ℝ) :
+    f^2/2+j = v/2+(x*(x+es)-(v+ed))/2+
+      (j+(f^2-x^2-x*es+ed)/2) := by ring
+
+end DASHI.YM.ScalarScoreTime
