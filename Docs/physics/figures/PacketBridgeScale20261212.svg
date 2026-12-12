@@ -12,7 +12,5 @@
 <g font-size="15" text-anchor="middle"><text x="222" y="223" font-weight="bold">Scale n</text><text x="222" y="246">Endpoint Eₙ + connected Cₙ = C</text><text x="222" y="266">Eₙ = 2 (uₙ, vₙ Pⁿf)</text><text x="638" y="223" font-weight="bold">Scale 2n</text><text x="638" y="246">Endpoint E₂ₙ + connected C₂ₙ = C</text><text x="638" y="266">C₂ₙ - Cₙ = Eₙ - E₂ₙ</text></g>
 <path d="M409 242H451m-8 -5 8 5 -8 5" stroke="#52677b" stroke-width="2" fill="none"/>
 <rect x="36" y="316" width="789" height="98" rx="7" fill="#fff4e4" stroke="#ad7934"/>
-<text x="54" y="343" font-size="16" font-weight="bold">What is actually paid?</text>
-<text x="54" y="367" font-size="14">Packet endpoint correction is second order in n a Ω, conditional on the score norm.</text>
-<text x="54" y="391" font-size="14">Signed collective response and growing-volume physical budget remain open.</text>
+<text x="54" y="343" font-size="16" font-weight="bold">What is actually paid?</text><text x="54" y="367" font-size="14">Packet endpoint correction is second order in n a Ω, conditional on the score norm.</text><text x="54" y="391" font-size="14">Signed collective response and growing-volume physical budget remain open.</text>
 </g></svg>
