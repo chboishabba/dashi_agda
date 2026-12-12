@@ -147,12 +147,13 @@ SignatureEqual s t = (weight s ≡ weight t) ×
 
 readCong : {s t : AuthorityState} → SignatureEqual s t →
   (i : ObserverCell) → readAt s i ≡ readAt t i
-readCong (w , g) i = cong₂ emit w (g i)
+readCong {s} {t} (w , g) i = cong₂ emit w (g i)
 
 stepCong : {s t : AuthorityState} → SignatureEqual s t →
   (a : Action) → SignatureEqual (step a s) (step a t)
-stepCong (w , g) (setGate i b) = w , overrideCong g i b
-stepCong (w , g) reinforce = cong suc w , g
+stepCong {s} {t} (w , g) (setGate i b) =
+  w , overrideCong {g = gate s} {h = gate t} g i b
+stepCong {s} {t} (w , g) reinforce = cong suc w , g
 
 FutureEqual : AuthorityState → AuthorityState → Set
 FutureEqual s t = (word : List Action) (i : ObserverCell) →
@@ -161,8 +162,9 @@ FutureEqual s t = (word : List Action) (i : ObserverCell) →
 -- Forward: equality survives every finite admitted edit word.
 signatureSuffices : {s t : AuthorityState} →
   SignatureEqual s t → FutureEqual s t
-signatureSuffices eq [] i = readCong eq i
-signatureSuffices eq (a ∷ rest) i = signatureSuffices (stepCong eq a) rest i
+signatureSuffices {s} {t} eq [] i = readCong {s} {t} eq i
+signatureSuffices {s} {t} eq (a ∷ rest) i =
+  signatureSuffices {step a s} {step a t} (stepCong {s} {t} eq a) rest i
 
 readAfterGrant : (s : AuthorityState) (i : ObserverCell) →
   readAt (writeGate s i true) i ≡ weight s
@@ -189,4 +191,4 @@ signatureNecessary {s} {t} eq = w , λ i →
     (eq (reinforce ∷ []) i)
   where
     w : weight s ≡ weight t
-    w = weightFromFuture eq
+    w = weightFromFuture {s} {t} eq
