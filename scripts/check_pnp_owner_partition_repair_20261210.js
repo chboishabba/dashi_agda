@@ -81,13 +81,65 @@ function repair(P,cap,seed=1590369,options={}){
 // checked positive original witness is returned; bounded exhaustion is
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
-function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
+function makeDual(sup,R,V,pay,options,weighted){
+ const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0};
+ const spend=(n=1)=>{pay(n);stats.dualWork+=n};
+ if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true};
+ const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true};coords.push(a.map((r,i)=>r-i*k))}
+ stats.dualAdmitted=true;
+ function allows(chosen,part=[]){
+  for(const c of scopes){let used=0;spend();for(let i=c.start;i<chosen.length;i++){spend();stats.dualReads++;used+=c.slack.get(chosen[i])??0}
+   for(const v of part){spend();stats.dualReads++;used+=c.slack.get(v)??0}if(used>c.gap){stats.dualPrunes++;return false}}
+  return true;
+ }
+ function hall(k,T,p,q){
+  const adj=Array.from({length:k},()=>[]);spend(k);
+  for(const t of T){spend();adj[t[p]].push(t[q])}
+  const mr=Array(k).fill(-1),ml=mr.slice();spend(2*k);
+  for(let root=0;root<k;root++){let L=new Set([root]),Q=[root],N=new Set(),prev=new Map(),end=-1;spend();
+   for(let i=0;i<Q.length&&end<0;i++)for(const b of adj[Q[i]]){spend();if(N.has(b))continue;N.add(b);prev.set(b,Q[i]);if(mr[b]<0){end=b;break}if(!L.has(mr[b])){L.add(mr[b]);Q.push(mr[b])}}
+   if(end<0){for(const a of L)for(const b of adj[a]){spend();if(!N.has(b))throw Error("Hall replay")}if(L.size<=N.size)throw Error("Hall deficiency");return true}
+   while(end>=0){spend();let a=prev.get(end),old=ml[a];mr[end]=a;ml[a]=end;end=old}
+  }return false
+ }
+ function inspect(active,live,chosen,remain,nodes){
+  if(!allows(chosen))return {dead:true};
+  if(remain>options.maxRows||remain<3||nodes%options.period!==1%options.period)return null;
+  const maps=Array.from({length:3},()=>new Map());spend(R);
+  for(let r=0;r<R;r++)if(live[r]){const p=Math.floor(r/k);maps[p].set(r%k,maps[p].size)}
+  const n=maps[0].size;if(maps.some(m=>m.size!==n))throw Error("residual parts");
+  const T=[],ids=[];for(let j=0;j<V;j++){spend();if(active[j]){let t=coords[j].map((c,i)=>maps[i].get(c));if(t.some(x=>x===undefined))throw Error("active projection");T.push(t);ids.push(j);spend(3)}}
+  const A=T.map((_,i)=>i);spend(A.length);
+  for(let p=0;p<2;p++)for(let q=p+1;q<3;q++){
+   let w=Array(n).fill(0);spend(n);
+   for(let it=0;it<options.probes;it++){
+    stats.dualCalls++;let z=weighted(n,T,A,p,q,w,spend);
+    if(!z){if(!hall(n,T,p,q))throw Error("matching failure not verified");stats.dualHall++;return {dead:true}}
+    let target=w.reduce((a,b)=>a+b,0);spend(n);if(z.value>target){stats.dualCuts++;return {dead:true}}
+    if(z.counts.every(x=>x===1)){
+     const sums=Array.from({length:3},()=>Array(n).fill(0));spend(3*n);
+     for(const j of z.chosen)for(let a=0;a<3;a++){spend();sums[a][T[j][a]]++}
+     if(sums.some(a=>a.some(c=>c!==1)))throw Error("residual witness replay");stats.dualWitness++;return {suffix:z.chosen.map(j=>ids[j])}
+    }
+    let gap=target-z.value,slack=new Map();for(const [j,s] of z.slack){spend();if(s>0)slack.set(ids[j],s)}
+    // Nonzero residual slack budgets retained even if not tight, with
+    // a small explicit cap; dropping a valid certificate is safe.
+    if(options.retain&&slack.size&&scopes.length<options.retain){scopes.push({start:chosen.length,gap,slack});stats.dualRetained++}
+    w=w.map((x,i)=>{spend();return x+z.counts[i]-1})
+   }
+  }return null
+ }
+ return {scopes,stats,inspect,allows}
+}
+function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null){
+ let dual=null;
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
- const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...x});
+ const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...x});
  try{
   const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
   for(let r=0;r<R;r++)for(const v of post[r]){pay();ck(v!==undefined,"incidence");sup[v].push(r)}
   const W=1+Math.ceil((R+V)/32);
+  if(dualOptions){ck(mode===10,'dual requires mode10');dual=makeDual(sup,R,V,pay,dualOptions,require('./check_pnp_joint_matching_dual_20261212.js').weighted)}
   for(let v=0;v<V;v++){pay(W*(1+sup[v].length));ck(sup[v].reduce((a,r)=>a|(1n<<BigInt(r)),0n)===P.cols[v],"original mask")}
   const active=new Uint8Array(V).fill(1),live=new Uint8Array(R).fill(1),deg=Int32Array.from(post,a=>a.length),chosen=[];
   const rand=()=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>8};
@@ -124,6 +176,10 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
   // retain a selected conflicting column. Prefer the earliest owner.
   function blockers(r){let core=0n;for(const u of post[r]){pay();if(active[u])continue;let b=-1;for(const j of sup[u]){pay();let v=occupied[j];if(v>=0&&(b<0||depth[v]<depth[b]))b=v}ck(b>=0,"inactive blocker");pay(W);core|=1n<<BigInt(b)}return core}
   function visit(){
+   const mark=dual?dual.scopes.length:0;
+   try{return visitBody()}finally{if(dual)dual.scopes.length=mark}
+  }
+  function visitBody(){
    pay();nodes++;
    if(audit){
     let mask=0n;for(const v of chosen){pay(W);ck(!(mask&P.cols[v]),"audit disjoint");mask|=P.cols[v]}
@@ -131,7 +187,8 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
     ck(c===remain,"audit remaining");
     for(let v=0;v<V;v++){pay(W);ck(!!active[v]===!(mask&P.cols[v]),"audit eligibility")}
    }
-   if(!remain)return null;
+   if(!remain){if(dual&&!dual.allows(chosen))throw Error('valid cover exceeds verified budget');return null}
+   if(dual){const z=dual.inspect(active,live,chosen,remain,nodes);if(z?.dead)return fail();if(z?.suffix){chosen.push(...z.suffix);return null}}
    if(mode===3&&chosen.length){for(const c of byVar[chosen.at(-1)]){pay(W);if((c&selected)===c){hits++;return c}}}
    if(mode===1){pay(W);if(memo.has(covered)){hits++;return 0n}}
    let r=-1,d=Infinity;
@@ -174,6 +231,7 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24){
     }
     const alternatives=d===2?phase(choices[0]):choices.map(v=>[v]);
     for(const part of alternatives){
+     if(dual&&!dual.allows(chosen,part)){dual.stats.dualSkipped++;continue}
      pay();branches++;batchCommits++;const removed=[],paid=[],dirty=[],signedDirty=[];let added=0,conflict=false,mark=edgeTrail.length;
      const before=audit?{live:[...live],active:[...active],deg:[...deg],chosen:chosen.slice(),remain}:null;
      if(audit)pay(R*2+V+chosen.length);
