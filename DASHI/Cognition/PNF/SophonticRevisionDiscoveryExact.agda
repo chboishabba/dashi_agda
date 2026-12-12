@@ -5,7 +5,7 @@ module DASHI.Cognition.PNF.SophonticRevisionDiscoveryExact where
 -- No semantic permission is inferred from an optimum or face label.
 open import DASHI.Core.Prelude
 open import Data.List.Base using (_++_)
-open import Data.Nat using (_≟_)
+open import Data.Nat using (_≟_; _≤?_)
 open import Relation.Nullary using (yes; no)
 import DASHI.Cognition.PNF.SophonticSelectiveAuthorityExact as Authority
 import DASHI.Reasoning.TrialecticObserverMatrix369Exact as Matrix
@@ -128,14 +128,54 @@ zeroCouplingOptimal l m n r eq p
   ≤-trans (optimal (solveSeparable l m n) p)
     (m≤m+n (separable l m n p) (r p))
 
--- Actual adaptive dispatcher: the shortcut carries a proof of global
--- optimality; a nonzero residual forces complete finite search.
+-- Screen expensive residual queries with the base lower bound and a
+-- feasible incumbent. A skipped candidate can at best tie the incumbent.
+-- The clipped objective is only a search device, not an observed loss.
+module ScreenedSearch
+  (base loss : Bits9 → Nat)
+  (lower : (p : Bits9) → base p ≤ loss p)
+  (seed : Bits9) where
+
+  upper : Nat
+  upper = loss seed
+
+  clipped : Bits9 → Nat
+  clipped p with upper ≤? base p
+  ... | yes _ = upper
+  ... | no _ = loss p
+
+  clippedLower : (p : Bits9) → clipped p ≤ loss p
+  clippedLower p with upper ≤? base p
+  ... | yes le = ≤-trans le (lower p)
+  ... | no _ = ≤-refl
+
+  unclipped : (p : Bits9) → (upper ≤ clipped p → ⊥) →
+    clipped p ≡ loss p
+  unclipped p notAbove with upper ≤? base p
+  ... | yes _ = ⊥-elim (notAbove ≤-refl)
+  ... | no _ = refl
+
+  best : Minimum clipped
+  best = solve9 clipped
+
+  result : Minimum loss
+  result with upper ≤? clipped (chosen best)
+  ... | yes le = minimum seed
+    (λ p → ≤-trans le (≤-trans (optimal best p) (clippedLower p)))
+  ... | no notAbove = minimum (chosen best)
+    (λ p → subst (λ n → n ≤ loss p) (unclipped (chosen best) notAbove)
+      (≤-trans (optimal best p) (clippedLower p)))
+
+-- Actual adaptive dispatcher: zero residual proves the shortcut; otherwise
+-- the lower bound screens residual acquisitions during complete base search.
 solveCoupled : (l m n : Bits3 → Nat) → (r : Bits9 → Nat) →
   Minimum (coupled l m n r)
 solveCoupled l m n r with r (chosen (solveSeparable l m n)) ≟ zero
 ... | yes eq = minimum (chosen (solveSeparable l m n))
     (zeroCouplingOptimal l m n r eq)
-... | no _ = solve9 (coupled l m n r)
+... | no _ = ScreenedSearch.result (separable l m n) (coupled l m n r)
+    (λ p → m≤m+n (separable l m n p) (r p))
+    (chosen (solveSeparable l m n))
 
 -- Independently admitted per-position permission mask. Locked positions
 -- remain unchanged even if the proposed optimum asks to edit them.
