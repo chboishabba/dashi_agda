@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual first-Tits relative determinant/trace coefficients rigid under explicit unipotent norm action plus trinification; overall normalization and family tensors remain. Original triangular down/diagonal up CP-odd invariant remains nonzero under all positive diagonal left/right kinetic rescalings provided up squared eigenvalues distinct. General non-diagonal metric and physical calibrated mass/weak action remain.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Full actual unbroken SU3³ commutant on 27 is C³, and on F copies it is three M_F(C). Positive invariant kinetic metrics therefore consist of three independent positive Hermitian family matrices tensor I9; this does not fix family mixing or CP phase. Full invariant cubic space is span(det X,det Y,det Z,tr(XYZ)) in cyclic block order. Original first-Tits relative coefficients are not selected by trinification alone. Preserve the actual CP-odd diagnostic, failed CKM fit and physical broken-source calibration requirement.

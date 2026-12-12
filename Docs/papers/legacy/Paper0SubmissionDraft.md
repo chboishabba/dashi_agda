@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual NS finite monotone energy and uniform fixed-mode convergence imply mu<=4K h xi, h=e_-(t)-||u(t)||², xi dissipation excess. The critical weighted defect is carried by instantaneous energy-gap times, singular w.r.t. Lebesgue; no vanishing h or general strict physical absorber.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Original mixed-helicity strict-margin defect now obeys mu<=16K E0(xi_+ wedge xi_-), and mu(I)<=8K E0 C_mix, with C_mix the concentration modulus of sqrt(D_+ D_-). Either sign's dissipation equiintegrability suffices for weighted defect removal. No actual uniform bound assumed.

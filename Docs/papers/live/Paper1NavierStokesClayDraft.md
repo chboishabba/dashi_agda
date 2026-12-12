@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+The actual finite Galerkin energy is nonincreasing; fixed modes are uniformly Lipschitz by the divergence convolution and energy cap. On same subsequence, moving-time limsup E_NR(t_N)<=e_-(t)-||P_R u(t)||². Using the bounded upper-semicontinuous envelope against weak D_N dt and sending R to infinity gives mu<=4K h xi, h=e_-(t)-||u(t)||²>=0. Since h=0 a.e., critical weighted defect is singular in time and carried by h>0. This uses actual energy monotonicity, not generic concentration. Does not prove h vanishes, unweighted XD or continuation.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Actual high/high mixed-helicity source gives mu<=16K E0 xi_s separately for both signs, hence mu<=16K E0(xi_+ wedge xi_-). Mutually singular sign excesses suffice. Splitting on simultaneous high-tail energy gives mu(I)<=8K E0 C_mix<=8K E0 sqrt(C_+ C_-), so either sign's equiintegrable dissipation suffices. Actual sign concentration and unweighted continuation remain unpaid.

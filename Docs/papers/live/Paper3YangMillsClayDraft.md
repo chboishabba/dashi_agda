@@ -165,6 +165,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Specialist #1589 bf1635db TG59–62 now executes actual joint magnetic/electric cancellation on original periodic marked arcs: JS3 removes linear common-generator current and quadratic asymmetry, JS5 volume/stage-free loss, JS6–7 actual moment mismatch. Residual geometric-mean potential, true mismatch, higher asymmetry and endpoint/contact witness-relative sign remain. P.408 sole L5, no new terminal or flag.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 56 — 13 December 2026
 
 Specialist #1589 1dd71063 TG55–58 derives the actual SU2 positive electric jump generator, full magnetic vacuum bridge and exact integrated conditional loss 1-rho². Truncated comparison bounds the connected term by exp(3) beta² U(1-rho²), volume free in EB4. Signed magnetic response, vacuum potential, oriented current and physical-clock sharpening remain unpaid. No interchange with literal periodic law; P.408 sole target, both flags false. [Specialist actual source](https://github.com/chboishabba/dashi_agda/blob/1dd710637578a6996c95f6f37dac698d4443ed48/Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md).

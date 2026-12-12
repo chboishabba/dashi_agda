@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+The actual first-Tits invariant cubic line is selected from the four full trinification invariants by a constructed explicit non-diagonal G, G²=0, with D_G det X matching GY trace contribution and cyclic permutations. Three distinct nonzero multidegrees force a+d=b+d=c+d=0; I+tG preserves actual N. This is split algebraic norm group, not global compact E6/DHR locality.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 On actual SU3³ 27, full clock/shift left/right selection reduces central-only Hom243 to full commutant C³, or three M_F(C) on F trivial family copies. Actual invariant cubics four-dimensional det X, det Y, det Z, trace(XYZ) in cyclic order, by torus and signed permutation coefficients. This pays original full trinification contractions, not E6 classification or DHR locality.

@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual radial coefficient c(k)=4pi epsilon^6 k³ int uF(u)sin(k epsilon u)du has explicit p-fold integration-by-parts bound 4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Original scalar F8 tail conditional, not continuum GR equivalence.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Original scalar F8 short-collar lifted time hierarchy has exact B_mm=M+m(N_t/N)I, retaining k-independent diagonal energy. Scale jet U_m by (1+|k|)^(-m) to bound the lower triangular coupling uniformly; polynomial original modal and wall L²-time H7 tail follows from compact source. No full coupled physical GR equivalence.

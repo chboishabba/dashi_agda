@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 58 — 13 December 2026
+
+Actual original radial source admits explicit Fourier tail from odd smooth compact extension uF(u), with source_shape_bounds B_p: |c(k)|<=4pi epsilon^(6-p) k^(3-p)(B_p+p B_(p-1)). Pass57 scalar H7 wall L² modal bound gives 3D weighted tail O(K^(24+2s-2p)) for p>12+s, retaining explicit source constants and unknown hierarchy C. No coupled long-clock or pointwise H7 numerical acceptance.
+
+[Proof and scope](../../proofs/Portfolio58EnergyGapCubicJointReadout20261213.md).
+
 ### Portfolio pass 57 — 13 December 2026
 
 Actual lift_hierarchy.py has B_mm=M+m(N_t/N)I, preserving the original k² symmetrizer cancellation. Offdiagonal weighted norm O(1+|k|); scale U_m by (1+|k|)^(-m) to obtain uniform-in-k joint energy, ||U_m||_G<=C(1+|k|)^(m+1)|c(k)|. A scalar characteristic multiplier gives original H7 wall L²_t bound and rapid full-band tail from literal smooth radial c(k), using q0..q7 only. Conditional smooth scalar short slab 1..6/5; actual pointwise receiver, explicit constants/discrete residual, long clock and full coupled physical evolution remain.
