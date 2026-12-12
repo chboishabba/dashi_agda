@@ -48,6 +48,22 @@ static void checkPeriodic(){
         }
         ++cases;
     }
+    std::size_t projectedCases=0;
+    for(std::size_t axis:{2u,3u,0u}){
+        auto different=c;different.rules[4].delta.push_back({axis,1,false});
+        const auto l=P::compile(different,0,4,{1,3}),r=P::compile(different,0,4,{2,4});
+        const auto common=P::factorProjected(l,r);
+        need(l.delta!=r.delta&&common.common.selected.size()==(axis==0?1u:2u));
+        need(common.common.blocked.size()==(axis==3?0u:1u));
+        for(unsigned x=0;x<=16;++x)for(unsigned y=0;y<=16;++y)
+        for(unsigned z=0;z<3;++z)for(unsigned w=0;w<2;++w){
+            const std::vector<W::Nat> e{x,y,z,w};
+            const auto both=P::sharedLimits(l,r,e);
+            need(both.first==P::limit(l.guard,e,l.delta)&&both.second==P::limit(r.guard,e,r.delta));
+            ++projectedCases;
+        }
+    }
+    need(projectedCases==5202);
     const W::Nat n=W::Nat(1)<<4096;
     using Counter=dashi::fractran::Counter;
     const G::State huge{0,{W::counter<Counter>(2*n),W::counter<Counter>(3*n),G::word(1),G::word(0)}};
@@ -66,7 +82,7 @@ static void checkPeriodic(){
         const auto count=P::limit(h.guard,e,h.delta);
         need(count&&*count==std::max(3-std::min(3u,x),3-std::min(3u,y)));
     }
-    std::cout<<"periodic shared cases="<<cases<<" original clock points="<<points<<"\n";
+    std::cout<<"periodic shared cases="<<cases<<" projected cases="<<projectedCases<<" original clock points="<<points<<"\n";
 }
 int main(){
     checkPeriodic();
