@@ -192,6 +192,17 @@ def main():
         for q in records:
             a,b=(A,B) if q['lo']==20 else (saved['20a'],saved['20b'])
             saved[q['id']],z=verify(U,q['lo'],a,b,q['rebate'],q);print(json.dumps(z),flush=True)
-        require(records[-1]['lower']==796 and 1041-722-37-32+796==1046,'disjoint regression')
+        require(records[-1]['lower']==796 and 1041-722-37-32+796==1046,'recursive regression')
+        ordinary={}
+        for z in r['ordinary']:
+            lo=z['lo'];T=[v for v in U if sum(v)>=lo];w=z['weights']
+            require(len(w)==len(T) and all(isinstance(x,int) and x>=0 for x in w),'ordinary weights')
+            M,st=supports(T,lo)
+            require(max(sum(w[i] for i in m) for m in M)<=D,'ordinary capacity')
+            total=sum(w);lower=(total+D-1)//D
+            require(total==z['total'] and lower==z['lower'],'ordinary receipt')
+            ordinary[lo]=lower
+            print(json.dumps(dict(ordinary=lo,lower=lower,stats=st)),flush=True)
+        require(ordinary=={19:34,20:39} and 1041-722-37-32+763+ordinary[19]==r['global_lower']==1047,'disjoint regression')
 
 if __name__=='__main__':main()
