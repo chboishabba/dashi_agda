@@ -25,6 +25,85 @@ struct CompiledCFG {
     std::vector<EdgeEmission> edges;
     std::size_t registers=0,memory=0,wrap=0,effect=0,temp=0,copyScratch=0,phiBase=0;
 };
+// Check actual two-pass phi emission against the retained original edge.
+// Full private drain fibres are checked by the shared numeric owner.
+// The ordinal range is consumed once, with no inferred RHS snapshot.
+inline void validateEdgeEmission(const CompiledCFG& c,const EdgeEmission& e){
+    const auto& p=c.rules;
+    auto i=e.rows.first;const auto end=e.rows.last;
+    if(i>end||end>p.rules.size()||i%2||end%2||
+       e.edge.target>=c.source.size()||e.edge.phi.size()>c.registers)
+        throw std::invalid_argument("edge emission range");
+    auto q=e.start;
+    auto drain=[&](std::size_t src,std::vector<G::Delta> gains){
+        if(end-i<4)throw std::invalid_argument("edge drain range");
+        gains.insert(gains.begin(),{src,1,true});
+        const auto next=p.rules[i+3].target;
+        G::validatePrivateDrain(p,{i,q,next,std::move(gains)},c.source.size());
+        q=next;i+=4;
+    };
+    std::vector<bool> seen(c.registers);
+    for(std::size_t j=0;j<e.edge.phi.size();++j){
+        const auto& copy=e.edge.phi[j];
+        if(copy.src>=c.registers||copy.dst>=c.registers||seen[copy.dst])
+            throw std::invalid_argument("edge source phi admission");
+        seen[copy.dst]=true;
+        const auto slot=c.phiBase+j;
+        drain(copy.src,{{c.copyScratch,1,false},{slot,1,false}});
+        drain(c.copyScratch,{{copy.src,1,false}});
+    }
+    for(std::size_t j=0;j<e.edge.phi.size();++j){
+        const auto dst=e.edge.phi[j].dst;
+        drain(dst,{});drain(c.phiBase+j,{{dst,1,false}});
+    }
+    if(end-i!=2||p.rules[i].source!=q||!p.rules[i].delta.empty()||
+       p.rules[i+1].source!=p.rules[i].target||
+       p.rules[i+1].target!=e.edge.target||!p.rules[i+1].delta.empty())
+        throw std::invalid_argument("edge publication correspondence");
+}
+inline void validateEdgeInventory(const CompiledCFG& c){
+    if(c.sourceRows.size()!=c.source.size())throw std::invalid_argument("source ordinal range inventory");
+    std::size_t j=0,prior=0;
+    for(std::size_t pc=0;pc<c.source.size();++pc){
+        const auto range=c.sourceRows[pc];const auto& row=c.source[pc];
+        if(range.first!=prior||range.last<range.first||range.last>c.rules.rules.size())
+            throw std::invalid_argument("source ordinal ranges");
+        prior=range.last;
+        auto edge=[&](const T::Edge& expected){
+            if(j>=c.edges.size())throw std::invalid_argument("missing source edge emission");
+            const auto& e=c.edges[j++];
+            if(e.edge!=expected||e.rows.first<range.first||e.rows.last>range.last)
+                throw std::invalid_argument("original source edge descriptor");
+            validateEdgeEmission(c,e);
+        };
+        if(row.op==T::Op::halt){
+            if(range.first!=range.last)throw std::invalid_argument("skeleton halt rows");
+        }else{
+            edge(row.yes);
+            if(row.op==T::Op::branchZero)edge(row.no);
+        }
+    }
+    // The wide layout appends additional rows after the skeleton.
+    if(j!=c.edges.size())throw std::invalid_argument("extraneous source edges");
+}
+inline void validateJumpEmission(const CompiledCFG& c,std::size_t pc){
+    if(pc>=c.source.size()||c.source[pc].op!=T::Op::jump)
+        throw std::invalid_argument("auxiliary jump source");
+    const auto range=c.sourceRows.at(pc);
+    const auto& p=c.rules;
+    if(range.last<range.first||range.last-range.first<4||range.last>p.rules.size())
+        throw std::invalid_argument("auxiliary jump range");
+    const auto i=range.first;
+    if(p.index.at(pc)!=std::vector<std::size_t>{i}||p.rules[i].source!=pc||
+       !p.rules[i].delta.empty()||p.rules[i+1].source!=p.rules[i].target||
+       !p.rules[i+1].delta.empty())throw std::invalid_argument("auxiliary admission");
+    const auto it=std::find_if(c.edges.begin(),c.edges.end(),[&](const auto& e){
+        return e.rows.first==i+2&&e.rows.last==range.last;
+    });
+    if(it==c.edges.end()||it->start!=p.rules[i+1].target||it->edge!=c.source[pc].yes)
+        throw std::invalid_argument("auxiliary edge descriptor");
+    validateEdgeEmission(c,*it);
+}
 inline unsigned readWord(const Counter& c){
     long n=0;
     for(auto i=c.digits().rbegin();i!=c.digits().rend();++i){
@@ -171,7 +250,7 @@ public:
         G::validateDrainInventory(c_.rules,drains_,c_.source.size());
         G::validateGeneratedGuards(c_.rules,guards_);
     }
-    CompiledCFG finish(){c_.drainRequests=std::move(drains_);c_.guardRequests=std::move(guards_);return std::move(c_);}
+    CompiledCFG finish(){c_.drainRequests=std::move(drains_);c_.guardRequests=std::move(guards_);validateEdgeInventory(c_);return std::move(c_);}
 };
 inline CompiledCFG compile(T::Program p,std::size_t regs,std::size_t mems){
     return Builder(std::move(p),regs,mems).finish();

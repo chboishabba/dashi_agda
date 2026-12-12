@@ -468,6 +468,14 @@ void checkContinuationRegionDescriptors(){
         auto wrong=l;wrong.callResumes[1]=wrong.callResumes[0];
         bool rejected=false;try{H::L::validateContinuationEmissions(wrong);}
         catch(const std::exception&){rejected=true;}assert(rejected);
+        // A different valid-looking phi destination must not pass
+        // simply because the retained source edge is unchanged.
+        wrong=l;
+        const auto resume=wrong.callResumes[0];
+        const auto first=wrong.base.sourceRows[resume].first+2;
+        wrong.base.rules.rules[first].delta.back().lane=wrong.base.phiBase+1;
+        rejected=false;try{H::L::validateContinuationEmissions(wrong);}
+        catch(const std::exception&){rejected=true;}assert(rejected);
         wrong=l;wrong.source[2].b=1;
         rejected=false;try{H::L::validateContinuationEmissions(wrong);}
         catch(const std::exception&){rejected=true;}assert(rejected);

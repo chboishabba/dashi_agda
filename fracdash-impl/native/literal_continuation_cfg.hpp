@@ -66,6 +66,7 @@ inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
     need(e.auxiliary<l.base.source.size()&&e.auxiliary>=l.source.size(),"indexed auxiliary");
     const auto& aux=l.base.source[e.auxiliary];
     need(aux.op==T::Op::jump&&aux.yes==row.yes,"indexed auxiliary source edge");
+    C::validateJumpEmission(l.base,e.auxiliary);
     G::validateDescendingGuard(l.guardRequests,e.dispatch,extent==256?255:extent);
     const auto& guards=l.guardRequests.at(e.dispatch);
     const std::size_t skip=extent<256?1:0;
@@ -176,6 +177,7 @@ inline void validateContinuationEmissions(const Layout& l){
     auto auxiliary=[&](std::size_t q,const T::Edge& edge){
         need(q>=l.source.size()&&q<l.base.source.size(),"continuation auxiliary port");
         const auto& r=l.base.source[q];need(r.op==T::Op::jump&&r.yes==edge,"continuation auxiliary source edge");
+        C::validateJumpEmission(l.base,q);
     };
     {
         ContinuationRegion reader(l,l.sharedReturnRows);
@@ -648,6 +650,7 @@ public:
             validateIndexedEmission(l_,l_.indexed[i++]);
         }
         need(i==l_.indexed.size(),"extraneous indexed descriptors");
+        C::validateEdgeInventory(l_.base);
         validateContinuationEmissions(l_);
         return std::move(l_);
     }
