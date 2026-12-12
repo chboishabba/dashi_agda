@@ -39,6 +39,21 @@ function campaign(){
    }
    return rows
   }
+  function demandExponents(word,repeats){
+   need(repeats>=0n&&word.every(i=>rs[i]),"repeat shape");
+   const exponent=(n,p)=>{let e=0n;while(n%p===0n){n/=p;e++}return e};
+   return m.map((x,j)=>{
+    const g=exponent(x,p[j]);if(!word.length||repeats===0n)return g;
+    let shift=0n,floor=g;
+    for(let k=word.length-1;k>=0;k--){
+     const {a,b}=rs[word[k]],d=exponent(b,p[j])-exponent(a,p[j]);
+     shift+=d;floor+=d;if(floor<g)floor=g;
+    }
+    const extra=(repeats-1n)*shift;
+    const lower=floor+(extra>0n?extra:0n),end=g+repeats*shift;
+    return lower>end?lower:end
+   })
+  }
   function replayWord(word,r,halt=false){
    const rows=plan(word);
    need(r.length===m.length&&r.every((x,j)=>x>=0n&&x<rows[0][j]),"initial range");
@@ -56,12 +71,18 @@ function campaign(){
    return r
   }
   const modulus=m.reduce((a,b)=>a*b,1n),lcm=rs.reduce((a,r)=>a/gcd(a,r.b)*r.b,1n);need(modulus===lcm,"denominator lcm");
-  return {rs,m,modulus,select,lift,project,fromVal,encode,advance,plan,replayWord}
+  return {rs,m,modulus,select,lift,project,fromVal,encode,advance,plan,replayWord,demandExponents,primes:p}
  };
  const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
  const rule=(source,target,delta=[])=>({source,target,delta});
  const fixture=[rule(0,1,[[0,1,true],[0,1,true],[1,3,false]]),rule(0,2),rule(1,0,[[0,1,false]])];
- let selections=0,steps=0,states=0,huge=0,refused=0,halting=0,tables=0,prefixCases=0,prefixSteps=0,prefixHalts=0;
+ let selections=0,steps=0,states=0,huge=0,refused=0,halting=0,tables=0,prefixCases=0,prefixSteps=0,prefixHalts=0,repeatCases=0;
+ function repeatCheck(c,word,k){
+  const expanded=Array.from({length:k},()=>word).flat();
+  const want=c.plan(expanded)[0];
+  const actual=c.demandExponents(word,BigInt(k)).map((e,j)=>c.primes[j]**e);
+  need(same(want,actual),"compressed demand");repeatCases++
+ }
  function prefix(c,n,limit){
   let x=n;const word=[];
   for(let k=0;k<limit;k++){
@@ -73,6 +94,7 @@ function campaign(){
   const rows=c.plan(word);
   need(same(c.replayWord(word,c.project(n,rows[0]),halt),c.project(x)),"prefix endpoint");
   prefixCases++;prefixSteps+=word.length;if(halt)prefixHalts++;
+  repeatCheck(c,word.slice(0,4),Number(n%5n));
  }
  function replay(c,n){
   const i=c.rs.findIndex(r=>n*r.a%r.b===0n),expected=i<0?c.rs.length:i;
@@ -91,6 +113,9 @@ function campaign(){
  need(same(plan[0],[4n,3n,5n**129n]),"numerator precision credit");
  need(same(collision.replayWord(word,collision.fromVal(0,[128n],plan[0]),true),collision.fromVal(0,[0n])),"long prefix");
  prefixCases++;prefixSteps+=word.length;prefixHalts++;
+ const hugeRepeats=1n<<4096n;
+ need(same(collision.demandExponents([0,1],hugeRepeats),[2n,1n,hugeRepeats+1n]),"symbolic huge repetition");
+ for(const w of [[],[0],[1],[0,1],[1,0],[0,0,1]])for(let k=0;k<20;k++)repeatCheck(collision,w,k);
 
  let seed=123456789n;
  const random=n=>{seed=(1664525n*seed+1013904223n)%4294967296n;return Number(seed%BigInt(n))};
@@ -113,6 +138,6 @@ function campaign(){
  // atlas of all future compiled tables. 73 is not a factor of M.
  const monster=[2n**46n,3n**20n,5n**9n,7n**6n,11n**2n,13n**3n,17n,19n,23n,29n,31n,41n,47n,59n,71n].reduce((a,b)=>a*b,1n);
  need(monster===808017424794512875886459904961710757005754368000000000n&&monster%73n!==0n,"Monster basis");
- return {tables,selections,steps,halting,states,huge,refused,prefixCases,prefixSteps,prefixHalts,collision:{modulus:"30",input:["10","250"],output:["3","75"]}};
+ return {tables,selections,steps,halting,states,huge,refused,prefixCases,prefixSteps,prefixHalts,repeatCases,collision:{modulus:"30",input:["10","250"],output:["3","75"]}};
 }
 console.log(JSON.stringify(campaign()));
