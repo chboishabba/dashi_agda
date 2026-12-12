@@ -89,6 +89,10 @@ For balanced digits d_k, the real envelope sum d_k lambda^k converges for 0<lamb
 - Almeida, Jorge; Goulet-Ouellet, Herman; Klíma, Ondřej (2023), What makes a Stone topological algebra profinite, Algebra universalis, [DOI](https://doi.org/10.1007/s00012-023-00804-w), Lemma 3.1 and Theorem 4.1. Distinct from Stone's unitary-group theorem.
 - Existing classical finite-field interpolation, character orthogonality, group rings, CRT, inverse limits and Bishop analysis retain their classical ownership. Original DASHI indexed hyperfabric, binary/sign, phase, trialectic and pants owners and source-specific JMD/other attribution are preserved in the detailed crosswalks. No first-discovery claim for these constructions.
 
+## Source-specific illustration: recurrent consumer completeness (13 December)
+
+In the original Leech-LILA R4 architectural fixture, the four admitted loads and zero selected-history transition give a retained mask M initially 15, scores b_e+t a_e [e in M] for a=(0,4,9,11), b=(8,3,-11,-16), and a successor deleting the selected two bits. The five reachable masks 15,12,3,8,0 close under 20 transitions, with strict order/cutoff margin at least one. All ten state pairs are separated by an immediate ordered-ID, orientation and response-bucket observation; the bucket-only all-future quotient instead has three classes {15},{3},{12,8,0}. These finite exact results illustrate the dependence of a minimal residual on the chosen observer, not general learned-state compressibility. The pointed phase chart (zeta^2,0,zeta) and cyclic chart (zeta^2,1,zeta) transport distinct neutral semantics; conjugation and trace encode odd/even response, without assuming learned GELU coefficients descend. Existing source-written native packed ports and future-equivalence verification require authenticated fitted path acquisition and actual hardware/task acceptance. See the [source roadmap](https://github.com/chboishabba/LeechTransformer/blob/c00d19f251ebaad5852fe77d6c4c6858fc57ad44/docs/X369_TERNARY_SOURCE_ATTACHMENT_P0_20261213.md) for exact scope, historical revision guard, and rational reference audit. Original Leech-LILA attribution Anatolii Kornienko; no kernel, fitted or GPU acceptance from this example.
+
 ## Evidence and source status
 
 | Result | Exact owner or proof status |
@@ -110,4 +114,4 @@ The central candidate contribution is the explicit observer relating selected th
 
 ## Typeset review edition
 
-[Standalone LaTeX source](ResidualDirectionalArithmeticManuscript20261206.tex) expands the main proof arguments and supplies numbered statements and references. Its exact source blob `193f8bfab5b347a3c1a2a717d9e8ebd639e1bc5f` compiled locally to five A4 pages without final log warnings or overfull boxes. The PDF build is not a kernel acceptance or a submission. The historical integrated manuscript remains a separate build.
+[Standalone LaTeX source](ResidualDirectionalArithmeticManuscript20261206.tex) expands the main proof arguments and supplies numbered statements and references. Its exact source blob `193f8bfab5b347a3c1a2a717d9e8ebd639e1bc5f` compiled locally to five A4 pages without final log warnings or overfull boxes. The earlier PDF build is not a kernel acceptance or a submission, and does not cover the 13 December revision. The historical integrated manuscript remains a separate build.
