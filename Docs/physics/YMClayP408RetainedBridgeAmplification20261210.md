@@ -1304,3 +1304,78 @@ This gives a strict negative leading complete entropy slope for sufficiently sma
 AS1 is a full W8 conditional score formula and AS2 specifies the correct classical plus anisotropic entropy terms on its regular chart. AS3–4 show why the isolated antipodal energy branch cannot be assigned a favourable full spatial score. The determinant computation explicitly prevents applying TG72's isotropic entropy cancellation to the W8 continuation; even after the complete surrounding interactions are included, the anisotropic entropy slope has both signs. The signed vacuum-relative integral is NOT evaluated by the fixed profile, and neither a local sign nor a positive local curvature supplies its distribution against G. Preserve the old W8 signed half-history, projected topology score, inherited halo and actual isotropic endpoint, including rough events and all surviving collective interaction. Do not introduce a separate determinant-sign or profile-probability terminal requirement. Need the actual normalized collective vacuum-relative score integral (or direct common marked physical decrement); L5 OPEN, both Clay flags false.
 
 Verification: [checker](../../scripts/check_ym_anisotropic_star_score.py) local Python/SymPy single-thread 90s cap, 13913 exact symbolic/rational checks PASS: literal complete weighted quaternion Hessian and parity decomposition, 12-dimensional determinant polynomial, weighted original periodic face/staple inventory, exact rational slope signs, weak-angle coefficient and finite thermal score chain-rule controls. [Visualization](figures/YMAnisotropicStarScore20261213.svg) rendered and inspected, label moved and final render inspected. Executed checker and inspected SVG match Git blobs d05599aa94894204c6e9f35d48ac12bfac70c730 and e3116d31495da4b3b7042ade8c1ad74d1fd51d36. These are not continuous Wilson integration, sampled spectral weights or a uniform physical estimate. Lean scalar algebra source-written, no kernel, CI, master mutation, independent acceptance or standards certification.
+
+
+## TG77 — connected vacuum-relative and topology score evolution with signed compensating tails
+
+13 December 2026. Johl Brown/DASHI, ChatGPT-assisted. Entry #1589 796ebfbf. Reopened [P.29 W6–8, P.113, anchor curvature and actual short/long shared-half likelihood](YMClayTerminalPeriodicThermalMarkWeld20261207.md), [P.48 periodic susceptibility](YMClayTerminalPeriodicSusceptibility20261207.md), TG75–76 and P.408. Existing one-point closure, periodic positivity, anchor adverse sign, and exceptional all-set control are not missing. Classical finite-volume transfer/pressure differentiation, simple-eigenvalue perturbation, stationary covariance, conditional expectation and positive trace moments retain attribution; Wilson/Luscher/Balaban and distinct JMD/meta-introspector/donor provenance unchanged. New source weld: compare the complete CONNECTED two-score response using one shared half, retain exact signed longer-time compensation, and pay the exceptional part of the purity curvature on the entire continuation without a first-contact strip. No new receiver.
+
+### 1. Actual vacuum-relative connected response
+
+At each fixed finite cutoff on the actual anisotropic family K_s=exp(s B/2) C_b exp(s B/2), B the complete original spatial normalized trace sum at one slice, put P=K_s/k_0, r_i its eigenvalues, r_0=1, psi0 its unit Perron state and D=Tr P^T-1, T=2l. Write m_T=Tr(P^T B)/(1+D), m_0=<psi0,B psi0>, epsilon=D/(1+D), S_T=T(m_T-m_0)=partial_s log(1+D). Distinguish this S_T from the instantaneous action. C_T(n)=Tr(P^(T-n)(B-m_T)P^n(B-m_T))/(1+D) is the actual connected periodic covariance. C_0(n)=<psi0,(B-m_0) P^|n| (B-m_0) psi0> is the actual stationary covariance at this same finite cutoff. Both are nonnegative by positive spectral calculus. Differentiating the literal periodic path measure with the complete spatial score gives partial_s m_T=sum_(n=0)^(T-1) C_T(n). Simple Perron perturbation for K_s'=(BK_s+K_sB)/2 gives partial_s m_0=sum_(j>0)(1+r_j)/(1-r_j)|B_0j|²=sum_(n in Z) C_0(n). These sums converge at fixed cutoff from compactness, the simple positive Perron eigenvalue and bounded B; there is no uniform gap assumed.
+
+Thus S_T'=T(chi_T-chi_0), with chi_T and chi_0 these complete susceptibilities. Now use the exact existing W8 short half-history law mu with H=P^l and endpoint density H²/(1+D). The vacuum return likelihood g0=(1+D) Q0/H is positive and produces the actual stationary half-history with the SAME conditional bridge. In W8 notation
+    L_v=1-g0=epsilon G,  E L_v=0,  ||L_v||²_(L²(mu))=D.
+This removes division by the excited weight from S_T. Set w_0=w_l=1, w_n=2 for 0<n<l and X_n=B_n-m_0. Define F_v=sum_(n=0)^l w_n X_0 X_n. Exact shared-history comparison gives C_T(n)-C_0(n)=E_mu[L_v X_0 X_n]-(m_T-m_0)² for 0<=n<=l. The cyclic weights sum to T. The remaining vacuum time correlations give the nonnegative tail
+    R_v=C_0(l)+2 sum_(n>l) C_0(n)
+       =sum_(j>0) r_j^l (1+r_j)/(1-r_j)|B_0j|² >=0.
+Combining,
+    S_T' + S_T² = T[E_mu(L_v F_v)-R_v].                  (CE1)
+In particular D''/(1+D) equals the same right side. Retain the negative tail and the negative normalization term, rather than bounding chi_T and chi_0 separately. They are genuine compensating contributions; their size relative to the signed F_v term is not known. The finite-cutoff gap used for convergence of R_v is not a uniform physical gap. Rank-one case S_T=0 is immediate, otherwise D>0.
+
+### 2. Complete positive excited susceptibility versus negative vacuum mixing
+
+The same equation may be reorganized without an inverse of any excited-excited level spacing. In an orthonormal physical eigenbasis at each s let omega_i=r_i^T/D for i>0, m_e=sum omega_i B_ii. Let
+    E_exc=T sum_(i>0) omega_i |B_ii-m_e|²
+          +sum_(0<i<j) k_ij |B_ij|²,
+    k_ij=(r_i+r_j) sum_(m=0)^(T-1) r_i^(T-1-m) r_j^m / D,
+    N_vac=sum_(j>0)(1+omega_j)(1+r_j)/(1-r_j)|B_0j|².
+Use real diagonal scores for selfadjoint B and modulus for matrix entries. All terms are nonnegative and
+    (log D)''=T(E_exc-N_vac),
+    S_T'=epsilon T(E_exc-N_vac)
+               +epsilon(1-epsilon) T²(m_e-m_0)².          (CE2)
+Proof: expand chi_T in the eigenbasis, pair ordered i,j, and use the finite geometric sum above, valid even at repeated/zero eigenvalues with 0^0=1 in the polynomial. The diagonal variance decomposes into epsilon times the excited variance plus epsilon(1-epsilon)(m_e-m_0)². The vacuum-excited pair coefficient of chi_T minus chi_0 is exactly -epsilon(1+omega_j)(1+r_j)/(1-r_j); every excited-excited coefficient is epsilon k_ij. By weighted AM-GM on each paired time insertion, 0<=k_ij<=T(omega_i+omega_j). Hence the excited sums are finite (bounded B and trace weights); no excited eigenbranch differentiability is required. Degenerate blocks combine with the diagonal variance invariantly. No uniform upper bound of E_exc-N_vac follows by replacing E_exc with its separate norm upper. CE2 is the connected evolution of the already-selected score, not an independent gate.
+
+On the actual SU2 electric anchor of P.29, B psi0=(1/2) sum of the F=3(2T)^3 orthonormal fundamental plaquette states, all at normalized eigenvalue q=(I_2(b)/I_1(b))^4. Thus exactly
+    N_vac(0)=(F/4)(1+q^T/D)(1+q)/(1-q).
+On the existing b->infinity, b=O(log T) calendar, D=F q^T(1+o(T^-k)) for fixed k and q=1-6/b+O(b^-2). Therefore N_vac(0)~F b/12. The already-derived complete thermal anchor curvature gives
+    E_exc(0)-N_vac(0)=11 b/420+O(1)+o(1).
+The relative residual of this cancellation is asymptotic to 11/(35 F), with an adverse sign. Thus the actual original source cancels volume-extensive connected susceptibilities already at the anchor, but leaves a positive remainder. This does not justify continuing that cancellation at nonzero s; it quantifies why independent bounds of the extensive terms cannot pay the continuation.
+
+### 3. Use the actual short/long comparison globally, without any excited normalization
+
+Return to the original partition functions Z_T,Z_(2T) on SAME spatial box and transfer. Write Q=Z_(2T)/Z_T²=exp(-psi), delta=1-Q, with psi=2 log Z_T-log Z_(2T). Here Q is scalar purity, not a projection. The actual shorter and doubled periodic marginals on the first l steps have identical conditional bridges given endpoints. Reuse P.29's literal positive likelihood rho=(Z_T/Z_(2T)) K^(3l)(z,x)/K^l(z,x). Thus E_mu rho=1 and
+    chi=||1-rho||²=Z_T Z_(3T)/Z_(2T)²-1.
+Let Y_n=B_n-m_(2T) and F_L=sum_(n=0)^l w_n Y_0Y_n. Denote C_(2T)(n) the original doubled-period connected correlation with its OWN mean. Exact cyclic symmetry and the shared law give
+    chi_T-chi_(2T)= E_mu[(1-rho)F_L] -T(m_T-m_(2T))²-R_L,
+    R_L=C_(2T)(l)+2 sum_(l<n<T) C_(2T)(n)+C_(2T)(T)>=0.
+Since psi'=2T(m_T-m_(2T)) and psi''=2T(chi_T-chi_(2T)), the exact normalized curvature is
+    delta''=2T Q{E_mu[(1-rho)F_L]-R_L}-(3/2)Q(psi')².      (CE3)
+Neither longer-return compensation nor normalization is an uncontrolled signed error. Preserve them in the integral. This holds throughout the actual path, including overshoots. No identification of finite periodic and stationary laws. The two routes CE1 and CE3 are distinct but share the same complete retained score. No new terminal.
+
+### 4. Full P.98 retained attachment needs only the already-derived one-point score
+
+For either center m=m_0 or m_(2T), place the first score at the left endpoint by exact time translation, all n from 0 to l. Retain the actual full boundary slices at 0,l and all P.98 exterior coordinates. Choose eliminated components strictly inside the open half, without eliminating any coordinate used by the endpoint score or by the endpoint likelihood. Then L_v, rho and B_0,B_l are retained-measurable. For F=sum w_n(B_0-m)(B_n-m) the exact tower is
+    E[F|retained]=(B_0-m)[(B_0-m)+(B_l-m)
+                     +2 sum_(0<n<l)(E[B_n|retained]-m)].
+Use TG76 AS1/AS2 or the exact conditional individual face derivatives for each B_n: full untouched terms and every selected component retained, including partial slice inventories. The aligned constants and actual center must be handled consistently. Endpoint coincidence n=0 and the midpoint endpoint n=l are literal retained marks. No new conditional two-score Hessian, assumption of conditional independence between retained scores, or omission of a contact term. If a later choice eliminates a coordinate of B_0, conditional covariance must be retained; the present construction deliberately does not. Private conditional innovations cancel exactly BEFORE any exceptional-event restriction. The complete conditional means are still functions of the correlated exterior.
+
+### 5. Uniform global exceptional payment in the actual curvature integral
+
+For the normalized eigenvalues p_i of K^T/Z_T, Q=sum p_i² and 1+chi=sum p_i³/Q². Since sum p_i³<=Q^(3/2), chi<=Q^(-1/2)-1. In particular at all couplings
+    Q||1-rho|| <= sqrt(Q^(3/2)-Q²) <= 3 sqrt(3)/16.         (CE4)
+Proof of numerical envelope: set u=sqrt(Q), 0<u<=1. Then 27/256-u³(1-u)=(u-3/4)²(u²+u/2+3/16)>=0. This is the maximum of the scalar upper envelope, not a claim of attainability by original Wilson spectra.
+
+Let F_sp=3V count the original spatial plaquettes per slice, |B|<=F_sp. Both F_L and its retained projection have absolute cap 4T F_sp². Let E_bad be the existing W6/W7 exceptional event (use the original two-copy law, lifting the single-half likelihood and score from its first copy). For ANY such event with original probability p_bad, Cauchy gives uniformly in s
+    2T Q |E[(1-rho) E[F_L|retained] 1_bad]|
+       <= (3 sqrt(3)/2) T² F_sp² sqrt(p_bad).              (CE5)
+The split is made after the exact projection, on the original law, not an equality of conditional expectations after conditioning on good. W6/W7's already-owned uniform anisotropic weighted all-set moments (with temporal weight b and spatial weight s) give p_bad<=epsilon_T+eta_T superpolynomially small along the admitted calendar. No uniform bound on D or delta required; in particular no division by a small excited weight or restriction to first contact. On the logarithmic b calendar the integral with weight (b-s) costs at most b²/2 times CE5, so exceptional score removal remains superpolynomial after the full polynomial physical-volume factor. This is a new scope of the existing exceptional probability input at the second-order normalized purity response; not a new proof of the input or suppression of all sparse coherent interactions.
+
+At the electric anchor delta'(0)=0 by the existing centre flip of each spatial insertion. Thus integrate CE3 exactly:
+    delta(b)=delta(0)
+      +2T int_0^b (b-s) Q [E((1-rho) E[F_L|retained] 1_good)-R_L] ds
+      -(3/2) int_0^b (b-s) Q(psi')² ds + err_bad,
+    |err_bad| <= (3 sqrt(3)/4) b² T² F_sp² sup_s sqrt(p_bad).
+All functions are on the original family; no differentiation through chart changes (projection after differentiating). This pays the exceptional contribution globally and exposes the exact compensating long-time and normalization terms. It does NOT establish a sufficient upper bound on the remaining coherent integral, nor show that the negative terms dominate its adverse contribution. No new determinant, phase, cut-width, separate susceptibility, monotonicity or first-contact gate. The actual isotropic purity datum, or direct marked common physical rate, remains unpaid. W8 CE1 has analogous unnormalized bad-event bound using sqrt(D), which is not uniform if D unbounded; CE3–5 avoid this restriction. Both Clay flags false.
+
+Verification: [checker](../../scripts/check_ym_connected_thermal_score.py) local single-thread Python/SymPy, 90s cap, 6291 exact checks PASS. 48 positive symmetric PSD finite transfer comparators with uniform/nonuniform vacuum, including repeated eigenvalues and substantial thermal weight, T=4,6,8; exact endpoint return likelihoods, shared-half score projections, both curvature identities, negative tail signs, spectral geometric sums, and global likelihood cap. Initial fixture with nonunit intended Householder vector failed normalization, corrected to exact positive unit vector before final replay. These tests are finite transfer comparators, not continuous Wilson integration or independent verification of the inherited anchor/exceptional estimates. [Visualization](figures/YMConnectedThermalScore20261213.svg) rendered, labels corrected and inspected. Executed checker and inspected SVG byte-match Git blobs 70100b79c85dd04d844116ad79df99d5d0eec44f and c5f1832e9ae725ae4e9bec39822e36bb9a8befd9. Lean scalar proof source-written only; no kernel, CI, master mutation, independent acceptance or standards certification.

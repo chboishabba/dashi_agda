@@ -2450,5 +2450,15 @@
     "validation": "13913 exact local checks; checker/SVG byte matches; visual inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestConnectedThermalTG77": {
+    "entryHead": "796ebfbfc2539b31a2ccfac407acfd59772aa2a0",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg77--connected-vacuum-relative-and-topology-score-evolution-with-signed-compensating-tails",
+    "derived": "CE1–2 actual vacuum-relative connected response with negative vacuum mixing, original anchor extensive cancellation; CE3–5 exact short/long purity curvature and global inherited exceptional payment, retained endpoint and one-point score attachment.",
+    "remaining": "Actual coherent good-region signed integral including compensating tails or direct physical marked common rate; no uniform physical attenuation or continuum gap.",
+    "validation": "6291 exact local finite controls; checker/SVG blob identity, rendered and inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

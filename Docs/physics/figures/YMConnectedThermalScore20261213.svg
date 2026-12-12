@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="580" viewBox="0 0 1080 580">
+<rect width="1080" height="580" fill="#ffffff"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#203142">
+<text x="30" y="39" font-size="26" font-weight="bold">Connected thermal score: retain the compensating tail</text>
+<text x="30" y="67" font-size="15">Same original transfer and spatial coupling. Compare complete histories before taking absolute values.</text>
+<rect x="30" y="89" width="610" height="275" rx="10" fill="#f0f4f6"/>
+<text x="50" y="119" font-size="19" font-weight="bold">1. Compare on one shared half-history</text>
+<text x="50" y="151" font-size="14">Short torus: period T = 2ℓ</text>
+<path d="M80 175 H310" stroke="#217c81" stroke-width="7" stroke-linecap="round"/><path d="M310 175 H540" stroke="#8496a9" stroke-width="4"/>
+<circle cx="80" cy="175" r="5" fill="#203142"/><circle cx="310" cy="175" r="5" fill="#203142"/>
+<text x="80" y="195" font-size="13" text-anchor="middle">0</text><text x="310" y="195" font-size="13" text-anchor="middle">ℓ</text><text x="540" y="195" font-size="13" text-anchor="middle">T</text>
+<text x="50" y="228" font-size="14">Long torus: longer return factor, same first ℓ steps</text>
+<path d="M80 250 H310" stroke="#217c81" stroke-width="7" stroke-linecap="round"/><path d="M310 250 H540" stroke="#be7c43" stroke-width="7" stroke-linecap="round"/>
+<circle cx="80" cy="250" r="5" fill="#203142"/><circle cx="310" cy="250" r="5" fill="#203142"/>
+<text x="80" y="270" font-size="13" text-anchor="middle">0</text><text x="310" y="270" font-size="13" text-anchor="middle">ℓ</text><text x="540" y="270" font-size="13" text-anchor="middle">T</text>
+<text x="50" y="306" font-size="14" fill="#217c81">Shared response: compare conditional score products.</text>
+<text x="50" y="332" font-size="14" fill="#a7642e">Extra long-period correlations: subtract, never pay as error.</text>
+<rect x="660" y="89" width="390" height="275" rx="10" fill="#f0f4f6"/>
+<text x="680" y="119" font-size="19" font-weight="bold">2. Uniform likelihood weight</text>
+<text x="680" y="143" font-size="13">Bound on Q ‖1 − ρ‖₂, with u = √Q</text>
+<path d="M690 153 V322 H980" stroke="#8496a9" fill="none"/>
+<polyline points="690.00,322.00 691.45,321.82 692.90,321.49 694.35,321.06 695.80,320.56 697.25,319.99 698.70,319.37 700.15,318.69 701.60,317.97 703.05,317.20 704.50,316.40 705.95,315.55 707.40,314.67 708.85,313.76 710.30,312.81 711.75,311.84 713.20,310.84 714.65,309.81 716.10,308.75 717.55,307.67 719.00,306.57 720.45,305.45 721.90,304.30 723.35,303.13 724.80,301.95 726.25,300.74 727.70,299.52 729.15,298.27 730.60,297.02 732.05,295.74 733.50,294.45 734.95,293.15 736.40,291.83 737.85,290.50 739.30,289.16 740.75,287.80 742.20,286.44 743.65,285.06 745.10,283.67 746.55,282.27 748.00,280.86 749.45,279.44 750.90,278.01 752.35,276.57 753.80,275.13 755.25,273.68 756.70,272.22 758.15,270.76 759.60,269.29 761.05,267.81 762.50,266.33 763.95,264.84 765.40,263.35 766.85,261.85 768.30,260.35 769.75,258.85 771.20,257.34 772.65,255.84 774.10,254.32 775.55,252.81 777.00,251.30 778.45,249.78 779.90,248.27 781.35,246.75 782.80,245.23 784.25,243.71 785.70,242.20 787.15,240.68 788.60,239.17 790.05,237.66 791.50,236.15 792.95,234.64 794.40,233.13 795.85,231.63 797.30,230.13 798.75,228.63 800.20,227.14 801.65,225.65 803.10,224.17 804.55,222.69 806.00,221.22 807.45,219.75 808.90,218.29 810.35,216.84 811.80,215.39 813.25,213.95 814.70,212.52 816.15,211.09 817.60,209.67 819.05,208.27 820.50,206.87 821.95,205.47 823.40,204.09 824.85,202.72 826.30,201.36 827.75,200.01 829.20,198.67 830.65,197.34 832.10,196.03 833.55,194.72 835.00,193.43 836.45,192.15 837.90,190.88 839.35,189.63 840.80,188.39 842.25,187.17 843.70,185.96 845.15,184.77 846.60,183.59 848.05,182.43 849.50,181.28 850.95,180.15 852.40,179.04 853.85,177.95 855.30,176.87 856.75,175.82 858.20,174.78 859.65,173.76 861.10,172.76 862.55,171.79 864.00,170.83 865.45,169.90 866.90,168.99 868.35,168.10 869.80,167.23 871.25,166.39 872.70,165.57 874.15,164.78 875.60,164.01 877.05,163.27 878.50,162.56 879.95,161.87 881.40,161.21 882.85,160.58 884.30,159.98 885.75,159.41 887.20,158.87 888.65,158.36 890.10,157.88 891.55,157.44 893.00,157.03 894.45,156.65 895.90,156.31 897.35,156.01 898.80,155.74 900.25,155.51 901.70,155.32 903.15,155.18 904.60,155.07 906.05,155.00 907.50,154.98 908.95,155.00 910.40,155.07 911.85,155.19 913.30,155.35 914.75,155.56 916.20,155.83 917.65,156.15 919.10,156.52 920.55,156.94 922.00,157.43 923.45,157.97 924.90,158.58 926.35,159.25 927.80,159.98 929.25,160.79 930.70,161.66 932.15,162.60 933.60,163.63 935.05,164.73 936.50,165.91 937.95,167.18 939.40,168.53 940.85,169.98 942.30,171.53 943.75,173.18 945.20,174.93 946.65,176.80 948.10,178.79 949.55,180.90 951.00,183.14 952.45,185.53 953.90,188.07 955.35,190.77 956.80,193.64 958.25,196.70 959.70,199.97 961.15,203.46 962.60,207.19 964.05,211.20 965.50,215.52 966.95,220.18 968.40,225.25 969.85,230.79 971.30,236.90 972.75,243.71 974.20,251.44 975.65,260.42 977.10,271.34 978.55,285.91 980.00,322.00" fill="none" stroke="#217c81" stroke-width="3"/>
+<path d="M907.5 322 V154.98081498442966" stroke="#a7642e" stroke-dasharray="5 4"/>
+<circle cx="907.5" cy="154.98081498442966" r="5" fill="#a7642e"/>
+<text x="705" y="178" font-size="13" text-anchor="start">max = 3√3 / 16</text>
+<text x="690" y="340" font-size="13" text-anchor="middle">0</text><text x="907.5" y="340" font-size="13" text-anchor="middle">¾</text><text x="980" y="340" font-size="13" text-anchor="middle">1</text>
+<text x="30" y="401" font-size="20" font-weight="bold">3. Exact curvature ledger, not separate susceptibility bounds</text>
+<rect x="30" y="417" width="395" height="76" rx="8" fill="#e7f1f1"/><rect x="438" y="417" width="285" height="76" rx="8" fill="#f3ece5"/><rect x="736" y="417" width="314" height="76" rx="8" fill="#f3ece5"/>
+<text x="47" y="442" font-size="15" font-weight="bold">Signed retained score</text><text x="47" y="469" font-size="16">2T Q E[(1 − ρ) F]</text>
+<text x="455" y="442" font-size="15" font-weight="bold">Long-return tail</text><text x="455" y="469" font-size="16">−2T Q R ≤ 0</text>
+<text x="753" y="442" font-size="15" font-weight="bold">Normalization</text><text x="753" y="469" font-size="16">−(3/2) Q (ψ′)² ≤ 0</text>
+<text x="30" y="528" font-size="15">The first term still has an unknown physical sign. Rare-event cost is uniformly bounded on the whole coupling path.</text>
+<text x="30" y="551" font-size="14">No assertion that the coherent retained response is small, or that a mass gap follows from the identities.</text>
+</g></svg>

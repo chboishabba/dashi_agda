@@ -735,3 +735,34 @@ theorem anisotropicCompleteWeakAngle (x : ℝ) (hx : 0 ≤ x) :
     2*(1-x)-(9/2)*(1+2*x) < 0 := by linarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG77: polynomial upper envelope of the purity-weighted likelihood norm. -/
+theorem thermalPurityLikelihoodEnvelope (u : ℝ) (hu : 0 ≤ u) :
+    u^3*(1-u) ≤ 27/256 := by
+  have h : 0 ≤ (u-3/4)^2*(u^2+u/2+3/16) :=
+    mul_nonneg (sq_nonneg _) (by positivity)
+  calc
+    u^3*(1-u) = 27/256-(u-3/4)^2*(u^2+u/2+3/16) := by ring
+    _ ≤ 27/256 := by linarith
+
+/-- CE1: normalization correction is retained in the vacuum score evolution. -/
+theorem vacuumConnectedNormalization (t m e r : ℝ) :
+    t*(e-t*m^2-r)+(t*m)^2 = t*(e-r) := by ring
+
+/-- CE3: short/long normalization after conversion to the actual purity defect. -/
+theorem topologyConnectedNormalization (t q m e r : ℝ) :
+    q*(2*t*(e-t*m^2-r)-(2*t*m)^2) =
+      2*t*q*(e-r)-(3/2)*q*(2*t*m)^2 := by ring
+
+/-- Both longer-time and normalization terms are favorable in the upper curvature. -/
+theorem topologyCompensatingTails (t q r v : ℝ)
+    (ht : 0 ≤ t) (hq : 0 ≤ q) (hr : 0 ≤ r) :
+    -2*t*q*r-(3/2)*q*v^2 ≤ 0 := by
+  have h1 : 0 ≤ 2*t*q*r := by positivity
+  have h2 : 0 ≤ (3/2 : ℝ)*q*v^2 := by positivity
+  linarith
+
+end DASHI.YM.ScalarScoreTime
