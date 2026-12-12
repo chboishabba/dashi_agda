@@ -360,3 +360,46 @@ structuredProposalOptimal s permit l m n r p
   | maskChartExact (Authority.gate s) permit p =
   optimal (LicensedStructured.best (fromGate (Authority.gate s))
     (fromGate permit) l m n r) p
+
+
+-- The existing approval-objective rechart distinguishes objective choice
+-- from the underlying conduct. A matched experimental sham changes only
+-- the objective labels, not the scheduled phase ends.
+module MatchedObjectivePhases where
+  import DASHI.Core.GenderedApprovalObjectiveRechartExact as Rechart
+
+  Phase : Set
+  Phase = Nat × Rechart.Objective
+
+  phaseEnds : List Phase → List Nat
+  phaseEnds [] = []
+  phaseEnds ((end , objective) ∷ rest) = end ∷ phaseEnds rest
+
+  sham : Rechart.Objective → List Phase → List Phase
+  sham objective [] = []
+  sham objective ((end , _) ∷ rest) =
+    (end , objective) ∷ sham objective rest
+
+  shamPreservesBoundaries :
+    (objective : Rechart.Objective) (phases : List Phase) →
+    phaseEnds (sham objective phases) ≡ phaseEnds phases
+  shamPreservesBoundaries objective [] = refl
+  shamPreservesBoundaries objective ((end , old) ∷ rest)
+    rewrite shamPreservesBoundaries objective rest = refl
+
+  -- Returning to an objective does not identify the intervening history
+  -- with the unchanged-objective control.
+  treatment : List Phase
+  treatment =
+    (1 , Rechart.approvalIndexedObjective) ∷
+    (2 , Rechart.declaredCriterionObjective) ∷
+    (3 , Rechart.approvalIndexedObjective) ∷ []
+
+  control : List Phase
+  control = sham Rechart.approvalIndexedObjective treatment
+
+  equalBoundaries : phaseEnds control ≡ phaseEnds treatment
+  equalBoundaries = shamPreservesBoundaries Rechart.approvalIndexedObjective treatment
+
+  distinctHistories : treatment ≡ control → ⊥
+  distinctHistories ()
