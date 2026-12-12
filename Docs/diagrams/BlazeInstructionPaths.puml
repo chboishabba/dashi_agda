@@ -26,4 +26,11 @@ note right of Install
   Work and capture slots empty at exit.
   Unrelated coordinates retained.
 end note
+note right of Body
+  Indexed extent 0: only fault.
+  Extent 256: valid byte arms only.
+  Source descriptor fixes base + index.
+  Admission and action ordinal ranges
+  must agree with actual emitted rows.
+end note
 @enduml

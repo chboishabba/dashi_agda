@@ -54,6 +54,13 @@ inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
     const bool load=row.op==T::Op::loadIndexed;
     need(load||row.op==T::Op::storeIndexed,"indexed emission opcode");
     const auto& p=l.base.rules;
+    const auto range=l.wideSourceRows.at(e.pc);
+    need(range.last<=p.rules.size()&&range.first<=range.last&&range.last-range.first>=4,"indexed source range");
+    const auto entry=range.first;
+    need(p.index.at(e.pc)==std::vector<std::size_t>{entry}&&
+         p.rules[entry].source==e.pc&&p.rules[entry].delta.empty()&&
+         p.rules[entry+1].source==p.rules[entry].target&&p.rules[entry+1].target==e.dispatch&&
+         p.rules[entry+1].delta.empty(),"indexed original admission");
     const auto index=load?row.a:row.b,base=load?row.b:row.dst;
     const auto extent=row.literal;
     need(e.auxiliary<l.base.source.size()&&e.auxiliary>=l.source.size(),"indexed auxiliary");
@@ -65,6 +72,7 @@ inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
     need(e.cells.size()==extent,"indexed emission cell coverage");
     if(skip){
         const auto& a=guards.front();
+        need(a.ordinal==entry+2,"indexed original fault order");
         need(a.lane==index&&a.target==l.trapPc.at(e.pc)&&a.threshold==extent&&
              a.extra.empty()&&(extent==0||a.restore),"indexed fault arm");
     }
@@ -74,8 +82,10 @@ inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
         const auto src=load?address:row.a,dst=load?row.dst:address;
         need(cell.index==k&&cell.src==src&&cell.dst==dst&&cell.ordinal==a.ordinal&&
              cell.port==a.target&&a.lane==index&&a.threshold==k&&a.restore&&a.extra.empty(),"indexed original cell mapping");
+        const auto expectedOrdinal=j?e.cells[j-1].body.last:entry+2+2*skip;
+        need(cell.ordinal==expectedOrdinal,"indexed contiguous source range");
         const auto i=cell.body.first;
-        need(i==a.ordinal+2&&cell.body.last>=i&&cell.body.last-i==14&&cell.body.last<=p.rules.size(),"indexed action range");
+        need(i==a.ordinal+2&&cell.body.last>=i&&cell.body.last-i==14&&cell.body.last<=range.last,"indexed action range");
         const auto next=p.rules[i+3].target,restore=p.rules[i+7].target,done=p.rules[i+11].target;
         G::validatePrivateDrain(p,{i,cell.port,next,{{dst,1,true}}},l.base.source.size());
         G::validatePrivateDrain(p,{i+4,next,restore,{{src,1,true},{l.work,1,false},{dst,1,false}}},l.base.source.size());
@@ -83,6 +93,7 @@ inline void validateIndexedEmission(const Layout& l,const IndexedEmission& e){
         need(p.rules[i+12].source==done&&p.rules[i+12].delta.empty()&&
              p.rules[i+13].source==p.rules[i+12].target&&p.rules[i+13].target==e.auxiliary&&p.rules[i+13].delta.empty(),"indexed action publication");
     }
+    need(range.last==(e.cells.empty()?entry+4:e.cells.back().body.last),"indexed source range end");
 }
 // Detached generated-rule receiver. The inputs are private ports; this
 // is NOT an admitted source reference instruction or a permission check.
@@ -491,7 +502,14 @@ public:
     }
     Layout finish(){
         l_.drainRequests=std::move(drains_);l_.guardRequests=std::move(guards_);
-        for(const auto& e:l_.indexed)validateIndexedEmission(l_,e);
+        std::size_t i=0;
+        for(std::size_t pc=0;pc<l_.source.size();++pc){
+            const auto op=l_.source[pc].op;
+            if(op!=T::Op::loadIndexed&&op!=T::Op::storeIndexed)continue;
+            need(i<l_.indexed.size()&&l_.indexed[i].pc==pc,"indexed descriptor coverage");
+            validateIndexedEmission(l_,l_.indexed[i++]);
+        }
+        need(i==l_.indexed.size(),"extraneous indexed descriptors");
         return std::move(l_);
     }
 };
