@@ -38,6 +38,17 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
         n k src gains apart q taken leaving t offset rules boundary anchor
   open Drain public
 
+  -- Consume a retained emitter request, deciding the exact original
+  -- table certificate. No proof field is supplied by the native writer.
+  drainFrom : (k : Nat) (src : F.Fin n) (gains : List N.Change)
+    (q t taken leaving offset : Nat) → Maybe (Drain k src gains q t)
+  drainFrom k src gains q t taken leaving offset with N.away? src gains
+  ... | no _ = nothing
+  ... | yes apart with V.UniformNumericDrain.Block.decide
+    n k src gains apart q taken leaving t offset rules boundary anchor
+  ...   | no _ = nothing
+  ...   | yes cert = just (block apart taken leaving offset cert)
+
   transfer : (k : Nat) (src : F.Fin n) (gains : List N.Change)
     (q t : Nat) → Drain k src gains q t →
     (m r : Nat) (xs : Vector) → r < suc k →
@@ -874,6 +885,85 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       emptyAfter = emptyPut (lane d) remainderValue ds mid apart
         (emptyPut rank quotientValue ds xs (rankApart ds) zeros)
 
+    -- The source frame is the actual original lane list, not a
+    -- separately postulated decoded endpoint. Push order is the
+    -- emitter order (owned prefix, then registers), and pop is reverse.
+    reverse : List Digit → List Digit
+    reverse [] = []
+    reverse (d ∷ ds) = reverse ds ++ (d ∷ [])
+
+    poppedAppend : (ds es : List Digit) (xs : Vector) →
+      popped (ds ++ es) xs ≡ popped es (popped ds xs)
+    poppedAppend [] es xs = refl
+    poppedAppend (d ∷ ds) es xs = poppedAppend ds es
+      (L.put (lane d) (proj₂ (R.pop (L.get rank xs)))
+        (L.put rank (proj₁ (R.pop (L.get rank xs))) xs))
+
+    pushOne : Digit → Vector → Vector
+    pushOne d xs = L.put (lane d) zero
+      (L.put rank (R.push (L.get rank xs) (L.get (lane d) xs)) xs)
+
+    -- A bounded source digit exactly inverts the actual rank update.
+    undoOne : (d : Digit) (xs : Vector) → L.get (lane d) xs < suc k →
+      popped (d ∷ []) (pushOne d xs) ≡ xs
+    undoOne d xs small
+      rewrite L.getOther (lane d) rank (λ eq → rankAway d (sym eq)) zero
+        (L.put rank (R.push (L.get rank xs) (L.get (lane d) xs)) xs)
+      | L.getPut rank (R.push (L.get rank xs) (L.get (lane d) xs)) xs
+      | R.popPush (L.get rank xs) (L.get (lane d) xs) small =
+        trans (cong (λ v → L.put (lane d) saved (L.put rank prefix v))
+          (L.putCommute rank (lane d) (rankAway d) packed zero xs))
+        (trans (cong (L.put (lane d) saved)
+          (L.putPut rank packed prefix (L.put (lane d) zero xs)))
+          (trans (cong (L.put (lane d) saved)
+            (trans (sym (L.putCommute rank (lane d) (rankAway d) prefix zero xs))
+              (cong (L.put (lane d) zero) (L.putGet rank xs))))
+            (trans (L.putPut (lane d) zero saved xs) (L.putGet (lane d) xs))))
+      where
+      saved = L.get (lane d) xs
+      prefix = L.get rank xs
+      packed = R.push prefix saved
+
+    -- This precondition is derived from original byte admission and
+    -- distinct lanes; it records bounds at each actual push.
+    Bounded : List Digit → Vector → Set
+    Bounded [] xs = ⊤
+    Bounded (d ∷ ds) xs = (L.get (lane d) xs < suc k) × Bounded ds (pushOne d xs)
+
+    OriginalBound : List Digit → Vector → Set
+    OriginalBound [] xs = ⊤
+    OriginalBound (d ∷ ds) xs = (L.get (lane d) xs < suc k) × OriginalBound ds xs
+
+    boundPut : (i : F.Fin n) (v : Nat) (ds : List Digit) (xs : Vector) →
+      Away i ds → OriginalBound ds xs → OriginalBound ds (L.put i v xs)
+    boundPut i v [] xs none bounds = tt
+    boundPut i v (d ∷ ds) xs (more apart rest) (small , bounds) =
+      subst (λ x → x < suc k) (sym (L.getOther i (lane d) apart v xs)) small ,
+        boundPut i v ds xs rest bounds
+
+    boundPush : (ds : List Digit) (xs : Vector) → Distinct ds →
+      OriginalBound ds xs → Bounded ds xs
+    boundPush [] xs empty bounds = tt
+    boundPush (d ∷ ds) xs (next apart rest) (small , bounds) =
+      small , boundPush ds (pushOne d xs) rest
+        (boundPut (lane d) zero ds
+          (L.put rank (R.push (L.get rank xs) (L.get (lane d) xs)) xs) apart
+          (boundPut rank (R.push (L.get rank xs) (L.get (lane d) xs)) ds xs
+            (rankApart ds) bounds))
+
+    undoList : (ds : List Digit) (xs : Vector) → Bounded ds xs →
+      popped (reverse ds) (pushed ds xs) ≡ xs
+    undoList [] xs bounds = refl
+    undoList (d ∷ ds) xs (small , bounds) =
+      trans (poppedAppend (reverse ds) (d ∷ []) (pushed ds (pushOne d xs)))
+        (trans (cong (popped (d ∷ [])) (undoList ds (pushOne d xs) bounds))
+          (undoOne d xs small))
+
+    sourceFrameInverse : (ds : List Digit) (xs : Vector) →
+      Distinct ds → OriginalBound ds xs →
+      popped (reverse ds) (pushed ds xs) ≡ xs
+    sourceFrameInverse ds xs distinct bounds = undoList ds xs (boundPush ds xs distinct bounds)
+
     data OwnedPlan : List Digit → Nat → Nat → Set where
       ownedDone : (q : Nat) → OwnedPlan [] q q
       ownedMore : ∀ {d ds q e m p u t} →
@@ -908,6 +998,28 @@ module Paths (n : Nat) (rules : List (V.NumericTable.Rule n))
       cleanAfter : L.get work after ≡ zero
       cleanAfter = trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) remainderValue _)
         (trans (L.getOther rank work rw quotientValue xs) clean)
+
+
+    -- A whole frame save and restore with actual emitted plans.
+    -- ownedRestore also accepts dirty destinations: for the unchanged
+    -- state roundtrip its independently derived endpoint is undoList.
+    exactFrameRoundtrip : (ds : List Digit) (q m t : Nat) →
+      PushPlan ds q m → OwnedPlan (reverse ds) m t →
+      (xs : Vector) → L.get work xs ≡ zero →
+      Distinct ds → OriginalBound ds xs →
+      Path (q , xs) (t , xs)
+    exactFrameRoundtrip ds q m t save restore xs clean distinct bounds =
+      subst (λ v → Path (q , xs) (t , v)) (sourceFrameInverse ds xs distinct bounds)
+        (joinPath (pushList ds q m save xs clean)
+          (ownedRestore (reverse ds) m t restore (pushed ds xs) (workPreserved ds xs clean)))
+      where
+      workPreserved : (ds : List Digit) (v : Vector) →
+        L.get work v ≡ zero → L.get work (pushed ds v) ≡ zero
+      workPreserved [] v z = z
+      workPreserved (d ∷ ds) v z =
+        workPreserved ds (pushOne d v)
+          (trans (L.getOther (lane d) work (λ eq → workAway d (sym eq)) zero _)
+            (trans (L.getOther rank work rw _ v) z))
 
 
   -- General checked-add: the two operands and destination may alias.
