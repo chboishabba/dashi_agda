@@ -8,6 +8,8 @@ import DASHI.Cognition.PNF.MemoryFibre as Memory
 import DASHI.Reasoning.TrialecticObserverMatrix369Exact as Matrix
 import DASHI.Reasoning.TrialecticBoundaryFaceNonfactorabilityExact as Face
 import DASHI.Core.GenericFuturePartitionRefinementExact as Future
+import DASHI.Reasoning.AttractorAlignedBranchSelectionExact as Branch
+import DASHI.Reasoning.TraumaAttractorBranchRegulationExact as Regulation
 
 open Matrix using (ObserverCell; cellAA; cellAB; cellAC; cellBA; cellBB;
   cellBC; cellCA; cellCB; cellCC)
@@ -192,3 +194,42 @@ signatureNecessary {s} {t} eq = w , λ i →
   where
     w : weight s ≡ weight t
     w = weightFromFuture {s} {t} eq
+
+-- Reuse the actual two-sided regulator. The branch-to-position association
+-- and source-valid appraisal must be supplied by the caller.
+decisionGate : Branch.MarginalDecision → Bool
+decisionGate Branch.retainBranch = true
+decisionGate Branch.pruneBranch = false
+
+regulateAt : AuthorityState → ObserverCell →
+  Regulation.TraumaBranchDeformation → Branch.Branch → AuthorityState
+regulateAt s i history candidate =
+  writeGate s i (decisionGate (Regulation.regulatedDecision history candidate))
+
+-- A previously closed exploratory route may be reopened, while a trap
+-- branch may be released despite pressure to keep all alternatives.
+regulationReopensExploration : (s : AuthorityState) (i : ObserverCell) →
+  readAt (regulateAt s i Regulation.prematureClosure Branch.exploratoryRoute) i
+  ≡ weight s
+regulationReopensExploration s i = readAfterGrant s i
+
+regulationReleasesTrap : (s : AuthorityState) (i : ObserverCell) →
+  readAt (regulateAt s i Regulation.branchHoarding Branch.attractiveDeadEnd) i
+  ≡ zero
+regulationReleasesTrap s i = releaseHere s i
+
+regulationRetainsVersionAndFace :
+  (s : AuthorityState) (i : ObserverCell)
+  (history : Regulation.TraumaBranchDeformation) (candidate : Branch.Branch) →
+  (memory (regulateAt s i history candidate) ≡ memory s) ×
+  (trialectic (regulateAt s i history candidate) ≡ trialectic s)
+regulationRetainsVersionAndFace s i history candidate = refl , refl
+
+regulationLocalFrame :
+  (s : AuthorityState) (i j : ObserverCell)
+  (history : Regulation.TraumaBranchDeformation) (candidate : Branch.Branch) →
+  sameCell i j ≡ false →
+  readAt (regulateAt s i history candidate) j ≡ readAt s j
+regulationLocalFrame s i j history candidate neq
+  rewrite overrideElsewhere (gate s) i j
+    (decisionGate (Regulation.regulatedDecision history candidate)) neq = refl
