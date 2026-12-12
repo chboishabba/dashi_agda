@@ -24,7 +24,7 @@ def rational_receipt(xs):
     return tuple((Q(x).numerator,Q(x).denominator) for x in xs)
 
 
-def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False,cellwise=True):
+def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False,cellwise=True,polarity_budget=0,polarity_width=4):
     """Return (WITNESS/EMPTY/UNKNOWN, original bits or None, receipts).
     All prefixes are original unit clauses. One observer query per bit,
     with optional refinement only when the existing bounds cannot progress.
@@ -33,7 +33,7 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
     if n<0 or len(rows)!=len(target) or any(len(r)!=n for r in rows) or any(not 1<=abs(l)<=n for c in F for l in c):raise ValueError('source')
     F=canon(F)
     opt={} if cell_options is None else dict(cell_options)
-    if 'ledger' in opt:raise ValueError('ledger')
+    if 'ledger' in opt or polarity_budget<0 or polarity_width<1 or (polarity_budget and not joint):raise ValueError('options')
     valid=lambda x:accepts(F,x) and tuple(sum(a*b for a,b in zip(r,x))%3 for r in rows)==target
     if n==0:return ('WITNESS',(),[]) if valid(()) else ('EMPTY',None,[])
     G=F;x=[];receipts=[];lower=int(joint);upper=1<<n;zero_possible=True
@@ -59,11 +59,30 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
                     return p is None or safe_direction(p) is not None
                 lo,hi,_,splits=refine([root],-Q(1),split_budget,exact_probe_budget=exact_probe_budget,ledger=ledger,cell_options=opt,stop_when=enough,binary_axis=cellwise)
                 zero,pos=read(lo,hi)
+            polarity=None
+            if pos is not None and safe_direction(pos) is None and polarity_budget:
+                reserve=min(polarity_budget,ledger.left)
+                if reserve:
+                    assert ledger.reserve('productive_polarity',reserve)
+                    from check_pnp_conditional_autarky import productive_polarity
+                    polarity=productive_polarity(G,n,i,rows,reserve,polarity_width)
+                    assert polarity['used']<=reserve
+                    if polarity['status']=='EMPTY':
+                        if not zero:raise AssertionError('inconsistent positive parent')
+                        pos=None
+                    elif polarity['status']=='PRODUCTIVE':
+                        b=polarity['bit'];rho=Q(*polarity['ratio']);L,U,mlo,mhi=pos
+                        L=tuple(max(L[d],ceil(rho*mlo)) if d==b else L[d] for d in range(2))
+                        mlo=max(mlo,sum(L))
+                        if mlo>mhi or any(a>b for a,b in zip(L,U)):
+                            if not zero:raise AssertionError('inconsistent positive parent')
+                            pos=None
+                        else:pos=L,U,mlo,mhi
             if pos is None:
-                receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes))
+                receipts.append(dict(i=i,lo=(0,0),hi=(0,0),parent=(0,0),chosen=None,splits=splits,reserved=ledger.total-ledger.left,zero_possible=True,positive=None,contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes,polarity=polarity))
                 return 'EMPTY',None,receipts
             L,U,mlo,mhi=pos;d=safe_direction(pos)
-            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,normalized_hat=None if d is None else (1 if d==0 else -1,mhi),contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes))
+            receipts.append(dict(i=i,lo=(0,0) if zero else L,hi=U,parent=(0 if zero else mlo,mhi),chosen=d,splits=splits,reserved=ledger.total-ledger.left,zero_possible=zero,positive=pos,normalized_hat=None if d is None else ((1 if d==0 else -1)*polarity['ratio'][0],polarity['ratio'][1]) if polarity is not None and polarity['status']=='PRODUCTIVE' and polarity['bit']==d else (1 if d==0 else -1,mhi),contrast_lo=rational_receipt(lo),contrast_hi=rational_receipt(hi),axes=axes))
             if d is None:return 'UNKNOWN',None,receipts
             zero_possible=zero
         else:
