@@ -311,7 +311,7 @@ function reverseProductiveLedger(ids,rowList,result){
 }
 function productiveRankCampaign(){
  let seed=3691213;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
- let stats={cases:0,assignments:0,inhabited:0,forced:0,duplicate:0,strictDrops:0,completed:0,refusals:0,none:0};
+ let stats={cases:0,assignments:0,inhabited:0,forced:0,duplicate:0,strictDrops:0,completed:0,refusals:0,none:0,reverseAudits:0,reverseDeltas:0};
  function truth(ids,rows,want){let count=0,witness=null,n=ids.length;for(let mask=0;mask<2**n;mask++){
   let cover=new Set(),ok=true;for(let i=0;i<n;i++)if(mask>>i&1){for(let j of rows[ids[i]]){if(cover.has(j)){ok=false;break}cover.add(j)}if(!ok)break}
   if(ok&&cover.size===want.size&&[...want].every(j=>cover.has(j))){count++;witness ??=ids.filter((_,i)=>mask>>i&1)}
@@ -327,6 +327,7 @@ function productiveRankCampaign(){
   if(residual.witness){let x=[...z.chosen,...residual.witness],cover=new Set();for(let i of x)for(let j of rows[i]){if(cover.has(j))throw Error("reopening overlap");cover.add(j)}
    if(cover.size!==want.size||[...want].some(j=>!cover.has(j)))throw Error("original reopening")}
   if(z.steps.some(e=>e.after>e.before))throw Error("rank");
+  const inverse=reverseProductiveLedger(ids,rows,z);if(inverse.status!=="PASS")throw Error("reversed source");stats.reverseAudits++;stats.reverseDeltas+=inverse.degreeDeltas;
   for(let cap of [0,1,2,5,20]){let q=productiveRankReduction(ids,rows,cut,cap);if(q.work>cap)throw Error("cap");if(q.status==="UNKNOWN")stats.refusals++}
   stats.cases++;stats.assignments+=2**n;stats.inhabited+=!!ref.count;stats.forced+=z.steps.filter(x=>x.kind==="forced").length;stats.duplicate+=z.steps.filter(x=>x.kind==="duplicate").length;stats.strictDrops+=z.steps.filter(x=>x.rankDrop>0).length;stats.completed+=z.status==="WITNESS";stats.none+=!z.steps.length;
  }
