@@ -103,3 +103,23 @@ theorem fixedFrameRadialCancel (D E R u v c : ℝ) (h : E = R*D) :
     (u+c*E)-R*(v+c*D) = u-R*v := by rw [h]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- Weighted completion of the radial/transverse signed fibre square. -/
+theorem fibreSignedSquare (a b w z x y : ℝ) :
+    w * (-w*(a*x^2+b*y^2)-2*b*x*z*y) =
+      -b*(w*y+z*x)^2-(a*w^2-b*z^2)*x^2 := by ring
+
+/-- A regular but sufficiently misaligned fibre has an adverse affine direction. -/
+theorem fibreAdverseDirection (a b w z : ℝ)
+    (hw : 0 < w) (h : a*w^2 < b*z^2) :
+    0 < -w*(a*w^2+b*z^2)+2*b*w*z^2 := by
+  have hh := mul_pos hw (sub_pos.mpr h)
+  nlinarith only [hh]
+
+/-- Centering an affine mark retains the signed mean term. -/
+theorem fibreMeanTerm (mu x : ℝ) :
+    (mu+x)^2 = mu^2+2*mu*x+x^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
