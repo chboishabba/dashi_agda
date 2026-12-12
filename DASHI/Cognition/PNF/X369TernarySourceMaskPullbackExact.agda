@@ -249,3 +249,35 @@ pathShapeProfile = record
   ; prePeak-to-peak-rise = N.s≤s (N.s≤s (N.s≤s (N.s≤s N.z≤n)))
   ; overload-below-peak = N.s≤s (N.s≤s (N.s≤s (N.s≤s N.z≤n)))
   }
+
+
+-- Exact selected four-load bucket readout on the original two digit
+-- paths. The pair is (low, high); two is -1 + 3. Off-domain refuses.
+open import Data.Maybe.Base using (Maybe; just; nothing)
+
+fixtureBucket : S.SSPTrit → S.SSPTrit → Maybe N.ℕ
+fixtureBucket S.sspZero S.sspZero = just 0
+fixtureBucket S.sspPosOne S.sspZero = just 2
+fixtureBucket S.sspNegOne S.sspPosOne = just 9
+fixtureBucket S.sspZero S.sspPosOne = just 0
+fixtureBucket _ _ = nothing
+
+fixtureLow : Kink.DriveStage → S.SSPTrit
+fixtureLow Kink.insufficient = S.sspZero
+fixtureLow Kink.recruited = S.sspPosOne
+fixtureLow Kink.selected = S.sspNegOne
+fixtureLow Kink.overloaded = S.sspZero
+
+fixtureHigh : Kink.DriveStage → S.SSPTrit
+fixtureHigh Kink.insufficient = S.sspZero
+fixtureHigh Kink.recruited = S.sspZero
+fixtureHigh Kink.selected = S.sspPosOne
+fixtureHigh Kink.overloaded = S.sspPosOne
+
+fixturePathReopens : ∀ t →
+  fixtureBucket (fixtureLow t) (fixtureHigh t) ≡
+  just (KinkSource.r4FixtureNatResponse t)
+fixturePathReopens Kink.insufficient = refl
+fixturePathReopens Kink.recruited = refl
+fixturePathReopens Kink.selected = refl
+fixturePathReopens Kink.overloaded = refl
