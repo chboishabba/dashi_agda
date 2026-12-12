@@ -1,0 +1,53 @@
+{
+  "status": "native_cpp20_tape_checkpoint_and_cli_pass",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++20 -O2 -Wall -Wextra -Werror",
+  "timeout_seconds": 90,
+  "sources": {
+    "signed_fractran_hpp": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+    "cfg_network_hpp": "b3f221a05f575a35c1503f825e3626eb55d1b034",
+    "tape_checkpoint_hpp": "62adc77ce367d3b90caba7c249cbc9b607a70abe",
+    "check_tape_checkpoint_cpp": "d99dd093000a82b7e46e72d2aa64a47f7d00c1b8",
+    "indexed_checkpoint_hpp": "54401252e8a4040de4533f136e0b57ad19caa012",
+    "hf_run_cpp": "c746d32c5e40ffe086182c7fa87e267f55f1dbbd",
+    "check_native_continuation_sh": "be90b85e8fc1ef4b15e380819186dea872b5a09f"
+  },
+  "receipt": {
+    "tape_programs": 256,
+    "seeds": 6912,
+    "step_attempts": 68630,
+    "halts": 5537,
+    "cell_checks": 6120021,
+    "resume_checks": 6912,
+    "tamper_refusals": 6916,
+    "serialized_bytes": 1060698,
+    "disk_tape_steps": 1024,
+    "disk_fraction_steps": 1024
+  },
+  "sanitizer": {
+    "status": "pass",
+    "flags": "-std=c++20 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "scope": "check_tape_checkpoint.cpp",
+    "identical_counts": true
+  },
+  "cli": {
+    "separate_processes": true,
+    "tape_observation_clock": 1024,
+    "fraction_observation_clock": 1024,
+    "tape_bytes": 4157,
+    "fraction_bytes": 2116,
+    "halt_absorbing": true,
+    "wrong_kind_refused": true,
+    "trailing_content_refused": true
+  },
+  "resource_sample": {
+    "elapsed_seconds": 0.08,
+    "peak_rss_kib": 2048,
+    "scope": "one bounded referee run including serialization, not a benchmark"
+  },
+  "kernelAccepted": false,
+  "gpuExecuted": false,
+  "externalFracdashIntegrated": false,
+  "fsyncPublicationImplemented": true,
+  "powerLossTested": false
+}

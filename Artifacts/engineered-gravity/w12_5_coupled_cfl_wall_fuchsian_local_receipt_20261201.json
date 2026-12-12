@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "54d9079bed0185c241a1fcaa55e7ffca49447ced",
+  "checks": [
+    {
+      "path": "scripts/check_f8_mode3_coupled_cfl.py",
+      "git_blob_sha1": "ef4fe5ee98f89f26649d1cab988896c67bdc2822",
+      "sha256": "48ade2f389c3d59e14a7cc706231a284ff9194e4bf895d09f18f69b4c23a8baa",
+      "stdout_sha256": "37f45d077a64f98c13821a7d105f742d821ffc0e716c7b285644648d0fa3487a",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    },
+    {
+      "path": "scripts/check_tov_wall_fuchsian_weld.py",
+      "git_blob_sha1": "fdf08220913f4c4e7a0eea4b3639052aa30419f0",
+      "sha256": "10da7b66fceacb38ce07e9049a4c75a65fc928a4d9e6544dac15469b8637bf86",
+      "stdout_sha256": "da3e402171efa47afe8005b5bc78ff84473927d68c2e4ddafe897c5957181e7d",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Exact symbolic identities and 18 finite dense matrix probes (approximate local clock increment); generic coupled Fuchsian chart and simple-weight fixture. General stability/regularity proof arguments written, independent verification outstanding. No actual stage or production replay, full native/PDE, formal kernel, aggregate, physical acceptance.",
+  "physical_paid": false
+}

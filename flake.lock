@@ -8,7 +8,7 @@
       },
       "locked": {
         "lastModified": 1780852782,
-        "narHash": "sha256-QeXu3+hu9AHBSSSPl2n2Pw8Ured9MVbz8U9eQR9Pr/U=",
+        "narHash": "sha256-GAgoi7kmnDOqpFiBX1muxfl3xV1jBpLvCcxQ6XCzmBg=",
         "owner": "chboishabba",
         "repo": "agda",
         "rev": "86a1179c1f886da773dc53be920bcca5d876884e",
@@ -297,11 +297,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1774201095,
-        "narHash": "sha256-bLbt8sKq+lbvJKBqhOgv68CK0C8/X+PPia75dM3mqD0=",
+        "lastModified": 1773964361,
+        "narHash": "sha256-76XJRw35hCQb6WkM2p+AAzZETN+4ICHzcX7OMnFC3yA=",
         "owner": "meta-introspector",
         "repo": "zkperf",
-        "rev": "5fb845c4e7b4b34b03e624b900fa92f1298df2ba",
+        "rev": "5a8fb13f03efb4172212e48e2941ac175df80528",
         "type": "github"
       },
       "original": {

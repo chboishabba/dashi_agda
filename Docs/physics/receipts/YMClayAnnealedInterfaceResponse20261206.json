@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 4995,
+  "script_commit": "ac724fa2391d9fa043b412336e1a0e04081daa7a",
+  "script_blob": "3f7f7479741b2bb26617e62ce56c37584ab519b4",
+  "proof_commit": "423d75a92af6fc417497cb71fa9a2b72ea75f654",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-bridge/check_ym_annealed_interface_response.py",
+  "stdout": "4995 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Exact rational SU(2) quaternion trace/chord and mixed overlap, normalized ratio inequalities, deterministic weighted Young bounds. Corrected initial integer /2 floating division before passing run. Not continuous Wilson integration, analytic proof acceptance or physical contraction."
+}

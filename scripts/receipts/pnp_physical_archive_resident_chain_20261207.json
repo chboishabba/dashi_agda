@@ -1,0 +1,37 @@
+{
+  "source": "83b54807670bfa67a787d6cfc9d42df5f8429cf7",
+  "method": "local V8 full compact-input physical chain indexed replay",
+  "q": "WITNESS",
+  "h": 26475,
+  "t": 1652060094,
+  "extent": 67224,
+  "dispatch": 1328220,
+  "lookups": 4945222,
+  "cacheHits": 45362034,
+  "scanSegments": 379067,
+  "scanCells": 1651110941,
+  "work": {
+    "cellReads": 20494728,
+    "cellWrites": 542519,
+    "indexUpdates": 1085038,
+    "blockTests": 13298602,
+    "symbolTests": 30848072,
+    "cacheHits": 0,
+    "blockSkips": 12828618,
+    "skippedCells": 1633418125
+  },
+  "baseClock": 102908474,
+  "templateClock": 544964077,
+  "calls": 1,
+  "joinedClauses": 93,
+  "wordBits": 13581,
+  "fixture": {
+    "n": 1,
+    "s": 0,
+    "k": 0,
+    "b": 0,
+    "selectors": 0,
+    "innerClock": 1,
+    "outerClock": 1
+  }
+}

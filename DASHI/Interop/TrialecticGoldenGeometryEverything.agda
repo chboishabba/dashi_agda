@@ -1,0 +1,124 @@
+module DASHI.Interop.TrialecticGoldenGeometryEverything where
+
+-- Import-only local acceptance surface for the cross-programme PR.
+-- No duplicate carrier or proof. Individual theorem owners remain authoritative.
+import DASHI.Reasoning.TrialecticKernel5ReflectionCodecExact
+import DASHI.Reasoning.TrialecticGlobalReflectionRechartExact
+import DASHI.Interop.NonaryJProjective13ChartExact
+import DASHI.Moonshine.GoldenRatioQuadraticObserverGapExact
+
+import DASHI.Interop.IndexedZeroPuncturedQuarterTurnConsumerExact
+
+import DASHI.Unified.NativePG13FrustrationPartitionExact
+import DASHI.Interop.IndexedZeroHistoryLanguageExact
+import DASHI.Reasoning.DialecticPaletteStableSectionsExact
+import DASHI.Reasoning.TrialecticReflectionSynthesisTransportExact
+
+import DASHI.Physics.QuantumSensors.NVGoldenQuadraticActionExact
+
+import DASHI.Physics.Closure.SignedFourierHistoryReopeningExact
+import DASHI.Interop.PointedJAndBellConsumerSeparationExact
+
+import DASHI.Physics.YangMills.KKWilsonCharacterFibreActionExact
+
+import DASHI.Programmes.DashifinePolynomialReflectionTransportExact
+import DASHI.Physics.QuantumSensors.NVOpticalActionMomentTransportExact
+import DASHI.Topology.TetrationalContextFutureLanguageExact
+
+import DASHI.Music.MusicalFifthAtomicChargeTransportExact
+import DASHI.Visual.CMYKADeviceResidualTransportExact
+import DASHI.Geology.HaliteReactionExtentConsumerExact
+import DASHI.Biology.Levin.PatternMemoryInterventionConsumerExact
+
+import DASHI.Foundations.GoldenIcosahedralAxisActionExact
+
+import DASHI.Topology.TetrationalContextWriteTraceExact
+
+import DASHI.Physics.QuantumSensors.NVTransversePreparationExact
+
+import DASHI.Physics.QuantumSensors.QuadraticTightFrameCentroidExact
+
+import DASHI.Foundations.GoldenIcosahedralCutProjectActionExact
+import DASHI.Physics.YangMills.KKWilsonPeriodicCharacterCompositionExact
+
+import DASHI.Reasoning.TrialecticDashifineParityCarryExact
+
+import DASHI.Foundations.GoldenCutProjectWindowPhasonExact
+import DASHI.Physics.QuantumSensors.QuadraticTightFrameTraceExact
+
+import DASHI.Physics.QuantumSensors.NVCayleyFullHamiltonianStepExact
+
+import DASHI.Physics.QuantumSensors.NVQuadraticThermalActionExact
+
+import DASHI.Physics.QuantumSensors.NVCollectiveThermalComplianceExact
+
+import DASHI.Physics.YangMills.KKWilsonSharedPeriodicFibreExact
+
+import DASHI.Physics.QuantumSensors.NVJointAxialTensorReadoutExact
+
+import DASHI.Physics.QuantumSensors.NVExcitedDoubletInvariantExact
+
+import DASHI.Physics.QuantumSensors.NVFiveLevelSourceSteadyAndHistoryExact
+
+import DASHI.Physics.QuantumSensors.NVCayleyTotalReciprocalExact
+
+import DASHI.Physics.YangMills.BalabanCyclicFullWindingExact
+import DASHI.Foundations.GoldenCutProjectLatticeReopeningExact
+
+import DASHI.Geometry.SignedCoordinationCurvatureMinimumExact
+import DASHI.Physics.QuantumSensors.NVSevenLevelCoherentJumpLiftExact
+
+import DASHI.Foundations.GoldenIcosahedralSectorMixingExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelRationalChannelExact
+
+import DASHI.Physics.YangMills.KKWilsonSideFourOriginalTimeReflectionExact
+import DASHI.Foundations.GoldenBishopCoefficientEmbeddingExact
+
+import DASHI.Reasoning.TrialecticDashifineObservedTrajectoryExact
+
+import DASHI.Foundations.GoldenPhononPhasonBondGeometryExact
+import DASHI.Physics.QuantumSensors.GoldenCoupledConstitutiveRelaxationExact
+
+import DASHI.Foundations.GoldenPhasonProjectionAndSpringCancellationExact
+import DASHI.Physics.QuantumSensors.NVConstitutiveCovarianceReadoutExact
+
+import DASHI.Physics.QuantumSensors.GoldenRelaxedSelectionExact
+
+import DASHI.Foundations.GoldenPairedLatticeStrainRigidityExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelAncillaryGramChannelExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelShelfResetExact
+
+import DASHI.Foundations.GoldenWindowPairedBondWitnessExact
+import DASHI.Physics.QuantumSensors.GoldenPairedSpringLowerBoundExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelDensityActionExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelShelfPathFactorizationExact
+
+import DASHI.Physics.YangMills.KKWilsonSideFourSitePlaneSupportExact
+import DASHI.Physics.YangMills.KKSitePlaneProductHaarSquareExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelTaggedKrausPartitionExact
+
+import DASHI.Foundations.GoldenIntegerNormDescentExact
+
+import DASHI.Foundations.GoldenBishopFaithfulnessExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelUniformResetExcessExact
+
+import DASHI.Mathematics.Algebra.RationalAlbertCubicUnitRecoveryExact
+
+import DASHI.Physics.YangMills.KKWilsonSitePlaneActionRegroupExact
+
+import DASHI.Foundations.GoldenBishopWindowEscapeExact
+
+import DASHI.Physics.YangMills.KKAdmittedSharedPeriodicFibreExact
+
+import DASHI.Physics.YangMills.KKAdmittedSitePlaneComplexSquareExact
+
+import DASHI.Physics.YangMills.KKWilsonSitePlaneCoordinatePermutationExact
+
+import DASHI.Physics.YangMills.KKWilsonCyclicTransverseSchurExact

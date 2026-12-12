@@ -205,12 +205,7 @@ asOSGramLimitData
         Gram.physicalReflectedGramQuadraticForm
           (operations observableAlgebra) measure family
   ; OS.OSGramLimitData.scalarLimit = record
-      { Limit.SequentialLimit.limit = Seq.limit sequenceLimit
-      ; Limit.SequentialLimit.Converges =
-          RealLimit.Converges sequenceLimit
-      ; Limit.SequentialLimit.sequenceConvergesToLimit =
-          λ sequence → refl
-      }
+      { Converges = RealLimit.Converges sequenceLimit }
   ; OS.OSGramLimitData.Nonnegative =
       λ scalar → 0ℝ ≤ℝ scalar
   ; OS.OSGramLimitData.gramQuadraticFormConverges =

@@ -1,0 +1,332 @@
+{
+  "schema": "paper9-stable-prefix-forest-v1",
+  "entry": "a5dcd5a4921a2eb540db68019ba4e9fac42802bb",
+  "donors": {
+    "ordered_projective": "#1559@05108bb99ec9fc4f8c9fe82072f80fe942fb6c8c",
+    "matrix_action": "#1561@e707b9d369521aee9852ac142df8f14ef1acc3c6",
+    "graph_affine": "#1560@eeb23596f2b914b89fa991155c3c5225d0600426",
+    "factoring_scaling": "#1548@72d8342f97edb0dc5dc8327f948c349b68a1f018"
+  },
+  "source_blobs": {
+    "midpoint": "c3b4b90bf351e3916cac6f0994c556d3e06d2acb",
+    "forest": "f4af28f350536a6b355499aff75a198c9d5f047c",
+    "prior_dag": "b86386e896a3f0dc52ab063e695d52cedc304503",
+    "referee": "e869e258b9233068acc8903420cd5b22bd1a8564",
+    "adapter": "a469598ab7880c3a0ddb98f8f02267e58a53c51e"
+  },
+  "compiler": "GCC 14.2.0",
+  "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp",
+  "gmp": "6.3.0",
+  "scope": "Exact native headers and committed referee body; local reconstruction of original source split and reference helpers rather than full repository translation unit. Header and final referee Git blobs independently matched. Four worker cap. Producer timing only, no floor, disk, GPU or full proof bundle replay.",
+  "unique_scalar_fixtures": 262144,
+  "unique_rotated_intervals": 128,
+  "rotated_trace_bytes": 52135,
+  "completed_samples": 36,
+  "root_comparisons": 216,
+  "canonical_trace_comparisons": 108,
+  "logical_plan_reopens_small": 54,
+  "zero_budget_control": "explicit separate 7144 rotation rerun exit 0; earlier multi-job wrapper reached timeout despite all 36 sample lines being present; final exit for each larger job not independently recorded",
+  "larger_attempt": "357144 base wrapper timed out with no completed sample; excluded",
+  "modes": [
+    "fresh root",
+    "fresh root + canonical trace",
+    "fixed-address forest root",
+    "append forest root",
+    "append forest root + separate canonical ledger trace",
+    "prior canonical TraceDAG with trace"
+  ],
+  "schedule": "base,base+floor(base/16),base+floor(base/8),same,base+floor(base/32),2*base",
+  "tuple_fields": [
+    "base",
+    "rotation",
+    "mode",
+    "root_or_combined_ms",
+    "separate_trace_ms"
+  ],
+  "rows": [
+    [
+      7144,
+      0,
+      0,
+      73.2297,
+      0
+    ],
+    [
+      7144,
+      0,
+      1,
+      74.0111,
+      0
+    ],
+    [
+      7144,
+      0,
+      2,
+      45.3934,
+      0
+    ],
+    [
+      7144,
+      0,
+      3,
+      46.9782,
+      0
+    ],
+    [
+      7144,
+      0,
+      4,
+      53.9673,
+      25.1062
+    ],
+    [
+      7144,
+      0,
+      5,
+      58.0872,
+      0
+    ],
+    [
+      7144,
+      1,
+      0,
+      72.1729,
+      0
+    ],
+    [
+      7144,
+      1,
+      1,
+      73.5023,
+      0
+    ],
+    [
+      7144,
+      1,
+      2,
+      43.6327,
+      0
+    ],
+    [
+      7144,
+      1,
+      3,
+      46.9474,
+      0
+    ],
+    [
+      7144,
+      1,
+      4,
+      46.1172,
+      28.4032
+    ],
+    [
+      7144,
+      1,
+      5,
+      69.9796,
+      0
+    ],
+    [
+      7144,
+      2,
+      0,
+      75.0259,
+      0
+    ],
+    [
+      7144,
+      2,
+      1,
+      76.0172,
+      0
+    ],
+    [
+      7144,
+      2,
+      2,
+      46.5213,
+      0
+    ],
+    [
+      7144,
+      2,
+      3,
+      47.824,
+      0
+    ],
+    [
+      7144,
+      2,
+      4,
+      46.4047,
+      24.4919
+    ],
+    [
+      7144,
+      2,
+      5,
+      65.531,
+      0
+    ],
+    [
+      71430,
+      0,
+      0,
+      1286.95,
+      0
+    ],
+    [
+      71430,
+      0,
+      1,
+      1164.74,
+      0
+    ],
+    [
+      71430,
+      0,
+      2,
+      877.458,
+      0
+    ],
+    [
+      71430,
+      0,
+      3,
+      941.611,
+      0
+    ],
+    [
+      71430,
+      0,
+      4,
+      883.816,
+      259.574
+    ],
+    [
+      71430,
+      0,
+      5,
+      1061.26,
+      0
+    ],
+    [
+      71430,
+      1,
+      0,
+      1142.22,
+      0
+    ],
+    [
+      71430,
+      1,
+      1,
+      1232.44,
+      0
+    ],
+    [
+      71430,
+      1,
+      2,
+      894.506,
+      0
+    ],
+    [
+      71430,
+      1,
+      3,
+      874.995,
+      0
+    ],
+    [
+      71430,
+      1,
+      4,
+      900.547,
+      328.257
+    ],
+    [
+      71430,
+      1,
+      5,
+      955.659,
+      0
+    ],
+    [
+      71430,
+      2,
+      0,
+      1220.03,
+      0
+    ],
+    [
+      71430,
+      2,
+      1,
+      1218.42,
+      0
+    ],
+    [
+      71430,
+      2,
+      2,
+      914.657,
+      0
+    ],
+    [
+      71430,
+      2,
+      3,
+      1025.8,
+      0
+    ],
+    [
+      71430,
+      2,
+      4,
+      933.098,
+      277.449
+    ],
+    [
+      71430,
+      2,
+      5,
+      1138.47,
+      0
+    ]
+  ],
+  "accounting": [
+    {
+      "base": 7144,
+      "scheduled": 52457,
+      "fixed_joins": 14997,
+      "fixed_reused": 37460,
+      "append_joins": 15160,
+      "append_reused": 37297,
+      "prior_reused": 11359,
+      "fixed_payload": 2858696,
+      "append_payload": 2438536,
+      "prior_payload": 392789,
+      "canonical_factor_bytes_per_schedule": 465333
+    },
+    {
+      "base": 71430,
+      "scheduled": 524556,
+      "fixed_joins": 143418,
+      "fixed_reused": 381138,
+      "append_joins": 143870,
+      "append_reused": 380686,
+      "prior_reused": 102933,
+      "fixed_payload": 53056512,
+      "append_payload": 46855544,
+      "prior_payload": 3528032,
+      "canonical_factor_bytes_per_schedule": 5305329
+    }
+  ],
+  "formal_kernel_checked": false,
+  "full_adapter_executed": false,
+  "shader_or_gpu_executed": false,
+  "ci_run": false
+}

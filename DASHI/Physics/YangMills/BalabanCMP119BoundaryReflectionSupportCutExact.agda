@@ -22,7 +22,7 @@ module DASHI.Physics.YangMills.BalabanCMP119BoundaryReflectionSupportCutExact wh
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.List.Membership.Propositional using (_∈_)
-open import Data.Product using (_×_; _,_)
+open import Data.Product using (_×_; _,_; proj₁)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
@@ -113,7 +113,7 @@ boundaryCrossingTermAnalytic :
   Boundary.AnalyticOn sourceClass term
     (Boundary.domain sourceClass scale polymer)
 boundaryCrossingTermAnalytic sourceClass cut scale polymer term crossing =
-  Boundary.analyticOnInductiveDomain sourceClass scale polymer term
+  Boundary.analyticOnInductiveDomain sourceClass scale polymer term (proj₁ crossing)
 
 boundaryCrossingTermGaugeInvariant :
   ∀ {n Scale BoundaryTerm AnalyticDomain}
@@ -123,7 +123,7 @@ boundaryCrossingTermGaugeInvariant :
   BoundaryTermCrossing sourceClass cut scale polymer term →
   Boundary.GaugeInvariant sourceClass term
 boundaryCrossingTermGaugeInvariant sourceClass cut scale polymer term crossing =
-  Boundary.gaugeInvariant sourceClass scale polymer term
+  Boundary.gaugeInvariant sourceClass scale polymer term (proj₁ crossing)
 
 boundaryCrossingTermExponentiallyLocalized :
   ∀ {n Scale BoundaryTerm AnalyticDomain}
@@ -133,7 +133,7 @@ boundaryCrossingTermExponentiallyLocalized :
   BoundaryTermCrossing sourceClass cut scale polymer term →
   Boundary.ExponentiallyLocalized sourceClass scale polymer term
 boundaryCrossingTermExponentiallyLocalized sourceClass cut scale polymer term crossing =
-  Boundary.exponentiallyLocalized sourceClass scale polymer term
+  Boundary.exponentiallyLocalized sourceClass scale polymer term (proj₁ crossing)
 
 ------------------------------------------------------------------------
 -- Status firewall.

@@ -1,0 +1,16 @@
+{
+  "base": "a33f5d263a1711d242ac5e0b6c9f0447b1c16173",
+  "execution": "JS exact modular function body",
+  "receipt": {
+    "field": 109,
+    "root": 3,
+    "localChecks": 13122,
+    "directChecks": 149,
+    "inverseChecks": 6643,
+    "maskChecks": 19846,
+    "deepChecks": 512,
+    "twiddleFailures": 430,
+    "maxDenseDepth": 2,
+    "maxPhaseDepth": 8
+  }
+}

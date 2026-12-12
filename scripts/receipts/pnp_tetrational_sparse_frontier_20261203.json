@@ -1,0 +1,16 @@
+{
+  "sources": 392,
+  "inhabited": 209,
+  "sparseExits": 38,
+  "baselineWork": 42799,
+  "sparseWork": 38475,
+  "lowCapRefusals": 381,
+  "certifiedBounds": 188,
+  "large": {
+    "n": 256,
+    "status": "WITNESS",
+    "work": 5399,
+    "witness": "1"
+  },
+  "scope": "actual Section107 skip-donor modes; declared logical meter, not native bit clock"
+}

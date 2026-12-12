@@ -1,0 +1,1353 @@
+{
+  "applied": [],
+  "authorize_closed_orphans": true,
+  "blocked": [
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA1Equation51FiveChannelSameObjectRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA1ExplicitSmallCouplingQuarticAbsorptionRound101Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA1FiveChannelEvaluatorBidiRound117Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA1HistoryUniformTwoSidedBetaRound102Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA1WQRPhysicalJetRound123Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA2BetaMarkSourceCoordinateRound250Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA2LiteralSameHistoryPrefixSensitivityRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA2PresentCutFallbackRound120Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA2RationalSensitivityToRealContractionRound104Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA2SharedMarkedHistoryDerivativeRound116Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanA2WardResponseBidiClosureRound113Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanAbsoluteTwoJSourceMinCutRound299Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanAmplitudeParametricSubgapUpperRound345Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanArbitraryPairContinuumClusteringRound304Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBC1CanonicalCarrierCompilerRound115Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBC1PhysicalCompositeChainRuleRound118Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBC2CompactGroupSameDensityRound119Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBC2FiniteLocalizedFirstVariationRound143Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214ActionEvaluationExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBetaDrivenDensityToCMP109116CarrierRound108Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanBetaDrivenSourceNativePublishedFlowRound218Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109116FiniteEffectiveActionFirstVariationRound142Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109116FiniteEffectiveActionHessianRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109116LiteralDifferentiatedCarrierRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109116SameDifferentiatedCarrierRound102Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109116SourceContinuationRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109Equation51LocalizedHessianRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109FourStageOperatorFactorRound407Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP109SelectedT5SameObjectRound321Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116AbsoluteWalkResummationRound404Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalB12Round446Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalCommonDomainSourceRound338Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalCommonRadiusRound104Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalDomainRateSplitRound448Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalFiniteCovarianceDecayRound452Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalFourStageR406Round429Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalMetricSourceDomainRound106Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalMetricStressRepresentationRound106Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPhysicalDecayRound451Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPhysicalSeparationRound450Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalRadiusToCommonDomainRound114Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalSelectedBSourceRound435Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalSelectedT5ApplicationRound339Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalTwiceMarkedFourStageRound444Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalTwiceMarkedSupportRound434Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CommonAnalyticRadiusRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116ConnectedCorePathRound453Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116ConnectingOuterSumRound414Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116DirectSelectedDecayToR274Round387Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116DirectSelectedSpectralUpperRound387Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116DirectT5ContinuumClusteringRound284Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116DomainSpecificSupportGeometryRound447Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Equation126129ToRound406Round422Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116LiteralBCompletionRound425Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116LiteralTrajectorySourceRound342Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116LiteralTrajectoryToPublishedLiteralR467Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116NestedSourceSummationRound405Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116PhysicalDistanceLowerRound390Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116PreferredR415SourceExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116PublishedLiteralRateToGapRound482Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116PublishedLiteralSelectedRound467Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116PublishedLiteralToGapRound479Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116R281ModeSelectedDirectRound341Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116R281SelectedSourceUpperRound343Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116R281SourceResponseSameObjectRound342Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116R429MixedLogResponseRound445Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round354To415FixedYExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406ExactR410ReplayRound421Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406NonemptySelectedFibreRound423Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406PreferredR415Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406SourceRateSplitAmplitudeRound420Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406SupportGraphGeometryExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406SupportGraphPreferredR415Round419Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116Round406To415Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedJApplicabilityRound309Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedJCommonDomainRound327Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedJDomainApplicationRound322Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedJPairDomainSourceFactorRound335Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedJPairDomainWeldRound334Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedMarkedExpansionRound415Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedSupportConnectionRound411Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedSupportGraphRound416Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedTermwiseLocalizationRound406Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedTwoSourceGapRound455Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SelectedTwoSourceLocalizationRound454Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SharedMarkedAmplitudeDirectRound346Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SharedMarkedDirectCalibrationRound344Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116StateFamilyTwoJNormalizationRound293Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SubstitutedActivityFirstVariationRound105Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SubstitutedActivityHessianRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116TwoJMagnitudeCorrectionRound295Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116TwoPhysicalJInsertionNormalizationRound290Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116TwoSourceConnectedClusteringRound274Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116TwoSourceSpatialShellRound279Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP116TwoSourceTrajectoryRound280Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP119DensityEffectiveActionProjectionRound214Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP119RawSourceRealizationSplitRound217Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP119RegularESection2PredicateRound246Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP119Round214ExponentialPhysicalTBridgeExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98CanonicalContourLength24Round172Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119ClosedPathSameObjectRound165Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DexpReuseRound148Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DyadicPhysicalStrongestProducerRound181Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DyadicPrintedYWeldRound180Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119ExistingCutRecognitionRound174Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119ExistingPrincipalLogRound156Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LeastPrivilegeSourceRound152Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralDefectProducerRound167Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralPathRound147Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralPrincipalChartRound166Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralRelativeDefectRound164Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PhysicalPrincipalImageRound157Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveBondSelectedCutFederbushRound184Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveDyadicStrongestProducerRound183Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveLinkDefectRound168Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveLinkStrongestProducerRound169Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PrincipalYFederbushIndexRound179Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119RelativeContourYRound155Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedBackgroundBondWeldRound170Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedBackgroundStrongestProducerRound173Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedCutStrongestProducerRound176Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedExistingCutRound175Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation119YIndexedDexpRound154Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation120QSourceRecoveryRound215Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Equation120RecoveredSourceFrontierRound218Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98MultiscaleAveragingDerivativeRound126Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Path13PhysicalPeriodicRealizationRound192Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98Path13PreferredR171AlignedPrintedSourceExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98RawUnitPathHomomorphismRound189Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98SU2OperatorDefectFromPhysicalRadiusRound171Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98SelectedPhysicalUnitCarrierRound187Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP98TranslatedCrossingFromCentreRound150Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP99MarkedStageDifferenceRound408Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP99PathDerivativeSourceReplayRound413Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCMP99SingleMarkedFourStageRound409Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCanonicalBOSIndexedCompletionRound333Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCanonicalMetricSelectedStressRound119Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCanonicalMetricStressLaneRound120Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCanonicalMetricToCMP119StressRound118Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound306Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayDirectTerminalConsumerCutRound308Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound2AnalyticReductionLedger",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound2IntegratedExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound2Ledger",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound5IntegratedExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound5Ledger",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound6ExactCutset",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound79TopDownBudgetOptimizationExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound80SevenAnalyticLeafAttackExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound81SixAnalyticLeafExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound82FiveAnalyticLeafExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound83SevenAnalyticLemmaExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound84SixAnalyticLemmaExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound85SixAnalyticLemmaAttackExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound87FourAnalyticLemmaExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayOneSidedCorrelationLimitRound276Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayPresentCutPhysicalCompilerRound122Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT1PhysicalMeaningRound211Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT1SelectedCoerciveContainmentRound212Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5ClusterPointUniquenessRound430Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5DiagonalCompactUniqueRound427Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5GlobalContainmentCompactnessRound434Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5GlobalContainmentWeakTopologyRound436Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5MarkedMomentProducerRound444Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5MarkedPreferredExpectationRound445Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5MomentToSelectedDiagonalTightnessRound432Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5SelectedDiagonalTightnessRound431Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClayT5SelectedWeakTopologyMeaningRound435Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanClusteringDecayRatioToGapRound285Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCommonMetricSectorRecoveryRound131Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCompositeStressFirstVariationRound144Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanContinuumMetricStressPairingRound130Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanCyclicSubgapNonzeroByConstructionRound297Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDensityAnchoredMetricStressRound122Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDensityAnchoredStressLaneRound123Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDensityToLiteralFiniteMeasureRound124Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDirectPositiveSubgapExclusionRound303Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDirectR295ToR296MagnitudeCompilerRound313Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDirectT5JInsertionShellAdapterRound291Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanDirectT5PositiveSubgapExclusionRound305Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanFederbushCanonicalRealMatrixExtensionRound210Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanFederbushRationalLieToRealSU2CarrierRound207Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanHalfRateTransferCoordinateMassGapRound316Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanHeatDoobFromSameDensityExpectationRound108Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanHeatDoobSameDensityLogHessianRound103Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLiteralDensityNormalizedSourceRound121Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLiteralFiniteMeasureStressLaneRound125Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLiteralFourReceiptBetaRound471Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLiteralSchwingerStressRecoveryRound126Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLiteralStressCompletionRound115Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLiteralStressCoordinateRound114Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanLocalEnergyDecayRatioRound301Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanMarkedStressLiteralDerivativeRound111Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanMarkedWalkChargingCutRound354Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanModeIndexedPositiveGapCoreRound306Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanModeSelectedDirectT5ContinuumUpperRound304Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanNormalizedStressInsertionRound116Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanOSIndexedPairwiseEuclideanSemanticsRound332Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanOSIndexedTransferCoordinateRound331Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanOSLiteralSchwingerWeldRound127Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanObservableIndexedT5SourceMeaningRound403Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanP33BishopR4ChordMetricFromSquareRootExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPairwiseClusteringStandardMassGapRound305Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPairwiseEuclideanSemanticsRound310Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPairwiseMassRateFromTransferCoordinateRound311Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPairwiseWilsonBoundedTestsRound315Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPath13R171AlignedVariationalRouteExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPeriodicSegmentCommutationRound162Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPositiveSpectralComponentLowerRound300Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanPresentCutCanonicalMetricDomainRound134Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanQuantitativePositiveTimeCyclicityRound299Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanQuantitativeSubgapSpectralCoreRound301Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanR171OperatorKernelGroupDefectAdapterExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanR208BishopLegacyRingEmbeddingExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanR318CanonicalDirectShellRound398Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanRationalBetaCertificateToRealSlopeRound102Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanRationalCertificateFamilyToLiteralCMP109BoundsRound102Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanRowCPostBC2PhysicalCompletionRound108Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSameFamilyOSStressRecoveryRound128Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSameFamilyStressCauchySchwingerRound109Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSectorQFTRecoveryExportRound129Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSourceFixedR108EffectiveActionFamilyRound213Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSourceNativeDistanceLowerRound388Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSourceNativeGeometricMajorantRound395Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanStressSameObjectProvenanceRound110Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanStressShellEnergyToHilbertRound112Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanStressShellPartitionEnergyRound113Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSubgapGeometricSeparationRound293Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSubgapGeometricSeparationRound294Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanSubgapSeparatingTimeRound288Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanT5DirectSelectedMarkedDecayRound320Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanT5JMagnitudeDirectShellRound296Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanT5StateFamilySourceAlgebraRound295Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanT5UnlocalizedJSourceLocalizationRound318Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanTranslatedCenteredEmbeddingRound163Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionA1HistoryRound138Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionA2HistoryRound137Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionDensityRound132Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionFirstVariationRound133Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionPhysicalHistoryRound139Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionRecoveryRound136Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionStressScaleRound135Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanWilsonWEXTFromMixedLogRound552Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.BalabanYM4FiveChannelQuarticAbsoluteBetaRound102Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayE1A3OriginalR445CrossCutoffSourceExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayE1A3OriginalR445WeightedCrossNumeratorExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayE1D1OriginalR445QuantitativeThreeMomentRGCutExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayE1D1OriginalR445ThreeMomentRGCutExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayE1D1OriginalWilsonWordConcatenationR445Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayE1OriginalR445ThreeMomentCutoffTransportExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayF1WilsonR295SameObjectWeldExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayLevel2D2R129CompositeConvergenceExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayLevel2R129CompositeOperatorAttachmentExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayLevel2R129CompositeTailAttachmentExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayLevel2R129LiteralOPECoefficientWeldExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalF19NativeR445SelectedOrderBIDIExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalF19R445ActualSortedVectorBIDIExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalF19R445Full1024LabelsP0Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalF19R445Native64HolonomySquareExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalF19R445PhysicalBlockedObservableSquareExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalR445NativeF19WeightedPhysicalSourceBIDIExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalR445ReflectedPointwiseWordWeldExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalWilsonAllTimesOS1R556R281BIDIExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayOriginalWilsonR445R320TwoSourceSameFamilyExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR295MarkedSourceAdapterExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR387PhysicalMassGapCertificateExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR387PhysicalSpectrumExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR445Base2ThreeAxis369FibreBIDIExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR445CanonicalBondPermutationCodecExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR445NativePairHolonomyIdentityExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR445OriginalAxialBondParityInjectiveExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR445OriginalNativeParityPairWeldExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayR445SelectedTimeReflectionForwardExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayRouteSH1ToR387DirectUpperExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClaySUNR445BlockedPushforwardR320CovarianceExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YMClayVoyagerR4HodgeBasisExact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsActualGroupCompleteSourceRound543Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsActualGroupFiveBlockConstructorRound570Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsActualGroupQuantitativeAlignmentRound541Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsActualGroupQuantitativeConstructorRound569Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsActualGroupSourceFirstCompleteRound571Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayCMP119H1OS4AttachmentRound583Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1A1SourceCutRound473Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1CSourceCutRound475Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1CanonicalCSourceRound437Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119SameCompletedCompositeStressRound427Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSCoreMomentSourceRound582Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSMomentSourceRound581Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSSourceRound462Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayPublishedWilsonRPRound461Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedContinuumRound476Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsConcreteEndpointSemanticsRound511Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsConcreteStructuralSemanticsRound517Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsConcreteT1FiniteOSSourceRound545Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsConcreteT1SemanticsRound516Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsCylinderEventBooleanAlgebraRound539Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsCylinderMeasureRepresentationMaxCutRound495Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsCylinderPremeasureFromFiniteExpectationRound498Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsFiniteOSFromConcreteT1Round532Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsLiteralCMP119OS05FromMomentsRound560Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsLiteralCMP119QuantitativeMomentsRound559Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsMinimalWardGapNontrivialityRound549Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsPhysicalOPERemainderSharedTailRound442Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsPhysicalProjectiveCylinderRepresentationRound535Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsPositiveProjectiveCylinderProbabilityRound538Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsPreferredSameHamiltonianTransferRound577Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsPreferredWilsonWEXTSourceRound576Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsProjectiveCylinderMeasureRepresentationRound534Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsProjectiveRepresentedExpectationConvergenceRound536Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsRationalAbsoluteCovarianceExtensionRound575Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsSameFamilyWardKernelSourceRound563Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsSelectedCylinderFunctionClosureRound553Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsSelectedCylinderRepresentationRound547Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsSelectedRepresentedExpectationConvergenceRound549Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsSelectedWilsonFiniteProjectionRound565Exact",
+      "reason": "current-consumer-recheck"
+    },
+    {
+      "module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonWEXTCompletionRound574Exact",
+      "reason": "current-consumer-recheck"
+    }
+  ],
+  "blocked_count": 332,
+  "candidate_count": 0,
+  "candidates": [],
+  "closed_orphan_gate": {
+    "candidate_basis": "current source/reverse-consumer graph, not stale package evidence",
+    "eligible": true,
+    "requires_no_open_orphan_islands": true,
+    "requires_no_unindexed_importers": true
+  },
+  "closed_source_orphan_count": 0,
+  "closed_source_orphans": [],
+  "deletion_authorized": false,
+  "include_source_orphans": true,
+  "open_source_orphan_count": 0,
+  "purpose": "fail-closed historical Round deletion gate and recoverable quarantine plan",
+  "schema_version": 1,
+  "source_orphan_count": 0,
+  "source_orphans": [],
+  "verified_module_count": 0
+}

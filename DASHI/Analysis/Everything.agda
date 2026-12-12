@@ -125,6 +125,7 @@ import DASHI.Analysis.RiemannQuarticSignedPoleFrontierExact
 import DASHI.Analysis.RiemannQuarticSignedPoleFourierMassLeanDonorExact
 import DASHI.Analysis.RiemannQuarticSignedPoleFourierTerminalLeanDonorExact
 import DASHI.Analysis.RiemannThreeTapTerminalCompletionLeanDonorExact
+import DASHI.Analysis.RiemannThreeTapCurrentLeanFrontierExact
 import DASHI.Analysis.RiemannQuarticSignedPoleNormalizedOuterTerminalLeanDonorExact
 import DASHI.Analysis.RiemannQuarticFourthPrimitiveQuantitativeBudgetLeanDonorExact
 import DASHI.Analysis.RiemannMarkedCompletedTraceArithmeticAuditExact
@@ -177,6 +178,12 @@ import DASHI.Analysis.RiemannQuarticSignedPoleVerticalRvMHorizontalRecutExact
 
 
 
+import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
+
+import DASHI.Analysis.BishopMachinPrimitiveThirtyPhaseExact
+import DASHI.Analysis.BishopMachinThirdFifthAngleExact
+import DASHI.Analysis.BishopRationalPolynomialEvaluationExact
+
 module DASHI.Analysis.Everything where
 
 -- Analysis domain ownership spine.
@@ -196,3 +203,5 @@ module DASHI.Analysis.Everything where
 -- Constructive high/low completion and current frontier.
 
 -- Concrete complex algebra reused by modular/reflection lanes.
+
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact

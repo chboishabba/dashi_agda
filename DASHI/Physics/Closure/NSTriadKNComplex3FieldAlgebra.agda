@@ -45,16 +45,16 @@ realMultiplyOneRight F a =
 
 realDistributeRight :
   ∀ {r} (F : C3.RealField r) (a b c : C3.Carrier F) →
-  C3.multiply F (C3.add F a b) c
-  ≡ C3.add F (C3.multiply F a c) (C3.multiply F b c)
+  C3.multiply F (C3.add F b c) a
+  ≡ C3.add F (C3.multiply F b a) (C3.multiply F c a)
 realDistributeRight F a b c =
   trans
-    (C3.multiplyCommutative F (C3.add F a b) c)
+    (C3.multiplyCommutative F (C3.add F b c) a)
     (trans
-      (C3.distributeLeft F c a b)
+      (C3.distributeLeft F a b c)
       (cong₂ (C3.add F)
-        (C3.multiplyCommutative F c a)
-        (C3.multiplyCommutative F c b)))
+        (C3.multiplyCommutative F a b)
+        (C3.multiplyCommutative F a c)))
 
 realCommutativeRing :
   ∀ {r} (F : C3.RealField r) → CommutativeRing r r
@@ -88,7 +88,7 @@ realCommutativeRing F = record
       ; *-cong = cong₂ (C3.multiply F)
       ; *-assoc = C3.multiplyAssociative F
       ; *-identity = C3.multiplyOneLeft F , realMultiplyOneRight F
-      ; distrib = realDistributeRight F , C3.distributeLeft F
+      ; distrib = C3.distributeLeft F , realDistributeRight F
       }
     ; *-comm = C3.multiplyCommutative F
     }
@@ -108,12 +108,22 @@ module Polynomial {r : Level} (F : C3.RealField r) where
   module R = Solver F
 
   multiplyReal :
-    ∀ {n} → R.Expr n → R.Expr n → R.Expr n → R.Expr n → R.Expr n
+    ∀ {n} →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n
   multiplyReal ar ai br bi =
     (ar R.⊗ br) R.⊕ (R.⊝ (ai R.⊗ bi))
 
   multiplyImaginary :
-    ∀ {n} → R.Expr n → R.Expr n → R.Expr n → R.Expr n → R.Expr n
+    ∀ {n} →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n →
+    R.Expr (C3.Carrier F) n
   multiplyImaginary ar ai br bi =
     (ar R.⊗ bi) R.⊕ (ai R.⊗ br)
 
@@ -668,6 +678,30 @@ hermitianAddLeft {F = F} u v w =
     conjugateAddStep
     dotAddStep
   where
+  conjugateVectorAdd :
+    (a b : C3.Complex3 F) →
+    C3.complex3Conjugate (C3.complex3Add a b)
+    ≡ C3.complex3Add (C3.complex3Conjugate a) (C3.complex3Conjugate b)
+  conjugateVectorAdd
+    (C3.complex3 (C3.complex axr axi) (C3.complex ayr ayi)
+      (C3.complex azr azi))
+    (C3.complex3 (C3.complex bxr bxi) (C3.complex byr byi)
+      (C3.complex bzr bzi)) =
+    complex3Ext
+      (complexExt refl
+        (P.R.solve 2
+          (λ a b → P.R.⊝ (a P.R.⊕ b) P.R.⊜
+                    ((P.R.⊝ a) P.R.⊕ (P.R.⊝ b))) refl axi bxi))
+      (complexExt refl
+        (P.R.solve 2
+          (λ a b → P.R.⊝ (a P.R.⊕ b) P.R.⊜
+                    ((P.R.⊝ a) P.R.⊕ (P.R.⊝ b))) refl ayi byi))
+      (complexExt refl
+        (P.R.solve 2
+          (λ a b → P.R.⊝ (a P.R.⊕ b) P.R.⊜
+                    ((P.R.⊝ a) P.R.⊕ (P.R.⊝ b))) refl azi bzi))
+    where module P = Polynomial F
+
   conjugateAddStep :
     C3.hermitianPairing3 (C3.complex3Add u v) w
     ≡ C3.bilinearDot3
@@ -702,30 +736,6 @@ hermitianAddLeft {F = F} u v w =
         (cong₂ C3.complexAdd
           (bilinearDotCommutative w (C3.complex3Conjugate u))
           (bilinearDotCommutative w (C3.complex3Conjugate v))))
-
-  conjugateVectorAdd :
-    ∀ {r} {F : C3.RealField r} (a b : C3.Complex3 F) →
-    C3.complex3Conjugate (C3.complex3Add a b)
-    ≡ C3.complex3Add (C3.complex3Conjugate a) (C3.complex3Conjugate b)
-  conjugateVectorAdd
-    (C3.complex3 (C3.complex axr axi) (C3.complex ayr ayi)
-      (C3.complex azr azi))
-    (C3.complex3 (C3.complex bxr bxi) (C3.complex byr byi)
-      (C3.complex bzr bzi)) =
-    complex3Ext
-      (complexExt refl
-        (P.R.solve 2
-          (λ a b → P.R.⊝ (a P.R.⊕ b) P.R.⊜
-                    ((P.R.⊝ a) P.R.⊕ (P.R.⊝ b))) refl axi bxi))
-      (complexExt refl
-        (P.R.solve 2
-          (λ a b → P.R.⊝ (a P.R.⊕ b) P.R.⊜
-                    ((P.R.⊝ a) P.R.⊕ (P.R.⊝ b))) refl ayi byi))
-      (complexExt refl
-        (P.R.solve 2
-          (λ a b → P.R.⊝ (a P.R.⊕ b) P.R.⊜
-                    ((P.R.⊝ a) P.R.⊕ (P.R.⊝ b))) refl azi bzi))
-    where module P = Polynomial F
 
 hermitianScaleLeft :
   ∀ {r} {F : C3.RealField r}

@@ -1,7 +1,7 @@
 module DASHI.Physics.YangMills.BalabanClayT5ThermodynamicUniformIntegrabilityExact where
 
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
@@ -61,13 +61,20 @@ record TailControlledConvergence
       LessEqual (Distance (sequence left) (sequence right))
         (Tail (earlier left right))
 
-    tailVanishes : Set
+    -- Cauchy control alone does not identify a chosen target. Retain the
+    -- direct target bound already produced by the staged source geometry.
+    targetTail : Nat → Scalar
+    targetDistanceControlled : ∀ cutoff →
+      LessEqual (Distance (sequence cutoff) target) (targetTail cutoff)
 
-    cauchyCompletionFromTail :
-      (∀ left right →
-        LessEqual (Distance (sequence left) (sequence right))
-          (Tail (earlier left right))) →
-      tailVanishes → Converges sequence target
+    TailVanishes : (Nat → Scalar) → Set
+    tailVanishes : TailVanishes Tail
+    targetTailVanishes : TailVanishes targetTail
+
+    convergenceFromTargetTail :
+      (∀ cutoff →
+        LessEqual (Distance (sequence cutoff) target) (targetTail cutoff)) →
+      TailVanishes targetTail → Converges sequence target
 
 open TailControlledConvergence public
 
@@ -76,9 +83,9 @@ tailControlledSequenceConverges :
   TailControlledConvergence Scalar Converges sequence target →
   Converges sequence target
 tailControlledSequenceConverges dataSet =
-  cauchyCompletionFromTail dataSet
-    (differenceControlled dataSet)
-    (tailVanishes dataSet)
+  convergenceFromTargetTail dataSet
+    (targetDistanceControlled dataSet)
+    (targetTailVanishes dataSet)
 
 ------------------------------------------------------------------------
 -- Staged finite-volume -> thermodynamic -> continuum convergence.
@@ -321,6 +328,13 @@ record UniformIntegrabilityWitness
 
 open UniformIntegrabilityWitness public
 
+-- Natural power of the radius, shared by every polynomial moment consumer.
+scalarNatPower : ∀ {Scalar : Set} → Scalar → (Scalar → Scalar → Scalar) →
+  Scalar → Nat → Scalar
+scalarNatPower one multiply x zero = one
+scalarNatPower one multiply x (suc n) =
+  multiply x (scalarNatPower one multiply x n)
+
 record ExponentialMomentProducer
     {Measure Observable Scalar : Set}
     (operations : Gram.PhysicalOSOperations Measure Observable Scalar)
@@ -353,7 +367,8 @@ record ExponentialMomentProducer
         (Gram.expectation operations (measureSequence cutoff)
           (powerObservable degree (absoluteObservable observable)))
         (multiply (factorial degree)
-          (divide (exponentialMomentBound observable) lambda))
+          (divide (exponentialMomentBound observable)
+            (scalarNatPower one multiply lambda degree)))
 
     reflectedProductYoungBound : ∀ left right → Set
 
@@ -384,7 +399,7 @@ uniformEvenMomentBound :
       (powerObservable dataSet degree (absoluteObservable dataSet observable)))
     (multiply dataSet (factorial dataSet degree)
       (divide dataSet (exponentialMomentBound dataSet observable)
-        (lambda dataSet)))
+        (scalarNatPower (one dataSet) (multiply dataSet) (lambda dataSet) degree)))
 uniformEvenMomentBound = singleScaleInsertionMomentBound
 
 uniformExponentialMomentBound = exponentialMomentUniformBound
@@ -441,9 +456,13 @@ record PhysicalExpectationProducerData
   field
     thermodynamic : PhysicalThermodynamicClusterData Measure Observable Scalar
 
-    diagonalMeasure : Nat → Measure
-    diagonalMeasureDefinition : ∀ cutoff → Set
+  -- The preferred existing diagonal definition is now authoritative.
+  -- The moment source, reflected pair tails and bounded tests use one law.
+  diagonalMeasure : Nat → Measure
+  diagonalMeasure cutoff =
+    finiteVolumeMeasure thermodynamic cutoff (diagonalVolume thermodynamic cutoff)
 
+  field
     moments : ExponentialMomentProducer
       (operations thermodynamic)
       diagonalMeasure
@@ -545,7 +564,8 @@ physicalMeasureConvergenceDataFromProducer dataSet = record
           (multiply (moments dataSet) (factorial (moments dataSet) degree)
             (divide (moments dataSet)
               (exponentialMomentBound (moments dataSet) observable)
-              (lambda (moments dataSet))))
+              (scalarNatPower (one (moments dataSet)) (multiply (moments dataSet))
+                (lambda (moments dataSet)) degree))))
   ; uniformIntegrabilityOfReflectedProducts =
       physicalReflectedProductUniformlyIntegrable dataSet
   ; weakConvergencePlusUniformIntegrability =
@@ -553,6 +573,42 @@ physicalMeasureConvergenceDataFromProducer dataSet = record
   }
 
 ------------------------------------------------------------------------
+-- The actual selected moment bound on the same T5 continuum measure.
+-- Polynomial moment convergence can come from the existing UI/truncation
+-- theorem, or a direct selected tail. No total scalar limit and no
+-- universal bounded-observable claim are used. For the exponential itself
+-- one may instead use the standard truncated/Fatou upper-bound route.
+selectedPolynomialMomentUpper :
+  ∀ {Measure Observable Scalar}
+    (producer : PhysicalExpectationProducerData Measure Observable Scalar)
+    (upperClosed : ∀ sequence target bound →
+      Gram.Converges (scalarConvergence (thermodynamic producer)) sequence target →
+      (∀ cutoff → LessEqual (moments producer) (sequence cutoff) bound) →
+      LessEqual (moments producer) target bound)
+    degree observable →
+  RenormalizedObservable (thermodynamic producer) observable →
+  Gram.Converges (scalarConvergence (thermodynamic producer))
+    (λ cutoff → Gram.expectation (operations (thermodynamic producer))
+      (diagonalMeasure producer cutoff)
+      (powerObservable (moments producer) degree
+        (absoluteObservable (moments producer) observable)))
+    (Gram.expectation (operations (thermodynamic producer))
+      (continuumMeasure (thermodynamic producer))
+      (powerObservable (moments producer) degree
+        (absoluteObservable (moments producer) observable))) →
+  LessEqual (moments producer)
+    (Gram.expectation (operations (thermodynamic producer))
+      (continuumMeasure (thermodynamic producer))
+      (powerObservable (moments producer) degree
+        (absoluteObservable (moments producer) observable)))
+    (multiply (moments producer) (factorial (moments producer) degree)
+      (divide (moments producer) (exponentialMomentBound (moments producer) observable)
+        (scalarNatPower (one (moments producer)) (multiply (moments producer))
+          (lambda (moments producer)) degree)))
+selectedPolynomialMomentUpper producer upperClosed degree observable admissible converges =
+  upperClosed _ _ _ converges
+    (singleScaleInsertionMomentBound (moments producer) degree observable admissible)
+
 -- Proof-level ledger.
 ------------------------------------------------------------------------
 

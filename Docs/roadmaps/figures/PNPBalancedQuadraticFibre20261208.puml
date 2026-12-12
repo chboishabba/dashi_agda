@@ -1,0 +1,32 @@
+@startuml
+title PNP — common quadratic fibres and original signed exit
+skinparam monochrome true
+start
+:Normalize actual F3 polynomial coefficients;
+:Recognize exact squares of linear forms;
+if (All rows linear or aligned squares?) then (yes)
+  :Complete each square and retain active signs;
+  :Reuse original paid projective acquisition;
+  if (Admitted result?) then (yes)
+    :Reopen original balanced coordinates or return exact EMPTY;
+    stop
+  endif
+endif
+:Find common polar radical;
+:Extend only with verified jointly isotropic directions;
+:Complete a basis and verify joint restriction;
+if (Coarse dimension or expenditure exceeds cap?) then (yes)
+  :Return UNKNOWN;
+  stop
+endif
+repeat
+  :Select coarse coordinate tuple;
+  :Solve exact linear equations on the common fibre;
+  if (Compatible fibre?) then (yes)
+    :Reconstruct and replay every original quadratic equation;
+    stop
+  endif
+repeat while (More coarse tuples?) is (yes)
+:Return EMPTY after exhaustive admitted fibres;
+stop
+@enduml

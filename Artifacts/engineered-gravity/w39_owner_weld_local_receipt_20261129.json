@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "cut": "W3.9 owner-reconciled second moving canonical/junction and exterior master flux",
+  "scope": "Independent local source-equivalent SymPy, timeout45; literal committed-source and aggregate full repo replay NOT done",
+  "original_owner_inventory": "Artifacts/engineered-gravity/w39_existing_owner_reconciliation_20261129.json",
+  "owners_reconciled": 13,
+  "existing_reused": [
+    "scripts/check_tov_two_face_canonical_second.py",
+    "scripts/check_tov_second_israel_shape.py",
+    "scripts/check_tov_second_order_junction_inverse.py",
+    "scripts/check_tov_moving_second_shape.py",
+    "scripts/check_tov_master_trace_reconstruction.py",
+    "scripts/check_tov_polar_master_flux.py",
+    "scripts/check_tov_axial_master_flux.py",
+    "scripts/check_tov_polar_york.py",
+    "scripts/check_tov_global_york_axial_shear.py",
+    "scripts/check_tov_harmonic_gauge_boundary.py",
+    "scripts/check_tov_einstein_harmonic_jets.py",
+    "scripts/check_tov_graph_trace.py",
+    "scripts/check_tov_causal_tube_and_junction.py"
+  ],
+  "new_checkers": [
+    "scripts/check_tov_moving_canonical_second_weld.py",
+    "scripts/check_tov_moving_exterior_master_energy.py",
+    "scripts/check_tov_moving_master_canonical_balance.py",
+    "scripts/check_tov_w39_existing_owners_audit.py"
+  ],
+  "local_regression": {
+    "file": "/mnt/data/w39/verify_local.py",
+    "status": "PASS_SOURCE_EQUIVALENT",
+    "exit_code": 0,
+    "command": "OPENBLAS_NUM_THREADS=1 timeout 45 python /mnt/data/w39/verify_local.py",
+    "checks": [
+      "common moving worldtube first and second transport",
+      "nonzero original common metric second canonical K jump",
+      "moving left-boundary exterior energy including potential term",
+      "factored positive Schwarzschild RW/Zerilli potentials",
+      "nonzero advective fixed-to-moving canonical current correction"
+    ]
+  },
+  "guards": {
+    "master_checked": "five owner files returned 404 on master; all verified on integration PR #1547",
+    "full_master_or_other_pr_exhaustive": false,
+    "native_proof": false,
+    "full_literal_checker_replay": false,
+    "full_dependency_suite": false,
+    "physical_paid": false,
+    "actual_moving_EH_GHY_corner": false,
+    "coupled_Einstein_material_IBVP": false
+  },
+  "declared_negative_controls": 48,
+  "physical_obligations_open": 36
+}

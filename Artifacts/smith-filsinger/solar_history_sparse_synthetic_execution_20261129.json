@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29",
+  "matrix_source_git_blob": "62c86329f3fa8c1236d675bf4d9489c318042524",
+  "verification": "Locally reconstructed matrix source bytes match Git blob SHA1 exactly",
+  "runs": [
+    {
+      "command": "python solar_steelman_history_matrix_enclosure.py",
+      "result": "PASS sparse matrix enclosure fixture",
+      "exit": 0
+    },
+    {
+      "command": "python synthetic_matrix_control.py",
+      "kind": "synthetic 2 cell / 64 coordinate",
+      "dimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          2
+        ],
+        [
+          64,
+          2
+        ],
+        [
+          2,
+          64
+        ]
+      ],
+      "matrix_errors": [
+        "31541798107/18446744073709551616",
+        "0",
+        "0",
+        "1/9223372036854775808"
+      ],
+      "result": "PASS matrix exact rational enclosure; structural tangency A,B1,B2 zero residual",
+      "exit": 0
+    },
+    {
+      "command": "endpoint Fourier readback synthetic",
+      "result": "PASS 2x64, zero Fourier slopes",
+      "exit": 0
+    }
+  ],
+  "dependencies": "Synthetic control used mathematically identical stripped branch and ratio_bounds imports, not the full native Whitney/mediator checkpoints.",
+  "limitations": "Not real 48-cell geometry, not original tangent parity, not full linear or nonlinear stability."
+}

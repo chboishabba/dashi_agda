@@ -1,0 +1,75 @@
+types t5 l0
+tylists t0 t5
+ty t5 = bool
+ty t6 = tuple <0,2>
+local _0: t0 return mut
+local _1: t0 arg 0
+local _2: t0 arg 1
+local _3: t3 binding pat2 mut
+local _4: t4 temp e7 value mut
+local _5: t1 temp e4 value mut
+local _6: t1 temp e5 value mut
+local _7: t5 temp e5 value mut
+local _8: t4 temp e16 value mut
+local _9: t0 temp e15 value mut
+local _10: t1 temp e12 value mut
+local _11: t1 temp e13 value mut
+local _12: t5 temp e13 value mut
+local _13: t6 temp e15 value mut
+local _14: t1 temp e9 value mut
+local _15: t1 temp e10 value mut
+local _16: t5 temp e10 value mut
+local _17: t1 temp e18 value mut
+local _18: t1 temp e19 value mut
+local _19: t5 temp e19 value mut
+const c0 = scalar 0x1: t1
+const c1 = scalar 0x0: t0
+const c2 = scalar 0x0: t1
+bb0:
+  live _3 @53..63
+  _3 = repeat(const c1, c0) @66..74
+  live _4 @80..93
+  live _5 @87..88
+  _5 = const c2 @80..89
+  _6 = len _3 @80..89
+  _7 = lt(copy _5, copy _6) @80..89
+  assert move _7 == true, bounds(copy _6, copy _5) then bb1 unwind continue @80..89
+bb1:
+  _3[_5] = copy _1 @80..93
+  _4 = tuple t4() @80..93
+  dead _5 @80..93
+  dead _4 @80..93
+  live _8 @99..124
+  live _9 @111..124
+  live _10 @118..119
+  _10 = const c2 @111..120
+  _11 = len _3 @111..120
+  _12 = lt(copy _10, copy _11) @111..120
+  assert move _12 == true, bounds(copy _11, copy _10) then bb2 unwind continue @111..120
+bb2:
+  _13 = checked add(copy _3[_10], copy _2) @111..124
+  assert copy _13.1:t5 == false, overflow_add(copy _3[_10], copy _2) then bb3 unwind continue @111..124
+bb3:
+  _9 = copy _13.0:t0 @111..124
+  live _14 @106..107
+  _14 = const c2 @99..108
+  _15 = len _3 @99..108
+  _16 = lt(copy _14, copy _15) @99..108
+  assert move _16 == true, bounds(copy _15, copy _14) then bb4 unwind continue @99..108
+bb4:
+  _3[_14] = copy _9 @99..124
+  _8 = tuple t4() @99..124
+  dead _14 @99..124
+  dead _10 @99..124
+  dead _9 @99..124
+  dead _8 @99..124
+  live _17 @137..138
+  _17 = const c2 @130..139
+  _18 = len _3 @130..139
+  _19 = lt(copy _17, copy _18) @130..139
+  assert move _19 == true, bounds(copy _18, copy _17) then bb5 unwind continue @130..139
+bb5:
+  _0 = copy _3[_17] @130..139
+  dead _17 @43..141
+  dead _3 @43..141
+  return @43..141

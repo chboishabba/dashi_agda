@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "git_blob": "996104d29551ee7035d710cc4e36ec4bb5b2ac51",
+  "sha256": "a96f68b25efe57ee27af24c01fda19f88158194124f104e3fac1b8e8ac5d4a6e",
+  "stats": {
+    "codec_checks": 1022,
+    "contraction_checks": 35636,
+    "edge_visits": 584709,
+    "implication_edges": 464602,
+    "iterations": 5144,
+    "negative_controls": 2,
+    "prefix_checks": 12681,
+    "row_xors": 105704,
+    "sat_sources": 474,
+    "sources": 623
+  },
+  "scope": "local Python timeout90s normal exit; 2-CNF and affine exact feasibility, bounded exhaustive reference; no general SAT polynomial claim or native kernel acceptance"
+}

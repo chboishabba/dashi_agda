@@ -1,0 +1,22 @@
+{
+  "status": "independent_js_campaign_pass",
+  "kernelAccepted": false,
+  "physicalRuntime": false,
+  "receipt": {
+    "graphs": 4330,
+    "seeds": 17066,
+    "observations": 84612,
+    "positive": 57458,
+    "negative": 19022,
+    "unresolved": 8132,
+    "fullBudget": 17066,
+    "quotientComparisons": 17066,
+    "replayChecks": 129471,
+    "rankRounds": 7282,
+    "partitionWork": 143076,
+    "phaseChecks": 16384,
+    "collatzStarts": 16383,
+    "collatzEdges": 56811,
+    "maxHorizon": 105
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "status": "OBSERVED_STATE_SLICES_NOT_CONTROL_RESPONSE",
+  "original_and_geometric_csv_blobs": {
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_original_rows_0.csv": "c8c343db7cf0669dad35b92d1abf7d55101b3bc3",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_original_rows_2000.csv": "227a6e1e11f5bad6f5bd5d0aa2ed26e3365953d9",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_original_rows_4000.csv": "de553c34425ab43197551560c13201f8e13dfbfb",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_geometric_rows_0.csv": "6a0d73a8e1126fbeb3957282709768aea5d180b4",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_geometric_rows_2000.csv": "376ba16ada422c99c9b297449e7de9dabbf49be6",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_geometric_rows_4000.csv": "1521cec43608ceae1467bf468df6cd8eb44b492a"
+  },
+  "bins": [
+    {
+      "altitude_km": [
+        100,
+        160
+      ],
+      "rows": 1064,
+      "ne_m3": {
+        "n": 1064,
+        "min": 32927043584,
+        "median": 96784728064,
+        "max": 309584986112
+      },
+      "Ti_K": {
+        "n": 1064,
+        "min": 105.12565612792969,
+        "median": 500.7271728515625,
+        "max": 2259.89013671875
+      },
+      "Te_K": {
+        "n": 1064,
+        "min": 22.598900862062692,
+        "median": 524.5817907928067,
+        "max": 1068.3899682865376
+      },
+      "electron_thermal_J_m3": {
+        "n": 1064,
+        "min": 1.8656671755920274e-11,
+        "median": 9.564174957745709e-10,
+        "max": 2.2203353234146293e-9
+      },
+      "ion_thermal_J_m3_quasineutral_single_T": {
+        "n": 1064,
+        "min": 2.5348108139299804e-10,
+        "median": 8.932399161419619e-10,
+        "max": 1.9305413868821185e-9
+      },
+      "pedersen_ceiling_nominal_S_m": {
+        "n": 1064,
+        "min": 0.00010434308988237532,
+        "median": 0.0003031134584199514,
+        "max": 0.0009621527525549328
+      },
+      "co_s_inv": {
+        "n": 1064,
+        "min": 7.41916561126709,
+        "median": 100.01188659667969,
+        "max": 2540.047607421875
+      },
+      "co_equal_1": 0,
+      "dco_zero": 1064,
+      "composition_sum_error": {
+        "n": 1064,
+        "min": 0,
+        "median": 0,
+        "max": 1.862645149230957e-8
+      },
+      "gfit_0": 1063
+    },
+    {
+      "altitude_km": [
+        160,
+        250
+      ],
+      "rows": 798,
+      "ne_m3": {
+        "n": 798,
+        "min": 25741357056,
+        "median": 55561846784,
+        "max": 173596721152
+      },
+      "Ti_K": {
+        "n": 798,
+        "min": 440.905517578125,
+        "median": 833.1300048828125,
+        "max": 1847.4432373046875
+      },
+      "Te_K": {
+        "n": 798,
+        "min": 645.2360226788151,
+        "median": 1217.0656981033535,
+        "max": 2915.6497389912256
+      },
+      "electron_thermal_J_m3": {
+        "n": 798,
+        "min": 3.4397318355196965e-10,
+        "median": 1.3591372151166881e-9,
+        "max": 8.130385939513395e-9
+      },
+      "ion_thermal_J_m3_quasineutral_single_T": {
+        "n": 798,
+        "min": 3.478628381915639e-10,
+        "median": 9.41619628499919e-10,
+        "max": 3.223084780757353e-9
+      },
+      "pedersen_ceiling_nominal_S_m": {
+        "n": 798,
+        "min": 0.00008228216017921781,
+        "median": 0.00017874323806058042,
+        "max": 0.0005671549058691827
+      },
+      "co_s_inv": {
+        "n": 798,
+        "min": 1,
+        "median": 1.4725450277328491,
+        "max": 4.591068267822266
+      },
+      "co_equal_1": 266,
+      "dco_zero": 798,
+      "composition_sum_error": {
+        "n": 798,
+        "min": 0,
+        "median": 1.4901161193847656e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "gfit_0": 798
+    },
+    {
+      "altitude_km": [
+        250,
+        400
+      ],
+      "rows": 931,
+      "ne_m3": {
+        "n": 931,
+        "min": 7573404160,
+        "median": 54298980352,
+        "max": 124064382976
+      },
+      "Ti_K": {
+        "n": 931,
+        "min": 374.3128662109375,
+        "median": 940.796630859375,
+        "max": 9403.857421875
+      },
+      "Te_K": {
+        "n": 931,
+        "min": 8.786267503806926,
+        "median": 1747.394214650325,
+        "max": 5575.121672688576
+      },
+      "electron_thermal_J_m3": {
+        "n": 931,
+        "min": 1.3780662516196298e-12,
+        "median": 2.0170933924364792e-9,
+        "max": 7.328490119458066e-9
+      },
+      "ion_thermal_J_m3_quasineutral_single_T": {
+        "n": 931,
+        "min": 1.3780662824218114e-10,
+        "median": 1.1029133273554713e-9,
+        "max": 3.4115832523053115e-9
+      },
+      "pedersen_ceiling_nominal_S_m": {
+        "n": 931,
+        "min": 0.000026054051280555426,
+        "median": 0.00018318454504434825,
+        "max": 0.00041064269970396606
+      },
+      "co_s_inv": {
+        "n": 931,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "co_equal_1": 931,
+      "dco_zero": 931,
+      "composition_sum_error": {
+        "n": 931,
+        "min": 0,
+        "median": 0,
+        "max": 2.9802322387695312e-8
+      },
+      "gfit_0": 928
+    }
+  ],
+  "warning": "Rows are slant ray samples, not a vertical regional volume. No fit-code admission, fixed-fit errors not independent uncertainty. Thermal densities are conditional on isotropic Maxwellian translational energy and quasi-neutral singly charged ion population. Not available receiver energy or control-energy bounds. No neutral temperature/density, reaction or transport rate, source or actuator metering.",
+  "physical_admission": false
+}

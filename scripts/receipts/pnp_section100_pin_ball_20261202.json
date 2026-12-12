@@ -1,0 +1,281 @@
+{
+  "fixtures": 180,
+  "balls": 540,
+  "closed": 173,
+  "success": 367,
+  "comparisons": 4012,
+  "refusals": 540,
+  "depths": {
+    "0": 297,
+    "1": 62,
+    "2": 8
+  },
+  "ordered": [
+    2,
+    1
+  ],
+  "invalid": 5,
+  "actual": {
+    "root": 1,
+    "ball": 5,
+    "new": 4
+  },
+  "actualRows": [
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "WITNESS",
+      "depth": 1,
+      "queries": 3,
+      "work": 9563
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 13,
+      "work": 40479
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "WITNESS",
+      "depth": 1,
+      "queries": 2,
+      "work": 6449
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 13,
+      "work": 40479
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 13,
+      "work": 40479
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 13,
+      "work": 40479
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "WITNESS",
+      "depth": 1,
+      "queries": 3,
+      "work": 9563
+    },
+    {
+      "n": 6,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 13,
+      "work": 40479
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "WITNESS",
+      "depth": 1,
+      "queries": 2,
+      "work": 6585
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 8,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 17,
+      "work": 53513
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 10,
+      "root": "WITNESS",
+      "ball": "WITNESS",
+      "depth": 0,
+      "queries": 1,
+      "work": 3549
+    },
+    {
+      "n": 10,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 21,
+      "work": 66903
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    },
+    {
+      "n": 12,
+      "root": "UNKNOWN",
+      "ball": "NO_VERIFIED_EXIT",
+      "depth": null,
+      "queries": 25,
+      "work": 80497
+    }
+  ]
+}

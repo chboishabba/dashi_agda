@@ -41,8 +41,10 @@ module DASHI.Physics.YangMills.BalabanCorrectedSmallPolymerExtractionContraction
 --
 -- DASHI CONTRIBUTION
 --
--- In d=4, "small" is made finite at the source boundary by the standard 2d
--- threshold: at most eight blocks.  Every polymer is classified small/large.
+-- BDH Definition 1, p.760: a small set has connected closure and at most
+-- 2^d blocks, hence sixteen (not eight) in d=4.  The old 2d reading was
+-- a source transcription error.  A 16-site corner set can preserve its
+-- entire cardinality on reblocking; classification alone does not contract.
 -- Small polymers carry the finite relevant/marginal Taylor channels that must
 -- be extracted; large polymers enter through direct geometric contraction.
 --
@@ -93,19 +95,23 @@ data ExtractionChannel : Set where
   quarticConstantChannel : ExtractionChannel
 
 smallPolymerBlockThresholdD4 : Nat
-smallPolymerBlockThresholdD4 = 8
+smallPolymerBlockThresholdD4 = 16
 
 record CorrectedSmallLargePolymerExtraction
     (Polymer Activity RelevantPart Bound : Set) : Set₁ where
   field
     blockCount : Polymer → Nat
     Small Large : Polymer → Set
+    closureConnected : Polymer → Set
     classify : ∀ polymer → Small polymer ⊎ Large polymer
     smallLargeDisjoint : ∀ polymer → Small polymer → Large polymer → ⊥
 
-    -- The finite extraction branch is literally bounded by 2d=8 in d=4.
-    smallHasAtMostEightBlocks : ∀ polymer → Small polymer →
+    -- Literal BDH small-set definition, including the converse.
+    smallHasConnectedClosure : ∀ polymer → Small polymer → closureConnected polymer
+    smallHasAtMostSixteenBlocks : ∀ polymer → Small polymer →
       ℕ._≤_ (blockCount polymer) smallPolymerBlockThresholdD4
+    smallComplete : ∀ polymer → closureConnected polymer →
+      ℕ._≤_ (blockCount polymer) smallPolymerBlockThresholdD4 → Small polymer
 
     activity : Polymer → Activity
     extractedRelevant : Polymer → RelevantPart
@@ -134,9 +140,13 @@ record CorrectedSmallLargePolymerExtraction
         (norm (irrelevantRemainder polymer))
         (multiply smallContraction (norm (activity polymer)))
 
+    -- Compare the actual reblocked OUTPUT against the INPUT.  The old
+    -- self-comparison norm(activity) <= q norm(activity) forced zero norm
+    -- whenever q < 1 in an ordinary nonnegative norm.
+    reblockedLargeActivity : Polymer → Activity
     largeActivityContractive : ∀ polymer → Large polymer →
       LessEqual
-        (norm (activity polymer))
+        (norm (reblockedLargeActivity polymer))
         (multiply largeContraction (norm (activity polymer)))
 
 open CorrectedSmallLargePolymerExtraction public

@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-02",
+  "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
+  "base_head": "37073d4e7cbc8dac7b0206a7b8bb9e26d670bce2",
+  "scope": "Reverse-solve of literal Clay terminal records. Conditional functions are not physical inhabitants. The historical inhabited_producers key is retained for compatibility; every entry is a conditional producer, not evidence of a closed physical input.",
+  "clay_flags": {
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "endpoints": [
+    {
+      "id": "shortest-os",
+      "theorem": "DASHI.Physics.YangMills.YangMillsDirectSourceOSLiteralClayMaxCutExact.literalClaySolution",
+      "target": "Clay.ClayYangMillsSolution (Top.literalClayVocabulary Y)",
+      "requires": [
+        "H5.LiteralCompactSimpleDirectSourceContinuation Y  (field compactSimpleDirectSource)",
+        "Local.Goal1CanonicalCSource Y                    (field localSameFamily)",
+        "H6.LiteralDirectSourceSameSystemNontriviality Y compactSimpleDirectSource  (field nontrivialSameSystem)"
+      ],
+      "status": "COMPILER_EXISTS_INPUTS_UNINHABITED",
+      "route_caveat": "Three input records do not establish shortest proof; selected direct source uses rational-valued Gram expectations. Native Wilson source is real-valued."
+    },
+    {
+      "id": "pinned-abc",
+      "theorem": "DASHI.Physics.YangMills.YangMillsClayPinnedLiteralCompilerExact.literalClaySolutionFromPinnedABC",
+      "target": "Clay.ClayYangMillsSolution",
+      "requires": [
+        "PinnedYangMillsConstruction S",
+        "T78.StandardSameHGaussianNontrivialityConsequence (Pinned.asLiteralYangMillsConstruction pinned)"
+      ],
+      "status": "COMPILER_EXISTS_INPUTS_UNINHABITED"
+    }
+  ],
+  "inhabited_producers": [
+    {
+      "produces": "Pinned.PinnedFiniteYMConstruction S",
+      "producer": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119LiteralAExact.compilePinnedFinite",
+      "requires": "PinnedCMP119LiteralAInputs (11 finite-RG semantic predicates on the CMP119 OS family)",
+      "source_sha256": "40490bbd2bb37584098da9b5ac31e3d324c410cd0ed6585fdafc16938afaddbe",
+      "status": "CONDITIONAL_PRODUCER_EXISTS_PHYSICAL_INPUT_NOT_ESTABLISHED"
+    },
+    {
+      "produces": "Pinned.PinnedContinuumYMConstruction S (compilePinnedFinite inputs)",
+      "producer": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119LiteralAExact.compilePinnedContinuum",
+      "requires": "PinnedCMP119LiteralAInputs (5 continuum/OS semantic predicates + PinnedCMP119OSReconstruction)",
+      "source_sha256": "40490bbd2bb37584098da9b5ac31e3d324c410cd0ed6585fdafc16938afaddbe",
+      "status": "CONDITIONAL_PRODUCER_EXISTS_PHYSICAL_INPUT_NOT_ESTABLISHED"
+    },
+    {
+      "produces": "Five.CutoffUniformPhysicalMassGap Y",
+      "producer": "DASHI.Physics.YangMills.YangMillsDirectSourceOSSameHGapExact.asCutoffUniformPhysicalMassGap",
+      "requires": "LiteralDirectSourceSameHMassGap (per-group LiteralGroupDirectSourceSameHGap)",
+      "source_sha256": "b72f7afcd12811f2547d44f40ffbae056dd32de32d9e3b4730859aa37490d9ca",
+      "status": "CONDITIONAL_PRODUCER_EXISTS_PHYSICAL_INPUT_NOT_ESTABLISHED"
+    },
+    {
+      "produces": "Five.ContinuumLocalFieldOPEStressWard Y",
+      "producer": "DASHI.Physics.YangMills.YangMillsClayGoal1CanonicalCSourceRound437Exact.asContinuumLocalFieldOPEStressWard",
+      "requires": "Goal1CanonicalCSource Y",
+      "source_sha256": "DASHI/Physics/YangMills/YangMillsClayGoal1CanonicalCSourceRound437Exact.agda",
+      "status": "CONDITIONAL_PRODUCER_EXISTS_PHYSICAL_INPUT_NOT_ESTABLISHED"
+    },
+    {
+      "produces": "Goal1CanonicalCSource Y",
+      "producer": "DASHI.Physics.YangMills.YangMillsClayDirectPhysicalCExact.asGoal1CanonicalCSource",
+      "requires": "DirectPhysicalCSource Y",
+      "source_sha256": "1f968d01f2e4e381889a63f91f77fc65bd4aa259e0f75df644585dd394dc2c02",
+      "status": "CONDITIONAL_PRODUCER_EXISTS_PHYSICAL_INPUT_NOT_ESTABLISHED"
+    },
+    {
+      "produces": "Five.InteractingContinuumNontriviality Y",
+      "producer": "DASHI.Physics.YangMills.YangMillsDirectSourceOSSameSystemH6Exact.asInteractingContinuumNontriviality",
+      "requires": "LiteralDirectSourceSameSystemNontriviality Y source + gap + local",
+      "source_sha256": "be952896deeeb208481cd1a69f269c3ab8e00765491febd9f5b40bbfaf4ae974",
+      "status": "CONDITIONAL_PRODUCER_EXISTS_PHYSICAL_INPUT_NOT_ESTABLISHED"
+    }
+  ],
+  "uninhabited_terminal_fields": [
+    {
+      "record": "Pinned.PinnedPhysicalMassGap",
+      "has_producer_in_repo": false,
+      "fields": [
+        "vacuum : CompactSimpleGroup -> VacuumState",
+        "massGap : CompactSimpleGroup -> Q",
+        "vacuumSectorAndPositiveEnergyComplement",
+        "strictlyPositiveFiniteMassGap",
+        "physicalScaleLowerBoundUniform",
+        "noSpectralPollutionBelowGap",
+        "gapAndClusteringDerived",
+        "siScales : CompactSimpleGroup -> SI.YangMillsGapScales Q",
+        "siMassGap : CompactSimpleGroup -> SI.SIYangMillsMassGap Q (siScales G)",
+        "literalGapIsSIMassMagnitude"
+      ],
+      "reduces_to": "per-group LiteralGroupDirectSourceSameHGap"
+    },
+    {
+      "record": "Pinned.PinnedLocalQFTConstruction",
+      "has_producer_in_repo": false,
+      "fields": [
+        "localObservable / curvatureOperator / opeCoefficient / opeRemainder / stressTensor",
+        "gaugeInvariantLocalObservable",
+        "curvatureOperatorCorrespondence",
+        "curvatureOperatorsGaugeInvariant",
+        "curvatureOperatorsLocal",
+        "shortDistanceAsymptoticFreedom",
+        "stressTensorAndOPE",
+        "physicalOPECoefficient",
+        "physicalOPERemainder"
+      ],
+      "reduces_to": "Goal1CanonicalCSource -> DirectPhysicalCSource"
+    },
+    {
+      "record": "H1H3.LiteralGroupDirectSourceSameHGap",
+      "has_producer_in_repo": false,
+      "note": "Actual B obstruction. Requires a selected convergence carrier, PhysicalMeasureConvergenceData, ScalarCovarianceConvergenceExtension, state family, SelectedConnectedCovarianceTests, ContinuumCovarianceSpectrumData, R467.PublishedLiteralSelectedLocalization, PositiveEnergy, PhysicalSpectrumInterpretation, selectedGapIsLiteral, and certificate->predicate endpoint closures. source_sha256 b72f7afc..."
+    },
+    {
+      "record": "H2.LiteralSelectedWilsonExpectationApplication",
+      "has_producer_in_repo": false,
+      "note": "Same-carrier bounded selected Wilson-cylinder products and expectation limits on the R278 dataSet. light99/101 provide the actual selected native/dyadic normalized-refinement Cauchy (conditional on ActualNormalizedRefinementSource / relative-cross budgets), but do NOT yet instantiate this H2 record; the object-identity weld from the E1 native sequence to the R278 selected covariance dataSet is unproved."
+    },
+    {
+      "record": "DirectPhysicalCSource",
+      "has_producer_in_repo": false,
+      "note": "Actual C obstruction. Requires one completed marked stress family (R109), a R442.PhysicalOPERemainderSharedTail with literal remainder magnitude, an OPE one-step coefficient recurrence plus CoefficientWeld, and the C4 combined stress/OPE semantics."
+    },
+    {
+      "record": "H6.LiteralDirectSourceSameSystemNontriviality",
+      "has_producer_in_repo": false,
+      "note": "Actual nontriviality obstruction. Requires per-group SameFamilyOPEStressWardGaussianKernel from the completed C source, plus the R77 StandardGaussianMaxwellSameHGapBridge on the same reconstructed H. Not derivable from a positive gap alone."
+    },
+    {
+      "record": "H5.LiteralCompactSimpleDirectSourceContinuation",
+      "has_producer_in_repo": false,
+      "note": "All-group source continuation. Per group it packages H1H3 (mass gap), H2 selected Wilson, H3 same-OS spectrum, and the 10 finite-RG predicates."
+    }
+  ],
+  "specific_obstruction": {
+    "kind": "physical analysis theorem, not an algebraic identity",
+    "summary": "Actual A, B, C, H6 and all-group physical inputs remain unproved in inspected dependency cone; compilePinnedFinite and compilePinnedContinuum are conditional on PinnedCMP119LiteralAInputs and OS reconstruction. Legacy Gram total convergence is incompatible with genuine epsilon convergence; the existing CMP119 covariance carrier uses definitional limits and trivial admissibility predicates. A same-object equality alone cannot fix it.",
+    "next_real_work": "Use selected native word limits, physical reflection, and actual relative cross and uniform physical decay estimates. Bypass the total-limit cone; prefer real same-H donors over rational expectation identification. Construct actual continuum and spectrum, then same-system nontriviality and local fields as required by chosen valid endpoint."
+  },
+  "new_source_cut": {
+    "status": "CONSTRUCTED_PENDING_KERNEL",
+    "commits": [
+      "d72d1ef5f1e2cf68c778d810dac35b8d366f25c0",
+      "086c1c1a4d9988e39d44e0c7c63501cb8511446a",
+      "6cd88fab8d1dbd94cb939afe04e2315f7823ce7e"
+    ],
+    "native_word_source": "YMClayE1D1NativeDyadicWilsonWordPhysicalSourceExact",
+    "total_limit_obstruction": "YMClayPhysicalRealTotalLimitNoGoExact",
+    "actual_estimates_proved": false,
+    "actual_continuum_proved": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "reference_head": "f0e1283455f76df6644bdd44506995a2e65c6012",
+  "cut": "W10.4/W11.4 RH/F8 graph and causal master",
+  "checks": [
+    {
+      "path": "scripts/check_tov_rh_harmonic_causal_weld.py",
+      "git_blob_sha1": "b0605c4a0cb7e12725c5bc30cbbdf8d252fe9cac",
+      "sha256": "49a7fd08a695aca584c6bd732461ec0f1346b0d56f86c979863c9043605abf5f",
+      "stdout_sha256": "d170783df4922dade2af5512d2ebefbcae0cec8df81d115d5e1c722f24ff53cd",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Exact symbolic identities only; written closed graph and linear PDE proofs not independently checked; no numerical trajectory, full aggregate, formal kernel or physical acceptance.",
+  "physical_paid": false
+}

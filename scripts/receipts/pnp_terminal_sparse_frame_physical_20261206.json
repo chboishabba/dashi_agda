@@ -1,0 +1,28 @@
+{
+  "source_commit": "400132de6245656b2b565e646b185a74af25f1c8",
+  "source_blob": "a974972c1b665e6ad9a115d2af99ce928b24499d",
+  "execution": "V8 exact fetched reference bodies and new script functions; no checkout or native kernel",
+  "sparse": {
+    "valid": 163,
+    "invalid": 8108,
+    "sourceBits": 27782,
+    "outputCells": 1941,
+    "maxSteps": 1167738,
+    "maxExtent": 1413,
+    "states": 79,
+    "symbols": 52,
+    "rules": 4108
+  },
+  "call": {
+    "checks": 72,
+    "bitChecks": 2229,
+    "counts": {
+      "doneA": 24,
+      "doneN": 22,
+      "doneI": 26
+    },
+    "maxSteps": 676726,
+    "maxSparse": 442816,
+    "maxCall": 233910
+  }
+}

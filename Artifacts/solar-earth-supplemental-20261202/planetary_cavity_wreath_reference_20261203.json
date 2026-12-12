@@ -1,0 +1,115 @@
+{
+  "scope": "NORMALIZED_THIN_CAVITY_IGRF_REFERENCE_NOT_CALIBRATED_EARTH",
+  "solver_blob": "06dfdd87f2f0044e506d53deb015b460e94d329a",
+  "viewer_blob": "83085117dd1ca2a5020a2883f03d23609957af5c",
+  "donors": {
+    "shell": "13daf2bed085414df0ab890f69c0d13a471ca527",
+    "alfven": "f8632987f6915cc5bd5c157bbbca50bd23dd0037",
+    "mapping": "211fb67f7e7db04e96bc7dfde85681e8ca2793fa",
+    "mapped_transport": "e4250fc511f464fe098f5d3c7401ece35ab0d473"
+  },
+  "ideal_eigenvalue_relative_error": [
+    0.1944649289113799,
+    0.05388261897274926,
+    0.013807661280656913,
+    0.0034729405363366217
+  ],
+  "ideal_levels": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "solves": 72,
+  "levels": [
+    3,
+    4
+  ],
+  "omega": [
+    0.8,
+    1.4,
+    2.4,
+    3.5
+  ],
+  "max_global_residual": 5.684341886080802e-14,
+  "max_operator_residual": 1.0202054085911548e-13,
+  "max_independent_line_residual": 1.0380585280245214e-14,
+  "baseline_level4_omega1_4": {
+    "cavity_only": {
+      "cavity_input": 6.563831174999039,
+      "interface_work": 4.935948696316358,
+      "line_loss": 0.7044030331510158
+    },
+    "magnetic_only": {
+      "magnetic_source_work": 1.9440758736456654,
+      "interface_work": -0.021573007469776487,
+      "cavity_loss": 0.02157300746977648
+    },
+    "both": {
+      "cavity_input": 6.545514681993947,
+      "magnetic_source_work": 1.9442612376623705,
+      "interface_work": 4.914811061806073,
+      "line_loss": 0.7115359355945751,
+      "cavity_loss": 1.6307036201878553,
+      "sheet_loss": 3.2499035779039867,
+      "source_loss": 2.8976327859699045
+    },
+    "neither": {
+      "work": 0
+    },
+    "disconnected_cavity": {
+      "cavity_input": 27.410644145484778,
+      "interface_work": 0,
+      "line_loss": 0
+    }
+  },
+  "both_level3": {
+    "baseline": {
+      "interface_work": 4.886351789893749,
+      "line_loss": 0.6963520725005878
+    },
+    "variant": {
+      "interface_work": 4.767723679002379,
+      "line_loss": 0.7075209713964972
+    }
+  },
+  "both_level4_variant": {
+    "interface_work": 4.793639506586077,
+    "line_loss": 0.7227244201237112
+  },
+  "annulus": {
+    "axis": [
+      0.049332588029430656,
+      -0.15792315204410484,
+      0.9862183195453089
+    ],
+    "latitudes": [
+      -60,
+      -50,
+      -35,
+      35,
+      50,
+      60
+    ],
+    "samples": [
+      360,
+      720
+    ],
+    "max_signed_mean_sample_difference": 0.00024038759119654474,
+    "lat50_baseline": {
+      "voltage_m369": 0.00039254930166582693,
+      "current_m1": 0.9994556813024777,
+      "current_m369": 0.000051182679941929914,
+      "mean_signed_azimuthal_flux": -0.15675971832624672,
+      "mean_absolute_azimuthal_flux": 0.21562141290388162
+    },
+    "lat50_variant": {
+      "voltage_m369": 0.0005459836327211735,
+      "current_m1": 0.99943380587267,
+      "current_m369": 0.00005932387957115811,
+      "mean_signed_azimuthal_flux": -0.16686638774867626,
+      "mean_absolute_azimuthal_flux": 0.21981867038708244
+    }
+  },
+  "physical_admission": false
+}

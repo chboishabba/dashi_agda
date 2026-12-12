@@ -1,0 +1,1306 @@
+{
+  "source": "b8da8ab739db668270c1c8964b95d61e479417e1",
+  "cases": 48,
+  "inhabited": 38,
+  "witness": 19,
+  "points": 221184,
+  "refused": 29,
+  "rows": [
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 0,
+      "n": 10,
+      "A": "0",
+      "S": "1005",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 927,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 1,
+      "n": 10,
+      "A": "128",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 978,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 2,
+      "n": 10,
+      "A": "0",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 3966,
+        "stats": {
+          "rows": 9,
+          "maxDegree": 3,
+          "nodes": 51,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 48,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "41"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 3,
+      "n": 10,
+      "A": "128",
+      "S": "1021",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 953,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 4,
+      "n": 10,
+      "A": "0",
+      "S": "957",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 888,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 5,
+      "n": 10,
+      "A": "96",
+      "S": "1007",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 993,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 6,
+      "n": 10,
+      "A": "512",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 3201,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 6,
+          "nodes": 27,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 24,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "743"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 7,
+      "n": 10,
+      "A": "128",
+      "S": "1015",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 2786,
+        "stats": {
+          "rows": 15,
+          "maxDegree": 6,
+          "nodes": 17,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 14,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "195"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 8,
+      "n": 10,
+      "A": "392",
+      "S": "1023",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 841,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 9,
+      "n": 10,
+      "A": "8",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 978,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 10,
+      "n": 10,
+      "A": "0",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 3966,
+        "stats": {
+          "rows": 9,
+          "maxDegree": 3,
+          "nodes": 51,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 48,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "861"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 3,
+      "t": 11,
+      "n": 10,
+      "A": "0",
+      "S": "1007",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 965,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 0,
+      "n": 13,
+      "A": "34",
+      "S": "6135",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1222,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 1,
+      "n": 13,
+      "A": "2056",
+      "S": "7919",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1357,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 2,
+      "n": 13,
+      "A": "32",
+      "S": "8189",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 3860,
+        "stats": {
+          "rows": 18,
+          "maxDegree": 6,
+          "nodes": 25,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 21,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "5989"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 3,
+      "n": 13,
+      "A": "256",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1330,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 4,
+      "n": 13,
+      "A": "640",
+      "S": "8187",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1278,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 5,
+      "n": 13,
+      "A": "128",
+      "S": "6143",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1323,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 6,
+      "n": 13,
+      "A": "24",
+      "S": "6143",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1345,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 7,
+      "n": 13,
+      "A": "512",
+      "S": "8175",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1305,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 8,
+      "n": 13,
+      "A": "1024",
+      "S": "6143",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1279,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 9,
+      "n": 13,
+      "A": "0",
+      "S": "8189",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 4690,
+        "stats": {
+          "rows": 15,
+          "maxDegree": 6,
+          "nodes": 48,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 44,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "5097"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 10,
+      "n": 13,
+      "A": "1024",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 4787,
+        "stats": {
+          "rows": 15,
+          "maxDegree": 6,
+          "nodes": 51,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 47,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "5773"
+      }
+    },
+    {
+      "mode": "cycle",
+      "k": 4,
+      "t": 11,
+      "n": 13,
+      "A": "1088",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 4084,
+        "stats": {
+          "rows": 18,
+          "maxDegree": 6,
+          "nodes": 31,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 27,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "1861"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 0,
+      "n": 10,
+      "A": "256",
+      "S": "1005",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1118,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 1,
+      "n": 10,
+      "A": "128",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1252,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 2,
+      "n": 10,
+      "A": "0",
+      "S": "831",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 3013,
+        "stats": {
+          "rows": 14,
+          "maxDegree": 6,
+          "nodes": 8,
+          "probes": 0,
+          "forced": 1,
+          "rollbacks": 5,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "41"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 3,
+      "n": 10,
+      "A": "128",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1246,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 4,
+      "n": 10,
+      "A": "196",
+      "S": "1023",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1059,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 5,
+      "n": 10,
+      "A": "0",
+      "S": "639",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1221,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 6,
+      "n": 10,
+      "A": "36",
+      "S": "1007",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1212,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 7,
+      "n": 10,
+      "A": "0",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 4023,
+        "stats": {
+          "rows": 8,
+          "maxDegree": 3,
+          "nodes": 24,
+          "probes": 0,
+          "forced": 1,
+          "rollbacks": 21,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "235"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 8,
+      "n": 10,
+      "A": "0",
+      "S": "767",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1186,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 9,
+      "n": 10,
+      "A": "72",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1234,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 10,
+      "n": 10,
+      "A": "516",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1240,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 3,
+      "t": 11,
+      "n": 10,
+      "A": "512",
+      "S": "1023",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 2879,
+        "stats": {
+          "rows": 10,
+          "maxDegree": 4,
+          "nodes": 4,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 1,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "799"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 0,
+      "n": 13,
+      "A": "8",
+      "S": "7919",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1729,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 1,
+      "n": 13,
+      "A": "0",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 5872,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 3,
+          "nodes": 40,
+          "probes": 0,
+          "forced": 2,
+          "rollbacks": 36,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "3823"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 2,
+      "n": 13,
+      "A": "256",
+      "S": "8189",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 2599,
+        "stats": {
+          "rows": 2,
+          "maxDegree": 2,
+          "nodes": 1,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 1,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "8045"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 3,
+      "n": 13,
+      "A": "512",
+      "S": "6143",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1675,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 4,
+      "n": 13,
+      "A": "16",
+      "S": "8191",
+      "exists": false,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1747,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "unit conflict"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 5,
+      "n": 13,
+      "A": "0",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 5079,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 3,
+          "nodes": 20,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 16,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "5097"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 6,
+      "n": 13,
+      "A": "0",
+      "S": "8063",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 3284,
+        "stats": {
+          "rows": 11,
+          "maxDegree": 4,
+          "nodes": 3,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 3,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "1795"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 7,
+      "n": 13,
+      "A": "576",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "UNKNOWN",
+        "work": 1679,
+        "stats": {
+          "rows": 0,
+          "maxDegree": 0,
+          "nodes": 0,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 0,
+          "checks": 0,
+          "best": null
+        },
+        "reason": "no scopes"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 8,
+      "n": 13,
+      "A": "0",
+      "S": "7935",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 2889,
+        "stats": {
+          "rows": 8,
+          "maxDegree": 4,
+          "nodes": 2,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 2,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "5301"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 9,
+      "n": 13,
+      "A": "264",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 2680,
+        "stats": {
+          "rows": 2,
+          "maxDegree": 2,
+          "nodes": 1,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 0,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 1,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "4553"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 10,
+      "n": 13,
+      "A": "0",
+      "S": "8191",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 5125,
+        "stats": {
+          "rows": 12,
+          "maxDegree": 3,
+          "nodes": 28,
+          "probes": 0,
+          "forced": 1,
+          "rollbacks": 24,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "7309"
+      }
+    },
+    {
+      "mode": "random",
+      "k": 4,
+      "t": 11,
+      "n": 13,
+      "A": "0",
+      "S": "8063",
+      "exists": true,
+      "result": {
+        "status": "WITNESS",
+        "work": 4419,
+        "stats": {
+          "rows": 14,
+          "maxDegree": 5,
+          "nodes": 16,
+          "probes": 0,
+          "forced": 0,
+          "rollbacks": 12,
+          "moves": 0,
+          "changed": 0,
+          "maxTrade": 4,
+          "checks": 1,
+          "best": null
+        },
+        "witness": "1895"
+      }
+    }
+  ]
+}

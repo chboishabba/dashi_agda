@@ -1,0 +1,4984 @@
+{
+  "schema": "paper9-factorial-horner-suffix-v1",
+  "checks": 4194,
+  "rows": [
+    {
+      "n": 1,
+      "valuation2Numerator": 0,
+      "valuation2ReducedDenominator": 0,
+      "valuation5Numerator": 0,
+      "integerBits": 24,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "9"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "9"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "409"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "1409"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "13591409"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "13591409"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "13591409"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "13591409"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "13591409"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "valuation2Numerator": 3,
+      "valuation2ReducedDenominator": 15,
+      "valuation5Numerator": 1,
+      "integerBits": 82,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "40"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "840"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "6840"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "14326840"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "3002380914326840"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 2,
+          "binaryTerms": 2,
+          "quinaryTerms": 2,
+          "decimalResidue": "3568253353002380914326840"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 2,
+          "binaryTerms": 2,
+          "quinaryTerms": 2,
+          "decimalResidue": "3568253353002380914326840"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 2,
+          "binaryTerms": 2,
+          "quinaryTerms": 2,
+          "decimalResidue": "3568253353002380914326840"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "valuation2Numerator": 3,
+      "valuation2ReducedDenominator": 33,
+      "valuation5Numerator": 1,
+      "integerBits": 140,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "20"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "320"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "9320"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "81779320"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "9541258581779320"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 3,
+          "binaryTerms": 2,
+          "quinaryTerms": 3,
+          "decimalResidue": "43990079582191909541258581779320"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 3,
+          "binaryTerms": 3,
+          "quinaryTerms": 3,
+          "decimalResidue": "936800002943990079582191909541258581779320"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 3,
+          "binaryTerms": 3,
+          "quinaryTerms": 3,
+          "decimalResidue": "936800002943990079582191909541258581779320"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 48,
+      "valuation5Numerator": 2,
+      "integerBits": 198,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "400"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "2400"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "76382400"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 4,
+          "binaryTerms": 1,
+          "quinaryTerms": 4,
+          "decimalResidue": "2155488176382400"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 4,
+          "binaryTerms": 2,
+          "quinaryTerms": 4,
+          "decimalResidue": "32022080776066072155488176382400"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 4,
+          "binaryTerms": 4,
+          "quinaryTerms": 4,
+          "decimalResidue": "245945048934779000733597340532022080776066072155488176382400"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 4,
+          "binaryTerms": 4,
+          "quinaryTerms": 4,
+          "decimalResidue": "245945048934779000733597340532022080776066072155488176382400"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "valuation2Numerator": 3,
+      "valuation2ReducedDenominator": 69,
+      "valuation5Numerator": 3,
+      "integerBits": 256,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "3000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "58703000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 5,
+          "binaryTerms": 1,
+          "quinaryTerms": 5,
+          "decimalResidue": "6007940658703000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 5,
+          "binaryTerms": 2,
+          "quinaryTerms": 5,
+          "decimalResidue": "79425432347168256007940658703000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 5,
+          "binaryTerms": 4,
+          "quinaryTerms": 5,
+          "decimalResidue": "3952760385217975425480911826062779425432347168256007940658703000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 5,
+          "binaryTerms": 5,
+          "quinaryTerms": 5,
+          "decimalResidue": "64569776799143952760385217975425480911826062779425432347168256007940658703000"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 84,
+      "valuation5Numerator": 1,
+      "integerBits": 314,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "20"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "520"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "5520"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "5715520"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "4462559405715520"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 6,
+          "binaryTerms": 2,
+          "quinaryTerms": 6,
+          "decimalResidue": "95108500729602164462559405715520"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 6,
+          "binaryTerms": 4,
+          "quinaryTerms": 6,
+          "decimalResidue": "600709123649269168842450453514895108500729602164462559405715520"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 6,
+          "binaryTerms": 6,
+          "quinaryTerms": 6,
+          "decimalResidue": "16951982135639143913195663572690600709123649269168842450453514895108500729602164462559405715520"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 102,
+      "valuation5Numerator": 2,
+      "integerBits": 371,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "400"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "400"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "76030400"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "1745321576030400"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 7,
+          "binaryTerms": 2,
+          "quinaryTerms": 7,
+          "decimalResidue": "43104948268963791745321576030400"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 7,
+          "binaryTerms": 4,
+          "quinaryTerms": 7,
+          "decimalResidue": "7021782884584866157435073058747843104948268963791745321576030400"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 7,
+          "binaryTerms": 7,
+          "quinaryTerms": 7,
+          "decimalResidue": "4450529529023221497955165130967423143044498502307021782884584866157435073058747843104948268963791745321576030400"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 117,
+      "valuation5Numerator": 2,
+      "integerBits": 429,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "200"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "7200"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "31987200"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "5132088831987200"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 8,
+          "binaryTerms": 2,
+          "quinaryTerms": 8,
+          "decimalResidue": "98108472504452485132088831987200"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 8,
+          "binaryTerms": 4,
+          "quinaryTerms": 8,
+          "decimalResidue": "729064156841939583062900858305298108472504452485132088831987200"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 8,
+          "binaryTerms": 8,
+          "quinaryTerms": 8,
+          "decimalResidue": "68430507431092365229063938318563578923542230155898744632410539230729064156841939583062900858305298108472504452485132088831987200"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "valuation2Numerator": 3,
+      "valuation2ReducedDenominator": 141,
+      "valuation5Numerator": 3,
+      "integerBits": 487,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "7000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "55447000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "5044884555447000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 9,
+          "binaryTerms": 2,
+          "quinaryTerms": 9,
+          "decimalResidue": "68617643724784935044884555447000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 9,
+          "binaryTerms": 4,
+          "quinaryTerms": 9,
+          "decimalResidue": "2848988967312100528461435850484968617643724784935044884555447000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 9,
+          "binaryTerms": 8,
+          "quinaryTerms": 9,
+          "decimalResidue": "85803426231780155196553870317518320682376881091780515778715045892848988967312100528461435850484968617643724784935044884555447000"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 156,
+      "valuation5Numerator": 4,
+      "integerBits": 545,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "98280000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "2657823998280000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 10,
+          "binaryTerms": 2,
+          "quinaryTerms": 10,
+          "decimalResidue": "16525495862499512657823998280000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 10,
+          "binaryTerms": 4,
+          "quinaryTerms": 10,
+          "decimalResidue": "1632737741411519932820953412084716525495862499512657823998280000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 10,
+          "binaryTerms": 8,
+          "quinaryTerms": 10,
+          "decimalResidue": "17946910916730308550152879677473060427987030368665485396963732431632737741411519932820953412084716525495862499512657823998280000"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 174,
+      "valuation5Numerator": 1,
+      "integerBits": 603,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "40"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "840"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "1840"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "2571840"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "7380519002571840"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "76514761877045307380519002571840"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 11,
+          "binaryTerms": 4,
+          "quinaryTerms": 11,
+          "decimalResidue": "7238003772495107677312018983631776514761877045307380519002571840"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 11,
+          "binaryTerms": 8,
+          "quinaryTerms": 11,
+          "decimalResidue": "23010055583935532389658385306875235905111696717302982803857351767238003772495107677312018983631776514761877045307380519002571840"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 189,
+      "valuation5Numerator": 2,
+      "integerBits": 661,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "200"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "3200"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "1523200"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "5114029201523200"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "60773219782045525114029201523200"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 12,
+          "binaryTerms": 4,
+          "quinaryTerms": 12,
+          "decimalResidue": "3556973736633424747245805300865360773219782045525114029201523200"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 12,
+          "binaryTerms": 8,
+          "quinaryTerms": 12,
+          "decimalResidue": "44830291260822474477733333587536232407358010435406359475666663553556973736633424747245805300865360773219782045525114029201523200"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 210,
+      "valuation5Numerator": 2,
+      "integerBits": 719,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "600"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "1600"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "63121600"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "3823567963121600"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "20839783375277023823567963121600"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 13,
+          "binaryTerms": 4,
+          "quinaryTerms": 13,
+          "decimalResidue": "3113794159988273358690733769779020839783375277023823567963121600"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 13,
+          "binaryTerms": 8,
+          "quinaryTerms": 13,
+          "decimalResidue": "11434856352352670608676718384378556415757664972529547951253303873113794159988273358690733769779020839783375277023823567963121600"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 225,
+      "valuation5Numerator": 4,
+      "integerBits": 776,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "76960000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "6458170576960000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "17059442501642856458170576960000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 14,
+          "binaryTerms": 4,
+          "quinaryTerms": 14,
+          "decimalResidue": "4246578895800315713798898890717217059442501642856458170576960000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 14,
+          "binaryTerms": 8,
+          "quinaryTerms": 14,
+          "decimalResidue": "88074766429868130915410492218463166081769757936925548916431414894246578895800315713798898890717217059442501642856458170576960000"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 243,
+      "valuation5Numerator": 5,
+      "integerBits": 834,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "13600000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "7217336113600000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "8282120541795317217336113600000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 15,
+          "binaryTerms": 4,
+          "quinaryTerms": 15,
+          "decimalResidue": "2187872302545281929005424749556108282120541795317217336113600000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 15,
+          "binaryTerms": 8,
+          "quinaryTerms": 15,
+          "decimalResidue": "27542804055087208518274218632510337102927218069917675372113824422187872302545281929005424749556108282120541795317217336113600000"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 258,
+      "valuation5Numerator": 2,
+      "integerBits": 892,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "600"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "9600"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "90009600"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8716160090009600"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "73995664575932148716160090009600"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 16,
+          "binaryTerms": 4,
+          "quinaryTerms": 16,
+          "decimalResidue": "8787113301032277411268544404273995664575932148716160090009600"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 16,
+          "binaryTerms": 8,
+          "quinaryTerms": 16,
+          "decimalResidue": "27462188493938977490966473141204289213475909446062230419453197890008787113301032277411268544404273995664575932148716160090009600"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "valuation2Numerator": 3,
+      "valuation2ReducedDenominator": 285,
+      "valuation5Numerator": 3,
+      "integerBits": 950,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "9000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "54119000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "2521088154119000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "77578310998493522521088154119000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 17,
+          "binaryTerms": 4,
+          "quinaryTerms": 17,
+          "decimalResidue": "2055772545276408094554521845100677578310998493522521088154119000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 17,
+          "binaryTerms": 8,
+          "quinaryTerms": 17,
+          "decimalResidue": "33288881966190889715148670781056063109205320290578954331570154292055772545276408094554521845100677578310998493522521088154119000"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 300,
+      "valuation5Numerator": 3,
+      "integerBits": 1008,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "2000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "16552000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9787001916552000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "32838147901512439787001916552000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 18,
+          "binaryTerms": 4,
+          "quinaryTerms": 18,
+          "decimalResidue": "7964028512163848001878587655528032838147901512439787001916552000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 18,
+          "binaryTerms": 8,
+          "quinaryTerms": 18,
+          "decimalResidue": "3504753243094860914635169612078961323830313613408559309109514267964028512163848001878587655528032838147901512439787001916552000"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 318,
+      "valuation5Numerator": 4,
+      "integerBits": 1066,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "20680000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "841568620680000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "97656010431683000841568620680000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 19,
+          "binaryTerms": 4,
+          "quinaryTerms": 19,
+          "decimalResidue": "908665856717239927842046671767097656010431683000841568620680000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 19,
+          "binaryTerms": 8,
+          "quinaryTerms": 19,
+          "decimalResidue": "81099678192685202807599116352760754053098695631867835793132482010908665856717239927842046671767097656010431683000841568620680000"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 333,
+      "valuation5Numerator": 5,
+      "integerBits": 1124,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "18400000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "5764887118400000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "58589458608623915764887118400000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 20,
+          "binaryTerms": 4,
+          "quinaryTerms": 20,
+          "decimalResidue": "5685696033842109001074301668420758589458608623915764887118400000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 20,
+          "binaryTerms": 8,
+          "quinaryTerms": 20,
+          "decimalResidue": "71972717973360358011394844984862231337810658605774431135560869375685696033842109001074301668420758589458608623915764887118400000"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 354,
+      "valuation5Numerator": 2,
+      "integerBits": 1182,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "600"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "5600"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "53505600"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "7655629753505600"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "76952278731915907655629753505600"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 21,
+          "binaryTerms": 4,
+          "quinaryTerms": 21,
+          "decimalResidue": "4808983682158172116866919839401476952278731915907655629753505600"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 21,
+          "binaryTerms": 8,
+          "quinaryTerms": 21,
+          "decimalResidue": "86059238994712361423234310306241807499607242504233645510872374524808983682158172116866919839401476952278731915907655629753505600"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 369,
+      "valuation5Numerator": 5,
+      "integerBits": 1239,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "43200000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9409460843200000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "84327948898923319409460843200000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "3973952144333911542494977585543684327948898923319409460843200000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 22,
+          "binaryTerms": 8,
+          "quinaryTerms": 22,
+          "decimalResidue": "4628422901848654133459026971426233900702635636748749021475266693973952144333911542494977585543684327948898923319409460843200000"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 387,
+      "valuation5Numerator": 5,
+      "integerBits": 1297,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "67200000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "150131867200000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "93074179455022070150131867200000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5474929420870063689447330069638093074179455022070150131867200000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 23,
+          "binaryTerms": 8,
+          "quinaryTerms": 23,
+          "decimalResidue": "57853193960904715191623979985736415094023871352840118029674192515474929420870063689447330069638093074179455022070150131867200000"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 402,
+      "valuation5Numerator": 6,
+      "integerBits": 1355,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "56000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8305582656000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "50856837947613458305582656000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "1329455358015282182603224208218750856837947613458305582656000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 24,
+          "binaryTerms": 8,
+          "quinaryTerms": 24,
+          "decimalResidue": "92947036326501549740443115078163071436301858452903969967316155831329455358015282182603224208218750856837947613458305582656000000"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 426,
+      "valuation5Numerator": 9,
+      "integerBits": 1413,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "75000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "6469161375000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "69493563096510206469161375000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "3056287182848936012748105198273769493563096510206469161375000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 25,
+          "binaryTerms": 8,
+          "quinaryTerms": 25,
+          "decimalResidue": "55704952189923364451262207727112001396895284135957938935893570193056287182848936012748105198273769493563096510206469161375000000"
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 441,
+      "valuation5Numerator": 1,
+      "integerBits": 1471,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "20"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "920"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "3920"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "94193920"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "1908052194193920"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "93965161375971801908052194193920"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "1071049019855662197955066520650693965161375971801908052194193920"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 26,
+          "binaryTerms": 8,
+          "quinaryTerms": 26,
+          "decimalResidue": "86199994542788769401767375643144850854304610116535250392766446381071049019855662197955066520650693965161375971801908052194193920"
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 459,
+      "valuation5Numerator": 2,
+      "integerBits": 1529,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "200"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "5200"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "80595200"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8388884980595200"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "95203428577975788388884980595200"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2133206033819667497530531659163595203428577975788388884980595200"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 27,
+          "binaryTerms": 8,
+          "quinaryTerms": 27,
+          "decimalResidue": "84598469219414762440521761191875239474310566365538150185010462812133206033819667497530531659163595203428577975788388884980595200"
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 474,
+      "valuation5Numerator": 2,
+      "integerBits": 1587,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "600"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "9600"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "66169600"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "81888566169600"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "15992785609192340081888566169600"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "8188175467080957415344839477210415992785609192340081888566169600"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 28,
+          "binaryTerms": 8,
+          "quinaryTerms": 28,
+          "decimalResidue": "10515345612485208673861250025337640720547139034880561178156562108188175467080957415344839477210415992785609192340081888566169600"
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 495,
+      "valuation5Numerator": 3,
+      "integerBits": 1644,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "2000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "97792000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "808236697792000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "30032738033448910808236697792000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "8786083703450950744758765177462130032738033448910808236697792000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 29,
+          "binaryTerms": 8,
+          "quinaryTerms": 29,
+          "decimalResidue": "50936406820269804077193810475486355331573160548401848951207096058786083703450950744758765177462130032738033448910808236697792000"
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 510,
+      "valuation5Numerator": 4,
+      "integerBits": 1702,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "73440000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "6479112573440000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "60528683248643076479112573440000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "7661075208178056029895612821850660528683248643076479112573440000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 30,
+          "binaryTerms": 8,
+          "quinaryTerms": 30,
+          "decimalResidue": "29584153043588000720820060322357265273723080640806938690268225057661075208178056029895612821850660528683248643076479112573440000"
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 528,
+      "valuation5Numerator": 2,
+      "integerBits": 1760,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "200"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "3200"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "59443200"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "6660087259443200"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "57723492420736246660087259443200"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "8638675116875351194704273453910457723492420736246660087259443200"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 31,
+          "binaryTerms": 8,
+          "quinaryTerms": 31,
+          "decimalResidue": "80932029200593990576997067940343107937558752145237748576773577618638675116875351194704273453910457723492420736246660087259443200"
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "valuation2Numerator": 15,
+      "valuation2ReducedDenominator": 543,
+      "valuation5Numerator": 3,
+      "integerBits": 1818,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "4000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "49824000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "2013980749824000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "2904986185947582013980749824000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "4179761968220799082579127030987002904986185947582013980749824000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 32,
+          "binaryTerms": 8,
+          "quinaryTerms": 32,
+          "decimalResidue": "35643407102687107179759463109424121845498459463503486015142393124179761968220799082579127030987002904986185947582013980749824000"
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "valuation2Numerator": 3,
+      "valuation2ReducedDenominator": 573,
+      "valuation5Numerator": 3,
+      "integerBits": 1876,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "7000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "56007000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "4575534756007000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "14417256462767934575534756007000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "251072749042915138432928508943414417256462767934575534756007000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 33,
+          "binaryTerms": 8,
+          "quinaryTerms": 33,
+          "decimalResidue": "47115280520617793760421522550029310658881019403187603348403740970251072749042915138432928508943414417256462767934575534756007000"
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 588,
+      "valuation5Numerator": 4,
+      "integerBits": 1934,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "75720000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "1919307475720000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "19288186969322481919307475720000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2795370332119871464123645950135719288186969322481919307475720000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 34,
+          "binaryTerms": 8,
+          "quinaryTerms": 34,
+          "decimalResidue": "83646037031661530064392570205001258246344007128315091820132572012795370332119871464123645950135719288186969322481919307475720000"
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 606,
+      "valuation5Numerator": 5,
+      "integerBits": 1992,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "89800000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "1787061289800000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "8083035156398851787061289800000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "1969144329412701303531820258948308083035156398851787061289800000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 35,
+          "binaryTerms": 8,
+          "quinaryTerms": 35,
+          "decimalResidue": "19769514030944180816752489705804887973462135273378866332851498741969144329412701303531820258948308083035156398851787061289800000"
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 621,
+      "valuation5Numerator": 2,
+      "integerBits": 2049,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "400"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "2400"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "20902400"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "4817764020902400"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "66068325687923844817764020902400"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5210028853041309621428804094833966068325687923844817764020902400"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 36,
+          "binaryTerms": 8,
+          "quinaryTerms": 36,
+          "decimalResidue": "14670284052008052623479518649512659624402442793951280639123362665210028853041309621428804094833966068325687923844817764020902400"
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 642,
+      "valuation5Numerator": 3,
+      "integerBits": 2107,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "2000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "51272000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9429497351272000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "65209961545054229429497351272000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "4127115325881866270957310117177065209961545054229429497351272000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 37,
+          "binaryTerms": 8,
+          "quinaryTerms": 37,
+          "decimalResidue": "10368105108801045114704799529426996731668044305471017187903100744127115325881866270957310117177065209961545054229429497351272000"
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 657,
+      "valuation5Numerator": 3,
+      "integerBits": 2165,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "6000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "83936000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9482025983936000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "97295859609988429482025983936000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "1986521138059793290904467738763897295859609988429482025983936000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 38,
+          "binaryTerms": 8,
+          "quinaryTerms": 38,
+          "decimalResidue": "76746059433479711574433869474884917953196972504965655122997994301986521138059793290904467738763897295859609988429482025983936000"
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 675,
+      "valuation5Numerator": 5,
+      "integerBits": 2223,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "28800000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "345273428800000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "3772587067780530345273428800000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5281618854899639373243726169247603772587067780530345273428800000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 39,
+          "binaryTerms": 8,
+          "quinaryTerms": 39,
+          "decimalResidue": "32921875129572529377100974495015250628760190397080706983011667855281618854899639373243726169247603772587067780530345273428800000"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 690,
+      "valuation5Numerator": 6,
+      "integerBits": 2281,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "48000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "2748989248000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "72525589058518862748989248000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6811057372257612745201143205246372525589058518862748989248000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 40,
+          "binaryTerms": 8,
+          "quinaryTerms": 40,
+          "decimalResidue": "52792999938570573184802714272320110031681297325757487795263557576811057372257612745201143205246372525589058518862748989248000000"
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 714,
+      "valuation5Numerator": 3,
+      "integerBits": 2339,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "8000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "31528000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "7072543331528000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "22466743263015397072543331528000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6084564207152302467059333452052522466743263015397072543331528000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 41,
+          "binaryTerms": 8,
+          "quinaryTerms": 41,
+          "decimalResidue": "85437441068736624207903194613238217314228525192679218286188664546084564207152302467059333452052522466743263015397072543331528000"
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 729,
+      "valuation5Numerator": 4,
+      "integerBits": 2397,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "12320000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "3213112912320000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "82890194832136663213112912320000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5127685085910513202248872338433282890194832136663213112912320000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 42,
+          "binaryTerms": 8,
+          "quinaryTerms": 42,
+          "decimalResidue": "98759562595435069128842632316568193460537471398214319708348119725127685085910513202248872338433282890194832136663213112912320000"
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 747,
+      "valuation5Numerator": 4,
+      "integerBits": 2455,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "98560000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "688095098560000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "45385455888656480688095098560000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "9690687554384054567584542160975845385455888656480688095098560000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "21154000306871660780504507796553834444927858223051459949273316289690687554384054567584542160975845385455888656480688095098560000"
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 762,
+      "valuation5Numerator": 5,
+      "integerBits": 2512,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "82400000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "4819257382400000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "76557609308523904819257382400000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "3866556439060429127585875940290376557609308523904819257382400000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "26562883171932828703446779576627145978619965937867418016595324673866556439060429127585875940290376557609308523904819257382400000"
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 783,
+      "valuation5Numerator": 6,
+      "integerBits": 2570,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "52000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8986921352000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "49039749268029948986921352000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "8268172816722430815113538956327849039749268029948986921352000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "71702936030428752508867147234614934749860795102914860770773433858268172816722430815113538956327849039749268029948986921352000000"
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 798,
+      "valuation5Numerator": 3,
+      "integerBits": 2628,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "8000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "35008000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9410297835008000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "88869328782011519410297835008000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5363764335020264343053924109847188869328782011519410297835008000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "47538703638123581401005155147183961262275922372509894442166621385363764335020264343053924109847188869328782011519410297835008000"
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 816,
+      "valuation5Numerator": 5,
+      "integerBits": 2686,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "54400000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "3939846054400000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "86110097829506773939846054400000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "9217510695876844058028146903723386110097829506773939846054400000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "33498845351689193889795184342706962543238256325193781763438287149217510695876844058028146903723386110097829506773939846054400000"
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "valuation2Numerator": 15,
+      "valuation2ReducedDenominator": 831,
+      "valuation5Numerator": 5,
+      "integerBits": 2744,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "11200000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "5361813811200000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "81771573409559035361813811200000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6442254808117976489984144298427581771573409559035361813811200000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "60418833979922866072174476338157977096929093517511315243943741606442254808117976489984144298427581771573409559035361813811200000"
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 858,
+      "valuation5Numerator": 6,
+      "integerBits": 2802,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "91000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8637618191000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "68864165094153298637618191000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "4734072993027160579606501670897868864165094153298637618191000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "16538670185317836099184843356186914609278146479579748812892164504734072993027160579606501670897868864165094153298637618191000000"
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 873,
+      "valuation5Numerator": 8,
+      "integerBits": 2860,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "5912374600000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "4013776771854145912374600000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "3420714114223730883939590321239904013776771854145912374600000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "33910952001342294968533164345308280692829142247754313181401914633420714114223730883939590321239904013776771854145912374600000000"
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 891,
+      "valuation5Numerator": 1,
+      "integerBits": 2917,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "40"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "440"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "9440"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "30909440"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "1210729430909440"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "99477908441084871210729430909440"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "565390907217606648019343969531999477908441084871210729430909440"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "61728209315544940851502990176921459590893490094552309203025619080565390907217606648019343969531999477908441084871210729430909440"
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 906,
+      "valuation5Numerator": 2,
+      "integerBits": 2975,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "400"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "8400"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "5638400"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "3701514305638400"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "9254008597943123701514305638400"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "8918747176646560265182180022954709254008597943123701514305638400"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "89506244278776088955235706729414502211489158112445674313315474568918747176646560265182180022954709254008597943123701514305638400"
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 927,
+      "valuation5Numerator": 2,
+      "integerBits": 3033,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "200"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "3200"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "60883200"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8584091360883200"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "82292075098341188584091360883200"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "4487631722987127200426070020914082292075098341188584091360883200"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "6260694640327109285618950567163755654213817540357592039304010364487631722987127200426070020914082292075098341188584091360883200"
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 942,
+      "valuation5Numerator": 3,
+      "integerBits": 3091,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "4000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "54304000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9452977954304000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "63753825838012789452977954304000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2547785705904518391545602026821163753825838012789452977954304000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "64231896540128587789520782904646847954079119036935931156940826412547785705904518391545602026821163753825838012789452977954304000"
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 960,
+      "valuation5Numerator": 4,
+      "integerBits": 3149,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "55680000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9024792455680000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "33773245623541529024792455680000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5929997132549599529693770397402233773245623541529024792455680000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "13338228489478052130423815443410824655758670264081356336472402545929997132549599529693770397402233773245623541529024792455680000"
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "valuation2Numerator": 15,
+      "valuation2ReducedDenominator": 975,
+      "valuation5Numerator": 2,
+      "integerBits": 3207,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "600"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "1600"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "19961600"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "6822733719961600"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "20402153543508566822733719961600"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "1361555918994228508603856701944120402153543508566822733719961600"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "25331852068537026821339047015942685718929623392104159302812625921361555918994228508603856701944120402153543508566822733719961600"
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 999,
+      "valuation5Numerator": 3,
+      "integerBits": 3265,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "2000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "14592000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "7813528614592000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "14865415855726727813528614592000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "5601061371739154486891543986923614865415855726727813528614592000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "4655422847011665117349420092166931198625034316567603768368614535601061371739154486891543986923614865415855726727813528614592000"
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 1014,
+      "valuation5Numerator": 3,
+      "integerBits": 3323,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "6000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "28256000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "4707380128256000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "63748189231003504707380128256000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "8170237817497342387625403918144963748189231003504707380128256000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "72939070400791507456571139051253872431240582514972982498357146748170237817497342387625403918144963748189231003504707380128256000"
+        }
+      ]
+    },
+    {
+      "n": 59,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 1032,
+      "valuation5Numerator": 4,
+      "integerBits": 3380,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "96960000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "1940661096960000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "65823955663194631940661096960000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "9861350776058415473561712999369165823955663194631940661096960000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "23049389784004718945519938011671325962465915166546237861017036569861350776058415473561712999369165823955663194631940661096960000"
+        }
+      ]
+    },
+    {
+      "n": 60,
+      "valuation2Numerator": 15,
+      "valuation2ReducedDenominator": 1047,
+      "valuation5Numerator": 5,
+      "integerBits": 3438,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "2400000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8717081702400000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "88563209247713458717081702400000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6155433586592560113130247384112888563209247713458717081702400000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "32107615170439964515383751692742767645685682346153847253336540356155433586592560113130247384112888563209247713458717081702400000"
+        }
+      ]
+    },
+    {
+      "n": 61,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 1068,
+      "valuation5Numerator": 2,
+      "integerBits": 3496,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "200"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "5200"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "88435200"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "3489325488435200"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "31929834369672823489325488435200"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2458554021161570529425974954330331929834369672823489325488435200"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "97448715399069406229889604791267895034489252709616201920223162322458554021161570529425974954330331929834369672823489325488435200"
+        }
+      ]
+    },
+    {
+      "n": 62,
+      "valuation2Numerator": 15,
+      "valuation2ReducedDenominator": 1083,
+      "valuation5Numerator": 3,
+      "integerBits": 3554,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "6000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "45216000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8187838345216000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "95841638412932078187838345216000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6146859599171995706672875013896995841638412932078187838345216000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "83197819956713656639410741508269147184398185454914554080630992446146859599171995706672875013896995841638412932078187838345216000"
+        }
+      ]
+    },
+    {
+      "n": 63,
+      "valuation2Numerator": 15,
+      "valuation2ReducedDenominator": 1101,
+      "valuation5Numerator": 3,
+      "integerBits": 3612,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "8000"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "40608000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "3829292740608000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "36252876021350263829292740608000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6842887064782465216630799578090736252876021350263829292740608000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "8653908144960797674703849653009489429336780963520172911978077116842887064782465216630799578090736252876021350263829292740608000"
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "valuation2Numerator": 18,
+      "valuation2ReducedDenominator": 1116,
+      "valuation5Numerator": 6,
+      "integerBits": 3670,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "48000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9237966848000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "87954277562447849237966848000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2355451839450779675399492496072787954277562447849237966848000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "82015476332148949431582181490432620090087870818965323984848839612355451839450779675399492496072787954277562447849237966848000000"
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "valuation2Numerator": 6,
+      "valuation2ReducedDenominator": 1290,
+      "valuation5Numerator": 6,
+      "integerBits": 4190,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "77000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "8609660777000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "10771014397946438609660777000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6185495828919226102279268425677710771014397946438609660777000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "4181820926116591048131554561312300294348584865721922106147560786185495828919226102279268425677710771014397946438609660777000000"
+        }
+      ]
+    },
+    {
+      "n": 147,
+      "valuation2Numerator": 9,
+      "valuation2ReducedDenominator": 2619,
+      "valuation5Numerator": 6,
+      "integerBits": 8473,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "8000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "9842290808000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "87565966564934559842290808000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2739990179702154797470965019558287565966564934559842290808000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "55737747673857738816519860139916475650421823908053499027229184222739990179702154797470965019558287565966564934559842290808000000"
+        }
+      ]
+    },
+    {
+      "n": 220,
+      "valuation2Numerator": 18,
+      "valuation2ReducedDenominator": 3924,
+      "valuation5Numerator": 8,
+      "integerBits": 12697,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "4027238400000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "94651990520943944027238400000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "7316379647320501531052390908412394651990520943944027238400000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "49684580269999110026233588383929400246405611305782013349897768067316379647320501531052390908412394651990520943944027238400000000"
+        }
+      ]
+    },
+    {
+      "n": 294,
+      "valuation2Numerator": 12,
+      "valuation2ReducedDenominator": 5262,
+      "valuation5Numerator": 6,
+      "integerBits": 16979,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "32000000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "2502663232000000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "22807722856532312502663232000000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "2159894255208824545196300769641622807722856532312502663232000000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "67786956690270313884175582015281403490395346866985762089818713682159894255208824545196300769641622807722856532312502663232000000"
+        }
+      ]
+    },
+    {
+      "n": 512,
+      "valuation2Numerator": 27,
+      "valuation2ReducedDenominator": 9171,
+      "valuation5Numerator": 4,
+      "integerBits": 29593,
+      "suffix": [
+        {
+          "k": 1,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 2,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 3,
+          "decimalTerms": 1,
+          "binaryTerms": 1,
+          "quinaryTerms": 1,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 4,
+          "decimalTerms": 2,
+          "binaryTerms": 1,
+          "quinaryTerms": 2,
+          "decimalResidue": "0"
+        },
+        {
+          "k": 8,
+          "decimalTerms": 3,
+          "binaryTerms": 1,
+          "quinaryTerms": 3,
+          "decimalResidue": "26880000"
+        },
+        {
+          "k": 16,
+          "decimalTerms": 6,
+          "binaryTerms": 1,
+          "quinaryTerms": 6,
+          "decimalResidue": "2003272826880000"
+        },
+        {
+          "k": 32,
+          "decimalTerms": 11,
+          "binaryTerms": 2,
+          "quinaryTerms": 11,
+          "decimalResidue": "51613915780945322003272826880000"
+        },
+        {
+          "k": 64,
+          "decimalTerms": 22,
+          "binaryTerms": 4,
+          "quinaryTerms": 22,
+          "decimalResidue": "6809889530324590921254788062177851613915780945322003272826880000"
+        },
+        {
+          "k": 128,
+          "decimalTerms": 43,
+          "binaryTerms": 8,
+          "quinaryTerms": 43,
+          "decimalResidue": "44264063027456261986903916375132207585024150117277243247112526646809889530324590921254788062177851613915780945322003272826880000"
+        }
+      ]
+    }
+  ],
+  "controls": 4,
+  "source": {
+    "cross": 8,
+    "carries": 8160,
+    "windows": 24456
+  },
+  "normalityProved": false,
+  "kernelChecked": false,
+  "sourceOwnerBlob": "89d04ba6a0b7f8e50503b448f0cc7acd808807e8",
+  "execution": "Exact fetched source and new diagnostic executed in JS runtime; no native kernel/GMP timing."
+}

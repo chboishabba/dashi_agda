@@ -1,0 +1,32 @@
+{
+  "scope": "EXTRACTED_SCHUR_CONTROL_NOT_PLANETARY_REPLAY",
+  "implementation_commit": "3340eed21354fc8547d29f42e7575a2151b39047",
+  "seed": 369,
+  "matrix_dimensions": [
+    3,
+    6,
+    12,
+    24
+  ],
+  "fixtures_per_dimension": 8,
+  "load_cases": [
+    "unloaded",
+    "loaded"
+  ],
+  "quantities": [
+    "scattering",
+    "receiver",
+    "environment",
+    "admitted"
+  ],
+  "checks": 256,
+  "passed": 256,
+  "max_absolute_matrix_error": 4.440892098500626e-16,
+  "max_energy_ledger_error": 3.3306690738754696e-16,
+  "execution": "Local Python NumPy CPU, extracted reduced and selftest equations, timeout 90 seconds, single BLAS thread; not exact full module run",
+  "full_planetary_replay": false,
+  "physical_admission": false,
+  "physical_net": "UNKNOWN",
+  "ci": false,
+  "blocker": "Pinned source transfer into runtime unavailable; no exact donor module execution"
+}

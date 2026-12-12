@@ -1,0 +1,25 @@
+{
+  "checkpoint_sha256": "bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3",
+  "grid_proposal": 10,
+  "radius": 4,
+  "denominator": 16777216,
+  "H_denominator": 64,
+  "P_blocks": 6561,
+  "residual_blocks": 14337,
+  "exact_dot_abs_bound": 434706711120,
+  "uniform_residual_cap": "45363667/536870912",
+  "residual_shift_caps": [
+    "45363667/536870912",
+    "81287995/536870912",
+    "282480701/1073741824"
+  ],
+  "residual_shift_L2_squared": [
+    "179396554653/72057594037927936",
+    "2688368008303/144115188075855872",
+    "61817509617619/576460752303423488"
+  ],
+  "inverse_cap": "39214119488/491507245",
+  "relative_H1_cap": "95100712103/983014490",
+  "relative_H2_cap": "19063648797/393205796",
+  "scope": "Exact coefficientwise whole-torus certificate of actual first-shell H only. FFT is proposal, no floating certification. No signed loop sign."
+}

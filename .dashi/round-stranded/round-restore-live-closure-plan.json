@@ -1,0 +1,1229 @@
+{
+  "blockers": [],
+  "campaign_base": "294bde7d01f225cc15a3b4c531a51598a0c527fc",
+  "head": "c170ed6d04c777d48bfbc8f5e223899033f64ac5",
+  "restore": [
+    {
+      "blob": "f26a1b341266743a0fc725f560e835d7b46e6f5a",
+      "module": "DASHI.Physics.YangMills.BalabanBC1PhysicalCompositeD1ReductionRound152Exact",
+      "path": "DASHI/Physics/YangMills/BalabanBC1PhysicalCompositeD1ReductionRound152Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119D1StandardDifferentialAuthorityExact"
+    },
+    {
+      "blob": "a32097e3037a9048885aea612f11c9014095508d",
+      "module": "DASHI.Physics.YangMills.BalabanBC1PhysicalCompositeFirstVariationRound145Exact",
+      "path": "DASHI/Physics/YangMills/BalabanBC1PhysicalCompositeFirstVariationRound145Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119TenPhysicalCompositeDerivativeSemanticsExact"
+    },
+    {
+      "blob": "231b8431ce8c7aa3313afc2bf56bbb2023268907",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116119NormalizedExpectationDerivativeRound281Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116119NormalizedExpectationDerivativeRound281Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119CosmologyMarkedStressE2E4SharedPinnedObservableExact"
+    },
+    {
+      "blob": "55035f5628986c063c0300c19a0a9c7b790383ac",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalLiteralRateSourceRound438Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116CanonicalLiteralRateSourceRound438Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMGoal1TOECompatibilityExact"
+    },
+    {
+      "blob": "1693b5258fd19956bcddd900648eea9695923ec7",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116FirstVariationStressPairingRound105Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116FirstVariationStressPairingRound105Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact"
+    },
+    {
+      "blob": "ff92d265c58cfe275929b4544ea68233c09f0b61",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116R429RootedTraceCountingRound441Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116R429RootedTraceCountingRound441Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMGoal1TOECompatibilityExact"
+    },
+    {
+      "blob": "eb60fbd49ea81a03bbb960adf1d1b0ef77bfb29a",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116R429TraceEntropyBudgetRound442Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116R429TraceEntropyBudgetRound442Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMGoal1TOECompatibilityExact"
+    },
+    {
+      "blob": "3eee54872450830fed5ddabb8237b3eb0820f5bd",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116SharedFirstVariationCoordinateRound256Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116SharedFirstVariationCoordinateRound256Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119GRQFTD1MaxCutExact"
+    },
+    {
+      "blob": "0250bc662f0b3c3599c1a04b626d62bb020895a6",
+      "module": "DASHI.Physics.YangMills.BalabanCMP116VariableDomainPreferredR415Round440Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP116VariableDomainPreferredR415Round440Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMGoal1TOECompatibilityExact"
+    },
+    {
+      "blob": "70afc1887471374d172dc353b968e384c6bc503e",
+      "module": "DASHI.Physics.YangMills.BalabanCMP119ActiveRawToBC1Round250Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP119ActiveRawToBC1Round250Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Closure.YMActiveRawBC1ToDenseCoreProofSpineExact"
+    },
+    {
+      "blob": "852fa53b2d565906787ef8f757b121fab3e467a2",
+      "module": "DASHI.Physics.YangMills.BalabanCMP119RawActiveRegularEDecoderRound248Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP119RawActiveRegularEDecoderRound248Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Closure.YMActiveRawBC1ToDenseCoreProofSpineExact"
+    },
+    {
+      "blob": "6e68f1f6f406a21aef00996041706c5370e79eb2",
+      "module": "DASHI.Physics.YangMills.BalabanCMP119RegularELocalizationToActiveRawRound249Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP119RegularELocalizationToActiveRawRound249Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMBalabanRGPhysicalBoundaryTOEExact"
+    },
+    {
+      "blob": "3e8fdb687fe20aae08da8f7c94f362a4bc98e5a7",
+      "module": "DASHI.Physics.YangMills.BalabanCMP119RegularEPreferredBC1Round223Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP119RegularEPreferredBC1Round223Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound225Exact"
+    },
+    {
+      "blob": "58ef137ea9ab1aebca7ad63474cfe0ca4e0f56a3",
+      "module": "DASHI.Physics.YangMills.BalabanCMP119RegularESourceProjectionRound221Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP119RegularESourceProjectionRound221Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanCMP119RegularEPreferredContinuationRound222Exact"
+    },
+    {
+      "blob": "6a0dbdb4cb500e825c51a479d405fec7e0682b1d",
+      "module": "DASHI.Physics.YangMills.BalabanCMP119ResidualToRegularEProjectionRound224Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCMP119ResidualToRegularEProjectionRound224Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound225Exact"
+    },
+    {
+      "blob": "da6f30f48618feeaba1edaf8def0be7b3ebcf094",
+      "module": "DASHI.Physics.YangMills.BalabanClayCanonicalBMaxCutRound493Exact",
+      "path": "DASHI/Physics/YangMills/BalabanClayCanonicalBMaxCutRound493Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayIrreducibleSourceFamiliesRound546Exact"
+    },
+    {
+      "blob": "5d04efd69dc958a20f56c8f77a6610bba584b581",
+      "module": "DASHI.Physics.YangMills.BalabanClayCanonicalBSourceCorrectRound492Exact",
+      "path": "DASHI/Physics/YangMills/BalabanClayCanonicalBSourceCorrectRound492Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayCanonicalBMaxCutRound493Exact"
+    },
+    {
+      "blob": "fc9cc84d1c66f799eb496a4b5bc3b5131bca3e48",
+      "module": "DASHI.Physics.YangMills.BalabanClayGate4PhysicalClosureRound6Ledger",
+      "path": "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6Ledger.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanR559TOEMaxCutExact"
+    },
+    {
+      "blob": "088f505a3fcae50edc09e138a099c4aa3280e867",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound14Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound14Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound15Validation"
+    },
+    {
+      "blob": "b639c4fa15c33877c76ef28e5b07461e1788ec44",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound15Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound15Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound16Validation"
+    },
+    {
+      "blob": "dbb3218ea69ceb1eb8ca534dba9159498ccae0b6",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound16Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound16Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound17Validation"
+    },
+    {
+      "blob": "37a9cabae9cc88c0670ef6b208896ab2d3c9af4e",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound17Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound17Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound18Validation"
+    },
+    {
+      "blob": "20d7a5ea123dfc0500d4de2d7e97861cc52979a0",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound18Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound18Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound19Validation"
+    },
+    {
+      "blob": "66afa9e6b14ae202ce1211c64c12f3f80d7803da",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound19Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound19Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound20Validation"
+    },
+    {
+      "blob": "eda27de24503000adee253a2571dfe39f814875c",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound20Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound20Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound22Validation"
+    },
+    {
+      "blob": "2e91d77d75ad770aa811ac36f37dbcd3796d4950",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound22Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound22Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound23Validation"
+    },
+    {
+      "blob": "e5dcd8d8d94afc82556b25d5753da76ee99033e4",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound23Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound23Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound24Validation"
+    },
+    {
+      "blob": "5c1a77c41d232430022657cb03ebd98f54fa8080",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound24Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound24Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound25CrossPollinationValidation"
+    },
+    {
+      "blob": "9dc757399e703b0ef5267ced50536cbd60dfe519",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound25CrossPollinationValidation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound25CrossPollinationValidation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound26Validation"
+    },
+    {
+      "blob": "0ed6da87a299509463901180965534efb77751f2",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound26Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound26Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound27Validation"
+    },
+    {
+      "blob": "da4e45dc43560c1f535581a0361964fe8cb57958",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound27Validation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound27Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound28UniformityRoutesValidation"
+    },
+    {
+      "blob": "e0c2c8034c263f6acaf9efc74364c8a96f537de9",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound28UniformityRoutesValidation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound28UniformityRoutesValidation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound29UnifiedGateValidation"
+    },
+    {
+      "blob": "bce053561b659a3aeee6f4c5b97a6c49ee6d3160",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound29UnifiedGateValidation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound29UnifiedGateValidation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation"
+    },
+    {
+      "blob": "755b91e5c928e543a945a5def1c78defc9731643",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Mathematics.CrossPollination.HurwitzHopfNoetherMillenniumCrossPollinationValidation"
+    },
+    {
+      "blob": "ca060ec56bd1a676cc446f47515cb968ec96523e",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound73EightAnalyticCutsetExact",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound73EightAnalyticCutsetExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound75SevenAnalyticCutsetExact"
+    },
+    {
+      "blob": "d5cf4f4c60e754255271b680d97ba5c3d2eba318",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound75SevenAnalyticCutsetExact",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound75SevenAnalyticCutsetExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound76SixAnalyticCutsetExact"
+    },
+    {
+      "blob": "da13a5e44a68842b70057efab940204489d91e2e",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound76SixAnalyticCutsetExact",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound76SixAnalyticCutsetExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound77FiveAnalyticCutsetExact"
+    },
+    {
+      "blob": "0047eb62151e16fa35fa993f515d6daed21d569e",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound77FiveAnalyticCutsetExact",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound77FiveAnalyticCutsetExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1SameHNontrivialityRound439Exact"
+    },
+    {
+      "blob": "9ca05ed2bc8c11489879d365d630bd7a5cd47597",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1SameHNontrivialityRound439Exact"
+    },
+    {
+      "blob": "04618bdf3cde7e15b56dc0ab91c64d78adeaabbb",
+      "module": "DASHI.Physics.YangMills.BalabanCombinedRGUnifiedActionRound141Exact",
+      "path": "DASHI/Physics/YangMills/BalabanCombinedRGUnifiedActionRound141Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact"
+    },
+    {
+      "blob": "126a3cb3e0b50c32ef4d05824d44a2c711c1fc01",
+      "module": "DASHI.Physics.YangMills.BalabanPreferredCommonRadiusFrontierRound232Exact",
+      "path": "DASHI/Physics/YangMills/BalabanPreferredCommonRadiusFrontierRound232Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound240Exact"
+    },
+    {
+      "blob": "7415359b76bdb6873e0c5afa3df5f7d4cb0c4346",
+      "module": "DASHI.Physics.YangMills.BalabanPreferredD1SemanticsFrontierRound228Exact",
+      "path": "DASHI/Physics/YangMills/BalabanPreferredD1SemanticsFrontierRound228Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119GRQFTD1MaxCutExact"
+    },
+    {
+      "blob": "96af909c44bb7500170b33c613da0f7bb407104d",
+      "module": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound225Exact",
+      "path": "DASHI/Physics/YangMills/BalabanPreferredRegularEFrontierRound225Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact"
+    },
+    {
+      "blob": "92b62403ffab3caa1cda2981178cb63bc566ce0f",
+      "module": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound240Exact",
+      "path": "DASHI/Physics/YangMills/BalabanPreferredRegularEFrontierRound240Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "d71d03f43acb314409aa9ee3a87ef426409c980d",
+      "module": "DASHI.Physics.YangMills.BalabanPreferredSourceRealizationFrontierRound212Exact",
+      "path": "DASHI/Physics/YangMills/BalabanPreferredSourceRealizationFrontierRound212Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound225Exact"
+    },
+    {
+      "blob": "51f10416a11b11fd6c9a0b9bea1003e41a014185",
+      "module": "DASHI.Physics.YangMills.BalabanR108BackedPresentCutActionExact",
+      "path": "DASHI/Physics/YangMills/BalabanR108BackedPresentCutActionExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanPreferredSourceRealizationFrontierRound212Exact"
+    },
+    {
+      "blob": "47024a4a6348cf1a6ecf6495ac9f1571b01cfd0f",
+      "module": "DASHI.Physics.YangMills.BalabanRound108DirectUnifiedActionRound151Exact",
+      "path": "DASHI/Physics/YangMills/BalabanRound108DirectUnifiedActionRound151Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanR108BackedPresentCutActionExact"
+    },
+    {
+      "blob": "23ca1de1ec61b58643f9b52ad50cc41380a499e0",
+      "module": "DASHI.Physics.YangMills.BalabanSourceFixedLocalizationRadiusSplitRound235Exact",
+      "path": "DASHI/Physics/YangMills/BalabanSourceFixedLocalizationRadiusSplitRound235Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.BalabanPreferredRegularEFrontierRound240Exact"
+    },
+    {
+      "blob": "fa1b0b8eeb9edfa74ce62e8b67332a9f3691db12",
+      "module": "DASHI.Physics.YangMills.BalabanTheorem1RegularEContinuationRound247Exact",
+      "path": "DASHI/Physics/YangMills/BalabanTheorem1RegularEContinuationRound247Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119ActiveRawSymmetricTangentSpecializationExact"
+    },
+    {
+      "blob": "d3c1f07204d50b0f2570f27b00894f0920617dc1",
+      "module": "DASHI.Physics.YangMills.MaxwellHodgeR144ControlledExchangeWeldExact",
+      "path": "DASHI/Physics/YangMills/MaxwellHodgeR144ControlledExchangeWeldExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.ExoticGravity.SchutzholdAntigravityTerminalMaxCutExact"
+    },
+    {
+      "blob": "2960650d9e0e5dd70b51d0bda52a955827fa8e08",
+      "module": "DASHI.Physics.YangMills.R144EMGWControlledExchangeInstantiationExact",
+      "path": "DASHI/Physics/YangMills/R144EMGWControlledExchangeInstantiationExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.ExoticGravity.AntigravityControlledGWExchangeMaxCutCompilerExact"
+    },
+    {
+      "blob": "535ed132203357fe95c737fe5551ae6b8a21cf3e",
+      "module": "DASHI.Physics.YangMills.SchutzholdR144CanonicalMetricStressCompilerExact",
+      "path": "DASHI/Physics/YangMills/SchutzholdR144CanonicalMetricStressCompilerExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.ExoticGravity.SchutzholdAntigravityTerminalMaxCutExact"
+    },
+    {
+      "blob": "3ae293f358e7d2c4d1e46cc5080b6332a033d488",
+      "module": "DASHI.Physics.YangMills.YMClayD1OriginalCovarianceToR320Exact",
+      "path": "DASHI/Physics/YangMills/YMClayD1OriginalCovarianceToR320Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "b0ef24a33571b1b5934ded3bc6c2db8bddfcf181",
+      "module": "DASHI.Physics.YangMills.YMClayE1D1OriginalR445BoundedMomentMajorantsExact",
+      "path": "DASHI/Physics/YangMills/YMClayE1D1OriginalR445BoundedMomentMajorantsExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "5603fdd44073d3c5e4c5e9f75ac8c64845debf00",
+      "module": "DASHI.Physics.YangMills.YMClayNativeR445TemporalReversalExact",
+      "path": "DASHI/Physics/YangMills/YMClayNativeR445TemporalReversalExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "9d57774c324933e1b3b2768a00c449400d98cf14",
+      "module": "DASHI.Physics.YangMills.YMClayOriginalR445PublishedWilsonRPWordWeldExact",
+      "path": "DASHI/Physics/YangMills/YMClayOriginalR445PublishedWilsonRPWordWeldExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "1085e734608bceb1cdb8b5e77364d23651ca5823",
+      "module": "DASHI.Physics.YangMills.YMClayOriginalR445ReflectedAllWordGramExact",
+      "path": "DASHI/Physics/YangMills/YMClayOriginalR445ReflectedAllWordGramExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "3302f1760aa1ab7dd366b0caa1bb69324b28e251",
+      "module": "DASHI.Physics.YangMills.YMClayR443BondMarginalC3Exact",
+      "path": "DASHI/Physics/YangMills/YMClayR443BondMarginalC3Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "b679e367325b117dd7ec102f0b8f3b8af38415fb",
+      "module": "DASHI.Physics.YangMills.YMClayR443NativeSixPlaneC3SequenceLimitExact",
+      "path": "DASHI/Physics/YangMills/YMClayR443NativeSixPlaneC3SequenceLimitExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "b4b62c6bebd89291907c58098eaa801d7f70079a",
+      "module": "DASHI.Physics.YangMills.YMClayR443NativeSixPlaneHaarNumeratorExact",
+      "path": "DASHI/Physics/YangMills/YMClayR443NativeSixPlaneHaarNumeratorExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "5737c6fde3a3df23d978f27f136aaf099c27abab",
+      "module": "DASHI.Physics.YangMills.YMClayR445AdjacentHaarPermutationCompilerExact",
+      "path": "DASHI/Physics/YangMills/YMClayR445AdjacentHaarPermutationCompilerExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "03323d7be00bc52da27444d81d4c7f9a4866298e",
+      "module": "DASHI.Physics.YangMills.YMClayR445FlatPairedHaarIntegrationExact",
+      "path": "DASHI/Physics/YangMills/YMClayR445FlatPairedHaarIntegrationExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "0c235fa4806082d6e7d0238c35e536de2ace4d72",
+      "module": "DASHI.Physics.YangMills.YMClayR445NativeSU2R443SameObjectExact",
+      "path": "DASHI/Physics/YangMills/YMClayR445NativeSU2R443SameObjectExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "3d08204c4a24b48d957eb14e216e415c7745c199",
+      "module": "DASHI.Physics.YangMills.YMClayR445NativeSixDeficitUniformFiniteBoundExact",
+      "path": "DASHI/Physics/YangMills/YMClayR445NativeSixDeficitUniformFiniteBoundExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "90aeffa919c5024af521a63ed72f88a4cfeb0120",
+      "module": "DASHI.Physics.YangMills.YMClayR445OriginalFullWilsonFiberDensityExact",
+      "path": "DASHI/Physics/YangMills/YMClayR445OriginalFullWilsonFiberDensityExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "771d53cc9b321eac4e7a13d61ad2a675a7af5f6f",
+      "module": "DASHI.Physics.YangMills.YMClayR445OriginalPureHaarBlockWeldExact",
+      "path": "DASHI/Physics/YangMills/YMClayR445OriginalPureHaarBlockWeldExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMClayOriginalWilsonPhysicalRegression"
+    },
+    {
+      "blob": "4a7078443de7ec120374114b9273459d0ab3e8bf",
+      "module": "DASHI.Physics.YangMills.YMClaySUNMatrixProductHaarR443NumeratorExact",
+      "path": "DASHI/Physics/YangMills/YMClaySUNMatrixProductHaarR443NumeratorExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "967fc91eb6997aeae925da7305e4714db2aff82e",
+      "module": "DASHI.Physics.YangMills.YMClaySUNMatrixR445R320SameCovarianceExact",
+      "path": "DASHI/Physics/YangMills/YMClaySUNMatrixR445R320SameCovarianceExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "491c2c3850e372fa474e1fa20f0c3c143bdc4d10",
+      "module": "DASHI.Physics.YangMills.YMClaySUNMatrixSameFamilyR443R445Exact",
+      "path": "DASHI/Physics/YangMills/YMClaySUNMatrixSameFamilyR443R445Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "3c483876f06e211645c548438b62f23bb0b9a52d",
+      "module": "DASHI.Physics.YangMills.YMClaySUNProductHaarNativeGaugeR443Exact",
+      "path": "DASHI/Physics/YangMills/YMClaySUNProductHaarNativeGaugeR443Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.BalabanRGTOERegression"
+    },
+    {
+      "blob": "a30242b5b39094a87bf751a37d0e985a7f939297",
+      "module": "DASHI.Physics.YangMills.YangMillsCMP119PeterWeylWilsonSquareRound444Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsCMP119PeterWeylWilsonSquareRound444Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMGoal1TOECompatibilityExact"
+    },
+    {
+      "blob": "828b6516176d0284bc099e2c210b66ccbc931449",
+      "module": "DASHI.Physics.YangMills.YangMillsClayCPhysicalPackageMaxCutRound527Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayCPhysicalPackageMaxCutRound527Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact"
+    },
+    {
+      "blob": "e1c03108a1b053c769f7010f9507da6b71707ed5",
+      "module": "DASHI.Physics.YangMills.YangMillsClayConcreteSemanticsResidualRound521Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayConcreteSemanticsResidualRound521Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact"
+    },
+    {
+      "blob": "9520af7078e3e9d428e8338efc09deaa89f5cdca",
+      "module": "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayCriticalPathRound558Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact"
+    },
+    {
+      "blob": "67bf6620238489687d3ccb786feaece3a52b48da",
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayGoal1ExactResidualMaxCutRound496Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayConcreteSemanticsResidualRound521Exact"
+    },
+    {
+      "blob": "de368322483f79f66159a5c0002c954d7dd7f0df",
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1MassGapSemanticAttachmentRound458Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayGoal1MassGapSemanticAttachmentRound458Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "7955ad9fc7172ab9a95a8e394d09f7f33358a06f",
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1NontrivialityAttachmentRound468Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayGoal1NontrivialityAttachmentRound468Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "a74f34fa73f3ae2b92a4ef74469b9ead865e7f44",
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1ReducedTerminalCompilerRound469Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayGoal1ReducedTerminalCompilerRound469Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayRepresentedTerminalRound484Exact"
+    },
+    {
+      "blob": "385061e7949126d688ebb34fc2849dbdc5deab38",
+      "module": "DASHI.Physics.YangMills.YangMillsClayGoal1SourceNativeContinuumRound457Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayGoal1SourceNativeContinuumRound457Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.GRQFTR457SourceNativeRecoveryBindingExact"
+    },
+    {
+      "blob": "d557d6f1aea3fcd78bff0e29c9a04c36f996eaac",
+      "module": "DASHI.Physics.YangMills.YangMillsClayIrreducibleSourceFamiliesRound546Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayIrreducibleSourceFamiliesRound546Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Exact"
+    },
+    {
+      "blob": "effea126c5effaaff936e299c92e7bceae1d564c",
+      "module": "DASHI.Physics.YangMills.YangMillsClayMassGapSemanticMaxCutRound503Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayMassGapSemanticMaxCutRound503Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "ec514c0dad6285e56bf5f6634ea7fe026f050fd4",
+      "module": "DASHI.Physics.YangMills.YangMillsClayMergedResearchAndResidualCountRound528Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayMergedResearchAndResidualCountRound528Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Mathematics.CrossPollination.ClayStagedSourceConvergence20261114"
+    },
+    {
+      "blob": "0360fbf6ae2c7b750d8167c0710863dece3a7008",
+      "module": "DASHI.Physics.YangMills.YangMillsClayMinimalH6NontrivialityRound550Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayMinimalH6NontrivialityRound550Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact"
+    },
+    {
+      "blob": "0e9ee045fea8b78daee00bcc8108e266e35e32ee",
+      "module": "DASHI.Physics.YangMills.YangMillsClayMomentOS05MaxCutRound500Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayMomentOS05MaxCutRound500Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "8c4227e4da3c829e883f81e8248cd2e5401653e1",
+      "module": "DASHI.Physics.YangMills.YangMillsClayNontrivialitySemanticMaxCutRound502Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayNontrivialitySemanticMaxCutRound502Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "5a74925b8f1033faa4abf6fe3fa34ccd657ba15e",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119CanonicalASourceRound436Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.YMGoal1TOECompatibilityExact"
+    },
+    {
+      "blob": "23a83ddd58a18fadd4fb4f18486d40e5aa62863a",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119LiteralACompletionRound424Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralACompletionRound424Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119CanonicalASourceRound436Exact"
+    },
+    {
+      "blob": "8b72ba87ef5675a5a0f5ddf556cfec9338523f70",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119R109NuclearStressExact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119R109NuclearStressExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119CosmologyMarkedStressOSHypothesisMaxCutExact"
+    },
+    {
+      "blob": "22654470cd4794c5b4f947a668564434974f96d4",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119Round109ConcreteLocalCExact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119Round109ConcreteLocalCExact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.ExoticGravity.AntigravityP1A2CertifiedStressCylinderExact"
+    },
+    {
+      "blob": "2ed78be661553b6b468b9e8bfec3d5e1da9d0775",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPostQuantitativeResidualRound515Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPostQuantitativeResidualRound515Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayConcreteSemanticsResidualRound521Exact"
+    },
+    {
+      "blob": "2e0dbca09311fc409289a888733096dc96a73e31",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPostSelectedCylinderFrontierRound548Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPostSelectedCylinderFrontierRound548Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact"
+    },
+    {
+      "blob": "d3f2e2a0a2dcf247b6276c71f0c114ef39ad3694",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPostStructuralT1ResidualRound518Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPostStructuralT1ResidualRound518Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayConcreteSemanticsResidualRound521Exact"
+    },
+    {
+      "blob": "511e76bd92cd3a1a000b87647ebd40d00e6e61b6",
+      "module": "DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSMaxCutRound505Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayPublishedFiniteOSMaxCutRound505Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "b97e2994800c8f378f4460f1b0ca759a48588bb4",
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedA3Round480Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayRepresentedA3Round480Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayRepresentedSourceNativeA3Round497Exact"
+    },
+    {
+      "blob": "cb39776c1e8a22223fa44043c485563fcf35c59a",
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedLiteralConstructionRound483Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayRepresentedLiteralConstructionRound483Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayRepresentedSourceNativeA3Round497Exact"
+    },
+    {
+      "blob": "e7f40672e77eb95366b3c4b393b5ee99436a7794",
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedOS05Round481Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayRepresentedOS05Round481Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "4b45693777000a1a9a15bba011c1f321d24f1d93",
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedOSExtensionalityMaxCutRound501Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayRepresentedOSExtensionalityMaxCutRound501Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "2cad17b2cdfd426324c048325e75854d9977f81e",
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedSourceNativeA3Round497Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayRepresentedSourceNativeA3Round497Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "81aa91d7889576fb675c5d3c2e823bbf1e452d80",
+      "module": "DASHI.Physics.YangMills.YangMillsClayRepresentedTerminalRound484Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayRepresentedTerminalRound484Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "6070dd13b35e27da57ce372c12409c8ef531a7ed",
+      "module": "DASHI.Physics.YangMills.YangMillsClaySourceNativeA3MaxCutRound504Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClaySourceNativeA3MaxCutRound504Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "796740b783377ee25582e947795e09e82ac4c1c6",
+      "module": "DASHI.Physics.YangMills.YangMillsClayT5MomentToOS05Round464Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayT5MomentToOS05Round464Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "df1ac52a3fc59b5057eb726d24b79bd3dd94288b",
+      "module": "DASHI.Physics.YangMills.YangMillsClayTerminalContractSemanticMaxCutRound506Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsClayTerminalContractSemanticMaxCutRound506Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "c354a9b123f8adc2db8d6f51072efae6dd86daac",
+      "module": "DASHI.Physics.YangMills.YangMillsConcreteQuantitativeOS05Round514Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsConcreteQuantitativeOS05Round514Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact"
+    },
+    {
+      "blob": "73e683946c636031d5e41bcacaab941595886a82",
+      "module": "DASHI.Physics.YangMills.YangMillsConcreteT4SemanticsRound519Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsConcreteT4SemanticsRound519Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayConcreteSemanticsResidualRound521Exact"
+    },
+    {
+      "blob": "3b2203a1b1193a76c038085112bcebda25fc3881",
+      "module": "DASHI.Physics.YangMills.YangMillsExtensionalizedRepresentedOS05Round520Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsExtensionalizedRepresentedOS05Round520Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayConcreteSemanticsResidualRound521Exact"
+    },
+    {
+      "blob": "fbceefc742b472bb32f05cd19ec34abb93f34026",
+      "module": "DASHI.Physics.YangMills.YangMillsPhysicalCylinderRepresentationRound499Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsPhysicalCylinderRepresentationRound499Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact"
+    },
+    {
+      "blob": "1599800f453140bbfe5c53001918c378914bdccb",
+      "module": "DASHI.Physics.YangMills.YangMillsSourceFirstCurvatureChoiceRound523Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsSourceFirstCurvatureChoiceRound523Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.Foundations.CMP119CosmologyP3SourceFirstF2Exact"
+    },
+    {
+      "blob": "23766a8150cbb351f342894f2ab76e8394b83793",
+      "module": "DASHI.Physics.YangMills.YangMillsSourceFirstFiniteMeasureFromDensityRound525Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsSourceFirstFiniteMeasureFromDensityRound525Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayIrreducibleSourceFamiliesRound546Exact"
+    },
+    {
+      "blob": "4569fd0575a61c0e2f1a3c6d50191b660f23122d",
+      "module": "DASHI.Physics.YangMills.YangMillsSourceFirstStressChoiceRound522Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsSourceFirstStressChoiceRound522Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayCPhysicalPackageMaxCutRound527Exact"
+    },
+    {
+      "blob": "0dec6352a02a89417a2d0b096aa5d9c0cc5a3a79",
+      "module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMassGapRound557Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonMassGapRound557Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound558Exact"
+    },
+    {
+      "blob": "79e56a8643e7e8f1500f5b78d995fc2b0b2a3e78",
+      "module": "DASHI.Physics.YangMills.YangMillsTOEConvergenceRound559Validation",
+      "path": "DASHI/Physics/YangMills/YangMillsTOEConvergenceRound559Validation.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Unified.Everything"
+    },
+    {
+      "blob": "1655c79892e35cafd0548186fce0073b884991e7",
+      "module": "DASHI.Physics.YangMills.YangMillsWilsonLocalObservableFamilyRound529Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsWilsonLocalObservableFamilyRound529Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsWilsonLocalObservableFromStructuralRound530Exact"
+    },
+    {
+      "blob": "7492c7ba51c928916c10270128dbf3bf6c7030d0",
+      "module": "DASHI.Physics.YangMills.YangMillsWilsonLocalObservableFromStructuralRound530Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsWilsonLocalObservableFromStructuralRound530Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsClayIrreducibleSourceFamiliesRound546Exact"
+    },
+    {
+      "blob": "80ed3a7432e6e094446c8c5306cd88f4c808716e",
+      "module": "DASHI.Physics.YangMills.YangMillsWilsonSameHMassGapRound552Exact",
+      "path": "DASHI/Physics/YangMills/YangMillsWilsonSameHMassGapRound552Exact.agda",
+      "ref": "57e509d29202b85cbea10964911bd100fa818d81",
+      "required_by": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMassGapRound557Exact"
+    }
+  ],
+  "unknown_internal_imports": {
+    "DASHI.Algebra.RamifiedLocalValuationSharpnessExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedAnalyticCompletionExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedFirstPoleSharpnessExact",
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.DuncanSwisherSmallCharacteristicReplacementPaymentExact",
+      "DASHI.Moonshine.LegendreExceptionalPadicHenselConstructionExact",
+      "DASHI.Moonshine.OggSSPSmallCharacteristicDworkReplacementCutsetExact"
+    ],
+    "DASHI.Algebra.ResidueDetectedUnitValuationExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.LegendreExceptionalPadicHenselConstructionExact"
+    ],
+    "DASHI.Algebra.SeparatedLeadingValuationExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Algebra.SimpleRootLocalParameterExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Arithmetic.VpDepthStrictMinimumBridgeExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Biology.CellStateAttractor": [
+      "DASHI.Biology.Physical.SourceIndexedBiologicalCarrierExact"
+    ],
+    "DASHI.Biology.Molecular.BH4Original29x12GeneratedSourceExact": [
+      "DASHI.Biology.KitzerowBH4Original29x12SourcePaidEverything"
+    ],
+    "DASHI.Cognition.PNF.ConsumerRestrictionAggregationIntertwinerExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.ConsumerRestrictionAggregationIntertwinerRegression": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.ConsumerSufficientComplexityExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.ContextualFractranPNFHyperfabric369Exact": [
+      "DASHI.Cognition.PNF.ContextualFractranHyperformalismEverything"
+    ],
+    "DASHI.Cognition.PNF.DecisionActionProjectionNonfactorabilityExact": [
+      "DASHI.Governance.DecisionContestedAuthorityJusticeConvergenceExact"
+    ],
+    "DASHI.Cognition.PNF.DependencyDerivedOccurrenceIdentityExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.EditTransportCompositionExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.IndependentSentenceAdmissionExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.OptimizationEconomyExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.OwnerFibreReductionComplexityExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.PhysicalMutationChurnEconomyExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.PhysicalMutationChurnEconomyRegression": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.SensibLawFriendlyjordiesReviewMechanismCrossPollinationExact": [
+      "DASHI.Cognition.PNF.SensibLawFriendlyjordiesReviewMechanismCrossPollinationRegression"
+    ],
+    "DASHI.Cognition.PNF.SignatureBucketReductionFactorizationExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.PNF.SparseFrontierTopologyExact": [
+      "DASHI.Cognition.PNF.NumericPNFHyperfabricEverything"
+    ],
+    "DASHI.Cognition.Teleodynamics.TeleodynamicsPrincipiaTwoExact": [
+      "DASHI.Cognition.Teleodynamics.TeleodynamicArchitectureRelationExact",
+      "DASHI.Cognition.Teleodynamics.TeleodynamicAttentionAdapterExact"
+    ],
+    "DASHI.Crypto.ShorFiniteVectorBornNonnegativeExact": [
+      "DASHI.Crypto.ShorFiniteVectorBornNonnegativeRegression"
+    ],
+    "DASHI.Culture.AmyEskridgeAntigravitySourceAttributionExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeAutopsySearchDiligenceExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeDeathClaimCalibrationExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeDeathSourceAttributionExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeIntrusionClaimCalibrationExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeResearchSuppressionClaimCalibrationExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeScientificMemorialCrossPollinationExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Culture.AmyEskridgeThreatChronologyExact": [
+      "DASHI.Culture.AmyEskridgeEvidenceEverything"
+    ],
+    "DASHI.Foundations.MatchedDihedralSO3RestrictionExact": [
+      "DASHI.Moonshine.MatchedDihedralHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.MatchedDihedralIndexedLevelHeckeQuotientExact",
+      "DASHI.Moonshine.MatchedDihedralWeightHeckeQuotientExact",
+      "DASHI.Moonshine.MatchedDihedralWeightHeckeRegression"
+    ],
+    "DASHI.Foundations.Phase3RootCharacterWeldExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedCharacterCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedDeckCharacterHighestAlphaRegression",
+      "DASHI.Moonshine.P11MarkedJointEigenspaceCharacterSplitExact",
+      "DASHI.Moonshine.P11MarkedX2DeckCharacterSeparationExact",
+      "DASHI.Moonshine.P37NonOggFullLevel2DeckCharacterControlExact"
+    ],
+    "DASHI.Governance.SuccessorPolityForkFamilyExact\\nimport": [
+      "DASHI.Governance.Everything"
+    ],
+    "DASHI.Mathematics.Complexity.ConcreteTapeCenteredRewriteReconstructionExact": [
+      "DASHI.Mathematics.Complexity.ConcreteTapeAfterUniqueFromLocalityExact"
+    ],
+    "DASHI.Moonshine.AristotleHeckeRecurrenceCoreExact": [
+      "DASHI.Moonshine.AristotleHeckeGeneralPrimePowerDecompositionExact",
+      "DASHI.Moonshine.AristotleHeckeGeneralZeroUpdateExact",
+      "DASHI.Moonshine.AristotleMathParityEverything",
+      "DASHI.Moonshine.OggRepresentationReductionEverything"
+    ],
+    "DASHI.Moonshine.BrandtStackCrossPrimeSelectorCutsetExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.BrandtStackUnweightingControlsExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.BrandtStackUnweightingExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.BrandtStackUnweightingHighestAlphaRegression": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.ClassicalFiniteHeckeCorrespondenceCore": [
+      "DASHI.Moonshine.P11MarkedX2JointHeckeFrobeniusSpectrumExact"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkExceptionalAnalyticCutsetExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedFirstPoleSharpnessExact",
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkExceptionalPartialFractionSharpnessExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkFirstPoleSameObjectExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkPrimeGenericCoefficientFamilyExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedAnalyticCompletionExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedCoefficientFamilyExact",
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkLiftedFirstPoleSharpnessExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedAnalyticCompletionExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedFirstPoleSharpnessExact",
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkRamifiedA1SharpnessExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkSharpnessHighestAlphaRegression": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.DuncanSwisherDworkVpDepthShadowExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.EquitablePositiveQuotientExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.HeckeCorrespondenceQuotientDescentExact": [
+      "DASHI.Moonshine.MatchedDihedralHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.MatchedDihedralIndexedLevelHeckeQuotientExact",
+      "DASHI.Moonshine.MatchedDihedralWeightHeckeQuotientExact"
+    ],
+    "DASHI.Moonshine.IndexedLevelHeckeQuotientDescentExact": [
+      "DASHI.Moonshine.MatchedDihedralHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.MatchedDihedralIndexedLevelHeckeQuotientExact"
+    ],
+    "DASHI.Moonshine.LegendreExceptionalBranchSimpleRootExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.LegendreExceptionalPadicLiftSameObjectExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedAnalyticCompletionExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedFirstPoleSharpnessExact",
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.LegendreExceptionalCertifiedResiduePointsExact",
+      "DASHI.Moonshine.LegendreExceptionalPadicHenselConstructionExact"
+    ],
+    "DASHI.Moonshine.LegendreJExceptionalLocalValuationCutsetExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything"
+    ],
+    "DASHI.Moonshine.LegendreJExceptionalPolynomialFactorizationExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkPrimeGenericCoefficientFamilyExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedAnalyticCompletionExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedCoefficientFamilyExact",
+      "DASHI.Moonshine.DuncanSwisherDworkPublishedFirstPoleSharpnessExact",
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.DuncanSwisherSmallCharacteristicReplacementPaymentExact",
+      "DASHI.Moonshine.LegendreExceptionalPadicHenselConstructionExact",
+      "DASHI.Moonshine.OggSSPSmallCharacteristicDworkReplacementCutsetExact"
+    ],
+    "DASHI.Moonshine.LegendreJExceptionalResidueLocalProducerExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.LegendreExceptionalPadicHenselConstructionExact"
+    ],
+    "DASHI.Moonshine.P11AristotleHeckeSquareCrossPollinationExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11BrandtAutomorphismWeightExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11BrandtJointHeckeAlgebraExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11BrandtPrimeGeneratorsExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11BrandtPrimePowerHeckeExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11BrandtWeightedSelfAdjointExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11ClassicalTwoIsogenyCorrespondenceExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11ClassicalTwoIsogenySpectralExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11EichlerDeuringStackUnweightingExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11ElevenStateSymmetricSchreierNoGoExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Fine5PNFProvenanceQuotientBridgeExact": [
+      "DASHI.Moonshine.P11MarkedFrobeniusResidualReceiptExact"
+    ],
+    "DASHI.Moonshine.P11FiveStateEquitableBrandtQuotientExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11FiveStatePermutationHeckeProducerExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11FiveStatePositiveHeckeAlgebraExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11FiveStatePositiveHeckeLiftExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedDeckCharacterHighestAlphaRegression",
+      "DASHI.Moonshine.P11MarkedFrobeniusResidualReceiptExact",
+      "DASHI.Moonshine.P11MarkedJointEigenspaceCharacterSplitExact",
+      "DASHI.Moonshine.P11MarkedJointSpectrumHighestAlphaRegression",
+      "DASHI.Moonshine.P11MarkedX2JointHeckeFrobeniusSpectrumExact"
+    ],
+    "DASHI.Moonshine.P11FiveStatePositivePrimeSquareNeighboursExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11FullLevel2DeckHeckeEquivarianceExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedJointEigenspaceCharacterSplitExact",
+      "DASHI.Moonshine.P11MarkedX2DeckCharacterSeparationExact"
+    ],
+    "DASHI.Moonshine.P11FullLevel2RigidificationExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11GeometricSupersingularCarrierExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11LegendreAnharmonicDeckExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Level2ArithmeticGeometryHighestAlphaRegression": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Level2DeckHeckeRigidityExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Level2DoubleCosetHeckeBasisExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Level2T5QuaternionLoopFalsifierExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MarkedQuaternionHeckeHighestAlphaRegression": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedDeckCharacterHighestAlphaRegression"
+    ],
+    "DASHI.Moonshine.P11MarkedQuaternionThetaExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MarkedRefinedThetaCrossCheckExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MarkedThetaBoundedCompletenessExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MarkedX2FrobeniusFrickeExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedFrobeniusResidualReceiptExact",
+      "DASHI.Moonshine.P11MarkedX2JointHeckeFrobeniusSpectrumExact"
+    ],
+    "DASHI.Moonshine.P11MarkedX2HeckeAlgebraExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MarkedX2HeckeReconstructionExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedX2JointHeckeFrobeniusSpectrumExact"
+    ],
+    "DASHI.Moonshine.P11MarkedX2PrimeSquareNeighboursExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MarkedX2S3HeckeDecompositionExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P11MarkedDeckCharacterHighestAlphaRegression",
+      "DASHI.Moonshine.P11MarkedObservationRefinementExact",
+      "DASHI.Moonshine.P11MarkedX2DeckCharacterSeparationExact"
+    ],
+    "DASHI.Moonshine.P11MatchedDihedralLiftKernelFreedomExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MatchedDihedralPositiveHeckeNoGoExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MatchedDihedralSixSectorBasisExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MatchedDihedralSplitLiftNoGoExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11MatchedDihedralUnitalHeckeCompletionExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Phi3Phi5IndependentBrandtExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11Phi4CyclicVsFullHeckeExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11PositiveBrandtNeighbourSystemsExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11PositiveGeometryHighestAlphaRegression": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11PositiveHeckeSquarePathCountsExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11SixSectorSymmetricSchreierNoGoExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11SupersingularLegendreLevel2ChartExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11VoightLeftOrderDiscriminantDerivedExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P11VoightNonprincipalLeftOrderExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P37NonOggFullLevel2DeuringControlExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything",
+      "DASHI.Moonshine.P37NonOggFullLevel2DeckCharacterControlExact"
+    ],
+    "DASHI.Moonshine.P37NonOggPositiveHeckeControlExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P37NonOggPositivePrimeSquareNeighboursExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.P5LegendreJZeroF25ResidueExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.LegendreExceptionalCertifiedResiduePointsExact"
+    ],
+    "DASHI.Moonshine.P7P11LegendreJ1728ResidueCertificatesExact": [
+      "DASHI.Moonshine.DuncanSwisherDworkSharpnessEverything",
+      "DASHI.Moonshine.LegendreExceptionalCertifiedResiduePointsExact"
+    ],
+    "DASHI.Moonshine.PositiveFiniteNeighbourSystemExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.PositiveNeighbourQuotientDescentExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Moonshine.PositiveSchreierNeighbourSystemExact": [
+      "DASHI.Moonshine.P11AristotleHeckeCrossPollinationEverything"
+    ],
+    "DASHI.Physics.Closure.NSTriadKNPeriodicConcreteCutoffCubeCarrier": [
+      "DASHI.Physics.Closure.NSTriadKNLowRemoteSpectralDatumRound98Exact"
+    ],
+    "DASHI.Physics.ExoticGravity.NegativeGGravitationalWavePhaseProofSearchExact": [
+      "DASHI.Physics.ExoticGravity.Everything"
+    ],
+    "DASHI.Physics.GR.GRWeakFieldPredictionReceipt": [
+      "DASHI.Physics.ExoticGravity.AntigravityStrongestConditionalTheoremExact"
+    ],
+    "DASHI.Physics.ObserverConditionedMultiscaleTransport": [
+      "DASHI.Physics.ObserverConditionedMultiscaleTransportRegression"
+    ],
+    "DASHI.Physics.Plasma.MHDMagneticHelicityDirectionalVariationExact": [
+      "DASHI.Physics.Plasma.Everything"
+    ],
+    "DASHI.Physics.YangMills.BalabanCMP122Equation171Gate4RefinementSourceLimitExact": [
+      "DASHI.Physics.YangMills.BalabanCMP119Equation171QuantitativeSourceLimitExact"
+    ],
+    "DASHI.Physics.YangMills.BalabanClayT5JMagnitudeDirectShellRound296Exact": [
+      "DASHI.Physics.YangMills.YMClayOriginalWilsonAllTimesOS1R556R281BIDIExact",
+      "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact"
+    ],
+    "DASHI.Physics.YangMills.BalabanP33RationalQuaternionFlatCurlExact": [
+      "DASHI.Physics.YangMills.BalabanUniformCanonicalDiagonalG2EnvelopeExact",
+      "DASHI.Physics.YangMills.BalabanUniformCanonicalSchurNormG2EnvelopeExact"
+    ],
+    "DASHI.Physics.YangMills.BalabanPeriodicLatticeGaugeCovariance": [
+      "DASHI.Physics.YangMills.BalabanSingleBlockRootedGaugeAverageCompatibilityExact"
+    ]
+  },
+  "upstream": "57e509d29202b85cbea10964911bd100fa818d81"
+}

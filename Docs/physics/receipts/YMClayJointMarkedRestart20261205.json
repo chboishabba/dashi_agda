@@ -1,0 +1,12 @@
+{
+  "entry": "99bca49ccb15b004068620c6ec66622069a74fef",
+  "proof": "0a78014ede6a450b0c622e16390684751d6070f9",
+  "script": "17115f33848097df81c8efc6aa981bde044424e0",
+  "blob": "a31744e3950b6f0c4784aabd6281bc1174e0cfe7",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python scripts/check_ym_joint_marked_restart.py",
+  "exit": 0,
+  "assertions": 120,
+  "comparators": 12,
+  "stdout": "120 exact assertions PASS",
+  "scope": "Exact finite rational conditional Gaussian and cumulant partition comparators; not continuous Wilson integration, halo verification, third-shell numerical Gram or formal kernel"
+}

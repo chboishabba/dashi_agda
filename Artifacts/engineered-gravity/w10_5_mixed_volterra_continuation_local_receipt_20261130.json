@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "reference_head": "b6d15581d743c05a95ac372d4e2ac0fb0e663674",
+  "cut": "W10.5/W11.5 mixed Volterra and signed causal port",
+  "checks": [
+    {
+      "path": "scripts/check_tov_mixed_volterra_continuation.py",
+      "git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+      "sha256": "118ef4fd7b346d7f152d0d26dd4bdfc8b872e7805329eddb9a25746f22998757",
+      "stdout_sha256": "9a8ef068b1599f68229ef8751f5beed03de81082df79c2756fc64e0d84734479",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "source_custody": "Local file executed twice with timeout; git hash-object matched uploaded blob; stdout files byte-identical.",
+  "scope": "Three exact symbolic groups; written estimates and smooth difference not independently checked; no general nonlinear approximation, full aggregate, native replay, kernel or physical acceptance.",
+  "physical_paid": false
+}

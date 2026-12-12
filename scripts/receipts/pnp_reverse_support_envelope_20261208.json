@@ -1,0 +1,712 @@
+{
+  "source": "d0854023f36ac27f82e3f91d62a9a7b4d94e1c52",
+  "cases": 717,
+  "points": 48470,
+  "positive": 499,
+  "negative": 218,
+  "mutated": 218,
+  "single": 160,
+  "zeroBranch": 518,
+  "rows": [
+    {
+      "k": 8,
+      "t": 0,
+      "n": 25,
+      "clauses": 59,
+      "reverse": {
+        "status": "WITNESS",
+        "work": 886564,
+        "stats": {
+          "nodes": 371,
+          "forced": 314,
+          "branches": 191,
+          "leaves": 179,
+          "maxDepth": 17
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 47840
+        },
+        "implication-factor": {
+          "status": "WITNESS",
+          "work": 43050
+        },
+        "cube-support-adaptive-projections": {
+          "status": "WITNESS",
+          "work": 379461
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 29059
+        }
+      }
+    },
+    {
+      "k": 8,
+      "t": 1,
+      "n": 25,
+      "clauses": 58,
+      "reverse": {
+        "status": "WITNESS",
+        "work": 55833,
+        "stats": {
+          "nodes": 15,
+          "forced": 5,
+          "branches": 13,
+          "leaves": 1,
+          "maxDepth": 13
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 46988
+        },
+        "implication-factor": {
+          "status": "WITNESS",
+          "work": 43882
+        },
+        "cube-support-adaptive-projections": {
+          "status": "WITNESS",
+          "work": 375657
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 21724
+        }
+      }
+    },
+    {
+      "k": 8,
+      "t": 2,
+      "n": 25,
+      "clauses": 58,
+      "reverse": {
+        "status": "WITNESS",
+        "work": 62231,
+        "stats": {
+          "nodes": 17,
+          "forced": 4,
+          "branches": 15,
+          "leaves": 1,
+          "maxDepth": 15
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 47011
+        },
+        "implication-factor": {
+          "status": "WITNESS",
+          "work": 51881
+        },
+        "cube-support-adaptive-projections": {
+          "status": "WITNESS",
+          "work": 417298
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 15662
+        }
+      }
+    },
+    {
+      "k": 8,
+      "t": 3,
+      "n": 25,
+      "clauses": 60,
+      "reverse": {
+        "status": "WITNESS",
+        "work": 62274,
+        "stats": {
+          "nodes": 17,
+          "forced": 8,
+          "branches": 14,
+          "leaves": 2,
+          "maxDepth": 14
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 48690
+        },
+        "implication-factor": {
+          "status": "WITNESS",
+          "work": 66677
+        },
+        "cube-support-adaptive-projections": {
+          "status": "WITNESS",
+          "work": 760599
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 27047
+        }
+      }
+    },
+    {
+      "k": 16,
+      "t": 0,
+      "n": 49,
+      "clauses": 114,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999949,
+        "stats": {
+          "nodes": 104,
+          "forced": 78,
+          "branches": 63,
+          "leaves": 40,
+          "maxDepth": 31
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 134805
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999981
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 126834
+        }
+      }
+    },
+    {
+      "k": 16,
+      "t": 1,
+      "n": 49,
+      "clauses": 109,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999983,
+        "stats": {
+          "nodes": 108,
+          "forced": 75,
+          "branches": 64,
+          "leaves": 43,
+          "maxDepth": 29
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 129502
+        },
+        "implication-factor": {
+          "status": "WITNESS",
+          "work": 429770
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 84946
+        }
+      }
+    },
+    {
+      "k": 16,
+      "t": 2,
+      "n": 49,
+      "clauses": 114,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999986,
+        "stats": {
+          "nodes": 102,
+          "forced": 177,
+          "branches": 60,
+          "leaves": 41,
+          "maxDepth": 28
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 134778
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999959
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 102048
+        }
+      }
+    },
+    {
+      "k": 16,
+      "t": 3,
+      "n": 49,
+      "clauses": 115,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999961,
+        "stats": {
+          "nodes": 104,
+          "forced": 52,
+          "branches": 63,
+          "leaves": 40,
+          "maxDepth": 30
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 135766
+        },
+        "implication-factor": {
+          "status": "WITNESS",
+          "work": 824780
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 98023
+        }
+      }
+    },
+    {
+      "k": 32,
+      "t": 0,
+      "n": 97,
+      "clauses": 236,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999895,
+        "stats": {
+          "nodes": 19,
+          "forced": 0,
+          "branches": 18,
+          "leaves": 0,
+          "maxDepth": 18
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 452527
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999932
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 345372
+        }
+      }
+    },
+    {
+      "k": 32,
+      "t": 1,
+      "n": 97,
+      "clauses": 229,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999882,
+        "stats": {
+          "nodes": 20,
+          "forced": 1,
+          "branches": 19,
+          "leaves": 0,
+          "maxDepth": 19
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 442632
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999956
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 427967
+        }
+      }
+    },
+    {
+      "k": 32,
+      "t": 2,
+      "n": 97,
+      "clauses": 234,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999986,
+        "stats": {
+          "nodes": 20,
+          "forced": 1,
+          "branches": 19,
+          "leaves": 0,
+          "maxDepth": 19
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 449358
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999923
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 366333
+        }
+      }
+    },
+    {
+      "k": 32,
+      "t": 3,
+      "n": 97,
+      "clauses": 223,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999918,
+        "stats": {
+          "nodes": 21,
+          "forced": 1,
+          "branches": 20,
+          "leaves": 0,
+          "maxDepth": 20
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "WITNESS",
+          "work": 432596
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999991
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "WITNESS",
+          "work": 509561
+        }
+      }
+    },
+    {
+      "k": 64,
+      "t": 0,
+      "n": 193,
+      "clauses": 447,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999884,
+        "stats": {
+          "nodes": 5,
+          "forced": 0,
+          "branches": 4,
+          "leaves": 0,
+          "maxDepth": 4
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999901
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 997955
+        }
+      }
+    },
+    {
+      "k": 64,
+      "t": 1,
+      "n": 193,
+      "clauses": 455,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999898,
+        "stats": {
+          "nodes": 5,
+          "forced": 0,
+          "branches": 4,
+          "leaves": 0,
+          "maxDepth": 4
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999884
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 997923
+        }
+      }
+    },
+    {
+      "k": 64,
+      "t": 2,
+      "n": 193,
+      "clauses": 459,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999880,
+        "stats": {
+          "nodes": 4,
+          "forced": 0,
+          "branches": 3,
+          "leaves": 0,
+          "maxDepth": 3
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999872
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 997907
+        }
+      }
+    },
+    {
+      "k": 64,
+      "t": 3,
+      "n": 193,
+      "clauses": 455,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999898,
+        "stats": {
+          "nodes": 5,
+          "forced": 0,
+          "branches": 4,
+          "leaves": 0,
+          "maxDepth": 4
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999823
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 997923
+        }
+      }
+    },
+    {
+      "k": 96,
+      "t": 0,
+      "n": 289,
+      "clauses": 681,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999944,
+        "stats": {
+          "nodes": 2,
+          "forced": 0,
+          "branches": 1,
+          "leaves": 0,
+          "maxDepth": 1
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999915
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 996891
+        }
+      }
+    },
+    {
+      "k": 96,
+      "t": 1,
+      "n": 289,
+      "clauses": 673,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999935,
+        "stats": {
+          "nodes": 2,
+          "forced": 0,
+          "branches": 1,
+          "leaves": 0,
+          "maxDepth": 1
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999757
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 996923
+        }
+      }
+    },
+    {
+      "k": 96,
+      "t": 2,
+      "n": 289,
+      "clauses": 697,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999955,
+        "stats": {
+          "nodes": 2,
+          "forced": 0,
+          "branches": 1,
+          "leaves": 0,
+          "maxDepth": 1
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 996827
+        }
+      }
+    },
+    {
+      "k": 96,
+      "t": 3,
+      "n": 289,
+      "clauses": 693,
+      "reverse": {
+        "status": "UNKNOWN",
+        "work": 999939,
+        "stats": {
+          "nodes": 2,
+          "forced": 0,
+          "branches": 1,
+          "leaves": 0,
+          "maxDepth": 1
+        }
+      },
+      "arms": {
+        "signed-original": {
+          "status": "UNKNOWN",
+          "work": 1000000
+        },
+        "implication-factor": {
+          "status": "UNKNOWN",
+          "work": 999955
+        },
+        "cube-support-adaptive-projections": {
+          "status": "UNKNOWN",
+          "work": 999999
+        },
+        "watched": {
+          "status": "UNKNOWN",
+          "work": 996843
+        }
+      }
+    }
+  ]
+}

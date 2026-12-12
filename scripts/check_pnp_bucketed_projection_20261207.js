@@ -1,0 +1,9 @@
+'use strict';
+// JMD/DASHI actual factor projection differential and exhaustive oracle.
+function campaign(K){let seed=507369,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n,cases=0,positive=0,negative=0,sameWitness=0,work={old:0,bucketed:0},fixtures=[];
+for(let n=1;n<=8;n++)for(let t=0;t<60;t++){let F=Array.from({length:rnd(4*n+1)},()=>Array.from({length:rnd(5)},()=> (rnd(2)?1:-1)*(1+rnd(n)))),x=BigInt(rnd(1<<n)),a=K.exactProductiveAcquire(n,F,100000000,x,"support-projected-restricted-reverse"),b=K.exactProductiveAcquire(n,F,100000000,x,"support-projected-bucketed"),exists=false;for(let y=0n;y<1n<<BigInt(n);y++)if(K.valid(F,y)){exists=true;break}if(a.status!==b.status||!!a.stats.empty!==!!b.stats.empty||exists!==(b.status==="WITNESS"))throw Error("oracle");if(exists&&!K.valid(F,BigInt(b.witness)))throw Error("original witness");cases++;positive+=Number(exists);negative+=Number(!exists);sameWitness+=Number(a.witness===b.witness);work.old+=a.work;work.bucketed+=b.work}
+for(let k of [2,4,8,16,32])for(let blocked of [false,true]){let n=3*k+1,F=[[n]],groups=Array.from({length:k},(_,i)=>[3*i+1,3*i+2,3*i+3]);for(let [a,b,t] of groups)F.push([-a,t],[-b,t],[-n,a,b,t]);if(blocked)F.push(groups.map(g=>-g[2]));let a=K.exactProductiveAcquire(n,F,100000000,0n,"support-projected-restricted-reverse"),b=K.exactProductiveAcquire(n,F,100000000,0n,"support-projected-bucketed");if(a.status!==b.status||!!a.stats.empty!==!!b.stats.empty)throw Error("wide");fixtures.push({k,blocked,old:a.work,bucketed:b.work,status:b.status})}
+if(K.exactProductiveAcquire(1,[[1]],0,0n,"support-projected-bucketed").status!=="UNKNOWN")throw Error("budget");
+return {cases,positive,negative,sameWitness,work,fixtures}}
+module.exports=campaign;
+if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js'))));

@@ -1,0 +1,103 @@
+{
+  "schema": "paper9-spv-integer-fibre-cross-precision-v1",
+  "entry_head": "9b7e15887ec518af7348d26ce56997de0c68bdcb",
+  "dashiCORE_ref": "ef186990e61d8c60cf85017467fcf7a3027bc2be",
+  "sources": {
+    "cpu_referee": "fb800197225cc06059649c4f2a4be8288939b842",
+    "valuation_shader": "2cb2ebc84ed95597bd26d3ad6fd728fee6928676",
+    "limb_shader": "702cc3d5876e85625379e27aa7d21b0ff22e0fcc",
+    "vulkan_runner": "e1932203506b890436d3219fe5dd5281cb7b7e1a",
+    "valuation_midpoint": "4c436f100a304b3ef1f14aa95b481b1ba6f86855",
+    "bounded_dag": "030c7e5c66d37b54597eab835150d86b4e47a5d8",
+    "cross_precision_referee": "95c10e4c7aed40311376e7a291e75bd84f8ee29a",
+    "certificate_session": "0be851c2df24c201ff470585e2045bfcff72049c",
+    "formal_weld": "7380989cfae2f7d0cd0cce09c243c17422f921b3"
+  },
+  "cpu": {
+    "compiled": true,
+    "exact_source_blob_match": true,
+    "flags": "-O2 -std=c++17 -Wall -Wextra -Werror -lgmpxx -lgmp",
+    "valuation_checks": 100000,
+    "overflow_statuses": 33446,
+    "partial_checks": 56190,
+    "exact_products": 105
+  },
+  "cross_precision": {
+    "compiled": true,
+    "exact_midpoint_and_dag_blob_match": true,
+    "harness": "Local reconstruction of original GMP leaf/split and GCD trace reference helpers plus committed session test body; not full byte-identical test translation unit. Nested main fixed in committed test after local campaign.",
+    "flags": "-O3 -std=c++17 -Wall -Wextra -pthread -lgmpxx -lgmp",
+    "schedules": [
+      [
+        7144,
+        14288,
+        28576,
+        57152
+      ],
+      [
+        7144,
+        7590,
+        8071,
+        8575
+      ],
+      [
+        4097,
+        8194,
+        8194,
+        16388
+      ],
+      [
+        8575,
+        4097,
+        7144,
+        14288
+      ]
+    ],
+    "stages": 48,
+    "coordinate_and_factor_bytes_match": true,
+    "rows": [
+      {
+        "budget": 0,
+        "stages": 16,
+        "reused": 0,
+        "computed": 209501,
+        "evicted": 1046,
+        "peak_payload": 0,
+        "session_ms": 390.489,
+        "fresh_ms": 363.11
+      },
+      {
+        "budget": 65536,
+        "stages": 16,
+        "reused": 2609,
+        "computed": 206892,
+        "evicted": 776,
+        "peak_payload": 65492,
+        "session_ms": 365.426,
+        "fresh_ms": 355.687
+      },
+      {
+        "budget": 67108864,
+        "stages": 16,
+        "reused": 81724,
+        "computed": 127777,
+        "evicted": 0,
+        "peak_payload": 1262228,
+        "session_ms": 318.004,
+        "fresh_ms": 340.65
+      }
+    ],
+    "scope": "Single aggregate timing per budget, root and canonical factor stream only; session retains known next cutoff in process. Peak stable retained payload not RSS or transient allocation. Independent GCD oracle outside timer. No full digits or disk publication."
+  },
+  "shader_compiled": false,
+  "shader_validated": false,
+  "hardware_gpu_executed": false,
+  "full_adapter_executed": false,
+  "kernel_checked": false,
+  "ci_run": false,
+  "cross_process_cache_implemented": false,
+  "blockers": [
+    "No Vulkan headers, glslangValidator, spirv-val or exposed GPU device in local runtime.",
+    "Raw GitHub source download DNS failed; exact tested core headers reconstructed from connector and Git blob checked."
+  ]
+}

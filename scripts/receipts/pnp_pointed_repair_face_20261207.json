@@ -1,0 +1,22 @@
+{
+  "source": "65fc6714bd8074759045f438820ec9129127b1f3",
+  "ownerBlob": "c5cfae6e073fb6d6d37ec4434ad3f45003927a58",
+  "consumerBlob": "5649a386132253172f194eaa1f9fb652ff9b9568",
+  "method": "V8 exact committed-source readback; original ledger, finite exhaustive small face/slice/Walsh and 96-axis source-bound synthesis; Work units not wall-clock",
+  "cases": 130,
+  "unsafe": 94,
+  "duplicates": 54,
+  "faces": 910,
+  "slices": 1473,
+  "walshChecks": 1800,
+  "syntheses": 1473,
+  "wide": {
+    "axes": 96,
+    "budget": 24,
+    "gain": 48,
+    "expectedNumerator": "1101217759571072253183840",
+    "expectedDenominator": "26101718353106752508100",
+    "work": 12012342
+  },
+  "rejected": true
+}

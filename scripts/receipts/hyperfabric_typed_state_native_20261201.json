@@ -1,0 +1,42 @@
+{
+  "status": "native_exact_blob_differential_pass",
+  "compiler": "GCC 14.2.0",
+  "flags": [
+    "-std=c++20 -O2 -Wall -Wextra -Werror",
+    "-std=c++20 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer"
+  ],
+  "timeout_seconds": 90,
+  "source": [
+    {
+      "path": "fracdash-impl/native/signed_fractran.hpp",
+      "blob": "3fa7ed1be5a0e299a0f96b3ed9aa8b6a6deb4e19",
+      "sha256": "0aee681d9cf40f38e1f7796ba385732998bdc6582f8688f4f2ba7c572d82e603"
+    },
+    {
+      "path": "fracdash-impl/native/typed_state.hpp",
+      "blob": "cada116f49d3ae423ea7c80af6eef2de0ad2de61",
+      "sha256": "ad0d291d591fc97dfe923d2499e56172d8743daf4a0552938cd99e9bda544aa8"
+    },
+    {
+      "path": "fracdash-impl/native/check_typed_state.cpp",
+      "blob": "966fc9cee041d99dca20c7da5df71f9876059c14",
+      "sha256": "96b06758777ef809a9193ed04c6f11c42d7655eaa9f8f0876cdfb99baeece287"
+    }
+  ],
+  "counts": {
+    "adds": 65536,
+    "wraps": 32640,
+    "histories": 4096,
+    "steps": 53248,
+    "zero": 16,
+    "nonzero": 4080,
+    "atomic_traps": 8,
+    "tamper": 4096,
+    "live_prefix": 1000
+  },
+  "asan_ubsan": "passed_identical_counts",
+  "kernel_accepted": false,
+  "typed_to_literal_fractran_weld": false,
+  "performance_claim": false,
+  "scope": "u8 words in balanced ternary Counter; fixed addressed memory; nested single argument/result calls, simultaneous phi edge copies, logical effect recording, explicit trap vs halt, exact deterministic replay; no arbitrary LLVM, Rust, pointers, external I/O or general compiler acceptance."
+}

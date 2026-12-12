@@ -1,0 +1,22 @@
+{
+  "persistent": {
+    "decisions": 1200,
+    "pass": 642,
+    "refuse": 558,
+    "zeroReads": 319,
+    "partial": 117,
+    "nonprefix": 250,
+    "opened": 2943,
+    "subnormal": 145,
+    "scope": "independent arithmetic and opening-policy replay, not SHA-256, native IPC or Rust execution"
+  },
+  "positive": {
+    "coefficients": 1090,
+    "low": 78,
+    "tailChecks": 24,
+    "scope": "exact rational positive diagonal composition, cutoffs 1–12; not native Bishop proof acceptance"
+  },
+  "slr": "563886dd54b5a3a99cf5e38c7ce559d088959346",
+  "lila": "cb5a6f5443aa010de82243c8d7a0b9914046cba9",
+  "analyticDonor": "b712b251dfe26b34d2e02b0dd653710de4aa08df"
+}

@@ -183,3 +183,8 @@ The current corpus supports formulating, but does not yet empirically establish:
 - `DASHI/Biology/AliceBrownCorpusLoom.agda`
 
 The aggregate composes the new corpus layer with the existing OEF/AI, student-engagement, education/body-memory, residual, hyperfabric, governance and pedagogical `+1` surfaces.
+
+
+## Publication-version update — 4 December 2026
+
+The historical humour fibre now resolves to Pabel, Brown & Pryce (2026), *Online Learning* 30(4), e5276, DOI [10.24059/olj.v30i4.5276](https://doi.org/10.24059/olj.v30i4.5276). Preserve its HERDSA 2025 and supplied-draft provenance. Nine independent fibres remain; ten linked manifestations and eleven discovery entries are separately indexed. Independent Corpus Loom and formalisation credit: Johl Brown / DASHI. See [reconciliation and acceptance roadmap](../docs/digital-esd-humour-publication-reconciliation-20261204.md).

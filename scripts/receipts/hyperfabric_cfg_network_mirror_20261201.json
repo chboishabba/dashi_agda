@@ -1,0 +1,22 @@
+{
+  "status": "independent_js_mirror_pass",
+  "rng": "xorshift32 seed 369",
+  "max_blocks_per_seed": 24,
+  "stats": {
+    "programs": 500,
+    "seeds": 8000,
+    "blockChecks": 119083,
+    "microChecks": 587577,
+    "haltChecks": 3259,
+    "reopens": 8000,
+    "tamperRefusals": 8000,
+    "unfinished": 4741,
+    "zeroBranches": 24842,
+    "positiveBranches": 49124,
+    "selfLoops": 81332
+  },
+  "native_cpp_executed": false,
+  "kernel_accepted": false,
+  "first_lcg_campaign_rejected": "low-bit generator bias: no halt fixtures; replaced with xorshift and coverage assertions",
+  "scope": "counter CFG block interpreter versus signed-digit staged fraction selection and replay; bounded nonhalt is unresolved, not divergence"
+}

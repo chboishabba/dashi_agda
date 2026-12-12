@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "N": 4,
+      "name": "live parity with nonlinear dead writes",
+      "rejects": 8,
+      "forwardRank": 3,
+      "liveRank": 1,
+      "rectanglePins": 4,
+      "patch": 1,
+      "deadWrites": 5
+    },
+    {
+      "N": 8,
+      "name": "live parity with nonlinear dead writes",
+      "rejects": 128,
+      "forwardRank": 5,
+      "liveRank": 1,
+      "rectanglePins": 8,
+      "patch": 1,
+      "deadWrites": 9
+    },
+    {
+      "N": 16,
+      "name": "live parity with nonlinear dead writes",
+      "rejects": 2,
+      "forwardRank": 9,
+      "liveRank": 1,
+      "rectanglePins": 16,
+      "patch": 1,
+      "deadWrites": 17
+    },
+    {
+      "N": 32,
+      "name": "live parity with nonlinear dead writes",
+      "rejects": 2,
+      "forwardRank": 17,
+      "liveRank": 1,
+      "rectanglePins": 32,
+      "patch": 1,
+      "deadWrites": 33
+    },
+    {
+      "N": 64,
+      "name": "live parity with nonlinear dead writes",
+      "rejects": 2,
+      "forwardRank": 33,
+      "liveRank": 1,
+      "rectanglePins": 64,
+      "patch": 1,
+      "deadWrites": 65
+    },
+    {
+      "N": 128,
+      "name": "live parity with nonlinear dead writes",
+      "rejects": 2,
+      "forwardRank": 65,
+      "liveRank": 1,
+      "rectanglePins": 128,
+      "patch": 1,
+      "deadWrites": 129
+    }
+  ],
+  "certs": 462,
+  "completions": 18043,
+  "random": 90
+}

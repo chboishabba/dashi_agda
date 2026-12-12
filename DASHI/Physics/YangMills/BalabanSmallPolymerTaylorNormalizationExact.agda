@@ -112,8 +112,11 @@ smallPolymerFourChannelExtractionAlgebraLevel : ProofLevel
 smallPolymerFourChannelExtractionAlgebraLevel = machineChecked
 
 -- Physical finite calculation: construct these four jets from each literal
--- small YM polymer (at most eight blocks in the Round66 extraction boundary)
--- and prove the corrected-norm bound for the remainder.
+-- small YM polymer (connected closure, at most 2^4 = sixteen blocks in
+-- the corrected BDH boundary; see BalabanCorrectedSmallPolymerExtractionContractionExact)
+-- and prove the corrected-norm bound for the actual rescaled remainder.
+-- These scalar-model Taylor coordinates need actual gauge/Ward source
+-- identification; annihilating them alone is not a YM extraction theorem.
 physicalYMSmallPolymerTaylorJetLevel : ProofLevel
 physicalYMSmallPolymerTaylorJetLevel = conditional
 

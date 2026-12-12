@@ -1,0 +1,14 @@
+@startuml
+title Section 97: chronological source to low-circuit hit
+rectangle "Original copied input and fixed sweeps" as S
+rectangle "Cell relations on crossing tuples" as C
+rectangle "Boolean interval products" as I
+rectangle "Pairwise hash mixing on dyadic intervals" as H
+rectangle "Low-circuit rejecting word" as R
+rectangle "Original clock replay" as T
+S --> C : actual read/write updates
+C --> I : unique chronological interior
+I --> H : bounded entry, not small live tape
+H --> R : positive rejecting mass
+R --> T : independent source authority
+@enduml

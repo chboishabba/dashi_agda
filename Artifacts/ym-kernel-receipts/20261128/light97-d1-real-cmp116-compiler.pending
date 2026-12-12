@@ -1,0 +1,18 @@
+Non-kernel receipt: endpoint-directed source compiler only.
+
+Target: DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda
+Source SHA-256: c335ca83dbdd4fcf632aa60c5fd6fca0e9f4eca0de377d7519caac88b4cdb971
+
+New declarations:
+- realCMP116SelectionProvidesOriginalSmallLargeSource
+- realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering
+
+Construction: converts an existing YMClayD1OriginalRealCMP116VariableCutoffExact.OriginalRealCMP116PhysicalSelection into the originalFull Wilson small/large source record by taking the large-field remainder and upper envelope to be zero. The equality sourceMagnitudeIsOriginalRealCovariance discharges the full-covariance-versus-small-response field; geometric rate fields are transported across the locally proved pow/realGeometricPower equality. A second declaration composes this source record with originalFullWilsonUniformGeometricClustering, reducing the combined amplitude to the real CMP116 amplitude. No new postulate, hole, weakened statement, Clay promotion, or receiver-only assumption record is introduced.
+
+Status: CONSTRUCTED_PENDING_KERNEL
+Result: no sanctioned Agda run was available because worker 1 is absent. Static parse output matches the pre-existing tree-sitter import/record limitations and is not a kernel result.
+
+Trust boundary: this compiler is conditional on the hard source identity sourceResponseIsActualOriginalWilsonJet and the uniform CMP116 physical envelope already present in the selection record. It does not prove those source payments, does not prove the large-field remainder independently, and does not establish a Clay endpoint. It only shows that, once those existing source payments are inhabited, the D1 endpoint record follows without a separate symbolic remainder.
+
+YangMillsClaySolved=false
+clayYangMillsPromoted=false

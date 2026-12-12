@@ -1,0 +1,17 @@
+// Independent cell/digit orientation and direct selected coefficient control.
+function inverseCampaign(){
+ const bit=q=>1n<<BigInt(q);
+ function run(n,clues){let m=n*n,h=m*m,N=h*m,inc=Array.from({length:N},(_,i)=>{let r=Math.floor(i/h),c=Math.floor(i/m)%m,d=i%m;return [r*m+c,h+r*m+d,2*h+c*m+d,3*h+(Math.floor(r/n)*n+Math.floor(c/n))*m+d]}),rows=Array.from({length:4*h},()=>[]);inc.forEach((qs,i)=>qs.forEach(q=>rows[q].push(i)));let l=Array(N).fill(true),u=Array(4*h).fill(true);
+ function select(i){if(!l[i])return false;for(let q of inc[i]){u[q]=false;for(let j of rows[q])l[j]=false}return true}
+ for(let c=0;c<h;c++)if(clues[c]&&!select(c*m+clues[c]-1))return {keys:0,trans:0,reverse:0};while(true){let i=-1;for(let q=0;q<u.length;q++)if(u[q]){let a=rows[q].filter(i=>l[i]);if(!a.length)return {keys:0,trans:0,reverse:0};if(a.length===1&&i<0)i=a[0]}if(i<0)break;select(i)}
+ let keys=0,trans=0,reverse=0;
+ for(let b=0;b<m;b++){let br=Math.floor(b/n),bc=b%n,cells=Array.from({length:m},(_,i)=>(br*n+Math.floor(i/n))*m+bc*n+i%n).filter(q=>u[q]),ds=Array.from({length:m},(_,d)=>3*h+b*m+d).filter(q=>u[q]);
+ function layer(factors,required){let last=new Map(),opts=factors.map((q,k)=>rows[q].filter(i=>l[i]).map(i=>{let v=0n;for(let p of inc[i])if(p!==q){last.set(p,k);v|=bit(p)}return [i,v]})),dp=new Map([[0n,[1,0n]]]),work=0;if(required.some(q=>!last.has(q)))dp.clear();for(let k=0;k<opts.length;k++){let expire=0n;for(let q of required)if(last.get(q)===k)expire|=bit(q);let next=new Map();for(let [key,[cnt,sup]] of dp)for(let [i,v] of opts[k]){work++;if(key&v)continue;let z=key|v;if((z&expire)!==expire)continue;z&=~expire;let old=next.get(z);if(old){old[0]=Math.min(2,old[0]+cnt);old[1]|=sup|bit(i)}else next.set(z,[cnt,sup|bit(i)])}dp=next}return [dp,work]}
+ let [a,w]=layer(cells,ds),[z,v]=layer([...ds].reverse(),cells);trans+=w;reverse+=v;if(a.size!==z.size)throw Error("size");
+ for(let [key,[cnt,sup]] of a){let other=z.get(key);if(cnt!==1||!other||other[0]!==1||other[1]!==sup)throw Error("orientation");let rebuilt=0n,marks=0n,used=new Set();for(let q of ds){let d=(q-3*h)%m,rs=[],cs=[];for(let k=0;k<n;k++){let r=br*n+k,c=bc*n+k;if(key&bit(h+r*m+d))rs.push(r);if(key&bit(2*h+c*m+d))cs.push(c)}if(rs.length!==1||cs.length!==1)throw Error("markers");let cell=rs[0]*m+cs[0],i=cell*m+d;if(!l[i]||used.has(cell))throw Error("inverse");used.add(cell);marks|=bit(i);rebuilt|=bit(h+rs[0]*m+d)|bit(2*h+cs[0]*m+d)}if(rebuilt!==key||marks!==sup||used.size!==cells.length)throw Error("decoded mismatch");keys++}
+ }
+ return {keys,trans,reverse}}
+ const ps=[];function perm(a){if(a.length===4){ps.push(a);return}for(let i=1;i<=4;i++)if(!a.includes(i))perm([...a,i])}perm([]);let boards=[];for(let a of ps)for(let b of ps)for(let c of ps)for(let d of ps){let v=[...a,...b,...c,...d];if([0,1,2,3].every(i=>new Set([v[i],v[i+4],v[i+8],v[i+12]]).size===4)&&[0,2,8,10].every(i=>new Set([v[i],v[i+1],v[i+4],v[i+5]]).size===4))boards.push(v)}if(boards.length!==288)throw Error("oracle");let seed=369;function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed}let total={keys:0,trans:0,reverse:0};for(let k=0;k<512;k++){let c=boards[k%288].map(d=>rng()%100<k%80?d:0);if(k%5===0)c[k%16]=k%4+1;if(k%11===0)c[rng()%16]=1+rng()%4;let r=run(2,c);for(let j in total)total[j]+=r[j]}
+ return {cases:512,...total,hard:run(3,[..."100007090030020008009600500005300900010080002600004000300000010040000007007000300"].map(Number))}
+}
+console.log(JSON.stringify(inverseCampaign(),null,2));

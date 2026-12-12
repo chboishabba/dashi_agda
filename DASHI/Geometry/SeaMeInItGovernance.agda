@@ -5,3 +5,16 @@ import DASHI.Geometry.SeaMeInItGovernedPipeline
 import DASHI.Geometry.SeaMeInItAuthorityInvariants
 import DASHI.Geometry.SeaMeInItGovernedPipelineTests
 import DASHI.Geometry.WetsuitSeamOptimisation
+import DASHI.Geometry.SeaMeInItMaterialFibreExact
+import DASHI.Geometry.SeaMeInItMorphologyHyperfabricExact
+import DASHI.Geometry.SeaMeInItPointwiseReductionExact
+import DASHI.Geometry.SeaMeInItDifferentialTransportExact
+import DASHI.Geometry.SeaMeInItWholeGarmentWeldExact
+import DASHI.Reasoning.TypedHyperfabricCompositionExact
+import DASHI.Geometry.SeaMeInItDomainHyperfabricExact
+import DASHI.Geometry.SeaMeInItBoundaryConditionedSearchExact
+import DASHI.Physics.Textile.JacquardSpatialControlExact
+import DASHI.Geometry.SeaMeInItAtlasConjugacyExact
+import DASHI.Geometry.SeaMeInItSeparatorGlueExact
+import DASHI.Geometry.SeaMeInItRemeshWorkExact
+import DASHI.Geometry.SeaMeInItSweptSeparationExact

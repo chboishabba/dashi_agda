@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "scope": "committed JS finite semantic inventory in V8 module shim; not physical clock or asymptotic predictor implementation",
+  "source_commit": "116efc7c2576b49e20336761df5109070a08bb1c",
+  "blobs": [
+    "9aeab4d3e587881ad3c47a1ed5f2ffbe4edd4d48",
+    "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46"
+  ],
+  "streams": 828,
+  "accepted": 242,
+  "rejected": 586,
+  "predictions": 4818,
+  "mistakes": 2407,
+  "refreshes": 2585,
+  "constructed": 177,
+  "sampleSteps": 5585,
+  "sampleProbes": 28872,
+  "rareChecks": 1300,
+  "earlyReject": 586,
+  "finalChecks": 243,
+  "finalReject": 1,
+  "rows": [
+    {
+      "n": 1,
+      "s": 0,
+      "N": 2,
+      "functions": 3,
+      "maxChanges": 2,
+      "maxSegments": 2,
+      "refreshAndFinal": 9,
+      "perBitUpper": 8
+    },
+    {
+      "n": 1,
+      "s": 1,
+      "N": 2,
+      "functions": 4,
+      "maxChanges": 2,
+      "maxSegments": 2,
+      "refreshAndFinal": 10,
+      "perBitUpper": 8
+    },
+    {
+      "n": 1,
+      "s": 2,
+      "N": 2,
+      "functions": 4,
+      "maxChanges": 2,
+      "maxSegments": 2,
+      "refreshAndFinal": 10,
+      "perBitUpper": 8
+    },
+    {
+      "n": 2,
+      "s": 0,
+      "N": 4,
+      "functions": 4,
+      "maxChanges": 3,
+      "maxSegments": 3,
+      "refreshAndFinal": 34,
+      "perBitUpper": 64
+    },
+    {
+      "n": 2,
+      "s": 1,
+      "N": 4,
+      "functions": 16,
+      "maxChanges": 4,
+      "maxSegments": 4,
+      "refreshAndFinal": 56,
+      "perBitUpper": 64
+    },
+    {
+      "n": 2,
+      "s": 2,
+      "N": 4,
+      "functions": 16,
+      "maxChanges": 4,
+      "maxSegments": 4,
+      "refreshAndFinal": 56,
+      "perBitUpper": 64
+    },
+    {
+      "n": 3,
+      "s": 0,
+      "N": 8,
+      "functions": 5,
+      "maxChanges": 3,
+      "maxSegments": 3,
+      "refreshAndFinal": 493,
+      "perBitUpper": 2048
+    },
+    {
+      "n": 3,
+      "s": 1,
+      "N": 8,
+      "functions": 38,
+      "maxChanges": 5,
+      "maxSegments": 5,
+      "refreshAndFinal": 902,
+      "perBitUpper": 2048
+    },
+    {
+      "n": 3,
+      "s": 2,
+      "N": 8,
+      "functions": 152,
+      "maxChanges": 8,
+      "maxSegments": 8,
+      "refreshAndFinal": 1256,
+      "perBitUpper": 2048
+    }
+  ]
+}

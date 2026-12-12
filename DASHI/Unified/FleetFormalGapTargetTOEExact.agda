@@ -13,10 +13,6 @@ import DASHI.Interop.PNFResidualFieldInvariants as Residual
 import DASHI.Planning.PlanningPNFClaimBoundaryExact as Planning
 import DASHI.Promotion.ObligationIndex as Obligation
 import DASHI.Unified.BalabanIbrahimParetoSnowballTOEExact as ParetoSnowball
-import DASHI.Unified.BalabanRGTOERegression as BalabanRG
-import DASHI.Physics.Closure.NSABCDConcentratedCompletionCutExact as NS
-import DASHI.Quantum.QuantumMereologyExact as QM
-import DASHI.Quantum.QuantumMereologySourceAtlasExact as QMSources
 
 ------------------------------------------------------------------------
 -- Fleet R4/R5 selection boundary.
@@ -51,11 +47,8 @@ record FleetFormalGapTargetReceipt : Set where
     dischargedFibresRemainDischarged : Bool
     contradictionGapsRemainSeparate : Bool
     eigenvalueMagnitudeCreatesProofAuthority : Bool
-    spectralLabelsIdentifyTheoremOwners : Bool
     externalCountCreatesFormalProof : Bool
     externalPlanningTextCreatesFormalResidual : Bool
-    metaIntrospectorReferenceRepos : String
-    metaIntrospectorProofBorrowed : Bool
     metaIntrospectorAttributionPreserved : Bool
     esdSurfaceEdited : Bool
 
@@ -82,16 +75,14 @@ canonicalFleetFormalGapTargetReceipt =
     false
     false
     false
-    false
-    "meta-introspector/zkperf; meta-introspector/zos-server; meta-introspector/erdfa-py; meta-introspector/aristotle-cli-rs"
-    false
     true
     false
 
 ------------------------------------------------------------------------
--- Exact values of the recorded external planning receipt.
--- These equalities validate this DASHI wrapper only.
--- They do not validate the external producer run.
+-- Exact canonical receipt facts.
+--
+-- These facts validate the DASHI receipt value only.
+-- They do not validate the external spectral producer.
 ------------------------------------------------------------------------
 
 fleetRecordedDischargedCountIs584 :
@@ -122,55 +113,17 @@ fleetKeepsContradictionsSeparate :
   contradictionGapsRemainSeparate canonicalFleetFormalGapTargetReceipt ≡ true
 fleetKeepsContradictionsSeparate = refl
 
-------------------------------------------------------------------------
--- Existing discharged motif owners.
---
--- These references prevent spectral planning labels from becoming new theorem
--- owners. They do not assert that the external eigenvectors identify these
--- modules by theorem.
-------------------------------------------------------------------------
+fleetEigenvalueMagnitudeHasNoProofAuthority :
+  eigenvalueMagnitudeCreatesProofAuthority canonicalFleetFormalGapTargetReceipt ≡ false
+fleetEigenvalueMagnitudeHasNoProofAuthority = refl
 
-BalabanDischargedOwnerReceipt : Set
-BalabanDischargedOwnerReceipt =
-  BalabanRG.BalabanRGTOEReceipt
+fleetExternalCountHasNoFormalProofAuthority :
+  externalCountCreatesFormalProof canonicalFleetFormalGapTargetReceipt ≡ false
+fleetExternalCountHasNoFormalProofAuthority = refl
 
-fleetBalabanDischargedOwnerReceipt :
-  BalabanDischargedOwnerReceipt
-fleetBalabanDischargedOwnerReceipt =
-  BalabanRG.canonicalBalabanRGTOEReceipt
-
-fleetNSPhysicalM2SummationCompilerStatus :
-  Bool
-fleetNSPhysicalM2SummationCompilerStatus =
-  NS.bSamplewiseM2SummationCompilerClosed
-
-fleetNSM2ToR568CompilerStatus :
-  Bool
-fleetNSM2ToR568CompilerStatus =
-  NS.bM2ToR568CompilerClosed
-
-QuantumMereologyDischargedBoundary : Set
-QuantumMereologyDischargedBoundary =
-  QM.QuantumMereologyBoundary
-
-fleetQuantumMereologyBoundary :
-  QuantumMereologyDischargedBoundary
-fleetQuantumMereologyBoundary =
-  QM.canonicalQuantumMereologyBoundary
-
-QuantumMereologyAttributionBoundary : Set
-QuantumMereologyAttributionBoundary =
-  QMSources.QuantumMereologyAttributionBoundary
-
-fleetQuantumMereologyAttributionBoundary :
-  QuantumMereologyAttributionBoundary
-fleetQuantumMereologyAttributionBoundary =
-  QMSources.canonicalQuantumMereologyAttributionBoundary
-
-fleetSpectralLabelDoesNotIdentifyTheoremOwner :
-  spectralLabelsIdentifyTheoremOwners canonicalFleetFormalGapTargetReceipt
-  ≡ false
-fleetSpectralLabelDoesNotIdentifyTheoremOwner = refl
+fleetExternalPlanningTextHasNoFormalResidualAuthority :
+  externalPlanningTextCreatesFormalResidual canonicalFleetFormalGapTargetReceipt ≡ false
+fleetExternalPlanningTextHasNoFormalResidualAuthority = refl
 
 ------------------------------------------------------------------------
 -- Reused canonical proof and receipt owners.
@@ -221,35 +174,32 @@ fleetPlanningTextDoesNotCreateFormalResidual =
 ------------------------------------------------------------------------
 -- Exact non-promotion gates for the external fleet selection.
 --
--- These are facts about the canonical receipt fields. They are not vacuous
--- empty-type eliminators and they do not convert external planning data into
--- theorem authority.
+-- Use canonical receipt facts. Do not manufacture proof by empty datatype.
 ------------------------------------------------------------------------
 
 fleetEigenPriorityDoesNotCreateProof :
   eigenvalueMagnitudeCreatesProofAuthority canonicalFleetFormalGapTargetReceipt
   ≡ false
-fleetEigenPriorityDoesNotCreateProof = refl
+fleetEigenPriorityDoesNotCreateProof =
+  fleetEigenvalueMagnitudeHasNoProofAuthority
 
 fleetExternalCountDoesNotCreateFormalDischarge :
   externalCountCreatesFormalProof canonicalFleetFormalGapTargetReceipt
   ≡ false
-fleetExternalCountDoesNotCreateFormalDischarge = refl
+fleetExternalCountDoesNotCreateFormalDischarge =
+  fleetExternalCountHasNoFormalProofAuthority
 
 fleetDischargedFibresRemainOutOfTarget :
   dischargedFibresRemainDischarged canonicalFleetFormalGapTargetReceipt
   ≡ true
-fleetDischargedFibresRemainOutOfTarget = refl
+fleetDischargedFibresRemainOutOfTarget =
+  fleetDoesNotRetargetDischargedFibres
 
 fleetContradictionGapsRemainSeparate :
   contradictionGapsRemainSeparate canonicalFleetFormalGapTargetReceipt
   ≡ true
-fleetContradictionGapsRemainSeparate = refl
-
-fleetExternalPlanningTextDoesNotCreateFormalResidual :
-  externalPlanningTextCreatesFormalResidual canonicalFleetFormalGapTargetReceipt
-  ≡ false
-fleetExternalPlanningTextDoesNotCreateFormalResidual = refl
+fleetContradictionGapsRemainSeparate =
+  fleetKeepsContradictionsSeparate
 
 ------------------------------------------------------------------------
 -- Reuse the existing O/R/C/S/L/P/G/F process carrier.

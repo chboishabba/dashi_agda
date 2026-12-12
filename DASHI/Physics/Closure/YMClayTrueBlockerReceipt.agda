@@ -126,7 +126,7 @@ record YMClayTrueBlockerReceipt : Setω where
       Bool
 
     continuumYangMillsConstructedIsFalse :
-      continuumYangMillsConstructed ≡ true
+      continuumYangMillsConstructed ≡ false
 
     reflectionPositivityConsumerRecorded :
       Bool
@@ -236,7 +236,7 @@ canonicalYMClayTrueBlockerReceipt =
     ; ymClayNativeRouteBlockedIsTrue =
         refl
     ; continuumYangMillsConstructed =
-        true
+        false
     ; continuumYangMillsConstructedIsFalse =
         refl
     ; reflectionPositivityConsumerRecorded =
@@ -300,3 +300,8 @@ ymClayTrueBlockerKeepsTerminalFalse :
   false
 ymClayTrueBlockerKeepsTerminalFalse =
   refl
+
+-- This is a ledger invariant, not a physical nonexistence theorem.
+ymClayTrueBlockerKeepsContinuumUnconstructed :
+  continuumYangMillsConstructed canonicalYMClayTrueBlockerReceipt ≡ false
+ymClayTrueBlockerKeepsContinuumUnconstructed = refl

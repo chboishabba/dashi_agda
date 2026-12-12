@@ -7,7 +7,8 @@ module DASHI.Physics.YangMills.BalabanCMP122Equation171WeightedGate4QuadratureSl
 --
 --   * literal source/Haar cell integrals and exact cell masses;
 --   * the same selected fine tags as Gate4;
---   * source tag value = embedded Gate4 selected one-integrand;
+--   * executable tag value = embedded Gate4 selected one-integrand;
+--   * the tagged modulus includes source oscillation AND value error;
 --   * quadrature mass = source/Haar cell mass.
 --
 -- Hence the tagged quadrature is definitionally/compiler equal to the
@@ -70,13 +71,10 @@ record Equation171WeightedGate4QuadratureSlice
       Eq171.equation171ConstrainedIntegral source cutoff slow
         (Eq171.equation171ExponentialDensity source cutoff slow)
 
-    -- Pointwise source identification.  This is G3 on the actual tags.
-    sourceTagValueIsEquation171Density :
-      ∀ cutoff slow fine →
-      Tagged.sampleValue (taggedAt cutoff slow) fine
-      ≡
-      Eq171.equation171ExponentialDensity
-        source cutoff slow fine
+    -- No exact real-density = rational sample premise: the tagged cell
+    -- error already controls their integrated discrepancy. Use
+    -- MassExactTaggedApproximation.asExecutableTaggedPartition to
+    -- combine literal oscillation and executable value error.
 
 open Equation171WeightedGate4QuadratureSlice public
 
@@ -116,17 +114,17 @@ sourceTagDensityIsEmbeddedGate4 :
       Equation171WeightedGate4QuadratureSlice
         construction source embedding)
     cutoff slow fine →
+  Tagged.sampleValue (taggedAt slice cutoff slow) fine ≡
+    Eq171.equation171ExponentialDensity source cutoff slow fine →
   Eq171.equation171ExponentialDensity source cutoff slow fine
   ≡
   Weighted.embeddedSelectedOneIntegrand embedding
     (scaleAt slice cutoff)
     (T.component (selectedAt slice cutoff))
     slow fine
-sourceTagDensityIsEmbeddedGate4 slice cutoff slow fine =
+sourceTagDensityIsEmbeddedGate4 slice cutoff slow fine exactTag =
   trans
-    (sym
-      (sourceTagValueIsEquation171Density
-        slice cutoff slow fine))
+    (sym exactTag)
     (Weighted.sampleIsEmbeddedSelectedOneIntegrand
       (taggedGate4Realization slice cutoff slow)
       fine)
@@ -141,6 +139,7 @@ weightedEquation171TaggedQuadratureCompilerLevel = machineChecked
 literalEquation171WeightedSourcePartitionLevel : ProofLevel
 literalEquation171WeightedSourcePartitionLevel = conditional
 
+-- Optional stronger exact-tag assertion, not needed by weighted convergence.
 literalEquation171WeightedTagDensityLevel : ProofLevel
 literalEquation171WeightedTagDensityLevel = conditional
 

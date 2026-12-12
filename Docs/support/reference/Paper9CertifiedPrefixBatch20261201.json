@@ -1,0 +1,71 @@
+{
+  "schema": "paper9-certified-prefix-batch-v1",
+  "sourceBlobs": {
+    "original": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "adapter": "9f0d444f2b0a271df64de20ec324e357b888f9e2",
+    "header": "34163f4d3f0adc34aef1ae27bab808e24f23c609",
+    "unit": "35b7ca988715b459c7e65fb7faf659ecd395153f"
+  },
+  "unit": {
+    "cases": 33153,
+    "refused": 3
+  },
+  "depths": [
+    0,
+    10000,
+    100000,
+    500000,
+    1000000
+  ],
+  "rows": [
+    {
+      "rep": 0,
+      "mode": "batch",
+      "wall_ms": 992.877,
+      "compute_ms": 912.632,
+      "consumer_ms": 2.04812,
+      "attempts": 1
+    },
+    {
+      "rep": 0,
+      "mode": "individual",
+      "wall_ms": 1489.648
+    },
+    {
+      "rep": 1,
+      "mode": "individual",
+      "wall_ms": 1401.54
+    },
+    {
+      "rep": 1,
+      "mode": "batch",
+      "wall_ms": 938.79,
+      "compute_ms": 860.105,
+      "consumer_ms": 2.30283,
+      "attempts": 1
+    },
+    {
+      "rep": 2,
+      "mode": "batch",
+      "wall_ms": 1036.498,
+      "compute_ms": 951.815,
+      "consumer_ms": 3.68617,
+      "attempts": 1
+    },
+    {
+      "rep": 2,
+      "mode": "individual",
+      "wall_ms": 1479.48
+    }
+  ],
+  "medians": {
+    "batch": 992.877,
+    "individual": 1479.48
+  },
+  "hashesMatch": true,
+  "receiptByteEqualityAt100": true,
+  "legacyTraceHeaderAt100": "paper9-postorder-v1 9",
+  "receiptSerializationIncludedInBenchmark": false,
+  "kernelChecked": false,
+  "externalComparator": false
+}

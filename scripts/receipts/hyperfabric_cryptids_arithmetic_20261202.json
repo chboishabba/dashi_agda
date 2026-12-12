@@ -1,0 +1,49 @@
+{
+  "status": "finite_JS_mirror",
+  "kernelAccepted": false,
+  "universalConjectureProved": false,
+  "gold": 1999,
+  "reflection": 3996001,
+  "rhChecks": 2047,
+  "guards": 21,
+  "intervals": 2026,
+  "axes": 343824,
+  "capChecks": 198,
+  "unresolved": 0,
+  "signControls": 5,
+  "overlap": "unresolved",
+  "intervalChecks": 19200,
+  "overlapChecks": 4519,
+  "large": [
+    {
+      "n": 21845,
+      "verdict": "safe",
+      "precision": 32,
+      "axes": 2450,
+      "stats": {
+        "multiplies": 10794,
+        "maxMantissa": 32
+      }
+    },
+    {
+      "n": 65536,
+      "verdict": "safe",
+      "precision": 32,
+      "axes": 6542,
+      "stats": {
+        "multiplies": 28527,
+        "maxMantissa": 32
+      }
+    },
+    {
+      "n": 1000000,
+      "verdict": "safe",
+      "precision": 32,
+      "axes": 78498,
+      "stats": {
+        "multiplies": 337824,
+        "maxMantissa": 32
+      }
+    }
+  ]
+}

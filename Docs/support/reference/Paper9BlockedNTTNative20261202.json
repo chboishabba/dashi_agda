@@ -1,0 +1,25 @@
+{
+  "schema": "paper9-blocked-ntt-native-reduced-v1",
+  "date": "2026-12-02",
+  "source_commit": "bd242cb183f0e87e32642bc442b1cf1f2532a1de",
+  "blobs": {
+    "pi_gpu_ntt_exact.hpp": "f58c7d04f2b14de5ed8c941cbd4d35eaf44900c9",
+    "pi_gpu_ntt_blocked.hpp": "e3b15ddfb5fe319ebf25275e7bdee4d4c9e0fac9",
+    "check_pi_gpu_ntt_blocked_reduced.cpp": "4f95ff6bf69dc712e89f26418228c1e451d59625"
+  },
+  "compiler": "GCC 14.2.0",
+  "gmp": "6.3.0",
+  "native_cases": 192,
+  "partial_ntt_products": 37065,
+  "refusal_controls": 4,
+  "ordinary_exit": 0,
+  "sanitizer_exit": 0,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "scope": "Reduced translation unit using original arithmetic headers copied with matching Git blob identities; exact GMP whole-product comparison. Not full repository or Vulkan compilation.",
+  "gpu_executed": false,
+  "kernel_checked": false,
+  "ci": false
+}

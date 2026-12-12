@@ -1,0 +1,10 @@
+{
+  "source": "547270f48f9d1dc68e5b4043978f03c79f2f873a",
+  "method": "local V8 exact source fixed continuation controls",
+  "cases": 1,
+  "checks": 2,
+  "clauses": 93,
+  "maxSteps": 102908474,
+  "maxExtent": 12885,
+  "recipeCount": 25
+}

@@ -1,0 +1,115 @@
+{
+  "status": "PASSIVE_IMPEDANCE_IDENTIFICATION_FIBRE_SOURCE_WRITTEN",
+  "physical_admission": false,
+  "gravity_donor": {
+    "pr": 1547,
+    "head": "e8482596ae795f6a442254577e4bde41a172e455",
+    "scope": "constrained lift versus free Schur; no gravity energy transfer claimed"
+  },
+  "families": [
+    {
+      "id": "W0",
+      "system": "GIC closed ground return",
+      "owner": "ground_return; modal_return; solar_earth_native_closed_shell",
+      "gap": "signed field integrals, finite current return"
+    },
+    {
+      "id": "W1",
+      "system": "planetary moving induction",
+      "owner": "coupled_exciter; mutual_work; solar_earth_moving_planetary_system",
+      "gap": "actual solar/plasma geometry, inertia metric, source calibration and solver validation"
+    },
+    {
+      "id": "W2",
+      "system": "passive modal capture",
+      "owner": "modal_loaded; solar_earth_coarse_finite_access; modal_return; solar_earth_native_closed_shell",
+      "gap": "same finite trace, exterior covariance, loaded field"
+    },
+    {
+      "id": "W3",
+      "system": "active excitation/conduit",
+      "owner": "solar_earth_spatial_transport; solar_earth_incident_port; solar_earth_active_population_system",
+      "gap": "actual deposition/kinetics law, transverse 3D support, advection, causal load coupling"
+    },
+    {
+      "id": "W4",
+      "system": "frequency conversion/lensing",
+      "owner": "solar_steelman_history_original_campaign",
+      "gap": "optional downstream same-source converter"
+    },
+    {
+      "id": "W5",
+      "system": "global electric circuit comparator",
+      "owner": "solar_coarse_joint_budget.source_cycle",
+      "gap": "actual voltage, channel and independent funding"
+    },
+    {
+      "id": "W6",
+      "system": "gravity/KK optional",
+      "owner": "constrained_energy; #1547",
+      "gap": "original extended action, constraint and observable"
+    }
+  ],
+  "unknowns": [
+    "source spectrum and field amplitude",
+    "excited region support and covariance",
+    "collector aperture and return geometry",
+    "frequency/wavelength",
+    "material and population state",
+    "coupling operator and backreaction",
+    "load and driver work",
+    "duration and storage return"
+  ],
+  "verification": "source-written; no local execution/kernel/CI",
+  "runner": "scripts/check_solar_earth_forward_systems.py",
+  "primary_receiver": {
+    "system": "Earth–ionosphere–magnetosphere",
+    "owner": "scripts/solar_earth_planetary_receiver.py",
+    "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
+    "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
+    "extractor": "unspecified until target planetary state; seven-edge comparator only",
+    "scope": "prior passive MT transfer evidence and abstract observation identifiability; physical impedance and useful terminal work remain unidentified",
+    "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
+    "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
+    "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
+    "joint_target": "scripts/solar_earth_joint_receiver_fibre.py",
+    "history_fibre": "scripts/solar_earth_atmospheric_history_fibre.py",
+    "native_material": "scripts/solar_earth_native_material_receiver.py",
+    "causal_mesh": "scripts/solar_earth_causal_planetary_mesh.py",
+    "causal_transport": "scripts/solar_earth_causal_material_transport.py",
+    "history_inverse": "scripts/solar_earth_planetary_history_inverse.py",
+    "history_bounds": "scripts/solar_earth_planetary_history_bounds.py",
+    "history_jvp": "scripts/solar_earth_planetary_history_jvp.py",
+    "mhd_work": "scripts/solar_earth_mhd_boundary_work.py",
+    "empty_support_jet": "scripts/solar_earth_planetary_empty_support_jet.py",
+    "field_residual": "scripts/solar_earth_planetary_field_residual.py",
+    "characteristic": "scripts/solar_earth_mhd_characteristic_weld.py",
+    "mhd_cells": "scripts/solar_earth_mhd_conservative_cells.py",
+    "quantitative_atlas": "Docs/roadmaps/SolarEarthQuantitativeFeasibilityAtlas20261201.md",
+    "quantitative_receipt": "Artifacts/smith-filsinger/solar_earth_quantitative_feasibility_atlas_20261201.json",
+    "quantitative_consumer": "scripts/solar_earth_quantitative_feasibility_atlas.py",
+    "common_source_comparison": "scripts/solar_earth_common_source_comparison.py",
+    "observation_certificate": "scripts/solar_earth_observation_certificate.py",
+    "evidence": "Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json",
+    "three_two_interaction": "scripts/solar_earth_three_two_interaction_exact.py",
+    "three_two_status": "MATERIAL_WORK_NONCOMMUTATION_AND_NATIVE_PAIRED_AUDIT_SOURCE_WRITTEN",
+    "resonance_hyperfabric": "scripts/solar_earth_resonance_hyperfabric.py",
+    "resonance_reaction_projection": "scripts/solar_earth_resonance_reaction_projection.py",
+    "resonance_moment_fibre": "scripts/solar_earth_resonance_moment_fibre.py",
+    "resonance_history_audit": "scripts/solar_earth_resonance_history_audit.py",
+    "material_work_commutator": "scripts/solar_earth_material_work_commutator.py",
+    "joint_feasibility_gate": "scripts/solar_earth_joint_feasibility_gate.py",
+    "joint_feasibility_receipt": "Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json",
+    "evidence_join": "Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.json",
+    "evidence_join_consumer": "scripts/solar_earth_evidence_join.py",
+    "event_observation_join": "scripts/solar_earth_event_observation_join.py",
+    "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json",
+    "steelmen": "Artifacts/smith-filsinger/solar_earth_whole_system_steelmen_20261201.json",
+    "steelman_residuals": "Artifacts/smith-filsinger/solar_earth_steelman_residuals_20261201.json",
+    "receiver_gap_audit": "Artifacts/smith-filsinger/solar_earth_receiver_gap_audit_20261201.json",
+    "receiver_accuracy": "scripts/solar_earth_frozen_receiver_accuracy.py",
+    "receiver_accuracy_receipt": "Artifacts/smith-filsinger/solar_earth_receiver_accuracy_20261201.json",
+    "passive_observation_summary": "scripts/solar_earth_event_observation_join.py",
+    "passive_impedance_identification": "Artifacts/smith-filsinger/solar_earth_passive_impedance_identification_20261201.json"
+  }
+}

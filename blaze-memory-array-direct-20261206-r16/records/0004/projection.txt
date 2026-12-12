@@ -1,0 +1,1 @@
+array:array shape; graph:block/loan/asm domain

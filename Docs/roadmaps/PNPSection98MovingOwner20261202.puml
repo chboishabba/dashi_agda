@@ -1,0 +1,14 @@
+@startuml
+title Section98: original separate-input causal messages
+rectangle "Literal tape transition" as T
+rectangle "Fixed owner schedule P(time, cell)" as P
+rectangle "Read / head / nonblank handoff" as M
+rectangle "Boolean interval products" as B
+rectangle "Local Toeplitz hitting" as H
+rectangle "Original rejecting input" as R
+T --> M
+P --> M
+M --> B : causal uniqueness
+B --> H : capped message labels
+H --> R : positive bounded rejection mass
+@enduml

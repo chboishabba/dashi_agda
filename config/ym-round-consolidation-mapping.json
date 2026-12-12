@@ -1,0 +1,13 @@
+{
+  "declarations": {
+    "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound317Exact.round317HalfRateSpectralTransferLevel": "DASHI.Physics.YangMills.YMClayDirectSourceOSMassGapFrontierExact.spectralTransferAuthorityLevel",
+    "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound329Exact.round329H3SpectralTransferLevel": "DASHI.Physics.YangMills.YMClayDirectSourceOSMassGapFrontierExact.spectralTransferAuthorityLevel",
+    "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound330Exact.round330H3SpectralTransferLevel": "DASHI.Physics.YangMills.YMClayDirectSourceOSMassGapFrontierExact.spectralTransferAuthorityLevel"
+  },
+  "provenance": {
+    "evidence_report": ".dashi/round-stranded/ym-migration-candidates.json",
+    "kind": "repository-derived exact body-and-signature evidence",
+    "policy": "only unique non-empty exact matches already listed as terminal recipients are promoted",
+    "promotion_script": "scripts/round_migration_mapping.py"
+  }
+}

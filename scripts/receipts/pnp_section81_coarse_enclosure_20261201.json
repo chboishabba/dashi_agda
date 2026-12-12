@@ -1,0 +1,4737 @@
+{
+  "scope": "Exact complete JS sources executed in connector runtime, no CI/native or physical bit-clock acceptance; CLI wiring source-written",
+  "kernel": "5be1e0ae0969f3a90d323f8e8850a987125e8012",
+  "campaign": "d67bb41feab12b409ad3f0370dbca98d765643f6",
+  "status": "PASS",
+  "random": 160,
+  "points": 7680,
+  "admitted": 106,
+  "degreeRaised": 106,
+  "negativeHunter": 106,
+  "refused": 54,
+  "first": {
+    "n": 5,
+    "F": [
+      [
+        1,
+        -3,
+        4
+      ],
+      [
+        1,
+        -3,
+        -5
+      ],
+      [
+        1,
+        3,
+        -4
+      ],
+      [
+        -1,
+        -3,
+        4
+      ],
+      [
+        -2,
+        4,
+        5
+      ],
+      [
+        -1,
+        3,
+        -4
+      ],
+      [
+        2,
+        3,
+        -4
+      ],
+      [
+        -2,
+        -3,
+        5
+      ],
+      [
+        1,
+        2,
+        -5
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        -2,
+        -5
+      ],
+      [
+        1,
+        4,
+        -5
+      ],
+      [
+        2,
+        -3,
+        -4
+      ],
+      [
+        2,
+        4,
+        -5
+      ],
+      [
+        -1,
+        3,
+        -5
+      ],
+      [
+        -2,
+        3,
+        -4
+      ]
+    ],
+    "rawHunter": "-5",
+    "count": 2,
+    "result": {
+      "status": "WITNESS",
+      "witness": "1",
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 339,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      },
+      "work": 216767
+    }
+  },
+  "blocks": [
+    {
+      "b": 1,
+      "n": 5,
+      "m": 16,
+      "work": 216767,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 339,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "b": 2,
+      "n": 10,
+      "m": 32,
+      "work": 560850,
+      "stats": {
+        "components": 2,
+        "maxComponent": 5,
+        "active": 10,
+        "degree": [
+          2,
+          2
+        ],
+        "moments": 678,
+        "queries": 26,
+        "repairs": 10,
+        "failedDegrees": 4,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "b": 4,
+      "n": 20,
+      "m": 64,
+      "work": 1630970,
+      "stats": {
+        "components": 4,
+        "maxComponent": 5,
+        "active": 20,
+        "degree": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moments": 1356,
+        "queries": 52,
+        "repairs": 20,
+        "failedDegrees": 8,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "b": 8,
+      "n": 40,
+      "m": 128,
+      "work": 5299026,
+      "stats": {
+        "components": 8,
+        "maxComponent": 5,
+        "active": 40,
+        "degree": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "moments": 2712,
+        "queries": 104,
+        "repairs": 40,
+        "failedDegrees": 16,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "b": 16,
+      "n": 80,
+      "m": 256,
+      "work": 18746402,
+      "stats": {
+        "components": 16,
+        "maxComponent": 5,
+        "active": 80,
+        "degree": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "moments": 5424,
+        "queries": 208,
+        "repairs": 80,
+        "failedDegrees": 32,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          },
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    }
+  ],
+  "polynomialChecks": 19296,
+  "portfolio": 12,
+  "portfolioWitness": 4,
+  "portfolioEmpty": 1,
+  "portfolioUnknown": 7,
+  "rows": [
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-5",
+      "status": "WITNESS",
+      "work": 216767,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 339,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "29152",
+            "U": "909248",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 509562,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 675,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "6144",
+            "U": "2446720",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 416723,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 590,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "466424",
+            "U": "1757888",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 561486,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 673,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "89216",
+            "U": "2745856",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-4",
+      "status": "UNKNOWN",
+      "work": 87935,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 157,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 8,
+      "rawHunter": "-14",
+      "status": "UNKNOWN",
+      "work": 299827,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 549,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 325710,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 444,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "41240",
+            "U": "1168160",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-24",
+      "status": "UNKNOWN",
+      "work": 405455,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 598,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 242594,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 342,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "157312",
+            "U": "911520",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 307057,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 420,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "430848",
+            "U": "2137216",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 262007,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 431,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "1400",
+            "U": "1368608",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-26",
+      "status": "UNKNOWN",
+      "work": 251971,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 378,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 226787,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 343,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "589792",
+            "U": "1038336",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-17",
+      "status": "WITNESS",
+      "work": 474503,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 677,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "193536",
+            "U": "2560768",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 408283,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 503,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "524120",
+            "U": "1589984",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-20",
+      "status": "WITNESS",
+      "work": 610991,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 707,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "338816",
+            "U": "3045120",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 173778,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 326,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "367552",
+            "U": "1100704",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 371036,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 470,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "454656",
+            "U": "2117632",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-8",
+      "status": "WITNESS",
+      "work": 353418,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 474,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "115928",
+            "U": "1380896",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-22",
+      "status": "UNKNOWN",
+      "work": 226638,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 426,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 191659,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 360,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "440992",
+            "U": "1135296",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 457335,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 642,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "145920",
+            "U": "2599936",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 320228,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 436,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "194936",
+            "U": "1343456",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 10,
+      "rawHunter": "-18",
+      "status": "UNKNOWN",
+      "work": 489881,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 705,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 257497,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 505,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "507232",
+            "U": "1245280",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-18",
+      "status": "UNKNOWN",
+      "work": 215098,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 342,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-8",
+      "status": "UNKNOWN",
+      "work": 115184,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 200,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-22",
+      "status": "UNKNOWN",
+      "work": 218369,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 355,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 276277,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 347,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "67552",
+            "U": "817696",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 448866,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 596,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "362496",
+            "U": "2514688",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 97016,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 219,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 3,
+      "rawHunter": "-20",
+      "status": "UNKNOWN",
+      "work": 215293,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 359,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 210651,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 356,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "70432",
+            "U": "900768",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 10,
+      "rawHunter": "-10",
+      "status": "WITNESS",
+      "work": 421067,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 579,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "653184",
+            "U": "2616832",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 400500,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 510,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "358808",
+            "U": "1551296",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 3,
+      "rawHunter": "-26",
+      "status": "UNKNOWN",
+      "work": 245202,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 306,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 422380,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 538,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "283552",
+            "U": "1173024",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-20",
+      "status": "WITNESS",
+      "work": 547571,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 673,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "141696",
+            "U": "2253184",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 390694,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 530,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "855032",
+            "U": "1674752",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-24",
+      "status": "UNKNOWN",
+      "work": 186854,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 357,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 303682,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 347,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "180832",
+            "U": "895360",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-16",
+      "status": "UNKNOWN",
+      "work": 126293,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 250,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 332739,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 528,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "558392",
+            "U": "1679936",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-22",
+      "status": "UNKNOWN",
+      "work": 276625,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 412,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 282461,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 419,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "377632",
+            "U": "1201472",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 8,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 355694,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 497,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "720768",
+            "U": "2407552",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-9",
+      "status": "UNKNOWN",
+      "work": 134136,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 274,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 3,
+      "rawHunter": "-20",
+      "status": "UNKNOWN",
+      "work": 460954,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 458,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 8,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 325494,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 497,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "649792",
+            "U": "1376032",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 8,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 312646,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 479,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "613248",
+            "U": "2408704",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 313529,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 400,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "147896",
+            "U": "1309376",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-20",
+      "status": "UNKNOWN",
+      "work": 325966,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 521,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 269582,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 410,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "529312",
+            "U": "1187584",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 9,
+      "rawHunter": "-10",
+      "status": "WITNESS",
+      "work": 319867,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 464,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "769152",
+            "U": "2665984",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-8",
+      "status": "UNKNOWN",
+      "work": 120819,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 231,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 619081,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 740,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "62336",
+            "U": "3184384",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 207097,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 364,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "461632",
+            "U": "1129152",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 3,
+      "rawHunter": "-18",
+      "status": "UNKNOWN",
+      "work": 126040,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 223,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 351864,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 480,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "317816",
+            "U": "1671008",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 2,
+      "rawHunter": "-22",
+      "status": "UNKNOWN",
+      "work": 223526,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 337,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 262367,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 348,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "279232",
+            "U": "1048416",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 9,
+      "rawHunter": "-8",
+      "status": "WITNESS",
+      "work": 670688,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 759,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "642432",
+            "U": "2852608",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 109221,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 205,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-22",
+      "status": "UNKNOWN",
+      "work": 227249,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 465,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 255688,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 378,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "418912",
+            "U": "1192992",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 476141,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 508,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "207744",
+            "U": "2285440",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 452768,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 549,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "450200",
+            "U": "1571552",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-26",
+      "status": "UNKNOWN",
+      "work": 219496,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 400,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 223270,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 312,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "205792",
+            "U": "920736",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-16",
+      "status": "UNKNOWN",
+      "work": 157996,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 338,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 368389,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 487,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "147896",
+            "U": "1309376",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-22",
+      "status": "UNKNOWN",
+      "work": 277538,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 396,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 240514,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 435,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "149632",
+            "U": "1097696",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 1,
+      "rawHunter": "-14",
+      "status": "UNKNOWN",
+      "work": 135092,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 212,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 133750,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 252,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 11,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 679786,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 874,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "984704",
+            "U": "4215808",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 223988,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 401,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "329152",
+            "U": "1192256",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 10,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 769611,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 883,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "612480",
+            "U": "2877952",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 421046,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 565,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "140984",
+            "U": "1503680",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-24",
+      "status": "UNKNOWN",
+      "work": 286800,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 482,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 349241,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 386,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "389632",
+            "U": "1043008",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-14",
+      "status": "WITNESS",
+      "work": 333730,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 532,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "136320",
+            "U": "2432896",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 426337,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 491,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "194936",
+            "U": "1343456",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-20",
+      "status": "WITNESS",
+      "work": 759620,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 769,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "419456",
+            "U": "3112960",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 247647,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 422,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "351232",
+            "U": "1134560",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 299241,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 429,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "46080",
+            "U": "1799296",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 111648,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 257,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-20",
+      "status": "UNKNOWN",
+      "work": 310548,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 527,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 282438,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 393,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "526432",
+            "U": "1104512",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 1,
+      "rawHunter": "-18",
+      "status": "UNKNOWN",
+      "work": 147720,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 269,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-8",
+      "status": "UNKNOWN",
+      "work": 94765,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 166,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-24",
+      "status": "UNKNOWN",
+      "work": 326525,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 459,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 225114,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 342,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "477952",
+            "U": "1002208",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-17",
+      "status": "UNKNOWN",
+      "work": 302446,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 424,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 355054,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 516,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "614456",
+            "U": "1665824",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 2,
+      "rawHunter": "-26",
+      "status": "UNKNOWN",
+      "work": 309135,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 448,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 244775,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 476,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "224032",
+            "U": "1094624",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 8,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 438950,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 630,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "475008",
+            "U": "2692096",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 303353,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 443,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "10424",
+            "U": "1320416",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-20",
+      "status": "WITNESS",
+      "work": 564076,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 706,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "81536",
+            "U": "3309056",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-5",
+      "status": "WITNESS",
+      "work": 206257,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 351,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "4192",
+            "U": "883872",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 3,
+      "rawHunter": "-20",
+      "status": "UNKNOWN",
+      "work": 159273,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 256,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 424767,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 559,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "34136",
+            "U": "1491392",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 500360,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 747,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "289664",
+            "U": "3567360",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 60300,
+      "stats": {
+        "components": 1,
+        "maxComponent": 4,
+        "active": 4,
+        "degree": [
+          1
+        ],
+        "moments": 164,
+        "queries": 10,
+        "repairs": 4,
+        "failedDegrees": 1,
+        "rootBounds": [
+          {
+            "L": "198",
+            "U": "1656",
+            "den": "169",
+            "dimension": 4,
+            "events": 12
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 8,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 677123,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 779,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "539136",
+            "U": "2522368",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 429201,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 541,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "333560",
+            "U": "1413152",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-20",
+      "status": "WITNESS",
+      "work": 669045,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 740,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "567680",
+            "U": "3366144",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 203330,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 409,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "420352",
+            "U": "1234528",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 415192,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 544,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "391680",
+            "U": "2315392",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 337016,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 450,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "463160",
+            "U": "1531040",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-26",
+      "status": "WITNESS",
+      "work": 725178,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 758,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "87680",
+            "U": "2988032",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 7,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 417667,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 695,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "451072",
+            "U": "1419968",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-22",
+      "status": "WITNESS",
+      "work": 425635,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 538,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "54528",
+            "U": "1938304",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-8",
+      "status": "UNKNOWN",
+      "work": 124155,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 263,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-22",
+      "status": "WITNESS",
+      "work": 494362,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 737,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "126080",
+            "U": "3467776",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 1,
+      "rawHunter": "-4",
+      "status": "UNKNOWN",
+      "work": 60313,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 135,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 348439,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 504,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "337536",
+            "U": "2382592",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 118468,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 218,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 3,
+      "rawHunter": "-26",
+      "status": "UNKNOWN",
+      "work": 165495,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 277,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 274779,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 397,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "236512",
+            "U": "1015360",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 1,
+      "rawHunter": "-18",
+      "status": "UNKNOWN",
+      "work": 144895,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 259,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 130032,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 238,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 10,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 507060,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 719,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "1577600",
+            "U": "3850752",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 202680,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 355,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "164512",
+            "U": "929216",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 404780,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 692,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "63360",
+            "U": "2574592",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 307384,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 468,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "580184",
+            "U": "1575872",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-16",
+      "status": "WITNESS",
+      "work": 571080,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 750,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "258176",
+            "U": "3521536",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 186040,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 277,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "116032",
+            "U": "826912",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 14,
+      "rawHunter": "-10",
+      "status": "WITNESS",
+      "work": 691330,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 763,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "1108608",
+            "U": "3136768",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-6",
+      "status": "UNKNOWN",
+      "work": 113362,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 209,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 4,
+      "rawHunter": "-20",
+      "status": "UNKNOWN",
+      "work": 206952,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 421,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 194128,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 303,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "544192",
+            "U": "1112192",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-16",
+      "status": "UNKNOWN",
+      "work": 202163,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 405,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 297769,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 425,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "9272",
+            "U": "1239680",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 2,
+      "rawHunter": "-16",
+      "status": "UNKNOWN",
+      "work": 225586,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 390,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 5,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 257555,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 439,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "305632",
+            "U": "1208416",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 2,
+      "rawHunter": "-16",
+      "status": "UNKNOWN",
+      "work": 127770,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 206,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-6",
+      "status": "WITNESS",
+      "work": 449983,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 542,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "71000",
+            "U": "1492928",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-24",
+      "status": "WITNESS",
+      "work": 635001,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 770,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "361088",
+            "U": "3333120",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 300004,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 431,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "299872",
+            "U": "1139168",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 6,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 389049,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 511,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "451968",
+            "U": "2207488",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 137405,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 216,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 0,
+      "rawHunter": "-30",
+      "status": "UNKNOWN",
+      "work": 208075,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 378,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-4",
+      "status": "WITNESS",
+      "work": 188708,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 301,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "342592",
+            "U": "982240",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 8,
+      "rawHunter": "-14",
+      "status": "WITNESS",
+      "work": 334665,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 549,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "528000",
+            "U": "2473216",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-8",
+      "status": "WITNESS",
+      "work": 393158,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 545,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "106520",
+            "U": "1542656",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 2,
+      "rawHunter": "-32",
+      "status": "UNKNOWN",
+      "work": 289553,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 368,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 3,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 96068,
+      "stats": {
+        "components": 1,
+        "maxComponent": 4,
+        "active": 4,
+        "degree": [
+          2
+        ],
+        "moments": 165,
+        "queries": 11,
+        "repairs": 4,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "116246",
+            "U": "227824",
+            "den": "47089",
+            "dimension": 4,
+            "events": 12
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 10,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 477894,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 802,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "634752",
+            "U": "2747776",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-9",
+      "status": "WITNESS",
+      "work": 145926,
+      "stats": {
+        "components": 1,
+        "maxComponent": 4,
+        "active": 4,
+        "degree": [
+          2
+        ],
+        "moments": 212,
+        "queries": 11,
+        "repairs": 4,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "79668",
+            "U": "364912",
+            "den": "78961",
+            "dimension": 4,
+            "events": 14
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 7,
+      "rawHunter": "-20",
+      "status": "WITNESS",
+      "work": 544762,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 655,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "657536",
+            "U": "3377664",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 4,
+      "rawHunter": "-3",
+      "status": "WITNESS",
+      "work": 158816,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 289,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "269152",
+            "U": "947648",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 9,
+      "rawHunter": "-12",
+      "status": "WITNESS",
+      "work": 430239,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 561,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "794496",
+            "U": "2528512",
+            "den": "153664",
+            "dimension": 6,
+            "events": 17
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "UNKNOWN",
+      "work": 116693,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [],
+        "moments": 224,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 12,
+      "rawHunter": "-18",
+      "status": "WITNESS",
+      "work": 722547,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [
+          2
+        ],
+        "moments": 857,
+        "queries": 15,
+        "repairs": 6,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "1719680",
+            "U": "4053248",
+            "den": "226576",
+            "dimension": 6,
+            "events": 19
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "m": 16,
+      "planted": true,
+      "count": 6,
+      "rawHunter": "-2",
+      "status": "WITNESS",
+      "work": 203595,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 339,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "526432",
+            "U": "1104512",
+            "den": "124609",
+            "dimension": 5,
+            "events": 16
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 17,
+      "planted": false,
+      "count": 5,
+      "rawHunter": "-16",
+      "status": "UNKNOWN",
+      "work": 184774,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 375,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    },
+    {
+      "n": 5,
+      "m": 18,
+      "planted": true,
+      "count": 2,
+      "rawHunter": "-7",
+      "status": "WITNESS",
+      "work": 312289,
+      "stats": {
+        "components": 1,
+        "maxComponent": 5,
+        "active": 5,
+        "degree": [
+          2
+        ],
+        "moments": 409,
+        "queries": 13,
+        "repairs": 5,
+        "failedDegrees": 2,
+        "rootBounds": [
+          {
+            "L": "66488",
+            "U": "1306304",
+            "den": "187489",
+            "dimension": 5,
+            "events": 18
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "m": 19,
+      "planted": false,
+      "count": 2,
+      "rawHunter": "-26",
+      "status": "UNKNOWN",
+      "work": 162326,
+      "stats": {
+        "components": 1,
+        "maxComponent": 6,
+        "active": 6,
+        "degree": [],
+        "moments": 293,
+        "queries": 3,
+        "repairs": 0,
+        "failedDegrees": 3,
+        "rootBounds": []
+      }
+    }
+  ]
+}

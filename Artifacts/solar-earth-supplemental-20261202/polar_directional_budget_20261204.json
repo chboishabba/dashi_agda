@@ -1,0 +1,158 @@
+{
+  "scope": "PUBLISHED_SIGN_SEPARATED_STATISTICAL_FLUX_NOT_SIMULTANEOUS_WAVE_NOR_CERTIFIED_ACCESS_CAP",
+  "source_head": "9599b28d35a327c999c06648595123930cc278e0",
+  "source": {
+    "doi": "10.1126/sciadv.aav8411",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6594771/",
+    "table": 1,
+    "mission": "Polar",
+    "epoch": "1997-2002",
+    "hemisphere": "north",
+    "geocentric_altitude_RE": [
+      4,
+      7
+    ],
+    "spacecraft_period_s": [
+      6,
+      180
+    ],
+    "mapping_altitude_km": 100,
+    "mapping_assumption": "dissipation-free magnetic flux mapping, fixed ionospheric field 50000 nT",
+    "noise_cut_mW_m2": 0.1,
+    "method": "sign-separated time-weighted measured field-aligned perturbation Poynting flux with bin-area integration",
+    "limitations": "statistical aggregates, not simultaneous amplitudes, may include quasi-static structures, excludes other frequency bands and removed low flux; not physical upper caps"
+  },
+  "rows": [
+    {
+      "regime": "nonstorm",
+      "earthward_MW": 2590,
+      "outward_MW": 670,
+      "net_MW": 1920,
+      "absolute_signed_flux_MW": 3260,
+      "outward_over_earthward": 0.25868725868725867,
+      "required_fractions_99MW": {
+        "earthward": 0.03822393822393822,
+        "net": 0.0515625,
+        "outward_only": 0.14776119402985075
+      },
+      "conditional_outward_only_hurdle_MW": 670,
+      "conditional_net_only_hurdle_MW": 1920
+    },
+    {
+      "regime": "main_phase",
+      "earthward_MW": 10050,
+      "outward_MW": 4070,
+      "net_MW": 5980,
+      "absolute_signed_flux_MW": 14120,
+      "outward_over_earthward": 0.40497512437810945,
+      "required_fractions_99MW": {
+        "earthward": 0.009850746268656717,
+        "net": 0.016555183946488295,
+        "outward_only": 0.024324324324324326
+      },
+      "conditional_outward_only_hurdle_MW": 4070,
+      "conditional_net_only_hurdle_MW": 5980
+    },
+    {
+      "regime": "recovery",
+      "earthward_MW": 6290,
+      "outward_MW": 2620,
+      "net_MW": 3670,
+      "absolute_signed_flux_MW": 8910,
+      "outward_over_earthward": 0.4165341812400636,
+      "required_fractions_99MW": {
+        "earthward": 0.015739268680445152,
+        "net": 0.026975476839237057,
+        "outward_only": 0.03778625954198473
+      },
+      "conditional_outward_only_hurdle_MW": 2620,
+      "conditional_net_only_hurdle_MW": 3670
+    }
+  ],
+  "other_donors": [
+    {
+      "doi": "10.1002/2016JA023527",
+      "scope": "Swarm observations, 10-100 km along-track scales; E/B and assumed Alfven speed reflection inference; magnetic-only freely downward estimate approximately three times measured net flux"
+    },
+    {
+      "doi": "10.1029/2021GL096471",
+      "scope": "MAGE eclipse/no-eclipse modeled global redistribution and persistent post-eclipse response, natural EUV forcing changes, not controller work or certified receiver gain"
+    },
+    {
+      "doi": "10.1029/2026JA035392",
+      "scope": "coupled GITM/SWMF eclipse feedback model, not measured control reachability"
+    }
+  ],
+  "archive_policy": {
+    "full_dmsp_archive_required": false,
+    "additional_large_download_required": false,
+    "source_data_bytes_downloaded": 0
+  },
+  "actual_source_cap_W": null,
+  "actual_receiver_transfer": null,
+  "actual_B_M_L_R_C": null,
+  "physical_admission": false,
+  "method": "published Table 1 transcribed and connector arithmetic executed; no raw satellite replay",
+  "below_auroral_acceleration_region": {
+    "mission": "FAST",
+    "epoch": "1996-10 to 1999-11",
+    "reference": "Keiling et al. Table 1, values from Hatch et al.",
+    "scope": "different study interval and altitude; wave power treated as downward in the cited budget, not a measured pair with Polar; electron precipitation is not an electrical receiver or additive independent source",
+    "rows": [
+      {
+        "regime": "nonstorm",
+        "wave_MW": 540,
+        "electron_precipitation_MW": 910,
+        "required_fraction_of_wave_for_99MW": 0.18333333333333332,
+        "required_fraction_of_wave_for_1MW": 0.001851851851851852
+      },
+      {
+        "regime": "main_phase",
+        "wave_MW": 2620,
+        "electron_precipitation_MW": 5080,
+        "required_fraction_of_wave_for_99MW": 0.03778625954198473,
+        "required_fraction_of_wave_for_1MW": 0.0003816793893129771
+      },
+      {
+        "regime": "recovery",
+        "wave_MW": 1750,
+        "electron_precipitation_MW": 4270,
+        "required_fraction_of_wave_for_99MW": 0.05657142857142857,
+        "required_fraction_of_wave_for_1MW": 0.0005714285714285715
+      }
+    ]
+  },
+  "scoped_screen": {
+    "target_MW": 99,
+    "scope": "illustrative nominal fixed resolved route budgets, not upper bounds on real source; assume no new admission, no change in hidden counterflow, no recovery of other channels, and upper fraction applies to complete class",
+    "rows": [
+      {
+        "regime": "nonstorm",
+        "net_only_min_capture": 0.0515625,
+        "outward_only_min_capture": 0.14776119402985075,
+        "below_AAR_wave_only_min_capture": 0.18333333333333332,
+        "outward_only_1GW_hurdle_excluded_in_nominal_scenario": true,
+        "net_only_1percent_upper_MW": 19.2,
+        "below_AAR_wave_only_1percent_upper_MW": 5.4
+      },
+      {
+        "regime": "main_phase",
+        "net_only_min_capture": 0.016555183946488295,
+        "outward_only_min_capture": 0.024324324324324326,
+        "below_AAR_wave_only_min_capture": 0.03778625954198473,
+        "outward_only_1GW_hurdle_excluded_in_nominal_scenario": false,
+        "net_only_1percent_upper_MW": 59.800000000000004,
+        "below_AAR_wave_only_1percent_upper_MW": 26.2
+      },
+      {
+        "regime": "recovery",
+        "net_only_min_capture": 0.026975476839237057,
+        "outward_only_min_capture": 0.03778625954198473,
+        "below_AAR_wave_only_min_capture": 0.05657142857142857,
+        "outward_only_1GW_hurdle_excluded_in_nominal_scenario": false,
+        "net_only_1percent_upper_MW": 36.7,
+        "below_AAR_wave_only_1percent_upper_MW": 17.5
+      }
+    ]
+  }
+}

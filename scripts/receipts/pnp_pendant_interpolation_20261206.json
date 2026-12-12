@@ -1,0 +1,9 @@
+{
+  "source_commit": "989e3cbe0bad7141af72a45250e9d1ef350713ca",
+  "source_sha256": "16f11201109c8681f2b9cfab146a33ad0db8bf9a7ef853d2f17d178e5cf3cb70",
+  "execution": "local Python sandbox, source text roundtrip checked",
+  "half_unit_orbits": 2495,
+  "max_scaled_radial_sq": 80,
+  "min_scaled_signed_sum": 96,
+  "native_kernel": false
+}

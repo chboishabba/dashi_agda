@@ -1,0 +1,161 @@
+#pragma once
+// Graph -> sparse valuation FRACTRAN, restricted pure u8 add DAG.
+// Conway ordered fractions, prior FRACDASH valuation semantics, existing
+// signed Counter and staged control compiler. JMD/SFM direction; DASHI weld.
+// Donor #1559 ModularHyperfabricMemoizedConsumerExact at 0a398f92:
+// compute a stored node once, preserve each ordered reference occurrence.
+// Not a general typed-state/CM2 compiler, not Agda extraction.
+#include "signed_fractran.hpp"
+#include "typed_state.hpp"
+#include <map>
+namespace dashi::fractran::graph {
+enum class Kind { input, constant, add };
+struct Cell { Kind kind; std::size_t a=0,b=0; };
+using Graph=std::vector<Cell>;
+struct Delta { std::size_t lane; unsigned count; bool consume; };
+struct Rule { std::size_t source,target; std::vector<Delta> delta; };
+struct State {
+    std::size_t pc=0;
+    std::vector<Counter> lanes;
+    bool operator==(const State&) const=default;
+};
+struct Compiled {
+    Graph graph;
+    std::size_t inputs=0,halt=0,controls=0,scratch=0;
+    std::vector<Rule> rules;
+    std::vector<std::size_t> addNodes;
+    std::vector<std::vector<std::size_t>> index;
+};
+// Literal FRACTRAN cancellation must not erase a native control or lane
+// guard. The index is the stable original ordinal projection, not a sort.
+// Applies to arbitrary finite lane count, not merely the CM2 carrier.
+inline void validateLiteralTable(const Compiled& c){
+    if(!c.controls||c.scratch==std::numeric_limits<std::size_t>::max()||
+       c.controls>std::numeric_limits<std::size_t>::max()-c.scratch-1||
+       c.index.size()!=c.controls)
+        throw std::invalid_argument("literal table shape");
+    std::vector<std::size_t> cursor(c.controls);
+    for(std::size_t i=0;i<c.rules.size();++i){
+        const auto& r=c.rules[i];
+        if(r.source>=c.controls||r.target>=c.controls||r.source==r.target)
+            throw std::invalid_argument("literal control cancellation");
+        std::map<std::size_t,bool> polarity;
+        for(auto d:r.delta){
+            if(d.lane>c.scratch||!d.count)
+                throw std::invalid_argument("literal lane shape");
+            const auto [it,inserted]=polarity.emplace(d.lane,d.consume);
+            if(!inserted&&it->second!=d.consume)
+                throw std::invalid_argument("literal lane cancellation");
+        }
+        auto& k=cursor[r.source];
+        const auto& fibre=c.index[r.source];
+        if(k>=fibre.size()||fibre[k++]!=i)
+            throw std::invalid_argument("literal ordinal projection");
+    }
+    for(std::size_t q=0;q<c.controls;++q)
+        if(cursor[q]!=c.index[q].size())
+            throw std::invalid_argument("literal extra ordinal");
+}
+inline Counter word(unsigned n) {Counter c;while(n--)c.increment();return c;}
+inline Compiled compile(const Graph& g,std::size_t inputs) {
+    if(g.empty()||g.size()>(std::numeric_limits<std::size_t>::max()-1)/24)
+        throw std::invalid_argument("graph size");
+    Compiled c;c.graph=g;c.inputs=inputs;c.scratch=2*g.size();
+    for(std::size_t i=0;i<g.size();++i){
+        auto x=g[i];
+        switch(x.kind){
+        case Kind::input:if(x.a>=inputs)throw std::invalid_argument("input");break;
+        case Kind::constant:if(x.a>255)throw std::invalid_argument("u8");break;
+        case Kind::add:
+            if(x.a>=i||x.b>=i)throw std::invalid_argument("non-prior reference");
+            c.addNodes.push_back(i);break;
+        default:throw std::invalid_argument("kind");
+        }
+    }
+    c.halt=5*c.addNodes.size();c.controls=c.halt+1;
+    // Distinct intermediate tag even for a self-loop. The first fraction
+    // consumes the active tag plus required valuations. The second restores
+    // the destination tag. No cancellation can erase a decrement guard.
+    auto pair=[&](std::size_t q,std::size_t target,std::vector<Delta> d){
+        auto stage=c.controls++;
+        c.rules.push_back({q,stage,std::move(d)});
+        c.rules.push_back({stage,target,{}});
+    };
+    auto loop=[&](std::size_t q,std::size_t lane,std::vector<Delta> products){
+        std::vector<Delta> d{{lane,1,true}};
+        d.insert(d.end(),products.begin(),products.end());
+        pair(q,q,std::move(d)); // positive branch precedes fallback
+        pair(q,q+1,{});
+    };
+    for(std::size_t k=0;k<c.addNodes.size();++k){
+        auto i=c.addNodes[k];auto x=g[i];auto q=5*k;
+        loop(q,x.a,{{c.scratch,1,false},{i,1,false}});
+        loop(q+1,c.scratch,{{x.a,1,false}});
+        loop(q+2,x.b,{{c.scratch,1,false},{i,1,false}});
+        loop(q+3,c.scratch,{{x.b,1,false}});
+        // Exact exponent guard >=256, not a separate integer-mod operation.
+        pair(q+4,q+5,{{i,256,true},{g.size()+i,1,false}});
+        pair(q+4,q+5,{});
+    }
+    c.index.resize(c.controls);
+    for(std::size_t i=0;i<c.rules.size();++i)c.index[c.rules[i].source].push_back(i);
+    validateLiteralTable(c);
+    return c;
+}
+inline State seed(const Compiled& c,const std::vector<unsigned>& input) {
+    if(input.size()!=c.inputs)throw std::invalid_argument("input arity");
+    for(auto x:input)if(x>255)throw std::invalid_argument("u8 input");
+    State s;s.lanes.resize(c.scratch+1);
+    for(std::size_t i=0;i<c.graph.size();++i){
+        auto x=c.graph[i];
+        if(x.kind==Kind::input)s.lanes[i]=word(input[x.a]);
+        if(x.kind==Kind::constant)s.lanes[i]=word(static_cast<unsigned>(x.a));
+    }
+    return s;
+}
+inline std::optional<State> apply(const Rule& r,const State& s){
+    if(r.source!=s.pc)return std::nullopt;
+    State t=s;
+    for(auto d:r.delta)if(d.consume){
+        auto& v=t.lanes.at(d.lane);
+        for(unsigned j=0;j<d.count;++j){
+            if(v.empty())return std::nullopt;
+            v.decrement();
+        }
+    }
+    for(auto d:r.delta)if(!d.consume)
+        for(unsigned j=0;j<d.count;++j)t.lanes.at(d.lane).increment();
+    t.pc=r.target;return t;
+}
+using Event=std::pair<std::size_t,std::optional<State>>;
+inline Event scan(const Compiled& c,const State& s){
+    for(std::size_t i=0;i<c.rules.size();++i)
+        if(auto t=apply(c.rules[i],s))return {i,std::move(t)};
+    return {c.rules.size(),std::nullopt};
+}
+inline Event indexed(const Compiled& c,const State& s){
+    for(auto i:c.index.at(s.pc))
+        if(auto t=apply(c.rules[i],s))return {i,std::move(t)};
+    return {c.rules.size(),std::nullopt};
+}
+// A compiler-facing program for the existing typed interpreter. Inputs and
+// constants are seeded, each stored add receives one native instruction,
+// and shared children appear in both operand positions even if identical.
+inline typed::Program typedProgram(const Compiled& c){
+    typed::Program p;
+    for(auto i:c.addNodes){
+        auto x=c.graph[i];typed::Row r{};r.op=typed::Op::add;
+        r.dst=i;r.a=x.a;r.b=x.b;r.yes.target=p.size()+1;p.push_back(r);
+    }
+    typed::Row halt{};halt.op=typed::Op::halt;p.push_back(halt);return p;
+}
+inline typed::State typedSeed(const Compiled& c,const std::vector<unsigned>& input){
+    (void)seed(c,input);typed::State s;s.regs.resize(c.graph.size());
+    for(std::size_t i=0;i<c.graph.size();++i){
+        auto x=c.graph[i];
+        if(x.kind==Kind::input)s.regs[i]=typed::Word(input[x.a]);
+        if(x.kind==Kind::constant)s.regs[i]=typed::Word(static_cast<unsigned>(x.a));
+    }
+    return s;
+}
+} // namespace dashi::fractran::graph

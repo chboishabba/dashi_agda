@@ -1,0 +1,538 @@
+{
+  "scope": "ARCHIVED_CCMC_INPUT_TEXT_TRANSCRIPTION_AND_PUBLISHED_VALIDATION_NOT_OUTPUT_REPLAY",
+  "source_head": "e384a5a3068fc2cf00b29d04d4c704afffe72198",
+  "run": "Hsien-Ming_Li_051018_IT_2",
+  "version": "1.0",
+  "input_url": "https://ccmc.gsfc.nasa.gov/RoR_WWW/IT/Cosgrove-PF/2018/Hsien-Ming_Li_051018_IT_2/Hsien-Ming_Li_051018_IT_2_IMF.txt",
+  "al_url": "https://ccmc.gsfc.nasa.gov/RoR_WWW/IT/Cosgrove-PF/2018/Hsien-Ming_Li_051018_IT_2/Hsien-Ming_Li_051018_IT_2_AL.txt",
+  "format_url": "https://ccmc.gsfc.nasa.gov/ror/requests/SW_Input_Format.php",
+  "output_inventory_url": "https://ccmc.gsfc.nasa.gov/ror/api/run_files.php?format=json&runnumber=Hsien-Ming_Li_051018_IT_2",
+  "listed_map_times_utc_minutes": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "map_size_bytes_each": 192060,
+  "output_bytes_acquired": false,
+  "rows": [
+    {
+      "utc": "2014-01-04T07:00:00Z",
+      "B_GSM_nT": [
+        -3.756,
+        0.642,
+        1.18
+      ],
+      "V_GSM_km_s": [
+        -478.3,
+        14.756,
+        -12.851
+      ],
+      "density_cm3": 2.99,
+      "temperature_K": 83743.7,
+      "AL_nT": -4
+    },
+    {
+      "utc": "2014-01-04T07:01:00Z",
+      "B_GSM_nT": [
+        -3.64,
+        0.76,
+        1.034
+      ],
+      "V_GSM_km_s": [
+        -479.035,
+        4.352,
+        -15.095
+      ],
+      "density_cm3": 3.063,
+      "temperature_K": 81181.4,
+      "AL_nT": -5
+    },
+    {
+      "utc": "2014-01-04T07:02:00Z",
+      "B_GSM_nT": [
+        -3.315,
+        -1.017,
+        1.686
+      ],
+      "V_GSM_km_s": [
+        -480.239,
+        9.467,
+        -15.023
+      ],
+      "density_cm3": 2.912,
+      "temperature_K": 84944.4,
+      "AL_nT": -5
+    },
+    {
+      "utc": "2014-01-04T07:03:00Z",
+      "B_GSM_nT": [
+        -4.041,
+        -0.182,
+        0.792
+      ],
+      "V_GSM_km_s": [
+        -483.573,
+        27.537,
+        -14.164
+      ],
+      "density_cm3": 2.437,
+      "temperature_K": 96978.9,
+      "AL_nT": -17
+    },
+    {
+      "utc": "2014-01-04T07:04:00Z",
+      "B_GSM_nT": [
+        -4.241,
+        -0.079,
+        0.616
+      ],
+      "V_GSM_km_s": [
+        -483.9,
+        29.301,
+        -14.098
+      ],
+      "density_cm3": 2.39,
+      "temperature_K": 98160,
+      "AL_nT": -30
+    },
+    {
+      "utc": "2014-01-04T07:05:00Z",
+      "B_GSM_nT": [
+        -4.218,
+        -0.075,
+        0.568
+      ],
+      "V_GSM_km_s": [
+        -479.768,
+        18.248,
+        -9.879
+      ],
+      "density_cm3": 2.734,
+      "temperature_K": 94373.2,
+      "AL_nT": -30
+    },
+    {
+      "utc": "2014-01-04T07:06:00Z",
+      "B_GSM_nT": [
+        -4.183,
+        -0.07,
+        0.523
+      ],
+      "V_GSM_km_s": [
+        -475.337,
+        6.393,
+        -5.352
+      ],
+      "density_cm3": 3.102,
+      "temperature_K": 90311.5,
+      "AL_nT": -18
+    },
+    {
+      "utc": "2014-01-04T07:07:00Z",
+      "B_GSM_nT": [
+        -4.208,
+        -0.126,
+        0.361
+      ],
+      "V_GSM_km_s": [
+        -475.374,
+        7.542,
+        -7.166
+      ],
+      "density_cm3": 3.149,
+      "temperature_K": 92071.7,
+      "AL_nT": -4
+    },
+    {
+      "utc": "2014-01-04T07:08:00Z",
+      "B_GSM_nT": [
+        -3.983,
+        -0.957,
+        0.922
+      ],
+      "V_GSM_km_s": [
+        -476.218,
+        11.393,
+        -11.238
+      ],
+      "density_cm3": 3.186,
+      "temperature_K": 96072.2,
+      "AL_nT": -4
+    },
+    {
+      "utc": "2014-01-04T07:09:00Z",
+      "B_GSM_nT": [
+        -4.03,
+        -1.06,
+        0.846
+      ],
+      "V_GSM_km_s": [
+        -476.234,
+        15.7,
+        -9.621
+      ],
+      "density_cm3": 2.966,
+      "temperature_K": 88566.6,
+      "AL_nT": -3
+    },
+    {
+      "utc": "2014-01-04T07:10:00Z",
+      "B_GSM_nT": [
+        -4.108,
+        -1.082,
+        0.698
+      ],
+      "V_GSM_km_s": [
+        -476.161,
+        20.042,
+        -7.4
+      ],
+      "density_cm3": 2.719,
+      "temperature_K": 79850.1,
+      "AL_nT": -3
+    },
+    {
+      "utc": "2014-01-04T07:11:00Z",
+      "B_GSM_nT": [
+        -4.185,
+        -1.103,
+        0.551
+      ],
+      "V_GSM_km_s": [
+        -476.089,
+        24.384,
+        -5.178
+      ],
+      "density_cm3": 2.472,
+      "temperature_K": 71133.6,
+      "AL_nT": -2
+    },
+    {
+      "utc": "2014-01-04T07:12:00Z",
+      "B_GSM_nT": [
+        -4.263,
+        -1.125,
+        0.403
+      ],
+      "V_GSM_km_s": [
+        -476.016,
+        28.726,
+        -2.957
+      ],
+      "density_cm3": 2.225,
+      "temperature_K": 62417,
+      "AL_nT": -3
+    },
+    {
+      "utc": "2014-01-04T07:13:00Z",
+      "B_GSM_nT": [
+        -4.311,
+        -1.216,
+        0.354
+      ],
+      "V_GSM_km_s": [
+        -476.078,
+        29.991,
+        -3.739
+      ],
+      "density_cm3": 2.178,
+      "temperature_K": 60822.4,
+      "AL_nT": -10
+    },
+    {
+      "utc": "2014-01-04T07:14:00Z",
+      "B_GSM_nT": [
+        -4.336,
+        -1.185,
+        0.483
+      ],
+      "V_GSM_km_s": [
+        -476.492,
+        31.739,
+        -12.422
+      ],
+      "density_cm3": 2.243,
+      "temperature_K": 63106.5,
+      "AL_nT": -26
+    },
+    {
+      "utc": "2014-01-04T07:15:00Z",
+      "B_GSM_nT": [
+        -4.385,
+        -1.019,
+        0.46
+      ],
+      "V_GSM_km_s": [
+        -475.241,
+        25.182,
+        -3.134
+      ],
+      "density_cm3": 2.305,
+      "temperature_K": 67059.3,
+      "AL_nT": -23
+    },
+    {
+      "utc": "2014-01-04T07:16:00Z",
+      "B_GSM_nT": [
+        -4.501,
+        -0.558,
+        0.285
+      ],
+      "V_GSM_km_s": [
+        -470.408,
+        22.212,
+        -9.718
+      ],
+      "density_cm3": 2.111,
+      "temperature_K": 56270.7,
+      "AL_nT": -1
+    },
+    {
+      "utc": "2014-01-04T07:17:00Z",
+      "B_GSM_nT": [
+        -4.461,
+        -0.702,
+        0.571
+      ],
+      "V_GSM_km_s": [
+        -467.349,
+        21.725,
+        -16.971
+      ],
+      "density_cm3": 1.972,
+      "temperature_K": 48025.9,
+      "AL_nT": -2
+    },
+    {
+      "utc": "2014-01-04T07:18:00Z",
+      "B_GSM_nT": [
+        -4.493,
+        -0.447,
+        0.518
+      ],
+      "V_GSM_km_s": [
+        -465.46,
+        24.341,
+        -21.649
+      ],
+      "density_cm3": 2.014,
+      "temperature_K": 46356.2,
+      "AL_nT": -2
+    },
+    {
+      "utc": "2014-01-04T07:19:00Z",
+      "B_GSM_nT": [
+        -4.413,
+        -0.257,
+        0.906
+      ],
+      "V_GSM_km_s": [
+        -464.298,
+        23.171,
+        -18.446
+      ],
+      "density_cm3": 2.037,
+      "temperature_K": 46160.3,
+      "AL_nT": -4
+    },
+    {
+      "utc": "2014-01-04T07:20:00Z",
+      "B_GSM_nT": [
+        -4.343,
+        -0.677,
+        0.991
+      ],
+      "V_GSM_km_s": [
+        -472.816,
+        17.897,
+        -21.258
+      ],
+      "density_cm3": 2.209,
+      "temperature_K": 57467.8,
+      "AL_nT": -18
+    },
+    {
+      "utc": "2014-01-04T07:21:00Z",
+      "B_GSM_nT": [
+        -4.362,
+        -0.728,
+        0.848
+      ],
+      "V_GSM_km_s": [
+        -475.874,
+        16.535,
+        -23.166
+      ],
+      "density_cm3": 2.27,
+      "temperature_K": 61453.6,
+      "AL_nT": -19
+    },
+    {
+      "utc": "2014-01-04T07:22:00Z",
+      "B_GSM_nT": [
+        -4.363,
+        -0.769,
+        0.758
+      ],
+      "V_GSM_km_s": [
+        -472.184,
+        11.651,
+        -21.765
+      ],
+      "density_cm3": 2.05,
+      "temperature_K": 55750.4,
+      "AL_nT": -3
+    },
+    {
+      "utc": "2014-01-04T07:23:00Z",
+      "B_GSM_nT": [
+        -4.246,
+        -0.598,
+        1.087
+      ],
+      "V_GSM_km_s": [
+        -470.5,
+        9.431,
+        -21.122
+      ],
+      "density_cm3": 1.95,
+      "temperature_K": 53151,
+      "AL_nT": -3
+    },
+    {
+      "utc": "2014-01-04T07:24:00Z",
+      "B_GSM_nT": [
+        -4.155,
+        -0.754,
+        1.316
+      ],
+      "V_GSM_km_s": [
+        -470.5,
+        9.417,
+        -21.128
+      ],
+      "density_cm3": 1.95,
+      "temperature_K": 53151,
+      "AL_nT": -4
+    },
+    {
+      "utc": "2014-01-04T07:25:00Z",
+      "B_GSM_nT": [
+        -4.144,
+        -0.845,
+        1.31
+      ],
+      "V_GSM_km_s": [
+        -472.822,
+        15.799,
+        -15.902
+      ],
+      "density_cm3": 2.175,
+      "temperature_K": 84218.6,
+      "AL_nT": -16
+    },
+    {
+      "utc": "2014-01-04T07:26:00Z",
+      "B_GSM_nT": [
+        -4.149,
+        -0.824,
+        1.267
+      ],
+      "V_GSM_km_s": [
+        -476.062,
+        24.714,
+        -8.603
+      ],
+      "density_cm3": 2.488,
+      "temperature_K": 127589,
+      "AL_nT": -38
+    },
+    {
+      "utc": "2014-01-04T07:27:00Z",
+      "B_GSM_nT": [
+        -4.167,
+        -0.854,
+        1.218
+      ],
+      "V_GSM_km_s": [
+        -476.6,
+        26.188,
+        -7.406
+      ],
+      "density_cm3": 2.54,
+      "temperature_K": 134784,
+      "AL_nT": -28
+    },
+    {
+      "utc": "2014-01-04T07:28:00Z",
+      "B_GSM_nT": [
+        -4.299,
+        -0.252,
+        1.021
+      ],
+      "V_GSM_km_s": [
+        -476.6,
+        26.184,
+        -7.423
+      ],
+      "density_cm3": 2.54,
+      "temperature_K": 134784,
+      "AL_nT": -3
+    }
+  ],
+  "stats": {
+    "speed_km_s": [
+      465.24163932412586,
+      484.991249616939
+    ],
+    "density_cm3": [
+      1.95,
+      3.186
+    ],
+    "Bz_nT": [
+      0.285,
+      1.686
+    ],
+    "AL_nT": [
+      -38,
+      -1
+    ]
+  },
+  "validation": {
+    "doi": "10.1002/2015SW001238",
+    "table": 3,
+    "summary": [
+      {
+        "model": "1_Cosgrove",
+        "IYI_mean": 0.72,
+        "IYI_sd": 0.78,
+        "N": 241,
+        "N_analyzed": 157
+      },
+      {
+        "model": "2_Cosgrove",
+        "IYI_mean": 0.59,
+        "IYI_sd": 0.45,
+        "N": 241,
+        "N_analyzed": 157
+      }
+    ],
+    "observational_relative_error_estimate": 0.25,
+    "scope": "published pass-level yield summary, not a certified global map uncertainty or intervention response"
+  },
+  "dmsp_manifest": {
+    "url": "https://zenodo.org/records/5829535",
+    "size_GB": 46.5,
+    "preferred_file": "f15_2011_2013_pass_Sb_m_2021poynting.h5",
+    "size_MB": 612.9,
+    "md5": "eb877d34d4d6962f24c7a6d12f9c6ccd",
+    "bytes_acquired": false
+  },
+  "physical_admission": false,
+  "method": "web displayed text transcribed to structured rows; JS ranges executed; not byte-level retrieval/hash"
+}

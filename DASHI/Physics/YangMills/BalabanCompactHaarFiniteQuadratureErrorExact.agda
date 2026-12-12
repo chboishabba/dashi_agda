@@ -22,7 +22,7 @@ open import DASHI.Foundations.RealAnalysisAxioms using
    ≤ℝ-refl; ≤ℝ-trans; +-mono-≤; absZero; absAddSubadditive;
    subAddDistributes; subAddCancelMiddle; +-identityˡ; +-identityʳ)
 open import DASHI.Physics.YangMills.CompactLieProofLevel
-import DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact as Sums
+import DASHI.Physics.YangMills.BalabanCMP119Equation218FactorizedFunctionalDensityExact as Sums
 
 realSumMonotone :
   ∀ {A : Set}

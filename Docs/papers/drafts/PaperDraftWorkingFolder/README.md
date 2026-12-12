@@ -26,10 +26,7 @@ limited SM+GR, Monster moonshine, or completed unification.
 
 ## Tier A / Paper 1 Publishability
 
-Paper 1 is currently publishable as a typed receipt-system and formalized
-foundations paper. The publishable object is the checked accounting discipline:
-formal receipt surfaces, blocker surfaces, promotion boundaries, and
-reviewer-auditable traceability from paper prose to repository artifacts.
+The historical May scope emphasized typed receipt-system and formalized foundations. The 6 December revision adds a concrete mathematical reconstruction and non-descent argument in the main manuscript, supported by source-written proofs and prior exact finite checks. This is a candidate mathematical and formal-methods contribution, not an assessment of current submission readiness or kernel acceptance. See the [standalone directional note](../../ResidualDirectionalArithmeticManuscript20261206.md). The original checked receipt discipline remains necessary for all physical claims.
 
 This is not a mass-gap submission, a Standard Model derivation, or a terminal
 physics-unification claim. The paper must explicitly preserve the boundary:

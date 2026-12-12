@@ -1,0 +1,12 @@
+{
+  "receipt": {
+    "cases": 4550,
+    "points": 411048,
+    "models": 2571,
+    "children": 3092,
+    "removed": "75449",
+    "nontrivial": 314,
+    "refused": 1345
+  },
+  "scope": "Fetched JS in V8; finite exact comparisons, not universal physical complexity."
+}

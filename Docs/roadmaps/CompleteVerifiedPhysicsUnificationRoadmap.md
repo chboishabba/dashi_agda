@@ -1,3 +1,9 @@
+## 2026-11-03 future research supplement: the proposed physical (3,1) construction
+
+See [Emergent31QuantumYMKKExactLemmaRoadmap20261103](Emergent31QuantumYMKKExactLemmaRoadmap20261103.md) for the **12-phase, 186-lemma** exact roadmap linking reversible two-boundary histories, operational causal (3,1) emergence, complex J/CCR/Stone/Schrödinger, actual gauge source and physical 4D SU(N) R443/R445/R320/R333, **same-clock OS Hamiltonian**, spacelike 5D KK EFT and lower 2D/3D source tests, with optional positive-G quantum stress/GR channels. It is a **speculative theorem/proof programme**, not a completed physics-unification claim; this document's earlier publication-scope and internal gate authority are unchanged.
+
+The strongest current structural wall is a genuinely selected physical source implementing both P02 clock/metric and P06 OS state, with a kernel-checked physical unitary comparison. The strongest independent Clay wall remains true 4D continuum R443/R445/R320/R333/H6 physical estimates. The newest source-pinned #1444 variable Haar and concrete native bond/codec files have now been selectively copied into #1460 (`7c6b2efd` source pin); the full stack, physical Haar source and exact-head Golden Agda referee remain open. The new P01 TSVF macroscopic single-branch quantum overlap leaves remain open despite finite majority-code analogues.
+
 # Complete And Verified Physics Unification Roadmap
 
 This roadmap plans the path from the current DASHI physics-facing program to a
@@ -801,3 +807,31 @@ W4 source calibration, W5/PDF, W6 runtime, and GR metric recovery.
 After every gate closes, the target claim can become:
 
 > DASHI is complete and verified physics unification.
+
+
+## TOE direct fleet-gap / Balaban convergence implementation plan
+
+Goal: expose the canonical fleet formal-gap receipt directly through the TOE root and Unifier while retaining existing Balaban RG and Ibrahim/Pareto/snowball proof owners.
+
+Reuse: `FleetFormalGapTargetTOEExact`, `BalabanRGTOERegression`, and `BalabanIbrahimParetoSnowballTOEExact`. Add aliases only. Do not create a theorem family.
+
+Preconditions: canonical owners already exist. Invariants: 584 discharged fibres stay discharged; 44 contradiction gaps stay separate; the fleet 58 is not the Yang-Mills Gate-4 58; the three eigen-motif labels are planning labels only; ESD surfaces are read-only; trust escapes remain forbidden. Postcondition: both TOE roots expose the same canonical counts, target-only invariant, and discharged-owner witnesses.
+
+Verification: extend the existing Balaban max-cut validation first, then run the focused TOE referee, preflight, ESD/trust checks, and Agda kernel workflow.
+## 2026-11-08 Moonshine/VOA prerequisite is not a physics-unification promotion
+
+The current original selected Moonshine/VOA phase/lemma/deliverable owner is
+`Docs/support/reference/Y443JMDVNaturalMaxCut20261106.md` in PR #1472.
+Its phases R0, V0, V1, V2, V3 describe, respectively, source audit/dedup,
+actual Leech-orbifold VOA laws, canonical FLM same-object isomorphism,
+true Q80/Monster group and original u/v actions, and the source-filled
+all-state capstone. Only R0 is closed at this update; V0–V2 original
+source-specific proof is not established and V3 exists as a conditional
+compiler. The older original grade-two arithmetic, 196884-dimensional
+sector crosswalk and Griess-operation rigidity must not be reported as
+newly closing the same-object or physical metric/OS requirements.
+
+This is a coordination link, not a replacement for the current physics
+roadmap's W2/W4/W5 or original YM E1/D1/D2/N1/G1 cut. The 5D KK and
+observer geometry claims require the same sourced action, quantum/global
+anomaly data, physical solution, calibrated metric and empirical controls.

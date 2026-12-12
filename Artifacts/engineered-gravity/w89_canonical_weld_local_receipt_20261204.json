@@ -1,0 +1,39 @@
+{
+  "norms": {
+    "areal_mass_bound": [
+      "12/5",
+      "7/5"
+    ],
+    "inverse_lift": [
+      "78/125",
+      "91/250"
+    ],
+    "forward_lift": [
+      "7/10",
+      "1/5"
+    ],
+    "gauge_kinetic_bound": "23/10",
+    "gauge_scalar_bound": "4/5",
+    "two_sided_norm_factor": "3",
+    "radial_common_floor": "131/9000",
+    "common_spatial_floor": "7/500"
+  },
+  "identities": {
+    "radial_coordinate_and_generator": "exact",
+    "linear_vlasov_transport": "exact",
+    "canonical_pairing_and_negative_control": "exact",
+    "maximal_lapse_weak_jet": "exact",
+    "moving_graph_flux": "exact",
+    "F8_principal_flux": "exact",
+    "occupied_edge_augmented_density": "exact"
+  },
+  "archive": {
+    "sha256": "10230abd5e14a03fd5c7692f0329ea598ebf2f6a120978098af32096f0bdcf9e",
+    "git_blob": "bab98a2827d53b3faee373a2941f21426b5b8e1f",
+    "members": 31,
+    "manifest_verified": 29
+  },
+  "native_evolution": false,
+  "nonlinear_stability": false,
+  "physical_admission": false
+}

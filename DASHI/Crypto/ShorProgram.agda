@@ -66,3 +66,5 @@ import DASHI.Crypto.ShorDiscreteLog
 import DASHI.Crypto.RSAShorVulnerabilityBridge
 import DASHI.Crypto.ShorConcreteExamples
 import DASHI.Algebra.Quantum.DASHIShorProductiveJoin
+import DASHI.Crypto.ShorFiniteVectorBornNonnegativeExact
+import DASHI.Crypto.ShorFiniteVectorBornNonnegativeRegression

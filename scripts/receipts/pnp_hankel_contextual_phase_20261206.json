@@ -1,0 +1,17 @@
+{
+  "commit": "a06bca54a46fbf3e957f96091287139492de7247",
+  "blob": "50ed0ca15d610178c5ed230a81b893b8fe151c76",
+  "execution": "V8 same function bodies before commit, not full checkout",
+  "models": 160,
+  "words": 10080,
+  "reduced": 54,
+  "zero": 46,
+  "phaseChecks": 4372,
+  "fields": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "kernel": "not run"
+}

@@ -1,0 +1,123 @@
+{
+  "scope": "SAME_VECTOR_MATERIAL_REASSEMBLY_REFERENCE_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "ed260103da5f5994f5d8c63ff0c121f26ac5a859",
+  "sources": {
+    "causal_vector": {
+      "commit": "d7eb460e88b841b76d2d998a64a1a2b021ec048f",
+      "blob": "209cdbf74e5dc36e1646ff5c32bc7c2b6c049b77"
+    },
+    "material": {
+      "commit": "c8c6f88570ecfd894b844bc3466784168722b998",
+      "blob": "2c597d570c671746c2761cfaf51ae46f8e842169"
+    },
+    "test": {
+      "commit": "ff19f97b2c3a83be177460e8c1086289c453b1aa",
+      "blob": "f675c9501d4d37a855f23b5adb9ff011480b5d00"
+    },
+    "donors": {
+      "multifluid": "8c0ced4e08df4830628429008f358ab54fd14034",
+      "transport": "579dd9d8cd02e53eaef7c0c9e5bed18348aea783",
+      "collision": "7a236d1cc4365e9378883e8b461d59b5bed485a8"
+    },
+    "formal": {
+      "commit": "bfabb603f9c22969a5f1342b6640723540078bf6",
+      "kernel_executed": false
+    }
+  },
+  "states": 19152,
+  "labels": 36,
+  "radial_cell_altitude_m": 120500,
+  "checks": 224,
+  "max_step_residual": 4.237739716431155e-16,
+  "histories": [
+    {
+      "reaction": false,
+      "temperature_start": [
+        800,
+        900
+      ],
+      "temperature_end": [
+        800.0000000102403,
+        900.0000000215302
+      ],
+      "relative_count_change": 0,
+      "collision_start": [
+        [
+          0.0036651890053311033,
+          0.0006851014000160175
+        ],
+        [
+          0.00807942,
+          0.0014414317873786867
+        ]
+      ],
+      "collision_end": [
+        [
+          0.0036651890053692546,
+          0.0006851014000197921
+        ],
+        [
+          0.008079420000162174,
+          0.0014414317873935184
+        ]
+      ],
+      "natural": 0.0007965971350773778,
+      "background_loss": 0.00015806927412957879,
+      "useful": 0,
+      "drag_heat": 1.1259220530840262e-10,
+      "storage": 0.0006385278609481893,
+      "thermal": 1.1259260190854548e-10,
+      "chemical": 0
+    },
+    {
+      "reaction": true,
+      "temperature_start": [
+        800,
+        900
+      ],
+      "temperature_end": [
+        801.2465551970718,
+        901.2477310459935
+      ],
+      "relative_count_change": 0.001199340219950464,
+      "collision_start": [
+        [
+          0.0036651890053311033,
+          0.0006851014000160175
+        ],
+        [
+          0.00807942,
+          0.0014414317873786867
+        ]
+      ],
+      "collision_end": [
+        [
+          0.0036698774718803323,
+          0.0006855688881756873
+        ],
+        [
+          0.008088916072140307,
+          0.001442308282297111
+        ]
+      ],
+      "natural": 0.000796597135070852,
+      "background_loss": 0.00015806927397290287,
+      "useful": 0,
+      "drag_heat": 1.1268631631659066e-10,
+      "storage": 0.0006385278610964779,
+      "thermal": 0.007839939223594161,
+      "chemical": -0.0078399438966139
+    }
+  ],
+  "weak_charge_checked": false,
+  "weak_gradient_modes": 15,
+  "unpaid_weak_charge_norm_C": 0.0000025636056764609165,
+  "limits": [
+    "Two manufactured local volume weights at upper radial slice, not integrated material coverage. Real IGRF background geometry and fixed c reference speed; no physical propagation or material admission.",
+    "Prescribed recombination extents, no rate law or actuator; common temperature and effective neutral, no predictive pressure or transport. Both histories have no intercell transfer and no useful load.",
+    "Same current for field/material work; weak Gauss continuity fails and is rejected when requested. No initial Gauss or full boundary charge ledger certified.",
+    "Energy residual is for manufactured reference, not physical uncertainty or net extraction. Full state does not return.",
+    "Three updated/new source blobs match locally executed files. Local donor functions copied/reconstructed from repository excerpts, not full exact donor modules; same prior IGRF coefficient/profile limitations. No CI, full checkout, Agda kernel or older spatial regression rerun."
+  ],
+  "physical_admission": false
+}

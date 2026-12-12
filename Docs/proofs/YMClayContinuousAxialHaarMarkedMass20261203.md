@@ -1,0 +1,42 @@
+# Continuous SU(2) Haar on the literal two-path axial comparator — 3 December 2026
+
+Reuse the actual faces and two axial paths of scripts/check_ym_active_axial_source_20261203.py (45fd3091). L=2,C=2, fine torus extent 4. Freeze every other link at identity, fix coarse products a,c in SU(2), integrate tail links x,y with continuous normalized SU(2) Haar. Reopened pivots a x^-1,c y^-1. This is the literal frozen-complement axial chart, not nonlinear printed-Q, full complement or active RG history. Unaffected constants cancel in normalization.
+
+There are 23 affected plaquettes: each of four links has six incident faces, shared origin plaquette counted once. Five copies of scalar(a x^-1), six scalar(x), likewise c,y, and shared F=scalar(a x^-1 y c^-1)=x·z, z=y c^-1 a. Adjacent mark G=x_0. Put e=(1,0,0,0), A=6e+5a, B=6e+5c. Thus S=A·x+B·y+x·z, |S|<=23, |F|,|G|<=1. Exact for arbitrary unit a,c. E_Haar S=0, so Jensen gives Z>=1 for every real beta and coarse pair on this frozen chart; NOT a full RG marginal or positive beta-step floor.
+
+For v=A+z, E_x exp(beta v·x)=sum beta^(2m)|v|^(2m)/(4^m m!(m+1)!). Mark F and G via directional derivatives in z and e divided by beta (series defines zero case); FG via second derivative 2m(z·e)|v|^(2m-2)+4m(m-1)(v·z)(v·e)|v|^(2m-4). Use |v|²=|A|²+1+2A·z, multiply by exp(beta B·y), and integrate y monomials using normalized sphere moments: odd exponents vanish, exponent 2h gives prod((2h_i)!/h_i!)/(4^m(m+1)!), m=sum h. Classical Haar/sphere moments and Taylor prior art. Exact rational four-mass series through degree N=18. For P=1,F,G,FG the common absolute remainder is <=4^ceil(23|beta|)(23|beta|)^(N+1)/(N+1)!, since |P|<=1. Enclose (Z I_FG-I_F I_G)/Z² by rational interval arithmetic with positive denominator.
+
+Local timeout-90 execution passed 6432 exact assertions (6400 literal face comparisons, 16 zero-beta coefficients,16 interval checks); local Git blob 4f1e00cd6e8b8a50cadf27ba9df15e3a8775dbb8. Four coarse pairs, two beta values; no all-coarse integration claim. At beta=1/8, rounded outward covariance intervals: (1,1) [.06301824,.06301883], (i,1) [-.00287626,-.00287576], (i,j) [-.00136690,-.00136636], (-1,1) [-.07969727,-.07969671]. Exact endpoints emitted by script. Thus uniform nonnegative conditional covariance on this chart is false, not a refutation of absolute decay. Positive normalization and actual four marked masses now computed for restricted source, not a finite subgroup quadrature. Next actual weld: unfreeze surrounding links and identify literal printed-Q gauge-integrated constraint/history, derive connecting decay and normalized marginal comparison. Beta here is Wilson exponent coefficient, not inverse-coupling increment. No kernel, CI or physical gap promotion.
+
+
+## Arbitrary surrounding links: conditional normalization no longer needs identity complement
+
+On this literal two-path L=2 torus geometry, the 23 affected faces consist of 11 single-tail linear traces in x, 11 in y, and the shared bilinear face. With **any** surrounding fixed SU(2) links and any fixed unit coarse products, unit left/right quaternion multiplication and inversion preserve the Euclidean norm; hence each single-tail trace is a linear functional of norm 1, the shared trace has the form x·Oy for an orthogonal O, and the adjacent mark is g·x for a unit g. The actual coefficients A,B,O,g are extracted from the affected face words by evaluation at unit coordinate quaternions, not fitted. Thus S=A·x+B·y+x·Oy, ||A||,||B||<=11, |S|<=23. The same sphere polynomial and Taylor proof applies with v·g replacing v_0. In particular E_Haar S=0 and Z>=1 for all beta and every fixed complement/coarse pair. If the unaffected action is S0(C), then the axial marginal numerator integrated over complement C is ∫exp(beta S0(C)) Z(C) dC >= ∫exp(beta S0(C)) dC. This is a relative normalization floor on the specified block chart, not the sector-subtracted beta-step floor or the nonlinear printed-Q action. Full covariance must include the covariance of the conditional means: Cov(F,G)=E Cov(F,G|C)+Cov(E[F|C],E[G|C]) under the correct normalized complement law, so pointwise conditional estimates cannot discard the second term.
+
+Extended script (local exact blob 7852713dcd21d52e1a741151efa42f197467675c) executed timeout 90s exit 0: 7296 explicitly counted checks total, including 800 original face comparisons on eight independently assigned rational noncommuting complements and 64 zero-beta/first derivative/interval checks; additional uncounted geometry and orthogonality assertions. Eight general complement enclosures at beta=1/16, degree12, contain both positive and negative values (e.g. case0 [-.006233607,-.006233015], case1 [.015928250,.015928866]). Original degree18 four coarse pairs retained. No claim of full complement integration, no native kernel or CI. The actual next mathematical obligation is the dependence of conditional means and marked connected influence under the full constrained complement law and active source chart.
+
+
+## 2026-12-03 continuation — control the complement covariance without an assumed complement law
+
+Use the previous literal 23-face two-path chart, conditional on all remaining links/coarse products C. Let X,Y be independent uniform S^3 with F=X dot OY, G=g dot X, S=A dot X+B dot Y+F, ||A||,||B||<=11, O orthogonal, ||g||=1. The unaffected Gibbs factor cancels in the conditional normalized law; the actual complement law has density proportional to exp(beta S0(C)) Z_C(beta), not bare Haar. E below denotes the two-tail product Haar.
+
+By sign symmetry and E X_i X_j=delta_ij/4:
+    E S=E F=E G=E(FG)=0,
+    E S^2=(||A||^2+||B||^2+1)/4 <= M=243/4,
+    E(FS)=1/4,
+    E(GS)=g dot A/4,
+    E(FS^2)=A dot OB/8,
+    E(GS^2)=g dot OB/8,
+    E(FGS)=g dot OB/16.
+For example in E FS^2 only 2F(A dot X)(B dot Y) survives; both independent second moments give the factor 2/16. In E GS^2 only 2G(B dot Y)F survives. Orthogonality is used for E F^2=1/4. The first derivative of the F mean is INDEPENDENT of every complement coordinate, not merely bounded.
+
+Put b=|beta|, R2=exp(23b)b^2 M/2, R3=exp(23b)b^3*23M/6. Taylor's integral remainder, |S|<=23 and the second-moment bound give |Z-1|<=R2 and, for a mark of absolute value <=1, a second-order numerator remainder <=R3. Jensen gives Z>=1. With f(C)=E_mu[F|C] and gbar(C)=E_mu[G|C],
+    |f(C)-beta/4| <= D_F=b^2*121/16+R3+(b/4)R2,
+    |gbar(C)| <= D_G=11b/4+11b^2/16+R3.
+The first inequality follows by writing N_F/Z-beta/4=(N_F-beta/4-(beta/4)(Z-1))/Z. The second follows from N_G's two coefficients and Z>=1. These inequalities hold for arbitrary fixed surrounding links and coarse products in this chart. They also hold for every probability mixture of those conditions, in particular the true normalized interacting complement law (as long as the conditional chart is exactly the one proved here).
+
+Cauchy-Schwarz and Var(f)<=E[(f-beta/4)^2] give
+    |Cov_C(f,gbar)| <= D_F D_G = O(b^3) as b->0.
+This improves the naive O(b^2) complement covariance estimate, without independently assuming clustering or ignoring the actual complement law. At b<1/23 use exp(23b)<=1/(1-23b) for exact rational upper bounds. At b=1/128, 1/64, 1/32 the bounds (rounded upward) are 0.000013027, 0.000145958, 0.003745409. These are upper bounds for the second law-of-total-covariance term, not the full covariance. For the first term, the exact leading E_mu[FG|C]=beta*(g dot OB)/16+O(b^2), with error bounded by R2+(11b/16)R2. Hence a finite uniform bound for the first term follows by adding (b/4+D_F)D_G; there is no claim of spatial separation decay. Can clamp D_G by 1 and bound the whole covariance by 1 when the Taylor estimate is worse. Does not prove a small coefficient at the physical weak-coupling trajectory beta->infinity, arbitrary full axial chart, nonlinear printed-Q or absolute all-scale polymer tails.
+
+Executed local independent exact Fraction polynomial moments and finite mixture checks: scripts/check_ym_complement_covariance.py (018a47df), timeout 90s exit 0, 432/432 counted assertions (24 algebraic coefficient sets times 10 identities plus 192 finite synthetic mixture inequalities). Blob 9b3a765d6fef4bd98e7666adfa2f7528d20e5a81 verified remote matches local. This verifies the polynomial algebra and the mixture bound, not numerical integration of the full complement or physical-scale clustering. The analytic bound is derived above for the actual continuous conditional chart.

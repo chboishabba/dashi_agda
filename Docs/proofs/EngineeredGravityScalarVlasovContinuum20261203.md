@@ -1,0 +1,38 @@
+# W47 — Neutral scalar–Vlasov continuum comparator and kinetic symmetry boundary (3 Dec 2026)
+
+Scope: stationary self-consistent collisionless matter and scalar field on flat Einstein-frame spacetime within the selected W41 reduced action. No geometric gauge field, no exact Einstein metric, no actual induced-gravity compactification or physical apparatus. Audit: W46 head 5ab8673acc5bd9065fc8ac129b3027a5543d0551, proof blob ad98dbc95911d97e8d2825d41381890a05ae7fc6; targeted master search for Vlasov stationary carrier distribution returned no hits. Not exhaustive all-PR audit. Prior art: stationary Einstein–Vlasov energy/angular-momentum distributions, Andreasson's review https://doi.org/10.12942/lrr-2011-4, charged axisymmetric stationary Vlasov constructions https://research.chalmers.se/publication/515987/file/515987_Fulltext.pdf; collisionless scalar-coupled Hamiltonian, virial identity and canonical dilations. The specific reduced KK mass attachment and numerical fixtures below are the new local work.
+
+## 1. Kinetic symmetry boundary
+
+In a flat static axisymmetric field (or circular static metric with no meridional/azimuthal kinetic cross terms), let the distribution of each charged species depend only on conserved energy and axial canonical angular momentum. Mechanical meridional momentum reversal leaves both invariants and the momentum integration measure unchanged. Therefore J_s=J_z=0 by odd integration, even with nonzero azimuthal current. This ansatz cannot source W42's nonzero poloidal current. The statement does not exclude additional orbit integrals, a noncircular spacetime, material flows, general collisionless distributions or other field topologies. Charge conservation alone was never a kinetic equation.
+
+## 2. Actual self-consistent scalar-bound continuum reference
+
+Use W46 carrier mass m(q)/m(0)=exp(-q/sqrt(6))*sqrt(1-w+w/b(q)^2), b(q)=1+expm1(sqrt(2/3)q)/f. Fix w=1/2; take equal populations of opposite nonzero compact momentum with the same mass law and opposite geometric charge. In the selected flat 4D truncation set geometric and ordinary gauge fields to zero, and take quadratic vacuum potential mu² q²/2 in dimensionless radial units. The vacuum potential is a deliberate model approximation/choice, not the original full one-loop Casimir function; mu=m_vac R is not set to the W29 Earth range. Use dimensionless momentum/energy in units m(0), radial length R, scalar field q, and absorb particle density and M4 normalization into the positive coefficient C. Dimensionless total energy is measured in M4² R (natural units).
+
+Static energy e=sqrt(m(q)²+|p|²) is a conserved characteristic invariant. Define each population distribution F_+=F_-=C/2*(e_cut-e)_+. The canonical Vlasov equation is exactly satisfied in a static q background because {F(e),e}=0 (weakly at cutoff). Gauge charge and current cancel pointwise. The total scalar source S=integral F*m*m'/e d³p is negative; energy density rho=int F*e and isotropic pressure p_mat=int F*|p|²/(3e). Here F is the sum of the two populations. Solve
+q''+2 q'/r=mu² q+S(q)
+with q'(0)=0, unit support radius, q(1)=qe>0, q'(1)=-(1+mu)qe. Choose e_cut=m(qe)<m(0); unknown amplitude C is solved as part of BVP. Exterior exact q=qe exp[-mu(r-1)]/r, with no particle distribution outside because m(q)>e_cut there. Matching both field and derivative means no surface scalar source. This is a coupled scalar and kinetic equilibrium, not a prescribed density or support complement. There is no nonzero gauge flux and no elastic support mechanism in this reference.
+
+Pressure identity dp_mat/dq=-S follows by integrating p²/(3e) against F(e), integrating by parts in momentum to rewrite p_mat as integral of the primitive of F, then differentiating. Thus grad p_mat=-S grad q, and scalar spatial stress divergence=(Delta q-mu² q) grad q=S grad q. Combined stress is conserved on the flat metric, with vanishing boundary terms at infinity. Scalar energy density=(|grad q|²+mu² q²)/2, scalar spatial trace=-|grad q|²/2-3mu² q²/2. The total tensor has positive energy, obeys DEC for free massive kinetic particles and canonical scalar with nonnegative potential. Total integrated spatial trace vanishes. These facts do not by themselves solve the Einstein constraint/evolution system.
+
+## 3. Restricted stability and first gravitational receiver
+
+A canonical phase-space dilation r->a r, p->p/a preserves particle number and phase-space Casimirs. Transport the scalar as q_a(r)=q(r/a). The total energy on this admissible one-parameter family is
+H(a)=int F(r,p) sqrt(m(q(r))²+p²/a²) d³r d³p + a E_grad + a³ E_vac.
+H'(1)=E_grad+3E_vac-int F p²/e=0 by the virial. H''(1)=int F(3p²/e-p⁴/e³)+6E_vac>0. This is an exact positive dilation curvature, not full radial or nonradial Vlasov spectral/orbital stability. The full energy-Casimir second variation must allow nonuniform perturbations and gravitational constraints; no proof is supplied.
+
+At leading gravitational order the complete conserved flat stress is a legitimate input to the W34 static linearized tensor lapse potential. With 8pi G4 M4²=1, dimensionless active density is rho+3p_mat-mu²q². Total active integral equals total energy E by the virial. For r>=1, the exterior active tail is negative, so the enclosed active mass equals E+2pi mu qe² exp[-2mu(r-1)]. The leading tensor lapse gradient is that mass divided by 8pi r². A neutral p5=0 Jordan receiver also has scalar lapse gradient -q'/sqrt(6)>0. Both forces are inward on the reference exterior; this is a scalar-attractive source, not gravity shielding or repulsion. This first tensor response excludes backreaction on distribution and scalar equilibrium. E/(4pi) is reference compactness, not an exact ADM mass ratio.
+
+## 4. Executed numerical evidence
+
+scripts/check_engineered_gravity_w47_vlasov.py actually ran locally with OPENBLAS_NUM_THREADS=1 timeout 90 python, exit 0. Refined two BVP tolerances (1e-6,1e-8) for each of six configurations f in {1,.3,.1}, mu in {.2,1}, qe=.01f. Fixed 48-point momentum quadrature; 2001 radial samples for moments, and independent exterior tail quadrature. Maximum refined BVP RMS residual 9.992e-9; maximum relative comparison across tolerances for central q, density amplitude and energy 5.163e-10; maximum integrated radial flux residual 1.112e-11; pressure Ward finite-difference residual 2.558e-9; integrated virial residual relative to total energy 9.255e-14. These are numerical diagnostics, not interval bounds or independent momentum-quadrature convergence. Six positive dilation curvatures. Reference compactness and edge scalar/tensor acceleration magnitude ratios:
+f=1,mu=.2: .01544049, .63415193
+f=1,mu=1: .03435727, .47460695
+f=.3,mu=.2: .00215768, 1.36172515
+f=.3,mu=1: .00481846, 1.01576240
+f=.1,mu=.2: .00028521, 3.43415783
+f=.1,mu=1: .00063893, 2.55383512
+No physical length/energy calibration, fitted scalar coupling, nonlinear gravity or actual gauge-current realization. The f=.1 examples have small reference compactness; this does not certify local metric perturbation error or full solution continuation.
+
+Local git hash-object b1868c22c1a25e3a8a0ba2d75fc0eff3f930250b independently matches remote checker blob. No earlier W46 replay, CI or formal kernel acceptance. Next P0: use this actual neutral continuum as a baseline for Einstein constraint and equilibrium continuation with full recovered vacuum potential and physical normalization; separately assess nonzero-current kinetic/material ensembles and full constrained stability. Do not transplant neutral scalar binding into W42 as a gauge-support solution. Retain all 12 programmes/36 terminal gates; no physical promotion.

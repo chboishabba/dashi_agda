@@ -1,0 +1,12 @@
+{
+  "result": {
+    "reference": 4225,
+    "reflection": 4160,
+    "invalid": 4225,
+    "local": 1053,
+    "conductor": 1755,
+    "tail": 10
+  },
+  "core": "14ae4b7c169db40d849a78ab129b4988e5d00361",
+  "scope": "Executed JavaScript BigInt independent audit on native original matrices; not Rust/Agda/Lean acceptance."
+}
