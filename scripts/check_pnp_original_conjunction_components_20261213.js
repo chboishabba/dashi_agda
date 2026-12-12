@@ -41,11 +41,19 @@ function campaign(C,S,P){
  }
  return {cases,assignments,positive,empty,unknown,refused,controls};
 }
-function coverFallback(Q,C,K,H,cap,width=3){
+function coverFallback(Q,C,K,H,cap,width=3,sparse=true){
  const B=new K.Work(cap),done=(status,extra={})=>({status,work:cap-B.left,...extra});
  try{
  const n=Q.cols.length,R=Q.rows,rows=Array.from({length:R},()=>[]);B.pay(1+n+R);
- for(let v=0;v<n;v++){let m=Q.cols[v];for(let j=0;j<R;j++){B.pay();if(m>>BigInt(j)&1n)rows[j].push(v+1)}}
+ if(sparse){
+ // Reopen sparse incidence from original Cook owner and port provenance.
+ for(let v=0;v<n;v++){
+  const m=Q.meta[v],o=Q.N[m.node];let mask=0n;
+  const add=j=>{B.pay(1+Math.ceil(R/32));if(j<0||j>=R||mask>>BigInt(j)&1n)throw Error("Cook incidence");mask|=1n<<BigInt(j);rows[j].push(v+1)};
+  add(o.id);for(const q of o.ports){const bit=q.side?m.out:m.args[q.port];add(q.r+(q.side?bit:1-bit))}
+  if(mask!==Q.cols[v])throw Error("Cook sparse provenance");
+ }
+ }else for(let v=0;v<n;v++){let m=Q.cols[v];for(let j=0;j<R;j++){B.pay();if(m>>BigInt(j)&1n)rows[j].push(v+1)}}
  const F=[];for(let a of rows){B.pay(1+a.length*a.length);if(!a.length)return done("UNKNOWN");F.push(a);for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)F.push([-a[i],-a[j]])}
  const replay=1+n+R+Q.p.nodes.length+Q.p.occ.length;B.pay(replay);
  const z=H.hyperTrade(K,n,{F},B.left,{quotient:true,cover:true,coverCore:true,coverFirst:true,coverMinCore:true,coverTie:true,coverReplay:true,coverScalarScore:true,coverOwnedForces:true,coverDeltaCore:true,coverPublicationWindow:64,coverDeferredProof:true,coverSparseCore:true,coverPackedDegrees:true,coverPackedAdjacency:true,coverRecycle:true,coverMemo:64,coverCellCompose:true,coverWidthGate:true,coverCoreWidth:3,coverF3Algebraic:Math.min(2000000,B.left),coverF3AlgebraicWidth:width,coverF3Recursive:8});B.pay(z.work);
