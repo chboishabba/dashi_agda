@@ -96,7 +96,7 @@ function policyCampaign(C,K,H,A){let out=[];for(let n of [4,8,16,32]){let fs=[];
 
 function rankContractCampaign(C,K,H,A){
  let seed=318,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let stats={cases:0,inhabited:0,baselineWitnesses:0,contractWitnesses:0,rankSteps:0,strictDrops:0,baselineWork:0,contractWork:0,allowance:1500000,refusals:0};
+ let stats={cases:0,inhabited:0,baselineWitnesses:0,contractWitnesses:0,rankSteps:0,strictDrops:0,baselineWork:0,contractWork:0,plainWork:0,plainWitnesses:0,fastWork:0,fastRankDrops:0,allowance:1500000,refusals:0};
  for(let t=0;t<80;t++){
   let n=2+rand(6),fs=[];for(let j=0;j<3+rand(7);j++){
    let a=[2,rand(n)],b=[2,rand(n)];fs.push([7,rand(2)?a:[5,a],rand(2)?b:[5,b]])
@@ -104,17 +104,19 @@ function rankContractCampaign(C,K,H,A){
   let Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),vs=[...new Set(Q.p.occ)],sat=false;
   for(let i=0;i<2**vs.length;i++)if(C.lift(Q,new Map(vs.map((v,j)=>[v,i>>j&1])))!==null)sat=true;
   const old=A.coverFallback(Q,C,K,H,1500000,3,true,"early",false),
-    next=A.coverFallback(Q,C,K,H,1500000,3,true,"early",true);
-  for(const z of [old,next]){
+    next=A.coverFallback(Q,C,K,H,1500000,3,true,"early",true),
+    plain=A.coverFallback(Q,C,K,H,1500000,3,true,"early","plain"),
+    fast=A.coverFallback(Q,C,K,H,1500000,3,true,"early","fast");
+  for(const z of [old,next,plain,fast]){
    if(z.work>1500000)throw Error("cap");
    if(z.status==="WITNESS"&&(C.lift(Q,z.x)===null||!sat))throw Error("original replay");
   }
-  if(old.status==="WITNESS"&&next.status!=="WITNESS")throw Error("qualified witness regression");
+  if(old.status==="WITNESS"&&[next,plain,fast].some(z=>z.status!=="WITNESS"))throw Error("qualified witness regression");
   stats.cases++;stats.inhabited+=sat;stats.baselineWitnesses+=old.status==="WITNESS";
   stats.contractWitnesses+=next.status==="WITNESS";stats.rankSteps+=next.rankReceipt?.steps.length??0;
-  stats.strictDrops+=next.rankReceipt?.strictDrops??0;stats.baselineWork+=old.work;stats.contractWork+=next.work;
+  stats.strictDrops+=next.rankReceipt?.strictDrops??0;stats.baselineWork+=old.work;stats.contractWork+=next.work;stats.plainWork+=plain.work;stats.plainWitnesses+=plain.status==="WITNESS";stats.fastWork+=fast.work;stats.fastRankDrops+=fast.rankReceipt?.strictDrops??0;
  }
- if(stats.strictDrops<1||stats.contractWork<=stats.baselineWork)throw Error("negative performance control");
+ if(stats.strictDrops<1||stats.contractWork<=stats.baselineWork||stats.plainWork>=stats.baselineWork||stats.plainWitnesses!==stats.baselineWitnesses)throw Error("negative performance control");
  return stats
 }
 
