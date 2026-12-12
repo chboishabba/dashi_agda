@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+<title id="title">Physical intensity on an original Wilson bridge</title><desc id="desc">A stationary eigenfunction square is exactly recovered from two time-separated endpoint copies. Conditional integration retains the collective score. Local radial and angular response is measured by temporal innovation, not a universal sign.</desc>
+<rect width="1000" height="440" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#1e293b">
+<text x="26" y="33" font-size="23" font-weight="bold">Move the physical intensity through the actual transfer</text>
+<text x="26" y="58" font-size="14">Stationary bridge, with the original positive Wilson transfer and its vacuum normalization.</text>
+<rect x="26" y="79" width="948" height="189" rx="9" fill="white" stroke="#cbd5e1"/>
+<rect x="50" y="111" width="190" height="70" rx="7" fill="#e8eef4"/><text x="145" y="138" font-size="16" text-anchor="middle" font-weight="bold">Past endpoint</text><text x="145" y="160" font-size="14" text-anchor="middle">f(X−n)</text>
+<rect x="405" y="106" width="190" height="80" rx="7" fill="#dff0ec"/><text x="500" y="133" font-size="16" text-anchor="middle" font-weight="bold">Central slice</text><text x="500" y="154" font-size="14" text-anchor="middle">original score A(X₀)</text><text x="500" y="173" font-size="12" text-anchor="middle">conditional intensity f²</text>
+<rect x="760" y="111" width="190" height="70" rx="7" fill="#e8eef4"/><text x="855" y="138" font-size="16" text-anchor="middle" font-weight="bold">Future endpoint</text><text x="855" y="160" font-size="14" text-anchor="middle">f(X+n)</text>
+<path d="M405 146 H240 M595 146 H760" stroke="#64748b" stroke-width="2"/><path d="M240 146 l10 -5 v10 z M760 146 l-10 -5 v10 z" fill="#64748b"/><text x="322" y="137" font-size="13" text-anchor="middle">Pⁿ</text><text x="677" y="137" font-size="13" text-anchor="middle">Pⁿ</text>
+<text x="500" y="218" font-size="16" font-weight="bold" text-anchor="middle">E[f(X−n) f(X+n) | X₀] = λ²ⁿ f(X₀)²</text>
+<text x="500" y="242" font-size="13" text-anchor="middle">The endpoint product retains the full signed response when the middle is integrated.</text>
+<rect x="26" y="286" width="459" height="114" rx="8" fill="white" stroke="#cbd5e1"/><text x="46" y="312" font-size="16" font-weight="bold">Local radial / angular channel</text><text x="46" y="337" font-size="14">Exact rotation and radial integration by parts</text><text x="46" y="358" font-size="14">→ temporal innovation of the physical eigenfunction.</text><text x="46" y="380" font-size="12" fill="#475569">Small for a fixed inventory under the moment assumptions.</text>
+<rect x="505" y="286" width="469" height="114" rx="8" fill="white" stroke="#cbd5e1"/><text x="525" y="312" font-size="16" font-weight="bold">Retained collective channel</text><text x="525" y="337" font-size="14">Score integrated on the actual bridge, correlated</text><text x="525" y="358" font-size="14">with the two physical endpoints.</text><text x="525" y="380" font-size="12" fill="#475569">Its sign and growing-volume budget remain unpaid.</text>
+<text x="26" y="425" font-size="13" fill="#475569">No stationary-to-periodic substitution or physical mass-gap conclusion.</text>
+</g></svg>
