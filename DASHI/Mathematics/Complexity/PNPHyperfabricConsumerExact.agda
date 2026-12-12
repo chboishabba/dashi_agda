@@ -1557,3 +1557,47 @@ module IndependentPortProduct (Factor : Set)
     (∀ x → Accept f x → ⊥) → Section → ⊥
   emptyFactor f empty section =
     empty (proj₁ (section f)) (proj₂ (section f))
+
+
+-- Wide exact-one seam: integer prefix payments, not a parity bank.
+-- A final payment of one bounds every intermediate payment by one.
+-- Each local carry is uniquely determined by its previous value and
+-- literal payment. The actual source/gate incidence weld is separate.
+module ExactOneCarrySeam where
+  open JointMatchingSlack using (total)
+  open ScopedMatchingBudget using (prefixBound)
+
+  data Carry : Nat → List Nat → Nat → Set where
+    done : ∀ {n} → Carry n [] n
+    step : ∀ {before x next xs end} →
+      before + x ≡ next → Carry next xs end →
+      Carry before (x ∷ xs) end
+
+  traceSum : ∀ {before xs end} → Carry before xs end →
+    before + total xs ≡ end
+  traceSum {before} done = +-identityʳ before
+  traceSum (step {before} {x} {next} {xs} eq rest) =
+    trans (sym (+-assoc before x (total xs)))
+      (trans (cong (λ n → n + total xs) eq) (traceSum rest))
+
+  traceBuild : ∀ before xs → Carry before xs (before + total xs)
+  traceBuild before [] =
+    subst (Carry before []) (sym (+-identityʳ before)) done
+  traceBuild before (x ∷ xs) =
+    subst (Carry before (x ∷ xs)) (+-assoc before x (total xs))
+      (step refl (traceBuild (before + x) xs))
+
+  boundedByFinal : ∀ {before xs end} → Carry before xs end → before ≤ end
+  boundedByFinal {before} {xs} t =
+    subst (λ n → before ≤ n) (traceSum t)
+      (prefixBound before (total xs))
+
+  exactOneFromCarry : ∀ {xs} → Carry zero xs 1 → total xs ≡ 1
+  exactOneFromCarry = traceSum
+
+  carryFromExactOne : ∀ xs → total xs ≡ 1 → Carry zero xs 1
+  carryFromExactOne xs h = subst (Carry zero xs) h (traceBuild zero xs)
+
+  nextUnique : ∀ before x a b →
+    before + x ≡ a → before + x ≡ b → a ≡ b
+  nextUnique before x a b ha hb = trans (sym ha) hb
