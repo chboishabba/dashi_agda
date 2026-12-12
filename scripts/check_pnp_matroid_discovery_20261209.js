@@ -222,5 +222,32 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000){
  }catch(e){if(e===stop)return out("UNKNOWN",{reason:"budget"});throw e}
 }
 
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction};
+
+function productiveRankCampaign(){
+ let seed=3691213;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
+ let stats={cases:0,assignments:0,inhabited:0,forced:0,duplicate:0,strictDrops:0,completed:0,refusals:0,none:0};
+ function truth(ids,rows,want){let count=0,witness=null,n=ids.length;for(let mask=0;mask<2**n;mask++){
+  let cover=new Set(),ok=true;for(let i=0;i<n;i++)if(mask>>i&1){for(let j of rows[ids[i]]){if(cover.has(j)){ok=false;break}cover.add(j)}if(!ok)break}
+  if(ok&&cover.size===want.size&&[...want].every(j=>cover.has(j))){count++;witness ??=ids.filter((_,i)=>mask>>i&1)}
+ }return {count,witness}}
+ for(let t=0;t<1200;t++){
+  const n=2+rnd(7),m=1+rnd(7),ids=Array.from({length:n},(_,i)=>i+1),rows={};
+  for(let i of ids)rows[i]=Array.from({length:m},(_,j)=>j).filter(()=>rnd(5)<2);
+  if(t%3===0&&n>2)rows[ids[n-1]]=rows[ids[0]].slice();
+  const want=new Set(ids.flatMap(i=>rows[i])),cut=new Set(ids.filter(()=>rnd(2))),z=productiveRankReduction(ids,rows,cut,1000000);
+  if(z.status==="UNKNOWN")throw Error("campaign budget");
+  const ref=truth(ids,rows,want),residual=truth(z.active,rows,new Set(z.remainingRows));
+  if(Boolean(ref.count)!==Boolean(residual.count)||z.status==="WITNESS"&&!ref.count)throw Error("productive source preservation");
+  if(residual.witness){let x=[...z.chosen,...residual.witness],cover=new Set();for(let i of x)for(let j of rows[i]){if(cover.has(j))throw Error("reopening overlap");cover.add(j)}
+   if(cover.size!==want.size||[...want].some(j=>!cover.has(j)))throw Error("original reopening")}
+  if(z.steps.some(e=>e.after>e.before))throw Error("rank");
+  for(let cap of [0,1,2,5,20]){let q=productiveRankReduction(ids,rows,cut,cap);if(q.work>cap)throw Error("cap");if(q.status==="UNKNOWN")stats.refusals++}
+  stats.cases++;stats.assignments+=2**n;stats.inhabited+=!!ref.count;stats.forced+=z.steps.filter(x=>x.kind==="forced").length;stats.duplicate+=z.steps.filter(x=>x.kind==="duplicate").length;stats.strictDrops+=z.steps.filter(x=>x.rankDrop>0).length;stats.completed+=z.status==="WITNESS";stats.none+=!z.steps.length;
+ }
+ const ids=[1,2,3,4],rows={1:[0,1],2:[0,1],3:[1,2],4:[2]},z=productiveRankReduction(ids,rows,new Set([1,3]),1000000);
+ if(z.steps[0].kind!=="duplicate"||z.steps[0].rankDrop!==1||z.status!=="WITNESS")throw Error("strict rank drop control");
+ return stats
+}
+
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,productiveRankCampaign};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
