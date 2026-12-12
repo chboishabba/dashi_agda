@@ -11,6 +11,9 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Data.Integer using (ℤ; _+_; _-_; _*_; +_)
 open import Data.Integer.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:-_; _:*_; con; _:=_)
+import Base369 as Base
+import DASHI.Foundations.Base369TriTruthField as F3
+open import Relation.Binary.PropositionalEquality using (cong; trans)
 import DASHI.Foundations.SSPTritCarrier as S
 import DASHI.Codec.BalancedTritBitFibre as B
 import DASHI.Cognition.PNF.X369TernarySupportOrientationConsumerExact as O
@@ -102,3 +105,63 @@ commonScoreCancels g x y =
 
 -- Actual source FFT unary score is common; this does not establish
 -- FP32 equality, learned FFN descent, mixture or arbitrary recurrence.
+
+-- Arithmetic residue chart, distinct from semantic TriTruth encoding.
+residue : S.SSPTrit → Base.TriTruth
+residue S.sspNegOne = Base.tri-high
+residue S.sspZero = Base.tri-low
+residue S.sspPosOne = Base.tri-mid
+
+unresidue : Base.TriTruth → S.SSPTrit
+unresidue Base.tri-low = S.sspZero
+unresidue Base.tri-mid = S.sspPosOne
+unresidue Base.tri-high = S.sspNegOne
+
+negative : S.SSPTrit → ℤ
+negative x = support x - positive x
+
+vacancy : S.SSPTrit → ℤ
+vacancy x = (+ 1) - support x
+
+addMaskValue : S.SSPTrit → S.SSPTrit → ℤ
+addMaskValue x y =
+  (positive x * vacancy y + vacancy x * positive y + negative x * negative y) -
+  (negative x * vacancy y + vacancy x * negative y + positive x * positive y)
+
+addMaskCorrect : ∀ x y → addMaskValue x y ≡ value (unresidue (F3.triAdd (residue x) (residue y)))
+addMaskCorrect S.sspNegOne S.sspNegOne = refl
+addMaskCorrect S.sspNegOne S.sspZero = refl
+addMaskCorrect S.sspNegOne S.sspPosOne = refl
+addMaskCorrect S.sspZero S.sspNegOne = refl
+addMaskCorrect S.sspZero S.sspZero = refl
+addMaskCorrect S.sspZero S.sspPosOne = refl
+addMaskCorrect S.sspPosOne S.sspNegOne = refl
+addMaskCorrect S.sspPosOne S.sspZero = refl
+addMaskCorrect S.sspPosOne S.sspPosOne = refl
+
+mulMaskCorrect : ∀ x y → signedLane x y ≡ value (unresidue (F3.triMul (residue x) (residue y)))
+mulMaskCorrect S.sspNegOne S.sspNegOne = refl
+mulMaskCorrect S.sspNegOne S.sspZero = refl
+mulMaskCorrect S.sspNegOne S.sspPosOne = refl
+mulMaskCorrect S.sspZero S.sspNegOne = refl
+mulMaskCorrect S.sspZero S.sspZero = refl
+mulMaskCorrect S.sspZero S.sspPosOne = refl
+mulMaskCorrect S.sspPosOne S.sspNegOne = refl
+mulMaskCorrect S.sspPosOne S.sspZero = refl
+mulMaskCorrect S.sspPosOne S.sspPosOne = refl
+
+-- One actual carry step. Euclidean division supplies c+t=r+2q.
+-- Lean mirror supplies the scan and remainder bounds.
+carryReassociate : ∀ (R P c t : ℤ) → (R + P * c) + P * t ≡ R + P * (c + t)
+carryReassociate R P c t =
+  solve 4 (λ R P c t → ((R :+ P :* c) :+ P :* t) := (R :+ P :* (c :+ t))) refl R P c t
+
+carrySplit : ∀ (R P r q : ℤ) → R + P * (r + (+ 2) * q) ≡ (R + P * r) + ((+ 2) * P) * q
+carrySplit R P r q =
+  solve 4 (λ R P r q → (R :+ P :* (r :+ con (+ 2) :* q)) := ((R :+ P :* r) :+ (con (+ 2) :* P) :* q)) refl R P r q
+
+carryStepInvariant : ∀ (R P c t r q : ℤ) → c + t ≡ r + (+ 2) * q →
+  (R + P * c) + P * t ≡ (R + P * r) + ((+ 2) * P) * q
+carryStepInvariant R P c t r q eq =
+  trans (carryReassociate R P c t)
+    (trans (cong (λ n → R + P * n) eq) (carrySplit R P r q))
