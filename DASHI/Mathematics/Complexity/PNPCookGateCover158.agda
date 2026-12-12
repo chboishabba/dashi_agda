@@ -431,3 +431,130 @@ module DenseBank164 where
   falseRootFlag : digit (rootGuardStep false false false false) +
     triple (digit (rootGuardStep false false true false)) ≡ zero
   falseRootFlag = refl
+
+
+-- Original signed occurrence monotonicity, with exactly certified
+-- complementary sibling subtrees treated as semantically constant.
+module SignedPins164 where
+  data LeB : Bool → Bool → Set where
+    bottom : ∀ b → LeB false b
+    top : LeB true true
+
+  reflB : ∀ b → LeB b b
+  reflB false = bottom false
+  reflB true = top
+
+  antiNot : ∀ {a b} → LeB a b → LeB (Cook.notBool b) (Cook.notBool a)
+  antiNot (bottom false) = top
+  antiNot (bottom true) = bottom true
+  antiNot top = bottom false
+
+  monoAnd : ∀ {a b c d} → LeB a b → LeB c d →
+    LeB (Cook.andBool a c) (Cook.andBool b d)
+  monoAnd (bottom b) h = bottom _
+  monoAnd top h = h
+
+  monoOr : ∀ {a b c d} → LeB a b → LeB c d →
+    LeB (Cook.orBool a c) (Cook.orBool b d)
+  monoOr (bottom false) h = h
+  monoOr (bottom true) h = toTop _
+    where
+      toTop : ∀ b → LeB b true
+      toTop false = bottom true
+      toTop true = top
+  monoOr top h = top
+
+  Signed : Bool → Bool → Bool → Set
+  Signed true a b = LeB a b
+  Signed false a b = LeB b a
+
+  signedRefl : ∀ s b → Signed s b b
+  signedRefl false b = reflB b
+  signedRefl true b = reflB b
+
+  signedNot : ∀ s {a b} → Signed (Cook.notBool s) a b →
+    Signed s (Cook.notBool a) (Cook.notBool b)
+  signedNot false h = antiNot h
+  signedNot true h = antiNot h
+
+  signedAnd : ∀ s {a b c d} → Signed s a b → Signed s c d →
+    Signed s (Cook.andBool a c) (Cook.andBool b d)
+  signedAnd false h k = monoAnd h k
+  signedAnd true h k = monoAnd h k
+
+  signedOr : ∀ s {a b c d} → Signed s a b → Signed s c d →
+    Signed s (Cook.orBool a c) (Cook.orBool b d)
+  signedOr false h k = monoOr h k
+  signedOr true h k = monoOr h k
+
+  andOpp : ∀ b → Cook.andBool b (Cook.notBool b) ≡ false
+  andOpp false = refl
+  andOpp true = refl
+
+  oppAnd : ∀ b → Cook.andBool (Cook.notBool b) b ≡ false
+  oppAnd false = refl
+  oppAnd true = refl
+
+  orOpp : ∀ b → Cook.orBool b (Cook.notBool b) ≡ true
+  orOpp false = refl
+  orOpp true = refl
+
+  oppOr : ∀ b → Cook.orBool (Cook.notBool b) b ≡ true
+  oppOr false = refl
+  oppOr true = refl
+
+  -- The constructors consume original syntax; a cancellation may
+  -- ignore exactly the two occurrences in the matched original pair.
+  data Compatible (x y : Cook.Assignment) (s : Bool) :
+      Cook.BooleanFormula → Set where
+    var : ∀ i → Signed s (x i) (y i) → Compatible x y s (Cook.formulaVar i)
+    con : ∀ b → Compatible x y s (Cook.constant b)
+    neg : ∀ {f} → Compatible x y (Cook.notBool s) f →
+      Compatible x y s (Cook.negate f)
+    and : ∀ {f g} → Compatible x y s f → Compatible x y s g →
+      Compatible x y s (Cook.conjunction f g)
+    or : ∀ {f g} → Compatible x y s f → Compatible x y s g →
+      Compatible x y s (Cook.disjunction f g)
+    cancelAndL : ∀ i → Compatible x y s
+      (Cook.conjunction (Cook.formulaVar i) (Cook.negate (Cook.formulaVar i)))
+    cancelAndR : ∀ i → Compatible x y s
+      (Cook.conjunction (Cook.negate (Cook.formulaVar i)) (Cook.formulaVar i))
+    cancelOrL : ∀ i → Compatible x y s
+      (Cook.disjunction (Cook.formulaVar i) (Cook.negate (Cook.formulaVar i)))
+    cancelOrR : ∀ i → Compatible x y s
+      (Cook.disjunction (Cook.negate (Cook.formulaVar i)) (Cook.formulaVar i))
+
+  monotone : ∀ {x y s f} → Compatible x y s f →
+    Signed s (Cook.evaluate f x) (Cook.evaluate f y)
+  monotone (var i h) = h
+  monotone {s = s} (con b) = signedRefl s b
+  monotone {s = s} (neg h) = signedNot s (monotone h)
+  monotone {s = s} (and h k) = signedAnd s (monotone h) (monotone k)
+  monotone {s = s} (or h k) = signedOr s (monotone h) (monotone k)
+  monotone {x = x} {y = y} {s = s} (cancelAndL i)
+    rewrite andOpp (x i) | andOpp (y i) = signedRefl s false
+  monotone {x = x} {y = y} {s = s} (cancelAndR i)
+    rewrite oppAnd (x i) | oppAnd (y i) = signedRefl s false
+  monotone {x = x} {y = y} {s = s} (cancelOrL i)
+    rewrite orOpp (x i) | orOpp (y i) = signedRefl s true
+  monotone {x = x} {y = y} {s = s} (cancelOrR i)
+    rewrite oppOr (x i) | oppOr (y i) = signedRefl s true
+
+  trueUp : ∀ {a b} → LeB a b → a ≡ true → b ≡ true
+  trueUp (bottom b) ()
+  trueUp top h = refl
+
+  pinWitness : ∀ {x y f} → Compatible x y true f →
+    Cook.evaluate f x ≡ true → Choice y f true
+  pinWitness {y = y} {f = f} h p =
+    substChoice (trueUp (monotone h) p) (choiceComplete y f)
+    where
+      substChoice : ∀ {a b} → a ≡ b → Choice y f a → Choice y f b
+      substChoice refl c = c
+
+
+  -- Every coherent original complementary pair has unequal inputs.
+  -- The incompatible rows 00 and 11 are never used by choiceComplete.
+  pairInputsDiffer : ∀ b → b ≡ Cook.notBool b → LeB true false
+  pairInputsDiffer false ()
+  pairInputsDiffer true ()
