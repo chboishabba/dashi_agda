@@ -150,8 +150,53 @@ function makeDual(sup,R,V,pay,options,weighted){
  }
  return {scopes,stats,inspect,allows,apply,undo,root}
 }
+function phaseQuotient(P,active,live,deg,post,sup,pay){
+ const V=active.length,R=live.length,colour=new Int8Array(V).fill(-1),groups=[],colGroup=new Int32Array(V).fill(-1),W=1+Math.ceil((R+V)/32);pay(2*V);
+ for(let v=0;v<V;v++){pay();if(!active[v]||colour[v]>=0)continue;
+  const g=groups.length,parts=[[],[]],Q=[v];colour[v]=0;colGroup[v]=g;
+  for(let i=0;i<Q.length;i++){let x=Q[i],c=colour[x];pay();parts[c].push(x);
+   for(const r of sup[x]){pay();if(!live[r]||deg[r]!==2)continue;
+    for(const y of post[r]){pay();if(!active[y]||y===x)continue;
+     if(colour[y]>=0){if(colour[y]===c)return {dead:true}}
+     else{colour[y]=1-c;colGroup[y]=g;Q.push(y)}
+    }
+   }
+  }
+  groups.push({parts,paired:Q.length>1});
+ }
+ let commonOwner=new Int32Array(R).fill(-1),virtual=[],paired=0,commonRows=0,removed=0;pay(R);
+ for(let g=0;g<groups.length;g++){
+  const G=groups[g],choices=[];if(G.paired)paired++;
+  for(const part of G.paired?G.parts:[G.parts[0]]){
+   let mask=0n,ok=true,rows=[];
+   for(const v of part){pay(W);if(mask&P.cols[v]){ok=false;break}mask|=P.cols[v];for(const r of sup[v]){pay();rows.push(r)}}
+   if(ok)choices.push({g,part,mask,rows})
+  }
+  if(!choices.length&&G.paired)return {dead:true};
+  if(G.paired){
+   let common=choices[0].mask;for(const c of choices){pay(W);common&=c.mask}
+   for(const r of choices[0].rows){pay(W);if(common>>BigInt(r)&1n){if(commonOwner[r]>=0&&commonOwner[r]!==g)return {dead:true};commonOwner[r]=g;commonRows++}}
+   G.common=common;
+  }
+  virtual.push(...choices)
+ }
+ if(!paired)return {skip:true};
+ // Drop any virtual option touching a row inevitably paid by another
+ // paired component. Keep one private selector per paired group, even
+ // if one phase remains or all its original rows are common.
+ virtual=virtual.filter(c=>{for(const r of c.rows){pay();if(commonOwner[r]>=0&&commonOwner[r]!==c.g){removed++;return false}}return true});
+ const ids=virtual.map((_,i)=>i+1),rows=[],sourceRow=new Map(),sel=new Map();pay(ids.length);
+ for(let r=0;r<R;r++){pay();if(live[r]&&commonOwner[r]<0){sourceRow.set(r,rows.length);rows.push([])}}
+ for(let g=0;g<groups.length;g++){pay();if(groups[g].paired){sel.set(g,rows.length);rows.push([])}}
+ const cols=virtual.map(()=>0n),CW=1+Math.ceil((rows.length+cols.length)/32);
+ for(let i=0;i<virtual.length;i++){const c=virtual[i];for(const r of c.rows){pay();if(sourceRow.has(r)){let j=sourceRow.get(r);pay(CW);rows[j].push(i+1);cols[i]|=1n<<BigInt(j)}}
+  if(sel.has(c.g)){let j=sel.get(c.g);pay(CW);rows[j].push(i+1);cols[i]|=1n<<BigInt(j)}
+ }
+ if(rows.some(r=>!r.length))return {dead:true};
+ return {P:{status:"ADMITTED",ids,rows,cols},lift:virtual.map(c=>c.part),paired,commonRows,removed};
+}
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
- let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0};
+ let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0};
  let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
@@ -216,6 +261,18 @@ function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOp
    if(!remain){if(dual&&!dual.allows(chosen))throw Error('valid cover exceeds verified budget');return null}
    if(dual&&dualOptions.rootAfter){pay();if(nodes===dualOptions.rootAfter){const w=dual.root();if(w){globalWitness=w;return null}}}
    if(dual){const z=dual.inspect(active,live,chosen,remain,nodes,deg);if(z?.dead)return fail();if(z?.suffix){chosen.push(...z.suffix);return null}}
+   if(chartOptions?.port&&remain<=chartOptions.port.maxRows&&nodes%chartOptions.port.period===1%chartOptions.port.period){
+    const spend=(n=1)=>{pay(n);chart.portWork+=n};chart.portCalls++;
+    const z=phaseQuotient(P,active,live,deg,post,sup,spend);
+    if(z.dead){chart.portDead++;return fail()}
+    if(!z.skip){chart.portComponents+=z.paired;chart.portCommon+=z.commonRows;chart.portRemoved+=z.removed;
+     const allowance=Math.min(cap-work,chartOptions.port.cap);const q=sparseReopen(z.P,allowance,seed,false,10,24,null,{equalPhase:true});spend(q.work);
+     if(q.status==='WITNESS'){let mask=0n,suffix=[];for(let i=0;i<z.lift.length;i++){spend(W);if(BigInt(q.witness)>>BigInt(i)&1n)for(const v of z.lift[i]){spend(W);ck(active[v]&&!(mask&P.cols[v]),'port lift');mask|=P.cols[v];suffix.push(v)}}
+      let target=0n;for(let r=0;r<R;r++){spend(W);if(live[r])target|=1n<<BigInt(r)}ck(mask===target,'port original suffix');chosen.push(...suffix);chart.portWitness++;return null
+     }
+     if(q.reason==='exhausted without published proof'){chart.portDead++;return fail()}
+    }
+   }
    if(mode===3&&chosen.length){for(const c of byVar[chosen.at(-1)]){pay(W);if((c&selected)===c){hits++;return c}}}
    if(mode===1){pay(W);if(memo.has(covered)){hits++;return 0n}}
    let r=-1,d=Infinity;
@@ -615,5 +672,5 @@ function campaign(K,L,options={}){
   out.push({k:a.k,t:a.t,n:a.n,clauses:a.F.length,normalization:work,ingress:P.work,...r,witness:undefined})
  }return out
 }
-module.exports={repair,sparseReopen,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
+module.exports={repair,sparseReopen,phaseQuotient,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
