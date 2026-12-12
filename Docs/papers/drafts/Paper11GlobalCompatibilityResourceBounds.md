@@ -944,3 +944,8 @@ Controlling obligations unchanged: C1 leafOpen uniform productive-child selectio
 ### Original syntax-seam acquisition — 13 December 2026
 
 [Proof and campaign](../../proofs/PNPCanonicalSyntaxSeam20261213.md). Actual canonical source-tree boundary B_v retains exactly variable labels shared with the exterior. Child union S retains every common label, then projects to B_v with original backpointer and C.lift replay. Exact by subtree induction; table row work <=4 n 2^j (j=max |S|<=2 max |B|) plus polynomial key/count overhead, explicit width guard UNKNOWN. This can pay arbitrarily many repeated variables on bounded-width actual syntax seams. 414 fixtures, 70826 row checks, 128-label positive/negative chain controls with width2; no universal width or literal clock. Concurrent ca622c0f unate scheduling retained unchanged; future composition with polarity fixation. C1 open C2 partial H1/H2/S1 open, no native/CI/kernel.
+
+
+### Original signed pins + syntax-seam composition (13 December 2026)
+
+[Proof and campaign](../../proofs/PNPCanonicalPinnedSyntaxSeam20261213.md). Actual complementCuts and unatePins now compose with the existing canonical seam before width preflight, removing pinned/cut-only occurrences while preserving original IDs and witness replay. Live boundary widths never increase; wide monotone repeated-label families through128 reduce to width0, including contradictory complementary-cut control. 514 fixtures; source-level opt-in, original default unchanged. No universal width bound, literal clock or C1 closure.

@@ -1,13 +1,14 @@
 "use strict";
 // Actual canonical Cook tree, boundary-variable relation, original lift.
 const ck=(p,m)=>{if(!p)throw Error(m)};
-function solve(Q,C,cap=20){
+function solve(Q,C,cap=20,policy=null){
  if(!Number.isInteger(cap)||cap<0||cap>20)throw RangeError('explicit width cap must be an integer in [0,20]');
- const P=Q.p,total=new Map();for(let v of P.occ)total.set(v,(total.get(v)||0)+1);
+ const P=Q.p,total=new Map(),pins=policy?policy.unatePins(Q):new Map(),cuts=policy?policy.complementCuts(Q):new Map();
+ function count(i){if(cuts.has(i))return;let n=P.nodes[i];if(n.t===2&&!pins.has(n.label))total.set(n.label,(total.get(n.label)||0)+1);for(let j of n.kids)count(j)}count(P.root);
  const info=[],tables=[];let width=0,joinWidth=0,work=0;
  function build(i){
-  const n=P.nodes[i],children=n.kids.map(build),cnt=new Map();
-  if(n.t===2)cnt.set(n.label,1);for(let u of children)for(let [v,c] of u.cnt)cnt.set(v,(cnt.get(v)||0)+c);
+  const n=P.nodes[i],children=cuts.has(i)?[]:n.kids.map(build),cnt=new Map();
+  if(n.t===2&&!pins.has(n.label))cnt.set(n.label,1);for(let u of children)for(let [v,c] of u.cnt)cnt.set(v,(cnt.get(v)||0)+c);
   const B=[...cnt.keys()].filter(v=>cnt.get(v)<total.get(v)).sort((a,b)=>a-b);width=Math.max(width,B.length);
   const S=[...new Set(children.flatMap(u=>u.B))].sort((a,b)=>a-b);joinWidth=Math.max(joinWidth,S.length);
   const h={i,n,B,S,cnt,children};info[i]=h;return h;
@@ -18,7 +19,8 @@ function solve(Q,C,cap=20){
  function fill(h){
   h.children.forEach(fill);let T=new Map(),n=h.n;
   const put=(k,b,w)=>{let pair=T.get(k)||[null,null];if(pair[b]===null)pair[b]=w;T.set(k,pair)};
-  if(n.t===2){for(let b=0;b<2;b++){put(h.B.length?String(b):"",b,{bit:b});work++;}}
+  if(cuts.has(h.i)){put("",cuts.get(h.i),{});work++;}
+  else if(n.t===2){for(let b of pins.has(n.label)?[pins.get(n.label)]:[0,1]){put(h.B.length?String(b):"",b,{bit:b});work++;}}
   else if(n.t===3||n.t===4){put("",n.t===4?1:0,{});work++;}
   else each(h.S,x=>{
    const k=key(h.B,x),u=h.children[0],v=h.children[1],ka=key(u.B,x),kb=v?key(v.B,x):"",a=tables[u.i].get(ka),b=v?tables[v.i].get(kb):[{},null];
@@ -28,8 +30,8 @@ function solve(Q,C,cap=20){
  }
  fill(root);
  if(!tables[root.i].get("")?.[1])return {status:"EMPTY",width,joinWidth,work};
- const x=new Map();function back(h,k,b){let w=tables[h.i].get(k)[b];ck(w!==null,"trace");if(h.n.t===2){let v=h.n.label;ck(!x.has(v)||x.get(v)===w.bit,"shared variable");x.set(v,w.bit);}else if(h.children.length){back(h.children[0],w.ka,w.i);if(h.children.length===2)back(h.children[1],w.kb,w.j);}}
- back(root,"",1);ck(C.lift(Q,x)!==null,"original exact-cover lift");return {status:"WITNESS",width,joinWidth,work,x};
+ const x=new Map(pins);function back(h,k,b){let w=tables[h.i].get(k)[b];ck(w!==null,"trace");if(h.n.t===2){let v=h.n.label;ck(!x.has(v)||x.get(v)===w.bit,"shared variable");x.set(v,w.bit);}else if(h.children.length){back(h.children[0],w.ka,w.i);if(h.children.length===2)back(h.children[1],w.kb,w.j);}}
+ back(root,"",1);for(let v of P.occ)if(!x.has(v))x.set(v,0);ck(C.lift(Q,x)!==null,"original exact-cover lift");return {status:"WITNESS",width,joinWidth,work,x};
 }
 function campaign(C){
  let seed=917523,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},cases=0,positive=0,empty=0,work=0,maxW=0,maxJ=0,guards=0,chain=[];
