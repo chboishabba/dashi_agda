@@ -53,10 +53,14 @@ function contract(S,x,region,cap=1000000,opt={},externalPay=()=>{},prepared=null
    let D=new Map([["0:0",{mask:0n,w:0,cost:0,trace:0n}]]),liveRet=retire;
    for(let j=0;j<bucket.length;j++){
     let N=new Map(),due=liveRet&~future[j];liveRet&=~due;
-    for(let a of D.values())for(let b of bucket[j].M.values()){
+    let right=bucket[j],index=null;
+    if(due&&opt.indexed!==false){index=new Map();for(let b of right.M.values()){pay(W);let key=b.mask&due;if(!index.has(key))index.set(key,[]);index.get(key).push(b)}}
+    for(let a of D.values()){
+     pay(W);let choices=index?(index.get(due&~a.mask)??[]):right.M.values();
+     for(let b of choices){
      pay(W);joins++;if(a.mask&b.mask)continue;let mask=a.mask|b.mask;if(due&~mask)continue;let w=a.w+b.w;if(!uniform&&w>weight)continue;
      put(N,{mask:mask&~due,w,cost:a.cost+b.cost,trace:a.trace|b.trace})
-    }
+    }}
     D=N;peak=Math.max(peak,D.size);if(!D.size)return result("REFUSED",{reason:"empty exact contraction",conflict:history});
    }
    ck(!liveRet,"retirement consumed");todo&=~retire;steps++;insert(D,history)
@@ -78,7 +82,7 @@ function campaign(){
   let z=contract(S,x,region,1e7,{states:65536});ck(z.status!=="UNKNOWN"&&(z.status==="POINT")===(best<Infinity),"exact contraction completeness");
   if(z.status==="POINT"){ck(z.cost===best,"minimum distance");T.hits++}else T.refused++;
   if(z.work>0){ck(contract(S,x,region,z.work-1,{states:65536}).status==="UNKNOWN","short cap");T.caps++}
-  T.queries++;T.sources++;T.joins+=z.joins;T.peak=Math.max(T.peak,z.peak)
+  let raw=contract(S,x,region,1e7,{states:65536,indexed:false});ck(raw.status===z.status&&(z.status!=="POINT"||raw.cost===z.cost),"indexed complement equality");T.rawJoins=(T.rawJoins??0)+raw.joins;T.queries++;T.sources++;T.joins+=z.joins;T.peak=Math.max(T.peak,z.peak)
  }return T
 }
 
