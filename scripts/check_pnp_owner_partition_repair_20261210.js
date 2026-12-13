@@ -82,7 +82,7 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function makeDual(sup,R,V,pay,options,weighted){
- const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0,dualRootCalls:0,dualRootWitness:0};
+ const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0,dualRootCalls:0,dualRootWitness:0,exchangeCalls:0,exchangeMoves:0,exchangeWitness:0,exchangeWork:0};
  const spend=(n=1)=>{pay(n);stats.dualWork+=n};
  if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{},root:()=>null};
  const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{},root:()=>null};coords.push(a.map((r,i)=>r-i*k))}
@@ -119,6 +119,7 @@ function makeDual(sup,R,V,pay,options,weighted){
    let w=Array(k).fill(0);spend(k);stats.dualRootCalls++;
    let z=weighted(k,coords,A,p,q,w,spend);
    if(z&&z.counts.every(x=>x===1)){stats.dualRootWitness++;return z.chosen}
+   if(z&&options.rootExchange){let left=options.rootExchange.cap;const stop=Symbol();try{stats.exchangeCalls++;let a=require('./check_pnp_joint_matching_dual_20261212.js').exchange(k,coords,A,p,q,z.chosen,(n=1)=>{if(n>left)throw stop;spend(n);left-=n;stats.exchangeWork+=n},options.rootExchange.length);stats.exchangeMoves+=a.moves;if(!a.debt){stats.exchangeWitness++;stats.dualRootWitness++;return a.chosen}}catch(e){if(e!==stop)throw e}}
   }return null
  }
  function inspect(active,live,chosen,remain,nodes,deg){
@@ -787,7 +788,7 @@ function originalWitness(n,F,cap,L,dualOptions=null){
    if(P.status!=="ADMITTED")return stop("UNKNOWN",{reason:P.reason??"unsupported exact-one ingress"});
    if(replay>cap-work)throw "budget";
    const z=sparseReopen(P,cap-work-replay,1590369,false,10,24,dualOptions);pay(z.work);
-   stats.search=z.work;stats.nodes=z.nodes;stats.rootWitness=z.dualRootWitness??0;
+   stats.search=z.work;stats.nodes=z.nodes;stats.rootWitness=z.dualRootWitness??0;stats.exchangeCalls=z.exchangeCalls??0;stats.exchangeMoves=z.exchangeMoves??0;stats.exchangeWitness=z.exchangeWitness??0;stats.exchangeWork=z.exchangeWork??0;
    if(z.status!=="WITNESS")return stop("UNKNOWN",{reason:z.reason??"no published original witness"});
    const w=BigInt(z.witness);for(let i=0;i<P.ids.length;i++)x[P.ids[i]-1]=Number(w>>BigInt(i)&1n);
   }
