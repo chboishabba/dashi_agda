@@ -2915,5 +2915,15 @@
     "validation": "1192 exact rational assertions PASS, checker blob 48f497dd48fe5a3879982a0df321fcf637d0db61; Lean scalar source only; no continuous Wilson integration/kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMatchedDyadicTransportTG123": {
+    "entryHead": "98523344cc5cb0c0e45f59ce49e7c9c9b86a4ec7",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MatchedDyadicTransport20261214.md",
+    "derived": "MD1–6 matched-padding same-period signed norm, actual full-column private covariance Schur, exact retained/private/contact dyadic variance expenditure.",
+    "remaining": "Uniform late-normalized retained signed variance drop and relative private/contact expenditure, or alternative direct B2/L5. Source, group, same-H and acceptance unchanged.",
+    "validation": "15459 exact rational assertions PASS; checker blob 8dbad71d0c1aa8e768664d3f24861a34cf061733; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
