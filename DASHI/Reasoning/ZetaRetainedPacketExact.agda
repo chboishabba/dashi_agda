@@ -6,7 +6,7 @@ module DASHI.Reasoning.ZetaRetainedPacketExact where
 -- 10.1017/CBO9780511626265; Serre DOI 10.1007/978-1-4684-9458-7.
 -- No analytic zeta, physical, or Monster same-object promotion.
 open import DASHI.Core.Prelude using
-  (⊤; tt; ⊥; Σ; _×_; _,_; []; _∷_; _≡_; refl; sym; cong)
+  (Bool; true; false; ⊤; tt; ⊥; Σ; _×_; _,_; []; _∷_; _≡_; refl; sym; cong)
 open import Data.Rational.Base using (ℚ; 1ℚ; _+_; _-_; -_)
 open import Data.Rational.Tactic.RingSolver using (solve)
 import DASHI.Algebra.TriadicDepthOneCharacters as P
@@ -18,6 +18,9 @@ import DASHI.Cognition.PNF.X369TernarySupportOrientationConsumerExact as S
 import DASHI.Analysis.ZetaIrrationalFibreCommutingSquareBidiExact as Z
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
 import DASHI.Reasoning.CoherentRetainedPacketExact as R
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
+import DASHI.Core.ObserverFactorizedRefinementExact as Factor
+import DASHI.Core.QueryFactorisationSufficiency as Query
 
 pairSum : L.add C.zeta C.zetaSquared ≡ C.embedRational (- 1ℚ)
 pairSum = refl
@@ -227,3 +230,64 @@ faceCompleteFirst P.phase2 P.phase2 P.phase2 = refl
 
 differentFaceSectors : face P.phase0 P.phase0 P.phase0 ≡ P.phase1 → ⊥
 differentFaceSectors ()
+
+------------------------------------------------------------------------
+-- Consumer minimum on the actual phase action: the unit flag is
+-- sufficient for its present question, but not its transported question.
+-- Two queries suffice and force separation of all three phases.
+-- This is the exponent-zero unit flag, NOT the SSP scalar-zero label.
+------------------------------------------------------------------------
+unitFlag : P.C3Phase → Bool
+unitFlag P.phase0 = true
+unitFlag P.phase1 = false
+unitFlag P.phase2 = false
+
+nextUnitFlag : P.C3Phase → Bool
+nextUnitFlag x = unitFlag (step advance x)
+
+unitNotFutureSufficient : Descent.ConsumerSufficient unitFlag nextUnitFlag → ⊥
+unitNotFutureSufficient safe = impossible (safe P.phase1 P.phase2 refl)
+  where
+    impossible : false ≡ true → ⊥
+    impossible ()
+
+unitProfile : P.C3Phase → Bool × Bool
+unitProfile x = unitFlag x , nextUnitFlag x
+
+profileReflects : (x y : P.C3Phase) → unitProfile x ≡ unitProfile y → x ≡ y
+profileReflects P.phase0 P.phase0 e = refl
+profileReflects P.phase0 P.phase1 ()
+profileReflects P.phase0 P.phase2 ()
+profileReflects P.phase1 P.phase0 ()
+profileReflects P.phase1 P.phase1 e = refl
+profileReflects P.phase1 P.phase2 ()
+profileReflects P.phase2 P.phase0 ()
+profileReflects P.phase2 P.phase1 ()
+profileReflects P.phase2 P.phase2 e = refl
+
+data UnitQuestion : Set where current next : UnitQuestion
+
+unitQuestions : Query.InquiryQuestionFamily P.C3Phase UnitQuestion
+unitQuestions = Query.inquiryQuestionFamily (λ _ → Bool)
+  (λ { current → unitFlag ; next → nextUnitFlag })
+
+profileSufficient : Query.StaticSufficient unitQuestions unitProfile
+profileSufficient = Query.staticSufficient λ
+  { current → Query.factorsThrough (λ { (x , y) → x }) (λ _ → refl)
+  ; next → Query.factorsThrough (λ { (x , y) → y }) (λ _ → refl) }
+
+-- Every observer sufficient for the two actual questions must retain
+-- all three distinctions. No function extensionality or quotient axiom.
+twoQuestionsForceSeparation : ∀ {Code : Set} (observe : P.C3Phase → Code) →
+  Query.StaticSufficient unitQuestions observe →
+  (x y : P.C3Phase) → observe x ≡ observe y → x ≡ y
+twoQuestionsForceSeparation observe sufficient x y same =
+  profileReflects x y (pairEqual (equal current) (equal next))
+  where
+    equal : (q : UnitQuestion) →
+      Query.ask unitQuestions q x ≡ Query.ask unitQuestions q y
+    equal q = trans (Query.factorisation (Query.factorFor sufficient q) x)
+      (trans (cong (Query.quotientAnswer (Query.factorFor sufficient q)) same)
+        (sym (Query.factorisation (Query.factorFor sufficient q) y)))
+    pairEqual : ∀ {a b c d : Bool} → a ≡ c → b ≡ d → (a , b) ≡ (c , d)
+    pairEqual refl refl = refl
