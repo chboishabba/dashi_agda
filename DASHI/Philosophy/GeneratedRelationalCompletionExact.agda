@@ -29,6 +29,8 @@ import DASHI.Codec.TriadicPAdicCodec as K
 import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Pants
 import DASHI.Reasoning.TypedHyperfabricCore as H
 import DASHI.Reasoning.TrialecticProductiveJoinDescentExact as Trial
+import DASHI.Reasoning.TrialecticNativeSeamCompositionExact as Weld
+import DASHI.Reasoning.RelationalBranchCobordismGeometry as Branch
 import DASHI.Philosophy.ConditionalPredicationTrialecticAcquisitionExact as Pred
 import DASHI.Core.QueryFactorisationSufficiency as Query
 import DASHI.Core.IrigarayLabialRelationalCarrierExact as I
@@ -239,6 +241,35 @@ assembleEncounter rule before face seam = record
   ; retainedFace = face
   ; exactFace = refl
   }
+
+-- The old assembly accepts independently supplied receipts. This stronger
+-- constructor instead builds the actual incidence-compatible section from
+-- the native source and the ENTIRE productive trialectic state.
+module SameObject (View : Set) where
+  module W = Weld.Productive View
+
+  build : (rule : XY.DialecticInteractionRule) (k : L.Kernel5)
+    (face : Trial.TrialecticDescentState View)
+    (channel : W.Payload → Branch.BranchChannel) →
+    NativeEncounter (W.section rule (k , face)) rule k face
+  build rule k face channel =
+    assembleEncounter rule k face (W.glueSection (W.section rule (k , face)) channel)
+
+  -- This relates the old receipt to the actual output of the new section,
+  -- rather than relying on equality of receipt names or types alone.
+  resultIsActual : (rule : XY.DialecticInteractionRule) (k : L.Kernel5)
+    (face : Trial.TrialecticDescentState View)
+    (channel : W.Payload → Branch.BranchChannel) →
+    NativeStep.result (NativeEncounter.stepReceipt (build rule k face channel)) ≡
+    proj₁ (H.vertexValue (W.section rule (k , face)) W.output)
+  resultIsActual rule k face channel = refl
+
+  faceIsActual : (rule : XY.DialecticInteractionRule) (k : L.Kernel5)
+    (face : Trial.TrialecticDescentState View)
+    (channel : W.Payload → Branch.BranchChannel) →
+    NativeEncounter.retainedFace (build rule k face channel) ≡
+    proj₂ (H.vertexValue (W.section rule (k , face)) W.output)
+  faceIsActual rule k face channel = refl
 
 noEdgeOnlyFace :
   Query.FactorsThrough Pred.faceQuestions Pred.edges Pred.faceQuestion → ⊥
