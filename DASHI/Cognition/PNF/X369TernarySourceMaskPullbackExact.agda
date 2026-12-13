@@ -281,3 +281,46 @@ fixturePathReopens Kink.insufficient = refl
 fixturePathReopens Kink.recruited = refl
 fixturePathReopens Kink.selected = refl
 fixturePathReopens Kink.overloaded = refl
+
+-- Coefficient-side / trace-side contraction is a reindexing of the
+-- original compatible pair, not a different solution family. Attach to
+-- the existing field chart (tri-low is field zero, NOT SSP -1).
+open import Agda.Builtin.Sigma using (Σ; _,_; fst; snd)
+
+coefficientToTraceFibre : ∀ {C Z : Set} {valid : C → Z → Set} →
+  Σ C (λ c → Σ Z (valid c)) → Σ Z (λ z → Σ C (λ c → valid c z))
+coefficientToTraceFibre (c , (z , p)) = z , (c , p)
+
+traceFibreToCoefficient : ∀ {C Z : Set} {valid : C → Z → Set} →
+  Σ Z (λ z → Σ C (λ c → valid c z)) → Σ C (λ c → Σ Z (valid c))
+traceFibreToCoefficient (z , (c , p)) = c , (z , p)
+
+coefficientTraceRoundtrip : ∀ {C Z : Set} {valid : C → Z → Set}
+  (p : Σ C (λ c → Σ Z (valid c))) →
+  traceFibreToCoefficient {valid = valid}
+    (coefficientToTraceFibre {valid = valid} p) ≡ p
+coefficientTraceRoundtrip (c , (z , p)) = refl
+
+traceCoefficientRoundtrip : ∀ {C Z : Set} {valid : C → Z → Set}
+  (p : Σ Z (λ z → Σ C (λ c → valid c z))) →
+  coefficientToTraceFibre {valid = valid}
+    (traceFibreToCoefficient {valid = valid} p) ≡ p
+traceCoefficientRoundtrip (z , (c , p)) = refl
+
+-- Total relational lift of a selected recurrent update. The latent
+-- counterfactual T result for r=0 cannot change the original history.
+routeBlend : Base.TriTruth → Base.TriTruth → Base.TriTruth → Base.TriTruth
+routeBlend r t h = F3.triAdd (F3.triMul r t)
+  (F3.triMul (F3.triAdd F3.triOne (F3.triNeg (F3.triMul r r))) h)
+
+routeBlendInactive : ∀ t h → routeBlend Base.tri-low t h ≡ h
+routeBlendInactive t h = F3.triAdd-identityˡ h
+
+routeBlendPositive : ∀ t h → routeBlend Base.tri-mid t h ≡ t
+routeBlendPositive t h =
+  trans (cong (F3.triAdd t) (F3.triMul-zeroˡ h)) (F3.triAdd-identityʳ t)
+
+routeBlendNegative : ∀ t h → routeBlend Base.tri-high t h ≡ F3.triMul Base.tri-high t
+routeBlendNegative t h =
+  trans (cong (F3.triAdd (F3.triMul Base.tri-high t)) (F3.triMul-zeroˡ h))
+    (F3.triAdd-identityʳ (F3.triMul Base.tri-high t))
