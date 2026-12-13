@@ -2825,5 +2825,15 @@
     "validation": "3092 exact rational/integer local controls PASS; matched checker blob, local visual inspected; Lean scalar source only, no full Wilson integration/kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSeparatorMarkHessianTG114": {
+    "entryHead": "33bafad0ebc1c2c59dff141d1fe6f78ea4d12b67",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408SeparatorMarkHessian20261214.md",
+    "derived": "SM1–6 exact BC5 endpoint-normalized signed Schur identity, mark-weighted conditional score Gram and interior cancellation, relative direct-tail budget on stated denominator calendar, complete signed C3 Hessian and moving-mark conditional cubic response.",
+    "remaining": "Collective conditional score covariance and cubic response relative to D_j at physical clock; moving late-witness normalization and strict common B2/L5 margin open. No auxiliary Hessian gap substituted.",
+    "validation": "2064 exact rational assertions PASS; executed checker blob 844725de52877bbb0a6ea3aefefc41edf68fb664; visual inspected; Lean scalar source only, no full Wilson integration/kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

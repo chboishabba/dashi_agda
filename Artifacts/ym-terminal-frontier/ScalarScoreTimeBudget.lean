@@ -1466,3 +1466,27 @@ theorem generatedHessianNumerator (z za zb zab eh : ℝ) (hz : z ≠ 0) :
   <;> ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG114 SM3 signed subtraction on the common BC5 denominator.
+The weighted conditional score Gram and endpoint differentiation are
+analytical premises, not asserted by this scalar lemma. -/
+theorem separatorSignedSchur (hu hv cu cv r : ℝ) :
+    (hu-r*hv)-(cu-r*cv) = (hu-cu)-r*(hv-cv) := by
+  ring
+
+/-- A relative tail budget with a common positive normalization. -/
+theorem separatorRelativeTail (x y d r a b : ℝ)
+    (hd : 0 < d) (hr : 0 ≤ r)
+    (hx : |x| ≤ a*d) (hy : |y| ≤ b*d) :
+    |x-r*y|/d ≤ a+r*b := by
+  apply (div_le_iff₀ hd).2
+  calc
+    |x-r*y| ≤ |x| + |r*y| := by
+      simpa [sub_eq_add_neg, abs_neg] using abs_add_le x (-(r*y))
+    _ = |x| + r*|y| := by rw [abs_mul, abs_of_nonneg hr]
+    _ ≤ a*d + r*(b*d) := add_le_add hx (mul_le_mul_of_nonneg_left hy hr)
+    _ = (a+r*b)*d := by ring
+
+end DASHI.YM.ScalarScoreTime
