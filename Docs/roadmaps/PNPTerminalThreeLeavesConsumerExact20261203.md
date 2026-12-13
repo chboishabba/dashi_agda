@@ -2817,3 +2817,8 @@ P0: C1 relative reopening and literal source integration paid at tested scope; a
 ### Defect-directed matching frontier (13 December 2026)
 
 [Exact fixed-pair boundary and actual original dense campaign](../proofs/PNPScopedMatchingBudget20261212.md#defect-directed-collective-acquisition-and-exact-fixed-pair-boundary-13-december-2026). C1 scoped matching advance: complete fixed-pair colour transfer, verified Hall barrier on failure, bounded-cost candidate owner-cycle closure without fixed length restriction, combined original receiver. Exact remaining tripartite gap is affordable pair change across that Hall barrier; general C1 still open. Six dense digests first-node, 1544003 charged work; finite controls only. C2/H1/H2/S1 unchanged.
+
+
+### Hall max-cut frontier (13 December 2026)
+
+[Source theorem and qualification](../proofs/PNPScopedMatchingBudget20261212.md#hall-rectangle-max-cut-and-crossing-acquisition-13-december-2026). The scoped fixed-pair Hall obstruction now generates a valid original rectangle capacity independently of the pair choice; exact weighted assignment and bounded conditioned crossing attach to existing receiver. 401 small/fresh inhabited stalls and 58 larger sparse inhabited stalls recovered;650 replayed source duals; dense six first-node cost unchanged. The remaining uniform acquisition lemma is not paid by these bounded successes; arbitrary Cook source still requires an affordable successful cover or productive choice. C2 whole-run physical clock and H1/H2/S1 unchanged. Source-written formal owners, no kernel/default promotion.
