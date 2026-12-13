@@ -198,6 +198,25 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   let chosen=[];for(let i=0;i<C.length;i++){pay();if(z.x>>BigInt(i)&1n)chosen.push(i)}bestBad=0;return result("WITNESS",{chosen,route:z.route??"contraction",cost:z.cost,attempts:z.attempts,largest:z.largest,peak:z.peak,updated:z.updated,eligibleCount:z.eligibleCount})
  }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
 }
+
+function structuredCampaign(){
+ let result=[];
+ for(let b of [4,16,64,128]){
+  let n=3*b,C=[],x=0n;for(let i=0;i<b;i++){C.push([i,b+i,2*b+i],[i,b+(i+1)%b,2*b+(i+1)%b]);x|=1n<<BigInt(2*i+(i%2))}
+  let discovery=0,pay=(v=1)=>discovery+=v,A=Rank.chart(n,C,b,pay,new Set(Array.from({length:b},(_,i)=>i))),S=Transport.source(A,pay),R=new Set(S.F.map((_,i)=>i));
+  let z=contract(S,x,R,10000000,{states:65536});ck(z.status==="POINT"&&z.cost===b/2,"connected cycle minimum");
+  result.push({family:"connected ring",n,factors:b,ambient:"2^"+b,minimum:z.cost,peak:z.peak,work:z.work+discovery,joins:z.joins})
+ }
+ for(let b of [1,4,16,32]){
+  let n=6*b,C=[],x=0n,anchorRows=new Set();
+  for(let h=0;h<b;h++){anchorRows.add(6*h+1);for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){let id=C.length;C.push([6*h+i,6*h+j,6*h+k]);if(i===0&&j===1&&k===2||i===0&&j===3&&k===4)x|=1n<<BigInt(id)}}
+  let discovery=0,pay=(v=1)=>discovery+=v,A=Rank.chart(n,C,2*b,pay,anchorRows),S=Transport.source(A,pay),R=new Set(S.F.map((_,i)=>i));
+  let min=0;for(let h=0;h<b;h++){let v=Infinity;for(let i=20*h;i<20*h+20;i++)for(let j=i+1;j<20*h+20;j++){if(new Set(C[i].concat(C[j])).size!==6)continue;let y=1n<<BigInt(i)|1n<<BigInt(j),d=new Set();for(let u=20*h;u<20*h+20;u++)if((x^y)>>BigInt(u)&1n)d.add(S.owner[u]);v=Math.min(v,d.size)}min+=v}
+  let z=contract(S,x,R,10000000,{states:65536});ck(z.status==="POINT"&&z.cost===min,"independent block minimum");
+  result.push({family:"independent six-row blocks",n,blocks:b,solutions:"10^"+b,minimum:z.cost,peak:z.peak,work:z.work+discovery,joins:z.joins})
+ }return result
+}
+
 function wideCampaign(){
  let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
  for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
@@ -205,5 +224,5 @@ function wideCampaign(){
  }return results
 }
 
-module.exports={contract,campaign,release,acquire,wideCampaign,exteriorCore,coreCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),core:coreCampaign(),wide:wideCampaign()}));
+module.exports={contract,campaign,release,acquire,wideCampaign,exteriorCore,coreCampaign,structuredCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),core:coreCampaign(),structured:structuredCampaign(),wide:wideCampaign()}));
