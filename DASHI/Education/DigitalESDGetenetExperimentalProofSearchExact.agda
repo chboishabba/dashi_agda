@@ -25,6 +25,7 @@ import DASHI.Reasoning.BlockedImplicationExperimentBackpropExact as Backprop
 import DASHI.Reasoning.LogicalPromotionExperimentBackpropExact as Promotion
 import DASHI.Education.DigitalESDStudyResultPNFProofSearchExact as ResultSearch
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
+import DASHI.Core.AttributedSourceCore as Attr
 import DASHI.Core.PredictionEnvelopeExact as Envelope
 import DASHI.Core.DiscriminatorSynthesisExact as Discriminator
 import DASHI.Core.SequentialConsumerExperimentPlannerExact as Sequential
@@ -204,3 +205,138 @@ module OmittedPair {Hidden Panel : Set}
 -- worst-case query count for deterministic exact direct-coordinate
 -- queries, NOT for arbitrary encodings, weighted queries or cost.
 -- Full finite certificate remains executable Python, not a kernel proof.
+
+
+-- Actual citation re-entry calibration; new source readings, not independent
+-- human review or SourceAuditAdmission. All offsets below are page-local
+-- Unicode scalar ranges in the retained PDF's PyMuPDF page.get_text output.
+-- The canonical UTF-8 text carrier is a distinct derived manifestation.
+eadySource : Attr.AttributedSource
+eadySource = Attr.mkDOISource
+  "Michelle J. Eady; Corinne A. Green; Holly Capocchiano"
+  "Shifting the Delivery but Keeping the Focus: A Reflection on Ensuring Quality Teacher Preparation during a Pandemic"
+  "Education Sciences 11(8), 401" "2021" "10.3390/educsci11080401"
+  "https://doi.org/10.3390/educsci11080401" Attr.academicArticleSource
+  "Getenet et al. citation uses; abstract, sections 2, 4, 6, 7; author reflection and feedback, not population-wide causal proof"
+  Attr.publicAttribution
+
+pelliccioneSource : Attr.AttributedSource
+pelliccioneSource = Attr.mkDOISource
+  "Lina Pelliccione; Valerie Morey; Rebecca Walker; Chad Morrison"
+  "An evidence-based case for quality online initial teacher education"
+  "Australasian Journal of Educational Technology 35(6), 64-79" "2019"
+  "10.14742/ajet.5513" "https://doi.org/10.14742/ajet.5513"
+  Attr.academicArticleSource
+  "Publisher abstract reviewed; cohort demographics and achievement, full-method extraction still open"
+  Attr.publicAttribution
+
+eadyAnalyticsSource : Attr.AttributedSource
+eadyAnalyticsSource = Attr.mkDOISource
+  "Michelle J. Eady; Corinne A. Green; David Fulcher; Tim Boniface"
+  "Using learning analytics to redesign core pedagogy subjects: a case in point"
+  "Journal of Further and Higher Education 46(2), 246-257"
+  "2021 online / 2022 issue" "10.1080/0309877X.2021.1905156"
+  "https://doi.org/10.1080/0309877X.2021.1905156" Attr.academicArticleSource
+  "Reference 17 in Eady et al. 2021 sections 4 and 6; abstract/identity only, related project, not assumed independent"
+  Attr.publicAttribution
+
+eadyDesign : Design.StudyDesignReceipt
+eadyDesign = Design.studyDesignReceipt
+  "Eady-Green-Capocchiano-2021-reflection" Design.practitionerSynthesis
+  "One second-year ITE core subject at UOW; regular anonymous evaluation; 14 volunteer interviews from distinct 2020 project"
+  "Course adaptation across cohorts, not randomized allocation"
+  "Previous and revised delivery modes described; no controlled comparator estimate extracted"
+  "Student feedback, course design, reported learning experiences; staff confidence discussed in abstract"
+  "No complete participant-flow or nonresponse audit performed"
+  "No controlled adjustment established"
+  "Reported work-integrated learning tasks and online module changes"
+  "No multiplicity audit performed"
+  "Qualitative reported feedback; not a single causal effect estimate"
+  "Uncertainty remains contextual; no fabricated confidence interval"
+  "One subject and pandemic-related context; wider claims require additional sources"
+  Design.respondent Design.validityUnassessed Design.validityUnassessed
+  "DOI 10.3390/educsci11080401, abstract, sections 3-6, 6.2-6.3"
+
+eadyEvidence : Design.EvidenceReceipt
+eadyEvidence = Design.evidenceReceipt
+  "eady-2021-source-reentry-preliminary" eadyDesign
+  (Attr.canonicalURL eadySource)
+  "Discussion of challenges and adaptations; anonymous evaluations and fourteen volunteer interviews; both positive and negative feedback; not a survey of teacher educator competence."
+  "Public PDF text inspected; screenshot of target feedback pages unavailable"
+  "Getenet occurrence -> exact bibliography entry PDF p22 chars 254-495 -> Eady source -> methods/results -> reference 17"
+  "DASHI preliminary source-specific coding, not independent reviewer"
+  "Keep actual scope, outcome, time and source lineage; raw analysis not reproduced."
+
+pelliccioneDesign : Design.StudyDesignReceipt
+pelliccioneDesign = Design.studyDesignReceipt
+  "Pelliccione-Morey-Walker-Morrison-2019-abstract" Design.observationalQuantitative
+  "2008 graduate teachers in fully online ITE cohorts 2012-2018 at one Australian university"
+  "No randomized assignment established by abstract"
+  "No controlled comparative design established by abstract"
+  "Reported demographic and academic achievement data"
+  "Graduate cohort selection; attrition/retention details not extracted"
+  "No confounding adjustment established by abstract"
+  "Not independently audited"
+  "Not extracted"
+  "No effect estimate extracted from abstract"
+  "Uncertainty not extracted"
+  "Represented graduate cohorts, not all online learners"
+  Design.measuredSubject Design.validityUnassessed Design.validityUnassessed
+  "DOI 10.14742/ajet.5513, publisher abstract only"
+
+pelliccioneEvidence : Design.EvidenceReceipt
+pelliccioneEvidence = Design.evidenceReceipt
+  "pelliccione-2019-abstract-reentry-preliminary" pelliccioneDesign
+  (Attr.canonicalURL pelliccioneSource)
+  "Graduate cohort demographic/achievement evidence; access barriers and digital equity discussed"
+  "Publisher abstract and bibliographic identity inspected"
+  "Getenet three occurrences -> bibliography entry PDF p22 chars 4050-4281 -> publisher abstract"
+  "DASHI preliminary source-specific coding, not independent reviewer"
+  "Retention, access to digital resources, institutional support and causal claims need full methods/results, not abstract substitution."
+
+-- One occurrence, one declared audit question. A compound claim may have
+-- other citations; these are individual conditional findings, not verdicts
+-- on the whole assertion or authors. All are candidate audit records.
+eadyUse : String → PNF.ObligationKind → String → Design.AdmissibilityFinding → String → Design.EvidenceForObligation
+eadyUse key kind question code reason =
+  Design.evidenceForObligation eadyEvidence (PNF.assertionObligation key kind question) code reason
+
+pelliccioneUse : String → PNF.ObligationKind → String → Design.AdmissibilityFinding → String → Design.EvidenceForObligation
+pelliccioneUse key kind question code reason =
+  Design.evidenceForObligation pelliccioneEvidence (PNF.assertionObligation key kind question) code reason
+
+actualCitationFindings : List Design.EvidenceForObligation
+actualCitationFindings =
+  eadyUse "getenet-pdf3:793-811" PNF.outcomeObligation
+    "What supports concern over practice-based professional development online?"
+    Design.partiallyAdmissible
+    "Pandemic disruption and adaptation support bounded concern; professional identity and interpersonal skill outcomes are not identified by this source alone; co-citation Nazari remains distinct."
+  ∷ eadyUse "getenet-pdf4:913-931" PNF.contextScopeObligation
+    "What supports concern about theory-practice integration?"
+    Design.partiallyAdmissible
+    "Loss of classroom placement in COVID context is directly relevant; positive adapted WIL feedback also retained; broader online ITE scope not established."
+  ∷ eadyUse "getenet-pdf4:1407-1425" PNF.populationScopeObligation
+    "What supports lack of teacher educator confidence and competence?"
+    Design.partiallyAdmissible
+    "Abstract reports underprepared academics and confidence during abrupt transition; this course reflection does not independently measure prevalence or competence."
+  ∷ eadyUse "getenet-pdf16:1461-1478" PNF.outcomeObligation
+    "What supports teacher educators reporting diminished online learner engagement?"
+    Design.unresolvedFinding
+    "Source reports lecture attendance decline and positive online module feedback; exact online engagement-decline proposition requires further targeted review, not negative promotion."
+  ∷ eadyUse "getenet-pdf17:1195-1212" PNF.predicateContentObligation
+    "What supports confidence, competence and institutional support together?"
+    Design.partiallyAdmissible
+    "Confidence in sudden transition addressed; joint competence and institutional support claim needs distinct source obligations."
+  ∷ pelliccioneUse "getenet-pdf3:273-298" PNF.populationScopeObligation
+    "What supports flexibility and access for students facing barriers?"
+    Design.partiallyAdmissible
+    "Abstract supports represented graduate cohorts and access-barrier context; cannot infer causal access for everyone excluded before online provision."
+  ∷ pelliccioneUse "getenet-pdf4:492-517" PNF.outcomeObligation
+    "What supports variable retention and uneven access to digital resources?"
+    Design.unresolvedFinding
+    "Abstract does not resolve these exact outcomes; acquire full paper, keep Seery co-citation distinct."
+  ∷ pelliccioneUse "getenet-pdf17:1862-1887" PNF.contextScopeObligation
+    "What supports wider concerns about technology equity and institutional support?"
+    Design.partiallyAdmissible
+    "Digital equity and traditional access barriers are discussed; precise institutional support and technology-resource measures need full-text review."
+  ∷ []
