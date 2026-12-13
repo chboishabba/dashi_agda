@@ -115,7 +115,7 @@ function faceGuarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},cells=0,joins=0,peak=0,width=0,rank=0,retired=0,aux=0;
  const result=(status,extra={})=>({status,work,cells,joins,peak,width,rank,retired,aux,...extra});
  try{
-  let Q=chart(p,U,pay);rank=Q.r;let N=rank,F=[],lim=opt.tableStates??65536,capWeight=weight??0;
+  let Q=opt.originalChart??chart(p,U,pay);rank=Q.r;let N=rank,F=[],lim=opt.tableStates??65536,capWeight=weight??0;
   function make(scope,accept){
    let s=scope.slice().sort((a,b)=>a-b),T=new Map(),v=new Map(),mask=s.reduce((x,i)=>x|3n<<BigInt(2*i),0n);
    function go(j,key){pay();if(j===s.length){let w=accept(v);if(w===null)return;if(weight===null)w=0;if(w>capWeight)return;
@@ -153,6 +153,42 @@ function faceGuarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
   return result("POINT",{count:String(q.count),chosen,z,basis:Q.ids})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
+
+// Direct source affine compiler. Original free variables are already
+// independent original coordinate rows of the intrinsic dual basis.
+// Sparse signed row elimination keeps each original incidence owner.
+// Exact cardinality turns modular coverage into integer exact cover.
+function affineCover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,bank=0,reduced=0,faceWork=0,faceWidth=0;
+ const result=(status,extra={})=>({status,work,rank,free,bank,reduced,faceWork,faceWidth,...extra});
+ try{
+  let {n,C}=S;ck(n%3===0,"uniform original source");let ids=[...new Set(parents.flat())],m=ids.length,W=1+Math.ceil(m/32),rows=Array.from({length:n},()=>[0n,0n,1]),basis=new Map(),bits=ids.map((_,j)=>1n<<BigInt(j)),at=new Map(bits.map((b,j)=>[b,j]));bank=m;pay(n+m);
+  for(let j=0;j<m;j++){ck(C[ids[j]].length===3&&new Set(C[ids[j]]).size===3,"original triple");for(let r of C[ids[j]]){pay(W);rows[r][0]|=bits[j]}}
+  function neg(a){return [a[1],a[0],mod(-a[2])]}
+  function plus(a,b){pay(W);let [p,n,r]=a,[q,s,t]=b,u=~(p|n),v=~(q|s);return [(p&v)|(u&q)|(n&s),(n&v)|(u&s)|(p&q),mod(r+t)]}
+  for(let row of rows){let a=row;for(;;){pay(W);let bit=(a[0]|a[1])&-(a[0]|a[1]);if(!bit){if(a[2])return result("REFUSED",{reason:"original affine image"});break}let q=basis.get(bit);if(!q){basis.set(bit,a[0]&bit?a:neg(a));rank++;break}a=plus(a,a[0]&bit?neg(q):q);reduced++}}
+  free=m-rank;let piv=[...basis.keys()].sort((a,b)=>{pay(W);return a<b?-1:a>b?1:0}),freeBits=bits.filter(b=>!basis.has(b)),fidx=new Map(freeBits.map((b,j)=>[b,j]));
+  if(free>(opt.freeCap??80))return result("UNKNOWN",{reason:"intrinsic rank cap"});
+  // Back substitution into the original free-coordinate chart.
+  // Constants and signed coefficient rows are themselves packed.
+  let forms=Array(m),offset=Array(m),QW=1+Math.ceil(free/32);for(let [b,j] of fidx){pay(QW);forms[at.get(b)]=[1n<<BigInt(j),0n,0];offset[at.get(b)]=0}
+  for(let j=piv.length-1;j>=0;j--){let b=piv[j],a=basis.get(b),out=[0n,0n,a[2]],mask=(a[0]|a[1])&~b;while(mask){pay(W+QW);let t=mask&-mask;mask^=t;let q=forms[at.get(t)];ck(q!==undefined,"back substitution");out=plus(out,a[0]&t?neg(q):q)}forms[at.get(b)]=out;offset[at.get(b)]=out[2]}
+  let U=forms.map(a=>Array.from({length:free},(_,i)=>{pay();let b=1n<<BigInt(i);return a[0]&b?1:a[1]&b?2:0})),Q={r:free,ids:freeBits.map(b=>at.get(b)),forms:U,offset};
+  let q=faceGuarded(offset,U,n/3,cap-work,{...opt,originalChart:Q},pay);faceWork=q.work;faceWidth=q.width;
+  if(q.status!=="POINT")return result(q.status,{reason:"Boolean integer face lift",facePeak:q.peak});
+  let chosen=ids.filter((_,i)=>q.chosen[i]),paid=new Uint8Array(n);pay(n+ids.length);for(let i of chosen)for(let r of C[i]){pay();paid[r]++}
+  ck(chosen.length*3===n&&paid.every(x=>x===1),"original affine face replay");
+  return result("WITNESS",{chosen,count:q.count,basis:Q.ids.map(i=>ids[i]),phaseAddress:q.z})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function affineCoverCampaign(){
+ let seed=369189,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,hits:0,refused:0,caps:0};
+ for(let t=0;t<600;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),P=Array.from({length:3},()=>{let X=[],s=new Set();for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!s.has(r))){X.push(i);for(let r of C[i])s.add(r)}return X}),U=[...new Set(P.flat())],count=0;
+  for(let a=0;a<2**U.length;a++){T.subsets++;let s=new Set(),ok=true;for(let j=0;j<U.length;j++)if(a>>j&1)for(let r of C[U[j]]){if(s.has(r))ok=false;s.add(r)}if(ok&&s.size===n)count++}
+  let q=affineCover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===Boolean(count)&&(!count||Number(q.count)===count),"affine original cardinality oracle");T.sources++;T.hits+=Number(Boolean(count));T.refused+=Number(!count);if(q.work){ck(affineCover({n,C},P,q.work-1).status==="UNKNOWN","affine original cap");T.caps++}
+ }return T
+}
+
 function structured(){
  let out=[];
  // Connected chain of pair guards excludes adjacent selected bits.
@@ -178,5 +214,5 @@ function campaign(){
   let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
  }return T
 }
-module.exports={guarded,faceGuarded,cover,campaign,structured};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured()}));
+module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign()}));
