@@ -26,22 +26,22 @@ function contract(S,x,region,cap=1000000,opt={},externalPay=()=>{}){
   let bits=Array.from({length:A.n},(_,r)=>1n<<BigInt(r)),ordinal=new Map(bits.map((b,i)=>[b,i])),post=Array.from({length:A.n},()=>new Set()),active=new Map(),constants=[],nextId=0;
   function forbits(m,fn){while(m){pay(W);let b=m&-m;m^=b;fn(ordinal.get(b),b)}}
   function put(M,a){pay(W);let key=a.mask+":"+a.w,p=M.get(key);if(!p||a.cost<p.cost){if(!p&&M.size>=limit)throw stop;M.set(key,a)}}
-  function insert(M){if(!M.size)return false;let scope=0n;for(let a of M.values()){pay(W);scope|=a.mask}peak=Math.max(peak,M.size);stored+=M.size;
-   if(!scope){constants.push(M);return true}let id=nextId++;active.set(id,{M,scope});forbits(scope,r=>post[r].add(id));return true}
+  function insert(M,history=0n){if(!M.size)return false;let scope=0n;for(let a of M.values()){pay(W);scope|=a.mask}peak=Math.max(peak,M.size);stored+=M.size;
+   if(!scope){constants.push(M);return true}let id=nextId++;active.set(id,{M,scope,history:history|scope});forbits(scope,r=>post[r].add(id));return true}
   function remove(id){let q=active.get(id);ck(q,"owner");forbits(q.scope,r=>post[r].delete(id));active.delete(id);return q}
-  for(let j of region){pay();ck(Number.isInteger(j)&&j>=0&&j<F.length,"region factor");let M=new Map();
-   for(let [i] of F[j]){let mask=0n;if(i>=0)for(let r of A.C[i]){pay(W);mask|=bits[r]}if(mask&zero)continue;
+  for(let j of region){pay();ck(Number.isInteger(j)&&j>=0&&j<F.length,"region factor");let M=new Map(),history=0n;
+   for(let [i] of F[j]){let mask=0n;if(i>=0)for(let r of A.C[i]){pay(W);mask|=bits[r]}history|=mask;if(mask&zero)continue;
     put(M,{mask,w:uniform?0:Number(i>=0),cost:Number(i!==old.get(j)),trace:i<0?0n:1n<<BigInt(i)})
-   }if(!insert(M))return result("REFUSED",{reason:"empty factor"});
+   }if(!insert(M,history))return result("REFUSED",{reason:"empty factor",conflict:history});
   }
   while(todo){
    let row=-1,best=Infinity,ties=Infinity;
    forbits(todo,r=>{let ids=post[r];if(!ids.size){row=r;best=-1;return}if(best<0)return;let estimate=1,scope=0n;for(let id of ids){pay(W);let f=active.get(id);estimate=Math.min(1e15,estimate*f.M.size);scope|=f.scope}let size=ids.size;if(estimate<best||estimate===best&&size<ties){row=r;best=estimate;ties=size}});
-   if(best<0)return result("REFUSED",{reason:"unpaid row"});
+   if(best<0)return result("REFUSED",{reason:"unpaid row",conflict:bits[row]});
    let ids=[...post[row]],idset=new Set(ids),scope=0n;for(let id of ids){pay(W);scope|=active.get(id).scope}
    let retire=0n;forbits(scope,(r,b)=>{let all=true;for(let id of post[r]){pay();if(!idset.has(id)){all=false;break}}if(all)retire|=b});
    ck(retire&bits[row],"retirement");
-   let bucket=ids.map(remove);bucket.sort((a,b)=>{pay();return a.M.size-b.M.size});
+   let bucket=ids.map(remove),history=scope;for(let f of bucket){pay(W);history|=f.history}bucket.sort((a,b)=>{pay();return a.M.size-b.M.size});
    // At each contraction merge only disjoint positive payments. Exact
    // absolute payments equal signed residuals after translating by x.
    // Retire internal rows as soon as their last factor is consumed.
@@ -53,9 +53,9 @@ function contract(S,x,region,cap=1000000,opt={},externalPay=()=>{}){
      pay(W);joins++;if(a.mask&b.mask)continue;let mask=a.mask|b.mask;if(due&~mask)continue;let w=a.w+b.w;if(!uniform&&w>weight)continue;
      put(N,{mask:mask&~due,w,cost:a.cost+b.cost,trace:a.trace|b.trace})
     }
-    D=N;peak=Math.max(peak,D.size);if(!D.size)return result("REFUSED",{reason:"empty exact contraction"});
+    D=N;peak=Math.max(peak,D.size);if(!D.size)return result("REFUSED",{reason:"empty exact contraction",conflict:history});
    }
-   ck(!liveRet,"retirement consumed");todo&=~retire;steps++;insert(D)
+   ck(!liveRet,"retirement consumed");todo&=~retire;steps++;insert(D,history)
   }
   ck(!active.size,"remaining live payment");let D=new Map([["0:0",{mask:0n,w:0,cost:0,trace:0n}]]);
   for(let M of constants){let N=new Map();for(let a of D.values())for(let b of M.values()){pay(W);joins++;let w=a.w+b.w;if(!uniform&&w>weight)continue;put(N,{mask:0n,w,cost:a.cost+b.cost,trace:a.trace|b.trace})}D=N;if(!D.size)return result("REFUSED",{reason:"weight"});peak=Math.max(peak,D.size)}
@@ -107,19 +107,20 @@ function release(S,x,cap=1000000,opt={},externalPay=()=>{}){
     if(!b.size){R.add(j);for(let r of A.C[i]){pay();counts.set(r,(counts.get(r)??0)+1)}}
     else{let overlap=0;for(let r of A.C[i]){pay();if(!outside[r])overlap++}if(overlap)grow.push({i,b,overlap})}
    }
-   let hole=owed.filter(r=>!(counts.get(r)>0));pay(owed.length);
+   let hole=owed.filter(r=>!(counts.get(r)>0));pay(owed.length);let conflict=0n;
    if(!hole.length){
-    attempts++;let z=contract(S,x,R,Math.min(subcap,cap-work),{states:opt.states??4096},pay);peak=Math.max(peak,z.peak);if(z.status!=="UNKNOWN")complete++;
+    attempts++;let z=contract(S,x,R,Math.min(subcap,cap-work),{states:opt.states??4096},pay);peak=Math.max(peak,z.peak);if(z.status!=="UNKNOWN")complete++;conflict=z.conflict??0n;
     if(z.status==="POINT")return result("POINT",{x:z.x,cost:z.cost,released:released.size})
    }
    let best=null,score=Infinity;
    // Prefer opening an alternative for a truly unpayable original
    // row. Otherwise grow across the least-supported boundary row.
-   let bottleneck=hole.length?hole:owed.filter(r=>(counts.get(r)??0)<=2);pay(owed.length);
+   let implicated=owed.filter(r=>Boolean(conflict>>BigInt(r)&1n));pay(owed.length*W);let bottleneck=hole.length?hole:implicated.length?implicated:owed.filter(r=>(counts.get(r)??0)<=2);pay(owed.length);
    let focus=new Set(bottleneck.length?bottleneck:owed);
    for(let g of grow){let h=0;for(let r of A.C[g.i]){pay();if(focus.has(r))h++}if(!h)continue;
     let s=(g.b.size*4-h-g.overlap*0.15);if(s<score||s===score&&g.i<best.i){best=g;score=s}
    }
+   if(!best&&focus.size!==owed.length){for(let g of grow){pay();let s=g.b.size*4-g.overlap;if(s<score){best=g;score=s}}}
    if(!best||released.size+best.b.size>limit)return result("UNKNOWN",{reason:"release boundary"});
    for(let i of best.b)add(i)
   }return result("UNKNOWN",{reason:"release extent"});
