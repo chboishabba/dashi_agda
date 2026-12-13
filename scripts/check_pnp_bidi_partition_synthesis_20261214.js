@@ -45,7 +45,38 @@ function join(S,L,R,pay=()=>{},retainRelation=false){
    let Y=common.concat(A.filter((_,i)=>p[i]<0||dom[i]===1),B.filter((_,j)=>q[j]<0||dom[q[j]]===0));pay(A.length+B.length);
    ck(Y.length===X.length,"phase cardinality");replay(S,Y,pay);return Y
   }
-  return {support,free:free.length,materialize,A,B,matched:[...p],mate:[...q],forced:[...root]}
+
+  // Pull new original columns through the whole optimum relation,
+  // not through a chosen realization. A Horn phase closure with
+  // unary pins is inconsistent iff positive and negative closures meet.
+  function extend(maxExtra=2){
+   const {n,C,post}=S, W=1+Math.ceil(A.length/32), ai=new Map(A.map((i,j)=>[i,j])),bi=new Map(B.map((i,j)=>[i,j])),both=new Set(common),cache=[new Map(),new Map()];
+   let base=[0n,0n];for(let i=0;i<A.length;i++){pay(W);if(root[i]>=0)base[root[i]]|=1n<<BigInt(i)}
+   function reach(i,v){let M=cache[v];pay();if(M.has(i))return M.get(i);let seen=new Set([i]),Q=[i],mask=0n;for(let t=0;t<Q.length;t++){let j=Q[t];pay(W);mask|=1n<<BigInt(j);for(let k of v?g[j]:h[j]){pay();if(!seen.has(k)){seen.add(k);Q.push(k)}}}M.set(i,mask);return mask}
+   function close(pins){let a=base[0],b=base[1];for(let [i,v] of pins){pay(W);if(v)b|=reach(i,1);else a|=reach(i,0)}return a&b?null:[a,b]}
+   let rows=Array(n).fill(null),possible=0;
+   for(let j=0;j<n;j++){
+    pay();let pins=[],ok=true;
+    if(la[j]>=0){let i=ai.get(la[j]);if(both.has(la[j])||i===undefined||p[i]<0)ok=false;else pins.push([i,0])}
+    if(ra[j]>=0){let i=bi.get(ra[j]);if(both.has(ra[j])||i===undefined||q[i]<0)ok=false;else pins.push([q[i],1])}
+    if(ok&&close(pins)){rows[j]=pins;possible++}
+   }
+   let checked=new Set(),cand=[],union=new Set(L.concat(R));
+   for(let j=0;j<n;j++)if(rows[j]!==null)for(let i of post[j]){
+    pay();if(checked.has(i)||union.has(i))continue;checked.add(i);if(C[i].some(k=>rows[k]===null))continue;
+    let pins=C[i].flatMap(k=>rows[k]),z=close(pins);if(z)cand.push({i,pins,z})
+   }
+   let chosen=cand.length?[cand[0]]:[];
+   // Pairwise compatibility suffices for any set of these unary
+   // closures. Here materialize at most two additional disjoint columns.
+   if(maxExtra>=2)outer:for(let a=0;a<cand.length;a++)for(let b=a+1;b<cand.length;b++){
+    pay(W);let u=cand[a],v=cand[b];if((u.z[0]&v.z[1])||(u.z[1]&v.z[0])||C[u.i].some(j=>C[v.i].includes(j)))continue;chosen=[u,v];break outer
+   }
+   if(!chosen.length)return {X:null,possible,candidates:cand.length,gain:0};
+   let Y=materialize(chosen.flatMap(c=>c.pins));ck(Y!==null,"phase pull closure");Y=Y.concat(chosen.map(c=>c.i));replay(S,Y,pay);return {X:Y,possible,candidates:cand.length,gain:chosen.length}
+  }
+
+  return {support,free:free.length,materialize,extend,A,B,matched:[...p],mate:[...q],forced:[...root]}
  }
 
  return {X,matching,cover,common:common.length,left:A.length,right:B.length,...(retainRelation?{phase:phaseRelation()}:{})}
@@ -57,7 +88,7 @@ function campaign(){
   function packing(){let used=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!used.has(r))){X.push(i);for(let r of C[i])used.add(r)}return X}
   let L=packing(),R=packing(),U=[...new Set(L.concat(R))],best=0;
   for(let mask=0;mask<2**U.length;mask++){T.subsets++;let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok)best=Math.max(best,k)}
-  let z=join(S,L,R,()=>{},true),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");let support=new Set();for(let mask=0;mask<2**U.length;mask++){let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&k===best){let selected=new Set(U.filter((_,j)=>mask>>j&1));for(let i of selected)support.add(i);let pins=z.phase.A.flatMap((i,j)=>z.phase.matched[j]>=0?[[j,Number(selected.has(i))]]:[]),Y=z.phase.materialize(pins);ck(Y&&Y.length===selected.size&&Y.every(i=>selected.has(i)),"all optimal manifestations reopen");T.fullPhaseReopens=(T.fullPhaseReopens??0)+1}}ck(support.size===z.phase.support.length&&z.phase.support.every(i=>support.has(i)),"complete optimum support");for(let j=0;j<4;j++)ck(z.phase.materialize([],rnd).length===best,"phase optimum");for(let j=0;j<z.phase.A.length;j++)if(z.phase.matched[j]>=0)for(let b=0;b<2;b++){let Y=z.phase.materialize([[j,b]]);ck(Boolean(Y)===support.has(b?z.phase.A[j]:z.phase.B[z.phase.matched[j]]),"phase pin feasibility");T.pinChecks=(T.pinChecks??0)+1}T.phaseChecks=(T.phaseChecks??0)+4;T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
+  let z=join(S,L,R,()=>{},true),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");let support=new Set();for(let mask=0;mask<2**U.length;mask++){let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&k===best){let selected=new Set(U.filter((_,j)=>mask>>j&1));for(let i of selected)support.add(i);let pins=z.phase.A.flatMap((i,j)=>z.phase.matched[j]>=0?[[j,Number(selected.has(i))]]:[]),Y=z.phase.materialize(pins);ck(Y&&Y.length===selected.size&&Y.every(i=>selected.has(i)),"all optimal manifestations reopen");T.fullPhaseReopens=(T.fullPhaseReopens??0)+1}}ck(support.size===z.phase.support.length&&z.phase.support.every(i=>support.has(i)),"complete optimum support");for(let j=0;j<4;j++)ck(z.phase.materialize([],rnd).length===best,"phase optimum");for(let j=0;j<z.phase.A.length;j++)if(z.phase.matched[j]>=0)for(let b=0;b<2;b++){let Y=z.phase.materialize([[j,b]]);ck(Boolean(Y)===support.has(b?z.phase.A[j]:z.phase.B[z.phase.matched[j]]),"phase pin feasibility");T.pinChecks=(T.pinChecks??0)+1}let aug=z.phase.extend(2),maxGain=0;for(let mask=0;mask<2**U.length;mask++){let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(!ok||k!==best)continue;let E=C.map((_,i)=>i).filter(i=>!U.includes(i)&&C[i].every(r=>!rows.has(r)));if(E.length)maxGain=Math.max(maxGain,1);for(let i of E)for(let j of E)if(i<j&&C[i].every(r=>!C[j].includes(r)))maxGain=2}ck(aug.gain===maxGain&&(!aug.X||aug.X.length===best+maxGain),"whole phase augmentation oracle");T.extensionChecks=(T.extensionChecks??0)+1;T.extensionHits=(T.extensionHits??0)+Number(maxGain>0);T.phaseChecks=(T.phaseChecks??0)+4;T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
  }return T
 }
 
@@ -142,8 +173,8 @@ function omittedCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -189,10 +220,10 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
    if(steps% (opt.period??32)===0){
     let X=selected.slice();pay(X.length);
     if(pool.length){let R=pool[rnd(pool.length)],z=join(S,X,R,pay,opt.phase!==false);merges++;if(z.X.length>Math.max(X.length,R.length))strict++;
-     retain(X);retain(z.X);if(z.phase){for(let i of z.phase.support){pay();archive.add(i)}let y=z.phase.materialize([],rnd);phasePulls++;retain(y);reset(y)}else reset(z.X);
+     retain(X);retain(z.X);if(z.phase){for(let i of z.phase.support){pay();archive.add(i)}let y=z.phase.materialize([],rnd);phasePulls++;if(opt.extend&&steps%(opt.extendPeriod??128)===0&&z.X.length>=k-5){let v=z.phase.extend(2);phaseExtensions++;if(v.X){phaseGain+=v.gain;y=v.X}}retain(y);reset(y)}else reset(z.X);
      // Alternate dual root orientation periodically, retaining either
      // optimum section to keep diversity rather than pinning exterior.
-     if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
+     if(steps%128===0&&(!opt.extend||selected.length<=z.X.length)){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
     if(opt.bank!==false&&steps% (opt.bankPeriod??128)===0&&pool.length>=3){
      bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);if(opt.retainAll&&steps%256===0)p.push([...allSupport]);
