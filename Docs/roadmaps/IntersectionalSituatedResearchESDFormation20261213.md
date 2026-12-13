@@ -294,3 +294,24 @@ Actual source test: Getenet, Burke, Fanshawe & Brown (2026), Supporting online l
 Exact page-local half-open Unicode reference entry anchors: Bhatt & Joshi p21 320..549; Cham p21 2936..3117; Dyment & Downing p21 4191..4411; Eady et al. p22 254..495; Gore & Miller p22 1939..2189; Nazari & Seyri p22 3814..4050; Pelliccione et al. p22 4050..4281; Seery et al. p23 609..847. Replay yields all occurrence anchors and entry hashes without republishing the paper. Actual source-specific preliminary findings in [DigitalESDGetenetExperimentalProofSearchExact](../../DASHI/Education/DigitalESDGetenetExperimentalProofSearchExact.agda), commit 7ac5147b2c64619dedf72bad362ba57596716f80: five uses of Eady, Green & Capocchiano (2021), DOI 10.3390/educsci11080401, full text inspected; three uses of Pelliccione, Morey, Walker & Morrison (2019), DOI 10.14742/ajet.5513, abstract only. Six partial, two unresolved for the individual scoped obligations; no overall verdict on compound claims. Eady reference 17 leads to Eady, Green, Fulcher & Boniface, DOI 10.1080/0309877X.2021.1905156 (online 2021/issue 2022), abstract only. Related project lineage, not independent corroboration. Eady target PDF screenshot retrieval failed; textual inspection retained. No independent human review, SourceAuditAdmission or empirical reliability calibration fabricated.
 
 Architecture: citing occurrence -> exact bibliography entry -> shared source revision -> selected result/method region -> checked native candidate PNF -> distinct use/obligation -> governed review -> dependency-triggered reopening. Further citations re-enter the same world frontier. Acquisition is shared; treatment is use-specific. Prior art: NISO JATS 1.4 (ANSI/NISO Z39.96-2024), GROBID TEI/PDF coordinates, Crossref reference matching; Greenberg 2009 DOI 10.1136/bmj.b2680. No standards-conformance certification asserted. AERO p23 visually rechecked; ACPUE project page remains inaccessible for row recovery, reported percentages unchanged and not reproduced. Correct EducationHQ article identifier is 215324, not 215352 in the earlier ledger. Next P0: provider parsing and resolver integration, existing database native execution, durable use/dependency records and review frontier, complete exact source review and independent audit membership. Agda/Lean acceptance remains open. No subagents or CI.
+
+### Native ESD migration cut (2026-12-13)
+
+Source-written SLR [29826c44](https://github.com/chboishabba/slr/commit/29826c44d919e2c2e69e30ff9df08f9b27488548)
+imports the existing ESD retrieval residual format into the native World planner.
+It conserves unresolved requests, rejects non-retained/promoting rows and
+conflicting identifier replay, and shares only identical physical descriptors.
+The REL acquisition persistence API requires an already persisted comparison;
+do not invent one to migrate an initial literature acquisition.
+
+The existing [sparse materialisation owner](../../DASHI/Education/DigitalESDSelectiveFullTextMaterialisationExact.agda)
+now contains the ready/pending partition and count-conservation derivation.
+This is source-written, not a kernel-verified theorem. The independent finite
+oracle checked 364 accepted assignments, rejected 416 contradictory physical
+assignments, verified 6,773 permutations and three negative cases. Those are
+model controls, not native acceptance.
+
+Remaining P0: governed route resolution and bounded scholarly transport,
+canonical materialisation and citation/PNF re-entry, durable recurrence and
+caller migration, corpus conservation and native/DB acceptance. Preserve the
+retained screening protocol and provenance; no standards certification claimed.
