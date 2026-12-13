@@ -1,0 +1,262 @@
+module DASHI.Reasoning.CoherentUniversalInhabitationExact where
+
+open import Agda.Primitive using (Level)
+open import DASHI.Core.Prelude using
+  ( Bool; true; false; ⊥; Σ; _,_; []; _∷_; _≡_; refl; sym; trans; cong )
+import DASHI.Reasoning.TypedHyperfabricCore as H
+
+------------------------------------------------------------------------
+-- DASHI extension of TypedHyperfabricCore (base 9f1bbba7f0c11f1bff65991bdb8cb3855984398b).
+-- Its stalk/restriction source calibration is Iulia Duta, Giulia Cassarà,
+-- Fabrizio Silvestri and Pietro Liò, "Sheaf Hypergraph Networks",
+-- arXiv:2309.17116, DOI 10.48550/arXiv.2309.17116.
+-- The coherent-family bridge and finite cycle witnesses below are repo-native
+-- constructions, not claims or results attributed to that paper.
+-- The context graph contains only explicitly admitted transports. For a
+-- presheaf instance take arrows reversed and supply its functorial laws
+-- separately. No categorical laws, effective descent, or physical ontology
+-- are inferred merely from this graph representation.
+------------------------------------------------------------------------
+
+record ContextDiagram {ℓ : Level}
+    (Context : Set) (Arrow : Context → Context → Set)
+    (Fibre : Context → Set ℓ) : Set ℓ where
+  field
+    transport : ∀ {c d} → Arrow c d → Fibre c → Fibre d
+
+open ContextDiagram public
+
+-- Constructive pointwise inhabitation chooses a local witness at every
+-- context. It does not assert that those witnesses match.
+PointwiseInhabited : ∀ {ℓ : Level} {Context : Set} →
+  (Context → Set ℓ) → Set ℓ
+PointwiseInhabited {Context = Context} Fibre = (c : Context) → Fibre c
+
+record CoherentFamily {ℓ : Level}
+    {Context : Set} {Arrow : Context → Context → Set}
+    {Fibre : Context → Set ℓ}
+    (D : ContextDiagram Context Arrow Fibre) : Set ℓ where
+  field
+    choose : (c : Context) → Fibre c
+    coherent : ∀ {c d} (a : Arrow c d) →
+      transport D a (choose c) ≡ choose d
+
+open CoherentFamily public
+
+-- An inhabitant is the positive certificate, not a Boolean flag or an
+-- assertion that a search has finished. Universal is relative to D.
+UniversalExists : ∀ {ℓ : Level}
+  {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} →
+  ContextDiagram Context Arrow Fibre → Set ℓ
+UniversalExists = CoherentFamily
+
+universalImpliesPointwise : ∀ {ℓ : Level}
+  {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} {D : ContextDiagram Context Arrow Fibre} →
+  UniversalExists D → PointwiseInhabited Fibre
+universalImpliesPointwise = choose
+
+-- Constructive acquisition from one retained root. The compatibility
+-- equations are obligations, not automatically supplied by rooting.
+rootedFamily : ∀ {ℓ : Level}
+  {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} {D : ContextDiagram Context Arrow Fibre}
+  (root : Context) (x : Fibre root)
+  (extend : (c : Context) → Fibre root → Fibre c) →
+  extend root x ≡ x →
+  (∀ {c d} (a : Arrow c d) →
+    transport D a (extend c x) ≡ extend d x) →
+  UniversalExists D
+rootedFamily root x extend rootLaw commute = record
+  { choose = λ c → extend c x
+  ; coherent = commute
+  }
+
+------------------------------------------------------------------------
+-- Exact bridge to the existing typed hyperfabric (Set-valued stalks).
+-- Each directed transport is represented as one edge. Source restricts
+-- by transport, destination restricts by identity. Equality at that edge
+-- is precisely the required transport equation.
+------------------------------------------------------------------------
+
+data Link (Context : Set) (Arrow : Context → Context → Set) : Set where
+  link : ∀ {c d} → Arrow c d → Link Context Arrow
+
+destination : ∀ {Context Arrow} → Link Context Arrow → Context
+destination (link {d = d} a) = d
+
+data DiagramIncidence {Context : Set} {Arrow : Context → Context → Set} :
+    Context → Link Context Arrow → Set where
+  source : ∀ {c d} (a : Arrow c d) → DiagramIncidence c (link a)
+  target : ∀ {c d} (a : Arrow c d) → DiagramIncidence d (link a)
+
+diagramFabric : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set} →
+  ContextDiagram Context Arrow Fibre →
+  H.TypedHyperfabric Context (Link Context Arrow)
+diagramFabric {Fibre = Fibre} D = record
+  { vertexStalk = Fibre
+  ; edgeStalk = λ e → Fibre (destination e)
+  ; incidence = DiagramIncidence
+  ; restrict = λ { (source a) x → transport D a x ; (target a) x → x }
+  ; edgeProvenance = λ _ → "admitted contextual transport" ∷ []
+  ; edgeSalience = λ _ → 1
+  ; fabricLabel = "coherent contextual inhabitation"
+  }
+
+toGlobalSection : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre} →
+  UniversalExists D → H.GlobalSection (diagramFabric D)
+toGlobalSection s = record
+  { vertexValue = choose s
+  ; edgeValue = λ e → choose s (destination e)
+  ; compatible = λ { (source a) → coherent s a ; (target a) → refl }
+  ; sectionReceipt = "coherent contextual family"
+  }
+
+fromGlobalSection : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre} →
+  H.GlobalSection (diagramFabric D) → UniversalExists D
+fromGlobalSection s = record
+  { choose = H.vertexValue s
+  ; coherent = λ a →
+      trans (H.compatible s (source a)) (sym (H.compatible s (target a)))
+  }
+
+-- Witness-level correspondence. No proof irrelevance, function
+-- extensionality, or equality of receipt strings is assumed.
+familyRoundTripAt : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre}
+  (s : UniversalExists D) (c : Context) →
+  choose (fromGlobalSection (toGlobalSection s)) c ≡ choose s c
+familyRoundTripAt s c = refl
+
+sectionRoundTripVertex : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre}
+  (s : H.GlobalSection (diagramFabric D)) (c : Context) →
+  H.vertexValue (toGlobalSection (fromGlobalSection s)) c ≡ H.vertexValue s c
+sectionRoundTripVertex s c = refl
+
+sectionRoundTripEdge : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre}
+  (s : H.GlobalSection (diagramFabric D)) (e : Link Context Arrow) →
+  H.edgeValue (toGlobalSection (fromGlobalSection s)) e ≡ H.edgeValue s e
+sectionRoundTripEdge s (link a) = H.compatible s (target a)
+
+------------------------------------------------------------------------
+-- Negative control: three inhabited binary fibres, all edge maps
+-- reversible, with one sign reversal on the closed cycle.
+------------------------------------------------------------------------
+
+data Corner : Set where
+  A B C : Corner
+
+data CycleArrow : Corner → Corner → Set where
+  ab : CycleArrow A B
+  bc : CycleArrow B C
+  ca : CycleArrow C A
+
+flip : Bool → Bool
+flip false = true
+flip true = false
+
+cycleMap : ∀ {c d} → CycleArrow c d → Bool → Bool
+cycleMap ab x = x
+cycleMap bc x = x
+cycleMap ca x = flip x
+
+binaryCycle : ContextDiagram Corner CycleArrow (λ _ → Bool)
+binaryCycle = record { transport = cycleMap }
+
+everyBinaryFibreInhabited : PointwiseInhabited {Context = Corner} (λ _ → Bool)
+everyBinaryFibreInhabited c = false
+
+everyBinaryEdgeHasMatch : ∀ {c d} (a : CycleArrow c d) →
+  Σ Bool (λ x → Σ Bool (λ y → cycleMap a x ≡ y))
+everyBinaryEdgeHasMatch a = false , (cycleMap a false , refl)
+
+binaryEdgeInvolutive : ∀ {c d} (a : CycleArrow c d) (x : Bool) →
+  cycleMap a (cycleMap a x) ≡ x
+binaryEdgeInvolutive ab x = refl
+binaryEdgeInvolutive bc x = refl
+binaryEdgeInvolutive ca false = refl
+binaryEdgeInvolutive ca true = refl
+
+noBinaryFixedPoint : (x : Bool) → flip x ≡ x → ⊥
+noBinaryFixedPoint false ()
+noBinaryFixedPoint true ()
+
+binaryCycleForcesFixedPoint : (s : UniversalExists binaryCycle) →
+  flip (choose s A) ≡ choose s A
+binaryCycleForcesFixedPoint s =
+  trans (cong flip (trans (coherent s ab) (coherent s bc))) (coherent s ca)
+
+noBinaryUniversalExistence : UniversalExists binaryCycle → ⊥
+noBinaryUniversalExistence s =
+  noBinaryFixedPoint (choose s A) (binaryCycleForcesFixedPoint s)
+
+noBinaryGlobalSection : H.GlobalSection (diagramFabric binaryCycle) → ⊥
+noBinaryGlobalSection s = noBinaryUniversalExistence (fromGlobalSection s)
+
+------------------------------------------------------------------------
+-- Positive control: a third, neutral state is invariant under reversal.
+-- This is an explicitly admitted fixed point, not evidence that every
+-- neutral observation is a productive dialectical synthesis.
+------------------------------------------------------------------------
+
+data Sign : Set where
+  negative neutral positive : Sign
+
+reverseSign : Sign → Sign
+reverseSign negative = positive
+reverseSign neutral = neutral
+reverseSign positive = negative
+
+ternaryMap : ∀ {c d} → CycleArrow c d → Sign → Sign
+ternaryMap ab x = x
+ternaryMap bc x = x
+ternaryMap ca x = reverseSign x
+
+ternaryCycle : ContextDiagram Corner CycleArrow (λ _ → Sign)
+ternaryCycle = record { transport = ternaryMap }
+
+neutralUniversal : UniversalExists ternaryCycle
+neutralUniversal = record
+  { choose = λ _ → neutral
+  ; coherent = λ { ab → refl ; bc → refl ; ca → refl }
+  }
+
+neutralGlobalSection : H.GlobalSection (diagramFabric ternaryCycle)
+neutralGlobalSection = toGlobalSection neutralUniversal
+
+ternaryFixedOnlyNeutral : (x : Sign) → reverseSign x ≡ x → x ≡ neutral
+ternaryFixedOnlyNeutral negative ()
+ternaryFixedOnlyNeutral neutral p = refl
+ternaryFixedOnlyNeutral positive ()
+
+ternaryCycleForcesNeutralA : (s : UniversalExists ternaryCycle) →
+  choose s A ≡ neutral
+ternaryCycleForcesNeutralA s =
+  ternaryFixedOnlyNeutral (choose s A)
+    (trans (cong reverseSign (trans (coherent s ab) (coherent s bc)))
+      (coherent s ca))
+
+ternaryCycleForcesNeutralAt : (s : UniversalExists ternaryCycle) (c : Corner) →
+  choose s c ≡ neutral
+ternaryCycleForcesNeutralAt s A = ternaryCycleForcesNeutralA s
+ternaryCycleForcesNeutralAt s B =
+  trans (sym (coherent s ab)) (ternaryCycleForcesNeutralA s)
+ternaryCycleForcesNeutralAt s C =
+  trans (sym (coherent s bc)) (ternaryCycleForcesNeutralAt s B)
+
+-- Necessity across a supplied model family is a separate quantifier.
+-- Neither a particular diagram nor this type proves that every physically
+-- possible model has been enumerated.
+NecessaryWithin : ∀ {ℓ : Level} {Model : Set}
+  {Context : Model → Set}
+  {Arrow : (m : Model) → Context m → Context m → Set}
+  {Fibre : (m : Model) → Context m → Set ℓ} →
+  ((m : Model) → ContextDiagram (Context m) (Arrow m) (Fibre m)) → Set ℓ
+NecessaryWithin {Model = Model} diagrams =
+  (m : Model) → UniversalExists (diagrams m)
