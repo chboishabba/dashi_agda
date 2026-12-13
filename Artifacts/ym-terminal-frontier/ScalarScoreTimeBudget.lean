@@ -1753,3 +1753,18 @@ theorem cutSmallDensity (p : ℝ) (hp : p ≤ 1/2) :
   nlinarith [sq_nonneg (p-1/2)]
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG132 HJ9. Expand the two prefix losses before the conditional score
+identity is applied. Real scalar component of the actual gradient. -/
+theorem cutPrefixLoss (d z : ℝ) :
+    -2*(d+z)^2 + 2*d^2 = -2*z^2 - 4*d*z := by ring
+
+/-- TG132 HJ3. Denominator correction in the second derivative of h²/p,
+multiplied by p³. Inputs a,b and u,v are the first and second derivatives. -/
+theorem cutHeatSecondJet (p h a b u v : ℝ) :
+    2*(b^2+h*v)*p^2 - 4*h*b*a*p - h^2*u*p + 2*h^2*a^2 =
+      (2*h*v*p - h^2*u)*p + 2*(b*p-h*a)^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
