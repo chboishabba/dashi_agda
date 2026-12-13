@@ -17,6 +17,11 @@ import DASHI.Foundations.FamilyDecimalMonsterCrossPollination as Family
 import DASHI.Philosophy.NonginRetainedCompletionSeamExact as N
 import DASHI.Philosophy.TopologyChangeCriteria as Top
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
+import DASHI.Reasoning.CoherentRetainedPacketExact as Packet
+import DASHI.Reasoning.ZetaRetainedPacketExact as Z
+import DASHI.Algebra.TriadicDepthOneCharacters as Phase
+open import Data.Product using (Σ)
+open import Agda.Builtin.Unit using (⊤; tt)
 open U using (stay; step)
 
 ------------------------------------------------------------------------
@@ -433,3 +438,120 @@ secondCoupleClosedWalk : Path SecondCouple.Edge (inj₁ sibB) (inj₁ sibB)
 secondCoupleClosedWalk =
   append (SecondCouple.retain beforeSecondCouplePath)
     (step (SecondCouple.additionalReverse admittedFixture) stay)
+
+------------------------------------------------------------------------
+-- Same actual family graph, now equipped with a synthetic C3 transport.
+-- All original edges are identity transports; the second couple seam
+-- advances in one direction and reverses that advance in the other.
+-- These labels are not social evaluations or inferred obligations.
+------------------------------------------------------------------------
+oldPhaseDiagram : U.ContextDiagram (LocalPerson ⊎ LocalPerson)
+  Families.New (λ _ → Phase.C3Phase)
+oldPhaseDiagram = record { transport = λ a x → x }
+
+oldAtomic : U.UniversalExists oldPhaseDiagram
+oldAtomic = record { choose = λ _ → Phase.phase0 ; coherent = λ _ → refl }
+
+phaseDiagram : U.ContextDiagram (LocalPerson ⊎ LocalPerson)
+  SecondCouple.Edge (λ _ → Phase.C3Phase)
+phaseDiagram = record
+  { transport = λ
+      { (SecondCouple.prior e) x → x
+      ; (SecondCouple.additional a) x → Z.step Z.advance x
+      ; (SecondCouple.additionalReverse a) x →
+          Z.step Z.advance (Z.step Z.advance x) } }
+
+oldPathIdentity : ∀ {x y} (p : Path Families.New x y) (v : Phase.C3Phase) →
+  U.pathMap phaseDiagram (SecondCouple.retain p) v ≡ v
+oldPathIdentity stay v = refl
+oldPathIdentity (step a p) v = oldPathIdentity p v
+
+loopShift : (v : Phase.C3Phase) →
+  U.pathMap phaseDiagram secondCoupleClosedWalk v ≡
+  Z.step Z.advance (Z.step Z.advance v)
+loopShift v =
+  trans (U.appendPathLaw phaseDiagram
+    (SecondCouple.retain beforeSecondCouplePath)
+    (step (SecondCouple.additionalReverse admittedFixture) stay) v)
+    (cong (λ x → Z.step Z.advance (Z.step Z.advance x))
+      (oldPathIdentity beforeSecondCouplePath v))
+
+loopNoFixed : (v : Phase.C3Phase) →
+  U.pathMap phaseDiagram secondCoupleClosedWalk v ≡ v → ⊥
+loopNoFixed Phase.phase0 eq with trans (sym (loopShift Phase.phase0)) eq
+... | ()
+loopNoFixed Phase.phase1 eq with trans (sym (loopShift Phase.phase1)) eq
+... | ()
+loopNoFixed Phase.phase2 eq with trans (sym (loopShift Phase.phase2)) eq
+... | ()
+
+newAtomicImpossible : U.UniversalExists phaseDiagram → ⊥
+newAtomicImpossible =
+  U.closedPathObstruction {D = phaseDiagram} secondCoupleClosedWalk loopNoFixed
+
+-- Explicit old routes from the other sibling to every source person.
+localOut : (p : LocalPerson) → Path Kin sibB p
+localOut grandA = step (reverseKin secondA) (step (reverseKin grandLinkA) stay)
+localOut grandB = step (reverseKin secondA) (step (reverseKin grandLinkB) stay)
+localOut caregiverA = step (reverseKin secondA) stay
+localOut caregiverB = step (reverseKin secondB) stay
+localOut sibA = otherSiblingToPartner
+localOut sibB = stay
+
+partnerOut : (p : LocalPerson) → Path Kin sibA p
+partnerOut grandA = partnerToGrand
+partnerOut grandB = step (reverseKin firstA) (step (reverseKin grandLinkB) stay)
+partnerOut caregiverA = step (reverseKin firstA) stay
+partnerOut caregiverB = step (reverseKin firstB) stay
+partnerOut sibA = stay
+partnerOut sibB = partnerToOtherSibling
+
+oldOut : (p : LocalPerson ⊎ LocalPerson) → Path Families.New (inj₁ sibB) p
+oldOut (inj₁ p) = Families.retainPath (Families.leftPath (localOut p))
+oldOut (inj₂ p) = Families.cross admittedFixture otherSiblingToPartner (partnerOut p)
+
+newOut : (p : LocalPerson ⊎ LocalPerson) → Path SecondCouple.Edge (inj₁ sibB) p
+newOut p = SecondCouple.retain (oldOut p)
+
+reverseOld : ∀ {x y} → Families.New x y → Families.New y x
+reverseOld (Families.retained (Families.oldL e)) = Families.retained (Families.oldL (reverseKin e))
+reverseOld (Families.retained (Families.oldR e)) = Families.retained (Families.oldR (reverseKin e))
+reverseOld (Families.partnerLR a) = Families.partnerRL a
+reverseOld (Families.partnerRL a) = Families.partnerLR a
+
+reverseNew : ∀ {x y} → SecondCouple.Edge x y → SecondCouple.Edge y x
+reverseNew (SecondCouple.prior e) = SecondCouple.prior (reverseOld e)
+reverseNew (SecondCouple.additional a) = SecondCouple.additionalReverse a
+reverseNew (SecondCouple.additionalReverse a) = SecondCouple.additional a
+
+returnPath : ∀ {x y} → SecondCouple.Edge x y → Path SecondCouple.Edge y x
+returnPath e = step (reverseNew e) stay
+
+undoEdge : ∀ {x y} (e : SecondCouple.Edge x y) (v : Phase.C3Phase) →
+  U.transport phaseDiagram e (U.pathMap phaseDiagram (returnPath e) v) ≡ v
+undoEdge (SecondCouple.prior e) v = refl
+undoEdge (SecondCouple.additional a) v = Z.cycleThree v
+undoEdge (SecondCouple.additionalReverse a) v = Z.cycleThree v
+
+module Orbit = Packet.RootOrbit phaseDiagram (inj₁ sibB) Phase.phase0
+  newOut returnPath undoEdge
+
+-- The full root packet is actually generated by the newly available
+-- closed walk, rather than selected as a vacuous full-carrier fallback.
+rootAll : (v : Phase.C3Phase) → Orbit.Reach (inj₁ sibB) v
+rootAll Phase.phase0 = Orbit.rootMember
+rootAll Phase.phase2 = secondCoupleClosedWalk , loopShift Phase.phase0
+rootAll Phase.phase1 = append secondCoupleClosedWalk secondCoupleClosedWalk ,
+  trans (U.appendPathLaw phaseDiagram secondCoupleClosedWalk secondCoupleClosedWalk Phase.phase0)
+    (trans (cong (U.pathMap phaseDiagram secondCoupleClosedWalk) (loopShift Phase.phase0))
+      (loopShift Phase.phase2))
+
+allAt : (p : LocalPerson ⊎ LocalPerson) (v : Phase.C3Phase) → Orbit.Reach p v
+allAt p v with rootAll v
+... | q , eq = append q (newOut p) ,
+  trans (U.appendPathLaw phaseDiagram q (newOut p) Phase.phase0)
+    (trans (cong (U.pathMap phaseDiagram (newOut p)) eq)
+      (oldPathIdentity (oldOut p) v))
+
+noGeneratedSelector : Orbit.P.CoherentSelector Orbit.generatedPacket → ⊥
+noGeneratedSelector s = newAtomicImpossible (Orbit.P.selectorSection Orbit.generatedPacket s)
