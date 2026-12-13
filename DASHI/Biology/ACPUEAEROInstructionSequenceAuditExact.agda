@@ -14,6 +14,7 @@ import DASHI.Reasoning.EvidenceDesignAdmissibilityExact as D
 import DASHI.Reasoning.ClaimAuditManifestExact as M
 import DASHI.Biology.ACPUEAEROClaimAuditProtocolExact as Protocol
 import DASHI.Biology.ACPUEAEROClaimAuditTrancheExact as Prior
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
 
 -- 2023 report p.23: explicit instruction and problem solving order.
 -- The normalized text is a paraphrase, not an exact ACPUE sentence key.
@@ -189,3 +190,76 @@ sourceSpecificAudits =
 -- ACPUE claim rows. ACPUE interactive row codes remain unavailable.
 acpueRowCode : Protocol.ACPUESourceCode
 acpueRowCode = Protocol.acpueCodeNotYetRecovered
+
+
+------------------------------------------------------------------------
+-- 2026-12-13 source-specific follow-up, Johl Brown / DASHI.
+-- Tanmay Sinha and Manu Kapur (2021), When Problem Solving Followed by
+-- Instruction Works: Evidence for Productive Failure, Review of
+-- Educational Research 91(5), 761–798. DOI 10.3102/00346543211019105.
+-- Publisher abstract and RQ1 indexed results verified; not raw reanalysis.
+-- 53 studies, 166 comparisons; 81 experimental and 85 quasi-experimental
+-- comparisons, not 166 independently randomized trials.
+-- AERO 2023 p23 visually rechecked: prior knowledge qualification retained;
+-- Martin & Evans is attached to preceding guided-inquiry clause, not
+-- directly to the subsequent most-effective order sentence.
+------------------------------------------------------------------------
+
+sinhaKapurDesign : D.StudyDesignReceipt
+sinhaKapurDesign = D.studyDesignReceipt
+  "Sinha-Kapur-2021-PSI-IPS" D.metaAnalysis
+  "53 studies, 166 comparisons; 51 comparisons assessing procedural knowledge"
+  "81 experimental and 85 quasi-experimental comparisons, per authors"
+  "problem solving then instruction versus instruction then problem solving"
+  "conceptual knowledge and transfer versus separately analysed procedural knowledge"
+  "primary participant flow not independently extracted"
+  "mixed allocation designs; no independent causal risk-of-bias audit"
+  "design features vary; productive failure fidelity considered by authors"
+  "multiple endpoints and moderators; independent analysis not reproduced"
+  "conceptual/transfer g=0.36; procedure g=-0.03"
+  "95% CI [0.20,0.51] and [-0.20,0.15], respectively; procedure p=.7384"
+  "represented studies; not all subjects, learners, outcomes or implementation designs"
+  D.measuredSubject D.validityUnassessed D.validityUnassessed
+  "https://doi.org/10.3102/00346543211019105; abstract and RQ1 results"
+
+sinhaKapurEvidence : D.EvidenceReceipt
+sinhaKapurEvidence = D.evidenceReceipt
+  "Sinha-Kapur-2021-outcome-indexed"
+  sinhaKapurDesign
+  "Tanmay Sinha and Manu Kapur, Review of Educational Research 2021"
+  "Reported conceptual and transfer synthesis favours PS-I; procedural estimate is uncertain around zero."
+  "Publisher indexed abstract and results checked, not full supplementary extraction"
+  "Independent challenge to AERO p23; not attributed as an AERO citation"
+  "DASHI preliminary source comparison, original results attributed to authors"
+  "Neither a universal ordering theorem nor a direct interaction test between outcomes; procedural nonsignificance is not equivalence."
+
+sinhaSequenceAudit : D.EvidenceForObligation
+sinhaSequenceAudit = D.evidenceForObligation
+  sinhaKapurEvidence sequenceObligation D.scopeOverreach
+  "Direct order comparisons challenge broad outcome-invariant superiority. Compare prior knowledge, support, task and outcome before transport; no logical negation of all instruction-first practice."
+
+sinhaProcedureOpposition : D.EvidenceOpposition
+sinhaProcedureOpposition = D.nullEvidence
+
+-- Exact representation of the REPORTED interval classification, not
+-- truth of a causal claim. An outcome-erasing projection cannot recover it.
+data OutcomeEndpoint : Set where
+  conceptualTransfer proceduralKnowledge : OutcomeEndpoint
+
+data ReportedIntervalReading : Set where
+  strictlyPositiveInterval includesZeroInterval : ReportedIntervalReading
+
+intervalReading : OutcomeEndpoint → ReportedIntervalReading
+intervalReading conceptualTransfer = strictlyPositiveInterval
+intervalReading proceduralKnowledge = includesZeroInterval
+
+outcomeErased : OutcomeEndpoint → Nat
+outcomeErased _ = 0
+
+outcomeErasureCollision : Descent.ConsumerNonDescentWitness outcomeErased intervalReading
+outcomeErasureCollision = Descent.consumerNonDescentWitness
+  conceptualTransfer proceduralKnowledge refl (λ ())
+
+outcomeErasureInsufficient :
+  Descent.ConsumerSufficient outcomeErased intervalReading → ⊥
+outcomeErasureInsufficient = Descent.nonDescentWitnessBlocksSufficiency outcomeErasureCollision
