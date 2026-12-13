@@ -399,3 +399,8 @@ For m>=2, the normalized relative trace from Q(zeta_(3^m)) to Q(zeta_(3^(m-1))) 
 ### Exact complementary conductor-detail payment — portfolio pass 69
 
 Use pass68 relative normalized trace E and write c=c0+z c1+z² c2, d=d0+z d1+z² d2 over the lower conductor, t=z³. Exactly E(cd)=c0d0+t(c1d2+c2d1) and E(c conjugate(d))=sum_i ci conjugate(di). This is a lower-field module projection, not a full ring homomorphism: E(z)=E(z²)=0 but E(z*z²)=t. Thus the nonlinear product consumer needs paired hidden detail, despite exact coarse projection for linear queries. 300 literal integral ring comparisons at conductors 9..81. No physical spectral, original reel parity or native promotion. Classical relative trace applied to the actual chart. [Proof](https://github.com/chboishabba/dashi_agda/blob/7bf302b162daf790f3bc095e647d4cd74fe1796e/Docs/proofs/Portfolio69PredecessorQuotientWeightedTransport20261214.md).
+
+
+### Exact cubic retained return — portfolio pass 70
+
+With c=c0+z c1+z² c2, t=z³, pass68 relative trace gives E(c³)=c0³+t c1³+t² c2³+6t c0c1c2. Three pure residue triples and six mixed permutations return into the retained field. The factor six is characteristic-zero, not F3. The trace pairing in basis (1,z,z²) has matrix [[1,0,0],[0,0,t],[0,t,0]], so the coarsest linear observation for fixed probe pairings E(c d_j) has rank dim span(d_j) over the lower field. 300 literal integral pair-ring cubic checks. No original reel parity, physical spectral or native promotion. [Proof](https://github.com/chboishabba/dashi_agda/blob/07b7a11b38786e4d0d7b55f849a7211b6f78fee0/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
