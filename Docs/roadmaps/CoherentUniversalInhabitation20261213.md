@@ -285,3 +285,22 @@ Agda absent on PATH; no manual CI, no claim of generic kernel acceptance.
       observer questions, provenance, refusal and genuine non-descent.
 - [ ] Distinguish actual transition-system change from topology change using
       the existing TopologyChangeCriteria witnesses.
+
+## Source-grounded retained-packet completion
+
+See [analytical owner and exact controls](CoherentRetainedPacketCompletion20261213.md) and
+`DASHI/Reasoning/CoherentRetainedPacketExact.agda`. Entry d1c933e635fe06a0a089148fa61554bc87380b82.
+The neutral binary/ternary extension is now backed by a direct-image membership
+certificate retaining both original constituents, not unit evidence alone.
+Generic coherent packets, one-step pruning preservation, stable-packet extraction,
+no coherent selector and no packet on the original lossy counterexample are
+source-written. Candidate-relative jointly separating returns generalize the
+individual injective return condition. For finite explicit strongly connected
+deterministic diagrams, greatest-packet pruning, restricted bijectivity and
+minimal lifted components give a source-grounded one-new-value-per-fibre
+completion when a compound survives but no atomic section exists. 22,387 finite
+diagram controls PASS; exact checker blob d51fdc8024b53678a4b13b455cf8af257e533d39.
+The existing philosophy completion lower bound and no-natural-reopening theorem
+are consumed, not duplicated. Kernel, domain-authorized 369/pants evidence,
+topology and native integration remain open. No atomic satisfiability or physical
+promotion from a compound.
