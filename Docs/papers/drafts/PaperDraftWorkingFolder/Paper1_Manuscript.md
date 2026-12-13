@@ -1,5 +1,11 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67 integrates actual inverse-energy sign allocation, conditional Gevrey product receiver, exact cubic nearest repair norm, cyclotomic trace Parseval, constructive SCC cycle witness and conditional physical retained floor. Native/physical/Clay acceptance remain separate.
+
+[Proof and source ledger](../../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 66 — 13 December 2026
 
 Pass66 integrates full-interval signed energy budget, conditional finite Taylor receiver, nearest small-residual cubic phase repair, exact cyclotomic phase arithmetic and sharp independent-transversal saturation. TG107 physical transport and PNP universal acquisition open. Actual LILA 256-window CPU campaign inspected, poor ablation quality and new GPU gates retained.

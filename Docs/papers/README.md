@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67 updates all confirmed lineages, current owners, exact local tests and proof ledger. Historical intake and collaborative ESD remain distinct.
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 66 — 13 December 2026
 
 Pass66 updates the confirmed portfolio, source evidence and [proof ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md). Historical intake and collaborative ESD authority distinct.

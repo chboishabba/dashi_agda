@@ -1,5 +1,11 @@
 # Paper 4: Physical Hilbert Space Construction Route
 
+### Portfolio pass 67 — 13 December 2026
+
+On actual admitted cubic residual r in im H^T, nearest circular correction has exact product-geodesic norm squared ||r||²/6-(sum r)^2/450. Constant and centered residual contributions remain distinct; no physical Hilbert reconstruction.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 For literal cubic incidence H, G=HH^T and J=11^T/27, P6=(G-15J)/6, P0=I-J-P6 are exact orthogonal projections. The actual finite diagonal compatibility kernel has an explicit nearest-point correction and residual coercivity 6 dist²<=||H^T x||²<=15 dist². Not a physical Hilbert or kinetic metric.

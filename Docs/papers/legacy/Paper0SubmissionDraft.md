@@ -1,5 +1,11 @@
 # Paper 0 Submission Draft: Shared Margin Grammar
 
+### Portfolio pass 67 — 13 December 2026
+
+Actual completed energy clock permits whole-interval weighted sign allocation with exact deficit; actual mixed-sign diffuse and common physical margin unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Pass64 aggregates the original energy-clock atom cap by telescoping actual energy-square losses. The common budget covers only atomic defects; the diffuse singular margin remains unpaid.

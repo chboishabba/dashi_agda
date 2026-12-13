@@ -1,5 +1,11 @@
 # Paper 5 Draft: Finite Prime-Lane DHR Reconstruction
 
+### Portfolio pass 67 — 13 December 2026
+
+Literal diagonal phase projection separates constant residual singular square15 and centered residual singular square6. Exact correction energy is conditional on the small circular lift of pass66; no localized DHR sector or global physical group.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 The six-dimensional diagonal Lie algebra has exact projector P0, with pseudoinverse of the cubic Gram J/15+P6/6. Real infinitesimal phase correction is explicit; global circle phases still need integral branches. No physical DHR locality or global gauge transfer.

@@ -1,5 +1,11 @@
 # Paper 2 Draft: DCHoTT Bridge and Finite GR Geometry
 
+### Portfolio pass 67 — 13 December 2026
+
+Revived Paper2 gains conditional Gevrey2 product receiver with L1 time integrability. Historical finite GR not equivalent to full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 The revived Paper2 conditional zeroth-order spectral envelope now controls every fixed spatial derivative in L² time and uniform space by annular summation. No finite-to-continuum or coupled physical solver promotion.

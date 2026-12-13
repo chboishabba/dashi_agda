@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 67 — 13 December 2026
+
+For actual phase z of order3^m and L=3^(m-1), normalized field trace tau(z^e) is 0 unless L divides e, then 1 or -1/2. Exact norm tau(c conjugate(c))=sum_j(a_j²-a_j b_j+b_j²). Literal ramified FFT Parseval holds in this rational norm by Galois-character permutation; no measured native cost.
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 66 — 13 December 2026
 
 Exact ramified character carrier Z[zeta_(3^m)] has L=3^(m-1) Eisenstein pair positions. Phase z^q maps j to (j+q) mod L and multiplies pair by omega^floor((j+q)/L), omega(a,b)=(-b,a-b). Actual fixed ternary DFT uses same ring; dense pair cost O(L), inverse denominators and coefficient bits charged.

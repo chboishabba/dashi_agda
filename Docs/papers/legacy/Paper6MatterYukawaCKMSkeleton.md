@@ -1,5 +1,11 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
+### Portfolio pass 67 — 13 December 2026
+
+Literal 45 monomial residuals give exact nearest correction norm squared ||r||²/6-(sum r)^2/450 on admitted image. This does not calibrate Yukawa, CKM or physical broken kinetic forms.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 The actual 45 cubic monomial constraints admit a sharp finite consistency residual: squared log-coordinate distance to the compatible diagonal chart lies between ||H^T x||²/15 and ||H^T x||²/6. Exact correction, not physical broken kinetic or Yukawa calibration.

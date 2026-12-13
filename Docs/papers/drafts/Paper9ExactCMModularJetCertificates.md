@@ -1,5 +1,11 @@
 # Paper 9 — Exact CM derivative certificates from modular polynomial slices
 
+### Portfolio pass 67 — 13 December 2026
+
+Actual ramified phase carrier has normalized cyclotomic trace norm sum(a²-ab+b²), and exact finite Fourier Parseval averaged over Galois embeddings. This is an exact rational arithmetic receiver on the selected D quotient, not the actual CM analytic gate, prime population admission or independent RH proof.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Actual finite ramified characters admit recursive radix-three transforms via x=d e1+D z and dual extensions y0+(D^T)^(n-1)t e1, retaining the true chi_y phase. Full finite transform O(n 3^n) in known charts, not elementary-trit Walsh or original CM/RH native analytic acceptance.

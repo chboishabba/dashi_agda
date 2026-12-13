@@ -1,5 +1,11 @@
 # DASHI Publication Roadmap
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67 advances the confirmed portfolio, with exact constructive matching witness reference and rational Fourier receiver. No numbering, submission, external theorem promotion or collaborative authority change.
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 66 — 13 December 2026
 
 Pass66 [source-specific ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md) advances all confirmed manuscript lineages and canonical specialist owners; no numbering, promotion, submission or coauthor change.
