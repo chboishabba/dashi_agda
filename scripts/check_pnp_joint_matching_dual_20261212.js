@@ -173,4 +173,52 @@ function exchange(k,T,A,p,q,initial,pay,maxLen=4,plateauLimit=0){
  if(check[p].some(x=>x!==1)||check[q].some(x=>x!==1)||check[r].some((x,i)=>x!==counts[i]))throw Error("exchange replay");
  return {chosen:match,counts,debt:D,initialDebt,moves,tries,neutralMoves,neutralProbes};
 }
-module.exports={exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
+function defectExchange(k,T,A,p,q,initial,pay){
+ const r=3-p-q,match=Array(k).fill(-1),owner=Array(k).fill(-1),counts=Array(k).fill(0),adj=Array.from({length:k},()=>[]),parallel=Array.from({length:k},()=>[]);pay(5*k);
+ for(const j of initial){pay();const t=T[j];if(match[t[p]]>=0||owner[t[q]]>=0)throw Error("initial pair");match[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
+ if(match.includes(-1)||owner.includes(-1))throw Error("incomplete pair");
+ for(const j of A){pay();adj[T[j][p]].push(j)}
+ const debt=()=>{pay(k);return counts.reduce((s,c)=>s+Math.max(0,c-1),0)};
+ let D=debt(),initialDebt=D,moves=0,recolourMoves=0,longMoves=0,maxLength=0,probes=0;
+ function apply(path){
+  pay(1+path.length);const left=new Set(),oldRight=new Set(),newRight=new Set();
+  for(const j of path){pay();const t=T[j],a=t[p];if(left.has(a))throw Error("duplicate left");left.add(a);oldRight.add(T[match[a]][q]);newRight.add(t[q]);}
+  if(newRight.size!==left.size||[...newRight].some(v=>!oldRight.has(v)))throw Error("pair closure");
+  for(const j of path){pay();counts[T[match[T[j][p]]][r]]--}
+  for(const j of path){pay();const t=T[j];match[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
+ }
+ while(D){
+  // Collapse the exact fixed-pair colour relation into a directed
+  // transfer graph. A simple colour path uses distinct original slots
+  // because its departing colours are distinct.
+  const arcs=Array.from({length:k},()=>[]);pay(k);
+  for(let a=0;a<k;a++){pay();const t=T[match[a]];for(const j of adj[a]){pay();const u=T[j];if(u[q]===t[q]&&u[r]!==t[r])arcs[t[r]].push(j)}}
+  const queue=[],prev=new Map();for(let c=0;c<k;c++){pay();if(counts[c]>1){queue.push(c);prev.set(c,null)}}
+  let end=-1;
+  for(let h=0;h<queue.length&&end<0;h++)for(const j of arcs[queue[h]]){pay();const c=T[j][r];if(prev.has(c))continue;prev.set(c,[queue[h],j]);if(!counts[c]){end=c;break}queue.push(c)}
+  let path=null;
+  if(end>=0){path=[];while(prev.get(end)!==null){pay();const [c,j]=prev.get(end);path.push(j);end=c}path.reverse();recolourMoves++}
+  else{
+   // For an original edge whose old colour is excessive or new
+   // colour missing, seek a shortest owner-cycle closure. Exact gain
+   // is evaluated only after the complete original cycle is assembled.
+   let bestGain=0;
+   for(let a=0;a<k;a++){pay();for(const j of adj[a]){
+    pay();const t=T[j],old=T[match[a]];if(j===match[a]||(counts[old[r]]<=1&&counts[t[r]]!==0))continue;
+    const start=owner[t[q]],queue=[start],prev=new Map([[start,null]]);probes++;
+    for(let h=0;h<queue.length&&!prev.has(a);h++)for(const v of adj[queue[h]]){pay();const next=owner[T[v][q]];if(prev.has(next))continue;prev.set(next,[queue[h],v]);queue.push(next);if(next===a)break}
+    if(!prev.has(a))continue;
+    let cycle=[j],back=[],x=a;while(x!==start){pay();const [from,v]=prev.get(x);back.push(v);x=from}cycle.push(...back.reverse());
+    const delta=new Map();for(const v of cycle){pay(3);let u=T[v],old=T[match[u[p]]][r];delta.set(old,(delta.get(old)||0)-1);delta.set(u[r],(delta.get(u[r])||0)+1)}
+    let gain=0;for(const [c,d] of delta){pay();gain+=Math.max(0,counts[c]-1)-Math.max(0,counts[c]+d-1)}
+    if(gain>bestGain){bestGain=gain;path=cycle}
+   }}
+   if(path)longMoves++;
+  }
+  if(!path)break;apply(path);maxLength=Math.max(maxLength,path.length);let next=debt();if(next>=D)throw Error("defect descent");D=next;moves++;
+ }
+ const check=Array.from({length:3},()=>Array(k).fill(0));pay(3*k);for(const j of match)for(let a=0;a<3;a++){pay();check[a][T[j][a]]++}
+ if(check[p].some(c=>c!==1)||check[q].some(c=>c!==1)||check[r].some((c,i)=>c!==counts[i]))throw Error("defect replay");
+ return {chosen:match,counts,debt:D,initialDebt,moves,recolourMoves,longMoves,maxLength,probes}
+}
+module.exports={defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
