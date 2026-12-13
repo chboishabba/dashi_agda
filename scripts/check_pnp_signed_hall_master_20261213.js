@@ -204,7 +204,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];let symbolicWide=[];
+let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];let symbolicWide=[];let rankedWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -213,6 +213,7 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
   let a=x3c(n,sets);
+  let rk=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,rankedPull:true},2e6);rankedWide.push({n,degree,t,status:rk.status,work:rk.work,direct:rk.rankedPullStatus??null,local:rk.rankedPullWork??null});
   let L=require("./check_pnp_ndim_boundary_fabric_20261210.js"),C=sets.map(s=>s.reduce((a,r)=>a|1n<<BigInt(r),0n)),sd=[];
   for(let [order,diagramOrder,split] of [["natural","natural",false],["natural","reverse-retire",false],["greedy","reverse-retire",false],["natural","natural",true],["natural","reverse-retire",true]]){
    let z=L.liveFold(n,C,1000000,{...(split?{symbolicContext:{first:true}}:{symbolic:true}),order,diagramOrder,diagramNodes:100000});sd.push([z.status,z.work,z.diagramNodes??null,z.reason??null])
@@ -258,7 +259,7 @@ for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,s
 let symbolicSource=[];
 for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,seedHall:true,regionalTransport:true,symbolicRegional:true,symbolicRegionalContext:g},2e6);
  if(z.status!=="WITNESS"||!z.regionalSymbolicHits&&!z.regionalContextHits)throw Error("symbolic regional original attachment");symbolicSource.push({guard:g,work:z.work,hits:z.regionalSymbolicHits,contextHits:z.regionalContextHits,probes:z.regionalProbes})}
-return {symbolic:symbolicCampaign(),symbolicWide,symbolicSource,guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+return {rankedWide,symbolic:symbolicCampaign(),symbolicWide,symbolicSource,guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
