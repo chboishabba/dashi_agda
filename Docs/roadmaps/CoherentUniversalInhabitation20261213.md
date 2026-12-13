@@ -304,3 +304,7 @@ The existing philosophy completion lower bound and no-natural-reopening theorem
 are consumed, not duplicated. Kernel, domain-authorized 369/pants evidence,
 topology and native integration remain open. No atomic satisfiability or physical
 promotion from a compound.
+
+## Generated relational completion — follow-on owner
+
+See [GeneratedRelationalCompletion20261213](GeneratedRelationalCompletion20261213.md) for the surrogate-only theorem, source-supported generation invariant, actual native reflection/synthesis history and philosophical/cultural attribution and acceptance ledger. This extends the retained-packet work rather than replacing it. Domain-specific same-object seam/face weld and nontrivial authorization remain open; finite reference checks are not Agda kernel acceptance.
