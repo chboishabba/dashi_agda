@@ -1,0 +1,95 @@
+'use strict';
+// Johl Brown / DASHI. Two-sided original partial-cover synthesis.
+// Classical Konig matching/vertex-cover duality, applied to the
+// cross-conflict graph of two disjoint original partial packings.
+// No promise that an arbitrary pair contains a full cover.
+const ck=(v,m)=>{if(!v)throw Error(m)};
+function source(n,C,pay=()=>{}){
+ let post=Array.from({length:n},()=>[]);pay(n+C.length);
+ for(let i=0;i<C.length;i++){ck(C[i].length===3&&new Set(C[i]).size===3,"triple");for(let r of C[i]){pay();ck(Number.isInteger(r)&&r>=0&&r<n,"row");post[r].push(i)}}
+ return {n,C,post}
+}
+function replay(S,X,pay=()=>{}){let a=new Int32Array(S.n).fill(-1);pay(S.n);for(let i of X){pay();ck(Number.isInteger(i)&&i>=0&&i<S.C.length,"column");for(let r of S.C[i]){pay();ck(a[r]<0,"disjoint original packing");a[r]=i}}return a}
+function join(S,L,R,pay=()=>{}){
+ const la=replay(S,L,pay),ra=replay(S,R,pay),right=new Set(R),left=new Set(L),common=L.filter(i=>right.has(i)),A=L.filter(i=>!right.has(i)),B=R.filter(i=>!left.has(i));pay(L.length+R.length);
+ let ri=new Map(B.map((v,j)=>[v,j])),adj=A.map(i=>{let q=new Set();for(let r of S.C[i]){pay();let j=ri.get(ra[r]);if(j!==undefined)q.add(j)}return [...q]});
+ let p=new Int32Array(A.length).fill(-1),q=new Int32Array(B.length).fill(-1),matching=0,vis=new Int32Array(B.length),epoch=0;
+ function augment(i){pay();for(let j of adj[i]){pay();if(vis[j]===epoch)continue;vis[j]=epoch;if(q[j]<0||augment(q[j])){p[i]=j;q[j]=i;return true}}return false}
+ for(let i=0;i<A.length;i++){epoch++;if(augment(i))matching++}
+ // Alternate from unmatched left vertices. Complement of Konig cover
+ // is maximum independent set. The dual certificate is checked.
+ let zl=new Uint8Array(A.length),zr=new Uint8Array(B.length),queue=[];
+ for(let i=0;i<A.length;i++){pay();if(p[i]<0){zl[i]=1;queue.push(i)}}
+ for(let t=0;t<queue.length;t++){let i=queue[t];for(let j of adj[i]){pay();if(p[i]===j||zr[j])continue;zr[j]=1;let h=q[j];ck(h>=0,"augmenting path after maximum");if(!zl[h]){zl[h]=1;queue.push(h)}}}
+ let X=common.concat(A.filter((_,i)=>zl[i]),B.filter((_,j)=>!zr[j])),cover=A.filter((_,i)=>!zl[i]).length+B.filter((_,j)=>zr[j]).length;
+ pay(A.length+B.length);ck(cover===matching&&X.length===common.length+A.length+B.length-matching,"dual size");
+ for(let i=0;i<A.length;i++)for(let j of adj[i]){pay();ck(!zl[i]||zr[j],"edge covered")}
+ replay(S,X,pay);
+ return {X,matching,cover,common:common.length,left:A.length,right:B.length}
+}
+function campaign(){
+ let seed=369073,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,joins:0,strict:0};
+ for(let t=0;t<700;t++){
+  let n=3+rnd(10),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=source(n,C);
+  function packing(){let used=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!used.has(r))){X.push(i);for(let r of C[i])used.add(r)}return X}
+  let L=packing(),R=packing(),U=[...new Set(L.concat(R))],best=0;
+  for(let mask=0;mask<2**U.length;mask++){T.subsets++;let rows=new Set(),k=0,ok=true;for(let j=0;j<U.length;j++)if(mask>>j&1){k++;for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}}if(ok)best=Math.max(best,k)}
+  let z=join(S,L,R),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
+ }return T
+}
+// Population of internally valid partial sections. A mutation is a
+// proposal, not an admitted global witness. Every merge has an exact
+// two-sided matching certificate, and every full exit is replayed.
+function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,...extra});
+ try{
+  ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
+  function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
+  function add(i){pay();ck(pos[i]<0,"add");pos[i]=selected.length;selected.push(i);for(let r of C[i]){pay();ck(owner[r]<0,"add overlap");owner[r]=i;hole(r,false)}}
+  function remove(i){pay();let j=pos[i];ck(j>=0,"remove");let q=selected.pop();if(j<selected.length){selected[j]=q;pos[q]=j}pos[i]=-1;for(let r of C[i]){pay();owner[r]=-1;hole(r,true)}}
+  function reset(X){pay(n+C.length);owner.fill(-1);pos.fill(-1);hp.fill(-1);selected=[];holes=[];for(let r=0;r<n;r++)hole(r,true);for(let i of X)add(i)}
+  function blockers(i){let s=new Set();for(let r of C[i]){pay();if(owner[r]>=0)s.add(owner[r])}return s}
+  function fill(rows){let q=rows.slice(),at=0;while(at<q.length){let r=q[at++];pay();if(owner[r]>=0)continue;let eligible=[];for(let i of post[r]){pay();if(!blockers(i).size)eligible.push(i)}if(eligible.length)add(eligible[rnd(eligible.length)])}}
+  function retain(X){if(X.length>best.length){best=X.slice();pay(X.length);lastBest=steps}let key=X.slice().sort((a,b)=>{pay();return a-b}).join(",");pay(X.length);if(seen.has(key))return;seen.add(key);pool.push(X.slice());if(pool.length>(opt.pool??12)){let j=0;for(let i=1;i<pool.length;i++){pay();if(pool[i].length<pool[j].length)j=i}pool.splice(j,1)}if(seen.size>512)seen=new Set(pool.map(x=>x.slice().sort((a,b)=>a-b).join(",")))}
+  reset([]);let order=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}fill(order);initial=selected.length;retain(selected);
+  let weights=new Int32Array(n).fill(1),tabu=new Int32Array(C.length);
+  while(best.length<k){
+   steps++;
+   if(!holes.length){retain(selected);break}
+   let r=holes[rnd(holes.length)],options=[],score=-Infinity;
+   for(let i of post[r]){
+    pay();let B=blockers(i),s=0;for(let q of C[i]){pay();if(owner[q]<0)s+=weights[q]}
+    for(let j of B)for(let q of C[j]){pay();if(!C[i].includes(q))s-=weights[q]}
+    s-=3*(B.size-1);if(tabu[i]>steps)s-=5;
+    if(s>score){score=s;options=[{i,B}]}else if(s===score)options.push({i,B})
+   }
+   if(!options.length)break;
+   let move=options[rnd(options.length)],dirty=[];
+   for(let j of move.B){remove(j);tabu[j]=steps+4+rnd(8);dirty.push(...C[j])}add(move.i);dirty.push(...holes);fill(dirty);
+   if(selected.length>best.length)retain(selected);
+   if(steps%17===0){for(let r of holes){pay();weights[r]++}if(steps%170===0)for(let r=0;r<n;r++){pay();weights[r]=Math.max(1,Math.floor(weights[r]*0.8))}}
+   if(steps% (opt.period??32)===0){
+    let X=selected.slice();pay(X.length);
+    if(pool.length){let R=pool[rnd(pool.length)],z=join(S,X,R,pay);merges++;if(z.X.length>Math.max(X.length,R.length))strict++;
+     retain(X);retain(z.X);reset(z.X);
+     // Alternate dual root orientation periodically, retaining either
+     // optimum section to keep diversity rather than pinning exterior.
+     if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
+    }
+    if(steps-lastBest>256&&steps%128===0){let X=pool[rnd(pool.length)]??best;reset(X);for(let j=0;j<3&&selected.length;j++)remove(selected[rnd(selected.length)]);fill(holes.slice());}
+   }
+  }
+  if(best.length===k){replay(S,best,pay);return result("WITNESS",{chosen:best})}
+  return result("UNKNOWN")
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function wideCampaign(){
+ let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
+ for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
+ let z=acquire(n,C,2000000,{seed:369+t});results.push({n,d,t,...z})
+ }return results
+}
+module.exports={source,replay,join,campaign,acquire,wideCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
