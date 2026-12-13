@@ -36,7 +36,7 @@ function collisionModel(k,T,r,same,alt,region,n,pay,stats){
   if(fixed>1)return null;
   if(fixed){for(const l of L){pay();clauses.push([l^1])}continue}
   let prev=-1;for(let j=0;j<L.length;j++){pay();let l=L[j];if(prev>=0)clauses.push([l^1,prev^1]);
-   if(j+1<L.length){let s=2*vars+++1;clauses.push([l^1,s]);if(prev>=0)clauses.push([prev^1,s]);prev=s}
+   if(j+1<L.length){let s=2*vars+1;vars++;clauses.push([l^1,s]);if(prev>=0)clauses.push([prev^1,s]);prev=s}
   }
  }
  stats.collisionClauses=clauses.length;let z=binaryModel(vars,clauses,pay);return z&&z.slice(0,n)
@@ -50,7 +50,24 @@ function signedHall(k,T,r,same,alt,region,n,C,pay){
  let terms=[];for(let i=0;i<n;i++){pay();base+=Math.min(lo[i],hi[i]);if(lo[i]!==hi[i])terms.push([2*i+Number(hi[i]>lo[i]),Math.abs(hi[i]-lo[i])])}
  return {cap:C.size-base,terms}
 }
-function hallMaster(n,matching,cutFor,pay,stats,opt){
+
+// Singleton and complementary Hall cuts directly from original incidence.
+// possible_c>=1 and forced_c<=1. Each mode-neighbourhood is deduplicated,
+// not each original alternative: slot identity is the unit payment.
+function incidenceHall(k,T,r,same,alt,region,n,pay){
+ let forced=Array.from({length:k},()=>({base:0,d:new Map()})),possible=Array.from({length:k},()=>({base:0,d:new Map()}));pay(2*k);
+ function post(row,i,b){pay();if(i<0||b===0)row.base++;if(i>=0)row.d.set(i,(row.d.get(i)||0)+(b?1:-1))}
+ for(let a=0;a<k;a++){let i=region[a];for(let b=0;b<=(i<0?0:1);b++){
+  let C=new Set();for(const j of b?alt[a]:same[a]){pay();C.add(T[j][r])}
+  for(const c of C){pay();post(possible[c],i,b)}
+  if(C.size===1)post(forced[C.values().next().value],i,b)
+ }}
+ function compile(row,sign,bound){let cap=bound-sign*row.base,terms=[];for(const [i,z] of row.d){pay();let d=sign*z;if(d>0)terms.push([2*i+1,d]);else if(d<0){terms.push([2*i,-d]);cap-=d}}return {cap,terms}}
+ let cuts=[];for(let c=0;c<k;c++){pay();let a=compile(forced[c],1,1),b=compile(possible[c],-1,-1);if(a.terms.length||a.cap<0)cuts.push(a);if(b.terms.length||b.cap<0)cuts.push(b)}
+ return cuts
+}
+
+function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[]){
  let cuts=[],clauses=[],keys=new Set(),max=opt.masterNodes??4096,rounds=opt.hallRounds??128;
  ck(Number.isSafeInteger(max)&&max>=1&&max<=100000&&Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=4096,"Hall master limits");
  stats.hallCuts=0;stats.masterNodes=0;stats.hallBinary=0;stats.hallHigher=0;stats.hallBranches=0;
@@ -66,8 +83,10 @@ function hallMaster(n,matching,cutFor,pay,stats,opt){
   light.sort((a,b)=>{pay();return a-b});let pref=[0];for(const w of light){pay();pref.push(pref[pref.length-1]+w)}
   for(const [l,w] of terms){pay();if(w<=cap&&2*w>cap){let a=0,b=light.length;while(a<b){pay();let m=(a+b)>>1;if(light[m]<=cap-w)a=m+1;else b=m}if(w+pref[a]>cap)higher=true}}
   if(higher)stats.hallHigher++;
-  for(let i=0;i<terms.length;i++)for(let j=0;j<i;j++){pay();if(terms[i][1]+terms[j][1]>cap)add(terms[i][0]^1,terms[j][0]^1)}
+  let eligible=terms.filter(t=>{pay();return t[1]<=cap}).sort((a,b)=>{pay();return b[1]-a[1]});
+  for(let i=0;i<eligible.length;i++){pay();for(let j=i+1;j<eligible.length;j++){pay();if(eligible[i][1]+eligible[j][1]<=cap)break;add(eligible[i][0]^1,eligible[j][0]^1)}}
  }
+ stats.seedCuts=seeds.length;for(const c of seeds)learn(c);
  let exhausted=false;
  function master(){
   let stack=[Array(n).fill(-1)];pay(n);
@@ -158,7 +177,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let chosen=M.map((_,a)=>{pay();return region[a]>=0&&bits[region[a]]?alt[a][0]:same[a][0]});return replay(chosen)
  }
  if(opt.hallMaster&&!deterministic){
-  let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt);
+  let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):[]);
   return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
  }
  if(deterministic){
