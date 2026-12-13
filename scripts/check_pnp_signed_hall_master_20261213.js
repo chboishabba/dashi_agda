@@ -1,0 +1,54 @@
+
+"use strict";
+// Independent original tripartite oracle and X3C oracle. No CI required.
+const {solve,rail}=require("./check_pnp_collective_activation_boundary_20261213.js");
+function campaign(){
+let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
+function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
+ for(let a=0;a+1<k;){let len=Math.min(k-a,2+rnd(4));if(len<2)break;for(let j=0;j<len;j++)next[a+j]=a+(j+1)%len;a+=len}
+ for(let a=0;a<k;a++){initial.push(T.length);T.push([a,a,rnd(k)]);if(next[a]>=0)T.push([a,next[a],rnd(k)]);if(parallel)for(let c=0;c<k;c++){if(rnd(7)===0)T.push([a,a,c]);if(next[a]>=0&&rnd(7)===0)T.push([a,next[a],c])}}
+ return {k,T,initial,A:T.map((_,i)=>i)}
+}
+function exact(a){let {k,T}=a,adj=Array.from({length:k},()=>[]);for(const t of T)adj[t[0]].push(t);let visits=0;
+ function go(i,b,c){visits++;if(i===k)return true;for(const t of adj[i])if(!(b>>t[1]&1)&&!(c>>t[2]&1)&&go(i+1,b|1<<t[1],c|1<<t[2]))return true;return false}
+ return [go(0,0,0),visits]
+}
+function run(a,opt,limit=1e8){let w=0,z,stop=Symbol();try{z=solve(a.k,a.T,a.A,0,1,a.initial,(v=1)=>{if(w+v>limit)throw stop;w+=v},opt)}catch(e){if(e!==stop)throw e;z={status:"UNKNOWN",reason:"cap"}}
+ if(z.status==="WITNESS"){let C=Array.from({length:3},()=>Array(a.k).fill(0));for(const j of z.chosen){if(!a.A.includes(j))throw Error("source");for(let t=0;t<3;t++)C[t][a.T[j][t]]++}if(!C.every(c=>c.every(v=>v===1)))throw Error("external replay")}
+ return {...z,work:w}
+}
+const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true}];
+function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0}))}
+function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0}
+let S={sources:[0,0],inhabited:[0,0],visits:0,results:[totals(),totals()],cap:0};
+for(let i=0;i<2400;i++){let p=Number(i>=1200),a=make(2+rnd(8),p),[sat,v]=exact(a);S.sources[p]++;S.inhabited[p]+=sat;S.visits+=v;
+ let Z=opts.map(o=>run(a,o));for(let j=0;j<Z.length;j++){if((Z[j].status==="WITNESS")!==sat)throw Error("truth "+i);record(S.results[p][j],Z[j])}
+ if(i%8===0){for(let j=1;j<3;j++){let z=run(a,opts[j],Z[j].work-1);if(z.reason!=="cap")throw Error("cap");S.cap++}}
+}
+let grow=[];for(let n of [1,16,256,4096]){let a=rail(n),z=run(a,opts[1]);if(z.status!=="WITNESS")throw Error("rail");grow.push([n,z.work,z.collisionClauses])}
+// Rank-zero: every cycle is colour-invariant. A final duplicate can
+// make an arbitrarily large nullity chart impossible, no affine scan.
+for(let n of [1,16,256,4096])for(let bad of [false,true]){
+ let T=[],initial=[],k=2*n;for(let a=0;a<k;a++){let c=bad&&a===k-1?0:a;initial.push(T.length);T.push([a,a,c],[a,a^1,c])}
+ let z=run({k,T,initial,A:T.map((_,i)=>i)},opts[1]);if((z.status==="WITNESS")===bad)throw Error("rank zero");grow.push(["zero",n,bad,z.work])
+}
+function x3c(n,sets){let k=3*sets.length+n,T=[],initial=[],occ=Array.from({length:n},()=>[]);for(let j=0;j<sets.length;j++)for(let b=0;b<3;b++){let a=3*j+b,e=sets[j][b];initial.push(T.length);T.push([a,a,a],[a,3*j+(b+1)%3,3*sets.length+e]);occ[e].push(a)}
+ for(let e=0;e<n;e++){let a=3*sets.length+e;if(!occ[e].length)return null;initial.push(T.length);for(const p of occ[e])T.push([a,a,p])}return {k,T,initial,A:T.map((_,i)=>i)}}
+let X={sources:0,inhabited:0,results:totals()};
+for(let i=0;i<500;i++){let n=6+3*rnd(3),m=3+rnd(11),sets=[];for(let j=0;j<m;j++){let s=new Set;while(s.size<3)s.add(rnd(n));sets.push([...s])}let a=x3c(n,sets);if(!a)continue;
+ let sat=false;for(let mask=0;mask<2**m&&!sat;mask++){let c=Array(n).fill(0);for(let j=0;j<m;j++)if(mask>>j&1)for(const e of sets[j])c[e]++;sat=c.every(x=>x===1)}
+ X.sources++;X.inhabited+=sat;for(let j=0;j<opts.length;j++){let z=run(a,opts[j],2e6);if((z.status==="WITNESS")!==sat)throw Error("X3C truth");record(X.results[j],z)}
+}
+// Growing connected, planted instances; no proof of uniformity.
+// A shuffled partition is planted among random 3-sets.
+let planted=[];for(let n of [24,48,96,192]){let R=totals();for(let t=0;t<5;t++){
+ let order=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ let sets=[];for(let i=0;i<n;i+=3)sets.push(order.slice(i,i+3));for(let i=0;i<n;i++){let s=new Set;while(s.size<3)s.add(rnd(n));sets.push([...s])}
+ for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
+ let a=x3c(n,sets);for(let j=0;j<opts.length;j++)record(R[j],run(a,opts[j],2e6))
+ }planted.push({n,results:R})
+}
+return {S,grow,X,planted};
+}
+module.exports={campaign};
+if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
