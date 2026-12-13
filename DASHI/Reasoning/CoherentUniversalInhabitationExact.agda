@@ -2,7 +2,7 @@ module DASHI.Reasoning.CoherentUniversalInhabitationExact where
 
 open import Agda.Primitive using (Level)
 open import DASHI.Core.Prelude using
-  ( Bool; true; false; ⊥; Σ; _,_; []; _∷_; _≡_; refl; sym; trans; cong )
+  ( Bool; true; false; ⊥; ⊤; tt; Σ; proj₁; _×_; _,_; []; _∷_; _≡_; refl; sym; trans; cong )
 import DASHI.Reasoning.TypedHyperfabricCore as H
 
 ------------------------------------------------------------------------
@@ -317,7 +317,7 @@ neutralUniversal = record
   }
 
 neutralGlobalSection : H.GlobalSection (diagramFabric ternaryCycle)
-neutralGlobalSection = toGlobalSection neutralUniversal
+neutralGlobalSection = toGlobalSection {D = ternaryCycle} neutralUniversal
 
 ternaryFixedOnlyNeutral : (x : Sign) → reverseSign x ≡ x → x ≡ neutral
 ternaryFixedOnlyNeutral negative ()
@@ -349,3 +349,160 @@ NecessaryWithin : ∀ {ℓ : Level} {Model : Set}
   ((m : Model) → ContextDiagram (Context m) (Arrow m) (Fibre m)) → Set ℓ
 NecessaryWithin {Model = Model} diagrams =
   (m : Model) → UniversalExists (diagrams m)
+
+------------------------------------------------------------------------
+-- Universal retained core. The exact assumption is an admitted return
+-- path with injective transport at each context, not blanket invertibility.
+-- With this assumption, fixing all root loops is equivalent to fixing
+-- just the rooted edge loops, and both recover a coherent section.
+------------------------------------------------------------------------
+
+appendPath : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {a b c} → TransportPath Arrow a b → TransportPath Arrow b c →
+  TransportPath Arrow a c
+appendPath stay q = q
+appendPath (step a p) q = step a (appendPath p q)
+
+appendPathLaw : ∀ {ℓ : Level} {Context : Set}
+  {Arrow : Context → Context → Set} {Fibre : Context → Set ℓ}
+  (D : ContextDiagram Context Arrow Fibre) {a b c}
+  (p : TransportPath Arrow a b) (q : TransportPath Arrow b c)
+  (x : Fibre a) →
+  pathMap D (appendPath p q) x ≡ pathMap D q (pathMap D p x)
+appendPathLaw D stay q x = refl
+appendPathLaw D (step a p) q x = appendPathLaw D p q (transport D a x)
+
+module RetainedCore {ℓ : Level} {Context : Set}
+    {Arrow : Context → Context → Set} {Fibre : Context → Set ℓ}
+    (D : ContextDiagram Context Arrow Fibre) (root : Context) where
+
+  LoopFixed : Fibre root → Set ℓ
+  LoopFixed x = (p : TransportPath Arrow root root) → pathMap D p x ≡ x
+
+  Core : Set ℓ
+  Core = Σ (Fibre root) LoopFixed
+
+  restrictToCore : UniversalExists D → Core
+  restrictToCore s = choose s root , closedPathFixed s
+
+  module WithReturns
+      (out : (c : Context) → TransportPath Arrow root c)
+      (back : (c : Context) → TransportPath Arrow c root)
+      (cancel : (c : Context) → (x y : Fibre c) →
+        pathMap D (back c) x ≡ pathMap D (back c) y → x ≡ y) where
+
+    parallelAgree : (x : Fibre root) → LoopFixed x →
+      ∀ {c} (p q : TransportPath Arrow root c) →
+      pathMap D p x ≡ pathMap D q x
+    parallelAgree x fixed {c} p q =
+      cancel c (pathMap D p x) (pathMap D q x)
+        (trans
+          (trans (sym (appendPathLaw D p (back c) x))
+            (fixed (appendPath p (back c))))
+          (sym (trans (sym (appendPathLaw D q (back c) x))
+            (fixed (appendPath q (back c))))))
+
+    restore : Core → UniversalExists D
+    restore (x , fixed) =
+      rootFromPathAgreement {D = D} root out x (parallelAgree x fixed)
+
+    restoreRoot : (k : Core) → choose (restore k) root ≡ proj₁ k
+    restoreRoot (x , fixed) =
+      rootFromPathAgreementAtRoot {D = D} root out x (parallelAgree x fixed)
+
+    restoreSectionAt : (s : UniversalExists D) (c : Context) →
+      choose (restore (restrictToCore s)) c ≡ choose s c
+    restoreSectionAt s c = pathCoherence s (out c)
+
+    -- Rooted edge equations are a finite family whenever arrows are finite.
+    -- Include one root-return equation even if the arrow family is empty.
+    -- No enumeration or complexity bound is assumed here.
+    ChordFixed : Fibre root → Set ℓ
+    ChordFixed x =
+      (pathMap D (appendPath (out root) (back root)) x ≡ x)
+      × (∀ {c} → pathMap D (appendPath (out c) (back c)) x ≡ x)
+      × (∀ {c d} (a : Arrow c d) →
+        pathMap D (appendPath (extendPath (out c) a) (back d)) x ≡ x)
+
+    loopsToChords : (x : Fibre root) → LoopFixed x → ChordFixed x
+    loopsToChords x fixed =
+      fixed (appendPath (out root) (back root)) ,
+      ((λ {c} → fixed (appendPath (out c) (back c))) ,
+      (λ {c} {d} a → fixed (appendPath (extendPath (out c) a) (back d))))
+
+    -- The root normalisation is explicit: back(root) fixes the selected
+    -- x. It follows from LoopFixed and is automatic if back(root)=stay.
+    RootNormal : Fibre root → Set ℓ
+    RootNormal x = pathMap D (back root) x ≡ x
+
+    chordsRestore : (x : Fibre root) → ChordFixed x → UniversalExists D
+    chordsRestore x (rootLoop , returns , edges) = record
+      { choose = λ c → pathMap D (out c) x
+      ; coherent = λ {c} {d} a →
+          trans (sym (extendPathLaw D (out c) a x))
+            (cancel d (pathMap D (extendPath (out c) a) x)
+              (pathMap D (out d) x)
+              (trans
+                (trans (sym (appendPathLaw D (extendPath (out c) a) (back d) x))
+                  (edges a))
+                (sym (trans (sym (appendPathLaw D (out d) (back d) x))
+                  (returns {c = d})))))
+      }
+
+    chordsRestoreRoot : (x : Fibre root) (h : ChordFixed x) →
+      RootNormal x → choose (chordsRestore x h) root ≡ x
+    chordsRestoreRoot x (rootLoop , returns , edges) normal =
+      cancel root (pathMap D (out root) x) x
+        (trans (sym (appendPathLaw D (out root) (back root) x))
+          (trans rootLoop (sym normal)))
+
+    chordsToLoops : (x : Fibre root) (h : ChordFixed x) →
+      RootNormal x → LoopFixed x
+    chordsToLoops x h normal p =
+      trans (cong (pathMap D p) (sym (chordsRestoreRoot x h normal)))
+        (trans (closedPathFixed (chordsRestore x h) p)
+          (chordsRestoreRoot x h normal))
+
+------------------------------------------------------------------------
+-- Failure of return cancellation: a singleton root can send two
+-- incompatible values to the same leaf. The return forgets the leaf.
+-- Every root loop fixes the root, but there is no global section.
+------------------------------------------------------------------------
+
+data LossContext : Set where
+  origin leaf : LossContext
+
+data LossArrow : LossContext → LossContext → Set where
+  sendFalse sendTrue : LossArrow origin leaf
+  forgetLeaf : LossArrow leaf origin
+
+LossFibre : LossContext → Set
+LossFibre origin = ⊤
+LossFibre leaf = Bool
+
+lossMap : ∀ {c d} → LossArrow c d → LossFibre c → LossFibre d
+lossMap sendFalse x = false
+lossMap sendTrue x = true
+lossMap forgetLeaf x = tt
+
+lossDiagram : ContextDiagram LossContext LossArrow LossFibre
+lossDiagram = record { transport = lossMap }
+
+unitOnly : (x : ⊤) → x ≡ tt
+unitOnly tt = refl
+
+lossCore : RetainedCore.Core lossDiagram origin
+lossCore = tt , λ p → unitOnly (pathMap lossDiagram p tt)
+
+falseNotTrue : false ≡ true → ⊥
+falseNotTrue ()
+
+lossNoSection : UniversalExists lossDiagram → ⊥
+lossNoSection s =
+  falseNotTrue (trans (coherent s sendFalse) (sym (coherent s sendTrue)))
+
+lossReturnNotInjective : (false ≡ true → ⊥)
+lossReturnNotInjective = falseNotTrue
+
+lossReturnCollides : lossMap forgetLeaf false ≡ lossMap forgetLeaf true
+lossReturnCollides = refl
