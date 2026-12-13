@@ -1122,3 +1122,14 @@ theorem generatedAngleDistance (x y u v : ℝ) :
       ((x-u)*u+(y-v)*v)^2 by ring]
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG93. Common radial factor cancellation in the derivative of
+a normalized squared-norm ratio; the analytic continuation is separate. -/
+theorem commonRadialTangent (f df e de n dn : ℝ) :
+    (f*n)*(df*e+f*de)-(f*e)*(df*n+f*dn)=f^2*(n*de-e*dn) := by
+  ring
+
+end DASHI.YM.ScalarScoreTime

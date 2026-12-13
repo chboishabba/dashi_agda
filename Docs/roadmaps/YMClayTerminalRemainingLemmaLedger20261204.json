@@ -2610,4 +2610,14 @@
   "YangMillsClaySolved": false,
   "clayYangMillsPromoted": false
 }
+  ,"latestAnalyticMidpointTG93": {
+  "entryHead": "a03a7436a5f42f717d1693ea95011a1abb92d6d4",
+  "status": "partialPaid",
+  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg93--removable-marked-zeros-and-strict-finite-cutoff-midpoint-margin",
+  "derived": "AZ1: removable common zeros of nontrivial real-analytic original, generated and finite-depth marked paths, endpoint comparison survives. AZ2–3: strict actual finite-cutoff BC5 margin on fixed finite-dimensional literal slice families modulo constants, for faithful Wilson electric representation.",
+  "remaining": "Physical common margin uniform in cutoff, clock, late padding and dense fixed-smear family; B2.1b–e/B2.2 actual signed regular interaction still open. General smooth path guard and A0/C1/G1/same-H acceptance remain distinct.",
+  "validation": "1444 exact local symbolic/rational controls PASS; checker byte match; local visual inspected; Lean source-written only",
+  "YangMillsClaySolved": false,
+  "clayYangMillsPromoted": false
+}
 }

@@ -3030,3 +3030,50 @@ ER1–6 remove the need for a derivative estimate of the generated-mark replacem
 [Exact checker](../../scripts/check_ym_retained_boundary_response.py): 6505 rational controls PASS locally (Python Fraction dual numbers, timeout 90s); omitting Delta_B changes the normalized response in 144 of 160 deterministic nonnested finite-law fixtures. Includes exact factorized score decomposition, both moving marks and probability weights, and the squared two-dimensional angle distance bound. Not continuous Wilson integration. Scalar Lean identities source-written, no kernel available, no CI or master mutation. The local visual proof was rendered and inspected.
 
 [Visual proof](figures/YMRetainedBoundaryResponse.svg), rendered and inspected; executed checker and SVG match the published blobs.
+
+
+## TG93 — removable marked zeros and strict finite-cutoff midpoint margin
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 a03a7436, master 259b1632. Continue the actual BC5, TG68, CB5, DR6–7 and ER1–6 owners, not an additional terminal criterion. Background: Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445; classical Peter–Weyl, Stone–Weierstrass, compact self-adjoint spectral calculus and real-analytic Banach-valued power series. Original donor and Balaban provenance retained. The marked-path continuation and finite-family BC5 strict margin below are DASHI deductions; not an external solution.
+
+### 1. Remove the analytic path-zero guard from the exact integrated response
+
+Fix the finite compact lattice, geometry, B,Q sigma-fields and original positive Wilson density on fixed reference Haar coordinates. On an open real coupling interval containing the compact path, assume the actual raw marks are real-analytic into L-infinity (literal fixed bounded marks and analytic coupling rescalings satisfy this). Do not silently extend the assumption to an arbitrary merely smooth calibration. Conditional expectation on any fixed coordinate field J is the quotient E_ref[rho_t f_t|J]/E_ref[rho_t|J]. Compactness and strict positivity give a positive lower bound on the denominator locally at each finite-cutoff parameter. The density and inverse denominator are analytic in L-infinity locally by the norm-convergent exponential and inverse series. Conditional expectation is therefore analytic as a moving bounded operator after unitary density transport, and the actual probability-weighted B-amplitudes X, generated X0=P_B P_Q A and their finite dyadic band vectors are analytic into fixed direct-sum Hilbert spaces. No mesh-independent denominator bound is needed.
+
+Let X(t) denote any such analytic pair, ordered U,V, with nonzero endpoint norm. Its common zeros on the compact path are finite: an accumulating set would force every scalar linear functional of the analytic vector to vanish identically. At a common zero t*, factor the first nonzero Taylor coefficient,
+
+    X(t)=(t-t*)^m Xtilde(t),   Xtilde(t*) != 0.
+
+Writing f=(t-t*)^(2m), we have E=f Etilde, D=f Dtilde, N=f Ntilde, and
+
+    N dot E-E dot N=f^2 (Ntilde dot Etilde-Etilde dot Ntilde). (AZ1)
+
+The normalized ratio E/N extends real-analytically through the common zero with the same limit on both sides. Its angle atan2(||Xtilde_U||,||Xtilde_V||) is locally Lipschitz because the denominator vector stays away from zero; separate component zeros can make a cusp but no jump. On the positive-norm open set all original derivative formulas hold exactly; the continued angle is absolutely continuous on the compact interval. Integrals of its a.e. derivative over the punctured intervals recover the same endpoint difference, without a jump term. This does not bound the physical signed integral uniformly as the cutoff changes.
+
+Apply this separately to the original, generated and truncated amplitudes. DR1–2 ensure the finite dyadic truncation for n>=2 has positive norm wherever the full first moment is positive. Nonzero endpoints for original and generated amplitudes follow from the admitted ER5 endpoint errors; the finite band endpoint norm is positive. Thus ER6 and DR7 now hold even if the exact analytic generated path has intervening common zeros. The pointwise normalized response at a zero is interpreted by continuation, not by division by zero. No intermediate nonvanishing premise for these analytic integrated comparisons. For merely smooth marks, or a path identically zero, the earlier guard/alternative remains.
+
+### 2. Direct strict BC5 margin on an actual finite Wilson carrier
+
+For the original finite spatial lattice and beta>0, suppose the Wilson electric weight uses a faithful finite-dimensional unitary representation rho of the actual compact group G. The unnormalized central one-link kernel exp(c Re chi_rho(g)), c>0, has strictly positive Fourier eigenvalues in every irrep: expand exp((c/2)chi_rho) exp((c/2)conj chi_rho) in tensor-product characters, all coefficients nonnegative; each irrep occurs in some tensor product of rho and its dual by Stone–Weierstrass and Peter–Weyl orthogonality (the algebra of their matrix coefficients separates points by faithfulness). The coefficient for that irrep is strictly positive. This gives injectivity of the electric convolution, and of its finite spatial link product. The gauge averaging commutes with the central electric convolution, and restriction to gauge-invariant states retains injectivity. Multiplication by the finite positive magnetic half-weights is invertible, hence the literal symmetric Wilson transfer K on the physical invariant space is compact, positive and injective. Its continuous kernel (or the gauge-averaged representative) is strictly positive by the original strictly positive electric kernel and magnetic weights. Use only where the original transfer has this factorization; no identification of alternative nonfaithful action/global forms without the existing G1 source correspondence.
+
+Let H be bounded self-adjoint and b>0 the fixed even microscopic cell length of BC5, L=K^b. The actual two contrast operators are J=HL-LH, R=L^2 H+H L^2-2 LHL. In an eigenbasis of K, with eigenvalues lambda_i>0,
+
+    J_ij=(lambda_j^b-lambda_i^b) H_ij,
+    R_ij=(lambda_i^b-lambda_j^b)^2 H_ij.                   (AZ2)
+
+In particular R=0 iff J=0 iff H commutes with L, including exact degeneracies. Arbitrary finite outer powers of K preserve nonzero operator status since K is injective with dense range. Both original padded Hilbert-Schmidt contrast squares in BC5 are thus positive whenever H does not commute with L. For a literal real continuous nonconstant gauge-invariant slice multiplication H=h(X), the kernel J(x,y)=L(x,y)(h(x)-h(y)) is nonzero by strict kernel positivity and full support of reference Haar. Therefore E_j>0 and D_j>0 on the original finite-cutoff complete interacting BC5 carrier, even with unequal finite padding. This is an actual finite-cutoff statement, not pointwise positivity of the signed midpoint kernel (TG68 still gives pointwise zeros).
+
+At fixed cutoff, fixed finite padding, fixed compact beta interval inside beta>0 and a fixed finite-dimensional real linear family of such literal slice multiplications modulo constants, the two BC5 quadratic forms are continuous positive definite on that quotient. Choose any fixed basis of the quotient. If G_E and G_D are the Gram matrices of the padded operators, including their common partition normalization, then
+
+    E_j >= delta_cut D_j,
+    delta_cut = min_t lambda_min(G_E(t))/lambda_max(G_D(t)) > 0. (AZ3)
+
+Proof: the unit sphere in the fixed finite-dimensional quotient times the compact parameter interval is compact, the positive numerator has strictly positive minimum, and the denominator has finite maximum. This closes a strict common-within-finite-family midpoint estimate on the actual original carrier, without an anchor derivative or any bound on the neutral retained-grid score. It does NOT give uniformity in mesh, physical clock, padding j, family dimension or all admissible calibrated words. It does not establish the original arbitrary-word dense-family source/continuum correspondence. Direct use of this result is restricted to the stated literal slice class or to a fixed finite-dimensional quotient by the common commuting kernel if injectivity on that quotient is checked for the entire path.
+
+The limitation is essential. For the positive symmetric two-state transfer with eigenvalues 1 and 1-epsilon, H=diag(1,-1) in the configuration basis and b=2, equal unpadded comparison with the BC5 b/2 powers gives E/D=((1-(1-epsilon)^2)/(1-epsilon))^2 ->0. This is a finite transfer countercontrol, not a Yang–Mills gaplessness example. In general the AZ2 spectral near-diagonal factor can collapse, and no pointwise strictness or finite-dimensional compactness can replace the needed physical uniform lower bound. Do not treat AZ3 as L5 or introduce a new compulsory Gram criterion.
+
+### 3. Disposition
+
+Close the finite-cutoff intermediate path-zero guard on analytic paths for TG91–92. Establish strict finite-cutoff original BC5 margin for fixed finite families of literal nonconstant slice marks, but retain the actual uniform physical B2.1b–e/B2.2/L5 obligations: neither the signed regular neutral interaction nor a common physical delta_G has been bounded. The previously proved endpoint approximation and source clock hypotheses remain necessary. Both Clay flags false. Separate A0/C1/G1 and B1/B3/V1/V2 unchanged. No new terminal requirement.
+
+Verification: [exact checker](../../scripts/check_ym_analytic_midpoint_path.py), local Python/SymPy with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 1444 exact symbolic/rational controls PASS (common analytic zeros, radial derivative cancellation, strict positive finite transfer contrasts, finite-dimensional Gram margin, and slow-mode degeneration). These checks do not prove a continuum or all-group gap. Local zero-crossing visualization rendered and inspected. Scalar Lean arithmetic extended, source-written only; no kernel replay or CI, continuous Wilson integration or master mutation. 
