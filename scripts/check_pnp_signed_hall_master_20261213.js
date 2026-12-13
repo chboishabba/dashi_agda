@@ -32,6 +32,22 @@ function carryCampaign(){
  }return S
 }
 
+
+function transportCampaign(){
+ const {blockerTransport}=require("./check_pnp_collective_activation_boundary_20261213.js");
+ let seed=36985,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let S={sources:0,assignments:0,inhabited:0,certs:0,nonforced:0,repairs:0,refused:0,patterns:0,work:0,short:0};
+ for(let t=0;t<1800;t++){
+  let n=3+rnd(7),m=2+rnd(10),C=[];for(let i=0;i<m;i++){let s=new Set;while(s.size<1+rnd(Math.min(3,n)))s.add(rnd(n));if(!s.size)s.add(rnd(n));C.push([...s])}
+  let H=[];for(let x=0;x<2**m;x++){let c=Array(n).fill(0);for(let i=0;i<m;i++)if(x>>i&1)for(const r of C[i])c[r]++;if(c.every(v=>v===1))H.push(x);S.assignments++}
+  let i=rnd(m),w=0,z=blockerTransport(n,C,i,(v=1)=>w+=v);S.sources++;S.inhabited+=!!H.length;S.work+=w;S.patterns+=z.patterns??0;
+  if(t%6===0){let u=0,stop=Symbol(),hit=false;try{blockerTransport(n,C,i,(v=1)=>{if(u+v>w-1)throw stop;u+=v})}catch(e){if(e!==stop)throw e;hit=true}if(!hit)throw Error("transport cap");S.short++}
+  if(z.status!=="PRODUCTIVE"){S.refused++;continue}
+  S.certs++;if(H.some(x=>!(x>>i&1)))S.nonforced++;
+  for(const x of H){let goal=new Set(C[i]),B=[];for(let j=0;j<m;j++)if(x>>j&1&&C[j].some(r=>goal.has(r)))B.push(j);let R=z.rules.get(B.join(","));if(!R)throw Error("missing local trace");let y=x;for(let j of B)y&=~(1<<j);for(let j of R)y|=1<<j;if(!(y>>i&1)||!H.includes(y))throw Error("transport lost witness");S.repairs++}
+ }return S
+}
+
 function campaign(){
 let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
@@ -106,7 +122,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];let carryWide=[];
+let wide=[];let carryWide=[];let transportWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -114,10 +130,23 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let adj=Array.from({length:n},()=>[]);for(const [a,b,c] of sets){adj[a].push(b,c);adj[b].push(a,c);adj[c].push(a,b)}
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
-  let a=x3c(n,sets);let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
+  let a=x3c(n,sets);let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
-return {joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+
+let transportControls=[];
+let op={collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true};
+for(let blocks of [1,4,16,32]){
+ let n=6*blocks,sets=[];for(let b=0;b<blocks;b++)for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++)sets.push([6*b+i,6*b+j,6*b+k]);
+ let a=x3c(n,sets),z=run(a,{...op,transportCap:1000000},2e6);
+ if(z.status!=="WITNESS")throw Error("trade source");transportControls.push({n,pins:z.transportPins,work:z.work,local:z.transportWork,patterns:z.transportPatterns})
+}
+// A forced partial prefix plus a nontrivial residual with a refused
+// transport: the original handoff must retain the selected prefix.
+let splitSets=[[0,1,2],[3,4,5],[6,7,8],[3,6,7],[4,5,8],[3,4,6]];
+let a=x3c(9,splitSets);let z=run(a,{...op,transportCap:60},2e6);if(z.status!=="WITNESS")throw Error("partial transport cap handoff");
+let transportPartial={status:z.status,pins:z.transportPins,work:z.work};
+return {transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
