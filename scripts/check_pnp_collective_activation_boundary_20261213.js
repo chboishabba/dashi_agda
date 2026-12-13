@@ -79,7 +79,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   }
   stats.rank=basis.size;let free=[];for(let i=0;i<n;i++){pay();if(!basis.has(i))free.push(i)}stats.nullity=free.length;
   if(bad)return result("UNKNOWN",{reason:"modular obstruction in complete functional chart"});
-  const bound=opt.freeCap??12;
+  const bound=opt.freeCap??12;ck(Number.isSafeInteger(bound)&&bound>=0&&bound<=20,"free cap");
   if(free.length<=bound){
    let piv=[...basis.keys()].sort((a,b)=>{pay();return b-a}),x=Array(n).fill(0);pay(n);
    for(let mask=0;mask<2**free.length;mask++){
@@ -97,7 +97,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
  // General parallel alternatives: bidirectional restriction to original
  // cycle activation and terminal Hall support. Only bounded branching
  // on ACTIVATIONS, never Cartesian products of original slot choices.
- let maxNodes=opt.nodes??64;
+ let maxNodes=opt.nodes??64;ck(Number.isSafeInteger(maxNodes)&&maxNodes>=1&&maxNodes<=4096,"activation node cap");
  function search(bits){
   if(stats.nodes>=maxNodes)return null;stats.nodes++;pay(n);
   for(;;){
@@ -151,7 +151,7 @@ function campaign(){
 // matching, an original pair edge extends iff its owner arc is on a
 // directed cycle (SCC). Preserve all parallel original triple IDs.
 function support(k,T,A,pay,passes=3){
- let live=A.slice(),drops=0,rounds=0;pay(A.length);
+ ck(Number.isSafeInteger(passes)&&passes>=1&&passes<=16,"projection passes");let live=A.slice(),drops=0,rounds=0;pay(A.length);
  for(let round=0;round<passes;round++){
   let changed=false;rounds++;
   for(const [p,q] of [[0,1],[0,2],[1,2]]){
@@ -230,5 +230,35 @@ function supportCampaign(branch=false){
   }
  }return S;
 }
-module.exports={solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve};
-if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true)},null,2));
+function multiCampaign(){
+ let seed=369828,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let S={sources:0,assignments:0,inhabited:0,witness:0,affine:0,parallel:0,capChecks:0,forced:0,branchNodes:0};
+ for(let t=0;t<500;t++){
+  let k=4+rnd(5),T=[],initial=[],next=Array(k);
+  let a=0;while(a<k){let rem=k-a,m=rem<=3?rem:2+rnd(2);if(rem-m===1)m++;for(let i=0;i<m;i++)next[a+i]=a+(i+1)%m;a+=m}
+  for(let a=0;a<k;a++){initial.push(T.length);T.push([a,a,rnd(k)],[a,next[a],rnd(k)]);if(t%2)for(let c=0;c<k;c++){if(rnd(6)===0)T.push([a,next[a],c]);if(rnd(12)===0)T.push([a,a,c])}}
+  let A=T.map((_,i)=>i),sat=false;
+  function rec(a,B,C){if(a===k){S.assignments++;if(C.every(c=>c===1))sat=true;return}for(const j of A){let x=T[j];if(x[0]===a&&!(B>>x[1]&1)){C[x[2]]++;rec(a+1,B|1<<x[1],C);C[x[2]]--}}}rec(0,0,Array(k).fill(0));
+  let w=0,z=solve(k,T,A,0,1,initial,(n=1)=>w+=n);ck((z.status==="WITNESS")===sat,"multi-cycle truth");S.sources++;S.inhabited+=sat;S.witness+=z.status==="WITNESS";S.affine+=z.affineTrials>0;S.parallel+=z.matchingCalls>0;S.forced+=z.forced;S.branchNodes+=z.nodes;
+  let used=0,stop=Symbol(),refused=false;try{solve(k,T,A,0,1,initial,(n=1)=>{if(used+n>w-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;
+ }
+ // Coarse F3 mass is exact on nonnegative k-token profiles, not on
+ // arbitrary signed vectors. The activation itself remains Boolean.
+ let massChecks=0;
+ for(let k=1;k<=7;k++){
+  function rec(a,rem,C){if(a===k){if(rem)return;ck(C.every(c=>mod(c)===1)===C.every(c=>c===1),"mass plus ternary lift");massChecks++;return}for(let x=0;x<=rem;x++)rec(a+1,rem-x,[...C,x])}rec(0,k,[])
+ }
+ return {S,massChecks}
+}
+function denseCampaign(O,L){
+ let rows=[];
+ for(const a of O.fixtureSources()){
+  let n=O.normalize(a.n,a.F,80000000),P=L.pullExactOne(a.n,n.H,80000000),k=P.rows.length/3,T=P.cols.map(x=>{let c=[];for(let i=0;i<P.rows.length;i++)if(x>>BigInt(i)&1n)c.push(i);ck(c.length===3&&c.every((r,i)=>Math.floor(r/k)===i),"chart");return c.map((r,i)=>r-i*k)});
+  let A=T.map((_,i)=>i),work=0,stop=Symbol(),z;try{z=branchingSolve(k,T,A,(v=1)=>{if(work+v>2000000)throw stop;work+=v})}catch(e){if(e!==stop)throw e;z={status:"UNKNOWN",reason:"budget"}}
+  if(z.status==="WITNESS"){let x=Array(a.n).fill(0);for(const [v,b] of n.fixed)x[v-1]=Number(b);for(const j of z.chosen)x[P.ids[j]-1]=1;ck(a.F.every(c=>c.some(l=>x[Math.abs(l)-1]===Number(l>0))),"CNF replay")}
+  let root=[];for(const activation of [false,true]){let v=O.originalWitness(a.n,a.F,80000000,L,{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64,defect:true,bidi:true,unitFlow:true,activation},maxRows:0,period:1,probes:1,retain:0});ck(v.status==="WITNESS"&&v.nodes===1&&a.F.every(c=>c.some(l=>v.witness[Math.abs(l)-1]===Number(l>0))),"root replay");root.push(v.work)}
+  rows.push({k:a.k,t:a.t,work,status:z.status,root});
+ }return rows
+}
+module.exports={solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
+if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true),multi:multiCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));
