@@ -165,6 +165,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+Specialist #1589 b0e68e2f CB1–CB9 localizes the generated score and differentiated reflected pair using original shared-endpoint marginals and cube switches. Both partition derivatives, conditional/global normalization and moving marks remain. Time-local support does not imply connected decay across retained planes; weak spectral windows and relative N survive. P.408/B2/L5 sole selected producer; flags false.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Latest specialist #1589 53ae539d TG65–67 actual balanced physical cell: relative excess E=2L0-L+-L-, original coherent first contrast and signed midpoint defect BC5. Sharp slow two-state control shows L0/D positive and chi→0 but E/D→0. Common conditional loss cannot pay relative sign. TG63–64 retained, P.408 sole L5; no new physical margin.

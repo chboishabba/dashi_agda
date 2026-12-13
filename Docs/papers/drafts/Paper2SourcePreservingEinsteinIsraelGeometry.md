@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+On actual pass60 Gevrey source, lambda=2(log4)sqrt(eps/16), x=sqrt K, m>=max(0,ceil(47+4s)). For lambda x>=2m, wall tail <=4 C_s x^m exp(-lambda x)/lambda. Actual hierarchy constant, coupled solver and Hessian remain unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Actual bump Cauchy radius delta/2 gives Gevrey A=4 instead of 64/3. Original Fourier b=(log4)sqrt(eps/16). Explicit conditional weighted hierarchy Gamma,Ftot recipe reuses original K=1 coefficient cap recurrence, q_j=12 bump_bounds(7), diagonal cancellation and scaled strict lower blocks. No numeric cap-array replay or actual coupled solver.

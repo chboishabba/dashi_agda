@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+For actual four-block ramified lattice, X_(2m)≅(Z/3^m)^8 and X_(2m+1)≅(Z/3^m)^4×(Z/3^(m+1))^4. Exponent 3^ceil(n/2) forbids elementary-trit product group at n>=3; retain carry, representative phase and chart cost. X369 #8 423d9bf1 CPU acceptance unknown; SLR #92 source-written only.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 
 ### Source-specific finite recurrent attachment — 13 December 2026
 

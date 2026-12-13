@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 61 — 13 December 2026
+
+At an interior jump J, M=J/(2nu), p=xi_+({t})/M, h_l=e_l-||u||² and h_r=h_l-J. Actual joint energy-clock measure bounds sign-weighted atom A in [L,U]=[M(p h_r+J p²/2), M(p h_l-J p²/2)]; A+B=W=M(h_l-J/2). With A*=clamp(W/2,L,U), mu({t})<=16K A*(W-A*)/W (zero if W=0). This refines both previous atom caps without assumed sign-product convergence. Diffuse defect and unweighted XD remain open.
+
+[Proof and source ledger](../../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ### Portfolio pass 60 — 13 December 2026
 
 Actual E_N'=-2nu D_N, E_N²→e² in L1 imply E_N D_N dt→-d(e²)/(4nu)=bar e nu_D on interior tests, bar e=(e_l+e_r)/2. Fixed-mode uniform convergence gives E_NR D_N exact limit (bar e-||P_R u||²)nu_D. Thus mu<=4K h_bar xi. At jump J=e_l-e_r, h_bar=h_l-J/2, and if ||u||²=e_r then mu({t})<=K J²/nu. Combine by measure meet with pass59 harmonic bound, not multiplication. No arbitrary-data unweighted XD.

@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 61 — 13 December 2026
+
+Pass 61 checks 15 confirmed portfolio bodies, specialist Paper11/Pleccative and YM proof source, and ten sibling changed-file manifests (not exhaustive). New scoped NS atom, F8 tail, root-system and Smith derivations. Historical YM audit and collaborative ESD unchanged. See full source ledger.
+
+[Proof and source ledger](../proofs/Portfolio61EnergyAllocationRootSystemRamifiedSmith20261213.md).
+
 ## 13 December — portfolio pass 57
 
 [Source-specific proof ledger](../proofs/Portfolio57FrequencyStableSourceSelection20261213.md): actual scalar short-slab F8 frequency-stable differentiated hierarchy and wall L²-time tail; mixed-helicity common dissipation concentration; full trinification commutant and cubic contractions; same-source GNS commutant density; ramified imaginary dual alias and minimum-norm residual. YM #1589 1dd71063 unchanged: full signed periodic response remains open. Historical YM intake and collaborative ESD stable. Canonical PNP and pleccative follow-up separately; no new physical/complexity flags, native/CI/kernel or typeset acceptance. Sibling manuscript discovery incomplete.
