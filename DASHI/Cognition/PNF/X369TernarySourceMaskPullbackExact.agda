@@ -484,3 +484,20 @@ module AffineFeedback where
   affinePeriod Base.tri-high Base.tri-high Base.tri-low = refl
   affinePeriod Base.tri-high Base.tri-high Base.tri-mid = refl
   affinePeriod Base.tri-high Base.tri-high Base.tri-high = refl
+
+-- The coefficient projection reuses the original ternary field.
+-- Positive powers reduce to degree one or two, and an absent
+-- input multiplies its coefficient to zero without deleting the owner.
+module ConsumerPolynomial where
+  coefficientCube : ∀ r →
+    F3.triMul (F3.triMul r r) r ≡ r
+  coefficientCube Base.tri-low = refl
+  coefficientCube Base.tri-mid = refl
+  coefficientCube Base.tri-high = refl
+
+  inactiveBlendFactor : ∀ r →
+    F3.triMul (F3.triAdd F3.triOne (F3.triNeg (F3.triMul r r))) r
+    ≡ F3.triZero
+  inactiveBlendFactor Base.tri-low = refl
+  inactiveBlendFactor Base.tri-mid = refl
+  inactiveBlendFactor Base.tri-high = refl
