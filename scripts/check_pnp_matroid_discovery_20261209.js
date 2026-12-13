@@ -376,5 +376,53 @@ function productiveRankCampaign(){
  return stats
 }
 
-module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,reverseProductiveLedger,productiveRankCampaign};
+
+function phaseProductiveCampaign(){
+ let seed=137369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const results={random:0,truthAssignments:0,inhabited:0,phaseChosen:0,phaseCases:0,oddRefused:0,evenSolved:0,reverseAudits:0,chargedRefusals:0};
+ function count(ids,rowList,target){let sat=false;for(let bits=0;bits<2**ids.length;bits++){
+  let seen=new Set(),valid=true;
+  for(let i=0;i<ids.length;i++)if(bits>>i&1)for(let j of rowList[ids[i]]){if(seen.has(j)){valid=false;break}seen.add(j)}
+  if(valid&&seen.size===target.size&&[...target].every(j=>seen.has(j)))sat=true;
+  results.truthAssignments++;
+ }return sat}
+ function check(ids,rows,cap,expect=null){
+  const target=new Set(ids.flatMap(v=>rows[v])),base=count(ids,rows,target),cut=new Set(ids.filter(v=>v%2));
+  const out=productiveRankReduction(ids,rows,cut,cap,"phase");
+  if(out.status==="UNKNOWN"){results.chargedRefusals++;if(out.work>cap)throw Error("phase cap");return}
+  if(out.status==="WITNESS"&&!base)throw Error("phase wrong witness");
+  if(out.status==="EMPTY"&&base)throw Error("phase false empty");
+  let residual=count(out.active,rows,new Set(out.remainingRows));
+  if(base!==residual)throw Error("phase equisatisfiability");
+  if(residual){
+   let solution=null;
+   for(let bits=0;bits<2**out.active.length;bits++){
+    let selected=[...out.chosen,...out.active.filter((_,i)=>bits>>i&1)],seen=new Set(),ok=true;
+    for(let v of selected)for(let j of rows[v]){if(seen.has(j))ok=false;seen.add(j)}
+    if(ok&&seen.size===target.size&&[...target].every(j=>seen.has(j))){solution=selected;break}
+   }
+   if(!solution)throw Error("phase original reopen");
+  }
+  if(expect!==null&&out.status!==expect)throw Error("phase control");
+  const audit=reverseProductiveLedger(ids,rows,out);
+  if(audit.status!=="PASS")throw Error("phase reverse");
+  results.reverseAudits++;results.phaseChosen+=out.steps.filter(x=>x.kind==="phase").length;
+  results.phaseCases+=out.steps.some(x=>x.kind==="phase");
+  return out
+ }
+ for(let t=0;t<500;t++){
+  let n=2+rnd(7),m=2+rnd(7),ids=Array.from({length:n},(_,j)=>j+1),rows={};
+  for(let v of ids)rows[v]=Array.from({length:m},(_,j)=>j).filter(()=>rnd(5)<2);
+  let x=check(ids,rows,1000000);results.random++;results.inhabited+=x?.status==="WITNESS";
+  if(t%5===0)check(ids,rows,2);
+ }
+ for(let n of [4,6,8,10]){let ids=Array.from({length:n},(_,j)=>j+1),rows={};for(let v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
+  const x=check(ids,rows,1000000,"WITNESS");if(!x.steps.some(s=>s.kind==="phase"))throw Error("even phase not acquired");results.evenSolved++;
+ }
+ for(let n of [3,5,7]){let ids=Array.from({length:n},(_,j)=>j+1),rows={};for(let v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
+  let x=check(ids,rows,1000000);if(x.status==="WITNESS")throw Error("odd cycle accepted");results.oddRefused++;
+ }
+ return results
+}
+module.exports={standard,components,cutWidth,entryGraph,projectEntryTree,discover,projectComponents,projectionTest,selfTest,productiveRankReduction,reverseProductiveLedger,productiveRankCampaign,phaseProductiveCampaign};
 if(require.main===module)console.log(JSON.stringify(selfTest(),null,2));
