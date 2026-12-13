@@ -81,5 +81,27 @@ function campaign(){
   let base=L.liveFold(a.rows,a.cols,20000000,{history:true,order:"retire"});if(base.status!=="UNKNOWN")ck(base.count===z.count,"baseline count");let q=z.credit(20000000);ck(q.status==="VERIFIED","structured credit");let p=q.observe([{column:0,one:9}],20000000);ck(p.status==="WITNESS"&&p.leaves===1,"dirty leaf "+JSON.stringify(p));controls.push({kind,n,count:z.count,work:z.work,base:base.work,baseStatus:base.status,stats:z.stats,update:p.work,dirty:p.leaves,branches:p.branches})}
  let q=acquire(1,[1n,1n],100000).credit(100000),a=q.observe([{column:0,zero:1}],100000),b=q.observe([{column:0,one:3}],100000);ck(a.witness==="1"&&b.witness==="2","winner reversal");return {S,controls,reversal:[a.witness,b.witness]};
 }
-module.exports={acquire,pairStar,nested,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+function denseCampaign(O){
+ const results=[];
+ for(const a of O.fixtureSources()){
+  const n=O.normalize(a.n,a.F,80000000),P=L.pullExactOne(a.n,n.H,80000000);
+  ck(P.status==="ADMITTED","dense ingress");
+  const z=acquire(P.rows.length,P.cols,2000000);
+  if(z.status==="WITNESS"){
+   let x=Array(a.n).fill(0),w=BigInt(z.witness);for(const [v,b] of n.fixed)x[v-1]=Number(b);
+   for(let j=0;j<P.ids.length;j++)x[P.ids[j]-1]=Number(!!(w&bit(j)));
+   ck(a.F.every(c=>c.some(l=>x[Math.abs(l)-1]===Number(l>0))),"dense CNF replay");
+  }
+  results.push({k:a.k,t:a.t,rows:P.rows.length,cols:P.cols.length,status:z.status,work:z.work,stats:z.stats,ingress:n.work+P.work});
+ }
+ return results;
+}
+function repetitionCampaign(){
+ const a=acquire(1,[1n,1n],100000),q=a.credit(100000),stats=JSON.stringify(a.stats);
+ let work=0;for(let i=0;i<4096;i++){let z=q.observe([{column:0,one:1}],100000);ck(z.status==="WITNESS"&&z.witness==="2"&&z.loss===0,"repeated evidence");work+=z.work}
+ ck(q.checkpoint().one[0]===4096&&q.checkpoint().windows===4096&&JSON.stringify(a.stats)===stats&&a.count==="2","relation inventory");
+ const tiny=acquire(1,[1n,1n],0);ck(tiny.status==="UNKNOWN"&&!tiny.credit&&!tiny.qualify,"partial relation");
+ return {windows:4096,work,stats:a.stats,count:a.count};
+}
+module.exports={acquire,pairStar,nested,campaign,denseCampaign,repetitionCampaign};
+if(require.main===module)console.log(JSON.stringify({reference:campaign(),repetition:repetitionCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"))},null,2));
