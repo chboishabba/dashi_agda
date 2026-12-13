@@ -4554,3 +4554,9 @@ On the admitted stationary Wilson rectangles, the opposite-edge Ward estimate an
 ### TG109 — spatial spectral monotonicity and soft infrared concentration
 
 [Analytical owner](../../physics/YMClayP408InfraredConcentration20261213.md). IC1–5 strengthen TG108 spatial transfer to separate scalar momentum monotonicity for actual bare and temporally averaged plaquettes; combine original §11 local covariance matching and Fejer subbox count for actual soft energy mass. Relative physical return vanishes uniformly on the growing paid region prod_i max(min(|k_i|,1),1/n_i)>=R^(-2+eta), eta>0, with all three orientations by PSD trace. The fixed-physical/zero momentum central bound can still cost N/R², and complete calibrated word-space B2/L5 is OPEN. No new mandatory criterion or stationary/periodic order identification. TG108 wall and exceptional-row payments retained. 97,104 exact plus 51,072 numerical controls PASS; Lean scalar source only; both Clay flags false.
+
+### TG110 — reflected interpolation and separated interiors
+
+[MC1–7](../../physics/YMClayP408MatchedCurvature20261213.md). For M=floor(β^(1/16)), the stationary Wilson calculation gives O(M^-8) covariance for normalized bare spatial plaquette energies separated by at least 6 ceil(M^(9/8)) time steps. Signed reflected interpolation and the exterior Haar equation isolate the centered residual product. MC7 gives vanishing relative return for every coherent combination with all three |sin(k_i/2)| ≥ M^(-5/2) on the stated boxes.
+
+At zero momentum the soft bound still costs spatial volume divided by M⁸ at bounded atE. Next transport the centered residual product across successive exterior separators with the moving marks. Fixed-smear BC5 and B2/L5 remain open. A0.1, A0.2/C1, B1/B3, G1 and V1/V2 unchanged. Both flags false.

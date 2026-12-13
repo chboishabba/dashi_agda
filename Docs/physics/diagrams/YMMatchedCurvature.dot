@@ -1,0 +1,14 @@
+digraph MC {
+graph [bgcolor="white", rankdir=LR, nodesep=.22, ranksep=.25]
+node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=11,fillcolor="#e5eff9",color="#426180"]
+edge [color="#426180"]
+st [label="32 reflected planes\nodd cubic test"]
+r [label="F = X + R\nR in L6 costs M⁻²"]
+w [label="M-box Gram\nO(1)"]
+q [label="Outside 2L\ncentered R² survives"]
+pair [label="Separated interiors\nO(M⁻⁸)"]
+big [label="W-box Gram\nO(M¹ᐟ²)",fillcolor="#ceefe5"]
+loss [label="MC7 return\nrestricted momenta",fillcolor="#ceefe5"]
+gap [label="OPEN\nphysical modes",fillcolor="#ffe5c0"]
+st -> r; r -> w -> big; r -> q -> pair -> big; big -> loss; loss -> gap [style=dashed]
+}

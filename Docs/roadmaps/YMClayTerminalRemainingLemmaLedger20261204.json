@@ -2785,5 +2785,15 @@
     "validation": "97104 exact rational and 51072 numerical controls PASS; matched checker blob; Lean scalar source only; no full Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "matchedCurvatureTG110": {
+    "entryHead": "30143a8b7866c0ad24fb2405465b209befaf52e0",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MatchedCurvature20261213.md",
+    "derived": "For M=floor(β^(1/16)), the stationary Wilson calculation gives O(M^-8) covariance for normalized bare spatial plaquette energies separated by at least 6 ceil(M^(9/8)) time steps. Signed reflected interpolation and the exterior Haar equation isolate the centered residual product. MC7 gives vanishing relative return for every coherent combination with all three |sin(k_i/2)| ≥ M^(-5/2) on the stated boxes.",
+    "remaining": "At zero momentum the soft bound still costs spatial volume divided by M⁸ at bounded atE. Next transport the centered residual product across successive exterior separators with the moving marks. Fixed-smear BC5 and B2/L5 remain open. A0.1, A0.2/C1, B1/B3, G1 and V1/V2 unchanged. Both flags false.",
+    "validation": "Analytical derivation and finite Python controls. Lean scalar source only. Independent audit pending.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

@@ -1414,3 +1414,22 @@ theorem spatialKernelMonotone (A r x y : ℝ)
   nlinarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG110 MC3. Site positivity on the cubic after Hölder. -/
+theorem reflectedCubicBound (u e : ℝ) (hu : 0 ≤ u) (he : 0 ≤ e)
+    (h : u^6 ≤ 3*u^5*e) : u ≤ 3*e := by
+  rcases hu.eq_or_lt with h0 | hp
+  · linarith
+  apply (mul_le_mul_iff_right₀ (pow_pos hp 5)).mp
+  nlinarith
+
+/-- TG110 MC5. Conditional products minus their constant contacts. -/
+theorem exteriorQuadratic (xx xr rx rr b a c s : ℝ)
+    (h₁ : |xx-b| ≤ s) (h₂ : |xr-a| ≤ s) (h₃ : |rx-c| ≤ s) :
+    |(xx+xr+rx+rr)-(b+a+c)-rr| ≤ 3*s := by
+  rw [abs_le] at *
+  constructor <;> linarith
+
+end DASHI.YM.ScalarScoreTime
