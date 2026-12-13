@@ -153,5 +153,46 @@ function sparseHallCampaign(D){
  }
  return {stats,adverse}
 }
-module.exports={exchangeCampaign,defectCampaign,hallCampaign,sparseHallCampaign};
-if(require.main===module)console.log(JSON.stringify((process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
+function pairHallCampaign(D){
+ let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},stats={sources:0,projections:0,allCutChecks:0,fixedPairAgreements:0,fallbacks:0,barriers:0,unknown:0,witnesses:0,work:0,tamper:0,capChecks:0};
+ for(let t=0;t<1300;t++){
+  let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[];
+  for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(t<1000?4:5)===0)T.push([a,b,c]);
+  let A=T.map((_,i)=>i),sat=false;
+  function rec(a,B,C){if(sat)return;if(a===k){sat=true;return}for(const j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1))rec(a+1,B|1<<y,C|1<<z)}}rec(0,0,0);stats.sources++;
+  for(let [p,q] of [[0,1],[0,2],[1,2]]){
+   let w=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!w)continue;stats.projections++;
+   let r=3-p-q,slots=Array(k).fill(0),pairs=new Map(w.chosen.map(j=>[T[j][p],T[j][q]]));
+   for(const a of T)if(pairs.get(a[p])===a[q])slots[a[p]]|=1<<a[r];
+   let possible=false;function choose(i,mask){if(i===k){possible=true;return}for(let c=0;c<k;c++)if((slots[i]>>c&1)&&!(mask>>c&1))choose(i+1,mask|1<<c)}choose(0,0);
+   let holds=true;for(let Y=0;Y<1<<k;Y++){let size=0;for(let c=0;c<k;c++)size+=Y>>c&1;let n=slots.filter(s=>(s&Y)===s).length;if(n>size)holds=false;stats.allCutChecks++}
+   if(holds!==possible)throw Error("whole support cut completeness");stats.fixedPairAgreements++;
+   let old=D.hallCrossingExchange(k,T,A,p,q,w.chosen,()=>{});if(!old.debt||old.cutStatus==="BARRIER")continue;
+   let work=0,z=D.pairHallExchange(k,T,A,p,q,old.chosen,(n=1)=>work+=n);stats.fallbacks++;stats.work+=work;
+   if(z.cutStatus==="BARRIER"){
+    if(sat||!D.replayPairHall(k,T,A,z.pairCertificate))throw Error("pair certificate");
+    if(D.replayPairHall(k,T,A,{...z.pairCertificate,target:z.pairCertificate.target+1}))throw Error("tamper");
+    stats.tamper++;stats.barriers++
+   }else if(!z.debt){if(!sat)throw Error("false witness");stats.witnesses++}else stats.unknown++;
+   let cap=Symbol(),spent=0,refused=false;try{D.pairHallExchange(k,T,A,p,q,old.chosen,(n=1)=>{if(spent+n>work-1)throw cap;spent+=n})}catch(e){if(e!==cap)throw e;refused=true}
+   if(!refused||spent>work-1)throw Error("cap");stats.capChecks++;
+  }
+ }
+ // Fractional convex mixture of two perfect pair matchings: no integral
+ // full cover. Every cut has average inside count at most its capacity.
+ let T=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],A=[0,1,2,3],parity=[];
+ for(const [p,q] of [[0,1],[0,2],[1,2]]){
+  const r=3-p-q,M=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(T[i][p]!==T[j][p]&&T[i][q]!==T[j][q])M.push([i,j]);
+  if(M.length!==2||M.some(m=>T[m[0]][r]!==T[m[1]][r]))throw Error("parity integral");
+  for(let Y=0;Y<4;Y++){
+   let count=M.map(m=>m.filter(j=>Y>>T[j][r]&1).length),size=(Y&1)+(Y>>1&1);
+   if(count[0]+count[1]>2*size)throw Error("fractional cut");
+  }
+  const w=D.weighted(2,T,A,p,q,[0,0],()=>{}),z=D.pairHallExchange(2,T,A,p,q,w.chosen,()=>{});
+  if(z.cutStatus==="BARRIER"||!z.debt)throw Error("fractional obstruction");
+  parity.push({p,q,matchingCount:M.length,status:z.cutStatus,cuts:z.cutCount})
+ }
+ return {stats,parity}
+}
+module.exports={exchangeCampaign,defectCampaign,hallCampaign,sparseHallCampaign,pairHallCampaign};
+if(require.main===module)console.log(JSON.stringify((process.argv.includes('--pair-hall')?pairHallCampaign:process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
