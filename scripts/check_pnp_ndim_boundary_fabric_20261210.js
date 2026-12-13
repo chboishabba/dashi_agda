@@ -167,6 +167,72 @@ function campaign(){
 // §151: whole original carrier, discovered ownership, no planted J.
 // Retire at last future incidence. A positive result includes original
 // column IDs and exact multiplicity (or Boolean existence in first mode).
+
+// Original frontier relation as a reduced zero-suppressed decision diagram.
+// Each node (r,lo,hi) represents a family of paid-row sets. Equal diagram
+// roots are exact equal families in this fixed original row order. This is
+// a consumer-relative symbolic representation, not a global isomorphism
+// claim or a universally small representation.
+function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
+ const W=1+Math.ceil((rows+cols.length)/32),all=(1n<<BigInt(rows))-1n;
+ const limit=options.diagramNodes??32768;ck(Number.isSafeInteger(limit)&&limit>=2,"diagram node cap");
+ let nodes=[null,null],unique=new Map(),memo=new Map(),hits=0,transitions=0,peakRoots=0;
+ const v=i=>i<2?rows:nodes[i][0];
+ function make(r,a,b){pay();if(b===0)return a;ck(v(a)>r&&v(b)>r,"diagram order");let k=r+":"+a+":"+b,old=unique.get(k);
+  if(old!==undefined){hits++;return old}if(nodes.length>=limit)throw "states";let i=nodes.length;nodes.push([r,a,b]);unique.set(k,i);return i}
+ function cached(k,fn){pay();if(memo.has(k)){hits++;return memo.get(k)}let z=fn();if(memo.size<4*limit){pay();memo.set(k,z)}return z}
+ function join(a,b){pay();if(!a||a===b)return b;if(!b)return a;if(a>b)[a,b]=[b,a];
+  return cached("u:"+a+":"+b,()=>{let r=v(a),s=v(b);
+   if(r<s){let [,x,y]=nodes[a];return make(r,join(x,b),y)}
+   if(s<r){let [,x,y]=nodes[b];return make(s,join(a,x),y)}
+   ck(r<rows,"diagram terminal union");return make(r,join(nodes[a][1],nodes[b][1]),join(nodes[a][2],nodes[b][2]))})
+ }
+ // Add one original payment if and only if absent (disjoint union).
+ function add(a,r){pay();if(!a)return 0;return cached("a:"+a+":"+r,()=>{let s=v(a);if(s>r)return make(r,0,a);let [,x,y]=nodes[a];if(s===r)return make(r,0,x);return make(s,add(x,r),add(y,r))})}
+ // Retire a private row only if it is paid; forget its bit afterwards.
+ function retire(a,r){pay();if(!a)return 0;return cached("r:"+a+":"+r,()=>{let s=v(a);if(s>r)return 0;let [,x,y]=nodes[a];if(s===r)return y;return make(s,retire(x,r),retire(y,r))})}
+ function member(a,mask){while(a>=2){pay(W);let [r,x,y]=nodes[a],b=1n<<BigInt(r);if(mask&(b-1n))return false;if(mask&b){mask^=b;a=y}else a=x}pay(W);return a===1&&mask===0n}
+ const B=BigInt(options.symbolicProfile?.boundary??0),target=options.symbolicProfile?.target??-1;
+ ck(!(B&~all)&&Number.isInteger(target)&&target>=-1&&target<cols.length,"symbolic boundary admission");
+ const retireRows=groups.map(g=>{let a=[];for(let t=g.ret&~B;t;){pay(W);let b=t&-t;t^=b;a.push(b.toString(2).length-1)}return a});
+ function run(pin){
+  let root=1,stages=[root],pinned=false;
+  for(let j=0;j<groups.length;j++){
+   let g=groups[j],required=pin>=0&&g.vs.includes(pin);pay(1+g.vs.length);if(required)pinned=true;
+   let next=required?0:root; // skip is legal until original row retirement
+   for(let i of required?[pin]:g.vs){pay();let z=root;for(let r of rsets[i]){pay();z=add(z,r);if(!z)break}next=join(next,z);transitions++}
+   for(let r of retireRows[j]){pay();next=retire(next,r);if(!next)break}
+   root=next;stages.push(root);peakRoots=Math.max(peakRoots,nodes.length);
+   if(!root)break
+  }
+  if(pin>=0&&root)ck(pinned,"symbolic pin owner");return {root,stages,pin}
+ }
+ function reopen(run,mask){
+  ck(!(mask&~B)&&member(run.root,mask),"symbolic requested signature");
+  let w=0n;
+  for(let j=groups.length-1;j>=0;j--){
+   let g=groups[j],c=mask|(g.ret&~B),required=run.pin>=0&&g.vs.includes(run.pin);pay(W+g.vs.length);
+   let hit=false;for(let i of required?[run.pin]:[-1,...g.vs]){pay(W);let u=i<0?0n:cols[i];if((u&c)!==u)continue;
+    if(member(run.stages[j],c^u)){mask=c^u;if(i>=0)w|=1n<<BigInt(i);hit=true;break}}
+   ck(hit,"symbolic traceback")
+  }ck(mask===0n,"symbolic origin");let seen=0n;
+  for(let i=0;i<cols.length;i++){pay(W);if(w>>BigInt(i)&1n){ck(!(seen&cols[i]),"symbolic original overlap");seen|=cols[i]}}
+  ck((seen&~B)===(all&~B)&&(run.pin<0||!!(w>>BigInt(run.pin)&1n)),"symbolic original replay");return {witness:String(w),paid:String(seen&B)}
+ }
+ let parent=run(-1),child=target>=0?run(target):null;
+ let stat=()=>({diagramNodes:nodes.length,diagramHits:hits,diagramMemo:memo.size,diagramTransitions:transitions,diagramPeak:peakRoots});
+ if(options.symbolicProfile){
+  let query=options.symbolicProfile.query,answer=null,childAnswer=null;
+  if(query!==undefined){let b=BigInt(query);if(member(parent.root,b))answer=reopen(parent,b);if(child&&member(child.root,b))childAnswer=reopen(child,b)}
+  // Count distinct payment masks, not original sections. This diagnostic
+  // is optional and charged; no count needed for productive comparison.
+  let sizes=null;if(options.symbolicProfile.count){let count=[0n,1n];for(let i=2;i<nodes.length;i++){let [,a,b]=nodes[i];pay(W+Math.ceil((count[a].toString(2).length+count[b].toString(2).length)/32));count.push(count[a]+count[b])}sizes=[String(count[parent.root]),child?String(count[child.root]):null]}
+  return {status:"SYMBOLIC_PROFILE",productive:child!==null&&parent.root===child.root,inhabited:!!parent.root,childInhabited:!!child?.root,answer,childAnswer,sizes,...stat()}
+ }
+ if(!parent.root)return {status:"EMPTY",...stat()};
+ ck(parent.root===1,"symbolic closed terminal");return {status:"WITNESS",...reopen(parent,0n),...stat()}
+}
+
 function liveFold(rows,cols,cap=1000000,options={}){
  const W=1+Math.ceil((rows+cols.length)/32),limit=options.maxStates??4096;
  let work=0,peak=1,states=0,edges=0,merges=0,retired=0,groups=[],discovery=0;
@@ -221,6 +287,7 @@ function liveFold(rows,cols,cap=1000000,options={}){
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
   }
   discovery=work;
+  if(options.symbolic||options.symbolicProfile){let z=symbolicPayment(rows,cols,groups,rsets,pay,options);let {status,...extra}=z;return result(status,extra)}
 
   // Regional boundary-image inclusion. Keep the original boundary payment
   // alive even after its final owner is processed. A single representative
