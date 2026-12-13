@@ -190,6 +190,60 @@ function affineCoverCampaign(){
  }return T
 }
 
+
+// Source-owned affine rank expansion: acquire the missing original
+// image directions, then retain witnessed kernel directions as guard
+// refinements. Choice of directions is heuristic; all exits replay.
+function rankBank(S,parents,cap=300000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,added=0,free=0,checks=0,guardWork=0,missing=0;
+ const result=(status,extra={})=>({status,work,rank,added,free,checks,guardWork,missing,...extra});
+ try{
+  const {n,C}=S,m=C.length,W=1+Math.ceil((n+m)/32),basis=new Map(),bank=new Set(),dependent=[],selected=new Set(parents.flat()),one=(1n<<BigInt(n))-1n,Z=[0n,0n],bits=C.map((_,i)=>1n<<BigInt(i));pay(n+m);
+  let col=C.map(c=>{let v=0n;for(let r of c){pay(W);v|=1n<<BigInt(r)}return [v,0n]});
+  function add(a,b){pay(W);let [p,n]=a,[q,s]=b,u=~(p|n),v=~(q|s);return [(p&v)|(u&q)|(n&s),(n&v)|(u&s)|(p&q)]}
+  const neg=a=>[a[1],a[0]],sub=(a,b)=>add(a,neg(b));
+  function reduce(v){let rem=Z,trace=Z;for(;;){pay(W);let k=(v[0]|v[1])&-(v[0]|v[1]);if(!k)break;let q=basis.get(k);if(!q){if(v[0]&k){rem=[rem[0]|k,rem[1]];v=[v[0]^k,v[1]]}else{rem=[rem[0],rem[1]|k];v=[v[0],v[1]^k]}continue}if(v[0]&k){v=sub(v,q.v);trace=add(trace,q.trace)}else{v=add(v,q.v);trace=sub(trace,q.trace)}}return {rem,trace}}
+  function insert(i){pay(W);if(bank.has(i))return;bank.add(i);let q=reduce(col[i]),v=q.rem,t=sub([bits[i],0n],q.trace),k=(v[0]|v[1])&-(v[0]|v[1]);if(!k){free++;dependent.push(t);return}
+   // q.rem has no existing pivot coordinates, so triangular
+   // basis remains valid even when inserting an earlier pivot.
+   if(!(v[0]&k)){v=neg(v);t=neg(t)}basis.set(k,{v,trace:t});rank++
+  }
+  for(let i of selected)insert(i);
+  let target=reduce([one,0n]);missing=Number(Boolean(target.rem[0]|target.rem[1]));
+  // Acquire one missing pivot at a time. The target's first
+  // nonzero residual direction determines the needed original
+  // column; no planted phase or hidden witness is supplied.
+  let order=C.map((_,i)=>i),avail=new Set(order.filter(i=>!bank.has(i)));
+  // Reduce source rows once into the initial quotient; subsequent
+  // inserted pivots reduce these residuals, rather than full columns.
+  let oldRow=Array.from({length:n},(_,r)=>reduce([1n<<BigInt(r),0n]).rem),res=col.map((_,i)=>{let a=Z;for(let r of C[i])a=add(a,oldRow[r]);return a});
+  function count(x){let k=0;while(x){pay();let v=Number(x&0xffffffffn)>>>0;x>>=32n;v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);k+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
+  while(target.rem[0]||target.rem[1]){
+   let t=target.rem,k=(t[0]|t[1])&-(t[0]|t[1]),best=-1,score=Infinity;
+   for(let i of avail){pay(W);let v=res[i];if(!((v[0]|v[1])&k))continue;let s=count((t[0]&k)===(v[0]&k)?sub(t,v).reduce((a,b)=>a|b,0n):add(t,v).reduce((a,b)=>a|b,0n));if(s<score){score=s;best=i}}
+   if(best<0)return result("REFUSED",{reason:"full original affine image"});insert(best);added++;avail.delete(best);
+   let q=basis.get(k); // best may own an earlier non-target pivot.
+   // Re-reduce the previous residuals only by the updated basis.
+   for(let i of avail){pay(W);res[i]=reduce(res[i]).rem}
+   target=reduce([one,0n]);
+  }
+  // Only a small admitted kernel bank is handed to the exact
+  // Boolean/cardinality face solver. Additional kernel directions
+  // preferentially touch currently invalid original coefficients.
+  for(let round=0;round<=(opt.rounds??2);round++){
+   checks++;let q=affineCover(S,[[...bank]],Math.min(opt.guardCap??100000,cap-work),{},pay);guardWork+=q.work;
+   if(q.status==="WITNESS")return result("WITNESS",{chosen:q.chosen,basis:q.basis,phaseAddress:q.phaseAddress});
+   if(round===(opt.rounds??2))break;
+   let base=reduce([one,0n]).trace,bad=base[1],choices=[];
+   for(let i of avail){pay(W);let x=reduce(col[i]),v=sub([bits[i],0n],x.trace);if(x.rem[0]||x.rem[1])continue;let score=count((v[0]|v[1])&bad);if(score)choices.push({i,score})}
+   choices.sort((a,b)=>{pay();return b.score-a.score||a.i-b.i});
+   if(!choices.length)break;
+   for(let q of choices.slice(0,opt.extra??3)){insert(q.i);added++;avail.delete(q.i)}
+  }
+  return result("UNKNOWN",{reason:"guarded source bank"})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+
 function structured(){
  let out=[];
  // Connected chain of pair guards excludes adjacent selected bits.
@@ -215,5 +269,5 @@ function campaign(){
   let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
  }return T
 }
-module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign};
+module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank};
 if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign()}));
