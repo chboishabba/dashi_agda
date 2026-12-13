@@ -149,7 +149,7 @@ function makeDual(sup,R,V,pay,options,weighted){
   if(options.rootExchange?.activation){
    let allowance=options.rootExchange.cap,stop=Symbol();
    try{
-    const z=require('./check_pnp_collective_activation_boundary_20261213.js').branchingSolve(k,coords,A,(n=1)=>{if(n>allowance)throw stop;spend(n);allowance-=n});
+    const z=require('./check_pnp_collective_activation_boundary_20261213.js').branchingSolve(k,coords,A,(n=1)=>{if(n>allowance)throw stop;spend(n);allowance-=n},typeof options.rootExchange.activation==='object'?options.rootExchange.activation:{});
     if(z.status==="WITNESS"){stats.dualRootWitness++;return z.chosen}
    }catch(e){if(e!==stop)throw e}
   }
@@ -318,7 +318,7 @@ function separatorPort(P,cap,width,engine,normalize=false,liftRows=false){
 }
 function sparseReopen(P,cap,seed=1590369,audit=false,mode=0,jointLimit=24,dualOptions=null,chartOptions=null){
  let dual=null,globalWitness=null;const chart={cancelQueries:0,cancelReads:0,cancelEqual:0,cancelZero:0,cancelConflict:0,cancelForced:0,cancelWork:0,quotientHits:0,quotientStores:0,quotientEvicts:0,quotientPeak:0,equalPhase:0,quotientWork:0,pressureWork:0,pressurePrunes:0,pressureOrders:0,partialCalls:0,partialDrops:0,partialCommonRows:0,partialRounds:0,partialWork:0,partialAudit:0,portCalls:0,portDead:0,portWitness:0,portComponents:0,portCommon:0,portRemoved:0,portWork:0,portFactors:0,portFactorCalls:0,portSubNodes:0,portSubBranches:0,portRefused:0,portSearchMax:0,portGateSkips:0,portSepCalls:0,portSepWidth:0,portSepRows:0,portSepPivots:0,portSepRefused:0,portSepFree:0,portSepPins:0,portSepPreflight:0,portSepNormalFree:0,portSepLiftedRows:0,portSepLiftedAux:0};
- let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";work+=n};
+ let work=0,nodes=0,branches=0,dead=0,hits=0,stored=0,peak=0,zero=0,backjumps=0,skipped=0,phaseCalls=0,phaseCols=0,phaseOdd=0,phaseOverlap=0,phaseForced=0,phaseMax=0,jointCalls=0,jointDrops=0,jointForced=0,jointDead=0,jointRounds=0,dirtyRows=0,unitForced=0,unitDead=0,batchCommits=0,edgeAdds=0,edgeReads=0,edgeUndo=0,indexedMin=0,indexFallback=0;const pay=(n=1)=>{if(n>cap-work)throw "budget";if(chartOptions?.externalPay)chartOptions.externalPay(n);work+=n};
  const stop=(status,x={})=>({status,work,nodes,branches,dead,hits,stored,peak,zero,backjumps,skipped,phaseCalls,phaseCols,phaseOdd,phaseOverlap,phaseForced,phaseMax,jointCalls,jointDrops,jointForced,jointDead,jointRounds,dirtyRows,unitForced,unitDead,batchCommits,edgeAdds,edgeReads,edgeUndo,indexedMin,indexFallback,...(dual?dual.stats:{}),...(chartOptions?chart:{}),...x});
  try{
   const V=P.cols.length,R=P.rows.length,ix=new Map(P.ids.map((v,i)=>[v,i])),post=P.rows.map(r=>{pay(1+r.length);return r.map(v=>ix.get(v))}),sup=Array.from({length:V},()=>[]);
