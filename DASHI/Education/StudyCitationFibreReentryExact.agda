@@ -66,12 +66,26 @@ open TextSpanContains public
 
 containsCompose : ∀ {a b c} → TextSpanContains a b → TextSpanContains b c →
   TextSpanContains a c
-containsCompose ab bc with trans (sym (innerRange ab)) (outerRange bc)
-... | refl = textSpanContains
+containsCompose ab bc = textSpanContains
   (outerStart ab) (outerEnd ab) (innerStart bc) (innerEnd bc)
   (outerRange ab) (innerRange bc) (trans (sameRevision ab) (sameRevision bc))
-  (≤-trans (startsInside ab) (startsInside bc)) (nonemptyInner bc)
-  (≤-trans (endsInside bc) (endsInside ab))
+  (≤-trans (startsInside ab) (subst (λ k → k ≤ innerStart bc) (sym startEqual) (startsInside bc)))
+  (nonemptyInner bc)
+  (≤-trans (endsInside bc) (subst (λ k → k ≤ outerEnd ab) endEqual (endsInside ab)))
+  where
+  startOf : E.EvidenceSpanKind → Nat
+  startOf (E.textRange a b) = a
+  startOf _ = zero
+  endOf : E.EvidenceSpanKind → Nat
+  endOf (E.textRange a b) = b
+  endOf _ = zero
+  middleEqual : E.textRange (innerStart ab) (innerEnd ab) ≡
+    E.textRange (outerStart bc) (outerEnd bc)
+  middleEqual = trans (sym (innerRange ab)) (outerRange bc)
+  startEqual : innerStart ab ≡ outerStart bc
+  startEqual = cong startOf middleEqual
+  endEqual : innerEnd ab ≡ outerEnd bc
+  endEqual = cong endOf middleEqual
 
 -- One body occurrence and one reference-list occurrence, with an exact
 -- citing revision; the target work identity is not a claim-support receipt.
@@ -151,6 +165,8 @@ record ReviewedCitationUse {scope : W.StudyWorldScope} {use : CitationUse scope}
 
 -- A source-specific design finding must name the *same* obligation.
 -- A partial finding is retained, not silently promoted to full closure.
+-- FullScopeFinding is a classification only; it does not supply review,
+-- evidence admission, or the application-specific ReviewedCitationUse warrant.
 record CitationFinding {scope : W.StudyWorldScope} (use : CitationUse scope) : Set where
   constructor citationFinding
   field
@@ -158,16 +174,16 @@ record CitationFinding {scope : W.StudyWorldScope} (use : CitationUse scope) : S
     obligationIsExact : Design.obligation finding ≡ obligation use
 open CitationFinding public
 
-data WholeObligationPaid {scope : W.StudyWorldScope} {use : CitationUse scope}
+data FullScopeFinding {scope : W.StudyWorldScope} {use : CitationUse scope}
     (review : CitationFinding use) : Set where
-  wholePaid : Design.finding (finding review) ≡ Design.fullyAdmissible →
-    WholeObligationPaid review
+  fullScopeCoded : Design.finding (finding review) ≡ Design.fullyAdmissible →
+    FullScopeFinding review
 
-partialCannotPayWhole : ∀ {scope} {use : CitationUse scope}
+partialCannotBeFullScope : ∀ {scope} {use : CitationUse scope}
   (review : CitationFinding use) →
   Design.finding (finding review) ≡ Design.partiallyAdmissible →
-  WholeObligationPaid review → ⊥
-partialCannotPayWhole review partial (wholePaid full) =
+  FullScopeFinding review → ⊥
+partialCannotBeFullScope review partial (fullScopeCoded full) =
   different (trans (sym partial) full)
   where
   different : Design.partiallyAdmissible ≡ Design.fullyAdmissible → ⊥
