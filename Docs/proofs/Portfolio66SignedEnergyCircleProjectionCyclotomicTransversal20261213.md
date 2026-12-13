@@ -54,3 +54,10 @@ Heterogeneous spans V_i are also admissible if there exist r independent vectors
 ## 7. Verification
 
 Executed local Python under timeout90: 500 actual cubic-circle projection controls, 1500 exact cyclotomic phase operations, 640 common-span controls +16 sharpness assertions, 600 heterogeneous oracle controls, 500 energy/Jensen controls (3756 counted checks). Git blob 6c53025fd965afa037c9434483cd1e11c40dca92. Analytic derivations and finite controls are not continuum proofs or kernel verification. No Agda/Lean executable available; no native GPU, CI, master mutation, or TeX build.
+
+
+## Final verification and owner addendum
+
+- Canonical [Paper11 c5556787](https://github.com/chboishabba/dashi_agda/commit/c55567874c35d2eda5d8c0a0a117f8ab5cd64cf0) and [Pleccative 52b8f46d](https://github.com/chboishabba/dashi_agda/commit/52b8f46d4c9ab1a8d1ebe3ac436fc728d13c391b) updated independently.
+- [Executed checker](../../scripts/check_portfolio66.py) Git blob 6c53025fd965afa037c9434483cd1e11c40dca92 exactly matches local execution. [Lean scalar candidates](../../Artifacts/portfolio/Portfolio66EnergyCyclotomic.lean) source-written only, kernel unrun. Both TeX bodies synchronized, not built. No master change or CI invocation.
+

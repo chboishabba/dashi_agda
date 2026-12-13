@@ -1,6 +1,12 @@
 # Consolidated publication manuscripts — 3 December 2026
 
 
+## 13 December — portfolio pass 66
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md): signed full-interval energy, conditional finite Taylor transport, nearest circle repair, exact cyclotomic phase carrier and sharp independent-transversal saturation. TG107 physical transport and original symbolic continuation preserved. Actual LILA CPU campaign inspected, poor all-missing ablation quality retained. No new physical, native GPU, kernel or typeset acceptance.
+
+
+
 ## 13 December — portfolio pass 65
 
 [Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md): joint diffuse harmonic sign density, conditional spatial Gevrey receiver, exact circle phase repair, fixed ternary radix and arbitrary common-span saturation. Latest YM TG106 and LILA first-window refusal kept distinct from earlier local/host acceptance. Canonical specialists separate. Historical/coauthored text unchanged.
