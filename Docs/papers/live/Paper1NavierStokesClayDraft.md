@@ -983,3 +983,10 @@ The YM seam-reference calculation illustrates eliminating gauge coordinates with
 ## 8 December 2026 — portfolio pass 27
 
 No new nonlinear surviving joint-core estimate; cancellation of a finite spectral mirror or finite quadratic count does not establish NS regularity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 14 December 2026 — portfolio pass 68
+
+On the actual inverse energy clock, retain the mass in each measurable energy bin. Local clipped allocation yields a sharper global envelope; its improvement is the exact pass67 deficit evaluated on the stitched local optimizer. At constant weight it is the weighted between-bin variance. Mixed diffuse singular and unweighted continuation remain open.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).

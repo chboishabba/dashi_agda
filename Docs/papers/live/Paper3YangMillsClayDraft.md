@@ -2033,3 +2033,10 @@ At [a03a7436](https://github.com/chboishabba/dashi_agda/blob/a03a7436a5f42f717d1
 
 [HR1–4](https://github.com/chboishabba/dashi_agda/blob/02c3ffb7c934fc408f49671bd3ce912d778ce576/Docs/physics/YMClayP408HyperfabricRepairReturn20261213.md) supply actual stationary single-link residual pivot (finite cutoff), conditional regular-fibre comparison and exact shifted Schur return. With residual block D>=r I, retained harmonic metric M0=I+B D^-2 B*, S0>=gamma M0 implies common shifted form bound at eta=gamma r/(gamma+r) on that admitted chart. Neither the crude local pivot nor regular exceptional absolute error is automatically uniform or witness-relative. Retained neutral shifted form, fresh pivots on compressed actions, original group scope and same-H reconstruction remain unpaid. Reported 17,558 specialist finite controls, not replayed here. No additional compulsory Clay gate or physical promotion.
 
+
+
+## 14 December 2026 — portfolio pass 68
+
+Current TG108 gives exceptional-row recurrence. On its exact coupling, a relative good-edge Dirichlet floor alpha>0 replaces 1-2 lambda and gives A_(j+1)<=(1+4lambda/alpha²)A_j+4M_j^G V_f/alpha². Connected three-label path admits alpha>=1/3 despite max bad row mean 2/3. Synthetic example only; actual Wilson floor, regular budget and terminal neutral margin open.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).

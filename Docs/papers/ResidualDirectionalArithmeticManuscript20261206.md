@@ -157,3 +157,10 @@ The central candidate contribution is the explicit observer relating selected th
 ## Typeset review edition
 
 [Standalone LaTeX source](ResidualDirectionalArithmeticManuscript20261206.tex) expands the main proof arguments and supplies numbered statements and references. Its exact source blob `193f8bfab5b347a3c1a2a717d9e8ebd639e1bc5f` compiled locally to five A4 pages without final log warnings or overfull boxes. The earlier PDF build is not a kernel acceptance or a submission, and does not cover the 13 December revision. The historical integrated manuscript remains a separate build.
+
+
+## 14 December 2026 — portfolio pass 68
+
+At conductor 3^m, m>=2, relative normalized trace averages z->omega^k z, k=0,1,2, fixing omega. It keeps the j divisible by 3. The exact trace norm splits into coarse and detail energies; repeated projection telescopes to the Eisenstein base. This is coefficient-field projection, not arbitrary physical spectral filtering.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).

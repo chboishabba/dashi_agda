@@ -1116,3 +1116,10 @@ The block-root gauge and relative seam ribbon are original compact gauge constru
 ## 8 December 2026 — portfolio pass 27
 
 Exact finite-field quadratic Gauss elimination is not a constrained real physical Einstein Hessian; original accessible Hessian remains. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 14 December 2026 — portfolio pass 68
+
+For N_p(H)=sup derivative L^p_t L-infinity_x norm divided by C^m(m!)², N_r(HK)<=3 N_p(H)N_q(K) when 1/r=1/p+1/q<=1. In an admitted complete L-infinity-time algebra N_inf(h)<1/3 pays the inverse perturbation bound N_inf((1+h)^-1-1)<=N_inf(h)/(1-3N_inf(h)). Actual time-uniform nonlinear input remains open.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).

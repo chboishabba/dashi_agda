@@ -2265,3 +2265,10 @@ Historical YM source audit preserved; collaborative ESD text untouched; no exhau
 - [Pleccative](https://github.com/chboishabba/dashi_agda/blob/dd008e6870e215dbfb2078653309a07ff654bc8b/Docs/papers/PleccativeTrialecticDivisionWeld20261210.md): actual fibre-local character inverse and representative phase, conditional partial-transform cost. No native speed or full E8 transform claim.
 
 Historical YM source-intake authority unchanged, collaborative ESD text unchanged, no new sibling inventory search. No native/kernel/CI/typeset, no master mutation or physical/Clay flag promotion. Existing adverse controls retained.
+
+
+## 14 December 2026 — portfolio pass 68
+
+The current portfolio advances local sign allocation, conditional Gevrey inverse, finite lifted correction stability, exact relative conductor trace, original third-row two-switch seam and conditional YM good-edge coercivity. Each result preserves the source-specific terminal and external-authority boundaries.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).

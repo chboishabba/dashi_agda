@@ -746,3 +746,10 @@ Exact finite future-language quotient from #1586 is consumer-relative, not autom
 ## 8 December 2026 — portfolio pass 27
 
 Concrete serialized future-language quotient to native certificate in #1586 154c4163 has proof bodies written; neither native acceptance nor DHR sector localization follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/aaa776238ad03dff4a13372f7d87932748ee0d11/Docs/proofs/PortfolioGaussRankCancelledMirror20261208.md).
+
+
+## 14 December 2026 — portfolio pass 68
+
+The admitted finite lifted nearest correction is Lipschitz with constant 1/sqrt(6) and lower separation 1/sqrt(15) on the residual image. This controls the algebraic correction, not localized transportable sectors or a faithful net.
+
+[Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio68SignedSeamsConductorDetail20261214.md).
