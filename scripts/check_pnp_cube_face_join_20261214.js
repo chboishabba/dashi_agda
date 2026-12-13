@@ -166,6 +166,7 @@ function affineCover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   for(let j=0;j<m;j++){ck(C[ids[j]].length===3&&new Set(C[ids[j]]).size===3,"original triple");for(let r of C[ids[j]]){pay(W);rows[r][0]|=bits[j]}}
   function neg(a){return [a[1],a[0],mod(-a[2])]}
   function plus(a,b){pay(W);let [p,n,r]=a,[q,s,t]=b,u=~(p|n),v=~(q|s);return [(p&v)|(u&q)|(n&s),(n&v)|(u&s)|(p&q),mod(r+t)]}
+  for(let i of opt.pins??[]){let j=ids.indexOf(i);pay(ids.length);ck(j>=0,"original forced column");rows.push([bits[j],0n,1])}
   for(let row of rows){let a=row;for(;;){pay(W);let bit=(a[0]|a[1])&-(a[0]|a[1]);if(!bit){if(a[2])return result("REFUSED",{reason:"original affine image"});break}let q=basis.get(bit);if(!q){basis.set(bit,a[0]&bit?a:neg(a));rank++;break}a=plus(a,a[0]&bit?neg(q):q);reduced++}}
   free=m-rank;let piv=[...basis.keys()].sort((a,b)=>{pay(W);return a<b?-1:a>b?1:0}),freeBits=bits.filter(b=>!basis.has(b)),fidx=new Map(freeBits.map((b,j)=>[b,j]));
   if(free>(opt.freeCap??80))return result("UNKNOWN",{reason:"intrinsic rank cap"});
