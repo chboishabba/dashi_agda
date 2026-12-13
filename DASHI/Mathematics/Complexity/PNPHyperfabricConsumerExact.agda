@@ -2127,3 +2127,47 @@ module SymbolicContextualReceipt (Boundary Root : Set)
     ∀ s → Exterior s → Parent s → Child s
   contextualReopen eq s e p =
     reopenChild s (subst (λ r → decode r s) eq (encode s p e))
+
+
+
+-- Pull a predicate back into an existing ranked chart. The address
+-- carrier is independent of reachability and the query; no enumeration
+-- of the ambient carrier or uniform cheap search is asserted.
+-- Donors: HyperfabricDenseContinuationRankExact, RecursiveRadixHypervoxel,
+-- PredicatePullbackLatticeExact, StratifiedResolutionTowerExact.
+module RankedAmbientFibrePull (Address Original : Set)
+  (decode : Address → Original)
+  (encode : Original → Address)
+  (decodeEncode : ∀ x → decode (encode x) ≡ x)
+  (encodeDecode : ∀ i → encode (decode i) ≡ i) where
+
+  Pulled : (Original → Set) → Set
+  Pulled P = Σ Address (λ i → P (decode i))
+
+  Source : (Original → Set) → Set
+  Source P = Σ Original P
+
+  toSource : ∀ {P} → Pulled P → Source P
+  toSource (i , h) = decode i , h
+
+  toAddress : ∀ {P} → Source P → Pulled P
+  toAddress {P} (x , h) =
+    encode x , subst P (sym (decodeEncode x)) h
+
+  sourceValueRoundTrip : ∀ {P} (s : Source P) →
+    proj₁ (toSource (toAddress s)) ≡ proj₁ s
+  sourceValueRoundTrip (x , h) = decodeEncode x
+
+  addressValueRoundTrip : ∀ {P} (s : Pulled P) →
+    proj₁ (toAddress (toSource s)) ≡ proj₁ s
+  addressValueRoundTrip (i , h) = encodeDecode i
+
+  pullTogether : ∀ {P Q : Original → Set} →
+    Pulled (λ x → P x × Q x) → Pulled P × Pulled Q
+  pullTogether (i , p , q) = (i , p) , (i , q)
+
+  -- Keep the SAME original address when joining independently queried
+  -- predicates. Two unrelated witnesses are not a common inhabitant.
+  joinAt : ∀ {P Q : Original → Set} (i : Address) →
+    P (decode i) → Q (decode i) → Pulled (λ x → P x × Q x)
+  joinAt i p q = i , p , q
