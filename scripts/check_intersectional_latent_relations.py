@@ -64,3 +64,17 @@ odd=[x for x in product(range(2),repeat=3) if sum(x)%2==1]
 for ij in combinations(range(3),2):assert sorted(tuple(x[i] for i in ij) for x in parity)==sorted(tuple(x[i] for i in ij) for x in odd)
 assert set(parity).isdisjoint(odd)
 print('PASS third-order parity collision')
+
+changed_support=0
+triple_nonzero=0
+def qmask(m,x):return (m>>x)&1
+def support3(m):return tuple(i for i in range(3) if any(qmask(m,x)!=qmask(m,x^(1<<i)) for x in range(8)))
+for m in range(256):
+    coeff=sum((-1)**(3-x.bit_count())*qmask(m,x) for x in range(8))
+    triple_nonzero+=coeff!=0
+    for k in range(8):
+        alt=m^(1<<k)
+        assert all(qmask(m,x)==qmask(alt,x) for x in range(8) if x!=k)
+        changed_support+=support3(m)!=support3(alt)
+assert (changed_support,triple_nonzero)==(608,186)
+print('2048 missing-corner completion pairs;',changed_support,'change recovered support;',triple_nonzero,'nonzero third-order coefficients')
