@@ -6,6 +6,96 @@
 "use strict";
 const D=require("./check_pnp_joint_matching_dual_20261212.js");
 const ck=(v,m)=>{if(!v)throw Error(m)},mod=x=>(x%3+3)%3;
+
+// Signed Hall master: literals 2*i+b mean x_i=b. Original slot
+// identities are retained. Classical 2-SAT SCC and sequential AMO;
+// see Aspvall-Plass-Tarjan (1979), Sinz (2005).
+function binaryModel(n,clauses,pay){
+ let N=2*n,g=Array.from({length:N},()=>[]),r=Array.from({length:N},()=>[]);pay(2*N);
+ function edge(a,b){pay();g[a].push(b);r[b].push(a)}
+ for(const c of clauses){pay();if(!c.length)return null;let a=c[0],b=c[c.length-1];edge(a^1,b);edge(b^1,a)}
+ let seen=new Uint8Array(N),order=[];pay(N);
+ for(let i=0;i<N;i++){pay();if(seen[i])continue;let stack=[[i,0]];seen[i]=1;
+  while(stack.length){pay();let h=stack[stack.length-1],v=h[0];if(h[1]===g[v].length){order.push(v);stack.pop();continue}let u=g[v][h[1]++];if(!seen[u]){seen[u]=1;stack.push([u,0])}}
+ }
+ let comp=Array(N).fill(-1),id=0;pay(N);
+ for(let j=N-1;j>=0;j--){pay();let v=order[j];if(comp[v]>=0)continue;let Q=[v];comp[v]=id;
+  for(let h=0;h<Q.length;h++)for(const u of r[Q[h]]){pay();if(comp[u]<0){comp[u]=id;Q.push(u)}}id++;
+ }
+ let bits=[];for(let i=0;i<n;i++){pay();if(comp[2*i]===comp[2*i+1])return null;bits.push(Number(comp[2*i+1]>comp[2*i]))}
+ for(const c of clauses){pay();ck(c.some(l=>bits[l>>1]===(l&1)),"binary replay")}
+ return bits
+}
+function collisionModel(k,T,r,same,alt,region,n,pay,stats){
+ let groups=Array.from({length:k},()=>[]),clauses=[],vars=n;pay(k);
+ for(let a=0;a<k;a++){pay();let c=T[same[a][0]][r],i=region[a];
+  if(i<0||c===T[alt[a][0]][r])groups[c].push(-1);
+  else{groups[c].push(2*i);groups[T[alt[a][0]][r]].push(2*i+1)}
+ }
+ for(const G of groups){let fixed=0,L=[];for(const l of G){pay();if(l<0)fixed++;else L.push(l)}
+  if(fixed>1)return null;
+  if(fixed){for(const l of L){pay();clauses.push([l^1])}continue}
+  let prev=-1;for(let j=0;j<L.length;j++){pay();let l=L[j];if(prev>=0)clauses.push([l^1,prev^1]);
+   if(j+1<L.length){let s=2*vars+++1;clauses.push([l^1,s]);if(prev>=0)clauses.push([prev^1,s]);prev=s}
+  }
+ }
+ stats.collisionClauses=clauses.length;let z=binaryModel(vars,clauses,pay);return z&&z.slice(0,n)
+}
+// For a Hall colour set C, count slots whose ENTIRE mode neighbourhood
+// is contained in C. The count is affine in shared mode bits.
+function signedHall(k,T,r,same,alt,region,n,C,pay){
+ let base=0,lo=Array(n).fill(0),hi=Array(n).fill(0);pay(2*n);
+ function inside(A){for(const j of A){pay();if(!C.has(T[j][r]))return 0}return 1}
+ for(let a=0;a<k;a++){pay();let l=inside(same[a]),i=region[a];if(i<0)base+=l;else{lo[i]+=l;hi[i]+=inside(alt[a])}}
+ let terms=[];for(let i=0;i<n;i++){pay();base+=Math.min(lo[i],hi[i]);if(lo[i]!==hi[i])terms.push([2*i+Number(hi[i]>lo[i]),Math.abs(hi[i]-lo[i])])}
+ return {cap:C.size-base,terms}
+}
+function hallMaster(n,matching,cutFor,pay,stats,opt){
+ let cuts=[],clauses=[],keys=new Set(),max=opt.masterNodes??4096,rounds=opt.hallRounds??128;
+ ck(Number.isSafeInteger(max)&&max>=1&&max<=100000&&Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=4096,"Hall master limits");
+ stats.hallCuts=0;stats.masterNodes=0;stats.hallBinary=0;stats.hallHigher=0;stats.hallBranches=0;
+ function add(a,b){pay();let u=Math.min(a,b),v=Math.max(a,b),key=u+":"+v;if(!keys.has(key)){keys.add(key);clauses.push(u===v?[u]:[u,v]);stats.hallBinary++}}
+ function learn(c){
+  cuts.push(c);stats.hallCuts++;
+  if(c.cap<0)return;
+  let {terms,cap}=c;
+  // One literal per original cycle; globally valid unary/pair exclusions.
+  let light=[];for(const [l,w] of terms){pay();if(w>cap)add(l^1,l^1);else if(2*w<=cap)light.push(w)}
+  let sum=0;for(const w of light){pay();sum+=w}
+  let higher=sum>cap;
+  light.sort((a,b)=>{pay();return a-b});let pref=[0];for(const w of light){pay();pref.push(pref[pref.length-1]+w)}
+  for(const [l,w] of terms){pay();if(w<=cap&&2*w>cap){let a=0,b=light.length;while(a<b){pay();let m=(a+b)>>1;if(light[m]<=cap-w)a=m+1;else b=m}if(w+pref[a]>cap)higher=true}}
+  if(higher)stats.hallHigher++;
+  for(let i=0;i<terms.length;i++)for(let j=0;j<i;j++){pay();if(terms[i][1]+terms[j][1]>cap)add(terms[i][0]^1,terms[j][0]^1)}
+ }
+ let exhausted=false;
+ function master(){
+  let stack=[Array(n).fill(-1)];pay(n);
+  while(stack.length){
+   if(stats.masterNodes>=max){exhausted=true;return null}stats.masterNodes++;
+   let bits=stack.pop(),bad=false,changed=true;
+   while(changed&&!bad){changed=false;for(const c of cuts){pay();let spent=0;
+    for(const [l,w] of c.terms){pay();if(bits[l>>1]===(l&1))spent+=w}
+    if(spent>c.cap){bad=true;break}
+    for(const [l,w] of c.terms){pay();let i=l>>1;if(bits[i]<0&&spent+w>c.cap){bits[i]=1-(l&1);changed=true}}
+   }}
+   if(bad)continue;
+   let F=clauses.slice();pay(F.length+n);for(let i=0;i<n;i++)if(bits[i]>=0)F.push([2*i+bits[i]]);
+   let z=binaryModel(n,F,pay);if(!z)continue;
+   let branch=-1,weight=-1,violated=false;
+   for(const c of cuts){let spent=0;pay();for(const [l,w] of c.terms){pay();if(z[l>>1]===(l&1))spent+=w}
+    if(spent<=c.cap)continue;violated=true;for(const [l,w] of c.terms){pay();if(bits[l>>1]<0&&z[l>>1]===(l&1)&&w>weight){branch=l;weight=w}}break
+   }
+   if(!violated)return z;
+   ck(branch>=0,"violated Hall without undecided payment");let i=branch>>1,b=branch&1;let yes=bits.slice(),no=bits.slice();pay(2*n);yes[i]=b;no[i]=1-b;stack.push(yes,no);stats.hallBranches++;
+  }return null
+ }
+ for(let t=0;t<rounds;t++){pay();let x=master();if(!x)return {chosen:null,reason:exhausted?"Hall master node cap":"Hall master contradiction"};
+  let C=null,a=matching(x,c=>{C=c});if(a)return {chosen:a};ck(C!==null,"missing Hall set");
+  let c=cutFor(C),v=0;for(const [l,w] of c.terms){pay();if(x[l>>1]===(l&1))v+=w}ck(v>c.cap,"Hall cut excludes failed mode");learn(c)
+ }return {chosen:null,reason:"Hall master round cap"}
+}
+
 function solve(k,T,A,p,q,initial,pay,opt={}){
  const r=3-p-q,M=Array(k).fill(-1),owner=Array(k).fill(-1),adj=Array.from({length:k},()=>[]),active=new Set(A);pay(3*k+A.length);
  for(const j of initial){pay();let t=T[j];ck(active.has(j)&&M[t[p]]<0&&owner[t[q]]<0,"initial");M[t[p]]=j;owner[t[q]]=t[p]}
@@ -38,13 +128,13 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
  // Terminal boundary: each colour paid exactly once. Relax only common
  // activation, retaining all original local alternatives. Hall failure
  // under a fixed activation is a sound conditional negative receipt.
- function matching(bits){
+ function matching(bits,onCut){
   stats.matchingCalls++;let slot=Array(k).fill(-1),colour=Array(k).fill(-1),edges=Array.from({length:k},()=>[]);pay(3*k);
   for(let a=0;a<k;a++){let id=region[a],b=id<0?0:bits[id];for(const j of b===0?same[a]:b===1?alt[a]:same[a].concat(alt[a])){pay();edges[a].push(j)}}
   for(let start=0;start<k;start++){
    let Q=[start],seen=new Set([start]),prev=new Map(),end=-1;pay();
    for(let h=0;h<Q.length&&end<0;h++)for(const j of edges[Q[h]]){pay();let c=T[j][r];if(prev.has(c))continue;prev.set(c,j);if(colour[c]<0){end=c;break}if(!seen.has(colour[c])){seen.add(colour[c]);Q.push(colour[c])}}
-   if(end<0){let C=new Set(prev.keys());ck(seen.size>C.size,"Hall");for(const a of seen)for(const j of edges[a]){pay();ck(C.has(T[j][r]),"Hall closure")}return null}
+   if(end<0){let C=new Set(prev.keys());ck(seen.size>C.size,"Hall");for(const a of seen)for(const j of edges[a]){pay();ck(C.has(T[j][r]),"Hall closure")}if(onCut)onCut(C);return null}
    while(end>=0){pay();let j=prev.get(end),a=T[j][p],old=slot[a];slot[a]=j;colour[end]=a;end=old<0?-1:T[old][r]}
   }return slot;
  }
@@ -61,6 +151,15 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let id=region[a];if(id>=0){let d=T[alt[a][0]][r];for(const j of alt[a]){pay();if(T[j][r]!==d)deterministic=false}
    let C=cols[id];C.set(c,(C.get(c)||0)-1);C.set(d,(C.get(d)||0)+1);pay(3)
   }
+ }
+ if(deterministic&&opt.collision){
+  let bits=collisionModel(k,T,r,same,alt,region,n,pay,stats);
+  if(!bits)return result("UNKNOWN",{reason:"deterministic collision contradiction"});
+  let chosen=M.map((_,a)=>{pay();return region[a]>=0&&bits[region[a]]?alt[a][0]:same[a][0]});return replay(chosen)
+ }
+ if(opt.hallMaster&&!deterministic){
+  let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt);
+  return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
  }
  if(deterministic){
   // Forward original boundary -> exact signed column; backward target
