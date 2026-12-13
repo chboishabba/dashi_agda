@@ -130,5 +130,28 @@ function hallCampaign(D,S,L){
  }
  return {stats,fresh,adverse,dense};
 }
-module.exports={exchangeCampaign,defectCampaign,hallCampaign};
+function sparseHallCampaign(D){
+ let seed=3692027,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let stats={sources:0,probes:0,stalls:0,recovered:0,remaining:0,capRefusals:0,maxWork:0},adverse=null;
+ for(let t=0;t<120;t++){
+  let k=[8,12,16,24][t%4],T=[],seen=new Set(),add=x=>{let s=x.join();if(!seen.has(s)){seen.add(s);T.push(x)}};
+  let P=[0,1,2].map(()=>Array.from({length:k},(_,i)=>i));for(let a of P)for(let i=k-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  for(let i=0;i<k;i++)add(P.map(a=>a[i]));while(T.length<3*k)add([rnd(k),rnd(k),rnd(k)]);
+  for(let i=T.length-1;i>0;i--){let j=rnd(i+1);[T[i],T[j]]=[T[j],T[i]]}
+  const A=T.map((_,i)=>i);stats.sources++;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   let z=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!z)throw Error("constructed source is inhabited");
+   stats.probes++;let base=D.defectExchange(k,T,A,p,q,z.chosen,()=>{});if(!base.debt)continue;stats.stalls++;
+   let work=0,stop=Symbol();try{
+    let v=D.hallCrossingExchange(k,T,A,p,q,z.chosen,(n=1)=>{if(work+n>500000)throw stop;work+=n});
+    if(v.cutStatus==="BARRIER")throw Error("false dual");
+    if(!v.debt){let c=Array.from({length:3},()=>Array(k).fill(0));for(const j of v.chosen)for(let a=0;a<3;a++)c[a][T[j][a]]++;if(c.some(a=>a.some(x=>x!==1)))throw Error("bad cover");stats.recovered++}
+    else{stats.remaining++;if(!adverse)adverse={k,T,p,q,initial:z.chosen,reason:v.cutStatus}}
+   }catch(e){if(e!==stop)throw e;stats.capRefusals++;if(!adverse)adverse={k,T,p,q,initial:z.chosen,reason:"cap"}}
+   stats.maxWork=Math.max(stats.maxWork,work);
+  }
+ }
+ return {stats,adverse}
+}
+module.exports={exchangeCampaign,defectCampaign,hallCampaign,sparseHallCampaign};
 if(require.main===module)console.log(JSON.stringify((process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
