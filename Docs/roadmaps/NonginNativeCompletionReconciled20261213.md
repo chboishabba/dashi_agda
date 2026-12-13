@@ -621,3 +621,168 @@ membership, general implicit non-strongly-connected mandatory/minimal
 acquisition, nonlinear and infinite acquisition, kernel acceptance
 remain open. No CI, subagents, master merge or kernel run. No
 external certification or Clay promotion.
+
+
+## Generated translation subgroup and exact residual-coset acquisition
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+7e975502094564d12caeaa62e00bfec22c767751. Extend the existing
+[affine acquisition owner](../../DASHI/Reasoning/AffinePacketQuotientAcquisitionExact.agda)
+and [coherent packet owner](../../DASHI/Reasoning/CoherentRetainedPacketExact.agda).
+Default-branch search checked Schreier, stabilizer, group-action and
+commutator donors. Existing root normalization and affine hull remain
+owners; no alternate packet or observer definition.
+
+### Exact translation kernel by linear-image traversal
+
+Work in normalized root coordinates of the nonempty stable strongly
+connected affine packet. The finite group G acts by invertible affine
+maps (A,b), and its linear image L is obtained by forgetting b.
+The kernel is a translation subspace N over F3. For each encountered
+linear matrix A retain one actual representative r_A=(A,b_A) and
+its positive generator word. Traverse the linear image by left
+multiplication g_i r_A. If M=A_i A, the difference
+d=A_i b_A+b_i-b_M is a generated translation: the actual signed
+word is r_M^{-1}, r_A, g_i in execution order. Do not infer a
+translation merely from equal orbit points; the full linear parts
+must agree. Include the identity representative.
+
+Close the span of these collision vectors under all A_i by
+conjugation: g_i t_v g_i^{-1}=t_{A_i v}. Basis insertion retains
+the original independent collision/conjugation vectors and their
+signed words, not only RREF rows. At most n independent vectors
+are inserted. All translations so obtained lie in the actual
+kernel. Conversely, each word can be written t_v r_A by induction:
+left multiplication sends the previous residual v to A_i v and
+adds the collision vector of the corresponding transition.
+Consequently, after COMPLETE linear-image traversal and invariant
+span closure, N is precisely the translation kernel. This is the
+classical Schreier/transversal construction in affine coordinates;
+closing under conjugation is necessary for the chosen left residual
+orientation. The initial implementation omitted this closure and
+failed an independent kernel check; the corrected implementation
+passes. Do not confuse the left residual with the right Schreier
+residual.
+
+The actual orbit of seed-relative zero is the disjoint union of
+the distinct cosets b_A+N. Canonical echelon reduction deduplicates
+cosets. Its size is (number of distinct cosets) * 3^dim(N).
+A requested point is reopened by the retained representative word
+followed by translation-basis coefficient words (replay checked).
+An absent coset proves nonmembership only after complete traversal.
+Cost polynomial in explicitly represented dimension, generator
+inventory and |L|, not polynomial in log|L| in general. A configured
+cap raises BudgetExceeded rather than returning a false negative.
+
+### Stronger route: acquire only the residual point orbit
+
+Computing the FULL translation kernel is unnecessary for exact
+point-orbit acquisition. Let W be any subspace of actual generated
+translations, invariant under all linear generators. Each generated
+point carries its entire coset x+W. The induced quotient action is
+well-defined because A_i W=W (inclusion suffices for forward safety;
+finite invertibility gives equality). Traverse only the quotient
+point orbit of [0]. Store a genuinely reachable representative and
+word for each class. Their union of cosets is exactly the original
+orbit: forward closure proves containment of every generated state;
+the actual representative word followed by actual translation words
+proves the reverse inclusion.
+
+ResidualPacket discovers W from collisions between original
+generators of identical linear part (including identity), then
+closes under conjugation by the original generators. It does not
+enumerate L, and W need not be maximal. The complete residual
+point orbit suffices. More generally witnessed collisions between
+longer words can enlarge W; those must be checked on their full
+linear parts. The cost is polynomial in n, generator inventory,
+and the size of the discovered residual orbit; this size can
+still be exponential. A cap on residual classes fails closed.
+The previous graph-isomorphism boundary for arbitrary exact
+linear orbit membership is unchanged. This is not a general
+polynomial algorithm for every group action.
+
+### Native source weld
+
+CollisionPaths.collisionShift and conjugateShift prove the
+endpoint laws on actual TransportPath loops. CosetOrbit.Member
+and Reach have both constructive implications: reachToCosets
+uses the seed and actual edge covariance, residual and subspace
+closure; cosetsToReach concatenates actual representative and
+translation paths. This is a general dependent-context proof
+surface, not a claim that the Python matrix receiver has been
+translated to Agda or that every arbitrary signed word already
+has a short directed path. The existing TranslationWords
+owner can supply translation loops from basis words. The previous
+finite-permutation power construction can realize inverse
+normalized operations on the surviving packet; uncompressed
+directed word length is not universally polynomial. On normalized
+invertible affine generators the signed words are exact and
+the Python receiver replays them. The two membership implications
+preserve RootOrbit's distinction between generated inhabitation
+and an algebraic envelope. Full coherence uses the earlier
+reversible retained-packet hypotheses.
+
+### Prior art and attribution
+
+Classical Schreier lemma, finite group homomorphism kernel,
+translation subgroup and quotient action. Ákos Seress,
+*Permutation Group Algorithms*, Cambridge University Press,
+2003, ch. 3, DOI 10.1017/CBO9780511546549.003, publisher
+summary consulted; GAP Reference Manual ch. 43
+(https://gap-system.github.io/gap/doc/ref/chap43.html),
+stabilizer chains and Schreier trees, consulted as computational
+group-theory background. No new Schreier-Sims theorem,
+general matrix-group algorithm or graph-isomorphism result
+claimed. DASHI contribution is the retained packet acquisition
+weld, explicit negative controls and actual-word reconstruction.
+Prior Karr, Babai, Blackwell, Cousot, Giacobazzi–Ranzato–Scozzari,
+nongin and cultural/philosophical attribution remains in the
+existing ledger. No new external empirical claims.
+
+### Executed verification
+
+[Exact affine Schreier and residual checker](../../scripts/check_affine_schreier_packet.py).
+First source commit ae6a13acc9eacf60648f953a6f16772cc45d7ddb
+(corrected kernel traversal); Agda path/coset commit
+27f66728c52b0af11f195feffc661bdd05c36ec5; residual solver
+404b5e1d620c823e20e175d74bb50fc85091b560. Final local Python
+execution under 90s timeout, PASS; local and remote Git blob
+d0533553354ab9a60440c7814bf375d0be6478fb match.
+- 36 exhaustive ordered pairs of 1D invertible affine maps,
+  250 deterministic-seed random 2D triples; 286 total. Independent
+  full affine group enumeration validates the actual translation
+  kernel, and independent point-orbit traversal validates both
+  exact acquisition routes.
+- 2,358 point-membership checks per route, 2,322 positive
+  generating-word replays and 36 exact nonmembers per route;
+  2,358 full-kernel checks. 249 groups gained translation rank
+  over the explicitly supplied pure translation generators.
+- 96 dimensions, 49 reflection generators sharing linear part
+  -I. Full linear image has two elements, translation rank 48,
+  one coset, 3^48=79766443076872509863361 actual orbit points,
+  despite zero supplied pure translations. Large target reopened
+  in 192 signed normalized generator occurrences.
+- 96 dimensions, 48 translation directions plus one independent
+  reflection of a seed coordinate. Two distinct residual cosets,
+  2*3^48=159532886153745019726722 actual points. Missing third
+  affine-hull coset rejected; both linear-image and residual
+  budget caps tested.
+- 96 dimensions, shared reflection generators plus 48 independent
+  hidden sign flips. Linear group contains at least 2^48 distinct
+  elements; residual solver with cap ONE acquires a single
+  translation coset of 3^48 inhabitants, with actual positive and
+  negative target checks. Neither full linear group nor fine orbit
+  enumerated. These are algebraic synthetic specimens.
+- Local visual comparison of two reflections and two-coset
+  residual orbit generated and opened for inspection.
+
+Status sourceBacked: collision/conjugation endpoint proofs and
+exact coset/reach correspondence under declared certificates.
+Derived/executed: full translation-kernel acquisition and residual
+orbit acquisition with witness reopening. Open: affordable
+discovery for arbitrary compact linear or nonlinear group actions
+whose residual orbit stays large, arbitrary non-strongly-connected
+implicit minimality, infinite acquisition, and kernel acceptance.
+No CI, native subagents, master merge, or Agda/Lean run. No Clay
+promotion. Follow existing quality/traceability and fail-closed
+risk controls; no standards compliance certification.
