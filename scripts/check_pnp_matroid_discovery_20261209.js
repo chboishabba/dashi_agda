@@ -263,6 +263,46 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
     else if(seen.has(key))duplicates.push([v,seen.get(key)]);
     else seen.set(key,v);
    }
+   if(terminalOnly==="phase"&&!duplicates.length&&!empties.length){
+    // §142 phase-family reuse: a CLOSED connected component whose every
+    // surviving original row has exactly two candidate columns is a
+    // Boolean parity graph. A bipartition covers each row exactly once.
+    // A phase must not be selected when any column touches another row.
+    const color=new Map(),chosenPhase=[];
+    for(const seed of active){
+     if(color.has(seed))continue;
+     const todo=[seed],component=[seed];color.set(seed,0);
+     let closed=true,bipartite=true;
+     for(let h=0;h<todo.length;h++){
+      const v=todo[h];pay(1+source.get(v).length);
+      for(const j of source.get(v)){
+       if(!target.has(j)||degree.get(j)!==2){closed=false;continue}
+       for(const u of posting.get(j)){
+        pay();
+        if(!color.has(u)){color.set(u,1-color.get(v));todo.push(u);component.push(u)}
+        else if(color.get(u)===color.get(v))bipartite=false;
+       }
+      }
+     }
+     if(closed&&bipartite&&component.length>=3){
+      chosenPhase.push(...component.filter(v=>color.get(v)===0));
+      break
+     }
+    }
+    if(chosenPhase.length){
+     for(const v of chosenPhase){
+      if(!active.has(v))throw Error("phase overlap");
+      const support=source.get(v),retired=support.slice(),removed=[],deltas=[];
+      for(const j of retired){pay();if(!target.delete(j))throw Error("phase row overlap")}
+      const conflicts=new Set();
+      for(const j of retired)for(const u of posting.get(j)){pay();conflicts.add(u)}
+      for(const u of conflicts)drop(u,deltas,removed);
+      chosen.add(v);
+      post("phase",v,null,null,retired,removed,deltas);
+     }
+     continue
+    }
+   }
    if(!duplicates.length&&!empties.length)break;
    // Empty columns can never contribute to a positive exact cover.
    for(const v of empties){
