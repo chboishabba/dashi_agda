@@ -105,12 +105,72 @@ function cover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   let chosen=path.map(j=>ids[j]),seen=new Set();for(let i of chosen)for(let r of C[i]){pay();ck(!seen.has(r),"original replay overlap");seen.add(r)}ck(seen.size===n,"original full replay");return result("WITNESS",{chosen})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
+
+// Actual admissible face contraction, rather than enumeration of a
+// connected component. Each long coordinate form is an exact chain
+// of ternary residual cells. Auxiliary coordinates have one owner
+// equation and hence exactly one value for any original address.
+// Polynomial coefficient tracks original integer cardinality only.
+function faceGuarded(p,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},cells=0,joins=0,peak=0,width=0,rank=0,retired=0,aux=0;
+ const result=(status,extra={})=>({status,work,cells,joins,peak,width,rank,retired,aux,...extra});
+ try{
+  let Q=chart(p,U,pay);rank=Q.r;let N=rank,F=[],lim=opt.tableStates??65536,capWeight=weight??0;
+  function make(scope,accept){
+   let s=scope.slice().sort((a,b)=>a-b),T=new Map(),v=new Map(),mask=s.reduce((x,i)=>x|3n<<BigInt(2*i),0n);
+   function go(j,key){pay();if(j===s.length){let w=accept(v);if(w===null)return;if(weight===null)w=0;if(w>capWeight)return;
+     T.set(key,new Map([[w,{count:1n,trace:key&((1n<<BigInt(2*rank))-1n)}]]));return}
+    let i=s[j];for(let x=0;x<(i<rank?2:3);x++){pay();v.set(i,x);go(j+1,key|BigInt(x)<<BigInt(2*i))}
+   }go(0,0n);cells++;F.push({s,mask,T})
+  }
+  for(let i=0;i<p.length;i++){
+   let a=[];for(let j=0;j<rank;j++){pay();if(Q.forms[i][j])a.push([j,Q.forms[i][j]])}let q=Q.offset[i];
+   if(a.length<=3){make(a.map(t=>t[0]),v=>{let s=mod(q+a.reduce((t,[j,k])=>t+k*v.get(j),0));return s===2?null:s});continue}
+   let prev=N++;aux++;let [j,k]=a[0];make([j,prev],v=>v.get(prev)===mod(q+k*v.get(j))?0:null);
+   for(let z=1;z<a.length-1;z++){let [j,k]=a[z],next=N++;aux++;let last=prev;make([last,j,next],v=>v.get(next)===mod(v.get(last)+k*v.get(j))?0:null);prev=next}
+   let [j2,k2]=a[a.length-1],last=prev;make([last,j2],v=>{let s=mod(v.get(last)+k2*v.get(j2));return s===2?null:s})
+  }
+  let W=1+Math.ceil(2*N/32),pending=new Set(Array.from({length:N},(_,i)=>i));
+  function insert(T,key,w,count,trace){pay(W);let P=T.get(key);if(!P){if(T.size>=lim)throw stop;P=new Map();T.set(key,P)}let q=P.get(w);if(q)q.count+=count;else P.set(w,{count,trace})}
+  function combine(A,B){
+   let shared=A.mask&B.mask,idx=new Map(),T=new Map(),s=[...new Set(A.s.concat(B.s))];width=Math.max(width,s.length);
+   for(let [key,val] of B.T){pay(W);let k=key&shared;if(!idx.has(k))idx.set(k,[]);idx.get(k).push([key,val])}
+   for(let [ka,va] of A.T){pay(W);for(let [kb,vb] of idx.get(ka&shared)??[]){pay(W);joins++;for(let [wa,a] of va)for(let [wb,b] of vb){pay();let w=wa+wb;if(w<=capWeight)insert(T,ka|kb,w,a.count*b.count,a.trace|b.trace)}}}
+   peak=Math.max(peak,T.size);return {s,mask:A.mask|B.mask,T}
+  }
+  while(pending.size){
+   let choice=-1,score=Infinity,bag=[];
+   for(let i of pending){pay();let a=[],s=new Set();for(let f of F){pay();if(!(f.mask&(3n<<BigInt(2*i))))continue;a.push(f);for(let j of f.s){pay();s.add(j)}}let v=0;for(let j of s)v+=j<rank?1:1.585;if(v<score){score=v;choice=i;bag=a}}
+   pending.delete(choice);ck(bag.length,"owned cube coordinate");let rest=new Set(bag);F=F.filter(f=>{pay();return !rest.has(f)});
+   bag.sort((a,b)=>{pay();return a.T.size-b.T.size});let D=bag[0];for(let i=1;i<bag.length;i++)D=combine(D,bag[i]);
+   let bit=3n<<BigInt(2*choice),T=new Map();for(let [k,P] of D.T)for(let [w,q] of P)insert(T,k&~bit,w,q.count,q.trace);
+   if(!T.size)return result("REFUSED",{count:"0"});peak=Math.max(peak,T.size);F.push({s:D.s.filter(i=>i!==choice),mask:D.mask&~bit,T});retired++
+  }
+  let D={s:[],mask:0n,T:new Map([[0n,new Map([[0,{count:1n,trace:0n}]])]])};for(let f of F)D=combine(D,f);
+  let q=D.T.get(0n)?.get(capWeight);if(!q)return result("REFUSED",{count:"0"});
+  let z=Array.from({length:rank},(_,i)=>Number(q.trace>>BigInt(2*i)&3n)),chosen=Q.forms.map((a,i)=>mod(Q.offset[i]+a.reduce((s,k,j)=>s+k*z[j],0)));
+  ck(chosen.every(x=>x<2)&&(weight===null||chosen.reduce((a,b)=>a+b,0)===weight),"original face weight replay");
+  return result("POINT",{count:String(q.count),chosen,z,basis:Q.ids})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function structured(){
+ let out=[];
+ // Connected chain of pair guards excludes adjacent selected bits.
+ // Original x_i and x_i+x_(i+1) are actual original coordinates.
+ // Rank 96 connected but local width bounded: no 2^96 enumeration.
+ for(let r of [6,12,24,48,96]){
+  let p=Array(2*r-1).fill(0),U=Array.from({length:p.length},(_,i)=>Array.from({length:r},(_,j)=>i<r?Number(i===j):Number(j===i-r||j===i-r+1)));
+  let a=1n,b=2n;for(let j=1;j<r;j++){let c=a+b;a=b;b=c}
+  let q=faceGuarded(p,U,null,20000000);ck(q.status==="POINT"&&BigInt(q.count)===b,"connected cube chain count");out.push({r,count:q.count,cells:q.cells,width:q.width,peak:q.peak,work:q.work})
+ }return out
+}
+
 function campaign(){
  let seed=369912,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={affine:0,assignments:0,weightQueries:0,points:0,cover:0,subsets:0,witnesses:0,caps:0};
  for(let t=0;t<300;t++){let r=rnd(7),m=r+1+rnd(6),p=Array.from({length:m},()=>rnd(3)),U=Array.from({length:m},(_,i)=>Array.from({length:r},(_,j)=>i<r?Number(i===j):rnd(3))); // scramble the intrinsic basis by invertible column operations.
   for(let j=1;j<r;j++)for(let a of U)a[j]=mod(a[j]+a[j-1]);
   let count=Array(m+1).fill(0),total=0;for(let a=0;a<3**r;a++){T.assignments++;let b=a,z=[];for(let j=0;j<r;j++){z.push(b%3);b=Math.floor(b/3)}let x=U.map((u,i)=>mod(p[i]+u.reduce((s,v,j)=>s+v*z[j],0)));if(x.every(v=>v<2)){count[x.reduce((a,b)=>a+b,0)]++;total++}}
-  for(let w of [null,rnd(m+1)]){let q=guarded(p,U,w,1e7);ck(q.status!=="UNKNOWN"&&Number(q.count)===(w===null?total:count[w]),"weighted affine count");T.points+=Number(q.status==="POINT");T.weightQueries++;if(q.work){ck(guarded(p,U,w,q.work-1).status==="UNKNOWN","affine cap");T.caps++}}
+  for(let w of [null,rnd(m+1)]){let q=guarded(p,U,w,1e7),v=faceGuarded(p,U,w,1e7);ck(v.status===q.status&&v.count===q.count,"face vs component exact count");T.faceJoins=(T.faceJoins??0)+v.joins;if(v.work){ck(faceGuarded(p,U,w,v.work-1).status==="UNKNOWN","face contraction cap");T.caps++}ck(q.status!=="UNKNOWN"&&Number(q.count)===(w===null?total:count[w]),"weighted affine count");T.points+=Number(q.status==="POINT");T.weightQueries++;if(q.work){ck(guarded(p,U,w,q.work-1).status==="UNKNOWN","affine cap");T.caps++}}
   T.affine++
  }
  for(let t=0;t<700;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),P=Array.from({length:3},()=>{let X=[],s=new Set();for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!s.has(r))){X.push(i);for(let r of C[i])s.add(r)}return X}),U=[...new Set(P.flat())],hit=false;
@@ -118,5 +178,5 @@ function campaign(){
   let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
  }return T
 }
-module.exports={guarded,cover,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign()));
+module.exports={guarded,faceGuarded,cover,campaign,structured};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured()}));
