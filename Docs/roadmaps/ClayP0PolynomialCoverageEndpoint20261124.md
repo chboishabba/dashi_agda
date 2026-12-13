@@ -1384,3 +1384,8 @@ Controlling obligations unchanged: C1 leafOpen uniform productive-child selectio
 ### Hall rectangle max-cut source acquisition (13 December 2026)
 
 [Implementation, exact bound and executed qualification](../proofs/PNPScopedMatchingBudget20261212.md#hall-rectangle-max-cut-and-crossing-acquisition-13-december-2026). Original Hall-deficient rectangle produces a pair-independent capacity; retain capped cut bank, exact original weighted assignment dual and source crossing condition. 401/401 small/fresh inhabited defect stalls plus58 larger sparse constructed stalls recovered;650 checked dual obstructions,1304 cap checks, six dense first-node1544003 unchanged. Bounded probes can refuse; no arbitrary-source C1 or native C2 proof. H1/H2/S1 remain open. No default/kernel/merge.
+
+
+### LILA persistent credit weld on original relation (13 December 2026)
+
+[Implementation and executed reconciliation](../proofs/PNPHistoryFibreRetention20261210.md#persistent-original-owner-credit-and-direct-relation-reuse-13-december-2026). Existing audited history graph now retains original per-column costs/hard pins; candidate speculation nonmutating and committed full-CNF replay atomic. 1626 evidence windows across cover and original CNF campaigns, stable 4096-window inventory, 96-owner compact relation. Bounded integral factor alternative fails226/1300 and costs8246641 vs existing fold640065; existing fold decides all180 previously Hall UNKNOWN projections. Keep original demand/frontier policy, no new default. C1 affordable acquisition, C2 physical lowering, H1/H2/S1 unchanged; kernels unrun.
