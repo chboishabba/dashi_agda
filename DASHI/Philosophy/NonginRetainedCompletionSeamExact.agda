@@ -15,6 +15,7 @@ open import DASHI.Core.Prelude using
   (Bool; true; false; Nat; ⊥; ⊤; tt; Σ; _×_; _,_; proj₁; proj₂;
    _≡_; refl; sym; trans; cong)
 open import Agda.Builtin.Nat using (suc)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
 import DASHI.Foundations.DiachronicFieldZeroToNine as D
 import DASHI.Foundations.StageAtlasZeroToEleven as Atlas
 import DASHI.Algebra.StageQuotient as Q
@@ -279,3 +280,67 @@ zeroSurrogateCannotReopen = ZeroSurrogate.noReopeningIfOriginallyEmpty noZeroSec
 
 -- The lawful packet has original constituents, but no atomic selector.
 -- It cannot be used to settle the original obstruction or a Bell claim.
+
+------------------------------------------------------------------------
+-- Exact source support over the EXISTING generated grammar. The
+-- operation inventory supplies the laws; derivation cannot synthesize
+-- an unsupported token. This is a conservative token-set contract:
+-- operations that legitimately transform token identities require a
+-- different, explicitly typed transport of support.
+------------------------------------------------------------------------
+module ExactSupport (X Token : Set)
+    (Seed : X → Set) (Unary : X → X → Set)
+    (Binary : X → X → X → Set)
+    (Support : X → Token → Set)
+    (unaryForward : ∀ {x y} → Unary x y → (t : Token) →
+      Support x t → Support y t)
+    (unaryBackward : ∀ {x y} → Unary x y → (t : Token) →
+      Support y t → Support x t)
+    (binaryForward : ∀ {x y z} → Binary x y z → (t : Token) →
+      (Support x t ⊎ Support y t) → Support z t)
+    (binaryBackward : ∀ {x y z} → Binary x y z → (t : Token) →
+      Support z t → (Support x t ⊎ Support y t)) where
+
+  module Gen = G.Grammar X Seed Unary Binary
+
+  -- Retain branch identity in the derivation, rather than a mere
+  -- Boolean that some ancestor was once present.
+  LeafSupport : ∀ {x} → Gen.Generated x → Token → Set
+  LeafSupport (Gen.origin {x} seed) t = Support x t
+  LeafSupport (Gen.transform op h) t = LeafSupport h t
+  LeafSupport (Gen.combine op h j) t = LeafSupport h t ⊎ LeafSupport j t
+
+  toLeaves : ∀ {x} (h : Gen.Generated x) (t : Token) →
+    Support x t → LeafSupport h t
+  toLeaves (Gen.origin seed) t p = p
+  toLeaves (Gen.transform op h) t p =
+    toLeaves h t (unaryBackward op t p)
+  toLeaves (Gen.combine op h j) t p with binaryBackward op t p
+  ... | inj₁ left = inj₁ (toLeaves h t left)
+  ... | inj₂ right = inj₂ (toLeaves j t right)
+
+  fromLeaves : ∀ {x} (h : Gen.Generated x) (t : Token) →
+    LeafSupport h t → Support x t
+  fromLeaves (Gen.origin seed) t p = p
+  fromLeaves (Gen.transform op h) t p =
+    unaryForward op t (fromLeaves h t p)
+  fromLeaves (Gen.combine op h j) t (inj₁ p) =
+    binaryForward op t (inj₁ (fromLeaves h t p))
+  fromLeaves (Gen.combine op h j) t (inj₂ p) =
+    binaryForward op t (inj₂ (fromLeaves j t p))
+
+  noFabricatedSupport : ∀ {x} (h : Gen.Generated x) (t : Token) →
+    (LeafSupport h t → ⊥) → Support x t → ⊥
+  noFabricatedSupport h t absent p = absent (toLeaves h t p)
+
+  noErasedSupport : ∀ {x} (h : Gen.Generated x) (t : Token) →
+    (Support x t → ⊥) → LeafSupport h t → ⊥
+  noErasedSupport h t absent p = absent (fromLeaves h t p)
+
+-- Concrete distinction between the two admissible tracks: the
+-- retained stage identity reopens; the visible closure can be lossy.
+stage3Protected : ProtectedTransition (λ (x : D.TriadicResolution) → x) retained3Into6
+stage3Protected = record { read = reopen3 ; retains = reopen3Exact }
+
+stage3ToNineProtected : ProtectedTransition (λ (x : D.TriadicResolution) → x) retained3Into9
+stage3ToNineProtected = record { read = reopen9 ; retains = reopen9Exact }
