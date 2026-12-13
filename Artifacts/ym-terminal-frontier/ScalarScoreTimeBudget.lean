@@ -1165,3 +1165,15 @@ theorem fullGridConditionalTangent (m n dm dn mu lam dmu dlam : ℝ) :
         -(dm-dn)*lam-dm*(mu-lam) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG96: exact two-boundary cut plus residual decomposition. -/
+theorem twoBoundaryCut (k c : ℝ) : c+(k-c)=k := by ring
+
+/-- TG96: independent two-copy cut complement, scalar arithmetic. -/
+theorem twoBoundaryUnionWeight (r : ℝ) :
+    (1-r*r)*(1+r*r/2)=1-r*r/2-r^4/2 := by ring
+
+end DASHI.YM.ScalarScoreTime

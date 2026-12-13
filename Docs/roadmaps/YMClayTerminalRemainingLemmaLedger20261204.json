@@ -2599,51 +2599,61 @@
     "validation": "7611 exact controls PASS; checker/SVG byte match; visualization inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
-  }
-  ,"latestGeneratedEndpointTG92": {
-  "entryHead": "a8b6a36537dfbdf5a4eded20ba712fb3db8e0658",
-  "status": "partialPaid",
-  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg92--endpoint-paid-generated-mark-response",
-  "derived": "ER1–6: exact generated-mark quotient, boundary correction, conditional score support, endpoint-only integrated replacement under nonvanishing guards",
-  "remaining": "B2.1b–e physical response, B2.2 actual signed integration, L5 common margin; A0/C1/G1 and same-H acceptance separate",
-  "validation": "6505 exact local controls PASS; checker and SVG byte match; Lean source-written only",
-  "YangMillsClaySolved": false,
-  "clayYangMillsPromoted": false
-}
-  ,"latestAnalyticMidpointTG93": {
-  "entryHead": "a03a7436a5f42f717d1693ea95011a1abb92d6d4",
-  "status": "partialPaid",
-  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg93--removable-marked-zeros-and-strict-finite-cutoff-midpoint-margin",
-  "derived": "AZ1: removable common zeros of nontrivial real-analytic original, generated and finite-depth marked paths, endpoint comparison survives. AZ2–3: strict actual finite-cutoff BC5 margin on fixed finite-dimensional literal slice families modulo constants, for faithful Wilson electric representation.",
-  "remaining": "Physical common margin uniform in cutoff, clock, late padding and dense fixed-smear family; B2.1b–e/B2.2 actual signed regular interaction still open. General smooth path guard and A0/C1/G1/same-H acceptance remain distinct.",
-  "validation": "1444 exact local symbolic/rational controls PASS; checker byte match; local visual inspected; Lean source-written only",
-  "YangMillsClaySolved": false,
-  "clayYangMillsPromoted": false
-}
-  ,"latestJointCubeScoreTG94": {
-  "entryHead": "e06739e0de3411d1669bb6101d1717815a3afb5a",
-  "status": "partialPaid",
-  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg94--joint-cube-score-payment-and-direct-source-frontier-reconciliation",
-  "reconciled": {
-    "B1": "literal fixed donor word, polynomial cap, support/reflection/reference adapter supplied at BA91/direct source audit scope",
-    "B3": "same-H, dense future-word and full vacuum adapters at adopted-source scope; L5 and applicability/trust remain",
-    "privateCrossGap": "BA92–94 uniform private cross-gap/tangent and unnormalized temporal-only anchor at fixed p already paid",
-    "angle": "TG93 analytic common zeros paid; normalized anchor angle not established and optional"
   },
-  "derived": "JC1–5 jointly combine moving mark and endpoint likelihood into centered one-cube sources, exact conditional variance sum, switch-localized score and conditional moment bound",
-  "remaining": "Joint physical witness-relative loss E>=delta_G D-o(D), actual collective grid/endpoint covariance, moving outer means and weak physical response; no independent auxiliary terminal. A0/C/G1 and acceptance separate.",
-  "validation": "10024 exact Fraction controls PASS locally; checker and visual blob match, Lean source-written only",
-  "YangMillsClaySolved": false,
-  "clayYangMillsPromoted": false
-}
-  ,"latestFullGridRestorationTG95": {
-  "entryHead": "49e75df35515e5362916d0fd62220284b82e07ff",
-  "status": "partialPaid",
-  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg95--full-grid-restoration-and-adjacent-plane-mixed-score-locality",
-  "derived": "FG1–4: differentiated conditionalization transports BA93 private TV/cumulant estimates to one complete retained grid; FG5 direct BA94 signed restoration and distant-time moving conditional means; FG6–7 exact adjacent-plane mixed score and superpolynomial annealed distant-time derivative locality on actual full anisotropic path.",
-  "remaining": "Complete collective grid covariance, near-time neutral spatial interactions and witness-relative physical loss E_j>=delta_G D_j-o(D_j); no uniform physical margin or arbitrary boundary cross-ratio bound. Prior B1/B3 conditional adapter and separate A0/C/G1/V1/V2 unchanged.",
-  "validation": "3759 exact local rational controls PASS; checker and SVG byte matched; Lean scalar source-written only",
-  "YangMillsClaySolved": false,
-  "clayYangMillsPromoted": false
-}
+  "latestGeneratedEndpointTG92": {
+    "entryHead": "a8b6a36537dfbdf5a4eded20ba712fb3db8e0658",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg92--endpoint-paid-generated-mark-response",
+    "derived": "ER1–6: exact generated-mark quotient, boundary correction, conditional score support, endpoint-only integrated replacement under nonvanishing guards",
+    "remaining": "B2.1b–e physical response, B2.2 actual signed integration, L5 common margin; A0/C1/G1 and same-H acceptance separate",
+    "validation": "6505 exact local controls PASS; checker and SVG byte match; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestAnalyticMidpointTG93": {
+    "entryHead": "a03a7436a5f42f717d1693ea95011a1abb92d6d4",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg93--removable-marked-zeros-and-strict-finite-cutoff-midpoint-margin",
+    "derived": "AZ1: removable common zeros of nontrivial real-analytic original, generated and finite-depth marked paths, endpoint comparison survives. AZ2–3: strict actual finite-cutoff BC5 margin on fixed finite-dimensional literal slice families modulo constants, for faithful Wilson electric representation.",
+    "remaining": "Physical common margin uniform in cutoff, clock, late padding and dense fixed-smear family; B2.1b–e/B2.2 actual signed regular interaction still open. General smooth path guard and A0/C1/G1/same-H acceptance remain distinct.",
+    "validation": "1444 exact local symbolic/rational controls PASS; checker byte match; local visual inspected; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestJointCubeScoreTG94": {
+    "entryHead": "e06739e0de3411d1669bb6101d1717815a3afb5a",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg94--joint-cube-score-payment-and-direct-source-frontier-reconciliation",
+    "reconciled": {
+      "B1": "literal fixed donor word, polynomial cap, support/reflection/reference adapter supplied at BA91/direct source audit scope",
+      "B3": "same-H, dense future-word and full vacuum adapters at adopted-source scope; L5 and applicability/trust remain",
+      "privateCrossGap": "BA92–94 uniform private cross-gap/tangent and unnormalized temporal-only anchor at fixed p already paid",
+      "angle": "TG93 analytic common zeros paid; normalized anchor angle not established and optional"
+    },
+    "derived": "JC1–5 jointly combine moving mark and endpoint likelihood into centered one-cube sources, exact conditional variance sum, switch-localized score and conditional moment bound",
+    "remaining": "Joint physical witness-relative loss E>=delta_G D-o(D), actual collective grid/endpoint covariance, moving outer means and weak physical response; no independent auxiliary terminal. A0/C/G1 and acceptance separate.",
+    "validation": "10024 exact Fraction controls PASS locally; checker and visual blob match, Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestFullGridRestorationTG95": {
+    "entryHead": "49e75df35515e5362916d0fd62220284b82e07ff",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg95--full-grid-restoration-and-adjacent-plane-mixed-score-locality",
+    "derived": "FG1–4: differentiated conditionalization transports BA93 private TV/cumulant estimates to one complete retained grid; FG5 direct BA94 signed restoration and distant-time moving conditional means; FG6–7 exact adjacent-plane mixed score and superpolynomial annealed distant-time derivative locality on actual full anisotropic path.",
+    "remaining": "Complete collective grid covariance, near-time neutral spatial interactions and witness-relative physical loss E_j>=delta_G D_j-o(D_j); no uniform physical margin or arbitrary boundary cross-ratio bound. Prior B1/B3 conditional adapter and separate A0/C/G1/V1/V2 unchanged.",
+    "validation": "3759 exact local rational controls PASS; checker and SVG byte matched; Lean scalar source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "latestTwoBoundaryCollectiveTG96": {
+    "entryHead": "691ffd98776ae1461f98af4bd70a28b04213c6ca",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg96--tsfv-two-boundary-bridge-cuts-and-collective-bypass-exclusion",
+    "derived": "TBX1–4 exact temporal bridge split, actual spatial face expansion, two-copy component exchange, independent dominating path bound; full original covariance and complete signed tangent superpolynomial for 0<=s<=s_*(beta) at fixed physical period",
+    "remaining": "Weak interval shrinks; complete signed response on [s_*,beta] and physical L5 remain open. No compulsory graph subcriticality or normalized anchor angle.",
+    "validation": "6115 local exact rational assertions PASS, matched checker and figure blobs; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  }
 }
