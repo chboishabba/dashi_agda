@@ -239,6 +239,7 @@ function adaptive(n,C,cap=2000000,opt={},externalPay=()=>{}){
   }}catch(e){if(e!==walkStop)throw e}
   walkWork=work;
   if(bestBad===0){let chosen=[];for(let i=0;i<m;i++){pay(W);if(best>>BigInt(i)&1n)chosen.push(i)}let q=counts({n,C},best);pay(n+m+3*q.k);ck(q.k===k&&q.a.every(v=>v===1),"adaptive walk replay");return result("WITNESS",{chosen})}
+  if(opt.retainedOnly)return result("RETAINED",{point:best});
   // Rechart around the retained point, selecting only rows it actually
   // satisfies. A complete original witness remains in every such chart.
   let p=counts({n,C},best);pay(n+m+3*p.k);let admitted=new Set();for(let r=0;r<n;r++){pay();if(p.a[r]===1)admitted.add(r)}
