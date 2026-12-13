@@ -5,6 +5,8 @@ open import Agda.Builtin.String using (String)
 import DASHI.Core.BidiResidualApproximationExact as Bidi
 import DASHI.Reasoning.HistoryTimeIndexedConsumerFibreExact as HT
 import DASHI.Core.GovernedIndexedResidualCubeExact as Q
+import DASHI.Foundations.RecursiveRadixHypervoxel as CubeAddress
+import DASHI.Core.TwinPickoverHypervoxelAdmissibleJoinExact as AdmissibleJoin
 
 -- Specialization of the EXISTING history/time hyperfabric. No new residual
 -- carrier, resolution or independent abstract proof architecture.
@@ -2542,3 +2544,75 @@ module KnownBoundaryFailureCore (Row : Set)
   mustChange : ∀ {p rs} → Core p rs →
     (q : Row → Bool) → Valid q → Agree p q rs → ⊥
   mustChange core q valid same = core q same valid
+
+
+-- Domain-specific cube guard contraction. The canonical address join
+-- is reused, not redefined. An observed value alone is not sufficient
+-- to assert the exact original parent and residual address.
+module PNPCubeAddressJoin where
+
+  exactAddress :
+    ∀ {rank coarseDepth fineDepth}
+    (a b : CubeAddress.TernaryAddress rank coarseDepth)
+    (u v : CubeAddress.AddressSuffix rank fineDepth) →
+    a ≡ b → u ≡ v →
+    CubeAddress.joinAddress a u ≡ CubeAddress.joinAddress b v
+  exactAddress = AdmissibleJoin.fineAgreement
+
+-- The three-coordinate cell (incoming residue, term, outgoing
+-- residue) has a deterministic outgoing coordinate. Splitting a
+-- long form into these cells neither invents nor loses endpoints.
+module CubeResidualChain (Trit : Set) (step : Trit → Trit → Trit) where
+
+  evaluate : Trit → List Trit → Trit
+  evaluate s [] = s
+  evaluate s (x ∷ xs) = evaluate (step s x) xs
+
+  data Path : Trit → List Trit → Trit → Set where
+    finished : ∀ s → Path s [] s
+    cell : ∀ {s x xs t} →
+      Path (step s x) xs t → Path s (x ∷ xs) t
+
+  construct : (s : Trit) → (xs : List Trit) →
+    Path s xs (evaluate s xs)
+  construct s [] = finished s
+  construct s (x ∷ xs) = cell (construct (step s x) xs)
+
+  endpoint : ∀ {s xs t} → Path s xs t → evaluate s xs ≡ t
+  endpoint (finished s) = refl
+  endpoint (cell p) = endpoint p
+
+  uniqueEndpoint : ∀ {s xs t u} →
+    Path s xs t → Path s xs u → t ≡ u
+  uniqueEndpoint p q = trans (sym (endpoint p)) (endpoint q)
+
+-- Original guard owners are disjoint (supplied by the compiler);
+-- shared coordinates are an interface, not another payment owner.
+module GuardedFaceJoin (Left Right Interface : Set)
+  (leftFace : Left → Interface) (rightFace : Right → Interface)
+  (leftWeight : Left → Nat) (rightWeight : Right → Nat)
+  (LeftAdmitted : Left → Set) (RightAdmitted : Right → Set) where
+
+  record Joined : Set where
+    constructor join
+    field
+      leftPath : Left
+      rightPath : Right
+      sameFace : leftFace leftPath ≡ rightFace rightPath
+      leftGuard : LeftAdmitted leftPath
+      rightGuard : RightAdmitted rightPath
+
+  weight : Joined → Nat
+  weight j = leftWeight (Joined.leftPath j) +
+             rightWeight (Joined.rightPath j)
+
+  reopen : (j : Joined) →
+    Σ Left (λ l → Σ Right (λ r →
+      (leftFace l ≡ rightFace r) ×
+      (LeftAdmitted l × RightAdmitted r)))
+  reopen (join l r e p q) = l , r , e , p , q
+
+  reconstruct : (j : Joined) →
+    weight j ≡ leftWeight (Joined.leftPath j) +
+               rightWeight (Joined.rightPath j)
+  reconstruct j = refl
