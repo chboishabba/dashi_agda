@@ -89,10 +89,52 @@ function campaign(){
 // Fix the exterior of a retained point. Pull all original alternatives
 // which can live on the released rows, and no unrelated configurations.
 // Growth is heuristic; the local min-plus solve is exact when completed.
+
+// Original exact-one implication proof under selected exterior
+// assumptions. A returned core K certifies no full original solution
+// can contain every selected column in K. No negative global authority.
+function exteriorCore(n,C,post,pins,pay=()=>{}){
+ let m=C.length,W=1+Math.ceil(m/32),v=new Int8Array(m).fill(-1),why=Array(m).fill(0n),count=new Int32Array(n),positive=new Int32Array(n).fill(-1),lost=Array(n).fill(0n),Q=[],at=0;
+ pay(m+n);for(let r=0;r<n;r++){pay();count[r]=post[r].length;Q.push(r)}
+ let conflict=null;
+ function force(i,b,reason){
+  pay(W);if(v[i]!==-1){if(v[i]!==b)conflict=why[i]|reason;return}
+  v[i]=b;why[i]=reason;
+  for(let r of C[i]){
+   pay(W);if(b){if(positive[r]>=0&&positive[r]!==i){conflict=why[positive[r]]|reason;return}positive[r]=i}
+   else{count[r]--;lost[r]|=reason}
+   Q.push(r)
+  }
+ }
+ for(let i of pins){force(i,1,1n<<BigInt(i));if(conflict!==null)return {status:"CORE",mask:conflict}}
+ while(at<Q.length){let r=Q[at++];pay();let i=positive[r];
+  if(i>=0){
+   for(let j of post[r]){pay();if(i!==j)force(j,0,why[i]);if(conflict!==null)return {status:"CORE",mask:conflict}}
+  }else if(count[r]===0)return {status:"CORE",mask:lost[r]};
+  else if(count[r]===1){for(let j of post[r]){pay();if(v[j]!==0){force(j,1,lost[r]);break}}if(conflict!==null)return {status:"CORE",mask:conflict}}
+ }
+ let chosen=[];for(let i=0;i<m;i++){pay();if(v[i]===1)chosen.push(i)}
+ if(positive.every(i=>i>=0)){pay(n);return {status:"WITNESS",chosen}}
+ return {status:"OPEN",chosen}
+}
+function coreCampaign(){
+ let seed=369812,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,assignments:0,cores:0,emptyCores:0,witnesses:0,open:0,maxCore:0};
+ for(let t=0;t<800;t++){
+  let n=1+rnd(7),m=1+rnd(10),C=Array.from({length:m},()=>{let b=1+rnd((1<<n)-1);return Array.from({length:n},(_,r)=>r).filter(r=>b>>r&1)}),post=Array.from({length:n},()=>[]);
+  C.forEach((c,i)=>c.forEach(r=>post[r].push(i)));let pins=C.map((_,i)=>i).filter(()=>rnd(4)===0),z=exteriorCore(n,C,post,pins),H=[];
+  for(let x=0;x<2**m;x++){T.assignments++;let y=Transport.counts({n,C},BigInt(x));if(y.a.every(a=>a===1))H.push(BigInt(x))}
+  let pm=pins.reduce((a,i)=>a|1n<<BigInt(i),0n);
+  if(z.status==="CORE"){ck((z.mask&~pm)===0n&&!H.some(x=>(x&z.mask)===z.mask),"original core sound");T.cores++;T.emptyCores+=Number(z.mask===0n);T.maxCore=Math.max(T.maxCore,z.mask.toString(2).split("1").length-1)}
+  else if(z.status==="WITNESS"){let x=z.chosen.reduce((a,i)=>a|1n<<BigInt(i),0n);ck((x&pm)===pm&&H.includes(x),"original core witness");T.witnesses++}
+  else{T.open++;if(H.some(x=>(x&pm)===pm)){for(let i of z.chosen)ck(H.filter(x=>(x&pm)===pm).every(x=>Boolean(x>>BigInt(i)&1n)),"forced source")}}
+  T.sources++
+ }return T
+}
+
 function release(S,x,cap=1000000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},attempts=0,peak=0,largest=0,complete=0,updated=0,eligibleCount=0;
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},attempts=0,peak=0,largest=0,complete=0,updated=0,eligibleCount=0,cores=0,coreWidth=0;
  const {A,F}=S,W=1+Math.ceil((A.n+A.C.length)/32);
- const result=(status,extra={})=>({status,work,attempts,peak,largest,complete,updated,eligibleCount,...extra});
+ const result=(status,extra={})=>({status,work,attempts,peak,largest,complete,updated,eligibleCount,cores,coreWidth,...extra});
  try{
   let {a,k}=Transport.counts(A,x);pay(A.n+A.C.length+3*k);ck(k===A.k&&A.anchors.every(r=>a[r]===1),"retained point");
   if(a.every(v=>v===1))return result("POINT",{x,cost:0});
@@ -111,7 +153,21 @@ function release(S,x,cap=1000000,opt={},externalPay=()=>{}){
   let limit=opt.maxReleased??Math.min(40,k),subcap=opt.localCap??150000;
   while(released.size<=limit){
    let open=[];for(let r=0;r<A.n;r++){pay();ck(owed[r]===0||owed[r]===1,"exterior disjoint");if(owed[r])open.push(r)}
-   largest=Math.max(largest,released.size);let hole=open.filter(r=>!counts[r]);pay(open.length);let conflict=0n;
+   largest=Math.max(largest,released.size);
+   if(opt.core!==false){
+    let pins=[];for(let i of old.values()){pay();if(i>=0&&!released.has(i))pins.push(i)}
+    let z=exteriorCore(A.n,A.C,post,pins,pay);
+    if(z.status==="WITNESS"){let y=0n;for(let i of z.chosen){pay(W);y|=1n<<BigInt(i)}let q=Transport.counts(A,y);pay(A.n+A.C.length+q.k);ck(q.k===A.k&&q.a.every(v=>v===1)&&(y&outside)===outside,"original implication witness");let changed=0;for(let j of region){pay();if(F[j].some(([i])=>i>=0&&Boolean((x^y)>>BigInt(i)&1n)))changed++}return result("POINT",{x:y,cost:changed,released:released.size,route:"implication"})}
+    if(z.status==="CORE"){
+     cores++;let choices=pins.filter(i=>Boolean(z.mask>>BigInt(i)&1n));pay(pins.length*W);coreWidth=Math.max(coreWidth,choices.length);
+     if(!choices.length||released.size===limit)return result("UNKNOWN",{reason:"exterior core"});
+     let best=-1,score=-Infinity;
+     for(let i of choices){let s=0;for(let q of inverse[i]){pay();if(remaining[q].size===1){s+=5;for(let r of A.C[q]){pay();if(owed[r])s+=counts[r]===0?8:counts[r]===1?3:1}}else if(remaining[q].size===2)s+=0.25}
+      if(s>score||s===score&&i<best){score=s;best=i}}
+     ck(best>=0,"core release");add(best);continue
+    }
+   }
+   let hole=open.filter(r=>!counts[r]);pay(open.length);let conflict=0n;
    if(!hole.length){
     attempts++;let z=contract(S,x,region,Math.min(subcap,cap-work),{states:opt.states??4096},pay,{uniform,outside,weight:released.size,owed,old,masks});peak=Math.max(peak,z.peak);if(z.status!=="UNKNOWN")complete++;conflict=z.conflict??0n;
     if(z.status==="POINT")return result("POINT",{x:z.x,cost:z.cost,released:released.size})
@@ -138,8 +194,8 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
   if(w.status!=="RETAINED")return result("UNKNOWN",{reason:"no retained point"});
   let x=w.point,q=Transport.counts({n,C},x);pay(n+C.length+3*q.k);let admitted=new Set();for(let r=0;r<n;r++){pay();if(q.a[r]===1)admitted.add(r)}
   let A=Rank.chart(n,C,n/3,pay,admitted),S=Transport.source(A,pay);
-  let z=release(S,x,cap-work,opt,pay);if(z.status!=="POINT")return result("UNKNOWN",{reason:z.reason,attempts:z.attempts,largest:z.largest,peak:z.peak,complete:z.complete,updated:z.updated,eligibleCount:z.eligibleCount});
-  let chosen=[];for(let i=0;i<C.length;i++){pay();if(z.x>>BigInt(i)&1n)chosen.push(i)}bestBad=0;return result("WITNESS",{chosen,route:"contraction",cost:z.cost,attempts:z.attempts,largest:z.largest,peak:z.peak,updated:z.updated,eligibleCount:z.eligibleCount})
+  let z=release(S,x,cap-work,opt,pay);if(z.status!=="POINT")return result("UNKNOWN",{reason:z.reason,attempts:z.attempts,largest:z.largest,peak:z.peak,complete:z.complete,updated:z.updated,eligibleCount:z.eligibleCount,cores:z.cores,coreWidth:z.coreWidth});
+  let chosen=[];for(let i=0;i<C.length;i++){pay();if(z.x>>BigInt(i)&1n)chosen.push(i)}bestBad=0;return result("WITNESS",{chosen,route:z.route??"contraction",cost:z.cost,attempts:z.attempts,largest:z.largest,peak:z.peak,updated:z.updated,eligibleCount:z.eligibleCount})
  }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
 }
 function wideCampaign(){
@@ -149,5 +205,5 @@ function wideCampaign(){
  }return results
 }
 
-module.exports={contract,campaign,release,acquire,wideCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
+module.exports={contract,campaign,release,acquire,wideCampaign,exteriorCore,coreCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),core:coreCampaign(),wide:wideCampaign()}));
