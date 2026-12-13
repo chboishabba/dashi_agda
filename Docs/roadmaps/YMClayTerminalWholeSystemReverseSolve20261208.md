@@ -1113,3 +1113,7 @@ Entry #1589 c8d7a43d. [Analytical owner](../physics/YMClayP408RetainedBridgeAmpl
 ### TG104 — coupled compatible completions and one physical detail clock
 
 [Analytical owner](../physics/YMClayP408CoupledDetailClock20261213.md). CD1–6 full-space rational amplification of original A1, arbitrary exact-marginal coupled completions, harmonic overlap and conditional inverse-cost / witness-relative detail bound, P.88 chord guard including exact tree-gauge matching, one additive physical clock B=2 sum M_j with terminal retained loss. On stated SU2 calendar single-link detail coefficient tends to one. Actual extensive physical completion coupling, terminal neutral margin, and same-source A/C/group/trust remain OPEN. 4,121 exact controls PASS; Lean source only; both Clay flags false.
+
+### TG105 — actual latent-wall gluing and signed SU2 conditional transport
+
+[Analytical owner](../physics/YMClayP408SeparatorTransport20261213.md). ST1–7 actual stationary slab conditional wall posterior + product cell coupling, exact interface matching and wall likelihood guard, SU2 shared radial quantile order/full local exponential cost, signed curl-energy relaxation and fixed-cell conditional sweep budget. Mismatched wall, direct fine seam and growing-cell costs explicitly retained; uniform CD6 budget and terminal neutral margin OPEN. 35,715 exact + 250 numerical controls PASS, Lean arithmetic source only; both flags false.

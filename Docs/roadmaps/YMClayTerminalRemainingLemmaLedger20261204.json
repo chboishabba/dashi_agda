@@ -2735,5 +2735,15 @@
     "validation": "4121 exact local rational assertions, matched script blob; no kernel or full Wilson integration",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSeparatorTransportTG105": {
+    "entryHead": "24b4c6a86d0065151230d00b024dc046c108e7a8",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408SeparatorTransport20261213.md",
+    "derived": "ST1–7 actual stationary slab conditional wall posterior + product cell coupling, exact interface matching and wall likelihood guard, SU2 shared radial quantile order/full local exponential cost, signed curl-energy relaxation and fixed-cell conditional sweep budget. Mismatched wall, direct fine seam and growing-cell costs explicitly retained; uniform CD6 budget and terminal neutral margin OPEN. 35,715 exact + 250 numerical controls PASS, Lean arithmetic source only; both flags false.",
+    "remaining": "Actual ST2 product or harmonic-overlap cost on the growing P.91 tower (direct fine seam, mismatched wall, growing-cell and weighted exceptional response); terminal neutral physical margin or direct original P.408. Same-source A/C/group and independent verification unchanged.",
+    "validation": "35715 exact + 250 numerical local controls; matched checker blob; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

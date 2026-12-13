@@ -1280,3 +1280,25 @@ theorem sharedDetailClockDenominator (b B : ℝ) :
     B+(b-1)=b-1+B := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG105 ST3: the radial rescaling bound implies the deficit difference
+bound. Stochastic order and SU2 heat-bath integration remain analytical. -/
+theorem separatorRadialRescaling (s sp eps : ℝ)
+    (h : (1-eps)*s ≤ sp) : s-sp ≤ eps*s := by
+  linarith
+
+/-- TG105 ST4: signed centre displacement identity for a scalar inner
+product with squared norm of each direction one (denominator-free). -/
+theorem separatorCentreDisplacement (r t c : ℝ) :
+    r^2+t^2-2*r*t*c = (r-t)^2+r*t*(2-2*c) := by ring
+
+/-- TG105 ST6: single exact coordinate quadratic-energy completion.
+The positive matrix, geometric chart and full sweep norm are analytical. -/
+theorem separatorCoordinateEnergy (h x b : ℝ) (hh : h ≠ 0) :
+    h*x^2+2*b*x = h*(x+b/h)^2-b^2/h := by
+  field_simp
+  <;> ring
+
+end DASHI.YM.ScalarScoreTime
