@@ -79,21 +79,21 @@ function campaign(){
 // per row. The F3 equations reduce to pins/complements with an exact
 // Boolean lift; never admit the additional affine trit 2 solutions.
 function knownMeet(S,L,R,need,pay=()=>{},phaseBits=null){
- let {n,C}=S,la=Bidi.replay(S,L,pay),ra=Bidi.replay(S,R,pay),A=L.slice(),a=new Set(A),B=R.filter(i=>!a.has(i)),U=A.concat(B),id=new Map(U.map((i,j)=>[i,j])),g=U.map(()=>[]),pin=new Int8Array(U.length).fill(-1),color=new Int8Array(U.length).fill(-1),component=new Int32Array(U.length).fill(-1),roots=[],members=[],edges=0,free=0;
+ let {n,C}=S,la=Bidi.replay(S,L,pay),ra=Bidi.replay(S,R,pay),A=L.slice(),a=new Set(A),B=R.filter(i=>!a.has(i)),U=A.concat(B),id=new Map(U.map((i,j)=>[i,j])),g=U.map(()=>[]),pin=new Int8Array(U.length).fill(-1),pinWhy=Array(U.length).fill(0n),pathWhy=Array(U.length).fill(0n),color=new Int8Array(U.length).fill(-1),component=new Int32Array(U.length).fill(-1),roots=[],members=[],edges=0,free=0;
  pay(n+U.length);ck(need.length===n,"known meet row scope");
- function set(i,v){pay();if(pin[i]>=0)return pin[i]===v;pin[i]=v;return true}
+ let conflict=0n;function set(i,v,r){pay();let b=1n<<BigInt(r);if(pin[i]>=0){if(pin[i]!==v){conflict=pinWhy[i]|b;return false}return true}pin[i]=v;pinWhy[i]=b;return true}
  for(let r=0;r<n;r++){
   pay();let v=need[r];ck(v===0||v===1,"exact boundary payment");
   let p=la[r]>=0?id.get(la[r]):-1,q=ra[r]>=0?id.get(ra[r]):-1;if(p===q)q=-1;
   let u=p>=0?p:q,w=p>=0?q:-1;
-  if(!v){if(u>=0&&!set(u,0)||w>=0&&!set(w,0))return {status:"REFUSED",reason:"zero demand pin"}}
-  else if(u<0)return {status:"REFUSED",reason:"unpaid boundary row"};
-  else if(w<0){if(!set(u,1))return {status:"REFUSED",reason:"one demand pin"}}
-  else{g[u].push(w);g[w].push(u);edges++}
+  if(!v){if(u>=0&&!set(u,0,r)||w>=0&&!set(w,0,r))return {status:"REFUSED",reason:"zero demand pin",core:conflict}}
+  else if(u<0)return {status:"REFUSED",reason:"unpaid boundary row",core:1n<<BigInt(r)};
+  else if(w<0){if(!set(u,1,r))return {status:"REFUSED",reason:"one demand pin",core:conflict}}
+  else{g[u].push([w,r]);g[w].push([u,r]);edges++}
  }
- for(let i=0;i<U.length;i++){pay();if(color[i]>=0)continue;let index=roots.length,Q=[i],root=-1;color[i]=0;component[i]=index;
-  for(let t=0;t<Q.length;t++){let j=Q[t];pay();if(pin[j]>=0){let q=pin[j]^color[j];if(root>=0&&root!==q)return {status:"REFUSED",reason:"phase pin contradiction"};root=q}
-   for(let k of g[j]){pay();if(color[k]>=0){if(color[k]===color[j])return {status:"REFUSED",reason:"odd complement"}}else{color[k]=color[j]^1;component[k]=index;Q.push(k)}}
+ for(let i=0;i<U.length;i++){pay();if(color[i]>=0)continue;let index=roots.length,Q=[i],root=-1,rootWhy=0n;color[i]=0;component[i]=index;
+  for(let t=0;t<Q.length;t++){let j=Q[t];pay();if(pin[j]>=0){let q=pin[j]^color[j];let why=pinWhy[j]|pathWhy[j];if(root>=0&&root!==q)return {status:"REFUSED",reason:"phase pin contradiction",core:rootWhy|why};root=q;rootWhy=why}
+   for(let [k,r] of g[j]){pay();if(color[k]>=0){if(color[k]===color[j])return {status:"REFUSED",reason:"odd complement",core:pathWhy[j]|pathWhy[k]|1n<<BigInt(r)}}else{color[k]=color[j]^1;component[k]=index;pathWhy[k]=pathWhy[j]|1n<<BigInt(r);Q.push(k)}}
   }roots.push(root);members.push(Q);if(root<0)free++
  }
  function reopen(bits=null){let val=roots.slice(),at=0;for(let j=0;j<val.length;j++){pay();if(val[j]<0){let q=bits?bits[at]:0;ck(q===0||q===1,"binary phase lift");val[j]=q;at++}}if(bits)ck(at===bits.length,"phase address");
@@ -448,5 +448,66 @@ function bankPullCampaign(){
  }return T
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign()}));
+
+// Boundary-first search in the exact two-origin cokernel. The meet
+// owns an ORIGINAL row mask and an actual selected-column path.
+// Residual/zero mode is not a witness: failed Boolean phase lifts
+// return a source row core which a later boundary must change.
+function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0;
+ const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,...extra});
+ try{
+  let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),F=prepare(S,L,R,pay),K=opt.maxExtra??10,W=1+Math.ceil((S.n+Q.dim)/32);ck(Number.isSafeInteger(K)&&K>=0,"boundary size");dim=Q.dim;missing=Q.missing.length;
+  let Cands=[],byId=new Map(),post=Array.from({length:Q.dim},()=>[]),bits=Array.from({length:Q.dim},(_,i)=>1n<<BigInt(i)),ord=new Map(bits.map((x,i)=>[x,i])),missingMask=Q.missing.reduce((a,r)=>a|1n<<BigInt(r),0n);
+  for(let i of new Set(opt.outside??S.C.map((_,i)=>i))){pay();if(U.has(i))continue;let s=Q.signature(S.C[i]),mask=S.C[i].reduce((a,r)=>a|1n<<BigInt(r),0n),z=F.blockers(i),v={id:i,s,mask,z};Cands.push(v);byId.set(i,v);
+   let m=s[0]|s[1];while(m){pay(W);let b=m&-m;m^=b;post[ord.get(b)].push(v)}
+  }
+  let memo=new Set(),known=new Map(),path=[],selectedMask=0n,answer=null;
+  function add(v){pay(W);path.push(v);selectedMask|=v.mask}
+  function remove(v){pay(W);ck(path.pop()===v,"boundary path");selectedMask^=v.mask}
+  function count(x){let k=0;while(x){pay(W);x&=x-1n;k++}return k}
+  function dfs(target,left){pay(W);nodes++;peak=Math.max(peak,path.length);let key=selectedMask+":"+left;if(memo.has(key)){cacheHits++;return false}
+   let absent=missingMask&~selectedMask,opts=null;
+   if(absent){if(count(absent)>3*left)return false;for(let r of Q.missing){pay(W);if(!(absent>>BigInt(r)&1n))continue;let a=[];for(let i of S.post[r]){pay();let v=byId.get(i);if(v&&!(v.mask&selectedMask))a.push(v)}if(!a.length)return false;if(opts===null||a.length<opts.length)opts=a}}
+   if(!absent&&eq3(target,z3)){
+    let need=Array.from({length:S.n},(_,r)=>Number(!(selectedMask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);
+    if(z.status==="POINT"){let boundary=path.map(v=>v.id),chosen=z.chosen.concat(boundary),a=Bidi.replay(S,chosen,pay);ck(chosen.length*3===S.n&&a.every(i=>i>=0),"directed original lift");answer={chosen,meetPath:boundary,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,knownPayment:need};return true}
+    zeroRefusals++;cores++;let core=z.core&~selectedMask;ck(z.core!==undefined,"actual Boolean failure path");if(!core||!left)return false;
+    let a=[],seen=new Set();for(let r=0;r<S.n;r++){pay(W);if(!(core>>BigInt(r)&1n))continue;for(let i of S.post[r]){pay();let v=byId.get(i);if(v&&!seen.has(i)&&!(v.mask&selectedMask)){seen.add(i);a.push(v)}}}if(!a.length)return false;opts=a
+   }
+   if(!left)return false;
+   if(opts===null){
+    let m=target[0]|target[1];while(m){pay(W);let b=m&-m;m^=b;let a=[];for(let v of post[ord.get(b)]){pay(W);if(!(v.mask&selectedMask))a.push(v)}
+     if(!a.length)return false;if(opts===null||a.length<opts.length)opts=a;if(opts.length===1)break
+    }
+   }
+   ck(opts!==null,"nonzero demand");
+   // Matching deletion bound is independent of the selected origin
+   // realization. If even the optimal remaining pair plus all
+   // remaining boundary slots cannot reach k, this scope is dead.
+   if(path.length&&opt.matchBound!==false){let a=new Set(),b=new Set();for(let v of path){pay();for(let i of v.z.a)a.add(i);for(let j of v.z.b)b.add(j)}
+    if(F.bound([...a],[...b])+path.length+left<S.n/3)return false}
+   let ordered=opts.map(v=>{pay(W);let t=sub3(target,v.s),d=count(t[0]|t[1]),h=count(v.mask&absent);return {v,t,score:d-4*h}});
+   ordered.sort((a,b)=>{pay();return a.score-b.score||a.v.id-b.v.id});
+   for(let q of ordered){add(q.v);if(dfs(q.t,left-1))return true;remove(q.v)}
+   if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
+  }
+  if(dfs(Q.target,K))return result("WITNESS",answer);
+  return result("REFUSED")
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function directedCampaign(){
+ let seed=369924,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,hits:0,refused:0,caps:0,nodes:0,zeroRefusals:0,cacheHits:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
+  function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
+  let L=packing(),R=packing(),U=new Set(L.concat(R)),k=rnd(7),hit=false;
+  for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,d=0;for(let j=0;j<m;j++)if(a>>j&1){if(!U.has(j))d++;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n&&d<=k)hit=true}
+  let z=directedMeet(S,L,R,1e7,{maxExtra:k});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"directed boundary oracle");
+  T.hits+=Number(hit);T.refused+=Number(!hit);T.nodes+=z.nodes;T.zeroRefusals+=z.zeroRefusals;T.cacheHits+=z.cacheHits;
+  if(z.work){ck(directedMeet(S,L,R,z.work-1,{maxExtra:k}).status==="UNKNOWN","directed cap");T.caps++}T.sources++
+ }
+ return T
+}
+
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign(),bankPull:bankPullCampaign(),directed:directedCampaign()}));
