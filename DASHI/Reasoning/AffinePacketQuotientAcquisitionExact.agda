@@ -24,6 +24,10 @@ import DASHI.Foundations.RecursiveRadixHypervoxel as Hyper
 import DASHI.Geometry.SSP369Ultrametric as Cylinder
 import DASHI.Geometry.SSP369CylinderPathChartExact as Chart
 import DASHI.Core.TwinPickoverHypervoxelAdmissibleJoinExact as Join
+open import Agda.Builtin.Unit using (⊤; tt)
+import DASHI.Topology.TernaryCylinderPantsGeometryExact as CylinderJoin
+import DASHI.Foundations.TernaryHypervoxelPermutationTransportExact as Axis
+
 
 
 
@@ -797,6 +801,67 @@ module NativeAddress where
         { decodeFine = query
         ; factorLaw = λ a → cong query (sym (joinSplit fine a)) })
 
+
+  -- The numerical receiver appends a coordinate on the right.
+  -- Confirm this is exactly the native address-refine operation.
+  snoc : ∀ {n} → V.V n → Base.TriTruth → V.V (suc n)
+  snoc [] x = x ∷ []
+  snoc (y ∷ ys) x = y ∷ snoc ys x
+
+  digitsSnoc : ∀ {n} (xs : V.V n) (x : Base.TriTruth) →
+    digits (snoc xs x) ≡ CylinderJoin.appendDigit (digits xs) (digit x)
+  digitsSnoc [] x = refl
+  digitsSnoc (y ∷ ys) x = cong (digit y ∷_) (digitsSnoc ys x)
+
+  digitAxisAgrees : (x : Base.TriTruth) →
+    Chart.digitAxis (digit x) ≡ Axis.triToAxis x
+  digitAxisAgrees Base.tri-low = refl
+  digitAxisAgrees Base.tri-mid = refl
+  digitAxisAgrees Base.tri-high = refl
+
+  encodeSnoc : ∀ {n} (xs : V.V n) (x : Base.TriTruth) →
+    encode (snoc xs x) ≡ Hyper.address-refine (encode xs)
+      (Chart.oneBlock (Axis.triToAxis x))
+  encodeSnoc xs x =
+    trans (cong Chart.toRadix (digitsSnoc xs x))
+      (trans (Chart.toAppend (digits xs) (digit x))
+        (cong (λ a → Hyper.address-refine (encode xs) (Chart.oneBlock a))
+          (digitAxisAgrees x)))
+
+  extend : ∀ {coarse fine} → V.V coarse → Hyper.AddressSuffix 1 fine →
+    V.V (Hyper._⊕_ coarse fine)
+  extend xs Hyper.suffix-root = xs
+  extend xs (Hyper.suffix-refine s (Hyper.block-cons a Hyper.block-root)) =
+    snoc (extend xs s) (Axis.axisToTri a)
+
+  encodeExtend : ∀ {coarse fine} (xs : V.V coarse)
+    (s : Hyper.AddressSuffix 1 fine) →
+    encode (extend xs s) ≡ Hyper.joinAddress (encode xs) s
+  encodeExtend xs Hyper.suffix-root = refl
+  encodeExtend xs (Hyper.suffix-refine s (Hyper.block-cons a Hyper.block-root)) =
+    trans (encodeSnoc (extend xs s) (Axis.axisToTri a))
+      (cong₂ Hyper.address-refine (encodeExtend xs s)
+        (cong Chart.oneBlock (Axis.axisRoundTrip a)))
+
+  prefixExtend : ∀ {coarse fine} (xs : V.V coarse)
+    (s : Hyper.AddressSuffix 1 fine) →
+    prefix fine (encode (extend xs s)) ≡ encode xs
+  prefixExtend {fine = fine} xs s =
+    trans (cong (prefix fine) (encodeExtend xs s)) (prefixJoin (encode xs) s)
+
+  -- Conversely every native fine address with a prefix admits exactly
+  -- the original vector encoded by its actual suffix.
+  extendSplit : ∀ {coarse} (fine : Nat)
+    (a : Hyper.TernaryAddress 1 (Hyper._⊕_ coarse fine)) →
+    extend (decode (prefix fine a)) (suffix fine a) ≡ decode a
+  extendSplit fine a =
+    trans (sym (decodeEncode (extend (decode (prefix fine a)) (suffix fine a))))
+      (cong decode
+        (trans (encodeExtend (decode (prefix fine a)) (suffix fine a))
+          (trans (cong (λ p → Hyper.joinAddress p (suffix fine a))
+            (encodeDecode (prefix fine a))) (joinSplit fine a))))
+
+
 ------------------------------------------------------------------------
 -- Transport the actual original packet to the original address owner.
 -- Both membership and path witnesses survive the chart exactly.
@@ -879,3 +944,104 @@ module AddressPacket {Context : Set} {Arrow : Context → Context → Set}
         reopened p → demanded p
       suffixToDemand p (s , (x , (h , eq))) = x , (h ,
         trans (cong (N.prefix fine) (sym eq)) (N.prefixJoin p s))
+
+
+------------------------------------------------------------------------
+-- Actual six-point generated native address fixture. Translation of
+-- the first coordinate and reflection of the second. The first two
+-- children of every depth-one prefix exist; the third never does.
+------------------------------------------------------------------------
+module TwoCosetAddressFixture where
+
+  data Move : Set where translate reflect : Move
+
+  Arrow : ⊤ → ⊤ → Set
+  Arrow _ _ = Move
+
+  point : Base.TriTruth → Base.TriTruth → V.V 2
+  point x y = x ∷ y ∷ []
+
+  step : Move → V.V 2 → V.V 2
+  step translate (x ∷ y ∷ []) = point (F.triAdd x F.triOne) y
+  step reflect (x ∷ y ∷ []) = point x (F.triAdd F.triOne (F.triNeg y))
+
+  diagram : U.ContextDiagram ⊤ Arrow (λ _ → V.V 2)
+  diagram = record { transport = step }
+
+  seed : V.V 2
+  seed = point Base.tri-low Base.tri-low
+
+  module Address = AddressPacket (λ _ → 2) diagram
+  module S = Address.Seed tt seed
+  module Demand = S.Demand tt 1 1 refl
+
+  firstPath : Base.TriTruth → U.TransportPath Arrow tt tt
+  firstPath Base.tri-low = U.stay
+  firstPath Base.tri-mid = U.step translate U.stay
+  firstPath Base.tri-high = U.step translate (U.step translate U.stay)
+
+  firstExact : (x : Base.TriTruth) →
+    U.pathMap diagram (firstPath x) seed ≡ point x Base.tri-low
+  firstExact Base.tri-low = refl
+  firstExact Base.tri-mid = refl
+  firstExact Base.tri-high = refl
+
+  lower : (x : Base.TriTruth) → S.Reach tt (point x Base.tri-low)
+  lower x = firstPath x , firstExact x
+
+  upper : (x : Base.TriTruth) → S.Reach tt (point x Base.tri-mid)
+  upper x = U.extendPath (firstPath x) reflect ,
+    trans (U.extendPathLaw diagram (firstPath x) reflect seed)
+      (cong (step reflect) (firstExact x))
+
+  second : V.V 2 → Base.TriTruth
+  second (x ∷ y ∷ []) = y
+
+  allowed : V.V 2 → Set
+  allowed x = second x ≡ Base.tri-high → ⊥
+
+  keepsAllowed : (a : Move) (x : V.V 2) → allowed x → allowed (step a x)
+  keepsAllowed translate (x ∷ y ∷ []) h = h
+  keepsAllowed reflect (x ∷ Base.tri-low ∷ []) h ()
+  keepsAllowed reflect (x ∷ Base.tri-mid ∷ []) h ()
+  keepsAllowed reflect (x ∷ Base.tri-high ∷ []) h = λ _ → h refl
+
+  alongAllowed : ∀ {c d} (p : U.TransportPath Arrow c d) (x : V.V 2) →
+    allowed x → allowed (U.pathMap diagram p x)
+  alongAllowed U.stay x h = h
+  alongAllowed (U.step a p) x h =
+    alongAllowed p (step a x) (keepsAllowed a x h)
+
+  missing : (x : Base.TriTruth) → S.Reach tt (point x Base.tri-high) → ⊥
+  missing x (p , eq) =
+    alongAllowed p seed (λ ()) (cong second eq)
+
+  nativeLower : (x : Base.TriTruth) →
+    S.AddressReach tt (NativeAddress.encode (point x Base.tri-low))
+  nativeLower x = S.toAddressReach tt (point x Base.tri-low) (lower x)
+
+  nativeUpper : (x : Base.TriTruth) →
+    S.AddressReach tt (NativeAddress.encode (point x Base.tri-mid))
+  nativeUpper x = S.toAddressReach tt (point x Base.tri-mid) (upper x)
+
+  nativeMissing : (x : Base.TriTruth) →
+    S.AddressReach tt (NativeAddress.encode (point x Base.tri-high)) → ⊥
+  nativeMissing x h = missing x (subst (S.Reach tt)
+    (NativeAddress.decodeEncode (point x Base.tri-high))
+    (S.fromAddressReach tt (NativeAddress.encode (point x Base.tri-high)) h))
+
+  nativeParent : (x : Base.TriTruth) → Hyper.TernaryAddress 1 1
+  nativeParent x = NativeAddress.encode (x ∷ [])
+
+  childPrefix : (x y : Base.TriTruth) →
+    NativeAddress.prefix 1 (NativeAddress.encode (point x y)) ≡ nativeParent x
+  childPrefix x y = cong Hyper.coarsen (NativeAddress.encodeSnoc (x ∷ []) y)
+
+  parentInhabited : (x : Base.TriTruth) → Demand.demanded (nativeParent x)
+  parentInhabited x = point x Base.tri-low , (lower x , childPrefix x Base.tri-low)
+
+  -- A live prefix is not a certificate for every fine child.
+  parentDoesNotFillThird : (x : Base.TriTruth) →
+    Demand.demanded (nativeParent x) ×
+      (S.AddressReach tt (NativeAddress.encode (point x Base.tri-high)) → ⊥)
+  parentDoesNotFillThird x = parentInhabited x , nativeMissing x
