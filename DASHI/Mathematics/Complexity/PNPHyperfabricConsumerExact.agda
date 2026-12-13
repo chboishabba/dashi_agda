@@ -1649,3 +1649,38 @@ module MatchingCycleTransport (Owner Column : Set)
 
   leftExact : ∀ i → left (next i) ≡ i
   leftExact = nextLeft
+
+
+-- Persistent evidence is owned by the original Boolean column, not by
+-- the path currently preferred by the suffix observer. A new window
+-- can change the preferred path without modifying the source carrier.
+module PersistentOwnerCredit where
+  selectLoss : Bool → Nat → Nat → Nat
+  selectLoss false z o = z
+  selectLoss true z o = o
+
+  selectAccumulated : ∀ b z o dz do′ →
+    selectLoss b (z + dz) (o + do′) ≡
+    selectLoss b z o + selectLoss b dz do′
+  selectAccumulated false z o dz do′ = refl
+  selectAccumulated true z o dz do′ = refl
+
+  pathLoss : List Nat → Nat
+  pathLoss = JointMatchingSlack.total
+
+  prependCongruence : ∀ local a b → a ≡ b →
+    local + a ≡ local + b
+  prependCongruence local a b eq = cong (λ t → local + t) eq
+
+  -- Hard evidence is a filter on the same source witness. Neither a
+  -- failed speculative filter nor a soft optimum deletes other rows.
+  record Admitted {X : Set} (source hard : X → Set) (x : X) : Set where
+    constructor admitted
+    field
+      sourceOK : source x
+      hardOK : hard x
+
+  refineHard : ∀ {X : Set} {source hard next : X → Set} {x : X} →
+    Admitted source hard x → next x →
+    Admitted source (λ y → Σ (hard y) (λ _ → next y)) x
+  refineHard (admitted s h) q = admitted s (h , q)
