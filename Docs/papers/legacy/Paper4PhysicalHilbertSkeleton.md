@@ -852,3 +852,8 @@ Original finite cubic metric batch acquisition on remaining kernel W: S=L M_W^-1
 ### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
 
 For the actual feasible finite shared Gram S and mismatch d in im S, any dual multiplier y gives the lower repair-energy certificate 2 Re(y*d)-y*S y ≤ d*S†d, by completing the square. This does not certify feasibility, recover the repair or establish physical realization. Retain the original cross terms and dependent readouts. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+For feasible original correction k with Lk=d, positive residual metric M and S=L M^-1 L*, exact primal-dual gap ||k||_M²-[2 Re<y,d>-<y,Sy>]=||k-M^-1 L*y||_M² bounds excess repair cost and squared distance to the minimum. No Gram inverse needed; feasibility and source replay remain separate. 300 integer Gram controls with dependent rows; no physical realization promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).

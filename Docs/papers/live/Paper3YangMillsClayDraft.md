@@ -2071,3 +2071,8 @@ Actual short-bridge #1589 63c6c762 yields transported dictionary Gram G and resp
 ### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
 
 Actual TG118 transported Gram G and overlap g, D=||X||², admit a fixed-coefficient certificate c_F≥|a*g|²/(D a*G a). Certified norm errors in Gram/overlap and a positive upper bound on D give a conservative lower quotient without inversion of a near-singular Gram. TG119's signed equal-length Chebyshev placements supply a relative approximation receiver, not a uniform physical margin. Original errors, D budget and uniform positive q remain unpaid; both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+Actual TG120 TI3 occupation on the same normalized K gives Jensen cutoff-free D_near(h_d)≤2H²(1-v^b)² min(1,4(1-v² Z_(m+2)/Z_m)/rho), m=2Tlen, v=exp(-a nu), Z_m=Tr K^m. This replaces a thermal split by an adjacent same-source trace ratio, not a uniform bound on it. Retained generated mark and late relative D remain unpaid. 300 exact rational occupation controls; TG120 specialist 1674 reported, not replayed. Both Clay flags false. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).

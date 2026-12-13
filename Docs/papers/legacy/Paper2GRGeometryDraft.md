@@ -714,3 +714,8 @@ Original H06 rechart remains owner. On matched pulled-back chart g'=J^TgJ gives 
 ### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
 
 On a common admitted pullback chart, the resolvent identity gives N(g_new^-1-g_old^-1) ≤ 9 N(g_new^-1) N(g_new-g_old) N(g_old^-1) in the pass71 Gevrey-2 norm. Telescoping the three Jacobian/metric factors gives the corresponding conditional chart-change bound. Actual pullback regularity, nondegeneracy and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On the admitted common Gevrey-2 Banach norm N, B=g0^-1(g1-g0), 3N(B)<1 implies N((I+B)^-1)≤1+N(B)/(1-3N(B)). Thus small original metric perturbation preserves invertibility and symmetric inertia along the segment, without assuming a new inverse bound in advance. Actual common-chart regularity and continuum evolution remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).

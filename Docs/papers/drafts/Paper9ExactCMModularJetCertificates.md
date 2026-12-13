@@ -2712,3 +2712,8 @@ On actual characteristic-zero conductor trace, full quadratic E(c²) and cubic E
 ### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
 
 In the adjacent conductor E, t=z³, the active probes d=1,z,z² recover all three lower-field coefficients from q2(c+d)-q2(c-d)=4 E(cd), or q3(c+d)+q3(c-d)-2q3(c)=6 E(cd²). Their squares 1,z²,t z also span. A single unshifted scalar consumer does not recover the carrier. 300 exact conductor-nine shift controls; no native or physical promotion. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On adjacent conductor E, q2(c+d)-q2(c)-q2(d)=2E(cd); baseline plus d=1,z,z² gives four queries to recover original coefficients, not six symmetric calls. With admitted affine prior, choose independent restrictions of these pairing rows to the remaining residual; baseline plus dim W shifts suffice. No lower bound on arbitrary nonlinear query count. 300 exact conductor-nine controls; no physical/native/reel parity. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).

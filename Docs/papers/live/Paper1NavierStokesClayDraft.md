@@ -1016,3 +1016,8 @@ On the actual weighted inverse energy clock a binary split gains a_L a_R/(a_L+a_
 ### Portfolio pass 72 — costed bidirectional reopening (14 December 2026)
 
 On the fixed original energy-address tree, a leaf mass/sign-mass change invalidates only its ancestor gains and budget tables; unchanged siblings are retained. Exact recomputation costs O(depth K²) after mass acquisition with leaf budget K. 250 persistent tree/exhaustive pruning controls, not measured cached-table work. Address changes require both old and new dependency paths. Mixed diffuse singular helicity remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/ef78bb0d9af463630ec6b016ce08cab5ee5a4c91/Docs/proofs/Portfolio72CostedBidirectionalReopening20261214.md).
+
+
+### Portfolio pass 73 — source-paid certified rejection (14 December 2026)
+
+On the original fixed weighted energy tree, signed-mass intervals yield lower/upper cell score bounds l=(max(0,|bhat|-e))²/a, u=(|bhat|+e)²/a for exact positive a. H15 leaf-budget maxima L_K,U_K certify a lower-optimal pruning's actual regret ≤U_K-L_K. 250 exact dyadic controls; unknown actual masses and mixed diffuse singular helicity remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/864672459b2287c9a2990385ef0ac900120bc150/Docs/proofs/Portfolio73SourcePaidCertifiedRejection20261214.md).
