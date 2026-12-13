@@ -138,9 +138,9 @@ class ProductiveConstituents:
     Every attachment is checked against the new ORIGINAL touched clauses and
     restricted affine rows. No negative cache and no universal width claim.
     """
-    def __init__(self,capacity=64,patch_cap=20000):
-        if capacity<0 or patch_cap<0:raise ValueError('constituent bounds')
-        self.capacity=capacity;self.patch_cap=patch_cap;self.bank={}
+    def __init__(self,capacity=64,patch_cap=20000,symbolic_cap=0):
+        if min(capacity,patch_cap,symbolic_cap)<0:raise ValueError('constituent bounds')
+        self.capacity=capacity;self.patch_cap=patch_cap;self.bank={};self.symbolic_cap=symbolic_cap
         self.stats=dict(probes=0,attachments=0,hits=0,discovered=0,rejected=0,refused=0,work=0)
 
     def probe(self,F,n,D,rows,observe,cap,width):
@@ -160,9 +160,26 @@ class ProductiveConstituents:
             if not D or observe not in D or any(not 0<=i<n for i in D) or any(not 1<=abs(l)<=n for c in F for l in c) or any(len(r)!=n for r in rows):raise ValueError('source')
             I=set(D);H=tuple(c for c in F if any(abs(l)-1 in I for l in c))
             S=tuple(sorted({abs(l)-1 for c in H for l in c}-I))
-            if len(D)>width or len(S)>width:return finish()
             roles=(observe,)+tuple(i for i in D if i!=observe)
             k=len(roles);p=k+len(S)
+            if len(D)>width:return finish()
+            if len(S)>width:
+                if self.symbolic_cap and k<=8:
+                    program=self.bank.get(k)
+                    q,cost=guarded_repair(H,roles,rows,program,min(cap-used,self.symbolic_cap))
+                    pay(cost)
+                    self.stats['symbolic_work']=self.stats.get('symbolic_work',0)+cost
+                    if q is not None:
+                        bit,masks,split=q;pay(3+k+len(S)+len(masks))
+                        origin='transport' if program is not None and all(m in program for m in masks) else 'discovery'
+                        self.stats['attachments']+=1
+                        self.stats['symbolic_'+origin]=self.stats.get('symbolic_'+origin,0)+1
+                        if self.capacity:
+                            if k not in self.bank and len(self.bank)==self.capacity:self.bank.pop(next(iter(self.bank)))
+                            self.bank[k]=masks
+                        return finish(dict(status='PRODUCTIVE',bit=bit,ratio=(1,1+len(masks)),D=tuple(D),S=S,
+                            constituent=dict(roles=roles,masks=masks,origin=origin,method='guarded-clause',split=split)))
+                return finish()
             # Bound materialisation before allocating any packed chart.
             if p>16:return finish()
             N=1<<p;W=(N+31)//32;pay(1+(p+1)*(W+1)**2)
@@ -245,3 +262,95 @@ class ProductiveConstituents:
         except Refusal:
             self.stats['refused']+=1
             return finish()
+
+def guarded_repair(H, roles, rows, program, cap):
+    """Check canonical XOR repairs by guarded clause implications, without
+    building a boundary truth table. RUP is sufficient, not complete.
+    A complementary one-bit guard can dispatch distinct repairs. Every
+    attachment is checked anew; only the mask program is retained.
+    """
+    used=0
+    class Refused(Exception):pass
+    def pay(k=1):
+        nonlocal used
+        if k>cap-used:raise Refused
+        used+=k
+    try:
+        pay(1+len(roles)+sum(1+len(c) for c in H))
+        k=len(roles);obs=roles[0]+1
+        def reduced(c,guard):
+            pay(1+len(c));s=frozenset(c)
+            if s & guard or any(-l in s for l in s):return None
+            return s-{-l for l in guard}
+        def conflict(clauses,assumptions):
+            a=set()
+            for l in assumptions:
+                pay()
+                if -l in a:return True
+                a.add(l)
+            while True:
+                changed=False
+                for c in clauses:
+                    pay(1+len(c))
+                    if c & a:continue
+                    rem=[l for l in c if -l not in a]
+                    if not rem:return True
+                    if len(rem)==1:
+                        a.add(rem[0]);changed=True
+                if not changed:return False
+        ordered=[]
+        for m in program or ():
+            pay()
+            if m not in ordered:ordered.append(m)
+        for m in sorted(range(1,1<<k,2),key=lambda m:(m.bit_count(),m)):
+            pay()
+            if m not in ordered:ordered.append(m)
+        def choose(bit,extra=0):
+            guard={obs if bit==0 else -obs}
+            if extra:guard.add(extra)
+            clauses=tuple(dict.fromkeys(q for c in H if (q:=reduced(c,guard)) is not None))
+            indexed=set(clauses);failures=[]
+            for mask in ordered:
+                pay()
+                if not (0<mask<1<<k and mask&1):raise ValueError('repair mask')
+                flips={roles[j]+1 for j in range(k) if mask>>j&1}
+                ok=True
+                for c in H:
+                    pay(1+len(c))
+                    if not any(abs(l) in flips for l in c):continue
+                    q=reduced(tuple(-l if abs(l) in flips else l for l in c),guard)
+                    if q is None or q in indexed:continue
+                    if not conflict(clauses,tuple(-l for l in q)):
+                        failures.extend(abs(l) for l in sorted(q,key=lambda l:(abs(l),l)))
+                        ok=False;break
+                if not ok:continue
+                fixed={abs(l):int(l>0) for l in guard}
+                coords=tuple(sorted(flips-set(fixed)))
+                pay(1+len(rows)*len(flips))
+                if any(r[v-1]%3 for r in rows for v in flips):
+                    for bits in product((0,1),repeat=len(coords)):
+                        pay(1+len(rows)*len(flips))
+                        vals=dict(zip(coords,bits));vals.update(fixed)
+                        if any(sum(r[v-1]*(1-2*vals[v]) for v in flips)%3 for r in rows):
+                            if not conflict(clauses,tuple(v if vals[v] else -v for v in coords)):
+                                failures.extend(coords);ok=False;break
+                if ok:return mask,failures
+            return None,failures
+        misses=[]
+        for bit in (0,1):
+            mask,failed=choose(bit)
+            if mask is not None:return (bit,(mask,),None),used
+            misses.append((bit,failed))
+        # A failed sufficient implication is not an unsatisfiability proof.
+        # Try at most four coordinates from the failed obligations; both
+        # complementary guards must acquire an independently valid repair.
+        for bit,failed in misses:
+            pay(1+len(failed))
+            for v in tuple(dict.fromkeys(x for x in failed if x!=obs))[:4]:
+                a,_=choose(bit,-v)
+                if a is None:continue
+                b,_=choose(bit,v)
+                if b is not None:
+                    return (bit,tuple(dict.fromkeys((a,b))),v-1),used
+        return None,used
+    except Refused:return None,used
