@@ -324,7 +324,7 @@ function liveFold(rows,cols,cap=1000000,options={}){
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
   }
   discovery=work;
-  if(options.symbolic||options.symbolicProfile||options.symbolicContext){let z=symbolicPayment(rows,cols,groups,rsets,pay,options);let {status,...extra}=z;return result(status,extra)}
+  if(options.symbolic||options.symbolicProfile||options.symbolicContext){let config=options.symbolicContext?.first&&!options.symbolicContext.interior&&groups.length<2?{...options,symbolicContext:null,symbolic:true}:options;let z=symbolicPayment(rows,cols,groups,rsets,pay,config);let {status,...extra}=z;return result(status,extra)}
 
   // Regional boundary-image inclusion. Keep the original boundary payment
   // alive even after its final owner is processed. A single representative
