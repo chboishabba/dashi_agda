@@ -1,5 +1,11 @@
 # Paper 8 Draft: Closure Grammar, Jordan-von Neumann Recovery, and Controlled Consumers
 
+### Portfolio pass 64 — 13 December 2026
+
+Full actual ramified finite-group Fourier recursion uses x=d e1+D z, dual y=y0+(D^T)^(n-1)t e1 and exact phase chi_y(d e1): child transforms computed once, O(n 3^n) per single block / O(n 81^n) on four-block known dense charts. Not elementary-trit Walsh or measured native cost. New CORE named-revision 39879a6d receipt inspected: all15 stages PASS_HOST_PREFLIGHT_ONLY including parallel-frame reference, no GPU/device/retirement/admission.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Live mathematical/conditional architecture manuscript; source-written proofs and executed diagnostics distinguished from kernel acceptance; no physical theorem promotion.

@@ -1,5 +1,11 @@
 # Paper 1 Draft: Periodic Navier–Stokes Signed-Commutator Reduction and Shared Analytic Frontier
 
+### Portfolio pass 64 — 13 December 2026
+
+For the actual energy-clock atom, the common cap sums across all interior jumps: sum mu({t}) <= (K/nu) sum [e_l²-e_r²-2||u(t)||² J] <= (K/nu)(e_initial²-e_final²). Pass63 weighted allocation loss subtracts at each atom. This bounds only the atomic part, not diffuse singular defect or unweighted XD.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 Author: Johl Brown
 
 Revised 7 December 2026. Live conditional manuscript; no theorem promotion.

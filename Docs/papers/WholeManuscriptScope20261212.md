@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 64 — 13 December 2026
+
+Pass64 advances aggregate atomic energy budget, conditional all-order spatial receiver from zeroth-order tail, literal cubic nearest log correction, full phase-correct ramified Fourier recursion and paired rank-two SCC-plane saturation. TG100–101 and signed Hall specialist changes reconciled. Historical and coauthored source boundaries unchanged; no new sibling inventory search.
+
+[Proof and source ledger](../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Pass63 advances energy-allocation stability, conditional spatial wall reconstruction, literal cubic diagonal symmetry, minimal carry with parallel prefix and exact rank-one SCC reachability. Conditional analytic angle continuation preserves P.408 frontier. Prior historical and collaborative dispositions unchanged; sibling discovery not exhaustive. Exact current heads and receipt inspection in proof ledger.

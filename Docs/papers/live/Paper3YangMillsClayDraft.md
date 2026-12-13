@@ -1,5 +1,11 @@
 # Paper 3 Draft: Yang–Mills Mass-Gap Reduction on the Literal Wilson Family
 
+### Portfolio pass 64 — 13 December 2026
+
+Current TG100–101 EP1–5/EG1–12 actual padded endpoint swap purity and full reveal preserve original signed norm and the temporal-covariance/moving-suffix cross term. Separate bounds on either cannot determine the signed regular sum. Fixed-j ordered inner o(D_j) is not late-j uniformity; independent slow-factor control retained. B2/L5 and same-H acceptance remain open.
+
+[Proof and source ledger](../../proofs/Portfolio64CubicProjectionRamifiedFFTPlaneSaturation20261213.md).
+
 **Controlling scope freeze, 8 December 2026 — P.408 only.** One integrated DASHI / Clay-facing Yang–Mills mathematical programme, not competing native and reviewed-donor completion frontiers. For each admitted compact simple G on the actual reconstructed H_G, one common kappa_G>0 and finite word-dependent A_w must give d_w(n)<=A_w exp(-2 kappa_G h n) for every n>=0 on the dense fixed separated smooth word family. Freeze the existing proof architecture; P.410 absolute forcing, purity, paired seam and information, native UV and generated-shell bounds are supporting methods only if they directly pay P.408. No separate mandatory milestones, alternative criteria, or new receivers. Preserve precise source identity, hypotheses, provenance and independent analytical/formal verification boundaries; do not assert unproved equality of distinct reconstructed operators. This supersedes conflicting historical route/priority wording below without deleting historical proofs. [Specialist freeze](https://github.com/chboishabba/dashi_agda/commit/a0c7917c06b773f61b37a36353e4b19a452422b0). No new physical estimate or Clay promotion.
 
 ### Current source reconciliation — portfolio pass 54 (12 December 2026)
