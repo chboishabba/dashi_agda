@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Actual ramified (u,v) chart has residue u+v mod3 and D^-1 exact division. Selected balanced digits d e1 yield a 13-state carry transducer with 117 transitions, verified full lattice word reconstruction. Pair digits retain unit twist (-3)^k W^k. Operator reports CORE 423d9bf1 all14 host stages/52 Rust tests PASS_HOST_PREFLIGHT_ONLY (raw receipt not independently inspected), no GPU or corpus quality. SLR receipt v2 binds logical/physical mapping and path.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 For actual four-block ramified lattice, X_(2m)≅(Z/3^m)^8 and X_(2m+1)≅(Z/3^m)^4×(Z/3^(m+1))^4. Exponent 3^ceil(n/2) forbids elementary-trit product group at n>=3; retain carry, representative phase and chart cost. X369 #8 423d9bf1 CPU acceptance unknown; SLR #92 source-written only.

@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+At the actual energy-jump atom, retain the helicity density f(h) in the uniform energy coordinate. Then mu({t})<=16KM/J int h f(1-f)dh by choosing the harmonic test as a function of E_N before the limit. For supplied helicity fraction p<=1/2 the sharp relaxed cap uses f_q=max(0,(1-q/h)/2) with int f_q=Jp. This is stronger than optimizing only the weighted atom totals; diffuse defect and arbitrary-data unweighted XD remain.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 At an interior jump J, M=J/(2nu), p=xi_+({t})/M, h_l=e_l-||u||² and h_r=h_l-J. Actual joint energy-clock measure bounds sign-weighted atom A in [L,U]=[M(p h_r+J p²/2), M(p h_l-J p²/2)]; A+B=W=M(h_l-J/2). With A*=clamp(W/2,L,U), mu({t})<=16K A*(W-A*)/W (zero if W=0). This refines both previous atom caps without assumed sign-product convergence. Diffuse defect and unweighted XD remain open.

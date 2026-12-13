@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 62 — 13 December 2026
+
+Pass62 advances energy-resolved NS atom, explicit F8 cutoff, literal 27 weight incidence, coherent 13-state carry, and exact multi-character affine hull; records current YM DR1–7 and PNP persistent-credit owner work. Historical YM intake/collaborative ESD unchanged. Repeated sibling keyword discovery limited. See proof ledger for acceptance and source identity.
+
+[Proof and source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Pass 61 checks 15 confirmed portfolio bodies, specialist Paper11/Pleccative and YM proof source, and ten sibling changed-file manifests (not exhaustive). New scoped NS atom, F8 tail, root-system and Smith derivations. Historical YM audit and collaborative ESD unchanged. See full source ledger.

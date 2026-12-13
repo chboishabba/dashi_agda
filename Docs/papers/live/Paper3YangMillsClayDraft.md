@@ -165,6 +165,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Latest specialist a8b6a365 DR1–7 provides inverse-free dyadic first-moment bands, entire signed dual pairing, moving-projection tangent and endpoint angle truncation budgets. Weak channel and relative signed recovered-band sum still unpaid; no local support for nonlocal band tests, retain N and path nonvanishing. P.408/B2/L5 sole selected dynamical endpoint.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Specialist #1589 b0e68e2f CB1–CB9 localizes the generated score and differentiated reflected pair using original shared-endpoint marginals and cube switches. Both partition derivatives, conditional/global normalization and moving marks remain. Time-local support does not imply connected decay across retained planes; weak spectral windows and relative N survive. P.408/B2/L5 sole selected producer; flags false.

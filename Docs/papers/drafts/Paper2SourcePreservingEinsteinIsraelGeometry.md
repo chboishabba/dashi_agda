@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+For actual conditional F8 tail, x=sqrt K, lambda=2b, m>=max(0,ceil(47+4s)), B=(2m/(e lambda))^m (B=1 for m=0), tail<=4 C_s B exp(-lambda x/2)/lambda. Thus explicit tolerance cutoff x>=max(1,2 log(4 C_s B/(lambda delta))/lambda) suffices for C_s>0. Actual numerical hierarchy, Hessian and coupled solver still unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 On actual pass60 Gevrey source, lambda=2(log4)sqrt(eps/16), x=sqrt K, m>=max(0,ceil(47+4s)). For lambda x>=2m, wall tail <=4 C_s x^m exp(-lambda x)/lambda. Actual hierarchy constant, coupled solver and Hessian remain unpaid.
