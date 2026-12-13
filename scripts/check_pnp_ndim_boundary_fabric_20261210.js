@@ -749,7 +749,7 @@ function historyCredit(rows,cols,H,cap,saved=null){
     S[i]=next
    }
    const result=replay(S,Z,O,B,pay);
-   if(commit&&result.status==="WITNESS"){zero=Z;one=O;hard=B;scores=S;windows=add(windows,1)}
+   if(commit&&result.status==="WITNESS"){const nextWindows=add(windows,1);zero=Z;one=O;hard=B;scores=S;windows=nextWindows}
    return {...result,work:used,recomputed,committed:!!commit&&result.status==="WITNESS"}
   }catch(e){if(e===stop)return {status:"UNKNOWN",work:used,recomputed,committed:false};throw e}
  }
@@ -759,5 +759,46 @@ function historyCredit(rows,cols,H,cap,saved=null){
   checkpoint(){return {version:1,rows,source:source.map(String),order:order.slice(),zero:zero.slice(),one:one.slice(),hard:hard.slice(),windows}}
  }
 }
-module.exports={historyCredit,fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign,demandCampaign};
+function creditCampaign(L){
+ let seed=3692026,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const S={sources:0,inhabited:0,assignments:0,windows:0,lossChecks:0,emptyProbes:0,commits:0,atomicCaps:0,restores:0,sourceRefusals:0,recomputed:0,stageScans:0};
+ for(let trial=0;trial<300;trial++){
+  let rows=1+rnd(7),cols=Array.from({length:1+rnd(10)},()=>BigInt(1+rnd((1<<rows)-1))),n=cols.length,solutions=[];
+  for(let x=0;x<1<<n;x++){let seen=0n,ok=true;for(let i=0;i<n;i++)if(x>>i&1){if(seen&cols[i]){ok=false;break}seen|=cols[i]}if(ok&&seen===(1n<<BigInt(rows))-1n)solutions.push(x);S.assignments++}
+  S.sources++;let a=L.liveFold(rows,cols,2000000,{history:true,order:"retire"});
+  if(!solutions.length){if(a.status!=="EMPTY")throw Error("archive negative");continue}
+  if(a.status!=="WITNESS"||BigInt(a.count)!==BigInt(solutions.length))throw Error("archive truth");
+  S.inhabited++;let q=L.historyCredit(rows,cols,a.history,2000000);
+  if(q.status!=="VERIFIED")throw Error("credit open");
+  for(let i=0;i<6;i++){
+   let before=q.checkpoint(),delta=Array.from({length:1+rnd(3)},()=>{let e={column:rnd(n),zero:rnd(4),one:rnd(4)};if(rnd(4)===0)e.pin=rnd(2);return e});
+   let Z=before.zero.slice(),O=before.one.slice(),B=before.hard.slice(),conflict=false;
+   for(const e of delta){Z[e.column]+=e.zero;O[e.column]+=e.one;if(e.pin!==undefined){if(B[e.column]>=0&&B[e.column]!==e.pin)conflict=true;B[e.column]=e.pin}}
+   let allowed=conflict?[]:solutions.filter(x=>B.every((b,j)=>b<0||b===(x>>j&1))),loss=x=>Z.reduce((s,z,j)=>s+((x>>j&1)?O[j]:z),0);
+   let best=allowed.length?Math.min(...allowed.map(loss)):null,pr=q.candidate(delta,2000000);
+   if(pr.status!==(best===null?"EMPTY":"WITNESS")||best!==null&&(pr.loss!==best||!allowed.includes(Number(pr.witness))||loss(Number(pr.witness))!==best))throw Error("candidate truth");
+   if(JSON.stringify(q.checkpoint())!==JSON.stringify(before))throw Error("candidate mutated");
+   S.windows++;S.lossChecks+=allowed.length;S.emptyProbes+=best===null;
+   const tiny=q.observe(delta,0);if(tiny.status!=="UNKNOWN"||JSON.stringify(q.checkpoint())!==JSON.stringify(before))throw Error("atomic cap");S.atomicCaps++;
+   const got=q.observe(delta,2000000);
+   if(got.status!==pr.status||got.loss!==pr.loss||got.witness!==pr.witness)throw Error("committed truth");
+   if(best===null){if(got.committed||JSON.stringify(q.checkpoint())!==JSON.stringify(before))throw Error("empty publication")}
+   else{if(!got.committed)throw Error("commit");S.commits++;S.recomputed+=got.recomputed;S.stageScans+=a.groups}
+   let saved=q.checkpoint(),rr=L.historyCredit(rows,cols,a.history,2000000,JSON.parse(JSON.stringify(saved)));
+   if(rr.status!=="VERIFIED"||JSON.stringify(rr.checkpoint())!==JSON.stringify(saved))throw Error("restore");
+   let current=q.candidate([],2000000),restored=rr.candidate([],2000000);if(current.witness!==restored.witness||current.loss!==restored.loss)throw Error("restore optimum");S.restores++;
+  }
+  let bad=q.checkpoint();bad.source[0]="0";let reject=false;try{L.historyCredit(rows,cols,a.history,2000000,bad)}catch(e){reject=true}if(!reject)throw Error("source mismatch");S.sourceRefusals++;
+ }
+ let cols=[1n,1n],a=L.liveFold(1,cols,100000,{history:true}),q=L.historyCredit(1,cols,a.history,100000);
+ const first=q.observe([{column:0,zero:1}],100000),second=q.observe([{column:0,one:3}],100000);
+ if(first.witness!=="1"||second.witness!=="2"||second.loss!==1)throw Error("winner reversal");
+ const initialRows=q.rows,initialArcs=q.arcs;let repeatedWork=0;
+ for(let j=0;j<4096;j++){let z=q.observe([{column:0,one:1}],100000);if(z.witness!=="2"||z.loss!==1||q.rows!==initialRows||q.arcs!==initialArcs)throw Error("persistent inventory");repeatedWork+=z.work}
+ if(q.checkpoint().one[0]!==4099)throw Error("lost credit");
+ const n=96,C=Array.from({length:2*n},(_,i)=>1n<<BigInt(i>>1)),large=L.liveFold(n,C,20000000,{history:true,order:"retire"}),P=L.historyCredit(n,C,large.history,20000000);
+ if(P.status!=="VERIFIED"||BigInt(large.count)!==1n<<96n)throw Error("large independent archive");let local=P.observe([{column:2*48,one:1}],1000000);if(local.status!=="WITNESS"||local.loss!==0||local.recomputed!==1||local.chosen.includes(96)||!local.chosen.includes(97))throw Error("direct owner propagation");
+ return {stats:S,reversal:[first.witness,second.witness],repeat:{windows:4096,rows:initialRows,arcs:initialArcs,work:repeatedWork},large:{count:large.count,rows:P.rows,arcs:P.arcs,recomputed:local.recomputed,work:local.work}}
+}
+module.exports={creditCampaign,historyCredit,fold,parity,ternary,campaign,ternaryCampaign,liveFold,coupled,coupledOracle,liveCampaign,continuationPartition,continuationCampaign,auditHistory,reopenHistory,rankHistory,historyCampaign,signedHistory,signedCampaign,historyPoint,replayHistoryPrefix,sourcePointCampaign,historySession,verifyHistoryCheckpoint,checkpointCampaign,pullExactOne,pullCampaign,demandCampaign};
 if(require.main===module)console.log(JSON.stringify({binary:campaign(),ternary:ternaryCampaign(),live:liveCampaign(),continuation:continuationCampaign(),history:historyCampaign(),signed:signedCampaign(),sourcePoints:sourcePointCampaign(),checkpoints:checkpointCampaign(),pull:pullCampaign()},null,2));
