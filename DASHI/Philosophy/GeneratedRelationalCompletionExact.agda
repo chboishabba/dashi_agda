@@ -422,6 +422,32 @@ module NativeHistory (Source : L.Kernel5 → Set)
     ; encounter = assembleEncounter rule k face seam
     }
 
+  -- The history and permission are now tied to the SAME initial value
+  -- used in the derived incidence section. No independently supplied
+  -- seam or output kernel is needed.
+  module SameObjectHistory (View : Set) where
+    module W = Weld.Productive View
+    module SO = SameObject View
+
+    generate : ∀ {k} (rule : XY.DialecticInteractionRule) →
+      Allowed rule k → History k →
+      (face : Trial.TrialecticDescentState View) →
+      (channel : W.Payload → Branch.BranchChannel) →
+      GeneratedEncounter (W.section rule (k , face)) rule k face
+    generate {k} rule allowed history face channel = record
+      { priorHistory = history
+      ; ruleAdmissibility = allowed
+      ; encounter = SO.build rule k face channel
+      }
+
+    nextHistory : ∀ {k} (rule : XY.DialecticInteractionRule) →
+      (face : Trial.TrialecticDescentState View) →
+      GeneratedEncounter (W.section rule (k , face)) rule k face →
+      History (Step.stepKernel rule k)
+    nextHistory rule face e =
+      advance rule (GeneratedEncounter.ruleAdmissibility e)
+        (GeneratedEncounter.priorHistory e)
+
 -- Use the actual situated Sona schematic non-descent, not an analogy
 -- inferred merely from two signs or a numerical correspondence.
 sonaFaceNonDescent :
