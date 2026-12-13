@@ -1199,3 +1199,65 @@ module PrefixDependencies (CosetId Prefix : Set) where
     Dependency.AffectedClosure Reads sourceWords (slice i p) → ⊥
   sourceOnlyDoesNotInvalidateSlice i p
     (Dependency.affectedStep (sourcePath q) (Dependency.affectedStep () rest))
+
+
+------------------------------------------------------------------------
+-- Concrete history change on the existing six-point native fixture.
+-- Remove reflection, retaining the first-coordinate translation.
+-- The same prefix has a current witness, but its formerly reached
+-- second child has no current path. Old evidence is not erased.
+------------------------------------------------------------------------
+module RemovedSeamFixture where
+  module Old = TwoCosetAddressFixture
+
+  Arrow : ⊤ → ⊤ → Set
+  Arrow _ _ = ⊤
+
+  current : U.ContextDiagram ⊤ Arrow (λ _ → V.V 2)
+  current = record { transport = λ _ x → Old.step Old.translate x }
+
+  module Address = AddressPacket (λ _ → 2) current
+  module S = Address.Seed tt Old.seed
+  module Demand = S.Demand tt 1 1 refl
+
+  firstPath : Base.TriTruth → U.TransportPath Arrow tt tt
+  firstPath Base.tri-low = U.stay
+  firstPath Base.tri-mid = U.step tt U.stay
+  firstPath Base.tri-high = U.step tt (U.step tt U.stay)
+
+  firstExact : (x : Base.TriTruth) →
+    U.pathMap current (firstPath x) Old.seed ≡ Old.point x Base.tri-low
+  firstExact Base.tri-low = refl
+  firstExact Base.tri-mid = refl
+  firstExact Base.tri-high = refl
+
+  secondPreserved : ∀ {c d} (p : U.TransportPath Arrow c d) (x : V.V 2) →
+    Old.second (U.pathMap current p x) ≡ Old.second x
+  secondPreserved U.stay x = refl
+  secondPreserved (U.step a p) (x ∷ y ∷ []) =
+    secondPreserved p (Old.point (F.triAdd x F.triOne) y)
+
+  currentLower : (x : Base.TriTruth) → S.Reach tt (Old.point x Base.tri-low)
+  currentLower x = firstPath x , firstExact x
+
+  currentParent : (x : Base.TriTruth) → Demand.demanded (Old.nativeParent x)
+  currentParent x = Old.point x Base.tri-low ,
+    (currentLower x , Old.childPrefix x Base.tri-low)
+
+  noCurrentUpper : (x : Base.TriTruth) →
+    S.Reach tt (Old.point x Base.tri-mid) → ⊥
+  noCurrentUpper x (p , eq)
+    with trans (sym (cong Old.second eq)) (secondPreserved p Old.seed)
+  ... | ()
+
+  noCurrentNativeUpper : (x : Base.TriTruth) →
+    S.AddressReach tt (NativeAddress.encode (Old.point x Base.tri-mid)) → ⊥
+  noCurrentNativeUpper x h = noCurrentUpper x
+    (subst (S.Reach tt) (NativeAddress.decodeEncode (Old.point x Base.tri-mid))
+      (S.fromAddressReach tt (NativeAddress.encode (Old.point x Base.tri-mid)) h))
+
+  -- Same address and original historical witness, but no new witness.
+  historyNotCurrentExistence : (x : Base.TriTruth) →
+    Old.S.AddressReach tt (NativeAddress.encode (Old.point x Base.tri-mid)) ×
+    (S.AddressReach tt (NativeAddress.encode (Old.point x Base.tri-mid)) → ⊥)
+  historyNotCurrentExistence x = Old.nativeUpper x , noCurrentNativeUpper x
