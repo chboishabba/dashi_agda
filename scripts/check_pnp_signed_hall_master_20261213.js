@@ -21,6 +21,17 @@ function jointWindowCampaign(){
  if(JSON.stringify(z.forced)!==JSON.stringify([[0,0],[1,1],[2,0]]))throw Error("joint-only example");return S
 }
 
+
+function carryCampaign(){
+ const {carryNormal}=require("./check_pnp_collective_activation_boundary_20261213.js");
+ let seed=384369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={cases:0,rows:0,dead:0,assignments:0,certified:0};
+ for(let t=0;t<2000;t++){let n=1+rnd(8),nr=2+rnd(5),rows=[];for(let j=0;j<nr;j++)rows.push({base:rnd(5)-2,d:new Map(Array.from({length:n},(_,i)=>[i,rnd(7)-3]))});
+  if(t%2===0)for(let i=0;i<n;i++){let sum=rows.reduce((s,R)=>s+R.d.get(i),0);rows[nr-1].d.set(i,rows[nr-1].d.get(i)-((sum%3+3)%3))}
+  let z=carryNormal(rows,()=>{});S.cases++;S.rows+=!!z.row;S.dead+=z.dead;
+  for(let a=0;a<2**n;a++){S.assignments++;if(!rows.every(R=>R.base+[...R.d].reduce((s,[i,v])=>s+v*(a>>i&1),0)===1))continue;S.certified++;if(z.dead)throw Error("false carry dead");if(z.row&&z.row.base+[...z.row.d].reduce((s,[i,v])=>s+v*(a>>i&1),0)!==1)throw Error("carry not exact")}
+ }return S
+}
+
 function campaign(){
 let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
@@ -39,9 +50,15 @@ function run(a,opt,limit=1e8){let w=0,z,stop=Symbol();try{z=solve(a.k,a.T,a.A,0,
 const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true}];
 function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0,projection:0,projectionNodes:0,normalWindows:0,normalForced:0,normalWork:0,normalDead:0}))}
 function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0;R.projection+=z.projectionWork||0;R.projectionNodes+=z.projectionNodes||0;R.normalWindows+=z.normalHallWindows||0;R.normalForced+=z.normalHallForced||0;R.normalWork+=z.normalHallWork||0;R.normalDead+=z.normalHallDead||0}
-let S={sources:[0,0],inhabited:[0,0],visits:0,results:[totals(),totals()],cap:0};
+let directJoint={sources:0,inhabited:0,baseline:{witness:0,work:0},joint:{witness:0,work:0,windows:0,forced:0,dead:0},carry:{witness:0,work:0,derived:0}};let S={sources:[0,0],inhabited:[0,0],visits:0,results:[totals(),totals()],cap:0};
 for(let i=0;i<2400;i++){let p=Number(i>=1200),a=make(2+rnd(8),p),[sat,v]=exact(a);S.sources[p]++;S.inhabited[p]+=sat;S.visits+=v;
  let Z=opts.map(o=>run(a,o));for(let j=0;j<Z.length;j++){if((Z[j].status==="WITNESS")!==sat)throw Error("truth "+i);record(S.results[p][j],Z[j])}
+ if(p){let a0=Z[2],j=run(a,{collision:true,hallMaster:true,seedHall:true,normalHall:true}),c=run(a,{collision:true,hallMaster:true,seedHall:true,normalHall:true,carryNormal:true});
+  if((j.status==="WITNESS")!==sat||(c.status==="WITNESS")!==sat)throw Error("direct joint source truth");
+  directJoint.sources++;directJoint.inhabited+=sat;directJoint.baseline.witness+=a0.status==="WITNESS";directJoint.baseline.work+=a0.work;
+  directJoint.joint.witness+=j.status==="WITNESS";directJoint.joint.work+=j.work;directJoint.joint.windows+=j.normalHallWindows||0;directJoint.joint.forced+=j.normalHallForced||0;directJoint.joint.dead+=!!j.normalHallDead;
+  directJoint.carry.witness+=c.status==="WITNESS";directJoint.carry.work+=c.work;directJoint.carry.derived+=!!c.carryDivisor;
+ }
  if(i%8===0){for(let j=1;j<opts.length;j++){let z=run(a,opts[j],Z[j].work-1);if(z.reason!=="cap")throw Error("cap");S.cap++}}
 }
 let grow=[];for(let n of [1,16,256,4096]){let a=rail(n),z=run(a,opts[1]);if(z.status!=="WITNESS")throw Error("rail");grow.push([n,z.work,z.collisionClauses])}
@@ -89,7 +106,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];
+let wide=[];let carryWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -97,10 +114,10 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let adj=Array.from({length:n},()=>[]);for(const [a,b,c] of sets){adj[a].push(b,c);adj[b].push(a,c);adj[c].push(a,b)}
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
-  let a=x3c(n,sets);for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
+  let a=x3c(n,sets);let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
-return {joint:jointWindowCampaign(),S,grow,X,planted,regular,unplanted,wide};
+return {joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
