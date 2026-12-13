@@ -321,3 +321,93 @@ repository's pinned local Agda environment.
    downstream consumer actually needs.
 5. Only after an explicit signed encoder is chosen, reuse
    \`WaveAlgorithmLift\`; do not create a parallel wave implementation.
+
+
+## 11. Existing phase360 owner and common-refinement result
+
+The repository already contains `DASHI.Dynamics.LogisticPolyphaseSelectionBoundary`,
+whose `phase360` is the full one-degree chart and whose
+`canonicalCRT360Boundary` already records the factorisation
+
+[
+360 = 8\cdot9\cdot5.
+]
+
+The astrology lane therefore reuses that owner rather than declaring a new
+360-state phase type.
+
+The new Agda receipt adds only the exact refinement counts
+
+[
+12\cdot30=360,qquad 36\cdot10=360,qquad
+5\cdot72=360,
+]
+[
+6\cdot60=360,qquad3\cdot120=360,qquad2\cdot180=360.
+]
+
+This is a useful structural result: the ordinary 360-degree chart can serve as a
+**shared observation grid** for the zodiac sign/local-degree decomposition,
+fivefold sampling, the existing Phase36 grid, and the familiar equal-angle
+C2/C3/C6 aspect samples.  It does **not** assert that those source carriers are
+isomorphic or dynamically equivalent.
+
+## 12. JPL-calibrated mean-period fixture
+
+NASA/JPL Solar System Dynamics lists sidereal orbital periods in years.  The
+current exact regression pins the published decimal literals for Mercury through
+Neptune, including
+
+[
+T_V=0.61519726,qquad T_E=1.0000174.
+]
+
+Source: NASA/JPL Solar System Dynamics, *Planetary Physical Parameters*,
+https://ssd.jpl.nasa.gov/planets/phys_par.html .
+
+Using only the ordinary relative-period identity
+
+[
+T_{VE}=\left|T_V^{-1}-T_E^{-1}\right|^{-1},
+]
+
+the exact-rational regression obtains approximately
+
+[
+T_{VE}=1.598689623 {m y}.
+]
+
+Five such mean synodic periods are close to, but importantly **not equal to**,
+eight Earth sidereal periods.  The committed test requires the relative mismatch
+to be below (10^{-3}) and separately requires inequality.  It likewise checks
+that (13T_V) is close to but not exactly (8T_E).
+
+This gives the Venus/Earth fivefold picture the correct status:
+
+[
+oxed{	ext{near resonance / recurrent phase sampling, not exact physical }C_5}
+]
+
+The (C_5) carrier is therefore a finite observer of the recurrent pattern,
+not a claim that the full astronomical trajectory closes after five steps.
+
+## 13. Ephemeris adapter boundary
+
+A true `OrbitalObserverFamily` instance still needs a pinned position/velocity
+ephemeris (for example JPL Horizons) with explicit:
+
+- body identifiers,
+- centre/reference frame,
+- epoch/time scale,
+- vector or osculating-element convention,
+- observer location for Local Space,
+- and a reproducible source receipt.
+
+This turn attempted direct Horizons API retrieval, but the available execution
+environment could not resolve the API endpoint.  No vector coordinates were
+fabricated.  The branch therefore stops at the independently sourced JPL
+sidereal-period fixture and keeps the actual state-vector adapter OPEN.
+
+That boundary is intentional: mean-period arithmetic is enough to verify the
+near-resonance geometry, but not enough to instantiate geocentric,
+heliocentric, Local Space, or epoch-specific synodic longitude observations.
