@@ -786,3 +786,126 @@ implicit minimality, infinite acquisition, and kernel acceptance.
 No CI, native subagents, master merge, or Agda/Lean run. No Clay
 promotion. Follow existing quality/traceability and fail-closed
 risk controls; no standards compliance certification.
+
+
+## TOE-first packet instantiation — support-guided local reopening
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1597
+78ca453a4fbccaf6fe78a0f2ec14bb9b6b6abfe4. Read-only audit of original
+TOE #1291 head e637a9a2725d54ae538f9cc8be342d12a4db8d17 and its
+[H12/H15 roadmap](https://github.com/chboishabba/dashi_agda/blob/e637a9a2725d54ae538f9cc8be342d12a4db8d17/Docs/roadmaps/IndexedResidualCube369NineDOFMaxCut20261120.md).
+Audited master/base 9f1bbba7f0c11f1bff65991bdb8cb3855984398b:
+[ConsumerGuidedReopenableRefinementExact](../../DASHI/Core/ConsumerGuidedReopenableRefinementExact.agda),
+[ConsumerIndexedResidualRefinementExact](../../DASHI/Core/ConsumerIndexedResidualRefinementExact.agda),
+[ConsumerReductionDependencyReopeningExact](../../DASHI/Core/ConsumerReductionDependencyReopeningExact.agda),
+[AdaptiveConsumerModelLoopExact](../../DASHI/Core/AdaptiveConsumerModelLoopExact.agda),
+[ConsumerRelativeReductionKernelExact](../../DASHI/Core/ConsumerRelativeReductionKernelExact.agda),
+[ConsumerRelativeReductionSearchExact](../../DASHI/Core/ConsumerRelativeReductionSearchExact.agda),
+[RecursiveRadixHypervoxel](../../DASHI/Foundations/RecursiveRadixHypervoxel.agda)
+and [TwinPickoverHypervoxelAdmissibleJoinExact](../../DASHI/Core/TwinPickoverHypervoxelAdmissibleJoinExact.agda).
+Existing architecture remains the owner. The affine rows are a particular
+residual representation, not a literal instance of all indexed
+hypervoxel/history/time interfaces. Do not promote H12/H15 globally.
+
+### Exact source-supported distinguishing rows
+
+For an edge A:c->d, candidate observation kernels Xc, Xd, the
+actual packet support criterion is A Xc=Xd. Outgoing failure provides
+v in Xc with Rd A v nonzero. A row of Rd A separates v from zero,
+which have identical old source code. Incoming failure provides
+v in Xd outside A Xc. An annihilator row h of A Xc has hv nonzero.
+This is a witnessed distinction on target support from the source
+zero-code fibre (relative to the transported base for affine offsets).
+It is not automatically a current observation distinction. It is
+forced by the declared predecessor consumer.
+
+For any exact hidden family J contained in the old family X, every
+outgoing correction row vanishes on Jc since A Jc is contained in Jd
+and Jd in Xd. Every incoming correction row vanishes on Jd since Jd
+equals A Jc and Jc is contained in Xc. Therefore each row added by the
+algorithm is a necessary constraint on every exact refinement of X.
+Each added row is independent of previous rows: actual pair (v,0)
+has equal old code and unequal new row. The old code factors through
+the joint code by first projection. GuidedKernels constructs the
+existing ConsumerGuidedRefinement and ResidualRepair, forwardForced,
+backwardForced and noIncomingSupport, and actual bidirectional
+dependency edges in the existing AffectedDependencyClosure owner.
+The backward row is a separating linear support constraint, not a
+claim that a single row completely decides every incoming support
+query. The exact receiver uses all necessary annihilator rows.
+
+### Local H12/H15 specialization and changes in admitted relations
+
+Worklist starts with all edges for an initial solve. Each edge check
+adds only independent necessary rows, and enqueues incident edges on
+either endpoint whose kernel shrinks. Edges read both endpoint kernels;
+after the last change of either endpoint every incident edge is checked
+again. Hence a drained queue has A Xc=Xd on all edges. All exact
+families contained in the original kernels survive each update; the
+stable result is therefore the same greatest exact family as the
+original simultaneous solver. Total strict row acquisitions bounded
+by sum of dimensions. The explicit receiver checks all incident
+obligations; row elimination and queue overhead are not included in
+an edge-check comparison. The algorithm is a finite affine specialization
+of guided repair, not a proof of general affordable nonlinear acquisition.
+
+Adding an edge can only shrink the greatest compatible hidden family.
+Start from the previous greatest family and enqueue the new edge;
+recheck incident edges after refinements. Adding observation rows
+likewise queues all incident constraints of contexts with new rows.
+The incremental interface requires all unchecked edge certificates to
+hold before the change, and previous rows to be a sound starting bound.
+It is not safe to use a previous greatest family unchanged after
+removing an edge or weakening an observation: the new greatest kernel
+may be larger. On deletion, reopen the old weakly connected component
+of the deleted edge from original consumer rows; outside this region
+there is no original incidence dependency and all previous certificates
+remain valid. This is conservative dependency-local recomputation,
+not a claim that every affected context must acquire a row, nor a
+minimal invalidation set within a connected component. The reset
+does not fabricate new fine inhabitants or change the original
+observer. Dependency absence is justified by the disconnected
+component structure. The actual Python routine handles deletion
+of one edge and insertion/stronger observations; arbitrary simultaneous
+source changes need their own correct initial invalidation set.
+
+The distinction between retaining and reopening information matters
+ontologically: a newly admitted relation can force an old latent
+coordinate to become visible, while removal can release the obligation.
+Retained source genealogy and actual source support remain unchanged
+by recoding. This is consumer-relative necessity, not evidence that
+an inhabitant ceased to exist. No social or physical inference from
+the synthetic affine example.
+
+### Verification and acceptance
+
+Source commit 8c183bcbc2d5bb7b99c67ebb41106dbbef824663;
+[existing checker](../../scripts/check_affine_packet_quotient.py)
+extended at 42ff3fab3dca459f13b544fcd06bcae496304381. Local file
+git blob db94195355e7c726b9a9d63d996afe96570e8dec matches the
+committed checker. Executed reusable matrix definitions and the
+new guided test section locally: 300 deterministic-seed random
+four-context networks with three operations each (initial acquisition,
+one insertion, one deletion), 900 equality checks against original
+simultaneous acquisition, 1280 actual independent row witnesses,
+4223 edge checks in the measured new test operations. Large control:
+64 independent two-context components, 8 coordinates/context,
+128 old edges, one new rank-losing seam. Old observation rank 1
+everywhere; new rank 2 at exactly two contexts. Five edge checks
+vs 387 simultaneous edge checks (including stable final round);
+deletion restarts only the old two-context component and restores
+all old rows with two edge checks. All assertions PASS. Previous
+full checker body not re-executed this round; unchanged, earlier
+verification remains recorded. Generated and inspected local
+visual explanation. No measured end-to-end runtime speedup.
+No Agda/Lean kernel execution, no subagents, no CI, no merge,
+no modification to #1291 or master. Source-backed witness laws,
+analytical and reference-executed finite local solver. Actual
+recursive hypervoxel address-level adapter, arbitrary nonlinear
+witness acquisition, huge residual orbit decomposition, optimal
+dependency localization within connected components, infinite
+acquisition and kernel acceptance remain separate. The original
+source policy and prior Clarke–Grumberg–Jha–Lu–Veith attribution
+(CAV 2000 DOI 10.1007/10722167_15; JACM 2003 DOI 10.1145/876638.876643)
+are inherited from the actual guided refinement owner, not new
+external research in this round. No Clay or standards certification.
