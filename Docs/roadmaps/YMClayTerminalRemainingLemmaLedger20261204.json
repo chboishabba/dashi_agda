@@ -2845,5 +2845,15 @@
     "validation": "996 exact rational assertions PASS; checker blob 283bbcc05127825238992fdf63e029eae47460fd; local diagram inspected; Lean scalar source only, no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestWeightedBC5TransportTG116": {
+    "entryHead": "4ae0fb646897a4dd03f3b230bbcaf92a3ea0d68f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408WeightedBC5Transport20261214.md",
+    "derived": "WT1–11 normalized common conditional score Gram and weighted two-wall detail budget; exact bounded physical BC5 left/right contrast spectral identity, Jensen and dual test, witness-only approximate commutation receiver.",
+    "remaining": "Uniform actual Wilson visible mismatch/relative leakage or direct dual certificate; quantitative normalized wall response and complete coupling linkage on that alternative; common B2/L5 physical margin. No compulsory lumpability or new criterion.",
+    "validation": "2566 exact rational assertions PASS, checker blob 1ae2d1206386627b0a368a55ddc1e84f3d28759d; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

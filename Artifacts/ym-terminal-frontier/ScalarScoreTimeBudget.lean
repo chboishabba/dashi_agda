@@ -1508,3 +1508,22 @@ theorem signedCommonResponse (u v r z : ℝ) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG116 WT8 scalar tangent to the convex BC5 multiplier.
+The actual HS spectral measure and its normalization are analytical
+premises. This is the pointwise nonnegative remainder. -/
+theorem boundedBC5Tangent (t q : ℝ) (ht : t < 1) (hq : q < 1) :
+    0 ≤ (t-q)^2 / ((1-t)*(1-q)^2) := by
+  exact div_nonneg (sq_nonneg _) (mul_nonneg (by linarith) (sq_nonneg _))
+
+/-- WT11 lower certificate: retained mismatch minus witness leakage. -/
+theorem weightedWitnessLeakage (a b c : ℝ)
+    (ha : 0 ≤ a) (hab : b-c ≤ a) :
+    (max 0 (b-c))^2 ≤ a^2 := by
+  have h₁ : 0 ≤ max 0 (b-c) := le_max_left _ _
+  have h₂ : max 0 (b-c) ≤ a := max_le ha hab
+  nlinarith [mul_nonneg (sub_nonneg.mpr h₂) (add_nonneg ha h₁)]
+
+end DASHI.YM.ScalarScoreTime
