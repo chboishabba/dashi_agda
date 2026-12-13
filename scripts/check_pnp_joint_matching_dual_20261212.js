@@ -268,4 +268,34 @@ function hallCrossingExchange(k,T,A,p,q,initial,pay,limit=64){
  }
  return {...z,crossingProbes:probes};
 }
-module.exports={hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
+function pairHallExchange(k,T,A,p,q,initial,pay,rounds=16){
+ if(!Number.isSafeInteger(rounds)||rounds<0||rounds>64)throw RangeError("pair Hall rounds");
+ const r=3-p-q, support=new Map(),bank=[],byKey=new Map();let cur=initial,calls=0,repeats=0;
+ // Whole original pair support, not a selected representative colour.
+ for(const j of A){pay();const t=T[j],key=t[p]*k+t[q];if(!support.has(key))support.set(key,new Set());support.get(key).add(t[r])}
+ for(let step=0;;step++){
+  const z=defectExchange(k,T,A,p,q,cur,pay);
+  const out=(status,extra={})=>({...z,cutStatus:status,calls,cutCount:bank.length,repeats,...extra});
+  if(!z.debt)return out("WITNESS");
+  const h=z.fixedPairBarrier;if(!h||step===rounds)return out("UNKNOWN");
+  const Y=new Set(h.colours),key=[...Y].sort((a,b)=>a-b).join(",");pay(1+Y.size);
+  let cut=byKey.get(key);
+  if(!cut){
+   const trapped=new Set();
+   for(const [pair,colours] of support){let inside=true;pay();for(const c of colours){pay();if(!Y.has(c)){inside=false;break}}if(inside)trapped.add(pair)}
+   cut={Y,trapped,weight:0};bank.push(cut);byKey.set(key,cut);
+  }else repeats++;
+  // The current failed pair matching violates this stronger cut.
+  let n=0;for(const j of z.chosen){pay();const t=T[j];if(cut.trapped.has(t[p]*k+t[q]))n++}
+  if(n<=Y.size)throw Error("pair Hall cut did not separate");
+  cut.weight++;
+  const costs=new Map();let target=0;
+  for(const c of bank){pay();target+=c.weight*c.Y.size}
+  for(const pair of support.keys()){let c=0;for(const h of bank){pay();if(h.trapped.has(pair))c+=h.weight}costs.set(pair,c)}
+  calls++;const w=weighted(k,T,A,p,q,[],pay,j=>costs.get(T[j][p]*k+T[j][q]));
+  if(!w)return out("UNKNOWN");
+  if(w.value>target)return out("BARRIER",{pairCertificate:{p,q,cuts:bank.map(c=>({Y:[...c.Y],weight:c.weight})),u:w.u,v:w.v,value:w.value,target}});
+  cur=w.chosen
+ }
+}
+module.exports={pairHallExchange,hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
