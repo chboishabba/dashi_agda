@@ -48,21 +48,20 @@ function bankCover(S,parents,cap=100000,externalPay=()=>{},opt={}){
   let count=new Int32Array(C.length),ids=[],post=Array.from({length:n},()=>[]);pay(C.length+n);
   for(let X of parents)for(let i of X){pay();if(!count[i])ids.push(i);count[i]++}
   for(let i of ids)for(let r of C[i]){pay();post[r].push(i)}
-  let live=new Uint8Array(n).fill(1),active=new Uint8Array(C.length),deg=Int32Array.from(post,p=>p.length),trail=[],chosen=[],remaining=n;
+  let live=new Uint8Array(n).fill(1),active=new Uint8Array(C.length),deg=Int32Array.from(post,p=>p.length),trail=[],chosen=[],remaining=n,buckets=Array.from({length:Math.max(0,...post.map(p=>p.length))+1},()=>new Set());for(let r=0;r<n;r++){pay();buckets[deg[r]].add(r)}
   for(let i of ids){pay();active[i]=1}
   for(let r=0;r<n;r++){pay();if(!deg[r])return result("REFUSED",{reason:"unpaid support"})}
   function choose(i){pay();if(!active[i])return false;chosen.push(i);
-   for(let r of C[i]){pay();ck(live[r],"selected row");live[r]=0;remaining--;trail.push(-r-1)}
-   for(let r of C[i])for(let j of post[r]){pay();if(!active[j])continue;active[j]=0;trail.push(j);for(let q of C[j]){pay();deg[q]--}}
+   for(let r of C[i]){pay();ck(live[r],"selected row");buckets[deg[r]].delete(r);live[r]=0;remaining--;trail.push(-r-1)}
+   for(let r of C[i])for(let j of post[r]){pay();if(!active[j])continue;active[j]=0;trail.push(j);for(let q of C[j]){pay();if(live[q])buckets[deg[q]].delete(q);deg[q]--;if(live[q])buckets[deg[q]].add(q)}}
    return true
   }
-  function undo(t,c){while(trail.length>t){let j=trail.pop();pay();if(j<0){live[-j-1]=1;remaining++}else{active[j]=1;for(let q of C[j]){pay();deg[q]++}}}chosen.length=c}
+  function undo(t,c){while(trail.length>t){let j=trail.pop();pay();if(j<0){let r=-j-1;live[r]=1;remaining++;buckets[deg[r]].add(r)}else{active[j]=1;for(let q of C[j]){pay();if(live[q])buckets[deg[q]].delete(q);deg[q]++;if(live[q])buckets[deg[q]].add(q)}}}chosen.length=c}
   function dfs(){nodes++;pay();let t=trail.length,c=chosen.length;
    let row=-1;
    for(;;){
     if(!remaining)return chosen.slice();
-    row=-1;let d=Infinity;
-    for(let r=0;r<n;r++){pay();if(live[r]&&deg[r]<d){d=deg[r];row=r;if(d===0)break}}
+    row=-1;let d=0;for(;d<buckets.length;d++){pay();if(buckets[d].size){row=buckets[d].values().next().value;break}}ck(row>=0,"degree bucket");
     if(!d){undo(t,c);return null}
     if(d!==1)break;
     let i=post[row].find(j=>{pay();return active[j]});ck(i!==undefined,"unit support");forced++;choose(i)
@@ -126,7 +125,7 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
      // optimum section to keep diversity rather than pinning exterior.
      if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
-    if(opt.bank!==false&&steps%128===0&&pool.length>=3){
+    if(opt.bank!==false&&steps% (opt.bankPeriod??128)===0&&pool.length>=3){
      bankCalls++;let p=[best,...pool,selected.slice()],z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
      if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:"bank"})}
      if(z.status==="REFUSED")bankRefused++;else bankUnknown++;
