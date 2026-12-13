@@ -91,6 +91,45 @@ function contextualProfileCampaign(){
  }return S
 }
 
+
+function symbolicCampaign(){
+ const L=require("./check_pnp_ndim_boundary_fabric_20261210.js");
+ let seed=693369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ let S={sources:0,assignments:0,profiles:0,productive:0,witness:0,queries:0,work:0,short:0},T={sources:0,assignments:0,inhabited:0,productive:0,guarded:0,guardedInhabited:0,witnesses:0,short:0,work:0};
+ for(let t=0;t<1300;t++){
+  let n=1+rnd(8),m=1+rnd(11),C=Array.from({length:m},()=>BigInt(1+rnd((1<<n)-1))),all=(1n<<BigInt(n))-1n;if(C.reduce((a,b)=>a|b,0n)!==all)continue;let B=BigInt(rnd(1<<n)),target=rnd(m),q=BigInt(rnd(1<<n))&B,P=new Set(),Q=new Set(),H=new Set();
+  for(let x=0;x<2**m;x++){S.assignments++;let s=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(s&C[i]){ok=false;break}s|=C[i]}if(!ok)continue;if(s===all)H.add(x);if((s&~B)!==(all&~B))continue;P.add(String(s&B));if(x>>target&1)Q.add(String(s&B))}
+  let opts={symbolicProfile:{boundary:B,target,query:q,count:true},diagramNodes:65536},z=L.liveFold(n,C,1e7,opts);
+  if(z.status!=="SYMBOLIC_PROFILE"||Number(z.sizes[0])!==P.size||Number(z.sizes[1])!==Q.size||z.productive!==(P.size===Q.size)||!!z.answer!==P.has(String(q))||!!z.childAnswer!==Q.has(String(q)))throw Error("symbolic profile");
+  for(const [a,pin] of [[z.answer,false],[z.childAnswer,true]])if(a){let w=BigInt(a.witness),s=0n;for(let i=0;i<m;i++)if(w>>BigInt(i)&1n){if(s&C[i])throw Error("replay overlap");s|=C[i]}if(s!==(all&~B|q)||pin&&!(w>>BigInt(target)&1n))throw Error("replay");S.queries++}
+  let x=L.liveFold(n,C,1e7,{symbolic:true}),y=L.liveFold(n,C,1e7,{symbolicContext:{first:true}});for(let a of [x,y])if((a.status==="WITNESS")!==!!H.size||a.status==="WITNESS"&&!H.has(Number(a.witness)))throw Error("closed truth");
+  if(t%5===0){let a=L.liveFold(n,C,z.work-1,opts);if(a.status!=="UNKNOWN")throw Error("cap");S.short++}
+  S.sources++;S.profiles+=P.size;S.productive+=z.productive;S.witness+=!!H.size;S.work+=z.work+x.work
+ }
+ seed=39651;
+ for(let t=0;t<1800;t++){
+  let n=1+rnd(8),m=2+rnd(10),C=Array.from({length:m},()=>BigInt(1+rnd((1<<n)-1))),all=(1n<<BigInt(n))-1n,D=[];for(let i=0;i<m;i++)if(rnd(2))D.push(i);if(!D.length||D.length===m||C.reduce((a,b)=>a|b,0n)!==all)continue;
+  let target=D[rnd(D.length)],dmask=D.reduce((a,i)=>a|1<<i,0),inside=D.reduce((a,i)=>a|C[i],0n),outside=C.reduce((a,c,i)=>dmask>>i&1?a:a|c,0n),B=inside&outside,IB=inside&~B;
+  let P=new Set(),Q=new Set(),G=new Set(),J=new Set(),H=new Set(),K=new Set();
+  for(let x=0;x<2**m;x++){T.assignments++;let s=0n,a=0n,ok=true;for(let i=0;i<m;i++)if(x>>i&1){if(s&C[i]){ok=false;break}s|=C[i];if(dmask>>i&1)a|=C[i]}if(!ok)continue;if((x&~dmask)===0&&(s&IB)===IB){P.add(String(s&B));if(x>>target&1)Q.add(String(s&B))}if(s===all){H.add(x);G.add(String(a&B));if(x>>target&1){K.add(x);J.add(String(a&B))}}}
+  let opts={symbolicContext:{interior:D,target,witness:true},diagramNodes:65536},z=L.liveFold(n,C,1e7,opts);
+  if(z.status!=="SYMBOLIC_CONTEXT"||z.productive!==(G.size===J.size)||z.unconditional!==(P.size===Q.size)||z.inhabited!==!!H.size||z.childInhabited!==!!K.size||!!z.answer!==!!H.size||!!z.childAnswer!==!!K.size)throw Error("context mismatch");
+  if(z.answer&&!H.has(Number(z.answer.witness))||z.childAnswer&&!K.has(Number(z.childAnswer.witness)))throw Error("context replay");
+  if(t%6===0){let a=L.liveFold(n,C,z.work-1,opts);if(a.status!=="UNKNOWN")throw Error("short");T.short++}
+  T.sources++;T.inhabited+=z.inhabited;T.productive+=z.productive;T.guarded+=z.productive&&!z.unconditional;T.guardedInhabited+=z.productive&&!z.unconditional&&z.inhabited;T.witnesses+=!!z.answer+!!z.childAnswer;T.work+=z.work;
+ }
+ let family=[],context=[];
+ for(let n of [8,16,32,64,128]){
+  let C=Array.from({length:n},(_,i)=>1n<<BigInt(i)),B=(1n<<BigInt(n))-1n,rr=[];
+  for(let order of ["natural","reverse-retire"]){let z=L.liveFold(n,C,2e6,{symbolicProfile:{boundary:B,target:0,query:B,count:true},diagramOrder:order});if(z.status!=="SYMBOLIC_PROFILE"||BigInt(z.sizes[0])!==1n<<BigInt(n)||BigInt(z.sizes[1])!==1n<<BigInt(n-1))throw Error("wide independent relation");rr.push({order,work:z.work,nodes:z.diagramNodes})}
+  family.push({n,results:rr});
+  let bit=i=>1n<<BigInt(i),D=[bit(n),bit(n)|1n];for(let i=1;i<n;i++)D.push(bit(i));let E=[1n|bit(n+1),bit(n+1)|bit(n+2)];for(let i=1;i<n;i++)E.push(bit(i));
+  let z=L.liveFold(n+3,D.concat(E),5000000,{symbolicContext:{interior:D.map((_,i)=>i),target:1,witness:true}});
+  if(z.status!=="SYMBOLIC_CONTEXT"||!z.productive||z.unconditional||!z.childAnswer)throw Error("wide contextual family");context.push({n,work:z.work,nodes:z.diagramNodes})
+ }
+ return {S,T,family,context}
+}
+
 function campaign(){
 let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
@@ -165,7 +204,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];
+let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];let symbolicWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -173,7 +212,14 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let adj=Array.from({length:n},()=>[]);for(const [a,b,c] of sets){adj[a].push(b,c);adj[b].push(a,c);adj[c].push(a,b)}
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
-  let a=x3c(n,sets);let cx=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true,regionalGuard:true},2e6);contextualWide.push({n,degree,t,status:cx.status,work:cx.work,pins:cx.regionalPins??null,guarded:cx.regionalGuarded??null,excluded:cx.regionalExcluded??null});let rg=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true},2e6);regionalWide.push({n,degree,t,status:rg.status,work:rg.work,pins:rg.regionalPins??null,probes:rg.regionalProbes??null,peak:rg.regionalPeak??null,local:rg.regionalWork??null});let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
+  let a=x3c(n,sets);
+  let L=require("./check_pnp_ndim_boundary_fabric_20261210.js"),C=sets.map(s=>s.reduce((a,r)=>a|1n<<BigInt(r),0n)),sd=[];
+  for(let [order,diagramOrder,split] of [["natural","natural",false],["natural","reverse-retire",false],["greedy","reverse-retire",false],["natural","natural",true],["natural","reverse-retire",true]]){
+   let z=L.liveFold(n,C,1000000,{...(split?{symbolicContext:{first:true}}:{symbolic:true}),order,diagramOrder,diagramNodes:100000});sd.push([z.status,z.work,z.diagramNodes??null,z.reason??null])
+  }
+  let s=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,symbolicProjection:true},2e6);
+  symbolicWide.push({n,degree,t,sd,status:s.status,work:s.work,symbolicStatus:s.symbolicStatus??null});
+  let cx=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true,regionalGuard:true},2e6);contextualWide.push({n,degree,t,status:cx.status,work:cx.work,pins:cx.regionalPins??null,guarded:cx.regionalGuarded??null,excluded:cx.regionalExcluded??null});let rg=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true},2e6);regionalWide.push({n,degree,t,status:rg.status,work:rg.work,pins:rg.regionalPins??null,probes:rg.regionalProbes??null,peak:rg.regionalPeak??null,local:rg.regionalWork??null});let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
 
@@ -208,7 +254,11 @@ for(let n of [4,16,64,192]){
 let guardedSource=[];
 let cs=[[0,1,2],[3,4,5],[6,7,8],[4,6,0],[2,1,6],[7,8,2],[3,4,8],[4,3,2],[8,3,6],[7,1,4],[8,4,2],[1,6,5],[5,1,6],[8,1,0],[8,5,7]];
 for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,seedHall:true,regionalTransport:true,regionalGuard:g},2e6);if(z.status!=="WITNESS"||g&&!z.regionalGuarded)throw Error("actual contextual attachment");guardedSource.push({guard:g,work:z.work,local:z.regionalWork,guarded:z.regionalGuarded,excluded:z.regionalExcluded,pins:z.regionalPins})}
-return {guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+
+let symbolicSource=[];
+for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,seedHall:true,regionalTransport:true,symbolicRegional:true,symbolicRegionalContext:g},2e6);
+ if(z.status!=="WITNESS"||!z.regionalSymbolicHits&&!z.regionalContextHits)throw Error("symbolic regional original attachment");symbolicSource.push({guard:g,work:z.work,hits:z.regionalSymbolicHits,contextHits:z.regionalContextHits,probes:z.regionalProbes})}
+return {symbolic:symbolicCampaign(),symbolicWide,symbolicSource,guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
