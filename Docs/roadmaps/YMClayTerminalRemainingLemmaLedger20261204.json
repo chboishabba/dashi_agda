@@ -2765,5 +2765,15 @@
     "validation": "10805 exact and 72 numerical local checks; matched checker blob; Agda and Lean source only, no full Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSpatialVariationTG108": {
+    "entryHead": "d0e66dd7e11aa5481e11575f6941c072dcc40c01",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408PerronFlux20261213.md",
+    "derived": "On the admitted stationary Wilson rectangles, the opposite-edge Ward estimate and spatial transfer give a cutoff-independent relative loss for bare plaquette combinations with all three lattice momentum components bounded away from zero. This covers overlapping marks and all three orientations. The mixed past/future noise has zero conditional mean. The SU(2) packed PF5 cost has bounded momentum average.",
+    "remaining": "Fixed physical and zero momenta, fixed-smear words and the BC5 margin remain open. On the separator route, bound the actual growing-wall overlap cost and symmetrized conditional failure rows, then the retained neutral sector. Both Clay flags remain false.",
+    "validation": "Nine local Python suites passed, including the P.207 and stationary moment controls. Agda and Lean are source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

@@ -1318,3 +1318,86 @@ theorem truncatedOverlapYoung (g e : ℝ) :
   nlinarith [sq_nonneg (g-e)]
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/- DASHI extension of TG106 PF5, Docs/physics/YMClayP408PerronFlux20261213.md
+at b678a7bda. Real channels. The score Gram entries M,s,t may include
+the polarized Fisher cost divided by b. The mark pairings d,e do not.
+The source law and admissibility of each test field remain analytical. -/
+
+/-- Correcting the first score by h changes both the Gram and the pairing.
+The cross term survives unless the two scores are orthogonal. -/
+theorem fluxDetChange (C M s t d e : ℝ) :
+    C*(M+2*s+t)-(d+e)^2 - (C*M-d^2) =
+      2*(C*s-d*e) + (C*t-e^2) := by ring
+
+/-- Residual squared cost for a pair of test fields with coefficients a,z. -/
+def fluxResidual (C M s t d e a z : ℝ) : ℝ :=
+  C - 2*(a*d+z*e) + M*a^2 + 2*s*a*z + t*z^2
+
+/-- Completing both squares with no divisions also handles singular Grams.
+The new field contributes through the residual pairing M*e-s*d. -/
+theorem fluxResidualSquares (C M s t d e a z : ℝ) :
+    M*(M*t-s^2)*fluxResidual C M s t d e a z =
+      (M*t-s^2)*(C*M-d^2) - (M*e-s*d)^2 +
+        (M*t-s^2)*(M*a+s*z-d)^2 + ((M*t-s^2)*z-(M*e-s*d))^2 := by
+  unfold fluxResidual
+  ring
+
+/-- The minimum is attained. The exact gain over one score is positive
+precisely when the residual pairing is nonzero, for a positive Gram. -/
+theorem fluxResidualMinimum (C M s t d e : ℝ) (hM : 0 < M) (hD : 0 < M*t-s^2) :
+    IsLeast (Set.range fun p : ℝ × ℝ => fluxResidual C M s t d e p.1 p.2)
+      (C-d^2/M-(M*e-s*d)^2/(M*(M*t-s^2))) := by
+  have scale : 0 < M*(M*t-s^2) := mul_pos hM hD
+  have base : M*(M*t-s^2)*(C-d^2/M-(M*e-s*d)^2/(M*(M*t-s^2))) =
+      (M*t-s^2)*(C*M-d^2) - (M*e-s*d)^2 := by
+    field_simp [hM.ne', hD.ne', scale.ne']
+    <;> ring
+  constructor
+  · let z := (M*e-s*d)/(M*t-s^2)
+    let a := (d-s*z)/M
+    have first : M*a+s*z-d = 0 := by
+      dsimp only [a]
+      field_simp [hM.ne']
+      <;> ring
+    have second : (M*t-s^2)*z-(M*e-s*d) = 0 := by
+      dsimp only [z]
+      field_simp [hD.ne']
+      <;> ring
+    refine ⟨(a,z), ?_⟩
+    change fluxResidual C M s t d e a z = _
+    apply mul_left_cancel₀ scale.ne'
+    rw [base, fluxResidualSquares, first, second]
+    ring
+  · rintro _ ⟨⟨a,z⟩, rfl⟩
+    change _ ≤ fluxResidual C M s t d e a z
+    apply (mul_le_mul_iff_right₀ scale).mp
+    rw [base, fluxResidualSquares]
+    exact le_trans (le_add_of_nonneg_right (mul_nonneg hD.le (sq_nonneg _)))
+      (le_add_of_nonneg_right (sq_nonneg _))
+
+end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG108 SV2 after multiplying by (βd)², with x=βd and y=2/β. -/
+theorem packedFluxConstant (x y : ℝ) (hx : 3/2 ≤ x) (hy : y ≤ 1) :
+    48 + (18+y)*x ≤ 34*x^2 := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hx) (show 0 ≤ 34*x+32 by linarith),
+             mul_nonneg (sub_nonneg.mpr hy) (show 0 ≤ x by linarith)]
+
+/-- CU7 with symmetrized row failure r. The factor two in the
+lower estimate comes from two independent retained labels. -/
+theorem exceptionalRowStep (r detail previous damped good mixed cost loss : ℝ)
+    (hr : r < 1/2)
+    (lower : 2*(1-2*r)^2*detail ≤ damped)
+    (upper : damped ≤ 2*(good+mixed))
+    (hgood : good ≤ 4*cost*loss) (hmixed : mixed ≤ 4*r*previous) :
+    previous + detail ≤ previous + (4*cost*loss + 4*r*previous)/(1-2*r)^2 := by
+  refine add_le_add le_rfl ?_
+  apply (le_div_iff₀ (pow_pos (show 0 < 1-2*r by linarith) 2)).mpr
+  nlinarith
+
+end DASHI.YM.ScalarScoreTime

@@ -1404,3 +1404,9 @@ P.220 companion: the recovered periodic fixed-J halo §§27.2,36.3–36.4 gives 
 ### TG107 — coherent universal inhabitation, relative curl and truncated physical transport
 
 [Analytical owner](../physics/YMClayP408CoherentCurvature20261213.md). CU1–9 coherent section content across contextual restrictions, exact base-wall relative Hodge quotient with linear L constant, orthogonal curvature ledger and Gaussian reference, explicit nonlinear SU2 gauge chart curvature comparison for delta L small, truncated overlap with source-weighted exceptional norm instead of diameter exponent. Actual growing physical regular cost, weighted exceptional payment and retained neutral margin OPEN; TG106 preserved. 10,805 exact + 72 numerical checks PASS, Agda/Lean source only; both Clay flags false.
+
+### TG108 — stationary spatial variation and exceptional rows
+
+[Stationary estimate](../physics/YMClayP408PerronFlux20261213.md#tg108--which-bare-plaquettes-lose-a-uniform-fraction) · [Exceptional rows](../physics/YMClayP408CoherentCurvature20261213.md#tg108--exceptional-rows)
+
+On the admitted stationary Wilson rectangles, the opposite-edge Ward estimate and spatial transfer give a cutoff-independent relative loss for bare plaquette combinations with all three lattice momentum components bounded away from zero. This covers overlapping marks and all three orientations. The mixed past/future noise has zero conditional mean. The SU(2) packed PF5 cost has bounded momentum average. Fixed physical and zero momenta, fixed-smear words and the BC5 margin remain open. On the separator route, bound the actual growing-wall overlap cost and symmetrized conditional failure rows, then the retained neutral sector. Both Clay flags remain false. Nine local Python suites passed, including the P.207 and stationary moment controls. Agda and Lean are source only.

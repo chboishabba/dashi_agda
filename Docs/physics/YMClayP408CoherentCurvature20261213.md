@@ -96,3 +96,46 @@ The compatible local section framework now has a growing-cell relative curl esti
 ## Testing
 
 Local [checker](../../scripts/check_ym_coherent_curvature.py), OPENBLAS_NUM_THREADS=1 timeout 90s, 10,805 exact rational/integer assertions and 72 numerical nonlinear SU2 controls PASS. Exact tensor Hodge blocks and curl-gradient identities, fixed-spoke corrections on six rectangular inventories including a genuine remaining gauge mode; nested four-dimensional curvature projectors, Gaussian affine reference, flip-cycle and finite stationary truncated-overlap witness bound. Quaternion comparisons on actual oriented cubical faces in common linear Coulomb log charts at three radii. Executed Git blob e9c536e72fd6d07e214e1794b983bbb5e77756a6. Local scale/seam visualization rendered and inspected; not physical measurements. Agda contextual carrier and Lean scalar source written, no kernel executable available; no CI, master mutation, full equilibrium Wilson integration, continuum proof or independent acceptance. No priority date inferred before this source implementation.
+
+## TG108 — exceptional rows
+
+DASHI deduction from CU7 and [CD2](YMClayP408CoupledDetailClock20261213.md).
+Keep the actual coupling and conditional marginals. Let p(r,r′) be the
+conditional probability of failure, λ_j the essential supremum over r
+of the conditional row mean of (p(r,r′)+p(r′,r))/2 over r′ given c.
+Let A_j = ‖f−P_j f‖², starting at A₀=0. For a single level write
+D = E[Δ|r,r′] = m(r)−m(r′) and h = Cov(Δ,1_bad|r,r′). Then
+
+    (1−p)D = g_j + h,       ‖D‖² = 2‖Q_j f‖².
+    E p|D|² ≤ 4λ_j ‖Q_j f‖²,       ‖h‖² ≤ 4λ_j A_j.
+
+For the first estimate subtract the same coarse mean from both m's and
+bound the squared difference by twice the sum of squares. For the second
+use |h|² ≤ p(1−p) Var(Δ|r,r′), then bound this variance by twice the
+sum of the two within-label variances. Exact conditional marginals make
+each variance a function of just one label. The symmetrized row mean
+therefore suffices in both calculations.
+
+Pair the first identity with D. Cauchy gives (1−2λ_j)‖D‖ ≤ ‖g_j+h‖.
+For λ_j < 1/2 use CU7 and orthogonality to obtain
+
+    A_(j+1) ≤ (1 + 4λ_j/(1−2λ_j)²) A_j + 4 M_j^G V_f/(1−2λ_j)².
+
+Thus with λ_j ≤ λ* < 1/2 and L = 4/(1−2λ*)²,
+
+    A_n ≤ L exp(L Σ_j λ_j) (Σ_j M_j^G) V_f.
+
+This controls the whole discarded component if Σλ_j stays bounded and
+ΣM_j^G = O(1/a) on a slow witness V_f = o(a). There is no independent
+witness tail to pay under these row estimates. Individual pairs may fail
+with probability one. At λ=1/2 two equally likely labels with every
+cross pair bad and no within-label failure give g=h=0 while D can be
+nonzero. This blocks a better threshold from row means alone. It does
+not show such a cut occurs in Wilson transport. Unconditional rarity
+does not establish the required row bounds. The actual growing wall
+cost and terminal retained mode remain open.
+
+[Exact finite checks](../../scripts/check_ym_separator_innovation.py)
+include asymmetric risks, coarse offsets, a disconnected cut and
+a collective mark invisible to all pair marginals. See the
+[stationary spatial calculation](YMClayP408PerronFlux20261213.md#tg108--which-bare-plaquettes-lose-a-uniform-fraction).
