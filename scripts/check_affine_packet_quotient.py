@@ -209,6 +209,23 @@ def orbit_hull(m,G):
     translations=[v for A,v in G if np.array_equal(W@A.T%3,W)]
     return W,history,len(rref(mat(translations,m),m)[0])==len(W)
 
+def translation_word(W,G,target):
+    m=len(target)
+    if not len(W):
+        assert not np.any(target)
+        return []
+    candidates=[i for i,(A,v) in enumerate(G) if np.array_equal(W@A.T%3,W)]
+    offsets=mat([G[i][1] for i in candidates],m)
+    _,p=rref(offsets.T,len(candidates))
+    assert len(p)==len(W)
+    basis=offsets[p]
+    coeff=coordinates(basis,np.asarray(target).reshape(m,1))[:,0]
+    word=[candidates[j] for j,k in zip(p,coeff) for _ in range(int(k))]
+    x=np.zeros(m,dtype=np.int64)
+    for j in word:x=(G[j][0]@x+G[j][1])%3
+    assert np.array_equal(x,target)
+    return word
+
 def graph_orbit(dims,edges,root,seed):
     S=[set() for n in dims];S[root].add(tuple(seed));todo=[(root,tuple(seed))]
     for c,x in todo:
@@ -221,6 +238,8 @@ def graph_orbit(dims,edges,root,seed):
 def check_seed(dims,edges,C,seed):
     charts,G=normalize_root(dims,edges,C,0,seed);m=len(charts[0][1]);W,h,exact=orbit_hull(m,G)
     orbit=graph_orbit(dims,edges,0,seed);strict=False
+    if exact:
+        for v in span(W,m):translation_word(W,G,np.array(v,dtype=np.int64))
     for c,(x,B) in charts.items():
         points={tuple((x+np.array(v,dtype=np.int64)@B)%3) for v in span(W,m)}
         diffs=mat([np.array(y)-x for y in orbit[c]],dims[c])
@@ -258,7 +277,9 @@ C=[(np.zeros((0,n),dtype=np.int64),np.zeros(0,dtype=np.int64))]*2
 es=[(0,1,I,seed),(1,0,I,seed)]+[(1,0,I,I[i]) for i in range(48)]
 charts,G=normalize_root([n,n],es,C,0,seed);W,h,ex=orbit_hull(n,G)
 assert ex and len(W)==48 and np.array_equal(W,I[:48])
-print('PASS exact 96-trit least packet,',3**48,'points per context, rank history',h,flush=True)
+target=2*I[:48].sum(axis=0)%3
+word=translation_word(W,G,target);assert len(word)==96
+print('PASS exact 96-trit least packet,',3**48,'points per context, rank history',h,'; target reopened in',len(word),'generator moves',flush=True)
 es=[(0,0,np.array([[2]]),np.array([0]))];C=[F[0]]
 ex,st=check_seed([1],es,C,np.array([1]));assert not ex and st
 from itertools import combinations, permutations
