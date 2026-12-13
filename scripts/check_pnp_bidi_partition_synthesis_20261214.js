@@ -173,8 +173,8 @@ function omittedCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,pantsCalls=0,pantsHits=0,pantsLossy=0,pantsWork=0,affineCalls=0,affineHits=0,affineWork=0,affineLifts=0,affineComplete=0,affineMissing=0,meetCalls=0,meetPairExits=0,meetPhases=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,pantsCalls,pantsHits,pantsLossy,pantsWork,affineCalls,affineHits,affineWork,affineLifts,affineComplete,affineMissing,meetCalls,meetPairExits,meetPhases,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,pantsCalls=0,pantsHits=0,pantsLossy=0,pantsWork=0,affineCalls=0,affineHits=0,affineWork=0,affineLifts=0,affineComplete=0,affineMissing=0,affineBankCalls=0,affineBankHits=0,affineBankRefused=0,affineBankWork=0,affineBankFree=0,meetCalls=0,meetPairExits=0,meetPhases=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,pantsCalls,pantsHits,pantsLossy,pantsWork,affineCalls,affineHits,affineWork,affineLifts,affineComplete,affineMissing,affineBankCalls,affineBankHits,affineBankRefused,affineBankWork,affineBankFree,meetCalls,meetPairExits,meetPhases,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -241,9 +241,15 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
       }p.push([...support])
      }
      let z;
-     if(opt.meetBank){let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),A=best,R=null,score=-Infinity,as=new Set(A);for(let q of pool){pay(q.length);let n=q.length-q.filter(i=>as.has(i)).length,s=2*q.length+n;if(s>score){score=s;R=q}}let third=[...new Set(p.flat())];pay(third.length);
+     if(opt.affineBank){let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),A=best,R=null,score=-Infinity,as=new Set(A);for(let q of pool){pay(q.length);let n=q.length-q.filter(i=>as.has(i)).length,s=2*q.length+n;if(s>score){score=s;R=q}}
+      let third=[...new Set(p.flat())];pay(third.length);
+      let v=W.affineBank(S,A,R??selected,third,Math.min(opt.affineBankCap??30000,cap-work),{maxFree:opt.affineBankFree??14},pay);affineBankCalls++;affineBankWork+=v.work;affineBankFree=Math.max(affineBankFree,v.free);
+      if(v.status==="WITNESS"){affineBankHits++;best=v.chosen;return result("WITNESS",{chosen:best,route:"affine-bank"})}
+      if(v.status==="REFUSED"){affineBankRefused++;z=v}
+     }
+     if(!z&&opt.meetBank){let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),A=best,R=null,score=-Infinity,as=new Set(A);for(let q of pool){pay(q.length);let n=q.length-q.filter(i=>as.has(i)).length,s=2*q.length+n;if(s>score){score=s;R=q}}let third=[...new Set(p.flat())];pay(third.length);
       z=W.bankMeet(S,A,R??selected,third,Math.min(opt.bankCap??25000,cap-work),{},pay);meetCalls++;meetPairExits+=z.pairExits;meetPhases+=z.phaseBranches}
-     else z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
+     else if(!z)z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
      if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:opt.meetBank?"pants-bank":"bank"})}
      if(z.status==="REFUSED")bankRefused++;else bankUnknown++;
     }
