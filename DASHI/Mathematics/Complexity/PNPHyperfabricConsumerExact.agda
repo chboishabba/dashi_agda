@@ -2390,3 +2390,155 @@ module BidiDemandUnion (V : Set)
   unionSeparate v (inj₁ p) (inj₂ n) = cross₁₂ v p n
   unionSeparate v (inj₂ p) (inj₁ n) = cross₂₁ v p n
   unionSeparate v (inj₂ p) (inj₂ n) = own₂ v p n
+
+
+
+-- Original known-boundary trialectic specialization. Reuse the
+-- TypedHyperfabricPantsGluingBridgeExact and retained packet owners as
+-- conceptual donors; no canonical BranchChannel InterfaceMatch is
+-- manufactured from a row-payment equality. The source interpretation,
+-- original paths, and destination admission remain explicit.
+module TrialecticKnownBoundary
+  (Left Right Meet LeftKey RightKey Destination : Set)
+  (observeLeft : Left → LeftKey)
+  (observeRight : Right → RightKey)
+  (demandLeft : Meet → LeftKey)
+  (demandRight : Meet → RightKey)
+  (synthesize : (m : Meet) → (l : Left) → (r : Right) →
+    observeLeft l ≡ demandLeft m →
+    observeRight r ≡ demandRight m → Destination) where
+
+  LeftFibre : Meet → Set
+  LeftFibre m = Σ Left (λ l → observeLeft l ≡ demandLeft m)
+
+  RightFibre : Meet → Set
+  RightFibre m = Σ Right (λ r → observeRight r ≡ demandRight m)
+
+  Joined : Meet → Set
+  Joined m = LeftFibre m × RightFibre m
+
+  AllMeets : Set
+  AllMeets = Σ Meet Joined
+
+  destination : (m : Meet) → Joined m → Destination
+  destination m ((l , p) , (r , q)) = synthesize m l r p q
+
+  reopenLeft : ∀ {m} → Joined m → LeftFibre m
+  reopenLeft = proj₁
+
+  reopenRight : ∀ {m} → Joined m → RightFibre m
+  reopenRight = proj₂
+
+  joinAt : (m : Meet) → LeftFibre m → RightFibre m → AllMeets
+  joinAt m l r = m , l , r
+
+-- Each internally disjoint original packing has at most one owner
+-- per row and each original column has a representative row. Its
+-- payment observation has an exact, checked predecessor. An arbitrary
+-- row vector is NOT silently promoted to a local selection.
+module OriginalPackingPredecessor (Column Row : Set) where
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+
+  module Scoped (owner : Row → Maybe Column) (anchor : Column → Row)
+    (anchorOwner : ∀ c → owner (anchor c) ≡ just c) where
+
+    observe : (Column → Bool) → Row → Bool
+    observe x r with owner r
+    ... | nothing = false
+    ... | just c = x c
+
+    pull : (Row → Bool) → Column → Bool
+    pull p c = p (anchor c)
+
+    pullObserve : (x : Column → Bool) (c : Column) →
+      pull (observe x) c ≡ x c
+    pullObserve x c rewrite anchorOwner c = refl
+
+    Admitted : (Row → Bool) → Set
+    Admitted p = ∀ r → observe (pull p) r ≡ p r
+
+    predecessor : (p : Row → Bool) → Admitted p →
+      Σ (Column → Bool) (λ x → ∀ r → observe x r ≡ p r)
+    predecessor p h = pull p , h
+
+-- Exact original row payments after gluing. Zero residual and zero
+-- change are different types; neither is a wildcard or unknown trit.
+module TrialecticRowReceipt where
+
+  bit : Bool → Nat
+  bit false = zero
+  bit true = suc zero
+
+  data Paid : Bool → Bool → Bool → Set where
+    byLeft : Paid true false false
+    byMeet : Paid false true false
+    byRight : Paid false false true
+
+  exactOne : ∀ {l m r} → Paid l m r →
+    (bit l + bit m) + bit r ≡ suc zero
+  exactOne byLeft = refl
+  exactOne byMeet = refl
+  exactOne byRight = refl
+
+  data DisjointMode : Bool → Bool → Bool → Set where
+    unpaid : DisjointMode false false false
+    paid : ∀ {l m r} → Paid l m r → DisjointMode l m r
+
+  residual : ∀ {l m r} → DisjointMode l m r → Bool
+  residual unpaid = true
+  residual (paid p) = false
+
+  data Sign : Set where
+    minus zeroChange plus : Sign
+
+  difference : Bool → Bool → Sign
+  difference false false = zeroChange
+  difference false true = plus
+  difference true false = minus
+  difference true true = zeroChange
+
+  neutralPreserves : ∀ b → difference b b ≡ zeroChange
+  neutralPreserves false = refl
+  neutralPreserves true = refl
+
+  zeroResidualNotZeroChange :
+    residual (paid byLeft) ≡ false ×
+    difference false true ≡ plus
+  zeroResidualNotZeroChange = refl , refl
+
+-- A zero affine quotient residual only authorizes a coarse candidate.
+-- The fine Boolean predecessor must be independently supplied.
+module TrialecticQuotientGuard (Boundary Quotient : Set)
+  (project : Boundary → Quotient)
+  (Coarse : Quotient → Set)
+  (Fine : Boundary → Set)
+  (sound : ∀ b → Fine b → Coarse (project b)) where
+
+  projected : (b : Boundary) → Fine b → Coarse (project b)
+  projected = sound
+
+  guarded : (b : Boundary) → Fine b →
+    Σ Boundary Fine
+  guarded b h = b , h
+
+  rejectedZero : (b : Boundary) → Coarse (project b) →
+    (Fine b → ⊥) → Fine b → ⊥
+  rejectedZero b q refuse = refuse
+
+-- Failure at a known boundary can be restricted to an explicit set
+-- of original row requirements. Any actual later lift cannot agree
+-- on all of those requirements. Finite support lookup belongs to the
+-- executable receiver, not to this generic logical implication.
+module KnownBoundaryFailureCore (Row : Set)
+  (Valid : (Row → Bool) → Set) where
+
+  Agree : (Row → Bool) → (Row → Bool) → List Row → Set
+  Agree p q [] = ⊤
+  Agree p q (r ∷ rs) = (p r ≡ q r) × Agree p q rs
+
+  Core : (Row → Bool) → List Row → Set
+  Core p rs = ∀ q → Agree p q rs → Valid q → ⊥
+
+  mustChange : ∀ {p rs} → Core p rs →
+    (q : Row → Bool) → Valid q → Agree p q rs → ⊥
+  mustChange core q valid same = core q same valid
