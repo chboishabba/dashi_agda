@@ -12,6 +12,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+Actual 13-state carry is minimal for the selected synchronous least-significant-digit transducer: all 78 state pairs distinguish by the same three zero input pairs. Composition of 13-entry transition maps permits O(n) work/O(log n) depth prefix computation; native implementation and cost unmeasured. Actual committed CORE host receipt dc645782 inspected: 14 PASS, no GPU/device/retirement/admission; no binary rehash or workstation replay.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Actual ramified (u,v) chart has residue u+v mod3 and D^-1 exact division. Selected balanced digits d e1 yield a 13-state carry transducer with 117 transitions, verified full lattice word reconstruction. Pair digits retain unit twist (-3)^k W^k. Operator reports CORE 423d9bf1 all14 host stages/52 Rust tests PASS_HOST_PREFLIGHT_ONLY (raw receipt not independently inspected), no GPU or corpus quality. SLR receipt v2 binds logical/physical mapping and path.

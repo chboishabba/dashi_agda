@@ -12,6 +12,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+The original conditional H7 weighted Fourier tail yields an L2-time uniform-spatial derivative error on the 3D reconstruction: for |alpha|=r, s>r+3/2 and K>=1, bound by (2pi)^(-3/2)[4pi K^(2r+3-2s)/(2s-2r-3)]^(1/2) times the H^s tail norm (unitary Fourier convention). Actual cap constants and coupled physical receiver remain unpaid; not pointwise in time.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 For actual conditional F8 tail, x=sqrt K, lambda=2b, m>=max(0,ceil(47+4s)), B=(2m/(e lambda))^m (B=1 for m=0), tail<=4 C_s B exp(-lambda x/2)/lambda. Thus explicit tolerance cutoff x>=max(1,2 log(4 C_s B/(lambda delta))/lambda) suffices for C_s>0. Actual numerical hierarchy, Hessian and coupled solver still unpaid.

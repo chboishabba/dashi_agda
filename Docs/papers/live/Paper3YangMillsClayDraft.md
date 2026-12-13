@@ -165,6 +165,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+Conditional finite-cutoff angle continuation: if the actual transported joint mark and generated surrogate are nonidentically-zero real analytic Hilbert-valued functions, each interior zero factors as (t-t*)^m Y with Y nonzero there. Their normalized norm angles extend locally Lipschitz across isolated zeros; endpoint derivative integral identities survive. Actual analytic admission must be checked, not inferred from smoothness. Full signed ER/DR response and B2/L5 remain open.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Latest specialist a8b6a365 DR1–7 provides inverse-free dyadic first-moment bands, entire signed dual pairing, moving-projection tangent and endpoint angle truncation budgets. Weak channel and relative signed recovered-band sum still unpaid; no local support for nonlocal band tests, retain N and path nonvanishing. P.408/B2/L5 sole selected dynamical endpoint.

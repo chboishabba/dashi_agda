@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 advances energy-allocation stability, conditional spatial wall reconstruction, literal cubic diagonal symmetry, minimal carry with parallel prefix and exact rank-one SCC reachability. Conditional analytic angle continuation preserves P.408 frontier. Prior historical and collaborative dispositions unchanged; sibling discovery not exhaustive. Exact current heads and receipt inspection in proof ledger.
+
+[Proof and source ledger](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Pass62 advances energy-resolved NS atom, explicit F8 cutoff, literal 27 weight incidence, coherent 13-state carry, and exact multi-character affine hull; records current YM DR1–7 and PNP persistent-credit owner work. Historical YM intake/collaborative ESD unchanged. Repeated sibling keyword discovery limited. See proof ledger for acceptance and source identity.

@@ -12,6 +12,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+At the actual energy-jump atom, the clipped optimizer y=f_q and true f have exactly the same mass. The difference of their weighted harmonic objectives is int h(f-y)^2 + int_(h<=q)(q-h)f. Thus the pass62 optimized cap loses this exact nonnegative amount times 16KM/J; near saturation forces weighted allocation convergence and suppressed below-threshold leakage. No diffuse defect or arbitrary-data XD proof.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 At the actual energy-jump atom, retain the helicity density f(h) in the uniform energy coordinate. Then mu({t})<=16KM/J int h f(1-f)dh by choosing the harmonic test as a function of E_N before the limit. For supplied helicity fraction p<=1/2 the sharp relaxed cap uses f_q=max(0,(1-q/h)/2) with int f_q=Jp. This is stronger than optimizing only the weighted atom totals; diffuse defect and arbitrary-data unweighted XD remain.
