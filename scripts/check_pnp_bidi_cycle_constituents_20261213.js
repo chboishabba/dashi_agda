@@ -12,7 +12,7 @@ function compose(k,T,A,p,q,initial,pay,options={}){
  ck(!match.includes(-1)&&!owner.includes(-1),"pair completeness");
  for(const j of A){pay();adj[T[j][p]].push(j)}
  function debt(){pay(k);return counts.reduce((s,c)=>s+Math.max(0,c-1),0)}
- let d=debt(),initialDebt=d,moves=0,paired=0,bankPeak=0,paths=0,pairs=0,bankDrops=0,nonPositivePairs=0,first=null;
+ let d=debt(),initialDebt=d,moves=0,paired=0,bankPeak=0,paths=0,pairs=0,bankDrops=0,nonPositivePairs=0,uniqueCycles=0,first=null;
  function record(path,bank,seen){
   let m=0n,delta=new Map();pay(1+path.length);
   for(const j of path){pay(4);let t=T[j],old=T[match[t[p]]][r];m|=bit(t[p]);delta.set(old,(delta.get(old)||0)-1);delta.set(t[r],(delta.get(t[r])||0)+1)}
@@ -28,10 +28,22 @@ function compose(k,T,A,p,q,initial,pay,options={}){
  function build(){
   let bank=[],seen=new Set();
   if(options.shortest){
+   const skip=new Set();
+   if(options.unique!==false){
+    // A cycle of vertices with exactly ONE nonmatching original edge
+    // has the same unique closure from every anchor. Acquire once.
+    const single=Array(k).fill(-1),done=new Uint8Array(k);pay(2*k);
+    for(let a=0;a<k;a++){let n=0,j0=-1;for(const j of adj[a]){pay();if(j!==match[a]){n++;j0=j}}if(n===1)single[a]=j0}
+    for(let a=0;a<k;a++){pay();if(done[a]||single[a]<0)continue;let stack=[],at=new Map(),v=a;
+     while(single[v]>=0&&!done[v]&&!at.has(v)){pay();at.set(v,stack.length);stack.push(v);v=owner[T[single[v]][q]]}
+     if(at.has(v)){let cyc=stack.slice(at.get(v));pay(cyc.length);record(cyc.map(x=>single[x]),bank,seen);uniqueCycles++;for(const x of cyc){pay();skip.add(x)}}
+     for(const x of stack){pay();done[x]=1}
+    }
+   }
    // One shortest original owner closure per anchored alternative.
    // The anchor and exact source edge identities survive the BFS.
    for(let a=0;a<k;a++)for(const j of adj[a]){
-    pay();if(j===match[a])continue;
+    pay();if(j===match[a]||skip.has(a))continue;
     const start=owner[T[j][q]],Q=[start],prev=new Map([[start,null]]);
     for(let h=0;h<Q.length&&!prev.has(a);h++)for(const v of adj[Q[h]]){
      pay();const next=owner[T[v][q]];if(prev.has(next))continue;prev.set(next,[Q[h],v]);Q.push(next);if(next===a)break;
@@ -77,7 +89,7 @@ function compose(k,T,A,p,q,initial,pay,options={}){
  }
  let replay=Array.from({length:3},()=>Array(k).fill(0));pay(3*k);for(const j of match)for(let a=0;a<3;a++){pay();replay[a][T[j][a]]++}
  ck(replay[p].every(x=>x===1)&&replay[q].every(x=>x===1)&&replay[r].every((x,i)=>x===counts[i]),"original replay");
- return {chosen:match,debt:d,initialDebt,moves,paired,bankPeak,paths,pairs,bankDrops,nonPositivePairs,first};
+ return {chosen:match,debt:d,initialDebt,moves,paired,bankPeak,paths,pairs,bankDrops,nonPositivePairs,uniqueCycles,first};
 }
 function campaign(options={}){
  let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,projections:0,stalls:0,inhabitedStalls:0,recovered:0,partial:0,paired:0,work:0,capChecks:0,baselineRecovered:0,baselineWork:0,both:0,newOnly:0,oldOnly:0},example=null;
@@ -106,9 +118,10 @@ function longCampaign(){
   let {k,T,A,initial}=longPair(m),work=0,defectWork=0,oldWork=0;
   let d=D.defectExchange(k,T,A,0,1,initial,(n=1)=>defectWork+=n),o=D.exchange(k,T,A,0,1,initial,(n=1)=>oldWork+=n,4,64);
   let z=compose(k,T,A,0,1,d.chosen,(n=1)=>work+=n,{shortest:true});
+  let naiveWork=0,v=compose(k,T,A,0,1,d.chosen,(n=1)=>naiveWork+=n,{shortest:true,unique:false});ck(v.debt===z.debt,"unique owner equivalence");
   ck(d.debt===1&&o.debt===1&&!z.debt&&z.moves===1&&z.paired===1&&z.first.ga===0&&z.first.gb===0&&z.first.a.length===m&&z.first.b.length===m,"long paired closure");
   let used=0,refused=false,stop=Symbol();try{compose(k,T,A,0,1,d.chosen,(n=1)=>{if(used+n>work-1)throw stop;used+=n},{shortest:true})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"long cap");
-  rows.push({k,m,defectWork,oldWork,work,bank:z.bankPeak,pairs:z.pairs,oldDebt:o.debt,defectDebt:d.debt,newDebt:z.debt})
+  rows.push({k,m,defectWork,oldWork,work,naiveWork,uniqueCycles:z.uniqueCycles,bank:z.bankPeak,pairs:z.pairs,oldDebt:o.debt,defectDebt:d.debt,newDebt:z.debt})
  }return rows;
 }
 function hingeCampaign(){
