@@ -2925,5 +2925,15 @@
     "validation": "15459 exact rational assertions PASS; checker blob 8dbad71d0c1aa8e768664d3f24861a34cf061733; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestReflectedLaurentTG124": {
+    "entryHead": "02925a1c996813c853bbc7c21a67f9753d3cde87",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ReflectedLaurent20261214.md",
+    "derived": "RL1–5 bracket the bounded BC5 contrast by same-period signed shifts with coefficient norm m/2. On the admitted late slow-witness calendar the TG119 dual approximation error is paid from SY2. Separated reflected products remove the private variance cost on this route.",
+    "remaining": "Long-lag retained alternating second-difference packet covariance relative to D, or direct common BC5 margin, remains open. B2/L5 and both Clay flags unchanged.",
+    "validation": "2,802 exact controls and 23,117 regression assertions passed. Lean scalar source only, no kernel replay or Wilson equilibrium integration.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

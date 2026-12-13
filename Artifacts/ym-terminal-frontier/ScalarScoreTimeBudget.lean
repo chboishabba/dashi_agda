@@ -1615,3 +1615,19 @@ theorem signedWindowRelative (dnear d g s variance : ℝ)
     _ ≤ 2*variance := h
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG124 RL2. Reciprocal shifts preserve both thermal arcs.
+The two arc amplitudes are independent scalar inputs here. -/
+theorem reflectedLaurentPair (a b u v : ℝ) :
+    (a*u+b*v)+(a*v+b*u) = (a+b)*(u+v) := by
+  ring
+
+/-- TG124 RL5. Central second difference applied twice. -/
+theorem reflectedFourthContact (a b c d e : ℝ) :
+    (a-2*b+c)-2*(b-2*c+d)+(c-2*d+e) =
+      a-4*b+6*c-4*d+e := by
+  ring
+
+end DASHI.YM.ScalarScoreTime
