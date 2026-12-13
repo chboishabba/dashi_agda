@@ -850,3 +850,42 @@ theorem doubledWardWeightedProduct (l w L W : ℝ)
     _ ≤ L*W := mul_le_mul_of_nonneg_left hW (le_trans hl hL)
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG81: compare on the adjacent retained slice before squaring.
+The exterior-measurable term cancels in the actual conditional integral. -/
+theorem starBridgeSquareDifference (x y : ℝ) :
+    x^2-y^2 = 2*y*(x-y)+(x-y)^2 := by ring
+
+theorem starBridgeSquareEnvelope (x g : ℝ) :
+    (x-g)^2 ≤ 2*x^2+2*g^2 := by
+  nlinarith [sq_nonneg (x+g)]
+
+/-- Scalar three-term conditional Gram envelope. -/
+theorem starConditionalGramEnvelope (x y z : ℝ) :
+    (x+y+z)^2 ≤ 3*(x^2+y^2+z^2) := by
+  nlinarith [sq_nonneg (x-y), sq_nonneg (x-z), sq_nonneg (y-z)]
+
+/-- Actual slice-variance splitting; the conditional centering belongs
+to the original stationary bridge, not the excited diagonal lift. -/
+theorem starVarianceResidual (x c m v : ℝ) :
+    (x-m)^2-(v+(c-m)^2) =
+      ((x-c)^2-v)+2*(c-m)*(x-c) := by ring
+
+/-- Nonnegative occupation times the forward loss has no inverse r. -/
+theorem starForwardLoss (p r : ℝ)
+    (hp : 0 ≤ p) (hr : 0 ≤ r) (hr' : r ≤ 1) :
+    0 ≤ p*(1-r) ∧ p*(1-r) ≤ p := by
+  constructor
+  · exact mul_nonneg hp (sub_nonneg.mpr hr')
+  · simpa using mul_le_mul_of_nonneg_left (show 1-r ≤ 1 by linarith) hp
+
+/-- The weighted doubled loss after the elementary geometric bound. -/
+theorem starDoubledLoss (p p0 l cap : ℝ)
+    (hp : 0 ≤ p) (hp0 : 0 ≤ p0) (hl : 0 ≤ l) (h : l ≤ cap) :
+    p*p0*l ≤ p*p0*cap :=
+  mul_le_mul_of_nonneg_left h (mul_nonneg hp hp0)
+
+end DASHI.YM.ScalarScoreTime

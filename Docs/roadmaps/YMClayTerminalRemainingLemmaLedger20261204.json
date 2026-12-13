@@ -2490,5 +2490,15 @@
     "validation": "54963 local controls including 16 numerical aligned two-link Haar quadrature; checker/SVG byte matches; rendered visualization inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestWholeStarBridgeLossTG81": {
+    "entryHead": "4172e2a4cf1e7a4a7273dff6e51437de471dcfb9",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg81--whole-star-conditional-operation-and-collective-bridge-loss-estimate",
+    "derived": "Full original conditional star inventory, collective normalized Ward covariance bound via adjacent-slice eigenfunction loss, actual instantaneous variance residual and volume-linear local conditional variance difference, short/doubled loss without inverse adjacent trace ratio; first-shell prior progress reconciled.",
+    "remaining": "Actual signed retained exterior variance and coherent slow physical susceptibility including physical scale of short loss, or direct P.408 common marked rate. No physical volume-uniform estimate.",
+    "validation": "19812 local exact checks PASS; executed checker and visually inspected SVG byte-match; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
