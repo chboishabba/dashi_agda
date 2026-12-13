@@ -173,8 +173,8 @@ function omittedCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,pantsCalls=0,pantsHits=0,pantsLossy=0,pantsWork=0,affineCalls=0,affineHits=0,affineWork=0,affineLifts=0,affineComplete=0,affineMissing=0,affineBankCalls=0,affineBankHits=0,affineBankRefused=0,affineBankWork=0,affineBankFree=0,meetCalls=0,meetPairExits=0,meetPhases=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,pantsCalls,pantsHits,pantsLossy,pantsWork,affineCalls,affineHits,affineWork,affineLifts,affineComplete,affineMissing,affineBankCalls,affineBankHits,affineBankRefused,affineBankWork,affineBankFree,meetCalls,meetPairExits,meetPhases,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,phaseExtensions=0,phaseGain=0,pantsCalls=0,pantsHits=0,pantsLossy=0,pantsWork=0,affineCalls=0,affineHits=0,affineWork=0,affineLifts=0,affineComplete=0,affineMissing=0,affineBankCalls=0,affineBankHits=0,affineBankRefused=0,affineBankWork=0,affineBankFree=0,compactCalls=0,compactHits=0,compactWork=0,compactExtra=0,compactRefused=0,meetCalls=0,meetPairExits=0,meetPhases=0,archive=new Set(),allSupport=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,phaseExtensions,phaseGain,pantsCalls,pantsHits,pantsLossy,pantsWork,affineCalls,affineHits,affineWork,affineLifts,affineComplete,affineMissing,affineBankCalls,affineBankHits,affineBankRefused,affineBankWork,affineBankFree,compactCalls,compactHits,compactWork,compactExtra,compactRefused,meetCalls,meetPairExits,meetPhases,archive:archive.size,allSupport:allSupport.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -241,6 +241,12 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
       }p.push([...support])
      }
      let z;
+     if(opt.compactMeet){let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),A=best,R=null,score=-Infinity,as=new Set(A);
+      for(let q of pool){pay(q.length);let n=q.length-q.filter(i=>as.has(i)).length,s=2*q.length+n;if(s>score){score=s;R=q}}
+      R=R??selected;let U=new Set(A.concat(R)),D=new Set(),rowSupport=new Uint8Array(n);pay(n+U.size);for(let i of U)for(let r of C[i]){pay();rowSupport[r]=1}
+      let used=new Set();for(let j=0;j<(opt.compactParents??2);j++){let bestQ=null,bs=-Infinity;for(let q of pool){if(used.has(q))continue;let s=0;for(let i of q){pay();if(U.has(i)||D.has(i))continue;s++;for(let r of C[i]){pay();if(!rowSupport[r])s+=5}}if(s>bs){bs=s;bestQ=q}}if(!bestQ||bs<=0)break;used.add(bestQ);for(let i of bestQ){pay();if(!U.has(i)){D.add(i);for(let r of C[i]){pay();rowSupport[r]=1}}}}
+      let v=W.affineBank(S,A,R,[...D],Math.min(opt.compactCap??150000,cap-work),{maxFree:opt.compactFree??12,maxOutside:2},pay);compactCalls++;compactWork+=v.work;compactExtra+=v.extraQueries;compactRefused+=Number(v.status==="REFUSED");if(v.status==="WITNESS"){compactHits++;best=v.chosen;return result("WITNESS",{chosen:best,route:"compact-meet"})}
+     }
      if(opt.affineBank){let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),A=best,R=null,score=-Infinity,as=new Set(A);for(let q of pool){pay(q.length);let n=q.length-q.filter(i=>as.has(i)).length,s=2*q.length+n;if(s>score){score=s;R=q}}
       let third=[...new Set(p.flat())];pay(third.length);
       let v=W.affineBank(S,A,R??selected,third,Math.min(opt.affineBankCap??30000,cap-work),{maxFree:opt.affineBankFree??14},pay);affineBankCalls++;affineBankWork+=v.work;affineBankFree=Math.max(affineBankFree,v.free);
