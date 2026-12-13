@@ -432,3 +432,128 @@ module TranslationWords {Context : Set} {Arrow : Context → Context → Set}
     actualPath v hv with cover v hv
     ... | gs , eq = pathFor gs ,
       trans (seedWord gs) (cong (V.addV seed) eq)
+
+
+------------------------------------------------------------------------
+-- Translation recovery from actual root loops. The algebraic kernel
+-- traversal is the classical Schreier/transversal construction; here
+-- certify its path endpoint in the existing transport owner.
+-- Signed matrix words must be realized by paths on the admitted
+-- reversible carrier before using these lemmas.
+------------------------------------------------------------------------
+module CollisionPaths {Context : Set} {Arrow : Context → Context → Set}
+    (dim : Context → Nat)
+    (D : U.ContextDiagram Context Arrow (λ c → V.V (dim c)))
+    (root : Context) where
+
+  Loop : Set
+  Loop = U.TransportPath Arrow root root
+
+  act : Loop → V.V (dim root) → V.V (dim root)
+  act = U.pathMap D
+
+  -- Two transports of the same linear part differ by a translation.
+  -- The inverse of h is an actual admitted return, not an assumed map.
+  collisionShift : (g h inverseH : Loop) (delta : V.V (dim root)) →
+    ((x : V.V (dim root)) → act h (act inverseH x) ≡ x) →
+    ((x : V.V (dim root)) → act g x ≡ V.addV (act h x) delta) →
+    (x : V.V (dim root)) →
+    act (U.appendPath inverseH g) x ≡ V.addV x delta
+  collisionShift g h inverseH delta undoH diff x =
+    trans (U.appendPathLaw D inverseH g x)
+      (trans (diff (act inverseH x))
+        (cong (λ y → V.addV y delta) (undoH x)))
+
+  -- Left-multiplication traversal places translations on the left of
+  -- each representative. Their span must be closed under conjugation.
+  conjugateShift : (g inverseG translation : Loop)
+    (A : L.F3LinearMap (V.syndromeSpace (dim root)) (V.syndromeSpace (dim root)))
+    (delta : V.V (dim root)) →
+    ((x : V.V (dim root)) → act g (act inverseG x) ≡ x) →
+    ((x : V.V (dim root)) → act translation x ≡ V.addV x delta) →
+    ((x v : V.V (dim root)) → act g (V.addV x v) ≡
+      V.addV (act g x) (L.apply A v)) →
+    (x : V.V (dim root)) →
+    act (U.appendPath inverseG (U.appendPath translation g)) x ≡
+      V.addV x (L.apply A delta)
+  conjugateShift g inverseG translation A delta undoG shift covariance x =
+    trans (U.appendPathLaw D inverseG (U.appendPath translation g) x)
+      (trans (U.appendPathLaw D translation g (act inverseG x))
+        (trans (cong (act g) (shift (act inverseG x)))
+          (trans (covariance (act inverseG x) delta)
+            (cong (λ y → V.addV y (L.apply A delta)) (undoG x)))))
+
+------------------------------------------------------------------------
+-- Exact orbit as a family of translation cosets. The representatives
+-- and shifts are actual source paths; the forward certificate ensures
+-- no reachable state falls outside the retained cosets. This is not a
+-- claim that an arbitrary linear-image search is affordable.
+------------------------------------------------------------------------
+module CosetOrbit {Context : Set} {Arrow : Context → Context → Set}
+    (dim : Context → Nat)
+    (D : U.ContextDiagram Context Arrow (λ c → V.V (dim c)))
+    (root : Context) (seed : V.V (dim root))
+    (linear : ∀ {c d} → Arrow c d →
+      L.F3LinearMap (V.syndromeSpace (dim c)) (V.syndromeSpace (dim d)))
+    (W : (c : Context) → L.F3Subspace (V.syndromeSpace (dim c)))
+    (Index : Context → Set)
+    (base : (c : Context) → Index c → V.V (dim c))
+    (seedIndex : Index root)
+    (seedExact : base root seedIndex ≡ seed)
+    (next : ∀ {c d} → Arrow c d → Index c → Index d)
+    (residual : ∀ {c d} (a : Arrow c d) (i : Index c) →
+      Σ (V.V (dim d)) (λ u → L.Member (W d) u ×
+        (U.transport D a (base c i) ≡ V.addV (base d (next a i)) u)))
+    (normal : ∀ {c d} (a : Arrow c d) {v : V.V (dim c)} →
+      L.Member (W c) v → L.Member (W d) (L.apply (linear a) v))
+    (covariance : ∀ {c d} (a : Arrow c d) (x v : V.V (dim c)) →
+      U.transport D a (V.addV x v) ≡
+        V.addV (U.transport D a x) (L.apply (linear a) v))
+    (representative : (c : Context) (i : Index c) →
+      Σ (U.TransportPath Arrow root c)
+        (λ p → U.pathMap D p seed ≡ base c i))
+    (translation : (c : Context) (v : V.V (dim c)) → L.Member (W c) v →
+      Σ (U.TransportPath Arrow c c)
+        (λ p → (x : V.V (dim c)) → U.pathMap D p x ≡ V.addV x v)) where
+
+  Member : (c : Context) → V.V (dim c) → Set
+  Member c x = Σ (Index c) (λ i → Σ (V.V (dim c))
+    (λ v → L.Member (W c) v × (V.addV (base c i) v ≡ x)))
+
+  Reach : (c : Context) → V.V (dim c) → Set
+  Reach c x = Σ (U.TransportPath Arrow root c)
+    (λ p → U.pathMap D p seed ≡ x)
+
+  seedMember : Member root seed
+  seedMember = seedIndex , (V.zeroV (dim root) ,
+    (L.zeroMember (W root) , trans (addRightZero (base root seedIndex)) seedExact))
+
+  forward : ∀ {c d} (a : Arrow c d) {x} →
+    Member c x → Member d (U.transport D a x)
+  forward {c} {d} a {x} (i , (v , (hv , eq))) with residual a i
+  ... | u , (hu , e) =
+    next a i , (V.addV u (L.apply (linear a) v) ,
+      (L.addMember (W d) hu (normal a hv) ,
+       trans (sym (addAssoc (base d (next a i)) u (L.apply (linear a) v)))
+         (trans (cong (λ b → V.addV b (L.apply (linear a) v)) (sym e))
+           (trans (sym (covariance a (base c i) v))
+             (cong (U.transport D a) eq)))))
+
+  along : ∀ {c d} (p : U.TransportPath Arrow c d) {x} →
+    Member c x → Member d (U.pathMap D p x)
+  along U.stay h = h
+  along (U.step a p) h = along p (forward a h)
+
+  -- Sound upper bound, even before a representative has been reopened.
+  reachToCosets : (c : Context) (x : V.V (dim c)) → Reach c x → Member c x
+  reachToCosets c x (p , eq) = subst (Member c) eq (along p seedMember)
+
+  -- Constructive lower bound: first the representative, then the
+  -- translation. No point is promoted merely by lying in a span.
+  cosetsToReach : (c : Context) (x : V.V (dim c)) → Member c x → Reach c x
+  cosetsToReach c x (i , (v , (hv , eq)))
+    with representative c i | translation c v hv
+  ... | p , ep | q , shift =
+    U.appendPath p q ,
+      trans (U.appendPathLaw D p q seed)
+        (trans (cong (U.pathMap D q) ep) (trans (shift (base c i)) eq))
