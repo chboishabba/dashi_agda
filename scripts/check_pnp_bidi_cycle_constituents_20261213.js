@@ -132,5 +132,19 @@ function hingeCampaign(){
   if(g>g1+g2){ck(a*b<0,"opposite sign necessary");synergies++}checks++;
  }return {checks,synergies};
 }
-module.exports={compose,campaign,longPair,longCampaign,hingeCampaign};
-if(require.main===module)console.log(JSON.stringify({short:campaign(),shortest:campaign({shortest:true}),unpruned:campaign({prune:false}),long:longCampaign(),hinge:hingeCampaign()},null,2));
+function rootCampaign(O,L){
+ const dense=[],long=[];
+ function check(n,F){let row={};for(const bidi of [false,true]){
+   const z=O.originalWitness(n,F,80000000,L,{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64,defect:true,bidi},maxRows:0,period:1,probes:1,retain:0});
+   ck(z.status==="WITNESS"&&F.every(c=>c.some(l=>z.witness[Math.abs(l)-1]===Number(l>0))),"original CNF replay");
+   row[bidi?"bidi":"base"]={work:z.work,nodes:z.nodes??null};
+  }return row}
+ for(const a of O.fixtureSources()){let r=check(a.n,a.F);ck(r.base.nodes===1&&r.bidi.nodes===1,"dense root");dense.push({k:a.k,t:a.t,...r})}
+ for(const m of [5,8,16,32,64]){const a=longPair(m),n=a.T.length+1,rs=Array.from({length:3*a.k},()=>[]);
+  for(let j=0;j<a.T.length;j++)for(let q=0;q<3;q++)rs[q*a.k+a.T[j][q]].push(j+2);
+  let F=[[1]];for(const R of rs){let c=[-1,...R];F.push(c);for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)F.push([-c[i],-c[j]])}
+  long.push({m,...check(n,F)})
+ }return {dense,long}
+}
+module.exports={compose,campaign,longPair,longCampaign,hingeCampaign,rootCampaign};
+if(require.main===module)console.log(JSON.stringify({short:campaign(),shortest:campaign({shortest:true}),unpruned:campaign({prune:false}),long:longCampaign(),hinge:hingeCampaign(),root:rootCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));

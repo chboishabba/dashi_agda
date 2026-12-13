@@ -1780,3 +1780,52 @@ module MultiRowPayment where
   rightProject : ∀ {A B : Set} {l : A → List Bool} {r : B → List Bool} {s} →
     Compatible l r s → B
   rightProject (compatible a b h) = b
+
+
+-- BIDI composition acts on original owner slots. The no-double mask
+-- law is reused; distinct source edge alternatives may share a residual.
+-- This is the pointwise action weld, not a universal cycle-discovery proof.
+module DisjointCycleConstituents (Owner Column : Set)
+  (old left right : Owner → Column)
+  (L R : Owner → Bool)
+  (join : Owner → Bool)
+  (compat : ∀ i → MultiRowPayment.JoinBit (L i) (R i) (join i)) where
+
+  select : Bool → Column → Column → Column
+  select false a b = b
+  select true a b = a
+
+  leftThenRight : Owner → Column
+  leftThenRight i = select (R i) (right i) (select (L i) (left i) (old i))
+
+  rightThenLeft : Owner → Column
+  rightThenLeft i = select (L i) (left i) (select (R i) (right i) (old i))
+
+  commutePoint : ∀ i → leftThenRight i ≡ rightThenLeft i
+  commutePoint i with L i | R i | compat i
+  ... | false | false | MultiRowPayment.neither = refl
+  ... | true | false | MultiRowPayment.leftOnly = refl
+  ... | false | true | MultiRowPayment.rightOnly = refl
+
+-- Exact neutral-plus-neutral example: counts (2,1,0), moves
+-- excess -> intermediate and intermediate -> missing. Both neutral,
+-- combined counts (1,1,1) pay the original debt.
+module NeutralDebtComposition where
+  excess : Nat → Nat
+  excess zero = zero
+  excess (suc n) = n
+
+  debt3 : Nat → Nat → Nat → Nat
+  debt3 a b c = excess a + excess b + excess c
+
+  initialDebt : debt3 2 1 0 ≡ 1
+  initialDebt = refl
+
+  firstNeutral : debt3 1 2 0 ≡ debt3 2 1 0
+  firstNeutral = refl
+
+  secondNeutral : debt3 2 0 1 ≡ debt3 2 1 0
+  secondNeutral = refl
+
+  joinedPaid : debt3 1 1 1 ≡ 0
+  joinedPaid = refl
