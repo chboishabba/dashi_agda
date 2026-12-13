@@ -49,3 +49,10 @@ the XOR sum of the actual sets is exactly V. Absorb these components and enlarge
 ## 7. Verification
 
 Local Python checker executed under timeout90: 500 circle fixtures, 9837 twiddle exponent checks, 640 independent spanning sumsets, 1000 harmonic disintegration fixtures (11977 total). Git blob d286d249fee51ba594d2833294fac213a398d8ad. No actual Wilson/NS continuum computation, native GPU, formal kernel, CI, master mutation or TeX build. Analytic proofs are prose, not peer-reviewed or kernel verified.
+
+
+## Final verification and owner addendum
+
+- Canonical [Paper11 202bf7e3](https://github.com/chboishabba/dashi_agda/commit/202bf7e3f9b9e647c4ecf8164f4811ca6a96e5fe) and [Pleccative c51a704d](https://github.com/chboishabba/dashi_agda/commit/c51a704decbc8bdf3393e6bf6bb7fd7185df101c) updated independently. Concurrent PNP specialist head 37b91f06 retains the pass65 section.
+- [Executed checker](../../scripts/check_portfolio65.py) Git blob d286d249fee51ba594d2833294fac213a398d8ad exactly matches the local test. [Lean scalar candidates](../../Artifacts/portfolio/Portfolio65HarmonicCircleRadix.lean) source-written only. TeX synchronized, not built.
+

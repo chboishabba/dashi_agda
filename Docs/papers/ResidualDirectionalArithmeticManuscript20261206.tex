@@ -164,4 +164,13 @@ From each reachable carry, feed three zero input pairs. The resulting words dist
 \subsection*{Portfolio pass 64: full finite character recursion}
 For $X_n=\mathbb Z^2/D^n\mathbb Z^2$, split $x=d e_1+Dz$ and choose dual extensions $y=y_0+(D^T)^{n-1}t e_1$, with $d,t\in\{-1,0,1\}$. The actual character is $\chi_y(x)=\exp(2\pi i y^T D^{-n}x)$, whose restriction to $Dz$ is the depth-$(n-1)$ character of $y_0$. Thus the unnormalized transform is $\widehat f_n(y)=\sum_d\overline{\chi_y(de_1)}\widehat f_d(y_0)$, with $f_d(z)=f(de_1+Dz)$. Reuse of child transforms gives $O(n3^n)$ scalar operations per block, and $O(n81^n)$ on known dense four-block coordinates. Chart acquisition, precision, phase generation and native cost remain explicit. This is not the independent-trit Walsh transform.
 
+
+
+\subsection*{Portfolio pass 65: fixed radix and coherent twiddle}
+In the selected block chart, a dual extension $y=y_0+(D^T)^{n-1}t e_1$ gives
+\[
+y^TD^{-n}d e_1=y_0^TD^{-n}d e_1+2td/3 .
+\]
+The depth-dependent phase is retained before the fixed ternary DFT. One block uses $n3^{n-1}$ radix-three butterflies and four blocks use $4n81^n/3$. Character roots have order dividing $3^{\lceil n/2\rceil}$, not necessarily three. Known coordinates and phase generation are separately charged. No native throughput or physical phase claim.
+
 \end{document}

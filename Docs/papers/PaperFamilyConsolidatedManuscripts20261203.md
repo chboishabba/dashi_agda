@@ -1,6 +1,12 @@
 # Consolidated publication manuscripts — 3 December 2026
 
 
+## 13 December — portfolio pass 65
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md): joint diffuse harmonic sign density, conditional spatial Gevrey receiver, exact circle phase repair, fixed ternary radix and arbitrary common-span saturation. Latest YM TG106 and LILA first-window refusal kept distinct from earlier local/host acceptance. Canonical specialists separate. Historical/coauthored text unchanged.
+
+
+
 ## 13 December — portfolio pass 63
 
 [Actual cubic incidence, minimal carry and component reachability](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md) reconciles the complete confirmed portfolio. Original NS allocation stability, conditional spatial wall reconstruction and analytic angle continuation retain their hypotheses; source-specific finite symmetry and exact projected matching are not physical or universal complexity closure. Canonical Paper11/Pleccative updated separately. Historical and collaborative authority unchanged.
