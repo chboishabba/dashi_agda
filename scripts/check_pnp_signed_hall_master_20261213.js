@@ -144,8 +144,14 @@ for(let blocks of [1,4,16,32]){
 // A forced partial prefix plus a nontrivial residual with a refused
 // transport: the original handoff must retain the selected prefix.
 let splitSets=[[0,1,2],[3,4,5],[6,7,8],[3,6,7],[4,5,8],[3,4,6]];
-let a=x3c(9,splitSets);let z=run(a,{...op,transportCap:60},2e6);if(z.status!=="WITNESS")throw Error("partial transport cap handoff");
-let transportPartial={status:z.status,pins:z.transportPins,work:z.work};
+let a=x3c(9,splitSets),transportPartial=null;
+for(let cap=80;cap<=1000;cap+=10){let z=run(a,{...op,transportCap:cap},2e6);if(z.status!=="WITNESS")throw Error("partial transport cap handoff");
+ if(z.transportPins>0&&z.transportPins<3){if(![1,3,5].every(j=>z.chosen.includes(j)))throw Error("productive prefix not retained");transportPartial={status:z.status,pins:z.transportPins,work:z.work,cap};break}}
+if(!transportPartial)throw Error("partial productive control absent");
+// Connected complete matching family, triples (a,b,c_b), no forced modes.
+// Every target has a two-column swap into any original section.
+for(let b of [2,4,8,16]){let n=3*b,sets=[];for(let i=0;i<b;i++)for(let j=0;j<b;j++)sets.push([i,b+j,2*b+j]);let a=x3c(n,sets),z=run(a,{...op,transportCap:1000000},2e6);if(z.status!=="WITNESS"||z.transportPins!==b)throw Error("connected transport");
+ transportControls.push({n,connected:true,pins:z.transportPins,work:z.work,local:z.transportWork,patterns:z.transportPatterns})}
 return {transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
