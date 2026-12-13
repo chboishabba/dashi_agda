@@ -1153,3 +1153,10 @@ The actual foundational #1597 predecessor-lifting owner admits canonical explici
 The actual affine hidden-kernel owner accepts quadratic consumers through ker Q intersect ker b^T; Boolean original guard requires a separate component factorization. Exact cubic conductor return retains pure and mixed hidden detail. No new LILA native or physical performance claim.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original #1291 H12/H15 and indexed residual machinery are the architecture. H15 original Boolean row-span seam glues dual values on actual intersections; #1597 actual Schreier residual coset orbit owner retained. No parallel framework or new LILA/native performance claim.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

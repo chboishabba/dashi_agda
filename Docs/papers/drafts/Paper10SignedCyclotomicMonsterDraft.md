@@ -1030,3 +1030,10 @@ The actual conductor trace projects orthogonally, but does not preserve multipli
 The exact cubic conductor return retains the three pure residue triples and six mixed permutations. This is literal cyclotomic coefficient arithmetic, not authentic Monster action or physical real completion.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+The original trace pairing exposes every nonzero hidden translation to a quadratic or cubic consumer collision, with three fixed dual basis probes and polarization. Finite conductor statement, not Monster action or physical completion.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

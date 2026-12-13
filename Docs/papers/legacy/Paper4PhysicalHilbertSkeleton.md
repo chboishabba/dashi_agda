@@ -840,3 +840,10 @@ On the actual finite cubic residual image, M=R*R is positive. For a supplied lin
 In the admitted cubic residual metric, new scalar readout l restricted to the old kernel W has Riesz vector v. The minimum increment is (s-l(r*))/||v||_M² times v, paying exact squared cost (s-l(r*))²/||v||_M²; zero v means feasibility iff target already agrees. No same-H physical realization.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original finite cubic metric batch acquisition on remaining kernel W: S=L M_W^-1 L*, d in im S iff feasible; correction M_W^-1 L* S^dagger d costs <d,S^dagger d>. Shared Gram cross term must remain. Physical same-H metric not paid.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

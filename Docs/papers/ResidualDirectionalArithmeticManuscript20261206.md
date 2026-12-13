@@ -178,3 +178,10 @@ Regroup into c=c0+z c1+z² c2 over the lower field. Then E(cd)=c0d0+z³(c1d2+c2d
 On adjacent conductors E(c³)=c0³+t c1³+t² c2³+6t c0c1c2 with t=z³. The trace pairing matrix in (1,z,z²) is [[1,0,0],[0,0,t],[0,t,0]], nondegenerate. Fixed probes retain precisely their lower-field span rank. Characteristic-zero coefficient arithmetic, not F3 reduction.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Full E(c²), E(c³) on adjacent conductor have no nonzero translation invariance: trace pairing nondegenerate and cubic shift polynomial/polarization isolate E(hab). Current nonlinear scalar code is not a translation-linear quotient. Literal characteristic-zero only.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

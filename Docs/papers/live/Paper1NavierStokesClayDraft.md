@@ -1004,3 +1004,10 @@ On the actual inverse energy clock, refining partitions with retained local sign
 If actual weighted sign masses int_B wF are supplied on the inverse energy clock, the local optimum is the conditional mean with respect to w dv. Its exact objective loss is int w|F-F_P|², telescoping under refinement. Weighted and unweighted constraints are distinct; no mixed diffuse singular closure.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+On the actual weighted inverse energy clock a binary split gains a_L a_R/(a_L+a_R)(m_L-m_R)^2. H15 leaf-budget recurrence G_B(k)=g_B+max_(i+j=k)(G_L(i)+G_R(j)), G_B(1)=0, selects optimal supplied-tree refinement from actual masses. Observer-loss optimality not physical mixed diffuse singular closure.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

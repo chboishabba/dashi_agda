@@ -814,3 +814,10 @@ Explicit bidirectional observation refinement gives the coarsest predecessor-com
 Quadratic observer kernels, original Boolean coordinate-form factorization, weighted sign variance, matrix inverse, incremental metric repair and approximate weighted transport preserve separate admissions. No universal endpoint or PhysicallyClosedTOE inhabitant.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+TOE-first: H12/H15, original dependent residual, admissible overlap and consumer-guided reopening are existing owners. Scoped boundary, energy, weighted and trace consumers do not promote PhysicallyClosedTOE.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

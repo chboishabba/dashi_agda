@@ -803,3 +803,8 @@ Historical YM source-intake authority unchanged, collaborative ESD text unchange
 ### Portfolio pass 70 — 14 December 2026
 
 [Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md): quadratic affine observer, original Boolean guard factorization, weighted sign variance, matrix Gevrey inverse, incremental finite repair, approximate weighted quotient and cubic conductor return. Existing specialist owners preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.
+
+
+### Portfolio pass 71 — TOE-first, 14 December 2026
+
+[Proof and source ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md): no parallel acquisition framework. Use original #1291 H12/H15 and residual owners. Connected original Boolean row-span seam, optimal weighted energy tree, H06 conditional Gevrey chart bound, finite shared Gram, actual WT dual test tail and conductor collision. 1234 executed fixtures; existing physical/complexity boundaries preserved. Historical intake and collaborative authority unchanged; no exhaustive sibling inventory, kernel/native/CI or TeX build.

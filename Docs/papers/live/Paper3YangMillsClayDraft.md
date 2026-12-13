@@ -2054,3 +2054,10 @@ Predecessor-complete support does not ensure weighted transfer. For a reversible
 For reversible K and retained conditional expectation P, the coarse/detail cross norm is bounded by epsilon²=sum_(x,B) pi(x)[K(x,B)-E_pi(K(.,B)|A(x))]²/pi(B) in squared norm. Positive diagonal floors gamma_c,gamma_d imply full floor (gamma_c+gamma_d-sqrt((gamma_c-gamma_d)^2+4epsilon²))/2 when epsilon²<gamma_c gamma_d. Actual Wilson budgets and TG114 signed collective channel open; conditional finite receiver only.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Use actual WT7–11 C,x and original endpoint metric. For admitted test v and nested P_j, a_j=<C*v,P_j x>, exact omitted scalar bounded by ||(I-P_j)C*v|| ||(I-P_j)x||. Hence q>= (|a_j|-tail)_+²/||v||². Actual signed refinement increments and norm tails need source payment; no new compulsory criterion. MR marked row budget retained, physical B2/L5 open.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

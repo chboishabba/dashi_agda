@@ -1137,3 +1137,10 @@ If |H|>=delta>0 uniformly and order-j spatial derivatives satisfy A C^j(j!)² in
 For a matrix H with uniform ||H^-1||<=1/delta and positive derivative bounds A C^m(m!)², ordered differentiation of HG=I gives ||partial^alpha G||<=delta^-1 [C(1+2A/delta)]^m(m!)². No commutativity needed. Actual inverse bound, coupled Hessian and nonlinear evolution remain unpaid.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+On original H06 admitted matched chart, common radius Gevrey norm satisfies N(AB)<=3N(A)N(B). Therefore N(g')<=9 N(J)^2 N(g), inverse bound 9 N(J^-1)^2 N(g^-1). Actual pullback regularity, uniform inverse and evolution remain separate.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

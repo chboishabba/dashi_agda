@@ -581,3 +581,10 @@ The explicit predecessor-complete partition is the coarsest stable refinement of
 Quadratic consumer invariance gives exact initial hidden kernels for affine bidirectional refinement. The Boolean guard factors by original coordinate-form components; weighted sign loss and approximate weighted cross-form remain separate source obligations.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+TOE-first correction: existing indexed residual carrier, consumer-guided reopening and H12/H15 compatible reduction own the architecture. Row-span seam, weighted energy tree, dual witness and nonlinear collision are source-specific instantiations, not new framework.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

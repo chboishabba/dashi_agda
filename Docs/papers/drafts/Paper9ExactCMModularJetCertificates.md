@@ -2700,3 +2700,10 @@ Writing c=c0+z c1+z² c2 and d similarly over the lower conductor, exact relativ
 Relative trace of c=c0+z c1+z² c2 cubed equals c0³+t c1³+t² c2³+6t c0c1c2, t=z³, in characteristic zero. Fixed probe readout rank is the lower-field span rank by nondegenerate trace pairing. No new CM/RH analytic endpoint.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+On actual characteristic-zero conductor trace, full quadratic E(c²) and cubic E(c³) consumers have trivial translation stabilizers by nondegenerate pairing and polarization. Nonlinear current-output sufficiency is distinct from translation-linear quotient. No new CM/RH endpoint.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

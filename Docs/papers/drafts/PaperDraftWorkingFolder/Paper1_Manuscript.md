@@ -2286,3 +2286,10 @@ Portfolio69 distinguishes canonical predecessor-complete explicit quotient from 
 Portfolio70 extends compact affine observation to quadratic consumers, factors original Boolean guards by dual coordinate components, pays exact weighted sign-observer loss, ordered matrix inverse, incremental repair cost and conditional weighted cross-form, and exposes cubic conductor detail return. Original terminal obligations unchanged.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Correct portfolio architecture: existing sections 4 and 12, original H12/H15, dependent residual repair and consumer-guided selective reopening own the programme. Pass71 instantiates original H15 on affine row-span boundaries and actual weighted energy tree, H06 conditional rechart, finite shared Gram and actual WT dual demand; exact conductor translation collision. No parallel framework. Original terminal obligations retained.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

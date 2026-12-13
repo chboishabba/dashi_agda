@@ -890,3 +890,10 @@ For the existing constant/centered correction metric, a supplied linear readout 
 A new scalar readout on the remaining compatible lifted residual kernel has exact incremental least-norm cost and recovery; physical common weak basis and calibrated kinetic/matter operators remain distinct.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Batch finite readout repair uses shared residual metric Gram and exact Schur payment; no independent local minimum shortcut. Matter/kinetic calibration distinct.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

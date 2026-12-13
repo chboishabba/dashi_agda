@@ -767,3 +767,10 @@ A coarse linear readout of the admitted finite cubic residual has a unique minim
 Sequential declared linear readouts on the admitted finite cubic metric have exact Riesz correction and orthogonal additional payment. This is finite compatible lift selection, not DHR localization or a faithful net.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original consumer-indexed residual repair groups new linear readouts through their shared Gram; dependent constraints require range compatibility. Finite compatible correction not physical DHR net or atomic sector choice.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).

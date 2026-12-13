@@ -702,3 +702,10 @@ The revived scalar F8 receiver admits a Gevrey2 inverse at a nonvanishing unifor
 The conditional Gevrey inversion receiver now covers noncommuting matrices with uniform inverse norm. It does not establish the continuum correspondence of the finite antecedent.
 
 [Proof, source and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio70AffineGuardQuadraticTransport20261214.md).
+
+
+## 14 December 2026 — portfolio pass 71 (TOE-first)
+
+Original H06 rechart remains owner. On matched pulled-back chart g'=J^TgJ gives conditional Gevrey bound 9 N(J)^2 N(g), inverse analogous. Actual chart and physical adapters not inferred.
+
+[Proof, original owners and verification ledger](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/Portfolio71TOEFirstBoundaryDemand20261214.md).
