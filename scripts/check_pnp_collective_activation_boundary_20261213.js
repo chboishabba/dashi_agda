@@ -238,6 +238,88 @@ function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[],preClauses=[]){
  }return {chosen:null,reason:"Hall master round cap"}
 }
 
+
+// Source-supported selector, following LILA's local relation + traceback:
+// acquire a fixed target without a parent witness. Every disjoint local
+// blocker tuple is reopened on its SAME integer row footprint. Exterior
+// rows/columns are untouched. Refusal proves nothing about the parent.
+function blockerTransport(rows,columns,target,pay,opt={}){
+ let post=Array.from({length:rows},()=>[]),mask=Array(columns.length),live=new Set(opt.live??columns.map((_,i)=>i)),width=opt.width??3;
+ const W=1+Math.ceil(rows/32);pay(rows+columns.length+live.size);
+ for(const i of live){let s=0n;for(const r of columns[i]){pay(W);ck(Number.isInteger(r)&&r>=0&&r<rows&&!(s&(1n<<BigInt(r))),"transport original row");s|=1n<<BigInt(r);post[r].push(i)}mask[i]=s}
+ ck(live.has(target)&&columns[target].length>0&&columns[target].length<=width,"transport target");
+ if([...live].some(i=>{pay();return columns[i].length===0||columns[i].length>width}))return {status:"UNKNOWN",reason:"transport width"};
+ let goal=mask[target],rules=new Map(),patterns=0,reopens=0,fail=null,stack=[];
+ function first(s){pay(W);return (s&-s).toString(2).length-1}
+ function reopen(rem){
+  if(rem===0n)return [];
+  let r=first(rem);for(const i of post[r]){pay(W);if(i===target||(mask[i]&rem)!==mask[i])continue;let tail=reopen(rem^mask[i]);if(tail!==null)return [i,...tail]}return null
+ }
+ function visit(covered){
+  pay(W);let missing=goal&~covered;
+  if(missing===0n){
+   patterns++;let key=stack.slice().sort((a,b)=>{pay();return a-b}).join(",");pay(stack.length);
+   if(stack.includes(target)){pay(stack.length);rules.set(key,stack.slice());return true}
+   reopens++;let tail=reopen(covered^goal);if(tail===null){fail=stack.slice();return false}
+   rules.set(key,[target,...tail]);return true
+  }
+  let r=first(missing);
+  for(const i of post[r]){pay(W);if(mask[i]&covered)continue;stack.push(i);if(!visit(covered|mask[i]))return false;stack.pop()}
+  return true
+ }
+ if(!visit(0n))return {status:"UNKNOWN",reason:"unrepaired blocker tuple",patterns,reopens,fail};
+ // The table keys identify original blockers, not projected values.
+ return {status:"PRODUCTIVE",target,patterns,reopens,rules}
+}
+// Strict source admission for the X3C-style functional chart. Each
+// rotating slot has private stay colour and common advance colour;
+// each fixed auxiliary owns exactly the private colours of ONE common
+// colour. Hence exact incidence projection is existentially complete.
+function x3cSection(k,T,r,same,alt,region,n,pay){
+ let privateOwner=new Map(),common=new Map(),aux=[],columns=Array.from({length:n},()=>[]);pay(n+k);
+ for(let a=0;a<k;a++){pay();let i=region[a];if(i<0){aux.push(a);continue}
+  let p=T[same[a][0]][r],c=T[alt[a][0]][r];if(privateOwner.has(p))return null;
+  for(const j of same[a]){pay();if(T[j][r]!==p)return null}
+  for(const j of alt[a]){pay();if(T[j][r]!==c)return null}
+  privateOwner.set(p,c);if(!common.has(c))common.set(c,common.size);columns[i].push(common.get(c))
+ }
+ for(const c of common.keys()){pay();if(privateOwner.has(c))return null}
+ if(common.size!==aux.length||privateOwner.size+common.size!==k)return null;
+ let used=new Set();for(const a of aux){let S=new Set(),c=-1;for(const j of same[a]){pay();let p=T[j][r],v=privateOwner.get(p);if(v===undefined||used.has(p)||c>=0&&v!==c)return null;c=v;S.add(p)}
+  if(c<0)return null;for(const p of S){pay();used.add(p)}
+ }
+ if(used.size!==privateOwner.size)return null;
+ // Each common colour must have exactly one auxiliary, not a split.
+ let count=new Set();for(const a of aux){pay();let c=privateOwner.get(T[same[a][0]][r]);if(count.has(c))return null;count.add(c)}
+ for(const a of columns){pay(a.length);if(a.length!==3||new Set(a).size!==3)return null}
+ return {rows:common.size,columns}
+}
+// Use a certified productive child, then contract its paid rows and
+// conflicting original modes. Discovery consumes a shared allowance.
+// No exhaustive parent assignments; no claim of universal discovery.
+function sectionTransport(n,C,matching,pay,stats,opt){
+ let {rows,columns}=C,live=new Set(columns.map((_,i)=>i)),selected=[],covered=new Set(),spent=0,stop=Symbol(),limit=opt.transportCap??100000;
+ ck(Number.isSafeInteger(limit)&&limit>=0,"transport cap");pay(n);let charge=(v=1)=>{if(spent+v>limit)throw stop;pay(v);spent+=v};
+ let trials=0,pins=0,patterns=0,failed=0;
+ try{
+  for(;;){
+   if(covered.size===rows){let x=Array(n).fill(0);pay(n);for(const i of selected){pay();x[i]=1}let a=matching(x);ck(a!==null,"complete section lift");return a}
+   let post=Array.from({length:rows},()=>[]);charge(rows+live.size);for(const i of live)for(const r of columns[i]){charge();post[r].push(i)}
+   let r=-1;for(let j=0;j<rows;j++){charge();if(!covered.has(j)&&(r<0||post[j].length<post[r].length))r=j}
+   if(r<0||!post[r].length)return null;
+   let winner=-1;
+   for(const i of post[r]){
+    charge();trials++;
+    let z=blockerTransport(rows,columns,i,charge,{live:[...live]});patterns+=z.patterns??0;
+    if(z.status==="PRODUCTIVE"){winner=i;break}failed++;
+   }
+   if(winner<0)return null;
+   pins++;selected.push(winner);for(const j of columns[winner]){charge();covered.add(j);for(const u of post[j]){charge();live.delete(u)}}
+  }
+ }catch(e){if(e!==stop)throw e;return null}
+ finally{stats.transportWork=spent;stats.transportTrials=trials;stats.transportPins=pins;stats.transportPatterns=patterns;stats.transportFailed=failed}
+}
+
 function solve(k,T,A,p,q,initial,pay,opt={}){
  const r=3-p-q,M=Array(k).fill(-1),owner=Array(k).fill(-1),adj=Array.from({length:k},()=>[]),active=new Set(A);pay(3*k+A.length);
  for(const j of initial){pay();let t=T[j];ck(active.has(j)&&M[t[p]]<0&&owner[t[q]]<0,"initial");M[t[p]]=j;owner[t[q]]=t[p]}
@@ -300,6 +382,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let chosen=M.map((_,a)=>{pay();return region[a]>=0&&bits[region[a]]?alt[a][0]:same[a][0]});return replay(chosen)
  }
  if(opt.hallMaster&&!deterministic){
+  if(opt.sectionTransport){let C=x3cSection(k,T,r,same,alt,region,n,pay);if(C){let a=sectionTransport(n,C,matching,pay,stats,opt);if(a)return replay(a)}}
   let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[],normals=I.rows;
   if(opt.carryNormal&&normals.length){let c=carryNormal(normals,pay);if(c.dead)return result("UNKNOWN",{reason:"integer carry divisibility obstruction"});if(c.row){normals=normals.concat([c.row]);stats.carryDivisor=c.divisor}}
   if(opt.affineHall&&normals.length){let z=affineHall(n,normals,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
@@ -506,5 +589,5 @@ function denseCampaign(O,L){
   rows.push({k:a.k,t:a.t,work,status:z.status,root});
  }return rows
 }
-module.exports={carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
+module.exports={blockerTransport,x3cSection,sectionTransport,carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
 if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true),multi:multiCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));
