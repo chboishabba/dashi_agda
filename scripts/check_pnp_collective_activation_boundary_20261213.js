@@ -146,5 +146,58 @@ function campaign(){
  for(let n of [1,4,16,64,128,256]){let a=rail(n),w=0,z=solve(a.k,a.T,a.A,0,1,a.initial,(v=1)=>w+=v);ck(z.status==="WITNESS"&&z.rank===n&&z.affineTrials===1,"rail rank");rows.push({n,k:a.k,work:w,rank:z.rank,trials:z.affineTrials})}
  return {S,rows}
 }
-module.exports={solve,rail,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+// Exact pair-projection support, before choosing the activation chart.
+// Every full cover projects to a perfect matching. Relative to one
+// matching, an original pair edge extends iff its owner arc is on a
+// directed cycle (SCC). Preserve all parallel original triple IDs.
+function support(k,T,A,pay,passes=3){
+ let live=A.slice(),drops=0,rounds=0;pay(A.length);
+ for(let round=0;round<passes;round++){
+  let changed=false;rounds++;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   const z=D.weighted(k,T,live,p,q,Array(k).fill(0),pay);if(!z)return {status:"UNKNOWN",live,drops,rounds};
+   let owner=Array(k).fill(-1),adj=Array.from({length:k},()=>[]),rev=Array.from({length:k},()=>[]);pay(3*k);
+   for(const j of z.chosen){pay();owner[T[j][q]]=T[j][p]}
+   for(const j of live){pay();let a=T[j][p],b=owner[T[j][q]];adj[a].push(b);rev[b].push(a)}
+   let seen=new Uint8Array(k),order=[];pay(k);
+   // Iterative DFS, charged edge visits. No recursion depth assumption.
+   for(let a=0;a<k;a++){pay();if(seen[a])continue;let stack=[[a,0]];seen[a]=1;
+    while(stack.length){pay();let h=stack[stack.length-1],v=h[0];if(h[1]===adj[v].length){order.push(v);stack.pop();continue}let b=adj[v][h[1]++];if(!seen[b]){seen[b]=1;stack.push([b,0])}}
+   }
+   let comp=Array(k).fill(-1),n=0;pay(k);
+   for(let i=order.length-1;i>=0;i--){pay();let a=order[i];if(comp[a]>=0)continue;let Q=[a];comp[a]=n;
+    for(let h=0;h<Q.length;h++)for(const b of rev[Q[h]]){pay();if(comp[b]<0){comp[b]=n;Q.push(b)}}n++
+   }
+   let next=[];for(const j of live){pay();let a=T[j][p],b=owner[T[j][q]];if(comp[a]===comp[b])next.push(j);else{drops++;changed=true}}
+   live=next;
+  }if(!changed)break
+ }return {status:"ADMITTED",live,drops,rounds};
+}
+function supportedSolve(k,T,A,pay,opt={}){
+ const s=support(k,T,A,pay,opt.passes??3);if(s.status!=="ADMITTED")return {...s,status:"UNKNOWN"};
+ for(const [p,q] of [[0,1],[0,2],[1,2]]){
+  const a=D.weighted(k,T,s.live,p,q,Array(k).fill(0),pay);if(!a)continue;
+  const z=solve(k,T,s.live,p,q,a.chosen,pay,opt);
+  if(z.status==="WITNESS")return {...z,drops:s.drops,rounds:s.rounds};
+ }return {status:"UNKNOWN",drops:s.drops,rounds:s.rounds}
+}
+function supportCampaign(){
+ let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,projections:0,stalls:0,inhabited:0,recovered:0,newOnly:0,oldOnly:0,oldRecovered:0,work:0,drops:0,supportChecks:0,capChecks:0,branching:0};
+ for(let t=0;t<1300;t++){
+  let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[],m=t<1000?4:5;
+  for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(m)===0)T.push([a,b,c]);
+  let A=T.map((_,i)=>i),solutions=[];function rec(a,B,C,chosen){if(a===k){solutions.push(chosen.slice());return}for(const j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1)){chosen.push(j);rec(a+1,B|1<<y,C|1<<z,chosen);chosen.pop()}}}rec(0,0,0,[]);S.sources++;
+  let w=0,s=support(k,T,A,(n=1)=>w+=n);let live=new Set(s.live);
+  for(const a of solutions)for(const j of a){ck(live.has(j),"lost original solution");S.supportChecks++}
+  S.drops+=s.drops;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   let a=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!a)continue;S.projections++;
+   let d=D.defectExchange(k,T,A,p,q,a.chosen,()=>{});if(!d.debt)continue;S.stalls++;S.inhabited+=solutions.length>0;
+   let old=D.exchange(k,T,A,p,q,d.chosen,()=>{},4,64);
+   let work=0,z=supportedSolve(k,T,A,(n=1)=>work+=n);ck(z.status!=="WITNESS"||solutions.length,"false witness");S.recovered+=z.status==="WITNESS";S.oldRecovered+=!old.debt;S.newOnly+=z.status==="WITNESS"&&!!old.debt;S.oldOnly+=z.status!=="WITNESS"&&!old.debt;S.work+=work;
+   let used=0,stop=Symbol(),refused=false;try{supportedSolve(k,T,A,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;
+  }
+ }return S;
+}
+module.exports={solve,rail,campaign,support,supportedSolve,supportCampaign};
+if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign()},null,2));
