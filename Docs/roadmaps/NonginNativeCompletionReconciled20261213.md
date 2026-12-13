@@ -234,3 +234,118 @@ irreversible reach need not be coherent; the old pruning/no-packet
 boundary remains. Actual domain authorization and kernel acceptance
 remain open. No claim of efficient implicit quotient acquisition,
 universal observer, or Clay promotion.
+
+
+## Seeded irreversible acquisition and exact quotient pruning
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+58f54693e373726da9153e08a48e65e8125ca5fe. Prior owner
+[CoherentRetainedPacketCompletion](CoherentRetainedPacketCompletion20261213.md)
+RP2–3 already establishes explicit finite arbitrary-map pruning and restricted
+reversibility on strongly connected surviving carriers. Do not list that as
+a wholly open problem. Audited ConsumerRelativeReductionSearchExact and
+GenericFuturePartitionRefinementExact; retain their candidate certification,
+future safety and bounded refinement owners. No parallel observer calculus.
+
+### Seeded acquisition and nonexistence of a least packet
+
+Source membership requirements are (i) for each retained source value x,
+its edge image is retained, (ii) for every retained target y and each
+incoming edge, at least one actual predecessor of y is retained, and
+(iii) every context is inhabited and the specified seed is retained.
+SeededAcquisition extends the existing Prune / stableIsPacket owner with
+finite-round preservation, exclusion by seed deletion, stableGreatest and
+greatestContains. Unions of coherent packets are coherent; intersections
+need not be. AlternativePreimages proves no least seeded packet on the
+root-reachable two-context diagram: two arrows f=(0,1,1) and g=(1,0,0),
+root seed 0. Both ({0,1},{0,1}) and ({0,2},{0,1}) are coherent. A least
+packet would lie in their intersection, but the seed forces both target
+values and first-arrow support of target 1 requires either 1 or 2 at the
+source. The formal noLeast eliminates both cases. No topology or empirical
+claim. This obstruction is not a failure of the reversible RootOrbit theorem.
+
+For finite explicit initial allowed family X, let G be stable Prune(X).
+A seeded packet exists iff G inhabits every fibre and contains the seed.
+Every viable packet is contained in G, and G itself is viable when the
+test passes. Delete one candidate value and prune again, retaining the
+deletion only if feasibility survives. A single sweep yields an
+inclusion-minimal packet: if a deletion failed in a larger candidate, it
+cannot become feasible after further restriction, by monotonicity. If a
+proper viable subpacket survived the final result, it would omit one of
+the tested retained values, contradicting that failed deletion.
+This does not prove minimum cardinality or unique choice.
+
+Independently, a value in G is mandatory iff deleting it from G and
+re-pruning makes seed feasibility fail. Thus the intersection K of all
+seeded packets can be calculated without enumerating packets. A least
+packet exists iff K itself is coherent, and then it is K. If feasible,
+K includes the seed, but some fibres or incoming supports can be empty.
+The Set1 Mandatory predicate in Agda is the logical intersection,
+not an assumed small computable quotient. Finite greedy acquisition,
+mandatory computation and the decision criterion are analytical and
+executed Python, not yet Agda executable algorithms.
+
+Complexity: on explicit map tables, use one Boolean membership variable
+per context/value. Forward implication is a clause with one negative
+literal; backward support is a clause with one negative literal and all
+possible positive preimages. Fibre nonemptiness and seed are positive
+clauses; excluded candidates are negative units. The system is dual-Horn;
+complement membership bits to obtain Horn. Its literal inventory L is
+linear in the explicit fibre sizes, edge table sizes and target
+obligation counts. Standard bottom-up Horn propagation gives a linear
+O(L) feasibility procedure, and O(N L) for at most O(N) deletion tests
+for either minimal or mandatory acquisition. This is an analytical
+algorithmic crosswalk, not a benchmark of the current synchronous
+Python implementation, and not a complexity claim on compact/implicit
+input or the atomic selector problem. Attribute classical linear Horn
+SAT to William F. Dowling and Jean H. Gallier, "Linear-time algorithms
+for testing the satisfiability of propositional horn formulae",
+Journal of Logic Programming 1(3), 267–284 (1984),
+DOI 10.1016/0743-1066(84)90014-1. Publisher abstract and metadata
+checked this round; no new Horn-SAT theorem claimed.
+
+### When coarse acquisition is exact
+
+FibreCompleteImage uses the existing naturality square. In addition to
+surjective local projections, require that for every edge a:c->d,
+coarse source code z and fine target y, equality
+Tbar_a(z)=project_d(y) yields a fine x with project_c(x)=z and T_a(x)=y.
+This is predecessor lifting (a surjective comparison to the pullback),
+not injectivity, ordinary current sufficiency or naturality alone.
+Prune(Pull P) and Pull(Prune P) have both membership implications
+pruneTo/pruneFrom. The first inclusion uses only naturality; the other
+uses actual lifting. Iterating this one-step equivalence using
+monotonicity yields exact pruning on saturated initial candidates.
+The original factorisation still supplies forward transport. Cover
+and lifting give pullPacket for any coarse coherent packet. Together
+with existing imagePacket, this preserves feasibility for saturated
+constraints and specified fine seed (coarse seed is its image).
+A certificate of a quotient reduction can therefore permit acquisition
+in the smaller explicit quotient without full fine enumeration.
+Cost of acquiring that certificate, an implicit quotient, and arbitrary
+non-saturated constraints remains open; do not conflate the conditions
+with exact fine-state reopening or atomic selection.
+LossConsumer reuses the existing no-packet lossy diagram: singleton
+coarse diagram has a section but sendFalse has no predecessor of true.
+Consumer sufficiency is not packet-acquisition completeness.
+
+### Verification and acceptance
+
+Local Python reference [checker](../../scripts/check_seeded_packet_acquisition.py),
+90s timeout, executed PASS: 39,040 seeded allowed-carrier cases against
+independent exhaustive subset enumeration, 3,408 feasible, 190 with
+no least packet. 540 commuting finite quotients, 108 predecessor-complete;
+1,728 exact saturated pullback checks on those, 1,584 failed equalities
+without lifting. Fine-to-coarse inclusion passed throughout. Reference
+script local git blob 69dc62ada7003ec36a9789d95ba4fda366e82f6d.
+Source commits ff915950fa4109f197a9117a434968f98bd938b1,
+91a66643a74b9b677c394833030f4a7a93f1085b,
+b8686cf67e126e22efe1b23ba3cd6b5449167303.
+Checker commit 9e73015c469267e20aaeecc0bfb0427dd1bbcb00.
+No subagents, CI, merge or kernel run. Prior philosophical and cultural
+sources retain attribution in the parent ledger. Status sourceBacked
+for seeded pruning theorem, union, no-least obstruction, quotient
+predecessor-lifting laws; analytical/executed reference for explicit
+finite minimal/mandatory acquisition. Arbitrary infinite acquisition,
+compact representation cost, domain authorization and kernel acceptance
+remain open. No Clay promotion.
