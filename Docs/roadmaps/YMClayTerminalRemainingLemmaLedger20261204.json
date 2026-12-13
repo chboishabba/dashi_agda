@@ -2966,5 +2966,15 @@
     "validation": "11,821 exact controls and 15,160 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCutPairTG128": {
+    "entryHead": "db36b38f8da9811a86862ffba2e08dfc679ca899",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CutPair20261214.md",
+    "derived": "CP1–8 restore only reflected temporal plaquette pairs at the two cuts from an exact tree anchor. The marked interiors stay at full coupling. Midpoint recentering removes the two near-mark score slots on this alternative path. A sparse transverse tree family is paid. The SU(2) calculation includes simultaneous first-cycle response and the shared-path mixed derivative at zero chord coupling.",
+    "remaining": "The signed accumulated shared-cycle response relative to D remains open, especially short overlaps at full coupling. No B2/L5 promotion. Both Clay flags false.",
+    "validation": "17,492 new exact controls and 17,606 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

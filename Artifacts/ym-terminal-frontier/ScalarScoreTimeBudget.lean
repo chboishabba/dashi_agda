@@ -1664,3 +1664,21 @@ theorem shiftedScoreTangent (a b c r : ℝ) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG128 CP2. Common midpoint centering for two reflected products.
+x and y are the uncentered expectations, a and b the mark means. -/
+theorem cutPairMidpoint (x y a b : ℝ) :
+    (y - 2*((a+b)/2)*b + ((a+b)/2)^2) -
+    (x - 2*((a+b)/2)*a + ((a+b)/2)^2) =
+    (y-b^2)-(x-a^2) := by
+  ring
+
+/-- CP3 in denominator-cleared form. -/
+theorem cutPairSecant (u v u' v' e r r' : ℝ)
+    (h : r*(v+e)=u+e) (h' : r'*(v'+e)=u'+e) :
+    (r'-r)*(v'+e) = (u'-u)-r*(v'-v) := by
+  linear_combination h' - h
+
+end DASHI.YM.ScalarScoreTime
