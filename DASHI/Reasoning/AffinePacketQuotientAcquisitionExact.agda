@@ -203,3 +203,85 @@ module Affine {Context : Set} {Arrow : Context → Context → Set}
 
   module Acquisition = P.FibreCompleteImage fine coarse
     (λ c → L.apply (obs c)) commute cover lift
+
+
+------------------------------------------------------------------------
+-- Direct affine allowed-set pruning: a nonempty affine candidate is
+-- represented by a linear observation equation and one actual point.
+-- Exact incoming support is an image-subspace membership problem,
+-- not an enumeration of the candidate's points.
+------------------------------------------------------------------------
+module AffineAllowed {Context : Set} {Arrow : Context → Context → Set}
+    (dim eqDim : Context → Nat)
+    (linear : ∀ {c d} → Arrow c d →
+      L.F3LinearMap (V.syndromeSpace (dim c)) (V.syndromeSpace (dim d)))
+    (offset : ∀ {c d} → Arrow c d → V.V (dim d))
+    (equation : (c : Context) →
+      L.F3LinearMap (V.syndromeSpace (dim c)) (V.syndromeSpace (eqDim c)))
+    (rhs : (c : Context) → V.V (eqDim c))
+    (point : (c : Context) → V.V (dim c))
+    (pointValid : (c : Context) → L.apply (equation c) (point c) ≡ rhs c) where
+
+  map : ∀ {c d} → Arrow c d → V.V (dim c) → V.V (dim d)
+  map a x = V.addV (offset a) (L.apply (linear a) x)
+
+  fine : U.ContextDiagram Context Arrow (λ c → V.V (dim c))
+  fine = record { transport = map }
+
+  module Packet = P.PacketTheory fine
+
+  allowed : Packet.SubsetFamily
+  allowed c x = L.apply (equation c) x ≡ rhs c
+
+  translate : ∀ {c d} (a : Arrow c d) (x u : V.V (dim c)) →
+    map a (V.addV x u) ≡ V.addV (map a x) (L.apply (linear a) u)
+  translate a x u = trans (cong (V.addV (offset a)) (L.preservesAdd (linear a) x u))
+    (sym (addAssoc (offset a) (L.apply (linear a) x) (L.apply (linear a) u)))
+
+  Incoming : ∀ {c d} → Arrow c d → V.V (dim d) → Set
+  Incoming {c} a y = L.Member (restrictedImage (linear a) (L.kernel (equation c)))
+    (V.minusV y (map a (point c)))
+
+  toIncoming : ∀ {c d} (a : Arrow c d) (y : V.V (dim d)) →
+    Σ (V.V (dim c)) (λ x → allowed c x × (map a x ≡ y)) →
+    Incoming a y
+  toIncoming {c} a y (x , (hx , eq)) =
+    V.minusV x (point c) ,
+      (sameCodeDifference (equation c) (point c) x (trans (pointValid c) (sym hx)) ,
+       V.uniqueRight
+         (trans (sym (translate a (point c) (V.minusV x (point c))))
+           (trans (cong (map a) (V.restoreV (point c) x)) eq)))
+
+  fromIncoming : ∀ {c d} (a : Arrow c d) (y : V.V (dim d)) →
+    Incoming a y →
+    Σ (V.V (dim c)) (λ x → allowed c x × (map a x ≡ y))
+  fromIncoming {c} a y (u , (hu , eq)) =
+    V.addV (point c) u ,
+      (trans (L.preservesAdd (equation c) (point c) u)
+        (trans (cong (V.addV (L.apply (equation c) (point c))) hu)
+          (trans (addRightZero (L.apply (equation c) (point c))) (pointValid c))) ,
+       trans (translate a (point c) u)
+         (trans (cong (V.addV (map a (point c))) eq)
+           (V.restoreV (map a (point c)) y)))
+
+  -- Existing Prune, expressed by linear equations and image membership.
+  Equations : Packet.SubsetFamily
+  Equations c x = allowed c x ×
+    ((∀ {b} (a : Arrow b c) → Incoming a x) ×
+     (∀ {d} (a : Arrow c d) → allowed d (map a x)))
+
+  pruneToEquations : (c : Context) (x : V.V (dim c)) →
+    Packet.Prune allowed c x → Equations c x
+  pruneToEquations c x (hx , (ins , outs)) =
+    hx , ((λ a → toIncoming a x (ins a)) , outs)
+
+  equationsToPrune : (c : Context) (x : V.V (dim c)) →
+    Equations c x → Packet.Prune allowed c x
+  equationsToPrune c x (hx , (ins , outs)) =
+    hx , ((λ a → fromIncoming a x (ins a)) , outs)
+
+-- A matrix receiver realizes these image predicates by annihilator
+-- equations and uses RREF to intersect the constraints. Empty affine
+-- candidates are terminal infeasibility certificates for nonempty
+-- packets. The rank bound and finite computation are separate from
+-- these constructive membership equivalences.
