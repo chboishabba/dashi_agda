@@ -157,8 +157,34 @@ function phaseConnectedCampaign(C,K,H,A){
  return stats
 }
 
-module.exports={solve,campaign,coverFallback,affineCampaign,sparseCampaign,policyCampaign,rankContractCampaign,postingLedgerCampaign,phaseConnectedCampaign};
-if(require.main===module&&process.argv.includes("--phase-connected"))console.log(JSON.stringify(phaseConnectedCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+
+function highDegreeCookCampaign(C,K,H,A){
+ let seed=318,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const stats={cases:0,exhaustiveAssignments:0,inhabited:0,plainWitnesses:0,pivotWitnesses:0,plainWork:0,pivotWork:0,pivotSelections:0,cap:1500000};
+ for(let t=0;t<80;t++){
+  let n=2+rnd(6),fs=[];
+  for(let j=0;j<3+rnd(7);j++){
+   let a=[2,rnd(n)],b=[2,rnd(n)];fs.push([7,rnd(2)?a:[5,a],rnd(2)?b:[5,b]])
+  }
+  const Q=C.lower(C.encode(fs.reduce((a,b)=>[6,a,b]))),vs=[...new Set(Q.p.occ)];
+  let sat=false;for(let k=0;k<2**vs.length;k++){
+   if(C.lift(Q,new Map(vs.map((v,j)=>[v,k>>j&1])))!==null)sat=true;
+   stats.exhaustiveAssignments++;
+  }
+  const base=A.coverFallback(Q,C,K,H,1500000,3,true,"early","plain"),
+        pivot=A.coverFallback(Q,C,K,H,1500000,3,true,"early","pivot");
+  if(base.status!==pivot.status||pivot.work>1500000)throw Error("Cook pivot matched outcome");
+  for(const z of [base,pivot])if(z.status==="WITNESS"&&(!sat||C.lift(Q,z.x)===null))throw Error("Cook pivot original replay");
+  stats.cases++;stats.inhabited+=sat;stats.plainWitnesses+=base.status==="WITNESS";
+  stats.pivotWitnesses+=pivot.status==="WITNESS";stats.plainWork+=base.work;
+  stats.pivotWork+=pivot.work;stats.pivotSelections+=pivot.rankReceipt?.steps.filter(x=>x.kind==="phase-pivot").length??0;
+ }
+ return stats
+}
+
+module.exports={solve,campaign,coverFallback,affineCampaign,sparseCampaign,policyCampaign,rankContractCampaign,postingLedgerCampaign,phaseConnectedCampaign,highDegreeCookCampaign};
+if(require.main===module&&process.argv.includes("--pivot-connected"))console.log(JSON.stringify(highDegreeCookCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
+else if(require.main===module&&process.argv.includes("--phase-connected"))console.log(JSON.stringify(phaseConnectedCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module&&process.argv.includes("--posting-ledger"))console.log(JSON.stringify({small:rankContractCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports),cycles:postingLedgerCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)}));
 else if(require.main===module&&process.argv.includes("--rank-contract"))console.log(JSON.stringify(rankContractCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
 else if(require.main===module&&process.argv.includes("--policies"))console.log(JSON.stringify(policyCampaign(require("./check_pnp_canonical_cook_cover_20261210.js"),require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_rooted_hypergraph_trade_20261208.js"),module.exports)));
