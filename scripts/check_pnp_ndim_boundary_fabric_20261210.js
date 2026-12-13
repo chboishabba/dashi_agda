@@ -170,7 +170,7 @@ function campaign(){
 function liveFold(rows,cols,cap=1000000,options={}){
  const W=1+Math.ceil((rows+cols.length)/32),limit=options.maxStates??4096;
  let work=0,peak=1,states=0,edges=0,merges=0,retired=0,groups=[],discovery=0;
- const pay=(n=1)=>{if(work+n>cap)throw "budget";work+=n};
+ const pay=(n=1)=>{if(work+n>cap)throw "budget";if(options.externalPay)options.externalPay(n);work+=n};
  const result=(status,extra={})=>({status,work,peak,states,edges,merges,retired,groups:groups.length,discovery,...extra});
  try{
   ck(Number.isSafeInteger(rows)&&rows>=0&&Number.isSafeInteger(limit)&&limit>=1,"live admission");
@@ -221,6 +221,37 @@ function liveFold(rows,cols,cap=1000000,options={}){
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
   }
   discovery=work;
+
+  // Regional boundary-image inclusion. Keep the original boundary payment
+  // alive even after its final owner is processed. A single representative
+  // for each (payment mask, desired-mode bit) is sufficient for this consumer.
+  // Other history-dependent consumers still use the complete archive.
+  if(options.profile){
+   const B=BigInt(options.profile.boundary),target=options.profile.target;
+   ck(!(B&~all)&&Number.isInteger(target)&&target>=0&&target<cols.length,"regional profile admission");
+   let D=new Map([[0n,0n]]);
+   for(const g of groups){
+    let next=new Map(),p=bit(g.j);
+    for(const [k,w] of D){pay(W);states++;let m=k>>1n,flag=k&1n;
+     const choices=m&p?[-1]:(p&B?[-1,...g.vs]:g.vs);pay(choices.length);
+     for(const v of choices){pay(W);let u=v<0?0n:cols[v];if(m&u)continue;
+      let c=m|u;if(g.ret&~B&~c)continue;
+      let key=((c&(g.keep|B))<<1n)|(v===target?1n:flag);edges++;
+      if(!next.has(key)){if(next.size>=limit)throw "states";pay(W);next.set(key,w|(v<0?0n:bit(v)))}else merges++
+     }
+    }
+    D=next;peak=Math.max(peak,D.size);if(!D.size)break
+   }
+   let parent=new Map(),child=new Map();
+   for(const [k,w] of D){pay(W);let paid=k>>1n;ck(!(paid&~B),"regional terminal boundary");
+    let seen=0n;for(let v=0;v<cols.length;v++){pay(W);if(w&bit(v)){ck(!(seen&cols[v]),"regional replay overlap");seen|=cols[v]}}
+    ck(seen===(all&~B|paid)&&(!(k&1n)||!!(w&bit(target))),"regional original replay");
+    if(!parent.has(paid))parent.set(paid,w);if(k&1n)child.set(paid,w)
+   }
+   let missing=[];for(const k of parent.keys()){pay(W);if(!child.has(k))missing.push(String(k))}
+   return result("PROFILE",{productive:!missing.length,parent:[...parent].map(([k,w])=>[String(k),String(w)]),child:[...child].map(([k,w])=>[String(k),String(w)]),missing})
+  }
+
   // Endpoint-directed existence: pull one continuation only when the
   // consumer asks for one witness. Full history/count mode never takes
   // this route. Memoize only completely explored empty suffix keys.
