@@ -139,3 +139,38 @@ blockedNeighbourNoGo {Variable} {Column} {r} columns excess selected row right
             (proj₂ (chosenNeighbour j)))
           (proj₁ (proj₂ (cover i))) (proj₁ (proj₂ (cover j)))
 
+
+
+-- Fixed-pair transfer barrier: a checked original slot/colour
+-- incidence chart, not a global constraint on every original cover.
+fixedPairColourNoGo : ∀ {Owner Column Colour : Set} {r : Nat}
+  (colours : Carrier.CompleteFiniteCarrier Colour) →
+  PHP.carrierSize (Carrier.allNodes colours) < r →
+  (slot : Fin.Fin r → Owner) →
+  (slotInjective : ∀ i j → slot i ≡ slot j → i ≡ j) →
+  (left right : Column → Owner) →
+  (pair : Owner → Owner) →
+  (admitted : Column → Set) →
+  (localColour : ∀ i e → admitted e → left e ≡ slot i →
+    right e ≡ pair (slot i) → Colour) →
+  (choose : Owner → Column) →
+  (chosenAdmitted : ∀ a → admitted (choose a)) →
+  (leftExact : ∀ a → left (choose a) ≡ a) →
+  (rightExact : ∀ a → right (choose a) ≡ pair a) →
+  (colourCapacity : ∀ i j
+    (hi : admitted (choose (slot i))) (hj : admitted (choose (slot j)))
+    (li : left (choose (slot i)) ≡ slot i)
+    (lj : left (choose (slot j)) ≡ slot j)
+    (ri : right (choose (slot i)) ≡ pair (slot i))
+    (rj : right (choose (slot j)) ≡ pair (slot j)) →
+    localColour i (choose (slot i)) hi li ri ≡
+    localColour j (choose (slot j)) hj lj rj → slot i ≡ slot j) → ⊥
+fixedPairColourNoGo colours excess slot slotInjective left right pair admitted
+  localColour choose chosenAdmitted leftExact rightExact colourCapacity =
+  noCarrierInjection colours excess
+    (λ i → localColour i (choose (slot i)) (chosenAdmitted (slot i))
+      (leftExact (slot i)) (rightExact (slot i)))
+    (λ i j same → slotInjective i j
+      (colourCapacity i j (chosenAdmitted (slot i)) (chosenAdmitted (slot j))
+        (leftExact (slot i)) (leftExact (slot j))
+        (rightExact (slot i)) (rightExact (slot j)) same))
