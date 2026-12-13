@@ -229,3 +229,65 @@ lossNoPacket p with L.inhabited p U.origin
 ... | tt , member with L.backward p U.sendFalse true
       (L.forward p U.sendTrue tt member)
 ... | tt , (pre , eq) = U.falseNotTrue eq
+
+------------------------------------------------------------------------
+-- Least source-generated coherent packet (reversible-path case).
+-- Reuse the existing path and packet owners. No finiteness assumption.
+-- Unlike stable pruning, this grows only from an explicitly selected
+-- source seed. Return paths must actually undo the edge on its target
+-- fibre; reachability alone is insufficient (lossNoPacket above).
+------------------------------------------------------------------------
+module RootOrbit {Context : Set} {Arrow : Context → Context → Set}
+    {Fibre : Context → Set}
+    (D : U.ContextDiagram Context Arrow Fibre)
+    (root : Context) (seed : Fibre root)
+    (out : (c : Context) → U.TransportPath Arrow root c)
+    (back : ∀ {c d} → Arrow c d → U.TransportPath Arrow d c)
+    (undo : ∀ {c d} (a : Arrow c d) (y : Fibre d) →
+      U.transport D a (U.pathMap D (back a) y) ≡ y) where
+
+  module P = PacketTheory D
+
+  Reach : P.SubsetFamily
+  Reach c x = Σ (U.TransportPath Arrow root c)
+    (λ p → U.pathMap D p seed ≡ x)
+
+  rootMember : Reach root seed
+  rootMember = U.stay , refl
+
+  transportReach : ∀ {c d} (a : Arrow c d) (x : Fibre c) →
+    Reach c x → Reach d (U.transport D a x)
+  transportReach a x (p , eq) =
+    U.extendPath p a ,
+      trans (U.extendPathLaw D p a seed) (cong (U.transport D a) eq)
+
+  reachAlong : ∀ {c d} (p : U.TransportPath Arrow c d) (x : Fibre c) →
+    Reach c x → Reach d (U.pathMap D p x)
+  reachAlong U.stay x h = h
+  reachAlong (U.step a p) x h =
+    reachAlong p (U.transport D a x) (transportReach a x h)
+
+  generatedPacket : P.CoherentPacket
+  generatedPacket = record
+    { Member = Reach
+    ; inhabited = λ c → U.pathMap D (out c) seed , (out c , refl)
+    ; forward = transportReach
+    ; backward = λ a y h →
+        U.pathMap D (back a) y ,
+        (reachAlong (back a) y h , undo a y)
+    }
+
+  memberAlong : (Q : P.CoherentPacket) → ∀ {c d}
+    (p : U.TransportPath Arrow c d) (x : Fibre c) →
+    P.Member Q c x → P.Member Q d (U.pathMap D p x)
+  memberAlong Q U.stay x h = h
+  memberAlong Q (U.step a p) x h =
+    memberAlong Q p (U.transport D a x) (P.forward Q a x h)
+
+  -- Least by membership inclusion, not by cardinality or proof equality.
+  least : (Q : P.CoherentPacket) → P.Member Q root seed →
+    (c : Context) (x : Fibre c) → Reach c x → P.Member Q c x
+  least Q h c x (p , refl) = memberAlong Q p seed h
+
+  -- Exact path witnesses provide a genealogy for every member.
+  -- This is not an efficient search theorem for arbitrary infinite graphs.
