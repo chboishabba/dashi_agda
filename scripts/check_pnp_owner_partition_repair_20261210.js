@@ -143,7 +143,17 @@ function makeDual(sup,R,V,pay,options,weighted){
      }catch(e){if(e!==cut)throw e}
     }
     if(!a||a.debt)a=engine.exchange(k,coords,A,p,q,z.chosen,charge,options.rootExchange.length,options.rootExchange.plateau??0);stats.exchangeMoves+=a.moves;stats.exchangeNeutralMoves+=a.neutralMoves??0;stats.exchangeNeutralProbes+=a.neutralProbes??0;if(!a.debt){stats.exchangeWitness++;stats.dualRootWitness++;return a.chosen}}catch(e){if(e!==stop)throw e}}
-  }return null
+  }
+  // Optional fallback AFTER the previous complete root exchange policy.
+  // Retain original triples, charge every attempted projection/fibre.
+  if(options.rootExchange?.activation){
+   let allowance=options.rootExchange.cap,stop=Symbol();
+   try{
+    const z=require('./check_pnp_collective_activation_boundary_20261213.js').branchingSolve(k,coords,A,(n=1)=>{if(n>allowance)throw stop;spend(n);allowance-=n});
+    if(z.status==="WITNESS"){stats.dualRootWitness++;return z.chosen}
+   }catch(e){if(e!==stop)throw e}
+  }
+  return null
  }
  function inspect(active,live,chosen,remain,nodes,deg){
   if(!allows(chosen)||options.floor&&!floor(active,live,deg))return {dead:true};
