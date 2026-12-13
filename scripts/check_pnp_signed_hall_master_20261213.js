@@ -17,9 +17,9 @@ function run(a,opt,limit=1e8){let w=0,z,stop=Symbol();try{z=solve(a.k,a.T,a.A,0,
  if(z.status==="WITNESS"){let C=Array.from({length:3},()=>Array(a.k).fill(0));for(const j of z.chosen){if(!a.A.includes(j))throw Error("source");for(let t=0;t<3;t++)C[t][a.T[j][t]]++}if(!C.every(c=>c.every(v=>v===1)))throw Error("external replay")}
  return {...z,work:w}
 }
-const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true}];
-function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0}))}
-function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0}
+const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true}];
+function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0,projection:0,projectionNodes:0}))}
+function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0;R.projection+=z.projectionWork||0;R.projectionNodes+=z.projectionNodes||0}
 let S={sources:[0,0],inhabited:[0,0],visits:0,results:[totals(),totals()],cap:0};
 for(let i=0;i<2400;i++){let p=Number(i>=1200),a=make(2+rnd(8),p),[sat,v]=exact(a);S.sources[p]++;S.inhabited[p]+=sat;S.visits+=v;
  let Z=opts.map(o=>run(a,o));for(let j=0;j<Z.length;j++){if((Z[j].status==="WITNESS")!==sat)throw Error("truth "+i);record(S.results[p][j],Z[j])}
@@ -78,7 +78,7 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let adj=Array.from({length:n},()=>[]);for(const [a,b,c] of sets){adj[a].push(b,c);adj[b].push(a,c);adj[c].push(a,b)}
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
-  let a=x3c(n,sets);for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===3)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
+  let a=x3c(n,sets);for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
 return {S,grow,X,planted,regular,unplanted,wide};
