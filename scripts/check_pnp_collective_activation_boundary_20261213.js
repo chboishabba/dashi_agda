@@ -121,6 +121,58 @@ function positiveHallProjection(n,rows,matching,pay,stats,opt){
  return matching(x)
 }
 
+
+// Joint normal/Hall contraction. The state is the retained F3 syndrome
+// (one or two exact source normals); the value is minimum integer Hall
+// payment. No compatible mode assignments are enumerated.
+function normalHallWindow(rows,cut,bits,pay){
+ const rank=rows.length;ck(rank===1||rank===2,"normal window rank");
+ const S=3**rank,coef=new Map(),weights=new Map(),support=new Set();let target=0,scale=1;
+ for(const row of rows){pay();target+=scale*mod(1-row.base);for(const [i,v] of row.d){pay();let c=mod(v);if(c){support.add(i);coef.set(i,(coef.get(i)||0)+scale*c)}}scale*=3}
+ for(const [l,w] of cut.terms){pay();const i=l>>1;ck(!weights.has(i),"one signed term per mode");support.add(i);weights.set(i,[l&1,w])}
+ const vars=[...support],m=vars.length;pay(m);
+ function add(a,b){let v=0,p=1;for(let j=0;j<rank;j++){pay();v+=p*mod(a%3+b%3);a=Math.floor(a/3);b=Math.floor(b/3);p*=3}return v}
+ function sub(a,b){let v=0,p=1;for(let j=0;j<rank;j++){pay();v+=p*mod(a%3-b%3);a=Math.floor(a/3);b=Math.floor(b/3);p*=3}return v}
+ let F=Array.from({length:m+1},()=>Array(S).fill(Infinity)),B=Array.from({length:m+1},()=>Array(S).fill(Infinity));pay(2*(m+1)*S);F[0][0]=0;B[m][0]=0;
+ function cost(i,b){const w=weights.get(i);return w&&w[0]===b?w[1]:0}
+ function allowed(i,b){return bits[i]<0||bits[i]===b}
+ for(let j=0;j<m;j++){let i=vars[j],a=coef.get(i)||0;for(let s=0;s<S;s++)for(let b=0;b<2;b++){pay();if(allowed(i,b)){let t=b?add(s,a):s;F[j+1][t]=Math.min(F[j+1][t],F[j][s]+cost(i,b))}}}
+ for(let j=m-1;j>=0;j--){let i=vars[j],a=coef.get(i)||0;for(let s=0;s<S;s++)for(let b=0;b<2;b++){pay();if(allowed(i,b)){let t=b?add(s,a):s;B[j][t]=Math.min(B[j][t],B[j+1][s]+cost(i,b))}}}
+ const floor=F[m][target],forced=[],profiles=[];
+ if(floor>cut.cap)return {dead:true,floor,forced,profiles};
+ for(let j=0;j<m;j++){let i=vars[j],a=coef.get(i)||0,mins=[Infinity,Infinity];if(bits[i]>=0)continue;
+  for(let b=0;b<2;b++){let t=b?sub(target,a):target;for(let s=0;s<S;s++){pay();mins[b]=Math.min(mins[b],F[j][s]+cost(i,b)+B[j+1][sub(t,s)])}}
+  if(mins[0]>cut.cap)forced.push([i,1]);if(mins[1]>cut.cap)forced.push([i,0]);profiles.push([i,...mins])
+ }
+ return {dead:false,floor,forced,profiles}
+}
+// Sparse source attachment: only windows incident to the actual cut.
+// Keep bounded local discovery budget, never publish a negative on refusal.
+function normalHallClosure(n,rows,cuts,pay,stats,opt){
+ let post=Array.from({length:n},()=>[]);pay(n);
+ for(let j=0;j<rows.length;j++)for(const [i,v] of rows[j].d){pay();if(mod(v))post[i].push(j)}
+ let bits=Array(n).fill(-1),windows=0,forced=0,dead=false,spent=0,stop=Symbol(),limit=opt.normalHallCap??100000;
+ ck(Number.isSafeInteger(limit)&&limit>=0,"normal Hall cap");
+ let charge=(v=1)=>{if(spent+v>limit)throw stop;pay(v);spent+=v};
+ let keys=new Set();
+ try{
+  for(const cut of cuts){
+   charge();let ids=new Set();for(const [l] of cut.terms)for(const j of post[l>>1]){charge();ids.add(j)}
+   let list=[...ids];charge(list.length);if(!list.length)continue;
+   // At most four source-incident normals per cut, plus their pairs.
+   // This is a bounded admission policy, not exhaustive normal discovery.
+   let sample=list.slice(0,4);for(let a=0;a<sample.length;a++)for(let b=a;b<sample.length;b++){
+    charge();let R=a===b?[rows[sample[a]]]:[rows[sample[a]],rows[sample[b]]],z=normalHallWindow(R,cut,bits,charge);windows++;
+    if(z.dead){dead=true;break}
+    for(const [i,v] of z.forced){charge();if(bits[i]<0){bits[i]=v;forced++}}
+   }if(dead)break
+  }
+ }catch(e){if(e!==stop)throw e}
+ stats.normalHallWindows=windows;stats.normalHallForced=forced;stats.normalHallWork=spent;stats.normalHallDead=dead;
+ let binary=[];for(let i=0;i<n;i++){pay();if(bits[i]>=0)binary.push([2*i+bits[i]])}
+ return {dead,binary}
+}
+
 function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[],preClauses=[]){
  let cuts=[],clauses=[],keys=new Set(),max=opt.masterNodes??4096,rounds=opt.hallRounds??128;
  ck(Number.isSafeInteger(max)&&max>=1&&max<=100000&&Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=4096,"Hall master limits");
@@ -234,6 +286,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
   let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[];
   if(opt.affineHall&&I.rows.length){let z=affineHall(n,I.rows,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
   if(opt.coverProjection){let a=positiveHallProjection(n,I.rows,matching,pay,stats,opt);if(a)return replay(a)}
+  if(opt.normalHall&&I.rows.length){let z=normalHallClosure(n,I.rows,I.cuts,pay,stats,opt);if(z.dead)return result("UNKNOWN",{reason:"joint normal Hall contradiction"});binary=binary.concat(z.binary)}
   let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,I.cuts,binary);
   return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
  }
@@ -435,5 +488,5 @@ function denseCampaign(O,L){
   rows.push({k:a.k,t:a.t,work,status:z.status,root});
  }return rows
 }
-module.exports={solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
+module.exports={normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
 if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true),multi:multiCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));
