@@ -16,6 +16,7 @@ import DASHI.Core.AttributedSourceCore as Attr
 import DASHI.Interop.SLRCanonicalEvidenceSubstrateExact as E
 import DASHI.Interop.SLRSharedEvidenceReducerExact as Reducer
 import DASHI.Education.DigitalESDOpenAxisStudyPartWorldExact as W
+import DASHI.Education.DigitalESDSLRSourceReviewBridgeExact as SLR
 import DASHI.Reasoning.PredicateNormalFormEvidenceAuditExact as PNF
 import DASHI.Core.AffectedDependencyClosureExact as Dep
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
@@ -58,6 +59,8 @@ record CitationUse (scope : W.StudyWorldScope) : Set where
     statementPull : PartPull scope citingStudy citingPart
     referencePull : PartPull scope citingStudy referencePart
     sameCitingRevision : revision statementPull ≡ revision referencePull
+    occurrencePull : PartPull scope citingStudy citingPart
+    occurrenceRevision : revision occurrencePull ≡ revision statementPull
     citationOccurrence : String
     statement : PNF.PredicateNormalAssertion
     obligation : PNF.AssertionObligation
@@ -78,7 +81,10 @@ record TargetReentry {scope : W.StudyWorldScope} (use : CitationUse scope)
   field
     targetPart : W.Part scope (referencedStudy use)
     target : PartPull scope (referencedStudy use) targetPart
+    -- Resolves must check the exact citing occurrence, reference entry,
+    -- intended link and target identity. The typed request alone is not that check.
     resolves : Resolves use (manifestation target)
+    citingLocates : Locates (spanOf (statementPull use)) (statement use)
     citedStatement : PNF.PredicateNormalAssertion
     locates : Locates (spanOf target) citedStatement
 open TargetReentry public
@@ -94,6 +100,12 @@ record ReviewedReentry {scope : W.StudyWorldScope} {use : CitationUse scope}
   field
     review : W.ReviewedPartAxisEvidence scope (referencedStudy use) (targetPart entry) axis
     exactReviewedSpan : E.observationSpan (W.canonicalObservation review) ≡ spanOf (target entry)
+    exactReviewedManifestation :
+      SLR.FullTextArtifactReceipt.canonicalManifestation
+        (SLR.SLRSourceReviewPacket.fullText (W.packet review)) ≡ manifestation (target entry)
+    exactReviewedRevision :
+      SLR.FullTextArtifactReceipt.canonicalSourceRevision
+        (SLR.SLRSourceReviewPacket.fullText (W.packet review)) ≡ revision (target entry)
 open ReviewedReentry public
 
 -- A review at the exact passage is still not an inferential bridge from
