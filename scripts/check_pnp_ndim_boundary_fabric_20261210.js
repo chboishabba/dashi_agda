@@ -199,35 +199,60 @@ function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
  // Retire a private row only if it is paid; forget its bit afterwards.
  function retire(a,r){pay();if(!a)return 0;return cached("r:"+a+":"+r,()=>{let s=v(a);if(s>r)return 0;let [,x,y]=nodes[a];if(s===r)return y;return make(s,retire(x,r),retire(y,r))})}
  function member(a,mask){while(a>=2){pay(W);let [r,x,y]=nodes[a],b=1n<<BigInt(ordinal[r]);if(mask&b){mask^=b;a=y}else a=x}pay(W);return a===1&&mask===0n}
- const B=BigInt(options.symbolicProfile?.boundary??0),target=options.symbolicProfile?.target??-1;
+ const context=options.symbolicContext??null;
+ let D=null,E=null,IB=all,EB=0n,B=BigInt(options.symbolicProfile?.boundary??0),target=options.symbolicProfile?.target??-1;
+ if(context){
+  target=context.target;D=new Set(context.interior);E=new Set();pay(D.size+cols.length);
+  ck(D.size>0&&D.size<cols.length&&D.has(target),"symbolic context partition");
+  let inside=0n,outside=0n;for(let i=0;i<cols.length;i++){pay(W);if(D.has(i))inside|=cols[i];else{E.add(i);outside|=cols[i]}}
+  ck([...D].every(i=>Number.isInteger(i)&&i>=0&&i<cols.length),"symbolic context ids");
+  B=inside&outside;IB=inside&~B;EB=outside&~B;
+ }else IB=all&~B;
  ck(!(B&~all)&&Number.isInteger(target)&&target>=-1&&target<cols.length,"symbolic boundary admission");
- const retireRows=groups.map(g=>{let a=[];for(let t=g.ret&~B;t;){pay(W);let b=t&-t;t^=b;a.push(rank[b.toString(2).length-1])}return a});
- function run(pin){
+ function intersect(a,b){pay();if(!a||!b)return 0;if(a===b)return a;if(a>b)[a,b]=[b,a];
+  return cached("i:"+a+":"+b,()=>{let r=v(a),s=v(b);if(r<s)return intersect(nodes[a][1],b);if(s<r)return intersect(a,nodes[b][1]);return make(r,intersect(nodes[a][1],nodes[b][1]),intersect(nodes[a][2],nodes[b][2]))})
+ }
+ // Complement the actual boundary payment, not the Boolean truth of the
+ // entire family. Toggle exactly the original shared row coordinates.
+ function toggle(a,r){pay();if(!a)return 0;return cached("t:"+a+":"+r,()=>{let s=v(a);if(s>r)return make(r,0,a);let [,x,y]=nodes[a];if(s===r)return make(r,y,x);return make(s,toggle(x,r),toggle(y,r))})}
+ function sample(a){ck(a!==0,"sample empty family");let b=0n;while(a>=2){pay(W);let [r,x,y]=nodes[a];if(x)a=x;else{b|=1n<<BigInt(ordinal[r]);a=y}}ck(a===1,"sample terminal");return b}
+ function run(pin,side=null,privateRows=IB){
+  const retireRows=groups.map(g=>{let a=[];for(let t=g.ret&privateRows;t;){pay(W);let b=t&-t;t^=b;a.push(rank[b.toString(2).length-1])}return a});
   let root=1,stages=[root],pinned=false;
   for(let j=0;j<groups.length;j++){
-   let g=groups[j],required=pin>=0&&g.vs.includes(pin);pay(1+g.vs.length);if(required)pinned=true;
-   let next=required?0:root; // skip is legal until original row retirement
-   for(let i of required?[pin]:g.vs){pay();let z=root;for(let r of rsets[i]){pay();z=add(z,rank[r]);if(!z)break}next=join(next,z);transitions++}
+   let g=groups[j],vs=side?g.vs.filter(i=>{pay();return side.has(i)}):g.vs,required=pin>=0&&vs.includes(pin);pay(1+vs.length);if(required)pinned=true;
+   let next=required?0:root;
+   for(let i of required?[pin]:vs){pay();let z=root;for(let r of rsets[i]){pay();z=add(z,rank[r]);if(!z)break}next=join(next,z);transitions++}
    for(let r of retireRows[j]){pay();next=retire(next,r);if(!next)break}
    root=next;stages.push(root);peakRoots=Math.max(peakRoots,nodes.length);
    if(!root)break
   }
-  if(pin>=0&&root)ck(pinned,"symbolic pin owner");return {root,stages,pin}
+  if(pin>=0&&root)ck(pinned,"symbolic pin owner");return {root,stages,pin,side,privateRows}
  }
  function reopen(run,mask){
-  ck(!(mask&~B)&&member(run.root,mask),"symbolic requested signature");
+  const requested=mask;ck(!(mask&~B)&&member(run.root,mask),"symbolic requested signature");
   let w=0n;
   for(let j=groups.length-1;j>=0;j--){
-   let g=groups[j],c=mask|(g.ret&~B),required=run.pin>=0&&g.vs.includes(run.pin);pay(W+g.vs.length);
-   let hit=false;for(let i of required?[run.pin]:[-1,...g.vs]){pay(W);let u=i<0?0n:cols[i];if((u&c)!==u)continue;
+   let g=groups[j],c=mask|(g.ret&run.privateRows),vs=run.side?g.vs.filter(i=>{pay();return run.side.has(i)}):g.vs,required=run.pin>=0&&vs.includes(run.pin);pay(W+vs.length);
+   let hit=false;for(let i of required?[run.pin]:[-1,...vs]){pay(W);let u=i<0?0n:cols[i];if((u&c)!==u)continue;
     if(member(run.stages[j],c^u)){mask=c^u;if(i>=0)w|=1n<<BigInt(i);hit=true;break}}
    ck(hit,"symbolic traceback")
   }ck(mask===0n,"symbolic origin");let seen=0n;
-  for(let i=0;i<cols.length;i++){pay(W);if(w>>BigInt(i)&1n){ck(!(seen&cols[i]),"symbolic original overlap");seen|=cols[i]}}
-  ck((seen&~B)===(all&~B)&&(run.pin<0||!!(w>>BigInt(run.pin)&1n)),"symbolic original replay");return {witness:String(w),paid:String(seen&B)}
+  for(let i=0;i<cols.length;i++){pay(W);if(w>>BigInt(i)&1n){ck((!run.side||run.side.has(i))&&!(seen&cols[i]),"symbolic original overlap");seen|=cols[i]}}
+  ck(seen===(run.privateRows|requested)&&(run.pin<0||!!(w>>BigInt(run.pin)&1n)),"symbolic original replay");return {witness:String(w),paid:String(seen&B)}
  }
- let parent=run(-1),child=target>=0?run(target):null;
+ let parent=run(-1,D),child=target>=0?run(target,D):null;
  let stat=()=>({diagramNodes:nodes.length,diagramHits:hits,diagramMemo:memo.size,diagramTransitions:transitions,diagramPeak:peakRoots,diagramOrder:order});
+ if(context){
+  let ext=run(-1,E,EB),compatible=ext.root;
+  for(let t=B;t;){pay(W);let b=t&-t;t^=b;compatible=toggle(compatible,rank[b.toString(2).length-1])}
+  let P=intersect(parent.root,compatible),Q=intersect(child.root,compatible);
+  let answer=null,childAnswer=null;
+  function complete(run,root){if(!root)return null;let b=sample(root),a=reopen(run,b),e=reopen(ext,B^b),w=BigInt(a.witness)|BigInt(e.witness),seen=0n;
+   for(let i=0;i<cols.length;i++){pay(W);if(w>>BigInt(i)&1n){ck(!(seen&cols[i]),"context global overlap");seen|=cols[i]}}ck(seen===all,"context global replay");return {witness:String(w),boundary:String(b)}}
+  if(context.witness){answer=complete(parent,P);childAnswer=complete(child,Q)}
+  return {status:"SYMBOLIC_CONTEXT",productive:P===Q,inhabited:!!P,childInhabited:!!Q,unconditional:parent.root===child.root,answer,childAnswer,...stat()}
+ }
  if(options.symbolicProfile){
   let query=options.symbolicProfile.query,answer=null,childAnswer=null;
   if(query!==undefined){let b=BigInt(query);if(member(parent.root,b))answer=reopen(parent,b);if(child&&member(child.root,b))childAnswer=reopen(child,b)}
@@ -294,7 +319,7 @@ function liveFold(rows,cols,cap=1000000,options={}){
    groups.push({j:best.j,vs:best.vs,ret:before&~future,keep:future});
   }
   discovery=work;
-  if(options.symbolic||options.symbolicProfile){let z=symbolicPayment(rows,cols,groups,rsets,pay,options);let {status,...extra}=z;return result(status,extra)}
+  if(options.symbolic||options.symbolicProfile||options.symbolicContext){let z=symbolicPayment(rows,cols,groups,rsets,pay,options);let {status,...extra}=z;return result(status,extra)}
 
   // Regional boundary-image inclusion. Keep the original boundary payment
   // alive even after its final owner is processed. A single representative
