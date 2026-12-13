@@ -299,5 +299,65 @@ function affineCampaign(){
  }return T
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign()}));
+
+// Third-bank boundary image acquisition. A basis stores ORIGINAL
+// coefficient paths; each dependent column supplies one actual
+// kernel translation. The free coefficients are original columns,
+// so only Boolean free phases are considered by the exact lift.
+function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,dim=0,columns=0,queries=0,boolean=0,overlaps=0,liftRefusals=0,attempted=0;
+ const result=(status,extra={})=>({status,work,rank,free,dim,columns,queries,boolean,overlaps,liftRefusals,attempted,...extra});
+ try{
+  let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),D=[...new Set(third)].filter(i=>!U.has(i)),basis=new Map(),kernels=[],W=1+Math.ceil((S.n+Q.dim+D.length)/32);dim=Q.dim;columns=D.length;pay(D.length);
+  const add=(a,b)=>{pay(W);return add3(a,b)},sub=(a,b)=>{pay(W);return sub3(a,b)};
+  for(let j=0;j<D.length;j++){let v=Q.signature(S.C[D[j]]),trace=[1n<<BigInt(j),0n];
+   for(;;){pay(W);let pivot=(v[0]|v[1])&-(v[0]|v[1]);if(!pivot){kernels.push(trace);free++;break}
+    let p=basis.get(pivot),positive=Boolean(v[0]&pivot);
+    if(!p){if(!positive){v=neg3(v);trace=neg3(trace)}basis.set(pivot,{v,trace});rank++;break}
+    if(positive){v=sub(v,p.v);trace=sub(trace,p.trace)}else{v=add(v,p.v);trace=add(trace,p.trace)}
+   }
+  }
+  let target=Q.target,base=z3;
+  for(;;){pay(W);let p=(target[0]|target[1])&-(target[0]|target[1]);if(!p)break;let q=basis.get(p);if(!q)return result("REFUSED",{reason:"third-bank affine image"});
+   if(target[0]&p){target=sub(target,q.v);base=add(base,q.trace)}else{target=add(target,q.v);base=sub(base,q.trace)}
+  }
+  let masks=D.map(i=>S.C[i].reduce((a,r)=>a|1n<<BigInt(r),0n)),bits=new Map(D.map((_,j)=>[1n<<BigInt(j),j]));pay(D.length*W);
+  function lift(x){pay(W);attempted++;if(x[1])return null;boolean++;let p=x[0],mask=0n,path=[];
+   while(p){pay(W);let b=p&-p;p^=b;let j=bits.get(b);if(mask&masks[j]){overlaps++;return null}mask|=masks[j];path.push(D[j])}
+   let need=Array.from({length:S.n},(_,r)=>Number(!(mask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);if(z.status!=="POINT"){liftRefusals++;return null}
+   let chosen=z.chosen.concat(path),actual=Bidi.replay(S,chosen,pay);ck(chosen.length*3===S.n&&actual.every(i=>i>=0),"third affine original replay");
+   return {chosen,meetPath:path,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,boundaryCoefficient:x.map(String)}
+  }
+  // Try the acquired section first even if the entire kernel cannot
+  // be traversed within this budget. No affine membership promotion.
+  let z=lift(base);if(z)return result("WITNESS",z);
+  let max=opt.maxFree??16;if(free>max)return result("UNKNOWN",{reason:"Boolean kernel dimension"});
+  // Binary free-coordinate Gray traversal, with ternary translation
+  // addition/subtraction and an ORIGINAL Boolean + disjoint lift.
+  let x=base,prior=0;
+  for(let i=1;i<2**free;i++){pay(W);let g=i^(i>>1),d=g^prior,j=31-Math.clz32(d);x=g&d?add(x,kernels[j]):sub(x,kernels[j]);prior=g;
+   z=lift(x);if(z)return result("WITNESS",z)
+  }
+  return result("REFUSED",{reason:"Boolean boundary lift"})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function affineBankCampaign(){
+ let seed=369922,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,hits:0,refused:0,caps:0,affineRefusals:0,booleanRefusals:0,maxFree:0};
+ for(let t=0;t<700;t++){let n=3*(1+rnd(4)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
+  function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
+  let L=packing(),R=packing(),D=C.map((_,i)=>i).filter(()=>rnd(2)),U=[...new Set(L.concat(R,D))],hit=false;
+  for(let a=0;a<2**U.length;a++){T.subsets++;let rows=new Set(),ok=true;for(let j=0;j<U.length;j++)if(a>>j&1)for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}if(ok&&rows.size===n)hit=true}
+  let z=affineBank(S,L,R,D,1e7,{maxFree:20});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"third affine bank oracle");
+  T.hits+=Number(hit);T.refused+=Number(!hit);T.affineRefusals+=Number(z.reason==="third-bank affine image");T.booleanRefusals+=Number(z.reason==="Boolean boundary lift");T.maxFree=Math.max(T.maxFree,z.free);
+  if(z.work){ck(affineBank(S,L,R,D,z.work-1,{maxFree:20}).status==="UNKNOWN","affine bank cap");T.caps++}T.sources++
+ }
+ // Explicit modular false positive: left x,z and right y,w form a
+ // path. Known boundary forces x=w=1, y=z=2 over F3. It has no Boolean
+ // origin predecessor despite exact ternary quotient compatibility.
+ let S=Bidi.source(9,[[0,1,2],[3,4,5],[0,1,3],[4,5,6],[0,1,7],[4,5,8]]),L=[0,1],R=[2,3],D=[4,5],Q=boundaryQuotient(S,L,R),need=Array.from({length:9},(_,i)=>Number(![0,1,4,5,7,8].includes(i)));
+ ck(eq3(add3(Q.signature(S.C[4]),Q.signature(S.C[5])),Q.target),"modular counterexample");ck(knownMeet(S,L,R,need).status==="REFUSED","Boolean predecessor counterexample");let z=affineBank(S,L,R,D,1e6);ck(z.status==="REFUSED"&&z.liftRefusals>0,"guarded affine counterexample");T.modularCounterexample=1;
+ return T
+}
+
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign(),affineBank:affineBankCampaign()}));
