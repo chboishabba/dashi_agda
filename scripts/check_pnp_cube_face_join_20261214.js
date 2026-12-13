@@ -21,7 +21,7 @@ function chart(p,U,pay){
  let inv=B.map(a=>a.slice(r)),forms=A.map(a=>{let out=Array(r).fill(0);for(let j=0;j<r;j++)if(a[j])for(let k=0;k<r;k++){pay();out[k]=mod(out[k]+a[j]*inv[j][k])}return out});
  // Use actual coordinate values z_i=x_{ids[i]}, not unshifted Bt.
  let offset=p.map((v,i)=>{for(let j=0;j<r;j++){pay();v-=forms[i][j]*p[ids[j]]}return mod(v)});
- return {ids,forms,offset,r}
+ return {ids,forms,offset,r,inv}
 }
 // Component factorization and exact integer-weight generating
 // function. Local cells have at most three variables, higher arity
@@ -178,7 +178,7 @@ function affineCover(S,parents,cap=2000000,opt={},externalPay=()=>{}){
   let q=faceGuarded(offset,U,n/3,cap-work,{...opt,originalChart:Q},pay);faceWork=q.work;faceWidth=q.width;
   if(q.status!=="POINT")return result(q.status,{reason:"Boolean integer face lift",facePeak:q.peak});
   let chosen=ids.filter((_,i)=>q.chosen[i]),paid=new Uint8Array(n);pay(n+ids.length);for(let i of chosen)for(let r of C[i]){pay();paid[r]++}
-  ck(chosen.length*3===n&&paid.every(x=>x===1),"original affine face replay");
+  ck(chosen.length*3===n&&paid.every(x=>x===1)&&(opt.pins??[]).every(i=>chosen.includes(i)),"original affine face replay");
   return result("WITNESS",{chosen,count:q.count,basis:Q.ids.map(i=>ids[i]),phaseAddress:q.z})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
@@ -256,6 +256,42 @@ function rankBankCampaign(){
  }return T
 }
 
+
+// Guard actual supplied translation cosets, not their common affine
+// hull. The input representative paths and translation generator
+// paths are retained as opaque provenance; their legality is an
+// upstream obligation. Here coefficient replay is checked exactly.
+function cosetGuarded(reps,U,weight=null,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},classes=0,duplicates=0,faces=0;
+ const result=(status,extra={})=>({status,work,classes,duplicates,faces,...extra});
+ try{
+  let seen=new Set(),count=0n,witness=null;
+  for(let i=0;i<reps.length;i++){
+   let r=reps[i],Q=chart(r.point,U,pay),key=Q.offset.join("");pay(Q.offset.length);
+   if(seen.has(key)){duplicates++;continue}seen.add(key);classes++;
+   let z=faceGuarded(r.point,U,weight,cap-work,{...opt,originalChart:Q},pay);faces+=z.joins;
+   if(z.status==="UNKNOWN")throw stop;
+   if(z.status!=="POINT")continue;count+=BigInt(z.count);
+   if(!witness){let t=Q.inv.map(a=>mod(a.reduce((s,v,j)=>{pay();return s+v*(z.z[j]-r.point[Q.ids[j]])},0)));
+    let x=U.map((a,j)=>mod(r.point[j]+a.reduce((s,v,k)=>{pay();return s+v*t[k]},0)));
+    ck(x.every((v,j)=>v===z.chosen[j]),"actual coset coefficient replay");
+    witness={chosen:x,representative:i,representativePath:r.path,translationCoefficients:t,translationPaths:opt.translationPaths??null}
+   }
+  }
+  return count?result("POINT",{count:String(count),...witness}):result("REFUSED",{count:"0"})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function cosetCampaign(){
+ let seed=369102,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,assignments:0,queries:0,points:0,duplicates:0,caps:0};
+ for(let s=0;s<300;s++){let r=rnd(5),m=r+1+rnd(4),U=Array.from({length:m},(_,i)=>Array.from({length:r},(_,j)=>i<r?Number(i===j):rnd(3))),P=Array.from({length:1+rnd(5)},(_,i)=>({point:Array.from({length:m},()=>rnd(3)),path:[i]}));P.push({point:P[0].point.map((v,i)=>mod(v+(r?U[i][0]:0))),path:["duplicate"]});
+  let points=new Set();for(let p of P)for(let i=0;i<3**r;i++){T.assignments++;let a=i,z=[];for(let j=0;j<r;j++){z.push(a%3);a=Math.floor(a/3)}let x=U.map((u,k)=>mod(p.point[k]+u.reduce((s,v,j)=>s+v*z[j],0)));if(x.every(v=>v<2))points.add(x.join(""))}
+  for(let w of [null,rnd(m+1)]){let q=cosetGuarded(P,U,w,1e7),n=[...points].filter(x=>w===null||Array.from(x,Number).reduce((a,b)=>a+b,0)===w).length;
+   ck(q.status!=="UNKNOWN"&&Number(q.count)===n,"coset weighted exact union");T.queries++;T.points+=Number(n>0);T.duplicates+=q.duplicates;
+   if(q.work){ck(cosetGuarded(P,U,w,q.work-1).status==="UNKNOWN","coset cap");T.caps++}
+  }T.sources++
+ }return T
+}
+
 function structured(){
  let out=[];
  // Connected chain of pair guards excludes adjacent selected bits.
@@ -281,5 +317,5 @@ function campaign(){
   let q=cover({n,C},P,1e7);ck(q.status!=="UNKNOWN"&&(q.status==="WITNESS")===hit,"three face oracle");T.cover++;T.witnesses+=Number(hit);if(q.work){ck(cover({n,C},P,q.work-1).status==="UNKNOWN","face cap");T.caps++}
  }return T
 }
-module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank,rankBankCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign(),rankBank:rankBankCampaign()}));
+module.exports={guarded,faceGuarded,cover,campaign,structured,affineCover,affineCoverCampaign,rankBank,rankBankCampaign,cosetGuarded,cosetCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),structured:structured(),affineCover:affineCoverCampaign(),rankBank:rankBankCampaign(),coset:cosetCampaign()}));
