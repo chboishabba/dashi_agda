@@ -207,18 +207,41 @@ function liftedCampaign(){
   let stop=Symbol(),used=0,refused=false;try{liftedAcquire(k,T,A,0,1,initial,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;S.sources++;
  }return {rows,S};
 }
-function originalCampaign(){
+function profileCampaign(){
+ let seed=369815,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,strict:0,full:0,cuts:0,capChecks:0};
+ for(let t=0;t<900;t++){
+  let k=2+rnd(6),m=rnd(7),bank=[],groups=[],c=Array(k).fill(0),fixed=Array(k).fill(0);
+  for(let g=0;g<m;g++){let from=rnd(k),to=[from];c[from]++;for(let i=0;i<k;i++)if(i!==from&&rnd(3)===0){to.push(i);bank.push({from,to:i,id:g,slot:0})}groups.push({from,to})}
+  for(let i=0;i<rnd(k+1);i++){let z=rnd(k);c[z]++;fixed[z]++}
+  const H=a=>a.reduce((s,x)=>s+Math.max(0,x-1),0);let best=H(c),a=fixed.slice();
+  function go(g){if(g===groups.length){best=Math.min(best,H(a));S.assignments++;return}for(const x of groups[g].to){a[x]++;go(g+1);a[x]--}}
+  go(0);let work=0,z=optimizeTransfers(c,bank,(n=1)=>work+=n);ck(H(z.counts)===best&&z.steps===H(c)-best,"profile optimum");
+  let seen=new Set(z.terminalCut.colours),forced=0;for(let i=0;i<k;i++)if(seen.has(i))forced+=fixed[i];
+  for(const G of groups)if(G.to.every(i=>seen.has(i)))forced++;
+  ck(forced===z.terminalCut.forcedMass&&Math.max(0,forced-seen.size)===best,"independent cut replay");S.cuts++;
+  let used=0,stop=Symbol(),refused=false;try{optimizeTransfers(c,bank,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"profile cap");S.capChecks++;
+  S.strict+=best<H(c);S.full+=best===0;S.sources++;
+ }
+ const bank=[{id:0,slot:0,from:0,to:1},{id:0,slot:0,from:0,to:2},{id:1,slot:0,from:0,to:1}],r=optimizeTransfers([3,0,0],bank,()=>{});
+ ck(r.steps===2&&r.maxPath===2&&r.counts.every(x=>x===1)&&r.selected.includes(1)&&r.selected.includes(2),"reversal");
+ // A mandatory two-transfer deterministic cycle is outside unit lift.
+ let k=4,T=[],initial=[];for(let i=0;i<k;i++){initial.push(T.length);T.push([i,i,[0,0,1,1][i]],[i,(i+1)%k,[0,2,1,3][i]])}
+ let A=T.map((_,i)=>i),bad=liftedAcquire(k,T,A,0,1,initial,()=>{});
+ ck(bad.debt===2&&bad.forcedRefusals===1&&new Set(T.filter((_,i)=>i%2).map(t=>t[2])).size===4,"coupled nonunit refusal");
+ return {S,reversal:{steps:r.steps,maxPath:r.maxPath,selected:r.selected},adverse:{debt:bad.debt,forcedRefusals:bad.forcedRefusals,knownAlternativeDebt:0}};
+}
+function originalCampaign(lifted=false){
  let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,projections:0,stalls:0,inhabited:0,recovered:0,partial:0,work:0,caps:0,pairedRecovered:0,newOnly:0,oldOnly:0};
  for(let t=0;t<1300;t++){let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[],m=t<1000?4:5;
   for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(m)===0)T.push([a,b,c]);
   let A=T.map((_,i)=>i),sat=false;function rec(a,B,C){if(a===k){sat=true;return}for(const j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1))rec(a+1,B|1<<y,C|1<<z)}}rec(0,0,0);S.sources++;
   for(const [p,q] of [[0,1],[0,2],[1,2]]){let z=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!z)continue;S.projections++;
    let d=D.defectExchange(k,T,A,p,q,z.chosen,()=>{});if(!d.debt)continue;S.stalls++;S.inhabited+=sat;
-   let work=0,v=acquire(k,T,A,p,q,d.chosen,(n=1)=>work+=n),b=B.compose(k,T,A,p,q,d.chosen,()=>{},{shortest:true});ck(v.debt<=d.debt&&(!v.debt?sat:true),"original");
+   let work=0,v=(lifted?liftedAcquire:acquire)(k,T,A,p,q,d.chosen,(n=1)=>work+=n),b=B.compose(k,T,A,p,q,d.chosen,()=>{},{shortest:true});ck(v.debt<=d.debt&&(!v.debt?sat:true),"original");
    S.recovered+=!v.debt;S.partial+=v.debt>0&&v.debt<d.debt;S.work+=work;S.pairedRecovered+=!b.debt;S.newOnly+=!v.debt&&!!b.debt;S.oldOnly+=!!v.debt&&!b.debt;
-   let stop=Symbol(),used=0,refused=false;try{acquire(k,T,A,p,q,d.chosen,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.caps++;
+   let stop=Symbol(),used=0,refused=false;try{(lifted?liftedAcquire:acquire)(k,T,A,p,q,d.chosen,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.caps++;
   }
  }return S;
 }
-module.exports={reversePath,optimizeTransfers,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign};
-if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign(),lifted:liftedCampaign()},null,2));
+module.exports={reversePath,optimizeTransfers,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign,profileCampaign};
+if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign(),lifted:liftedCampaign(),profile:profileCampaign(),liftedOriginal:originalCampaign(true)},null,2));
