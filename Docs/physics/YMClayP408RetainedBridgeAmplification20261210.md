@@ -3573,3 +3573,7 @@ for real marks by the same two-point conditional variance identity. This vanishi
 ### TG102 — source-validated hyperfabric repairs and physical-clock coherent return
 
 [Analytical owner](YMClayP408HyperfabricRepairReturn20261213.md). HR1–4 weld actual LILA signed fibre, PNP guarded repair and RTX coherent return to original stationary SU2 Wilson loss. Equal-action quaternion repairs, full angular/radial variance, actual physical-time telescoping, finite-cutoff single-link residual coercivity exp(-8 beta), regular aligned local cap comparison, exact shifted Schur with induced physical metric. Uniform coarse neutral energy and weighted exceptional payments remain OPEN; no physical gap from any local pivot alone, no new compulsory producer. TG101 signed endpoint route retained. 17,558 local exact controls PASS, Lean scalar source only. Both flags false.
+
+### TG103 — physical wall assembly (13 December 2026)
+
+[Analytical proof](YMClayP408WallAssembly20261213.md). WA1–4 assemble disjoint Wilson interiors, wall increments and the shifted return on the original stationary clock. One-sided conditioning pays sech²(mβ) for m deleted spatial links. The sharp compression bound is ργ. Cumulative deletion costs still deteriorate with cutoff. Uniform physical coercivity and signed BC5 remain open. Both Clay flags false. Exact finite Q8 and matrix controls passed. Lean scalar identities await kernel verification.

@@ -2715,5 +2715,15 @@
     "validation": "17558 exact local assertions; Lean scalar source-written; no full Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestWallAssemblyTG103": {
+    "entryHead": "02c3ffb7c934fc408f49671bd3ce912d778ce576",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408WallAssembly20261213.md",
+    "derived": "WA1–4 assemble disjoint Wilson interiors, wall increments and the shifted return on the original stationary clock. One-sided conditioning pays sech²(mβ) for m deleted spatial links. The sharp compression bound is ργ. Cumulative deletion costs still deteriorate with cutoff. Uniform physical coercivity and signed BC5 remain open. Both Clay flags false.",
+    "remaining": "Uniform physical past prediction on detail spaces and terminal margin, or direct shifted certificate or signed BC5. Same-source reconstruction unchanged.",
+    "validation": "Exact finite controls only. Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

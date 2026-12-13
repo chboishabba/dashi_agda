@@ -1255,3 +1255,14 @@ theorem repairPhysicalThreshold (g r : ℝ) :
     g*r*(g+r-r) = g*(g*r) := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG103 WA4. The two determinant bounds meet at d = 1-c+c*r. -/
+theorem wallLowerDet (c d r : ℝ) :
+    (c-c*r)*(d-c*r)-c*(d-r) = c*r*(1-c+c*r-d) := by ring
+
+theorem wallUpperDet (c d r : ℝ) :
+    (c-c*r)*(d-c*r)-(1-c)*(1-d) = (1-c*r)*(d-1+c-c*r) := by ring
+
+end DASHI.YM.ScalarScoreTime
