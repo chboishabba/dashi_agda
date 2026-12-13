@@ -25,6 +25,9 @@ import DASHI.Core.AdmissibleReachability as Reach
 import DASHI.Core.FutureObservationLanguageQuotientExact as Future
 import DASHI.Core.FutureLanguageProjectionDefectExact as Defect
 import DASHI.Education.IntersectionalPrincipleFutureLanguageExact as Principles
+import DASHI.Education.DigitalESDTransferablePedagogicalPrinciplesExact as P
+import DASHI.Education.DigitalESDPrincipleSurvivalAuditExact as Survival
+import DASHI.Culture.JohnAnthonyBrownRetrospectiveExposureProvenanceExact as Formation
 
 book : Attr.AttributedSource
 book = Attr.mkNoDOISource "adrienne maree brown"
@@ -318,3 +321,185 @@ proposalCollision = D.consumerNonDescentWitness left right refl lowDifferent
 
 proposalNotLocalAuthority : D.ConsumerSufficient proposal low → ⊥
 proposalNotLocalAuthority = D.nonDescentWitnessBlocksSufficiency proposalCollision
+
+
+-- Additional direct author interview, original air 23 June 2022, updated
+-- 3 July 2024. brown explicitly credits Nick Obolensky for the definition
+-- of emergence and discusses democracy at household/community/system scales.
+-- Obolensky, Complex Adaptive Leadership, Gower 2010 ISBN 9780566089329:
+-- bibliographic lineage, not a directly imported theorem or verified passage.
+interview : Attr.AttributedSource
+interview = Attr.mkNoDOISource "adrienne maree brown; interviewer Krista Tippett"
+  "On Radical Imagination and Moving Towards Life"
+  "On Being; 23 June 2022; updated 3 July 2024" "2022"
+  "https://onbeing.org/programs/adrienne-maree-brown-on-radical-imagination-and-moving-towards-life/"
+  Attr.practitionerSource
+  "Author testimony and acknowledged emergence lineage; no universal fractal law"
+  Attr.publicAttribution
+
+extendedAtlas : Attr.AttributedSourceAtlas
+extendedAtlas = Attr.mkSourceAtlas "Emergent Strategy scale transport and author clarification"
+  "Johl Brown / DASHI" (book ∷ funders ∷ interview ∷ [])
+  "Original author framing; no imported mathematical proof"
+
+-- All six source element names, not a numerical encoding of social life.
+-- This is a candidate many-to-many crosswalk to actual seven principle names.
+data Element : Set where
+  fractals intentionalAdaptation interdependenceDecentralisation
+    nonlinearIterative resilience creatingPossibilities : Element
+
+record Crosswalk : Set where
+  constructor crosswalk
+  field
+    sourceChapter : String
+    candidatePrinciples : List P.TransferablePedagogicalPrinciple
+    distinguishingQuestion : String
+
+cross : Element → Crosswalk
+cross fractals = crosswalk "Fractals: the relationship between small and large"
+  (P.situatedRelationalEngagement ∷ P.contextualCustodianship ∷ [])
+  "Does the local practice descend through the actual aggregation, including cross-scale burdens?"
+cross intentionalAdaptation = crosswalk "Intentional adaptation: how we change"
+  (P.feedbackAsRevisableSignal ∷ P.adaptiveSupportWithLocalChoice ∷ [])
+  "Can participants revise the support without losing necessary access?"
+cross interdependenceDecentralisation = crosswalk "Interdependence and decentralization: who we are and how we share"
+  (P.constitutiveLearnerAgency ∷ P.pluralSituatedObservers ∷ P.contextualCustodianship ∷ [])
+  "Whose authority, labour, resource control and dissent survive federation?"
+cross nonlinearIterative = crosswalk "Nonlinear and iterative: the pace and pathways of change"
+  (P.feedbackAsRevisableSignal ∷ P.iterativeEvidenceReturnAndRecharting ∷ [])
+  "Which temporal paths preserve the historical record and permit correction?"
+cross resilience = crosswalk "Resilience: how we recover and transform"
+  (P.adaptiveSupportWithLocalChoice ∷ P.iterativeEvidenceReturnAndRecharting ∷ [])
+  "Does corrective reachability restore capabilities without erasing the historical event?"
+cross creatingPossibilities = crosswalk "Creating more possibilities: how we move towards life"
+  (P.constitutiveLearnerAgency ∷ P.contextualCustodianship ∷ P.iterativeEvidenceReturnAndRecharting ∷ [])
+  "Which subject-indexed admissible futures are retained, created or lost?"
+
+-- Exact general rank/depth address capability language for a synthetic
+-- self-loop model. Real research interventions need actual transitions,
+-- authority, resources, history and effect receipts; this is a control.
+module AddressLanguage (rank depth : Nat) where
+  Address : Set
+  Address = H.TernaryAddress rank depth
+
+  CapabilityField : Set
+  CapabilityField = Field rank depth Bool
+
+  system : Dep.DependentActionSystem CapabilityField Address
+  system = record
+    { Precondition = λ s a → s a ≡ true
+    ; Postcondition = λ s a t → t ≡ s
+    ; actionLabel = λ _ → "named-address synthetic capability"
+    }
+
+  observe : CapabilityField → ⊤
+  observe _ = tt
+
+  Same : CapabilityField → CapabilityField → Set
+  Same f g = ∀ a → f a ≡ g a
+
+  matchRun : ∀ {f g end actions} → Same f g →
+    Reach.Executes system actions f end →
+    Reach.Executes system actions g g
+  matchRun same Reach.executesNil = Reach.executesNil
+  matchRun {g = g} same (Reach.executesCons {action = a} w rest) =
+    Reach.executesCons
+      (record { precondition = trans (sym (same a)) (Dep.precondition w)
+              ; after = g ; postcondition = refl
+              ; dependencyReceipt = "synthetic address self-loop" })
+      (matchRun (subst (λ x → Same x g) (sym (Dep.postcondition w)) same) rest)
+
+  matchFuture : ∀ {f g actions o} → Same f g →
+    Future.FutureObservation system observe f actions o →
+    Future.FutureObservation system observe g actions o
+  matchFuture {g = g} same (Future.futureObservation end execution eq) =
+    Future.futureObservation g (matchRun same execution) eq
+
+  sameToLanguage : ∀ {f g} → Same f g →
+    Future.FutureObservationEquivalent system observe f g
+  sameToLanguage same = Future.futureObservationEquivalent
+    (λ actions o → Future.logicalIff
+      (matchFuture same) (matchFuture (λ a → sym (same a))))
+
+  singleton : (f : CapabilityField) (a : Address) → f a ≡ true →
+    Future.FutureObservation system observe f (a ∷ []) tt
+  singleton f a h = Future.futureObservation f
+    (Reach.executesCons
+      (record { precondition = h ; after = f ; postcondition = refl
+              ; dependencyReceipt = "synthetic named singleton" }) Reach.executesNil) refl
+
+  singletonNecessary : ∀ {f a} →
+    Future.FutureObservation system observe f (a ∷ []) tt → f a ≡ true
+  singletonNecessary (Future.futureObservation end (Reach.executesCons w rest) eq) =
+    Dep.precondition w
+
+  languageToSame : ∀ {f g} →
+    Future.FutureObservationEquivalent system observe f g → Same f g
+  languageToSame {f} {g} eq a =
+    Principles.boolEqFromTrue (f a) (g a)
+      (λ h → singletonNecessary (Future.forward
+        (Future.sameFutureLanguage eq (a ∷ []) tt) (singleton f a h)))
+      (λ h → singletonNecessary (Future.backward
+        (Future.sameFutureLanguage eq (a ∷ []) tt) (singleton g a h)))
+
+  exactLanguage : (f g : CapabilityField) →
+    (Same f g → Future.FutureObservationEquivalent system observe f g) ×
+    (Future.FutureObservationEquivalent system observe f g → Same f g)
+  exactLanguage f g = sameToLanguage , languageToSame
+
+  -- Every consumer-sufficient future-safe observer must retain each
+  -- named capability. This follows from the existing future quotient.
+  eachAddressNecessary : ∀ {Surface : Set} (project : CapabilityField → Surface) →
+    Future.FutureLanguageSafeProjection system observe project →
+    (a : Address) → D.ConsumerSufficient project (λ f → f a)
+  eachAddressNecessary project safe a f g eq =
+    languageToSame (Future.kernelContainedInFutureEquivalence safe eq) a
+
+  -- Required trace inclusion for the self-loop model is exactly the
+  -- inclusion of required enabled addresses, with full arbitrary words.
+  Includes : CapabilityField → CapabilityField → Set
+  Includes f g = ∀ a → f a ≡ true → g a ≡ true
+
+  liftRun : ∀ {f g end actions} → Includes f g →
+    Reach.Executes system actions f end → Reach.Executes system actions g g
+  liftRun h Reach.executesNil = Reach.executesNil
+  liftRun {g = g} h (Reach.executesCons {action = a} w rest) =
+    Reach.executesCons
+      (record { precondition = h a (Dep.precondition w)
+              ; after = g ; postcondition = refl
+              ; dependencyReceipt = "synthetic trace inclusion" })
+      (liftRun (subst (λ x → Includes x g) (sym (Dep.postcondition w)) h) rest)
+
+  includesLanguage : ∀ {f g actions o} → Includes f g →
+    Future.FutureObservation system observe f actions o →
+    Future.FutureObservation system observe g actions o
+  includesLanguage {g = g} h (Future.futureObservation end execution eq) =
+    Future.futureObservation g (liftRun h execution) eq
+
+  languageIncludes : ∀ {f g} →
+    (∀ actions o → Future.FutureObservation system observe f actions o →
+      Future.FutureObservation system observe g actions o) → Includes f g
+  languageIncludes {f} h a yes =
+    singletonNecessary (h (a ∷ []) tt (singleton f a yes))
+
+-- At arbitrary depth a parent's Boolean gate is a restriction only.
+-- The child must already possess the independent local condition.
+gateField : ∀ {rank depth} → Field rank depth Bool →
+  Field rank (suc depth) Bool → Field rank (suc depth) Bool
+gateField parent child p = meet (parent (H.coarsen p)) (child p)
+
+meetRightNecessary : (a b : Bool) → meet a b ≡ true → b ≡ true
+meetRightNecessary true b yes = yes
+meetRightNecessary false b ()
+
+gateRetainsLocalCondition : ∀ {rank depth}
+  (parent : Field rank depth Bool) (child : Field rank (suc depth) Bool) →
+  AddressLanguage.Includes rank (suc depth) (gateField parent child) child
+gateRetainsLocalCondition parent child p yes =
+  meetRightNecessary (parent (H.coarsen p)) (child p) yes
+
+-- Explicit source-provenance and governance donors, not new observations.
+mandatePrior = Mandate.canonicalCoarseTriadHypervoxelBridge
+controlPrior = Control.efficiencyCapacityCannotCertifyRealizedControl
+formationPrior = Formation.johnAnthonyBrownTemporalSplit
+survivalPrior = Survival.canonicalSurvivalReceipts
