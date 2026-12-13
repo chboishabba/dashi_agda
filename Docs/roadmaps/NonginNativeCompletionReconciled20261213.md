@@ -474,3 +474,150 @@ acquisition, general domain authority and optimal/mandatory implicit
 completion remain open. No CI, subagents, merge, or Agda/Lean execution.
 No Clay promotion. The current work narrows the previous cost boundary
 rather than claiming to solve every implicit representation.
+
+
+## Seeded affine orbit acquisition and exact translation reopening
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+b4a801a0fcbbac365684012125eced256072a2b9. Continue original
+[AffinePacketQuotientAcquisitionExact](../../DASHI/Reasoning/AffinePacketQuotientAcquisitionExact.agda),
+[CoherentRetainedPacketExact](../../DASHI/Reasoning/CoherentRetainedPacketExact.agda)
+and retained-packet RP3 strongly-connected geometry. No change to the
+definition of a packet or to the consumer semantics.
+
+### Root normalization on the stable affine packet
+
+For finite strongly connected context graphs, the greatest nonempty
+packet G produced by the original affine pruning has bijective
+restricted edge maps (each edge is onto and return paths imply equal
+finite cardinality). For a viable seed s at root r, choose actual
+outward paths p_c. Their restricted maps E_c are affine isomorphisms
+G_r -> G_c. Use seed-relative root coordinates, transporting the
+root basis and seed along p_c, not selecting unrelated bases. Each
+edge is now the root-coordinate affine permutation
+g_a=E_d^{-1} T_a E_c. The inverse of an outward path is realizable
+on the stable packet by a directed return q followed by the inverse
+of the finite root permutation q p_c, itself a nonnegative power.
+Thus every normalized generator represents a root loop, and
+conversely every original root path has the normalized composition.
+The least actual seeded packet is the orbit of zero under these
+generators, transported back by E_c. This is the existing RootOrbit
+principle on the surviving carrier. It is also the mandatory core
+on strongly connected finite viable seeded diagrams. The finite
+permutation-power argument gives existence of directed words, not
+a polynomial bound on their uncompressed lengths. Matrix-normalized
+generator words may use compressed inverse chart operations; those
+must be expanded or retained as certified compositions if a literal
+directed-path witness is required.
+
+### Affine envelope versus actual necessity
+
+Write normalized g_i(v)=A_i v+b_i. Beginning at W=0, repeatedly add
+the displacements b_i and all A_i W. Row-reduce after each step.
+Strict rank growth is bounded by the root dimension m. The stable W
+is the least affine invariant containing the normalized seed:
+every affine invariant containing zero contains all b_i and is
+closed under the A_i, so contains every refinement. Invertibility
+on the stable packet gives equality rather than mere forward
+inclusion. W is the affine hull of the actual orbit. This is a
+Karr-style strongest affine invariant calculation, not a new
+invention of affine analysis.
+
+The Agda AffineHull.Closure proves the actual packet's closure under
+the affine ternary combination x+(y-z) is itself coherent: affine
+transport commutes with the combination, and the incoming witnesses
+for three constituents combine into an incoming witness for their
+combination. leastHull gives the minimum among affine-closed packets
+containing Q. Over F3 a nonempty set closed under x+y-z is a coset of
+a linear subspace (subtract a chosen point to get closure under
+addition and negatives; F3 scaling then follows). The reflection
+x -> -x, seed 1, has actual orbit {1,2} but affine hull {0,1,2}.
+The extra point is not a mandatory constituent. Never promote the
+affine envelope to the actual transport orbit without a certificate.
+
+### Exact positive case and witness construction
+
+Among the normalized generators, identify those with A_i|W=id.
+They are pure translations on W. If their displacement vectors
+span W, the actual orbit equals W. Choose independent original
+translation vectors by pivoting; solve the target's coordinates
+in that basis. Each F3 coefficient 0,1,2 means zero, one or two
+occurrences of its original generator. Replay the word. At most
+2 dim(W) normalized generator occurrences are required. This is
+a sufficient exactness criterion; failure of the criterion is NOT
+a refutation of orbit=hull. TranslationWords in the existing
+Agda owner converts the actual root-loop translation word into
+a TransportPath with exact endpoint, using addAssoc and existing
+appendPathLaw. A domain supplies actual loop paths or their
+checked composition; normalized inverses have the length boundary
+above. The tested 96-trit example uses literal identity outward
+and return paths, and 48 independent translation seams, so the
+96 normalized moves are directly realizable by at most 192 edges.
+No fine-state enumeration in acquisition or witness solve.
+
+### Exact membership boundary
+
+An unrestricted compact affine mandatory-membership solver already
+contains graph isomorphism: for graphs on n labelled vertices, use
+the F3 space on unordered vertex pairs, dimension n(n-1)/2. Encode
+each graph by its binary edge indicator; adjacent vertex swaps act
+by linear coordinate permutations on the pair space. One context
+with those loop generators is strongly connected and every edge
+invertible. Its least packet containing the first indicator is
+exactly the vertex-relabeling orbit. The second indicator belongs
+iff the graphs are isomorphic. This is a polynomial-size reduction
+to exact seeded mandatory membership, not an NP-hardness or
+superpolynomial lower-bound claim. Affine hull membership alone
+cannot decide that problem. Do not infer P vs NP from the tractable
+translation lane. For general nonlinear compact acquisition use
+actual source structure, not a blanket guarantee.
+
+### Prior art and source boundaries
+
+Michael Karr, "Affine Relationships Among Variables of a Program,"
+Acta Informatica 6, 133–151 (1976), DOI 10.1007/BF00268497.
+Metadata verified; classical affine hull/invariant method, also
+described by Markus Müller-Olm and Helmut Seidl, "A Note on Karr's
+Algorithm" (2004), bibliographic landing page
+https://portal.fis.tum.de/en/publications/a-note-on-karrs-algorithm/.
+László Babai, "Graph Isomorphism in Quasipolynomial Time,"
+arXiv:1512.03547, abstract consulted; established group-action
+isomorphism comparator, no new isomorphism algorithm claimed.
+Standard group orbit and linear algebra facts retained as prior art;
+specific packet coherence/hull and witness weld is DASHI-native.
+Prior original nongin, philosophy and cultural owners are unchanged.
+
+### Executed validation and status
+
+Source commit 249896274a73f441291df3b2f33fbf0754f1e46a.
+Checker commits ee46fb3c72079ebc4320dd8875a2bbfa827aa140 and
+31630bc67d573fcc4d61a5c4d841a2273fae7de6.
+[Same existing checker](../../scripts/check_affine_packet_quotient.py)
+executed locally under timeout 90s after replacing repeated per-column
+linear solves by one batched solve per edge. The initial attempt
+timed out after small-case controls; final full run passed all
+previous affine controls and:
+- 1,708 viable seeded small charts (exhaustive 1D pairs, seeded
+  random 2D strongly connected networks). Computed hull compared
+  with independent explicit graph orbit; 183 passed translation
+  exactness criterion and all their points reopened by solved words.
+  238 had strict hull overapproximation. Remaining noncertified
+  cases are not declared inexact.
+- 96-trit, two-context least packet, 48 independent translations,
+  rank history 0 -> 48; exactly 79766443076872509863361 points per
+  context. Target with coefficient 2 in every basis direction
+  reopened using 96 normalized generator moves.
+- All 64 binary graphs on four labelled vertices: adjacent-swap
+  generated orbit equals independently enumerated relabelings.
+- Final executed Git blob bcad72a746d1a6854e175bdec33791a52ba6f2f2.
+  Visual comparison of reflection and translation generated locally
+  and opened for inspection; no empirical or physical claim.
+
+SourceBacked: affine hull coherence and minimality, translation
+word endpoint theorem. Analytical/executed: stable affine chart
+normalization, least affine seeded envelope, sufficient translation
+exactness and actual word solve. Exact arbitrary affine orbit
+membership, general implicit non-strongly-connected mandatory/minimal
+acquisition, nonlinear and infinite acquisition, kernel acceptance
+remain open. No CI, subagents, master merge or kernel run. No
+external certification or Clay promotion.
