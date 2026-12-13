@@ -4431,3 +4431,7 @@ For TB7 the average of the two endpoint intensities is a positive exterior weigh
 ### TG83 — thermal occupation on the active copy
 
 [13 December 2026 proof and counterexample](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg83--thermal-occupation-on-the-active-copy). Removing the inactive replica before selecting initial energies excludes spurious transitions that can occupy almost the entire doubled thermal law. Repeated trace Hölder folds bound the actual marked band by the active occupation raised to 1−1/n times a same-period 2n-mark moment raised to 1/n, for each fixed admitted dyadic n. The late folded decrement gains an additional O(j⁻²) factor. Neither estimate supplies exponential decay on its own.
+
+### TG84 — three translations into one nontrivial rotation sector
+
+[13 December 2026 calculation](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg84--three-translations-into-one-nontrivial-rotation-sector). On the P.408 phase-averaged actor, the sum of squared norms of the three charge-one translated probes dominates 3/25 of the squared transverse momentum norm for 0 < H ≤ 1. Locality excludes spectral mass on the rotation axis in this band. Thus these probes detect all positive low-energy bands. Their actual padded Wilson matrices have only the three cyclic character transitions and their reflected partners. This removes the same-sector blocks from the required calculation. It does not separate the remaining energies.

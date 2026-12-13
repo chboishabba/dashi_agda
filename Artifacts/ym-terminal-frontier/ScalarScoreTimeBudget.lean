@@ -918,3 +918,21 @@ theorem forwardRange (a j l b c : ℝ)
   constructor <;> linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG84. Tangent modulus squared of either nonconstant spatial Fourier
+coefficient on the centred three-coordinate plane, with denominators cleared. -/
+theorem spatialTangent (x y z : ℝ) (h : x+y+z = 0) :
+    (2*x-y-z)^2 + 3*(y-z)^2 = 6*(x^2+y^2+z^2) := by
+  have hz : z = -x-y := by linarith
+  rw [hz]
+  ring
+
+/-- The first-order term survives the quadratic remainder on the unit ball. -/
+theorem spatialFrameFloor (r a b : ℝ) (hr : 0 ≤ r) (h1 : r ≤ 1)
+    (ha : 2*r/5 ≤ a) (hb : b ≤ r^2/6) :
+    r/5 ≤ a-b := by
+  nlinarith [mul_nonneg hr (sub_nonneg.mpr h1)]
+
+end DASHI.YM.ScalarScoreTime

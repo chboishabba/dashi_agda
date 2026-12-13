@@ -2520,5 +2520,15 @@
     "validation": "504 fold and 367 projector controls, 14490 and 15306 prior regressions passed. Analytical only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSpatialCharacterTG84": {
+    "entryHead": "26da328e77aac5d9ce0a11d0f6bb39d8f70f8131",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg84--three-translations-into-one-nontrivial-rotation-sector",
+    "derived": "CT1–3 finite translated low-band recovery and exact same-sector deletion for the charged Wilson probe.",
+    "remaining": "B2/L5 uniform marked relative margin on the three cyclic blocks and adjoints, including vacuum. Source, field, group and independent acceptance still separate.",
+    "validation": "18 character frames, 228 bridge checks and 2916 previous controls passed. Analytical argument and Lean scalar source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

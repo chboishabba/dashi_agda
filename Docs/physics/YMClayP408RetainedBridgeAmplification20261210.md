@@ -1903,3 +1903,106 @@ the uniform physical gap nor the Clay flags change.
 [Fold checks](../../scripts/check_ym_thermal_fold.py) and
 [projector checks](../../scripts/check_ym_thermal_spectator.py) are finite
 exact controls. The operator argument is analytical.
+
+## TG84 — three translations into one nontrivial rotation sector
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted, #1589 at 26da328e.
+Reuse [P.408 §369.orbit.1–3](YMClayTerminalFixedSmearUrsellCylinder20261208.md#direct-p408--reduce-all-three-physical-369-sectors-to-the-spatially-invariant-sector-using-the-actual-locality-spectrum)
+and its cited EveryPhase source at yang-mills-group/YM commit 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+The input is the existing locality and cone argument on the phase-averaged
+physical completion. The finite translation estimate below uses elementary
+Fourier orthogonality and Taylor's inequality. It does not require a spatial
+density at zero energy.
+
+![Only transitions between distinct rotation sectors survive. The six-state control still has a vanishing midpoint ratio.](figures/YMCharacterTransfer.svg)
+
+### Finite recovery at low positive energy
+
+Use the spatial cycle U, not the replica cycle, and write S(x) for spatial
+translation. In the reference units of 369.orbit take x₀,x₁,x₂ the three
+coordinate unit vectors in cyclic order. Put ω = exp(2πi/3),
+P_q = Σₖ ω^(−qk) U^k / 3 and fix q=1. For any vector v supported on
+0 < H ≤ 1 write v_r=P_r v. Since U S(xₖ) U* = S(xₖ₊₁),
+
+    P_q S(x₀) v_r = m_(q−r)(P) v_r,
+    m_l(p) = Σₖ ω^(−lk) exp(i pₖ) / 3.
+    Σₖ ||P_q S(xₖ) v||² = 3 Σᵣ ||m_(q−r)(P) v_r||².       (CT1)
+
+Indeed the r component acquires phase ω^((q−r)k) at the kth translation.
+This orthogonality holds even with arbitrary physical multiplicities.
+
+Let aᵢ = pᵢ − mean(p), ρ² = Σ aᵢ². By the cone ρ ≤ |p| ≤ 1.
+Remove the common phase. For l=0 the real part is at least 1−ρ²/6.
+For l=1,2 the linear coefficient has modulus ρ/√6 by the three-point
+Fourier identity for real centred triples. The remainder is at most ρ²/6
+by |exp(i a)−1−i a| ≤ a²/2. Thus all three multipliers have modulus
+at least ρ/5. Since ρ is rotation invariant, CT1 implies
+
+    Σₖ ||P₁ S(xₖ) v||² ≥ (3/25) ||ρ(P) v||².               (CT2)
+
+For v = χ(H)^(1/2) ψ_w with any positive compact band test inside (0,1),
+369.orbit.1 gives zero spectral mass on the axis ρ=0. Hence the three
+tests detect every nonzero such v. More quantitatively on e ≤ H ≤ b ≤ 1,
+0 ≤ χ ≤ 1, the same density bound and cylinder volume give
+
+    ||v||² ≤ 2π² C_w b η²/e + 25/(3η²) Σₖ ||P₁ S(xₖ) v||²
+
+for every η>0. First take the prescribed continuum limits for the fixed
+three translated words, then send η to zero. No lattice axis exclusion or
+uniform inverse at small transverse momentum is assumed. The fixed compact
+band argument preserves the same open gap interval, intersected with (0,1).
+Use P.18.3 for phase transfer under its existing hypotheses. The argument
+does not promote a polynomial estimate to a gap.
+
+### What this removes in the original BC5 calculation
+
+On the cubic periodic source rotate each complete translated padded insertion
+A, with its support and orientation, using
+
+    B = Σₖ ω^(−k) U^k A U^(−k) / 3.
+
+These three spatial translates can use cyclically matched lattice roundings.
+U commutes with the original transfer K. Thus U B U* = ω B and
+P_s B P_r = 0 unless s=r+1 modulo three. The adjoint carries the reverse
+charge. The same rule holds for J_b, R_b and both padded BC5 matrices by
+linearity and commutation. For either padded matrix X of charge one,
+
+    ||X||²_HS = Σᵣ ||P_(r+1) X P_r||²_HS.                  (CT3)
+
+This is an exact deletion of all three same-sector blocks before any
+near-band bound. It holds at finite cutoff, independently of CT2. Charge
+one denotes spatial rotation, not colour. The vacuum can still couple to
+sector one, and excited states in sector zero can still contribute. Keep
+the complex mark and literal adjoint together, including cross terms of
+the rotated words. The physical tests are allowed finite combinations of
+the original words on the symmetric actor. The zero-energy vacuum is
+rotation invariant. Neither CT1 nor CT3 requires individual phases to
+implement rotations.
+
+There is also a reason to avoid an argument from separated sector spectra.
+For any three distinct lattice momenta cyclically permuted by U, an
+eigenvector of K at one momentum generates three orthogonal rotates of
+identical energy. Their finite Fourier combinations realise all three
+characters at that same energy. The exactly equal pairs vanish in BC5,
+but the selection rule supplies no separation for neighbouring levels.
+
+In the [six-state control](../../scripts/check_ym_character_bridge.py),
+K=(1−ε)I+ε C is strictly positive, stochastic and rotation symmetric.
+The charged insertion has nonzero D. Every multiplier x of K^b lies in
+[(1−ε)^b,1], so the weighted BC5 ratio is at most
+[1−(1−ε)^b]²/(1−ε)^b. Thus even after exact block deletion it tends to
+zero at fixed b. This refutes a symmetry-only lower bound. It does not
+model the interacting continuum Wilson measure.
+
+**Remaining calculation.** It suffices to control the sum of the three
+directed blocks and their reflected partners for these charged probes.
+Apply the existing SY2–3 exclusion to them, then CT2 on compact bands.
+No separate invariant-mark proof is needed on this route. TG83 still
+bounds rare initial states. A relative bound on thermally populated
+cross-sector transitions and the vacuum contribution is missing. This
+does not discharge L5 or change the independent reconstruction obligations.
+
+[Translation checks](../../scripts/check_ym_character_frames.py) include
+CT1, the exact tangent identity and collinear translation controls.
+[Scalar Lean source](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
+records the tangent and remainder steps only. No kernel acceptance claimed.
