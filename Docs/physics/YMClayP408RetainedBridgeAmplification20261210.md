@@ -1807,3 +1807,99 @@ Neither a common positive rate nor continuum reconstruction is established.
 [variance regression](../../scripts/check_ym_endpoint_variance.py) use finite
 reversible controls. [Lean scalar steps](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
 are source only. The history identities above are analytical arguments.
+
+## TG83 — thermal occupation on the active copy
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted, #1589 at 57f62a47.
+Combine [P.408 spectator cancellation](YMClayTerminalFixedSmearUrsellCylinder20261208.md#direct-p408--eliminate-the-replica-spectator-from-the-actual-signed-marked-amplitude)
+with [P.29 §§107–110](YMClayTerminalPeriodicThermalMarkWeld20261207.md).
+The new steps are the projector counterexample and the repeated fold using
+classical Schatten Hölder. All powers act on the original physical transfer.
+
+### Remove the inactive index before selecting the energy band
+
+In P.29 the doubled mark is A ⊗ P^f − P^f ⊗ A. For any nonunit
+ratio, exactly one coordinate changes in each supported transition.
+Summing the unchanged coordinate gives Tr P^L, cancelling one partition
+factor. The two choices cancel the factor 1/2. Thus on each directed band
+away from ratio one the measure is exactly the sum of
+
+    |A_ij|² λ_i^t λ_j^r / Z,    Z = Tr P^L,    t = L−2f−r,
+
+with i the long-arc index. Use each literal orientation separately. This
+reuses the earlier cancellation. The operation of selecting all possible
+doubled starting energies before applying this identity can lose everything.
+
+For example take energies 0,2,5 in units of log 2 per step, multiplicities
+1,N,1. No single-copy transition has difference one. But the doubled
+spectrum admits 4 to 5. The doubled initial projector therefore counts at
+least (N 4^(−L)/(1+N 4^(−L)+32^(−L)))², approaching one if N/4^L
+diverges, while the marked mass vanishes identically. This is a finite
+spectral counterexample to the efficiency of that overestimate, not a
+counterexample to the sufficient implication or a Wilson spectrum.
+
+### A bound at every fixed dyadic order
+
+![Two folds bring four reflected pairs into one short window while preserving the total time.](figures/YMThermalFold.svg)
+
+Let Q select any set of initial transfer states, commuting with P, and
+w = Tr(Q P^L)/Z. For n = 2,4,8,… fixed put
+
+    B = A P^r A*,   v = L/n − 2f − r,   M = P^(v/2) B P^(v/2).
+    C_Q = Tr(Q P^t B)/Z,    R_n = Tr(M^n)/Z.
+
+For any fixed admitted positive blank gap d ≤ v,
+
+    C_Q^n ≤ w^(n−1) R_n,
+    Z R_n ≤ Tr((B P^d)^(n−1) B P^(nv−(n−1)d)).             (TF1)
+
+Indeed t−v = L(1−1/n). Apply trace Hölder to Q P^(t−v) and M
+with conjugate exponents n/(n−1) and n. For the second line, at a stage
+with even multiplicity k, gap a ≥ d and positive block b, take
+X = P^(d/2) b P^(a−d/2). Cyclicity and k-factor trace Hölder give
+
+    Tr((b P^a)^k) = Tr(X^k) ≤ Tr((X* X)^(k/2))
+                  = Tr(((b P^d b) P^(2a−d))^(k/2)).
+
+The left trace is nonnegative by symmetric placement. Repeat until one
+block remains. Each step doubles the block, inserts d and doubles a−d.
+All products are trace admissible at finite cutoff for bounded insertions
+and positive trace powers, or by spectral truncation and Schatten convergence.
+Fractional v is only spectral bookkeeping. The final gap L−n(2f+r)−(n−1)d
+is integral on the original calendar. No divisibility by n is needed.
+
+The right side divided by Z is an original 2n-mark moment. Its short gaps
+are r,d and its last gap closes the same period. At fixed n and fixed
+separated smears the P.107 separated-moment input at that order thus gives
+a finite constant in the prescribed mesh-first, period-next limits, wherever
+those placements are admitted. No bound uniform in n or smear width is used.
+At n=4 the occupation exponent is 3/4 instead of 1/2. For any fixed
+exponential occupation rate c this retains every rate below c by choosing
+n once, before limits. No claim of improvement for all finite constants.
+
+### Consequence for the TG82 near-equal pairs
+
+At the fixed forward reference r let Q select excited initial states
+admitting an active transition into a given positive difference band.
+In degeneracies use entire initial eigenspaces with nonzero block into
+that band. The selected forward mass is at most C_Q. For a late increment
+j on the same period with J ≥ 0, the folded multiplier of SY2 is
+(1+y^J)y^j(1−y)², y in (0,1). Hence its contribution is at most
+
+    8 j^j/(j+2)^(j+2) w^(1−1/n) R_n^(1/n),    j ≥ 1.       (TF2)
+
+Maximise at y=j/(j+2). Apply before summing orientations with their original
+coefficients. For the TG23 high-high part of the positive signed filter
+take the initial energy ≥ Λ and multiply by (1−q)², since outside the
+relative band the signed multiplier is nonpositive. This bound uses only
+the original normalized thermal occupation, without a shorter-period
+partition ratio. It does not prove that occupation decays. The polynomial
+factor alone cannot beat a slow exponential witness. In particular the
+P.29 multiplicity control with a real active transition is still adverse.
+Vacuum initial transitions and the actual active excited pairs still need
+the BC5 relative margin or sufficient integrated signed control. Neither
+the uniform physical gap nor the Clay flags change.
+
+[Fold checks](../../scripts/check_ym_thermal_fold.py) and
+[projector checks](../../scripts/check_ym_thermal_spectator.py) are finite
+exact controls. The operator argument is analytical.

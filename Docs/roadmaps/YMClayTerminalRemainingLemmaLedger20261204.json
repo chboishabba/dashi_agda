@@ -2510,5 +2510,15 @@
     "validation": "2064 projection prefixes, symbolic BC5 pair and 1600 variance controls passed. Lean source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestActiveThermalFoldTG83": {
+    "entryHead": "57f62a47ce05b81ff0843c661c2cb36d45062a23",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg83--thermal-occupation-on-the-active-copy",
+    "derived": "TF1 dyadic same-period occupation estimate, TF2 late band bound and spurious doubled initial projector example.",
+    "remaining": "Actual active near-equal Wilson pairs and vacuum contribution. B2/L5 open.",
+    "validation": "504 fold and 367 projector controls, 14490 and 15306 prior regressions passed. Analytical only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
