@@ -2775,5 +2775,15 @@
     "validation": "Nine local Python suites passed, including the P.207 and stationary moment controls. Agda and Lean are source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestInfraredConcentrationTG109": {
+    "entryHead": "59fad89d3592a7fe6a8aafa9c55d79c3b60eb705",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408InfraredConcentration20261213.md",
+    "derived": "IC1–5 separate spatial Fourier monotonicity for actual bare and temporally averaged marks; inherited local Wick/UV covariance with block Fejer localization yields actual soft marked bound and vanishing relative physical return uniformly where prod max(min(|k_i|,1),1/n_i)>=R^(-2+eta); O(R^-2) normalized soft mass on growing microscopic angular window. Zero-mode upper N/R² remains too large.",
+    "remaining": "Actual fixed physical and zero momentum, complete calibrated fixed-smear word space and uniform B2/L5; TG108 growing-wall and exceptional-row physical producers, terminal retained margin and same-source/independent acceptance unchanged.",
+    "validation": "97104 exact rational and 51072 numerical controls PASS; matched checker blob; Lean scalar source only; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

@@ -1401,3 +1401,16 @@ theorem exceptionalRowStep (r detail previous damped good mixed cost loss : ℝ)
   nlinarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG109 periodic spectral kernel monotonicity, cross multiplied.
+The nonnegative numerator is fixed across the cosine variables. -/
+theorem spatialKernelMonotone (A r x y : ℝ)
+    (hA : 0 ≤ A) (hr : 0 ≤ r) (hxy : x ≤ y) :
+    A * (1 - 2*r*y + r^2) ≤ A * (1 - 2*r*x + r^2) := by
+  have h : 0 ≤ (2*r)*(y-x) := mul_nonneg (by positivity) (sub_nonneg.mpr hxy)
+  have h' := mul_nonneg hA h
+  nlinarith
+
+end DASHI.YM.ScalarScoreTime

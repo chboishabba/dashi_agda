@@ -250,3 +250,7 @@ four-dimensional stationary measure. [Agda](../../DASHI/Reasoning/YMThreeSliceCo
 covers finite signed conditional sums and [Lean](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
 covers scalar square completion and bounds. Both are source only.
 See also [the exceptional row calculation](YMClayP408CoherentCurvature20261213.md#tg108--exceptional-rows).
+
+### TG109 — spatial spectral monotonicity and soft infrared concentration
+
+[Analytical owner](YMClayP408InfraredConcentration20261213.md). IC1–5 strengthen TG108 spatial transfer to separate scalar momentum monotonicity for actual bare and temporally averaged plaquettes; combine original §11 local covariance matching and Fejer subbox count for actual soft energy mass. Relative physical return vanishes uniformly on the growing paid region prod_i max(min(|k_i|,1),1/n_i)>=R^(-2+eta), eta>0, with all three orientations by PSD trace. The fixed-physical/zero momentum central bound can still cost N/R², and complete calibrated word-space B2/L5 is OPEN. No new mandatory criterion or stationary/periodic order identification. TG108 wall and exceptional-row payments retained. 97,104 exact plus 51,072 numerical controls PASS; Lean scalar source only; both Clay flags false.
