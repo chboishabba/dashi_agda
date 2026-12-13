@@ -312,3 +312,7 @@ See [GeneratedRelationalCompletion20261213](GeneratedRelationalCompletion2026121
 ## Zeta commuting-square relational completion
 
 [Source and proof ledger](ZetaRetainedRelationalPacket20261213.md); new DASHI/Reasoning/ZetaRetainedPacketExact.agda. Original phaseTraceSquare, tagged zero/unit and retained packet reused. C2 pair vs C3 regular packet, exact DC/complex harmonic reconstruction with scalar-zero count, diagonal and independent face cosets, annihilator Fourier decoder. 16 supports, 6561 multiplicities, 512 relations, mixed face controls PASS; matched script 0d4dde750265ea552eed690ed8d01c8afc259ce6. Agda source only; no native/pants or physical promotion. Generated relational and situated source witnesses preserved.
+
+## Collective face reopening
+
+[Proof and receipt](ZetaCollectiveFaceReopening20261213.md): exact marginal Fourier support, 27=1+6+12+8, signed tensor residual and eight-anchor reopening, twelve Latin-square packets and closed seam nonnegative obstruction. Source-written actual C3Phase rational line-fill roundtrip and separation in DASHI/Reasoning/ZetaFaceReopeningExact.agda; 5944 exact checks plus finite exhaustive controls, executed blob 80cc582e1ce999c25276a2a70e549e031b1ddfcb. General finite theory analytical; kernel and domain seam admission open. Preserves all previous philosophy and spectral owners.
