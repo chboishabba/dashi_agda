@@ -181,7 +181,38 @@ function supportedSolve(k,T,A,pay,opt={}){
   if(z.status==="WITNESS")return {...z,drops:s.drops,rounds:s.rounds};
  }return {status:"UNKNOWN",drops:s.drops,rounds:s.rounds}
 }
-function supportCampaign(){
+// General branching: restrict an original pair-owner address, not a
+// concrete triple. Keep all colour alternatives under that address.
+// Each child is a disjoint original fibre. All failed probes charged.
+function branchingSolve(k,T,A,pay,opt={}){
+ let nodes=0,drops=0,probes=0,charts=0,depth=0,refused=false,limit=opt.branchNodes??64;
+ ck(Number.isSafeInteger(limit)&&limit>=1&&limit<=4096,"node cap");
+ function go(A,d){
+  if(nodes>=limit||d>64){refused=true;return null}nodes++;depth=Math.max(depth,d);
+  let s=support(k,T,A,pay,opt.passes??3);drops+=s.drops;if(s.status!=="ADMITTED")return null;
+  let live=s.live,best=null;
+  for(const [p,q] of [[0,1],[0,2],[1,2]]){
+   let z=D.weighted(k,T,live,p,q,Array(k).fill(0),pay);if(!z)return null;
+   if(z.counts.every(v=>v===1))return z.chosen;
+   charts++;let c=solve(k,T,live,p,q,z.chosen,pay,opt);if(c.status==="WITNESS")return c.chosen;
+   let slots=Array.from({length:k},()=>new Map());pay(k);
+   for(const j of live){pay();let [a,b]=[T[j][p],T[j][q]],M=slots[a];M.set(b,(M.get(b)||0)+1)}
+   for(let a=0;a<k;a++){pay();let M=slots[a];if(M.size<2)continue;
+    if(!best||M.size<best.size)best={p,q,a,size:M.size,choices:[...M.keys()]};
+   }
+  }
+  if(!best)return null; // all pair addresses fixed; no unexamined colour fibre.
+  const {p,q,a,choices}=best;
+  for(const b of choices){
+   probes++;let child=[];for(const j of live){pay();let t=T[j];if(t[p]===a?t[q]===b:t[q]!==b)child.push(j)}
+   let z=go(child,d+1);if(z)return z;if(refused)return null;
+  }return null
+ }
+ let z=go(A,0);
+ if(z){let C=Array.from({length:3},()=>Array(k).fill(0)),live=new Set(A);pay(3*k+A.length);for(const j of z){pay();ck(live.has(j),"source");for(let i=0;i<3;i++){pay();C[i][T[j][i]]++}}ck(C.every(a=>a.every(v=>v===1)),"branch original replay")}
+ return {status:z?"WITNESS":"UNKNOWN",chosen:z,nodes,drops,probes,charts,depth,refused}
+}
+function supportCampaign(branch=false){
  let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,projections:0,stalls:0,inhabited:0,recovered:0,newOnly:0,oldOnly:0,oldRecovered:0,work:0,drops:0,supportChecks:0,capChecks:0,branching:0};
  for(let t=0;t<1300;t++){
   let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[],m=t<1000?4:5;
@@ -194,10 +225,10 @@ function supportCampaign(){
    let a=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!a)continue;S.projections++;
    let d=D.defectExchange(k,T,A,p,q,a.chosen,()=>{});if(!d.debt)continue;S.stalls++;S.inhabited+=solutions.length>0;
    let old=D.exchange(k,T,A,p,q,d.chosen,()=>{},4,64);
-   let work=0,z=supportedSolve(k,T,A,(n=1)=>work+=n);ck(z.status!=="WITNESS"||solutions.length,"false witness");S.recovered+=z.status==="WITNESS";S.oldRecovered+=!old.debt;S.newOnly+=z.status==="WITNESS"&&!!old.debt;S.oldOnly+=z.status!=="WITNESS"&&!old.debt;S.work+=work;
-   let used=0,stop=Symbol(),refused=false;try{supportedSolve(k,T,A,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;
+   let work=0,z=(branch?branchingSolve:supportedSolve)(k,T,A,(n=1)=>work+=n);ck(z.status!=="WITNESS"||solutions.length,"false witness");S.recovered+=z.status==="WITNESS";S.oldRecovered+=!old.debt;S.newOnly+=z.status==="WITNESS"&&!!old.debt;S.oldOnly+=z.status!=="WITNESS"&&!old.debt;S.work+=work;S.branching+=z.probes??0;
+   let used=0,stop=Symbol(),refused=false;try{(branch?branchingSolve:supportedSolve)(k,T,A,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;
   }
  }return S;
 }
-module.exports={solve,rail,campaign,support,supportedSolve,supportCampaign};
-if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign()},null,2));
+module.exports={solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve};
+if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true)},null,2));
