@@ -2559,5 +2559,15 @@
     "validation": "11393 exact +44 numerical controls PASS; checker/SVG byte match; visual inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSharedWitnessBackboneTG88": {
+    "entryHead": "f3e12f298646534d28cb63e0f57220f6363b7025",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg88--shared-boundary-exceptional-networks-on-the-normalized-marked-response",
+    "derived": "SBW1–6: shared-boundary all-set Holder bound, adaptive marked entropy backbone, actual normalized angle exceptional-deletion budget; independent-copy shortcut refuted.",
+    "remaining": "Coherent regular signed response, retained collar and small-channel first moment; physical rate. Intermediate coupling and late diagonal norm guards retained.",
+    "validation": "1033 exact controls PASS; checker/SVG byte match; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

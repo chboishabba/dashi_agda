@@ -2342,3 +2342,89 @@ Here G_V=sum_i ||(T_i-1)X_V||², m is the TG86 disjoint-tube radius index and c3
 The remaining response on RS1 consists of the actual normalized boundary score, retained covariance, collar terms, explicit calibration derivatives and the visible private innovations with their proper relative budget. TG86's exterior loss and low-channel first moment, and the signed physical non-Abelian response, remain unpaid. No proof that the normalized late weights contract or that the local budget is o(D); a pressure or unweighted curvature bound cannot settle the actual sign. Keep B2/L5 as the sole dynamical producer or the existing sufficient thermal alternative, and A0/C1/G1 separately. Both Clay flags false.
 
 Verification: [checker](../../scripts/check_ym_relative_star_score.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s: 11393 exact rational/integer/symbolic controls PASS, 44 numerical singleton controls PASS. Exact finite shared-half fixtures compare original normalized trace derivatives and RS1–4, private independence, boundary normalization, graph degree envelope and gamma moments/monotone reweighting. Numerical Gauss-Jacobi Haar and Bessel diagnostics are not certified enclosures or full Wilson equilibrium integration. [Visualization](figures/YMRelativeStarScore.svg) rendered and inspected; checker and SVG match executed/inspected blobs 33ab8e71f3e179c02f7f51b010490e6fe5c24baa and ffdea4ede09df7a179dd41adcbd9b2ea8cb2e867. Lean scalar steps source-written only. No kernel execution, CI, master mutation, independent acceptance or standards certification.
+
+
+## TG88 — shared-boundary exceptional networks on the normalized marked response
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 f3e12f29; TG86/TG87 both recovered. Reopened TG65–68, TG86 TI1–5, TG87 RS1–7 and [P.98 §§5.1,13.4,14 RB1–3](YMClayTerminalReferenceSkeletonDecimation20261208.md). TG66 BC4 already contains the unequal-return likelihood correction to inward endpoint motion; do not repeat it as a missing lemma or identify the inward conditional norm with the shorter reflected HS norm. The new payment transports the original all-set moment and defect estimates to the actual SHARED-boundary completions, and then to the normalized marked tangent, with the cost of the small marked norm explicit. Classical Holder, conditional expectations, exponential Markov, entropy inequality (proved below by Jensen), and rooted connected-set counting retain ordinary attribution. Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445; original Balaban source and distinct reviewed donor/JMD/meta-introspector provenance retained. No new compulsory terminal or assumed tilted Wilson moment.
+
+### 1. Repair the independence guard when sharing actual endpoints
+
+On the original admitted finite-cutoff full periodic law choose B the actual common boundary of TG68/RS1. Draw k fixed complete histories conditional on the same B, with its actual original marginal, retaining all original factors and normalizations. Conditional iid is sufficient; even arbitrary coupling with these marginal laws works for the estimates below. If only the half histories are needed, extend each by an original conditional completion of its complementary half. Each resulting complete history has the original full law. They are NOT unconditionally independent. Include the literal auxiliary trial-defect flags of P.98 §13.4 in each marginal as prescribed there, not any new physical randomness in the transfer. The flags only label the original bad event used after the exact signed equality.
+
+On the same original P.98 graph let N_f be the number of factors, Delta>=2 its bounded support degree, L_C the §5.1 budget (includes untouched faces), and B_C the actual combined rough/positive-trial flag from §13.4, with threshold (2/theta) log beta. For every deterministic distinct I in EACH original marginal,
+
+    E exp(sum_(C in I) L_C) <= exp(K_G |I|),
+    Pr(all C in I bad) <= rho^|I|, rho=O_G(beta^-1).
+
+Do not transplant the independent three-copy cap of RB1 to this shared law. For U_C the union of B_C across k histories, select one witnessing history for each C in I. For any assignment I=disjoint union I_r, Holder on the possibly dependent indicators gives
+
+    Pr(intersection_r {all C in I_r bad in history r})
+       <= prod_r Pr(all C in I_r bad in history r)^(1/k)
+       <= rho^(|I|/k).
+
+The union over k^|I| assignments therefore gives the actual shared-boundary estimate
+
+    Pr(all C in I have U_C=1) <= q_k^|I|,
+    q_k=k rho^(1/k).                                       (SBW1)
+
+For the averaged budget Lbar_C=(1/k)sum_r L_C^(r), Holder similarly gives
+
+    E exp(sum_(C in I) Lbar_C) <= exp(K_G |I|).              (SBW2)
+
+For fixed k, q_k tends to zero; no assertion uniform in growing k. The exponent loss is material even for conditional iid: take k labelled factors and a common boundary that activates with probability rho. Given activation, each history chooses exactly one of the k labels uniformly to be bad, otherwise all are good. Each marginal satisfies the distinct-set cap (single probabilities rho/k, intersections of two or more zero), yet all k labels are covered in the union with probability rho k!/k^k. This violates (k rho)^k for sufficiently small rho and shows why even conditional iid cannot license RB1's independent-copy exponent. It is a probability countercontrol, not a counterexample to Wilson or an assertion that the Wilson conditional law saturates SBW1.
+
+### 2. Pay all adaptive connected networks simultaneously
+
+At q_k<1 put ell=log(1/q_k), c=2 log Delta+2 log 2, A=K_G+2 log Delta+log 2. For any deterministic connected factor set J of m distinct labels let n_bad(J)=sum U_C. Expand the product of indicators under SBW1:
+
+    E exp(ell n_bad(J)) <= (1+q_k(exp(ell)-1))^m <= 2^m.
+
+The number of connected m-sets is at most N_f Delta^(2(m-1)), as in RB1. Define the nonnegative random maxima over ALL nonempty connected factor sets
+
+    Y_b=max(0, sup_J [ell n_bad(J)-c |J|]),
+    Y_L=max(0, sup_J [sum_(C in J) Lbar_C-A |J|]).
+
+Since exp(max(0,sup t_J)) <= 1+sum_J exp(t_J), the preceding moment, SBW2 and the connected count imply E exp(Y_b), E exp(Y_L) <= 1+N_f (sum 2^-m=1). Also for any integer m0>=1 the probability of at least one connected set of length m>=m0 violating either ell n_bad<=c m or sum Lbar<=A m is at most
+
+    p_bad <= min(1,4 N_f 2^(-m0)).                           (SBW3)
+
+Both bounds are on the original joint law, with its true correlated exteriors. The maxima permit adaptive choice of a network after looking at the history or the marked endpoints. No product law of retained factors or conditioning on an activation pattern is invoked.
+
+Use exactly TG87's normalized endpoint contrast mixture: N=E+D>0, W_B=(||u||²+||v||²)/N, and lift its probability xi to all the actual shared completions by dxi_hat=W_B dmu_shared. Let M bound the norm of the complete raw direct-sum pair F=(F_U,F_V); conditional Jensen gives W_B<=Gamma=M²/N. Its relative entropy H_xi=E_xi_hat log W_B satisfies 0<=H_xi<=log Gamma. One can also use H_xi<=log E_pi W_B² by Jensen under xi_hat, when the actual shared-endpoint fourth moment is better. This is NOT an ordinary separated four-mark trace moment and does not follow automatically from TG83.
+
+For any Y with finite exp moment, Jensen under xi_hat on its positive-density support gives E_xi_hat Y-H_xi<=log E_mu_shared exp(Y). Hence, for either of the above maxima,
+
+    E_xi_hat Y <= H_xi+log(1+N_f)=:J_xi.
+
+For ANY (possibly adaptively selected) connected network J with |J|>=m0, including one chosen using the normalized marked endpoints, this proves
+
+    E_xi_hat [n_bad(J)/|J|] <= (c+J_xi/m0)/ell,
+    E_xi_hat [sum_(C in J) Lbar_C/|J|] <= A+J_xi/m0.        (SBW4)
+
+The same estimates hold for the suprema of the respective fractions over all such networks when nonempty. Thus even a normalized rare witness cannot make long networks densely rough without paying its actual log-density budget. For m0>=1+log Gamma+log(1+N_f), the excess in the numerator is <=1. With fixed k, the bad fraction bound is O(1/log beta). Also xi_hat(bad)<=Gamma p_bad. These bounds do not control the number of short networks, the entire regular connected component, or the sign of the retained interaction. P.98 low-budget residual estimate applies deterministically where its flag and budget guards hold; per-factor smallness is not smallness of the total extensive action.
+
+### 3. Delete the anomalous networks from the actual normalized angle tangent
+
+Combine the two terms in RS1 before estimating the error. Let a(B)=((1-r)u,-r v), r=E/N, and G=dot F-SF for the complete half score S and actual explicit mark derivative (dot=beta partial_beta at fixed cutoff, as in TG87). Exact cancellation of the boundary conditional means and the common partition derivative gives
+
+    dot r = (2/N) Re E_mu <a(B),G>,
+    E_mu ||a(B)||²=N r(1-r).                                (SBW5)
+
+Indeed the +f E[S|B] term in the conditional derivative cancels the -2 E[S|B] term of the endpoint density for each squared norm; the remaining common scalar multiple cancels in the quotient. Neither the complete generated score nor any moving mark term is deleted by this step. The equality extends to the augmented shared law because the differentiated history and its original B marginal are unchanged.
+
+For 0<r<1 let alpha=arcsin sqrt(r), the bounded response angle. If ||G||<=M_G (e.g. M_G<=M_dot+M S_max using actual finite-cutoff caps), delete the bad event of SBW3 ONLY AFTER forming this exact derivative. If dot alpha_good denotes the retained contribution to the derivative (NOT the derivative of a renormalized or restricted law), Cauchy on the original augmented joint measure gives
+
+    |dot alpha-dot alpha_good| <= M_G sqrt(p_bad/N).         (SBW6)
+
+The corresponding r derivative error has the additional factor 2 sqrt(r(1-r)). Thus the anomalous-network error is relative to the actual marked norm even near the crossing at r=0 or r=1 (angle derivative only asserted in the open interval). This is stronger than an absolute unnormalized rare-event bound; no independent two-copy measure has been substituted. For any 0<epsilon<1 choose the actual finite-cutoff threshold
+
+    m0 >= max(1, ceil(log_2(4 N_f max(1,Gamma,M_G²/N)/epsilon²))).
+
+Then simultaneously xi_hat(bad)<=epsilon² and |dot alpha-dot alpha_good|<=epsilon. This threshold depends logarithmically on the inverse marked mass, not linearly on it. On the existing ordered fixed-j calendar with positive limiting marked D and inherited polynomial mesh caps, m0=ceil(log(1/a_mesh)^2) suffices for superpolynomially vanishing relative exceptional error at each such fixed geometry (and the fully bad connected components then have vanishing physical diameter). On any actual late witness diagonal with D>=c_w r0^j, 0<r0<1, the required m0 can instead be chosen O(j+log N_f+log^+ M+log^+ M_G+log^+(1/c_w)+log(1/epsilon)), with constants depending on r0. No such diagonal convergence rate, scale condition a_mesh m0->0, or D lower bound throughout intermediate coupling is asserted. At each coupling the threshold may be chosen after the equality; it is never differentiated. To integrate SBW6 over a path needs the actual admissible marked lower bound or integrated budget on that path; endpoint control does not supply it.
+
+### 4. Remaining dynamical payment
+
+SBW1–6 weld P.98's already-owned exceptional budget to the actual shared-boundary normalized marked response and correct the independent-copy shortcut. They do not make the regular score small relative to D, remove the retained boundary/collar pairings of RS1–7, or control TI4–5's exterior and small-channel first moment. No new absolute propagation or local determinant requirement. The main remaining calculation is the signed interaction on the coherent regular network, with the actual vacuum/near-energy weights and these exceptional contributions removed at their admitted scope. B2/L5 (or the existing sufficient thermal route) still OPEN; A0/C1/G1 separate; both flags false.
+
+Verification: [checker](../../scripts/check_ym_shared_witness_backbone.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 1033 exact rational/integer controls PASS. Conditional iid rare-boundary countercontrol for k=2,3,4; all-set and moment inequalities, adaptive connected sets on finite periodic rings, marked event transport, actual finite symmetric positive-transfer path enumeration with both moving marks and normalized derivative, and shared-half deletion/angle error. Finite comparators, not continuous Wilson equilibrium integration or proof of the inherited all-set moments. [Visualization](figures/YMSharedWitnessBackbone.svg) rendered and inspected. Executed checker and inspected SVG match blobs a7d1717a221f520e13baa9a5c61cd52a71e21994 and 978197ac7d3264ccf20123aeba595ed7cf2b882b. Lean scalar source written, no kernel, CI, master mutation, independent acceptance or standards certification.

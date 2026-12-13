@@ -1004,3 +1004,32 @@ theorem normalizedClassifierVariance (r s : ℝ) (hs : s ≤ r) :
     s-r^2 ≤ r*(1-r) := by nlinarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG88: weighted bad-event transport, after the original shared-law
+probability bound, is at most the allocated squared error. -/
+theorem sharedWitnessEventBudget (p P c e : ℝ)
+    (hc : 0 ≤ c) (hp : p ≤ P) (h : c*P ≤ e^2) :
+    c*p ≤ e^2 := by
+  exact le_trans (mul_le_mul_of_nonneg_left hp hc) h
+
+/-- TG88: divide the adaptive animal envelope by its strictly positive
+bad-flag log cost. This is the undivided size form of SBW4. -/
+theorem sharedWitnessAnimalBudget (ell b c m j : ℝ)
+    (he : 0 < ell) (h : ell*b-c*m ≤ j) :
+    b ≤ (c*m+j)/ell := by
+  apply (le_div_iff₀ he).2
+  linarith
+
+/-- The combined common boundary score cancels in the normalized direction. -/
+theorem sharedWitnessRadialCancellation (u v N r s : ℝ)
+    (hN : N=u+v) (hr : r*N=u) :
+    (1-r)*u*s-r*v*s=0 := by
+  have h : (1-r)*u-r*v=0 := by nlinarith
+  calc
+    (1-r)*u*s-r*v*s = ((1-r)*u-r*v)*s := by ring
+    _ = 0 := by rw [h]; ring
+
+end DASHI.YM.ScalarScoreTime
