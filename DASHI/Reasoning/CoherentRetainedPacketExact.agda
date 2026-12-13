@@ -2,7 +2,7 @@ module DASHI.Reasoning.CoherentRetainedPacketExact where
 
 open import DASHI.Core.Prelude using
   ( Nat; zero; suc; Bool; false; true; ⊤; tt; ⊥; Σ; _⊎_; inj₁; inj₂; _×_; _,_; proj₁; proj₂
-  ; _≡_; refl; sym; trans; cong )
+  ; _≡_; refl; sym; trans; cong; subst )
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
 import DASHI.Philosophy.CoherentExistentialCompletionExact as E
 import DASHI.Philosophy.ProcessOntology as Process
@@ -627,4 +627,85 @@ module AlternativePreimages where
   ... | seed , (h , ())
   ... | left , (h , eq) = least seededRight source left h
   ... | right , (h , eq) = least seededLeft source right h
+
+
+------------------------------------------------------------------------
+-- Exact acquisition on a coarse carrier. Forward FactorsThrough is
+-- insufficient for inverse-image coherence: every coarse predecessor
+-- must lift to an actual predecessor of the particular target.
+-- With this edge lifting law, pruning commutes with pullback.
+------------------------------------------------------------------------
+module FibreCompleteImage {Context : Set} {Arrow : Context → Context → Set}
+    {Fine Code : Context → Set}
+    (D : U.ContextDiagram Context Arrow Fine)
+    (H : U.ContextDiagram Context Arrow Code)
+    (project : (c : Context) → Fine c → Code c)
+    (commute : ∀ {c d} (a : Arrow c d) (x : Fine c) →
+      U.transport H a (project c x) ≡ project d (U.transport D a x))
+    (cover : (c : Context) (z : Code c) →
+      Σ (Fine c) (λ x → project c x ≡ z))
+    (lift : ∀ {c d} (a : Arrow c d) (z : Code c) (y : Fine d) →
+      U.transport H a z ≡ project d y →
+      Σ (Fine c) (λ x → (project c x ≡ z) × (U.transport D a x ≡ y))) where
+
+  module A = PacketTheory D
+  module B = PacketTheory H
+
+  Pull : B.SubsetFamily → A.SubsetFamily
+  Pull P c x = P c (project c x)
+
+  -- Pruning inclusion in this direction needs only naturality;
+  -- the reverse direction below is the additional lifting obligation.
+  pruneTo : (P : B.SubsetFamily) (c : Context) (x : Fine c) →
+    A.Prune (Pull P) c x → Pull (B.Prune P) c x
+  pruneTo P c x (hx , (incoming , outgoing)) =
+    hx , ((λ {b} a → pre a) , (λ {d} a →
+      subst (P d) (sym (commute a x)) (outgoing a)))
+    where
+      pre : ∀ {b} (a : Arrow b c) →
+        Σ (Code b) (λ z → P b z × (U.transport H a z ≡ project c x))
+      pre {b} a with incoming a
+      ... | y , (hy , eq) = project b y ,
+        (hy , trans (commute a y) (cong (project c) eq))
+
+  pruneFrom : (P : B.SubsetFamily) (c : Context) (x : Fine c) →
+    Pull (B.Prune P) c x → A.Prune (Pull P) c x
+  pruneFrom P c x (hx , (incoming , outgoing)) =
+    hx , ((λ {b} a → pre a) , (λ {d} a →
+      subst (P d) (commute a x) (outgoing a)))
+    where
+      pre : ∀ {b} (a : Arrow b c) →
+        Σ (Fine b) (λ y → Pull P b y × (U.transport D a y ≡ x))
+      pre {b} a with incoming a
+      ... | z , (hz , eq) with lift a z x eq
+      ... | y , (seen , transported) =
+        y , (subst (P b) (sym seen) hz , transported)
+
+  pullPacket : B.CoherentPacket → A.CoherentPacket
+  pullPacket P = A.stableIsPacket (Pull (B.Member P)) inhabit
+    (λ c x h → pruneFrom (B.Member P) c x
+      (B.prunePreservesPacket P (B.Member P) (λ _ _ p → p) c (project c x) h))
+    where
+      inhabit : (c : Context) → Σ (Fine c) (Pull (B.Member P) c)
+      inhabit c with B.inhabited P c
+      ... | z , hz with cover c z
+      ... | x , eq = x , subst (B.Member P c) (sym eq) hz
+
+-- The earlier loss diagram supplies the actual negative control:
+-- projection to a singleton commutes, but cannot lift the missing
+-- predecessor of true under sendFalse.
+module LossConsumer where
+  module D = FactorDiagram U.lossDiagram (λ _ _ → tt)
+    (λ _ → F.factorizedRefinement (λ _ → tt) (λ _ → refl))
+
+  coarseSection : U.UniversalExists D.coarse
+  coarseSection = record { choose = λ _ → tt ; coherent = λ _ → refl }
+
+  coarsePacket : D.Descended.B.CoherentPacket
+  coarsePacket = D.Descended.B.singletonPacket coarseSection
+
+  noLift : ((z : ⊤) (y : Bool) →
+    Σ ⊤ (λ x → U.transport U.lossDiagram U.sendFalse x ≡ y)) → ⊥
+  noLift lift with lift tt true
+  ... | tt , ()
 
