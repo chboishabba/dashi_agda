@@ -2,6 +2,25 @@
 "use strict";
 // Independent original tripartite oracle and X3C oracle. No CI required.
 const {solve,rail}=require("./check_pnp_collective_activation_boundary_20261213.js");
+
+function jointWindowCampaign(){
+ const {normalHallWindow}=require("./check_pnp_collective_activation_boundary_20261213.js");
+ let seed=739369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={cases:0,assignments:0,dead:0,forced:0,work:0,short:0};
+ for(let t=0;t<5000;t++){
+  let n=1+rnd(10),rows=Array.from({length:1+rnd(2)},()=>({base:rnd(3),d:new Map(Array.from({length:n},(_,i)=>[i,rnd(5)-2]))})),cut={cap:rnd(n*2+1),terms:Array.from({length:n},(_,i)=>[2*i+rnd(2),1+rnd(4)]).filter(()=>rnd(4)>0)},bits=Array.from({length:n},()=>rnd(5)<1?rnd(2):-1);
+  let work=0,z=normalHallWindow(rows,cut,bits,(v=1)=>work+=v),floor=Infinity,mins=Array.from({length:n},()=>[Infinity,Infinity]),good=[];
+  for(let a=0;a<2**n;a++){let x=Array.from({length:n},(_,i)=>a>>i&1);if(x.some((b,i)=>bits[i]>=0&&bits[i]!==b))continue;S.assignments++;if(!rows.every(R=>(R.base-1+[...R.d].reduce((s,[i,c])=>s+c*x[i],0))%3===0))continue;let cost=cut.terms.reduce((s,[l,w])=>s+(x[l>>1]===(l&1)?w:0),0);floor=Math.min(floor,cost);for(let i=0;i<n;i++)mins[i][x[i]]=Math.min(mins[i][x[i]],cost);if(cost<=cut.cap)good.push(x)}
+  if(z.floor!==floor||z.dead!==(floor>cut.cap))throw Error("joint floor");
+  for(const [i,a,b] of z.profiles)if(a!==mins[i][0]||b!==mins[i][1])throw Error("joint profile");
+  for(const [i,b] of z.forced)if(!good.every(x=>x[i]===b))throw Error("joint force");
+  if(!z.dead){let support=new Set(cut.terms.map(([l])=>l>>1));for(const R of rows)for(const [i,v] of R.d)if(v%3)support.add(i);for(const i of support)if(bits[i]<0)for(let b=0;b<2;b++)if((mins[i][1-b]>cut.cap)!==z.forced.some(([j,c])=>j===i&&c===b))throw Error("joint complete local polarity")}
+  if(t%10===0){let w=0,stop=Symbol(),hit=false;try{normalHallWindow(rows,cut,bits,(v=1)=>{if(w+v>work-1)throw stop;w+=v})}catch(e){if(e!==stop)throw e;hit=true}if(!hit)throw Error("joint short");S.short++}
+  S.cases++;S.dead+=z.dead;S.forced+=z.forced.length;S.work+=work;
+ }
+ let rows=[{base:0,d:new Map([[0,1],[1,1]])},{base:0,d:new Map([[1,1],[2,1]])}],cut={cap:1,terms:[[1,1],[5,1]]},bits=[-1,-1,-1],z=normalHallWindow(rows,cut,bits,()=>{});
+ if(JSON.stringify(z.forced)!==JSON.stringify([[0,0],[1,1],[2,0]]))throw Error("joint-only example");return S
+}
+
 function campaign(){
 let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
@@ -17,9 +36,9 @@ function run(a,opt,limit=1e8){let w=0,z,stop=Symbol();try{z=solve(a.k,a.T,a.A,0,
  if(z.status==="WITNESS"){let C=Array.from({length:3},()=>Array(a.k).fill(0));for(const j of z.chosen){if(!a.A.includes(j))throw Error("source");for(let t=0;t<3;t++)C[t][a.T[j][t]]++}if(!C.every(c=>c.every(v=>v===1)))throw Error("external replay")}
  return {...z,work:w}
 }
-const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true}];
-function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0,projection:0,projectionNodes:0}))}
-function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0;R.projection+=z.projectionWork||0;R.projectionNodes+=z.projectionNodes||0}
+const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true}];
+function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0,projection:0,projectionNodes:0,normalWindows:0,normalForced:0,normalWork:0,normalDead:0}))}
+function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0;R.projection+=z.projectionWork||0;R.projectionNodes+=z.projectionNodes||0;R.normalWindows+=z.normalHallWindows||0;R.normalForced+=z.normalHallForced||0;R.normalWork+=z.normalHallWork||0;R.normalDead+=z.normalHallDead||0}
 let S={sources:[0,0],inhabited:[0,0],visits:0,results:[totals(),totals()],cap:0};
 for(let i=0;i<2400;i++){let p=Number(i>=1200),a=make(2+rnd(8),p),[sat,v]=exact(a);S.sources[p]++;S.inhabited[p]+=sat;S.visits+=v;
  let Z=opts.map(o=>run(a,o));for(let j=0;j<Z.length;j++){if((Z[j].status==="WITNESS")!==sat)throw Error("truth "+i);record(S.results[p][j],Z[j])}
@@ -81,7 +100,7 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let a=x3c(n,sets);for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
-return {S,grow,X,planted,regular,unplanted,wide};
+return {joint:jointWindowCampaign(),S,grow,X,planted,regular,unplanted,wide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
