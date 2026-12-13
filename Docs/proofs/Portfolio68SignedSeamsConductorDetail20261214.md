@@ -31,3 +31,8 @@ This admits connected good-edge graphs even when a row failure mean exceeds one 
 ## 7. Acceptance and scope
 
 Local Python controls: 600 integer-row comparisons (37 satisfying witnesses), 300 exact conductor controls, 500 energy-bin controls, 300 graph controls = 1700 fixtures. No Lean/Agda executable, no kernel, native, CI, GPU, Galerkin, Wilson equilibrium, TeX or peer-review acceptance. Historical YM intake and collaborative ESD authority unchanged. No new sibling inventory search. All physical and Clay flags unchanged. Specialist heads above inspected; no new LILA measurement in this pass.
+
+
+## Final acceptance addendum
+
+[Executed checker](../../scripts/check_portfolio68.py), blob `6bde5f4c9980cca6922c1a4ee4449e6428a17764`, byte-identical to local execution; 1700 exact controls. The 37 satisfying controls replay synthetic integer row assignments, not actual original triple edges. [Lean scalar candidates](../../Artifacts/portfolio/Portfolio68SignedSeamTrace.lean) source-written, kernel unrun. Canonical Paper11 update `efb5b74b816d27e9c868d29b5ef36cce1ac7f3d7`, preserving concurrent source, and Pleccative update `2406ddc16c292a03957e81b71ba63ed930fa88b2`. Two existing TeX sources updated, not built. No master mutation, CI invocation or physical acceptance.
