@@ -108,11 +108,33 @@ function signedRepair(S,x,prior,target,cap=100000,depth=6,externalPay=()=>{}){
   return {status:"POINT",x:out,work,nodes,generated}
  }catch(e){if(e===stop)return {status:"UNKNOWN",work,nodes,generated};throw e}
 }
+
+// Given any original repair, drop every connected component of its
+// signed support which touches no initially violated required row.
+// Weight is an additional required row. Factors are disjoint original
+// column owners; removal of a component restores those factors only.
+function pruneRepairComponents(S,x,y,required){
+ let {A,F}=S,base=counts(A,x),end=counts(A,y),R=new Set(required);R.add(A.n);
+ ck(base.k===end.k&&A.anchors.every(r=>base.a[r]===1&&end.a[r]===1)&&required.every(r=>end.a[r]===1),"component repair inputs");
+ let moves=[],byRow=new Map();for(let j=0;j<F.length;j++){let d=new Map(),mask=0n;
+  for(let [i,w] of F[j])if(i>=0&&((x^y)>>BigInt(i)&1n)){let s=y>>BigInt(i)&1n?1:-1;mask|=1n<<BigInt(i);for(let r of A.C[i])if(R.has(r))d.set(r,(d.get(r)??0)+s);if(w)d.set(A.n,(d.get(A.n)??0)+s)}
+  if(!mask)continue;let rows=[...d].filter(([,v])=>v).map(([r])=>r),id=moves.length;moves.push({mask,rows});for(let r of rows){if(!byRow.has(r))byRow.set(r,[]);byRow.get(r).push(id)}
+ }
+ let seen=new Set(),out=x,kept=0,dropped=0,components=0;
+ for(let i=0;i<moves.length;i++){if(seen.has(i))continue;components++;let Q=[i],active=false;seen.add(i);
+  for(let j=0;j<Q.length;j++)for(let r of moves[Q[j]].rows){if(r!==A.n&&base.a[r]!==1)active=true;for(let h of byRow.get(r)){if(!seen.has(h)){seen.add(h);Q.push(h)}}}
+  if(active){for(let j of Q){out^=moves[j].mask;kept++}}else dropped+=Q.length;
+ }
+ let z=counts(A,out);ck(z.k===base.k&&A.anchors.concat(required).every(r=>z.a[r]===1),"component pruning replay");
+ return {out,kept,dropped,components}
+}
+
 function signedCampaign(){
- let seed=975369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,assignments:0,queries:0,hits:0,refused:0,caps:0};
+ let seed=975369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,assignments:0,queries:0,hits:0,refused:0,caps:0,componentReplays:0,components:0,droppedFactors:0};
  for(let t=0;t<500;t++){let n=2+rnd(6),m=1+rnd(9),k=rnd(m+1),C=Array.from({length:m},()=>{let b=1+rnd((1<<n)-1);return Array.from({length:n},(_,r)=>r).filter(r=>b>>r&1)}),A=Ranked.chart(n,C,k),S=source(A),rs=Array.from({length:n},(_,r)=>r).filter(r=>!A.anchors.includes(r));if(!rs.length)continue;
  let target=rs[rnd(rs.length)],prior=new Set(rs.filter(r=>r!==target&&rnd(2))),H=[];for(let x=0;x<2**m;x++){T.assignments++;let q=counts(A,BigInt(x));if(q.k===k&&A.anchors.concat([...prior]).every(r=>q.a[r]===1))H.push({x:BigInt(x),child:q.a[target]===1})}
  if(!H.length)continue;let x=H[rnd(H.length)].x,depth=rnd(4),targets=t%2?[target]:rs.filter(r=>!prior.has(r)),hit=H.some(q=>{if(!targets.every(r=>counts(A,q.x).a[r]===1))return false;let d=new Set;for(let i=0;i<m;i++)if((q.x^x)>>BigInt(i)&1n)d.add(S.owner[i]);return d.size<=depth});
+ for(let q of H){let required=[...new Set([...prior,...targets])];if(!required.every(r=>counts(A,q.x).a[r]===1))continue;let z=pruneRepairComponents(S,x,q.x,required);T.componentReplays++;T.components+=z.components;T.droppedFactors+=z.dropped}
  let z=signedRepair(S,x,prior,targets,1e7,depth);ck(z.status!=="UNKNOWN"&&(z.status==="POINT")===hit,"bounded completeness");
  if(z.status==="POINT"){let changed=new Set;for(let i=0;i<m;i++)if((z.x^x)>>BigInt(i)&1n)changed.add(S.owner[i]);ck(changed.size<=depth,"depth replay");T.hits++}else T.refused++;
  if(z.work>0){ck(signedRepair(S,x,prior,targets,z.work-1,depth).status==="UNKNOWN","signed cap");T.caps++}
@@ -248,5 +270,5 @@ function wideCampaign(){
  }return results
 }
 
-module.exports={source,relation,counts,campaign,acquire,wideCampaign,signedRepair,signedCampaign,adaptive};
+module.exports={source,relation,counts,campaign,acquire,wideCampaign,signedRepair,signedCampaign,adaptive,pruneRepairComponents};
 if(require.main===module)console.log(JSON.stringify({small:campaign(),signed:signedCampaign(),wide:wideCampaign()}));
