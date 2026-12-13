@@ -676,7 +676,7 @@ function demandCampaign(){
  }
  return {checks,refusals}
 }
-function historyCredit(rows,cols,H,cap,saved=null){
+function historyCredit(rows,cols,H,cap,saved=null,validate=null){
  const W=1+Math.ceil((rows+cols.length)/32),n=cols.length;
  let work=0;const budget=Symbol();
  function charge(k=1){if(!Number.isSafeInteger(k)||k<0)throw Error("credit charge");if(k>cap-work)throw budget;work+=k}
@@ -703,7 +703,7 @@ function historyCredit(rows,cols,H,cap,saved=null){
   ck(covered===(1n<<BigInt(rows))-1n,"credit coverage");
   let loss=0;
   for(let v=0;v<n;v++){pay(W);const b=Number((w>>BigInt(v))&1n);ck(B[v]<0||B[v]===b,"credit hard replay");loss=add(loss,b?O[v]:Z[v])}
-  ck(loss===S[0][0].loss,"credit loss replay");return {status:"WITNESS",witness:String(w),chosen,loss}
+  ck(loss===S[0][0].loss,"credit loss replay");const result={status:"WITNESS",witness:String(w),chosen,loss};if(validate)result.originalWitness=validate(result,pay);return result
  }
  try{
   if(!Number.isSafeInteger(cap)||cap<0)throw RangeError("credit cap");
