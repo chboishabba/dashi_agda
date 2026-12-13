@@ -2865,5 +2865,15 @@
     "validation": "646 exact controls and 8,718 TG113–116 regression assertions passed. Lean scalar source only. Both Clay flags false.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestShortBridgeDualTG118": {
+    "entryHead": "c204d2ce78deda9cf86807ad530b8146d86e9e24",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ShortBridgeDual20261214.md",
+    "derived": "SD1–5 explicit original shorter-bridge dual, physical endpoint sum/difference transport, source score and spatial character features, singular-safe Gram and exact greedy gain.",
+    "remaining": "Uniform positive acquired physical dual certificate or other B2/L5 route; quantitative wall response and full coupling linkage on the alternative Ward route; acceptance unchanged.",
+    "validation": "1170 exact rational assertions PASS, checker blob 01842e24cde31f4c047e9436e7e23e54d179052d; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

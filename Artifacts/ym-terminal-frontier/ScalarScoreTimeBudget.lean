@@ -1542,3 +1542,19 @@ theorem markedRowDetail (x y g : ℝ) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- SD4 scalar receiver for the nonnegative gain of a new transported
+feature. The Gram orthogonalization and physical measure are external
+analytical premises. -/
+theorem shortBridgeDualGain (old g n : ℝ) (hn : 0 < n) :
+    old ≤ old + g^2/n := by
+  have h : 0 ≤ g^2/n := div_nonneg (sq_nonneg _) (le_of_lt hn)
+  linarith
+
+/-- SD1: a positive sum transport controls the baseline certificate. -/
+theorem shortBridgeBaselinePositive (d s : ℝ) (hd : 0 < d)
+    (hs : 0 < s) : 0 < d/s := div_pos hd hs
+
+end DASHI.YM.ScalarScoreTime

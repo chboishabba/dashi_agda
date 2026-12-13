@@ -1448,3 +1448,7 @@ At zero momentum the soft bound still costs spatial volume divided by M⁸ at bo
 ### TG117 — signed row derivative and marked two-wall bounds
 
 [Analytical owner](../physics/YMClayP408MarkedRowBudget20261214.md). MR1–8 bound the signed padded row derivative without a volume factor, then the actual marked two-wall covariance and cubic separately with explicit pad and entropy costs. The signed cubic minus one quarter of the score pairing needs only the pad ratio. Variable coupling leaves a mixed derivative term. WT5 discarded wall errors, physical WT11 visible mismatch and leakage or direct BC5 margin remain open. No uniform late entropy or pad cap inferred. 646 exact controls and 8,718 TG113–116 regression assertions passed. Lean scalar source only. Both Clay flags false.
+
+### TG118 — original shortened-bridge dual acquisition
+
+[Analytical owner](../physics/YMClayP408ShortBridgeDual20261214.md). SD1–5 construct an explicit earlier original bridge test with difference transport exactly X, and put both placements of arbitrary admitted shortened features on the SAME full physical endpoint law. Score/covariance and spatial character features feed the sum-transport Gram, with singular-safe optimal finite dual, exact residual gain and slow-mode countercontrol. Uniform positive acquired certificate (or another physical route) remains OPEN; no new compulsory criterion. 1,170 local exact rational assertions PASS, matching checker blob. Lean scalar source only, no kernel replay or continuous Wilson integration. Both Clay flags false.
