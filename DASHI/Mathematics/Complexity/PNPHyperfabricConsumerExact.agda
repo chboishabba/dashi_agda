@@ -1684,3 +1684,52 @@ module PersistentOwnerCredit where
     Admitted source hard x → next x →
     Admitted source (λ y → Σ (hard y) (λ _ → next y)) x
   refineHard (admitted s h) q = admitted s (h , q)
+
+
+-- Original shared row: local section types, not selected optima.
+-- Donor: dashiCORE direct owner alias 17626a7f289de6e55397ffc0ca37267bce672a90.
+-- Actual source partition and local incidence checks remain separate.
+module SharedOriginalRow (Arm : Set) (Zero One : Arm → Set) where
+  data Sections : List Arm → Nat → Set where
+    nil : Sections [] 0
+    unpaid : ∀ {a as n} → Zero a → Sections as n → Sections (a ∷ as) n
+    paid : ∀ {a as n} → One a → Sections as n → Sections (a ∷ as) (suc n)
+
+  zeroSplit : ∀ {a as} → Sections (a ∷ as) 0 → Zero a × Sections as 0
+  zeroSplit (unpaid z t) = z , t
+
+  zeroJoin : ∀ {a as} → Zero a × Sections as 0 → Sections (a ∷ as) 0
+  zeroJoin (z , t) = unpaid z t
+
+  zeroRoundTrip : ∀ {a as} (s : Sections (a ∷ as) 0) →
+    zeroJoin (zeroSplit s) ≡ s
+  zeroRoundTrip (unpaid z t) = refl
+
+  zeroReverse : ∀ {a as} (p : Zero a × Sections as 0) →
+    zeroSplit (zeroJoin p) ≡ p
+  zeroReverse (z , t) = refl
+
+  oneSplit : ∀ {a as} → Sections (a ∷ as) 1 →
+    (Zero a × Sections as 1) ⊎ (One a × Sections as 0)
+  oneSplit (unpaid z t) = inj₁ (z , t)
+  oneSplit (paid o t) = inj₂ (o , t)
+
+  oneJoin : ∀ {a as} →
+    (Zero a × Sections as 1) ⊎ (One a × Sections as 0) →
+    Sections (a ∷ as) 1
+  oneJoin (inj₁ (z , t)) = unpaid z t
+  oneJoin (inj₂ (o , t)) = paid o t
+
+  oneRoundTrip : ∀ {a as} (s : Sections (a ∷ as) 1) →
+    oneJoin (oneSplit s) ≡ s
+  oneRoundTrip (unpaid z t) = refl
+  oneRoundTrip (paid o t) = refl
+
+  oneReverse : ∀ {a as}
+    (p : (Zero a × Sections as 1) ⊎ (One a × Sections as 0)) →
+    oneSplit (oneJoin p) ≡ p
+  oneReverse (inj₁ (z , t)) = refl
+  oneReverse (inj₂ (o , t)) = refl
+
+  emptyCannotPay : Sections [] 1 → ⊥
+  emptyCannotPay ()

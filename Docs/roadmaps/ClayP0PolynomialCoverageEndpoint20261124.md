@@ -1389,3 +1389,8 @@ Controlling obligations unchanged: C1 leafOpen uniform productive-child selectio
 ### LILA persistent credit weld on original relation (13 December 2026)
 
 [Implementation and executed reconciliation](../proofs/PNPHistoryFibreRetention20261210.md#persistent-original-owner-credit-and-direct-relation-reuse-13-december-2026). Existing audited history graph now retains original per-column costs/hard pins; candidate speculation nonmutating and committed full-CNF replay atomic. 1626 evidence windows across cover and original CNF campaigns, stable 4096-window inventory, 96-owner compact relation. Bounded integral factor alternative fails226/1300 and costs8246641 vs existing fold640065; existing fold decides all180 previously Hall UNKNOWN projections. Keep original demand/frontier policy, no new default. C1 affordable acquisition, C2 physical lowering, H1/H2/S1 unchanged; kernels unrun.
+
+
+### Direct original-row acquisition (13 December 2026)
+
+[Proof and qualification](../proofs/PNPHistoryFibreRetention20261210.md#original-shared-row-acquisition-before-frontier-construction-13-december-2026). Optional original-row payment relation reuses local frontier;593/800 classified,2175 original paths reopened,1860 archive audits;207 UNKNOWN. 96-arm control215207 vs358709 retire work, both bounded; small cases favor retire. Agda section split/join source-written, kernel unrun. Next: cheap articulation discovery beyond highest-degree probe, recursive multi-boundary composition, local owner-credit attachment and dense matched controls. C1 leafOpen, C2 partialPaid, H1/H2/S1 leafOpen. No default/CI/merge/promotion.
