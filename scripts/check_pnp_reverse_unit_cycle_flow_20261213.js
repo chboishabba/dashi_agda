@@ -97,13 +97,50 @@ function flowCampaign(){
 // arbitrary per-slot colour choices can share one cycle activation.
 // With one mandatory nonneutral slot, admit only its alternatives.
 // Deterministic unit cycles with more forced slots remain supported.
-function liftedAcquire(k,T,A,p,q,initial,pay){
+// Exact optimum of a fixed independently selectable unit profile.
+// Each group owns one reserved old token, one old colour, and alternative
+// destinations. A reverse arc is a change of the SAME choice, not reuse
+// of a consumed constituent. Unrepresented original tokens stay fixed.
+function optimizeTransfers(counts,bank,pay){
+ let k=counts.length,C=counts.slice(),groups=[],ids=new Map(),reserved=Array(k).fill(0);pay(2*k);
+ for(let i=0;i<bank.length;i++){
+  pay();let a=bank[i],key=a.id+":"+a.slot,g=ids.get(key);
+  if(g===undefined){g=groups.length;ids.set(key,g);groups.push({from:a.from,choices:new Map([[a.from,-1]]),current:a.from});reserved[a.from]++}
+  let G=groups[g];ck(G.from===a.from,"owner token origin");if(!G.choices.has(a.to))G.choices.set(a.to,i);
+ }
+ ck(reserved.every((v,c)=>v<=C[c]),"reserved original tokens");pay(k);
+ let steps=0,maxPath=0,terminalCut=null;
+ for(;;){
+  let arcs=[],lookup=[];for(let g=0;g<groups.length;g++){let G=groups[g];for(const [to,i] of G.choices){pay();if(to!==G.current){arcs.push({from:G.current,to});lookup.push([g,i])}}}
+  let route=reversePath(C,arcs,pay);
+  if(!route){
+   // Reachability cut from all excesses: no missing colour is reachable.
+   // Tokens currently in the cut have ALL their alternatives in the cut.
+   // Any assignment must therefore leave at least sum(c[S])-|S| excess,
+   // which equals current debt since S contains all excess and no holes.
+   let adj=Array.from({length:k},()=>[]),Q=[],seen=new Set();pay(k);
+   for(const a of arcs){pay();adj[a.from].push(a.to)}
+   for(let c=0;c<k;c++){pay();if(C[c]>1){seen.add(c);Q.push(c)}}
+   for(let h=0;h<Q.length;h++)for(const to of adj[Q[h]]){pay();if(!seen.has(to)){seen.add(to);Q.push(to)}}
+   let mass=0;for(const c of Q){pay();ck(C[c]>=1,"cut missing");mass+=C[c]}
+   let H=C.reduce((s,c)=>s+Math.max(0,c-1),0);pay(k);ck(mass-Q.length===H,"cut equality");
+   let bound=0;for(let c=0;c<k;c++){pay();if(seen.has(c))bound+=counts[c]-reserved[c]}
+   for(const G of groups){pay();if(seen.has(G.current)){for(const to of G.choices.keys()){pay();ck(seen.has(to),"cut closure")}bound++}}
+   ck(bound===mass,"cut replay");terminalCut={colours:Q,forcedMass:bound,lower:bound-Q.length};break;
+  }
+  let seen=new Set();for(const j of route){pay();let [g]=lookup[j],a=arcs[j];ck(!seen.has(g)&&groups[g].current===a.from,"token path");seen.add(g);C[a.from]--;C[a.to]++;groups[g].current=a.to}
+  steps++;maxPath=Math.max(maxPath,route.length);ck(C.every(c=>c>=0),"token conservation");pay(k);
+ }
+ let selected=[];for(const G of groups){pay();let i=G.choices.get(G.current);if(i>=0)selected.push(i)}
+ return {selected,counts:C,steps,maxPath,terminalCut};
+}
+function liftedAcquire(k,T,A,p,q,initial,pay,opt={}){
  const r=3-p-q,M=Array(k).fill(-1),owner=Array(k).fill(-1),counts=Array(k).fill(0),adj=Array.from({length:k},()=>[]),active=new Set(A);pay(4*k+A.length);
  for(const j of initial){pay();let t=T[j];ck(active.has(j)&&M[t[p]]<0&&owner[t[q]]<0,"initial");M[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
  ck(!M.includes(-1)&&!owner.includes(-1),"pair");
  for(const j of A){pay();adj[T[j][p]].push(j)}
  const H=()=>{pay(k);return counts.reduce((s,c)=>s+Math.max(0,c-1),0)};
- let debt=H(),initialDebt=debt,moves=0,peakArcs=0,maxConstituents=0,maxCycles=0,forcedRefusals=0,branchRefusals=0;
+ let debt=H(),initialDebt=debt,moves=0,peakArcs=0,maxConstituents=0,maxCycles=0,forcedRefusals=0,branchRefusals=0,augmentations=0,lastCut=null;
  while(debt){
   let succ=Array(k).fill(-1),alts=Array.from({length:k},()=>[]),done=new Uint8Array(k),bank=[],regions=[];pay(3*k);
   for(let a=0;a<k;a++){
@@ -126,7 +163,7 @@ function liftedAcquire(k,T,A,p,q,initial,pay){
    for(const x of stack){pay();done[x]=1}
   }
   peakArcs=Math.max(peakArcs,bank.length);
-  let route=reversePath(counts,bank,pay);if(!route)break;
+  let profile=opt.single?null:optimizeTransfers(counts,bank,pay),route=profile?profile.selected:reversePath(counts,bank,pay);if(profile){augmentations+=profile.steps;lastCut=profile.terminalCut;if(!profile.steps)break}if(!route||!route.length)break;
   let choices=new Map();for(const i of route){pay();let a=bank[i];if(!choices.has(a.id))choices.set(a.id,new Map());let C=choices.get(a.id);ck(!C.has(a.slot),"same-tail route");C.set(a.slot,a.j)}
   let selected=[];for(const [id,C] of choices){let region=regions[id];if(region.det){ck(C.size===1,"deterministic choice");selected.push(...region.det);pay(region.det.length);continue}
    for(const x of region.cyc){pay();let j=C.get(x)??region.neutral.get(x);ck(j!==undefined,"neutral completion");selected.push(j)}
@@ -135,11 +172,11 @@ function liftedAcquire(k,T,A,p,q,initial,pay){
   ck(right.size===left.size&&[...right].every(x=>old.has(x)),"pair closure");pay(left.size);
   for(const j of selected){pay();counts[T[M[T[j][p]]][r]]--}
   for(const j of selected){pay();let t=T[j];M[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
-  let next=H();ck(next===debt-1&&counts.every(c=>c>=0),"lifted unit gain");debt=next;moves++;maxConstituents=Math.max(maxConstituents,route.length);maxCycles=Math.max(maxCycles,choices.size);
+  let next=H();ck(next===debt-(profile?.steps??1)&&counts.every(c=>c>=0),"lifted unit gain");if(profile)ck(counts.every((c,i)=>c===profile.counts[i]),"profile replay");debt=next;moves++;maxConstituents=Math.max(maxConstituents,route.length);maxCycles=Math.max(maxCycles,choices.size);
  }
  let replay=Array.from({length:3},()=>Array(k).fill(0));pay(3*k);for(const j of M)for(let a=0;a<3;a++){pay();replay[a][T[j][a]]++}
  ck(replay[p].every(x=>x===1)&&replay[q].every(x=>x===1)&&replay[r].every((x,i)=>x===counts[i]),"replay");
- return {chosen:M,debt,initialDebt,moves,maxConstituents,maxCycles,peakArcs,forcedRefusals,branchRefusals};
+ return {chosen:M,debt,initialDebt,moves,maxConstituents,maxCycles,peakArcs,forcedRefusals,branchRefusals,augmentations,lastCut};
 }
 function liftedFamily(n){
  // ONE original rotation cycle, every slot has a neutral completion.
@@ -165,7 +202,7 @@ function liftedCampaign(){
   function go(a,mask,counts){if(a===k){S.assignments++;best=Math.min(best,counts.reduce((s,x)=>s+Math.max(0,x-1),0));return}for(const j of A){let x=T[j];if(x[0]!==a||mask&bit(x[1]))continue;counts[x[2]]++;go(a+1,mask|bit(x[1]),counts);counts[x[2]]--}}
   go(0,0n,Array(k).fill(0));
   let work=0,z=liftedAcquire(k,T,A,0,1,initial,(n=1)=>work+=n);
-  ck((z.debt<debt)===(best<debt)&&z.debt>=best,"first strict improvement iff");
+  ck(z.debt===best,"optimal complete neutral-liftable profile");
   if(z.debt<debt)S.productive++;if(!z.debt)S.full++;
   let stop=Symbol(),used=0,refused=false;try{liftedAcquire(k,T,A,0,1,initial,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;S.sources++;
  }return {rows,S};
@@ -183,5 +220,5 @@ function originalCampaign(){
   }
  }return S;
 }
-module.exports={reversePath,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign};
+module.exports={reversePath,optimizeTransfers,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign};
 if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign(),lifted:liftedCampaign()},null,2));
