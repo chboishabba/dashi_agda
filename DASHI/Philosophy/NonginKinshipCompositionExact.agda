@@ -351,3 +351,85 @@ residentialViewsKeepKinship _ = newSiblingGrandPath
 -- The constructive result here is changed graph connectivity, not
 -- a promotion from an arbitrary changed state to a topology theorem.
 topologyPromotionBoundary = Top.canonicalFeedbackDoesNotAutomaticallyChangeTopology
+
+------------------------------------------------------------------------
+-- Reopen the actual local charts after synthesis. Agreement on shared
+-- role identities is required, not manufactured by a constant support.
+------------------------------------------------------------------------
+record MatchedCharts (P : Set) : Set where
+  field
+    leftChart rightChart : SupportChart P
+    matchA : personAt leftChart Family.parentRoleA ≡ personAt rightChart Family.parentRoleA
+    matchB : personAt leftChart Family.parentRoleB ≡ personAt rightChart Family.parentRoleB
+
+open MatchedCharts public
+
+assembleSiblings : ∀ {P : Set} → MatchedCharts P → SiblingFamily P Bool
+assembleSiblings m = siblingFamily
+  (personAt (leftChart m) Family.parentRoleA)
+  (personAt (leftChart m) Family.parentRoleB)
+  (λ { false → personAt (leftChart m) Family.childRole
+     ; true → personAt (rightChart m) Family.childRole })
+
+reopenLeftRole : ∀ {P : Set} (m : MatchedCharts P) (role : Family.FamilyRole) →
+  personAt (childChart (assembleSiblings m) false) role ≡ personAt (leftChart m) role
+reopenLeftRole m Family.parentRoleA = refl
+reopenLeftRole m Family.parentRoleB = refl
+reopenLeftRole m Family.childRole = refl
+
+reopenRightRole : ∀ {P : Set} (m : MatchedCharts P) (role : Family.FamilyRole) →
+  personAt (childChart (assembleSiblings m) true) role ≡ personAt (rightChart m) role
+reopenRightRole m Family.parentRoleA = matchA m
+reopenRightRole m Family.parentRoleB = matchB m
+reopenRightRole m Family.childRole = refl
+
+protectedLeft : ∀ {P : Set} (role : Family.FamilyRole) →
+  N.ProtectedTransition (λ (m : MatchedCharts P) → personAt (leftChart m) role) assembleSiblings
+protectedLeft role = record
+  { read = λ f → personAt (childChart f false) role
+  ; retains = λ m → reopenLeftRole m role }
+
+protectedRight : ∀ {P : Set} (role : Family.FamilyRole) →
+  N.ProtectedTransition (λ (m : MatchedCharts P) → personAt (rightChart m) role) assembleSiblings
+protectedRight role = record
+  { read = λ f → personAt (childChart f true) role
+  ; retains = λ m → reopenRightRole m role }
+
+matchedSiblingFixture : MatchedCharts Siblings.Person
+matchedSiblingFixture = record
+  { leftChart = siblingOne ; rightChart = siblingTwo
+  ; matchA = sharedFirstSupport ; matchB = sharedSecondSupport }
+
+------------------------------------------------------------------------
+-- Two couples between the same sibling groups: the second independent
+-- seam changes direct adjacency but not component connectivity.
+-- The original first seam already yields a path between the endpoints.
+------------------------------------------------------------------------
+module ExtendRelation {P : Set} (E : P → P → Set)
+    (a b : P) (Admission : Set) where
+  data Edge : P → P → Set where
+    prior : ∀ {x y} → E x y → Edge x y
+    additional : Admission → Edge a b
+    additionalReverse : Admission → Edge b a
+
+  retain : ∀ {x y} → Path E x y → Path Edge x y
+  retain stay = stay
+  retain (step e p) = step (prior e) (retain p)
+
+module SecondCouple = ExtendRelation Families.New
+  (inj₁ sibB) (inj₂ sibB) FixtureAdmission
+
+partnerToOtherSibling : Path Kin sibA sibB
+partnerToOtherSibling = step (reverseKin firstA) (step secondA stay)
+
+beforeSecondCouplePath : Path Families.New (inj₁ sibB) (inj₂ sibB)
+beforeSecondCouplePath =
+  Families.cross admittedFixture otherSiblingToPartner partnerToOtherSibling
+
+noPriorSecondDirectEdge : Families.New (inj₁ sibB) (inj₂ sibB) → ⊥
+noPriorSecondDirectEdge (Families.retained ())
+
+secondCoupleClosedWalk : Path SecondCouple.Edge (inj₁ sibB) (inj₁ sibB)
+secondCoupleClosedWalk =
+  append (SecondCouple.retain beforeSecondCouplePath)
+    (step (SecondCouple.additionalReverse admittedFixture) stay)
