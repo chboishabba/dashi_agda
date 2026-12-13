@@ -2428,3 +2428,257 @@ Then simultaneously xi_hat(bad)<=epsilon² and |dot alpha-dot alpha_good|<=epsil
 SBW1–6 weld P.98's already-owned exceptional budget to the actual shared-boundary normalized marked response and correct the independent-copy shortcut. They do not make the regular score small relative to D, remove the retained boundary/collar pairings of RS1–7, or control TI4–5's exterior and small-channel first moment. No new absolute propagation or local determinant requirement. The main remaining calculation is the signed interaction on the coherent regular network, with the actual vacuum/near-energy weights and these exceptional contributions removed at their admitted scope. B2/L5 (or the existing sufficient thermal route) still OPEN; A0/C1/G1 separate; both flags false.
 
 Verification: [checker](../../scripts/check_ym_shared_witness_backbone.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 1033 exact rational/integer controls PASS. Conditional iid rare-boundary countercontrol for k=2,3,4; all-set and moment inequalities, adaptive connected sets on finite periodic rings, marked event transport, actual finite symmetric positive-transfer path enumeration with both moving marks and normalized derivative, and shared-half deletion/angle error. Finite comparators, not continuous Wilson equilibrium integration or proof of the inherited all-set moments. [Visualization](figures/YMSharedWitnessBackbone.svg) rendered and inspected. Executed checker and inspected SVG match blobs a7d1717a221f520e13baa9a5c61cd52a71e21994 and 978197ac7d3264ccf20123aeba595ed7cf2b882b. Lean scalar source written, no kernel, CI, master mutation, independent acceptance or standards certification.
+
+## TG89 — first moment and signed response on spatial cube boundaries
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted, #1589 at 93b6a23f.
+Use TG86–88 above, the [transverse and family switches](YMClayTerminalFixedSmearUrsellCylinder20261208.md#direct-p408--annealed-transverse-forest-anchored-coupled-column-switch)
+and [all-set moment §§2–3](YMClayTerminalAllGroupUniformMarkedUV20261204.md).
+Background: [Wilson action](https://doi.org/10.1103/PhysRevD.10.2445),
+[Lüscher and Weisz on sublattice averaging](https://arxiv.org/abs/hep-lat/0108014).
+The spatial cube switch, first-moment estimate and differentiated error below
+are DASHI calculations. We integrate all incident link directions, including
+temporal links. The retained law includes the generated interactions.
+
+### One cut through the interacting cube
+
+On the original isotropic periodic Wilson lattice take disjoint nonwrapping
+vertex cubes [1,L]³ through all times, with at least one intervening vertex
+plane in a separating coordinate for each pair. Leave any packing remainder
+untouched. Integrate every link incident to an interior vertex. No plaquette
+uses two interiors since its coordinate spans are at most one. Write Q for
+the retained links. Given Q the cube laws factor. In a periodic packing of
+pitch L+1 the retained fraction of positive links is exactly
+
+    1 − [3(L+1)L² + L³]/[4(L+1)³] = (9L²+12L+4)/[4(L+1)³].
+
+The three spatial terms include both boundary edges of each line. For side
+length n without divisibility the extra fraction is O(L/n) by leaving the
+last incomplete slabs. A unit separator suffices.
+
+![Axial trees stop before the final exit. Two cuts swap a full block of time layers.](figures/YMCubeChannel.png)
+
+In each history independently use the x-directed trees from x=0 through
+x=L on every interior y,z line at every time. The gauge is identity off
+the interior. The tree links become identity by the triangular product
+Haar change, with the unused vertex frames integrated out. Q is unchanged.
+Work with invariant complete marks and invariant endpoint tests. Spatial
+links in layer t use only that layer's frames. Temporal links use two
+frames and are assigned to the lower layer t. There is no temporal gauge
+or deletion of holonomy.
+
+Take two conditionally independent copies given Q. Exchange all free
+variables of one cube on a time interval. Spatial faces preserve their
+pair sum. At a crossing temporal face the upper spatial matrix A is on
+one side and the three-edge bypass B on the other, including both
+temporal links. Use like orientations, so X_p=β||A−B||²/2 in the
+normalized representation norm. For d=||A₁−A₂|| the absolute pair
+log-weight change is at most
+
+    β d ||B₁−B₂|| ≤ 2β d² + 2(X_p¹+X_p²).                    (CB1)
+
+Here use the triangle inequality through A₁,A₂ and scalar Young. If the
+upper link is fixed the change vanishes. Bound d on each *original*
+pair using only upper-slice spatial plaquettes:
+
+* For a y or z edge translate it back to x=0 by its strip of x faces.
+  The x sides on interior lines are identity, and those on exterior
+  lines are common. The transported reference edge is shared.
+* The tree x edges cost zero. For the last x edge from L to L+1 at
+  height y, use the full rectangle [0,L+1] by [0,y] at fixed z.
+  Its bottom and both vertical sides are exterior. Its top is the
+  tree followed by the exit. Omitting this rectangle would leave an
+  uncontrolled relative transport.
+
+Peeling a rectangle face by face changes a unitary product by at most
+the chord of each face, by bilateral isometry. Thus βd² ≤ 4|R| times
+the sum of both original action inventories on that strip or rectangle R.
+Each area is ≤2L². Each spatial face occurs at most L times in ordinary
+strips and L times in exit rectangles. There are at most 6L³ spatial
+witness faces (x-y and x-z) and 6L³ crossing rows per cut. Distinct
+temporal cuts have distinct upper layers. For k nested switches with
+2k distinct cuts and absolute pair log changes D_i this gives
+
+    Σ D_i ≤ 34 L³ Σ_(p∈U,σ=1,2) X_p^σ,    |U| ≤ 24 k L³.      (CB2)
+
+All weights are original. A switch changes neither the absolute mismatch
+of its own two cuts together nor that of any other switch. At each cut
+every other switch swaps both layers or neither. In particular no moment
+estimate on the hybrid histories is required.
+
+### Full first moment, including every weak spectral window
+
+Assume the cited all-set bound E exp(θ Σ_U X_p) ≤ exp(J |U|) on its
+admitted calendar. Put
+
+    t=θ/(68 L³), R=(24 J L³+1)/t, Ψ(k)=exp(−k exp(−R))+exp(−k).
+
+Cauchy on the two original marginals and CB2 give probability ≤exp(−k)
+for Σ D_i>kR. For bounded complete marks V,H separated by the cuts,
+with V inside every interval and H outside, and m cubes,
+
+    E |Cov(V,H | Q)| ≤ 2 ||V||∞ ||H||∞ m Ψ(k).              (CB3)
+
+For a vector pairing take the conditional scalar inner product with its
+usual conjugation. Indeed use half the product of two replica differences.
+Telescope ΔV one cube at a time on hybrids as in family.1. For each term
+all k switches of that cube reverse this difference and preserve ΔH.
+The orbit weights factor in the k bits since each crossing pair sum
+depends on just one bit. The signed average costs the product of
+tanh(D_i/2), at most exp(−k exp(−R)) on the good orbit by concavity
+of log tanh. Conditional absolute values are allowed by a Q-dependent
+unit phase. The argument includes nonfactorizing marks. Use the largest
+side for unequal cubes.
+
+For TG86 let W=P_Q V and X₀=P_B W. Take V the actual first contrast
+and H the endpoint unit direction of X−X₀ (zero at zero). Both predictions
+are gauge invariant by covariance of the conditional integrals. This
+test is fixed outside the switches. With M=||V||∞, CB3 and the tower law give
+
+    E ||X−X₀|| ≤ 2M m Ψ(k),    ||X−X₀||₂ ≤ 2M √(m Ψ(k))=:η. (CB4)
+
+Use the same estimate for the combined U,V vector. This is a bound on
+the endpoint prediction itself. For TI4 choose F large enough to include
+all cubes meeting the mark and their exterior stencil through time, with
+the required outer collar. Then W is F-measurable by cube factorization.
+Use C of TI4 and any Borel window J₀⊂[0,1]. Since P_B C=X,
+
+    ||K_F^(1/2)(C−W)|| = ||P_B(C−W)|| ≤ η,
+    | ||1_J₀(K_F) K_F^(1/2) C|| − ||1_J₀(K_F) K_F^(1/2) W|| | ≤ η. (CB5)
+
+The same norm difference bound holds with multiplier √(s(1−s)) for
+the exterior loss and for ||P_S X|| versus ||P_S X₀|| by contraction.
+There is no division by a lower singular value. In particular the entire
+(0,t₀) first moment is approximated even for t₀ tending to zero. The
+surviving W can still carry that whole moment. For N=||X||² of the
+combined vector, η<√N, normalizing X and X₀ changes their L² distance
+to at most 2η/√N by the reverse triangle inequality. The TV distance
+of their squared endpoint densities is at most this by Cauchy. The
+original endpoint law and K_F are unchanged.
+
+### Differentiate the signed reduction before discarding anything
+
+For a reflected pair V,H of either contrast let Z_VH=E〈V,H〉 and
+Z₀=E〈P_Q V,P_Q H〉. This last quantity need not be a positive norm.
+It differs from ||X₀||² in general. With S the **full** Wilson log-coupling
+score (positive deficit convention), dot denoting β∂β, put S_Q=P_Q S.
+Expectations below use the original two copies given Q. Directly
+differentiating their joint density μ₁ μ₂ / μ_Q gives
+
+    2(dot Z_VH−dot Z₀) =
+      E[〈Δdot V,ΔH〉+〈ΔV,Δdot H〉
+          −〈ΔV,ΔH〉(S₁+S₂−S_Q−E S)].                       (CB6)
+
+The last two subtractions come from conditional normalization and the
+global partition function. At finite cutoff all derivatives are under
+compact integrals. For k+1 available switches, the S_Q and E S terms
+are invariant. Expand S₁+S₂ by plaquette. Its pair sum is invariant
+except possibly under the one switch cutting that face. Omit that bit
+from the orbit average for this summand only. This leaves k switches
+even for a temporal face containing three variable bypass edges.
+With M_V,M_H and M'_V,M'_H bounding the marks and their explicit
+derivatives with the same support, and S_* the sum of face suprema,
+
+    |dot Z_VH−dot Z₀| ≤ 2m Ψ(k)
+       (M'_V M_H + M_V M'_H + 4 S_* M_V M_H).                (CB7)
+
+The retained derivative is explicit. Write W_V=P_Q V and similarly H.
+It is the sum of the two moving W pairings minus
+Cov(〈W_V,W_H〉,S_Q), where
+
+    dot W_V = P_Q dot V − Σ_c Cov(V,S_c | Q),
+    S_Q = S_untouched + Σ_c P_Q S_c.
+
+Here S_c contains every face touching cube c exactly once. A cube
+disjoint from V drops out of the first sum by conditional independence,
+never from the generated action. Even for visible cubes, faces outside
+the mark's time interval enlarged by k+1 blank layers on both sides
+can be dropped from dot W_V at L¹ cost ≤2 M_V S_* m Ψ(k) by CB3
+applied separately to each remote face. Use an extra stencil layer
+where necessary. This localizes the moving insertion, not S_Q.
+
+For TG87 use the real reflected pairings giving E,D. In dot r replace
+their two derivatives by the retained derivatives **with the original**
+r,N. The error is bounded by ((1−r)err_E+r err_D)/N with CB7 errors.
+No lower bound on E alone is needed. The regular contribution of TG88
+differs from this approximation by at most this error plus
+2√(r(1−r)) M_G √(p_bad/N), by SBW6. No switch symmetry is asserted
+after an event restriction. In particular the P.98 flags are not treated
+as independent under the new marginal.
+
+### Scale and obstruction
+
+At fixed admitted physical geometry with strictly positive blank pads,
+take L=floor(log(1/a)^(1/7)) for small mesh a. Then R=O_G(L⁶)
+is o(log(1/a)). Even k=floor(a^(−1/2)) gives a superpolynomially
+small Ψ with vanishing physical padding. The retained link fraction
+tends to zero. Polynomial mark, score and volume caps then suffice
+at fixed j with positive limiting N. Growing periods or integrated
+coupling paths require the displayed errors relative to their own
+N. There is no estimate here for macroscopic cube width.
+
+A weak channel with eigenvalue s and coefficient 1/√s entirely on
+retained variables survives CB5 exactly. Also Q includes long planes
+and integrating the interior generates a many-body law. The fraction
+of retained links supplies no small factor in its susceptibility.
+The next calculation is the signed covariance of the two generated
+marks with S_Q, combined with their local moving insertions, across
+the shared planes. In particular the two adjacent cube partition
+derivatives on a plane must be kept together with its bare faces.
+B2/L5 remains open.
+
+[Finite checks](../../scripts/check_ym_cube_channel.py) exercise geometry,
+noncommuting quaternion transports, first moments, differentiated
+conditional pairs and the lost switch bit. [Lean scalar source](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
+covers arithmetic only. No kernel or independent acceptance claimed.
+
+### Shared plane calculation and temporal range of the generated score
+
+Write A_Q=S_untouched−Σ_c log ∫exp(−S_c) for the unnormalized effective
+action. Let ∂ be a fixed unit left Lie derivative of a retained link in
+the interior of a separator plane. Only its two adjacent cubes can
+contribute beyond the bare action. At intersections sum over the actual
+incident cubes. Set Y_c=∂S_c. Differentiation at fixed Q gives
+
+    ∂A_Q = ∂S_untouched + Σ_c P_Q Y_c,
+    ∂S_Q = ∂A_Q − Σ_c Cov(Y_c,S_c | Q),
+    ∂W_V = P_Q ∂V − Σ_c Cov(V,Y_c | Q).                      (CB8)
+
+Indeed dot A_Q=S_Q, dot Y_c=Y_c and the two derivatives commute.
+For the last line the conditional normalization subtracts the mean
+separately in each cube. In particular using the effective force itself
+in place of its coupling derivative misses a term even on a regular
+plane. The checker differentiates a two-interior partition product
+where that correction is nonzero. Gauge-dependent force components
+are in the exterior frame, invariant under the interior tree changes.
+CB3 therefore localizes the S_c covariance in the second line to the
+same padded time range, by summing the remote faces against Y_c
+(supported on the incident stencil). The absolute L¹ cost per cube is
+≤2||Y_c||∞ S_* m Ψ(k). The estimate does not require freezing all
+other coordinates of the retained marginal to typical values.
+
+One can also localize S_Q itself. For each face p let H_p be the
+retained links on all spatial planes in the time stencil of X_p enlarged
+by k+2 layers at either end, with spare layers for the frames. Then
+
+    ||S_Q − Σ_p P_(H_p) X_p||₁ ≤ 2 S_* m Ψ(k).               (CB9)
+
+For one face pair two independent complete histories given H_p.
+Take the sign of P_Q X_p−P_(H_p) X_p as second test. It depends only
+on Q and is unchanged by all interior switches. Its conditional
+covariance with X_p, averaged over H_p, is the desired L¹ error.
+For ΔX_p the common patch contains its full exterior stencil. All
+switched rows and all cut rectangles lie in that patch. Each original
+marginal still obeys the all-set bound, even though the two histories
+can differ everywhere beyond the patch. Thus the proof of CB3 applies
+there. Untouched faces cost zero. Summing gives CB9. In a covariance
+against the two generated marks this replacement costs at most
+4 M_V M_H S_* m Ψ(k), including centering. These local conditional
+means are on the original marginal, with the remote exterior integrated,
+not a new finite-range Gibbs ansatz.
+
+Consequently the remaining signed term in CB7 can use the sum of
+time-local score insertions from CB9. The unresolved part is their
+connected pairing across the retained planes with the reflected marks
+and their moving terms. Short temporal support of each score does not
+give decay of those pairings. No new claim of a uniform rate.

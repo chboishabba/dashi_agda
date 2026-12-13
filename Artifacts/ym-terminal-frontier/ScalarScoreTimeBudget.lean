@@ -1033,3 +1033,27 @@ theorem sharedWitnessRadialCancellation (u v N r s : ℝ)
     _ = 0 := by rw [h]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG89 CB1, after removing beta. u and v are the two original plaquette chords. -/
+theorem cubeBypassCost (d u v : ℝ) :
+    d*(d+u+v) ≤ 2*d^2+u^2+v^2 := by
+  nlinarith [sq_nonneg (d-u), sq_nonneg (d-v), sq_nonneg u, sq_nonneg v]
+
+/-- Positive links left on the separator per complete pitch cell. -/
+theorem cubeSeparatorCount (L : ℕ) :
+    4*(L+1)^3 = 3*(L+1)*L^2+L^3+(9*L^2+12*L+4) := by ring
+
+/-- TG89, one common normalization for the two signed derivative errors. -/
+theorem cubeResponseBudget (r x y a b : ℝ) (hr : 0 ≤ r) (hs : r ≤ 1)
+    (hx : |x| ≤ a) (hy : |y| ≤ b) :
+    |(1-r)*x-r*y| ≤ (1-r)*a+r*b := by
+  have h : 0 ≤ 1-r := sub_nonneg.mpr hs
+  calc
+    _ ≤ |(1-r)*x| + |r*y| := abs_sub _ _
+    _ ≤ _ := by
+      rw [abs_mul, abs_mul, abs_of_nonneg h, abs_of_nonneg hr]
+      exact add_le_add (mul_le_mul_of_nonneg_left hx h) (mul_le_mul_of_nonneg_left hy hr)
+
+end DASHI.YM.ScalarScoreTime

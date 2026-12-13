@@ -2569,5 +2569,15 @@
     "validation": "1033 exact controls PASS; checker/SVG byte match; visual inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCubeChannelTG89": {
+    "entryHead": "93b6a23f34b4b975e440b14ce00c566c38bf6968",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg89--first-moment-and-signed-response-on-spatial-cube-boundaries",
+    "derived": "CB1–9. Complete cube switch, first-moment window error, signed derivative error and time localization of the retained score at fixed j.",
+    "remaining": "B2/L5. Retained weak channel, collar and joint connected plane response. No uniform physical attenuation or unchecked interchange of limits.",
+    "validation": "9564 finite controls passed. Analytical proof and scalar Lean source only. No kernel or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
