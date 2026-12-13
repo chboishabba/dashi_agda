@@ -331,12 +331,29 @@ function sectionTransport(n,C,matching,pay,stats,opt){
 // region, not by requiring every immediate blocker tuple to repair in
 // place. The existing frontier fold retains one original trace per
 // boundary payment and target-bit pair. No full history inventory.
+
+// Sufficient exterior obstruction for a missing regional signature.
+// Original exact-one unit propagation only. A stable unresolved exterior
+// is UNKNOWN, never a certificate. Every required row retains ownership.
+function exteriorRefutes(rows,columns,idx,exterior,required,pay){
+ let live=new Set(),rem=new Set(required);pay(required.size+exterior.size);
+ for(const i of exterior){pay();if(columns[i].every(r=>{pay();return rem.has(r)}))live.add(i)}
+ for(;;){
+  let forced=-1;
+  for(const r of rem){pay();let count=0,v=-1;for(const i of idx.post[r]){pay();if(live.has(i)){count++;v=i;if(count===2)break}}
+   if(count===0)return true;if(count===1){forced=v;break}
+  }
+  if(forced<0)return false;
+  for(const r of columns[forced]){pay();ck(rem.delete(r),"exterior forced row");for(const i of idx.post[r]){pay();live.delete(i)}}
+ }
+}
+
 function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
  const {rows,columns}=C,live=new Set(columns.map((_,i)=>i)),selected=prefix.slice(),covered=new Set();
  let spent=0,stop=Symbol(),limit=opt.regionalCap??300000,maxStates=opt.regionalStates??4096,Bmax=opt.regionalBoundary??6;
  ck(Number.isSafeInteger(limit)&&limit>=0&&Number.isSafeInteger(Bmax)&&Bmax>=0&&Bmax<=20,"regional budget");
  let charge=(v=1)=>{if(spent+v>limit)throw stop;pay(v);spent+=v};
- let probes=0,pins=0,peak=0,profiles=0,closed=0;
+ let probes=0,pins=0,peak=0,profiles=0,closed=0,guarded=0,excluded=0;
  try{
   let idx=blockerIndex(rows,columns,charge);ck(idx!==null,"regional source width");
   function retire(i){for(let r of columns[i]){charge();covered.add(r);for(let j of idx.post[r]){charge();live.delete(j)}}}
@@ -350,7 +367,14 @@ function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
    let cols=vv.map(i=>{let s=0n;for(let r of columns[i]){charge(W);s|=1n<<BigInt(map.get(r))}return s});
    let targetAt=vv.indexOf(target);charge(vv.length);probes++;
    let z=require("./check_pnp_ndim_boundary_fabric_20261210.js").liveFold(rr.length,cols,limit-spent,{maxStates,order:"natural",profile:{boundary:bs,target:targetAt},externalPay:charge});peak=Math.max(peak,z.peak??0);
-   if(z.status!=="PROFILE"||!z.productive||!z.parent.length)return null;
+   if(z.status!=="PROFILE"||!z.parent.length||!z.child.length)return null;
+   if(!z.productive){
+    if(!opt.regionalGuard||!B.size)return null;
+    let ext=new Set();for(let i of live){charge();if(!D.has(i))ext.add(i)}
+    for(const key of z.missing){let paid=BigInt(key),required=new Set();for(let j=0;j<rows;j++){charge();if(covered.has(j))continue;if(!touched.has(j)||B.has(j)&&!(paid>>BigInt(map.get(j))&1n))required.add(j)}
+     if(!exteriorRefutes(rows,columns,idx,ext,required,charge))return null;excluded++
+    }guarded++
+   }
    profiles+=z.parent.length;
    if(B.size)return {take:[target]};
    let w=BigInt(z.child[0][1]),take=[];for(let j=0;j<vv.length;j++){charge(1+Math.ceil(vv.length/32));if(w>>BigInt(j)&1n)take.push(vv[j])}closed++;return {take}
@@ -374,7 +398,7 @@ function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
    for(let i of z.take){charge();selected.push(i);pins++;retire(i)}
   }
  }catch(e){if(e!==stop)throw e;return {chosen:null,selected}}
- finally{stats.regionalWork=spent;stats.regionalProbes=probes;stats.regionalPins=pins;stats.regionalPeak=peak;stats.regionalProfiles=profiles;stats.regionalClosed=closed}
+ finally{stats.regionalWork=spent;stats.regionalProbes=probes;stats.regionalPins=pins;stats.regionalPeak=peak;stats.regionalProfiles=profiles;stats.regionalClosed=closed;stats.regionalGuarded=guarded;stats.regionalExcluded=excluded}
 }
 
 function solve(k,T,A,p,q,initial,pay,opt={}){
@@ -649,5 +673,5 @@ function denseCampaign(O,L){
   rows.push({k:a.k,t:a.t,work,status:z.status,root});
  }return rows
 }
-module.exports={regionalTransport,blockerTransport,x3cSection,sectionTransport,carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
+module.exports={exteriorRefutes,regionalTransport,blockerTransport,x3cSection,sectionTransport,carryNormal,normalHallWindow,normalHallClosure,solve,rail,campaign,support,supportedSolve,supportCampaign,branchingSolve,multiCampaign,denseCampaign};
 if(require.main===module)console.log(JSON.stringify({functional:campaign(),support:supportCampaign(),branching:supportCampaign(true),multi:multiCampaign(),dense:denseCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));
