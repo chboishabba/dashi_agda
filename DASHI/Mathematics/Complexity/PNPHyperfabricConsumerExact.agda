@@ -1973,3 +1973,34 @@ module CollectiveSignedHall where
   collisionExcluded : ∀ {a b c} →
     MultiRowPayment.JoinBit a b c → a ≡ true → b ≡ true → ⊥
   collisionExcluded h refl refl = MultiRowPayment.noDouble h
+
+
+
+-- Joint F3-normal / integer Hall min-plus trace, 13 December 2026.
+-- Same-source CollectiveSignedHall and existing BIDI residual owner.
+-- A state is a position and retained syndrome; a transition has the
+-- integer Hall payment of one original Boolean choice. This proves
+-- the lower-bound/exclusion invariant from certified local transitions.
+-- The actual F3 table compilation, attainment/completeness and physical
+-- clock refinement are separate; source-written, kernel unrun.
+module JointNormalHallTrace (State : Set)
+  (start : State)
+  (Edge : State → State → Nat → Set)
+  (lower : State → Nat)
+  (startBound : lower start ≤ 0)
+  (stepBound : ∀ {u v cost} → Edge u v cost →
+    lower v ≤ lower u + cost) where
+
+  data Trace : State → Nat → Set where
+    origin : Trace start 0
+    extend : ∀ {u v paid cost} →
+      Trace u paid → Edge u v cost → Trace v (paid + cost)
+
+  lowerAlong : ∀ {v paid} → Trace v paid → lower v ≤ paid
+  lowerAlong origin = startBound
+  lowerAlong (extend t e) =
+    ≤-trans (stepBound e) (+-mono-≤ (lowerAlong t) ≤-refl)
+
+  exclude : ∀ {v paid cap} →
+    (lower v ≤ cap → ⊥) → Trace v paid → paid ≤ cap → ⊥
+  exclude no t h = no (≤-trans (lowerAlong t) h)
