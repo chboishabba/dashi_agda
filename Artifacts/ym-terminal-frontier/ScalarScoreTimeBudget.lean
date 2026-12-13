@@ -1490,3 +1490,21 @@ theorem separatorRelativeTail (x y d r a b : ℝ)
     _ = (a+r*b)*d := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG115 BW4 scalar Ward receiver. The original conditional covariance,
+mixed Haar integration by parts, and derivative premises belong to
+the analytical owner, not this arithmetic lemma. -/
+theorem bidirectionalWardCombine (c k g s : ℝ)
+    (h : c + s = 2 * (g + k)) :
+    c - 2 * k = 2 * g - s := by
+  linarith
+
+/-- Exactly common response drops from the signed normalized pairing.
+The unit-mass hypotheses must be supplied on the same source. -/
+theorem signedCommonResponse (u v r z : ℝ) :
+    (u + r * z) - r * (v + z) = u - r * v := by
+  ring
+
+end DASHI.YM.ScalarScoreTime

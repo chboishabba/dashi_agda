@@ -2835,5 +2835,15 @@
     "validation": "2064 exact rational assertions PASS; executed checker blob 844725de52877bbb0a6ea3aefefc41edf68fb664; visual inspected; Lean scalar source only, no full Wilson integration/kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestBidirectionalSignedCutTG115": {
+    "entryHead": "11b2d6e9063c41ebc0eee425be309fde950394ab",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408BidirectionalSignedCut20261214.md",
+    "derived": "BW1–5 exact raw cross-endpoint Hessian recombination (no separate direct-tail denominator payment on this route), both-arc wall conditional covariance/cumulance with two correction terms, mixed Haar Ward joint covariance/cubic reduction to signed first derivatives and endpoint score, bounded normalized signed likelihood and consumer-visible projection. Finite explicit Hilbert feature closure with actual adjoints, not F3 predecessor lifting.",
+    "remaining": "Actual physical magnitude/sign of varying wall response or signed Ward RHS; linkage of this joint combination to complete physical coupling response; general moving denominator and common B2/L5 margin. No auxiliary compulsory criterion.",
+    "validation": "996 exact rational assertions PASS; checker blob 283bbcc05127825238992fdf63e029eae47460fd; local diagram inspected; Lean scalar source only, no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
