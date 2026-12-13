@@ -82,7 +82,7 @@ function repair(P,cap,seed=1590369,options={}){
 // not published as a portable negative receipt. Mutable degrees are
 // restored on every failed branch, original IDs are never renumbered.
 function makeDual(sup,R,V,pay,options,weighted){
- const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0,dualRootCalls:0,dualRootWitness:0,exchangeCalls:0,exchangeMoves:0,exchangeWitness:0,exchangeWork:0,exchangeNeutralMoves:0,exchangeNeutralProbes:0};
+ const k=R/3,scopes=[],stats={dualAdmitted:false,dualCalls:0,dualWitness:0,dualCuts:0,dualHall:0,dualRetained:0,dualPrunes:0,dualSkipped:0,dualReads:0,dualWork:0,dualFloorPrunes:0,dualUpdates:0,dualRootCalls:0,dualRootWitness:0,exchangeCalls:0,exchangeMoves:0,exchangeWitness:0,exchangeWork:0,exchangeNeutralMoves:0,exchangeNeutralProbes:0,defectCalls:0,defectMoves:0,defectRecolourMoves:0,defectLongMoves:0,defectMaxLength:0,defectWork:0};
  const spend=(n=1)=>{pay(n);stats.dualWork+=n};
  if(!Number.isInteger(k)||k<1)return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{},root:()=>null};
  const coords=[];for(const a of sup){spend(1+a.length);if(a.length!==3||a.some((r,i)=>Math.floor(r/k)!==i))return {scopes,stats,inspect:()=>null,allows:()=>true,apply:()=>{},undo:()=>{},root:()=>null};coords.push(a.map((r,i)=>r-i*k))}
@@ -119,7 +119,17 @@ function makeDual(sup,R,V,pay,options,weighted){
    let w=Array(k).fill(0);spend(k);stats.dualRootCalls++;
    let z=weighted(k,coords,A,p,q,w,spend);
    if(z&&z.counts.every(x=>x===1)){stats.dualRootWitness++;return z.chosen}
-   if(z&&options.rootExchange){let left=options.rootExchange.cap;const stop=Symbol();try{stats.exchangeCalls++;let a=require('./check_pnp_joint_matching_dual_20261212.js').exchange(k,coords,A,p,q,z.chosen,(n=1)=>{if(n>left)throw stop;spend(n);left-=n;stats.exchangeWork+=n},options.rootExchange.length,options.rootExchange.plateau??0);stats.exchangeMoves+=a.moves;stats.exchangeNeutralMoves+=a.neutralMoves;stats.exchangeNeutralProbes+=a.neutralProbes;if(!a.debt){stats.exchangeWitness++;stats.dualRootWitness++;return a.chosen}}catch(e){if(e!==stop)throw e}}
+   if(z&&options.rootExchange){let left=options.rootExchange.cap;const stop=Symbol();try{stats.exchangeCalls++;const engine=require('./check_pnp_joint_matching_dual_20261212.js'),charge=(n=1)=>{if(n>left)throw stop;spend(n);left-=n;stats.exchangeWork+=n};let a;
+    if(options.rootExchange.defect){
+     // Reserve at most half the local allowance for the additional
+     // producer. On refusal or stall restart the old policy from the
+     // identical original pair matching, not the altered local state.
+     let dl=Math.floor(left/2),cut=Symbol();stats.defectCalls++;
+     try{a=engine.defectExchange(k,coords,A,p,q,z.chosen,(n=1)=>{if(n>dl)throw cut;charge(n);dl-=n;stats.defectWork+=n});
+      stats.defectMoves+=a.moves;stats.defectRecolourMoves+=a.recolourMoves;stats.defectLongMoves+=a.longMoves;stats.defectMaxLength=Math.max(stats.defectMaxLength,a.maxLength)
+     }catch(e){if(e!==cut)throw e}
+    }
+    if(!a||a.debt)a=engine.exchange(k,coords,A,p,q,z.chosen,charge,options.rootExchange.length,options.rootExchange.plateau??0);stats.exchangeMoves+=a.moves;stats.exchangeNeutralMoves+=a.neutralMoves??0;stats.exchangeNeutralProbes+=a.neutralProbes??0;if(!a.debt){stats.exchangeWitness++;stats.dualRootWitness++;return a.chosen}}catch(e){if(e!==stop)throw e}}
   }return null
  }
  function inspect(active,live,chosen,remain,nodes,deg){
@@ -788,7 +798,7 @@ function originalWitness(n,F,cap,L,dualOptions=null){
    if(P.status!=="ADMITTED")return stop("UNKNOWN",{reason:P.reason??"unsupported exact-one ingress"});
    if(replay>cap-work)throw "budget";
    const z=sparseReopen(P,cap-work-replay,1590369,false,10,24,dualOptions);pay(z.work);
-   stats.search=z.work;stats.nodes=z.nodes;stats.rootWitness=z.dualRootWitness??0;stats.exchangeCalls=z.exchangeCalls??0;stats.exchangeMoves=z.exchangeMoves??0;stats.exchangeWitness=z.exchangeWitness??0;stats.exchangeWork=z.exchangeWork??0;stats.exchangeNeutralMoves=z.exchangeNeutralMoves??0;stats.exchangeNeutralProbes=z.exchangeNeutralProbes??0;
+   stats.search=z.work;stats.nodes=z.nodes;stats.rootWitness=z.dualRootWitness??0;stats.exchangeCalls=z.exchangeCalls??0;stats.exchangeMoves=z.exchangeMoves??0;stats.exchangeWitness=z.exchangeWitness??0;stats.exchangeWork=z.exchangeWork??0;stats.exchangeNeutralMoves=z.exchangeNeutralMoves??0;stats.exchangeNeutralProbes=z.exchangeNeutralProbes??0;stats.defectCalls=z.defectCalls??0;stats.defectMoves=z.defectMoves??0;stats.defectRecolourMoves=z.defectRecolourMoves??0;stats.defectLongMoves=z.defectLongMoves??0;stats.defectMaxLength=z.defectMaxLength??0;stats.defectWork=z.defectWork??0;
    if(z.status!=="WITNESS")return stop("UNKNOWN",{reason:z.reason??"no published original witness"});
    const w=BigInt(z.witness);for(let i=0;i<P.ids.length;i++)x[P.ids[i]-1]=Number(w>>BigInt(i)&1n);
   }
@@ -808,5 +818,5 @@ function campaign(K,L,options={}){
 module.exports={originalWitness,repair,sparseReopen,phaseQuotient,splitPort,separatorPort,differential,coreCampaign,phaseCampaign,jointCampaign,dirtyCampaign,signedTrailCampaign,fixtureSources,normalize,campaign};
 if(require.main===module&&process.argv.includes('--original-witness')){
  const q=JSON.parse(require('fs').readFileSync(0,'utf8'));
- console.log(JSON.stringify(originalWitness(q.n,q.F,q.cap,require('./check_pnp_ndim_boundary_fabric_20261210.js'),q.collectiveExchange?{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64},maxRows:0,period:1,probes:1,retain:0}:q.delayedRoot?{rootAfter:128,maxRows:0,period:1,probes:1,retain:0}:null)));
+ console.log(JSON.stringify(originalWitness(q.n,q.F,q.cap,require('./check_pnp_ndim_boundary_fabric_20261210.js'),q.collectiveExchange?{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64,defect:true},maxRows:0,period:1,probes:1,retain:0}:q.delayedRoot?{rootAfter:128,maxRows:0,period:1,probes:1,retain:0}:null)));
 }else if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_mixed_source_certificate_20261129.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"),{reopen:process.argv.includes('--reopen'),sparse:process.argv.includes('--sparse')}),null,2));
