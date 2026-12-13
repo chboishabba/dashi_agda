@@ -3,6 +3,7 @@
 // Classical mixed-radix / binomial ranking and finite separator DP.
 const ck=(v,m)=>{if(!v)throw Error(m)};
 function chart(n,C,k,pay=()=>{}){
+ ck(Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(k)&&k>=0&&k<=C.length,"chart scope");
  let post=Array.from({length:n},()=>[]),used=new Uint8Array(C.length),anchors=[],groups=[];
  pay(n+C.length);for(let i=0;i<C.length;i++){ck(C[i].length&&new Set(C[i]).size===C[i].length,"column");for(let r of C[i]){pay();ck(Number.isInteger(r)&&r>=0&&r<n,"row");post[r].push(i)}}
  let avail=new Uint8Array(n).fill(1);
@@ -11,8 +12,9 @@ function chart(n,C,k,pay=()=>{}){
  }
  let free=[];for(let i=0;i<C.length;i++){pay();if(!used[i])free.push(i)}return {n,C,k,anchors,groups,free,weight:k-anchors.length}
 }
-function pull(A,query,cap=1000000,maxStates=65536){
- let w=0,stop=Symbol(),pay=(n=1)=>{if(n>cap-w)throw stop;w+=n},memo=new Map(),bin=new Map(),W=1+Math.ceil((A.n+A.C.length)/32);
+function pull(A,query,cap=1000000,maxStates=65536,externalPay=()=>{}){
+ ck(Number.isSafeInteger(cap)&&cap>=0&&Number.isSafeInteger(maxStates)&&maxStates>=1,"pull cap");
+ let w=0,stop=Symbol(),pay=(n=1)=>{if(n>cap-w)throw stop;externalPay(n);w+=n},memo=new Map(),bin=new Map(),W=1+Math.ceil((A.n+A.C.length)/32);
  function choose(n,k){pay(W);if(k<0||k>n)return 0n;k=Math.min(k,n-k);let key=n+":"+k;if(bin.has(key))return bin.get(key);let z=1n;for(let j=1;j<=k;j++){pay(W);z=z*BigInt(n-j+1)/BigInt(j)}bin.set(key,z);return z}
  try{
   ck(new Set(query).size===query.length&&query.every(r=>Number.isInteger(r)&&r>=0&&r<A.n&&!A.anchors.includes(r)),"query");
@@ -47,6 +49,21 @@ function pull(A,query,cap=1000000,maxStates=65536){
   return {status:"PULLED",total,states:memo.size,work:()=>w,unrank,rank}
  }catch(e){if(e===stop)return {status:"UNKNOWN",states:memo.size,work:()=>w};throw e}
 }
+
+function witness(n,C,cap,externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v};
+ try{
+  ck(Number.isSafeInteger(cap)&&cap>=0,"witness cap");
+  if(n%3||C.some(c=>c.length!==3))return {status:"UNKNOWN",work};
+  if(n/3>C.length)return {status:"UNKNOWN",work};
+  let A=chart(n,C,n/3,pay),query=[];for(let r=0;r<n;r++){pay();if(!A.anchors.includes(r))query.push(r)}
+  let z=pull(A,query,cap-work,65536,pay);if(z.status!=="PULLED"||z.total===0n)return {status:"UNKNOWN",work,anchors:A.anchors.length,states:z.states};
+  let a=z.unrank(0n);if(a.status!=="POINT")return {status:"UNKNOWN",work,anchors:A.anchors.length,states:z.states};
+  let paid=new Uint32Array(n);pay(n);for(let i of a.out)for(let r of C[i]){pay();paid[r]++}for(let r of paid){pay();ck(r===1,"original full pull replay")}
+  return {status:"WITNESS",work,anchors:A.anchors.length,states:z.states,chosen:a.out}
+ }catch(e){if(e===stop)return {status:"UNKNOWN",work};throw e}
+}
+
 function campaign(){
  let seed=369711,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,points:0,empty:0,short:0};
  for(let t=0;t<400;t++){let n=1+rnd(7),m=1+rnd(10),k=rnd(m+1),C=Array.from({length:m},()=>{let b=1+rnd((1<<n)-1);return Array.from({length:n},(_,r)=>r).filter(r=>b>>r&1)}),A=chart(n,C,k),q=Array.from({length:n},(_,r)=>r).filter(r=>!A.anchors.includes(r)&&rnd(2)),R=pull(A,q,1e7),H=new Set();
@@ -65,5 +82,5 @@ function wideCampaign(){
  }return results
 }
 
-module.exports={chart,pull,campaign,wideCampaign};
+module.exports={chart,pull,witness,campaign,wideCampaign};
 if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
