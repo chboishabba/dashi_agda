@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Actual 27 minuscule weight incidence and the 13-state ramified block carry are independent algebraic donors. Original marked Monster A–C/MMV source identity, literal q and kernel remain separate; no representation transfer from Schläfli or a digit chart.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Actual four-block ramified depth quotient has Smith types alternating between eight equal 3-power factors and four lower/four higher factors; dual carry indispensable beyond depth two. Finite first-Tits E6 weight recognition is independent of authentic Monster A–C/MMV custody or E8 physical realization.

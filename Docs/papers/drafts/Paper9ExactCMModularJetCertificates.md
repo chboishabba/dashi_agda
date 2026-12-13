@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+On actual ramified four-block chart, balanced pair digits (a,b) map to (a+b,-b) mod3 and D^(2k)=(-3)^k W^k. Exact finite carry addition retains full lattice tail; not yet canonical arithmetic backend or original CM/independent RH analytic acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 The original ramified quotient Smith types give exact depth-dependent exponent and dual group structure, not a canonical compatible rechart. Prior selected-W moment donor and independent RH sign remain at admitted scope; original CM kernel/native acceptance unchanged.

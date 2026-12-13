@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 62 — 13 December 2026
+
+Pass62 updates the full confirmed portfolio and specialist source map. [Proof and current source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md). Historical YM source intake, external NS corpus and collaborative ESD remain distinct.
+
+[Proof and source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Pass 61 reconciles specialist YM/Paper11/Pleccative heads and actual portfolio mathematics; historical and collaborative boundaries preserved. No publication or kernel promotion.

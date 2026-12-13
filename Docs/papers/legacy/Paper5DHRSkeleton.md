@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Actual 27-weight minuscule orbit, classical Schläfli graph (27,16,10,8), and 45 zero-sum triples recovered from original cyclic trinification weights. These identify finite cubic support, not localized transportable DHR sectors, tensor equivalence or global physical group.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 The actual 18 within-block and 54 off-block torus weights form a reduced irreducible simply-laced rank-six root system with 72 roots, type E6 by classical classification. Exhaustion of the Lie algebra still requires the previous actual rank upper bound; global group form and physical localized DHR not inferred.

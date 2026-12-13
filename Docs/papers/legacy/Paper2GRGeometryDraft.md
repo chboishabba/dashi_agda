@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Revived Paper2 now has an explicit conditional tolerance-to-frequency cutoff on the prescribed F8 wall tail; this does not identify the finite DCHoTT antecedent with the continuum.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 The revived Paper 2 gains a conditional explicit F8 frequency-tail cutoff, not continuum equivalence of this finite historical antecedent.

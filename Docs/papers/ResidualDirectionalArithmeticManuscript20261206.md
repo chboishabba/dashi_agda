@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 62 — 13 December 2026
+
+Actual selected ramified block digit chart u+v mod3 and exact D division yield a reachable 13-state carry transducer, preserving the full lattice tail. Two digits form an invertible residue rechart (a+b,-b) mod3 with unit twist W between pairs. This is exact chart arithmetic, not elementary trit group law or a full native transform.
+
+[Proof and source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Original ramified four-block quotient has exact Smith types X_(2m)=(Z/3^m)^8, X_(2m+1)=(Z/3^m)^4×(Z/3^(m+1))^4 up to noncanonical isomorphism. This extends the local Fourier inverse with a depth carry obstruction, not a full native transform or original reel parity.

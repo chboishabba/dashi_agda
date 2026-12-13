@@ -1,5 +1,11 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 62 — 13 December 2026
+
+Pass62 integrates energy-coordinate helicity atom cap, explicit F8 cutoff, literal minuscule 27 weight incidence, coherent ramified carry and simultaneous character affine-hull obstruction. Physical endpoints, native and formal gates remain separated; CORE operator host preflight reported on exact 423d9bf1, not GPU acceptance.
+
+[Proof and source ledger](../../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Pass 61 integrates the NS helicity allocation atom bound, conditional F8 cutoff, finite E6 torus weight recognition and actual ramified Smith carry constraint. Specialist YM/Paper11, native and external authority gates remain open. Historical integrated manuscript disposition preserved.

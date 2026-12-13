@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+The literal 27 has exactly 45 torus-invariant cubic monomials (18 determinant, 27 trace); every weight meets five triples. Prior full compact symmetry selects the original invariant line. No physical broken action, family coefficient, Yukawa or CKM calibration follows.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 The literal first-Tits torus root configuration is E6; all roots have squared length 2. This refines the finite symmetry donor, not actual kinetic metric, broken chart or Yukawa/CKM calibration.

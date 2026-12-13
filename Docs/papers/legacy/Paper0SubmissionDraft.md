@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Pass62 resolves the NS atom helicity allocation in the energy coordinate before applying the harmonic bound. The sharp clipped optimizer spends a supplied sign fraction on the actual energy interval, improving scalar atom budgets without asserting a uniform physical strict margin.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 The actual NS energy clock and separate helicity allocation give an atom-specific sharp scalar optimization over a proven interval. This bounds the same weighted defect, not a universal strict margin.

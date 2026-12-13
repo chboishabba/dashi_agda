@@ -12,6 +12,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 62 — 13 December 2026
+
+Energy-resolved atom and finite 27 incidence improve separate owners; actual ramified chart uses bounded carry instead of independent digit arithmetic, and PNP vector affine hull is a rejection filter only. No PhysicallyClosedTOE inhabitant; YM DR relative signed sum remains open.
+
+[Proof and source ledger](../../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md).
+
 ### Portfolio pass 61 — 13 December 2026
 
 Actual ramified Smith types retain carry and distinguish finite root-system recognition from physical group identification. Neither arithmetic nor the sharper NS jump bound pays PhysicallyClosedTOE; latest YM/Paper11 specialist frontiers remain open.
