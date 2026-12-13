@@ -766,3 +766,27 @@ theorem topologyCompensatingTails (t q r v : ℝ)
   linarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG78: squared mixed quaternion derivative, after imaginary norm identity. -/
+theorem mixedWardQuaternionLower (c v : ℝ)
+    (h : c^2+v=1) : 2 ≤ 3*c^2+2*v := by
+  nlinarith [sq_nonneg c]
+
+/-- Exact product lower bound for a vacuum-excited coefficient. -/
+theorem vacuumMixedCompensation (p q e Q : ℝ)
+    (he : 0 ≤ e) (he' : e ≤ 1/2)
+    (hp : p = 1-e) (hq : 0 ≤ q) (hq' : q ≤ e)
+    (hQ : e*(1-2*e) ≤ p-Q) :
+    e*(1-2*e)^2 ≤ (p-q)*(p+q-Q) := by
+  have h1 : 0 ≤ 1-2*e := by linarith
+  have h2 : 1-2*e ≤ p-q := by linarith
+  have h3 : e*(1-2*e) ≤ p+q-Q := by linarith
+  calc
+    e*(1-2*e)^2 = (1-2*e)*(e*(1-2*e)) := by ring
+    _ ≤ (p-q)*(e*(1-2*e)) := mul_le_mul_of_nonneg_right h2 (mul_nonneg he h1)
+    _ ≤ (p-q)*(p+q-Q) := mul_le_mul_of_nonneg_left h3 (le_trans h1 h2)
+
+end DASHI.YM.ScalarScoreTime

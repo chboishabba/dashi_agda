@@ -2460,5 +2460,15 @@
     "validation": "6291 exact local finite controls; checker/SVG blob identity, rendered and inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMixedWardCompensationTG78": {
+    "entryHead": "bbc4ddb62e7f74341ba7c3925753c625e409ca83",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg78--uniform-anisotropic-mixed-ward-lower-bound-and-actual-negative-vacuum-mixing",
+    "derived": "Original SU2 all-path conditional force moment, squared mixed Ward diagonal pairing, extensive lower of actual vacuum susceptibility, exact global negative mixed spectral coefficient and quantitative near-pure lower.",
+    "remaining": "Actual signed excess of excited/diagonal susceptibility over vacuum compensator, or direct common physical marked rate.",
+    "validation": "78891 local checks including 42 numerical one-link quadratures; checker/SVG byte matches; visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

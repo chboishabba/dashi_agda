@@ -1379,3 +1379,60 @@ At the electric anchor delta'(0)=0 by the existing centre flip of each spatial i
 All functions are on the original family; no differentiation through chart changes (projection after differentiating). This pays the exceptional contribution globally and exposes the exact compensating long-time and normalization terms. It does NOT establish a sufficient upper bound on the remaining coherent integral, nor show that the negative terms dominate its adverse contribution. No new determinant, phase, cut-width, separate susceptibility, monotonicity or first-contact gate. The actual isotropic purity datum, or direct marked common physical rate, remains unpaid. W8 CE1 has analogous unnormalized bad-event bound using sqrt(D), which is not uniform if D unbounded; CE3–5 avoid this restriction. Both Clay flags false.
 
 Verification: [checker](../../scripts/check_ym_connected_thermal_score.py) local single-thread Python/SymPy, 90s cap, 6291 exact checks PASS. 48 positive symmetric PSD finite transfer comparators with uniform/nonuniform vacuum, including repeated eigenvalues and substantial thermal weight, T=4,6,8; exact endpoint return likelihoods, shared-half score projections, both curvature identities, negative tail signs, spectral geometric sums, and global likelihood cap. Initial fixture with nonunit intended Householder vector failed normalization, corrected to exact positive unit vector before final replay. These tests are finite transfer comparators, not continuous Wilson integration or independent verification of the inherited anchor/exceptional estimates. [Visualization](figures/YMConnectedThermalScore20261213.svg) rendered, labels corrected and inspected. Executed checker and inspected SVG byte-match Git blobs 70100b79c85dd04d844116ad79df99d5d0eec44f and c5f1832e9ae725ae4e9bec39822e36bb9a8befd9. Lean scalar proof source-written only; no kernel, CI, master mutation, independent acceptance or standards certification.
+
+
+## TG78 — uniform anisotropic mixed Ward lower bound and actual negative vacuum mixing
+
+13 December 2026. Johl Brown/DASHI, ChatGPT-assisted. Entry #1589 bbc4ddb6. TG77 committed and recovered; reuse its CE1–5, [P.49 P.205–207 opposite-edge Ward frame](YMClayTerminalSignedPlaquetteSusceptibility20261207.md), [P.29 P.113 and original anchor](YMClayTerminalPeriodicThermalMarkWeld20261207.md), TG76 and original SU2 Haar conditional law. Classical compact Haar integration by parts, spherical moments, trace divided differences and transfer positivity retain attribution; original Wilson/Luscher/Balaban and distinct JMD/meta-introspector/reviewed donor provenance unchanged. New source-specific payment: an actual uniform lower bound on the vacuum susceptibility along the entire anisotropic source, without transferring isotropic curvature moments; its explicit nonpositive mixed coefficient in the short/doubled thermal curvature. No new terminal criterion.
+
+### 1. Actual all-path force moments, from the literal single-link law
+
+On the original fundamental SU2 Wilson lattice at temporal coupling b>=0 and spatial 0<=s<=b, use the unit S^3 quaternion metric, so an orthonormal left-invariant tangent frame is multiplication by i,j,k. Each link conditional, given its complete original exterior, has density proportional to exp(R t), where R is the norm of the weighted staple sum, 0<=R<=6b, t=q dot n for its unit direction n (arbitrary at R=0). This is true also in the middle slice of the actual stationary extended triple with the two outside spatial slices and temporal links kept, since vacuum boundary factors do not depend on a middle link. No periodic-to-stationary uniform limiting moment transfer needed.
+
+On S^3, |grad t|²=1-t² and Delta t=-3t. Integrate the divergence of grad t and of (1-t²)grad t under exp(Rt) Haar. The exact identities for R>0 are
+    R E_R(1-t²)=3 E_R t,
+    R E_R(1-t²)²=5 E_R[t(1-t²)].
+Use t<=1 and the first identity to obtain R² E_R(1-t²)²<=15. The total unnormalized one-link action force F=grad S has norm squared R²(1-t²), so
+    E[|F|⁴ | exterior] <= 15 R² <= 540 b².                (WC1)
+At R=0 the force is zero. This is a bound on the complete action gradient, not on individual unweighted staple deficits, and holds uniformly all the way to s=0. It avoids the need for a lower bound on individual spatial couplings or typical alignment. Mixed second action derivatives at distinct links have deterministic bound C b from literal bounded face incidence. Higher probability norms not claimed.
+
+### 2. Replace the trace-dependent Ward payer by a squared mixed derivative
+
+For each spatial plaquette p on one original slice choose opposite positive parallel edges u,v with retained transverse links T,R and W=U_u^-1 T U_v R^-1 (cyclic or inverse conventions preserve its real trace x_p). The two probes share exactly this one original plaquette on the nonaliased lattice. Use fixed unit imaginary generators a,d from i,j,k and commuting left-invariant derivatives D_u^a,D_v^d, with no coupling normalization. Define the bounded local multiplier
+    M_ad=D_u^a D_v^d x_p=-Re(U_u^-1 a T d U_v R^-1).
+Left and right quaternion multiplication are orthogonal. By moving a into the other endpoint frame by conjugation, the mixed matrix is, up to orthogonal change of imaginary bases and sign conventions, the matrix c I plus/minus the cross-product matrix of the imaginary part of W, c=Re W. Its exact squared Frobenius norm is
+    sum_(a,d) M_ad²=3c²+2(1-c²)=2+c² >=2.              (WC2)
+This is why the modified probe does not disappear at vanishing average trace. In contrast the P.205 original scalar contraction is useful with near-alignment but its trace payer can vanish at the electric anchor. We do not replace the prior all-group proof by this SU2-specific one.
+
+Let S be the full ORIGINAL weighted Wilson action on the middle bridge or original periodic law. Define the mixed Haar divergence probe
+    h_p=exp(S) sum_(a,d) D_u^a D_v^d [exp(-S) M_ad].
+For each fixed exterior all terms are smooth compact integrands; the derivatives commute. Expanding gives D_uD_v M - F_u D_v M - F_v D_u M + (F_u F_v-D_uD_v S) M. All derivatives of M appearing here are uniformly bounded (fixed unit quaternion products); the mixed action derivative is O(b) and (WC1) gives ||F_u F_v||_2<=C b, using Cauchy even for dependent links. Thus
+    ||h_p||_2 <= C(1+b).
+Both conditional means outside u and outside v vanish exactly by Haar integration. For any other original spatial plaquette q, mixed derivative of its trace is identically zero by incidence. Twice integrating by parts,
+    E[h_p x_q]=1_(p=q) E[2+x_p²] >= 2 1_(p=q).        (WC3)
+The probe sum is invariant under site gauge changes since the two generator frames transform by orthogonal adjoint rotations separately, their derivative coefficients are frozen at each variation and the indices are fully contracted. Alternatively the same pairings are obtained directly before gauge fixing. Each probe depends on its two complete link stars and original face transporters, with uniformly bounded overlap. If supports are disjoint, the second probe is measurable outside the first varied link and the pairing vanishes. With bounded local overlap and WC1,
+    ||sum_p w_p h_p||² <= C (1+b)² sum_p |w_p|².
+For arbitrary deterministic real spatial w, let B_w=sum_p w_p x_p, including the full original interactions and the actual probability law. Pair the two sums and apply Cauchy:
+    Var(B_w) >= c_G sum_p w_p²/(1+b)².                 (WC4)
+The estimate applies on each original periodic law and the actual stationary middle slice. It is uniform over all positive b and 0<=s<=b, including b=s=0 if using the independent Haar limiting measure. Constants depend only on unit metric and fixed local incidence, not volume. No mass gap, independent plaquettes, common aligned chart, or inherited all-set curvature moments used for this lower bound.
+
+With B the complete unit-weight spatial trace sum, F_sp=3V and actual vacuum connected susceptibility chi_0 from CE1, positivity of its spectral weights gives
+    chi_0=sum_(j>0)(1+r_j)/(1-r_j)|B_0j|²
+       >= Var_0(B) >= c_G F_sp/(1+b)².                 (WC5)
+At fixed positive b the normalized finite-volume transfer has simple Perron; convergence of chi_0 is finite-cutoff only. In CE2 N_vac>=chi_0. This pays the sign and a nonzero extensive-scale lower bound on an actual compensator, not an upper bound on the competing excited susceptibility. It is much weaker than the known actual electric-anchor chi_0~F_sp b/12 as b grows; do not substitute it for the sharp adverse-anchor cancellation.
+
+### 3. Exact mixed curvature across the original short/doubled tori
+
+Use the actual same spatial transfer as TG77. Let p_i=r_i^T/Z_P(T), Q=sum p_i², p_i^long=p_i²/Q and epsilon=1-p_0. In an orthonormal eigenbasis define for unordered i<j
+    g_ij=(r_i+r_j) sum_(n=0)^(T-1) r_i^(T-1-n) r_j^n / Z_P(T).
+This coefficient multiplies |B_ij|² in chi_T. Its doubled-period value is EXACTLY g_ij(p_i+p_j)/Q by polynomial factorization; the same formula handles equal eigenvalues, zero eigenvalues and repeated excited blocks. The diagonal terms are T Var_p(B_ii) and 2T Var_(p²/Q)(B_ii) respectively. Thus the full off-diagonal curvature difference has factor g_ij[1-(p_i+p_j)/Q], while the diagonal difference retains its own signed variance. No inference that every excitation pair has negative sign. For vacuum-excited pairs (i=0,j>0), use r_0=1 and p_0>=Q:
+    Q (chi_T-chi_(2T))_vacmix
+      =-sum_(j>0) (p_0-p_j)(p_0+p_j-Q)
+                   (1+r_j)/(1-r_j)|B_0j|² <=0.        (WC6)
+For general weights this negative magnitude is at least (p_0-p_*)(p_0-Q)chi_0, p_*=sup_(j>0)p_j. When epsilon<=1/2, p_j<=epsilon implies p_0-p_j>=1-2epsilon and p_0-Q=sum_(j>0)p_j(p_0-p_j)>=epsilon(1-2epsilon). Thus
+    -Q (chi_T-chi_(2T))_vacmix
+       >=epsilon(1-2epsilon)² chi_0
+       >= c_G epsilon(1-2epsilon)² F_sp/(1+b)².       (WC7)
+The sign WC6 holds globally even on overshoots; the stronger explicit epsilon bound WC7 only for epsilon<=1/2. With delta=1-Q, p_0>=Q implies epsilon<=delta. Also delta<=2epsilon by Q>=p_0², so on delta<=d<1/2 the negative magnitude is at least c_G (delta/2)(1-2d)² F_sp/(1+b)². In the actual purity curvature delta''=2T Q(chi_T-chi_(2T))-Q(psi')², this provides a controlled negative term of size at least c_G T F_sp delta/(1+b)² on that region. Keep the other exact terms, and use WC6 globally, not an unproved bound on the extent of the region. This is a spectral decomposition of the SAME curvature as CE3, not another compensating term to add on top of CE3's negative tail: double counting would be wrong. The positive excited-excited and diagonal terms remain actual interacting quantities, and can cancel or dominate this negative lower bound (as at the known anchor). No integral upper bound at the isotropic endpoint obtained. The remaining task is to control the excess of the excited-sector response over this actual vacuum compensator, or directly pay P.408. No additional Ward or lower-susceptibility condition is required.
+
+Verification: [checker](../../scripts/check_ym_mixed_ward_compensation.py), local single-thread Python, 90s cap, 78891 checks PASS (78849 exact rational quaternion, original lattice incidence and spectral coefficients, 42 numerical one-link S^3 quadrature controls). Quadrature confirms the analytic moment identities on selected concentrations, not an equilibrium ensemble calculation. [Visualization](figures/YMMixedWardCompensation20261213.svg) rendered and inspected. Checker and SVG byte matched Git blobs 46088778f932c2739bcdf17889b8b35e224f9519 and d0b44ed30d50308a0110066a016ff2ee09e891d9. Lean scalar algebra source-written only, no kernel, CI, master mutation, independent acceptance or standards certification. B2/L5 OPEN, both Clay flags false.

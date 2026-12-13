@@ -4401,3 +4401,8 @@ Entry #1589 c8d7a43d. [Analytical owner](../../physics/YMClayP408RetainedBridgeA
 ### TG77 — connected thermal score evolution and global exceptional curvature
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg77--connected-vacuum-relative-and-topology-score-evolution-with-signed-compensating-tails). CE1–2 derive actual vacuum-relative connected susceptibility with exact negative vacuum mixing; original anchor demonstrates extensive cancellation and adverse residual. CE3–5 give the short/long connected purity evolution, retain negative long-return tail and normalization, place first insertion at retained endpoint and use TG76 conditional score for the second. Global Q||1-rho||<=3sqrt(3)/16 pays the inherited W6/W7 exceptional curvature over the entire anisotropic path, including overshoot; the coherent normalized signed integral itself remains open. 6291 exact finite controls PASS, Lean source-written only; both Clay flags false.
+
+
+### TG78 — uniform mixed Ward compensator
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg78--uniform-anisotropic-mixed-ward-lower-bound-and-actual-negative-vacuum-mixing). Original SU2 one-link Haar force fourth moment <=15R²; squared mixed opposite-edge Ward payer 2+x_p² yields uniform all-path variance lower and actual vacuum susceptibility >=c F_sp/(1+b)². Exact short/doubled vacuum-mixed coefficient nonpositive globally and Q-weighted magnitude >=epsilon(1-2epsilon)² chi_0 for epsilon<=1/2. Retain full positive excited/diagonal response and avoid double counting CE3. 78891 local controls PASS, 42 numerical, Lean source-written only; physical signed integral and both flags remain open/false.
