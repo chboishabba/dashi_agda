@@ -180,6 +180,43 @@ materialMass x = Z.phaseMass
 materialSignature : AuditState → ℚ × C.Cyclotomic3
 materialSignature x = Z.dc (materialMass x) , Z.moment (materialMass x)
 
+-- Exact inverse identities from the existing phase-mass owner. The
+-- signature recovers all three material coordinates (over Q), not just
+-- their aggregate count. We state denominator-free equality of recovered
+-- coordinates; division by three is valid over Q.
+materialSignatureRecoversAccess : (x y : AuditState) →
+  materialSignature x ≡ materialSignature y →
+  (bit (accessible x) + bit (accessible x)) + bit (accessible x) ≡
+  (bit (accessible y) + bit (accessible y)) + bit (accessible y)
+materialSignatureRecoversAccess x y same =
+  trans (sym (Z.recoverOne (materialMass x)))
+    (trans
+      (cong (λ p → proj₁ p + C.rationalCoeff (proj₂ p) +
+        C.rationalCoeff (proj₂ p) - C.zetaCoeff (proj₂ p)) same)
+      (Z.recoverOne (materialMass y)))
+
+materialSignatureRecoversProvision : (x y : AuditState) →
+  materialSignature x ≡ materialSignature y →
+  (bit (provisioned x) + bit (provisioned x)) + bit (provisioned x) ≡
+  (bit (provisioned y) + bit (provisioned y)) + bit (provisioned y)
+materialSignatureRecoversProvision x y same =
+  trans (sym (Z.recoverZeta (materialMass x)))
+    (trans
+      (cong (λ p → proj₁ p - C.rationalCoeff (proj₂ p) +
+        C.zetaCoeff (proj₂ p) + C.zetaCoeff (proj₂ p)) same)
+      (Z.recoverZeta (materialMass y)))
+
+materialSignatureRecoversContinuity : (x y : AuditState) →
+  materialSignature x ≡ materialSignature y →
+  (bit (persistent x) + bit (persistent x)) + bit (persistent x) ≡
+  (bit (persistent y) + bit (persistent y)) + bit (persistent y)
+materialSignatureRecoversContinuity x y same =
+  trans (sym (Z.recoverSquared (materialMass x)))
+    (trans
+      (cong (λ p → proj₁ p - C.rationalCoeff (proj₂ p) -
+        C.zetaCoeff (proj₂ p)) same)
+      (Z.recoverSquared (materialMass y)))
+
 accessOnly provisionOnly : AuditState
 accessOnly = record baseline
   { provision = Provision.sameInstructionProvisionShifted
