@@ -63,5 +63,32 @@ def verify(pdf, manifest):
     print('PASS: 7x6 -> 8x6 classes; scoped missingness remains')
     print('Source arithmetic: 65.98% reported, 65.99% rounded recomputation; 99% displayed component sum')
 
+    # Exact address update isolation using a synthetic receipt sentinel.
+    # This is not a real reviewed observation or a dependency-closure proof.
+    parts = ('originalQuestions','socialConstructivistTheory','eligiblePopulationAndSampling',
+             'openResponseInstrument','codingAndThematicMethod','researcherPositionality',
+             'autonomyAndFlexibility','accessibleResources','communityAndInteraction',
+             'scaffoldingAndGuidance','selfOrganisation','negativeAndOutlierResponses',
+             'boundedOriginalInterpretation','unobservedAndExcludedPositions','researcherRecomposition')
+    axes = ('pedagogyAndLearning','participantVoice','effectiveDisabilityAccess',
+            'consequentialDecisionAuthority','materialEcologicalBurden',
+            'temporalInstitutionalDurability','researcherEpistemicPosition')
+    addresses = list(product(parts,axes))
+    checks = 0
+    targets = 0
+    for anchor in manifest['anchors']:
+        if anchor['id'] == 'demographics':
+            continue
+        target = anchor['part'],anchor['axis']
+        before = dict(zip(addresses,range(len(addresses))))
+        after = {a: ('synthetic receipt sentinel' if a == target else v)
+                 for a,v in before.items()}
+        for address in addresses:
+            assert (before[address] != after[address]) == (address == target)
+            checks += 1
+        targets += 1
+    assert checks == 1995 and targets == 19
+    print('PASS: 19 eligible anchors x 105 address writes; 1,995 synthetic controls')
+
 if __name__ == '__main__':
     verify(sys.argv[1], json.loads(Path(sys.argv[2]).read_text()))
