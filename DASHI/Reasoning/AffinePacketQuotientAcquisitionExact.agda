@@ -8,6 +8,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Vec.Base using ([]; _∷_)
+open import Agda.Builtin.List using (List) renaming ([] to nil; _∷_ to _::_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
 import DASHI.Foundations.FiniteLinear.F3Subspace as L
 import DASHI.Foundations.Base369TriTruthField as F
@@ -285,3 +286,149 @@ module AffineAllowed {Context : Set} {Arrow : Context → Context → Set}
 -- candidates are terminal infeasibility certificates for nonempty
 -- packets. The rank bound and finite computation are separate from
 -- these constructive membership equivalences.
+
+
+------------------------------------------------------------------------
+-- Least affine completion versus actual least packet.
+-- Affine hull is closure under x+y-z over F3, NOT transport reachability.
+-- Karr, Affine Relationships Among Variables of a Program (1976),
+-- DOI 10.1007/BF00268497: classical affine reachability calibration.
+------------------------------------------------------------------------
+
+mix : ∀ {n} → V.V n → V.V n → V.V n → V.V n
+mix x y z = V.addV x (V.minusV y z)
+
+module AffineHull {Context : Set} {Arrow : Context → Context → Set}
+    (dim : Context → Nat)
+    (linear : ∀ {c d} → Arrow c d →
+      L.F3LinearMap (V.syndromeSpace (dim c)) (V.syndromeSpace (dim d)))
+    (offset : ∀ {c d} → Arrow c d → V.V (dim d)) where
+
+  map : ∀ {c d} → Arrow c d → V.V (dim c) → V.V (dim d)
+  map a x = V.addV (offset a) (L.apply (linear a) x)
+
+  fine : U.ContextDiagram Context Arrow (λ c → V.V (dim c))
+  fine = record { transport = map }
+
+  module Packet = P.PacketTheory fine
+
+  translate : ∀ {c d} (a : Arrow c d) (x u : V.V (dim c)) →
+    map a (V.addV x u) ≡ V.addV (map a x) (L.apply (linear a) u)
+  translate a x u =
+    trans (cong (V.addV (offset a)) (L.preservesAdd (linear a) x u))
+      (sym (addAssoc (offset a) (L.apply (linear a) x) (L.apply (linear a) u)))
+
+  difference : ∀ {c d} (a : Arrow c d) (y z : V.V (dim c)) →
+    L.apply (linear a) (V.minusV y z) ≡ V.minusV (map a y) (map a z)
+  difference a y z = V.uniqueRight
+    (trans (sym (translate a z (V.minusV y z)))
+      (cong (map a) (V.restoreV z y)))
+
+  mapMix : ∀ {c d} (a : Arrow c d) (x y z : V.V (dim c)) →
+    map a (mix x y z) ≡ mix (map a x) (map a y) (map a z)
+  mapMix a x y z = trans (translate a x (V.minusV y z))
+    (cong (V.addV (map a x)) (difference a y z))
+
+  module Closure (Q : Packet.CoherentPacket) where
+
+    data Hull (c : Context) : V.V (dim c) → Set where
+      original : ∀ {x} → Packet.Member Q c x → Hull c x
+      affineMix : ∀ {x y z} → Hull c x → Hull c y → Hull c z →
+        Hull c (mix x y z)
+
+    forwardHull : ∀ {c d} (a : Arrow c d) {x} → Hull c x → Hull d (map a x)
+    forwardHull a (original {x} h) = original (Packet.forward Q a x h)
+    forwardHull {d = d} a (affineMix {x} {y} {z} h j k) =
+      subst (Hull d) (sym (mapMix a x y z))
+        (affineMix (forwardHull a h) (forwardHull a j) (forwardHull a k))
+
+    backwardHull : ∀ {c d} (a : Arrow c d) {y} → Hull d y →
+      Σ (V.V (dim c)) (λ x → Hull c x × (map a x ≡ y))
+    backwardHull a (original {x} h) with Packet.backward Q a x h
+    ... | u , (hu , eq) = u , (original hu , eq)
+    backwardHull a (affineMix h j k)
+      with backwardHull a h | backwardHull a j | backwardHull a k
+    ... | x , (hx , ex) | y , (hy , ey) | z , (hz , ez) =
+      mix x y z , (affineMix hx hy hz ,
+        trans (mapMix a x y z)
+          (cong₂ V.addV ex (cong₂ V.minusV ey ez)))
+
+    hullPacket : Packet.CoherentPacket
+    hullPacket = record
+      { Member = Hull
+      ; inhabited = λ c → proj₁ (Packet.inhabited Q c) ,
+          original (proj₂ (Packet.inhabited Q c))
+      ; forward = λ a x h → forwardHull a h
+      ; backward = λ a y h → backwardHull a h }
+
+    -- No stronger claim that these mixed points have transport paths.
+    -- This is the least affine-closed packet containing Q.
+    leastHull : (R : Packet.CoherentPacket) →
+      ((c : Context) {x y z : V.V (dim c)} →
+        Packet.Member R c x → Packet.Member R c y → Packet.Member R c z →
+        Packet.Member R c (mix x y z)) →
+      ((c : Context) {x : V.V (dim c)} →
+        Packet.Member Q c x → Packet.Member R c x) →
+      (c : Context) {x : V.V (dim c)} → Hull c x → Packet.Member R c x
+    leastHull R closed included c (original h) = included c h
+    leastHull R closed included c (affineMix h j k) =
+      closed c (leastHull R closed included c h)
+        (leastHull R closed included c j) (leastHull R closed included c k)
+
+------------------------------------------------------------------------
+-- Actual root-loop translation certificate. A spanning word provides
+-- actual directed paths, rather than promoting affine combinations to
+-- generated states. The matrix receiver supplies coefficients in F3;
+-- coefficient 2 is two occurrences of the relevant generator.
+------------------------------------------------------------------------
+
+module TranslationWords {Context : Set} {Arrow : Context → Context → Set}
+    (dim : Context → Nat)
+    (D : U.ContextDiagram Context Arrow (λ c → V.V (dim c)))
+    (root : Context) (seed : V.V (dim root))
+    (W : L.F3Subspace (V.syndromeSpace (dim root)))
+    (Gen : Set)
+    (loop : Gen → U.TransportPath Arrow root root)
+    (delta : Gen → V.V (dim root))
+    (deltaMember : (g : Gen) → L.Member W (delta g))
+    (shift : (g : Gen) (v : V.V (dim root)) → L.Member W v →
+      U.pathMap D (loop g) (V.addV seed v) ≡ V.addV seed (V.addV v (delta g))) where
+
+  displacement : List Gen → V.V (dim root)
+  displacement nil = V.zeroV (dim root)
+  displacement (g :: gs) = V.addV (delta g) (displacement gs)
+
+  pathFor : List Gen → U.TransportPath Arrow root root
+  pathFor nil = U.stay
+  pathFor (g :: gs) = U.appendPath (loop g) (pathFor gs)
+
+  runWords : (gs : List Gen) (v : V.V (dim root)) → L.Member W v →
+    U.pathMap D (pathFor gs) (V.addV seed v) ≡
+      V.addV seed (V.addV v (displacement gs))
+  runWords nil v hv = cong (V.addV seed) (sym (addRightZero v))
+  runWords (g :: gs) v hv =
+    trans (U.appendPathLaw D (loop g) (pathFor gs) (V.addV seed v))
+      (trans (cong (U.pathMap D (pathFor gs)) (shift g v hv))
+        (trans (runWords gs (V.addV v (delta g)) (L.addMember W hv (deltaMember g)))
+          (cong (V.addV seed) (addAssoc v (delta g) (displacement gs)))))
+
+  seedWord : (gs : List Gen) →
+    U.pathMap D (pathFor gs) seed ≡ V.addV seed (displacement gs)
+  seedWord gs =
+    trans (cong (U.pathMap D (pathFor gs)) (sym (addRightZero seed)))
+      (trans (runWords gs (V.zeroV (dim root)) (L.zeroMember W))
+        (cong (V.addV seed) (addLeftZero (displacement gs))))
+
+  -- A spanning receiver need not enumerate any points. It supplies a
+  -- word for the given difference by basis solving. This proof turns
+  -- that word into an actual generating path.
+  module Spanning
+      (cover : (v : V.V (dim root)) → L.Member W v →
+        Σ (List Gen) (λ gs → displacement gs ≡ v)) where
+
+    actualPath : (v : V.V (dim root)) → L.Member W v →
+      Σ (U.TransportPath Arrow root root)
+        (λ p → U.pathMap D p seed ≡ V.addV seed v)
+    actualPath v hv with cover v hv
+    ... | gs , eq = pathFor gs ,
+      trans (seedWord gs) (cong (V.addV seed) eq)
