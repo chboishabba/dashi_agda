@@ -181,6 +181,11 @@ function pairHallCampaign(D){
  // Fractional convex mixture of two perfect pair matchings: no integral
  // full cover. Every cut has average inside count at most its capacity.
  let T=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],A=[0,1,2,3],parity=[];
+ // Exact modular incidence receipt: add the owner-1 equation of
+ // each original partition. All column coefficients are even, RHS 3.
+ const covector=[0,1,0,1,0,1],columnSums=T.map(t=>t.reduce((a,b)=>a+b,0)),target=covector.reduce((a,b)=>a+b,0);
+ if(columnSums.some(x=>x%2)||target%2!==1)throw Error('original modular contradiction');
+ for(let p=0;p<3;p++)for(let c=0;c<2;c++)if(T.filter(t=>t[p]===c).length!==2)throw Error('fractional half cover');
  for(const [p,q] of [[0,1],[0,2],[1,2]]){
   const r=3-p-q,M=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(T[i][p]!==T[j][p]&&T[i][q]!==T[j][q])M.push([i,j]);
   if(M.length!==2||M.some(m=>T[m[0]][r]!==T[m[1]][r]))throw Error("parity integral");
@@ -192,7 +197,7 @@ function pairHallCampaign(D){
   if(z.cutStatus==="BARRIER"||!z.debt)throw Error("fractional obstruction");
   parity.push({p,q,matchingCount:M.length,status:z.cutStatus,cuts:z.cutCount})
  }
- return {stats,parity}
+ return {stats,parity,modularReceipt:{covector,columnSums,target}}
 }
 module.exports={exchangeCampaign,defectCampaign,hallCampaign,sparseHallCampaign,pairHallCampaign};
 if(require.main===module)console.log(JSON.stringify((process.argv.includes('--pair-hall')?pairHallCampaign:process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
