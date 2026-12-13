@@ -19,6 +19,12 @@ open import Data.Empty using (⊥)
 import DASHI.Core.ConsumerGuidedReopenableRefinementExact as Guide
 import DASHI.Core.ConsumerIndexedResidualRefinementExact as Residual
 import DASHI.Core.AffectedDependencyClosureExact as Dependency
+import Base369 as Base
+import DASHI.Foundations.RecursiveRadixHypervoxel as Hyper
+import DASHI.Geometry.SSP369Ultrametric as Cylinder
+import DASHI.Geometry.SSP369CylinderPathChartExact as Chart
+import DASHI.Core.TwinPickoverHypervoxelAdmissibleJoinExact as Join
+
 
 
 -- Image of a restricted subspace, with actual preimage retained.
@@ -116,7 +122,7 @@ addAssoc : ∀ {n} (x y z : V.V n) →
   V.addV (V.addV x y) z ≡ V.addV x (V.addV y z)
 addAssoc [] [] [] = refl
 addAssoc (x ∷ xs) (y ∷ ys) (z ∷ zs) =
-  cong₂ _∷_ (F.triAdd-assoc x y z) (addAssoc xs ys zs)
+  cong₂ _∷_ (sym (F.triAdd-assoc x y z)) (addAssoc xs ys zs)
 
 addRightZero : ∀ {n} (x : V.V n) → V.addV x (V.zeroV n) ≡ x
 addRightZero [] = refl
@@ -677,3 +683,199 @@ module GuidedKernels {Context : Set} {Arrow : Context → Context → Set}
     Dependency.ReopeningObligation Depends d c
   backwardReopen a =
     Dependency.oneEdgeCreatesReopeningObligation (targetToSource a)
+
+
+------------------------------------------------------------------------
+-- Original hypervoxel address instantiation, not a replacement tree.
+-- This uses rank one, arbitrary finite depth. The field convention is
+-- tri-low=0, tri-mid=1, tri-high=2, not signed SSP zero/antipode.
+------------------------------------------------------------------------
+module NativeAddress where
+
+  digit : Base.TriTruth → Cylinder.Digit369
+  digit Base.tri-low = Cylinder.digit3
+  digit Base.tri-mid = Cylinder.digit6
+  digit Base.tri-high = Cylinder.digit9
+
+  trit : Cylinder.Digit369 → Base.TriTruth
+  trit Cylinder.digit3 = Base.tri-low
+  trit Cylinder.digit6 = Base.tri-mid
+  trit Cylinder.digit9 = Base.tri-high
+
+  digitBack : (x : Base.TriTruth) → trit (digit x) ≡ x
+  digitBack Base.tri-low = refl
+  digitBack Base.tri-mid = refl
+  digitBack Base.tri-high = refl
+
+  tritBack : (d : Cylinder.Digit369) → digit (trit d) ≡ d
+  tritBack Cylinder.digit3 = refl
+  tritBack Cylinder.digit6 = refl
+  tritBack Cylinder.digit9 = refl
+
+  digits : ∀ {n} → V.V n → Cylinder.Address n
+  digits [] = []
+  digits (x ∷ xs) = digit x ∷ digits xs
+
+  trits : ∀ {n} → Cylinder.Address n → V.V n
+  trits [] = []
+  trits (d ∷ ds) = trit d ∷ trits ds
+
+  digitsBack : ∀ {n} (x : V.V n) → trits (digits x) ≡ x
+  digitsBack [] = refl
+  digitsBack (x ∷ xs) = cong₂ _∷_ (digitBack x) (digitsBack xs)
+
+  tritsBack : ∀ {n} (d : Cylinder.Address n) → digits (trits d) ≡ d
+  tritsBack [] = refl
+  tritsBack (d ∷ ds) = cong₂ _∷_ (tritBack d) (tritsBack ds)
+
+  encode : ∀ {n} → V.V n → Hyper.TernaryAddress 1 n
+  encode x = Chart.toRadix (digits x)
+
+  decode : ∀ {n} → Hyper.TernaryAddress 1 n → V.V n
+  decode x = trits (Chart.fromRadix x)
+
+  decodeEncode : ∀ {n} (x : V.V n) → decode (encode x) ≡ x
+  decodeEncode x =
+    trans (cong trits (Chart.addressRoundTrip (digits x))) (digitsBack x)
+
+  encodeDecode : ∀ {n} (x : Hyper.TernaryAddress 1 n) → encode (decode x) ≡ x
+  encodeDecode x =
+    trans (cong Chart.toRadix (tritsBack (Chart.fromRadix x)))
+      (Chart.radixRoundTrip x)
+
+  -- Exact split/rejoin for the ORIGINAL native snoc address.
+  -- Rank-general; the F3 receiver above chooses rank one.
+  prefix : ∀ {rank coarse} (fine : Nat) →
+    Hyper.TernaryAddress rank (Hyper._⊕_ coarse fine) →
+    Hyper.TernaryAddress rank coarse
+  prefix zero a = a
+  prefix (suc fine) (Hyper.address-refine a b) = prefix fine a
+
+  suffix : ∀ {rank coarse} (fine : Nat) →
+    Hyper.TernaryAddress rank (Hyper._⊕_ coarse fine) →
+    Hyper.AddressSuffix rank fine
+  suffix zero a = Hyper.suffix-root
+  suffix (suc fine) (Hyper.address-refine a b) =
+    Hyper.suffix-refine (suffix fine a) b
+
+  joinSplit : ∀ {rank coarse} (fine : Nat)
+    (a : Hyper.TernaryAddress rank (Hyper._⊕_ coarse fine)) →
+    Hyper.joinAddress (prefix fine a) (suffix fine a) ≡ a
+  joinSplit zero a = refl
+  joinSplit (suc fine) (Hyper.address-refine a b) =
+    cong (λ p → Hyper.address-refine p b) (joinSplit fine a)
+
+  prefixJoin : ∀ {rank coarse fine}
+    (p : Hyper.TernaryAddress rank coarse) (s : Hyper.AddressSuffix rank fine) →
+    prefix fine (Hyper.joinAddress p s) ≡ p
+  prefixJoin p Hyper.suffix-root = refl
+  prefixJoin p (Hyper.suffix-refine s b) = prefixJoin p s
+
+  suffixJoin : ∀ {rank coarse fine}
+    (p : Hyper.TernaryAddress rank coarse) (s : Hyper.AddressSuffix rank fine) →
+    suffix {coarse = coarse} fine (Hyper.joinAddress p s) ≡ s
+  suffixJoin p Hyper.suffix-root = refl
+  suffixJoin p (Hyper.suffix-refine s b) =
+    cong (λ q → Hyper.suffix-refine q b) (suffixJoin p s)
+
+  splitVoxel : ∀ {rank coarse} (fine : Nat)
+    (a : Hyper.TernaryAddress rank (Hyper._⊕_ coarse fine)) →
+    Hyper.SubSuperVoxel rank coarse fine
+  splitVoxel fine a = Hyper.sub-super-voxel (prefix fine a) (suffix fine a)
+    a (sym (joinSplit fine a))
+
+  -- This is the actual admissible-join consumer owner, not a second
+  -- residual definition. Full prefix+suffix recovers any fine query.
+  joinedRepair : ∀ {rank coarse fine} {Outcome : Set}
+    (query : Hyper.TernaryAddress rank (Hyper._⊕_ coarse fine) → Outcome) →
+    Residual.ResidualRepair (prefix {rank} {coarse} fine)
+      (suffix {rank} {coarse} fine) query
+  joinedRepair {rank} {coarse} {fine} query =
+    Join.canonicalResidualRepair
+      {rank = rank} {coarseDepth = coarse} {fineDepth = fine}
+      (record
+        { decodeFine = query
+        ; factorLaw = λ a → cong query (sym (joinSplit fine a)) })
+
+------------------------------------------------------------------------
+-- Transport the actual original packet to the original address owner.
+-- Both membership and path witnesses survive the chart exactly.
+------------------------------------------------------------------------
+module AddressPacket {Context : Set} {Arrow : Context → Context → Set}
+    (dim : Context → Nat)
+    (D : U.ContextDiagram Context Arrow (λ c → V.V (dim c))) where
+
+  module N = NativeAddress
+
+  native : U.ContextDiagram Context Arrow (λ c → Hyper.TernaryAddress 1 (dim c))
+  native = record
+    { transport = λ a x → N.encode (U.transport D a (N.decode x)) }
+
+  commute : ∀ {c d} (a : Arrow c d) (x : V.V (dim c)) →
+    U.transport native a (N.encode x) ≡ N.encode (U.transport D a x)
+  commute a x = cong (λ y → N.encode (U.transport D a y)) (N.decodeEncode x)
+
+  module Image = P.ConsumerImage D native (λ _ → N.encode) commute
+
+  nativePacket : Image.A.CoherentPacket → Image.B.CoherentPacket
+  nativePacket = Image.imagePacket
+
+  encodePath : ∀ {c d} (p : U.TransportPath Arrow c d) (x : V.V (dim c)) →
+    U.pathMap native p (N.encode x) ≡ N.encode (U.pathMap D p x)
+  encodePath U.stay x = refl
+  encodePath (U.step a p) x =
+    trans (cong (U.pathMap native p) (commute a x))
+      (encodePath p (U.transport D a x))
+
+  module Seed (root : Context) (seed : V.V (dim root)) where
+
+    nativeSeed : Hyper.TernaryAddress 1 (dim root)
+    nativeSeed = N.encode seed
+
+    Reach : (c : Context) → V.V (dim c) → Set
+    Reach c x = Σ (U.TransportPath Arrow root c) (λ p → U.pathMap D p seed ≡ x)
+
+    AddressReach : (c : Context) → Hyper.TernaryAddress 1 (dim c) → Set
+    AddressReach c x = Σ (U.TransportPath Arrow root c)
+      (λ p → U.pathMap native p nativeSeed ≡ x)
+
+    toAddressReach : (c : Context) (x : V.V (dim c)) →
+      Reach c x → AddressReach c (N.encode x)
+    toAddressReach c x (p , eq) = p , trans (encodePath p seed) (cong N.encode eq)
+
+    fromAddressReach : (c : Context) (a : Hyper.TernaryAddress 1 (dim c)) →
+      AddressReach c a → Reach c (N.decode a)
+    fromAddressReach c a (p , eq) = p ,
+      trans (sym (N.decodeEncode (U.pathMap D p seed)))
+        (cong N.decode (trans (sym (encodePath p seed)) eq))
+
+    -- A demanded prefix has an actual suffix with an actual path.
+    -- The depth equality is explicit: address rank/depth are not an
+    -- interchangeable claim about arbitrary hyperfabric indices.
+    module Demand (c : Context) (coarse fine : Nat)
+        (depth : dim c ≡ Hyper._⊕_ coarse fine) where
+
+      chart : V.V (dim c) → Hyper.TernaryAddress 1 (Hyper._⊕_ coarse fine)
+      chart x = subst (Hyper.TernaryAddress 1) depth (N.encode x)
+
+      demanded : Hyper.TernaryAddress 1 coarse → Set
+      demanded p = Σ (V.V (dim c)) (λ x → Reach c x ×
+        (N.prefix fine (chart x) ≡ p))
+
+      reopened : Hyper.TernaryAddress 1 coarse → Set
+      reopened p = Σ (Hyper.AddressSuffix 1 fine) (λ s →
+        Σ (V.V (dim c)) (λ x → Reach c x ×
+          (Hyper.joinAddress p s ≡ chart x)))
+
+      demandToSuffix : (p : Hyper.TernaryAddress 1 coarse) →
+        demanded p → reopened p
+      demandToSuffix p (x , (h , eq)) =
+        N.suffix {coarse = coarse} fine (chart x) , (x , (h ,
+          trans (cong (λ q → Hyper.joinAddress q
+            (N.suffix {coarse = coarse} fine (chart x))) (sym eq))
+            (N.joinSplit fine (chart x))))
+
+      suffixToDemand : (p : Hyper.TernaryAddress 1 coarse) →
+        reopened p → demanded p
+      suffixToDemand p (s , (x , (h , eq))) = x , (h ,
+        trans (cong (N.prefix fine) (sym eq)) (N.prefixJoin p s))
