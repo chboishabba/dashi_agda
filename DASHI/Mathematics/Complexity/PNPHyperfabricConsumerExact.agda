@@ -1935,3 +1935,41 @@ module CollectiveTwoBoundary (Original PairBoundary ColourBoundary : Set)
   forwardRefinesBackward :
     ∀ p c → Bidi.FibreRefines (Complete p c) (λ x → colourRead x ≡ c)
   forwardRefinesBackward p c x h = proj₂ h
+
+
+
+-- Same-source signed Hall incidence. Reuse UnitProfileCut and the original
+-- no-double payment owner. Hall (1935), On Representatives of Subsets,
+-- doi:10.1112/jlms/s1-10.37.26; source boundary: finite matching theorem.
+-- DASHI extension: a whole mode owns both observations. The list masks
+-- are original slot occurrences, not independently selectable transfers.
+-- Actual graph compilation, SCC algorithm, and whole-machine bound are
+-- separate obligations. Source-written, kernel not yet executed.
+module CollectiveSignedHall where
+  open UnitProfileCut using (Tokenwise; count; forcedMassBound)
+
+  hallBound : ∀ {forced actual cap} →
+    Tokenwise forced actual → count actual ≤ cap → count forced ≤ cap
+  hallBound h b = ≤-trans (forcedMassBound h) b
+
+  forcedUpper : ∀ {forced actual} →
+    Tokenwise forced actual → count actual ≡ 1 → count forced ≤ 1
+  forcedUpper {forced} f paid =
+    subst (λ n → count forced ≤ n) paid (forcedMassBound f)
+
+  possibleLower : ∀ {actual possible} →
+    Tokenwise actual possible → count actual ≡ 1 → 1 ≤ count possible
+  possibleLower {possible = possible} p paid =
+    subst (λ n → n ≤ count possible) paid (forcedMassBound p)
+
+  equalIncidenceExact : ∀ {forced actual possible} →
+    Tokenwise forced actual → Tokenwise actual possible →
+    count forced ≡ count possible → count actual ≡ 1 →
+    count forced ≡ 1
+  equalIncidenceExact f p same paid =
+    ≤-antisym (forcedUpper f paid)
+      (subst (λ n → 1 ≤ n) (sym same) (possibleLower p paid))
+
+  collisionExcluded : ∀ {a b c} →
+    MultiRowPayment.JoinBit a b c → a ≡ true → b ≡ true → ⊥
+  collisionExcluded h refl refl = MultiRowPayment.noDouble h
