@@ -544,3 +544,35 @@ module ObservableBlockTransport where
   nonzeroRouteSquare Base.tri-low ()
   nonzeroRouteSquare Base.tri-mid p = refl
   nonzeroRouteSquare Base.tri-high p = refl
+
+-- Reverse fibre pulling for the actual ranked block receiver.
+-- A paid prefix cannot reopen; an unresolved prefix depends only on
+-- the next digit comparison. Pointwise Boolean predicates denote
+-- sets of original roots; intersection retains original identities.
+module RankedBlockPullback where
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+
+  data Comparison : Set where
+    below equal above : Comparison
+
+  advance : Bool → Comparison → Maybe Bool
+  advance false c = just false
+  advance true below = just false
+  advance true equal = just true
+  advance true above = nothing
+
+  paidNeverReopens : ∀ c → advance false c ≡ just false
+  paidNeverReopens c = refl
+
+  and : Bool → Bool → Bool
+  and false b = false
+  and true b = b
+
+  pull : ∀ {A B : Set} → (A → B) → (B → Bool) → A → Bool
+  pull f p x = p (f x)
+
+  pullIntersection : ∀ {A B : Set} (f : A → B)
+    (p q : B → Bool) (x : A) →
+    pull f (λ y → and (p y) (q y)) x ≡
+    and (pull f p x) (pull f q x)
+  pullIntersection f p q x = refl
