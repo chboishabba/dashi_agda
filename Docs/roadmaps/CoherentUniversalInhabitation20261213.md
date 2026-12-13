@@ -165,3 +165,123 @@ in the current environment (command -v agda returned no path).
 - [ ] Agda type-check of exact head.
 - [ ] General finite enumeration owner / constructive acquisition cost.
 - [ ] Domain-specific 369, pants and observer instances with explicit interfaces.
+
+## Philosophy-welded existential completion (2026-12-13)
+
+New owner: `DASHI/Philosophy/CoherentExistentialCompletionExact.agda`.
+First source implementation 206bf7643b4339d7d23c33450232f02dcacdf9d0;
+general cycle lower bound 2def9f5bb4e7ee4acef127bea8d1d2701b4a740e.
+Exact UTC commit times not independently retrieved in this turn.
+Read the actual prior owners at 9f1bbba7f0c11f1bff65991bdb8cb3855984398b:
+ProcessOntology, ClosureKinds, PolyphonicRelation, MarkedRelationalExtension,
+RepairCalculus, RepairAdmissibility, TopologyChangeCriteria, InterpretiveResidual,
+JustifiedRefusal, DialecticalMaterialRevisionExact,
+HegelDialecticPrimarySourceBoundaryExact, BadiouVoidCountAsOneBoundaryExact,
+TrialecticProductiveJoinDescentExact, TrialecticSetEffectiveDescentExact,
+ConditionalPredicationTrialecticAcquisitionExact, and
+Docs/PhilosophyCompletionGluingCrossPollination20261204.md.
+
+Retain the latter ledger's explicit source layers: Hegel, Science of Logic,
+Doctrine of Essence, Contradiction §§955–959 (existing transcription); Žižek,
+The Parallax View (MIT Press, 2006, https://mitpress.mit.edu/9780262512688/the-parallax-view/);
+Badiou, Being and Event, translated by Oliver Feltham (Continuum, 2005,
+ISBN 9780826458315); Akalaṅka's conditional predication as analysed by Shree
+Nahata, DOI 10.1007/s10781-024-09575-7. The Greek/Indian/Islamic historical
+comparisons, original nongin genealogy and JMD/meta-introspector contributions
+remain separately attributed in that ledger. No formal theorem is imputed
+to historical philosophers; natural maps, retracts and disjoint unions are
+standard mathematics.
+
+### Exact constructive theorem surface
+
+For same-context, same-arrow diagrams D and E, a faithful extension consists
+of pointwise injective maps i_c commuting with all original edge transports.
+This preserves the original data and their internal relations; it does not
+assert existential conservativity.
+
+- A natural reopening r:E→D transports every E-section to a D-section.
+  Therefore if D is uninhabited and E inhabited, no such reopening can exist.
+  Pointwise retractions are a weaker condition and are not ruled out.
+- If c reaches every context and an E-section has a value in the image of i_c,
+  transporting its old preimage along chosen paths constructs a D-section.
+  Injectivity cancels the embedding in every compatibility equation.
+  Thus if D is uninhabited, the E-section must have a genuinely new value at
+  every such c. For the directed three-cycle, this forces at least one new
+  inhabitant in EVERY fibre, not merely one somewhere.
+- The binary→ternary cycle attains that cardinal lower bound with one new
+  neutral value per fibre. It preserves both old signs and all old transports.
+  It is minimal by new values per fibre within this precise comparison class,
+  not necessarily by arbitrary topology changes, computational costs, or
+  empirical meaning.
+- Conversely, freely adjoining a disjoint fixed point to every fibre gives
+  any diagram a section. This establishes why new inhabitation alone is a
+  vacuous criterion for productive synthesis without a domain-specific
+  admissibility rule. The formal example uses unit admissibility evidence
+  and explicitly retains the original formal obstruction; no stronger claim.
+- Direct reuse: Badiou count-as-one collision rules out a decoder recovering
+  fine multiplicity; the existing conditional-predication owner proves that
+  the actual same-edge/different-face pair cannot answer a face query until
+  its residual coordinate is retained. ClosureKinds and PolyphonicRelation
+  preserve provisional grammar-relative closure and no compulsory final unity.
+
+A completion of a genuinely uninhabited diagram changes its realizability
+question. A conservative auxiliary-variable lift of the same decision problem
+must instead retain old existential equivalence and cannot do this. Preserve
+this distinction in P vs NP, YM, physical and ontological consumers.
+A new grammar cannot retroactively invalidate an old impossibility proof.
+
+### Actual local Python finite verification
+
+Original signs embedded as 0,1, and transport id,id,swap on them.
+All arbitrary extensions on the extra values were exhaustively enumerated:
+
+```python
+from itertools import product
+def maps(m,n,flip=False):
+    return [(1,0)+t if flip else (0,1)+t
+            for t in product(range(n),repeat=m-2)]
+for n in range(2,5):
+    total=inhabited=solutions=0
+    for p,q,r in product(maps(n,n),maps(n,n),maps(n,n,True)):
+        total+=1
+        s=[(x,p[x],q[p[x]]) for x in range(n) if r[q[p[x]]]==x]
+        assert all(min(t)>=2 for t in s)
+        inhabited+=bool(s)
+        solutions+=len(s)
+    assert (total,inhabited,solutions)=={
+        2:(1,0,0),3:(27,1,1),4:(4096,508,512)}[n]
+for a,b,c in product((2,3),repeat=3):
+    count=0
+    for p,q,r in product(maps(a,b),maps(b,c),maps(c,a,True)):
+        s=[(x,y,z) for x,y,z in product(range(a),range(b),range(c))
+           if p[x]==y and q[y]==z and r[z]==x]
+        assert all(min(t)>=2 for t in s)
+        count+=len(s)
+    assert count==int((a,b,c)==(3,3,3))
+for t in product((0,1),repeat=3):
+    reopens=[(0,1,x) for x in t]
+    new=((0,1,2),(0,1,2),(1,0,2))
+    old=((0,1),(0,1),(1,0))
+    assert not all(old[i][reopens[i][x]]==
+                   reopens[(i+1)%3][new[i][x]]
+                   for i in range(3) for x in range(3))
+```
+
+Uniform sizes: 4,124 diagrams, 509 inhabited, 513 sections.
+Nonuniform 2/3-size sweep: 52 diagrams, one coherent assignment (all size
+three; includes 28 diagrams already in uniform sweep). Eight pointwise
+retractions of ternary into binary, zero natural retractions. Previous
+1,296 permutation-diagram retained-core test also re-executed successfully.
+Agda absent on PATH; no manual CI, no claim of generic kernel acceptance.
+
+### Open
+
+- [ ] Local Agda acceptance of the exact branch head.
+- [ ] Domain-authorized productive completion, beyond freely adjoined point.
+- [ ] Realize the existing Trialectic reflection/synthesis and full pants
+      seam as admissible completion instances, retaining directed residuals
+      and the independent triadic face.
+- [ ] Explicit comparison class and costs for broader minimality; preserve
+      observer questions, provenance, refusal and genuine non-descent.
+- [ ] Distinguish actual transition-system change from topology change using
+      the existing TopologyChangeCriteria witnesses.
