@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Exact GF(3) basis acquisition. No fine-state enumeration in acquire()."""
+import numpy as np
+from itertools import product
+
+def mat(rows,n): return np.asarray(rows,dtype=np.int64).reshape(-1,n)%3
+
+def rref(A,n):
+    A=mat(A,n).copy(); p=[]; i=0
+    for j in range(n):
+        k=next((k for k in range(i,len(A)) if A[k,j]),None)
+        if k is None: continue
+        A[[i,k]]=A[[k,i]]; A[i]=A[i]*int(A[i,j])%3
+        v=A[:,j].copy();v[i]=0;A=(A-v[:,None]*A[i])%3
+        p.append(j);i+=1
+        if i==len(A):break
+    return A[:i],p
+
+def null(A,n):
+    R,p=rref(A,n);free=[j for j in range(n) if j not in p];B=np.zeros((len(free),n),dtype=np.int64)
+    for i,j in enumerate(free):
+        B[i,j]=1
+        for k,t in enumerate(p):B[i,t]=-R[k,j]%3
+    return B
+
+def stack(A,B):return np.concatenate((A,B),axis=0)
+
+def acquire(dims,edges,obs):
+    R=[rref(A,n)[0] for A,n in zip(obs,dims)]; history=[tuple(map(len,R))]
+    while True:
+        accum=[a.copy() for a in R]
+        K=[null(a,n) for a,n in zip(R,dims)]
+        for c,d,T,b in edges:
+            accum[c]=stack(accum[c],R[d]@T%3)
+            accum[d]=stack(accum[d],null(K[c]@T.T%3,dims[d]))
+        new=[rref(A,n)[0] for A,n in zip(accum,dims)]
+        assert all(len(a)>=len(b) for a,b in zip(new,R))
+        if all(np.array_equal(a,b) for a,b in zip(new,R)):return R,history
+        assert sum(map(len,new))>sum(map(len,R));R=new;history.append(tuple(map(len,R)))
+
+def span(B,n):return {tuple(np.array(a,dtype=np.int64)@B%3) for a in product(range(3),repeat=len(B))}
+def subs(n):
+    unique={}
+    for v in product(range(3),repeat=n*n):
+        B=rref(np.array(v).reshape(n,n),n)[0];unique[tuple(map(tuple,B))]=B
+    return list(unique.values())
+
+def valid(K,edges,obs):
+    return all(not np.any(B@O.T%3) for B,O in zip(K,obs)) and all(
+        np.array_equal(rref(K[c]@T.T%3,T.shape[0])[0],rref(K[d],T.shape[0])[0]) for c,d,T,b in edges)
+
+def code(R,x):return tuple(R@x%3)
+
+def check_lift(dims,edges,R):
+    states=[list(map(np.array,product(range(3),repeat=n))) for n in dims]
+    for c,d,T,b in edges:
+        graph={ (code(R[c],x),tuple((T@x+b)%3)) for x in states[c] }
+        for x in states[c]:
+            for y in states[d]:
+                if code(R[d],(T@x+b)%3)==code(R[d],y):
+                    assert (code(R[c],x),tuple(y)) in graph
+
+# Exhaustive one-edge 2D matrices and all initial observation row spaces.
+S=subs(2);assert len(S)==6
+cases=lifts=0
+for v in product(range(3),repeat=4):
+    T=np.array(v).reshape(2,2);edges=[(0,1,T,np.array([1,2]))]
+    for O,P in product(S,repeat=2):
+        R,h=acquire([2,2],edges,[O,P]);K=[null(r,2) for r in R]
+        assert valid(K,edges,[O,P]);k=[span(b,2) for b in K]
+        for a,b in product(S,repeat=2):
+            if valid([a,b],edges,[O,P]):assert span(a,2)<=k[0] and span(b,2)<=k[1]
+        check_lift([2,2],edges,R);cases+=1
+print('PASS exhaustive affine quotient cases',cases,flush=True)
+# Multiedge and loop controls: independently enumerate all subspace families.
+rng=np.random.default_rng(369)
+for _ in range(250):
+    edges=[(c,d,rng.integers(0,3,(2,2)),rng.integers(0,3,2)) for c,d in [(0,1),(1,2),(2,0),(0,2)]]
+    O=[S[i] for i in rng.integers(0,len(S),3)];R,h=acquire([2]*3,edges,O);K=[null(r,2) for r in R];assert valid(K,edges,O)
+    k=[span(b,2) for b in K]
+    for q in product(S,repeat=3):
+        if valid(q,edges,O):assert all(span(b,2)<=a for b,a in zip(q,k))
+    check_lift([2]*3,edges,R)
+print('PASS 250 multi-edge affine networks',flush=True)
+# High-dimensional implicit case: hidden rank 95 is retained by invertible
+# hidden transport; one rank-losing seam forces one further visible row.
+n=96;I=np.eye(n,dtype=np.int64);O=[I[:1],I[:1]]
+T=I.copy();T[1,1]=0
+for edges,expected in [([(0,1,I,np.zeros(n,dtype=np.int64)),(1,0,I,np.zeros(n,dtype=np.int64))],(1,1)), ([(0,1,T,np.zeros(n,dtype=np.int64)),(1,0,I,np.zeros(n,dtype=np.int64))],(2,2))]:
+    R,h=acquire([n,n],edges,O);assert tuple(map(len,R))==expected;assert valid([null(r,n) for r in R],edges,O)
+    print('implicit 96-trit ranks',h,'classes',tuple(3**r for r in expected),flush=True)
+# Linear scope boundary: constant affine map 0, constant initial observer;
+# arbitrary stable blocks {0},{1,2} are coarser than affine singleton codes.
+R,h=acquire([1],[(0,0,np.zeros((1,1),dtype=np.int64),np.zeros(1,dtype=np.int64))],[np.zeros((0,1),dtype=np.int64)])
+assert len(R[0])==1
+print('PASS nonlinear two-class counterexample to global affine minimality',flush=True)
+
+# Exact greatest packet on affine allowed sets, even without a small quotient.
+# A coset is represented by R x = t, with R canonical and full row rank.
+def coset(R,t,n):
+    R=mat(R,n);t=np.asarray(t,dtype=np.int64).reshape(-1,1)%3
+    A,p=rref(np.concatenate((R,t),axis=1),n+1)
+    if n in p:return None
+    return A[:,:n],A[:,n]
+
+def point(C,n):
+    R,t=C;_,p=rref(R,n);x=np.zeros(n,dtype=np.int64);x[p]=t
+    return x
+
+def prune_cosets(dims,edges,allowed):
+    C=[coset(R,t,n) for (R,t),n in zip(allowed,dims)]
+    steps=0
+    while all(c is not None for c in C):
+        R=[c[0] for c in C];t=[c[1] for c in C]
+        A=[r.copy() for r in R];b=[v.copy() for v in t]
+        for c,d,T,s in edges:
+            A[c]=stack(A[c],R[d]@T%3);b[c]=np.r_[b[c],(t[d]-R[d]@s)%3]
+            H=null(null(R[c],dims[c])@T.T%3,dims[d])
+            A[d]=stack(A[d],H);b[d]=np.r_[b[d],H@(T@point(C[c],dims[c])+s)%3]
+        new=[coset(a,v,n) for a,v,n in zip(A,b,dims)]
+        if any(c is None for c in new):return None,steps+1
+        if all(np.array_equal(r,R[i]) and np.array_equal(v,t[i]) for i,(r,v) in enumerate(new)):
+            return C,steps
+        assert sum(len(r) for r,v in new)>sum(map(len,R));C=new;steps+=1
+    return None,steps
+
+def explicit_prune(dims,edges,allowed):
+    S=[{x for x in product(range(3),repeat=n) if np.all(R@np.array(x)%3==t)} for n,(R,t) in zip(dims,allowed)]
+    while all(S):
+        N=[s.copy() for s in S]
+        for c,d,T,b in edges:
+            f=lambda x:tuple((T@np.array(x)+b)%3)
+            N[c].intersection_update(x for x in S[c] if f(x) in S[d]);N[d].intersection_update(map(f,S[c]))
+        if N==S:return S
+        S=N
+    return None
+
+# Exhaustive one-dimensional affine maps, initial full/singleton sets.
+F=[(np.zeros((0,1),dtype=np.int64),np.zeros(0,dtype=np.int64))]+[(np.ones((1,1),dtype=np.int64),np.array([v])) for v in range(3)]
+count=0
+for a,b,c,d in product(range(3),repeat=4):
+    edges=[(0,1,np.array([[a]]),np.array([b])),(1,0,np.array([[c]]),np.array([d]))]
+    for X,Y in product(F,repeat=2):
+        ans,steps=prune_cosets([1,1],edges,[X,Y]);ref=explicit_prune([1,1],edges,[X,Y])
+        assert (ans is None)==(ref is None)
+        if ans is not None:
+            assert all({x for x in product(range(3),repeat=1) if np.all(R@np.array(x)%3==t)}==s for (R,t),s in zip(ans,ref))
+        count+=1
+for _ in range(250):
+    edges=[(c,d,rng.integers(0,3,(2,2)),rng.integers(0,3,2)) for c,d in [(0,1),(1,2),(2,0),(0,2)]]
+    allowed=[(r,r@rng.integers(0,3,2)%3) for r in [S[i] for i in rng.integers(0,len(S),3)]]
+    ans,steps=prune_cosets([2]*3,edges,allowed);ref=explicit_prune([2]*3,edges,allowed)
+    assert (ans is None)==(ref is None)
+    if ans is not None:
+        assert all({x for x in product(range(3),repeat=2) if np.all(R@np.array(x)%3==t)}==s for (R,t),s in zip(ans,ref))
+    count+=1
+print('PASS exact affine allowed-set pruning cases',count,flush=True)
+# Two opposite 96-coordinate seams, one erases the second coordinate.
+# The greatest viable packet is a hyperplane with 3**95 values per context.
+allowed=[(np.zeros((0,n),dtype=np.int64),np.zeros(0,dtype=np.int64))]*2
+edges=[(0,1,T,np.zeros(n,dtype=np.int64)),(1,0,I,np.zeros(n,dtype=np.int64))]
+ans,steps=prune_cosets([n,n],edges,allowed)
+assert ans is not None and [len(r) for r,t in ans]==[1,1]
+assert all(np.array_equal(r,I[1:2]) and np.all(t==0) for r,t in ans)
+print('PASS implicit greatest packet, 96 coordinates, two hyperplanes,',steps,'strict rounds',flush=True)
