@@ -41,7 +41,7 @@ function exchangeCampaign(D,S,L){
 
 function defectCampaign(D,S,L){
  let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- const stats={sources:0,pair:0,oldWins:0,newWins:0,combinedWins:0,newStalls:0,oldWork:0,newWork:0,combinedWork:0,capChecks:0,fixedPairChecks:0,fixedPairWins:0};
+ const stats={sources:0,pair:0,oldWins:0,newWins:0,combinedWins:0,newStalls:0,oldWork:0,newWork:0,combinedWork:0,capChecks:0,fixedPairChecks:0,fixedPairWins:0,barrierChecks:0};
  for(let t=0;t<1000;t++){
   let k=t<256?2:3+rnd(2),T=[];for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(4)===0)T.push([a,b,c]);
   const A=T.map((_,i)=>i);let sat=false;
@@ -61,6 +61,11 @@ function defectCampaign(D,S,L){
    function fixed(a,mask){if(a===k){possible=true;return}for(let j of B)if(T[j][p]===a&&!(mask>>T[j][r]&1))fixed(a+1,mask|1<<T[j][r])}fixed(0,0);
    let v0=D.defectExchange(k,T,B,p,q,z.chosen,()=>{});
    if((v0.debt===0)!==possible)throw Error("fixed-pair completeness");stats.fixedPairChecks++;stats.fixedPairWins+=possible;
+   if(!possible){
+    const h=v0.fixedPairBarrier;if(!h||h.slots.length<=h.colours.length||new Set(h.slots).size!==h.slots.length||new Set(h.colours).size!==h.colours.length)throw Error("Hall cardinality");
+    for(const [a,b] of h.pairs){if(pair.get(a)!==b||B.some(j=>T[j][p]===a&&!h.colours.includes(T[j][r])))throw Error("independent Hall replay")}
+    stats.barrierChecks++;
+   }
   }
  }
  let rings=[],chains=[];
