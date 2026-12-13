@@ -251,4 +251,21 @@ function hallCutExchange(k,T,A,p,q,initial,pay,rounds=8){
   seen.add(pk);cur=w.chosen
  }
 }
-module.exports={hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
+function hallCrossingExchange(k,T,A,p,q,initial,pay,limit=64){
+ const r=3-p-q,z=hallCutExchange(k,T,A,p,q,initial,pay),h=z.fixedPairBarrier;
+ if(!z.debt||z.cutStatus==="BARRIER"||!h)return {...z,crossingProbes:0};
+ const X=new Set(h.slots),Y=new Set(h.colours);let probes=0;
+ // Every full source cover contains a crossing alternative. Condition
+ // on each such original edge in turn, at most limit alternatives.
+ // Keep its original identity and exact pair; no branch refusal is EMPTY.
+ for(const j of A){
+  pay();const t=T[j];if(!X.has(t[p])||Y.has(t[r]))continue;
+  if(probes===limit)break;probes++;
+  const live=[];for(const v of A){pay();const u=T[v];if(v===j||u[p]!==t[p]&&u[q]!==t[q]&&u[r]!==t[r])live.push(v)}
+  const w=weighted(k,T,live,p,q,Array(k).fill(0),pay);if(!w)continue;
+  const a=hallCutExchange(k,T,live,p,q,w.chosen,pay,4);
+  if(!a.debt)return {...a,crossingProbes:probes,cutStatus:"WITNESS"};
+ }
+ return {...z,crossingProbes:probes};
+}
+module.exports={hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
