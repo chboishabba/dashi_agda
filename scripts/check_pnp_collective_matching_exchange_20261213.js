@@ -19,13 +19,14 @@ function exchangeCampaign(D,S,L){
    if(!refused||used>work-1)throw Error("cap");stats.capChecks++;
   }
  }
- let dense=[];for(const a of S.fixtureSources()){
+ let dense=[],gseed=3691214;const grnd=n=>{gseed=(Math.imul(gseed,1664525)+1013904223)>>>0;return(gseed>>>8)%n};for(const a of S.fixtureSources()){
   let digest=2166136261;for(let c of a.F)for(let l of [...c,0])digest=Math.imul(digest^l,16777619)>>>0;
-  const row={k:a.k,t:a.t,digest};for(const [key,opt] of [["baseline",{rootAfter:128}],["delayed",{rootAfter:128,rootExchange:{cap:200000,length:4}}],["early",{rootAfter:1,rootExchange:{cap:200000,length:4}}]]){
+  const row={k:a.k,t:a.t,digest};for(const [key,opt] of [["baseline",{rootAfter:128}],["delayed",{rootAfter:128,rootExchange:{cap:200000,length:4}}],["earlyOnly",{rootAfter:1}],["early",{rootAfter:1,rootExchange:{cap:200000,length:4}}]]){
    const z=S.originalWitness(a.n,a.F,80000000,L,{...opt,maxRows:0,period:1,probes:1,retain:0});
    if(z.status!=="WITNESS"||!a.F.every(c=>c.some(l=>z.witness[Math.abs(l)-1]===Number(l>0))))throw Error("original replay");
    row[key]={work:z.work,nodes:z.nodes,root:z.rootWitness,moves:z.exchangeMoves,exchange:z.exchangeWitness,exchangeWork:z.exchangeWork};
-  }dense.push(row);
+  }
+   row.gauges=[];for(let g=0;g<2;g++){let perm=Array.from({length:a.n},(_,i)=>i+1);for(let i=a.n-1;i>0;i--){let j=grnd(i+1);[perm[i],perm[j]]=[perm[j],perm[i]]}let F=a.F.map(c=>c.map(l=>Math.sign(l)*perm[Math.abs(l)-1]));let q=S.originalWitness(a.n,F,8e7,L,{rootAfter:1,rootExchange:{cap:200000,length:4},maxRows:0,period:1,probes:1,retain:0});if(q.status!=="WITNESS"||q.nodes!==1||!F.every(c=>c.some(l=>q.witness[Math.abs(l)-1]===Number(l>0))))throw Error("relabelled original replay");row.gauges.push({work:q.work,nodes:q.nodes,exchange:q.exchangeWitness})}dense.push(row);
  }
  if(!adverse)throw Error("missing adverse");
  return {stats,adverse,dense}
