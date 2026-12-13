@@ -2074,3 +2074,56 @@ module ContextualSectionTransport (Boundary : Set)
     ParentSection → ChildSection
   reopenAdmissible repair (parentSection s p e) =
     childSection s (repair s e p) e
+
+
+
+-- Same original exterior member cannot complete two distinct payments.
+-- A continuation quotient must preserve existence by a constructive
+-- lift, not identify the original exterior selections literally.
+module OriginalExteriorSignature (Boundary Exterior : Set)
+  (completedAt : Exterior → Boundary) where
+
+  sameSignature : ∀ {s t e} →
+    completedAt e ≡ s → completedAt e ≡ t → s ≡ t
+  sameSignature p q = trans (sym p) q
+
+-- Ordered reduced diagram semantics (original row order supplied by the
+-- compiler). A zero-suppression node with no high members is equivalent
+-- to its low branch. No universal diagram-size or compiler proof here.
+module SymbolicPaymentFamily where
+
+  data Diagram : Set where
+    emptyFamily : Diagram
+    emptyPayment : Diagram
+    branch : Nat → Diagram → Diagram → Diagram
+
+  data Member : Diagram → List Nat → Set where
+    unitPayment : Member emptyPayment []
+    skipRow : ∀ {r lo hi s} →
+      Member lo s → Member (branch r lo hi) s
+    takeRow : ∀ {r lo hi s} →
+      Member hi s → Member (branch r lo hi) (r ∷ s)
+
+  suppress : ∀ {r lo s} →
+    Member (branch r lo emptyFamily) s → Member lo s
+  suppress (skipRow p) = p
+  suppress (takeRow ())
+
+  unsuppress : ∀ {r lo s} →
+    Member lo s → Member (branch r lo emptyFamily) s
+  unsuppress p = skipRow p
+
+-- Root equality is useful ONLY with the actual image compiler and
+-- original constructive traceback receipts. Contextual root equality
+-- then yields the existing same-seam productive transport.
+module SymbolicContextualReceipt (Boundary Root : Set)
+  (Parent Child Exterior : Boundary → Set)
+  (decode : Root → Boundary → Set)
+  (parentRoot childRoot : Root)
+  (encode : ∀ s → Parent s → Exterior s → decode parentRoot s)
+  (reopenChild : ∀ s → decode childRoot s → Child s) where
+
+  contextualReopen : parentRoot ≡ childRoot →
+    ∀ s → Exterior s → Parent s → Child s
+  contextualReopen eq s e p =
+    reopenChild s (subst (λ r → decode r s) eq (encode s p e))
