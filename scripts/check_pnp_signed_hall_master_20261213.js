@@ -204,7 +204,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];let symbolicWide=[];let rankedWide=[];let collectiveFactorWide=[];let contractionWide=[];let bidiWide=[];let bidiExtended=[];
+let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];let symbolicWide=[];let rankedWide=[];let collectiveFactorWide=[];let contractionWide=[];let bidiWide=[];let bidiExtended=[];let bidiJointWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -215,6 +215,8 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let a=x3c(n,sets);
   let bz=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,bidiPartition:true},2e6),base=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true},2e6);
   bidiWide.push({n,degree,t,status:bz.status,work:bz.work,direct:bz.bidiPartitionStatus??null,best:bz.bidiPartitionBest??null,baseline:base.status,baselineWork:base.work});
+  let bj=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,bidiPartition:true,bidiPartitionCap:600000,bidiPartitionOptions:{seed:371}},2e6);
+  bidiJointWide.push({n,degree,t,status:bj.status,work:bj.work,direct:bj.bidiPartitionStatus??null,best:bj.bidiPartitionBest??null,baseline:base.status,baselineWork:base.work});
   if(n>=96){let routes=[369,371].map(seed=>{let w=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,bidiPartition:true,bidiPartitionCap:1600000,bidiPartitionOptions:{seed}},2e6);return {seed,status:w.status,work:w.work,direct:w.bidiPartitionStatus??null,best:w.bidiPartitionBest??null}});bidiExtended.push({n,degree,t,routes,baseline:base.status})}
   let ct=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,collectiveContraction:true},2e6);
   contractionWide.push({n,degree,t,status:ct.status,work:ct.work,direct:ct.collectiveContractionStatus??null,route:ct.collectiveContractionRoute??null,local:ct.collectiveContractionWork??null});
@@ -266,7 +268,7 @@ for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,s
 let symbolicSource=[];
 for(let g of [false,true]){let z=run(x3c(9,cs),{collision:true,hallMaster:true,seedHall:true,regionalTransport:true,symbolicRegional:true,symbolicRegionalContext:g},2e6);
  if(z.status!=="WITNESS"||!z.regionalSymbolicHits&&!z.regionalContextHits)throw Error("symbolic regional original attachment");symbolicSource.push({guard:g,work:z.work,hits:z.regionalSymbolicHits,contextHits:z.regionalContextHits,probes:z.regionalProbes})}
-return {bidiExtended,bidiWide,contractionWide,collectiveFactorWide,rankedWide,symbolic:symbolicCampaign(),symbolicWide,symbolicSource,guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+return {bidiJointWide,bidiExtended,bidiWide,contractionWide,collectiveFactorWide,rankedWide,symbolic:symbolicCampaign(),symbolicWide,symbolicSource,guardedSource,contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
