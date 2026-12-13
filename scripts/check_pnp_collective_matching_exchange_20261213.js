@@ -199,5 +199,47 @@ function pairHallCampaign(D){
  }
  return {stats,parity,modularReceipt:{covector,columnSums,target}}
 }
-module.exports={exchangeCampaign,defectCampaign,hallCampaign,sparseHallCampaign,pairHallCampaign};
-if(require.main===module)console.log(JSON.stringify((process.argv.includes('--pair-hall')?pairHallCampaign:process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
+function creditWeldCampaign(D,S,L){
+ let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
+ const stats={sources:0,inhabited:0,foldWitness:0,foldEmpty:0,foldUnknown:0,foldWork:0,affineWitness:0,affineEmpty:0,affineUnknown:0,affineWork:0,remainingSources:0,remainingProjections:0,remainingFoldDecisions:0,remainingAffineDecisions:0,remainingMod2:0,remainingFactor:0,remainingFoldWork:0,remainingAffineWork:0,affineCheaper:0,foldCheaper:0};
+ for(let t=0;t<1300;t++){
+  let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[];
+  for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(t<1000?4:5)===0)T.push([a,b,c]);
+  let A=T.map((_,i)=>i),C=T.map(a=>a.reduce((m,c,p)=>m|1n<<BigInt(p*k+c),0n)),sat=false;
+  function rec(a,B,C){if(sat)return;if(a===k){sat=true;return}for(let j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1))rec(a+1,B|1<<y,C|1<<z)}}rec(0,0,0);
+  const x=L.fold(3*k,C,Array.from({length:k},(_,i)=>i),500000);let work=0,stop=Symbol(),z;
+  try{z=D.integralFibre(k,T,A,(n=1)=>{if(work+n>500000)throw stop;work+=n})}catch(e){if(e!==stop)throw e;z={status:"UNKNOWN"}}
+  for(const q of [x,z])if(q.status==="EMPTY"&&sat||q.status==="WITNESS"&&!sat)throw Error("source truth");
+  stats.sources++;stats.inhabited+=sat;stats["fold"+(x.status==="WITNESS"?"Witness":x.status==="EMPTY"?"Empty":"Unknown")]++;stats.foldWork+=x.work;
+  stats["affine"+(z.status==="WITNESS"?"Witness":z.status==="EMPTY"?"Empty":"Unknown")]++;stats.affineWork+=work;
+  stats.affineCheaper+=z.status!=="UNKNOWN"&&work<x.work;stats.foldCheaper+=x.status!=="UNKNOWN"&&x.work<work;
+  let n=0;for(const [p,q] of [[0,1],[0,2],[1,2]]){let w=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!w)continue;let h=D.combinedHall(k,T,A,p,q,w.chosen,()=>{});if(h.debt&&h.cutStatus!=="BARRIER")n++}
+  if(n){stats.remainingSources++;stats.remainingProjections+=n;stats.remainingFoldWork+=x.work;stats.remainingAffineWork+=work;stats.remainingFoldDecisions+=n*(x.status!=="UNKNOWN");stats.remainingAffineDecisions+=n*(z.status!=="UNKNOWN");stats.remainingMod2+=n*(z.method==="mod2");stats.remainingFactor+=n*(z.method==="factor"&&z.status==="EMPTY")}
+ }
+ const bridge={sources:0,assignments:0,admitted:0,windows:0,lossChecks:0,restores:0,atomicRefusals:0,wrongSource:0};
+ for(let t=0;t<150;t++){
+  const n=4+rnd(5),R=Array.from({length:1+rnd(5)},()=>{let a=[];for(let i=1;i<=n;i++)if(rnd(2))a.push(i);return a.length>=2?a:[1,2]}),F=[];
+  for(const a of R){F.push(a);for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)F.push([-a[i],-a[j]])}
+  let sol=[];for(let x=0;x<1<<n;x++){if(F.every(c=>c.some(l=>Number(l>0)===(x>>(Math.abs(l)-1)&1))))sol.push(x);bridge.assignments++}
+  let q=S.originalCredit(n,F,2000000,L);bridge.sources++;if(q.status!=="VERIFIED")continue;
+  if(!sol.length)throw Error("original bridge false admission");bridge.admitted++;
+  for(let j=0;j<4;j++){
+   let before=q.checkpoint(),d=[{column:q.ids[rnd(q.ids.length)],zero:rnd(4),one:rnd(4)}];if(rnd(3)===0)d[0].pin=rnd(2);
+   let Z=before.bank.zero.slice(),O=before.bank.one.slice(),B=before.bank.hard.slice(),a=d[0],i=before.ids.indexOf(a.column),conflict=a.pin!==undefined&&B[i]>=0&&B[i]!==a.pin;
+   Z[i]+=a.zero;O[i]+=a.one;if(a.pin!==undefined)B[i]=a.pin;
+   const legal=conflict?[]:sol.filter(x=>B.every((v,j)=>v<0||v===(x>>(before.ids[j]-1)&1)));
+   const loss=x=>before.ids.reduce((s,v,j)=>s+((x>>(v-1)&1)?O[j]:Z[j]),0),best=legal.length?Math.min(...legal.map(loss)):null;
+   const probe=q.candidate(d,1000000),got=q.observe(d,1000000);
+   if(probe.status!==got.status||got.status!==(best===null?"EMPTY":"WITNESS"))throw Error("original credit polarity");
+   if(best!==null){const w=got.originalWitness.reduce((x,v,i)=>x|(v<<i),0);if(!legal.includes(w)||got.loss!==best||loss(w)!==best)throw Error("original credit objective")}
+   else if(JSON.stringify(q.checkpoint())!==JSON.stringify(before))throw Error("original credit empty mutation");
+   bridge.windows++;bridge.lossChecks+=legal.length;
+   const saved=q.checkpoint(),tiny=q.observe(d,0);if(tiny.status!=="UNKNOWN"||JSON.stringify(saved)!==JSON.stringify(q.checkpoint()))throw Error("original credit budget");bridge.atomicRefusals++;
+   const rr=S.originalCredit(n,F,2000000,L,saved);if(rr.status!=="VERIFIED"||JSON.stringify(rr.checkpoint())!==JSON.stringify(saved))throw Error("original credit restore");bridge.restores++;
+  }
+  let bad=q.checkpoint();bad.F[0][0]*=-1;let refused=false;try{S.originalCredit(n,F,2000000,L,bad)}catch{refused=true}if(!refused)throw Error("original credit wrong source");bridge.wrongSource++;
+ }
+ return {stats,bridge,credit:L.creditCampaign(L)}
+}
+module.exports={exchangeCampaign,defectCampaign,hallCampaign,sparseHallCampaign,pairHallCampaign,creditWeldCampaign};
+if(require.main===module)console.log(JSON.stringify((process.argv.includes('--credit-weld')?creditWeldCampaign:process.argv.includes('--pair-hall')?pairHallCampaign:process.argv.includes('--hall')?hallCampaign:process.argv.includes('--defect')?defectCampaign:exchangeCampaign)(require('./check_pnp_joint_matching_dual_20261212.js'),require('./check_pnp_owner_partition_repair_20261210.js'),require('./check_pnp_ndim_boundary_fabric_20261210.js')),null,2));
