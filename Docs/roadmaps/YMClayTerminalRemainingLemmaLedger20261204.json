@@ -2805,5 +2805,15 @@
     "validation": "14435 exact rational/integer controls PASS; matched checker blob; local visualization inspected; Lean scalar source only; no full Wilson integration or kernel replay; MC4/6 inherited analytically",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestAllTimeColumnSoftTG112": {
+    "entryHead": "37d2e3d6429858e5bf06ebf9376e1ab3c09c4dbb",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408AllTimeColumnSoft20261213.md",
+    "derived": "AC1–4 tensorized conditional L2 correlation for independent all-time original Wilson columns, both periodic arcs retained, no volume factor on private separated contribution; stationary full-space (1-eta_d) A_col<=I-T^d and O(adE) bare soft contact at zero momentum without temporal ends on stated subphysical clock.",
+    "remaining": "Actual induced interacting exterior/wall score at fixed physical scale, joint history-to-central/calibrated reflected correspondence, full common B2/L5. No generated colour iteration or all-group calendar proved. TG111 and earlier alternatives preserved.",
+    "validation": "81372 exact rational/integer and 6 numerical controls PASS, matching checker blob; visual inspected, Lean scalar source only; no full Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

@@ -1444,3 +1444,14 @@ theorem softContactBudget (soft damp contact cap : ℝ)
   le_trans hsoft (mul_le_mul_of_nonneg_left hcontact hdamp)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG112 scalar form of the history-shift contraction. The actual
+conditional product and physical transfer premises are in the analytical owner. -/
+theorem columnInnovationBound (v c d eta : ℝ)
+    (hEta : c ≤ eta*v) (hDiff : v-c ≤ d) :
+    (1-eta)*v ≤ d := by
+  nlinarith
+
+end DASHI.YM.ScalarScoreTime
