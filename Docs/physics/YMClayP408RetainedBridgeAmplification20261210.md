@@ -2006,3 +2006,90 @@ does not discharge L5 or change the independent reconstruction obligations.
 CT1, the exact tangent identity and collinear translation controls.
 [Scalar Lean source](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
 records the tangent and remainder steps only. No kernel acceptance claimed.
+
+
+## TG85 — charged transverse transfer deletion and joint folded moment cut
+
+13 December 2026. Johl Brown/DASHI, ChatGPT-assisted, entry #1589 a27518a2. Read Brown's three supplied discussions of exact two-sided exterior transport, finite conditional seam synthesis and the near-degenerate BC5 transition problem. TG82 ES1–3 already implements the first two (including inverse-free second-moment transport and a switch-count obstruction); do not repeat these as unpaid. In the exact signed exterior variance formula BOTH variance and retained exterior-square pairings have a plus sign before the negative mean-shift square. Reuse TG83, TG84, [P.408 SY2 and 369.orbit](YMClayTerminalFixedSmearUrsellCylinder20261208.md), [P.18 positive moment correspondence](YMClayTerminalSlabSameHCurvature20261204.md), P.75 and collective.source.1–4, at their admitted physical-source scopes. Classical joint spectral theorem, finite Fourier characters, polynomial approximation, spectral trace expansion and Markov inequality retain attribution; original Wilson/Luscher/Balaban, Poincare cone and distinct October donor/JMD/meta-introspector/reviewer provenance unchanged. New calculation distinguishes actual transition momentum from the spatial rotation charge, retaining the original finite-period transfer and full reflected mark. No new compulsory L5 criterion.
+
+### 1. Remove zero transverse momentum transfer exactly, without losing any fixed low-energy band
+
+Let S_z be the actual spatial translations on the original cubic finite-cutoff physical transfer, commuting with K. Let U rotate the three axes as in CT1–3. Use the adjoint translation action T_z B=S_z B S_z*. For a complete charge-one mark B of TG84 (including all original support, orientation and time width) define the finite difference
+
+    B_perp = L_perp B,
+    L_perp = sum_(i<j) (2I - T_(d(e_i-e_j)) - T_(-d(e_i-e_j))).
+
+Here d=1 in the donor reference units, or any fixed compatible physical d with d sqrt(2)<2 pi on H<=1; all lattice roundings chosen compatibly with rotation. It is a finite combination of translated complete marks, not a nonlocal spectral projector or a modification of the Wilson law. The unordered direction list with both signs is rotation invariant, so L_perp commutes with the adjoint U action. Thus B_perp remains charge one and CT3 retains only the same three directed blocks and adjoint partners.
+
+Choose joint eigenvectors of K and the commuting spatial translations (not simultaneously assuming U diagonal). For p_i,p_j their momenta in the lattice reciprocal torus, write theta_l=d(p_i-p_j)_l modulo 2pi. Then the exact multiplier on a matrix entry is
+
+    (B_perp)_ij = Lambda(theta) B_ij,
+    Lambda(theta) = sum_(l<m) |exp(i theta_l)-exp(i theta_m)|²
+                  = 9-|sum_l exp(i theta_l)|²,  0<=Lambda<=9.       (MT1)
+
+All transfers with three equal translation phases disappear, regardless of thermal occupation or energy. At finite cutoff this includes aliases, and is not a claim about all continuum momenta. The same multiplier acts on BC5's padded matrices and first/second contrasts since translations commute with K. Squared weights acquire Lambda². For any fixed power N, the near-axis set Lambda<=epsilon contributes at most epsilon^(2N) times its original D for L_perp^N B. This is not a bound relative to the filtered D without further information.
+
+On the admitted phase-averaged physical actor with actual translation-invariant vacuum, the translated word vector for B_perp equals Lambda(d P_space) psi_B. On 0<H<=1 the cone and d sqrt(2)<2pi make its zero locus precisely the physical rotation axis, because all pairwise phase differences have magnitude <2pi before wrapping. The earlier locality result 369.orbit.1 excludes positive energy mass there on the fixed word family. Hence every nonzero compact low-energy band detected by CT2 is still detected after this additional finite filter. To see this directly, apply the spectral projection to the three translated charge-one word vectors from CT2; at least one is nonzero on the band and multiplication by Lambda has no kernel on its supported positive spectral measure. No inverse Lambda bound near the axis is asserted. Fixed finite translations preserve the admitted support/time correspondence with the same reflected partners. Thus it suffices to prove the common L5 rate on these further restricted charged probes. This deletes an entire additional class of matrix entries exactly, not all small transverse transfers, and does not prove coercivity.
+
+### 2. Retain momentum transfer in the actual folded trace before taking limits
+
+Use one original complete mark B of width f (including B_perp if desired), normalized physical transfer K, Z=Tr K^L and blank calendar M=L-2f. Use a reference blank length t>0 and increment k with physical length tau>0, J=(M-2t)/k. All actual sampled powers integral, J may be a real bookkeeping exponent, with both arcs strictly positive. For z in Z³ translate the insertion by the physical d z and take the real average of the two literal adjoint orientations:
+
+    C_n(z) = Re{Tr(B* K^(t+nk) T_(dz)(B) K^(M-t-nk))
+               +Tr(B K^(t+nk) T_(dz)(B*) K^(M-t-nk))}/(2Z).
+    D_n(z)=C_n(z)-2 C_(n+1)(z)+C_(n+2)(z).
+
+Translation phases and cyclic trace expansion are exact on this finite original period; for n+2 with positive arcs all equal-multiplier pairs drop out and zero multipliers give zero. In a joint K/translation basis, for every ordered entry with distinct positive multipliers r_lo<r_hi let
+
+    y=(r_lo/r_hi)^k,
+    W_ij=|B_ij|² r_lo^t r_hi^(M-t)/(2Z).
+
+The orientation average folds the two temporal placements while the real part symmetrizes theta and -theta. Define the finite positive reference measure mu by atoms of weight W at (y,theta), symmetrized in theta, and sigma=(1-y)² mu. This is the actual original trace, not a probability law for an excited Markov history. F_*=mu(total)<=C_0(0) (positive other terms). Then
+
+    D_n(z)=int (y^n+y^(J-n-2)) cos(z.theta) d sigma.                 (MT2)
+
+All adjoint terms are included; equal-energy pairs vanish even at nonzero transferred momentum. For fixed n and arbitrary z the reverse term costs at most 4 F_*/(J-n)² when J-n>=2, by max_(0<=y<=1)(1-y)² y^s <=4/(s+2)². This holds before taking any physical limits. At fixed reference/width and fixed n,z the original P.18 separated moment correspondence applies to the finite translated marks and their literal reflected adjoints. Its limiting positive heat spectral measure, averaged over the two orientations and symmetrized in momentum, has y=exp(-tau E), theta=d p modulo 2pi. The reference second difference contributes its (1-y)² weight. Here E is the vacuum spectral energy on the same reconstructed actor, not the absolute energy of a thermal starting state. With the existing fixed reference cap and J->infinity, MT2 gives convergence of all fixed polynomial-in-y and even trigonometric moments of sigma to that measure. Density of polynomials and trigonometric polynomials on the compact product, with the uniform mass cap, gives weak convergence (on the prescribed mesh-first/period-next limit, no interchange with growing n). This refines the scalar folded recovery to track the actual transferred spatial phase; it does not assume a finite-lattice energy-momentum cone for thermal pairs.
+
+### 3. A positive finite-moment certificate for the near-energy spacelike transfer band
+
+Let the finite difference L_perp act on the integer displacement z in MT2, with shifts e_i-e_j and their negatives. For any fixed nonnegative integers n,m, define
+
+    M_(n,m)=(L_perp^m D_n)(0)
+           =int (y^n+y^(J-n-2)) Lambda^m d sigma >=0.               (MT3)
+
+Thus for 0<r<1, eta>0,
+
+    sigma{y>=r, Lambda>=eta²} <= r^(-n) eta^(-2m) M_(n,m).          (MT4)
+
+This upper bound has no unknown thermal occupation or inverse trace ratio, and no need to pay the reverse contribution as unsigned error for the inequality. It is a finite linear combination of original separated translated correlators, not independent star-pair estimates. When recovering the forward moment its reverse correction is <=9^m 4F_*/(J-n)². On the actual continuum spectral cone,
+
+    Lambda(d p) <= d² sum_(i<j)(p_i-p_j)² =3d² rho(p)²<=3d² E².
+
+Write r=exp(-tau mu0) for a fixed mu0>0. Let F be the finite mass of the limiting second-difference measure. For n,m>=1 the limiting M_(n,m) is at most
+
+    F (3d²)^m (2m/(e n tau))^(2m),
+
+by maximizing E^(2m) exp(-n tau E) over E>=0. With n=ceil(2m/(tau mu0)) the ordered limsup of MT4 is at most
+
+    F exp(tau mu0) (sqrt(3)d mu0/eta)^(2m).                         (MT5)
+
+For eta>sqrt(3)d mu0 send m->infinity AFTER the ordered limits, obtaining zero absolute reference mass on that fixed band. In particular near-equal thermal transitions with transferred phases bounded away from the continuum cone cannot persist in the fixed folded spectral measure, regardless of their initial thermal occupations. This is an actual positive moment certificate for that particular pruning, conditional on the already-admitted fixed physical correspondence. No assertion of uniform quantitative convergence in m,n, physical period or smear width, or of a cone for individual finite-temperature pairs.
+
+### 4. A material obstruction to using this as the late witness-relative estimate
+
+The original SY2/BC5 ratio is late-period with j~cL, not a fixed test. MT5 does NOT establish that the excluded band's contribution is o(D_j). Even exponentially small absolute reference mass can dominate the late decrement. Here is a finite spectral countercontrol preserving the new charge and filter selection.
+
+Take a vacuum, three base states of multiplier x=1/256, and two active orbits of three states of multipliers 1/2 and y_L/2 with y_L=1-1/L. Let U cycle all three orbits and fix the vacuum. Take spatial phases on Z4³: base momenta 2e_k, two active momenta -e_k,+e_k. The charge-one mark sum_k omega^(-k)(|base_k><vac|+|plus_k><minus_k|) has only the specified six entries, with the literal reflected adjoint. Both transfers have phase vector 2e_k modulo 4, so Lambda=8 for each; applying MT1 multiplies both weights by 64, leaving their ratio unchanged. This is a positive self-adjoint spectral transfer fixture, not a claim of a strictly positive Wilson kernel or a local field theory. The spectral fixture deliberately tests the sufficiency of fixed-moment information, not existence of a counterexample to YM.
+
+At t=k=1, f=0, J=L-2 and j=L/4 for L divisible by four, the two unfiltered parts of the original symmetric second decrement are
+
+    D_base=3 x (1-x)² (x^j+x^(J-j-2))/(2Z),
+    D_active=3 2^(-L) y_L (1-y_L)² (y_L^j+y_L^(J-j-2))/(2Z).
+
+All fixed n,z moments converge to the base band, with no near-equal active contribution. Yet D_active/D_base grows at least 2^L/(8L²) for L>=16: use y_L^(j+1)>=1-(j+1)/L>=1/2 and bound the base by twice its forward term. The active multiplier of the BC5 ratio is (1-y_L)²/y_L->0, whereas the base ratio is (1-x)²/x<256. Thus the actual combined ratio tends to zero. The active contribution is exponentially rare in absolute size and can still dominate a late exponentially small mark. Both exact charge deletion and the new transverse filter survive this control. No conclusion about the actual Wilson spectrum follows.
+
+### Remaining cut
+
+TG82's seam and exterior transport, TG83's active occupation fold and TG84's character selection are already present. MT1 gives a further exact restriction of the sufficient fixed-word family. MT2–5 give an absolute joint transfer-momentum exclusion without a thermal occupation estimate. Do not mistake that for witness-relative exclusion on the original growing-period calendar. The still-unpaid producer is a common positive relative loss of the actual interacting charged near-energy transitions (including the near-axis surviving transfers and the vacuum contribution), or the already admitted alternative actual isotropic signed integral. The correct next use of the compact star/electric-magnetic geometry is on the normalized late marked weights, not further fixed-moment or purely kinematic estimates. B2/L5 OPEN; A0/C1, G1 and verification separate, both flags false.
+
+Verification: [checker](../../scripts/check_ym_joint_transfer_momentum.py), single-thread local Python timeout 90s, 5694 exact rational/integer controls PASS; Fourier transverse symbol and exact zeros, folded trace with zero/repeated multipliers, finite moment certificates, charge-compatible countercontrol and late ratio. [Visualization](figures/YMJointTransferMomentum.svg) rendered and inspected, corrected axis and labels and reinspected; log plot omits the common normalization factor. Executed checker and inspected SVG bytes match 224e8a997814452695730f75b45125d5fc45f2f9 and 8e1d0b031745b4c80135ce932d9beaf46294374c. Lean scalar inequalities source-written only. No CI, kernel execution, continuous Wilson equilibrium integration, master mutation, independent acceptance or standards certification.

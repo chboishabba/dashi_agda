@@ -936,3 +936,30 @@ theorem spatialFrameFloor (r a b : ℝ) (hr : 0 ≤ r) (h1 : r ≤ 1)
   nlinarith [mul_nonneg hr (sub_nonneg.mpr h1)]
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG85: a positive product moment dominates the weight of a band.
+Here r and s denote the already-powered nonnegative lower multipliers. -/
+theorem jointTransferBandProduct (r s y z w : ℝ)
+    (hr : 0 ≤ r) (hs : 0 ≤ s) (hw : 0 ≤ w)
+    (hy : r ≤ y) (hz : s ≤ z) :
+    r*s*w ≤ y*z*w := by
+  exact mul_le_mul_of_nonneg_right
+    (mul_le_mul hy hz hs (le_trans hr hy)) hw
+
+/-- Adding the positive folded return cannot reduce the moment. -/
+theorem jointTransferFoldPositive (y z w : ℝ)
+    (hz : 0 ≤ z) (hw : 0 ≤ w) :
+    y*w ≤ (y+z)*w := by
+  exact mul_le_mul_of_nonneg_right (by linarith) hw
+
+/-- Transverse pair differences in the centred physical chart. -/
+theorem jointTransverseSquares (x y z : ℝ) (h : x+y+z=0) :
+    (x-y)^2+(y-z)^2+(z-x)^2=3*(x^2+y^2+z^2) := by
+  have hz : z = -x-y := by linarith
+  rw [hz]
+  ring
+
+end DASHI.YM.ScalarScoreTime

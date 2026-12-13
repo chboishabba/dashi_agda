@@ -2530,5 +2530,15 @@
     "validation": "18 character frames, 228 bridge checks and 2916 previous controls passed. Analytical argument and Lean scalar source only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestJointTransferMomentumTG85": {
+    "entryHead": "a27518a22d80f340e4351218558bc05488de7a09",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg85--charged-transverse-transfer-deletion-and-joint-folded-moment-cut",
+    "derived": "Exact charge-preserving transverse phase deletion and fixed-band detection; actual folded joint transfer-momentum moments and absolute near-energy spacelike cut at admitted fixed ordered limits; exact late-period countercontrol.",
+    "remaining": "Actual witness-relative interacting cross-sector near-energy loss including vacuum, or existing signed thermal alternative. No relative rate from fixed moment convergence.",
+    "validation": "5694 exact local controls PASS; checker/SVG matched; rendered visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
