@@ -2682,3 +2682,188 @@ time-local score insertions from CB9. The unresolved part is their
 connected pairing across the retained planes with the reflected marks
 and their moving terms. Short temporal support of each score does not
 give decay of those pairings. No new claim of a uniform rate.
+
+## TG90 — spatial spectrum and the signed collar calculation
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted, #1589 b0e68e2f.
+Use BC5, TI1–5, RS1 and CB1–9 above and [SY2](YMClayTerminalFixedSmearUrsellCylinder20261208.md)
+with their original hypotheses. Background: Wilson [Phys. Rev. D 10, 2445](https://doi.org/10.1103/PhysRevD.10.2445),
+W. Rudin, *Fourier Analysis on Groups* (1962), Fourier uniqueness on a torus.
+The following bounds and split are DASHI calculations. The
+[hyperfabric source](../../DASHI/Physics/YangMills/YMClayR445TimeKResidualHyperfabricExact.agda)
+reconstructs a fine state from coarse data **and residual**. It gives
+no contraction constant. Here keep all three orthogonal parts of the
+actual marked vector. Conditional projections alone are lossy.
+
+### Spatial phase volume of an innovation
+
+Take TI1's full tube and stride l, Q=P_F−P_S with F the enlarged tube
+and S the collar. Write X for the first contrast v, the second u, or
+their RS2 direct sum Z=((1−r)u,−r v). For fixed j with N>0 in the limit,
+let ν be respectively ν_j, g ν_j or ((1−r)²g+r²)ν_j, where
+g=4 sinh²(hλ) and r uses the limiting E,N. The second formula follows
+by polarizing the same second difference at translated marks in SY2.
+Use the mesh then growing periods of TI2 and the same joint physical
+translation and cone hypotheses. Denote M_k=∫λ^k dν. Work sufficiently
+late that M₄ is finite (absorb the polynomial into one earlier heat pad).
+
+    limsup ||QX||² ≤ (∫ √(dμ_ac/dm) dm)²
+                    ≤ l³ √(M₂ M₄)/(2π),                     (PV1)
+
+where μ is the pushforward by θ=l p mod 2π and m normalized Haar on
+the three-torus. In particular a singular component costs zero in the
+first bound. This assertion concerns the ordered limits.
+
+Proof. On a subsequence realizing the upper limit, skip zero projections
+and put Y=QX/||QX||. For every fixed nonzero integer translate, Y and
+its translate are eventually orthogonal by the exterior centering in
+TI1. Their translation spectral measures therefore converge weakly to m
+(all Fourier coefficients, then trigonometric approximation). X's
+measures converge to μ by the fixed separated polarizations. For any
+strictly positive continuous weight f on the torus, spectral Cauchy gives
+
+    |〈Y,X〉|² ≤ (∫ f dμ_X)(∫ 1/f dμ_Y).
+
+After passage to the limit the infimum equals the squared affinity:
+with ρ=μ+m and densities a,b use f=√((b+ε)/(a+ε)), approximated for
+fixed ε in L¹(ρ) by continuous functions clipped to the same positive
+bounds. Dominated convergence gives ∫√(ab) dρ in each factor.
+Conversely apply Cauchy to √(ab). This also proves the claim for
+changing endpoint spaces and avoids projecting a limiting continuum
+state back onto a cutoff tube.
+
+Now take f=ε+|θ|²(1+|θ|²/t²) on the principal cube, continuous across
+the identifications. The reciprocal integral is bounded by extending
+to all of R³, giving t/(4π). Since |θ|≤lλ, let ε decrease to zero and
+minimize (l² M₂ t+l⁴ M₄/t)/(4π) over t>0. Zero moments follow by
+limits. A unit vector with spectrum uniform in a radius b<π ball in
+the regular representation, tested against the origin delta, gives
+b³/(6π²) exactly for the projection square. Thus cubic scaling is sharp
+from translation orthogonality alone. A finite torus zero atom cannot
+be deleted before passing to the limit.
+
+For each fixed word with nonzero decrement let m_w be its energy
+infimum on the decrement support. For v and u separately M₄/M₂ tends
+to m_w²: tilt the λ²-weighted measure and compare any tail above
+m_w+ε with positive mass below m_w+ε/2, using one fixed finite fourth
+moment to dominate the tail. For Z the ratio lies between the two.
+Also M₂(v)≤E/(4h²) and M₂(u)/E tends to m_w² by the same argument.
+Consequently for a sequence m_w→0 with each j chosen sufficiently
+late for its word, at **fixed** stride,
+
+    limsup ||Qv||² / E → 0,     limsup ||QZ||² / E → 0.        (PV2)
+
+Here the inner limits are as in PV1. This improves TI2 for the local
+part. For growing supports keep l³ explicitly. There is no uniform
+word-size or moving-period inference. Small E/D at a single j does
+not by itself control a fourth energy moment.
+
+### The remaining signed terms on the original half
+
+Write A=(F_U,F_V) for RS1's raw vector on one half. Take I enclosing
+A and its explicit derivative, B the common endpoints. Let H be the
+complete half score, split H_i+H_o by assigning every face touching I
+to H_i. Thus H_i lives in F and H_o in the exterior of I. Use literal
+allocated boundary weights. With c any real constant put
+
+    Y=dot A−A(H_i+P_S H_o−c),   L=A(H_o−P_S H_o).
+    N dot r/2 = Re[〈P_S Z,P_S Y〉 + 〈QZ,QY〉
+                       − 〈(1−P_F)Z,L〉].                    (PV3)
+
+Indeed RS1's conditional normalization contributes +〈Z,(P_B A)P_B H〉,
+cancelled by the boundary density derivative since the two reflected
+halves have equal score means given B. Also 〈Z,A〉=(1−r)E−rD=0.
+The result is Re〈Z,dot A−A(H−c)〉. The full original Markov law gives
+P_F H_o=P_S H_o, so P_F L=0. Orthogonal decomposition proves PV3 and
+
+    ||L||²=E_law[(P_S ||A||²) Var(H_o|S)],
+    ||(1−P_F)Z||²=N r(1−r)−||P_S Z||²−||QZ||².             (PV4)
+
+The v part of the latter is exactly TI4's exterior loss with weight
+r². Centering the remote score unconditionally would spoil PV4.
+Keep the first and last terms together. Even their dependence on c
+matters. For Y₀ at c=0 one may minimize the local cost exactly by
+c=−Re〈QA,QY₀〉/||QA||² when QA≠0, otherwise c=0. The squared cost
+drops by (Re〈QA,QY₀〉)²/||QA||². Carry this same c into the collar.
+
+Thus PV2 pays the local **projection**. To discard the local pairing
+relative to E still requires compatible ||QY||=O(√E) or direct signed
+control. PV4 is an identity, not a volume-uniform bound. Neither the
+cone nor PV2 is assumed on an interpolating family away from the
+admitted physical actor. CB7 concerns reflected products and cannot
+be applied to PV3 terms separately without their support hypotheses.
+
+### Remaining lemmas and order of attack
+
+1. **B2/L5, decisive.** For each G obtain a common δ_G>0 on the
+   actual padded BC5 pair, E_j≥δ_G D_j−o(D_j) on the required unbounded
+   late subsequence of every putative slow witness. Keep D_j>0, both
+   orientations, the common periodic normalization and the ordered
+   limits. The SY2 spectral tilt then excludes edges below
+   asinh(√δ_G/2)/h. The fixed-word prefactor may vary.
+2. **Work inside B2.** First calculate the combined signed collar and
+   exterior terms in PV3, including the moving insertion, with the
+   optimized local residual. On the TG89 grid differentiate adjacent
+   cube integrals and bare plane faces together (CB8). Resolve the
+   exterior contribution in the weak K_F window of TI4 **before**
+   bounding it. In detail for v=P_B C and l_v=(1−P_F)L_V=L_V,
+   the low-window exterior pairing is
+   〈1_(0,t)(K_F) C,P_F P_B l_v〉. Its square is at most
+   (∫_(0,t) s(1−s) dμ_C) ||l_v||² by pulling back through
+   (1−P_F)P_B P_F, whose Gram is K_F(1−K_F). The same calculation
+   applies to u. This still permits unit mass at s→0. Next evaluate
+   this **mixed** measure against the collar term using two completions
+   sharing S, keeping the sign. The independent far variance in PV4
+   is too large a substitute. A response proof must integrate with
+   the actual anchor, sign and relative errors along its entire path.
+   These are tasks on one route, not extra necessary gap axioms.
+3. **B1/B3.** Instantiate the same-H spectral receivers on the dense
+   fixed-smear family, including the static/vacuum sector and physical
+   clock. Exponential tilting is available. No change of Hamiltonian.
+4. **A0.1, A0.2/C1, G1.** Verify exact donor applicability to the
+   selected Wilson family, construct and identify nontrivial continuum
+   fields with reconstruction, Ward and UV correspondence, and check
+   each compact simple group and global form. No transfer from an SU(2)
+   diagnostic or finite fibre codec.
+5. **V1/V2.** Transitive proof replay and independent acceptance remain
+   distinct. [Finite controls](../../scripts/check_ym_tube_phase.py)
+   and [Lean scalar source](../../Artifacts/ym-terminal-frontier/ScalarScoreTimeBudget.lean)
+   do not meet these gates. Both Clay flags false.
+
+### Two completions remove the invisible exterior score
+
+Execute step 2 further. Let a,b denote the endpoints in I and outside
+I respectively, allocating collar endpoints to S. Given S they are
+independent, by the full periodic Markov property. Put C=P_(a,S) A,
+h_o=P_(b,S) H_o, s=P_S H_o and C₀=P_S C. For any endpoint test W
+(in particular P_B applied to the low spectral part of C), condition
+on a,b,S. Then exactly
+
+    〈W,L〉 = 〈W,C(h_o−s)〉,
+    〈P_S W,C₀ s〉+〈W,L〉 = 〈W,C h_o〉−〈QW,C s〉.            (PV5)
+
+The second line uses P_F W=P_(a,S) W. Thus the collar score and remote
+score in PV3 have a common signed integral. In PV4 for this pairing
+one can replace Var(H_o|S) by Var(h_o|S), removing the conditional
+variance within each exterior completion. This needs no norm bound
+on H_o uniform in the mesh. It does not remove Var(h_o|S).
+
+Draw a,a' and b,b' independently conditional on S from their respective
+laws. Put ΔW=W(a,b)−W(a',b)−W(a,b')+W(a',b'). Expansion gives
+
+    〈W,L〉 = 〈P_(b,S) W,C₀(h_o−s)〉
+      + E_law〈ΔW,(C(a)−C(a'))(h_o(b)−h_o(b'))〉/4.          (PV6)
+
+![The four signed tests share a single collar.](figures/YMTubeRectangle.png)
+
+Indeed the four terms are equal after exchange, and conditioning the
+first on a,b,S centers both factors. All additive endpoint functions
+drop from the rectangle. The first term can still survive for a purely
+exterior W. In the second term Cauchy costs at most
+½ ||ΔW||₂ √E_law[Var(C|S) Var(h_o|S)] by conditional independence.
+For the small window insert W=P_B 1_(0,t)(K_F) C componentwise,
+keeping the RS2 coefficients outside. This test is measurable on B
+even when the spectral projection is nonlocal. The next quantitative
+task is the joint signed estimate of the exterior mean and rectangle
+with the collar and moving terms. Neither a bound on a rectangle alone
+nor independent sampling of the collar pays the mean.

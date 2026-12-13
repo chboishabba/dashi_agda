@@ -2579,5 +2579,15 @@
     "validation": "9564 finite controls passed. Analytical proof and scalar Lean source only. No kernel or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestTubePhaseTG90": {
+    "entryHead": "b0e68e2fcb969c3adb7e5749cccdc3b816a96615",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg90--spatial-spectrum-and-the-signed-collar-calculation",
+    "derived": "PV1–6. Spatial affinity, fixed-stride late local o(E) projection square, signed collar and visible exterior score with rectangular difference.",
+    "remaining": "B2/L5 common BC5 margin. Control exterior mean, rectangle, moving collar and local residual jointly. Same-H and independent source and verification gates unchanged.",
+    "validation": "523 finite controls passed. Analytical derivation and scalar Lean source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

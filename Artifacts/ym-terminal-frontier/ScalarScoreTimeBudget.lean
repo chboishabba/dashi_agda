@@ -1057,3 +1057,22 @@ theorem cubeResponseBudget (r x y a b : ℝ) (hr : 0 ≤ r) (hs : r ≤ 1)
       exact add_le_add (mul_le_mul_of_nonneg_left hx h) (mul_le_mul_of_nonneg_left hy hr)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG90. Boundary normalization cancels before splitting the half score. -/
+theorem tubeBoundaryCancel (e d r c b : ℝ) (hr : r*(e+d)=e) :
+    (1-r)*e*b-r*d*b-((1-r)*e-r*d)*(b-c)=0 := by
+  linear_combination -c * hr
+
+/-- TG90. Exact real shift of the local score, with a = squared norm. -/
+theorem tubeLocalMinimum (a b c y : ℝ) (ha : 0 < a) :
+    y-b^2/a ≤ y+2*c*b+c^2*a := by
+  have h : 0 ≤ (b+c*a)^2/a := div_nonneg (sq_nonneg _) ha.le
+  have he : y+2*c*b+c^2*a = y-b^2/a+(b+c*a)^2/a := by
+    field_simp
+    <;> ring
+  rw [he]
+  exact le_add_of_nonneg_right h
+
+end DASHI.YM.ScalarScoreTime
