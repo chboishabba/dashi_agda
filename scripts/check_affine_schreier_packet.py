@@ -74,7 +74,7 @@ class BudgetExceeded(Exception):
 
 
 class Packet:
-    def __init__(self, n, inputs, cap=10000):
+    def initialize(self, n, inputs):
         self.n = n; self.zero = np.zeros(n, dtype=np.int64)
         I = np.eye(n, dtype=np.int64)
         self.generators = {}
@@ -84,6 +84,16 @@ class Packet:
             self.generators[j] = A, b
             self.generators[-j] = B, (-B @ b) % 3
         self.basis = Basis(n)
+
+    def close_translations(self, inputs):
+        for v, w in zip(self.basis.vectors, self.basis.words):
+            for j in range(1, len(inputs) + 1):
+                A, _ = self.generators[j]
+                self.basis.add(A @ v % 3, (-j,) + w + (j,))
+
+    def __init__(self, n, inputs, cap=10000):
+        self.initialize(n, inputs)
+        I = np.eye(n, dtype=np.int64)
         key = lambda A: A.tobytes()
         # Representatives: matrix, displacement, positive generator word.
         reps = {key(I): (I, self.zero, ())}; queue = [reps[key(I)]]
@@ -102,10 +112,7 @@ class Packet:
                 self.basis.add((d - e) % 3, undo(u) + w + (j,))
         # Left multiplication places collisions on the LEFT of the representative.
         # Close their span under conjugation, retaining actual conjugate words.
-        for v, w in zip(self.basis.vectors, self.basis.words):
-            for j in range(1, len(inputs) + 1):
-                A, _ = self.generators[j]
-                self.basis.add(A @ v % 3, (-j,) + w + (j,))
+        self.close_translations(inputs)
         self.linear_size = len(reps)
         self.cosets = {}
         for _, b, w in queue:
@@ -122,6 +129,35 @@ class Packet:
         word = w + self.basis.word((target - b) % 3)
         assert np.array_equal(replay(self.generators, word, self.zero), target)
         return word
+
+
+class ResidualPacket(Packet):
+    """Exact orbit via any witnessed normal translation subgroup.
+    Only residual point cosets are traversed; no linear-group traversal.
+    """
+    def __init__(self, n, inputs, cap=10000):
+        self.initialize(n, inputs)
+        I = np.eye(n, dtype=np.int64)
+        reps = {I.tobytes(): (self.zero, ())}
+        for j in range(1, len(inputs) + 1):
+            A, b = self.generators[j]
+            e, u = reps.setdefault(A.tobytes(), (b, (j,)))
+            self.basis.add((b - e) % 3, undo(u) + (j,))
+        self.close_translations(inputs)
+        self.cosets = {tuple(self.zero): (self.zero, ())}
+        queue = [(self.zero, ())]
+        if cap < 1:
+            raise BudgetExceeded('residual orbit budget exhausted')
+        for x, w in queue:
+            for j in range(1, len(inputs) + 1):
+                A, b = self.generators[j]
+                y = (A @ x + b) % 3
+                z, _ = self.basis.reduce(y); k = tuple(z)
+                if k not in self.cosets:
+                    if len(self.cosets) >= cap:
+                        raise BudgetExceeded('residual orbit budget exhausted')
+                    self.cosets[k] = (y, w + (j,)); queue.append(self.cosets[k])
+        self.size = len(self.cosets) * 3 ** len(self.basis.rows)
 
 
 def explicit(n, inputs):
@@ -161,7 +197,8 @@ def main():
         cases.append((2, gs))
     recovered = rejected = kernel_checks = improved = 0
     for n, gs in cases:
-        P = Packet(n, gs); ref = explicit(n, gs); K = explicit_kernel(n, gs)
+        P = Packet(n, gs); Q = ResidualPacket(n, gs); ref = explicit(n, gs); K = explicit_kernel(n, gs)
+        assert Q.size == P.size
         assert P.size == len(ref)
         raw = Basis(n)
         for A, b in gs:
@@ -169,6 +206,7 @@ def main():
         improved += len(P.basis.rows) > len(raw.rows)
         for x in product(range(3), repeat=n):
             w = P.witness(x); assert (w is not None) == (x in ref)
+            assert (Q.witness(x) is not None) == (x in ref)
             z, _ = P.basis.reduce(x); assert (not np.any(z)) == (x in K)
             recovered += w is not None; rejected += w is None; kernel_checks += 1
     print('PASS', len(cases), 'small affine groups;', recovered, 'witnesses;', rejected, 'nonmembers;', kernel_checks, 'kernel checks;', improved, 'translation rank improvements')
@@ -192,6 +230,22 @@ def main():
     except BudgetExceeded: pass
     else: raise AssertionError('incomplete traversal must not certify nonmembership')
     print('PASS residual two-coset packet; size', P.size, '; budget refusal')
+    Q = ResidualPacket(n, gs, cap=2)
+    assert Q.size == P.size and len(Q.cosets) == 2
+    assert Q.witness((target + 2 * I[48]) % 3) is None
+    try: ResidualPacket(n, gs, cap=1)
+    except BudgetExceeded: pass
+    else: raise AssertionError('incomplete residual traversal must not certify')
+    # 48 independent hidden sign flips: linear image contains at least 2**48
+    # elements, but those flips fix the entire seed orbit. The direct
+    # equal-linear-part collisions already give all 48 translations.
+    gs = [(2 * I, zero)] + [(2 * I, I[i]) for i in range(48)]
+    for i in range(48, 96):
+        A = I.copy(); A[i, i] = 2; gs.append((A, zero))
+    Q = ResidualPacket(n, gs, cap=1)
+    assert len(Q.basis.rows) == 48 and len(Q.cosets) == 1 and Q.size == 3**48
+    assert Q.witness(target) is not None and Q.witness(I[48]) is None
+    print('PASS large linear-image specimen: at least', 2**48, 'linear elements; one residual coset')
 
 
 if __name__ == '__main__':
