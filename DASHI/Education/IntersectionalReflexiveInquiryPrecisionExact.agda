@@ -27,6 +27,7 @@ import DASHI.Core.HistoryIndexedProofExperimentActionLoopExact as Loop
 import DASHI.Biology.OODAConsumerLearningWeldExact as OODA
 import DASHI.Core.ResidualSalienceSchedulerBidiExact as Salience
 import DASHI.Core.ReopenableHypothesisForestExact as Forest
+import DASHI.Ontology.EpistemicTrit as Trit
 import DASHI.Core.SnowballPluralLensDiscoveryAdmissionExact as Discovery
 import DASHI.Core.AssumptionIndexedReopeningExact as Lineage
 import DASHI.Core.ObserverFactorizedRefinementExact as FR
@@ -200,7 +201,56 @@ sameRootNotIndependent = Lineage.sharedRootRefutesIndependence
 -- no monotonic refinement claim across incompatible frames.
 -- Decide/act: closure is not authority. Actual evidence admission,
 -- institutional authorization and provenance remain independently required.
-oodaWitness = OODA.retainWitness
+
 forwardDiscoveryPolicy = Discovery.canonicalDiscoveryAdmissionPolicy
 precisionBoundary = RTX.canonicalRTXQuantitativeRefinementBoundary
 exactReuseBoundary = ExactRTX.canonicalRTXRefinementBoundary
+
+
+-- Use the existing OODA witness-producing relational transition, and
+-- preserve the prior exact consumer only when the pull truly refines it.
+pullRetainsClosed : ∀ {H E O C : Set}
+  (system : Experiment.RelationalExperimentSystem H E O)
+  (live : H → Set) (probe : E) (observed : O) (c : H → C) →
+  (h : H) → live h → Experiment.predicts system h probe observed →
+  InhabitedClosure live c →
+  InhabitedClosure (Experiment.RefineByOutcome system live probe observed) c
+pullRetainsClosed system live probe observed c h hl matches old =
+  reuseClosed (λ x → OODA.retainPrior system live probe observed x)
+    (OODA.retainWitness system live probe observed h hl matches) old
+
+-- Forward reading of a declared query: the witness determines which
+-- trit is justified. There is no preferred answer argument. Empty
+-- compatibility is a separate model/evidence diagnosis, not falsity.
+data ForwardReading {H : Set} (live : H → Set) (q : H → Bool) : Set where
+  decided : InhabitedClosure live q → ForwardReading live q
+  ambiguous : (x y : H) → live x → live y →
+    q x ≡ false → q y ≡ true → ForwardReading live q
+  emptyDiagnostic : (∀ h → live h → ⊥) → ForwardReading live q
+
+readingTrit : ∀ {H : Set} {live : H → Set} {q : H → Bool} →
+  ForwardReading live q → Trit.EpistemicTrit
+readingTrit (decided receipt) with closedValue receipt
+... | false = Trit.contradicted
+... | true = Trit.supported
+readingTrit (ambiguous x y hx hy no yes) = Trit.unresolved
+readingTrit (emptyDiagnostic empty) = Trit.unresolved
+
+-- A coarse interval can decide a whole family of queries simultaneously,
+-- even while exact identity of the hidden state is unpaid. A change of
+-- question does not require re-reading the evidence already retained.
+forwardAggregateReading : ForwardReading allCompletions nonzeroThreshold
+forwardAggregateReading = ambiguous Aggregate.disjoint Aggregate.overlap
+  Aggregate.leftMatches Aggregate.rightMatches refl refl
+
+aggregateForwardUnresolved : readingTrit forwardAggregateReading ≡ Trit.unresolved
+aggregateForwardUnresolved = refl
+
+-- A new compatibility model can add previously excluded possibilities.
+-- Any newly admitted state with a different consumer value defeats a
+-- stale closure, even when its original source bytes remain unchanged.
+revisedFrameDefeatsClosure : ∀ {H C : Set} {newLive : H → Set} {c : H → C}
+  (x y : H) → newLive x → newLive y → (c x ≡ c y → ⊥) →
+  InhabitedClosure newLive c → ⊥
+revisedFrameDefeatsClosure x y hx hy different old =
+  different (identifies old x y hx hy)
