@@ -454,45 +454,50 @@ function bankPullCampaign(){
 // Residual/zero mode is not a witness: failed Boolean phase lifts
 // return a source row core which a later boundary must change.
 function directedMeet(S,L,R,cap=200000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0;
- const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,queries=0,cores=0,zeroRefusals=0,cacheHits=0,peak=0,dim=0,missing=0,packedBounds=0,depths=0;
+ const result=(status,extra={})=>({status,work,nodes,queries,cores,zeroRefusals,cacheHits,peak,dim,missing,packedBounds,depths,...extra});
  try{
   let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),F=prepare(S,L,R,pay),K=opt.maxExtra??10,W=1+Math.ceil((S.n+Q.dim)/32);ck(Number.isSafeInteger(K)&&K>=0,"boundary size");dim=Q.dim;missing=Q.missing.length;
-  let Cands=[],byId=new Map(),post=Array.from({length:Q.dim},()=>[]),bits=Array.from({length:Q.dim},(_,i)=>1n<<BigInt(i)),ord=new Map(bits.map((x,i)=>[x,i])),missingMask=Q.missing.reduce((a,r)=>a|1n<<BigInt(r),0n);
-  for(let i of new Set(opt.outside??S.C.map((_,i)=>i))){pay();if(U.has(i))continue;let s=Q.signature(S.C[i]),mask=S.C[i].reduce((a,r)=>a|1n<<BigInt(r),0n),z=F.blockers(i),v={id:i,s,mask,z};Cands.push(v);byId.set(i,v);
-   let m=s[0]|s[1];while(m){pay(W);let b=m&-m;m^=b;post[ord.get(b)].push(v)}
+  let Cands=[],post=Array(Q.dim).fill(0n),rowPost=Array(S.n).fill(0n),bits=Array.from({length:Q.dim},(_,i)=>1n<<BigInt(i)),ord=new Map(bits.map((x,i)=>[x,i])),missingMask=Q.missing.reduce((a,r)=>a|1n<<BigInt(r),0n),at=new Map(),CW=1+Math.ceil(S.C.length/32);
+  for(let i of new Set(opt.outside??S.C.map((_,i)=>i))){pay();if(U.has(i))continue;let s=Q.signature(S.C[i]),mask=S.C[i].reduce((a,r)=>a|1n<<BigInt(r),0n),z=F.blockers(i),bit=1n<<BigInt(Cands.length),v={id:i,s,mask,z,bit};Cands.push(v);at.set(bit,v);
+   let m=s[0]|s[1];while(m){pay(W+CW);let b=m&-m;m^=b;post[ord.get(b)]|=bit}
+   for(let r of S.C[i]){pay(CW);rowPost[r]|=bit}
   }
-  let memo=new Set(),known=new Map(),path=[],selectedMask=0n,answer=null;
+  for(let v of Cands){pay(CW);v.conflict=S.C[v.id].reduce((a,r)=>a|rowPost[r],0n);v.loss=F.optimum-F.bound(v.z.a,v.z.b)}
+  let full=(1n<<BigInt(Cands.length))-1n,memo=new Set(),path=[],selectedMask=0n,answer=null;
   function add(v){pay(W);path.push(v);selectedMask|=v.mask}
   function remove(v){pay(W);ck(path.pop()===v,"boundary path");selectedMask^=v.mask}
-  function count(x){let k=0;while(x){pay(W);x&=x-1n;k++}return k}
-  function dfs(target,left){pay(W);nodes++;peak=Math.max(peak,path.length);let key=selectedMask+":"+left;if(memo.has(key)){cacheHits++;return false}
-   let absent=missingMask&~selectedMask,opts=null;
-   if(absent){if(count(absent)>3*left)return false;for(let r of Q.missing){pay(W);if(!(absent>>BigInt(r)&1n))continue;let a=[];for(let i of S.post[r]){pay();let v=byId.get(i);if(v&&!(v.mask&selectedMask))a.push(v)}if(!a.length)return false;if(opts===null||a.length<opts.length)opts=a}}
+  // Wordwise population count; charge actual 32-bit chunks rather
+  // than scan the individual candidate addresses in a posting.
+  function count(x){let k=0;while(x){pay();let v=Number(x&0xffffffffn)>>>0;x>>=32n;v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);k+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return k}
+  function dfs(target,left,avail){pay(W+CW);nodes++;peak=Math.max(peak,path.length);let key=selectedMask+":"+left;if(memo.has(key)){cacheHits++;return false}
+   let absent=missingMask&~selectedMask,opts=null,min=Infinity,demands=[];
+   function demand(mask){pay(CW);let v=mask&avail;if(!v)return false;let d=count(v);if(d<min){opts=v;min=d}demands.push({v,d});return true}
+   if(absent){if(count(absent)>3*left)return false;for(let r of Q.missing){pay(W);if(absent>>BigInt(r)&1n&&!demand(rowPost[r]))return false}}
    if(!absent&&eq3(target,z3)){
     let need=Array.from({length:S.n},(_,r)=>Number(!(selectedMask>>BigInt(r)&1n)));pay(S.n);queries++;let z=knownMeet(S,L,R,need,pay);
     if(z.status==="POINT"){let boundary=path.map(v=>v.id),chosen=z.chosen.concat(boundary),a=Bidi.replay(S,chosen,pay);ck(chosen.length*3===S.n&&a.every(i=>i>=0),"directed original lift");answer={chosen,meetPath:boundary,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,knownPayment:need};return true}
-    zeroRefusals++;cores++;ck(z.core!==undefined,"actual Boolean failure path");let core=z.core&~selectedMask;if(!core||!left)return false;
-    let a=[],seen=new Set();for(let r=0;r<S.n;r++){pay(W);if(!(core>>BigInt(r)&1n))continue;for(let i of S.post[r]){pay();let v=byId.get(i);if(v&&!seen.has(i)&&!(v.mask&selectedMask)){seen.add(i);a.push(v)}}}if(!a.length)return false;opts=a
+    zeroRefusals++;cores++;ck(z.core!==undefined,"actual Boolean failure path");let core=z.core&~selectedMask;if(!core||!left)return false;let a=0n;
+    for(let r=0;r<S.n;r++){pay(W);if(core>>BigInt(r)&1n){pay(CW);a|=rowPost[r]}}
+    if(!demand(a))return false;
    }
    if(!left)return false;
-   if(opts===null){
-    let m=target[0]|target[1];while(m){pay(W);let b=m&-m;m^=b;let a=[];for(let v of post[ord.get(b)]){pay(W);if(!(v.mask&selectedMask))a.push(v)}
-     if(!a.length)return false;if(opts===null||a.length<opts.length)opts=a;if(opts.length===1)break
-    }
-   }
+   // Even if mandatory source holes exist, all other nonzero signed
+   // quotient coordinates supply additional necessary obligations.
+   let m=target[0]|target[1];while(m){pay(W);let b=m&-m;m^=b;if(!demand(post[ord.get(b)]))return false}
    ck(opts!==null,"nonzero demand");
-   // Matching deletion bound is independent of the selected origin
-   // realization. If even the optimal remaining pair plus all
-   // remaining boundary slots cannot reach k, this scope is dead.
-   if(path.length&&opt.matchBound!==false){let a=new Set(),b=new Set();for(let v of path){pay();for(let i of v.z.a)a.add(i);for(let j of v.z.b)b.add(j)}
-    if(F.bound([...a],[...b])+path.length+left<S.n/3)return false}
-   let ordered=opts.map(v=>{pay(W);let t=sub3(target,v.s),d=count(t[0]|t[1]),h=count(v.mask&absent);return {v,t,score:d-4*h}});
+   // A disjoint collection of candidate-support demands must consume
+   // distinct original columns. Exact necessary lower bound.
+   demands.sort((a,b)=>{pay();return a.d-b.d});let taken=0n,lower=0;
+   for(let d of demands){pay(CW);if(!(taken&d.v)){taken|=d.v;lower++;if(lower>left){packedBounds++;return false}}}
+   if(path.length&&opt.matchBound!==false){let a=new Set(),b=new Set();for(let v of path){pay();for(let i of v.z.a)a.add(i);for(let j of v.z.b)b.add(j)}if(F.bound([...a],[...b])+path.length+left<S.n/3)return false}
+   let ordered=[];while(opts){pay(CW);let bit=opts&-opts;opts^=bit;let v=at.get(bit),t=sub3(target,v.s),d=count(t[0]|t[1]),h=count(v.mask&absent);ordered.push({v,t,score:d-4*h+v.loss})}
    ordered.sort((a,b)=>{pay();return a.score-b.score||a.v.id-b.v.id});
-   for(let q of ordered){add(q.v);if(dfs(q.t,left-1))return true;remove(q.v)}
+   for(let q of ordered){add(q.v);if(dfs(q.t,left-1,avail&~q.v.conflict))return true;remove(q.v)}
    if(memo.size>=(opt.memoStates??65536))throw stop;memo.add(key);return false
   }
-  if(dfs(Q.target,K))return result("WITNESS",{...answer,receipt:destinationReceipt(S,L,R,answer.chosen,pay)});
+  let start=opt.deepen?Math.max(0,S.n/3-F.optimum,Math.ceil(Q.missing.length/3)):K;
+  for(let d=start;d<=K;d++){depths++;if(dfs(Q.target,d,full))return result("WITNESS",{...answer,receipt:destinationReceipt(S,L,R,answer.chosen,pay)})}
   return result("REFUSED")
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
@@ -502,7 +507,7 @@ function directedCampaign(){
   function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
   let L=packing(),R=packing(),U=new Set(L.concat(R)),k=rnd(7),hit=false;
   for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,d=0;for(let j=0;j<m;j++)if(a>>j&1){if(!U.has(j))d++;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n&&d<=k)hit=true}
-  let z=directedMeet(S,L,R,1e7,{maxExtra:k});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"directed boundary oracle");
+  let z=directedMeet(S,L,R,1e7,{maxExtra:k}),v=directedMeet(S,L,R,1e7,{maxExtra:k,deepen:true});ck(v.status===z.status,"iterative boundary scope");T.packedBounds=(T.packedBounds??0)+z.packedBounds;ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"directed boundary oracle");
   T.hits+=Number(hit);T.refused+=Number(!hit);T.nodes+=z.nodes;T.zeroRefusals+=z.zeroRefusals;T.cacheHits+=z.cacheHits;
   if(z.work){ck(directedMeet(S,L,R,z.work-1,{maxExtra:k}).status==="UNKNOWN","directed cap");T.caps++}T.sources++
  }
