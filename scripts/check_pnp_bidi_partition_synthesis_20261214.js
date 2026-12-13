@@ -37,13 +37,61 @@ function campaign(){
   let z=join(S,L,R),y=join(S,R,L);ck(z.X.length===best&&y.X.length===best,"two-sided union optimum");T.strict+=Number(best>Math.max(L.length,R.length));T.sources++;T.joins+=2
  }return T
 }
+
+// Demand and supply propagate in opposite directions on the union
+// of original support banks. Exact search only within this carrier;
+// shared original columns never duplicated. Refusal scoped to union.
+function bankCover(S,parents,cap=100000,externalPay=()=>{},opt={}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,branches=0,forced=0;
+ const {n,C}=S, result=(status,extra={})=>({status,work,nodes,branches,forced,...extra});
+ try{
+  let count=new Int32Array(C.length),ids=[],post=Array.from({length:n},()=>[]);pay(C.length+n);
+  for(let X of parents)for(let i of X){pay();if(!count[i])ids.push(i);count[i]++}
+  for(let i of ids)for(let r of C[i]){pay();post[r].push(i)}
+  let live=new Uint8Array(n).fill(1),active=new Uint8Array(C.length),deg=Int32Array.from(post,p=>p.length),trail=[],chosen=[],remaining=n;
+  for(let i of ids){pay();active[i]=1}
+  for(let r=0;r<n;r++){pay();if(!deg[r])return result("REFUSED",{reason:"unpaid support"})}
+  function choose(i){pay();if(!active[i])return false;chosen.push(i);
+   for(let r of C[i]){pay();ck(live[r],"selected row");live[r]=0;remaining--;trail.push(-r-1)}
+   for(let r of C[i])for(let j of post[r]){pay();if(!active[j])continue;active[j]=0;trail.push(j);for(let q of C[j]){pay();deg[q]--}}
+   return true
+  }
+  function undo(t,c){while(trail.length>t){let j=trail.pop();pay();if(j<0){live[-j-1]=1;remaining++}else{active[j]=1;for(let q of C[j]){pay();deg[q]++}}}chosen.length=c}
+  function dfs(){nodes++;pay();let t=trail.length,c=chosen.length;
+   let row=-1;
+   for(;;){
+    if(!remaining)return chosen.slice();
+    row=-1;let d=Infinity;
+    for(let r=0;r<n;r++){pay();if(live[r]&&deg[r]<d){d=deg[r];row=r;if(d===0)break}}
+    if(!d){undo(t,c);return null}
+    if(d!==1)break;
+    let i=post[row].find(j=>{pay();return active[j]});ck(i!==undefined,"unit support");forced++;choose(i)
+   }
+   let options=post[row].filter(i=>{pay();return active[i]});options.sort((a,b)=>{pay();return count[b]-count[a]||a-b});
+   let mid=trail.length,cm=chosen.length;
+   for(let i of options){branches++;choose(i);let z=dfs();if(z)return z;undo(mid,cm)}
+   undo(t,c);return null
+  }
+  let z=dfs();if(z){replay(S,z,pay);ck(z.length*3===n,"bank original full");return result("WITNESS",{chosen:z,support:ids.length})}return result("REFUSED",{support:ids.length})
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function bankCampaign(){
+ let seed=369713,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,witness:0,refused:0,caps:0};
+ for(let t=0;t<600;t++){let n=3*(1+rnd(3)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=source(n,C);
+  let P=Array.from({length:1+rnd(5)},()=>{let U=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!U.has(r))){X.push(i);for(let r of C[i])U.add(r)}return X}),U=[...new Set(P.flat())],hit=false;
+  for(let a=0;a<2**U.length;a++){T.subsets++;let v=new Set(),ok=true;for(let j=0;j<U.length;j++)if(a>>j&1)for(let r of C[U[j]]){if(v.has(r))ok=false;v.add(r)}if(ok&&v.size===n)hit=true}
+  let z=bankCover(S,P,1e6);ck((z.status==="WITNESS")===hit&&z.status!=="UNKNOWN","bank exact");T.witness+=Number(hit);T.refused+=Number(!hit);T.sources++;
+  if(z.work>0){ck(bankCover(S,P,z.work-1).status==="UNKNOWN","bank cap");T.caps++}
+ }return T
+}
+
 // Population of internally valid partial sections. A mutation is a
 // proposal, not an admitted global witness. Every merge has an exact
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -78,6 +126,11 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
      // optimum section to keep diversity rather than pinning exterior.
      if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
+    if(opt.bank!==false&&steps%128===0&&pool.length>=3){
+     bankCalls++;let p=[best,...pool,selected.slice()],z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
+     if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:"bank"})}
+     if(z.status==="REFUSED")bankRefused++;else bankUnknown++;
+    }
     if(steps-lastBest>256&&steps%128===0){let X=pool[rnd(pool.length)]??best;reset(X);for(let j=0;j<3&&selected.length;j++)remove(selected[rnd(selected.length)]);fill(holes.slice());}
    }
   }
@@ -91,5 +144,5 @@ function wideCampaign(){
  let z=acquire(n,C,2000000,{seed:369+t});results.push({n,d,t,...z})
  }return results
 }
-module.exports={source,replay,join,campaign,acquire,wideCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
+module.exports={source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),bank:bankCampaign(),wide:wideCampaign()}));
