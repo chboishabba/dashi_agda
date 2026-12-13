@@ -92,6 +92,84 @@ function flowCampaign(){
   if(path){let a=c.slice();for(const i of path){a[bank[i].from]--;a[bank[i].to]++}ck(H(a)===d-1,"unit decrease");productive++}else negative++;sources++;
  }return {sources,subsets,productive,negative};
 }
+// A functional owner-successor cycle may have many parallel original
+// edge alternatives. When every slot has a colour-neutral alternative,
+// arbitrary per-slot colour choices can share one cycle activation.
+// With one mandatory nonneutral slot, admit only its alternatives.
+// Deterministic unit cycles with more forced slots remain supported.
+function liftedAcquire(k,T,A,p,q,initial,pay){
+ const r=3-p-q,M=Array(k).fill(-1),owner=Array(k).fill(-1),counts=Array(k).fill(0),adj=Array.from({length:k},()=>[]),active=new Set(A);pay(4*k+A.length);
+ for(const j of initial){pay();let t=T[j];ck(active.has(j)&&M[t[p]]<0&&owner[t[q]]<0,"initial");M[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
+ ck(!M.includes(-1)&&!owner.includes(-1),"pair");
+ for(const j of A){pay();adj[T[j][p]].push(j)}
+ const H=()=>{pay(k);return counts.reduce((s,c)=>s+Math.max(0,c-1),0)};
+ let debt=H(),initialDebt=debt,moves=0,peakArcs=0,maxConstituents=0,maxCycles=0,forcedRefusals=0,branchRefusals=0;
+ while(debt){
+  let succ=Array(k).fill(-1),alts=Array.from({length:k},()=>[]),done=new Uint8Array(k),bank=[],regions=[];pay(3*k);
+  for(let a=0;a<k;a++){
+   let s=-1,bad=false;for(const j of adj[a]){pay();if(j===M[a])continue;let v=owner[T[j][q]];if(s<0)s=v;else if(s!==v)bad=true;alts[a].push(j)}
+   if(!bad)succ[a]=s;else branchRefusals++;
+  }
+  for(let a=0;a<k;a++){pay();if(done[a]||succ[a]<0)continue;let stack=[],at=new Map(),v=a;
+   while(succ[v]>=0&&!done[v]&&!at.has(v)){pay();at.set(v,stack.length);stack.push(v);v=succ[v]}
+   if(at.has(v)){
+    let cyc=stack.slice(at.get(v)),neutral=new Map(),forced=[],id=regions.length;pay(cyc.length);
+    for(const x of cyc){let old=T[M[x]][r],z=-1;for(const j of alts[x]){pay();if(T[j][r]===old&&z<0)z=j}if(z<0)forced.push(x);else neutral.set(x,z)}
+    let region={cyc,neutral,det:null};regions.push(region);
+    if(forced.length<=1){
+     for(const x of forced.length?forced:cyc){let from=T[M[x]][r];for(const j of alts[x]){pay();let to=T[j][r];if(to!==from)bank.push({from,to,id,slot:x,j})}}
+    }else if(cyc.every(x=>alts[x].length===1)){
+     let d=new Map(),path=cyc.map(x=>alts[x][0]);for(const j of path){pay(4);let t=T[j],old=T[M[t[p]]][r];d.set(old,(d.get(old)||0)-1);d.set(t[r],(d.get(t[r])||0)+1)}
+     let z=[...d].filter(x=>x[1]);pay(d.size);if(z.length===2&&z.every(x=>Math.abs(x[1])===1)){region.det=path;bank.push({from:z.find(x=>x[1]<0)[0],to:z.find(x=>x[1]>0)[0],id,slot:-1,j:-1})}else forcedRefusals++;
+    }else forcedRefusals++;
+   }
+   for(const x of stack){pay();done[x]=1}
+  }
+  peakArcs=Math.max(peakArcs,bank.length);
+  let route=reversePath(counts,bank,pay);if(!route)break;
+  let choices=new Map();for(const i of route){pay();let a=bank[i];if(!choices.has(a.id))choices.set(a.id,new Map());let C=choices.get(a.id);ck(!C.has(a.slot),"same-tail route");C.set(a.slot,a.j)}
+  let selected=[];for(const [id,C] of choices){let region=regions[id];if(region.det){ck(C.size===1,"deterministic choice");selected.push(...region.det);pay(region.det.length);continue}
+   for(const x of region.cyc){pay();let j=C.get(x)??region.neutral.get(x);ck(j!==undefined,"neutral completion");selected.push(j)}
+  }
+  let left=new Set(),old=new Set(),right=new Set();for(const j of selected){pay();let t=T[j];ck(active.has(j)&&!left.has(t[p]),"owner conflict");left.add(t[p]);old.add(T[M[t[p]]][q]);right.add(t[q])}
+  ck(right.size===left.size&&[...right].every(x=>old.has(x)),"pair closure");pay(left.size);
+  for(const j of selected){pay();counts[T[M[T[j][p]]][r]]--}
+  for(const j of selected){pay();let t=T[j];M[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
+  let next=H();ck(next===debt-1&&counts.every(c=>c>=0),"lifted unit gain");debt=next;moves++;maxConstituents=Math.max(maxConstituents,route.length);maxCycles=Math.max(maxCycles,choices.size);
+ }
+ let replay=Array.from({length:3},()=>Array(k).fill(0));pay(3*k);for(const j of M)for(let a=0;a<3;a++){pay();replay[a][T[j][a]]++}
+ ck(replay[p].every(x=>x===1)&&replay[q].every(x=>x===1)&&replay[r].every((x,i)=>x===counts[i]),"replay");
+ return {chosen:M,debt,initialDebt,moves,maxConstituents,maxCycles,peakArcs,forcedRefusals,branchRefusals};
+}
+function liftedFamily(n){
+ // ONE original rotation cycle, every slot has a neutral completion.
+ // The desired colour path can run through arbitrarily many of its slots.
+ let T=[],initial=[];for(let a=0;a<n;a++){
+  let c=a===n-1?0:a,next=(a+1)%n;initial.push(T.length);T.push([a,a,c],[a,next,c]);
+  if(a<n-1)T.push([a,next,a+1]);
+ }return {k:n,T,initial,A:T.map((_,i)=>i)}
+}
+function liftedCampaign(){
+ let rows=[];for(let n of [3,8,16,32,64,128,256,512]){
+  let a=liftedFamily(n),work=0,z=liftedAcquire(n,a.T,a.A,0,1,a.initial,(v=1)=>work+=v);
+  ck(z.debt===0&&z.moves===1&&z.maxConstituents===n-1&&z.maxCycles===1,"one shared cycle");
+  rows.push({n,work,arcs:z.peakArcs,transfers:z.maxConstituents,cycles:z.maxCycles});
+ }
+ // Exact oracle: enumerate all original pair matchings of random
+ // neutral-liftable functional successor cycle sources (small only).
+ let seed=1548369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,productive:0,full:0,capChecks:0};
+ for(let t=0;t<500;t++){
+  let k=2+rnd(5),T=[],initial=[],c=Array.from({length:k},()=>rnd(k));
+  for(let a=0;a<k;a++){let next=(a+1)%k;initial.push(T.length);T.push([a,a,c[a]],[a,next,c[a]]);for(let z=0;z<k;z++)if(z!==c[a]&&rnd(4)===0)T.push([a,next,z])}
+  let A=T.map((_,i)=>i),old=Array(k).fill(0);for(const z of c)old[z]++;let debt=old.reduce((s,x)=>s+Math.max(0,x-1),0),best=debt;
+  function go(a,mask,counts){if(a===k){S.assignments++;best=Math.min(best,counts.reduce((s,x)=>s+Math.max(0,x-1),0));return}for(const j of A){let x=T[j];if(x[0]!==a||mask&bit(x[1]))continue;counts[x[2]]++;go(a+1,mask|bit(x[1]),counts);counts[x[2]]--}}
+  go(0,0n,Array(k).fill(0));
+  let work=0,z=liftedAcquire(k,T,A,0,1,initial,(n=1)=>work+=n);
+  ck((z.debt<debt)===(best<debt)&&z.debt>=best,"first strict improvement iff");
+  if(z.debt<debt)S.productive++;if(!z.debt)S.full++;
+  let stop=Symbol(),used=0,refused=false;try{liftedAcquire(k,T,A,0,1,initial,(n=1)=>{if(used+n>work-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"cap");S.capChecks++;S.sources++;
+ }return {rows,S};
+}
 function originalCampaign(){
  let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,projections:0,stalls:0,inhabited:0,recovered:0,partial:0,work:0,caps:0,pairedRecovered:0,newOnly:0,oldOnly:0};
  for(let t=0;t<1300;t++){let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[],m=t<1000?4:5;
@@ -105,5 +183,5 @@ function originalCampaign(){
   }
  }return S;
 }
-module.exports={reversePath,acquire,chain,chainCampaign,flowCampaign,originalCampaign};
-if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign()},null,2));
+module.exports={reversePath,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign};
+if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign(),lifted:liftedCampaign()},null,2));
