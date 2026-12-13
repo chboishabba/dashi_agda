@@ -18,24 +18,40 @@ function pull(A,query,cap=1000000,maxStates=65536){
   ck(new Set(query).size===query.length&&query.every(r=>Number.isInteger(r)&&r>=0&&r<A.n&&!A.anchors.includes(r)),"query");
   let pos=new Map(query.map((r,j)=>[r,j])),all=(1n<<BigInt(query.length))-1n,signature=A.C.map(c=>{let m=0n;for(let r of c){pay(W);if(pos.has(r))m|=1n<<BigInt(pos.get(r))}return m}),F=[],rest=[];
   for(let g of A.groups){pay(g.length);F.push(g.map(i=>[i,signature[i],0]))}
-  for(let i of A.free){pay();if(signature[i])F.push([[-1,0n,0],[i,signature[i],1]]);else rest.push(i)}
-  function count(j,m,k){pay(W);if(k<0)return 0n;if(j===F.length)return m===all?choose(rest.length,k):0n;
+  let buckets=new Map();
+  for(let i of A.free){pay(W);let s=signature[i];if(s){if(!buckets.has(s))buckets.set(s,[[-1,0n,0]]);buckets.get(s).push([i,s,1])}else rest.push(i)}
+  F.push(...buckets.values());
+  // Each nonzero signature bucket can select at most one original
+  // column. Retain all IDs for unranking; retire a query row precisely
+  // after its last original supporting factor.
+  let support=F.map(f=>f.reduce((a,[,s])=>{pay(W);return a|s},0n));
+  // Move independent factors to the end; coupled factors ordered by
+  // original queried row order, without synthetic generator labels.
+  let order=F.map((_,i)=>i);order.sort((a,b)=>{pay(W);let x=support[a]&-support[a],y=support[b]&-support[b];return !x?(!y?a-b:1):!y?-1:x<y?-1:x>y?1:a-b});
+  F=order.map(i=>F[i]);support=order.map(i=>support[i]);
+  let ret=Array(F.length),future=0n;for(let j=F.length-1;j>=0;j--){pay(W);ret[j]=support[j]&~future;future|=support[j]}
+  function advance(j,m,s){pay(W);let c=m|s;return (m&s)||(ret[j]&~c)?null:c&~ret[j]}
+  function count(j,m,k){pay(W);if(k<0)return 0n;if(j===F.length)return m===0n?choose(rest.length,k):0n;
    let key=j+":"+m+":"+k;if(memo.has(key))return memo.get(key);if(memo.size>=maxStates)throw stop;
-   let z=0n;for(let [i,s,c] of F[j]){pay(W);if(!(s&m))z+=count(j+1,m|s,k-c)}if(memo.size>=maxStates)throw stop;memo.set(key,z);return z}
-  let total=count(0,0n,A.weight);
+   let z=0n;for(let [i,s,c] of F[j]){pay(W);let next=advance(j,m,s);if(next!==null)z+=count(j+1,next,k-c)}if(memo.size>=maxStates)throw stop;memo.set(key,z);return z}
+  let total=future===all?count(0,0n,A.weight):0n;
   function unrank(q){try{ck(typeof q==="bigint"&&q>=0n&&q<total,"address");let m=0n,k=A.weight,out=[];
-   for(let j=0;j<F.length;j++){let hit=false;for(let [i,s,c] of F[j]){pay(W);if(m&s)continue;let z=count(j+1,m|s,k-c);if(q<z){if(i>=0)out.push(i);m|=s;k-=c;hit=true;break}q-=z}ck(hit,"factor")}
-   for(let j=0;j<rest.length&&k;j++){let z=choose(rest.length-j-1,k-1);if(q<z){out.push(rest[j]);k--}else q-=z}
+   for(let j=0;j<F.length;j++){let hit=false;for(let [i,s,c] of F[j]){pay(W);let next=advance(j,m,s);if(next===null)continue;let z=count(j+1,next,k-c);if(q<z){if(i>=0)out.push(i);m=next;k-=c;hit=true;break}q-=z}ck(hit,"factor")}
+   let mass=choose(rest.length,k);for(let j=0;j<rest.length&&k;j++){pay(W);let z=mass*BigInt(k)/BigInt(rest.length-j);if(q<z){out.push(rest[j]);k--;mass=z}else{q-=z;mass-=z}}
    ck(k===0&&q===0n&&out.length===A.k,"combination");return {status:"POINT",out:out.sort((a,b)=>{pay();return a-b})}
   }catch(e){if(e===stop)return {status:"UNKNOWN"};throw e}}
-  return {status:"PULLED",total,states:memo.size,work:()=>w,unrank}
+  function rank(out){try{let S=new Set(out),q=0n,m=0n,k=A.weight,used=0;pay(out.length);ck(out.length===A.k&&S.size===out.length,"rank input");for(let j=0;j<F.length;j++){let ids=F[j].filter(([i])=>{pay();return i>=0&&S.has(i)});ck(ids.length<=1,"rank occupancy");let target=ids.length?ids[0][0]:-1,hit=false;for(let [i,s,c] of F[j]){pay(W);let next=advance(j,m,s);if(next===null)continue;if(i===target){m=next;k-=c;used+=Number(i>=0);hit=true;break}q+=count(j+1,next,k-c)}ck(hit,"rank factor")}
+   let mass=choose(rest.length,k);for(let j=0;j<rest.length&&k;j++){pay(W);let z=mass*BigInt(k)/BigInt(rest.length-j);if(S.has(rest[j])){used++;k--;mass=z}else{q+=z;mass-=z}}
+   ck(k===0&&used===out.length&&m===0n&&q<total,"rank original");return {status:"RANK",rank:q}
+  }catch(e){if(e===stop)return {status:"UNKNOWN"};throw e}}
+  return {status:"PULLED",total,states:memo.size,work:()=>w,unrank,rank}
  }catch(e){if(e===stop)return {status:"UNKNOWN",states:memo.size,work:()=>w};throw e}
 }
 function campaign(){
  let seed=369711,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,points:0,empty:0,short:0};
  for(let t=0;t<400;t++){let n=1+rnd(7),m=1+rnd(10),k=rnd(m+1),C=Array.from({length:m},()=>{let b=1+rnd((1<<n)-1);return Array.from({length:n},(_,r)=>r).filter(r=>b>>r&1)}),A=chart(n,C,k),q=Array.from({length:n},(_,r)=>r).filter(r=>!A.anchors.includes(r)&&rnd(2)),R=pull(A,q,1e7),H=new Set();
   for(let x=0;x<2**m;x++){S.assignments++;let out=Array.from({length:m},(_,i)=>i).filter(i=>x>>i&1);if(out.length===k&&A.anchors.concat(q).every(r=>out.filter(i=>C[i].includes(r)).length===1))H.add(out.join(","))}
-  ck(R.status==="PULLED"&&R.total===BigInt(H.size),"count");let initial=R.work();for(let i=0n;i<R.total;i++){let z=R.unrank(i);ck(z.status==="POINT"&&H.delete(z.out.join(",")),"point");S.points++}ck(!H.size,"complete");S.sources++;S.empty+=Number(!R.total);
+  ck(R.status==="PULLED"&&R.total===BigInt(H.size),"count");let initial=R.work();for(let i=0n;i<R.total;i++){let z=R.unrank(i);ck(z.status==="POINT"&&H.delete(z.out.join(","))&&R.rank(z.out).rank===i,"point");S.points++}ck(!H.size,"complete");S.sources++;S.empty+=Number(!R.total);
   if(t%5===0&&initial){ck(pull(A,q,initial-1).status==="UNKNOWN","cap");S.short++}
  }return S
 }
