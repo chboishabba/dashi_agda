@@ -2502,8 +2502,8 @@ module TrialecticRowReceipt where
   neutralPreserves true = refl
 
   zeroResidualNotZeroChange :
-    residual (paid byLeft) ≡ false ×
-    difference false true ≡ plus
+    (residual (paid byLeft) ≡ false) ×
+    (difference false true ≡ plus)
   zeroResidualNotZeroChange = refl , refl
 
 -- A zero affine quotient residual only authorizes a coarse candidate.
