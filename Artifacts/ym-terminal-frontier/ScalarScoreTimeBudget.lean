@@ -1647,3 +1647,20 @@ theorem staggeredUpperBand (x eta : ℝ)
   nlinarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG127 SC1. The regularized signed product has a residual mean.
+The ratio equation is cross-multiplied before any differentiation. -/
+theorem shiftedScoreCenter (e d r eps : ℝ)
+    (hr : r*(d+e/4+eps) = e+eps) :
+    (1-r/4)*e-r*d = eps*(r-1) := by
+  nlinarith
+
+/-- TG127 SC2. Keep the three allocations together. -/
+theorem shiftedScoreTangent (a b c r : ℝ) :
+    (a+c-2*b)-r*(b+(a+c-2*b)/4) =
+      (1-r/4)*(a+c-2*b)-r*b := by
+  ring
+
+end DASHI.YM.ScalarScoreTime

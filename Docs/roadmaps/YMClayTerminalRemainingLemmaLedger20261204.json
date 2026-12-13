@@ -2956,5 +2956,15 @@
     "validation": "4,176 new exact checks and 20,434 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestShiftedScoreTG127": {
+    "entryHead": "ac58afa1625d0f4bf9234710360c81eb55a193a9",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ShiftedScore20261214.md",
+    "derived": "SC1–10 differentiate the three outer-pad allocations on the same ring. Sixteen shifted spacetime grids restrict the complete signed restoration derivative to a common near-invariant sector with superpolynomial integrated error on the stated witness calendar. Bulk insertions use the exact induced grid score, with near-mark products retained.",
+    "remaining": "Signed common-grid bulk covariance plus near-mark contacts must still exclude the crossing. Common physical B2/L5 open. Both Clay flags false.",
+    "validation": "11,821 exact controls and 15,160 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
