@@ -158,3 +158,79 @@ Verification separately recorded; these are source commits, not kernel passes.
   relation-specific topology and policy guards remain in control.
 - No Clay promotion. This is foundational proof infrastructure, not
   a mathematical proof of P vs NP, YM or another Clay problem.
+
+
+## Consumer-relative generated completion — 14 December follow-on
+
+Johl Brown directed the reuse of FactorsThrough/ConsumerSufficient rather
+than another minimality calculus. Entry 9078080eb06e8f2f05b8c718b8665e5220157f92.
+Audited default-branch owners ConsumerDescentMinimalObserverExact,
+FactorsThroughCompletenessExact, ConsumerKernelQuotientPresentationExact,
+ResidualAlgebraTransportExact, FutureObservationLanguageQuotientExact,
+StablePartitionCanonicalFutureBridgeExact and
+ConsumerRelativeReductionCanonicalBridgeExact. Their existing minimal
+observer, contextual congruence and future-safety results remain owners.
+Sources retained there: Blackwell (1953), DOI 10.1214/aoms/1177729032;
+Cousot & Cousot (1977), DOI 10.1145/512950.512973; Giacobazzi, Ranzato &
+Scozzari (2000), DOI 10.1145/333979.333989. These calibrate the methods;
+the dependent path/direct-image weld is DASHI-native, not an imported
+statistical or abstract-interpretation theorem.
+
+Two different orders must not be conflated: least source-generated
+membership in the actual carrier versus least information sufficient for
+a specified consumer. In CoherentRetainedPacketExact.ConsumerImage,
+a natural map project commutes with all edge transports. The existing
+Comparison.naturalPath proves that its direct image of a root-generated
+reach set is exactly the reach set of the projected seed (two
+membership implications, no extensionality axiom). This needs no
+invertibility. If the original reach set is a coherent packet, its image
+is coherent and least among coherent packets containing the projected
+seed. The imagePacket construction preserves forward and backward
+membership for ANY coherent packet, independently of root generation.
+A coarse selector lifts through the actual image witnesses when project
+separates members of the fine packet; global injectivity is not needed.
+BinaryConsumer reuses the original obstructed triangle: constant
+observation commutes with every edge and its image admits a selector,
+but the fine packet has none. Consumer sufficiency is not fine existence.
+
+FactorDiagram uses existing FactorsThrough edge witnesses to construct
+the actual coarse transport. SufficientDiagram uses the existing
+sectionedFibreConstantFactors theorem, requiring a supplied sectioned
+projection. FutureQueries uses Query.StaticSufficient on all typed paths
+from a start context, with terminal consumers factoring through project.
+This is a dependent graph adaptation, not a new general future-equivalence
+calculus. The full-fibre factors in this interface are sufficient
+conditions; packet-restricted reductions and arbitrary partial action
+admission must still be supplied where appropriate.
+
+ZetaRetainedPacketExact now uses the original C3 advance action:
+unitFlag is true only at exponent-zero unity, not scalar zero.
+Current flags of phase1 and phase2 agree; after advance they differ.
+The pair (current, next) separates the three phases; the actual
+Query.StaticSufficient witness and twoQuestionsForceSeparation prove
+that every observer answering these two questions retains all three
+classes. This is minimal information for that declared future consumer,
+not all possible social or physical queries. A constant consumer can
+instead collapse all phases without establishing an atomic fine section.
+
+Executed locally under 90s timeout:
+[check_packet_consumer_descent.py](../../scripts/check_packet_consumer_descent.py).
+PASS: 9,216 natural binary three-context diagrams (all fine maps,
+all observations, all commuting coarse edge maps, including unused
+coarse codes); 18,432 root image comparisons; 9,792 coherent packet
+image checks; 9,280 injective-on-packet selector lifts; all 27
+three-valued C3 code maps. Includes the original obstructed binary
+triangle and the unit/next-unit C3 negative and positive controls.
+Reference execution only, not Agda acceptance. Source commits
+5da520904f32f06806da84ffaca443d5ee549b24 (packet weld),
+3443f29c604825f005d78a16d87ab618f89820f9 (phase minimum),
+00b38efff268f248c93088949ada37e38be3cc92 (checker).
+No subagents, CI, merge or master mutation.
+
+Reconciled acceptance: sourceBacked for exact image of generated reach,
+image coherence, factor-built coarse transport, all-path query descent,
+packet-relative selector lift, and C3 two-query minimum. Arbitrary
+irreversible reach need not be coherent; the old pruning/no-packet
+boundary remains. Actual domain authorization and kernel acceptance
+remain open. No claim of efficient implicit quotient acquisition,
+universal observer, or Clay promotion.
