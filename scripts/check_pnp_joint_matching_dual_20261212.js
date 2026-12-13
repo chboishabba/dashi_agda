@@ -174,12 +174,12 @@ function exchange(k,T,A,p,q,initial,pay,maxLen=4,plateauLimit=0){
  return {chosen:match,counts,debt:D,initialDebt,moves,tries,neutralMoves,neutralProbes};
 }
 function defectExchange(k,T,A,p,q,initial,pay){
- const r=3-p-q,match=Array(k).fill(-1),owner=Array(k).fill(-1),counts=Array(k).fill(0),adj=Array.from({length:k},()=>[]),parallel=Array.from({length:k},()=>[]);pay(5*k);
+ const r=3-p-q,match=Array(k).fill(-1),owner=Array(k).fill(-1),counts=Array(k).fill(0),adj=Array.from({length:k},()=>[]);pay(4*k);
  for(const j of initial){pay();const t=T[j];if(match[t[p]]>=0||owner[t[q]]>=0)throw Error("initial pair");match[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
  if(match.includes(-1)||owner.includes(-1))throw Error("incomplete pair");
  for(const j of A){pay();adj[T[j][p]].push(j)}
  const debt=()=>{pay(k);return counts.reduce((s,c)=>s+Math.max(0,c-1),0)};
- let D=debt(),initialDebt=D,moves=0,recolourMoves=0,longMoves=0,maxLength=0,probes=0;
+ let D=debt(),initialDebt=D,moves=0,recolourMoves=0,longMoves=0,maxLength=0,probes=0,fixedPairBarrier=null;
  function apply(path){
   pay(1+path.length);const left=new Set(),oldRight=new Set(),newRight=new Set();
   for(const j of path){pay();const t=T[j],a=t[p];if(left.has(a))throw Error("duplicate left");left.add(a);oldRight.add(T[match[a]][q]);newRight.add(t[q]);}
@@ -199,6 +199,12 @@ function defectExchange(k,T,A,p,q,initial,pay){
   let path=null;
   if(end>=0){path=[];while(prev.get(end)!==null){pay();const [c,j]=prev.get(end);path.push(j);end=c}path.reverse();recolourMoves++}
   else{
+   // No transfer reaches a missing colour. The reachable colour set
+   // is a Hall obstruction for THIS fixed pair matching, not the source.
+   const colours=[...prev.keys()],slots=[];pay(1+colours.length);
+   for(let a=0;a<k;a++){pay();const t=T[match[a]];if(!prev.has(t[r]))continue;slots.push(a);for(const j of adj[a]){pay();if(T[j][q]===t[q]&&!prev.has(T[j][r]))throw Error('fixed pair closure')}}
+   if(slots.length<=colours.length||colours.some(c=>!counts[c]))throw Error('fixed pair Hall deficiency');
+   fixedPairBarrier={colours,slots,pairs:slots.map(a=>[a,T[match[a]][q]])};pay(1+3*slots.length);
    // For an original edge whose old colour is excessive or new
    // colour missing, seek a shortest owner-cycle closure. Exact gain
    // is evaluated only after the complete original cycle is assembled.
@@ -215,10 +221,10 @@ function defectExchange(k,T,A,p,q,initial,pay){
    }}
    if(path)longMoves++;
   }
-  if(!path)break;apply(path);maxLength=Math.max(maxLength,path.length);let next=debt();if(next>=D)throw Error("defect descent");D=next;moves++;
+  if(!path)break;fixedPairBarrier=null;apply(path);maxLength=Math.max(maxLength,path.length);let next=debt();if(next>=D)throw Error("defect descent");D=next;moves++;
  }
  const check=Array.from({length:3},()=>Array(k).fill(0));pay(3*k);for(const j of match)for(let a=0;a<3;a++){pay();check[a][T[j][a]]++}
  if(check[p].some(c=>c!==1)||check[q].some(c=>c!==1)||check[r].some((c,i)=>c!==counts[i]))throw Error("defect replay");
- return {chosen:match,counts,debt:D,initialDebt,moves,recolourMoves,longMoves,maxLength,probes}
+ return {chosen:match,counts,debt:D,initialDebt,moves,recolourMoves,longMoves,maxLength,probes,fixedPairBarrier}
 }
 module.exports={defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
