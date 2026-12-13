@@ -38,6 +38,10 @@ import DASHI.Culture.KimmererTwoEyedSeeingInterpretationBoundaryExact as Two
 import DASHI.Culture.IndigenousKnowledgeStoryTwoEyedSeeingBidiExact as IK
 import DASHI.Culture.KimmererBraidingAcknowledgement as Kimmerer
 import DASHI.Combinatorics.Sona369RecurrenceReciprocityExact as Sona
+import DASHI.Combinatorics.Sona369SituatedDialecticWeldExact as SonaW
+import DASHI.Combinatorics.Sona369TransitionFibreExact as SonaT
+import DASHI.Combinatorics.Sona369RabbitNarrativeExact as Rabbit
+import DASHI.Reasoning.LacanZizekIdeologyBridge as LZ
 import DASHI.Core.CoarseFineRelativeFibreExact as CF
 import DASHI.Core.IntersectionalNonFactorability as NF
 import DASHI.Core.McCallCategoryStrategyBoundaryExact as McCall
@@ -318,3 +322,79 @@ data CompletionDisposition (Completed Residual RefusalEvidence : Set) : Set wher
   completed : Completed → CompletionDisposition Completed Residual RefusalEvidence
   retainedUnresolved : Residual → CompletionDisposition Completed Residual RefusalEvidence
   refused : RefusalEvidence → CompletionDisposition Completed Residual RefusalEvidence
+
+------------------------------------------------------------------------
+-- Iterate the ACTUAL native transition with a source-admitted rule at
+-- each step. A history is indexed by its final kernel; each constructor
+-- retains the earlier history, and exposes the exact reopening trace.
+------------------------------------------------------------------------
+module NativeHistory (Source : L.Kernel5 → Set)
+    (Allowed : XY.DialecticInteractionRule → L.Kernel5 → Set) where
+
+  data History : L.Kernel5 → Set where
+    initial : ∀ {k} → Source k → History k
+    advance : ∀ {k} (rule : XY.DialecticInteractionRule) →
+      Allowed rule k → History k → History (Step.stepKernel rule k)
+
+  sourceOf : ∀ {k} → History k → Σ L.Kernel5 Source
+  sourceOf (initial {k} p) = k , p
+  sourceOf (advance rule permission h) = sourceOf h
+
+  lastReceipt : ∀ {k} (rule : XY.DialecticInteractionRule) →
+    Allowed rule k → History k → NativeStep rule k
+  lastReceipt {k} rule permission h = nativeStep rule k
+
+  -- Reversibility of the transition WITH its retained trace; no claim
+  -- that the visible kernel alone is invertible.
+  advanceReopens : ∀ {k} (rule : XY.DialecticInteractionRule) →
+    (p : Allowed rule k) (h : History k) →
+    Step.reopen (NativeStep.result (lastReceipt rule p h)) ≡ k
+  advanceReopens {k} rule p h = Step.reopenExact rule k
+
+  record GeneratedEncounter {Vertex Edge View : Set}
+      {fabric : H.TypedHyperfabric Vertex Edge}
+      (section : H.GlobalSection fabric)
+      (rule : XY.DialecticInteractionRule) (k : L.Kernel5)
+      (face : Trial.TrialecticDescentState View) : Set₁ where
+    field
+      priorHistory : History k
+      ruleAdmissibility : Allowed rule k
+      encounter : NativeEncounter section rule k face
+
+  generateEncounter : ∀ {Vertex Edge View : Set}
+    {fabric : H.TypedHyperfabric Vertex Edge}
+    {section : H.GlobalSection fabric} {k : L.Kernel5} →
+    (rule : XY.DialecticInteractionRule) → Allowed rule k →
+    History k → (face : Trial.TrialecticDescentState View) →
+    Pants.HyperfabricPantsGluing {fabric = fabric} section →
+    GeneratedEncounter section rule k face
+  generateEncounter {k = k} rule p h face seam = record
+    { priorHistory = h
+    ; ruleAdmissibility = p
+    ; encounter = assembleEncounter rule k face seam
+    }
+
+-- Use the actual situated Sona schematic non-descent, not an analogy
+-- inferred merely from two signs or a numerical correspondence.
+sonaFaceNonDescent :
+  CF.FineSensitiveConsumer SonaW.collectiveReopening SonaW.collectiveFine
+sonaFaceNonDescent = SonaW.collectiveNonDescent
+
+sonaRoleExchangeNotAntipode :
+  SonaW.swapRoles Rabbit.rabbit ≡ SonaW.antipode Rabbit.rabbit → ⊥
+sonaRoleExchangeNotAntipode = SonaW.roleExchangeNotAntipode
+
+sonaNoFixedPort : (t : SonaT.T) (p : SonaT.Port) →
+  SonaT.mate t p ≡ p → ⊥
+sonaNoFixedPort = SonaT.mateFixedPointFree
+
+-- A relation may be invariant as a matching even though no individual
+-- port is fixed. This actual Sona transition has reciprocal reopening.
+sonaReciprocalPort : (t : SonaT.T) (p : SonaT.Port) →
+  SonaT.mate t (SonaT.mate t p) ≡ p
+sonaReciprocalPort = SonaT.mateInvolution
+
+-- The existing ideological bridge remains a distinct source-bound
+-- interpretive carrier, not a consequence of the surrogate theorem.
+symbolicCoordinationReceipt : LZ.BigOtherIdeologyBridge → Bool
+symbolicCoordinationReceipt = LZ.BigOtherIdeologyBridge.symbolicCoordinationOperative
