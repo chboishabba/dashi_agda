@@ -1,15 +1,16 @@
 'use strict';
 // Classical assignment duality and reduced-cost filtering; Johl Brown/DASHI research direction, agent-assisted. Original positive tripartite incidence only.
-function weighted(k,T,A,p,q,w,pay){
+function weighted(k,T,A,p,q,w,pay,edgeCost=null){
+ const cost=j=>edgeCost===null?w[T[j][3-p-q]]:edgeCost(j);
  const r=3-p-q,I=1e8,C=Array.from({length:k},()=>Array(k).fill(I)),id=Array.from({length:k},()=>Array(k).fill(-1));pay(2*k*k);
- for(const j of A){pay();let t=T[j],a=t[p],b=t[q];if(w[t[r]]<C[a][b]){C[a][b]=w[t[r]];id[a][b]=j}}
+ for(const j of A){pay();let t=T[j],a=t[p],b=t[q];let c=cost(j);if(c<C[a][b]){C[a][b]=c;id[a][b]=j}}
  let u=Array(k+1).fill(0),v=u.slice(),m=u.slice(),way=u.slice();pay(4*(k+1));
  for(let i=1;i<=k;i++){m[0]=i;let j0=0,M=Array(k+1).fill(I),used=Array(k+1).fill(false);pay(2*(k+1));
  do{used[j0]=true;let a=m[j0],d=I,j1=0;for(let j=1;j<=k;j++){pay();if(used[j])continue;if(C[a-1][j-1]<I){let c=C[a-1][j-1]-u[a]-v[j];if(c<M[j]){M[j]=c;way[j]=j0}}if(M[j]<d){d=M[j];j1=j}}if(!j1)return null;
  for(let j=0;j<=k;j++){pay();if(used[j]){u[m[j]]+=d;v[j]-=d}else if(M[j]<I)M[j]-=d}j0=j1;
  }while(m[j0]);do{pay();let j=way[j0];m[j0]=m[j];j0=j}while(j0)}
- let chosen=[],counts=Array(k).fill(0),value=0,dual=0;for(let j=1;j<=k;j++){pay();let t=id[m[j]-1][j-1];if(t<0)throw Error("missing");chosen.push(t);counts[T[t][r]]++;value+=w[T[t][r]];dual+=u[j]+v[j]}if(value!==dual)throw Error("dual");
- let slack=new Map();for(let j of A){pay();let t=T[j],s=w[t[r]]-u[t[p]+1]-v[t[q]+1];if(s<0)throw Error("dual infeasible");slack.set(j,s)}
+ let chosen=[],counts=Array(k).fill(0),value=0,dual=0;for(let j=1;j<=k;j++){pay();let t=id[m[j]-1][j-1];if(t<0)throw Error("missing");chosen.push(t);counts[T[t][r]]++;value+=cost(t);dual+=u[j]+v[j]}if(value!==dual)throw Error("dual");
+ let slack=new Map();for(let j of A){pay();let t=T[j],s=cost(j)-u[t[p]+1]-v[t[q]+1];if(s<0)throw Error("dual infeasible");slack.set(j,s)}
  return {chosen,counts,value,u:u.slice(1),v:v.slice(1),slack};
 }
 function solve(k,T,rounds=12,cap=8e7){
@@ -227,4 +228,27 @@ function defectExchange(k,T,A,p,q,initial,pay){
  if(check[p].some(c=>c!==1)||check[q].some(c=>c!==1)||check[r].some((c,i)=>c!==counts[i]))throw Error("defect replay");
  return {chosen:match,counts,debt:D,initialDebt,moves,recolourMoves,longMoves,maxLength,probes,fixedPairBarrier}
 }
-module.exports={defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
+function hallCutExchange(k,T,A,p,q,initial,pay,rounds=8){
+ if(!Number.isSafeInteger(rounds)||rounds<0||rounds>32)throw RangeError("Hall rounds");
+ const r=3-p-q,bank=[],keys=new Set(),seen=new Set();let cur=initial,calls=0,duplicates=0;
+ for(let step=0;;step++){
+  const z=defectExchange(k,T,A,p,q,cur,pay);
+  if(!z.debt)return {...z,calls,cutCount:bank.length,cutStatus:"WITNESS",duplicates};
+  const h=z.fixedPairBarrier;if(!h||step===rounds)return {...z,calls,cutCount:bank.length,cutStatus:"UNKNOWN",duplicates};
+  const X=new Set(h.slots),Y=new Set(h.colours),key=[...X].sort((a,b)=>a-b).join(",")+"|"+[...Y].sort((a,b)=>a-b).join(",");pay(1+X.size+Y.size);
+  if(keys.has(key)){duplicates++;return {...z,calls,cutCount:bank.length,cutStatus:"UNKNOWN",duplicates}}
+  keys.add(key);bank.push({X,Y});
+  // A complete original cover pays at most |Y| triples in X x Y,
+  // irrespective of its chosen pair matching. Aggregate nonnegative cuts.
+  const cost=new Map();let target=0;for(const cut of bank){pay();target+=cut.Y.size}
+  for(const j of A){let c=0;for(const cut of bank){pay();if(cut.X.has(T[j][p])&&cut.Y.has(T[j][r]))c++}cost.set(j,c)}
+  calls++;const w=weighted(k,T,A,p,q,[],pay,j=>cost.get(j));
+  if(!w)return {...z,calls,cutCount:bank.length,cutStatus:"UNKNOWN",duplicates};
+  if(w.value>target)return {...z,calls,cutCount:bank.length,cutStatus:"BARRIER",duplicates,cutCertificate:{p,q,cuts:bank.map(c=>({X:[...c.X],Y:[...c.Y]})),u:w.u,v:w.v,value:w.value,target}};
+  const pair=Array(k);for(const j of w.chosen){pay();pair[T[j][p]]=T[j][q]}
+  const pk=pair.join(",");pay(k);
+  if(seen.has(pk)){duplicates++;return {...z,calls,cutCount:bank.length,cutStatus:"UNKNOWN",duplicates}}
+  seen.add(pk);cur=w.chosen
+ }
+}
+module.exports={hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
