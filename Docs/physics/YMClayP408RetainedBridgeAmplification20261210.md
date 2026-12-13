@@ -3347,3 +3347,88 @@ This retains the orbit distribution response, not just SC4 at a frozen orbit. Eq
 The signed joint numerator in SC4–5, with the actual orbit marginal, is not bounded by a common physical negative response or a uniform relative margin. The flat example rules out a proposed shortcut (ferromagnetic comparison on unaligned swap bits); it does not rule out an adapted gauge-invariant cancellation. Need to prove a witness-relative bound on the full signed quotient on [s_*,beta], or directly prove the original BC5 margin E_j>=delta_G D_j-o(D_j), common delta_G>0. No independent current subcriticality, denominator bound or orbit sign theorem added as a mandatory completion gate. The Gaussian and slow positive transfer controls still preclude deriving a gap from parity or finite positivity alone. A0/C/G1 applicability, reconstruction, all-group physical endpoint and independent acceptance remain as in the controlling ledger. Both completion flags false.
 
 Validation: [checker](../../scripts/check_ym_signed_replica_currents.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 7283 exact rational controls PASS, including 120 rational quaternion plaquette pairs with all 16 swap assignments, the noncommuting flat witness, 80 overlapping signed-hyperedge fixtures with all 64 Walsh coefficients, and score covariance checks. The finite signed-hyperedge fixtures use rational tanh coefficients, not equilibrium Wilson samples or a proof of continuum convergence. Visualization rendered and inspected locally; scalar Lean source-written only, no kernel executable/replay, CI, independent acceptance or master mutation.
+
+## TG98 — tree alignment and adaptive current tails
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 0835b1c0, master 9f1bbba7. Wilson DOI 10.1103/PhysRevD.10.2445. Gauge fixing and stability background [Faria da Veiga and O'Carroll](https://arxiv.org/abs/2005.00899). Use the actual [all-group joint plaquette moment §§3,9](YMClayTerminalAllGroupUniformMarkedUV20261204.md), including its reflection and schedule guards. The ordered excursion count and application to TG97 are deductions here. Work at isotropy, on the admitted even periodic boxes with the original normalized real trace. No continuum interchange.
+
+### An untruncated upgrade of SBW4
+
+Index tiles by a four-dimensional periodic rectangular grid of N sites. Let nonnegative X_i satisfy E exp(sum_I X_i) <= exp(K |I|) for every deterministic distinct set. Write X_(j,J) for descending ranks in a nearest-neighbour connected m-set J. Simultaneously for all J and j<=m, outside probability exp(-t), t>=0,
+
+    X_(j,J) <= K + 4 log(12 m/j) + L/j,
+    L = 3 log N + t.                                      (TC1)
+
+Indeed walk a spanning tree of J in at most 2m steps, recording the j hot sites in first-visit order. Given the first site, the lifted displacements have total l1 length <=2m. With d=4(j-1), at most 2^d binom(2m+d,d) lists are possible by stars and bars. For j>=2 this is <=(12m/j)^(4j) by binom(n,d)<=(en/d)^d and d>=2j (use 2e(1+m/j)<=4e m/j). For j=1 there is one list. Count only distinct sites in applying exponential Markov. Union over starts, m and j costs at most N^3. This uses spatial growth, not an exponential count of all trees for every threshold.
+
+For a change of law with density <=Gamma, replace t by log Gamma+t. Integrating this tail (equivalently take the positive maximum excess j[X_(j,J)-K-4 log(12m/j)]-3 log N-log Gamma over all choices), for every fixed r>1,
+
+    E_tilt sup_(J, m>=m0) (sum_J X_i^r)/m
+      <= C_(K,r) [1+(1+log(N Gamma))^r/m0].             (TC2)
+
+Indeed sum j^-r is bounded and the decreasing log-power sum divided by m is bounded by the integral of log(e/x)^r on (0,1). This pays actual powers, without a cutoff on the largest site. The length cost cannot simply be deleted: one uniformly located spike of height log N satisfies the set moment with K=log 2 and the adaptive singleton sees its full height.
+
+### One gauge chart on the actual periodic pair
+
+Partition each coordinate into intervals of L0 to 2L0 vertices, L0>=3 fixed. Leave every crossing link and every seam in the action. Inside each tile take the tree obtained by moving from its low corner in coordinate order 4,3,2,1. Set these tree links to identity separately in each history by rooted parallel transport. Under product Haar, conditional on tree links, the remaining transformed links are independent Haar by left/right invariance. Thus TG97 applies to the free links of two original independent histories for gauge invariant marks, with all crossing factors included. For shared endpoints retain the original gluing in the transformed frames. Only the following deterministic estimates and marginal moment transport are used there, never a free conditional swap law.
+
+Set X_i=(theta/2) sum_(r=1,2) sum_(p internal to i) beta d_p^(r), theta as in the admitted joint estimate, d=1-Re tr_r U_p (trace normalized by representation dimension). Distinct tiles have disjoint face lists, so Holder on the two original marginals gives TC1 with K=O_G(L0^4), even for TG88 shared completions. TG88's W_B<=Gamma=M²/(E+D) therefore admits TC2. No claim that the law of an arbitrarily reweighted orbit is Wilson.
+
+Every internal free edge closes with its two tree paths by commuting its final step through lower-coordinate steps, at most 6L0 elementary squares. The ordered discrepancy is a product of conjugated face holonomies or inverses by successive path substitutions. In normalized Frobenius norm |U-I|²=2d(U), so by telescoping and Cauchy each aligned deviation has norm <= C_(G,L0) sqrt(X_i/beta). This also applies to reverse orientations. Flat tiles give zero internal swap coupling. Global flat holonomies can remain on crossing links.
+
+### Exact pair reduction with a quantitative local error
+
+On each internal face retain the exact constant and all six signed pairs of SC1. Its sole omitted log term is J4 chi_1234, with
+
+    |J4| <= C beta prod_e |Delta_e| <= C X_i²/beta.       (TC3)
+
+Here and below constants may depend on G,L0. This uses finite-dimensional norm comparison and no absolute values on the pair sum. In particular by TC2 the expected supremum of the sum of absolute internal quartics per visited tile on adaptive networks of length >=m0 is at most
+
+    C/beta [1+(1+log(N Gamma))²/m0].                    (TC4)
+
+Hence even under the actual normalized tilt it is O(1/beta) for m0 >= (1+log(N Gamma))². This bounds local specification error too: for an internal bit incident only to internal faces the conditional plus probability at fixed other bits changes by at most half the sum of incident |J4|, by the derivative of (1+tanh h)/2 on an independent-pair orbit. Here the pair of Wilson histories is independent before disintegration. No independence of bits is used.
+
+The surviving signed interaction has a geometric leading form. For each hybrid oriented face write A_i=U_i-I, P-I=l+q+r with l=sum A_i, q=sum_(i<j) A_i A_j, r the remaining ordered products. With z=max |A_i|<=2, |l|<=4z, |q|<=Cz², |r|<=Cz³. Thus
+
+    d(P)=|l|²/2 + Re <l,q> + O(z^4).                    (TC5)
+
+The two-copy cubic truncation is exactly even in all bits together and of degree <=3, hence only constant and pair after reduction. TC4 pays its log error too. With M,Delta from SC1 the quadratic part of the two deficits is
+
+    |sum (M_i-I)|² + |sum sigma_i Delta_i|².
+
+The second square preserves the coherent curl cancellation. Dropping the cubic costs O(X_i^(3/2)/sqrt(beta)) per face, controlled by TC2 at r=3/2. For the exact quadratic square a simultaneous flip on a subset S changes the square by -4 Re <sum_S sigma_i Delta_i, sum_complement sigma_i Delta_i>. Internal or wholly external faces cost zero. This identifies the signed cut term even when the mass of absolute pair coefficients is large.
+
+### A surviving isotropic obstruction
+
+Take a 2,3 face at first coordinate one step above the tile minimum. All four links are free. In oriented order assign all four q=(c,s,0,0) in one SU2 history and all four its inverse in the other, c²+s²=1, c>0. All other stored links are identity. The four-link face has deficit 8c²s² and all other deficits are O(s²). SC1 gives each pair -2 beta c²s², quartic 2 beta s^4. No other plaquette contains any of these pairs on sufficiently large tori. At s=beta^(-1/2) every pair tends to -2, each triangle product to -8, and the quartic to zero. The histories are already in the tree chart. This defeats a uniform ferromagnetic comparison by bit relabeling even on bounded-budget tiles. It says nothing about the prevalence of this configuration. Even the limiting equal-vector square vanishes on two-plus two-minus assignments. No pointwise positive cost for every partial flip follows.
+
+TC4 controls a density of errors, not their extensive exponential or a relative error on the signed marked numerator. Crossing faces are exact and unestimated. In particular neither long-network control nor the bit conditional estimate proves BC5. Next calculate the signed cut after summing the balanced orientations with the actual crossing-face weights, keeping the two arc placements together. Test whether the surviving neutral term cancels against the moving orbit score before estimating it. Keep short networks and the displayed Gamma cost. No new mandatory producer.
+
+[Local controls](../../scripts/check_ym_tree_current.py) check rational quaternion truncation, Walsh parity, aligned frustration, finite displacement counts, numerical log sums and symbolic expansion. They do not sample the physical measure or verify the inherited analytical input.
+
+### Exact exterior sum on the balanced face
+
+Freeze the remaining bits on a TG97 tree orbit. Each other plaquette touching the four free bits touches exactly one, so its full log contribution, including quartics, folds into a field h_i times that bit plus a constant. For the equal-pair face above put J=-2 beta c²s² and Q=2 beta s^4. Group by the number of plus signs. With H=sum h_i the three exact unnormalized weights are
+
+    B = 2 exp(-2J+Q) sum_(j=2..4) cosh(2h_1+2h_j-H),
+    T = 2 exp(-Q) sum_(i=1..4) cosh(H-2h_i),
+    U = 2 exp(6J+Q) cosh H.                              (TC6)
+
+These exhaust 6,8,2 orientations. Within B, the signed pair 12 has mean (b2-b3-b4)/(b2+b3+b4), b_j the corresponding cosh. At zero field this is -1/3. At h=(x,x,-x,-x) it tends to +1 as x grows. These field tests are algebraic, without assuming arbitrary fields occur under Wilson. For a balanced observable g_even invariant under reversal, write g_j for its three values. Its conditional field response is exactly
+
+    sum_(j<k) b_j b_k (g_j-g_k)(v_j-v_k)/(sum b)^2,
+    v_j=tanh(2h_1+2h_j-H) (2 dot h_1+2 dot h_j-dot H).
+
+This follows by differentiating the normalized sum with g fixed. The common -2 dot J+dot Q cancels only within B. In the full three-sector average, add the covariance of the sector means with their log-weight derivatives and the other within-sector derivatives, then SC5's exterior response. For raw products lacking reversal symmetry at fixed exterior, first use the two actual weighted values within each cosh pair and differentiate that mean too. Apply linearly to the original signed combination before bounding.
+
+In the explicit identity-exterior histories above each other face sees only q or its inverse, hence h=0 for every coupling and every exterior bit assignment. The balanced pair mean survives while its internal score response vanishes. Even the full pair mean is (-B/3+U)/(B+T+U) there, strictly negative for J<0. Thus summation does not erase the local neutral pair. This is a fixed orbit test, not an evaluation of the physical marked filter. Next compute the two adjacent-face connected response after integrating their shared link and exterior fields under the actual orbit law. A same-sign comparison of local pair responses is unavailable.
+
+### Two coplanar faces
+
+For two adjacent coplanar squares with seven free links on a nonaliased large box, every other elementary square touches at most one of these links (a perpendicular square has only one edge in the plane). Conditional on the exterior bits and orbit, retain the exact SC1 weights. Write z for the shared bit. For side i let Z_i(z) sum its eight private assignments with their three exterior fields, and g_i(z) be the corresponding normalized mean of a real side mark including z. Put W_z=exp(h_z^ext z) Z_1(z) Z_2(z), where h_z^ext denotes the fixed coefficient on the shared bit. Then the conditional connected response between side marks is exactly
+
+    W_+ W_- (g_1(+)-g_1(-))(g_2(+)-g_2(-))/(W_++W_-)².    (TC7)
+
+Indeed the two private triples are conditionally independent given z. At zero private fields simultaneous reversal on each side identifies its two sums for any even mark, hence TC7 vanishes even with arbitrary shared field. More generally with |mark_i|<=1 and private field vector h_i, reversal compares the same mark at opposite fields. Interpolate linearly from -h_i to h_i. The derivative is a covariance bounded by ||h_i||_1 by Cauchy, so the absolute response is at most prod_i min(1,||h_i||_1), without a bound on either internal action. This holds for the actual finite Wilson orbit with fixed side marks of even parity, not general nonlocal words. The total covariance adds the covariance of the two conditional means under the true exterior and orbit marginal. This last term need not vanish even at zero private fields. Next target that term for Walsh components of the literal placements, distinguishing odd side marks which can transmit through z without any field.
+
+[Seven-bit geometry](figures/YMTreeFacePair.svg) shows the disjoint private triples. External incident faces are included in their fields.

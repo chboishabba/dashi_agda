@@ -2665,5 +2665,15 @@
     "validation": "7283 local exact rational controls PASS; checker blob matched; visualization rendered locally; Lean source-written only",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestAlignedCurrentTG98": {
+    "entryHead": "0835b1c0a12d0f31456551b3711ff54a68e660a6",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg98--tree-alignment-and-adaptive-current-tails",
+    "derived": "TC1–7 adaptive power moments under TG88 tilt, internal quartic log density control, aligned frustration and exact balanced sector response.",
+    "remaining": "Collective marked response including crossing faces and short networks. No BC5 margin or continuum promotion.",
+    "validation": "1424 local checks, Lean arithmetic source only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

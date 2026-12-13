@@ -1191,3 +1191,15 @@ theorem replicaTriangleSwitch (a b c x y z : ℝ)
     _ = a*b*c := by rw [hx,hy,hz]; ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG98 TC6. Numerator of the normalized balanced-sector response,
+with three reversal classes and their actual logarithmic derivatives. -/
+theorem balancedSectorResponse (a b c x y z u v w : ℝ) :
+    (a+b+c)*(a*x*u+b*y*v+c*z*w) -
+      (a*x+b*y+c*z)*(a*u+b*v+c*w) =
+    a*b*(x-y)*(u-v)+a*c*(x-z)*(u-w)+b*c*(y-z)*(v-w) := by
+  ring
+
+end DASHI.YM.ScalarScoreTime
