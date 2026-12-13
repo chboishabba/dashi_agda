@@ -18,6 +18,12 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Actual conditional Gevrey2 scalar wall envelope gives finite directional Taylor transport in L2-time L∞-space, remainder <=A0(B|ell|)^n n!, B=sqrt3 A1. With n=floor(1/(2B|ell|)), remainder <=2A0 exp(-log2/(2B|ell|)). Not infinite Taylor convergence or coupled metric/material transport.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Original conditional zeroth-order stretched-exponential wall tail yields weighted Fourier norm L_a<=e^a B0+C a/(b-a)e^{-(b-a)}, 0<a<b. Hence all spatial derivative L2-time L∞ norms bounded by (2pi)^(-3/2) sqrt(8pi L_a (4m+5)! / a^(4m+6)), conditional Gevrey2 receiver without separate higher hierarchy constants. Full coupled admission remains unpaid.

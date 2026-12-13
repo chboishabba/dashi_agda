@@ -18,6 +18,12 @@ The same-flow critical defect localizes to high/high mixed helicity and is domin
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+The entire actual joint time-energy measure gives mu<=4K(H-J), H=pr_t*(h rho), J=pr_t*(h(2f-1)^2 rho); J>= (dB/dH)^2 H for B=pr_t*(h(2f-1)rho). On continuity-endpoint intervals H(I)=[e(s)^2-e(t)^2]/(4nu)-int ||u||² dnu_D. Mixed diffuse gap remains unpaid; no arbitrary-data closure.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 The actual joint time-energy sign measures extend the harmonic bound to the diffuse component: mu<=16K pr_t*[h f(1-f) rho], f=d rho_+/d rho. Off jumps v=e(t); diffuse sign-pure sets cannot support this defect. The simultaneous mixed-sign diffuse singular contribution and unweighted XD remain open.

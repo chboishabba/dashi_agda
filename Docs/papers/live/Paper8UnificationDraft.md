@@ -18,6 +18,12 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+Actual ramified Fourier phases act exactly by signed pair rotation and cyclic shift over Z[omega] basis of Z[zeta_(3^m)], L=3^(m-1); dense coefficient cost O(L) charged. Inspected c5ad2b71 16/16 host receipt and actual 256-window CPU campaign 756.842s, dev49/16128 vs constant893; earlier refusal superseded at this revision. New GPU table/import/generation source-written, 22-stage host and physical admission pending.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Actual ramified Fourier phase separates exact depth-dependent twiddle and fixed radix-three butterfly. CORE/Leech c5ad2b71/0c162464 records 39879a6d first-window 384-wide refusal despite scoped host preflight; F3 reduced polynomial consumer projection repair source-written, fresh host/corpus acceptance required. No GPU or quality claim.

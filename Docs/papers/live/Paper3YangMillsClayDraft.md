@@ -171,6 +171,12 @@ Targeted actual-source audit: specialist #1557 504e54f85070ab38a2a8a27055dcc0f41
 
 ## Main results and proof dependencies
 
+### Portfolio pass 66 — 13 December 2026
+
+TG107 CU1–9: actual relative base-wall Hodge and nonlinear chart guard delta L small, exact boundary lift, good-overlap cost with source-weighted exceptional norm instead of diameter exponential. Regular growing cost and witness-relative exceptional payment, retained neutral floor and B2/L5 remain open; TG106 signed contact distinct.
+
+[Proof and source ledger](../../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 TG104–106 retain actual conditional completion and additive detail clock. PF1–5 cancel Fisher against Perron curvature, giving full-space divergence span loss and bare-trace absolute decrement; signed coherent three-slice contact determinant and equal-time structure factor still unpaid. No stationary-to-periodic relative BC5 transfer or common margin.

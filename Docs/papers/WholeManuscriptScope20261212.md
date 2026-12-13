@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 66 — 13 December 2026
+
+Pass66: full signed energy budget, conditional finite Taylor receiver, nearest small-residual circle phase repair, exact cyclotomic phase arithmetic, sharp common-span and heterogeneous independent-transversal saturation. YM TG107 and PNP symbolic continuation reconciled; LILA actual CPU campaign and poor ablation quality retained. Historical/coauthored scope unchanged.
+
+[Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md).
+
 ### Portfolio pass 65 — 13 December 2026
 
 Pass65: diffuse time-energy helicity density, conditional spatial Gevrey receiver, exact global circle phase repair, fixed ramified radix butterfly, arbitrary common-span saturation. YM TG104–106 and PNP productive blocker transport reconciled; current LILA corpus refusal/repair distinguished from prior preflight. Historical/coauthored dispositions unchanged.
