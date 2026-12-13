@@ -107,13 +107,43 @@ function bankCampaign(){
  }return T
 }
 
+
+// Dual to the existing positive exterior assumption core. Assume
+// omitted original columns false; propagate both ways through original
+// exact-one rows. Explanation K means every full source witness uses
+// at least one original column in K. No source witness => possibly K=0.
+function omittedCore(S,support,pay=()=>{}){
+ let {n,C,post}=S,m=C.length,W=1+Math.ceil(m/32),v=new Int8Array(m).fill(-1),why=Array(m).fill(0n),deg=Int32Array.from(post,p=>p.length),selected=new Int32Array(n).fill(-1),lost=Array(n).fill(0n),queue=[],at=0,conflict=null;pay(m+n);
+ function force(i,b,h){pay(W);if(v[i]>=0){if(v[i]!==b)conflict=why[i]|h;return}v[i]=b;why[i]=h;
+  for(let r of C[i]){pay(W);if(b){if(selected[r]>=0){conflict=why[selected[r]]|h;return}selected[r]=i}else{deg[r]--;lost[r]|=h}queue.push(r)}
+ }
+ for(let i=0;i<m;i++){pay();if(!support.has(i))force(i,0,1n<<BigInt(i))}
+ for(let r=0;r<n;r++){pay();queue.push(r)}
+ while(at<queue.length){let r=queue[at++];pay();if(selected[r]>=0){let i=selected[r];for(let j of post[r]){pay();if(j!==i)force(j,0,why[i]);if(conflict!==null)return {status:"CORE",mask:conflict}}}
+  else if(deg[r]===0)return {status:"CORE",mask:lost[r]};
+  else if(deg[r]===1){let j=post[r].find(i=>{pay();return v[i]!==0});ck(j!==undefined,"dual unit");force(j,1,lost[r]);if(conflict!==null)return {status:"CORE",mask:conflict}}
+ }
+ let chosen=[];for(let i=0;i<m;i++){pay();if(v[i]===1)chosen.push(i)}
+ if(chosen.length*3===n){replay(S,chosen,pay);return {status:"WITNESS",chosen}}
+ return {status:"OPEN"}
+}
+function omittedCampaign(){
+ let seed=369813,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,cores:0,empty:0,witnesses:0,open:0};
+ for(let t=0;t<600;t++){let n=3*(1+rnd(3)),m=1+rnd(12),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=source(n,C),support=new Set(C.map((_,i)=>i).filter(()=>rnd(2))),z=omittedCore(S,support),H=[];
+  for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true;for(let j=0;j<m;j++)if(a>>j&1)for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}if(ok&&rows.size===n)H.push(BigInt(a))}
+  if(z.status==="CORE"){ck(![...support].some(i=>Boolean(z.mask>>BigInt(i)&1n))&&H.every(x=>Boolean(x&z.mask)),"dual original core");T.cores++;T.empty+=Number(z.mask===0n)}
+  else if(z.status==="WITNESS"){ck(z.chosen.every(i=>support.has(i))&&H.includes(z.chosen.reduce((a,i)=>a|1n<<BigInt(i),0n)),"dual original witness");T.witnesses++}else T.open++;
+  T.sources++
+ }return T
+}
+
 // Population of internally valid partial sections. A mutation is a
 // proposal, not an admitted global witness. Every merge has an exact
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set();
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set(),corePulls=0,coreColumns=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,corePulls,coreColumns,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -149,7 +179,16 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
      if(steps%128===0){let y=join(S,R,X,pay);merges++;retain(y.X);reset(y.X)}
     }
     if(opt.bank!==false&&steps% (opt.bankPeriod??128)===0&&pool.length>=3){
-     bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);let z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
+     bankCalls++;let p=[best,...pool,selected.slice()];if(opt.phase!==false&&steps%256===0)p.push([...archive]);
+     if(opt.dualCore&&steps%256===0){
+      let support=new Set(p.flat());pay(support.size);let sub=0;
+      for(let j=0;j<(opt.coreRounds??2);j++){let y=omittedCore(S,support,pay);if(y.status==="WITNESS"){best=y.chosen;return result("WITNESS",{chosen:best,route:"dual-core"})}if(y.status!=="CORE"||!y.mask)break;
+       corePulls++;let choices=[];for(let i=0;i<C.length;i++){pay();if(y.mask>>BigInt(i)&1n)choices.push(i)}
+       choices.sort((a,b)=>{pay();let sa=C[a].reduce((s,r)=>s+Number(owner[r]<0),0),sb=C[b].reduce((s,r)=>s+Number(owner[r]<0),0);return sb-sa||a-b});
+       for(let i of choices.slice(0,opt.coreWidth??4)){pay();support.add(i);archive.add(i);coreColumns++}
+      }p.push([...support])
+     }
+     let z=bankCover(S,p,Math.min(opt.bankCap??25000,cap-work),pay);
      if(z.status==="WITNESS"){best=z.chosen;return result("WITNESS",{chosen:best,route:"bank"})}
      if(z.status==="REFUSED")bankRefused++;else bankUnknown++;
     }
@@ -166,5 +205,5 @@ function wideCampaign(){
  let z=acquire(n,C,2000000,{seed:369+t});results.push({n,d,t,...z})
  }return results
 }
-module.exports={source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign};
-if(require.main===module)console.log(JSON.stringify({small:campaign(),bank:bankCampaign(),wide:wideCampaign()}));
+module.exports={source,replay,join,campaign,acquire,wideCampaign,bankCover,bankCampaign,omittedCore,omittedCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),bank:bankCampaign(),omitted:omittedCampaign(),wide:wideCampaign()}));
