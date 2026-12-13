@@ -12,6 +12,7 @@ module DASHI.Philosophy.SpectralPoliticsOfDifferenceExact where
 
 open import DASHI.Core.Prelude using
   (Bool; true; false; ⊤; tt; ⊥; Σ; _×_; _,_; proj₁; proj₂;
+   Nat; _+_;
    _≡_; refl; sym; trans; cong; []; _∷_)
 import DASHI.Core.AttributedSourceCore as Source
 import DASHI.Culture.CohnInstitutionalIbrahimDeweyAcquisitionExtensionFourExact as Young
@@ -87,9 +88,6 @@ data Arrangement : Set where
 formalPresence : Arrangement → Z.PhaseMass
 formalPresence _ = Z.phaseMass 1ℚ 1ℚ 1ℚ 0ℚ
 
-uptakeCount : Arrangement → Bool
-uptakeCount _ = true
-
 uptake : Arrangement → P.C3Phase → Bool
 uptake uptakeOne P.phase0 = true
 uptake uptakeOne _ = false
@@ -98,11 +96,22 @@ uptake uptakeZeta _ = false
 uptake uptakeSquared P.phase2 = true
 uptake uptakeSquared _ = false
 
--- The count is explicit (one), not a claim that presence equals uptake.
-data OneUptake : Set where exactlyOne : OneUptake
+indicator : Bool → Nat
+indicator true = 1
+indicator false = 0
 
-summary : Arrangement → Z.PhaseMass × OneUptake
-summary a = formalPresence a , exactlyOne
+uptakeCount : Arrangement → Nat
+uptakeCount a =
+  indicator (uptake a P.phase0) + indicator (uptake a P.phase1) +
+  indicator (uptake a P.phase2)
+
+exactlyOneUptake : (a : Arrangement) → uptakeCount a ≡ 1
+exactlyOneUptake uptakeOne = refl
+exactlyOneUptake uptakeZeta = refl
+exactlyOneUptake uptakeSquared = refl
+
+summary : Arrangement → Z.PhaseMass × Nat
+summary a = formalPresence a , uptakeCount a
 
 consumer : Arrangement → Bool
 consumer a = uptake a P.phase1
@@ -134,6 +143,9 @@ uptakeMomentZeta = refl
 uptakeMomentSquared : uptakeMoment uptakeSquared ≡ C.zetaSquared
 uptakeMomentSquared = refl
 
+presenceMomentZero : (a : Arrangement) → Z.moment (formalPresence a) ≡ C.zero
+presenceMomentZero a = refl
+
 -- Keep positional and cultural consumers separately indexed. The
 -- latter is a synthetic pair from the actual situated knowledge owner.
 record SituatedArrangement : Set where
@@ -144,7 +156,7 @@ record SituatedArrangement : Set where
 
 open SituatedArrangement public
 
-positionSummary : SituatedArrangement → Z.PhaseMass × OneUptake
+positionSummary : SituatedArrangement → Z.PhaseMass × Nat
 positionSummary x = summary (position x)
 
 positionQuery : SituatedArrangement → Bool
@@ -190,4 +202,4 @@ permissionFactors = NF.factorsThrough (λ p → IK.permission (proj₂ p)) (λ _
 
 -- Generic authorization remains indexed by the actual generated object.
 -- Neither spectral coherence nor a source citation constructs this record.
-admission = G.AdmittedUse
+-- See G.AdmittedUse for the independent domain-authorization record.
