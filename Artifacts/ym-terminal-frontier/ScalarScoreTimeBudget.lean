@@ -1631,3 +1631,19 @@ theorem reflectedFourthContact (a b c d e : ℝ) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG126 SW2. Two neighbouring projection losses per arc. -/
+theorem staggeredTwoNeighbours (a b : ℝ) :
+    (a+b)^2 ≤ 2*(a^2+b^2) := by
+  nlinarith [sq_nonneg (a-b)]
+
+/-- TG126 SW6. Spectral cost on the upper band. -/
+theorem staggeredUpperBand (x eta : ℝ)
+    (he : eta < 1) (hx : 1-eta ≤ x) :
+    1-x ≤ eta*x/(1-eta) := by
+  apply (le_div_iff₀ (sub_pos.mpr he)).2
+  nlinarith
+
+end DASHI.YM.ScalarScoreTime

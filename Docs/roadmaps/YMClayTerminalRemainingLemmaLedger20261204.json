@@ -2946,5 +2946,15 @@
     "validation": "6809 exact rational assertions PASS; executed checker blob b6b61f560a94b033f8527eef76cb8ac4d9eed7e7; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestStaggeredWallTG126": {
+    "entryHead": "d59e75fd4b12cf226913ddfc0bd6ceb3ea1892bc",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408StaggeredWall20261214.md",
+    "derived": "SW1–7 preserve the actual BC5 endpoint predictions on staggered spatial walls. On the stated padding and polynomial norm calendar, O(log²(1/a)) slices suffice with total slab innovation O(1/log²(1/a)) relative to the transported squared norm. Shorter shifted partitions inherit the bound. Positive long updates have a separate reflected error estimate.",
+    "remaining": "The common wall prediction survives. Its signed response to changing the two outer pads relative to D and common B2/L5 margin remain open. Both Clay flags false.",
+    "validation": "4,176 new exact checks and 20,434 regression assertions passed. Lean scalar source only. No continuous Wilson integration or kernel replay.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
