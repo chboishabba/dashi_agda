@@ -981,3 +981,26 @@ theorem tubeUnpaidMass (d inner shell q c energy : ℝ)
   linarith
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG87: exponential-tail second-moment envelope. -/
+theorem privateStarScoreEnvelope (L : ℝ) (hL : 0 ≤ L) :
+    L^2 + 2*L + 2 ≤ (L+2)^2 := by nlinarith
+
+/-- Normalized coefficient norm for the complete U,V response. -/
+theorem normalizedContrastCoefficient (E D N r : ℝ)
+    (hN : N = E+D) (hr : r*N = E) :
+    (1-r)^2*E+r^2*D = N*r*(1-r) := by
+  calc
+    (1-r)^2*E+r^2*D = E-2*r*E+r^2*(E+D) := by ring
+    _ = E-2*r*E+r^2*N := by rw [hN]
+    _ = N*r*(1-r) := by rw [← hr]; ring
+
+/-- A classifier taking values between zero and one has second moment
+bounded by its first; the scalar variance bound after integration. -/
+theorem normalizedClassifierVariance (r s : ℝ) (hs : s ≤ r) :
+    s-r^2 ≤ r*(1-r) := by nlinarith
+
+end DASHI.YM.ScalarScoreTime

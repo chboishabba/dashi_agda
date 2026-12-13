@@ -2271,3 +2271,74 @@ second moment s. The missing estimate in that regime is on
 signed C and no cutoff-uniform raw norm assumed. The alternative
 remaining contribution is H_t P_S X. Neither is paid by TG83, whose
 occupation projector is on a different space.
+
+
+## TG87 — visible private score and normalized projected relative response
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 d823c30b; integrated atop concurrent TG86 9a1310a3, preserving TI1–5. Reopened TG39 FF1–2, TG55–64 JS2, TG65–68, TG76, TG80–85 and the literal [P.98 component inventory](YMClayTerminalReferenceSkeletonDecimation20261208.md). Classical conditional variance/covariance, orthogonal projection, compact Haar measure, elementary Gibbs tail integration, monotone covariance and standard modified Bessel asymptotics retain their prior mathematical attribution. Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445, original Balaban geometry and distinct reviewed donor/JMD/meta-introspector provenance retained. New DASHI calculation is a support-sensitive bound for the PRIVATE conditional part of the actual marked tangent, with a normalized boundary score and explicit obstruction to value-only response reuse. No independent terminal criterion or claim of a common physical rate.
+
+### 1. Normalize the actual complete projected contrast, not its raw variance
+
+On the literal even reflected common-half calendar of TG39/TG68 let B be the actual common boundary, X its value, L_beta(X) the complete unmarked half integral, pi_beta=L_beta²/Z times the original boundary reference. Use both complete half histories and original reflection/conjugation. Work before quotient in original Haar path coordinates where needed; keep any closure variables as in the existing admitted disintegration. For the two actual raw contrast vectors F_U,F_V (literal complex orientation direct sum if needed) let
+    u=E[F_U|B], v=E[F_V|B], E=||u||²_pi, D=||v||²_pi,
+    N=E+D, r=E/N, kappa(X)=||u(X)||²/(||u(X)||²+||v(X)||²).
+Define kappa=0 on zero-density endpoints and xi=(||u||²+||v||²)pi/N. This is an actual positive probability, E_xi kappa=r; no signed product law is asserted positive. This r is a bounded version of the same E/D comparison, not TG35's distinct regularized crossing.
+
+Use the actual isotropic log-coupling derivative dot=beta partial_beta at fixed cutoff and calendar. More generally fixed face weight ratios in [0,1] can be scaled together; this is NOT TG76's spatial-only derivative. The half Boltzmann weight has derivative -S times itself, S the complete half beta-weighted Wilson deficit, retaining allocated boundary factors. Common scalar derivative of the electric normalization cancels; work with the literal original unnormalized action. Explicit derivatives of calibrated marks are retained. Set S_B=E[S|B]. Exact differentiation gives dot pi/pi=-2(S_B-E_pi S_B) and dot f=E[dot F|B]-Cov(F,S|B) for either conditional amplitude. Thus with g=(g_U,g_V) put
+    T(g)=2 Re E_pi[(1-r)<u,g_U>-r<v,g_V>]/N.
+The actual derivative is
+    dot r=-2 Cov_xi(kappa,S_B)+T(E[dot F|B])-T(Cov(F,S|B)).    (RS1)
+All scalar normalizations and boundary-measurable common constants cancel as stated; no division by individual vanishing contrast or excited eigenvalue. The boundary term is now a covariance under a positive law formed from the actual projected contrasts. By 0<=kappa<=1,
+    |2 Cov_xi(kappa,S_B)| <=2 sqrt(r(1-r) Var_xi S_B).
+Also the squared norm of the coefficient vector ((1-r)u,-r v) is N r(1-r), so
+    |T(g)| <= 2 sqrt(r(1-r)/N) ||g||_(L²(pi;direct sum)).       (RS2)
+These are finite cutoff identities, no mesh-uniform score variance or projected amplitude derivative estimate. In particular xi is generally NOT the original endpoint law and the retained score cannot be estimated under pi and substituted without a transport bound. These formulae retain the actual full electric plus magnetic variation, not two separately bounded responses.
+
+### 2. Exact removal of all invisible private score innovations
+
+Within each original common half choose any literal P.98 collection of complete interior components, keeping the boundary and every partially intersected component or face untouched. Choose the same retained inventory Efield for both contrasts. Conditional on it the component laws factor, on the original action, and
+    S=S_unt+sum_C S_C, S_C=beta E_C, S_E=E[S|Efield].
+Write m_F=E[F|Efield] and d_C(F)=E[F|Efield,q_C]-m_F (q_C the complete original component variables). Exact tower and covariance give
+    Cov(F,S|B) = g_ret,F + g_pr,F,
+    g_ret,F=Cov(m_F,S_E|B),
+    g_pr,F=E[J_F|B],
+    J_F=sum_C E[d_C(F)(S_C-E[S_C|Efield])|Efield].              (RS3)
+Use conjugation consistently for Hilbert vectors; the displayed covariance is linear in F, with real score. The private conditional mean of every component not affecting F is exactly zero. All their generated action derivatives REMAIN in S_E, including untouched rows; do not delete their exterior dependence. For distinct C the conditional one-component innovations d_C are orthogonal by the original product law, so sum_C ||d_C||²_(2|Efield)<=Var(F|Efield), including vector-valued F. Let I_F contain the literal component inventory on which F depends at fixed Efield; it may be smaller for a linear combination or exact sufficient consumer. Then
+    |J_F|² <= (sum_(C in I_F) Var(S_C|Efield))
+               (sum_(C in I_F) ||d_C(F)||²_(2|Efield)).          (RS4)
+This is the collective conditional score pairing, with no cost for the private variance of unrelated stars, and uses the actual first-component projections rather than charging all higher-order mark innovations. Conditional Jensen yields ||g_pr,F||²_pi<=E_mu |J_F|² on the literal half marginal. A fixed smearing support can still contain a cutoff-growing number of components, and calibrated marks can have growing norm. The estimate is not a uniform physical bound on that inventory. It strictly removes an unnecessary whole-pressure cost in FF2's private part, not the retained exterior response. An explicit moving mark derivative E[dot F|B] is never discarded.
+
+### 3. Uniform original conditional private score budget, including rough exteriors
+
+The actual SU2 singleton graph has six edges and one rooted relative quaternion; the eight-arm star K_(2,2,2,2) has 24 edges, maximum degree six and seven rooted relative quaternions. Common-left gauge Haar integrates out exactly for the component action (use the rooted conditional score even if a mark needs the additional Haar coordinate). Write n=1 or 7, E_C=sum_e w_e(1-Re(h_i V_e h_j^-1)), fixed w_e in [0,1]. All original transports V_e are arbitrary, including rough ones and coexistence of minima. Let M=min E_C at any rooted minimizer. Along product unit-sphere geodesics of velocities v_i from that minimizer, a face's trace second derivative in absolute value is at most (|v_i|+|v_j|)^2, by differentiating the two quaternion factors and using orthogonal multiplication. Thus the total second derivative is bounded by 12 sum |v_i|²; root velocity zero. The first derivative vanishes at the minimum, so E_C-M<=6 sum |v_i|² on the product ball. For beta>=1, set radius r0=(6n beta)^(-1/2) in EACH of the n coordinates. The entire product ball has beta(E_C-M)<=1. Normalized S³ Haar ball mass (2/pi)int_0^r0 sin²(t)dt>=r0³/16 by sin t>=2t/pi for t<=pi/2. Hence
+    int exp[-beta(E_C-M)] dHaar >= exp(-1) 16^(-n) (6n beta)^(-3n/2).
+For X_C=beta(E_C-M)>=0 set L_n=1+n log 16+(3n/2)log(6n beta).
+Then P(X_C>=L_n+t|Efield)<=exp(-t) for t>=0. Integrating the tail from zero gives E X_C²<=L_n²+2L_n+2. As Var S_C=Var X_C, the all-exterior estimate is
+    Var(S_C|Efield) <= (L_n+2)².                               (RS5)
+No smooth minimizer branch, conditional alignment, independent arms, rare-event assumption, or derivatives of M used. This extends as O_(G,rho)(1+log beta)^2 to any compact matrix group with fixed faithful representation/metric by the uniform bounded face Hessian and small-ball Haar lower bound in dimension dim G, on the same fixed finite graph. This does not extend the physical L5 estimate across groups.
+
+For the SU2 singleton a stronger bound holds exactly. Condition the whole original six-face weighted staple sum, with R=beta|S_staple|. For R>0, X_C=R(1-t), t the scalar projection onto its unit direction. Its Haar Gibbs density is proportional on [0,2R] to
+    exp(-x) sqrt(x) sqrt(2R-x).
+Relative to Gamma(3/2,1) the additional factor sqrt((2R-x)_+) is nonincreasing. The independent-copy covariance inequality for increasing x^k and this decreasing factor gives E X_C^k <= Gamma(k+3/2)/Gamma(3/2) for k>=0. For R=0 the excess is zero. In particular
+    E X_C<=3/2, Var(S_C|Efield)<=E X_C²<=15/4.                 (RS6)
+This is the entire scaled coupling score, not TG78's force moment and not a separate spatial derivative. Combining RS4–6, one can replace the conditional score variance factor by (15/4) N_single_visible+(L_7+2)² N_star_visible, independently of total half volume and roughness of every exterior. Regular-saddle improvements may be consumed where already proved; no need to repeat determinant calculations. Raw contact errors do not automatically scale with D or N.
+
+### 4. A shared value is not necessarily a sufficient response consumer
+
+There is an actual frozen SU2 singleton obstruction to concluding that identical conditional mark outputs imply identical conditional coupling tangents. Fix beta0 large. Use the same literal unit-staple plaquette mark h=w dot q (choose w=1 in its frame), and choose two exterior contexts whose TOTAL six-staple sums are n1=1 and 2 n2 respectively. Let m(R)=I_2(R)/I_1(R), c=m(beta0)/m(2 beta0) in (0,1) by strict positive variance, n2=c+sqrt(1-c²)i. With the given mark staple w=1, the remaining five unit staples can realize each required vector sum (norm <=3): a cancelling pair and three unit quaternions, the latter with one aligned with the desired sum and a pair symmetric about it. At zero sum choose an equilateral triple. The cancelling pair direction may be chosen outside the other quaternion directions, giving noncommuting staples. The separate opposite edges of the six incident plaquettes realize these orientations in the original nonaliased link geometry, with other path edges identity. The two contexts can be placed at separated slices so their local specifications do not conflict. Keep these exterior values FIXED during differentiation. The respective conditional means at beta0 agree exactly:
+    m(beta0)=c m(2 beta0).
+Their log-coupling derivatives differ by
+    beta0 m'(beta0)-2 beta0 c m'(2 beta0)
+       =3/(4 beta0)+O(beta0^-2)>0
+for sufficiently large beta0, by the standard large-R Bessel expansion m=1-3/(2R)+O(R^-2), m'=3/(2R²)+O(R^-3). Thus the contrast of these two conditional means is zero at beta0 while its response is nonzero. Small perturbations of the second exterior produce arbitrarily small nonzero contrast and a derivative bounded away from zero at this fixed beta0. No universal fibrewise relative tangent bound |dot contrast|<=C|contrast|, even with C depending on beta0, follows from shared conditional integration or bounded private score variance. A shared value is insufficient for its tangent consumer. This is a frozen original component control, not a contradiction to a global averaged BC5 estimate or the Clay gap. It warns against trying to remove the N-relative denominator of RS2 for private terms by pointwise factoring through m_F alone. The full two-history conditioning may further cancel or amplify the response.
+
+### 5. Direct attachment to the concurrent TG86 tube innovation, and remaining calculation
+
+At the TG86 admitted original full-history tube geometry, let X_V=P_B F_V=v pulled back to the full law, ||X_V||²=D. For any chosen literal local private response J_V whose raw-link support is inside the enlarged spatial tube I∪S (choose the tube to include all translated mark supports, adjacent complete component exteriors and actual coordinate-transform padding), RS3 gives <v,g_pr,V>_pi=<X_V,J_V>_full. The equality uses conditional expectation on the original law, not a thermal replacement. TI1/TI3 give the actual finite-cutoff estimate
+    |<X_V,J_V-P_S J_V>| <= sqrt(c3)(sqrt(G_V)+sqrt(3D)/m)
+                         sqrt(||J_V||²-||P_S J_V||²).           (RS7)
+Here G_V=sum_i ||(T_i-1)X_V||², m is the TG86 disjoint-tube radius index and c3 its Green integral bound. RS4–6 control the norm of this particular private score before taking limits. Only its genuinely local innovation is paired with the TI1 loss; the collar prediction <X_V,P_S J_V> is retained with its actual sign. On the fixed-j ordered limits with the already-proved TI2 bound, the first factor has squared limsup <=c3(l/2h)² E_j after m->infinity, in the exact order stated there. Do not multiply ordered bounds if the second factor has no finite compatible norm budget, and do not invoke the continuum cone at moving j proportional to the period. No estimate of the low-channel first moment of TI4–5 follows. A corresponding U response can use TI1 with its actual translated gradient but no extra higher-moment rate is assumed. RS7 applies only after actual raw support is verified, not to arbitrary generated nonlocal mark derivatives. This is an attachment of an actual local score to the existing tube argument, not a second proof of TI1.
+
+The remaining response on RS1 consists of the actual normalized boundary score, retained covariance, collar terms, explicit calibration derivatives and the visible private innovations with their proper relative budget. TG86's exterior loss and low-channel first moment, and the signed physical non-Abelian response, remain unpaid. No proof that the normalized late weights contract or that the local budget is o(D); a pressure or unweighted curvature bound cannot settle the actual sign. Keep B2/L5 as the sole dynamical producer or the existing sufficient thermal alternative, and A0/C1/G1 separately. Both Clay flags false.
+
+Verification: [checker](../../scripts/check_ym_relative_star_score.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s: 11393 exact rational/integer/symbolic controls PASS, 44 numerical singleton controls PASS. Exact finite shared-half fixtures compare original normalized trace derivatives and RS1–4, private independence, boundary normalization, graph degree envelope and gamma moments/monotone reweighting. Numerical Gauss-Jacobi Haar and Bessel diagnostics are not certified enclosures or full Wilson equilibrium integration. [Visualization](figures/YMRelativeStarScore.svg) rendered and inspected; checker and SVG match executed/inspected blobs 33ab8e71f3e179c02f7f51b010490e6fe5c24baa and ffdea4ede09df7a179dd41adcbd9b2ea8cb2e867. Lean scalar steps source-written only. No kernel execution, CI, master mutation, independent acceptance or standards certification.

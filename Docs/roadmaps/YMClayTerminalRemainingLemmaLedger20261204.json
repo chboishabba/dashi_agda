@@ -2549,5 +2549,15 @@
     "validation": "Analytical derivation, finite Python/SymPy controls and scalar Lean source. No kernel replay or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestVisiblePrivateScoreTG87": {
+    "entryHead": "9a1310a3225c7eca912cad668b42e1789cec1f15",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg87--visible-private-score-and-normalized-projected-relative-response",
+    "derived": "Exact normalized common-half response and support-sensitive private covariance; all-exterior finite star score envelope and exact singleton gamma moment bound; frozen value-only tangent obstruction; actual local score attachment to TI1–3.",
+    "remaining": "Actual signed coherent relative loss, retained collar and low-channel first moment TI4–5, physical scaling of visible contact and explicit marked tangents. No common rate.",
+    "validation": "11393 exact +44 numerical controls PASS; checker/SVG byte match; visual inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
