@@ -102,6 +102,25 @@ function affineHall(n,rows,cuts,matching,pay,stats,opt){
  return {complete:true,chosen:null,binary}
 }
 
+
+// Positive unit exact rows are a projection onto the existing ORIGINAL
+// sparse cover receiver. One returned projected witness is a candidate,
+// never an assertion that all other lifts are absent. Charge the donor
+// online through its externalPay callback; no reserve/reimburse loophole.
+function positiveHallProjection(n,rows,matching,pay,stats,opt){
+ let post=[],vars=new Set();for(const R of rows){pay();if(R.base!==0)continue;let a=[],ok=true;for(const [i,v] of R.d){pay();if(v===0)continue;if(v!==1){ok=false;break}a.push(i)}if(!ok||!a.length)continue;post.push(a);for(const i of a){pay();vars.add(i)}}
+ if(!post.length)return null;
+ let ids=[...vars],ix=new Map(),cols=Array(ids.length).fill(0n),W=1+Math.ceil((post.length+ids.length)/32);pay(ids.length);
+ for(let j=0;j<ids.length;j++){pay();ix.set(ids[j],j)}
+ let P={status:"ADMITTED",ids:ids.map(i=>i+1),cols,rows:post.map((a,r)=>a.map(i=>{pay(W);cols[ix.get(i)]|=1n<<BigInt(r);return i+1}))};pay(ids.length);
+ let cap=opt.projectionCap??1000000;ck(Number.isSafeInteger(cap)&&cap>=0,"positive projection cap");
+ let z=require("./check_pnp_owner_partition_repair_20261210.js").sparseReopen(P,cap,1590369,false,10,24,null,{externalPay:pay});
+ stats.projectionWork=z.work;stats.projectionNodes=z.nodes;stats.projectionRows=post.length;
+ if(z.status!=="WITNESS")return null;
+ let x=Array(n).fill(0),mask=BigInt(z.witness);pay(n);for(let j=0;j<ids.length;j++){pay(W);x[ids[j]]=Number(mask>>BigInt(j)&1n)}
+ return matching(x)
+}
+
 function hallMaster(n,matching,cutFor,pay,stats,opt,seeds=[],preClauses=[]){
  let cuts=[],clauses=[],keys=new Set(),max=opt.masterNodes??4096,rounds=opt.hallRounds??128;
  ck(Number.isSafeInteger(max)&&max>=1&&max<=100000&&Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=4096,"Hall master limits");
@@ -214,6 +233,7 @@ function solve(k,T,A,p,q,initial,pay,opt={}){
  if(opt.hallMaster&&!deterministic){
   let I=opt.seedHall?incidenceHall(k,T,r,same,alt,region,n,pay):{cuts:[],rows:[]},binary=[];
   if(opt.affineHall&&I.rows.length){let z=affineHall(n,I.rows,I.cuts,matching,pay,stats,opt);if(z.complete)return z.chosen?replay(z.chosen):result("UNKNOWN",{reason:"exact incidence affine fibre exhausted"});binary=z.binary}
+  if(opt.coverProjection){let a=positiveHallProjection(n,I.rows,matching,pay,stats,opt);if(a)return replay(a)}
   let h=hallMaster(n,matching,C=>signedHall(k,T,r,same,alt,region,n,C,pay),pay,stats,opt,I.cuts,binary);
   return h.chosen?replay(h.chosen):result("UNKNOWN",{reason:h.reason})
  }
