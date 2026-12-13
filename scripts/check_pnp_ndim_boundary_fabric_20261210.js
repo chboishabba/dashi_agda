@@ -177,6 +177,13 @@ function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
  const W=1+Math.ceil((rows+cols.length)/32),all=(1n<<BigInt(rows))-1n;
  const limit=options.diagramNodes??32768;ck(Number.isSafeInteger(limit)&&limit>=2,"diagram node cap");
  let nodes=[null,null],unique=new Map(),memo=new Map(),hits=0,transitions=0,peakRoots=0;
+ const order=options.diagramOrder??"reverse-retire",ordinal=[],rank=Array(rows);
+ ck(["natural","retire","reverse-retire"].includes(order),"diagram row order");
+ if(order==="natural"){for(let r=0;r<rows;r++){pay();ordinal.push(r)}}else{
+  for(const g of groups)for(let t=g.ret;t;){pay(W);let b=t&-t;t^=b;ordinal.push(b.toString(2).length-1)}
+  if(order==="reverse-retire"){pay(ordinal.length);ordinal.reverse()}
+ }
+ ck(ordinal.length===rows,"diagram retirement order");for(let i=0;i<rows;i++){pay();rank[ordinal[i]]=i}
  const v=i=>i<2?rows:nodes[i][0];
  function make(r,a,b){pay();if(b===0)return a;ck(v(a)>r&&v(b)>r,"diagram order");let k=r+":"+a+":"+b,old=unique.get(k);
   if(old!==undefined){hits++;return old}if(nodes.length>=limit)throw "states";let i=nodes.length;nodes.push([r,a,b]);unique.set(k,i);return i}
@@ -191,16 +198,16 @@ function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
  function add(a,r){pay();if(!a)return 0;return cached("a:"+a+":"+r,()=>{let s=v(a);if(s>r)return make(r,0,a);let [,x,y]=nodes[a];if(s===r)return make(r,0,x);return make(s,add(x,r),add(y,r))})}
  // Retire a private row only if it is paid; forget its bit afterwards.
  function retire(a,r){pay();if(!a)return 0;return cached("r:"+a+":"+r,()=>{let s=v(a);if(s>r)return 0;let [,x,y]=nodes[a];if(s===r)return y;return make(s,retire(x,r),retire(y,r))})}
- function member(a,mask){while(a>=2){pay(W);let [r,x,y]=nodes[a],b=1n<<BigInt(r);if(mask&(b-1n))return false;if(mask&b){mask^=b;a=y}else a=x}pay(W);return a===1&&mask===0n}
+ function member(a,mask){while(a>=2){pay(W);let [r,x,y]=nodes[a],b=1n<<BigInt(ordinal[r]);if(mask&b){mask^=b;a=y}else a=x}pay(W);return a===1&&mask===0n}
  const B=BigInt(options.symbolicProfile?.boundary??0),target=options.symbolicProfile?.target??-1;
  ck(!(B&~all)&&Number.isInteger(target)&&target>=-1&&target<cols.length,"symbolic boundary admission");
- const retireRows=groups.map(g=>{let a=[];for(let t=g.ret&~B;t;){pay(W);let b=t&-t;t^=b;a.push(b.toString(2).length-1)}return a});
+ const retireRows=groups.map(g=>{let a=[];for(let t=g.ret&~B;t;){pay(W);let b=t&-t;t^=b;a.push(rank[b.toString(2).length-1])}return a});
  function run(pin){
   let root=1,stages=[root],pinned=false;
   for(let j=0;j<groups.length;j++){
    let g=groups[j],required=pin>=0&&g.vs.includes(pin);pay(1+g.vs.length);if(required)pinned=true;
    let next=required?0:root; // skip is legal until original row retirement
-   for(let i of required?[pin]:g.vs){pay();let z=root;for(let r of rsets[i]){pay();z=add(z,r);if(!z)break}next=join(next,z);transitions++}
+   for(let i of required?[pin]:g.vs){pay();let z=root;for(let r of rsets[i]){pay();z=add(z,rank[r]);if(!z)break}next=join(next,z);transitions++}
    for(let r of retireRows[j]){pay();next=retire(next,r);if(!next)break}
    root=next;stages.push(root);peakRoots=Math.max(peakRoots,nodes.length);
    if(!root)break
@@ -220,7 +227,7 @@ function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
   ck((seen&~B)===(all&~B)&&(run.pin<0||!!(w>>BigInt(run.pin)&1n)),"symbolic original replay");return {witness:String(w),paid:String(seen&B)}
  }
  let parent=run(-1),child=target>=0?run(target):null;
- let stat=()=>({diagramNodes:nodes.length,diagramHits:hits,diagramMemo:memo.size,diagramTransitions:transitions,diagramPeak:peakRoots});
+ let stat=()=>({diagramNodes:nodes.length,diagramHits:hits,diagramMemo:memo.size,diagramTransitions:transitions,diagramPeak:peakRoots,diagramOrder:order});
  if(options.symbolicProfile){
   let query=options.symbolicProfile.query,answer=null,childAnswer=null;
   if(query!==undefined){let b=BigInt(query);if(member(parent.root,b))answer=reopen(parent,b);if(child&&member(child.root,b))childAnswer=reopen(child,b)}
