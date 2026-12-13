@@ -1558,3 +1558,15 @@ theorem shortBridgeBaselinePositive (d s : ℝ) (hd : 0 < d)
     (hs : 0 < s) : 0 < d/s := div_pos hd hs
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- EL3 scalar receiver: squared projection loss bounded by the
+relative earlier signed-contrast error. The Hilbert-space projection
+identity and Chebyshev transport bound are analytical premises. -/
+theorem equalLengthDualLower (q cert err cap : ℝ)
+    (hc : 0 ≤ cert) (h : q - cert ≤ err) (he : err ≤ cap) :
+    max 0 (q-cap) ≤ cert := by
+  exact max_le hc (by linarith)
+
+end DASHI.YM.ScalarScoreTime

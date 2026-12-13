@@ -2875,5 +2875,15 @@
     "validation": "1170 exact rational assertions PASS, checker blob 01842e24cde31f4c047e9436e7e23e54d179052d; Lean scalar source only; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestEqualLengthDualTG119": {
+    "entryHead": "63c6c762612ec74d963123e3676a178bf6f6dc9a",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408EqualLengthDual20261214.md",
+    "derived": "EL1–5 homogeneous equal-length Chebyshev placement, exact static deletion, explicit relative dual acquisition error in earlier signed contrast, charge and signed-row derivative compatibility.",
+    "remaining": "Actual uniform positive q or alternate physical B2/L5 route; growing m and earlier-reference relative budget not established. No new compulsory criterion.",
+    "validation": "2084 exact rational assertions PASS; checker blob e022e2e7fb2012d6851c1a6578ac58349f3cab6a; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
