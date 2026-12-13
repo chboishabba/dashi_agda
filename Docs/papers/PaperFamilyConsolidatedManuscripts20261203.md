@@ -1,6 +1,12 @@
 # Consolidated publication manuscripts — 3 December 2026
 
 
+## 13 December — portfolio pass 67
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md): complete scalar energy-clock allocation, conditional Gevrey product, exact cubic repair norm, cyclotomic trace Parseval, constructive original cycle-witness reference and conditional retained-to-full floor. Specialist heads and host/physical acceptance distinguished. Historical and coauthored authority unchanged.
+
+
+
 ## 13 December — portfolio pass 66
 
 [Proof and source ledger](../proofs/Portfolio66SignedEnergyCircleProjectionCyclotomicTransversal20261213.md): signed full-interval energy, conditional finite Taylor transport, nearest circle repair, exact cyclotomic phase carrier and sharp independent-transversal saturation. TG107 physical transport and original symbolic continuation preserved. Actual LILA CPU campaign inspected, poor all-missing ablation quality retained. No new physical, native GPU, kernel or typeset acceptance.

@@ -178,4 +178,9 @@ The depth-dependent phase is retained before the fixed ternary DFT. One block us
 \subsection*{Portfolio pass 66: exact cyclotomic phase carrier}
 For $m=\lceil n/2\rceil$, let $z=\exp(2\pi i/3^m)$, $L=3^{m-1}$ and $\omega=z^L$. The monic relation $z^{2L}+z^L+1=0$ gives the free $\mathbb Z[\omega]$ basis $1,z,\ldots,z^{L-1}$ of $\mathbb Z[z]$. To multiply a coefficient at position $j$ by $z^q$, write $j+q=kL+t$ with $0\le t<L$; move it to $t$ and apply $\omega^k$, using $(a,b)\mapsto(-b,a-b)$. Thus integer-input unnormalized actual ramified Fourier coefficients admit exact arithmetic. Dense phase cost is $O(L)$ pair operations; coefficient bit lengths, storage, inverse denominators and native acceptance remain charged.
 
+
+
+\subsection*{Portfolio pass 67: normalized cyclotomic trace}
+Write $L=3^{m-1}$ and $c=\sum_{j<L}(a_j+b_j\omega)z^j$. The normalized field trace $\tau=\operatorname{Tr}/(2L)$ vanishes on $z^e$ unless $L\mid e$; otherwise it is one when $3L\mid e$ and $-1/2$ in the remaining cases. Hence $\tau(c\bar c)=\sum_j(a_j^2-a_jb_j+b_j^2)$. Phase shifts are isometries. Averaging ordinary finite Parseval over Galois embeddings gives $\sum_y\|F_nf(y)\|_{\rm tr}^2=|X_n|\sum_x\|f(x)\|_{\rm tr}^2$. This is a rational exact receiver, not a single-embedding physical norm or native performance claim.
+
 \end{document}

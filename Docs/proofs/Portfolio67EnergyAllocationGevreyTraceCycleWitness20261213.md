@@ -61,3 +61,10 @@ For x>=sqrt(gamma) trivial. q=1 trivial. Combine actual CU8 q<=sqrt(B_G V_f)+sqr
 ## 8. Verification
 
 Local Python timeout90 executed: 600 matroid intersection controls, 400 matching-support fixtures, 926 projected witness replays, 300 trace norm controls, 80 literal Parseval controls, 500 two-outcome controls, 500 energy allocation controls, 101 Gevrey combinatorial controls; 3407 counted controls/replays (not independent in the replay subset). Exact Git blob 23bf8206136d522ded4f34c4d6dc50bcf2b6fc8b. No Lean/Agda executable; no kernel/native/GPU/continuum replay, CI, TeX build or master mutation. All mathematical results are scoped analytical derivations, not peer-reviewed acceptance.
+
+
+## Final verification and owner addendum
+
+- Canonical [Paper11 13d94d17](https://github.com/chboishabba/dashi_agda/commit/13d94d17300e3bd7fea04ddfa78e14ea16b470bc) and [Pleccative 033683ba](https://github.com/chboishabba/dashi_agda/commit/033683bab431e50d0ece2e071fabf4c4c8569301) independently updated. Paper11 concurrent head c94b367d preserved by SHA-guarded manuscript append.
+- [Executed checker](../../scripts/check_portfolio67.py) Git blob 23bf8206136d522ded4f34c4d6dc50bcf2b6fc8b byte-identical to local execution. [Lean scalar candidates](../../Artifacts/portfolio/Portfolio67AllocationTrace.lean) source-written only. Both TeX bodies synchronized, not built. No master mutation or CI invocation.
+
