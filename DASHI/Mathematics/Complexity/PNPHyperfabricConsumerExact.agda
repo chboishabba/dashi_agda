@@ -1883,3 +1883,55 @@ module UnitProfileCut where
   forcedMassBound (cons no-no h) = forcedMassBound h
   forcedMassBound (cons no-yes h) = ≤-step (forcedMassBound h)
   forcedMassBound (cons yes-yes h) = s≤s (forcedMassBound h)
+
+
+-- Collective activation seam, not a paint-only seam.
+-- Donors: Dialectic27ThreeColourPantsSeamExact (9f1bbba7),
+-- TSFVOriginalHiddenHistoryFiltrationWeldExact (9f1bbba7),
+-- PNPF3CollectiveNormalExact, and MultiRowPayment above.
+-- One original right owner receives its staying slot or predecessor's
+-- advancing slot, exactly once. The common activation is forced by
+-- this payment condition, not assumed from the colour residual.
+module CollectiveActivationSeam where
+  stay : Bool → Bool
+  stay false = true
+  stay true = false
+
+  exactRightPayment :
+    ∀ {own predecessor} →
+    MultiRowPayment.JoinBit (stay own) predecessor true →
+    own ≡ predecessor
+  exactRightPayment {false} {false} MultiRowPayment.leftOnly = refl
+  exactRightPayment {false} {true} ()
+  exactRightPayment {true} {false} ()
+  exactRightPayment {true} {true} MultiRowPayment.rightOnly = refl
+
+  data Chain : Bool → Bool → Set where
+    nil : ∀ {a} → Chain a a
+    cons : ∀ {a b c} →
+      MultiRowPayment.JoinBit (stay a) b true →
+      Chain b c → Chain a c
+
+  sharedActivation : ∀ {a b} → Chain a b → a ≡ b
+  sharedActivation nil = refl
+  sharedActivation (cons h t) =
+    trans (exactRightPayment h) (sharedActivation t)
+
+-- The TSFV-style forward observation and terminal restriction must
+-- refer to the SAME original alternative, not independently selected
+-- witnesses. This is a computational fibre restriction, no physical
+-- time-reversal or quantum assertion.
+module CollectiveTwoBoundary (Original PairBoundary ColourBoundary : Set)
+  (pairRead : Original → PairBoundary)
+  (colourRead : Original → ColourBoundary) where
+
+  Complete (p : PairBoundary) (c : ColourBoundary) : Original → Set
+  Complete p c x = (pairRead x ≡ p) × (colourRead x ≡ c)
+
+  backwardRefinesForward :
+    ∀ p c → Bidi.FibreRefines (Complete p c) (λ x → pairRead x ≡ p)
+  backwardRefinesForward p c x h = proj₁ h
+
+  forwardRefinesBackward :
+    ∀ p c → Bidi.FibreRefines (Complete p c) (λ x → colourRead x ≡ c)
+  forwardRefinesBackward p c x h = proj₂ h
