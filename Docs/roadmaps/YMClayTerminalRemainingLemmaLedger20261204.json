@@ -2470,5 +2470,15 @@
     "validation": "78891 local checks including 42 numerical one-link quadratures; checker/SVG byte matches; visualization inspected; Lean source-written only.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestThermalBandCumulantsTG79": {
+    "entryHead": "f46428b9a0a5a9713908adf51f9f87aa2d6a39ea",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg79--complete-thermal-band-cumulants-all-path-fast-susceptibility-tail-and-excited-ward-transport",
+    "derived": "All fixed-order complete anchor thermal cumulants and adverse positive fourth derivative, uniform all-path fast geometric tail, original excited-density local derivative/actual Ward correction and instantaneous split TB1–7.",
+    "remaining": "Actual global mixed-density signed pairing and slow/near-time complete collective response, or direct marked physical common rate. No uniform real-axis continuation or bound of full adjacent-period ratio.",
+    "validation": "152734 exact local controls PASS; checker/SVG byte matches; visualization inspected; Lean source-written only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

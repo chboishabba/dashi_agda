@@ -790,3 +790,39 @@ theorem vacuumMixedCompensation (p q e Q : ℝ)
     _ ≤ (p-q)*(p+q-Q) := mul_le_mul_of_nonneg_left h3 (le_trans h1 h2)
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG79: fourth coefficient of a scalar log of a trace-exponential series. -/
+theorem thermalFourthConnectedCoefficient (t j m1 m2 : ℝ) :
+    24*(t*j/24+t^2*m2/8-(t*m1/2)^2/2) =
+      t*j+3*t^2*(m2-m1^2) := by ring
+
+/-- Exact variance coefficient from the original degree-twelve adjacency. -/
+theorem thermalBandFourthCoefficient :
+    (3:ℝ)*(12/84^2)=1/196 := by norm_num
+
+/-- Fast pair remainder with actual ordered thermal weights. -/
+theorem thermalFastPairRemainder (hi lo rem cap : ℝ)
+    (hl : 0 ≤ lo) (hord : lo ≤ hi) (hr : 0 ≤ rem)
+    (hcap : rem ≤ cap) :
+    0 ≤ (hi-lo)*rem ∧ (hi-lo)*rem ≤ hi*cap := by
+  have hhi : 0 ≤ hi := le_trans hl hord
+  constructor
+  · exact mul_nonneg (sub_nonneg.mpr hord) hr
+  · calc
+      (hi-lo)*rem ≤ hi*rem := mul_le_mul_of_nonneg_right (by linarith) hr
+      _ ≤ hi*cap := mul_le_mul_of_nonneg_left hcap hhi
+
+/-- TB3 keeps the signs of both fast tails. -/
+theorem thermalFastSignedRemainder (p n u : ℝ)
+    (hp : 0 ≤ p) (hp' : p ≤ 2*u)
+    (hn : 0 ≤ n) (hn' : n ≤ 4*u) :
+    -4*u ≤ p-n ∧ p-n ≤ 2*u := by constructor <;> linarith
+
+/-- TB5 scalar coefficient in the mixed derivative of the squared density. -/
+theorem thermalMixedDensityCoefficient (b x : ℝ) :
+    2*(2*b*x)^2+2*(5*b^2*x)=b^2*(8*x^2+10*x) := by ring
+
+end DASHI.YM.ScalarScoreTime

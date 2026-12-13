@@ -1436,3 +1436,110 @@ For general weights this negative magnitude is at least (p_0-p_*)(p_0-Q)chi_0, p
 The sign WC6 holds globally even on overshoots; the stronger explicit epsilon bound WC7 only for epsilon<=1/2. With delta=1-Q, p_0>=Q implies epsilon<=delta. Also delta<=2epsilon by Q>=p_0², so on delta<=d<1/2 the negative magnitude is at least c_G (delta/2)(1-2d)² F_sp/(1+b)². In the actual purity curvature delta''=2T Q(chi_T-chi_(2T))-Q(psi')², this provides a controlled negative term of size at least c_G T F_sp delta/(1+b)² on that region. Keep the other exact terms, and use WC6 globally, not an unproved bound on the extent of the region. This is a spectral decomposition of the SAME curvature as CE3, not another compensating term to add on top of CE3's negative tail: double counting would be wrong. The positive excited-excited and diagonal terms remain actual interacting quantities, and can cancel or dominate this negative lower bound (as at the known anchor). No integral upper bound at the isotropic endpoint obtained. The remaining task is to control the excess of the excited-sector response over this actual vacuum compensator, or directly pay P.408. No additional Ward or lower-susceptibility condition is required.
 
 Verification: [checker](../../scripts/check_ym_mixed_ward_compensation.py), local single-thread Python, 90s cap, 78891 checks PASS (78849 exact rational quaternion, original lattice incidence and spectral coefficients, 42 numerical one-link S^3 quadrature controls). Quadrature confirms the analytic moment identities on selected concentrations, not an equilibrium ensemble calculation. [Visualization](figures/YMMixedWardCompensation20261213.svg) rendered and inspected. Checker and SVG byte matched Git blobs 46088778f932c2739bcdf17889b8b35e224f9519 and d0b44ed30d50308a0110066a016ff2ee09e891d9. Lean scalar algebra source-written only, no kernel, CI, master mutation, independent acceptance or standards certification. B2/L5 OPEN, both Clay flags false.
+
+
+## TG79 — complete thermal band cumulants, all-path fast susceptibility tail and excited Ward transport
+
+13 December 2026. Johl Brown/DASHI, ChatGPT-assisted. Entry #1589 f46428b9. Recovered TG77–78, [P.28 P.103–106](YMClayTerminalGroupedAnchorResponse20261207.md), [Slab §§24.1–25.2](YMClayTerminalSlabSameHCurvature20261204.md), [P.29 W8/P.113 and actual complete thermal anchor](YMClayTerminalPeriodicThermalMarkWeld20261207.md), [P.49](YMClayTerminalSignedPlaquetteSusceptibility20261207.md), P.50 and existing P.408. Important audit: ALL fixed-order vacuum-subtracted connected grouped log-transfer jets at the electric anchor, with bounds C_k b^(k-1), were ALREADY derived in P.105–106. Their conversion to the complete excited thermal distribution is a different calculation; no inference of uniform real or complex continuation from those jets. Preserve classical Kato spectral transport, compact Wilson/Peter-Weyl, linked-cluster, cumulant, Haar differentiation, geometric-series and elementary trace-ideal attribution; separate JMD/meta-introspector/donor/reviewer provenance. This round works on the same CE2 signed susceptibility (not an extra terminal). No global physical gap claim.
+
+### 1. Actual all-order anchor thermal coefficients: connected cancellation is not thermal averaging
+
+Use the original fundamental SU2 temporal coupling b, spatial s, even spatial side N=2T>=6, even thermal period T, normalized electric convolution C on the physical invariant space. Set A_s=C^(1/2) exp(s B) C^(1/2), B the original spatial trace sum. Let k0(s) be its Perron value, r_i its vacuum-normalized eigenvalues, D_T=Tr[(A_s/k0)^T]-1. At s=0 the first excited band is precisely the F=3N^3 fundamental plaquette characters, eigenvalue q=(I_2(b)/I_1(b))^4. The remaining spectrum is <=r=max(t^6,u^4) as in P.29, t=I_2/I_1, u=I_3/I_1. On b->infinity, b=O(log T), q=1-6/b+O(b^-2), r<=1-9/b+O(b^-2). All existing hypotheses and same original geometry retained.
+
+Use the P.105 radial Kato frame on the continued q-band; denote its vacuum-subtracted log block by L(s). At the anchor L(0)=(log q)I. In addition to the existing first-order centre grading, the literal time-independent link flip z_i(x)=(-1)^(sum_(j<i) x_j) on the even spatial torus flips EVERY spatial plaquette trace, commutes with the temporal convolution and gauge projection, and acts as -I on the whole q-band, +I on the vacuum. It leaves temporal faces unchanged when lifted to the time cylinder. Thus A_(-s)=U A_s U*, and the uniqueness of radial parallel transport gives L(-s)=L(s) on this actual anchor band. No equality of eigenbranches at arbitrary interacting s assumed.
+
+By §24.2 and P.106, for each fixed j>=1, write the actual Taylor coefficients
+    L(s)=log(q) I + sum_(j>=1) s^(2j) L_(2j)/(2j)!,
+    L_2=G=d_self I+Delta(12 I+A),  ||L_(2j)||<=C_j b^(2j-1).
+Here A is the ORIGINAL spatial plaquette adjacency by shared link, degree 12, F vertices, d_self=-7b/60+O(1), Delta=b/84+O(1). All constants in fixed-order bounds independent of volume by the already-owned connected support compression. These are Taylor coefficients at zero; series convergence radius not claimed uniform.
+
+Write tr_F for trace divided by F, and z=s sqrt(T b). Coefficientwise at each fixed order,
+    T[L(z/sqrt(T b))-log(q) I]
+       = (z²/2) G/b + sum_(j>=2) z^(2j) O_j((b/T)^(j-1)).
+The remainders are operator-norm coefficient bounds, not a function approximation at fixed nonzero z. Taking the normalized matrix exponential and then its scalar logarithm preserves coefficientwise convergence, even if higher coefficients do not commute with G. For any fixed order the operations involve finitely many products and the normalized trace is bounded by the operator norm. This is the key difference between connected operator cancellation and thermal mixture cancellation.
+
+### 2. Pay the complete higher-band thermal derivative tail at every fixed order
+
+This step uses all actual states, not a first-band truncation assumption. P.29 already proves for m=ceil(A b log T), sufficiently large fixed A, Tr C^m<=2 and m<T. Take the complex disk |s|<=eta/(F b), with eta fixed sufficiently small. Since ||B||<=F, ||A_s-C||<=exp(F |s|)-1<=2 eta/b. On the circle |w|=rho=(q+r)/2, the normal anchor resolvent has norm <=C b because its spectrum is in [0,r] union {q,1}. For eta small the perturbed resolvent has the same order by the Neumann estimate. The enclosed analytic high spectral projection Q_hi(s) therefore satisfies
+    ||Q_hi(s) A_s^(T-m)|| <= C b rho^(T-m)
+by the Dunford integral. Schatten Holder gives
+    ||A_s^m||_1 <= ||A_s||_m^m <= exp(m F |s|) Tr C^m.
+The simple continued k0(s) lies within 2 eta/b of 1 by spectral inclusion for a bounded perturbation of a normal operator. Consequently the normalized high trace is bounded throughout the small disk by
+    |Tr[Q_hi(s)(A_s/k0(s))^T]|
+       <= C b rho^(T-m) exp(m F |s|) Tr C^m |k0(s)|^(-T).
+Here the scalar k0 is the analytic continuation, not a complex order maximum. Since rho/q<=exp(-c/b), rho^(-m)<=poly(T), and eta can be chosen to absorb the k0 factor into half of c, the ratio to F q^T is <=poly(T) exp(-c' T/b). Cauchy differentiation on a smaller disk costs at most a fixed-order factor (C F b)^j j!, still superpolynomially suppressed on the actual calendar. This extends the existing second-derivative high-tail payment to EVERY FIXED derivative order, retaining original gauge sector and multiplicities; no contour inside the high spectrum and no excited spacing inverse. The radius here shrinks with the full volume and gives no continuation to fixed nonzero z.
+
+### 3. Complete actual thermal distribution and surviving collective variance
+
+For fixed k let mu_k be the k-th moment of the adjacency spectrum per plaquette. On N>k, each moment is exactly the infinite-lattice closed k-walk count at a fixed plaquette: each adjacency step changes coordinates by at most one, so no nonzero winding can close a walk in fewer than N steps; cubic symmetry identifies orientations. Equivalently it is 1/3 times the constant Laurent coefficient of Tr[(H(k)^*H(k)-4I)^k], with H the actual link-face Fourier incidence of §24.3. Denote the limiting probability law of A by nu_A; it is supported on [-4,12]. This is the three-branch Fourier pushforward of normalized Brillouin torus measure, NOT a probability of original interacting configurations. Then normalized G/b has limiting law nu of g=(11+5 A)/420. In particular
+    E_nu g=11/420, Var_nu(g)=12/84²=1/588,
+    supp nu subset [-3/140,71/420].
+The variance is exact since tr_F A=0, tr_F A²=12; both signs occur at the actual k=0 and k=(pi,pi,pi) sectors, hence also in open momentum neighborhoods in the leading Fourier law.
+
+Let kappa_k(nu) be its ordinary cumulants, i.e. derivatives at zero of log integral exp(t g) dnu. The previous two sections prove, for the actual complete excited trace,
+    (partial_s^(2k) log D_T)(0)/(T b)^k
+        -> [(2k)!/(2^k k!)] kappa_k(nu)                 (TB1)
+for every fixed k>=1, with all odd derivatives zero. The log is legitimate on real s at each finite cutoff D_T>0; its Taylor coefficients are polynomials of the derivatives of D_T/D_T(0), whose high-band errors were paid above. The limiting coefficient generator is
+    Phi(z)=log integral exp(z² g/2) dnu(g).
+Only convergence of each fixed Taylor coefficient of log[D_T(z/sqrt(Tb))/D_T(0)] to that of Phi is asserted, not convergence of functions on any nonzero interval. The exact geometry gives first eight adjacency moments after mu_0=1:
+    mu_1..8 = 0,12,40,508,3800,38056,357168,3584892.
+Cumulants kappa_1..8(A) = 0,12,40,76,-1000,-17544,-102032,1665996. Independent exact graph and Laurent calculations agree.
+
+In particular for the actual normalized whole band, the exact fourth derivative contribution is
+    partial_s^4 log D_T(0)
+      = T tr_F L_4 + 3 T² Var_trF(G) + o(T^-j)
+      = 36 T² Delta² + O(T b³) + o(T^-j)              (TB2)
+for every fixed j in the high-tail error (the stated O(T b³) is the actual connected fourth operator term). This follows by expanding tr_F exp(T[s²G/2+s^4 L_4/24+...]) and its scalar log to fourth order. Therefore
+    partial_s^4 log D_T(0) / (T² b²) -> 1/196.
+At the same spatial side use D_(2T) and the exact identity delta=(2D_T+D_T²-D_(2T))/(1+D_T)². At zero D_T is superpolynomially small, D_(2T)/D_T is q^T times 1+superpoly error, and every fixed normalized trace jet of the two factors is polynomially bounded by the argument above. Hence every fixed derivative of log(delta/(2D_T)) at zero is superpolynomially small, and TB1–2 apply to log delta too. CE2 gives
+    partial_s² (E_exc-N_vac)(0) = 36 T Delta² + O(b³) + o(T^-j),
+in addition to the already-paid positive value 11b/420+O(1) of the excess at zero. This is a real amplification by thermal mode selection, not a residual volume-extensive disconnected vacuum coefficient. A proposed complex analytic upper bound of order T b on (log D_T)'' in a disk radius c/b uniform in volume is incompatible with TB2 by Cauchy, which would bound its second derivative by O(T b³), whereas T/b->infinity. Do not infer from this a failure of any real-axis bound or of the physical gap. The full real interacting continuation is not a finite-order Taylor problem. Phi is a visualization/generator of the known jets; Jensen gives Phi(z)>z² E g/2 for real z!=0, since g has positive variance. No use of Phi as the actual physical path.
+
+### 4. Actual all-coupling fast virtual tail in the connected CE2 score
+
+At every fixed cutoff, s in [0,b], use the full excited mixture omega_i=r_i^T/D_T, i>0, as in CE2. For an unordered excited pair orient r_i>=r_j, and if r_i>0 put q_ij=r_j/r_i. For q_ij<1 its exact coefficient is
+    k_ij=(omega_i-omega_j)(1+q_ij)/(1-q_ij).
+Repeated eigenvalues retain the polynomial coefficient T(omega_i+omega_j), no division by a spacing. Pairs of two zero eigenvalues vanish for T>=2. The vacuum coefficient remains (1+omega_j)(1+r_j)/(1-r_j). Define fast pairs by q_ij<=alpha=e^-h with h>0, vacuum-fast pairs by r_j<=alpha. For each fast coefficient replace (1+q)/(1-q) by 1+2 sum_(n=1)^m q^n, keeping its actual multiplying weights. All soft/repeated pairs and diagonal variance untouched. The exact geometric remainder is 2 q^(m+1)/(1-q). Let E_exc^(m)-N_vac^(m) be the resulting approximation to CE2, NOT a modified physical transfer. Positive excited tail is bounded by
+    0<=E_exc-E_exc^(m)<=2 ||B||² alpha^(m+1)/(1-alpha),
+since omega_i-omega_j<=omega_i and sum_i omega_i sum_j |B_ij|²<=||B||². The negative vacuum tail has magnitude <=4 ||B||² alpha^(m+1)/(1-alpha), using 1+omega_j<=2 and sum_j |B_0j|²<=||B||². In particular
+    -4 ||B||² alpha^(m+1)/(1-alpha)
+       <= (E_exc-N_vac)-(E_exc^(m)-N_vac^(m))
+       <= 2 ||B||² alpha^(m+1)/(1-alpha).              (TB3)
+No division by small D remains and the bound holds across overshoots, energy crossings and all s. For h=(1+b)^(-2), m=ceil((1+b)^2 log² T), original ||B||<=F, the error is <=C F² (1+b)^2 exp(-log² T), so integration of T(b-s) against it on 0<=s<=b is superpolynomially small on the admitted calendar. This is an actual uniform tail payment for the full connected log D curvature and its integrated response, not a separate gap criterion. The geometric terms kept are spectral time powers over a window of at most m, whose physical length a m tends to zero at fixed Ta. The pair selectors are spectral, NOT local path marks or a claim that their selected near-time sums can be evaluated using a spatially independent Gibbs law. Fast near-time/contact terms and the whole slow sector are still in the exact signed problem. WC6–7 continue to give the original nonpositive compensation; do not add TB3 as another negative contribution or drop the near-time terms.
+
+### 5. Carry the actual excited relative density through the SAME mixed Ward probes
+
+This addresses the defect in using TG78 vacuum Haar-centering directly under an excited weighting. Use the actual stationary middle-slice probability pi=h0² dm, with h0 the positive normalized Perron function. For normalized real eigenfunctions psi_i of the actual K_s, put f_i=psi_i/h0, r_i>0. The vacuum ground-transformed one-step row P(x,dy) has invariant pi and P f_i=r_i f_i. The unnormalized raw row is the original temporal product convolution gauge-integrated against M_s(y) h0(y), M_s=exp(sB/2), with all temporal gauge links included as auxiliary row variables. The spatial endpoint factor M_s(x) cancels in row normalization; do NOT differentiate a frozen vacuum density without this normalization. The row on (y,g) before integrating temporal gauge g is proportional to prod_e k_b(x_e^-1 g_tail y_e g_head^-1) M_s(y)h0(y) with original Haar references. At fixed y,g the raw log score a_e for a unit imaginary-quaternion derivative of one boundary link is in [-b,b] and distinct links have zero mixed raw log derivative. Consequently the first normalized row-density derivative divided by the row density is a_e-E_x a_e, bounded by 2b, and the distinct-link mixed derivative divided by density is
+    (a_u-E_x a_u)(a_v-E_x a_v)-Cov_x(a_u,a_v),
+bounded by 5b². Both have conditional mean zero. These bounds use the ACTUAL original Wilson product before gauge integration and hold even with arbitrary positive vacuum boundary factor; no conditional spatial independence of y asserted.
+
+Differentiate r_i f_i(x)=E_x f_i(y) at fixed s. Subtract E_x f_i(y) in either differentiated expectation. Jensen/CS and stationarity give int Var_x(f_i(y)) pi(dx)=1-r_i². Therefore for each actual spatial link derivative D and distinct-link pair D_u,D_v (unit fixed generators),
+    ||D f_i||_(2,pi) <= 2b sqrt(r_i^-2-1),
+    ||D_u D_v f_i||_(2,pi) <= 5b² sqrt(r_i^-2-1).      (TB4)
+These are per-stencil bounds, not an all-link Fisher sum. At finite cutoff positive smooth kernels ensure the relevant nonzero eigenfunctions and vacuum are smooth. For the complete normalized excited diagonal mixture R(x)=sum_(i>0) omega_i f_i(x)², T>2, zero eigenvalues have zero weight. Put
+    A_T=D_(T-2)/D_T-1=sum_(i>0) omega_i (r_i^-2-1)>=0
+on SAME spatial box and transfer. Summing the product-rule derivative estimates in L1(pi), using sum omega=1 and Jensen, yields
+    ||D R||_1 <= 4b sqrt(A_T),
+    ||D_u D_v R||_1 <= b²(8 A_T+10 sqrt(A_T)).         (TB5)
+Justification of infinite sums: the displayed weighted L1 derivative bounds are summable at T>2 with trace-class powers on admitted T>=4; finite sums converge in these weighted local Sobolev norms, and pi is a smooth strictly positive density at fixed cutoff. The complete thermal mixture is retained. For a separately normalized nonempty physical soft submixture r_i>=exp(-a M), A_T in its bounds is replaced by its conditional average <=exp(2a M)-1. Its fixed-stencil derivatives vanish as O(b sqrt(a)) and O(b² sqrt(a)) on logarithmic b with fixed M. This does NOT control the occupation of the complement or the full mixture ratio A_T, and these are microscopic derivatives, not physical-volume bounds.
+
+Lift R pi to the actual stationary extended triple by multiplying its original law mu_0 by R(X_0), so the excited slice expectations are exact. This is a different history extension from both W8's signed closure and its positive periodic diagonal lift; no claim of an actual excited path law. With TG78 h_p=exp(S) sum D_u^a D_v^d[exp(-S) M_ad] and x_q original spatial plaquette trace, twice integrating by parts on the original stationary triple gives the exact centered pairing
+    Cov_R(h_p,x_q) = 1_(p=q) E_R[2+x_p²]
+      + E_0 sum_(a,d) M_ad [
+          (D_u^a D_v^d R)(x_q-E_R x_q)
+          +(D_u^a R) D_v^d x_q +(D_v^d R) D_u^a x_q ].   (TB6)
+The subscript R refers to THIS weighted lift. In particular the density Hessian term remains even when q is disjoint from both varied links. The first-density-derivative terms are supported on the bounded incidence of the two varied links; with arbitrary real coefficient profiles w,v on spatial faces, their contribution to Cov_R(sum w_p h_p, B_v) is bounded by C b sqrt(A_T) ||w||_2 ||v||_2 by TB5 and bounded row/column sums of the incidence, using |M_ad|<=1, |D x_q|<=1. The other contribution is the actual global signed pairing
+    E_0 [(B_v-E_R B_v) sum_(p,a,d) w_p M_ad D_u^a D_v^d R].
+TB5 gives a fixed-pair bound but does not control the full sum at physical volume. In particular even when soft-state local errors vanish, there can be many coherently correlated pairs. This is the precise additional Ward term to retain, not an excuse to apply vacuum conditional centering to excited eigenstate densities. No uniform collective Gram upper under the excited lift follows from the vacuum bound alone.
+
+For explicit attachment to CE2, separate its instantaneous part without dropping any excited-vacuum transition. Write Var_e(B),Var_0(B) for actual excited and vacuum diagonal slice variances, V_diag=sum omega_i (B_ii-m_e)^2. Then the exact difference is
+    E_exc-N_vac = Var_e(B)-Var_0(B)+(T-1)V_diag
+      +sum_(0<i<j) [k_ij-(omega_i+omega_j)] |B_ij|²
+      -sum_(j>0) [(1+omega_j)((1+r_j)/(1-r_j)-1)+2 omega_j] |B_0j|².   (TB7)
+Indeed expand the two slice variances; the excited one includes omega_j |B_0j|² and the vacuum one includes |B_0j|². The excited noncontact coefficient is the positive finite geometric sum 2 sum_(n=1)^(T-1) r_i^(T-n)r_j^n/D_T. TB6 is an exact Ward correction for the positive excited slice measure in this split, not an estimate of the whole temporal susceptibility. TB3 controls the fast virtual remainder in the unsplit same CE2. No double counting CE1, CE3, WC6, TB7. The instantaneous covariance difference, surviving global mixed-density pairing and actual coherent slow temporal contribution still need their signed bound. No need for a separate all-order anchor-jet, all-link Fisher, or excited Ward lower-frame terminal if direct P.408 is paid.
+
+### 6. Verification, limits and next exact mathematical payment
+
+The [checker](../../scripts/check_ym_thermal_band_cumulants.py) ran locally single-thread, timeout 90s, 152734 exact rational/integer/SymPy controls PASS. Literal even-torus center flip and original plaquette incidence, independent lattice-walk and Laurent moments through order eight, scalar cumulants, noncommuting block Taylor coefficients, fast geometric tails, normalized-row score identities/CS bounds and actual adjacent-period occupation algebra tested. Initial scalar-log fixture used an empty integer sum divided as a float; corrected to an explicit rational zero before final run. [Visualization](figures/YMThermalBandCumulants20261213.svg) rendered, wording corrected and final render inspected; numerical 40³ Fourier grid with three branches and approximate jet-generator samples, not continuous Wilson or real coupling-path integration. Executed checker and inspected SVG byte-match f49814491573f39d72fbd8ae1859ad47a212be45 and b584c121a51027615043088dcf0aa24523b90cb5. Existing Lean arithmetic owner extended with actual source-written proof bodies (not kernel-executed). No new axioms, subagents, CI, master mutation, independent proof acceptance or standards certification.
+
+TG79 advances the requested excess at the actual source: every fixed order of the complete anchor thermal jets has a new leading cumulant evaluation, including the unavoidable positive fourth-order thermal amplification; the entire fast relative-energy geometric tail is paid globally after physical volume; and the actual excited weighting is transported through the existing Ward probes with local derivative bounds and its nonlocal correction exposed. It does not establish uniform real-axis continuation, small A_T, slow or near-time signed compensation, or an upper bound on the complete physical integral. The highest priority is the actual interacting signed residual in CE2/CE3 with these paid pieces removed, including the mixed-density pairing if using Ward control; or direct fixed-smear common-rate P.408. Preserve all earlier limitations; no compulsory new gates. B2/L5 OPEN, both Clay flags false.

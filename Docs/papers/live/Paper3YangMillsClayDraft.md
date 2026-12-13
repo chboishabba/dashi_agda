@@ -4406,3 +4406,8 @@ Entry #1589 c8d7a43d. [Analytical owner](../../physics/YMClayP408RetainedBridgeA
 ### TG78 — uniform mixed Ward compensator
 
 [Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg78--uniform-anisotropic-mixed-ward-lower-bound-and-actual-negative-vacuum-mixing). Original SU2 one-link Haar force fourth moment <=15R²; squared mixed opposite-edge Ward payer 2+x_p² yields uniform all-path variance lower and actual vacuum susceptibility >=c F_sp/(1+b)². Exact short/doubled vacuum-mixed coefficient nonpositive globally and Q-weighted magnitude >=epsilon(1-2epsilon)² chi_0 for epsilon<=1/2. Retain full positive excited/diagonal response and avoid double counting CE3. 78891 local controls PASS, 42 numerical, Lean source-written only; physical signed integral and both flags remain open/false.
+
+
+### TG79 — complete thermal band cumulants and excited Ward transport
+
+[Analytical owner](../../physics/YMClayP408RetainedBridgeAmplification20261210.md#tg79--complete-thermal-band-cumulants-all-path-fast-susceptibility-tail-and-excited-ward-transport). Existing all-fixed-order connected anchor operator cancellation does not imply uniform thermal curvature: TB1–2 pay complete log D/log purity fixed-order leading cumulants and fourth derivative ~T²b²/196, with original higher-band multiplicities superpolynomially suppressed at each fixed order. TB3 pays the full fast geometric tail of CE2 globally after volume. TB4–7 carry the actual excited slice density through the same Ward probes, giving local derivative bounds by D_(T-2)/D_T-1 while retaining the signed mixed-density and slow collective pairing. Not real-axis continuation or a gap. 152734 exact checks PASS, Lean source-written only; both Clay flags false.
