@@ -44,3 +44,9 @@ Use current specialist ER5–6 and DR6–7. At finite cutoff assume the transpor
 
 ## 8. Verification
 Local Python/SymPy exact controls executed under timeout90: 45 actual cubic triples, rank21, Gram multiplicities 1/20/6, all 21 Smith factors units; 13 distinct length-three zero suffixes/78 pair distinguishability; 1404 rational allocation deficits; 600 matching decomposition and 600 quotient-compression checks (173 rank-one admissions, 470 multi-SCC). Local executed script Git blob 43ab3ce6331b6519f30ec05192d789058558e0cd. No Agda/Lean executable found; no kernel or native replay, CI, TeX build or master mutation. Analytic statements derived above, not independently peer reviewed.
+
+
+## Final reconciliation
+
+[Canonical Paper11 ff6f420f](https://github.com/chboishabba/dashi_agda/commit/ff6f420f267713454da0628f653231c153cc65fb) and [Pleccative df15fd79](https://github.com/chboishabba/dashi_agda/commit/df15fd79d7080552d9ed3ac26767f8bf8dae40cc) updated; concurrent Paper11 head d8bcb813 preserved. [Executed checker](../../scripts/check_portfolio63.py) exact blob 43ab3ce6331b6519f30ec05192d789058558e0cd; its local outputs reported in section 8. [Lean candidates](../../Artifacts/portfolio/Portfolio63AllocationMinimalCarry.lean) source-written only. TeX synchronized, not built. Carry visualization generated and inspected locally, not committed. No CI or master mutation.
+

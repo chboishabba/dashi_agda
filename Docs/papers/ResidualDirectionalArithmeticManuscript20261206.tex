@@ -154,4 +154,9 @@ These are noncanonical abstract isomorphisms. The exponent is $3^{\lceil n/2\rce
 \subsection*{Portfolio pass 62: coherent ramified carry}
 In the selected actual block chart, $D(u,v)=(u+v,-u+2v)$ and the balanced digit $d$ is the residue of $u+v$ modulo three. From incoming carry $c$, put $z=c+(a+b)(1,0)$, choose $d$ by this residue, and set $c'=D^{-1}(z-d(1,0))$. The identity $z=d(1,0)+Dc'$ telescopes over any depth. The reachable carry set is zero and the signed pairs $(0,1),(1,0),(1,1),(2,1),(2,2),(3,2)$: thirteen states, with exact closure under all nine digit pairs. The terminal carry is discarded only by quotient projection. No full native transform or original reel semantics follows.
 
+
+
+\subsection*{Portfolio pass 63: minimality and parallel composition}
+From each reachable carry, feed three zero input pairs. The resulting words distinguish all thirteen carries (three distinct prefixes at length one, nine at length two, thirteen at length three). Thus any deterministic causal synchronous transducer for this selected chart needs at least thirteen states; the existing one attains that bound. For known input words, entering carry $c_i=(T_{i-1}\circ\cdots\circ T_0)(0)$ can be computed by an associative prefix scan of fixed thirteen-entry transition maps, with linear work and logarithmic parallel depth. This is a scoped algorithmic bound, not native GPU execution or a lower bound for other charts.
+
 \end{document}

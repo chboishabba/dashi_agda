@@ -1,6 +1,12 @@
 # Consolidated publication manuscripts — 3 December 2026
 
 
+## 13 December — portfolio pass 63
+
+[Actual cubic incidence, minimal carry and component reachability](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md) reconciles the complete confirmed portfolio. Original NS allocation stability, conditional spatial wall reconstruction and analytic angle continuation retain their hypotheses; source-specific finite symmetry and exact projected matching are not physical or universal complexity closure. Canonical Paper11/Pleccative updated separately. Historical and collaborative authority unchanged.
+
+
+
 ## 13 December — portfolio pass 62
 
 [Source-specific proof ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md): energy-resolved helicity atom, explicit conditional F8 cutoff, literal 27 minuscule incidence, actual coherent 13-state carry and simultaneous matching-character affine hull. Canonical Paper11 and Pleccative updated separately. Historical source-intake and collaborative ESD boundaries preserved. No physical, kernel or typeset promotion.
