@@ -296,14 +296,20 @@ def test_persistent():
     assert delta['retained']==1 and delta['created']==1
     assert [receiver.count(t) for t in targets]==[1,1,0]
     insertion = receiver.constraint_checks-before
+    cold = PersistentPrefixReceiver(receiver.packet)
+    assert [cold.count(t) for t in targets]==[1,1,0]
+    assert cold.constraint_checks==cold_checks+insertion
     assert receiver.reopen(targets[1])[0]==targets[1]
     before = receiver.constraint_checks
     assert receiver.acquire_update(base,cap=1)['retired']==1
     assert [receiver.count(t) for t in targets]==[1,0,0]
+    assert receiver.reopen(targets[0])[0]==targets[0]
+    assert receiver.reopen(targets[1]) is None
     assert receiver.constraint_checks==before
     before = receiver.constraint_checks
     assert receiver.acquire_update(two,cap=2)['reused']==2
     assert [receiver.count(t) for t in targets]==[1,1,0]
+    assert receiver.reopen(targets[1])[0]==targets[1]
     assert receiver.constraint_checks==before
     epoch=receiver.epoch; keys=set(receiver.live)
     try: receiver.acquire_update(two,cap=1)
@@ -311,7 +317,7 @@ def test_persistent():
     else: raise AssertionError('incomplete update accepted')
     assert receiver.epoch==epoch and set(receiver.live)==keys
     assert receiver.count(())==2*3**48
-    print('PASS 96-trit update: initial',cold_checks,'checks; insert',insertion,'new checks; delete/reinsert 0; budget refusal',flush=True)
+    print('PASS 96-trit update: initial',cold_checks,'checks; insert',insertion,'new checks vs',cold.constraint_checks,'cold; delete/reinsert 0; budget refusal',flush=True)
 
 
 if __name__ == '__main__':
