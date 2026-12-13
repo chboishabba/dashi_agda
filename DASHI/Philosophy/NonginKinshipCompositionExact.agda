@@ -1,0 +1,249 @@
+module DASHI.Philosophy.NonginKinshipCompositionExact where
+
+-- Johl Brown / DASHI, ChatGPT-assisted, 2026-12-13.
+-- Original nongin 1+1 / 3=(1+1)+1 readings and the existing three-role
+-- FamilyDecimalMonsterCrossPollination owner motivate these structural tests.
+-- No normative family form, empirical relationship outcome, or cultural
+-- authority follows. See NonginKinshipComposition20261213.md.
+
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; true; false)
+open import Agda.Builtin.Nat using (Nat)
+open import Data.Empty using (⊥)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+import DASHI.Foundations.FamilyDecimalMonsterCrossPollination as Family
+import DASHI.Philosophy.NonginRetainedCompletionSeamExact as N
+import DASHI.Philosophy.TopologyChangeCriteria as Top
+
+------------------------------------------------------------------------
+-- The original three-role chart is a local role assignment, NOT three
+-- necessarily distinct people and not a complete family ontology.
+------------------------------------------------------------------------
+record SupportChart (Person : Set) : Set where
+  constructor chart
+  field
+    personAt : Family.FamilyRole → Person
+
+open SupportChart public
+
+twoSupportChart : ∀ {Person : Set} → Person → Person → Person → SupportChart Person
+twoSupportChart a b c = chart (λ
+  { Family.parentRoleA → a
+  ; Family.parentRoleB → b
+  ; Family.childRole → c })
+
+------------------------------------------------------------------------
+-- Shared identity gluing: S is the explicitly identified overlap.
+-- L and R are the remaining distinct people. No inferred name matching.
+-- This is the split-inclusion pushout, with pointwise universal property.
+------------------------------------------------------------------------
+module SharedUnion (S L R : Set) where
+
+  data Person : Set where
+    shared : S → Person
+    leftOnly : L → Person
+    rightOnly : R → Person
+
+  includeL : S ⊎ L → Person
+  includeL (inj₁ s) = shared s
+  includeL (inj₂ l) = leftOnly l
+
+  includeR : S ⊎ R → Person
+  includeR (inj₁ s) = shared s
+  includeR (inj₂ r) = rightOnly r
+
+  overlapMatches : (s : S) → includeL (inj₁ s) ≡ includeR (inj₁ s)
+  overlapMatches s = refl
+
+  mediate : ∀ {X : Set} → (S ⊎ L → X) → (S ⊎ R → X) → Person → X
+  mediate f g (shared s) = f (inj₁ s)
+  mediate f g (leftOnly l) = f (inj₂ l)
+  mediate f g (rightOnly r) = g (inj₂ r)
+
+  leftLaw : ∀ {X : Set} (f : S ⊎ L → X) (g : S ⊎ R → X) (x : S ⊎ L) →
+    mediate f g (includeL x) ≡ f x
+  leftLaw f g (inj₁ s) = refl
+  leftLaw f g (inj₂ l) = refl
+
+  rightLaw : ∀ {X : Set} (f : S ⊎ L → X) (g : S ⊎ R → X) →
+    ((s : S) → f (inj₁ s) ≡ g (inj₁ s)) →
+    (x : S ⊎ R) → mediate f g (includeR x) ≡ g x
+  rightLaw f g agree (inj₁ s) = agree s
+  rightLaw f g agree (inj₂ r) = refl
+
+  uniqueAt : ∀ {X : Set} (f : S ⊎ L → X) (g : S ⊎ R → X)
+    (h : Person → X) →
+    ((x : S ⊎ L) → h (includeL x) ≡ f x) →
+    ((x : S ⊎ R) → h (includeR x) ≡ g x) →
+    (p : Person) → h p ≡ mediate f g p
+  uniqueAt f g h l r (shared s) = l (inj₁ s)
+  uniqueAt f g h l r (leftOnly x) = l (inj₂ x)
+  uniqueAt f g h l r (rightOnly x) = r (inj₂ x)
+
+  -- Exact reconstruction of both source role assignments after gluing.
+  -- A local chart uses the appropriate injection, not a new person.
+  leftDistinct : (x y : S ⊎ L) → includeL x ≡ includeL y → x ≡ y
+  leftDistinct (inj₁ s) (inj₁ t) refl = refl
+  leftDistinct (inj₁ s) (inj₂ l) ()
+  leftDistinct (inj₂ l) (inj₁ s) ()
+  leftDistinct (inj₂ l) (inj₂ m) refl = refl
+
+  rightDistinct : (x y : S ⊎ R) → includeR x ≡ includeR y → x ≡ y
+  rightDistinct (inj₁ s) (inj₁ t) refl = refl
+  rightDistinct (inj₁ s) (inj₂ r) ()
+  rightDistinct (inj₂ r) (inj₁ s) ()
+  rightDistinct (inj₂ r) (inj₂ t) refl = refl
+
+data SupportPerson : Set where supportA supportB : SupportPerson
+data FirstChild : Set where firstChild : FirstChild
+data SecondChild : Set where secondChild : SecondChild
+
+module Siblings = SharedUnion SupportPerson FirstChild SecondChild
+
+siblingOne siblingTwo : SupportChart Siblings.Person
+siblingOne = twoSupportChart (Siblings.shared supportA)
+  (Siblings.shared supportB) (Siblings.leftOnly firstChild)
+siblingTwo = twoSupportChart (Siblings.shared supportA)
+  (Siblings.shared supportB) (Siblings.rightOnly secondChild)
+
+sharedFirstSupport : personAt siblingOne Family.parentRoleA ≡ personAt siblingTwo Family.parentRoleA
+sharedFirstSupport = refl
+
+sharedSecondSupport : personAt siblingOne Family.parentRoleB ≡ personAt siblingTwo Family.parentRoleB
+sharedSecondSupport = refl
+
+siblingsRemainDistinct :
+  personAt siblingOne Family.childRole ≡ personAt siblingTwo Family.childRole → ⊥
+siblingsRemainDistinct ()
+
+------------------------------------------------------------------------
+-- Generic grammar extension: two disjoint source networks plus an
+-- explicitly admitted relation. It preserves old paths and generates
+-- previously impossible cross-network paths. This is graph reachability,
+-- not a claim of change of arbitrary topological spaces.
+------------------------------------------------------------------------
+data Path {P : Set} (Edge : P → P → Set) : P → P → Set where
+  stay : ∀ {p} → Path Edge p p
+  step : ∀ {p q r} → Edge p q → Path Edge q r → Path Edge p r
+
+append : ∀ {P : Set} {E : P → P → Set} {p q r} →
+  Path E p q → Path E q r → Path E p r
+append stay q = q
+append (step e p) q = step e (append p q)
+
+module JoinNetworks {L R : Set} (EL : L → L → Set) (ER : R → R → Set)
+    (l : L) (r : R) (Admission : Set) where
+
+  data Old : L ⊎ R → L ⊎ R → Set where
+    oldL : ∀ {x y} → EL x y → Old (inj₁ x) (inj₁ y)
+    oldR : ∀ {x y} → ER x y → Old (inj₂ x) (inj₂ y)
+
+  data New : L ⊎ R → L ⊎ R → Set where
+    retained : ∀ {x y} → Old x y → New x y
+    partnerLR : Admission → New (inj₁ l) (inj₂ r)
+    partnerRL : Admission → New (inj₂ r) (inj₁ l)
+
+  side : L ⊎ R → Bool
+  side (inj₁ _) = false
+  side (inj₂ _) = true
+
+  oldSide : ∀ {x y} → Old x y → side x ≡ side y
+  oldSide (oldL e) = refl
+  oldSide (oldR e) = refl
+
+  oldPathSide : ∀ {x y} → Path Old x y → side x ≡ side y
+  oldPathSide stay = refl
+  oldPathSide (step e p) = trans (oldSide e) (oldPathSide p)
+
+  falseNotTrue : false ≡ true → ⊥
+  falseNotTrue ()
+
+  noOldCross : (x : L) (y : R) → Path Old (inj₁ x) (inj₂ y) → ⊥
+  noOldCross x y p = falseNotTrue (oldPathSide p)
+
+  retainPath : ∀ {x y} → Path Old x y → Path New x y
+  retainPath stay = stay
+  retainPath (step e p) = step (retained e) (retainPath p)
+
+  leftPath : ∀ {x y} → Path EL x y → Path Old (inj₁ x) (inj₁ y)
+  leftPath stay = stay
+  leftPath (step e p) = step (oldL e) (leftPath p)
+
+  rightPath : ∀ {x y} → Path ER x y → Path Old (inj₂ x) (inj₂ y)
+  rightPath stay = stay
+  rightPath (step e p) = step (oldR e) (rightPath p)
+
+  -- The new cross-family path is a composition of original paths and
+  -- one admitted seam. It is not freely adjoined for every pair.
+  cross : (a : Admission) → ∀ {x y} → Path EL x l → Path ER r y →
+    Path New (inj₁ x) (inj₂ y)
+  cross a p q =
+    append (retainPath (leftPath p))
+      (step (partnerLR a) (retainPath (rightPath q)))
+
+------------------------------------------------------------------------
+-- Two sibling groups, each with grandparents, caregivers and children.
+-- Edges are schematic undirected kinship connectivity, not actual care,
+-- authority, consent, legal status or biological claims.
+------------------------------------------------------------------------
+data LocalPerson : Set where
+  grandA grandB caregiverA caregiverB sibA sibB : LocalPerson
+
+data Kin : LocalPerson → LocalPerson → Set where
+  grandLinkA : Kin grandA caregiverA
+  grandLinkB : Kin grandB caregiverA
+  firstA : Kin caregiverA sibA
+  firstB : Kin caregiverB sibA
+  secondA : Kin caregiverA sibB
+  secondB : Kin caregiverB sibB
+  reverseKin : ∀ {x y} → Kin x y → Kin y x
+
+data FixtureAdmission : Set where admittedFixture : FixtureAdmission
+
+module Families = JoinNetworks Kin Kin sibA sibA FixtureAdmission
+
+otherSiblingToPartner : Path Kin sibB sibA
+otherSiblingToPartner = step (reverseKin secondA) (step firstA stay)
+
+partnerToGrand : Path Kin sibA grandA
+partnerToGrand = step (reverseKin firstA) (step (reverseKin grandLinkA) stay)
+
+newSiblingGrandPath : Path Families.New (inj₁ sibB) (inj₂ grandA)
+newSiblingGrandPath = Families.cross admittedFixture otherSiblingToPartner partnerToGrand
+
+oldSiblingGrandImpossible : Path Families.Old (inj₁ sibB) (inj₂ grandA) → ⊥
+oldSiblingGrandImpossible = Families.noOldCross sibB grandA
+
+-- Changing residence need not change kinship or any person's identity.
+data Home : Set where homeA homeB sharedHome : Home
+
+record ResidentialView (Person : Set) : Set where
+  constructor residence
+  field homeOf : Person → Home
+
+-- Birth/adoption/new support role needs its own evidence. A partnership
+-- does not construct this evidence or a new dependent person by itself.
+record DependentAdmission (Person : Set) (Evidence : Set) : Set where
+  field
+    supportingPerson : Person
+    admissionEvidence : Evidence
+
+-- New identity is a tagged extension, not a consequence of old token
+-- conservation. The old people retain exact identity.
+data ExtendedPerson (Person : Set) : Set where
+  earlier : Person → ExtendedPerson Person
+  newDependent : ExtendedPerson Person
+
+oldPersonReflects : ∀ {Person : Set} (x y : Person) →
+  earlier x ≡ earlier y → x ≡ y
+oldPersonReflects x y refl = refl
+
+newNotOld : ∀ {Person : Set} (x : Person) → newDependent ≡ earlier x → ⊥
+newNotOld x ()
+
+-- This operation consumes domain evidence, not the existence of a couple.
+admittedDependent : ∀ {Person Evidence : Set} →
+  DependentAdmission Person Evidence → ExtendedPerson Person
+admittedDependent a = newDependent
