@@ -114,7 +114,15 @@ function positiveHallProjection(n,rows,matching,pay,stats,opt){
  for(let j=0;j<ids.length;j++){pay();ix.set(ids[j],j)}
  let P={status:"ADMITTED",ids:ids.map(i=>i+1),cols,rows:post.map((a,r)=>a.map(i=>{pay(W);cols[ix.get(i)]|=1n<<BigInt(r);return i+1}))};pay(ids.length);
  let cap=opt.projectionCap??1000000;ck(Number.isSafeInteger(cap)&&cap>=0,"positive projection cap");
- let z=require("./check_pnp_owner_partition_repair_20261210.js").sparseReopen(P,cap,1590369,false,10,24,null,{externalPay:pay});
+ let z=null;
+ if(opt.symbolicProjection){
+  const allowance=Math.min(cap,opt.symbolicCap??300000),L=require("./check_pnp_ndim_boundary_fabric_20261210.js");
+  ck(Number.isSafeInteger(allowance)&&allowance>=0,"symbolic projection cap");
+  z=L.liveFold(post.length,cols,allowance,{symbolic:true,diagramOrder:opt.diagramOrder??"natural",diagramNodes:opt.diagramNodes??32768,externalPay:pay});
+  stats.symbolicWork=z.work;stats.symbolicStatus=z.status;stats.symbolicNodes=z.diagramNodes??null;
+  if(z.status==="WITNESS"){let x=Array(n).fill(0),mask=BigInt(z.witness);pay(n);for(let j=0;j<ids.length;j++){pay(W);x[ids[j]]=Number(mask>>BigInt(j)&1n)}let a=matching(x);if(a)return a}
+ }
+ z=require("./check_pnp_owner_partition_repair_20261210.js").sparseReopen(P,Math.max(0,cap-(stats.symbolicWork??0)),1590369,false,10,24,null,{externalPay:pay});
  stats.projectionWork=z.work;stats.projectionNodes=z.nodes;stats.projectionRows=post.length;
  if(z.status!=="WITNESS")return null;
  let x=Array(n).fill(0),mask=BigInt(z.witness);pay(n);for(let j=0;j<ids.length;j++){pay(W);x[ids[j]]=Number(mask>>BigInt(j)&1n)}
@@ -353,7 +361,7 @@ function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
  let spent=0,stop=Symbol(),limit=opt.regionalCap??300000,maxStates=opt.regionalStates??4096,Bmax=opt.regionalBoundary??6;
  ck(Number.isSafeInteger(limit)&&limit>=0&&Number.isSafeInteger(Bmax)&&Bmax>=0&&Bmax<=20,"regional budget");
  let charge=(v=1)=>{if(spent+v>limit)throw stop;pay(v);spent+=v};
- let probes=0,pins=0,peak=0,profiles=0,closed=0,guarded=0,excluded=0;
+ let probes=0,pins=0,peak=0,profiles=0,closed=0,guarded=0,excluded=0,symbolicCalls=0,symbolicHits=0,contextCalls=0,contextHits=0;
  try{
   let idx=blockerIndex(rows,columns,charge);ck(idx!==null,"regional source width");
   function retire(i){for(let r of columns[i]){charge();covered.add(r);for(let j of idx.post[r]){charge();live.delete(j)}}}
@@ -366,7 +374,22 @@ function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
    for(let i=0;i<rr.length;i++){charge(W);map.set(rr[i],i);if(B.has(rr[i]))bs|=1n<<BigInt(i)}
    let cols=vv.map(i=>{let s=0n;for(let r of columns[i]){charge(W);s|=1n<<BigInt(map.get(r))}return s});
    let targetAt=vv.indexOf(target);charge(vv.length);probes++;
-   let z=require("./check_pnp_ndim_boundary_fabric_20261210.js").liveFold(rr.length,cols,limit-spent,{maxStates,order:"natural",profile:{boundary:bs,target:targetAt},externalPay:charge});peak=Math.max(peak,z.peak??0);
+   let L=require("./check_pnp_ndim_boundary_fabric_20261210.js");
+   if(opt.symbolicRegional){
+    symbolicCalls++;let z=L.liveFold(rr.length,cols,limit-spent,{symbolicProfile:{boundary:bs,target:targetAt,...(!B.size?{query:0n}:{})},diagramOrder:opt.diagramOrder??"reverse-retire",diagramNodes:opt.diagramNodes??32768,externalPay:charge});
+    if(z.status==="SYMBOLIC_PROFILE"&&z.productive&&z.inhabited&&z.childInhabited){
+     symbolicHits++;if(B.size)return {take:[target]};let w=BigInt(z.childAnswer.witness),take=[];for(let j=0;j<vv.length;j++){charge(1+Math.ceil(vv.length/32));if(w>>BigInt(j)&1n)take.push(vv[j])}closed++;return {take}
+    }
+    if(z.status==="SYMBOLIC_PROFILE"&&z.inhabited&&z.childInhabited&&B.size&&opt.symbolicRegionalContext){
+     let rv=[],cv=[...live],rx=new Map(),DI=[],ti=-1;charge(cv.length);
+     for(let r=0;r<rows;r++){charge();if(!covered.has(r)){rx.set(r,rv.length);rv.push(r)}}
+     let cc=cv.map((i,j)=>{charge();if(D.has(i))DI.push(j);if(i===target)ti=j;let m=0n;for(let r of columns[i]){charge(1+Math.ceil(rv.length/32));m|=1n<<BigInt(rx.get(r))}return m});
+     if(DI.length<cv.length){contextCalls++;let c=L.liveFold(rv.length,cc,limit-spent,{symbolicContext:{interior:DI,target:ti},diagramOrder:opt.diagramOrder??"reverse-retire",diagramNodes:opt.diagramNodes??32768,externalPay:charge});
+      if(c.status==="SYMBOLIC_CONTEXT"&&c.productive&&c.inhabited){contextHits++;return {take:[target]}}}
+    }
+    return null
+   }
+   let z=L.liveFold(rr.length,cols,limit-spent,{maxStates,order:"natural",profile:{boundary:bs,target:targetAt},externalPay:charge});peak=Math.max(peak,z.peak??0);
    if(z.status!=="PROFILE"||!z.parent.length||!z.child.length)return null;
    if(!z.productive){
     if(!opt.regionalGuard||!B.size)return null;
@@ -398,7 +421,7 @@ function regionalTransport(n,C,matching,pay,stats,opt,prefix=[]){
    for(let i of z.take){charge();selected.push(i);pins++;retire(i)}
   }
  }catch(e){if(e!==stop)throw e;return {chosen:null,selected}}
- finally{stats.regionalWork=spent;stats.regionalProbes=probes;stats.regionalPins=pins;stats.regionalPeak=peak;stats.regionalProfiles=profiles;stats.regionalClosed=closed;stats.regionalGuarded=guarded;stats.regionalExcluded=excluded}
+ finally{stats.regionalWork=spent;stats.regionalProbes=probes;stats.regionalPins=pins;stats.regionalPeak=peak;stats.regionalProfiles=profiles;stats.regionalClosed=closed;stats.regionalGuarded=guarded;stats.regionalExcluded=excluded;stats.regionalSymbolicCalls=symbolicCalls;stats.regionalSymbolicHits=symbolicHits;stats.regionalContextCalls=contextCalls;stats.regionalContextHits=contextHits}
 }
 
 function solve(k,T,A,p,q,initial,pay,opt={}){
