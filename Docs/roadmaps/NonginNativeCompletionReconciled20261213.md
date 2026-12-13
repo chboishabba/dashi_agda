@@ -1051,3 +1051,125 @@ changes, arbitrary nonlinear witness acquisition, resistant
 residual orbit decomposition, general H12/H15 cost and kernel
 acceptance remain open. No Agda/Lean available, no CI, native
 subagents, merge, master mutation, Clay or standards promotion.
+
+
+## Persistent native prefix fibres across source changes
+
+14 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry
+9c077b242da0d007adb2b98c7467d8871ea0150c. Reuse
+[ConsumerReductionDependencyReopeningExact](../../DASHI/Core/ConsumerReductionDependencyReopeningExact.agda),
+[AffectedDependencyClosureExact](../../DASHI/Core/AffectedDependencyClosureExact.agda),
+[AdaptiveConsumerModelLoopExact](../../DASHI/Core/AdaptiveConsumerModelLoopExact.agda)
+and the original [native affine packet owner](../../DASHI/Reasoning/AffinePacketQuotientAcquisitionExact.agda).
+No parallel acquisition architecture, new external research, master
+mutation or change to #1291. Existing attribution inherited.
+
+### Distinguish geometric retention from current generation
+
+A completed affine orbit packet is a disjoint union of cosets.
+Canonical geometry key consists of ambient dimension, full RREF of the
+translation row space, and base reduced modulo that row space, in
+the fixed original coordinate order. The canonical representative
+does not have to be the old word's endpoint. Equality of these keys
+means equality of actual affine sets; equality of cardinalities alone
+does not. A basis permutation or representative replacement within
+the coset leaves the key unchanged. The original independent basis
+and generator words are still retained by the source packet owner.
+
+For each canonical coset, cache a native address prefix's exact
+coefficient fibre independently of every other coset. The existing
+single-equation restriction is factored into restrict_fibre and shared
+by the original and persistent receivers. An empty prefix remains
+empty at all descendants of that coset. The aggregate prefix count
+is the sum of current live coset contributions, never a stale total
+from a previous inventory. A newly added coset requires only its
+own demanded coefficient restrictions. Removed cosets contribute
+nothing; an identical retired geometry may be restored from its
+cache without elimination. Retired geometry is not evidence of
+current inhabitation. Current paths always reopen through the
+CURRENT packet's witness method, not a historical signed word.
+Even reordering the same generators can change a word's meaning;
+the actual stale-word negative control demonstrates this.
+
+PersistentCosetGeometry.transfer proves transport of membership
+under subspace inclusion and a witnessed base shift. EqualGeometry
+supplies the two inclusions and base shifts. Its Slice retains the
+same fine vector and native prefix equality; empty-slice evidence
+also transports in the reverse direction. This is the constructive
+content of equality of canonical cosets, not a kernel-verified
+RREF implementation or cardinality theorem. CurrentPrefixReopen
+uses the actual current ContextDiagram, AddressPacket.Seed.Demand
+and current coset-to-reach witness; no previous path is used.
+PrefixDependencies instantiates the existing AffectedClosure
+owner: geometric change -> slice -> count/path; live inventory
+-> count/path; source-word change -> path. The last dependency
+alone does not invalidate geometry after actual geometry equality
+has been checked; a change to source geometry must separately
+mark the affected geometry and inventory.
+
+RemovedSeamFixture reuses the actual six-point native example.
+Remove the reflection arrow, retain the first-coordinate translation.
+Every old first-coordinate parent remains inhabited, but its former
+second child now has no current path (second coordinate invariant).
+The old path remains a valid historical witness in the old diagram.
+historyNotCurrentExistence retains both the old positive and the
+current negative result. No inference about real persons or
+physical systems from this finite mathematical fixture.
+
+### Implementation scope
+
+PersistentPrefixReceiver.install compares complete packet geometries
+and swaps the live inventory. acquire_update builds the new completed
+source packet BEFORE publication; cap exhaustion raises and leaves
+the previous epoch intact, not a certificate about the attempted
+new inventory. Installed packets must be immutable. Current chart
+order is fixed; a changed chart requires a new receiver. Retired
+geometry pool is presently unbounded; explicit memory policy is
+outstanding. Aggregate requests still visit all live cosets,
+and the update recomputes canonical geometry for all supplied
+cosets. No incremental source-group acquisition is claimed.
+Equal sets with different coset decompositions may not reuse their
+old slices: conservatively build the new cosets. Tested by replacing
+three singleton cosets with one translation coset of the same set,
+then restoring the original decomposition. No claim that this is
+the minimal possible reopening inside arbitrary changed affine
+partitions. Prefix equality does not determine a sufficient future
+observer unless its own consumer proof holds.
+
+### Executed verification
+
+[Existing prefix checker](../../scripts/check_hypervoxel_packet_prefix.py)
+extended at 352c74abe5e55488d4eb731c8983dc0c67977fae and
+e155a63ba827f04438d8c72c58a272b9fe8c55f7.
+Final executed Git blob eee0cafb3cb36dd7e6f9f4162d1fa908f19425c9
+matches committed content. Source commits
+136351c5e581cbf7abef21d3835b9c2e6d15ee74 and
+fe1d88551904b06c7d8b864f826cd1b57e0505cb.
+Local Python/Numpy 90s timeout PASS: complete previous prefix suite
+(286 small groups, 6,788 counts, 6,712 positive reopens, 76 absent
+prefixes, 2,072 parent-child checks; earlier 96-coordinate control)
+and 120 deterministic-seed 2D initial networks with 480 random
+insertion/reorder/removal/restoration operations, plus explicit
+decomposition control. 7,839 new prefix comparisons to both fresh
+receiver and explicit orbit, 7,538 current witness replays, 301
+empty prefixes. Old signed word after generator reversal fails to
+replay to its former target; current word succeeds with zero new
+coefficient constraints. 96-trit specimen: three requested full
+prefixes, 48 translation directions, one initial coset; initial
+98 coefficient checks, addition of a second coset 98 new vs 196
+from cold cache, removal and re-addition zero new checks. New
+positive and negative path checks after removal and restoration.
+Cap failure leaves previous epoch/live inventory intact. Local
+visual explanation generated and opened. No end-to-end runtime
+claim; coefficient checks exclude source acquisition, canonicalization,
+lookup, aggregate scanning, memory and witness replay. No subagents,
+CI, Agda/Lean kernel run, or merge.
+
+SourceBacked: same-geometry slice retention, current path reopening,
+dependency paths, actual removed-seam history/absence. Derived/executed:
+persistent per-coset prefix cache across completed source updates.
+Open: local acquisition of changed source group/residual orbit itself,
+cross-decomposition slice reuse, bounded cache/epoch lifecycle,
+arbitrary nonlinear compact witness acquisition, larger indexed
+history/time/overlap integration and kernel acceptance. No Clay
+or ISO/NIST certification.
