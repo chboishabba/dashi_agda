@@ -15,6 +15,11 @@ import DASHI.Foundations.Base369TriTruthField as F
 import DASHI.Mathematics.Complexity.PNPF3SyndromeBoundaryExact as V
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
 import DASHI.Reasoning.CoherentRetainedPacketExact as P
+open import Data.Empty using (⊥)
+import DASHI.Core.ConsumerGuidedReopenableRefinementExact as Guide
+import DASHI.Core.ConsumerIndexedResidualRefinementExact as Residual
+import DASHI.Core.AffectedDependencyClosureExact as Dependency
+
 
 -- Image of a restricted subspace, with actual preimage retained.
 restrictedImage : ∀ {A B : L.F3Space} →
@@ -557,3 +562,118 @@ module CosetOrbit {Context : Set} {Arrow : Context → Context → Set}
     U.appendPath p q ,
       trans (U.appendPathLaw D p q seed)
         (trans (cong (U.pathMap D q) ep) (trans (shift (base c i)) eq))
+
+
+------------------------------------------------------------------------
+-- TOE specialization: acquire one necessary distinguishing row from
+-- a forward or incoming-support defect. No second refinement ontology.
+-- Reuse the original consumer-guided strict refinement and residual
+-- repair owners. The matrix receiver discovers v and the separating
+-- row by elimination; these proofs do not assume fine enumeration.
+------------------------------------------------------------------------
+module GuidedKernels {Context : Set} {Arrow : Context → Context → Set}
+    (space code : Context → L.F3Space)
+    (linear : ∀ {c d} → Arrow c d → L.F3LinearMap (space c) (space d))
+    (obs : (c : Context) → L.F3LinearMap (space c) (code c)) where
+
+  module K = Kernels space linear
+
+  old : K.Family
+  old c = L.kernel (obs c)
+
+  -- An acquired consumer row is a residual, not a new fine object.
+  -- The joint observer keeps the entire previous code unchanged.
+  guidedRow : (c : Context) {Outcome : Set}
+    (consume : L.Carrier (space c) → Outcome)
+    (v : L.Carrier (space c)) →
+    L.Member (old c) v →
+    (consume v ≡ consume (L.zero (space c)) → ⊥) →
+    Guide.ConsumerGuidedRefinement (L.apply (obs c))
+      (λ x → L.apply (obs c) x , consume x) consume
+  guidedRow c consume v hidden different =
+    Guide.consumerGuidedRefinement
+      (Guide.strictProjectionRefinement proj₁ (λ _ → refl)
+        v (L.zero (space c))
+        (trans hidden (sym (L.preservesZero (obs c))))
+        (λ eq → different (cong proj₂ eq)))
+      different
+
+  rowRepair : (c : Context) {Outcome : Set}
+    (consume : L.Carrier (space c) → Outcome) →
+    Residual.ResidualRepair (L.apply (obs c)) consume consume
+  rowRepair c consume = record { jointSufficient = λ x y eq → cong proj₂ eq }
+
+  -- Outgoing row: observing the target after transport is a declared
+  -- consumer. Every exact refinement contained in old must retain it.
+  forwardForced : (J : K.Family) → K.ExactFamily J → K.Included J old →
+    ∀ {c d} (a : Arrow c d) {v : L.Carrier (space c)} →
+    L.Member (J c) v → L.apply (obs d) (L.apply (linear a) v) ≡ L.zero (code d)
+  forwardForced J exact incl {c} {d} a {v} hv =
+    incl d (K.ExactFamily.forward exact a (v , (hv , refl)))
+
+  forwardWitness : ∀ {c d} (a : Arrow c d) (v : L.Carrier (space c)) →
+    L.Member (old c) v →
+    (L.apply (obs d) (L.apply (linear a) v) ≡ L.zero (code d) → ⊥) →
+    Guide.ConsumerGuidedRefinement (L.apply (obs c))
+      (λ x → L.apply (obs c) x , L.apply (obs d) (L.apply (linear a) x))
+      (λ x → L.apply (obs d) (L.apply (linear a) x))
+  forwardWitness {c} {d} a v hv nz =
+    guidedRow c (λ x → L.apply (obs d) (L.apply (linear a) x)) v hv
+      (λ eq → nz (trans eq
+        (trans (cong (L.apply (obs d)) (L.preservesZero (linear a)))
+          (L.preservesZero (obs d)))))
+
+  -- Incoming row: an annihilator of the ACTUAL restricted image is
+  -- a separator for the support obligation. Every exact refinement
+  -- contained in old is forced to keep its target kernel in that row.
+  backwardForced : (J : K.Family) → K.ExactFamily J → K.Included J old →
+    ∀ {c d} (a : Arrow c d) {Output : L.F3Space}
+    (row : L.F3LinearMap (space d) Output) →
+    ((x : L.Carrier (space c)) → L.Member (old c) x →
+      L.apply row (L.apply (linear a) x) ≡ L.zero Output) →
+    {v : L.Carrier (space d)} → L.Member (J d) v →
+    L.apply row v ≡ L.zero Output
+  backwardForced J exact incl {c} a row annihilates hv
+    with K.ExactFamily.backward exact a hv
+  ... | x , (hx , eq) =
+    trans (cong (L.apply row) (sym eq)) (annihilates x (incl c hx))
+
+  noIncomingSupport : ∀ {c d} (a : Arrow c d) {Output : L.F3Space}
+    (row : L.F3LinearMap (space d) Output) →
+    ((x : L.Carrier (space c)) → L.Member (old c) x →
+      L.apply row (L.apply (linear a) x) ≡ L.zero Output) →
+    (v : L.Carrier (space d)) →
+    (L.apply row v ≡ L.zero Output → ⊥) →
+    L.Member (restrictedImage (linear a) (old c)) v → ⊥
+  noIncomingSupport a row annihilates v nz (x , (hx , eq)) =
+    nz (trans (cong (L.apply row) (sym eq)) (annihilates x hx))
+
+  backwardWitness : ∀ {c d} (a : Arrow c d) {Output : L.F3Space}
+    (row : L.F3LinearMap (space d) Output) →
+    ((x : L.Carrier (space c)) → L.Member (old c) x →
+      L.apply row (L.apply (linear a) x) ≡ L.zero Output) →
+    (v : L.Carrier (space d)) → L.Member (old d) v →
+    (L.apply row v ≡ L.zero Output → ⊥) →
+    Guide.ConsumerGuidedRefinement (L.apply (obs d))
+      (λ x → L.apply (obs d) x , L.apply row x) (L.apply row)
+  backwardWitness {d = d} a row annihilates v hv nz =
+    guidedRow d (L.apply row) v hv
+      (λ eq → nz (trans eq (L.preservesZero row)))
+
+  -- Every local equality constraint reads both endpoint kernels.
+  -- A changed endpoint has a real dependency path to its neighbor.
+  -- This instantiates the existing affected-closure owner; it does
+  -- not claim every vertex in the closure actually needs new rows.
+  data Depends : Context → Context → Set where
+    sourceToTarget : ∀ {c d} → Arrow c d → Depends c d
+    targetToSource : ∀ {c d} → Arrow c d → Depends d c
+
+  forwardReopen : ∀ {c d} (a : Arrow c d) →
+    Dependency.ReopeningObligation Depends c d
+  forwardReopen a =
+    Dependency.oneEdgeCreatesReopeningObligation (sourceToTarget a)
+
+  backwardReopen : ∀ {c d} (a : Arrow c d) →
+    Dependency.ReopeningObligation Depends d c
+  backwardReopen a =
+    Dependency.oneEdgeCreatesReopeningObligation (targetToSource a)
