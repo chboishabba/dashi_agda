@@ -2855,5 +2855,15 @@
     "validation": "2566 exact rational assertions PASS, checker blob 1ae2d1206386627b0a368a55ddc1e84f3d28759d; Lean scalar source only; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestMarkedRowBudgetTG117": {
+    "entryHead": "6b233de1311e1bba308a1971cd18291345eabbb7",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408MarkedRowBudget20261214.md",
+    "derived": "MR1–8 bound the signed padded row derivative without a volume factor, then the actual marked two-wall covariance and cubic separately with explicit pad and entropy costs. The signed cubic minus one quarter of the score pairing needs only the pad ratio. Variable coupling leaves a mixed derivative term.",
+    "remaining": "WT5 discarded wall errors, physical WT11 visible mismatch and leakage or direct BC5 margin remain open. No uniform late entropy or pad cap inferred.",
+    "validation": "646 exact controls and 8,718 TG113–116 regression assertions passed. Lean scalar source only. Both Clay flags false.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

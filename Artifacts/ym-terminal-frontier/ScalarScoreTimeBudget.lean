@@ -1527,3 +1527,18 @@ theorem weightedWitnessLeakage (a b c : ℝ)
   nlinarith [mul_nonneg (sub_nonneg.mpr h₂) (add_nonneg ha h₁)]
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG117 MR7 pointwise symmetric divergence expansion after removing W².
+Haar integration and transfer bounds are analytical. -/
+theorem markedRowDivergence (m mx my mxy a b : ℝ) :
+    m*mxy-m^2*a*b+(mx+a*m)*(my+b*m) =
+      ((2*a*m*my+mx*my+m*mxy)+(2*b*m*mx+my*mx+m*mxy))/2 := by
+  ring
+
+theorem markedRowDetail (x y g : ℝ) :
+    2*(x*g+(g+x)*y) = 2*g*(x+y)+2*x*y := by
+  ring
+
+end DASHI.YM.ScalarScoreTime
