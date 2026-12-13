@@ -1601,3 +1601,51 @@ module ExactOneCarrySeam where
   nextUnique : ∀ before x a b →
     before + x ≡ a → before + x ≡ b → a ≡ b
   nextUnique before x a b ha hb = trans (sym ha) hb
+
+
+-- Actual collective matching cycle: one alternative per original left
+-- owner, and the right owner is rotated by a permutation. The explicit
+-- reverse permutation supplies coverage AND uniqueness of the right
+-- owner. Source membership and zero third excess must be checked
+-- separately; no existence of an improving cycle is assumed.
+module MatchingCycleTransport (Owner Column : Set)
+  (left right : Column → Owner)
+  (old next : Owner → Column)
+  (pi piInv sigma sigmaInv : Owner → Owner)
+  (piLeft : ∀ i → piInv (pi i) ≡ i)
+  (piRight : ∀ i → pi (piInv i) ≡ i)
+  (sigmaLeft : ∀ i → sigmaInv (sigma i) ≡ i)
+  (sigmaRight : ∀ i → sigma (sigmaInv i) ≡ i)
+  (oldRight : ∀ i → right (old i) ≡ pi i)
+  (nextLeft : ∀ i → left (next i) ≡ i)
+  (nextRight : ∀ i → right (next i) ≡ right (old (sigma i))) where
+
+  newOwner : Owner → Owner
+  newOwner i = right (next i)
+
+  newInverse : Owner → Owner
+  newInverse j = sigmaInv (piInv j)
+
+  ownerExact : ∀ i → newOwner i ≡ pi (sigma i)
+  ownerExact i = trans (nextRight i) (oldRight (sigma i))
+
+  inverseAfterOwner : ∀ i → newInverse (newOwner i) ≡ i
+  inverseAfterOwner i =
+    trans (cong newInverse (ownerExact i))
+      (trans (cong sigmaInv (piLeft (sigma i))) (sigmaLeft i))
+
+  ownerAfterInverse : ∀ j → newOwner (newInverse j) ≡ j
+  ownerAfterInverse j =
+    trans (ownerExact (newInverse j))
+      (trans (cong pi (sigmaRight (piInv j))) (piRight j))
+
+  rightUnique : ∀ i j → newOwner i ≡ newOwner j → i ≡ j
+  rightUnique i j h =
+    trans (sym (inverseAfterOwner i))
+      (trans (cong newInverse h) (inverseAfterOwner j))
+
+  rightCovered : ∀ j → Σ Owner (λ i → right (next i) ≡ j)
+  rightCovered j = newInverse j , ownerAfterInverse j
+
+  leftExact : ∀ i → left (next i) ≡ i
+  leftExact = nextLeft
