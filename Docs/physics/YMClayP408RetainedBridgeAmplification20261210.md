@@ -3151,3 +3151,91 @@ Empty near inventory has exact zero score. Exceptional deletion is after JC1, us
 The updated controlling direct-source ledger is: B1/B3 source adapters at audited conditional scope; private cross-gap and temporal-only unnormalized anchor paid at BA91–94 scope; B2.1a local innovation and B2.1e weak recovery paid at TG90–91 scope; exact generated replacement and analytic continuation at TG92–93 scope. JC1–5 combine and localize the moving/private likelihood tangent with an actual quantitative variance budget. Its physical relative size, complete S_Q/S_B collective covariance, PV6 exterior mean and mixed rectangle, and weak-channel physical loss are not yet controlled. These are components of one L5 estimate, not independent compulsory theorems. Use the actual direct signed BA94 filter or BC5 midpoint loss, preserving both marks and all retained interactions. In particular no claim of a positive anchor angle, no separate uniform K_F gap, no need to independently finish the optional angle route. A0/C/G1 physical group/application and V1/V2 independent acceptance separate; both flags false.
 
 Verification: [checker](../../scripts/check_ym_joint_cube_score.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 10024 exact Fraction assertions PASS on 120 deterministic conditionally independent nonnested finite-law fixtures, exact full changing-law derivative, joint cube score, invisible endpoint component, conditional orthogonality, variance bound, and cancellation arithmetic. They do not verify continuous Wilson equilibrium or inherited switching/moment hypotheses. [Visualization](figures/YMJointCubeScore.svg) rendered and inspected. Lean scalar identities source-written only, no kernel executable, CI or master mutation.
+
+
+## TG95 — full-grid restoration and adjacent-plane mixed score locality
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 49e75df3, master 259b1632. Use actual BA57–68, BA91–94 in [ContinuousBlockWeld](YMClayP408ContinuousBlockWeld20261211.md), CB8–9, JC1–5, the direct source audit and SY2. Background: Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445; standard disintegration of probability and signed measures, differentiation of normalized integrals, total variation duality and cumulants. Original Balaban, pinned October donor and review provenance retained. The differentiated conditionalization estimate and its full-path adjacent-plane application below are DASHI deductions from the admitted BA93 input, not an independent proof of BA93 or an imported mass gap.
+
+### 1. Conditionalization is stable in the actual averaged norm, including its tangent
+
+Use the BA93 fixed physical period and actual anisotropic family with fixed temporal beta and spatial coupling s in [0,beta], with complete spatial trace score A, positive exponent convention d_s log rho=A-E_s A. Set M=||A||inf, a polynomial cap at fixed p. Hold the final calibrated donor words fixed as functions of raw fields. Take BA57's two disjoint collars C with the same deterministic cube packing of BA93, and let X,Y be the complete transformed gap histories. At fixed C=c, write nu=law_s(X,Y|c), pi=nu_X tensor nu_Y, eps0=||nu-pi||_1, eps1=||dot nu-dot pi||_1, where dot differentiates s at fixed c and ||.||_1 is total variation norm without the factor 1/2. BA68/93 give superpolynomial annealed bounds for eps0 and eps1 uniformly over s; use their full signed-measure conclusion, not just the derivative of a scalar covariance.
+
+Let R=(R_X(X),R_Y(Y)) be any fixed further coordinate observations separated between the two gaps. Let m=nu_R, n=pi_R, and mu_r=nu(.|R=r), lambda_r=pi(.|R=r). The latter is still a product of the two individually further-conditioned gap laws. All densities in the literal application are positive with fixed reference support. For general disintegrations use common support and versions wherever needed. In the following inequalities the averaging measure is the actual m, not a supremum over r.
+
+The normalized score bounds are |dot nu|<=2M nu and |dot pi|<=4M pi as signed measure domination. Thus |dot m|<=2M m and ||dot lambda_r||_1<=8M. Subtract the decompositions nu=m mu, pi=n lambda:
+
+    m(mu-lambda) = nu-pi + (n-m)lambda.
+
+Taking the integrated norm and using marginal contraction,
+
+    D0 := integral m(dr)||mu_r-lambda_r||_1 <= 2 eps0.     (FG1)
+
+For the tangent, without dividing the errors by the marginal density,
+
+    m(dot mu-dot lambda) =
+        dot nu-dot pi +(n-m)dot lambda
+        -(dot m-dot n)lambda-dot m(mu-lambda).
+
+Consequently
+
+    D1 := integral m(dr)||dot mu_r-dot lambda_r||_1
+         <=2 eps1+8M eps0+2M D0
+         <=2 eps1+12M eps0.                               (FG2)
+
+The derivative of the actual conditional distribution, not just the full measure, is controlled. These are integrated inequalities and require no mesh-uniform lower bound on the retained marginal, which could be arbitrarily small. The same equations hold for densities on the relevant reference spaces by differentiation of the finite-cutoff positive Wilson integrals. In a finite measure formulation dot m is a signed marginal and m dot mu is a signed joint measure. No interchange of derivative and continuum limit.
+
+For bounded fixed gap functions F(X),G(Y), let B_FG=||F||inf||G||inf. Since lambda_r and its entire path are product, cov_lambda(F,G)=0 and its derivative is zero. The three terms of covariance subtraction cost <=3 B_FG||mu-lambda||_1. For its derivative compare the term dot mu(FG) and the two products dot mu(F)mu(G), mu(F)dot mu(G); each costs at most B_FG||dot mu-dot lambda||_1 and the latter products also cost B_FG||dot lambda||_1||mu-lambda||_1. Hence at fixed c
+
+    integral m |Cov_mu(F,G)| <=6 B_FG eps0,
+    integral m |partial_s Cov_mu(F,G)|
+        <=B_FG(6 eps1+68M eps0).                         (FG3)
+
+Here the conditional derivative for fixed raw marks is the complete conditional third cumulant with A, including the score contributions from the eliminated collar variables. If F,G move, add the actual explicit mark derivatives separately with the same covariance bound where admitted. Bounds for complex covariances follow by real/imaginary polarization (or use conjugated G consistently). Constants are immaterial to the superpolynomial estimate. Averaging over the original C distribution gives FG3 for the actual Q law below. Differentiating the averaged private covariance costs additionally <=2M times its averaged absolute base bound from the full Q marginal score, hence the derivative is bounded by B_FG times the averaged (6 eps1+80M eps0). No independent derivative of the small error is assumed.
+
+### 2. Actual full-grid restoration, not a different auxiliary measure
+
+Use one fixed full spatial retained grid Q from BA93's cube geometry through all times. For each separated placement choose BA57's two collars within the complementary blank arcs, with the same packing. In that construction C=Q restricted to the two collars. In the remaining gaps the retained links Q_L,Q_R are separate coordinate subfields of X,Y; the tree-frame change is the identity on exterior coordinates. Outgoing temporal links use their original base-time allocation. Therefore Q=C join Q_L join Q_R exactly, and FG1–3 apply with R=(Q_L,Q_R). This uses the actual full conditional TV estimates, including nonfactorizing marks; it is not a claim that arbitrary further conditioning preserves independence. In particular conditioning on an additional joint observation of both histories need not preserve product. Include full literal support and stencil guards; a mark crossing a collar is not admitted.
+
+At fixed p,j on the adopted donor calendar, for any K and every eligible separated pair,
+
+    sup_s E_s |Cov_s(F,G|Q)| = O(a^K),
+    sup_s E_s |cum_s(F,G,A|Q)| = O(a^K).                 (FG4)
+
+The polynomial M and mark caps are paid by increasing the inherited BA93 exponent; the number of relevant fixed-smear pairs/face insertions is polynomial. This works at each s in the full anisotropic interval, including s=0. Do not identify the BA93 geometry with an arbitrary TG89 packing without checking its guards. No new conditional moment estimates on a frozen Q are used.
+
+Put f_s=P_Q F, g_s=P_Q G, b_s=P_Q A, c_F=Cov_s(F,A|Q), c_G=Cov_s(G,A|Q). The conditional derivatives are exactly dot f=c_F and dot g=c_G. From total covariance and FG4,
+
+    Cov_s(F,G)=Cov_(Q,s)(f_s,g_s)+O(a^K),
+    partial_s Cov_s(F,G)=
+      cum_(Q,s)(f_s,g_s,b_s)
+      +Cov_(Q,s)(c_F,g_s)+Cov_(Q,s)(f_s,c_G)+O(a^K).     (FG5)
+
+Unlike merely applying BA68 to a different collar for each pair, all separated placements can now be evaluated on the SAME full Q marginal. The actual score b_s equals the bare retained spatial score plus each cube's conditional spatial score, because the original factorization of disjoint incident-link cubes given Q holds for the entire orientation-weighted Wilson family. It contains both adjacent partitions and all retained interactions. The BA94 anchor pays the absolute unnormalized signed filter, so summing FG5 with its actual coefficients and integrating 0<=s<=beta gives the original physical signed filter as the full-grid collective integral plus superpolynomial mesh error. The logarithmic interval is paid by increasing K. At fixed p, after mesh-first, this error is zero relative to a positive hypothetical limiting D_j. No need to normalize at the anchor, no angle-only condition, no separate positivity of the three surviving terms. In particular the fixed Q carrier now suffices to apply the complete cube partition differentiation throughout restoration.
+
+Also for F supported in a time window, decompose A=sum_u A_u by original spatial plaquettes at base times u. If A_u is sufficiently separated from the complete support of F on both complementary arcs to fit the two BA93 collars, apply FG4 to F,A_u. Its contribution to c_F is O(a^K) in averaged L1 uniformly s, including the sum over polynomially many such u. The same holds for c_G. Keep ALL near and contact scores; this does not make the surviving conditional means independent of remote Q, or bound their physical correlation. This is time localization of the moving mean on the full restoration path, not the previous isotropic-only CB8 localization.
+
+### 3. Execute the mixed adjacent-plane effective response
+
+Use fixed product Haar coordinates on Q and the original unnormalized exponent L_s=-beta sum temporal deficits+s sum spatial normalized traces (configuration-independent constants are harmless). Let L_Q=log integral exp(L_s) over the actual integrated cube coordinates at fixed Q. For distinct retained links e,f choose commuting fixed left Lie derivatives D_e,D_f on those link coordinates, and write H_e=D_e L_s, H_f=D_f L_s, H_ef=D_e D_f L_s, A_e=D_e A, A_f=D_f A, A_ef=D_e D_f A. Differentiation at fixed Q on the compact group gives
+
+    D_e D_f L_Q=P_Q H_ef+Cov(H_e,H_f|Q),
+    partial_s D_e D_f L_Q=
+       P_Q A_ef+Cov(H_ef,A|Q)
+       +Cov(A_e,H_f|Q)+Cov(H_e,A_f|Q)
+       +cum(H_e,H_f,A|Q).                                (FG6)
+
+The exact last term is the differentiated normalized partition response; replacing it by a product of separate plane averages or dropping the mixed score contact is incorrect. In the negative action convention negate the entire equation. In each term retain the direct bare contribution when present; under the actual conditional product of disjoint cubes, mixed cumulants of private functions from different cubes vanish, so only cubes incident to BOTH varied coordinates can contribute a nonzero mixed private term, with all their original scores. At an intersection keep every actual incident cube. This is the explicit mixed derivative of the complete generated interaction, not an assumed nearest-neighbor coarse action. For distinct links not sharing an original factor H_ef=A_ef=0; the other terms can still be nonzero through a common cube.
+
+For e,f whose original local force stencils are time-separated enough for the two collars, H_ef=A_ef=0. H_e,H_f,A_e,A_f are bounded local functions, invariant under the eliminated interior gauge change (exterior frame retained); their bounds are polynomial in beta and the fixed representation. At each s freeze these functions when using FG4, then use the two explicit coupling derivatives in FG6. The full annealed mixed response thus obeys
+
+    sup_s E_s |D_e D_f L_Q| = O(a^K),
+    sup_s E_s |partial_s D_e D_f L_Q| = O(a^K)           (FG7)
+
+for every K uniformly over such deterministic link pairs at fixed physical period, with fixed unit Lie directions. The polynomial count of pairs can be absorbed into K. In particular the generated mixed plane force and its coupling tangent have no unpaid distant-time private response on this calendar. The time buffer O(a m0) shrinks to zero. For adjacent planes with near or equal times, all same-cube and bare terms in FG6 remain. This is an annealed derivative locality result on the original Q marginal, not a uniform cross-ratio bound for arbitrary four exterior configurations, a full continuum Hessian bound, or a contraction of shared spatial planes. Integrating in link-coordinate paths would require estimates on the changed exterior laws; FG7 alone does not justify that step.
+
+### 4. Actual frontier
+
+The direct BA94 restoration is now on one complete interacting retained grid, with both moving means time-localized in the stated separation scope and the mixed generated force/tangent paid for separated times. The remaining signed outer covariance, near-time collective spatial interaction (including neutral bypass and mixed rectangles under the actual retained marginal), and physical witness-relative lower margin are open. A shared neutral variable can keep large correlations even when the two private conditional measures are exactly product, including all derivatives; a positive two-state transfer with eigenvalue approaching 1 has BC5 ratio approaching 0. No inference of physical attenuation from private localization, shrinking collar thickness, or sparse grid fraction. In particular FG1–7 do not supply a common delta_G or an integrated signed bound relative to D_j. Keep the sole dynamical producer E_j>=delta_G D_j-o(D_j), or the direct sufficient original P.408/thermal route, with all source applicability, all-group physical endpoint and independent acceptance obligations at prior scope. No new compulsory terminal criterion. Both Clay flags false.
+
+Verification: [checker](../../scripts/check_ym_full_grid_restoration.py) locally executed, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 3759 exact rational controls PASS, 160 positive joint-law fixtures including nearly product and imbalanced marginals, differentiated conditionalization inequalities, covariance/cumulant tangent, exact mixed log-partition derivative and shared-neutral/gapless controls. Not continuous Wilson integration, inherited BA93 proof replay, or a physical gap test. [Visualization](figures/YMFullGridRestoration.svg) rendered and inspected after shortening overflow text. Lean scalar arithmetic source-written only; no kernel executable, CI, independent acceptance or master mutation.

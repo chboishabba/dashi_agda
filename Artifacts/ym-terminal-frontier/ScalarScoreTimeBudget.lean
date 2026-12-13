@@ -1148,3 +1148,20 @@ theorem jointCubeScoreEnvelope (a b : ℝ) :
   nlinarith [sq_nonneg (a-b)]
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG95: scalar joint/marginal subtraction for conditionalization.
+Measure disintegration and total variation estimates are analytical. -/
+theorem fullGridConditionalSubtraction (m n mu lam : ℝ) :
+    m*(mu-lam) = (m*mu-n*lam)+(n-m)*lam := by ring
+
+/-- TG95: differentiated subtraction, with the original marginal weight
+on both conditional tangents. -/
+theorem fullGridConditionalTangent (m n dm dn mu lam dmu dlam : ℝ) :
+    m*(dmu-dlam) =
+      (dm*mu+m*dmu)-(dn*lam+n*dlam)+(n-m)*dlam
+        -(dm-dn)*lam-dm*(mu-lam) := by ring
+
+end DASHI.YM.ScalarScoreTime

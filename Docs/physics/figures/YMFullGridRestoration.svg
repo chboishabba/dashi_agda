@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="515" viewBox="0 0 1000 515">
+<rect width="1000" height="515" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#17243b">
+<text x="38" y="43" font-size="26" font-weight="bold">From sparse collars to the full retained grid</text>
+<text x="38" y="71" font-size="15">Time runs around the original period; two common collars separate the complete marked histories.</text>
+<rect x="40" y="95" width="920" height="158" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+<rect x="58" y="110" width="340" height="129" rx="6" fill="#e0edf9"/><rect x="398" y="110" width="90" height="129" fill="#d9e6e4"/>
+<rect x="488" y="110" width="366" height="129" rx="6" fill="#f9e8d5"/><rect x="854" y="110" width="88" height="129" fill="#d9e6e4"/>
+<g font-size="18" font-weight="bold"><text x="80" y="137">Gap L</text><text x="510" y="137">Gap R</text><text x="410" y="137">C₁</text><text x="870" y="137">C₂</text></g>
+<g font-size="14"><text x="80" y="161">Complete history X, mark F</text><text x="510" y="161">Complete history Y, mark G</text><text x="80" y="222">Retain QL inside X</text><text x="510" y="222">Retain QR inside Y</text></g>
+<path d="M70 178 H930 M70 193 H930 M70 208 H930" stroke="#567d79" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M410 245 V265 H930 V245" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="670" y="282" text-anchor="middle" font-size="13">C = retained grid restricted to both collars</text>
+<rect x="40" y="299" width="448" height="101" rx="8" fill="#edf4fa" stroke="#94a3b8"/>
+<text x="58" y="325" font-size="17" font-weight="bold">BA93: conditional product approximation</text><text x="58" y="351" font-size="16">ν(X,Y | C) ≈ ν(X | C) ν(Y | C)</text><text x="58" y="376" font-size="14">Both density and coupling tangent controlled.</text>
+<rect x="510" y="299" width="450" height="101" rx="8" fill="#e4f0eb" stroke="#94a3b8"/>
+<text x="528" y="325" font-size="17" font-weight="bold">TG95: condition on Q = C ∨ QL ∨ QR</text><text x="528" y="351" font-size="16">Average conditional error ≤ 2 × original error</text><text x="528" y="376" font-size="14">Tangent error also controlled; no tiny inverse mass.</text>
+<path d="M488 349 H508" stroke="#64748b" stroke-width="2"/>
+<rect x="40" y="419" width="920" height="76" rx="8" fill="#fff" stroke="#64748b"/>
+<text x="58" y="446" font-size="18" font-weight="bold">What remains: collective covariance on the interacting grid</text>
+<text x="58" y="472" font-size="15">Private time-separated interactions vanish in the ordered mesh limit. The shared grid can still carry a slow mode.</text>
+</g></svg>

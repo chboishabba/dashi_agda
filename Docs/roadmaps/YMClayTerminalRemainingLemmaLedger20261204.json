@@ -2636,4 +2636,14 @@
   "YangMillsClaySolved": false,
   "clayYangMillsPromoted": false
 }
+  ,"latestFullGridRestorationTG95": {
+  "entryHead": "49e75df35515e5362916d0fd62220284b82e07ff",
+  "status": "partialPaid",
+  "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg95--full-grid-restoration-and-adjacent-plane-mixed-score-locality",
+  "derived": "FG1–4: differentiated conditionalization transports BA93 private TV/cumulant estimates to one complete retained grid; FG5 direct BA94 signed restoration and distant-time moving conditional means; FG6–7 exact adjacent-plane mixed score and superpolynomial annealed distant-time derivative locality on actual full anisotropic path.",
+  "remaining": "Complete collective grid covariance, near-time neutral spatial interactions and witness-relative physical loss E_j>=delta_G D_j-o(D_j); no uniform physical margin or arbitrary boundary cross-ratio bound. Prior B1/B3 conditional adapter and separate A0/C/G1/V1/V2 unchanged.",
+  "validation": "3759 exact local rational controls PASS; checker and SVG byte matched; Lean scalar source-written only",
+  "YangMillsClaySolved": false,
+  "clayYangMillsPromoted": false
+}
 }
