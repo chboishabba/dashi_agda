@@ -1,5 +1,11 @@
 # DASHI Publication Roadmap
 
+### Portfolio pass 65 — 13 December 2026
+
+Pass65 [source-specific ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md) updates all confirmed lineages, with canonical Paper11/pleccative owners separate. No new numbering, promotion, submission or coauthor changes.
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Pass64 continues all confirmed manuscript lineages with new exact finite or conditional analytical results; canonical specialist owners retained. No new numbering, promotion, publication or coauthor modifications.

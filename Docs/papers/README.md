@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 65 — 13 December 2026
+
+Pass65 advances all confirmed manuscript lineages; see [proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md). Historical external intake and coauthored ESD stay distinct.
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Pass64 source and acceptance ledger tracks all confirmed manuscript bodies, canonical arithmetic/complexity drafts and actual specialist heads. Historical intake and collaborative ESD remain distinct.

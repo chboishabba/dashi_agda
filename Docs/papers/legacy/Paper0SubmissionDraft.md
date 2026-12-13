@@ -18,6 +18,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+The original joint time-energy dissipation now has a variable harmonic sign density bound, including diffuse contributions. Sign-pure diffuse sets cannot support the weighted defect; no universal physical strict margin.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 The actual energy allocation optimum has exact quadratic deficit plus nonnegative threshold leakage. This provides a quantitative stability refinement of the conditional scalar margin, not a universal physical strict margin.

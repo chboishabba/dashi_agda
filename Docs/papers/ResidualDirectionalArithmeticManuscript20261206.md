@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 65 — 13 December 2026
+
+In actual D chart y=y0+(D^T)^(n-1)t e1, character exponent splits y0^T D^-n d e1+2td/3. Pre-twiddle the three children, then fixed ternary DFT. Exact roots of depth-dependent order dividing 3^ceil(n/2) remain necessary; no elementary trit Walsh replacement.
+
+[Proof and source ledger](../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Full finite ramified Fourier recursion factors actual character phase through x=d e1+D z, y=y0+(D^T)^(n-1)t e1. Child transforms reused, O(n 3^n) scalar operations per block and O(n 81^n) on four-block known dense chart. Phase/representative acquisition and native precision/cost remain explicit.

@@ -1,5 +1,11 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 65 — 13 December 2026
+
+Pass65 integrates joint time-energy diffuse helicity domination, conditional spatial Gevrey receiver, branch-free first-Tits phase repair, fixed radix with depth-dependent twiddle, and common-span saturation. TG106 signed contact/structure factor open; LILA first full-width corpus refusal retained despite earlier scoped preflight. No physical or formal promotion.
+
+[Proof and source ledger](../../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Pass64 integrates common atomic energy budget, conditional spatial derivative receiver, literal cubic coercive projection, full finite ramified Fourier recursion and exact paired-plane absorption. TG100–101 and signed Hall advances preserved at original scope; 15-stage CORE host receipt for named 39879a6d inspected, no GPU admission.

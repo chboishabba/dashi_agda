@@ -18,6 +18,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+On the literal diagonal circle torus, approximate trace constraints correct by potentials A_i=-z_0i, B_j=y_j0, C_k=B_0-y_0k; two determinant sum corrections give exact phases with coordinate error <=15epsilon. Not local DHR sector reconstruction or global physical group.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 All literal cubic diagonal rescalings solve trace constraints by three families of potentials and determinant constraints by their equal sums. Six free group coordinates and integral inverse; actual incidence Smith factors all21 units. Over C the determinant-one diagonal trinification parametrization has common mu3 kernel. This is diagonal torus only, not physical localized sectors or global gauge group.

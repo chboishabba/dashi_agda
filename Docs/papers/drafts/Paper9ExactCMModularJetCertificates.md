@@ -18,6 +18,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Actual depth-n ramified character twiddle separates fixed three-point DFT exp(-2pi i 2td/3); root order divides 3^ceil(n/2). No full native arithmetic or original CM/RH analytic gate promotion.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 The actual ramified 13-state synchronous carry is minimal in its selected chart and admits associative finite-map prefix scans. No full arithmetic backend, original CM analytic kernel or independent RH sign acceptance follows.

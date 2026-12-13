@@ -18,6 +18,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Actual cubic circle repair and phase-correct fixed radix are independent exact finite donors, not authentic marked Monster source or A–C/MMV proof.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Literal first-Tits cubic incidence gives exact rank21 and saturated integer relation lattice; no extra diagonal torus directions. Actual minimal carry is an arithmetic donor, not authentic marked Monster source recognition; A–C/MMV remain separate.

@@ -18,6 +18,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+The actual 45 cubic phase constraints admit global circle-valued repair within 15 times the maximum residual, by integral potentials and two exact sum corrections. No choice of logarithm branches; no physical Hilbert metric or reconstruction implied.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Literal cubic 27×45 incidence has Gram spectrum 15(1),6(20),0(6), rank21. Its diagonal symmetry has precisely the six Cartan directions, with no extra torsion in the integral relation quotient. Finite symmetry is not physical Hilbert reconstruction.

@@ -18,6 +18,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Actual first-Tits diagonal phase constraints admit branch-free repair with coordinate error <=15epsilon, preserving all 45 cubic monomials. No new physical Yukawa/CKM calibration or broken kinetic action.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 The 45 literal cubic monomials impose 21 independent integral constraints on diagonal rescalings, leaving exactly six free coordinates. No hidden continuous diagonal phases beyond the Cartan; physical broken kinetic and calibrated Yukawa/CKM remain separate.

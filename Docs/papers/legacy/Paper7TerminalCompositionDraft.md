@@ -18,6 +18,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Diffuse harmonic sign domination, global circle repair, exact ramified twiddle and common-span saturation improve separate source owners. Yang–Mills TG106 divergence loss remains absolute rather than relative physical BC5. No PhysicallyClosedTOE inhabitant.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Actual cubic integral diagonal stabilizer, minimal carry and scoped rank-one SCC reachability are distinct source results. Conditional analytic angle continuation does not pay signed physical B2/L5 or a PhysicallyClosedTOE inhabitant.

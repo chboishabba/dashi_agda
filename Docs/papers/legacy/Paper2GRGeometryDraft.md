@@ -18,6 +18,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 65 — 13 December 2026
+
+Revived Paper2's conditional 3D scalar wall receiver has Gevrey-2 spatial derivatives in L2 time from a single zeroth-order tail. This is not identification of finite GR with the full coupled continuum.
+
+[Proof and source ledger](../../proofs/Portfolio65DiffuseHelicityPhaseRepairRadixSaturation20261213.md).
+
 ### Portfolio pass 63 — 13 December 2026
 
 Revived Paper2 conditional Fourier tail now yields L2-time uniform-spatial derivative tolerance on its actual admitted 3D reconstruction. The finite historical GR antecedent remains distinct.
