@@ -77,5 +77,74 @@ function campaign(){
   T.queries++;T.sources++;T.joins+=z.joins;T.peak=Math.max(T.peak,z.peak)
  }return T
 }
-module.exports={contract,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign()));
+
+// Fix the exterior of a retained point. Pull all original alternatives
+// which can live on the released rows, and no unrelated configurations.
+// Growth is heuristic; the local min-plus solve is exact when completed.
+function release(S,x,cap=1000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},attempts=0,peak=0,largest=0,complete=0;
+ const {A,F}=S,W=1+Math.ceil((A.n+A.C.length)/32);
+ const result=(status,extra={})=>({status,work,attempts,peak,largest,complete,...extra});
+ try{
+  let {a,k}=Transport.counts(A,x);pay(A.n+A.C.length+3*k);ck(k===A.k&&A.anchors.every(r=>a[r]===1),"retained point");
+  if(a.every(v=>v===1))return result("POINT",{x,cost:0});
+  let selected=[],owners=Array.from({length:A.n},()=>[]),post=Array.from({length:A.n},()=>[]),region=new Set(),released=new Set(),outside=a.slice(),original=Array(A.C.length);
+  for(let i=0;i<A.C.length;i++){pay(W);let b=Boolean(x>>BigInt(i)&1n);original[i]=b;for(let r of A.C[i]){pay();post[r].push(i);if(b)owners[r].push(i)}if(b)selected.push(i)}
+  function add(i){if(released.has(i))return;pay(W);ck(original[i],"release selected");released.add(i);region.add(S.owner[i]);for(let r of A.C[i]){pay();outside[r]--}}
+  // Remove all columns incident to an overpaid row, making the fixed
+  // exterior itself disjoint. Further releases only enlarge the fibre.
+  for(let r=0;r<A.n;r++){pay();if(a[r]>1)for(let i of owners[r])add(i)}
+  let limit=opt.maxReleased??Math.min(40,k),subcap=opt.localCap??150000;
+  function blockers(i){let b=new Set();for(let r of A.C[i]){pay();if(outside[r])for(let j of owners[r]){pay();if(!released.has(j))b.add(j)}}return b}
+  while(released.size<=limit){
+   let R=new Set(region),owed=[];for(let r=0;r<A.n;r++){pay();if(!outside[r])owed.push(r)}
+   largest=Math.max(largest,released.size);let counts=new Map(),grow=[];
+   for(let i=0;i<A.C.length;i++){pay();if(original[i]&&!released.has(i))continue;
+    let b=blockers(i),j=S.owner[i];
+    // A choice in a fixed anchor factor also needs that factor's
+    // currently selected column released.
+    if(j<A.groups.length&&!region.has(j)){for(let [q] of F[j]){pay();if(original[q])b.add(q)}}
+    if(!b.size){R.add(j);for(let r of A.C[i]){pay();counts.set(r,(counts.get(r)??0)+1)}}
+    else{let overlap=0;for(let r of A.C[i]){pay();if(!outside[r])overlap++}if(overlap)grow.push({i,b,overlap})}
+   }
+   let hole=owed.filter(r=>!(counts.get(r)>0));pay(owed.length);
+   if(!hole.length){
+    attempts++;let z=contract(S,x,R,Math.min(subcap,cap-work),{states:opt.states??4096},pay);peak=Math.max(peak,z.peak);if(z.status!=="UNKNOWN")complete++;
+    if(z.status==="POINT")return result("POINT",{x:z.x,cost:z.cost,released:released.size})
+   }
+   let best=null,score=Infinity;
+   // Prefer opening an alternative for a truly unpayable original
+   // row. Otherwise grow across the least-supported boundary row.
+   let bottleneck=hole.length?hole:owed.filter(r=>(counts.get(r)??0)<=2);pay(owed.length);
+   let focus=new Set(bottleneck.length?bottleneck:owed);
+   for(let g of grow){let h=0;for(let r of A.C[g.i]){pay();if(focus.has(r))h++}if(!h)continue;
+    let s=(g.b.size*4-h-g.overlap*0.15);if(s<score||s===score&&g.i<best.i){best=g;score=s}
+   }
+   if(!best||released.size+best.b.size>limit)return result("UNKNOWN",{reason:"release boundary"});
+   for(let i of best.b)add(i)
+  }return result("UNKNOWN",{reason:"release extent"});
+ }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
+}
+function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},initialBad=null,bestBad=null,walkWork=0;
+ const result=(status,extra={})=>({status,work,initialBad,bestBad,walkWork,...extra});
+ try{
+  let w=Transport.adaptive(n,C,Math.floor(cap*(opt.walkFraction??0.58)),{seed:opt.seed??369,walkFraction:0.98,retainedOnly:true},pay);
+  initialBad=w.initialBad;bestBad=w.bestBad;walkWork=work;
+  if(w.status==="WITNESS")return result("WITNESS",{chosen:w.chosen,route:"walk"});
+  if(w.status!=="RETAINED")return result("UNKNOWN",{reason:"no retained point"});
+  let x=w.point,q=Transport.counts({n,C},x);pay(n+C.length+3*q.k);let admitted=new Set();for(let r=0;r<n;r++){pay();if(q.a[r]===1)admitted.add(r)}
+  let A=Rank.chart(n,C,n/3,pay,admitted),S=Transport.source(A,pay);
+  let z=release(S,x,cap-work,opt,pay);if(z.status!=="POINT")return result("UNKNOWN",{reason:z.reason,attempts:z.attempts,largest:z.largest,peak:z.peak,complete:z.complete});
+  let chosen=[];for(let i=0;i<C.length;i++){pay();if(z.x>>BigInt(i)&1n)chosen.push(i)}bestBad=0;return result("WITNESS",{chosen,route:"contraction",cost:z.cost,attempts:z.attempts,largest:z.largest,peak:z.peak})
+ }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
+}
+function wideCampaign(){
+ let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
+ for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
+ let z=acquire(n,C,2000000,{seed:369+t});results.push({n,d,t,...z})
+ }return results
+}
+
+module.exports={contract,campaign,release,acquire,wideCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
