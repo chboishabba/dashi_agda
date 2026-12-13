@@ -1570,3 +1570,17 @@ theorem equalLengthDualLower (q cert err cap : ℝ)
   exact max_le hc (by linarith)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TI6 scalar receiver: after the near-static relative norm is bounded,
+the remaining spectral mass carries the complementary contrast floor.
+The actual periodic spectral decomposition is an analytical premise. -/
+theorem thermalLinkComplement (q c mass bound : ℝ)
+    (hq : 0 ≤ q) (hc : 0 ≤ c)
+    (h : c * (1-mass) ≤ q) (hm : mass ≤ bound) :
+    c * max 0 (1-bound) ≤ q := by
+  rw [mul_max_of_nonneg_left _ _ hc, mul_zero]
+  exact max_le hq (le_trans (mul_le_mul_of_nonneg_left (by linarith : 1-bound ≤ 1-mass) hc) h)
+
+end DASHI.YM.ScalarScoreTime

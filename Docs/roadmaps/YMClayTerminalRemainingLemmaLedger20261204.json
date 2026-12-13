@@ -2885,5 +2885,15 @@
     "validation": "2084 exact rational assertions PASS; checker blob e022e2e7fb2012d6851c1a6578ac58349f3cab6a; Lean scalar source only; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestThermalLinkInnovationTG120": {
+    "entryHead": "5a0bb7c421b0d95bd7ebe853b34a1dafbd0ffabe",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ThermalLinkInnovation20261214.md",
+    "derived": "TI1–6 two-energy conditional innovation operator norm from actual WA2 electric link, exact same-cutoff Perron-to-periodic trace, occupation-weighted near-static bound, retained+late relative receiver.",
+    "remaining": "Actual generated conditional mark near-static mass, high absolute energy occupation and late relative denominator, or alternate physical B2/L5 route. Full calibrated words and acceptance unchanged.",
+    "validation": "1674 exact rational assertions PASS; checker blob e5fa9ecd1714b9f2e7a25a1411fb9769519e332f; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
