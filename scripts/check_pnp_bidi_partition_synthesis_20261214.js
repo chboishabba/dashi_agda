@@ -142,8 +142,8 @@ function omittedCampaign(){
 // two-sided matching certificate, and every full exit is replayed.
 function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
  let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},seed=opt.seed??369,rnd=n=>{pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n};
- let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set(),corePulls=0,coreColumns=0;
- const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,corePulls,coreColumns,bankCalls,bankRefused,bankUnknown,...extra});
+ let best=[],merges=0,strict=0,steps=0,initial=null,pool=[],seen=new Set(),lastBest=0,bankCalls=0,bankRefused=0,bankUnknown=0,phasePulls=0,archive=new Set(),corePulls=0,coreColumns=0,pairMoves=0;
+ const result=(status,extra={})=>({status,work,best:best.length,initial,merges,strict,steps,pool:pool.length,phasePulls,archive:archive.size,corePulls,coreColumns,pairMoves,bankCalls,bankRefused,bankUnknown,...extra});
  try{
   ck(n%3===0,"uniform source");let S=source(n,C,pay),{post}=S,k=n/3,owner=new Int32Array(n).fill(-1),selected=[],pos=new Int32Array(C.length).fill(-1),holes=[],hp=new Int32Array(n).fill(-1);
   function hole(r,b){let j=hp[r];if(b&&j<0){hp[r]=holes.length;holes.push(r)}else if(!b&&j>=0){let q=holes.pop();if(j<holes.length){holes[j]=q;hp[q]=j}hp[r]=-1}}
@@ -166,8 +166,24 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
     if(s>score){score=s;options=[{i,B}]}else if(s===score)options.push({i,B})
    }
    if(!options.length)break;
-   let move=options[rnd(options.length)],dirty=[];
-   for(let j of move.B){remove(j);tabu[j]=steps+4+rnd(8);dirty.push(...C[j])}add(move.i);dirty.push(...holes);fill(dirty);
+   let move=options[rnd(options.length)],dirty=[],next=[move.i],B=move.B;
+   if(opt.pair&&steps%(opt.pairPeriod??8)===0){
+    let candidate=new Set(),bestScore=score,bestPair=null;
+    // Every proposed second column either pays an outstanding hole
+    // or touches one of the first column's actual blockers.
+    for(let q of holes)for(let j of post[q]){pay();candidate.add(j)}
+    for(let h of B)for(let q of C[h])for(let j of post[q]){pay();candidate.add(j)}
+    for(let j of candidate){pay();if(pos[j]>=0||j===move.i||C[j].some(q=>C[move.i].includes(q)))continue;
+     let K=new Set(B);for(let h of blockers(j)){pay();K.add(h)}
+     if(K.size>3)continue;let cover=new Set(C[move.i].concat(C[j])),s=0;
+     for(let q of cover){pay();if(owner[q]<0)s+=weights[q]}
+     for(let h of K)for(let q of C[h]){pay();if(!cover.has(q))s-=weights[q]}
+     s-=3*(K.size-2);if(tabu[j]>steps)s-=5;if(tabu[move.i]>steps)s-=5;
+     if(s>bestScore){bestScore=s;bestPair={j,K}}
+    }
+    if(bestPair){B=bestPair.K;next.push(bestPair.j);pairMoves++}
+   }
+   for(let j of B){remove(j);tabu[j]=steps+4+rnd(8);dirty.push(...C[j])}for(let i of next)add(i);dirty.push(...holes);fill(dirty);
    if(selected.length>best.length)retain(selected);
    if(steps%17===0){for(let r of holes){pay();weights[r]++}if(steps%170===0)for(let r=0;r<n;r++){pay();weights[r]=Math.max(1,Math.floor(weights[r]*0.8))}}
    if(steps% (opt.period??32)===0){
