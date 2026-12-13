@@ -22,10 +22,27 @@ function compose(k,T,A,p,q,initial,pay,options={}){
   if(seen.has(key))return;
   if(bank.length>=limit){bankDrops++;return}
   seen.add(key);let gain=0;for(const [c,n] of changes){pay();gain+=Math.max(0,counts[c]-1)-Math.max(0,counts[c]+n-1)}
-  bank.push({path:path.slice(),m,changes,gain});paths++;
+  let pos=0n,neg=0n;for(const [c,n] of changes){pay();if(n>0)pos|=bit(c);else neg|=bit(c)}
+  bank.push({path:path.slice(),m,changes,gain,pos,neg});paths++;
  }
  function build(){
-  let bank=[],seen=new Set();for(let start=0;start<k;start++){pay();
+  let bank=[],seen=new Set();
+  if(options.shortest){
+   // One shortest original owner closure per anchored alternative.
+   // The anchor and exact source edge identities survive the BFS.
+   for(let a=0;a<k;a++)for(const j of adj[a]){
+    pay();if(j===match[a])continue;
+    const start=owner[T[j][q]],Q=[start],prev=new Map([[start,null]]);
+    for(let h=0;h<Q.length&&!prev.has(a);h++)for(const v of adj[Q[h]]){
+     pay();const next=owner[T[v][q]];if(prev.has(next))continue;prev.set(next,[Q[h],v]);Q.push(next);if(next===a)break;
+    }
+    if(!prev.has(a))continue;
+    const back=[];for(let x=a;x!==start;){pay();const [u,v]=prev.get(x);back.push(v);x=u}
+    record([j,...back.reverse()],bank,seen);
+   }
+   bankPeak=Math.max(bankPeak,bank.length);return bank;
+  }
+  for(let start=0;start<k;start++){pay();
    function walk(a,path,mask){
     for(const j of adj[a]){pay();if(j===match[a])continue;let next=owner[T[j][q]];
      if(next===start){record([...path,j],bank,seen);continue}
@@ -52,7 +69,7 @@ function compose(k,T,A,p,q,initial,pay,options={}){
   for(const a of bank){pay();if(a.gain>g){best=[a];g=a.gain}}
   // Prefer single productive moves; only compose on a strict stall.
   if(!best)for(let i=0;i<bank.length;i++)for(let j=i+1;j<bank.length;j++){
-   pay();let a=bank[i],b=bank[j];if(a.m&b.m)continue;pairs++;let v=gainPair(a,b);if(v>g){g=v;best=[a,b]}
+   pay();let a=bank[i],b=bank[j];if(a.m&b.m)continue;if(options.prune!==false&&!((a.pos&b.neg)|(a.neg&b.pos)))continue;pairs++;let v=gainPair(a,b);if(v>g){g=v;best=[a,b]}
   }
   if(!best)break;
   if(best.length===2){paired++;if(best.every(x=>x.gain<=0))nonPositivePairs++;if(!first)first={before:match.slice(),counts:counts.slice(),a:best[0].path,b:best[1].path,ga:best[0].gain,gb:best[1].gain,g}}
@@ -62,19 +79,45 @@ function compose(k,T,A,p,q,initial,pay,options={}){
  ck(replay[p].every(x=>x===1)&&replay[q].every(x=>x===1)&&replay[r].every((x,i)=>x===counts[i]),"original replay");
  return {chosen:match,debt:d,initialDebt,moves,paired,bankPeak,paths,pairs,bankDrops,nonPositivePairs,first};
 }
-function campaign(){
+function campaign(options={}){
  let seed=3691214,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,projections:0,stalls:0,inhabitedStalls:0,recovered:0,partial:0,paired:0,work:0,capChecks:0,baselineRecovered:0,baselineWork:0,both:0,newOnly:0,oldOnly:0},example=null;
  for(let t=0;t<1300;t++){let k=t<256?2:t<1000?3+rnd(2):5+rnd(2),T=[],m=t<1000?4:5;
   for(let a=0;a<k;a++)for(let b=0;b<k;b++)for(let c=0;c<k;c++)if(t<256?(t>>(a*4+b*2+c))&1:rnd(m)===0)T.push([a,b,c]);
   let A=T.map((_,i)=>i),sat=false;function rec(a,B,C){if(a===k){sat=true;return}for(const j of A){let [x,y,z]=T[j];if(x===a&&!(B>>y&1)&&!(C>>z&1))rec(a+1,B|1<<y,C|1<<z)}}rec(0,0,0);S.sources++;
   for(const [p,q] of [[0,1],[0,2],[1,2]]){let z=D.weighted(k,T,A,p,q,Array(k).fill(0),()=>{});if(!z)continue;S.projections++;let base=D.defectExchange(k,T,A,p,q,z.chosen,()=>{});if(!base.debt)continue;S.stalls++;S.inhabitedStalls+=sat;
-   let w=0,v=compose(k,T,A,p,q,base.chosen,(n=1)=>w+=n);ck(v.debt<=base.debt&&v.moves<=base.debt&&(!v.debt?sat:true),"witness/debt");
+   let w=0,v=compose(k,T,A,p,q,base.chosen,(n=1)=>w+=n,options);ck(v.debt<=base.debt&&v.moves<=base.debt&&(!v.debt?sat:true),"witness/debt");
    S.recovered+=!v.debt;S.partial+=v.debt>0&&v.debt<base.debt;S.paired+=v.paired;S.work+=w;
    let bwork=0,b=D.exchange(k,T,A,p,q,base.chosen,(n=1)=>bwork+=n,4,64);S.baselineRecovered+=!b.debt;S.baselineWork+=bwork;S.both+=!v.debt&&!b.debt;S.newOnly+=!v.debt&&!!b.debt;S.oldOnly+=!!v.debt&&!b.debt;
    if(v.first&&!example)example={k,T,p,q,...v.first,endDebt:v.debt};
-   let used=0,refused=false,stop=Symbol();try{compose(k,T,A,p,q,base.chosen,(n=1)=>{if(used+n>w-1)throw stop;used+=n})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"one-short cap");S.capChecks++;
+   let used=0,refused=false,stop=Symbol();try{compose(k,T,A,p,q,base.chosen,(n=1)=>{if(used+n>w-1)throw stop;used+=n},options)}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"one-short cap");S.capChecks++;
   }
  }return {S,example}
 }
-module.exports={compose,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+// A pair of long independent owner cycles. Both alone merely move a
+// colour defect; jointly they transport one excess to the missing colour.
+function longPair(m){
+ let k=2*m,T=[],initial=[];for(let a=0;a<k;a++){
+  let c=a===k-1?0:a,group=a<m?0:m,next=group+(a-group+1)%m;
+  initial.push(T.length);T.push([a,a,c]);T.push([a,next,a===0?m:a===m?k-1:c]);
+ }return {k,T,initial,A:T.map((_,i)=>i)}
+}
+function longCampaign(){
+ let rows=[];for(let m of [5,8,16,32,64]){
+  let {k,T,A,initial}=longPair(m),work=0,defectWork=0,oldWork=0;
+  let d=D.defectExchange(k,T,A,0,1,initial,(n=1)=>defectWork+=n),o=D.exchange(k,T,A,0,1,initial,(n=1)=>oldWork+=n,4,64);
+  let z=compose(k,T,A,0,1,d.chosen,(n=1)=>work+=n,{shortest:true});
+  ck(d.debt===1&&o.debt===1&&!z.debt&&z.moves===1&&z.paired===1&&z.first.ga===0&&z.first.gb===0&&z.first.a.length===m&&z.first.b.length===m,"long paired closure");
+  let used=0,refused=false,stop=Symbol();try{compose(k,T,A,0,1,d.chosen,(n=1)=>{if(used+n>work-1)throw stop;used+=n},{shortest:true})}catch(e){if(e!==stop)throw e;refused=true}ck(refused,"long cap");
+  rows.push({k,m,defectWork,oldWork,work,bank:z.bankPeak,pairs:z.pairs,oldDebt:o.debt,defectDebt:d.debt,newDebt:z.debt})
+ }return rows;
+}
+function hingeCampaign(){
+ let checks=0,synergies=0;
+ for(let c=0;c<=12;c++)for(let a=-c;a<=12;a++)for(let b=-c;b<=12;b++){
+  if(c+a+b<0)continue;let f=x=>Math.max(0,x-1),g=f(c)-f(c+a+b),g1=f(c)-f(c+a),g2=f(c)-f(c+b);
+  if(a*b>=0)ck(g<=g1+g2,"same-sign hinge");
+  if(g>g1+g2){ck(a*b<0,"opposite sign necessary");synergies++}checks++;
+ }return {checks,synergies};
+}
+module.exports={compose,campaign,longPair,longCampaign,hingeCampaign};
+if(require.main===module)console.log(JSON.stringify({short:campaign(),shortest:campaign({shortest:true}),unpruned:campaign({prune:false}),long:longCampaign(),hinge:hingeCampaign()},null,2));
