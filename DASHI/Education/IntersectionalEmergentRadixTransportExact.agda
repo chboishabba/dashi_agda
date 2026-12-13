@@ -34,13 +34,13 @@ book = Attr.mkNoDOISource "adrienne maree brown"
   "Emergent Strategy: Shaping Change, Changing Worlds"
   "AK Press; ISBN 9781849352604; Fractals / Creating More Possibilities" "2017"
   "https://openlibrary.org/books/OL27235821M/Emergent_strategy"
-  Attr.academicBookSource
+  (Attr.namedSourceKind "practitioner book")
   "Conceptual calibration for relational scaling; no mathematical proof imported"
   Attr.publicAttribution
 
 funders : Attr.AttributedSource
 funders = Attr.mkNoDOISource "adrienne maree brown"
-  "An Emergent Strategy Primer--For Funders!"
+  "An Emergent Strategy Primer—For Funders! With adrienne maree brown"
   "Third Wave Fund, 21 May 2019" "2019"
   "https://www.thirdwavefund.org/blog/an-emergent-strategy-primer-for-funders"
   Attr.practitionerSource
@@ -141,14 +141,15 @@ scaleFactor project fineStep factor =
 -- approval. The child remains address-indexed, with its own mandate witness.
 record LocalAuthority
   {rank depth : Nat} (p : H.TernaryAddress rank depth) (b : H.AxisBlock rank)
-  (scope : Consent.ActionScope) (state : Consent.ScopedConsentState) : Set₁ where
+  (scope : Consent.ActionScope) (state : Consent.ScopedConsentState)
+  (Valid : H.TernaryAddress rank (suc depth) → Consent.ActionScope →
+    Consent.ScopedConsentState → Mandate.TriadicMandateDetail → Set) : Set where
   field
     childConsent : Consent.ConsentFor state scope
     mandate : Mandate.TriadicMandateDetail
-    -- Application must supply this independent, address/time/action-specific
-    -- proposition below; the label alone does NOT establish legitimacy.
-    LocalMandateValid : Set
-    localMandateEvidence : LocalMandateValid
+    -- Relevance/validity fixed by the application BEFORE the receipt.
+    -- No existential choice of a trivial predicate inside this receipt.
+    localMandateEvidence : Valid (H.address-refine p b) scope state mandate
 
 -- Above record is an interface, not a proof of real-world permission.
 -- Future preservation is ordinary inclusion of the SAME declared trace
@@ -503,3 +504,73 @@ mandatePrior = Mandate.canonicalCoarseTriadHypervoxelBridge
 controlPrior = Control.efficiencyCapacityCannotCertifyRealizedControl
 formationPrior = Formation.johnAnthonyBrownTemporalSplit
 survivalPrior = Survival.canonicalSurvivalReceipts
+
+
+-- Explicit cross-scale trace transport: named child traces are sent to
+-- parent addresses, but the image may identify multiple distinct children.
+-- The caller supplies the actual enabling law, never inferred from geometry.
+module CrossScaleLanguage (rank depth : Nat) where
+  module Fine = AddressLanguage rank (suc depth)
+  module Coarse = AddressLanguage rank depth
+
+  parentTrace : List Fine.Address → List Coarse.Address
+  parentTrace [] = []
+  parentTrace (a ∷ rest) = H.coarsen a ∷ parentTrace rest
+
+  UpEnabled : Fine.CapabilityField → Coarse.CapabilityField → Set
+  UpEnabled f g = ∀ a → f a ≡ true → g (H.coarsen a) ≡ true
+
+  upExecution : ∀ {f g end actions} →
+    UpEnabled f g → Reach.Executes Fine.system actions f end →
+    Reach.Executes Coarse.system (parentTrace actions) g g
+  upExecution h Reach.executesNil = Reach.executesNil
+  upExecution {g = g} h (Reach.executesCons {action = a} w rest) =
+    Reach.executesCons
+      (record { precondition = h a (Dep.precondition w)
+              ; after = g ; postcondition = refl
+              ; dependencyReceipt = "synthetic upward trace image" })
+      (upExecution (subst (λ x → UpEnabled x g) (sym (Dep.postcondition w)) h) rest)
+
+  upFuture : ∀ {f g actions o} → UpEnabled f g →
+    Future.FutureObservation Fine.system Fine.observe f actions o →
+    Future.FutureObservation Coarse.system Coarse.observe g (parentTrace actions) o
+  upFuture {g = g} h (Future.futureObservation end execution eq) =
+    Future.futureObservation g (upExecution h execution) eq
+
+  -- Reverse lifting at a specified child needs a genuinely stronger law.
+  DownEnabled : Coarse.CapabilityField → Fine.CapabilityField → Set
+  DownEnabled g f = ∀ a → g (H.coarsen a) ≡ true → f a ≡ true
+
+  downExecution : ∀ {f g end} (actions : List Fine.Address) →
+    DownEnabled g f → Reach.Executes Coarse.system (parentTrace actions) g end →
+    Reach.Executes Fine.system actions f f
+  downExecution [] h Reach.executesNil = Reach.executesNil
+  downExecution {f = f} (a ∷ rest) h (Reach.executesCons w tail) =
+    Reach.executesCons
+      (record { precondition = h a (Dep.precondition w)
+              ; after = f ; postcondition = refl
+              ; dependencyReceipt = "synthetic downward lift with per-child evidence" })
+      (downExecution rest (subst (λ x → DownEnabled x f) (sym (Dep.postcondition w)) h) tail)
+
+  downFuture : ∀ {f g o} (actions : List Fine.Address) →
+    DownEnabled g f →
+    Future.FutureObservation Coarse.system Coarse.observe g (parentTrace actions) o →
+    Future.FutureObservation Fine.system Fine.observe f actions o
+  downFuture {f = f} actions h (Future.futureObservation end execution eq) =
+    Future.futureObservation f (downExecution actions h execution) eq
+
+-- Concrete upward existence is insufficient for downward availability.
+-- The parent may advertise a capability based on just one child.
+module ExampleScale = CrossScaleLanguage 1 0
+
+rootCapability : Field 1 0 Bool
+rootCapability _ = true
+
+upPossible : ExampleScale.UpEnabled (fieldAt left) rootCapability
+upPossible a h = refl
+
+downImpossible : ExampleScale.DownEnabled rootCapability (fieldAt left) → ⊥
+downImpossible h = falseTrue (h (address H.axis-mid) refl)
+  where
+    falseTrue : false ≡ true → ⊥
+    falseTrue ()
