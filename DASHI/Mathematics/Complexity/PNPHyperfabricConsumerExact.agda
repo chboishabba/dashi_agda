@@ -1733,3 +1733,50 @@ module SharedOriginalRow (Arm : Set) (Zero One : Arm → Set) where
 
   emptyCannotPay : Sections [] 1 → ⊥
   emptyCannotPay ()
+
+
+-- Recursive original payment boundaries. Each bit is an INTEGER payment,
+-- never an F2 cancellation. A double payment has no constructor.
+-- Donors: SharedOriginalRow above and direct coefficient owner 17626a7f.
+-- The source partition / graph-discovery and physical-cost welds are separate.
+module MultiRowPayment where
+  data JoinBit : Bool → Bool → Bool → Set where
+    neither : JoinBit false false false
+    leftOnly : JoinBit true false true
+    rightOnly : JoinBit false true true
+
+  noDouble : ∀ {c} → JoinBit true true c → ⊥
+  noDouble ()
+
+  bitUnique : ∀ {a b c d} → JoinBit a b c → JoinBit a b d → c ≡ d
+  bitUnique neither neither = refl
+  bitUnique leftOnly leftOnly = refl
+  bitUnique rightOnly rightOnly = refl
+
+  data JoinMask : List Bool → List Bool → List Bool → Set where
+    empty : JoinMask [] [] []
+    cons : ∀ {a b c as bs cs} → JoinBit a b c →
+      JoinMask as bs cs → JoinMask (a ∷ as) (b ∷ bs) (c ∷ cs)
+
+  maskUnique : ∀ {a b c d} → JoinMask a b c → JoinMask a b d → c ≡ d
+  maskUnique empty empty = refl
+  maskUnique (cons h t) (cons h′ t′) =
+    cong₂ _∷_ (bitUnique h h′) (maskUnique t t′)
+
+  -- Sum-product and min-plus consume the same admissible section pair.
+  record Compatible {A B : Set}
+    (leftPay : A → List Bool) (rightPay : B → List Bool)
+    (target : List Bool) : Set where
+    constructor compatible
+    field
+      leftSection : A
+      rightSection : B
+      disjointPayment : JoinMask (leftPay leftSection) (rightPay rightSection) target
+
+  leftProject : ∀ {A B : Set} {l : A → List Bool} {r : B → List Bool} {s} →
+    Compatible l r s → A
+  leftProject (compatible a b h) = a
+
+  rightProject : ∀ {A B : Set} {l : A → List Bool} {r : B → List Bool} {s} →
+    Compatible l r s → B
+  rightProject (compatible a b h) = b
