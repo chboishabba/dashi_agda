@@ -149,3 +149,58 @@ jointRequirement = Backprop.missingDesignRequirement
 -- Different residual: a survey/assessment context does not establish
 -- authority. Reuse the existing Alice diagnosis and governance boundaries.
 authorityBoundary = Agency.canonicalAliceInstitutionalChoiceBoundary
+
+
+-- A full pair-count consumer differs from the targeted single count.
+-- The total 45 provides one conservation equation. This arithmetic
+-- lemma recovers a last unknown coordinate given the other sum.
+cancelPrefix : (prefix x y : Nat) → prefix + x ≡ prefix + y → x ≡ y
+cancelPrefix zero x y eq = eq
+cancelPrefix (suc prefix) x y eq = cancelPrefix prefix x y (cong predecessor eq)
+  where
+  predecessor : Nat → Nat
+  predecessor zero = zero
+  predecessor (suc n) = n
+
+module LastCount {Hidden : Set}
+  (knownSum missingCount : Hidden → Nat)
+  (total : Nat)
+  (conservation : (x : Hidden) → knownSum x + missingCount x ≡ total) where
+
+  knownSumDeterminesLast : D.ConsumerSufficient knownSum missingCount
+  knownSumDeterminesLast x y equal =
+    cancelPrefix (knownSum x) (missingCount x) (missingCount y)
+      (trans (conservation x)
+        (trans (sym (conservation y))
+          (cong (λ s → s + missingCount y) (sym equal))))
+
+-- Conditional panel obstruction: a transfer between two unqueried pair
+-- coordinates preserves the reported table and all queried coordinates
+-- but changes the declared pair consumer. The application provides its
+-- actual compatible completion pair, not an assumed arbitrary product.
+module OmittedPair {Hidden Panel : Set}
+  (observePanel : Hidden → Panel)
+  (pairCount : Hidden → Nat)
+  (x y : Hidden)
+  (samePanel : observePanel x ≡ observePanel y)
+  (differentPair : pairCount x ≡ pairCount y → ⊥) where
+
+  collision : D.ConsumerNonDescentWitness observePanel pairCount
+  collision = D.consumerNonDescentWitness x y samePanel differentPair
+
+  incomplete : D.ConsumerSufficient observePanel pairCount → ⊥
+  incomplete = D.nonDescentWitnessBlocksSufficiency collision
+
+-- Exact finite source-table construction checked by the Python oracle:
+-- 7 categories -> 21 unordered distinct pairs. Under the reported
+-- one-or-two-distinct-codes interpretation, 45 double-coded responses,
+-- 539 single-coded responses. Base: 2 on all pairs plus 3 on A-B;
+-- endpoint incidences 15,15,12,12,12,12,12, within all seven marginals.
+-- For any two different pair coordinates add 1 to one, subtract 1
+-- from the other; reconstruct singleton counts from the marginals.
+-- All 210 such unordered perturbations are feasible. At this base
+-- table every direct-count panel missing two pairs is insufficient.
+-- The last coordinate follows from the known total, so 20 is exact
+-- worst-case query count for deterministic exact direct-coordinate
+-- queries, NOT for arbitrary encodings, weighted queries or cost.
+-- Full finite certificate remains executable Python, not a kernel proof.
