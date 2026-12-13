@@ -4,6 +4,9 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
 open import Data.List.Base using (List; _∷_; [])
+open import Agda.Builtin.Nat using (Nat; _*_)
+
+import DASHI.Dynamics.LogisticPolyphaseSelectionBoundary as Polyphase
 
 ------------------------------------------------------------------------
 -- ASTROLOGICAL CYCLIC OBSERVER / SEMANTIC-FIBRE SURFACE
@@ -210,3 +213,79 @@ nonClaimBoundary =
   ∷ "No Sabian symbol wording is reproduced; only the exact 12 x 30 index carrier is represented"
   ∷ "No empirical predictive accuracy, causal mechanism, force, energy transfer, or biological effect is claimed"
   ∷ []
+
+
+------------------------------------------------------------------------
+-- Existing 360-degree phase atlas weld.
+--
+-- Reuse the repository's established full-circle phase resolution instead of
+-- introducing another 360-state cyclic type.  These are refinement-count
+-- identities only; they do not identify the source carriers as groups.
+
+astrologyFullCircleResolution : Polyphase.PhaseResolution
+astrologyFullCircleResolution = Polyphase.phase360
+
+twelveSignsTimesThirtyDegrees : 12 * 30 ≡ 360
+twelveSignsTimesThirtyDegrees = refl
+
+fivefoldSamplesAtSeventyTwoDegrees : 5 * 72 ≡ 360
+fivefoldSamplesAtSeventyTwoDegrees = refl
+
+phase36SamplesAtTenDegrees : 36 * 10 ≡ 360
+phase36SamplesAtTenDegrees = refl
+
+sixfoldAspectSamplesAtSixtyDegrees : 6 * 60 ≡ 360
+sixfoldAspectSamplesAtSixtyDegrees = refl
+
+threefoldAspectSamplesAtOneTwentyDegrees : 3 * 120 ≡ 360
+threefoldAspectSamplesAtOneTwentyDegrees = refl
+
+twofoldAspectSamplesAtOneEightyDegrees : 2 * 180 ≡ 360
+twofoldAspectSamplesAtOneEightyDegrees = refl
+
+------------------------------------------------------------------------
+-- Synodic phase is a relative observer, not a new physical force.
+--
+-- A concrete ephemeris may supply two absolute phase observations and a
+-- relative-phase calculation.  The semantic layer consumes the observation
+-- downstream; it does not alter the astronomical state.
+
+record RelativePhaseObserver : Set₁ where
+  field
+    State : Set
+    AbsolutePhase : Set
+    RelativePhase : Set
+    leftPhase rightPhase : State → AbsolutePhase
+    difference : AbsolutePhase → AbsolutePhase → RelativePhase
+    observeRelative : State → RelativePhase
+
+record RelativePhaseObserverLaw (R : RelativePhaseObserver) : Set₁ where
+  open RelativePhaseObserver R
+  field
+    observationIsDifference :
+      (x : State) →
+      observeRelative x ≡ difference (leftPhase x) (rightPhase x)
+
+------------------------------------------------------------------------
+-- Source-data boundary for ephemeris calibration.
+--
+-- JPL Solar System Dynamics publishes sidereal orbital periods.  Numeric
+-- period arithmetic and real ephemeris evaluation live in the executable
+-- fixture / future ephemeris adapter rather than being smuggled into this
+-- finite semantic index module.
+
+record EphemerisSourceBoundary : Set where
+  constructor ephemerisSourceBoundary
+  field
+    source : String
+    quantity : String
+    semanticPromotionFromPeriodAlone : Bool
+    semanticPromotionFromPeriodAloneIsFalse :
+      semanticPromotionFromPeriodAlone ≡ false
+
+jplSiderealPeriodBoundary : EphemerisSourceBoundary
+jplSiderealPeriodBoundary =
+  ephemerisSourceBoundary
+    "NASA/JPL Solar System Dynamics Planetary Physical Parameters"
+    "sidereal orbital period"
+    false refl
