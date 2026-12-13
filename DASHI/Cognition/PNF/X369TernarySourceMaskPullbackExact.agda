@@ -366,3 +366,79 @@ module RetainedCredit where
     (cost : C → Z → Maybe ℕ) (c : C) (z : Z) →
     trace c ≡ z → cost c z ≡ cost c (trace c)
   resetWindowCost trace cost c .(trace c) refl = refl
+
+-- Exact carrier for the existing independently addressed SLR support
+-- projection. Authentication is a retained source property, NOT truth.
+-- The Boolean flags use the existing 0/+1 trit embedding.
+module ParallelSupport where
+  open import Relation.Binary.PropositionalEquality using (sym)
+  data Observation : Set where
+    missing : Observation
+    observed : Bool → Bool → Bool → Observation
+
+  record Frame : Set where
+    constructor frame
+    field
+      sign : S.SSPTrit
+      present positiveFlag negativeFlag authenticatedFlag : Bool
+
+  supportSign : Bool → Bool → S.SSPTrit
+  supportSign false false = S.sspZero
+  supportSign false true = S.sspNegOne
+  supportSign true false = S.sspPosOne
+  supportSign true true = S.sspZero
+
+  encodeAxis : Observation → Frame
+  encodeAxis missing = frame S.sspZero false false false false
+  encodeAxis (observed p n a) = frame (supportSign p n) true p n a
+
+  reopenAxis : Frame → Observation
+  reopenAxis (frame _ false _ _ _) = missing
+  reopenAxis (frame _ true p n a) = observed p n a
+
+  axisRoundtrip : ∀ o → reopenAxis (encodeAxis o) ≡ o
+  axisRoundtrip missing = refl
+  axisRoundtrip (observed p n a) = refl
+
+  axisInjective : ∀ x y → encodeAxis x ≡ encodeAxis y → x ≡ y
+  axisInjective x y eq =
+    trans (sym (axisRoundtrip x)) (trans (cong reopenAxis eq) (axisRoundtrip y))
+
+  zeroProjectionCollision :
+    Frame.sign (encodeAxis missing) ≡
+    Frame.sign (encodeAxis (observed true true true))
+  zeroProjectionCollision = refl
+
+-- A removed deterministic application can be reconstructed from its
+-- original coefficient assignment and retained predecessors. The
+-- consumer loss depends only on the retained part. Iterating this
+-- single unique-extension step along the acyclic unroll preserves the
+-- original coefficient fibre, including all unused free coefficients.
+module CausalDemand where
+  open import Agda.Builtin.Sigma using (Σ; _,_)
+  open import Agda.Builtin.Maybe using (Maybe)
+  open import Data.Nat using (ℕ)
+
+  extend : ∀ {C D R : Set} (fill : C → D → R) (c : C) →
+    (d : D) → Σ D (λ x → Σ R (λ r → fill c x ≡ r))
+  extend fill c d = d , (fill c d , refl)
+
+  restrict : ∀ {C D R : Set} (fill : C → D → R) (c : C) →
+    Σ D (λ d → Σ R (λ r → fill c d ≡ r)) → D
+  restrict fill c (d , r) = d
+
+  restrictExtend : ∀ {C D R : Set} (fill : C → D → R) (c : C) (d : D) →
+    restrict fill c (extend fill c d) ≡ d
+  restrictExtend fill c d = refl
+
+  extendRestrict : ∀ {C D R : Set} (fill : C → D → R) (c : C)
+    (z : Σ D (λ d → Σ R (λ r → fill c d ≡ r))) →
+    extend fill c (restrict fill c z) ≡ z
+  extendRestrict fill c (d , (.(fill c d) , refl)) = refl
+
+  demandCost : ∀ {C D R : Set} (fill : C → D → R) (c : C)
+    (cost : C → D → Maybe ℕ)
+    (z : Σ D (λ d → Σ R (λ r → fill c d ≡ r))) →
+    cost c (restrict fill c (extend fill c (restrict fill c z))) ≡
+    cost c (restrict fill c z)
+  demandCost fill c cost z = refl
