@@ -56,7 +56,7 @@ def mixed_original(F, n, cap, proposed=None, seconds=5, compact=False):
 
 
 
-def owner_original(F,n,cap,seconds=5,delayed_root=False,collective_exchange=False):
+def owner_original(F,n,cap,seconds=5,delayed_root=False,collective_exchange=False,hall_exchange=False):
     """Actual §164 mode10 witness-only bypass. Keep original CNF replay
     outside the Node producer as well; no empty publication on exhaustion."""
     if not isinstance(n,int) or n<0 or any(
@@ -70,7 +70,7 @@ def owner_original(F,n,cap,seconds=5,delayed_root=False,collective_exchange=Fals
     if bill>=cap:return unknown('budget')
     try:
         p=subprocess.run(['node',str(Path(__file__).with_name('check_pnp_owner_partition_repair_20261210.js')),'--original-witness'],
-                         input=json.dumps(dict(n=n,F=F,cap=cap-bill,delayedRoot=bool(delayed_root),collectiveExchange=bool(collective_exchange))),
+                         input=json.dumps(dict(n=n,F=F,cap=cap-bill,delayedRoot=bool(delayed_root),collectiveExchange=bool(collective_exchange),hallExchange=bool(hall_exchange))),
                          text=True,capture_output=True,check=True,timeout=seconds)
         q=json.loads(p.stdout);used=q.get('work')
         if not isinstance(used,int) or not 0<=used<=cap-bill:return unknown('invalid producer accounting')
