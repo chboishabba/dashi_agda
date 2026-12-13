@@ -55,5 +55,15 @@ function campaign(){
   if(t%5===0&&initial){ck(pull(A,q,initial-1).status==="UNKNOWN","cap");S.short++}
  }return S
 }
-module.exports={chart,pull,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign()));
+
+function wideCampaign(){
+ let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
+ for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}if(n!==192)continue;
+ let discovery=0,A=chart(n,C,64,(v=1)=>discovery+=v),q=Array.from({length:n},(_,i)=>i).filter(r=>!A.anchors.includes(r)),pulls=[];
+ for(let size of [0,3,6,9,12]){let z=pull(A,q.slice(0,size),1000000),o={size,status:z.status,work:z.work(),states:z.states};if(z.status==="PULLED"){o.bits=z.total>1n?(z.total-1n).toString(2).length:0;o.count=String(z.total);o.points=0;if(z.total){for(let i of [0n,z.total/2n,z.total-1n]){let x=z.unrank(i);if(x.status==="POINT"){ck(A.anchors.concat(q.slice(0,size)).every(r=>x.out.filter(j=>C[j].includes(r)).length===1),"wide replay");let rr=z.rank(x.out);if(rr.status==="RANK"){ck(rr.rank===i,"wide inverse");o.points++}}}}o.work=z.work()}pulls.push(o)}
+ results.push({d,t,anchors:A.anchors.length,free:A.free.length,discovery,pulls})
+ }return results
+}
+
+module.exports={chart,pull,campaign,wideCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
