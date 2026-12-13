@@ -3016,5 +3016,15 @@
     "validation": "9 exact quotient jets, 290 isolated terms, 32 finite channels, SU(2) threshold quadrature and 12 moving-prefix trials passed. TG129–131 and 47,778 earlier regression assertions passed. Lean scalar source only. No kernel or independent acceptance.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestCoherentCutTG133": {
+    "entryHead": "5f07ff44a27c92857e4202bf2b35e43f0db8726c",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408CoherentCutJets20261214.md",
+    "derived": "CJ1–12 extend the heat bound to coherent covariance matrices and control net signed prefix variation. Two complementary gauge frames remove rank-r projections through 1/(sqrt(r) k^8) at o(D) cost on late witnesses. Temporal extension reduces deterministic score cost. The weighted posterior identity keeps the Hessian correction for predictable gradients.",
+    "remaining": "The diffuse transverse HJ6 integral still needs the BC5 margin. Estimate the weighted Hessian-minus-divergence sum in CJ12 before bounding the two marks separately. B2/L5 open. Other gates unchanged. Both Clay flags false.",
+    "validation": "48 isolated component checks, 64 directional jets, four posterior Hessian checks and 186 collar solves passed. TG129–132 and 47,778 earlier regression assertions passed. Scalar Lean source only. No kernel replay or independent acceptance.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

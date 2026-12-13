@@ -1768,3 +1768,23 @@ theorem cutHeatSecondJet (p h a b u v : ℝ) :
       (2*h*v*p - h^2*u)*p + 2*(b*p-h*a)^2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG133 CJ4. Polarized mixed update before taking a norm. -/
+theorem coherentCutPair (x y u v : ℝ) :
+    (x+u)*(y+v)-x*y = u*v+x*v+y*u := by ring
+
+/-- TG133 CJ10. The parallel temporal extension minus its Schur cost. -/
+theorem cutCollarSchur (c d b x y : ℝ) (h : 0 < c+d+b) :
+    c*(x-y)^2 + (d+b)*y^2 - c*(d+b)*x^2/(c+d+b) =
+    (c+d+b)*(y-c*x/(c+d+b))^2 := by
+  field_simp
+  <;> ring
+
+/-- TG133 CJ9. Same-tail spatial contact for one Lie component. -/
+theorem cutOutgoingContact (x y z : ℝ) :
+    (x-y)^2+(y-z)^2+(z-x)^2+2*(x^2+y^2+z^2) =
+      5*(x^2+y^2+z^2)-(x+y+z)^2 := by ring
+
+end DASHI.YM.ScalarScoreTime
