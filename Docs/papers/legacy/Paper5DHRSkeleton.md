@@ -12,6 +12,12 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+All literal cubic diagonal rescalings solve trace constraints by three families of potentials and determinant constraints by their equal sums. Six free group coordinates and integral inverse; actual incidence Smith factors all21 units. Over C the determinant-one diagonal trinification parametrization has common mu3 kernel. This is diagonal torus only, not physical localized sectors or global gauge group.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Actual 27-weight minuscule orbit, classical Schläfli graph (27,16,10,8), and 45 zero-sum triples recovered from original cyclic trinification weights. These identify finite cubic support, not localized transportable DHR sectors, tensor equivalence or global physical group.

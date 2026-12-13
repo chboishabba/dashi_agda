@@ -12,6 +12,12 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+The 45 literal cubic monomials impose 21 independent integral constraints on diagonal rescalings, leaving exactly six free coordinates. No hidden continuous diagonal phases beyond the Cartan; physical broken kinetic and calibrated Yukawa/CKM remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 The literal 27 has exactly 45 torus-invariant cubic monomials (18 determinant, 27 trace); every weight meets five triples. Prior full compact symmetry selects the original invariant line. No physical broken action, family coefficient, Yukawa or CKM calibration follows.

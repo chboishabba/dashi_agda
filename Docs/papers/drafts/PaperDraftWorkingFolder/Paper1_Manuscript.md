@@ -1,5 +1,11 @@
 # DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures
 
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 integrates quantitative energy-allocation stability, conditional spatial wall receiver, exact integral diagonal stabilizer of the literal cubic, minimal carry and exact rank-one SCC reachability. Analytic angle continuation conditional; physical endpoints and native/kernel gates remain separated. Committed host receipt inspected, no GPU permission.
+
+[Proof and source ledger](../../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Pass62 integrates energy-coordinate helicity atom cap, explicit F8 cutoff, literal minuscule 27 weight incidence, coherent ramified carry and simultaneous character affine-hull obstruction. Physical endpoints, native and formal gates remain separated; CORE operator host preflight reported on exact 423d9bf1, not GPU acceptance.

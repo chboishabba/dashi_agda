@@ -12,6 +12,12 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+Literal first-Tits cubic incidence gives exact rank21 and saturated integer relation lattice; no extra diagonal torus directions. Actual minimal carry is an arithmetic donor, not authentic marked Monster source recognition; A–C/MMV remain separate.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Actual 27 minuscule weight incidence and the 13-state ramified block carry are independent algebraic donors. Original marked Monster A–C/MMV source identity, literal q and kernel remain separate; no representation transfer from Schläfli or a digit chart.

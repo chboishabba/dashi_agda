@@ -12,6 +12,12 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+The actual energy allocation optimum has exact quadratic deficit plus nonnegative threshold leakage. This provides a quantitative stability refinement of the conditional scalar margin, not a universal physical strict margin.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Pass62 resolves the NS atom helicity allocation in the energy coordinate before applying the harmonic bound. The sharp clipped optimizer spends a supplied sign fraction on the actual energy interval, improving scalar atom budgets without asserting a uniform physical strict margin.

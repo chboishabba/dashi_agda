@@ -12,6 +12,12 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+The actual ramified 13-state synchronous carry is minimal in its selected chart and admits associative finite-map prefix scans. No full arithmetic backend, original CM analytic kernel or independent RH sign acceptance follows.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 On actual ramified four-block chart, balanced pair digits (a,b) map to (a+b,-b) mod3 and D^(2k)=(-3)^k W^k. Exact finite carry addition retains full lattice tail; not yet canonical arithmetic backend or original CM/independent RH analytic acceptance.

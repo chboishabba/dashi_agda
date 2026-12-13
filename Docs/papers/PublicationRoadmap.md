@@ -1,5 +1,11 @@
 # DASHI Publication Roadmap
 
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 preserves all confirmed manuscript lineages and canonical owner branches. Source-specific exact results and current acceptance boundaries in the proof ledger; no new numbering, promotion, rendering or submission.
+
+[Proof and source ledger](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Pass62: [source-specific mathematical and acceptance ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md) governs newest results and owner heads. No new numbering, live-corpus promotion, submission or coauthor changes.

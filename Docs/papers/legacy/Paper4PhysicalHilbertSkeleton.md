@@ -12,6 +12,12 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+Literal cubic 27×45 incidence has Gram spectrum 15(1),6(20),0(6), rank21. Its diagonal symmetry has precisely the six Cartan directions, with no extra torsion in the integral relation quotient. Finite symmetry is not physical Hilbert reconstruction.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Literal first-Tits 27 coordinate weights form a single minuscule Weyl orbit with 16 root-difference neighbors each, and five zero-sum triples through each weight. This is finite representation incidence, not a physical vacuum, local algebra or self-adjoint Hamiltonian.

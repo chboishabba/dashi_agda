@@ -1,5 +1,11 @@
 # Papers Index
 
+### Portfolio pass 63 — 13 December 2026
+
+Pass63 continues all confirmed manuscript bodies and the canonical specialist arithmetic/complexity drafts. Historical intake and collaborative ESD scope unchanged; see proof ledger.
+
+[Proof and source ledger](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Pass62 updates the full confirmed portfolio and specialist source map. [Proof and current source ledger](../proofs/Portfolio62EnergyResolvedWeightIncidenceCarry20261213.md). Historical YM source intake, external NS corpus and collaborative ESD remain distinct.

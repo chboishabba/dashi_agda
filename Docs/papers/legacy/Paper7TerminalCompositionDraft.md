@@ -12,6 +12,12 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+Actual cubic integral diagonal stabilizer, minimal carry and scoped rank-one SCC reachability are distinct source results. Conditional analytic angle continuation does not pay signed physical B2/L5 or a PhysicallyClosedTOE inhabitant.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Energy-resolved atom and finite 27 incidence improve separate owners; actual ramified chart uses bounded carry instead of independent digit arithmetic, and PNP vector affine hull is a rejection filter only. No PhysicallyClosedTOE inhabitant; YM DR relative signed sum remains open.

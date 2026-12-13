@@ -1,5 +1,11 @@
 # Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
 
+### Portfolio pass 63 — 13 December 2026
+
+The 13 reachable carry states are pairwise distinguishable by three zero input pairs; hence minimal among causal synchronous least-significant-digit transducers for this chart. Associative transition-map prefix scans give O(n) work/O(log n) depth at fixed 13-state cost, not native throughput or canonical chart independence.
+
+[Proof and source ledger](../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Actual selected ramified block digit chart u+v mod3 and exact D division yield a reachable 13-state carry transducer, preserving the full lattice tail. Two digits form an invertible residue rechart (a+b,-b) mod3 with unit twist W between pairs. This is exact chart arithmetic, not elementary trit group law or a full native transform.

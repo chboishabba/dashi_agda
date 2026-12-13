@@ -12,6 +12,12 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 ## Main results and proof dependencies
 
+### Portfolio pass 63 — 13 December 2026
+
+Revived Paper2 conditional Fourier tail now yields L2-time uniform-spatial derivative tolerance on its actual admitted 3D reconstruction. The finite historical GR antecedent remains distinct.
+
+[Proof and source ledger](../../proofs/Portfolio63CubicIncidenceMinimalCarryComponentReachability20261213.md).
+
 ### Portfolio pass 62 — 13 December 2026
 
 Revived Paper2 now has an explicit conditional tolerance-to-frequency cutoff on the prescribed F8 wall tail; this does not identify the finite DCHoTT antecedent with the continuum.
