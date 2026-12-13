@@ -419,6 +419,18 @@ function phaseProductiveCampaign(){
  for(let n of [4,6,8,10]){let ids=Array.from({length:n},(_,j)=>j+1),rows={};for(let v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
   const x=check(ids,rows,1000000,"WITNESS");if(!x.steps.some(s=>s.kind==="phase"))throw Error("even phase not acquired");results.evenSolved++;
  }
+ results.large=[];
+ for(const n of [16,32,64,128]){
+  const ids=Array.from({length:n},(_,j)=>j+1),rows={};
+  for(const v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
+  const cut=new Set(ids.filter(v=>v%2));
+  const ordinary=productiveRankReduction(ids,rows,cut,500000,"plain"),
+        z=productiveRankReduction(ids,rows,cut,500000,"phase");
+  if(ordinary.status!=="RESIDUAL"||z.status!=="WITNESS"||z.chosen.length!==n/2)throw Error("large phase cycle");
+  const cover=new Set();for(const v of z.chosen)for(const j of rows[v]){if(cover.has(j))throw Error("large phase overlap");cover.add(j)}
+  if(cover.size!==n||reverseProductiveLedger(ids,rows,z).status!=="PASS")throw Error("large phase replay");
+  results.large.push({n,ordinaryWork:ordinary.work,phaseWork:z.work,phaseSelected:z.chosen.length});
+ }
  for(let n of [3,5,7]){let ids=Array.from({length:n},(_,j)=>j+1),rows={};for(let v of ids)rows[v]=[(v+n-2)%n,(v-1)%n];
   let x=check(ids,rows,1000000);if(x.status==="WITNESS")throw Error("odd cycle accepted");results.oddRefused++;
  }
