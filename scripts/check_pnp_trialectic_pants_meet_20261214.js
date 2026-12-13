@@ -202,5 +202,102 @@ function bankMeetCampaign(){
  }return T
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign()}));
+
+// Exact quotient of F3^rows by the ORIGINAL two-origin incidence
+// image. Each row has 0, 1 or 2 owners. Spanning-tree forms retain
+// the two signs separately; non-tree and extra pin normals are the
+// actual cokernel. No enumeration of the affine carrier.
+const z3=[0n,0n];
+function add3(a,b){let [p,n]=a,[q,s]=b,u=~(p|n),v=~(q|s);return [(p&v)|(u&q)|(n&s),(n&v)|(u&s)|(p&q)]}
+const neg3=a=>[a[1],a[0]],sub3=(a,b)=>add3(a,neg3(b)),eq3=(a,b)=>a[0]===b[0]&&a[1]===b[1],key3=a=>a[0]+":"+a[1];
+function boundaryQuotient(S,L,R,pay=()=>{}){
+ let {n,C}=S,la=Bidi.replay(S,L,pay),ra=Bidi.replay(S,R,pay),A=L.slice(),left=new Set(A),B=R.filter(i=>!left.has(i)),U=A.concat(B),id=new Map(U.map((i,j)=>[i,j])),g=U.map(()=>[]),pins=U.map(()=>[]),edges=[],normals=[],missing=[],W=1+Math.ceil(n/32);
+ let rowBits=Array.from({length:n},(_,i)=>1n<<BigInt(i)),ord=new Map(rowBits.map((x,i)=>[x,i]));pay(n+U.length);
+ let e=r=>[rowBits[r],0n],add=(a,b)=>{pay(W);return add3(a,b)},sub=(a,b)=>{pay(W);return sub3(a,b)},append=a=>{pay(W);if(a[0]||a[1])normals.push(a)};
+ for(let r=0;r<n;r++){pay();let u=la[r]>=0?id.get(la[r]):-1,v=ra[r]>=0?id.get(ra[r]):-1;if(u===v)v=-1;if(u<0){u=v;v=-1}
+  if(u<0){missing.push(r);append(e(r))}
+  else if(v<0)pins[u].push(r);
+  else{g[u].push([v,r]);g[v].push([u,r]);edges.push([u,v,r])}
+ }
+ let color=new Int8Array(U.length).fill(-1),h=Array(U.length),root=Array(U.length),unpinned=0;
+ for(let i=0;i<U.length;i++){pay();if(color[i]>=0)continue;let Q=[i],fixed=null;color[i]=0;h[i]=z3;root[i]=i;
+  for(let j=0;j<Q.length;j++){let u=Q[j];for(let [v,r] of g[u]){pay();if(color[v]<0){color[v]=color[u]^1;h[v]=sub(e(r),h[u]);root[v]=i;Q.push(v)}else ck(color[v]!==color[u],"bipartite quotient")}
+   for(let r of pins[u]){let t=sub(e(r),h[u]);if(color[u])t=neg3(t);if(fixed===null)fixed=t;else append(sub(t,fixed))}
+  }if(fixed===null)unpinned++;
+ }
+ for(let [u,v,r] of edges){pay();append(sub(sub(e(r),h[u]),h[v]))}
+ ck(normals.length===n-U.length+unpinned,"cokernel rank");
+ let rowSig=Array.from({length:n},()=>[0n,0n]),dim=normals.length,V=1+Math.ceil(dim/32);
+ for(let j=0;j<dim;j++){let bit=1n<<BigInt(j);for(let s=0;s<2;s++){let a=normals[j][s];while(a){pay(W+V);let p=a&-a;a^=p;rowSig[ord.get(p)][s]|=bit}}}
+ function signature(rows){let v=z3;for(let r of rows){pay(V);v=add3(v,rowSig[r])}return v}
+ function image(rhs){let v=z3;ck(rhs.length===n,"quotient rhs");for(let r=0;r<n;r++){pay(V);let x=rhs[r];ck(x===0||x===1||x===2,"ternary rhs");if(x)v=add3(v,x===1?rowSig[r]:neg3(rowSig[r]))}return v}
+ for(let i of U){ck(eq3(signature(C[i]),z3),"origin image normal")}
+ let target=signature(Array.from({length:n},(_,i)=>i));
+ return {A,B,U,dim,missing,target,signature,image,normals,rank:U.length-unpinned}
+}
+// Pull complementary signed boundary signatures, then the exact
+// ORIGINAL Boolean predecessor of each origin. Supports up to four
+// outside triples; no completeness outside this explicit family.
+function affinePull(S,L,R,cap=300000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},queries=0,pairVisits=0,syndromeHits=0,liftRefusals=0,prefixes=0,dim=0,missing=0,columns=0,found=null;
+ const result=(status,extra={})=>({status,work,queries,pairVisits,syndromeHits,liftRefusals,prefixes,dim,missing,columns,...extra});
+ try{
+  const {n,C,post}=S;ck(n%3===0,"uniform source");let Q=boundaryQuotient(S,L,R,pay),K=opt.maxExtra??4;ck(Number.isInteger(K)&&K>=0&&K<=4,"bounded boundary width");dim=Q.dim;missing=Q.missing.length;let W=1+Math.ceil((n+dim)/32);
+  let union=new Set(Q.U),Cands=[],byId=new Map(),single=new Map(),seen=new Set(),missingMask=Q.missing.reduce((a,r)=>a|1n<<BigInt(r),0n);
+  for(let i of new Set(opt.outside??C.map((_,i)=>i))){pay();if(union.has(i))continue;let s=Q.signature(C[i]),mask=C[i].reduce((a,r)=>a|1n<<BigInt(r),0n),v={id:i,s,mask,index:Cands.length};Cands.push(v);byId.set(i,v);let key=key3(s);pay(W);if(!single.has(key))single.set(key,[]);single.get(key).push(v)}
+  columns=Cands.length;
+  function test(D,mask){pay(W);let key=D.map(v=>v.id).sort((a,b)=>a-b).join(",");if(seen.has(key))return false;seen.add(key);syndromeHits++;
+   let need=Array.from({length:n},(_,r)=>Number(!(mask>>BigInt(r)&1n)));pay(n);queries++;let z=knownMeet(S,L,R,need,pay);if(z.status!=="POINT"){liftRefusals++;return false}
+   let boundary=D.map(v=>v.id),chosen=z.chosen.concat(boundary),p=Bidi.replay(S,chosen,pay);ck(chosen.length*3===n&&p.every(i=>i>=0),"affine pull full original replay");
+   found={chosen,meetPath:boundary,leftPath:z.leftPath,rightPath:z.rightPath,phase:z.phase,free:z.free,knownPayment:need};return true
+  }
+  function lookup(s){pay(W);return single.get(key3(s))??[]}
+  const subtract=(a,b)=>{pay(W);return sub3(a,b)},plus=(a,b)=>{pay(W);return add3(a,b)};
+  // If an original row has no owner on either origin, the boundary
+  // MUST pay it. Pull through its source posting, not all addresses.
+  function dfs(D,mask,target,left){
+   pay(W);prefixes++;
+   let holes=missingMask&~mask;if(holes){
+    if(!left)return false;let best=null;
+    for(let r of Q.missing){pay(W);if(!(holes>>BigInt(r)&1n))continue;let opts=[];for(let i of post[r]){pay();let v=byId.get(i);if(v&&!(v.mask&mask))opts.push(v)}if(!opts.length)return false;if(best===null||opts.length<best.length)best=opts}
+    for(let a of best)if(dfs(D.concat(a),mask|a.mask,subtract(target,a.s),left-1))return true;return false
+   }
+   if(eq3(target,z3)&&test(D,mask))return true;
+   if(!left)return false;
+   for(let a of lookup(target)){pay(W);if(!(mask&a.mask)&&test(D.concat(a),mask|a.mask))return true}
+   if(left<2)return false;
+   for(let a of Cands){pay(W);if(mask&a.mask)continue;for(let b of lookup(subtract(target,a.s))){pay(W);if(b.index<=a.index||(b.mask&(mask|a.mask)))continue;if(test(D.concat(a,b),mask|a.mask|b.mask))return true}}
+   if(left<3)return false;
+   // For 3/4 additions, pair signature plus one / complementary pair.
+   // Retain pair paths, not just the scalar signature. Exact on the
+   // scoped boundary, with explicit work and retained-table caps.
+   let P=new Map(),stored=0,limit=opt.pairStates??100000;
+   for(let i=0;i<Cands.length;i++){let a=Cands[i];pay(W);if(mask&a.mask)continue;
+    for(let j=i+1;j<Cands.length;j++){let b=Cands[j];pay(W);pairVisits++;if(b.mask&(mask|a.mask))continue;let s=plus(a.s,b.s),m=a.mask|b.mask,t=subtract(target,s);
+     for(let c of lookup(t)){pay(W);if(c.index<=b.index||(c.mask&(mask|m)))continue;if(test(D.concat(a,b,c),mask|m|c.mask))return true}
+     if(left>=4){let candidates=P.get(key3(t))??[];pay(W);for(let q of candidates){pay(W);if(q.mask&m)continue;if(test(D.concat(a,b,q.a,q.b),mask|m|q.mask))return true}
+      if(stored>=limit)throw stop;let k=key3(s);if(!P.has(k))P.set(k,[]);P.get(k).push({a,b,mask:m});stored++
+     }
+    }
+   }return false
+  }
+  if(dfs([],0n,Q.target,K))return result("WITNESS",found);
+  return result("REFUSED")
+ }catch(e){if(e===stop)return result("UNKNOWN");throw e}
+}
+function affineCampaign(){
+ let seed=369822,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,ternary:0,imageQueries:0,subsets:0,hits:0,refused:0,caps:0,lifts:0,projectionFalsePositives:0};
+ for(let t=0;t<500;t++){let n=3*(1+rnd(3)),m=1+rnd(11),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
+  function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
+  let L=packing(),R=packing(),Q=boundaryQuotient(S,L,R),U=new Set(Q.U),im=new Set();
+  for(let a=0;a<3**Q.U.length;a++){T.ternary++;let v=Array(n).fill(0),q=a;for(let i of Q.U){let x=q%3;q=Math.floor(q/3);for(let r of C[i])v[r]=(v[r]+x)%3}im.add(v.join(""));ck(eq3(Q.image(v),z3),"image normal")}
+  ck(im.size===3**Q.rank,"image rank oracle");
+  for(let j=0;j<10;j++){let v=Array.from({length:n},()=>rnd(3));ck(eq3(Q.image(v),z3)===im.has(v.join("")),"exact quotient kernel");T.imageQueries++}
+  let k=rnd(5),hit=false;for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,d=0;for(let i=0;i<m;i++)if(a>>i&1){if(!U.has(i))d++;for(let r of C[i]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n&&d<=k)hit=true}
+  let z=affinePull(S,L,R,1e7,{maxExtra:k});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"affine bounded exact pull");if(hit)T.hits++;else T.refused++;T.lifts+=z.queries;T.projectionFalsePositives+=z.liftRefusals;
+  if(z.work){ck(affinePull(S,L,R,z.work-1,{maxExtra:k}).status==="UNKNOWN","affine cap");T.caps++}T.sources++
+ }return T
+}
+
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign(),affine:affineCampaign()}));
