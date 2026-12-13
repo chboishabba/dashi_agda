@@ -2795,5 +2795,15 @@
     "validation": "Analytical derivation and finite Python controls. Lean scalar source only. Independent audit pending.",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestZeroWallScoreTG111": {
+    "entryHead": "f737f1932a0dcfe3dec983c46e64c3c7f2bb294f",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408ZeroWallScore20261213.md",
+    "derived": "ZW1–6 actual independent-copy zeta conditional square; full central conditional innovation dominated by original physical transfer; O(aE) soft squared eliminated microscopic contact at ALL normalized bare spatial momenta including zero, arbitrary signed overlapping orientation coefficients; no N/R² penalty on that component. Exact nested induced wall score and two-sided translation-average contact. Concurrent MC4 extends O(1) contact to cell width cM; MC6 extends soft O(aE M^(1/2)) to width c floor(M^(17/8)).",
+    "remaining": "Actual induced wall-score soft upper including temporal joint seam, fixed-physical/zero-momentum collective response, full calibrated fixed-smear words and B2/L5; growing-cell/exceptional rows, same-source and independent acceptance unchanged.",
+    "validation": "14435 exact rational/integer controls PASS; matched checker blob; local visualization inspected; Lean scalar source only; no full Wilson integration or kernel replay; MC4/6 inherited analytically",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

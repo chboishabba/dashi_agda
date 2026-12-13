@@ -1433,3 +1433,14 @@ theorem exteriorQuadratic (xx xr rx rr b a c s : ℝ)
   constructor <;> linarith
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG111 scalar receiver for the independently proved Hilbert form
+and microscopic contact cap. Does not supply either physical premise. -/
+theorem softContactBudget (soft damp contact cap : ℝ)
+    (hdamp : 0 ≤ damp) (hsoft : soft ≤ damp * contact)
+    (hcontact : contact ≤ cap) : soft ≤ damp * cap :=
+  le_trans hsoft (mul_le_mul_of_nonneg_left hcontact hdamp)
+
+end DASHI.YM.ScalarScoreTime
