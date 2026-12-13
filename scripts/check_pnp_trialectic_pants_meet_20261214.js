@@ -419,8 +419,8 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
   function query(extras){pay(W);let mask=0n,base=target.trace;for(let q of extras){pay(W);if(q.mask&mask)return null;mask|=q.mask;base=sub(base,q.trace)}
    if(absentMask&~mask)return null;extraMatches++;extraQueries++;return solve(base,extras)
   }
-  for(let q of index.get(key3(target.rem))??[]){pay(W);out=query([q]);if(out)return result("WITNESS",out)}
-  if(maxOutside>=2)for(let q of cand){pay(W);let comp=sub(target.rem,q.rem);for(let p of index.get(key3(comp))??[]){pay(W);if(p.ordinal<=q.ordinal)continue;out=query([q,p]);if(out)return result("WITNESS",out)}}
+  for(let q of index.get(key3(target.rem))??[]){pay(W);out=query([q]);if(out)return result("WITNESS",{...out,receipt:destinationReceipt(S,L,R,out.chosen,pay)})}
+  if(maxOutside>=2)for(let q of cand){pay(W);let comp=sub(target.rem,q.rem);for(let p of index.get(key3(comp))??[]){pay(W);if(p.ordinal<=q.ordinal)continue;out=query([q,p]);if(out)return result("WITNESS",{...out,receipt:destinationReceipt(S,L,R,out.chosen,pay)})}}
   // Three-column admissible join: two original signed directions
   // determine the third residual face. Retain all matching original
   // columns, never just one representative for an equal signature.
@@ -435,9 +435,9 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
     // absent row. Orient that one first; deduplicate via original IDs.
     let first=absent[0],bit=1n<<BigInt(first),seen=new Set();
     for(let q of cand)if(q.mask&bit)for(let p of cand){pay(W);if(p===q||(q.mask&p.mask))continue;
-     let comp=sub(sub(target.rem,q.rem),p.rem);for(let v of index.get(key3(comp))??[]){pay(W);if(v===q||v.ordinal<=p.ordinal)continue;let key=[q.ordinal,p.ordinal,v.ordinal].sort((a,b)=>a-b).join(":");if(seen.has(key))continue;seen.add(key);let x=query([q,p,v]);if(x)return result("WITNESS",x)}
+     let comp=sub(sub(target.rem,q.rem),p.rem);for(let v of index.get(key3(comp))??[]){pay(W);if(v===q||v.ordinal<=p.ordinal)continue;let key=[q.ordinal,p.ordinal,v.ordinal].sort((a,b)=>a-b).join(":");if(seen.has(key))continue;seen.add(key);let x=query([q,p,v]);if(x)return result("WITNESS",{...x,receipt:destinationReceipt(S,L,R,x.chosen,pay)})}
     }
-   }else for(let i=0;i<cand.length;i++)for(let j=i+1;j<cand.length;j++){let x=pairPull(cand[i],cand[j]);if(x)return result("WITNESS",x)}
+   }else for(let i=0;i<cand.length;i++)for(let j=i+1;j<cand.length;j++){let x=pairPull(cand[i],cand[j]);if(x)return result("WITNESS",{...x,receipt:destinationReceipt(S,L,R,x.chosen,pay)})}
   }
   return result(truncated?"UNKNOWN":"REFUSED",{reason:truncated?"Boolean kernel dimension":"bounded third-bank lift"})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
