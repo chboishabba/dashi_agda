@@ -2034,3 +2034,43 @@ module OriginalBlockerSectionTransport (Exterior Parent Child : Set)
     MultiRowPayment.compatible e (repair p)
       (subst (λ m → MultiRowPayment.JoinMask (exteriorPay e) m target)
         (sym (samePay p)) h)
+
+
+
+-- Coherent inhabitation in the admissible original exterior contexts.
+-- Reuses the typed GlobalSection / matched pants interface distinction
+-- (TypedHyperfabricCore, TypedHyperfabricPantsGluingBridgeExact,
+-- GlobalAmbiguityBoundary) and OriginalBlockerSectionTransport above.
+-- A regional profile may omit a signature only when its exterior
+-- cannot be inhabited. No uniqueness or universal discovery claimed.
+module ContextualSectionTransport (Boundary : Set)
+  (Parent Child Exterior : Boundary → Set) where
+
+  record ParentSection : Set where
+    constructor parentSection
+    field
+      seam : Boundary
+      local : Parent seam
+      exterior : Exterior seam
+
+  record ChildSection : Set where
+    constructor childSection
+    field
+      seam : Boundary
+      local : Child seam
+      exterior : Exterior seam
+
+  reopen :
+    (∀ s → Parent s → Child s ⊎ (Exterior s → ⊥)) →
+    ParentSection → ChildSection
+  reopen certify (parentSection s p e) with certify s p
+  ... | inj₁ q = childSection s q e
+  ... | inj₂ no = ⊥-elim (no e)
+
+  -- The receiver need not decide every context, count all witnesses,
+  -- or prove that the other child is empty.
+  reopenAdmissible :
+    (∀ s → Exterior s → Parent s → Child s) →
+    ParentSection → ChildSection
+  reopenAdmissible repair (parentSection s p e) =
+    childSection s (repair s e p) e
