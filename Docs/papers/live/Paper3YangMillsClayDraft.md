@@ -1,5 +1,11 @@
 # Paper 3 Draft: Yang–Mills Mass-Gap Reduction on the Literal Wilson Family
 
+### Portfolio pass 67 — 13 December 2026
+
+Conditional TG107 quantitative receiver: retained floor gamma for A_b gives ||A_b^1/2 f||>=max(0,sqrt(gamma)sqrt(1-q²)-sqrt(1-gamma)q), q=||(I-P)f||. CU8 and A_b<=bA1 yield conditional microscopic floor min(gamma/(16B_G),gamma/(4b)) if E_bad<=gamma/8 on normalized witnesses. Actual uniform B_G, exceptional and terminal margin remain unpaid.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Current TG100–101 EP1–5/EG1–12 actual padded endpoint swap purity and full reveal preserve original signed norm and the temporal-covariance/moving-suffix cross term. Separate bounds on either cannot determine the signed regular sum. Fixed-j ordered inner o(D_j) is not late-j uniformity; independent slow-factor control retained. B2/L5 and same-H acceptance remain open.

@@ -1,5 +1,11 @@
 # Whole-manuscript scope and source reconciliation — pass 55
 
+### Portfolio pass 67 — 13 December 2026
+
+Pass67: complete energy-clock allocation, Gevrey product receiver, exact cubic correction norm, cyclotomic trace Parseval, constructive actual cycle witnesses and conditional retained floor. Current specialist owner and LILA host/physical distinction preserved. Historical/coauthored scope unchanged.
+
+[Proof and source ledger](../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 66 — 13 December 2026
 
 Pass66: full signed energy budget, conditional finite Taylor receiver, nearest small-residual circle phase repair, exact cyclotomic phase arithmetic, sharp common-span and heterogeneous independent-transversal saturation. YM TG107 and PNP symbolic continuation reconciled; LILA actual CPU campaign and poor ablation quality retained. Historical/coauthored scope unchanged.

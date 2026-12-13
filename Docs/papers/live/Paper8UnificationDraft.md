@@ -1,5 +1,11 @@
 # Paper 8 Draft: Closure Grammar, Jordan-von Neumann Recovery, and Controlled Consumers
 
+### Portfolio pass 67 — 13 December 2026
+
+Actual cyclotomic trace norm is sum of Eisenstein pair norms a²-ab+b², invariant under phases and exact rational Fourier Parseval. Latest CORE/Leech report host22/22 and accepted cold boot, GPU blocked before commands by display manager; new 81-class payload/block and GLSL repair source-written, no physical performance or quality acceptance.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 Full actual ramified finite-group Fourier recursion uses x=d e1+D z, dual y=y0+(D^T)^(n-1)t e1 and exact phase chi_y(d e1): child transforms computed once, O(n 3^n) per single block / O(n 81^n) on four-block known dense charts. Not elementary-trit Walsh or measured native cost. New CORE named-revision 39879a6d receipt inspected: all15 stages PASS_HOST_PREFLIGHT_ONLY including parallel-frame reference, no GPU/device/retirement/admission.

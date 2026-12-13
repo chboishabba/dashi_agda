@@ -1,5 +1,11 @@
 # Paper 2 — Source-Preserving Dimensional Reduction and Einstein–Israel Geometry
 
+### Portfolio pass 67 — 13 December 2026
+
+Two admitted scalar Gevrey2 L²_t L∞_x derivative receivers have product L¹_t L∞_x derivative bound 3A0B0 max(A1,B1)^m(m!)² by Leibniz and inverse-binomial sum. Time integrability is lost; coupled equations and iteration not supplied.
+
+[Proof and source ledger](../../proofs/Portfolio67EnergyAllocationGevreyTraceCycleWitness20261213.md).
+
 ### Portfolio pass 64 — 13 December 2026
 
 From the actual conditional H7 zeroth-order spectral envelope C exp(-lambda sqrt(K)/2), split the 3D Fourier exterior into annuli K_j=4^j K. For derivative order r the L²-time L∞-space tail is bounded by 2 C_r sqrt(C) K^(r+3/2) exp(-lambda sqrt(K)/4) once sqrt(K)>=(4/lambda)[(r+3/2)log4+log2]. No separate higher-Sobolev hierarchy constants are needed under this existing envelope. Actual C, coupled wall admission and physical solver remain unpaid.
