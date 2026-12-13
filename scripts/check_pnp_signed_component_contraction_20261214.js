@@ -82,6 +82,8 @@ function campaign(){
   let z=contract(S,x,region,1e7,{states:65536});ck(z.status!=="UNKNOWN"&&(z.status==="POINT")===(best<Infinity),"exact contraction completeness");
   if(z.status==="POINT"){ck(z.cost===best,"minimum distance");T.hits++}else T.refused++;
   if(z.work>0){ck(contract(S,x,region,z.work-1,{states:65536}).status==="UNKNOWN","short cap");T.caps++}
+  let old=new Map(),outside=x,owed=Array(A.n).fill(1),weight=A.k,masks=A.C.map(c=>c.reduce((m,r)=>m|1n<<BigInt(r),0n));for(let j=0;j<S.F.length;j++){let hit=S.F[j].find(([i])=>i>=0&&Boolean(x>>BigInt(i)&1n))?.[0]??-1;old.set(j,hit);if(hit>=0){if(region.has(j))outside^=1n<<BigInt(hit);else{weight--;for(let r of A.C[hit])owed[r]--}}}
+  let prepared=contract(S,x,region,1e7,{states:65536},()=>{},{uniform:A.C.every(c=>c.length===3)&&A.n===3*A.k,outside,owed,weight,old,masks});ck(prepared.status===z.status&&(z.status!=="POINT"||prepared.cost===z.cost),"prepared exact equivalence");T.prepared=(T.prepared??0)+1;
   let raw=contract(S,x,region,1e7,{states:65536,indexed:false});ck(raw.status===z.status&&(z.status!=="POINT"||raw.cost===z.cost),"indexed complement equality");T.rawJoins=(T.rawJoins??0)+raw.joins;T.queries++;T.sources++;T.joins+=z.joins;T.peak=Math.max(T.peak,z.peak)
  }return T
 }
@@ -137,6 +139,7 @@ function release(S,x,cap=1000000,opt={},externalPay=()=>{}){
  const result=(status,extra={})=>({status,work,attempts,peak,largest,complete,updated,eligibleCount,cores,coreWidth,...extra});
  try{
   let {a,k}=Transport.counts(A,x);pay(A.n+A.C.length+3*k);ck(k===A.k&&A.anchors.every(r=>a[r]===1),"retained point");
+  if(!A.C.every(c=>c.length===3)||A.n!==3*A.k)return result("UNKNOWN",{reason:"uniform release scope"});pay(A.C.length);
   if(a.every(v=>v===1))return result("POINT",{x,cost:0});
   let owners=Array.from({length:A.n},()=>[]),post=Array.from({length:A.n},()=>[]),region=new Set(),released=new Set(),owed=a.map(v=>1-v),original=Array(A.C.length),old=new Map(),masks=[],outside=x;
   let uniform=A.C.every(c=>c.length===3)&&A.n===3*A.k;pay(A.n+A.C.length+F.length);
@@ -153,6 +156,17 @@ function release(S,x,cap=1000000,opt={},externalPay=()=>{}){
   let limit=opt.maxReleased??Math.min(40,k),subcap=opt.localCap??150000;
   while(released.size<=limit){
    let open=[];for(let r=0;r<A.n;r++){pay();ck(owed[r]===0||owed[r]===1,"exterior disjoint");if(owed[r])open.push(r)}
+   if(opt.verifyIndex){
+    let independent=Array(A.n).fill(0),R=new Set([...released].map(i=>S.owner[i]));
+    let q=Transport.counts(A,outside);ck(q.a.every((v,r)=>v===1-owed[r]),"retained exterior");
+    for(let i=0;i<A.C.length;i++){let j=S.owner[i],p=old.get(j),expected=new Set();
+     for(let r of A.C[i])for(let u of owners[r])if(!released.has(u))expected.add(u);
+     if(p>=0&&!released.has(p))expected.add(p);
+     ck(expected.size===remaining[i].size&&[...expected].every(u=>remaining[i].has(u)),"retained blocker index");
+     if(!expected.size){R.add(j);for(let r of A.C[i])independent[r]++}
+    }
+    ck(R.size===region.size&&[...R].every(j=>region.has(j))&&independent.every((v,r)=>v===counts[r]),"retained region equivalence")
+   }
    largest=Math.max(largest,released.size);
    if(opt.core!==false){
     let pins=[];for(let i of old.values()){pay();if(i>=0&&!released.has(i))pins.push(i)}
@@ -220,7 +234,7 @@ function structuredCampaign(){
 function wideCampaign(){
  let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
  for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
- let z=acquire(n,C,2000000,{seed:369+t});results.push({n,d,t,...z})
+ let z=acquire(n,C,2000000,{seed:369+t,verifyIndex:true});results.push({n,d,t,...z})
  }return results
 }
 
