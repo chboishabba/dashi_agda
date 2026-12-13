@@ -1597,3 +1597,21 @@ theorem generatedSlabNearBandReassembly (actual principal f err : ℝ)
   nlinarith [mul_nonneg (sub_nonneg.mpr h) (add_nonneg ha hsum)]
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- CTW2 scalar receiver. The original-period spectral comparison
+and Jensen estimate are separate analytical premises. -/
+theorem signedWindowRelative (dnear d g s variance : ℝ)
+    (hd : 0 < d) (hg : 0 < g) (hs : 0 < s)
+    (h : (g*s)^2*dnear ≤ 2*variance) :
+    dnear / d ≤ 2*variance / ((g*s)^2*d) := by
+  have hp : 0 < (g*s)^2 := sq_pos_of_pos (mul_pos hg hs)
+  apply (le_div_iff₀ (mul_pos hp hd)).2
+  calc
+    dnear / d * ((g*s)^2*d) = (g*s)^2*dnear := by
+      field_simp
+      <;> ring
+    _ ≤ 2*variance := h
+
+end DASHI.YM.ScalarScoreTime

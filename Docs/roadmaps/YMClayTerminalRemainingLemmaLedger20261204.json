@@ -2905,5 +2905,15 @@
     "validation": "386 exact rational/symbolic assertions and 960 numerical checks PASS; executed checker blob d78e41a84d4ccf2d04c7990f2f649da96f7f1a60; local visualization inspected; Lean scalar source only; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestGeneratedCollectiveTransportTG122": {
+    "entryHead": "bcb6caa8642a2f8d5ac45b9dbb2ba97e140f7a4c",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408GeneratedCollectiveTransport20261214.md",
+    "derived": "CTW1–5 exact generated relative-loop connected covariance transport, bounded local overlap contact, positive same-color contact, signed original periodic average with static deletion and explicit longer-displacement near-band factor.",
+    "remaining": "Actual complete signed window variance or transported norm relative to original late D, or alternative direct B2/L5. Separate polynomial error bypassed; source and acceptance unchanged.",
+    "validation": "1192 exact rational assertions PASS, checker blob 48f497dd48fe5a3879982a0df321fcf637d0db61; Lean scalar source only; no continuous Wilson integration/kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }
