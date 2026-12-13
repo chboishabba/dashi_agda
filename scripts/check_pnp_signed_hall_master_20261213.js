@@ -17,13 +17,13 @@ function run(a,opt,limit=1e8){let w=0,z,stop=Symbol();try{z=solve(a.k,a.T,a.A,0,
  if(z.status==="WITNESS"){let C=Array.from({length:3},()=>Array(a.k).fill(0));for(const j of z.chosen){if(!a.A.includes(j))throw Error("source");for(let t=0;t<3;t++)C[t][a.T[j][t]]++}if(!C.every(c=>c.every(v=>v===1)))throw Error("external replay")}
  return {...z,work:w}
 }
-const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true}];
+const opts=[{}, {collision:true,hallMaster:true},{collision:true,hallMaster:true,seedHall:true},{collision:true,hallMaster:true,seedHall:true,affineHall:true}];
 function totals(){return opts.map(()=>({witness:0,work:0,cuts:0,higher:0,branches:0,caps:0,seed:0}))}
 function record(R,z){R.witness+=z.status==="WITNESS";R.work+=z.work;R.cuts+=z.hallCuts||0;R.higher+=z.hallHigher||0;R.branches+=z.hallBranches||0;R.caps+=z.reason==="cap";R.seed+=z.seedCuts||0}
 let S={sources:[0,0],inhabited:[0,0],visits:0,results:[totals(),totals()],cap:0};
 for(let i=0;i<2400;i++){let p=Number(i>=1200),a=make(2+rnd(8),p),[sat,v]=exact(a);S.sources[p]++;S.inhabited[p]+=sat;S.visits+=v;
  let Z=opts.map(o=>run(a,o));for(let j=0;j<Z.length;j++){if((Z[j].status==="WITNESS")!==sat)throw Error("truth "+i);record(S.results[p][j],Z[j])}
- if(i%8===0){for(let j=1;j<3;j++){let z=run(a,opts[j],Z[j].work-1);if(z.reason!=="cap")throw Error("cap");S.cap++}}
+ if(i%8===0){for(let j=1;j<opts.length;j++){let z=run(a,opts[j],Z[j].work-1);if(z.reason!=="cap")throw Error("cap");S.cap++}}
 }
 let grow=[];for(let n of [1,16,256,4096]){let a=rail(n),z=run(a,opts[1]);if(z.status!=="WITNESS")throw Error("rail");grow.push([n,z.work,z.collisionClauses])}
 // Rank-zero: every cycle is colour-invariant. A final duplicate can
@@ -48,7 +48,26 @@ let planted=[];for(let n of [24,48,96,192]){let R=totals();for(let t=0;t<5;t++){
  let a=x3c(n,sets);for(let j=0;j<opts.length;j++)record(R[j],run(a,opts[j],2e6))
  }planted.push({n,results:R})
 }
-return {S,grow,X,planted};
+
+// No degree-one shortcuts: shuffled union of three complete partitions
+// gives three-regular original rows, with a known planted exact cover.
+let regular=[];
+for(let n of [24,48,96,192]){let R=totals(),ranks=[];
+ for(let t=0;t<5;t++){let sets=[];for(let phase=0;phase<3;phase++){let order=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}for(let i=0;i<n;i+=3)sets.push(order.slice(i,i+3))}
+  for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
+  let a=x3c(n,sets);for(let j=0;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===3)ranks.push([z.rank??null,z.nullity??null,z.affineTrials??null])}
+ }regular.push({n,results:R,ranks})
+}
+// Independent exhaustive non-planted regular source campaign; no claim
+// of hardness from any observed bounded refusal.
+let unplanted={sources:0,inhabited:0,results:totals()};
+for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
+ for(let trial=0;trial<100;trial++){let a=Array.from({length:3*n},(_,i)=>i%n);for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  let b=[];for(let i=0;i<a.length;i+=3)b.push(a.slice(i,i+3));if(b.every(s=>new Set(s).size===3)){sets=b;break}
+ }if(!sets)continue;let sat=false;for(let m=0;m<2**n&&!sat;m++){let c=Array(n).fill(0);for(let i=0;i<n;i++)if(m>>i&1)for(const e of sets[i])c[e]++;sat=c.every(x=>x===1)}
+ let a=x3c(n,sets);unplanted.sources++;unplanted.inhabited+=sat;for(let j=0;j<opts.length;j++){let z=run(a,opts[j],2e6);if((z.status==="WITNESS")!==sat)throw Error("regular truth");record(unplanted.results[j],z)}
+}
+return {S,grow,X,planted,regular,unplanted};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
