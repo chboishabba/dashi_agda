@@ -226,7 +226,7 @@ function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
       let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),v=W.affinePull(S,X,R,Math.min(opt.affineCap??200000,cap-work),{maxExtra:opt.affineExtra??4},pay);affineCalls++;affineWork+=v.work;affineLifts+=v.queries;affineMissing+=v.missing;if(v.status!=="UNKNOWN")affineComplete++;
       if(v.status==="WITNESS"){affineHits++;best=v.chosen;return result("WITNESS",{chosen:best,route:"affine-meet"})}}
      if(opt.directedMeet&&steps%(opt.directedPeriod??256)===0&&y.length<k&&y.length>=k-(opt.directedDistance??4)){
-      let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),v=W.directedMeet(S,X,R,Math.min(opt.directedCap??150000,cap-work),{maxExtra:opt.directedExtra??10},pay);directedCalls++;directedWork+=v.work;directedNodes+=v.nodes;directedPeak=Math.max(directedPeak,v.peak);directedZero+=v.zeroRefusals;if(v.status==="WITNESS"){directedHits++;best=v.chosen;return result("WITNESS",{chosen:best,route:"directed-meet"})}}
+      let W=require("./check_pnp_trialectic_pants_meet_20261214.js"),v=W.directedMeet(S,X,R,Math.min(opt.directedCap??150000,cap-work),{maxExtra:opt.directedExtra??10,deepen:opt.directedDeepen!==false},pay);directedCalls++;directedWork+=v.work;directedNodes+=v.nodes;directedPeak=Math.max(directedPeak,v.peak);directedZero+=v.zeroRefusals;if(v.status==="WITNESS"){directedHits++;best=v.chosen;return result("WITNESS",{chosen:best,route:"directed-meet"})}}
      retain(y);reset(y)}else reset(z.X);
      // Alternate dual root orientation periodically, retaining either
      // optimum section to keep diversity rather than pinning exterior.
