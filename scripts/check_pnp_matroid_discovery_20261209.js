@@ -209,7 +209,7 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
   for(const j of target){pay();let d=posting.get(j).size;degree.set(j,d);if(d<=1)queue.push(j)}
   const width=()=>{let vs=[...active];if(vs.length<2)return 0;const rows={};for(const v of vs){rows[v]=source.get(v).filter(j=>target.has(j));pay(1+source.get(v).length)}let S=standard(vs,rows,pay),I=vs.reduce((m,v,i)=>cut.has(v)?m|1n<<BigInt(i):m,0n);return cutWidth(S,I,pay)};
   let rankBefore=null;
-  const beforeStep=()=>{if(terminalOnly==="plain"||terminalOnly==="phase")return null;if(!terminalOnly)return width();if(rankBefore===null)rankBefore=width();return null};
+  const beforeStep=()=>{if(terminalOnly==="plain"||terminalOnly==="phase"||terminalOnly==="pivot")return null;if(!terminalOnly)return width();if(rankBefore===null)rankBefore=width();return null};
   const afterStep=b=>{if(terminalOnly)return null;let a=width();if(a>b)throw Error("minor monotonicity");return a};
   // Each surviving original row has an exact current posting and degree.
   // Decrement once per removed column incidence; retain reversible deltas.
@@ -263,12 +263,13 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
     else if(seen.has(key))duplicates.push([v,seen.get(key)]);
     else seen.set(key,v);
    }
-   if(terminalOnly==="phase"&&!duplicates.length&&!empties.length){
-    // §142 phase-family reuse: a CLOSED connected component whose every
-    // surviving original row has exactly two candidate columns is a
-    // Boolean parity graph. A bipartition covers each row exactly once.
-    // A phase must not be selected when any column touches another row.
-    const color=new Map(),chosenPhase=[];
+   if((terminalOnly==="phase"||terminalOnly==="pivot")&&!duplicates.length&&!empties.length){
+    // Degree-two rows impose x_u = 1 - x_v on the ORIGINAL binary
+    // cover. A connected bipartite component therefore has precisely
+    // two phase assignments. In "pivot" mode, an original higher-degree
+    // row entirely supported inside the component can compel one phase
+    // when its two side-counts are (1, k!=1).
+    const color=new Map();let chosenPhase=null,phaseKind=null;
     for(const seed of active){
      if(color.has(seed))continue;
      const todo=[seed],component=[seed];color.set(seed,0);
@@ -284,12 +285,41 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
        }
       }
      }
-     if(closed&&bipartite&&component.length>=3){
-      chosenPhase.push(...component.filter(v=>color.get(v)===0));
-      break
+     if(!bipartite||component.length<3)continue;
+     let phase=null;
+     if(closed&&terminalOnly==="phase")phase=0;
+     if(!closed&&terminalOnly==="pivot"){
+      const members=new Set(component),scanned=new Set();
+      for(const v of component){
+       for(const j of source.get(v)){
+        pay();if(!target.has(j)||degree.get(j)<3||scanned.has(j))continue;
+        scanned.add(j);let a=0,b=0,contained=true;
+        for(const u of posting.get(j)){
+         pay();if(!members.has(u)){contained=false;break}
+         if(color.get(u)===0)a++;else b++;
+        }
+        if(contained&&((a===1)!==(b===1))){
+         phase=a===1?0:1;break
+        }
+       }
+       if(phase!==null)break
+      }
      }
+     if(phase===null)continue;
+     const selection=component.filter(v=>color.get(v)===phase),
+           seenRows=new Set();
+     let disjoint=true;
+     for(const v of selection)for(const j of source.get(v)){
+      pay();if(!target.has(j)||seenRows.has(j))disjoint=false;
+      seenRows.add(j)
+     }
+     // If the compelled phase conflicts on a different nonlinear row,
+     // no complete source witness can exist; do NOT publish an empty
+     // proof from the phase test. Leave this to the original receiver.
+     if(!disjoint)continue;
+     chosenPhase=selection;phaseKind=closed?"phase":"phase-pivot";break
     }
-    if(chosenPhase.length){
+    if(chosenPhase){
      for(const v of chosenPhase){
       if(!active.has(v))throw Error("phase overlap");
       const support=source.get(v),retired=support.slice(),removed=[],deltas=[];
@@ -298,7 +328,7 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
       for(const j of retired)for(const u of posting.get(j)){pay();conflicts.add(u)}
       for(const u of conflicts)drop(u,deltas,removed);
       chosen.add(v);
-      post("phase",v,null,null,retired,removed,deltas);
+      post(phaseKind,v,null,null,retired,removed,deltas)
      }
      continue
     }
@@ -315,7 +345,7 @@ function productiveRankReduction(ids,rowList,cut,cap=1000000,terminalOnly=false)
     drop(v,deltas,removed);post("duplicate",v,u,before,[],removed,deltas);
    }
   }
-  if(terminalOnly&&terminalOnly!=="plain"&&terminalOnly!=="phase"&&rankBefore!==null){
+  if(terminalOnly&&terminalOnly!=="plain"&&terminalOnly!=="phase"&&terminalOnly!=="pivot"&&rankBefore!==null){
    let rankAfter=width();if(rankAfter>rankBefore)throw Error("minor monotonicity");
    return out(target.size?"RESIDUAL":"WITNESS",{rankBefore,rankAfter,totalRankDrop:rankBefore-rankAfter})
   }
