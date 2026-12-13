@@ -73,6 +73,24 @@ function regionalProfileCampaign(){
  return S
 }
 
+
+function contextualProfileCampaign(){
+ const {exteriorRefutes}=require("./check_pnp_collective_activation_boundary_20261213.js");
+ let seed=593669,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},S={sources:0,assignments:0,inhabited:0,plain:0,guarded:0,newNonforced:0,excluded:0,work:0};
+ for(let t=0;t<2200;t++){
+  let n=2+rnd(7),m=3+rnd(9),C=Array.from({length:m},()=>{let z=1+rnd((1<<n)-1);return Array.from({length:n},(_,i)=>i).filter(i=>z>>i&1)}),D=new Set(),E=new Set();for(let i=0;i<m;i++)(rnd(2)?D:E).add(i);if(!D.size||!E.size)continue;
+  let target=[...D][rnd(D.size)],p=Array.from({length:n},()=>[]);C.forEach((a,i)=>a.forEach(r=>p[r].push(i)));let inside=new Set([...D].flatMap(i=>C[i])),outside=new Set([...E].flatMap(i=>C[i])),B=[...inside].filter(r=>outside.has(r)),I=[...inside].filter(r=>!outside.has(r)),BM=B.reduce((s,r)=>s|1<<r,0),IM=I.reduce((s,r)=>s|1<<r,0),all=(1<<n)-1,M=C.map(a=>a.reduce((s,r)=>s|1<<r,0));
+  if((M.reduce((a,b)=>a|b,0))!==all)continue;
+  let P=new Set(),Q=new Set(),H=[];
+  for(let x=0;x<2**m;x++){S.assignments++;let s=0,ok=true,isLocal=true;for(let i=0;i<m;i++)if(x>>i&1){if(s&M[i]){ok=false;break}s|=M[i];if(!D.has(i))isLocal=false}if(!ok)continue;if(s===all)H.push(x);if(isLocal&&(s&IM)===IM){P.add(s&BM);if(x>>target&1)Q.add(s&BM)}}
+  if(!P.size||!Q.size)continue;
+  let missing=[...P].filter(k=>!Q.has(k));let w=0,allExcluded=true;
+  for(let k of missing){let req=new Set(Array.from({length:n},(_,r)=>r).filter(r=>!((IM|k)>>r&1)));if(!exteriorRefutes(n,C,{post:p},E,req,(v=1)=>w+=v)){allExcluded=false;break}S.excluded++}
+  S.sources++;S.inhabited+=!!H.length;S.plain+=!missing.length;S.work+=w;
+  if(missing.length&&allExcluded){S.guarded++;if(H.length&&!H.some(x=>x>>target&1))throw Error("false guarded selector");if(H.some(x=>!(x>>target&1)))S.newNonforced++}
+ }return S
+}
+
 function campaign(){
 let seed=369123,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function make(k,parallel){let T=[],initial=[],next=Array(k).fill(-1);
@@ -147,7 +165,7 @@ for(let t=0;t<300;t++){let n=6+3*rnd(3),sets=null;
 
 // Connected high-nullity regular chart: >=6 distinct sets per element
 // before conditioning, no singleton row, no duplicate triple.
-let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];
+let wide=[];let carryWide=[];let transportWide=[];let regionalWide=[];let contextualWide=[];
 for(let n of [24,48,96,192])for(let degree of [6,9]){
  let R=totals(),diag=[];
  for(let t=0;t<4;t++){let sets=[],keys=new Set;
@@ -155,7 +173,7 @@ for(let n of [24,48,96,192])for(let degree of [6,9]){
   let adj=Array.from({length:n},()=>[]);for(const [a,b,c] of sets){adj[a].push(b,c);adj[b].push(a,c);adj[c].push(a,b)}
   let seen=new Set([0]),Q=[0];for(let i=0;i<Q.length;i++)for(const v of adj[Q[i]])if(!seen.has(v)){seen.add(v);Q.push(v)}if(seen.size!==n)throw Error("disconnected");
   for(let i=sets.length-1;i>0;i--){let j=rnd(i+1);[sets[i],sets[j]]=[sets[j],sets[i]]}
-  let a=x3c(n,sets);let rg=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true},2e6);regionalWide.push({n,degree,t,status:rg.status,work:rg.work,pins:rg.regionalPins??null,probes:rg.regionalProbes??null,peak:rg.regionalPeak??null,local:rg.regionalWork??null});let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
+  let a=x3c(n,sets);let cx=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true,regionalGuard:true},2e6);contextualWide.push({n,degree,t,status:cx.status,work:cx.work,pins:cx.regionalPins??null,guarded:cx.regionalGuarded??null,excluded:cx.regionalExcluded??null});let rg=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,regionalTransport:true},2e6);regionalWide.push({n,degree,t,status:rg.status,work:rg.work,pins:rg.regionalPins??null,probes:rg.regionalProbes??null,peak:rg.regionalPeak??null,local:rg.regionalWork??null});let tr=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,sectionTransport:true},2e6);transportWide.push({n,degree,t,status:tr.status,work:tr.work,pins:tr.transportPins??null,trials:tr.transportTrials??null,local:tr.transportWork??null});let c=run(a,{collision:true,hallMaster:true,seedHall:true,affineHall:true,coverProjection:true,normalHall:true,carryNormal:true},2e6);carryWide.push({n,degree,t,status:c.status,work:c.work,rank:c.rank??null,nullity:c.nullity??null,divisor:c.carryDivisor??null});for(let j=2;j<opts.length;j++){let z=run(a,opts[j],2e6);record(R[j],z);if(j===opts.length-1)diag.push([z.rank??null,z.nullity??null,z.hallBranches??null,z.reason??"witness"])}
  }wide.push({n,degree,results:R.slice(2),diag})
 }
 
@@ -186,7 +204,7 @@ for(let n of [4,16,64,192]){
  if(z.status!=="WITNESS"||z.regionalPins!==n)throw Error("regional ring "+JSON.stringify(z));
  regionalRings.push({n,immediatePins:direct.transportPins,regionalPins:z.regionalPins,work:z.work,peak:z.regionalPeak,probes:z.regionalProbes,closed:z.regionalClosed})
 }
-return {regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
+return {contextualProfile:contextualProfileCampaign(),contextualWide,regionalProfile:regionalProfileCampaign(),regionalRings,regionalWide,transport:transportCampaign(),transportControls,transportPartial,transportWide,joint:jointWindowCampaign(),carry:carryCampaign(),directJoint,S,grow,X,planted,regular,unplanted,wide,carryWide};
 }
 module.exports={campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
