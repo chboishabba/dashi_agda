@@ -2675,5 +2675,15 @@
     "validation": "1424 local checks, Lean arithmetic source only",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSheetOverlapTG99": {
+    "entryHead": "59df1ce55967249fd826206c928285e6f46f8859",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg99--ordered-swap-sheets-and-wilson-overlap-across-a-cut",
+    "derived": "OS1–9 bounded-deficit orbit obstruction, mixed plaquette anti-concentration, deterministic swap affinity, weak isolation payment, simultaneous sign and positive-density quotient recovery on the actual pair.",
+    "remaining": "Signed retained parity response and uniform physical BC5 margin or original sufficient P.408 route. No promotion of donor, continuum or all-group endpoint.",
+    "validation": "944 new local checks and 10151 regressions. Lean arithmetic source only.",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

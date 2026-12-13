@@ -1203,3 +1203,20 @@ theorem balancedSectorResponse (a b c x y z u v w : ℝ) :
   ring
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG99 OS5–6. Pointwise slack between affinity and the posterior
+variance integrand for equal sign priors, after clearing p+q.
+Here x and y are the square roots of the two exterior densities. -/
+theorem sheetSignVarianceSlack (x y : ℝ) :
+    x*y*(x^2+y^2) - 2*x^2*y^2 = x*y*(x-y)^2 := by ring
+
+theorem sheetBernoulliAffinity (a b c d : ℝ)
+    (h : a^2+b^2=1) (k : c^2+d^2=1) :
+    (a*c+b*d)^2 + (a*d-b*c)^2 = 1 := by
+  calc
+    _ = (a^2+b^2)*(c^2+d^2) := by ring
+    _ = 1 := by rw [h,k]; ring
+
+end DASHI.YM.ScalarScoreTime
