@@ -54,5 +54,61 @@ function campaign(){
  if(t%5===0&&initial){ck(relation(S,prior,target,region,initial-1,65536).status==="UNKNOWN","cap");T.caps++}
  }return T
 }
-module.exports={source,relation,counts,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign()));
+
+function acquire(n,C,cap=2000000,opt={},externalPay=()=>{}){
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},prior=new Set(),bestBad=n,repairs=0,attempts=0,certificates=0,refusals=0,peak=0,anchors=0,initialBad=null;
+ let mode=opt.mode??"point",localCap=opt.localCap??60000;
+ const result=(status,extra={})=>({status,mode,work,anchors,initialBad,bestBad,protected:prior.size,repairs,attempts,certificates,refusals,peak,...extra});
+ try{
+  ck(Number.isSafeInteger(cap)&&cap>=0&&Number.isSafeInteger(localCap)&&localCap>0&&["universal","point","monotone"].includes(mode),"acquisition policy");
+  if(n%3||n/3>C.length||C.some(c=>c.length!==3))return result("UNKNOWN");
+  let A=Ranked.chart(n,C,n/3,pay),S=source(A,pay),W=1+Math.ceil((n+C.length)/32);anchors=A.anchors.length;
+  if(A.weight<0||A.weight>A.free.length)return result("UNKNOWN");
+  let x=0n,a=Array(n).fill(0);pay(n);
+  function install(i){pay(W);x|=1n<<BigInt(i);for(let r of C[i]){pay();a[r]++}}
+  function score(i){let z=0;for(let r of C[i]){pay();z+=a[r]===0?2:a[r]===1?-3:-1}return z}
+  function pick(list){let best=-1,s=-Infinity;for(let i of list){pay(W);if(x>>BigInt(i)&1n)continue;let z=score(i);if(z>s){best=i;s=z}}ck(best>=0,"ambient point");install(best)}
+  for(let g of A.groups)pick(g);for(let j=0;j<A.weight;j++)pick(A.free);
+  function observe(){let b=0;for(let r=0;r<n;r++){pay();if(a[r]!==1)b++;else if(mode==="monotone"&&!A.anchors.includes(r))prior.add(r)}bestBad=Math.min(bestBad,b);return b}
+  initialBad=observe();
+  let anchor=new Set(A.anchors);
+  for(;;){
+   if(bestBad===0){let chosen=[];for(let i=0;i<C.length;i++){pay(W);if(x>>BigInt(i)&1n)chosen.push(i)}ck(chosen.length===n/3&&a.every(v=>v===1),"full original replay");return result("WITNESS",{chosen})}
+   let targets=[];for(let r=0;r<n;r++){pay();if(anchor.has(r)||prior.has(r)||mode!=="universal"&&a[r]===1)continue;
+    let touched=new Set();for(let j of S.post[r])for(let [i] of S.F[j]){pay();if(i>=0)for(let q of C[i]){pay();if(prior.has(q))touched.add(q)}}
+    targets.push({r,cost:3*touched.size+S.post[r].size,bad:a[r]!==1})}
+   targets.sort((u,v)=>{pay();return u.cost-v.cost||Number(v.bad)-Number(u.bad)||u.r-v.r});
+   let advanced=false;
+   for(let {r} of targets){
+    let D=new Set(S.post[r]);pay(D.size);if(!D.size)continue;
+    // Expand only through actual already-paid incidences. One added
+    // whole source factor per step; no global synthetic cube labels.
+    for(let level=0;level<(opt.growth??3);level++){
+     attempts++;let z=relation(S,prior,r,D,Math.min(localCap,cap-work),4096,pay,mode==="universal"?null:x);peak=Math.max(peak,z.peak??0);
+     if(z.status==="PROFILE"&&(mode!=="universal"||z.productive&&z.inhabited)){
+      let q=z.reopen(x);if(q.status==="POINT"){
+       if(mode==="universal")certificates++;if(q.x!==x)repairs++;x=q.x;
+       a.fill(0);pay(n);let k=0;for(let i=0;i<C.length;i++){pay(W);if(x>>BigInt(i)&1n){k++;for(let j of C[i]){pay();a[j]++}}}
+       ck(k===A.k&&a[r]===1&&[...prior].every(j=>a[j]===1)&&A.anchors.every(j=>a[j]===1),"retained original payments");prior.add(r);observe();advanced=true;break
+      }
+     }
+     refusals++;
+     let candidates=new Map();for(let j of D)for(let [i] of S.F[j]){pay();if(i<0)continue;for(let q of C[i]){pay();if(!prior.has(q))continue;for(let v of S.post[q]){pay();if(!D.has(v))candidates.set(v,(candidates.get(v)??0)+1)}}}
+     let b=-1,s=-Infinity;for(let [j,v] of candidates){pay();let z=v/(S.F[j].length||1);if(z>s||z===s&&j<b){b=j;s=z}}
+     if(b<0)break;D.add(b)
+    }
+    if(advanced)break;
+   }
+   if(!advanced)return result("UNKNOWN",{reason:"no admitted local transport"});
+  }
+ }catch(e){if(e===stop)return result("UNKNOWN",{reason:"budget"});throw e}
+}
+function wideCampaign(){
+ let seed=3102084036,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},results=[];
+ for(let n of [24,48,96,192])for(let d of [6,9])for(let t=0;t<4;t++){let C=[],keys=new Set;for(let phase=0;phase<d;phase++){let block=null;for(let trial=0;trial<1000&&!block;trial++){let a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}let b=[];for(let i=0;i<n;i+=3)b.push(a.slice(i,i+3).sort((u,v)=>u-v));if(b.every(s=>!keys.has(s.join(","))))block=b}ck(block,"regular generator");for(let s of block){keys.add(s.join(","));C.push(s)}}for(let i=C.length-1;i>0;i--){let j=rnd(i+1);[C[i],C[j]]=[C[j],C[i]]}
+ let runs=["universal","point","monotone"].map(mode=>acquire(n,C,2000000,{mode}));results.push({n,d,t,runs})
+ }return results
+}
+
+module.exports={source,relation,counts,campaign,acquire,wideCampaign};
+if(require.main===module)console.log(JSON.stringify({small:campaign(),wide:wideCampaign()}));
