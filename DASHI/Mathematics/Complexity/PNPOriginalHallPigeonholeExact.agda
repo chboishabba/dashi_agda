@@ -174,3 +174,34 @@ fixedPairColourNoGo colours excess slot slotInjective left right pair admitted
       (colourCapacity i j (chosenAdmitted (slot i)) (chosenAdmitted (slot j))
         (leftExact (slot i)) (leftExact (slot j))
         (rightExact (slot i)) (rightExact (slot j)) same))
+
+
+-- A deficient original left-slot set cannot be covered entirely
+-- inside the finite colour carrier, even if its right pairs change.
+-- This is the source-level crossing demand used by Hall max-cut.
+-- The caller supplies the actual source colour map and its capacity.
+rectangleInsideNoGo : ∀ {Owner Column Colour : Set} {r : Nat}
+  (colours : Carrier.CompleteFiniteCarrier Colour) →
+  PHP.carrierSize (Carrier.allNodes colours) < r →
+  (slot : Fin.Fin r → Owner) →
+  (slotInjective : ∀ i j → slot i ≡ slot j → i ≡ j) →
+  (choose : Owner → Column) →
+  (admitted : Column → Set) →
+  (chosenAdmitted : ∀ a → admitted (choose a)) →
+  (left : Column → Owner) →
+  (leftExact : ∀ a → left (choose a) ≡ a) →
+  (insideColour : ∀ i e → admitted e → left e ≡ slot i → Colour) →
+  (capacity : ∀ i j
+    (hi : admitted (choose (slot i))) (hj : admitted (choose (slot j)))
+    (li : left (choose (slot i)) ≡ slot i)
+    (lj : left (choose (slot j)) ≡ slot j) →
+    insideColour i (choose (slot i)) hi li ≡
+    insideColour j (choose (slot j)) hj lj → slot i ≡ slot j) → ⊥
+rectangleInsideNoGo colours excess slot slotInjective choose admitted
+  chosenAdmitted left leftExact insideColour capacity =
+  noCarrierInjection colours excess
+    (λ i → insideColour i (choose (slot i)) (chosenAdmitted (slot i))
+      (leftExact (slot i)))
+    (λ i j eq → slotInjective i j
+      (capacity i j (chosenAdmitted (slot i)) (chosenAdmitted (slot j))
+        (leftExact (slot i)) (leftExact (slot j)) eq))
