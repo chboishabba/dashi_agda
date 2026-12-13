@@ -24,7 +24,7 @@ def rational_receipt(xs):
     return tuple((Q(x).numerator,Q(x).denominator) for x in xs)
 
 
-def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False,cellwise=True,polarity_budget=0,polarity_width=4):
+def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell_options=None,joint=False,cellwise=True,polarity_budget=0,polarity_width=4,polarity_constituents=None):
     """Return (WITNESS/EMPTY/UNKNOWN, original bits or None, receipts).
     All prefixes are original unit clauses. One observer query per bit,
     with optional refinement only when the existing bounds cannot progress.
@@ -65,7 +65,8 @@ def direct(F,n,ledger,rows=(),target=(),split_budget=4,exact_probe_budget=0,cell
                 if reserve:
                     assert ledger.reserve('productive_polarity',reserve)
                     from check_pnp_conditional_autarky import productive_polarity
-                    polarity=productive_polarity(G,n,i,rows,reserve,polarity_width)
+                    polarity=productive_polarity(G,n,i,rows,reserve,polarity_width,**(
+                        {} if polarity_constituents is None else {'constituents':polarity_constituents}))
                     assert polarity['used']<=reserve
                     if polarity['status']=='EMPTY':
                         if not zero:raise AssertionError('inconsistent positive parent')
