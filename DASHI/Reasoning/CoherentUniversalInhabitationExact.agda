@@ -74,6 +74,94 @@ rootedFamily root x extend rootLaw commute = record
   }
 
 ------------------------------------------------------------------------
+-- Transport closure: compatible sections are fixed by every closed walk.
+-- Conversely, on a root-reachable directed diagram, an inhabitant with
+-- path-independent transport from the root constructs a compatible section.
+------------------------------------------------------------------------
+
+data TransportPath {Context : Set}
+    (Arrow : Context → Context → Set) : Context → Context → Set where
+  stay : ∀ {c} → TransportPath Arrow c c
+  step : ∀ {c d e} → Arrow c d → TransportPath Arrow d e →
+    TransportPath Arrow c e
+
+pathMap : ∀ {ℓ : Level} {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} →
+  ContextDiagram Context Arrow Fibre →
+  ∀ {c d} → TransportPath Arrow c d → Fibre c → Fibre d
+pathMap D stay x = x
+pathMap D (step a p) x = pathMap D p (transport D a x)
+
+pathCoherence : ∀ {ℓ : Level} {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} {D : ContextDiagram Context Arrow Fibre}
+  (s : UniversalExists D) {c d} (p : TransportPath Arrow c d) →
+  pathMap D p (choose s c) ≡ choose s d
+pathCoherence s stay = refl
+pathCoherence {D = D} s (step a p) =
+  trans (cong (pathMap D p) (coherent s a)) (pathCoherence s p)
+
+closedPathFixed : ∀ {ℓ : Level} {Context : Set} {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} {D : ContextDiagram Context Arrow Fibre}
+  (s : UniversalExists D) {c} (p : TransportPath Arrow c c) →
+  pathMap D p (choose s c) ≡ choose s c
+closedPathFixed s p = pathCoherence s p
+
+closedPathObstruction : ∀ {ℓ : Level} {Context : Set}
+  {Arrow : Context → Context → Set}
+  {Fibre : Context → Set ℓ} {D : ContextDiagram Context Arrow Fibre}
+  {c} (p : TransportPath Arrow c c) →
+  ((x : Fibre c) → pathMap D p x ≡ x → ⊥) →
+  UniversalExists D → ⊥
+closedPathObstruction {c = c} p impossible s =
+  impossible (choose s c) (closedPathFixed s p)
+
+rootPathAgreement : ∀ {ℓ : Level} {Context : Set}
+  {Arrow : Context → Context → Set} {Fibre : Context → Set ℓ}
+  {D : ContextDiagram Context Arrow Fibre}
+  (s : UniversalExists D) {root c} (p q : TransportPath Arrow root c) →
+  pathMap D p (choose s root) ≡ pathMap D q (choose s root)
+rootPathAgreement s p q =
+  trans (pathCoherence s p) (sym (pathCoherence s q))
+
+extendPath : ∀ {Context : Set} {Arrow : Context → Context → Set}
+  {c d e} → TransportPath Arrow c d → Arrow d e → TransportPath Arrow c e
+extendPath stay a = step a stay
+extendPath (step b p) a = step b (extendPath p a)
+
+extendPathLaw : ∀ {ℓ : Level} {Context : Set}
+  {Arrow : Context → Context → Set} {Fibre : Context → Set ℓ}
+  (D : ContextDiagram Context Arrow Fibre) {c d e}
+  (p : TransportPath Arrow c d) (a : Arrow d e) (x : Fibre c) →
+  pathMap D (extendPath p a) x ≡ transport D a (pathMap D p x)
+extendPathLaw D stay a x = refl
+extendPathLaw D (step b p) a x = extendPathLaw D p a (transport D b x)
+
+rootFromPathAgreement : ∀ {ℓ : Level} {Context : Set}
+  {Arrow : Context → Context → Set} {Fibre : Context → Set ℓ}
+  {D : ContextDiagram Context Arrow Fibre}
+  (root : Context) (paths : (c : Context) → TransportPath Arrow root c)
+  (x : Fibre root) →
+  (∀ {c} (p q : TransportPath Arrow root c) →
+    pathMap D p x ≡ pathMap D q x) →
+  UniversalExists D
+rootFromPathAgreement {D = D} root paths x agree = record
+  { choose = λ c → pathMap D (paths c) x
+  ; coherent = λ {c} {d} a →
+      trans (sym (extendPathLaw D (paths c) a x))
+        (agree (extendPath (paths c) a) (paths d))
+  }
+
+rootFromPathAgreementAtRoot : ∀ {ℓ : Level} {Context : Set}
+  {Arrow : Context → Context → Set} {Fibre : Context → Set ℓ}
+  {D : ContextDiagram Context Arrow Fibre}
+  (root : Context) (paths : (c : Context) → TransportPath Arrow root c)
+  (x : Fibre root)
+  (agree : ∀ {c} (p q : TransportPath Arrow root c) →
+    pathMap D p x ≡ pathMap D q x) →
+  choose (rootFromPathAgreement {D = D} root paths x agree) root ≡ x
+rootFromPathAgreementAtRoot root paths x agree = agree (paths root) stay
+
+------------------------------------------------------------------------
 -- Exact bridge to the existing typed hyperfabric (Set-valued stalks).
 -- Each directed transport is represented as one edge. Source restricts
 -- by transport, destination restricts by identity. Equality at that edge
@@ -129,19 +217,19 @@ fromGlobalSection s = record
 familyRoundTripAt : ∀ {Context : Set} {Arrow : Context → Context → Set}
   {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre}
   (s : UniversalExists D) (c : Context) →
-  choose (fromGlobalSection (toGlobalSection s)) c ≡ choose s c
+  choose (fromGlobalSection {D = D} (toGlobalSection {D = D} s)) c ≡ choose s c
 familyRoundTripAt s c = refl
 
 sectionRoundTripVertex : ∀ {Context : Set} {Arrow : Context → Context → Set}
   {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre}
   (s : H.GlobalSection (diagramFabric D)) (c : Context) →
-  H.vertexValue (toGlobalSection (fromGlobalSection s)) c ≡ H.vertexValue s c
+  H.vertexValue (toGlobalSection {D = D} (fromGlobalSection {D = D} s)) c ≡ H.vertexValue s c
 sectionRoundTripVertex s c = refl
 
 sectionRoundTripEdge : ∀ {Context : Set} {Arrow : Context → Context → Set}
   {Fibre : Context → Set} {D : ContextDiagram Context Arrow Fibre}
   (s : H.GlobalSection (diagramFabric D)) (e : Link Context Arrow) →
-  H.edgeValue (toGlobalSection (fromGlobalSection s)) e ≡ H.edgeValue s e
+  H.edgeValue (toGlobalSection {D = D} (fromGlobalSection {D = D} s)) e ≡ H.edgeValue s e
 sectionRoundTripEdge s (link a) = H.compatible s (target a)
 
 ------------------------------------------------------------------------
@@ -194,10 +282,11 @@ binaryCycleForcesFixedPoint s =
 
 noBinaryUniversalExistence : UniversalExists binaryCycle → ⊥
 noBinaryUniversalExistence s =
-  noBinaryFixedPoint (choose s A) (binaryCycleForcesFixedPoint s)
+  closedPathObstruction {D = binaryCycle}
+    (step ab (step bc (step ca stay))) noBinaryFixedPoint s
 
 noBinaryGlobalSection : H.GlobalSection (diagramFabric binaryCycle) → ⊥
-noBinaryGlobalSection s = noBinaryUniversalExistence (fromGlobalSection s)
+noBinaryGlobalSection s = noBinaryUniversalExistence (fromGlobalSection {D = binaryCycle} s)
 
 ------------------------------------------------------------------------
 -- Positive control: a third, neutral state is invariant under reversal.
