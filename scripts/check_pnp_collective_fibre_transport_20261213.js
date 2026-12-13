@@ -66,7 +66,7 @@ function signedRepair(S,x,prior,target,cap=100000,depth=6,externalPay=()=>{}){
  try{
   ck(Number.isSafeInteger(cap)&&cap>=0&&Number.isSafeInteger(depth)&&depth>=0,"repair cap");
   let {a,k}=counts(A,x);pay(A.n+A.C.length+3*k);ck(k===A.k&&A.anchors.every(r=>a[r]===1)&&[...prior].every(r=>a[r]===1),"signed original point");
-  let required=new Set(prior);required.add(target);
+  let targets=Array.isArray(target)?target:[target],required=new Set(prior);for(let r of targets){pay();ck(Number.isInteger(r)&&r>=0&&r<A.n,"repair target");required.add(r)}
   let moves=[],post=Array.from({length:A.n+1},()=>[[],[]]);pay(2*(A.n+1));
   // extra row A.n is exact free-weight conservation, initial residual zero
   a.push(0);
@@ -87,11 +87,14 @@ function signedRepair(S,x,prior,target,cap=100000,depth=6,externalPay=()=>{}){
    let key=mask+":"+left;if(memo.has(key))return null;
    // Most constrained residual. Every admissible final repair of the
    // remaining factors must contain at least one move of this sign.
-   let choices=null;
-   for(let r of bad){pay();let diff=need(r)-a[r],b=[];if(Math.abs(diff)>left)return null;
-    for(let id of post[r][diff>0?1:0]){pay();if(!used[moves[id].j])b.push(id)}
-    if(!b.length)return null;if(choices===null||b.length<choices.length)choices=b
+   let choices=null,obligations=[];
+   for(let r of bad){pay();let diff=need(r)-a[r],b=[],owners=new Set();if(Math.abs(diff)>left)return null;
+    for(let id of post[r][diff>0?1:0]){pay();if(!used[moves[id].j]){b.push(id);owners.add(moves[id].j)}}
+    if(owners.size<Math.abs(diff))return null;obligations.push({owners,n:Math.abs(diff)});if(choices===null||b.length<choices.length)choices=b
    }
+   // Pairwise-disjoint source-factor demands require additive moves.
+   obligations.sort((a,b)=>{pay();return a.owners.size-b.owners.size||b.n-a.n});let covered=new Set(),lower=0;
+   for(let ob of obligations){let separate=true;for(let j of ob.owners){pay();if(covered.has(j)){separate=false;break}}if(separate){lower+=ob.n;if(lower>left)return null;for(let j of ob.owners){pay();covered.add(j)}}}
    function score(id){let s=0;for(let [r,v] of moves[id].ds){pay();let old=Math.abs(need(r)-a[r]),next=Math.abs(need(r)-a[r]-v);s+=(required.has(r)?4:1)*(old-next)}return s}
    let list=choices.map(id=>[id,score(id)]);list.sort((u,v)=>{pay();return v[1]-u[1]||u[0]-v[0]});
    for(let [id] of list){let M=moves[id];pay(W);used[M.j]=1;for(let [r,v] of M.ds){pay();a[r]+=v;update(r)}
@@ -101,7 +104,7 @@ function signedRepair(S,x,prior,target,cap=100000,depth=6,externalPay=()=>{}){
    memo.add(key);return null
   }
   let z=dfs(depth,0n);if(z===null)return {status:"REFUSED",work,nodes,generated};let out=x^z,v=counts(A,out);pay(A.n+A.C.length+3*v.k);
-  ck(v.k===A.k&&A.anchors.every(r=>v.a[r]===1)&&[...prior,target].every(r=>v.a[r]===1),"signed repair replay");
+  ck(v.k===A.k&&A.anchors.every(r=>v.a[r]===1)&&[...prior,...targets].every(r=>v.a[r]===1),"signed repair replay");
   return {status:"POINT",x:out,work,nodes,generated}
  }catch(e){if(e===stop)return {status:"UNKNOWN",work,nodes,generated};throw e}
 }
@@ -109,10 +112,10 @@ function signedCampaign(){
  let seed=975369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,assignments:0,queries:0,hits:0,refused:0,caps:0};
  for(let t=0;t<500;t++){let n=2+rnd(6),m=1+rnd(9),k=rnd(m+1),C=Array.from({length:m},()=>{let b=1+rnd((1<<n)-1);return Array.from({length:n},(_,r)=>r).filter(r=>b>>r&1)}),A=Ranked.chart(n,C,k),S=source(A),rs=Array.from({length:n},(_,r)=>r).filter(r=>!A.anchors.includes(r));if(!rs.length)continue;
  let target=rs[rnd(rs.length)],prior=new Set(rs.filter(r=>r!==target&&rnd(2))),H=[];for(let x=0;x<2**m;x++){T.assignments++;let q=counts(A,BigInt(x));if(q.k===k&&A.anchors.concat([...prior]).every(r=>q.a[r]===1))H.push({x:BigInt(x),child:q.a[target]===1})}
- if(!H.length)continue;let x=H[rnd(H.length)].x,depth=rnd(4),hit=H.some(q=>{if(!q.child)return false;let d=new Set;for(let i=0;i<m;i++)if((q.x^x)>>BigInt(i)&1n)d.add(S.owner[i]);return d.size<=depth});
- let z=signedRepair(S,x,prior,target,1e7,depth);ck(z.status!=="UNKNOWN"&&(z.status==="POINT")===hit,"bounded completeness");
+ if(!H.length)continue;let x=H[rnd(H.length)].x,depth=rnd(4),targets=t%2?[target]:rs.filter(r=>!prior.has(r)),hit=H.some(q=>{if(!targets.every(r=>counts(A,q.x).a[r]===1))return false;let d=new Set;for(let i=0;i<m;i++)if((q.x^x)>>BigInt(i)&1n)d.add(S.owner[i]);return d.size<=depth});
+ let z=signedRepair(S,x,prior,targets,1e7,depth);ck(z.status!=="UNKNOWN"&&(z.status==="POINT")===hit,"bounded completeness");
  if(z.status==="POINT"){let changed=new Set;for(let i=0;i<m;i++)if((z.x^x)>>BigInt(i)&1n)changed.add(S.owner[i]);ck(changed.size<=depth,"depth replay");T.hits++}else T.refused++;
- if(z.work>0){ck(signedRepair(S,x,prior,target,z.work-1,depth).status==="UNKNOWN","signed cap");T.caps++}
+ if(z.work>0){ck(signedRepair(S,x,prior,targets,z.work-1,depth).status==="UNKNOWN","signed cap");T.caps++}
  T.sources++;T.queries++;
  }return T
 }
@@ -219,6 +222,12 @@ function adaptive(n,C,cap=2000000,opt={},externalPay=()=>{}){
   let p=counts({n,C},best);pay(n+m+3*p.k);let admitted=new Set();for(let r=0;r<n;r++){pay();if(p.a[r]===1)admitted.add(r)}
   let A=Ranked.chart(n,C,k,pay,admitted),S=source(A,pay),prior=new Set([...admitted].filter(r=>!A.anchors.includes(r)));anchors=A.anchors.length;
   ck(A.anchors.every(r=>p.a[r]===1),"adaptive chart point");
+  if(opt.collective!==false&&bestBad){
+   let targets=[];for(let r=0;r<n;r++){pay();if(p.a[r]!==1)targets.push(r)}attempts++;
+   let z=signedRepair(S,best,prior,targets,cap-work,opt.depth??12,pay);
+   if(z.status!=="POINT")return result("UNKNOWN",{reason:"collective signed repair refused"});
+   best=z.x;p=counts(A,best);pay(n+m+3*p.k);ck(p.a.every(v=>v===1),"collective original replay");bestBad=0;repairs++;
+  }
   while(bestBad){
    let advanced=false;
    for(let r=0;r<n;r++){pay();if(p.a[r]===1)continue;attempts++;let z=signedRepair(S,best,prior,r,Math.min(cap-work,opt.localCap??250000),opt.depth??10,pay);
