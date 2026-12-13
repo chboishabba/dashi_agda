@@ -202,8 +202,12 @@ function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
  const context=options.symbolicContext??null;
  let D=null,E=null,IB=all,EB=0n,B=BigInt(options.symbolicProfile?.boundary??0),target=options.symbolicProfile?.target??-1;
  if(context){
-  target=context.target;D=new Set(context.interior);E=new Set();pay(D.size+cols.length);
-  ck(D.size>0&&D.size<cols.length&&D.has(target),"symbolic context partition");
+  target=context.target??-1;
+  if(context.interior){D=new Set(context.interior);pay(context.interior.length)}else{
+   D=new Set();for(let j=0;j<Math.ceil(groups.length/2);j++)for(let i of groups[j].vs){pay();D.add(i)}
+  }
+  E=new Set();pay(D.size+cols.length);
+  ck(D.size>0&&D.size<cols.length&&(target===-1||D.has(target)),"symbolic context partition");
   let inside=0n,outside=0n;for(let i=0;i<cols.length;i++){pay(W);if(D.has(i))inside|=cols[i];else{E.add(i);outside|=cols[i]}}
   ck([...D].every(i=>Number.isInteger(i)&&i>=0&&i<cols.length),"symbolic context ids");
   B=inside&outside;IB=inside&~B;EB=outside&~B;
@@ -246,12 +250,13 @@ function symbolicPayment(rows,cols,groups,rsets,pay,options={}){
  if(context){
   let ext=run(-1,E,EB),compatible=ext.root;
   for(let t=B;t;){pay(W);let b=t&-t;t^=b;compatible=toggle(compatible,rank[b.toString(2).length-1])}
-  let P=intersect(parent.root,compatible),Q=intersect(child.root,compatible);
+  let P=intersect(parent.root,compatible),Q=child?intersect(child.root,compatible):0;
   let answer=null,childAnswer=null;
   function complete(run,root){if(!root)return null;let b=sample(root),a=reopen(run,b),e=reopen(ext,B^b),w=BigInt(a.witness)|BigInt(e.witness),seen=0n;
    for(let i=0;i<cols.length;i++){pay(W);if(w>>BigInt(i)&1n){ck(!(seen&cols[i]),"context global overlap");seen|=cols[i]}}ck(seen===all,"context global replay");return {witness:String(w),boundary:String(b)}}
-  if(context.witness){answer=complete(parent,P);childAnswer=complete(child,Q)}
-  return {status:"SYMBOLIC_CONTEXT",productive:P===Q,inhabited:!!P,childInhabited:!!Q,unconditional:parent.root===child.root,answer,childAnswer,...stat()}
+  if(context.first){if(!P)return {status:"EMPTY",...stat()};return {status:"WITNESS",...complete(parent,P),...stat()}}
+  if(context.witness){answer=complete(parent,P);if(child)childAnswer=complete(child,Q)}
+  return {status:"SYMBOLIC_CONTEXT",productive:!!child&&P===Q,inhabited:!!P,childInhabited:!!Q,unconditional:!!child&&parent.root===child.root,answer,childAnswer,...stat()}
  }
  if(options.symbolicProfile){
   let query=options.symbolicProfile.query,answer=null,childAnswer=null;
