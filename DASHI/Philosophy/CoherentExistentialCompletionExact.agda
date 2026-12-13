@@ -211,11 +211,25 @@ cyclePaths U.C U.A = U.step U.ca U.stay
 cyclePaths U.C U.B = U.step U.ca (U.step U.ab U.stay)
 cyclePaths U.C U.C = U.stay
 
+-- Cardinal lower bound in witness form: for ANY faithful extension of
+-- the binary cycle, every corner must contain a value outside the image
+-- of both original inhabitants. No finite enumeration is needed.
+module AnyCycleCompletion {New : U.Corner → Set}
+    (E : U.ContextDiagram U.Corner U.CycleArrow New) where
+
+  module M = Comparison U.binaryCycle E
+
+  everyCornerRequiresNewValue : (I : M.FaithfulExtension)
+    (s : U.UniversalExists E) (c : U.Corner) →
+    (x : Bool) → M.forward (M.map I) c x ≡ U.choose s c → ⊥
+  everyCornerRequiresNewValue I s c =
+    M.rootNovelty I U.noBinaryUniversalExistence s c (cyclePaths c)
+
 everyCompletedCornerNovel : (s : U.UniversalExists U.ternaryCycle)
   (c : U.Corner) (x : Bool) → embedSign x ≡ U.choose s c → ⊥
 everyCompletedCornerNovel s c =
-  BT.rootNovelty binaryTernaryEmbedding U.noBinaryUniversalExistence
-    s c (cyclePaths c)
+  AnyCycleCompletion.everyCornerRequiresNewValue U.ternaryCycle
+    binaryTernaryEmbedding s c
 
 noBinaryNaturalReopening : BT.Reopening → ⊥
 noBinaryNaturalReopening =
