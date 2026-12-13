@@ -300,18 +300,69 @@ function affineCampaign(){
 }
 
 
+
+// Bidirectional Boolean lift of a boundary affine packet. Original
+// exact-one rows are never replaced by modular equations. Selected
+// sparse kernel equations only add necessary signed implications.
+// Full row replay certifies exactness even if dense equations omitted.
+function constrainedLift(S,L,R,D,base,kernels,freeIds,extras,pay,opt={},stats={}){
+ let {n,C}=S,U=[...new Set(L.concat(R,D,extras.map(e=>e.id)))],idx=new Map(U.map((i,j)=>[i,j])),N=U.length,post=Array.from({length:n},()=>[]),rows=[],linear=[],inc=Array.from({length:N},()=>[]),value=new Int8Array(N).fill(-1),trail=[],queue=[],at=0;
+ pay(n+N);for(let j=0;j<N;j++)for(let r of C[U[j]]){pay();post[r].push(j)}
+ for(let r=0;r<n;r++){pay();if(!post[r].length)return null;rows.push({vars:post[r],sum:0,left:post[r].length});for(let j of post[r])inc[j].push([0,r,1])}
+ let freeSet=new Set(freeIds),terms=Array.from({length:D.length},()=>[]),bits=new Map(D.map((_,i)=>[1n<<BigInt(i),i])),W=1+Math.ceil(D.length/32);
+ for(let j=0;j<kernels.length;j++){let v=kernels[j],u=idx.get(D[freeIds[j]]);for(let sign=0;sign<2;sign++){let x=v[sign];while(x){pay(W);let p=x&-x;x^=p;let i=bits.get(p);if(!freeSet.has(i))terms[i].push([u,sign?2:1])}}}
+ for(let i=0;i<D.length;i++){pay(W);if(freeSet.has(i)||terms[i].length>(opt.maxLinearTerms??12))continue;
+  let bit=1n<<BigInt(i),c=base[0]&bit?1:base[1]&bit?2:0,ts=terms[i].concat([[idx.get(D[i]),2]]),r=linear.length;
+  linear.push({terms:ts,rhs:(3-c)%3,sum:0,left:ts.length});for(let [j,k] of ts){pay();inc[j].push([1,r,k])}
+ }
+ stats.linearRows=(stats.linearRows??0)+linear.length;
+ function assign(j,v){pay();if(value[j]>=0)return value[j]===v;value[j]=v;trail.push(j);
+  for(let [typ,r,c] of inc[j]){pay();let p=typ?linear[r]:rows[r];p.left--;p.sum+=v*c;queue.push([typ,r])}return true
+ }
+ function undo(t){while(trail.length>t){let j=trail.pop(),v=value[j];pay();value[j]=-1;for(let [typ,r,c] of inc[j]){pay();let p=typ?linear[r]:rows[r];p.left++;p.sum-=v*c}}queue=[];at=0}
+ function propagate(){
+  while(at<queue.length){let [typ,r]=queue[at++];pay();let p=typ?linear[r]:rows[r];
+   if(!typ){
+    if(p.sum>1||!p.left&&p.sum!==1)return false;
+    if(p.sum===1||p.left===1){for(let j of p.vars){pay();if(value[j]<0){if(!assign(j,p.sum===1?0:1))return false;stats.rowForces=(stats.rowForces??0)+1}}}
+   }else{
+    if(p.left>2)continue;let rhs=((p.rhs-p.sum)%3+3)%3;
+    if(!p.left){if(rhs)return false;continue}
+    let unknown=p.terms.filter(([j])=>{pay();return value[j]<0}),support=unknown.map(()=>0),ok=false;
+    for(let a=0;a<2**unknown.length;a++){pay();let s=0;for(let i=0;i<unknown.length;i++){pay();s+=unknown[i][1]*(a>>i&1)}if(s%3!==rhs)continue;ok=true;for(let i=0;i<unknown.length;i++){pay();support[i]|=1<<(a>>i&1)}}
+    if(!ok)return false;for(let i=0;i<unknown.length;i++)if(support[i]!==3){if(!assign(unknown[i][0],support[i]===2?1:0))return false;stats.linearForces=(stats.linearForces??0)+1}
+   }
+  }queue=[];at=0;return true
+ }
+ for(let r=0;r<rows.length;r++){pay();queue.push([0,r])}
+ for(let r=0;r<linear.length;r++){pay();queue.push([1,r])}
+ for(let e of extras)if(!assign(idx.get(e.id),1))return null;
+ function dfs(){pay();stats.liftNodes=(stats.liftNodes??0)+1;let t=trail.length;if(!propagate()){undo(t);return null}
+  let row=-1,d=Infinity;
+  for(let r=0;r<n;r++){pay();let p=rows[r];if(!p.sum&&p.left<d){row=r;d=p.left}}
+  if(row<0){let out=[];for(let j=0;j<N;j++){pay();if(value[j]===1)out.push(U[j])}let a=Bidi.replay(S,out,pay);ck(out.length*3===n&&a.every(i=>i>=0),"constrained original replay");return out}
+  let q=rows[row].vars.filter(j=>{pay();return value[j]<0}),mid=trail.length;
+  // Favor original columns with stronger active signed relations,
+  // not a particular origin. Cardinality and all row obligations paid.
+  q.sort((a,b)=>{pay();return inc[b].length-inc[a].length||U[a]-U[b]});
+  for(let j of q){if(assign(j,1)){let z=dfs();if(z)return z}undo(mid)}
+  undo(t);return null
+ }
+ return dfs()
+}
+
 // Third-bank boundary image acquisition. A basis stores ORIGINAL
 // coefficient paths; each dependent column supplies one actual
 // kernel translation. The free coefficients are original columns,
 // so only Boolean free phases are considered by the exact lift.
 function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,dim=0,columns=0,queries=0,boolean=0,overlaps=0,liftRefusals=0,attempted=0,extraQueries=0,extraMatches=0,extraColumns=0;
- const result=(status,extra={})=>({status,work,rank,free,dim,columns,queries,boolean,overlaps,liftRefusals,attempted,extraQueries,extraMatches,extraColumns,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},rank=0,free=0,dim=0,columns=0,queries=0,boolean=0,overlaps=0,liftRefusals=0,attempted=0,extraQueries=0,extraMatches=0,extraColumns=0,closure={};
+ const result=(status,extra={})=>({status,work,rank,free,dim,columns,queries,boolean,overlaps,liftRefusals,attempted,extraQueries,extraMatches,extraColumns,...closure,...extra});
  try{
-  let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),D=[...new Set(third)].filter(i=>!U.has(i)),basis=new Map(),kernels=[],W=1+Math.ceil((S.n+Q.dim+D.length)/32);dim=Q.dim;columns=D.length;pay(D.length);
+  let Q=boundaryQuotient(S,L,R,pay),U=new Set(Q.U),D=[...new Set(third)].filter(i=>!U.has(i)),basis=new Map(),kernels=[],freeIds=[],W=1+Math.ceil((S.n+Q.dim+D.length)/32);dim=Q.dim;columns=D.length;pay(D.length);
   const add=(a,b)=>{pay(W);return add3(a,b)},sub=(a,b)=>{pay(W);return sub3(a,b)};
   for(let j=0;j<D.length;j++){let v=Q.signature(S.C[D[j]]),trace=[1n<<BigInt(j),0n];
-   for(;;){pay(W);let pivot=(v[0]|v[1])&-(v[0]|v[1]);if(!pivot){kernels.push(trace);free++;break}
+   for(;;){pay(W);let pivot=(v[0]|v[1])&-(v[0]|v[1]);if(!pivot){kernels.push(trace);freeIds.push(j);free++;break}
     let p=basis.get(pivot),positive=Boolean(v[0]&pivot);
     if(!p){if(!positive){v=neg3(v);trace=neg3(trace)}basis.set(pivot,{v,trace});rank++;break}
     if(positive){v=sub(v,p.v);trace=sub(trace,p.trace)}else{v=add(v,p.v);trace=add(trace,p.trace)}
@@ -335,7 +386,7 @@ function affineBank(S,L,R,third,cap=100000,opt={},externalPay=()=>{}){
   }
   let truncated=false,max=opt.maxFree??16;ck(Number.isInteger(max)&&max>=0&&max<=24,"Boolean free cap");
   function solve(base,extras=[]){
-   let z=lift(base,extras);if(z)return z;if(free>max){truncated=true;return null}
+   let z=lift(base,extras);if(z)return z;if(opt.propagate){let out=constrainedLift(S,L,R,D,base,kernels,freeIds,extras,pay,opt,closure);if(!out)return null;let set=new Set(out),x=[0n,0n];for(let i=0;i<D.length;i++){pay();if(set.has(D[i]))x[0]|=1n<<BigInt(i)}return lift(x,extras)}if(free>max){truncated=true;return null}
    // Binary free coordinates are original outside-column selections.
    let x=base,prior=0;for(let i=1;i<2**free;i++){pay(W);let g=i^(i>>1),d=g^prior,j=31-Math.clz32(d);x=g&d?add(x,kernels[j]):sub(x,kernels[j]);prior=g;
     z=lift(x,extras);if(z)return z
@@ -372,7 +423,7 @@ function affineBankCampaign(){
   function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
   let L=packing(),R=packing(),D=C.map((_,i)=>i).filter(()=>rnd(2)),U=[...new Set(L.concat(R,D))],hit=false;
   for(let a=0;a<2**U.length;a++){T.subsets++;let rows=new Set(),ok=true;for(let j=0;j<U.length;j++)if(a>>j&1)for(let r of C[U[j]]){if(rows.has(r))ok=false;rows.add(r)}if(ok&&rows.size===n)hit=true}
-  let z=affineBank(S,L,R,D,1e7,{maxFree:20});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"third affine bank oracle");
+  let z=affineBank(S,L,R,D,1e7,{maxFree:20}),p=affineBank(S,L,R,D,1e7,{propagate:true,maxFree:0});ck(p.status===z.status,"constrained affine equality");T.closureNodes=(T.closureNodes??0)+(p.liftNodes??0);T.linearForces=(T.linearForces??0)+(p.linearForces??0);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"third affine bank oracle");
   T.hits+=Number(hit);T.refused+=Number(!hit);T.affineRefusals+=Number(z.reason==="third-bank affine image");T.booleanRefusals+=Number(z.reason==="Boolean boundary lift");T.maxFree=Math.max(T.maxFree,z.free);
   if(z.work){ck(affineBank(S,L,R,D,z.work-1,{maxFree:20}).status==="UNKNOWN","affine bank cap");T.caps++}T.sources++
  }
@@ -391,7 +442,7 @@ function bankPullCampaign(){
   function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
   let L=packing(),R=packing(),D=C.map((_,i)=>i).filter(()=>rnd(2)),U=new Set(L.concat(R,D)),k=1+rnd(2),hit=false,initial=false;
   for(let a=0;a<2**m;a++){T.subsets++;let rows=new Set(),ok=true,d=0;for(let j=0;j<m;j++)if(a>>j&1){if(!U.has(j))d++;for(let r of C[j]){if(rows.has(r))ok=false;rows.add(r)}}if(ok&&rows.size===n&&d<=k){hit=true;if(!d)initial=true}}
-  let z=affineBank(S,L,R,D,1e7,{maxFree:20,maxOutside:k});ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"third-bank residual pull oracle");
+  let z=affineBank(S,L,R,D,1e7,{maxFree:20,maxOutside:k}),p=affineBank(S,L,R,D,1e7,{propagate:true,maxFree:0,maxOutside:k});ck(p.status===z.status,"constrained residual equality");T.closureNodes=(T.closureNodes??0)+(p.liftNodes??0);T.linearForces=(T.linearForces??0)+(p.linearForces??0);ck(z.status!=="UNKNOWN"&&(z.status==="WITNESS")===hit,"third-bank residual pull oracle");
   T.hits+=Number(hit);T.refused+=Number(!hit);T.extraHits+=Number(hit&&!initial);T.extraQueries+=z.extraQueries;
   if(z.work){ck(affineBank(S,L,R,D,z.work-1,{maxFree:20,maxOutside:k}).status==="UNKNOWN","bank pull cap");T.caps++}T.sources++
  }return T
