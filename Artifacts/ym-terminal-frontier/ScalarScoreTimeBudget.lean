@@ -1177,3 +1177,17 @@ theorem twoBoundaryUnionWeight (r : ℝ) :
     (1-r*r)*(1+r*r/2)=1-r*r/2-r^4/2 := by ring
 
 end DASHI.YM.ScalarScoreTime
+
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- TG97: changing the three bit conventions does not change the triangle
+sign product. This is arithmetic, not gauge invariance. -/
+theorem replicaTriangleSwitch (a b c x y z : ℝ)
+    (hx : x^2=1) (hy : y^2=1) (hz : z^2=1) :
+    (a*x*y)*(b*x*z)*(c*y*z)=a*b*c := by
+  calc
+    _ = a*b*c*(x^2*y^2*z^2) := by ring
+    _ = a*b*c := by rw [hx,hy,hz]; ring
+
+end DASHI.YM.ScalarScoreTime

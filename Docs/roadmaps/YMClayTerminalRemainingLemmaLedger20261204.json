@@ -2655,5 +2655,15 @@
     "validation": "6115 local exact rational assertions PASS, matched checker and figure blobs; Lean source-written only",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestSignedReplicaCurrentTG97": {
+    "entryHead": "c5579ec583d38010f6fe0237447e4ae801d8cb95",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408RetainedBridgeAmplification20261210.md#tg97--isotropic-signed-replica-currents-and-the-flat-noncommuting-obstruction",
+    "derived": "SC1–5 exact pair and quartic original Wilson swap coefficients, explicit flat noncommuting SU2 frustrated triangle, signed parity-current quotient and full moving orbit response at isotropy.",
+    "remaining": "Actual witness-relative collective signed bound with common normalization on [s_*,beta] or direct BC5; no ferromagnetic assumption, no new mandatory current gate. A0/C/G1 and trust unchanged.",
+    "validation": "7283 local exact rational controls PASS; checker blob matched; visualization rendered locally; Lean source-written only",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

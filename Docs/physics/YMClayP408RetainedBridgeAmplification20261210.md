@@ -3292,3 +3292,58 @@ Exchange F,G as needed. This applies to separated fixed placement windows with B
 At s=beta the domination bound is too large; TBX3 does not apply. The interval [s_*,beta], including near-time collective, rectangular and visible weak-channel effects, remains open. Need a genuine witness-relative Wilson non-Abelian estimate there or direct BC5/P.408/thermal endpoint exclusion. No requirement to prove subcriticality of this particular dominating graph at isotropy; this is only a sufficient weak-path method. No proof of a common physical delta_G or of L5. Prior source applicability, all-group physical endpoint, reconstruction and independent acceptance unchanged. Both Clay flags false.
 
 Verification: [checker](../../scripts/check_ym_two_boundary_collective.py), locally executed with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 6115 exact rational controls PASS (positive bridge split, two-copy union exchange, difference cancellation, path bound constants and slow-mode countercontrols). [Visualization](figures/YMTwoBoundaryCollective.svg) rendered and inspected. Local executed/inspected blobs matched on publication. Lean scalar arithmetic source-written only. No continuous Wilson equilibrium integration, independent proof of inherited BA66, kernel replay, CI, master mutation or independent acceptance.
+
+
+## TG97 — isotropic signed replica currents and the flat noncommuting obstruction
+
+13 December 2026. Johl Brown / DASHI, ChatGPT-assisted. Entry #1589 c5579ec5, master 259b1632. User prioritizes actual closure, not further weak-spatial anchors. Consume TG96, FG5, BA94, TG74 and original TSFVNonseparableTransitionKernelExact / TSFVActionPhaseWeightSeparationExact at entry. Standard two-copy covariance, Fourier-Walsh expansion on the Boolean group, the elementary Ising high-temperature expansion (used here as an exact finite signed identity at arbitrary finite coupling), and normalized-score differentiation. Wilson, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445; original Balaban and reviewed donor attribution retained. The following actual plaquette swap-orbit coefficients, noncommuting flat example and signed response weld are DASHI deductions, not a claim of a physical Ising comparison or a quantum amplitude identity.
+
+### 1. Exact strong-path pair and quartic interactions
+
+Work on the original full periodic Wilson lattice, two independent copies, no discarded seam. Use fixed oriented link representatives U_e,V_e in a faithful unitary representation of G. Each distinct raw link has one swap bit sigma_e in {-1,+1}. Put M_e=(U_e+V_e)/2, Delta_e=(U_e-V_e)/2. The two hybrid matrices are M_e +/- sigma_e Delta_e; reverse-oriented factors use adjoints of M_e,Delta_e in the literal plaquette order. This is only a finite expansion of actual group-valued hybrid links, not a new group-valued midpoint. For a nonaliased plaquette p with ordered oriented factors e_1,...,e_4, the two-copy normalized real trace sum is exactly
+
+    B_p(sigma)=2 sum_(S subset {1,2,3,4}, |S| even)
+        Re tr_r(prod_(i=1)^4 [Delta_i if i in S else M_i])
+        prod_(i in S) sigma_(e_i).                         (SC1)
+
+The constant, six pair and one quartic term are all retained. It follows simply by multilinearity and simultaneous replica reversal. For any fixed local orientation convention, coefficients of p are multiplied by its actual temporal beta or spatial s. Repeated edge-sets across different plaquettes remain labeled factors; coincident coefficients may instead be summed exactly. The full orbit law on uniform bits is proportional to exp(sum_h J_h chi_h), with all h even, J_h real, and chi_h=prod_(e in h) sigma_e; constant factors enter the orbit marginal. Uniform base bit measure is correct even with coincident links, counting group elements with stabilizer multiplicity. This follows by conditioning the original Haar-product pair measure on its finite link-swap orbit. No independence of physical link variables or positivity of J_h assumed. Both arc weights and all plaquettes are present. In particular SC1 holds at s=beta, without a small-s approximation.
+
+For SU2 in unit quaternions, |M_i|²+|Delta_i|²=1, and <M_i,Delta_i>=0. Thus |J_(p,S)| <= 2 w_p prod_(i in S)|Delta_i| prod_(i notin S)|M_i|, with w_p the literal coupling. The quartic term is bounded by 2 w_p prod_i |Delta_i|. These bounds cannot be paid by original plaquette deficits alone: the next example has zero original deficits but nonzero coefficients. An aligned-frame estimate must keep its actual gauge fixing and common boundary hypotheses.
+
+### 2. Exact non-Abelian sign obstruction at zero original deficits
+
+In fundamental SU2, take original oriented plaquette A=(1,1,1,1), B=(q,r,r^-1,q^-1), with unit quaternions
+    q=(3/5,4/5,0,0), r=(3/5,12/25,16/25,0).
+Then qr != rq and both ordered original plaquette products are exactly identity. The unweighted SC1 constant is 32/25; pair coefficients in order 12,13,14,23,24,34 are
+    (-24/125,24/125,8/25,8/25,24/125,-24/125),
+and the quartic coefficient is 2/25. In particular the triangle (1,2,3) has negative pair-sign product. Relabeling any individual swap bits changes pair signs by vertex-sign factors, whose product on this triangle is +1. Therefore no such relabeling makes all its pair coefficients nonnegative. This is an explicit noncommuting flat-plaquette witness against a universal ferromagnetic comparison on the literal, unaligned link-swap orbit. It also rules out any bound on the absolute mixed coefficients proportional just to the two original plaquette deficits, even at zero deficit. These flat local configurations can be pure gauge; independent gauge transformations or a different adapted orbit can change the coefficients. This is NOT an obstruction to an appropriately gauge-aligned construction, and not a counterexample to confinement, reflection positivity or L5. It identifies why a local small-deficit admission does not by itself make the unaligned strong swap expansion positive.
+
+### 3. Exact signed neutral current response on the original isotropic carrier
+
+Label each nonconstant factor h and write t_h=tanh(J_h). Define for each bit-set S the finite signed sum
+    W_S=sum_(I subset labeled factors : symmetric_difference_(h in I) h=S)
+             prod_(h in I) t_h.
+Using exp(J_h chi_h)=cosh(J_h)(1+t_h chi_h), Boolean character orthogonality gives
+    Z_spin=prod_h cosh(J_h) W_empty,
+    E_spin chi_S=W_S/W_empty.                              (SC2)
+Here Z_spin averages uniform bits. W_empty>0 because the exact finite orbit weight is strictly positive. Odd W_S vanish. Neither individual products nor nonempty W_S need be nonnegative. In fact W_empty is a signed sum, not the probability of an empty-source event in an independent positive current measure. Do not divide a numerator bounded by an unsigned path sum by an assumed lower bound W_empty>=1. Jensen gives only W_empty>=prod_h sech(J_h); that bound can be exponentially poor in the number and strength of interactions.
+
+For bounded fixed real raw marks F,G define D_F=F(copy 1)-F(copy 2), D_G similarly on the bit orbit. They are odd under simultaneous reversal and have exact finite Walsh coefficients f_S,g_T with odd |S|,|T|. For complex marks use conjugate on the second mark and consistent polarization. Then conditional on the orbit,
+    H_bar=E_spin(D_F D_G)=sum_(S,T) f_S g_T W_(S xor T)/W_empty. (SC3)
+Every contribution to W_(S xor T) has the specified parity boundary, but parity permits closed cycles and components connecting vertices of one source to itself. Disconnected additive terms may cancel, not every unsigned path. In particular a nonlocal fixed-smear word must use its actual Walsh coefficients; replacing it by a single bit or dropping quartic edges is not justified.
+
+Let A be the full spatial score for the fixed-raw-mark BA94 restoration, B=A(copy 1)+A(copy 2)=sum_K b_K chi_K (even K, including the constant). On a fixed orbit the exact derivative is
+    partial_s H_bar =
+        sum_(S,T,K) f_S g_T b_K *
+        [W_(S xor T xor K)/W_empty
+          -W_(S xor T) W_K/W_empty^2].                      (SC4)
+Indeed the score of the normalized bit law is B-E_spin B; marks are held fixed. The score term with K empty cancels inside the bracket. The distribution omega_s of orbits is the ACTUAL pushforward of the two-copy Wilson law and has score E_spin B-2 E_s A. Hence
+    partial_s Cov_s(F,G)= (1/2) E_(omega_s)[
+      partial_s H_bar + H_bar (E_spin B-2 E_s A)].          (SC5)
+This retains the orbit distribution response, not just SC4 at a frozen orbit. Equivalently it is the actual two-copy covariance derivative before disintegration. For moving raw marks add their explicit derivatives; for generated moving marks FG5 follows after actual conditionalization, not by substituting independent orbit means. The exact same representation applies to the original signed BA94 combination by summing its literal coefficients, with the common normalization and both reflected orientations. Thus strong collective paths are resolved as signed parity-current responses including the score contact, at isotropy as well as on the full restoration path. No separate unsigned bypass suppression required.
+
+### 4. What still blocks closure
+
+The signed joint numerator in SC4–5, with the actual orbit marginal, is not bounded by a common physical negative response or a uniform relative margin. The flat example rules out a proposed shortcut (ferromagnetic comparison on unaligned swap bits); it does not rule out an adapted gauge-invariant cancellation. Need to prove a witness-relative bound on the full signed quotient on [s_*,beta], or directly prove the original BC5 margin E_j>=delta_G D_j-o(D_j), common delta_G>0. No independent current subcriticality, denominator bound or orbit sign theorem added as a mandatory completion gate. The Gaussian and slow positive transfer controls still preclude deriving a gap from parity or finite positivity alone. A0/C/G1 applicability, reconstruction, all-group physical endpoint and independent acceptance remain as in the controlling ledger. Both completion flags false.
+
+Validation: [checker](../../scripts/check_ym_signed_replica_currents.py), local OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 90s, 7283 exact rational controls PASS, including 120 rational quaternion plaquette pairs with all 16 swap assignments, the noncommuting flat witness, 80 overlapping signed-hyperedge fixtures with all 64 Walsh coefficients, and score covariance checks. The finite signed-hyperedge fixtures use rational tanh coefficients, not equilibrium Wilson samples or a proof of continuum convergence. Visualization rendered and inspected locally; scalar Lean source-written only, no kernel executable/replay, CI, independent acceptance or master mutation.
