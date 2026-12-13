@@ -322,4 +322,84 @@ function combinedHall(k,T,A,p,q,initial,pay){
  if(z.cutStatus==="BARRIER"&&!replayPairHall(k,T,A,z.pairCertificate,pay))throw Error("pair Hall replay");
  return {...z,pairFallback:true,crossingProbes:old.crossingProbes};
 }
-module.exports={combinedHall,replayPairHall,pairHallExchange,hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
+function integralFibre(k,T,A,pay,maxScope=12,maxCells=262144){
+ if(!Number.isSafeInteger(k)||k<1||!Number.isSafeInteger(maxScope)||maxScope<0||maxScope>16||!Number.isSafeInteger(maxCells)||maxCells<0)throw RangeError("integral fibre bounds");
+ const n=A.length,R=3*k,word=1+Math.ceil((n+R+1)/32),rows=Array.from({length:R},()=>[]),bits=[],index=new Map(),pivot=new Map();
+ pay(1+R+n);let mask=1n;
+ for(let j=0;j<n;j++){pay(word);bits.push(mask);index.set(mask,j);mask<<=1n;const t=T[A[j]];for(let d=0;d<3;d++){pay();if(!Number.isSafeInteger(t[d])||t[d]<0||t[d]>=k)throw Error("original triple");rows[d*k+t[d]].push(j)}}
+ let stats={rank:0,free:0,peakScope:0,cells:0,factors:0,merges:0,aliasRows:0,eliminated:0};
+ const out=(status,extra={})=>({status,...stats,...extra});
+ function list(m){let a=[];while(m){pay(word);const l=m&-m;a.push(index.get(l));m^=l}return a}
+ // Forward binary chart with exact original-row provenance.
+ for(let i=0;i<R;i++){
+  let a=0n,y=1n<<BigInt(i),c=1;
+  for(let j of rows[i]){pay(word);a^=bits[j]}
+  while(a){pay(word);const l=a&-a,z=pivot.get(l);if(!z){pivot.set(l,{a,y,c});break}a^=z.a;y^=z.y;c^=z.c}
+  if(!a&&c){
+   // Independent original row replay, not a claimed Boolean witness.
+   let q=0n,h=0;for(let u=0;u<R;u++){pay(word);if((y>>BigInt(u))&1n){h^=1;for(let j of rows[u]){pay(word);q^=bits[j]}}}
+   if(q||h!==1)throw Error("modular provenance");
+   return out("EMPTY",{method:"mod2",covector:y.toString(16)})
+  }
+ }
+ stats.rank=pivot.size;stats.free=n-pivot.size;
+ const E=Array(n);
+ for(let j=n-1;j>=0;j--){
+  pay(word);const z=pivot.get(bits[j]);if(!z){E[j]={m:bits[j],c:0};continue}
+  let m=0n,c=z.c;for(let v of list(z.a^bits[j])){pay(word);m^=E[v].m;c^=E[v].c}
+  E[j]={m,c};stats.aliasRows++;
+ }
+ // Every original row is now a factor on its ORIGINAL free owners.
+ // No copied dependent selection variable survives.
+ const bank=new Map(),trace=[];
+ function alloc(size){if(size>maxCells-stats.cells)return false;pay(size);stats.cells+=size;return true}
+ function put(S,t){
+  const key=S.join(",");pay(1+S.length);
+  if(!t.some(x=>x))return false;
+  if(t.every(x=>x))return true;
+  if(bank.has(key)){let old=bank.get(key);pay(t.length);for(let i=0;i<t.length;i++)old.t[i]&=t[i];stats.merges++;return old.t.some(x=>x)}
+  bank.set(key,{S,t});stats.factors++;return true
+ }
+ const parity=x=>{x^=x>>>8;x^=x>>>4;x&=15;return (0x6996>>>x)&1};
+ function localMasks(S,ids){return ids.map(j=>{let m=0;for(let i=0;i<S.length;i++){pay(word);if(E[j].m&bits[S[i]])m|=1<<i}return [m,E[j].c]})}
+ for(const ids of rows){
+  pay(1+ids.length);
+  // Odd parity already implies exactly one at degree 1 or 2.
+  if(ids.length<=2)continue;
+  let m=0n;for(const j of ids){pay(word);m|=E[j].m}
+  const S=list(m);stats.peakScope=Math.max(stats.peakScope,S.length);
+  if(S.length>maxScope)return out("UNKNOWN",{reason:"local scope"});
+  const size=2**S.length;if(!alloc(size))return out("UNKNOWN",{reason:"cells"});
+  const e=localMasks(S,ids),t=new Uint8Array(size);
+  for(let x=0;x<size;x++){let count=0;for(const [a,c] of e){pay();count+=c^parity(a&x)}t[x]=Number(count===1)}
+  if(!put(S,t))return out("EMPTY",{method:"factor"})
+ }
+ // Existential elimination retains every compatible boundary row,
+ // not only an early optimum. One backpointer per compatible row is
+ // sufficient for the witness consumer.
+ while(bank.size){
+  let use=new Map();
+  for(const [key,f] of bank)for(const v of f.S){pay();if(!use.has(v))use.set(v,[]);use.get(v).push(key)}
+  if(!use.size)throw Error("constant factor");
+  let best=null;
+  for(const [v,keys] of use){let all=new Set();for(const key of keys)for(const u of bank.get(key).S){pay();all.add(u)}if(!best||all.size<best.all.size)best={v,keys,all}}
+  const {v,keys,all}=best,S=[...all].filter(u=>u!==v).sort((a,b)=>a-b),width=S.length+1;stats.peakScope=Math.max(stats.peakScope,width);
+  if(width>maxScope)return out("UNKNOWN",{reason:"join scope"});
+  const size=2**S.length;if(!alloc(2*size))return out("UNKNOWN",{reason:"cells"});
+  const pos=new Map(S.map((u,i)=>[u,i])),bucket=keys.map(key=>{let f=bank.get(key);bank.delete(key);pay(f.S.length);return {t:f.t,pos:f.S.map(u=>u===v?-1:pos.get(u))}});
+  const t=new Uint8Array(size),choice=new Uint8Array(size);
+  for(let x=0;x<size;x++)for(let b=0;b<2;b++){
+   pay();let ok=true;
+   for(const f of bucket){let y=0;for(let j=0;j<f.pos.length;j++){pay();let i=f.pos[j];y|=(i<0?b:(x>>>i)&1)<<j}if(!f.t[y]){ok=false;break}}
+   if(ok){t[x]=1;choice[x]=b;break}
+  }
+  stats.eliminated++;trace.push({v,S,choice});if(!put(S,t))return out("EMPTY",{method:"factor"})
+ }
+ let free=Array(n).fill(0);pay(n);
+ for(let i=trace.length-1;i>=0;i--){let {v,S,choice}=trace[i],x=0;for(let j=0;j<S.length;j++){pay();x|=free[S[j]]<<j}free[v]=choice[x]}
+ let chosen=[],count=Array(R).fill(0);pay(R);
+ for(let j=0;j<n;j++){let b=E[j].c;for(let v of list(E[j].m)){pay();b^=free[v]}if(b){chosen.push(A[j]);for(let d=0;d<3;d++){pay();count[d*k+T[A[j]][d]]++}}}
+ if(count.some(x=>x!==1))throw Error("original integral witness replay");
+ return out("WITNESS",{chosen,method:"factor"})
+}
+module.exports={integralFibre,combinedHall,replayPairHall,pairHallExchange,hallCrossingExchange,hallCutExchange,defectExchange,exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
