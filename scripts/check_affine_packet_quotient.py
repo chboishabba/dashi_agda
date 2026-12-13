@@ -299,3 +299,97 @@ for x in product(range(2),repeat=6):
             if z not in seen:seen.add(z);queue.append(z)
     assert seen=={permute_edges(x,p) for p in perms}
 print('PASS graph relabelling orbit, all 64 graphs on four labelled vertices',flush=True)
+
+
+# TOE H12/H15 specialization: one witnessed row at a time, then reopen
+# only certificates that read the changed endpoint. Reuse the matrix core.
+from collections import deque
+
+def guided_acquire(dims, edges, obs, previous=None, changed=None):
+    # If changed is supplied, all unchecked edge certificates must already
+    # hold on the starting rows. Insertion into a stable family has this
+    # property. Deletion is handled separately, not by monotone refinement.
+    R=[rref(A,n)[0] for A,n in zip(obs if previous is None else previous,dims)]
+    added=set()
+    if previous is not None:
+        new=[rref(stack(a,b),n)[0] for a,b,n in zip(R,obs,dims)]
+        added={c for c,(a,b) in enumerate(zip(R,new)) if not np.array_equal(a,b)}
+        R=new
+    incident=[[] for _ in dims]
+    for i,(c,d,A,b) in enumerate(edges):
+        incident[c].append(i)
+        if c!=d:incident[d].append(i)
+    initial=set(range(len(edges))) if changed is None else set(changed)
+    for c in added:initial.update(incident[c])
+    queue=deque(sorted(initial))
+    pending=set(queue); witnesses=[]; checks=0
+    def refine(c, rows, edge, direction):
+        for row in rows:
+            K=null(R[c],dims[c]); values=K@row%3
+            hits=np.flatnonzero(values)
+            if not len(hits):continue
+            v=K[hits[0]].copy(); old=R[c]
+            # Actual old fibre pair (0,v), distinguished by the new row.
+            assert not np.any(old@v%3) and row@v%3!=0
+            R[c]=rref(stack(old,row.reshape(1,-1)),dims[c])[0]
+            assert len(R[c])==len(old)+1
+            witnesses.append((edge,direction,c,v.copy(),row.copy()))
+            for j in incident[c]:
+                if j not in pending:queue.append(j);pending.add(j)
+    while queue:
+        i=queue.popleft();pending.remove(i);checks+=1
+        c,d,A,b=edges[i]
+        refine(c,R[d]@A%3,i,'forward')
+        image=null(R[c],dims[c])@A.T%3
+        H=null(image,dims[d]);assert not np.any(image@H.T%3)
+        refine(d,H,i,'backward')
+    return R,witnesses,checks
+
+# Addition of a relation is a monotone refinement. Deletion is NOT:
+# restart its old weak component from original consumer rows; other
+# components have no incidence dependency and keep their certificates.
+def remove_edge(dims,edges,obs,previous,index):
+    c,d,_,_=edges[index];affected={c,d}
+    while True:
+        old=set(affected)
+        for a,b,_,_ in edges:
+            if a in affected or b in affected:affected.update((a,b))
+        if old==affected:break
+    new=edges[:index]+edges[index+1:]
+    start=[obs[c] if c in affected else previous[c] for c in range(len(dims))]
+    work=[i for i,(a,b,_,_) in enumerate(new) if a in affected or b in affected]
+    R,w,checks=guided_acquire(dims,new,obs,start,work)
+    return R,affected,checks
+
+def eq_rows(A,B):return all(np.array_equal(a,b) for a,b in zip(A,B))
+
+def test_toe_guided():
+    rng=np.random.default_rng(20261214); total=0; rows=0; checks=0
+    for _ in range(300):
+        dims=[2]*4
+        edges=[(a,b,rng.integers(0,3,(2,2)),rng.integers(0,3,2)) for a,b in [(0,1),(1,0),(2,3),(3,2)]]
+        obs=[rng.integers(0,3,(int(rng.integers(0,3)),2)) for _ in dims]
+        old,w,k=guided_acquire(dims,edges,obs);ref,_=acquire(dims,edges,obs)
+        assert eq_rows(old,ref);rows+=len(w);checks+=k;total+=1
+        # Insert an actual edge, possibly joining independent components.
+        a,b=map(int,rng.integers(0,4,2));new=edges+[(a,b,rng.integers(0,3,(2,2)),rng.integers(0,3,2))]
+        got,w,k=guided_acquire(dims,new,obs,old,[len(edges)])
+        ref,_=acquire(dims,new,obs);assert eq_rows(got,ref);rows+=len(w);checks+=k;total+=1
+        j=int(rng.integers(0,len(new)));got,affected,k=remove_edge(dims,new,obs,got,j)
+        ref,_=acquire(dims,new[:j]+new[j+1:],obs);assert eq_rows(got,ref);checks+=k;total+=1
+    # Large unrelated inventory: only the selected component is reopened.
+    n=8;count=64;I=np.eye(n,dtype=np.int64);T=I.copy();T[1,1]=0;z=np.zeros(n,dtype=np.int64)
+    dims=[n]*(2*count);obs=[I[:1]]*len(dims)
+    es=[(a,b,I,z) for i in range(count) for a,b in [(2*i,2*i+1),(2*i+1,2*i)]]
+    old,_,_=guided_acquire(dims,es,obs)
+    new=es+[(0,1,T,z)];got,w,k=guided_acquire(dims,new,obs,old,[len(es)])
+    ref,h=acquire(dims,new,obs);assert eq_rows(got,ref)
+    assert [len(r) for r in got[:2]]==[2,2] and all(len(r)==1 for r in got[2:])
+    assert {v[2] for v in w}=={0,1} and len(w)==2
+    restored,affected,removed=remove_edge(dims,new,obs,got,len(es))
+    assert affected=={0,1} and eq_rows(restored,old)
+    assert k<len(new) and removed==2
+    print('PASS TOE guided',total,'batch-equivalence cases;',rows,'strict row witnesses;',checks,'edge checks')
+    print('PASS local change',len(dims),'contexts;',len(new),'edges;',k,'incremental vs',len(new)*len(h),'batch edge checks;',removed,'after deletion')
+
+test_toe_guided()
