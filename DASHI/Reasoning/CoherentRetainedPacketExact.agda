@@ -6,6 +6,10 @@ open import DASHI.Core.Prelude using
 import DASHI.Reasoning.CoherentUniversalInhabitationExact as U
 import DASHI.Philosophy.CoherentExistentialCompletionExact as E
 import DASHI.Philosophy.ProcessOntology as Process
+import DASHI.Core.ConsumerDescentMinimalObserverExact as C
+import DASHI.Core.ObserverFactorizedRefinementExact as F
+import DASHI.Core.SectionedProjectionProvenanceBridgeExact as S
+import DASHI.Core.QueryFactorisationSufficiency as Q
 
 ------------------------------------------------------------------------
 -- DASHI extension, 2026-12-13. Source-grounded packet completion.
@@ -291,3 +295,190 @@ module RootOrbit {Context : Set} {Arrow : Context → Context → Set}
 
   -- Exact path witnesses provide a genealogy for every member.
   -- This is not an efficient search theorem for arbitrary infinite graphs.
+
+------------------------------------------------------------------------
+-- Consumer descent of the ACTUAL packet. Existing FactorsThrough,
+-- ConsumerSufficient and natural-path laws are the owners.
+-- Source: ConsumerDescentMinimalObserverExact (Blackwell 1953,
+-- DOI 10.1214/aoms/1177729032; Cousot & Cousot 1977,
+-- DOI 10.1145/512950.512973) and FactorsThroughCompletenessExact
+-- (Giacobazzi, Ranzato, Scozzari, DOI 10.1145/333979.333989).
+-- These are native direct-image laws, not imported statistical claims.
+------------------------------------------------------------------------
+module ConsumerImage {Context : Set} {Arrow : Context → Context → Set}
+    {Fine Code : Context → Set}
+    (D : U.ContextDiagram Context Arrow Fine)
+    (H : U.ContextDiagram Context Arrow Code)
+    (project : (c : Context) → Fine c → Code c)
+    (commute : ∀ {c d} (a : Arrow c d) (x : Fine c) →
+      U.transport H a (project c x) ≡ project d (U.transport D a x)) where
+
+  module A = PacketTheory D
+  module B = PacketTheory H
+  module M = E.Comparison D H
+
+  natural : M.NaturalMap
+  natural = record { forward = project ; commutes = commute }
+
+  Image : A.SubsetFamily → B.SubsetFamily
+  Image P c z = Σ (Fine c) (λ x → P c x × (project c x ≡ z))
+
+  -- Direct image preserves BOTH directions of coherent packet transport.
+  imagePacket : A.CoherentPacket → B.CoherentPacket
+  imagePacket P = record
+    { Member = Image (A.Member P)
+    ; inhabited = inhabit
+    ; forward = push
+    ; backward = pull }
+    where
+      inhabit : (c : Context) → Σ (Code c) (Image (A.Member P) c)
+      inhabit c with A.inhabited P c
+      ... | x , h = project c x , (x , (h , refl))
+
+      push : ∀ {c d} (a : Arrow c d) (z : Code c) →
+        Image (A.Member P) c z → Image (A.Member P) d (U.transport H a z)
+      push a z (x , (h , eq)) =
+        U.transport D a x , (A.forward P a x h ,
+          trans (sym (commute a x)) (cong (U.transport H a) eq))
+
+      pull : ∀ {c d} (a : Arrow c d) (z : Code d) →
+        Image (A.Member P) d z →
+        Σ (Code c) (λ w → Image (A.Member P) c w × (U.transport H a w ≡ z))
+      pull {c} {d} a z (y , (h , eq)) with A.backward P a y h
+      ... | x , (hx , xy) = project c x ,
+        ((x , (hx , refl)) , trans (commute a x)
+          (trans (cong (project d) xy) eq))
+
+  -- Forward root generation commutes with projection before any
+  -- reversibility assumption. Each coarse path has an actual fine
+  -- antecedent, rather than a manufactured coarse witness.
+  module Root (root : Context) (seed : Fine root) where
+    FineReach : A.SubsetFamily
+    FineReach c x = Σ (U.TransportPath Arrow root c)
+      (λ p → U.pathMap D p seed ≡ x)
+
+    CodeReach : B.SubsetFamily
+    CodeReach c z = Σ (U.TransportPath Arrow root c)
+      (λ p → U.pathMap H p (project root seed) ≡ z)
+
+    imageToReach : (c : Context) (z : Code c) →
+      Image FineReach c z → CodeReach c z
+    imageToReach c z (x , ((p , eq) , seen)) =
+      p , trans (M.naturalPath natural p seed)
+        (trans (cong (project c) eq) seen)
+
+    reachToImage : (c : Context) (z : Code c) →
+      CodeReach c z → Image FineReach c z
+    reachToImage c z (p , eq) =
+      U.pathMap D p seed , ((p , refl) ,
+        trans (sym (M.naturalPath natural p seed)) eq)
+
+    -- Thus a generated packet, when coherent, remains least among
+    -- coarse coherent packets containing its observed root.
+    coarseLeast : (P : B.CoherentPacket) → B.Member P root (project root seed) →
+      (c : Context) (z : Code c) → CodeReach c z → B.Member P c z
+    coarseLeast P h c z (p , refl) = along p (project root seed) h
+      where
+        along : ∀ {a b} (q : U.TransportPath Arrow a b) (x : Code a) →
+          B.Member P a x → B.Member P b (U.pathMap H q x)
+        along U.stay x hx = hx
+        along (U.step a q) x hx =
+          along q (U.transport H a x) (B.forward P a x hx)
+
+  -- A selector of an image is not automatically an atomic fine section.
+  -- Only packet-relative separation is required, not global injectivity.
+  liftSelector : (P : A.CoherentPacket) →
+    ((c : Context) (x y : Fine c) → A.Member P c x → A.Member P c y →
+      project c x ≡ project c y → x ≡ y) →
+    B.CoherentSelector (imagePacket P) → A.CoherentSelector P
+  liftSelector P separates s = record
+    { select = chosen
+    ; selectedMember = member
+    ; commutes = λ {c} {d} a →
+        separates d (U.transport D a (chosen c)) (chosen d)
+          (A.forward P a (chosen c) (member c)) (member d)
+          (trans (sym (commute a (chosen c)))
+            (trans (cong (U.transport H a) (seen c))
+              (trans (B.CoherentSelector.commutes s a) (sym (seen d))))) }
+    where
+      witness : (c : Context) → Image (A.Member P) c (B.CoherentSelector.select s c)
+      witness = B.CoherentSelector.selectedMember s
+      chosen : (c : Context) → Fine c
+      chosen c = proj₁ (witness c)
+      member : (c : Context) → A.Member P c (chosen c)
+      member c = proj₁ (proj₂ (witness c))
+      seen : (c : Context) → project c (chosen c) ≡ B.CoherentSelector.select s c
+      seen c = proj₂ (proj₂ (witness c))
+
+  -- All future transported terminal consumers factor through this
+  -- SAME diagram, not through a separately assumed observer.
+  module FutureQueries {Outcome : Context → Set}
+      (consumer : (c : Context) → Fine c → Outcome c)
+      (factor : (c : Context) → C.FactorsThrough (project c) (consumer c))
+      (start : Context) where
+
+    Query : Set
+    Query = Σ Context (U.TransportPath Arrow start)
+
+    questions : Q.InquiryQuestionFamily (Fine start) Query
+    questions = Q.inquiryQuestionFamily (λ q → Outcome (proj₁ q))
+      (λ { (d , p) x → consumer d (U.pathMap D p x) })
+
+    sufficient : Q.StaticSufficient questions (project start)
+    sufficient = Q.staticSufficient λ { (d , p) →
+      Q.factorsThrough (λ z → F.factor (factor d) (U.pathMap H p z))
+        (λ x → trans (F.factorizes (factor d) (U.pathMap D p x))
+          (cong (F.factor (factor d)) (sym (M.naturalPath natural p x)))) }
+
+-- Construct the coarse diagram from the ORIGINAL FactorsThrough
+-- witnesses for each edge. Sectioned fibre-constancy supplies these
+-- constructively; no choice of representatives is hidden.
+module FactorDiagram {Context : Set} {Arrow : Context → Context → Set}
+    {Fine Code : Context → Set}
+    (D : U.ContextDiagram Context Arrow Fine)
+    (project : (c : Context) → Fine c → Code c)
+    (factor : ∀ {c d} (a : Arrow c d) →
+      C.FactorsThrough (project c) (λ x → project d (U.transport D a x))) where
+
+  coarse : U.ContextDiagram Context Arrow Code
+  coarse = record { transport = λ a → F.factor (factor a) }
+
+  module Descended = ConsumerImage D coarse project
+    (λ a x → sym (F.factorizes (factor a) x))
+
+module SufficientDiagram {Context : Set} {Arrow : Context → Context → Set}
+    {Fine Code : Context → Set}
+    (D : U.ContextDiagram Context Arrow Fine)
+    (projection : (c : Context) → S.SectionedProjection (Fine c) (Code c))
+    (safe : ∀ {c d} (a : Arrow c d) →
+      C.ConsumerSufficient (S.project (projection c))
+        (λ x → S.project (projection d) (U.transport D a x))) where
+
+  module Descended = FactorDiagram D (λ c → S.project (projection c))
+    (λ {c} {d} a → C.sectionedFibreConstantFactors (projection c)
+      (λ x → S.project (projection d) (U.transport D a x)) (safe a))
+
+-- Actual binary obstruction: the constant consumer is dynamically
+-- sufficient, but its quotient selector cannot reopen the fine packet.
+module BinaryConsumer where
+  module D = FactorDiagram U.binaryCycle (λ _ _ → tt)
+    (λ _ → F.factorizedRefinement (λ _ → tt) (λ _ → refl))
+
+  visiblePacket : D.Descended.B.CoherentPacket
+  visiblePacket = D.Descended.imagePacket binaryCompound
+
+  visibleSelector : D.Descended.B.CoherentSelector visiblePacket
+  visibleSelector = record
+    { select = λ _ → tt
+    ; selectedMember = λ _ → false , (tt , refl)
+    ; commutes = λ _ → refl }
+
+  noFineSelector : D.Descended.A.CoherentSelector binaryCompound → ⊥
+  noFineSelector = binaryCompoundNoSelector
+
+  noPacketSeparation :
+    ((c : U.Corner) (x y : Bool) → B.Member binaryCompound c x →
+      B.Member binaryCompound c y → tt ≡ tt → x ≡ y) → ⊥
+  noPacketSeparation separates =
+    binaryCompoundNoSelector
+      (D.Descended.liftSelector binaryCompound separates visibleSelector)
