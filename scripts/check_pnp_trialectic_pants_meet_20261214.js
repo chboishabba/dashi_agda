@@ -32,7 +32,7 @@ function prepare(S,L,R,pay=()=>{}){
   for(let i=0;i<A.length;i++)if(!da[i])for(let j of adj[i]){pay();if(!db[j])ck(!zl[i]||zr[j],"conditioned edge covered")}
   let chosen=leftPath.concat(rightPath,D),actual=Bidi.replay(S,chosen,pay),lp=Bidi.replay(S,leftPath,pay),rp=Bidi.replay(S,rightPath,pay),bp=Bidi.replay(S,D,pay),seam=[];
   for(let r=0;r<S.n;r++){pay();let l=Number(lp[r]>=0),b=Number(bp[r]>=0),rr=Number(rp[r]>=0),residual=1-l-b-rr;ck(residual>=0&&Number(actual[r]<0)===residual,"integer seam replay");
-   seam.push({row:r,left:l,meet:b,right:rr,residual,signLeft:l-Number(la[r]>=0),signRight:rr-Number(ra[r]>=0),zero:residual===0})}
+   ck(1-Number(la[r]>=0)-Number(ra[r]>=0&&!left.has(ra[r]))-(l-Number(la[r]>=0))-(rr-Number(ra[r]>=0&&!left.has(ra[r])))-b===residual,"signed seam balance");seam.push({row:r,left:l,meet:b,right:rr,residual,signLeft:l-Number(la[r]>=0),signRight:rr-Number(ra[r]>=0&&!left.has(ra[r])),signMeet:b,zeroResidual:residual===0,zeroLeft:l===Number(la[r]>=0),zeroRight:rr===Number(ra[r]>=0&&!left.has(ra[r]))})}
   return {size,loss,total:chosen.length,chosen,leftPath,rightPath,meetPath:D.slice(),seam,matching:m}
  }
  return {S,A,B,union,optimum,blockers,bound,conditioned}
@@ -73,6 +73,59 @@ function campaign(){
  }return T
 }
 
+
+// Known boundary row demand q in {0,1}^n, independently of either
+// origin. Each origin is a disjoint packing, hence at most one owner
+// per row. The F3 equations reduce to pins/complements with an exact
+// Boolean lift; never admit the additional affine trit 2 solutions.
+function knownMeet(S,L,R,need,pay=()=>{},phaseBits=null){
+ let {n,C}=S,la=Bidi.replay(S,L,pay),ra=Bidi.replay(S,R,pay),A=L.slice(),a=new Set(A),B=R.filter(i=>!a.has(i)),U=A.concat(B),id=new Map(U.map((i,j)=>[i,j])),g=U.map(()=>[]),pin=new Int8Array(U.length).fill(-1),color=new Int8Array(U.length).fill(-1),component=new Int32Array(U.length).fill(-1),roots=[],members=[],edges=0,free=0;
+ pay(n+U.length);ck(need.length===n,"known meet row scope");
+ function set(i,v){pay();if(pin[i]>=0)return pin[i]===v;pin[i]=v;return true}
+ for(let r=0;r<n;r++){
+  pay();let v=need[r];ck(v===0||v===1,"exact boundary payment");
+  let p=la[r]>=0?id.get(la[r]):-1,q=ra[r]>=0?id.get(ra[r]):-1;if(p===q)q=-1;
+  let u=p>=0?p:q,w=p>=0?q:-1;
+  if(!v){if(u>=0&&!set(u,0)||w>=0&&!set(w,0))return {status:"REFUSED",reason:"zero demand pin"}}
+  else if(u<0)return {status:"REFUSED",reason:"unpaid boundary row"};
+  else if(w<0){if(!set(u,1))return {status:"REFUSED",reason:"one demand pin"}}
+  else{g[u].push(w);g[w].push(u);edges++}
+ }
+ for(let i=0;i<U.length;i++){pay();if(color[i]>=0)continue;let index=roots.length,Q=[i],root=-1;color[i]=0;component[i]=index;
+  for(let t=0;t<Q.length;t++){let j=Q[t];pay();if(pin[j]>=0){let q=pin[j]^color[j];if(root>=0&&root!==q)return {status:"REFUSED",reason:"phase pin contradiction"};root=q}
+   for(let k of g[j]){pay();if(color[k]>=0){if(color[k]===color[j])return {status:"REFUSED",reason:"odd complement"}}else{color[k]=color[j]^1;component[k]=index;Q.push(k)}}
+  }roots.push(root);members.push(Q);if(root<0)free++
+ }
+ function reopen(bits=null){let val=roots.slice(),at=0;for(let j=0;j<val.length;j++){pay();if(val[j]<0){let q=bits?bits[at]:0;ck(q===0||q===1,"binary phase lift");val[j]=q;at++}}if(bits)ck(at===bits.length,"phase address");
+  let leftPath=[],rightPath=[];for(let j=0;j<U.length;j++){pay();if(val[component[j]]^color[j]){if(j<A.length)leftPath.push(U[j]);else rightPath.push(U[j])}}
+  let chosen=leftPath.concat(rightPath),actual=Bidi.replay(S,chosen,pay);for(let r=0;r<n;r++){pay();ck(Number(actual[r]>=0)===need[r],"known meet original lift")}
+  return {chosen,leftPath,rightPath,phase:val}
+ }
+ // Independent receipt: the requested local payment vector has one
+ // unique preimage within each disjoint packing, obtained by postings.
+ function predecessor(origin,mask){let rows=Bidi.replay(S,origin,pay),want=new Set();ck(mask.length===n,"predecessor scope");
+  for(let r=0;r<n;r++){pay();ck(mask[r]===0||mask[r]===1,"predecessor bool");if(mask[r]){if(rows[r]<0)return null;want.add(rows[r])}}
+  for(let i of want)for(let r of C[i]){pay();if(!mask[r])return null}return [...want]
+ }
+ let z=reopen(phaseBits),lp=Bidi.replay(S,z.leftPath,pay),rp=Bidi.replay(S,z.rightPath,pay),lm=Array.from(lp,v=>Number(v>=0)),rm=Array.from(rp,v=>Number(v>=0)),pl=predecessor(A,lm),pr=predecessor(B,rm);
+ ck(pl&&pr&&pl.length===z.leftPath.length&&pr.length===z.rightPath.length,"predecessor lift");pay(n);
+ return {status:"POINT",...z,free,components:roots.length,edges,roots,color:Array.from(color),component:Array.from(component),reopen,predecessor,normalizedOrigins:[A,B]}
+}
+function knownCampaign(){
+ let seed=369142,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n},T={sources:0,subsets:0,queries:0,hits:0,reopens:0,refused:0,predecessors:0};
+ for(let t=0;t<600;t++){let n=3+rnd(8),m=1+rnd(10),C=Array.from({length:m},()=>{let s=new Set();while(s.size<3)s.add(rnd(n));return [...s]}),S=Bidi.source(n,C);
+  function packing(){let rows=new Set(),X=[];for(let i=0;i<m;i++)if(rnd(2)&&C[i].every(r=>!rows.has(r))){X.push(i);for(let r of C[i])rows.add(r)}return X}
+  let L=packing(),R=packing(),U=[...new Set(L.concat(R))],by=new Map();
+  for(let x=0;x<2**U.length;x++){T.subsets++;let p=new Uint8Array(n),ok=true,ids=[];for(let j=0;j<U.length;j++)if(x>>j&1){ids.push(U[j]);for(let r of C[U[j]]){if(p[r])ok=false;p[r]=1}}if(ok){let key=Array.from(p).join("");if(!by.has(key))by.set(key,new Set());by.get(key).add(ids.slice().sort((a,b)=>a-b).join(","))}}
+  let queries=[...by.keys(),Array.from({length:n},()=>rnd(2)).join("")];
+  for(let key of queries){let q=Array.from(key,Number),z=knownMeet(S,L,R,q),expected=by.get(key);ck((z.status==="POINT")===Boolean(expected),"known exact feasibility");T.queries++;
+   if(!expected){T.refused++;continue}T.hits++;ck(2**z.free===expected.size,"exact generated phase count");
+   let have=new Set();for(let p=0;p<2**z.free;p++){let x=z.reopen(Array.from({length:z.free},(_,i)=>(p>>i)&1)),k=x.chosen.slice().sort((a,b)=>a-b).join(",");ck(expected.has(k)&&!have.has(k),"known phase actual path");have.add(k);T.reopens++}
+   for(let origin of z.normalizedOrigins){let m=Array.from(Bidi.replay(S,origin),i=>Number(i>=0));let x=z.predecessor(origin,m);ck(x&&x.length===origin.length,"local predecessor identity");T.predecessors++}
+  }T.sources++
+ }return T
+}
+
 // Exact known-boundary completion of two retained packing origins
 // plus an arbitrary third original support bank. No fixed exterior.
 // The boundary is the path of ORIGINAL column decisions; its row
@@ -80,8 +133,8 @@ function campaign(){
 // propagate backwards through every original row posting.
 // When the third support is gone, use the exact two-origin lift.
 function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
- let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,forced=0,pairQueries=0,pairExits=0,pairRefusals=0,branches=0,best=0;
- const {n,C}=S,m=C.length,result=(status,extra={})=>({status,work,nodes,forced,pairQueries,pairExits,pairRefusals,branches,best,...extra});
+ let work=0,stop=Symbol(),pay=(v=1)=>{if(v>cap-work)throw stop;externalPay(v);work+=v},nodes=0,forced=0,pairQueries=0,pairExits=0,pairRefusals=0,branches=0,best=0,phaseBranches=0,phaseColumns=0;
+ const {n,C}=S,m=C.length,result=(status,extra={})=>({status,work,nodes,forced,pairQueries,pairExits,pairRefusals,branches,best,phaseBranches,phaseColumns,...extra});
  try{
   ck(n%3===0,"uniform source");Bidi.replay(S,L,pay);Bidi.replay(S,R,pay);
   let a=new Set(L),b=new Set(R.filter(i=>!a.has(i))),U=[...new Set([...L,...R,...third])],post=Array.from({length:n},()=>[]),active=new Uint8Array(m),live=new Uint8Array(n).fill(1),kind=new Uint8Array(m),left=0,right=0,extra=0;pay(n+m+U.length);
@@ -92,8 +145,9 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
   function undo(t,c){while(trail.length>t){let i=trail.pop();pay();if(i<0){let r=-i-1;live[r]=1;remaining++;buckets[deg[r]].add(r)}else{active[i]=1;if(kind[i]===1)left++;else if(kind[i]===2)right++;else extra++;for(let r of C[i]){pay();if(live[r])buckets[deg[r]].delete(r);deg[r]++;if(live[r])buckets[deg[r]].add(r)}}}chosen.length=c}
   function pair(){
    let LL=L.filter(i=>{pay();return active[i]}),RR=R.filter(i=>{pay();return active[i]&&!a.has(i)});pairQueries++;
-   let z=Bidi.join(S,LL,RR,pay);if(z.X.length*3===remaining){pairExits++;return {witness:chosen.concat(z.X),leftPath:z.X.filter(i=>a.has(i)),rightPath:z.X.filter(i=>b.has(i)),meetPath:chosen.slice()}}
-   if(!extra||3*(z.X.length+extra)<remaining){pairRefusals++;return {dead:true}}
+   let k=knownMeet(S,LL,RR,Array.from(live),pay);if(k.status==="POINT"){pairExits++;return {witness:chosen.concat(k.chosen),leftPath:k.leftPath,rightPath:k.rightPath,meetPath:chosen.slice()}}
+   if(!extra){pairRefusals++;return {dead:true}}
+   let z=Bidi.join(S,LL,RR,pay);if(3*(z.X.length+extra)<remaining){pairRefusals++;return {dead:true}}
    return {open:true}
   }
   function dfs(){pay();nodes++;let t=trail.length,c=chosen.length;
@@ -113,6 +167,15 @@ function bankMeet(S,L,R,third,cap=200000,opt={},externalPay=()=>{}){
    }
    // Select the most constrained original row. Prefer, among equal
    // degrees, a row whose supply includes fewer third-bank choices.
+   if(d===2&&opt.phase!==false){
+    let start=post[row].find(i=>{pay();return active[i]}),color=new Map([[start,0]]),Q=[start],parts=[[],[]],odd=false;
+    for(let j=0;j<Q.length;j++){let i=Q[j],v=color.get(i);pay();parts[v].push(i);for(let r of C[i]){pay();if(!live[r]||deg[r]!==2)continue;for(let k of post[r]){pay();if(!active[k]||k===i)continue;if(color.has(k)){if(color.get(k)===v)odd=true}else{color.set(k,v^1);Q.push(k)}}}}
+    if(odd){undo(t,c);return null}
+    let choices=parts.filter(part=>{let rows=new Set();for(let i of part)for(let r of C[i]){pay();if(rows.has(r))return false;rows.add(r)}return true});
+    choices.sort((a,b)=>{pay();return b.length-a.length});let mid=trail.length,cm=chosen.length;
+    for(let part of choices){branches++;phaseBranches++;phaseColumns+=part.length;for(let i of part){ck(active[i],"collective phase");select(i)}let z=dfs();if(z)return z;undo(mid,cm)}
+    undo(t,c);return null
+   }
    let rr=row,minExtra=Infinity;
    for(let r of buckets[d]){pay();let count=0;for(let i of post[r]){pay();if(active[i]&&kind[i]===3)count++}if(count<minExtra){minExtra=count;rr=r}if(!count)break}
    let options=post[rr].filter(i=>{pay();return active[i]});options.sort((i,j)=>{pay();return Number(kind[i]===3)-Number(kind[j]===3)||i-j});
@@ -139,5 +202,5 @@ function bankMeetCampaign(){
  }return T
 }
 
-module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign};
-if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign()}));
+module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign};
+if(require.main===module)console.log(JSON.stringify({conditioned:campaign(),bank:bankMeetCampaign(),known:knownCampaign()}));
