@@ -219,3 +219,49 @@ record InterfaceAdmission {X Y Z : Set} (model : X → Y)
     -- This field does not turn fit into source or participant authority.
     sourceAndScopeReference : String
 
+
+-- Generic acquisition law: to discard a coordinate, all pairs identified
+-- by the proposed retained interface need a connecting path of already
+-- justified nuisance changes. This avoids assuming an arbitrary social
+-- product carrier or an intervention outside its admissible domain.
+module Acquisition {X Surface Y : Set}
+    (observe : X → Surface) (consumer : X → Y)
+    (Nuisance : X → X → Set) where
+
+  data Path : X → X → Set where
+    done : ∀ {x} → Path x x
+    step : ∀ {x y z} → Nuisance x y → Path y z → Path x z
+
+  pathInvariant : (∀ {x y} → Nuisance x y → consumer x ≡ consumer y) →
+    ∀ {x y} → Path x y → consumer x ≡ consumer y
+  pathInvariant invariant done = refl
+  pathInvariant invariant (step edge rest) =
+    trans (invariant edge) (pathInvariant invariant rest)
+
+  sufficientFromConnectedFibres :
+    (∀ {x y} → Nuisance x y → consumer x ≡ consumer y) →
+    (∀ x y → observe x ≡ observe y → Path x y) →
+    D.ConsumerSufficient observe consumer
+  sufficientFromConnectedFibres invariant connected x y eq =
+    pathInvariant invariant (connected x y eq)
+
+  -- A single load-bearing intervention in an observed fibre blocks
+  -- sufficiency of that interface. No extra ontology is needed.
+  loadBearingObstruction : (x y : X) → observe x ≡ observe y →
+    (consumer x ≡ consumer y → ⊥) →
+    D.ConsumerSufficient observe consumer → ⊥
+  loadBearingObstruction x y same different =
+    D.nonDescentWitnessBlocksSufficiency
+      (D.consumerNonDescentWitness x y same different)
+
+-- A checked candidate action needs full representation equivariance, not
+-- merely output pair accuracy. Use the original implication theorem.
+modelLawFromRepresentation : ∀ {X Y Z : Set} {model : X → Y}
+  {intervention : S.SemanticIntervention X Y} →
+  S.RepresentationEquivariance {X} {Y} {Z} model intervention →
+  S.ModelEquivariance model intervention
+modelLawFromRepresentation = S.representationEquivarianceImpliesModelEquivariance
+
+-- Unresolved axis equivalence may be reopened; source identity and original
+-- accounting are retained outside the compressed planning interface.
+-- No completed reviewed predicate or empirical transfer asserted.
