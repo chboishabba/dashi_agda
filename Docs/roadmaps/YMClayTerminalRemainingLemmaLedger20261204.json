@@ -2895,5 +2895,15 @@
     "validation": "1674 exact rational assertions PASS; checker blob e5fa9ecd1714b9f2e7a25a1411fb9769519e332f; Lean scalar source only; no continuous Wilson integration or kernel replay",
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
+  },
+  "latestGeneratedSlabNearBandTG121": {
+    "entryHead": "d4d6877eb538cdbda4b122ed97ed0d25be582d05",
+    "status": "partialPaid",
+    "owner": "Docs/physics/YMClayP408GeneratedSlabNearBand20261214.md",
+    "derived": "GS1–6 re-audit existing conditional owners; exact original width-2 insertion; explicit second-order accurate individual generated mark on relative loops; original full-period near-band remainder bound; stationary posterior and separate unmarked occupation not compulsory for this remainder.",
+    "remaining": "Principal coherent polynomial near-static mass relative to original D; relative local error on the late calibrated calendar, or alternate direct B2/L5 route. All-group, source and same-H acceptance unchanged.",
+    "validation": "386 exact rational/symbolic assertions and 960 numerical checks PASS; executed checker blob d78e41a84d4ccf2d04c7990f2f649da96f7f1a60; local visualization inspected; Lean scalar source only; no continuous Wilson integration or kernel replay",
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
   }
 }

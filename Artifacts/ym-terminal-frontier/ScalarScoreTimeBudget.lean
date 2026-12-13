@@ -1584,3 +1584,16 @@ theorem thermalLinkComplement (q c mass bound : ℝ)
   exact max_le hq (le_trans (mul_le_mul_of_nonneg_left (by linarith : 1-bound ≤ 1-mass) hc) h)
 
 end DASHI.YM.ScalarScoreTime
+
+namespace DASHI.YM.ScalarScoreTime
+
+/-- GS6 scalar receiver; the actual full-period HS triangle and
+near-band bound are analytical premises, not assumed Wilson estimates. -/
+theorem generatedSlabNearBandReassembly (actual principal f err : ℝ)
+    (ha : 0 ≤ actual) (hp : 0 ≤ principal) (hf : 0 ≤ f)
+    (he : 0 ≤ err) (h : actual ≤ principal + f * err) :
+    actual ^ 2 ≤ (principal + f * err) ^ 2 := by
+  have hsum : 0 ≤ principal + f * err := add_nonneg hp (mul_nonneg hf he)
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) (add_nonneg ha hsum)]
+
+end DASHI.YM.ScalarScoreTime
