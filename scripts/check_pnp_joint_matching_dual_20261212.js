@@ -114,44 +114,63 @@ if(require.main===module)console.log(JSON.stringify({...campaign(),audit:denseAu
 
 // Classical alternating-cycle exchange on a retained bipartite matching.
 // Strict third-colour excess descent; no universal improving-cycle claim.
-function exchange(k,T,A,p,q,initial,pay,maxLen=4){
+function exchange(k,T,A,p,q,initial,pay,maxLen=4,plateauLimit=0){
  if(!Number.isSafeInteger(maxLen)||maxLen<1||maxLen>4)throw RangeError("exchange length");
+ if(!Number.isSafeInteger(plateauLimit)||plateauLimit<0||plateauLimit>64)throw RangeError("plateau limit");
  const r=3-p-q,match=Array(k).fill(-1),owner=Array(k).fill(-1),counts=Array(k).fill(0),adj=Array.from({length:k},()=>[]);pay(4*k);
  for(const j of initial){pay();let t=T[j];if(match[t[p]]!==-1||owner[t[q]]!==-1)throw Error("initial matching");match[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
  if(match.includes(-1)||owner.includes(-1))throw Error("incomplete matching");
  for(const j of A){pay();adj[T[j][p]].push(j)}
  const debt=()=>counts.reduce((a,c)=>a+Math.max(0,c-1),0);
- let D=debt(),moves=0,tries=0;pay(k);
+ let D=debt(),moves=0,tries=0,neutralMoves=0,neutralProbes=0;pay(k);
  const initialDebt=D;
- while(D){
-  let best=null,bestGain=0;
+ function search(collect=false){
+  let best=null,bestGain=0,neutral=[];
   function consider(path){
    let delta=new Map();pay(1+path.length*3);
    for(const j of path){let t=T[j],old=T[match[t[p]]][r],z=t[r];delta.set(old,(delta.get(old)||0)-1);delta.set(z,(delta.get(z)||0)+1)}
    let gain=0;for(const [v,d] of delta){pay();gain+=Math.max(0,counts[v]-1)-Math.max(0,counts[v]+d-1)}
    tries++;if(gain>bestGain){bestGain=gain;best=path.slice()}
+   if(collect&&gain===0&&neutral.length<plateauLimit){pay(path.length);neutral.push(path.slice())}
   }
   // Only improving cycles can have an old excess colour. Each path
   // transports the original right owner of its next left vertex.
   for(let start=0;start<k;start++){
-   pay();if(counts[T[match[start]][r]]<=1)continue;
+   pay();if(!collect&&counts[T[match[start]][r]]<=1)continue;
    function walk(a,path,seen){
     for(const j of adj[a]){
      pay();if(j===match[a])continue;
      let next=owner[T[j][q]];if(next===start){consider([...path,j]);continue}
-     if(path.length+1<maxLen&&!seen.has(next)){seen.add(next);walk(next,[...path,j],seen);seen.delete(next)}
+     if(path.length+1<maxLen&&!seen.has(next)&&(!collect||next>=start)){seen.add(next);walk(next,[...path,j],seen);seen.delete(next)}
     }
    }
    walk(start,[],new Set([start]));
   }
-  if(!best)break;
-  for(const j of best){pay();counts[T[match[T[j][p]]][r]]--}
-  for(const j of best){pay();const t=T[j];match[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
-  D-=bestGain;moves++;pay(k);if(D!==debt())throw Error("debt");
+  return {best,gain:bestGain,neutral};
+ }
+ function apply(path){
+  let old=[];for(const j of path){pay();let v=match[T[j][p]];old.push(v);counts[T[v][r]]--}
+  for(const j of path){pay();const t=T[j];match[t[p]]=j;owner[t[q]]=t[p];counts[t[r]]++}
+  return old
+ }
+ while(D){
+  let z=search();
+  if(!z.best&&plateauLimit){
+   const options=search(true).neutral;
+   for(const neutral of options){
+    neutralProbes++;const inverse=apply(neutral);
+    pay(k);if(debt()!==D)throw Error("neutral exchange debt");
+    z=search();
+    if(z.best){neutralMoves++;break}
+    apply(inverse);pay(k);if(debt()!==D)throw Error("neutral rollback debt")
+   }
+  }
+  if(!z.best)break;
+  apply(z.best);D-=z.gain;moves++;pay(k);if(D!==debt())throw Error("debt");
  }
  const check=Array.from({length:3},()=>Array(k).fill(0));pay(3*k);
  for(const j of match)for(let a=0;a<3;a++){pay();check[a][T[j][a]]++}
  if(check[p].some(x=>x!==1)||check[q].some(x=>x!==1)||check[r].some((x,i)=>x!==counts[i]))throw Error("exchange replay");
- return {chosen:match,counts,debt:D,initialDebt,moves,tries};
+ return {chosen:match,counts,debt:D,initialDebt,moves,tries,neutralMoves,neutralProbes};
 }
 module.exports={exchange,weighted,solve,campaign,denseAudit,capacity,capacityCampaign};
