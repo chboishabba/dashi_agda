@@ -56,7 +56,7 @@ function pull(S,L,R,cap=100000,opt={},externalPay=()=>{}){
    let u=valid[i],v=valid[j];pay();pairs++;if(S.C[u.c].some(r=>S.C[v.c].includes(r)))continue;let a=[...new Set(u.z.a.concat(v.z.a))],b=[...new Set(u.z.b.concat(v.z.b))];bounds++;if(F.optimum-F.bound(a,b)>=2)continue;
    queries++;let q=F.conditioned([u.c,v.c],false,known);if(q.total>F.optimum){best=[u.c,v.c];lossy=Number(q.loss>0);break outer}
   }
-  if(best){let q=F.conditioned(best,true,known);ck(q.total>F.optimum,"strict destination");return result("POINT",{...q,base:F.optimum,gain:q.total-F.optimum})}
+  if(best){let q=F.conditioned(best,true,known);ck(q.total>F.optimum,"strict destination");return result("POINT",{...q,base:F.optimum,gain:q.total-F.optimum,receipt:destinationReceipt(S,L,R,q.chosen,pay)})}
   return result("REFUSED",{base:F.optimum})
  }catch(e){if(e===stop)return result("UNKNOWN");throw e}
 }
@@ -527,7 +527,12 @@ function destinationReceipt(S,L,R,chosen,pay=()=>{}){
   ck(before-da-db-c===after&&after===Number(all[i]<0),"destination signed balance");
   rows.push({row:i,left:a,right:b,meet:c,signLeft:da,signRight:db,signMeet:c,residualBefore:before,residual:after,zeroResidual:after===0,zeroChange:da===0&&db===0&&c===0})
  }
- return {leftPath:lp,rightPath:rp,meetPath:meet,commonOrigin:L.filter(i=>R.includes(i)),originLeft:[...A],originRight:[...B],rows,signs}
+ let known=rows.map(s=>s.left+s.right);pay(S.n);
+ let z=knownMeet(S,L,R,known,pay);ck(z.status==="POINT","destination to boundary");
+ let ids=z.normalizedOrigins.flat(),phase=Array(z.roots.length).fill(-1);for(let j=0;j<ids.length;j++){pay();let p=Number(X.has(ids[j]))^z.color[j],k=z.component[j];if(phase[k]>=0)ck(phase[k]===p,"same original phase address");else phase[k]=p}
+ let address=[];for(let j=0;j<phase.length;j++){pay();if(z.roots[j]<0)address.push(phase[j]);else ck(z.roots[j]===phase[j],"fixed phase receipt")}
+ let recovered=z.reopen(address).chosen.concat(meet);pay(recovered.length);ck(recovered.length===X.size&&recovered.every(i=>X.has(i)),"destination boundary origin destination roundtrip");
+ return {leftPath:lp,rightPath:rp,meetPath:meet,commonOrigin:L.filter(i=>R.includes(i)),originLeft:[...A],originRight:[...B],rows,signs,phaseAddress:address,knownOriginPayment:known}
 }
 
 module.exports={prepare,pull,campaign,bankMeet,bankMeetCampaign,knownMeet,knownCampaign,boundaryQuotient,affinePull,affineCampaign,affineBank,affineBankCampaign,bankPullCampaign,directedMeet,directedCampaign,destinationReceipt};
