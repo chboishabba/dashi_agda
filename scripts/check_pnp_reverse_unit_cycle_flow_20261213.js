@@ -243,5 +243,13 @@ function originalCampaign(lifted=false){
   }
  }return S;
 }
-module.exports={reversePath,optimizeTransfers,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign,profileCampaign};
-if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign(),lifted:liftedCampaign(),profile:profileCampaign(),liftedOriginal:originalCampaign(true)},null,2));
+function rootCampaign(O,L){
+ let dense=[];for(const a of O.fixtureSources()){
+  let row={k:a.k,t:a.t};for(const unitFlow of [false,true]){
+   let z=O.originalWitness(a.n,a.F,80000000,L,{rootAfter:1,rootExchange:{cap:200000,length:4,plateau:64,defect:true,bidi:true,unitFlow},maxRows:0,period:1,probes:1,retain:0});
+   ck(z.status==="WITNESS"&&z.nodes===1&&a.F.every(c=>c.some(l=>z.witness[Math.abs(l)-1]===Number(l>0))),"dense original replay");row[unitFlow?"flow":"baseline"]=z.work;
+  }dense.push(row)
+ }return dense
+}
+module.exports={reversePath,optimizeTransfers,acquire,chain,chainCampaign,flowCampaign,originalCampaign,liftedAcquire,liftedFamily,liftedCampaign,profileCampaign,rootCampaign};
+if(require.main===module)console.log(JSON.stringify({chain:chainCampaign(),flow:flowCampaign(),original:originalCampaign(),lifted:liftedCampaign(),profile:profileCampaign(),liftedOriginal:originalCampaign(true),root:rootCampaign(require("./check_pnp_owner_partition_repair_20261210.js"),require("./check_pnp_ndim_boundary_fabric_20261210.js"))},null,2));

@@ -1829,3 +1829,57 @@ module NeutralDebtComposition where
 
   joinedPaid : debt3 1 1 1 ≡ 0
   joinedPaid = refl
+
+
+-- Residual-directed unit profile: a simple colour path pays its interior
+-- incidence twice, once on each side; endpoint changes remain. Original
+-- token grouping, admissible lifts and the physical clock are separate.
+module UnitResidualFlow (Colour : Set) where
+  data Path : Colour → Colour → Set where
+    empty : ∀ {a} → Path a a
+    step : ∀ {a b c} → Path b c → Path a c
+
+  departures : ∀ {a b} → Path a b → List Colour
+  departures empty = []
+  departures (step {a = a} p) = a ∷ departures p
+
+  arrivals : ∀ {a b} → Path a b → List Colour
+  arrivals empty = []
+  arrivals (step {b = b} p) = b ∷ arrivals p
+
+  -- Pointwise conservation under an arbitrary colour observer.
+  mass : (Colour → Nat) → List Colour → Nat
+  mass w [] = 0
+  mass w (a ∷ as) = w a + mass w as
+
+  endpointBalance : (w : Colour → Nat) → ∀ {a b} (p : Path a b) →
+    mass w (departures p) + w b ≡ w a + mass w (arrivals p)
+  endpointBalance w empty = trans (+-identityˡ _) (sym (+-identityʳ _))
+  endpointBalance w (step {a = a} {b = b} {c = c} p) =
+    trans (+-assoc (w a) (mass w (departures p)) (w c))
+      (cong (λ z → w a + z) (endpointBalance w p))
+
+-- Terminal cut replay: every original token forced inside the cut must
+-- occur inside it under EVERY admitted selection. Count the same tokens
+-- rather than introduce independently owned transfer occurrences.
+module UnitProfileCut where
+  data Included : Bool → Bool → Set where
+    no-no : Included false false
+    no-yes : Included false true
+    yes-yes : Included true true
+
+  data Tokenwise : List Bool → List Bool → Set where
+    empty : Tokenwise [] []
+    cons : ∀ {a b as bs} → Included a b →
+      Tokenwise as bs → Tokenwise (a ∷ as) (b ∷ bs)
+
+  count : List Bool → Nat
+  count [] = 0
+  count (false ∷ as) = count as
+  count (true ∷ as) = suc (count as)
+
+  forcedMassBound : ∀ {a b} → Tokenwise a b → count a ≤ count b
+  forcedMassBound empty = z≤n
+  forcedMassBound (cons no-no h) = forcedMassBound h
+  forcedMassBound (cons no-yes h) = ≤-step (forcedMassBound h)
+  forcedMassBound (cons yes-yes h) = s≤s (forcedMassBound h)
